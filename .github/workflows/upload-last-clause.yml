@@ -1,0 +1,28 @@
+name: Upload Last Clause (private)
+on:
+  push:
+    branches: [clause-drop]
+permissions:
+  contents: write   # needed to read assets of a DRAFT release; drafts are not visible to the public
+concurrency: upload-last-clause
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch videos from the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download last-clause-drop -D in --repo "$GITHUB_REPOSITORY"
+      - name: Upload as private
+        env:
+          CLIENT_ID: ${{ secrets.CHANNEL_03_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.CHANNEL_03_CLIENT_SECRET }}
+          REFRESH_TOKEN: ${{ secrets.CHANNEL_03_REFRESH_TOKEN }}
+        run: node scripts/upload-last-clause.mjs
