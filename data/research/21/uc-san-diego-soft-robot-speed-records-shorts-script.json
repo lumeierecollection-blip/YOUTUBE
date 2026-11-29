@@ -1,0 +1,85 @@
+{
+  "channel_id": "21",
+  "topic_slug": "uc-san-diego-soft-robot-speed-records",
+  "format": "shorts",
+  "hook": "A soft robot built without electronics reached 4.72 meters per second.",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "0:00-0:05",
+      "voiceover": "A soft robot built without electronics reached 4.72 meters per second.",
+      "visual_cue": "Macro footage of a flexible six-legged pneumatic soft robot sprinting across a laboratory test track.",
+      "sfx_cue": "Rapid pneumatic air hiss and high-speed mechanical foot tapping",
+      "b_roll": [
+        "High-speed video of soft robotic legs flexing on test surface"
+      ],
+      "text_overlay": {
+        "text": "4.72 m/s Soft Robot"
+      },
+      "transition_out": "Fast push-in whip pan"
+    },
+    {
+      "id": "setup",
+      "timing": "0:05-0:19",
+      "voiceover": "Researchers at the University of California San Diego built a soft robot in 2022. What broke that 4 centimeters per second limit?",
+      "visual_cue": "Archival footage of the early 2022 soft robot crawling slowly on a lab table beside digital speed readout instruments.",
+      "sfx_cue": "Slow mechanical hum and low ambient air pressure valve clicks",
+      "b_roll": [
+        "University of California San Diego robotics laboratory workbench",
+        "Pneumatic tubing connected to slow-moving prototype legs"
+      ],
+      "text_overlay": {
+        "text": "2022 Speed: 4 cm/s"
+      },
+      "transition_out": "Cross-dissolve"
+    },
+    {
+      "id": "rehook",
+      "timing": "0:19-0:25",
+      "voiceover": "However, Yichen Zhai and Michael T. Tolley didn't use electronic controls for this new design.",
+      "visual_cue": "Close-up of engineering blueprints and additive manufacturing 3D printing nozzle fabricating a monolithic soft robotic chassis.",
+      "sfx_cue": "Precision 3D printer motor hum and sharp pneumatic valve snap",
+      "b_roll": [
+        "Additive manufacturing 3D printer laying down flexible polymer material"
+      ],
+      "text_overlay": {
+        "text": "Zero Electronics"
+      },
+      "transition_out": "Hard cut"
+    },
+    {
+      "id": "payoff",
+      "timing": "0:25-0:39",
+      "voiceover": "They published their additive manufacturing study in Science Robotics. That soft robot achieved record speed without electronic parts.",
+      "visual_cue": "The Science Robotics paper header overlaying video of the six-legged soft robot accelerating across a outdoor measuring track.",
+      "sfx_cue": "Rhythmic high-frequency pneumatic air discharge",
+      "b_roll": [
+        "Science Robotics publication title page graphics",
+        "Full shot of six-legged soft robot sprinting past measuring tape"
+      ],
+      "text_overlay": {
+        "text": "4.72 m/s Speed Record"
+      },
+      "transition_out": "Fade to blackout"
+    },
+    {
+      "id": "close",
+      "timing": "0:39-0:43",
+      "voiceover": "The six-legged robot ran at 4.72 meters per second.",
+      "visual_cue": "Freeze-frame of the soft robot in mid-stride with dynamic velocity metrics displayed on screen.",
+      "sfx_cue": "Final resonant air valve locking sound",
+      "b_roll": [
+        "Slow motion capture of soft robot leg impact on ground surface"
+      ],
+      "text_overlay": {
+        "text": "4.72 m/s"
+      },
+      "transition_out": "Cut to black"
+    }
+  ],
+  "sources_used": [
+    "https://today.ucsd.edu/story/the-fastest-soft-robot-ever-built-doesnt-need-electronics-to-function",
+    "https://3dprinting.com/news/uc-san-diego-3d-prints-a-soft-six-legged-robot-in-one-piece-that-runs-without-electronics",
+    "https://www.science.org/doi/10.1126/scirobotics.aei1264"
+  ]
+}

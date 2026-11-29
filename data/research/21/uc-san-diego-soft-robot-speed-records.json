@@ -1,0 +1,56 @@
+{
+  "topic_slug": "uc-san-diego-soft-robot-speed-records",
+  "strongest_angle": "Engineers at the University of California San Diego developed a six-legged soft robot that achieves record-breaking speeds of 4.72 meters per second without using any electronics.",
+  "key_facts": [
+    {
+      "fact": "Researchers at the University of California San Diego built a six-legged soft robot capable of reaching speeds up to 4.72 meters per second without electronics.",
+      "source_url": "https://today.ucsd.edu/story/the-fastest-soft-robot-ever-built-doesnt-need-electronics-to-function",
+      "source_name": "UC San Diego Today",
+      "confidence": "high"
+    },
+    {
+      "fact": "The team's previous air-powered soft robot developed in 2022 managed a speed of just 4 centimeters per second due to limitations in air pressure and airflow.",
+      "source_url": "https://3dprinting.com/news/uc-san-diego-3d-prints-a-soft-six-legged-robot-in-one-piece-that-runs-without-electronics",
+      "source_name": "3DPrinting.com",
+      "confidence": "high"
+    },
+    {
+      "fact": "Yichen Zhai and Michael T. Tolley published research in Science Robotics detailing the automated additive manufacturing of powerful soft robots.",
+      "source_url": "https://www.science.org/doi/10.1126/scirobotics.aei1264",
+      "source_name": "Science Robotics",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Current robot top speed",
+      "value": 4.72,
+      "unit": "meters per second",
+      "source_url": "https://today.ucsd.edu/story/the-fastest-soft-robot-ever-built-doesnt-need-electronics-to-function"
+    },
+    {
+      "label": "Previous 2022 robot speed",
+      "value": 4,
+      "unit": "centimeters per second",
+      "source_url": "https://3dprinting.com/news/uc-san-diego-3d-prints-a-soft-six-legged-robot-in-one-piece-that-runs-without-electronics"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "University of California San Diego",
+      "kind": "organization"
+    },
+    {
+      "name": "Yichen Zhai",
+      "kind": "person"
+    },
+    {
+      "name": "Michael T. Tolley",
+      "kind": "person"
+    },
+    {
+      "name": "Science Robotics",
+      "kind": "organization"
+    }
+  ]
+}
