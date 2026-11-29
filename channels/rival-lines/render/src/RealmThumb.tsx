@@ -39,6 +39,27 @@ export const RealmThumb: React.FC<any> = ({ theme, thumb }) => {
       </AbsoluteFill>
     );
   }
+  if (t.kind === "gold") {
+    const fade = "linear-gradient(to right, black 62%, transparent 100%)";
+    return (
+      <AbsoluteFill style={{ background: `radial-gradient(ellipse at 76% 74%, ${shade(theme.gold, 80)} 0%, ${shade(theme.gold_deep, 90)} 34%, ${theme.black} 72%)` }}>
+        <Img src={staticFile(`ep/images/cutout-${t.img}.png`)} style={{ position: "absolute", left: t.x ?? -40, bottom: -(t.drop ?? 40), height: t.h ?? 760, width: "auto", WebkitMaskImage: fade, maskImage: fade, filter: `drop-shadow(0 0 30px ${shade(theme.black, 60)})` }} />
+        <div style={{ position: "absolute", right: 70, top: 70, fontFamily: serifUp, fontWeight: 400, fontSize: t.size || 150, lineHeight: 1, color: theme.white, whiteSpace: "nowrap" }}>
+          {t.headline.map((p: any, i: number) => <span key={i} style={p.b ? { fontWeight: 700 } : undefined}>{p.t}</span>)}
+        </div>
+        <Img src={staticFile(`ep/images/cutout-${t.prop.img}.png`)} style={{ position: "absolute", right: t.prop.right ?? 90, bottom: t.prop.bottom ?? -20, height: t.prop.h ?? 480, width: "auto", filter: `drop-shadow(0 0 60px ${shade(theme.gold, 70)})` }} />
+        <div style={{ position: "absolute", right: t.tag.right ?? 330, bottom: t.tag.bottom ?? 40, display: "flex", alignItems: "center", gap: 16, padding: "16px 40px 16px 56px", background: theme.white, color: theme.black, transform: "rotate(-5deg)", clipPath: "polygon(7% 0, 100% 0, 100% 100%, 7% 100%, 0 50%)", fontFamily: serifUp, fontWeight: 700, fontSize: 64, lineHeight: 1 }}>
+          <span style={{ position: "absolute", left: 30, top: "50%", width: 14, height: 14, marginTop: -7, borderRadius: 7, background: theme.black }} />
+          <span style={{ color: theme.red }}>{t.tag.big}</span><span>{t.tag.text}</span>
+        </div>
+        <svg width={260} height={160} viewBox="0 0 260 160" style={{ position: "absolute", left: t.arrowX ?? 560, top: t.arrowY ?? 270 }}>
+          <path d="M 10 10 C 110 0 190 40 230 120" fill="none" stroke={theme.red} strokeWidth={9} strokeLinecap="round" />
+          <path d="M 230 120 L 196 86 M 230 120 L 262 90" fill="none" stroke={theme.red} strokeWidth={9} strokeLinecap="round" />
+        </svg>
+        <div style={{ position: "absolute", left: t.noteX ?? 470, top: t.noteY ?? 220, fontFamily: serif, fontWeight: 400, fontSize: 56, lineHeight: 1.1, color: theme.white }}>{t.note}</div>
+      </AbsoluteFill>
+    );
+  }
   return (
     <AbsoluteFill style={{ background: `linear-gradient(180deg, ${theme.white} 0%, color-mix(in srgb, ${theme.white} 90%, ${theme.black}) 100%)` }}>
       <div style={{ position: "absolute", left: 0, right: 0, top: 26, textAlign: "center", fontFamily: serifUp, fontWeight: 400, fontSize: t.size || 108, lineHeight: 1.04, color: theme.black }}>

@@ -1,6 +1,40 @@
 {
- "note": "Two Football Realm-formula thumbnails (faces / serif). Every figure is on the cited pages: Kane 1,055, Mbappe 1,027, 28 points apart.",
+ "note": "Ballon d'Or thumbnails. a/b/c: earlier faces and serif formulas. d: the Paper Pitch black-and-gold Ballon d'Or thumbnail (player cut-out left with a fade, one serif headline with a bold word, the trophy with a price tag, a red arrow and an italic note). Every figure is on the cited pages: Kane 1,055, Mbappe 1,027, 28 points apart.",
  "variants": [
+  {
+   "id": "d",
+   "kind": "gold",
+   "img": "kane3",
+   "h": 900,
+   "x": -60,
+   "drop": 330,
+   "headline": [
+    {
+     "t": "won by "
+    },
+    {
+     "t": "28.",
+     "b": true
+    }
+   ],
+   "prop": {
+    "img": "trophy1",
+    "h": 470,
+    "right": 90,
+    "bottom": -20
+   },
+   "tag": {
+    "big": "1,055",
+    "text": " points",
+    "right": 380,
+    "bottom": 60
+   },
+   "arrowX": 720,
+   "arrowY": 250,
+   "noteX": 560,
+   "noteY": 190,
+   "note": "Mbappé, 1,027"
+  },
   {
    "id": "a",
    "kind": "faces",
