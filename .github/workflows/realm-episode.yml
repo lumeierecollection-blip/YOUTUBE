@@ -31,12 +31,18 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       eps: ${{ steps.l.outputs.eps }}
+      video_eps: ${{ steps.l.outputs.video_eps }}
     steps:
       - uses: actions/checkout@v4
       - id: l
+        env:
+          MSG: ${{ github.event.head_commit.message }}
         run: |
           set -euo pipefail
           echo "eps=$(ls $RL/episodes | grep '^realm-' | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+          # a commit that names one episode with upload-ep:<folder> renders and uploads only that episode
+          ONE=$(printf '%s' "$MSG" | grep -oE 'upload-ep:realm-[a-z0-9-]+' | head -1 | cut -d: -f2 || true)
+          if [ -n "$ONE" ] && [ -d "$RL/episodes/$ONE" ]; then echo "video_eps=[\"$ONE\"]" >> "$GITHUB_OUTPUT"; else echo "video_eps=$(ls $RL/episodes | grep '^realm-' | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"; fi
 
   stills:
     needs: list
@@ -46,7 +52,7 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        ep: ${{ fromJson(needs.list.outputs.eps) }}
+        ep: ${{ fromJson(needs.list.outputs.video_eps) }}
     env:
       EP: channels/rival-lines/episodes/${{ matrix.ep }}
     defaults:
@@ -114,7 +120,7 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        ep: ${{ fromJson(needs.list.outputs.eps) }}
+        ep: ${{ fromJson(needs.list.outputs.video_eps) }}
     env:
       EP: channels/rival-lines/episodes/${{ matrix.ep }}
     defaults:
