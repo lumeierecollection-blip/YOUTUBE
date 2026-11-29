@@ -1,0 +1,32 @@
+name: AI consistency test (read-only)
+
+# Asks five AI models the same easy questions ten times each and keeps every raw answer as an artifact.
+on:
+  push:
+    branches: [render/short-26-rewrite]
+    paths: ["data/ai-tested/tests/request.txt"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/ai-consistency-test.mjs
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with:
+          name: ai-consistency
+          path: out/ai-consistency.json
+          retention-days: 7
