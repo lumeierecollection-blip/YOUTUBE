@@ -1,0 +1,25 @@
+name: AI Tested stats (read-only)
+
+# Prints views, likes and comments for every video on the AI Tested channel. Reads only; changes nothing on YouTube.
+on:
+  push:
+    branches: [render/short-26-rewrite]
+    paths: ["data/ai-tested/stats/request.txt"]
+
+permissions:
+  contents: read
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CH02_CLIENT_ID: ${{ secrets.CHANNEL_02_CLIENT_ID }}
+      CH02_CLIENT_SECRET: ${{ secrets.CHANNEL_02_CLIENT_SECRET }}
+      CH02_REFRESH_TOKEN: ${{ secrets.CHANNEL_02_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/ai-tested-stats.mjs
