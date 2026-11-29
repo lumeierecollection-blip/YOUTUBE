@@ -1,0 +1,88 @@
+{
+  "channel_id": "7",
+  "topic_slug": "norse-cosmology-yggdrasil-nine-realms-architecture",
+  "format": "shorts",
+  "hook": "The standard map of 9 Norse realms never existed in medieval texts.",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "0:00-0:05",
+      "voiceover": "The standard map of 9 Norse realms never existed in medieval texts.",
+      "visual_cue": "Macro close-up of ancient faded parchment manuscript showing Norse runes.",
+      "sfx_cue": "Deep cinematic low impact pulse",
+      "b_roll": [
+        "Parchment manuscript close up",
+        "Old Norse rune carving"
+      ],
+      "text_overlay": {
+        "text": "9 REALMS MAP"
+      },
+      "transition_out": "Fast cut"
+    },
+    {
+      "id": "setup",
+      "timing": "0:05-0:20",
+      "voiceover": "Eldar Heide noted medieval texts place Ásgarðr in the sky or under the sea. The poem Völuspá describes Yggdrasil near Urth's well. Why did medieval sources record 12 locations instead of 9?",
+      "visual_cue": "Illustrative map of Norse cosmos splitting into sky and deep ocean layers.",
+      "sfx_cue": "Eerie wind ambient synth",
+      "b_roll": [
+        "Ocean depth waves illustration",
+        "Völuspá manuscript text"
+      ],
+      "text_overlay": {
+        "text": "CONTRADICTORY LOCATIONS"
+      },
+      "transition_out": "Dissolve"
+    },
+    {
+      "id": "rehook",
+      "timing": "0:20-0:27",
+      "voiceover": "However, Snorri Sturluson later popularized a neat tree structure that texts didn't share.",
+      "visual_cue": "Depiction of medieval scholar writing manuscript with quill.",
+      "sfx_cue": "Paper rustle and subtle riser",
+      "b_roll": [
+        "Medieval scholar writing parchment",
+        "Tree diagram drawing"
+      ],
+      "text_overlay": {
+        "text": "SNORRI STURLUSON MODEL"
+      },
+      "transition_out": "Wipe"
+    },
+    {
+      "id": "payoff",
+      "timing": "0:27-0:42",
+      "voiceover": "Medieval texts listed 9 heavens or 12 locations instead of a single tree model. That sanctuary physically mirrored Yggdrasil.",
+      "visual_cue": "Reconstruction illustration of the ancient wooden temple at Uppsala with a sacred well.",
+      "sfx_cue": "Atmospheric resonant bell tone",
+      "b_roll": [
+        "Temple at Uppsala historic illustration",
+        "Ancient sacred well water"
+      ],
+      "text_overlay": {
+        "text": "TEMPLE AT UPPSALA"
+      },
+      "transition_out": "Fade to black"
+    },
+    {
+      "id": "close",
+      "timing": "0:42-0:46",
+      "voiceover": "Read Völuspá today so you don't confuse Snorri Sturluson's tree with original sources.",
+      "visual_cue": "Wide shot of ancient Scandinavian landscape under misty overcast sky.",
+      "sfx_cue": "Subtle sub-bass drop end",
+      "b_roll": [
+        "Misty Scandinavian forest landscape"
+      ],
+      "text_overlay": {
+        "text": "NO SINGLE MAP"
+      },
+      "transition_out": "Cut"
+    }
+  ],
+  "sources_used": [
+    "https://eldar-heide.net/onewebmedia/PDFer/Kultur-%20og%20religionshistorie/Heide%202014,%20Contradictory%20cosmology.pdf",
+    "https://mythopedia.com/topics/yggdrasil",
+    "https://norsemythology.substack.com/p/norse-cosmology-part-i-the-nine-realms",
+    "https://www.worldhistory.org/Temple_at_Uppsala"
+  ]
+}
