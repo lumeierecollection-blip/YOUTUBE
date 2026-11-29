@@ -1,0 +1,66 @@
+{
+  "channel_id": "9",
+  "topic_slug": "why-map-projections-distort-world-equal-earth",
+  "format": "shorts",
+  "hook": "Your Mercator map shows Greenland as similar to Africa, even though Africa's 14 times larger.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "Your Mercator map shows Greenland as similar to Africa, even though Africa's 14 times larger.",
+      "b_roll": [
+        "A globe spinning and transforming into a flat distorted Mercator map grid"
+      ],
+      "text_overlay": {
+        "text": "14 Times Smaller?"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "Over 450 years ago, cartographers created the Mercator map for maritime trade. Why does this map hide that Africa is 14 times larger?",
+      "b_roll": [
+        "Historical compass moving over an antique 450 year old nautical chart",
+        "Split view highlighting Greenland and Africa on a Mercator projection grid"
+      ],
+      "text_overlay": {
+        "text": "Mercator Projection Distortion"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "Except cartographers created the Equal Earth projection in 2018.",
+      "b_roll": [
+        "Clean graphic morphing Mercator landmasses into the Equal Earth grid"
+      ],
+      "text_overlay": {
+        "text": "Equal Earth Projection 2018"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "The United Nations General Assembly passed a resolution adopting Equal Earth. It fixes the distortion built 450 years ago for colonial exploration.",
+      "b_roll": [
+        "United Nations assembly hall graphic with map resolution text overlay",
+        "Side-by-side comparison of landmass sizes between old and new map projections"
+      ],
+      "text_overlay": {
+        "text": "UN Resolution: Correct The Map"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Africa finally appears 14 times larger than Greenland.",
+      "b_roll": [
+        "True scale visual comparison highlighting Africa at 14 times the size of Greenland"
+      ],
+      "text_overlay": {
+        "text": "True Proportion Restored"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.bbc.com/news/articles/cly5r60v4mro",
+    "https://canadiangeographic.ca/articles/the-united-nations-has-passed-a-resolution-calling-for-world-maps-to-use-the-equal-earth-projection-what-is-it-and-why-does-it-matter",
+    "https://www.uni-hildesheim.de/en/latest-news-university-of-hildesheim/die-weltkarte-zeigt-nicht-nur-die-welt-sondern-auch-wie-wir-sie-sehen",
+    "https://theconversation.com/world-maps-get-africas-size-wrong-cartographers-explain-why-fixing-it-matters-263833"
+  ]
+}

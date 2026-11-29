@@ -1,0 +1,86 @@
+{
+  "topic_slug": "why-map-projections-distort-world-equal-earth",
+  "strongest_angle": "Examine how standard map projections like Mercator distort landmass sizes, such as showing Africa and Greenland as similar sizes when Africa is 14 times larger, and highlight the UN adoption of the Equal Earth projection.",
+  "key_facts": [
+    {
+      "fact": "The United Nations General Assembly adopted the Equal Earth projection via a resolution to Correct the Map.",
+      "source_url": "https://www.uni-hildesheim.de/en/latest-news-university-of-hildesheim/die-weltkarte-zeigt-nicht-nur-die-welt-sondern-auch-wie-wir-sie-sehen",
+      "source_name": "University of Hildesheim",
+      "confidence": "high"
+    },
+    {
+      "fact": "The Equal Earth projection was developed in 2018 to show all parts of the Earth in proper proportion.",
+      "source_url": "https://canadiangeographic.ca/articles/the-united-nations-has-passed-a-resolution-calling-for-world-maps-to-use-the-equal-earth-projection-what-is-it-and-why-does-it-matter",
+      "source_name": "Canadian Geographic",
+      "confidence": "high"
+    },
+    {
+      "fact": "On the Mercator map, the African continent is shown as being of similar size to Greenland even though Africa is about 14 times larger.",
+      "source_url": "https://www.bbc.com/news/articles/cly5r60v4mro",
+      "source_name": "BBC",
+      "confidence": "high"
+    },
+    {
+      "fact": "The Mercator projection was created over 450 years ago for colonial exploration and maritime trade.",
+      "source_url": "https://theconversation.com/world-maps-get-africas-size-wrong-cartographers-explain-why-fixing-it-matters-263833",
+      "source_name": "The Conversation",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Size multiplier of Africa compared to Greenland on Mercator",
+      "value": 14,
+      "unit": "times",
+      "source_url": "https://www.bbc.com/news/articles/cly5r60v4mro"
+    },
+    {
+      "label": "Year Equal Earth projection was developed",
+      "value": 2018,
+      "unit": "year",
+      "source_url": "https://canadiangeographic.ca/articles/the-united-nations-has-passed-a-resolution-calling-for-world-maps-to-use-the-equal-earth-projection-what-is-it-and-why-does-it-matter"
+    },
+    {
+      "label": "Age of the Mercator projection",
+      "value": 450,
+      "unit": "years",
+      "source_url": "https://theconversation.com/world-maps-get-africas-size-wrong-cartographers-explain-why-fixing-it-matters-263833"
+    }
+  ],
+  "quotes": [
+    {
+      "text": "He wanted a straight line to be drawn on a map to look like a straight line in reality if you followed a compass bearing",
+      "speaker": "Jaroslav Lukiv",
+      "source_name": "BBC",
+      "source_url": "https://www.bbc.com/news/articles/cly5r60v4mro"
+    },
+    {
+      "text": "The UN has just called for the predominant world map to be replaced with one that more accurately reflects the true size of continents such as Africa.",
+      "speaker": "Jaroslav Lukiv",
+      "source_name": "BBC",
+      "source_url": "https://www.bbc.com/news/articles/cly5r60v4mro"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "United Nations",
+      "kind": "organization"
+    },
+    {
+      "name": "Equal Earth",
+      "kind": "object"
+    },
+    {
+      "name": "Mercator",
+      "kind": "object"
+    },
+    {
+      "name": "Africa",
+      "kind": "place"
+    },
+    {
+      "name": "Greenland",
+      "kind": "place"
+    }
+  ]
+}
