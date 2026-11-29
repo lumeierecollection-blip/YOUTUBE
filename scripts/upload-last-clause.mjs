@@ -15,13 +15,15 @@ const ch = (await get("/channels?part=snippet,contentDetails,status&mine=true"))
 if (!ch || ch.id !== EXPECT) die("this login does not open the expected channel; nothing uploaded");
 console.log("channel confirmed:", ch.snippet.title, "| long uploads:", ch.status?.longUploadsStatus);
 
+// the first (older) uploads stay on the channel; they must not make the new versions be skipped
+const OLDER = new Set(["ceOqldrZrlE", "ah3hiwjfRKU", "bc1-_5FiiSs", "-PAwWwrKX3Y"]);
 const have = new Map();
 let page = "";
 do {
   const res = await fetch(`${API}/playlistItems?part=snippet&maxResults=50&playlistId=${ch.contentDetails.relatedPlaylists.uploads}${page ? "&pageToken=" + page : ""}`, { headers: auth });
   if (res.status === 404) break; // a channel with no uploads has no playlist yet
   const j = await (await must(res, "list uploads")).json();
-  for (const it of j.items || []) have.set(it.snippet.title, it.snippet.resourceId.videoId);
+  for (const it of j.items || []) if (!OLDER.has(it.snippet.resourceId.videoId)) have.set(it.snippet.title, it.snippet.resourceId.videoId);
   page = j.nextPageToken || "";
 } while (page);
 console.log("videos already on the channel:", have.size);
