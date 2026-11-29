@@ -10,8 +10,8 @@ def get(model, qid):
     m = next(x for x in res["models"] if x["model"].startswith(model))
     return next(q for q in m["questions"] if q["id"] == qid)
 
-def prompt_card(name, text, sub):
-    im = Image.new("RGB", (W, 170), "white"); d = ImageDraw.Draw(im)
+def prompt_card(name, text, sub, H=170):
+    im = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(im)
     d.text((24, 18), sub, font=font("arial.ttf", 22), fill="#666")
     y = 58
     for line in text:
@@ -38,7 +38,7 @@ def chips_card(name, model, q):
     return sum(ok), len(ok)
 
 prompt_card("q-sub", ["What is 8.8 minus 8.11?", "Answer with only the number."], "The exact question, sent as typed")
-prompt_card("q-mult", ["What is 12345 times 6789?", "Answer with only the number,", "no commas."], "The exact question, sent as typed")
+prompt_card("q-mult", ["What is 12345 times 6789?", "Answer with only the number,", "no commas."], "The exact question, sent as typed", 215)
 a = chips_card("a-120b", "openai/gpt-oss-120b", get("openai/gpt-oss-120b", "sub"))
 b = chips_card("a-20b", "openai/gpt-oss-20b", get("openai/gpt-oss-20b", "sub"))
 c = chips_card("a-mult", "openai/gpt-oss-120b", get("openai/gpt-oss-120b", "mult"))

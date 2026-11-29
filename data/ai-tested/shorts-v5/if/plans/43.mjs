@@ -50,7 +50,7 @@ export default function build(T) {
       ] },
     ] },
     { i: 46, els: [
-      { k: "card", img: R + "a-120b.png", y: 150, w: 560, h: 357, t: T[46] },
+      { k: "card", img: R + "a-120b.png", y: 290, w: 560, h: 357, t: T[46] },
       { k: "lines", lines: [
         { y: 40, ...N, words: [w(46, "said")] },
         { y: 580, ...XL, words: [b(47, "-0.31", XL)] },
@@ -58,7 +58,7 @@ export default function build(T) {
       ] },
     ] },
     { i: 52, grid: true, els: [
-      { k: "card", img: R + "a-20b.png", y: 170, w: 560, h: 357, t: T[53] },
+      { k: "card", img: R + "a-20b.png", y: 290, w: 560, h: 357, t: T[53] },
       { k: "lines", lines: [
         { y: 50, ...N, words: run(52, ["Its", "smaller", "version"]) },
         { y: 580, ...N, words: [w(55, "missed")] },
@@ -75,7 +75,7 @@ export default function build(T) {
       ] },
     ] },
     { i: 66, grid: true, els: [
-      { k: "card", img: R + "q-mult.png", y: 170, w: 560, h: 164, t: T[69] },
+      { k: "card", img: R + "q-mult.png", y: 224, w: 560, h: 208, t: T[69] },
       { k: "lines", lines: [
         { y: 60, ...N, words: run(66, ["Then", "we", "asked"]) },
         { y: 430, ...XL, words: [b(69, "12,345", XL)] },
@@ -84,7 +84,7 @@ export default function build(T) {
       ] },
     ] },
     { i: 82, els: [
-      { k: "card", img: R + "a-mult.png", y: 150, w: 560, h: 357, t: T[82] },
+      { k: "card", img: R + "a-mult.png", y: 290, w: 560, h: 357, t: T[82] },
       { k: "lines", lines: [
         { y: 570, ...XL, words: [b(82, "Ten", XL), b(83, "tries", XL)] },
         { y: 690, ...XL, words: [b(84, "Ten", XL), b(85, "correct", XL)] },
