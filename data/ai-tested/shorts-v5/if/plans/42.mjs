@@ -40,15 +40,16 @@ export default function build(T) {
         { y: 575, ...XL, words: [b(27, "ARTEX", XL)] },
         { y: 685, ...N, words: run(28, ["an", "AI"]) },
         { y: 765, ...BO, words: [b(30, "penetration"), b(31, "testing")] },
+        { y: 835, ...N, words: [w(32, "framework")] },
       ] },
     ] },
     { i: 33, grid: true, els: [
-      ICON("calendar", 190, T[40], { w: 170, h: 170 }),
-      { k: "count", y: 520, t: T[41], to: 25, dur: 0.5, sz: 210 },
+      ICON("calendar", 165, T[40], { w: 140, h: 140 }),
+      { k: "count", y: 620, t: T[41], to: 25, dur: 0.5, sz: 210 },
       { k: "lines", lines: [
-        { y: 335, ...N, words: run(33, ["WorkOS", "says", "the"]) },
-        { y: 405, ...N, words: run(36, ["first", "access", "was", "on"]) },
-        { y: 710, ...BO, words: [b(40, "October")] },
+        { y: 290, ...N, words: run(33, ["WorkOS", "says", "the", "first"]) },
+        { y: 360, ...N, words: run(37, ["access", "was", "on"]) },
+        { y: 460, ...BO, words: [b(40, "October")] },
       ] },
     ] },
     { i: 43, els: [
@@ -72,9 +73,10 @@ export default function build(T) {
       { k: "lines", lines: [
         { y: 435, ...N, words: run(56, ["It", "accepted", "a"]) },
         { y: 515, ...BO, words: [b(59, "predictable")] },
-        { y: 600, ...BO, words: [b(60, "development"), b(61, "credential")] },
-        { y: 695, ...N, words: run(62, ["left", "in"]) },
-        { y: 770, ...BO, words: [b(64, "production")] },
+        { y: 595, ...BO, words: [b(60, "development")] },
+        { y: 675, ...BO, words: [b(61, "credential")] },
+        { y: 745, ...N, words: run(62, ["left", "in"]) },
+        { y: 820, ...BO, words: [b(64, "production")] },
       ] },
     ] },
     { i: 65, grid: true, els: [
