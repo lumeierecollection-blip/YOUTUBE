@@ -1,0 +1,53 @@
+{
+  "channel_id": "11",
+  "topic_slug": "nasa-perseverance-odyssey-technical-issues-2026",
+  "format": "shorts",
+  "hook": "NASA suspended science operations on two of its four active missions at Mars in November 2026.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "NASA suspended science operations on two of its four active missions at Mars in November 2026.",
+      "visual_cue": "Wide shot of the red surface of Mars with two spacecraft icons glitching.",
+      "text_overlay": {
+        "text": "Mars Fleet Glitch"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "What technical issues forced these two missions to pause their science operations in November 2026?",
+      "visual_cue": "Side-by-side split screen showing the Perseverance rover on the surface and the 2001 Mars Odyssey orbiter in space.",
+      "text_overlay": {
+        "text": "2 of 4 Missions Paused"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "But the 2001 Mars Odyssey orbiter faced a separate issue, entering safe mode until November 6.",
+      "visual_cue": "Close up of the 2001 Mars Odyssey orbiter's antenna rotating.",
+      "text_overlay": {
+        "text": "Safe Mode Active"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "NASA teams investigated separate technical issues affecting the Perseverance rover and the Odyssey orbiter. NASA teams worked to resolve these separate technical issues to resume operations for both missions.",
+      "visual_cue": "Diagram showing the Mars Relay Network connecting orbital data to Earth.",
+      "text_overlay": {
+        "text": "Faulty Wheel Identified"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "These 2 missions remain our vital connection to Mars, relaying data from rovers like Curiosity.",
+      "visual_cue": "Slow zoom out from a single glowing point representing Mars in the dark night sky.",
+      "text_overlay": {
+        "text": "Fragile Connection"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://science.nasa.gov/blogs/mars/2026/11/19/nasas-perseverance-odyssey-teams-investigate-technical-issues",
+    "https://arstechnica.com/space/2026/11/half-of-nasas-aging-mars-fleet-knocked-offline-by-technical-issues",
+    "https://www.space.com/astronomy/mars/trouble-at-mars-nasas-perseverance-rover-odyssey-orbiter-halt-science-work-due-to-glitches"
+  ]
+}

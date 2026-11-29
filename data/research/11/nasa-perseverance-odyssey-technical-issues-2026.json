@@ -1,0 +1,85 @@
+{
+  "topic_slug": "nasa-perseverance-odyssey-technical-issues-2026",
+  "strongest_angle": "Examine how NASA teams temporarily paused science operations on the Perseverance Mars rover and 2001 Mars Odyssey orbiter to investigate separate technical issues affecting both missions in November 2026.",
+  "key_facts": [
+    {
+      "fact": "In November 2026, NASA teams supporting the Perseverance Mars rover and 2001 Mars Odyssey orbiter missions investigated separate technical issues affecting science operations.",
+      "source_url": "https://science.nasa.gov/blogs/mars/2026/11/19/nasas-perseverance-odyssey-teams-investigate-technical-issues",
+      "source_name": "NASA Science",
+      "confidence": "high"
+    },
+    {
+      "fact": "Two of NASA's four missions operating at Mars suspended science operations after encountering separate technical issues in November 2026.",
+      "source_url": "https://arstechnica.com/space/2026/11/half-of-nasas-aging-mars-fleet-knocked-offline-by-technical-issues",
+      "source_name": "Ars Technica",
+      "confidence": "high"
+    },
+    {
+      "fact": "The 2001 Mars Odyssey orbiter stayed in a protective safe mode posture until November 6 while the team worked on the faulty wheel.",
+      "source_url": "https://www.space.com/astronomy/mars/trouble-at-mars-nasas-perseverance-rover-odyssey-orbiter-halt-science-work-due-to-glitches",
+      "source_name": "Space.com",
+      "confidence": "medium"
+    },
+    {
+      "fact": "NASA's Odyssey orbiter is a vital spacecraft part of NASA's Mars Relay Network that helped transmit data for the Phoenix lander and Spirit, Opportunity, and Curiosity rovers.",
+      "source_url": "https://www.theregister.com/science/2026/11/21/nasa-mars-rover-and-orbiter-suffer-glitches/5311360",
+      "source_name": "The Register",
+      "confidence": "medium"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Active Mars missions affected",
+      "value": 2,
+      "unit": "missions",
+      "source_url": "https://arstechnica.com/space/2026/11/half-of-nasas-aging-mars-fleet-knocked-offline-by-technical-issues"
+    },
+    {
+      "label": "Total NASA missions operating at Mars",
+      "value": 4,
+      "unit": "missions",
+      "source_url": "https://arstechnica.com/space/2026/11/half-of-nasas-aging-mars-fleet-knocked-offline-by-technical-issues"
+    },
+    {
+      "label": "Safe mode duration end date",
+      "value": 6,
+      "unit": "November",
+      "source_url": "https://www.space.com/astronomy/mars/trouble-at-mars-nasas-perseverance-rover-odyssey-orbiter-halt-science-work-due-to-glitches"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Perseverance",
+      "kind": "object"
+    },
+    {
+      "name": "2001 Mars Odyssey",
+      "kind": "object"
+    },
+    {
+      "name": "NASA",
+      "kind": "organization"
+    },
+    {
+      "name": "Mars",
+      "kind": "place"
+    },
+    {
+      "name": "Phoenix",
+      "kind": "object"
+    },
+    {
+      "name": "Spirit",
+      "kind": "object"
+    },
+    {
+      "name": "Opportunity",
+      "kind": "object"
+    },
+    {
+      "name": "Curiosity",
+      "kind": "object"
+    }
+  ]
+}
