@@ -198,3 +198,15 @@ jobs:
             ${{ env.EP }}/out/upload-result.json
           if-no-files-found: warn
           retention-days: 3
+      - name: Thumbnails and upload result (small)
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: realm-thumbs-${{ matrix.ep }}-${{ github.run_number }}
+          overwrite: true
+          path: |
+            ${{ env.EP }}/out/thumbs/**
+            ${{ env.EP }}/out/publish.md
+            ${{ env.EP }}/out/upload-result.json
+          if-no-files-found: warn
+          retention-days: 3
