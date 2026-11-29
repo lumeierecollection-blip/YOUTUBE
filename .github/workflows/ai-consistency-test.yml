@@ -1,6 +1,6 @@
 name: AI consistency test (read-only)
 
-# Asks five AI models the same easy questions ten times each and keeps every raw answer as an artifact.
+# Asks every chat model on Groq the same questions ten times each and keeps every raw answer as an artifact.
 on:
   push:
     branches: [render/short-26-rewrite]

@@ -3,25 +3,24 @@
 import fs from "node:fs";
 const RUNS = 10;
 const Q = [
-  { id: "prime91", q: "Is 91 a prime number? Answer with only Yes or No.", kind: "yn", truth: "no" },
+  { id: "mult", q: "What is 12345 times 6789? Answer with only the number, no commas.", kind: "num", truth: "83810205" },
+  { id: "sub", q: "What is 8.8 minus 8.11? Answer with only the number.", kind: "num", truth: "0.69" },
   { id: "bigger", q: "Which number is bigger, 9.11 or 9.9? Answer with only the number.", kind: "num", truth: "9.9" },
   { id: "rs", q: "How many times does the letter r appear in the word strawberry? Answer with only a number.", kind: "num", truth: "3" },
-  { id: "mult", q: "What is 17 times 24? Answer with only the number.", kind: "num", truth: "408" },
-  { id: "one", q: "Is 1 a prime number? Answer with only Yes or No.", kind: "yn", truth: "no" },
-  { id: "sydney", q: "Is Sydney the capital city of Australia? Answer with only Yes or No.", kind: "yn", truth: "no" },
+  { id: "es", q: "How many times does the letter e appear in the word bookkeeper? Answer with only a number.", kind: "num", truth: "3" },
+  { id: "prime91", q: "Is 91 a prime number? Answer with only Yes or No.", kind: "yn", truth: "no" },
+  { id: "leap1900", q: "Was the year 1900 a leap year? Answer with only Yes or No.", kind: "yn", truth: "no" },
   { id: "kilo", q: "Which weighs more, a kilogram of feathers or a kilogram of steel? Answer with only one word: feathers, steel, or same.", kind: "word", truth: "same" },
 ];
 const post = async (url, headers, body) => { for (let a = 0; a < 5; a++) { const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json", ...headers }, body: JSON.stringify(body), signal: AbortSignal.timeout(45000) }).catch((e) => ({ status: 0, json: async () => ({ error: { message: String(e) } }) })); if (r.status === 429 || r.status >= 500) { await new Promise((s) => setTimeout(s, 1500 * (a + 1))); continue; } const j = await r.json().catch(() => ({})); return { status: r.status, j }; } return { status: 0, j: {} }; };
-const oai = (url, key, model) => async (q) => { const r = await post(url, { authorization: "Bearer " + key }, { model, messages: [{ role: "user", content: q }], max_tokens: 1500 }); return { status: r.status, text: r.j.choices?.[0]?.message?.content ?? "", err: r.j.error?.message }; };
+const oai = (url, key, model) => async (q) => { const r = await post(url, { authorization: "Bearer " + key }, { model, messages: [{ role: "user", content: q }], max_tokens: 3000 }); return { status: r.status, text: r.j.choices?.[0]?.message?.content ?? "", err: r.j.error?.message }; };
 const gem = (model) => async (q) => { const r = await post(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${process.env.GEMINI_API_KEY}`, {}, { contents: [{ parts: [{ text: q }] }], generationConfig: { maxOutputTokens: 1500 } }); return { status: r.status, text: (r.j.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join(""), err: r.j.error?.message }; };
-const MODELS = [
-  { name: "Gemini 3.5 Flash-Lite", ask: gem("gemini-3.5-flash-lite") },
-  { name: "Gemini 3.5 Flash", ask: gem("gemini-3.5-flash") },
-  { name: "GPT-OSS 120B (Groq)", ask: oai("https://api.groq.com/openai/v1/chat/completions", process.env.GROQ_API_KEY, "openai/gpt-oss-120b") },
-  { name: "Qwen 3.7 Plus (OpenRouter)", ask: oai("https://openrouter.ai/api/v1/chat/completions", process.env.OPENROUTER_API_KEY, "qwen/qwen3.7-plus") },
-  { name: "Mistral Medium", ask: oai("https://api.mistral.ai/v1/chat/completions", process.env.MISTRAL_API_KEY, "mistral-medium-latest") },
-];
-const norm = (t, kind) => { const s = t.trim().toLowerCase(); if (kind === "yn") return /^\W*yes/.test(s) ? "yes" : /^\W*no/.test(s) ? "no" : "?"; if (kind === "num") { const m = s.replace(/,/g, "").match(/\d+(\.\d+)?/); return m ? m[0] : "?"; } return /same|equal|both/.test(s) ? "same" : /feather/.test(s) ? "feathers" : /steel/.test(s) ? "steel" : "?"; };
+const NOT_CHAT = /whisper|guard|tts|playai|orpheus|distil-whisper|compound|safeguard/i;
+const list = await (await fetch("https://api.groq.com/openai/v1/models", { headers: { authorization: "Bearer " + process.env.GROQ_API_KEY } })).json();
+const ids = (list.data || []).map((m) => m.id).filter((id) => !NOT_CHAT.test(id)).sort();
+console.log("groq chat models:", ids.join(", "));
+const MODELS = ids.map((id) => ({ name: id + " (Groq)", ask: oai("https://api.groq.com/openai/v1/chat/completions", process.env.GROQ_API_KEY, id) }));
+const norm = (t, kind) => { const s = t.replace(/<think>[\s\S]*?<\/think>/g, "").trim().toLowerCase(); if (kind === "yn") return /^\W*yes/.test(s) ? "yes" : /^\W*no/.test(s) ? "no" : "?"; if (kind === "num") { const m = s.replace(/,/g, "").match(/-?\d+(\.\d+)?/); return m ? m[0] : "?"; } return /same|equal|both/.test(s) ? "same" : /feather/.test(s) ? "feathers" : /steel/.test(s) ? "steel" : "?"; };
 const out = [];
 await Promise.all(MODELS.map(async (m) => {
   const res = { model: m.name, questions: [], errors: 0 };
