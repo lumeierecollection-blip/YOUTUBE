@@ -1,0 +1,47 @@
+{
+  "channel_id": "3",
+  "topic_slug": "elvis-presley-eminem-publishers-sue-suno-ai",
+  "format": "shorts",
+  "hook": "Your favorite music might be at risk of massive AI theft.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "Your favorite music might be at risk of massive AI theft.",
+      "text_overlay": {
+        "text": "AI Music Theft?"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "On November 6, 2026, music rights holders for Elvis Presley and Eminem's publisher, Eight Mile Style, filed two separate federal lawsuits. Why are these entities demanding hundreds of millions in damages?",
+      "text_overlay": {
+        "text": "Lawsuits Filed: Nov 6, 2026"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "Except the plaintiffs allege Suno stole Elvis Presley's likeness and copyrights.",
+      "text_overlay": {
+        "text": "Alleged IP Theft"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "These federal filings in the US District Court for the Northern District of California seek massive statutory damages. This legal battle targets the core of AI music production.",
+      "text_overlay": {
+        "text": "US District Court"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "These lawsuits against Suno were filed on November 6, 2026, in California federal court.",
+      "text_overlay": {
+        "text": "Case Unresolved"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://variety.com/2026/music/news/elvis-eminem-sue-suno-ai-music-generator-1236941798",
+    "https://news.bloomberglaw.com/ip-law/elvis-estate-eminem-publisher-allege-suno-copied-music-for-ai"
+  ]
+}

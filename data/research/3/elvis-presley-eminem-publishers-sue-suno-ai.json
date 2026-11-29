@@ -1,0 +1,67 @@
+{
+  "topic_slug": "elvis-presley-eminem-publishers-sue-suno-ai",
+  "strongest_angle": "Examine the federal copyright and likeness infringement lawsuits filed by Elvis Presley's music rights holders and Eminem publisher Eight Mile Style against AI music generator Suno in November 2026.",
+  "key_facts": [
+    {
+      "fact": "Elvis Presley music rightsholders and Eminem's publisher filed two separate federal lawsuits against AI music generator Suno in November 2026.",
+      "source_url": "https://variety.com/2026/music/news/elvis-eminem-sue-suno-ai-music-generator-1236941798",
+      "source_name": "Variety",
+      "confidence": "high"
+    },
+    {
+      "fact": "The lawsuits against Suno were filed on November 6, 2026, in the US District Court for the Northern District of California.",
+      "source_url": "https://news.bloomberglaw.com/ip-law/elvis-estate-eminem-publisher-allege-suno-copied-music-for-ai",
+      "source_name": "Bloomberg Law",
+      "confidence": "high"
+    },
+    {
+      "fact": "The plaintiffs suing Suno are demanding hundreds of millions of dollars in statutory damages for alleged copyright and likeness infringement.",
+      "source_url": "https://www.law360.com/articles/2547860/suno-accused-of-breathtaking-elvis-eminem-ip-infringement",
+      "source_name": "Law360",
+      "confidence": "medium"
+    },
+    {
+      "fact": "The Presley plaintiffs allege that the Massachusetts-based AI company Suno stole Elvis Presley's likeness and copyrights.",
+      "source_url": "https://www.latimes.com/entertainment-arts/business/story/2026-11-09/elvis-presley-eminem-publisher-sue-suno-elvis-act",
+      "source_name": "Los Angeles Times",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Month of lawsuit filing",
+      "value": 6,
+      "unit": "day of November",
+      "source_url": "https://news.bloomberglaw.com/ip-law/elvis-estate-eminem-publisher-allege-suno-copied-music-for-ai"
+    },
+    {
+      "label": "Year of lawsuit filing",
+      "value": 2026,
+      "unit": "year",
+      "source_url": "https://variety.com/2026/music/news/elvis-eminem-sue-suno-ai-music-generator-1236941798"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "Elvis Presley",
+      "kind": "person"
+    },
+    {
+      "name": "Eminem",
+      "kind": "person"
+    },
+    {
+      "name": "Suno",
+      "kind": "organization"
+    },
+    {
+      "name": "Eight Mile Style",
+      "kind": "organization"
+    },
+    {
+      "name": "US District Court for the Northern District of California",
+      "kind": "place"
+    }
+  ],
+  "quotes": []
+}
