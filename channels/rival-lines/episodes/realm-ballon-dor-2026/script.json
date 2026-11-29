@@ -1,667 +1,733 @@
 {
-  "episode": "realm-ballon-dor-2026",
-  "format": "realm",
-  "title_working": "The Ballon d'Or Is Under Police Investigation.",
-  "as_of": "2026-11-27",
-  "sources_used": [
-    "https://en.wikipedia.org/wiki/2026_Ballon_d%27Or",
-    "https://www.tntsports.co.uk/football/ballon-d-or/2026/voting-criteria-nominees-points-explained-awards_sto23337809/story.shtml",
-    "https://www.beinsports.com/en-us/soccer/articles/did-harry-kane-win-the-2026-ballon-d-or-the-announcement-that-sparked-chaos-2026-10-26",
-    "https://www.goal.com/en/news/the-ballon-d-or-a-glaring-error-by-the-official-website-sparks-controversy-over-the-identity-of-the-winner/blt1074e0fb1608b97a",
-    "https://www.goal.com/en/news/potential-scandal-french-police-investigate-suspicions-over-ballon-d-or-voting/blt1e23865c65cd016f",
-    "https://www.goal.com/en/lists/does-it-shake-the-credibility-of-the-ballon-d-or-journalist-admits-his-voting-error-i-apologise-to-kane/blteeb0d7807521b9fb",
-    "https://commons.wikimedia.org/wiki/File:Kylian_Mbappe_at_Real_Madrid%27s_UEFA_Champions_League_game_versus_Juventus_Turin_on_22_October_2025_(video).webm",
-    "https://commons.wikimedia.org/wiki/File:The_Wave_at_Netherlands_v_Tunisia_2026_World_Cup.webm"
-  ],
-  "beats": [
-    {
-      "id": "b01",
-      "accent": [
-        "1,055",
-        "1,027",
-        "28"
+ "episode": "realm-ballon-dor-2026",
+ "format": "realm",
+ "title_working": "The Ballon d'Or Is Under Police Investigation.",
+ "as_of": "2026-11-27",
+ "sources_used": [
+  "https://en.wikipedia.org/wiki/2026_Ballon_d%27Or",
+  "https://www.tntsports.co.uk/football/ballon-d-or/2026/voting-criteria-nominees-points-explained-awards_sto23337809/story.shtml",
+  "https://www.beinsports.com/en-us/soccer/articles/did-harry-kane-win-the-2026-ballon-d-or-the-announcement-that-sparked-chaos-2026-10-26",
+  "https://www.goal.com/en/news/the-ballon-d-or-a-glaring-error-by-the-official-website-sparks-controversy-over-the-identity-of-the-winner/blt1074e0fb1608b97a",
+  "https://www.goal.com/en/news/potential-scandal-french-police-investigate-suspicions-over-ballon-d-or-voting/blt1e23865c65cd016f",
+  "https://www.goal.com/en/lists/does-it-shake-the-credibility-of-the-ballon-d-or-journalist-admits-his-voting-error-i-apologise-to-kane/blteeb0d7807521b9fb",
+  "https://commons.wikimedia.org/wiki/File:Kylian_Mbappe_at_Real_Madrid%27s_UEFA_Champions_League_game_versus_Juventus_Turin_on_22_October_2025_(video).webm",
+  "https://commons.wikimedia.org/wiki/File:The_Wave_at_Netherlands_v_Tunisia_2026_World_Cup.webm",
+  "https://www.youtube.com/watch?v=LiysaNUZpx0"
+ ],
+ "beats": [
+  {
+   "id": "b00",
+   "accent": [],
+   "visual": {
+    "type": "quote",
+    "clip": "kane_q"
+   }
+  },
+  {
+   "id": "b01",
+   "accent": [
+    "1,055",
+    "1,027",
+    "28"
+   ],
+   "text": "That was Harry Kane on the night of 26 October, at the London Palladium. He had just won the 2026 Ballon d'Or with 1,055 points. Kylian Mbappé finished on 1,027. A gap of 28 points.",
+   "visual": {
+    "type": "seq",
+    "parts": [
+     {
+      "type": "clip",
+      "shots": [
+       "bayern_a"
       ],
-      "text": "Harry Kane won the 2026 Ballon d'Or with 1,055 points. Kylian Mbappé finished on 1,027. That is a gap of 28 points, in a vote worth up to 1,500.",
-      "visual": {
-        "type": "seq",
-        "parts": [
-          {
-            "type": "clip",
-            "shots": [
-              "bayern_a"
-            ],
-            "tag": {
-              "right": 120,
-              "top": 90,
-              "value": "1,055",
-              "label": "Kane",
-              "cue": "1,055"
-            }
-          },
-          {
-            "type": "circle",
-            "imgs": [
-              "kane3",
-              "mbappe1"
-            ],
-            "tag": {
-              "value": "28",
-              "label": "points apart",
-              "cue": "gap",
-              "right": 140,
-              "top": 150,
-              "size": 110
-            },
-            "from": "Kylian"
-          }
-        ]
+      "tag": {
+       "right": 120,
+       "top": 90,
+       "value": "1,055",
+       "label": "Kane",
+       "cue": "1,055"
       }
-    },
-    {
-      "id": "n01",
-      "accent": [
-        "fifth",
-        "2001"
+     },
+     {
+      "type": "circle",
+      "imgs": [
+       "kane3",
+       "mbappe1"
       ],
-      "text": "Kane is the fifth Englishman to win the award. The last before him was Michael Owen, in 2001.",
-      "visual": {
-        "type": "circle",
-        "img": "trophy1",
-        "side": "left",
-        "bigcap": {
-          "text": "The *fifth* Englishman|Last: Owen, 2001",
-          "pos": "right",
-          "cue": "fifth"
-        }
-      }
-    },
-    {
-      "id": "n02",
-      "accent": [
-        "73",
-        "Gerd Müller"
-      ],
-      "text": "He also took the Gerd Müller Trophy, for the top striker, with 73 goals. The vote covered 3 August 2025 to 19 July 2026.",
-      "visual": {
-        "type": "clip",
-        "shots": [
-          "kane_a"
-        ],
-        "tag": {
-          "right": 120,
-          "top": 90,
-          "value": "73",
-          "label": "goals, top striker",
-          "cue": "73"
-        }
-      }
-    },
-    {
-      "id": "n03",
-      "accent": [
-        "Mbappé",
-        "Juventus"
-      ],
-      "text": "Second place went to Kylian Mbappé, of Real Madrid.",
-      "visual": {
-        "type": "clip",
-        "shots": [
-          "rm_a"
-        ],
-        "tag": {
-          "right": 120,
-          "top": 90,
-          "value": "1,027",
-          "label": "Mbappé, 2nd",
-          "cue": "Kylian"
-        }
-      }
-    },
-    {
-      "id": "n04",
-      "accent": [
-        "881",
-        "618"
-      ],
-      "text": "Third was Lamine Yamal, on 881, who also won the Kopa Trophy for the best young player. In the women's vote, Alexia Putellas won with 618 points, ahead of Ewa Pajor on 532.",
-      "visual": {
-        "type": "seq",
-        "parts": [
-          {
-            "type": "circle",
-            "img": "yamal1",
-            "side": "left",
-            "tag": {
-              "value": "881",
-              "label": "Yamal, 3rd",
-              "cue": "881",
-              "right": 150,
-              "top": 130,
-              "size": 110
-            },
-            "bigcap": {
-              "text": "Kopa Trophy|best young player",
-              "pos": "right",
-              "top": 520,
-              "cue": "Kopa"
-            }
-          },
-          {
-            "type": "clip",
-            "shots": [
-              "cgtn_a"
-            ],
-            "bigcap": {
-              "top": 620,
-              "text": "Putellas *618*|Pajor 532",
-              "cue": "618"
-            },
-            "from": "Alexia"
-          }
-        ]
-      }
-    },
-    {
-      "id": "b02",
-      "accent": [
-        "police",
-        "investigation"
-      ],
-      "text": "But the margin is not the story. On the day of the ceremony, the official Ballon d'Or website published articles naming a winner, hours before it was supposed to be announced. And now there is a police investigation.",
-      "visual": {
-        "type": "clip",
-        "shots": [
-          "bayern_b"
-        ],
-        "bigcap": {
-          "top": 580,
-          "text": "Articles *hours before* the announcement|And now, a *police investigation*",
-          "size": 60,
-          "cue": "hours"
-        }
-      }
-    },
-    {
-      "id": "b03",
-      "accent": [
-        "5:15",
-        "several hours"
-      ],
-      "text": "Voting had closed in late September. On October 26, shortly after 5:15 in the afternoon, London time, articles started circulating. The ceremony, at the London Palladium, was still several hours away.",
-      "visual": {
-        "type": "clip",
-        "shots": [
-          "afp_a",
-          "cgtn_b"
-        ],
-        "tag": {
-          "right": 120,
-          "top": 90,
-          "value": "5:15 PM",
-          "label": "London, 26 Oct",
-          "cue": "5:15"
-        }
-      }
-    },
-    {
-      "id": "b04",
-      "accent": [
-        "three",
-        "Yamal"
-      ],
-      "text": "And the site did not name one winner. It published articles for several. Harry Kane. Kylian Mbappé. Lamine Yamal. One of them said Mbappé wins the Ballon d'Or thanks to his consistency at the highest levels.",
-      "visual": {
-        "type": "trio",
-        "cues": [
-          "Kane",
-          "Kylian",
-          "Lamine"
-        ],
-        "items": [
-          {
-            "kicker": "AN ARTICLE ON",
-            "img": "kane3",
-            "value": "KANE"
-          },
-          {
-            "kicker": "AN ARTICLE ON",
-            "img": "mbappe1",
-            "value": "MBAPPÉ"
-          },
-          {
-            "kicker": "AN ARTICLE ON",
-            "img": "yamal1",
-            "value": "YAMAL"
-          }
-        ]
-      }
-    },
-    {
-      "id": "b05",
-      "accent": [
-        "in advance",
-        "unclear"
-      ],
-      "text": "One possible explanation, according to the reports, is that the organisers had prepared several articles in advance, ready to publish once the winner was announced. But the same reports say it is unclear how they went live.",
-      "visual": {
-        "type": "clip",
-        "shots": [
-          "sky_win"
-        ],
-        "bigcap": {
-          "top": 590,
-          "text": "“One possible explanation is that the organizers had prepared several articles in advance.”",
-          "size": 50,
-          "src": "As reported by beIN SPORTS, October 26",
-          "cue": "possible"
-        }
-      }
-    },
-    {
-      "id": "b06",
-      "accent": [
-        "12",
-        "France Football"
-      ],
-      "text": "Then came the second part. On November 9 it was reported that France Football, the magazine that runs the Ballon d'Or, had filed a complaint. Investigators suspect that the owners of 12 accounts on a predictions platform had got hold of information that was not yet public.",
-      "visual": {
-        "type": "clip",
-        "shots": [
-          "cgtn_c"
-        ],
-        "tag": {
-          "right": 120,
-          "top": 90,
-          "value": "12",
-          "label": "accounts, predictions platform",
-          "cue": "12"
-        },
-        "bigcap": {
-          "top": 620,
-          "text": "France Football *filed a complaint*",
-          "cue": "filed"
-        }
-      }
-    },
-    {
-      "id": "b07",
-      "accent": [
-        "200,000",
-        "unproven"
-      ],
-      "text": "Those accounts are reported to have made profits of nearly 200,000 euros net. That is a suspicion. It has not been proven, and the report I read names no juror and no player.",
-      "visual": {
-        "type": "clip",
-        "shots": [
-          "afp_b"
-        ],
-        "tag": {
-          "right": 120,
-          "top": 90,
-          "value": "200,000",
-          "label": "euros net, reported",
-          "cue": "200,000"
-        }
-      }
-    },
-    {
-      "id": "b08",
-      "accent": [
-        "100",
-        "30"
-      ],
-      "text": "So how does the vote work? 100 journalists, one from each of the top 100 national teams in the FIFA rankings. Each picks 10 players from a list of 30, in order.",
-      "visual": {
-        "type": "clip",
-        "shots": [
-          "kane_b"
-        ],
-        "bigcap": {
-          "top": 620,
-          "text": "*100* journalists|10 picks each, from 30",
-          "cue": "100"
-        }
-      }
-    },
-    {
-      "id": "b09",
-      "accent": [
-        "15",
-        "12",
-        "10"
-      ],
-      "text": "First place gets 15 points. Second gets 12. Third gets 10. Then 8, 7, 5, 4, 3, 2, and 1 point for tenth place.",
-      "visual": {
-        "type": "strip",
-        "img": "kane3",
-        "side": "left",
-        "lines": [
-          "1ST: 15",
-          "2ND: 12",
-          "3RD: 10"
-        ],
-        "cues": [
-          "First",
-          "Second",
-          "Third"
-        ]
-      }
-    },
-    {
-      "id": "b10",
-      "accent": [
-        "1,055",
-        "1,027",
-        "881"
-      ],
-      "text": "That produced the top ten. Kane, 1,055. Mbappé, 1,027. Yamal, 881. Rodri, 726. Messi, 612. Kvaratskhelia, 541. Dembélé, 418. Haaland, 378. Olise, 296. Fabián Ruiz, 201.",
-      "visual": {
-        "type": "seq",
-        "parts": [
-          {
-            "type": "trio",
-            "cues": [
-              "Kane",
-              "Mbapp",
-              "Yamal"
-            ],
-            "items": [
-              {
-                "kicker": "1ST",
-                "img": "kane3",
-                "value": "1,055",
-                "label": "Kane",
-                "hot": true
-              },
-              {
-                "kicker": "2ND",
-                "img": "mbappe1",
-                "value": "1,027",
-                "label": "Mbappé"
-              },
-              {
-                "kicker": "3RD",
-                "img": "yamal1",
-                "value": "881",
-                "label": "Yamal"
-              }
-            ]
-          },
-          {
-            "type": "clip",
-            "shots": [
-              "cgtn_b"
-            ],
-            "tag": {
-              "right": 120,
-              "top": 90,
-              "value": "726",
-              "label": "Rodri, 4th",
-              "cue": "726"
-            },
-            "from": "Rodri"
-          },
-          {
-            "type": "circle",
-            "img": "messi1",
-            "side": "left",
-            "tag": {
-              "value": "612",
-              "label": "Messi, 5th",
-              "cue": "612",
-              "right": 150,
-              "top": 150,
-              "size": 110
-            },
-            "from": "Messi"
-          },
-          {
-            "type": "clip",
-            "shots": [
-              "afp_a"
-            ],
-            "tag": {
-              "right": 120,
-              "top": 90,
-              "value": "541",
-              "label": "Kvaratskhelia, 6th",
-              "cue": "541"
-            },
-            "from": "Kvaratskhelia"
-          },
-          {
-            "type": "circle",
-            "img": "dembele2",
-            "side": "right",
-            "tag": {
-              "value": "418",
-              "label": "Dembélé, 7th",
-              "cue": "418",
-              "left": 140,
-              "top": 150,
-              "size": 110
-            },
-            "from": "Demb"
-          },
-          {
-            "type": "circle",
-            "img": "haaland1",
-            "side": "left",
-            "tag": {
-              "value": "378",
-              "label": "Haaland, 8th",
-              "cue": "378",
-              "right": 150,
-              "top": 150,
-              "size": 110
-            },
-            "from": "Haaland"
-          },
-          {
-            "type": "clip",
-            "shots": [
-              "afp_c"
-            ],
-            "tag": {
-              "right": 120,
-              "top": 90,
-              "value": "296",
-              "label": "Olise, 9th",
-              "cue": "296"
-            },
-            "from": "Olise"
-          }
-        ]
-      }
-    },
-    {
-      "id": "b11",
-      "accent": [
-        "28",
-        "30"
-      ],
-      "text": "Look at the top two again. 28 points. A first place is worth 15, so the whole race was closer than two first-place votes, which would be 30.",
-      "visual": {
-        "type": "strip",
-        "img": "mbappe1",
-        "side": "right",
-        "lines": [
-          "28 POINTS APART",
-          "TWO FIRST PLACES = 30"
-        ],
-        "cues": [
-          "28",
-          "two"
-        ]
-      }
-    },
-    {
-      "id": "b12",
-      "accent": [
-        "sixth",
-        "mistake"
-      ],
-      "text": "Then there is one juror. Dravko Rijec, a Croatian journalist at Sportske Novosti, has said he made a mistake. On his ballot, Harry Kane was only sixth.",
-      "visual": {
-        "type": "clip",
-        "shots": [
-          "kane_a"
-        ],
-        "tag": {
-          "right": 120,
-          "top": 90,
-          "value": "6TH",
-          "label": "Kane, on one ballot",
-          "cue": "sixth"
-        },
-        "bigcap": {
-          "top": 620,
-          "text": "One juror, *one mistake*",
-          "cue": "juror"
-        }
-      }
-    },
-    {
-      "id": "b13",
-      "accent": [
-        "mistake",
-        "responsibility"
-      ],
-      "text": "In his own words: I acknowledge my mistake and take responsibility for it, after I placed him only sixth on the list of the ten players I selected.",
-      "visual": {
-        "type": "clip",
-        "shots": [
-          "kane_c"
-        ],
-        "bigcap": {
-          "top": 590,
-          "text": "“I acknowledge my mistake and take responsibility for it.”",
-          "size": 54,
-          "src": "Statement by Dravko Rijec, Sportske Novosti",
-          "cue": "acknowledge"
-        }
-      }
-    },
-    {
-      "id": "b14",
-      "accent": [
-        "Yamal",
-        "third"
-      ],
-      "text": "He also left Lamine Yamal off his top ten completely, even though Yamal finished third overall. His explanation was that he gave too much weight to World Cup performances, and not enough to club form.",
-      "visual": {
-        "type": "circle",
-        "img": "yamal1",
-        "side": "right",
-        "tag": {
-          "value": "3RD",
-          "label": "overall",
-          "cue": "third",
-          "left": 140,
-          "top": 140,
-          "size": 110
-        },
-        "bigcap": {
-          "text": "Left off *his top ten*",
-          "pos": "left",
-          "top": 520,
-          "cue": "Yamal"
-        }
-      }
-    },
-    {
-      "id": "n05",
-      "accent": [
-        "25",
-        "June"
-      ],
-      "text": "The voting window ran from 3 August 2025 to 19 July 2026.",
-      "visual": {
-        "type": "clip",
-        "shots": [
-          "rm_b"
-        ],
-        "bigcap": {
-          "top": 620,
-          "text": "3 Aug 2025 – 19 Jul 2026",
-          "cue": "voting"
-        }
-      }
-    },
-    {
-      "id": "b15",
-      "accent": [
-        "10",
-        "15",
-        "5"
-      ],
-      "text": "Now the arithmetic. A first place is worth 15 points. A sixth place is worth 5. So on that one ballot, the gap between where Kane was and where he could have been is 10 points.",
-      "visual": {
-        "type": "clip",
-        "shots": [
-          "afp_c"
-        ],
-        "bigcap": {
-          "top": 560,
-          "text": "*15* for first|*5* for sixth|a gap of *10*",
-          "size": 70,
-          "cue": "15"
-        }
-      }
-    },
-    {
-      "id": "b16",
-      "accent": [
-        "28",
-        "100"
-      ],
-      "text": "None of the reports I read says the result was wrong. What they do show is a vote decided by 28 points, across 100 ballots, with one admitted mistake, a website that published several winners, and 12 accounts under suspicion.",
-      "visual": {
-        "type": "clip",
-        "shots": [
-          "afp_a"
-        ],
-        "bigcap": {
-          "top": 560,
-          "text": "*28* points. *100* ballots.|*1* mistake. *12* accounts.",
-          "size": 64,
-          "cue": "28"
-        }
-      }
-    },
-    {
-      "id": "b17",
-      "accent": [
-        "clean",
-        "?"
-      ],
-      "text": "So was the 2026 Ballon d'Or a clean vote? The investigation will decide. Until it does, all anyone can say is what was published, what was admitted, and what has not been proven.",
-      "visual": {
-        "type": "seq",
-        "parts": [
-          {
-            "type": "circle",
-            "imgs": [
-              "kane3",
-              "mbappe1"
-            ],
-            "bigcap": {
-              "text": "A *clean* vote?",
-              "pos": "center",
-              "top": 820,
-              "size": 90,
-              "cue": "clean"
-            }
-          },
-          {
-            "type": "clip",
-            "shots": [
-              "cgtn_b"
-            ],
-            "from": "investigation"
-          }
-        ]
-      }
+      "tag": {
+       "value": "28",
+       "label": "points apart",
+       "cue": "gap",
+       "right": 140,
+       "top": 150,
+       "size": 110
+      },
+      "from": "Kylian"
+     }
+    ]
+   }
+  },
+  {
+   "id": "b02",
+   "accent": [
+    "fifth",
+    "2001"
+   ],
+   "text": "Kane is the fifth Englishman to win the award. The last before him was Michael Owen, in 2001.",
+   "visual": {
+    "type": "circle",
+    "img": "trophy1",
+    "side": "left",
+    "bigcap": {
+     "text": "The *fifth* Englishman|Last: Owen, 2001",
+     "pos": "right",
+     "cue": "fifth"
     }
-  ]
+   }
+  },
+  {
+   "id": "b03",
+   "accent": [
+    "28",
+    "two"
+   ],
+   "text": "Hold that 28 for a second. A first place on a ballot is worth 15 points. So the whole race was closer than two first-place votes.",
+   "visual": {
+    "type": "strip",
+    "img": "mbappe1",
+    "side": "right",
+    "lines": [
+     "28 POINTS APART",
+     "TWO FIRST PLACES = 30"
+    ],
+    "cues": [
+     "28",
+     "two"
+    ]
+   }
+  },
+  {
+   "id": "b04",
+   "accent": [
+    "hours",
+    "Several"
+   ],
+   "text": "But the margin is not the strangest part of this story. On the day of the ceremony, hours before it started, the official Ballon d'Or website published articles naming a winner. Not one winner. Several.",
+   "visual": {
+    "type": "clip",
+    "shots": [
+     "bayern_b"
+    ],
+    "bigcap": {
+     "top": 580,
+     "text": "Articles *hours before*|the announcement",
+     "cue": "hours",
+     "size": 60
+    }
+   }
+  },
+  {
+   "id": "b05",
+   "accent": [
+    "9 November",
+    "complaint"
+   ],
+   "text": "Then, on 9 November, it was reported that France Football, the magazine that runs the award, had filed a complaint. French police were reported to be investigating suspicions about the vote.",
+   "visual": {
+    "type": "clip",
+    "shots": [
+     "cgtn_c"
+    ],
+    "tag": {
+     "right": 120,
+     "top": 90,
+     "value": "9 NOV",
+     "label": "France Football, reported",
+     "cue": "9"
+    },
+    "bigcap": {
+     "top": 620,
+     "text": "A *complaint*|and a police investigation",
+     "cue": "complaint"
+    }
+   }
+  },
+  {
+   "id": "b06",
+   "accent": [
+    "jurors",
+    "sixth"
+   ],
+   "text": "And one of the 100 jurors has admitted a mistake. On his ballot, Harry Kane was only sixth.",
+   "visual": {
+    "type": "strip",
+    "img": "kane3",
+    "side": "right",
+    "lines": [
+     "ONE OF 100 JURORS",
+     "KANE: SIXTH"
+    ],
+    "cues": [
+     "jurors",
+     "sixth"
+    ]
+   }
+  },
+  {
+   "id": "b07",
+   "accent": [
+    "proven",
+    "Rival Lines"
+   ],
+   "text": "This video goes through what was published, what was admitted, and what has not been proven. You're watching Rival Lines, and let's get right into it.",
+   "visual": {
+    "type": "clip",
+    "shots": [
+     "afp_b"
+    ],
+    "bigcap": {
+     "top": 620,
+     "text": "Published. Admitted.|*Not proven.*",
+     "cue": "proven"
+    }
+   }
+  },
+  {
+   "id": "b08",
+   "accent": [
+    "5:15",
+    "several hours"
+   ],
+   "text": "Go back to that day. Voting had closed in late September. On October 26, shortly after 5:15 in the afternoon, London time, articles started appearing on the official website. The ceremony, at the London Palladium, was still several hours away.",
+   "visual": {
+    "type": "clip",
+    "shots": [
+     "afp_a",
+     "cgtn_b"
+    ],
+    "tag": {
+     "right": 120,
+     "top": 90,
+     "value": "5:15 PM",
+     "label": "London, 26 Oct",
+     "cue": "5:15"
+    }
+   }
+  },
+  {
+   "id": "b09",
+   "accent": [
+    "three",
+    "Yamal"
+   ],
+   "text": "And the site did not name one winner. It published articles for Harry Kane. For Kylian Mbappé. For Lamine Yamal. One of them was headlined: Kylian Mbappé wins the 2026 Ballon d'Or thanks to his consistency at the highest levels.",
+   "visual": {
+    "type": "trio",
+    "cues": [
+     "Kane",
+     "Kylian",
+     "Lamine"
+    ],
+    "items": [
+     {
+      "kicker": "AN ARTICLE ON",
+      "img": "kane3",
+      "value": "KANE"
+     },
+     {
+      "kicker": "AN ARTICLE ON",
+      "img": "mbappe1",
+      "value": "MBAPPÉ"
+     },
+     {
+      "kicker": "AN ARTICLE ON",
+      "img": "yamal1",
+      "value": "YAMAL"
+     }
+    ]
+   }
+  },
+  {
+   "id": "b10",
+   "accent": [
+    "in advance",
+    "unclear"
+   ],
+   "text": "So what does that tell us? Only that articles existed before the winner was announced. One possible explanation, according to the reports, is that the organisers had prepared several articles in advance. The same reports say it is unclear how they went live.",
+   "visual": {
+    "type": "clip",
+    "shots": [
+     "sky_win"
+    ],
+    "bigcap": {
+     "top": 590,
+     "text": "“One possible explanation is that the organizers had prepared several articles in advance.”",
+     "size": 50,
+     "src": "As reported by beIN SPORTS, October 26",
+     "cue": "possible"
+    }
+   }
+  },
+  {
+   "id": "b11",
+   "accent": [
+    "100",
+    "30"
+   ],
+   "text": "Before the complaint, the machine. 100 journalists vote, one from each of the top 100 national teams in the FIFA rankings. Each picks 10 players from a list of 30, in order.",
+   "visual": {
+    "type": "clip",
+    "shots": [
+     "kane_b"
+    ],
+    "bigcap": {
+     "top": 620,
+     "text": "*100* journalists|10 picks each, from 30",
+     "cue": "100"
+    }
+   }
+  },
+  {
+   "id": "b12",
+   "accent": [
+    "15",
+    "12",
+    "10"
+   ],
+   "text": "First place gets 15 points. Second gets 12. Third gets 10. Then 8, 7, 5, 4, 3, 2, and 1 point for tenth place.",
+   "visual": {
+    "type": "strip",
+    "img": "kane3",
+    "side": "left",
+    "lines": [
+     "1ST: 15",
+     "2ND: 12",
+     "3RD: 10"
+    ],
+    "cues": [
+     "First",
+     "Second",
+     "Third"
+    ]
+   }
+  },
+  {
+   "id": "b13",
+   "accent": [
+    "1,500",
+    "70"
+   ],
+   "text": "So the most any player can get is 1,500 points. Kane's 1,055 is 70 percent of that.",
+   "visual": {
+    "type": "clip",
+    "shots": [
+     "cgtn_a"
+    ],
+    "bigcap": {
+     "top": 620,
+     "text": "*1,500* possible|Kane *1,055*",
+     "cue": "1,500"
+    }
+   }
+  },
+  {
+   "id": "b14",
+   "accent": [
+    "1,055",
+    "1,027",
+    "881"
+   ],
+   "text": "That produced the top ten. Kane, 1,055. Mbappé, 1,027. Yamal, 881. Rodri, 726. Messi, 612. Kvaratskhelia, 541. Dembélé, 418. Haaland, 378. Olise, 296. Fabián Ruiz, 201.",
+   "visual": {
+    "type": "seq",
+    "parts": [
+     {
+      "type": "trio",
+      "cues": [
+       "Kane",
+       "Mbapp",
+       "Yamal"
+      ],
+      "items": [
+       {
+        "kicker": "1ST",
+        "img": "kane3",
+        "value": "1,055",
+        "label": "Kane",
+        "hot": true
+       },
+       {
+        "kicker": "2ND",
+        "img": "mbappe1",
+        "value": "1,027",
+        "label": "Mbappé"
+       },
+       {
+        "kicker": "3RD",
+        "img": "yamal1",
+        "value": "881",
+        "label": "Yamal"
+       }
+      ]
+     },
+     {
+      "type": "clip",
+      "shots": [
+       "cgtn_b"
+      ],
+      "tag": {
+       "right": 120,
+       "top": 90,
+       "value": "726",
+       "label": "Rodri, 4th",
+       "cue": "726"
+      },
+      "from": "Rodri"
+     },
+     {
+      "type": "circle",
+      "img": "messi1",
+      "side": "left",
+      "tag": {
+       "value": "612",
+       "label": "Messi, 5th",
+       "cue": "612",
+       "right": 150,
+       "top": 150,
+       "size": 110
+      },
+      "from": "Messi"
+     },
+     {
+      "type": "clip",
+      "shots": [
+       "afp_a"
+      ],
+      "tag": {
+       "right": 120,
+       "top": 90,
+       "value": "541",
+       "label": "Kvaratskhelia, 6th",
+       "cue": "541"
+      },
+      "from": "Kvaratskhelia"
+     },
+     {
+      "type": "circle",
+      "img": "dembele2",
+      "side": "right",
+      "tag": {
+       "value": "418",
+       "label": "Dembélé, 7th",
+       "cue": "418",
+       "left": 140,
+       "top": 150,
+       "size": 110
+      },
+      "from": "Demb"
+     },
+     {
+      "type": "circle",
+      "img": "haaland1",
+      "side": "left",
+      "tag": {
+       "value": "378",
+       "label": "Haaland, 8th",
+       "cue": "378",
+       "right": 150,
+       "top": 150,
+       "size": 110
+      },
+      "from": "Haaland"
+     },
+     {
+      "type": "clip",
+      "shots": [
+       "afp_c"
+      ],
+      "tag": {
+       "right": 120,
+       "top": 90,
+       "value": "296",
+       "label": "Olise, 9th",
+       "cue": "296"
+      },
+      "from": "Olise"
+     }
+    ]
+   }
+  },
+  {
+   "id": "b15",
+   "accent": [
+    "12",
+    "predictions"
+   ],
+   "text": "Now back to the complaint. Investigators suspect that the owners of 12 accounts on a predictions platform had got hold of information that was not yet public.",
+   "visual": {
+    "type": "clip",
+    "shots": [
+     "cgtn_c@3"
+    ],
+    "tag": {
+     "right": 120,
+     "top": 90,
+     "value": "12",
+     "label": "accounts, predictions platform",
+     "cue": "12"
+    },
+    "bigcap": {
+     "top": 620,
+     "text": "France Football *filed a complaint*",
+     "cue": "Investigators"
+    }
+   }
+  },
+  {
+   "id": "b16",
+   "accent": [
+    "200,000",
+    "euros"
+   ],
+   "text": "Those accounts are reported to have made profits of nearly 200,000 euros net.",
+   "visual": {
+    "type": "clip",
+    "shots": [
+     "afp_b"
+    ],
+    "tag": {
+     "right": 120,
+     "top": 90,
+     "value": "200,000",
+     "label": "euros net, reported",
+     "cue": "200,000"
+    }
+   }
+  },
+  {
+   "id": "b17",
+   "accent": [
+    "suspicion",
+    "proven"
+   ],
+   "text": "Here is what that does not say. It is a suspicion. It has not been proven. The report I read names no juror and no player. The only confirmed fact in it is that France Football filed a complaint.",
+   "visual": {
+    "type": "clip",
+    "shots": [
+     "rm_a"
+    ],
+    "bigcap": {
+     "top": 620,
+     "text": "*Not proven*|No juror named|No player named",
+     "cue": "proven",
+     "size": 64
+    }
+   }
+  },
+  {
+   "id": "b18",
+   "accent": [
+    "sixth",
+    "mistake"
+   ],
+   "text": "Then there is the juror. Dravko Rijec, a Croatian journalist at Sportske Novosti, has said he made a mistake. On his ballot, Harry Kane was only sixth.",
+   "visual": {
+    "type": "clip",
+    "shots": [
+     "kane_a"
+    ],
+    "tag": {
+     "right": 120,
+     "top": 90,
+     "value": "6TH",
+     "label": "Kane, on one ballot",
+     "cue": "sixth"
+    },
+    "bigcap": {
+     "top": 620,
+     "text": "One juror, *one mistake*",
+     "cue": "juror"
+    }
+   }
+  },
+  {
+   "id": "b19",
+   "accent": [
+    "mistake",
+    "responsibility"
+   ],
+   "text": "In his own words: I acknowledge my mistake and take responsibility for it. He had placed Kane only sixth on the list of the ten players he selected.",
+   "visual": {
+    "type": "clip",
+    "shots": [
+     "kane_c"
+    ],
+    "bigcap": {
+     "top": 590,
+     "text": "“I acknowledge my mistake and take responsibility for it.”",
+     "size": 54,
+     "src": "Statement by Dravko Rijec, Sportske Novosti",
+     "cue": "acknowledge"
+    }
+   }
+  },
+  {
+   "id": "b20",
+   "accent": [
+    "Yamal",
+    "third"
+   ],
+   "text": "But this is what the ballot actually shows. His top three were Rodri, Haaland and Messi. He left Lamine Yamal off his ten completely, even though Yamal finished third overall.",
+   "visual": {
+    "type": "circle",
+    "img": "yamal1",
+    "side": "right",
+    "tag": {
+     "value": "3RD",
+     "label": "overall",
+     "cue": "third",
+     "left": 140,
+     "top": 140,
+     "size": 110
+    },
+    "bigcap": {
+     "text": "Left off *his top ten*",
+     "pos": "left",
+     "top": 520,
+     "cue": "Yamal"
+    }
+   }
+  },
+  {
+   "id": "b21",
+   "accent": [
+    "World Cup",
+    "semi-finals"
+   ],
+   "text": "His explanation was that he gave too much weight to World Cup performances, and not enough to club form. Kane scored six World Cup goals and added one assist, as England reached the semi-finals.",
+   "visual": {
+    "type": "clip",
+    "shots": [
+     "kane_c"
+    ],
+    "bigcap": {
+     "top": 620,
+     "text": "*6* World Cup goals|1 assist, semi-final",
+     "cue": "six"
+    }
+   }
+  },
+  {
+   "id": "b22",
+   "accent": [
+    "10",
+    "28"
+   ],
+   "text": "Now the arithmetic. A first place is worth 15 points. A sixth place is worth 5. So on that one ballot, the gap between where Kane was and where he could have been is 10 points. Ten points, in a race decided by 28.",
+   "visual": {
+    "type": "clip",
+    "shots": [
+     "afp_c"
+    ],
+    "bigcap": {
+     "top": 560,
+     "text": "*15* for first|*5* for sixth|a gap of *10*",
+     "size": 70,
+     "cue": "15"
+    }
+   }
+  },
+  {
+   "id": "b23",
+   "accent": [
+    "28",
+    "100"
+   ],
+   "text": "Which brings us back to that night in London. A vote decided by 28 points, across 100 ballots.",
+   "visual": {
+    "type": "clip",
+    "shots": [
+     "bayern_a@3"
+    ],
+    "bigcap": {
+     "top": 620,
+     "text": "*28* points|*100* ballots",
+     "cue": "28"
+    }
+   }
+  },
+  {
+   "id": "b24",
+   "accent": [
+    "mistake",
+    "12"
+   ],
+   "text": "One admitted mistake. One website that published several winners. And 12 accounts that are reported to be under suspicion.",
+   "visual": {
+    "type": "clip",
+    "shots": [
+     "rm_b"
+    ],
+    "bigcap": {
+     "top": 620,
+     "text": "*1* mistake|*1* website|*12* accounts",
+     "cue": "mistake",
+     "size": 64
+    }
+   }
+  },
+  {
+   "id": "b25",
+   "accent": [
+    "wrong",
+    "proven"
+   ],
+   "text": "None of the reports I read says the result was wrong. The investigation will decide what happened. Until it does, all anyone can say is what was published, what was admitted, and what has not been proven.",
+   "visual": {
+    "type": "clip",
+    "shots": [
+     "afp_a@3"
+    ],
+    "bigcap": {
+     "top": 580,
+     "text": "*Published.* *Admitted.*|*Not proven.*",
+     "cue": "published",
+     "size": 64
+    }
+   }
+  },
+  {
+   "id": "b26",
+   "accent": [
+    "clean",
+    "?"
+   ],
+   "text": "So was the 2026 Ballon d'Or a clean vote? Tell me what you think in the comments, and subscribe to Rival Lines.",
+   "visual": {
+    "type": "seq",
+    "parts": [
+     {
+      "type": "circle",
+      "imgs": [
+       "kane3",
+       "mbappe1"
+      ],
+      "bigcap": {
+       "text": "A *clean* vote?",
+       "pos": "center",
+       "top": 820,
+       "size": 90,
+       "cue": "clean"
+      }
+     },
+     {
+      "type": "clip",
+      "shots": [
+       "cgtn_b"
+      ],
+      "from": "Tell"
+     }
+    ]
+   }
+  }
+ ]
 }

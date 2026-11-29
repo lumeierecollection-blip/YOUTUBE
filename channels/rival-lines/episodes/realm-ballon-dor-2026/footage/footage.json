@@ -2,6 +2,117 @@
  "note": "Third-party YouTube footage, each trimmed to at most 8 seconds, with the sound removed, used with narration that comments on it. The owner and the date are shown on screen. Raw files are committed only in encrypted form (see scripts/footage-crypt.mjs); the .mp4 copies are gitignored.",
  "clips": [
   {
+   "id": "kane_q",
+   "file": "kane_q.mp4",
+   "w": 1280,
+   "h": 720,
+   "dur": 5.75,
+   "audio": true,
+   "source_video": "LiysaNUZpx0",
+   "url": "https://www.youtube.com/watch?v=LiysaNUZpx0",
+   "owner": "Sky Sports News",
+   "video_title": "Harry Kane's emotional 2026 Ballon d'Or winner's speech",
+   "upload_date": "2026-10-27",
+   "trim_start_s": 19.55,
+   "lower_name": "Harry Kane",
+   "lower_sub": "Ballon d'Or winner, after the ceremony, 26 Oct 2026 · Sky Sports News",
+   "words": [
+    {
+     "w": "It",
+     "t0": 0,
+     "t1": 0.16
+    },
+    {
+     "w": "was,",
+     "t0": 0.16,
+     "t1": 0.3
+    },
+    {
+     "w": "my",
+     "t0": 1.38,
+     "t1": 1.64
+    },
+    {
+     "w": "heart",
+     "t0": 1.64,
+     "t1": 1.86
+    },
+    {
+     "w": "was",
+     "t0": 1.86,
+     "t1": 2.04
+    },
+    {
+     "w": "beating",
+     "t0": 2.04,
+     "t1": 2.24
+    },
+    {
+     "w": "fast",
+     "t0": 2.24,
+     "t1": 2.56
+    },
+    {
+     "w": "and",
+     "t0": 2.56,
+     "t1": 2.76
+    },
+    {
+     "w": "I",
+     "t0": 2.76,
+     "t1": 2.96
+    },
+    {
+     "w": "was",
+     "t0": 2.96,
+     "t1": 3.5
+    },
+    {
+     "w": "just",
+     "t0": 3.5,
+     "t1": 3.96
+    },
+    {
+     "w": "hoping",
+     "t0": 3.96,
+     "t1": 4.22
+    },
+    {
+     "w": "that",
+     "t0": 4.22,
+     "t1": 4.54
+    },
+    {
+     "w": "he",
+     "t0": 4.54,
+     "t1": 4.94
+    },
+    {
+     "w": "would",
+     "t0": 4.94,
+     "t1": 5.06
+    },
+    {
+     "w": "say",
+     "t0": 5.06,
+     "t1": 5.22
+    },
+    {
+     "w": "my",
+     "t0": 5.22,
+     "t1": 5.38
+    },
+    {
+     "w": "name.",
+     "t0": 5.38,
+     "t1": 5.65
+    }
+   ],
+   "emph": [
+    "heart"
+   ]
+  },
+  {
    "id": "kane_a",
    "file": "kane_a.mp4",
    "w": 960,
