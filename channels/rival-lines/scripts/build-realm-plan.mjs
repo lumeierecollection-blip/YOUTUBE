@@ -63,7 +63,8 @@ if (quoteBeat) {
   if (!quoteClip || !quoteClip.audio || !Array.isArray(quoteClip.words)) throw new Error("quote clip needs audio:true and word timings in footage.json");
   pre = quoteClip.dur;
 }
-for (const b of timing.beats) { b.t0 += pre; b.words = b.words.map((w) => ({ ...w, t0: w.t0 + pre, t1: w.t1 + pre })); }
+// Word times in timing.json are relative to their own beat, so only the beat start moves by the pre-roll.
+for (const b of timing.beats) b.t0 += pre;
 const byId = Object.fromEntries(timing.beats.map((b) => [b.id, b]));
 const end = timing.duration + pre + 1.2;
 const scenes = narrBeats.map((b, i) => {
