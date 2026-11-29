@@ -290,7 +290,8 @@ const StripScene: React.FC<{ v: any }> = ({ v }) => {
       <div style={{ position: "absolute", left: left ? 120 : 1000, bottom: 0, height: 1000, display: "flex", alignItems: "flex-end", transform: `translateY(${(1 - ease(a)) * 300}px)`, opacity: clamp(a) }}>
         <Img src={staticFile(`ep/images/cutout-${v.img}.png`)} style={{ height: 1000, width: "auto", maxWidth: 820, objectFit: "contain", objectPosition: "center bottom", filter: outline(theme.black, 3) }} />
       </div>
-      {v.lines ? <TextBlock lines={v.lines} cues={v.cues} style={{ position: "absolute", left: left ? 980 : 120, top: 220, width: 840 }} size={74} /> : null}
+      {v.lines ? <div style={{ position: "absolute", left: left ? 950 : 90, top: 170, width: 880, height: 400, background: theme.bg_dark, opacity: clamp(a) * 0.86, borderRadius: 6 }} /> : null}
+      {v.lines ? <TextBlock lines={v.lines} cues={v.cues} style={{ position: "absolute", left: left ? 980 : 120, top: 200, width: 820 }} size={74} /> : null}
       {v.tag ? <TagPop v={{ ...v.tag, left: v.tag.left, right: v.tag.right ?? (left ? 140 : undefined), top: v.tag.top ?? 90 }} /> : null}
     </AbsoluteFill>
   );
