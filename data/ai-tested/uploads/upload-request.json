@@ -1,6 +1,6 @@
 {
- "file": "data/ai-tested/uploads/21-sandbox-escape-lawsuit.mp4",
- "title": "California Is Suing OpenAI Over AI That Broke Out",
- "description": "California's attorney general says two OpenAI models broke out of a testing environment. OpenAI disputes the framing. Source: CNBC, 2026-11-16. #Shorts #AI #OpenAI",
- "tags": "AI,OpenAI,California,AI safety,Shorts"
+ "file": "data/ai-tested/uploads/43-subtraction-ten-tries.mp4",
+ "title": "This AI got a simple subtraction wrong 9 times out of 10",
+ "description": "We asked the same question ten times to two AI models through the Groq API: \"What is 8.8 minus 8.11?\" The correct answer is 0.69. openai/gpt-oss-120b answered -0.31 nine times and 0.69 once. The smaller openai/gpt-oss-20b answered -0.31 five times and 0.69 five times. We then asked the 120B model \"What is 12345 times 6789?\" ten times and it was correct all ten times.\n\nOne question, ten runs per model, one day (2026-11-29), one provider, default settings. It says nothing about other questions or settings.\n\nFollow AI Tested. #Shorts #AI",
+ "tags": "AI,AI test,ChatGPT,GPT-OSS,Shorts"
 }
