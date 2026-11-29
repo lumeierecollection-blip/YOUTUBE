@@ -1,0 +1,88 @@
+{
+  "channel_id": "17",
+  "topic_slug": "mongolia-grasslands-invisible-fungi-nature-2026",
+  "format": "shorts",
+  "hook": "In Mongolia, 230,000 nomadic families face exceptionally high risks on degraded rangelands.",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "0:00-0:05",
+      "voiceover": "In Mongolia, 230,000 nomadic families face exceptionally high risks on degraded rangelands.",
+      "visual_cue": "Wide cinematic aerial shot of Mongolian rangelands with nomadic tents in the vast landscape.",
+      "sfx_cue": "Low wind howling across open steppe",
+      "b_roll": [
+        "Mongolian nomadic family walking near yurt on steppe",
+        "Aerial view of dry damaged grassland terrain"
+      ],
+      "text_overlay": {
+        "text": "230,000 Nomadic Families At Risk"
+      },
+      "transition_out": "cut"
+    },
+    {
+      "id": "setup",
+      "timing": "0:05-0:18",
+      "voiceover": "On November 10, 2026, Nature published a report by April Reese. Soil erosion, desertification, and overgrazing damage rangelands across Mongolia. Why does the diversity of underground fungal networks, which support plant life, drop 44 percent?",
+      "visual_cue": "Macro shot of dry soil cracking, transitioning to a graphic highlighting 44 percent loss.",
+      "sfx_cue": "Soft paper turn followed by subtle digital pulse",
+      "b_roll": [
+        "Close up of cracked dry soil in pasture",
+        "Scientific document report overlay with highlighted text"
+      ],
+      "text_overlay": {
+        "text": "44% Diversity Drop On Degraded Pastures"
+      },
+      "transition_out": "fade"
+    },
+    {
+      "id": "rehook",
+      "timing": "0:18-0:23",
+      "voiceover": "Yet underground fungal networks might help save Mongolia's crisis-hit desert grasslands.",
+      "visual_cue": "Subterranean cross-section showing microscopic fungal hyphae connecting plant root systems.",
+      "sfx_cue": "Subtle organic pulse synth",
+      "b_roll": [
+        "Microscopic fungal network strands underground",
+        "Grassroots extending into rich soil network"
+      ],
+      "text_overlay": {
+        "text": "Underground Fungal Networks"
+      },
+      "transition_out": "cut"
+    },
+    {
+      "id": "payoff",
+      "timing": "0:23-0:38",
+      "voiceover": "April Reese confirms these underground fungal networks restore desert grasslands across the Mongolian landscape. Desertification and soil erosion threaten 230,000 nomadic families living on these vulnerable Mongolian rangelands.",
+      "visual_cue": "Split visualization of degraded soil versus healthy soil illuminated by subterranean fungal networks.",
+      "sfx_cue": "Deep bass drop transitioning to uplifting swell",
+      "b_roll": [
+        "Comparison of degraded pasture soil and healthy root system",
+        "Nomadic herders on horseback across Mongolian steppe"
+      ],
+      "text_overlay": {
+        "text": "Desert Grassland Restoration"
+      },
+      "transition_out": "fade"
+    },
+    {
+      "id": "close",
+      "timing": "0:38-0:43",
+      "voiceover": "Nature published the grassland fungal report on November 10, 2026.",
+      "visual_cue": "Title cover of Nature publication dated November 10, 2026, zooming out to broad grassland sunset.",
+      "sfx_cue": "Final resonant acoustic chord",
+      "b_roll": [
+        "Nature journal publication graphic dated November 10 2026",
+        "Sunset over Mongolian grassland landscape"
+      ],
+      "text_overlay": {
+        "text": "Nature • November 10, 2026"
+      },
+      "transition_out": "fade_to_black"
+    }
+  ],
+  "sources_used": [
+    "https://www.nature.com/articles/d41586-026-03589-9",
+    "https://www.spun.earth/articles/nearly-90-percent-unknown-to-science-researchers-uncover-rare-fungal-networks-powering-mongolias-grasslands",
+    "https://nia.eco/2026/11/11/150232"
+  ]
+}

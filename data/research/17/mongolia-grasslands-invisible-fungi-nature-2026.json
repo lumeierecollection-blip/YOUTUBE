@@ -1,0 +1,57 @@
+{
+  "topic_slug": "mongolia-grasslands-invisible-fungi-nature-2026",
+  "strongest_angle": "Investigating how underground mycorrhizal fungal networks and rising temperatures impact Mongolian grasslands, based on a November 2026 Nature report examining plant biodiversity and degraded land revival.",
+  "key_facts": [
+    {
+      "fact": "On November 10, 2026, Nature published a report by April Reese detailing how underground fungal networks might help save Mongolia's crisis-hit desert grasslands.",
+      "source_url": "https://www.nature.com/articles/d41586-026-03589-9",
+      "source_name": "Nature",
+      "confidence": "high"
+    },
+    {
+      "fact": "In Mongolia, 230,000 nomadic families face exceptionally high risks as desertification, soil erosion, and overgrazing damage rangelands.",
+      "source_url": "https://www.spun.earth/articles/nearly-90-percent-unknown-to-science-researchers-uncover-rare-fungal-networks-powering-mongolias-grasslands",
+      "source_name": "SPUN",
+      "confidence": "high"
+    },
+    {
+      "fact": "According to a November 2026 report cited by NIA Ekologia based on Nature, mycorrhizal fungal diversity on degraded pastures in Mongolia drops by at least 44 percent.",
+      "source_url": "https://nia.eco/2026/11/11/150232",
+      "source_name": "NIA Ekologia",
+      "confidence": "medium"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Nomadic families facing risks in Mongolia",
+      "value": 230000,
+      "unit": "families",
+      "source_url": "https://www.spun.earth/articles/nearly-90-percent-unknown-to-science-researchers-uncover-rare-fungal-networks-powering-mongolias-grasslands"
+    },
+    {
+      "label": "Reduction in mycorrhizal fungi diversity on degraded pastures",
+      "value": 44,
+      "unit": "percent",
+      "source_url": "https://nia.eco/2026/11/11/150232"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Mongolia",
+      "kind": "place"
+    },
+    {
+      "name": "April Reese",
+      "kind": "person"
+    },
+    {
+      "name": "Nature",
+      "kind": "organization"
+    },
+    {
+      "name": "Society for the Protection of Underground Networks",
+      "kind": "organization"
+    }
+  ]
+}
