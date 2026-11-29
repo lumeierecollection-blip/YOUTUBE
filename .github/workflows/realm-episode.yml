@@ -3,7 +3,7 @@ name: Rival Lines Realm episodes
 # The Football Realm-style episodes (channels/rival-lines/episodes/realm-*). Same branch trigger as rival-lines-episode.yml, its own
 # concurrency group, so a push for one does not cancel a render of the other. Stills, thumbnails and the gate run on every push.
 # The full videos render only when the head commit message contains "[render-realm]". Nothing is uploaded unless it also
-# contains "[upload-realm]" (private only, scripts/upload-private.mjs fixes the privacy status).
+# contains "[upload-realm]" and "upload-ep:<episode folder>" naming the one episode to upload (private only, scripts/upload-private.mjs fixes the privacy status).
 on:
   push:
     branches: [render/short-26-rewrite]
@@ -170,7 +170,7 @@ jobs:
         working-directory: channels/rival-lines/render
         run: MODE=thumbs node render.mjs ../episodes/${{ matrix.ep }}
       - name: Upload to YouTube as private (only when the commit message contains [upload-realm])
-        if: ${{ contains(github.event.head_commit.message, '[upload-realm]') }}
+        if: ${{ contains(github.event.head_commit.message, '[upload-realm]') && contains(github.event.head_commit.message, format('upload-ep:{0}', matrix.ep)) }}
         env:
           YT_CLIENT_ID: ${{ secrets.CHANNEL_04_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.CHANNEL_04_CLIENT_SECRET }}
