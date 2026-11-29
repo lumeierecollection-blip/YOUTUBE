@@ -1,0 +1,23 @@
+{
+ "id": "43",
+ "note": "Own measurement, not a news item. Every number comes from data/ai-tested/tests/2026-11-29-groq.json, produced by scripts/ai-consistency-test.mjs in GitHub Actions run 46295909995 on 2026-11-29. Raw answers are kept. The cards are generated from that file by data/ai-tested/tests/make-cards-43.py.",
+ "sources": [
+  {
+   "url": "data/ai-tested/tests/2026-11-29-groq.json",
+   "fetched": true,
+   "note": "Raw answers of every run. Questions were sent one at a time to the Groq chat completions API with no system prompt and default sampling settings."
+  },
+  {
+   "url": "https://primer.style/octicons",
+   "fetched": true,
+   "note": "Octicons (MIT): alert, server, question, calendar. The check and x icons are drawn for this video."
+  }
+ ],
+ "facts": [
+  { "id": "f1", "claim": "openai/gpt-oss-120b answered the question 'What is 8.8 minus 8.11?' with -0.31 in 9 of 10 runs. The correct answer, 0.69, came once.", "verbatim_support": "sub question, model openai/gpt-oss-120b: answers -0.31 x9, 0.69 x1", "url": "data/ai-tested/tests/2026-11-29-groq.json" },
+  { "id": "f2", "claim": "openai/gpt-oss-20b gave the wrong answer (-0.31) in 5 of 10 runs and 0.69 in the other 5.", "verbatim_support": "sub question, model openai/gpt-oss-20b: answers 0.69 x5, -0.31 x5", "url": "data/ai-tested/tests/2026-11-29-groq.json" },
+  { "id": "f3", "claim": "openai/gpt-oss-120b answered 12345 times 6789 correctly (83810205) in 10 of 10 runs.", "verbatim_support": "mult question, model openai/gpt-oss-120b: 83810205 x10", "url": "data/ai-tested/tests/2026-11-29-groq.json" },
+  { "id": "f4", "claim": "8.8 minus 8.11 equals 0.69 and 12345 times 6789 equals 83,810,205.", "verbatim_support": "Arithmetic, checked by hand and by the test script's expected values.", "url": "data/ai-tested/tests/2026-11-29-groq.json" }
+ ],
+ "limits": "One question, one provider, one day, ten runs per model. The result says these two models were unreliable on this question on this day through this API. It says nothing about other models, other questions or other settings, and the video says 'ten runs each, on Groq'. The same run gave other Groq models different results on other questions, which the video does not cover."
+}

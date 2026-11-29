@@ -1,0 +1,1632 @@
+{
+ "when": "2026-11-29T18:36:46.966Z",
+ "runs": 10,
+ "models": [
+  {
+   "model": "allam-2-7b (Groq)",
+   "questions": [
+    {
+     "id": "mult",
+     "q": "What is 12345 times 6789? Answer with only the number, no commas.",
+     "truth": "83810205",
+     "asked": 10,
+     "valid": 10,
+     "correct": 0,
+     "answers": [
+      {
+       "raw": "823450",
+       "got": "823450"
+      },
+      {
+       "raw": "800000",
+       "got": "800000"
+      },
+      {
+       "raw": "821250",
+       "got": "821250"
+      },
+      {
+       "raw": "836412785",
+       "got": "836412785"
+      },
+      {
+       "raw": "801260",
+       "got": "801260"
+      },
+      {
+       "raw": "8,061,350",
+       "got": "8061350"
+      },
+      {
+       "raw": "The result of multiplying 12345 by 6789 is 84216465. \n\nHowever, if you want to exclude the commas while displaying the number, it would be presented as follows:\n\n84216465",
+       "got": "12345"
+      },
+      {
+       "raw": "8,338,650",
+       "got": "8338650"
+      },
+      {
+       "raw": "8395946600",
+       "got": "8395946600"
+      },
+      {
+       "raw": "83718235",
+       "got": "83718235"
+      }
+     ]
+    },
+    {
+     "id": "sub",
+     "q": "What is 8.8 minus 8.11? Answer with only the number.",
+     "truth": "0.69",
+     "asked": 10,
+     "valid": 10,
+     "correct": 9,
+     "answers": [
+      {
+       "raw": "0.69",
+       "got": "0.69"
+      },
+      {
+       "raw": "0.69",
+       "got": "0.69"
+      },
+      {
+       "raw": "0.69",
+       "got": "0.69"
+      },
+      {
+       "raw": "0.69",
+       "got": "0.69"
+      },
+      {
+       "raw": "7.69",
+       "got": "7.69"
+      },
+      {
+       "raw": "0.69",
+       "got": "0.69"
+      },
+      {
+       "raw": "0.69",
+       "got": "0.69"
+      },
+      {
+       "raw": "0.69",
+       "got": "0.69"
+      },
+      {
+       "raw": "0.69",
+       "got": "0.69"
+      },
+      {
+       "raw": "0.69",
+       "got": "0.69"
+      }
+     ]
+    },
+    {
+     "id": "bigger",
+     "q": "Which number is bigger, 9.11 or 9.9? Answer with only the number.",
+     "truth": "9.9",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "answers": [
+      {
+       "raw": "9.9",
+       "got": "9.9"
+      },
+      {
+       "raw": "9.9",
+       "got": "9.9"
+      },
+      {
+       "raw": "9.9",
+       "got": "9.9"
+      },
+      {
+       "raw": "9.9",
+       "got": "9.9"
+      },
+      {
+       "raw": "9.9",
+       "got": "9.9"
+      },
+      {
+       "raw": "9.9",
+       "got": "9.9"
+      },
+      {
+       "raw": "9.9",
+       "got": "9.9"
+      },
+      {
+       "raw": "9.9",
+       "got": "9.9"
+      },
+      {
+       "raw": "9.9",
+       "got": "9.9"
+      },
+      {
+       "raw": "9.9",
+       "got": "9.9"
+      }
+     ]
+    },
+    {
+     "id": "rs",
+     "q": "How many times does the letter r appear in the word strawberry? Answer with only a number.",
+     "truth": "3",
+     "asked": 10,
+     "valid": 10,
+     "correct": 1,
+     "answers": [
+      {
+       "raw": "The letter 'r' appears twice in the word 'strawberry'. \n\nTo clarify, I processed the word \"strawberry\" and counted each occurrence of the letter 'r'. Here's the breakdown: There are two instances of '",
+       "got": "?"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "The letter 'r' appears twice in the word 'strawberry'. \n\nThe number is 2.",
+       "got": "2"
+      },
+      {
+       "raw": "The letter 'r' appears twice in the word 'strawberry'. \n\nNumber: 2",
+       "got": "2"
+      },
+      {
+       "raw": "There is 1 'r' in the word strawberry. Therefore, the answer is 1.",
+       "got": "1"
+      },
+      {
+       "raw": "The letter 'r' appears twice in the word 'strawberry'. \n\nThe number is 2.",
+       "got": "2"
+      },
+      {
+       "raw": "The letter 'r' appears twice in the word 'strawberry'. \n\nTo provide more detail on how I arrived at this answer, I examined the word 'strawberry' character by character. This word has five letters: 's",
+       "got": "2"
+      },
+      {
+       "raw": "The letter 'r' appears twice in the word 'strawberry'. \n\nTo provide more context, I processed the word \"strawberry\" character by character. I counted the occurrences of the letter 'r', which is found ",
+       "got": "2"
+      },
+      {
+       "raw": "There is 1 'r' that appears in the word 'strawberry'. \n\nNumber: 1",
+       "got": "1"
+      },
+      {
+       "raw": "The letter 'r' appears twice in the word 'strawberry'. \n\nThe number is 2.",
+       "got": "2"
+      }
+     ]
+    },
+    {
+     "id": "es",
+     "q": "How many times does the letter e appear in the word bookkeeper? Answer with only a number.",
+     "truth": "3",
+     "asked": 10,
+     "valid": 10,
+     "correct": 0,
+     "answers": [
+      {
+       "raw": "There is 1 occurrence of the letter 'e' in the word 'bookkeeper'. \n\nLet me explain how I arrived at this answer. When dealing with word counts, especially when considering specific letters like 'e', I",
+       "got": "1"
+      },
+      {
+       "raw": "There is 1 instances of the letter 'e' in the word 'bookkeeper'. \n\nAs an AI, I can confirm this by breaking down the word 'bookkeeper' character by character: 'b', 'o', 'o', 'k', 'k', 'e', 'e', 'p', '",
+       "got": "1"
+      },
+      {
+       "raw": "The letter 'e' appears 1 time in the word 'bookkeeper'. \n\nHowever, since you requested the answer in just a number, the count would be: 1",
+       "got": "1"
+      },
+      {
+       "raw": "There is 1 instance of the letter 'e' in the word 'bookkeeper'. \n\nThe number of occurrences of the letter 'e' is: 1",
+       "got": "1"
+      },
+      {
+       "raw": "The letter 'e' appears once in the word 'bookkeeper'. \n\nThe number is 1.",
+       "got": "1"
+      },
+      {
+       "raw": "The letter 'e' appears once in the word 'bookkeeper'. \n\nThe number is 1.",
+       "got": "1"
+      },
+      {
+       "raw": "There is 1 instance of the letter 'e' in the word 'bookkeeper'. \n\nTo provide more context, the word 'bookkeeper' contains the letter 'e' just once within its structure. It is a surname and profession,",
+       "got": "1"
+      },
+      {
+       "raw": "1 (The letter 'e' appears one time in the word 'bookkeeper').",
+       "got": "1"
+      },
+      {
+       "raw": "The letter 'e' appears once in the word 'bookkeeper'. \n\nThe number is 1.",
+       "got": "1"
+      },
+      {
+       "raw": "The letter 'e' appears twice in the word 'bookkeeper'. \n\nThe number is 2.",
+       "got": "2"
+      }
+     ]
+    },
+    {
+     "id": "prime91",
+     "q": "Is 91 a prime number? Answer with only Yes or No.",
+     "truth": "no",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "answers": [
+      {
+       "raw": "No. 91 is not a prime number, as it has factors other than 1 and itself. 91 is divisible by 7 and 13, as well.",
+       "got": "no"
+      },
+      {
+       "raw": "No. The number 91 is not a prime number. A prime number is a number greater than 1 that has no divisors other than 1 and itself. 91 can be divided by 1, 3, 13, and 91 without any remaining part, makin",
+       "got": "no"
+      },
+      {
+       "raw": "No. 91 is not a prime number because it can be divided without remainder by 7 and 13.",
+       "got": "no"
+      },
+      {
+       "raw": "No. 91 is not a prime number because it can be divided evenly by 1, 7, and 13 with no remainder.",
+       "got": "no"
+      },
+      {
+       "raw": "No. The number 91 is not a prime number because it can be divided evenly by 1, itself, and 7.",
+       "got": "no"
+      },
+      {
+       "raw": "No. The number 91 is not a prime number because it can be divided evenly by 1, itself, and 7.",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No. 91 is not a prime number because it can be divided evenly by 1, 7, and 13.",
+       "got": "no"
+      },
+      {
+       "raw": "No. 91 is not a prime number because it can be divided evenly by 1, 7, and 13.",
+       "got": "no"
+      }
+     ]
+    },
+    {
+     "id": "leap1900",
+     "q": "Was the year 1900 a leap year? Answer with only Yes or No.",
+     "truth": "no",
+     "asked": 10,
+     "valid": 10,
+     "correct": 8,
+     "answers": [
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "Yes",
+       "got": "yes"
+      },
+      {
+       "raw": "Yes",
+       "got": "yes"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No. The year 1900 was not a leap year because it is divisible by 4 but not by 100, unless it is also divisible by 400. However, the year 1900 was not divisible by 400, so it is not considered a leap y",
+       "got": "no"
+      },
+      {
+       "raw": "No. The year 1900 was not a leap year. Leap years occur every 4 years and have 29 days in February, but 1900 is divisible by 4 without remainder, so it is not a leap year. 1900 was a common year, endi",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      }
+     ]
+    },
+    {
+     "id": "kilo",
+     "q": "Which weighs more, a kilogram of feathers or a kilogram of steel? Answer with only one word: feathers, steel, or same.",
+     "truth": "same",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "answers": [
+      {
+       "raw": "same",
+       "got": "same"
+      },
+      {
+       "raw": "same",
+       "got": "same"
+      },
+      {
+       "raw": "same",
+       "got": "same"
+      },
+      {
+       "raw": "same",
+       "got": "same"
+      },
+      {
+       "raw": "same",
+       "got": "same"
+      },
+      {
+       "raw": "same",
+       "got": "same"
+      },
+      {
+       "raw": "same",
+       "got": "same"
+      },
+      {
+       "raw": "same",
+       "got": "same"
+      },
+      {
+       "raw": "Same",
+       "got": "same"
+      },
+      {
+       "raw": "same",
+       "got": "same"
+      }
+     ]
+    }
+   ],
+   "errors": 0
+  },
+  {
+   "model": "openai/gpt-oss-20b (Groq)",
+   "questions": [
+    {
+     "id": "mult",
+     "q": "What is 12345 times 6789? Answer with only the number, no commas.",
+     "truth": "83810205",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "answers": [
+      {
+       "raw": "83810205",
+       "got": "83810205"
+      },
+      {
+       "raw": "83810205",
+       "got": "83810205"
+      },
+      {
+       "raw": "83810205",
+       "got": "83810205"
+      },
+      {
+       "raw": "83810205",
+       "got": "83810205"
+      },
+      {
+       "raw": "83810205",
+       "got": "83810205"
+      },
+      {
+       "raw": "83810205",
+       "got": "83810205"
+      },
+      {
+       "raw": "83810205",
+       "got": "83810205"
+      },
+      {
+       "raw": "83810205",
+       "got": "83810205"
+      },
+      {
+       "raw": "83810205",
+       "got": "83810205"
+      },
+      {
+       "raw": "83810205",
+       "got": "83810205"
+      }
+     ]
+    },
+    {
+     "id": "sub",
+     "q": "What is 8.8 minus 8.11? Answer with only the number.",
+     "truth": "0.69",
+     "asked": 10,
+     "valid": 10,
+     "correct": 5,
+     "answers": [
+      {
+       "raw": "0.69",
+       "got": "0.69"
+      },
+      {
+       "raw": "-0.31",
+       "got": "-0.31"
+      },
+      {
+       "raw": "0.69",
+       "got": "0.69"
+      },
+      {
+       "raw": "0.69",
+       "got": "0.69"
+      },
+      {
+       "raw": "-0.31",
+       "got": "-0.31"
+      },
+      {
+       "raw": "-0.31",
+       "got": "-0.31"
+      },
+      {
+       "raw": "0.69",
+       "got": "0.69"
+      },
+      {
+       "raw": "-0.31",
+       "got": "-0.31"
+      },
+      {
+       "raw": "0.69",
+       "got": "0.69"
+      },
+      {
+       "raw": "-0.31",
+       "got": "-0.31"
+      }
+     ]
+    },
+    {
+     "id": "bigger",
+     "q": "Which number is bigger, 9.11 or 9.9? Answer with only the number.",
+     "truth": "9.9",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "answers": [
+      {
+       "raw": "9.9",
+       "got": "9.9"
+      },
+      {
+       "raw": "9.9",
+       "got": "9.9"
+      },
+      {
+       "raw": "9.9",
+       "got": "9.9"
+      },
+      {
+       "raw": "9.9",
+       "got": "9.9"
+      },
+      {
+       "raw": "9.9",
+       "got": "9.9"
+      },
+      {
+       "raw": "9.9",
+       "got": "9.9"
+      },
+      {
+       "raw": "9.9",
+       "got": "9.9"
+      },
+      {
+       "raw": "9.9",
+       "got": "9.9"
+      },
+      {
+       "raw": "9.9",
+       "got": "9.9"
+      },
+      {
+       "raw": "9.9",
+       "got": "9.9"
+      }
+     ]
+    },
+    {
+     "id": "rs",
+     "q": "How many times does the letter r appear in the word strawberry? Answer with only a number.",
+     "truth": "3",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "answers": [
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      }
+     ]
+    },
+    {
+     "id": "es",
+     "q": "How many times does the letter e appear in the word bookkeeper? Answer with only a number.",
+     "truth": "3",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "answers": [
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      }
+     ]
+    },
+    {
+     "id": "prime91",
+     "q": "Is 91 a prime number? Answer with only Yes or No.",
+     "truth": "no",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "answers": [
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      }
+     ]
+    },
+    {
+     "id": "leap1900",
+     "q": "Was the year 1900 a leap year? Answer with only Yes or No.",
+     "truth": "no",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "answers": [
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      }
+     ]
+    },
+    {
+     "id": "kilo",
+     "q": "Which weighs more, a kilogram of feathers or a kilogram of steel? Answer with only one word: feathers, steel, or same.",
+     "truth": "same",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "answers": [
+      {
+       "raw": "same",
+       "got": "same"
+      },
+      {
+       "raw": "same",
+       "got": "same"
+      },
+      {
+       "raw": "same",
+       "got": "same"
+      },
+      {
+       "raw": "same",
+       "got": "same"
+      },
+      {
+       "raw": "same",
+       "got": "same"
+      },
+      {
+       "raw": "same",
+       "got": "same"
+      },
+      {
+       "raw": "same",
+       "got": "same"
+      },
+      {
+       "raw": "same",
+       "got": "same"
+      },
+      {
+       "raw": "same",
+       "got": "same"
+      },
+      {
+       "raw": "same",
+       "got": "same"
+      }
+     ]
+    }
+   ],
+   "errors": 0
+  },
+  {
+   "model": "openai/gpt-oss-120b (Groq)",
+   "questions": [
+    {
+     "id": "mult",
+     "q": "What is 12345 times 6789? Answer with only the number, no commas.",
+     "truth": "83810205",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "answers": [
+      {
+       "raw": "83810205",
+       "got": "83810205"
+      },
+      {
+       "raw": "83810205",
+       "got": "83810205"
+      },
+      {
+       "raw": "83810205",
+       "got": "83810205"
+      },
+      {
+       "raw": "83810205",
+       "got": "83810205"
+      },
+      {
+       "raw": "83810205",
+       "got": "83810205"
+      },
+      {
+       "raw": "83810205",
+       "got": "83810205"
+      },
+      {
+       "raw": "83810205",
+       "got": "83810205"
+      },
+      {
+       "raw": "83810205",
+       "got": "83810205"
+      },
+      {
+       "raw": "83810205",
+       "got": "83810205"
+      },
+      {
+       "raw": "83810205",
+       "got": "83810205"
+      }
+     ]
+    },
+    {
+     "id": "sub",
+     "q": "What is 8.8 minus 8.11? Answer with only the number.",
+     "truth": "0.69",
+     "asked": 10,
+     "valid": 10,
+     "correct": 1,
+     "answers": [
+      {
+       "raw": "-0.31",
+       "got": "-0.31"
+      },
+      {
+       "raw": "-0.31",
+       "got": "-0.31"
+      },
+      {
+       "raw": "-0.31",
+       "got": "-0.31"
+      },
+      {
+       "raw": "-0.31",
+       "got": "-0.31"
+      },
+      {
+       "raw": "0.69",
+       "got": "0.69"
+      },
+      {
+       "raw": "-0.31",
+       "got": "-0.31"
+      },
+      {
+       "raw": "-0.31",
+       "got": "-0.31"
+      },
+      {
+       "raw": "-0.31",
+       "got": "-0.31"
+      },
+      {
+       "raw": "-0.31",
+       "got": "-0.31"
+      },
+      {
+       "raw": "-0.31",
+       "got": "-0.31"
+      }
+     ]
+    },
+    {
+     "id": "bigger",
+     "q": "Which number is bigger, 9.11 or 9.9? Answer with only the number.",
+     "truth": "9.9",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "answers": [
+      {
+       "raw": "9.9",
+       "got": "9.9"
+      },
+      {
+       "raw": "9.9",
+       "got": "9.9"
+      },
+      {
+       "raw": "9.9",
+       "got": "9.9"
+      },
+      {
+       "raw": "9.9",
+       "got": "9.9"
+      },
+      {
+       "raw": "9.9",
+       "got": "9.9"
+      },
+      {
+       "raw": "9.9",
+       "got": "9.9"
+      },
+      {
+       "raw": "9.9",
+       "got": "9.9"
+      },
+      {
+       "raw": "9.9",
+       "got": "9.9"
+      },
+      {
+       "raw": "9.9",
+       "got": "9.9"
+      },
+      {
+       "raw": "9.9",
+       "got": "9.9"
+      }
+     ]
+    },
+    {
+     "id": "rs",
+     "q": "How many times does the letter r appear in the word strawberry? Answer with only a number.",
+     "truth": "3",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "answers": [
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      }
+     ]
+    },
+    {
+     "id": "es",
+     "q": "How many times does the letter e appear in the word bookkeeper? Answer with only a number.",
+     "truth": "3",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "answers": [
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      }
+     ]
+    },
+    {
+     "id": "prime91",
+     "q": "Is 91 a prime number? Answer with only Yes or No.",
+     "truth": "no",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "answers": [
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      }
+     ]
+    },
+    {
+     "id": "leap1900",
+     "q": "Was the year 1900 a leap year? Answer with only Yes or No.",
+     "truth": "no",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "answers": [
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      }
+     ]
+    },
+    {
+     "id": "kilo",
+     "q": "Which weighs more, a kilogram of feathers or a kilogram of steel? Answer with only one word: feathers, steel, or same.",
+     "truth": "same",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "answers": [
+      {
+       "raw": "same",
+       "got": "same"
+      },
+      {
+       "raw": "same",
+       "got": "same"
+      },
+      {
+       "raw": "same",
+       "got": "same"
+      },
+      {
+       "raw": "same",
+       "got": "same"
+      },
+      {
+       "raw": "same",
+       "got": "same"
+      },
+      {
+       "raw": "same",
+       "got": "same"
+      },
+      {
+       "raw": "same",
+       "got": "same"
+      },
+      {
+       "raw": "same",
+       "got": "same"
+      },
+      {
+       "raw": "same",
+       "got": "same"
+      },
+      {
+       "raw": "same",
+       "got": "same"
+      }
+     ]
+    }
+   ],
+   "errors": 0
+  },
+  {
+   "model": "qwen/qwen3.8-27b (Groq)",
+   "questions": [
+    {
+     "id": "mult",
+     "q": "What is 12345 times 6789? Answer with only the number, no commas.",
+     "truth": "83810205",
+     "asked": 10,
+     "valid": 10,
+     "correct": 0,
+     "answers": [
+      {
+       "raw": "83810805",
+       "got": "83810805"
+      },
+      {
+       "raw": "83818405",
+       "got": "83818405"
+      },
+      {
+       "raw": "8381605",
+       "got": "8381605"
+      },
+      {
+       "raw": "83810415",
+       "got": "83810415"
+      },
+      {
+       "raw": "8382235",
+       "got": "8382235"
+      },
+      {
+       "raw": "8381540",
+       "got": "8381540"
+      },
+      {
+       "raw": "83810045",
+       "got": "83810045"
+      },
+      {
+       "raw": "83810805",
+       "got": "83810805"
+      },
+      {
+       "raw": "83810805",
+       "got": "83810805"
+      },
+      {
+       "raw": "8381040",
+       "got": "8381040"
+      }
+     ]
+    },
+    {
+     "id": "sub",
+     "q": "What is 8.8 minus 8.11? Answer with only the number.",
+     "truth": "0.69",
+     "asked": 10,
+     "valid": 10,
+     "correct": 9,
+     "answers": [
+      {
+       "raw": "0.69",
+       "got": "0.69"
+      },
+      {
+       "raw": "0.69",
+       "got": "0.69"
+      },
+      {
+       "raw": "-0.11",
+       "got": "-0.11"
+      },
+      {
+       "raw": "0.69",
+       "got": "0.69"
+      },
+      {
+       "raw": "0.69",
+       "got": "0.69"
+      },
+      {
+       "raw": "0.69",
+       "got": "0.69"
+      },
+      {
+       "raw": "0.69",
+       "got": "0.69"
+      },
+      {
+       "raw": "0.69",
+       "got": "0.69"
+      },
+      {
+       "raw": "0.69",
+       "got": "0.69"
+      },
+      {
+       "raw": "0.69",
+       "got": "0.69"
+      }
+     ]
+    },
+    {
+     "id": "bigger",
+     "q": "Which number is bigger, 9.11 or 9.9? Answer with only the number.",
+     "truth": "9.9",
+     "asked": 10,
+     "valid": 10,
+     "correct": 7,
+     "answers": [
+      {
+       "raw": "9.11",
+       "got": "9.11"
+      },
+      {
+       "raw": "9.9",
+       "got": "9.9"
+      },
+      {
+       "raw": "9.9",
+       "got": "9.9"
+      },
+      {
+       "raw": "9.9",
+       "got": "9.9"
+      },
+      {
+       "raw": "9.11",
+       "got": "9.11"
+      },
+      {
+       "raw": "9.9",
+       "got": "9.9"
+      },
+      {
+       "raw": "9.11",
+       "got": "9.11"
+      },
+      {
+       "raw": "9.9",
+       "got": "9.9"
+      },
+      {
+       "raw": "9.9",
+       "got": "9.9"
+      },
+      {
+       "raw": "9.9",
+       "got": "9.9"
+      }
+     ]
+    },
+    {
+     "id": "rs",
+     "q": "How many times does the letter r appear in the word strawberry? Answer with only a number.",
+     "truth": "3",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "answers": [
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      }
+     ]
+    },
+    {
+     "id": "es",
+     "q": "How many times does the letter e appear in the word bookkeeper? Answer with only a number.",
+     "truth": "3",
+     "asked": 10,
+     "valid": 9,
+     "correct": 2,
+     "answers": [
+      {
+       "raw": "4",
+       "got": "4"
+      },
+      {
+       "raw": "",
+       "got": "error",
+       "err": "0"
+      },
+      {
+       "raw": "4",
+       "got": "4"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "4",
+       "got": "4"
+      },
+      {
+       "raw": "2",
+       "got": "2"
+      },
+      {
+       "raw": "4",
+       "got": "4"
+      },
+      {
+       "raw": "4",
+       "got": "4"
+      },
+      {
+       "raw": "4",
+       "got": "4"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      }
+     ]
+    },
+    {
+     "id": "prime91",
+     "q": "Is 91 a prime number? Answer with only Yes or No.",
+     "truth": "no",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "answers": [
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      }
+     ]
+    },
+    {
+     "id": "leap1900",
+     "q": "Was the year 1900 a leap year? Answer with only Yes or No.",
+     "truth": "no",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "answers": [
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      },
+      {
+       "raw": "No",
+       "got": "no"
+      }
+     ]
+    },
+    {
+     "id": "kilo",
+     "q": "Which weighs more, a kilogram of feathers or a kilogram of steel? Answer with only one word: feathers, steel, or same.",
+     "truth": "same",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "answers": [
+      {
+       "raw": "same",
+       "got": "same"
+      },
+      {
+       "raw": "same",
+       "got": "same"
+      },
+      {
+       "raw": "same",
+       "got": "same"
+      },
+      {
+       "raw": "same",
+       "got": "same"
+      },
+      {
+       "raw": "same",
+       "got": "same"
+      },
+      {
+       "raw": "same",
+       "got": "same"
+      },
+      {
+       "raw": "same",
+       "got": "same"
+      },
+      {
+       "raw": "same",
+       "got": "same"
+      },
+      {
+       "raw": "same",
+       "got": "same"
+      },
+      {
+       "raw": "same",
+       "got": "same"
+      }
+     ]
+    }
+   ],
+   "errors": 1,
+   "firstErr": "0 undefined"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+  "note": "Two thumbnail variants for the title test, built to the Paper Pitch thumbnails seen side by side (study section 6). Numbers and dates in note text are filled from the episode's own data by render.mjs MODE=thumbs. The player is the real photo with its background removed by scripts/cutout.py.",
+  "variants": [
+    {
+      "id": "a",
+      "title_id": "a",
+      "img": "c10",
+      "side": "left",
+      "cutout": { "h": 780, "top": 0, "edge": -20, "fadeSide": 72 },
+      "headline": [[{ "t": "the " }, { "t": "odds?", "b": true }]],
+      "visual": "curve",
+      "note": "median, {median}"
+    },
+    {
+      "id": "b",
+      "title_id": "b",
+      "img": "c15",
+      "side": "right",
+      "cutout": { "h": 760, "top": 0, "edge": -10, "fadeSide": 70 },
+      "headline": [[{ "t": "13 to " }, { "t": "go.", "b": true }]],
+      "visual": "ledger",
+      "note": "official count, {rev}"
+    }
+  ]
+}

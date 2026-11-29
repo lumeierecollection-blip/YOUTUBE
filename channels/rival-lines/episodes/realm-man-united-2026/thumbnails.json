@@ -1,0 +1,43 @@
+{
+ "note": "Two Football Realm-formula thumbnails (faces / serif). Every figure is on the cited pages (4-0, 8 points from 11 games, 19th: ESPN report and Wikipedia table of 23 November). Carrick is the front-on 2025 CC0 photo.",
+ "variants": [
+  {
+   "id": "a",
+   "kind": "faces",
+   "left": {
+    "img": "carrick3",
+    "word": "SACKED",
+    "x": -50,
+    "h": 600,
+    "y": 560
+   },
+   "right": {
+    "img": "pochettino1",
+    "word": "HIRED",
+    "x": -20,
+    "h": 600,
+    "y": 560
+   },
+   "size": 120
+  },
+  {
+   "id": "b",
+   "kind": "serif",
+   "lines": [
+    "Lost 4-0.",
+    "First match."
+   ],
+   "hot": 0,
+   "img": "pochettino1",
+   "note": "19th, 23 Nov",
+   "src": "face",
+   "h": 480,
+   "drop": 0,
+   "x": 420,
+   "arrowX": 120,
+   "arrowY": 330,
+   "noteX": 60,
+   "noteY": 560
+  }
+ ]
+}

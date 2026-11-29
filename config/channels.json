@@ -376,8 +376,8 @@
       "asset_treatment": "color",
       "channel_name": "Rival Lines",
       "handle": "@rivallines",
-      "tts_voice": "en-US-AriaNeural",
-      "font": "Inter",
+      "tts_voice": "en-GB-RyanNeural",
+      "font": "Newsreader",
       "estimated_rpm": "8-15",
       "google_account": "CH4",
       "channel_id": "ch-04",
@@ -399,11 +399,17 @@
         "why it happens"
       ],
       "colors": {
-        "primary": "#0F172A",
-        "secondary": "#1E293B",
-        "accent": "#22C55E",
-        "bg": "#0A1020",
-        "canvas_accent": "#1B7A4D"
+        "primary": "#1F1D1A",
+        "secondary": "#3A3631",
+        "accent": "#A3202D",
+        "bg": "#ECE7DB",
+        "canvas_accent": "#2F6F8F",
+        "paper": "#ECE7DB",
+        "ink": "#1F1D1A",
+        "accent2": "#5E5A52",
+        "highlight": "#E6DCC4",
+        "muted": "#8A8478",
+        "grid": "#D8D1C1"
       },
       "target_audience": "Sports fans 16-45",
       "tone": "energetic-analytical",
@@ -486,7 +492,28 @@
         "wager",
         "suicide",
         "\\babus"
-      ]
+      ],
+      "realm_colors": {
+        "bg": "#5A1A28",
+        "bg_dark": "#33101A",
+        "halftone": "#7A2A3A",
+        "circle": "#D9775A",
+        "text": "#F4EFE6",
+        "accent_word": "#F2A98C",
+        "card": "#E9E2D4",
+        "card_ink": "#2A1218",
+        "outline": "#E5533D",
+        "red": "#D3122A",
+        "black": "#0A0A0A",
+        "white": "#FFFFFF",
+        "good": "#5BB381",
+        "bad": "#E5533D",
+        "pitch": "#3E8E3C",
+        "pitch_dark": "#2F7430",
+        "gold": "#C98A1B",
+        "gold_deep": "#4A2F06"
+      },
+      "realm_note": "Colours for the Football Realm-style episodes (channels/rival-lines/episodes/realm-*), measured by eye from the reference frames and thumbnails, not from the channel's brand."
     },
     {
       "id": 5,

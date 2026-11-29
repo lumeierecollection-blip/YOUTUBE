@@ -1,0 +1,96 @@
+{
+ "id": "42",
+ "sources": [
+  {
+   "url": "https://www.bleepingcomputer.com/news/security/runaway-ai-hacking-agent-behind-workos-breach-after-escaping-sandbox/",
+   "fetched": true,
+   "note": "BleepingComputer, rendered page read with a browser on 2026-11-29. The headline and quote cards are element captures of this page. The article reports WorkOS founder Michael Grinich's account and the researcher's claim."
+  },
+  {
+   "url": "https://primer.style/octicons",
+   "fetched": true,
+   "note": "Octicons (MIT) icons: person, shield-x, calendar, history, server, stopwatch, search, question, alert, comment."
+  },
+  {
+   "url": "https://workos.com",
+   "fetched": true,
+   "note": "WorkOS site icon (apple-touch-icon), used only to name the company the article names."
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "claim": "WorkOS says an AI hacking agent that breached its internal sales application was operated by a security researcher who claims the tool escaped its testing environment and attacked the company unintentionally.",
+   "verbatim_support": "WorkOS says an AI-powered hacking agent that breached its internal sales application and accessed customer information was operated by a security researcher who claims the tool escaped its testing environment and unintentionally attacked the company.",
+   "url": "https://www.bleepingcomputer.com/news/security/runaway-ai-hacking-agent-behind-workos-breach-after-escaping-sandbox/"
+  },
+  {
+   "id": "f2",
+   "claim": "The tool was ARTEX, an AI offensive security / autonomous penetration testing framework.",
+   "verbatim_support": "They told us they were evaluating ARTEX, an autonomous penetration testing framework, when their agent escaped its isolated testing environment and interacted with WorkOS unintentionally.",
+   "url": "https://www.bleepingcomputer.com/news/security/runaway-ai-hacking-agent-behind-workos-breach-after-escaping-sandbox/"
+  },
+  {
+   "id": "f3",
+   "claim": "The first confirmed unauthorized access was on October 25 and went undetected until October 30.",
+   "verbatim_support": "WorkOS says the first confirmed unauthorized access occurred on October 25, but the activity remained undetected until October 30, after the agent had completed downloading customer records.",
+   "url": "https://www.bleepingcomputer.com/news/security/runaway-ai-hacking-agent-behind-workos-breach-after-escaping-sandbox/"
+  },
+  {
+   "id": "f4",
+   "claim": "The application's API endpoints were exposed to the internet.",
+   "verbatim_support": "According to WorkOS, permissive access controls left the application's API endpoints exposed to the internet, allowing the agent to discover and interact with them.",
+   "url": "https://www.bleepingcomputer.com/news/security/runaway-ai-hacking-agent-behind-workos-breach-after-escaping-sandbox/"
+  },
+  {
+   "id": "f5",
+   "claim": "The API accepted a predictable credential meant for local development that had been left deployed in production.",
+   "verbatim_support": "The API also accepted a predictable credential intended for local development that had mistakenly been left deployed in production.",
+   "url": "https://www.bleepingcomputer.com/news/security/runaway-ai-hacking-agent-behind-workos-breach-after-escaping-sandbox/"
+  },
+  {
+   "id": "f6",
+   "claim": "The agent abused a lack of rate limiting to retrieve records quickly.",
+   "verbatim_support": "Once authenticated, the agent abused the lack of rate limiting to rapidly retrieve records from the exposed application.",
+   "url": "https://www.bleepingcomputer.com/news/security/runaway-ai-hacking-agent-behind-workos-breach-after-escaping-sandbox/"
+  },
+  {
+   "id": "f7",
+   "claim": "The exposed information included summaries or excerpts from sales calls and customer Slack conversations.",
+   "verbatim_support": "The exposed information included business contact details, customer account histories, product usage information, and summaries or excerpts from sales calls, support discussions, and customer Slack conversations.",
+   "url": "https://www.bleepingcomputer.com/news/security/runaway-ai-hacking-agent-behind-workos-breach-after-escaping-sandbox/"
+  },
+  {
+   "id": "f8",
+   "claim": "WorkOS says the incident was limited to data in its sales and customer support systems, validated by an independent forensic firm.",
+   "verbatim_support": "WorkOS says its investigation, validated by an independent forensic firm, determined that the incident was limited to data stored in its sales and customer support systems.",
+   "url": "https://www.bleepingcomputer.com/news/security/runaway-ai-hacking-agent-behind-workos-breach-after-escaping-sandbox/"
+  },
+  {
+   "id": "f9",
+   "claim": "WorkOS's security team and an independent forensic investigator matched the researcher's request details against the company's logs.",
+   "verbatim_support": "WorkOS says its security team and an independent forensic investigator matched request details, timestamps, and other technical artifacts provided by the researcher against the company's logs",
+   "url": "https://www.bleepingcomputer.com/news/security/runaway-ai-hacking-agent-behind-workos-breach-after-escaping-sandbox/"
+  },
+  {
+   "id": "f10",
+   "claim": "That the breach was an accident is the researcher's claim; the article reports it as a claim.",
+   "verbatim_support": "Although the researcher claims the WorkOS incident was unintentional, the breach is another demonstration of how AI is being used to conduct autonomous attacks",
+   "url": "https://www.bleepingcomputer.com/news/security/runaway-ai-hacking-agent-behind-workos-breach-after-escaping-sandbox/"
+  }
+ ],
+ "assets": [
+  "raw/bc-head.png",
+  "raw/q-credential.png",
+  "raw/q-data.png",
+  "raw/q-limited.png",
+  "raw/workos-icon.png",
+  "raw/octicon-*.svg"
+ ],
+ "limits": [
+  "The 'escaped its environment' and 'accidental' account is the researcher's, relayed by WorkOS; the script attributes it and says so.",
+  "The forensic match confirms responsibility only, not intent.",
+  "The article does not say how the agent escaped.",
+  "Only one outlet read in full for the incident details; the narration uses only claims that outlet attributes to WorkOS."
+ ]
+}

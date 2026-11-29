@@ -1,0 +1,100 @@
+{
+ "note": "Ballon d'Or thumbnails. a/b/c: earlier faces and serif formulas. d: the Paper Pitch black-and-gold Ballon d'Or thumbnail (player cut-out left with a fade, one serif headline with a bold word, the trophy with a price tag, a red arrow and an italic note). Every figure is on the cited pages: Kane 1,055, Mbappe 1,027, 28 points apart.",
+ "variants": [
+  {
+   "id": "d",
+   "kind": "gold",
+   "img": "kane3",
+   "h": 900,
+   "x": -60,
+   "drop": 330,
+   "headline": [
+    {
+     "t": "won by "
+    },
+    {
+     "t": "28.",
+     "b": true
+    }
+   ],
+   "prop": {
+    "img": "trophy1",
+    "h": 470,
+    "right": 90,
+    "bottom": -20
+   },
+   "tag": {
+    "big": "1,055",
+    "text": " points",
+    "right": 380,
+    "bottom": 60
+   },
+   "arrowX": 600,
+   "arrowY": 395,
+   "noteX": 470,
+   "noteY": 330,
+   "note": "Mbappé, 1,027"
+  },
+  {
+   "id": "a",
+   "kind": "faces",
+   "left": {
+    "img": "kane3",
+    "word": "1,055",
+    "x": -30,
+    "h": 640,
+    "y": 560
+   },
+   "right": {
+    "img": "mbappe1",
+    "word": "1,027",
+    "x": -30,
+    "h": 640,
+    "y": 560
+   },
+   "size": 120,
+   "prop": {
+    "img": "trophy1",
+    "h": 470,
+    "bottom": -30
+   }
+  },
+  {
+   "id": "b",
+   "kind": "serif",
+   "lines": [
+    "Won by",
+    "28 points."
+   ],
+   "hot": 1,
+   "img": "kane3",
+   "note": "Kane, 1,055 to 1,027",
+   "h": 900,
+   "drop": 430,
+   "x": 400,
+   "arrowX": 260,
+   "arrowY": 360,
+   "noteX": 60,
+   "noteY": 440
+  },
+  {
+   "id": "c",
+   "kind": "serif",
+   "lines": [
+    "Kane won it.",
+    "Was it clean?"
+   ],
+   "hot": 1,
+   "img": "trophy1",
+   "h": 470,
+   "drop": 0,
+   "x": 430,
+   "arrowX": 300,
+   "arrowY": 300,
+   "noteX": 60,
+   "noteY": 430,
+   "note": "Police are looking at the vote",
+   "size": 96
+  }
+ ]
+}
