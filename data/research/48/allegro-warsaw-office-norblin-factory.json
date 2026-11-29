@@ -1,0 +1,108 @@
+{
+  "topic_slug": "allegro-warsaw-office-norblin-factory",
+  "strongest_angle": "Break down the architectural layout and ergonomic zoning of Allegro's new 24,000 square meter office space across seven floors at the Norblin Factory in Warsaw.",
+  "key_facts": [
+    {
+      "fact": "Allegro occupies almost 24,000 square metres of office space spanning seven floors across the Plater and Galwan buildings in Warsaw's Norblin Factory complex.",
+      "source_url": "https://thedesigngroup.pl/en/portfolio/allegro-warsaw-en",
+      "source_name": "The Design Group",
+      "confidence": "high"
+    },
+    {
+      "fact": "The interior design for Allegro's Warsaw office was created by The Design Group, moving the company's workspace from Q22 to the Wola district.",
+      "source_url": "https://plndesign.com/interiors/allegro-warsaw-office-norblin-factory",
+      "source_name": "PLNDesign",
+      "confidence": "high"
+    },
+    {
+      "fact": "Employees at the Norblin Factory office have access to phone booths accommodating up to 6 people, alongside a large conference centre on the 8th floor.",
+      "source_url": "https://thedesigngroup.pl/en/allegro-office-norblin-factory-warsaw-specialists-workspace",
+      "source_name": "The Design Group",
+      "confidence": "high"
+    },
+    {
+      "fact": "In December 2021, Allegro expanded its footprint in the Galwan building of Fabryka Norblina by about 7,8 thousand square meters across two floors.",
+      "source_url": "https://biurowcewpolsce.com/aktualnosci/archiwum-w03-allegro-wynajelo-blisko-24-tys-m-w",
+      "source_name": "Biurowce w Polsce",
+      "confidence": "medium"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Total office area",
+      "value": 24000,
+      "unit": "square meters",
+      "source_url": "https://thedesigngroup.pl/en/portfolio/allegro-warsaw-en"
+    },
+    {
+      "label": "Number of floors",
+      "value": 7,
+      "unit": "floors",
+      "source_url": "https://thedesigngroup.pl/en/portfolio/allegro-warsaw-en"
+    },
+    {
+      "label": "Phone booth capacity",
+      "value": 6,
+      "unit": "people",
+      "source_url": "https://thedesigngroup.pl/en/allegro-office-norblin-factory-warsaw-specialists-workspace"
+    },
+    {
+      "label": "Conference floor level",
+      "value": 8,
+      "unit": "floor",
+      "source_url": "https://thedesigngroup.pl/en/allegro-office-norblin-factory-warsaw-specialists-workspace"
+    },
+    {
+      "label": "Expansion area",
+      "value": 7800,
+      "unit": "square meters",
+      "source_url": "https://biurowcewpolsce.com/aktualnosci/archiwum-w03-allegro-wynajelo-blisko-24-tys-m-w"
+    }
+  ],
+  "quotes": [
+    {
+      "text": "Allegro chose to create a multifunctional, flexible and transparent space. Employees have access to meeting rooms for ad-hoc work, phone booths of various sizes (accommodating up to 6 people), a large conference centre on the 8th floor, terraces combining relaxation areas with outdoor working spaces, and much more.",
+      "speaker": "The Design Group",
+      "source_name": "The Design Group",
+      "source_url": "https://thedesigngroup.pl/en/allegro-office-norblin-factory-warsaw-specialists-workspace"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "Allegro",
+      "kind": "organization"
+    },
+    {
+      "name": "Norblin Factory",
+      "kind": "place"
+    },
+    {
+      "name": "Warsaw",
+      "kind": "place"
+    },
+    {
+      "name": "The Design Group",
+      "kind": "organization"
+    },
+    {
+      "name": "Plater",
+      "kind": "place"
+    },
+    {
+      "name": "Galwan",
+      "kind": "place"
+    },
+    {
+      "name": "Wola",
+      "kind": "place"
+    },
+    {
+      "name": "Q22",
+      "kind": "place"
+    },
+    {
+      "name": "Fabryka Norblina",
+      "kind": "place"
+    }
+  ]
+}

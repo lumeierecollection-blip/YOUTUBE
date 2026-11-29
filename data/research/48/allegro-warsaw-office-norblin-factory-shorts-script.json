@@ -1,0 +1,68 @@
+{
+  "channel_id": "48",
+  "topic_slug": "allegro-warsaw-office-norblin-factory",
+  "format": "shorts",
+  "hook": "Allegro filled 24,000 square meters across 7 floors in Warsaw.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "Allegro filled 24,000 square meters across 7 floors in Warsaw.",
+      "b_roll": [
+        "Exterior view of Norblin Factory complex in Warsaw",
+        "Graphic highlighting 24,000 square meters across 7 floors"
+      ],
+      "text_overlay": {
+        "text": "24,000 SQ M / 7 FLOORS"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "The Design Group designed Allegro's workspace across 7 floors in the Plater and Galwan buildings. How did they arrange all 24,000 square meters inside the Norblin Factory?",
+      "b_roll": [
+        "Map showing move from Q22 to Wola district",
+        "Architectural diagram of Plater and Galwan buildings",
+        "Overview of Norblin Factory layout"
+      ],
+      "text_overlay": {
+        "text": "Q22 TO NORBLIN FACTORY"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "But in December 2021, Allegro expanded its Galwan footprint by 7,800 square meters across two floors.",
+      "b_roll": [
+        "Timeline marker December 2021 with Galwan building floorplan highlight"
+      ],
+      "text_overlay": {
+        "text": "+7,800 SQ M EXPANSION"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "The layout features phone booths accommodating up to 6 people. Allegro's staff members haven't missed out, accessing a large conference centre on floor 8.",
+      "b_roll": [
+        "Acoustic phone booth designed for 6 people",
+        "Conference centre entrance on the 8th floor",
+        "Outdoor terrace workspace on upper building level"
+      ],
+      "text_overlay": {
+        "text": "8TH FLOOR CONFERENCE CENTRE"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Allegro didn't stay at Q22, moving its workspace to seven floors in Wola's Norblin Factory.",
+      "b_roll": [
+        "Wide shot of completed office workspace inside Norblin Factory"
+      ],
+      "text_overlay": {
+        "text": "WARSAW OFFICE FOOTPRINT"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://thedesigngroup.pl/en/portfolio/allegro-warsaw-en",
+    "https://biurowcewpolsce.com/aktualnosci/archiwum-w03-allegro-wynajelo-blisko-24-tys-m-w",
+    "https://thedesigngroup.pl/en/allegro-office-norblin-factory-warsaw-specialists-workspace"
+  ]
+}
