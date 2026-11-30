@@ -1,0 +1,82 @@
+{
+  "channel_id": "17",
+  "topic_slug": "university-of-oslo-ice-slippery-physics-study",
+  "format": "shorts",
+  "hook": "On November 18, 2026, scientists unlocked the mystery of ice friction.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "On November 18, 2026, scientists unlocked the mystery of ice friction.",
+      "visual_cue": "Macro cinematic shot of ice crystal lattice sparkling under extreme close-up lens.",
+      "sfx_cue": "Crisp wind howl transitioning to a deep resonant low sub boom.",
+      "b_roll": [
+        "ice crystal micro detail",
+        "glacier ice macro"
+      ],
+      "text_overlay": {
+        "text": "NOVEMBER 18, 2026: ICE FRICTION DISCOVERY"
+      },
+      "transition_out": "cut"
+    },
+    {
+      "id": "setup",
+      "voiceover": "At the University of Oslo, researchers simulated glass sliding over ice. They've simulated molecular level interactions and friction on the LUMI supercomputer in Finland. What did LUMI uncover at the molecular level?",
+      "visual_cue": "Computer simulation graphics showing a piece of glass sliding across ice molecules.",
+      "sfx_cue": "Digital data hum and subtle glass friction scraping sound.",
+      "b_roll": [
+        "supercomputer rack blinking LEDs",
+        "molecular simulation playback"
+      ],
+      "text_overlay": {
+        "text": "UNIVERSITY OF OSLO & LUMI SUPERCOMPUTER"
+      },
+      "transition_out": "whip pan"
+    },
+    {
+      "id": "rehook",
+      "voiceover": "However, the Chinese Academy of Sciences proved that sliding alters surface properties.",
+      "visual_cue": "Microscopic rendering showing ice surface molecules rearranging during physical contact.",
+      "sfx_cue": "Dramatic low riser sweep.",
+      "b_roll": [
+        "ice surface atom rearrangement",
+        "laboratory microscope view"
+      ],
+      "text_overlay": {
+        "text": "SURFACE ALTERATION DISCOVERY"
+      },
+      "transition_out": "cut"
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Physical Review Letters Volume 137 published the full microscopic findings. Sveinsson conducted research at the Department of Chemistry in postal code 0315 in Oslo. Scientists at box 1033 in Oslo mapped these friction mechanics.",
+      "visual_cue": "3D visualization of molecular layers bending and shearing under friction pressure.",
+      "sfx_cue": "Soft mechanical click followed by low bass swell.",
+      "b_roll": [
+        "journal paper title page graphics",
+        "molecular friction lattice animation"
+      ],
+      "text_overlay": {
+        "text": "PHYSICAL REVIEW LETTERS VOL. 137"
+      },
+      "transition_out": "dissolve"
+    },
+    {
+      "id": "close",
+      "voiceover": "They've published their complete findings in Physical Review Letters on November 18, 2026.",
+      "visual_cue": "Dramatic slow motion wide shot of ice landscape gleaming under sunset light.",
+      "sfx_cue": "Warm musical chord resolving gracefully.",
+      "b_roll": [
+        "arctic ice landscape sunset",
+        "frozen lake panorama"
+      ],
+      "text_overlay": {
+        "text": "THE PHYSICS OF ICE"
+      },
+      "transition_out": "fade to black"
+    }
+  ],
+  "sources_used": [
+    "https://journals.aps.org/prl/abstract/10.1103/9wv5-ypdm",
+    "https://kommunikasjon.ntb.no/pressemelding/19148846/hvorfor-er-is-sa-glatt"
+  ]
+}
