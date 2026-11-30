@@ -1,0 +1,92 @@
+{
+  "topic_slug": "scientific-american-grand-canyon-geology",
+  "strongest_angle": "Examine the November 17, 2026 Scientific American report by Stephanie Pappas detailing why simple river carving by the Colorado River is insufficient and how land uplift, older precursor river systems, and the 9,200-foot Kaibab Plateau shape the ongoing geological debate.",
+  "key_facts": [
+    {
+      "fact": "Stephanie Pappas reported in Scientific American on November 17, 2026, that simple river carving by the Colorado River cannot fully explain the formation of the Grand Canyon without considering upward land uplift and hard rock.",
+      "source_url": "https://www.scientificamerican.com/article/no-one-knows-how-the-grand-canyon-formed",
+      "source_name": "Scientific American",
+      "confidence": "high"
+    },
+    {
+      "fact": "Anne Barela reported on the Adafruit Industries blog on November 18, 2026, referencing Scientific American, that the Colorado River cuts straight through the 9,200-foot Kaibab Plateau.",
+      "source_url": "https://blog.adafruit.com/2026/11/18/no-one-knows-how-the-grand-canyon-formed",
+      "source_name": "Adafruit Industries",
+      "confidence": "high"
+    },
+    {
+      "fact": "Karl E. Karlstrom and colleagues published research in Nature Geoscience on January 26, 2014, debating whether the Grand Canyon was carved in the past 5 to 6 million years or by older precursor rivers.",
+      "source_url": "https://www.nature.com/articles/ngeo2065",
+      "source_name": "Nature Geoscience",
+      "confidence": "high"
+    },
+    {
+      "fact": "Cody Cottier reported in Scientific American on April 16, 2026, alongside U.S. Geological Survey geologist Ryan Crow, that Colorado River-derived sand deposits may have overtopped the Kaibab uplift.",
+      "source_url": "https://www.scientificamerican.com/article/how-the-grand-canyon-formed-is-a-surprisingly-messy-story-heres-the-latest-clue",
+      "source_name": "Scientific American",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Kaibab Plateau elevation",
+      "value": 9200,
+      "unit": "feet",
+      "source_url": "https://blog.adafruit.com/2026/11/18/no-one-knows-how-the-grand-canyon-formed"
+    },
+    {
+      "label": "Canyon formation time span",
+      "value": 6,
+      "unit": "million years",
+      "source_url": "https://www.scientificamerican.com/article/no-one-knows-how-the-grand-canyon-formed"
+    },
+    {
+      "label": "Canyon formation time span alternative estimate",
+      "value": 5,
+      "unit": "million years",
+      "source_url": "https://www.nature.com/articles/ngeo2065"
+    }
+  ],
+  "quotes": [
+    {
+      "text": "At some later point the Colorado River opportunistically exploited this older canyon system,",
+      "speaker": "Unnamed researcher",
+      "source_name": "Scientific American",
+      "source_url": "https://www.scientificamerican.com/article/no-one-knows-how-the-grand-canyon-formed"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "Grand Canyon",
+      "kind": "place"
+    },
+    {
+      "name": "Colorado River",
+      "kind": "place"
+    },
+    {
+      "name": "Stephanie Pappas",
+      "kind": "person"
+    },
+    {
+      "name": "Kaibab Plateau",
+      "kind": "place"
+    },
+    {
+      "name": "Scientific American",
+      "kind": "organization"
+    },
+    {
+      "name": "Nature Geoscience",
+      "kind": "organization"
+    },
+    {
+      "name": "Ryan Crow",
+      "kind": "person"
+    },
+    {
+      "name": "U.S. Geological Survey",
+      "kind": "organization"
+    }
+  ]
+}

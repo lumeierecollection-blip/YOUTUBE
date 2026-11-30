@@ -1,0 +1,64 @@
+{
+  "channel_id": "9",
+  "topic_slug": "scientific-american-grand-canyon-geology",
+  "format": "shorts",
+  "hook": "What if the Colorado River never carved the Grand Canyon alone?",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "What if the Colorado River never carved the Grand Canyon alone?",
+      "b_roll": [
+        "Aerial sweep over the vast rock layers of the Grand Canyon"
+      ],
+      "text_overlay": {
+        "text": "Grand Canyon Formation Mystery"
+      }
+    },
+    {
+      "id": "id_setup",
+      "voiceover": "On November 17, 2026, Stephanie Pappas reported that river flow alone cannot explain the canyon. Didn't the Colorado River cut straight through the massive 9,200-foot Kaibab Plateau?",
+      "b_roll": [
+        "Graphic map showing Colorado River running into the high Kaibab Plateau elevation"
+      ],
+      "text_overlay": {
+        "text": "Kaibab Plateau Elevation: 9,200 ft"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "However, Nature Geoscience research suggests older precursor rivers carved early channels before the canyon formed.",
+      "b_roll": [
+        "Diagram showing ancient precursor river channels preceding current water flow"
+      ],
+      "text_overlay": {
+        "text": "Precursor River Systems"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Pappas explains that upward land uplift and hard rock prevent simple river carving alone.",
+      "b_roll": [
+        "Cross-section animation of tectonic uplift pushing rock layers upward while river flows through existing gaps"
+      ],
+      "text_overlay": {
+        "text": "Timeline: 6 Million Years"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Ancient rivers and land uplift created the 9,200-foot geological marvel.",
+      "b_roll": [
+        "Panoramic shot of the Grand Canyon rock formations"
+      ],
+      "text_overlay": {
+        "text": "Geological History Revealed"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.scientificamerican.com/article/no-one-knows-how-the-grand-canyon-formed",
+    "https://blog.adafruit.com/2026/11/18/no-one-knows-how-the-grand-canyon-formed",
+    "https://www.nature.com/articles/ngeo2065",
+    "https://www.scientificamerican.com/article/how-the-grand-canyon-formed-is-a-surprisingly-messy-story-heres-the-latest-clue"
+  ]
+}
