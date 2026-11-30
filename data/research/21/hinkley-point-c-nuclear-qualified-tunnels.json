@@ -1,0 +1,91 @@
+{
+  "topic_slug": "hinkley-point-c-nuclear-qualified-tunnels",
+  "strongest_angle": "Explore the engineering design and construction of the cooling tunnels built by Jacobs and Balfour Beatty beneath the Bristol Channel for Hinkley Point C.",
+  "key_facts": [
+    {
+      "fact": "Jacobs and Balfour Beatty are constructing nearly nine kilometres of nuclear-qualified cooling tunnels beneath the Bristol Channel for Hinkley Point C.",
+      "source_url": "https://energydigital.com/news/q-a-how-jacobs-is-building-uk-nuclear-plant-hinkley-point-c",
+      "source_name": "Energy Digital",
+      "confidence": "high"
+    },
+    {
+      "fact": "Amentum and Jacobs designed the intake and outfall heads, shafts, and 5.5 miles of tunnels located nearly 100 feet underneath the Bristol Channel.",
+      "source_url": "https://www.amentum.com/project/hinkley-point-c-marine-works",
+      "source_name": "Amentum",
+      "confidence": "high"
+    },
+    {
+      "fact": "Hinkley Point C will draw in and flush out enough seawater to fill 4,200 Olympic swimming pools every day, totaling roughly 10.4 billion litres daily.",
+      "source_url": "https://energydigital.com/news/q-a-how-jacobs-is-building-uk-nuclear-plant-hinkley-point-c",
+      "source_name": "Energy Digital",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Tunnels length",
+      "value": 9,
+      "unit": "kilometres",
+      "source_url": "https://energydigital.com/news/q-a-how-jacobs-is-building-uk-nuclear-plant-hinkley-point-c"
+    },
+    {
+      "label": "Tunnels length in miles",
+      "value": 5.5,
+      "unit": "miles",
+      "source_url": "https://www.amentum.com/project/hinkley-point-c-marine-works"
+    },
+    {
+      "label": "Tunnels length in kilometers",
+      "value": 8.8,
+      "unit": "kilometers",
+      "source_url": "https://www.amentum.com/project/hinkley-point-c-marine-works"
+    },
+    {
+      "label": "Tunnel depth",
+      "value": 100,
+      "unit": "feet",
+      "source_url": "https://www.amentum.com/project/hinkley-point-c-marine-works"
+    },
+    {
+      "label": "Tunnel depth in meters",
+      "value": 30,
+      "unit": "meters",
+      "source_url": "https://www.amentum.com/project/hinkley-point-c-marine-works"
+    },
+    {
+      "label": "Daily water volume in swimming pools",
+      "value": 4200,
+      "unit": "Olympic swimming pools",
+      "source_url": "https://www.amentum.com/project/hinkley-point-c-marine-works"
+    },
+    {
+      "label": "Daily water volume in litres",
+      "value": 10.4,
+      "unit": "billion litres",
+      "source_url": "https://energydigital.com/news/q-a-how-jacobs-is-building-uk-nuclear-plant-hinkley-point-c"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Jacobs",
+      "kind": "organization"
+    },
+    {
+      "name": "Balfour Beatty",
+      "kind": "organization"
+    },
+    {
+      "name": "Amentum",
+      "kind": "organization"
+    },
+    {
+      "name": "Hinkley Point C",
+      "kind": "organization"
+    },
+    {
+      "name": "Bristol Channel",
+      "kind": "place"
+    }
+  ]
+}

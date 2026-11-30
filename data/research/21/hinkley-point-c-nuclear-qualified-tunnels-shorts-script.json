@@ -1,0 +1,86 @@
+{
+  "channel_id": "21",
+  "topic_slug": "hinkley-point-c-nuclear-qualified-tunnels",
+  "format": "shorts",
+  "hook": "Jacobs is building 9 kilometres of nuclear cooling tunnels 100 feet underwater.",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "0:00-0:05",
+      "voiceover": "Jacobs is building 9 kilometres of nuclear cooling tunnels 100 feet underwater.",
+      "visual_cue": "3D cross-section schematic of massive underwater nuclear cooling tunnel under sea bed.",
+      "sfx_cue": "Low deep underwater bass drone",
+      "b_roll": [
+        "Hinkley Point C nuclear power station aerial construction shot",
+        "Bristol Channel ocean waters aerial view"
+      ],
+      "transition_out": "Hard cut on beat",
+      "text_overlay": {
+        "text": "9 KM NUCLEAR TUNNELS"
+      }
+    },
+    {
+      "id": "setup",
+      "timing": "0:05-0:20",
+      "voiceover": "Amentum and Jacobs designed 5.5 miles of tunnels for Hinkley Point C. How many litres of seawater will Hinkley Point C move every single day?",
+      "visual_cue": "Engineering diagram showing intake and outfall heads beneath ocean floor.",
+      "sfx_cue": "Industrial mechanical hum",
+      "b_roll": [
+        "Bristol Channel shoreline heavy machinery",
+        "Subsea tunnel construction equipment inside shaft"
+      ],
+      "transition_out": "Wipe right",
+      "text_overlay": {
+        "text": "5.5 MILES UNDERWATER"
+      }
+    },
+    {
+      "id": "rehook",
+      "timing": "0:20-0:25",
+      "voiceover": "But Balfour Beatty's building 5.5 miles of tunnels nearly 100 feet beneath the Bristol Channel.",
+      "visual_cue": "Close-up animation of heavy water flow rushing through concrete reinforced tunnel lining.",
+      "sfx_cue": "Rushing water sound effect",
+      "b_roll": [
+        "Turbulent sea water churning",
+        "Heavy concrete shaft lining ring"
+      ],
+      "transition_out": "Dissolve",
+      "text_overlay": {
+        "text": "SEABED CIRCULATION"
+      }
+    },
+    {
+      "id": "payoff",
+      "timing": "0:25-0:40",
+      "voiceover": "The plant will cycle 10.4 billion litres of seawater daily. That volume fills 4,200 Olympic swimming pools every 24 hours. Jacobs and Balfour Beatty's teams construct 9 kilometres of tunnels beneath the Bristol Channel.",
+      "visual_cue": "Data graphic comparing daily water volume to thousands of swimming pools.",
+      "sfx_cue": "High-tech synth reveal riser",
+      "b_roll": [
+        "Olympic swimming pool grid comparison graphic",
+        "Hinkley Point C coastal sea wall structure"
+      ],
+      "transition_out": "Fade out",
+      "text_overlay": {
+        "text": "10.4 BILLION LITRES DAILY"
+      }
+    },
+    {
+      "id": "close",
+      "timing": "0:40-0:45",
+      "voiceover": "That is 10.4 billion litres moving through Hinkley Point C.",
+      "visual_cue": "Wide aerial shot of completed marine works at Hinkley Point C.",
+      "sfx_cue": "Deep bass tone echo",
+      "b_roll": [
+        "Hinkley Point C nuclear site sunset wide view"
+      ],
+      "transition_out": "Fade to black",
+      "text_overlay": {
+        "text": "HINKLEY POINT C"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://energydigital.com/news/q-a-how-jacobs-is-building-uk-nuclear-plant-hinkley-point-c",
+    "https://www.amentum.com/project/hinkley-point-c-marine-works"
+  ]
+}
