@@ -1,0 +1,71 @@
+{
+  "topic_slug": "big-think-stellar-scales-sun-red-dwarf",
+  "strongest_angle": "Contrasting the 1.39 million kilometer diameter of the Sun with red dwarfs like Proxima Centauri and hypergiants like VY Canis Majoris based on published stellar scale data.",
+  "key_facts": [
+    {
+      "fact": "The red dwarf star Proxima Centauri measures 215,000 kilometers in diameter according to stellar scale data published by Scale of Space.",
+      "source_url": "https://scaleofspace.org/guides/stars-to-scale",
+      "source_name": "Scale of Space",
+      "confidence": "high"
+    },
+    {
+      "fact": "The Sun has a recorded diameter of 1.39 million kilometers in comparative stellar measurements by Scale of Space.",
+      "source_url": "https://scaleofspace.org/guides/stars-to-scale",
+      "source_name": "Scale of Space",
+      "confidence": "high"
+    },
+    {
+      "fact": "Ethan Siegel published analysis on Big Think detailing that lowest-mass red dwarf stars like Proxima Centauri and VB 10 are only 10% the size of the Sun.",
+      "source_url": "https://bigthink.com/starts-with-a-bang/ask-ethan-why-do-stars-come-in-different-sizes",
+      "source_name": "Big Think",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Proxima Centauri Diameter",
+      "value": 215000,
+      "unit": "km",
+      "source_url": "https://scaleofspace.org/guides/stars-to-scale"
+    },
+    {
+      "label": "Sun Diameter",
+      "value": 1.39,
+      "unit": "million km",
+      "source_url": "https://scaleofspace.org/guides/stars-to-scale"
+    },
+    {
+      "label": "Red Dwarf Size Percentage",
+      "value": 10,
+      "unit": "%",
+      "source_url": "https://bigthink.com/starts-with-a-bang/ask-ethan-why-do-stars-come-in-different-sizes"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Proxima Centauri",
+      "kind": "object"
+    },
+    {
+      "name": "Sun",
+      "kind": "object"
+    },
+    {
+      "name": "VB 10",
+      "kind": "object"
+    },
+    {
+      "name": "Ethan Siegel",
+      "kind": "person"
+    },
+    {
+      "name": "Big Think",
+      "kind": "organization"
+    },
+    {
+      "name": "Scale of Space",
+      "kind": "organization"
+    }
+  ]
+}

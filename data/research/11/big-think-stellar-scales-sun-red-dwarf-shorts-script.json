@@ -1,0 +1,91 @@
+{
+  "channel_id": "11",
+  "topic_slug": "big-think-stellar-scales-sun-red-dwarf",
+  "format": "shorts",
+  "hook": "The red dwarf star Proxima Centauri doesn't measure more than 215,000 kilometers in diameter.",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "0:00-0:05",
+      "voiceover": "The red dwarf star Proxima Centauri doesn't measure more than 215,000 kilometers in diameter.",
+      "visual_cue": "Deep space camera movement pushing towards Proxima Centauri glowing in deep cosmos.",
+      "sfx_cue": "Deep sub-bass rumble",
+      "b_roll": [
+        "Proxima Centauri astronomical simulation",
+        "Deep space starfield rendering"
+      ],
+      "animation_cue": "Slow forward push",
+      "transition_out": "whip_zoom",
+      "text_overlay": {
+        "text": "215,000 KM DIAMETER"
+      }
+    },
+    {
+      "id": "setup",
+      "timing": "0:05-0:20",
+      "voiceover": "Ethan Siegel published stellar scale analysis on Big Think. Lowest-mass stars like VB 10 reach 10% of the Sun's size. How small is Proxima Centauri beside our 1.39 million kilometer Sun?",
+      "visual_cue": "Digital interface showing stellar size comparison models and publication graphics.",
+      "sfx_cue": "Soft UI synth tone",
+      "b_roll": [
+        "Big Think research publication overlay",
+        "VB 10 red dwarf model comparison"
+      ],
+      "animation_cue": "Pan across star size charts",
+      "transition_out": "cut",
+      "text_overlay": {
+        "text": "10% SOLAR SIZE"
+      }
+    },
+    {
+      "id": "rehook",
+      "timing": "0:20-0:26",
+      "voiceover": "However, Scale of Space's comparative measurements show Proxima Centauri isn't even close to solar scale.",
+      "visual_cue": "Split screen displaying comparative stellar scale measurements on a grid.",
+      "sfx_cue": "Riser swoosh",
+      "b_roll": [
+        "Scale of Space measurement visual grid",
+        "Solar disk comparison animation"
+      ],
+      "animation_cue": "Split screen expand",
+      "transition_out": "cross_dissolve",
+      "text_overlay": {
+        "text": "STELLAR SCALE GAP"
+      }
+    },
+    {
+      "id": "payoff",
+      "timing": "0:26-0:41",
+      "voiceover": "Scale of Space logged the Sun at 1.39 million kilometers. That leaves the red dwarf at just 10% of solar size.",
+      "visual_cue": "Cinematic scale pull-back from massive solar flares of the Sun to tiny Proxima Centauri.",
+      "sfx_cue": "Low frequency swelling sweep",
+      "b_roll": [
+        "Sun 1.39 million km solar surface animation",
+        "Proxima Centauri scale render"
+      ],
+      "animation_cue": "Scale reduction effect",
+      "transition_out": "fade_to_black",
+      "text_overlay": {
+        "text": "1.39M KM VS 215,000 KM"
+      }
+    },
+    {
+      "id": "close",
+      "timing": "0:41-0:45",
+      "voiceover": "Proxima Centauri remains locked at 215,000 kilometers across.",
+      "visual_cue": "Wide cinematic shot of Proxima Centauri isolated against dark galactic backdrop.",
+      "sfx_cue": "Ethereal space ambient chime fade",
+      "b_roll": [
+        "Proxima Centauri solitary glow in deep space"
+      ],
+      "animation_cue": "Slow fade zoom out",
+      "transition_out": "fade",
+      "text_overlay": {
+        "text": "PROXIMA CENTAURI"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://scaleofspace.org/guides/stars-to-scale",
+    "https://bigthink.com/starts-with-a-bang/ask-ethan-why-do-stars-come-in-different-sizes"
+  ]
+}
