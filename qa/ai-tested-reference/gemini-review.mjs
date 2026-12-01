@@ -27,20 +27,24 @@ const body = {
   generationConfig: { temperature: 0.2, maxOutputTokens: 2048 },
 };
 try {
-  let res, j, lastStatus = 0;
-  for (let attempt = 0; attempt < 4; attempt++) {
-    res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${encodeURIComponent(key)}`, {
-      method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body),
-    });
-    j = await res.json();
-    lastStatus = res.status;
-    if (res.ok) break;
-    if (res.status === 404 || res.status === 400) break; // retrying a bad model is pointless
-    await new Promise((r) => setTimeout(r, 5000 * (attempt + 1)));
+  let res, j, lastStatus = 0, used = "none";
+  const models = ["gemini-3.8-flash", "gemini-3.8-pro", "gemini-2.5-pro", "gemini-2.5-flash"];
+  outer: for (const model of models) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
+        method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body),
+      });
+      j = await res.json();
+      lastStatus = res.status;
+      used = model;
+      if (res.ok) break outer;
+      if (res.status === 404 || res.status === 400) break; // model not available to this key
+      await new Promise((r) => setTimeout(r, 4000 * (attempt + 1)));
+    }
   }
   const text = j?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("\n") || "";
-  fs.writeFileSync(outPath, `# Gemini review — Short ${id}\n\nStatus: ${res?.ok ? "completed" : `API error ${lastStatus}`}\n\n${text || JSON.stringify(j?.error || j || {}).slice(0, 2000)}\n`);
-  console.log(`gemini review: ${res?.ok ? "completed" : `error ${lastStatus}`} -> ${outPath}`);
+  fs.writeFileSync(outPath, `# Gemini review — Short ${id}\n\nStatus: ${res?.ok ? "completed" : `API error ${lastStatus}`} · model: ${used}\n\n${text || JSON.stringify(j?.error || j || {}).slice(0, 2000)}\n`);
+  console.log(`gemini review: ${res?.ok ? "completed" : `error ${lastStatus}`} (${used}) -> ${outPath}`);
 } catch (e) {
   fs.writeFileSync(outPath, `# Gemini review — Short ${id}\n\nUNAVAILABLE: ${String(e).slice(0, 300)}\n`);
   console.log("gemini review unavailable:", String(e).slice(0, 200));
