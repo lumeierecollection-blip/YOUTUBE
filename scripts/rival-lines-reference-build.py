@@ -81,10 +81,10 @@ original = json.loads((ROOT / "data" / "rival-lines" / "penalties-ruining-footba
 assets = original["assets"]
 
 scene_specs = [
-    ("s01-hook", "hook", "reference-adaptation", "split-hook", "penalty-footage", "football-action",
+    ("s01-hook", "hook", "reference-adaptation", "split-hook", "football-action", "penalty-footage",
      {"kicker": "THE QUESTION", "title": "One chance. Two values.", "caption": "A tap-in, or a penalty? / ILLUSTRATIVE FOOTAGE",
       "split": {"a_label": "A / OPEN PLAY", "b_label": "B / PENALTY", "a_value": "0.61 xG", "b_value": "0.79 xG"},
-      "split_a_frame": 0, "split_b_frame": 30}),
+      "split_a_frame": 180, "split_b_frame": 60}),
     ("s02-value", "value", "reference-adaptation", "xg-bars", "penalty-footage", None,
      {"kicker": "THE GAP", "title": "The restart pays more", "caption": "Expected goals makes the imbalance visible."}),
     ("s03-evidence", "evidence", "reference-adaptation", "split-comparison", "penalty-footage", None,
@@ -114,7 +114,7 @@ for i, (sid, ref, vtype, treatment, asset_id, asset_b, cfg) in enumerate(scene_s
         visual["tactical"] = cfg.pop("tactical")
     scene = {
         "id": sid, "narration_ref": ref, "duration_sec": round(dur, 2), "duration_frames": round(dur * 30),
-        "visual": visual, "media": {"asset_id": asset_id, "trim_start_frames": cfg.pop("split_a_frame", 0)},
+        "visual": visual, "media": {"asset_id": asset_id, "trim_start_frames": cfg.pop("split_a_frame", 60)},
         "kicker": cfg.get("kicker", ""), "title": cfg.get("title", ""), "caption": cfg.get("caption", ""),
         "narration": dict(SECTIONS)[ref], "narration_start_sec": t["start"], "narration_end_sec": t["end"],
     }

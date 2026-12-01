@@ -86,8 +86,8 @@
         "treatment": "split-hook"
       },
       "media": {
-        "asset_id": "penalty-footage",
-        "trim_start_frames": 0
+        "asset_id": "football-action",
+        "trim_start_frames": 180
       },
       "kicker": "THE QUESTION",
       "title": "One chance. Two values.",
@@ -96,8 +96,8 @@
       "narration_start_sec": 0.0,
       "narration_end_sec": 19.416,
       "media_b": {
-        "asset_id": "football-action",
-        "trim_start_frames": 30
+        "asset_id": "penalty-footage",
+        "trim_start_frames": 60
       },
       "split": {
         "a_label": "A / OPEN PLAY",
@@ -120,7 +120,7 @@
       },
       "media": {
         "asset_id": "penalty-footage",
-        "trim_start_frames": 0
+        "trim_start_frames": 60
       },
       "kicker": "THE GAP",
       "title": "The restart pays more",
@@ -143,7 +143,7 @@
       },
       "media": {
         "asset_id": "penalty-footage",
-        "trim_start_frames": 0
+        "trim_start_frames": 60
       },
       "kicker": "THE NUMBERS",
       "title": "77% against 90%",
@@ -191,7 +191,7 @@
       },
       "media": {
         "asset_id": "penalty-footage",
-        "trim_start_frames": 0
+        "trim_start_frames": 60
       },
       "kicker": "THE MECHANISM",
       "title": "Fixed ball. Fixed distance.",
@@ -214,7 +214,7 @@
       },
       "media": {
         "asset_id": "football-action",
-        "trim_start_frames": 0
+        "trim_start_frames": 60
       },
       "kicker": "THE BRANCH",
       "title": "One outcome or many",
@@ -237,7 +237,7 @@
       },
       "media": {
         "asset_id": "match-atmosphere",
-        "trim_start_frames": 0
+        "trim_start_frames": 60
       },
       "kicker": "THE INCENTIVE",
       "title": "Let the attack continue",
@@ -260,7 +260,7 @@
       },
       "media": {
         "asset_id": "penalty-footage",
-        "trim_start_frames": 0
+        "trim_start_frames": 60
       },
       "kicker": "THE VERDICT",
       "title": "Keep the drama. Raise the threshold.",
