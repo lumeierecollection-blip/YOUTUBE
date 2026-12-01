@@ -51,7 +51,7 @@ jobs:
         working-directory: ${{ env.V5 }}
         run: |
           set -euo pipefail
-          for id in 43; do
+          for id in 44; do
             IF_ID=$id node if/render-if.mjs
           done
 
@@ -59,11 +59,21 @@ jobs:
         working-directory: ${{ env.V5 }}
         run: |
           set -euo pipefail
-          for id in 43; do
+          for id in 44; do
             echo "== $id"
             ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,duration -of default=nw=1 if/out/if$id.mp4
             ffmpeg -v error -i if/out/if$id.mp4 -f null -
           done
+
+      - name: Reference comparison (frames + timestamps)
+        working-directory: ${{ env.V5 }}
+        run: node ../../../qa/ai-tested-reference/compare-frames.mjs 44
+
+      - name: Gemini visual review (read-only)
+        working-directory: ${{ env.V5 }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node ../../../qa/ai-tested-reference/gemini-review.mjs 44
 
       - name: Upload
         if: ${{ always() }}
@@ -76,5 +86,7 @@ jobs:
             ${{ env.V5 }}/if/out/contact*.png
             ${{ env.V5 }}/if/out/stills/**
             ${{ env.V5 }}/if/out/if*.props.json
+            qa/ai-tested-reference/**
+            docs/ai-tested/reference-match/**
           if-no-files-found: warn
           retention-days: 14

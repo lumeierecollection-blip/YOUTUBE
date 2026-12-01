@@ -23,7 +23,12 @@ export type El =
   | { k: "cut"; img: string; x?: number; y: number; w: number; h: number; t: number; rot?: number; disc?: boolean; slash?: boolean; shadow?: boolean }
   | { k: "count"; y: number; t: number; to: number; dur: number; sz?: number; suffix?: string }
   | { k: "code"; y: number; w: number; t: number; dur: number; lines: string[]; sz?: number }
-  | { k: "comment"; y: number; w: number; t: number; text: string; sz?: number };
+  | { k: "comment"; y: number; w: number; t: number; text: string; sz?: number }
+  // Reference-matching primitives (InsiderForce study): coral drifting prop, evidence
+  // highlight box, and a connector between two half-width evidence cards.
+  | { k: "accent"; t: number; x: number; y: number; r: number; color?: string; rot?: number }
+  | { k: "highlight"; t: number; x: number; y: number; w: number; h: number; color?: string; label?: string }
+  | { k: "link"; t: number; x: number; y: number; w: number };
 export type Scene = { t0: number; t1: number; grid?: boolean; els: El[] };
 export type IFProps = { plan: { loop?: boolean; scenes: Scene[]; sfx: { t: number; src: string; vol: number; dur: number }[]; watermark: string }; audioSrc: string; audioDurationSec: number };
 
@@ -65,8 +70,9 @@ const LineView: React.FC<{ line: Line; time: number }> = ({ line, time }) => {
 const Card: React.FC<{ el: Extract<El, { k: "card" }>; time: number }> = ({ el, time }) => {
   const a = clamp((time - el.t) / 0.55);
   const e = easeOut(a);
+  const left = (el as any).x !== undefined ? (el as any).x : (W - el.w) / 2;
   return (
-    <div style={{ position: "absolute", left: (W - el.w) / 2, top: el.y - el.h / 2 + (1 - e) * 70, width: el.w, height: el.h, opacity: clamp(a / 0.35), borderRadius: 15, background: "#faf8f6", padding: 4, boxSizing: "border-box", boxShadow: "0 26px 34px -6px rgba(0,0,0,0.30), 0 3px 6px rgba(0,0,0,0.16), inset 0 0 0 1px rgba(0,0,0,0.05)" }}>
+    <div style={{ position: "absolute", left, top: el.y - el.h / 2 + (1 - e) * 70, width: el.w, height: el.h, opacity: clamp(a / 0.35), borderRadius: 15, background: "#faf8f6", padding: 4, boxSizing: "border-box", boxShadow: "0 26px 34px -6px rgba(0,0,0,0.30), 0 3px 6px rgba(0,0,0,0.16), inset 0 0 0 1px rgba(0,0,0,0.05)" }}>
       <div style={{ width: "100%", height: "100%", borderRadius: 11, overflow: "hidden", position: "relative", background: "#fff" }}>
         <Img src={asset(el.img)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: el.pos ?? "50% 0%" }} />
       </div>
@@ -85,6 +91,40 @@ const Star: React.FC<{ x: number; y: number; r: number; rot: number; seed: numbe
     <svg width={r * 2} height={r * 2} style={{ position: "absolute", left: x - r, top: y - r, transform: `rotate(${rot}deg)`, filter: "drop-shadow(0 18px 22px rgba(0,0,0,0.30))" }}>
       <polygon points={pts.join(" ")} fill={color} strokeLinejoin="round" stroke={color} strokeWidth={12} />
     </svg>
+  );
+};
+
+// Reference primitive: one coral 8-point prop that arrives from the frame edge and
+// keeps a slow rotation, exactly like the asterisk in the InsiderForce opening.
+const Accent: React.FC<{ el: Extract<El, { k: "accent" }>; time: number }> = ({ el, time }) => {
+  const a = clamp((time - el.t) / 0.45), e = easeOut(a);
+  const drift = (time - el.t) * 3.4;
+  const dx = el.x > W / 2 ? (1 - e) * 220 : -(1 - e) * 220;
+  return (
+    <div style={{ position: "absolute", left: el.x - el.r, top: el.y - el.r, opacity: a, transform: `translateX(${dx}px) rotate(${(el.rot ?? 0) + drift}deg) scale(${0.6 + 0.4 * e})` }}>
+      <Star x={el.r} y={el.r} r={el.r} rot={0} seed={el.x + el.y} color={el.color ?? "#d9755c"} />
+    </div>
+  );
+};
+
+// Draws the viewer's eye to the exact line of real evidence being spoken about.
+const Highlight: React.FC<{ el: Extract<El, { k: "highlight" }>; time: number }> = ({ el, time }) => {
+  const a = clamp((time - el.t) / 0.3), w = clamp((time - el.t - 0.05) / 0.35);
+  const color = el.color ?? "#d9755c";
+  return (
+    <div style={{ position: "absolute", left: el.x, top: el.y, width: el.w, height: el.h, opacity: a, borderRadius: 12, border: `6px solid ${color}`, boxShadow: `0 0 0 8px rgba(255,255,255,0.85), 0 12px 26px rgba(0,0,0,0.22)`, boxSizing: "border-box", clipPath: `inset(0 ${(1 - w) * 100}% 0 0)` }}>
+      {el.label ? <span style={{ position: "absolute", right: -4, top: -34, background: color, color: "#fff", fontSize: 24, fontWeight: 800, padding: "3px 12px", borderRadius: 8 }}>{el.label}</span> : null}
+    </div>
+  );
+};
+
+// Connector between two evidence cards: a line that draws left-to-right on cue.
+const Link: React.FC<{ el: Extract<El, { k: "link" }>; time: number }> = ({ el, time }) => {
+  const a = clamp((time - el.t) / 0.35);
+  return (
+    <div style={{ position: "absolute", left: el.x, top: el.y, width: el.w, height: 8, background: "#111", borderRadius: 6, transform: `scaleX(${a})`, transformOrigin: "left center", boxShadow: "0 2px 5px rgba(0,0,0,0.2)" }}>
+      <div style={{ position: "absolute", right: -2, top: -13, width: 0, height: 0, borderTop: "17px solid transparent", borderBottom: "17px solid transparent", borderLeft: "24px solid #111", opacity: a }} />
+    </div>
   );
 };
 
@@ -243,6 +283,9 @@ const SceneView: React.FC<{ scene: Scene; time: number }> = ({ scene, time }) =>
       if (el.k === "count") return <Count key={i} el={el} time={time} />;
       if (el.k === "code") return <Code key={i} el={el} time={time} />;
       if (el.k === "comment") return <CommentBox key={i} el={el} time={time} />;
+      if (el.k === "accent") return <Accent key={i} el={el} time={time} />;
+      if (el.k === "highlight") return <Highlight key={i} el={el} time={time} />;
+      if (el.k === "link") return <Link key={i} el={el} time={time} />;
       return <Mark key={i} el={el} time={time} />;
     })}
   </>
@@ -252,11 +295,18 @@ export const IFShort: React.FC<IFProps> = ({ plan, audioSrc }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const time = frame / fps;
-  const scene = plan.scenes.find((s) => time >= s.t0 && time < s.t1) ?? plan.scenes[plan.scenes.length - 1];
+  const idx = Math.max(0, plan.scenes.findIndex((s) => time >= s.t0 && time < s.t1));
+  const scene = plan.scenes[idx] ?? plan.scenes[plan.scenes.length - 1];
+  // Reference transition: a blurred ghost of the outgoing layout for ~0.25 s,
+  // then a one-frame clear into the new scene. No cross-dissolve or camera move.
+  const since = time - scene.t0;
+  const prev = idx > 0 ? plan.scenes[idx - 1] : null;
+  const ghostA = prev && since >= 0 && since < 0.28 ? 0.42 * (1 - since / 0.28) : 0;
   return (
     <AbsoluteFill style={{ background: BG, fontFamily }}>
       <div style={{ width: W, height: H, transform: `scale(${1080 / W})`, transformOrigin: "0 0", position: "relative", overflow: "hidden" }}>
         <div style={{ position: "absolute", left: 0, width: W, top: 927 - 24, textAlign: "center", fontSize: 40, fontWeight: 800, letterSpacing: "-0.03em", color: "#cacaca", textShadow: "0 1px 0 rgba(255,255,255,0.9)" }}>{plan.watermark}</div>
+        {ghostA > 0 && prev ? <div style={{ position: "absolute", inset: 0, opacity: ghostA, filter: "blur(9px)", transform: "scale(1.015)" }}><SceneView scene={prev} time={Math.max(0, prev.t1 - 0.12)} /></div> : null}
         <SceneView scene={scene} time={time} />
       </div>
       <Audio src={asset(audioSrc)} volume={1} />
