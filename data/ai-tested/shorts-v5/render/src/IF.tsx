@@ -263,7 +263,9 @@ const CommentBox: React.FC<{ el: Extract<El, { k: "comment" }>; time: number }> 
   return (
     <div style={{ position: "absolute", left: (W - el.w) / 2, top: el.y + (1 - e) * 40, width: el.w, opacity: a, borderRadius: 18, background: "#fff", padding: "20px 24px", boxSizing: "border-box", display: "flex", alignItems: "center", gap: 18, boxShadow: "0 26px 34px -6px rgba(0,0,0,0.30), 0 3px 6px rgba(0,0,0,0.14), inset 0 0 0 1px rgba(0,0,0,0.06)" }}>
       <div style={{ width: 54, height: 54, borderRadius: "50%", background: "#292929", flex: "none", display: "flex", alignItems: "center", justifyContent: "center" }}>
-        <Img src={asset("v7/40/raw/octicon-comment.svg")} style={{ width: 28, height: 28, filter: "invert(1)" }} />
+        <svg width="28" height="28" viewBox="0 0 24 24" aria-label="comment" style={{ display: "block" }}>
+          <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.7 9.7 0 0 1-3.4-.6L3 21l1.6-4.3A8.4 8.4 0 0 1 3.5 11.5a8.4 8.4 0 0 1 8.5-8.4 8.4 8.4 0 0 1 9 8.4Z" fill="none" stroke="#fff" strokeWidth="2" strokeLinejoin="round" />
+        </svg>
       </div>
       <div style={{ fontSize: sz, fontWeight: 700, letterSpacing: "-0.02em", color: INK, whiteSpace: "pre" }}>{el.text.slice(0, n)}<span style={{ color: "#9a9a9a" }}>{n < el.text.length || Math.floor(time * 2.4) % 2 === 0 ? "|" : ""}</span></div>
     </div>
