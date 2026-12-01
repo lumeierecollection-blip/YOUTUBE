@@ -42,7 +42,27 @@ try {
       await new Promise((r) => setTimeout(r, 4000 * (attempt + 1)));
     }
   }
-  const text = j?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("\n") || "";
+  let text = j?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("\n") || "";
+  // Current Gemini models prefer the Interactions API. Fall back to it when the
+  // legacy generateContent path is retired or overloaded.
+  if (!res?.ok) {
+    for (const model of ["gemini-4-hydrogen", "gemini-4-carbon", "gemini-3.8-flash"]) {
+      try {
+        const ir = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
+          method: "POST",
+          headers: { "content-type": "application/json", "x-goog-api-key": key, "Api-Revision": "2026-05-20" },
+          body: JSON.stringify({ model, input: [
+            { type: "text", text: prompt },
+            { type: "image", data: fs.readFileSync(sheetPath).toString("base64"), mime_type: "image/png" },
+          ], generation_config: { thinking_level: "low" } }),
+        });
+        const ij = await ir.json();
+        if (ir.ok) { text = ij.output_text || ij.interaction?.output_text || JSON.stringify(ij); used = `${model}/interactions`; res = { ok: true }; lastStatus = ir.status; break; }
+        lastStatus = ir.status; used = `${model}/interactions`;
+        if (ir.status !== 503) continue;
+      } catch (e) { used = `${model}/interactions (error)`; }
+    }
+  }
   fs.writeFileSync(outPath, `# Gemini review — Short ${id}\n\nStatus: ${res?.ok ? "completed" : `API error ${lastStatus}`} · model: ${used}\n\n${text || JSON.stringify(j?.error || j || {}).slice(0, 2000)}\n`);
   console.log(`gemini review: ${res?.ok ? "completed" : `error ${lastStatus}`} (${used}) -> ${outPath}`);
 } catch (e) {
