@@ -146,6 +146,11 @@ jobs:
           path: data/rival-lines/${{ inputs.job_id }}-prepared/
       - name: Install ffmpeg
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
       - name: Concatenate and mux audio
         env:
           JOB_ID: ${{ inputs.job_id }}
@@ -160,9 +165,19 @@ jobs:
           VOICE=$(node --input-type=module -e "import fs from 'fs'; const d=JSON.parse(fs.readFileSync('data/rival-lines/${{ inputs.job_id }}-prepared/storyboard.json','utf8')); console.log('data/rival-lines/${{ inputs.job_id }}-prepared/public/'+d.voiceover.render_path)")
           ffmpeg -hide_banner -y -i out/video.mp4 -i "$VOICE" -c:v copy -c:a aac -b:a 192k -shortest "out/${JOB_ID}-final.mp4"
           ls -lh "out/${JOB_ID}-final.mp4"
+      - name: Reference-led thumbnail
+        run: node scripts/rival-lines-production.mjs thumbnail --out "data/rival-lines/${{ inputs.job_id }}-prepared"
+      - name: Post-render frame inspection
+        run: node scripts/rival-lines-production.mjs inspect --storyboard "data/rival-lines/${{ inputs.job_id }}-prepared/storyboard.json" --video "out/${{ inputs.job_id }}-final.mp4"
       - uses: actions/upload-artifact@v4
         with:
           name: rival-lines-final-${{ inputs.job_id }}
-          path: out/${{ inputs.job_id }}-final.mp4
+          path: |
+            out/${{ inputs.job_id }}-final.mp4
+            data/rival-lines/${{ inputs.job_id }}-prepared/thumbnail.png
+            data/rival-lines/${{ inputs.job_id }}-prepared/thumbnail-spec.json
+            data/rival-lines/${{ inputs.job_id }}-prepared/post-render-contact.png
+            data/rival-lines/${{ inputs.job_id }}-prepared/post-render-frames/**
+            data/rival-lines/${{ inputs.job_id }}-prepared/post-render-qa.json
           if-no-files-found: error
           retention-days: 30

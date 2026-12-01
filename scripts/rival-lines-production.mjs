@@ -70,6 +70,12 @@ async function prepare() {
       if (competition?.render_path) scene.branding.competition_path = competition.render_path;
       else mediaErrors.push(`scene ${scene.id}: selected competition mark is unavailable`);
     }
+    // Reference-led A/B hook: a second, independently sourced clip can occupy side B.
+    if (scene.media_b?.asset_id) {
+      const b = (doc.assets || []).find((x) => x.id === scene.media_b.asset_id);
+      if (b?.render_path) scene.media_b.path = b.render_path;
+      else mediaErrors.push(`scene ${scene.id}: second footage asset is unavailable`);
+    }
     scene.duration_frames = Number(scene.duration_frames) || Math.round((Number(scene.duration_sec) || 5) * doc.fps);
   }
   if (doc.voiceover?.path) {
@@ -186,7 +192,13 @@ async function main() {
     return new Promise(() => {});
   }
   if (command === "render") return renderFinal();
-  if (command === "inspect") { const p = get("storyboard"); if (!p) throw new Error("inspect requires --storyboard"); return inspectFinal(p); }
+  if (command === "thumbnail") {
+    const { execFileSync } = await import("node:child_process");
+    const dir = get("out", "data/rival-lines/penalties-reference-led-prepared");
+    execFileSync(process.execPath, [join(ROOT, "scripts", "rival-lines-thumbnail.mjs"), dir], { stdio: "inherit" });
+    return;
+  }
+  if (command === "inspect") { const p = get("storyboard"); if (!p) throw new Error("inspect requires --storyboard"); return inspectFinal(p, get("video") ? resolve(ROOT, get("video")) : null); }
   throw new Error("Usage: node scripts/rival-lines-production.mjs <prepare|review|render|inspect> --storyboard file.json");
 }
 

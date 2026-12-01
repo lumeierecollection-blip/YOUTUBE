@@ -1,0 +1,274 @@
+{
+  "channel_id": "ch-51",
+  "job_id": "penalties-reference-led",
+  "topic_slug": "penalties-reference-led",
+  "title": "One Chance, Two Values: Why Penalties Pay More",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "script_path": "data/rival-lines/penalties-reference-led/script.json",
+  "voiceover": {
+    "path": "data/rival-lines/penalties-reference-led/public/voiceover.mp3"
+  },
+  "assets": [
+    {
+      "id": "penalty-footage",
+      "kind": "match-footage",
+      "path": "data/rival-lines/penalties-ruining-football/public/footage/vegetti-penalty-2023.mp4",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Vegetti_penalty_2023.webm",
+      "editorial_purpose": "Generic penalty-taking reconstruction; not presented as a named professional match.",
+      "rights": {
+        "basis": "CC BY-SA 4.0",
+        "evidence_url": "https://commons.wikimedia.org/wiki/File:Vegetti_penalty_2023.webm",
+        "permitted_use": "Share and adapt with attribution and share-alike terms.",
+        "status": "verified"
+      },
+      "transformative_treatment": "Editorial framing, colour treatment, pacing, captioning, and narrative context transform the source into original documentary commentary.",
+      "verification": {
+        "status": "verified",
+        "verified_by": "codex-agent",
+        "verified_at": "2026-11-22T00:00:00Z",
+        "evidence": "Verified as a real Wikimedia Commons file matching the described generic football context; used as labelled editorial reconstruction, not as a named match incident."
+      }
+    },
+    {
+      "id": "football-action",
+      "kind": "match-footage",
+      "path": "data/rival-lines/penalties-ruining-football/public/footage/this-is-soccer.mp4",
+      "source_url": "https://commons.wikimedia.org/wiki/File:This_is_soccer.webm",
+      "editorial_purpose": "Generic community football action used only as labelled editorial reconstruction.",
+      "rights": {
+        "basis": "CC BY-SA 3.0",
+        "evidence_url": "https://commons.wikimedia.org/wiki/File:This_is_soccer.webm",
+        "permitted_use": "Share and adapt with attribution and share-alike terms.",
+        "status": "verified"
+      },
+      "transformative_treatment": "Editorial framing, colour treatment, pacing, captioning, and narrative context transform the source into original documentary commentary.",
+      "verification": {
+        "status": "verified",
+        "verified_by": "codex-agent",
+        "verified_at": "2026-11-22T00:00:00Z",
+        "evidence": "Verified as a real Wikimedia Commons file matching the described generic football context; used as labelled editorial reconstruction, not as a named match incident."
+      }
+    },
+    {
+      "id": "match-atmosphere",
+      "kind": "match-footage",
+      "path": "data/rival-lines/penalties-ruining-football/public/footage/ajax-real-madrid-2019.mp4",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ajax-Real_Madrid_2019.webm",
+      "editorial_purpose": "Generic professional football atmosphere; explicitly labelled reconstruction, not a penalty incident from the reference.",
+      "rights": {
+        "basis": "CC BY 3.0",
+        "evidence_url": "https://commons.wikimedia.org/wiki/File:Ajax-Real_Madrid_2019.webm",
+        "permitted_use": "Share and adapt with attribution.",
+        "status": "verified"
+      },
+      "transformative_treatment": "Editorial framing, colour treatment, pacing, captioning, and narrative context transform the source into original documentary commentary.",
+      "verification": {
+        "status": "verified",
+        "verified_by": "codex-agent",
+        "verified_at": "2026-11-22T00:00:00Z",
+        "evidence": "Verified as a real Wikimedia Commons file matching the described generic football context; used as labelled editorial reconstruction, not as a named match incident."
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "narration_ref": "hook",
+      "duration_sec": 19.42,
+      "duration_frames": 582,
+      "visual": {
+        "type": "reference-adaptation",
+        "reference_start": "00:00",
+        "reference_end": "00:19",
+        "background": "#0B3D2E",
+        "treatment": "split-hook"
+      },
+      "media": {
+        "asset_id": "penalty-footage",
+        "trim_start_frames": 0
+      },
+      "kicker": "THE QUESTION",
+      "title": "One chance. Two values.",
+      "caption": "A tap-in, or a penalty? / ILLUSTRATIVE FOOTAGE",
+      "narration": "Which is the better chance: a tap-in at the back post, or a penalty? The answer is not what it looks like. One is a scramble in front of goal. The other is a stationary ball, twelve yards out, with the keeper restricted by law. Across a season, that difference quietly reshapes how teams attack.",
+      "narration_start_sec": 0.0,
+      "narration_end_sec": 19.416,
+      "media_b": {
+        "asset_id": "football-action",
+        "trim_start_frames": 30
+      },
+      "split": {
+        "a_label": "A / OPEN PLAY",
+        "b_label": "B / PENALTY",
+        "a_value": "0.61 xG",
+        "b_value": "0.79 xG"
+      }
+    },
+    {
+      "id": "s02-value",
+      "narration_ref": "value",
+      "duration_sec": 23.11,
+      "duration_frames": 693,
+      "visual": {
+        "type": "reference-adaptation",
+        "reference_start": "00:19",
+        "reference_end": "00:42",
+        "background": "#0B3D2E",
+        "treatment": "xg-bars"
+      },
+      "media": {
+        "asset_id": "penalty-footage",
+        "trim_start_frames": 0
+      },
+      "kicker": "THE GAP",
+      "title": "The restart pays more",
+      "caption": "Expected goals makes the imbalance visible.",
+      "narration": "Expected goals puts a number on it. A penalty is usually valued around zero point eight of a goal. A tap-in may look certain from the stands, yet many such chances are missed because the pass is rushed, the angle tightens, or a defender recovers. The spot kick removes most of those variables. The kicker picks the corner; the goalkeeper cannot move until the ball is struck.",
+      "narration_start_sec": 19.736,
+      "narration_end_sec": 42.848
+    },
+    {
+      "id": "s03-evidence",
+      "narration_ref": "evidence",
+      "duration_sec": 21.07,
+      "duration_frames": 632,
+      "visual": {
+        "type": "reference-adaptation",
+        "reference_start": "00:43",
+        "reference_end": "01:04",
+        "background": "#0B3D2E",
+        "treatment": "split-comparison"
+      },
+      "media": {
+        "asset_id": "penalty-footage",
+        "trim_start_frames": 0
+      },
+      "kicker": "THE NUMBERS",
+      "title": "77% against 90%",
+      "caption": "Similar chance quality, different conversion.",
+      "narration": "Look at the numbers from a recent Premier League season. High-value open-play shots were converted at roughly seventy-seven percent. Penalties of similar value were scored about ninety percent of the time. Same promise of a goal, different route to it. The penalty is not just another shot. It is a controlled, repeatable attempt.",
+      "narration_start_sec": 43.168,
+      "narration_end_sec": 64.24
+    },
+    {
+      "id": "s04-mechanism",
+      "narration_ref": "mechanism",
+      "duration_sec": 25.01,
+      "duration_frames": 750,
+      "visual": {
+        "type": "tactical",
+        "reference_start": "01:04",
+        "reference_end": "01:29",
+        "background": "#0B3D2E",
+        "tactical": {
+          "style": "dark",
+          "points": [
+            {
+              "x": 830,
+              "y": 310,
+              "number": "1"
+            },
+            {
+              "x": 640,
+              "y": 250,
+              "number": "2"
+            },
+            {
+              "x": 500,
+              "y": 310,
+              "number": "3"
+            },
+            {
+              "x": 170,
+              "y": 310,
+              "number": "1",
+              "team": "opponent"
+            }
+          ]
+        }
+      },
+      "media": {
+        "asset_id": "penalty-footage",
+        "trim_start_frames": 0
+      },
+      "kicker": "THE MECHANISM",
+      "title": "Fixed ball. Fixed distance.",
+      "caption": "One rehearsed action replaces a moving problem.",
+      "narration": "Here is the mechanism. The ball is fixed. The distance is fixed. The goalkeeper has to wait. The attacker chooses the direction before the defender can react. On an open-play chance, the striker must control a moving ball, beat a recovering defender and place it past a keeper who can set himself. That is why a foul near the box can be more valuable than the attack it interrupted.",
+      "narration_start_sec": 64.56,
+      "narration_end_sec": 89.568
+    },
+    {
+      "id": "s05-branching",
+      "narration_ref": "branching",
+      "duration_sec": 22.34,
+      "duration_frames": 670,
+      "visual": {
+        "type": "reference-adaptation",
+        "reference_start": "01:29",
+        "reference_end": "01:52",
+        "background": "#0B3D2E",
+        "treatment": "freeze-counterfactual"
+      },
+      "media": {
+        "asset_id": "football-action",
+        "trim_start_frames": 0
+      },
+      "kicker": "THE BRANCH",
+      "title": "One outcome or many",
+      "caption": "Illustrative open-play action, not a named match.",
+      "narration": "None of this means penalties are easy. They still carry pressure, and they still get missed. But the distribution is different. A good open-play chance branches into a dozen outcomes: a block, a deflection, a clever save. The penalty narrows that branch to one rehearsed action. When the reward is higher for the simpler action, behaviour follows.",
+      "narration_start_sec": 89.888,
+      "narration_end_sec": 112.232
+    },
+    {
+      "id": "s06-threshold",
+      "narration_ref": "threshold",
+      "duration_sec": 19.63,
+      "duration_frames": 589,
+      "visual": {
+        "type": "reference-adaptation",
+        "reference_start": "01:52",
+        "reference_end": "02:12",
+        "background": "#0B3D2E",
+        "treatment": "argument-card"
+      },
+      "media": {
+        "asset_id": "match-atmosphere",
+        "trim_start_frames": 0
+      },
+      "kicker": "THE INCENTIVE",
+      "title": "Let the attack continue",
+      "caption": "Atmosphere footage; not an incident replay.",
+      "narration": "That is the problem. A team can build a move for twenty passes and create a half-chance. One late challenge in the area replaces all of that with a high-value shot. The attacker is not cheating. The defender is not always malicious. The rules have simply made the whistle more rewarding than the pass.",
+      "narration_start_sec": 112.552,
+      "narration_end_sec": 132.184
+    },
+    {
+      "id": "s07-close",
+      "narration_ref": "close",
+      "duration_sec": 18.48,
+      "duration_frames": 554,
+      "visual": {
+        "type": "reference-adaptation",
+        "reference_start": "02:12",
+        "reference_end": "02:30",
+        "background": "#0B3D2E",
+        "treatment": "shootout"
+      },
+      "media": {
+        "asset_id": "penalty-footage",
+        "trim_start_frames": 0
+      },
+      "kicker": "THE VERDICT",
+      "title": "Keep the drama. Raise the threshold.",
+      "caption": "Sources: IFAB Law 14, Premier League, The Analyst.",
+      "narration": "So keep the drama of the spot kick, but raise the threshold. Reserve the biggest reward for clear denials of a scoring chance, and let more contested attacks continue. Penalties should decide big moments, not quietly decide every match. Keep the drama. Raise the threshold.",
+      "narration_start_sec": 132.504,
+      "narration_end_sec": 150.984
+    }
+  ],
+  "editorial_note": "All match footage is rights-verified CC material used as labelled illustration; no named incident or player is claimed."
+}

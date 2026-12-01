@@ -1,0 +1,59 @@
+{
+  "title": "One Chance, Two Values: Why Penalties Pay More",
+  "topic": "How the value gap between open-play chances and penalties changes attacking behaviour",
+  "channel_id": "ch-51",
+  "hook": "Which is the better chance: a tap-in at the back post, or a penalty? The answer is not what it looks like.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "Which is the better chance: a tap-in at the back post, or a penalty? The answer is not what it looks like. One is a scramble in front of goal. The other is a stationary ball, twelve yards out, with the keeper restricted by law. Across a season, that difference quietly reshapes how teams attack."
+    },
+    {
+      "id": "value",
+      "voiceover": "Expected goals puts a number on it. A penalty is usually valued around zero point eight of a goal. A tap-in may look certain from the stands, yet many such chances are missed because the pass is rushed, the angle tightens, or a defender recovers. The spot kick removes most of those variables. The kicker picks the corner; the goalkeeper cannot move until the ball is struck."
+    },
+    {
+      "id": "evidence",
+      "voiceover": "Look at the numbers from a recent Premier League season. High-value open-play shots were converted at roughly seventy-seven percent. Penalties of similar value were scored about ninety percent of the time. Same promise of a goal, different route to it. The penalty is not just another shot. It is a controlled, repeatable attempt."
+    },
+    {
+      "id": "mechanism",
+      "voiceover": "Here is the mechanism. The ball is fixed. The distance is fixed. The goalkeeper has to wait. The attacker chooses the direction before the defender can react. On an open-play chance, the striker must control a moving ball, beat a recovering defender and place it past a keeper who can set himself. That is why a foul near the box can be more valuable than the attack it interrupted."
+    },
+    {
+      "id": "branching",
+      "voiceover": "None of this means penalties are easy. They still carry pressure, and they still get missed. But the distribution is different. A good open-play chance branches into a dozen outcomes: a block, a deflection, a clever save. The penalty narrows that branch to one rehearsed action. When the reward is higher for the simpler action, behaviour follows."
+    },
+    {
+      "id": "threshold",
+      "voiceover": "That is the problem. A team can build a move for twenty passes and create a half-chance. One late challenge in the area replaces all of that with a high-value shot. The attacker is not cheating. The defender is not always malicious. The rules have simply made the whistle more rewarding than the pass."
+    },
+    {
+      "id": "close",
+      "voiceover": "So keep the drama of the spot kick, but raise the threshold. Reserve the biggest reward for clear denials of a scoring chance, and let more contested attacks continue. Penalties should decide big moments, not quietly decide every match. Keep the drama. Raise the threshold."
+    }
+  ],
+  "ending": "Keep the drama of the penalty, but reserve the biggest reward for clear denials of a scoring chance.",
+  "named_entities": [],
+  "match_evidence": [],
+  "major_claims": [
+    {
+      "claim": "A penalty is commonly valued near 0.79 expected goals.",
+      "source_url": "https://www.premierleague.com/news/3971315"
+    },
+    {
+      "claim": "High-value open-play shots and penalties have materially different conversion rates.",
+      "source_url": "https://dataviz.theanalyst.com/ad-hoc/rd-prem-penalties-2024-03-14/"
+    },
+    {
+      "claim": "Law 14 constrains goalkeeper movement before the ball is struck.",
+      "source_url": "https://www.theifab.com/laws/latest/the-penalty-kick/"
+    }
+  ],
+  "sources_used": [
+    "https://www.theifab.com/laws/latest/the-penalty-kick/",
+    "https://www.premierleague.com/news/3971315",
+    "https://dataviz.theanalyst.com/ad-hoc/rd-prem-penalties-2024-03-14/",
+    "https://www.youtube.com/watch?v=KRiP6lrk-gQ"
+  ]
+}
