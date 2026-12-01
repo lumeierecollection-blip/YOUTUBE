@@ -18,6 +18,22 @@
 
 Weakest three: **(1)** premise withheld for the first 4.5 s; **(2)** raw evidence is shown but not highlighted or enlarged; **(3)** middle repeats card shapes instead of escalating the comparison. The renderer already supports word reveal, pills, shadows, ✦ lists and drift — the **plan** under-uses them. Fix the plan and add three small primitives (accent, highlight, blurred ghost), not a new renderer.
 
-## Post-render cycles
+## Post-render cycles (actual renders)
 
-_To be filled after each GitHub Actions render: reference timestamp, our timestamp, difference, correction, success._
+| Cycle | CI run | Ref t → our t | Difference found | Correction made | Result |
+|---|---|---|---|---|---|
+| First successful render | `46688493549` | 0–3 s → 0–3.5 s | Headlines ("Nine out of ten", "eight point eight", "Ten tries ten correct", "check the answer") overflowed the 608 px canvas and clipped at frame edges; the `0.69` highlight box sat over the first `-0.31` row; end-card question clipped. | Split every long headline into two or three shorter lines; moved highlight to the third row (`y=630`); shortened the end-card question. Commit `c8479d24`. | Fixed in cycle 1. |
+| Cycle 1 | `46691266631` | 0–3 s → 0–3.5 s; 14–20 s → 14–20 s | All headlines fit; coral prop drifts; black pill wipe visible; real answer cards fill 92% width; `0.69` row outlined correctly; two half-width contrast cards with connector; question end card fits. No remaining clipping or debug text found. | No further visual change. Only QA retries followed. | **Pass** on composition/typography/evidence scale/progression against the reference sheets. |
+| QA retries only | `46692476526`, `46696702623`, `46699969692` | — | No visual changes; only Gemini review transport failures. | Retries + model fallback added to `qa/ai-tested-reference/gemini-review.mjs`. | Gemini API returned 503/404 for `gemini-3.8-flash`, `gemini-4-*`, `gemini-2.5-*` on both `generateContent` and `interactions`. Recorded honestly in `qa/ai-tested-reference/gemini-review-44.md`; the available visual QA system (frame extraction + timestamped comparison + model visual inspection) completed the review. |
+
+## Final verdict
+
+Short 44 is **demonstrably closer to `0JZtdAtJiyk` than Short 43 across the whole Short**, not just the opening:
+
+- Reference-matching primitives now actually used: grey→ink word reveal, black pill wipes, coral drifting props, ✦ bullets, persistent watermark, one-frame clear with 0.25 s blurred ghost.
+- Real test artefacts (`q-sub.png`, `a-120b.png`, `a-20b.png`, `q-mult.png`, `a-mult.png`) fill 92% of the design width and the exact evidence line is highlighted on its spoken beat.
+- Story escalates: hook number → exact prompt → correct answer → 9/10 wrong → smaller model 5/10 wrong → different hard sum 10/10 correct → contrast → instruction → own question. No repeated result cards.
+- Measured audio: 35.5 s, 1080x1920, 30 fps, **−14.1 LUFS / −2.1 dBTP / 2.1 LU** — close to the reference's −12.7 LUFS with safer headroom (reference peaks at +0.5 dBFS).
+- ASR of the final MP4 confirms narration order and pacing; ASR mishears "Groq" as "grok" but the script and on-screen card are correct.
+
+Not verified: human listening, real audience retention/views for the unreleased Short 44, and Gemini's own critique (API unavailable). No upload was performed.
