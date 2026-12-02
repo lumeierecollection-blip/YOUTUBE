@@ -47,7 +47,7 @@ const Head = ({ t, bg, text, bold, size = 76, top = 70, from = 0 }) => {
 const Callout = ({ t, bg, x, y, tx, ty, value, caption, from = 20, size = 64, wide }) => {
   const f = useCurrentFrame(), a = ramp(f, from, from + 14, expo), L = ramp(f, from - 10, from + 6), c = ink(t, ALIAS[bg] || bg);
   return <>
-    <svg width="1920" height="1080" style={{ position: "absolute", inset: 0 }}><polyline points={`${x},${y} ${x + (tx - x) * L},${y + (ty - y) * L} ${tx - 10 > x ? tx + 40 * L : tx - 40 * L},${ty}`} fill="none" stroke={c} strokeWidth={2} opacity={0.85} /><circle cx={x} cy={y} r={7} fill="none" stroke={c} strokeWidth={2.5} opacity={L} /></svg>
+    <svg width="1920" height="1080" style={{ position: "absolute", inset: 0 }}><polyline points={`${x},${y} ${x + (tx - x) * L},${y + (ty - y) * L} ${x + (tx - x) * L + (tx - 10 > x ? 40 : -40) * L},${y + (ty - y) * L}`} fill="none" stroke={c} strokeWidth={2} opacity={0.85} /><circle cx={x} cy={y} r={7} fill="none" stroke={c} strokeWidth={2.5} opacity={L} /></svg>
     <div style={{ position: "absolute", left: tx > x ? tx + 52 : tx - 52 - (wide ? 640 : 420), width: wide ? 640 : 420, whiteSpace: wide ? "nowrap" : "normal", top: ty - size * 0.62, textAlign: tx > x ? "left" : "right", opacity: a, color: c }}>
       <div style={{ fontFamily: SERIF, fontSize: size, lineHeight: 1 }}>{value}</div>
       {caption && <div style={{ fontFamily: SERIF, fontSize: 24, marginTop: 6, opacity: 0.8 }}>({caption})</div>}
@@ -173,7 +173,7 @@ export function IxDots({ t, bg = "paper", title, bold, groups, source, per = 10 
       {figs.map((c, i) => <Fig key={i} x={X0 + (i % per) * G} y={Y0 + Math.floor(i / per) * (G + 4)} fill={i < shown ? col(t, c) : I} />)}
     </svg>
     <div style={{ position: "absolute", left: X0 + per * G + 80, top: 330, width: 560 }}>
-      {groups.map((g, i) => <div key={i} style={{ fontFamily: SERIF, fontSize: 30, color: I, marginBottom: 34, opacity: ramp(f, 40 + i * 20, 56 + i * 20) }}><span style={{ fontSize: 76, color: col(t, g.color) }}>{g.n}</span> ({g.label})</div>)}
+      {groups.map((g, i) => <div key={i} style={{ fontFamily: SERIF, fontSize: 30, color: I, marginBottom: 34, opacity: ramp(f, 40 + i * 20, 56 + i * 20) }}><span style={{ fontSize: 76, color: col(t, g.color) }}>{g.value ?? g.n}</span> ({g.label})</div>)}
     </div>
     <Source t={t} bg={bg} text={source} />
   </Ground>;

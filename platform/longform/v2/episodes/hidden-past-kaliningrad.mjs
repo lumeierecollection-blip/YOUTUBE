@@ -27,7 +27,7 @@ export const EPISODE = {
   sound: { bed: "MUSIC_DOC_PASSING", bed_rel_db: -20, dip_scenes: [] },
   beats: [
     { id: "K01", part: "the stake", ref: "FA-oEtccS_k 0:00: the present-day stake first, on one map", src: ["GAP", "COORDS", "EOX"],
-      vo: "On the border between Poland and Lithuania there is a sparsely populated stretch of land that NATO treats as one of its most vulnerable points. It is called the Suwałki Gap. It sits on the shortest route between Belarus and a piece of Russia that is not connected to the rest of Russia at all.",
+      vo: "Russia owns a piece of land that is not connected to the rest of Russia at all. On the border between Poland and Lithuania there is a sparsely populated stretch of land that NATO treats as one of its most vulnerable points. It is called the Suwałki Gap. It sits on the shortest route between Belarus and that piece of Russia.",
       scene: { type: "map", base: "s2", terrain: 0, views: [{ ...GAPVIEW, zoom: 6.6 }, { ...GAPVIEW, f: 300 }],
         points: [{ id: "su", at: C.Suwalki, pulse: true, from: 60 }], labels: [L(C.Suwalki, "Suwałki", "place", 64, 18, 34), L([21.4, 53.6], "Poland", "country", 20), L([24.3, 55.2], "Lithuania", "country", 30), L([25.0, 53.5], "Belarus", "country", 40), L(C.Kaliningrad, "Russia", "country", 120, -40, -40)],
         tags: [{ text: "THE SUWAŁKI GAP", x: 1180, y: 280, from: 90 }] } },

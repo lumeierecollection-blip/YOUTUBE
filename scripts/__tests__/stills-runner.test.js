@@ -57,8 +57,13 @@ test("no match footage is committed on this branch", () => {
   assert.equal(tracked, "", "tracked footage: " + tracked);
 });
 
-test("the full long-form render workflow does not depend on the stills runner or its footage source", () => {
-  assert.doesNotMatch(render, /STILLS_EPISODE|footage-source|fetch-episode-footage|stills\/run\.mjs/);
+test("the full long-form render fetches pinned clips only in its footage job, and does not use the stills runner", () => {
+  assert.doesNotMatch(render, /STILLS_EPISODE|stills\/run\.mjs/);
+  const jobs = render.split(/\n(?=  [a-z-]+:\n)/);
+  const withFetch = jobs.filter((j) => /fetch-episode-footage/.test(j));
+  assert.equal(withFetch.length, 1);
+  assert.match(withFetch[0], /^  footage:/);
+  assert.doesNotMatch(render, /git (add|commit|push)/);
 });
 
 test("a counted-figure card gets a stat-timeline and its default still is taken after the count settles (not at frame 45, which read 45.2%)", async () => {

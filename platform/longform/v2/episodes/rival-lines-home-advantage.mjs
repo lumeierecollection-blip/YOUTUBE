@@ -74,11 +74,11 @@ export const EPISODE = {
   beats: [
     // ---- the 45.6% mystery
     { id: "H01", part: "the 45.6% mystery", ref: "gp4cftwGLcQ 0:00: a figure said to the viewer first", src: ["FD"],
-      vo: "Forty-five point six percent. That is how often the home team won, across all twelve thousand seven hundred and four Premier League matches since the nineteen ninety-three, ninety-four season. The away team won twenty-eight point eight.",
+      vo: "Home teams have won forty-five point six percent of Premier League matches. That is across all twelve thousand seven hundred and four of them since the nineteen ninety-three, ninety-four season. The away team won twenty-eight point eight.",
       scene: { type: "ixstat", bg: "teal", value: A.home_win, decimals: 1, suffix: "%", label: "home wins, every Premier League match since 1993/94", sub: { value: `${A.away_win}%`, caption: "away wins" }, cut: { src: "lf2/rival-lines/ha-fulham-3-cutout.png", x: 180, bottom: 70, h: 700, px: 560, py: 560, tx: 1180, ty: 300, px2: 900, py2: 700, tx2: 1180, ty2: 640 }, source: "Our count of 12,704 results · football-data.co.uk · photo: Fulham players at Craven Cottage, 10 May 2025, Timmy96, CC0" } },
     { id: "H02", part: "the 45.6% mystery", ref: "gp4cftwGLcQ 0:45: the question, with the stakes", src: ["FD"],
       vo: "Same league. Same rules. The same clubs taking turns to host each other. And still a home win is far more common than an away win. So why does the team playing in front of its own fans win so much more often?",
-      scene: { type: "ixdots", bg: "paper", title: "Who Wins A Premier League Match?", bold: "Premier League", groups: [{ n: 46, color: "home", label: "home wins · 45.6%" }, { n: 25, color: "draw", label: "draws · 25.6%" }, { n: 29, color: "away", label: "away wins · 28.8%" }], source: "Every 100 matches, rounded · our count of 12,704 results · football-data.co.uk" } },
+      scene: { type: "ixdots", bg: "paper", title: "Who Wins A Premier League Match?", bold: "Premier League", groups: [{ n: 46, value: `${A.home_win}%`, color: "home", label: "home wins" }, { n: 25, value: `${A.draw}%`, color: "draw", label: "draws" }, { n: 29, value: `${A.away_win}%`, color: "away", label: "away wins" }], source: "One figure per 100 matches, rounded to whole matches · exact shares shown · our count of 12,704 results · football-data.co.uk" } },
     { id: "H03", part: "the 45.6% mystery", ref: "gp4cftwGLcQ 1:14: the question restated, then the plan", src: ["HA"],
       vo: "That gap is called home advantage, and everyone has a favourite explanation: the crowd, the referee, the travel, the familiar pitch. So we are going to test them, one at a time, against the results.",
       scene: { type: "ixquote", bg: "paper", text: "why does home advantage exist?", bold: "home advantage", sub: "the usual suspects: the crowd · the referee · the travel · the pitch. We test them against every result since 1993.", source: "Suspects as listed in Wikipedia, Home advantage" } },
@@ -88,7 +88,7 @@ export const EPISODE = {
       scene: LINE({ title: "Real, Or Just Luck?", bold: "Real" }) },
     { id: "H05", part: "is home advantage real?", ref: "gp4cftwGLcQ: the exception that gets its own beat", src: ["FD"],
       vo: `The one exception is twenty twenty-one. Away teams won forty point three percent of matches that season, and home teams only thirty-seven point nine. Remember that season. We are coming back to it.`,
-      scene: LINE({ title: "The One Season It Flipped", bold: "Flipped", mark: { from: I2021, to: I2021, label: "2020/21" }, callouts: [{ i: I2021, s: 1, text: `away ${S21.away_win}% · home ${S21.home_win}%`, at: 60, below: false }] }) },
+      scene: LINE({ title: "The One Season It Flipped", bold: "Flipped", mark: { from: I2021, to: I2021, label: "2020/21" }, callouts: [{ i: I2021, s: 1, text: `away ${S21.away_win}% · home ${S21.home_win}%`, at: 112, below: false }] }) },
     { id: "H06", part: "is home advantage real?", ref: "gp4cftwGLcQ: the trend, with the honest framing", src: ["FD", "HA"],
       vo: "Zoom out and the edge is slowly shrinking. A straight line through the thirty-three seasons slides from about forty-six point eight percent to forty-four point five. The Wikipedia article on home advantage says it has been steadily declining for over a century.",
       scene: LINE({ title: "Real, And Shrinking", bold: "Shrinking", series: [{ name: "home wins", color: "home", vals: D.home_win }, { name: "trend", color: "accent", vals: D.home_win_fit, dash: "16 12" }], ymin: 30, ymax: 55 }) },
