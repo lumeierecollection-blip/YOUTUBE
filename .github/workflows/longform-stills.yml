@@ -44,14 +44,12 @@ jobs:
         id: chrome
         with:
           chrome-version: stable
-      - name: Fetch the clips the episode lists (same steps as the longform-render footage job)
-        env:
-          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-        run: node platform/longform/v2/fetch-footage.mjs "rival-lines-home-advantage"
-      - name: Fetch Commons match footage (CC0 / public domain / CC BY only)
-        continue-on-error: true
-        timeout-minutes: 25
-        run: node platform/longform/v2/fetch-commons-footage.mjs "rival-lines-home-advantage"
+      - name: Bring in the owner-chosen match clips (mc-*.mp4) from the commit the 19 Nov render used
+        run: |
+          git fetch --depth=1 origin 9eb557c5e8eb2237a346a9f381d920cef6d89039
+          git checkout FETCH_HEAD -- src/skills/remotion-render/public/lf2/footage
+          ls -la src/skills/remotion-render/public/lf2/footage
+          git reset -q HEAD -- src/skills/remotion-render/public/lf2/footage
       - name: Render the stills
         timeout-minutes: 45
         env:
