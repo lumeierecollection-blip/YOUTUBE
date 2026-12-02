@@ -491,6 +491,12 @@ jobs:
           else
             node scripts/gate-opening.mjs --episode "${{ matrix.episode }}" | tee "$d/opening-gate.txt"
           fi
+      - name: Counted-figure gate (DIR-06 the settled figure on the card is a number the narration says)
+        if: always() && steps.want.outputs.run == 'yes'
+        shell: bash
+        run: |
+          d="output/longform-prod/${{ matrix.episode }}"
+          node scripts/gate-stat-consistency.mjs --episode "${{ matrix.episode }}" | tee "$d/stat-gate.txt"
       - name: Low-quality preview (480p), encoded here instead of on the owner's PC
         if: always() && steps.want.outputs.run == 'yes'
         run: |

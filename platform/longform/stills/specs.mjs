@@ -7,6 +7,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT } from "../../preview/lib.mjs";
 import { autoCredit } from "../v2/credits.mjs";
+import { statText, statSettles } from "../../../src/skills/remotion-render/channels/lf2/stat-count.mjs";
 
 const THEMES = JSON.parse(readFileSync(join(ROOT, "config/longform-v2.json"), "utf8"));
 const FILE = { "rival-lines": "rival", "hidden-past": "hidden", "ai-tested": "aitest", "court-and-spotlight": "court", "red-space-facts": "space", psychology: "psych", "celebrity-news": "celebnews" };
@@ -39,7 +40,7 @@ async function build(ch, slug = ch) {
   const storyboard = [];
   let opening = 0;
   for (const b of ep.beats) {
-    const bf = b.frames || [45], frames = opening < 5 ? bf : [bf[bf.length > 1 ? 1 : 0]]; // fresh-cycle episodes carry no frames list: default one still per beat
+    const bf = b.frames || (b.scene.type === "ixstat" ? [statSettles(b.scene).frame + 20] : [45]), frames = opening < 5 ? bf : [bf[bf.length > 1 ? 1 : 0]]; // fresh-cycle episodes carry no frames list: default one still per beat
     for (const fr of frames) {
       const group = opening < 5 ? "opening" : "scenes";
       const name = `${group === "opening" ? "o" : "s"}${String(shots.length + 1).padStart(2, "0")}-${b.id}-f${fr}`;
@@ -47,6 +48,13 @@ async function build(ch, slug = ch) {
       storyboard.push({ name, beat: b.id, vo: b.vo });
       if (group === "opening") opening++;
     }
+  }
+  // A counted figure is a different number on every frame until it settles, so one still proves nothing about it (frame 45 of the Rival Lines opening read 45.2% for a 45.6% figure).
+  // Every ixstat beat gets a timeline: the frames below, each labelled with the text the shared count-up maths says it shows. DIR-06 (scripts/gate-stat-consistency.mjs) checks the settled value.
+  for (const b of ep.beats) if (b.scene.type === "ixstat") {
+    const settle = statSettles(b.scene);
+    for (const fr of [0, 15, 30, 45, settle.frame - 1, settle.frame, 90, 150]) shots.push({ name: `stat-${b.id}-f${fr}`, group: "stat-timeline", id: "LF2Scene", frame: fr, props: sceneProps(ch, b.scene),
+      label: { scene: `${b.id} · count-up timeline · frame ${fr} (${(fr / 30).toFixed(2)} s) · expected on screen: ${statText(b.scene, fr)}`, component: comp("ixstat"), technique: `settles at frame ${settle.frame} (${(settle.frame / 30).toFixed(2)} s) on ${settle.text}`, mode: "single frame of the real component with real data", note: `scripted figure: ${b.vo.split(/(?<=\.)\s/)[0]}`.slice(0, 110) } });
   }
   const byId = Object.fromEntries(ep.beats.map((b) => [b.id, b]));
   for (const tx of ep.transitions || []) for (const [k, fr] of [["start", 0], ["middle", Math.round(tx.dur / 2)], ["end", tx.dur]]) {

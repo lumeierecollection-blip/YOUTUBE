@@ -49,7 +49,7 @@ jobs:
         # Clips an episode needs that no normal branch holds come from the commit listed in platform/longform/stills/footage-source.json, at run time, never committed.
         run: |
           b="${GITHUB_REF_NAME#stills/}"
-          if [ -f "platform/longform/v2/episodes/$b.mjs" ]; then echo "STILLS_EPISODE=$b" >> "$GITHUB_ENV"; node platform/longform/stills/fetch-episode-footage.mjs "$b"; fi
+          if [ -f "platform/longform/v2/episodes/$b.mjs" ]; then echo "STILLS_EPISODE=$b" >> "$GITHUB_ENV"; node platform/longform/stills/fetch-episode-footage.mjs "$b"; node scripts/gate-stat-consistency.mjs --episode "$b"; fi
       - name: Render the stills
         timeout-minutes: 45
         env:

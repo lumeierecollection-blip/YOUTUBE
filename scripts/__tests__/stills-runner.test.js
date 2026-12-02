@@ -60,3 +60,16 @@ test("no match footage is committed on this branch", () => {
 test("the full long-form render workflow does not depend on the stills runner or its footage source", () => {
   assert.doesNotMatch(render, /STILLS_EPISODE|footage-source|fetch-episode-footage|stills\/run\.mjs/);
 });
+
+test("a counted-figure card gets a stat-timeline and its default still is taken after the count settles (not at frame 45, which read 45.2%)", async () => {
+  const { SPECS } = await import("../../platform/longform/stills/specs.mjs");
+  const ep = await SPECS["rival-lines"]("rival-lines-home-advantage");
+  const tl = ep.shots.filter((s) => s.group === "stat-timeline");
+  assert.deepEqual(tl.map((s) => s.frame), [0, 15, 30, 45, 54, 55, 90, 150]);
+  assert.match(tl.find((s) => s.frame === 45).label.scene, /expected on screen: 45\.3%/);
+  assert.match(tl.find((s) => s.frame === 54).label.scene, /expected on screen: 45\.5%/);
+  assert.match(tl.find((s) => s.frame === 55).label.scene, /expected on screen: 45\.6%/);
+  const h01 = ep.shots.find((s) => /-H01-f/.test(s.name) && s.group !== "stat-timeline");
+  assert.ok(h01.frame >= 55, `H01 default still at frame ${h01.frame}`);
+  for (const s of tl) assert.equal(s.props.scene?.value ?? s.props.value, 45.6);
+});
