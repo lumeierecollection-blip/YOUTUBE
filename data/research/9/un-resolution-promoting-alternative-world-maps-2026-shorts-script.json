@@ -1,0 +1,47 @@
+{
+  "channel_id": "9",
+  "topic_slug": "un-resolution-promoting-alternative-world-maps-2026",
+  "format": "shorts",
+  "hook": "The 16th-century Mercator map makes Africa appear roughly the same size as Greenland.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "The 16th-century Mercator map makes Africa appear roughly the same size as Greenland.",
+      "text_overlay": {
+        "text": "Africa vs Greenland size distortion"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "On September 4, 2026, the United Nations General Assembly passed resolution A/80/L.104 to replace it. Togo and the African Union led this initiative to counter cartographic distortion of the Mercator projection.",
+      "text_overlay": {
+        "text": "UN Resolution 80/L.104"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "The United States cast the sole vote against the resolution, while 164 other nations supported it.",
+      "text_overlay": {
+        "text": "164 to 1 vote"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Africa is actually 14 times larger than Greenland on the 2018 Equal Earth projection map.",
+      "text_overlay": {
+        "text": "Equal Earth projection adoption"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "The 16th-century Mercator map is finally being phased out by the United Nations General Assembly.",
+      "text_overlay": {
+        "text": "Mercator map phased out"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.un.org/osaa/en/news/victory-africa-un-votes-resolution-correct-map",
+    "https://www.reuters.com/world/africa/un-approves-resolution-support-map-that-shows-africas-true-size-2026-09-04"
+  ]
+}

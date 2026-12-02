@@ -1,0 +1,122 @@
+{
+  "topic_slug": "un-resolution-promoting-alternative-world-maps-2026",
+  "strongest_angle": "The United Nations General Assembly adopted a resolution on September 4, 2026, by a vote of 164 to one, urging governments, schools, and tech companies to shift away from the 16th-century Mercator projection in favor of equal-area map projections like the 2018 Equal Earth projection to correctly show Africa's size.",
+  "key_facts": [
+    {
+      "fact": "On September 4, 2026, the United Nations General Assembly adopted resolution A/80/L.104 by 164 votes to one, encouraging the replacement of the Mercator map with equal-area projections.",
+      "source_url": "https://www.un.org/osaa/en/news/victory-africa-un-votes-resolution-correct-map",
+      "source_name": "Office of the Special Adviser on Africa",
+      "confidence": "high"
+    },
+    {
+      "fact": "The Republic of Togo and the African Union led the initiative at the United Nations to counter the cartographic distortion of the 16th-century Mercator projection.",
+      "source_url": "https://www.reuters.com/world/africa/un-approves-resolution-support-map-that-shows-africas-true-size-2026-09-04",
+      "source_name": "Reuters",
+      "confidence": "high"
+    },
+    {
+      "fact": "The 2018 Equal Earth projection follows the Earth's curvature to show continents in their true proportions compared to the Mercator map which makes Greenland appear roughly the same size as Africa even though Africa is about 14 times larger.",
+      "source_url": "https://www.reuters.com/world/africa/un-approves-resolution-support-map-that-shows-africas-true-size-2026-09-04",
+      "source_name": "Reuters",
+      "confidence": "high"
+    },
+    {
+      "fact": "By 164 votes to one, Member States at the United Nations endorsed the resolution on Friday, September 4, 2026, with the United States casting the sole vote against it.",
+      "source_url": "https://www.un.org/en/unis-nairobi/un-tells-world-stop-making-africa-look-small",
+      "source_name": "United Nations",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "UN General Assembly resolution vote in favor",
+      "value": 164,
+      "unit": "votes",
+      "source_url": "https://www.un.org/en/unis-nairobi/un-tells-world-stop-making-africa-look-small"
+    },
+    {
+      "label": "UN General Assembly resolution vote against",
+      "value": 1,
+      "unit": "votes",
+      "source_url": "https://www.un.org/en/unis-nairobi/un-tells-world-stop-making-africa-look-small"
+    },
+    {
+      "label": "Year of the Mercator projection",
+      "value": 16,
+      "unit": "century",
+      "source_url": "https://www.reuters.com/world/africa/un-approves-resolution-support-map-that-shows-africas-true-size-2026-09-04"
+    },
+    {
+      "label": "Year of the Equal Earth projection",
+      "value": 2018,
+      "unit": "year",
+      "source_url": "https://apnews.com/article/un-africa-map-mercator-equal-earth-projection-b138fe9f76d7ff54cc7d5c9b1ddfa983"
+    },
+    {
+      "label": "Size multiplier where Africa is larger than Greenland",
+      "value": 14,
+      "unit": "times",
+      "source_url": "https://www.reuters.com/world/africa/un-approves-resolution-support-map-that-shows-africas-true-size-2026-09-04"
+    },
+    {
+      "label": "UN General Assembly resolution number",
+      "value": 80,
+      "unit": "resolution series",
+      "source_url": "https://www.un.org/osaa/en/news/victory-africa-un-votes-resolution-correct-map"
+    }
+  ],
+  "quotes": [
+    {
+      "text": "The 2018 Equal Earth projection, on the other hand, follows the Earth’s curvature and shows continents in their true proportions.",
+      "speaker": "The Associated Press",
+      "source_name": "AP News",
+      "source_url": "https://apnews.com/article/un-africa-map-mercator-equal-earth-projection-b138fe9f76d7ff54cc7d5c9b1ddfa983"
+    },
+    {
+      "text": "By 164 votes to one, Member States on Friday endorsed a resolution promoting map projections that more accurately reflect the true size of continents – the culmination of an African-led campaign against the 16th-century Mercator projection, still the most widely used map in the world.",
+      "speaker": "United Nations",
+      "source_name": "United Nations",
+      "source_url": "https://www.un.org/en/unis-nairobi/un-tells-world-stop-making-africa-look-small"
+    },
+    {
+      "text": "The United Nations General Assembly adopted resolution A/80/L.104 to “Correct the Map” on 4 September 2026. The initiative was led by the Republic of Togo and the African Union. UN Photo.",
+      "speaker": "Office of the Special Adviser on Africa",
+      "source_name": "Office of the Special Adviser on Africa",
+      "source_url": "https://www.un.org/osaa/en/news/victory-africa-un-votes-resolution-correct-map"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "United Nations General Assembly",
+      "kind": "organization"
+    },
+    {
+      "name": "Togo",
+      "kind": "place"
+    },
+    {
+      "name": "African Union",
+      "kind": "organization"
+    },
+    {
+      "name": "Mercator",
+      "kind": "object"
+    },
+    {
+      "name": "Equal Earth",
+      "kind": "object"
+    },
+    {
+      "name": "Africa",
+      "kind": "place"
+    },
+    {
+      "name": "Greenland",
+      "kind": "place"
+    },
+    {
+      "name": "United States",
+      "kind": "place"
+    }
+  ]
+}
