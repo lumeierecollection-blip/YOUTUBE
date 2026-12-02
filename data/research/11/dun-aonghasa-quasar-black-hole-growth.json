@@ -1,0 +1,84 @@
+{
+  "topic_slug": "dun-aonghasa-quasar-black-hole-growth",
+  "strongest_angle": "The discovery of the Dún Aonghasa quasar by the European Space Agency's Euclid space telescope challenges existing models of supermassive black hole growth in the early universe.",
+  "key_facts": [
+    {
+      "fact": "The European Space Agency's Euclid space telescope discovered the most distant quasar named Dún Aonghasa, containing a 360 million-sun-mass galactic core seen 630 million years after the Big Bang.",
+      "source_url": "https://www.esa.int/articles/about-us/directorates/science/euclid/euclid-breaks-own-quasar-record-by-40-million-years",
+      "source_name": "European Space Agency",
+      "confidence": "high"
+    },
+    {
+      "fact": "The discovery of Dún Aonghasa, also classified as J1504+6252, breaks Euclid's previous record announced in July by 40 million years.",
+      "source_url": "https://www.popsci.com/science/oldest-quasar-euclid-telescope",
+      "source_name": "Popular Science",
+      "confidence": "high"
+    },
+    {
+      "fact": "Unlike other distant quasars, Dún Aonghasa is consuming material at a relatively slow rate according to observations published in Astronomy and Astrophysics.",
+      "source_url": "https://www.space.com/astronomy/black-holes/dark-universe-detective-telescope-discovers-most-distant-and-ancient-supermassive-black-hole-powered-quasar",
+      "source_name": "Space.com",
+      "confidence": "medium"
+    },
+    {
+      "fact": "Researchers including Julien Wolf from the Max Planck Institute for Astronomy published findings on the EUCL J150452.291+625224.39 quasar selected from Euclid Wide Survey imaging.",
+      "source_url": "https://www.mpg.de/27041019/preprint_wolf_quasar_dunaonghasa_2026.pdf",
+      "source_name": "Max Planck Institute for Astronomy",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Time after Big Bang",
+      "value": 630,
+      "unit": "million years",
+      "source_url": "https://www.esa.int/articles/about-us/directorates/science/euclid/euclid-breaks-own-quasar-record-by-40-million-years"
+    },
+    {
+      "label": "Black hole mass",
+      "value": 360,
+      "unit": "million solar masses",
+      "source_url": "https://www.esa.int/articles/about-us/directorates/science/euclid/euclid-breaks-own-quasar-record-by-40-million-years"
+    },
+    {
+      "label": "Record broken by",
+      "value": 40,
+      "unit": "million years",
+      "source_url": "https://www.esa.int/articles/about-us/directorates/science/euclid/euclid-breaks-own-quasar-record-by-40-million-years"
+    }
+  ],
+  "quotes": [
+    {
+      "text": "Finding quasars at ever-increasing distances, at the edge of the observable universe, teaches us something about how the black holes in their centres grew",
+      "speaker": "Julien Wolf",
+      "source_name": "Max Planck Institute for Astronomy",
+      "source_url": "https://www.mpia.de/news/science/2026-10-dun-aonghasa"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "Euclid",
+      "kind": "object"
+    },
+    {
+      "name": "Dún Aonghasa",
+      "kind": "place"
+    },
+    {
+      "name": "European Space Agency",
+      "kind": "organization"
+    },
+    {
+      "name": "Max Planck Institute for Astronomy",
+      "kind": "organization"
+    },
+    {
+      "name": "Julien Wolf",
+      "kind": "person"
+    },
+    {
+      "name": "J1504+6252",
+      "kind": "object"
+    }
+  ]
+}

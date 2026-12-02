@@ -1,0 +1,73 @@
+{
+  "channel_id": "11",
+  "topic_slug": "dun-aonghasa-quasar-black-hole-growth",
+  "format": "shorts",
+  "hook": "The European Space Agency's Euclid telescope just found Dún Aonghasa, a quasar seen 630 million years after the Big Bang.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "The European Space Agency's Euclid telescope just found Dún Aonghasa, a quasar seen 630 million years after the Big Bang.",
+      "visual_cue": "CGI animation of a glowing quasar shining in the early dark universe.",
+      "sfx_cue": "Deep, resonant cosmic bass swell.",
+      "b_roll": [
+        "Euclid space telescope artistic rendering"
+      ],
+      "text_overlay": {
+        "text": "Dún Aonghasa: The Black Hole Mystery"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "How did the 360 million-solar-mass Dún Aonghasa reach such size so early in cosmic history?",
+      "visual_cue": "Timeline graphic showing 630 million years post-Big Bang.",
+      "sfx_cue": "Soft, rhythmic ticking sound.",
+      "b_roll": [
+        "Euclid Wide Survey field imaging"
+      ],
+      "text_overlay": {
+        "text": "630 Million Years After Big Bang"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "Astronomy and Astrophysics reports Dún Aonghasa, a distant quasar, consumes material at a surprisingly slow rate.",
+      "visual_cue": "Close-up of accretion disk animation slowing down.",
+      "sfx_cue": "Sound of rapid motion fading to a low hum.",
+      "b_roll": [
+        "Astronomy and Astrophysics journal publication graphic"
+      ],
+      "text_overlay": {
+        "text": "Slow Feeding Rate"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "This 360 million-solar-mass black hole challenges existing models of how early universe structures grow so fast.",
+      "visual_cue": "Data chart showing the 40 million year gap compared to previous records.",
+      "sfx_cue": "High-pitched digital shimmer.",
+      "b_roll": [
+        "Julien Wolf research team photo",
+        "Deep space starfield"
+      ],
+      "text_overlay": {
+        "text": "40 Million Year Record"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Check the Euclid Wide Survey imaging to see how Dún Aonghasa changes our view of space.",
+      "visual_cue": "Slow zoom out from the quasar into the vastness of space.",
+      "sfx_cue": "Fading cosmic ambient sound.",
+      "b_roll": [
+        "Galactic nebula imagery"
+      ],
+      "text_overlay": {
+        "text": "Rewriting Cosmic History"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.esa.int/articles/about-us/directorates/science/euclid/euclid-breaks-own-quasar-record-by-40-million-years",
+    "https://www.mpg.de/27041019/preprint_wolf_quasar_dunaonghasa_2026.pdf"
+  ]
+}
