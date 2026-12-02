@@ -1,0 +1,53 @@
+name: Diagnostic - opening trace
+
+# Voice stage only: generates the first section of one episode's narration a few times and records, after each processing step, whether the opening words are
+# still audible (scripts/diag_opening_trace.py). Renders no video, holds no YouTube credentials, has no upload step and cannot publish.
+# Push to diag/opening-trace-<episode-slug> (e.g. diag/opening-trace-rival-lines-home-advantage).
+on:
+  push:
+    branches:
+      - "diag/opening-trace-**"
+
+concurrency:
+  group: diag-opening-${{ github.ref_name }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip3 install --quiet faster-whisper "av==15.1.0"
+      - name: Trace the opening
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+        run: |
+          slug="${GITHUB_REF_NAME#diag/opening-trace-}"
+          node scripts/diag-opening-trace.mjs "$slug" 3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: opening-trace-${{ github.run_id }}
+          retention-days: 14
+          if-no-files-found: ignore
+          path: |
+            output/diag/**/*.mp3
+            output/diag/**/trace.json
+            output/diag/**/section0.txt
