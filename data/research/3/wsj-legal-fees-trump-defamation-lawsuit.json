@@ -1,0 +1,81 @@
+{
+  "topic_slug": "wsj-legal-fees-trump-defamation-lawsuit",
+  "strongest_angle": "Examining the court filings where The Wall Street Journal demands over $1 million in attorneys' fees from President Donald Trump under Florida's Anti-SLAPP law after a federal judge dismissed a $10 billion defamation lawsuit.",
+  "key_facts": [
+    {
+      "fact": "President Donald Trump filed a $10 billion defamation lawsuit against The Wall Street Journal, which was dismissed by U.S. District Judge Darrin P. Gayles in the U.S. District Court for the Southern District of Florida.",
+      "source_url": "https://news.bloomberglaw.com/litigation/wsj-solicits-attorneys-fees-costs-in-trump-defamation-suit",
+      "source_name": "Bloomberg Law",
+      "confidence": "high"
+    },
+    {
+      "fact": "On December 1, 2026, lawyers for Dow Jones & Company, News Corporation, Keith Rupert Murdoch, and Robert Thomson filed a motion asking President Donald Trump to pay over $1 million in legal fees and costs.",
+      "source_url": "https://variety.com/2026/biz/news/rupert-murdoch-wsj-trump-lawsuit-legal-fees-1236961826",
+      "source_name": "Variety",
+      "confidence": "high"
+    },
+    {
+      "fact": "U.S. District Judge Darrin P. Gayles threw out the complaint with prejudice, determining the case lacked merit and that relief under Florida's Anti-SLAPP law is proper.",
+      "source_url": "https://lawandcrime.com/high-profile/trump-should-be-on-hook-for-full-fee-award-north-of-1m-after-bringing-meritless-lawsuit-over-epstein-letter-wsj-demands",
+      "source_name": "Law & Crime",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Defamation lawsuit amount",
+      "value": 10000000000,
+      "unit": "dollars",
+      "source_url": "https://news.bloomberglaw.com/litigation/wsj-solicits-attorneys-fees-costs-in-trump-defamation-suit"
+    },
+    {
+      "label": "Requested legal fees",
+      "value": 1000000,
+      "unit": "dollars",
+      "source_url": "https://news.bloomberglaw.com/litigation/wsj-solicits-attorneys-fees-costs-in-trump-defamation-suit"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Donald J. Trump",
+      "kind": "person"
+    },
+    {
+      "name": "The Wall Street Journal",
+      "kind": "organization"
+    },
+    {
+      "name": "Dow Jones & Company, Inc.",
+      "kind": "organization"
+    },
+    {
+      "name": "News Corporation",
+      "kind": "organization"
+    },
+    {
+      "name": "Keith Rupert Murdoch",
+      "kind": "person"
+    },
+    {
+      "name": "Robert Thomson",
+      "kind": "person"
+    },
+    {
+      "name": "Khadeeja Safdar",
+      "kind": "person"
+    },
+    {
+      "name": "Darrin P. Gayles",
+      "kind": "person"
+    },
+    {
+      "name": "U.S. District Court for the Southern District of Florida",
+      "kind": "place"
+    },
+    {
+      "name": "Florida",
+      "kind": "place"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "channel_id": "3",
+  "topic_slug": "wsj-legal-fees-trump-defamation-lawsuit",
+  "format": "shorts",
+  "hook": "Donald Trump’s $10 billion defamation lawsuit against The Wall Street Journal just backfired, costing him $1 million. He now faces a demand for over $1 million in legal fees and costs.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "Donald Trump’s $10 billion defamation lawsuit against The Wall Street Journal just backfired, costing him $1 million. He now faces a demand for over $1 million in legal fees and costs.",
+      "text_overlay": {
+        "text": "$10 Billion Lawsuit"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "In the U.S. District Court for the Southern District of Florida, why is he paying?",
+      "text_overlay": {
+        "text": "Case Dismissed"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "However, Florida’s Anti-SLAPP law now forces him to pay these legal fees for filing meritless litigation.",
+      "text_overlay": {
+        "text": "Florida Anti-SLAPP"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Gayles dismissed the case with prejudice, ruling it lacked legal merit.",
+      "text_overlay": {
+        "text": "$1 Million Demand"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Dow Jones & Company now awaits the court's final order on these $1 million costs.",
+      "text_overlay": {
+        "text": "Pending Resolution"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://news.bloomberglaw.com/litigation/wsj-solicits-attorneys-fees-costs-in-trump-defamation-suit",
+    "https://variety.com/2026/biz/news/rupert-murdoch-wsj-trump-lawsuit-legal-fees-1236961826"
+  ]
+}
