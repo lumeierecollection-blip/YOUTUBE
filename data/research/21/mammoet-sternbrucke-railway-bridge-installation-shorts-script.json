@@ -1,0 +1,74 @@
+{
+  "channel_id": "21",
+  "topic_slug": "mammoet-sternbrucke-railway-bridge-installation",
+  "format": "shorts",
+  "hook": "Engineers moved a 3,700-tonne bridge through a city in under 24 hours.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "Engineers moved a 3,700-tonne bridge through a city in under 24 hours.",
+      "visual_cue": "Close-up of the massive steel structure of the Sternbrücke bridge.",
+      "sfx_cue": "Low mechanical hum of heavy machinery.",
+      "b_roll": [
+        "Sternbrücke steel span during transport"
+      ],
+      "text_overlay": {
+        "text": "3,700-tonne bridge transport"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "On July 30, the team at Mammoet began the relocation of the new Sternbrücke railway bridge in Hamburg, Germany. How do you transport a massive steel structure 500 meters down a public street?",
+      "visual_cue": "Map showing the 500-meter route from the assembly yard to Max-Brauer-Allee.",
+      "sfx_cue": "Sound of heavy hydraulic transporters starting up.",
+      "b_roll": [
+        "Assembly yard in Hamburg",
+        "Map of Max-Brauer-Allee route"
+      ],
+      "text_overlay": {
+        "text": "500-meter route on Max-Brauer-Allee"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "But moving this 3,700-tonne bridge required specialized remote-controlled platforms to navigate Hamburg's tight city streets.",
+      "visual_cue": "Low angle shot of the self-propelled modular transporters moving the bridge.",
+      "sfx_cue": "Rhythmic clanking of tank-like treads on pavement.",
+      "b_roll": [
+        "Self-propelled modular transporters"
+      ],
+      "text_overlay": {
+        "text": "Self-propelled modular transporters"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Mammoet successfully maneuvered the 3,700-tonne steel span down Max-Brauer-Allee overnight. They rotated the bridge 45 degrees, lowering it onto the concrete bridge supports by 7 a.m. July 31.",
+      "visual_cue": "Time-lapse of the bridge rotation and final placement onto abutments.",
+      "sfx_cue": "Hydraulic hissing and mechanical locking sounds.",
+      "b_roll": [
+        "Bridge rotation 45 degrees",
+        "Bridge lowering onto abutments"
+      ],
+      "text_overlay": {
+        "text": "45-degree rotation complete"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "This massive 500-meter relocation finished in under 24 hours.",
+      "visual_cue": "Wide shot of the bridge in its final position over the tracks.",
+      "sfx_cue": "Ambient city noise returning to normal.",
+      "b_roll": [
+        "Sternbrücke in final position"
+      ],
+      "text_overlay": {
+        "text": "Installation finished in 24 hours"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.globalconstructionreview.com/mammoet-installs-crucial-hamburg-bridge-in-under-24-hours",
+    "https://hardhatreport.com/story/sternbrucke-hamburg-mammoet-rail-bridge-move"
+  ]
+}

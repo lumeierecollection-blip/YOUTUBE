@@ -1,0 +1,92 @@
+{
+  "topic_slug": "mammoet-sternbrucke-railway-bridge-installation",
+  "strongest_angle": "Analyzing how Mammoet successfully pre-assembled the 3,700-tonne Sternbrücke railway bridge over 14 months and transported it 500 meters down Max-Brauer-Allee in Hamburg using self-propelled modular transporters in under 24 hours.",
+  "key_facts": [
+    {
+      "fact": "Mammoet assembled the new Sternbrücke railway bridge over a 14-month period in a laydown area in Hamburg, Germany.",
+      "source_url": "https://www.globalconstructionreview.com/mammoet-installs-crucial-hamburg-bridge-in-under-24-hours",
+      "source_name": "Global Construction Review",
+      "confidence": "high"
+    },
+    {
+      "fact": "The heavy-lift specialist transported the 3,700-tonne steel span 500 meters down Max-Brauer-Allee in Hamburg.",
+      "source_url": "https://hardhatreport.com/story/sternbrucke-hamburg-mammoet-rail-bridge-move",
+      "source_name": "Hard Hat Report",
+      "confidence": "high"
+    },
+    {
+      "fact": "The entire bridge transport and installation operation was completed in under 24 hours on July 30 and 31.",
+      "source_url": "https://hardhatreport.com/story/sternbrucke-hamburg-mammoet-rail-bridge-move",
+      "source_name": "Hard Hat Report",
+      "confidence": "high"
+    },
+    {
+      "fact": "The operation involved turning the structure 45 degrees before lowering it onto its permanent abutments by 7 a.m.",
+      "source_url": "https://hardhatreport.com/story/sternbrucke-hamburg-mammoet-rail-bridge-move",
+      "source_name": "Hard Hat Report",
+      "confidence": "medium"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Bridge weight",
+      "value": 3700,
+      "unit": "tonnes",
+      "source_url": "https://www.cranebriefing.com/news/mammoet-moves-3-700-tonne-hamburg-railway-bridge-in-one-piece/8137648.article"
+    },
+    {
+      "label": "Assembly duration",
+      "value": 14,
+      "unit": "months",
+      "source_url": "https://www.globalconstructionreview.com/mammoet-installs-crucial-hamburg-bridge-in-under-24-hours"
+    },
+    {
+      "label": "Transport distance",
+      "value": 500,
+      "unit": "meters",
+      "source_url": "https://www.globalconstructionreview.com/mammoet-installs-crucial-hamburg-bridge-in-under-24-hours"
+    },
+    {
+      "label": "Installation time",
+      "value": 24,
+      "unit": "hours",
+      "source_url": "https://www.cranebriefing.com/news/mammoet-moves-3-700-tonne-hamburg-railway-bridge-in-one-piece/8137648.article"
+    },
+    {
+      "label": "Rotation angle",
+      "value": 45,
+      "unit": "degrees",
+      "source_url": "https://hardhatreport.com/story/sternbrucke-hamburg-mammoet-rail-bridge-move"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "Mammoet",
+      "kind": "organization"
+    },
+    {
+      "name": "Sternbrücke",
+      "kind": "object"
+    },
+    {
+      "name": "Hamburg",
+      "kind": "place"
+    },
+    {
+      "name": "Max-Brauer-Allee",
+      "kind": "place"
+    },
+    {
+      "name": "Deutsche Bahn",
+      "kind": "organization"
+    }
+  ],
+  "quotes": [
+    {
+      "text": "Mammoet built Hamburg's new Sternbrücke on a yard 500 meters away, then carried the 108-meter, 3,700-tonne steel span down a city street on self-propelled modular transporters overnight on July 30 and 31, turning it 45 degrees and lowering it onto its abutments by 7 a.m.",
+      "speaker": "George Karpenko",
+      "source_name": "Hard Hat Report",
+      "source_url": "https://hardhatreport.com/story/sternbrucke-hamburg-mammoet-rail-bridge-move"
+    }
+  ]
+}
