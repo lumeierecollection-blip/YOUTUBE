@@ -1,0 +1,110 @@
+{
+  "topic_slug": "cambridge-united-leicester-city-tactical-analysis",
+  "strongest_angle": "Cambridge United defeated Leicester City 3-0 on December 1, 2026 at the Abbey Stadium, ending Leicester's five-match unbeaten run in League One through goals from D. Ball, G. Yahyai, and Z. Bradshaw.",
+  "key_facts": [
+    {
+      "fact": "Cambridge United defeated Leicester City 3-0 at the Cledara Abbey Stadium on December 1, 2026 in Sky Bet League One.",
+      "source_url": "https://www.cambridgeunited.com/news/report-cambridge-united-3-0-leicester-city",
+      "source_name": "Cambridge United F.C.",
+      "confidence": "high"
+    },
+    {
+      "fact": "D. Ball scored the opening goal for Cambridge United in the 13th minute against Leicester City.",
+      "source_url": "https://www.bbc.co.uk/sport/football/live/crp3e7vy7eekt",
+      "source_name": "BBC Sport",
+      "confidence": "high"
+    },
+    {
+      "fact": "G. Yahyai scored Cambridge United's second goal in the 17th minute to put the hosts 2-0 up.",
+      "source_url": "https://www.bbc.co.uk/sport/football/live/crp3e7vy7eekt",
+      "source_name": "BBC Sport",
+      "confidence": "high"
+    },
+    {
+      "fact": "Z. Bradshaw scored Cambridge United's third goal in the 79th minute in front of the Newmarket Road End to secure the 3-0 scoreline.",
+      "source_url": "https://www.cambridgeunited.com/news/report-cambridge-united-3-0-leicester-city",
+      "source_name": "Cambridge United F.C.",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Cambridge United goals",
+      "value": 3,
+      "unit": "goals",
+      "source_url": "https://www.cambridgeunited.com/news/report-cambridge-united-3-0-leicester-city"
+    },
+    {
+      "label": "Leicester City goals",
+      "value": 0,
+      "unit": "goals",
+      "source_url": "https://www.cambridgeunited.com/news/report-cambridge-united-3-0-leicester-city"
+    },
+    {
+      "label": "D. Ball goal minute",
+      "value": 13,
+      "unit": "minute",
+      "source_url": "https://www.bbc.co.uk/sport/football/live/crp3e7vy7eekt"
+    },
+    {
+      "label": "G. Yahyai goal minute",
+      "value": 17,
+      "unit": "minute",
+      "source_url": "https://www.bbc.co.uk/sport/football/live/crp3e7vy7eekt"
+    },
+    {
+      "label": "Z. Bradshaw goal minute",
+      "value": 79,
+      "unit": "minute",
+      "source_url": "https://www.bbc.co.uk/sport/football/live/crp3e7vy7eekt"
+    },
+    {
+      "label": "Unbeaten run length",
+      "value": 5,
+      "unit": "matches",
+      "source_url": "https://www.footballmad.co.uk/news/russell-martin-whatever-leicester-do-tactically-is-pointless-without-desire-1c371cc6"
+    }
+  ],
+  "quotes": [
+    {
+      "text": "Russell Martin blamed his Leicester players’ desire for the 3-0 defeat to Cambridge.",
+      "speaker": "Press Association Sport Staff",
+      "source_name": "Express and Star",
+      "source_url": "https://www.expressandstar.com/uk-sports/russell-martin-whatever-leicester-do-tactically-is-pointless-without-desire-9386752"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "Cambridge United",
+      "kind": "organization"
+    },
+    {
+      "name": "Leicester City",
+      "kind": "organization"
+    },
+    {
+      "name": "D. Ball",
+      "kind": "person"
+    },
+    {
+      "name": "G. Yahyai",
+      "kind": "person"
+    },
+    {
+      "name": "Z. Bradshaw",
+      "kind": "person"
+    },
+    {
+      "name": "Russell Martin",
+      "kind": "person"
+    },
+    {
+      "name": "Cledara Abbey Stadium",
+      "kind": "place"
+    },
+    {
+      "name": "Newmarket Road End",
+      "kind": "place"
+    }
+  ]
+}

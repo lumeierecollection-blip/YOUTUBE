@@ -1,0 +1,47 @@
+{
+  "channel_id": "4",
+  "topic_slug": "cambridge-united-leicester-city-tactical-analysis",
+  "format": "shorts",
+  "hook": "Leicester City entered their match on a 5-match unbeaten run, but Cambridge United ended it in 79 minutes.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "Leicester City entered their match on a 5-match unbeaten run, but Cambridge United ended it in 79 minutes.",
+      "text_overlay": {
+        "text": "5-match unbeaten run broken"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "What early goals helped Cambridge United secure a dominant 3-0 victory over their League One rivals?",
+      "text_overlay": {
+        "text": "Cambridge 3-0 Leicester"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "D. Ball opened the scoring in the 13th minute to put Cambridge United ahead early. G. Yahyai then doubled that lead just four minutes later to stun the visiting side.",
+      "text_overlay": {
+        "text": "Bradshaw scores 3rd goal"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "This final strike in front of the Newmarket Road End secured the 3-0 scoreline.",
+      "text_overlay": {
+        "text": "Cambridge United 3, Leicester City 0"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Cambridge United secured all 3 points at the Cledara Abbey Stadium.",
+      "text_overlay": {
+        "text": "3 points for Cambridge"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.cambridgeunited.com/news/report-cambridge-united-3-0-leicester-city",
+    "https://www.bbc.co.uk/sport/football/live/crp3e7vy7eekt"
+  ]
+}
