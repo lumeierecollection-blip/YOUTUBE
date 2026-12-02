@@ -26,7 +26,7 @@ test("TTS_LEAD_MAX=0 turns it off", () => {
 
 test("the guard is wired into the helper's main path, right after the first alignment, and warns", () => {
   const src = readFileSync("src/utils/tts_gemini.py", "utf8").replace(/\r\n/g, "\n");
-  const at = src.indexOf("words, matched, total = align(a.mp3, text)");
+  const at = src.indexOf("words, matched, total, lead = align_full(a.mp3, text)");
   assert.ok(at > 0);
   assert.ok(src.slice(at, at + 200).includes("cut = lead_cut("), "lead_cut is not called straight after the first align");
   assert.ok(src.includes("WARNING the audio had"));
