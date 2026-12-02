@@ -50,4 +50,5 @@ jobs:
           path: |
             output/diag/**/*.mp3
             output/diag/**/trace.json
+            output/diag/**/*.words.json
             output/diag/**/section0.txt

@@ -1,0 +1,26 @@
+#!/usr/bin/env node
+/**
+ * Brings an episode's externally-held match clips into the working tree for a stills run: node platform/longform/stills/fetch-episode-footage.mjs <episode-slug>
+ * Source: footage-source.json (commit + directory + expected file names). The files are checked out of that commit at run time and un-staged; nothing is added, committed or pushed.
+ * An episode with no entry needs nothing and exits 0. A listed file that is missing after the checkout is an error: a stills run would otherwise 404 on it mid-render.
+ */
+import { spawnSync } from "node:child_process";
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const here = dirname(fileURLToPath(import.meta.url));
+export const SOURCES = JSON.parse(readFileSync(join(here, "footage-source.json"), "utf8"));
+export const sourceFor = (slug) => (slug && slug[0] !== "_" ? SOURCES[slug] || null : null);
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  const slug = process.argv[2], src = sourceFor(slug);
+  if (!src) { console.log(`no external footage listed for "${slug || ""}"`); process.exit(0); }
+  const git = (...a) => { const r = spawnSync("git", a, { stdio: "inherit" }); if (r.status !== 0) { console.error(`git ${a.join(" ")} failed`); process.exit(r.status || 1); } };
+  git("fetch", "--depth=1", "origin", src.commit);
+  git("checkout", "FETCH_HEAD", "--", src.dir);
+  git("reset", "-q", "HEAD", "--", src.dir);
+  const missing = src.files.filter((f) => !existsSync(join(src.dir, f)));
+  if (missing.length) { console.error(`missing after checkout of ${src.commit}: ${missing.join(", ")}`); process.exit(1); }
+  console.log(`${src.files.length} clips for ${slug} in ${src.dir} (from ${src.commit.slice(0, 8)}; not staged, not committed)`);
+}

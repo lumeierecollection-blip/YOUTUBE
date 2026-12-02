@@ -147,19 +147,99 @@ def norm(w):
     return re.sub(r"[^\w']", "", w.lower()).strip("'")
 
 
-def align(mp3, text):
-    from faster_whisper import WhisperModel  # pip install faster-whisper
-    model = WhisperModel(os.environ.get("TTS_ALIGN_MODEL", "base.en"), device="cpu", compute_type="int8")
-    segs, _ = model.transcribe(mp3, word_timestamps=True, language="en", beam_size=1, vad_filter=False)
-    heard = [{"w": norm(w.word), "start": float(w.start), "end": float(w.end)} for s in segs for w in (s.words or []) if norm(w.word)]
-    tokens = [t for t in re.findall(r"\S+", text)]
-    script = [{"text": re.sub(r"^[^\w']+|[^\w']+$", "", t) or t, "n": norm(t)} for t in tokens]
-    script = [s for s in script if s["n"]]
-    sm = difflib.SequenceMatcher(a=[s["n"] for s in script], b=[h["w"] for h in heard], autojunk=False)
-    times = [None] * len(script)
+_ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen",
+         "sixteen", "seventeen", "eighteen", "nineteen"]
+_TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"]
+_SCALES = [(10 ** 12, "trillion"), (10 ** 9, "billion"), (10 ** 6, "million"), (1000, "thousand")]
+
+
+def _int_words(n):
+    if n < 20:
+        return [_ONES[n]]
+    if n < 100:
+        return [_TENS[n // 10]] + ([_ONES[n % 10]] if n % 10 else [])
+    if n < 1000:
+        return [_ONES[n // 100], "hundred"] + (_int_words(n % 100) if n % 100 else [])
+    for size, name in _SCALES:
+        if n >= size:
+            return _int_words(n // size) + [name] + (_int_words(n % size) if n % size else [])
+    return [_ONES[int(d)] for d in str(n)]
+
+
+def number_words(s):
+    """The words a narrator says for a digit string ('45.6' -> forty five point six, '12,704' -> twelve thousand seven hundred four, '1993' -> nineteen ninety three).
+    The recogniser writes spoken numbers as digits while the script spells them out, so the two are compared as words. Where this stops: a 4-digit number is read as
+    a year pair for 1100-1999 and 2010-2099 and as a cardinal otherwise, and the 'and' of 'one hundred and four' is not produced (that script word stays unmatched
+    and takes an interpolated time)."""
+    s = s.replace(",", "")
+    if "." in s:
+        whole, frac = s.split(".", 1)
+        return (number_words(whole) if whole else ["zero"]) + ["point"] + [_ONES[int(d)] for d in frac]
+    if len(s) > 15:
+        return [_ONES[int(d)] for d in s]
+    n = int(s)
+    if len(s) == 4 and (1100 <= n <= 1999 or 2010 <= n <= 2099):
+        hi, lo = divmod(n, 100)
+        return _int_words(hi) + (["oh", _ONES[lo]] if 0 < lo < 10 else _int_words(lo) if lo else ["hundred"])
+    return _int_words(n)
+
+
+def spoken_parts(tok):
+    """A written token as the lower-case words it is spoken as: hyphenated words split ('Forty-five' -> forty five), digits spelled out, '%' -> percent."""
+    out = []
+    for p in re.findall(r"\d[\d,]*(?:\.\d+)?|%|[\w']+", tok):
+        if p == "%":
+            out.append("percent")
+        elif p[0].isdigit():
+            out.extend(number_words(p))
+        else:
+            q = p.lower().strip("'")
+            if q:
+                out.append(q)
+    return out
+
+
+def _merge_numbers(raw):
+    """Recogniser output writes '45.6' as '45', '.6' and '12,704' as '12', ',704': glue a fragment that starts with . or , plus a digit onto a preceding number."""
+    out = []
+    for w, st, en in raw:
+        w = w.strip()
+        if out and re.match(r"^[.,]\d", w) and re.search(r"\d$", out[-1][0]):
+            out[-1] = (out[-1][0] + w, out[-1][1], en)
+        elif w:
+            out.append((w, st, en))
+    return out
+
+
+def align_words(raw, text):
+    """Pure alignment (no audio): `raw` is the recogniser's [(word, start, end)]. Returns (words, matched, total, lead) where lead = {"script_unmatched", "heard_before"}
+    counts the script words before / recognised words before the first match - what lead_is_script() needs."""
+    heard = []
+    for w, st, en in _merge_numbers(raw):
+        parts = spoken_parts(w)
+        step = (en - st) / len(parts) if parts else 0.0
+        for k, q in enumerate(parts):
+            heard.append({"w": q, "start": float(st + step * k), "end": float(st + step * (k + 1))})
+    script = []
+    for t in re.findall(r"\S+", text):
+        subs = spoken_parts(t)
+        if subs:
+            script.append({"text": re.sub(r"^[^\w']+|[^\w']+$", "", t) or t, "subs": subs})
+    flat = [(i, q) for i, s in enumerate(script) for q in s["subs"]]
+    sm = difflib.SequenceMatcher(a=[q for _, q in flat], b=[h["w"] for h in heard], autojunk=False)
+    hit = [None] * len(flat)
+    lead = {"script_unmatched": len(flat), "heard_before": len(heard)}
+    first = True
     for a0, b0, size in sm.get_matching_blocks():
+        if size and first:
+            lead = {"script_unmatched": a0, "heard_before": b0}
+            first = False
         for k in range(size):
-            times[a0 + k] = (heard[b0 + k]["start"], heard[b0 + k]["end"])
+            hit[a0 + k] = (heard[b0 + k]["start"], heard[b0 + k]["end"])
+    times = [None] * len(script)
+    for (i, _), h in zip(flat, hit):
+        if h:
+            times[i] = (min(times[i][0], h[0]), max(times[i][1], h[1])) if times[i] else h
     matched = sum(1 for t in times if t)
     if not script or matched / len(script) < 0.6:
         raise RuntimeError(f"alignment: only {matched}/{len(script)} script words matched the recognised audio")
@@ -182,7 +262,27 @@ def align(mp3, text):
     for i in range(1, len(words)):  # monotone
         if words[i]["start"] < words[i - 1]["start"]:
             words[i]["start"] = words[i - 1]["start"]
-    return words, matched, len(script)
+    return words, matched, len(script), lead
+
+
+def align_full(mp3, text):
+    from faster_whisper import WhisperModel  # pip install faster-whisper
+    model = WhisperModel(os.environ.get("TTS_ALIGN_MODEL", "base.en"), device="cpu", compute_type="int8")
+    segs, _ = model.transcribe(mp3, word_timestamps=True, language="en", beam_size=1, vad_filter=False)
+    return align_words([(w.word, float(w.start), float(w.end)) for s in segs for w in (s.words or [])], text)
+
+
+def align(mp3, text):
+    words, matched, total, _ = align_full(mp3, text)
+    return words, matched, total
+
+
+# A late first MATCHED word is not proof of foreign speech: the opening can be words the recogniser wrote differently (a spoken figure written as digits), which are
+# then unmatched script words, not audio to throw away (rival-lines 2fpY-wOByro: "Forty-five point six percent" heard as "45 .6 %" put the first match at 2.34 s and
+# the cut removed the figure, run 46961949393). The audio before the first match is the script's own opening when it holds no more recognised words than the
+# unmatched opening script words can account for (3 per script word + 3 slack); the 20 s of delivery note (~55 words) in ch-26 still fails that and is cut.
+def lead_is_script(script_unmatched, heard_before):
+    return script_unmatched > 0 and heard_before <= 3 * script_unmatched + 3
 
 
 def main():
@@ -203,14 +303,17 @@ def main():
     else:
         mime, data, model = synth(text, a.voice, a.style)
     to_mp3(mime, data, a.mp3)
-    words, matched, total = align(a.mp3, text)
+    words, matched, total, lead = align_full(a.mp3, text)
     cut = lead_cut(words[0]["start"] if words else None, float(os.environ.get("TTS_LEAD_MAX", "2.0") or 0))
+    if cut and lead_is_script(lead["script_unmatched"], lead["heard_before"]):
+        print(f"tts_gemini: first matched word at {words[0]['start']:.1f}s, but the {lead['heard_before']} words before it are the script's own {lead['script_unmatched']} unmatched opening words; not cutting")
+        cut = None
     if cut:
         print(f"tts_gemini: WARNING the audio had {words[0]['start']:.1f}s before the script's first word (speech that is not the script: the delivery note read aloud?); cutting the first {cut:.1f}s and re-aligning")
         trimmed = a.mp3 + ".lead.mp3"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{cut:.3f}", "-i", a.mp3, "-ar", "24000", "-ac", "1", "-b:a", "192k", trimmed], check=True)
         os.replace(trimmed, a.mp3)
-        words, matched, total = align(a.mp3, text)
+        words, matched, total, _ = align_full(a.mp3, text)
     spans = sentence_spans(text)
     # each word's sentence: walk the text in order
     cur, si = 0, 0

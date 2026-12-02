@@ -44,6 +44,12 @@ jobs:
         id: chrome
         with:
           chrome-version: stable
+      - name: Pick the episode and bring in its external match clips
+        # stills/<episode-slug> (e.g. stills/rival-lines-home-advantage) renders that episode; stills/<channel-key> and any other name render the channel's sample episode.
+        # Clips an episode needs that no normal branch holds come from the commit listed in platform/longform/stills/footage-source.json, at run time, never committed.
+        run: |
+          b="${GITHUB_REF_NAME#stills/}"
+          if [ -f "platform/longform/v2/episodes/$b.mjs" ]; then echo "STILLS_EPISODE=$b" >> "$GITHUB_ENV"; node platform/longform/stills/fetch-episode-footage.mjs "$b"; node scripts/gate-stat-consistency.mjs --episode "$b"; fi
       - name: Render the stills
         timeout-minutes: 45
         env:
@@ -53,7 +59,7 @@ jobs:
           b="${GITHUB_REF_NAME#stills/}"
           keys="hidden-past,ai-tested,court-and-spotlight,rival-lines,red-space-facts,psychology,celebrity-news"
           for k in ${keys//,/ }; do case "$b" in "$k"*) keys="$k";; esac; done
-          echo "channels: $keys"
+          echo "channels: $keys (episode: ${STILLS_EPISODE:-sample})"
           node platform/longform/stills/run.mjs "$keys"
       - uses: actions/upload-artifact@v4
         if: always()

@@ -7,6 +7,7 @@
 import React from "react";
 import { AbsoluteFill, Img, OffthreadVideo, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { F, Fonts, clamp, eio, eo, expo, lerp, ramp } from "./kit.jsx";
+import { statText } from "./stat-count.mjs";
 
 const SERIF = F.display;   // Playfair Display: closest licensed match to their high-contrast serif
 const src = (p) => (p.startsWith("data:") || p.startsWith("http") ? p : staticFile(p));
@@ -64,7 +65,7 @@ export function IxTitle({ t, bg = "paper", line, sub }) {
 
 /** The opening figure: a counted number that ticks up, as a callout on a leader line pointing at a cut-out photo (their "8.1% (left-handed)" frame), or centred. */
 export function IxStat({ t, bg = "teal", value, from = 0, decimals = 0, prefix = "", suffix = "", label, sub, source, cut }) {
-  const f = useCurrentFrame(), k = ramp(f, 10, 60, expo), v = prefix + fmt(from + (value - from) * k, decimals) + suffix;
+  const f = useCurrentFrame(), v = statText({ value, from, decimals, prefix, suffix }, f);
   if (cut) return <Ground t={t} bg={bg}>
     <Img src={src(cut.src)} style={{ position: "absolute", left: cut.x, bottom: cut.bottom ?? 0, height: cut.h, filter: "drop-shadow(0 26px 30px rgba(0,0,0,0.45))", opacity: ramp(f, 0, 12) }} />
     <Callout t={t} bg={bg} x={cut.px} y={cut.py} tx={cut.tx} ty={cut.ty} value={v} caption={label} from={14} size={86} />
