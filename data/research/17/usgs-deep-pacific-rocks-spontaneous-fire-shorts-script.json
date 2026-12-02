@@ -1,0 +1,75 @@
+{
+  "channel_id": "17",
+  "topic_slug": "usgs-deep-pacific-rocks-spontaneous-fire",
+  "format": "shorts",
+  "hook": "U.S. Geological Survey researchers watched two metal-sulfide rocks from the deep-Pacific spontaneously catch fire.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "U.S. Geological Survey researchers watched two metal-sulfide rocks from the deep-Pacific spontaneously catch fire.",
+      "visual_cue": "Close-up of a dark, jagged volcanic rock sample on a lab table.",
+      "sfx_cue": "Sharp, sudden crackling sound of fire.",
+      "b_roll": [
+        "Laboratory setting with scientific equipment",
+        "Close-up of dark mineral rock"
+      ],
+      "text_overlay": {
+        "text": "Spontaneous Combustion"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "In 2022, U.S. Geological Survey scientists collected these samples from the southern Escanaba Trough. Drying and grinding these metal-sulfide samples from the Gorda Ridge triggered a violent chemical reaction. What caused these Escanaba Trough minerals to ignite?",
+      "visual_cue": "Map animation zooming into the Gorda Ridge and Escanaba Trough.",
+      "sfx_cue": "Subtle, rhythmic mechanical grinding sound.",
+      "b_roll": [
+        "Map of the Pacific Ocean highlighting Gorda Ridge",
+        "Laboratory mortar and pestle grinding rock"
+      ],
+      "text_overlay": {
+        "text": "Escanaba Trough, 2022"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "These Escanaba Trough rocks contained unstable nanocrystalline marcasite, which triggered the spontaneous combustion event.",
+      "visual_cue": "Microscopic view of crystalline rock structure.",
+      "sfx_cue": "Low-frequency hum.",
+      "b_roll": [
+        "Microscopic mineral texture"
+      ],
+      "text_overlay": {
+        "text": "Nanocrystalline Marcasite"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Scientific Reports notes that the reaction caused temperatures to climb above 100 degrees Celsius. The 2022 samples ignited spontaneously without any external spark or flame.",
+      "visual_cue": "Thermal camera effect showing heat rising from the sample.",
+      "sfx_cue": "Whoosh of heat rising.",
+      "b_roll": [
+        "Thermal camera footage showing heat spikes",
+        "Ash and oxidized rock fragments"
+      ],
+      "text_overlay": {
+        "text": "100 Degrees Celsius"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Researchers are now analyzing these Gorda Ridge samples to understand this 2022 spontaneous combustion event.",
+      "visual_cue": "Wide shot of a deep-sea research vessel in the Pacific.",
+      "sfx_cue": "Fading ocean waves.",
+      "b_roll": [
+        "Deep-sea research vessel"
+      ],
+      "text_overlay": {
+        "text": "Escanaba Trough"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.spacegroup.no/two-rocks-spontaneously-caught-fire-in-a-laboratory-at-the-bottom-of-a-pacific-trench",
+    "https://www.sciencealert.com/scientists-collected-deep-sea-rocks-they-spontaneously-caught-fire-in-the-lab"
+  ]
+}

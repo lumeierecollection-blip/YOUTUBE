@@ -1,0 +1,63 @@
+{
+  "topic_slug": "usgs-deep-pacific-rocks-spontaneous-fire",
+  "strongest_angle": "Analysis of the Scientific Reports study by USGS researchers describing how two deep-Pacific rocks spontaneously heated and caught fire in a laboratory after being dried and ground due to nanocrystalline marcasite.",
+  "key_facts": [
+    {
+      "fact": "In 2022, two metal-sulfide rock samples collected from the Escanaba Trough spontaneously heated and caught fire in a laboratory.",
+      "source_url": "https://www.spacegroup.no/two-rocks-spontaneously-caught-fire-in-a-laboratory-at-the-bottom-of-a-pacific-trench",
+      "source_name": "Space Group",
+      "confidence": "high"
+    },
+    {
+      "fact": "USGS researchers identified the self-combusting rocks as being composed mostly of unstable nanocrystalline marcasite.",
+      "source_url": "https://www.sciencealert.com/scientists-collected-deep-sea-rocks-they-spontaneously-caught-fire-in-the-lab",
+      "source_name": "ScienceAlert",
+      "confidence": "high"
+    },
+    {
+      "fact": "The spontaneous combustion event in the laboratory caused temperatures to rise above 100 degrees Celsius and completely oxidized the original samples.",
+      "source_url": "https://www.sciencealert.com/scientists-collected-deep-sea-rocks-they-spontaneously-caught-fire-in-the-lab",
+      "source_name": "ScienceAlert",
+      "confidence": "high"
+    },
+    {
+      "fact": "The rock samples that reacted were collected from the southern Escanaba Trough on the southern Gorda Ridge.",
+      "source_url": "https://nora.nerc.ac.uk/id/eprint/542515/1/s41598-026-70438-0_reference.pdf",
+      "source_name": "NERC",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Year of collection",
+      "value": 2022,
+      "unit": "year",
+      "source_url": "https://www.spacegroup.no/two-rocks-spontaneously-caught-fire-in-a-laboratory-at-the-bottom-of-a-pacific-trench"
+    },
+    {
+      "label": "Lab temperature peak",
+      "value": 100,
+      "unit": "degrees Celsius",
+      "source_url": "https://www.sciencealert.com/scientists-collected-deep-sea-rocks-they-spontaneously-caught-fire-in-the-lab"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "U.S. Geological Survey",
+      "kind": "organization"
+    },
+    {
+      "name": "Escanaba Trough",
+      "kind": "place"
+    },
+    {
+      "name": "Gorda Ridge",
+      "kind": "place"
+    },
+    {
+      "name": "Scientific Reports",
+      "kind": "organization"
+    }
+  ]
+}
