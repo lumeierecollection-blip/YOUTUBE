@@ -36,7 +36,10 @@ async function sheet(files, out, cols, w) {
 
 for (const ch of only) {
   const dir = join(OUT, ch), raw = join(dir, "raw"); mkdirSync(raw, { recursive: true });
-  const spec = await SPECS[ch](ctx, dir);
+  // specs.mjs takes an episode slug (default: the channel's sample episode), not a context object; STILLS_EPISODE picks a real episode of this channel.
+  const episode = process.env.STILLS_EPISODE || undefined;
+  if (episode && episode !== ch && !episode.startsWith(`${ch}-`)) throw new Error(`STILLS_EPISODE=${episode} is not an episode of channel ${ch}; run one channel at a time with it`);
+  const spec = await SPECS[ch](episode);
   // SHOTS=<regex> renders a subset (local checks and re-renders of fixed frames).
   if (process.env.SHOTS) { const re = new RegExp(process.env.SHOTS); spec.shots = spec.shots.filter((s) => re.test(s.name)); spec.storyboard = (spec.storyboard || []).filter((s) => re.test(s.name)); }
   writeFileSync(join(dir, "assets.json"), JSON.stringify(spec.assets, null, 2));

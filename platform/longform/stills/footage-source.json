@@ -1,0 +1,8 @@
+{
+  "_note": "Match clips an episode uses that are not committed on any normal branch. The stills workflow fetches them at run time from the commit named here (git fetch by SHA) and never commits them; the clips stay out of the public repository's history on this branch.",
+  "rival-lines-home-advantage": {
+    "commit": "9eb557c5e8eb2237a346a9f381d920cef6d89039",
+    "dir": "src/skills/remotion-render/public/lf2/footage",
+    "files": ["mc-bo1.mp4", "mc-bo2.mp4", "mc-bo3.mp4", "mc-em1.mp4", "mc-em2.mp4", "mc-em3.mp4", "mc-fu1.mp4", "mc-fu2.mp4", "mc-fu3.mp4", "mc-rf1.mp4", "mc-rf2.mp4"]
+  }
+}
