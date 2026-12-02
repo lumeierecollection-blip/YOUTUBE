@@ -83,6 +83,7 @@ never `L7` or `Â§3.1`.
 | `L3` | Gemini full-video judge — whole-video upload, four axis scores, locally-computed weighted aggregate, weak beats with timestamps. Scores; the retry loop decides | `scripts/eval-layer3-judge.js` + `src/lib/gemini-files.js` (per render) |
 | `CLN` | the clone family - the reference videos' measured laws (cadence: how often something new appears, the longest wait), staged by clone-plan.js and drawn by CloneVideo.jsx, with its own legality | `scripts/lib/novelty.mjs` + `config/clone-grammar.json` + `scripts/local-audit.cjs --canvas-only` (clone branch) + `scripts/gate-clone-cadence.mjs` (per render - see 3.20) |
 | `RGR` | recovery regression - the synthetic multi-PNG render, its numbering and the editing-rule enforcement pins (2026-10-24). Tests and a read-only smoke workflow; nothing here gates the daily pipeline | `.github/workflows/recovery-smoke.yml`, `scripts/check-multi-png-render.mjs`, `scripts/__tests__/multi-png-render-sequence.test.js` (see section 3.21) |
+| `DIR` | director investigation follow-up (2026-12-02): reference discipline for Hidden Past / Rival Lines, spoken-vs-script opening integrity, and read-only reach analytics. Gates the long-form render job; does not touch the daily pipeline | `scripts/gate-reference-discipline.mjs`, `scripts/gate-opening.mjs`, `scripts/asr_opening.py`, `scripts/analytics/reach.mjs` (see section 3.22) |
 
 ---
 
@@ -3152,6 +3153,24 @@ Written on the recovery branch. NOT yet run on GitHub: every row below is source
 | `RGR-06` | Discovery figure/domain lookups report `lookup_failed` separately from `insufficient`; the >= 8 figures threshold is unchanged | unit tests | `scripts/__tests__/validate-discovery-figures.test.js`, `validate-discovery-domains.test.js` |
 
 Known limits: attempt/resume file naming inside `render-and-qa.js` is not exported and is not directly tested; the real planner-prompt token count needs a tokenizer key and is bounded only by the repo's 3.6 chars/token estimate; `checkFigureDensity` counts one hit per pattern kind, not distinct numbers.
+
+## 3.22 `DIR` - director follow-up: reference discipline, opening integrity, reach analytics (2026-12-02)
+
+Written on `impl/three-channel-director` after the three-channel investigation in `reports/youtube-director/`. Unit tests pass locally; the workflow step has NOT yet run on GitHub, so DIR-04 is source-only until a `longform-render.yml` run is inspected. Thresholds are untuned.
+
+| ID | Check | Evidence | Where |
+|---|---|---|---|
+| `DIR-01` | Every Hidden Past / Rival Lines episode that names a structure reference names a channel designated in `docs/longform/REFERENCES.md`, or is listed in `config/reference-exceptions.json` (reported on every run while `approved_by_owner` is false) | episode comments and SOURCES text | `gate-reference-discipline.mjs`, `__tests__/reference-discipline.test.js` |
+| `DIR-02` | Hidden Past carries one identical `identity` block in `channels.json`, `channel-registry.json`, `longform-formats.json`, `longform-v2.json`, naming the designated reference channel | four config files | `gate-reference-discipline.mjs` |
+| `DIR-03` | Every reference in `longform-formats.json` for Hidden Past and Rival Lines has a `designated` true/false mark that agrees with `REFERENCES.md` | `longform-formats.json`, `REFERENCES.md` | `gate-reference-discipline.mjs` |
+| `DIR-04` | The first 8 scripted words (a spoken number is one word, `percent` one more) are heard in the first 10 s of the finished mix, at most 1 missing | faster-whisper transcript of the first 20 s of `episode.mp4` vs the first beat's `vo` | `gate-opening.mjs --asr`, `asr_opening.py`, step `Opening gate` in `longform-render.yml` |
+| `DIR-05` | The first sentence of the script contains a content word of the video's own title, so a figure never opens with no subject beside it | episode `title` and first beat `vo` | `gate-opening.mjs` |
+
+Defects these encode: DIR-01..03 - Hidden Past's style was set by conflicting config files and Rival Lines episodes cloned non-designated channels. DIR-04 - Rival Lines `2fpY-wOByro` was scripted to open "Forty-five point six percent." and was published opening "That is how often..."; the voice stage and `qa-outputs.mjs` check size, duration and loudness only, so nothing compared audio with script. DIR-05 - the same opening, and Kaliningrad, whose first sentence names none of its subject.
+
+Known limits: DIR-04 compares words, not each word's timing, and cannot tell a misheard word from a missing one (one miss allowed). DIR-05 takes the title as the definition of the subject. Neither gate covers Shorts (`platform/shorts-sx`). DIR-01 reads names in comments and SOURCES; a reference copied without being named is not seen. As of this change `rival-lines-home-advantage` and `hidden-past-kaliningrad` FAIL DIR-05 and will turn the render job red until their openings are rewritten; artifacts still upload. The root cause of the missing words in `2fpY-wOByro` (voice stage, beat cut, or mix) is not yet diagnosed.
+
+Reach analytics (not a gate): `scripts/analytics/reach.mjs` requests impressions, CTR, traffic sources and subscribers lost, read-only; anything the API refuses is recorded under `unavailable` with its message and never estimated. See `docs/analytics/READ-ONLY-METRICS.md` and `docs/analytics/STUDIO-SWIPE-AWAY.md`.
 
 ---
 

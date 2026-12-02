@@ -480,6 +480,17 @@ jobs:
       - name: File QA
         if: always() && steps.want.outputs.run == 'yes'
         run: node platform/longform/v2/qa-outputs.mjs "${{ matrix.episode }}"
+      - name: Opening gate (DIR-04 spoken audio matches the script, DIR-05 first sentence names the subject)
+        if: always() && steps.want.outputs.run == 'yes'
+        shell: bash
+        run: |
+          d="output/longform-prod/${{ matrix.episode }}"
+          if [ -f "$d/episode.mp4" ]; then
+            python3 scripts/asr_opening.py "$d/episode.mp4" "$d/opening-asr.json" 20
+            node scripts/gate-opening.mjs --episode "${{ matrix.episode }}" --asr "$d/opening-asr.json" | tee "$d/opening-gate.txt"
+          else
+            node scripts/gate-opening.mjs --episode "${{ matrix.episode }}" | tee "$d/opening-gate.txt"
+          fi
       - name: Low-quality preview (480p), encoded here instead of on the owner's PC
         if: always() && steps.want.outputs.run == 'yes'
         run: |
@@ -497,5 +508,7 @@ jobs:
             output/longform-prod/${{ matrix.episode }}/render-log.json
             output/longform-prod/${{ matrix.episode }}/credits.txt
             output/longform-prod/${{ matrix.episode }}/qa.json
+            output/longform-prod/${{ matrix.episode }}/opening-gate.txt
+            output/longform-prod/${{ matrix.episode }}/opening-asr.json
             output/longform-prod/${{ matrix.episode }}/thumbnails/*.jpg
             output/longform-prod/${{ matrix.episode }}/thumbnails/*.json

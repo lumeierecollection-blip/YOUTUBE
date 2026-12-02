@@ -1,0 +1,11 @@
+{
+  "_note": "Episodes that name a structure reference outside the designated list in docs/longform/REFERENCES.md. They were written before the 2 Dec 2026 owner decision that new work follows the designated references only. They are recorded so the gate does not hide them: none has owner approval on record. Do not add an entry for a new episode without the owner's explicit approval; set approved_by_owner to true only when the owner has said so.",
+  "exceptions": [
+    { "episode": "hidden-past-hastings.mjs", "reference_channel": "Epic History TV", "approved_by_owner": false, "note": "structure clone of bhQe2cjr5XQ" },
+    { "episode": "hidden-past-tilbury.mjs", "reference_channel": "Epic History TV", "approved_by_owner": false, "note": "structure reference RlKJDwViNKs; the file states it is not a visual source" },
+    { "episode": "rival-lines-home-advantage.mjs", "reference_channel": "intrcptProductions", "approved_by_owner": false, "note": "clone of gp4cftwGLcQ; this is the published Rival Lines episode 2fpY-wOByro" },
+    { "episode": "rival-lines-home-advantage.mjs", "reference_channel": "intrcpt's top thumbnail", "approved_by_owner": false, "note": "thumbnail layout cloned from intrcptProductions b96B2R6OtB8" },
+    { "episode": "rival-lines-shootout.mjs", "reference_channel": "intrcptProductions", "approved_by_owner": false, "note": "structure reference gp4cftwGLcQ; the file states it is not a visual source" },
+    { "episode": "rival-lines-leicester.mjs", "reference_channel": "Simba FC", "approved_by_owner": false, "note": "the file calls Simba FC owner-approved; docs/longform/REFERENCES.md does not list it" }
+  ]
+}

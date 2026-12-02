@@ -9,6 +9,14 @@
     {
       "id": 1,
       "niche": "History Untold (What Really Happened)",
+ "identity": {
+  "source_of_truth": "docs/longform/REFERENCES.md",
+  "designated_reference_channel": "RealLifeLore",
+  "direction": "serious documentary storytelling with real imagery, maps, historical evidence and editorial motion graphics",
+  "palette_role": "black and sepia are palette colours only; they do not set the look",
+  "decided": "2026-12-02 owner decision"
+ },
+ "bg_mode_note": "bg_mode is the legacy flat-background switch of the cinematic-documentary compositor. It is not the channel look. Whether it should change is decided on preview stills, not by editing this value blind.",
       "style": "cinematic-documentary",
       "bg_mode": "black",
       "channel_name": "Hidden Past",
@@ -72,7 +80,7 @@
         "avg_section_length": "2-3 min"
       },
       "visual_spec": {
-        "color_grade": "warm sepia with desaturated shadows, archival film look",
+        "color_grade": "palette accent only: warm sepia and black may tint title plates, captions and archival photographs; real imagery, maps and documents carry the picture (reference look: RealLifeLore, docs/longform/REFERENCES.md)",
         "b_roll_sources": [
           "archival footage",
           "historical photographs",

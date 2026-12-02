@@ -1,0 +1,69 @@
+[
+ {
+  "id": "KC2Vgjw282s",
+  "dur": 300,
+  "w": 854,
+  "h": 480,
+  "cuts_total": 17,
+  "cuts_first30s": 3,
+  "cuts_first60s": 4,
+  "first_cut": 5,
+  "median_gap": 12.92,
+  "cut_times_first_30": [
+   5,
+   9.1,
+   11.3
+  ],
+  "loud": {
+   "I": "I:         -23.0 LUFS",
+   "LRA": "LRA:        15.5 LU",
+   "TP": "Peak:        0.2 dBFS"
+  }
+ },
+ {
+  "id": "YN31DA3o2Qs",
+  "dur": 300,
+  "w": 854,
+  "h": 480,
+  "cuts_total": 63,
+  "cuts_first30s": 8,
+  "cuts_first60s": 17,
+  "first_cut": 3.2,
+  "median_gap": 3.37,
+  "cut_times_first_30": [
+   3.2,
+   5.6,
+   13.4,
+   15.9,
+   18.4,
+   22,
+   24,
+   29.3
+  ],
+  "loud": {
+   "I": "I:         -15.1 LUFS",
+   "LRA": "LRA:         3.4 LU",
+   "TP": "Peak:       -1.2 dBFS"
+  }
+ },
+ {
+  "id": "B264MXP1nDc",
+  "dur": 300,
+  "w": 854,
+  "h": 480,
+  "cuts_total": 8,
+  "cuts_first30s": 2,
+  "cuts_first60s": 3,
+  "first_cut": 8,
+  "median_gap": 24.7,
+  "cut_times_first_30": [
+   8,
+   24.5
+  ],
+  "loud": {
+   "I": "I:         -14.3 LUFS",
+   "LRA": "LRA:         3.5 LU",
+   "TP": "Peak:       -1.6 dBFS"
+  }
+ }
+]

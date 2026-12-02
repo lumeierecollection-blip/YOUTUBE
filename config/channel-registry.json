@@ -15,7 +15,8 @@
     {
       "key": "hidden-past", "name": "Hidden Past", "legacy_channel_id": "1", "priority": 2, "agent": "agent-hidden-past",
       "editorial": "Evidence-led history: mysteries, forgotten people and events, investigations. Never manufactures mystery where the record is plain.",
-      "visual": "VOX-inspired editorial on white or warm archival paper. Archival photographs never move.",
+      "visual": "Serious documentary storytelling in the style of the designated reference (RealLifeLore, docs/longform/REFERENCES.md): real imagery, maps, historical evidence and editorial motion graphics on warm archival paper. Black and sepia are palette colours only. Archival photographs never move.",
+      "identity": { "source_of_truth": "docs/longform/REFERENCES.md", "designated_reference_channel": "RealLifeLore", "direction": "serious documentary storytelling with real imagery, maps, historical evidence and editorial motion graphics", "palette_role": "black and sepia are palette colours only; they do not set the look", "decided": "2026-12-02 owner decision" },
       "foundations": ["remotion", ".agents/skills/vox-style-treatment"],
       "voice_direction": "Serious, intriguing, documentary.", "tts_voice": "en-GB-RyanNeural",
       "formats": ["short"], "claim_categories": ["primary_source", "later_interpretation", "established_fact"],

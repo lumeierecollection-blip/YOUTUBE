@@ -15,16 +15,19 @@
   },
   "channels": {
     "hidden-past": {
+      "identity": { "source_of_truth": "docs/longform/REFERENCES.md", "designated_reference_channel": "RealLifeLore", "direction": "serious documentary storytelling with real imagery, maps, historical evidence and editorial motion graphics", "palette_role": "black and sepia are palette colours only; they do not set the look", "decided": "2026-12-02 owner decision" },
       "references": [
-        {
-          "channel": "This Is History",
-          "video": "eNyvx740K9E",
-          "why": "the look: shaded-relief maps with a year counter, cut-out portraits laid on the map with a serif name label, period paintings, 22 to 24 chronological chapters"
-        },
         {
           "channel": "RealLifeLore",
           "video": "WiRLNEl-4bk",
-          "why": "the script engine: dated cold open, stakes stacked as numbers, pivot to one central question by about 2:30, 155 to 175 wpm"
+          "designated": true,
+          "why": "the designated reference for look and script: real footage and imagery, one consistent map style, dated cold open, stakes stacked as numbers, pivot to one central question by about 2:30, 155 to 175 wpm"
+        },
+        {
+          "channel": "This Is History",
+          "video": "eNyvx740K9E",
+          "designated": false,
+          "why": "NOT designated (docs/longform/REFERENCES.md lists RealLifeLore only). Kept as a record of where the shaded-relief map, year counter and cut-out portrait devices came from. Not a source of visual or editing decisions without explicit owner approval."
         }
       ],
       "minutes": [
@@ -121,6 +124,7 @@
         {
           "channel": "Football Made Simple",
           "video": "N8PZt_9_adI",
+          "designated": true,
           "why": "dark tactics board, one idea per board, 8 to 9 chapters in 10 to 15 minutes, short match-footage bursts with labels"
         }
       ],

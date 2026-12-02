@@ -1,9 +1,10 @@
 {
   "_note": "Long form v2 themes. Colour lives here, never in a scene spec or a script. Each look cites the references it was drawn from (docs/longform/DESIGN-LAWS.md).",
   "hidden-past": {
+    "identity": { "source_of_truth": "docs/longform/REFERENCES.md", "designated_reference_channel": "RealLifeLore", "direction": "serious documentary storytelling with real imagery, maps, historical evidence and editorial motion graphics", "palette_role": "black and sepia are palette colours only; they do not set the look", "decided": "2026-12-02 owner decision" },
     "ep": {
       "_map": "map palette re-measured 20 Nov 2026 from Epic bhQe2cjr5XQ political maps (grey paper, crimson/royal-blue realms, black caps); the orange RlKJDwViNKs palette belongs to illustrated art, not maps",
-      "_from": "Epic History TV bhQe2cjr5XQ formula (text cards on black, caption plates, flat-colour campaign map, orange casualty card, red credits) in the channel own palette",
+      "_from": "Palette only. Colours were measured from Epic History TV bhQe2cjr5XQ, which is NOT a designated reference (docs/longform/REFERENCES.md lists RealLifeLore only); they may colour plates, maps and captions but do not set the look. Layout and editing follow the designated reference.",
       "paper": "#EBE1CA",
       "ink": "#24190F",
       "black": "#0B0A09",
