@@ -36,7 +36,7 @@ async function sheet(files, out, cols, w) {
 
 for (const ch of only) {
   const dir = join(OUT, ch), raw = join(dir, "raw"); mkdirSync(raw, { recursive: true });
-  const spec = await SPECS[ch](ctx, dir);
+  const spec = await SPECS[ch](process.env.STILLS_EPISODE || undefined);
   // SHOTS=<regex> renders a subset (local checks and re-renders of fixed frames).
   if (process.env.SHOTS) { const re = new RegExp(process.env.SHOTS); spec.shots = spec.shots.filter((s) => re.test(s.name)); spec.storyboard = (spec.storyboard || []).filter((s) => re.test(s.name)); }
   writeFileSync(join(dir, "assets.json"), JSON.stringify(spec.assets, null, 2));

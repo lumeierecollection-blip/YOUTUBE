@@ -49,6 +49,7 @@ jobs:
         env:
           CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
           REMOTION_CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+          STILLS_EPISODE: rival-lines-home-advantage
         run: |
           b="${GITHUB_REF_NAME#stills/}"
           keys="hidden-past,ai-tested,court-and-spotlight,rival-lines,red-space-facts,psychology,celebrity-news"
