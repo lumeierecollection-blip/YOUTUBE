@@ -70,7 +70,7 @@ export function Terminal({ t, title = "bash", command, output = [], pill, foot, 
 
 /** Digits of a wrong answer against the right one: every position that differs is marked. */
 function DigitDiff({ answer, correct, size = 64, t }) {
-  const a = String(answer ?? ""), c = String(correct), n = Math.max(a.length, c.length), A = a.padStart(n, " "), C = c.padStart(n, " ");
+  const k = pal(t), a = String(answer ?? ""), c = String(correct), n =Math.max(a.length, c.length), A = a.padStart(n, " "), C = c.padStart(n, " ");
   return <span style={{ fontFamily: F.mono, fontWeight: 700, fontSize: size, letterSpacing: "0.04em" }}>{[...A].map((ch, i) => <span key={i} style={{ color: ch === C[i] ? k.ink : "#0a0c10", background: ch === C[i] ? "transparent" : t.bad, padding: ch === C[i] ? 0 : "0 2px" }}>{ch}</span>)}</span>;
 }
 
