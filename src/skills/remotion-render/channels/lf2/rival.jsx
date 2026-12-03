@@ -251,7 +251,7 @@ function ballAt(frames, tau) {
  * in its recorded time, finished passes stay as trails, the player on the ball carries a name tag. speed: playback rate (1 = real time).
  * start/end: seconds of the sequence to play; camera can follow the ball (follow: true) on top of the keyframed camera.
  */
-export function Sequence360({ t, seq, cam, speed = 1, start = 0, callout, calloutAt = 0, clock = true, follow = 0.5, attack = "right", teamName, oppName, note, coming, freezeAt }) {
+export function Sequence360({ t, seq, cam, speed = 1, start = 0, callout, calloutAt = 0, clock = true, follow = 0.5, attack = "right", teamName, oppName, note, coming, freezeAt, offside }) {
   const f = useCurrentFrame(), { fps } = useVideoConfig(), tau = Math.min(freezeAt ?? 1e9, start + (f / fps) * speed), fr = seq.frames, ball = ballAt(fr, tau), state = dotsAt(fr, tau);
   const base = camAt(cam, f), c = { ...base, fx: base.fx + (ball.pos[0] - base.fx) * follow, fy: base.fy + (ball.pos[1] - base.fy) * follow * 0.6 };
   const trails = fr.filter((e) => e.type === "Pass" && e.to && e.t <= tau);
@@ -261,6 +261,8 @@ export function Sequence360({ t, seq, cam, speed = 1, start = 0, callout, callou
       {trails.map((e, i) => { const k = Math.min(1, (tau - e.t) / Math.max(0.25, e.duration || 0.8)), age = tau - e.t, to = [e.from[0] + (e.to[0] - e.from[0]) * k, e.from[1] + (e.to[1] - e.from[1]) * k];
         return <path key={i} d={path(P, [e.from, to])} stroke={t.accent} strokeWidth="5" strokeLinecap="round" fill="none" opacity={Math.max(0.28, 1 - age / 9)} />; })}
       {shotOn && <path d={path(P, [shot.from, [shot.from[0] + (shot.to[0] - shot.from[0]) * Math.min(1, (tau - shot.t) / 0.5), shot.from[1] + (shot.to[1] - shot.from[1]) * Math.min(1, (tau - shot.t) / 0.5)]])} stroke="#fff" strokeWidth="6" strokeLinecap="round" fill="none" />}
+      {offside && (() => { const o = state.dots.filter((d) => !d.mate && d.op > 0.5), xs = o.map((d) => d.x).sort((p, q) => q - p), lx = o.some((d) => d.keeper) ? xs[1] : xs[0]; if (lx == null) return null; const [tx, ty] = P(lx, 0, 0), [bx, by] = P(lx, 80, 0);
+        return <g><line x1={tx} y1={ty} x2={bx} y2={by} stroke="#FF3B3B" strokeWidth="4" strokeDasharray="14 9" /><text x={tx + 12} y={ty + 34} fill="#FF3B3B" fontSize="26" fontWeight="700" letterSpacing="3">OFFSIDE LINE (SECOND-LAST DEFENDER)</text></g>; })()}
       {state.dots.slice().sort((a, b) => a.y - b.y).map((d, i) => <Dot key={`${d.mate}-${d.id}-${i}`} P={P} x={d.x} y={d.y} team={d.mate ? teamName : oppName} t={t} op={d.op} hi={d.actor} name={d.actor ? ball.ev.player.split(" ").slice(-1)[0] : null} keeper={d.keeper} r={14} />)}
       {(() => { const [bx, by, k] = P(ball.pos[0], ball.pos[1], ball.lift || 0), [gx, gy] = P(ball.pos[0], ball.pos[1], 0); return <g><ellipse cx={gx} cy={gy + 4} rx={7 * k} ry={3 * k} fill="#000" opacity="0.6" /><circle cx={bx} cy={by} r={7.5 * k} fill="#fff" stroke="#111" strokeWidth="1.5" /></g>; })()}
     </>)}</Pitch>

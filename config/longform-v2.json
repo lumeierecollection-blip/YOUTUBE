@@ -1,7 +1,13 @@
 {
   "_note": "Long form v2 themes. Colour lives here, never in a scene spec or a script. Each look cites the references it was drawn from (docs/longform/DESIGN-LAWS.md).",
   "hidden-past": {
-    "identity": { "source_of_truth": "docs/longform/REFERENCES.md", "designated_reference_channel": "RealLifeLore", "direction": "serious documentary storytelling with real imagery, maps, historical evidence and editorial motion graphics", "palette_role": "black and sepia are palette colours only; they do not set the look", "decided": "2026-12-02 owner decision" },
+    "identity": {
+      "source_of_truth": "docs/longform/REFERENCES.md",
+      "designated_reference_channel": "RealLifeLore",
+      "direction": "serious documentary storytelling with real imagery, maps, historical evidence and editorial motion graphics",
+      "palette_role": "black and sepia are palette colours only; they do not set the look",
+      "decided": "2026-12-02 owner decision"
+    },
     "ep": {
       "_map": "map palette re-measured 20 Nov 2026 from Epic bhQe2cjr5XQ political maps (grey paper, crimson/royal-blue realms, black caps); the orange RlKJDwViNKs palette belongs to illustrated art, not maps",
       "_from": "Palette only. Colours were measured from Epic History TV bhQe2cjr5XQ, which is NOT a designated reference (docs/longform/REFERENCES.md lists RealLifeLore only); they may colour plates, maps and captions but do not set the look. Layout and editing follow the designated reference.",
@@ -135,6 +141,48 @@
         "heat": "#7FA6FF",
         "bar": "#C9CED8"
       },
+      "Argentina": {
+        "fill": "#6CACE4",
+        "ring": "#ffffff",
+        "ink": "#0b2a4a",
+        "heat": "#6CACE4",
+        "bar": "#6CACE4"
+      },
+      "Saudi Arabia": {
+        "fill": "#0A9B4B",
+        "ring": "#ffffff",
+        "ink": "#ffffff",
+        "heat": "#35C277",
+        "bar": "#0A9B4B"
+      },
+      "Japan": {
+        "fill": "#1F3FA8",
+        "ring": "#ffffff",
+        "ink": "#ffffff",
+        "heat": "#5C7FE0",
+        "bar": "#1F3FA8"
+      },
+      "Morocco": {
+        "fill": "#C1272D",
+        "ring": "#0A7A3B",
+        "ink": "#ffffff",
+        "heat": "#E5575C",
+        "bar": "#C1272D"
+      },
+      "Germany": {
+        "fill": "#F4F5F7",
+        "ring": "#111111",
+        "ink": "#111111",
+        "heat": "#C9CED8",
+        "bar": "#C9CED8"
+      },
+      "Netherlands": {
+        "fill": "#F36C21",
+        "ring": "#ffffff",
+        "ink": "#ffffff",
+        "heat": "#F79A63",
+        "bar": "#F36C21"
+      },
       "Leicester City": {
         "fill": "#0053A0",
         "ring": "#FDBE11",
@@ -246,6 +294,41 @@
         "ink": "#111111",
         "heat": "#aaaaaa",
         "bar": "#C9CED8"
+      },
+      "Saudi Arabia": {
+        "fill": "#006C35",
+        "ring": "#ffffff",
+        "ink": "#ffffff",
+        "heat": "#2FA866",
+        "bar": "#006C35"
+      },
+      "Japan": {
+        "fill": "#1D3F94",
+        "ring": "#ffffff",
+        "ink": "#ffffff",
+        "heat": "#5B83D6",
+        "bar": "#1D3F94"
+      },
+      "Germany": {
+        "fill": "#F2F2F2",
+        "ring": "#111111",
+        "ink": "#111111",
+        "heat": "#BBBBBB",
+        "bar": "#D9D9D9"
+      },
+      "Netherlands": {
+        "fill": "#F36C21",
+        "ring": "#ffffff",
+        "ink": "#111111",
+        "heat": "#F59A63",
+        "bar": "#F36C21"
+      },
+      "Morocco": {
+        "fill": "#C1272D",
+        "ring": "#ffffff",
+        "ink": "#ffffff",
+        "heat": "#E0666B",
+        "bar": "#C1272D"
       }
     }
   },
