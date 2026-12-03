@@ -18,14 +18,15 @@ const numPhrases = (s) => (s.match(NUMW) || []).length ? s.replace(/(?:\b(?:zero
 const sc = {};
 
 // topic: one match, one tactical question, data source named
-const tacticalHit = /(offside|line|press|pass|shot|xg|expected goals|shape|formation|back)/i.test(beats.map((b) => b.vo).join(" "));
-sc.topic = (E.channel === "rival-lines" ? 0.5 : 0) + (tacticalHit ? 0.25 : 0) + (beats.some((b) => b.src?.includes("SB")) ? 0.25 : 0);
+const tacticalHit = new RegExp(F.topicRegex || "(offside|line|press|pass|shot|xg|expected goals|shape|formation|back)", "i").test(beats.map((b) => b.vo).join(" "));
+const dataSrc = F.dataSrc === undefined ? "SB" : F.dataSrc;
+sc.topic = (E.channel === (F.channel || "rival-lines") ? 0.5 : 0) + (tacticalHit ? 0.25 : 0) + ((dataSrc ? beats.some((b) => b.src?.includes(dataSrc)) : beats.every((b) => b.src?.length)) ? 0.25 : 0);
 // packaging
 sc.packaging = (E.title.length <= F.titleMaxChars ? 0.5 : 0) + (!F.titleNeedsNumber || /\d/.test(E.title) ? 0.5 : 0);
 // hook
 const b1 = beats[0], hookWords = words(b1.vo), firstNum = hookWords.findIndex((w) => NUMW.test(w) && (NUMW.lastIndex = 0, true));
 NUMW.lastIndex = 0;
-sc.hook = (hookWords.length <= F.hookMaxWords ? 0.4 : 0) + (firstNum >= 0 && firstNum < F.hookNumberWithinWords ? 0.4 : 0) + (F.hookSceneTypes.includes(b1.scene.type) ? 0.2 : 0);
+sc.hook = (hookWords.length <= F.hookMaxWords ? 0.4 : 0) + ((F.hookNumberWithinWords == null ? b1.src?.length > 0 : firstNum >= 0 && firstNum < F.hookNumberWithinWords) ? 0.4 : 0) + (F.hookSceneTypes.includes(b1.scene.type) ? 0.2 : 0);
 // beat order
 const parts = beats.map((b) => b.part), idx = (p) => parts.indexOf(p), last = (p) => parts.lastIndexOf(p);
 const order = F.partOrder.filter((p) => p !== "*"); let ok = 0;
@@ -42,14 +43,15 @@ const adj = types.some((t, i) => i && t === types[i - 1]);
 sc.visuals = (Math.min(1, Object.keys(cnt).length / F.minDistinctSceneTypes) + (Math.max(...Object.values(cnt)) / types.length <= F.maxSharePerSceneType ? 1 : 0.4) + (F.noAdjacentRepeat && adj ? 0 : 1)) / 3;
 // evidence
 const digitBeats = beats.filter((b) => numPhrases(b.vo) > 0);
-sc.evidence = (beats.every((b) => b.src?.length) ? 0.5 : 0) + (digitBeats.every((b) => b.src?.includes("SB") || b.src?.includes("SBM")) ? 0.5 : 0);
+sc.evidence = (beats.every((b) => b.src?.length) ? 0.5 : 0) + (digitBeats.every((b) => dataSrc ? (b.src?.includes("SB") || b.src?.includes("SBM")) : b.src?.length > 0) ? 0.5 : 0);
 // mograph
-sc.mograph = Math.min(1, (E.transitions?.length || 0) / F.minTransitions) * 0.5 + (beats.filter((b) => b.scene.callout || b.scene.kicker || b.scene.unit).length / beats.length >= 0.7 ? 0.5 : 0);
+const mk = F.mographKeys || ["callout", "kicker", "unit"];
+sc.mograph = (F.minTransitions ? Math.min(1, (E.transitions?.length || 0) / F.minTransitions) : 1) * 0.5 + (beats.filter((b) => mk.some((k) => b.scene[k]?.length || (b.scene[k] && typeof b.scene[k] !== "object"))).length / beats.length >= 0.7 ? 0.5 : 0);
 // audio: only the plan can be checked here; the mix is measured later in QA
 sc.audio = E.sound?.bed ? 1 : 0;
 // payoff
 const end = beats[beats.length - 1].vo;
-sc.payoff = (F.mustSayLimits && /limit/i.test(end) ? 0.5 : 0.5 * !F.mustSayLimits) + (NUMW.test(end) ? 0.5 : 0);
+sc.payoff = (F.mustSayLimits ? (/limit/i.test(end) ? 0.5 : 0) : F.endsWithQuestion ? (/\?/.test(end) ? 0.5 : 0) : 0.5) + (NUMW.test(end) ? 0.5 : 0);
 NUMW.lastIndex = 0;
 
 let total = 0; const rows = [];
