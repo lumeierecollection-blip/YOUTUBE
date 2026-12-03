@@ -1,0 +1,78 @@
+{
+  "channel_id": "11",
+  "topic_slug": "gaia-telescope-maps-2-8-billion-celestial-objects",
+  "format": "shorts",
+  "hook": "The European Space Agency just unveiled a map of 2.8 billion celestial objects.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "The European Space Agency just unveiled a map of 2.8 billion celestial objects.",
+      "visual_cue": "Wide shot showing a vibrant, rotating 3D model of the Milky Way galaxy.",
+      "sfx_cue": "Deep, resonant space ambient drone.",
+      "b_roll": [
+        "Public domain animation of the Milky Way galaxy from ESA Gaia mission archives."
+      ],
+      "text_overlay": {
+        "text": "2.8 Billion Objects Mapped"
+      },
+      "transition_out": "fade-to-black"
+    },
+    {
+      "id": "setup",
+      "voiceover": "On December 2, 2026, the Gaia mission released data from 66 months of observations. What secrets are hidden in this galactic census?",
+      "visual_cue": "Close up on the Gaia telescope floating in space with data streams flowing into it.",
+      "sfx_cue": "Soft, digital data processing sound.",
+      "b_roll": [
+        "Artist impression of the Gaia space telescope in orbit, provided by ESA."
+      ],
+      "text_overlay": {
+        "text": "66 Months of Observations"
+      },
+      "transition_out": "cross-dissolve"
+    },
+    {
+      "id": "rehook",
+      "voiceover": "Gaia also identifies dormant black holes, each at least 5 times the sun's solar mass.",
+      "visual_cue": "Animation of a dark, gravitational distortion in a starfield.",
+      "sfx_cue": "Low frequency thrum that cuts out abruptly.",
+      "b_roll": [
+        "NASA public domain simulation of a black hole lensing effect."
+      ],
+      "text_overlay": {
+        "text": "Dormant Black Holes Found"
+      },
+      "transition_out": "cut"
+    },
+    {
+      "id": "payoff",
+      "voiceover": "This map reveals the complex structure of the Milky Way and its two orbiting galaxies.",
+      "visual_cue": "3D wireframe grid showing star movements across a section of the Milky Way.",
+      "sfx_cue": "Shimmering, ethereal sound effect.",
+      "b_roll": [
+        "ESA Gaia DR4 data visualization of stellar motions."
+      ],
+      "text_overlay": {
+        "text": "5x Solar Mass"
+      },
+      "transition_out": "fade"
+    },
+    {
+      "id": "close",
+      "voiceover": "Explore the 2.8 billion celestial objects now defining the architecture of the Milky Way galaxy.",
+      "visual_cue": "Slow zoom out from the galactic center into the vast, infinite starfield.",
+      "sfx_cue": "Fading orchestral swell.",
+      "b_roll": [
+        "High-resolution public domain image of the Milky Way from the European Southern Observatory."
+      ],
+      "text_overlay": {
+        "text": "The Milky Way Revealed"
+      },
+      "transition_out": "black-out"
+    }
+  ],
+  "sources_used": [
+    "https://observatoiredeparis.psl.eu/gaia-dr4-66-months-of.html",
+    "https://www.nationalgeographic.com/science/article/gaia-esa-star-map-black-holes-exoplanets",
+    "https://www.theguardian.com/science/2026/dec/02/goldmine-data-gaia-space-telescope-milky-way"
+  ]
+}

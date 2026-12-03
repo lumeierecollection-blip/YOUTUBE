@@ -1,0 +1,89 @@
+{
+  "topic_slug": "gaia-telescope-maps-2-8-billion-celestial-objects",
+  "strongest_angle": "Examine the scale and significance of the European Space Agency's December 2026 Gaia data release, which maps 2.8 billion stars and celestial objects to reveal hidden black holes and distant exoplanets.",
+  "key_facts": [
+    {
+      "fact": "The European Space Agency published the fourth catalogue from the Gaia mission on December 2, 2026, based on 66 months of observations.",
+      "source_url": "https://observatoiredeparis.psl.eu/gaia-dr4-66-months-of.html",
+      "source_name": "Observatoire de Paris",
+      "confidence": "high"
+    },
+    {
+      "fact": "The December 2026 release involves 1.5 trillion observations of 2.8 billion stars in the Milky Way galaxy and two smaller galaxies orbiting it, gathered between July 2014 and January 2020.",
+      "source_url": "https://www.nationalgeographic.com/science/article/gaia-esa-star-map-black-holes-exoplanets",
+      "source_name": "National Geographic",
+      "confidence": "high"
+    },
+    {
+      "fact": "Astronomers used the latest data to create the first catalogue of dormant black holes in the Milky Way, all more than five times more massive than the sun.",
+      "source_url": "https://www.theguardian.com/science/2026/dec/02/goldmine-data-gaia-space-telescope-milky-way",
+      "source_name": "The Guardian",
+      "confidence": "high"
+    },
+    {
+      "fact": "The Milky Way map provides the structure, motion, distance, and properties of nearly 2 billion stars in 3D according to Associated Press reporting.",
+      "source_url": "https://apnews.com/article/gaia-telescope-milky-way-european-space-agency-42889bec400d26921e33048c1b4d2ffd",
+      "source_name": "Associated Press",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Celestial objects mapped",
+      "value": 2.8,
+      "unit": "billion",
+      "source_url": "https://www.nationalgeographic.com/science/article/gaia-esa-star-map-black-holes-exoplanets"
+    },
+    {
+      "label": "Total observations",
+      "value": 1.5,
+      "unit": "trillion",
+      "source_url": "https://www.nationalgeographic.com/science/article/gaia-esa-star-map-black-holes-exoplanets"
+    },
+    {
+      "label": "Months of observations",
+      "value": 66,
+      "unit": "months",
+      "source_url": "https://observatoiredeparis.psl.eu/gaia-dr4-66-months-of.html"
+    },
+    {
+      "label": "Stars mapped in 3D",
+      "value": 2,
+      "unit": "billion",
+      "source_url": "https://apnews.com/article/gaia-telescope-milky-way-european-space-agency-42889bec400d26921e33048c1b4d2ffd"
+    },
+    {
+      "label": "Black hole mass multiplier",
+      "value": 5,
+      "unit": "times solar mass",
+      "source_url": "https://www.theguardian.com/science/2026/dec/02/goldmine-data-gaia-space-telescope-milky-way"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "European Space Agency",
+      "kind": "organization"
+    },
+    {
+      "name": "Gaia",
+      "kind": "object"
+    },
+    {
+      "name": "Milky Way",
+      "kind": "place"
+    },
+    {
+      "name": "Marcia Dunn",
+      "kind": "person"
+    },
+    {
+      "name": "Ian Sample",
+      "kind": "person"
+    },
+    {
+      "name": "Observatoire de Paris",
+      "kind": "organization"
+    }
+  ]
+}
