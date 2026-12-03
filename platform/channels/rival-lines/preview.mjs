@@ -10,6 +10,8 @@ import { commonsAsset, dataUri } from "../../production/commons.mjs";
 import { discover } from "./topics.mjs";
 import { compactScenes, fitScript } from "../../production/fitscript.mjs";
 import { narrate } from "../../production/index.mjs";
+import { STORIES, LOGO, loadMatch } from "./tactic-stories.mjs";
+import { writeFileSync } from "node:fs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(here, "../../..");
@@ -40,8 +42,35 @@ function seriousMatch(md) {
   return { teams: [A, B], title: ["The 2022", "World Cup", "final"], stage: md.stage, competition: md.competition, dateLabel: new Date(md.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }), score: md.score, pens: md.penalties, formation: md.formation, lineup: md.lineup, passes: pick("first_40_completed_passes"), shots78: pick("shots_before_79"), first: pick("first_shot_minute"), xg: pick("xg_series"), goals: pick("goal_minutes") };
 }
 
+
+/** Tactic Shorts (branches preview/rival-lines-japan-spain, -netherlands-argentina): one match, one claim, every number computed from StatsBomb events by the story's build(). */
+async function tacticShort({ key, runId, tools }, branch) {
+  const story = STORIES[Object.keys(STORIES).find((k) => branch.includes(k))];
+  const adir = join(tools.outDir, "analysis"), cache = join(ROOT, "output/sb-cache");
+  mkdirSync(adir, { recursive: true });
+  const data = await loadMatch(story.matchId, cache), m = story.build(data);
+  tools.write("match-data.json", m);
+  tools.write("story-blueprint.json", { ...story.blueprint, format: "match_analysis" });
+  tools.stage("research_complete", "ok");
+  const logoFile = join(adir, "sb-logo.png"), r = await fetch(LOGO, { headers: UA });
+  if (!r.ok) throw new Error(`StatsBomb logo fetch failed: ${r.status}`);
+  writeFileSync(logoFile, Buffer.from(await r.arrayBuffer()));
+  const logo = await dataUri(logoFile);
+  tools.write("attribution.json", { statsbomb: { required: "credit StatsBomb and show the StatsBomb logo", logo_source: "https://github.com/statsbomb/open-data/tree/master/img", shown: "on every scene (attribution bar) and in the description", repo: "https://github.com/statsbomb/open-data" }, photographs: [], data_classes: { event_data_derived: "every number, computed from StatsBomb events", model_values: "expected goals is StatsBomb's model", schematic: "formation rows are drawn from the recorded shape code, not from player positions", video_derived_estimates: "none used" } });
+  tools.write("asset-manifest.json", { note: "No photographs and no match footage. Every graphic is drawn from StatsBomb recorded events.", assets: [] });
+  const FIT = { targetSeconds: 29.7, minSeconds: 28.8, maxSeconds: 31 };
+  const cal = await narrate({ text: CALIBRATION, edgeVoice: channel.voice.tts, outDir: tools.outDir, name: "calibration", style: channel.voice.style });
+  const fit = fitScript({ slots: story.slots, wpm: cal.wpm * 0.88, ...FIT });
+  const { scenes, sentences } = compactScenes({ scenes: story.scenes, sentences: fit.sentences });
+  tools.write("script-fit.json", { measured_wpm: cal.wpm, calibration_seconds: cal.seconds, voice: cal.engine, ...fit });
+  console.log(`script fit: ${cal.wpm} wpm -> ${fit.words} words, about ${fit.estimated_seconds}s, kept ${fit.kept.join(",")}`);
+  const result = await runFixedShort({ key, runId, tools, spec: { topic: story.topic, claims: story.claims, sources: story.sources, sentences, scenes, compositionId: "RivalTactic", edgeVoice: channel.voice.tts, style: channel.voice.style, metadata: story.metadata, minSeconds: 28, maxSeconds: 32, refit: (wpm) => compactScenes({ scenes: story.scenes, sentences: fitScript({ slots: story.slots, wpm: wpm * 0.98, ...FIT }).sentences }), makeProps: () => ({ logo, m }) } });
+  tools.write("quality-report.json", { format: "match_analysis", technical: result.qa, data_note: "event data only; locations are where events were recorded" });
+}
+
 export default async function preview({ key, runId, tools }) {
   const branch = process.env.GITHUB_REF_NAME || "";
+  if (/japan-spain|netherlands-argentina/.test(branch)) return tacticShort({ key, runId, tools }, branch);
   const mode = /messi|player/.test(branch) ? "player" : "match";
   // Serious cut (branch preview/rival-lines-serious): the dark tactics board, about 30 seconds, every graphic drawn from match-data.json.
   const SERIOUS = mode === "match" && /serious/.test(branch), FIT = SERIOUS ? { targetSeconds: 29.7, minSeconds: 28.8, maxSeconds: 31 } : { targetSeconds: 36.5, minSeconds: 35, maxSeconds: 38.5 };

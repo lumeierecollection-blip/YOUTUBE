@@ -62,9 +62,9 @@ export function Head({ t, x = 70, y, w = 940, size = 120, lines, delay = 0, step
 }
 
 /** A number that counts up to its value. */
-export function Count({ t, x, y, w = 600, size = 300, to, delay = 0, len = 22, color, prefix = "", suffix = "", decimals = 0, align = "left", font = COND }) {
+export function Count({ t, x, y, w = 600, size = 300, to, delay = 0, len = 22, color, prefix = "", suffix = "", decimals = 0, align = "left", font = COND, thousands = false }) {
   const f = useCurrentFrame(), v = interpolate(f, [delay, delay + len], [0, to], { ...clamp, easing: out }), a = ramp(f, delay, delay + 6);
-  return <div style={abs(x, y, w, size, { fontFamily: font, fontWeight: 700, fontSize: size, lineHeight: 1, color: color || t.ink, textAlign: align, letterSpacing: "-0.03em", opacity: a, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" })}>{prefix}{v.toFixed(decimals)}{suffix}</div>;
+  return <div style={abs(x, y, w, size, { fontFamily: font, fontWeight: 700, fontSize: size, lineHeight: 1, color: color || t.ink, textAlign: align, letterSpacing: "-0.03em", opacity: a, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" })}>{prefix}{thousands ? Number(v.toFixed(decimals)).toLocaleString("en-US", { minimumFractionDigits: decimals }) : v.toFixed(decimals)}{suffix}</div>;
 }
 
 /** A thin rule that draws from the left. */
