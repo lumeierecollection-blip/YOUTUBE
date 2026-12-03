@@ -196,12 +196,12 @@ export function NumberOpen({ t, value, unit, sub, countFrom, v }) {
 }
 
 /** 2. Scoreline card, reused as the minute marker (oZaPKaIVIA0, KC2Vgjw282s). scorers: [{ team, text }] */
-export function ScoreCard({ t, home, away, score, minute, title, scorers = [], date, strike }) {
+export function ScoreCard({ t, home, away, score, minute, title, scorers = [], date, strike, crests }) {
   const f = useCurrentFrame(), a = ramp(f, 0, 14, expo);
   return (
     <AbsoluteFill style={{ background: "radial-gradient(70% 70% at 50% 45%, #1b1d20 0%, #0a0b0c 70%, #000 100%)" }}><Fonts />
       {title && <div style={{ position: "absolute", top: 60, left: 0, right: 0, textAlign: "center", fontFamily: F.cond, fontWeight: 700, fontSize: 190, letterSpacing: "0.06em", color: "rgba(255,255,255,0.06)", textTransform: "uppercase", whiteSpace: "nowrap" }}>{title}</div>}
-      <svg width="1920" height="1080" style={{ position: "absolute" }}><g opacity={a}><Flag t={t} team={home} x={lerp(f, 0, 16, 300, 380, expo)} y={390} s={240} /><Flag t={t} team={away} x={lerp(f, 0, 16, 1380, 1300, expo)} y={390} s={240} /></g></svg>
+      <svg width="1920" height="1080" style={{ position: "absolute" }}><g opacity={a}>{crests ? <><image href={staticFile(crests.home)} x={lerp(f, 0, 16, 280, 360, expo)} y={370} width="280" height="280" preserveAspectRatio="xMidYMid meet" /><image href={staticFile(crests.away)} x={lerp(f, 0, 16, 1360, 1280, expo)} y={370} width="280" height="280" preserveAspectRatio="xMidYMid meet" /></> : <><Flag t={t} team={home} x={lerp(f, 0, 16, 300, 380, expo)} y={390} s={240} /><Flag t={t} team={away} x={lerp(f, 0, 16, 1380, 1300, expo)} y={390} s={240} /></>}</g></svg>
       <div style={{ position: "absolute", top: 330, left: 0, right: 0, textAlign: "center", fontFamily: F.cond, fontWeight: 700, fontSize: 60, color: t.accent, letterSpacing: "0.08em", opacity: ramp(f, 8, 18) }}>{minute}</div>
       <div style={{ position: "absolute", top: 400, left: 0, right: 0, textAlign: "center", fontFamily: F.cond, fontWeight: 700, fontSize: 230, lineHeight: 1, color: "#fff", opacity: a, transform: `scale(${lerp(f, 0, 14, 1.15, 1, expo)})` }}>{score}</div>
       {strike && <div style={{ position: "absolute", top: 640, left: 760, width: 400 * ramp(f, 16, 28), height: 8, background: t.accent }} />}

@@ -4,10 +4,11 @@
 // data/longform/rival/leverkusen-bayern.json, plus the season record counted from the competition's match list (competition 9, season 281). Nothing else is a fact source.
 // Limits, stated on screen where they apply: 360 frames carry no player identities (dots between events are linked by nearest position), average positions are
 // on-ball positions, "passes per period" is a proxy for possession, and expected goals is StatsBomb's model, not a measurement. Only the match footage of the owner's
-// choosing may ever be added; none is used here.
+// choosing may ever be added.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT } from "../../../preview/lib.mjs";
+import { vid } from "../autocut.mjs";
 
 const d = JSON.parse(readFileSync(join(ROOT, "data/longform/rival/leverkusen-bayern.json"), "utf8"));
 const L = "Bayer Leverkusen", B = "Bayern Munich", LS = d.stats[L], BS = d.stats[B];
@@ -23,6 +24,7 @@ const last = (s) => SHORT[s] || s.split(" ").slice(-1)[0];
 export const SOURCES = {
   SB: { title: "StatsBomb open data: Bayer Leverkusen v Bayern Munich, 10 Feb 2024, match 3895232 (events, lineups, 360)", url: "https://github.com/statsbomb/open-data", note: "Free for public use with attribution to StatsBomb (repository README, Terms & Conditions)" },
   SBM: { title: "StatsBomb open data: Bundesliga 2023/24 match list (competition 9, season 281): all 34 Bayer Leverkusen league matches with scores", url: "https://github.com/statsbomb/open-data/blob/master/data/matches/9/281.json" },
+  CRESTS: { title: "Club crests via Wikimedia: FC Bayern Munich logo (2017), Commons, public domain (trademarked); Bayer 04 Leverkusen logo, English Wikipedia (non-free, shown to identify the club)", url: "https://commons.wikimedia.org/wiki/File:FC_Bayern_M%C3%BCnchen_logo_(2017).svg" },
   PHOTO: { title: "Licensed photographs via Wikimedia Commons (CC BY-SA): public/lf2/rival-lines/ATTRIBUTIONS.json", url: "https://commons.wikimedia.org/" },
 };
 
@@ -33,9 +35,9 @@ export const EPISODE = {
     { id: "R01", part: "cold open", ref: "N8PZt_9_adI 0:00: a counted number alone on black", src: ["SB"], frames: [8, 50],
       vo: "Seven hundred and thirteen passes. That is how many Bayern Munich played away at Leverkusen in February 2024. Leverkusen played four hundred and fifty-three. Leverkusen won three-nil.",
       scene: { type: "number", value: BS.passes, countFrom: 0, unit: "Bayern passes", sub: `Leverkusen: ${LS.passes} · 10 February 2024 · data: StatsBomb` } },
-    { id: "R02", part: "cold open", ref: "oZaPKaIVIA0 / KC2Vgjw282s: crest scoreline card with the minute and scorers", src: ["SB"], frames: [40],
+    { id: "R02", part: "cold open", ref: "oZaPKaIVIA0 / KC2Vgjw282s: crest scoreline card with the minute and scorers", src: ["SB", "CRESTS"], frames: [40],
       vo: "Bayer Leverkusen, coached by Xabi Alonso, beat Bayern Munich three-nil at the BayArena. Bayern had the ball. Leverkusen had the shots that mattered. Here is what the event data of that match shows.",
-      scene: { type: "scorecard", home: L, away: B, score: "3 – 0", minute: "FULL TIME", title: "Bundesliga", date: "MATCHDAY 21 · 10 FEBRUARY 2024 · BAYARENA", scorers: d.goals.map((g) => ({ team: L, text: `${last(g.scorer)} ${g.clock}` })) } },
+      scene: { type: "scorecard", home: L, away: B, crests: { home: "lf2/rival-lines/crest-bayer-leverkusen.svg", away: "lf2/rival-lines/crest-bayern-munich.svg" }, score: "3 – 0", minute: "FULL TIME", title: "Bundesliga", date: "MATCHDAY 21 · 10 FEBRUARY 2024 · BAYARENA", scorers: d.goals.map((g) => ({ team: L, text: `${last(g.scorer)} ${g.clock}` })) } },
     { id: "R03", part: "cold open", ref: "Football Made Simple cuts to a real picture between graphics; ours is a credited still", src: ["SBM", "PHOTO"], frames: [60],
       vo: "It was match twenty-one of Leverkusen's league season. Before kick-off they had played twenty, won sixteen, drawn four and lost none. This win made it seventeen wins in twenty-one.",
       scene: { type: "photo", image: PH("bayarena-2020"), credit: PC("bayarena-2020"), kicker: "BAYARENA · LEVERKUSEN", callout: "21 matches\nunbeaten" } },
@@ -93,3 +95,19 @@ export const EPISODE = {
     { name: "thumb2-frimpong", big: "0.009", small: "xG of the 3rd goal", seq: g3, teamName: L, oppName: B, at: 6, cam: { ...FULL, fx: 90, scale: 21, tilt: 50, cx: 1300 } },
   ],
 };
+
+// Broadcast cut-ins (Bundesliga official highlights, fetched at render time by platform/longform/stills/fetch-episode-footage.mjs, never committed).
+// Used transformatively: 2.5-3.6 s under our own data, diagrams and commentary, and only where the narration is about that moment.
+// at = seconds into the beat (beat length estimated at 2.45 words/s); ss = where in the clip to start.
+const CUT = {
+  R01: [{ at: 7.5, dur: 2.6, id: "lb-play1", ss: 1.0 }],
+  R03: [{ at: 6.5, dur: 2.6, id: "lb-play2", ss: 1.0 }],
+  R07: [{ at: 8.5, dur: 2.6, id: "lb-play3", ss: 2.0 }],
+  R08: [{ at: 7.5, dur: 3.4, id: "lb-g1", ss: 4.5 }],
+  R09: [{ at: 14.0, dur: 3.6, id: "lb-g2", ss: 3.8 }],
+  R11: [{ at: 11.0, dur: 3.6, id: "lb-g3", ss: 3.6 }],
+  R12: [{ at: 9.5, dur: 2.6, id: "lb-celeb", ss: 1.0 }],
+  R15: [{ at: 7.0, dur: 2.6, id: "lb-play1", ss: 4.0 }, { at: 19.0, dur: 2.6, id: "lb-play3", ss: 4.0 }],
+  R17: [{ at: 16.0, dur: 3.0, id: "lb-end", ss: 1.0 }, { at: 26.0, dur: 2.6, id: "lb-celeb", ss: 3.5 }],
+};
+for (const b of EPISODE.beats) if (CUT[b.id]) b.scene.cutaways = CUT[b.id].map((c, i) => ({ at: c.at, dur: c.dur, video: vid(c.id), ss: c.ss, zoom: i % 2 ? [1.12, 1.0] : [1.0, 1.1], pos: "50% 50%", credit: "Match footage: Bundesliga / DFL highlights" }));

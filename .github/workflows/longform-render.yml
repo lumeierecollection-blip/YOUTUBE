@@ -113,7 +113,9 @@ jobs:
         run: node platform/longform/v2/fetch-commons-footage.mjs "${{ matrix.episode }}"
       - name: Fetch owner-chosen clips pinned in footage-source.json (run time only, never committed; no-op for episodes without an entry)
         if: steps.want.outputs.run == 'yes'
-        run: node platform/longform/stills/fetch-episode-footage.mjs "${{ matrix.episode }}"
+        run: |
+          pip install -q yt-dlp
+          node platform/longform/stills/fetch-episode-footage.mjs "${{ matrix.episode }}"
       - uses: actions/upload-artifact@v4
         if: steps.want.outputs.run == 'yes'
         with:

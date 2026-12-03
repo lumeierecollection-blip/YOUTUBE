@@ -3,6 +3,67 @@
   "rival-lines-home-advantage": {
     "commit": "9eb557c5e8eb2237a346a9f381d920cef6d89039",
     "dir": "src/skills/remotion-render/public/lf2/footage",
-    "files": ["mc-bo1.mp4", "mc-bo2.mp4", "mc-bo3.mp4", "mc-em1.mp4", "mc-em2.mp4", "mc-em3.mp4", "mc-fu1.mp4", "mc-fu2.mp4", "mc-fu3.mp4", "mc-rf1.mp4", "mc-rf2.mp4"]
+    "files": [
+      "mc-bo1.mp4",
+      "mc-bo2.mp4",
+      "mc-bo3.mp4",
+      "mc-em1.mp4",
+      "mc-em2.mp4",
+      "mc-em3.mp4",
+      "mc-fu1.mp4",
+      "mc-fu2.mp4",
+      "mc-fu3.mp4",
+      "mc-rf1.mp4",
+      "mc-rf2.mp4"
+    ]
+  },
+  "rival-lines-leverkusen-bayern": {
+    "dir": "src/skills/remotion-render/public/lf2/footage",
+    "youtube": {
+      "id": "w9eE8Cf-h_g",
+      "note": "Bundesliga official highlights, Bayer Leverkusen 3-0 Bayern, MD21, 10 Feb 2024",
+      "clips": [
+        {
+          "name": "lb-g1",
+          "ss": 10,
+          "dur": 9
+        },
+        {
+          "name": "lb-g2",
+          "ss": 106,
+          "dur": 9
+        },
+        {
+          "name": "lb-g3",
+          "ss": 188,
+          "dur": 9
+        },
+        {
+          "name": "lb-celeb",
+          "ss": 200,
+          "dur": 8
+        },
+        {
+          "name": "lb-play1",
+          "ss": 64,
+          "dur": 8
+        },
+        {
+          "name": "lb-play2",
+          "ss": 24,
+          "dur": 8
+        },
+        {
+          "name": "lb-play3",
+          "ss": 140,
+          "dur": 8
+        },
+        {
+          "name": "lb-end",
+          "ss": 226,
+          "dur": 8
+        }
+      ]
+    }
   }
 }

@@ -31,7 +31,7 @@ export const EPISODE = {
   sound: { bed: "MUSIC_HISTORY_DOC", bed_rel_db: -20, dip_scenes: [] },
   beats: [
     { id: "V01", part: "the stake", ref: "RealLifeLore formula: the present-day stake first, on one map", src: ["GOV", "MUSEUM", "RUSS", "OWN", "COORDS", "EOX"],
-      vo: "There is a part of Norway where foreigners do not need a visa, a work permit or a residence permit. Norway's own immigration law does not apply there. And on that land, a Russian state company still digs for coal. It is called Svalbard, and the reason is a treaty signed in Paris more than a century ago.",
+      vo: "There is a Norwegian land where foreigners do not need a visa, a work permit or a residence permit. Norway's own immigration law does not apply there. And on that land, a Russian state company still digs for coal. It is called Svalbard, and the reason is a treaty signed in Paris more than a century ago.",
       scene: { type: "map", base: "s2", terrain: 0, views: [{ ...ARCH, zoom: 3.9, center: [16, 69] }, { ...ARCH, f: 300 }],
         points: [{ id: "lyr", at: C.Longyearbyen, pulse: true, from: 80 }, { id: "osl", at: C.Oslo, from: 20 }],
         labels: [L(C.Longyearbyen, "Longyearbyen", "place", 90, 18, 30), L(C.Oslo, "Oslo", "place", 24, 18, -26), L([30, 71.5], "Barents Sea", "water", 40)],
