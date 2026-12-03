@@ -1,0 +1,47 @@
+{
+  "channel_id": "48",
+  "topic_slug": "tandem-mobi-insulin-pump-fda-1248-injuries-recall",
+  "format": "shorts",
+  "hook": "The Food and Drug Administration issued a Class I recall for 1,248 Mobi pump injuries.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "The Food and Drug Administration issued a Class I recall for 1,248 Mobi pump injuries.",
+      "text_overlay": {
+        "text": "Class I Recall: 1,248 Injuries"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "Why did the Food and Drug Administration link 1,248 serious injuries to these Tandem Mobi pumps?",
+      "text_overlay": {
+        "text": "1,248 Injuries Reported"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "However, the November 25, 2026, recall notice confirms zero deaths linked to the Tandem Mobi device.",
+      "text_overlay": {
+        "text": "Zero Deaths Reported"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Tandem Diabetes Care reports injuries climbed from 230 earlier adverse events to 1,248 total cases.",
+      "text_overlay": {
+        "text": "1,248 Injuries vs 230 Previous"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Official reports confirm 1,248 injuries with zero total deaths.",
+      "text_overlay": {
+        "text": "1,248 Total Injuries"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.medtechdive.com/news/tandem-mobi-recall-now-associated-with-more-than-1200-injuries/875919",
+    "https://www.medicaldaily.com/tandem-mobi-insulin-pump-recall-false-occlusion-alarms-481803"
+  ]
+}

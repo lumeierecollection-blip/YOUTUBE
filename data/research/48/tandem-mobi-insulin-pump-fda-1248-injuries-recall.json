@@ -1,0 +1,52 @@
+{
+  "topic_slug": "tandem-mobi-insulin-pump-fda-1248-injuries-recall",
+  "strongest_angle": "The Food and Drug Administration has classified the Tandem Diabetes Care Mobi pump recall as Class I, the most serious category, following 1,248 reported injuries linked to false occlusion alarms.",
+  "key_facts": [
+    {
+      "fact": "The Food and Drug Administration has linked 1,248 serious injuries to the ongoing Class I recall of Tandem Diabetes Care Mobi insulin pumps as of October 28, 2026.",
+      "source_url": "https://www.medtechdive.com/news/tandem-mobi-recall-now-associated-with-more-than-1200-injuries/875919",
+      "source_name": "MedTech Dive",
+      "confidence": "high"
+    },
+    {
+      "fact": "Tandem Diabetes Care previously reported 230 adverse events related to the Mobi insulin pump before the total number of injuries rose to 1,248.",
+      "source_url": "https://www.medtechdive.com/news/tandem-mobi-recall-now-associated-with-more-than-1200-injuries/875919",
+      "source_name": "MedTech Dive",
+      "confidence": "high"
+    },
+    {
+      "fact": "The Food and Drug Administration recall notice, posted on November 25, 2026, confirms that zero deaths have been reported in connection with the Tandem Mobi device issues.",
+      "source_url": "https://www.medicaldaily.com/tandem-mobi-insulin-pump-recall-false-occlusion-alarms-481803",
+      "source_name": "Medical Daily",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Total reported injuries linked to Tandem Mobi pumps",
+      "value": 1248,
+      "unit": "injuries",
+      "source_url": "https://www.medtechdive.com/news/tandem-mobi-recall-now-associated-with-more-than-1200-injuries/875919"
+    },
+    {
+      "label": "Previous count of adverse events reported by Tandem",
+      "value": 230,
+      "unit": "adverse events",
+      "source_url": "https://www.medtechdive.com/news/tandem-mobi-recall-now-associated-with-more-than-1200-injuries/875919"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "Food and Drug Administration",
+      "kind": "organization"
+    },
+    {
+      "name": "Tandem Diabetes Care",
+      "kind": "organization"
+    },
+    {
+      "name": "Mobi",
+      "kind": "object"
+    }
+  ]
+}
