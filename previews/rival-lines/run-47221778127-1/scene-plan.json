@@ -1,0 +1,81 @@
+{
+  "channel": "rival-lines",
+  "production_run": "run-47221778127-1",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "Japan attempted two hundred and fifty-three passes to Spain's one thousand and ninety-three. Japan won, two-one.",
+      "main_point": "Show the result and the pass attempts of each team as two counted numbers",
+      "visual_objective": "Show the result and the pass attempts of each team as two counted numbers",
+      "treatment": "scoreboard-and-pass-counters",
+      "background": "dark tactics board",
+      "skill": "remotion",
+      "claim_ids": [
+        "J1",
+        "J2"
+      ],
+      "start_s": 0,
+      "end_s": 9.8
+    },
+    {
+      "scene_id": "s2",
+      "narration": "That is about nineteen percent of the passes in the match.",
+      "main_point": "Compare attempted passes as two bars and state Japan's share",
+      "visual_objective": "Compare attempted passes as two bars and state Japan's share",
+      "treatment": "pass-attempt-bars",
+      "background": "dark tactics board",
+      "skill": "remotion",
+      "claim_ids": [
+        "J1"
+      ],
+      "start_s": 9.8,
+      "end_s": 14.066666666666666
+    },
+    {
+      "scene_id": "s3",
+      "narration": "Spain also took twelve shots to Japan's six.",
+      "main_point": "Place every shot of both teams on one half pitch, sized by expected goals, with the goals marked by minute",
+      "visual_objective": "Place every shot of both teams on one half pitch, sized by expected goals, with the goals marked by minute",
+      "treatment": "shot-map-sized-by-xg",
+      "background": "pitch",
+      "skill": "remotion",
+      "claim_ids": [
+        "J3"
+      ],
+      "start_s": 14.066666666666666,
+      "end_s": 17.133333333333333
+    },
+    {
+      "scene_id": "s4",
+      "narration": "Spain scored in the twelfth minute. Japan scored in the forty-eighth and the fifty-first. Spain's next shot came in the seventy-fourth minute.",
+      "main_point": "Place the three goals and Spain's shots on a minute axis and mark the two-goal window",
+      "visual_objective": "Place the three goals and Spain's shots on a minute axis and mark the two-goal window",
+      "treatment": "goal-and-shot-timeline",
+      "background": "dark tactics board",
+      "skill": "remotion",
+      "claim_ids": [
+        "J4",
+        "J5",
+        "J6"
+      ],
+      "start_s": 17.133333333333333,
+      "end_s": 25.466666666666665
+    },
+    {
+      "scene_id": "s5",
+      "narration": "Spain had the passes. Japan won the match.",
+      "main_point": "Close on who had the passes and who won",
+      "visual_objective": "Close on who had the passes and who won",
+      "treatment": "two-line-thesis",
+      "background": "dark tactics board",
+      "skill": "remotion",
+      "claim_ids": [
+        "J1",
+        "J2"
+      ],
+      "start_s": 25.466666666666665,
+      "end_s": 30.2
+    }
+  ]
+}

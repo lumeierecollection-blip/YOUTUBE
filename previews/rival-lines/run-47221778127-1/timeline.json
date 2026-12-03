@@ -1,0 +1,449 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "treatment": "scoreboard-and-pass-counters",
+      "objective": "Show the result and the pass attempts of each team as two counted numbers",
+      "background": "dark tactics board",
+      "from": 0,
+      "to": 294,
+      "start_s": 0,
+      "end_s": 9.8
+    },
+    {
+      "id": "s2",
+      "kind": "bars",
+      "treatment": "pass-attempt-bars",
+      "objective": "Compare attempted passes as two bars and state Japan's share",
+      "background": "dark tactics board",
+      "from": 294,
+      "to": 422,
+      "start_s": 9.8,
+      "end_s": 14.066666666666666
+    },
+    {
+      "id": "s3",
+      "kind": "shotmap",
+      "treatment": "shot-map-sized-by-xg",
+      "objective": "Place every shot of both teams on one half pitch, sized by expected goals, with the goals marked by minute",
+      "background": "pitch",
+      "from": 422,
+      "to": 514,
+      "start_s": 14.066666666666666,
+      "end_s": 17.133333333333333
+    },
+    {
+      "id": "s4",
+      "kind": "timeline",
+      "treatment": "goal-and-shot-timeline",
+      "objective": "Place the three goals and Spain's shots on a minute axis and mark the two-goal window",
+      "background": "dark tactics board",
+      "from": 514,
+      "to": 764,
+      "start_s": 17.133333333333333,
+      "end_s": 25.466666666666665
+    },
+    {
+      "id": "s5",
+      "kind": "close",
+      "treatment": "two-line-thesis",
+      "objective": "Close on who had the passes and who won",
+      "background": "dark tactics board",
+      "from": 764,
+      "to": 906,
+      "start_s": 25.466666666666665,
+      "end_s": 30.2
+    }
+  ],
+  "captions": [
+    {
+      "text": "Japan attempted two hundred and",
+      "from": 0,
+      "to": 54,
+      "words": [
+        {
+          "text": "Japan",
+          "from": 0
+        },
+        {
+          "text": "attempted",
+          "from": 17
+        },
+        {
+          "text": "two",
+          "from": 34
+        },
+        {
+          "text": "hundred",
+          "from": 44
+        },
+        {
+          "text": "and",
+          "from": 54
+        }
+      ]
+    },
+    {
+      "text": "fifty-three passes to Spain's one",
+      "from": 54,
+      "to": 159,
+      "words": [
+        {
+          "text": "fifty-three",
+          "from": 54
+        },
+        {
+          "text": "passes",
+          "from": 74
+        },
+        {
+          "text": "to",
+          "from": 107
+        },
+        {
+          "text": "Spain's",
+          "from": 127
+        },
+        {
+          "text": "one",
+          "from": 145
+        }
+      ]
+    },
+    {
+      "text": "thousand and ninety-three",
+      "from": 159,
+      "to": 207,
+      "words": [
+        {
+          "text": "thousand",
+          "from": 159
+        },
+        {
+          "text": "and",
+          "from": 174
+        },
+        {
+          "text": "ninety-three",
+          "from": 174
+        }
+      ]
+    },
+    {
+      "text": "Japan won two-one",
+      "from": 224,
+      "to": 280,
+      "words": [
+        {
+          "text": "Japan",
+          "from": 224
+        },
+        {
+          "text": "won",
+          "from": 230
+        },
+        {
+          "text": "two-one",
+          "from": 244
+        }
+      ]
+    },
+    {
+      "text": "That is about nineteen percent",
+      "from": 294,
+      "to": 353,
+      "words": [
+        {
+          "text": "That",
+          "from": 294
+        },
+        {
+          "text": "is",
+          "from": 304
+        },
+        {
+          "text": "about",
+          "from": 309
+        },
+        {
+          "text": "nineteen",
+          "from": 317
+        },
+        {
+          "text": "percent",
+          "from": 331
+        }
+      ]
+    },
+    {
+      "text": "of the passes in the",
+      "from": 353,
+      "to": 389,
+      "words": [
+        {
+          "text": "of",
+          "from": 353
+        },
+        {
+          "text": "the",
+          "from": 365
+        },
+        {
+          "text": "passes",
+          "from": 368
+        },
+        {
+          "text": "in",
+          "from": 379
+        },
+        {
+          "text": "the",
+          "from": 386
+        }
+      ]
+    },
+    {
+      "text": "match",
+      "from": 389,
+      "to": 398,
+      "words": [
+        {
+          "text": "match",
+          "from": 389
+        }
+      ]
+    },
+    {
+      "text": "Spain also took twelve shots",
+      "from": 422,
+      "to": 468,
+      "words": [
+        {
+          "text": "Spain",
+          "from": 422
+        },
+        {
+          "text": "also",
+          "from": 424
+        },
+        {
+          "text": "took",
+          "from": 434
+        },
+        {
+          "text": "twelve",
+          "from": 446
+        },
+        {
+          "text": "shots",
+          "from": 457
+        }
+      ]
+    },
+    {
+      "text": "to Japan's six",
+      "from": 468,
+      "to": 501,
+      "words": [
+        {
+          "text": "to",
+          "from": 468
+        },
+        {
+          "text": "Japan's",
+          "from": 476
+        },
+        {
+          "text": "six",
+          "from": 491
+        }
+      ]
+    },
+    {
+      "text": "Spain scored in the twelfth",
+      "from": 514,
+      "to": 554,
+      "words": [
+        {
+          "text": "Spain",
+          "from": 514
+        },
+        {
+          "text": "scored",
+          "from": 524
+        },
+        {
+          "text": "in",
+          "from": 532
+        },
+        {
+          "text": "the",
+          "from": 540
+        },
+        {
+          "text": "twelfth",
+          "from": 543
+        }
+      ]
+    },
+    {
+      "text": "minute",
+      "from": 560,
+      "to": 564,
+      "words": [
+        {
+          "text": "minute",
+          "from": 560
+        }
+      ]
+    },
+    {
+      "text": "Japan scored in the forty-eighth",
+      "from": 576,
+      "to": 613,
+      "words": [
+        {
+          "text": "Japan",
+          "from": 576
+        },
+        {
+          "text": "scored",
+          "from": 580
+        },
+        {
+          "text": "in",
+          "from": 594
+        },
+        {
+          "text": "the",
+          "from": 601
+        },
+        {
+          "text": "forty-eighth",
+          "from": 603
+        }
+      ]
+    },
+    {
+      "text": "and the fifty-first",
+      "from": 624,
+      "to": 643,
+      "words": [
+        {
+          "text": "and",
+          "from": 624
+        },
+        {
+          "text": "the",
+          "from": 628
+        },
+        {
+          "text": "fifty-first",
+          "from": 632
+        }
+      ]
+    },
+    {
+      "text": "Spain's next shot came in",
+      "from": 681,
+      "to": 711,
+      "words": [
+        {
+          "text": "Spain's",
+          "from": 681
+        },
+        {
+          "text": "next",
+          "from": 686
+        },
+        {
+          "text": "shot",
+          "from": 691
+        },
+        {
+          "text": "came",
+          "from": 700
+        },
+        {
+          "text": "in",
+          "from": 706
+        }
+      ]
+    },
+    {
+      "text": "the seventy-fourth",
+      "from": 711,
+      "to": 727,
+      "words": [
+        {
+          "text": "the",
+          "from": 711
+        },
+        {
+          "text": "seventy-fourth",
+          "from": 714
+        }
+      ]
+    },
+    {
+      "text": "minute",
+      "from": 743,
+      "to": 751,
+      "words": [
+        {
+          "text": "minute",
+          "from": 743
+        }
+      ]
+    },
+    {
+      "text": "Spain had the passes",
+      "from": 764,
+      "to": 808,
+      "words": [
+        {
+          "text": "Spain",
+          "from": 764
+        },
+        {
+          "text": "had",
+          "from": 778
+        },
+        {
+          "text": "the",
+          "from": 791
+        },
+        {
+          "text": "passes",
+          "from": 796
+        }
+      ]
+    },
+    {
+      "text": "Japan won the match",
+      "from": 838,
+      "to": 877,
+      "words": [
+        {
+          "text": "Japan",
+          "from": 838
+        },
+        {
+          "text": "won",
+          "from": 838
+        },
+        {
+          "text": "the",
+          "from": 858
+        },
+        {
+          "text": "match",
+          "from": 866
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 906,
+  "duration_s": 30.2
+}
