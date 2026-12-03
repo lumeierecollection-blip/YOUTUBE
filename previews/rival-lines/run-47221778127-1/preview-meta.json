@@ -2,11 +2,12 @@
   "channel": "rival-lines",
   "production_run": "run-47221778127-1",
   "agent": "agent-rival-lines",
-  "stage": "script_approved",
-  "status": "pending",
-  "timestamp": "2026-12-03T22:55:01.464Z",
+  "stage": "voice_complete",
+  "status": "ok",
+  "timestamp": "2026-12-03T22:55:59.656Z",
   "branch": "preview/rival-lines-japan-spain",
   "commit": "d6b811edd462ecfb894df060f104a1a8aa04e3e3",
   "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47221778127#artifacts",
-  "note": "not reviewed by the engine critic"
+  "engine": "gemini:Rasalgethi",
+  "wpm": 131.2
 }

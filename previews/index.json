@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-03T22:55:01.862Z",
+  "rebuilt_at": "2026-12-03T22:56:00.048Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -156,9 +156,9 @@
     {
       "key": "rival-lines",
       "agent": "agent-rival-lines",
-      "stage": "script_approved",
-      "status": "pending",
-      "at": "2026-12-03T22:55:01.464Z",
+      "stage": "voice_complete",
+      "status": "ok",
+      "at": "2026-12-03T22:55:59.656Z",
       "branch": "preview/rival-lines-japan-spain",
       "commit": "d6b811ed",
       "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47221778127#artifacts)",
@@ -169,7 +169,7 @@
       "plan": "",
       "qa": "",
       "blocker": "",
-      "lastOk": "2026-11-16T12:25:22.398Z",
+      "lastOk": "2026-12-03T22:55:59.656Z",
       "run": "run-47221778127-1"
     }
   ]
