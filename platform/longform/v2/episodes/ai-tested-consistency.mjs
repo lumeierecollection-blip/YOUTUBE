@@ -55,7 +55,7 @@ const logRows = [
 ];
 
 export const EPISODE = {
-  channel: "ai-tested", slug: "consistency", title: "We Asked 4 AI Models the Same Question 10 Times", target_minutes: 5,
+  channel: "ai-tested", slug: "consistency", title: "We Asked 4 AI Models the Same Question 10 Times", target_minutes: 5, theme: "ai-tested-light",
   beats: [
     { id: "C01", part: "cold open", ref: "h5zkzon0gM4 / cUeZMUGCxrw: open on the real prompt and the real reply, a pill naming the test", src: ["RUN"], frames: [200],
       vo: "We asked one AI model the same question ten times: how many kilometres is twenty-six point two miles, to one decimal place. It gave the same answer ten times. All ten were wrong.",

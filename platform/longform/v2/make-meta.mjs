@@ -32,6 +32,9 @@ const TOPIC = { // per-episode hashtags and tags: topic words only, no claims
   "rival-lines-argentina-saudi": { hashtags: "#RivalLines #WorldCup #Football", tags: ["argentina", "saudi arabia", "world cup 2022", "offside", "high defensive line", "lionel messi", "herve renard", "football data", "statsbomb", "tactics"] },
   "rival-lines-germany-japan": { hashtags: "#RivalLines #WorldCup #Football", tags: ["germany", "japan", "world cup 2022", "tactical shift", "back three", "ritsu doan", "takuma asano", "hansi flick", "hajime moriyasu", "football data", "statsbomb", "tactics"] },
   "hidden-past-hastings": { hashtags: "#HiddenPast #NormanConquest #1066", tags: ["Battle of Hastings", "1066", "Norman Conquest", "Harold Godwinson", "William the Conqueror", "Harald Hardrada", "Stamford Bridge", "Bayeux Tapestry", "medieval history", "English history", "military history", "history documentary"] },
+  "hidden-past-chagos": { hashtags: "#HiddenPast #History #Chagos", tags: ["Chagos Islands", "Diego Garcia", "British Indian Ocean Territory", "Mauritius", "ICJ advisory opinion", "Chagossians", "sovereignty dispute", "history"] },
+  "hidden-past-baikonur": { hashtags: "#HiddenPast #History #Baikonur", tags: ["Baikonur Cosmodrome", "Kazakhstan", "Russia", "Sputnik", "Gagarin", "Soyuz", "Baiterek", "lease", "history"] },
+  "ai-tested-consistency": { hashtags: "#AITested #AI #LLM", tags: ["AI consistency test", "same question ten times", "GPT-OSS 120B", "GPT-OSS 20B", "Qwen", "Allam", "Groq", "AI accuracy"] },
   "rival-lines-analyse": { hashtags: "#RivalLines #Football #Tactics", tags: ["how to analyse football", "football tactics", "Euro 2024 final", "Spain England", "StatsBomb"] },
 }[slug] || { hashtags: ch === "ai-tested" ? "#AITested #AI #Gemini" : "#HiddenPast #History", tags: ch === "ai-tested" ? ["AI test", "AI multiplication", "Gemini", "Faith and Fate", "chain of thought"] : ["history"] };
 const hashtags = TOPIC.hashtags;

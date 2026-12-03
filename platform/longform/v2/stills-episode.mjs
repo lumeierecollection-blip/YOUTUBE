@@ -13,7 +13,7 @@ const have = (m) => !(m.video && !existsSync(join(PUB, m.video))) && !(m.image &
 const shots = picks.map((p) => {
   const [id, fr] = p.split("@"), b = ep.beats.find((x) => x.id === id), th = (ep.thumbs || []).find((x) => x.name === id);
   const scene = b ? b.scene : { type: "thumb", ...th };
-  const props = { ch, t: THEMES[ch], ...scene };
+  const props = { ch, t: THEMES[ep.theme || ch], ...scene };
   if (props.cutaways) props.cutaways = props.cutaways.filter(have);
   if (props.shots) props.shots = props.shots.filter(have);
   return { name: `${id}-f${fr || 0}`, id: "LF2Scene", props, frame: Number(fr || 0), scale: 0.5, durationInFrames: 1800 };

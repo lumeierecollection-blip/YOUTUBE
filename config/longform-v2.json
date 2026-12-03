@@ -76,6 +76,21 @@
       "grid": "rgba(255,255,255,0.05)"
     }
   },
+  "ai-tested-light": {
+    "_from": "Batch 2026-12 rule for AI Tested: white/pale grid ground, real interfaces. Same scene library as ai-tested; the renderer reads ink, panel and bar from here so the dark look is unchanged.",
+    "bg": "#F5F7FA",
+    "dot": "rgba(16,20,26,0.20)",
+    "accent": "#0B7FBF",
+    "good": "#1E9E5A",
+    "bad": "#D92D3F",
+    "ink": "#10141A",
+    "inkRgb": "16,20,26",
+    "panel": "#FFFFFF",
+    "panel2": "#EAEEF3",
+    "hot": "#E6F2FA",
+    "bar": "#8E99A8",
+    "thumbBg": "#F5F7FA"
+  },
   "court-and-spotlight": {
     "_from": "SunnyV2 / FRONTLINE: near-black field, yellow marker on the claim line, white quote cards, pink-red date headers",
     "bg": "#07080A",
