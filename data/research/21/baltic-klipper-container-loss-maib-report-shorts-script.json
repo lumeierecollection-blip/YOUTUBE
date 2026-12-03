@@ -1,0 +1,37 @@
+{
+  "channel_id": "21",
+  "topic_slug": "baltic-klipper-container-loss-maib-report",
+  "format": "shorts",
+  "hook": "Sixteen shipping containers vanished overboard because the crew unlashed them too early.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "Sixteen shipping containers vanished overboard because the crew unlashed them too early.",
+      "visual_cue": "Close-up shot of a massive cargo ship at sea with empty container slots."
+    },
+    {
+      "id": "setup",
+      "voiceover": "On 6 December 2025, the refrigerated cargo ship Baltic Klipper was approaching the Nab Tower in the Solent, England. At 1804 hours, the vessel lost 16 containers into the sea. Why did the crew remove the securing gear before reaching port?",
+      "visual_cue": "Map showing the Solent and the location of the Nab Tower near the English coast."
+    },
+    {
+      "id": "rehook",
+      "voiceover": "The Marine Accident Investigation Branch found that premature unsecuring caused the loss.",
+      "visual_cue": "Official Marine Accident Investigation Branch report cover page displayed on screen."
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Thirteen of those containers washed ashore along the West Sussex coast. This forced Portsmouth International Port to mandate new safety rules. The Harbour Master now bans unlashing cargo before arrival.",
+      "visual_cue": "Photo of a shipping container resting on a beach at Selsey or Bognor Regis."
+    },
+    {
+      "id": "close",
+      "voiceover": "Sixteen containers were lost, and 13 washed ashore.",
+      "visual_cue": "Graphic showing the 16 lost containers versus the 13 recovered on the coast."
+    }
+  ],
+  "sources_used": [
+    "https://assets.publishing.service.gov.uk/media/6b0e9edec777f11274c9332e/2026-23-BalticKlipper-Report.pdf",
+    "https://www.bbc.com/news/articles/ck792rz8lx30o"
+  ]
+}

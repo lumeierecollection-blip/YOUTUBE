@@ -1,0 +1,110 @@
+{
+  "topic_slug": "baltic-klipper-container-loss-maib-report",
+  "strongest_angle": "Examine how premature unsecuring of container lashing gear before reaching port led to 16 containers going overboard from the refrigerated cargo ship Baltic Klipper near the Nab Tower, detailing the official findings and subsequent harbour master directives.",
+  "key_facts": [
+    {
+      "fact": "At 1804 on 6 December 2025, 16 containers were lost overboard from the Liberia registered refrigerated cargo ship Baltic Klipper near the Nab Tower, the Solent, England.",
+      "source_url": "https://assets.publishing.service.gov.uk/media/6b0e9edec777f11274c9332e/2026-23-BalticKlipper-Report.pdf",
+      "source_name": "Marine Accident Investigation Branch",
+      "confidence": "high"
+    },
+    {
+      "fact": "Thirteen containers of fresh produce subsequently washed ashore on the West Sussex coast at Selsey, Pagham Harbour and Bognor Regis.",
+      "source_url": "https://assets.publishing.service.gov.uk/media/6b0e9edec777f11274c9332e/2026-23-BalticKlipper-Report.pdf",
+      "source_name": "Marine Accident Investigation Branch",
+      "confidence": "high"
+    },
+    {
+      "fact": "Following the findings, Portsmouth International Port's Harbour Master ordered that containers must not be unlashed before arrival or departure.",
+      "source_url": "https://www.bbc.com/news/articles/ck792rz8lx30o",
+      "source_name": "BBC News",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Time of incident",
+      "value": 1804,
+      "unit": "hours",
+      "source_url": "https://assets.publishing.service.gov.uk/media/6b0e9edec777f11274c9332e/2026-23-BalticKlipper-Report.pdf"
+    },
+    {
+      "label": "Date day",
+      "value": 6,
+      "unit": "day",
+      "source_url": "https://assets.publishing.service.gov.uk/media/6b0e9edec777f11274c9332e/2026-23-BalticKlipper-Report.pdf"
+    },
+    {
+      "label": "Date year",
+      "value": 2025,
+      "unit": "year",
+      "source_url": "https://assets.publishing.service.gov.uk/media/6b0e9edec777f11274c9332e/2026-23-BalticKlipper-Report.pdf"
+    },
+    {
+      "label": "Containers lost",
+      "value": 16,
+      "unit": "containers",
+      "source_url": "https://assets.publishing.service.gov.uk/media/6b0e9edec777f11274c9332e/2026-23-BalticKlipper-Report.pdf"
+    },
+    {
+      "label": "Containers washed ashore",
+      "value": 13,
+      "unit": "containers",
+      "source_url": "https://assets.publishing.service.gov.uk/media/6b0e9edec777f11274c9332e/2026-23-BalticKlipper-Report.pdf"
+    }
+  ],
+  "quotes": [
+    {
+      "text": "The loss of 16 containers from Baltic Klipper is a stark reminder of why ... Unexpected vessel movements can occur at any time, including during the final approach to port, and prematurely removing securing arrangements can have serious consequences.",
+      "speaker": "Marine Accident Investigation Branch",
+      "source_name": "GOV.UK",
+      "source_url": "https://www.gov.uk/government/news/baltic-klipper-report-published"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "Baltic Klipper",
+      "kind": "object"
+    },
+    {
+      "name": "Nab Tower",
+      "kind": "place"
+    },
+    {
+      "name": "The Solent",
+      "kind": "place"
+    },
+    {
+      "name": "England",
+      "kind": "place"
+    },
+    {
+      "name": "Portsmouth",
+      "kind": "place"
+    },
+    {
+      "name": "West Sussex",
+      "kind": "place"
+    },
+    {
+      "name": "Selsey",
+      "kind": "place"
+    },
+    {
+      "name": "Pagham Harbour",
+      "kind": "place"
+    },
+    {
+      "name": "Seatrade Groningen B.V.",
+      "kind": "organization"
+    },
+    {
+      "name": "Marine Accident Investigation Branch",
+      "kind": "organization"
+    },
+    {
+      "name": "Portsmouth International Port",
+      "kind": "organization"
+    }
+  ]
+}
