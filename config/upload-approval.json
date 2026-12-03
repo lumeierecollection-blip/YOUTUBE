@@ -247,5 +247,24 @@
       "lateral blast",
       "history"
     ]
+  },
+  "ai-tested-mountain": {
+    "run_id": 47225397524,
+    "artifact": "if-shorts-23",
+    "file": "if45.mp4",
+    "sha256": "911fc002e1c7e2287aa9818a288fa4e31c3a899ef04a7e0de80d47f4f777352b",
+    "privacy": "private",
+    "legacy_channel_id": "2",
+    "title": "This AI model could not spell \"mountain\" backwards: 0 for 10",
+    "description": "We asked qwen/qwen3.8-27b through the Groq API: \"Spell the word mountain backwards. Answer with only the reversed word.\" The correct answer is niatnuom. It gave eight different spellings in ten runs and none was right. openai/gpt-oss-120b answered niatnuom in all ten runs.\n\nOne question, ten runs per model, one day (2026-12-03), one provider, default settings. It does not say how these models behave on other words or settings. Raw answers: data/longform/ai-tested/consistency-2026-12.json in the project repository.\n\n#Shorts #AITested #AI #LLM",
+    "tags": [
+      "AI test",
+      "AI mistakes",
+      "Qwen",
+      "GPT-OSS",
+      "LLM",
+      "spelling",
+      "AI Tested"
+    ]
   }
 }

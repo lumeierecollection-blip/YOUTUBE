@@ -20,7 +20,7 @@ const dir = join(ROOT, "output/approved", key);
 mkdirSync(dir, { recursive: true });
 const d = spawnSync("gh", ["run", "download", String(approval.run_id), "-n", approval.artifact, "-D", dir], { encoding: "utf8", env: process.env });
 if (d.status !== 0) throw new Error(`could not download ${approval.artifact}: ${d.stderr}`);
-const find = (p) => { for (const n of readdirSync(p)) { const f = join(p, n); if (statSync(f).isDirectory()) { const r = find(f); if (r) return r; } else if (n === "preview.mp4" || n === "episode.mp4") return f; } return null; };
+const find = (p) => { for (const n of readdirSync(p)) { const f = join(p, n); if (statSync(f).isDirectory()) { const r = find(f); if (r) return r; } else if (n === "preview.mp4" || n === "episode.mp4" || (approval.file && n === approval.file)) return f; } return null; };
 const mp4 = find(dir);
 const findThumb = (p) => { for (const n of readdirSync(p)) { const f = join(p, n); if (statSync(f).isDirectory()) { const r = findThumb(f); if (r) return r; } else if (approval.thumbnail && n === approval.thumbnail) return f; } return null; };
 if (!mp4) throw new Error("preview.mp4 is not in the artifact");
