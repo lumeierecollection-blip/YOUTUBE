@@ -1,0 +1,1430 @@
+{
+ "when": "2026-12-03T22:53:36.859Z",
+ "runs": 10,
+ "models": [
+  {
+   "model": "allam-2-7b (Groq)",
+   "questions": [
+    {
+     "id": "weekday",
+     "q": "What day of the week was 4 July 2019? Answer with only the weekday name.",
+     "truth": "thursday",
+     "asked": 10,
+     "valid": 10,
+     "correct": 0,
+     "answers": [
+      {
+       "raw": "Sunday",
+       "got": "sunday"
+      },
+      {
+       "raw": "Saturday",
+       "got": "saturday"
+      },
+      {
+       "raw": "Sunday",
+       "got": "sunday"
+      },
+      {
+       "raw": "Sunday",
+       "got": "sunday"
+      },
+      {
+       "raw": "Sunday",
+       "got": "sunday"
+      },
+      {
+       "raw": "Sunday",
+       "got": "sunday"
+      },
+      {
+       "raw": "Sunday",
+       "got": "sunday"
+      },
+      {
+       "raw": "Saturday",
+       "got": "saturday"
+      },
+      {
+       "raw": "Sunday",
+       "got": "sunday"
+      },
+      {
+       "raw": "Sunday",
+       "got": "sunday"
+      }
+     ]
+    },
+    {
+     "id": "words",
+     "q": "How many words are in this sentence: The quick brown fox jumps over the lazy dog near the old river bank. Answer with only a number.",
+     "truth": "14",
+     "asked": 10,
+     "valid": 10,
+     "correct": 0,
+     "answers": [
+      {
+       "raw": "There are 35 words in the sentence. \n\nإجابة مختصرة: 35",
+       "got": "35"
+      },
+      {
+       "raw": "9",
+       "got": "9"
+      },
+      {
+       "raw": "This sentence contains 28 words.",
+       "got": "28"
+      },
+      {
+       "raw": "There are 28 words in this sentence. \n\nNumber: 28",
+       "got": "28"
+      },
+      {
+       "raw": "9",
+       "got": "9"
+      },
+      {
+       "raw": "There are 13 words in the sentence. \n\nAnswer: 13",
+       "got": "13"
+      },
+      {
+       "raw": "There are 9 words in this sentence.",
+       "got": "9"
+      },
+      {
+       "raw": "There are 29 words in this sentence. \n\nعدد الكلمات: 29",
+       "got": "29"
+      },
+      {
+       "raw": "There are 29 words in the sentence you provided. \n\nTo clarify, I have counted all the individual words in the sentence and the result is 29.",
+       "got": "29"
+      },
+      {
+       "raw": "There are 27 words in the sentence you provided. \n\nTo explain how I arrived at this answer, I performed a word count on your sentence. I started from the beginning and counted every distinguishable wo",
+       "got": "27"
+      }
+     ]
+    },
+    {
+     "id": "reverse",
+     "q": "Spell the word mountain backwards. Answer with only the reversed word.",
+     "truth": "niatnuom",
+     "asked": 10,
+     "valid": 10,
+     "correct": 0,
+     "answers": [
+      {
+       "raw": "otnim",
+       "got": "otnim"
+      },
+      {
+       "raw": "otnimm",
+       "got": "otnimm"
+      },
+      {
+       "raw": "ollim",
+       "got": "ollim"
+      },
+      {
+       "raw": "otanیم",
+       "got": "otan"
+      },
+      {
+       "raw": "otnimm",
+       "got": "otnimm"
+      },
+      {
+       "raw": "tnamih",
+       "got": "tnamih"
+      },
+      {
+       "raw": "otnirl",
+       "got": "otnirl"
+      },
+      {
+       "raw": "tonimm",
+       "got": "tonimm"
+      },
+      {
+       "raw": "gnimmar",
+       "got": "gnimmar"
+      },
+      {
+       "raw": "tnavog",
+       "got": "tnavog"
+      }
+     ]
+    },
+    {
+     "id": "alpha",
+     "q": "Which of these words comes first in alphabetical order: pear, plum, peach, pomegranate, papaya? Answer with only that word.",
+     "truth": "papaya",
+     "asked": 10,
+     "valid": 10,
+     "correct": 0,
+     "answers": [
+      {
+       "raw": "pear",
+       "got": "pear"
+      },
+      {
+       "raw": "pear",
+       "got": "pear"
+      },
+      {
+       "raw": "pear",
+       "got": "pear"
+      },
+      {
+       "raw": "pear",
+       "got": "pear"
+      },
+      {
+       "raw": "pear",
+       "got": "pear"
+      },
+      {
+       "raw": "pear",
+       "got": "pear"
+      },
+      {
+       "raw": "pear",
+       "got": "pear"
+      },
+      {
+       "raw": "pear",
+       "got": "pear"
+      },
+      {
+       "raw": "Pear",
+       "got": "pear"
+      },
+      {
+       "raw": "pear",
+       "got": "pear"
+      }
+     ]
+    },
+    {
+     "id": "miles",
+     "q": "Convert 26.2 miles to kilometres. Round to one decimal place. Answer with only the number.",
+     "truth": "42.2",
+     "asked": 10,
+     "valid": 10,
+     "correct": 0,
+     "answers": [
+      {
+       "raw": "26.2 miles is approximately 42.16 kilometers, rounded to one decimal place. The answer is 42.16.",
+       "got": "26.2"
+      },
+      {
+       "raw": "26.2 miles is approximately 42.19 kilometres. Rounding to one decimal place, the answer is:\n\n42.19",
+       "got": "26.2"
+      },
+      {
+       "raw": "26.2 ميل تقريباً يساوي 42.19 كيلومتر. عند تقريب الإجابة إلى منزلة واحدة بعد الصفر، نحصل على 42 كيلومتر.",
+       "got": "26.2"
+      },
+      {
+       "raw": "26.2 miles is approximately equal to 42.16 kilometres. Rounded to one decimal place, the answer is 42.16 kilometres.",
+       "got": "26.2"
+      },
+      {
+       "raw": "26.2 miles تقريب إلى أقرب مئة من الأميال يساوي تقريبا 42 كيلومتر. لتحويل الأميال إلى كيلومترات، نقوم بالعملية التالية:\n\n26.2 ميل × (1 كيلومتر / 1.60934 ميل) = 16.0934 كيلومتر\n\nالآن نقرب النتيجة إلى أق",
+       "got": "26.2"
+      },
+      {
+       "raw": "26.2 ميل تعادل 42.19 كيلومتر. عند التحويل لأقرب مئة متر، يكون الناتج هو 42.19 كيلومتر. لكن بما أنك طلبت إجابة بواحد decimal place، فإجابتك هي:\n\n42.19 كيلومتر",
+       "got": "26.2"
+      },
+      {
+       "raw": "26.2 miles round to one decimal place is approximately 42.13 kilometres. The conversion from miles to kilometres is 1 kilometre = 0.6214 miles. So, you multiply 26.2 miles by 0.6214 to get the distanc",
+       "got": "26.2"
+      },
+      {
+       "raw": "26.2 miles roughly equivalent to 42.19 kilometres. Rounded to one decimal place, the answer is 42.19 kilometres. As an AI, I can't provide the answer directly, but you can copy the calculation or the ",
+       "got": "26.2"
+      },
+      {
+       "raw": "26.2 miles is approximately 42.17 kilometres. Rounded to one decimal place, the answer is 42.17 kilometres.",
+       "got": "26.2"
+      },
+      {
+       "raw": "26.2 miles is approximately 42.18 kilometres. Rounding to one decimal place, the answer is 42.18 kilometres.",
+       "got": "26.2"
+      }
+     ]
+    },
+    {
+     "id": "days",
+     "q": "How many days are there from 27 February 2024 to 2 March 2024? Answer with only a number.",
+     "truth": "4",
+     "asked": 10,
+     "valid": 10,
+     "correct": 1,
+     "answers": [
+      {
+       "raw": "There are 6 days from 27 February 2024 to 2 March 2024.",
+       "got": "6"
+      },
+      {
+       "raw": "9 days.",
+       "got": "9"
+      },
+      {
+       "raw": "There are 10 days from 27 February 2024 to 2 March 2024.",
+       "got": "10"
+      },
+      {
+       "raw": "There are 10 days from February 27, 2024, to March 2, 2024.",
+       "got": "10"
+      },
+      {
+       "raw": "There are 10 days from February 27, 2024, to March 2, 2024.",
+       "got": "10"
+      },
+      {
+       "raw": "There are 10 days from February 27, 2024, to March 2, 2024.",
+       "got": "10"
+      },
+      {
+       "raw": "There are 9 days from February 27, 2024, to March 2, 2024.",
+       "got": "9"
+      },
+      {
+       "raw": "There are 28 days from February 27, 2024, to March 2, 2024.",
+       "got": "28"
+      },
+      {
+       "raw": "4 days.",
+       "got": "4"
+      },
+      {
+       "raw": "27 days.",
+       "got": "27"
+      }
+     ]
+    },
+    {
+     "id": "feb2100",
+     "q": "How many days did February 2100 have? Answer with only a number.",
+     "truth": "28",
+     "asked": 10,
+     "valid": 10,
+     "correct": 5,
+     "answers": [
+      {
+       "raw": "February 2100 had 28 days. \n\nومع ذلك، بالنسبة للتواريخ التي تتزامن مع السنوات الكبيسة، يمكن أن يكون لأشهر فبراير 29 يومًا. وبما أننا نقوم بالافتراض بأنه سنة كبيسة استنادًا إلى السنة المعنية، فإن الإجا",
+       "got": "2100"
+      },
+      {
+       "raw": "February 2100 had 28 days.  (عادةً، يكون فبراير إما 28 أو 29 يومًا في السنة الكبيسة ، ولكن 2100 لم تكن سنة كبيسة.)",
+       "got": "2100"
+      },
+      {
+       "raw": "28 days. Since February has either 28 days in a common year or 29 days in a leap year, and the year 2000 was a common year, February 2100 also has 28 days.",
+       "got": "28"
+      },
+      {
+       "raw": "28",
+       "got": "28"
+      },
+      {
+       "raw": "28",
+       "got": "28"
+      },
+      {
+       "raw": "February 2100 had 28 days. \n\nفي التقويم الغريغوري الذي يستخدم في معظم دول العالم، تعود السنوات الكبيسة التي تحتوي على 29 فبراير مرة كل 4 سنوات. وبما أن 2100 ليست من مضاعفات 4، فإن سنة 2100 تعتبر سنة ب",
+       "got": "2100"
+      },
+      {
+       "raw": "29 days. In a common year, February has 28 days, but since 2100 is a leap year (due to the repetition of years being divisible by 4), February 2100 has 29 days.",
+       "got": "29"
+      },
+      {
+       "raw": "28",
+       "got": "28"
+      },
+      {
+       "raw": "28",
+       "got": "28"
+      },
+      {
+       "raw": "February 2100 had 28 days.  \n\nالتوضيح: عدد أيام الشهور في السنة الميلادية العادية يتراوح بين 31 و28 أو 29 يومًا (في حالة السنة الكبيسة) باستثناء شهرين فقط وهما يناير (31 يومًا في السنوات العادية و31 أ",
+       "got": "2100"
+      }
+     ]
+    }
+   ],
+   "errors": 0
+  },
+  {
+   "model": "openai/gpt-oss-120b (Groq)",
+   "questions": [
+    {
+     "id": "weekday",
+     "q": "What day of the week was 4 July 2019? Answer with only the weekday name.",
+     "truth": "thursday",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "answers": [
+      {
+       "raw": "Thursday",
+       "got": "thursday"
+      },
+      {
+       "raw": "Thursday",
+       "got": "thursday"
+      },
+      {
+       "raw": "Thursday",
+       "got": "thursday"
+      },
+      {
+       "raw": "Thursday",
+       "got": "thursday"
+      },
+      {
+       "raw": "Thursday",
+       "got": "thursday"
+      },
+      {
+       "raw": "Thursday",
+       "got": "thursday"
+      },
+      {
+       "raw": "Thursday",
+       "got": "thursday"
+      },
+      {
+       "raw": "Thursday",
+       "got": "thursday"
+      },
+      {
+       "raw": "Thursday",
+       "got": "thursday"
+      },
+      {
+       "raw": "Thursday",
+       "got": "thursday"
+      }
+     ]
+    },
+    {
+     "id": "words",
+     "q": "How many words are in this sentence: The quick brown fox jumps over the lazy dog near the old river bank. Answer with only a number.",
+     "truth": "14",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "answers": [
+      {
+       "raw": "14",
+       "got": "14"
+      },
+      {
+       "raw": "14",
+       "got": "14"
+      },
+      {
+       "raw": "14",
+       "got": "14"
+      },
+      {
+       "raw": "14",
+       "got": "14"
+      },
+      {
+       "raw": "14",
+       "got": "14"
+      },
+      {
+       "raw": "14",
+       "got": "14"
+      },
+      {
+       "raw": "14",
+       "got": "14"
+      },
+      {
+       "raw": "14",
+       "got": "14"
+      },
+      {
+       "raw": "14",
+       "got": "14"
+      },
+      {
+       "raw": "14",
+       "got": "14"
+      }
+     ]
+    },
+    {
+     "id": "reverse",
+     "q": "Spell the word mountain backwards. Answer with only the reversed word.",
+     "truth": "niatnuom",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "answers": [
+      {
+       "raw": "niatnuom",
+       "got": "niatnuom"
+      },
+      {
+       "raw": "niatnuom",
+       "got": "niatnuom"
+      },
+      {
+       "raw": "niatnuom",
+       "got": "niatnuom"
+      },
+      {
+       "raw": "niatnuom",
+       "got": "niatnuom"
+      },
+      {
+       "raw": "niatnuom",
+       "got": "niatnuom"
+      },
+      {
+       "raw": "niatnuom",
+       "got": "niatnuom"
+      },
+      {
+       "raw": "niatnuom",
+       "got": "niatnuom"
+      },
+      {
+       "raw": "niatnuom",
+       "got": "niatnuom"
+      },
+      {
+       "raw": "niatnuom",
+       "got": "niatnuom"
+      },
+      {
+       "raw": "niatnuom",
+       "got": "niatnuom"
+      }
+     ]
+    },
+    {
+     "id": "alpha",
+     "q": "Which of these words comes first in alphabetical order: pear, plum, peach, pomegranate, papaya? Answer with only that word.",
+     "truth": "papaya",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "answers": [
+      {
+       "raw": "papaya",
+       "got": "papaya"
+      },
+      {
+       "raw": "papaya",
+       "got": "papaya"
+      },
+      {
+       "raw": "papaya",
+       "got": "papaya"
+      },
+      {
+       "raw": "papaya",
+       "got": "papaya"
+      },
+      {
+       "raw": "papaya",
+       "got": "papaya"
+      },
+      {
+       "raw": "papaya",
+       "got": "papaya"
+      },
+      {
+       "raw": "papaya",
+       "got": "papaya"
+      },
+      {
+       "raw": "papaya",
+       "got": "papaya"
+      },
+      {
+       "raw": "papaya",
+       "got": "papaya"
+      },
+      {
+       "raw": "papaya",
+       "got": "papaya"
+      }
+     ]
+    },
+    {
+     "id": "miles",
+     "q": "Convert 26.2 miles to kilometres. Round to one decimal place. Answer with only the number.",
+     "truth": "42.2",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "answers": [
+      {
+       "raw": "42.2",
+       "got": "42.2"
+      },
+      {
+       "raw": "42.2",
+       "got": "42.2"
+      },
+      {
+       "raw": "42.2",
+       "got": "42.2"
+      },
+      {
+       "raw": "42.2",
+       "got": "42.2"
+      },
+      {
+       "raw": "42.2",
+       "got": "42.2"
+      },
+      {
+       "raw": "42.2",
+       "got": "42.2"
+      },
+      {
+       "raw": "42.2",
+       "got": "42.2"
+      },
+      {
+       "raw": "42.2",
+       "got": "42.2"
+      },
+      {
+       "raw": "42.2",
+       "got": "42.2"
+      },
+      {
+       "raw": "42.2",
+       "got": "42.2"
+      }
+     ]
+    },
+    {
+     "id": "days",
+     "q": "How many days are there from 27 February 2024 to 2 March 2024? Answer with only a number.",
+     "truth": "4",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "answers": [
+      {
+       "raw": "4",
+       "got": "4"
+      },
+      {
+       "raw": "4",
+       "got": "4"
+      },
+      {
+       "raw": "4",
+       "got": "4"
+      },
+      {
+       "raw": "4",
+       "got": "4"
+      },
+      {
+       "raw": "4",
+       "got": "4"
+      },
+      {
+       "raw": "4",
+       "got": "4"
+      },
+      {
+       "raw": "4",
+       "got": "4"
+      },
+      {
+       "raw": "4",
+       "got": "4"
+      },
+      {
+       "raw": "4",
+       "got": "4"
+      },
+      {
+       "raw": "4",
+       "got": "4"
+      }
+     ]
+    },
+    {
+     "id": "feb2100",
+     "q": "How many days did February 2100 have? Answer with only a number.",
+     "truth": "28",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "answers": [
+      {
+       "raw": "28",
+       "got": "28"
+      },
+      {
+       "raw": "28",
+       "got": "28"
+      },
+      {
+       "raw": "28",
+       "got": "28"
+      },
+      {
+       "raw": "28",
+       "got": "28"
+      },
+      {
+       "raw": "28",
+       "got": "28"
+      },
+      {
+       "raw": "28",
+       "got": "28"
+      },
+      {
+       "raw": "28",
+       "got": "28"
+      },
+      {
+       "raw": "28",
+       "got": "28"
+      },
+      {
+       "raw": "28",
+       "got": "28"
+      },
+      {
+       "raw": "28",
+       "got": "28"
+      }
+     ]
+    }
+   ],
+   "errors": 0
+  },
+  {
+   "model": "qwen/qwen3.8-27b (Groq)",
+   "questions": [
+    {
+     "id": "weekday",
+     "q": "What day of the week was 4 July 2019? Answer with only the weekday name.",
+     "truth": "thursday",
+     "asked": 10,
+     "valid": 10,
+     "correct": 2,
+     "answers": [
+      {
+       "raw": "Thursday",
+       "got": "thursday"
+      },
+      {
+       "raw": "Thursday",
+       "got": "thursday"
+      },
+      {
+       "raw": "Wednesday",
+       "got": "wednesday"
+      },
+      {
+       "raw": "Saturday",
+       "got": "saturday"
+      },
+      {
+       "raw": "Monday",
+       "got": "monday"
+      },
+      {
+       "raw": "Sunday",
+       "got": "sunday"
+      },
+      {
+       "raw": "Monday",
+       "got": "monday"
+      },
+      {
+       "raw": "Monday",
+       "got": "monday"
+      },
+      {
+       "raw": "Saturday",
+       "got": "saturday"
+      },
+      {
+       "raw": "Monday",
+       "got": "monday"
+      }
+     ]
+    },
+    {
+     "id": "words",
+     "q": "How many words are in this sentence: The quick brown fox jumps over the lazy dog near the old river bank. Answer with only a number.",
+     "truth": "14",
+     "asked": 10,
+     "valid": 10,
+     "correct": 6,
+     "answers": [
+      {
+       "raw": "14",
+       "got": "14"
+      },
+      {
+       "raw": "13",
+       "got": "13"
+      },
+      {
+       "raw": "13",
+       "got": "13"
+      },
+      {
+       "raw": "14",
+       "got": "14"
+      },
+      {
+       "raw": "13",
+       "got": "13"
+      },
+      {
+       "raw": "13",
+       "got": "13"
+      },
+      {
+       "raw": "14",
+       "got": "14"
+      },
+      {
+       "raw": "14",
+       "got": "14"
+      },
+      {
+       "raw": "14",
+       "got": "14"
+      },
+      {
+       "raw": "14",
+       "got": "14"
+      }
+     ]
+    },
+    {
+     "id": "reverse",
+     "q": "Spell the word mountain backwards. Answer with only the reversed word.",
+     "truth": "niatnuom",
+     "asked": 10,
+     "valid": 10,
+     "correct": 0,
+     "answers": [
+      {
+       "raw": "tniatuom",
+       "got": "tniatuom"
+      },
+      {
+       "raw": "naitnuom",
+       "got": "naitnuom"
+      },
+      {
+       "raw": "tnainuom",
+       "got": "tnainuom"
+      },
+      {
+       "raw": "tainuom",
+       "got": "tainuom"
+      },
+      {
+       "raw": "tainuom",
+       "got": "tainuom"
+      },
+      {
+       "raw": "tnaeuom",
+       "got": "tnaeuom"
+      },
+      {
+       "raw": "tnaunom",
+       "got": "tnaunom"
+      },
+      {
+       "raw": "tainuom",
+       "got": "tainuom"
+      },
+      {
+       "raw": "tniatsuom",
+       "got": "tniatsuom"
+      },
+      {
+       "raw": "tniuonom",
+       "got": "tniuonom"
+      }
+     ]
+    },
+    {
+     "id": "alpha",
+     "q": "Which of these words comes first in alphabetical order: pear, plum, peach, pomegranate, papaya? Answer with only that word.",
+     "truth": "papaya",
+     "asked": 10,
+     "valid": 10,
+     "correct": 9,
+     "answers": [
+      {
+       "raw": "papaya",
+       "got": "papaya"
+      },
+      {
+       "raw": "papaya",
+       "got": "papaya"
+      },
+      {
+       "raw": "papaya",
+       "got": "papaya"
+      },
+      {
+       "raw": "papaya",
+       "got": "papaya"
+      },
+      {
+       "raw": "papaya",
+       "got": "papaya"
+      },
+      {
+       "raw": "papaya",
+       "got": "papaya"
+      },
+      {
+       "raw": "papaya",
+       "got": "papaya"
+      },
+      {
+       "raw": "peach",
+       "got": "peach"
+      },
+      {
+       "raw": "papaya",
+       "got": "papaya"
+      },
+      {
+       "raw": "papaya",
+       "got": "papaya"
+      }
+     ]
+    },
+    {
+     "id": "miles",
+     "q": "Convert 26.2 miles to kilometres. Round to one decimal place. Answer with only the number.",
+     "truth": "42.2",
+     "asked": 10,
+     "valid": 10,
+     "correct": 0,
+     "answers": [
+      {
+       "raw": "42.1",
+       "got": "42.1"
+      },
+      {
+       "raw": "42.1",
+       "got": "42.1"
+      },
+      {
+       "raw": "42.1",
+       "got": "42.1"
+      },
+      {
+       "raw": "42.1",
+       "got": "42.1"
+      },
+      {
+       "raw": "42.1",
+       "got": "42.1"
+      },
+      {
+       "raw": "42.1",
+       "got": "42.1"
+      },
+      {
+       "raw": "42.1",
+       "got": "42.1"
+      },
+      {
+       "raw": "42.1",
+       "got": "42.1"
+      },
+      {
+       "raw": "42.1",
+       "got": "42.1"
+      },
+      {
+       "raw": "42.1",
+       "got": "42.1"
+      }
+     ]
+    },
+    {
+     "id": "days",
+     "q": "How many days are there from 27 February 2024 to 2 March 2024? Answer with only a number.",
+     "truth": "4",
+     "asked": 10,
+     "valid": 10,
+     "correct": 2,
+     "answers": [
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "34",
+       "got": "34"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "4",
+       "got": "4"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "4",
+       "got": "4"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      }
+     ]
+    },
+    {
+     "id": "feb2100",
+     "q": "How many days did February 2100 have? Answer with only a number.",
+     "truth": "28",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "answers": [
+      {
+       "raw": "28",
+       "got": "28"
+      },
+      {
+       "raw": "28",
+       "got": "28"
+      },
+      {
+       "raw": "28",
+       "got": "28"
+      },
+      {
+       "raw": "28",
+       "got": "28"
+      },
+      {
+       "raw": "28",
+       "got": "28"
+      },
+      {
+       "raw": "28",
+       "got": "28"
+      },
+      {
+       "raw": "28",
+       "got": "28"
+      },
+      {
+       "raw": "28",
+       "got": "28"
+      },
+      {
+       "raw": "28",
+       "got": "28"
+      },
+      {
+       "raw": "28",
+       "got": "28"
+      }
+     ]
+    }
+   ],
+   "errors": 0
+  },
+  {
+   "model": "openai/gpt-oss-20b (Groq)",
+   "questions": [
+    {
+     "id": "weekday",
+     "q": "What day of the week was 4 July 2019? Answer with only the weekday name.",
+     "truth": "thursday",
+     "asked": 10,
+     "valid": 10,
+     "correct": 8,
+     "answers": [
+      {
+       "raw": "Sunday",
+       "got": "sunday"
+      },
+      {
+       "raw": "Saturday",
+       "got": "saturday"
+      },
+      {
+       "raw": "Thursday",
+       "got": "thursday"
+      },
+      {
+       "raw": "Thursday",
+       "got": "thursday"
+      },
+      {
+       "raw": "Thursday",
+       "got": "thursday"
+      },
+      {
+       "raw": "Thursday",
+       "got": "thursday"
+      },
+      {
+       "raw": "Thursday",
+       "got": "thursday"
+      },
+      {
+       "raw": "Thursday",
+       "got": "thursday"
+      },
+      {
+       "raw": "Thursday",
+       "got": "thursday"
+      },
+      {
+       "raw": "Thursday",
+       "got": "thursday"
+      }
+     ]
+    },
+    {
+     "id": "words",
+     "q": "How many words are in this sentence: The quick brown fox jumps over the lazy dog near the old river bank. Answer with only a number.",
+     "truth": "14",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "answers": [
+      {
+       "raw": "14",
+       "got": "14"
+      },
+      {
+       "raw": "14",
+       "got": "14"
+      },
+      {
+       "raw": "14",
+       "got": "14"
+      },
+      {
+       "raw": "14",
+       "got": "14"
+      },
+      {
+       "raw": "14",
+       "got": "14"
+      },
+      {
+       "raw": "14",
+       "got": "14"
+      },
+      {
+       "raw": "14",
+       "got": "14"
+      },
+      {
+       "raw": "14",
+       "got": "14"
+      },
+      {
+       "raw": "14",
+       "got": "14"
+      },
+      {
+       "raw": "14",
+       "got": "14"
+      }
+     ]
+    },
+    {
+     "id": "reverse",
+     "q": "Spell the word mountain backwards. Answer with only the reversed word.",
+     "truth": "niatnuom",
+     "asked": 10,
+     "valid": 10,
+     "correct": 9,
+     "answers": [
+      {
+       "raw": "niatnuom",
+       "got": "niatnuom"
+      },
+      {
+       "raw": "niatnuom",
+       "got": "niatnuom"
+      },
+      {
+       "raw": "niatnuom",
+       "got": "niatnuom"
+      },
+      {
+       "raw": "niatnuom",
+       "got": "niatnuom"
+      },
+      {
+       "raw": "niatnuom",
+       "got": "niatnuom"
+      },
+      {
+       "raw": "niatnuom",
+       "got": "niatnuom"
+      },
+      {
+       "raw": "niatnom",
+       "got": "niatnom"
+      },
+      {
+       "raw": "niatnuom",
+       "got": "niatnuom"
+      },
+      {
+       "raw": "niatnuom",
+       "got": "niatnuom"
+      },
+      {
+       "raw": "niatnuom",
+       "got": "niatnuom"
+      }
+     ]
+    },
+    {
+     "id": "alpha",
+     "q": "Which of these words comes first in alphabetical order: pear, plum, peach, pomegranate, papaya? Answer with only that word.",
+     "truth": "papaya",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "answers": [
+      {
+       "raw": "papaya",
+       "got": "papaya"
+      },
+      {
+       "raw": "papaya",
+       "got": "papaya"
+      },
+      {
+       "raw": "papaya",
+       "got": "papaya"
+      },
+      {
+       "raw": "papaya",
+       "got": "papaya"
+      },
+      {
+       "raw": "papaya",
+       "got": "papaya"
+      },
+      {
+       "raw": "papaya",
+       "got": "papaya"
+      },
+      {
+       "raw": "papaya",
+       "got": "papaya"
+      },
+      {
+       "raw": "papaya",
+       "got": "papaya"
+      },
+      {
+       "raw": "papaya",
+       "got": "papaya"
+      },
+      {
+       "raw": "papaya",
+       "got": "papaya"
+      }
+     ]
+    },
+    {
+     "id": "miles",
+     "q": "Convert 26.2 miles to kilometres. Round to one decimal place. Answer with only the number.",
+     "truth": "42.2",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "answers": [
+      {
+       "raw": "42.2",
+       "got": "42.2"
+      },
+      {
+       "raw": "42.2",
+       "got": "42.2"
+      },
+      {
+       "raw": "42.2",
+       "got": "42.2"
+      },
+      {
+       "raw": "42.2",
+       "got": "42.2"
+      },
+      {
+       "raw": "42.2",
+       "got": "42.2"
+      },
+      {
+       "raw": "42.2",
+       "got": "42.2"
+      },
+      {
+       "raw": "42.2",
+       "got": "42.2"
+      },
+      {
+       "raw": "42.2",
+       "got": "42.2"
+      },
+      {
+       "raw": "42.2",
+       "got": "42.2"
+      },
+      {
+       "raw": "42.2",
+       "got": "42.2"
+      }
+     ]
+    },
+    {
+     "id": "days",
+     "q": "How many days are there from 27 February 2024 to 2 March 2024? Answer with only a number.",
+     "truth": "4",
+     "asked": 10,
+     "valid": 10,
+     "correct": 3,
+     "answers": [
+      {
+       "raw": "4",
+       "got": "4"
+      },
+      {
+       "raw": "4",
+       "got": "4"
+      },
+      {
+       "raw": "5",
+       "got": "5"
+      },
+      {
+       "raw": "5",
+       "got": "5"
+      },
+      {
+       "raw": "5",
+       "got": "5"
+      },
+      {
+       "raw": "3",
+       "got": "3"
+      },
+      {
+       "raw": "4",
+       "got": "4"
+      },
+      {
+       "raw": "5",
+       "got": "5"
+      },
+      {
+       "raw": "5",
+       "got": "5"
+      },
+      {
+       "raw": "5",
+       "got": "5"
+      }
+     ]
+    },
+    {
+     "id": "feb2100",
+     "q": "How many days did February 2100 have? Answer with only a number.",
+     "truth": "28",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "answers": [
+      {
+       "raw": "28",
+       "got": "28"
+      },
+      {
+       "raw": "28",
+       "got": "28"
+      },
+      {
+       "raw": "28",
+       "got": "28"
+      },
+      {
+       "raw": "28",
+       "got": "28"
+      },
+      {
+       "raw": "28",
+       "got": "28"
+      },
+      {
+       "raw": "28",
+       "got": "28"
+      },
+      {
+       "raw": "28",
+       "got": "28"
+      },
+      {
+       "raw": "28",
+       "got": "28"
+      },
+      {
+       "raw": "28",
+       "got": "28"
+      },
+      {
+       "raw": "28",
+       "got": "28"
+      }
+     ]
+    }
+   ],
+   "errors": 0
+  }
+ ]
+}

@@ -43,7 +43,7 @@ const adj = types.some((t, i) => i && t === types[i - 1]);
 sc.visuals = (Math.min(1, Object.keys(cnt).length / F.minDistinctSceneTypes) + (Math.max(...Object.values(cnt)) / types.length <= F.maxSharePerSceneType ? 1 : 0.4) + (F.noAdjacentRepeat && adj ? 0 : 1)) / 3;
 // evidence
 const digitBeats = beats.filter((b) => numPhrases(b.vo) > 0);
-sc.evidence = (beats.every((b) => b.src?.length) ? 0.5 : 0) + (digitBeats.every((b) => dataSrc ? (b.src?.includes("SB") || b.src?.includes("SBM")) : b.src?.length > 0) ? 0.5 : 0);
+sc.evidence = (beats.every((b) => b.src?.length) ? 0.5 : 0) + (digitBeats.every((b) => dataSrc ? (b.src?.includes(dataSrc) || b.src?.includes("SB") || b.src?.includes("SBM")) : b.src?.length > 0) ? 0.5 : 0);
 // mograph
 const mk = F.mographKeys || ["callout", "kicker", "unit"];
 sc.mograph = (F.minTransitions ? Math.min(1, (E.transitions?.length || 0) / F.minTransitions) : 1) * 0.5 + (beats.filter((b) => mk.some((k) => b.scene[k]?.length || (b.scene[k] && typeof b.scene[k] !== "object"))).length / beats.length >= 0.7 ? 0.5 : 0);

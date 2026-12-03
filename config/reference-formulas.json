@@ -116,6 +116,65 @@
         "mograph",
         "audio"
       ]
+    },
+    "at-long": {
+      "reference": "AI Search h5zkzon0gM4, cUeZMUGCxrw, tDWtcyeNNew (docs/longform/analysis/*.md; MEASURED-SUMMARY.json: 177-204 wpm, 1-4 numbers in first 2 min, medGap 2.3-4.4 s, 11-27 chapters)",
+      "channel": "ai-tested",
+      "titleMaxChars": 70,
+      "titleNeedsNumber": true,
+      "hookMaxWords": 40,
+      "hookNumberWithinWords": 12,
+      "hookSceneTypes": [
+        "chat",
+        "miss",
+        "compare",
+        "grid"
+      ],
+      "topicRegex": "(same question|asked|answer|wrong|right|model)",
+      "dataSrc": "RUN",
+      "partOrder": [
+        "cold open",
+        "the test",
+        "*",
+        "verdict"
+      ],
+      "sentenceMedianWords": [
+        8,
+        20
+      ],
+      "numbersInFirst120s": [
+        1,
+        14
+      ],
+      "wordsPerSecond": [
+        2.3,
+        3.5
+      ],
+      "minDistinctSceneTypes": 5,
+      "maxSharePerSceneType": 0.35,
+      "noAdjacentRepeat": true,
+      "minTransitions": 2,
+      "mustSayLimits": true,
+      "mographKeys": [
+        "pill",
+        "foot",
+        "rows",
+        "cols"
+      ],
+      "measured": [
+        "sentenceMedianWords",
+        "numbersInFirst120s",
+        "partOrder",
+        "hookSceneTypes"
+      ],
+      "estimated": [
+        "wordsPerSecond",
+        "minDistinctSceneTypes",
+        "maxSharePerSceneType",
+        "minTransitions",
+        "mograph",
+        "audio"
+      ]
     }
   }
 }
