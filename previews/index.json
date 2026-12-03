@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-03T23:03:21.437Z",
+  "rebuilt_at": "2026-12-03T23:29:43.641Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -118,21 +118,21 @@
     {
       "key": "hidden-past",
       "agent": "agent-hidden-past",
-      "stage": "finished",
-      "status": "ok",
-      "at": "2026-11-16T12:30:20.968Z",
-      "branch": "preview/hidden-past-kaliningrad-short",
-      "commit": "0f877ef1",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/43864066442#artifacts)",
-      "sheet": "[contact-sheet.jpg](hidden-past/run-43864066442-1/contact-sheet.jpg)",
-      "scenes": "[scene-s1.jpg](hidden-past/run-43864066442-1/scene-s1.jpg) [scene-s10.jpg](hidden-past/run-43864066442-1/scene-s10.jpg) [scene-s11.jpg](hidden-past/run-43864066442-1/scene-s11.jpg) [scene-s12.jpg](hidden-past/run-43864066442-1/scene-s12.jpg)",
+      "stage": "started",
+      "status": "running",
+      "at": "2026-12-03T23:29:31.498Z",
+      "branch": "preview/hidden-past-hans-island",
+      "commit": "c7bc855b",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47227429935#artifacts)",
+      "sheet": "",
+      "scenes": "",
       "voice": "",
       "script": "",
-      "plan": "[scene-plan.json](hidden-past/run-43864066442-1/scene-plan.json)",
-      "qa": "[qa-report.json](hidden-past/run-43864066442-1/qa-report.json)",
+      "plan": "",
+      "qa": "",
       "blocker": "",
       "lastOk": "2026-11-16T12:30:20.968Z",
-      "run": "run-43864066442-1"
+      "run": "run-47227429935-1"
     },
     {
       "key": "red-space-facts",
