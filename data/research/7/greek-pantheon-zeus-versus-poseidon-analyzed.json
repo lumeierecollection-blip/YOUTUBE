@@ -1,0 +1,80 @@
+{
+  "topic_slug": "greek-pantheon-zeus-versus-poseidon-analyzed",
+  "strongest_angle": "Evaluating the mythological records of Zeus and Poseidon as recorded in classical texts like Homer's Iliad and Odyssey, focusing on their division of domains by lot and their relative power dynamics.",
+  "key_facts": [
+    {
+      "fact": "In Homer's Iliad book 15, Zeus orders Poseidon out of the Trojan war, prompting Poseidon to claim he is an equal in honor to Zeus because the three sons of Cronus divided the universe into three parts by lot.",
+      "source_url": "https://greekmythologyguide.com/myths/zeus-vs-poseidon.html",
+      "source_name": "Greek Mythology Guide",
+      "confidence": "high"
+    },
+    {
+      "fact": "In Homer's Odyssey book 13, Poseidon turns the Phaeacian ship to stone and roots it to the sea-bed as a rock after the Phaeacian crew helps Odysseus.",
+      "source_url": "https://www.greekmythology.com/sources/figures/poseidon",
+      "source_name": "Greek Mythology",
+      "confidence": "high"
+    },
+    {
+      "fact": "According to ancient sources including the Iliad and Hesiod's Theogony, Poseidon is a son of Cronos and Rhea, making him a brother of Zeus, Hades, Hera, Hestia, and Demeter.",
+      "source_url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.04.0104%3Aentry%3Dposeidon-bio-1",
+      "source_name": "Perseus Digital Library",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Iliad book reference for the confrontation",
+      "value": 15,
+      "unit": "book",
+      "source_url": "https://greekmythologyguide.com/myths/zeus-vs-poseidon.html"
+    },
+    {
+      "label": "Odyssey book reference for the Phaeacian ship episode",
+      "value": 13,
+      "unit": "book",
+      "source_url": "https://www.greekmythology.com/sources/figures/poseidon"
+    }
+  ],
+  "quotes": [
+    {
+      "text": "The clearest ancient statement of the rivalry is in Iliad 15. Zeus wakes from Hera's seduction, finds Poseidon helping the Greeks against his orders, and sends Iris to tell him to leave the battle, adding that Zeus is the stronger and the elder.",
+      "speaker": "Mythology Editorial",
+      "source_name": "Greek Mythology Guide",
+      "source_url": "https://greekmythologyguide.com/myths/zeus-vs-poseidon.html"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "Zeus",
+      "kind": "person"
+    },
+    {
+      "name": "Poseidon",
+      "kind": "person"
+    },
+    {
+      "name": "Homer",
+      "kind": "person"
+    },
+    {
+      "name": "Cronus",
+      "kind": "person"
+    },
+    {
+      "name": "Rhea",
+      "kind": "person"
+    },
+    {
+      "name": "Odysseus",
+      "kind": "person"
+    },
+    {
+      "name": "Iliad",
+      "kind": "object"
+    },
+    {
+      "name": "Odyssey",
+      "kind": "object"
+    }
+  ]
+}
