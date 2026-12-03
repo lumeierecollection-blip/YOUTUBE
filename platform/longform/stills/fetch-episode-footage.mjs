@@ -21,7 +21,11 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     const { id, clips } = src.youtube, tmp = join(process.env.RUNNER_TEMP || "/tmp", `yt-${id}.mp4`), dir = src.dir || "src/skills/remotion-render/public/lf2/footage";
     mkdirSync(dir, { recursive: true });
     const dl = spawnSync("python3", ["-m", "yt_dlp", "-f", "bv*[height<=720][ext=mp4]/b[height<=720]", "-o", tmp, `https://www.youtube.com/watch?v=${id}`], { stdio: "inherit" });
-    if (dl.status !== 0 || !existsSync(tmp)) { console.error(`yt-dlp could not fetch ${id}; the episode needs its match clips, so this step fails instead of rendering without them`); process.exit(1); }
+    if (dl.status !== 0 || !existsSync(tmp)) {
+      // YouTube refuses datacentre IPs ("Sign in to confirm you're not a bot"). No cookies or client tricks are used to get round that. The render proceeds WITHOUT the cut-ins and says so; the episode must then not be described as having match footage.
+      console.log(`::warning::yt-dlp could not fetch ${id}; rendering WITHOUT the ${clips.length} match cut-ins (cutaways whose file is missing are dropped by render-episode)`);
+      process.exit(0);
+    }
     for (const c of clips) {
       const r = spawnSync("ffmpeg", ["-nostdin", "-v", "error", "-y", "-ss", String(c.ss), "-t", String(c.dur), "-i", tmp, "-an", "-vf", "scale=1280:720,fps=30", "-c:v", "libx264", "-crf", "27", "-preset", "veryfast", "-pix_fmt", "yuv420p", join(dir, `${c.name}.mp4`)], { stdio: "inherit" });
       if (r.status !== 0) { console.error(`ffmpeg failed on ${c.name}`); process.exit(1); }
