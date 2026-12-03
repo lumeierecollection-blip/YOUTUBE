@@ -1,0 +1,195 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-47228674683-1",
+  "topic": "The Zimmermann Telegram: Germany's secret offer to Mexico",
+  "format": "short",
+  "sentences": [
+    {
+      "text": "In 1917, Germany secretly offered Mexico Texas, Arizona and New Mexico.",
+      "scene": 0,
+      "claim_ids": [
+        "Z1",
+        "Z2"
+      ]
+    },
+    {
+      "text": "It was a coded telegram from Arthur Zimmermann, sent on 17 January 1917.",
+      "scene": 1,
+      "claim_ids": [
+        "Z1"
+      ]
+    },
+    {
+      "text": "British intelligence intercepted it, and Room 40 had partly decoded it by the next day.",
+      "scene": 2,
+      "claim_ids": [
+        "Z3",
+        "Z4"
+      ]
+    },
+    {
+      "text": "President Wilson wanted to publish it at once but waited until 1 March.",
+      "scene": 3,
+      "claim_ids": [
+        "Z5"
+      ]
+    },
+    {
+      "text": "On 3 March, Zimmermann himself admitted that the telegram was genuine.",
+      "scene": 4,
+      "claim_ids": [
+        "Z6"
+      ]
+    },
+    {
+      "text": "On 6 April 1917, Congress voted to declare war on Germany.",
+      "scene": 5,
+      "claim_ids": [
+        "Z7"
+      ]
+    },
+    {
+      "text": "Mexico's generals judged it unwinnable.",
+      "scene": 6,
+      "claim_ids": [
+        "Z8"
+      ]
+    },
+    {
+      "text": "The decryption is called Britain's most significant intelligence triumph of the war.",
+      "scene": 7,
+      "claim_ids": [
+        "Z9"
+      ]
+    },
+    {
+      "text": "More Hidden Past on our channel.",
+      "scene": 8,
+      "claim_ids": [],
+      "allow_no_claim": true,
+      "editorial": "pointer to the channel, not a factual claim"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "wiki-zimmermann-telegram",
+      "url": "https://en.wikipedia.org/wiki/Zimmermann_telegram",
+      "published": "2026-11-16"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "Z1",
+      "claim": "A coded telegram from Arthur Zimmermann, the German State Secretary of Foreign Affairs, went out on 17 January 1917, proposing a military contract between Germany and Mexico if the United States entered the war.",
+      "source_id": "wiki-zimmermann-telegram",
+      "source_url": "https://en.wikipedia.org/wiki/Zimmermann_telegram",
+      "published": "2026-12-04",
+      "excerpt": "issued from the German Foreign Office on January 17, 1917, that proposed a military contract between the German Empire and Mexico if the United States entered World War I against Germany / a coded telegram dispatched by Arthur Zimmermann, the State Secretary of Foreign Affairs of the German Empire on January 17, 1917",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "Z2",
+      "claim": "With Germany's aid, Mexico would recover Texas, Arizona and New Mexico.",
+      "source_id": "wiki-zimmermann-telegram",
+      "source_url": "https://en.wikipedia.org/wiki/Zimmermann_telegram",
+      "published": "2026-12-04",
+      "excerpt": "With Germany's aid, Mexico would recover Texas, Arizona, and New Mexico.",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "Z3",
+      "claim": "The telegram was intercepted by British intelligence.",
+      "source_id": "wiki-zimmermann-telegram",
+      "source_url": "https://en.wikipedia.org/wiki/Zimmermann_telegram",
+      "published": "2026-12-04",
+      "excerpt": "The telegram was intercepted by British intelligence.",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "Z4",
+      "claim": "In Room 40 at the Admiralty, Nigel de Grey had partially decoded the telegram by the next day.",
+      "source_id": "wiki-zimmermann-telegram",
+      "source_url": "https://en.wikipedia.org/wiki/Zimmermann_telegram",
+      "published": "2026-12-04",
+      "excerpt": "In Room 40, Nigel de Grey had partially decoded the telegram by the next day.",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "Z5",
+      "claim": "President Wilson wanted to publish it at once but delayed until 1 March 1917.",
+      "source_id": "wiki-zimmermann-telegram",
+      "source_url": "https://en.wikipedia.org/wiki/Zimmermann_telegram",
+      "published": "2026-12-04",
+      "excerpt": "wanted to publish the Zimmermann Telegraph immediately after he had received it from the British, but he delayed until March 1, 1917",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "Z6",
+      "claim": "Zimmermann publicly admitted on 3 March 1917 that the telegram was genuine, telling an American journalist: I cannot deny it. It is true.",
+      "source_id": "wiki-zimmermann-telegram",
+      "source_url": "https://en.wikipedia.org/wiki/Zimmermann_telegram",
+      "published": "2026-12-04",
+      "excerpt": "publicly admitted on March 3, 1917, that the telegram was genuine / I cannot deny it. It is true.",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "Z7",
+      "claim": "On 6 April 1917, Congress voted to declare war on Germany.",
+      "source_id": "wiki-zimmermann-telegram",
+      "source_url": "https://en.wikipedia.org/wiki/Zimmermann_telegram",
+      "published": "2026-12-04",
+      "excerpt": "On April 6, 1917, Congress voted to declare war on Germany.",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "Z8",
+      "claim": "Mexican President Carranza's military commission, set up to assess the idea, concluded that such a war was unwinnable.",
+      "source_id": "wiki-zimmermann-telegram",
+      "source_url": "https://en.wikipedia.org/wiki/Zimmermann_telegram",
+      "published": "2026-12-04",
+      "excerpt": "Mexican President Venustiano Carranza assigned a military commission to assess the feasibility / The generals concluded that such a war was unwinnable",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "Z9",
+      "claim": "The decryption has been described as Britain's most significant intelligence triumph of World War I, and one of the earliest occasions on which signals intelligence influenced world events.",
+      "source_id": "wiki-zimmermann-telegram",
+      "source_url": "https://en.wikipedia.org/wiki/Zimmermann_telegram",
+      "published": "2026-12-04",
+      "excerpt": "described as the most significant intelligence triumph for Britain during World War I / one of the earliest occasions on which a piece of signals intelligence influenced world events",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    }
+  ],
+  "quality_report": {
+    "approved_by": "not reviewed by the engine critic",
+    "written_by": "written directly on the owner's instruction from fetched sources",
+    "independent_provider": false
+  }
+}

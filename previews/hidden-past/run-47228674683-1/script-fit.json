@@ -1,0 +1,85 @@
+{
+  "measured_wpm": 181.6,
+  "voice": "gemini:Rasalgethi",
+  "sentences": [
+    {
+      "text": "In 1917, Germany secretly offered Mexico Texas, Arizona and New Mexico.",
+      "scene": 0,
+      "claim_ids": [
+        "Z1",
+        "Z2"
+      ]
+    },
+    {
+      "text": "It was a coded telegram from Arthur Zimmermann, sent on 17 January 1917.",
+      "scene": 1,
+      "claim_ids": [
+        "Z1"
+      ]
+    },
+    {
+      "text": "British intelligence intercepted it, and Room 40 had partly decoded it by the next day.",
+      "scene": 2,
+      "claim_ids": [
+        "Z3",
+        "Z4"
+      ]
+    },
+    {
+      "text": "President Wilson wanted to publish it at once but waited until 1 March.",
+      "scene": 3,
+      "claim_ids": [
+        "Z5"
+      ]
+    },
+    {
+      "text": "On 3 March, Zimmermann himself admitted that the telegram was genuine.",
+      "scene": 4,
+      "claim_ids": [
+        "Z6"
+      ]
+    },
+    {
+      "text": "On 6 April 1917, Congress voted to declare war on Germany.",
+      "scene": 5,
+      "claim_ids": [
+        "Z7"
+      ]
+    },
+    {
+      "text": "Mexico's generals judged it unwinnable.",
+      "scene": 6,
+      "claim_ids": [
+        "Z8"
+      ]
+    },
+    {
+      "text": "The decryption is called Britain's most significant intelligence triumph of the war.",
+      "scene": 7,
+      "claim_ids": [
+        "Z9"
+      ]
+    },
+    {
+      "text": "More Hidden Past on our channel.",
+      "scene": 8,
+      "claim_ids": [],
+      "allow_no_claim": true,
+      "editorial": "pointer to the channel, not a factual claim"
+    }
+  ],
+  "words": 97,
+  "estimated_seconds": 36.9,
+  "inside_window": true,
+  "kept": [
+    "pub",
+    "mex",
+    "hook",
+    "scan",
+    "room",
+    "admit",
+    "war",
+    "answer",
+    "cta"
+  ]
+}
