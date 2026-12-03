@@ -11,10 +11,10 @@ const credit = (c, k) => c[k] || "";
 
 
 /** The engine's stamp, on a paper backing so it stays readable over a photograph. */
-const Stamp = ({ children, x, y, w = 560, rot = -6, delay = 8, size = 56, color = K.frame }) => { const f = useCurrentFrame(), a = ramp(f, delay, delay + 7, over); return <div style={abs(x, y, w, size * 2.1, { background: K.paper, border: `8px solid ${color}`, color, fontFamily: COND, fontWeight: 700, fontSize: size, lineHeight: 1.05, textTransform: "uppercase", letterSpacing: "0.04em", display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", transform: `rotate(${rot}deg) scale(${0.6 + 0.4 * a})`, opacity: a, boxSizing: "border-box", boxShadow: "6px 9px 0 rgba(26,23,19,0.16)" })}>{children}</div>; };
+export const Stamp = ({ children, x, y, w = 560, rot = -6, delay = 8, size = 56, color = K.frame }) => { const f = useCurrentFrame(), a = ramp(f, delay, delay + 7, over); return <div style={abs(x, y, w, size * 2.1, { background: K.paper, border: `8px solid ${color}`, color, fontFamily: COND, fontWeight: 700, fontSize: size, lineHeight: 1.05, textTransform: "uppercase", letterSpacing: "0.04em", display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", transform: `rotate(${rot}deg) scale(${0.6 + 0.4 * a})`, opacity: a, boxSizing: "border-box", boxShadow: "6px 9px 0 rgba(26,23,19,0.16)" })}>{children}</div>; };
 
 /** Natural Earth map: sea, neighbours, NATO/EU states shaded, Russia tinted, optional route that draws on, pins and place names. */
-function KgMap({ geo, delay = 0, routeDelay = 16 }) {
+export function KgMap({ geo, delay = 0, routeDelay = 16 }) {
   const f = useCurrentFrame(), r = geo.rect;
   const ground = ramp(f, delay, delay + 10), tint = ramp(f, delay + 4, delay + 20, Easing.inOut(Easing.cubic)), route = ramp(f, delay + routeDelay, delay + routeDelay + 30, Easing.inOut(Easing.cubic));
   return (
@@ -36,7 +36,7 @@ function KgMap({ geo, delay = 0, routeDelay = 16 }) {
   );
 }
 
-function Slip({ text, hl, x, y, w, size = 40, delay = 0, rot = -1 }) {
+export function Slip({ text, hl, x, y, w, size = 40, delay = 0, rot = -1 }) {
   const f = useCurrentFrame(), a = ramp(f, delay, delay + 9), m = ramp(f, delay + 12, delay + 26);
   const i = hl ? text.indexOf(hl) : -1, parts = i < 0 ? [text, "", ""] : [text.slice(0, i), hl, text.slice(i + hl.length)];
   return (

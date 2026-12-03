@@ -42,7 +42,7 @@ export const SLOTS = [
   { id: "1973", scene: 2, variants: [V("In 1973, both countries claimed it, and talks ended with no agreement on the island.", ["H4"]), V("In 1973, both claimed it.", ["H4"])] },
   { id: "gap", scene: 3, optional: true, variants: [V("The treaty drew the sea border but skipped a 1,370 metre stretch, because the island sits in the middle.", ["H5"]), V("The treaty skipped a 1,370 metre gap.", ["H5"])] },
   { id: "1984", scene: 4, variants: [V("In 1984, Denmark's minister planted a Danish flag there.", ["H6"]), V("In 1984, Denmark planted a flag.", ["H6"])] },
-  { id: "drink", scene: 5, variants: [V("Danish troops leave schnapps. Canadians reply with a bottle of Canadian Club.", ["H8", "H7"]), V("Denmark left schnapps. Canada left Canadian Club.", ["H8", "H7"])] },
+  { id: "drink", scene: 5, variants: [V("Danish troops leave schnapps there, and Canadian forces reply with a bottle of Canadian Club.", ["H8", "H7"]), V("Denmark left schnapps, Canada left Canadian Club.", ["H8", "H7"])] },
   { id: "2022", scene: 6, variants: [V("On 14 June 2022, after 17 years of talks, they split it in half along a natural fault line.", ["H9"]), V("In 2022, after 17 years, they split it in half.", ["H9"])] },
   { id: "2023", scene: 7, optional: true, variants: [V("Denmark's parliament ratified the deal on 19 December 2023.", ["H10"]), V("Denmark ratified it in December 2023.", ["H10"])] },
   { id: "answer", scene: 8, variants: [V("Now it holds the world's northernmost land border, 1,280 metres long.", ["H11"]), V("Now it holds the northernmost land border.", ["H11"])] },
