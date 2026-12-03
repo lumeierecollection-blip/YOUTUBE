@@ -1,0 +1,92 @@
+{
+  "measured_wpm": 170.4,
+  "calibration_seconds": 14.436167,
+  "voice": "gemini:Rasalgethi",
+  "sentences": [
+    {
+      "text": "Japan attempted two hundred and fifty-three passes to Spain's one thousand and ninety-three.",
+      "scene": 0,
+      "claim_ids": [
+        "J1"
+      ]
+    },
+    {
+      "text": "Japan won, two-one.",
+      "scene": 0,
+      "claim_ids": [
+        "J2"
+      ]
+    },
+    {
+      "text": "That is about nineteen percent of the passes in the match.",
+      "scene": 1,
+      "claim_ids": [
+        "J1"
+      ]
+    },
+    {
+      "text": "Spain also took twelve shots to Japan's six.",
+      "scene": 2,
+      "claim_ids": [
+        "J3"
+      ]
+    },
+    {
+      "text": "Spain scored in the twelfth minute.",
+      "scene": 3,
+      "claim_ids": [
+        "J4"
+      ]
+    },
+    {
+      "text": "Japan scored in the forty-eighth and the fifty-first.",
+      "scene": 3,
+      "claim_ids": [
+        "J5"
+      ]
+    },
+    {
+      "text": "Spain's next shot came in the seventy-fourth minute.",
+      "scene": 3,
+      "claim_ids": [
+        "J6"
+      ]
+    },
+    {
+      "text": "None of Spain's last seven shots went in.",
+      "scene": 3,
+      "claim_ids": [
+        "J6"
+      ]
+    },
+    {
+      "text": "Spain had the passes.",
+      "scene": 4,
+      "claim_ids": [
+        "J1"
+      ]
+    },
+    {
+      "text": "Japan won the match.",
+      "scene": 4,
+      "claim_ids": [
+        "J2"
+      ]
+    }
+  ],
+  "words": 73,
+  "estimated_seconds": 29.7,
+  "inside_window": true,
+  "kept": [
+    "share",
+    "none",
+    "hook",
+    "result",
+    "shots",
+    "g1",
+    "g2",
+    "next",
+    "c1",
+    "c2"
+  ]
+}
