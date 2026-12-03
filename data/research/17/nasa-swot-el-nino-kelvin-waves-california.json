@@ -1,0 +1,106 @@
+{
+  "topic_slug": "nasa-swot-el-nino-kelvin-waves-california",
+  "strongest_angle": "Examining how NASA's SWOT satellite captured a historic El Niño Kelvin wave that raised Southern California coastal waters by 12 to 16 inches in November 2026.",
+  "key_facts": [
+    {
+      "fact": "In November 2026, a Kelvin wave raised water levels along the Southern California coast by 12 to 16 inches, according to data from NASA's SWOT satellite.",
+      "source_url": "https://abc7.com/post/el-nino-2026-nasa-satellite-data-records-kelvin-waves-lifting-water-levels-off-southern-california-coastline/20111113",
+      "source_name": "ABC7 Los Angeles",
+      "confidence": "high"
+    },
+    {
+      "fact": "Josh Willis, a senior research scientist at NASA's Jet Propulsion Laboratory in Pasadena, stated that in over 30 years of precise sea level measurements, this is the biggest El Niño seen.",
+      "source_url": "https://abc7.com/post/el-nino-2026-nasa-satellite-data-records-kelvin-waves-lifting-water-levels-off-southern-california-coastline/20111113",
+      "source_name": "ABC7 Los Angeles",
+      "confidence": "high"
+    },
+    {
+      "fact": "The visualization tracking these underwater bulges uses data gathered over seven months by the U.S.-French Surface Water and Ocean Topography satellite.",
+      "source_url": "https://abc7.com/post/el-nino-2026-nasa-satellite-data-records-kelvin-waves-lifting-water-levels-off-southern-california-coastline/20111113",
+      "source_name": "ABC7 Los Angeles",
+      "confidence": "medium"
+    },
+    {
+      "fact": "On December 2, 2026, NASA released animations and data from the Jet Propulsion Laboratory showing Kelvin waves spreading across the Pacific Ocean.",
+      "source_url": "https://www.nasa.gov/missions/swot/nasa-data-captures-el-ninos-kelvin-waves-off-california-coastline",
+      "source_name": "NASA",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Sea level rise low end",
+      "value": 12,
+      "unit": "inches",
+      "source_url": "https://abc7.com/post/el-nino-2026-nasa-satellite-data-records-kelvin-waves-lifting-water-levels-off-southern-california-coastline/20111113"
+    },
+    {
+      "label": "Sea level rise high end",
+      "value": 16,
+      "unit": "inches",
+      "source_url": "https://abc7.com/post/el-nino-2026-nasa-satellite-data-records-kelvin-waves-lifting-water-levels-off-southern-california-coastline/20111113"
+    },
+    {
+      "label": "Sea level rise low end cm",
+      "value": 30,
+      "unit": "centimeters",
+      "source_url": "https://www.nasa.gov/missions/swot/nasa-data-captures-el-ninos-kelvin-waves-off-california-coastline"
+    },
+    {
+      "label": "Sea level rise high end cm",
+      "value": 40,
+      "unit": "centimeters",
+      "source_url": "https://www.nasa.gov/missions/swot/nasa-data-captures-el-ninos-kelvin-waves-off-california-coastline"
+    },
+    {
+      "label": "NASA sea level measurement history",
+      "value": 30,
+      "unit": "years",
+      "source_url": "https://abc7.com/post/el-nino-2026-nasa-satellite-data-records-kelvin-waves-lifting-water-levels-off-southern-california-coastline/20111113"
+    },
+    {
+      "label": "Data collection period",
+      "value": 7,
+      "unit": "months",
+      "source_url": "https://abc7.com/post/el-nino-2026-nasa-satellite-data-records-kelvin-waves-lifting-water-levels-off-southern-california-coastline/20111113"
+    }
+  ],
+  "quotes": [
+    {
+      "text": "In the 30-plus years that NASA has collected precise sea level measurements, this is the biggest El Niño we've seen,",
+      "speaker": "Josh Willis",
+      "source_name": "ABC7 Los Angeles",
+      "source_url": "https://abc7.com/post/el-nino-2026-nasa-satellite-data-records-kelvin-waves-lifting-water-levels-off-southern-california-coastline/20111113"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "NASA",
+      "kind": "organization"
+    },
+    {
+      "name": "Jet Propulsion Laboratory",
+      "kind": "organization"
+    },
+    {
+      "name": "Surface Water and Ocean Topography satellite",
+      "kind": "object"
+    },
+    {
+      "name": "Josh Willis",
+      "kind": "person"
+    },
+    {
+      "name": "Southern California",
+      "kind": "place"
+    },
+    {
+      "name": "Pacific Ocean",
+      "kind": "place"
+    },
+    {
+      "name": "Pasadena",
+      "kind": "place"
+    }
+  ]
+}

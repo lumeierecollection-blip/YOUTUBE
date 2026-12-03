@@ -1,0 +1,64 @@
+{
+  "channel_id": "17",
+  "topic_slug": "nasa-swot-el-nino-kelvin-waves-california",
+  "format": "shorts",
+  "hook": "In November 2026, an underwater wave raised California's coastline by 16 inches.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "In November 2026, an underwater wave raised California's coastline by 16 inches.",
+      "visual_cue": "Close-up satellite imagery showing the Southern California coastline.",
+      "sfx_cue": "Low, resonant hum of ocean waves.",
+      "b_roll": [
+        "Satellite view of the Southern California coastline"
+      ],
+      "text_overlay": {
+        "text": "16 inches of sea level rise"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "NASA's Surface Water and Ocean Topography satellite tracked Kelvin waves, which are massive underwater heat bulges. How did NASA capture this historic event?",
+      "visual_cue": "Animation of Kelvin waves moving across the Pacific Ocean toward California.",
+      "sfx_cue": "Soft, rhythmic sonar pings.",
+      "b_roll": [
+        "NASA animation of Kelvin waves in the Pacific"
+      ]
+    },
+    {
+      "id": "rehook",
+      "voiceover": "NASA's Jet Propulsion Laboratory confirms this El Niño weather pattern is the biggest in 30 years.",
+      "visual_cue": "Data visualization showing the scale of the 2026 El Niño.",
+      "sfx_cue": "Deep, thumping bass note.",
+      "b_roll": [
+        "Graph showing 30 years of sea level data"
+      ],
+      "text_overlay": {
+        "text": "Biggest El Niño in 30 years"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Josh Willis reports that 7 months of satellite data confirmed the record height of these waves. The Jet Propulsion Laboratory released animations on December 2, 2026, showing these waves spreading across the Pacific.",
+      "visual_cue": "Portrait of Josh Willis alongside a data chart from the Jet Propulsion Laboratory.",
+      "sfx_cue": "Digital data processing sound.",
+      "b_roll": [
+        "NASA footage of the Jet Propulsion Laboratory",
+        "Chart showing 12 to 16 inch rise"
+      ]
+    },
+    {
+      "id": "close",
+      "voiceover": "Southern California coastal waters rose 12 to 16 inches, marking a historic event for the Pacific.",
+      "visual_cue": "Wide shot of the Pacific Ocean at sunset.",
+      "sfx_cue": "Fading ocean surf.",
+      "b_roll": [
+        "Pacific Ocean coastal view"
+      ]
+    }
+  ],
+  "sources_used": [
+    "https://abc7.com/post/el-nino-2026-nasa-satellite-data-records-kelvin-waves-lifting-water-levels-off-southern-california-coastline/20111113",
+    "https://www.nasa.gov/missions/swot/nasa-data-captures-el-ninos-kelvin-waves-off-california-coastline"
+  ]
+}
