@@ -1,0 +1,17 @@
+{
+  "_note": "Target bands for scripts/formula-score.mjs. 'measured' values come from the cached reference analyses in docs/longform/analysis/*.md (speech-to-text transcript, scene-change detector, no audio analysis). 'estimated' values are targets we chose from those references, not measurements, and are labelled so in every score report.",
+  "weights": { "topic": 10, "packaging": 10, "hook": 15, "beats": 15, "pacing": 10, "visuals": 15, "evidence": 10, "mograph": 5, "audio": 5, "payoff": 5 },
+  "formulas": {
+    "rl-long": {
+      "reference": "Football Made Simple N8PZt_9_adI (11:23) with Dki5tjN0rDE, oZaPKaIVIA0, KC2Vgjw282s, Nx8h403Sj_s",
+      "titleMaxChars": 70, "titleNeedsNumber": true,
+      "hookMaxWords": 40, "hookNumberWithinWords": 8, "hookSceneTypes": ["number"],
+      "partOrder": ["cold open", "the set-up", "*", "the numbers", "ending"],
+      "sentenceMedianWords": [10, 18], "numbersInFirst120s": [5, 99], "wordsPerSecond": [2.3, 3.5],
+      "minDistinctSceneTypes": 6, "maxSharePerSceneType": 0.3, "noAdjacentRepeat": true,
+      "minTransitions": 2, "mustSayLimits": true,
+      "measured": ["sentenceMedianWords", "numbersInFirst120s", "partOrder", "hookSceneTypes"],
+      "estimated": ["wordsPerSecond", "minDistinctSceneTypes", "maxSharePerSceneType", "minTransitions", "audio"]
+    }
+  }
+}
