@@ -20,7 +20,7 @@ export function drawMap({ framing, zoom, pins, labels, frame = "Canada", focus =
 }
 export const WIDE = () => drawMap({
   framing: [HANS, { lat: 76.0, lon: -95.0 }, { lat: 83.0, lon: -30.0 }], zoom: 3.0, pins: [{ ...HANS, side: "left" }],
-  labels: [["CANADA", -82, 80.0, 50], ["GREENLAND", -45, 78.0, 50], ["NARES STRAIT", -72, 77.0, 28]],
+  labels: [["CANADA", -89, 77.8, 50], ["GREENLAND", -45, 78.0, 50], ["NARES STRAIT", -72, 77.0, 28]],
 });
 export const ZOOM = () => drawMap({
   framing: [HANS, { lat: 79.2, lon: -74.5 }, { lat: 82.4, lon: -58.0 }], zoom: 3.0, pins: [{ ...HANS, side: "left" }],

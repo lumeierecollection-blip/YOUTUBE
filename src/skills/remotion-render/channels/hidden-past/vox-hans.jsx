@@ -74,13 +74,13 @@ function Place({ images, credits }) {
     <Title y={92} size={150} w={940} delay={0}>Hans Island</Title>
     <Sticker src={images.satc} x={110} y={380} w={860} h={640} rot={-1.4} from="right" delay={3} tapes={[[-30, -14, -34, 170], [700, 590, -30, 170]]} credit={credit(credits, "satc")} />
     <Strip x={110} y={1130} w={760} delay={14} size={42}>130 hectares · barren</Strip>
-    <Strip x={300} y={1260} w={680} delay={30} size={36} bg={K.ink}>Circled: satellite view</Strip>
+    <Strip x={300} y={1260} w={680} delay={30} size={36} bg={K.ink}>Satellite view (NASA)</Strip>
     <Tri x={860} y={1100} delay={8} rot={-10} /><Dot x={900} y={190} s={60} delay={12} />
   </>);
 }
 function Y1973({ map }) {
   return (<>
-    <Num x={60} y={80} size={400} delay={0} w={940}>1973</Num>
+    <Num x={60} y={80} size={190} delay={0} w={940}>1973</Num>
     <KgMap geo={map} delay={4} />
     <Stamp x={60} y={1040} w={430} rot={-6} delay={20} size={46}>Canada:<br />ours</Stamp>
     <Stamp x={580} y={1040} w={430} rot={6} delay={30} size={46} color={K.ink}>Denmark:<br />ours</Stamp>
@@ -124,7 +124,7 @@ function Y2022({ images, credits }) {
 }
 function Y2023({ map }) {
   return (<>
-    <Num x={60} y={80} size={400} color={K.ink} delay={0} w={940}>2023</Num>
+    <Num x={60} y={80} size={190} color={K.ink} delay={0} w={940}>2023</Num>
     <KgMap geo={map} delay={4} />
     <Stamp x={60} y={1040} w={470} rot={-5} delay={18} size={44}>Ratified<br />19 December</Stamp>
     <Strip x={60} y={1450} w={960} delay={30} size={34}>Denmark's parliament · land border 1,280 m</Strip>

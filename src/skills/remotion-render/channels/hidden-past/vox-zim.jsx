@@ -13,7 +13,7 @@ function Hook({ map }) {
   return (<>
     <Title y={92} size={112} w={940} delay={0}>An offer to Mexico</Title>
     <KgMap geo={map} delay={0} />
-    <Stamp x={60} y={1010} w={470} rot={-6} delay={22} size={46}>Texas<br />Arizona<br />New Mexico</Stamp>
+    <Stamp x={60} y={760} w={470} rot={-6} delay={22} size={46}>Texas<br />Arizona<br />New Mexico</Stamp>
     <Strip x={60} y={1450} w={960} delay={34} size={38}>Offered by Germany in 1917</Strip>
     <Tri x={900} y={130} delay={10} rot={12} />
   </>);
@@ -39,7 +39,7 @@ function Pub({ images, credits }) {
   return (<>
     <Num x={60} y={80} size={300} delay={0} w={940}>1 March</Num>
     <Sticker src={images.cart} x={130} y={470} w={820} h={880} rot={-1.2} from="left" delay={4} tapes={[[-24, -12, -32, 160], [660, 760, -28, 160]]} credit={credit(credits, "cart")} />
-    <Stamp x={540} y={1360} w={470} rot={5} delay={16} size={42}>Wilson<br />publishes it</Stamp>
+    <Stamp x={640} y={1330} w={380} rot={5} delay={16} size={38}>Wilson<br />publishes it</Stamp>
     <Strip x={60} y={1500} w={780} delay={28} size={30} bg={K.ink}>Cartoon, 17 March 1917</Strip>
   </>);
 }
@@ -57,7 +57,7 @@ function War({ images, credits }) {
     <Num x={60} y={80} size={300} delay={0} w={940}>6 April</Num>
     <Strip x={60} y={440} w={560} delay={6} size={48}>1917</Strip>
     <Sticker src={images.berry} x={140} y={540} w={800} h={750} rot={-1.2} from="right" delay={5} tapes={[[-24, -12, -32, 160], [640, 700, -28, 160]]} credit={credit(credits, "berry")} />
-    <Stamp x={470} y={1310} w={520} rot={5} delay={16} size={46}>Congress votes<br />for war</Stamp>
+    <Stamp x={580} y={1330} w={430} rot={5} delay={16} size={40}>Congress votes<br />for war</Stamp>
     <Strip x={60} y={1500} w={700} delay={28} size={28} bg={K.ink}>Berryman cartoon, March 1917</Strip>
   </>);
 }
@@ -71,8 +71,8 @@ function Mex({ map }) {
 }
 function Answer({ images, credits }) {
   return (<>
-    <Title y={80} size={106} w={940}>Signals intelligence</Title>
-    <Title y={205} size={106} w={940} color={K.frame} delay={14}>influenced events</Title>
+    <Title y={90} size={78} w={940}>Signals intelligence</Title>
+    <Title y={190} size={78} w={940} color={K.frame} delay={14}>influenced events</Title>
     <Sticker src={images.open} x={200} y={440} w={680} h={800} rot={-2} from="left" delay={2} fit="contain" tapes={[[100, -16, -8, 130]]} credit={credit(credits, "open")} />
     <Strip x={100} y={1330} w={880} delay={10} size={34} bg={K.ink}>One of the earliest times it did</Strip>
   </>);
