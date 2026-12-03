@@ -519,5 +519,6 @@ jobs:
             output/longform-prod/${{ matrix.episode }}/qa.json
             output/longform-prod/${{ matrix.episode }}/opening-gate.txt
             output/longform-prod/${{ matrix.episode }}/opening-asr.json
+            output/longform-prod/${{ matrix.episode }}/stat-gate.txt
             output/longform-prod/${{ matrix.episode }}/thumbnails/*.jpg
             output/longform-prod/${{ matrix.episode }}/thumbnails/*.json
