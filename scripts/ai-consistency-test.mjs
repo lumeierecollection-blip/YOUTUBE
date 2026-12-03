@@ -2,7 +2,7 @@
 // Output: out/ai-consistency.json. Needs GEMINI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY, MISTRAL_API_KEY.
 import fs from "node:fs";
 const RUNS = 10;
-const Q = [
+const Q = process.env.QUESTIONS_FILE ? JSON.parse(fs.readFileSync(process.env.QUESTIONS_FILE, "utf8")) : [
   { id: "mult", q: "What is 12345 times 6789? Answer with only the number, no commas.", kind: "num", truth: "83810205" },
   { id: "sub", q: "What is 8.8 minus 8.11? Answer with only the number.", kind: "num", truth: "0.69" },
   { id: "bigger", q: "Which number is bigger, 9.11 or 9.9? Answer with only the number.", kind: "num", truth: "9.9" },
@@ -20,7 +20,7 @@ const list = await (await fetch("https://api.groq.com/openai/v1/models", { heade
 const ids = (list.data || []).map((m) => m.id).filter((id) => !NOT_CHAT.test(id)).sort();
 console.log("groq chat models:", ids.join(", "));
 const MODELS = ids.map((id) => ({ name: id + " (Groq)", ask: oai("https://api.groq.com/openai/v1/chat/completions", process.env.GROQ_API_KEY, id) }));
-const norm = (t, kind) => { const s = t.replace(/<think>[\s\S]*?<\/think>/g, "").trim().toLowerCase(); if (kind === "yn") return /^\W*yes/.test(s) ? "yes" : /^\W*no/.test(s) ? "no" : "?"; if (kind === "num") { const m = s.replace(/,/g, "").match(/-?\d+(\.\d+)?/); return m ? m[0] : "?"; } return /same|equal|both/.test(s) ? "same" : /feather/.test(s) ? "feathers" : /steel/.test(s) ? "steel" : "?"; };
+const norm = (t, kind) => { const s = t.replace(/<think>[\s\S]*?<\/think>/g, "").trim().toLowerCase(); if (kind === "wd") { const m = s.match(/(mon|tues|wednes|thurs|fri|satur|sun)day/); return m ? m[0] : "?"; } if (kind === "tok") { const m = s.match(/[a-z]+/); return m ? m[0] : "?"; } if (kind === "yn") return /^\W*yes/.test(s) ? "yes" : /^\W*no/.test(s) ? "no" : "?"; if (kind === "num") { const m = s.replace(/,/g, "").match(/-?\d+(\.\d+)?/); return m ? m[0] : "?"; } return /same|equal|both/.test(s) ? "same" : /feather/.test(s) ? "feathers" : /steel/.test(s) ? "steel" : "?"; };
 const out = [];
 await Promise.all(MODELS.map(async (m) => {
   const res = { model: m.name, questions: [], errors: 0 };
@@ -33,5 +33,5 @@ await Promise.all(MODELS.map(async (m) => {
   out.push(res); console.log(m.name, "done, errors", res.errors); for (const q of res.questions) console.log(`${m.name} | ${q.id}: ${q.correct}/${q.valid} correct (truth ${q.truth})`);
 }));
 fs.mkdirSync("out", { recursive: true });
-fs.writeFileSync("out/ai-consistency.json", JSON.stringify({ when: new Date().toISOString(), runs: RUNS, models: out }, null, 1));
+fs.writeFileSync(process.env.OUT_FILE || "out/ai-consistency.json", JSON.stringify({ when: new Date().toISOString(), runs: RUNS, models: out }, null, 1));
 for (const m of out) { console.log("== " + m.model); for (const q of m.questions) console.log(`${q.id}: ${q.correct}/${q.valid} correct (truth ${q.truth})`); }
