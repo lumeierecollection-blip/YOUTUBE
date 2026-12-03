@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-03T23:29:45.833Z",
+  "rebuilt_at": "2026-12-03T23:29:57.743Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -118,9 +118,9 @@
     {
       "key": "hidden-past",
       "agent": "agent-hidden-past",
-      "stage": "research_complete",
-      "status": "ok",
-      "at": "2026-12-03T23:29:45.525Z",
+      "stage": "failed",
+      "status": "failed",
+      "at": "2026-12-03T23:29:57.387Z",
       "branch": "preview/hidden-past-hans-island",
       "commit": "c7bc855b",
       "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47227429935#artifacts)",
@@ -130,8 +130,8 @@
       "script": "",
       "plan": "",
       "qa": "",
-      "blocker": "",
-      "lastOk": "2026-12-03T23:29:45.525Z",
+      "blocker": "slot \"drink\" has more than one sentence ending in: Danish troops leave schnapps. Canadians reply with a bottle of Canadian Club.",
+      "lastOk": "2026-11-16T12:30:20.968Z",
       "run": "run-47227429935-1"
     },
     {

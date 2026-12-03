@@ -2,11 +2,11 @@
   "channel": "hidden-past",
   "production_run": "run-47227429935-1",
   "agent": "agent-hidden-past",
-  "stage": "research_complete",
-  "status": "ok",
-  "timestamp": "2026-12-03T23:29:45.525Z",
+  "stage": "failed",
+  "status": "failed",
+  "timestamp": "2026-12-03T23:29:57.387Z",
   "branch": "preview/hidden-past-hans-island",
   "commit": "c7bc855b9bab5c991d5210d60b3a2da6a67b7b20",
   "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47227429935#artifacts",
-  "claims": 11
+  "error": "slot \"drink\" has more than one sentence ending in: Danish troops leave schnapps. Canadians reply with a bottle of Canadian Club."
 }

@@ -1,0 +1,6 @@
+Error: slot "drink" has more than one sentence ending in: Danish troops leave schnapps. Canadians reply with a bottle of Canadian Club.
+    at fitScript (file:///home/runner/work/YOUTUBE/YOUTUBE/platform/production/fitscript.mjs:11:171)
+    at fitFor (file:///home/runner/work/YOUTUBE/YOUTUBE/platform/channels/hidden-past/vox-hans-preview.mjs:48:41)
+    at Module.voxHansPreview (file:///home/runner/work/YOUTUBE/YOUTUBE/platform/channels/hidden-past/vox-hans-preview.mjs:49:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///home/runner/work/YOUTUBE/YOUTUBE/platform/preview/run.mjs:20:3
