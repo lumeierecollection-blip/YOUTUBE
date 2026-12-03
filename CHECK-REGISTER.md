@@ -3190,6 +3190,13 @@ Reach analytics (not a gate): `scripts/analytics/reach.mjs` requests impressions
 | `LYV-09` | A beat has no scene, or a chart row has no data | FAIL |
 | `LYV-10` | A referenced image file does not exist | FAIL |
 | `LYV-11` | An image is used more than twice in one episode | WARN |
+| `LYV-12` | AI Tested Short (`scripts/layout-validate-if.mjs`): an element lies outside the 608x1080 design canvas (FAIL) or inside the top 20 / bottom 120 platform-UI margin (WARN) | FAIL / WARN |
+| `LYV-13` | AI Tested Short: a text line is estimated wider than the canvas minus 24 px side margins | FAIL |
+| `LYV-14` | AI Tested Short: text below 40 px | FAIL |
+| `LYV-15` | AI Tested Short: two elements in the same scene overlap (text/text, text/card, text/icon, card/icon, counter) | FAIL |
+| `LYV-16` | AI Tested Short: a text longer than 3 characters repeats within a scene, or a referenced asset file is missing | FAIL |
+
+`LYV-12` to `LYV-16` use visible glyph extents (cap top to baseline) rather than CSS line boxes and estimated text widths. Calibrated against Short 43, which rendered cleanly (0 FAIL). Pixel overlap is not measured.
 
 Scene types covered: Hidden Past `map`, `footage`, `figures`; Rival Lines `number`, `scorecard`, `photo`, `bars`, `timeline`, `sub` in full, and the pitch scenes (`formation`, `network`, `press`, `shots`, `sequence`) for their callout and credit line only, reported as PARTIAL. Any other scene type is reported as UNCHECKED, never as passing.
 

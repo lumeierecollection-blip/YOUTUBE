@@ -1,0 +1,22 @@
+{
+ "id": "44",
+ "note": "Own measurement, not a news item. Every number comes from data/ai-tested/tests/2026-11-29-groq.json (question id 'es'), produced by scripts/ai-consistency-test.mjs in GitHub Actions run 46295909995 on 2026-11-29. Same run as Short 43, a different question. The cards are generated from that file by data/ai-tested/tests/make-cards-44.py.",
+ "sources": [
+  {
+   "url": "data/ai-tested/tests/2026-11-29-groq.json",
+   "fetched": true,
+   "note": "Raw answers of every run. The question was sent one at a time to the Groq chat completions API with no system prompt and default sampling settings: 'How many times does the letter e appear in the word bookkeeper? Answer with only a number.'"
+  },
+  {
+   "url": "https://primer.style/octicons",
+   "fetched": true,
+   "note": "Octicons (MIT): alert, server, question, calendar. The check and x icons are drawn for this video."
+  }
+ ],
+ "facts": [
+  { "id": "f1", "claim": "allam-2-7b answered 1 in 9 of 10 runs and 2 in the other run. It never answered 3 (0 of 10 correct).", "verbatim_support": "es question, model allam-2-7b: got 1 x9, 2 x1, correct 0 of valid 10", "url": "data/ai-tested/tests/2026-11-29-groq.json" },
+  { "id": "f2", "claim": "openai/gpt-oss-20b and openai/gpt-oss-120b both answered 3 in 10 of 10 runs.", "verbatim_support": "es question, both models: got 3 x10", "url": "data/ai-tested/tests/2026-11-29-groq.json" },
+  { "id": "f3", "claim": "The word 'bookkeeper' (b-o-o-k-k-e-e-p-e-r) contains the letter e three times.", "verbatim_support": "Counted by hand and by the test script's expected value ('truth': '3'); make-cards-44.py asserts word.count('e') == 3.", "url": "data/ai-tested/tests/2026-11-29-groq.json" }
+ ],
+ "limits": "One question, one provider, one day, ten runs per model. The result says allam-2-7b was wrong on this question on this day through this API. It says nothing about other models, other words or other settings, and the video says 'ten runs each, on Groq, on 29 November'. The same run included a fourth model (qwen/qwen3.8-27b) that got this question right in 2 of 10 runs; the video does not cover it. The wrong answers are real outputs; the video does not say why they happen."
+}

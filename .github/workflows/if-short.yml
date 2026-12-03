@@ -4,7 +4,7 @@ name: IF-style Short (single video)
 # feature branch, so a push to this branch touching the IF files runs it.
 on:
   push:
-    branches: [render/short-26-rewrite]
+    branches: [render/short-26-rewrite, render/ai-tested-bookkeeper]
     paths:
       - '.github/workflows/if-short.yml'
       - 'data/ai-tested/shorts-v5/if/**'
@@ -28,6 +28,7 @@ jobs:
         shell: bash
     env:
       V5: data/ai-tested/shorts-v5
+      IF_IDS: ${{ github.ref_name == 'render/ai-tested-bookkeeper' && '44' || '43' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -51,7 +52,7 @@ jobs:
         working-directory: ${{ env.V5 }}
         run: |
           set -euo pipefail
-          for id in 43; do
+          for id in $IF_IDS; do
             IF_ID=$id node if/render-if.mjs
           done
 
@@ -59,7 +60,7 @@ jobs:
         working-directory: ${{ env.V5 }}
         run: |
           set -euo pipefail
-          for id in 43; do
+          for id in $IF_IDS; do
             echo "== $id"
             ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,duration -of default=nw=1 if/out/if$id.mp4
             ffmpeg -v error -i if/out/if$id.mp4 -f null -
