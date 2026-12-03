@@ -70,7 +70,7 @@ export const EPISODE = {
     "",
     "Data: football-data.co.uk (results and cards), Wikipedia, and the five published studies listed below. The narration is a synthetic voice; no fact, figure or quote in this video is generated.",
   ],
-  sound: { bed: null, dip_scenes: [] },   // owner's music track is mixed in after the render (the repo is public); "Winter Reflections" read as horror
+  sound: { bed: "MUSIC_HISTORY_DOC", bed_rel_db: -20, dip_scenes: [] },   // provisional licensed bed (CC BY 3.0, credited in the description) so the render has music; "Winter Reflections" read as horror; the owner's own track can replace it after the render. Not auditioned by ear.
   beats: [
     // ---- the 45.6% mystery
     { id: "H01", part: "the 45.6% mystery", ref: "gp4cftwGLcQ 0:00: a figure said to the viewer first", src: ["FD"],
