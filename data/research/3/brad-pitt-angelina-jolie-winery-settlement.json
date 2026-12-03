@@ -1,0 +1,58 @@
+{
+  "topic_slug": "brad-pitt-angelina-jolie-winery-settlement",
+  "strongest_angle": "Review the documentation and out-of-court settlement announced on November 25, 2026, that officially brought five years of contentious legal battles between Brad Pitt and Angelina Jolie over their French winery to a close.",
+  "key_facts": [
+    {
+      "fact": "Brad Pitt and Angelina Jolie reached an out-of-court settlement on November 25, 2026, ending their five-year legal battle over Château Miraval.",
+      "source_url": "https://people.com/brad-pitt-angelina-jolie-winery-settlement-ending-legal-battle-experts-exclusive-12293052",
+      "source_name": "People",
+      "confidence": "high"
+    },
+    {
+      "fact": "Brad Pitt originally sued Angelina Jolie in 2022, accusing her of unlawfully selling her 50 percent share in Château Miraval to a subsidiary of Stoli.",
+      "source_url": "https://variety.com/2026/film/news/brad-pitt-angelina-jolie-settlement-chateau-miraval-1236958440",
+      "source_name": "Variety",
+      "confidence": "high"
+    },
+    {
+      "fact": "Angelina Jolie responded with a countersuit in October 2022 during the ongoing dispute over the French winery.",
+      "source_url": "https://www.rollingstone.com/tv-movies/tv-movie-news/brad-pitt-angelina-jolie-miraval-winery-war-settled-abuse-1235664703",
+      "source_name": "Rolling Stone",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Share percentage sold by Angelina Jolie",
+      "value": 50,
+      "unit": "percent",
+      "source_url": "https://variety.com/2026/film/news/brad-pitt-angelina-jolie-settlement-chateau-miraval-1236958440"
+    }
+  ],
+  "quotes": [
+    {
+      "text": "We have settled out of court in the best interests of our family and will not be commenting further",
+      "speaker": "Brad Pitt and Angelina Jolie",
+      "source_name": "People",
+      "source_url": "https://people.com/brad-pitt-angelina-jolie-winery-settlement-ending-legal-battle-experts-exclusive-12293052"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "Brad Pitt",
+      "kind": "person"
+    },
+    {
+      "name": "Angelina Jolie",
+      "kind": "person"
+    },
+    {
+      "name": "Château Miraval",
+      "kind": "place"
+    },
+    {
+      "name": "Stoli",
+      "kind": "organization"
+    }
+  ]
+}

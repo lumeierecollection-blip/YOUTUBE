@@ -1,0 +1,65 @@
+{
+  "channel_id": "3",
+  "topic_slug": "brad-pitt-angelina-jolie-winery-settlement",
+  "format": "shorts",
+  "hook": "A five-year legal war over a French winery just ended today.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "A five-year legal war over a French winery just ended today.",
+      "b_roll": [
+        "Château Miraval vineyard aerial shot",
+        "Courtroom gavel illustration"
+      ],
+      "text_overlay": {
+        "text": "5-Year Legal War Ends"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "On November 25, 2026, Brad Pitt and Angelina Jolie reached an out-of-court settlement. Pitt originally sued Jolie in 2022 over her share of Château Miraval. What remains unresolved here?",
+      "b_roll": [
+        "Timeline of 2022 to 2026",
+        "Document filing graphic"
+      ],
+      "text_overlay": {
+        "text": "Settlement Reached: Nov 25, 2026"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "Except the battle intensified after Jolie filed a countersuit in October 2022.",
+      "b_roll": [
+        "Legal document excerpt"
+      ],
+      "text_overlay": {
+        "text": "2022 Countersuit Filed"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "The pair finally agreed to settle the dispute over the 50 percent share Jolie sold to a Stoli subsidiary. This settlement marks the end of their long, bitter fight over the French winery.",
+      "b_roll": [
+        "50% pie chart slice",
+        "Stoli logo icon"
+      ],
+      "text_overlay": {
+        "text": "50% Share Sold to Stoli"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "The five-year fight for Château Miraval is now concluded.",
+      "b_roll": [
+        "Château Miraval estate grounds"
+      ],
+      "text_overlay": {
+        "text": "Legal Battle Concluded"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://people.com/brad-pitt-angelina-jolie-winery-settlement-ending-legal-battle-experts-exclusive-12293052",
+    "https://variety.com/2026/film/news/brad-pitt-angelina-jolie-settlement-chateau-miraval-1236958440"
+  ]
+}
