@@ -124,12 +124,13 @@ export function Accuracy({ t, title, sub, series, xLabel, pill, foot, note }) {
 }
 
 /** 5. Every single answer as a cell: rows = number size, columns = the problems. Green right, red wrong. Nothing is averaged away. */
-export function Grid({ t, title, rows, pill, foot, focus }) {
-  const k = pal(t), f = useCurrentFrame();
+export function Grid({ t, title, rows, pill, foot, focus, cols }) {
+  const k = pal(t), f = useCurrentFrame(), oy = cols ? 64 : 0;
   return (
     <Field t={t}>
       <div style={{ position: "absolute", left: 150, top: 96, fontFamily: F.sans, fontWeight: 700, fontSize: 50, color: k.ink }}>{title}</div>
-      {rows.map((r, ri) => <div key={ri} style={{ position: "absolute", left: 150, top: 210 + ri * 84, display: "flex", alignItems: "center", gap: 12, opacity: focus != null && focus !== r.label ? 0.35 : 1 }}>
+      {cols && <div style={{ position: "absolute", left: 422, top: 192, display: "flex", gap: 12 }}>{cols.map((c, ci) => <div key={ci} style={{ width: 96, textAlign: "center", fontFamily: F.mono, fontSize: 18, color: k.a(0.7), opacity: ramp(f, 6 + ci, 14 + ci) }}>{c}</div>)}</div>}
+      {rows.map((r, ri) => <div key={ri} style={{ position: "absolute", left: 150, top: 210 + oy + ri * 84, display: "flex", alignItems: "center", gap: 12, opacity: focus != null && focus !== r.label ? 0.35 : 1 }}>
         <div style={{ width: 260, fontFamily: F.mono, fontSize: 26, color: k.ink }}>{r.label}</div>
         {r.cells.map((ok, ci) => { const a = ramp(f, 10 + ri * 6 + ci * 1.5, 18 + ri * 6 + ci * 1.5, expo); return <div key={ci} style={{ width: 96, height: 64, borderRadius: 8, background: ok ? t.good : t.bad, opacity: a, transform: `scale(${0.6 + 0.4 * a})`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: F.mono, fontWeight: 700, fontSize: 28, color: "#0a0c10" }}>{ok ? "✓" : "✗"}</div>; })}
         <div style={{ marginLeft: 26, fontFamily: F.mono, fontWeight: 700, fontSize: 38, color: r.cells.every(Boolean) ? t.good : r.cells.some(Boolean) ? k.ink : t.bad, opacity: ramp(f, 30 + ri * 6, 40 + ri * 6) }}>{r.cells.filter(Boolean).length}/{r.cells.length}</div>

@@ -80,7 +80,7 @@ export const EPISODE = {
       scene: { type: "terminal", title: "github actions · ai-consistency-batch · run 47221594144", command: "node scripts/ai-consistency-test.mjs", pill: "FULL SCORE SHEET", foot, output: logRows } },
     { id: "C08", part: "the questions", ref: "tDWtcyeNNew: every cell shown", src: ["RUN"], frames: [200],
       vo: "Now a different measure: did a model give the same answer all ten times? Green means yes. GPT-OSS 120B: all seven questions. GPT-OSS 20B: four. Qwen: two. Allam: one.",
-      scene: { type: "grid", title: "Same answer all ten times? green = yes · columns: weekday, words, reverse, alpha, miles, days, Feb 2100", pill: "STEADINESS", foot, rows: ORDER.map((k) => ({ label: M[k].label, cells: QID.map((id) => same(k, id)) })) } },
+      scene: { type: "grid", title: "Same answer all ten times? Green = yes", cols: ["weekday", "words", "reverse", "alpha", "miles", "days", "Feb 2100"], pill: "STEADINESS", foot, rows: ORDER.map((k) => ({ label: M[k].label, cells: QID.map((id) => same(k, id)) })) } },
     { id: "C09", part: "the questions", ref: "cUeZMUGCxrw: the real prompt and the real reply", src: ["RUN"], frames: [200],
       vo: "But the same answer is not always the right one. We asked which of pear, plum, peach, pomegranate and papaya comes first alphabetically. The answer is papaya. Allam said pear, all ten times. Qwen gave the same wrong kilometre figure ten times. Steady does not mean right.",
       scene: { type: "chat", model: M.allam.m.model, settings: SET(), prompt: Qtext("alpha"), reply: allamAlpha.raw, correct: "papaya", answer: allamAlpha.got, ok: false, pill: "QUESTION 5 · ALPHABETICAL ORDER", foot } },
