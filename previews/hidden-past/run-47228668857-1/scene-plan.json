@@ -1,0 +1,147 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-47228668857-1",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "Canada and Denmark once fought a Whisky War over one tiny island.",
+      "main_point": "Open on the question over a drawn map of the Nares Strait between Canada and Greenland (Natural Earth), with a Canada stamp, a Denmark stamp and a pin",
+      "visual_objective": "Open on the question over a drawn map of the Nares Strait between Canada and Greenland (Natural Earth), with a Canada stamp, a Denmark stamp and a pin",
+      "treatment": "drawn-map-with-country-stamps",
+      "background": "paper panel in saturated frame",
+      "skill": "remotion",
+      "claim_ids": [
+        "H3"
+      ],
+      "start_s": 0,
+      "end_s": 4.4
+    },
+    {
+      "scene_id": "s2",
+      "narration": "It is Hans Island: 130 hectares, barren, with nobody living on it.",
+      "main_point": "Name Hans Island over the NASA Landsat image",
+      "visual_objective": "Name Hans Island over the NASA Landsat image",
+      "treatment": "sticker-photo-with-title",
+      "background": "paper panel in saturated frame",
+      "skill": "remotion",
+      "claim_ids": [
+        "H1",
+        "H2"
+      ],
+      "start_s": 4.4,
+      "end_s": 9.133333333333333
+    },
+    {
+      "scene_id": "s3",
+      "narration": "In 1973, both countries claimed it, and talks ended with no agreement on the island.",
+      "main_point": "Giant 1973 with a zoomed map and a stamp from each side",
+      "visual_objective": "Giant 1973 with a zoomed map and a stamp from each side",
+      "treatment": "giant-year-with-map",
+      "background": "paper panel in saturated frame",
+      "skill": "remotion",
+      "claim_ids": [
+        "H4"
+      ],
+      "start_s": 9.133333333333333,
+      "end_s": 14.066666666666666
+    },
+    {
+      "scene_id": "s4",
+      "narration": "The treaty drew the sea border but skipped a 1,370 metre stretch, because the island sits in the middle.",
+      "main_point": "The treaty's own words about the 1,370 m gap beside the border map",
+      "visual_objective": "The treaty's own words about the 1,370 m gap beside the border map",
+      "treatment": "photo-with-quote-slip",
+      "background": "paper panel in saturated frame",
+      "skill": "remotion",
+      "claim_ids": [
+        "H5"
+      ],
+      "start_s": 14.066666666666666,
+      "end_s": 19.933333333333334
+    },
+    {
+      "scene_id": "s5",
+      "narration": "In 1984, Denmark's minister planted a Danish flag there.",
+      "main_point": "Giant 1984 with the Danish flag photograph, captioned as a 2003 navy visit",
+      "visual_objective": "Giant 1984 with the Danish flag photograph, captioned as a 2003 navy visit",
+      "treatment": "giant-year-with-photo",
+      "background": "paper panel in saturated frame",
+      "skill": "remotion",
+      "claim_ids": [
+        "H6"
+      ],
+      "start_s": 19.933333333333334,
+      "end_s": 23.933333333333334
+    },
+    {
+      "scene_id": "s6",
+      "narration": "Denmark left schnapps, Canada left Canadian Club.",
+      "main_point": "The Danish official's own words about schnapps and Canadian Club beside the cairn photograph",
+      "visual_objective": "The Danish official's own words about schnapps and Canadian Club beside the cairn photograph",
+      "treatment": "photo-with-quote-slip",
+      "background": "paper panel in saturated frame",
+      "skill": "remotion",
+      "claim_ids": [
+        "H8",
+        "H7"
+      ],
+      "start_s": 23.933333333333334,
+      "end_s": 26.266666666666666
+    },
+    {
+      "scene_id": "s7",
+      "narration": "In 2022, after 17 years, they split it in half.",
+      "main_point": "Giant 2022 with the island in greyscale and the split-in-half stamp",
+      "visual_objective": "Giant 2022 with the island in greyscale and the split-in-half stamp",
+      "treatment": "giant-year-with-photo",
+      "background": "paper panel in saturated frame",
+      "skill": "remotion",
+      "claim_ids": [
+        "H9"
+      ],
+      "start_s": 26.266666666666666,
+      "end_s": 30.9
+    },
+    {
+      "scene_id": "s8",
+      "narration": "Denmark ratified it in December 2023.",
+      "main_point": "Giant 2023 with the zoomed map and the ratification stamp",
+      "visual_objective": "Giant 2023 with the zoomed map and the ratification stamp",
+      "treatment": "giant-year-with-map",
+      "background": "paper panel in saturated frame",
+      "skill": "remotion",
+      "claim_ids": [
+        "H10"
+      ],
+      "start_s": 30.9,
+      "end_s": 33.333333333333336
+    },
+    {
+      "scene_id": "s9",
+      "narration": "Now it holds the northernmost land border.",
+      "main_point": "Northernmost land border in the world, with the 1,280 m figure in a strip",
+      "visual_objective": "Northernmost land border in the world, with the 1,280 m figure in a strip",
+      "treatment": "title-with-photo-strip",
+      "background": "paper panel in saturated frame",
+      "skill": "remotion",
+      "claim_ids": [
+        "H11"
+      ],
+      "start_s": 33.333333333333336,
+      "end_s": 35.93333333333333
+    },
+    {
+      "scene_id": "s10",
+      "narration": "More Hidden Past on our channel.",
+      "main_point": "Return to the opening map with the pointer to the channel, so a replay loops",
+      "visual_objective": "Return to the opening map with the pointer to the channel, so a replay loops",
+      "treatment": "drawn-map-with-cta-stamp",
+      "background": "paper panel in saturated frame",
+      "skill": "remotion",
+      "claim_ids": [],
+      "start_s": 35.93333333333333,
+      "end_s": 37.93333333333333
+    }
+  ]
+}
