@@ -108,6 +108,20 @@
     "accent": "#C8F04B",
     "keeper": "#E13CE1",
     "teams": {
+      "Bayer Leverkusen": {
+        "fill": "#E32219",
+        "ring": "#111111",
+        "ink": "#ffffff",
+        "heat": "#F0524A",
+        "bar": "#E32219"
+      },
+      "Bayern Munich": {
+        "fill": "#0066B2",
+        "ring": "#ffffff",
+        "ink": "#ffffff",
+        "heat": "#4A9BE0",
+        "bar": "#0066B2"
+      },
       "Spain": {
         "fill": "#D81E2C",
         "ring": "#F6C700",

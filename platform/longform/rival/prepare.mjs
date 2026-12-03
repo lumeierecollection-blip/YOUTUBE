@@ -60,7 +60,7 @@ function sequence(goal) {
 }
 const goals = ev.filter((e) => e.type.name === "Shot" && e.shot.outcome.name === "Goal" && e.period <= 4).map(sequence);
 
-const out = { source: "StatsBomb open data, match 3943043 (UEFA Euro 2024 final, Spain v England, 14 July 2024)", source_url: "https://github.com/statsbomb/open-data", pitch: { length: 120, width: 80, note: "StatsBomb units; every event is recorded with the acting team attacking left to right" }, teams, xi, stats, shots, subs, quarters, network, pressGrid, goals };
+const out = { source: process.env.SOURCE_LABEL || "StatsBomb open data, match 3943043 (UEFA Euro 2024 final, Spain v England, 14 July 2024)", source_url: "https://github.com/statsbomb/open-data", pitch: { length: 120, width: 80, note: "StatsBomb units; every event is recorded with the acting team attacking left to right" }, teams, xi, stats, shots, subs, quarters, network, pressGrid, goals };
 mkdirSync(dirname(outF), { recursive: true });
 writeFileSync(outF, JSON.stringify(out));
 console.log(JSON.stringify({ teams, stats, subs: subs.length, goals: goals.map((g) => ({ scorer: g.scorer, clock: g.clock, assist: g.assist, frames: g.frames.length, seconds: g.seconds, chain: g.frames.map((f) => `${f.t}s ${f.type} ${f.player}`).join(" > ") })) }, null, 1));

@@ -84,6 +84,7 @@ never `L7` or `Â§3.1`.
 | `CLN` | the clone family - the reference videos' measured laws (cadence: how often something new appears, the longest wait), staged by clone-plan.js and drawn by CloneVideo.jsx, with its own legality | `scripts/lib/novelty.mjs` + `config/clone-grammar.json` + `scripts/local-audit.cjs --canvas-only` (clone branch) + `scripts/gate-clone-cadence.mjs` (per render - see 3.20) |
 | `RGR` | recovery regression - the synthetic multi-PNG render, its numbering and the editing-rule enforcement pins (2026-10-24). Tests and a read-only smoke workflow; nothing here gates the daily pipeline | `.github/workflows/recovery-smoke.yml`, `scripts/check-multi-png-render.mjs`, `scripts/__tests__/multi-png-render-sequence.test.js` (see section 3.21) |
 | `DIR` | director investigation follow-up (2026-12-02): reference discipline for Hidden Past / Rival Lines, spoken-vs-script opening integrity, and read-only reach analytics. Gates the long-form render job; does not touch the daily pipeline | `scripts/gate-reference-discipline.mjs`, `scripts/gate-opening.mjs`, `scripts/gate-stat-consistency.mjs`, `scripts/asr_opening.py`, `scripts/analytics/reach.mjs` (see section 3.22) |
+| `LYV` | pre-render layout validator for long-form episode specs (2026-12-03): box geometry rebuilt from the Remotion components' own numbers, checked before any shard renders. Separate from the older `LAY` rows, which describe the compiler-based layout system | `scripts/layout-validate.mjs` (see section 3.23) |
 
 ---
 
@@ -3172,6 +3173,29 @@ Defects these encode: DIR-01..03 - Hidden Past's style was set by conflicting co
 Known limits: DIR-04 compares words, not each word's timing, and cannot tell a misheard word from a missing one (one miss allowed). DIR-05 takes the title as the definition of the subject. Neither gate covers Shorts (`platform/shorts-sx`). DIR-01 reads names in comments and SOURCES; a reference copied without being named is not seen. As of this change `rival-lines-home-advantage` and `hidden-past-kaliningrad` FAIL DIR-05 and will turn the render job red until their openings are rewritten; artifacts still upload. The root cause of the missing words in `2fpY-wOByro` was the voice stage's lead trim (GitHub run 46961949393): the recogniser wrote the opening figure as digits ("45 .6 %"), the aligner could not match them to the spelled-out script words, and `lead_cut` removed the first 2.09 s; it is fixed in `src/utils/tts_gemini.py` (number-aware alignment plus a lead guard) and covered by `scripts/__tests__/tts-opening-figure.test.js`; the audio-level proof is `scripts/diag_opening_trace.py` on GitHub. DIR-06 limits: it compares the figure the count SETTLES on with the script, not the frames on the way (a count-up shows a lower number until it settles; the stills workflow renders a stat-timeline of frames for the eye), and it does not know when the narrator says the figure, so a card that settles after the words (the H01 card settles at frame 55, 1.83 s, as "percent" starts at about 1.74 s) is not flagged. It reads `ixstat` scenes only; figures in `ixdots` labels, thumbnails and callouts are not covered.
 
 Reach analytics (not a gate): `scripts/analytics/reach.mjs` requests impressions, CTR, traffic sources and subscribers lost, read-only; anything the API refuses is recorded under `unavailable` with its message and never estimated. See `docs/analytics/READ-ONLY-METRICS.md` and `docs/analytics/STUDIO-SWIPE-AWAY.md`.
+
+## 3.23 `LYV` - pre-render layout validator (2026-12-03)
+
+`node scripts/layout-validate.mjs <episode-slug>` loads an episode spec and, per scene, rebuilds the element boxes from the same pixel numbers the Remotion components use, then reports problems before any render. Exit code 1 on any FAIL. It is a pre-render check, not a replacement for looking at rendered frames.
+
+| ID | Check | Severity |
+|---|---|---|
+| `LYV-01` | An element lies outside the 1920x1080 canvas (text, row, card, badge) | FAIL |
+| `LYV-02` | An element is inside the 48 px safe margin, or a text line is wider than its slot | WARN / FAIL |
+| `LYV-03` | Two elements collide: label/label, label/tag, label/point, caption/date stamp, title/badge, timeline box/box, score/badge | FAIL (WARN when only box edges touch) |
+| `LYV-04` | A map label sits over a map point | WARN |
+| `LYV-05` | Text below the minimum size (credit and attribution lines are 16-17 px in the shared components) | WARN |
+| `LYV-06` | Text wraps to more lines than the slot allows, or a stack is taller than the canvas | FAIL |
+| `LYV-07` | A caption source line may wrap | WARN |
+| `LYV-09` | A beat has no scene, or a chart row has no data | FAIL |
+| `LYV-10` | A referenced image file does not exist | FAIL |
+| `LYV-11` | An image is used more than twice in one episode | WARN |
+
+Scene types covered: Hidden Past `map`, `footage`, `figures`; Rival Lines `number`, `scorecard`, `photo`, `bars`, `timeline`, `sub` in full, and the pitch scenes (`formation`, `network`, `press`, `shots`, `sequence`) for their callout and credit line only, reported as PARTIAL. Any other scene type is reported as UNCHECKED, never as passing.
+
+Known limits: no font is loaded, so text widths are estimates from average glyph advances (rounded up on purpose); boxes within about 8 % of a limit are WARN. The pitch scenes use a 3D camera, so whether a callout covers pitch evidence is not checked. Run against the already-published Rival Lines Euro 2024 episode the rules produce 8 FAIL, so they are strict; the earlier episode was not changed. This is a different set of IDs from the older `LAY` rows, which stay as written.
+
+---
 
 ---
 
