@@ -1,0 +1,27 @@
+{
+ "id": "45",
+ "note": "Own measurement, not a news item. Every number comes from data/longform/ai-tested/consistency-2026-12.json (question id 'reverse'), produced by scripts/ai-consistency-test.mjs in GitHub Actions run 47221594144 on 2026-12-03. Same run as the long-form 'We Asked 4 AI Models the Same Question 10 Times'. The cards are generated from that file by data/ai-tested/tests/make-cards-45.py, which asserts the counts.",
+ "sources": [
+  {
+   "url": "data/longform/ai-tested/consistency-2026-12.json",
+   "fetched": true,
+   "note": "Raw answers of every run. The question was sent one at a time to the Groq chat completions API with no system prompt and default sampling settings: 'Spell the word mountain backwards. Answer with only the reversed word.'"
+  },
+  {
+   "url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47221594144",
+   "fetched": true,
+   "note": "The Actions run that produced the file."
+  },
+  {
+   "url": "https://primer.style/octicons",
+   "fetched": true,
+   "note": "Octicons (MIT): alert, server, question, calendar. The check and x icons are drawn for this video."
+  }
+ ],
+ "facts": [
+  { "id": "f1", "claim": "qwen/qwen3.8-27b gave 0 correct answers in 10 runs, and 8 different spellings (tniatuom, naitnuom, tnainuom, tainuom x3, tnaeuom, tnaunom, tniatsuom, tniuonom).", "verbatim_support": "reverse question, model qwen/qwen3.8-27b: correct 0 of valid 10; make-cards-45.py asserts 0 correct and 8 distinct answers", "url": "data/longform/ai-tested/consistency-2026-12.json" },
+  { "id": "f2", "claim": "openai/gpt-oss-120b answered niatnuom in 10 of 10 runs.", "verbatim_support": "reverse question, model openai/gpt-oss-120b: correct 10 of valid 10", "url": "data/longform/ai-tested/consistency-2026-12.json" },
+  { "id": "f3", "claim": "'mountain' spelled backwards is 'niatnuom'.", "verbatim_support": "make-cards-45.py asserts word[::-1] == 'niatnuom' and equals the file's 'truth' field", "url": "data/longform/ai-tested/consistency-2026-12.json" }
+ ],
+ "limits": "One question, one provider, one day, ten runs per model. The result says Qwen3.8 27B did not spell 'mountain' backwards correctly on this day through this API. It says nothing about other words, other models or other settings, and the video says 'ten runs each, on Groq, on third December'. The same run included openai/gpt-oss-20b (9 of 10 correct) and allam-2-7b (0 of 10, ten different spellings); the video does not cover them. The wrong answers are real outputs; the video does not say why they happen."
+}
