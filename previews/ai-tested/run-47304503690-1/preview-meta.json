@@ -2,12 +2,10 @@
   "channel": "ai-tested",
   "production_run": "run-47304503690-1",
   "agent": "agent-ai-tested",
-  "stage": "voice_complete",
+  "stage": "visual_complete",
   "status": "ok",
-  "timestamp": "2026-12-04T09:16:31.779Z",
+  "timestamp": "2026-12-04T09:16:33.929Z",
   "branch": "preview/ai-tested-weekday",
   "commit": "43a2aadefe3e618f0c5e7bfb068076fa967942c4",
-  "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47304503690#artifacts",
-  "engine": "gemini:Sadaltager",
-  "wpm": 128.3
+  "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47304503690#artifacts"
 }
