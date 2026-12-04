@@ -1,0 +1,1104 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "objective": "Open on satellite imagery of the Angle, filled red, with the 49th parallel drawn across it",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          -94.95,
+          49.2
+        ],
+        "z": 9.6
+      },
+      "tag": "Minnesota, north of the 49th parallel",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "angle",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.5,
+          "keep": true,
+          "t": 0.3
+        },
+        {
+          "k": "line",
+          "coords": [
+            [
+              -97.4,
+              49
+            ],
+            [
+              -93.4,
+              49
+            ]
+          ],
+          "color": "#FFFFFF",
+          "width": 4,
+          "dash": [
+            3,
+            2
+          ],
+          "d": 1.6,
+          "t": 0.3,
+          "casing": false
+        },
+        {
+          "k": "label",
+          "at": [
+            -94.95,
+            49.2
+          ],
+          "text": "Northwest Angle",
+          "kind": "zone",
+          "t": 0.8,
+          "keep": false
+        },
+        {
+          "k": "label",
+          "at": [
+            -94.2,
+            49
+          ],
+          "text": "49th parallel",
+          "kind": "place",
+          "dy": 34,
+          "t": 1.2
+        }
+      ],
+      "from": 0,
+      "to": 120,
+      "start_s": 0,
+      "end_s": 4
+    },
+    {
+      "id": "s2",
+      "kind": "treaty",
+      "objective": "Pan to the whole Lake of the Woods, outlined, with the 1783 treaty tag",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          -94.6,
+          49.3
+        ],
+        "z": 8.4
+      },
+      "tag": "Treaty of Paris, 1783",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "lake",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.18,
+          "t": 0.3
+        },
+        {
+          "k": "label",
+          "at": [
+            -94.55,
+            49.3
+          ],
+          "text": "Lake of the Woods",
+          "kind": "water",
+          "t": 0.5
+        }
+      ],
+      "from": 120,
+      "to": 308,
+      "start_s": 4,
+      "end_s": 10.266666666666667
+    },
+    {
+      "id": "s3",
+      "kind": "oval",
+      "objective": "Schematic oval over the real lake outline, labelled as a schematic of the Mitchell Map's description",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          -94.6,
+          49.3
+        ],
+        "z": 8.2
+      },
+      "tag": "Mitchell Map: lake drawn roughly oval",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "lake",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.12,
+          "t": 0.1
+        },
+        {
+          "k": "line",
+          "coords": [
+            [
+              -93.9727016,
+              49.301641849999996
+            ],
+            [
+              -93.97506088718312,
+              49.331274802534196
+            ],
+            [
+              -93.98212079313242,
+              49.36068223040675
+            ],
+            [
+              -93.99382758770078,
+              49.38964032533485
+            ],
+            [
+              -94.01009217511273,
+              49.41792869873073
+            ],
+            [
+              -94.03079077203728,
+              49.44533205899183
+            ],
+            [
+              -94.05576584965364,
+              49.47164185
+            ],
+            [
+              -94.08482733254083,
+              49.496657838359354
+            ],
+            [
+              -94.11775404526624,
+              49.52018963729342
+            ],
+            [
+              -94.15429539566433,
+              49.54205815560342
+            ],
+            [
+              -94.19417328199434,
+              49.56209696066045
+            ],
+            [
+              -94.23708420946235,
+              49.58015354505825
+            ],
+            [
+              -94.2827016,
+              49.5960904872867
+            ],
+            [
+              -94.33067827772076,
+              49.60978649759246
+            ],
+            [
+              -94.38064911113808,
+              49.621137341067204
+            ],
+            [
+              -94.43223379203644,
+              49.63005663093828
+            ],
+            [
+              -94.4850397298465,
+              49.636476486024144
+            ],
+            [
+              -94.53866503949645,
+              49.64034804735119
+            ],
+            [
+              -94.5927016,
+              49.64164185
+            ],
+            [
+              -94.64673816050355,
+              49.64034804735119
+            ],
+            [
+              -94.70036347015349,
+              49.636476486024144
+            ],
+            [
+              -94.75316940796355,
+              49.63005663093828
+            ],
+            [
+              -94.80475408886191,
+              49.621137341067204
+            ],
+            [
+              -94.85472492227923,
+              49.60978649759246
+            ],
+            [
+              -94.9027016,
+              49.5960904872867
+            ],
+            [
+              -94.94831899053764,
+              49.58015354505825
+            ],
+            [
+              -94.99122991800566,
+              49.56209696066045
+            ],
+            [
+              -95.03110780433566,
+              49.54205815560342
+            ],
+            [
+              -95.06764915473376,
+              49.52018963729342
+            ],
+            [
+              -95.10057586745917,
+              49.496657838359354
+            ],
+            [
+              -95.12963735034636,
+              49.47164185
+            ],
+            [
+              -95.15461242796272,
+              49.44533205899183
+            ],
+            [
+              -95.17531102488726,
+              49.41792869873073
+            ],
+            [
+              -95.19157561229922,
+              49.38964032533485
+            ],
+            [
+              -95.20328240686757,
+              49.36068223040675
+            ],
+            [
+              -95.21034231281688,
+              49.331274802534196
+            ],
+            [
+              -95.2127016,
+              49.301641849999996
+            ],
+            [
+              -95.21034231281688,
+              49.272008897465795
+            ],
+            [
+              -95.20328240686757,
+              49.24260146959324
+            ],
+            [
+              -95.19157561229922,
+              49.21364337466514
+            ],
+            [
+              -95.17531102488726,
+              49.185355001269265
+            ],
+            [
+              -95.15461242796272,
+              49.15795164100816
+            ],
+            [
+              -95.12963735034634,
+              49.131641849999994
+            ],
+            [
+              -95.10057586745917,
+              49.10662586164064
+            ],
+            [
+              -95.06764915473376,
+              49.08309406270657
+            ],
+            [
+              -95.03110780433566,
+              49.06122554439657
+            ],
+            [
+              -94.99122991800566,
+              49.041186739339544
+            ],
+            [
+              -94.94831899053764,
+              49.02313015494174
+            ],
+            [
+              -94.9027016,
+              49.00719321271329
+            ],
+            [
+              -94.85472492227923,
+              48.99349720240753
+            ],
+            [
+              -94.80475408886191,
+              48.98214635893279
+            ],
+            [
+              -94.75316940796355,
+              48.973227069061714
+            ],
+            [
+              -94.70036347015349,
+              48.96680721397585
+            ],
+            [
+              -94.64673816050355,
+              48.9629356526488
+            ],
+            [
+              -94.5927016,
+              48.96164184999999
+            ],
+            [
+              -94.53866503949645,
+              48.9629356526488
+            ],
+            [
+              -94.4850397298465,
+              48.96680721397585
+            ],
+            [
+              -94.43223379203644,
+              48.973227069061714
+            ],
+            [
+              -94.38064911113808,
+              48.98214635893279
+            ],
+            [
+              -94.33067827772076,
+              48.99349720240753
+            ],
+            [
+              -94.2827016,
+              49.00719321271329
+            ],
+            [
+              -94.23708420946235,
+              49.02313015494174
+            ],
+            [
+              -94.19417328199434,
+              49.041186739339544
+            ],
+            [
+              -94.15429539566433,
+              49.06122554439657
+            ],
+            [
+              -94.11775404526624,
+              49.08309406270657
+            ],
+            [
+              -94.08482733254083,
+              49.10662586164064
+            ],
+            [
+              -94.05576584965365,
+              49.131641849999994
+            ],
+            [
+              -94.03079077203728,
+              49.15795164100816
+            ],
+            [
+              -94.01009217511273,
+              49.185355001269265
+            ],
+            [
+              -93.99382758770078,
+              49.21364337466514
+            ],
+            [
+              -93.98212079313242,
+              49.24260146959324
+            ],
+            [
+              -93.97506088718312,
+              49.272008897465795
+            ],
+            [
+              -93.9727016,
+              49.301641849999996
+            ]
+          ],
+          "color": "#FFD23F",
+          "width": 6,
+          "dash": [
+            2,
+            1.6
+          ],
+          "d": 1.4,
+          "t": 0.4,
+          "casing": false
+        },
+        {
+          "k": "label",
+          "at": [
+            -94.5927016,
+            49.701641849999994
+          ],
+          "text": "Schematic oval, not the map itself",
+          "kind": "place",
+          "t": 1
+        }
+      ],
+      "from": 308,
+      "to": 395,
+      "start_s": 10.266666666666667,
+      "end_s": 13.166666666666666
+    },
+    {
+      "id": "s4",
+      "kind": "itasca",
+      "objective": "The camera pulls south to Lake Itasca with a line back to the Angle",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          -95.1,
+          48.35
+        ],
+        "z": 7.2
+      },
+      "tag": "Lake Itasca: the Mississippi's source",
+      "overlays": [
+        {
+          "k": "point",
+          "at": [
+            -95.20722222,
+            47.21805556
+          ],
+          "color": "#FFD23F",
+          "pulse": true,
+          "t": 0.5
+        },
+        {
+          "k": "label",
+          "at": [
+            -95.20722222,
+            47.21805556
+          ],
+          "text": "Lake Itasca",
+          "kind": "place",
+          "dy": 44,
+          "t": 0.6
+        },
+        {
+          "k": "line",
+          "coords": [
+            [
+              -95.20722222,
+              47.21805556
+            ],
+            [
+              -95.1533889,
+              49.3844722
+            ]
+          ],
+          "color": "#FFD23F",
+          "width": 6,
+          "dash": [
+            2,
+            1.6
+          ],
+          "d": 1.6,
+          "t": 0.8,
+          "casing": false
+        },
+        {
+          "k": "label",
+          "at": [
+            -94.4,
+            49
+          ],
+          "text": "Lake of the Woods",
+          "kind": "water",
+          "t": 1
+        }
+      ],
+      "from": 395,
+      "to": 488,
+      "start_s": 13.166666666666666,
+      "end_s": 16.266666666666666
+    },
+    {
+      "id": "s5",
+      "kind": "fix",
+      "objective": "The 1818 line drawn due south then due west along the parallel",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          -95.4,
+          49.1
+        ],
+        "z": 8.6
+      },
+      "tag": "1818: due north or south, then due west",
+      "overlays": [
+        {
+          "k": "line",
+          "coords": [
+            [
+              -95.1533889,
+              49.3844722
+            ],
+            [
+              -95.1533889,
+              49
+            ],
+            [
+              -97.4,
+              49
+            ]
+          ],
+          "color": "#E5484D",
+          "width": 8,
+          "d": 2,
+          "t": 0.3,
+          "keep": true
+        },
+        {
+          "k": "line",
+          "coords": [
+            [
+              -97.4,
+              49
+            ],
+            [
+              -93.4,
+              49
+            ]
+          ],
+          "color": "#FFFFFF",
+          "width": 4,
+          "dash": [
+            3,
+            2
+          ],
+          "d": 1.2,
+          "t": 0.2,
+          "casing": false
+        },
+        {
+          "k": "label",
+          "at": [
+            -96,
+            49
+          ],
+          "text": "49th parallel",
+          "kind": "place",
+          "dy": 34,
+          "t": 1
+        }
+      ],
+      "from": 488,
+      "to": 628,
+      "start_s": 16.266666666666666,
+      "end_s": 20.933333333333334
+    },
+    {
+      "id": "s6",
+      "kind": "cut",
+      "objective": "The piece cut off east of the line fills red",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          -95,
+          49.2
+        ],
+        "z": 9.4
+      },
+      "tag": "1842: the line is confirmed",
+      "overlays": [
+        {
+          "k": "label",
+          "at": [
+            -94.93,
+            49.2
+          ],
+          "text": "Cut off",
+          "kind": "zone",
+          "t": 0.6
+        }
+      ],
+      "from": 628,
+      "to": 709,
+      "start_s": 20.933333333333334,
+      "end_s": 23.633333333333333
+    },
+    {
+      "id": "s7",
+      "kind": "pop",
+      "objective": "Population and trust-land share over the Angle",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          -94.95,
+          49.2
+        ],
+        "z": 9.9
+      },
+      "tag": "Northwest Angle today",
+      "stat": {
+        "color": "#E5484D",
+        "t": 0.5,
+        "rows": [
+          {
+            "value": "149",
+            "label": "people, 2020 census"
+          },
+          {
+            "value": "70%",
+            "label": "of the land held in trust by the Red Lake Indian Reservation",
+            "bar": 0.7
+          }
+        ],
+        "source": "Source: Wikipedia, Northwest Angle"
+      },
+      "from": 709,
+      "to": 804,
+      "start_s": 23.633333333333333,
+      "end_s": 26.8
+    },
+    {
+      "id": "s8",
+      "kind": "close",
+      "objective": "Pull back to the whole lake with the final line, then the question",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          -94.9,
+          49.1
+        ],
+        "z": 8.3
+      },
+      "tag": "Would you have moved the line?",
+      "overlays": [],
+      "from": 804,
+      "to": 926,
+      "start_s": 26.8,
+      "end_s": 30.866666666666667
+    }
+  ],
+  "captions": [
+    {
+      "text": "This part of Minnesota sits",
+      "from": 0,
+      "to": 65,
+      "words": [
+        {
+          "text": "This",
+          "from": 0
+        },
+        {
+          "text": "part",
+          "from": 13
+        },
+        {
+          "text": "of",
+          "from": 24
+        },
+        {
+          "text": "Minnesota",
+          "from": 30
+        },
+        {
+          "text": "sits",
+          "from": 40
+        }
+      ]
+    },
+    {
+      "text": "north of the border",
+      "from": 65,
+      "to": 103,
+      "words": [
+        {
+          "text": "north",
+          "from": 65
+        },
+        {
+          "text": "of",
+          "from": 79
+        },
+        {
+          "text": "the",
+          "from": 89
+        },
+        {
+          "text": "border",
+          "from": 92
+        }
+      ]
+    },
+    {
+      "text": "The 1783 treaty ran the",
+      "from": 120,
+      "to": 191,
+      "words": [
+        {
+          "text": "The",
+          "from": 120
+        },
+        {
+          "text": "1783",
+          "from": 121
+        },
+        {
+          "text": "treaty",
+          "from": 148
+        },
+        {
+          "text": "ran",
+          "from": 169
+        },
+        {
+          "text": "the",
+          "from": 182
+        }
+      ]
+    },
+    {
+      "text": "line to the northwesternmost point",
+      "from": 191,
+      "to": 254,
+      "words": [
+        {
+          "text": "line",
+          "from": 191
+        },
+        {
+          "text": "to",
+          "from": 200
+        },
+        {
+          "text": "the",
+          "from": 210
+        },
+        {
+          "text": "northwesternmost",
+          "from": 213
+        },
+        {
+          "text": "point",
+          "from": 243
+        }
+      ]
+    },
+    {
+      "text": "of the Lake of the",
+      "from": 254,
+      "to": 283,
+      "words": [
+        {
+          "text": "of",
+          "from": 254
+        },
+        {
+          "text": "the",
+          "from": 265
+        },
+        {
+          "text": "Lake",
+          "from": 269
+        },
+        {
+          "text": "of",
+          "from": 274
+        },
+        {
+          "text": "the",
+          "from": 279
+        }
+      ]
+    },
+    {
+      "text": "Woods",
+      "from": 283,
+      "to": 293,
+      "words": [
+        {
+          "text": "Woods",
+          "from": 283
+        }
+      ]
+    },
+    {
+      "text": "Their map drew the lake",
+      "from": 308,
+      "to": 350,
+      "words": [
+        {
+          "text": "Their",
+          "from": 308
+        },
+        {
+          "text": "map",
+          "from": 316
+        },
+        {
+          "text": "drew",
+          "from": 323
+        },
+        {
+          "text": "the",
+          "from": 337
+        },
+        {
+          "text": "lake",
+          "from": 343
+        }
+      ]
+    },
+    {
+      "text": "roughly oval",
+      "from": 350,
+      "to": 379,
+      "words": [
+        {
+          "text": "roughly",
+          "from": 350
+        },
+        {
+          "text": "oval",
+          "from": 365
+        }
+      ]
+    },
+    {
+      "text": "Lake Itasca lies almost due",
+      "from": 395,
+      "to": 458,
+      "words": [
+        {
+          "text": "Lake",
+          "from": 395
+        },
+        {
+          "text": "Itasca",
+          "from": 400
+        },
+        {
+          "text": "lies",
+          "from": 416
+        },
+        {
+          "text": "almost",
+          "from": 433
+        },
+        {
+          "text": "due",
+          "from": 448
+        }
+      ]
+    },
+    {
+      "text": "south",
+      "from": 458,
+      "to": 472,
+      "words": [
+        {
+          "text": "south",
+          "from": 458
+        }
+      ]
+    },
+    {
+      "text": "In 1818 the line was",
+      "from": 488,
+      "to": 547,
+      "words": [
+        {
+          "text": "In",
+          "from": 488
+        },
+        {
+          "text": "1818",
+          "from": 492
+        },
+        {
+          "text": "the",
+          "from": 529
+        },
+        {
+          "text": "line",
+          "from": 534
+        },
+        {
+          "text": "was",
+          "from": 541
+        }
+      ]
+    },
+    {
+      "text": "corrected to the 49th parallel",
+      "from": 547,
+      "to": 606,
+      "words": [
+        {
+          "text": "corrected",
+          "from": 547
+        },
+        {
+          "text": "to",
+          "from": 559
+        },
+        {
+          "text": "the",
+          "from": 571
+        },
+        {
+          "text": "49th",
+          "from": 574
+        },
+        {
+          "text": "parallel",
+          "from": 596
+        }
+      ]
+    },
+    {
+      "text": "The 1842 treaty confirmed it",
+      "from": 628,
+      "to": 697,
+      "words": [
+        {
+          "text": "The",
+          "from": 628
+        },
+        {
+          "text": "1842",
+          "from": 629
+        },
+        {
+          "text": "treaty",
+          "from": 649
+        },
+        {
+          "text": "confirmed",
+          "from": 670
+        },
+        {
+          "text": "it",
+          "from": 680
+        }
+      ]
+    },
+    {
+      "text": "Today",
+      "from": 709,
+      "to": 719,
+      "words": [
+        {
+          "text": "Today",
+          "from": 709
+        }
+      ]
+    },
+    {
+      "text": "149 people live there",
+      "from": 730,
+      "to": 791,
+      "words": [
+        {
+          "text": "149",
+          "from": 730
+        },
+        {
+          "text": "people",
+          "from": 743
+        },
+        {
+          "text": "live",
+          "from": 774
+        },
+        {
+          "text": "there",
+          "from": 781
+        }
+      ]
+    },
+    {
+      "text": "The line is still on",
+      "from": 804,
+      "to": 835,
+      "words": [
+        {
+          "text": "The",
+          "from": 804
+        },
+        {
+          "text": "line",
+          "from": 808
+        },
+        {
+          "text": "is",
+          "from": 815
+        },
+        {
+          "text": "still",
+          "from": 820
+        },
+        {
+          "text": "on",
+          "from": 829
+        }
+      ]
+    },
+    {
+      "text": "the map today",
+      "from": 835,
+      "to": 856,
+      "words": [
+        {
+          "text": "the",
+          "from": 835
+        },
+        {
+          "text": "map",
+          "from": 839
+        },
+        {
+          "text": "today",
+          "from": 844
+        }
+      ]
+    },
+    {
+      "text": "Would you have moved it",
+      "from": 866,
+      "to": 904,
+      "words": [
+        {
+          "text": "Would",
+          "from": 866
+        },
+        {
+          "text": "you",
+          "from": 878
+        },
+        {
+          "text": "have",
+          "from": 884
+        },
+        {
+          "text": "moved",
+          "from": 890
+        },
+        {
+          "text": "it",
+          "from": 895
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 926,
+  "duration_s": 30.866666666666667
+}
