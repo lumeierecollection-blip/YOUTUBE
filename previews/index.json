@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-04T00:02:13.679Z",
+  "rebuilt_at": "2026-12-04T00:02:15.553Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -118,9 +118,9 @@
     {
       "key": "hidden-past",
       "agent": "agent-hidden-past",
-      "stage": "research_complete",
+      "stage": "blueprint_complete",
       "status": "ok",
-      "at": "2026-12-04T00:02:13.331Z",
+      "at": "2026-12-04T00:02:15.237Z",
       "branch": "preview/hidden-past-hans-island",
       "commit": "d3c1ad77",
       "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47232366207#artifacts)",
@@ -131,7 +131,7 @@
       "plan": "",
       "qa": "",
       "blocker": "",
-      "lastOk": "2026-12-04T00:02:13.331Z",
+      "lastOk": "2026-12-04T00:02:15.237Z",
       "run": "run-47232366207-1"
     },
     {
