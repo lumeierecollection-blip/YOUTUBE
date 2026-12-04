@@ -2,11 +2,12 @@
   "channel": "rival-lines",
   "production_run": "run-47289791080-1",
   "agent": "agent-rival-lines",
-  "stage": "script_approved",
-  "status": "pending",
-  "timestamp": "2026-12-04T07:33:28.381Z",
+  "stage": "voice_complete",
+  "status": "ok",
+  "timestamp": "2026-12-04T07:33:44.559Z",
   "branch": "preview/rival-lines-netherlands-argentina",
   "commit": "6aa485e797fa72c8efc29fcc60057e7d08eb526a",
   "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47289791080#artifacts",
-  "note": "not reviewed by the engine critic"
+  "engine": "gemini:Rasalgethi",
+  "wpm": 142.3
 }
