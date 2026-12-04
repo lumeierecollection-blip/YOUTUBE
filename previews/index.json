@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-04T11:32:39.853Z",
+  "rebuilt_at": "2026-12-04T11:33:18.571Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -42,21 +42,21 @@
     {
       "key": "ai-tested",
       "agent": "agent-ai-tested",
-      "stage": "finished",
-      "status": "ok",
-      "at": "2026-12-04T09:18:33.294Z",
+      "stage": "started",
+      "status": "running",
+      "at": "2026-12-04T11:32:51.389Z",
       "branch": "preview/ai-tested-weekday",
-      "commit": "43a2aade",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47304503690#artifacts)",
-      "sheet": "[contact-sheet.jpg](ai-tested/run-47304503690-1/contact-sheet.jpg)",
-      "scenes": "[scene-s1.jpg](ai-tested/run-47304503690-1/scene-s1.jpg) [scene-s2.jpg](ai-tested/run-47304503690-1/scene-s2.jpg) [scene-s3.jpg](ai-tested/run-47304503690-1/scene-s3.jpg) [scene-s4.jpg](ai-tested/run-47304503690-1/scene-s4.jpg)",
+      "commit": "e069cc75",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47325919037#artifacts)",
+      "sheet": "",
+      "scenes": "",
       "voice": "",
       "script": "",
-      "plan": "[scene-plan.json](ai-tested/run-47304503690-1/scene-plan.json)",
-      "qa": "[qa-report.json](ai-tested/run-47304503690-1/qa-report.json)",
+      "plan": "",
+      "qa": "",
       "blocker": "",
       "lastOk": "2026-12-04T09:18:33.294Z",
-      "run": "run-47304503690-1"
+      "run": "run-47325919037-1"
     },
     {
       "key": "court-and-spotlight",
