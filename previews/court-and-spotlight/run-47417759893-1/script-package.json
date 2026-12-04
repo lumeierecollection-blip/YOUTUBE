@@ -1,0 +1,98 @@
+{
+  "channel": "court-and-spotlight",
+  "production_run": "run-47417759893-1",
+  "topic": "The FTC's allegation about nearly three million OkCupid photos",
+  "format": "short",
+  "sentences": [
+    {
+      "text": "The FTC alleges a dating app gave a third party access to nearly three million user photos.",
+      "scene": 0,
+      "claim_ids": [
+        "O1"
+      ]
+    },
+    {
+      "text": "The app is OkCupid, and the FTC says it had told users it would not share their personal information except as its privacy policy described.",
+      "scene": 1,
+      "claim_ids": [
+        "O2"
+      ]
+    },
+    {
+      "text": "The FTC alleges the access came with no formal or contractual restrictions on how the information could be used.",
+      "scene": 2,
+      "claim_ids": [
+        "O1"
+      ]
+    },
+    {
+      "text": "Under a proposed settlement, OkCupid and Match are prohibited from misrepresenting their privacy policies.",
+      "scene": 3,
+      "claim_ids": [
+        "O3"
+      ]
+    },
+    {
+      "text": "The release describes prohibitions, not a payment.",
+      "scene": 3,
+      "claim_ids": [
+        "O3"
+      ]
+    },
+    {
+      "text": "An order like this has the force of law only once a judge approves it.",
+      "scene": 3,
+      "claim_ids": [
+        "O4"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "ftc-okcupid",
+      "url": "https://www.ftc.gov/news-events/news/press-releases/2026/03/ftc-takes-action-against-match-okcupid-deceiving-users-sharing-personal-data-third-party",
+      "published": "2026-03-30",
+      "title": "FTC Takes Action Against Match and OkCupid for Deceiving Users by Sharing Personal Data with Third Party, Federal Trade Commission press release",
+      "licence": "US government work, public record"
+    }
+  ],
+  "claims": [
+    {
+      "source_id": "ftc-okcupid",
+      "source_url": "https://www.ftc.gov/news-events/news/press-releases/2026/03/ftc-takes-action-against-match-okcupid-deceiving-users-sharing-personal-data-third-party",
+      "published": "2026-03-30",
+      "claim_id": "O1",
+      "claim": "The FTC alleged OkCupid gave a third party access to nearly three million user photos, plus location and other information, without formal or contractual restrictions.",
+      "excerpt": "OkCupid provided the third party with access to nearly three million OkCupid user photos as well as location and other information without placing any formal or contractual restrictions on how the information could be used, the FTC alleged."
+    },
+    {
+      "source_id": "ftc-okcupid",
+      "source_url": "https://www.ftc.gov/news-events/news/press-releases/2026/03/ftc-takes-action-against-match-okcupid-deceiving-users-sharing-personal-data-third-party",
+      "published": "2026-03-30",
+      "claim_id": "O2",
+      "claim": "As alleged, OkCupid told consumers it does not share their personal information except as its Privacy Policy indicates or when it informs them and lets them opt out.",
+      "excerpt": "As alleged in the complaint, OkCupid told consumers that it doesn’t share “your personal information with others except as indicated in this Privacy Policy or when we inform you and give you an opportunity to opt out of having your personal information shared.”"
+    },
+    {
+      "source_id": "ftc-okcupid",
+      "source_url": "https://www.ftc.gov/news-events/news/press-releases/2026/03/ftc-takes-action-against-match-okcupid-deceiving-users-sharing-personal-data-third-party",
+      "published": "2026-03-30",
+      "claim_id": "O3",
+      "claim": "As part of a settlement, OkCupid and Match Group Americas will be prohibited from misrepresenting its privacy policies, and the release describes prohibitions rather than a payment.",
+      "excerpt": "As part of a settlement, OkCupid, operated by Dallas-based Humor Rainbow, Inc., and Match Group Americas, which provides services for Humor Rainbow, will be prohibited from misrepresenting its privacy policies."
+    },
+    {
+      "source_id": "ftc-okcupid",
+      "source_url": "https://www.ftc.gov/news-events/news/press-releases/2026/03/ftc-takes-action-against-match-okcupid-deceiving-users-sharing-personal-data-third-party",
+      "published": "2026-03-30",
+      "claim_id": "O4",
+      "claim": "Stipulated final orders have the force of law when approved and signed by the District Court judge.",
+      "excerpt": "Stipulated final orders have the force of law when approved and signed by the District Court judge."
+    }
+  ],
+  "quality_report": {
+    "approved_by": "not reviewed by the engine critic",
+    "written_by": "written directly on the owner's instruction from fetched sources",
+    "independent_provider": false
+  }
+}
