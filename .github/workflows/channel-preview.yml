@@ -256,6 +256,7 @@ jobs:
           REMOTION_CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
           EDITOR_ENGINE: "1"
           RENDER_CONCURRENCY: '4'
+          PREVIEW_SCALE: ${{ endsWith(github.ref_name, '--half') && '0.5' || '1' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
