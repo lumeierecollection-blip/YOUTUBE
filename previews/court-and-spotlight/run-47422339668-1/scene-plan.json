@@ -1,0 +1,64 @@
+{
+  "channel": "court-and-spotlight",
+  "production_run": "run-47422339668-1",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "The FTC alleges a dating app gave a third party access to nearly three million user photos.",
+      "main_point": "State the number and the object on frame one",
+      "visual_objective": "State the number and the object on frame one",
+      "treatment": "payoff-first amount",
+      "background": "white",
+      "skill": "remotion",
+      "claim_ids": [
+        "O1"
+      ],
+      "start_s": 0,
+      "end_s": 7.166666666666667
+    },
+    {
+      "scene_id": "s2",
+      "narration": "The app is OkCupid, and the FTC says it had told users it would not share their personal information except as its privacy policy described.",
+      "main_point": "Show the promise as the FTC quotes it",
+      "visual_objective": "Show the promise as the FTC quotes it",
+      "treatment": "source card, the privacy promise highlighted",
+      "background": "white",
+      "skill": "remotion",
+      "claim_ids": [
+        "O2"
+      ],
+      "start_s": 7.166666666666667,
+      "end_s": 16.2
+    },
+    {
+      "scene_id": "s3",
+      "narration": "The FTC alleges the access came with no formal or contractual restrictions on how the information could be used.",
+      "main_point": "Show the allegation in the release's own words",
+      "visual_objective": "Show the allegation in the release's own words",
+      "treatment": "source card, the access highlighted",
+      "background": "white",
+      "skill": "remotion",
+      "claim_ids": [
+        "O1"
+      ],
+      "start_s": 16.2,
+      "end_s": 23.266666666666666
+    },
+    {
+      "scene_id": "s4",
+      "narration": "Under a proposed settlement, OkCupid and Match are prohibited from misrepresenting their privacy policies. The release describes prohibitions, not a payment. An order like this has the force of law only once a judge approves it.",
+      "main_point": "State the settlement terms and their limit",
+      "visual_objective": "State the settlement terms and their limit",
+      "treatment": "status ledger",
+      "background": "white",
+      "skill": "remotion",
+      "claim_ids": [
+        "O3",
+        "O4"
+      ],
+      "start_s": 23.266666666666666,
+      "end_s": 36.8
+    }
+  ]
+}
