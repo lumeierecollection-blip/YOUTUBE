@@ -1,0 +1,682 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "treatment": "drawn-map-with-country-stamps",
+      "objective": "Open on the offer over a drawn Natural Earth map of Mexico and the United States with a stamp naming the three states",
+      "background": "paper panel in saturated frame",
+      "from": 0,
+      "to": 187,
+      "start_s": 0,
+      "end_s": 6.233333333333333
+    },
+    {
+      "id": "s2",
+      "kind": "scan",
+      "treatment": "sticker-scan-with-title",
+      "objective": "The NARA copy of the telegram, captioned as the copy received in Mexico",
+      "background": "paper panel in saturated frame",
+      "from": 187,
+      "to": 345,
+      "start_s": 6.233333333333333,
+      "end_s": 11.5
+    },
+    {
+      "id": "s3",
+      "kind": "room",
+      "treatment": "sticker-scan-with-stamp",
+      "objective": "Room 40 over the handwritten code-group decode",
+      "background": "paper panel in saturated frame",
+      "from": 345,
+      "to": 497,
+      "start_s": 11.5,
+      "end_s": 16.566666666666666
+    },
+    {
+      "id": "s4",
+      "kind": "pub",
+      "treatment": "giant-date-with-cartoon",
+      "objective": "Giant 1 March with the 17 March 1917 cartoon",
+      "background": "paper panel in saturated frame",
+      "from": 497,
+      "to": 625,
+      "start_s": 16.566666666666666,
+      "end_s": 20.833333333333332
+    },
+    {
+      "id": "s5",
+      "kind": "admit",
+      "treatment": "giant-date-with-portrait-and-quote-slip",
+      "objective": "Giant 3 March with the portrait and Zimmermann's own words on a slip",
+      "background": "paper panel in saturated frame",
+      "from": 625,
+      "to": 755,
+      "start_s": 20.833333333333332,
+      "end_s": 25.166666666666668
+    },
+    {
+      "id": "s6",
+      "kind": "war",
+      "treatment": "giant-date-with-cartoon",
+      "objective": "Giant 6 April with the Berryman cartoon, captioned March 1917",
+      "background": "paper panel in saturated frame",
+      "from": 755,
+      "to": 890,
+      "start_s": 25.166666666666668,
+      "end_s": 29.666666666666668
+    },
+    {
+      "id": "s7",
+      "kind": "mex",
+      "treatment": "drawn-map-with-stamp",
+      "objective": "Zoomed Mexico and US map with the verdict stamp",
+      "background": "paper panel in saturated frame",
+      "from": 890,
+      "to": 1010,
+      "start_s": 29.666666666666668,
+      "end_s": 33.666666666666664
+    },
+    {
+      "id": "s8",
+      "kind": "answer",
+      "treatment": "title-with-scan",
+      "objective": "Signals intelligence line over the decrypted translation",
+      "background": "paper panel in saturated frame",
+      "from": 1010,
+      "to": 1141,
+      "start_s": 33.666666666666664,
+      "end_s": 38.03333333333333
+    },
+    {
+      "id": "s9",
+      "kind": "outro",
+      "treatment": "drawn-map-with-cta-stamp",
+      "objective": "Return to the opening map with the pointer to the channel, so a replay loops",
+      "background": "paper panel in saturated frame",
+      "from": 1141,
+      "to": 1189,
+      "start_s": 38.03333333333333,
+      "end_s": 39.63333333333333
+    }
+  ],
+  "captions": [
+    {
+      "text": "In 1917",
+      "from": 0,
+      "to": 35,
+      "words": [
+        {
+          "text": "In",
+          "from": 0
+        },
+        {
+          "text": "1917",
+          "from": 10
+        }
+      ]
+    },
+    {
+      "text": "Germany secretly offered Mexico Texas",
+      "from": 50,
+      "to": 125,
+      "words": [
+        {
+          "text": "Germany",
+          "from": 50
+        },
+        {
+          "text": "secretly",
+          "from": 63
+        },
+        {
+          "text": "offered",
+          "from": 76
+        },
+        {
+          "text": "Mexico",
+          "from": 90
+        },
+        {
+          "text": "Texas",
+          "from": 113
+        }
+      ]
+    },
+    {
+      "text": "Arizona",
+      "from": 133,
+      "to": 143,
+      "words": [
+        {
+          "text": "Arizona",
+          "from": 133
+        }
+      ]
+    },
+    {
+      "text": "and New Mexico",
+      "from": 153,
+      "to": 172,
+      "words": [
+        {
+          "text": "and",
+          "from": 153
+        },
+        {
+          "text": "New",
+          "from": 154
+        },
+        {
+          "text": "Mexico",
+          "from": 159
+        }
+      ]
+    },
+    {
+      "text": "It was a coded telegram",
+      "from": 187,
+      "to": 216,
+      "words": [
+        {
+          "text": "It",
+          "from": 187
+        },
+        {
+          "text": "was",
+          "from": 190
+        },
+        {
+          "text": "a",
+          "from": 192
+        },
+        {
+          "text": "coded",
+          "from": 195
+        },
+        {
+          "text": "telegram",
+          "from": 202
+        }
+      ]
+    },
+    {
+      "text": "from Arthur Zimmermann",
+      "from": 216,
+      "to": 248,
+      "words": [
+        {
+          "text": "from",
+          "from": 216
+        },
+        {
+          "text": "Arthur",
+          "from": 224
+        },
+        {
+          "text": "Zimmermann",
+          "from": 231
+        }
+      ]
+    },
+    {
+      "text": "sent on 17 January 1917",
+      "from": 260,
+      "to": 311,
+      "words": [
+        {
+          "text": "sent",
+          "from": 260
+        },
+        {
+          "text": "on",
+          "from": 262
+        },
+        {
+          "text": "17",
+          "from": 268
+        },
+        {
+          "text": "January",
+          "from": 277
+        },
+        {
+          "text": "1917",
+          "from": 296
+        }
+      ]
+    },
+    {
+      "text": "British intelligence intercepted it and",
+      "from": 345,
+      "to": 405,
+      "words": [
+        {
+          "text": "British",
+          "from": 345
+        },
+        {
+          "text": "intelligence",
+          "from": 354
+        },
+        {
+          "text": "intercepted",
+          "from": 364
+        },
+        {
+          "text": "it",
+          "from": 381
+        },
+        {
+          "text": "and",
+          "from": 402
+        }
+      ]
+    },
+    {
+      "text": "Room 40 had partly decoded",
+      "from": 405,
+      "to": 451,
+      "words": [
+        {
+          "text": "Room",
+          "from": 405
+        },
+        {
+          "text": "40",
+          "from": 410
+        },
+        {
+          "text": "had",
+          "from": 421
+        },
+        {
+          "text": "partly",
+          "from": 428
+        },
+        {
+          "text": "decoded",
+          "from": 436
+        }
+      ]
+    },
+    {
+      "text": "it by the next day",
+      "from": 451,
+      "to": 482,
+      "words": [
+        {
+          "text": "it",
+          "from": 451
+        },
+        {
+          "text": "by",
+          "from": 455
+        },
+        {
+          "text": "the",
+          "from": 460
+        },
+        {
+          "text": "next",
+          "from": 464
+        },
+        {
+          "text": "day",
+          "from": 470
+        }
+      ]
+    },
+    {
+      "text": "President Wilson wanted to publish",
+      "from": 497,
+      "to": 538,
+      "words": [
+        {
+          "text": "President",
+          "from": 497
+        },
+        {
+          "text": "Wilson",
+          "from": 506
+        },
+        {
+          "text": "wanted",
+          "from": 513
+        },
+        {
+          "text": "to",
+          "from": 524
+        },
+        {
+          "text": "publish",
+          "from": 529
+        }
+      ]
+    },
+    {
+      "text": "it at once",
+      "from": 538,
+      "to": 559,
+      "words": [
+        {
+          "text": "it",
+          "from": 538
+        },
+        {
+          "text": "at",
+          "from": 543
+        },
+        {
+          "text": "once",
+          "from": 547
+        }
+      ]
+    },
+    {
+      "text": "but waited until 1 March",
+      "from": 568,
+      "to": 611,
+      "words": [
+        {
+          "text": "but",
+          "from": 568
+        },
+        {
+          "text": "waited",
+          "from": 571
+        },
+        {
+          "text": "until",
+          "from": 578
+        },
+        {
+          "text": "1",
+          "from": 588
+        },
+        {
+          "text": "March",
+          "from": 599
+        }
+      ]
+    },
+    {
+      "text": "On 3 March Zimmermann himself",
+      "from": 625,
+      "to": 683,
+      "words": [
+        {
+          "text": "On",
+          "from": 625
+        },
+        {
+          "text": "3",
+          "from": 633
+        },
+        {
+          "text": "March",
+          "from": 640
+        },
+        {
+          "text": "Zimmermann",
+          "from": 647
+        },
+        {
+          "text": "himself",
+          "from": 666
+        }
+      ]
+    },
+    {
+      "text": "admitted that the telegram was",
+      "from": 683,
+      "to": 724,
+      "words": [
+        {
+          "text": "admitted",
+          "from": 683
+        },
+        {
+          "text": "that",
+          "from": 694
+        },
+        {
+          "text": "the",
+          "from": 701
+        },
+        {
+          "text": "telegram",
+          "from": 704
+        },
+        {
+          "text": "was",
+          "from": 715
+        }
+      ]
+    },
+    {
+      "text": "genuine",
+      "from": 724,
+      "to": 737,
+      "words": [
+        {
+          "text": "genuine",
+          "from": 724
+        }
+      ]
+    },
+    {
+      "text": "On 6 April 1917",
+      "from": 755,
+      "to": 800,
+      "words": [
+        {
+          "text": "On",
+          "from": 755
+        },
+        {
+          "text": "6",
+          "from": 759
+        },
+        {
+          "text": "April",
+          "from": 764
+        },
+        {
+          "text": "1917",
+          "from": 777
+        }
+      ]
+    },
+    {
+      "text": "Congress voted to declare war",
+      "from": 814,
+      "to": 856,
+      "words": [
+        {
+          "text": "Congress",
+          "from": 814
+        },
+        {
+          "text": "voted",
+          "from": 821
+        },
+        {
+          "text": "to",
+          "from": 831
+        },
+        {
+          "text": "declare",
+          "from": 838
+        },
+        {
+          "text": "war",
+          "from": 846
+        }
+      ]
+    },
+    {
+      "text": "on Germany",
+      "from": 856,
+      "to": 876,
+      "words": [
+        {
+          "text": "on",
+          "from": 856
+        },
+        {
+          "text": "Germany",
+          "from": 866
+        }
+      ]
+    },
+    {
+      "text": "Mexico's generals had judged such",
+      "from": 890,
+      "to": 940,
+      "words": [
+        {
+          "text": "Mexico's",
+          "from": 890
+        },
+        {
+          "text": "generals",
+          "from": 908
+        },
+        {
+          "text": "had",
+          "from": 916
+        },
+        {
+          "text": "judged",
+          "from": 925
+        },
+        {
+          "text": "such",
+          "from": 930
+        }
+      ]
+    },
+    {
+      "text": "a war against America unwinnable",
+      "from": 940,
+      "to": 996,
+      "words": [
+        {
+          "text": "a",
+          "from": 940
+        },
+        {
+          "text": "war",
+          "from": 943
+        },
+        {
+          "text": "against",
+          "from": 949
+        },
+        {
+          "text": "America",
+          "from": 956
+        },
+        {
+          "text": "unwinnable",
+          "from": 971
+        }
+      ]
+    },
+    {
+      "text": "The decryption is called Britain's",
+      "from": 1010,
+      "to": 1051,
+      "words": [
+        {
+          "text": "The",
+          "from": 1010
+        },
+        {
+          "text": "decryption",
+          "from": 1012
+        },
+        {
+          "text": "is",
+          "from": 1024
+        },
+        {
+          "text": "called",
+          "from": 1033
+        },
+        {
+          "text": "Britain's",
+          "from": 1037
+        }
+      ]
+    },
+    {
+      "text": "most significant intelligence triumph of",
+      "from": 1051,
+      "to": 1111,
+      "words": [
+        {
+          "text": "most",
+          "from": 1051
+        },
+        {
+          "text": "significant",
+          "from": 1055
+        },
+        {
+          "text": "intelligence",
+          "from": 1068
+        },
+        {
+          "text": "triumph",
+          "from": 1089
+        },
+        {
+          "text": "of",
+          "from": 1100
+        }
+      ]
+    },
+    {
+      "text": "the war",
+      "from": 1111,
+      "to": 1126,
+      "words": [
+        {
+          "text": "the",
+          "from": 1111
+        },
+        {
+          "text": "war",
+          "from": 1114
+        }
+      ]
+    },
+    {
+      "text": "More on our channel",
+      "from": 1141,
+      "to": 1165,
+      "words": [
+        {
+          "text": "More",
+          "from": 1141
+        },
+        {
+          "text": "on",
+          "from": 1143
+        },
+        {
+          "text": "our",
+          "from": 1151
+        },
+        {
+          "text": "channel",
+          "from": 1153
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 1189,
+  "duration_s": 39.63333333333333
+}

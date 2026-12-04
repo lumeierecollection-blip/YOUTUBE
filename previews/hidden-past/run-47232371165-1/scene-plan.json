@@ -1,0 +1,133 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-47232371165-1",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "In 1917, Germany secretly offered Mexico Texas, Arizona and New Mexico.",
+      "main_point": "Open on the offer over a drawn Natural Earth map of Mexico and the United States with a stamp naming the three states",
+      "visual_objective": "Open on the offer over a drawn Natural Earth map of Mexico and the United States with a stamp naming the three states",
+      "treatment": "drawn-map-with-country-stamps",
+      "background": "paper panel in saturated frame",
+      "skill": "remotion",
+      "claim_ids": [
+        "Z1",
+        "Z2"
+      ],
+      "start_s": 0,
+      "end_s": 6.233333333333333
+    },
+    {
+      "scene_id": "s2",
+      "narration": "It was a coded telegram from Arthur Zimmermann, sent on 17 January 1917.",
+      "main_point": "The NARA copy of the telegram, captioned as the copy received in Mexico",
+      "visual_objective": "The NARA copy of the telegram, captioned as the copy received in Mexico",
+      "treatment": "sticker-scan-with-title",
+      "background": "paper panel in saturated frame",
+      "skill": "remotion",
+      "claim_ids": [
+        "Z1"
+      ],
+      "start_s": 6.233333333333333,
+      "end_s": 11.5
+    },
+    {
+      "scene_id": "s3",
+      "narration": "British intelligence intercepted it, and Room 40 had partly decoded it by the next day.",
+      "main_point": "Room 40 over the handwritten code-group decode",
+      "visual_objective": "Room 40 over the handwritten code-group decode",
+      "treatment": "sticker-scan-with-stamp",
+      "background": "paper panel in saturated frame",
+      "skill": "remotion",
+      "claim_ids": [
+        "Z3",
+        "Z4"
+      ],
+      "start_s": 11.5,
+      "end_s": 16.566666666666666
+    },
+    {
+      "scene_id": "s4",
+      "narration": "President Wilson wanted to publish it at once but waited until 1 March.",
+      "main_point": "Giant 1 March with the 17 March 1917 cartoon",
+      "visual_objective": "Giant 1 March with the 17 March 1917 cartoon",
+      "treatment": "giant-date-with-cartoon",
+      "background": "paper panel in saturated frame",
+      "skill": "remotion",
+      "claim_ids": [
+        "Z5"
+      ],
+      "start_s": 16.566666666666666,
+      "end_s": 20.833333333333332
+    },
+    {
+      "scene_id": "s5",
+      "narration": "On 3 March, Zimmermann himself admitted that the telegram was genuine.",
+      "main_point": "Giant 3 March with the portrait and Zimmermann's own words on a slip",
+      "visual_objective": "Giant 3 March with the portrait and Zimmermann's own words on a slip",
+      "treatment": "giant-date-with-portrait-and-quote-slip",
+      "background": "paper panel in saturated frame",
+      "skill": "remotion",
+      "claim_ids": [
+        "Z6"
+      ],
+      "start_s": 20.833333333333332,
+      "end_s": 25.166666666666668
+    },
+    {
+      "scene_id": "s6",
+      "narration": "On 6 April 1917, Congress voted to declare war on Germany.",
+      "main_point": "Giant 6 April with the Berryman cartoon, captioned March 1917",
+      "visual_objective": "Giant 6 April with the Berryman cartoon, captioned March 1917",
+      "treatment": "giant-date-with-cartoon",
+      "background": "paper panel in saturated frame",
+      "skill": "remotion",
+      "claim_ids": [
+        "Z7"
+      ],
+      "start_s": 25.166666666666668,
+      "end_s": 29.666666666666668
+    },
+    {
+      "scene_id": "s7",
+      "narration": "Mexico's generals had judged such a war against America unwinnable.",
+      "main_point": "Zoomed Mexico and US map with the verdict stamp",
+      "visual_objective": "Zoomed Mexico and US map with the verdict stamp",
+      "treatment": "drawn-map-with-stamp",
+      "background": "paper panel in saturated frame",
+      "skill": "remotion",
+      "claim_ids": [
+        "Z8"
+      ],
+      "start_s": 29.666666666666668,
+      "end_s": 33.666666666666664
+    },
+    {
+      "scene_id": "s8",
+      "narration": "The decryption is called Britain's most significant intelligence triumph of the war.",
+      "main_point": "Signals intelligence line over the decrypted translation",
+      "visual_objective": "Signals intelligence line over the decrypted translation",
+      "treatment": "title-with-scan",
+      "background": "paper panel in saturated frame",
+      "skill": "remotion",
+      "claim_ids": [
+        "Z9"
+      ],
+      "start_s": 33.666666666666664,
+      "end_s": 38.03333333333333
+    },
+    {
+      "scene_id": "s9",
+      "narration": "More on our channel.",
+      "main_point": "Return to the opening map with the pointer to the channel, so a replay loops",
+      "visual_objective": "Return to the opening map with the pointer to the channel, so a replay loops",
+      "treatment": "drawn-map-with-cta-stamp",
+      "background": "paper panel in saturated frame",
+      "skill": "remotion",
+      "claim_ids": [],
+      "start_s": 38.03333333333333,
+      "end_s": 39.63333333333333
+    }
+  ]
+}
