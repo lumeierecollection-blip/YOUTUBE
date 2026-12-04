@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-04T21:01:02.670Z",
+  "rebuilt_at": "2026-12-04T21:03:15.495Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -61,21 +61,21 @@
     {
       "key": "court-and-spotlight",
       "agent": "agent-court-and-spotlight",
-      "stage": "finished",
+      "stage": "render_complete",
       "status": "ok",
-      "at": "2026-12-04T21:01:02.285Z",
-      "branch": "preview/court-and-spotlight-lastclause-ncaa-22-cap",
+      "at": "2026-12-04T21:03:14.934Z",
+      "branch": "preview/court-and-spotlight-lastclause-okcupid-photos",
       "commit": "347f5085",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47422332762#artifacts)",
-      "sheet": "[contact-sheet.jpg](court-and-spotlight/run-47422332762-1/contact-sheet.jpg)",
-      "scenes": "[scene-s1.jpg](court-and-spotlight/run-47422332762-1/scene-s1.jpg) [scene-s2.jpg](court-and-spotlight/run-47422332762-1/scene-s2.jpg) [scene-s3.jpg](court-and-spotlight/run-47422332762-1/scene-s3.jpg) [scene-s4.jpg](court-and-spotlight/run-47422332762-1/scene-s4.jpg)",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47422339668#artifacts)",
+      "sheet": "",
+      "scenes": "",
       "voice": "",
       "script": "",
-      "plan": "[scene-plan.json](court-and-spotlight/run-47422332762-1/scene-plan.json)",
-      "qa": "[qa-report.json](court-and-spotlight/run-47422332762-1/qa-report.json)",
+      "plan": "[scene-plan.json](court-and-spotlight/run-47422339668-1/scene-plan.json)",
+      "qa": "",
       "blocker": "",
-      "lastOk": "2026-12-04T21:01:02.285Z",
-      "run": "run-47422332762-1"
+      "lastOk": "2026-12-04T21:03:14.934Z",
+      "run": "run-47422339668-1"
     },
     {
       "key": "dopamine-loop",
