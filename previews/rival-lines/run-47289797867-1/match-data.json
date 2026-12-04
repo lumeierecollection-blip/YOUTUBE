@@ -1,0 +1,458 @@
+{
+  "teams": [
+    "Japan",
+    "Spain"
+  ],
+  "colors": {
+    "Japan": "#6EC1F2",
+    "Spain": "#FF5A4F"
+  },
+  "score": {
+    "Japan": 2,
+    "Spain": 1
+  },
+  "stage": "Group E",
+  "competition": "FIFA World Cup 2022",
+  "dateLabel": "1 Dec 2022",
+  "hook": {
+    "title": [
+      "Japan 2–1",
+      "Spain"
+    ],
+    "values": {
+      "Japan": 253,
+      "Spain": 1093
+    },
+    "label": "Attempted passes"
+  },
+  "bars": {
+    "kicker": "Whole match",
+    "title": [
+      "Attempted",
+      "passes"
+    ],
+    "values": {
+      "Japan": 253,
+      "Spain": 1093
+    },
+    "note": "Japan: 19% of the passes"
+  },
+  "shotmap": {
+    "kicker": "Every shot, both teams",
+    "title": [
+      "Shots"
+    ],
+    "shots": [
+      {
+        "team": "Japan",
+        "x": 114,
+        "y": 53.5,
+        "xg": 0.04214545,
+        "goal": false,
+        "minute": 7,
+        "clock": 8,
+        "period": 1,
+        "pattern": "Regular Play",
+        "player": "Junya Ito",
+        "outcome": "Off T"
+      },
+      {
+        "team": "Japan",
+        "x": 107,
+        "y": 54.5,
+        "xg": 0.03356069,
+        "goal": false,
+        "minute": 35,
+        "clock": 36,
+        "period": 1,
+        "pattern": "Regular Play",
+        "player": "Daichi Kamada",
+        "outcome": "Blocked"
+      },
+      {
+        "team": "Japan",
+        "x": 100.5,
+        "y": 55.8,
+        "xg": 0.027777622,
+        "goal": true,
+        "minute": 47,
+        "clock": 48,
+        "period": 2,
+        "pattern": "Regular Play",
+        "player": "Ritsu Doan",
+        "outcome": "Goal"
+      },
+      {
+        "team": "Japan",
+        "x": 118.7,
+        "y": 40.2,
+        "xg": 0.87261814,
+        "goal": true,
+        "minute": 50,
+        "clock": 51,
+        "period": 2,
+        "pattern": "From Free Kick",
+        "player": "Ao Tanaka",
+        "outcome": "Goal"
+      },
+      {
+        "team": "Japan",
+        "x": 100.5,
+        "y": 36.3,
+        "xg": 0.13121767,
+        "goal": false,
+        "minute": 69,
+        "clock": 70,
+        "period": 2,
+        "pattern": "From Counter",
+        "player": "Takuma Asano",
+        "outcome": "Off T"
+      },
+      {
+        "team": "Japan",
+        "x": 104,
+        "y": 39,
+        "xg": 0.0504811,
+        "goal": false,
+        "minute": 82,
+        "clock": 83,
+        "period": 2,
+        "pattern": "From Free Kick",
+        "player": "Ko Itakura",
+        "outcome": "Saved"
+      },
+      {
+        "team": "Spain",
+        "x": 97,
+        "y": 46.1,
+        "xg": 0.03268242,
+        "goal": false,
+        "minute": 6,
+        "clock": 7,
+        "period": 1,
+        "pattern": "Regular Play",
+        "player": "Sergio Busquets i Burgos",
+        "outcome": "Off T"
+      },
+      {
+        "team": "Spain",
+        "x": 109.9,
+        "y": 35.6,
+        "xg": 0.06376064,
+        "goal": false,
+        "minute": 8,
+        "clock": 9,
+        "period": 1,
+        "pattern": "From Corner",
+        "player": "Álvaro Borja Morata Martín",
+        "outcome": "Saved"
+      },
+      {
+        "team": "Spain",
+        "x": 115.3,
+        "y": 38.3,
+        "xg": 0.33106714,
+        "goal": true,
+        "minute": 11,
+        "clock": 12,
+        "period": 1,
+        "pattern": "Regular Play",
+        "player": "Álvaro Borja Morata Martín",
+        "outcome": "Goal"
+      },
+      {
+        "team": "Spain",
+        "x": 104.7,
+        "y": 51.6,
+        "xg": 0.10093839,
+        "goal": false,
+        "minute": 22,
+        "clock": 23,
+        "period": 1,
+        "pattern": "Regular Play",
+        "player": "Álvaro Borja Morata Martín",
+        "outcome": "Saved"
+      },
+      {
+        "team": "Spain",
+        "x": 102.8,
+        "y": 35.2,
+        "xg": 0.10385344,
+        "goal": false,
+        "minute": 41,
+        "clock": 42,
+        "period": 1,
+        "pattern": "From Goal Kick",
+        "player": "Daniel Olmo Carvajal",
+        "outcome": "Blocked"
+      },
+      {
+        "team": "Spain",
+        "x": 104.8,
+        "y": 23.5,
+        "xg": 0.016301522,
+        "goal": false,
+        "minute": 73,
+        "clock": 74,
+        "period": 2,
+        "pattern": "From Throw In",
+        "player": "Marco Asensio Willemsen",
+        "outcome": "Blocked"
+      },
+      {
+        "team": "Spain",
+        "x": 86.3,
+        "y": 46.3,
+        "xg": 0.01649772,
+        "goal": false,
+        "minute": 79,
+        "clock": 80,
+        "period": 2,
+        "pattern": "From Throw In",
+        "player": "Daniel Olmo Carvajal",
+        "outcome": "Blocked"
+      },
+      {
+        "team": "Spain",
+        "x": 96.8,
+        "y": 52.1,
+        "xg": 0.02842248,
+        "goal": false,
+        "minute": 84,
+        "clock": 85,
+        "period": 2,
+        "pattern": "Regular Play",
+        "player": "Marco Asensio Willemsen",
+        "outcome": "Blocked"
+      },
+      {
+        "team": "Spain",
+        "x": 97.9,
+        "y": 27,
+        "xg": 0.0241939,
+        "goal": false,
+        "minute": 88,
+        "clock": 89,
+        "period": 2,
+        "pattern": "From Throw In",
+        "player": "Jordi Alba Ramos",
+        "outcome": "Blocked"
+      },
+      {
+        "team": "Spain",
+        "x": 94.8,
+        "y": 61.9,
+        "xg": 0.007735879,
+        "goal": false,
+        "minute": 88,
+        "clock": 89,
+        "period": 2,
+        "pattern": "From Throw In",
+        "player": "Marco Asensio Willemsen",
+        "outcome": "Saved"
+      },
+      {
+        "team": "Spain",
+        "x": 111,
+        "y": 52,
+        "xg": 0.12373556,
+        "goal": false,
+        "minute": 89,
+        "clock": 90,
+        "period": 2,
+        "pattern": "From Throw In",
+        "player": "Daniel Olmo Carvajal",
+        "outcome": "Saved"
+      },
+      {
+        "team": "Spain",
+        "x": 94.2,
+        "y": 57,
+        "xg": 0.008523117,
+        "goal": false,
+        "minute": 95,
+        "clock": 96,
+        "period": 2,
+        "pattern": "From Throw In",
+        "player": "Daniel Olmo Carvajal",
+        "outcome": "Off T"
+      }
+    ],
+    "counts": {
+      "Japan": 6,
+      "Spain": 12
+    },
+    "xg": {
+      "Japan": 1.16,
+      "Spain": 0.86
+    }
+  },
+  "timeline": {
+    "kicker": "Goals and Spain's shots",
+    "title": [
+      "Minute by",
+      "minute"
+    ],
+    "max": 96,
+    "ticks": [
+      0,
+      15,
+      30,
+      45,
+      60,
+      75,
+      90
+    ],
+    "window": [
+      48,
+      51
+    ],
+    "windowCue": "^forty",
+    "events": [
+      {
+        "team": "Spain",
+        "minute": 7,
+        "goal": false,
+        "clock": 7,
+        "cue": "^zzz"
+      },
+      {
+        "team": "Spain",
+        "minute": 9,
+        "goal": false,
+        "clock": 9,
+        "cue": "^zzz"
+      },
+      {
+        "team": "Spain",
+        "minute": 12,
+        "goal": true,
+        "clock": 12,
+        "cue": "^twelfth"
+      },
+      {
+        "team": "Spain",
+        "minute": 23,
+        "goal": false,
+        "clock": 23,
+        "cue": "^zzz"
+      },
+      {
+        "team": "Spain",
+        "minute": 42,
+        "goal": false,
+        "clock": 42,
+        "cue": "^zzz"
+      },
+      {
+        "team": "Spain",
+        "minute": 74,
+        "goal": false,
+        "clock": 74,
+        "cue": "^seventy"
+      },
+      {
+        "team": "Spain",
+        "minute": 80,
+        "goal": false,
+        "clock": 80,
+        "cue": "^zzz"
+      },
+      {
+        "team": "Spain",
+        "minute": 85,
+        "goal": false,
+        "clock": 85,
+        "cue": "^zzz"
+      },
+      {
+        "team": "Spain",
+        "minute": 89,
+        "goal": false,
+        "clock": 89,
+        "cue": "^zzz"
+      },
+      {
+        "team": "Spain",
+        "minute": 89,
+        "goal": false,
+        "clock": 89,
+        "cue": "^zzz"
+      },
+      {
+        "team": "Spain",
+        "minute": 90,
+        "goal": false,
+        "clock": 90,
+        "cue": "^zzz"
+      },
+      {
+        "team": "Spain",
+        "minute": 96,
+        "goal": false,
+        "clock": 96,
+        "cue": "^zzz"
+      },
+      {
+        "team": "Japan",
+        "minute": 48,
+        "goal": true,
+        "clock": 48,
+        "cue": "^forty"
+      },
+      {
+        "team": "Japan",
+        "minute": 51,
+        "goal": true,
+        "clock": 51,
+        "cue": "^fifty"
+      }
+    ],
+    "facts": [
+      {
+        "text": "Japan: two goals, 2 min 26 s apart",
+        "team": "Japan",
+        "cue": "^forty"
+      },
+      {
+        "text": "Spain's next shot: 74'",
+        "team": "Spain",
+        "cue": "^next|^seventy"
+      },
+      {
+        "text": "Spain's last 7 shots: 0 goals",
+        "cue": "^none|^None"
+      }
+    ]
+  },
+  "close": {
+    "first": {
+      "team": "Spain",
+      "lines": [
+        "had the",
+        "passes."
+      ]
+    },
+    "second": {
+      "team": "Japan",
+      "lines": [
+        "won the",
+        "match."
+      ]
+    }
+  },
+  "stats": {
+    "passes": {
+      "Japan": 253,
+      "Spain": 1093
+    },
+    "shots": {
+      "Japan": 6,
+      "Spain": 12
+    },
+    "xg": {
+      "Japan": 1.16,
+      "Spain": 0.86
+    }
+  }
+}
