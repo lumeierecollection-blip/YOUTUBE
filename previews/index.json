@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-04T23:10:33.384Z",
+  "rebuilt_at": "2026-12-04T23:10:34.906Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -61,9 +61,9 @@
     {
       "key": "court-and-spotlight",
       "agent": "agent-court-and-spotlight",
-      "stage": "preview_ready",
+      "stage": "awaiting_approval",
       "status": "ok",
-      "at": "2026-12-04T23:10:33.092Z",
+      "at": "2026-12-04T23:10:34.622Z",
       "branch": "preview/court-and-spotlight-lastclause-kalshi-swap",
       "commit": "68b64dfd",
       "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47442075441#artifacts)",
@@ -74,7 +74,7 @@
       "plan": "[scene-plan.json](court-and-spotlight/run-47442075441-1/scene-plan.json)",
       "qa": "[qa-report.json](court-and-spotlight/run-47442075441-1/qa-report.json)",
       "blocker": "",
-      "lastOk": "2026-12-04T23:10:33.092Z",
+      "lastOk": "2026-12-04T23:10:34.622Z",
       "run": "run-47442075441-1"
     },
     {
