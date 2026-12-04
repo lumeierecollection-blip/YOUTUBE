@@ -52,15 +52,16 @@ export function Browser({ t, image, shots, url, cam = [], boxes = [], cursor = [
 
 /** 2. Terminal: the real command typed, then its real output (captured when the spec was built). */
 export function Terminal({ t, title = "bash", command, output = [], pill, foot, cps = 26 }) {
-  const f = useCurrentFrame(), { fps } = useVideoConfig(), shown = typed(command, f, fps, cps, 10), done = shown.length >= command.length, t1 = 10 + Math.ceil((command.length / cps) * fps) + 10;
+  const k = pal(t), light = !!t.ink, f = useCurrentFrame(), { fps } = useVideoConfig(), shown = typed(command, f, fps, cps, 10), done = shown.length >= command.length, t1 = 10 + Math.ceil((command.length / cps) * fps) + 10;
+  const tone = (l) => (light && l.tone ? { good: t.good, bad: t.bad, mute: k.a(0.55), mid: k.ink }[l.tone] : l.color) || k.ink;
   return (
     <Field t={t}>
-      <div style={{ position: "absolute", left: 180, top: 150, width: 1560, height: 800, background: "#0b0d11", borderRadius: 14, border: "1px solid rgba(255,255,255,0.14)", boxShadow: "0 30px 90px rgba(0,0,0,0.6)", overflow: "hidden" }}>
-        <div style={{ height: 52, background: "#1a1d23", display: "flex", alignItems: "center", gap: 10, padding: "0 18px" }}>{["#ff5f57", "#febc2e", "#28c840"].map((c) => <span key={c} style={{ width: 14, height: 14, borderRadius: "50%", background: c }} />)}<span style={{ marginLeft: 16, fontFamily: F.mono, fontSize: 19, color: "rgba(255,255,255,0.6)" }}>{title}</span></div>
-        <div style={{ padding: "30px 36px", fontFamily: F.mono, fontSize: 30, lineHeight: 1.5, color: "#e6e9ee", whiteSpace: "pre-wrap", wordBreak: "break-all" }}>
-          <span style={{ color: t.accent }}>$ </span>{shown}{!done && <span style={{ background: "#e6e9ee", color: "#0b0d11", opacity: f % 16 < 9 ? 1 : 0 }}> </span>}
-          {output.map((l, i) => f >= t1 + i * 5 && <div key={i} style={{ color: l.color || "#e6e9ee", fontWeight: l.bold ? 700 : 400 }}>{l.text}</div>)}
-          {done && f >= t1 + output.length * 5 && <div><span style={{ color: t.accent }}>$ </span><span style={{ background: "#e6e9ee", opacity: f % 30 < 15 ? 1 : 0 }}> </span></div>}
+      <div style={{ position: "absolute", left: 180, top: 150, width: 1560, height: 800, background: light ? k.panel : "#0b0d11", borderRadius: 14, border: `1px solid ${light ? k.a(0.16) : "rgba(255,255,255,0.14)"}`, boxShadow: light ? "0 20px 60px rgba(16,20,26,0.16)" : "0 30px 90px rgba(0,0,0,0.6)", overflow: "hidden" }}>
+        <div style={{ height: 52, background: light ? k.panel2 : "#1a1d23", display: "flex", alignItems: "center", gap: 10, padding: "0 18px" }}>{["#ff5f57", "#febc2e", "#28c840"].map((c) => <span key={c} style={{ width: 14, height: 14, borderRadius: "50%", background: c }} />)}<span style={{ marginLeft: 16, fontFamily: F.mono, fontSize: 19, color: light ? k.a(0.6) : "rgba(255,255,255,0.6)" }}>{title}</span></div>
+        <div style={{ padding: "30px 36px", fontFamily: F.mono, fontSize: 30, lineHeight: 1.5, color: light ? k.ink : "#e6e9ee", whiteSpace: "pre-wrap", wordBreak: "break-all" }}>
+          <span style={{ color: t.accent }}>$ </span>{shown}{!done && <span style={{ background: light ? k.ink : "#e6e9ee", color: light ? k.panel : "#0b0d11", opacity: f % 16 < 9 ? 1 : 0 }}> </span>}
+          {output.map((l, i) => f >= t1 + i * 5 && <div key={i} style={{ color: light ? tone(l) : l.color || "#e6e9ee", fontWeight: l.bold ? 700 : 400 }}>{l.text}</div>)}
+          {done && f >= t1 + output.length * 5 && <div><span style={{ color: t.accent }}>$ </span><span style={{ background: light ? k.ink : "#e6e9ee", opacity: f % 30 < 15 ? 1 : 0 }}> </span></div>}
         </div>
       </div>
       <Pill t={t} text={pill} /><Foot t={t} text={foot} />

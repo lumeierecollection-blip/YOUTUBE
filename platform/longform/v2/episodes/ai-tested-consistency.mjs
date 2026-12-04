@@ -50,8 +50,8 @@ need(qwenRev.got !== "niatnuom", "first qwen reverse reply should be a wrong one
 const col = (title, prompt, id) => ({ title, prompt, best: false, rows: ORDER.map((k) => ({ label: M[k].label, right: correct(k, id), of: 10 })) });
 const pad = (s, n) => String(s).padEnd(n);
 const logRows = [
-  { text: pad("right answers of 10", 24) + QID.map((id) => pad(id, 9)).join(""), color: "#6B7280" },
-  ...ORDER.map((k) => ({ text: pad(M[k].label, 24) + QID.map((id) => pad(`${correct(k, id)}/10`, 9)).join(""), color: total(k) === 70 ? "#2FBF71" : total(k) < 30 ? "#FF4D5E" : "#FFD23F", bold: total(k) === 70 })),
+  { text: pad("right answers of 10", 24) + QID.map((id) => pad(id, 9)).join(""), tone: "mute" },
+  ...ORDER.map((k) => ({ text: pad(M[k].label, 24) + QID.map((id) => pad(`${correct(k, id)}/10`, 9)).join(""), tone: total(k) === 70 ? "good" : total(k) < 30 ? "bad" : "mid", bold: total(k) === 70 })),
 ];
 
 export const EPISODE = {
