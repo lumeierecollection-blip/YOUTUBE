@@ -6,10 +6,12 @@ import { voxPackCompositions } from "./voxpack.jsx";
 import { caseCompositions } from "./case.jsx";
 import { magCompositions } from "./mag.jsx";
 import { seriousCompositions } from "./serious.jsx";
+import { lastClauseCompositions } from "./lastclause.jsx";
 
 const base = { fps: 30, width: 1080, height: 1920, durationInFrames: 780, defaultProps: { durationInFrames: 780, scenes: [], captions: [] } };
 export const compositions = [
   ...seriousCompositions,
+  ...lastClauseCompositions,
   ...voxPackCompositions,
   ...caseCompositions,
   ...magCompositions,
