@@ -1,0 +1,622 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "treatment": "drawn-map-with-country-stamps",
+      "objective": "Open on the question over a drawn map of the Nares Strait between Canada and Greenland (Natural Earth), with a Canada stamp, a Denmark stamp and a pin",
+      "background": "paper panel in saturated frame",
+      "from": 0,
+      "to": 153,
+      "start_s": 0,
+      "end_s": 5.1
+    },
+    {
+      "id": "s2",
+      "kind": "place",
+      "treatment": "sticker-photo-with-title",
+      "objective": "Name Hans Island over the NASA Landsat image",
+      "background": "paper panel in saturated frame",
+      "from": 153,
+      "to": 311,
+      "start_s": 5.1,
+      "end_s": 10.366666666666667
+    },
+    {
+      "id": "s3",
+      "kind": "y1973",
+      "treatment": "giant-year-with-map",
+      "objective": "Giant 1973 with a zoomed map and a stamp from each side",
+      "background": "paper panel in saturated frame",
+      "from": 311,
+      "to": 387,
+      "start_s": 10.366666666666667,
+      "end_s": 12.9
+    },
+    {
+      "id": "s4",
+      "kind": "gap",
+      "treatment": "photo-with-quote-slip",
+      "objective": "The treaty's own words about the 1,370 m gap beside the border map",
+      "background": "paper panel in saturated frame",
+      "from": 387,
+      "to": 488,
+      "start_s": 12.9,
+      "end_s": 16.266666666666666
+    },
+    {
+      "id": "s5",
+      "kind": "flag",
+      "treatment": "giant-year-with-photo",
+      "objective": "Giant 1984 with the Danish flag photograph, captioned as a 2003 navy visit",
+      "background": "paper panel in saturated frame",
+      "from": 488,
+      "to": 620,
+      "start_s": 16.266666666666666,
+      "end_s": 20.666666666666668
+    },
+    {
+      "id": "s6",
+      "kind": "drink",
+      "treatment": "photo-with-quote-slip",
+      "objective": "The Danish official's own words about schnapps and Canadian Club beside the cairn photograph",
+      "background": "paper panel in saturated frame",
+      "from": 620,
+      "to": 708,
+      "start_s": 20.666666666666668,
+      "end_s": 23.6
+    },
+    {
+      "id": "s7",
+      "kind": "y2022",
+      "treatment": "giant-year-with-photo",
+      "objective": "Giant 2022 with the island in greyscale and the split-in-half stamp",
+      "background": "paper panel in saturated frame",
+      "from": 708,
+      "to": 807,
+      "start_s": 23.6,
+      "end_s": 26.9
+    },
+    {
+      "id": "s8",
+      "kind": "y2023",
+      "treatment": "giant-year-with-map",
+      "objective": "Giant 2023 with the zoomed map and the ratification stamp",
+      "background": "paper panel in saturated frame",
+      "from": 807,
+      "to": 949,
+      "start_s": 26.9,
+      "end_s": 31.633333333333333
+    },
+    {
+      "id": "s9",
+      "kind": "answer",
+      "treatment": "title-with-photo-strip",
+      "objective": "Northernmost land border in the world, with the 1,280 m figure in a strip",
+      "background": "paper panel in saturated frame",
+      "from": 949,
+      "to": 1028,
+      "start_s": 31.633333333333333,
+      "end_s": 34.266666666666666
+    },
+    {
+      "id": "s10",
+      "kind": "outro",
+      "treatment": "drawn-map-with-cta-stamp",
+      "objective": "Return to the opening map with the pointer to the channel, so a replay loops",
+      "background": "paper panel in saturated frame",
+      "from": 1028,
+      "to": 1096,
+      "start_s": 34.266666666666666,
+      "end_s": 36.53333333333333
+    }
+  ],
+  "captions": [
+    {
+      "text": "Canada and Denmark once fought",
+      "from": 0,
+      "to": 59,
+      "words": [
+        {
+          "text": "Canada",
+          "from": 0
+        },
+        {
+          "text": "and",
+          "from": 16
+        },
+        {
+          "text": "Denmark",
+          "from": 27
+        },
+        {
+          "text": "once",
+          "from": 38
+        },
+        {
+          "text": "fought",
+          "from": 49
+        }
+      ]
+    },
+    {
+      "text": "a Whisky War over one",
+      "from": 59,
+      "to": 106,
+      "words": [
+        {
+          "text": "a",
+          "from": 59
+        },
+        {
+          "text": "Whisky",
+          "from": 65
+        },
+        {
+          "text": "War",
+          "from": 74
+        },
+        {
+          "text": "over",
+          "from": 86
+        },
+        {
+          "text": "one",
+          "from": 95
+        }
+      ]
+    },
+    {
+      "text": "tiny island",
+      "from": 106,
+      "to": 138,
+      "words": [
+        {
+          "text": "tiny",
+          "from": 106
+        },
+        {
+          "text": "island",
+          "from": 119
+        }
+      ]
+    },
+    {
+      "text": "It is Hans Island",
+      "from": 153,
+      "to": 184,
+      "words": [
+        {
+          "text": "It",
+          "from": 153
+        },
+        {
+          "text": "is",
+          "from": 156
+        },
+        {
+          "text": "Hans",
+          "from": 159
+        },
+        {
+          "text": "Island",
+          "from": 167
+        }
+      ]
+    },
+    {
+      "text": "130 hectares barren with nobody",
+      "from": 199,
+      "to": 271,
+      "words": [
+        {
+          "text": "130",
+          "from": 199
+        },
+        {
+          "text": "hectares",
+          "from": 206
+        },
+        {
+          "text": "barren",
+          "from": 232
+        },
+        {
+          "text": "with",
+          "from": 253
+        },
+        {
+          "text": "nobody",
+          "from": 262
+        }
+      ]
+    },
+    {
+      "text": "living on it",
+      "from": 271,
+      "to": 298,
+      "words": [
+        {
+          "text": "living",
+          "from": 271
+        },
+        {
+          "text": "on",
+          "from": 284
+        },
+        {
+          "text": "it",
+          "from": 290
+        }
+      ]
+    },
+    {
+      "text": "In 1973",
+      "from": 311,
+      "to": 334,
+      "words": [
+        {
+          "text": "In",
+          "from": 311
+        },
+        {
+          "text": "1973",
+          "from": 313
+        }
+      ]
+    },
+    {
+      "text": "both claimed it",
+      "from": 346,
+      "to": 376,
+      "words": [
+        {
+          "text": "both",
+          "from": 346
+        },
+        {
+          "text": "claimed",
+          "from": 353
+        },
+        {
+          "text": "it",
+          "from": 364
+        }
+      ]
+    },
+    {
+      "text": "The treaty skipped a 1,370",
+      "from": 387,
+      "to": 436,
+      "words": [
+        {
+          "text": "The",
+          "from": 387
+        },
+        {
+          "text": "treaty",
+          "from": 388
+        },
+        {
+          "text": "skipped",
+          "from": 394
+        },
+        {
+          "text": "a",
+          "from": 406
+        },
+        {
+          "text": "1,370",
+          "from": 410
+        }
+      ]
+    },
+    {
+      "text": "metre",
+      "from": 436,
+      "to": 455,
+      "words": [
+        {
+          "text": "metre",
+          "from": 436
+        }
+      ]
+    },
+    {
+      "text": "gap",
+      "from": 467,
+      "to": 480,
+      "words": [
+        {
+          "text": "gap",
+          "from": 467
+        }
+      ]
+    },
+    {
+      "text": "In 1984",
+      "from": 488,
+      "to": 515,
+      "words": [
+        {
+          "text": "In",
+          "from": 488
+        },
+        {
+          "text": "1984",
+          "from": 497
+        }
+      ]
+    },
+    {
+      "text": "Denmark's minister planted a Danish",
+      "from": 530,
+      "to": 577,
+      "words": [
+        {
+          "text": "Denmark's",
+          "from": 530
+        },
+        {
+          "text": "minister",
+          "from": 542
+        },
+        {
+          "text": "planted",
+          "from": 548
+        },
+        {
+          "text": "a",
+          "from": 559
+        },
+        {
+          "text": "Danish",
+          "from": 568
+        }
+      ]
+    },
+    {
+      "text": "flag there",
+      "from": 577,
+      "to": 599,
+      "words": [
+        {
+          "text": "flag",
+          "from": 577
+        },
+        {
+          "text": "there",
+          "from": 586
+        }
+      ]
+    },
+    {
+      "text": "Denmark left schnapps Canada left",
+      "from": 620,
+      "to": 666,
+      "words": [
+        {
+          "text": "Denmark",
+          "from": 620
+        },
+        {
+          "text": "left",
+          "from": 620
+        },
+        {
+          "text": "schnapps",
+          "from": 628
+        },
+        {
+          "text": "Canada",
+          "from": 649
+        },
+        {
+          "text": "left",
+          "from": 656
+        }
+      ]
+    },
+    {
+      "text": "Canadian Club",
+      "from": 666,
+      "to": 691,
+      "words": [
+        {
+          "text": "Canadian",
+          "from": 666
+        },
+        {
+          "text": "Club",
+          "from": 675
+        }
+      ]
+    },
+    {
+      "text": "In 2022 after 17 years",
+      "from": 708,
+      "to": 773,
+      "words": [
+        {
+          "text": "In",
+          "from": 708
+        },
+        {
+          "text": "2022",
+          "from": 710
+        },
+        {
+          "text": "after",
+          "from": 723
+        },
+        {
+          "text": "17",
+          "from": 741
+        },
+        {
+          "text": "years",
+          "from": 753
+        }
+      ]
+    },
+    {
+      "text": "they split it in half",
+      "from": 781,
+      "to": 807,
+      "words": [
+        {
+          "text": "they",
+          "from": 781
+        },
+        {
+          "text": "split",
+          "from": 781
+        },
+        {
+          "text": "it",
+          "from": 790
+        },
+        {
+          "text": "in",
+          "from": 795
+        },
+        {
+          "text": "half",
+          "from": 799
+        }
+      ]
+    },
+    {
+      "text": "Denmark's parliament ratified the deal",
+      "from": 807,
+      "to": 873,
+      "words": [
+        {
+          "text": "Denmark's",
+          "from": 807
+        },
+        {
+          "text": "parliament",
+          "from": 838
+        },
+        {
+          "text": "ratified",
+          "from": 848
+        },
+        {
+          "text": "the",
+          "from": 857
+        },
+        {
+          "text": "deal",
+          "from": 868
+        }
+      ]
+    },
+    {
+      "text": "on 19 December 2023",
+      "from": 873,
+      "to": 931,
+      "words": [
+        {
+          "text": "on",
+          "from": 873
+        },
+        {
+          "text": "19",
+          "from": 878
+        },
+        {
+          "text": "December",
+          "from": 885
+        },
+        {
+          "text": "2023",
+          "from": 900
+        }
+      ]
+    },
+    {
+      "text": "Now it holds the northernmost",
+      "from": 949,
+      "to": 986,
+      "words": [
+        {
+          "text": "Now",
+          "from": 949
+        },
+        {
+          "text": "it",
+          "from": 949
+        },
+        {
+          "text": "holds",
+          "from": 958
+        },
+        {
+          "text": "the",
+          "from": 963
+        },
+        {
+          "text": "northernmost",
+          "from": 969
+        }
+      ]
+    },
+    {
+      "text": "land border",
+      "from": 986,
+      "to": 1008,
+      "words": [
+        {
+          "text": "land",
+          "from": 986
+        },
+        {
+          "text": "border",
+          "from": 997
+        }
+      ]
+    },
+    {
+      "text": "More Hidden Past on our",
+      "from": 1028,
+      "to": 1058,
+      "words": [
+        {
+          "text": "More",
+          "from": 1028
+        },
+        {
+          "text": "Hidden",
+          "from": 1029
+        },
+        {
+          "text": "Past",
+          "from": 1036
+        },
+        {
+          "text": "on",
+          "from": 1046
+        },
+        {
+          "text": "our",
+          "from": 1056
+        }
+      ]
+    },
+    {
+      "text": "channel",
+      "from": 1058,
+      "to": 1070,
+      "words": [
+        {
+          "text": "channel",
+          "from": 1058
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 1096,
+  "duration_s": 36.53333333333333
+}
