@@ -1,0 +1,207 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-47291752053-1",
+  "topic": "The Northwest Angle: how a map error left part of Minnesota above the 49th parallel",
+  "format": "short",
+  "sentences": [
+    {
+      "text": "This part of Minnesota sits north of the border, and a mapmaker's error put it there.",
+      "scene": 0,
+      "claim_ids": [
+        "N1",
+        "N2",
+        "N3"
+      ]
+    },
+    {
+      "text": "In 1783 the line was set to the lake's northwest point.",
+      "scene": 1,
+      "claim_ids": [
+        "N4"
+      ]
+    },
+    {
+      "text": "Their map drew the lake roughly oval.",
+      "scene": 2,
+      "claim_ids": [
+        "N3"
+      ]
+    },
+    {
+      "text": "Lake Itasca lies almost due south.",
+      "scene": 3,
+      "claim_ids": [
+        "N5"
+      ]
+    },
+    {
+      "text": "In 1818 the line was corrected to the 49th parallel.",
+      "scene": 4,
+      "claim_ids": [
+        "N6"
+      ]
+    },
+    {
+      "text": "The 1842 treaty confirmed it.",
+      "scene": 5,
+      "claim_ids": [
+        "N8"
+      ]
+    },
+    {
+      "text": "Today 149 people live there.",
+      "scene": 6,
+      "claim_ids": [
+        "N10"
+      ]
+    },
+    {
+      "text": "The line is still on the map today.",
+      "scene": 7,
+      "claim_ids": [
+        "N1"
+      ]
+    },
+    {
+      "text": "Would you have moved it?",
+      "scene": 7,
+      "claim_ids": [],
+      "allow_no_claim": true,
+      "editorial": "question to the viewer, not a factual claim"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "wiki-northwest-angle",
+      "url": "https://en.wikipedia.org/wiki/Northwest_Angle",
+      "published": "2026-12-04"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "N1",
+      "claim": "The Northwest Angle is the only place in the contiguous United States north of the 49th parallel, excluding surveying errors.",
+      "source_id": "wiki-northwest-angle",
+      "source_url": "https://en.wikipedia.org/wiki/Northwest_Angle",
+      "published": "2026-12-04",
+      "excerpt": "the only place in the contiguous United States north of the 49th parallel",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "N2",
+      "claim": "The Mitchell Map used in the negotiations did not indicate the source of the Mississippi River.",
+      "source_id": "wiki-northwest-angle",
+      "source_url": "https://en.wikipedia.org/wiki/Northwest_Angle",
+      "published": "2026-12-04",
+      "excerpt": "which did not indicate the source of the Mississippi River",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "N3",
+      "claim": "The Mitchell Map showed the Lake of the Woods roughly oval, not in its true shape.",
+      "source_id": "wiki-northwest-angle",
+      "source_url": "https://en.wikipedia.org/wiki/Northwest_Angle",
+      "published": "2026-12-04",
+      "excerpt": "which was instead shown as roughly oval",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "N4",
+      "claim": "The 1783 Treaty of Paris ran the boundary through the Lake of the Woods to the northwesternmost point thereof.",
+      "source_id": "wiki-northwest-angle",
+      "source_url": "https://en.wikipedia.org/wiki/Northwest_Angle",
+      "published": "2026-12-04",
+      "excerpt": "through the Lake of the Woods to the northwesternmost point thereof",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "N5",
+      "claim": "Lake Itasca, the real source of the Mississippi, lies almost due south of the Lake of the Woods.",
+      "source_id": "wiki-northwest-angle",
+      "source_url": "https://en.wikipedia.org/wiki/Northwest_Angle",
+      "published": "2026-12-04",
+      "excerpt": "lies almost due south of Lake of the Woods",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "N6",
+      "claim": "The Anglo-American Convention of 1818 corrected the error by having the boundary continue due north or south from the lake's northwest point to the 49th parallel, then due west.",
+      "source_id": "wiki-northwest-angle",
+      "source_url": "https://en.wikipedia.org/wiki/Northwest_Angle",
+      "published": "2026-12-04",
+      "excerpt": "continue due north or south",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "N8",
+      "claim": "The Webster-Ashburton Treaty of 1842 reaffirmed this border.",
+      "source_id": "wiki-northwest-angle",
+      "source_url": "https://en.wikipedia.org/wiki/Northwest_Angle",
+      "published": "2026-12-04",
+      "excerpt": "The Webster–Ashburton Treaty of 1842 reaffirmed this border",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "N9",
+      "claim": "That north-south line cut off a section of U.S. territory to its east, now the Northwest Angle.",
+      "source_id": "wiki-northwest-angle",
+      "source_url": "https://en.wikipedia.org/wiki/Northwest_Angle",
+      "published": "2026-12-04",
+      "excerpt": "cut off a section of U.S. territory to its east",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "N10",
+      "claim": "The Northwest Angle had a total population of 149 at the 2020 United States Census.",
+      "source_id": "wiki-northwest-angle",
+      "source_url": "https://en.wikipedia.org/wiki/Northwest_Angle",
+      "published": "2026-12-04",
+      "excerpt": "total population of 149 at the 2020 United States Census",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "N11",
+      "claim": "Seventy percent of the land of the Angle is held in trust by the Red Lake Indian Reservation.",
+      "source_id": "wiki-northwest-angle",
+      "source_url": "https://en.wikipedia.org/wiki/Northwest_Angle",
+      "published": "2026-12-04",
+      "excerpt": "Seventy percent of the land of the Angle is held in trust by the Red Lake Indian Reservation",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    }
+  ],
+  "quality_report": {
+    "approved_by": "not reviewed by the engine critic",
+    "written_by": "written directly on the owner's instruction from fetched sources",
+    "independent_provider": false
+  }
+}
