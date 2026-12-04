@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-04T07:48:15.149Z",
+  "rebuilt_at": "2026-12-04T07:48:24.048Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -118,21 +118,21 @@
     {
       "key": "hidden-past",
       "agent": "agent-hidden-past",
-      "stage": "visual_complete",
+      "stage": "voice_complete",
       "status": "ok",
-      "at": "2026-12-04T07:48:14.905Z",
-      "branch": "preview/hidden-past-point-roberts",
+      "at": "2026-12-04T07:48:23.435Z",
+      "branch": "preview/hidden-past-northwest-angle",
       "commit": "5c753307",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47291751593#artifacts)",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47291752053#artifacts)",
       "sheet": "",
       "scenes": "",
       "voice": "",
       "script": "",
-      "plan": "[scene-plan.json](hidden-past/run-47291751593-1/scene-plan.json)",
+      "plan": "",
       "qa": "",
       "blocker": "",
-      "lastOk": "2026-12-04T07:48:14.905Z",
-      "run": "run-47291751593-1"
+      "lastOk": "2026-12-04T07:48:23.435Z",
+      "run": "run-47291752053-1"
     },
     {
       "key": "red-space-facts",
