@@ -1,0 +1,76 @@
+{
+  "measured_wpm": 172.8,
+  "calibration_seconds": 14.24,
+  "voice": "gemini:Rasalgethi",
+  "sentences": [
+    {
+      "text": "Netherlands against Argentina, 2022: in the first eighty-two minutes, the Netherlands took one shot to Argentina's seven.",
+      "scene": 0,
+      "claim_ids": [
+        "N2"
+      ]
+    },
+    {
+      "text": "It finished two-all.",
+      "scene": 0,
+      "claim_ids": [
+        "N1"
+      ]
+    },
+    {
+      "text": "In the sixty-fifth minute the Netherlands left their back three for a four-two-three-one.",
+      "scene": 1,
+      "claim_ids": [
+        "N3"
+      ]
+    },
+    {
+      "text": "In the seventy-ninth they moved to a four-four-two.",
+      "scene": 1,
+      "claim_ids": [
+        "N3"
+      ]
+    },
+    {
+      "text": "Wout Weghorst came on in the seventy-eighth minute and scored with his first shot in the eighty-third.",
+      "scene": 2,
+      "claim_ids": [
+        "N4"
+      ]
+    },
+    {
+      "text": "His second shot went in during added time.",
+      "scene": 2,
+      "claim_ids": [
+        "N4"
+      ]
+    },
+    {
+      "text": "The Netherlands scored twice.",
+      "scene": 4,
+      "claim_ids": [
+        "N4"
+      ]
+    },
+    {
+      "text": "Argentina won on penalties.",
+      "scene": 4,
+      "claim_ids": [
+        "N1"
+      ]
+    }
+  ],
+  "words": 74,
+  "estimated_seconds": 29.6,
+  "inside_window": true,
+  "kept": [
+    "hook",
+    "result",
+    "shape1",
+    "shape2",
+    "weg",
+    "weg2",
+    "c1",
+    "c2"
+  ]
+}

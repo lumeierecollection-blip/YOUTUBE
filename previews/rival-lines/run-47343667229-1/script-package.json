@@ -1,0 +1,152 @@
+{
+  "channel": "rival-lines",
+  "production_run": "run-47343667229-1",
+  "topic": "Netherlands 2-2 Argentina, 2022 World Cup quarter-final: one shot in 82 minutes, then two goals",
+  "format": "short",
+  "sentences": [
+    {
+      "text": "Netherlands against Argentina, 2022: in the first eighty-two minutes, the Netherlands took one shot to Argentina's seven.",
+      "scene": 0,
+      "claim_ids": [
+        "N2"
+      ]
+    },
+    {
+      "text": "It finished two-all.",
+      "scene": 0,
+      "claim_ids": [
+        "N1"
+      ]
+    },
+    {
+      "text": "In the sixty-fifth minute the Netherlands left their back three for a four-two-three-one.",
+      "scene": 1,
+      "claim_ids": [
+        "N3"
+      ]
+    },
+    {
+      "text": "In the seventy-ninth they moved to a four-four-two.",
+      "scene": 1,
+      "claim_ids": [
+        "N3"
+      ]
+    },
+    {
+      "text": "Wout Weghorst came on in the seventy-eighth minute and scored with his first shot in the eighty-third.",
+      "scene": 2,
+      "claim_ids": [
+        "N4"
+      ]
+    },
+    {
+      "text": "His second shot went in during added time.",
+      "scene": 2,
+      "claim_ids": [
+        "N4"
+      ]
+    },
+    {
+      "text": "The Netherlands scored twice.",
+      "scene": 3,
+      "claim_ids": [
+        "N4"
+      ]
+    },
+    {
+      "text": "Argentina won on penalties.",
+      "scene": 3,
+      "claim_ids": [
+        "N1"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "statsbomb",
+      "url": "https://github.com/statsbomb/open-data/blob/master/data/events/3869321.json",
+      "published": "2026-11-10",
+      "title": "StatsBomb Open Data, FIFA World Cup 2022 events (match 3869321)",
+      "licence": "StatsBomb Open Data terms: credit StatsBomb and show their logo"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "N1",
+      "claim": "The quarter-final finished 2-2 after extra time and Argentina won the penalty shootout 4-3.",
+      "source_id": "statsbomb",
+      "source_url": "https://github.com/statsbomb/open-data/blob/master/data/events/3869321.json",
+      "published": "2026-11-10",
+      "excerpt": "score 2-2 after periods 1-4; shootout events: Argentina 4 goals, Netherlands 3 goals",
+      "confidence": "high",
+      "context": "Counted from the recorded Shot events, period 5 for the shootout.",
+      "contradictory_evidence": [],
+      "editorial_status": "measured_statistic"
+    },
+    {
+      "claim_id": "N2",
+      "claim": "Before the 83rd minute the Netherlands had one shot and Argentina had seven.",
+      "source_id": "statsbomb",
+      "source_url": "https://github.com/statsbomb/open-data/blob/master/data/events/3869321.json",
+      "published": "2026-11-10",
+      "excerpt": "Shots before period 2 minute 82 second 17: Netherlands 1 (minute 23), Argentina 7",
+      "confidence": "high",
+      "context": "Counted from the recorded Shot events. Shootout excluded.",
+      "contradictory_evidence": [],
+      "editorial_status": "measured_statistic"
+    },
+    {
+      "claim_id": "N3",
+      "claim": "The Netherlands changed shape in the 65th minute, from a back three to 4-2-3-1, and again in the 79th, to 4-4-2.",
+      "source_id": "statsbomb",
+      "source_url": "https://github.com/statsbomb/open-data/blob/master/data/events/3869321.json",
+      "published": "2026-11-10",
+      "excerpt": "Tactical Shift: period 2 minute 64 formation 4231; period 2 minute 78 formation 442; started 3412",
+      "confidence": "high",
+      "context": "StatsBomb's recorded tactical shifts; the clock shown is the event minute plus one.",
+      "contradictory_evidence": [],
+      "editorial_status": "measured_statistic"
+    },
+    {
+      "claim_id": "N4",
+      "claim": "Wout Weghorst came on in the 78th minute and scored the Netherlands' goals in the 83rd minute and in added time at the end of normal time, from his only two shots.",
+      "source_id": "statsbomb",
+      "source_url": "https://github.com/statsbomb/open-data/blob/master/data/events/3869321.json",
+      "published": "2026-11-10",
+      "excerpt": "Substitution period 2 minute 77; Weghorst shots: period 2 minute 82 and period 2 minute 100, both Goal",
+      "confidence": "high",
+      "context": "Event minute 100 of period 2 is beyond the 90 minutes of normal time, so it is added time.",
+      "contradictory_evidence": [],
+      "editorial_status": "measured_statistic"
+    },
+    {
+      "claim_id": "N5",
+      "claim": "Six of the Netherlands' seven shots came from possessions that began with a free kick, including both goals.",
+      "source_id": "statsbomb",
+      "source_url": "https://github.com/statsbomb/open-data/blob/master/data/events/3869321.json",
+      "published": "2026-11-10",
+      "excerpt": "Shot play_pattern From Free Kick: 6 of 7; both goals included",
+      "confidence": "high",
+      "context": "StatsBomb's play pattern records how the possession started.",
+      "contradictory_evidence": [],
+      "editorial_status": "measured_statistic"
+    },
+    {
+      "claim_id": "N6",
+      "claim": "Over the whole match StatsBomb's expected-goals model gave Argentina 1.94 and the Netherlands 0.57, from 14 shots to 7.",
+      "source_id": "statsbomb",
+      "source_url": "https://github.com/statsbomb/open-data/blob/master/data/events/3869321.json",
+      "published": "2026-11-10",
+      "excerpt": "sum of statsbomb_xg over periods 1-4: Argentina 1.94, Netherlands 0.57; shots 14 and 7",
+      "confidence": "high",
+      "context": "Expected goals is a model.",
+      "contradictory_evidence": [],
+      "editorial_status": "measured_statistic"
+    }
+  ],
+  "quality_report": {
+    "approved_by": "not reviewed by the engine critic",
+    "written_by": "written directly on the owner's instruction from fetched sources",
+    "independent_provider": false
+  }
+}
