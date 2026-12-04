@@ -1,0 +1,84 @@
+{
+  "measured_wpm": 171.3,
+  "calibration_seconds": 14.36,
+  "voice": "gemini:Rasalgethi",
+  "sentences": [
+    {
+      "text": "In eighty-two minutes, the Netherlands took one shot to Argentina's seven.",
+      "scene": 0,
+      "claim_ids": [
+        "N2"
+      ]
+    },
+    {
+      "text": "It finished two-all.",
+      "scene": 0,
+      "claim_ids": [
+        "N1"
+      ]
+    },
+    {
+      "text": "The Netherlands left their back three in the sixty-fifth minute.",
+      "scene": 1,
+      "claim_ids": [
+        "N3"
+      ]
+    },
+    {
+      "text": "In the seventy-ninth they moved to a four-four-two.",
+      "scene": 1,
+      "claim_ids": [
+        "N3"
+      ]
+    },
+    {
+      "text": "Weghorst scored with his first shot, in the eighty-third minute.",
+      "scene": 2,
+      "claim_ids": [
+        "N4"
+      ]
+    },
+    {
+      "text": "His second shot went in during added time.",
+      "scene": 2,
+      "claim_ids": [
+        "N4"
+      ]
+    },
+    {
+      "text": "Six of the Netherlands' seven shots came from possessions that began with a free kick.",
+      "scene": 2,
+      "claim_ids": [
+        "N5"
+      ]
+    },
+    {
+      "text": "The Netherlands scored twice.",
+      "scene": 4,
+      "claim_ids": [
+        "N4"
+      ]
+    },
+    {
+      "text": "Argentina won on penalties.",
+      "scene": 4,
+      "claim_ids": [
+        "N1"
+      ]
+    }
+  ],
+  "words": 73,
+  "estimated_seconds": 29.5,
+  "inside_window": true,
+  "kept": [
+    "fk",
+    "hook",
+    "result",
+    "shape1",
+    "shape2",
+    "weg",
+    "weg2",
+    "c1",
+    "c2"
+  ]
+}
