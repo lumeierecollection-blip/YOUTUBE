@@ -23,6 +23,8 @@ const IO = { f: 0, center: [64, -12], zoom: 3.6, pitch: 0, bearing: 0 };
 const CH = { f: 0, center: [72, -6.3], zoom: 7.2, pitch: 0, bearing: 0 };
 const DGV = { f: 0, center: [72.3, -7.3], zoom: 8.8, pitch: 0, bearing: 0 };
 const L = (at, text, kind, from, dx, dy) => ({ at, text, kind, from, dx, dy });
+import { borderFills, borderLabels } from "../hp-borders.mjs";
+const V01V = [{ ...IO }, { ...IO, f: 300, zoom: 5.4, center: [68, -9] }], V09V = [{ ...IO, zoom: 3.9, center: [64, -12] }, { ...IO, f: 300, zoom: 4.2, center: [64, -12.5] }];
 
 export const EPISODE = {
   channel: "hidden-past", slug: "chagos", title: "Chagos: The Islands Britain Split Off, Then Emptied", target_minutes: 5,
@@ -30,15 +32,15 @@ export const EPISODE = {
   beats: [
     { id: "V01", part: "the stake", ref: "RealLifeLore formula: the present-day stake first, on one map", src: ["DISPUTE", "DG", "COORDS", "EOX"],
       vo: "The Chagos Islands are a British territory in the Indian Ocean, and Britain and the United States run a military base on one of them, Diego Garcia. On the twenty-second of May 2025, Britain signed a treaty to hand the islands to Mauritius. As of November 2026, that treaty has still not entered into force. To see why, you have to go back to 1965.",
-      scene: { type: "map", base: "s2", terrain: 0, views: [{ ...IO }, { ...IO, f: 300, zoom: 5.4, center: [68, -9] }],
+      scene: { type: "map", base: "s2", terrain: 0, views: V01V, fills: borderFills("chagos"),
         points: [{ id: "dg", at: C.DiegoGarcia, pulse: true, from: 90 }, { id: "pl", at: C.PortLouis, from: 30 }],
-        labels: [L(C.DiegoGarcia, "Diego Garcia", "place", 100, 18, 30), L(C.PortLouis, "Mauritius", "country", 40, 18, -26), L([75, -2], "Indian Ocean", "water", 50)],
+        labels: [L(C.DiegoGarcia, "Diego Garcia", "place", 100, 18, 30), L(C.PortLouis, "Mauritius", "country", 40, 18, -26), L([75, -2], "Indian Ocean", "water", 50), ...borderLabels("chagos", V01V, { skip: ["Mauritius"] })],
         tags: [{ text: "TREATY SIGNED 22 MAY 2025. NOT IN FORCE.", x: 110, y: 170, from: 80 }] } },
     { id: "V02", part: "the stake", ref: "the camera widens to show the whole archipelago", src: ["DISPUTE", "COORDS", "EOX"],
       vo: "The archipelago is a group of coral atolls in the central Indian Ocean. Britain has administered it as the British Indian Ocean Territory since 1965. Before that it was run as a dependency of Mauritius, after France ceded Mauritius and its dependencies to Britain in 1814.",
-      scene: { type: "map", base: "s2", terrain: 0, views: [{ ...CH, zoom: 6.4 }, { ...CH, f: 280, zoom: 7.4, center: [72, -6.4] }],
+      scene: { type: "map", base: "s2", terrain: 0, views: [{ ...CH, zoom: 6.4 }, { ...CH, f: 280, zoom: 7.4, center: [72, -6.4] }], fills: borderFills("chagos"),
         points: [{ id: "dg", at: C.DiegoGarcia, from: 40 }, { id: "pb", at: C.PerosBanhos, from: 60 }, { id: "sa", at: C.Salomon, from: 80 }],
-        labels: [L(C.DiegoGarcia, "Diego Garcia", "place", 50, 18, 26), L(C.PerosBanhos, "Peros Banhos", "place", 70, -200, 0), L(C.Salomon, "Salomon", "place", 90, 40, -50)],
+        labels: [L(C.DiegoGarcia, "Diego Garcia", "place", 50, 18, 26), L(C.PerosBanhos, "Peros Banhos", "place", 70, -200, 0), L(C.Salomon, "Salomon", "place", 90, 40, -50), L([71.5, -5.0], "Chagos Archipelago, British Indian Ocean Territory", "zone", 40)],
         tags: [{ text: "BIOT SINCE 1965. A MAURITIAN DEPENDENCY BEFORE.", x: 110, y: 170, from: 100 }] } },
     { id: "V03", part: "before 1965", ref: "dated history: the question, over a credited picture", src: ["PEOPLE", "COMMONS"],
       vo: "Whose islands were they? The two governments tell the story differently. Mauritius says some Chagossians can trace their roots back about two hundred years, to twenty-two slaves who arrived in 1783. Britain has said the islands were attached to Mauritius purely as a matter of convenience, and had no economic relevance to it beyond coconut products.",
@@ -60,10 +62,10 @@ export const EPISODE = {
       scene: { type: "footage", image: A("cg-aerial-1965"), date: "JULY - OCTOBER 1971", captions: [{ text: "Most of their dogs “were rounded up and gassed or burnt.”", source: "High Court judgment, as quoted in Wikipedia: Chagos dispute. Photo dated 1965: NRTSC, public domain", from: 130 }] } },
     { id: "V09", part: "the removal", ref: "the map shows where the people were sent", src: ["DISPUTE", "PEOPLE", "COORDS", "EOX"],
       vo: "As the remaining plantations ran down, the people of Peros Banhos and Salomon were shipped to Mauritius in 1972 and 1973. Between 1967 and 1973 the whole population was either prevented from returning or removed, most of them to Mauritius and a minority to Seychelles, to make way for a United States military base on Diego Garcia.",
-      scene: { type: "map", base: "s2", terrain: 0, views: [{ ...IO, zoom: 3.9, center: [64, -12] }, { ...IO, f: 300, zoom: 4.2, center: [64, -12.5] }],
+      scene: { type: "map", base: "s2", terrain: 0, views: V09V, fills: borderFills("chagos"),
         points: [{ id: "dg", at: C.DiegoGarcia, from: 20 }, { id: "pl", at: C.PortLouis, from: 60 }, { id: "vi", at: C.Victoria, from: 80 }],
         lines: [{ id: "tomu", coords: [C.DiegoGarcia, C.PortLouis], dash: [2, 1.5], from: 60, dur: 90 }, { id: "tose", coords: [C.DiegoGarcia, C.Victoria], dash: [2, 1.5], from: 90, dur: 90 }],
-        labels: [L(C.DiegoGarcia, "Chagos", "place", 30, 18, 30), L(C.PortLouis, "Mauritius", "country", 70, 18, -26), L(C.Victoria, "Seychelles", "country", 90, 18, 26)],
+        labels: [L(C.DiegoGarcia, "Chagos", "place", 30, 18, 30), L(C.PortLouis, "Mauritius", "country", 70, 18, -26), L(C.Victoria, "Seychelles", "country", 90, 18, 26), ...borderLabels("chagos", V09V, { skip: ["Mauritius", "Seychelles", "British Indian Ocean Territory"], pad: 120 })],
         tags: [{ text: "TO MAURITIUS AND SEYCHELLES, 1967 - 1973", x: 110, y: 170, from: 100 }] } },
     { id: "V10", part: "the removal", ref: "the numbers, stacked", src: ["DISPUTE", "PEOPLE"],
       vo: "The last ship left Peros Banhos on the twenty-sixth of May 1973. The population displaced is estimated at between one thousand five hundred and one thousand seven hundred and fifty people. Britain paid Mauritius six hundred and fifty thousand pounds towards their resettlement in 1972, and a further four million pounds ex gratia under a 1982 agreement.",
@@ -79,9 +81,9 @@ export const EPISODE = {
       scene: { type: "figures", image: A("cg-visit"), title: "From 2019 to the 2025 treaty", rows: [{ value: "13 - 1", label: "ICJ advisory opinion, February 2019" }, { value: "99 YEARS", label: "initial UK rights, 2025 treaty" }, { value: "£101 MILLION", label: "average a year, UK government figure", source: "Sources: Wikipedia: Chagos Archipelago sovereignty dispute; British Indian Ocean Territory" }] } },
     { id: "V14", part: "the limits", ref: "the sourced limits: what is still unsettled", src: ["DISPUTE", "COORDS", "EOX"],
       vo: "Here is where the story stops being settled. As of November 2026 the treaty has not entered into force. Britain said a change in the American position made it impossible to update the 1966 notes, and the bill to implement the treaty lapsed in April. In December 2025 a United Nations committee called on both governments to suspend ratification and to seek the Chagossians' free, prior and informed consent. This video relies on published summaries and quoted texts, not the archives, and the sources give a range for the number of people removed.",
-      scene: { type: "map", base: "s2", terrain: 0, views: [{ ...DGV, zoom: 8.2 }, { ...DGV, f: 300, zoom: 9.2 }],
+      scene: { type: "map", base: "s2", terrain: 0, views: [{ ...DGV, zoom: 8.2 }, { ...DGV, f: 300, zoom: 9.2 }], fills: borderFills("chagos"),
         points: [{ id: "dg", at: C.DiegoGarcia, pulse: true, from: 40 }],
-        labels: [L(C.DiegoGarcia, "Diego Garcia", "place", 50, 18, 30)],
+        labels: [L(C.DiegoGarcia, "Diego Garcia", "place", 50, 18, 30), L([72.9, -6.7], "British Indian Ocean Territory", "zone", 40)],
         tags: [{ text: "NOT IN FORCE AS OF NOVEMBER 2026", x: 110, y: 170, from: 60 }, { text: "SOURCES GIVE A RANGE: 1,500 - 1,750", x: 110, y: 240, from: 150 }] } },
     { id: "V15", part: "close", ref: "the closing question", src: ["DISPUTE", "DG"],
       vo: "In 1965, islands were split off so that a base could be built, and the people who lived there were removed by 1973. In 2025, Britain signed away sovereignty, but the treaty is still not in force, and a United Nations committee has asked that the Chagossians' consent come first. Who should decide the future of islands: the governments that sign the treaties, or the people who were taken from them? Tell us what you think in the comments.",
