@@ -76,7 +76,7 @@ function Locator({ loc, pal, views, from, to }) {
   const vx = lx(cam.center[0] - dLon / 2), vy = ly(cam.center[1] + dLat / 2), vw = Math.max((dLon / (LON1 - LON0)) * LW, 6), vh = Math.max((dLat / (LAT1 - LAT0)) * LH, 6);
   const fill = { Canada: pal.canada, "United States": pal.usa, Mexico: pal.mexico };
   return (
-    <div style={{ position: "absolute", left: 60, top: 190, width: LW + 24, opacity: a, background: pal.panel, borderRadius: 6, padding: 12, fontFamily: COND, color: pal.text }}>
+    <div style={{ position: "absolute", left: 60, top: 250, width: LW + 24, opacity: a, background: pal.panel, borderRadius: 6, padding: 12, fontFamily: COND, color: pal.text }}>
       <svg width={LW} height={LH} viewBox={`0 0 ${LW} ${LH}`} style={{ display: "block", background: pal.sea }}>
         {loc.countries.map((c) => <path key={c.name} d={geomPath(c.geometry)} fill={fill[c.name]} stroke={pal.edge} strokeWidth={1.2} />)}
         {loc.labels.map((l) => <text key={l.text} x={lx(l.at[0])} y={ly(l.at[1])} textAnchor="middle" fontSize={22} fontWeight={700} letterSpacing="0.08em" fill={pal.text} style={{ textTransform: "uppercase" }}>{l.text}</text>)}
