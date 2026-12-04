@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-04T21:05:08.983Z",
+  "rebuilt_at": "2026-12-04T21:05:19.095Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -61,20 +61,20 @@
     {
       "key": "court-and-spotlight",
       "agent": "agent-court-and-spotlight",
-      "stage": "render_complete",
+      "stage": "qa_passed",
       "status": "ok",
-      "at": "2026-12-04T21:05:08.202Z",
+      "at": "2026-12-04T21:05:18.562Z",
       "branch": "preview/court-and-spotlight-lastclause-stubhub-total-price",
       "commit": "347f5085",
       "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47422328062#artifacts)",
-      "sheet": "",
-      "scenes": "",
+      "sheet": "[contact-sheet.jpg](court-and-spotlight/run-47422328062-1/contact-sheet.jpg)",
+      "scenes": "[scene-s1.jpg](court-and-spotlight/run-47422328062-1/scene-s1.jpg) [scene-s2.jpg](court-and-spotlight/run-47422328062-1/scene-s2.jpg) [scene-s3.jpg](court-and-spotlight/run-47422328062-1/scene-s3.jpg) [scene-s4.jpg](court-and-spotlight/run-47422328062-1/scene-s4.jpg)",
       "voice": "",
       "script": "",
       "plan": "[scene-plan.json](court-and-spotlight/run-47422328062-1/scene-plan.json)",
-      "qa": "",
+      "qa": "[qa-report.json](court-and-spotlight/run-47422328062-1/qa-report.json)",
       "blocker": "",
-      "lastOk": "2026-12-04T21:05:08.202Z",
+      "lastOk": "2026-12-04T21:05:18.562Z",
       "run": "run-47422328062-1"
     },
     {
