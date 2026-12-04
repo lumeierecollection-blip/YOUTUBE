@@ -2,10 +2,11 @@
   "channel": "rival-lines",
   "production_run": "run-47343667229-1",
   "agent": "agent-rival-lines",
-  "stage": "render_complete",
-  "status": "ok",
-  "timestamp": "2026-12-04T13:31:46.242Z",
+  "stage": "blocked",
+  "status": "failed",
+  "timestamp": "2026-12-04T13:31:50.450Z",
   "branch": "preview/rival-lines-netherlands-argentina--half",
   "commit": "523e438b35090a1c0e15c23ba1167f76ea0c97de",
-  "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47343667229#artifacts"
+  "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47343667229#artifacts",
+  "issues": "resolution 540x960"
 }
