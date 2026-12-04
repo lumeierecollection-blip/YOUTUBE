@@ -1,0 +1,525 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hookW",
+      "treatment": "prompt-and-models",
+      "objective": "Show the real question as sent, with the four model names it was sent to ten times each",
+      "background": "white",
+      "from": 0,
+      "to": 194,
+      "start_s": 0,
+      "end_s": 6.466666666666667
+    },
+    {
+      "id": "s2",
+      "kind": "scoreW",
+      "treatment": "count-bars",
+      "objective": "Four bars filling to 10, 8, 2 and 0 right answers as each score is spoken, with the correct answer shown once",
+      "background": "white",
+      "from": 194,
+      "to": 459,
+      "start_s": 6.466666666666667,
+      "end_s": 15.3
+    },
+    {
+      "id": "s3",
+      "kind": "qwenW",
+      "treatment": "reply-chips",
+      "objective": "The ten stored Qwen replies as chips, the five different weekdays marked",
+      "background": "white",
+      "from": 459,
+      "to": 529,
+      "start_s": 15.3,
+      "end_s": 17.633333333333333
+    },
+    {
+      "id": "s4",
+      "kind": "allamW",
+      "treatment": "reply-chips",
+      "objective": "The ten stored Allam replies as chips, Sunday eight and Saturday two",
+      "background": "white",
+      "from": 529,
+      "to": 650,
+      "start_s": 17.633333333333333,
+      "end_s": 21.666666666666668
+    },
+    {
+      "id": "s5",
+      "kind": "totalsW",
+      "treatment": "table",
+      "objective": "The three season totals over seven questions as counted",
+      "background": "white",
+      "from": 650,
+      "to": 817,
+      "start_s": 21.666666666666668,
+      "end_s": 27.233333333333334
+    },
+    {
+      "id": "s6",
+      "kind": "limitW",
+      "treatment": "limits-card",
+      "objective": "The stated limits of this one run, then the closing question",
+      "background": "accent panel",
+      "from": 817,
+      "to": 1050,
+      "start_s": 27.233333333333334,
+      "end_s": 35
+    }
+  ],
+  "captions": [
+    {
+      "text": "We asked four AI models",
+      "from": 0,
+      "to": 56,
+      "words": [
+        {
+          "text": "We",
+          "from": 0
+        },
+        {
+          "text": "asked",
+          "from": 12
+        },
+        {
+          "text": "four",
+          "from": 20
+        },
+        {
+          "text": "AI",
+          "from": 33
+        },
+        {
+          "text": "models",
+          "from": 43
+        }
+      ]
+    },
+    {
+      "text": "what day of the week",
+      "from": 56,
+      "to": 84,
+      "words": [
+        {
+          "text": "what",
+          "from": 56
+        },
+        {
+          "text": "day",
+          "from": 66
+        },
+        {
+          "text": "of",
+          "from": 74
+        },
+        {
+          "text": "the",
+          "from": 77
+        },
+        {
+          "text": "week",
+          "from": 79
+        }
+      ]
+    },
+    {
+      "text": "4 July 2019 was ten",
+      "from": 84,
+      "to": 153,
+      "words": [
+        {
+          "text": "4",
+          "from": 84
+        },
+        {
+          "text": "July",
+          "from": 94
+        },
+        {
+          "text": "2019",
+          "from": 103
+        },
+        {
+          "text": "was",
+          "from": 126
+        },
+        {
+          "text": "ten",
+          "from": 139
+        }
+      ]
+    },
+    {
+      "text": "times each",
+      "from": 153,
+      "to": 181,
+      "words": [
+        {
+          "text": "times",
+          "from": 153
+        },
+        {
+          "text": "each",
+          "from": 167
+        }
+      ]
+    },
+    {
+      "text": "GPT-OSS 120B was right ten",
+      "from": 194,
+      "to": 279,
+      "words": [
+        {
+          "text": "GPT-OSS",
+          "from": 194
+        },
+        {
+          "text": "120B",
+          "from": 229
+        },
+        {
+          "text": "was",
+          "from": 250
+        },
+        {
+          "text": "right",
+          "from": 257
+        },
+        {
+          "text": "ten",
+          "from": 266
+        }
+      ]
+    },
+    {
+      "text": "times",
+      "from": 279,
+      "to": 295,
+      "words": [
+        {
+          "text": "times",
+          "from": 279
+        }
+      ]
+    },
+    {
+      "text": "GPT-OSS 20B eight Qwen",
+      "from": 307,
+      "to": 392,
+      "words": [
+        {
+          "text": "GPT-OSS",
+          "from": 307
+        },
+        {
+          "text": "20B",
+          "from": 337
+        },
+        {
+          "text": "eight",
+          "from": 353
+        },
+        {
+          "text": "Qwen",
+          "from": 371
+        }
+      ]
+    },
+    {
+      "text": "two Allam",
+      "from": 407,
+      "to": 429,
+      "words": [
+        {
+          "text": "two",
+          "from": 407
+        },
+        {
+          "text": "Allam",
+          "from": 411
+        }
+      ]
+    },
+    {
+      "text": "none Qwen",
+      "from": 440,
+      "to": 479,
+      "words": [
+        {
+          "text": "none",
+          "from": 440
+        },
+        {
+          "text": "Qwen",
+          "from": 459
+        }
+      ]
+    },
+    {
+      "text": "gave five different answers Allam",
+      "from": 493,
+      "to": 544,
+      "words": [
+        {
+          "text": "gave",
+          "from": 493
+        },
+        {
+          "text": "five",
+          "from": 495
+        },
+        {
+          "text": "different",
+          "from": 505
+        },
+        {
+          "text": "answers",
+          "from": 517
+        },
+        {
+          "text": "Allam",
+          "from": 529
+        }
+      ]
+    },
+    {
+      "text": "said Sunday eight times and",
+      "from": 553,
+      "to": 598,
+      "words": [
+        {
+          "text": "said",
+          "from": 553
+        },
+        {
+          "text": "Sunday",
+          "from": 560
+        },
+        {
+          "text": "eight",
+          "from": 566
+        },
+        {
+          "text": "times",
+          "from": 581
+        },
+        {
+          "text": "and",
+          "from": 589
+        }
+      ]
+    },
+    {
+      "text": "Saturday twice",
+      "from": 598,
+      "to": 623,
+      "words": [
+        {
+          "text": "Saturday",
+          "from": 598
+        },
+        {
+          "text": "twice",
+          "from": 610
+        }
+      ]
+    },
+    {
+      "text": "The 120B model scored seventy",
+      "from": 650,
+      "to": 701,
+      "words": [
+        {
+          "text": "The",
+          "from": 650
+        },
+        {
+          "text": "120B",
+          "from": 650
+        },
+        {
+          "text": "model",
+          "from": 670
+        },
+        {
+          "text": "scored",
+          "from": 677
+        },
+        {
+          "text": "seventy",
+          "from": 686
+        }
+      ]
+    },
+    {
+      "text": "out of seventy Qwen",
+      "from": 701,
+      "to": 742,
+      "words": [
+        {
+          "text": "out",
+          "from": 701
+        },
+        {
+          "text": "of",
+          "from": 711
+        },
+        {
+          "text": "seventy",
+          "from": 714
+        },
+        {
+          "text": "Qwen",
+          "from": 722
+        }
+      ]
+    },
+    {
+      "text": "got twenty-nine Allam",
+      "from": 755,
+      "to": 785,
+      "words": [
+        {
+          "text": "got",
+          "from": 755
+        },
+        {
+          "text": "twenty-nine",
+          "from": 756
+        },
+        {
+          "text": "Allam",
+          "from": 767
+        }
+      ]
+    },
+    {
+      "text": "got six That is one",
+      "from": 797,
+      "to": 862,
+      "words": [
+        {
+          "text": "got",
+          "from": 797
+        },
+        {
+          "text": "six",
+          "from": 807
+        },
+        {
+          "text": "That",
+          "from": 817
+        },
+        {
+          "text": "is",
+          "from": 848
+        },
+        {
+          "text": "one",
+          "from": 852
+        }
+      ]
+    },
+    {
+      "text": "run on Groq with default",
+      "from": 862,
+      "to": 915,
+      "words": [
+        {
+          "text": "run",
+          "from": 862
+        },
+        {
+          "text": "on",
+          "from": 871
+        },
+        {
+          "text": "Groq",
+          "from": 885
+        },
+        {
+          "text": "with",
+          "from": 895
+        },
+        {
+          "text": "default",
+          "from": 904
+        }
+      ]
+    },
+    {
+      "text": "settings",
+      "from": 915,
+      "to": 931,
+      "words": [
+        {
+          "text": "settings",
+          "from": 915
+        }
+      ]
+    },
+    {
+      "text": "A sample",
+      "from": 945,
+      "to": 958,
+      "words": [
+        {
+          "text": "A",
+          "from": 945
+        },
+        {
+          "text": "sample",
+          "from": 946
+        }
+      ]
+    },
+    {
+      "text": "not a ranking",
+      "from": 968,
+      "to": 982,
+      "words": [
+        {
+          "text": "not",
+          "from": 968
+        },
+        {
+          "text": "a",
+          "from": 971
+        },
+        {
+          "text": "ranking",
+          "from": 973
+        }
+      ]
+    },
+    {
+      "text": "What should we ask next",
+      "from": 997,
+      "to": 1023,
+      "words": [
+        {
+          "text": "What",
+          "from": 997
+        },
+        {
+          "text": "should",
+          "from": 1001
+        },
+        {
+          "text": "we",
+          "from": 1004
+        },
+        {
+          "text": "ask",
+          "from": 1008
+        },
+        {
+          "text": "next",
+          "from": 1013
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 1050,
+  "duration_s": 35
+}
