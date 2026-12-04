@@ -1,0 +1,92 @@
+{
+  "channel_id": "11",
+  "topic_slug": "bepicolombo-arrives-at-mercury-ten-billion-km",
+  "format": "shorts",
+  "hook": "Spacecraft BepiColombo traveled 10 billion kilometers to reach Mercury.",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "0:00-0:06",
+      "voiceover": "Spacecraft BepiColombo traveled 10 billion kilometers to reach Mercury.",
+      "visual_cue": "Cinematic shot of the BepiColombo spacecraft journeying through dark space toward Mercury",
+      "sfx_cue": "Deep space rumble tension hum",
+      "b_roll": [
+        "BepiColombo spacecraft in space ESA render",
+        "Mercury planet sphere in dark space"
+      ],
+      "animation_cue": "Slow zoom on space probe trajectory",
+      "transition_out": "Hard cut on beat",
+      "text_overlay": {
+        "text": "10 Billion Kilometers Traveled"
+      }
+    },
+    {
+      "id": "setup",
+      "timing": "0:06-0:24",
+      "voiceover": "In November 2026, BepiColombo entered orbit around Mercury after an 8-year journey. The probe completed 1 flyby of Earth plus 2 flybys of Venus. Could it withstand temperatures reaching 430 degrees Celsius at Mercury?",
+      "visual_cue": "Orbital trajectory graphics around Venus and Earth leading into Mercury arrival",
+      "sfx_cue": "Subtle digital telemetry beeps and solar wind swoosh",
+      "b_roll": [
+        "Earth and Venus planetary flyby render",
+        "Sun glaring intensely near Mercury orbit"
+      ],
+      "animation_cue": "Graphic line tracking flybys across inner Solar System",
+      "transition_out": "Wipe transition",
+      "text_overlay": {
+        "text": "430°C Heat at Mercury"
+      }
+    },
+    {
+      "id": "rehook",
+      "timing": "0:24-0:30",
+      "voiceover": "Extreme conditions also plunge down to -180 degrees Celsius.",
+      "visual_cue": "Thermal readout shift showing dramatic cooling on the dark side of Mercury",
+      "sfx_cue": "Low bass drop and freezing wind accent",
+      "b_roll": [
+        "Mercury shadowed crater surface close-up",
+        "Extreme temperature gauge animation"
+      ],
+      "animation_cue": "Contrast pulse on cold side of planet",
+      "transition_out": "Quick dissolve",
+      "text_overlay": {
+        "text": "-180°C Cold Limit"
+      }
+    },
+    {
+      "id": "payoff",
+      "timing": "0:30-0:42",
+      "voiceover": "BepiColombo succeeded, becoming only the second mission to orbit Mercury. It follows NASA's MESSENGER in 2011.",
+      "visual_cue": "Historical milestone visual comparing MESSENGER in 2011 to BepiColombo in orbit",
+      "sfx_cue": "Rising triumphant orchestral swell",
+      "b_roll": [
+        "NASA MESSENGER spacecraft graphic 2011",
+        "BepiColombo in stable orbit around Mercury"
+      ],
+      "animation_cue": "Side-by-side milestone confirmation marker",
+      "transition_out": "Fade to black short",
+      "text_overlay": {
+        "text": "Second Mission in History"
+      }
+    },
+    {
+      "id": "close",
+      "timing": "0:42-0:48",
+      "voiceover": "Ten billion kilometers brought orbit around the innermost planet.",
+      "visual_cue": "Final breathtaking silhouette of BepiColombo orbiting Mercury in front of the Sun",
+      "sfx_cue": "Resonant synth resolve fade out",
+      "b_roll": [
+        "Mercury horizon with distant Sun glow",
+        "European Space Agency spacecraft diagram"
+      ],
+      "animation_cue": "Slow push out to wide space view",
+      "transition_out": "Fade out",
+      "text_overlay": {
+        "text": "BepiColombo at Mercury"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.bbc.com/news/articles/c39w9l4v1p9ro",
+    "https://www.nature.com/articles/d41586-026-03803-8"
+  ]
+}

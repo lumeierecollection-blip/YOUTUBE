@@ -1,0 +1,109 @@
+{
+  "topic_slug": "bepicolombo-arrives-at-mercury-ten-billion-km",
+  "strongest_angle": "The historic arrival of the ESA and JAXA BepiColombo spacecraft at Mercury after traveling ten billion kilometers over an eight-year journey, making it only the second mission to enter orbit around the planet after NASA's MESSENGER in 2011.",
+  "key_facts": [
+    {
+      "fact": "After an eight-year journey traveling almost six billion miles (10 billion kilometers), the BepiColombo spacecraft arrived and entered orbit around Mercury in November 2026.",
+      "source_url": "https://www.bbc.com/news/articles/c39w9l4v1p9ro",
+      "source_name": "BBC News",
+      "confidence": "high"
+    },
+    {
+      "fact": "BepiColombo is only the second mission—following NASA's MESSENGER in 2011—to successfully enter orbit around Mercury, the innermost planet of the Solar System.",
+      "source_url": "https://www.nature.com/articles/d41586-026-03803-8",
+      "source_name": "Nature",
+      "confidence": "high"
+    },
+    {
+      "fact": "During its inner Solar System journey prior to arrival, the BepiColombo spacecraft completed one flyby of Earth, two flybys of Venus, and six flybys of Mercury.",
+      "source_url": "https://www.esa.int/media/about-us/directorates/science/bepicolombo/bepicolombo-arrival-at-mercury-trailer",
+      "source_name": "European Space Agency",
+      "confidence": "high"
+    },
+    {
+      "fact": "Operating in an extreme environment at Mercury, BepiColombo faces temperatures that reach up to 430 degrees Celsius and plunge down to -180 degrees Celsius.",
+      "source_url": "https://www.bbc.com/news/articles/c39w9l4v1p9ro",
+      "source_name": "BBC News",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Total distance traveled",
+      "value": 10,
+      "unit": "billion kilometers",
+      "source_url": "https://www.bbc.com/news/articles/c39w9l4v1p9ro"
+    },
+    {
+      "label": "Journey duration",
+      "value": 8,
+      "unit": "years",
+      "source_url": "https://www.bbc.com/news/articles/c39w9l4v1p9ro"
+    },
+    {
+      "label": "Mercury flybys completed",
+      "value": 6,
+      "unit": "flybys",
+      "source_url": "https://www.esa.int/media/about-us/directorates/science/bepicolombo/bepicolombo-arrival-at-mercury-trailer"
+    },
+    {
+      "label": "Venus flybys completed",
+      "value": 2,
+      "unit": "flybys",
+      "source_url": "https://www.esa.int/media/about-us/directorates/science/bepicolombo/bepicolombo-arrival-at-mercury-trailer"
+    },
+    {
+      "label": "Earth flybys completed",
+      "value": 1,
+      "unit": "flyby",
+      "source_url": "https://www.esa.int/media/about-us/directorates/science/bepicolombo/bepicolombo-arrival-at-mercury-trailer"
+    },
+    {
+      "label": "Maximum temperature at Mercury",
+      "value": 430,
+      "unit": "degrees Celsius",
+      "source_url": "https://www.bbc.com/news/articles/c39w9l4v1p9ro"
+    },
+    {
+      "label": "Minimum temperature at Mercury",
+      "value": -180,
+      "unit": "degrees Celsius",
+      "source_url": "https://www.bbc.com/news/articles/c39w9l4v1p9ro"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "BepiColombo",
+      "kind": "object"
+    },
+    {
+      "name": "Mercury",
+      "kind": "place"
+    },
+    {
+      "name": "European Space Agency",
+      "kind": "organization"
+    },
+    {
+      "name": "Japan Aerospace Exploration Agency",
+      "kind": "organization"
+    },
+    {
+      "name": "NASA",
+      "kind": "organization"
+    },
+    {
+      "name": "MESSENGER",
+      "kind": "object"
+    },
+    {
+      "name": "Venus",
+      "kind": "place"
+    },
+    {
+      "name": "Earth",
+      "kind": "place"
+    }
+  ]
+}
