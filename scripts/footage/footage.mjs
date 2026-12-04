@@ -14,7 +14,7 @@
  * The register is data/rival-lines/footage-register.json. A source that needs a key we do not have (Pixabay with no PIXABAY_API_KEY) is reported as an isolated limitation and the rest continue.
  */
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { searchCommons, normalizeCandidate } from "../rival-lines-assets.mjs";
@@ -140,7 +140,13 @@ async function fetchClip() {
   } else if (c.download_url) {
     // Commons candidates carry a thumbnail JPG; the original video is behind Special:FilePath.
     const src = c.source === "Wikimedia Commons" ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(c.title.replace(/ /g, "_"))}` : c.download_url;
-    ff(["-user_agent", UA, "-ss", String(ss), "-t", String(dur), "-i", src, "-vf", "scale=-2:720,fps=30", "-c:v", "libx264", "-crf", "24", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-an", out]);
+    // Seeking inside a remote webm yields zero frames, so the original is downloaded whole, cut, then removed.
+    const whole = join(dir, `${stem}.src.webm`);
+    const r = await polite(src, { headers: { "user-agent": UA }, redirect: "follow" });
+    if (!r.ok) throw new Error(`video download HTTP ${r.status}`);
+    writeFileSync(whole, Buffer.from(await r.arrayBuffer()));
+    try { ff(["-ss", String(ss), "-t", String(dur), "-i", whole, "-vf", "scale=-2:720,fps=30", "-c:v", "libx264", "-crf", "24", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-an", out]); } finally { rmSync(whole, { force: true }); }
+    if (statSync(out).size < 20000) throw new Error(`cut at ${ss}s produced no video: the clip is probably shorter than that`);
   } else throw new Error("candidate has no direct download URL");
   ff(["-i", out, "-vf", "fps=2,scale=240:-1,tile=6x2", "-frames:v", "1", join(dir, `${stem}.contact.jpg`)]);
   const attribution = c.source === "Wikimedia Commons" ? `${c.uploader || "unknown author"}, ${c.licence}, Wikimedia Commons (${c.url})` : `${c.uploader || ""} via ${c.source} (${c.url}), ${c.licence}`;
