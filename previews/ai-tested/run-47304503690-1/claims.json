@@ -1,0 +1,123 @@
+[
+  {
+    "claim_id": "design",
+    "claim": "Four models were each asked \"What day of the week was 4 July 2019? Answer with only the weekday name.\" ten times in ten separate requests. The correct answer is Thursday.",
+    "source_id": "s1",
+    "source_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47221594144",
+    "published": "2026-12-03",
+    "excerpt": "Four models were each asked \"What day of the week was 4 July 2019? Answer with only the weekday name.\" ten times in ten separate requests. The correct answer is Thursday.",
+    "confidence": "high",
+    "context": "Counted from the raw replies kept by GitHub Actions run 47221594144 on 2026-12-03: seven questions, ten separate requests per question and model, four Groq chat models, default settings, no temperature set. One run only; results can change between runs and as models update.",
+    "editorial_status": "measured_statistic"
+  },
+  {
+    "claim_id": "s120",
+    "claim": "GPT-OSS 120B answered Thursday in 10 of 10 asks.",
+    "source_id": "s1",
+    "source_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47221594144",
+    "published": "2026-12-03",
+    "excerpt": "GPT-OSS 120B answered Thursday in 10 of 10 asks.",
+    "confidence": "high",
+    "context": "Counted from the raw replies kept by GitHub Actions run 47221594144 on 2026-12-03: seven questions, ten separate requests per question and model, four Groq chat models, default settings, no temperature set. One run only; results can change between runs and as models update.",
+    "editorial_status": "measured_statistic"
+  },
+  {
+    "claim_id": "s20",
+    "claim": "GPT-OSS 20B answered Thursday in 8 of 10 asks.",
+    "source_id": "s1",
+    "source_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47221594144",
+    "published": "2026-12-03",
+    "excerpt": "GPT-OSS 20B answered Thursday in 8 of 10 asks.",
+    "confidence": "high",
+    "context": "Counted from the raw replies kept by GitHub Actions run 47221594144 on 2026-12-03: seven questions, ten separate requests per question and model, four Groq chat models, default settings, no temperature set. One run only; results can change between runs and as models update.",
+    "editorial_status": "measured_statistic"
+  },
+  {
+    "claim_id": "sq",
+    "claim": "Qwen answered Thursday in 2 of 10 asks.",
+    "source_id": "s1",
+    "source_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47221594144",
+    "published": "2026-12-03",
+    "excerpt": "Qwen answered Thursday in 2 of 10 asks.",
+    "confidence": "high",
+    "context": "Counted from the raw replies kept by GitHub Actions run 47221594144 on 2026-12-03: seven questions, ten separate requests per question and model, four Groq chat models, default settings, no temperature set. One run only; results can change between runs and as models update.",
+    "editorial_status": "measured_statistic"
+  },
+  {
+    "claim_id": "sa",
+    "claim": "Allam answered Thursday in 0 of 10 asks.",
+    "source_id": "s1",
+    "source_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47221594144",
+    "published": "2026-12-03",
+    "excerpt": "Allam answered Thursday in 0 of 10 asks.",
+    "confidence": "high",
+    "context": "Counted from the raw replies kept by GitHub Actions run 47221594144 on 2026-12-03: seven questions, ten separate requests per question and model, four Groq chat models, default settings, no temperature set. One run only; results can change between runs and as models update.",
+    "editorial_status": "measured_statistic"
+  },
+  {
+    "claim_id": "qwen5",
+    "claim": "Qwen gave five different weekday answers across its ten asks.",
+    "source_id": "s1",
+    "source_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47221594144",
+    "published": "2026-12-03",
+    "excerpt": "Qwen gave five different weekday answers across its ten asks.",
+    "confidence": "high",
+    "context": "Counted from the raw replies kept by GitHub Actions run 47221594144 on 2026-12-03: seven questions, ten separate requests per question and model, four Groq chat models, default settings, no temperature set. One run only; results can change between runs and as models update.",
+    "editorial_status": "measured_statistic"
+  },
+  {
+    "claim_id": "allam",
+    "claim": "Allam answered Sunday 8 times and Saturday twice.",
+    "source_id": "s1",
+    "source_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47221594144",
+    "published": "2026-12-03",
+    "excerpt": "Allam answered Sunday 8 times and Saturday twice.",
+    "confidence": "high",
+    "context": "Counted from the raw replies kept by GitHub Actions run 47221594144 on 2026-12-03: seven questions, ten separate requests per question and model, four Groq chat models, default settings, no temperature set. One run only; results can change between runs and as models update.",
+    "editorial_status": "measured_statistic"
+  },
+  {
+    "claim_id": "tot120",
+    "claim": "Across the seven questions GPT-OSS 120B was right 70 of 70 times.",
+    "source_id": "s1",
+    "source_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47221594144",
+    "published": "2026-12-03",
+    "excerpt": "Across the seven questions GPT-OSS 120B was right 70 of 70 times.",
+    "confidence": "high",
+    "context": "Counted from the raw replies kept by GitHub Actions run 47221594144 on 2026-12-03: seven questions, ten separate requests per question and model, four Groq chat models, default settings, no temperature set. One run only; results can change between runs and as models update.",
+    "editorial_status": "measured_statistic"
+  },
+  {
+    "claim_id": "totq",
+    "claim": "Across the seven questions Qwen was right 29 of 70 times.",
+    "source_id": "s1",
+    "source_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47221594144",
+    "published": "2026-12-03",
+    "excerpt": "Across the seven questions Qwen was right 29 of 70 times.",
+    "confidence": "high",
+    "context": "Counted from the raw replies kept by GitHub Actions run 47221594144 on 2026-12-03: seven questions, ten separate requests per question and model, four Groq chat models, default settings, no temperature set. One run only; results can change between runs and as models update.",
+    "editorial_status": "measured_statistic"
+  },
+  {
+    "claim_id": "tota",
+    "claim": "Across the seven questions Allam was right 6 of 70 times.",
+    "source_id": "s1",
+    "source_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47221594144",
+    "published": "2026-12-03",
+    "excerpt": "Across the seven questions Allam was right 6 of 70 times.",
+    "confidence": "high",
+    "context": "Counted from the raw replies kept by GitHub Actions run 47221594144 on 2026-12-03: seven questions, ten separate requests per question and model, four Groq chat models, default settings, no temperature set. One run only; results can change between runs and as models update.",
+    "editorial_status": "measured_statistic"
+  },
+  {
+    "claim_id": "limit",
+    "claim": "One run, ten asks per question, default settings, models hosted on Groq.",
+    "source_id": "s1",
+    "source_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47221594144",
+    "published": "2026-12-03",
+    "excerpt": "One run, ten asks per question, default settings, models hosted on Groq.",
+    "confidence": "high",
+    "context": "Counted from the raw replies kept by GitHub Actions run 47221594144 on 2026-12-03: seven questions, ten separate requests per question and model, four Groq chat models, default settings, no temperature set. One run only; results can change between runs and as models update.",
+    "editorial_status": "measured_statistic"
+  }
+]
