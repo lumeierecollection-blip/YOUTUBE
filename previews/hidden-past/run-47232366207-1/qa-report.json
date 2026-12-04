@@ -1,0 +1,88 @@
+{
+  "pass": true,
+  "failures": [],
+  "duration_s": 36.587,
+  "width": 1080,
+  "height": 1920,
+  "frame_rate": "30/1",
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "mean_volume_db": -20.4,
+  "max_volume_db": -1.7,
+  "black_segments": 0,
+  "frozen_segments": 0,
+  "narration": {
+    "engine": "gemini:Rasalgethi",
+    "seconds": 36.069625,
+    "wpm": 139.7,
+    "playback_speed": 1
+  },
+  "fps": 30,
+  "script": {
+    "approved_by": "not reviewed by the engine critic",
+    "written_by": "written directly on the owner's instruction from fetched sources",
+    "independent_provider": false
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "start_s": 0,
+      "end_s": 5.1
+    },
+    {
+      "id": "s2",
+      "kind": "place",
+      "start_s": 5.1,
+      "end_s": 10.366666666666667
+    },
+    {
+      "id": "s3",
+      "kind": "y1973",
+      "start_s": 10.366666666666667,
+      "end_s": 12.9
+    },
+    {
+      "id": "s4",
+      "kind": "gap",
+      "start_s": 12.9,
+      "end_s": 16.266666666666666
+    },
+    {
+      "id": "s5",
+      "kind": "flag",
+      "start_s": 16.266666666666666,
+      "end_s": 20.666666666666668
+    },
+    {
+      "id": "s6",
+      "kind": "drink",
+      "start_s": 20.666666666666668,
+      "end_s": 23.6
+    },
+    {
+      "id": "s7",
+      "kind": "y2022",
+      "start_s": 23.6,
+      "end_s": 26.9
+    },
+    {
+      "id": "s8",
+      "kind": "y2023",
+      "start_s": 26.9,
+      "end_s": 31.633333333333333
+    },
+    {
+      "id": "s9",
+      "kind": "answer",
+      "start_s": 31.633333333333333,
+      "end_s": 34.266666666666666
+    },
+    {
+      "id": "s10",
+      "kind": "outro",
+      "start_s": 34.266666666666666,
+      "end_s": 36.53333333333333
+    }
+  ]
+}
