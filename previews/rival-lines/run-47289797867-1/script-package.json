@@ -1,0 +1,166 @@
+{
+  "channel": "rival-lines",
+  "production_run": "run-47289797867-1",
+  "topic": "Japan 2-1 Spain, 2022 World Cup: 253 passes against 1,093, and two goals in under three minutes",
+  "format": "short",
+  "sentences": [
+    {
+      "text": "Japan against Spain, 2022: Japan attempted two hundred and fifty-three passes, and Spain one thousand and ninety-three.",
+      "scene": 0,
+      "claim_ids": [
+        "J1"
+      ]
+    },
+    {
+      "text": "Japan won, two-one.",
+      "scene": 0,
+      "claim_ids": [
+        "J2"
+      ]
+    },
+    {
+      "text": "That is about nineteen percent of the passes in the match.",
+      "scene": 1,
+      "claim_ids": [
+        "J1"
+      ]
+    },
+    {
+      "text": "Spain also took twelve shots to Japan's six.",
+      "scene": 2,
+      "claim_ids": [
+        "J3"
+      ]
+    },
+    {
+      "text": "Spain scored in the twelfth minute.",
+      "scene": 3,
+      "claim_ids": [
+        "J4"
+      ]
+    },
+    {
+      "text": "Japan scored in the forty-eighth and the fifty-first.",
+      "scene": 3,
+      "claim_ids": [
+        "J5"
+      ]
+    },
+    {
+      "text": "Spain's next shot came in the seventy-fourth minute.",
+      "scene": 3,
+      "claim_ids": [
+        "J6"
+      ]
+    },
+    {
+      "text": "None of Spain's last seven shots went in.",
+      "scene": 3,
+      "claim_ids": [
+        "J6"
+      ]
+    },
+    {
+      "text": "Spain had the passes.",
+      "scene": 4,
+      "claim_ids": [
+        "J1"
+      ]
+    },
+    {
+      "text": "Japan won the match.",
+      "scene": 4,
+      "claim_ids": [
+        "J2"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "statsbomb",
+      "url": "https://github.com/statsbomb/open-data/blob/master/data/events/3857255.json",
+      "published": "2026-11-10",
+      "title": "StatsBomb Open Data, FIFA World Cup 2022 events (match 3857255)",
+      "licence": "StatsBomb Open Data terms: credit StatsBomb and show their logo"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "J1",
+      "claim": "Japan attempted 253 passes and Spain 1,093 in the match, so Japan made about 19 percent of the passes.",
+      "source_id": "statsbomb",
+      "source_url": "https://github.com/statsbomb/open-data/blob/master/data/events/3857255.json",
+      "published": "2026-11-10",
+      "excerpt": "Pass events, periods 1-2: Japan 253, Spain 1093; Japan share 18.8%",
+      "confidence": "high",
+      "context": "Counted from the recorded Pass events. Attempted passes are a possession proxy, not possession.",
+      "contradictory_evidence": [],
+      "editorial_status": "measured_statistic"
+    },
+    {
+      "claim_id": "J2",
+      "claim": "Japan beat Spain 2-1 on 1 December 2022 in Group E of the World Cup.",
+      "source_id": "statsbomb",
+      "source_url": "https://github.com/statsbomb/open-data/blob/master/data/events/3857255.json",
+      "published": "2026-11-10",
+      "excerpt": "match 3857255: Japan 2, Spain 1, 2022-12-01, Group Stage",
+      "confidence": "high",
+      "context": "StatsBomb match record.",
+      "contradictory_evidence": [],
+      "editorial_status": "measured_statistic"
+    },
+    {
+      "claim_id": "J3",
+      "claim": "Spain took 12 shots and Japan 6.",
+      "source_id": "statsbomb",
+      "source_url": "https://github.com/statsbomb/open-data/blob/master/data/events/3857255.json",
+      "published": "2026-11-10",
+      "excerpt": "Shot events: Spain 12, Japan 6",
+      "confidence": "high",
+      "context": "Counted from the recorded Shot events.",
+      "contradictory_evidence": [],
+      "editorial_status": "measured_statistic"
+    },
+    {
+      "claim_id": "J4",
+      "claim": "Spain scored in the 12th minute, through Morata.",
+      "source_id": "statsbomb",
+      "source_url": "https://github.com/statsbomb/open-data/blob/master/data/events/3857255.json",
+      "published": "2026-11-10",
+      "excerpt": "Shot, period 1 minute 11, outcome Goal, Morata",
+      "confidence": "high",
+      "context": "StatsBomb counts elapsed minutes; the clock shown is the event minute plus one.",
+      "contradictory_evidence": [],
+      "editorial_status": "measured_statistic"
+    },
+    {
+      "claim_id": "J5",
+      "claim": "Japan scored in the 48th and the 51st minute, 2 minutes 26 seconds apart.",
+      "source_id": "statsbomb",
+      "source_url": "https://github.com/statsbomb/open-data/blob/master/data/events/3857255.json",
+      "published": "2026-11-10",
+      "excerpt": "Goals: period 2 minute 47 second 48 (Doan) and minute 50 second 14 (Tanaka)",
+      "confidence": "high",
+      "context": "Event times 47:48 and 50:14, so 146 seconds apart.",
+      "contradictory_evidence": [],
+      "editorial_status": "measured_statistic"
+    },
+    {
+      "claim_id": "J6",
+      "claim": "Spain's next shot after Japan's second goal came in the 74th minute, and none of Spain's last seven shots went in.",
+      "source_id": "statsbomb",
+      "source_url": "https://github.com/statsbomb/open-data/blob/master/data/events/3857255.json",
+      "published": "2026-11-10",
+      "excerpt": "Spain shots after 50:14: first at period 2 minute 73 second 12; seven shots from there, none a goal",
+      "confidence": "high",
+      "context": "Counted from the recorded Shot events.",
+      "contradictory_evidence": [],
+      "editorial_status": "measured_statistic"
+    }
+  ],
+  "quality_report": {
+    "approved_by": "not reviewed by the engine critic",
+    "written_by": "written directly on the owner's instruction from fetched sources",
+    "independent_provider": false
+  }
+}
