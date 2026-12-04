@@ -1,0 +1,46 @@
+{
+  "note": "No photograph and no footage. Page captures are of the real court filings and government documents named in each source; source cards are typeset from fetched text with the source named on screen. Nothing is generated. Music is original to this repository.",
+  "pages": [
+    {
+      "key": "p5",
+      "document": "dojts",
+      "page": "5",
+      "file": "dojts-p5.jpg"
+    },
+    {
+      "key": "p3",
+      "document": "dojts",
+      "page": "3",
+      "file": "dojts-p3.jpg"
+    },
+    {
+      "key": "q32",
+      "document": "lyv10q",
+      "page": "32",
+      "file": "lyv10q-p32.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "doj-termsheet",
+      "url": "https://www.justice.gov/atr/media/1443801/dl",
+      "published": "2026-03-09",
+      "title": "United States v. Live Nation Entertainment, Inc., No. 1:24-cv-03973-AS (S.D.N.Y.), Doc. 1171-1, settlement term sheet",
+      "licence": "US court filing, public record"
+    },
+    {
+      "source_id": "nyag",
+      "url": "https://ag.ny.gov/press-release/2026/attorney-general-james-and-coalition-states-win-trial-against-live-nation-and",
+      "published": "2026-04-15",
+      "title": "Attorney General James and Coalition of States Win Trial Against Live Nation and Ticketmaster, New York Attorney General press release",
+      "licence": "Government press release, public record"
+    },
+    {
+      "source_id": "lyv-10q",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001335258/000133525826000053/lyv-20260930.htm",
+      "published": "2026-09-30",
+      "title": "Live Nation Entertainment, Form 10-Q for the quarter ended 30 September 2026, note 6",
+      "licence": "SEC filing, public record"
+    }
+  ]
+}
