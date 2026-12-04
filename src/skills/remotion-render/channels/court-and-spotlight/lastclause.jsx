@@ -64,17 +64,17 @@ function Card({ t, d }) {
     <Kicker t={t} y={190}>{d.kicker}</Kicker>
     <Status t={t} kind={d.status} y={240} />
     <Doc t={t} y={330} source={d.source} meta={d.meta} text={d.text} hl={d.hl} size={d.size || 38} quote hlDelay={12} hlStep={22} />
-    {d.foot && <Head t={t} y={1130} size={52} lines={d.foot} delay={30} color={t.dim} upper={false} font={'"Inter", sans-serif'} lh={1.15} weight={700} />}
+    {d.foot && <Head t={t} y={1130} size={56} lines={d.foot} delay={30} color={t.ink} upper={false} font={'"Inter", sans-serif'} lh={1.15} weight={700} />}
   </>);
 }
 function Close({ t, d, images }) {
-  const f = useCurrentFrame(), STEP = 250;
+  const f = useCurrentFrame(), roomy = !d.page, STEP = roomy ? 400 : 250, FS = roomy ? 50 : 38, TOP = roomy ? 300 : 260;
   return (<>
     <Kicker t={t} y={190}>{d.kicker}</Kicker>
     {d.rows.map(([kind, label, text], i) => { const [, color] = STATUS[kind], a = ramp(f, 4 + i * 14, 16 + i * 14); return (
-      <div key={i} style={abs(70, 260 + i * STEP, 940, STEP - 20, { opacity: a, transform: `translateX(${(1 - a) * 50}px)`, borderLeft: `12px solid ${color}`, background: "rgba(255,255,255,0.05)", padding: "20px 30px", boxSizing: "border-box" })}>
-        <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 24, letterSpacing: "0.12em", color, textTransform: "uppercase" }}>{label}</div>
-        <div style={{ fontFamily: '"Inter", sans-serif', fontWeight: 700, fontSize: 38, lineHeight: 1.2, color: t.ink, marginTop: 8 }}>{text}</div>
+      <div key={i} style={abs(70, TOP + i * STEP, 940, STEP - 24, { opacity: a, transform: `translateX(${(1 - a) * 50}px)`, borderLeft: `12px solid ${color}`, background: "rgba(255,255,255,0.05)", padding: roomy ? "30px 36px" : "20px 30px", boxSizing: "border-box" })}>
+        <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: roomy ? 28 : 24, letterSpacing: "0.12em", color, textTransform: "uppercase" }}>{label}</div>
+        <div style={{ fontFamily: '"Inter", sans-serif', fontWeight: 700, fontSize: FS, lineHeight: 1.2, color: t.ink, marginTop: 12 }}>{text}</div>
       </div>); })}
     {d.page && <PageCrop t={t} img={images[d.page]} crop={d.crop} marks={d.marks} y={260 + d.rows.length * STEP + 10} delay={30} />}
     <Src t={t} y={1340} delay={40}>{d.source}</Src>
