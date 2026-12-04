@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-04T20:51:21.984Z",
+  "rebuilt_at": "2026-12-04T20:51:26.108Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -61,12 +61,12 @@
     {
       "key": "court-and-spotlight",
       "agent": "agent-court-and-spotlight",
-      "stage": "script_approved",
-      "status": "pending",
-      "at": "2026-12-04T20:51:21.661Z",
-      "branch": "preview/court-and-spotlight-lastclause-okcupid-photos",
+      "stage": "voice_complete",
+      "status": "ok",
+      "at": "2026-12-04T20:51:25.881Z",
+      "branch": "preview/court-and-spotlight-lastclause-ncaa-22-cap",
       "commit": "347f5085",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47422339668#artifacts)",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47422332762#artifacts)",
       "sheet": "",
       "scenes": "",
       "voice": "",
@@ -74,8 +74,8 @@
       "plan": "",
       "qa": "",
       "blocker": "",
-      "lastOk": "2026-12-04T20:40:29.860Z",
-      "run": "run-47422339668-1"
+      "lastOk": "2026-12-04T20:51:25.881Z",
+      "run": "run-47422332762-1"
     },
     {
       "key": "dopamine-loop",
