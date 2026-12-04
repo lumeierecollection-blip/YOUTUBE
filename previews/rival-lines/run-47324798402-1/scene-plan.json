@@ -1,0 +1,67 @@
+{
+  "channel": "rival-lines",
+  "production_run": "run-47324798402-1",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "Japan against Spain, 2022: Japan attempted two hundred and fifty-three passes, and Spain one thousand and ninety-three. Japan won, two-one.",
+      "main_point": "Show the result and the pass attempts of each team as two counted numbers",
+      "visual_objective": "Show the result and the pass attempts of each team as two counted numbers",
+      "treatment": "scoreboard-and-pass-counters",
+      "background": "dark tactics board",
+      "skill": "remotion",
+      "claim_ids": [
+        "J1",
+        "J2"
+      ],
+      "start_s": 0,
+      "end_s": 11.566666666666666
+    },
+    {
+      "scene_id": "s2",
+      "narration": "Spain also took twelve shots to Japan's six.",
+      "main_point": "Place every shot of both teams on one half pitch, sized by expected goals, with the goals marked by minute",
+      "visual_objective": "Place every shot of both teams on one half pitch, sized by expected goals, with the goals marked by minute",
+      "treatment": "shot-map-sized-by-xg",
+      "background": "pitch",
+      "skill": "remotion",
+      "claim_ids": [
+        "J3"
+      ],
+      "start_s": 11.566666666666666,
+      "end_s": 14.033333333333333
+    },
+    {
+      "scene_id": "s3",
+      "narration": "Spain scored in the twelfth minute. Japan scored in the forty-eighth and the fifty-first. Spain's next shot came in the seventy-fourth minute. None of Spain's last seven shots went in.",
+      "main_point": "Place the three goals and Spain's shots on a minute axis and mark the two-goal window",
+      "visual_objective": "Place the three goals and Spain's shots on a minute axis and mark the two-goal window",
+      "treatment": "goal-and-shot-timeline",
+      "background": "dark tactics board",
+      "skill": "remotion",
+      "claim_ids": [
+        "J4",
+        "J5",
+        "J6"
+      ],
+      "start_s": 14.033333333333333,
+      "end_s": 24.6
+    },
+    {
+      "scene_id": "s4",
+      "narration": "Spain had the passes. Japan won the match.",
+      "main_point": "Close on who had the passes and who won",
+      "visual_objective": "Close on who had the passes and who won",
+      "treatment": "two-line-thesis",
+      "background": "dark tactics board",
+      "skill": "remotion",
+      "claim_ids": [
+        "J1",
+        "J2"
+      ],
+      "start_s": 24.6,
+      "end_s": 29.066666666666666
+    }
+  ]
+}
