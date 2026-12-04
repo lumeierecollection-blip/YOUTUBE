@@ -1,0 +1,84 @@
+{
+  "topic_slug": "sherlock-holmes-vs-cthulhu-mythos-investigation-feats",
+  "strongest_angle": "Comparing the rational deductive methods of Arthur Conan Doyle's Sherlock Holmes set in 1890 London against cosmic horror elements and the tabletop rules for sanity limits.",
+  "key_facts": [
+    {
+      "fact": "Sherlock Holmes vs. Cthulhu is set in 1890 London where human remains and strange spherical bones incised with unusual designs have been found in the East End according to FangirlNation Magazine.",
+      "source_url": "https://fangirlnation.com/2017/10/02/review-sherlock-holmes-vs-cthulhu",
+      "source_name": "FangirlNation Magazine",
+      "confidence": "high"
+    },
+    {
+      "fact": "James Lovegrove wrote The Cthulhu Casebooks trilogy, which posits that Holmes spent his career tackling threats from other dimensions at the cost of his health as reported by Crime Reads.",
+      "source_url": "https://crimereads.com/sherlock-holmes-versus-the-supernatural",
+      "source_name": "Crime Reads",
+      "confidence": "high"
+    },
+    {
+      "fact": "In the roleplaying rules analyzed by The Roleplayers Guild, an investigator's maximum Sanity is calculated as 99 minus the current Cthulhu Mythos skill.",
+      "source_url": "https://theroleplayersguild.com/articles/coc-7e/skills/cthulhu-mythos-skill",
+      "source_name": "The Roleplayers Guild",
+      "confidence": "medium"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Setting year",
+      "value": 1890,
+      "unit": "year",
+      "source_url": "https://fangirlnation.com/2017/10/02/review-sherlock-holmes-vs-cthulhu"
+    },
+    {
+      "label": "Sanity base value",
+      "value": 99,
+      "unit": "points",
+      "source_url": "https://theroleplayersguild.com/articles/coc-7e/skills/cthulhu-mythos-skill"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "Sherlock Holmes",
+      "kind": "person"
+    },
+    {
+      "name": "Cthulhu",
+      "kind": "person"
+    },
+    {
+      "name": "London",
+      "kind": "place"
+    },
+    {
+      "name": "East End",
+      "kind": "place"
+    },
+    {
+      "name": "James Lovegrove",
+      "kind": "person"
+    },
+    {
+      "name": "The Cthulhu Casebooks",
+      "kind": "object"
+    },
+    {
+      "name": "Crime Reads",
+      "kind": "organization"
+    },
+    {
+      "name": "FangirlNation Magazine",
+      "kind": "organization"
+    },
+    {
+      "name": "The Roleplayers Guild",
+      "kind": "organization"
+    }
+  ],
+  "quotes": [
+    {
+      "text": "Sherlock Holmes vs. Cthulhu is set in England in 1890. Human remains have been found in London’s East End: bones, piled up in strange ways, along with strange spherical bones incised with unusual designs.",
+      "speaker": "Kam Martinez",
+      "source_name": "FangirlNation Magazine",
+      "source_url": "https://fangirlnation.com/2017/10/02/review-sherlock-holmes-vs-cthulhu"
+    }
+  ]
+}

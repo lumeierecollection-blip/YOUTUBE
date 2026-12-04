@@ -1,0 +1,81 @@
+{
+  "channel_id": "7",
+  "topic_slug": "sherlock-holmes-vs-cthulhu-mythos-investigation-feats",
+  "format": "shorts",
+  "hook": "In 1890 London, Sherlock Holmes fought other dimensions at severe cost.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "In 1890 London, Sherlock Holmes fought other dimensions at severe cost.",
+      "visual_cue": "Historical map of 1890 London zooming into Victorian streets under dark fog.",
+      "sfx_cue": "Low ominous brass drone",
+      "b_roll": [
+        "Victorian London street map 1890 archival image",
+        "Foggy Victorian alley historic engraving"
+      ],
+      "transition_out": "fade-to-black",
+      "text_overlay": {
+        "text": "1890 LONDON: HOLMES VS COSMIC THREATS"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "Strange spherical bones incised with unusual designs appeared in London's East End, FangirlNation Magazine reported. Crime Reads noted James Lovegrove documented Holmes fighting extra-dimensional threats. Can deduction save Holmes from Cthulhu?",
+      "visual_cue": "Illustrations of Victorian anatomical diagrams and historic East End maps alongside book title text.",
+      "sfx_cue": "Subtle paper slide sound effect",
+      "b_roll": [
+        "East End London historical sketch 1890",
+        "Victorian medical anatomical chart public domain"
+      ],
+      "transition_out": "whip-pan-right",
+      "text_overlay": {
+        "text": "EAST END DISCOVERIES & CASEBOOK RECORDS"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "Worse, The Roleplayers Guild calculates an investigator's maximum Sanity as 99 minus their Cthulhu Mythos skill.",
+      "visual_cue": "Diagram showing the formula 99 minus Mythos Skill equaling Maximum Sanity.",
+      "sfx_cue": "Mechanical click pulse",
+      "b_roll": [
+        "Call of Cthulhu tabletop rulebook page diagram"
+      ],
+      "transition_out": "cut-sharp",
+      "text_overlay": {
+        "text": "MAX SANITY = 99 - MYTHOS SKILL"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Lovegrove's Cthulhu Casebooks trilogy revealed cosmic encounters ruined the detective's health. Every mythos secret reduces the baseline of 99 points.",
+      "visual_cue": "Graphic visualization of sanity points dropping from 99 alongside text of the Casebooks trilogy.",
+      "sfx_cue": "Deep rumble echo",
+      "b_roll": [
+        "Vintage book cover illustration public domain",
+        "Graphic chart showing sanity decline from 99"
+      ],
+      "transition_out": "slow-dissolve",
+      "text_overlay": {
+        "text": "ANALYSIS: SANITY DECAY VS COSMIC HORROR"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "In 1890 London, Holmes sacrificed health fighting cosmic horrors.",
+      "visual_cue": "1890 London skyline fading into dark fog under Victorian streetlamp light.",
+      "sfx_cue": "Wind chime fade out",
+      "b_roll": [
+        "Victorian London skyline fog archival etching"
+      ],
+      "transition_out": "fade-to-black",
+      "text_overlay": {
+        "text": "1890: THE DEDUCTIVE LIMIT"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://fangirlnation.com/2017/10/02/review-sherlock-holmes-vs-cthulhu",
+    "https://crimereads.com/sherlock-holmes-versus-the-supernatural",
+    "https://theroleplayersguild.com/articles/coc-7e/skills/cthulhu-mythos-skill"
+  ]
+}
