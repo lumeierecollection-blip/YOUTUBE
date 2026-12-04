@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-04T20:51:33.690Z",
+  "rebuilt_at": "2026-12-04T20:51:35.576Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -61,9 +61,9 @@
     {
       "key": "court-and-spotlight",
       "agent": "agent-court-and-spotlight",
-      "stage": "voice_complete",
+      "stage": "visual_complete",
       "status": "ok",
-      "at": "2026-12-04T20:51:33.102Z",
+      "at": "2026-12-04T20:51:35.304Z",
       "branch": "preview/court-and-spotlight-lastclause-stubhub-total-price",
       "commit": "347f5085",
       "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47422328062#artifacts)",
@@ -71,10 +71,10 @@
       "scenes": "",
       "voice": "",
       "script": "",
-      "plan": "",
+      "plan": "[scene-plan.json](court-and-spotlight/run-47422328062-1/scene-plan.json)",
       "qa": "",
       "blocker": "",
-      "lastOk": "2026-12-04T20:51:33.102Z",
+      "lastOk": "2026-12-04T20:51:35.304Z",
       "run": "run-47422328062-1"
     },
     {

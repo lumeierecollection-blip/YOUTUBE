@@ -1,0 +1,64 @@
+{
+  "channel": "court-and-spotlight",
+  "production_run": "run-47422328062-1",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "StubHub agreed to pay ten million dollars over how it showed ticket prices.",
+      "main_point": "State the sum and what it was for on frame one",
+      "visual_objective": "State the sum and what it was for on frame one",
+      "treatment": "payoff-first amount",
+      "background": "white",
+      "skill": "remotion",
+      "claim_ids": [
+        "S1"
+      ],
+      "start_s": 0,
+      "end_s": 5.2
+    },
+    {
+      "scene_id": "s2",
+      "narration": "Since the twelfth of May 2025, an FTC rule has required sellers to disclose the total price most prominently. The rule defines it as the maximum total of all fees a consumer must pay.",
+      "main_point": "Show the rule's own words",
+      "visual_objective": "Show the rule's own words",
+      "treatment": "source card, rule definition highlighted",
+      "background": "white",
+      "skill": "remotion",
+      "claim_ids": [
+        "S2"
+      ],
+      "start_s": 5.2,
+      "end_s": 18.366666666666667
+    },
+    {
+      "scene_id": "s3",
+      "narration": "The FTC alleges StubHub did not show that total price in its first three pricing displays. That includes high-demand NFL tickets.",
+      "main_point": "Show the allegation as the FTC's, not a finding",
+      "visual_objective": "Show the allegation as the FTC's, not a finding",
+      "treatment": "source card, allegation highlighted in the release's words",
+      "background": "white",
+      "skill": "remotion",
+      "claim_ids": [
+        "S3"
+      ],
+      "start_s": 18.366666666666667,
+      "end_s": 26.066666666666666
+    },
+    {
+      "scene_id": "s4",
+      "narration": "This is a proposed settlement of allegations, not a verdict. StubHub's side is not in the FTC's release.",
+      "main_point": "State what this is and what is missing",
+      "visual_objective": "State what this is and what is missing",
+      "treatment": "status ledger",
+      "background": "white",
+      "skill": "remotion",
+      "claim_ids": [
+        "S1",
+        "S4"
+      ],
+      "start_s": 26.066666666666666,
+      "end_s": 33.46666666666667
+    }
+  ]
+}
