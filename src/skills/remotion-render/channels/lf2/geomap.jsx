@@ -123,7 +123,7 @@ export function GeoMap({ views, base = "s2", terrain = 1.4, hillshade = true, gr
           <div style={{ position: "absolute", left: -r, top: -r, width: r * 2, height: r * 2, borderRadius: "50%", background: p.color || t.zone, border: "3px solid #fff", boxShadow: "0 0 10px rgba(0,0,0,0.7)" }} />
         </div>); })}
       {proj.frame === frame && labels.map((l, i) => { const a = fade(frame, l.from, 10, l.to), [x, y] = proj.pts[i], k = kinds[l.kind || "country"]; return a > 0 && (
-        <div key={`t${i}`} style={{ position: "absolute", left: x + (l.dx || 0), top: y + (l.dy || 0), transform: `translate(-50%,-50%) translateY(${(1 - a) * 10}px)`, opacity: a, fontFamily: t.font, textTransform: "uppercase", whiteSpace: "nowrap", borderRadius: 4, lineHeight: 1.1, textShadow: l.kind === "water" ? "0 0 3px #000, 0 2px 10px rgba(0,0,0,0.95)" : "none", ...k }}>{l.text}</div>); })}
+        <div key={`t${i}`} style={{ position: "absolute", left: Math.min(Math.max(x + (l.dx || 0), String(l.text).length * 8.5 + 24), width - String(l.text).length * 8.5 - 24), top: y + (l.dy || 0), transform: `translate(-50%,-50%) translateY(${(1 - a) * 10}px)`, opacity: a, fontFamily: t.font, textTransform: "uppercase", whiteSpace: "nowrap", borderRadius: 4, lineHeight: 1.1, textShadow: l.kind === "water" ? "0 0 3px #000, 0 2px 10px rgba(0,0,0,0.95)" : "none", ...k }}>{l.text}</div>); })}
       {children}
       {credit !== false && <div style={{ position: "absolute", right: 22, bottom: 16, fontFamily: '"Inter", sans-serif', fontSize: 15, color: "rgba(255,255,255,0.62)", textShadow: "0 1px 3px #000" }}>{credit || `${BASES[base].credit} · elevation: Mapzen terrain tiles`}</div>}
     </AbsoluteFill>
