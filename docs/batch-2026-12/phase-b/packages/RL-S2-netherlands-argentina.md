@@ -1,6 +1,6 @@
 # RL-S2-netherlands-argentina: Netherlands 2-2 Argentina: 1 shot in 82 minutes
 
-Channel: rival-lines · Format: Short (about 35 s) · Status: **PREPARATION ONLY. Nothing rendered for production, uploaded, scheduled or published.**
+Channel: rival-lines · Format: Short (31.3 s, measured from the preview) · Status: **PREPARATION ONLY. Nothing rendered for production, uploaded, scheduled or published.**
 
 ## 1. Working title and topic
 - Working title: Netherlands 2-2 Argentina: 1 shot in 82 minutes

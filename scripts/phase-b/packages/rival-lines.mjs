@@ -209,7 +209,7 @@ export async function packages() {
       g2: clip("Japan's two goals in the 48th and 51st minutes (2 min 26 s apart), 2 s each", "FIFA official highlights 91eoGiLSCgY (128 s)"),
     } });
     out.push({
-      id: "RL-S1-japan-spain", wps: 3.0, channel: "rival-lines", format: "Short (about 35 s)",
+      id: "RL-S1-japan-spain", wps: 3.0, channel: "rival-lines", format: "Short (31.0 s, measured from the preview)",
       title: s.metadata.title,
       topic: s.topic,
       question: s.blueprint.central_question,
@@ -264,7 +264,7 @@ export async function packages() {
       weg: clip("Weghorst's goal in the 83rd minute (and the added-time goal), 2 s each", "FIFA official 0i-gsQJg7jc (128 s)"),
     } });
     out.push({
-      id: "RL-S2-netherlands-argentina", wps: 3.0, channel: "rival-lines", format: "Short (about 35 s)",
+      id: "RL-S2-netherlands-argentina", wps: 3.0, channel: "rival-lines", format: "Short (31.3 s, measured from the preview)",
       title: s.metadata.title,
       topic: s.topic,
       question: s.blueprint.central_question,

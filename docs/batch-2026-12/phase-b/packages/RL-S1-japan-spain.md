@@ -1,6 +1,6 @@
 # RL-S1-japan-spain: Japan 2-1 Spain: 253 passes vs 1,093
 
-Channel: rival-lines · Format: Short (about 35 s) · Status: **PREPARATION ONLY. Nothing rendered for production, uploaded, scheduled or published.**
+Channel: rival-lines · Format: Short (31.0 s, measured from the preview) · Status: **PREPARATION ONLY. Nothing rendered for production, uploaded, scheduled or published.**
 
 ## 1. Working title and topic
 - Working title: Japan 2-1 Spain: 253 passes vs 1,093
