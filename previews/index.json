@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-03T23:55:28.650Z",
+  "rebuilt_at": "2026-12-04T00:01:59.627Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -118,21 +118,21 @@
     {
       "key": "hidden-past",
       "agent": "agent-hidden-past",
-      "stage": "finished",
-      "status": "ok",
-      "at": "2026-12-03T23:55:28.077Z",
+      "stage": "started",
+      "status": "running",
+      "at": "2026-12-04T00:01:42.528Z",
       "branch": "preview/hidden-past-hans-island",
-      "commit": "b78bd2d4",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47228668857#artifacts)",
-      "sheet": "[contact-sheet.jpg](hidden-past/run-47228668857-1/contact-sheet.jpg)",
-      "scenes": "[scene-s1.jpg](hidden-past/run-47228668857-1/scene-s1.jpg) [scene-s10.jpg](hidden-past/run-47228668857-1/scene-s10.jpg) [scene-s2.jpg](hidden-past/run-47228668857-1/scene-s2.jpg) [scene-s3.jpg](hidden-past/run-47228668857-1/scene-s3.jpg)",
+      "commit": "d3c1ad77",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47232366207#artifacts)",
+      "sheet": "",
+      "scenes": "",
       "voice": "",
       "script": "",
-      "plan": "[scene-plan.json](hidden-past/run-47228668857-1/scene-plan.json)",
-      "qa": "[qa-report.json](hidden-past/run-47228668857-1/qa-report.json)",
+      "plan": "",
+      "qa": "",
       "blocker": "",
       "lastOk": "2026-12-03T23:55:28.077Z",
-      "run": "run-47228668857-1"
+      "run": "run-47232366207-1"
     },
     {
       "key": "red-space-facts",
