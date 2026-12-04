@@ -1,0 +1,90 @@
+{
+  "topic_slug": "ancient-rome-six-million-liter-water-reservoir",
+  "strongest_angle": "Examine the newly restored second-century Cisterna delle Sette Sale in Rome, detailing its engineering structure capable of holding 6 million liters across nine tunnels to supply the Baths of Trajan.",
+  "key_facts": [
+    {
+      "fact": "Built in the early 2nd century A.D. under Emperor Trajan, the Cisterna delle Sette Sale was designed to hold about 6 million liters (1.6 million gallons) of water.",
+      "source_url": "https://apnews.com/article/italy-rome-water-reservoir-cistern-a34e9d70b2c6b9851c9aae40dc3473fd",
+      "source_name": "AP News",
+      "confidence": "high"
+    },
+    {
+      "fact": "The hydraulic complex consists of nine interconnected tunnels spanning 2,500 square meters of surface area on the Oppian Hill in Rome.",
+      "source_url": "https://roma.repubblica.it/cronaca/2026/12/04/news/cisterna_sette_sale_colle_oppio_restauro_riapertura-425772261",
+      "source_name": "la Repubblica",
+      "confidence": "high"
+    },
+    {
+      "fact": "The Baths of Trajan, supplied by this massive reservoir system, were officially inaugurated in the year 109 A.D.",
+      "source_url": "https://www.finestresullarte.info/en/archaeology/six-million-liters-of-water-and-nine-tunnels-the-cisterna-delle-sette-sale-the-reservoir-of-the-baths-of-trajan-opens",
+      "source_name": "Finestre sull'Arte",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Water capacity in liters",
+      "value": 6000000,
+      "unit": "liters",
+      "source_url": "https://apnews.com/article/italy-rome-water-reservoir-cistern-a34e9d70b2c6b9851c9aae40dc3473fd"
+    },
+    {
+      "label": "Water capacity in gallons",
+      "value": 1600000,
+      "unit": "gallons",
+      "source_url": "https://apnews.com/article/italy-rome-water-reservoir-cistern-a34e9d70b2c6b9851c9aae40dc3473fd"
+    },
+    {
+      "label": "Number of tunnels",
+      "value": 9,
+      "unit": "tunnels",
+      "source_url": "https://www.finestresullarte.info/en/archaeology/six-million-liters-of-water-and-nine-tunnels-the-cisterna-delle-sette-sale-the-reservoir-of-the-baths-of-trajan-opens"
+    },
+    {
+      "label": "Surface area",
+      "value": 2500,
+      "unit": "square meters",
+      "source_url": "https://roma.repubblica.it/cronaca/2026/12/04/news/cisterna_sette_sale_colle_oppio_restauro_riapertura-425772261"
+    },
+    {
+      "label": "Baths inauguration year",
+      "value": 109,
+      "unit": "A.D.",
+      "source_url": "https://www.finestresullarte.info/en/archaeology/six-million-liters-of-water-and-nine-tunnels-the-cisterna-delle-sette-sale-the-reservoir-of-the-baths-of-trajan-opens"
+    }
+  ],
+  "quotes": [
+    {
+      "text": "The extraordinary nature of this monument lies in its scale",
+      "speaker": "Marina Marcelli",
+      "source_name": "AP News",
+      "source_url": "https://apnews.com/article/italy-rome-water-reservoir-cistern-a34e9d70b2c6b9851c9aae40dc3473fd"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "Cisterna delle Sette Sale",
+      "kind": "place"
+    },
+    {
+      "name": "Baths of Trajan",
+      "kind": "place"
+    },
+    {
+      "name": "Emperor Trajan",
+      "kind": "person"
+    },
+    {
+      "name": "Marina Marcelli",
+      "kind": "person"
+    },
+    {
+      "name": "Oppian Hill",
+      "kind": "place"
+    },
+    {
+      "name": "Rome",
+      "kind": "place"
+    }
+  ]
+}
