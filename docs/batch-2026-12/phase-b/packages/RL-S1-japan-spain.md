@@ -138,7 +138,18 @@ As prepared: 74 of 100, below 85. Reaching 85 needs the split layout with a top-
 ## 17. Open blockers
 - Split-screen (clip over board) layout does not exist for RivalTactic; only the full-board layout exists.
 - Exact goal clips not acquired.
-- Duration: 77 words is about 26 s at 3.0 words per second, only just inside the 25 to 40 s window (real timing needs the voice); a second variant for one beat may be needed for margin.
+- No bed or SFX in the preview; the voice has not been listened to.
+- Script 'not reviewed by the engine critic'.
 
 ## 18. Expected full-render time
-Target under 5 minutes for a Short; not measured for this story.
+MISSES the under-5-minute Short target: the preview job ran 17.5 minutes in Actions (07:30:51 to 07:48:17 UTC, run 47289797867). Not split into stages; cause undiagnosed.
+
+## 19. Preview result (measured from the preview run's own files)
+- Run: https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47289797867 (branch preview/rival-lines-japan-spain)
+- Duration 30.96 s (limit 25 to 40 s); 1080x1920, 30 fps; 0 black segments, 0 frozen segments; engine QA pass.
+- Narration gemini Rasalgethi, 30.4 s, 139.9 wpm, never sped up. Five scenes: result and pass counters, pass bars, shot map sized by xG, minute-by-minute timeline, two-line thesis.
+- ALL GRAPHIC: no match footage and no split-screen layout; the reference Short is split-screen clip over board.
+- Stills check: the contact sheet caught the pass bars mid count-up (Spain 883); frames at 13.2 s show 1,093 and '19% of the passes', matching the narration and the stored data.
+- Attribution to StatsBomb Open Data is on screen in every scene.
+
+Similarity after the preview: **72 / 100**. The design-stage score before the preview was 74; audio is voice only (3 down to 2) and no footage layer exists, so the score does not rise.

@@ -137,9 +137,18 @@ Frame one: 'NETHERLANDS 2-2 ARGENTINA' with '1 vs 7 shots in 82 minutes'.
 As prepared: 74 of 100, below 85; same path as RL-S1.
 
 ## 17. Open blockers
-- Split layout not built.
-- Clips not acquired.
-- Duration not fitted yet.
+- Split layout not built; no clips acquired, so the Short is all graphic.
+- No bed or SFX in the preview; the voice has not been listened to.
+- Script 'not reviewed by the engine critic'.
 
 ## 18. Expected full-render time
-Target under 5 minutes; not measured.
+MISSES the under-5-minute Short target: the preview job ran 11.5 minutes in Actions (07:30:48 to 07:42:19 UTC, run 47289791080). Not split into stages; cause undiagnosed.
+
+## 19. Preview result (measured from the preview run's own files)
+- Run: https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47289791080 (branch preview/rival-lines-netherlands-argentina)
+- Duration 31.3 s (limit 25 to 40 s); 1080x1920, 30 fps; 0 black segments, 0 frozen segments; engine QA pass. Four scenes.
+- Narration gemini Rasalgethi, 142.3 wpm, never sped up.
+- ALL GRAPHIC: no match footage and no split-screen layout.
+- Frames were viewed in an earlier pass of this session and nothing was recorded as overlapping or clipped.
+
+Similarity after the preview: **72 / 100**. The design-stage score before the preview was 74; same reasons as RL-S1.

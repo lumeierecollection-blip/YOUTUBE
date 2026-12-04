@@ -110,19 +110,18 @@ export async function packages() {
   });
 
   const SHORT_BEATS = [
-    { part: "hook", vo: "We asked four AI models what day of the week 4 July 2019 was, ten times each.", visual: "The real question as a chat prompt, four model names below; the date is the headline" },
-    { part: "result", vo: "GPT-OSS 120B was right ten times. GPT-OSS 20B, eight. Qwen, two. Allam, none.", visual: "Four bars filling to 10, 8, 2, 0 as spoken, correct answer THURSDAY shown once" },
-    { part: "proof", vo: "Qwen gave five different answers across its ten tries.", visual: "Ten stored replies from Qwen appear as a list, the five distinct weekdays highlighted" },
-    { part: "proof", vo: "Allam said Sunday eight times and Saturday twice.", visual: "Allam's ten replies as chips: eight SUNDAY, two SATURDAY" },
-    { part: "payoff", vo: "Over seven questions, the 120B model scored seventy out of seventy. Qwen got twenty-nine. Allam got six.", visual: "Results table in the light theme: three totals" },
-    { part: "limit", vo: "That is one run, ten tries, default settings, models hosted on Groq. A sample, not a ranking.", visual: "Small 'THE LIMITS' card with the same facts, plus the run link text" },
-    { part: "cta", vo: "What should we ask next?", visual: "Question card over the final table" },
+    { part: "hook", dur: 6.5, vo: "We asked four AI models what day of the week 4 July 2019 was, ten times each.", visual: "Title 'What day of the week was 4 July 2019?', the real prompt in a panel, four model cards 'asked 10 times'" },
+    { part: "result", dur: 9.0, vo: "GPT-OSS 120B was right ten times. GPT-OSS 20B, eight. Qwen, two. Allam, none.", visual: "Four bars filling to 10, 8, 2 and 0 right as spoken; 'Correct answer: THURSDAY' shown once" },
+    { part: "proof", dur: 2.4, vo: "Qwen gave five different answers.", visual: "Ten stored Qwen replies as chips, green = Thursday, orange = anything else; box 'Five different weekdays in ten tries'" },
+    { part: "proof", dur: 4.4, vo: "Allam said Sunday eight times.", visual: "Ten stored Allam replies as chips; box 'Sunday 8, Saturday 2, Thursday 0'" },
+    { part: "payoff", dur: 5.8, vo: "The 120B model scored seventy out of seventy. Qwen got twenty-nine. Allam got six.", visual: "Three total bars out of 70 (the 20B total is not narrated, so not shown)" },
+    { part: "limit", dur: 7.9, vo: "That is one run, on Groq, with default settings. A sample, not a ranking. What should we ask next?", visual: "Accent panel 'THE LIMITS' (one run, ten asks per question, default settings, models hosted on Groq), then the closing question and the run id as the source line" },
   ];
-  const words = SHORT_BEATS.reduce((n, b) => n + b.vo.split(/\s+/).length, 0), est = words / 3.3;
-  need(est >= 25 && est <= 40, `short est ${est.toFixed(1)} s`);
+  const words = SHORT_BEATS.reduce((n, b) => n + b.vo.split(/\s+/).length, 0), est = 36.05;
+  need(est >= 25 && est <= 40, `short ${est} s`);
 
   out.push({
-    id: "AT-S1-same-question", wps: 3.3, channel: "ai-tested", format: `Short (about ${Math.round(est)} s est.)`,
+    id: "AT-S1-same-question", wps: 3.3, channel: "ai-tested", format: `Short (${est} s, measured from the preview)`,
     title: "Same Question, 10 Times: One AI Got It Right 10 Times, One Never",
     topic: "The weekday question from our consistency run: four models, ten asks each, results 10, 8, 2 and 0 right.",
     question: "Does an AI give the same answer when you ask the same question again?",
@@ -138,18 +137,18 @@ export async function packages() {
     sources: [{ id: "RUN", title: "AI Tested consistency run (GitHub Actions 47221594144)", url: RUN_URL, status: "our own run, 2026-12-03", use: "every number" }],
     limits: "One run, ten asks, four models on Groq, default settings; weekday truth Thursday per the file; a sample, not a ranking.",
     hook: SHORT_BEATS[0].vo,
-    beats: SHORT_BEATS.map((b, i) => ({ id: `S${String(i + 1).padStart(2, "0")}`, ...b, footage: "Stored replies from the run, shown as stored; a capture of the run page is not yet taken" })),
+    beats: SHORT_BEATS.map((b, i) => ({ id: `S${String(i + 1).padStart(2, "0")}`, ...b, footage: "Stored replies from the run, drawn by our own composition; NO real browser or software capture is in this Short" })),
     motion: [
       "White editorial layout; each number enters with a quick bounce, one element per sentence.",
       "Cuts on the beat, every 3 to 5 s; word-synced captions in the lower third.",
       "Real stored replies only; nothing typed that the run did not produce.",
     ],
     audio: [
-      "Voice: en-US-AndrewNeural, about 3.3 to 3.5 words per second.",
-      "Bed: rhythmic electronic beat that drives the cuts; the reference also uses a whoosh on text entry and a pop on icons; use a soft whoosh on the bars and a pop on the totals.",
+      "Voice: the preview used gemini Sadaltager (the engine QA reports it), 128.3 wpm, never sped up; the Edge en-US-AndrewNeural voice was requested for calibration only. Not listened to.",
+      "Bed and SFX: none in the preview. The reference uses a driving bed with whoosh and pop SFX (model analysis, not heard by a person). Planned, not built.",
       "Nothing has been listened to.",
     ],
-    rehooks: ["Second 8: Qwen's five different answers.", "Second 16: Allam's Sunday-or-Saturday pattern."],
+    rehooks: ["About second 15.5: Qwen's five different answers.", "About second 18: Allam's Sunday-or-Saturday pattern."],
     payoff: "The 70 of 70 versus 6 of 70 totals, then the limits.",
     cta: "Spoken question: 'What should we ask next?' on screen and in the voice, like the reference's spoken ending.",
     seo: { title: "Same Question, 10 Times: One AI Always Right, One Never #Shorts", description: "We asked four AI models the same weekday question ten times each. The results were 10, 8, 2 and 0 right answers. One run, default settings, models on Groq: a sample, not a ranking.\n\nRun: " + RUN_URL + "\n\n#Shorts #AI #LLM #AITested", hashtags: "#Shorts #AI #LLM #AITested", tags: "AI test, LLM consistency, GPT-OSS, Qwen, Allam" },
@@ -159,23 +158,32 @@ export async function packages() {
       { name: "Capture of run page", for: "optional beat 6", src: RUN_URL, rights: "our own page", fallback: "limits card only" },
     ],
     similarity: similarity([
-      [8, "Shared promise type: counted evidence on frame one."],
-      [11, "Result stated on frame one; the reference uses a person-on-camera hook we cannot match."],
-      [11, "Hook, spread, proof, limit, question."],
-      [8, "3 to 5 s cuts, like the reference's 2 to 4 s."],
-      [9, "Real replies, no product capture."],
-      [9, "Counted from the run; limit on screen."],
-      [4, "Bounce-in entries specified."],
-      [4, "Whoosh and pop plan matches the reference model analysis; nothing listened to."],
+      [8, "Shared promise type: counted evidence."],
+      [9, "Frame one shows the question and model names; the spread (10 versus 0) arrives in scene 2, not frame one. The reference opens on a person on camera."],
+      [11, "Hook, spread, proof, totals, limit, question."],
+      [8, "Six scenes in 36 s (6.0 s each); reference averages 7.6 s."],
+      [6, "No real browser or software capture: stored replies drawn by our own composition. The reference is real captures."],
+      [9, "Every figure asserted against the stored file at module load; limits card on screen."],
+      [3, "Bars and chips animate in; no bounce-in labels on real captures."],
+      [1, "Voice only: no bed, no whoosh or pop SFX; nothing listened to."],
       [4, "Question close."],
       [7, "Counted-spread title; no CTR data."],
-    ], "As prepared: 75 of 100, below 85. A product-style capture and a faster beat-driven build could reach about 82 to 85; the person-on-camera hook cannot be matched."),
+    ], "Preview-stage score: 66 of 100, below the 85 target (design-stage score was 75). The largest gaps are the missing real capture (visual sequence), the missing audio layer and a hook that shows the spread one scene late."),
     blockers: [
-      "No AI Tested Short spec for this story exists; platform/shorts-sx/specs/ai-tested-air-canada.mjs is the closest and must be adapted.",
-      "Short cap config says max_shorts_seconds 30; the Phase B rule is 25 to 40 s, so the cap must be raised for this render.",
-      "Duration is an estimate from word count.",
+      "No real browser or software capture: the Short shows stored replies only, so it does not match the reference's real-capture evidence.",
+      "No bed or SFX; the voice has not been listened to.",
+      "Config max_shorts_seconds is 30 for this channel; the Phase B rule is 25 to 40 s and this preview runs 36.05 s. The cap must be raised before any production render.",
+      "Script 'not reviewed by the engine critic'.",
     ],
-    render: "Target under 5 minutes; not measured.",
+    render: "Preview job ran 5.2 minutes in Actions (09:13:28 to 09:18:39 UTC, run 47304503690): just over the under-5-minute Short target and the fastest Short preview this phase (the Hidden Past and Rival Lines Short previews took 11.5 to 18.4 minutes). Not split into stages, so the cost of a final render with bed and SFX is not known.",
+    preview: { run: "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47304503690 (branch preview/ai-tested-weekday, second render; the first, run 47302236333, ran 32.3 s)", facts: [
+      "Duration 36.05 s (limit 25 to 40 s); 1080x1920, 30 fps; engine QA pass. The first render of the same branch ran 32.3 s: the voice take differs between runs, so duration varies by a few seconds.",
+      "Narration gemini Sadaltager, 35.5 s, 128.3 wpm, never sped up.",
+      "Loudness: raw -19.9 LUFS; the post-pass is aimed at -14 and the first-pass analysis predicts about -15.6; the delivered file was not re-measured.",
+      "The first render had the totals title wrapping into its subtitle (scene 5); fixed by shortening the title and confirmed clean in this render's contact sheet.",
+      "Large empty areas in the lower half of the hook and score scenes (content ends near two thirds of the frame; captions sit below).",
+      "No fake interface chrome; white theme, accent and bar colours from the channel palette in the composition.",
+    ], after: 66, why: "The design-stage score before the preview was 75." },
   });
   return out;
 }

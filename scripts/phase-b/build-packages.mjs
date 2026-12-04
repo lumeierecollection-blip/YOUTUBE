@@ -102,7 +102,13 @@ ${list(p.blockers)}
 
 ## 18. Expected full-render time
 ${p.render}
-`;
+${p.preview ? `
+## 19. Preview result (measured from the preview run's own files)
+- Run: ${p.preview.run}
+${list(p.preview.facts)}
+
+Similarity after the preview: **${p.preview.after} / 100**. ${p.preview.why}
+` : ""}`;
 }
 
 mkdirSync(OUT, { recursive: true });

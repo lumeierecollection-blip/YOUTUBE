@@ -1,6 +1,6 @@
 # Shorts production formats in this repo (batch 2026-12)
 
-Read from the repo on 2026-12-04. Nothing here is a finding about an outside reference video: reference research for Shorts is a separate pending task, and no outside video has been watched for this document.
+Read from the repo on 2026-12-04. The sections below describe the repo's own formats. Findings about the outside reference Shorts (hobQPdmazx0, fJNdfptwWho, 3wFAMwKi3O0, g3Mh8Hws-jo) are in `REFERENCE-ANALYSIS.md`; the audio descriptions there are model analysis, not human listening.
 
 ## Common rules
 
@@ -32,4 +32,10 @@ Read from the repo on 2026-12-04. Nothing here is a finding about an outside ref
 
 1. Whether Shorts for this batch stay at 30 s or follow the 30 to 40 s AI Tested template; decide per spec and record it.
 2. HP and RL Shorts reach the fixed-short path through channel story modules, not through SX specs; confirm the workflow that renders each (likely `ship-short.yml`) before the first one.
-3. Shorts reference findings: pending the reference research task.
+3. Shorts reference findings: done, see `REFERENCE-ANALYSIS.md` (measured cut counts and loudness; hook, evidence and visual sequence per reference).
+
+## Settled by the Phase B previews (2026-12-04)
+
+- Window is 25 to 40 s: the preview path enforces it through `runFixedShort` `minSeconds`/`maxSeconds`. The AI Tested config cap `max_shorts_seconds: 30` would reject the 32.3 s AT-S1 and must be raised before any production render.
+- HP and RL preview Shorts were rendered through `channel-preview.yml` (branch `preview/<channel>-<slug>`), which publishes the preview to `automation/previews`. The `sx/**` path was deliberately not used: it chains to `ship-short.yml`, which uploads privately.
+- Measured preview job time for a Short is 11.5 to 18.4 minutes in Actions, above the under-5-minute target. The cause is not diagnosed.

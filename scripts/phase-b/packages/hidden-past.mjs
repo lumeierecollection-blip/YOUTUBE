@@ -170,10 +170,10 @@ export async function packages() {
   ];
 
   const mkShort = (id, spec) => {
-    const beats = spec.beats.map((b, i) => ({ id: `S${String(i + 1).padStart(2, "0")}`, part: b.part, vo: b.vo, visual: b.visual, footage: b.footage || "Satellite tiles at the stated coordinates; no video footage" }));
-    const words = beats.reduce((n, b) => n + b.vo.split(/\s+/).length, 0), sec = words / wpsShort;
-    if (sec < 25 || sec > 40) throw new Error(`${id}: ${sec.toFixed(1)} s est. outside 25 to 40`);
-    return { ...spec, beats, id, wps: wpsShort, channel: "hidden-past", format: `Short (about ${Math.round(sec)} s est.)` };
+    const beats = spec.beats.map((b, i) => ({ id: `S${String(i + 1).padStart(2, "0")}`, part: b.part, vo: b.vo, dur: b.dur, visual: b.visual, footage: b.footage || "Satellite tiles at the stated coordinates; no video footage" }));
+    const words = beats.reduce((n, b) => n + b.vo.split(/\s+/).length, 0), sec = spec.measured_s ?? words / wpsShort;
+    if (sec < 25 || sec > 40) throw new Error(`${id}: ${sec.toFixed(1)} s outside 25 to 40`);
+    return { ...spec, beats, id, wps: wpsShort, channel: "hidden-past", format: spec.measured_s ? `Short (${sec.toFixed(1)} s, measured from the preview)` : `Short (about ${Math.round(sec)} s est.)` };
   };
 
   const nwClaims = [
@@ -191,6 +191,7 @@ export async function packages() {
   ];
   const nwVerify = verifyMusts("Northwest_Angle.txt", nwClaims);
   out.push(mkShort("HP-S1-northwest-angle", {
+    measured_s: 33.2,
     title: "A map mistake put part of Minnesota above the 49th parallel",
     topic: "The Northwest Angle, Minnesota: the only place in the contiguous United States north of the 49th parallel, created by a mistaken 18th-century map.",
     question: "How did a part of Minnesota end up north of the border line?",
@@ -209,17 +210,17 @@ export async function packages() {
     ],
     sources: [{ id: "NWA", title: "Wikipedia: Northwest Angle", url: "https://en.wikipedia.org/wiki/Northwest_Angle", status: "fetched 2026-12-04 as plain text; secondary summary", use: "every claim; musts quoted in the evidence list below" },
       { id: "EOX", title: "Sentinel-2 cloudless by EOX", url: "https://s2maps.eu", status: "imagery, CC BY 4.0", use: "map base" }],
-    evidence: nwClaims,
+    evidence: nwClaims.filter((c) => ["N1","N2","N3","N4","N5","N6","N8","N10","N11"].includes(c.id)),
     limits: "Secondary source; 'excluding surveying errors' qualifier (the article's own) must stay in the on-screen caption; 1783 and 1842 wording is quoted as the article quotes it, not from the treaties.",
     beats: [
-      { part: "hook", vo: "This part of Minnesota sits above the border, and a bad map put it there.", visual: "Zoom to the Angle on satellite imagery, red fill on the Angle, caption flashes the claim N1 with the article's qualifier 'excluding surveying errors'" },
-      { part: "cause", vo: "The 1783 treaty ran the line to the northwesternmost point of the Lake of the Woods.", visual: "Pan to Lake of the Woods, lake outlined, text tag 'TREATY OF PARIS, 1783' (N4)" },
-      { part: "cause", vo: "Negotiators used a map that drew the lake roughly oval and left out where the Mississippi begins.", visual: "Overlay the oval outline over the real lake shape to show the mismatch (labelled 'as drawn on the Mitchell Map: roughly oval')", footage: "Satellite tiles; the Mitchell Map image itself is not shown unless a Commons scan is cleared (not located)" },
-      { part: "proof", vo: "The real source, Lake Itasca, lies almost due south of the lake.", visual: "Camera pulls south, marker on Lake Itasca, line from the lake to it (N5)" },
-      { part: "fix", vo: "In 1818 the line was set to run due north from the lake to the 49th parallel.", visual: "A vertical line draws from the lake to the 49th parallel, a horizontal line draws west (N6)" },
-      { part: "fix", vo: "An 1842 treaty confirmed it, and that line cut off a piece of the United States.", visual: "The cut-off piece fills red; border lines pulse (N8, N9)" },
-      { part: "payoff", vo: "Today 149 people live there, and seventy percent of the land is held in trust by the Red Lake Indian Reservation.", visual: "Label with population 149 (2020 census) and the trust share as a bar (N10, N11)" },
-      { part: "close", vo: "One mapmaker's error is still on the map. Would you have moved the line?", visual: "Zoom back out to the full lake with the final line, question caption" },
+      { part: "hook", dur: 6.8, vo: "This part of Minnesota sits north of the border, and a mapmaker's error put it there.", visual: "Sentinel-2 imagery of the Angle, red fill, dashed 49th parallel; corner tag 'MINNESOTA, NORTH OF THE 49TH PARALLEL' (N1, N2, N3)" },
+      { part: "cause", dur: 5.1, vo: "In 1783 the line was set to the lake's northwest point.", visual: "Pan to the whole Lake of the Woods, outlined from OSM; tag 'TREATY OF PARIS, 1783' (N4)" },
+      { part: "cause", dur: 3.1, vo: "Their map drew the lake roughly oval.", visual: "Yellow dashed oval over the real lake outline, labelled 'SCHEMATIC OVAL, NOT THE MAP ITSELF' (N3)", footage: "Satellite tiles; the Mitchell Map image itself is not shown (no Commons scan located)" },
+      { part: "proof", dur: 3.1, vo: "Lake Itasca lies almost due south.", visual: "Camera pulls south; dashed line from the Angle to a Lake Itasca marker (N5)" },
+      { part: "fix", dur: 4.6, vo: "In 1818 the line was corrected to the 49th parallel.", visual: "Line drawn due south then west along the parallel, label '49TH PARALLEL' (N6)" },
+      { part: "fix", dur: 2.6, vo: "The 1842 treaty confirmed it.", visual: "Piece east of the line fills red, 'CUT OFF' label (N8)" },
+      { part: "payoff", dur: 2.9, vo: "Today 149 people live there.", visual: "Stat panel: 149 people (2020 census); 70% of the land held in trust by the Red Lake Indian Reservation shown on screen as a bar, not spoken (N10, N11)" },
+      { part: "close", dur: 5.0, vo: "The line is still on the map today. Would you have moved the line?", visual: "Pull back to the whole lake; question tag 'WOULD YOU HAVE MOVED THE LINE?' (N1)" },
     ],
     motion: SHORT_MOTION, audio: SHORT_AUDIO,
     rehooks: ["Second 9: the map did not show where the Mississippi begins.", "Second 20: the 1818 correction that still left a piece of Minnesota stranded."],
@@ -235,16 +236,29 @@ export async function packages() {
       [9, "Surprise-geography promise, same type as the reference."],
       [12, "Belief-challenging claim on frame one, like the reference."],
       [12, "Cause, proof, fix, payoff; reference compares distances."],
-      [8, "No cuts, overlay change every 4 to 5 s, like the reference."],
-      [9, "Satellite continuous move specified; the composition does not exist yet."],
-      [8, "Quote-verified claims, source tag."],
-      [4, "Live overlays specified."],
-      [3, "Policy set, nothing listened to."],
+      [9, "One continuous camera, no hard cuts (reference: 0); a new corner tag every 3 to 5 s."],
+      [12, "Real Sentinel-2 imagery with OSM boundaries and route drawn live, as the reference does; the oval is schematic."],
+      [8, "Claim ids traced and quote-verified; the 70% trust-land figure is on screen only."],
+      [4, "Live overlays and word-synced captions built."],
+      [2, "Voice only, no bed, no SFX; nothing listened to."],
       [4, "Spoken question ending, as the reference."],
       [8, "Surprise title; no CTR data."],
-    ], "As prepared: 77 of 100 for the design; the score cannot rise until the composition is built and a preview frame is checked. Honest target 85 after the preview."),
-    blockers: ["The continuous satellite-map Short composition does not exist; it must be built from channels/lf2/geomap.jsx and a new Short wrapper.", "Mitchell Map image not located.", "Duration estimated from word count (about 38 s at 3.4 words per second, near the 40 s limit); real timing needs the voice and may require trimming."],
-    render: "Target under 5 minutes; not measured because the composition does not exist yet.",
+    ], "Preview-stage score: 80 of 100, below the 85 target. The gap is audio (no bed or SFX, nothing listened to), the schematic oval instead of the Mitchell Map, and no CTR evidence."),
+    blockers: [
+      "Mitchell Map image not located; the oval is a labelled schematic.",
+      "Overlay colours are code constants in the composition, not read from channels.json (SCR-13 gap).",
+      "Route and boundaries are OSM-derived; nothing here is a survey line.",
+      "No bed or SFX; the voice (gemini Rasalgethi, 135.8 wpm) has not been listened to.",
+      "Script 'not reviewed by the engine critic'.",
+    ],
+    render: "MISSES the under-5-minute Short target: the preview job ran 16.4 minutes in Actions (08:51:00 to 09:07:24 UTC, run 47301118680), which includes runner setup, map-tile fetching, voice calibration, the render and the loudness pass. Not split into stages; the cause is undiagnosed. Expect the same for a full render until profiled.",
+    preview: { run: "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47301118680 (branch preview/hidden-past-northwest-angle)", facts: [
+      "Duration 33.2 s (limit 25 to 40 s); 1080x1920, 30 fps; 0 black segments, 0 frozen segments; engine QA pass.",
+      "Narration gemini Rasalgethi, 32.7 s, 135.8 wpm, never sped up.",
+      "Loudness: raw -20.2 LUFS; the post-pass is aimed at -14 and the first-pass analysis predicts about -15; the delivered file was not re-measured.",
+      "Frames viewed in the contact sheet: 49th-parallel label and tags unclipped; stat panel overlaps the lower part of the Angle polygon in scene 7.",
+      "Caption groups can cross a sentence boundary (shared-engine limit).",
+    ], after: 80, why: "The design-stage score before the preview was 77." },
   }));
 
   const prClaims = [
@@ -262,6 +276,7 @@ export async function packages() {
   ];
   const prVerify = verifyMusts("Point_Roberts.txt", prClaims);
   out.push(mkShort("HP-S2-point-roberts", {
+    measured_s: 30.2,
     title: "The US town you can only reach by driving through Canada",
     topic: "Point Roberts, Washington: a US exclave on a Canadian peninsula, caused by the 1846 Oregon Treaty's use of the 49th parallel.",
     question: "Why is a piece of Washington state on the Canadian side of the water?",
@@ -275,16 +290,15 @@ export async function packages() {
     differences: "Reference compares latitudes; ours follows one exclave. Adds the 1846 British request to be given the peninsula, which the Wikipedia article states.",
     why: ["Hypothesis from the reference hook type; Hidden Past data too sparse to rank.", "Quote verification: " + prVerify + "."],
     sources: [{ id: "PR", title: "Wikipedia: Point Roberts, Washington", url: "https://en.wikipedia.org/wiki/Point_Roberts,_Washington", status: "fetched 2026-12-04 as plain text; secondary", use: "every claim; quotes listed" }, { id: "EOX", title: "Sentinel-2 cloudless by EOX", url: "https://s2maps.eu", status: "imagery, CC BY 4.0", use: "map base" }],
-    evidence: prClaims,
+    evidence: prClaims.filter((c) => ["P1","P4","P6","P7","P8","P9"].includes(c.id)),
     limits: "Secondary source; 'Wikipedia states' is shown in the corner tag; the school sentence is about the article's date, not necessarily today.",
     beats: [
-      { part: "hook", vo: "To reach the rest of Washington by road from here, you drive twenty-five miles through Canada.", visual: "Satellite view of Point Roberts, a line draws north through Canada and back down to Blaine (P1)" },
-      { part: "cause", vo: "In 1846 the Oregon Treaty put the border on the 49th parallel, and the tip of this peninsula lies south of it.", visual: "49th parallel draws across the map, the tip fills red (P3, P4)" },
-      { part: "twist", vo: "Britain saw the problem and asked for Point Roberts to be left to Britain, because of the inconvenience to the United States.", visual: "Marker pulses, tag 'BRITISH REQUEST, as stated by Wikipedia' (P6)" },
-      { part: "twist", vo: "The line had been agreed without precise knowledge of its effects, and its status has stayed unchanged.", visual: "Line holds, label 'STATUS UNCHANGED' (P5, P7)" },
-      { part: "cost", vo: "Its one school teaches kindergarten to third grade. From fourth grade, children ride forty minutes through British Columbia.", visual: "Route line draws from the school to Blaine with a 40-minute label (P8, P9)", footage: "Satellite tiles; school location marker from the article, not a photograph" },
-      { part: "cost", vo: "When the border closed in March 2020, a single grocery store needed a hundred thousand dollar state grant to stay open.", visual: "Counter 100,000 dollars beside the store marker; caption cites the article (P10, P11)" },
-      { part: "close", vo: "One line from 1846 still shapes this town. Would you have moved it?", visual: "Pull back to the whole peninsula, question caption" },
+      { part: "hook", dur: 6.0, vo: "To drive from here to the rest of Washington, you go twenty-five miles through Canada.", visual: "Satellite view of the peninsula; yellow route drawn through British Columbia to Blaine, WA; tag '25 MILES THROUGH CANADA' (P1). Route is OSRM's computed 26.0 mi, said on screen as 'computed route, about 26 miles'" },
+      { part: "cause", dur: 5.4, vo: "In 1846 the Oregon Treaty set the border on the 49th parallel.", visual: "Dashed 49th parallel drawn across the map, peninsula tip filled red; tag 'OREGON TREATY, 1846' (P4)" },
+      { part: "twist", dur: 3.3, vo: "Britain asked for Point Roberts to be left to Britain.", visual: "Marker pulses on the peninsula; tag 'BRITAIN ASKED FOR IT, PER WIKIPEDIA' (P6)" },
+      { part: "twist", dur: 2.6, vo: "Its status has stayed unchanged.", visual: "Line holds; tag 'STATUS UNCHANGED' (P7)" },
+      { part: "cost", dur: 7.0, vo: "Its school ends at third grade. From fourth grade, children take a forty minute ride through British Columbia.", visual: "Route redrawn; tag 'GRADE 4 ONWARD: A 40-MINUTE RIDE' (P8, P9)", footage: "Satellite tiles; no school photograph" },
+      { part: "close", dur: 5.9, vo: "One line from 1846 still shapes this town. Would you have moved it?", visual: "Pull back to the whole peninsula and the parallel; tag 'WOULD YOU HAVE MOVED IT?' (P4, P7)" },
     ],
     motion: SHORT_MOTION, audio: SHORT_AUDIO,
     rehooks: ["Second 8: the British asked for it to be handed over.", "Second 22: the school trip crosses the border daily."],
@@ -296,17 +310,31 @@ export async function packages() {
     similarity: similarity([
       [9, "Same surprise-geography promise."],
       [12, "Frame-one fact like the reference."],
-      [12, "Cause, twist, cost, close."],
-      [8, "No cuts, overlay change every 4 to 5 s."],
-      [9, "Satellite continuous move specified; composition not built."],
-      [8, "Quote-verified claims."],
-      [4, "Live overlays specified."],
-      [3, "Policy set, nothing listened to."],
+      [11, "Cause, twist, cost, close; the fitter dropped the optional store-grant beat."],
+      [9, "One continuous camera, no hard cuts; a new corner tag every 3 to 7 s."],
+      [11, "Real Sentinel-2 imagery; mosaic seams visible over the water."],
+      [8, "Claim ids traced to the article; on-screen source line."],
+      [4, "Live overlays and word-synced captions built."],
+      [2, "Voice only, no bed, no SFX; nothing listened to."],
       [4, "Spoken question ending."],
       [8, "Surprise title; no CTR data."],
-    ], "As prepared: 77 of 100 for the design; rises after a preview frame is checked."),
-    blockers: ["Same composition blocker as HP-S1.", "School detail dates from the article; re-check before full production.", "Duration from word count only."],
-    render: "Target under 5 minutes; not measured because the composition does not exist yet.",
+    ], "Preview-stage score: 78 of 100, below the 85 target. Gaps: audio, visible tile seams, no CTR evidence."),
+    blockers: [
+      "The $100,000 store-grant beat and the 2020 border-closure beat did not fit the window and were dropped; the Short does not tell that part.",
+      "School detail dates from the article; re-check before full production.",
+      "Sentinel-2 mosaic seams are visible over the water.",
+      "Overlay colours are code constants, not read from channels.json.",
+      "No bed or SFX; the voice (gemini Rasalgethi, 147.3 wpm) has not been listened to.",
+      "Script 'not reviewed by the engine critic'.",
+    ],
+    render: "MISSES the under-5-minute Short target: the preview job ran 18.4 minutes in Actions (08:51:00 to 09:09:21 UTC, run 47301118845). Not split into stages; cause undiagnosed.",
+    preview: { run: "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47301118845 (branch preview/hidden-past-point-roberts)", facts: [
+      "Duration 30.25 s (limit 25 to 40 s); 1080x1920, 30 fps; 0 black segments, 0 frozen segments; engine QA pass.",
+      "Narration gemini Rasalgethi, 29.7 s, 147.3 wpm, never sped up.",
+      "Loudness: raw -19.3 LUFS; the post-pass is aimed at -14 and the first-pass analysis predicts about -15; the delivered file was not re-measured.",
+      "Frames viewed in the contact sheet: peninsula is now readable in every scene (earlier rounds framed it too wide, then too tight); labels unclipped; the route label 'computed route, about 26 miles' is on screen under the 25-mile claim.",
+      "Caption groups can cross a sentence boundary (shared-engine limit).",
+    ], after: 78, why: "The design-stage score before the preview was 77." },
   }));
 
   return out;

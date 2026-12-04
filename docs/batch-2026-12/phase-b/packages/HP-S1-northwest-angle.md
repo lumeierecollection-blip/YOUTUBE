@@ -1,6 +1,6 @@
 # HP-S1-northwest-angle: A map mistake put part of Minnesota above the 49th parallel
 
-Channel: hidden-past · Format: Short (about 38 s est.) · Status: **PREPARATION ONLY. Nothing rendered for production, uploaded, scheduled or published.**
+Channel: hidden-past · Format: Short (33.2 s, measured from the preview) · Status: **PREPARATION ONLY. Nothing rendered for production, uploaded, scheduled or published.**
 
 ## 1. Working title and topic
 - Working title: A map mistake put part of Minnesota above the 49th parallel
@@ -37,9 +37,7 @@ Verbatim evidence quotes (each checked against the fetched article text when the
 - N4: "through the Lake of the Woods to the northwesternmost point thereof"
 - N5: "lies almost due south of Lake of the Woods"
 - N6: "continue due north or south"
-- N7: "Angle Inlet and Rat Portage"
 - N8: "The Webster–Ashburton Treaty of 1842 reaffirmed this border"
-- N9: "cut off a section of U.S. territory to its east"
 - N10: "total population of 149 at the 2020 United States Census"
 - N11: "Seventy percent of the land of the Angle is held in trust by the Red Lake Indian Reservation"
 
@@ -48,36 +46,36 @@ Known limits stated on screen or in the script: Secondary source; 'excluding sur
 ## 5. Opening hook
 undefined
 
-## 6. Complete narration (128 words, about 0:38 at 3.4 words per second; final timing comes from the voice track)
-**S01** This part of Minnesota sits above the border, and a bad map put it there.
+## 6. Complete narration (74 words, about 0:22 at 3.4 words per second; final timing comes from the voice track)
+**S01** This part of Minnesota sits north of the border, and a mapmaker's error put it there.
 
-**S02** The 1783 treaty ran the line to the northwesternmost point of the Lake of the Woods.
+**S02** In 1783 the line was set to the lake's northwest point.
 
-**S03** Negotiators used a map that drew the lake roughly oval and left out where the Mississippi begins.
+**S03** Their map drew the lake roughly oval.
 
-**S04** The real source, Lake Itasca, lies almost due south of the lake.
+**S04** Lake Itasca lies almost due south.
 
-**S05** In 1818 the line was set to run due north from the lake to the 49th parallel.
+**S05** In 1818 the line was corrected to the 49th parallel.
 
-**S06** An 1842 treaty confirmed it, and that line cut off a piece of the United States.
+**S06** The 1842 treaty confirmed it.
 
-**S07** Today 149 people live there, and seventy percent of the land is held in trust by the Red Lake Indian Reservation.
+**S07** Today 149 people live there.
 
-**S08** One mapmaker's error is still on the map. Would you have moved the line?
+**S08** The line is still on the map today. Would you have moved the line?
 
 ## 7. Beat-by-beat structure, scene durations, visuals and footage/image requirements
 Durations are estimates from word count; the voice track sets the real ones.
 
 | Beat | Part | Start | Dur | Words | Visual | Footage / image requirement |
 |---|---|---|---|---|---|---|
-| S01 | hook | 0:00 | 4.4 s | 15 | Zoom to the Angle on satellite imagery, red fill on the Angle, caption flashes the claim N1 with the article's qualifier 'excluding surveying errors' | Satellite tiles at the stated coordinates; no video footage |
-| S02 | cause | 0:04 | 4.7 s | 16 | Pan to Lake of the Woods, lake outlined, text tag 'TREATY OF PARIS, 1783' (N4) | Satellite tiles at the stated coordinates; no video footage |
-| S03 | cause | 0:09 | 5.0 s | 17 | Overlay the oval outline over the real lake shape to show the mismatch (labelled 'as drawn on the Mitchell Map: roughly oval') | Satellite tiles; the Mitchell Map image itself is not shown unless a Commons scan is cleared (not located) |
-| S04 | proof | 0:14 | 3.5 s | 12 | Camera pulls south, marker on Lake Itasca, line from the lake to it (N5) | Satellite tiles at the stated coordinates; no video footage |
-| S05 | fix | 0:18 | 5.0 s | 17 | A vertical line draws from the lake to the 49th parallel, a horizontal line draws west (N6) | Satellite tiles at the stated coordinates; no video footage |
-| S06 | fix | 0:23 | 4.7 s | 16 | The cut-off piece fills red; border lines pulse (N8, N9) | Satellite tiles at the stated coordinates; no video footage |
-| S07 | payoff | 0:27 | 6.2 s | 21 | Label with population 149 (2020 census) and the trust share as a bar (N10, N11) | Satellite tiles at the stated coordinates; no video footage |
-| S08 | close | 0:34 | 4.1 s | 14 | Zoom back out to the full lake with the final line, question caption | Satellite tiles at the stated coordinates; no video footage |
+| S01 | hook | 0:00 | 6.8 s | 16 | Sentinel-2 imagery of the Angle, red fill, dashed 49th parallel; corner tag 'MINNESOTA, NORTH OF THE 49TH PARALLEL' (N1, N2, N3) | Satellite tiles at the stated coordinates; no video footage |
+| S02 | cause | 0:07 | 5.1 s | 11 | Pan to the whole Lake of the Woods, outlined from OSM; tag 'TREATY OF PARIS, 1783' (N4) | Satellite tiles at the stated coordinates; no video footage |
+| S03 | cause | 0:12 | 3.1 s | 7 | Yellow dashed oval over the real lake outline, labelled 'SCHEMATIC OVAL, NOT THE MAP ITSELF' (N3) | Satellite tiles; the Mitchell Map image itself is not shown (no Commons scan located) |
+| S04 | proof | 0:15 | 3.1 s | 6 | Camera pulls south; dashed line from the Angle to a Lake Itasca marker (N5) | Satellite tiles at the stated coordinates; no video footage |
+| S05 | fix | 0:18 | 4.6 s | 10 | Line drawn due south then west along the parallel, label '49TH PARALLEL' (N6) | Satellite tiles at the stated coordinates; no video footage |
+| S06 | fix | 0:23 | 2.6 s | 5 | Piece east of the line fills red, 'CUT OFF' label (N8) | Satellite tiles at the stated coordinates; no video footage |
+| S07 | payoff | 0:25 | 2.9 s | 5 | Stat panel: 149 people (2020 census); 70% of the land held in trust by the Red Lake Indian Reservation shown on screen as a bar, not spoken (N10, N11) | Satellite tiles at the stated coordinates; no video footage |
+| S08 | close | 0:28 | 5.0 s | 14 | Pull back to the whole lake; question tag 'WOULD YOU HAVE MOVED THE LINE?' (N1) | Satellite tiles at the stated coordinates; no video footage |
 
 ## 8. Motion and transitions
 - ONE continuous satellite-map move for the whole Short (reference: ffmpeg found 0 hard cuts), slow zoom and pan across Sentinel-2 imagery; no cuts.
@@ -124,26 +122,38 @@ Frame one is the thumbnail: satellite crop of the Angle with the red fill and th
 | Sentinel-2 cloudless tiles | all beats | https://s2maps.eu | CC BY 4.0, credit on screen. Imagery: Sentinel-2 cloudless by EOX, CC BY 4.0, contains modified Copernicus Sentinel data (credit on screen). Not footage; a still mosaic with a synthetic camera move. Mosaic dates are not stated per tile, so the video must not claim the image shows a particular year. | none needed |
 | Mitchell Map scan | beat 3 (optional) | not located; Wikimedia Commons candidate | unknown until located | oval overlay on satellite only |
 
-## 16. Similarity to the reference formula (rubric total 77 / 100)
+## 16. Similarity to the reference formula (rubric total 80 / 100)
 | Component | Weight | Score | Why |
 |---|---|---|---|
 | Topic angle and promise | 10 | 9 | Surprise-geography promise, same type as the reference. |
 | Hook architecture | 15 | 12 | Belief-challenging claim on frame one, like the reference. |
 | Narrative progression | 15 | 12 | Cause, proof, fix, payoff; reference compares distances. |
-| Scene pacing | 10 | 8 | No cuts, overlay change every 4 to 5 s, like the reference. |
-| Visual sequence and assets | 15 | 9 | Satellite continuous move specified; the composition does not exist yet. |
-| Evidence placement | 10 | 8 | Quote-verified claims, source tag. |
-| Motion and composition | 5 | 4 | Live overlays specified. |
-| Audio and transitions | 5 | 3 | Policy set, nothing listened to. |
+| Scene pacing | 10 | 9 | One continuous camera, no hard cuts (reference: 0); a new corner tag every 3 to 5 s. |
+| Visual sequence and assets | 15 | 12 | Real Sentinel-2 imagery with OSM boundaries and route drawn live, as the reference does; the oval is schematic. |
+| Evidence placement | 10 | 8 | Claim ids traced and quote-verified; the 70% trust-land figure is on screen only. |
+| Motion and composition | 5 | 4 | Live overlays and word-synced captions built. |
+| Audio and transitions | 5 | 2 | Voice only, no bed, no SFX; nothing listened to. |
 | Payoff and ending | 5 | 4 | Spoken question ending, as the reference. |
 | Packaging | 10 | 8 | Surprise title; no CTR data. |
 
-As prepared: 77 of 100 for the design; the score cannot rise until the composition is built and a preview frame is checked. Honest target 85 after the preview.
+Preview-stage score: 80 of 100, below the 85 target. The gap is audio (no bed or SFX, nothing listened to), the schematic oval instead of the Mitchell Map, and no CTR evidence.
 
 ## 17. Open blockers
-- The continuous satellite-map Short composition does not exist; it must be built from channels/lf2/geomap.jsx and a new Short wrapper.
-- Mitchell Map image not located.
-- Duration estimated from word count (about 38 s at 3.4 words per second, near the 40 s limit); real timing needs the voice and may require trimming.
+- Mitchell Map image not located; the oval is a labelled schematic.
+- Overlay colours are code constants in the composition, not read from channels.json (SCR-13 gap).
+- Route and boundaries are OSM-derived; nothing here is a survey line.
+- No bed or SFX; the voice (gemini Rasalgethi, 135.8 wpm) has not been listened to.
+- Script 'not reviewed by the engine critic'.
 
 ## 18. Expected full-render time
-Target under 5 minutes; not measured because the composition does not exist yet.
+MISSES the under-5-minute Short target: the preview job ran 16.4 minutes in Actions (08:51:00 to 09:07:24 UTC, run 47301118680), which includes runner setup, map-tile fetching, voice calibration, the render and the loudness pass. Not split into stages; the cause is undiagnosed. Expect the same for a full render until profiled.
+
+## 19. Preview result (measured from the preview run's own files)
+- Run: https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47301118680 (branch preview/hidden-past-northwest-angle)
+- Duration 33.2 s (limit 25 to 40 s); 1080x1920, 30 fps; 0 black segments, 0 frozen segments; engine QA pass.
+- Narration gemini Rasalgethi, 32.7 s, 135.8 wpm, never sped up.
+- Loudness: raw -20.2 LUFS; the post-pass is aimed at -14 and the first-pass analysis predicts about -15; the delivered file was not re-measured.
+- Frames viewed in the contact sheet: 49th-parallel label and tags unclipped; stat panel overlaps the lower part of the Angle polygon in scene 7.
+- Caption groups can cross a sentence boundary (shared-engine limit).
+
+Similarity after the preview: **80 / 100**. The design-stage score before the preview was 77.
