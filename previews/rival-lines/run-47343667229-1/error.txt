@@ -1,0 +1,4 @@
+Error: QA failed: resolution 540x960
+    at runFixedShort (file:///home/runner/work/YOUTUBE/YOUTUBE/platform/production/fixed-short.mjs:61:95)
+    at async tacticShort (file:///home/runner/work/YOUTUBE/YOUTUBE/platform/channels/rival-lines/preview.mjs:67:18)
+    at async file:///home/runner/work/YOUTUBE/YOUTUBE/platform/preview/run.mjs:20:3
