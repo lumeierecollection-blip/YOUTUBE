@@ -15,8 +15,8 @@ import { narrate } from "../../production/index.mjs";
 import { ROOT } from "../../preview/lib.mjs";
 
 const slug = process.argv[2];
-const ch = ["hidden-past", "ai-tested", "rival-lines", "fx-stick", "fx-toon", "fx-doc"].find((c) => slug.startsWith(c)) || slug;
-const VOICE = { "hidden-past": "en-GB-RyanNeural", "ai-tested": "en-US-AndrewNeural", "rival-lines": "en-GB-RyanNeural", "fx-stick": "en-US-AndrewNeural", "fx-toon": "en-US-BrianNeural", "fx-doc": "en-US-GuyNeural" };
+const ch = ["hidden-past", "ai-tested", "rival-lines", "court-and-spotlight", "fx-stick", "fx-toon", "fx-doc"].find((c) => slug.startsWith(c)) || slug;
+const VOICE = { "hidden-past": "en-GB-RyanNeural", "ai-tested": "en-US-AndrewNeural", "rival-lines": "en-GB-RyanNeural", "court-and-spotlight": "en-US-GuyNeural", "fx-stick": "en-US-AndrewNeural", "fx-toon": "en-US-BrianNeural", "fx-doc": "en-US-GuyNeural" };
 // one short direction each (a long note can be read aloud; see src/utils/video-tone.js). History: calm and unhurried like the reference (112 wpm); football: relaxed and curious.
 const STYLE = {
   "fx-stick": "Read this as a young, wry first-person storyteller on a YouTube animation channel, natural American English: conversational, quick but clear, amused at your own bad luck, warm, never theatrical:",
