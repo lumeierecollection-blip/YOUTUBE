@@ -1,0 +1,85 @@
+{
+  "measured_wpm": 147.8,
+  "voice": "gemini:Rasalgethi",
+  "sentences": [
+    {
+      "text": "This part of Minnesota sits north of the border, and a mapmaker's error put it there.",
+      "scene": 0,
+      "claim_ids": [
+        "N1",
+        "N2",
+        "N3"
+      ]
+    },
+    {
+      "text": "In 1783 the line was set to the lake's northwest point.",
+      "scene": 1,
+      "claim_ids": [
+        "N4"
+      ]
+    },
+    {
+      "text": "Their map drew the lake roughly oval.",
+      "scene": 2,
+      "claim_ids": [
+        "N3"
+      ]
+    },
+    {
+      "text": "Lake Itasca lies almost due south.",
+      "scene": 3,
+      "claim_ids": [
+        "N5"
+      ]
+    },
+    {
+      "text": "In 1818 the line was corrected to the 49th parallel.",
+      "scene": 4,
+      "claim_ids": [
+        "N6"
+      ]
+    },
+    {
+      "text": "The 1842 treaty confirmed it.",
+      "scene": 5,
+      "claim_ids": [
+        "N8"
+      ]
+    },
+    {
+      "text": "Today 149 people live there.",
+      "scene": 6,
+      "claim_ids": [
+        "N10"
+      ]
+    },
+    {
+      "text": "The line is still on the map today.",
+      "scene": 7,
+      "claim_ids": [
+        "N1"
+      ]
+    },
+    {
+      "text": "Would you have moved it?",
+      "scene": 7,
+      "claim_ids": [],
+      "allow_no_claim": true,
+      "editorial": "question to the viewer, not a factual claim"
+    }
+  ],
+  "words": 73,
+  "estimated_seconds": 34.1,
+  "inside_window": true,
+  "kept": [
+    "oval",
+    "itasca",
+    "still",
+    "hook",
+    "treaty",
+    "fix",
+    "cut",
+    "pop",
+    "cta"
+  ]
+}
