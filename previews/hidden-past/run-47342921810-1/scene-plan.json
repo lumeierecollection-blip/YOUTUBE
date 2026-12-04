@@ -1,0 +1,113 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-47342921810-1",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "This part of Minnesota sits north of the border, and a mapmaker's error put it there.",
+      "main_point": "Open on satellite imagery of the Angle, filled red, with the 49th parallel drawn across it",
+      "visual_objective": "Open on satellite imagery of the Angle, filled red, with the 49th parallel drawn across it",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "N1",
+        "N2",
+        "N3"
+      ],
+      "start_s": 0,
+      "end_s": 6.766666666666667
+    },
+    {
+      "scene_id": "s2",
+      "narration": "In 1783 the line was set to the lake's northwest point.",
+      "main_point": "Pan to the whole Lake of the Woods, outlined, with the 1783 treaty tag",
+      "visual_objective": "Pan to the whole Lake of the Woods, outlined, with the 1783 treaty tag",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "N4"
+      ],
+      "start_s": 6.766666666666667,
+      "end_s": 12.033333333333333
+    },
+    {
+      "scene_id": "s3",
+      "narration": "Their map drew the lake roughly oval.",
+      "main_point": "Schematic oval over the real lake outline, labelled as a schematic of the Mitchell Map's description",
+      "visual_objective": "Schematic oval over the real lake outline, labelled as a schematic of the Mitchell Map's description",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "N3"
+      ],
+      "start_s": 12.033333333333333,
+      "end_s": 15.266666666666667
+    },
+    {
+      "scene_id": "s4",
+      "narration": "Lake Itasca lies almost due south.",
+      "main_point": "The camera pulls south to Lake Itasca with a line back to the Angle",
+      "visual_objective": "The camera pulls south to Lake Itasca with a line back to the Angle",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "N5"
+      ],
+      "start_s": 15.266666666666667,
+      "end_s": 18.633333333333333
+    },
+    {
+      "scene_id": "s5",
+      "narration": "In 1818 the line was corrected to the 49th parallel.",
+      "main_point": "The 1818 line drawn due south then due west along the parallel",
+      "visual_objective": "The 1818 line drawn due south then due west along the parallel",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "N6"
+      ],
+      "start_s": 18.633333333333333,
+      "end_s": 23.266666666666666
+    },
+    {
+      "scene_id": "s6",
+      "narration": "The 1842 treaty confirmed it.",
+      "main_point": "The piece cut off east of the line fills red",
+      "visual_objective": "The piece cut off east of the line fills red",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "N8"
+      ],
+      "start_s": 23.266666666666666,
+      "end_s": 26.5
+    },
+    {
+      "scene_id": "s7",
+      "narration": "Today 149 people live there.",
+      "main_point": "Population and trust-land share over the Angle",
+      "visual_objective": "Population and trust-land share over the Angle",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "N10"
+      ],
+      "start_s": 26.5,
+      "end_s": 28.933333333333334
+    },
+    {
+      "scene_id": "s8",
+      "narration": "The line is still on the map today. Would you have moved it?",
+      "main_point": "Pull back to the whole lake with the final line, then the question",
+      "visual_objective": "Pull back to the whole lake with the final line, then the question",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "N1"
+      ],
+      "start_s": 28.933333333333334,
+      "end_s": 33.666666666666664
+    }
+  ]
+}
