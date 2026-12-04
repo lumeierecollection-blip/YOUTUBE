@@ -1,0 +1,75 @@
+{
+  "topic_slug": "new-zealand-reforestation-endangered-birds-tiritiri-matangi",
+  "strongest_angle": "A 40-year forest restoration on New Zealand's Tiritiri Matangi island reveals that natural canopy growth boosts endangered hihi bird reproduction, while artificial sugar-water feeders provided no increase in chick survival.",
+  "key_facts": [
+    {
+      "fact": "Volunteers planted 280,000 trees on the Tiritiri Matangi island sanctuary in New Zealand to kick-start forest regeneration for endangered hihi birds.",
+      "source_url": "https://phys.org/news/2026-12-endangered-birds-nature-boosts-decades.html",
+      "source_name": "Phys.org",
+      "confidence": "high"
+    },
+    {
+      "fact": "A study published in the Journal of Applied Ecology evaluated 40 years of natural forest canopy growth and hihi breeding success on Tiritiri Matangi island.",
+      "source_url": "https://scibeat.com/articles/40-years-on-nature-rewrites-a-new-zealand-forest-and-hihi-birds-reap-the-rewards",
+      "source_name": "SciBeat",
+      "confidence": "high"
+    },
+    {
+      "fact": "Researchers led by Fay Morland and John G. Ewen found that nests closer to supplemental sugar-water feeders or nectar-producing trees showed 0 percentage point increase in chick survival.",
+      "source_url": "https://scibeat.com/articles/40-years-on-nature-rewrites-a-new-zealand-forest-and-hihi-birds-reap-the-rewards",
+      "source_name": "SciBeat",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Trees planted by volunteers",
+      "value": 280000,
+      "unit": "trees",
+      "source_url": "https://phys.org/news/2026-12-endangered-birds-nature-boosts-decades.html"
+    },
+    {
+      "label": "Years of forest regeneration studied",
+      "value": 40,
+      "unit": "years",
+      "source_url": "https://scibeat.com/articles/40-years-on-nature-rewrites-a-new-zealand-forest-and-hihi-birds-reap-the-rewards"
+    },
+    {
+      "label": "Chick survival boost from proximity to sugar-water feeders",
+      "value": 0,
+      "unit": "percentage points",
+      "source_url": "https://scibeat.com/articles/40-years-on-nature-rewrites-a-new-zealand-forest-and-hihi-birds-reap-the-rewards"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Tiritiri Matangi",
+      "kind": "place"
+    },
+    {
+      "name": "New Zealand",
+      "kind": "place"
+    },
+    {
+      "name": "University of Sheffield",
+      "kind": "organization"
+    },
+    {
+      "name": "Journal of Applied Ecology",
+      "kind": "organization"
+    },
+    {
+      "name": "hihi",
+      "kind": "object"
+    },
+    {
+      "name": "Fay Morland",
+      "kind": "person"
+    },
+    {
+      "name": "John G. Ewen",
+      "kind": "person"
+    }
+  ]
+}

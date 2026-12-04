@@ -1,0 +1,89 @@
+{
+  "channel_id": "17",
+  "topic_slug": "new-zealand-reforestation-endangered-birds-tiritiri-matangi",
+  "format": "shorts",
+  "hook": "Volunteers planted 280,000 trees in New Zealand to save hihi birds.",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "0:00-0:05",
+      "voiceover": "Volunteers planted 280,000 trees in New Zealand to save hihi birds.",
+      "visual_cue": "Wide aerial sweep over lush green island canopy of Tiritiri Matangi in New Zealand.",
+      "sfx_cue": "wind blowing through forest canopy",
+      "b_roll": [
+        "Tiritiri Matangi island sanctuary New Zealand aerial view"
+      ],
+      "animation_cue": "slow push in on island canopy",
+      "transition_out": "cut",
+      "text_overlay": {
+        "text": "280,000 Trees Planted"
+      }
+    },
+    {
+      "id": "setup",
+      "timing": "0:05-0:20",
+      "voiceover": "On Tiritiri Matangi island, 40 years of forest growth transformed sanctuary land. In the Journal of Applied Ecology, researchers evaluated hihi bird breeding success on Tiritiri Matangi. Did supplemental sugar-water feeders actually protect hihi chicks on Tiritiri Matangi?",
+      "visual_cue": "Archive photos of volunteers planting saplings transitioning to mature forest canopy.",
+      "sfx_cue": "gentle forest ambience",
+      "b_roll": [
+        "volunteers planting native trees New Zealand sanctuary",
+        "hihi bird nesting in native forest"
+      ],
+      "animation_cue": "split screen showing 1980s planting vs modern mature canopy",
+      "transition_out": "cross dissolve",
+      "text_overlay": {
+        "text": "40-Year Forest Study"
+      }
+    },
+    {
+      "id": "rehook",
+      "timing": "0:20-0:26",
+      "voiceover": "Except researchers found sugar-water feeders provided 0 percentage points in chick boost.",
+      "visual_cue": "Close-up graphic highlighting scientific study data showing flatline chick survival rate near artificial feeders.",
+      "sfx_cue": "subtle low tension pulse",
+      "b_roll": [
+        "artificial sugar water feeder for birds close up"
+      ],
+      "animation_cue": "red callout box over zero increase metric",
+      "transition_out": "glitch cut",
+      "text_overlay": {
+        "text": "0% Survival Increase"
+      }
+    },
+    {
+      "id": "payoff",
+      "timing": "0:26-0:41",
+      "voiceover": "Natural forest canopy growth on Tiritiri Matangi island drove real hihi gains. The 40-year forest recovery in New Zealand outperformed artificial feeding stations.",
+      "visual_cue": "Cinematic shot of adult hihi feeding chicks in dense natural tree branches.",
+      "sfx_cue": "hihi bird song calling",
+      "b_roll": [
+        "hihi bird feeding chicks in native canopy",
+        "dense native New Zealand forest canopy sunbeams"
+      ],
+      "animation_cue": "pan up through dense canopy layers",
+      "transition_out": "fade to black",
+      "text_overlay": {
+        "text": "Natural Canopy Win"
+      }
+    },
+    {
+      "id": "close",
+      "timing": "0:41-0:46",
+      "voiceover": "Nature's 40-year canopy restoration saved New Zealand hihi birds.",
+      "visual_cue": "Hero shot of a hihi bird perched high atop a flourishing native tree overlooking the ocean.",
+      "sfx_cue": "crisp bird chirp and ocean breeze",
+      "b_roll": [
+        "rare hihi bird perched on high branch Tiritiri Matangi"
+      ],
+      "animation_cue": "slow zoom on hihi bird",
+      "transition_out": "fade",
+      "text_overlay": {
+        "text": "Tiritiri Matangi Sanctuary"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://phys.org/news/2026-12-endangered-birds-nature-boosts-decades.html",
+    "https://scibeat.com/articles/40-years-on-nature-rewrites-a-new-zealand-forest-and-hihi-birds-reap-the-rewards"
+  ]
+}
