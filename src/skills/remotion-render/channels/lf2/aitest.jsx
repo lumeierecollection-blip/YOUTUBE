@@ -220,7 +220,7 @@ export function AiThumb({ t, big, small, a, b, answer, correct, num, of, numLabe
       <div style={{ position: "absolute", left: 80, top: 70, fontFamily: F.sans, fontWeight: 700, fontSize: 170, lineHeight: 1, color: k.ink, letterSpacing: "-0.03em", whiteSpace: "pre-line" }}>{big}</div>
       <div style={{ position: "absolute", left: 80, top: 520, fontFamily: F.mono, fontWeight: 700, fontSize: 330, lineHeight: 1, color: t.bad, letterSpacing: "-0.04em" }}>{num}{of != null && <span style={{ fontSize: 150, color: k.a(0.75) }}> of {of}</span>}</div>
       <div style={{ position: "absolute", left: 90, top: 880, fontFamily: F.sans, fontWeight: 700, fontSize: 70, color: k.a(0.88) }}>{numLabel}</div>
-      {small && <div style={{ position: "absolute", right: 80, top: 80, fontFamily: F.sans, fontWeight: 700, fontSize: 80, color: "#0a0c10", background: t.accent, padding: "4px 28px", transform: "rotate(3deg)" }}>{small}</div>}
+      {small && <div style={{ position: "absolute", right: 80, bottom: 70, fontFamily: F.sans, fontWeight: 700, fontSize: 80, color: "#0a0c10", background: t.accent, padding: "4px 28px", transform: "rotate(-3deg)" }}>{small}</div>}
     </AbsoluteFill>
   );
   return (
