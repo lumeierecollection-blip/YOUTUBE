@@ -80,7 +80,7 @@ function Timeline({ m, at }) {
   const win = at(new RegExp(t.windowCue || "^zzz"), 40), grow = ramp(f, 4, 30);
   return (<>
     <Kicker t={T} y={190}>{t.kicker}</Kicker>
-    <Head t={T} y={250} size={fitSize(t.title, 128)} lines={t.title} />
+    <Head t={T} y={250} size={fitSize(t.title, 96)} lines={t.title} />
     <div style={abs(70, Y0, W * grow, 6, { background: "rgba(255,255,255,0.5)" })} />
     {t.ticks.map((mn) => <div key={mn}><div style={abs(X(mn) - 2, Y0 - 12, 4, 30, { background: "rgba(255,255,255,0.5)", opacity: grow })} /><div style={abs(X(mn) - 50, Y0 + 24, 100, 34, { fontFamily: MONO, fontSize: 24, color: T.dim, textAlign: "center", opacity: grow })}>{mn}'</div></div>)}
     {t.window && <div style={abs(X(t.window[0]), Y0 - 200, (X(t.window[1]) - X(t.window[0])) * ramp(f, win, win + 20), 400, { background: "rgba(242,201,76,0.14)", borderLeft: `4px solid ${T.accent}`, borderRight: `4px solid ${T.accent}` })} />}
