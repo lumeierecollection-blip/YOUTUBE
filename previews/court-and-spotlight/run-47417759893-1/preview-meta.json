@@ -2,11 +2,12 @@
   "channel": "court-and-spotlight",
   "production_run": "run-47417759893-1",
   "agent": "agent-court-and-spotlight",
-  "stage": "script_approved",
-  "status": "pending",
-  "timestamp": "2026-12-04T20:24:19.555Z",
+  "stage": "voice_complete",
+  "status": "ok",
+  "timestamp": "2026-12-04T20:24:41.477Z",
   "branch": "preview/court-and-spotlight-lastclause-okcupid-photos",
   "commit": "6fcd6dffc8c64fe87c7545b975f031518d267b50",
   "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47417759893#artifacts",
-  "note": "not reviewed by the engine critic"
+  "engine": "gemini:Charon",
+  "wpm": 163.4
 }
