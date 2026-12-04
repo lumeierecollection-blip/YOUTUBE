@@ -233,7 +233,7 @@ test("DURATION: a story too long for the length is narrowed (new blueprint), nev
   const filler = (t) => S("b2", t, ["c3"], "adds more detail on how the tool picks", "More detail");
   const LONG = { ...WRITER, sentences: [...SENTENCES.slice(0, 3), filler("Each time a prompt arrives the router measures how long it is and compares that length with every model."), filler("Any model whose context window is too small for the prompt is dropped from the list before prices are compared."), ...SENTENCES.slice(3)] };
   const llm = scriptedLLM(base({ writer: [LONG, WRITER], blueprint: [BLUEPRINT, BLUEPRINT] }));
-  const r = await runEngine({ channelKey: "ai-tested", topic: "Quill Router", angle: "x", sources: SOURCES, llm, wpm: WPM });
+  const r = await runEngine({ channelKey: "ai-tested", topic: "Quill Router", angle: "x", sources: SOURCES, llm, wpm: WPM, profileOverrides: { targetSeconds: 27, minSeconds: 18, maxSeconds: 29 } });
   assert.equal(r.status, "approved");
   assert.equal(r.report.narrowings, 1);
   assert.equal(llm.counts.blueprint, 2);
@@ -285,7 +285,10 @@ test("LONG FORM is a separate path: it does not inherit Shorts pacing or the WAT
   assert.equal(short.profile.mode, "short");
   assert.equal(long.profile.mode, "long");
   assert.ok(long.profile.maxSentenceWords > short.profile.maxSentenceWords);
-  assert.ok(long.profile.maxSeconds > 100 && short.profile.maxSeconds <= 29);
+  assert.ok(long.profile.maxSeconds > 100 && short.profile.maxSeconds <= 39);
+  assert.equal(short.profile.minSeconds, 25, "ai-tested Shorts: 25 s minimum for the 2026-12 batch");
+  assert.equal(short.profile.maxSeconds, 39, "ai-tested Shorts: 40 s cap (profile keeps 1 s slack)");
+  assert.equal(channelConfig("hidden-past", "short").profile.maxSeconds, 29, "other channels keep the global 30 s cap");
   assert.ok(long.profile.minBeats > short.profile.minBeats);
   const sentence = { beat_id: "b1", text: Array(26).fill("word").join(" ") + ".", role: "r", claim_ids: [], link_from_previous: "opening", on_screen_text: "x" };
   const out = { hook_options: [{}, {}], sentences: [sentence] };

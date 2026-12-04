@@ -17,10 +17,11 @@ export function channelEntry(key, reg = registry()) {
 }
 
 /** Shorts and long form are separate paths. Long form never inherits Shorts pacing. */
-export function formatProfile(format, reg = registry()) {
+export function formatProfile(format, reg = registry(), entry = null) {
   if (format === "short") {
-    const max = reg.max_shorts_seconds ?? 30;
-    return { mode: "short", targetSeconds: max - 3, minSeconds: 18, maxSeconds: max - 1, maxBeats: 5, minBeats: 3, maxSentenceWords: 20, hookMaxWords: 16, maxSentences: 9, watch: true };
+    const own = entry?.shorts_seconds;
+    const max = own?.max ?? reg.max_shorts_seconds ?? 30;
+    return { mode: "short", targetSeconds: max - 3, minSeconds: own?.min ?? 18, maxSeconds: max - 1, maxBeats: 5, minBeats: 3, maxSentenceWords: 20, hookMaxWords: 16, maxSentences: 9, watch: true };
   }
   return { mode: "long", targetSeconds: 240, minSeconds: 120, maxSeconds: 900, maxBeats: 14, minBeats: 5, maxSentenceWords: 34, hookMaxWords: 40, maxSentences: 160, watch: false };
 }
@@ -164,7 +165,7 @@ export function channelConfig(key, format = "short", reg = registry()) {
   const entry = channelEntry(key, reg);
   if (!entry.formats.includes(format) && !(format === "short" && entry.formats.includes("short"))) throw new Error(`${key} does not offer format "${format}" (has ${entry.formats.join(", ")})`);
   const rules = CHANNEL_RULES[key] || { guidance: "", script: () => [] };
-  return { key, name: entry.name, entry, editorial: entry.editorial, voice: entry.voice_direction, ttsVoice: entry.tts_voice, categories: entry.claim_categories, guidance: rules.guidance, rules, profile: formatProfile(format, reg), format, uploadStatus: entry.upload.status };
+  return { key, name: entry.name, entry, editorial: entry.editorial, voice: entry.voice_direction, ttsVoice: entry.tts_voice, categories: entry.claim_categories, guidance: rules.guidance, rules, profile: formatProfile(format, reg, entry), format, uploadStatus: entry.upload.status };
 }
 
 export const describeCategory = (c) => ({

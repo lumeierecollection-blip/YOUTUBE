@@ -21,7 +21,9 @@ import { buildPackage, claim } from "./testkit.mjs";
 const DIR = join(dirname(fileURLToPath(import.meta.url)), "fixtures/real");
 const load = (n) => [JSON.parse(readFileSync(join(DIR, `${n}.script.json`), "utf8")), JSON.parse(readFileSync(join(DIR, `${n}.research.json`), "utf8"))];
 const WPM = { wpm: 150, source: "default" };
-const ai = channelConfig("ai-tested", "short");
+const batch = channelConfig("ai-tested", "short");
+// These regressions were recorded against the global 30 s Shorts cap; the 2026-12 batch raised ai-tested to 40 s.
+const ai = { ...batch, profile: { ...batch.profile, targetSeconds: 27, minSeconds: 18, maxSeconds: 29 } };
 const ids = (j, ...res) => res.map((re) => j.pkg.sentences.find((s) => re.test(s.text)).sentence_id).join();
 
 function judge(name, question) {

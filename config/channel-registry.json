@@ -10,6 +10,7 @@
       "foundations": ["remotion", ".agents/skills/terminal-inserts", ".agents/skills/article-highlights", ".agents/skills/motion-graphics"],
       "voice_direction": "Confident, clear, practical.", "tts_voice": "en-US-AndrewNeural",
       "formats": ["short"], "claim_categories": ["demonstrated_feature", "documented_not_run", "marketing_claim", "measured_statistic"],
+      "shorts_seconds": { "min": 25, "max": 40, "decided": "2026-12-04 owner decision for the 2026-12 batch; other channels keep max_shorts_seconds" },
       "upload": { "status": "configured", "secret_prefix": "CHANNEL_02", "youtube_channel_id": "UCZY_vlCgnK839ZJjhCCWuyg" }
     },
     {

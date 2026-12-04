@@ -1,0 +1,72 @@
+name: Footage Discovery
+
+# Proves the no-key Rival Lines footage workflow on a GitHub-hosted runner. No secrets beyond the
+# automatic GITHUB_TOKEN, no YouTube credentials, no upload step. It only searches public sources,
+# tries one public download to record whether the runner is allowed, and uploads the register as an
+# artifact. Nothing is committed and nothing third-party is stored in the repository.
+on:
+  push:
+    branches:
+      - "footage/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install yt-dlp
+        run: |
+          pip install --quiet yt-dlp
+          python -m yt_dlp --version
+          ffmpeg -version | head -1
+      - name: Search every source for one exact event (Commons, Internet Archive, YouTube, Pixabay)
+        run: |
+          node scripts/footage/footage.mjs search --id CI-RLS1-goal \
+            --match "Japan 2-1 Spain, 2022 World Cup, 1 Dec 2022" --teams "Japan;Spain" \
+            --subject "Japan's second-half goals" --scene "RL-S1:g2" --beat "Japan scored in the forty-eighth and the fifty-first." \
+            --q "Japan Spain 2022 World Cup goal" | tee search.log
+      - name: List the Commons category of a played match (cleared material check)
+        run: |
+          node scripts/footage/footage.mjs category --name "Germany Japan 2022 FIFA World Cup" \
+            --id CI-RLL2-commons --match "Germany 1-2 Japan, 23 Nov 2022" --teams "Germany;Japan" | tee category.log | tail -12
+      - name: Try one public YouTube download (expected result on a datacentre runner is a recorded refusal, never a bypass)
+        continue-on-error: true
+        run: |
+          node scripts/footage/footage.mjs fetch --id CI-RLS1-goal --pick yt:91eoGiLSCgY --ss 60 --dur 4 --allow-b 2>&1 | tee fetch.log
+      - name: Fetch one cleared (Class A) Commons clip end to end and cut a 6 s preview
+        run: |
+          node scripts/footage/footage.mjs fetch --id CI-RLL2-commons \
+            --pick "commons:Japanese players celebrating goals against Germany at the FIFA World Cup 2022.webm" --ss 30 --dur 6 2>&1 | tee fetch-a.log
+          ls -la channels/rival-lines/assets/footage/A
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "## Footage discovery run"
+            echo '```'
+            node -e "
+              const r=require('./data/rival-lines/footage-register.json');
+              for(const e of r.entries){const n=c=>(e.candidates||[]).filter(x=>x.class===c).length;
+                console.log(e.id+': A '+n('A')+' B '+n('B')+' C '+n('C')+' | download: '+e.download_status+(e.final_use_eligible?' | final-use eligible':'')+((e.limitations||[]).length?' | limitations: '+e.limitations.join(' ; '):''));}"
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: footage-register
+          path: |
+            data/rival-lines/footage-register.json
+            *.log
+            channels/rival-lines/assets/footage/A/*.contact.jpg
+          retention-days: 7
