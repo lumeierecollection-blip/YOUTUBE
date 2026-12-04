@@ -7,6 +7,7 @@
 import { assertHashtags } from "./hashtags.mjs";
 import { buildTimeline, FPS, narrate, publishFrames, technicalQa } from "./index.mjs";
 import { mixMusic } from "./mix.mjs";
+import { mixSfx } from "./sfx-mix.mjs";
 
 export async function runFixedShort({ key, runId, tools, spec }) {
   const { topic, claims, sources = [], compositionId, makeProps, edgeVoice, style, metadata, minSeconds = 20, maxSeconds = 30, writtenBy = "written directly on the owner's instruction from fetched sources" } = spec;
@@ -51,7 +52,9 @@ export async function runFixedShort({ key, runId, tools, spec }) {
 
   const extra = makeProps ? await makeProps({ timeline, narration }) : {};
   // Optional original music, ducked under the voice. The voice track stays the timing authority.
-  const mixed = spec.music ? mixMusic({ narration, timeline, outDir: tools.outDir, mood: spec.music.mood, level: spec.music.level }) : null;
+  let mixed = spec.music ? mixMusic({ narration, timeline, outDir: tools.outDir, mood: spec.music.mood, level: spec.music.level }) : null;
+  // Optional effects tied to named frames of the measured voice (spec.sfxFor(timeline) -> [{ t_s, file, gain, why }]), laid over the music mix.
+  if (mixed && spec.sfxFor) mixed = mixSfx({ base: mixed.file, events: spec.sfxFor(timeline), outDir: tools.outDir, total: timeline.duration_s });
   const video = tools.renderComposition({ id: compositionId, props: { durationInFrames: timeline.durationInFrames, scenes: timeline.scenes, captions: timeline.captions, ...extra }, audio: mixed ? mixed.file : narration.mp3, durationInFrames: timeline.durationInFrames });
   tools.stage("render_complete", "ok");
   await publishFrames({ tools, video, timeline, objectiveOf: (s) => s.objective });
