@@ -1,0 +1,226 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-47232366207-1",
+  "topic": "Hans Island: the Whisky War between Canada and Denmark",
+  "format": "short",
+  "sentences": [
+    {
+      "text": "Canada and Denmark once fought a Whisky War over one tiny island.",
+      "scene": 0,
+      "claim_ids": [
+        "H3"
+      ]
+    },
+    {
+      "text": "It is Hans Island: 130 hectares, barren, with nobody living on it.",
+      "scene": 1,
+      "claim_ids": [
+        "H1",
+        "H2"
+      ]
+    },
+    {
+      "text": "In 1973, both countries claimed it, and talks ended with no agreement on the island.",
+      "scene": 2,
+      "claim_ids": [
+        "H4"
+      ]
+    },
+    {
+      "text": "The treaty skipped a 1,370 metre gap.",
+      "scene": 3,
+      "claim_ids": [
+        "H5"
+      ]
+    },
+    {
+      "text": "In 1984, Denmark's minister planted a Danish flag there.",
+      "scene": 4,
+      "claim_ids": [
+        "H6"
+      ]
+    },
+    {
+      "text": "Denmark left schnapps, Canada left Canadian Club.",
+      "scene": 5,
+      "claim_ids": [
+        "H8",
+        "H7"
+      ]
+    },
+    {
+      "text": "In 2022, after 17 years, they split it in half.",
+      "scene": 6,
+      "claim_ids": [
+        "H9"
+      ]
+    },
+    {
+      "text": "Denmark's parliament ratified the deal on 19 December 2023.",
+      "scene": 7,
+      "claim_ids": [
+        "H10"
+      ]
+    },
+    {
+      "text": "Now it holds the world's northernmost land border, 1,280 metres long.",
+      "scene": 8,
+      "claim_ids": [
+        "H11"
+      ]
+    },
+    {
+      "text": "More on our channel.",
+      "scene": 9,
+      "claim_ids": [],
+      "allow_no_claim": true,
+      "editorial": "pointer to the channel, not a factual claim"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "wiki-hans-island",
+      "url": "https://en.wikipedia.org/wiki/Hans_Island",
+      "published": "2026-11-16"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "H1",
+      "claim": "Hans Island is in the Kennedy Channel of the Nares Strait in the high Arctic, split between Nunavut in Canada and the Danish Realm's Greenland.",
+      "source_id": "wiki-hans-island",
+      "source_url": "https://en.wikipedia.org/wiki/Hans_Island",
+      "published": "2026-12-04",
+      "excerpt": "is an island in the centre of the Kennedy Channel of the Nares Strait in the high Arctic region, split between the Canadian territory of Nunavut and the Danish Realm",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "H2",
+      "claim": "The island is barren and uninhabited, with an area of 130 hectares.",
+      "source_id": "wiki-hans-island",
+      "source_url": "https://en.wikipedia.org/wiki/Hans_Island",
+      "published": "2026-12-04",
+      "excerpt": "The island itself is barren and uninhabited with an area of 130 ha (320 acres)",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "H3",
+      "claim": "For years it was a border dispute between Canada and the Danish Realm, called the Whisky War.",
+      "source_id": "wiki-hans-island",
+      "source_url": "https://en.wikipedia.org/wiki/Hans_Island",
+      "published": "2026-12-04",
+      "excerpt": "for years a border dispute, the so-called Whisky War between the two sovereign states of Canada and the Danish Realm",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "H4",
+      "claim": "In 1973 boundary negotiations, both states claimed the island and no agreement was reached on it.",
+      "source_id": "wiki-hans-island",
+      "source_url": "https://en.wikipedia.org/wiki/Hans_Island",
+      "published": "2026-12-04",
+      "excerpt": "both states claimed Hans Island was part of their territory. No agreement was reached between the two governments on the issue.",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "H5",
+      "claim": "The 1973 treaty draws no line across a 1,370 m stretch because Hans Island lies between the two points.",
+      "source_id": "wiki-hans-island",
+      "source_url": "https://en.wikipedia.org/wiki/Hans_Island",
+      "published": "2026-12-04",
+      "excerpt": "a distance of 1,370 m (4,490 ft), because Hans Island is situated in between those two points",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "H6",
+      "claim": "In 1984 the Danish Minister for Greenland planted the Danish flag on the island.",
+      "source_id": "wiki-hans-island",
+      "source_url": "https://en.wikipedia.org/wiki/Hans_Island",
+      "published": "2026-12-04",
+      "excerpt": "In 1984, the Danish Minister for Greenland planted the Danish flag on the island",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "H7",
+      "claim": "The Canadians reciprocated with their own sign, the flag of Canada and a bottle of Canadian Club.",
+      "source_id": "wiki-hans-island",
+      "source_url": "https://en.wikipedia.org/wiki/Hans_Island",
+      "published": "2026-12-04",
+      "excerpt": "The Canadians have reciprocated with their own sign, the flag of Canada and a bottle of Canadian Club.",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "H8",
+      "claim": "Peter Taksøe-Jensen of Denmark's foreign ministry said Danish military leave a bottle of schnapps there and Canadian forces leave a bottle of Canadian Club.",
+      "source_id": "wiki-hans-island",
+      "source_url": "https://en.wikipedia.org/wiki/Hans_Island",
+      "published": "2026-12-04",
+      "excerpt": "when Danish military go there, they leave a bottle of schnapps. And when Canadian military forces come there, they leave a bottle of Canadian Club",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "H9",
+      "claim": "After 17 years of negotiations, Canada, Denmark and Greenland signed an agreement on 14 June 2022 to divide the island nearly in half along a natural fault line.",
+      "source_id": "wiki-hans-island",
+      "source_url": "https://en.wikipedia.org/wiki/Hans_Island",
+      "published": "2026-12-04",
+      "excerpt": "after 17 years of negotiations / signed an agreement to divide the island nearly in half along a natural fault line",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "H10",
+      "claim": "The treaty was ratified by the Danish parliament on 19 December 2023.",
+      "source_id": "wiki-hans-island",
+      "source_url": "https://en.wikipedia.org/wiki/Hans_Island",
+      "published": "2026-12-04",
+      "excerpt": "The treaty was ratified by the Folketing (Parliament of Denmark) on 19 December 2023.",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "H11",
+      "claim": "The island now carries an international land border of 1,280 m, the northernmost in the world.",
+      "source_id": "wiki-hans-island",
+      "source_url": "https://en.wikipedia.org/wiki/Hans_Island",
+      "published": "2026-12-04",
+      "excerpt": "international land border of 1,280 m (4,200 ft) / It also is the northernmost international land border in the world",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    }
+  ],
+  "quality_report": {
+    "approved_by": "not reviewed by the engine critic",
+    "written_by": "written directly on the owner's instruction from fetched sources",
+    "independent_provider": false
+  }
+}
