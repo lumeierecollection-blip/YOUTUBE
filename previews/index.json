@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-04T20:24:08.767Z",
+  "rebuilt_at": "2026-12-04T20:24:10.897Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -61,12 +61,12 @@
     {
       "key": "court-and-spotlight",
       "agent": "agent-court-and-spotlight",
-      "stage": "script_approved",
-      "status": "pending",
-      "at": "2026-12-04T20:24:05.273Z",
-      "branch": "preview/court-and-spotlight-lastclause-kalshi-swap",
+      "stage": "blueprint_complete",
+      "status": "ok",
+      "at": "2026-12-04T20:24:06.438Z",
+      "branch": "preview/court-and-spotlight-lastclause-stubhub-total-price",
       "commit": "6fcd6dff",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47417733148#artifacts)",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47417742487#artifacts)",
       "sheet": "",
       "scenes": "",
       "voice": "",
@@ -74,8 +74,8 @@
       "plan": "",
       "qa": "",
       "blocker": "",
-      "lastOk": "2026-12-04T20:24:04.935Z",
-      "run": "run-47417733148-1"
+      "lastOk": "2026-12-04T20:24:06.438Z",
+      "run": "run-47417742487-1"
     },
     {
       "key": "dopamine-loop",
