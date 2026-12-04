@@ -110,7 +110,7 @@ async function search() {
 }
 
 const relPath = (p) => p.replace(/\\/g, "/").replace(ROOT.replace(/\\/g, "/") + "/", "");
-function ff(args) { const r = spawnSync("ffmpeg", ["-nostdin", "-v", "error", "-y", ...args], { encoding: "utf8" }); if (r.status !== 0) throw new Error(`ffmpeg: ${r.stderr}`); }
+function ff(args) { const r = spawnSync("ffmpeg", ["-nostdin", "-v", "error", "-y", ...args], { encoding: "utf8" }); if (r.status !== 0) throw new Error(`ffmpeg: ${r.error?.message || r.stderr}`); }
 
 async function fetchClip() {
   const id = arg("id"), pick = arg("pick"), ss = Number(arg("ss", 0)), dur = Number(arg("dur", 6));
@@ -135,7 +135,7 @@ async function fetchClip() {
     const o = join(dir, `${stem}.jpg`); writeFileSync(o, Buffer.from(await r.arrayBuffer()));
     const attribution = `${c.uploader || "unknown author"}, ${c.licence}, Wikimedia Commons (${c.url})`;
     e.chosen = { cid: pick, file: relPath(o), class: c.class, attribution };
-    e.assets = (e.assets || []).filter((x) => x.cid !== pick).concat(e.chosen); e.download_status = `downloaded ${new Date().toISOString()}`; e.final_use_eligible = c.class === "A" && !c.generic; saveReg(reg);
+    e.assets = (e.assets || []).filter((x) => x.file !== e.chosen.file).concat(e.chosen); e.download_status = `downloaded ${new Date().toISOString()}`; e.final_use_eligible = c.class === "A" && !c.generic; saveReg(reg);
     console.log(`${id}: ${e.chosen.file} (${c.class})`); return;
   } else if (c.download_url) {
     // Commons candidates carry a thumbnail JPG; the original video is behind Special:FilePath.
@@ -145,7 +145,7 @@ async function fetchClip() {
   ff(["-i", out, "-vf", "fps=2,scale=240:-1,tile=6x2", "-frames:v", "1", join(dir, `${stem}.contact.jpg`)]);
   const attribution = c.source === "Wikimedia Commons" ? `${c.uploader || "unknown author"}, ${c.licence}, Wikimedia Commons (${c.url})` : `${c.uploader || ""} via ${c.source} (${c.url}), ${c.licence}`;
   e.chosen = { cid: pick, ss, dur, file: relPath(out), class: c.class, attribution };
-  e.assets = (e.assets || []).filter((x) => x.cid !== pick).concat(e.chosen); e.download_status = `downloaded ${new Date().toISOString()}`;
+  e.assets = (e.assets || []).filter((x) => x.file !== e.chosen.file).concat(e.chosen); e.download_status = `downloaded ${new Date().toISOString()}`;
   e.final_use_eligible = c.class === "A" && !c.generic;
   saveReg(reg);
   console.log(`${id}: ${e.chosen.file} (${c.class}${e.final_use_eligible ? ", final-use eligible" : ", NOT eligible for an upload-ready video"})`);

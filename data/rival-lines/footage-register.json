@@ -173,9 +173,42 @@
           "rights_note": "Official channel, standard YouTube licence: viewable, no reuse grant. Class B."
         }
       ],
-      "chosen": null,
-      "download_status": "not downloaded",
-      "final_use_eligible": false
+      "chosen": {
+        "cid": "yt:91eoGiLSCgY",
+        "ss": 62,
+        "dur": 14,
+        "file": "channels/rival-lines/assets/footage/B/RL-S1-g1-yt_91eoGiLSCgY-62.mp4",
+        "class": "B",
+        "attribution": "FIFA via YouTube (https://www.youtube.com/watch?v=91eoGiLSCgY), Standard YouTube licence"
+      },
+      "download_status": "downloaded 2026-12-04T11:09:07.337Z",
+      "final_use_eligible": false,
+      "assets": [
+        {
+          "cid": "yt:91eoGiLSCgY",
+          "ss": 0,
+          "dur": 128,
+          "file": "channels/rival-lines/assets/footage/B/RL-S1-g1-yt_91eoGiLSCgY-0.mp4",
+          "class": "B",
+          "attribution": "FIFA via YouTube (https://www.youtube.com/watch?v=91eoGiLSCgY), Standard YouTube licence"
+        },
+        {
+          "cid": "yt:91eoGiLSCgY",
+          "ss": 48,
+          "dur": 10,
+          "file": "channels/rival-lines/assets/footage/B/RL-S1-g1-yt_91eoGiLSCgY-48.mp4",
+          "class": "B",
+          "attribution": "FIFA via YouTube (https://www.youtube.com/watch?v=91eoGiLSCgY), Standard YouTube licence"
+        },
+        {
+          "cid": "yt:91eoGiLSCgY",
+          "ss": 62,
+          "dur": 14,
+          "file": "channels/rival-lines/assets/footage/B/RL-S1-g1-yt_91eoGiLSCgY-62.mp4",
+          "class": "B",
+          "attribution": "FIFA via YouTube (https://www.youtube.com/watch?v=91eoGiLSCgY), Standard YouTube licence"
+        }
+      ]
     },
     {
       "id": "RL-L2-commons",
