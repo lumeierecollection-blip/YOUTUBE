@@ -1,0 +1,66 @@
+{
+  "channel": "rival-lines",
+  "production_run": "run-47287155618-1",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "In eighty-two minutes, the Netherlands took one shot to Argentina's seven. It finished two-all.",
+      "main_point": "Show the 2-2 result and the shots each team took in the first 82 minutes as two counted numbers",
+      "visual_objective": "Show the 2-2 result and the shots each team took in the first 82 minutes as two counted numbers",
+      "treatment": "scoreboard-and-shot-counters",
+      "background": "dark tactics board",
+      "skill": "remotion",
+      "claim_ids": [
+        "N2",
+        "N1"
+      ],
+      "start_s": 0,
+      "end_s": 7
+    },
+    {
+      "scene_id": "s2",
+      "narration": "In the sixty-fifth minute the Netherlands left their back three for a four-two-three-one. In the seventy-ninth they moved to a four-four-two.",
+      "main_point": "Show the Netherlands' recorded starting shape and its two tactical shifts as schematic rows",
+      "visual_objective": "Show the Netherlands' recorded starting shape and its two tactical shifts as schematic rows",
+      "treatment": "formation-rows-by-minute",
+      "background": "dark tactics board",
+      "skill": "remotion",
+      "claim_ids": [
+        "N3"
+      ],
+      "start_s": 7,
+      "end_s": 14.2
+    },
+    {
+      "scene_id": "s3",
+      "narration": "Weghorst scored with his first shot, in the eighty-third minute. His second shot went in during added time. Six of the Netherlands' seven shots came from possessions that began with a free kick.",
+      "main_point": "Place all seven Dutch shots and the four goals on a minute axis and mark the free-kick possessions",
+      "visual_objective": "Place all seven Dutch shots and the four goals on a minute axis and mark the free-kick possessions",
+      "treatment": "goal-and-shot-timeline",
+      "background": "dark tactics board",
+      "skill": "remotion",
+      "claim_ids": [
+        "N4",
+        "N5"
+      ],
+      "start_s": 14.2,
+      "end_s": 26.533333333333335
+    },
+    {
+      "scene_id": "s4",
+      "narration": "The Netherlands scored twice. Argentina won on penalties.",
+      "main_point": "Close on the two Dutch goals and the shootout",
+      "visual_objective": "Close on the two Dutch goals and the shootout",
+      "treatment": "two-line-thesis",
+      "background": "dark tactics board",
+      "skill": "remotion",
+      "claim_ids": [
+        "N4",
+        "N1"
+      ],
+      "start_s": 26.533333333333335,
+      "end_s": 31.3
+    }
+  ]
+}
