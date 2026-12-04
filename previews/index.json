@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-04T09:18:33.688Z",
+  "rebuilt_at": "2026-12-04T11:25:53.369Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -156,21 +156,21 @@
     {
       "key": "rival-lines",
       "agent": "agent-rival-lines",
-      "stage": "finished",
-      "status": "ok",
-      "at": "2026-12-04T07:48:10.045Z",
+      "stage": "started",
+      "status": "running",
+      "at": "2026-12-04T11:25:29.027Z",
       "branch": "preview/rival-lines-japan-spain",
-      "commit": "6aa485e7",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47289797867#artifacts)",
-      "sheet": "[contact-sheet.jpg](rival-lines/run-47289797867-1/contact-sheet.jpg)",
-      "scenes": "[scene-s1.jpg](rival-lines/run-47289797867-1/scene-s1.jpg) [scene-s2.jpg](rival-lines/run-47289797867-1/scene-s2.jpg) [scene-s3.jpg](rival-lines/run-47289797867-1/scene-s3.jpg) [scene-s4.jpg](rival-lines/run-47289797867-1/scene-s4.jpg)",
+      "commit": "43f46d85",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47324798402#artifacts)",
+      "sheet": "",
+      "scenes": "",
       "voice": "",
       "script": "",
-      "plan": "[scene-plan.json](rival-lines/run-47289797867-1/scene-plan.json)",
-      "qa": "[qa-report.json](rival-lines/run-47289797867-1/qa-report.json)",
+      "plan": "",
+      "qa": "",
       "blocker": "",
       "lastOk": "2026-12-04T07:48:10.045Z",
-      "run": "run-47289797867-1"
+      "run": "run-47324798402-1"
     }
   ]
 }
