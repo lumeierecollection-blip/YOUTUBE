@@ -447,11 +447,11 @@ export function RivalThumb({ t, cam, seq, big, small, figure, teamName, oppName,
 
 /** 11. Real photograph (licensed: Commons / government press photo) with the credit on screen and one capital callout. The proof layer the references
  * get from broadcast clips, which we cannot license; a still is the honest substitute and is labelled as such. */
-export function Photo({ t, image, video, credit, callout, kicker, pos = "50% 35%", dur = 240 }) {
-  const f = useCurrentFrame(), s = interpolate(f, [0, dur], [1.02, 1.09], clamp);
+export function Photo({ t, image, video, credit, callout, kicker, pos = "50% 35%", dur = 240, start = 0 }) {
+  const f = useCurrentFrame(), { fps } = useVideoConfig(), s = interpolate(f, [0, dur], [1.02, 1.09], clamp);
   return (
     <AbsoluteFill style={{ background: "#000" }}><Fonts />
-      {video ? <OffthreadVideo src={staticFile(video)} muted style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: pos, filter: "saturate(0.95) contrast(1.05)" }} /> : <Img src={staticFile(image)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: pos, transform: `scale(${s})`, filter: "saturate(0.95) contrast(1.05)" }} />}
+      {video ? <OffthreadVideo src={staticFile(video)} muted startFrom={Math.round(start * fps)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: pos, filter: "saturate(0.95) contrast(1.05)" }} /> : <Img src={staticFile(image)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: pos, transform: `scale(${s})`, filter: "saturate(0.95) contrast(1.05)" }} />}
       <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.15) 45%, rgba(0,0,0,0) 70%)" }} />
       {kicker && <div style={{ position: "absolute", left: 110, top: 760, fontFamily: F.cond, fontWeight: 700, fontSize: 30, letterSpacing: "0.2em", color: t.accent }}>{kicker}</div>}
       {callout && <Callout t={t} text={callout} y={810} from={10} />}

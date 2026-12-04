@@ -1389,6 +1389,65 @@
       "chosen": null,
       "download_status": "not downloaded",
       "final_use_eligible": false
+    },
+    {
+      "id": "RL3-official-cc-by",
+      "kind": "class-A subclass official-channel-youtube-cc-by",
+      "decided": "2026-12-04",
+      "rule": "A video uploaded by the club's own YouTube channel with the YouTube 'Creative Commons Attribution' licence setting (read by yt-dlp) is treated as Class A with the credit line on screen. CC flags on third-party re-uploaders stay Class B. FIFA+ stays Class B, preview only.",
+      "residual_risk": [
+        "Whether the club also holds the underlying broadcaster, league and UEFA rights to everything in frame is not verified.",
+        "Music and graphics owned by others inside the highlights are not verified; clips are used with no audio.",
+        "Marks of LaLiga, BBVA, Mastercard and UEFA are visible in frame.",
+        "The YouTube licence setting is the uploader's own statement; it is not a legal opinion. Owner confirmation requested."
+      ],
+      "assets": [
+        {
+          "id": "rl3-benfica-juventus-2022",
+          "url": "https://www.youtube.com/watch?v=nY0UiS7Lxco",
+          "uploader": "Sport Lisboa e Benfica",
+          "channel_id": "UC8zrah5cNf2c3jKKeD_Z3fw",
+          "licence": "Creative Commons Attribution license (reuse allowed)",
+          "checked": "2026-12-04",
+          "file": "rl3-benfica-juventus-2022.mp4"
+        },
+        {
+          "id": "rl3-clasico-2015",
+          "url": "https://www.youtube.com/watch?v=XM9GK5yA5EQ",
+          "uploader": "Real Madrid",
+          "channel_id": "UCWV3obpZVGgJ3j9FVhEjF2Q",
+          "licence": "Creative Commons Attribution license (reuse allowed)",
+          "checked": "2026-12-04",
+          "file": "rl3-clasico-2015.mp4"
+        },
+        {
+          "id": "rl3-clasico-2016",
+          "url": "https://www.youtube.com/watch?v=O_fisnpZzI4",
+          "uploader": "Real Madrid",
+          "channel_id": "UCWV3obpZVGgJ3j9FVhEjF2Q",
+          "licence": "Creative Commons Attribution license (reuse allowed)",
+          "checked": "2026-12-04",
+          "file": "rl3-clasico-2016.mp4"
+        },
+        {
+          "id": "rl3-benfica-sporting-2024-a",
+          "url": "https://www.youtube.com/watch?v=AkQY9UBfvFA",
+          "uploader": "Sport Lisboa e Benfica",
+          "channel_id": "UC8zrah5cNf2c3jKKeD_Z3fw",
+          "licence": "Creative Commons Attribution license (reuse allowed)",
+          "checked": "2026-12-04",
+          "file": "rl3-benfica-sporting-2024-a.mp4"
+        },
+        {
+          "id": "rl3-benfica-sporting-2024-b",
+          "url": "https://www.youtube.com/watch?v=AkQY9UBfvFA",
+          "uploader": "Sport Lisboa e Benfica",
+          "channel_id": "UC8zrah5cNf2c3jKKeD_Z3fw",
+          "licence": "Creative Commons Attribution license (reuse allowed)",
+          "checked": "2026-12-04",
+          "file": "rl3-benfica-sporting-2024-b.mp4"
+        }
+      ]
     }
   ]
 }
