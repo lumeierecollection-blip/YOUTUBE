@@ -1,0 +1,87 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-47301118845-1",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "To drive from here to the rest of Washington, you go twenty-five miles through Canada.",
+      "main_point": "Open on the peninsula and the road through Canada drawn to Blaine",
+      "visual_objective": "Open on the peninsula and the road through Canada drawn to Blaine",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "P1"
+      ],
+      "start_s": 0,
+      "end_s": 6
+    },
+    {
+      "scene_id": "s2",
+      "narration": "In 1846 the Oregon Treaty set the border on the 49th parallel.",
+      "main_point": "The 49th parallel drawn across the map; the tip lies south of it",
+      "visual_objective": "The 49th parallel drawn across the map; the tip lies south of it",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "P4"
+      ],
+      "start_s": 6,
+      "end_s": 11.366666666666667
+    },
+    {
+      "scene_id": "s3",
+      "narration": "Britain asked for Point Roberts to be left to Britain.",
+      "main_point": "Marker pulses on the peninsula with the British request tag",
+      "visual_objective": "Marker pulses on the peninsula with the British request tag",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "P6"
+      ],
+      "start_s": 11.366666666666667,
+      "end_s": 14.666666666666666
+    },
+    {
+      "scene_id": "s4",
+      "narration": "Its status has stayed unchanged.",
+      "main_point": "The line holds: status unchanged",
+      "visual_objective": "The line holds: status unchanged",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "P7"
+      ],
+      "start_s": 14.666666666666666,
+      "end_s": 17.266666666666666
+    },
+    {
+      "scene_id": "s5",
+      "narration": "Its school ends at third grade. From fourth grade, children take a forty minute ride through British Columbia.",
+      "main_point": "School ride: the road through British Columbia to Blaine again",
+      "visual_objective": "School ride: the road through British Columbia to Blaine again",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "P8",
+        "P9"
+      ],
+      "start_s": 17.266666666666666,
+      "end_s": 24.266666666666666
+    },
+    {
+      "scene_id": "s6",
+      "narration": "One line from 1846 still shapes this town. Would you have moved it?",
+      "main_point": "Pull back to the whole peninsula and the line, then the question",
+      "visual_objective": "Pull back to the whole peninsula and the line, then the question",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "P4",
+        "P7"
+      ],
+      "start_s": 24.266666666666666,
+      "end_s": 30.2
+    }
+  ]
+}

@@ -1,0 +1,681 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "objective": "Open on the peninsula and the road through Canada drawn to Blaine",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          -122.9,
+          49.04
+        ],
+        "z": 9.6
+      },
+      "tag": "25 miles through Canada",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "pointRoberts",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.55,
+          "keep": true,
+          "t": 0.2
+        },
+        {
+          "k": "line",
+          "geo": "routeCoords",
+          "color": "#FFD23F",
+          "width": 7,
+          "d": 2.6,
+          "t": 0.5,
+          "arrow": true
+        },
+        {
+          "k": "label",
+          "at": [
+            -123.05694444,
+            48.98638889
+          ],
+          "text": "Point Roberts",
+          "kind": "zone",
+          "dy": -48,
+          "t": 0.4,
+          "keep": false
+        },
+        {
+          "k": "label",
+          "at": [
+            -122.74361111,
+            48.98805556
+          ],
+          "text": "Blaine, WA",
+          "kind": "place",
+          "dy": 40,
+          "t": 1.2
+        },
+        {
+          "k": "label",
+          "at": [
+            -122.9,
+            49.18
+          ],
+          "text": "Canada",
+          "kind": "country",
+          "t": 1
+        }
+      ],
+      "from": 0,
+      "to": 180,
+      "start_s": 0,
+      "end_s": 6
+    },
+    {
+      "id": "s2",
+      "kind": "treaty",
+      "objective": "The 49th parallel drawn across the map; the tip lies south of it",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          -123,
+          49
+        ],
+        "z": 10.9
+      },
+      "tag": "Oregon Treaty, 1846",
+      "overlays": [
+        {
+          "k": "line",
+          "coords": [
+            [
+              -123.5,
+              49
+            ],
+            [
+              -122.4,
+              49
+            ]
+          ],
+          "color": "#FFFFFF",
+          "width": 5,
+          "dash": [
+            3,
+            2
+          ],
+          "d": 1.8,
+          "t": 0.3,
+          "casing": false
+        },
+        {
+          "k": "label",
+          "at": [
+            -122.88,
+            49
+          ],
+          "text": "49th parallel",
+          "kind": "place",
+          "dy": -34,
+          "t": 1
+        }
+      ],
+      "from": 180,
+      "to": 341,
+      "start_s": 6,
+      "end_s": 11.366666666666667
+    },
+    {
+      "id": "s3",
+      "kind": "asked",
+      "objective": "Marker pulses on the peninsula with the British request tag",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          -123.05,
+          48.99
+        ],
+        "z": 11.6
+      },
+      "tag": "Britain asked for it, per Wikipedia",
+      "overlays": [
+        {
+          "k": "point",
+          "at": [
+            -123.05694444,
+            48.98638889
+          ],
+          "color": "#E5484D",
+          "pulse": true,
+          "t": 0.4
+        }
+      ],
+      "from": 341,
+      "to": 440,
+      "start_s": 11.366666666666667,
+      "end_s": 14.666666666666666
+    },
+    {
+      "id": "s4",
+      "kind": "unchanged",
+      "objective": "The line holds: status unchanged",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          -123,
+          49
+        ],
+        "z": 10.6
+      },
+      "tag": "Status unchanged",
+      "overlays": [],
+      "from": 440,
+      "to": 518,
+      "start_s": 14.666666666666666,
+      "end_s": 17.266666666666666
+    },
+    {
+      "id": "s5",
+      "kind": "school",
+      "objective": "School ride: the road through British Columbia to Blaine again",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          -122.9,
+          49.04
+        ],
+        "z": 9.6
+      },
+      "tag": "Grade 4 onward: a 40-minute ride",
+      "overlays": [
+        {
+          "k": "line",
+          "geo": "routeCoords",
+          "color": "#FFD23F",
+          "width": 7,
+          "d": 2.4,
+          "t": 0.8,
+          "arrow": true
+        },
+        {
+          "k": "label",
+          "at": [
+            -122.9,
+            49.18
+          ],
+          "text": "British Columbia",
+          "kind": "country",
+          "t": 1
+        }
+      ],
+      "from": 518,
+      "to": 728,
+      "start_s": 17.266666666666666,
+      "end_s": 24.266666666666666
+    },
+    {
+      "id": "s6",
+      "kind": "close",
+      "objective": "Pull back to the whole peninsula and the line, then the question",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          -122.95,
+          49.02
+        ],
+        "z": 9.2
+      },
+      "tag": "Would you have moved it?",
+      "overlays": [
+        {
+          "k": "line",
+          "coords": [
+            [
+              -123.5,
+              49
+            ],
+            [
+              -122.4,
+              49
+            ]
+          ],
+          "color": "#FFFFFF",
+          "width": 5,
+          "dash": [
+            3,
+            2
+          ],
+          "d": 1,
+          "t": 0.1,
+          "keep": true,
+          "casing": false
+        }
+      ],
+      "from": 728,
+      "to": 906,
+      "start_s": 24.266666666666666,
+      "end_s": 30.2
+    }
+  ],
+  "captions": [
+    {
+      "text": "To drive from here to",
+      "from": 0,
+      "to": 48,
+      "words": [
+        {
+          "text": "To",
+          "from": 0
+        },
+        {
+          "text": "drive",
+          "from": 10
+        },
+        {
+          "text": "from",
+          "from": 17
+        },
+        {
+          "text": "here",
+          "from": 28
+        },
+        {
+          "text": "to",
+          "from": 38
+        }
+      ]
+    },
+    {
+      "text": "the rest of Washington",
+      "from": 48,
+      "to": 80,
+      "words": [
+        {
+          "text": "the",
+          "from": 48
+        },
+        {
+          "text": "rest",
+          "from": 51
+        },
+        {
+          "text": "of",
+          "from": 58
+        },
+        {
+          "text": "Washington",
+          "from": 64
+        }
+      ]
+    },
+    {
+      "text": "you go twenty-five miles through",
+      "from": 95,
+      "to": 149,
+      "words": [
+        {
+          "text": "you",
+          "from": 95
+        },
+        {
+          "text": "go",
+          "from": 97
+        },
+        {
+          "text": "twenty-five",
+          "from": 101
+        },
+        {
+          "text": "miles",
+          "from": 116
+        },
+        {
+          "text": "through",
+          "from": 136
+        }
+      ]
+    },
+    {
+      "text": "Canada",
+      "from": 149,
+      "to": 162,
+      "words": [
+        {
+          "text": "Canada",
+          "from": 149
+        }
+      ]
+    },
+    {
+      "text": "In 1846",
+      "from": 180,
+      "to": 206,
+      "words": [
+        {
+          "text": "In",
+          "from": 180
+        },
+        {
+          "text": "1846",
+          "from": 182
+        }
+      ]
+    },
+    {
+      "text": "the Oregon Treaty set the",
+      "from": 226,
+      "to": 271,
+      "words": [
+        {
+          "text": "the",
+          "from": 226
+        },
+        {
+          "text": "Oregon",
+          "from": 230
+        },
+        {
+          "text": "Treaty",
+          "from": 239
+        },
+        {
+          "text": "set",
+          "from": 251
+        },
+        {
+          "text": "the",
+          "from": 265
+        }
+      ]
+    },
+    {
+      "text": "border on the 49th parallel",
+      "from": 271,
+      "to": 324,
+      "words": [
+        {
+          "text": "border",
+          "from": 271
+        },
+        {
+          "text": "on",
+          "from": 279
+        },
+        {
+          "text": "the",
+          "from": 289
+        },
+        {
+          "text": "49th",
+          "from": 291
+        },
+        {
+          "text": "parallel",
+          "from": 311
+        }
+      ]
+    },
+    {
+      "text": "Britain asked for Point Roberts",
+      "from": 341,
+      "to": 388,
+      "words": [
+        {
+          "text": "Britain",
+          "from": 341
+        },
+        {
+          "text": "asked",
+          "from": 347
+        },
+        {
+          "text": "for",
+          "from": 359
+        },
+        {
+          "text": "Point",
+          "from": 370
+        },
+        {
+          "text": "Roberts",
+          "from": 375
+        }
+      ]
+    },
+    {
+      "text": "to be left to Britain",
+      "from": 388,
+      "to": 422,
+      "words": [
+        {
+          "text": "to",
+          "from": 388
+        },
+        {
+          "text": "be",
+          "from": 398
+        },
+        {
+          "text": "left",
+          "from": 401
+        },
+        {
+          "text": "to",
+          "from": 407
+        },
+        {
+          "text": "Britain",
+          "from": 413
+        }
+      ]
+    },
+    {
+      "text": "Its status has stayed unchanged",
+      "from": 440,
+      "to": 488,
+      "words": [
+        {
+          "text": "Its",
+          "from": 440
+        },
+        {
+          "text": "status",
+          "from": 442
+        },
+        {
+          "text": "has",
+          "from": 452
+        },
+        {
+          "text": "stayed",
+          "from": 463
+        },
+        {
+          "text": "unchanged",
+          "from": 472
+        }
+      ]
+    },
+    {
+      "text": "Its school ends at third",
+      "from": 518,
+      "to": 557,
+      "words": [
+        {
+          "text": "Its",
+          "from": 518
+        },
+        {
+          "text": "school",
+          "from": 518
+        },
+        {
+          "text": "ends",
+          "from": 527
+        },
+        {
+          "text": "at",
+          "from": 543
+        },
+        {
+          "text": "third",
+          "from": 550
+        }
+      ]
+    },
+    {
+      "text": "grade",
+      "from": 557,
+      "to": 572,
+      "words": [
+        {
+          "text": "grade",
+          "from": 557
+        }
+      ]
+    },
+    {
+      "text": "From fourth grade children take",
+      "from": 592,
+      "to": 639,
+      "words": [
+        {
+          "text": "From",
+          "from": 592
+        },
+        {
+          "text": "fourth",
+          "from": 593
+        },
+        {
+          "text": "grade",
+          "from": 599
+        },
+        {
+          "text": "children",
+          "from": 620
+        },
+        {
+          "text": "take",
+          "from": 628
+        }
+      ]
+    },
+    {
+      "text": "a forty minute ride through",
+      "from": 639,
+      "to": 682,
+      "words": [
+        {
+          "text": "a",
+          "from": 639
+        },
+        {
+          "text": "forty",
+          "from": 644
+        },
+        {
+          "text": "minute",
+          "from": 653
+        },
+        {
+          "text": "ride",
+          "from": 664
+        },
+        {
+          "text": "through",
+          "from": 673
+        }
+      ]
+    },
+    {
+      "text": "British Columbia",
+      "from": 682,
+      "to": 703,
+      "words": [
+        {
+          "text": "British",
+          "from": 682
+        },
+        {
+          "text": "Columbia",
+          "from": 691
+        }
+      ]
+    },
+    {
+      "text": "One line from 1846 still",
+      "from": 728,
+      "to": 805,
+      "words": [
+        {
+          "text": "One",
+          "from": 728
+        },
+        {
+          "text": "line",
+          "from": 732
+        },
+        {
+          "text": "from",
+          "from": 742
+        },
+        {
+          "text": "1846",
+          "from": 752
+        },
+        {
+          "text": "still",
+          "from": 779
+        }
+      ]
+    },
+    {
+      "text": "shapes this town",
+      "from": 805,
+      "to": 835,
+      "words": [
+        {
+          "text": "shapes",
+          "from": 805
+        },
+        {
+          "text": "this",
+          "from": 816
+        },
+        {
+          "text": "town",
+          "from": 824
+        }
+      ]
+    },
+    {
+      "text": "Would you have moved it",
+      "from": 849,
+      "to": 881,
+      "words": [
+        {
+          "text": "Would",
+          "from": 849
+        },
+        {
+          "text": "you",
+          "from": 853
+        },
+        {
+          "text": "have",
+          "from": 860
+        },
+        {
+          "text": "moved",
+          "from": 866
+        },
+        {
+          "text": "it",
+          "from": 873
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 906,
+  "duration_s": 30.2
+}
