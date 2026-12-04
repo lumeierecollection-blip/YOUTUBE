@@ -11,6 +11,8 @@ import { T } from "./serious.jsx";
 
 const col = (m, team) => (m.colors && m.colors[team]) || (m.teams[0] === team ? T.a : T.b);
 const PX = 90, PW = 900;
+// A headline line wider than the 940 px column wraps onto an extra line and runs into whatever sits below it; shrink the type until the longest line fits.
+const fitSize = (lines, max) => Math.min(max, Math.floor(920 / (Math.max(...lines.map((l) => l.length), 1) * 0.5)));
 
 const Tag = ({ x, y, color, children, delay = 0, w = 460, align = "left", size = 44 }) => {
   const f = useCurrentFrame();
@@ -21,7 +23,7 @@ function Hook({ m, cues }) {
   const h = m.hook, [A, B] = m.teams, f = useCurrentFrame(), c1 = cues[1] ?? 40;
   return (<>
     <Kicker t={T} y={190}>{m.stage} · {m.dateLabel}</Kicker>
-    <Head t={T} y={250} size={150} lines={h.title} />
+    <Head t={T} y={250} size={fitSize(h.title, 150)} lines={h.title} />
     <Rule t={T} y={h.title.length > 2 ? 770 : 640} delay={8} color={T.accent} h={6} />
     <Tag x={70} y={810} color={col(m, A)} delay={c1 - 4} w={470}>{A}</Tag><Tag x={540} y={810} color={col(m, B)} delay={c1 - 4} w={470} align="right">{B}</Tag>
     <Count t={T} x={70} y={870} w={470} size={230} to={h.values[A]} delay={c1} len={22} color={col(m, A)} thousands />
@@ -35,7 +37,7 @@ function Bars({ m, at }) {
   const b = m.bars, f = useCurrentFrame(), [A, B] = m.teams, d0 = at(new RegExp(`^${A}`), 24), d1 = at(new RegExp(`^${B}`), d0 + 50), max = Math.max(b.values[A], b.values[B]), H = 150;
   return (<>
     <Kicker t={T} y={190}>{b.kicker}</Kicker>
-    <Head t={T} y={250} size={128} lines={b.title} />
+    <Head t={T} y={250} size={fitSize(b.title, 128)} lines={b.title} />
     {[A, B].map((t, i) => { const c = col(m, t), d = i ? d1 : d0, w = 940 * (b.values[t] / max) * ramp(f, d, d + 26), y = 640 + i * 320; return (
       <div key={t}><Tag x={70} y={y} color={c} delay={d} w={500}>{t}</Tag>
         <div style={abs(70, y + 62, 940, H, { background: "rgba(255,255,255,0.06)" })} /><div style={abs(70, y + 62, w, H, { background: c })} />
@@ -51,7 +53,7 @@ function ShotMap({ m, at }) {
   const dA = at(new RegExp(`^${A}`), 20), dB = at(new RegExp(`^${B}`), dA + 60);
   return (<>
     <Kicker t={T} y={190}>{s.kicker}</Kicker>
-    <Head t={T} y={235} size={96} lines={s.title} />
+    <Head t={T} y={235} size={fitSize(s.title, 96)} lines={s.title} />
     <svg style={abs(PX, PY, PW, PH + 10)} viewBox={`0 0 ${PW} ${PH + 10}`}>
       <rect x={2} y={2} width={PW - 4} height={PH} {...st} /><rect x={PW * 0.2} y={2} width={PW * 0.6} height={PH * 0.3} {...st} /><rect x={PW * 0.365} y={2} width={PW * 0.27} height={PH * 0.1} {...st} />
       <circle cx={PW / 2} cy={PH * 0.2} r={5} fill="rgba(255,255,255,0.5)" />
@@ -67,12 +69,18 @@ function ShotMap({ m, at }) {
   </>);
 }
 
+// Two goals a few minutes apart sit about 30 px apart on the axis, so their minute labels would print over each other; push the pair's labels apart.
+function labelShift(events, e) {
+  const other = events.find((o) => o !== e && o.goal && o.team === e.team && Math.abs(o.minute - e.minute) < 8);
+  return other ? (e.minute <= other.minute ? -48 : 48) : 0;
+}
+
 function Timeline({ m, at }) {
   const t = m.timeline, f = useCurrentFrame(), [A, B] = m.teams, W = 940, X = (mn) => 70 + (mn / t.max) * W, Y0 = 800;
   const win = at(new RegExp(t.windowCue || "^zzz"), 40), grow = ramp(f, 4, 30);
   return (<>
     <Kicker t={T} y={190}>{t.kicker}</Kicker>
-    <Head t={T} y={250} size={128} lines={t.title} />
+    <Head t={T} y={250} size={fitSize(t.title, 128)} lines={t.title} />
     <div style={abs(70, Y0, W * grow, 6, { background: "rgba(255,255,255,0.5)" })} />
     {t.ticks.map((mn) => <div key={mn}><div style={abs(X(mn) - 2, Y0 - 12, 4, 30, { background: "rgba(255,255,255,0.5)", opacity: grow })} /><div style={abs(X(mn) - 50, Y0 + 24, 100, 34, { fontFamily: MONO, fontSize: 24, color: T.dim, textAlign: "center", opacity: grow })}>{mn}'</div></div>)}
     {t.window && <div style={abs(X(t.window[0]), Y0 - 200, (X(t.window[1]) - X(t.window[0])) * ramp(f, win, win + 20), 400, { background: "rgba(242,201,76,0.14)", borderLeft: `4px solid ${T.accent}`, borderRight: `4px solid ${T.accent}` })} />}
@@ -80,7 +88,7 @@ function Timeline({ m, at }) {
       <React.Fragment key={i}>
         <div style={abs(X(e.minute) - 2, Math.min(y, Y0), 4, Math.abs(y - Y0) * a, { background: c, opacity: 0.8 })} />
         <div style={abs(X(e.minute) - r, y - r, r * 2, r * 2, { borderRadius: r, background: e.goal ? c : T.bg, border: `5px solid ${c}`, opacity: a, transform: `scale(${0.3 + 0.7 * a})` })} />
-        {e.goal && <div style={abs(X(e.minute) - 110, y + (up ? -76 : 36), 220, 40, { fontFamily: MONO, fontWeight: 700, fontSize: 30, color: T.ink, textAlign: "center", opacity: a })}>{e.clock}'</div>}
+        {e.goal && <div style={abs(X(e.minute) - 110 + labelShift(t.events, e), y + (up ? -76 : 36), 220, 40, { fontFamily: MONO, fontWeight: 700, fontSize: 30, color: T.ink, textAlign: "center", opacity: a })}>{e.clock}'</div>}
       </React.Fragment>); })}
     <Tag x={70} y={500} color={col(m, A)} delay={6} w={600} size={40}>{A}</Tag><Tag x={70} y={1090} color={col(m, B)} delay={6} w={600} size={40}>{B}</Tag>
     {t.facts.map((x, i) => <Chip key={i} t={T} x={70} y={1190 + i * 80} delay={at(new RegExp(x.cue || "^zzz"), 70 + i * 30)} size={36} color={x.team ? col(m, x.team) : T.accent}>{x.text}</Chip>)}
@@ -92,7 +100,7 @@ function Shape({ code, x, y, w, h, color, delay = 0, label, minute }) {
   const f = useCurrentFrame(), rows = formRows(code), a = ramp(f, delay, delay + 12);
   return (
     <div style={abs(x, y, w, h + 90, { opacity: a })}>
-      <div style={{ fontFamily: COND, fontWeight: 700, fontSize: 46, color, textTransform: "uppercase", letterSpacing: "0.03em", height: 56 }}>{label} · {String(code).split("").join("-")}</div>
+      <div style={{ fontFamily: COND, fontWeight: 700, fontSize: 46, color, textTransform: "uppercase", letterSpacing: "0.03em", height: 56 }}>{w < 400 ? "" : `${label} · `}{String(code).split("").join("-")}</div>
       <svg style={abs(0, 64, w, h)} viewBox={`0 0 ${w} ${h}`}>
         <rect x={2} y={2} width={w - 4} height={h - 4} fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.4)" strokeWidth={3} /><line x1={0} y1={h / 2} x2={w} y2={h / 2} stroke="rgba(255,255,255,0.3)" strokeWidth={3} />
         {rows.map((n, ri) => Array.from({ length: n }, (_, k) => { const yy = h - 34 - (ri / (rows.length - 1)) * (h - 80), xx = ((k + 1) / (n + 1)) * w; return <circle key={`${ri}-${k}`} cx={xx} cy={yy} r={18} fill={color} />; }))}
@@ -105,7 +113,7 @@ function Shapes({ m, at }) {
   const s = m.shapes, team = s.team, c = col(m, team), n = s.steps.length, W = n === 2 ? 450 : 300, G = (940 - W * n) / Math.max(n - 1, 1);
   return (<>
     <Kicker t={T} y={190}>{s.kicker}</Kicker>
-    <Head t={T} y={250} size={118} lines={s.title} />
+    <Head t={T} y={250} size={fitSize(s.title, 118)} lines={s.title} />
     {s.steps.map((st, i) => <Shape key={i} code={st.code} minute={st.clock} x={70 + i * (W + G)} y={620} w={W} h={n === 2 ? 640 : 520} color={c} delay={at(new RegExp(st.cue || "^zzz"), 20 + i * 36)} label={team} />)}
     <Chip t={T} x={70} y={1340} delay={at(/schematic|rows/i, 90)} size={26} color={T.dim} filled={false}>Rows from StatsBomb's recorded shape, not positions</Chip>
   </>);

@@ -79,7 +79,7 @@ export const EPISODE = {
         { minute: 9, kind: "goal", team: A, text: "Messi 10' (pen)" }, { minute: 47, kind: "goal", team: S, text: "Al Shehri 48'" }, { minute: 52, kind: "goal", team: S, text: "Al Dawsari 53'" }].sort((a, b) => a.minute - b.minute) } },
     { id: "R14", part: "ending", ref: "Licensed photograph, credit on screen", src: ["SB", "WIKI", "PHOTO"], frames: [60],
       vo: "Two honest limits. The offside line explains why Argentina's first half produced one goal from five shots. It does not explain Saudi Arabia's two goals, which came from three shots worth about a seventh of a goal in total. That is a small sample, and expected goals is a model, not a measurement. And this is one match. What it does show is that Argentina's ten offside passes, seven in the first half, were part of how a team with fifteen shots lost.",
-      scene: { type: "photo", image: PH("ps-messi-2022"), credit: PC("ps-messi-2022"), kicker: "1 GOAL FROM 15 SHOTS", callout: "The line stopped\nthe first half", pos: "50% 40%" } },
+      scene: { type: "photo", image: PH("ps-messi-2022"), credit: PC("ps-messi-2022"), kicker: "FILE PHOTO: 2022 FINAL PENALTY, NOT THIS MATCH", callout: "The line stopped\nthe first half", pos: "50% 40%" } },
   ],
   transitions: [
     { name: "tx1-number-to-score", a: "R01", b: "R02", kind: "push", dir: "up", dur: 14, aAt: 60, note: "number card pushed up by the scoreline" },

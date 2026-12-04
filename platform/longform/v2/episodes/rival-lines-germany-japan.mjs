@@ -76,7 +76,7 @@ export const EPISODE = {
         { minute: 32, kind: "goal", team: G, text: "Gündoğan 33' (pen)" }, { minute: 74, kind: "goal", team: J, text: "Doan 75'" }, { minute: 82, kind: "goal", team: J, text: "Asano 83'" }].sort((a, b) => a.minute - b.minute) } },
     { id: "R14", part: "ending", ref: "Licensed photograph, credit on screen", src: ["SB", "ESPN", "PHOTO"], frames: [60],
       vo: "Two honest limits. The data shows that Japan's shots went from one to eleven when they changed shape, and that the second half was close. It does not show why. Japan's two goals came from shots worth about half a goal between them, so chance quality was only part of it, and expected goals is a model, not a measurement. And this is one match. What the numbers do show is that fourteen first-half shots against one did not decide it.",
-      scene: { type: "photo", image: PH("khalifa-interior"), credit: PC("khalifa-interior"), kicker: "14 SHOTS TO 1, THEN 12 TO 11", callout: "The first half\ndid not decide it", pos: "50% 30%" } },
+      scene: { type: "photo", image: PH("khalifa-interior"), credit: PC("khalifa-interior"), kicker: "FILE PHOTO FROM 2009, NOT THIS MATCH", callout: "The first half\ndid not decide it", pos: "50% 30%" } },
   ],
   transitions: [
     { name: "tx1-number-to-score", a: "R01", b: "R02", kind: "push", dir: "up", dur: 14, aAt: 60, note: "number card pushed up by the scoreline" },
