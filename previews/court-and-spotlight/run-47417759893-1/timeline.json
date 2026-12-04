@@ -1,0 +1,641 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "treatment": "payoff-first amount",
+      "objective": "State the number and the object on frame one",
+      "d": {
+        "kicker": "FTC · OkCupid · 30 March 2026",
+        "big": [
+          "NEARLY 3",
+          "MILLION",
+          "PHOTOS"
+        ],
+        "size": 190,
+        "sub": [
+          "what the FTC says",
+          "a third party could access"
+        ],
+        "status": "allegation",
+        "source": "FTC release, 30 March 2026"
+      },
+      "from": 0,
+      "to": 206,
+      "start_s": 0,
+      "end_s": 6.866666666666666
+    },
+    {
+      "id": "s2",
+      "kind": "card",
+      "treatment": "source card, the privacy promise highlighted",
+      "objective": "Show the promise as the FTC quotes it",
+      "d": {
+        "kicker": "The promise, as alleged",
+        "status": "allegation",
+        "source": "Federal Trade Commission",
+        "meta": "FTC release, 30 March 2026",
+        "text": "your personal information with others except as indicated in this Privacy Policy or when we inform you and give you an opportunity to opt out of having your personal information shared.",
+        "hl": [
+          "except as indicated in this Privacy Policy",
+          "opt out of having your personal information shared."
+        ],
+        "size": 40
+      },
+      "from": 206,
+      "to": 460,
+      "start_s": 6.866666666666666,
+      "end_s": 15.333333333333334
+    },
+    {
+      "id": "s3",
+      "kind": "card",
+      "treatment": "source card, the access highlighted",
+      "objective": "Show the allegation in the release's own words",
+      "d": {
+        "kicker": "What the FTC alleges",
+        "status": "allegation",
+        "source": "Federal Trade Commission",
+        "meta": "FTC release, 30 March 2026",
+        "text": "OkCupid provided the third party with access to nearly three million OkCupid user photos as well as location and other information without placing any formal or contractual restrictions on how the information could be used, the FTC alleged.",
+        "hl": [
+          "nearly three million OkCupid user photos",
+          "without placing any formal or contractual restrictions"
+        ],
+        "foot": [
+          "Allegation, not a finding."
+        ],
+        "size": 36
+      },
+      "from": 460,
+      "to": 676,
+      "start_s": 15.333333333333334,
+      "end_s": 22.533333333333335
+    },
+    {
+      "id": "s4",
+      "kind": "close",
+      "treatment": "status ledger",
+      "objective": "State the settlement terms and their limit",
+      "d": {
+        "kicker": "Where it stands",
+        "rows": [
+          [
+            "official",
+            "Proposed settlement",
+            "OkCupid and Match are prohibited from misrepresenting their privacy policies. The release states no payment."
+          ],
+          [
+            "fact",
+            "Not law yet",
+            "A stipulated final order has the force of law when approved and signed by the judge."
+          ]
+        ],
+        "source": "FTC release, 30 March 2026 · ftc.gov"
+      },
+      "from": 676,
+      "to": 1083,
+      "start_s": 22.533333333333335,
+      "end_s": 36.1
+    }
+  ],
+  "captions": [
+    {
+      "text": "The FTC alleges a dating",
+      "from": 0,
+      "to": 65,
+      "words": [
+        {
+          "text": "The",
+          "from": 0
+        },
+        {
+          "text": "FTC",
+          "from": 15
+        },
+        {
+          "text": "alleges",
+          "from": 28
+        },
+        {
+          "text": "a",
+          "from": 47
+        },
+        {
+          "text": "dating",
+          "from": 57
+        }
+      ]
+    },
+    {
+      "text": "app gave a third party",
+      "from": 65,
+      "to": 103,
+      "words": [
+        {
+          "text": "app",
+          "from": 65
+        },
+        {
+          "text": "gave",
+          "from": 74
+        },
+        {
+          "text": "a",
+          "from": 81
+        },
+        {
+          "text": "third",
+          "from": 85
+        },
+        {
+          "text": "party",
+          "from": 91
+        }
+      ]
+    },
+    {
+      "text": "access to nearly three million",
+      "from": 103,
+      "to": 160,
+      "words": [
+        {
+          "text": "access",
+          "from": 103
+        },
+        {
+          "text": "to",
+          "from": 118
+        },
+        {
+          "text": "nearly",
+          "from": 125
+        },
+        {
+          "text": "three",
+          "from": 132
+        },
+        {
+          "text": "million",
+          "from": 146
+        }
+      ]
+    },
+    {
+      "text": "user photos",
+      "from": 160,
+      "to": 188,
+      "words": [
+        {
+          "text": "user",
+          "from": 160
+        },
+        {
+          "text": "photos",
+          "from": 176
+        }
+      ]
+    },
+    {
+      "text": "The app is OkCupid and",
+      "from": 206,
+      "to": 251,
+      "words": [
+        {
+          "text": "The",
+          "from": 206
+        },
+        {
+          "text": "app",
+          "from": 209
+        },
+        {
+          "text": "is",
+          "from": 214
+        },
+        {
+          "text": "OkCupid",
+          "from": 219
+        },
+        {
+          "text": "and",
+          "from": 247
+        }
+      ]
+    },
+    {
+      "text": "the FTC says it had",
+      "from": 251,
+      "to": 284,
+      "words": [
+        {
+          "text": "the",
+          "from": 251
+        },
+        {
+          "text": "FTC",
+          "from": 255
+        },
+        {
+          "text": "says",
+          "from": 262
+        },
+        {
+          "text": "it",
+          "from": 276
+        },
+        {
+          "text": "had",
+          "from": 281
+        }
+      ]
+    },
+    {
+      "text": "told users it would not",
+      "from": 284,
+      "to": 323,
+      "words": [
+        {
+          "text": "told",
+          "from": 284
+        },
+        {
+          "text": "users",
+          "from": 293
+        },
+        {
+          "text": "it",
+          "from": 303
+        },
+        {
+          "text": "would",
+          "from": 312
+        },
+        {
+          "text": "not",
+          "from": 316
+        }
+      ]
+    },
+    {
+      "text": "share their personal information except",
+      "from": 323,
+      "to": 382,
+      "words": [
+        {
+          "text": "share",
+          "from": 323
+        },
+        {
+          "text": "their",
+          "from": 332
+        },
+        {
+          "text": "personal",
+          "from": 337
+        },
+        {
+          "text": "information",
+          "from": 348
+        },
+        {
+          "text": "except",
+          "from": 367
+        }
+      ]
+    },
+    {
+      "text": "as its privacy policy described",
+      "from": 382,
+      "to": 439,
+      "words": [
+        {
+          "text": "as",
+          "from": 382
+        },
+        {
+          "text": "its",
+          "from": 395
+        },
+        {
+          "text": "privacy",
+          "from": 398
+        },
+        {
+          "text": "policy",
+          "from": 407
+        },
+        {
+          "text": "described",
+          "from": 422
+        }
+      ]
+    },
+    {
+      "text": "The FTC alleges the access",
+      "from": 460,
+      "to": 504,
+      "words": [
+        {
+          "text": "The",
+          "from": 460
+        },
+        {
+          "text": "FTC",
+          "from": 464
+        },
+        {
+          "text": "alleges",
+          "from": 472
+        },
+        {
+          "text": "the",
+          "from": 486
+        },
+        {
+          "text": "access",
+          "from": 493
+        }
+      ]
+    },
+    {
+      "text": "came with no formal or",
+      "from": 504,
+      "to": 552,
+      "words": [
+        {
+          "text": "came",
+          "from": 504
+        },
+        {
+          "text": "with",
+          "from": 515
+        },
+        {
+          "text": "no",
+          "from": 520
+        },
+        {
+          "text": "formal",
+          "from": 530
+        },
+        {
+          "text": "or",
+          "from": 541
+        }
+      ]
+    },
+    {
+      "text": "contractual restrictions on how the",
+      "from": 552,
+      "to": 614,
+      "words": [
+        {
+          "text": "contractual",
+          "from": 552
+        },
+        {
+          "text": "restrictions",
+          "from": 566
+        },
+        {
+          "text": "on",
+          "from": 587
+        },
+        {
+          "text": "how",
+          "from": 603
+        },
+        {
+          "text": "the",
+          "from": 610
+        }
+      ]
+    },
+    {
+      "text": "information could be used",
+      "from": 614,
+      "to": 648,
+      "words": [
+        {
+          "text": "information",
+          "from": 614
+        },
+        {
+          "text": "could",
+          "from": 624
+        },
+        {
+          "text": "be",
+          "from": 634
+        },
+        {
+          "text": "used",
+          "from": 638
+        }
+      ]
+    },
+    {
+      "text": "Under a proposed settlement",
+      "from": 676,
+      "to": 706,
+      "words": [
+        {
+          "text": "Under",
+          "from": 676
+        },
+        {
+          "text": "a",
+          "from": 676
+        },
+        {
+          "text": "proposed",
+          "from": 680
+        },
+        {
+          "text": "settlement",
+          "from": 688
+        }
+      ]
+    },
+    {
+      "text": "OkCupid and Match are prohibited",
+      "from": 714,
+      "to": 767,
+      "words": [
+        {
+          "text": "OkCupid",
+          "from": 714
+        },
+        {
+          "text": "and",
+          "from": 735
+        },
+        {
+          "text": "Match",
+          "from": 741
+        },
+        {
+          "text": "are",
+          "from": 746
+        },
+        {
+          "text": "prohibited",
+          "from": 755
+        }
+      ]
+    },
+    {
+      "text": "from misrepresenting their privacy policies",
+      "from": 767,
+      "to": 835,
+      "words": [
+        {
+          "text": "from",
+          "from": 767
+        },
+        {
+          "text": "misrepresenting",
+          "from": 780
+        },
+        {
+          "text": "their",
+          "from": 808
+        },
+        {
+          "text": "privacy",
+          "from": 811
+        },
+        {
+          "text": "policies",
+          "from": 818
+        }
+      ]
+    },
+    {
+      "text": "The release describes prohibitions",
+      "from": 835,
+      "to": 897,
+      "words": [
+        {
+          "text": "The",
+          "from": 835
+        },
+        {
+          "text": "release",
+          "from": 854
+        },
+        {
+          "text": "describes",
+          "from": 866
+        },
+        {
+          "text": "prohibitions",
+          "from": 878
+        }
+      ]
+    },
+    {
+      "text": "not a payment",
+      "from": 917,
+      "to": 934,
+      "words": [
+        {
+          "text": "not",
+          "from": 917
+        },
+        {
+          "text": "a",
+          "from": 920
+        },
+        {
+          "text": "payment",
+          "from": 922
+        }
+      ]
+    },
+    {
+      "text": "An order like this has",
+      "from": 955,
+      "to": 980,
+      "words": [
+        {
+          "text": "An",
+          "from": 955
+        },
+        {
+          "text": "order",
+          "from": 955
+        },
+        {
+          "text": "like",
+          "from": 961
+        },
+        {
+          "text": "this",
+          "from": 969
+        },
+        {
+          "text": "has",
+          "from": 974
+        }
+      ]
+    },
+    {
+      "text": "the force of law only",
+      "from": 980,
+      "to": 1017,
+      "words": [
+        {
+          "text": "the",
+          "from": 980
+        },
+        {
+          "text": "force",
+          "from": 984
+        },
+        {
+          "text": "of",
+          "from": 992
+        },
+        {
+          "text": "law",
+          "from": 997
+        },
+        {
+          "text": "only",
+          "from": 1004
+        }
+      ]
+    },
+    {
+      "text": "once a judge approves it",
+      "from": 1017,
+      "to": 1060,
+      "words": [
+        {
+          "text": "once",
+          "from": 1017
+        },
+        {
+          "text": "a",
+          "from": 1031
+        },
+        {
+          "text": "judge",
+          "from": 1034
+        },
+        {
+          "text": "approves",
+          "from": 1039
+        },
+        {
+          "text": "it",
+          "from": 1051
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 1083,
+  "duration_s": 36.1
+}
