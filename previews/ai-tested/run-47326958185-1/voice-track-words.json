@@ -1,0 +1,530 @@
+{
+ "version": 1,
+ "source": "gemini-tts gemini-3.1-flash-tts-preview + faster-whisper alignment (68/76 words matched)",
+ "voice": "Sadaltager",
+ "words": [
+  {
+   "text": "We",
+   "start": 0.0,
+   "end": 0.4,
+   "sentence": 0
+  },
+  {
+   "text": "asked",
+   "start": 0.4,
+   "end": 0.66,
+   "sentence": 0
+  },
+  {
+   "text": "four",
+   "start": 0.66,
+   "end": 1.1,
+   "sentence": 0
+  },
+  {
+   "text": "AI",
+   "start": 1.1,
+   "end": 1.42,
+   "sentence": 0
+  },
+  {
+   "text": "models",
+   "start": 1.42,
+   "end": 1.86,
+   "sentence": 0
+  },
+  {
+   "text": "what",
+   "start": 1.86,
+   "end": 2.2,
+   "sentence": 0
+  },
+  {
+   "text": "day",
+   "start": 2.2,
+   "end": 2.46,
+   "sentence": 0
+  },
+  {
+   "text": "of",
+   "start": 2.46,
+   "end": 2.56,
+   "sentence": 0
+  },
+  {
+   "text": "the",
+   "start": 2.56,
+   "end": 2.64,
+   "sentence": 0
+  },
+  {
+   "text": "week",
+   "start": 2.64,
+   "end": 2.8,
+   "sentence": 0
+  },
+  {
+   "text": "4",
+   "start": 2.8,
+   "end": 2.97,
+   "sentence": 0
+  },
+  {
+   "text": "July",
+   "start": 3.14,
+   "end": 3.42,
+   "sentence": 0
+  },
+  {
+   "text": "2019",
+   "start": 3.42,
+   "end": 4.2,
+   "sentence": 0
+  },
+  {
+   "text": "was",
+   "start": 4.2,
+   "end": 4.64,
+   "sentence": 0
+  },
+  {
+   "text": "ten",
+   "start": 4.64,
+   "end": 5.1,
+   "sentence": 0
+  },
+  {
+   "text": "times",
+   "start": 5.1,
+   "end": 5.56,
+   "sentence": 0
+  },
+  {
+   "text": "each",
+   "start": 5.56,
+   "end": 5.92,
+   "sentence": 0
+  },
+  {
+   "text": "GPT-OSS",
+   "start": 6.48,
+   "end": 7.62,
+   "sentence": 1
+  },
+  {
+   "text": "120B",
+   "start": 7.62,
+   "end": 8.34,
+   "sentence": 1
+  },
+  {
+   "text": "was",
+   "start": 8.34,
+   "end": 8.58,
+   "sentence": 1
+  },
+  {
+   "text": "right",
+   "start": 8.58,
+   "end": 8.86,
+   "sentence": 1
+  },
+  {
+   "text": "ten",
+   "start": 8.86,
+   "end": 9.3,
+   "sentence": 1
+  },
+  {
+   "text": "times",
+   "start": 9.3,
+   "end": 9.72,
+   "sentence": 1
+  },
+  {
+   "text": "GPT-OSS",
+   "start": 10.22,
+   "end": 11.22,
+   "sentence": 2
+  },
+  {
+   "text": "20B",
+   "start": 11.22,
+   "end": 11.76,
+   "sentence": 2
+  },
+  {
+   "text": "eight",
+   "start": 11.76,
+   "end": 12.36,
+   "sentence": 2
+  },
+  {
+   "text": "Qwen",
+   "start": 12.36,
+   "end": 12.96,
+   "sentence": 3
+  },
+  {
+   "text": "two",
+   "start": 13.56,
+   "end": 13.7,
+   "sentence": 3
+  },
+  {
+   "text": "Allam",
+   "start": 13.7,
+   "end": 14.19,
+   "sentence": 4
+  },
+  {
+   "text": "none",
+   "start": 14.68,
+   "end": 15.3,
+   "sentence": 4
+  },
+  {
+   "text": "Qwen",
+   "start": 15.3,
+   "end": 15.87,
+   "sentence": 5
+  },
+  {
+   "text": "gave",
+   "start": 16.44,
+   "end": 16.5,
+   "sentence": 5
+  },
+  {
+   "text": "five",
+   "start": 16.5,
+   "end": 16.84,
+   "sentence": 5
+  },
+  {
+   "text": "different",
+   "start": 16.84,
+   "end": 17.22,
+   "sentence": 5
+  },
+  {
+   "text": "answers",
+   "start": 17.22,
+   "end": 17.62,
+   "sentence": 5
+  },
+  {
+   "text": "Allam",
+   "start": 17.62,
+   "end": 18.02,
+   "sentence": 6
+  },
+  {
+   "text": "said",
+   "start": 18.42,
+   "end": 18.66,
+   "sentence": 6
+  },
+  {
+   "text": "Sunday",
+   "start": 18.66,
+   "end": 18.88,
+   "sentence": 6
+  },
+  {
+   "text": "eight",
+   "start": 18.88,
+   "end": 19.36,
+   "sentence": 6
+  },
+  {
+   "text": "times",
+   "start": 19.36,
+   "end": 19.64,
+   "sentence": 6
+  },
+  {
+   "text": "and",
+   "start": 19.64,
+   "end": 19.94,
+   "sentence": 6
+  },
+  {
+   "text": "Saturday",
+   "start": 19.94,
+   "end": 20.32,
+   "sentence": 6
+  },
+  {
+   "text": "twice",
+   "start": 20.32,
+   "end": 20.68,
+   "sentence": 6
+  },
+  {
+   "text": "The",
+   "start": 21.68,
+   "end": 21.73,
+   "sentence": 7
+  },
+  {
+   "text": "120B",
+   "start": 21.68,
+   "end": 22.32,
+   "sentence": 7
+  },
+  {
+   "text": "model",
+   "start": 22.32,
+   "end": 22.56,
+   "sentence": 7
+  },
+  {
+   "text": "scored",
+   "start": 22.56,
+   "end": 22.86,
+   "sentence": 7
+  },
+  {
+   "text": "seventy",
+   "start": 22.86,
+   "end": 23.36,
+   "sentence": 7
+  },
+  {
+   "text": "out",
+   "start": 23.36,
+   "end": 23.7,
+   "sentence": 7
+  },
+  {
+   "text": "of",
+   "start": 23.7,
+   "end": 23.8,
+   "sentence": 7
+  },
+  {
+   "text": "seventy",
+   "start": 23.8,
+   "end": 24.08,
+   "sentence": 7
+  },
+  {
+   "text": "Qwen",
+   "start": 24.08,
+   "end": 24.63,
+   "sentence": 8
+  },
+  {
+   "text": "got",
+   "start": 25.18,
+   "end": 25.23,
+   "sentence": 8
+  },
+  {
+   "text": "twenty-nine",
+   "start": 25.2,
+   "end": 25.56,
+   "sentence": 8
+  },
+  {
+   "text": "Allam",
+   "start": 25.56,
+   "end": 26.06,
+   "sentence": 9
+  },
+  {
+   "text": "got",
+   "start": 26.56,
+   "end": 26.9,
+   "sentence": 9
+  },
+  {
+   "text": "six",
+   "start": 26.9,
+   "end": 27.24,
+   "sentence": 9
+  },
+  {
+   "text": "That",
+   "start": 27.24,
+   "end": 28.26,
+   "sentence": 10
+  },
+  {
+   "text": "is",
+   "start": 28.26,
+   "end": 28.4,
+   "sentence": 10
+  },
+  {
+   "text": "one",
+   "start": 28.4,
+   "end": 28.74,
+   "sentence": 10
+  },
+  {
+   "text": "run",
+   "start": 28.74,
+   "end": 29.04,
+   "sentence": 10
+  },
+  {
+   "text": "on",
+   "start": 29.04,
+   "end": 29.5,
+   "sentence": 10
+  },
+  {
+   "text": "Groq",
+   "start": 29.5,
+   "end": 29.67,
+   "sentence": 10
+  },
+  {
+   "text": "with",
+   "start": 29.84,
+   "end": 30.14,
+   "sentence": 10
+  },
+  {
+   "text": "default",
+   "start": 30.14,
+   "end": 30.5,
+   "sentence": 10
+  },
+  {
+   "text": "settings",
+   "start": 30.5,
+   "end": 30.92,
+   "sentence": 10
+  },
+  {
+   "text": "A",
+   "start": 31.5,
+   "end": 31.55,
+   "sentence": 11
+  },
+  {
+   "text": "sample",
+   "start": 31.54,
+   "end": 31.82,
+   "sentence": 11
+  },
+  {
+   "text": "not",
+   "start": 32.26,
+   "end": 32.36,
+   "sentence": 11
+  },
+  {
+   "text": "a",
+   "start": 32.36,
+   "end": 32.44,
+   "sentence": 11
+  },
+  {
+   "text": "ranking",
+   "start": 32.44,
+   "end": 32.64,
+   "sentence": 11
+  },
+  {
+   "text": "What",
+   "start": 33.24,
+   "end": 33.36,
+   "sentence": 12
+  },
+  {
+   "text": "should",
+   "start": 33.36,
+   "end": 33.48,
+   "sentence": 12
+  },
+  {
+   "text": "we",
+   "start": 33.48,
+   "end": 33.6,
+   "sentence": 12
+  },
+  {
+   "text": "ask",
+   "start": 33.6,
+   "end": 33.76,
+   "sentence": 12
+  },
+  {
+   "text": "next",
+   "start": 33.76,
+   "end": 34.0,
+   "sentence": 12
+  }
+ ],
+ "sentences": [
+  {
+   "text": "We asked four AI models what day of the week 4 July 2019 was, ten times each.",
+   "start": 0.0,
+   "end": 5.92
+  },
+  {
+   "text": "GPT-OSS 120B was right ten times.",
+   "start": 6.48,
+   "end": 9.72
+  },
+  {
+   "text": "GPT-OSS 20B, eight.",
+   "start": 10.22,
+   "end": 12.36
+  },
+  {
+   "text": "Qwen, two.",
+   "start": 12.36,
+   "end": 13.7
+  },
+  {
+   "text": "Allam, none.",
+   "start": 13.7,
+   "end": 15.3
+  },
+  {
+   "text": "Qwen gave five different answers.",
+   "start": 15.3,
+   "end": 17.62
+  },
+  {
+   "text": "Allam said Sunday eight times and Saturday twice.",
+   "start": 17.62,
+   "end": 20.68
+  },
+  {
+   "text": "The 120B model scored seventy out of seventy.",
+   "start": 21.68,
+   "end": 24.08
+  },
+  {
+   "text": "Qwen got twenty-nine.",
+   "start": 24.08,
+   "end": 25.56
+  },
+  {
+   "text": "Allam got six.",
+   "start": 25.56,
+   "end": 27.24
+  },
+  {
+   "text": "That is one run, on Groq, with default settings.",
+   "start": 27.24,
+   "end": 30.92
+  },
+  {
+   "text": "A sample, not a ranking.",
+   "start": 31.5,
+   "end": 32.64
+  },
+  {
+   "text": "What should we ask next?",
+   "start": 33.24,
+   "end": 34.0
+  }
+ ]
+}
