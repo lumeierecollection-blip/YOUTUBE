@@ -1,0 +1,197 @@
+{
+  "teams": [
+    "Netherlands",
+    "Argentina"
+  ],
+  "colors": {
+    "Netherlands": "#FF9A3D",
+    "Argentina": "#6EC1F2"
+  },
+  "score": {
+    "Netherlands": 2,
+    "Argentina": 2
+  },
+  "pens": {
+    "Netherlands": 3,
+    "Argentina": 4
+  },
+  "stage": "Quarter-final",
+  "competition": "FIFA World Cup 2022",
+  "dateLabel": "9 Dec 2022",
+  "hook": {
+    "title": [
+      "Netherlands",
+      "2–2 Argentina"
+    ],
+    "values": {
+      "Netherlands": 1,
+      "Argentina": 7
+    },
+    "label": "Shots in the first 82 minutes"
+  },
+  "bars": {
+    "kicker": "Whole match, shootout excluded",
+    "title": [
+      "Expected",
+      "goals"
+    ],
+    "values": {
+      "Netherlands": 0.57,
+      "Argentina": 1.94
+    },
+    "decimals": 2,
+    "note": "StatsBomb's model, not a count"
+  },
+  "shotmap": null,
+  "shapes": {
+    "kicker": "Netherlands, recorded shape",
+    "title": [
+      "Two shape",
+      "changes"
+    ],
+    "team": "Netherlands",
+    "steps": [
+      {
+        "code": "3412",
+        "clock": 1,
+        "cue": "^left|^In"
+      },
+      {
+        "code": "4231",
+        "clock": 65,
+        "cue": "^sixty|^left"
+      },
+      {
+        "code": "442",
+        "clock": 79,
+        "cue": "^seventy|^In the seventy"
+      }
+    ]
+  },
+  "timeline": {
+    "kicker": "Netherlands' shots and the goals",
+    "title": [
+      "Goals,",
+      "minute by minute"
+    ],
+    "max": 121,
+    "ticks": [
+      0,
+      30,
+      60,
+      90,
+      120
+    ],
+    "window": [
+      83,
+      101
+    ],
+    "windowCue": "^Wout|^Weghorst",
+    "events": [
+      {
+        "team": "Netherlands",
+        "minute": 24,
+        "goal": false,
+        "clock": 24,
+        "cue": "^zzz"
+      },
+      {
+        "team": "Netherlands",
+        "minute": 83,
+        "goal": true,
+        "clock": 83,
+        "cue": "^eighty-third|^Weghorst"
+      },
+      {
+        "team": "Netherlands",
+        "minute": 85,
+        "goal": false,
+        "clock": 85,
+        "cue": "^zzz"
+      },
+      {
+        "team": "Netherlands",
+        "minute": 90,
+        "goal": false,
+        "clock": 90,
+        "cue": "^zzz"
+      },
+      {
+        "team": "Netherlands",
+        "minute": 93,
+        "goal": false,
+        "clock": 93,
+        "cue": "^zzz"
+      },
+      {
+        "team": "Netherlands",
+        "minute": 101,
+        "goal": true,
+        "clock": 101,
+        "cue": "^added"
+      },
+      {
+        "team": "Netherlands",
+        "minute": 113,
+        "goal": false,
+        "clock": 113,
+        "cue": "^zzz"
+      },
+      {
+        "team": "Argentina",
+        "minute": 35,
+        "goal": true,
+        "clock": 35,
+        "cue": "^zzz"
+      },
+      {
+        "team": "Argentina",
+        "minute": 73,
+        "goal": true,
+        "clock": 73,
+        "cue": "^zzz"
+      }
+    ],
+    "facts": [
+      {
+        "text": "Weghorst: 2 shots, 2 goals",
+        "team": "Netherlands",
+        "cue": "^His|^second|^Wout|^Weghorst"
+      },
+      {
+        "text": "6 of 7 Dutch shots: free-kick possessions",
+        "team": "Netherlands",
+        "cue": "^Six"
+      }
+    ]
+  },
+  "close": {
+    "first": {
+      "team": "Netherlands",
+      "lines": [
+        "scored twice."
+      ]
+    },
+    "second": {
+      "team": "Argentina",
+      "lines": [
+        "won on",
+        "penalties."
+      ]
+    }
+  },
+  "stats": {
+    "shots": {
+      "Netherlands": 7,
+      "Argentina": 14
+    },
+    "xg": {
+      "Netherlands": 0.57,
+      "Argentina": 1.94
+    },
+    "shootout": {
+      "Netherlands": 3,
+      "Argentina": 4
+    }
+  }
+}
