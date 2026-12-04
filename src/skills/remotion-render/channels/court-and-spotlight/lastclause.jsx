@@ -29,14 +29,25 @@ function PageCrop({ t, img, crop, marks = [], x = 70, y, w = 940, delay = 0 }) {
 const cropH = (crop, w = 940) => Math.round(crop.h * (w / crop.w));
 
 function Hook({ t, d }) {
+  const size = d.size || 230, n = d.big.length, H = 60 + n * size * 0.98 + 40 + d.sub.length * 72 + 120, top = 200 + Math.max(0, (1150 - H) / 2);
+  const hy = top + 100, ry = hy + n * size * 0.98 + 20, sy = ry + 40, cy = sy + d.sub.length * 72 + 50;
   return (<>
-    <Kicker t={t} y={200}>{d.kicker}</Kicker>
-    <Head t={t} y={300} size={d.size || 230} lines={d.big} delay={2} lh={0.98} />
-    <Rule t={t} y={300 + d.big.length * (d.size || 230) + 40} delay={14} />
-    <Head t={t} y={340 + d.big.length * (d.size || 230) + 40} size={62} lines={d.sub} delay={18} color={t.dim} />
-    <Status t={t} kind={d.status} y={1250} delay={30} />
-    <Src t={t} y={1320} delay={34}>{d.source}</Src>
+    <Kicker t={t} y={top}>{d.kicker}</Kicker>
+    <Head t={t} y={hy} size={size} lines={d.big} delay={2} lh={0.98} />
+    <Rule t={t} y={ry} delay={14} />
+    <Head t={t} y={sy} size={62} lines={d.sub} delay={18} color={t.dim} />
+    <Status t={t} kind={d.status} y={cy} delay={30} />
+    <Src t={t} y={cy + 70} delay={34}>{d.source}</Src>
   </>);
+}
+function Call({ t, d, y, delay = 20 }) {
+  const f = useCurrentFrame(), a = ramp(f, delay, delay + 12);
+  return (
+    <div style={abs(70, y, 940, 400, { opacity: a, transform: `translateY(${(1 - a) * 30}px)`, borderLeft: `12px solid ${t.mark}`, padding: "4px 0 4px 30px", boxSizing: "border-box" })}>
+      <div style={{ fontFamily: '"Inter", sans-serif', fontWeight: 700, fontSize: d.size || 46, lineHeight: 1.22, color: t.ink }}>“{d.text}”</div>
+      {d.by && <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 24, letterSpacing: "0.1em", textTransform: "uppercase", color: t.dim, marginTop: 18 }}>{d.by}</div>}
+    </div>
+  );
 }
 function Page({ t, d, images }) {
   const h = cropH(d.crop);
@@ -44,7 +55,7 @@ function Page({ t, d, images }) {
     <Kicker t={t} y={190}>{d.kicker}</Kicker>
     <Status t={t} kind={d.status} y={240} />
     <PageCrop t={t} img={images[d.page]} crop={d.crop} marks={d.marks} y={330} delay={4} />
-    <Head t={t} y={330 + h + 50} size={56} lines={d.say} delay={20} color={t.ink} upper={false} font={'"Inter", sans-serif'} lh={1.15} weight={700} />
+    <Call t={t} d={d.call} y={330 + h + 56} />
     <Src t={t} y={1340} delay={24}>{d.source}</Src>
   </>);
 }
@@ -57,15 +68,15 @@ function Card({ t, d }) {
   </>);
 }
 function Close({ t, d, images }) {
-  const f = useCurrentFrame();
+  const f = useCurrentFrame(), STEP = 250;
   return (<>
     <Kicker t={t} y={190}>{d.kicker}</Kicker>
     {d.rows.map(([kind, label, text], i) => { const [, color] = STATUS[kind], a = ramp(f, 4 + i * 14, 16 + i * 14); return (
-      <div key={i} style={abs(70, 260 + i * 210, 940, 190, { opacity: a, transform: `translateX(${(1 - a) * 50}px)`, borderLeft: `12px solid ${color}`, background: "rgba(255,255,255,0.05)", padding: "22px 30px", boxSizing: "border-box" })}>
+      <div key={i} style={abs(70, 260 + i * STEP, 940, STEP - 20, { opacity: a, transform: `translateX(${(1 - a) * 50}px)`, borderLeft: `12px solid ${color}`, background: "rgba(255,255,255,0.05)", padding: "20px 30px", boxSizing: "border-box" })}>
         <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 24, letterSpacing: "0.12em", color, textTransform: "uppercase" }}>{label}</div>
-        <div style={{ fontFamily: '"Inter", sans-serif', fontWeight: 700, fontSize: 40, lineHeight: 1.18, color: t.ink, marginTop: 8 }}>{text}</div>
+        <div style={{ fontFamily: '"Inter", sans-serif', fontWeight: 700, fontSize: 38, lineHeight: 1.2, color: t.ink, marginTop: 8 }}>{text}</div>
       </div>); })}
-    {d.page && <PageCrop t={t} img={images[d.page]} crop={d.crop} marks={d.marks} y={260 + d.rows.length * 210 + 20} delay={30} />}
+    {d.page && <PageCrop t={t} img={images[d.page]} crop={d.crop} marks={d.marks} y={260 + d.rows.length * STEP + 10} delay={30} />}
     <Src t={t} y={1340} delay={40}>{d.source}</Src>
   </>);
 }

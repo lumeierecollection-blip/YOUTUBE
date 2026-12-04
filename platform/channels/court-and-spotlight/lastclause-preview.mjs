@@ -19,7 +19,8 @@ const helpers = {
   rects(id, ...phrases) { const m = meta(id); return phrases.flatMap((p) => { if (!m.rects[p]) throw new Error(`rect missing: ${id} "${p}"`); return m.rects[p]; }); },
   cropOf(id, pno, phrases, pad = 90) {
     const pg = meta(id).pages[pno], rs = helpers.rects(id, ...phrases), y0 = Math.max(0, Math.min(...rs.map((r) => r.y)) - pad), y1 = Math.min(pg.h, Math.max(...rs.map((r) => r.y + r.h)) + pad);
-    return { x: 40, y: Math.round(y0), w: 900, h: Math.round(y1 - y0) };
+    const mid = (y0 + y1) / 2, hh = Math.max(y1 - y0, 440), t0 = Math.max(0, Math.min(mid - hh / 2, pg.h - hh));
+    return { x: 40, y: Math.round(t0), w: 900, h: Math.round(Math.min(hh, pg.h)) };
   },
 };
 
@@ -31,7 +32,9 @@ export default async function preview({ key, runId, tools }) {
 
   const excerpts = norm(spec.claims.map((c) => c.excerpt).join(" "));
   const quoted = spec.scenes.flatMap((s) => s.kind === "card" ? [s.d.text, ...s.d.hl] : []);
-  for (const q of quoted) if (!excerpts.includes(norm(q))) throw new Error(`quoted text is not in a fetched claim excerpt: ${q}`);
+  for (const sc of spec.scenes) if (sc.kind === "page" && !sc.d.call) throw new Error("page scene has no readable call-out text");
+  const quoted2 = spec.scenes.flatMap((sc) => sc.d.call ? [sc.d.call.text] : []);
+  for (const q of [...quoted, ...quoted2]) if (!excerpts.includes(norm(q))) throw new Error(`quoted text is not in a fetched claim excerpt: ${q}`);
 
   const images = {};
   for (const [k, [id, pno]] of Object.entries(spec.pages || {})) { const pg = meta(id).pages[pno]; images[k] = { src: `data:image/jpeg;base64,${readFileSync(join(TLC, pg.file)).toString("base64")}`, w: pg.w, h: pg.h }; }
