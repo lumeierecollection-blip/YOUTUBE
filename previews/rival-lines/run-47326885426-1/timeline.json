@@ -1,0 +1,489 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "treatment": "scoreboard-and-shot-counters",
+      "objective": "Show the 2-2 result and the shots each team took in the first 82 minutes as two counted numbers",
+      "background": "dark tactics board",
+      "from": 0,
+      "to": 196,
+      "start_s": 0,
+      "end_s": 6.533333333333333
+    },
+    {
+      "id": "s2",
+      "kind": "shapes",
+      "treatment": "formation-rows-by-minute",
+      "objective": "Show the Netherlands' recorded starting shape and its two tactical shifts as schematic rows",
+      "background": "dark tactics board",
+      "from": 196,
+      "to": 430,
+      "start_s": 6.533333333333333,
+      "end_s": 14.333333333333334
+    },
+    {
+      "id": "s3",
+      "kind": "timeline",
+      "treatment": "goal-and-shot-timeline",
+      "objective": "Place all seven Dutch shots and the four goals on a minute axis and mark the free-kick possessions",
+      "background": "dark tactics board",
+      "from": 430,
+      "to": 751,
+      "start_s": 14.333333333333334,
+      "end_s": 25.033333333333335
+    },
+    {
+      "id": "s4",
+      "kind": "close",
+      "treatment": "two-line-thesis",
+      "objective": "Close on the two Dutch goals and the shootout",
+      "background": "dark tactics board",
+      "from": 751,
+      "to": 880,
+      "start_s": 25.033333333333335,
+      "end_s": 29.333333333333332
+    }
+  ],
+  "captions": [
+    {
+      "text": "In eighty-two minutes",
+      "from": 0,
+      "to": 43,
+      "words": [
+        {
+          "text": "In",
+          "from": 0
+        },
+        {
+          "text": "eighty-two",
+          "from": 11
+        },
+        {
+          "text": "minutes",
+          "from": 22
+        }
+      ]
+    },
+    {
+      "text": "the Netherlands took one shot",
+      "from": 52,
+      "to": 94,
+      "words": [
+        {
+          "text": "the",
+          "from": 52
+        },
+        {
+          "text": "Netherlands",
+          "from": 53
+        },
+        {
+          "text": "took",
+          "from": 61
+        },
+        {
+          "text": "one",
+          "from": 74
+        },
+        {
+          "text": "shot",
+          "from": 82
+        }
+      ]
+    },
+    {
+      "text": "to Argentina's seven",
+      "from": 94,
+      "to": 134,
+      "words": [
+        {
+          "text": "to",
+          "from": 94
+        },
+        {
+          "text": "Argentina's",
+          "from": 101
+        },
+        {
+          "text": "seven",
+          "from": 124
+        }
+      ]
+    },
+    {
+      "text": "It finished two-all",
+      "from": 146,
+      "to": 184,
+      "words": [
+        {
+          "text": "It",
+          "from": 146
+        },
+        {
+          "text": "finished",
+          "from": 148
+        },
+        {
+          "text": "two-all",
+          "from": 158
+        }
+      ]
+    },
+    {
+      "text": "In the sixty-fifth",
+      "from": 196,
+      "to": 213,
+      "words": [
+        {
+          "text": "In",
+          "from": 196
+        },
+        {
+          "text": "the",
+          "from": 202
+        },
+        {
+          "text": "sixty-fifth",
+          "from": 204
+        }
+      ]
+    },
+    {
+      "text": "minute the Netherlands left their",
+      "from": 223,
+      "to": 264,
+      "words": [
+        {
+          "text": "minute",
+          "from": 223
+        },
+        {
+          "text": "the",
+          "from": 236
+        },
+        {
+          "text": "Netherlands",
+          "from": 239
+        },
+        {
+          "text": "left",
+          "from": 246
+        },
+        {
+          "text": "their",
+          "from": 257
+        }
+      ]
+    },
+    {
+      "text": "back three for a four-two-three-one",
+      "from": 264,
+      "to": 329,
+      "words": [
+        {
+          "text": "back",
+          "from": 264
+        },
+        {
+          "text": "three",
+          "from": 271
+        },
+        {
+          "text": "for",
+          "from": 281
+        },
+        {
+          "text": "a",
+          "from": 288
+        },
+        {
+          "text": "four-two-three-one",
+          "from": 291
+        }
+      ]
+    },
+    {
+      "text": "In the seventy-ninth",
+      "from": 330,
+      "to": 350,
+      "words": [
+        {
+          "text": "In",
+          "from": 330
+        },
+        {
+          "text": "the",
+          "from": 337
+        },
+        {
+          "text": "seventy-ninth",
+          "from": 339
+        }
+      ]
+    },
+    {
+      "text": "they moved to a four-four-two",
+      "from": 369,
+      "to": 416,
+      "words": [
+        {
+          "text": "they",
+          "from": 369
+        },
+        {
+          "text": "moved",
+          "from": 372
+        },
+        {
+          "text": "to",
+          "from": 377
+        },
+        {
+          "text": "a",
+          "from": 383
+        },
+        {
+          "text": "four-four-two",
+          "from": 386
+        }
+      ]
+    },
+    {
+      "text": "Weghorst scored with his first",
+      "from": 430,
+      "to": 469,
+      "words": [
+        {
+          "text": "Weghorst",
+          "from": 430
+        },
+        {
+          "text": "scored",
+          "from": 445
+        },
+        {
+          "text": "with",
+          "from": 451
+        },
+        {
+          "text": "his",
+          "from": 459
+        },
+        {
+          "text": "first",
+          "from": 462
+        }
+      ]
+    },
+    {
+      "text": "shot in the eighty-third",
+      "from": 469,
+      "to": 505,
+      "words": [
+        {
+          "text": "shot",
+          "from": 469
+        },
+        {
+          "text": "in",
+          "from": 481
+        },
+        {
+          "text": "the",
+          "from": 491
+        },
+        {
+          "text": "eighty-third",
+          "from": 494
+        }
+      ]
+    },
+    {
+      "text": "minute",
+      "from": 517,
+      "to": 525,
+      "words": [
+        {
+          "text": "minute",
+          "from": 517
+        }
+      ]
+    },
+    {
+      "text": "His second shot went in",
+      "from": 536,
+      "to": 568,
+      "words": [
+        {
+          "text": "His",
+          "from": 536
+        },
+        {
+          "text": "second",
+          "from": 538
+        },
+        {
+          "text": "shot",
+          "from": 545
+        },
+        {
+          "text": "went",
+          "from": 556
+        },
+        {
+          "text": "in",
+          "from": 562
+        }
+      ]
+    },
+    {
+      "text": "during added time",
+      "from": 568,
+      "to": 598,
+      "words": [
+        {
+          "text": "during",
+          "from": 568
+        },
+        {
+          "text": "added",
+          "from": 577
+        },
+        {
+          "text": "time",
+          "from": 584
+        }
+      ]
+    },
+    {
+      "text": "Six of the Netherlands' seven",
+      "from": 616,
+      "to": 646,
+      "words": [
+        {
+          "text": "Six",
+          "from": 616
+        },
+        {
+          "text": "of",
+          "from": 617
+        },
+        {
+          "text": "the",
+          "from": 624
+        },
+        {
+          "text": "Netherlands'",
+          "from": 627
+        },
+        {
+          "text": "seven",
+          "from": 641
+        }
+      ]
+    },
+    {
+      "text": "shots came from possessions that",
+      "from": 646,
+      "to": 698,
+      "words": [
+        {
+          "text": "shots",
+          "from": 646
+        },
+        {
+          "text": "came",
+          "from": 657
+        },
+        {
+          "text": "from",
+          "from": 665
+        },
+        {
+          "text": "possessions",
+          "from": 673
+        },
+        {
+          "text": "that",
+          "from": 682
+        }
+      ]
+    },
+    {
+      "text": "began with a free kick",
+      "from": 698,
+      "to": 736,
+      "words": [
+        {
+          "text": "began",
+          "from": 698
+        },
+        {
+          "text": "with",
+          "from": 704
+        },
+        {
+          "text": "a",
+          "from": 715
+        },
+        {
+          "text": "free",
+          "from": 717
+        },
+        {
+          "text": "kick",
+          "from": 725
+        }
+      ]
+    },
+    {
+      "text": "The Netherlands scored twice",
+      "from": 751,
+      "to": 785,
+      "words": [
+        {
+          "text": "The",
+          "from": 751
+        },
+        {
+          "text": "Netherlands",
+          "from": 751
+        },
+        {
+          "text": "scored",
+          "from": 758
+        },
+        {
+          "text": "twice",
+          "from": 772
+        }
+      ]
+    },
+    {
+      "text": "Argentina won on penalties",
+      "from": 806,
+      "to": 845,
+      "words": [
+        {
+          "text": "Argentina",
+          "from": 806
+        },
+        {
+          "text": "won",
+          "from": 807
+        },
+        {
+          "text": "on",
+          "from": 830
+        },
+        {
+          "text": "penalties",
+          "from": 835
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 880,
+  "duration_s": 29.333333333333332
+}
