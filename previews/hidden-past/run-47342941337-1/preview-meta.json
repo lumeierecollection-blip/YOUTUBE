@@ -2,11 +2,12 @@
   "channel": "hidden-past",
   "production_run": "run-47342941337-1",
   "agent": "agent-hidden-past",
-  "stage": "script_approved",
-  "status": "pending",
-  "timestamp": "2026-12-04T13:24:10.917Z",
+  "stage": "voice_complete",
+  "status": "ok",
+  "timestamp": "2026-12-04T13:24:28.582Z",
   "branch": "preview/hidden-past-point-roberts",
   "commit": "39d1fbd2252b9a24f6abe42374e7ea7871d49c0b",
   "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47342941337#artifacts",
-  "note": "not reviewed by the engine critic"
+  "engine": "gemini:Rasalgethi",
+  "wpm": 143.2
 }
