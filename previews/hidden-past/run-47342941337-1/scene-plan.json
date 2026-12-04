@@ -1,0 +1,88 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-47342941337-1",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "To reach the rest of the country, you drive through Canada.",
+      "main_point": "Open on the peninsula and the road through Canada drawn to Blaine",
+      "visual_objective": "Open on the peninsula and the road through Canada drawn to Blaine",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "P1"
+      ],
+      "start_s": 0,
+      "end_s": 4.3
+    },
+    {
+      "scene_id": "s2",
+      "narration": "In 1846 the Oregon Treaty put the border on the 49th parallel, and the tip of this peninsula lies south of it.",
+      "main_point": "The 49th parallel drawn across the map; the tip lies south of it",
+      "visual_objective": "The 49th parallel drawn across the map; the tip lies south of it",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "P3",
+        "P4"
+      ],
+      "start_s": 4.3,
+      "end_s": 13.266666666666667
+    },
+    {
+      "scene_id": "s3",
+      "narration": "Britain asked for Point Roberts to be left to Britain.",
+      "main_point": "Marker pulses on the peninsula with the British request tag",
+      "visual_objective": "Marker pulses on the peninsula with the British request tag",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "P6"
+      ],
+      "start_s": 13.266666666666667,
+      "end_s": 16.766666666666666
+    },
+    {
+      "scene_id": "s4",
+      "narration": "Its status has stayed unchanged.",
+      "main_point": "The line holds: status unchanged",
+      "visual_objective": "The line holds: status unchanged",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "P7"
+      ],
+      "start_s": 16.766666666666666,
+      "end_s": 19.533333333333335
+    },
+    {
+      "scene_id": "s5",
+      "narration": "Its only school teaches kindergarten through third grade. After that, children ride forty minutes through British Columbia.",
+      "main_point": "School ride: the road through British Columbia to Blaine again",
+      "visual_objective": "School ride: the road through British Columbia to Blaine again",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "P8",
+        "P9"
+      ],
+      "start_s": 19.533333333333335,
+      "end_s": 26.333333333333332
+    },
+    {
+      "scene_id": "s6",
+      "narration": "One line from 1846 still shapes this town. Would you move it?",
+      "main_point": "Pull back to the whole peninsula and the line, then the question",
+      "visual_objective": "Pull back to the whole peninsula and the line, then the question",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "P4",
+        "P7"
+      ],
+      "start_s": 26.333333333333332,
+      "end_s": 32.733333333333334
+    }
+  ]
+}
