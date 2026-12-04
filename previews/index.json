@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-04T23:10:22.293Z",
+  "rebuilt_at": "2026-12-04T23:10:31.323Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -61,20 +61,20 @@
     {
       "key": "court-and-spotlight",
       "agent": "agent-court-and-spotlight",
-      "stage": "render_complete",
+      "stage": "qa_passed",
       "status": "ok",
-      "at": "2026-12-04T23:10:21.873Z",
+      "at": "2026-12-04T23:10:31.045Z",
       "branch": "preview/court-and-spotlight-lastclause-kalshi-swap",
       "commit": "68b64dfd",
       "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47442075441#artifacts)",
-      "sheet": "",
-      "scenes": "",
+      "sheet": "[contact-sheet.jpg](court-and-spotlight/run-47442075441-1/contact-sheet.jpg)",
+      "scenes": "[scene-s1.jpg](court-and-spotlight/run-47442075441-1/scene-s1.jpg) [scene-s2.jpg](court-and-spotlight/run-47442075441-1/scene-s2.jpg) [scene-s3.jpg](court-and-spotlight/run-47442075441-1/scene-s3.jpg) [scene-s4.jpg](court-and-spotlight/run-47442075441-1/scene-s4.jpg)",
       "voice": "",
       "script": "",
       "plan": "[scene-plan.json](court-and-spotlight/run-47442075441-1/scene-plan.json)",
-      "qa": "",
+      "qa": "[qa-report.json](court-and-spotlight/run-47442075441-1/qa-report.json)",
       "blocker": "",
-      "lastOk": "2026-12-04T23:10:21.873Z",
+      "lastOk": "2026-12-04T23:10:31.045Z",
       "run": "run-47442075441-1"
     },
     {
