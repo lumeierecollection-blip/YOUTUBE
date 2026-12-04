@@ -12,7 +12,7 @@ const FPS = 30;
 
 /** Camera centre so that the target sits at screen row `row` of 1920 (the lower third stays free for captions). */
 function camOf(c, row = 700) {
-  const mpp = (156543.03 * Math.cos((c.at[1] * Math.PI) / 180)) / 2 ** c.z;
+  const mpp = (78271.52 * Math.cos((c.at[1] * Math.PI) / 180)) / 2 ** c.z;
   return { center: [c.at[0], c.at[1] - ((960 - row) * mpp) / 111320], zoom: c.z, pitch: c.pitch || 0, bearing: c.bearing || 0 };
 }
 
