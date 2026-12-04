@@ -67,7 +67,7 @@ function TotalsW({ dur, d }) {
   const f = useCurrentFrame(), step = Math.floor(dur / 4), rows = ["g120", "qwen", "allam"].map((k) => d.models.find((m) => m.id === k));
   return (
     <Scene dur={dur}>
-      <Title top={200} size={64}>Seven questions, ten asks each</Title>
+      <Title top={200} size={64}>Seven-question totals</Title>
       <From delay={4} style={abs(70, 290, 940, 60, { fontFamily: MONO, fontWeight: 700, fontSize: 28, color: C.dim })}>Right answers out of {rows[0].of}</From>
       {rows.map((m, i) => { const a = 8 + i * step, w = 940 * (m.total / m.of) * at(f, a + 4, 24); return (
         <div key={m.id} style={{ opacity: at(f, a, 8) }}>
