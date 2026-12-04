@@ -1,0 +1,212 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-47296401283-1",
+  "topic": "Point Roberts: the US town reached only through Canada",
+  "format": "short",
+  "sentences": [
+    {
+      "text": "To reach the rest of the country, you drive through Canada.",
+      "scene": 0,
+      "claim_ids": [
+        "P1"
+      ]
+    },
+    {
+      "text": "In 1846 the Oregon Treaty put the border on the 49th parallel, and the tip of this peninsula lies south of it.",
+      "scene": 1,
+      "claim_ids": [
+        "P3",
+        "P4"
+      ]
+    },
+    {
+      "text": "Britain asked for Point Roberts to be left to Britain.",
+      "scene": 2,
+      "claim_ids": [
+        "P6"
+      ]
+    },
+    {
+      "text": "Its status has stayed unchanged.",
+      "scene": 3,
+      "claim_ids": [
+        "P7"
+      ]
+    },
+    {
+      "text": "Its only school teaches kindergarten through third grade.",
+      "scene": 4,
+      "claim_ids": [
+        "P8"
+      ]
+    },
+    {
+      "text": "After that, children ride forty minutes through British Columbia.",
+      "scene": 4,
+      "claim_ids": [
+        "P9"
+      ]
+    },
+    {
+      "text": "One line from 1846 still shapes this town.",
+      "scene": 5,
+      "claim_ids": [
+        "P4",
+        "P7"
+      ]
+    },
+    {
+      "text": "Would you move it?",
+      "scene": 5,
+      "claim_ids": [],
+      "allow_no_claim": true,
+      "editorial": "question to the viewer, not a factual claim"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "wiki-point-roberts",
+      "url": "https://en.wikipedia.org/wiki/Point_Roberts,_Washington",
+      "published": "2026-12-04"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "P1",
+      "claim": "Point Roberts is reached from the rest of the United States by traveling 25 mi (40 km) through Canada.",
+      "source_id": "wiki-point-roberts",
+      "source_url": "https://en.wikipedia.org/wiki/Point_Roberts,_Washington",
+      "published": "2026-12-04",
+      "excerpt": "reached from the rest of the United States by traveling 25 mi (40 km) through Canada",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "P3",
+      "claim": "The small area that incorporates Point Roberts is south of the 49th parallel.",
+      "source_id": "wiki-point-roberts",
+      "source_url": "https://en.wikipedia.org/wiki/Point_Roberts,_Washington",
+      "published": "2026-12-04",
+      "excerpt": "the small area that incorporates Point Roberts is south of the 49th parallel",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "P4",
+      "claim": "The 1846 Oregon Treaty set the boundary on the 49th parallel.",
+      "source_id": "wiki-point-roberts",
+      "source_url": "https://en.wikipedia.org/wiki/Point_Roberts,_Washington",
+      "published": "2026-12-04",
+      "excerpt": "the Oregon Treaty",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "P5",
+      "claim": "Acceptance of the 49th parallel as the boundary was concluded without precise knowledge of its effects.",
+      "source_id": "wiki-point-roberts",
+      "source_url": "https://en.wikipedia.org/wiki/Point_Roberts,_Washington",
+      "published": "2026-12-04",
+      "excerpt": "concluded without precise knowledge of its effects",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "P6",
+      "claim": "The British Foreign Office instructed its commissioner to request Point Roberts be left to Britain, because of the great inconvenience it would be to the United States.",
+      "source_id": "wiki-point-roberts",
+      "source_url": "https://en.wikipedia.org/wiki/Point_Roberts,_Washington",
+      "published": "2026-12-04",
+      "excerpt": "request Point Roberts be left to Britain, because of the great inconvenience it would be to the United States",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "P7",
+      "claim": "Its status has remained unchanged.",
+      "source_id": "wiki-point-roberts",
+      "source_url": "https://en.wikipedia.org/wiki/Point_Roberts,_Washington",
+      "published": "2026-12-04",
+      "excerpt": "its status has remained unchanged",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "P8",
+      "claim": "The sole school provides teaching for kindergarten and first through third grades.",
+      "source_id": "wiki-point-roberts",
+      "source_url": "https://en.wikipedia.org/wiki/Point_Roberts,_Washington",
+      "published": "2026-12-04",
+      "excerpt": "provides teaching for kindergarten as well as first through third grades",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "P9",
+      "claim": "From 4th grade onward, American children must take a 40-minute ride through British Columbia.",
+      "source_id": "wiki-point-roberts",
+      "source_url": "https://en.wikipedia.org/wiki/Point_Roberts,_Washington",
+      "published": "2026-12-04",
+      "excerpt": "From 4th grade onward, American children must take a 40-minute ride through British Columbia",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "P10",
+      "claim": "The Canadian border was closed to non-essential travel in March 2020.",
+      "source_id": "wiki-point-roberts",
+      "source_url": "https://en.wikipedia.org/wiki/Point_Roberts,_Washington",
+      "published": "2026-12-04",
+      "excerpt": "The Canadian border was closed to non-essential travel in March 2020",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "P11",
+      "claim": "An emergency grant of US$100,000 from the state government was approved in late June to prevent the grocery store's closure.",
+      "source_id": "wiki-point-roberts",
+      "source_url": "https://en.wikipedia.org/wiki/Point_Roberts,_Washington",
+      "published": "2026-12-04",
+      "excerpt": "An emergency grant of US$100,000 from the state government was approved in late June to prevent its closure.",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "P12",
+      "claim": "Point Roberts has a single grocery store, which threatened to close in July 2021 due to the prolonged travel restrictions.",
+      "source_id": "wiki-point-roberts",
+      "source_url": "https://en.wikipedia.org/wiki/Point_Roberts,_Washington",
+      "published": "2026-12-04",
+      "excerpt": "Point Roberts has a single grocery store / threatened to close in July 2021 due to the prolonged travel restrictions",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    }
+  ],
+  "quality_report": {
+    "approved_by": "not reviewed by the engine critic",
+    "written_by": "written directly on the owner's instruction from fetched sources",
+    "independent_provider": false
+  }
+}
