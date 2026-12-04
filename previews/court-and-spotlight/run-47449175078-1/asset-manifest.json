@@ -1,0 +1,45 @@
+{
+  "note": "One photograph: the Commons image below, illustrative only (it is not a picture of the case). Page captures are of the real Sixth Circuit opinion. Sound effects are CC0 files recorded in sfx-manifest.json. Music is original to this repository.",
+  "photo": {
+    "title": "File:Potter Stewart US Federal Courthouse, Cincinnati, OH (32278864737).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Potter_Stewart_US_Federal_Courthouse,_Cincinnati,_OH_(32278864737).jpg",
+    "author": "Warren LeMay from Cincinnati, OH, United States",
+    "licence": "CC0",
+    "credit_line": "Illustrative image, not of the case · Potter Stewart U.S. Courthouse, Cincinnati · Warren LeMay from Cincinnati, OH, United States, CC0, via Wikimedia Commons"
+  },
+  "pages": [
+    {
+      "key": "p3",
+      "document": "kalshi",
+      "page": "3",
+      "file": "kalshi-p3.jpg"
+    },
+    {
+      "key": "p8",
+      "document": "kalshi",
+      "page": "8",
+      "file": "kalshi-p8.jpg"
+    },
+    {
+      "key": "p9",
+      "document": "kalshi",
+      "page": "9",
+      "file": "kalshi-p9.jpg"
+    },
+    {
+      "key": "p16",
+      "document": "kalshi",
+      "page": "16",
+      "file": "kalshi-p16.jpg"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "ca6-kalshi",
+      "url": "https://www.opn.ca6.uscourts.gov/opinions.pdf/26a0272p-06.pdf",
+      "published": "2026-09-25",
+      "title": "KalshiEX LLC v. Schuler, et al.; KalshiEX LLC v. Orgel, et al., Nos. 26-3196/5235, opinion of the U.S. Court of Appeals for the Sixth Circuit",
+      "licence": "US court opinion, public record"
+    }
+  ]
+}
