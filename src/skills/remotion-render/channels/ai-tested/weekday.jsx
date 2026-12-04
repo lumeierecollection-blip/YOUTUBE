@@ -57,7 +57,7 @@ function Chips({ dur, d, id, title, summary }) {
           <span style={{ fontFamily: MONO, fontWeight: 700, fontSize: 28, color: C.dim }}>{i + 1}</span>
           <span style={{ fontWeight: 800, fontSize: 54, color: ok ? C.good : C.bad }}>{cap(a)}</span>
         </div>); })}
-      <From delay={Math.floor(dur * 0.62)} dy={30} style={abs(70, 1290, 940, 250, { background: C.ink, borderRadius: 28, boxSizing: "border-box", padding: "34px 40px", display: "flex", alignItems: "center", fontFamily: SANS, fontWeight: 800, fontSize: 68, lineHeight: 1.12, color: "#fff" })}>{summary}</From>
+      <From delay={Math.floor(dur * 0.62)} dy={30} style={abs(70, 1290, 940, 250, { background: C.ink, borderRadius: 28, boxSizing: "border-box", padding: "34px 40px", display: "flex", alignItems: "center", fontFamily: SANS, fontWeight: 800, fontSize: 64, lineHeight: 1.12, color: "#fff" })}><div>{summary}</div></From>
     </Scene>
   );
 }
