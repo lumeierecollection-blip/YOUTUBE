@@ -1,0 +1,15 @@
+{
+  "statsbomb": {
+    "required": "credit StatsBomb and show the StatsBomb logo",
+    "logo_source": "https://github.com/statsbomb/open-data/tree/master/img",
+    "shown": "on every scene (attribution bar) and in the description",
+    "repo": "https://github.com/statsbomb/open-data"
+  },
+  "photographs": [],
+  "data_classes": {
+    "event_data_derived": "every number, computed from StatsBomb events",
+    "model_values": "expected goals is StatsBomb's model",
+    "schematic": "formation rows are drawn from the recorded shape code, not from player positions",
+    "video_derived_estimates": "none used"
+  }
+}
