@@ -1,0 +1,115 @@
+{
+  "measured_wpm": 170.5,
+  "voice": "gemini:Sadaltager",
+  "sentences": [
+    {
+      "text": "We asked four AI models what day of the week 4 July 2019 was, ten times each.",
+      "scene": 0,
+      "claim_ids": [
+        "design"
+      ]
+    },
+    {
+      "text": "GPT-OSS 120B was right ten times.",
+      "scene": 1,
+      "claim_ids": [
+        "s120"
+      ]
+    },
+    {
+      "text": "GPT-OSS 20B, eight.",
+      "scene": 1,
+      "claim_ids": [
+        "s20"
+      ]
+    },
+    {
+      "text": "Qwen, two.",
+      "scene": 1,
+      "claim_ids": [
+        "sq"
+      ]
+    },
+    {
+      "text": "Allam, none.",
+      "scene": 1,
+      "claim_ids": [
+        "sa"
+      ]
+    },
+    {
+      "text": "Qwen gave five different answers.",
+      "scene": 2,
+      "claim_ids": [
+        "qwen5"
+      ]
+    },
+    {
+      "text": "Allam said Sunday eight times and Saturday twice.",
+      "scene": 3,
+      "claim_ids": [
+        "allam"
+      ]
+    },
+    {
+      "text": "The 120B model scored seventy out of seventy.",
+      "scene": 4,
+      "claim_ids": [
+        "tot120"
+      ]
+    },
+    {
+      "text": "Qwen got twenty-nine.",
+      "scene": 4,
+      "claim_ids": [
+        "totq"
+      ]
+    },
+    {
+      "text": "Allam got six.",
+      "scene": 4,
+      "claim_ids": [
+        "tota"
+      ]
+    },
+    {
+      "text": "That is one run, on Groq, with default settings.",
+      "scene": 5,
+      "claim_ids": [
+        "limit"
+      ]
+    },
+    {
+      "text": "A sample, not a ranking.",
+      "scene": 5,
+      "claim_ids": [
+        "limit"
+      ]
+    },
+    {
+      "text": "What should we ask next?",
+      "scene": 5,
+      "claim_ids": [],
+      "allow_no_claim": true,
+      "editorial": "closing question and wording of the limit, drawn from the run's stated limits"
+    }
+  ],
+  "words": 76,
+  "estimated_seconds": 30.8,
+  "inside_window": true,
+  "kept": [
+    "hook",
+    "r120",
+    "r20",
+    "rq",
+    "ra",
+    "qwen",
+    "allam",
+    "t120",
+    "tq",
+    "ta",
+    "limit",
+    "sample",
+    "ask"
+  ]
+}
