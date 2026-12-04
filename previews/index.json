@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-04T12:57:31.491Z",
+  "rebuilt_at": "2026-12-04T12:58:36.244Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -118,21 +118,21 @@
     {
       "key": "hidden-past",
       "agent": "agent-hidden-past",
-      "stage": "finished",
+      "stage": "render_complete",
       "status": "ok",
-      "at": "2026-12-04T12:57:31.064Z",
-      "branch": "preview/hidden-past-point-roberts",
+      "at": "2026-12-04T12:58:35.027Z",
+      "branch": "preview/hidden-past-northwest-angle",
       "commit": "dff583bb",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47335697180#artifacts)",
-      "sheet": "[contact-sheet.jpg](hidden-past/run-47335697180-1/contact-sheet.jpg)",
-      "scenes": "[scene-s1.jpg](hidden-past/run-47335697180-1/scene-s1.jpg) [scene-s2.jpg](hidden-past/run-47335697180-1/scene-s2.jpg) [scene-s3.jpg](hidden-past/run-47335697180-1/scene-s3.jpg) [scene-s4.jpg](hidden-past/run-47335697180-1/scene-s4.jpg)",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47335696105#artifacts)",
+      "sheet": "",
+      "scenes": "",
       "voice": "",
       "script": "",
-      "plan": "[scene-plan.json](hidden-past/run-47335697180-1/scene-plan.json)",
-      "qa": "[qa-report.json](hidden-past/run-47335697180-1/qa-report.json)",
+      "plan": "[scene-plan.json](hidden-past/run-47335696105-1/scene-plan.json)",
+      "qa": "",
       "blocker": "",
-      "lastOk": "2026-12-04T12:57:31.064Z",
-      "run": "run-47335697180-1"
+      "lastOk": "2026-12-04T12:58:35.027Z",
+      "run": "run-47335696105-1"
     },
     {
       "key": "red-space-facts",
