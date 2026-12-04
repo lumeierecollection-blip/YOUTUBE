@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-04T07:33:46.860Z",
+  "rebuilt_at": "2026-12-04T07:34:45.100Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -156,21 +156,21 @@
     {
       "key": "rival-lines",
       "agent": "agent-rival-lines",
-      "stage": "visual_complete",
-      "status": "ok",
-      "at": "2026-12-04T07:33:46.530Z",
-      "branch": "preview/rival-lines-netherlands-argentina",
+      "stage": "started",
+      "status": "running",
+      "at": "2026-12-04T07:33:58.098Z",
+      "branch": "preview/rival-lines-japan-spain",
       "commit": "6aa485e7",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47289791080#artifacts)",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47289797867#artifacts)",
       "sheet": "",
       "scenes": "",
       "voice": "",
       "script": "",
-      "plan": "[scene-plan.json](rival-lines/run-47289791080-1/scene-plan.json)",
+      "plan": "",
       "qa": "",
       "blocker": "",
       "lastOk": "2026-12-04T07:33:46.530Z",
-      "run": "run-47289791080-1"
+      "run": "run-47289797867-1"
     }
   ]
 }
