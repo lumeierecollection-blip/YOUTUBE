@@ -1,0 +1,742 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "treatment": "payoff-first amount",
+      "objective": "State the sum and what it attaches to on frame one",
+      "d": {
+        "kicker": "Live Nation · DOJ term sheet",
+        "big": [
+          "$5",
+          "MILLION"
+        ],
+        "sub": [
+          "the penalty for",
+          "a violation"
+        ],
+        "status": "official",
+        "source": "Settlement term sheet, Doc. 1171-1"
+      },
+      "from": 0,
+      "to": 158,
+      "start_s": 0,
+      "end_s": 5.266666666666667
+    },
+    {
+      "id": "s2",
+      "kind": "page",
+      "treatment": "primary page, penalty and term highlighted",
+      "objective": "Show the penalty line on the real term sheet",
+      "d": {
+        "kicker": "The clause",
+        "status": "official",
+        "page": "p5",
+        "crop": {
+          "x": 40,
+          "y": 549,
+          "w": 900,
+          "h": 440
+        },
+        "marks": [
+          {
+            "rects": [
+              {
+                "page": 5,
+                "x": 366,
+                "y": 803,
+                "w": 227,
+                "h": 17
+              },
+              {
+                "page": 5,
+                "x": 620,
+                "y": 802,
+                "w": 194,
+                "h": 15
+              }
+            ],
+            "from": 14
+          },
+          {
+            "rects": [
+              {
+                "page": 5,
+                "x": 308,
+                "y": 717,
+                "w": 360,
+                "h": 18
+              }
+            ],
+            "from": 70
+          }
+        ],
+        "call": {
+          "text": "Defendants agree to a penalty of $5 million for a violation of the consent decree.",
+          "by": "Settlement term sheet, as filed"
+        },
+        "source": "Settlement term sheet, Doc. 1171-1, page 5"
+      },
+      "from": 158,
+      "to": 449,
+      "start_s": 5.266666666666667,
+      "end_s": 14.966666666666667
+    },
+    {
+      "id": "s3",
+      "kind": "page",
+      "treatment": "primary page, fee cap highlighted",
+      "objective": "Show the 15% service fee cap on the real term sheet",
+      "d": {
+        "kicker": "Another term",
+        "status": "official",
+        "page": "p3",
+        "crop": {
+          "x": 40,
+          "y": 560,
+          "w": 900,
+          "h": 440
+        },
+        "marks": [
+          {
+            "rects": [
+              {
+                "page": 3,
+                "x": 232,
+                "y": 759,
+                "w": 420,
+                "h": 20
+              },
+              {
+                "page": 3,
+                "x": 389,
+                "y": 787,
+                "w": 56,
+                "h": 13
+              }
+            ],
+            "from": 14
+          }
+        ],
+        "call": {
+          "text": "Ticketmaster will cap its service fees in Amphitheaters that Live Nation owns, operates or controls at 15%.",
+          "by": "Settlement term sheet, as filed"
+        },
+        "source": "Settlement term sheet, Doc. 1171-1, page 3"
+      },
+      "from": 449,
+      "to": 669,
+      "start_s": 14.966666666666667,
+      "end_s": 22.3
+    },
+    {
+      "id": "s4",
+      "kind": "close",
+      "treatment": "ledger over Live Nation's own filing",
+      "objective": "Keep the jury finding, the company's position and the pending approval apart",
+      "d": {
+        "kicker": "What else is on record",
+        "rows": [
+          [
+            "finding",
+            "Jury, 15 April 2026",
+            "Violated federal and state antitrust laws, says the New York Attorney General."
+          ],
+          [
+            "official",
+            "Live Nation's own filing",
+            "Calls the verdict legally infirm in a number of respects. A judge must approve the settlement."
+          ]
+        ],
+        "page": "q32",
+        "crop": {
+          "x": 40,
+          "y": 435,
+          "w": 900,
+          "h": 440
+        },
+        "marks": [
+          {
+            "rects": [
+              {
+                "page": 32,
+                "x": 397,
+                "y": 537,
+                "w": 347,
+                "h": 15
+              }
+            ],
+            "from": 40
+          },
+          {
+            "rects": [
+              {
+                "page": 32,
+                "x": 497,
+                "y": 758,
+                "w": 239,
+                "h": 15
+              }
+            ],
+            "from": 80
+          }
+        ],
+        "source": "Live Nation Form 10-Q, note 6, quarter ended 30 Sept 2026"
+      },
+      "from": 669,
+      "to": 1111,
+      "start_s": 22.3,
+      "end_s": 37.03333333333333
+    }
+  ],
+  "captions": [
+    {
+      "text": "A Live Nation settlement puts",
+      "from": 0,
+      "to": 53,
+      "words": [
+        {
+          "text": "A",
+          "from": 0
+        },
+        {
+          "text": "Live",
+          "from": 10
+        },
+        {
+          "text": "Nation",
+          "from": 17
+        },
+        {
+          "text": "settlement",
+          "from": 25
+        },
+        {
+          "text": "puts",
+          "from": 41
+        }
+      ]
+    },
+    {
+      "text": "a price on breaking it",
+      "from": 53,
+      "to": 99,
+      "words": [
+        {
+          "text": "a",
+          "from": 53
+        },
+        {
+          "text": "price",
+          "from": 58
+        },
+        {
+          "text": "on",
+          "from": 67
+        },
+        {
+          "text": "breaking",
+          "from": 76
+        },
+        {
+          "text": "it",
+          "from": 88
+        }
+      ]
+    },
+    {
+      "text": "five million dollars",
+      "from": 104,
+      "to": 147,
+      "words": [
+        {
+          "text": "five",
+          "from": 104
+        },
+        {
+          "text": "million",
+          "from": 118
+        },
+        {
+          "text": "dollars",
+          "from": 130
+        }
+      ]
+    },
+    {
+      "text": "The term sheet says defendants",
+      "from": 158,
+      "to": 203,
+      "words": [
+        {
+          "text": "The",
+          "from": 158
+        },
+        {
+          "text": "term",
+          "from": 169
+        },
+        {
+          "text": "sheet",
+          "from": 175
+        },
+        {
+          "text": "says",
+          "from": 183
+        },
+        {
+          "text": "defendants",
+          "from": 192
+        }
+      ]
+    },
+    {
+      "text": "agree to a penalty of",
+      "from": 203,
+      "to": 249,
+      "words": [
+        {
+          "text": "agree",
+          "from": 203
+        },
+        {
+          "text": "to",
+          "from": 217
+        },
+        {
+          "text": "a",
+          "from": 224
+        },
+        {
+          "text": "penalty",
+          "from": 227
+        },
+        {
+          "text": "of",
+          "from": 240
+        }
+      ]
+    },
+    {
+      "text": "five million dollars for a",
+      "from": 249,
+      "to": 295,
+      "words": [
+        {
+          "text": "five",
+          "from": 249
+        },
+        {
+          "text": "million",
+          "from": 262
+        },
+        {
+          "text": "dollars",
+          "from": 274
+        },
+        {
+          "text": "for",
+          "from": 274
+        },
+        {
+          "text": "a",
+          "from": 293
+        }
+      ]
+    },
+    {
+      "text": "violation of the consent decree",
+      "from": 295,
+      "to": 341,
+      "words": [
+        {
+          "text": "violation",
+          "from": 295
+        },
+        {
+          "text": "of",
+          "from": 307
+        },
+        {
+          "text": "the",
+          "from": 317
+        },
+        {
+          "text": "consent",
+          "from": 320
+        },
+        {
+          "text": "decree",
+          "from": 328
+        }
+      ]
+    },
+    {
+      "text": "The decree would remain in",
+      "from": 359,
+      "to": 391,
+      "words": [
+        {
+          "text": "The",
+          "from": 359
+        },
+        {
+          "text": "decree",
+          "from": 361
+        },
+        {
+          "text": "would",
+          "from": 368
+        },
+        {
+          "text": "remain",
+          "from": 375
+        },
+        {
+          "text": "in",
+          "from": 384
+        }
+      ]
+    },
+    {
+      "text": "force for eight years",
+      "from": 391,
+      "to": 430,
+      "words": [
+        {
+          "text": "force",
+          "from": 391
+        },
+        {
+          "text": "for",
+          "from": 398
+        },
+        {
+          "text": "eight",
+          "from": 405
+        },
+        {
+          "text": "years",
+          "from": 414
+        }
+      ]
+    },
+    {
+      "text": "Ticketmaster would cap its service",
+      "from": 449,
+      "to": 496,
+      "words": [
+        {
+          "text": "Ticketmaster",
+          "from": 449
+        },
+        {
+          "text": "would",
+          "from": 463
+        },
+        {
+          "text": "cap",
+          "from": 473
+        },
+        {
+          "text": "its",
+          "from": 482
+        },
+        {
+          "text": "service",
+          "from": 487
+        }
+      ]
+    },
+    {
+      "text": "fees at fifteen percent in",
+      "from": 496,
+      "to": 551,
+      "words": [
+        {
+          "text": "fees",
+          "from": 496
+        },
+        {
+          "text": "at",
+          "from": 505
+        },
+        {
+          "text": "fifteen",
+          "from": 513
+        },
+        {
+          "text": "percent",
+          "from": 523
+        },
+        {
+          "text": "in",
+          "from": 544
+        }
+      ]
+    },
+    {
+      "text": "amphitheaters Live Nation owns operates",
+      "from": 551,
+      "to": 617,
+      "words": [
+        {
+          "text": "amphitheaters",
+          "from": 551
+        },
+        {
+          "text": "Live",
+          "from": 571
+        },
+        {
+          "text": "Nation",
+          "from": 577
+        },
+        {
+          "text": "owns",
+          "from": 584
+        },
+        {
+          "text": "operates",
+          "from": 607
+        }
+      ]
+    },
+    {
+      "text": "or controls",
+      "from": 625,
+      "to": 639,
+      "words": [
+        {
+          "text": "or",
+          "from": 625
+        },
+        {
+          "text": "controls",
+          "from": 627
+        }
+      ]
+    },
+    {
+      "text": "Separately New York's Attorney General",
+      "from": 669,
+      "to": 723,
+      "words": [
+        {
+          "text": "Separately",
+          "from": 669
+        },
+        {
+          "text": "New",
+          "from": 689
+        },
+        {
+          "text": "York's",
+          "from": 694
+        },
+        {
+          "text": "Attorney",
+          "from": 704
+        },
+        {
+          "text": "General",
+          "from": 710
+        }
+      ]
+    },
+    {
+      "text": "says a jury found Live",
+      "from": 723,
+      "to": 764,
+      "words": [
+        {
+          "text": "says",
+          "from": 723
+        },
+        {
+          "text": "a",
+          "from": 731
+        },
+        {
+          "text": "jury",
+          "from": 735
+        },
+        {
+          "text": "found",
+          "from": 742
+        },
+        {
+          "text": "Live",
+          "from": 755
+        }
+      ]
+    },
+    {
+      "text": "Nation and Ticketmaster violated antitrust",
+      "from": 764,
+      "to": 832,
+      "words": [
+        {
+          "text": "Nation",
+          "from": 764
+        },
+        {
+          "text": "and",
+          "from": 777
+        },
+        {
+          "text": "Ticketmaster",
+          "from": 783
+        },
+        {
+          "text": "violated",
+          "from": 798
+        },
+        {
+          "text": "antitrust",
+          "from": 812
+        }
+      ]
+    },
+    {
+      "text": "laws Live Nation's own filing",
+      "from": 832,
+      "to": 902,
+      "words": [
+        {
+          "text": "laws",
+          "from": 832
+        },
+        {
+          "text": "Live",
+          "from": 851
+        },
+        {
+          "text": "Nation's",
+          "from": 875
+        },
+        {
+          "text": "own",
+          "from": 887
+        },
+        {
+          "text": "filing",
+          "from": 893
+        }
+      ]
+    },
+    {
+      "text": "says that verdict is legally",
+      "from": 902,
+      "to": 949,
+      "words": [
+        {
+          "text": "says",
+          "from": 902
+        },
+        {
+          "text": "that",
+          "from": 914
+        },
+        {
+          "text": "verdict",
+          "from": 922
+        },
+        {
+          "text": "is",
+          "from": 929
+        },
+        {
+          "text": "legally",
+          "from": 937
+        }
+      ]
+    },
+    {
+      "text": "infirm in a number of",
+      "from": 949,
+      "to": 997,
+      "words": [
+        {
+          "text": "infirm",
+          "from": 949
+        },
+        {
+          "text": "in",
+          "from": 971
+        },
+        {
+          "text": "a",
+          "from": 978
+        },
+        {
+          "text": "number",
+          "from": 980
+        },
+        {
+          "text": "of",
+          "from": 993
+        }
+      ]
+    },
+    {
+      "text": "respects",
+      "from": 997,
+      "to": 1010,
+      "words": [
+        {
+          "text": "respects",
+          "from": 997
+        }
+      ]
+    },
+    {
+      "text": "And a judge must still",
+      "from": 1028,
+      "to": 1059,
+      "words": [
+        {
+          "text": "And",
+          "from": 1028
+        },
+        {
+          "text": "a",
+          "from": 1031
+        },
+        {
+          "text": "judge",
+          "from": 1034
+        },
+        {
+          "text": "must",
+          "from": 1041
+        },
+        {
+          "text": "still",
+          "from": 1049
+        }
+      ]
+    },
+    {
+      "text": "approve the settlement",
+      "from": 1059,
+      "to": 1086,
+      "words": [
+        {
+          "text": "approve",
+          "from": 1059
+        },
+        {
+          "text": "the",
+          "from": 1066
+        },
+        {
+          "text": "settlement",
+          "from": 1073
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 1111,
+  "duration_s": 37.03333333333333
+}
