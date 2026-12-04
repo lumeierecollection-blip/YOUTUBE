@@ -155,6 +155,8 @@ function fixedResult(SENTENCES, claims, topic, key, blueprint) {
 
 export default async function preview({ key, runId, outDir, tools, entry }) {
   if (/hans/.test(process.env.GITHUB_REF_NAME || "")) return (await import("./vox-hans-preview.mjs")).default({ key, runId, tools });
+  const satStory = (process.env.GITHUB_REF_NAME || "").match(/northwest-angle|point-roberts/)?.[0];
+  if (satStory) return (await import("./sat-short-preview.mjs")).default({ key, runId, tools, story: satStory });
   if (/zimmermann/.test(process.env.GITHUB_REF_NAME || "")) return (await import("./vox-zim-preview.mjs")).default({ key, runId, tools });
   if (/capone/.test(process.env.GITHUB_REF_NAME || "")) return (await import("./vox-capone-preview.mjs")).default({ key, runId, tools });
   if (/crime/.test(process.env.GITHUB_REF_NAME || "") && /beats/.test(process.env.GITHUB_REF_NAME || "")) return (await import("./vox-crime-preview.mjs")).default({ key, runId, tools });

@@ -91,10 +91,12 @@ export function GeoMap({ views, base = "s2", terrain = 1.4, hillshade = true, gr
       if (f.outline) map.setPaintProperty(`fo-${f.id}`, "line-opacity", fade(frame, f.from, f.dur, f.to));
     }
     for (const l of lines) map.getSource(`l-${l.id}`).setData(lineFeature(l.coords, interpolate(frame, [l.from || 0, (l.from || 0) + (l.dur || 30)], [0, 1], { ...clampOpt, easing: ease })));
+    // optional l.to: the line fades out by that frame (a scene-only guide line); lines without it stay, as before
+    for (const l of lines) if (l.to != null) { const o = interpolate(frame, [l.to - 8, l.to], [1, 0], clampOpt); map.setPaintProperty(`l-${l.id}`, "line-opacity", o); if (map.getLayer(`lc-${l.id}`)) map.setPaintProperty(`lc-${l.id}`, "line-opacity", o); }
     map.jumpTo({ center: cam.center, zoom: cam.zoom, pitch: cam.pitch || 0, bearing: cam.bearing || 0 });
     settled(map, () => {
       const P = (at) => { const p = map.project(at); return [p.x, p.y]; };
-      setProj({ frame, pts: labels.map((l) => P(l.at)), dots: points.map((p) => P(p.at)), heads: lines.filter((l) => l.arrow).map((l) => { const c = lineFeature(l.coords, interpolate(frame, [l.from || 0, (l.from || 0) + (l.dur || 30)], [0, 1], { ...clampOpt, easing: ease })).geometry.coordinates; const a = P(c[Math.max(0, c.length - 2)]), b = P(c[c.length - 1]); return { x: b[0], y: b[1], ang: Math.atan2(b[1] - a[1], b[0] - a[0]), color: l.color, on: frame > (l.from || 0) + 2, w: l.width || 6 }; }) });
+      setProj({ frame, pts: labels.map((l) => P(l.at)), dots: points.map((p) => P(p.at)), heads: lines.filter((l) => l.arrow).map((l) => { const c = lineFeature(l.coords, interpolate(frame, [l.from || 0, (l.from || 0) + (l.dur || 30)], [0, 1], { ...clampOpt, easing: ease })).geometry.coordinates; const a = P(c[Math.max(0, c.length - 2)]), b = P(c[c.length - 1]); return { x: b[0], y: b[1], ang: Math.atan2(b[1] - a[1], b[0] - a[0]), color: l.color, on: frame > (l.from || 0) + 2 && (l.to == null || frame < l.to), w: l.width || 6 }; }) });
       continueRender(h);
     });
     map.triggerRepaint();
