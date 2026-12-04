@@ -1,0 +1,64 @@
+{
+  "channel": "court-and-spotlight",
+  "production_run": "run-47422332762-1",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "Twenty-two percent is the number that now caps college athlete pay.",
+      "main_point": "State the number and what it caps on frame one",
+      "visual_objective": "State the number and what it caps on frame one",
+      "treatment": "payoff-first number",
+      "background": "white",
+      "skill": "remotion",
+      "claim_ids": [
+        "C2"
+      ],
+      "start_s": 0,
+      "end_s": 4.966666666666667
+    },
+    {
+      "scene_id": "s2",
+      "narration": "On the sixth of June 2025, a federal judge approved the House settlement. The College Sports Commission says schools can share up to twenty-two percent of the average revenue among schools in five power conferences. That revenue comes from media rights, ticket sales and sponsorships.",
+      "main_point": "Show the CSC's own cap wording",
+      "visual_objective": "Show the CSC's own cap wording",
+      "treatment": "source card, cap wording highlighted",
+      "background": "white",
+      "skill": "remotion",
+      "claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "start_s": 4.966666666666667,
+      "end_s": 22.1
+    },
+    {
+      "scene_id": "s3",
+      "narration": "The cap rises four percent a year for three years, then gets a full recalculation.",
+      "main_point": "Show how the cap moves",
+      "visual_objective": "Show how the cap moves",
+      "treatment": "source card, annual increase highlighted",
+      "background": "white",
+      "skill": "remotion",
+      "claim_ids": [
+        "C3"
+      ],
+      "start_s": 22.1,
+      "end_s": 27.066666666666666
+    },
+    {
+      "scene_id": "s4",
+      "narration": "For 2026 to 27, the commission estimates about twenty-one point three million dollars per school. The final figure is still to be confirmed.",
+      "main_point": "State the estimate and that it is not final",
+      "visual_objective": "State the estimate and that it is not final",
+      "treatment": "estimate and its limit",
+      "background": "white",
+      "skill": "remotion",
+      "claim_ids": [
+        "C4"
+      ],
+      "start_s": 27.066666666666666,
+      "end_s": 36.266666666666666
+    }
+  ]
+}

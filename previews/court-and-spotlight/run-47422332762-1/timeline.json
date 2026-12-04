@@ -1,0 +1,636 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "treatment": "payoff-first number",
+      "objective": "State the number and what it caps on frame one",
+      "d": {
+        "kicker": "House settlement · revenue cap",
+        "big": [
+          "22%"
+        ],
+        "size": 330,
+        "sub": [
+          "of average revenue",
+          "is the most a school",
+          "can share"
+        ],
+        "status": "official",
+        "source": "College Sports Commission, About the House Settlement"
+      },
+      "from": 0,
+      "to": 149,
+      "start_s": 0,
+      "end_s": 4.966666666666667
+    },
+    {
+      "id": "s2",
+      "kind": "card",
+      "treatment": "source card, cap wording highlighted",
+      "objective": "Show the CSC's own cap wording",
+      "d": {
+        "kicker": "How the cap is defined",
+        "status": "official",
+        "source": "College Sports Commission",
+        "meta": "College Sports Commission, About the House Settlement",
+        "text": "Each year, schools can share with student-athletes up to 22% of the average revenue among schools in the ACC, Big Ten, Big 12, Pac-12, and SEC from media rights, ticket sales and sponsorships",
+        "hl": [
+          "up to 22% of the average revenue",
+          "media rights, ticket sales and sponsorships"
+        ],
+        "foot": [
+          "Approved by the court",
+          "on 6 June 2025."
+        ],
+        "size": 46
+      },
+      "from": 149,
+      "to": 663,
+      "start_s": 4.966666666666667,
+      "end_s": 22.1
+    },
+    {
+      "id": "s3",
+      "kind": "card",
+      "treatment": "source card, annual increase highlighted",
+      "objective": "Show how the cap moves",
+      "d": {
+        "kicker": "How it moves",
+        "status": "official",
+        "source": "College Sports Commission",
+        "meta": "College Sports Commission, About the House Settlement",
+        "text": "the cap will increase by 4% each year for the first three years, with a full recalculation planned in Year 4",
+        "hl": [
+          "increase by 4% each year",
+          "full recalculation planned in Year 4"
+        ],
+        "size": 58
+      },
+      "from": 663,
+      "to": 812,
+      "start_s": 22.1,
+      "end_s": 27.066666666666666
+    },
+    {
+      "id": "s4",
+      "kind": "close",
+      "treatment": "estimate and its limit",
+      "objective": "State the estimate and that it is not final",
+      "d": {
+        "kicker": "The estimate for 2026-27",
+        "rows": [
+          [
+            "official",
+            "Estimated cap, per school",
+            "Up to approximately $21.3 million for 2026-27."
+          ],
+          [
+            "fact",
+            "Not final",
+            "The commission says the final cap figure will be confirmed during the academic year."
+          ]
+        ],
+        "source": "College Sports Commission, About the House Settlement"
+      },
+      "from": 812,
+      "to": 1088,
+      "start_s": 27.066666666666666,
+      "end_s": 36.266666666666666
+    }
+  ],
+  "captions": [
+    {
+      "text": "Twenty-two percent is the number",
+      "from": 0,
+      "to": 62,
+      "words": [
+        {
+          "text": "Twenty-two",
+          "from": 0
+        },
+        {
+          "text": "percent",
+          "from": 17
+        },
+        {
+          "text": "is",
+          "from": 38
+        },
+        {
+          "text": "the",
+          "from": 49
+        },
+        {
+          "text": "number",
+          "from": 53
+        }
+      ]
+    },
+    {
+      "text": "that now caps college athlete",
+      "from": 62,
+      "to": 120,
+      "words": [
+        {
+          "text": "that",
+          "from": 62
+        },
+        {
+          "text": "now",
+          "from": 67
+        },
+        {
+          "text": "caps",
+          "from": 76
+        },
+        {
+          "text": "college",
+          "from": 90
+        },
+        {
+          "text": "athlete",
+          "from": 105
+        }
+      ]
+    },
+    {
+      "text": "pay",
+      "from": 120,
+      "to": 131,
+      "words": [
+        {
+          "text": "pay",
+          "from": 120
+        }
+      ]
+    },
+    {
+      "text": "On the sixth of June",
+      "from": 149,
+      "to": 173,
+      "words": [
+        {
+          "text": "On",
+          "from": 149
+        },
+        {
+          "text": "the",
+          "from": 149
+        },
+        {
+          "text": "sixth",
+          "from": 152
+        },
+        {
+          "text": "of",
+          "from": 166
+        },
+        {
+          "text": "June",
+          "from": 166
+        }
+      ]
+    },
+    {
+      "text": "2025 a federal judge approved",
+      "from": 173,
+      "to": 243,
+      "words": [
+        {
+          "text": "2025",
+          "from": 173
+        },
+        {
+          "text": "a",
+          "from": 208
+        },
+        {
+          "text": "federal",
+          "from": 209
+        },
+        {
+          "text": "judge",
+          "from": 216
+        },
+        {
+          "text": "approved",
+          "from": 228
+        }
+      ]
+    },
+    {
+      "text": "the House settlement",
+      "from": 243,
+      "to": 276,
+      "words": [
+        {
+          "text": "the",
+          "from": 243
+        },
+        {
+          "text": "House",
+          "from": 257
+        },
+        {
+          "text": "settlement",
+          "from": 263
+        }
+      ]
+    },
+    {
+      "text": "The College Sports Commission says",
+      "from": 298,
+      "to": 344,
+      "words": [
+        {
+          "text": "The",
+          "from": 298
+        },
+        {
+          "text": "College",
+          "from": 300
+        },
+        {
+          "text": "Sports",
+          "from": 308
+        },
+        {
+          "text": "Commission",
+          "from": 320
+        },
+        {
+          "text": "says",
+          "from": 329
+        }
+      ]
+    },
+    {
+      "text": "schools can share up to",
+      "from": 344,
+      "to": 379,
+      "words": [
+        {
+          "text": "schools",
+          "from": 344
+        },
+        {
+          "text": "can",
+          "from": 353
+        },
+        {
+          "text": "share",
+          "from": 362
+        },
+        {
+          "text": "up",
+          "from": 370
+        },
+        {
+          "text": "to",
+          "from": 375
+        }
+      ]
+    },
+    {
+      "text": "twenty-two percent of the average",
+      "from": 379,
+      "to": 428,
+      "words": [
+        {
+          "text": "twenty-two",
+          "from": 379
+        },
+        {
+          "text": "percent",
+          "from": 392
+        },
+        {
+          "text": "of",
+          "from": 410
+        },
+        {
+          "text": "the",
+          "from": 416
+        },
+        {
+          "text": "average",
+          "from": 419
+        }
+      ]
+    },
+    {
+      "text": "revenue among schools in five",
+      "from": 428,
+      "to": 490,
+      "words": [
+        {
+          "text": "revenue",
+          "from": 428
+        },
+        {
+          "text": "among",
+          "from": 445
+        },
+        {
+          "text": "schools",
+          "from": 458
+        },
+        {
+          "text": "in",
+          "from": 470
+        },
+        {
+          "text": "five",
+          "from": 478
+        }
+      ]
+    },
+    {
+      "text": "power conferences",
+      "from": 490,
+      "to": 520,
+      "words": [
+        {
+          "text": "power",
+          "from": 490
+        },
+        {
+          "text": "conferences",
+          "from": 500
+        }
+      ]
+    },
+    {
+      "text": "That revenue comes from media",
+      "from": 541,
+      "to": 579,
+      "words": [
+        {
+          "text": "That",
+          "from": 541
+        },
+        {
+          "text": "revenue",
+          "from": 546
+        },
+        {
+          "text": "comes",
+          "from": 555
+        },
+        {
+          "text": "from",
+          "from": 564
+        },
+        {
+          "text": "media",
+          "from": 570
+        }
+      ]
+    },
+    {
+      "text": "rights ticket sales",
+      "from": 579,
+      "to": 616,
+      "words": [
+        {
+          "text": "rights",
+          "from": 579
+        },
+        {
+          "text": "ticket",
+          "from": 599
+        },
+        {
+          "text": "sales",
+          "from": 604
+        }
+      ]
+    },
+    {
+      "text": "and sponsorships",
+      "from": 623,
+      "to": 647,
+      "words": [
+        {
+          "text": "and",
+          "from": 623
+        },
+        {
+          "text": "sponsorships",
+          "from": 625
+        }
+      ]
+    },
+    {
+      "text": "The cap rises four percent",
+      "from": 663,
+      "to": 709,
+      "words": [
+        {
+          "text": "The",
+          "from": 663
+        },
+        {
+          "text": "cap",
+          "from": 670
+        },
+        {
+          "text": "rises",
+          "from": 676
+        },
+        {
+          "text": "four",
+          "from": 686
+        },
+        {
+          "text": "percent",
+          "from": 697
+        }
+      ]
+    },
+    {
+      "text": "a year for three years",
+      "from": 709,
+      "to": 747,
+      "words": [
+        {
+          "text": "a",
+          "from": 709
+        },
+        {
+          "text": "year",
+          "from": 713
+        },
+        {
+          "text": "for",
+          "from": 718
+        },
+        {
+          "text": "three",
+          "from": 724
+        },
+        {
+          "text": "years",
+          "from": 731
+        }
+      ]
+    },
+    {
+      "text": "then gets a full recalculation",
+      "from": 754,
+      "to": 805,
+      "words": [
+        {
+          "text": "then",
+          "from": 754
+        },
+        {
+          "text": "gets",
+          "from": 759
+        },
+        {
+          "text": "a",
+          "from": 764
+        },
+        {
+          "text": "full",
+          "from": 769
+        },
+        {
+          "text": "recalculation",
+          "from": 777
+        }
+      ]
+    },
+    {
+      "text": "For 2026 to 27 the",
+      "from": 812,
+      "to": 881,
+      "words": [
+        {
+          "text": "For",
+          "from": 812
+        },
+        {
+          "text": "2026",
+          "from": 823
+        },
+        {
+          "text": "to",
+          "from": 839
+        },
+        {
+          "text": "27",
+          "from": 851
+        },
+        {
+          "text": "the",
+          "from": 875
+        }
+      ]
+    },
+    {
+      "text": "commission estimates about twenty-one point",
+      "from": 881,
+      "to": 941,
+      "words": [
+        {
+          "text": "commission",
+          "from": 881
+        },
+        {
+          "text": "estimates",
+          "from": 887
+        },
+        {
+          "text": "about",
+          "from": 899
+        },
+        {
+          "text": "twenty-one",
+          "from": 913
+        },
+        {
+          "text": "point",
+          "from": 932
+        }
+      ]
+    },
+    {
+      "text": "three million dollars per school",
+      "from": 941,
+      "to": 995,
+      "words": [
+        {
+          "text": "three",
+          "from": 941
+        },
+        {
+          "text": "million",
+          "from": 950
+        },
+        {
+          "text": "dollars",
+          "from": 963
+        },
+        {
+          "text": "per",
+          "from": 963
+        },
+        {
+          "text": "school",
+          "from": 984
+        }
+      ]
+    },
+    {
+      "text": "The final figure is still",
+      "from": 1006,
+      "to": 1041,
+      "words": [
+        {
+          "text": "The",
+          "from": 1006
+        },
+        {
+          "text": "final",
+          "from": 1009
+        },
+        {
+          "text": "figure",
+          "from": 1015
+        },
+        {
+          "text": "is",
+          "from": 1025
+        },
+        {
+          "text": "still",
+          "from": 1033
+        }
+      ]
+    },
+    {
+      "text": "to be confirmed",
+      "from": 1041,
+      "to": 1058,
+      "words": [
+        {
+          "text": "to",
+          "from": 1041
+        },
+        {
+          "text": "be",
+          "from": 1045
+        },
+        {
+          "text": "confirmed",
+          "from": 1048
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 1088,
+  "duration_s": 36.266666666666666
+}
