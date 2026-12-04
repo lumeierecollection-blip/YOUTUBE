@@ -255,7 +255,7 @@ jobs:
           CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
           REMOTION_CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
           EDITOR_ENGINE: "1"
-          RENDER_CONCURRENCY: "2"
+          RENDER_CONCURRENCY: "4"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}

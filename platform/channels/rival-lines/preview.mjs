@@ -64,7 +64,7 @@ async function tacticShort({ key, runId, tools }, branch) {
   const { scenes, sentences } = compactScenes({ scenes: story.scenes, sentences: fit.sentences });
   tools.write("script-fit.json", { measured_wpm: cal.wpm, calibration_seconds: cal.seconds, voice: cal.engine, ...fit });
   console.log(`script fit: ${cal.wpm} wpm -> ${fit.words} words, about ${fit.estimated_seconds}s, kept ${fit.kept.join(",")}`);
-  const result = await runFixedShort({ key, runId, tools, spec: { topic: story.topic, claims: story.claims, sources: story.sources, sentences, scenes, compositionId: "RivalTactic", edgeVoice: channel.voice.tts, style: channel.voice.style, metadata: story.metadata, minSeconds: 28, maxSeconds: 32, refit: (wpm) => compactScenes({ scenes: story.scenes, sentences: fitScript({ slots: story.slots, wpm: wpm * 0.98, ...FIT }).sentences }), makeProps: () => ({ logo, m }) } });
+  const result = await runFixedShort({ key, runId, tools, spec: { topic: story.topic, claims: story.claims, sources: story.sources, sentences, scenes, compositionId: "RivalSplit", edgeVoice: channel.voice.tts, style: channel.voice.style, metadata: story.metadata, minSeconds: 28, maxSeconds: 32, refit: (wpm) => compactScenes({ scenes: story.scenes, sentences: fitScript({ slots: story.slots, wpm: wpm * 0.98, ...FIT }).sentences }), makeProps: () => ({ logo, m }) } });
   tools.write("quality-report.json", { format: "match_analysis", technical: result.qa, data_note: "event data only; locations are where events were recorded" });
 }
 

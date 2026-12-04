@@ -132,9 +132,27 @@ function Close({ m, cues }) {
 }
 
 const BEATS = { hook: Hook, bars: Bars, shotmap: ShotMap, timeline: Timeline, shapes: Shapes, close: Close };
-export function RivalTactic({ durationInFrames, scenes, captions, m, logo }) {
+export function RivalTactic({ durationInFrames, scenes, captions, m, logo, attribution = true }) {
   return (<AbsoluteFill><Shell t={T} durationInFrames={durationInFrames} scenes={scenes} captions={captions} beats={BEATS} pass={{ m }} label={["Rival Lines", m.competition || ""]} />
-    <StatsBombAttribution logo={logo} y={1640} /></AbsoluteFill>);
+    {attribution && <StatsBombAttribution logo={logo} y={1640} />}</AbsoluteFill>);
+}
+
+// Split layout of the Rival Lines Short reference: clip on top, board below, word-synced captions. The top band is left empty (dark) in this render;
+// scripts/footage/composite.mjs lays the cleared or internal-reference clip into it, so this composition never touches third-party media.
+export const SPLIT = { band: 608, scale: 0.9, lift: 141 };
+export function RivalSplit({ durationInFrames, scenes, captions, m, logo }) {
+  const f = useCurrentFrame(), { band, scale, lift } = SPLIT, left = (1080 - 1080 * scale) / 2;
+  return (<AbsoluteFill style={{ background: T.bg }}>
+    <div style={abs(0, 0, 1080, band, { background: "#000" })} />
+    <div style={abs(0, band, 1080, 1920 - band, { overflow: "hidden" })}>
+      <div style={abs(0, 0, 1080, 1920, { transform: `translate(${left}px, ${-lift}px) scale(${scale})`, transformOrigin: "0 0" })}>
+        <RivalTactic durationInFrames={durationInFrames} scenes={scenes} captions={captions} m={m} logo={logo} attribution={false} />
+      </div>
+    </div>
+    <div style={abs(0, band - 4, 1080, 4, { background: T.accent })} />
+    <StatsBombAttribution logo={logo} y={1840} />
+    <div style={abs(0, 1912, 1080 * Math.min(1, Math.max(0, f / durationInFrames)), 8, { background: T.accent })} />
+  </AbsoluteFill>);
 }
 const dp = { durationInFrames: 900, scenes: [], captions: [], logo: "", m: { teams: ["A", "B"], score: {}, hook: { title: [], values: {} }, bars: { values: {}, title: [] }, shotmap: { shots: [], counts: {}, xg: {}, title: [] }, timeline: { events: [], ticks: [], facts: [], title: [] }, shapes: { steps: [], title: [] }, close: { first: { lines: [] }, second: { lines: [] } } } };
-export const tacticCompositions = [{ id: "RivalTactic", component: RivalTactic, ...baseComp, durationInFrames: 900, defaultProps: dp }];
+export const tacticCompositions = [{ id: "RivalTactic", component: RivalTactic, ...baseComp, durationInFrames: 900, defaultProps: dp }, { id: "RivalSplit", component: RivalSplit, ...baseComp, durationInFrames: 900, defaultProps: dp }];
