@@ -1,0 +1,76 @@
+{
+  "measured_wpm": 150.1,
+  "voice": "gemini:Rasalgethi",
+  "sentences": [
+    {
+      "text": "To drive from here to the rest of Washington, you go twenty-five miles through Canada.",
+      "scene": 0,
+      "claim_ids": [
+        "P1"
+      ]
+    },
+    {
+      "text": "In 1846 the Oregon Treaty set the border on the 49th parallel.",
+      "scene": 1,
+      "claim_ids": [
+        "P4"
+      ]
+    },
+    {
+      "text": "Britain asked for Point Roberts to be left to Britain.",
+      "scene": 2,
+      "claim_ids": [
+        "P6"
+      ]
+    },
+    {
+      "text": "Its status has stayed unchanged.",
+      "scene": 3,
+      "claim_ids": [
+        "P7"
+      ]
+    },
+    {
+      "text": "Its only school teaches kindergarten through third grade.",
+      "scene": 4,
+      "claim_ids": [
+        "P8"
+      ]
+    },
+    {
+      "text": "From fourth grade, children take a forty minute ride through British Columbia.",
+      "scene": 4,
+      "claim_ids": [
+        "P9"
+      ]
+    },
+    {
+      "text": "One line from 1846 still shapes this town.",
+      "scene": 6,
+      "claim_ids": [
+        "P4",
+        "P7"
+      ]
+    },
+    {
+      "text": "Would you move it?",
+      "scene": 6,
+      "claim_ids": [],
+      "allow_no_claim": true,
+      "editorial": "question to the viewer, not a factual claim"
+    }
+  ],
+  "words": 74,
+  "estimated_seconds": 34.1,
+  "inside_window": true,
+  "kept": [
+    "unchanged",
+    "hook",
+    "treaty",
+    "asked",
+    "school",
+    "ride",
+    "close",
+    "cta"
+  ]
+}
