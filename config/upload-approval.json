@@ -305,5 +305,57 @@
       "history",
       "Hidden Past"
     ]
+  },
+  "hidden-past-northwest-angle": {
+    "run_id": 47301118680,
+    "artifact": "preview-hidden-past-47301118680-1",
+    "sha256": "022c2db4f5e20a01f2b11ca5d673e2ef6555beafeffc0b82c677aaf488c96570",
+    "privacy": "private",
+    "legacy_channel_id": "1",
+    "title": "A Map Mistake Put Part of Minnesota Above the Border #Shorts",
+    "description": "The Northwest Angle is the only place in the contiguous United States north of the 49th parallel, excluding surveying errors. A mistaken 18th-century map is the reason.\n\nSource: Wikipedia, Northwest Angle (secondary summary). Imagery: Sentinel-2 cloudless by EOX (CC BY 4.0).\n\n#Shorts #geography #maps #HiddenPast",
+    "tags": [
+      "Northwest Angle",
+      "Minnesota",
+      "Lake of the Woods",
+      "border",
+      "49th parallel",
+      "Treaty of Paris",
+      "Webster-Ashburton"
+    ]
+  },
+  "hidden-past-point-roberts": {
+    "run_id": 47301118845,
+    "artifact": "preview-hidden-past-47301118845-1",
+    "sha256": "13bae4dfb3a6f9075bd8cc4915bec14774fa592015f0b8dea957a9b25e89d934",
+    "privacy": "private",
+    "legacy_channel_id": "1",
+    "title": "The US Town You Can Only Reach Through Canada #Shorts",
+    "description": "Point Roberts, Washington is reached from the rest of the United States by driving 25 miles through Canada, because the 1846 Oregon Treaty used the 49th parallel.\n\nSource: Wikipedia, Point Roberts, Washington (secondary summary). Imagery: Sentinel-2 cloudless by EOX (CC BY 4.0).\n\n#Shorts #geography #maps #HiddenPast",
+    "tags": [
+      "Point Roberts",
+      "exclave",
+      "Oregon Treaty",
+      "49th parallel",
+      "Washington",
+      "British Columbia",
+      "border"
+    ]
+  },
+  "ai-tested-weekday": {
+    "run_id": 47304503690,
+    "artifact": "preview-ai-tested-47304503690-1",
+    "sha256": "8a8a8ce2b04cf41f32f65ac2836276257567b6e3df4a8d2a0b585fb9dd37a19b",
+    "privacy": "private",
+    "legacy_channel_id": "2",
+    "title": "Same Question, 10 Times: One AI Always Right, One Never #Shorts",
+    "description": "We asked four AI models the same weekday question ten times each. The results were 10, 8, 2 and 0 right answers. One run on 2026-12-03, default settings, models hosted on Groq: a sample, not a ranking. Results can change between runs and as models update.\n\nRun: https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47221594144\n\n#Shorts #AI #LLM #AITested",
+    "tags": [
+      "AI test",
+      "LLM consistency",
+      "GPT-OSS",
+      "Qwen",
+      "Allam"
+    ]
   }
 }
