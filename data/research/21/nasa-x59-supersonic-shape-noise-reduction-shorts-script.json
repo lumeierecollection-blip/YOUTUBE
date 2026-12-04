@@ -1,0 +1,86 @@
+{
+  "channel_id": "21",
+  "topic_slug": "nasa-x59-supersonic-shape-noise-reduction",
+  "format": "shorts",
+  "hook": "The NASA X-59 reaches Mach 1.4 without creating a loud sonic boom.",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "0:00-0:05",
+      "voiceover": "The NASA X-59 reaches Mach 1.4 without creating a loud sonic boom.",
+      "visual_cue": "Close-up rendering of the sleek NASA X-59 aircraft nose cutting through air streams.",
+      "sfx_cue": "Low rumble transitioning into a subtle aerodynamic swoosh.",
+      "b_roll": [
+        "NASA X-59 aircraft concept render"
+      ],
+      "transition_out": "quick-cut",
+      "text_overlay": {
+        "text": "Mach 1.4 Supersonic Speed"
+      }
+    },
+    {
+      "id": "setup",
+      "timing": "0:05-0:20",
+      "voiceover": "On the NASA X-59, a nose accounts for almost a third of its length. Its top engine directs noise away from people on the ground. Can agency-developed tools simulate flight at 1,074 miles per hour?",
+      "visual_cue": "Diagram highlighting the long nose section and the engine placement mounted on top of the X-59 fuselage.",
+      "sfx_cue": "Engine hum with gentle mechanical clicks.",
+      "b_roll": [
+        "NASA X-59 structural diagram",
+        "Top-mounted jet engine layout"
+      ],
+      "transition_out": "wipe",
+      "text_overlay": {
+        "text": "Top-Mounted Engine Design"
+      }
+    },
+    {
+      "id": "rehook",
+      "timing": "0:20-0:25",
+      "voiceover": "However, simulating the X-59 required tools from the Computational Aerosciences Branch.",
+      "visual_cue": "Supercomputer server racks flashing activity indicators in a dark computing center.",
+      "sfx_cue": "High-tech computer server hum.",
+      "b_roll": [
+        "NASA supercomputing facility servers"
+      ],
+      "transition_out": "fade",
+      "text_overlay": {
+        "text": "Computational Aerosciences Branch"
+      }
+    },
+    {
+      "id": "payoff",
+      "timing": "0:25-0:40",
+      "voiceover": "Researchers in the NASA Advanced Supercomputing Division ran simulations of the X-59. This reduces the sonic boom to a quiet sonic thump at Mach 1.4.",
+      "visual_cue": "Computational fluid dynamics airflow simulation showing shock wave pressure waves dissipating around the aircraft nose.",
+      "sfx_cue": "Soft acoustic thump sound effect.",
+      "b_roll": [
+        "NASA CFD shock wave simulation",
+        "X-59 quiet sonic thump graphic"
+      ],
+      "transition_out": "dissolve",
+      "text_overlay": {
+        "text": "Sonic Boom to Quiet Thump"
+      }
+    },
+    {
+      "id": "close",
+      "timing": "0:40-0:45",
+      "voiceover": "The NASA X-59 reduces supersonic noise at Mach 1.4.",
+      "visual_cue": "Full side view graphic of the NASA X-59 cruising smoothly through high altitude blue sky.",
+      "sfx_cue": "Fading high-altitude wind swell.",
+      "b_roll": [
+        "NASA X-59 high altitude flight render"
+      ],
+      "transition_out": "fade-to-black",
+      "text_overlay": {
+        "text": "1,074 MPH Noise Reduction"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.nasa.gov/news-release/nasa-lockheed-martin-reveal-x-59-quiet-supersonic-aircraft",
+    "https://www.compositesworld.com/articles/digital-design-multi-material-structures-enable-a-quieter-supersonic-nasa-x-plane",
+    "https://www3.nasa.gov/specials/Quesst/how-x59-designed.html",
+    "https://nas.nasa.gov/pubs/stories/2021/feature_X-59.html"
+  ]
+}

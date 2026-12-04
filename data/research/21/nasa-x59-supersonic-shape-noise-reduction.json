@@ -1,0 +1,67 @@
+{
+  "topic_slug": "nasa-x59-supersonic-shape-noise-reduction",
+  "strongest_angle": "The NASA X-59 utilizes a distinctive long, tapered nose accounting for almost a third of its length and a single engine mounted on top to reduce disruptive sonic booms into quiet sonic thumps while traveling up to Mach 1.4.",
+  "key_facts": [
+    {
+      "fact": "The NASA X-59 features a thin, tapered nose that accounts for almost a third of its total length to break up shock waves.",
+      "source_url": "https://www.nasa.gov/news-release/nasa-lockheed-martin-reveal-x-59-quiet-supersonic-aircraft",
+      "source_name": "NASA News Release",
+      "confidence": "high"
+    },
+    {
+      "fact": "The NASA X-59 is expected to travel up to Mach 1.4, which is about 1,074 miles per hour, reducing the sonic boom to a quiet sonic thump.",
+      "source_url": "https://www.compositesworld.com/articles/digital-design-multi-material-structures-enable-a-quieter-supersonic-nasa-x-plane",
+      "source_name": "CompositesWorld",
+      "confidence": "high"
+    },
+    {
+      "fact": "The engine on the NASA X-59 is placed on top of the aircraft so that its noise is directed away from people on the ground.",
+      "source_url": "https://www3.nasa.gov/specials/Quesst/how-x59-designed.html",
+      "source_name": "NASA Quesst Special",
+      "confidence": "high"
+    },
+    {
+      "fact": "Researchers in the Computational Aerosciences Branch in the NASA Advanced Supercomputing Division used agency-developed tools to run simulations of the X-59.",
+      "source_url": "https://nas.nasa.gov/pubs/stories/2021/feature_X-59.html",
+      "source_name": "NASA Advanced Supercomputing Division",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Maximum speed",
+      "value": 1.4,
+      "unit": "Mach",
+      "source_url": "https://www.compositesworld.com/articles/digital-design-multi-material-structures-enable-a-quieter-supersonic-nasa-x-plane"
+    },
+    {
+      "label": "Equivalent speed",
+      "value": 1074,
+      "unit": "miles per hour",
+      "source_url": "https://www.compositesworld.com/articles/digital-design-multi-material-structures-enable-a-quieter-supersonic-nasa-x-plane"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "NASA",
+      "kind": "organization"
+    },
+    {
+      "name": "Lockheed Martin",
+      "kind": "organization"
+    },
+    {
+      "name": "X-59",
+      "kind": "object"
+    },
+    {
+      "name": "Computational Aerosciences Branch",
+      "kind": "organization"
+    },
+    {
+      "name": "NASA Advanced Supercomputing Division",
+      "kind": "organization"
+    }
+  ]
+}
