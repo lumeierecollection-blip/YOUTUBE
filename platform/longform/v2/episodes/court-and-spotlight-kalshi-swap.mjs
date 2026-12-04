@@ -28,7 +28,7 @@ export const EPISODE = {
       vo: "On the twenty-fifth of September 2026, a federal appeals court held that Kalshi's sports contracts are not swaps. Kalshi had marketed itself as the first nationwide legal sports betting platform. The court says Kalshi did not show that its sports contracts are the kind of financial product the federal regulator has exclusive control over. And another court of appeals had said the opposite.",
       scene: { type: "collage", title: "Kalshi v. Schuler", bug: BUG, items: [
         { ...img(K8), crop: { x: 100, y: 800, w: 780, h: 66 }, x: 110, y: 120, width: 1000, rot: -2, mark: K8.r("the first nationwide legal sports betting platform,", "sports betting [is] legal in all 50 states on Kalshi.") },
-        { ...img(K3), crop: { x: 100, y: 925, w: 780, h: 50 }, x: 780, y: 400, width: 1040, rot: 1.5, mark: K3.r("We hold that Kalshi has not shown that its sports-event contracts satisfy the statutory") },
+        { ...img(K3), crop: { x: 100, y: 922, w: 780, h: 84 }, x: 780, y: 400, width: 1040, rot: 1.5, mark: K3.r("We hold that Kalshi has not shown that its sports-event contracts satisfy the statutory") },
         { ...img(K16), crop: { x: 100, y: 640, w: 780, h: 62 }, x: 250, y: 680, width: 1000, rot: -1, mark: K16.r("intrinsically associated with a financial consequence", "hedging financial risk or ascertaining pricing information") }] } },
     { id: "K02", part: "the product", ref: "-p_TBe0Re_s: date card between sections", src: ["K"], frames: [60],
       vo: "It begins on the twenty-second of January, 2025.",

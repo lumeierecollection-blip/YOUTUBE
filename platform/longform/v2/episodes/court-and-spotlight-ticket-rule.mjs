@@ -18,7 +18,7 @@ export const EPISODE = {
   beats: [
     { id: "T01", part: "cold open", ref: "-p_TBe0Re_s: the number stated in the first sentence", src: ["S", "E"], frames: [20, 90],
       vo: "Two ticket cases from the same year, two very different sums. StubHub agreed to pay ten million dollars. A ticket broker was ordered, in a proposed settlement, to pay more than ten point seven million in civil penalties, but only three hundred thousand of it is due. Both come from the FTC.",
-      scene: { type: "amount", count: "TWO FTC TICKET CASES, 2026", value: "$10M and $300K", label: "StubHub's settlement, and what the Elite Events order actually requires to be paid", detail: "Both are stipulated orders resolving allegations, not trial verdicts.", source: RS + " and " + RE, status: "official", bug: BUG } },
+      scene: { type: "amount", count: "STUBHUB, FTC SETTLEMENT, 2026", value: "$10 million", label: "StubHub's settlement. A ticket broker's proposed order imposes $10.7 million but requires only $300,000 to be paid", detail: "Both are stipulated orders resolving allegations, not trial verdicts.", source: RS + " and " + RE, status: "official", bug: BUG } },
     { id: "T02", part: "the rule", ref: "-p_TBe0Re_s: date card between sections", src: ["S"], frames: [60],
       vo: "The first case turns on one date.",
       scene: { type: "date", big: "12 May 2025", small: "The FTC's Fees Rule takes effect" } },
