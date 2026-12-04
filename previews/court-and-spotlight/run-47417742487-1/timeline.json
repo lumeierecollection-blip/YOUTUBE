@@ -1,0 +1,599 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "treatment": "payoff-first amount",
+      "objective": "State the sum and what it was for on frame one",
+      "d": {
+        "kicker": "FTC · StubHub · 9 April 2026",
+        "big": [
+          "$10",
+          "MILLION"
+        ],
+        "sub": [
+          "for not showing",
+          "the total price"
+        ],
+        "status": "official",
+        "source": "FTC release, 9 April 2026"
+      },
+      "from": 0,
+      "to": 148,
+      "start_s": 0,
+      "end_s": 4.933333333333334
+    },
+    {
+      "id": "s2",
+      "kind": "card",
+      "treatment": "source card, rule definition highlighted",
+      "objective": "Show the rule's own words",
+      "d": {
+        "kicker": "The rule",
+        "status": "official",
+        "source": "Federal Trade Commission",
+        "meta": "FTC release, 9 April 2026",
+        "text": "the total price, which the Rule defines as “the maximum total of all fees or charges a consumer must pay for any good(s) or service(s) and any mandatory ancillary good or service.”",
+        "hl": [
+          "the total price",
+          "the maximum total of all fees or charges a consumer must pay for any good(s) or service(s) and any mandatory ancillary good or service."
+        ],
+        "foot": [
+          "The Fees Rule took effect",
+          "12 May 2025."
+        ],
+        "size": 40
+      },
+      "from": 148,
+      "to": 530,
+      "start_s": 4.933333333333334,
+      "end_s": 17.666666666666668
+    },
+    {
+      "id": "s3",
+      "kind": "card",
+      "treatment": "source card, allegation highlighted in the release's words",
+      "objective": "Show the allegation as the FTC's, not a finding",
+      "d": {
+        "kicker": "What the FTC alleges",
+        "status": "allegation",
+        "source": "Federal Trade Commission",
+        "meta": "FTC release, 9 April 2026",
+        "text": "the FTC alleges StubHub failed to provide the total price for tickets—including high-demand National Football League tickets in the lead-up to when the NFL schedule was announced on May 14, 2025—in the first three pricing displays on its website.",
+        "hl": [
+          "failed to provide the total price for tickets",
+          "in the first three pricing displays on its website."
+        ],
+        "foot": [
+          "Allegation, not a finding."
+        ],
+        "size": 38
+      },
+      "from": 530,
+      "to": 766,
+      "start_s": 17.666666666666668,
+      "end_s": 25.533333333333335
+    },
+    {
+      "id": "s4",
+      "kind": "close",
+      "treatment": "status ledger",
+      "objective": "State what this is and what is missing",
+      "d": {
+        "kicker": "What this is",
+        "rows": [
+          [
+            "official",
+            "Proposed settlement",
+            "StubHub pays $10 million. The FTC announced it on 9 April 2026."
+          ],
+          [
+            "allegation",
+            "The conduct",
+            "Allegations by the FTC. StubHub's own account is not in the release."
+          ]
+        ],
+        "source": "FTC release, 9 April 2026 · ftc.gov"
+      },
+      "from": 766,
+      "to": 978,
+      "start_s": 25.533333333333335,
+      "end_s": 32.6
+    }
+  ],
+  "captions": [
+    {
+      "text": "StubHub agreed to pay ten",
+      "from": 0,
+      "to": 58,
+      "words": [
+        {
+          "text": "StubHub",
+          "from": 0
+        },
+        {
+          "text": "agreed",
+          "from": 24
+        },
+        {
+          "text": "to",
+          "from": 34
+        },
+        {
+          "text": "pay",
+          "from": 41
+        },
+        {
+          "text": "ten",
+          "from": 45
+        }
+      ]
+    },
+    {
+      "text": "million dollars over how it",
+      "from": 58,
+      "to": 103,
+      "words": [
+        {
+          "text": "million",
+          "from": 58
+        },
+        {
+          "text": "dollars",
+          "from": 67
+        },
+        {
+          "text": "over",
+          "from": 67
+        },
+        {
+          "text": "how",
+          "from": 91
+        },
+        {
+          "text": "it",
+          "from": 98
+        }
+      ]
+    },
+    {
+      "text": "showed ticket prices",
+      "from": 103,
+      "to": 130,
+      "words": [
+        {
+          "text": "showed",
+          "from": 103
+        },
+        {
+          "text": "ticket",
+          "from": 109
+        },
+        {
+          "text": "prices",
+          "from": 117
+        }
+      ]
+    },
+    {
+      "text": "Since the twelfth of May",
+      "from": 148,
+      "to": 181,
+      "words": [
+        {
+          "text": "Since",
+          "from": 148
+        },
+        {
+          "text": "the",
+          "from": 155
+        },
+        {
+          "text": "twelfth",
+          "from": 161
+        },
+        {
+          "text": "of",
+          "from": 176
+        },
+        {
+          "text": "May",
+          "from": 176
+        }
+      ]
+    },
+    {
+      "text": "2025",
+      "from": 181,
+      "to": 206,
+      "words": [
+        {
+          "text": "2025",
+          "from": 181
+        }
+      ]
+    },
+    {
+      "text": "an FTC rule has required",
+      "from": 220,
+      "to": 269,
+      "words": [
+        {
+          "text": "an",
+          "from": 220
+        },
+        {
+          "text": "FTC",
+          "from": 223
+        },
+        {
+          "text": "rule",
+          "from": 235
+        },
+        {
+          "text": "has",
+          "from": 251
+        },
+        {
+          "text": "required",
+          "from": 258
+        }
+      ]
+    },
+    {
+      "text": "sellers to disclose the total",
+      "from": 269,
+      "to": 321,
+      "words": [
+        {
+          "text": "sellers",
+          "from": 269
+        },
+        {
+          "text": "to",
+          "from": 281
+        },
+        {
+          "text": "disclose",
+          "from": 292
+        },
+        {
+          "text": "the",
+          "from": 303
+        },
+        {
+          "text": "total",
+          "from": 313
+        }
+      ]
+    },
+    {
+      "text": "price most prominently",
+      "from": 321,
+      "to": 364,
+      "words": [
+        {
+          "text": "price",
+          "from": 321
+        },
+        {
+          "text": "most",
+          "from": 336
+        },
+        {
+          "text": "prominently",
+          "from": 346
+        }
+      ]
+    },
+    {
+      "text": "The rule defines it as",
+      "from": 385,
+      "to": 415,
+      "words": [
+        {
+          "text": "The",
+          "from": 385
+        },
+        {
+          "text": "rule",
+          "from": 388
+        },
+        {
+          "text": "defines",
+          "from": 393
+        },
+        {
+          "text": "it",
+          "from": 404
+        },
+        {
+          "text": "as",
+          "from": 410
+        }
+      ]
+    },
+    {
+      "text": "the maximum total of all",
+      "from": 415,
+      "to": 460,
+      "words": [
+        {
+          "text": "the",
+          "from": 415
+        },
+        {
+          "text": "maximum",
+          "from": 419
+        },
+        {
+          "text": "total",
+          "from": 431
+        },
+        {
+          "text": "of",
+          "from": 442
+        },
+        {
+          "text": "all",
+          "from": 451
+        }
+      ]
+    },
+    {
+      "text": "fees a consumer must pay",
+      "from": 460,
+      "to": 512,
+      "words": [
+        {
+          "text": "fees",
+          "from": 460
+        },
+        {
+          "text": "a",
+          "from": 472
+        },
+        {
+          "text": "consumer",
+          "from": 479
+        },
+        {
+          "text": "must",
+          "from": 487
+        },
+        {
+          "text": "pay",
+          "from": 500
+        }
+      ]
+    },
+    {
+      "text": "The FTC alleges StubHub did",
+      "from": 530,
+      "to": 580,
+      "words": [
+        {
+          "text": "The",
+          "from": 530
+        },
+        {
+          "text": "FTC",
+          "from": 534
+        },
+        {
+          "text": "alleges",
+          "from": 542
+        },
+        {
+          "text": "StubHub",
+          "from": 559
+        },
+        {
+          "text": "did",
+          "from": 573
+        }
+      ]
+    },
+    {
+      "text": "not show that total price",
+      "from": 580,
+      "to": 623,
+      "words": [
+        {
+          "text": "not",
+          "from": 580
+        },
+        {
+          "text": "show",
+          "from": 590
+        },
+        {
+          "text": "that",
+          "from": 599
+        },
+        {
+          "text": "total",
+          "from": 605
+        },
+        {
+          "text": "price",
+          "from": 612
+        }
+      ]
+    },
+    {
+      "text": "in its first three pricing",
+      "from": 623,
+      "to": 667,
+      "words": [
+        {
+          "text": "in",
+          "from": 623
+        },
+        {
+          "text": "its",
+          "from": 631
+        },
+        {
+          "text": "first",
+          "from": 634
+        },
+        {
+          "text": "three",
+          "from": 644
+        },
+        {
+          "text": "pricing",
+          "from": 656
+        }
+      ]
+    },
+    {
+      "text": "displays",
+      "from": 667,
+      "to": 678,
+      "words": [
+        {
+          "text": "displays",
+          "from": 667
+        }
+      ]
+    },
+    {
+      "text": "That includes high-demand NFL tickets",
+      "from": 696,
+      "to": 752,
+      "words": [
+        {
+          "text": "That",
+          "from": 696
+        },
+        {
+          "text": "includes",
+          "from": 698
+        },
+        {
+          "text": "high-demand",
+          "from": 706
+        },
+        {
+          "text": "NFL",
+          "from": 727
+        },
+        {
+          "text": "tickets",
+          "from": 738
+        }
+      ]
+    },
+    {
+      "text": "This is a proposed settlement",
+      "from": 766,
+      "to": 815,
+      "words": [
+        {
+          "text": "This",
+          "from": 766
+        },
+        {
+          "text": "is",
+          "from": 778
+        },
+        {
+          "text": "a",
+          "from": 781
+        },
+        {
+          "text": "proposed",
+          "from": 785
+        },
+        {
+          "text": "settlement",
+          "from": 793
+        }
+      ]
+    },
+    {
+      "text": "of allegations",
+      "from": 815,
+      "to": 829,
+      "words": [
+        {
+          "text": "of",
+          "from": 815
+        },
+        {
+          "text": "allegations",
+          "from": 820
+        }
+      ]
+    },
+    {
+      "text": "not a verdict",
+      "from": 842,
+      "to": 861,
+      "words": [
+        {
+          "text": "not",
+          "from": 842
+        },
+        {
+          "text": "a",
+          "from": 849
+        },
+        {
+          "text": "verdict",
+          "from": 853
+        }
+      ]
+    },
+    {
+      "text": "StubHub's side is not in",
+      "from": 879,
+      "to": 921,
+      "words": [
+        {
+          "text": "StubHub's",
+          "from": 879
+        },
+        {
+          "text": "side",
+          "from": 893
+        },
+        {
+          "text": "is",
+          "from": 899
+        },
+        {
+          "text": "not",
+          "from": 905
+        },
+        {
+          "text": "in",
+          "from": 914
+        }
+      ]
+    },
+    {
+      "text": "the FTC's release",
+      "from": 921,
+      "to": 954,
+      "words": [
+        {
+          "text": "the",
+          "from": 921
+        },
+        {
+          "text": "FTC's",
+          "from": 924
+        },
+        {
+          "text": "release",
+          "from": 930
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 978,
+  "duration_s": 32.6
+}
