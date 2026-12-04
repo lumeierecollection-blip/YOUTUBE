@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-04T20:51:35.576Z",
+  "rebuilt_at": "2026-12-04T20:51:44.633Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -61,21 +61,21 @@
     {
       "key": "court-and-spotlight",
       "agent": "agent-court-and-spotlight",
-      "stage": "visual_complete",
+      "stage": "voice_complete",
       "status": "ok",
-      "at": "2026-12-04T20:51:35.304Z",
-      "branch": "preview/court-and-spotlight-lastclause-stubhub-total-price",
+      "at": "2026-12-04T20:51:44.070Z",
+      "branch": "preview/court-and-spotlight-lastclause-okcupid-photos",
       "commit": "347f5085",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47422328062#artifacts)",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47422339668#artifacts)",
       "sheet": "",
       "scenes": "",
       "voice": "",
       "script": "",
-      "plan": "[scene-plan.json](court-and-spotlight/run-47422328062-1/scene-plan.json)",
+      "plan": "",
       "qa": "",
       "blocker": "",
-      "lastOk": "2026-12-04T20:51:35.304Z",
-      "run": "run-47422328062-1"
+      "lastOk": "2026-12-04T20:51:44.070Z",
+      "run": "run-47422339668-1"
     },
     {
       "key": "dopamine-loop",
