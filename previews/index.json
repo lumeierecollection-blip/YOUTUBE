@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-04T13:28:11.907Z",
+  "rebuilt_at": "2026-12-04T13:28:13.905Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -156,9 +156,9 @@
     {
       "key": "rival-lines",
       "agent": "agent-rival-lines",
-      "stage": "started",
-      "status": "running",
-      "at": "2026-12-04T13:27:45.651Z",
+      "stage": "research_complete",
+      "status": "ok",
+      "at": "2026-12-04T13:28:13.673Z",
       "branch": "preview/rival-lines-netherlands-argentina--half",
       "commit": "523e438b",
       "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47343667229#artifacts)",
@@ -169,7 +169,7 @@
       "plan": "",
       "qa": "",
       "blocker": "",
-      "lastOk": "2026-12-04T11:49:08.375Z",
+      "lastOk": "2026-12-04T13:28:13.673Z",
       "run": "run-47343667229-1"
     }
   ]
