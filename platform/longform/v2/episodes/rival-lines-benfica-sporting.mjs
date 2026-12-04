@@ -44,7 +44,7 @@ export const EPISODE = {
       scene: { type: "photo", video: PH(B), start: 51, credit: PC(B), kicker: "52' · BENFICA 1-1 SPORTING CP · OTAMENDI", callout: "1-1: back in it,\ntwo down on the tie", pos: "50% 50%" } },
     { id: "R06", part: "the equaliser", ref: "a timeline spine with the four goals", src: ["WIKI"], frames: [100],
       vo: "Three minutes after Benfica equalised, Sporting scored again. Between the forty-seventh minute and the sixty-fourth, the match changed score four times.",
-      scene: { type: "timeline", home: "Benfica", away: "Sporting CP", title: "The second half, goal by goal", focus: 45, to: 70, events: [
+      scene: { type: "timeline", home: "Benfica", away: "Sporting CP", title: "The second half, goal by goal", lo: 44, hi: 66, to: 66, credit: "Source: Wikipedia, 2023-24 Taça de Portugal (scorers and minutes)", events: [
         { minute: 47, kind: "goal", team: "Sporting CP", text: "Hjulmand 47'" }, { minute: 52, kind: "goal", team: "Benfica", text: "Otamendi 52'" },
         { minute: 55, kind: "goal", team: "Sporting CP", text: "Paulinho 55'" }, { minute: 64, kind: "goal", team: "Benfica", text: "Rafa Silva 64'" }] } },
     // clip b 1:28-1:41: the match clock reads 54:14 at 1:28 and 54:24 at 1:38; a Benfica box scramble with the goalkeeper on the ground (1:33-1:37), then a Sporting #20 celebrates (1:38); the graphic reads 1-2 and (2-4) at 1:39

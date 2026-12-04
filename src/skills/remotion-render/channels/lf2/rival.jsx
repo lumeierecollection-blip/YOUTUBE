@@ -341,20 +341,21 @@ export function StatBars({ t, home, away, rows, title, v }) {
 }
 
 /** 9. Match timeline spine (Dki5tjN0rDE): goals above, substitutions below, a playhead that travels. events: [{ minute, kind: goal|sub, team, text }] */
-export function MatchTimeline({ t, events, home, away, to = 95, title, focus }) {
-  const f = useCurrentFrame(), X = (m) => 160 + (m / 95) * 1600, head = lerp(f, 6, 80, 0, to, eio);
+export function MatchTimeline({ t, events: allEvents, home, away, to = 95, title, focus, lo = 0, hi = 95, credit }) {
+  const f = useCurrentFrame(), X = (m) => 160 + ((m - lo) / (hi - lo)) * 1600, head = lerp(f, 6, 80, lo, to, eio);
+  const events = allEvents.filter((e) => e.minute >= lo && e.minute <= hi), step = hi - lo <= 30 ? 5 : 15;
   return (
     <AbsoluteFill style={{ background: "#07080a" }}><Fonts />
       <div style={{ position: "absolute", top: 90, left: 160, fontFamily: F.cond, fontWeight: 700, fontSize: 54, letterSpacing: "0.1em", color: "#fff", textTransform: "uppercase" }}>{title}</div>
       <div style={{ position: "absolute", top: 538, left: 160, width: 1600, height: 4, background: "rgba(255,255,255,0.22)" }} /><div style={{ position: "absolute", top: 536, left: 160, width: X(head) - 160, height: 8, background: t.accent }} />
-      {[0, 15, 30, 45, 60, 75, 90].map((m) => <div key={m} style={{ position: "absolute", top: 560, left: X(m) - 30, width: 60, textAlign: "center", fontFamily: F.mono, fontSize: 20, color: "rgba(255,255,255,0.5)" }}>{m}'</div>)}
+      {Array.from({ length: Math.floor(hi / step) - Math.ceil(lo / step) + 1 }, (_, k) => (Math.ceil(lo / step) + k) * step).map((m) => <div key={m} style={{ position: "absolute", top: 560, left: X(m) - 30, width: 60, textAlign: "center", fontFamily: F.mono, fontSize: 20, color: "rgba(255,255,255,0.5)" }}>{m}'</div>)}
       {(() => { const rows = []; return events.map((e) => { if (e.kind === "goal") return { ...e, row: 0 }; let r = 0; while ((rows[r] ?? -99) > e.minute - 11) r++; rows[r] = e.minute; return { ...e, row: r }; }); })().map((e, i) => { const on = head >= e.minute, a = on ? ramp(f, 0, 1) * Math.min(1, (head - e.minute) / 3 + 0.2) : 0, up = e.kind === "goal", hi = focus != null && focus === i;
         return <div key={i} style={{ position: "absolute", left: X(e.minute), top: up ? 250 + (i % 2) * 90 : 610 + e.row * 74, opacity: a, transform: "translateX(-50%)", textAlign: "center" }}>
           {up && <div style={{ position: "absolute", left: "50%", top: 70, width: 2, height: 220 - (i % 2) * 90, background: "rgba(255,255,255,0.4)" }} />}
           <div style={{ display: "inline-block", padding: "8px 18px", background: up ? t.teams[e.team].fill : hi ? t.accent : "rgba(255,255,255,0.08)", color: up ? t.teams[e.team].ink : hi ? "#0a0a0a" : "#fff", fontFamily: F.cond, fontWeight: 700, fontSize: up ? 34 : 24, letterSpacing: "0.04em", whiteSpace: "nowrap", border: up ? `3px solid ${t.teams[e.team].ring}` : "none" }}>{e.text}</div>
         </div>; })}
       <div style={{ position: "absolute", top: 500, left: X(head) - 9, width: 18, height: 80, background: "#fff" }} />
-      <Tags t={t} /><Finish grain={0.05} vignette={0.5} />
+      <Tags t={t} credit={credit} /><Finish grain={0.05} vignette={0.5} />
     </AbsoluteFill>
   );
 }
@@ -447,14 +448,14 @@ export function RivalThumb({ t, cam, seq, big, small, figure, teamName, oppName,
 
 /** 11. Real photograph (licensed: Commons / government press photo) with the credit on screen and one capital callout. The proof layer the references
  * get from broadcast clips, which we cannot license; a still is the honest substitute and is labelled as such. */
-export function Photo({ t, image, video, credit, callout, kicker, pos = "50% 35%", dur = 240, start = 0 }) {
+export function Photo({ t, image, video, credit, callout, kicker, pos = "50% 35%", dur = 240, start = 0, high = false }) {
   const f = useCurrentFrame(), { fps } = useVideoConfig(), s = interpolate(f, [0, dur], [1.02, 1.09], clamp);
   return (
     <AbsoluteFill style={{ background: "#000" }}><Fonts />
       {video ? <OffthreadVideo src={staticFile(video)} muted startFrom={Math.round(start * fps)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: pos, filter: "saturate(0.95) contrast(1.05)" }} /> : <Img src={staticFile(image)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: pos, transform: `scale(${s})`, filter: "saturate(0.95) contrast(1.05)" }} />}
       <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.15) 45%, rgba(0,0,0,0) 70%)" }} />
-      {kicker && <div style={{ position: "absolute", left: 110, top: 760, fontFamily: F.cond, fontWeight: 700, fontSize: 30, letterSpacing: "0.2em", color: t.accent }}>{kicker}</div>}
-      {callout && <Callout t={t} text={callout} y={810} from={10} />}
+      {kicker && <div style={{ position: "absolute", left: 110, top: high ? 120 : 760, fontFamily: F.cond, fontWeight: 700, fontSize: 30, letterSpacing: "0.2em", color: t.accent }}>{kicker}</div>}
+      {callout && <Callout t={t} text={callout} y={high ? 170 : 810} from={10} />}
       <div style={{ position: "absolute", right: 30, bottom: 22, fontFamily: F.sans, fontSize: 17, color: "rgba(255,255,255,0.75)", textShadow: "0 1px 3px #000" }}>{video ? "Footage" : "Photo"}: {credit}</div>
       <Finish grain={0.05} vignette={0.35} />
     </AbsoluteFill>
