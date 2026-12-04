@@ -1,0 +1,96 @@
+{
+  "channel": "ai-tested",
+  "production_run": "run-47325919037-1",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "We asked four AI models what day of the week 4 July 2019 was, ten times each.",
+      "main_point": "Show the real question as sent, with the four model names it was sent to ten times each",
+      "visual_objective": "Show the real question as sent, with the four model names it was sent to ten times each",
+      "treatment": "prompt-and-models",
+      "background": "white",
+      "skill": "remotion",
+      "claim_ids": [
+        "design"
+      ],
+      "start_s": 0,
+      "end_s": 5.933333333333334
+    },
+    {
+      "scene_id": "s2",
+      "narration": "GPT-OSS 120B was right ten times. GPT-OSS 20B, eight. Qwen, two. Allam, none.",
+      "main_point": "Four bars filling to 10, 8, 2 and 0 right answers as each score is spoken, with the correct answer shown once",
+      "visual_objective": "Four bars filling to 10, 8, 2 and 0 right answers as each score is spoken, with the correct answer shown once",
+      "treatment": "count-bars",
+      "background": "white",
+      "skill": "remotion",
+      "claim_ids": [
+        "s120",
+        "s20",
+        "sq",
+        "sa"
+      ],
+      "start_s": 5.933333333333334,
+      "end_s": 14.266666666666667
+    },
+    {
+      "scene_id": "s3",
+      "narration": "Qwen gave five different answers across its ten tries.",
+      "main_point": "The ten stored Qwen replies as chips, the five different weekdays marked",
+      "visual_objective": "The ten stored Qwen replies as chips, the five different weekdays marked",
+      "treatment": "reply-chips",
+      "background": "white",
+      "skill": "remotion",
+      "claim_ids": [
+        "qwen5"
+      ],
+      "start_s": 14.266666666666667,
+      "end_s": 17.566666666666666
+    },
+    {
+      "scene_id": "s4",
+      "narration": "Allam said Sunday eight times.",
+      "main_point": "The ten stored Allam replies as chips, Sunday eight and Saturday two",
+      "visual_objective": "The ten stored Allam replies as chips, Sunday eight and Saturday two",
+      "treatment": "reply-chips",
+      "background": "white",
+      "skill": "remotion",
+      "claim_ids": [
+        "allam"
+      ],
+      "start_s": 17.566666666666666,
+      "end_s": 20.633333333333333
+    },
+    {
+      "scene_id": "s5",
+      "narration": "The 120B model scored seventy out of seventy. Qwen got twenty-nine. Allam got six.",
+      "main_point": "The three season totals over seven questions as counted",
+      "visual_objective": "The three season totals over seven questions as counted",
+      "treatment": "table",
+      "background": "white",
+      "skill": "remotion",
+      "claim_ids": [
+        "tot120",
+        "totq",
+        "tota"
+      ],
+      "start_s": 20.633333333333333,
+      "end_s": 26.6
+    },
+    {
+      "scene_id": "s6",
+      "narration": "That is one run, on Groq, with default settings. A sample, not a ranking. What should we ask next?",
+      "main_point": "The stated limits of this one run, then the closing question",
+      "visual_objective": "The stated limits of this one run, then the closing question",
+      "treatment": "limits-card",
+      "background": "accent panel",
+      "skill": "remotion",
+      "claim_ids": [
+        "limit"
+      ],
+      "start_s": 26.6,
+      "end_s": 32.833333333333336
+    }
+  ]
+}
