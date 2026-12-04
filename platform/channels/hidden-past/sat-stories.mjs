@@ -12,8 +12,10 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 export const GEO = JSON.parse(readFileSync(join(here, "../../../data/geo/phase-b/hp-geo.json"), "utf8"));
 
-// Overlay colours: the same family the long-form GeoMap uses for Hidden Past (zone red, white guide lines). They are map-overlay constants here, not channel palette colours.
-const C = { zone: "#E5484D", water: "#58A6FF", guide: "#FFFFFF", route: "#FFD23F" };
+// Overlay colours come from config/hp-geo-palette.json (the same family the long-form GeoMap uses: zone red, white guide lines).
+const LOC = JSON.parse(readFileSync(join(here, "../../../data/geo/phase-b/hp-locator.json"), "utf8"));
+export const PALETTE = JSON.parse(readFileSync(join(here, "../../../config/hp-geo-palette.json"), "utf8"));
+const C = PALETTE.overlay;
 const V = (text, claim_ids = []) => ({ text, claim_ids });
 const NR = { allow_no_claim: true, editorial: "question to the viewer, not a factual claim" };
 const claim = (src, claim_id, text, musts) => ({ claim_id, claim: text, source_id: src.id, source_url: src.url, published: "2026-12-04", excerpt: musts.join(" / "), confidence: "high", context: "", contradictory_evidence: [], editorial_status: "established_fact", musts: musts.map((t) => ({ from: "wi", text: t })) });
@@ -54,7 +56,8 @@ const NWA_SLOTS = [
 const NWA_SCENES = [
   { kind: "hook", objective: "Open on satellite imagery of the Angle, filled red, with the 49th parallel drawn across it", background: "satellite imagery", cam: { at: [-94.95, 49.2], z: 9.6 }, tag: "Minnesota, north of the 49th parallel",
     overlays: [{ k: "fill", geo: "angle", color: C.zone, outline: C.guide, opacity: 0.5, keep: true, t: 0.3 }, { k: "line", coords: PARALLEL, color: C.guide, width: 4, dash: [3, 2], d: 1.6, t: 0.3, casing: false },
-      { k: "label", at: [-94.95, 49.2], text: "Northwest Angle", kind: "zone", t: 0.8, keep: false }, { k: "label", at: [-94.2, 49.0], text: "49th parallel", kind: "place", dy: 34, t: 1.2 }] },
+      { k: "label", at: [-94.95, 49.2], text: "Northwest Angle", kind: "zone", t: 0.8, keep: false }, { k: "label", at: [-94.2, 49.0], text: "49th parallel", kind: "place", dy: 34, t: 1.2 },
+      { k: "label", at: [-94.7, 49.42], text: "Canada", kind: "country", t: 0.6, keep: false }, { k: "label", at: [-95.1, 48.93], text: "Minnesota, United States", kind: "country", t: 0.9, keep: false }] },
   { kind: "treaty", objective: "Pan to the whole Lake of the Woods, outlined, with the 1783 treaty tag", background: "satellite imagery", cam: { at: [-94.6, 49.3], z: 8.4 }, tag: "Treaty of Paris, 1783",
     overlays: [{ k: "fill", geo: "lake", color: C.water, outline: C.guide, opacity: 0.18, t: 0.3 }, { k: "label", at: [-94.55, 49.3], text: "Lake of the Woods", kind: "water", t: 0.5 }] },
   { kind: "oval", objective: "Schematic oval over the real lake outline, labelled as a schematic of the Mitchell Map's description", background: "satellite imagery", cam: { at: [-94.6, 49.3], z: 8.2 }, tag: "Mitchell Map: lake drawn roughly oval",
@@ -62,7 +65,8 @@ const NWA_SCENES = [
   { kind: "itasca", objective: "The camera pulls south to Lake Itasca with a line back to the Angle", background: "satellite imagery", cam: { at: [-95.1, 48.35], z: 7.2 }, tag: "Lake Itasca: the Mississippi's source",
     overlays: [{ k: "point", at: ITASCA, color: C.route, pulse: true, t: 0.5 }, { k: "label", at: ITASCA, text: "Lake Itasca", kind: "place", dy: 44, t: 0.6 }, { k: "line", coords: [ITASCA, NW], color: C.route, width: 6, dash: [2, 1.6], d: 1.6, t: 0.8, casing: false }, { k: "label", at: [-94.4, 49.0], text: "Lake of the Woods", kind: "water", t: 1.0 }] },
   { kind: "fix", objective: "The 1818 line drawn due south then due west along the parallel", background: "satellite imagery", cam: { at: [-95.4, 49.1], z: 8.6 }, tag: "1818: due north or south, then due west",
-    overlays: [{ k: "line", coords: BOUNDARY, color: C.zone, width: 8, d: 2.0, t: 0.3, keep: true }, { k: "line", coords: PARALLEL, color: C.guide, width: 4, dash: [3, 2], d: 1.2, t: 0.2, casing: false }, { k: "label", at: [-95.5, 49.0], text: "49th parallel", kind: "place", dy: 34, t: 1.0 }] },
+    overlays: [{ k: "line", coords: BOUNDARY, color: C.zone, width: 8, d: 2.0, t: 0.3, keep: true }, { k: "line", coords: PARALLEL, color: C.guide, width: 4, dash: [3, 2], d: 1.2, t: 0.2, casing: false }, { k: "label", at: [-95.5, 49.0], text: "49th parallel", kind: "place", dy: 34, t: 1.0 },
+      { k: "label", at: [-94.8, 49.4], text: "Canada", kind: "country", t: 0.6 }, { k: "label", at: [-95.4, 48.8], text: "Minnesota, United States", kind: "country", t: 0.8 }] },
   { kind: "cut", objective: "The piece cut off east of the line fills red", background: "satellite imagery", cam: { at: [-95.0, 49.2], z: 9.4 }, tag: "1842: the line is confirmed",
     overlays: [{ k: "label", at: [-94.93, 49.2], text: "Cut off", kind: "zone", t: 0.6 }] },
   { kind: "pop", objective: "Population and trust-land share over the Angle", background: "satellite imagery", cam: { at: [-94.95, 49.2], z: 9.9 }, tag: "Northwest Angle today",
@@ -107,7 +111,8 @@ const PR_SLOTS = [
 const PR_SCENES = [
   { kind: "hook", objective: "Open on the peninsula and the road through Canada drawn to Blaine", background: "satellite imagery", cam: { at: [-122.9, 49.04], z: 9.6 }, tag: "25 miles through Canada",
     overlays: [{ k: "fill", geo: "pointRoberts", color: C.zone, outline: C.guide, opacity: 0.55, keep: true, t: 0.2 }, { k: "line", geo: "routeCoords", color: C.route, width: 7, d: 2.6, t: 0.5, arrow: true },
-      { k: "label", at: PRC, text: "Point Roberts", kind: "zone", dy: -48, t: 0.4, keep: false }, { k: "label", at: BLAINE, text: "Blaine, WA", kind: "place", dy: 40, t: 1.2 }, { k: "label", at: [-122.9, 49.18], text: "Canada", kind: "country", t: 1.0 }] },
+      { k: "label", at: PRC, text: "Point Roberts", kind: "zone", dy: -48, t: 0.4, keep: false }, { k: "label", at: BLAINE, text: "Blaine, WA", kind: "place", dy: 40, t: 1.2 }, { k: "label", at: [-122.9, 49.18], text: "Canada", kind: "country", t: 1.0 },
+      { k: "line", coords: PR_PARALLEL, color: C.guide, width: 4, dash: [3, 2], d: 1.4, t: 0.2, casing: false }, { k: "label", at: [-122.62, 49.0], text: "U.S.-Canada border", kind: "place", dy: -30, t: 1.4 }, { k: "label", at: [-122.75, 48.75], text: "Washington, United States", kind: "country", t: 1.6 }] },
   { kind: "treaty", objective: "The 49th parallel drawn across the map; the tip lies south of it", background: "satellite imagery", cam: { at: [-123.0, 49.0], z: 10.9 }, tag: "Oregon Treaty, 1846",
     overlays: [{ k: "line", coords: PR_PARALLEL, color: C.guide, width: 5, dash: [3, 2], d: 1.8, t: 0.3, casing: false }, { k: "label", at: [-122.88, 49.0], text: "49th parallel", kind: "place", dy: -34, t: 1.0 }] },
   { kind: "asked", objective: "Marker pulses on the peninsula with the British request tag", background: "satellite imagery", cam: { at: [-123.05, 48.99], z: 11.6 }, tag: "Britain asked for it, per Wikipedia",
@@ -126,8 +131,11 @@ const PR_META = {
   tags: ["Point Roberts", "exclave", "Oregon Treaty", "49th parallel", "Washington", "British Columbia", "border", "Hidden Past"],
 };
 
+// Locator inset content: which country, where in it, and the neighbour. Outlines and flags are fetched data (hp-locator.json), the marker is the article's own coordinate.
+const locator = (marker, place) => ({ countries: LOC.countries, flagData: LOC.flags, flags: ["United States", "Canada"], labels: [{ text: "United States", at: [-100, 39] }, { text: "Canada", at: [-100, 53] }], marker, place });
+
 export const STORIES = {
-  "northwest-angle": { topic: "The Northwest Angle: how a map error left part of Minnesota above the 49th parallel", sources: { wi: NWA_SRC }, claims: NWA_CLAIMS, slots: NWA_SLOTS, scenes: NWA_SCENES, meta: NWA_META, sourceTag: "Wikipedia: the only place in the contiguous United States north of the 49th parallel, excluding surveying errors." },
-  "point-roberts": { topic: "Point Roberts: the US town reached only through Canada", sources: { wi: PR_SRC }, claims: PR_CLAIMS, slots: PR_SLOTS, scenes: PR_SCENES, meta: PR_META, sourceTag: "Source: Wikipedia, Point Roberts, Washington. Road shown: computed route, about 26 miles." },
+  "northwest-angle": { topic: "The Northwest Angle: how a map error left part of Minnesota above the 49th parallel", sources: { wi: NWA_SRC }, claims: NWA_CLAIMS, slots: NWA_SLOTS, scenes: NWA_SCENES, meta: NWA_META, locator: locator(NW, "Northwest Angle, Minnesota"), sourceTag: "Wikipedia: the only place in the contiguous United States north of the 49th parallel, excluding surveying errors." },
+  "point-roberts": { topic: "Point Roberts: the US town reached only through Canada", sources: { wi: PR_SRC }, claims: PR_CLAIMS, slots: PR_SLOTS, scenes: PR_SCENES, meta: PR_META, locator: locator(PRC, "Point Roberts, Washington"), sourceTag: "Source: Wikipedia, Point Roberts, Washington. Road shown: computed route, about 26 miles." },
 };
 export const GEO_PROPS = { ...GEO, lakeRing: GEO.lake.geometry.coordinates[0], routeCoords: GEO.route.coords };

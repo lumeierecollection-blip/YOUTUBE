@@ -4,7 +4,7 @@
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { FONT_FACES } from "../../fonts-loader.js";
-import { GeoMap } from "../lf2/geomap.jsx";
+import { GeoMap, cameraAt } from "../lf2/geomap.jsx";
 
 const COND = '"Roboto Condensed", sans-serif';
 const clampOpt = { extrapolateLeft: "clamp", extrapolateRight: "clamp" };
@@ -62,7 +62,51 @@ function Stat({ stat, from, to }) {
   );
 }
 
-export function HiddenPastSatShort({ durationInFrames, scenes, captions, geo, credit, sourceTag }) {
+// Locator inset: where the main map is. Draws country outlines (Natural Earth), a live rectangle for the main camera's current view, the place marker and flagged country names.
+// Colours come from the palette prop (config/hp-geo-palette.json); outlines and flags come from data/geo/phase-b/hp-locator.json.
+const LW = 380, LH = 250, LON0 = -128, LON1 = -62, LAT0 = 24, LAT1 = 56;
+const lx = (lon) => ((lon - LON0) / (LON1 - LON0)) * LW, ly = (lat) => ((LAT1 - lat) / (LAT1 - LAT0)) * LH;
+const ringPath = (ring) => ring.map((p, i) => `${i ? "L" : "M"}${lx(p[0]).toFixed(1)} ${ly(p[1]).toFixed(1)}`).join("") + "Z";
+const geomPath = (g) => (g.type === "Polygon" ? [g.coordinates] : g.coordinates).map((poly) => poly.map(ringPath).join("")).join("");
+
+function Locator({ loc, pal, views, from, to }) {
+  const f = useCurrentFrame(), a = Math.min(interpolate(f, [from, from + 12], [0, 1], clampOpt), interpolate(f, [to - 10, to], [1, 0], clampOpt));
+  if (!loc || a <= 0) return null;
+  const cam = cameraAt(views, f), mpp = (78271.52 * Math.cos((cam.center[1] * Math.PI) / 180)) / 2 ** cam.zoom, dLat = (1920 * mpp) / 111320, dLon = (1080 * mpp) / (111320 * Math.cos((cam.center[1] * Math.PI) / 180));
+  const vx = lx(cam.center[0] - dLon / 2), vy = ly(cam.center[1] + dLat / 2), vw = Math.max((dLon / (LON1 - LON0)) * LW, 6), vh = Math.max((dLat / (LAT1 - LAT0)) * LH, 6);
+  const fill = { Canada: pal.canada, "United States": pal.usa, Mexico: pal.mexico };
+  return (
+    <div style={{ position: "absolute", left: 60, top: 190, width: LW + 24, opacity: a, background: pal.panel, borderRadius: 6, padding: 12, fontFamily: COND, color: pal.text }}>
+      <svg width={LW} height={LH} viewBox={`0 0 ${LW} ${LH}`} style={{ display: "block", background: pal.sea }}>
+        {loc.countries.map((c) => <path key={c.name} d={geomPath(c.geometry)} fill={fill[c.name]} stroke={pal.edge} strokeWidth={1.2} />)}
+        {loc.labels.map((l) => <text key={l.text} x={lx(l.at[0])} y={ly(l.at[1])} textAnchor="middle" fontSize={22} fontWeight={700} letterSpacing="0.08em" fill={pal.text} style={{ textTransform: "uppercase" }}>{l.text}</text>)}
+        <rect x={vx} y={vy} width={vw} height={vh} fill="none" stroke={pal.view} strokeWidth={3} />
+        <circle cx={lx(loc.marker[0])} cy={ly(loc.marker[1])} r={7} fill={pal.marker} stroke="#fff" strokeWidth={2} />
+      </svg>
+      <div style={{ marginTop: 8, display: "flex", alignItems: "center", gap: 10, fontSize: 28, fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase" }}>
+        <span style={{ display: "inline-block", width: 14, height: 14, borderRadius: 7, background: pal.marker }} />
+        <span>{loc.place}</span>
+      </div>
+      <div style={{ marginTop: 6, display: "flex", gap: 22, fontSize: 24, letterSpacing: "0.05em", textTransform: "uppercase" }}>
+        {loc.flags.map((n) => <span key={n} style={{ display: "flex", alignItems: "center", gap: 8 }}><img src={loc.flagData[n]} width={40} height={26} style={{ objectFit: "cover", border: "1px solid rgba(255,255,255,0.6)" }} />{n}</span>)}
+      </div>
+    </div>
+  );
+}
+
+// Scale bar from the camera's own zoom at the current frame, in a round number of miles with the kilometre equivalent.
+function ScaleBar({ views, pal }) {
+  const f = useCurrentFrame(), cam = cameraAt(views, f), mpp = (78271.52 * Math.cos((cam.center[1] * Math.PI) / 180)) / 2 ** cam.zoom;
+  const miles = [0.25, 0.5, 1, 2, 5, 10, 20, 50, 100, 200].filter((m) => (m * 1609.344) / mpp <= 300).pop() ?? 0.25, w = (miles * 1609.344) / mpp, km = miles * 1.609344;
+  return (
+    <div style={{ position: "absolute", left: 60, top: 1330, fontFamily: COND, fontWeight: 700, fontSize: 30, color: pal.scale, textShadow: "0 1px 5px #000, 0 0 3px #000" }}>
+      <div style={{ width: w, height: 12, borderLeft: `4px solid ${pal.scale}`, borderRight: `4px solid ${pal.scale}`, borderBottom: `4px solid ${pal.scale}`, boxSizing: "border-box", filter: "drop-shadow(0 1px 3px #000)" }} />
+      <div>{miles} mi · {km < 10 ? km.toFixed(1) : Math.round(km)} km</div>
+    </div>
+  );
+}
+
+export function HiddenPastSatShort({ durationInFrames, scenes, captions, geo, credit, sourceTag, locator, palette }) {
   const f = useCurrentFrame();
   if (!scenes.length) return null;
   const first = camOf(scenes[0].cam), views = [{ f: 0, ...first, zoom: first.zoom - 0.7 }, ...scenes.map((s) => ({ f: Math.round((s.from + s.to) / 2), ...camOf(s.cam) })), { f: durationInFrames, ...camOf(scenes.at(-1).cam) }];
@@ -79,6 +123,8 @@ export function HiddenPastSatShort({ durationInFrames, scenes, captions, geo, cr
       <style>{FONT_FACES}</style>
       <GeoMap views={views} base="s2" terrain={0} hillshade={false} grade={{ saturation: -0.1, contrast: 0.12, brightnessMax: 0.95 }} fills={fills} lines={lines} points={points} labels={labels} credit={credit} vignette={0.45} />
       {scenes.map((s, i) => (<React.Fragment key={i}>{s.tag && <Tag text={s.tag} from={s.from + 4} to={s.to + 4} />}{s.stat && <Stat stat={s.stat} from={s.from + Math.round((s.stat.t ?? 0.4) * FPS)} to={s.to} />}</React.Fragment>))}
+      {locator && <Locator loc={locator} pal={palette.locator} views={views} from={6} to={durationInFrames - 6} />}
+      {locator && <ScaleBar views={views} pal={palette.locator} />}
       {sourceTag && <div style={{ position: "absolute", left: 60, top: 1668, width: 960, lineHeight: 1.25, fontFamily: '"Inter", sans-serif', fontSize: 24, color: "rgba(255,255,255,0.8)", textShadow: "0 1px 4px #000" }}>{sourceTag}</div>}
       <Cap captions={captions} />
       <div style={{ position: "absolute", left: 36, top: 1884, width: 1008 * (f / durationInFrames), height: 8, background: "#fff", opacity: 0.85 }} />
@@ -86,5 +132,5 @@ export function HiddenPastSatShort({ durationInFrames, scenes, captions, geo, cr
   );
 }
 
-const base = { fps: 30, width: 1080, height: 1920, durationInFrames: 1140, defaultProps: { durationInFrames: 1140, scenes: [], captions: [], geo: {}, credit: "", sourceTag: "" } };
+const base = { fps: 30, width: 1080, height: 1920, durationInFrames: 1140, defaultProps: { durationInFrames: 1140, scenes: [], captions: [], geo: {}, credit: "", sourceTag: "", locator: null, palette: null } };
 export const satShortCompositions = [{ id: "HiddenPastSatShort", component: HiddenPastSatShort, ...base }];

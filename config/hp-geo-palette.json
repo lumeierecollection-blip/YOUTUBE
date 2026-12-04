@@ -1,0 +1,5 @@
+{
+  "note": "Colours for the Hidden Past satellite Shorts' map overlays and locator inset. Colour lives here, not in code or prompts (CHECK-REGISTER SCR-13).",
+  "overlay": { "zone": "#E5484D", "water": "#58A6FF", "guide": "#FFFFFF", "route": "#FFD23F" },
+  "locator": { "panel": "rgba(8,11,16,0.88)", "sea": "#0d1b2a", "canada": "#566b80", "usa": "#8aa3bd", "mexico": "#3a4756", "edge": "rgba(255,255,255,0.7)", "view": "#FFD23F", "marker": "#E5484D", "text": "#FFFFFF", "scale": "#FFFFFF" }
+}
