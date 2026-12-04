@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-04T13:48:55.183Z",
+  "rebuilt_at": "2026-12-04T13:48:57.360Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -118,9 +118,9 @@
     {
       "key": "hidden-past",
       "agent": "agent-hidden-past",
-      "stage": "qa_passed",
+      "stage": "preview_ready",
       "status": "ok",
-      "at": "2026-12-04T13:48:54.776Z",
+      "at": "2026-12-04T13:48:57.077Z",
       "branch": "preview/hidden-past-point-roberts",
       "commit": "39d1fbd2",
       "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47342941337#artifacts)",
@@ -131,7 +131,7 @@
       "plan": "[scene-plan.json](hidden-past/run-47342941337-1/scene-plan.json)",
       "qa": "[qa-report.json](hidden-past/run-47342941337-1/qa-report.json)",
       "blocker": "",
-      "lastOk": "2026-12-04T13:48:54.776Z",
+      "lastOk": "2026-12-04T13:48:57.077Z",
       "run": "run-47342941337-1"
     },
     {
