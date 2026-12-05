@@ -1,0 +1,223 @@
+{
+  "file": "voice-music-sfx.mp3",
+  "base": "voice-and-music.mp3",
+  "count": 24,
+  "events": [
+    {
+      "t_s": 1.967,
+      "file": "pop.mp3",
+      "gain": 0.6,
+      "why": "A: 'SPORTS BET' rises",
+      "licence": "CC0 1.0",
+      "author": "Kenney, Interface Sounds (drop_001)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 2.9,
+      "file": "impact.mp3",
+      "gain": 1,
+      "why": "A: 'NOT' slams in on the spoken word",
+      "licence": "CC0 1.0",
+      "author": "Kenney, Impact Sounds 1.0 (impactSoft_heavy_000, trimmed)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 3.633,
+      "file": "whoosh.mp3",
+      "gain": 0.5,
+      "why": "A: red strike drawn through SWAP",
+      "licence": "CC0 1.0",
+      "author": "Swishes Sound Pack (swish-9)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 3.467,
+      "file": "whoosh.mp3",
+      "gain": 0.9,
+      "why": "A to B: whip transition",
+      "licence": "CC0 1.0",
+      "author": "Swishes Sound Pack (swish-9)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 6.133,
+      "file": "interface-kenney/select_001.wav",
+      "gain": 0.8,
+      "why": "B: spotlight and highlight begin on the page",
+      "licence": "CC0 1.0",
+      "author": "Kenney, Interface Sounds 1.0",
+      "proof": "public/sfx/interface-kenney/LICENSE.txt"
+    },
+    {
+      "t_s": 9.433,
+      "file": "reveal.mp3",
+      "gain": 0.45,
+      "why": "B: quote complete",
+      "licence": "CC0 1.0",
+      "author": "Kenney, Interface Sounds (confirmation_002)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 9.333,
+      "file": "interface-kenney/maximize_006.wav",
+      "gain": 0.8,
+      "why": "B to C: iris opens from the marker dot",
+      "licence": "CC0 1.0",
+      "author": "Kenney, Interface Sounds 1.0",
+      "proof": "public/sfx/interface-kenney/LICENSE.txt"
+    },
+    {
+      "t_s": 10.767,
+      "file": "number-count.mp3",
+      "gain": 0.9,
+      "why": "C: date digit 2",
+      "licence": "CC0 1.0",
+      "author": "Kenney, Interface Sounds (tick_004)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 10.9,
+      "file": "number-count.mp3",
+      "gain": 0.9,
+      "why": "C: date digit 5",
+      "licence": "CC0 1.0",
+      "author": "Kenney, Interface Sounds (tick_004)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 12.7,
+      "file": "whoosh.mp3",
+      "gain": 0.5,
+      "why": "C: holding page rises",
+      "licence": "CC0 1.0",
+      "author": "Swishes Sound Pack (swish-9)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 12.967,
+      "file": "interface-kenney/select_001.wav",
+      "gain": 0.7,
+      "why": "C: highlight begins on the holding",
+      "licence": "CC0 1.0",
+      "author": "Kenney, Interface Sounds 1.0",
+      "proof": "public/sfx/interface-kenney/LICENSE.txt"
+    },
+    {
+      "t_s": 18.267,
+      "file": "pop.mp3",
+      "gain": 0.6,
+      "why": "D: first node appears",
+      "licence": "CC0 1.0",
+      "author": "Kenney, Interface Sounds (drop_001)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 18.533,
+      "file": "whoosh.mp3",
+      "gain": 0.35,
+      "why": "D: link drawn",
+      "licence": "CC0 1.0",
+      "author": "Swishes Sound Pack (swish-9)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 20.433,
+      "file": "interface-kenney/confirmation_002.wav",
+      "gain": 0.7,
+      "why": "D: financial consequence lights",
+      "licence": "CC0 1.0",
+      "author": "Kenney, Interface Sounds 1.0",
+      "proof": "public/sfx/interface-kenney/LICENSE.txt"
+    },
+    {
+      "t_s": 22.067,
+      "file": "whoosh.mp3",
+      "gain": 0.45,
+      "why": "D: camera pans to the second chain",
+      "licence": "CC0 1.0",
+      "author": "Swishes Sound Pack (swish-9)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 22.333,
+      "file": "pop.mp3",
+      "gain": 0.6,
+      "why": "D: sports contract node appears",
+      "licence": "CC0 1.0",
+      "author": "Kenney, Interface Sounds (drop_001)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 23.633,
+      "file": "whoosh.mp3",
+      "gain": 0.3,
+      "why": "D: detour drawn",
+      "licence": "CC0 1.0",
+      "author": "Swishes Sound Pack (swish-9)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 25.067,
+      "file": "interface-kenney/drop_003.wav",
+      "gain": 0.8,
+      "why": "D: downstream node lights in the warning colour",
+      "licence": "CC0 1.0",
+      "author": "Kenney, Interface Sounds 1.0",
+      "proof": "public/sfx/interface-kenney/LICENSE.txt"
+    },
+    {
+      "t_s": 26.933,
+      "file": "impact.mp3",
+      "gain": 0.8,
+      "why": "E: PRELIMINARY INJUNCTIONS box slams in",
+      "licence": "CC0 1.0",
+      "author": "Kenney, Impact Sounds 1.0 (impactSoft_heavy_000, trimmed)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 28.6,
+      "file": "pop.mp3",
+      "gain": 0.6,
+      "why": "E: the ghost FINAL JUDGMENT box appears",
+      "licence": "CC0 1.0",
+      "author": "Kenney, Interface Sounds (drop_001)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 28.733,
+      "file": "whoosh.mp3",
+      "gain": 0.4,
+      "why": "E: strike drawn",
+      "licence": "CC0 1.0",
+      "author": "Swishes Sound Pack (swish-9)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 30.067,
+      "file": "whoosh.mp3",
+      "gain": 0.7,
+      "why": "E: the box morphs into SIXTH CIRCUIT",
+      "licence": "CC0 1.0",
+      "author": "Swishes Sound Pack (swish-9)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 31.067,
+      "file": "pop.mp3",
+      "gain": 0.7,
+      "why": "E: THIRD CIRCUIT splits out",
+      "licence": "CC0 1.0",
+      "author": "Kenney, Interface Sounds (drop_001)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 32.467,
+      "file": "interface-kenney/confirmation_002.wav",
+      "gain": 0.6,
+      "why": "E: THIRD CIRCUIT lights",
+      "licence": "CC0 1.0",
+      "author": "Kenney, Interface Sounds 1.0",
+      "proof": "public/sfx/interface-kenney/LICENSE.txt"
+    }
+  ]
+}
