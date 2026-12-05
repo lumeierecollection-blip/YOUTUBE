@@ -1,0 +1,103 @@
+{
+  "topic_slug": "autonomous-university-barcelona-yellow-rockrose-study",
+  "strongest_angle": "Examine the 15-year ecological study by the Autonomous University of Barcelona showing that yellow rockrose in Doñana National Park dropped from covering 43 percent of the shrubland to just 22 percent between 2007 and 2022.",
+  "key_facts": [
+    {
+      "fact": "Yellow rockrose, also known locally as jaguarzo in Doñana National Park, covers about 22 percent of the monte blanco shrubland down from 43 percent in 2007 according to a study led by the Autonomous University of Barcelona.",
+      "source_url": "https://roaxnews.com/rosemary-overtakes-yellow-rockrose-in-spains-donana-as-aridity-rises",
+      "source_name": "Roax News",
+      "confidence": "high"
+    },
+    {
+      "fact": "Rosemary has spread significantly from covering 11 percent to 40 percent of the shrubland over the same stretch between 2007 and 2022 in Doñana National Park.",
+      "source_url": "https://roaxnews.com/rosemary-overtakes-yellow-rockrose-in-spains-donana-as-aridity-rises",
+      "source_name": "Roax News",
+      "confidence": "high"
+    },
+    {
+      "fact": "A study published in the Journal of Applied Ecology and led by the Autonomous University of Barcelona, CREAF, and the Doñana Biological Station analyzed ten shrub species over nearly two decades.",
+      "source_url": "https://www.uab.cat/web/newsroom/news-detail/donana-national-park-s-iconic-yellow-rockrose-loses-ground-to-rosemary-1345830290613.html?detid=1346010591735",
+      "source_name": "Universitat Autònoma de Barcelona",
+      "confidence": "high"
+    },
+    {
+      "fact": "Researchers monitored vegetation changes over 15 years across 18 plots in the monte blanco shrubland of Doñana National Park.",
+      "source_url": "https://phys.org/news/2026-12-doana-national-iconic-yellow-rockrose.html",
+      "source_name": "Phys.org",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Yellow rockrose coverage 2022",
+      "value": 22,
+      "unit": "percent",
+      "source_url": "https://roaxnews.com/rosemary-overtakes-yellow-rockrose-in-spains-donana-as-aridity-rises"
+    },
+    {
+      "label": "Yellow rockrose coverage 2007",
+      "value": 43,
+      "unit": "percent",
+      "source_url": "https://roaxnews.com/rosemary-overtakes-yellow-rockrose-in-spains-donana-as-aridity-rises"
+    },
+    {
+      "label": "Rosemary coverage later period",
+      "value": 40,
+      "unit": "percent",
+      "source_url": "https://roaxnews.com/rosemary-overtakes-yellow-rockrose-in-spains-donana-as-aridity-rises"
+    },
+    {
+      "label": "Rosemary coverage earlier period",
+      "value": 11,
+      "unit": "percent",
+      "source_url": "https://roaxnews.com/rosemary-overtakes-yellow-rockrose-in-spains-donana-as-aridity-rises"
+    },
+    {
+      "label": "Study duration in years",
+      "value": 15,
+      "unit": "years",
+      "source_url": "https://phys.org/news/2026-12-doana-national-iconic-yellow-rockrose.html"
+    },
+    {
+      "label": "Number of monitored plots",
+      "value": 18,
+      "unit": "plots",
+      "source_url": "https://phys.org/news/2026-12-doana-national-iconic-yellow-rockrose.html"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Autonomous University of Barcelona",
+      "kind": "organization"
+    },
+    {
+      "name": "Doñana National Park",
+      "kind": "place"
+    },
+    {
+      "name": "CREAF",
+      "kind": "organization"
+    },
+    {
+      "name": "Doñana Biological Station",
+      "kind": "organization"
+    },
+    {
+      "name": "EBD-CSIC",
+      "kind": "organization"
+    },
+    {
+      "name": "Journal of Applied Ecology",
+      "kind": "object"
+    },
+    {
+      "name": "Yellow rockrose",
+      "kind": "object"
+    },
+    {
+      "name": "Rosemary",
+      "kind": "object"
+    }
+  ]
+}

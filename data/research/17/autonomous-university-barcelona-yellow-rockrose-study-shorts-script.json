@@ -1,0 +1,80 @@
+{
+  "channel_id": "17",
+  "topic_slug": "autonomous-university-barcelona-yellow-rockrose-study",
+  "format": "shorts",
+  "hook": "In Spain's Doñana National Park, yellow rockrose cover dropped from 43%.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "In Spain's Doñana National Park, yellow rockrose cover dropped from 43%.",
+      "visual_cue": "Wide cinematic aerial shot of the arid monte blanco shrubland landscape in Doñana National Park.",
+      "sfx_cue": "Low wind drone with subtle acoustic resonance",
+      "b_roll": [
+        "Aerial view of Doñana National Park shrubland terrain"
+      ],
+      "transition_out": "Cut",
+      "text_overlay": {
+        "text": "Doñana National Park: 43% to 22%"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "Between 2007 and 2022, Autonomous University of Barcelona researchers monitored 18 plots of monte blanco shrubland. Yellow rockrose cover plummeted to 22%. Which plant expanded across Doñana National Park over those 15 years?",
+      "visual_cue": "Close-up macro of yellow rockrose flowers fading into dry shrub plots under intense sunlight.",
+      "sfx_cue": "Subtle camera shutter click and soft wind whisper",
+      "b_roll": [
+        "Botanical field measurement tools placed in shrubland plot",
+        "Autonomous University of Barcelona research paper document excerpt"
+      ],
+      "transition_out": "Whip pan",
+      "text_overlay": {
+        "text": "15-Year Ecological Study (18 Plots)"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "However, a 15-year study in the Journal of Applied Ecology revealed that rosemary didn't shrink.",
+      "visual_cue": "Macro focus shift from yellow rockrose blossoms to dense green rosemary leaves.",
+      "sfx_cue": "Low thrum riser sound effect",
+      "b_roll": [
+        "Journal of Applied Ecology publication logo overlay"
+      ],
+      "transition_out": "Dissolve",
+      "text_overlay": {
+        "text": "Journal of Applied Ecology"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Rosemary surged from 11% to 40% cover across those 18 plots. The Doñana Biological Station tracked ten shrub species across the park.",
+      "visual_cue": "Split frame showing side-by-side growth tracking charts of yellow rockrose declining and rosemary expanding.",
+      "sfx_cue": "Pulsing tone building to dramatic resolution",
+      "b_roll": [
+        "Dense rosemary shrubs thriving in arid Mediterranean terrain",
+        "Doñana Biological Station field survey site marker"
+      ],
+      "transition_out": "Cut",
+      "text_overlay": {
+        "text": "Rosemary: 11% → 40% Coverage"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Yellow rockrose now covers just 22% of Doñana's shrubland.",
+      "visual_cue": "Slow backward tracking shot across the sunlit monte blanco shrubland horizon.",
+      "sfx_cue": "Soft wind fade out",
+      "b_roll": [
+        "Panoramic sunlight over Doñana National Park vegetation"
+      ],
+      "transition_out": "Fade to black",
+      "text_overlay": {
+        "text": "Yellow Rockrose: 22% Remaining"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://roaxnews.com/rosemary-overtakes-yellow-rockrose-in-spains-donana-as-aridity-rises",
+    "https://www.uab.cat/web/newsroom/news-detail/donana-national-park-s-iconic-yellow-rockrose-loses-ground-to-rosemary-1345830290613.html?detid=1346010591735",
+    "https://phys.org/news/2026-12-doana-national-iconic-yellow-rockrose.html"
+  ]
+}
