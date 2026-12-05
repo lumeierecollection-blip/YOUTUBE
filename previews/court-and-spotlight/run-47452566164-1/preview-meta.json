@@ -2,11 +2,12 @@
   "channel": "court-and-spotlight",
   "production_run": "run-47452566164-1",
   "agent": "agent-court-and-spotlight",
-  "stage": "script_approved",
-  "status": "pending",
-  "timestamp": "2026-12-05T00:14:31.890Z",
+  "stage": "voice_complete",
+  "status": "ok",
+  "timestamp": "2026-12-05T00:14:51.940Z",
   "branch": "preview/court-and-spotlight-lastclause-motion-proof",
   "commit": "7b625f8a0a9e02cad711be0a6861e21e5a526f7e",
   "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47452566164#artifacts",
-  "note": "not reviewed by the engine critic"
+  "engine": "gemini:Charon",
+  "wpm": 152.9
 }
