@@ -90,7 +90,7 @@ function SceneC({ t, g0, cue, dur, d, images, photo }) {
     </Stage>
     <Chip t={t} x={96} y={64} label="Court finding · the holding" color={t.finding} at={4} />
     <Mono x={930} y={290 + Math.round(d.crop.h * s) + 30} w={900} size={19} color={t.dim} style={{ opacity: prog(f, held + 4, held + 18, E.out) }}>Opinion, page 3 · the holding</Mono>
-    <Mono x={1180} y={1014} w={660} size={15} color={t.dim} style={{ textAlign: "right", letterSpacing: "0.06em", opacity: 0.85 }}>Illustrative image, not of the case: {photo.credit}</Mono>
+    <Mono x={1180} y={948} w={660} size={15} color={t.dim} style={{ textAlign: "right", letterSpacing: "0.06em", opacity: 0.85 }}>{photo.credit}</Mono>
     <Source t={t} show={10}>{d.source}</Source>
   </>);
 }
@@ -99,22 +99,22 @@ function SceneC({ t, g0, cue, dur, d, images, photo }) {
 function SceneD({ t, g0, cue, dur }) {
   const f = useCurrentFrame(), T = (g) => g - g0, cs = cue.D, r1 = 300, r2 = 760;
   const pan = prog(f, T(cs.sports) - 8, T(cs.sports) + 16, E.inOut);
-  const cam = camAt(f, [[0, aim({ x: 960, y: r1 + 60 }, 1.12, W, H)], [dur, aim({ x: 960, y: r1 + 60 }, 1.12, W, H)]], W, H);
-  const y = mix(0, (r2 - r1) * 1.12, pan), c2 = { ...cam, y: cam.y + y };
+  const cam = camAt(f, [[0, aim({ x: 960, y: r1 + 40 }, 1.2, W, H)], [dur, aim({ x: 960, y: r1 + 40 }, 1.2, W, H)]], W, H);
+  const y = mix(0, (r2 - r1) * 1.2, pan), c2 = { ...cam, y: cam.y + y };
   return (<>
     <Stage cam={c2}>
       <Lamp t={t} x={0.7} y={0.3} o={0.14} hue={t.mark} />
       <Layer p={0.5}><div style={abs(-200, -200, W + 400, H + 800, { backgroundImage: "radial-gradient(rgba(255,255,255,0.10) 2px, transparent 2px)", backgroundSize: "56px 56px" })} /></Layer>
       <Layer p={1}>
-        <Mono x={96} y={r1 - 150} w={1200} size={22} color={t.mark} style={{ opacity: prog(f, T(cs.swap) - 4, T(cs.swap) + 8, E.out) }}>What the opinion says a swap needs</Mono>
-        <Node t={t} x={420} y={r1} w={470} h={170} label="a change in interest rates" sub="the opinion's example" appear={T(cs.event)} lit={T(cs.event) + 6} size={38} />
-        <DrawPath d={`M 655 ${r1} L 1265 ${r1}`} from={T(cs.intrinsically)} to={T(cs.financial) + 4} color={t.mark} width={7} glow={14} ease={E.inOut} />
-        <Node t={t} x={1500} y={r1} w={470} h={170} label="a financial consequence" sub="intrinsically associated" appear={T(cs.financial) - 2} lit={T(cs.consequence)} size={38} />
-        <Mono x={96} y={r2 - 150} w={1400} size={22} color={t.accent} style={{ opacity: prog(f, T(cs.sports) - 4, T(cs.sports) + 8, E.out) }}>What the court says about Kalshi's contracts</Mono>
-        <Node t={t} x={420} y={r2} w={470} h={170} label="Kalshi's sports-event contracts" appear={T(cs.sports)} lit={T(cs.sports) + 6} size={36} color={t.accent} />
-        <DrawPath d={`M 655 ${r2} C 790 ${r2} 800 ${r2 + 190} 960 ${r2 + 190} S 1130 ${r2} 1265 ${r2}`} from={T(cs.only)} to={T(cs.downstream) + 14} color={t.accent} width={7} glow={10} dash="16 14" ease={E.inOut} />
-        <Mono x={900} y={r2 + 118} w={120} size={22} color={t.accent} style={{ textAlign: "center", opacity: prog(f, T(cs.only), T(cs.only) + 10, E.out) }}>only</Mono>
-        <Node t={t} x={1500} y={r2} w={470} h={170} label="downstream economic consequences" appear={T(cs.downstream) - 2} lit={T(cs.ones)} size={34} color={t.accent} />
+        <Mono x={260} y={r1 - 170} w={1200} size={22} color={t.mark} style={{ opacity: prog(f, T(cs.swap) - 4, T(cs.swap) + 8, E.out) }}>What the opinion says a swap needs</Mono>
+        <Node t={t} x={520} y={r1} w={560} h={200} label="a change in interest rates" sub="the opinion's example" appear={T(cs.event)} lit={T(cs.event) + 6} size={44} />
+        <DrawPath d={`M 800 ${r1} L 1120 ${r1}`} from={T(cs.intrinsically)} to={T(cs.financial) + 4} color={t.mark} width={7} glow={14} ease={E.inOut} />
+        <Node t={t} x={1400} y={r1} w={560} h={200} label="a financial consequence" sub="intrinsically associated" appear={T(cs.financial) - 2} lit={T(cs.consequence)} size={44} />
+        <Mono x={260} y={r2 - 170} w={1400} size={22} color={t.accent} style={{ opacity: prog(f, T(cs.sports) - 4, T(cs.sports) + 8, E.out) }}>What the court says about Kalshi's contracts</Mono>
+        <Node t={t} x={520} y={r2} w={560} h={200} label="Kalshi's sports-event contracts" appear={T(cs.sports)} lit={T(cs.sports) + 6} size={42} color={t.accent} />
+        <DrawPath d={`M 800 ${r2} C 880 ${r2} 890 ${r2 + 170} 960 ${r2 + 170} S 1040 ${r2} 1120 ${r2}`} from={T(cs.only)} to={T(cs.downstream) + 14} color={t.accent} width={7} glow={10} dash="16 14" ease={E.inOut} />
+        <Mono x={900} y={r2 + 185} w={120} size={22} color={t.accent} style={{ textAlign: "center", opacity: prog(f, T(cs.only), T(cs.only) + 10, E.out) }}>only</Mono>
+        <Node t={t} x={1400} y={r2} w={560} h={200} label="downstream economic consequences" appear={T(cs.downstream) - 2} lit={T(cs.ones)} size={38} color={t.accent} />
       </Layer>
     </Stage>
     <Chip t={t} x={96} y={64} label="Court finding · the test" color={t.finding} at={4} />
@@ -152,7 +152,7 @@ function SceneE({ t, g0, cue, dur, d, images }) {
         </>}
         <Mono x={400} y={355} w={320} size={17} color={t.mark} style={{ textAlign: "center", opacity: prog(f, m1, m1 + 10, E.out) }}>held: not a swap</Mono>
       </Layer>
-      <Layer p={1.1}><PageCard t={t} img={img} crop={d.crop} x={580} y={565} w={760} rise={T(cs.footnote)} riseLen={20} spot={{ rects: d.rects, a: third }} marks={[{ rects: d.rects, a: third, b: T(cs.circuitEnd) }]} edge={t.accent} /></Layer>
+      <Layer p={1.1}><PageCard t={t} img={img} crop={d.crop} x={410} y={610} w={1100} rise={T(cs.footnote)} riseLen={20} spot={{ rects: d.rects, a: third }} marks={[{ rects: d.rects, a: third, b: T(cs.circuitEnd) }]} edge={t.accent} /></Layer>
     </Stage>
     <Chip t={t} x={96} y={64} label="Court finding · what kind of ruling" color={t.finding} at={4} />
     <Source t={t} show={10}>{d.source}</Source>
