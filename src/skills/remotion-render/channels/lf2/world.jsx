@@ -83,9 +83,9 @@ function Node({ t, n }) {
   if (f < n.at) return null;
   return (
     <div style={{ position: "absolute", left: n.x - n.w / 2, top: n.y - n.h / 2, width: n.w, height: n.h, opacity: o, transform: `scale(${0.55 + 0.45 * p})`, background: `linear-gradient(160deg, ${t.bg2}, ${t.bg})`, border: `3px solid ${tone}`, boxShadow: `0 24px 70px rgba(0,0,0,0.65), 0 0 38px ${tone}33`, padding: "20px 26px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center", gap: 8 }}>
-      {n.tag ? <div style={{ fontFamily: F.mono, fontWeight: 700, fontSize: 22, letterSpacing: "0.12em", color: tone }}>{n.tag}</div> : null}
-      <div style={{ fontFamily: F.cond, fontWeight: 900, fontSize: n.size || 52, lineHeight: 1, color: "#fff" }}>{n.label}</div>
-      {n.sub ? <div style={{ fontFamily: F.sans, fontWeight: 500, fontSize: 26, lineHeight: 1.25, color: "rgba(255,255,255,0.78)" }}>{n.sub}</div> : null}
+      {n.tag ? <div style={{ fontFamily: F.mono, fontWeight: 700, fontSize: 26, letterSpacing: "0.12em", color: tone }}>{n.tag}</div> : null}
+      <div style={{ fontFamily: F.cond, fontWeight: 900, fontSize: n.size || 64, lineHeight: 1, color: "#fff" }}>{n.label}</div>
+      {n.sub ? <div style={{ fontFamily: F.sans, fontWeight: 500, fontSize: 32, lineHeight: 1.22, color: "rgba(255,255,255,0.8)" }}>{n.sub}</div> : null}
     </div>);
 }
 function Edge({ t, e, nodes }) {
@@ -141,23 +141,23 @@ export function Chapter({ t, kicker, words, rule = [], playhead = 0, blackFrom, 
     <AbsoluteFill style={{ background: t.bg }}>
       <Fonts />
       <Ground t={t} cam={cam} f={f} />
-      <div style={{ position: "absolute", left: 120, right: 120, top: 250, textAlign: "left", fontFamily: F.cond, fontWeight: 900, fontSize: 250, lineHeight: 0.92, color: t.accent, letterSpacing: "0.01em", textTransform: "uppercase" }}>
+      <div style={{ position: "absolute", left: 120, right: 120, top: 120, textAlign: "left", fontFamily: F.cond, fontWeight: 900, fontSize: 330, lineHeight: 0.92, color: t.accent, letterSpacing: "0.01em", textTransform: "uppercase" }}>
         {kicker ? <div style={{ fontFamily: F.mono, fontWeight: 700, fontSize: 30, letterSpacing: "0.22em", color: "rgba(255,255,255,0.8)", marginBottom: 26, opacity: ramp(f, 0, 10) }}>{kicker}</div> : null}
         {words.map((w, i) => {
           const k = lead[i], g = f >= w.at && k < 5, j = g ? (hash(f, i) - 0.5) * 36 : 0;
-          if (f < w.at) return <div key={i} style={{ height: 230 }} />;
-          return <div key={i} style={{ position: "relative", display: "block", height: 230, transform: `translateX(${j}px)`, opacity: 1 }}>
+          if (f < w.at) return <div key={i} style={{ height: 300 }} />;
+          return <div key={i} style={{ position: "relative", display: "block", height: 300, transform: `translateX(${j}px)`, opacity: 1 }}>
             <span style={{ position: "absolute", left: 0, top: 0 }}>{w.text}</span>
             {g ? <span style={{ position: "absolute", left: -16 + hash(f, i + 3) * 10, top: 0, color: "#fff", mixBlendMode: "screen", clipPath: `inset(${Math.floor(hash(f, i + 5) * 55)}% 0 ${Math.floor(hash(f, i + 6) * 30)}% 0)` }}>{w.text}</span> : null}
           </div>;
         })}
       </div>
-      {cfg.length ? <div style={{ position: "absolute", left: 120, right: 120, bottom: 160, opacity: ramp(f, last + 10, last + 24) }}>
+      {cfg.length ? <div style={{ position: "absolute", left: 300, right: 300, bottom: 150, opacity: ramp(f, last + 10, last + 24) }}>
         <div style={{ position: "relative", height: 8, background: "rgba(255,255,255,0.28)" }}>
           <div style={{ position: "absolute", left: 0, top: 0, height: 8, width: `${100 * ramp(f, last + 10, last + 40, eio) * (playhead / (cfg.length - 1))}%`, background: t.mark }} />
           {cfg.map((r, i) => { const pos = (i / (cfg.length - 1)) * 100, act = i === playhead, on = f >= last + 10 + (i / cfg.length) * 20; return (
             <div key={i} style={{ position: "absolute", left: `${pos}%`, top: -14, transform: "translateX(-50%)", textAlign: "center", opacity: on ? 1 : 0 }}>
-              <div style={{ width: 20, height: 36, margin: "0 auto", background: act ? t.mark : "rgba(255,255,255,0.7)" }} />
+              <div style={{ position: "relative", width: 20, height: 36, margin: "0 auto", background: act ? t.mark : "rgba(255,255,255,0.7)" }}>{act && on ? <div style={{ position: "absolute", left: "50%", top: "50%", width: 20, height: 36, border: `3px solid ${t.mark}`, opacity: 1 - ((f * 1) % 36) / 36, transform: `translate(-50%,-50%) scale(${1 + ((f * 1) % 36) / 12})` }} /> : null}</div>
               <div style={{ marginTop: 14, fontFamily: F.mono, fontWeight: 700, fontSize: 26, letterSpacing: "0.1em", color: act ? t.mark : "rgba(255,255,255,0.8)", whiteSpace: "nowrap" }}>{r.date}</div>
               <div style={{ marginTop: 4, fontFamily: F.sans, fontWeight: 500, fontSize: 24, color: "rgba(255,255,255,0.72)", whiteSpace: "nowrap" }}>{r.text}</div>
             </div>); })}

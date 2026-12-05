@@ -8,7 +8,7 @@ import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoCo
 import { F, Fonts, Finish, clamp, eio, eo, expo, lerp, ramp, typed } from "./kit.jsx";
 
 const src = (p) => (p.startsWith("data:") || p.startsWith("http") ? p : staticFile(p));
-const STATUS = { finding: ["COURT FINDING", "#2FBF71"], official: ["OFFICIAL STATEMENT", "#4DA3FF"], reported: ["REPORTED", "#F2B441"], allegation: ["ALLEGATION · NOT PROVEN", "#E5484D"], acquitted: ["ACQUITTED", "#9AA3AD"], fact: ["ON THE RECORD", "#E8ECEF"] };
+const STATUS = { finding: ["COURT FINDING", "#2FBF71"], official: ["OFFICIAL STATEMENT", "#4DA3FF"], reported: ["REPORTED", "#F2B441"], allegation: ["ALLEGATION · NOT PROVEN", "#E5484D"], acquitted: ["ACQUITTED", "#9AA3AD"], fact: ["ON THE RECORD", "#E8ECEF"], illustration: ["ILLUSTRATION", "#9AA3AD"] };
 
 /** Status chip: what kind of claim this card makes. Always present. */
 export function Status({ kind = "fact", x = 70, y = 56, from = 0 }) {
@@ -26,11 +26,11 @@ const Back = ({ t, children }) => <AbsoluteFill style={{ background: `radial-gra
  * real words (rects come from the capture tool); everything else dims. image: { file, w, h }; highlights: [{ rects:[{x,y,w,h}], from, color }];
  * cam: [{ f, x, y, zoom }] in image pixels (centre point + zoom); or auto: follows the highlights.
  */
-export function Source({ t, image, highlights = [], cam, status = "official", bug, label, paper = true, tilt = 0 }) {
+export function Source({ t, image, highlights = [], cam, status = "official", bug, label, paper = true, tilt = 0, creep = 0, pushFrames = 28 }) {
   const f = useCurrentFrame(), W = 1920, H = 1080;
   const auto = cam || [{ f: 0, x: image.w / 2, y: Math.min(image.h / 2, (H / 2) * (image.w / 1500)), zoom: 1500 / image.w }, ...highlights.map((h) => { const xs = h.rects.map((r) => r.x), ys = h.rects.map((r) => r.y), x1 = Math.max(...h.rects.map((r) => r.x + r.w)), y1 = Math.max(...h.rects.map((r) => r.y + r.h)), w = x1 - Math.min(...xs); return { f: h.from + 4, x: (Math.min(...xs) + x1) / 2, y: (Math.min(...ys) + y1) / 2, zoom: Math.min(2.2, 1350 / w) * (h.zoom || 1) }; })];
   let i = 0; while (i < auto.length - 2 && f > auto[i + 1].f) i++;
-  const a = auto[i], b = auto[Math.min(i + 1, auto.length - 1)], k = a === b ? 0 : interpolate(f, [Math.max(a.f, b.f - 28), b.f], [0, 1], { ...clamp, easing: eio }), cx = a.x + (b.x - a.x) * k, cy = a.y + (b.y - a.y) * k, z = a.zoom + (b.zoom - a.zoom) * k;
+  const a = auto[i], b = auto[Math.min(i + 1, auto.length - 1)], k = a === b ? 0 : interpolate(f, [Math.max(a.f, b.f - pushFrames), b.f], [0, 1], { ...clamp, easing: eio }), cx = a.x + (b.x - a.x) * k, cy = a.y + (b.y - a.y) * k, z = (a.zoom + (b.zoom - a.zoom) * k) * (1 + creep * f);
   const active = highlights.filter((h) => f >= h.from), dim = active.length ? ramp(f, active[0].from, active[0].from + 14) * 0.5 : 0;
   return (
     <Back t={t}>

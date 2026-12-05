@@ -4,6 +4,7 @@
  * (Pixabay Content License: free commercial use, no attribution required; id, page, uploader and licence are still recorded), skips AI-generated / animation / 3D / green
  * screen results, downloads the medium rendition, trims it to at most MAXS seconds, scales to 1280x720, removes the audio, and writes public/lf2/footage/<id>.mp4.
  * Clips are generic and are always labelled "illustrative" on screen: they are never presented as the event being discussed.
+ * An entry with plain: true skips the tag bonus above (it favours sport, ship and castle tags, which pulled a castle roof in for a court query on 5 Dec 2026).
  * Usage: PIXABAY_API_KEY=... node platform/longform/v2/fetch-footage.mjs <episode-slug>
  */
 import { spawnSync } from "node:child_process";
@@ -31,7 +32,7 @@ for (const f of FOOTAGE) {
     const toks = q.toLowerCase().split(/\s+/);
     const scored = (await r.json()).hits
       .filter((h) => !BAD.test(h.tags) && !USED.has(h.id) && h.duration >= 5 && (h.videos.medium?.url || h.videos.small?.url) && (!FOOTAGE_REQUIRE || FOOTAGE_REQUIRE.test(h.tags)) && !(FOOTAGE_EXCLUDE && FOOTAGE_EXCLUDE.test(h.tags)))
-      .map((h) => ({ h, score: toks.filter((t) => h.tags.toLowerCase().includes(t)).length * 2 + (h.tags.match(/stadium|match|player|players|fans|crowd|goal|penalty|goalkeeper|sailing|ship|castle|fort|armor|horse|flag/gi) || []).length }))
+      .map((h) => ({ h, score: toks.filter((t) => h.tags.toLowerCase().includes(t)).length * 2 + (f.plain ? 0 : (h.tags.match(/stadium|match|player|players|fans|crowd|goal|penalty|goalkeeper|sailing|ship|castle|fort|armor|horse|flag/gi) || []).length) }))
       .sort((x, y) => y.score - x.score);
     hits = scored.map((x) => x.h);
     if (hits.length) break;
