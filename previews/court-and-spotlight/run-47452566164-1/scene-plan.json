@@ -1,0 +1,77 @@
+{
+  "channel": "court-and-spotlight",
+  "production_run": "run-47452566164-1",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "A federal appeals court says a sports bet is not a swap.",
+      "main_point": "State the holding on frame one: a sports bet is not a swap",
+      "visual_objective": "State the holding on frame one: a sports bet is not a swap",
+      "treatment": "kinetic type, strike-through, camera punch",
+      "background": "white",
+      "skill": "remotion",
+      "claim_ids": [
+        "K1"
+      ],
+      "start_s": 0,
+      "end_s": 3.8666666666666667
+    },
+    {
+      "scene_id": "s2",
+      "narration": "Kalshi had marketed itself as the first nationwide legal sports betting platform.",
+      "main_point": "Show the opinion's own words about Kalshi's marketing",
+      "visual_objective": "Show the opinion's own words about Kalshi's marketing",
+      "treatment": "layered page with depth copy, spotlight, narration-paced highlight, quote lifted out word by word",
+      "background": "white",
+      "skill": "remotion",
+      "claim_ids": [
+        "K2"
+      ],
+      "start_s": 3.8666666666666667,
+      "end_s": 9.833333333333334
+    },
+    {
+      "scene_id": "s3",
+      "narration": "On the twenty-fifth of September 2026, the Sixth Circuit held that Kalshi has not shown its sports contracts are swaps.",
+      "main_point": "Place the holding in time and show its sentence",
+      "visual_objective": "Place the holding in time and show its sentence",
+      "treatment": "graded photograph with parallax, date lockup, page rising over it",
+      "background": "white",
+      "skill": "remotion",
+      "claim_ids": [
+        "K1"
+      ],
+      "start_s": 9.833333333333334,
+      "end_s": 17.433333333333334
+    },
+    {
+      "scene_id": "s4",
+      "narration": "A swap needs an event intrinsically tied to a financial consequence. The court says sports contracts have only downstream economic ones.",
+      "main_point": "Show the test and where the court says the contracts fall",
+      "visual_objective": "Show the test and where the court says the contracts fall",
+      "treatment": "animated diagram, two chains, one lights and one takes a detour",
+      "background": "white",
+      "skill": "remotion",
+      "claim_ids": [
+        "K3"
+      ],
+      "start_s": 17.433333333333334,
+      "end_s": 25.5
+    },
+    {
+      "scene_id": "s5",
+      "narration": "It is a ruling on preliminary injunctions, not a final judgment. A footnote says the Third Circuit ruled for Kalshi.",
+      "main_point": "State the limits: posture, and the Third Circuit",
+      "visual_objective": "State the limits: posture, and the Third Circuit",
+      "treatment": "shape morph, box to circuit node, node split, footnote page rising",
+      "background": "white",
+      "skill": "remotion",
+      "claim_ids": [
+        "K4"
+      ],
+      "start_s": 25.5,
+      "end_s": 33.833333333333336
+    }
+  ]
+}
