@@ -1,0 +1,48 @@
+{
+  "channel_id": "4",
+  "topic_slug": "utah-texas-tech-big-12-championship-comeback",
+  "format": "shorts",
+  "hook": "Utah was down 19 points, yet they won the Big 12 Championship.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "Utah was down 19 points, yet they won the Big 12 Championship.",
+      "text_overlay": {
+        "text": "Utah: 19-Point Comeback"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "At AT&T Stadium in Arlington, Texas Tech built a 33-14 lead late in the third quarter. How did Utah erase that massive deficit?",
+      "text_overlay": {
+        "text": "33-14: Texas Tech Lead"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "Except the Utah defense allowed negative 2 yards of total offense in the fourth.",
+      "text_overlay": {
+        "text": "-2 Yards Allowed"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Quarterback Devon Dampier racked up 495 total yards, earning Most Outstanding Player honors for Utah. The Utes secured the title trophy.",
+      "text_overlay": {
+        "text": "495 Total Yards"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Dampier led the 34-33 comeback victory over Texas Tech to secure the Big 12 Championship.",
+      "text_overlay": {
+        "text": "Final Score: 34-33"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://apnews.com/article/big-12-championship-utah-texas-tech-dampier-castellanos-a062846a2bc281fb457191f6ee4b8635",
+    "https://www.deseret.com/sports/2026/12/05/utah-utes-texas-tech-analysis-big-12-championship-devon-dampier",
+    "https://utahutes.com/news/2026/12/4/utah-football-wins-big-12-championship"
+  ]
+}
