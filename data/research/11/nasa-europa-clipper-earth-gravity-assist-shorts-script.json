@@ -1,0 +1,77 @@
+{
+  "channel_id": "11",
+  "topic_slug": "nasa-europa-clipper-earth-gravity-assist",
+  "format": "shorts",
+  "hook": "NASA's 6,000 kg spacecraft just grazed Earth to slingshot toward Jupiter.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "NASA's 6,000 kg spacecraft just grazed Earth to slingshot toward Jupiter.",
+      "visual_cue": "CGI animation of Europa Clipper passing Earth at a very close distance.",
+      "sfx_cue": "Low-frequency space drone with a whoosh sound effect.",
+      "b_roll": [
+        "NASA animation of Europa Clipper flyby"
+      ],
+      "text_overlay": {
+        "text": "Earth Gravity Assist: 3,200 km"
+      },
+      "transition_out": "Fade to black"
+    },
+    {
+      "id": "setup",
+      "voiceover": "On December 3, 2026, Europa Clipper executed a close flyby within 3,200 kilometers of Earth. How does Europa Clipper use a gravity assist to cross 2.9 billion kilometers to Jupiter?",
+      "visual_cue": "Split screen showing the launch from Kennedy Space Center and a map indicating the distance.",
+      "sfx_cue": "Rocket ignition rumble followed by silence.",
+      "b_roll": [
+        "SpaceX Falcon Heavy launch footage",
+        "Animation of Europa Clipper trajectory"
+      ],
+      "text_overlay": {
+        "text": "December 3, 2026: Earth Flyby"
+      },
+      "transition_out": "Cross dissolve"
+    },
+    {
+      "id": "rehook",
+      "voiceover": "But at 6,000 kg, Europa Clipper's the largest spacecraft NASA's ever sent toward another planet.",
+      "visual_cue": "Close up of the unfolded solar arrays spanning 30.5 meters.",
+      "sfx_cue": "Metallic mechanical hum.",
+      "b_roll": [
+        "Europa Clipper solar array model"
+      ],
+      "text_overlay": {
+        "text": "30.5-meter solar span"
+      },
+      "transition_out": "Quick zoom"
+    },
+    {
+      "id": "payoff",
+      "voiceover": "The maneuver successfully used Earth's gravity to boost the probe's momentum. It will eventually reach the icy moon Europa after traveling 2.9 billion kilometers.",
+      "visual_cue": "Visual representation of gravity assist mechanics showing the orbital path change.",
+      "sfx_cue": "Tension-building orchestral swell.",
+      "b_roll": [
+        "NASA gravity assist visualization",
+        "CGI of Jupiter and Europa"
+      ],
+      "text_overlay": {
+        "text": "Journey: 2.9 billion km"
+      },
+      "transition_out": "Slow fade"
+    },
+    {
+      "id": "close",
+      "voiceover": "SpaceX launched this probe from Kennedy Space Center on a Falcon Heavy on October 14, 2024.",
+      "visual_cue": "Wide shot of the spacecraft drifting into the starfield towards a distant Jupiter.",
+      "sfx_cue": "Ethereal, philosophical ambient music.",
+      "b_roll": [
+        "Deep space starfield CGI"
+      ],
+      "text_overlay": null,
+      "transition_out": "Fade to black"
+    }
+  ],
+  "sources_used": [
+    "https://apnews.com/article/nasa-europa-clipper-flyby-jupiter-33476f10ab30449e6bba85449be33cf1",
+    "https://sciquest.org/europa-clipper-earth-flyby-gravity-assist"
+  ]
+}

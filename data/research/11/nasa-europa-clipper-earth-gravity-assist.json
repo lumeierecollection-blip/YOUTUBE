@@ -1,0 +1,96 @@
+{
+  "topic_slug": "nasa-europa-clipper-earth-gravity-assist",
+  "strongest_angle": "Examining the trajectory, cosmic scale, and precise physics of NASA's Europa Clipper spacecraft as it executed a close Earth flyby within 3,200 km on December 3, 2026, to gain momentum for its 2.9 billion-kilometer journey to Jupiter.",
+  "key_facts": [
+    {
+      "fact": "On December 3, 2026, NASA's Europa Clipper spacecraft executed a close flyby of Earth within 3,200 kilometers (2,000 miles) to perform a gravity assist maneuver.",
+      "source_url": "https://apnews.com/article/nasa-europa-clipper-flyby-jupiter-33476f10ab30449e6bba85449be33cf1",
+      "source_name": "Associated Press",
+      "confidence": "high"
+    },
+    {
+      "fact": "Europa Clipper launched on October 14, 2024, aboard a SpaceX Falcon Heavy rocket from Kennedy Space Center on a 2.9 billion-kilometer (1.8 billion-mile) journey to the Jupiter system.",
+      "source_url": "https://sciquest.org/europa-clipper-earth-flyby-gravity-assist",
+      "source_name": "SciQuest",
+      "confidence": "high"
+    },
+    {
+      "fact": "With a mass of about 6,000 kg and solar arrays spanning 30.5 meters when unfolded, Europa Clipper is the largest spacecraft NASA has ever sent toward another planet.",
+      "source_url": "https://sciquest.org/europa-clipper-earth-flyby-gravity-assist",
+      "source_name": "SciQuest",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Flyby distance altitude",
+      "value": 3200,
+      "unit": "kilometers",
+      "source_url": "https://apnews.com/article/nasa-europa-clipper-flyby-jupiter-33476f10ab30449e6bba85449be33cf1"
+    },
+    {
+      "label": "Flyby distance miles",
+      "value": 2000,
+      "unit": "miles",
+      "source_url": "https://apnews.com/article/nasa-europa-clipper-flyby-jupiter-33476f10ab30449e6bba85449be33cf1"
+    },
+    {
+      "label": "Total journey distance kilometers",
+      "value": 2900000000,
+      "unit": "kilometers",
+      "source_url": "https://sciquest.org/europa-clipper-earth-flyby-gravity-assist"
+    },
+    {
+      "label": "Total journey distance miles",
+      "value": 1800000000,
+      "unit": "miles",
+      "source_url": "https://science.nasa.gov/blogs/europa-clipper/2026/12/03/nasas-europa-clipper-successfully-completes-earth-gravity-assist"
+    },
+    {
+      "label": "Spacecraft mass",
+      "value": 6000,
+      "unit": "kg",
+      "source_url": "https://sciquest.org/europa-clipper-earth-flyby-gravity-assist"
+    },
+    {
+      "label": "Solar array span",
+      "value": 30.5,
+      "unit": "meters",
+      "source_url": "https://sciquest.org/europa-clipper-earth-flyby-gravity-assist"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "Europa Clipper",
+      "kind": "object"
+    },
+    {
+      "name": "NASA",
+      "kind": "organization"
+    },
+    {
+      "name": "Earth",
+      "kind": "place"
+    },
+    {
+      "name": "Jupiter",
+      "kind": "place"
+    },
+    {
+      "name": "Europa",
+      "kind": "place"
+    },
+    {
+      "name": "SpaceX",
+      "kind": "organization"
+    },
+    {
+      "name": "Kennedy Space Center",
+      "kind": "place"
+    },
+    {
+      "name": "Falcon Heavy",
+      "kind": "object"
+    }
+  ]
+}
