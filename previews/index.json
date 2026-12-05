@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-04T23:48:53.715Z",
+  "rebuilt_at": "2026-12-05T00:04:05.072Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -61,9 +61,9 @@
     {
       "key": "court-and-spotlight",
       "agent": "agent-court-and-spotlight",
-      "stage": "visual_complete",
+      "stage": "render_complete",
       "status": "ok",
-      "at": "2026-12-04T23:48:53.333Z",
+      "at": "2026-12-05T00:04:04.161Z",
       "branch": "preview/court-and-spotlight-lastclause-motion-proof",
       "commit": "5223304b",
       "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47449175078#artifacts)",
@@ -74,7 +74,7 @@
       "plan": "[scene-plan.json](court-and-spotlight/run-47449175078-1/scene-plan.json)",
       "qa": "",
       "blocker": "",
-      "lastOk": "2026-12-04T23:48:53.333Z",
+      "lastOk": "2026-12-05T00:04:04.161Z",
       "run": "run-47449175078-1"
     },
     {
