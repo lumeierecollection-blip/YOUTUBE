@@ -1,0 +1,90 @@
+{
+  "channel_id": "7",
+  "topic_slug": "fantasy-worldbuilding-load-bearing-conflicts",
+  "format": "shorts",
+  "hook": "On Mythcreants, 6 sources of conflict show how plot-based choices don't create simple background decoration.",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "0:00-0:05",
+      "voiceover": "On Mythcreants, 6 sources of conflict show how plot-based choices don't create simple background decoration.",
+      "visual_cue": "Close-up shot of an ancient fantasy map burning along six distinct structural fracture lines.",
+      "sfx_cue": "Paper tearing softly",
+      "b_roll": [
+        "burning fantasy map illustration"
+      ],
+      "animation_cue": "Fade in red highlighted fault lines",
+      "transition_out": "Quick whip pan right",
+      "text_overlay": {
+        "text": "6 Structural Flaws"
+      }
+    },
+    {
+      "id": "setup",
+      "timing": "0:05-0:20",
+      "voiceover": "On September 22, 2018, Oren Ashkenazi published 6 conflict sources on Mythcreants. In The Fantasy World Keystone, Sascha Zehe detailed daily routines. Why did Seth Dickinson examine overlord mechanics on Barnes & Noble?",
+      "visual_cue": "Panning archival view of writing manuscripts and published editorial articles on Mythcreants and Barnes & Noble.",
+      "sfx_cue": "Quill scratching paper",
+      "b_roll": [
+        "historical library books",
+        "manuscript pages"
+      ],
+      "animation_cue": "Highlight publication dates in gold",
+      "transition_out": "Dissolve",
+      "text_overlay": {
+        "text": "Conflict Sources"
+      }
+    },
+    {
+      "id": "rehook",
+      "timing": "0:20-0:25",
+      "voiceover": "Except David Slayton proved 1 fatal flaw triggers massive global war.",
+      "visual_cue": "Dramatic zoom onto a single glowing red keystone collapsing an entire fortress wall.",
+      "sfx_cue": "Low bass drone reverberation",
+      "b_roll": [
+        "falling stone fortress wall animation"
+      ],
+      "animation_cue": "Pulse red stress vector",
+      "transition_out": "Flash cut",
+      "text_overlay": {
+        "text": "1 Fatal Flaw"
+      }
+    },
+    {
+      "id": "payoff",
+      "timing": "0:25-0:40",
+      "voiceover": "On September 16, 2015, Joel Cunningham published Seth Dickinson's civilization breakdown rules. Slayton's work showed how an incurable condition doesn't stop driving global conflict.",
+      "visual_cue": "Split diagram displaying systemic resource trade lines connecting fantasy kingdoms to structural conflict nodes.",
+      "sfx_cue": "Heavy wooden gate closing shut",
+      "b_roll": [
+        "ancient trade map schematic"
+      ],
+      "animation_cue": "Draw connecting trade routes across map",
+      "transition_out": "Smooth slide left",
+      "text_overlay": {
+        "text": "Systemic Conflict"
+      }
+    },
+    {
+      "id": "close",
+      "timing": "0:40-0:45",
+      "voiceover": "Mythcreants documented 6 conflict sources shaping load-bearing fantasy worlds.",
+      "visual_cue": "Final wide cinematic shot of a perfectly balanced stone archway standing amid historical ruins.",
+      "sfx_cue": "Subtle wind chime reverberation",
+      "b_roll": [
+        "gothic stone archway historical site"
+      ],
+      "animation_cue": "Slow cinematic zoom out",
+      "transition_out": "Fade to black",
+      "text_overlay": {
+        "text": "Load-Bearing Worlds"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://mythcreants.com/blog/six-sources-of-conflict-for-your-world",
+    "https://thetaletinkerer.com/assets/The-Fantasy-World-Keystone.pdf",
+    "https://davidrslayton.com/wp-content/uploads/2021/03/Worldbuilding-From-the-Fatal-Flaw.pdf",
+    "https://www.barnesandnoble.com/blog/guest-post-seth-dickinson-on-building-a-better-evil-overlord"
+  ]
+}
