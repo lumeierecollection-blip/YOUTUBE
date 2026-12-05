@@ -1,0 +1,79 @@
+{
+  "topic_slug": "distrokid-seeks-dismissal-umg-copyright-lawsuit",
+  "strongest_angle": "Examine the 27-page motion filed in U.S. District Court where DistroKid argues that Universal Music Group is using copyright litigation to hobble a competitor's superior value proposition.",
+  "key_facts": [
+    {
+      "fact": "On December 4, 2026, DistroKid filed a 27-page motion to dismiss Universal Music Group's lawsuit in the U.S. District Court in Delaware.",
+      "source_url": "https://variety.com/2026/music/news/distrokid-seeks-dismissal-universal-music-group-ai-lawsuit-1236965866",
+      "source_name": "Variety",
+      "confidence": "high"
+    },
+    {
+      "fact": "Universal Music Group brought five total claims against DistroKid, consisting of four copyright infringement claims and one deceptive trade practices claim under Delaware law.",
+      "source_url": "https://www.musicbusinessworldwide.com/distrokid-asks-court-to-throw-out-umgs-ai-slop-lawsuit-claiming-universal-filed-it-to-hobble-a-rival",
+      "source_name": "Music Business Worldwide",
+      "confidence": "high"
+    },
+    {
+      "fact": "Universal Music Group is seeking maximum statutory damages of USD $150,000 per infringed work from DistroKid.",
+      "source_url": "https://www.musicbusinessworldwide.com/distrokid-asks-court-to-throw-out-umgs-ai-slop-lawsuit-claiming-universal-filed-it-to-hobble-a-rival",
+      "source_name": "Music Business Worldwide",
+      "confidence": "high"
+    },
+    {
+      "fact": "Since 2013, independent distributor DistroKid has utilized automated technology to connect songwriters and musicians to digital streaming platforms including Spotify and Apple Music.",
+      "source_url": "https://musicbusinessworldwide.com/files/2026/12/Opening-Brief-In-Support-of-DistroKid-Motion-to-Dismiss_December-4-2026.pdf",
+      "source_name": "Music Business Worldwide",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Motion length",
+      "value": 27,
+      "unit": "pages",
+      "source_url": "https://variety.com/2026/music/news/distrokid-seeks-dismissal-universal-music-group-ai-lawsuit-1236965866"
+    },
+    {
+      "label": "Case number",
+      "value": 1,
+      "unit": "case prefix",
+      "source_url": "https://storage.courtlistener.com/recap/gov.uscourts.ded.94617/gov.uscourts.ded.94617.22.0.pdf"
+    },
+    {
+      "label": "Maximum statutory damages per infringed work",
+      "value": 150000,
+      "unit": "USD",
+      "source_url": "https://www.musicbusinessworldwide.com/distrokid-asks-court-to-throw-out-umgs-ai-slop-lawsuit-claiming-universal-filed-it-to-hobble-a-rival"
+    },
+    {
+      "label": "Founding year",
+      "value": 2013,
+      "unit": "year",
+      "source_url": "https://musicbusinessworldwide.com/files/2026/12/Opening-Brief-In-Support-of-DistroKid-Motion-to-Dismiss_December-4-2026.pdf"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "DistroKid",
+      "kind": "organization"
+    },
+    {
+      "name": "Universal Music Group",
+      "kind": "organization"
+    },
+    {
+      "name": "U.S. District Court in Delaware",
+      "kind": "place"
+    },
+    {
+      "name": "Spotify",
+      "kind": "organization"
+    },
+    {
+      "name": "Apple Music",
+      "kind": "organization"
+    }
+  ]
+}
