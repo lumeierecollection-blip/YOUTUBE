@@ -1,0 +1,53 @@
+{
+  "channel_id": "21",
+  "topic_slug": "al-maktoum-international-airport-first-phase-construction",
+  "format": "shorts",
+  "hook": "Al Maktoum International Airport is moving toward a massive 2032 opening.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "Al Maktoum International Airport is moving toward a massive 2032 opening.",
+      "visual_cue": "Aerial wide shot of the massive airport construction site in Dubai.",
+      "text_overlay": {
+        "text": "Target Opening: 2032"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "Dubai Aviation Engineering Projects awarded $21.8 billion in construction packages for this expansion. How does the site handle 5.2 million cubic metres of backfilling?",
+      "visual_cue": "Construction machinery operating on a large-scale desert foundation site.",
+      "text_overlay": {
+        "text": "$21.8 Billion in Contracts"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "Except this expansion is built to handle 150 million passengers annually.",
+      "visual_cue": "Close-up of architectural blueprints showing the massive terminal layout.",
+      "text_overlay": {
+        "text": "150M Annual Capacity"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Dubai Airports first launched cargo operations at Dubai World Central back in 2010. Massive construction work continues daily to meet the 2032 deadline.",
+      "visual_cue": "Time-lapse of cargo planes landing at the Dubai World Central runway.",
+      "text_overlay": {
+        "text": "Started: 2010"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Phase one of Al Maktoum International Airport begins operations for 150 million passengers in 2032.",
+      "visual_cue": "Graphic showing the 2032 completion date over a site map.",
+      "text_overlay": {
+        "text": "Full Launch: 2032"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.arabianbusiness.com/business/transport/al-maktoum-international-airport-a-timeline-of-dubais-mega-aviation-project",
+    "https://www.enr.com/articles/64412-dubais-35b-al-maktoum-airport-expansion-moves-into-major-structural-work",
+    "https://gulfbusiness.com/en/2026/infrastructure/dubai-awards-dhs56-5bn-in-new-contracts-for-al-maktoum-international-airport"
+  ]
+}

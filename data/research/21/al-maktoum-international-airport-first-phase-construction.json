@@ -1,0 +1,81 @@
+{
+  "topic_slug": "al-maktoum-international-airport-first-phase-construction",
+  "strongest_angle": "Investigation into the massive multi-billion dollar construction packages and structural progress driving the first phase of the Al Maktoum International Airport megaproject toward its targeted 2032 opening date.",
+  "key_facts": [
+    {
+      "fact": "Phase one of the Al Maktoum International Airport megaproject is scheduled to begin operations in 2032 with a capacity for 150 million passengers annually.",
+      "source_url": "https://www.arabianbusiness.com/business/transport/al-maktoum-international-airport-a-timeline-of-dubais-mega-aviation-project",
+      "source_name": "Arabian Business",
+      "confidence": "high"
+    },
+    {
+      "fact": "Dubai Aviation Engineering Projects oversaw the award of contracts and construction packages valued at approximately $21.8 billion for the airport expansion.",
+      "source_url": "https://www.enr.com/articles/64412-dubais-35b-al-maktoum-airport-expansion-moves-into-major-structural-work",
+      "source_name": "Engineering News-Record",
+      "confidence": "high"
+    },
+    {
+      "fact": "Construction achievements at Al Maktoum International Airport include the completion of 7,635 piles and more than 5.2 million cubic metres of backfilling.",
+      "source_url": "https://gulfbusiness.com/en/2026/infrastructure/dubai-awards-dhs56-5bn-in-new-contracts-for-al-maktoum-international-airport",
+      "source_name": "Gulf Business",
+      "confidence": "medium"
+    },
+    {
+      "fact": "Dubai Airports launched cargo operations at Dubai World Central on June 27, 2010, marking the initial development phase of the aviation project.",
+      "source_url": "https://media.dubaiairports.ae/dubai-world-central-dwc",
+      "source_name": "Dubai Airports",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Phase 1 Opening Year",
+      "value": 2032,
+      "unit": "year",
+      "source_url": "https://www.arabianbusiness.com/business/transport/al-maktoum-international-airport-a-timeline-of-dubais-mega-aviation-project"
+    },
+    {
+      "label": "Phase 1 Annual Passenger Capacity",
+      "value": 150,
+      "unit": "million passengers",
+      "source_url": "https://www.arabianbusiness.com/business/transport/al-maktoum-international-airport-a-timeline-of-dubais-mega-aviation-project"
+    },
+    {
+      "label": "Contract Values Awarded",
+      "value": 21.8,
+      "unit": "billion dollars",
+      "source_url": "https://www.enr.com/articles/64412-dubais-35b-al-maktoum-airport-expansion-moves-into-major-structural-work"
+    },
+    {
+      "label": "Completed Piles",
+      "value": 7635,
+      "unit": "piles",
+      "source_url": "https://gulfbusiness.com/en/2026/infrastructure/dubai-awards-dhs56-5bn-in-new-contracts-for-al-maktoum-international-airport"
+    },
+    {
+      "label": "Backfilling Volume",
+      "value": 5.2,
+      "unit": "million cubic metres",
+      "source_url": "https://gulfbusiness.com/en/2026/infrastructure/dubai-awards-dhs56-5bn-in-new-contracts-for-al-maktoum-international-airport"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Al Maktoum International Airport",
+      "kind": "place"
+    },
+    {
+      "name": "Dubai World Central",
+      "kind": "place"
+    },
+    {
+      "name": "Dubai Aviation Engineering Projects",
+      "kind": "organization"
+    },
+    {
+      "name": "Dubai Airports",
+      "kind": "organization"
+    }
+  ]
+}
