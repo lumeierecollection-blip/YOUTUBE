@@ -39,7 +39,19 @@ const dur = (f) => Number(run("ffprobe", ["-v", "error", "-show_entries", "forma
 const log = { channel: ch, title: ep.title, started: new Date().toISOString(), beats: [], notes: [] };
 
 // scene props exactly as the stills spec builds them (platform/longform/stills/specs.mjs sceneProps)
-function sceneProps(scene) {
+// Narration cues: any value { $w: "word", n?: which occurrence (default 1), dt?: seconds to add } inside a scene becomes the frame (30 fps, beat-relative)
+// on which that word starts in the beat's own voice file (voice/<id>.words.json; when that file is missing, vo token index x 0.4 s). A word that is not in the narration is an error, never a guess.
+function cueFrame(b, c) {
+  const toks = b.vo.split(/\s+/).filter(Boolean), norm = (x) => x.toLowerCase().replace(/[^a-z0-9']/g, ""), want = norm(c.$w), nth = c.n || 1;
+  let hit = -1, seen = 0; for (let i = 0; i < toks.length; i++) if (norm(toks[i]) === want && ++seen === nth) { hit = i; break; }
+  if (hit < 0) throw new Error(`cue word "${c.$w}" (#${nth}) is not in the narration of beat ${b.id}`);
+  const wf = join(VDIR, `${b.id}.words.json`), w = existsSync(wf) ? (JSON.parse(readFileSync(wf, "utf8")).words || []) : [];
+  let sec = hit * 0.4;   // no word times yet (a stills or dry run): even spacing, only so the cue is a number
+  if (w.length) { let k = 0; const m = w.find((x) => norm(x.text) === want && ++k === nth); if (!m) throw new Error(`cue word "${c.$w}" (#${nth}) not in the voice word times of beat ${b.id}`); sec = m.start; }
+  return Math.max(0, Math.round((sec + (c.dt || 0)) * FPS));
+}
+const resolveCues = (v, b) => Array.isArray(v) ? v.map((x) => resolveCues(x, b)) : v && typeof v === "object" ? (v.$w !== undefined ? cueFrame(b, v) : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, resolveCues(x, b)]))) : v;
+function sceneProps(scene, b) {
   const t = THEMES[ep.theme || ch], p = { ch, t, ...scene };   // ep.theme: an episode may borrow another theme entry (hidden-past-greenland uses "fx-doc") while keeping its channel, voice and upload target
   if (scene.credit) p.t = { ...t, credit: scene.credit }; // per-scene data credit (club stories: sources are not StatsBomb)
   const ac = autoCredit(ch, scene); if (ac.length) p.autoCredit = ac;
@@ -56,7 +68,7 @@ function sceneProps(scene) {
     if (scene.type === "roster") p.groups = t.countries;
     if (scene.type === "chart") p.accent = t.accent;
   }
-  return p;
+  return b ? resolveCues(p, b) : p;
 }
 
 // ---- 1. voice (Gemini TTS when a key is present, edge-tts as the recorded fallback; one clip per beat, cached)
@@ -87,7 +99,7 @@ const serveUrl = await bundle({ entryPoint: join(REMOTION, "Root.jsx"), publicDi
 const browser = await openBrowser("chrome", { ...(chrome ? { browserExecutable: chrome } : {}), chromiumOptions: { gl: "swangle" } });
 if (STILLS) {
   const { renderStill } = await import(pathFor("@remotion/renderer")), SD = join(OUT, "stills"); mkdirSync(SD, { recursive: true });
-  for (const b of beats) { const props = sceneProps(b.scene), frames = Math.ceil(b._len * FPS);
+  for (const b of beats) { const props = sceneProps(b.scene, b), frames = Math.ceil(b._len * FPS);
     const composition = await selectComposition({ serveUrl, id: "LF2Scene", inputProps: props, puppeteerInstance: browser, timeoutInMilliseconds: 180000 }); composition.durationInFrames = frames;
     for (const [k, at] of [["a", 0.25], ["b", 0.7]]) await renderStill({ composition, serveUrl, output: join(SD, `${b.id}-${k}.png`), inputProps: props, frame: Math.floor(frames * at), puppeteerInstance: browser, timeoutInMilliseconds: 180000 });
     console.log("still", b.id, b.scene.type); }
@@ -96,11 +108,11 @@ if (STILLS) {
 for (const b of beats) {
   const final = join(BDIR, `${b.id}.mp4`);
   if (existsSync(final) && Math.abs(dur(final) - b._len) < 0.3) { console.log("beat cached", b.id); continue; }
-  const t0 = Date.now(), props = sceneProps(b.scene), frames = Math.ceil(b._len * FPS);
+  const t0 = Date.now(), props = sceneProps(b.scene, b), frames = Math.ceil(b._len * FPS);
   const composition = await selectComposition({ serveUrl, id: "LF2Scene", inputProps: props, puppeteerInstance: browser, timeoutInMilliseconds: 180000 });
   composition.durationInFrames = frames;
   const tmp = join(BDIR, `${b.id}.tmp.mp4`);
-  await renderMedia({ composition, serveUrl, codec: "h264", outputLocation: tmp, inputProps: props, puppeteerInstance: browser, muted: true, everyNthFrame: 2, concurrency: Number(process.env.CONC || 1), crf: 20, pixelFormat: "yuv420p", timeoutInMilliseconds: 180000 });
+  await renderMedia({ composition, serveUrl, codec: "h264", outputLocation: tmp, inputProps: props, puppeteerInstance: browser, muted: true, everyNthFrame: ep.motion ? 1 : 2, concurrency: Number(process.env.CONC || 1), crf: 20, pixelFormat: "yuv420p", timeoutInMilliseconds: 180000 });
   renameSync(tmp, final);
   const sec = (Date.now() - t0) / 1000;
   log.beats.push({ id: b.id, type: b.scene.type, seconds: +b._len.toFixed(2), frames, render_s: +sec.toFixed(1) });
@@ -116,7 +128,7 @@ beats.forEach((b) => inputs.push("-i", b._voice));
 const norm = beats.map((_, i) => `[${i}:v]fps=${FPS}[n${i}]`);
 vf.push(...norm);
 let vlab = "[n0]", acc = beats[0]._len;
-for (let i = 1; i < n; i++) { vf.push(`${vlab}[n${i}]xfade=transition=fade:duration=${XF}:offset=${(acc - XF).toFixed(3)}[v${i}]`); vlab = `[v${i}]`; acc += beats[i]._len - XF; }
+for (let i = 1; i < n; i++) { vf.push(`${vlab}[n${i}]xfade=transition=${beats[i].xf || "fade"}:duration=${XF}:offset=${(acc - XF).toFixed(3)}[v${i}]`); vlab = `[v${i}]`; acc += beats[i]._len - XF; }
 // voice: each clip starts where its beat's video starts (after the previous overlap), padded to its beat length
 let start = 0; const adel = [];
 beats.forEach((b, i) => { adel.push(`[${n + i}:a]aformat=sample_rates=48000:channel_layouts=stereo,adelay=${Math.round(start * 1000)}|${Math.round(start * 1000)}[a${i}]`); start += b._len - XF; });

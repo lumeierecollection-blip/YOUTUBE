@@ -80,8 +80,38 @@ jobs:
           retention-days: 3
           if-no-files-found: ignore
           path: output/longform-prod/*/voice/*
+  footage:
+    # Licensed stock clips for an episode that exports FOOTAGE (fetch-footage.mjs: Pixabay Content License, labelled illustrative on screen). No clip is committed; the shards and the finish job download this artifact.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            src/skills/remotion-render/package-lock.json
+      - name: Install tools
+        run: |
+          npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Fetch the episode's clips
+        env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: |
+          ep="${EP_FROM_REF#pilot/}"
+          node platform/longform/v2/fetch-footage.mjs "$ep"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: footage
+          retention-days: 3
+          if-no-files-found: ignore
+          path: src/skills/remotion-render/public/lf2/footage/
   shards:
-    needs: voice
+    needs: [voice, footage]
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
@@ -104,6 +134,11 @@ jobs:
         with:
           name: voice
           path: output/longform-prod
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: footage
+          path: src/skills/remotion-render/public/lf2/footage
       - name: Install tools
         run: |
           retry() { for pause in 20 60 120 0; do "$@" && return 0; [ "$pause" = 0 ] && return 1; sleep "$pause"; done; }
@@ -186,6 +221,11 @@ jobs:
           pattern: beats-*
           merge-multiple: true
           path: output/longform-prod
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: footage
+          path: src/skills/remotion-render/public/lf2/footage
       - name: Join and mix the sound (a beat that is still missing is rendered here)
         timeout-minutes: 110
         shell: bash
