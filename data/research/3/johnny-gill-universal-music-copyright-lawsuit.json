@@ -1,0 +1,83 @@
+{
+  "topic_slug": "johnny-gill-universal-music-copyright-lawsuit",
+  "strongest_angle": "Examine the copyright termination lawsuit filed by New Edition member Johnny Gill against Universal Music Group in Los Angeles federal court over 1990 album master recordings.",
+  "key_facts": [
+    {
+      "fact": "Johnny Gill filed a copyright termination and infringement lawsuit against Universal Music Group, UMG Recordings, Capitol Music Group, and Motown on December 1, 2026, in federal court in Los Angeles.",
+      "source_url": "https://allhiphop.com/news/exclusive-johnny-gill-sues-umg-and-motown-to-reclaim-his-1990-album-masters",
+      "source_name": "AllHipHop",
+      "confidence": "high"
+    },
+    {
+      "fact": "The lawsuit is designated under case number 2:26-CV-13947 and arises under the Copyright Act of 1976, specifically seeking judicial declaration under 17 U.S.C. section 203.",
+      "source_url": "https://storage.courtlistener.com/recap/gov.uscourts.cacd.1050389/gov.uscourts.cacd.1050389.1.0.pdf",
+      "source_name": "CourtListener",
+      "confidence": "high"
+    },
+    {
+      "fact": "Universal Music’s outside counsel claimed that Johnny Gill had contributed works made for hire, a contention that Gill disputes in his lawsuit regarding the master recordings.",
+      "source_url": "https://www.digitalmusicnews.com/2026/12/02/johnny-gill-universal-music-lawsuit",
+      "source_name": "Digital Music News",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Case Number",
+      "value": 2,
+      "unit": "civil case prefix",
+      "source_url": "https://storage.courtlistener.com/recap/gov.uscourts.cacd.1050389/gov.uscourts.cacd.1050389.1.0.pdf"
+    },
+    {
+      "label": "Case Number Suffix",
+      "value": 13947,
+      "unit": "docket number",
+      "source_url": "https://storage.courtlistener.com/recap/gov.uscourts.cacd.1050389/gov.uscourts.cacd.1050389.1.0.pdf"
+    },
+    {
+      "label": "Copyright Act Title",
+      "value": 17,
+      "unit": "U.S.C.",
+      "source_url": "https://storage.courtlistener.com/recap/gov.uscourts.cacd.1050389/gov.uscourts.cacd.1050389.1.0.pdf"
+    },
+    {
+      "label": "Copyright Act Section",
+      "value": 203,
+      "unit": "section",
+      "source_url": "https://storage.courtlistener.com/recap/gov.uscourts.cacd.1050389/gov.uscourts.cacd.1050389.1.0.pdf"
+    },
+    {
+      "label": "Judicial Code Section",
+      "value": 2201,
+      "unit": "section",
+      "source_url": "https://storage.courtlistener.com/recap/gov.uscourts.cacd.1050389/gov.uscourts.cacd.1050389.1.0.pdf"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Johnny Gill",
+      "kind": "person"
+    },
+    {
+      "name": "Universal Music Group",
+      "kind": "organization"
+    },
+    {
+      "name": "UMG Recordings, Inc.",
+      "kind": "organization"
+    },
+    {
+      "name": "Capitol Music Group, LLC",
+      "kind": "organization"
+    },
+    {
+      "name": "Motown Record Company, L.P.",
+      "kind": "organization"
+    },
+    {
+      "name": "Los Angeles",
+      "kind": "place"
+    }
+  ]
+}

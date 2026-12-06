@@ -1,0 +1,47 @@
+{
+  "channel_id": "3",
+  "topic_slug": "johnny-gill-universal-music-copyright-lawsuit",
+  "format": "shorts",
+  "hook": "A federal lawsuit in Los Angeles challenges Universal Music Group over 1990 master recordings.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "A federal lawsuit in Los Angeles challenges Universal Music Group over 1990 master recordings.",
+      "text_overlay": {
+        "text": "Copyright Termination Dispute"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "Does 17 U.S.C. section 203 allow artists to reclaim master recordings, or are they works made for hire?",
+      "text_overlay": {
+        "text": "Case Number 2:26-CV-13947"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "However, Universal Music Group claims these 1990 tracks are works made for hire, blocking New Edition singer Johnny Gill.",
+      "text_overlay": {
+        "text": "Works Made For Hire?"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "The court must now decide if these recordings qualify for copyright termination under the Copyright Act of 1976.",
+      "text_overlay": {
+        "text": "Copyright Act of 1976"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Los Angeles federal court is currently reviewing this dispute under the Copyright Act of 1976.",
+      "text_overlay": {
+        "text": "Case Ongoing"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://allhiphop.com/news/exclusive-johnny-gill-sues-umg-and-motown-to-reclaim-his-1990-album-masters",
+    "https://storage.courtlistener.com/recap/gov.uscourts.cacd.1050389/gov.uscourts.cacd.1050389.1.0.pdf"
+  ]
+}
