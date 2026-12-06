@@ -1,0 +1,69 @@
+{
+  "channel_id": "17",
+  "topic_slug": "tardigrade-cellular-structure-dehydration-study",
+  "format": "shorts",
+  "hook": "Tardigrades like Ramazzottius varieornatus survive total dehydration, but how do their cells stay intact?",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "0-4",
+      "voiceover": "Tardigrades like Ramazzottius varieornatus survive total dehydration, but how do their cells stay intact?",
+      "visual_cue": "Macro shot of a microscopic Ramazzottius varieornatus tardigrade moving.",
+      "sfx_cue": "Subtle, rhythmic scientific laboratory hum.",
+      "b_roll": [
+        "Microscope footage of Ramazzottius varieornatus"
+      ]
+    },
+    {
+      "id": "setup",
+      "timing": "4-18",
+      "voiceover": "Researchers at Max Perutz Labs used cryo-electron tomography to observe these creatures. How do lipid droplets and ribosomes stay stable in Ramazzottius varieornatus when water completely vanishes?",
+      "visual_cue": "Animation showing cryo-electron tomography scanning a cell interior.",
+      "sfx_cue": "High-pitched digital scan tone.",
+      "b_roll": [
+        "Scientific diagram of cellular organelles"
+      ],
+      "text_overlay": {
+        "text": "Cellular structures visualized"
+      }
+    },
+    {
+      "id": "rehook",
+      "timing": "18-24",
+      "voiceover": "However, human cells fail completely when subjected to the same extreme drying conditions as tardigrades.",
+      "visual_cue": "Split screen comparing a stable tardigrade cell to a collapsing human cell.",
+      "sfx_cue": "Sudden, muffled audio drop.",
+      "b_roll": [
+        "Comparison animation of cell dehydration"
+      ]
+    },
+    {
+      "id": "payoff",
+      "timing": "24-40",
+      "voiceover": "Human cells show a 0 percent survival rate when subjected to these same drying conditions. Max Perutz Labs found this dense packing of internal structures prevents cell collapse during extreme dehydration.",
+      "visual_cue": "Chart showing 50 percent versus 0 percent survival rates.",
+      "sfx_cue": "Soft chime on the 50 percent reveal.",
+      "b_roll": [
+        "Bar chart showing survival comparison"
+      ],
+      "text_overlay": {
+        "text": "50% survival rate"
+      }
+    },
+    {
+      "id": "close",
+      "timing": "40-48",
+      "voiceover": "Ramazzottius varieornatus cells achieve a 50 percent survival rate due to this dense internal packing.",
+      "visual_cue": "Close-up view of ribosomes and granules within a tardigrade cell.",
+      "sfx_cue": "Fading scientific ambience.",
+      "b_roll": [
+        "Microscopic view of cellular granules"
+      ]
+    }
+  ],
+  "sources_used": [
+    "https://www.nature.com/articles/d41586-026-03916-0",
+    "https://www.maxperutzlabs.ac.at/news/latest-news/l/ready-for-life-on-pause-100508",
+    "https://www.meduniwien.ac.at/web/en/ueber-uns/news/2026/news-im-dezember-2026/new-findings-on-the-survival-mechanism-of-tardigrades"
+  ]
+}

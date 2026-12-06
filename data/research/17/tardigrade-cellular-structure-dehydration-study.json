@@ -1,0 +1,60 @@
+{
+  "topic_slug": "tardigrade-cellular-structure-dehydration-study",
+  "strongest_angle": "Researchers at Max Perutz Labs used cryo-electron tomography to discover how tardigrade storage cells remain packed with structures and ribosomes to survive complete dehydration.",
+  "key_facts": [
+    {
+      "fact": "Using cryo-electron tomography, researchers examined tardigrade cells at near-atomic resolution and found them packed with organelles like granules, lipid droplets, and ribosomes.",
+      "source_url": "https://www.nature.com/articles/d41586-026-03916-0",
+      "source_name": "Nature",
+      "confidence": "high"
+    },
+    {
+      "fact": "When completely drying and rehydrating cells from the tardigrade species Ramazzottius varieornatus, about half of the cells survived.",
+      "source_url": "https://www.maxperutzlabs.ac.at/news/latest-news/l/ready-for-life-on-pause-100508",
+      "source_name": "Max Perutz Labs",
+      "confidence": "high"
+    },
+    {
+      "fact": "When human cells were subjected to the same complete drying conditions, none of them survived the process.",
+      "source_url": "https://www.meduniwien.ac.at/web/en/ueber-uns/news/2026/news-im-dezember-2026/new-findings-on-the-survival-mechanism-of-tardigrades",
+      "source_name": "Medical University of Vienna",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Cell survival rate for Ramazzottius varieornatus",
+      "value": 50,
+      "unit": "percent",
+      "source_url": "https://www.maxperutzlabs.ac.at/news/latest-news/l/ready-for-life-on-pause-100508"
+    },
+    {
+      "label": "Human cell survival rate after drying",
+      "value": 0,
+      "unit": "percent",
+      "source_url": "https://www.meduniwien.ac.at/web/en/ueber-uns/news/2026/news-im-dezember-2026/new-findings-on-the-survival-mechanism-of-tardigrades"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "Max Perutz Labs",
+      "kind": "organization"
+    },
+    {
+      "name": "Ramazzottius varieornatus",
+      "kind": "object"
+    },
+    {
+      "name": "Medical University of Vienna",
+      "kind": "organization"
+    },
+    {
+      "name": "Gemma Conroy",
+      "kind": "person"
+    },
+    {
+      "name": "Adrià Nogales Moral",
+      "kind": "person"
+    }
+  ]
+}
