@@ -1,0 +1,85 @@
+{
+  "topic_slug": "us-workplace-injuries-22-year-low-2025-bls",
+  "strongest_angle": "Examine the U.S. Bureau of Labor Statistics data showing private industry nonfatal injuries dropping to a 22-year low of 2.4 million in 2025, driven significantly by a 67.6% collapse in occupational respiratory illness cases.",
+  "key_facts": [
+    {
+      "fact": "Private industry employers recorded 2.4 million nonfatal workplace injuries and illnesses in 2025, representing a 3.0 percent decrease from 2024 according to the U.S. Bureau of Labor Statistics.",
+      "source_url": "https://www.bls.gov/news.release/osh.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "confidence": "high"
+    },
+    {
+      "fact": "Occupational respiratory illness cases fell by 67.6 percent, dropping from 54,000 cases in 2024 to 17,500 cases in 2025 as reported by OSHA News.",
+      "source_url": "https://oshanews.org/osha-bls-workplace-injury-illness-data-2025-22-year-low",
+      "source_name": "OSHA News",
+      "confidence": "high"
+    },
+    {
+      "fact": "The rate of occupational respiratory illness cases pulled down from 5.1 to 1.6 cases per 10,000 full-time equivalent workers in 2025.",
+      "source_url": "https://oshanews.org/osha-bls-workplace-injury-illness-data-2025-22-year-low",
+      "source_name": "OSHA News",
+      "confidence": "medium"
+    },
+    {
+      "fact": "Private employers reported the lowest employer-counted nonfatal injuries and illnesses since the data series began in 2003.",
+      "source_url": "https://ohsonline.com/articles/2026/11/20/private-employers-report-lowest-injury-and-illness-count-in-federal-records-dating-to-2003.aspx",
+      "source_name": "Occupational Health & Safety",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "2025 nonfatal workplace injuries and illnesses",
+      "value": 2.4,
+      "unit": "million",
+      "source_url": "https://www.bls.gov/news.release/osh.htm"
+    },
+    {
+      "label": "Year-over-year decrease from 2024 to 2025",
+      "value": 3,
+      "unit": "percent",
+      "source_url": "https://www.bls.gov/news.release/osh.htm"
+    },
+    {
+      "label": "Decrease in occupational respiratory illness cases",
+      "value": 67.6,
+      "unit": "percent",
+      "source_url": "https://oshanews.org/osha-bls-workplace-injury-illness-data-2025-22-year-low"
+    },
+    {
+      "label": "2024 occupational respiratory illness cases",
+      "value": 54000,
+      "unit": "cases",
+      "source_url": "https://oshanews.org/osha-bls-workplace-injury-illness-data-2025-22-year-low"
+    },
+    {
+      "label": "2025 occupational respiratory illness cases",
+      "value": 17500,
+      "unit": "cases",
+      "source_url": "https://oshanews.org/osha-bls-workplace-injury-illness-data-2025-22-year-low"
+    },
+    {
+      "label": "2024 respiratory illness rate per 10,000 workers",
+      "value": 5.1,
+      "unit": "cases per 10,000 full-time equivalent workers",
+      "source_url": "https://oshanews.org/osha-bls-workplace-injury-illness-data-2025-22-year-low"
+    },
+    {
+      "label": "2025 respiratory illness rate per 10,000 workers",
+      "value": 1.6,
+      "unit": "cases per 10,000 full-time equivalent workers",
+      "source_url": "https://oshanews.org/osha-bls-workplace-injury-illness-data-2025-22-year-low"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "U.S. Bureau of Labor Statistics",
+      "kind": "organization"
+    },
+    {
+      "name": "OSHA News",
+      "kind": "organization"
+    }
+  ]
+}

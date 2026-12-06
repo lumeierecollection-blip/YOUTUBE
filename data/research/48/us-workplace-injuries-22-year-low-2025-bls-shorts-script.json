@@ -1,0 +1,47 @@
+{
+  "channel_id": "48",
+  "topic_slug": "us-workplace-injuries-22-year-low-2025-bls",
+  "format": "shorts",
+  "hook": "Workplace injuries in the U.S. hit their lowest point in 22 years.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "Workplace injuries in the U.S. hit their lowest point in 22 years.",
+      "text_overlay": {
+        "text": "22-Year Low in Workplace Injuries"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "In 2025, private industry employers reported 2.4 million nonfatal workplace injuries and illnesses. Bureau of Labor Statistics report a 67.6 percent drop in respiratory illnesses?",
+      "text_overlay": {
+        "text": "2.4 Million Injuries in 2025"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "OSHA News confirms this massive decline, as cases fell from 54,000 in 2024 to 17,500 today.",
+      "text_overlay": {
+        "text": "67.6% Drop in Respiratory Illness"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Bureau of Labor Statistics figures mark the lowest levels recorded since 2003.",
+      "text_overlay": {
+        "text": "17,500 Cases in 2025"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "This 1.6 rate per 10,000 workers represents the lowest respiratory illness frequency since 2003 data began.",
+      "text_overlay": {
+        "text": "Lowest Since 2003"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.bls.gov/news.release/osh.htm",
+    "https://oshanews.org/osha-bls-workplace-injury-illness-data-2025-22-year-low"
+  ]
+}
