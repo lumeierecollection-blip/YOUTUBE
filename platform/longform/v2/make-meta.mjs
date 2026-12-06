@@ -36,6 +36,7 @@ const TOPIC = { // per-episode hashtags and tags: topic words only, no claims
   "hidden-past-baikonur": { hashtags: "#HiddenPast #History #Baikonur", tags: ["Baikonur Cosmodrome", "Kazakhstan", "Russia", "Sputnik", "Gagarin", "Soyuz", "Baiterek", "lease", "history"] },
   "ai-tested-consistency": { hashtags: "#AITested #AI #LLM", tags: ["AI consistency test", "same question ten times", "GPT-OSS 120B", "GPT-OSS 20B", "Qwen", "Allam", "Groq", "AI accuracy"] },
   "rival-lines-analyse": { hashtags: "#RivalLines #Football #Tactics", tags: ["how to analyse football", "football tactics", "Euro 2024 final", "Spain England", "StatsBomb"] },
+  "ai-tested-trust-rec": { hashtags: "#AITested #AI #LLM", tags: ["can you trust AI","AI hallucination","fabricated sources","AI test","AI pushback"] },
 }[slug] || { hashtags: ch === "ai-tested" ? "#AITested #AI #Gemini" : "#HiddenPast #History", tags: ch === "ai-tested" ? ["AI test", "AI multiplication", "Gemini", "Faith and Fate", "chain of thought"] : ["history"] };
 const hashtags = TOPIC.hashtags;
 const meta = {
