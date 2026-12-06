@@ -1,0 +1,47 @@
+{
+  "channel_id": "4",
+  "topic_slug": "missouri-kansas-274th-border-war-t-mobile-center",
+  "format": "shorts",
+  "hook": "Can the Missouri Tigers stop the Kansas Jayhawks in their 274th historic Border War meeting?",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "Can the Missouri Tigers stop the Kansas Jayhawks in their 274th historic Border War meeting?",
+      "text_overlay": {
+        "text": "Border War: 274th Meeting"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "On December 6, 2026, the Missouri Tigers and Kansas Jayhawks meet at the T-Mobile Center. Will the Jayhawks secure a fifth win in this six-game series against the Missouri Tigers?",
+      "text_overlay": {
+        "text": "274th Meeting: Dec 6, 2026"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "This game ends the six-game series renewal that Bill Self and Cuonzo Martin started in 2021.",
+      "text_overlay": {
+        "text": "Final of 6-Game Series"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "The Jayhawks won four of the first five games since the 2021 series renewal began.",
+      "text_overlay": {
+        "text": "Jayhawks: 4 Wins since 2021"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Kansas City hosts this 274th meeting to conclude the current six-game renewal of the rivalry.",
+      "text_overlay": {
+        "text": "274 Games Total"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www2.kusports.com/sports/college/basketball-men/2026/dec/04/preview-ku-mizzou-to-meet-in-last-border-war-in-current-series",
+    "https://www.kansascity.com/sports/college/sec/university-of-missouri/article318402894.html"
+  ]
+}
