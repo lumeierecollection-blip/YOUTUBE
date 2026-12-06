@@ -1,0 +1,108 @@
+{
+  "topic_slug": "stanford-slac-lithium-sulfur-battery-energy-boost",
+  "strongest_angle": "Researchers at Stanford University and SLAC National Accelerator Laboratory boosted usable energy in an experimental solid-state lithium-sulfur battery by about 25 percent using two processing changes: storing sulfur in a vacuum for 48 hours and high-speed grinding of the positive electrode.",
+  "key_facts": [
+    {
+      "fact": "Stanford and SLAC researchers boosted usable energy in an experimental solid-state lithium-sulfur battery by about 25% over comparable designs in development.",
+      "source_url": "https://news.stanford.edu/stories/2026/12/cheaper-lighter-ev-batteries",
+      "source_name": "Stanford Report",
+      "confidence": "high"
+    },
+    {
+      "fact": "Storing sulfur in a vacuum for 48 hours removed a thin surface layer that impedes electron flow in the experimental battery.",
+      "source_url": "https://civl.com/news/story/stanford-researchers-boost-usable-energy-in-lithium-sulfur-battery-by-25-percent-ac46cfa3",
+      "source_name": "Stanford Report",
+      "confidence": "high"
+    },
+    {
+      "fact": "The improved cells achieved over 90 percent sulfur utilization and retained 82.1% capacity after 500 cycles at 1C rate.",
+      "source_url": "https://civl.com/news/story/stanford-researchers-boost-usable-energy-in-lithium-sulfur-battery-by-25-percent-ac46cfa3",
+      "source_name": "CiVL News",
+      "confidence": "medium"
+    },
+    {
+      "fact": "The peer-reviewed paper was published in Nature Materials with senior author Jagjit Nanda and co-author Professor Stacey Bent.",
+      "source_url": "https://kibtar.com/en/stanford-solid-state-lithium-sulfur-battery-processing",
+      "source_name": "Kibtar",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "energy boost",
+      "value": 25,
+      "unit": "percent",
+      "source_url": "https://news.stanford.edu/stories/2026/12/cheaper-lighter-ev-batteries"
+    },
+    {
+      "label": "vacuum storage duration",
+      "value": 48,
+      "unit": "hours",
+      "source_url": "https://civl.com/news/story/stanford-researchers-boost-usable-energy-in-lithium-sulfur-battery-by-25-percent-ac46cfa3"
+    },
+    {
+      "label": "sulfur utilization",
+      "value": 90,
+      "unit": "percent",
+      "source_url": "https://civl.com/news/story/stanford-researchers-boost-usable-energy-in-lithium-sulfur-battery-by-25-percent-ac46cfa3"
+    },
+    {
+      "label": "retained capacity after cycles",
+      "value": 82.1,
+      "unit": "percent",
+      "source_url": "https://civl.com/news/story/stanford-researchers-boost-usable-energy-in-lithium-sulfur-battery-by-25-percent-ac46cfa3"
+    },
+    {
+      "label": "charge-discharge cycles",
+      "value": 500,
+      "unit": "cycles",
+      "source_url": "https://civl.com/news/story/stanford-researchers-boost-usable-energy-in-lithium-sulfur-battery-by-25-percent-ac46cfa3"
+    },
+    {
+      "label": "Coulombic efficiency",
+      "value": 99.9,
+      "unit": "percent",
+      "source_url": "https://civl.com/news/story/stanford-researchers-boost-usable-energy-in-lithium-sulfur-battery-by-25-percent-ac46cfa3"
+    },
+    {
+      "label": "pressure",
+      "value": 10,
+      "unit": "MPa",
+      "source_url": "https://civl.com/news/story/stanford-researchers-boost-usable-energy-in-lithium-sulfur-battery-by-25-percent-ac46cfa3"
+    }
+  ],
+  "quotes": [
+    {
+      "text": "We kind of widened the gate for ions and electrons to jump into sulfur more smoothly, but the pathway to that gate still could…",
+      "speaker": "Researchers",
+      "source_name": "TechXplore",
+      "source_url": "https://techxplore.com/news/2026-12-vacuum-treatment-high-boost-usable.html"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "Stanford University",
+      "kind": "organization"
+    },
+    {
+      "name": "SLAC National Accelerator Laboratory",
+      "kind": "organization"
+    },
+    {
+      "name": "Jagjit Nanda",
+      "kind": "person"
+    },
+    {
+      "name": "Stacey Bent",
+      "kind": "person"
+    },
+    {
+      "name": "Nature Materials",
+      "kind": "object"
+    },
+    {
+      "name": "SLAC-Stanford Battery Center",
+      "kind": "organization"
+    }
+  ]
+}

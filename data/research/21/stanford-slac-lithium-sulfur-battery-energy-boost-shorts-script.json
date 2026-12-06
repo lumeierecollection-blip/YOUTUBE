@@ -1,0 +1,83 @@
+{
+  "channel_id": "21",
+  "topic_slug": "stanford-slac-lithium-sulfur-battery-energy-boost",
+  "format": "shorts",
+  "hook": "Stanford researchers boosted solid-state lithium-sulfur battery energy by 25 percent.",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "0:00-0:05",
+      "voiceover": "Stanford researchers boosted solid-state lithium-sulfur battery energy by 25 percent.",
+      "visual_cue": "Technical schematic of an experimental solid-state lithium-sulfur battery cell highlighting energy density.",
+      "sfx_cue": "Low metallic hum swell",
+      "b_roll": [
+        "Stanford University laboratory research equipment close-up"
+      ],
+      "transition_out": "quick cut",
+      "text_overlay": {
+        "text": "25% ENERGY BOOST"
+      }
+    },
+    {
+      "id": "setup",
+      "timing": "0:05-0:20",
+      "voiceover": "At SLAC Laboratory, Jagjit Nanda built an experimental lithium-sulfur battery. How did 48 hours in vacuum trigger that 25 percent boost?",
+      "visual_cue": "Vacuum chamber apparatus at SLAC National Accelerator Laboratory holding sulfur samples.",
+      "sfx_cue": "Subtle air suction sound effect",
+      "b_roll": [
+        "SLAC National Accelerator Laboratory exterior and cleanroom equipment"
+      ],
+      "transition_out": "dissolve",
+      "text_overlay": {
+        "text": "48-HOUR VACUUM TREATMENT"
+      }
+    },
+    {
+      "id": "rehook",
+      "timing": "0:20-0:26",
+      "voiceover": "That vacuum storage removes a thin surface layer that otherwise blocks essential electron flow.",
+      "visual_cue": "Pressure gauge displaying 10 MPa beside a battery discharge curve graph.",
+      "sfx_cue": "Mechanical click and tone",
+      "b_roll": [
+        "Battery charge-discharge cycling test apparatus in operation"
+      ],
+      "transition_out": "whip pan",
+      "text_overlay": {
+        "text": "82.1% CAPACITY AT 500 CYCLES"
+      }
+    },
+    {
+      "id": "payoff",
+      "timing": "0:26-0:41",
+      "voiceover": "Published in Nature Materials, the team's cell achieved over 90 percent sulfur utilization. Under 10 MPa of pressure, the cell retained 82.1 percent capacity after 500 cycles.",
+      "visual_cue": "Title banner for Nature Materials journal alongside electron microscope scan of ground positive electrode.",
+      "sfx_cue": "Digital data ping",
+      "b_roll": [
+        "High-resolution scanning electron microscope imagery of electrode microstructures"
+      ],
+      "transition_out": "fade to black",
+      "text_overlay": {
+        "text": "99.9% COULOMBIC EFFICIENCY"
+      }
+    },
+    {
+      "id": "close",
+      "timing": "0:41-0:46",
+      "voiceover": "Stanford's experimental battery delivers a 25 percent energy boost.",
+      "visual_cue": "Completed solid-state lithium-sulfur pouch cell model with performance metrics display.",
+      "sfx_cue": "Deep bass lock-in chime",
+      "b_roll": [
+        "3D rendering of next-generation solid-state battery architecture"
+      ],
+      "transition_out": "none",
+      "text_overlay": {
+        "text": "STANFORD LITHIUM-SULFUR CELL"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://news.stanford.edu/stories/2026/12/cheaper-lighter-ev-batteries",
+    "https://civl.com/news/story/stanford-researchers-boost-usable-energy-in-lithium-sulfur-battery-by-25-percent-ac46cfa3",
+    "https://kibtar.com/en/stanford-solid-state-lithium-sulfur-battery-processing"
+  ]
+}
