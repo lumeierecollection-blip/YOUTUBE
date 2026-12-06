@@ -25,7 +25,7 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        episode: [hidden-past-chagos, hidden-past-baikonur, ai-tested-consistency, rival-lines-leverkusen-bayern, rival-lines-argentina-saudi, rival-lines-germany-japan]
+        episode: [ai-tested-gemini4-rec]
     steps:
       - name: Skip episodes this branch did not ask for
         id: want
@@ -83,7 +83,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        episode: [hidden-past-chagos, hidden-past-baikonur, ai-tested-consistency, rival-lines-leverkusen-bayern, rival-lines-argentina-saudi, rival-lines-germany-japan]
+        episode: [ai-tested-gemini4-rec]
     steps:
       - name: Skip episodes this branch did not ask for
         id: want
@@ -131,7 +131,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        episode: [hidden-past-chagos, hidden-past-baikonur, ai-tested-consistency, rival-lines-leverkusen-bayern, rival-lines-argentina-saudi, rival-lines-germany-japan] # batch 2026-12 episodes plus the RL clones; GitHub caps a matrix at 256 jobs and shards x 20 per episode, so keep at most 12 entries here (14 made the shards job silently not run)
+        episode: [ai-tested-gemini4-rec] # batch 2026-12 episodes plus the RL clones; GitHub caps a matrix at 256 jobs and shards x 20 per episode, so keep at most 12 entries here (14 made the shards job silently not run)
         shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
     steps:
       - name: Skip episodes this branch did not ask for
@@ -403,7 +403,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        episode: [hidden-past-chagos, hidden-past-baikonur, ai-tested-consistency, rival-lines-leverkusen-bayern, rival-lines-argentina-saudi, rival-lines-germany-japan] # batch 2026-12 episodes plus the RL clones; GitHub caps a matrix at 256 jobs and shards x 20 per episode, so keep at most 12 entries here (14 made the shards job silently not run)
+        episode: [ai-tested-gemini4-rec] # batch 2026-12 episodes plus the RL clones; GitHub caps a matrix at 256 jobs and shards x 20 per episode, so keep at most 12 entries here (14 made the shards job silently not run)
     steps:
       - name: Skip episodes this branch did not ask for
         id: want
