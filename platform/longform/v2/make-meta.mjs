@@ -30,6 +30,7 @@ const TOPIC = { // per-episode hashtags and tags: topic words only, no claims
   "rival-lines-home-advantage": { hashtags: "#RivalLines #PremierLeague #Football", tags: ["home advantage", "premier league", "football data", "statistics", "analysis", "referee bias", "ghost games", "fulham"] },
   "hidden-past-hastings": { hashtags: "#HiddenPast #NormanConquest #1066", tags: ["Battle of Hastings", "1066", "Norman Conquest", "Harold Godwinson", "William the Conqueror", "Harald Hardrada", "Stamford Bridge", "Bayeux Tapestry", "medieval history", "English history", "military history", "history documentary"] },
   "rival-lines-analyse": { hashtags: "#RivalLines #Football #Tactics", tags: ["how to analyse football", "football tactics", "Euro 2024 final", "Spain England", "StatsBomb"] },
+  "rival-lines-pl-halftime-rec": { hashtags: "#RivalLines #PremierLeague #Football", tags: ["half-time","comebacks","premier league","football data","statistics","fulham"] },
 }[slug] || { hashtags: ch === "ai-tested" ? "#AITested #AI #Gemini" : "#HiddenPast #History", tags: ch === "ai-tested" ? ["AI test", "AI multiplication", "Gemini", "Faith and Fate", "chain of thought"] : ["history"] };
 const hashtags = TOPIC.hashtags;
 const meta = {
