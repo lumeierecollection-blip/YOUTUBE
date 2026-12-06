@@ -32,6 +32,7 @@ const TOPIC = { // per-episode hashtags and tags: topic words only, no claims
   "hidden-past-kaliningrad-v4": { hashtags: "#HiddenPast #History #Kaliningrad", tags: ["Kaliningrad", "Königsberg", "Suwałki Gap", "Potsdam Conference", "history"] },
   "hidden-past-chagos-rec": { hashtags: "#HiddenPast #History #Chagos", tags: ["Chagos Islands", "Diego Garcia", "Chagossians", "British Indian Ocean Territory", "history"] },
   "hidden-past-baikonur-rec": { hashtags: "#HiddenPast #History #Baikonur", tags: ["Baikonur Cosmodrome", "Kazakhstan", "Russia", "space history", "history"] },
+  "hidden-past-svalbard-rec": { hashtags: "#HiddenPast #History #Svalbard", tags: ["Svalbard", "Svalbard Treaty", "Longyearbyen", "Barentsburg", "Arctic history"] },
   "ai-tested-ai-bubble": { hashtags: "#AITested #AI #AIBubble", tags: ["AI bubble", "AI debt", "KOSPI crash", "data centres", "Nvidia OpenAI"] },
   "rival-lines-analyse": { hashtags: "#RivalLines #Football #Tactics", tags: ["how to analyse football", "football tactics", "Euro 2024 final", "Spain England", "StatsBomb"] },
 }[slug] || { hashtags: ch === "ai-tested" ? "#AITested #AI #Gemini" : "#HiddenPast #History", tags: ch === "ai-tested" ? ["AI test", "AI multiplication", "Gemini", "Faith and Fate", "chain of thought"] : ["history"] };
