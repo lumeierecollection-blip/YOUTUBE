@@ -372,7 +372,8 @@ jobs:
       - name: Render this shard's beats
         if: steps.want.outputs.run == 'yes'
         # a stalled shard (Chrome or the narration service hanging) must not block the episode: the join job renders any beat that is still missing
-        timeout-minutes: 25
+        # 25 min was too short for Hidden Past satellite-mosaic beats: run 47428241980 lost 5 of 15 Chagos beats here, and the join then timed out re-rendering them
+        timeout-minutes: 60
         continue-on-error: true
         shell: bash
         env:
