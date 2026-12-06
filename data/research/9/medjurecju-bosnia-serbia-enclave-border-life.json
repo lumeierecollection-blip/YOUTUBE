@@ -1,0 +1,85 @@
+{
+  "topic_slug": "medjurecju-bosnia-serbia-enclave-border-life",
+  "strongest_angle": "Explore the geography of Međurečje, a 4-square-kilometer enclave belonging to Bosnia and Herzegovina inside Serbia, where residents cross international borders four times just traveling across Priboj.",
+  "key_facts": [
+    {
+      "fact": "The village of Međurečje covers an area of 395.84 hectares (978.1 acres) in the municipality of Rudo, Republika Srpska, Bosnia and Herzegovina.",
+      "source_url": "https://en.wikipedia.org/wiki/Me%C4%91ure%C4%8Dje_(Rudo)",
+      "source_name": "Wikipedia",
+      "confidence": "high"
+    },
+    {
+      "fact": "Međurečje is completely surrounded by the Serbian municipality of Priboj in the Zlatibor District.",
+      "source_url": "https://en.wikipedia.org/wiki/Me%C4%91ure%C4%8Dje_(Rudo)",
+      "source_name": "Wikipedia",
+      "confidence": "high"
+    },
+    {
+      "fact": "To travel from one end of Priboj municipality to the other, residents must cross the international border between Serbia and Bosnia and Herzegovina four times because roads lead through the 4-square-kilometer Bosnian enclave.",
+      "source_url": "http://www.rts.rs/page/stories/sr/story/125/drustvo/2989971/medjurecje--pedalj-bosne-u-srbiji-zemlja-svacija-i-nicija.html",
+      "source_name": "RTS",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Area in hectares",
+      "value": 395.84,
+      "unit": "hectares",
+      "source_url": "https://en.wikipedia.org/wiki/Me%C4%91ure%C4%8Dje_(Rudo)"
+    },
+    {
+      "label": "Area in acres",
+      "value": 978.1,
+      "unit": "acres",
+      "source_url": "https://en.wikipedia.org/wiki/Me%C4%91ure%C4%8Dje_(Rudo)"
+    },
+    {
+      "label": "Approximate area in square kilometers",
+      "value": 4,
+      "unit": "square kilometers",
+      "source_url": "https://www.courrierdesbalkans.fr/frontieres-medurecje-une-enclave-bosnienne-oubliee-en-serbie-64358"
+    },
+    {
+      "label": "Border crossings required",
+      "value": 4,
+      "unit": "times",
+      "source_url": "http://www.rts.rs/page/stories/sr/story/125/drustvo/2989971/medjurecje--pedalj-bosne-u-srbiji-zemlja-svacija-i-nicija.html"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Međurečje",
+      "kind": "place"
+    },
+    {
+      "name": "Sastavci",
+      "kind": "place"
+    },
+    {
+      "name": "Priboj",
+      "kind": "place"
+    },
+    {
+      "name": "Rudo",
+      "kind": "place"
+    },
+    {
+      "name": "Zlatibor District",
+      "kind": "place"
+    },
+    {
+      "name": "Republika Srpska",
+      "kind": "place"
+    },
+    {
+      "name": "Bosnia and Herzegovina",
+      "kind": "place"
+    },
+    {
+      "name": "Serbia",
+      "kind": "place"
+    }
+  ]
+}
