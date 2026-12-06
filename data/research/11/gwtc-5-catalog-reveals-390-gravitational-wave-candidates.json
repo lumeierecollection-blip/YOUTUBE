@@ -1,0 +1,83 @@
+{
+  "topic_slug": "gwtc-5-catalog-reveals-390-gravitational-wave-candidates",
+  "strongest_angle": "Analyze the GWTC-5.0 catalog published by the LIGO-Virgo-KAGRA Collaboration, detailing 161 new gravitational-wave events and bringing the cumulative total of candidates to 390.",
+  "key_facts": [
+    {
+      "fact": "On May 26, 2026, the LIGO-Virgo-KAGRA Collaboration released the GWTC-5.0 catalog containing 161 new significant gravitational-wave signals from compact binary coalescences.",
+      "source_url": "https://ligo.org/detections/o4b-catalog",
+      "source_name": "LIGO Scientific Collaboration",
+      "confidence": "high"
+    },
+    {
+      "fact": "The addition of the new events brings the total cumulative number of gravitational-wave candidates in the GWTC-5.0 catalog to 390 candidates.",
+      "source_url": "https://ligo.org/detections/o4b-catalog",
+      "source_name": "LIGO Scientific Collaboration",
+      "confidence": "high"
+    },
+    {
+      "fact": "Approximately three-quarters of detected mergers analyzed by researchers contain a primary black hole between about eight and 15 solar masses.",
+      "source_url": "https://theconversation.com/hundreds-of-black-holes-are-revealing-secrets-of-the-universe-294531",
+      "source_name": "The Conversation",
+      "confidence": "medium"
+    },
+    {
+      "fact": "The international network of gravitational-wave detectors operated across facilities located in the United States, Italy, and Japan.",
+      "source_url": "https://www.aei.mpg.de/1449649/the-new-ligo-virgo-kagra-catalog-sets-records-in-precision-gravitational-wave-astronomy",
+      "source_name": "Max Planck Institute for Gravitational Physics",
+      "confidence": "medium"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "New gravitational-wave events",
+      "value": 161,
+      "unit": "events",
+      "source_url": "https://ligo.org/detections/o4b-catalog"
+    },
+    {
+      "label": "Total gravitational-wave candidates",
+      "value": 390,
+      "unit": "candidates",
+      "source_url": "https://ligo.org/detections/o4b-catalog"
+    },
+    {
+      "label": "Lower bound of primary black hole mass concentration",
+      "value": 8,
+      "unit": "solar masses",
+      "source_url": "https://theconversation.com/hundreds-of-black-holes-are-revealing-secrets-of-the-universe-294531"
+    },
+    {
+      "label": "Upper bound of primary black hole mass concentration",
+      "value": 15,
+      "unit": "solar masses",
+      "source_url": "https://theconversation.com/hundreds-of-black-holes-are-revealing-secrets-of-the-universe-294531"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "LIGO-Virgo-KAGRA Collaboration",
+      "kind": "organization"
+    },
+    {
+      "name": "GWTC-5.0",
+      "kind": "object"
+    },
+    {
+      "name": "United States",
+      "kind": "place"
+    },
+    {
+      "name": "Italy",
+      "kind": "place"
+    },
+    {
+      "name": "Japan",
+      "kind": "place"
+    },
+    {
+      "name": "Max Planck Institute for Gravitational Physics",
+      "kind": "organization"
+    }
+  ]
+}

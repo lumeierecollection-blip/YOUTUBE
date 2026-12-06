@@ -1,0 +1,72 @@
+{
+  "channel_id": "11",
+  "topic_slug": "gwtc-5-catalog-reveals-390-gravitational-wave-candidates",
+  "format": "shorts",
+  "hook": "The LIGO-Virgo-KAGRA Collaboration detected 161 ripples in spacetime caused by colliding black holes across the globe.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "The LIGO-Virgo-KAGRA Collaboration detected 161 ripples in spacetime caused by colliding black holes across the globe.",
+      "visual_cue": "Abstract visualization of ripples in spacetime fabric.",
+      "sfx_cue": "Low-frequency hum fading into a sharp, crystalline chime.",
+      "b_roll": [
+        "NASA animation of gravitational waves"
+      ],
+      "text_overlay": {
+        "text": "161 NEW SIGNALS"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "On May 26, 2026, they released the GWTC-5.0 catalog, a massive database of these cosmic collisions. How many total candidates exist?",
+      "visual_cue": "Map showing detector sites in the US, Italy, and Japan.",
+      "sfx_cue": "Soft rhythmic pulse, like a heartbeat.",
+      "b_roll": [
+        "Map animation of LIGO, Virgo, and KAGRA facilities"
+      ],
+      "text_overlay": {
+        "text": "GWTC-5.0 Catalog Released"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "But the catch is that these 161 events bring our total to 390 gravitational-wave candidates.",
+      "visual_cue": "Graphic showing the cumulative total rising to 390.",
+      "sfx_cue": "Sound of a rapid data tally.",
+      "b_roll": [
+        "Data visualization of event accumulation"
+      ],
+      "text_overlay": {
+        "text": "390 TOTAL CANDIDATES"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "The Max Planck Institute for Gravitational Physics uses this GWTC-5.0 catalog to identify distant black hole mergers.",
+      "visual_cue": "Simulation of two black holes merging.",
+      "sfx_cue": "Deep, resonant boom transitioning to a high-pitched ring.",
+      "b_roll": [
+        "Public domain black hole merger simulation"
+      ],
+      "text_overlay": {
+        "text": "8 to 15 SOLAR MASSES"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "We are finally mapping the dark history of the universe using 390 total candidates.",
+      "visual_cue": "Slow zoom out from a black hole to a star field.",
+      "sfx_cue": "Ambient space hum, slowly fading to silence.",
+      "b_roll": [
+        "Deep space imagery from NASA archives"
+      ],
+      "text_overlay": {
+        "text": "MAPPING THE COSMOS"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://ligo.org/detections/o4b-catalog",
+    "https://theconversation.com/hundreds-of-black-holes-are-revealing-secrets-of-the-universe-294531"
+  ]
+}
