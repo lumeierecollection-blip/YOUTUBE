@@ -1,0 +1,3171 @@
+{
+ "note": "Heuristic classes over hand-picked stills, share by still count, not runtime. Check the sheets by eye.",
+ "videos": [
+  {
+   "video": "1984-tried-to-warn-you",
+   "stills": 55,
+   "count": {
+    "text_only": 3,
+    "graphic": 12,
+    "imagery": 40
+   },
+   "share": {
+    "text_only": 0.055,
+    "graphic": 0.218,
+    "imagery": 0.727
+   },
+   "rows": [
+    {
+     "file": "00-00-00-opening-frame-black.jpg",
+     "text_area": 0.0,
+     "entropy": 0.05,
+     "class": "graphic"
+    },
+    {
+     "file": "00-00-01-first-visual-hook-silhouette-against-cctv-cameras-and-eye.jpg",
+     "text_area": 0.0,
+     "entropy": 4.61,
+     "class": "graphic"
+    },
+    {
+     "file": "00-00-03-red-eye-graphic-with-cctv-cameras.jpg",
+     "text_area": 0.0,
+     "entropy": 7.37,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-04-first-major-transition-red-eye-iris-opens-onto-film-clip.jpg",
+     "text_area": 0.0,
+     "entropy": 6.77,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-12-double-exposure-dissolve-man-on-phone-into-market-crowd.jpg",
+     "text_area": 0.0,
+     "entropy": 7.52,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-18-title-card-george-orwell-on-gear-emblem.jpg",
+     "text_area": 0.1221,
+     "entropy": 6.37,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-20-title-card-1984-book-cover-art.jpg",
+     "text_area": 0.0,
+     "entropy": 3.26,
+     "class": "graphic"
+    },
+    {
+     "file": "00-00-22-side-by-side-film-clip-and-modern-equivalent-in-framed-boxes.jpg",
+     "text_area": 0.0,
+     "entropy": 3.19,
+     "class": "graphic"
+    },
+    {
+     "file": "00-00-26-side-by-side-office-then-and-now.jpg",
+     "text_area": 0.0,
+     "entropy": 4.41,
+     "class": "graphic"
+    },
+    {
+     "file": "00-00-30-first-motion-graphic-eye-over-1984-numerals.jpg",
+     "text_area": 0.0,
+     "entropy": 6.73,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-32-eye-with-cctv-cameras-graphic.jpg",
+     "text_area": 0.0,
+     "entropy": 6.18,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-38-quote-text-over-film-clip-dissolve.jpg",
+     "text_area": 0.0,
+     "entropy": 6.15,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-40-quote-card-who-controls-the-past.jpg",
+     "text_area": 0.1779,
+     "entropy": 2.34,
+     "class": "text_only"
+    },
+    {
+     "file": "00-00-44-film-clip-ingsoc-rally.jpg",
+     "text_area": 0.0,
+     "entropy": 4.74,
+     "class": "graphic"
+    },
+    {
+     "file": "00-01-20-world-map-red-outline-graphic.jpg",
+     "text_area": 0.0,
+     "entropy": 5.8,
+     "class": "imagery"
+    },
+    {
+     "file": "00-02-40-propaganda-poster-film-clip-war-is-peace.jpg",
+     "text_area": 0.0,
+     "entropy": 6.8,
+     "class": "imagery"
+    },
+    {
+     "file": "00-03-40-first-footage-montage-news-logos-with-photo-cards.jpg",
+     "text_area": 0.0441,
+     "entropy": 5.18,
+     "class": "text_only"
+    },
+    {
+     "file": "00-03-46-protest-sign-footage-cut-out.jpg",
+     "text_area": 0.0,
+     "entropy": 7.5,
+     "class": "imagery"
+    },
+    {
+     "file": "00-03-50-article-screenshots-collage-over-footage.jpg",
+     "text_area": 0.1586,
+     "entropy": 4.86,
+     "class": "text_only"
+    },
+    {
+     "file": "00-03-58-first-icon-graphic-government-buildings-and-crowd-silhouettes.jpg",
+     "text_area": 0.0,
+     "entropy": 4.95,
+     "class": "graphic"
+    },
+    {
+     "file": "00-04-06-typical-explanation-habitus-text-over-crowd-footage.jpg",
+     "text_area": 0.0,
+     "entropy": 7.65,
+     "class": "imagery"
+    },
+    {
+     "file": "00-04-40-stick-figure-network-graphic.jpg",
+     "text_area": 0.0,
+     "entropy": 0.53,
+     "class": "graphic"
+    },
+    {
+     "file": "00-05-20-politician-footage-over-portrait.jpg",
+     "text_area": 0.0,
+     "entropy": 7.2,
+     "class": "imagery"
+    },
+    {
+     "file": "00-08-00-mystery-silhouette-on-red-splatter.jpg",
+     "text_area": 0.0,
+     "entropy": 5.44,
+     "class": "imagery"
+    },
+    {
+     "file": "00-08-20-social-media-suspension-screenshot.jpg",
+     "text_area": 0.0041,
+     "entropy": 7.19,
+     "class": "imagery"
+    },
+    {
+     "file": "00-11-40-red-eye-with-school-and-home-icons-graphic.jpg",
+     "text_area": 0.0,
+     "entropy": 4.81,
+     "class": "graphic"
+    },
+    {
+     "file": "00-14-20-inequality-red-neon-text.jpg",
+     "text_area": 0.0,
+     "entropy": 6.88,
+     "class": "imagery"
+    },
+    {
+     "file": "00-15-00-effective-visual-metaphor-hamster-wheel-in-cage.jpg",
+     "text_area": 0.0,
+     "entropy": 7.53,
+     "class": "imagery"
+    },
+    {
+     "file": "00-16-40-cow-ammonia-map-graphic.jpg",
+     "text_area": 0.0,
+     "entropy": 7.7,
+     "class": "imagery"
+    },
+    {
+     "file": "00-18-00-reuters-and-wef-logos-with-exclusive-content-text.jpg",
+     "text_area": 0.1406,
+     "entropy": 5.5,
+     "class": "imagery"
+    },
+    {
+     "file": "00-19-40-pleasure-text-over-cinema-seats-graphic.jpg",
+     "text_area": 0.0,
+     "entropy": 7.22,
+     "class": "imagery"
+    },
+    {
+     "file": "00-20-40-eye-close-up-with-you-text.jpg",
+     "text_area": 0.0396,
+     "entropy": 6.26,
+     "class": "imagery"
+    },
+    {
+     "file": "00-21-40-channel-page-screenshot.jpg",
+     "text_area": 0.0002,
+     "entropy": 3.29,
+     "class": "graphic"
+    },
+    {
+     "file": "00-24-20-hands-holding-globe-over-3d-clouds.jpg",
+     "text_area": 0.0,
+     "entropy": 7.53,
+     "class": "imagery"
+    },
+    {
+     "file": "00-29-40-recurring-suited-figure-in-crowd.jpg",
+     "text_area": 0.0,
+     "entropy": 7.33,
+     "class": "imagery"
+    },
+    {
+     "file": "00-30-20-white-silhouette-row-graphic.jpg",
+     "text_area": 0.0,
+     "entropy": 7.24,
+     "class": "imagery"
+    },
+    {
+     "file": "00-33-05-major-escalation-winston-taken-toward-room-101-film-clip.jpg",
+     "text_area": 0.0,
+     "entropy": 6.55,
+     "class": "imagery"
+    },
+    {
+     "file": "00-36-00-hands-around-globe-with-shadow-figures.jpg",
+     "text_area": 0.0,
+     "entropy": 7.52,
+     "class": "imagery"
+    },
+    {
+     "file": "00-36-40-central-bank-web-page-screenshot-highlighted.jpg",
+     "text_area": 0.2198,
+     "entropy": 7.37,
+     "class": "imagery"
+    },
+    {
+     "file": "00-37-00-federal-reserve-building-dark.jpg",
+     "text_area": 0.0006,
+     "entropy": 6.66,
+     "class": "imagery"
+    },
+    {
+     "file": "00-37-20-cash-with-red-cross-graphic.jpg",
+     "text_area": 0.0,
+     "entropy": 5.56,
+     "class": "imagery"
+    },
+    {
+     "file": "00-38-40-room-101-door-film-clip.jpg",
+     "text_area": 0.0,
+     "entropy": 4.1,
+     "class": "graphic"
+    },
+    {
+     "file": "00-39-00-hallucination-grass-field-film-clip.jpg",
+     "text_area": 0.0,
+     "entropy": 6.16,
+     "class": "imagery"
+    },
+    {
+     "file": "00-40-40-major-payoff-winston-at-cafe-under-big-brother-face-with-film-credits-overlay.jpg",
+     "text_area": 0.1429,
+     "entropy": 6.46,
+     "class": "imagery"
+    },
+    {
+     "file": "00-44-00-text-we-were-always-in-the-present-unaware-of-true-reality.jpg",
+     "text_area": 0.0673,
+     "entropy": 6.66,
+     "class": "imagery"
+    },
+    {
+     "file": "00-44-40-cartoon-figure-inside-red-word-cloud-loss-debt-anxiety.jpg",
+     "text_area": 0.0,
+     "entropy": 6.15,
+     "class": "imagery"
+    },
+    {
+     "file": "00-49-20-channel-page-screenshot-ending.jpg",
+     "text_area": 0.0038,
+     "entropy": 3.34,
+     "class": "graphic"
+    },
+    {
+     "file": "00-49-49-philosopher-name-label-friedrich-nietzsche-with-sky-rays.jpg",
+     "text_area": 0.0,
+     "entropy": 7.21,
+     "class": "imagery"
+    },
+    {
+     "file": "00-49-51-philosopher-portrait-frame-schopenhauer.jpg",
+     "text_area": 0.0,
+     "entropy": 6.98,
+     "class": "imagery"
+    },
+    {
+     "file": "00-49-54-split-screen-wipe-panels-with-word-absorb.jpg",
+     "text_area": 0.0,
+     "entropy": 7.49,
+     "class": "imagery"
+    },
+    {
+     "file": "00-49-59-ending-and-cta-click-link-below-over-laptop-footage.jpg",
+     "text_area": 0.0,
+     "entropy": 7.34,
+     "class": "imagery"
+    },
+    {
+     "file": "00-50-01-end-card-email-sign-up-page-moons-weekly-solutions.jpg",
+     "text_area": 0.0265,
+     "entropy": 5.28,
+     "class": "imagery"
+    },
+    {
+     "file": "contact-sheet.jpg",
+     "text_area": 0.0,
+     "entropy": 7.04,
+     "class": "imagery"
+    },
+    {
+     "file": "seq-00-00-02-eye-iris-wipe-to-film-clip.jpg",
+     "text_area": 0.015,
+     "entropy": 7.5,
+     "class": "imagery"
+    },
+    {
+     "file": "seq-00-04-01-necessary-fiction-icons-to-habitus-crowd.jpg",
+     "text_area": 0.0006,
+     "entropy": 6.13,
+     "class": "imagery"
+    }
+   ]
+  },
+  {
+   "video": "blackrock-most-evil-business",
+   "stills": 51,
+   "count": {
+    "text_only": 5,
+    "graphic": 12,
+    "imagery": 34
+   },
+   "share": {
+    "text_only": 0.098,
+    "graphic": 0.235,
+    "imagery": 0.667
+   },
+   "rows": [
+    {
+     "file": "00-00-00-opening-frame-grainy-dark-texture-empty.jpg",
+     "text_area": 0.0,
+     "entropy": 2.72,
+     "class": "graphic"
+    },
+    {
+     "file": "00-00-01-first-visual-hook-blackrock-wordmark-slams-in.jpg",
+     "text_area": 0.0014,
+     "entropy": 4.06,
+     "class": "graphic"
+    },
+    {
+     "file": "00-00-05-first-major-transition-cut-to-rotating-earth.jpg",
+     "text_area": 0.0,
+     "entropy": 5.65,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-06-first-motion-graphics-sequence-bank-building-cutout-with-hands.jpg",
+     "text_area": 0.0,
+     "entropy": 5.11,
+     "class": "graphic"
+    },
+    {
+     "file": "00-00-08-pharma-company-logos-behind-wordmark.jpg",
+     "text_area": 0.0003,
+     "entropy": 4.98,
+     "class": "graphic"
+    },
+    {
+     "file": "00-00-11-hands-holding-news-network-logos.jpg",
+     "text_area": 0.0002,
+     "entropy": 4.55,
+     "class": "graphic"
+    },
+    {
+     "file": "00-00-12-stock-line-chart-draws-under-wordmark.jpg",
+     "text_area": 0.0,
+     "entropy": 4.36,
+     "class": "graphic"
+    },
+    {
+     "file": "00-00-15-line-chart-peaks-wordmark.jpg",
+     "text_area": 0.0,
+     "entropy": 5.27,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-20-first-footage-montage-wordmark-over-banknotes.jpg",
+     "text_area": 0.0,
+     "entropy": 5.33,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-40-portrait-photo-with-kinetic-caption-whoever-controls-the-money.jpg",
+     "text_area": 0.0473,
+     "entropy": 5.38,
+     "class": "imagery"
+    },
+    {
+     "file": "00-01-00-news-broadcast-screen-capture-with-chyron.jpg",
+     "text_area": 0.0556,
+     "entropy": 6.81,
+     "class": "imagery"
+    },
+    {
+     "file": "00-01-20-glitched-black-and-white-crowd.jpg",
+     "text_area": 0.0,
+     "entropy": 7.03,
+     "class": "imagery"
+    },
+    {
+     "file": "00-01-40-film-clip-man-in-dark-room.jpg",
+     "text_area": 0.0,
+     "entropy": 5.47,
+     "class": "imagery"
+    },
+    {
+     "file": "00-02-00-film-clip-man-looking-aside.jpg",
+     "text_area": 0.0,
+     "entropy": 6.6,
+     "class": "imagery"
+    },
+    {
+     "file": "00-02-20-black-and-white-film-clip-man-lying-down.jpg",
+     "text_area": 0.0,
+     "entropy": 3.3,
+     "class": "graphic"
+    },
+    {
+     "file": "00-02-40-effective-visual-metaphor-man-hands-clasped-with-red-minus-100000000.jpg",
+     "text_area": 0.0,
+     "entropy": 6.63,
+     "class": "imagery"
+    },
+    {
+     "file": "00-03-00-film-clip-office-floor.jpg",
+     "text_area": 0.0,
+     "entropy": 7.64,
+     "class": "imagery"
+    },
+    {
+     "file": "00-03-40-typical-explanation-section-executives-photo-cutouts-on-cloudy-backdrop.jpg",
+     "text_area": 0.0,
+     "entropy": 7.3,
+     "class": "imagery"
+    },
+    {
+     "file": "00-04-00-film-clip-trading-floor.jpg",
+     "text_area": 0.0,
+     "entropy": 5.63,
+     "class": "imagery"
+    },
+    {
+     "file": "00-04-20-stock-photo-house-model-on-contract.jpg",
+     "text_area": 0.0,
+     "entropy": 6.92,
+     "class": "imagery"
+    },
+    {
+     "file": "00-05-00-kinetic-graphic-etfs-icon.jpg",
+     "text_area": 0.0137,
+     "entropy": 4.32,
+     "class": "graphic"
+    },
+    {
+     "file": "00-05-20-film-clip-man-in-waistcoat.jpg",
+     "text_area": 0.0,
+     "entropy": 6.37,
+     "class": "imagery"
+    },
+    {
+     "file": "00-06-00-black-frame.jpg",
+     "text_area": 0.0,
+     "entropy": -0.0,
+     "class": "graphic"
+    },
+    {
+     "file": "00-06-20-press-photo-man-before-government-building.jpg",
+     "text_area": 0.0,
+     "entropy": 7.19,
+     "class": "imagery"
+    },
+    {
+     "file": "00-07-00-sponsor-section-chart-screen-capture.jpg",
+     "text_area": 0.0481,
+     "entropy": 3.09,
+     "class": "text_only"
+    },
+    {
+     "file": "00-07-20-sponsor-calculator-web-page-screen-capture.jpg",
+     "text_area": 0.1297,
+     "entropy": 1.75,
+     "class": "text_only"
+    },
+    {
+     "file": "00-07-40-sponsor-artwork-page-screen-capture.jpg",
+     "text_area": 0.0997,
+     "entropy": 5.1,
+     "class": "text_only"
+    },
+    {
+     "file": "00-08-40-film-clip-boardroom-scene.jpg",
+     "text_area": 0.0,
+     "entropy": 5.93,
+     "class": "imagery"
+    },
+    {
+     "file": "00-09-00-portrait-cutout-over-stock-chart-and-coin.jpg",
+     "text_area": 0.0,
+     "entropy": 7.15,
+     "class": "imagery"
+    },
+    {
+     "file": "00-09-20-city-aerial-with-location-pins.jpg",
+     "text_area": 0.0,
+     "entropy": 7.28,
+     "class": "imagery"
+    },
+    {
+     "file": "00-09-40-glitched-wordmark-on-grain.jpg",
+     "text_area": 0.0,
+     "entropy": 4.87,
+     "class": "graphic"
+    },
+    {
+     "file": "00-10-00-academic-abstract-screen-capture-with-highlight.jpg",
+     "text_area": 0.2873,
+     "entropy": 5.49,
+     "class": "imagery"
+    },
+    {
+     "file": "00-10-20-portrait-cutout-over-banknotes.jpg",
+     "text_area": 0.0,
+     "entropy": 7.21,
+     "class": "imagery"
+    },
+    {
+     "file": "00-10-40-press-photo-two-men-walking.jpg",
+     "text_area": 0.0,
+     "entropy": 6.88,
+     "class": "imagery"
+    },
+    {
+     "file": "00-11-00-documentary-clip-with-network-logo.jpg",
+     "text_area": 0.0,
+     "entropy": 6.74,
+     "class": "imagery"
+    },
+    {
+     "file": "00-11-20-interview-clip-man-gesturing.jpg",
+     "text_area": 0.0,
+     "entropy": 7.21,
+     "class": "imagery"
+    },
+    {
+     "file": "00-11-40-wordmark-banknote-and-flag-icons-on-grain.jpg",
+     "text_area": 0.0,
+     "entropy": 5.04,
+     "class": "graphic"
+    },
+    {
+     "file": "00-12-00-phone-social-video-stock-footage.jpg",
+     "text_area": 0.0,
+     "entropy": 7.79,
+     "class": "imagery"
+    },
+    {
+     "file": "00-12-40-arrow-bar-chart-render.jpg",
+     "text_area": 0.0,
+     "entropy": 6.29,
+     "class": "imagery"
+    },
+    {
+     "file": "00-13-20-major-escalation-tinted-footage-of-detainees-with-flag-colours.jpg",
+     "text_area": 0.0,
+     "entropy": 6.76,
+     "class": "imagery"
+    },
+    {
+     "file": "00-13-40-esg-rating-screen-capture.jpg",
+     "text_area": 0.0643,
+     "entropy": 4.97,
+     "class": "text_only"
+    },
+    {
+     "file": "00-14-00-podcast-interview-clip.jpg",
+     "text_area": 0.0,
+     "entropy": 6.04,
+     "class": "imagery"
+    },
+    {
+     "file": "00-14-40-press-photo-handshake.jpg",
+     "text_area": 0.0,
+     "entropy": 6.38,
+     "class": "imagery"
+    },
+    {
+     "file": "00-15-00-woman-at-podium-from-behind.jpg",
+     "text_area": 0.0,
+     "entropy": 6.99,
+     "class": "imagery"
+    },
+    {
+     "file": "00-15-20-major-payoff-closing-argument-narration-over-film-clip-of-man-driving.jpg",
+     "text_area": 0.0,
+     "entropy": 7.17,
+     "class": "imagery"
+    },
+    {
+     "file": "00-15-27-aerial-city-graphic.jpg",
+     "text_area": 0.0,
+     "entropy": 6.85,
+     "class": "imagery"
+    },
+    {
+     "file": "00-15-33-black.jpg",
+     "text_area": 0.0,
+     "entropy": -0.0,
+     "class": "graphic"
+    },
+    {
+     "file": "00-15-35-ending-credits-special-thanks-list.jpg",
+     "text_area": 0.1906,
+     "entropy": 1.59,
+     "class": "text_only"
+    },
+    {
+     "file": "contact-sheet.jpg",
+     "text_area": 0.0,
+     "entropy": 7.02,
+     "class": "imagery"
+    },
+    {
+     "file": "seq-00-00-04-earth-slides-off-to-bank-icon-with-hands.jpg",
+     "text_area": 0.0086,
+     "entropy": 5.67,
+     "class": "imagery"
+    },
+    {
+     "file": "seq-00-00-11-hands-with-news-logos-to-stock-chart-line-draw.jpg",
+     "text_area": 0.0023,
+     "entropy": 5.32,
+     "class": "imagery"
+    }
+   ]
+  },
+  {
+   "video": "discord-most-evil-business",
+   "stills": 51,
+   "count": {
+    "text_only": 6,
+    "graphic": 9,
+    "imagery": 36
+   },
+   "share": {
+    "text_only": 0.118,
+    "graphic": 0.176,
+    "imagery": 0.706
+   },
+   "rows": [
+    {
+     "file": "00-00-00-opening-frame-empty-perspective-grid.jpg",
+     "text_area": 0.0,
+     "entropy": 4.6,
+     "class": "graphic"
+    },
+    {
+     "file": "00-00-01-first-visual-hook-discord-logo-with-cash-fans-and-title-text.jpg",
+     "text_area": 0.0,
+     "entropy": 5.66,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-02-first-major-transition-motion-blurred-title-swap-to-discord-wordmark.jpg",
+     "text_area": 0.0,
+     "entropy": 6.06,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-04-first-motion-graphics-sequence-free-to-use-computers-with-year-timeline.jpg",
+     "text_area": 0.0,
+     "entropy": 6.06,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-08-seven-billion-dollars-text-over-banknote-close-up.jpg",
+     "text_area": 0.0008,
+     "entropy": 7.65,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-11-social-platform-icon-tiles-wall-with-discord-logo.jpg",
+     "text_area": 0.0,
+     "entropy": 6.0,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-13-first-footage-montage-stock-footage-of-social-app-logos-on-led-screen.jpg",
+     "text_area": 0.0,
+     "entropy": 5.38,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-40-question-text-over-discord-logo.jpg",
+     "text_area": 0.0035,
+     "entropy": 5.77,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-58-date-title-over-blue-tinted-protest-footage.jpg",
+     "text_area": 0.0,
+     "entropy": 7.62,
+     "class": "imagery"
+    },
+    {
+     "file": "00-01-01-date-title-and-timestamp-over-flag-footage.jpg",
+     "text_area": 0.0,
+     "entropy": 7.22,
+     "class": "imagery"
+    },
+    {
+     "file": "00-01-03-earth-with-clock-face-graphic.jpg",
+     "text_area": 0.0,
+     "entropy": 5.92,
+     "class": "imagery"
+    },
+    {
+     "file": "00-01-11-five-lives-lost-text-over-capitol-footage.jpg",
+     "text_area": 0.0,
+     "entropy": 7.19,
+     "class": "imagery"
+    },
+    {
+     "file": "00-01-20-forum-post-screenshot-with-highlighted-comment.jpg",
+     "text_area": 0.0281,
+     "entropy": 6.73,
+     "class": "imagery"
+    },
+    {
+     "file": "00-01-40-discord-logo-held-by-cutout-hands-with-circled-photos.jpg",
+     "text_area": 0.0,
+     "entropy": 6.18,
+     "class": "imagery"
+    },
+    {
+     "file": "00-02-00-interview-footage-with-name-caption.jpg",
+     "text_area": 0.0251,
+     "entropy": 7.52,
+     "class": "imagery"
+    },
+    {
+     "file": "00-02-40-class-action-lawsuit-document-screenshot.jpg",
+     "text_area": 0.2228,
+     "entropy": 3.18,
+     "class": "text_only"
+    },
+    {
+     "file": "00-03-00-sign-up-form-screenshot.jpg",
+     "text_area": 0.0877,
+     "entropy": 3.87,
+     "class": "text_only"
+    },
+    {
+     "file": "00-03-20-stock-footage-of-two-people-in-office.jpg",
+     "text_area": 0.0,
+     "entropy": 5.36,
+     "class": "imagery"
+    },
+    {
+     "file": "00-04-00-discord-app-screen-recording.jpg",
+     "text_area": 0.0301,
+     "entropy": 4.24,
+     "class": "graphic"
+    },
+    {
+     "file": "00-05-00-discord-app-interface-on-perspective-grid.jpg",
+     "text_area": 0.0,
+     "entropy": 4.76,
+     "class": "graphic"
+    },
+    {
+     "file": "00-06-00-discord-logo-large-on-grid.jpg",
+     "text_area": 0.0,
+     "entropy": 6.22,
+     "class": "imagery"
+    },
+    {
+     "file": "00-06-40-interview-footage-of-man-in-glasses.jpg",
+     "text_area": 0.0,
+     "entropy": 6.47,
+     "class": "imagery"
+    },
+    {
+     "file": "00-07-20-why-kinetic-type-on-grid.jpg",
+     "text_area": 0.0,
+     "entropy": 5.47,
+     "class": "imagery"
+    },
+    {
+     "file": "00-07-40-surveillance-camera-grid-footage.jpg",
+     "text_area": 0.0,
+     "entropy": 7.73,
+     "class": "imagery"
+    },
+    {
+     "file": "00-08-00-typical-explanation-tencent-highlighted-on-world-map.jpg",
+     "text_area": 0.0,
+     "entropy": 3.14,
+     "class": "graphic"
+    },
+    {
+     "file": "00-08-20-wechat-icon-over-code-rain.jpg",
+     "text_area": 0.0,
+     "entropy": 5.91,
+     "class": "imagery"
+    },
+    {
+     "file": "00-09-00-news-headline-highlighted-in-yellow.jpg",
+     "text_area": 0.348,
+     "entropy": 6.58,
+     "class": "imagery"
+    },
+    {
+     "file": "00-09-40-kinetic-text-about-cooperation-with-the-government.jpg",
+     "text_area": 0.1233,
+     "entropy": 5.66,
+     "class": "imagery"
+    },
+    {
+     "file": "00-10-00-tencent-wordmark-with-38-percent-figure.jpg",
+     "text_area": 0.0,
+     "entropy": 5.0,
+     "class": "graphic"
+    },
+    {
+     "file": "00-10-40-privacy-policy-text-with-highlight-bar.jpg",
+     "text_area": 0.096,
+     "entropy": 4.19,
+     "class": "text_only"
+    },
+    {
+     "file": "00-11-20-large-assembly-hall-footage.jpg",
+     "text_area": 0.0,
+     "entropy": 7.01,
+     "class": "imagery"
+    },
+    {
+     "file": "00-12-00-film-clip-of-man-in-suit-at-restaurant-table.jpg",
+     "text_area": 0.0,
+     "entropy": 7.16,
+     "class": "imagery"
+    },
+    {
+     "file": "00-14-00-discord-channel-list-graphic.jpg",
+     "text_area": 0.033,
+     "entropy": 3.84,
+     "class": "graphic"
+    },
+    {
+     "file": "00-16-20-effective-visual-metaphor-alice-and-bob-phones-with-eavesdropper-figure-between.jpg",
+     "text_area": 0.004,
+     "entropy": 3.86,
+     "class": "graphic"
+    },
+    {
+     "file": "00-16-40-newspaper-headline-over-chinese-flag.jpg",
+     "text_area": 0.0623,
+     "entropy": 6.7,
+     "class": "imagery"
+    },
+    {
+     "file": "00-17-00-close-up-footage-of-chinese-leader.jpg",
+     "text_area": 0.0,
+     "entropy": 7.46,
+     "class": "imagery"
+    },
+    {
+     "file": "00-19-40-film-clip-of-smiling-man-in-robe.jpg",
+     "text_area": 0.0,
+     "entropy": 6.99,
+     "class": "imagery"
+    },
+    {
+     "file": "00-20-12-tencent-logo-over-europe-silhouette.jpg",
+     "text_area": 0.0,
+     "entropy": 2.94,
+     "class": "graphic"
+    },
+    {
+     "file": "00-20-17-major-escalation-capitol-police-and-crowd-footage.jpg",
+     "text_area": 0.0,
+     "entropy": 7.56,
+     "class": "imagery"
+    },
+    {
+     "file": "00-20-26-press-briefing-footage-of-man-in-suit.jpg",
+     "text_area": 0.0,
+     "entropy": 6.8,
+     "class": "imagery"
+    },
+    {
+     "file": "00-22-00-major-payoff-tencent-wordmark-in-ink-wash-over-map-of-china.jpg",
+     "text_area": 0.0,
+     "entropy": 6.43,
+     "class": "imagery"
+    },
+    {
+     "file": "00-22-40-sponsor-segment-fintech-market-growth-text-over-stock-chart.jpg",
+     "text_area": 0.0,
+     "entropy": 6.27,
+     "class": "imagery"
+    },
+    {
+     "file": "00-23-08-sponsor-segment-two-men-at-computer-showing-bar-chart.jpg",
+     "text_area": 0.0,
+     "entropy": 7.79,
+     "class": "imagery"
+    },
+    {
+     "file": "00-23-26-sponsor-segment-close-up-of-glasses-reflecting-screen.jpg",
+     "text_area": 0.0,
+     "entropy": 6.84,
+     "class": "imagery"
+    },
+    {
+     "file": "00-23-35-sponsor-segment-art-investment-listing-page.jpg",
+     "text_area": 0.0058,
+     "entropy": 3.28,
+     "class": "graphic"
+    },
+    {
+     "file": "00-23-44-sponsor-segment-headline-about-artwork-sale.jpg",
+     "text_area": 0.0479,
+     "entropy": 3.52,
+     "class": "text_only"
+    },
+    {
+     "file": "00-23-53-ending-and-cta-video-description-page-with-link.jpg",
+     "text_area": 0.1018,
+     "entropy": 1.89,
+     "class": "text_only"
+    },
+    {
+     "file": "00-24-02-credits-special-thanks-list-on-black.jpg",
+     "text_area": 0.2708,
+     "entropy": 2.17,
+     "class": "text_only"
+    },
+    {
+     "file": "contact-sheet.jpg",
+     "text_area": 0.0,
+     "entropy": 7.21,
+     "class": "imagery"
+    },
+    {
+     "file": "seq-00-00-01-title-whip-swap-to-discord-wordmark-and-free-to-use.jpg",
+     "text_area": 0.0217,
+     "entropy": 6.13,
+     "class": "imagery"
+    },
+    {
+     "file": "seq-00-00-56-globe-of-news-clips-to-date-title-over-flag-footage.jpg",
+     "text_area": 0.0059,
+     "entropy": 7.29,
+     "class": "imagery"
+    }
+   ]
+  },
+  {
+   "video": "dubai-everything-wrong-with-society",
+   "stills": 52,
+   "count": {
+    "text_only": 0,
+    "graphic": 5,
+    "imagery": 47
+   },
+   "share": {
+    "text_only": 0.0,
+    "graphic": 0.096,
+    "imagery": 0.904
+   },
+   "rows": [
+    {
+     "file": "00-00-00-opening-frame-black.jpg",
+     "text_area": 0.007,
+     "entropy": 0.18,
+     "class": "graphic"
+    },
+    {
+     "file": "00-00-01-first-visual-hook-tinted-street-footage-workers-and-wheelchair.jpg",
+     "text_area": 0.0,
+     "entropy": 7.68,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-02-white-flash-frame-between-clips.jpg",
+     "text_area": 0.0,
+     "entropy": 5.45,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-03-first-major-transition-white-flash-to-graphic-title-card-you-should-never-move-to-dubai.jpg",
+     "text_area": 0.0,
+     "entropy": 7.78,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-04-first-footage-montage-influencer-in-gym.jpg",
+     "text_area": 0.0,
+     "entropy": 6.48,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-05-footage-montage-jetcar-selfie-with-skyline.jpg",
+     "text_area": 0.0,
+     "entropy": 7.56,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-07-footage-montage-man-on-couch-interview-clip.jpg",
+     "text_area": 0.0,
+     "entropy": 7.42,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-08-footage-montage-man-in-wetsuit-selfie.jpg",
+     "text_area": 0.0,
+     "entropy": 7.84,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-09-vertical-tiktok-clip-pillarboxed-on-blurred-copy-with-kinetic-subtitle.jpg",
+     "text_area": 0.0,
+     "entropy": 7.54,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-12-vertical-clip-with-flag-overlay-and-subtitle.jpg",
+     "text_area": 0.0,
+     "entropy": 7.63,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-18-vertical-clip-face-paint-close-up.jpg",
+     "text_area": 0.0,
+     "entropy": 7.7,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-20-vertical-clip-man-in-desert-with-flag.jpg",
+     "text_area": 0.0,
+     "entropy": 6.95,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-34-full-frame-skyline-and-highways.jpg",
+     "text_area": 0.0,
+     "entropy": 7.77,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-36-night-footage-workers-in-street.jpg",
+     "text_area": 0.0,
+     "entropy": 7.58,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-40-official-crowd-in-white-robes.jpg",
+     "text_area": 0.0,
+     "entropy": 7.67,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-42-i-love-dubai-sign-at-night.jpg",
+     "text_area": 0.007,
+     "entropy": 6.89,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-44-first-screen-capture-youtube-search-results-for-dubai.jpg",
+     "text_area": 0.0254,
+     "entropy": 4.78,
+     "class": "graphic"
+    },
+    {
+     "file": "00-00-46-first-motion-graphics-sequence-search-result-scroll-on-black.jpg",
+     "text_area": 0.0093,
+     "entropy": 3.0,
+     "class": "graphic"
+    },
+    {
+     "file": "00-01-20-woman-taking-phone-selfie-in-front-of-resort-hotel.jpg",
+     "text_area": 0.0,
+     "entropy": 7.41,
+     "class": "imagery"
+    },
+    {
+     "file": "00-02-00-vertical-clip-close-up-hands-and-hair.jpg",
+     "text_area": 0.0,
+     "entropy": 7.41,
+     "class": "imagery"
+    },
+    {
+     "file": "00-02-40-aerial-of-artificial-island-shapes-with-overlay.jpg",
+     "text_area": 0.0,
+     "entropy": 6.52,
+     "class": "imagery"
+    },
+    {
+     "file": "00-03-20-medieval-manuscript-illustration-history-section.jpg",
+     "text_area": 0.0,
+     "entropy": 7.81,
+     "class": "imagery"
+    },
+    {
+     "file": "00-03-24-painting-of-mounted-army.jpg",
+     "text_area": 0.0,
+     "entropy": 7.64,
+     "class": "imagery"
+    },
+    {
+     "file": "00-03-30-dissolve-between-two-paintings.jpg",
+     "text_area": 0.0,
+     "entropy": 7.59,
+     "class": "imagery"
+    },
+    {
+     "file": "00-03-38-typical-explanation-section-engraving-of-palace-courtyard.jpg",
+     "text_area": 0.0,
+     "entropy": 7.75,
+     "class": "imagery"
+    },
+    {
+     "file": "00-03-44-hand-coloured-woodcut-of-burning-raid.jpg",
+     "text_area": 0.0069,
+     "entropy": 7.87,
+     "class": "imagery"
+    },
+    {
+     "file": "00-03-50-engraving-of-mosque-and-market.jpg",
+     "text_area": 0.0,
+     "entropy": 7.83,
+     "class": "imagery"
+    },
+    {
+     "file": "00-05-00-archival-black-and-white-port-footage-workers.jpg",
+     "text_area": 0.0,
+     "entropy": 7.8,
+     "class": "imagery"
+    },
+    {
+     "file": "00-06-40-workers-in-hard-hats-migrant-labour-section-begins.jpg",
+     "text_area": 0.0,
+     "entropy": 7.6,
+     "class": "imagery"
+    },
+    {
+     "file": "00-06-44-labour-camp-exterior-with-vox-source-label.jpg",
+     "text_area": 0.0,
+     "entropy": 7.26,
+     "class": "imagery"
+    },
+    {
+     "file": "00-06-52-dirty-camp-kitchen.jpg",
+     "text_area": 0.0047,
+     "entropy": 7.35,
+     "class": "imagery"
+    },
+    {
+     "file": "00-07-04-effective-visual-metaphor-luxury-red-car-cut-against-camp-footage.jpg",
+     "text_area": 0.0065,
+     "entropy": 6.38,
+     "class": "imagery"
+    },
+    {
+     "file": "00-07-08-workers-eating-on-floor.jpg",
+     "text_area": 0.0,
+     "entropy": 7.53,
+     "class": "imagery"
+    },
+    {
+     "file": "00-07-40-major-escalation-newspaper-headline-migrant-workers-forced-to-pay-millions.jpg",
+     "text_area": 0.1275,
+     "entropy": 6.77,
+     "class": "imagery"
+    },
+    {
+     "file": "00-11-44-render-of-moon-resort.jpg",
+     "text_area": 0.0,
+     "entropy": 7.24,
+     "class": "imagery"
+    },
+    {
+     "file": "00-11-52-news-site-headline-plant-one-million-trees.jpg",
+     "text_area": 0.0465,
+     "entropy": 7.63,
+     "class": "imagery"
+    },
+    {
+     "file": "00-12-16-dying-palm-saplings-in-sand.jpg",
+     "text_area": 0.0,
+     "entropy": 7.5,
+     "class": "imagery"
+    },
+    {
+     "file": "00-12-24-headline-dubai-holding-re-evaluating.jpg",
+     "text_area": 0.0897,
+     "entropy": 7.65,
+     "class": "imagery"
+    },
+    {
+     "file": "00-12-36-police-control-room.jpg",
+     "text_area": 0.0,
+     "entropy": 7.22,
+     "class": "imagery"
+    },
+    {
+     "file": "00-12-40-headline-british-football-coach-sentenced.jpg",
+     "text_area": 0.0931,
+     "entropy": 6.76,
+     "class": "imagery"
+    },
+    {
+     "file": "00-13-20-abandoned-street-with-houses-and-bare-tree.jpg",
+     "text_area": 0.0,
+     "entropy": 7.5,
+     "class": "imagery"
+    },
+    {
+     "file": "00-14-00-glasshouse-dome-garden-with-city-skyline.jpg",
+     "text_area": 0.0,
+     "entropy": 7.71,
+     "class": "imagery"
+    },
+    {
+     "file": "00-16-20-museum-interior-with-person-silhouette.jpg",
+     "text_area": 0.0,
+     "entropy": 6.97,
+     "class": "imagery"
+    },
+    {
+     "file": "00-16-30-workers-unveiling-a-cloth-on-a-beach.jpg",
+     "text_area": 0.0,
+     "entropy": 7.46,
+     "class": "imagery"
+    },
+    {
+     "file": "00-16-34-dubai-frame.jpg",
+     "text_area": 0.0,
+     "entropy": 7.3,
+     "class": "imagery"
+    },
+    {
+     "file": "00-16-37-major-payoff-dark-dusk-skyline-as-narration-says-facade-will-crumble.jpg",
+     "text_area": 0.0,
+     "entropy": 4.96,
+     "class": "graphic"
+    },
+    {
+     "file": "00-16-40-black-and-white-skyline.jpg",
+     "text_area": 0.0,
+     "entropy": 7.33,
+     "class": "imagery"
+    },
+    {
+     "file": "00-16-43-ending-approach-b-w-skyline-held.jpg",
+     "text_area": 0.0,
+     "entropy": 7.37,
+     "class": "imagery"
+    },
+    {
+     "file": "00-16-45-ending-frame-black-with-watermark-no-cta-seen.jpg",
+     "text_area": 0.007,
+     "entropy": 0.09,
+     "class": "graphic"
+    },
+    {
+     "file": "contact-sheet.jpg",
+     "text_area": 0.0,
+     "entropy": 7.26,
+     "class": "imagery"
+    },
+    {
+     "file": "seq-00-00-02-white-flash-to-title-card-and-footage-montage.jpg",
+     "text_area": 0.0,
+     "entropy": 7.91,
+     "class": "imagery"
+    },
+    {
+     "file": "seq-00-07-37-workers-photo-to-g4s-headline.jpg",
+     "text_area": 0.0662,
+     "entropy": 7.44,
+     "class": "imagery"
+    }
+   ]
+  },
+  {
+   "video": "instagram-changed-society",
+   "stills": 48,
+   "count": {
+    "text_only": 4,
+    "graphic": 5,
+    "imagery": 39
+   },
+   "share": {
+    "text_only": 0.083,
+    "graphic": 0.104,
+    "imagery": 0.812
+   },
+   "rows": [
+    {
+     "file": "00-00-00-opening-frame-empty-magenta-perspective-grid.jpg",
+     "text_area": 0.0,
+     "entropy": 4.98,
+     "class": "graphic"
+    },
+    {
+     "file": "00-00-01-first-visual-hook-instagram-logo-with-earth-in-the-lens.jpg",
+     "text_area": 0.0,
+     "entropy": 6.55,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-02-earth-in-the-lens-cracks-with-red-glow.jpg",
+     "text_area": 0.0,
+     "entropy": 6.79,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-04-first-major-transition-background-shifts-to-orange-wall-and-glowing-app-mock-up-slides-in.jpg",
+     "text_area": 0.0,
+     "entropy": 7.0,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-06-first-motion-graphics-sequence-contract-with-handshake-beside-cutout-man.jpg",
+     "text_area": 0.0,
+     "entropy": 7.06,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-09-twitter-facebook-and-google-logos-slide-past.jpg",
+     "text_area": 0.0,
+     "entropy": 7.03,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-20-crossed-out-data-harvesting-and-toxic-social-media-cards.jpg",
+     "text_area": 0.0,
+     "entropy": 6.51,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-40-article-text-with-highlighted-statistic.jpg",
+     "text_area": 0.3419,
+     "entropy": 4.78,
+     "class": "text_only"
+    },
+    {
+     "file": "00-01-20-photo-of-two-men-captioned-co-founders-of-instagram.jpg",
+     "text_area": 0.0,
+     "entropy": 7.86,
+     "class": "imagery"
+    },
+    {
+     "file": "00-02-00-silicon-valley-type-over-street-footage.jpg",
+     "text_area": 0.0,
+     "entropy": 7.72,
+     "class": "imagery"
+    },
+    {
+     "file": "00-02-20-instagram-logo-with-green-line-chart-rising.jpg",
+     "text_area": 0.0,
+     "entropy": 5.42,
+     "class": "imagery"
+    },
+    {
+     "file": "00-02-40-interview-footage-with-missed-all-of-these-opportunities-type.jpg",
+     "text_area": 0.0,
+     "entropy": 6.66,
+     "class": "imagery"
+    },
+    {
+     "file": "00-03-00-old-app-screenshot-with-feed-text.jpg",
+     "text_area": 0.0056,
+     "entropy": 7.52,
+     "class": "imagery"
+    },
+    {
+     "file": "00-03-40-effective-visual-metaphor-sinking-ship-while-narration-says-dead-in-the-water.jpg",
+     "text_area": 0.0,
+     "entropy": 7.53,
+     "class": "imagery"
+    },
+    {
+     "file": "00-04-00-first-footage-montage-office-stock-footage-of-software-team.jpg",
+     "text_area": 0.0,
+     "entropy": 7.56,
+     "class": "imagery"
+    },
+    {
+     "file": "00-04-40-83-percent-donut-chart.jpg",
+     "text_area": 0.0087,
+     "entropy": 5.62,
+     "class": "imagery"
+    },
+    {
+     "file": "00-05-40-interview-footage-with-progress-bar.jpg",
+     "text_area": 0.0182,
+     "entropy": 6.7,
+     "class": "imagery"
+    },
+    {
+     "file": "00-06-40-profile-screen-with-follower-count-circled.jpg",
+     "text_area": 0.0,
+     "entropy": 7.33,
+     "class": "imagery"
+    },
+    {
+     "file": "00-07-20-dollar-bill-feeding-old-camera-icon.jpg",
+     "text_area": 0.0,
+     "entropy": 5.57,
+     "class": "imagery"
+    },
+    {
+     "file": "00-08-00-follower-count-with-alert-marker.jpg",
+     "text_area": 0.0,
+     "entropy": 6.57,
+     "class": "imagery"
+    },
+    {
+     "file": "00-08-40-terms-of-service-text-highlighted-in-yellow.jpg",
+     "text_area": 0.1642,
+     "entropy": 7.76,
+     "class": "imagery"
+    },
+    {
+     "file": "00-09-20-hashtag-text-on-blue-tinted-screenshot.jpg",
+     "text_area": 0.0595,
+     "entropy": 7.0,
+     "class": "imagery"
+    },
+    {
+     "file": "00-10-00-schemes-type-over-spotlight-instagram-logo.jpg",
+     "text_area": 0.0,
+     "entropy": 7.29,
+     "class": "imagery"
+    },
+    {
+     "file": "00-10-20-report-text-with-highlighted-passage.jpg",
+     "text_area": 0.1577,
+     "entropy": 7.17,
+     "class": "imagery"
+    },
+    {
+     "file": "00-11-40-instagram-and-facebook-logos-over-laptop-screen.jpg",
+     "text_area": 0.0,
+     "entropy": 6.93,
+     "class": "imagery"
+    },
+    {
+     "file": "00-12-20-interview-footage-of-man-in-plaid-shirt.jpg",
+     "text_area": 0.0,
+     "entropy": 7.66,
+     "class": "imagery"
+    },
+    {
+     "file": "00-12-40-sponsor-segment-app-illustration-with-hand-holding-phone.jpg",
+     "text_area": 0.0,
+     "entropy": 3.43,
+     "class": "graphic"
+    },
+    {
+     "file": "00-13-00-sponsor-segment-stock-footage-woman-at-computer-with-percent-figures.jpg",
+     "text_area": 0.0,
+     "entropy": 7.46,
+     "class": "imagery"
+    },
+    {
+     "file": "00-13-40-sponsor-segment-promo-code-text-card.jpg",
+     "text_area": 0.0738,
+     "entropy": 0.42,
+     "class": "text_only"
+    },
+    {
+     "file": "00-14-00-photoshop-type-over-interface-footage.jpg",
+     "text_area": 0.1082,
+     "entropy": 6.85,
+     "class": "imagery"
+    },
+    {
+     "file": "00-15-20-presenter-on-stage-in-front-of-facebook-interface.jpg",
+     "text_area": 0.0,
+     "entropy": 6.94,
+     "class": "imagery"
+    },
+    {
+     "file": "00-16-40-instagram-logo-above-app-store-icon.jpg",
+     "text_area": 0.0,
+     "entropy": 6.2,
+     "class": "imagery"
+    },
+    {
+     "file": "00-17-20-instagram-logo-on-facebook-logo.jpg",
+     "text_area": 0.0174,
+     "entropy": 6.97,
+     "class": "imagery"
+    },
+    {
+     "file": "00-18-00-headline-about-founders-stepping-down.jpg",
+     "text_area": 0.0674,
+     "entropy": 7.73,
+     "class": "imagery"
+    },
+    {
+     "file": "00-19-20-hearing-room-footage.jpg",
+     "text_area": 0.0,
+     "entropy": 6.86,
+     "class": "imagery"
+    },
+    {
+     "file": "00-20-20-world-network-map-behind-speaker-on-stage.jpg",
+     "text_area": 0.0,
+     "entropy": 7.1,
+     "class": "imagery"
+    },
+    {
+     "file": "00-20-40-black-and-white-film-clip-of-dictator-with-globe.jpg",
+     "text_area": 0.006,
+     "entropy": 6.88,
+     "class": "imagery"
+    },
+    {
+     "file": "00-21-40-film-clip-of-man-in-red-jacket-looking-at-screens.jpg",
+     "text_area": 0.0,
+     "entropy": 6.88,
+     "class": "imagery"
+    },
+    {
+     "file": "00-22-00-major-payoff-earth-with-text-facebook-s-control-over-people-is-big.jpg",
+     "text_area": 0.0,
+     "entropy": 4.14,
+     "class": "graphic"
+    },
+    {
+     "file": "00-22-20-meta-logo-above-two-hands-closing-around-globe.jpg",
+     "text_area": 0.0,
+     "entropy": 5.81,
+     "class": "imagery"
+    },
+    {
+     "file": "00-22-40-cia-seal.jpg",
+     "text_area": 0.0,
+     "entropy": 2.25,
+     "class": "graphic"
+    },
+    {
+     "file": "00-23-00-ending-and-cta-discord-server-welcome-screen.jpg",
+     "text_area": 0.0,
+     "entropy": 5.06,
+     "class": "graphic"
+    },
+    {
+     "file": "00-23-15-numbered-text-list-exclusive-videos.jpg",
+     "text_area": 0.0895,
+     "entropy": 3.92,
+     "class": "text_only"
+    },
+    {
+     "file": "00-23-25-credits-special-thanks-list.jpg",
+     "text_area": 0.09,
+     "entropy": 4.16,
+     "class": "text_only"
+    },
+    {
+     "file": "00-23-30-channel-page-with-join-button-and-member-avatars.jpg",
+     "text_area": 0.0055,
+     "entropy": 5.78,
+     "class": "imagery"
+    },
+    {
+     "file": "contact-sheet.jpg",
+     "text_area": 0.0,
+     "entropy": 7.25,
+     "class": "imagery"
+    },
+    {
+     "file": "seq-00-00-02-cracked-earth-logo-drops-away-to-app-mockup-rising-on-orange-wall.jpg",
+     "text_area": 0.0554,
+     "entropy": 7.38,
+     "class": "imagery"
+    },
+    {
+     "file": "seq-00-00-08-twitter-facebook-google-logos-stack-in-beside-contract-and-cutout-man.jpg",
+     "text_area": 0.0,
+     "entropy": 7.12,
+     "class": "imagery"
+    }
+   ]
+  },
+  {
+   "video": "men-love-american-psycho",
+   "stills": 52,
+   "count": {
+    "text_only": 3,
+    "graphic": 12,
+    "imagery": 37
+   },
+   "share": {
+    "text_only": 0.058,
+    "graphic": 0.231,
+    "imagery": 0.712
+   },
+   "rows": [
+    {
+     "file": "00-00-00-opening-frame-black.jpg",
+     "text_area": 0.0,
+     "entropy": -0.0,
+     "class": "graphic"
+    },
+    {
+     "file": "00-00-01-first-visual-hook-film-close-up-face.jpg",
+     "text_area": 0.0,
+     "entropy": 7.17,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-02-kinetic-type-warning-over-film-close-up.jpg",
+     "text_area": 0.0,
+     "entropy": 7.26,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-03-first-major-transition-cut-to-title-card-american-psycho-with-blood-splatter.jpg",
+     "text_area": 0.0211,
+     "entropy": 3.04,
+     "class": "graphic"
+    },
+    {
+     "file": "00-00-04-title-card-splatter-builds.jpg",
+     "text_area": 0.0802,
+     "entropy": 3.07,
+     "class": "text_only"
+    },
+    {
+     "file": "00-00-05-first-footage-montage-film-clip-fragments.jpg",
+     "text_area": 0.0,
+     "entropy": 5.56,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-06-film-clip-man-with-blood-spatter.jpg",
+     "text_area": 0.0,
+     "entropy": 6.8,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-07-film-clip-close-up-sweating-face.jpg",
+     "text_area": 0.0,
+     "entropy": 6.97,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-08-first-motion-graphics-sequence-phone-mockup-screen-on-white.jpg",
+     "text_area": 0.0077,
+     "entropy": 2.79,
+     "class": "graphic"
+    },
+    {
+     "file": "00-00-09-pixelated-news-screen-glitch-dissolve.jpg",
+     "text_area": 0.0,
+     "entropy": 7.81,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-10-stock-footage-hands-holding-phone.jpg",
+     "text_area": 0.0,
+     "entropy": 7.37,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-11-instagram-profile-mockup-on-white.jpg",
+     "text_area": 0.0,
+     "entropy": 1.34,
+     "class": "graphic"
+    },
+    {
+     "file": "00-00-12-small-avatar-tile-on-white.jpg",
+     "text_area": 0.0,
+     "entropy": 0.64,
+     "class": "graphic"
+    },
+    {
+     "file": "00-00-14-meme-tiles-fly-over-laptop-footage.jpg",
+     "text_area": 0.0,
+     "entropy": 6.72,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-15-meme-collage-fills-frame.jpg",
+     "text_area": 0.0137,
+     "entropy": 7.7,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-20-film-clip-figure-inside-plastic.jpg",
+     "text_area": 0.0,
+     "entropy": 6.13,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-40-film-clip-stage-dancers-red-curtain.jpg",
+     "text_area": 0.0,
+     "entropy": 5.05,
+     "class": "graphic"
+    },
+    {
+     "file": "00-01-00-old-television-set-with-film-clip.jpg",
+     "text_area": 0.0,
+     "entropy": 6.56,
+     "class": "imagery"
+    },
+    {
+     "file": "00-01-20-restaurant-film-clip.jpg",
+     "text_area": 0.0,
+     "entropy": 6.78,
+     "class": "imagery"
+    },
+    {
+     "file": "00-02-00-pocket-watches-display.jpg",
+     "text_area": 0.0,
+     "entropy": 6.29,
+     "class": "imagery"
+    },
+    {
+     "file": "00-02-20-poster-dissolve-over-film-face.jpg",
+     "text_area": 0.0,
+     "entropy": 6.67,
+     "class": "imagery"
+    },
+    {
+     "file": "00-02-40-vintage-grainy-illustration-of-figure-reaching.jpg",
+     "text_area": 0.0,
+     "entropy": 7.27,
+     "class": "imagery"
+    },
+    {
+     "file": "00-03-40-typical-explanation-section-film-office-clip-with-narration.jpg",
+     "text_area": 0.0,
+     "entropy": 6.89,
+     "class": "imagery"
+    },
+    {
+     "file": "00-04-00-effective-visual-metaphor-silhouette-in-chair-against-sky.jpg",
+     "text_area": 0.0,
+     "entropy": 6.02,
+     "class": "imagery"
+    },
+    {
+     "file": "00-05-20-film-clip-man-speaking-to-camera.jpg",
+     "text_area": 0.0,
+     "entropy": 6.3,
+     "class": "imagery"
+    },
+    {
+     "file": "00-06-20-film-clip-tailor-shop.jpg",
+     "text_area": 0.0,
+     "entropy": 6.77,
+     "class": "imagery"
+    },
+    {
+     "file": "00-07-00-black-and-white-portrait-news-photo.jpg",
+     "text_area": 0.0,
+     "entropy": 6.02,
+     "class": "imagery"
+    },
+    {
+     "file": "00-07-20-press-conference-clip-with-name-caption.jpg",
+     "text_area": 0.0608,
+     "entropy": 6.43,
+     "class": "imagery"
+    },
+    {
+     "file": "00-08-00-film-clip-man-in-glasses.jpg",
+     "text_area": 0.0,
+     "entropy": 7.07,
+     "class": "imagery"
+    },
+    {
+     "file": "00-09-00-unrelated-feature-film-clip.jpg",
+     "text_area": 0.0,
+     "entropy": 7.36,
+     "class": "imagery"
+    },
+    {
+     "file": "00-10-40-sketchbook-pages.jpg",
+     "text_area": 0.0,
+     "entropy": 7.29,
+     "class": "imagery"
+    },
+    {
+     "file": "00-11-00-drawn-crying-face-graphic.jpg",
+     "text_area": 0.0,
+     "entropy": 5.33,
+     "class": "imagery"
+    },
+    {
+     "file": "00-11-40-skyscrapers-low-angle.jpg",
+     "text_area": 0.0,
+     "entropy": 6.56,
+     "class": "imagery"
+    },
+    {
+     "file": "00-12-00-major-escalation-film-clip-red-face.jpg",
+     "text_area": 0.0,
+     "entropy": 6.94,
+     "class": "imagery"
+    },
+    {
+     "file": "00-13-20-art-pieces-on-white-background.jpg",
+     "text_area": 0.0,
+     "entropy": 3.33,
+     "class": "graphic"
+    },
+    {
+     "file": "00-13-40-sponsor-sting-whip-streak-transition.jpg",
+     "text_area": 0.0,
+     "entropy": 6.12,
+     "class": "imagery"
+    },
+    {
+     "file": "00-13-41-sponsor-logo-on-white.jpg",
+     "text_area": 0.0,
+     "entropy": 0.74,
+     "class": "graphic"
+    },
+    {
+     "file": "00-14-00-sponsor-section-web-page-screen-capture.jpg",
+     "text_area": 0.0321,
+     "entropy": 3.01,
+     "class": "graphic"
+    },
+    {
+     "file": "00-14-20-sponsor-logo-over-data-grid-motion-graphic.jpg",
+     "text_area": 0.0,
+     "entropy": 6.95,
+     "class": "imagery"
+    },
+    {
+     "file": "00-14-40-kinetic-statistic-0-percent-of-millionaires.jpg",
+     "text_area": 0.0219,
+     "entropy": 1.58,
+     "class": "graphic"
+    },
+    {
+     "file": "00-15-00-article-headline-screen-capture-with-artwork.jpg",
+     "text_area": 0.0066,
+     "entropy": 5.23,
+     "class": "imagery"
+    },
+    {
+     "file": "00-15-20-sponsor-card-link-in-description-with-cursor.jpg",
+     "text_area": 0.057,
+     "entropy": 0.95,
+     "class": "text_only"
+    },
+    {
+     "file": "00-16-40-film-clip-skyscrapers-distorted.jpg",
+     "text_area": 0.0,
+     "entropy": 6.81,
+     "class": "imagery"
+    },
+    {
+     "file": "00-17-20-major-payoff-slow-push-in-on-face-begins.jpg",
+     "text_area": 0.0,
+     "entropy": 7.04,
+     "class": "imagery"
+    },
+    {
+     "file": "00-17-24-push-in-continues.jpg",
+     "text_area": 0.0,
+     "entropy": 7.22,
+     "class": "imagery"
+    },
+    {
+     "file": "00-17-28-push-in-on-eyes.jpg",
+     "text_area": 0.0,
+     "entropy": 7.33,
+     "class": "imagery"
+    },
+    {
+     "file": "00-17-32-push-in-tight-on-eyes.jpg",
+     "text_area": 0.0,
+     "entropy": 6.79,
+     "class": "imagery"
+    },
+    {
+     "file": "00-17-33-cut-to-black.jpg",
+     "text_area": 0.0,
+     "entropy": -0.0,
+     "class": "graphic"
+    },
+    {
+     "file": "00-17-35-ending-credits-special-thanks-list.jpg",
+     "text_area": 0.1302,
+     "entropy": 1.06,
+     "class": "text_only"
+    },
+    {
+     "file": "contact-sheet.jpg",
+     "text_area": 0.0,
+     "entropy": 6.69,
+     "class": "imagery"
+    },
+    {
+     "file": "seq-00-00-01-warning-kinetic-type-to-title-card-splatter.jpg",
+     "text_area": 0.0666,
+     "entropy": 6.5,
+     "class": "imagery"
+    },
+    {
+     "file": "seq-00-13-39-office-footage-whip-streak-to-sponsor-logo.jpg",
+     "text_area": 0.0,
+     "entropy": 4.84,
+     "class": "graphic"
+    }
+   ]
+  },
+  {
+   "video": "porn-american-dream",
+   "stills": 48,
+   "count": {
+    "text_only": 2,
+    "graphic": 7,
+    "imagery": 39
+   },
+   "share": {
+    "text_only": 0.042,
+    "graphic": 0.146,
+    "imagery": 0.812
+   },
+   "rows": [
+    {
+     "file": "00-00-00-opening-frame-blurred-cutout-of-three-women-over-banknote-on-black.jpg",
+     "text_area": 0.0,
+     "entropy": 6.62,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-01-first-visual-hook-cutout-of-three-women-over-fanned-banknotes.jpg",
+     "text_area": 0.0016,
+     "entropy": 7.2,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-04-first-footage-montage-red-carpet-clip-with-cutout-faces-overlaid.jpg",
+     "text_area": 0.0,
+     "entropy": 7.68,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-06-first-motion-graphics-sequence-18-plus-badges-around-cutout.jpg",
+     "text_area": 0.0,
+     "entropy": 7.44,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-07-18-plus-badges-full.jpg",
+     "text_area": 0.0,
+     "entropy": 7.45,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-10-news-headline-screen-capture.jpg",
+     "text_area": 0.0882,
+     "entropy": 7.45,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-11-first-major-transition-headline-blur-to-second-headline.jpg",
+     "text_area": 0.0673,
+     "entropy": 6.63,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-12-second-headline-screen-capture.jpg",
+     "text_area": 0.051,
+     "entropy": 6.75,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-13-interview-footage-person-arms-crossed.jpg",
+     "text_area": 0.007,
+     "entropy": 6.53,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-20-split-screen-studio-interview-clip.jpg",
+     "text_area": 0.007,
+     "entropy": 6.77,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-40-article-text-highlight-screen-capture.jpg",
+     "text_area": 0.3036,
+     "entropy": 6.58,
+     "class": "imagery"
+    },
+    {
+     "file": "00-01-00-woman-in-sunglasses-with-red-dollar-figure.jpg",
+     "text_area": 0.0016,
+     "entropy": 7.19,
+     "class": "imagery"
+    },
+    {
+     "file": "00-01-40-framed-monochrome-portrait-with-name-caption.jpg",
+     "text_area": 0.0133,
+     "entropy": 6.0,
+     "class": "imagery"
+    },
+    {
+     "file": "00-02-00-podcast-interview-clip-orange-backdrop.jpg",
+     "text_area": 0.0,
+     "entropy": 7.31,
+     "class": "imagery"
+    },
+    {
+     "file": "00-02-40-interview-clip-with-glitch-bar.jpg",
+     "text_area": 0.0,
+     "entropy": 7.21,
+     "class": "imagery"
+    },
+    {
+     "file": "00-03-40-podcast-interview-clip-blue-backdrop.jpg",
+     "text_area": 0.0,
+     "entropy": 6.68,
+     "class": "imagery"
+    },
+    {
+     "file": "00-04-00-typical-explanation-section-article-page-screen-capture.jpg",
+     "text_area": 0.0996,
+     "entropy": 6.59,
+     "class": "imagery"
+    },
+    {
+     "file": "00-04-40-interview-clip-red-wall-studio.jpg",
+     "text_area": 0.0,
+     "entropy": 7.47,
+     "class": "imagery"
+    },
+    {
+     "file": "00-05-20-podcast-clip-woman-on-sofa.jpg",
+     "text_area": 0.0,
+     "entropy": 7.25,
+     "class": "imagery"
+    },
+    {
+     "file": "00-06-20-triptych-of-phone-video-frames.jpg",
+     "text_area": 0.007,
+     "entropy": 7.09,
+     "class": "imagery"
+    },
+    {
+     "file": "00-06-40-teenager-at-night-with-phone.jpg",
+     "text_area": 0.0,
+     "entropy": 5.65,
+     "class": "imagery"
+    },
+    {
+     "file": "00-07-20-analytics-app-on-phone-stock-footage.jpg",
+     "text_area": 0.0,
+     "entropy": 6.89,
+     "class": "imagery"
+    },
+    {
+     "file": "00-07-40-sponsor-card-link-in-the-description-or-pinned-comment.jpg",
+     "text_area": 0.0646,
+     "entropy": 2.54,
+     "class": "text_only"
+    },
+    {
+     "file": "00-08-20-event-party-footage-with-inset-photo.jpg",
+     "text_area": 0.0,
+     "entropy": 6.98,
+     "class": "imagery"
+    },
+    {
+     "file": "00-09-40-portrait-of-woman-against-laundromat-machines.jpg",
+     "text_area": 0.0,
+     "entropy": 7.54,
+     "class": "imagery"
+    },
+    {
+     "file": "00-10-00-article-headline-screen-capture-dark-page.jpg",
+     "text_area": 0.0517,
+     "entropy": 4.69,
+     "class": "text_only"
+    },
+    {
+     "file": "00-10-20-tv-drama-clip.jpg",
+     "text_area": 0.0,
+     "entropy": 6.32,
+     "class": "imagery"
+    },
+    {
+     "file": "00-11-00-effective-visual-metaphor-cassette-tape-over-face-with-year-2007.jpg",
+     "text_area": 0.0,
+     "entropy": 7.21,
+     "class": "imagery"
+    },
+    {
+     "file": "00-11-20-old-tv-set-in-dark-room-showing-interview.jpg",
+     "text_area": 0.007,
+     "entropy": 4.92,
+     "class": "graphic"
+    },
+    {
+     "file": "00-12-00-talk-show-clip.jpg",
+     "text_area": 0.0,
+     "entropy": 7.5,
+     "class": "imagery"
+    },
+    {
+     "file": "00-12-40-motion-graphics-line-chart-labeled-attention-with-cursor.jpg",
+     "text_area": 0.007,
+     "entropy": 6.0,
+     "class": "imagery"
+    },
+    {
+     "file": "00-13-00-phone-post-screen-capture.jpg",
+     "text_area": 0.0095,
+     "entropy": 7.09,
+     "class": "imagery"
+    },
+    {
+     "file": "00-13-40-major-escalation-caption-over-interview.jpg",
+     "text_area": 0.0306,
+     "entropy": 5.38,
+     "class": "imagery"
+    },
+    {
+     "file": "00-14-00-yellow-flash-frame.jpg",
+     "text_area": 0.0,
+     "entropy": 6.31,
+     "class": "imagery"
+    },
+    {
+     "file": "00-14-20-news-site-screen-capture.jpg",
+     "text_area": 0.0126,
+     "entropy": 7.18,
+     "class": "imagery"
+    },
+    {
+     "file": "00-16-00-three-women-cutout-blur.jpg",
+     "text_area": 0.012,
+     "entropy": 6.31,
+     "class": "imagery"
+    },
+    {
+     "file": "00-17-20-interview-clip-on-black-grid.jpg",
+     "text_area": 0.007,
+     "entropy": 5.18,
+     "class": "graphic"
+    },
+    {
+     "file": "00-17-40-motion-graphics-network-of-company-logos.jpg",
+     "text_area": 0.0,
+     "entropy": 6.93,
+     "class": "imagery"
+    },
+    {
+     "file": "00-18-40-kinetic-text-over-chalkboard-texture.jpg",
+     "text_area": 0.1013,
+     "entropy": 5.5,
+     "class": "imagery"
+    },
+    {
+     "file": "00-19-00-motion-graphics-logo-and-building-icons-diagram.jpg",
+     "text_area": 0.0,
+     "entropy": 3.62,
+     "class": "graphic"
+    },
+    {
+     "file": "00-19-51-node-diagram-forms-above-phone-frames.jpg",
+     "text_area": 0.0,
+     "entropy": 4.16,
+     "class": "graphic"
+    },
+    {
+     "file": "00-19-54-node-diagram-with-platform-icons.jpg",
+     "text_area": 0.007,
+     "entropy": 3.5,
+     "class": "graphic"
+    },
+    {
+     "file": "00-19-56-major-payoff-four-up-split-screen-interview-clips.jpg",
+     "text_area": 0.0,
+     "entropy": 7.62,
+     "class": "imagery"
+    },
+    {
+     "file": "00-20-02-ending-frame-split-screen-turns-monochrome-with-caption-most-will-never-make-it.jpg",
+     "text_area": 0.0,
+     "entropy": 6.86,
+     "class": "imagery"
+    },
+    {
+     "file": "00-20-04-ending-black.jpg",
+     "text_area": 0.0,
+     "entropy": -0.0,
+     "class": "graphic"
+    },
+    {
+     "file": "contact-sheet.jpg",
+     "text_area": 0.0,
+     "entropy": 7.06,
+     "class": "imagery"
+    },
+    {
+     "file": "seq-00-12-39-attention-line-chart-motion-graphic.jpg",
+     "text_area": 0.0017,
+     "entropy": 6.21,
+     "class": "imagery"
+    },
+    {
+     "file": "seq-00-19-50-node-diagram-forms-over-phone-frames.jpg",
+     "text_area": 0.0,
+     "entropy": 4.49,
+     "class": "graphic"
+    }
+   ]
+  },
+  {
+   "video": "south-africa-warning-to-the-world",
+   "stills": 48,
+   "count": {
+    "text_only": 6,
+    "graphic": 3,
+    "imagery": 39
+   },
+   "share": {
+    "text_only": 0.125,
+    "graphic": 0.062,
+    "imagery": 0.812
+   },
+   "rows": [
+    {
+     "file": "00-00-00-opening-frame-south-africa-map-filled-with-street-footage.jpg",
+     "text_area": 0.007,
+     "entropy": 6.02,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-01-first-visual-hook-map-with-country-label-over-dark-street-footage.jpg",
+     "text_area": 0.0119,
+     "entropy": 6.02,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-04-first-motion-graphics-sequence-year-counter-spins-over-map.jpg",
+     "text_area": 0.0116,
+     "entropy": 6.62,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-09-first-major-transition-year-counter-dissolves-into-celebrating-crowd-footage.jpg",
+     "text_area": 0.007,
+     "entropy": 6.28,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-12-map-recoloured-teal-with-country-label.jpg",
+     "text_area": 0.0031,
+     "entropy": 4.77,
+     "class": "graphic"
+    },
+    {
+     "file": "00-00-16-gemstone-icons-placed-on-the-map.jpg",
+     "text_area": 0.0269,
+     "entropy": 5.79,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-18-first-footage-montage-parade-footage-then-aerial-beach-crowd.jpg",
+     "text_area": 0.0,
+     "entropy": 7.61,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-22-year-counter-2025-on-timeline-bar.jpg",
+     "text_area": 0.1438,
+     "entropy": 1.2,
+     "class": "text_only"
+    },
+    {
+     "file": "00-00-28-shuttered-shopfronts-with-litter-in-street.jpg",
+     "text_area": 0.0,
+     "entropy": 7.95,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-30-footage-of-stretcher-with-caption-about-twelve-dead-on-arrival.jpg",
+     "text_area": 0.0,
+     "entropy": 7.95,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-32-interview-footage-with-broadcaster-logo.jpg",
+     "text_area": 0.0,
+     "entropy": 7.87,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-34-cctv-footage-of-street-incident.jpg",
+     "text_area": 0.0,
+     "entropy": 7.87,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-40-news-footage-of-armoured-vehicle-crew-with-headline-bar.jpg",
+     "text_area": 0.0273,
+     "entropy": 7.05,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-46-homicide-rate-comparison-bar-chart.jpg",
+     "text_area": 0.017,
+     "entropy": 2.71,
+     "class": "graphic"
+    },
+    {
+     "file": "00-01-00-portrait-in-circle-with-name-and-date-caption.jpg",
+     "text_area": 0.0258,
+     "entropy": 6.47,
+     "class": "imagery"
+    },
+    {
+     "file": "00-01-40-power-utility-logo-on-glowing-map-with-pylon-icons.jpg",
+     "text_area": 0.0209,
+     "entropy": 5.21,
+     "class": "imagery"
+    },
+    {
+     "file": "00-02-20-kneepad-product-cutout-with-price-tag.jpg",
+     "text_area": 0.0564,
+     "entropy": 5.13,
+     "class": "text_only"
+    },
+    {
+     "file": "00-02-40-interview-footage-of-man-in-suit.jpg",
+     "text_area": 0.007,
+     "entropy": 6.25,
+     "class": "imagery"
+    },
+    {
+     "file": "00-03-40-news-anchor-footage.jpg",
+     "text_area": 0.0078,
+     "entropy": 7.76,
+     "class": "imagery"
+    },
+    {
+     "file": "00-04-00-crowd-with-spears-footage.jpg",
+     "text_area": 0.0,
+     "entropy": 7.44,
+     "class": "imagery"
+    },
+    {
+     "file": "00-04-20-newspaper-headline-about-rand-falling.jpg",
+     "text_area": 0.0323,
+     "entropy": 6.3,
+     "class": "imagery"
+    },
+    {
+     "file": "00-04-40-sponsor-segment-phone-held-for-mobile-game.jpg",
+     "text_area": 0.0,
+     "entropy": 7.33,
+     "class": "imagery"
+    },
+    {
+     "file": "00-05-20-sponsor-segment-mobile-game-artwork.jpg",
+     "text_area": 0.0,
+     "entropy": 7.5,
+     "class": "imagery"
+    },
+    {
+     "file": "00-05-40-sponsor-segment-payout-options-with-dollar-amount.jpg",
+     "text_area": 0.0186,
+     "entropy": 3.11,
+     "class": "graphic"
+    },
+    {
+     "file": "00-06-00-sponsor-segment-qr-code-with-link-text.jpg",
+     "text_area": 0.0797,
+     "entropy": 5.34,
+     "class": "imagery"
+    },
+    {
+     "file": "00-06-40-looking-up-inside-tall-building-footage.jpg",
+     "text_area": 0.0016,
+     "entropy": 7.1,
+     "class": "imagery"
+    },
+    {
+     "file": "00-07-40-news-footage-with-private-security-headline.jpg",
+     "text_area": 0.0,
+     "entropy": 7.54,
+     "class": "imagery"
+    },
+    {
+     "file": "00-08-20-parliament-footage-with-sign-language-interpreter.jpg",
+     "text_area": 0.0,
+     "entropy": 6.85,
+     "class": "imagery"
+    },
+    {
+     "file": "00-08-40-election-footage-with-year-label-and-text-lower-third.jpg",
+     "text_area": 0.118,
+     "entropy": 7.22,
+     "class": "imagery"
+    },
+    {
+     "file": "00-09-40-desert-shooting-range-footage.jpg",
+     "text_area": 0.0,
+     "entropy": 7.41,
+     "class": "imagery"
+    },
+    {
+     "file": "00-10-00-survey-headline-text.jpg",
+     "text_area": 0.1268,
+     "entropy": 4.17,
+     "class": "text_only"
+    },
+    {
+     "file": "00-10-20-academic-article-page-with-dollar-figure.jpg",
+     "text_area": 0.1105,
+     "entropy": 3.77,
+     "class": "text_only"
+    },
+    {
+     "file": "00-10-40-article-title-with-yellow-highlight.jpg",
+     "text_area": 0.1657,
+     "entropy": 5.08,
+     "class": "text_only"
+    },
+    {
+     "file": "00-11-20-news-segment-on-arrested-brothers.jpg",
+     "text_area": 0.0495,
+     "entropy": 7.03,
+     "class": "imagery"
+    },
+    {
+     "file": "00-12-00-podium-footage-with-national-coat-of-arms.jpg",
+     "text_area": 0.0,
+     "entropy": 7.2,
+     "class": "imagery"
+    },
+    {
+     "file": "00-12-20-survey-headline-about-emigration.jpg",
+     "text_area": 0.0874,
+     "entropy": 7.1,
+     "class": "imagery"
+    },
+    {
+     "file": "00-13-00-podium-footage-of-president-speaking.jpg",
+     "text_area": 0.0,
+     "entropy": 6.51,
+     "class": "imagery"
+    },
+    {
+     "file": "00-13-40-close-up-of-rusted-rebar.jpg",
+     "text_area": 0.0,
+     "entropy": 6.95,
+     "class": "imagery"
+    },
+    {
+     "file": "00-14-00-police-officers-in-crowd-with-tinted-overlay.jpg",
+     "text_area": 0.0,
+     "entropy": 6.9,
+     "class": "imagery"
+    },
+    {
+     "file": "00-15-00-equity-and-merit-struck-through-over-map-of-south-africa.jpg",
+     "text_area": 0.0239,
+     "entropy": 6.04,
+     "class": "imagery"
+    },
+    {
+     "file": "00-15-20-tribunal-article-text.jpg",
+     "text_area": 0.1133,
+     "entropy": 6.47,
+     "class": "imagery"
+    },
+    {
+     "file": "00-15-44-major-escalation-burning-sign-outside-high-commission.jpg",
+     "text_area": 0.0314,
+     "entropy": 7.46,
+     "class": "imagery"
+    },
+    {
+     "file": "00-15-50-cctv-monitor-footage-in-a-home.jpg",
+     "text_area": 0.0,
+     "entropy": 7.48,
+     "class": "imagery"
+    },
+    {
+     "file": "00-16-00-major-payoff-man-closing-heavy-shelter-door.jpg",
+     "text_area": 0.0,
+     "entropy": 6.88,
+     "class": "imagery"
+    },
+    {
+     "file": "00-16-08-ending-final-frame-crowded-city-crosswalk-in-grayscale.jpg",
+     "text_area": 0.0,
+     "entropy": 7.36,
+     "class": "imagery"
+    },
+    {
+     "file": "contact-sheet.jpg",
+     "text_area": 0.0,
+     "entropy": 7.3,
+     "class": "imagery"
+    },
+    {
+     "file": "seq-00-00-08-year-counter-2000-dissolves-into-crowd-footage.jpg",
+     "text_area": 0.0313,
+     "entropy": 7.01,
+     "class": "imagery"
+    },
+    {
+     "file": "seq-00-00-22-year-counter-2026-on-timeline-bar-dark-hall-footage-fading-in.jpg",
+     "text_area": 0.1881,
+     "entropy": 3.29,
+     "class": "text_only"
+    }
+   ]
+  },
+  {
+   "video": "tiktok-worse-than-you-thought",
+   "stills": 43,
+   "count": {
+    "text_only": 4,
+    "graphic": 9,
+    "imagery": 30
+   },
+   "share": {
+    "text_only": 0.093,
+    "graphic": 0.209,
+    "imagery": 0.698
+   },
+   "rows": [
+    {
+     "file": "00-00-00-opening-frame-black.jpg",
+     "text_area": 0.0,
+     "entropy": -0.0,
+     "class": "graphic"
+    },
+    {
+     "file": "00-00-01-opening-first-shot-nyc-bridge-night.jpg",
+     "text_area": 0.0,
+     "entropy": 6.54,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-04-first-visual-hook-local-news-warning-for-parents.jpg",
+     "text_area": 0.0145,
+     "entropy": 7.2,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-07-first-transition-blur-whip-between-news-clip-and-clock.jpg",
+     "text_area": 0.0,
+     "entropy": 6.97,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-08-stock-footage-wall-clock.jpg",
+     "text_area": 0.0,
+     "entropy": 6.44,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-11-first-motion-graphic-neon-tiktok-logo-card.jpg",
+     "text_area": 0.0,
+     "entropy": 4.5,
+     "class": "graphic"
+    },
+    {
+     "file": "00-00-13-motion-graphic-three-card-row-logo-plus-clips.jpg",
+     "text_area": 0.0,
+     "entropy": 5.93,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-20-phone-closeup-tiktok-logo-footage.jpg",
+     "text_area": 0.0,
+     "entropy": 4.22,
+     "class": "graphic"
+    },
+    {
+     "file": "00-00-40-layered-dissolve-overlay-on-footage.jpg",
+     "text_area": 0.0,
+     "entropy": 6.56,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-55-frame-inside-fast-cut-run-mr-robot-clip.jpg",
+     "text_area": 0.0,
+     "entropy": 7.28,
+     "class": "imagery"
+    },
+    {
+     "file": "00-01-00-particle-network-graphic.jpg",
+     "text_area": 0.0,
+     "entropy": 6.89,
+     "class": "imagery"
+    },
+    {
+     "file": "00-01-40-glitch-warning-text-card.jpg",
+     "text_area": 0.0,
+     "entropy": 4.41,
+     "class": "graphic"
+    },
+    {
+     "file": "00-02-00-film-clip-the-matrix.jpg",
+     "text_area": 0.0,
+     "entropy": 7.02,
+     "class": "imagery"
+    },
+    {
+     "file": "00-02-40-corporate-office-footage.jpg",
+     "text_area": 0.0,
+     "entropy": 7.42,
+     "class": "imagery"
+    },
+    {
+     "file": "00-03-38-code-rain-with-bytedance-logo-reveal.jpg",
+     "text_area": 0.0,
+     "entropy": 6.32,
+     "class": "imagery"
+    },
+    {
+     "file": "00-03-44-3d-floating-articles-around-tv-graphic.jpg",
+     "text_area": 0.0,
+     "entropy": 4.98,
+     "class": "graphic"
+    },
+    {
+     "file": "00-04-00-counter-card-users-6666667.jpg",
+     "text_area": 0.0,
+     "entropy": 6.25,
+     "class": "imagery"
+    },
+    {
+     "file": "00-04-02-counter-card-users-10000000-end-of-count.jpg",
+     "text_area": 0.2346,
+     "entropy": 6.32,
+     "class": "imagery"
+    },
+    {
+     "file": "00-04-20-explanation-web-page-screenshot.jpg",
+     "text_area": 0.0001,
+     "entropy": 3.25,
+     "class": "graphic"
+    },
+    {
+     "file": "00-04-40-red-spread-world-map.jpg",
+     "text_area": 0.0,
+     "entropy": 4.95,
+     "class": "graphic"
+    },
+    {
+     "file": "00-05-40-flag-over-map-composite.jpg",
+     "text_area": 0.0,
+     "entropy": 6.72,
+     "class": "imagery"
+    },
+    {
+     "file": "00-06-00-news-clip-with-lower-third.jpg",
+     "text_area": 0.0558,
+     "entropy": 7.06,
+     "class": "imagery"
+    },
+    {
+     "file": "00-06-20-title-text-placed-in-sky-footage-silicon-valley.jpg",
+     "text_area": 0.0,
+     "entropy": 7.01,
+     "class": "imagery"
+    },
+    {
+     "file": "00-07-20-neon-3d-tiktok-logo.jpg",
+     "text_area": 0.0,
+     "entropy": 7.17,
+     "class": "imagery"
+    },
+    {
+     "file": "00-07-32-kinetic-type-one-in-ten-chinease.jpg",
+     "text_area": 0.1847,
+     "entropy": 1.02,
+     "class": "text_only"
+    },
+    {
+     "file": "00-07-40-point-cloud-globe.jpg",
+     "text_area": 0.0,
+     "entropy": 4.99,
+     "class": "graphic"
+    },
+    {
+     "file": "00-08-00-article-screenshot-over-footage.jpg",
+     "text_area": 0.0592,
+     "entropy": 4.37,
+     "class": "text_only"
+    },
+    {
+     "file": "00-08-40-app-logo-stack-card-musically-instagram-snapchat.jpg",
+     "text_area": 0.0317,
+     "entropy": 1.66,
+     "class": "graphic"
+    },
+    {
+     "file": "00-10-40-tiled-wall-of-repeated-faces-visual-metaphor.jpg",
+     "text_area": 0.0,
+     "entropy": 7.16,
+     "class": "imagery"
+    },
+    {
+     "file": "00-13-40-phone-ui-purple-lit.jpg",
+     "text_area": 0.0,
+     "entropy": 7.0,
+     "class": "imagery"
+    },
+    {
+     "file": "00-14-00-privacy-policy-screenshot-explanation.jpg",
+     "text_area": 0.0512,
+     "entropy": 1.95,
+     "class": "text_only"
+    },
+    {
+     "file": "00-16-40-bbc-article-with-highlighted-quote-source-citation.jpg",
+     "text_area": 0.1234,
+     "entropy": 5.61,
+     "class": "imagery"
+    },
+    {
+     "file": "00-19-00-wojak-illustration.jpg",
+     "text_area": 0.0,
+     "entropy": 7.12,
+     "class": "imagery"
+    },
+    {
+     "file": "00-21-00-wall-of-tiktok-clips-escalation.jpg",
+     "text_area": 0.0,
+     "entropy": 7.27,
+     "class": "imagery"
+    },
+    {
+     "file": "00-23-40-old-tv-set-playing-tiktok-feed-metaphor.jpg",
+     "text_area": 0.0,
+     "entropy": 7.32,
+     "class": "imagery"
+    },
+    {
+     "file": "00-28-40-hand-drawn-animation-man-in-bed.jpg",
+     "text_area": 0.0,
+     "entropy": 7.24,
+     "class": "imagery"
+    },
+    {
+     "file": "00-31-00-xi-and-trump-composite.jpg",
+     "text_area": 0.0,
+     "entropy": 7.71,
+     "class": "imagery"
+    },
+    {
+     "file": "00-31-40-payoff-crowd-footage-under-addiction-line.jpg",
+     "text_area": 0.0,
+     "entropy": 7.43,
+     "class": "imagery"
+    },
+    {
+     "file": "00-32-22-cta-delete-tiktok-over-desaturated-phone.jpg",
+     "text_area": 0.0,
+     "entropy": 7.66,
+     "class": "imagery"
+    },
+    {
+     "file": "00-32-36-end-credits-special-thanks.jpg",
+     "text_area": 0.1225,
+     "entropy": 1.33,
+     "class": "text_only"
+    },
+    {
+     "file": "contact-sheet.jpg",
+     "text_area": 0.0,
+     "entropy": 6.88,
+     "class": "imagery"
+    },
+    {
+     "file": "seq-00-00-06-whip-transition-news-to-clock.jpg",
+     "text_area": 0.0027,
+     "entropy": 7.4,
+     "class": "imagery"
+    },
+    {
+     "file": "seq-00-03-59-counter-card-build.jpg",
+     "text_area": 0.1146,
+     "entropy": 6.54,
+     "class": "imagery"
+    }
+   ]
+  },
+  {
+   "video": "truman-show-tried-to-warn-you",
+   "stills": 52,
+   "count": {
+    "text_only": 2,
+    "graphic": 4,
+    "imagery": 46
+   },
+   "share": {
+    "text_only": 0.038,
+    "graphic": 0.077,
+    "imagery": 0.885
+   },
+   "rows": [
+    {
+     "file": "00-00-00-opening-frame-film-poster-inside-blue-wireframe-grid.jpg",
+     "text_area": 0.0,
+     "entropy": 6.62,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-02-first-major-transition-whip-blur-from-poster-to-film-footage.jpg",
+     "text_area": 0.0,
+     "entropy": 7.12,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-04-first-motion-graphic-kinetic-type-funny-cohesive-over-film-clip.jpg",
+     "text_area": 0.1652,
+     "entropy": 6.27,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-06-film-clip-jim-carrey-laughing-on-black.jpg",
+     "text_area": 0.0001,
+     "entropy": 5.42,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-08-film-clip-in-curved-red-outlined-screen-frame.jpg",
+     "text_area": 0.0012,
+     "entropy": 6.3,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-10-film-clip-close-up-with-lens-flare-and-glitch.jpg",
+     "text_area": 0.0,
+     "entropy": 7.53,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-13-first-visual-hook-year-counter-rolling-to-2022-beside-door.jpg",
+     "text_area": 0.0,
+     "entropy": 7.18,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-15-year-2022-over-street-footage.jpg",
+     "text_area": 0.0,
+     "entropy": 7.06,
+     "class": "imagery"
+    },
+    {
+     "file": "00-00-20-title-card-the-truman-show-logo.jpg",
+     "text_area": 0.0,
+     "entropy": 4.29,
+     "class": "graphic"
+    },
+    {
+     "file": "00-00-40-film-clip-with-product-advert-prop.jpg",
+     "text_area": 0.0,
+     "entropy": 7.33,
+     "class": "imagery"
+    },
+    {
+     "file": "00-01-40-film-clip-travellers-beware-poster.jpg",
+     "text_area": 0.0,
+     "entropy": 7.28,
+     "class": "imagery"
+    },
+    {
+     "file": "00-02-20-film-clip-night-bridge.jpg",
+     "text_area": 0.0,
+     "entropy": 6.04,
+     "class": "imagery"
+    },
+    {
+     "file": "00-03-00-film-clip-baby-close-up.jpg",
+     "text_area": 0.0,
+     "entropy": 6.89,
+     "class": "imagery"
+    },
+    {
+     "file": "00-04-00-film-clip-newsstand-reading-paper.jpg",
+     "text_area": 0.0,
+     "entropy": 7.56,
+     "class": "imagery"
+    },
+    {
+     "file": "00-04-19-stock-cartoon-explainer-clip-recognizing-warning-signs.jpg",
+     "text_area": 0.0748,
+     "entropy": 7.21,
+     "class": "imagery"
+    },
+    {
+     "file": "00-04-23-3d-tilted-news-panels-cnn-and-fox-over-dark-gradient.jpg",
+     "text_area": 0.0071,
+     "entropy": 6.37,
+     "class": "imagery"
+    },
+    {
+     "file": "00-04-29-neon-colour-film-clip-glitch.jpg",
+     "text_area": 0.0,
+     "entropy": 7.28,
+     "class": "imagery"
+    },
+    {
+     "file": "00-04-35-first-footage-montage-kinetic-type-social-delusion-over-film-clip.jpg",
+     "text_area": 0.05,
+     "entropy": 6.11,
+     "class": "imagery"
+    },
+    {
+     "file": "00-04-41-first-footage-montage-news-footage-crowd-at-doors-with-flags.jpg",
+     "text_area": 0.0,
+     "entropy": 7.47,
+     "class": "imagery"
+    },
+    {
+     "file": "00-04-43-news-footage-flags-and-reality-sign.jpg",
+     "text_area": 0.0,
+     "entropy": 7.55,
+     "class": "imagery"
+    },
+    {
+     "file": "00-05-00-title-text-over-dark-crowd-the-habitus-is-a-tool.jpg",
+     "text_area": 0.0153,
+     "entropy": 5.13,
+     "class": "graphic"
+    },
+    {
+     "file": "00-05-04-typical-explanation-section-definition-text-over-dark-b-roll.jpg",
+     "text_area": 0.064,
+     "entropy": 4.96,
+     "class": "text_only"
+    },
+    {
+     "file": "00-05-14-typical-explanation-section-named-expert-b-w-footage-with-name-label.jpg",
+     "text_area": 0.0,
+     "entropy": 6.74,
+     "class": "imagery"
+    },
+    {
+     "file": "00-05-18-quote-text-over-dim-stadium-footage.jpg",
+     "text_area": 0.0247,
+     "entropy": 5.08,
+     "class": "graphic"
+    },
+    {
+     "file": "00-05-24-effective-visual-metaphor-shopping-cart-return-man-in-car-park.jpg",
+     "text_area": 0.0,
+     "entropy": 7.62,
+     "class": "imagery"
+    },
+    {
+     "file": "00-05-40-money-collage-with-portrait.jpg",
+     "text_area": 0.0,
+     "entropy": 6.93,
+     "class": "imagery"
+    },
+    {
+     "file": "00-06-00-floating-photo-collage-landscape-and-child.jpg",
+     "text_area": 0.0,
+     "entropy": 7.4,
+     "class": "imagery"
+    },
+    {
+     "file": "00-06-40-film-clip-matrix-sunglasses.jpg",
+     "text_area": 0.0,
+     "entropy": 5.64,
+     "class": "imagery"
+    },
+    {
+     "file": "00-07-00-text-just-as-deluded-as-the-one-in-the-truman-show.jpg",
+     "text_area": 0.0945,
+     "entropy": 6.52,
+     "class": "imagery"
+    },
+    {
+     "file": "00-07-40-red-lit-person-on-phone.jpg",
+     "text_area": 0.0,
+     "entropy": 5.16,
+     "class": "graphic"
+    },
+    {
+     "file": "00-09-00-film-clip-days-running-counter.jpg",
+     "text_area": 0.0184,
+     "entropy": 6.57,
+     "class": "imagery"
+    },
+    {
+     "file": "00-10-20-film-clip-photo-album.jpg",
+     "text_area": 0.0,
+     "entropy": 6.88,
+     "class": "imagery"
+    },
+    {
+     "file": "00-12-20-news-clip-cnn-anchor.jpg",
+     "text_area": 0.0588,
+     "entropy": 7.02,
+     "class": "imagery"
+    },
+    {
+     "file": "00-13-40-nature-footage-with-single-word-label.jpg",
+     "text_area": 0.0,
+     "entropy": 7.08,
+     "class": "imagery"
+    },
+    {
+     "file": "00-15-20-text-isn-t-a-bad-person-over-film-clip.jpg",
+     "text_area": 0.0,
+     "entropy": 6.31,
+     "class": "imagery"
+    },
+    {
+     "file": "00-15-40-night-vision-green-film-clip.jpg",
+     "text_area": 0.0,
+     "entropy": 7.17,
+     "class": "imagery"
+    },
+    {
+     "file": "00-16-20-film-clip-terminate-control-panel.jpg",
+     "text_area": 0.0,
+     "entropy": 6.04,
+     "class": "imagery"
+    },
+    {
+     "file": "00-16-56-major-escalation-boat-hits-sky-wall-film-clip.jpg",
+     "text_area": 0.0,
+     "entropy": 7.37,
+     "class": "imagery"
+    },
+    {
+     "file": "00-17-16-major-payoff-truman-climbs-stairs-to-exit-door.jpg",
+     "text_area": 0.0,
+     "entropy": 6.37,
+     "class": "imagery"
+    },
+    {
+     "file": "00-17-32-truman-is-real-text-over-close-up.jpg",
+     "text_area": 0.0,
+     "entropy": 6.58,
+     "class": "imagery"
+    },
+    {
+     "file": "00-17-56-text-his-drive-to-bring-down-false-reality-at-the-exit-door.jpg",
+     "text_area": 0.0,
+     "entropy": 6.93,
+     "class": "imagery"
+    },
+    {
+     "file": "00-18-12-news-footage-with-ticker.jpg",
+     "text_area": 0.0437,
+     "entropy": 7.64,
+     "class": "imagery"
+    },
+    {
+     "file": "00-18-32-virtual-world-footage-new-one-text.jpg",
+     "text_area": 0.0509,
+     "entropy": 6.76,
+     "class": "imagery"
+    },
+    {
+     "file": "00-18-48-game-is-collapsing-red-text-over-burning-crowd.jpg",
+     "text_area": 0.0,
+     "entropy": 6.95,
+     "class": "imagery"
+    },
+    {
+     "file": "00-19-00-channel-announcement-censoring-these-videos-text-over-screenshot.jpg",
+     "text_area": 0.1509,
+     "entropy": 6.02,
+     "class": "imagery"
+    },
+    {
+     "file": "00-19-20-chalkboard-hand-writing.jpg",
+     "text_area": 0.0,
+     "entropy": 7.01,
+     "class": "imagery"
+    },
+    {
+     "file": "00-19-40-ending-youtube-channel-page-screenshot-members.jpg",
+     "text_area": 0.02,
+     "entropy": 6.33,
+     "class": "imagery"
+    },
+    {
+     "file": "00-20-00-ending-and-cta-join-button-over-channel-banner.jpg",
+     "text_area": 0.0036,
+     "entropy": 5.38,
+     "class": "imagery"
+    },
+    {
+     "file": "00-20-08-end-credits-special-thanks-scroll.jpg",
+     "text_area": 0.233,
+     "entropy": 2.3,
+     "class": "text_only"
+    },
+    {
+     "file": "contact-sheet.jpg",
+     "text_area": 0.0006,
+     "entropy": 6.86,
+     "class": "imagery"
+    },
+    {
+     "file": "seq-00-00-01-whip-poster-to-film-footage.jpg",
+     "text_area": 0.0,
+     "entropy": 7.44,
+     "class": "imagery"
+    },
+    {
+     "file": "seq-00-04-25-tilted-news-panel-dip-to-neon-film-clip.jpg",
+     "text_area": 0.0008,
+     "entropy": 6.92,
+     "class": "imagery"
+    }
+   ]
+  }
+ ],
+ "pooled_share_by_still_count": {
+  "text_only": 0.07,
+  "graphic": 0.156,
+  "imagery": 0.774
+ },
+ "stills": 500
+}
