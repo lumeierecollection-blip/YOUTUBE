@@ -190,7 +190,7 @@ const LL_SCENES = [
     overlays: [{ k: "fill", geo: "llivia", color: C.zone, outline: C.guide, opacity: 0.4, keep: true, t: 0.1 }, LL_FR(1.99, 42.54, 0.5), LL_FR(2.07, 42.46, 0.7), { k: "label", at: [1.9, 42.39], text: "Spain", kind: "country", t: 0.9 }] },
 ];
 const LL_META = {
-  title: "The Spanish Town Surrounded by France #Shorts",
+  title: "Why Is This Spanish Town Surrounded by France? #Shorts",
   description: "Llívia is a Spanish exclave surrounded by the French département of Pyrénées-Orientales. Because of a technicality in the Treaty of the Pyrenees, signed in 1659, which transferred only villages to France, Llívia was considered a town and stayed Spanish. It is separated from the rest of Spain by a corridor about 1.6 km (1 mile) wide.\n\nSource: https://en.wikipedia.org/wiki/Ll%C3%ADvia (secondary summary).\nImagery: Sentinel-2 cloudless by EOX (CC BY 4.0). Boundaries and route: © OpenStreetMap contributors (ODbL); the road shown is a computed route from Llívia to Puigcerdà, about 4 miles. Locator outlines: Natural Earth (public domain); flags: Wikimedia Commons.\n\n#Shorts #geography #maps #HiddenPast",
   tags: ["Llívia", "exclave", "Spain", "France", "Cerdanya", "Treaty of the Pyrenees", "border", "Hidden Past"],
 };
