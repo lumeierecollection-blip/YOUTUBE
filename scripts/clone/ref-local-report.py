@@ -7,6 +7,8 @@ L = ['# Moon reference: sound and motion measurements', '',
      'Measured locally on the ten downloaded Moon videos by `scripts/clone/ref-local-analyze.py`, one video at a time, streamed through ffmpeg. The videos and audio are not in this repository.',
      'Voice, music and SFX are NOT separated: everything below is about the mixed track. Event labels (impact, click, whoosh_like) come from the spectrum, not from listening, and nobody has heard these videos for this report.',
      'Motion is read at 4 frames per second, so moves shorter than 0.25 s are not resolved. A "cut" step is a frame difference above 22 of 255; "change" is a dissolve, animation or content change with no clear camera move.',
+     'READ THIS FIRST: the "events/min" figure is about 51 to 57 in every video whatever its style, and events land on scene cuts at about the rate chance predicts (see the chance column). That means the detector is mostly firing on speech syllables and music beats, not on sound effects. Do NOT read events/min as an SFX count and do NOT conclude the reference has no SFX either; this method cannot say. What the table does support: loudness (-10 to -17 LUFS), a narrow loudness range (2.8 to 4.4 LU, so a steady mix with little dynamic variation), almost no silence (0 to 3 gaps over 0.35 s per video), and few 6 dB swells.',
+     'Peak figures above 0 dBFS are sample peaks after decode, not a measured clip count.',
      'Slow drift of 1 pixel per step on a 192 pixel wide frame counts as a pan, so the pan share includes very slow Ken Burns-style drift as well as real pans.', '',
      '## Sound, per video', '',
      '| video | min | LUFS | range LU | peak dBFS | silences | level p5 / p50 / p95 dB | events/min | impact | click | whoosh_like | other | events on a cut (chance) | swells 6 dB | dips 6 dB |', '|' + '---|' * 15]
@@ -29,7 +31,7 @@ L += ['', '## Sound events in the first 60 seconds', '']
 for r in R:
     ev = [e for e in r['sound']['events'] if e['t'] < 60]
     L.append(f"- {r['name']} ({len(ev)}): " + ', '.join(f"{e['t']:g}s {e['label']}" for e in ev[:40]))
-L += ['', '## Learning stills', '', 'Frames at the strongest sound events and the longest zoom, pan, change and static runs, in `docs/moon-study/learning-stills/<video>/` (640 px wide, file name = time and why it was picked). Third-party frames kept as analysis evidence, as with the earlier stills.', '']
+L += ['', '## Learning stills', '', 'Frames at the strongest sound events and the longest zoom, pan, change and static runs, in `docs/moon-study/learning-stills/<video>/` (640 px wide, file name = time and why it was picked). Third-party frames kept as analysis evidence, as with the earlier stills. A 16-frame contact sheet of the 1984 and TikTok stills was viewed: it shows news-site screenshots with yellow highlighter on the quoted line, film clips, painted and archival imagery, a numbered title card over stars, a red-tinted world map, a stock globe, a split video-call, hearing-room footage and an end-credits card. Black frames also appear among the picks (fades or the first frame), so a pick at a sound event is not proof of a meaningful visual.', '']
 for r in R:
     src = f"output/ref-local/{r['id']}"
     if os.path.isdir(src) and r['name']:
