@@ -73,3 +73,28 @@ Changed in code, to be checked in a new render and a new inspection, with no cla
 - `world.jsx`: larger node text; a chapter heading about a third larger, a timeline inset from the frame edges, and a pulse on the active marker.
 - Episode `court-and-spotlight-motion-ref.mjs`: two nodes and a slow camera push in the first seconds of M01, larger nodes, a camera move down to frame the footage window before the dive, a source label removed from the reel and its chip changed from "on the record" to "illustration", six reel shots with larger zooms instead of five.
 - `render-episode.mjs`: the render log's static note about transitions was wrong (per-beat transitions do apply); the wording is corrected.
+
+## 8. Second render (Actions run 47524436212, commit 7f8c4070e): inspection
+
+Method and limits are the same as section 1: 4 frames per second contact sheets of `episode.mp4` (89.5 s), viewed as still images. I did not play the video or hear the audio, so "compared at normal playback speed" is still not met. Times below are read from the sheets and are good to about half a second.
+
+What improved against the first render:
+
+- The footage no longer shows a castle roof, a ball or a camera app. The six shots are now a gavel, a gavel in front of law-book shelves, a red falling bar chart, a marble statue, a gavel again and two people reading in a library. The reel runs 63 to 89.5 s with shots of about 2.5 to 7 s, so my earlier note that single shots held for about 10 s was too long for this render. The cuts between them (glitch, defocus, whip) are visible.
+- The chapter timeline labels are no longer clipped, the active marker shows, and the "ILLUSTRATION" chip replaced "ON THE RECORD". There is no source label over stock footage.
+- The page beat (44 to 62.5 s) starts with a visible push and then moves to two highlights, one at about 50 s and one at about 57 s.
+- Beats join with a fade to black, a fade and a horizontal blur as configured.
+
+What is still wrong, and so what still fails the reference:
+
+- The opening 0 to 9.5 s is a title ("NOT A SWAP") whose second line scrambles through random characters for the whole span. That is a long time for one effect, and nothing else moves in that time, apart from a status chip and a date chip that appear. It reads as a stall, not as the quick resolve in the blueprint.
+- Node scale is unchanged in effect: the two nodes (about 12 s and 12.5 s) sit in the upper-left third of the frame with text around 20 px on a 1080 px frame, and the lower half is empty until the footage window rises at about 25 s. Between 13 and 24 s the only motion is a slow camera drift and one edge drawing at about 17.5 s. That is a hold of about ten seconds with one small event.
+- The page beat has two stretches of about five seconds (44 to 49.5 s and 52 to 56 s) where the frame barely changes.
+- The configured footage zoom of 1.2 times is still not visible in the sheets. Frames within a shot look the same from start to end, so the shots are only as animated as their source clips. I have not found out why; the zoom code path is unconfirmed.
+- Two clips are still wrong for their beats. The clip meant for the stadium shows a golden World Cup style trophy among sparkles, which is not a stadium and is a recognisable trademarked object, so it should not be used as stock for this story. The clip meant for justice shows a marble limb among foliage, which reads as neither justice nor a court. Both need replacing, and the clip check I wrote in section 7 did not catch either because the scoring looks at tags, not at what the clip shows.
+- The two people reading in the library are real people in stock footage, which is covered by the illustration chip, but the shot adds nothing to the beat it sits on.
+- The `tests` workflow failed on this push as well, as it did on the previous one. I have not looked at the cause, which is on the master report list.
+
+Render time: the render log gives 5,272 s (about 88 minutes) for beat M01, a single 32 s world beat of 966 frames. The earlier render had one shard that took over 70 minutes. The cause is not diagnosed; the first beat is the heaviest and the most likely cost is the world scene's filters or the full-frame footage window. At this speed a ten-video production is not feasible on this scene type without a fix, and I would count that as a blocker in its own right.
+
+Verdict for the second render: better than the first on footage choice, chapter layout and the page push, still below the 85 out of 100 bar. By the section 6 criteria the test does not pass, so production of the ten videos does not resume. The next work, in order, is to find why the footage zoom is invisible, to cut the opening scramble to about two seconds and add early nodes, to enlarge the nodes and fill the frame, to replace the stadium and justice clips by checking the downloaded files by eye, and to find the cause of the M01 render time.
