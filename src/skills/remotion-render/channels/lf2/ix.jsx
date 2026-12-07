@@ -338,4 +338,28 @@ export function IxThumbSlip({ t, slip, cut, tag, credit }) {
   </AbsoluteFill>;
 }
 
-export const IX = { ixtable: IxTableThumb, ixthumb: IxThumb, ixvs: IxThumbVersus, ixboard: IxThumbBoard, ixslip: IxThumbSlip, ixtitle: IxTitle, ixstat: IxStat, ixline: IxLine, ixbars: IxBars, ixscatter: IxScatter, ixdots: IxDots, ixcard: IxCard, ixclip: IxClip, ixquote: IxQuote };
+/** Real licensed photos cut into slanted cells with white delimiters. Layouts follow the grid ideas of pH-7/Thumbnails-Maker (MIT): "triptych" (three columns) and "hero" (one big photo plus two stacked). photos: [{ src, pos }]. */
+export function IxThumbCollage({ t, layout = "triptych", photos, tag, banner, credit }) {
+  const c = t.ix, g = 9, sl = 120;
+  const cells = layout === "hero"
+    ? [{ box: [0, 0, 1290, 1080], poly: [[0, 0], [1290 + sl / 2 - g, 0], [1290 - sl / 2 - g, 1080], [0, 1080]] },
+       { box: [1100, 0, 820, 535], poly: [[1290 + sl / 2 + g, 0], [1920, 0], [1920, 535 - g], [1290 + sl / 4 + g, 535 - g]] },
+       { box: [1100, 545, 820, 535], poly: [[1290 + sl / 4 + g, 545 + g], [1920, 545 + g], [1920, 1080], [1290 - sl / 2 + g, 1080]] }]
+    : [{ box: [0, 0, 760, 1080], poly: [[0, 0], [640 + sl / 2 - g, 0], [640 - sl / 2 - g, 1080], [0, 1080]] },
+       { box: [520, 0, 880, 1080], poly: [[640 + sl / 2 + g, 0], [1280 + sl / 2 - g, 0], [1280 - sl / 2 - g, 1080], [640 - sl / 2 + g, 1080]] },
+       { box: [1160, 0, 760, 1080], poly: [[1280 + sl / 2 + g, 0], [1920, 0], [1920, 1080], [1280 - sl / 2 + g, 1080]] }];
+  return <AbsoluteFill style={{ background: "#fff" }}>
+    <Fonts />
+    {cells.map((cell, i) => photos[i] && <div key={i} style={{ position: "absolute", inset: 0, clipPath: `polygon(${cell.poly.map((p) => p[0] + "px " + p[1] + "px").join(",")})` }}>
+      <Img src={src(photos[i].src)} style={{ position: "absolute", left: cell.box[0], top: cell.box[1], width: cell.box[2], height: cell.box[3], objectFit: "cover", objectPosition: photos[i].pos || "50% 30%", filter: "saturate(1.25) contrast(1.08)" }} />
+    </div>)}
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 28%, rgba(0,0,0,0) 62%, rgba(0,0,0,0.55) 100%)" }} />
+    <Mark />
+    {tag && <Tag x={170} y={40} text={tag} size={92} rot={-2} />}
+    {banner && <Tag x={150} y={895} text={banner} bg={c.red} fg="#fff" size={96} rot={-2} />}
+    <Credit text={credit} />
+  </AbsoluteFill>;
+}
+
+
+export const IX = { ixtable: IxTableThumb, ixcollage: IxThumbCollage, ixthumb: IxThumb, ixvs: IxThumbVersus, ixboard: IxThumbBoard, ixslip: IxThumbSlip, ixtitle: IxTitle, ixstat: IxStat, ixline: IxLine, ixbars: IxBars, ixscatter: IxScatter, ixdots: IxDots, ixcard: IxCard, ixclip: IxClip, ixquote: IxQuote };

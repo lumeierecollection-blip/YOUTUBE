@@ -70,6 +70,6 @@ export const EPISODE = {
   ],
   thumbs: [
     {name: "thumb2-34-5", type: "ixvs", left: {n: 34, label: "Everton shots", tone: "away"}, right: {n: 5, label: "West Brom shots", tone: "red"}, tag: "Everton v West Brom", banner: "The 5 won 1-0"},
-    {name: "thumb1-shots", type: "ixvs", left: {n: 34, label: "Everton shots", tone: "away"}, right: {n: 5, label: "West Brom shots", tone: "red"}, tag: "More shots wins?", banner: "Only 50.2% of the time"},
+    {name: "thumb1-shots", type: "ixcollage", layout: "triptych", photos: [{src: PH("palmer-2024"), pos: "50% 25%"}, {src: PH("ha-benrahma"), pos: "50% 35%"}, {src: PH("ps-kane-2018-a"), pos: "50% 25%"}], tag: "More shots wins?", banner: "Only 50.2% of the time", credit: `${PC("palmer-2024")} · ${PC("ha-benrahma")} · ${PC("ps-kane-2018-a")}`},
   ],
 };
