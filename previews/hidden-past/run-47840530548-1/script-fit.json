@@ -1,0 +1,84 @@
+{
+  "measured_wpm": 148.9,
+  "voice": "gemini:Rasalgethi",
+  "sentences": [
+    {
+      "text": "In 1918, this German village voted to join Switzerland.",
+      "scene": 0,
+      "claim_ids": [
+        "B3"
+      ]
+    },
+    {
+      "text": "Today it is still German, and surrounded by Switzerland.",
+      "scene": 1,
+      "claim_ids": [
+        "B1",
+        "B5"
+      ]
+    },
+    {
+      "text": "Switzerland could not offer anything suitable in exchange.",
+      "scene": 2,
+      "claim_ids": [
+        "B4"
+      ]
+    },
+    {
+      "text": "A Swiss strip about 680 meters wide separates it from Germany.",
+      "scene": 3,
+      "claim_ids": [
+        "B2"
+      ]
+    },
+    {
+      "text": "People there mostly pay in Swiss francs.",
+      "scene": 4,
+      "claim_ids": [
+        "B6"
+      ]
+    },
+    {
+      "text": "Swiss police may arrest people there.",
+      "scene": 5,
+      "claim_ids": [
+        "B7"
+      ]
+    },
+    {
+      "text": "Its border is marked by one hundred twenty-three stones.",
+      "scene": 6,
+      "claim_ids": [
+        "B8"
+      ]
+    },
+    {
+      "text": "About one thousand five hundred forty-eight people live there.",
+      "scene": 7,
+      "claim_ids": [
+        "B9"
+      ]
+    },
+    {
+      "text": "Would you have joined Switzerland?",
+      "scene": 8,
+      "claim_ids": [],
+      "allow_no_claim": true,
+      "editorial": "question to the viewer, not a factual claim"
+    }
+  ],
+  "words": 73,
+  "estimated_seconds": 33.9,
+  "inside_window": true,
+  "kept": [
+    "strip",
+    "pop",
+    "hook",
+    "surrounded",
+    "payoff",
+    "francs",
+    "police",
+    "border",
+    "cta"
+  ]
+}
