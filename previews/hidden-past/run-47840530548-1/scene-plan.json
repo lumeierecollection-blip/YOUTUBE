@@ -1,0 +1,123 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-47840530548-1",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "In 1918, this German village voted to join Switzerland.",
+      "main_point": "Open on Büsingen filled red inside Switzerland",
+      "visual_objective": "Open on Büsingen filled red inside Switzerland",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "B3"
+      ],
+      "start_s": 0,
+      "end_s": 5.066666666666666
+    },
+    {
+      "scene_id": "s2",
+      "narration": "Today it is still German, and surrounded by Switzerland.",
+      "main_point": "Büsingen stays filled while the surrounding Swiss land is labelled",
+      "visual_objective": "Büsingen stays filled while the surrounding Swiss land is labelled",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "B1",
+        "B5"
+      ],
+      "start_s": 5.066666666666666,
+      "end_s": 9.2
+    },
+    {
+      "scene_id": "s3",
+      "narration": "Switzerland could not offer anything suitable in exchange.",
+      "main_point": "The 1918 vote as a figure over Büsingen",
+      "visual_objective": "The 1918 vote as a figure over Büsingen",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "B4"
+      ],
+      "start_s": 9.2,
+      "end_s": 13.466666666666667
+    },
+    {
+      "scene_id": "s4",
+      "narration": "A Swiss strip about 680 meters wide separates it from Germany.",
+      "main_point": "The road from Büsingen to Gailingen through the Swiss strip containing Dörflingen",
+      "visual_objective": "The road from Büsingen to Gailingen through the Swiss strip containing Dörflingen",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "B2"
+      ],
+      "start_s": 13.466666666666667,
+      "end_s": 18.633333333333333
+    },
+    {
+      "scene_id": "s5",
+      "narration": "People there mostly pay in Swiss francs.",
+      "main_point": "Büsingen with the currency label",
+      "visual_objective": "Büsingen with the currency label",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "B6"
+      ],
+      "start_s": 18.633333333333333,
+      "end_s": 22.333333333333332
+    },
+    {
+      "scene_id": "s6",
+      "narration": "Swiss police may arrest people there.",
+      "main_point": "A line from Schaffhausen to Büsingen with the police tag",
+      "visual_objective": "A line from Schaffhausen to Büsingen with the police tag",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "B7"
+      ],
+      "start_s": 22.333333333333332,
+      "end_s": 24.833333333333332
+    },
+    {
+      "scene_id": "s7",
+      "narration": "Its border is marked by one hundred twenty-three stones.",
+      "main_point": "The whole municipal boundary drawn as a dashed line",
+      "visual_objective": "The whole municipal boundary drawn as a dashed line",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "B8"
+      ],
+      "start_s": 24.833333333333332,
+      "end_s": 27.433333333333334
+    },
+    {
+      "scene_id": "s8",
+      "narration": "About one thousand five hundred forty-eight people live there.",
+      "main_point": "Population figure over Büsingen",
+      "visual_objective": "Population figure over Büsingen",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "B9"
+      ],
+      "start_s": 27.433333333333334,
+      "end_s": 31.966666666666665
+    },
+    {
+      "scene_id": "s9",
+      "narration": "Would you have joined Switzerland?",
+      "main_point": "Pull back to the whole enclave, then the question",
+      "visual_objective": "Pull back to the whole enclave, then the question",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [],
+      "start_s": 31.966666666666665,
+      "end_s": 34.06666666666667
+    }
+  ]
+}

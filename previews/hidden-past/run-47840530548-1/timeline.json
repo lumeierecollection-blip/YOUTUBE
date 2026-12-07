@@ -1,0 +1,1208 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "objective": "Open on Büsingen filled red inside Switzerland",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          8.69027778,
+          47.69694444
+        ],
+        "z": 12.5
+      },
+      "tag": "A German village inside Switzerland",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "busingen",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.5,
+          "keep": true,
+          "t": 0.3
+        },
+        {
+          "k": "label",
+          "at": [
+            8.69027778,
+            47.69694444
+          ],
+          "text": "Büsingen",
+          "kind": "zone",
+          "dy": -4,
+          "t": 0.5,
+          "keep": false
+        },
+        {
+          "k": "label",
+          "at": [
+            8.670277780000001,
+            47.671944440000004
+          ],
+          "text": "Switzerland",
+          "kind": "country",
+          "t": 0.9
+        },
+        {
+          "k": "label",
+          "at": [
+            8.71027778,
+            47.67694444
+          ],
+          "text": "Switzerland",
+          "kind": "country",
+          "t": 1.2
+        }
+      ],
+      "from": 0,
+      "to": 152,
+      "start_s": 0,
+      "end_s": 5.066666666666666
+    },
+    {
+      "id": "s2",
+      "kind": "surrounded",
+      "objective": "Büsingen stays filled while the surrounding Swiss land is labelled",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          8.69027778,
+          47.69694444
+        ],
+        "z": 12.2
+      },
+      "tag": "Surrounded by Schaffhausen, Zürich and Thurgau",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "busingen",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.45,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            8.69027778,
+            47.69694444
+          ],
+          "text": "Büsingen (Germany)",
+          "kind": "zone",
+          "dy": -4,
+          "t": 0.4
+        },
+        {
+          "k": "label",
+          "at": [
+            8.660277780000001,
+            47.66694444
+          ],
+          "text": "Switzerland",
+          "kind": "country",
+          "t": 0.7
+        },
+        {
+          "k": "label",
+          "at": [
+            8.72027778,
+            47.671944440000004
+          ],
+          "text": "Switzerland",
+          "kind": "country",
+          "t": 0.9
+        }
+      ],
+      "from": 152,
+      "to": 276,
+      "start_s": 5.066666666666666,
+      "end_s": 9.2
+    },
+    {
+      "id": "s3",
+      "kind": "payoff",
+      "objective": "The 1918 vote as a figure over Büsingen",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          8.69027778,
+          47.69694444
+        ],
+        "z": 12.8
+      },
+      "tag": "1918: the referendum",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "busingen",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.1
+        }
+      ],
+      "stat": {
+        "color": "#E5484D",
+        "t": 0.5,
+        "rows": [
+          {
+            "value": "96%",
+            "label": "of voters voted to become part of Switzerland, 1918",
+            "bar": 0.96
+          }
+        ],
+        "source": "Source: Wikipedia, Büsingen am Hochrhein"
+      },
+      "from": 276,
+      "to": 404,
+      "start_s": 9.2,
+      "end_s": 13.466666666666667
+    },
+    {
+      "id": "s4",
+      "kind": "strip",
+      "objective": "The road from Büsingen to Gailingen through the Swiss strip containing Dörflingen",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          8.72264719,
+          47.69686672
+        ],
+        "z": 12
+      },
+      "tag": "A Swiss strip, about 680 m wide at its narrowest",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "busingen",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.35,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "dorflingen",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.18,
+          "keep": true,
+          "t": 0.2
+        },
+        {
+          "k": "line",
+          "geo": "stripRoute",
+          "color": "#FFD23F",
+          "width": 7,
+          "d": 2.4,
+          "t": 0.5,
+          "arrow": true
+        },
+        {
+          "k": "label",
+          "at": [
+            8.69027778,
+            47.69694444
+          ],
+          "text": "Büsingen",
+          "kind": "zone",
+          "dy": -44,
+          "t": 0.5
+        },
+        {
+          "k": "label",
+          "at": [
+            8.7550166,
+            47.696789
+          ],
+          "text": "Gailingen (Germany)",
+          "kind": "place",
+          "dy": 40,
+          "t": 1.4
+        },
+        {
+          "k": "label",
+          "at": [
+            8.7144352,
+            47.70655275
+          ],
+          "text": "Dörflingen (Switzerland)",
+          "kind": "place",
+          "dy": -30,
+          "t": 1
+        }
+      ],
+      "from": 404,
+      "to": 559,
+      "start_s": 13.466666666666667,
+      "end_s": 18.633333333333333
+    },
+    {
+      "id": "s5",
+      "kind": "francs",
+      "objective": "Büsingen with the currency label",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          8.69027778,
+          47.69694444
+        ],
+        "z": 12.9
+      },
+      "tag": "Euro legal, Swiss francs used",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "busingen",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            8.69027778,
+            47.69694444
+          ],
+          "text": "Mostly paid in Swiss francs",
+          "kind": "zone",
+          "dy": -6,
+          "t": 0.5
+        }
+      ],
+      "from": 559,
+      "to": 670,
+      "start_s": 18.633333333333333,
+      "end_s": 22.333333333333332
+    },
+    {
+      "id": "s6",
+      "kind": "police",
+      "objective": "A line from Schaffhausen to Büsingen with the police tag",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          8.661805555,
+          47.69847222
+        ],
+        "z": 12.4
+      },
+      "tag": "Schaffhausen police may arrest here",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "busingen",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "point",
+          "at": [
+            8.63333333,
+            47.7
+          ],
+          "color": "#FFD23F",
+          "pulse": true,
+          "t": 0.4
+        },
+        {
+          "k": "label",
+          "at": [
+            8.63333333,
+            47.7
+          ],
+          "text": "Schaffhausen",
+          "kind": "place",
+          "dy": 40,
+          "t": 0.5
+        },
+        {
+          "k": "line",
+          "coords": [
+            [
+              8.63333333,
+              47.7
+            ],
+            [
+              8.69027778,
+              47.69694444
+            ]
+          ],
+          "color": "#FFD23F",
+          "width": 6,
+          "dash": [
+            2,
+            1.6
+          ],
+          "d": 1.4,
+          "t": 0.8,
+          "casing": false
+        },
+        {
+          "k": "label",
+          "at": [
+            8.69027778,
+            47.69694444
+          ],
+          "text": "Büsingen",
+          "kind": "zone",
+          "dy": -44,
+          "t": 0.6
+        }
+      ],
+      "from": 670,
+      "to": 745,
+      "start_s": 22.333333333333332,
+      "end_s": 24.833333333333332
+    },
+    {
+      "id": "s7",
+      "kind": "border",
+      "objective": "The whole municipal boundary drawn as a dashed line",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          8.69027778,
+          47.69694444
+        ],
+        "z": 12.6
+      },
+      "tag": "123 border stones",
+      "overlays": [
+        {
+          "k": "line",
+          "coords": [
+            [
+              8.6586078,
+              47.6913387
+            ],
+            [
+              8.6586135,
+              47.6905926
+            ],
+            [
+              8.6599618,
+              47.6905592
+            ],
+            [
+              8.6596892,
+              47.6894841
+            ],
+            [
+              8.6624973,
+              47.688256
+            ],
+            [
+              8.6640523,
+              47.6881484
+            ],
+            [
+              8.6640659,
+              47.6869528
+            ],
+            [
+              8.6634117,
+              47.6857838
+            ],
+            [
+              8.6696394,
+              47.684844
+            ],
+            [
+              8.6717023,
+              47.68511
+            ],
+            [
+              8.6784409,
+              47.6874905
+            ],
+            [
+              8.6811337,
+              47.6893711
+            ],
+            [
+              8.685109,
+              47.6915329
+            ],
+            [
+              8.6882894,
+              47.6947544
+            ],
+            [
+              8.6900727,
+              47.6953733
+            ],
+            [
+              8.6918897,
+              47.6952391
+            ],
+            [
+              8.6997187,
+              47.692914
+            ],
+            [
+              8.7046446,
+              47.6904145
+            ],
+            [
+              8.7073848,
+              47.6896106
+            ],
+            [
+              8.7145965,
+              47.6896092
+            ],
+            [
+              8.7178712,
+              47.6906903
+            ],
+            [
+              8.7169674,
+              47.6924733
+            ],
+            [
+              8.7176041,
+              47.6927972
+            ],
+            [
+              8.7176272,
+              47.6949318
+            ],
+            [
+              8.7113958,
+              47.6963288
+            ],
+            [
+              8.7119468,
+              47.701129
+            ],
+            [
+              8.7115578,
+              47.7016365
+            ],
+            [
+              8.7118123,
+              47.7017397
+            ],
+            [
+              8.7089262,
+              47.7041445
+            ],
+            [
+              8.7069994,
+              47.7096012
+            ],
+            [
+              8.7061937,
+              47.7096487
+            ],
+            [
+              8.7060048,
+              47.7100642
+            ],
+            [
+              8.7066012,
+              47.7102261
+            ],
+            [
+              8.7064322,
+              47.7110752
+            ],
+            [
+              8.7055573,
+              47.7118246
+            ],
+            [
+              8.7046447,
+              47.7134265
+            ],
+            [
+              8.7029875,
+              47.7146236
+            ],
+            [
+              8.7012864,
+              47.7151897
+            ],
+            [
+              8.6985591,
+              47.7150095
+            ],
+            [
+              8.6974302,
+              47.7137527
+            ],
+            [
+              8.6896796,
+              47.7117138
+            ],
+            [
+              8.6898661,
+              47.7107772
+            ],
+            [
+              8.6903377,
+              47.7103071
+            ],
+            [
+              8.6903244,
+              47.7094499
+            ],
+            [
+              8.6863332,
+              47.7085701
+            ],
+            [
+              8.6838399,
+              47.7087275
+            ],
+            [
+              8.679933,
+              47.7105571
+            ],
+            [
+              8.6802852,
+              47.711489
+            ],
+            [
+              8.6814007,
+              47.7117788
+            ],
+            [
+              8.6813366,
+              47.7124149
+            ],
+            [
+              8.6778096,
+              47.7129275
+            ],
+            [
+              8.6778407,
+              47.7131702
+            ],
+            [
+              8.6742218,
+              47.7126893
+            ],
+            [
+              8.671379,
+              47.711003
+            ],
+            [
+              8.6691265,
+              47.7115225
+            ],
+            [
+              8.6646644,
+              47.7133619
+            ],
+            [
+              8.6660231,
+              47.7078602
+            ],
+            [
+              8.6735764,
+              47.7048862
+            ],
+            [
+              8.6764061,
+              47.698088
+            ],
+            [
+              8.6763153,
+              47.6975544
+            ],
+            [
+              8.6741098,
+              47.6978649
+            ],
+            [
+              8.6739477,
+              47.6956225
+            ],
+            [
+              8.6735517,
+              47.6950667
+            ],
+            [
+              8.6728387,
+              47.6947383
+            ],
+            [
+              8.6724307,
+              47.6949583
+            ],
+            [
+              8.6696815,
+              47.6936198
+            ],
+            [
+              8.6680537,
+              47.6932053
+            ],
+            [
+              8.6683864,
+              47.6920894
+            ],
+            [
+              8.6586078,
+              47.6913387
+            ]
+          ],
+          "color": "#FFFFFF",
+          "width": 6,
+          "dash": [
+            3,
+            2
+          ],
+          "d": 2.4,
+          "t": 0.3,
+          "casing": false
+        },
+        {
+          "k": "label",
+          "at": [
+            8.69027778,
+            47.69694444
+          ],
+          "text": "17 km of border",
+          "kind": "zone",
+          "dy": -6,
+          "t": 1
+        }
+      ],
+      "from": 745,
+      "to": 823,
+      "start_s": 24.833333333333332,
+      "end_s": 27.433333333333334
+    },
+    {
+      "id": "s8",
+      "kind": "pop",
+      "objective": "Population figure over Büsingen",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          8.69027778,
+          47.69694444
+        ],
+        "z": 12.7
+      },
+      "tag": "Büsingen today",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "busingen",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.1
+        }
+      ],
+      "stat": {
+        "color": "#E5484D",
+        "t": 0.5,
+        "rows": [
+          {
+            "value": "1,548",
+            "label": "inhabitants, about"
+          }
+        ],
+        "source": "Source: Wikipedia, Büsingen am Hochrhein"
+      },
+      "from": 823,
+      "to": 959,
+      "start_s": 27.433333333333334,
+      "end_s": 31.966666666666665
+    },
+    {
+      "id": "s9",
+      "kind": "close",
+      "objective": "Pull back to the whole enclave, then the question",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          8.69027778,
+          47.69694444
+        ],
+        "z": 11.7
+      },
+      "tag": "Would you have voted to join Switzerland?",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "busingen",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            8.63027778,
+            47.65194444
+          ],
+          "text": "Switzerland",
+          "kind": "country",
+          "t": 0.6
+        },
+        {
+          "k": "label",
+          "at": [
+            8.750277780000001,
+            47.656944440000004
+          ],
+          "text": "Switzerland",
+          "kind": "country",
+          "t": 0.8
+        }
+      ],
+      "from": 959,
+      "to": 1022,
+      "start_s": 31.966666666666665,
+      "end_s": 34.06666666666667
+    }
+  ],
+  "captions": [
+    {
+      "text": "In 1918",
+      "from": 0,
+      "to": 32,
+      "words": [
+        {
+          "text": "In",
+          "from": 0
+        },
+        {
+          "text": "1918",
+          "from": 11
+        }
+      ]
+    },
+    {
+      "text": "this German village voted to",
+      "from": 49,
+      "to": 107,
+      "words": [
+        {
+          "text": "this",
+          "from": 49
+        },
+        {
+          "text": "German",
+          "from": 59
+        },
+        {
+          "text": "village",
+          "from": 68
+        },
+        {
+          "text": "voted",
+          "from": 81
+        },
+        {
+          "text": "to",
+          "from": 99
+        }
+      ]
+    },
+    {
+      "text": "join Switzerland",
+      "from": 107,
+      "to": 132,
+      "words": [
+        {
+          "text": "join",
+          "from": 107
+        },
+        {
+          "text": "Switzerland",
+          "from": 116
+        }
+      ]
+    },
+    {
+      "text": "Today it is still German",
+      "from": 152,
+      "to": 200,
+      "words": [
+        {
+          "text": "Today",
+          "from": 152
+        },
+        {
+          "text": "it",
+          "from": 173
+        },
+        {
+          "text": "is",
+          "from": 179
+        },
+        {
+          "text": "still",
+          "from": 182
+        },
+        {
+          "text": "German",
+          "from": 190
+        }
+      ]
+    },
+    {
+      "text": "and surrounded by Switzerland",
+      "from": 200,
+      "to": 253,
+      "words": [
+        {
+          "text": "and",
+          "from": 200
+        },
+        {
+          "text": "surrounded",
+          "from": 220
+        },
+        {
+          "text": "by",
+          "from": 229
+        },
+        {
+          "text": "Switzerland",
+          "from": 241
+        }
+      ]
+    },
+    {
+      "text": "Switzerland could not offer anything",
+      "from": 276,
+      "to": 332,
+      "words": [
+        {
+          "text": "Switzerland",
+          "from": 276
+        },
+        {
+          "text": "could",
+          "from": 289
+        },
+        {
+          "text": "not",
+          "from": 304
+        },
+        {
+          "text": "offer",
+          "from": 311
+        },
+        {
+          "text": "anything",
+          "from": 323
+        }
+      ]
+    },
+    {
+      "text": "suitable in exchange",
+      "from": 332,
+      "to": 373,
+      "words": [
+        {
+          "text": "suitable",
+          "from": 332
+        },
+        {
+          "text": "in",
+          "from": 349
+        },
+        {
+          "text": "exchange",
+          "from": 362
+        }
+      ]
+    },
+    {
+      "text": "A Swiss strip about 680",
+      "from": 404,
+      "to": 456,
+      "words": [
+        {
+          "text": "A",
+          "from": 404
+        },
+        {
+          "text": "Swiss",
+          "from": 406
+        },
+        {
+          "text": "strip",
+          "from": 413
+        },
+        {
+          "text": "about",
+          "from": 426
+        },
+        {
+          "text": "680",
+          "from": 442
+        }
+      ]
+    },
+    {
+      "text": "meters wide separates it from",
+      "from": 456,
+      "to": 528,
+      "words": [
+        {
+          "text": "meters",
+          "from": 456
+        },
+        {
+          "text": "wide",
+          "from": 480
+        },
+        {
+          "text": "separates",
+          "from": 493
+        },
+        {
+          "text": "it",
+          "from": 511
+        },
+        {
+          "text": "from",
+          "from": 523
+        }
+      ]
+    },
+    {
+      "text": "Germany",
+      "from": 528,
+      "to": 538,
+      "words": [
+        {
+          "text": "Germany",
+          "from": 528
+        }
+      ]
+    },
+    {
+      "text": "People there mostly pay in",
+      "from": 559,
+      "to": 616,
+      "words": [
+        {
+          "text": "People",
+          "from": 559
+        },
+        {
+          "text": "there",
+          "from": 568
+        },
+        {
+          "text": "mostly",
+          "from": 578
+        },
+        {
+          "text": "pay",
+          "from": 593
+        },
+        {
+          "text": "in",
+          "from": 608
+        }
+      ]
+    },
+    {
+      "text": "Swiss francs",
+      "from": 616,
+      "to": 646,
+      "words": [
+        {
+          "text": "Swiss",
+          "from": 616
+        },
+        {
+          "text": "francs",
+          "from": 625
+        }
+      ]
+    },
+    {
+      "text": "Swiss police may arrest people",
+      "from": 670,
+      "to": 717,
+      "words": [
+        {
+          "text": "Swiss",
+          "from": 670
+        },
+        {
+          "text": "police",
+          "from": 670
+        },
+        {
+          "text": "may",
+          "from": 677
+        },
+        {
+          "text": "arrest",
+          "from": 696
+        },
+        {
+          "text": "people",
+          "from": 704
+        }
+      ]
+    },
+    {
+      "text": "there",
+      "from": 717,
+      "to": 727,
+      "words": [
+        {
+          "text": "there",
+          "from": 717
+        }
+      ]
+    },
+    {
+      "text": "Its border is marked by",
+      "from": 745,
+      "to": 779,
+      "words": [
+        {
+          "text": "Its",
+          "from": 745
+        },
+        {
+          "text": "border",
+          "from": 745
+        },
+        {
+          "text": "is",
+          "from": 753
+        },
+        {
+          "text": "marked",
+          "from": 763
+        },
+        {
+          "text": "by",
+          "from": 770
+        }
+      ]
+    },
+    {
+      "text": "one hundred twenty-three stones About",
+      "from": 779,
+      "to": 860,
+      "words": [
+        {
+          "text": "one",
+          "from": 779
+        },
+        {
+          "text": "hundred",
+          "from": 783
+        },
+        {
+          "text": "twenty-three",
+          "from": 788
+        },
+        {
+          "text": "stones",
+          "from": 797
+        },
+        {
+          "text": "About",
+          "from": 823
+        }
+      ]
+    },
+    {
+      "text": "one thousand five hundred forty-eight",
+      "from": 860,
+      "to": 893,
+      "words": [
+        {
+          "text": "one",
+          "from": 860
+        },
+        {
+          "text": "thousand",
+          "from": 863
+        },
+        {
+          "text": "five",
+          "from": 865
+        },
+        {
+          "text": "hundred",
+          "from": 868
+        },
+        {
+          "text": "forty-eight",
+          "from": 871
+        }
+      ]
+    },
+    {
+      "text": "people live there",
+      "from": 893,
+      "to": 944,
+      "words": [
+        {
+          "text": "people",
+          "from": 893
+        },
+        {
+          "text": "live",
+          "from": 928
+        },
+        {
+          "text": "there",
+          "from": 934
+        }
+      ]
+    },
+    {
+      "text": "Would you have joined Switzerland",
+      "from": 959,
+      "to": 993,
+      "words": [
+        {
+          "text": "Would",
+          "from": 959
+        },
+        {
+          "text": "you",
+          "from": 961
+        },
+        {
+          "text": "have",
+          "from": 967
+        },
+        {
+          "text": "joined",
+          "from": 973
+        },
+        {
+          "text": "Switzerland",
+          "from": 979
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 1022,
+  "duration_s": 34.06666666666667
+}
