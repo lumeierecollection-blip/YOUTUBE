@@ -76,7 +76,7 @@ export const EPISODE = {
       scene: { type: "ixclip", bg: "plum", image: PH("ha-benrahma"), pos: "50% 70%", head: "The Best Comeback You Have Seen?", bold: "Comeback", credit: `${PC("ha-benrahma")} · West Ham United, 7 May 2023` } },
   ],
   thumbs: [
-    { name: "thumb2-comeback", type: "ixthumb", headline: "3 goals down.", bold: "3", aside: "(it happened 3 times)", asideAt: { x: 150, y: 640 }, cut: { src: "lf2/rival-lines/lei-mahrez-cutout.png", x: 1100, bottom: 0, h: 820 }, arrow: { x1: 560, y1: 650, x2: 1090, y2: 560, bend: -90 }, credit: PC("lei-mahrez") },
-    { name: "thumb1-halftime", type: "ixthumb", headline: "losing at half-time?", bold: "half-time", aside: "(7.4% win)", asideAt: { x: 150, y: 640 }, cut: { src: "lf2/rival-lines/lei-mahrez-cutout.png", x: 1100, bottom: 0, h: 820 }, arrow: { x1: 560, y1: 650, x2: 1090, y2: 560, bend: -90 }, credit: PC("lei-mahrez") },
+    {name: "thumb2-comeback", type: "ixboard", from: {label: "HALF-TIME", score: "3 - 0"}, to: {label: "FULL-TIME", score: "3 - 5"}, teams: "Tottenham v Man United · 29 Sep 2001", tag: "3 goals down. Still won.", stamp: "It has happened 3 times"},
+    {name: "thumb1-halftime", type: "ixboard", from: {label: "HALF-TIME", score: "0 - 3"}, to: {label: "FULL-TIME", score: "4 - 3"}, teams: "Wolves v Leicester · 25 Oct 2003", tag: "Losing at half-time?", stamp: "Only 7.4% win"},
   ],
 };
