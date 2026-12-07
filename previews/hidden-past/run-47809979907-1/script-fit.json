@@ -1,0 +1,75 @@
+{
+  "measured_wpm": 152,
+  "voice": "gemini:Rasalgethi",
+  "sentences": [
+    {
+      "text": "This Spanish town is surrounded by France.",
+      "scene": 0,
+      "claim_ids": [
+        "L1"
+      ]
+    },
+    {
+      "text": "To reach the rest of Spain, you drive through a French corridor about a mile wide.",
+      "scene": 1,
+      "claim_ids": [
+        "L3"
+      ]
+    },
+    {
+      "text": "The 1659 treaty gave France only villages, and Llívia was a town.",
+      "scene": 2,
+      "claim_ids": [
+        "L4"
+      ]
+    },
+    {
+      "text": "At first, it was not obvious that Llívia would be an enclave.",
+      "scene": 3,
+      "claim_ids": [
+        "L5"
+      ]
+    },
+    {
+      "text": "Under Franco, residents needed passes to cross France.",
+      "scene": 4,
+      "claim_ids": [
+        "L6"
+      ]
+    },
+    {
+      "text": "In the 1980s, protesters removed French stop signs overnight.",
+      "scene": 5,
+      "claim_ids": [
+        "L7"
+      ]
+    },
+    {
+      "text": "Since 1995, there have been no formal borders.",
+      "scene": 6,
+      "claim_ids": [
+        "L8"
+      ]
+    },
+    {
+      "text": "Village or town?",
+      "scene": 8,
+      "claim_ids": [],
+      "allow_no_claim": true,
+      "editorial": "question to the viewer, not a factual claim"
+    }
+  ],
+  "words": 75,
+  "estimated_seconds": 34.1,
+  "inside_window": true,
+  "kept": [
+    "maps",
+    "hook",
+    "corridor",
+    "payoff",
+    "franco",
+    "signs",
+    "open",
+    "cta"
+  ]
+}

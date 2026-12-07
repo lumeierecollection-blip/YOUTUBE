@@ -1,0 +1,186 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-47809979907-1",
+  "topic": "Llívia: the Spanish town surrounded by France",
+  "format": "short",
+  "sentences": [
+    {
+      "text": "This Spanish town is surrounded by France.",
+      "scene": 0,
+      "claim_ids": [
+        "L1"
+      ]
+    },
+    {
+      "text": "To reach the rest of Spain, you drive through a French corridor about a mile wide.",
+      "scene": 1,
+      "claim_ids": [
+        "L3"
+      ]
+    },
+    {
+      "text": "The 1659 treaty gave France only villages, and Llívia was a town.",
+      "scene": 2,
+      "claim_ids": [
+        "L4"
+      ]
+    },
+    {
+      "text": "At first, it was not obvious that Llívia would be an enclave.",
+      "scene": 3,
+      "claim_ids": [
+        "L5"
+      ]
+    },
+    {
+      "text": "Under Franco, residents needed passes to cross France.",
+      "scene": 4,
+      "claim_ids": [
+        "L6"
+      ]
+    },
+    {
+      "text": "In the 1980s, protesters removed French stop signs overnight.",
+      "scene": 5,
+      "claim_ids": [
+        "L7"
+      ]
+    },
+    {
+      "text": "Since 1995, there have been no formal borders.",
+      "scene": 6,
+      "claim_ids": [
+        "L8"
+      ]
+    },
+    {
+      "text": "Village or town?",
+      "scene": 7,
+      "claim_ids": [],
+      "allow_no_claim": true,
+      "editorial": "question to the viewer, not a factual claim"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "wiki-llivia",
+      "url": "https://en.wikipedia.org/wiki/Ll%C3%ADvia",
+      "published": "2026-12-04"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "L1",
+      "claim": "Llívia is a Spanish exclave surrounded by the French département of Pyrénées-Orientales.",
+      "source_id": "wiki-llivia",
+      "source_url": "https://en.wikipedia.org/wiki/Ll%C3%ADvia",
+      "published": "2026-12-04",
+      "excerpt": "It is a Spanish exclave surrounded by the French département of Pyrénées-Orientales",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "L2",
+      "claim": "Because of a technicality in the Treaty of the Pyrenees, signed in 1659, Llívia remains under Spanish control.",
+      "source_id": "wiki-llivia",
+      "source_url": "https://en.wikipedia.org/wiki/Ll%C3%ADvia",
+      "published": "2026-12-04",
+      "excerpt": "Because of a technicality in the Treaty of the Pyrenees, signed in 1659 / remains under Spanish control",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "L3",
+      "claim": "Llívia is separated from the rest of Spain by a corridor approximately 1.6 km (1.0 mile) wide, which includes the French communes of Ur and Bourg-Madame.",
+      "source_id": "wiki-llivia",
+      "source_url": "https://en.wikipedia.org/wiki/Ll%C3%ADvia",
+      "published": "2026-12-04",
+      "excerpt": "separated from the rest of Spain by a corridor approximately 1.6 km (1.0 mile) wide, which includes the French communes of Ur and Bourg-Madame",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "L4",
+      "claim": "The Treaty of the Pyrenees stipulated that only villages were to be ceded to France, and Llívia was considered a town.",
+      "source_id": "wiki-llivia",
+      "source_url": "https://en.wikipedia.org/wiki/Ll%C3%ADvia",
+      "published": "2026-12-04",
+      "excerpt": "the Treaty of the Pyrenees in 1659 ceded / the treaty stipulated that only villages were to be ceded to France, and Llívia was considered a town",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "L5",
+      "claim": "The maps were not accurate and it was originally not obvious that Llívia would be an enclave.",
+      "source_id": "wiki-llivia",
+      "source_url": "https://en.wikipedia.org/wiki/Ll%C3%ADvia",
+      "published": "2026-12-04",
+      "excerpt": "it was originally not obvious that Llívia would be an enclave",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "L6",
+      "claim": "Under the Nationalist government of Francisco Franco, residents required special passes to cross France to the rest of Spain.",
+      "source_id": "wiki-llivia",
+      "source_url": "https://en.wikipedia.org/wiki/Ll%C3%ADvia",
+      "published": "2026-12-04",
+      "excerpt": "Under the Nationalist government of Francisco Franco, residents required special passes to cross France to the rest of Spain",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "L7",
+      "claim": "The road was the location of the war of the stop signs: stop signs placed by the French authorities were removed overnight by protesters on many instances in the 1980s.",
+      "source_id": "wiki-llivia",
+      "source_url": "https://en.wikipedia.org/wiki/Ll%C3%ADvia",
+      "published": "2026-12-04",
+      "excerpt": "the war of the stop signs / stop signs were placed by the French authorities and removed overnight by protesters on many instances in the 1980s",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "L8",
+      "claim": "Since 1995 there have been no formal borders on the road.",
+      "source_id": "wiki-llivia",
+      "source_url": "https://en.wikipedia.org/wiki/Ll%C3%ADvia",
+      "published": "2026-12-04",
+      "excerpt": "since 1995, there have been no formal borders",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "L9",
+      "claim": "Llívia has a population of 1,562 (register office, 2025).",
+      "source_id": "wiki-llivia",
+      "source_url": "https://en.wikipedia.org/wiki/Ll%C3%ADvia",
+      "published": "2026-12-04",
+      "excerpt": "It has a population of 1,562 (register office, 2025)",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    }
+  ],
+  "quality_report": {
+    "approved_by": "not reviewed by the engine critic",
+    "written_by": "written directly on the owner's instruction from fetched sources",
+    "independent_provider": false
+  }
+}
