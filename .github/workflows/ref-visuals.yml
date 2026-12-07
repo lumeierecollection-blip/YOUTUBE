@@ -1,12 +1,10 @@
 name: Reference visuals (download, measure, learn)
 
-# Push to refvis/** (or dispatch). Downloads each reference video listed in data/clone/visual-refs.txt (720p or below) with yt-dlp, makes shot lists, contact
+# Dispatch only: YouTube blocks GitHub runner IPs (2026-12-07 run 47919823080: bot check on every video), so this needs cookies or pre-staged files. Downloads each reference video listed in data/clone/visual-refs.txt (720p or below) with yt-dlp, makes shot lists, contact
 # sheets and per-shot keyframes (scripts/clone/shots.py), measures them (scripts/clone/learn-visuals.py), aggregates (scripts/clone/aggregate-learned.py)
 # and commits only the derived numbers (data/clone/learned, data/clone/visual-learnings.json) back to the branch. Frames, sheets and keyframes of third-party
 # videos go to a 1-day artifact only, never into Git. Holds no YouTube credentials. Never runs on main by schedule.
 on:
-  push:
-    branches: ["refvis/**"]
   workflow_dispatch:
 
 permissions:

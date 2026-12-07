@@ -1,0 +1,37 @@
+name: Reference stills (measure committed Moon stills)
+
+# Push to refvis/** (or dispatch). No download, no YouTube access: classifies docs/moon-study/stills with scripts/clone/learn-stills.py, uploads
+# class-sorted sheets as a 1-day artifact and commits the derived numbers (data/clone/visual-learnings-stills.json) to the branch.
+on:
+  push:
+    branches: ["refvis/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  learn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr
+          pip install --quiet pillow numpy pytesseract
+          python scripts/clone/learn-stills.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ref-stills-${{ github.run_id }}
+          retention-days: 1
+          path: |
+            sheets/*.jpg
+            data/clone/visual-learnings-stills.json
+      - name: Commit derived numbers
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          git add data/clone/visual-learnings-stills.json
+          git diff --cached --quiet || { git commit -m "Reference stills measurements (run ${{ github.run_id }})"; git push; }
