@@ -1,0 +1,66 @@
+{
+  "channel_id": "9",
+  "topic_slug": "foreign-office-adopts-equal-earth-map-2026",
+  "format": "shorts",
+  "hook": "Did the Foreign, Commonwealth & Development Office replace a map established in 1569?",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "Did the Foreign, Commonwealth & Development Office replace a map established in 1569?",
+      "b_roll": [
+        "Vintage world map from 1569 zooming into Britain"
+      ],
+      "text_overlay": {
+        "text": "Wrong Since 1569?"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "In December 2026, the Foreign, Commonwealth & Development Office replaced the Mercator map. Flemish cartographer Gerardus Mercator established the original projection back in 1569. Why did the UK replace the 1569 map?",
+      "b_roll": [
+        "Government document seal of the Foreign, Commonwealth & Development Office",
+        "Historical portrait illustration of Flemish cartographer Gerardus Mercator",
+        "Side-by-side comparison outline of globe maps"
+      ],
+      "text_overlay": {
+        "text": "Mercator Map Replaced"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "But the new Equal Earth blueprint actually shrinks Britain and the United States instead.",
+      "b_roll": [
+        "Equal Earth projection map rendering across continents"
+      ],
+      "text_overlay": {
+        "text": "Equal Earth Blueprint"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Britain's landmass doesn't look as big on the new Equal Earth map chosen in December 2026. Meanwhile, Africa remains entirely unchanged on the 2026 map.",
+      "b_roll": [
+        "Map graphic showing Britain shrinking in scale",
+        "Map graphic showing United States scale adjustment",
+        "Map highlight on Africa maintaining true proportions"
+      ],
+      "text_overlay": {
+        "text": "Britain & US Shrink"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "The 1569 Mercator map is now replaced by Equal Earth.",
+      "b_roll": [
+        "Final Equal Earth map graphic displaying updated world landmasses"
+      ],
+      "text_overlay": {
+        "text": "Equal Earth Standard"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.telegraph.co.uk/news/2026/12/06/foreign-office-adopts-new-map-that-shrinks-britain1",
+    "https://www.independent.co.uk/news/uk/home-news/uk-foreign-office-britain-africa-equal-earth-map-b3097760.html"
+  ]
+}

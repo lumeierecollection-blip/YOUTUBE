@@ -1,0 +1,55 @@
+{
+  "topic_slug": "foreign-office-adopts-equal-earth-map-2026",
+  "strongest_angle": "Examine the cartographic shift by the UK Foreign, Commonwealth & Development Office in December 2026, replacing Gerardus Mercator's 1569 projection with the Equal Earth map.",
+  "key_facts": [
+    {
+      "fact": "The UK Foreign, Commonwealth & Development Office confirmed in December 2026 that it was replacing the Mercator map with the Equal Earth projection map.",
+      "source_url": "https://www.independent.co.uk/news/uk/home-news/uk-foreign-office-britain-africa-equal-earth-map-b3097760.html",
+      "source_name": "The Independent",
+      "confidence": "high"
+    },
+    {
+      "fact": "The Mercator map was established by the Flemish cartographer Gerardus Mercator in the year 1569.",
+      "source_url": "https://www.telegraph.co.uk/news/2026/12/06/foreign-office-adopts-new-map-that-shrinks-britain1",
+      "source_name": "The Telegraph",
+      "confidence": "high"
+    },
+    {
+      "fact": "The new Equal Earth blueprint reduces the size of Britain and the United States while keeping Africa unchanged.",
+      "source_url": "https://www.dailymail.com/news/article-16348895/Foreign-Office-map-shrinks-Britain-criticised-utter-fluff.html",
+      "source_name": "Daily Mail Online",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Year of Mercator map establishment",
+      "value": 1569,
+      "unit": "year",
+      "source_url": "https://www.telegraph.co.uk/news/2026/12/06/foreign-office-adopts-new-map-that-shrinks-britain1"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Foreign, Commonwealth & Development Office",
+      "kind": "organization"
+    },
+    {
+      "name": "Gerardus Mercator",
+      "kind": "person"
+    },
+    {
+      "name": "Britain",
+      "kind": "place"
+    },
+    {
+      "name": "United States",
+      "kind": "place"
+    },
+    {
+      "name": "Africa",
+      "kind": "place"
+    }
+  ]
+}
