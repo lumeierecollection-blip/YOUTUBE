@@ -1,0 +1,92 @@
+{
+  "channel_id": "21",
+  "topic_slug": "bouygues-kowloon-bay-road-tunnel-completed",
+  "format": "shorts",
+  "hook": "Bouygues Travaux Publics built 3.1 kilometres of tunnel beneath Hong Kong.",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "00:00-00:05",
+      "voiceover": "Bouygues Travaux Publics built 3.1 kilometres of tunnel beneath Hong Kong.",
+      "visual_cue": "Civil engineering map highlighting 3.1 kilometres of underground tunnel beneath Hong Kong.",
+      "sfx_cue": "deep low impact rumble",
+      "b_roll": [
+        "Hong Kong skyline harbor aerial view",
+        "underground civil engineering road tunnel construction"
+      ],
+      "animation_cue": "highlight line tracing tunnel length on map",
+      "transition_out": "cut",
+      "text_overlay": {
+        "text": "3.1 KM TUNNEL BENEATH HONG KONG"
+      }
+    },
+    {
+      "id": "setup",
+      "timing": "00:05-00:20",
+      "voiceover": "On December 6, 2026, did civil engineers finally open the massive Kowloon Bay Section Tunnel? This dual two-lane road spans 3.4 kilometres, but how did they build it underground?",
+      "visual_cue": "Archival footage and graphical route overlay of Kowloon Bay Section Tunnel opening on December 6, 2026.",
+      "sfx_cue": "highway traffic swoosh",
+      "b_roll": [
+        "Kowloon Bay section tunnel entrance",
+        "Central Kowloon Bypass dual two-lane traffic flow"
+      ],
+      "animation_cue": "date banner december 6 2026 sliding in",
+      "transition_out": "wipe_left",
+      "text_overlay": {
+        "text": "KOWLOON BAY SECTION TUNNEL"
+      }
+    },
+    {
+      "id": "rehook",
+      "timing": "00:20-00:26",
+      "voiceover": "However, the Central Kowloon Bypass isn't just surface road; it hides 3.1 kilometres in tunnels.",
+      "visual_cue": "Engineering diagram showing Trunk Road T2 alignment and 3.1 kilometres of subterranean tunneling.",
+      "sfx_cue": "mechanical click sound",
+      "b_roll": [
+        "Trunk Road T2 engineering schematic drawing",
+        "subterranean tunnel wall structure"
+      ],
+      "animation_cue": "text morph from Trunk Road T2 to Kowloon Bay Section",
+      "transition_out": "cut",
+      "text_overlay": {
+        "text": "FORMERLY TRUNK ROAD T2"
+      }
+    },
+    {
+      "id": "payoff",
+      "timing": "00:26-00:41",
+      "voiceover": "The Kowloon Bay Section was formerly known as the Cha Kwo Ling Tunnel project. Bouygues Travaux Publics finished the dual two-lane highway.",
+      "visual_cue": "Completed dual two-lane road inside Cha Kwo Ling Tunnel showing connected Route 6 network.",
+      "sfx_cue": "upbeat orchestral swell",
+      "b_roll": [
+        "Cha Kwo Ling Tunnel interior road shot",
+        "Route 6 highway network map overview"
+      ],
+      "animation_cue": "full highway network lines light up in sync",
+      "transition_out": "fade_to_black",
+      "text_overlay": {
+        "text": "ROUTE 6 FULLY COMPLETED"
+      }
+    },
+    {
+      "id": "close",
+      "timing": "00:41-00:45",
+      "voiceover": "This project officially completes the entire Route 6 network across Hong Kong for commuters.",
+      "visual_cue": "Overview map showing the complete 3.4 kilometre Route 6 highway across Hong Kong.",
+      "sfx_cue": "subtle bass drop",
+      "b_roll": [
+        "Hong Kong vehicular traffic wide aerial shot"
+      ],
+      "animation_cue": "3.4 km counter graphic resolving at center screen",
+      "transition_out": "fade",
+      "text_overlay": {
+        "text": "3.4 KM ROUTE 6"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.newcivilengineer.com/latest/bouygues-completes-kowloon-bay-road-tunnel-beneath-hong-kong-07-12-2026",
+    "https://route6-ckbkb.hk/about?locale=en",
+    "https://news.tvb.com/en/1210343-CentralKowloonBypassKowloonBaysectionopenscompletingRoute6"
+  ]
+}

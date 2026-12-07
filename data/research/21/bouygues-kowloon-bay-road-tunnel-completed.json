@@ -1,0 +1,61 @@
+{
+  "topic_slug": "bouygues-kowloon-bay-road-tunnel-completed",
+  "strongest_angle": "Analyze the civil engineering delivery and official opening of the Kowloon Bay Section Tunnel by Bouygues Travaux Publics, completing Route 6 in Hong Kong.",
+  "key_facts": [
+    {
+      "fact": "Bouygues Travaux Publics delivered the Kowloon Bay Section Tunnel beneath Hong Kong, which officially opened on December 6, 2026.",
+      "source_url": "https://www.newcivilengineer.com/latest/bouygues-completes-kowloon-bay-road-tunnel-beneath-hong-kong-07-12-2026",
+      "source_name": "New Civil Engineer",
+      "confidence": "high"
+    },
+    {
+      "fact": "The Central Kowloon Bypass (Kowloon Bay Section), formerly known as Trunk Road T2 and Cha Kwo Ling Tunnel, comprises a dual two-lane trunk road of approximately 3.4 kilometres, with about 3.1 kilometres in tunnels.",
+      "source_url": "https://route6-ckbkb.hk/about?locale=en",
+      "source_name": "Route 6 CKBKB",
+      "confidence": "high"
+    },
+    {
+      "fact": "The opening of the Kowloon Bay Section of the Central Kowloon Bypass officially marks the full completion of Route 6 in Hong Kong.",
+      "source_url": "https://news.tvb.com/en/1210343-CentralKowloonBypassKowloonBaysectionopenscompletingRoute6",
+      "source_name": "TVB News",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Total road length",
+      "value": 3.4,
+      "unit": "kilometres",
+      "source_url": "https://route6-ckbkb.hk/about?locale=en"
+    },
+    {
+      "label": "Tunnel length",
+      "value": 3.1,
+      "unit": "kilometres",
+      "source_url": "https://route6-ckbkb.hk/about?locale=en"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Bouygues Travaux Publics",
+      "kind": "organization"
+    },
+    {
+      "name": "Kowloon Bay",
+      "kind": "place"
+    },
+    {
+      "name": "Hong Kong",
+      "kind": "place"
+    },
+    {
+      "name": "Central Kowloon Bypass",
+      "kind": "object"
+    },
+    {
+      "name": "Route 6",
+      "kind": "object"
+    }
+  ]
+}
