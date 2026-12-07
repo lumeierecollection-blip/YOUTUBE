@@ -1,0 +1,913 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "objective": "Open on Llívia filled red inside the French communes around it",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          1.965,
+          42.452
+        ],
+        "z": 11.9
+      },
+      "tag": "A Spanish town inside France",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "llivia",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.5,
+          "keep": true,
+          "t": 0.3
+        },
+        {
+          "k": "label",
+          "at": [
+            1.98083333,
+            42.46444444
+          ],
+          "text": "Llívia",
+          "kind": "zone",
+          "dy": -4,
+          "t": 0.5,
+          "keep": false
+        },
+        {
+          "k": "label",
+          "at": [
+            1.99,
+            42.525
+          ],
+          "text": "France",
+          "kind": "country",
+          "t": 0.9
+        },
+        {
+          "k": "label",
+          "at": [
+            2.055,
+            42.462
+          ],
+          "text": "France",
+          "kind": "country",
+          "t": 1.1
+        },
+        {
+          "k": "label",
+          "at": [
+            1.9,
+            42.4
+          ],
+          "text": "Spain",
+          "kind": "country",
+          "t": 1.3
+        }
+      ],
+      "from": 0,
+      "to": 113,
+      "start_s": 0,
+      "end_s": 3.7666666666666666
+    },
+    {
+      "id": "s2",
+      "kind": "corridor",
+      "objective": "The road from Llívia to Puigcerdà drawn through the French communes of Ur and Bourg-Madame",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          1.954351315,
+          42.44812052
+        ],
+        "z": 12.5
+      },
+      "tag": "A French corridor, about 1.6 km wide",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "llivia",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.35,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "ur",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.18,
+          "keep": true,
+          "t": 0.2
+        },
+        {
+          "k": "fill",
+          "geo": "bourgMadame",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.18,
+          "keep": true,
+          "t": 0.2
+        },
+        {
+          "k": "line",
+          "geo": "corridorRoute",
+          "color": "#FFD23F",
+          "width": 7,
+          "d": 2.4,
+          "t": 0.5,
+          "arrow": true
+        },
+        {
+          "k": "label",
+          "at": [
+            1.98083333,
+            42.46444444
+          ],
+          "text": "Llívia",
+          "kind": "zone",
+          "dy": -44,
+          "t": 0.5
+        },
+        {
+          "k": "label",
+          "at": [
+            1.9278693,
+            42.4317966
+          ],
+          "text": "Puigcerdà",
+          "kind": "place",
+          "dy": 40,
+          "t": 1.4
+        },
+        {
+          "k": "label",
+          "at": [
+            1.93816735,
+            42.4594965
+          ],
+          "text": "Ur (France)",
+          "kind": "place",
+          "dy": -36,
+          "t": 1
+        },
+        {
+          "k": "label",
+          "at": [
+            1.96066695,
+            42.437978349999995
+          ],
+          "text": "Bourg-Madame (France)",
+          "kind": "place",
+          "dy": 36,
+          "t": 1.2
+        }
+      ],
+      "from": 113,
+      "to": 247,
+      "start_s": 3.7666666666666666,
+      "end_s": 8.233333333333333
+    },
+    {
+      "id": "s3",
+      "kind": "payoff",
+      "objective": "Camera closes on Llívia and the word 'town, not a village'",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          1.98,
+          42.468
+        ],
+        "z": 12.7
+      },
+      "tag": "Treaty of the Pyrenees, 1659",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "llivia",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.45,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            1.98083333,
+            42.46444444
+          ],
+          "text": "A town, not a village",
+          "kind": "zone",
+          "dy": -6,
+          "t": 0.5
+        },
+        {
+          "k": "label",
+          "at": [
+            2.03,
+            42.5
+          ],
+          "text": "France",
+          "kind": "country",
+          "t": 0.9
+        },
+        {
+          "k": "label",
+          "at": [
+            1.93,
+            42.488
+          ],
+          "text": "France",
+          "kind": "country",
+          "t": 1
+        }
+      ],
+      "from": 247,
+      "to": 410,
+      "start_s": 8.233333333333333,
+      "end_s": 13.666666666666666
+    },
+    {
+      "id": "s4",
+      "kind": "maps",
+      "objective": "Pull out to the whole enclave, with the maps tag",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          1.965,
+          42.452
+        ],
+        "z": 11.8
+      },
+      "tag": "The maps were not accurate",
+      "overlays": [
+        {
+          "k": "point",
+          "at": [
+            1.98083333,
+            42.46444444
+          ],
+          "color": "#E5484D",
+          "pulse": true,
+          "t": 0.4
+        },
+        {
+          "k": "label",
+          "at": [
+            1.99,
+            42.525
+          ],
+          "text": "France",
+          "kind": "country",
+          "t": 0.6
+        },
+        {
+          "k": "label",
+          "at": [
+            2.055,
+            42.462
+          ],
+          "text": "France",
+          "kind": "country",
+          "t": 0.8
+        }
+      ],
+      "from": 410,
+      "to": 544,
+      "start_s": 13.666666666666666,
+      "end_s": 18.133333333333333
+    },
+    {
+      "id": "s5",
+      "kind": "franco",
+      "objective": "The road drawn again with the pass requirement",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          1.954351315,
+          42.44812052
+        ],
+        "z": 12.3
+      },
+      "tag": "Franco era: special passes",
+      "overlays": [
+        {
+          "k": "line",
+          "geo": "corridorRoute",
+          "color": "#FFD23F",
+          "width": 7,
+          "d": 1.8,
+          "t": 0.3,
+          "arrow": true
+        },
+        {
+          "k": "label",
+          "at": [
+            1.941671,
+            42.439677
+          ],
+          "text": "Special pass needed",
+          "kind": "place",
+          "dy": -40,
+          "t": 0.9
+        },
+        {
+          "k": "label",
+          "at": [
+            1.98083333,
+            42.46444444
+          ],
+          "text": "Llívia",
+          "kind": "zone",
+          "dy": -44,
+          "t": 0.4
+        },
+        {
+          "k": "label",
+          "at": [
+            1.9278693,
+            42.4317966
+          ],
+          "text": "Puigcerdà",
+          "kind": "place",
+          "dy": 40,
+          "t": 0.6
+        }
+      ],
+      "from": 544,
+      "to": 659,
+      "start_s": 18.133333333333333,
+      "end_s": 21.966666666666665
+    },
+    {
+      "id": "s6",
+      "kind": "signs",
+      "objective": "The same road, highlighted, with the stop-signs tag",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          1.954351315,
+          42.44812052
+        ],
+        "z": 12.7
+      },
+      "tag": "1980s: the war of the stop signs",
+      "overlays": [
+        {
+          "k": "line",
+          "geo": "corridorRoute",
+          "color": "#E5484D",
+          "width": 9,
+          "d": 1.4,
+          "t": 0.3
+        },
+        {
+          "k": "label",
+          "at": [
+            1.941671,
+            42.439677
+          ],
+          "text": "Stop signs removed overnight",
+          "kind": "place",
+          "dy": -40,
+          "t": 0.9
+        }
+      ],
+      "from": 659,
+      "to": 774,
+      "start_s": 21.966666666666665,
+      "end_s": 25.8
+    },
+    {
+      "id": "s7",
+      "kind": "open",
+      "objective": "The road in the route colour again with no formal borders",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          1.954351315,
+          42.44812052
+        ],
+        "z": 12.3
+      },
+      "tag": "Since 1995: no formal borders",
+      "overlays": [
+        {
+          "k": "line",
+          "geo": "corridorRoute",
+          "color": "#FFD23F",
+          "width": 7,
+          "d": 1.6,
+          "t": 0.3,
+          "arrow": true
+        },
+        {
+          "k": "label",
+          "at": [
+            1.941671,
+            42.439677
+          ],
+          "text": "No formal borders",
+          "kind": "place",
+          "dy": -40,
+          "t": 0.9
+        }
+      ],
+      "from": 774,
+      "to": 920,
+      "start_s": 25.8,
+      "end_s": 30.666666666666668
+    },
+    {
+      "id": "s8",
+      "kind": "close",
+      "objective": "Pull back to the whole enclave, then the question",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          1.965,
+          42.452
+        ],
+        "z": 11.6
+      },
+      "tag": "Would you have called it a village?",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "llivia",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            1.99,
+            42.54
+          ],
+          "text": "France",
+          "kind": "country",
+          "t": 0.5
+        },
+        {
+          "k": "label",
+          "at": [
+            2.07,
+            42.46
+          ],
+          "text": "France",
+          "kind": "country",
+          "t": 0.7
+        },
+        {
+          "k": "label",
+          "at": [
+            1.9,
+            42.39
+          ],
+          "text": "Spain",
+          "kind": "country",
+          "t": 0.9
+        }
+      ],
+      "from": 920,
+      "to": 976,
+      "start_s": 30.666666666666668,
+      "end_s": 32.53333333333333
+    }
+  ],
+  "captions": [
+    {
+      "text": "This Spanish town is surrounded",
+      "from": 0,
+      "to": 63,
+      "words": [
+        {
+          "text": "This",
+          "from": 0
+        },
+        {
+          "text": "Spanish",
+          "from": 14
+        },
+        {
+          "text": "town",
+          "from": 24
+        },
+        {
+          "text": "is",
+          "from": 40
+        },
+        {
+          "text": "surrounded",
+          "from": 51
+        }
+      ]
+    },
+    {
+      "text": "by France",
+      "from": 63,
+      "to": 92,
+      "words": [
+        {
+          "text": "by",
+          "from": 63
+        },
+        {
+          "text": "France",
+          "from": 80
+        }
+      ]
+    },
+    {
+      "text": "A French corridor about a",
+      "from": 113,
+      "to": 157,
+      "words": [
+        {
+          "text": "A",
+          "from": 113
+        },
+        {
+          "text": "French",
+          "from": 115
+        },
+        {
+          "text": "corridor",
+          "from": 123
+        },
+        {
+          "text": "about",
+          "from": 136
+        },
+        {
+          "text": "a",
+          "from": 154
+        }
+      ]
+    },
+    {
+      "text": "mile wide cuts it off",
+      "from": 157,
+      "to": 205,
+      "words": [
+        {
+          "text": "mile",
+          "from": 157
+        },
+        {
+          "text": "wide",
+          "from": 164
+        },
+        {
+          "text": "cuts",
+          "from": 184
+        },
+        {
+          "text": "it",
+          "from": 193
+        },
+        {
+          "text": "off",
+          "from": 200
+        }
+      ]
+    },
+    {
+      "text": "from Spain",
+      "from": 205,
+      "to": 225,
+      "words": [
+        {
+          "text": "from",
+          "from": 205
+        },
+        {
+          "text": "Spain",
+          "from": 212
+        }
+      ]
+    },
+    {
+      "text": "The 1659 treaty gave France",
+      "from": 247,
+      "to": 313,
+      "words": [
+        {
+          "text": "The",
+          "from": 247
+        },
+        {
+          "text": "1659",
+          "from": 248
+        },
+        {
+          "text": "treaty",
+          "from": 275
+        },
+        {
+          "text": "gave",
+          "from": 289
+        },
+        {
+          "text": "France",
+          "from": 303
+        }
+      ]
+    },
+    {
+      "text": "only villages",
+      "from": 313,
+      "to": 340,
+      "words": [
+        {
+          "text": "only",
+          "from": 313
+        },
+        {
+          "text": "villages",
+          "from": 328
+        }
+      ]
+    },
+    {
+      "text": "and Llívia was a town",
+      "from": 356,
+      "to": 400,
+      "words": [
+        {
+          "text": "and",
+          "from": 356
+        },
+        {
+          "text": "Llívia",
+          "from": 362
+        },
+        {
+          "text": "was",
+          "from": 370
+        },
+        {
+          "text": "a",
+          "from": 384
+        },
+        {
+          "text": "town",
+          "from": 386
+        }
+      ]
+    },
+    {
+      "text": "At first",
+      "from": 410,
+      "to": 430,
+      "words": [
+        {
+          "text": "At",
+          "from": 410
+        },
+        {
+          "text": "first",
+          "from": 419
+        }
+      ]
+    },
+    {
+      "text": "it was not obvious that",
+      "from": 439,
+      "to": 479,
+      "words": [
+        {
+          "text": "it",
+          "from": 439
+        },
+        {
+          "text": "was",
+          "from": 443
+        },
+        {
+          "text": "not",
+          "from": 448
+        },
+        {
+          "text": "obvious",
+          "from": 454
+        },
+        {
+          "text": "that",
+          "from": 469
+        }
+      ]
+    },
+    {
+      "text": "Llívia would be an enclave",
+      "from": 479,
+      "to": 515,
+      "words": [
+        {
+          "text": "Llívia",
+          "from": 479
+        },
+        {
+          "text": "would",
+          "from": 487
+        },
+        {
+          "text": "be",
+          "from": 496
+        },
+        {
+          "text": "an",
+          "from": 502
+        },
+        {
+          "text": "enclave",
+          "from": 505
+        }
+      ]
+    },
+    {
+      "text": "Under Franco",
+      "from": 544,
+      "to": 557,
+      "words": [
+        {
+          "text": "Under",
+          "from": 544
+        },
+        {
+          "text": "Franco",
+          "from": 544
+        }
+      ]
+    },
+    {
+      "text": "residents needed passes to cross",
+      "from": 568,
+      "to": 625,
+      "words": [
+        {
+          "text": "residents",
+          "from": 568
+        },
+        {
+          "text": "needed",
+          "from": 577
+        },
+        {
+          "text": "passes",
+          "from": 593
+        },
+        {
+          "text": "to",
+          "from": 605
+        },
+        {
+          "text": "cross",
+          "from": 617
+        }
+      ]
+    },
+    {
+      "text": "France",
+      "from": 625,
+      "to": 640,
+      "words": [
+        {
+          "text": "France",
+          "from": 625
+        }
+      ]
+    },
+    {
+      "text": "In the 1980s protesters removed",
+      "from": 659,
+      "to": 727,
+      "words": [
+        {
+          "text": "In",
+          "from": 659
+        },
+        {
+          "text": "the",
+          "from": 662
+        },
+        {
+          "text": "1980s",
+          "from": 664
+        },
+        {
+          "text": "protesters",
+          "from": 692
+        },
+        {
+          "text": "removed",
+          "from": 707
+        }
+      ]
+    },
+    {
+      "text": "French stop signs overnight Since",
+      "from": 727,
+      "to": 802,
+      "words": [
+        {
+          "text": "French",
+          "from": 727
+        },
+        {
+          "text": "stop",
+          "from": 743
+        },
+        {
+          "text": "signs",
+          "from": 752
+        },
+        {
+          "text": "overnight",
+          "from": 761
+        },
+        {
+          "text": "Since",
+          "from": 774
+        }
+      ]
+    },
+    {
+      "text": "1995",
+      "from": 802,
+      "to": 827,
+      "words": [
+        {
+          "text": "1995",
+          "from": 802
+        }
+      ]
+    },
+    {
+      "text": "there have been no formal",
+      "from": 845,
+      "to": 877,
+      "words": [
+        {
+          "text": "there",
+          "from": 845
+        },
+        {
+          "text": "have",
+          "from": 852
+        },
+        {
+          "text": "been",
+          "from": 856
+        },
+        {
+          "text": "no",
+          "from": 860
+        },
+        {
+          "text": "formal",
+          "from": 868
+        }
+      ]
+    },
+    {
+      "text": "borders",
+      "from": 877,
+      "to": 894,
+      "words": [
+        {
+          "text": "borders",
+          "from": 877
+        }
+      ]
+    },
+    {
+      "text": "Village or town",
+      "from": 920,
+      "to": 948,
+      "words": [
+        {
+          "text": "Village",
+          "from": 920
+        },
+        {
+          "text": "or",
+          "from": 920
+        },
+        {
+          "text": "town",
+          "from": 938
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 976,
+  "duration_s": 32.53333333333333
+}

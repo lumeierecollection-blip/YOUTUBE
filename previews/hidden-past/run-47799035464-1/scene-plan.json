@@ -1,0 +1,109 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-47799035464-1",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "This Spanish town is surrounded by France.",
+      "main_point": "Open on Llívia filled red inside the French communes around it",
+      "visual_objective": "Open on Llívia filled red inside the French communes around it",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "L1"
+      ],
+      "start_s": 0,
+      "end_s": 3.7666666666666666
+    },
+    {
+      "scene_id": "s2",
+      "narration": "A French corridor about a mile wide cuts it off from Spain.",
+      "main_point": "The road from Llívia to Puigcerdà drawn through the French communes of Ur and Bourg-Madame",
+      "visual_objective": "The road from Llívia to Puigcerdà drawn through the French communes of Ur and Bourg-Madame",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "L3"
+      ],
+      "start_s": 3.7666666666666666,
+      "end_s": 8.233333333333333
+    },
+    {
+      "scene_id": "s3",
+      "narration": "The 1659 treaty gave France only villages, and Llívia was a town.",
+      "main_point": "Camera closes on Llívia and the word 'town, not a village'",
+      "visual_objective": "Camera closes on Llívia and the word 'town, not a village'",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "L4"
+      ],
+      "start_s": 8.233333333333333,
+      "end_s": 13.666666666666666
+    },
+    {
+      "scene_id": "s4",
+      "narration": "At first, it was not obvious that Llívia would be an enclave.",
+      "main_point": "Pull out to the whole enclave, with the maps tag",
+      "visual_objective": "Pull out to the whole enclave, with the maps tag",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "L5"
+      ],
+      "start_s": 13.666666666666666,
+      "end_s": 18.133333333333333
+    },
+    {
+      "scene_id": "s5",
+      "narration": "Under Franco, residents needed passes to cross France.",
+      "main_point": "The road drawn again with the pass requirement",
+      "visual_objective": "The road drawn again with the pass requirement",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "L6"
+      ],
+      "start_s": 18.133333333333333,
+      "end_s": 21.966666666666665
+    },
+    {
+      "scene_id": "s6",
+      "narration": "In the 1980s, protesters removed French stop signs overnight.",
+      "main_point": "The same road, highlighted, with the stop-signs tag",
+      "visual_objective": "The same road, highlighted, with the stop-signs tag",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "L7"
+      ],
+      "start_s": 21.966666666666665,
+      "end_s": 25.8
+    },
+    {
+      "scene_id": "s7",
+      "narration": "Since 1995, there have been no formal borders.",
+      "main_point": "The road in the route colour again with no formal borders",
+      "visual_objective": "The road in the route colour again with no formal borders",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "L8"
+      ],
+      "start_s": 25.8,
+      "end_s": 30.666666666666668
+    },
+    {
+      "scene_id": "s8",
+      "narration": "Village or town?",
+      "main_point": "Pull back to the whole enclave, then the question",
+      "visual_objective": "Pull back to the whole enclave, then the question",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [],
+      "start_s": 30.666666666666668,
+      "end_s": 32.53333333333333
+    }
+  ]
+}
