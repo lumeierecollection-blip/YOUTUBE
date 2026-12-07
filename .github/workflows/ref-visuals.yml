@@ -1,0 +1,54 @@
+name: Reference visuals (download, measure, learn)
+
+# Push to refvis/** (or dispatch). Downloads each reference video listed in data/clone/visual-refs.txt (720p or below) with yt-dlp, makes shot lists, contact
+# sheets and per-shot keyframes (scripts/clone/shots.py), measures them (scripts/clone/learn-visuals.py), aggregates (scripts/clone/aggregate-learned.py)
+# and commits only the derived numbers (data/clone/learned, data/clone/visual-learnings.json) back to the branch. Frames, sheets and keyframes of third-party
+# videos go to a 1-day artifact only, never into Git. Holds no YouTube credentials. Never runs on main by schedule.
+on:
+  push:
+    branches: ["refvis/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ref-visuals
+  cancel-in-progress: false
+
+jobs:
+  visuals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg tesseract-ocr
+          pip install --quiet yt-dlp pillow numpy pytesseract
+      - name: Download, shot-list, measure
+        run: |
+          mkdir -p src shots
+          while read -r id; do
+            [ -z "$id" ] && continue
+            yt-dlp -q --no-warnings -f "bv*[height<=720]+ba/b[height<=720]" --merge-output-format mp4 -o "src/$id.%(ext)s" "https://www.youtube.com/watch?v=$id" || { echo "download failed $id"; continue; }
+            python scripts/clone/shots.py "$id" && python scripts/clone/learn-visuals.py "$id"
+            rm -rf "shots/$id/f" "src/$id.mp4"
+          done < data/clone/visual-refs.txt
+          python scripts/clone/aggregate-learned.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ref-visuals-${{ github.run_id }}
+          retention-days: 1
+          path: |
+            shots/**/sheet-*.jpg
+            shots/**/keyframes/*.jpg
+            data/clone/visual-learnings.json
+      - name: Commit derived numbers
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          git add data/clone/learned data/clone/visual-learnings.json
+          git diff --cached --quiet || { git commit -m "Reference visual measurements (run ${{ github.run_id }})"; git push; }
