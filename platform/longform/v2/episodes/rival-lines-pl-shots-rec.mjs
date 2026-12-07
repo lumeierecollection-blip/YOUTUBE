@@ -69,6 +69,7 @@ export const EPISODE = {
       scene: { type: "ixclip", bg: "plum", image: PH("ha-benrahma"), pos: "50% 70%", head: "The Match You Lost With All The Shots?", bold: "All The Shots", credit: `${PC("ha-benrahma")} · West Ham United, 7 May 2023` } },
   ],
   thumbs: [
+    {name: "thumb3-faceoff-shots", type: "ixface", bg: "red", items: [{k: "crest", src: "lf2/rival-lines/crest-everton.png", x: 90, y: 70, h: 470}, {k: "crest", src: "lf2/rival-lines/crest-westbrom.png", x: 1250, y: 60, h: 520}, {k: "word", text: "V", x: 860, y: 190, w: 200, size: 200, align: "center", color: "faceGold"}, {k: "word", text: "34", x: -80, y: 520, w: 800, size: 380, align: "center"}, {k: "word", text: "5", x: 1070, y: 520, w: 800, size: 380, align: "center", color: "faceGold"}, {k: "word", text: "The 5 won 1-0", x: 360, y: 905, w: 1200, size: 110, align: "center", color: "faceGold2", bg: "faceGold", rot: -2}]},
     {name: "thumb2-34-5", type: "ixvs", left: {n: 34, label: "Everton shots", tone: "away"}, right: {n: 5, label: "West Brom shots", tone: "red"}, tag: "Everton v West Brom", banner: "The 5 won 1-0"},
     {name: "thumb1-shots", type: "ixcollage", layout: "triptych", photos: [{src: PH("palmer-2024"), pos: "50% 0%"}, {src: PH("ha-benrahma"), pos: "50% 35%"}, {src: PH("ps-kane-2018-a"), pos: "50% 25%"}], tag: "More shots wins?", banner: "Only 50.2% of the time", credit: `${PC("palmer-2024")} · ${PC("ha-benrahma")} · ${PC("ps-kane-2018-a")}`},
   ],
