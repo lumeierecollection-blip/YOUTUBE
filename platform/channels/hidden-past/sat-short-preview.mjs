@@ -14,7 +14,7 @@ const channel = JSON.parse(readFileSync(join(here, "channel.json"), "utf8"));
 const UA = { "User-Agent": "HiddenPastPreview/1.0 (https://github.com/lumeierecollection-blip/YOUTUBE; evidence-led geography)" };
 const STYLE = "Calm, clear and serious, like a documentary narrator describing a map; short sentences, no long pauses";
 const CALIBRATION = "The report was published in March. It listed three findings. The first concerned the cost of the programme, which rose by a fifth over two years. The second looked at who paid for it, and the third asked whether anyone had checked.";
-const CREDIT = "Imagery: Sentinel-2 cloudless by EOX (CC BY 4.0). Boundaries and route: OpenStreetMap contributors (ODbL). Locator: Natural Earth (public domain); flags: Wikimedia Commons (public domain).";
+const CREDIT = "Imagery: Sentinel-2 by EOX (CC BY 4.0) · © OpenStreetMap contributors (ODbL) · Inset: Natural Earth, Wikimedia Commons (public domain)";
 const squash = (s) => String(s).replace(/\s+/g, " ").trim();
 
 async function get(url) {
