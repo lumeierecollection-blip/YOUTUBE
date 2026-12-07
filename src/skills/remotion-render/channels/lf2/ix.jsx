@@ -2,7 +2,7 @@
 // Measured grammar copied: three grounds (grey paper with grain; dark teal with a soft central glow and a faint grid; plum for footage windows), a camera that
 // keeps pushing in through every scene, serif type everywhere (centred title-case headline with one italic-bold word; small serif labels; small-caps axis titles),
 // tall glowing bars with a darker side face on a thin baseline, star-marker scatter plots with tiny serif name labels, black silhouette pictograms, callouts on
-// thin leader lines ("8.1% (left-handed)"), cut-out photos with a drop shadow, footage in shadowed windows. Their art, clips, crests and seal are NOT used:
+// thin leader lines ("8.1% (left-handed)"), cut-out photos with a drop shadow, footage in shadowed windows. Their art and clips are NOT used (owner decision 2026-12-07: club crests ARE used on thumbnails, as non-free logos for identification only, see crest-credits.json):
 // our data, Commons/Pixabay pictures, our own drawing. Colours: config/longform-v2.json rival-lines.ix (scenes name tones: home, away, draw, accent, red).
 import React from "react";
 import { AbsoluteFill, Img, OffthreadVideo, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
@@ -338,6 +338,29 @@ export function IxThumbSlip({ t, slip, cut, tag, credit }) {
   </AbsoluteFill>;
 }
 
+/** Face-off thumbnail, taken from the Football Realm references (Mourinho / Mbappe "HE KNEW", Ronaldo "Not a Striker"): a dark saturated vignette, two big subjects close and overlapping,
+ * a crest where the reference has the shirt badge, and one or two huge italic words. items, drawn in order: { k: "img", src, x, y, w, h, pos, flip } (a photo cut-out or a cropped photo),
+ * { k: "crest", src, x, y, h } (club crest, identification only), { k: "word", text, x, y, size, color, bg, rot, align }. bg: "red" or "gold". */
+export function IxThumbFace({ t, bg = "red", items = [], credit }) {
+  const c = t.ix, hi = bg === "gold" ? c.faceGold : c.faceHi, lo = bg === "gold" ? c.faceGold2 : c.faceLo, col = (v) => (v && c[v]) || v; // colour names in a spec (faceGold, faceGold2, faceHi) resolve to config values
+  return <AbsoluteFill style={{ background: `radial-gradient(75% 95% at 50% 42%, ${hi} 0%, ${lo} 100%)` }}>
+    <Fonts />
+    <svg width="1920" height="1080" style={{ position: "absolute", inset: 0, opacity: 0.32, mixBlendMode: "overlay" }}>
+      <filter id="fsm"><feTurbulence type="fractalNoise" baseFrequency="0.0045 0.009" numOctaves="4" seed="11" /><feColorMatrix type="saturate" values="0" /></filter><rect width="1920" height="1080" filter="url(#fsm)" />
+    </svg>
+    {items.map((it, i) => {
+      if (it.k === "word") return <div key={i} style={{ position: "absolute", left: it.x, top: it.y, width: it.w, textAlign: it.align || "left", transform: `rotate(${it.rot || 0}deg)`, fontFamily: F.cond, fontWeight: 900, fontStyle: "italic", fontSize: it.size || 200, lineHeight: 0.95, color: col(it.color) || "#fff", background: col(it.bg), padding: it.bg ? "0 26px" : 0, textTransform: "uppercase", letterSpacing: "-0.01em", whiteSpace: "nowrap", textShadow: it.bg ? "none" : "0 10px 0 rgba(0,0,0,0.38), 0 0 40px rgba(0,0,0,0.45)", zIndex: 4 }}>{it.text}</div>;
+      const crest = it.k === "crest";
+      return <div key={i} style={{ position: "absolute", left: it.x, top: it.y, width: it.w || "auto", height: it.h, overflow: it.w ? "hidden" : "visible", zIndex: crest ? 5 : 2, transform: it.flip ? "scaleX(-1)" : undefined }}>
+        <Img src={src(it.src)} style={{ height: it.w ? "100%" : it.h, width: it.w ? "100%" : "auto", objectFit: it.w ? "cover" : undefined, objectPosition: it.pos || "50% 0%", filter: crest ? "drop-shadow(0 14px 26px rgba(0,0,0,0.6))" : "drop-shadow(0 20px 34px rgba(0,0,0,0.55)) saturate(1.2) contrast(1.06)" }} />
+      </div>;
+    })}
+    <AbsoluteFill style={{ background: "radial-gradient(85% 90% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%)", zIndex: 3, pointerEvents: "none" }} />
+    <Mark />
+    <Credit text={credit} />
+  </AbsoluteFill>;
+}
+
 /** Real licensed photos cut into slanted cells with white delimiters. Layouts follow the grid ideas of pH-7/Thumbnails-Maker (MIT): "triptych" (three columns) and "hero" (one big photo plus two stacked). photos: [{ src, pos }]. */
 export function IxThumbCollage({ t, layout = "triptych", photos, tag, banner, credit }) {
   const c = t.ix, g = 9, sl = 120;
@@ -362,4 +385,4 @@ export function IxThumbCollage({ t, layout = "triptych", photos, tag, banner, cr
 }
 
 
-export const IX = { ixtable: IxTableThumb, ixcollage: IxThumbCollage, ixthumb: IxThumb, ixvs: IxThumbVersus, ixboard: IxThumbBoard, ixslip: IxThumbSlip, ixtitle: IxTitle, ixstat: IxStat, ixline: IxLine, ixbars: IxBars, ixscatter: IxScatter, ixdots: IxDots, ixcard: IxCard, ixclip: IxClip, ixquote: IxQuote };
+export const IX = { ixtable: IxTableThumb, ixcollage: IxThumbCollage, ixface: IxThumbFace, ixthumb: IxThumb, ixvs: IxThumbVersus, ixboard: IxThumbBoard, ixslip: IxThumbSlip, ixtitle: IxTitle, ixstat: IxStat, ixline: IxLine, ixbars: IxBars, ixscatter: IxScatter, ixdots: IxDots, ixcard: IxCard, ixclip: IxClip, ixquote: IxQuote };
