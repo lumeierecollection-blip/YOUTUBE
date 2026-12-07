@@ -14,6 +14,8 @@ export const GEO = JSON.parse(readFileSync(join(here, "../../../data/geo/phase-b
 // European exclave stories (Llívia): geometry from scripts/phase-b/build-hp-geo-eu.mjs, locator outlines and flags from scripts/phase-b/build-hp-locator-eu.mjs.
 const GEO_EU = JSON.parse(readFileSync(join(here, "../../../data/geo/phase-b/hp-geo-eu.json"), "utf8"));
 const LOC_EU = JSON.parse(readFileSync(join(here, "../../../data/geo/phase-b/hp-locator-eu.json"), "utf8"));
+// Büsingen: geometry from scripts/phase-b/build-hp-geo-busingen.mjs.
+const GEO_BU = JSON.parse(readFileSync(join(here, "../../../data/geo/phase-b/hp-geo-busingen.json"), "utf8"));
 
 // Overlay colours come from config/hp-geo-palette.json (the same family the long-form GeoMap uses: zone red, white guide lines).
 const LOC = JSON.parse(readFileSync(join(here, "../../../data/geo/phase-b/hp-locator.json"), "utf8"));
@@ -195,14 +197,77 @@ const LL_META = {
   tags: ["Llívia", "exclave", "Spain", "France", "Cerdanya", "Treaty of the Pyrenees", "border", "Hidden Past"],
 };
 
+// ---------------------------------------------------------------- Büsingen am Hochrhein
+// Script order follows the Point Roberts retention read, as for Llívia: line 1 is the hook's payoff-as-question (the 1918 vote), line 2 shows the proof on the map, line 3 is the answer, then one escalating fact per line.
+const BU_SRC = { id: "wiki-busingen", url: "https://en.wikipedia.org/wiki/B%C3%BCsingen_am_Hochrhein", api: "Büsingen am Hochrhein" };
+const BU = GEO_BU.coords["Büsingen am Hochrhein"], GAIL = GEO_BU.coords["Gailingen am Hochrhein"], SCH = GEO_BU.coords["Schaffhausen"];
+const BU_RING = GEO_BU.busingen.geometry.coordinates[0];
+const BU_STRIP = GEO_BU.strip.route, BU_MID = BU_STRIP[Math.floor(BU_STRIP.length / 2)];
+const BU_CENTRE = [(BU[0] + GAIL[0]) / 2, (BU[1] + GAIL[1]) / 2];
+const DOR = featMid(GEO_BU.dorflingen);
+const bu = (id, text, ...m) => claim(BU_SRC, id, text, m);
+const BU_CLAIMS = [
+  bu("B1", "Büsingen is an exclave of Germany, entirely surrounded by the Swiss cantons of Schaffhausen, Zürich, and Thurgau.", "It is an exclave of Germany and Baden-Württemberg, and an enclave of Switzerland, entirely surrounded by the Swiss cantons of Schaffhausen, Zürich, and Thurgau"),
+  bu("B2", "Büsingen is separated from the rest of Germany by a narrow strip of land, at its narrowest about 680 m wide, containing the Swiss village of Dörflingen.", "separated from the rest of Germany by a narrow strip of land (at its narrowest, about 680 m [2,230 ft] wide) containing the Swiss village of Dörflingen"),
+  bu("B3", "In 1918, after the First World War, a referendum was held in Büsingen in which 96% of voters voted to become part of Switzerland.", "In 1918, after the First World War, a referendum was held in Büsingen in which 96% of voters voted to become part of Switzerland"),
+  bu("B4", "No land transfer took place, as Switzerland could not offer anything suitable in exchange.", "no land transfer took place as Switzerland could not offer anything suitable in exchange"),
+  bu("B5", "Büsingen has remained an exclave of Germany ever since.", "Büsingen has remained an exclave of Germany ever since"),
+  bu("B6", "Büsingen is the only German village in which people pay mostly with Swiss francs, although officially the euro is legal tender as throughout Germany.", "the only German village in which people pay mostly with Swiss francs", "officially the euro is legal tender as throughout Germany"),
+  bu("B7", "The cantonal police of Schaffhausen are permitted to arrest people in Büsingen and bring them into Switzerland.", "the cantonal police of Schaffhausen are permitted to arrest people in Büsingen and bring them into Switzerland"),
+  bu("B8", "Büsingen's border with Switzerland is 17.141 kilometres long and is marked by 123 stones.", "Its border with Switzerland is 17.141 kilometres (10.651 mi) long and is marked by 123 stones"),
+  bu("B9", "Büsingen has a population of about 1,548 inhabitants.", "with a population of about 1,548 inhabitants"),
+];
+const BU_SLOTS = [
+  { id: "hook", scene: 0, variants: [V("In 1918, ninety-six percent of voters in this German village voted to join Switzerland.", ["B3"]), V("In 1918, this German village voted to join Switzerland.", ["B3"])] },
+  { id: "surrounded", scene: 1, variants: [V("Today it is still German, surrounded by the Swiss cantons of Schaffhausen, Zürich and Thurgau.", ["B1", "B5"]), V("Today it is still German, and surrounded by Switzerland.", ["B1", "B5"])] },
+  { id: "payoff", scene: 2, variants: [V("No land moved, because Switzerland could not offer anything suitable in exchange.", ["B4"]), V("Switzerland could not offer anything suitable in exchange.", ["B4"])] },
+  { id: "strip", scene: 3, optional: true, variants: [V("A Swiss strip, at its narrowest about 680 meters wide, separates it from the rest of Germany.", ["B2"]), V("A Swiss strip about 680 meters wide separates it from Germany.", ["B2"])] },
+  { id: "francs", scene: 4, variants: [V("People there pay mostly in Swiss francs, although the euro is legal tender.", ["B6"]), V("People there mostly pay in Swiss francs.", ["B6"])] },
+  { id: "police", scene: 5, variants: [V("Police from the Swiss canton of Schaffhausen may arrest people there and bring them into Switzerland.", ["B7"]), V("Swiss police may arrest people there.", ["B7"])] },
+  { id: "border", scene: 6, variants: [V("Its border with Switzerland is seventeen kilometers long and marked by one hundred twenty-three stones.", ["B8"]), V("Its border is marked by one hundred twenty-three stones.", ["B8"])] },
+  { id: "pop", scene: 7, optional: true, variants: [V("About one thousand five hundred forty-eight people live there.", ["B9"])] },
+  { id: "cta", scene: 8, ...NR, variants: [V("Would you have voted to join Switzerland?"), V("Would you have joined Switzerland?")] },
+];
+const BU_PLACE = (at, text, t, dy = 36) => ({ k: "label", at, text, kind: "place", dy, t });
+const BU_CH = (lon, lat, t) => ({ k: "label", at: [lon, lat], text: "Switzerland", kind: "country", t });
+const BU_SCENES = [
+  { kind: "hook", objective: "Open on Büsingen filled red inside Switzerland", background: "satellite imagery", cam: { at: [BU[0], BU[1]], z: 12.5 }, tag: "A German village inside Switzerland",
+    overlays: [{ k: "fill", geo: "busingen", color: C.zone, outline: C.guide, opacity: 0.5, keep: true, t: 0.3 }, { k: "label", at: BU, text: "Büsingen", kind: "zone", dy: -4, t: 0.5, keep: false }, BU_CH(BU[0] - 0.02, BU[1] - 0.025, 0.9), BU_CH(BU[0] + 0.02, BU[1] - 0.02, 1.2)] },
+  { kind: "surrounded", objective: "Büsingen stays filled while the surrounding Swiss land is labelled", background: "satellite imagery", cam: { at: [BU[0], BU[1]], z: 12.2 }, tag: "Surrounded by Schaffhausen, Zürich and Thurgau",
+    overlays: [{ k: "fill", geo: "busingen", color: C.zone, outline: C.guide, opacity: 0.45, keep: true, t: 0.1 }, { k: "label", at: BU, text: "Büsingen (Germany)", kind: "zone", dy: -4, t: 0.4 }, BU_CH(BU[0] - 0.03, BU[1] - 0.03, 0.7), BU_CH(BU[0] + 0.03, BU[1] - 0.025, 0.9)] },
+  { kind: "payoff", objective: "The 1918 vote as a figure over Büsingen", background: "satellite imagery", cam: { at: [BU[0], BU[1]], z: 12.8 }, tag: "1918: the referendum",
+    overlays: [{ k: "fill", geo: "busingen", color: C.zone, outline: C.guide, opacity: 0.4, keep: true, t: 0.1 }],
+    stat: { color: C.zone, t: 0.5, rows: [{ value: "96%", label: "of voters voted to become part of Switzerland, 1918", bar: 0.96 }], source: "Source: Wikipedia, Büsingen am Hochrhein" } },
+  { kind: "strip", objective: "The road from Büsingen to Gailingen through the Swiss strip containing Dörflingen", background: "satellite imagery", cam: { at: BU_CENTRE, z: 12.0 }, tag: "A Swiss strip, about 680 m wide at its narrowest",
+    overlays: [{ k: "fill", geo: "busingen", color: C.zone, outline: C.guide, opacity: 0.35, keep: true, t: 0.1 }, { k: "fill", geo: "dorflingen", color: C.water, outline: C.guide, opacity: 0.18, keep: true, t: 0.2 },
+      { k: "line", geo: "stripRoute", color: C.route, width: 7, d: 2.4, t: 0.5, arrow: true }, { k: "label", at: BU, text: "Büsingen", kind: "zone", dy: -44, t: 0.5 }, BU_PLACE(GAIL, "Gailingen (Germany)", 1.4, 40), BU_PLACE(DOR, "Dörflingen (Switzerland)", 1.0, -30)] },
+  { kind: "francs", objective: "Büsingen with the currency label", background: "satellite imagery", cam: { at: [BU[0], BU[1]], z: 12.9 }, tag: "Euro legal, Swiss francs used",
+    overlays: [{ k: "fill", geo: "busingen", color: C.zone, outline: C.guide, opacity: 0.4, keep: true, t: 0.1 }, { k: "label", at: BU, text: "Mostly paid in Swiss francs", kind: "zone", dy: -6, t: 0.5 }] },
+  { kind: "police", objective: "A line from Schaffhausen to Büsingen with the police tag", background: "satellite imagery", cam: { at: [(BU[0] + SCH[0]) / 2, (BU[1] + SCH[1]) / 2], z: 12.4 }, tag: "Schaffhausen police may arrest here",
+    overlays: [{ k: "fill", geo: "busingen", color: C.zone, outline: C.guide, opacity: 0.4, keep: true, t: 0.1 }, { k: "point", at: SCH, color: C.route, pulse: true, t: 0.4 }, BU_PLACE(SCH, "Schaffhausen", 0.5, 40), { k: "line", coords: [SCH, BU], color: C.route, width: 6, dash: [2, 1.6], d: 1.4, t: 0.8, casing: false }, { k: "label", at: BU, text: "Büsingen", kind: "zone", dy: -44, t: 0.6 }] },
+  { kind: "border", objective: "The whole municipal boundary drawn as a dashed line", background: "satellite imagery", cam: { at: [BU[0], BU[1]], z: 12.6 }, tag: "123 border stones",
+    overlays: [{ k: "line", coords: BU_RING, color: C.guide, width: 6, dash: [3, 2], d: 2.4, t: 0.3, casing: false }, { k: "label", at: BU, text: "17 km of border", kind: "zone", dy: -6, t: 1.0 }] },
+  { kind: "pop", objective: "Population figure over Büsingen", background: "satellite imagery", cam: { at: [BU[0], BU[1]], z: 12.7 }, tag: "Büsingen today",
+    overlays: [{ k: "fill", geo: "busingen", color: C.zone, outline: C.guide, opacity: 0.4, keep: true, t: 0.1 }],
+    stat: { color: C.zone, t: 0.5, rows: [{ value: "1,548", label: "inhabitants, about" }], source: "Source: Wikipedia, Büsingen am Hochrhein" } },
+  { kind: "close", objective: "Pull back to the whole enclave, then the question", background: "satellite imagery", cam: { at: [BU[0], BU[1]], z: 11.7 }, tag: "Would you have voted to join Switzerland?",
+    overlays: [{ k: "fill", geo: "busingen", color: C.zone, outline: C.guide, opacity: 0.4, keep: true, t: 0.1 }, BU_CH(BU[0] - 0.06, BU[1] - 0.045, 0.6), BU_CH(BU[0] + 0.06, BU[1] - 0.04, 0.8)] },
+];
+const BU_META = {
+  title: "96% of This German Village Voted to Join Switzerland. Why Didn't It? #Shorts",
+  description: "In 1918, after the First World War, a referendum was held in Büsingen in which 96% of voters voted to become part of Switzerland. No land transfer took place, as Switzerland could not offer anything suitable in exchange, and Büsingen has remained an exclave of Germany ever since.\n\nSource: https://en.wikipedia.org/wiki/B%C3%BCsingen_am_Hochrhein (secondary summary).\nImagery: Sentinel-2 cloudless by EOX (CC BY 4.0). Boundaries and route: © OpenStreetMap contributors (ODbL); the road shown is a computed route from Büsingen to Gailingen, about 3 miles. Locator outlines: Natural Earth (public domain); flags: Wikimedia Commons.\n\n#Shorts #geography #maps #HiddenPast",
+  tags: ["Büsingen", "Büsingen am Hochrhein", "exclave", "Germany", "Switzerland", "Schaffhausen", "1918 referendum", "border", "Hidden Past"],
+};
+
 // Locator inset content: which country, where in it, and the neighbour. Outlines and flags are fetched data (hp-locator.json), the marker is the article's own coordinate.
 const locator = (marker, place) => ({ countries: LOC.countries, flagData: LOC.flags, flags: ["United States", "Canada"], labels: [{ text: "United States", at: [-100, 39] }, { text: "Canada", at: [-100, 53] }], marker, place });
 
-const locatorEu = (marker, place, flags, roles) => ({ countries: LOC_EU.countries, flagData: LOC_EU.flags, bbox: [-11, 36, 21, 51.5], roles, flags, labels: [{ text: "Spain", at: [-3.5, 40] }, { text: "France", at: [2.4, 47.2] }], marker, place });
+const locatorEu = (marker, place, flags, roles, view = {}) => ({ countries: LOC_EU.countries, flagData: LOC_EU.flags, bbox: view.bbox || [-11, 36, 21, 51.5], roles, flags, labels: view.labels || [{ text: "Spain", at: [-3.5, 40] }, { text: "France", at: [2.4, 47.2] }], marker, place });
 
 export const STORIES = {
   "northwest-angle": { topic: "The Northwest Angle: how a map error left part of Minnesota above the 49th parallel", sources: { wi: NWA_SRC }, claims: NWA_CLAIMS, slots: NWA_SLOTS, scenes: NWA_SCENES, meta: NWA_META, locator: locator(NW, "Northwest Angle, Minnesota"), sourceTag: "Wikipedia: the only place in the contiguous United States north of the 49th parallel, excluding surveying errors." },
   llivia: { topic: "Llívia: the Spanish town surrounded by France", sources: { wi: LL_SRC }, claims: LL_CLAIMS, slots: LL_SLOTS, scenes: LL_SCENES, meta: LL_META, locator: locatorEu(LL, "Llívia, Spain", ["Spain", "France"], { Spain: "home", France: "neighbor" }), sourceTag: "Source: Wikipedia, Llívia. Road shown: computed route to Puigcerdà, about 4 miles." },
+  busingen: { topic: "Büsingen: the German village that voted to join Switzerland", sources: { wi: BU_SRC }, claims: BU_CLAIMS, slots: BU_SLOTS, scenes: BU_SCENES, meta: BU_META, locator: locatorEu(BU, "Büsingen, Germany", ["Germany", "Switzerland"], { Germany: "home", Switzerland: "neighbor" }, { bbox: [3.5, 44.5, 15.5, 54.5], labels: [{ text: "Germany", at: [10.3, 51.2] }, { text: "Switzerland", at: [8.2, 46.8] }] }), sourceTag: "Source: Wikipedia, Büsingen am Hochrhein. Road shown: computed route to Gailingen, about 3 miles." },
   "point-roberts": { topic: "Point Roberts: the US town reached only through Canada", sources: { wi: PR_SRC }, claims: PR_CLAIMS, slots: PR_SLOTS, scenes: PR_SCENES, meta: PR_META, locator: locator(PRC, "Point Roberts, Washington"), sourceTag: "Source: Wikipedia, Point Roberts, Washington. Road shown: computed route, about 26 miles." },
 };
-export const GEO_PROPS = { ...GEO, llivia: GEO_EU.llivia, ur: GEO_EU.ur, bourgMadame: GEO_EU.bourgMadame, corridorRoute: GEO_EU.corridor.route, lakeRing: GEO.lake.geometry.coordinates[0], routeCoords: GEO.route.coords };
+export const GEO_PROPS = { ...GEO, busingen: GEO_BU.busingen, dorflingen: GEO_BU.dorflingen, stripRoute: GEO_BU.strip.route, llivia: GEO_EU.llivia, ur: GEO_EU.ur, bourgMadame: GEO_EU.bourgMadame, corridorRoute: GEO_EU.corridor.route, lakeRing: GEO.lake.geometry.coordinates[0], routeCoords: GEO.route.coords };
