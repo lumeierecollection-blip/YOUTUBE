@@ -236,7 +236,7 @@ export function IxThumb({ t, headline, bold, aside, cut, credit, arrow, asideAt 
       {(() => { const ang = Math.atan2(a.y2 - my, a.x2 - mx), L = 50, s = 0.55; return <path d={`M${a.x2 - L * Math.cos(ang - s)} ${a.y2 - L * Math.sin(ang - s)} L${a.x2} ${a.y2} L${a.x2 - L * Math.cos(ang + s)} ${a.y2 - L * Math.sin(ang + s)}`} fill="none" stroke={c.arrow} strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" />; })()}
     </svg>}
     {aside && <div style={{ position: "absolute", left: asideAt.x, top: asideAt.y, fontFamily: SERIF, fontSize: 52, color: c.ink }}>{aside}</div>}
-    {credit && <div style={{ position: "absolute", right: 14, bottom: 8, fontFamily: F.sans, fontSize: 15, color: "rgba(0,0,0,0.45)" }}>{credit}</div>}
+    {credit && <div style={{ position: "absolute", right: 140, bottom: 10, fontFamily: F.sans, fontSize: 15, color: "rgba(0,0,0,0.45)" }}>{credit}</div>}
   </AbsoluteFill>;
 }
 
@@ -268,7 +268,7 @@ export function IxTableThumb({ t, rows, light, bold, arrows = [] }) {
  * Colours come from config/longform-v2.json rival-lines.ix (pitch, pitch2, led, amber, slip, club). */
 const Mark = () => <div style={{ position: "absolute", left: 40, top: 26, fontFamily: SERIF, fontWeight: 800, fontSize: 60, color: "#fff", opacity: 0.9, zIndex: 5 }}>r</div>;
 const Tag = ({ x, y, text, bg = "#fff", fg = "#101214", size = 66, rot = -3 }) => <div style={{ position: "absolute", left: x, top: y, transform: `rotate(${rot}deg) skewX(-8deg)`, transformOrigin: "left top", background: bg, color: fg, fontFamily: F.cond, fontWeight: 900, fontSize: size, lineHeight: 1, padding: `${Math.round(size * 0.16)}px ${Math.round(size * 0.4)}px`, letterSpacing: "0.01em", boxShadow: "0 9px 0 rgba(0,0,0,0.35)", textTransform: "uppercase", whiteSpace: "nowrap", zIndex: 4 }}>{text}</div>;
-const Credit = ({ text }) => text ? <div style={{ position: "absolute", right: 14, bottom: 8, fontFamily: F.sans, fontSize: 15, color: "rgba(255,255,255,0.6)", zIndex: 5 }}>{text}</div> : null;
+const Credit = ({ text }) => text ? <div style={{ position: "absolute", right: 140, bottom: 10, fontFamily: F.sans, fontSize: 15, color: "rgba(255,255,255,0.6)", zIndex: 5 }}>{text}</div> : null;
 const DotGrid = ({ n, cols, x, y, color, size = 46, gap = 14 }) => <>{Array.from({ length: n }, (_, i) => <div key={i} style={{ position: "absolute", left: x + (i % cols) * (size + gap), top: y + Math.floor(i / cols) * (size + gap), width: size, height: size, borderRadius: size, background: color, boxShadow: "0 6px 0 rgba(0,0,0,0.3), inset 0 -6px 0 rgba(0,0,0,0.18)" }} />)}</>;
 
 /** Two counts set against each other on a pitch: a giant number over a grid of dots, one dot per count. left/right: { n, label, tone }. */
