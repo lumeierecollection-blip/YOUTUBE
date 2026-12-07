@@ -195,10 +195,10 @@ export function IxCard({ t, bg = "teal", journal, title, authors, abstract, doi,
 }
 
 /** Footage in shadowed windows on the plum ground (their clip frames): one window, or two side by side when `video2` is given. Free-licence clips only. */
-export function IxClip({ t, bg = "plum", video, video2, image, ss = 0, credit, head, bold }) {
+export function IxClip({ t, bg = "plum", video, video2, image, ss = 0, credit, head, bold, pos = "50% 50%" }) {
   const f = useCurrentFrame(), a = ramp(f, 2, 20, expo), z = lerp(f, 0, 300, 1.0, 1.08, (x) => x);
   const win = (l, w, h, top) => ({ position: "absolute", left: l, top, width: w, height: h, overflow: "hidden", boxShadow: "0 30px 70px rgba(0,0,0,0.5)", opacity: a, transform: `translateY(${(1 - a) * 30}px)` });
-  const media = (v, im) => v ? <OffthreadVideo src={src(v)} muted startFrom={Math.round(ss * 30)} style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${z})` }} /> : <Img src={src(im)} style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${z})` }} />;
+  const media = (v, im) => v ? <OffthreadVideo src={src(v)} muted startFrom={Math.round(ss * 30)} style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${z})` }} /> : <Img src={src(im)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: pos, transform: `scale(${z})` }} />;
   return <Ground t={t} bg={bg} push={0.06}>
     {head && <Head t={t} bg={bg} text={head} bold={bold} size={60} top={70} />}
     {video2 ? <><div style={win(130, 800, 450, 330)}>{media(video)}</div><div style={win(990, 800, 450, 330)}>{media(video2)}</div></> : <div style={win(310, 1300, 731, head ? 220 : 175)}>{media(video, image)}</div>}

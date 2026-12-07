@@ -66,7 +66,7 @@ export const EPISODE = {
       scene: { type: "ixquote", bg: "teal", text: "helps. never guarantees.", bold: "never guarantees", sub: "more shots: win 50.2% · twice the shots: 60.2% · more on target: 58.0%", source: "" } },
     { id: "S13", part: "the verdict", ref: "closing question to the viewer", src: ["PHOTO"],
       vo: "One last question. Which match did your team lose where it had all the shots? Tell us in the comments.",
-      scene: { type: "ixclip", bg: "plum", image: PH("ha-benrahma"), head: "The Match You Lost With All The Shots?", bold: "All The Shots", credit: `${PC("ha-benrahma")} · West Ham United, 7 May 2023` } },
+      scene: { type: "ixclip", bg: "plum", image: PH("ha-benrahma"), pos: "50% 70%", head: "The Match You Lost With All The Shots?", bold: "All The Shots", credit: `${PC("ha-benrahma")} · West Ham United, 7 May 2023` } },
   ],
   thumbs: [
     { name: "thumb1-shots", type: "ixthumb", headline: "more shots wins?", bold: "shots", aside: "(50.2%)", asideAt: { x: 150, y: 640 }, cut: { src: "lf2/rival-lines/ha-fulham-3-cutout.png", x: 760, bottom: 40, h: 760 }, arrow: { x1: 520, y1: 650, x2: 800, y2: 560, bend: -90 }, credit: `${PC("ha-fulham-3")} · Fulham v Everton, 10 May 2025` },
