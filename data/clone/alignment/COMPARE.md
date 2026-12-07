@@ -4,7 +4,7 @@ Measured by scripts/clone/align.py. Reference: YouTube auto-captions (1 s resolu
 
 | video | duration | shots | cuts_per_min | cuts_per_min_first_60s | median_shot_s | cut_within_0.6s_of_phrase_start | median_words_per_shot | silent_shots_share | words_per_min |
 |---|---|---|---|---|---|---|---|---|---|
-| ours-lc-amazon-prime | 194 | 1 | 0.3 | 1 | 193.6 | 0.0 | 438 | 0.0 | 136 |
+| ours-lc-amazon-prime | 169 | 1 | 0.4 | 1 | 169.16 | 0.0 | 380 | 0.0 | 135 |
 | ref-1984-tried-to-warn-you | 3001 | 245 | 4.9 | 5 | 3.2 | 0.641 | 14 | 0.273 | 216 |
 | ref-blackrock-most-evil-business | 932 | 271 | 17.4 | 8 | 2.64 | 0.603 | 8 | 0.177 | 206 |
 | ref-discord-most-evil-business | 1436 | 567 | 23.7 | 6 | 1.72 | 0.657 | 6 | 0.3 | 197 |
