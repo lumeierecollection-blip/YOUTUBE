@@ -1,0 +1,47 @@
+{
+  "channel_id": "4",
+  "topic_slug": "chiefs-bengals-nfl-rivalry-moments",
+  "format": "shorts",
+  "hook": "The Cincinnati Bengals lead the Kansas City Chiefs 18 to 17.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "The Cincinnati Bengals lead the Kansas City Chiefs 18 to 17.",
+      "text_overlay": {
+        "text": "18-17 Series Lead"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "On November 16, 2003, the Cincinnati Bengals beat Kansas City 24-19. They also met in 2 postseason games during consecutive AFC Championship battles. Who won the 34-31 game on January 2, 2022?",
+      "text_overlay": {
+        "text": "November 16, 2003: Bengals 24, Chiefs 19"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "However, Ja'Marr Chase caught 11 passes for the Cincinnati Bengals during that game.",
+      "text_overlay": {
+        "text": "Ja'Marr Chase: 11 Receptions"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "The Cincinnati Bengals won that 34-31 matchup over the Kansas City Chiefs. Their 18 wins top the 17 wins held by Kansas City.",
+      "text_overlay": {
+        "text": "Bengals 34-31 Chiefs | 35 Total Games"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "That 18 to 17 record defines their 35 game rivalry.",
+      "text_overlay": {
+        "text": "Bengals 18 - 17 Chiefs"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.bengals.com/news/bengals-2026-opponent-preview-kansas-city-chiefs",
+    "https://www.kmbc.com/article/chiefs-vs-bengals-9-moments-that-have-defined-one-of-the-nfls-fiercest-modern-rivalries/74625384"
+  ]
+}
