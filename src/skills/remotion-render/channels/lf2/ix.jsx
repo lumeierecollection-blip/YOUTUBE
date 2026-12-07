@@ -295,7 +295,7 @@ export function IxThumbVersus({ t, left, right, tag, banner, credit }) {
 
 /** A stadium scoreboard: the score at half-time, then the score at full time. from/to: { label, score }. */
 export function IxThumbBoard({ t, from, to, teams, stamp, tag, credit }) {
-  const c = t.ix, led = (color) => ({ fontFamily: F.cond, fontWeight: 900, fontSize: 340, lineHeight: 1, color, textShadow: `0 0 36px ${color}AA, 0 10px 0 rgba(0,0,0,0.5)`, letterSpacing: "0.04em", whiteSpace: "nowrap" });
+  const c = t.ix, led = (color) => ({ fontFamily: F.cond, fontWeight: 900, fontSize: 280, lineHeight: 1, color, textShadow: `0 0 36px ${color}AA, 0 10px 0 rgba(0,0,0,0.5)`, letterSpacing: 0, whiteSpace: "nowrap" });
   const side = (x, w, p, color) => <div style={{ position: "absolute", left: x, width: w, top: 300, textAlign: "center" }}>
     <div style={{ fontFamily: F.cond, fontWeight: 800, fontSize: 54, letterSpacing: "0.3em", color, opacity: 0.9, marginBottom: 6 }}>{p.label}</div>
     <div style={led(color)}>{p.score}</div>
@@ -328,10 +328,10 @@ export function IxThumbSlip({ t, slip, cut, tag, credit }) {
       <div style={{ borderTop: "4px dashed #14110B", margin: "18px 0 26px" }} />
       <div style={{ fontFamily: F.cond, fontWeight: 900, fontSize: 96, lineHeight: 1, textTransform: "uppercase" }}>{slip.name}</div>
       <div style={{ fontSize: 34, fontWeight: 700, marginTop: 10, letterSpacing: "0.04em", textTransform: "uppercase" }}>{slip.line}</div>
-      <div style={{ fontFamily: F.cond, fontWeight: 900, fontSize: 250, lineHeight: 1, color: c.red, marginTop: 34, letterSpacing: "-0.01em" }}>{slip.odds}</div>
+      <div style={{ fontFamily: F.cond, fontWeight: 900, fontSize: slip.odds.length > 5 ? 172 : 250, lineHeight: 1, color: c.red, marginTop: slip.odds.length > 5 ? 60 : 34, letterSpacing: "-0.01em", whiteSpace: "nowrap" }}>{slip.odds}</div>
       <div style={{ borderTop: "4px dashed #14110B", margin: "26px 0 14px" }} />
       <div style={{ fontSize: 30, fontWeight: 700, letterSpacing: "0.06em" }}>{slip.foot}</div>
-      {slip.stamp && <div style={{ position: "absolute", right: 36, bottom: 70, transform: "rotate(-14deg)", border: `10px solid ${c.red}`, color: c.red, fontFamily: F.cond, fontWeight: 900, fontSize: 130, padding: "0 26px", lineHeight: 1.1, opacity: 0.9, letterSpacing: "0.04em" }}>{slip.stamp}</div>}
+      {slip.stamp && <div style={{ position: "absolute", right: 30, bottom: 96, transform: "rotate(-12deg)", border: `9px solid ${c.red}`, color: c.red, fontFamily: F.cond, fontWeight: 900, fontSize: 96, padding: "0 26px", lineHeight: 1.1, opacity: 0.9, letterSpacing: "0.04em" }}>{slip.stamp}</div>}
     </div>
     {tag && <Tag x={880} y={44} text={tag} size={86} rot={-2} />}
     <Credit text={credit} />
