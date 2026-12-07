@@ -14,6 +14,7 @@ for ln in open('data/clone/ours-runs.txt'):
     if not mp4:
         continue
     subprocess.run([sys.executable, 'scripts/clone/measure-motion.py', mp4, name], check=True)
+    subprocess.run([sys.executable, 'scripts/clone/measure-audio.py', mp4, f'ours-{name}'] + glob.glob(f'platform/longform/v2/episodes/*{name.split("-",1)[-1]}.mjs')[:1])
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', mp4, '-ac', '1', '-ar', '16000', f'{name}.wav'], check=True)
     model = model or WhisperModel('base.en', device='cpu', compute_type='int8')
     segs, _ = model.transcribe(f'{name}.wav', language='en', vad_filter=False, beam_size=1)
