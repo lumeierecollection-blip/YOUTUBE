@@ -19,7 +19,7 @@ export const SOURCES = {
 export const FOOTAGE = [];
 
 export const EPISODE = {
-  channel: "rival-lines", slug: "pl-halftime-rec", title: "Can a Premier League Team Come Back From Behind at Half-Time?", target_minutes: 6,
+  channel: "rival-lines", slug: "pl-halftime-rec", title: "Can a Team Win After Trailing 3-0 at Half-Time? 11,780 Premier League Matches", target_minutes: 6,
   blurb: [
     "Premier League teams that are losing at half-time win only 7.4% of the time: 510 comebacks from 6,931 teams. We counted every Premier League result with a half-time score, from 1995/96 to 2025/26, to find out how bad the half-time scoreline really is, and when a comeback becomes almost impossible.",
     "",
@@ -30,10 +30,10 @@ export const EPISODE = {
   sound: { bed: null, dip_scenes: [] },
   beats: [
     { id: "T01", part: "the number", ref: "figure with its subject in sentence one", src: ["FD", "PHOTO"],
-      vo: "Premier League teams that are losing at half-time win just seven point four percent of the time. That is five hundred and ten comebacks, out of six thousand, nine hundred and thirty-one teams.",
+      vo: "Three times, a Premier League team has been three goals down at half-time and still won the match. But most teams that are losing at half-time never get close. They win just seven point four percent of the time: five hundred and ten comebacks, out of six thousand, nine hundred and thirty-one teams.",
       scene: { type: "ixstat", bg: "teal", value: H.teams_trailing.win, decimals: 1, suffix: "%", label: "of Premier League teams losing at half-time went on to win", sub: { value: "510 of 6,931", caption: "comeback wins since 1995/96" }, cut: { src: "lf2/rival-lines/ha-fulham-3-cutout.png", x: 180, bottom: 70, h: 700, px: 560, py: 560, tx: 1180, ty: 300, px2: 900, py2: 700, tx2: 1180, ty2: 640 }, source: `${FDSRC} · photo: Fulham players, Craven Cottage, 10 May 2025, Timmy96, CC0` } },
     { id: "T02", part: "the number", ref: "the stake: what the viewer will learn", src: ["FD"],
-      vo: "So when your team walks off behind, how bad is it really? And is there a score at which hoping stops being worth it? We counted every result to find out.",
+      vo: "So when your team walks off behind, how bad is it really? We counted every result since nineteen ninety-five. By the end you will know the odds at one, two and three goals down, and where hoping stops being worth it.",
       scene: { type: "ixdots", bg: "paper", title: "Losing At Half-Time: Every 100 Teams", bold: "Losing", groups: [{ n: 7, color: "home", label: "win · 7.4%" }, { n: 17, color: "draw", label: "draw · 16.7%" }, { n: 76, color: "away", label: "lose · 76.0%" }], source: FDSRC } },
     { id: "T03", part: "the data", ref: "what was counted, said plainly", src: ["FD"],
       vo: "Here is what we counted. Every Premier League match from the nineteen ninety-five, ninety-six season to twenty twenty-five, twenty-six that has a half-time score: eleven thousand, seven hundred and eighty matches. We compare the score at half-time with the score at full time. That is all the data holds.",
@@ -76,7 +76,7 @@ export const EPISODE = {
       scene: { type: "ixclip", bg: "plum", image: PH("ha-benrahma"), pos: "50% 70%", head: "The Best Comeback You Have Seen?", bold: "Comeback", credit: `${PC("ha-benrahma")} · West Ham United, 7 May 2023` } },
   ],
   thumbs: [
-    { name: "thumb1-halftime", type: "ixthumb", headline: "losing at half-time?", bold: "half-time", aside: "(7.4% win)", asideAt: { x: 150, y: 640 }, cut: { src: "lf2/rival-lines/ha-fulham-3-cutout.png", x: 760, bottom: 40, h: 760 }, arrow: { x1: 520, y1: 650, x2: 800, y2: 560, bend: -90 }, credit: `${PC("ha-fulham-3")} · Fulham v Everton, 10 May 2025` },
-    { name: "thumb2-comeback", type: "ixthumb", headline: "3 goals down.", bold: "3", aside: "(it happened 3 times)", asideAt: { x: 150, y: 640 }, cut: { src: "lf2/rival-lines/ha-fulham-3-cutout.png", x: 820, bottom: 40, h: 740 }, arrow: { x1: 540, y1: 650, x2: 860, y2: 560, bend: -90 }, credit: `${PC("ha-fulham-3")} · Fulham v Everton, 10 May 2025` },
+    { name: "thumb2-comeback", type: "ixthumb", headline: "3 goals down.", bold: "3", aside: "(it happened 3 times)", asideAt: { x: 150, y: 640 }, cut: { src: "lf2/rival-lines/lei-mahrez-cutout.png", x: 1100, bottom: 0, h: 820 }, arrow: { x1: 560, y1: 650, x2: 1090, y2: 560, bend: -90 }, credit: PC("lei-mahrez") },
+    { name: "thumb1-halftime", type: "ixthumb", headline: "losing at half-time?", bold: "half-time", aside: "(7.4% win)", asideAt: { x: 150, y: 640 }, cut: { src: "lf2/rival-lines/lei-mahrez-cutout.png", x: 1100, bottom: 0, h: 820 }, arrow: { x1: 560, y1: 650, x2: 1090, y2: 560, bend: -90 }, credit: PC("lei-mahrez") },
   ],
 };
