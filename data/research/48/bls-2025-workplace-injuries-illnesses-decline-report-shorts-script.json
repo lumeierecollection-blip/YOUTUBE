@@ -1,0 +1,67 @@
+{
+  "channel_id": "48",
+  "topic_slug": "bls-2025-workplace-injuries-illnesses-decline-report",
+  "format": "shorts",
+  "hook": "Workplace injuries fell to 2.4 million cases, the lowest since 2003.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "Workplace injuries fell to 2.4 million cases, the lowest since 2003.",
+      "b_roll": [
+        "graphic showing line graph descending to 2.4 million"
+      ],
+      "text_overlay": {
+        "text": "2.4M Workplace Injuries"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "On November 18, 2026, survey data logged 2.4 million workplace injuries. Which specific illness caused this drop to 2.4 million cases?",
+      "b_roll": [
+        "document preview of BLS report",
+        "bar chart showing 3 percent decline",
+        "question mark graphic over data chart"
+      ],
+      "text_overlay": {
+        "text": "3% Annual Decline"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "But respiratory illness cases led the drop, falling 67.6% according to the Bureau of Labor Statistics.",
+      "b_roll": [
+        "downward trend vector graphic for respiratory cases"
+      ],
+      "text_overlay": {
+        "text": "67.6% Drop in Respiratory Cases"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "The Bureau of Labor Statistics didn't see small changes; respiratory cases dropped from 54,000 to 17,500. That's an incidence rate of 2.3 cases per 100 full-time equivalent workers across private industry.",
+      "b_roll": [
+        "comparison chart 54,000 versus 17,500",
+        "rate metric graphic 2.3 per 100 workers",
+        "trendline showing drop from 2.8M to 2.4M"
+      ],
+      "text_overlay": {
+        "text": "17,500 Respiratory Cases"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Don't wait to check Safety+Health Magazine for the complete Bureau of Labor Statistics survey.",
+      "b_roll": [
+        "timeline metric marking year 2003 to 2025 low"
+      ],
+      "text_overlay": {
+        "text": "Lowest Total Since 2003"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.bls.gov/iif/news.htm",
+    "https://www.insurancejournal.com/news/national/2026/11/24/893499.htm",
+    "https://www.safetyandhealthmagazine.com/nonfatal-injuries-and-illnesses-trending-downward-bls-data-shows"
+  ]
+}

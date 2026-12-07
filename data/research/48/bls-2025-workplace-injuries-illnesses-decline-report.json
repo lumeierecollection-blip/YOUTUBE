@@ -1,0 +1,108 @@
+{
+  "topic_slug": "bls-2025-workplace-injuries-illnesses-decline-report",
+  "strongest_angle": "Break down the Bureau of Labor Statistics annual survey released on November 18, 2026, detailing the drop in 2025 private industry workplace injuries and illnesses to 2.4 million cases.",
+  "key_facts": [
+    {
+      "fact": "Private industry employers reported 2.4 million nonfatal workplace injuries and illnesses in 2025, according to the Bureau of Labor Statistics.",
+      "source_url": "https://www.bls.gov/iif/news.htm",
+      "source_name": "U.S. Bureau of Labor Statistics",
+      "confidence": "high"
+    },
+    {
+      "fact": "The 2.4 million total for 2025 represents a 3% decline from the previous year, marking the third consecutive annual decline.",
+      "source_url": "https://www.insurancejournal.com/news/national/2026/11/24/893499.htm",
+      "source_name": "Insurance Journal",
+      "confidence": "high"
+    },
+    {
+      "fact": "Respiratory illness cases experienced a 67.6% reduction, falling to 17,500 in 2025 from 54,000 a year earlier according to the Bureau of Labor Statistics survey.",
+      "source_url": "https://www.insurancejournal.com/news/national/2026/11/24/893499.htm",
+      "source_name": "Insurance Journal",
+      "confidence": "medium"
+    },
+    {
+      "fact": "The 2025 total of 2.4 million nonfatal injuries and illnesses is the lowest total since the Bureau of Labor Statistics began tracking the current data series in 2003.",
+      "source_url": "https://www.safetyandhealthmagazine.com/nonfatal-injuries-and-illnesses-trending-downward-bls-data-shows",
+      "source_name": "Safety+Health Magazine",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "2025 private industry injury and illness cases",
+      "value": 2400000,
+      "unit": "cases",
+      "source_url": "https://www.bls.gov/iif/news.htm"
+    },
+    {
+      "label": "Decline from previous year",
+      "value": 3,
+      "unit": "percent",
+      "source_url": "https://www.bls.gov/iif/news.htm"
+    },
+    {
+      "label": "Incidence rate of total recordable cases",
+      "value": 2.3,
+      "unit": "cases per 100 full-time equivalent workers",
+      "source_url": "https://www.bls.gov/iif/news.htm"
+    },
+    {
+      "label": "Reduction in respiratory illness cases",
+      "value": 67.6,
+      "unit": "percent",
+      "source_url": "https://www.insurancejournal.com/news/national/2026/11/24/893499.htm"
+    },
+    {
+      "label": "2025 respiratory illness cases",
+      "value": 17500,
+      "unit": "cases",
+      "source_url": "https://www.insurancejournal.com/news/national/2026/11/24/893499.htm"
+    },
+    {
+      "label": "2024 respiratory illness cases",
+      "value": 54000,
+      "unit": "cases",
+      "source_url": "https://www.insurancejournal.com/news/national/2026/11/24/893499.htm"
+    },
+    {
+      "label": "2023 estimated injury and illness total",
+      "value": 2600000,
+      "unit": "cases",
+      "source_url": "https://www.safetyandhealthmagazine.com/nonfatal-injuries-and-illnesses-trending-downward-bls-data-shows"
+    },
+    {
+      "label": "2022 estimated injury and illness total",
+      "value": 2800000,
+      "unit": "cases",
+      "source_url": "https://www.safetyandhealthmagazine.com/nonfatal-injuries-and-illnesses-trending-downward-bls-data-shows"
+    },
+    {
+      "label": "2021 estimated injury and illness total",
+      "value": 2600000,
+      "unit": "cases",
+      "source_url": "https://www.safetyandhealthmagazine.com/nonfatal-injuries-and-illnesses-trending-downward-bls-data-shows"
+    }
+  ],
+  "quotes": [
+    {
+      "text": "Private industry employers reported 2.4 million nonfatal workplace injuries and illnesses in 2025, a 3% decline from the previous year and the lowest total since the Bureau of Labor Statistics began tracking the data in 2003.",
+      "speaker": "Bureau of Labor Statistics",
+      "source_name": "Insurance Journal",
+      "source_url": "https://www.insurancejournal.com/news/national/2026/11/24/893499.htm"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "Bureau of Labor Statistics",
+      "kind": "organization"
+    },
+    {
+      "name": "Insurance Journal",
+      "kind": "organization"
+    },
+    {
+      "name": "Safety+Health Magazine",
+      "kind": "organization"
+    }
+  ]
+}
