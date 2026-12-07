@@ -20,7 +20,7 @@ export const SOURCES = {
 export const FOOTAGE = [];
 
 export const EPISODE = {
-  channel: "rival-lines", slug: "pl-favourites-rec", title: "Do Bookmakers Know Who Will Win? 9,120 Premier League Matches", target_minutes: 6,
+  channel: "rival-lines", slug: "pl-favourites-rec", title: "Do Bookmakers Know Who Will Win? Leicester Were 5,000-1 (9,120 Matches)", target_minutes: 6,
   blurb: [
     "Bet365's favourite won 54.2% of 9,120 Premier League matches. We turned the bookmaker's prices into probabilities and checked them against what happened: when the odds said 40%, 50%, 60%, 70% and 80%, how often did the favourite really win?",
     "",
@@ -31,10 +31,10 @@ export const EPISODE = {
   sound: { bed: null, dip_scenes: [] },
   beats: [
     { id: "F01", part: "the number", ref: "figure with its subject in sentence one", src: ["FD", "PHOTO"],
-      vo: "Bet365's favourite won fifty-four percent of Premier League matches. Nine thousand, one hundred and twenty matches, and the bookmaker's own numbers say that is about right.",
+      vo: "Before the twenty fifteen, sixteen season, bookmakers offered five thousand to one on Leicester City winning the Premier League. Leicester won it. So do bookmakers know who will win? Across nine thousand, one hundred and twenty matches, Bet365's favourite won fifty-four percent.",
       scene: { type: "ixclip", bg: "plum", image: PH("lei-vardy-2015"), pos: "50% 0%", head: "The Favourite Wins 54.2%", bold: "54.2%", credit: `${PC("lei-vardy-2015")} · Leicester City v Sunderland, Sep 2015` } },
     { id: "F02", part: "the number", ref: "the stake: the surprise is what fails", src: ["FD"],
-      vo: "But that leaves forty-six percent. In every hundred matches, the favourite wins fifty-four, draws twenty-five and loses twenty-one. So how good are the bookmakers' prices really?",
+      vo: "That leaves forty-six percent. In every hundred matches, the favourite wins fifty-four, draws twenty-five and loses twenty-one. By the end you will know how close the prices came to the results, and how often the shortest-priced favourites still failed.",
       scene: { type: "ixdots", bg: "paper", title: "Every 100 Matches, By The Favourite", bold: "Favourite", groups: [{ n: 54, color: "home", label: "favourite wins · 54.2%" }, { n: 25, color: "draw", label: "draw · 24.7%" }, { n: 21, color: "away", label: "underdog wins · 21.1%" }], source: FDSRC } },
     { id: "F03", part: "the method", ref: "what a price is, said plainly", src: ["FD"],
       vo: "A bookmaker's price can be turned into a chance. We took Bet365's home, draw and away prices for every match, worked out the chance each one implies, and scaled the three so they add up to one hundred percent. That removes the bookmaker's margin. The shortest price is the favourite.",
@@ -61,7 +61,7 @@ export const EPISODE = {
       vo: "Has it changed? In two thousand and two to two thousand and ten, favourites won fifty-three point eight percent. Twenty ten to twenty twenty: fifty-four point three. Since then, fifty-four point six. Twenty-four seasons, and the answer barely moved.",
       scene: { type: "ixbars", bg: "teal", title: "Favourites Over Time", bold: "Time", max: 70, items: J.fav_blocks.map((b) => ({ label: b.name, sub: `${b.n.toLocaleString("en-GB")} matches`, value: b.win, color: "home" })), source: FDSRC } },
     { id: "F11", part: "the exception", ref: "the famous outlier, sourced", src: ["WPL", "PHOTO"],
-      vo: "The most famous price in Premier League history was a different kind of bet. Before the twenty fifteen, sixteen season, bookmakers offered five thousand to one on Leicester City winning the title. They won it. One punter turned twenty pounds into more than a hundred thousand, and the bookmakers lost up to twenty-five million pounds.",
+      vo: "Back to Leicester. Bookmakers offered five thousand to one on the title before the season. Leicester won it. One punter turned twenty pounds into more than a hundred thousand, and the bookmakers lost up to twenty-five million pounds.",
       scene: { type: "ixclip", bg: "plum", image: PH("lei-southampton-2016"), head: "5,000-1: Leicester City", bold: "5,000-1", credit: `${PC("lei-southampton-2016")} · Leicester City v Southampton, 3 Apr 2016 · odds: Wikipedia, 2015-16 Premier League` } },
     { id: "F12", part: "the exception", ref: "why that does not test our result", src: ["WPL", "FD"],
       vo: "That was a price on the whole season, not on one match, and our data holds only match prices. So it does not test anything we measured. It is a reminder that a long price is not an impossible one.",
@@ -77,7 +77,7 @@ export const EPISODE = {
       scene: { type: "ixclip", bg: "plum", image: PH("lei-mahrez"), pos: "50% 6%", head: "The Biggest Upset You Have Seen?", bold: "Upset", credit: `${PC("lei-mahrez")} · Riyad Mahrez, Leicester City, Aug 2014` } },
   ],
   thumbs: [
-    { name: "thumb1-favourites", type: "ixthumb", headline: "do bookmakers know?", bold: "know", aside: "(54.2% favourites win)", asideAt: { x: 150, y: 640 }, cut: { src: "lf2/rival-lines/ha-fulham-3-cutout.png", x: 760, bottom: 40, h: 760 }, arrow: { x1: 520, y1: 650, x2: 800, y2: 560, bend: -90 }, credit: `${PC("ha-fulham-3")} · Fulham v Everton, 10 May 2025` },
-    { name: "thumb2-5000", type: "ixthumb", headline: "the favourite fails.", bold: "fails", aside: "(124 of 681)", asideAt: { x: 150, y: 640 }, cut: { src: "lf2/rival-lines/ha-fulham-3-cutout.png", x: 820, bottom: 40, h: 740 }, arrow: { x1: 540, y1: 650, x2: 860, y2: 560, bend: -90 }, credit: `${PC("ha-fulham-3")} · Fulham v Everton, 10 May 2025` },
+    { name: "thumb1-favourites", type: "ixthumb", headline: "do bookmakers know?", bold: "know", aside: "(Leicester: 5,000-1)", asideAt: { x: 150, y: 640 }, cut: { src: "lf2/rival-lines/lei-vardy-2015-cutout.png", x: 1100, bottom: 0, h: 820 }, arrow: { x1: 560, y1: 650, x2: 1090, y2: 560, bend: -90 }, credit: `${PC("lei-vardy-2015")} · Leicester City v Sunderland, Sep 2015` },
+    { name: "thumb2-5000", type: "ixthumb", headline: "the favourite fails.", bold: "fails", aside: "(124 of 681)", asideAt: { x: 150, y: 640 }, cut: { src: "lf2/rival-lines/lei-vardy-2015-cutout.png", x: 1100, bottom: 0, h: 820 }, arrow: { x1: 560, y1: 650, x2: 1090, y2: 560, bend: -90 }, credit: `${PC("lei-vardy-2015")} · Leicester City v Sunderland, Sep 2015` },
   ],
 };
