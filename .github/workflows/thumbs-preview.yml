@@ -36,6 +36,8 @@ jobs:
         id: chrome
         with:
           chrome-version: stable
+      - name: Placeholder voiceover (the bundler imports vo.mp3; thumbnails use no audio)
+        run: ffmpeg -loglevel error -f lavfi -i anullsrc=r=24000:cl=mono -t 1 -c:a libmp3lame src/skills/remotion-render/vo.mp3
       - name: Render the thumbnails
         env:
           CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
