@@ -32,7 +32,7 @@ export const EPISODE = {
   beats: [
     { id: "F01", part: "the number", ref: "figure with its subject in sentence one", src: ["FD", "PHOTO"],
       vo: "Bet365's favourite won fifty-four percent of Premier League matches. Nine thousand, one hundred and twenty matches, and the bookmaker's own numbers say that is about right.",
-      scene: { type: "ixclip", bg: "plum", image: PH("lei-vardy-2015"), head: "The Favourite Wins 54.2%", bold: "54.2%", credit: `${PC("lei-vardy-2015")} · Leicester City v Sunderland, Sep 2015` } },
+      scene: { type: "ixclip", bg: "plum", image: PH("lei-vardy-2015"), pos: "50% 0%", head: "The Favourite Wins 54.2%", bold: "54.2%", credit: `${PC("lei-vardy-2015")} · Leicester City v Sunderland, Sep 2015` } },
     { id: "F02", part: "the number", ref: "the stake: the surprise is what fails", src: ["FD"],
       vo: "But that leaves forty-six percent. In every hundred matches, the favourite wins fifty-four, draws twenty-five and loses twenty-one. So how good are the bookmakers' prices really?",
       scene: { type: "ixdots", bg: "paper", title: "Every 100 Matches, By The Favourite", bold: "Favourite", groups: [{ n: 54, color: "home", label: "favourite wins · 54.2%" }, { n: 25, color: "draw", label: "draw · 24.7%" }, { n: 21, color: "away", label: "underdog wins · 21.1%" }], source: FDSRC } },
@@ -74,7 +74,7 @@ export const EPISODE = {
       scene: { type: "ixquote", bg: "teal", text: "they know how likely. not who.", bold: "how likely", sub: "favourite: win 54.2% · draw 24.7% · lose 21.1% · 9,120 matches", source: "" } },
     { id: "F15", part: "the verdict", ref: "closing question to the viewer", src: ["PHOTO"],
       vo: "One last question. What is the biggest upset you have seen? Tell us in the comments.",
-      scene: { type: "ixclip", bg: "plum", image: PH("lei-mahrez"), head: "The Biggest Upset You Have Seen?", bold: "Upset", credit: `${PC("lei-mahrez")} · Riyad Mahrez, Leicester City, Aug 2014` } },
+      scene: { type: "ixclip", bg: "plum", image: PH("lei-mahrez"), pos: "50% 6%", head: "The Biggest Upset You Have Seen?", bold: "Upset", credit: `${PC("lei-mahrez")} · Riyad Mahrez, Leicester City, Aug 2014` } },
   ],
   thumbs: [
     { name: "thumb1-favourites", type: "ixthumb", headline: "do bookmakers know?", bold: "know", aside: "(54.2% favourites win)", asideAt: { x: 150, y: 640 }, cut: { src: "lf2/rival-lines/ha-fulham-3-cutout.png", x: 760, bottom: 40, h: 760 }, arrow: { x1: 520, y1: 650, x2: 800, y2: 560, bend: -90 }, credit: `${PC("ha-fulham-3")} · Fulham v Everton, 10 May 2025` },
