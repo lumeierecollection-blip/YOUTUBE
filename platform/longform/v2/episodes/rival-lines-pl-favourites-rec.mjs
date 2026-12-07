@@ -77,7 +77,7 @@ export const EPISODE = {
       scene: { type: "ixclip", bg: "plum", image: PH("lei-mahrez"), pos: "50% 6%", head: "The Biggest Upset You Have Seen?", bold: "Upset", credit: `${PC("lei-mahrez")} · Riyad Mahrez, Leicester City, Aug 2014` } },
   ],
   thumbs: [
-    { name: "thumb1-favourites", type: "ixthumb", headline: "do bookmakers know?", bold: "know", aside: "(Leicester: 5,000-1)", asideAt: { x: 150, y: 640 }, cut: { src: "lf2/rival-lines/lei-vardy-2015-cutout.png", x: 1100, bottom: 0, h: 820 }, arrow: { x1: 560, y1: 650, x2: 1090, y2: 560, bend: -90 }, credit: `${PC("lei-vardy-2015")} · Leicester City v Sunderland, Sep 2015` },
-    { name: "thumb2-5000", type: "ixthumb", headline: "the favourite fails.", bold: "fails", aside: "(124 of 681)", asideAt: { x: 150, y: 640 }, cut: { src: "lf2/rival-lines/lei-vardy-2015-cutout.png", x: 1100, bottom: 0, h: 820 }, arrow: { x1: 560, y1: 650, x2: 1090, y2: 560, bend: -90 }, credit: `${PC("lei-vardy-2015")} · Leicester City v Sunderland, Sep 2015` },
+    {name: "thumb1-favourites", type: "ixslip", tag: "Do bookmakers know?", slip: {head: "PRE-SEASON PRICE 2015/16", name: "Leicester City", line: "to win the Premier League", odds: "5,000-1", foot: "BOOKMAKERS' PRICE", stamp: "WON"}, cut: {src: "lf2/rival-lines/lei-vardy-2015-cutout.png", x: 1180, bottom: 0, h: 1000}, credit: `${PC("lei-vardy-2015")} · Leicester City v Sunderland, Sep 2015`},
+    {name: "thumb2-5000", type: "ixslip", tag: "Heavy favourites fail", slip: {head: "SHORTEST-PRICED FAVOURITES", name: "681 heavy favourites", line: "at odds of 1.25 or shorter", odds: "124", foot: "DID NOT WIN", stamp: "NO WIN"}, cut: {src: "lf2/rival-lines/lei-vardy-2015-cutout.png", x: 1180, bottom: 0, h: 1000}, credit: `${PC("lei-vardy-2015")} · Leicester City v Sunderland, Sep 2015`},
   ],
 };

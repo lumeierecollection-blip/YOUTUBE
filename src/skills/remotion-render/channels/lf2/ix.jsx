@@ -263,4 +263,79 @@ export function IxTableThumb({ t, rows, light, bold, arrows = [] }) {
   </AbsoluteFill>;
 }
 
-export const IX = { ixtable: IxTableThumb, ixthumb: IxThumb, ixtitle: IxTitle, ixstat: IxStat, ixline: IxLine, ixbars: IxBars, ixscatter: IxScatter, ixdots: IxDots, ixcard: IxCard, ixclip: IxClip, ixquote: IxQuote };
+/* Thumbnail layouts taken from the football references (Football Made Simple: "How to kill a giant", "Who needs control", "Jose's masterclass"): full-bleed saturated
+ * ground, one idea drawn BIG, a skewed label tag and a banner, no empty paper. Each episode picks the layout that draws its own idea, so the channel does not repeat one card.
+ * Colours come from config/longform-v2.json rival-lines.ix (pitch, pitch2, led, amber, slip, club). */
+const Mark = () => <div style={{ position: "absolute", left: 40, top: 26, fontFamily: SERIF, fontWeight: 800, fontSize: 60, color: "#fff", opacity: 0.9, zIndex: 5 }}>r</div>;
+const Tag = ({ x, y, text, bg = "#fff", fg = "#101214", size = 66, rot = -3 }) => <div style={{ position: "absolute", left: x, top: y, transform: `rotate(${rot}deg) skewX(-8deg)`, transformOrigin: "left top", background: bg, color: fg, fontFamily: F.cond, fontWeight: 900, fontSize: size, lineHeight: 1, padding: `${Math.round(size * 0.16)}px ${Math.round(size * 0.4)}px`, letterSpacing: "0.01em", boxShadow: "0 9px 0 rgba(0,0,0,0.35)", textTransform: "uppercase", whiteSpace: "nowrap", zIndex: 4 }}>{text}</div>;
+const Credit = ({ text }) => text ? <div style={{ position: "absolute", right: 14, bottom: 8, fontFamily: F.sans, fontSize: 15, color: "rgba(255,255,255,0.6)", zIndex: 5 }}>{text}</div> : null;
+const DotGrid = ({ n, cols, x, y, color, size = 46, gap = 14 }) => <>{Array.from({ length: n }, (_, i) => <div key={i} style={{ position: "absolute", left: x + (i % cols) * (size + gap), top: y + Math.floor(i / cols) * (size + gap), width: size, height: size, borderRadius: size, background: color, boxShadow: "0 6px 0 rgba(0,0,0,0.3), inset 0 -6px 0 rgba(0,0,0,0.18)" }} />)}</>;
+
+/** Two counts set against each other on a pitch: a giant number over a grid of dots, one dot per count. left/right: { n, label, tone }. */
+export function IxThumbVersus({ t, left, right, tag, banner, credit }) {
+  const c = t.ix, cols = 7, size = 46, gap = 14, gw = cols * (size + gap) - gap;
+  const panel = (p, cx) => <>
+    <div style={{ position: "absolute", left: cx - 420, width: 840, top: 96, textAlign: "center", fontFamily: F.cond, fontWeight: 900, fontSize: 400, lineHeight: 1, color: "#fff", textShadow: "0 12px 0 rgba(0,0,0,0.35)" }}>{p.n}</div>
+    <DotGrid n={p.n} cols={cols} x={cx - gw / 2} y={520} color={col(t, p.tone)} size={size} gap={gap} />
+    <div style={{ position: "absolute", left: cx - 420, width: 840, top: 830, textAlign: "center", fontFamily: F.cond, fontWeight: 800, fontSize: 46, letterSpacing: "0.12em", color: "rgba(255,255,255,0.78)", textTransform: "uppercase" }}>{p.label}</div>
+  </>;
+  return <AbsoluteFill style={{ background: `repeating-linear-gradient(90deg, ${c.pitch} 0 140px, ${c.pitch2} 140px 280px)` }}>
+    <Fonts />
+    <svg width="1920" height="1080" style={{ position: "absolute", inset: 0 }} fill="none" stroke="#fff" strokeWidth={7} opacity={0.4}>
+      <line x1={960} y1={0} x2={960} y2={1080} /><circle cx={960} cy={540} r={190} /><rect x={-10} y={260} width={330} height={560} /><rect x={1600} y={260} width={330} height={560} />
+    </svg>
+    <AbsoluteFill style={{ background: "radial-gradient(80% 85% at 50% 50%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.5) 100%)" }} />
+    <Mark />
+    {panel(left, 520)}{panel(right, 1400)}
+    {tag && <Tag x={190} y={34} text={tag} size={58} />}
+    {banner && <Tag x={430} y={920} text={banner} bg={c.red} fg="#fff" size={84} rot={-2} />}
+    <Credit text={credit} />
+  </AbsoluteFill>;
+}
+
+/** A stadium scoreboard: the score at half-time, then the score at full time. from/to: { label, score }. */
+export function IxThumbBoard({ t, from, to, teams, stamp, tag, credit }) {
+  const c = t.ix, led = (color) => ({ fontFamily: F.cond, fontWeight: 900, fontSize: 340, lineHeight: 1, color, textShadow: `0 0 36px ${color}AA, 0 10px 0 rgba(0,0,0,0.5)`, letterSpacing: "0.04em", whiteSpace: "nowrap" });
+  const side = (x, w, p, color) => <div style={{ position: "absolute", left: x, width: w, top: 300, textAlign: "center" }}>
+    <div style={{ fontFamily: F.cond, fontWeight: 800, fontSize: 54, letterSpacing: "0.3em", color, opacity: 0.9, marginBottom: 6 }}>{p.label}</div>
+    <div style={led(color)}>{p.score}</div>
+  </div>;
+  return <AbsoluteFill style={{ background: "radial-gradient(90% 90% at 50% 45%, #1A2024 0%, #07090B 75%)" }}>
+    <Fonts />
+    <svg width="1920" height="1080" style={{ position: "absolute", inset: 0, opacity: 0.1 }}><defs><pattern id="led" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="2.4" fill="#fff" /></pattern></defs><rect width="1920" height="1080" fill="url(#led)" /></svg>
+    <Mark />
+    <div style={{ position: "absolute", left: 100, top: 230, width: 1720, height: 640, border: "12px solid #2B3236", borderRadius: 26, background: "rgba(0,0,0,0.55)", boxShadow: "0 30px 70px rgba(0,0,0,0.6), inset 0 0 90px rgba(0,0,0,0.8)" }} />
+    {side(150, 720, from, c.amber)}{side(1050, 720, to, c.led)}
+    <svg width="1920" height="1080" style={{ position: "absolute", inset: 0 }}><path d="M840 560 H1040 M990 505 L1050 560 L990 615" fill="none" stroke="#fff" strokeWidth={22} strokeLinecap="round" strokeLinejoin="round" opacity={0.9} /></svg>
+    <div style={{ position: "absolute", left: 100, width: 1720, top: 760, textAlign: "center", fontFamily: F.cond, fontWeight: 800, fontSize: 56, letterSpacing: "0.08em", color: "rgba(255,255,255,0.85)", textTransform: "uppercase" }}>{teams}</div>
+    {tag && <Tag x={170} y={60} text={tag} size={96} rot={-2} />}
+    {stamp && <Tag x={520} y={915} text={stamp} bg={c.red} fg="#fff" size={62} rot={-2} />}
+    <Credit text={credit} />
+  </AbsoluteFill>;
+}
+
+/** A betting-slip card beside one saturated photo of the subject on a club-colour ground. slip: { head, name, line, odds, foot, stamp }. */
+export function IxThumbSlip({ t, slip, cut, tag, credit }) {
+  const c = t.ix, mono = F.mono;
+  const img = { position: "absolute", left: cut.x, bottom: cut.bottom || 0, height: cut.h };
+  return <AbsoluteFill style={{ background: `radial-gradient(60% 80% at 72% 45%, ${c.club2} 0%, ${c.club} 60%, #020B26 100%)` }}>
+    <Fonts />
+    <svg width="1920" height="1080" style={{ position: "absolute", inset: 0, opacity: 0.1 }}>{Array.from({ length: 9 }, (_, i) => <polygon key={i} points={`1380,540 ${700 + i * 180},-40 ${790 + i * 180},-40`} fill="#fff" />)}</svg>
+    <Mark />
+    <Img src={src(cut.src)} style={{ ...img, filter: "drop-shadow(0 22px 34px rgba(0,0,0,0.5)) saturate(1.15) contrast(1.05)" }} />
+    <div style={{ position: "absolute", left: 120, top: 190, width: 800, height: 760, transform: "rotate(-5deg)", background: c.slip, color: "#14110B", fontFamily: mono, padding: "44px 48px", boxSizing: "border-box", boxShadow: "0 26px 0 rgba(0,0,0,0.28)", clipPath: "polygon(0 0,100% 0,100% 96%,96% 100%,92% 96%,88% 100%,84% 96%,80% 100%,76% 96%,72% 100%,68% 96%,64% 100%,60% 96%,56% 100%,52% 96%,48% 100%,44% 96%,40% 100%,36% 96%,32% 100%,28% 96%,24% 100%,20% 96%,16% 100%,12% 96%,8% 100%,4% 96%,0 100%)" }}>
+      <div style={{ fontSize: 34, fontWeight: 800, letterSpacing: "0.18em" }}>{slip.head}</div>
+      <div style={{ borderTop: "4px dashed #14110B", margin: "18px 0 26px" }} />
+      <div style={{ fontFamily: F.cond, fontWeight: 900, fontSize: 96, lineHeight: 1, textTransform: "uppercase" }}>{slip.name}</div>
+      <div style={{ fontSize: 34, fontWeight: 700, marginTop: 10, letterSpacing: "0.04em", textTransform: "uppercase" }}>{slip.line}</div>
+      <div style={{ fontFamily: F.cond, fontWeight: 900, fontSize: 250, lineHeight: 1, color: c.red, marginTop: 34, letterSpacing: "-0.01em" }}>{slip.odds}</div>
+      <div style={{ borderTop: "4px dashed #14110B", margin: "26px 0 14px" }} />
+      <div style={{ fontSize: 30, fontWeight: 700, letterSpacing: "0.06em" }}>{slip.foot}</div>
+      {slip.stamp && <div style={{ position: "absolute", right: 36, bottom: 70, transform: "rotate(-14deg)", border: `10px solid ${c.red}`, color: c.red, fontFamily: F.cond, fontWeight: 900, fontSize: 130, padding: "0 26px", lineHeight: 1.1, opacity: 0.9, letterSpacing: "0.04em" }}>{slip.stamp}</div>}
+    </div>
+    {tag && <Tag x={880} y={44} text={tag} size={86} rot={-2} />}
+    <Credit text={credit} />
+  </AbsoluteFill>;
+}
+
+export const IX = { ixtable: IxTableThumb, ixthumb: IxThumb, ixvs: IxThumbVersus, ixboard: IxThumbBoard, ixslip: IxThumbSlip, ixtitle: IxTitle, ixstat: IxStat, ixline: IxLine, ixbars: IxBars, ixscatter: IxScatter, ixdots: IxDots, ixcard: IxCard, ixclip: IxClip, ixquote: IxQuote };
