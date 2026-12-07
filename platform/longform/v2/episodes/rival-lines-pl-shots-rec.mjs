@@ -69,7 +69,7 @@ export const EPISODE = {
       scene: { type: "ixclip", bg: "plum", image: PH("ha-benrahma"), pos: "50% 70%", head: "The Match You Lost With All The Shots?", bold: "All The Shots", credit: `${PC("ha-benrahma")} · West Ham United, 7 May 2023` } },
   ],
   thumbs: [
-    { name: "thumb2-34-5", type: "ixthumb", headline: "34 shots. 5 shots.", bold: "34", aside: "(the 5 won)", asideAt: { x: 150, y: 640 }, cut: { src: "lf2/rival-lines/palmer-2024-cutout.png", x: 1080, bottom: 0, h: 820 }, arrow: { x1: 540, y1: 650, x2: 1040, y2: 560, bend: -90 }, credit: `${PC("palmer-2024")} · Cole Palmer, Chelsea, Nov 2024` },
-    { name: "thumb1-shots", type: "ixthumb", headline: "more shots wins?", bold: "shots", aside: "(50.2%)", asideAt: { x: 150, y: 640 }, cut: { src: "lf2/rival-lines/palmer-2024-cutout.png", x: 1080, bottom: 0, h: 820 }, arrow: { x1: 520, y1: 650, x2: 1040, y2: 560, bend: -90 }, credit: `${PC("palmer-2024")} · Cole Palmer, Chelsea, Nov 2024` },
+    {name: "thumb2-34-5", type: "ixvs", left: {n: 34, label: "Everton shots", tone: "away"}, right: {n: 5, label: "West Brom shots", tone: "red"}, tag: "Everton v West Brom", banner: "The 5 won 1-0"},
+    {name: "thumb1-shots", type: "ixvs", left: {n: 34, label: "Everton shots", tone: "away"}, right: {n: 5, label: "West Brom shots", tone: "red"}, tag: "More shots wins?", banner: "Only 50.2% of the time"},
   ],
 };
