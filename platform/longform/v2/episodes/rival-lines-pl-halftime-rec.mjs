@@ -43,7 +43,7 @@ export const EPISODE = {
       scene: { type: "ixbars", bg: "teal", title: "Leading At Half-Time", bold: "Leading", max: 100, items: [{ label: "Win", sub: `${H.teams_leading.n.toLocaleString("en-GB")} teams`, value: H.teams_leading.win, color: "home" }, { label: "Draw", value: H.teams_leading.draw, color: "draw" }, { label: "Lose", value: H.teams_leading.loss, color: "away" }], source: FDSRC } },
     { id: "T05", part: "the baseline", ref: "level is not even close to behind", src: ["FD", "PHOTO"],
       vo: "Level at half-time, the result splits almost evenly. Thirty-one point three percent win, thirty-seven point four draw and thirty-one point three lose. So the half-time score matters. Being behind is worth far less than being level.",
-      scene: { type: "ixclip", bg: "plum", image: PH("palmer-2024"), head: "Level At Half-Time: 31 · 37 · 31", bold: "Level", credit: `${PC("palmer-2024")} · Leicester City v Chelsea, 23 Nov 2024` } },
+      scene: { type: "ixclip", bg: "plum", image: PH("ha-crowd-cincinnati"), head: "Level At Half-Time: 31 · 37 · 31", bold: "Level", credit: `${PC("ha-crowd-cincinnati")} · FC Cincinnati v Harrisburg City Islanders, 2016 (not the Premier League)` } },
     { id: "T06", part: "how far behind", ref: "the size of the deficit", src: ["FD"],
       vo: "Now the margin. A team one goal down at half-time wins nine point four percent of the time and draws twenty-one point four. A team two or more goals down wins two percent and draws four point five.",
       scene: { type: "ixbars", bg: "teal", title: "How Far Behind?", bold: "Behind", max: 30, items: [{ label: "One down", sub: "win", value: H.trailing_by_one.win, color: "home" }, { label: "One down", sub: "draw", value: H.trailing_by_one.draw, color: "draw" }, { label: "Two+ down", sub: "win", value: H.trailing_by_two_plus.win, color: "home" }, { label: "Two+ down", sub: "draw", value: H.trailing_by_two_plus.draw, color: "draw" }], source: `${FDSRC} · 4,985 teams one down, 1,946 two or more down` } },
@@ -73,7 +73,7 @@ export const EPISODE = {
       scene: { type: "ixquote", bg: "teal", text: "possible. just rare.", bold: "rare", sub: "behind at half-time: win 7.4% · draw 16.7% · lose 76.0%", source: "" } },
     { id: "T15", part: "the verdict", ref: "closing question to the viewer", src: ["PHOTO"],
       vo: "One last question. What is the best comeback you have seen your team make? Tell us in the comments.",
-      scene: { type: "ixclip", bg: "plum", image: PH("ha-benrahma"), head: "The Best Comeback You Have Seen?", bold: "Comeback", credit: `${PC("ha-benrahma")} · West Ham United, 7 May 2023` } },
+      scene: { type: "ixclip", bg: "plum", image: PH("ha-benrahma"), pos: "50% 70%", head: "The Best Comeback You Have Seen?", bold: "Comeback", credit: `${PC("ha-benrahma")} · West Ham United, 7 May 2023` } },
   ],
   thumbs: [
     { name: "thumb1-halftime", type: "ixthumb", headline: "losing at half-time?", bold: "half-time", aside: "(7.4% win)", asideAt: { x: 150, y: 640 }, cut: { src: "lf2/rival-lines/ha-fulham-3-cutout.png", x: 760, bottom: 40, h: 760 }, arrow: { x1: 520, y1: 650, x2: 800, y2: 560, bend: -90 }, credit: `${PC("ha-fulham-3")} · Fulham v Everton, 10 May 2025` },
