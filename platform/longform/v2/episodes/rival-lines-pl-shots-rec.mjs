@@ -30,7 +30,7 @@ export const EPISODE = {
   beats: [
     { id: "S01", part: "the number", ref: "figure with its subject in sentence one", src: ["FD"],
       vo: "Everton had thirty-four shots. West Bromwich Albion had five. West Brom won one-nil. So do more shots win football matches? Across nine thousand, eight hundred and eighty Premier League games, the team with more shots wins just fifty point two percent.",
-      scene: { type: "ixclip", bg: "plum", image: PH("ha-fulham-3"), head: "34 Shots Lost To 5", bold: "34 Shots", credit: `${PC("ha-fulham-3")} · Fulham v Everton, 10 May 2025` } },
+      scene: { type: "ixclip", bg: "plum", image: PH("ha-fulham-3"), head: "34 Shots Lost To 5", bold: "34 Shots", credit: `${PC("palmer-2024")} · Cole Palmer, Chelsea, Nov 2024` } },
     { id: "S02", part: "the number", ref: "the stake", src: ["FD"],
       vo: "More shots wins half its matches and loses a quarter. We counted every shot in nine thousand, eight hundred and eighty matches to find out how much a shot count really tells you. By the end you will know what twice the shots is worth, and why a shot count can mislead.",
       scene: { type: "ixdots", bg: "paper", title: "The Team With More Shots: Every 100 Matches", bold: "More Shots", groups: [{ n: 50, color: "home", label: "win · 50.2%" }, { n: 25, color: "draw", label: "draw · 24.7%" }, { n: 25, color: "away", label: "lose · 25.1%" }], source: FDSRC } },
@@ -69,7 +69,7 @@ export const EPISODE = {
       scene: { type: "ixclip", bg: "plum", image: PH("ha-benrahma"), pos: "50% 70%", head: "The Match You Lost With All The Shots?", bold: "All The Shots", credit: `${PC("ha-benrahma")} · West Ham United, 7 May 2023` } },
   ],
   thumbs: [
-    { name: "thumb2-34-5", type: "ixthumb", headline: "34 shots. 5 shots.", bold: "34", aside: "(the 5 won)", asideAt: { x: 150, y: 640 }, cut: { src: "lf2/rival-lines/ha-fulham-3-cutout.png", x: 820, bottom: 40, h: 740 }, arrow: { x1: 540, y1: 650, x2: 860, y2: 560, bend: -90 }, credit: `${PC("ha-fulham-3")} · Fulham v Everton, 10 May 2025` },
-    { name: "thumb1-shots", type: "ixthumb", headline: "more shots wins?", bold: "shots", aside: "(50.2%)", asideAt: { x: 150, y: 640 }, cut: { src: "lf2/rival-lines/ha-fulham-3-cutout.png", x: 760, bottom: 40, h: 760 }, arrow: { x1: 520, y1: 650, x2: 800, y2: 560, bend: -90 }, credit: `${PC("ha-fulham-3")} · Fulham v Everton, 10 May 2025` },
+    { name: "thumb2-34-5", type: "ixthumb", headline: "34 shots. 5 shots.", bold: "34", aside: "(the 5 won)", asideAt: { x: 150, y: 640 }, cut: { src: "lf2/rival-lines/palmer-2024-cutout.png", x: 1080, bottom: 0, h: 820 }, arrow: { x1: 540, y1: 650, x2: 1040, y2: 560, bend: -90 }, credit: `${PC("palmer-2024")} · Cole Palmer, Chelsea, Nov 2024` },
+    { name: "thumb1-shots", type: "ixthumb", headline: "more shots wins?", bold: "shots", aside: "(50.2%)", asideAt: { x: 150, y: 640 }, cut: { src: "lf2/rival-lines/palmer-2024-cutout.png", x: 1080, bottom: 0, h: 820 }, arrow: { x1: 520, y1: 650, x2: 1040, y2: 560, bend: -90 }, credit: `${PC("palmer-2024")} · Cole Palmer, Chelsea, Nov 2024` },
   ],
 };
