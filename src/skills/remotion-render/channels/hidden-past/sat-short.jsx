@@ -64,21 +64,24 @@ function Stat({ stat, from, to }) {
 
 // Locator inset: where the main map is. Draws country outlines (Natural Earth), a live rectangle for the main camera's current view, the place marker and flagged country names.
 // Colours come from the palette prop (config/hp-geo-palette.json); outlines and flags come from data/geo/phase-b/hp-locator.json.
-const LW = 380, LH = 250, LON0 = -128, LON1 = -62, LAT0 = 24, LAT1 = 56;
-const lx = (lon) => ((lon - LON0) / (LON1 - LON0)) * LW, ly = (lat) => ((LAT1 - lat) / (LAT1 - LAT0)) * LH;
-const ringPath = (ring) => ring.map((p, i) => `${i ? "L" : "M"}${lx(p[0]).toFixed(1)} ${ly(p[1]).toFixed(1)}`).join("") + "Z";
-const geomPath = (g) => (g.type === "Polygon" ? [g.coordinates] : g.coordinates).map((poly) => poly.map(ringPath).join("")).join("");
+// loc.bbox = [west, south, east, north] frames the inset; without it the original North America frame is used. loc.roles maps a country name to a palette role (home, neighbor); unlisted countries use "other".
+const LW = 380, LH = 250, NA_BBOX = [-128, 24, -62, 56];
+const geomPath = (g, lx, ly) => {
+  const ringPath = (ring) => ring.map((p, i) => `${i ? "L" : "M"}${lx(p[0]).toFixed(1)} ${ly(p[1]).toFixed(1)}`).join("") + "Z";
+  return (g.type === "Polygon" ? [g.coordinates] : g.coordinates).map((poly) => poly.map(ringPath).join("")).join("");
+};
 
 function Locator({ loc, pal, views, from, to }) {
   const f = useCurrentFrame(), a = Math.min(interpolate(f, [from, from + 12], [0, 1], clampOpt), interpolate(f, [to - 10, to], [1, 0], clampOpt));
   if (!loc || a <= 0) return null;
+  const [LON0, LAT0, LON1, LAT1] = loc.bbox || NA_BBOX, lx = (lon) => ((lon - LON0) / (LON1 - LON0)) * LW, ly = (lat) => ((LAT1 - lat) / (LAT1 - LAT0)) * LH;
   const cam = cameraAt(views, f), mpp = (78271.52 * Math.cos((cam.center[1] * Math.PI) / 180)) / 2 ** cam.zoom, dLat = (1920 * mpp) / 111320, dLon = (1080 * mpp) / (111320 * Math.cos((cam.center[1] * Math.PI) / 180));
   const vx = lx(cam.center[0] - dLon / 2), vy = ly(cam.center[1] + dLat / 2), vw = Math.max((dLon / (LON1 - LON0)) * LW, 6), vh = Math.max((dLat / (LAT1 - LAT0)) * LH, 6);
-  const fill = { Canada: pal.canada, "United States": pal.usa, Mexico: pal.mexico };
+  const fill = loc.roles ? Object.fromEntries(loc.countries.map((c) => [c.name, pal[loc.roles[c.name] || "other"]])) : { Canada: pal.canada, "United States": pal.usa, Mexico: pal.mexico };
   return (
     <div style={{ position: "absolute", left: 60, top: 250, width: LW + 24, opacity: a, background: pal.panel, borderRadius: 6, padding: 12, fontFamily: COND, color: pal.text }}>
       <svg width={LW} height={LH} viewBox={`0 0 ${LW} ${LH}`} style={{ display: "block", background: pal.sea }}>
-        {loc.countries.map((c) => <path key={c.name} d={geomPath(c.geometry)} fill={fill[c.name]} stroke={pal.edge} strokeWidth={1.2} />)}
+        {loc.countries.map((c) => <path key={c.name} d={geomPath(c.geometry, lx, ly)} fill={fill[c.name]} stroke={pal.edge} strokeWidth={1.2} />)}
         {loc.labels.map((l) => <text key={l.text} x={lx(l.at[0])} y={ly(l.at[1])} textAnchor="middle" fontSize={22} fontWeight={700} letterSpacing="0.08em" fill={pal.text} style={{ textTransform: "uppercase" }}>{l.text}</text>)}
         <rect x={vx} y={vy} width={vw} height={vh} fill="none" stroke={pal.view} strokeWidth={3} />
         <circle cx={lx(loc.marker[0])} cy={ly(loc.marker[1])} r={7} fill={pal.marker} stroke="#fff" strokeWidth={2} />

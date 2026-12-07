@@ -11,6 +11,9 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const GEO = JSON.parse(readFileSync(join(here, "../../../data/geo/phase-b/hp-geo.json"), "utf8"));
+// European exclave stories (Llívia): geometry from scripts/phase-b/build-hp-geo-eu.mjs, locator outlines and flags from scripts/phase-b/build-hp-locator-eu.mjs.
+const GEO_EU = JSON.parse(readFileSync(join(here, "../../../data/geo/phase-b/hp-geo-eu.json"), "utf8"));
+const LOC_EU = JSON.parse(readFileSync(join(here, "../../../data/geo/phase-b/hp-locator-eu.json"), "utf8"));
 
 // Overlay colours come from config/hp-geo-palette.json (the same family the long-form GeoMap uses: zone red, white guide lines).
 const LOC = JSON.parse(readFileSync(join(here, "../../../data/geo/phase-b/hp-locator.json"), "utf8"));
@@ -131,11 +134,75 @@ const PR_META = {
   tags: ["Point Roberts", "exclave", "Oregon Treaty", "49th parallel", "Washington", "British Columbia", "border", "Hidden Past"],
 };
 
+// ---------------------------------------------------------------- Llívia
+// Script order follows the Point Roberts retention read (reports: Short 5ygk42Oso1U lost 59% between 3.0 s and 9.3 s, where line 2 was treaty and date exposition after the hook's payoff):
+// line 1 opens the loop, line 2 shows the proof on the map (the corridor), line 3 is the payoff (a "town", not a "village"), then one escalating fact per line, one question to close.
+const LL_SRC = { id: "wiki-llivia", url: "https://en.wikipedia.org/wiki/Ll%C3%ADvia", api: "Llívia" };
+const LL = GEO_EU.coords["Llívia"], PUIG = GEO_EU.coords["Puigcerdà"];
+const LL_ROUTE = GEO_EU.corridor.route, LL_MID = LL_ROUTE[Math.floor(LL_ROUTE.length / 2)];
+const LL_CENTRE = [(LL[0] + PUIG[0]) / 2, (LL[1] + PUIG[1]) / 2];
+const featMid = (f) => { const r = f.geometry.coordinates[0], b = r.reduce((a, [x, y]) => [Math.min(a[0], x), Math.min(a[1], y), Math.max(a[2], x), Math.max(a[3], y)], [180, 90, -180, -90]); return [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]; };
+const UR = featMid(GEO_EU.ur), BM = featMid(GEO_EU.bourgMadame);
+const ll = (id, text, ...m) => claim(LL_SRC, id, text, m);
+const LL_CLAIMS = [
+  ll("L1", "Llívia is a Spanish exclave surrounded by the French département of Pyrénées-Orientales.", "It is a Spanish exclave surrounded by the French département of Pyrénées-Orientales"),
+  ll("L2", "Because of a technicality in the Treaty of the Pyrenees, signed in 1659, Llívia remains under Spanish control.", "Because of a technicality in the Treaty of the Pyrenees, signed in 1659", "remains under Spanish control"),
+  ll("L3", "Llívia is separated from the rest of Spain by a corridor approximately 1.6 km (1.0 mile) wide, which includes the French communes of Ur and Bourg-Madame.", "separated from the rest of Spain by a corridor approximately 1.6 km (1.0 mile) wide, which includes the French communes of Ur and Bourg-Madame"),
+  ll("L4", "The Treaty of the Pyrenees stipulated that only villages were to be ceded to France, and Llívia was considered a town.", "the Treaty of the Pyrenees in 1659 ceded", "the treaty stipulated that only villages were to be ceded to France, and Llívia was considered a town"),
+  ll("L5", "The maps were not accurate and it was originally not obvious that Llívia would be an enclave.", "it was originally not obvious that Llívia would be an enclave"),
+  ll("L6", "Under the Nationalist government of Francisco Franco, residents required special passes to cross France to the rest of Spain.", "Under the Nationalist government of Francisco Franco, residents required special passes to cross France to the rest of Spain"),
+  ll("L7", "The road was the location of the war of the stop signs: stop signs placed by the French authorities were removed overnight by protesters on many instances in the 1980s.", "the war of the stop signs", "stop signs were placed by the French authorities and removed overnight by protesters on many instances in the 1980s"),
+  ll("L8", "Since 1995 there have been no formal borders on the road.", "since 1995, there have been no formal borders"),
+  ll("L9", "Llívia has a population of 1,562 (register office, 2025).", "It has a population of 1,562 (register office, 2025)"),
+];
+const LL_SLOTS = [
+  { id: "hook", scene: 0, variants: [V("This Spanish town is surrounded by France, and a technicality in a treaty is why.", ["L1", "L2"]), V("This Spanish town is surrounded by France.", ["L1"])] },
+  { id: "corridor", scene: 1, variants: [V("To reach the rest of Spain, you drive through a French corridor about a mile wide.", ["L3"]), V("A French corridor about a mile wide cuts it off from Spain.", ["L3"])] },
+  { id: "payoff", scene: 2, variants: [V("In 1659 the Treaty of the Pyrenees gave France only villages, and Llívia was a town.", ["L4"]), V("The 1659 treaty gave France only villages, and Llívia was a town.", ["L4"])] },
+  { id: "maps", scene: 3, optional: true, variants: [V("At first, it was not obvious that Llívia would be an enclave.", ["L5"])] },
+  { id: "franco", scene: 4, variants: [V("Under Franco, residents needed special passes to cross France.", ["L6"]), V("Under Franco, residents needed passes to cross France.", ["L6"])] },
+  { id: "signs", scene: 5, variants: [V("In the 1980s, protesters kept removing French stop signs from the road overnight.", ["L7"]), V("In the 1980s, protesters removed French stop signs overnight.", ["L7"])] },
+  { id: "open", scene: 6, variants: [V("Since 1995, that road has had no formal borders.", ["L8"]), V("Since 1995, there have been no formal borders.", ["L8"])] },
+  { id: "pop", scene: 7, optional: true, variants: [V("Today 1,562 people live there.", ["L9"])] },
+  { id: "cta", scene: 8, ...NR, variants: [V("Would you have called it a village?"), V("Village or town?")] },
+];
+const LL_FR = (lon, lat, t, text = "France") => ({ k: "label", at: [lon, lat], text, kind: "country", t });
+const LL_SCENES = [
+  { kind: "hook", objective: "Open on Llívia filled red inside the French communes around it", background: "satellite imagery", cam: { at: [1.965, 42.452], z: 11.9 }, tag: "A Spanish town inside France",
+    overlays: [{ k: "fill", geo: "llivia", color: C.zone, outline: C.guide, opacity: 0.5, keep: true, t: 0.3 }, { k: "label", at: LL, text: "Llívia", kind: "zone", dy: -4, t: 0.5, keep: false }, LL_FR(1.99, 42.525, 0.9), LL_FR(2.055, 42.462, 1.1), { k: "label", at: [1.9, 42.4], text: "Spain", kind: "country", t: 1.3 }] },
+  { kind: "corridor", objective: "The road from Llívia to Puigcerdà drawn through the French communes of Ur and Bourg-Madame", background: "satellite imagery", cam: { at: LL_CENTRE, z: 12.5 }, tag: "A French corridor, about 1.6 km wide",
+    overlays: [{ k: "fill", geo: "llivia", color: C.zone, outline: C.guide, opacity: 0.35, keep: true, t: 0.1 }, { k: "fill", geo: "ur", color: C.water, outline: C.guide, opacity: 0.18, keep: true, t: 0.2 }, { k: "fill", geo: "bourgMadame", color: C.water, outline: C.guide, opacity: 0.18, keep: true, t: 0.2 },
+      { k: "line", geo: "corridorRoute", color: C.route, width: 7, d: 2.4, t: 0.5, arrow: true }, { k: "label", at: LL, text: "Llívia", kind: "zone", dy: -44, t: 0.5 }, { k: "label", at: PUIG, text: "Puigcerdà", kind: "place", dy: 40, t: 1.4 },
+      { k: "label", at: UR, text: "Ur (France)", kind: "place", dy: -36, t: 1.0 }, { k: "label", at: BM, text: "Bourg-Madame (France)", kind: "place", dy: 36, t: 1.2 }] },
+  { kind: "payoff", objective: "Camera closes on Llívia and the word 'town, not a village'", background: "satellite imagery", cam: { at: [1.98, 42.468], z: 12.7 }, tag: "Treaty of the Pyrenees, 1659",
+    overlays: [{ k: "fill", geo: "llivia", color: C.zone, outline: C.guide, opacity: 0.45, keep: true, t: 0.1 }, { k: "label", at: LL, text: "A town, not a village", kind: "zone", dy: -6, t: 0.5 }, LL_FR(2.03, 42.5, 0.9), LL_FR(1.93, 42.488, 1.0)] },
+  { kind: "maps", objective: "Pull out to the whole enclave, with the maps tag", background: "satellite imagery", cam: { at: [1.965, 42.452], z: 11.8 }, tag: "The maps were not accurate",
+    overlays: [{ k: "point", at: LL, color: C.zone, pulse: true, t: 0.4 }, LL_FR(1.99, 42.525, 0.6), LL_FR(2.055, 42.462, 0.8)] },
+  { kind: "franco", objective: "The road drawn again with the pass requirement", background: "satellite imagery", cam: { at: LL_CENTRE, z: 12.3 }, tag: "Franco era: special passes",
+    overlays: [{ k: "line", geo: "corridorRoute", color: C.route, width: 7, d: 1.8, t: 0.3, arrow: true }, { k: "label", at: LL_MID, text: "Special pass needed", kind: "place", dy: -40, t: 0.9 }, { k: "label", at: LL, text: "Llívia", kind: "zone", dy: -44, t: 0.4 }, { k: "label", at: PUIG, text: "Puigcerdà", kind: "place", dy: 40, t: 0.6 }] },
+  { kind: "signs", objective: "The same road, highlighted, with the stop-signs tag", background: "satellite imagery", cam: { at: LL_CENTRE, z: 12.7 }, tag: "1980s: the war of the stop signs",
+    overlays: [{ k: "line", geo: "corridorRoute", color: C.zone, width: 9, d: 1.4, t: 0.3 }, { k: "label", at: LL_MID, text: "Stop signs removed overnight", kind: "place", dy: -40, t: 0.9 }] },
+  { kind: "open", objective: "The road in the route colour again with no formal borders", background: "satellite imagery", cam: { at: LL_CENTRE, z: 12.3 }, tag: "Since 1995: no formal borders",
+    overlays: [{ k: "line", geo: "corridorRoute", color: C.route, width: 7, d: 1.6, t: 0.3, arrow: true }, { k: "label", at: LL_MID, text: "No formal borders", kind: "place", dy: -40, t: 0.9 }] },
+  { kind: "pop", objective: "Population figure over the enclave", background: "satellite imagery", cam: { at: [1.98, 42.468], z: 12.4 }, tag: "Llívia today",
+    stat: { color: C.zone, t: 0.5, rows: [{ value: "1,562", label: "people, register office 2025" }], source: "Source: Wikipedia, Llívia" } },
+  { kind: "close", objective: "Pull back to the whole enclave, then the question", background: "satellite imagery", cam: { at: [1.965, 42.452], z: 11.6 }, tag: "Would you have called it a village?",
+    overlays: [{ k: "fill", geo: "llivia", color: C.zone, outline: C.guide, opacity: 0.4, keep: true, t: 0.1 }, LL_FR(1.99, 42.54, 0.5), LL_FR(2.07, 42.46, 0.7), { k: "label", at: [1.9, 42.39], text: "Spain", kind: "country", t: 0.9 }] },
+];
+const LL_META = {
+  title: "The Spanish Town Surrounded by France #Shorts",
+  description: "Llívia is a Spanish exclave surrounded by the French département of Pyrénées-Orientales. Because of a technicality in the Treaty of the Pyrenees, signed in 1659, which transferred only villages to France, Llívia was considered a town and stayed Spanish. It is separated from the rest of Spain by a corridor about 1.6 km (1 mile) wide.\n\nSource: https://en.wikipedia.org/wiki/Ll%C3%ADvia (secondary summary).\nImagery: Sentinel-2 cloudless by EOX (CC BY 4.0). Boundaries and route: © OpenStreetMap contributors (ODbL); the road shown is a computed route from Llívia to Puigcerdà, about 4 miles. Locator outlines: Natural Earth (public domain); flags: Wikimedia Commons.\n\n#Shorts #geography #maps #HiddenPast",
+  tags: ["Llívia", "exclave", "Spain", "France", "Cerdanya", "Treaty of the Pyrenees", "border", "Hidden Past"],
+};
+
 // Locator inset content: which country, where in it, and the neighbour. Outlines and flags are fetched data (hp-locator.json), the marker is the article's own coordinate.
 const locator = (marker, place) => ({ countries: LOC.countries, flagData: LOC.flags, flags: ["United States", "Canada"], labels: [{ text: "United States", at: [-100, 39] }, { text: "Canada", at: [-100, 53] }], marker, place });
 
+const locatorEu = (marker, place, flags, roles) => ({ countries: LOC_EU.countries, flagData: LOC_EU.flags, bbox: [-11, 36, 21, 51.5], roles, flags, labels: [{ text: "Spain", at: [-3.5, 40] }, { text: "France", at: [2.4, 47.2] }], marker, place });
+
 export const STORIES = {
   "northwest-angle": { topic: "The Northwest Angle: how a map error left part of Minnesota above the 49th parallel", sources: { wi: NWA_SRC }, claims: NWA_CLAIMS, slots: NWA_SLOTS, scenes: NWA_SCENES, meta: NWA_META, locator: locator(NW, "Northwest Angle, Minnesota"), sourceTag: "Wikipedia: the only place in the contiguous United States north of the 49th parallel, excluding surveying errors." },
+  llivia: { topic: "Llívia: the Spanish town surrounded by France", sources: { wi: LL_SRC }, claims: LL_CLAIMS, slots: LL_SLOTS, scenes: LL_SCENES, meta: LL_META, locator: locatorEu(LL, "Llívia, Spain", ["Spain", "France"], { Spain: "home", France: "neighbor" }), sourceTag: "Source: Wikipedia, Llívia. Road shown: computed route to Puigcerdà, about 4 miles." },
   "point-roberts": { topic: "Point Roberts: the US town reached only through Canada", sources: { wi: PR_SRC }, claims: PR_CLAIMS, slots: PR_SLOTS, scenes: PR_SCENES, meta: PR_META, locator: locator(PRC, "Point Roberts, Washington"), sourceTag: "Source: Wikipedia, Point Roberts, Washington. Road shown: computed route, about 26 miles." },
 };
-export const GEO_PROPS = { ...GEO, lakeRing: GEO.lake.geometry.coordinates[0], routeCoords: GEO.route.coords };
+export const GEO_PROPS = { ...GEO, llivia: GEO_EU.llivia, ur: GEO_EU.ur, bourgMadame: GEO_EU.bourgMadame, corridorRoute: GEO_EU.corridor.route, lakeRing: GEO.lake.geometry.coordinates[0], routeCoords: GEO.route.coords };
