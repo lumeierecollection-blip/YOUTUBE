@@ -1,0 +1,72 @@
+{
+  "channel_id": "11",
+  "topic_slug": "esa-gaia-dr4-reveals-23-dormant-stellar-mass-black-holes",
+  "format": "shorts",
+  "hook": "The European Space Agency just identified 23 invisible giants hiding in space.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "The European Space Agency just identified 23 invisible giants hiding in space.",
+      "visual_cue": "Animated zoom into a dark patch of the Milky Way galaxy.",
+      "sfx_cue": "Deep, resonant space hum.",
+      "b_roll": [
+        "ESA Gaia space telescope mission animation"
+      ],
+      "text_overlay": {
+        "text": "23 New Black Holes Found"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "Gaia Data Release 4 used precision astrometry to locate these dormant stellar-mass black holes. What secrets do these dark remnants hold?",
+      "visual_cue": "Diagram showing the gravitational pull of a black hole on a nearby star.",
+      "sfx_cue": "Subtle gravitational distortion sound.",
+      "b_roll": [
+        "Gaia scientific data visualization of binary star systems"
+      ],
+      "text_overlay": {
+        "text": "5+ Solar Masses Each"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "Except the Gaia Collaboration also published 111 additional black hole candidates today.",
+      "visual_cue": "Map of the galaxy highlighting 111 flickering points of interest.",
+      "sfx_cue": "Fast pinging sounds representing data points.",
+      "b_roll": [
+        "Galactic star map animation"
+      ],
+      "text_overlay": {
+        "text": "111 More Candidates"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Gaia Black Hole 4 completes an orbit in just 1.88 days. These findings expand the known tally from 3 to 26.",
+      "visual_cue": "Close-up of Gaia Black Hole 4 binary system rotating rapidly.",
+      "sfx_cue": "Whirring orbital motion sound effect.",
+      "b_roll": [
+        "Simulation of binary star system with black hole"
+      ],
+      "text_overlay": {
+        "text": "1.88 Day Orbit"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "The Gaia Collaboration continues to map these 23 dormant black holes across the Milky Way.",
+      "visual_cue": "Slow pull-back to show the entire Milky Way galaxy.",
+      "sfx_cue": "Fading ethereal music.",
+      "b_roll": [
+        "Milky Way galaxy wide view"
+      ],
+      "text_overlay": {
+        "text": "Mapping the Shadows"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.cosmos.esa.int/web/gaia/dr4-black-holes",
+    "https://arxiv.org/html/2612.04279v1"
+  ]
+}

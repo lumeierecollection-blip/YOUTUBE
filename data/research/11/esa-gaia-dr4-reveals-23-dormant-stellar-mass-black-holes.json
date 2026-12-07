@@ -1,0 +1,102 @@
+{
+  "topic_slug": "esa-gaia-dr4-reveals-23-dormant-stellar-mass-black-holes",
+  "strongest_angle": "The European Space Agency's Gaia Data Release 4 uses precision astrometry to expand the known tally of dormant stellar-mass black holes by identifying 23 new black holes, 111 candidates, and extreme systems like Gaia BH21 and Gaia Black Hole 4.",
+  "key_facts": [
+    {
+      "fact": "The European Space Agency's Gaia space telescope identified 23 new dormant stellar-mass black holes in Gaia Data Release 4, adding to the 3 black holes previously found by Gaia.",
+      "source_url": "https://www.cosmos.esa.int/web/gaia/dr4-black-holes",
+      "source_name": "ESA COSMOS",
+      "confidence": "high"
+    },
+    {
+      "fact": "The Gaia Collaboration published 111 additional black hole candidates alongside the 23 newly identified dormant black holes.",
+      "source_url": "https://www.cosmos.esa.int/web/gaia/dr4-black-holes",
+      "source_name": "ESA COSMOS",
+      "confidence": "high"
+    },
+    {
+      "fact": "The European Space Agency identified Gaia BH21 as a dormant black hole orbiting a white dwarf star companion.",
+      "source_url": "https://www.cosmos.esa.int/web/gaia/dr4-black-holes",
+      "source_name": "ESA COSMOS",
+      "confidence": "high"
+    },
+    {
+      "fact": "The European Space Agency documented Gaia Black Hole 4 as a stellar-mass black hole system with a short orbital period of 1.88 days.",
+      "source_url": "https://www.cosmos.esa.int/web/gaia/dr4-black-holes",
+      "source_name": "ESA COSMOS",
+      "confidence": "high"
+    },
+    {
+      "fact": "The Gaia Collaboration reported in arXiv research that all 23 newly discovered dormant black holes possess masses greater than 5 Suns.",
+      "source_url": "https://arxiv.org/html/2612.04279v1",
+      "source_name": "arXiv",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "New dormant black holes identified in Gaia DR4",
+      "value": 23,
+      "unit": "black holes",
+      "source_url": "https://www.cosmos.esa.int/web/gaia/dr4-black-holes"
+    },
+    {
+      "label": "Dormant black holes previously discovered by Gaia",
+      "value": 3,
+      "unit": "black holes",
+      "source_url": "https://www.cosmos.esa.int/web/gaia/dr4-black-holes"
+    },
+    {
+      "label": "Black hole candidates published in Gaia DR4",
+      "value": 111,
+      "unit": "candidates",
+      "source_url": "https://www.cosmos.esa.int/web/gaia/dr4-black-holes"
+    },
+    {
+      "label": "Orbital period of Gaia Black Hole 4",
+      "value": 1.88,
+      "unit": "days",
+      "source_url": "https://www.cosmos.esa.int/web/gaia/dr4-black-holes"
+    },
+    {
+      "label": "Minimum mass of newly discovered dormant black holes",
+      "value": 5,
+      "unit": "solar masses",
+      "source_url": "https://www.esa.int/ga/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond"
+    }
+  ],
+  "quotes": [
+    {
+      "text": "Gaia finds in total 23 new black holes and publishes another 111 black hole candidates. That is on top of the 3 black holes found by Gaia before today.",
+      "speaker": "ESA Gaia Mission Team",
+      "source_name": "ESA COSMOS",
+      "source_url": "https://www.cosmos.esa.int/web/gaia/dr4-black-holes"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "European Space Agency",
+      "kind": "organization"
+    },
+    {
+      "name": "Gaia space telescope",
+      "kind": "object"
+    },
+    {
+      "name": "Gaia Collaboration",
+      "kind": "organization"
+    },
+    {
+      "name": "Gaia BH21",
+      "kind": "object"
+    },
+    {
+      "name": "Gaia Black Hole 4",
+      "kind": "object"
+    },
+    {
+      "name": "Milky Way",
+      "kind": "place"
+    }
+  ]
+}
