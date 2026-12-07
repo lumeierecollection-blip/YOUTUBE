@@ -1,0 +1,49 @@
+name: Narration and shot alignment (reference vs ours)
+
+# Push to refvis/** (or dispatch). Reference: aligns the committed Moon caption transcripts with the committed scene-cut lists (no YouTube access).
+# Ours: downloads the episode artifact of each run listed in data/clone/ours-runs.txt ("<name> <run-id> <artifact>"), measures cuts, camera motion and visual
+# class per shot, transcribes the voice with faster-whisper, and aligns it the same way. Commits only derived numbers and text to the branch.
+on:
+  push:
+    branches: ["refvis/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  align:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg tesseract-ocr
+          pip install --quiet faster-whisper opencv-python-headless numpy pillow pytesseract
+      - name: Reference
+        run: |
+          mkdir -p data/clone/alignment
+          for t in docs/moon-study/transcripts/*.txt; do
+            n=$(basename "$t" .txt); c="docs/moon-study/scenes/$n-scene-cuts.txt"
+            [ -f "$c" ] && python scripts/clone/align.py "ref-$n" "$t" "$c"
+          done
+      - name: Ours
+        run: python scripts/clone/ours-align.py
+      - run: python scripts/clone/compare-alignment.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: alignment-${{ github.run_id }}
+          retention-days: 3
+          path: data/clone/alignment
+      - name: Commit derived numbers
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          git add data/clone/alignment
+          git diff --cached --quiet || { git commit -m "Narration and shot alignment (run ${{ github.run_id }})"; git pull -q --rebase; git push; }

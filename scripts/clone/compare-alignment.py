@@ -1,0 +1,15 @@
+"""Write data/clone/alignment/COMPARE.md: one row per aligned video (reference and ours) from data/clone/alignment/*.json."""
+import glob, json
+R = [json.load(open(f)) for f in sorted(glob.glob('data/clone/alignment/*.json'))]
+K = ['duration', 'shots', 'cuts_per_min', 'cuts_per_min_first_60s', 'median_shot_s', 'cut_within_0.6s_of_phrase_start', 'median_words_per_shot', 'silent_shots_share', 'words_per_min']
+L = ['# Narration and shot alignment, reference vs ours', '',
+     'Measured by scripts/clone/align.py. Reference: YouTube auto-captions (1 s resolution) and automatic scene-cut lists. Ours: whisper words and the same cut method. Heuristic; see each file.', '',
+     '| video | ' + ' | '.join(K) + ' |', '|---|' + '---|' * len(K)]
+for r in R:
+    L.append(f"| {r['name']} | " + ' | '.join(str(r[k]) for k in K) + ' |')
+L += ['', 'Camera motion and visual class, share of runtime (ours only, measured per shot):', '']
+for r in R:
+    if 'camera_share_of_runtime' in r:
+        L.append(f"- {r['name']}: camera {r['camera_share_of_runtime']}; class {r['class_share_of_runtime']}")
+open('data/clone/alignment/COMPARE.md', 'w').write('\n'.join(L) + '\n')
+print('\n'.join(L))
