@@ -1,0 +1,52 @@
+name: Thumbnails Preview
+
+# Renders only the thumbnails (platform/longform/v2/make-thumbs.mjs) of the Rival Lines episodes on this branch. No video, no credentials, no upload.
+on:
+  push:
+    branches:
+      - "thumbs/**"
+
+permissions:
+  contents: read
+
+jobs:
+  thumbs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            src/skills/remotion-render/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tools
+        run: |
+          retry() { for pause in 20 60 120 0; do "$@" && return 0; [ "$pause" = 0 ] && return 1; echo "retrying in ${pause}s"; sleep "$pause"; done; }
+          install() { npm ci --no-audit --no-fund || npm install --no-audit --no-fund; }
+          retry install
+          cd src/skills/remotion-render
+          retry install
+      - uses: browser-actions/setup-chrome@v1
+        id: chrome
+        with:
+          chrome-version: stable
+      - name: Render the thumbnails
+        env:
+          CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
+          REMOTION_CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+        run: |
+          for s in rival-lines-pl-shots-rec rival-lines-pl-halftime-rec rival-lines-pl-favourites-rec; do
+            node platform/longform/v2/make-thumbs.mjs "$s" 2>&1 | { grep -v composed-scene || true; }
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: thumbs-${{ github.run_id }}
+          retention-days: 14
+          path: output/longform-prod/*/thumbnails/*.jpg
