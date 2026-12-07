@@ -1,0 +1,82 @@
+{
+  "pass": true,
+  "failures": [],
+  "duration_s": 34.88,
+  "width": 1080,
+  "height": 1920,
+  "frame_rate": "30/1",
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "mean_volume_db": -22.4,
+  "max_volume_db": -2.9,
+  "black_segments": 0,
+  "frozen_segments": 0,
+  "narration": {
+    "engine": "gemini:Rasalgethi",
+    "seconds": 34.370458,
+    "wpm": 130.9,
+    "playback_speed": 1
+  },
+  "fps": 30,
+  "script": {
+    "approved_by": "not reviewed by the engine critic",
+    "written_by": "written directly on the owner's instruction from fetched sources",
+    "independent_provider": false
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "start_s": 0,
+      "end_s": 5.333333333333333
+    },
+    {
+      "id": "s2",
+      "kind": "surrounded",
+      "start_s": 5.333333333333333,
+      "end_s": 9.366666666666667
+    },
+    {
+      "id": "s3",
+      "kind": "payoff",
+      "start_s": 9.366666666666667,
+      "end_s": 13.5
+    },
+    {
+      "id": "s4",
+      "kind": "strip",
+      "start_s": 13.5,
+      "end_s": 18.733333333333334
+    },
+    {
+      "id": "s5",
+      "kind": "francs",
+      "start_s": 18.733333333333334,
+      "end_s": 21.966666666666665
+    },
+    {
+      "id": "s6",
+      "kind": "police",
+      "start_s": 21.966666666666665,
+      "end_s": 24.733333333333334
+    },
+    {
+      "id": "s7",
+      "kind": "border",
+      "start_s": 24.733333333333334,
+      "end_s": 27.5
+    },
+    {
+      "id": "s8",
+      "kind": "pop",
+      "start_s": 27.5,
+      "end_s": 32.06666666666667
+    },
+    {
+      "id": "s9",
+      "kind": "close",
+      "start_s": 32.06666666666667,
+      "end_s": 34.833333333333336
+    }
+  ]
+}
