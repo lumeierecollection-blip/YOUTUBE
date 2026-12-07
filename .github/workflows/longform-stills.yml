@@ -54,7 +54,7 @@ jobs:
           keys="hidden-past,ai-tested,court-and-spotlight,rival-lines,red-space-facts,psychology,celebrity-news"
           for k in ${keys//,/ }; do case "$b" in "$k"*) keys="$k";; esac; done
           echo "channels: $keys"
-          node platform/longform/stills/run.mjs "$keys"
+          for e in rival-lines-pl-shots-rec rival-lines-pl-halftime-rec rival-lines-pl-favourites-rec; do STILLS_EPISODE=$e SHOTS="^thumb" STILLS_OUT=output/longform-approval/$e node platform/longform/stills/run.mjs "$keys"; done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
