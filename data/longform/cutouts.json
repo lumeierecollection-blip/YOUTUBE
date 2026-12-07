@@ -1,4 +1,32 @@
 [
- { "src": "src/skills/remotion-render/public/lf2/rival-lines/lei-vardy-2015.jpg", "dst": "src/skills/remotion-render/public/lf2/rival-lines/lei-vardy-2015-cutout.png", "args": ["--model", "birefnet-general", "--max", "2400"] },
- { "src": "src/skills/remotion-render/public/lf2/rival-lines/lei-mahrez.jpg", "dst": "src/skills/remotion-render/public/lf2/rival-lines/lei-mahrez-cutout.png", "args": ["--model", "birefnet-general", "--max", "2400"] }
+ {
+  "src": "src/skills/remotion-render/public/lf2/rival-lines/lei-vardy-2015.jpg",
+  "dst": "src/skills/remotion-render/public/lf2/rival-lines/lei-vardy-2015-cutout.png",
+  "args": [
+   "--model",
+   "birefnet-general",
+   "--max",
+   "2400"
+  ]
+ },
+ {
+  "src": "src/skills/remotion-render/public/lf2/rival-lines/lei-mahrez.jpg",
+  "dst": "src/skills/remotion-render/public/lf2/rival-lines/lei-mahrez-cutout.png",
+  "args": [
+   "--model",
+   "birefnet-general",
+   "--max",
+   "2400"
+  ]
+ },
+ {
+  "src": "src/skills/remotion-render/public/lf2/rival-lines/palmer-2024.jpg",
+  "dst": "src/skills/remotion-render/public/lf2/rival-lines/palmer-2024-cutout.png",
+  "args": [
+   "--model",
+   "birefnet-general",
+   "--max",
+   "2400"
+  ]
+ }
 ]
