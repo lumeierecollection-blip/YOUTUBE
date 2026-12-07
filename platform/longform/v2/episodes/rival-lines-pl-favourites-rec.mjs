@@ -78,6 +78,6 @@ export const EPISODE = {
   ],
   thumbs: [
     {name: "thumb1-favourites", type: "ixslip", tag: "Do bookmakers know?", slip: {head: "PRE-SEASON PRICE 2015/16", name: "Leicester City", line: "to win the Premier League", odds: "5,000-1", foot: "BOOKMAKERS' PRICE", stamp: "WON"}, cut: {src: "lf2/rival-lines/lei-vardy-2015-cutout.png", x: 1230, bottom: 0, h: 900}, credit: `${PC("lei-vardy-2015")} · Leicester City v Sunderland, Sep 2015`},
-    {name: "thumb2-5000", type: "ixslip", tag: "Heavy favourites fail", slip: {head: "SHORTEST-PRICED FAVOURITES", name: "681 heavy favourites", line: "at odds of 1.25 or shorter", odds: "124", foot: "DID NOT WIN", stamp: "NO WIN"}, cut: {src: "lf2/rival-lines/lei-vardy-2015-cutout.png", x: 1230, bottom: 0, h: 900}, credit: `${PC("lei-vardy-2015")} · Leicester City v Sunderland, Sep 2015`},
+    {name: "thumb2-5000", type: "ixslip", tag: "Favourites fail", slip: {head: "SHORTEST-PRICED FAVOURITES", name: "681 favourites", line: "at odds of 1.25 or shorter", odds: "124", foot: "DID NOT WIN"}, cut: {src: "lf2/rival-lines/lei-vardy-2015-cutout.png", x: 1230, bottom: 0, h: 900}, credit: `${PC("lei-vardy-2015")} · Leicester City v Sunderland, Sep 2015`},
   ],
 };
