@@ -1,0 +1,76 @@
+{
+  "pass": true,
+  "failures": [],
+  "duration_s": 32.576,
+  "width": 1080,
+  "height": 1920,
+  "frame_rate": "30/1",
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "mean_volume_db": -20.9,
+  "max_volume_db": -2.8,
+  "black_segments": 0,
+  "frozen_segments": 0,
+  "narration": {
+    "engine": "gemini:Rasalgethi",
+    "seconds": 32.066,
+    "wpm": 132.9,
+    "playback_speed": 1
+  },
+  "fps": 30,
+  "script": {
+    "approved_by": "not reviewed by the engine critic",
+    "written_by": "written directly on the owner's instruction from fetched sources",
+    "independent_provider": false
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "start_s": 0,
+      "end_s": 3.7666666666666666
+    },
+    {
+      "id": "s2",
+      "kind": "corridor",
+      "start_s": 3.7666666666666666,
+      "end_s": 8.233333333333333
+    },
+    {
+      "id": "s3",
+      "kind": "payoff",
+      "start_s": 8.233333333333333,
+      "end_s": 13.666666666666666
+    },
+    {
+      "id": "s4",
+      "kind": "maps",
+      "start_s": 13.666666666666666,
+      "end_s": 18.133333333333333
+    },
+    {
+      "id": "s5",
+      "kind": "franco",
+      "start_s": 18.133333333333333,
+      "end_s": 21.966666666666665
+    },
+    {
+      "id": "s6",
+      "kind": "signs",
+      "start_s": 21.966666666666665,
+      "end_s": 25.8
+    },
+    {
+      "id": "s7",
+      "kind": "open",
+      "start_s": 25.8,
+      "end_s": 30.666666666666668
+    },
+    {
+      "id": "s8",
+      "kind": "close",
+      "start_s": 30.666666666666668,
+      "end_s": 32.53333333333333
+    }
+  ]
+}
