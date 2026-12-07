@@ -14,7 +14,8 @@ def g(p):
 res = {'name': name, 'integrated_lufs': g(r'I:\s+(-?[\d.]+) LUFS'), 'loudness_range_lu': g(r'LRA:\s+(-?[\d.]+) LU'), 'true_peak_dbfs': g(r'Peak:\s+(-?[\d.]+) dBFS')}
 s = subprocess.run(['ffmpeg', '-hide_banner', '-i', src, '-vn', '-af', 'silencedetect=noise=-45dB:d=0.35', '-f', 'null', '-'], capture_output=True, text=True).stderr
 res['silences'] = [[round(float(a) - float(d), 2), round(float(d), 2)] for a, d in re.findall(r'silence_end: ([\d.]+) \| silence_duration: ([\d.]+)', s)]
-y, sr = librosa.load(src, sr=22050, mono=True)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-vn', '-ac', '1', '-ar', '22050', '_ma.wav'], check=True)
+y, sr = librosa.load('_ma.wav', sr=22050, mono=True)
 hop = sr * 5
 res['loudness_db_per_5s'] = [round(float(20 * np.log10(np.sqrt(np.mean(y[i:i + hop] ** 2)) + 1e-9)), 1) for i in range(0, len(y) - hop, hop)]
 on = librosa.onset.onset_detect(y=y, sr=sr, units='time', backtrack=False, delta=0.25, wait=8)
