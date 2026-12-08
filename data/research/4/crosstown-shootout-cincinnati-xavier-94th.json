@@ -1,0 +1,117 @@
+{
+  "topic_slug": "crosstown-shootout-cincinnati-xavier-94th",
+  "strongest_angle": "Analyze the historic 94th meeting between the Cincinnati Bearcats and Xavier Musketeers at Fifth Third Arena, highlighted by a first-half scuffle and a 95-81 final score.",
+  "key_facts": [
+    {
+      "fact": "The 94th annual Crosstown Shootout featured a first-half benches-clearing scuffle at Fifth Third Arena with 7:51 left after an altercation between Xavier player Mike Nwoko and Cincinnati player Elijah Perryman on December 5, 2026.",
+      "source_url": "https://newsforce247.com/benches-clear-in-first-half-scuffle-at-94th-crosstown-shootout-in-cincinnati",
+      "source_name": "NewsForce247",
+      "confidence": "high"
+    },
+    {
+      "fact": "The Cincinnati Bearcats defeated the Xavier Musketeers with a final score of 95 to 81 during the physical matchup on December 5, 2026.",
+      "source_url": "https://www.si.com/college/cincinnati/basketball/calhoun-and-others-following-the-94th-annual-crosstown-shootout-01m948m6ss5q",
+      "source_name": "Sports Illustrated",
+      "confidence": "high"
+    },
+    {
+      "fact": "Tyler Tejada scored a team season-high 34 points for the Cincinnati Bearcats on 7-for-11 shooting, including five three-pointers, during the 94th Crosstown Shootout.",
+      "source_url": "https://www.si.com/college/cincinnati/basketball/calhoun-and-others-following-the-94th-annual-crosstown-shootout-01m948m6ss5q",
+      "source_name": "Sports Illustrated",
+      "confidence": "medium"
+    },
+    {
+      "fact": "Xavier player Tre Carroll scored a career-high 30 points during the 94th meeting of the Crosstown series hosted at Fifth Third Arena.",
+      "source_url": "https://particle.news/story/bench-scuffle-interrupts-94th-crosstown-shootout",
+      "source_name": "Particle News",
+      "confidence": "medium"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Meeting number",
+      "value": 94,
+      "unit": "meeting",
+      "source_url": "https://www.cincinnati.com/story/sports/college/othercolleges/2026/12/05/crosstown-shootout-shoving-match-gets-bearcats-musketeers-off-benches/93108379007"
+    },
+    {
+      "label": "Game time remaining during scuffle",
+      "value": 7.51,
+      "unit": "minutes",
+      "source_url": "https://newsforce247.com/benches-clear-in-first-half-scuffle-at-94th-crosstown-shootout-in-cincinnati"
+    },
+    {
+      "label": "Cincinnati final score",
+      "value": 95,
+      "unit": "points",
+      "source_url": "https://www.si.com/college/cincinnati/basketball/calhoun-and-others-following-the-94th-annual-crosstown-shootout-01m948m6ss5q"
+    },
+    {
+      "label": "Xavier final score",
+      "value": 81,
+      "unit": "points",
+      "source_url": "https://www.si.com/college/cincinnati/basketball/calhoun-and-others-following-the-94th-annual-crosstown-shootout-01m948m6ss5q"
+    },
+    {
+      "label": "Tyler Tejada total points",
+      "value": 34,
+      "unit": "points",
+      "source_url": "https://www.si.com/college/cincinnati/basketball/calhoun-and-others-following-the-94th-annual-crosstown-shootout-01m948m6ss5q"
+    },
+    {
+      "label": "Tyler Tejada field goals made",
+      "value": 7,
+      "unit": "field goals",
+      "source_url": "https://www.si.com/college/cincinnati/basketball/calhoun-and-others-following-the-94th-annual-crosstown-shootout-01m948m6ss5q"
+    },
+    {
+      "label": "Tyler Tejada field goals attempted",
+      "value": 11,
+      "unit": "field goals",
+      "source_url": "https://www.si.com/college/cincinnati/basketball/calhoun-and-others-following-the-94th-annual-crosstown-shootout-01m948m6ss5q"
+    },
+    {
+      "label": "Tyler Tejada three-pointers made",
+      "value": 5,
+      "unit": "three-pointers",
+      "source_url": "https://www.si.com/college/cincinnati/basketball/calhoun-and-others-following-the-94th-annual-crosstown-shootout-01m948m6ss5q"
+    },
+    {
+      "label": "Tre Carroll total points",
+      "value": 30,
+      "unit": "points",
+      "source_url": "https://particle.news/story/bench-scuffle-interrupts-94th-crosstown-shootout"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Cincinnati Bearcats",
+      "kind": "organization"
+    },
+    {
+      "name": "Xavier Musketeers",
+      "kind": "organization"
+    },
+    {
+      "name": "Elijah Perryman",
+      "kind": "person"
+    },
+    {
+      "name": "Mike Nwoko",
+      "kind": "person"
+    },
+    {
+      "name": "Tyler Tejada",
+      "kind": "person"
+    },
+    {
+      "name": "Fifth Third Arena",
+      "kind": "place"
+    },
+    {
+      "name": "Tre Carroll",
+      "kind": "person"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "channel_id": "4",
+  "topic_slug": "crosstown-shootout-cincinnati-xavier-94th",
+  "format": "shorts",
+  "hook": "The 94th Crosstown Shootout erupted when benches cleared with 7.51 minutes remaining.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "The 94th Crosstown Shootout erupted when benches cleared with 7.51 minutes remaining.",
+      "text_overlay": {
+        "text": "94th Crosstown Shootout"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "On December 5, 2026, Cincinnati met Xavier at Fifth Third Arena. With 7.51 minutes left, Mike Nwoko clashed with Elijah Perryman. Which team pulled away to score 95 points?",
+      "text_overlay": {
+        "text": "Fifth Third Arena"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "However, Xavier didn't yield as Tre Carroll scored a career-high 30 points at Fifth Third Arena.",
+      "text_overlay": {
+        "text": "30 Points"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Tyler Tejada dominated by scoring 34 points for the Cincinnati Bearcats. He couldn't be stopped, hitting 5 three-pointers on 7-for-11 shooting during the 94th meeting. That offense secured the 95 to 81 victory.",
+      "text_overlay": {
+        "text": "34 Points | 95-81"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Cincinnati claimed the 94th Crosstown Shootout by 14 points.",
+      "text_overlay": {
+        "text": "Final Margin: 14"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://newsforce247.com/benches-clear-in-first-half-scuffle-at-94th-crosstown-shootout-in-cincinnati",
+    "https://www.si.com/college/cincinnati/basketball/calhoun-and-others-following-the-94th-annual-crosstown-shootout-01m948m6ss5q",
+    "https://particle.news/story/bench-scuffle-interrupts-94th-crosstown-shootout"
+  ]
+}
