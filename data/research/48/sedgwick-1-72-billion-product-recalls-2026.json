@@ -1,0 +1,89 @@
+{
+  "topic_slug": "sedgwick-1-72-billion-product-recalls-2026",
+  "strongest_angle": "Analyzing Sedgwick's Product Safety and Recall Index data released in December 2026, examining how U.S. product recalls surpassed previous full-year records by reaching 1.72 billion units in the first nine months.",
+  "key_facts": [
+    {
+      "fact": "Sedgwick's Product Safety and Recall Index reported that U.S. product recalls reached 1.72 billion units in the first three quarters of 2026, based in Memphis, Tennessee.",
+      "source_url": "https://www.sedgwick.com/press-release/u-s-recall-volume-tops-annual-record-in-just-nine-months",
+      "source_name": "Sedgwick Press Release",
+      "confidence": "high"
+    },
+    {
+      "fact": "The 1.72 billion units recalled through September 2026 surpassed the previous full-year record of 1.48 billion units set in the year 2022.",
+      "source_url": "https://newsfilter.io/articles/u-s-recall-volume-tops-annual-record-in-just-nine-months-9a58ca16e81f58219c02e5b7a34efd70",
+      "source_name": "PR Newswire via Newsfilter",
+      "confidence": "high"
+    },
+    {
+      "fact": "According to the Sedgwick Recall Index published in December 2026, there were 776 medical device recalls involving 997.25 million units over the first three quarters.",
+      "source_url": "https://www.fdaweb.com/medical-device-recalls-up-again-drug-recalls-down",
+      "source_name": "FDAweb",
+      "confidence": "high"
+    },
+    {
+      "fact": "Regulatory bodies recorded 2,546 total recall events during the first three quarters of 2026, tracked across agencies like NHTSA, CPSC, FDA, and USDA.",
+      "source_url": "https://newsfilter.io/articles/u-s-recall-volume-tops-annual-record-in-just-nine-months-9a58ca16e81f58219c02e5b7a34efd70",
+      "source_name": "PR Newswire via Newsfilter",
+      "confidence": "medium"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "2026 Nine-Month Recall Volume",
+      "value": 1.72,
+      "unit": "billion units",
+      "source_url": "https://www.sedgwick.com/press-release/u-s-recall-volume-tops-annual-record-in-just-nine-months"
+    },
+    {
+      "label": "Previous Full-Year Record (2022)",
+      "value": 1.48,
+      "unit": "billion units",
+      "source_url": "https://newsfilter.io/articles/u-s-recall-volume-tops-annual-record-in-just-nine-months-9a58ca16e81f58219c02e5b7a34efd70"
+    },
+    {
+      "label": "2026 Medical Device Recalls Count",
+      "value": 776,
+      "unit": "recalls",
+      "source_url": "https://www.fdaweb.com/medical-device-recalls-up-again-drug-recalls-down"
+    },
+    {
+      "label": "2026 Medical Device Recall Units",
+      "value": 997.25,
+      "unit": "million units",
+      "source_url": "https://www.fdaweb.com/medical-device-recalls-up-again-drug-recalls-down"
+    },
+    {
+      "label": "Total Recall Events (First Three Quarters)",
+      "value": 2546,
+      "unit": "events",
+      "source_url": "https://newsfilter.io/articles/u-s-recall-volume-tops-annual-record-in-just-nine-months-9a58ca16e81f58219c02e5b7a34efd70"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Sedgwick",
+      "kind": "organization"
+    },
+    {
+      "name": "Memphis",
+      "kind": "place"
+    },
+    {
+      "name": "National Highway Traffic Safety Administration",
+      "kind": "organization"
+    },
+    {
+      "name": "Consumer Product Safety Commission",
+      "kind": "organization"
+    },
+    {
+      "name": "Food and Drug Administration",
+      "kind": "organization"
+    },
+    {
+      "name": "Department of Agriculture",
+      "kind": "organization"
+    }
+  ]
+}

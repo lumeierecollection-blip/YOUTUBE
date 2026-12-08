@@ -1,0 +1,67 @@
+{
+  "channel_id": "48",
+  "topic_slug": "sedgwick-1-72-billion-product-recalls-2026",
+  "format": "shorts",
+  "hook": "U.S. product recalls reached 1.72 billion units in 9 months.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "U.S. product recalls reached 1.72 billion units in 9 months.",
+      "b_roll": [
+        "Motion graphic showing a rapid counter advancing to 1.72 billion recalled units"
+      ],
+      "text_overlay": {
+        "text": "1.72 Billion Recalls"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "In December 2026, the Sedgwick Recall Index tracked 2,546 recall events across federal agencies. Which sector pushed recall volume past 1.48 billion units?",
+      "b_roll": [
+        "Document icon depicting the Sedgwick Product Safety and Recall Index report",
+        "Map graphic highlighting Memphis, Tennessee",
+        "Bar chart depicting 2,546 total recall events across regulatory bodies"
+      ],
+      "text_overlay": {
+        "text": "2,546 Recall Events"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "However, medical device recalls didn't stop there, reaching 997.25 million units through September.",
+      "b_roll": [
+        "Highlight graphic isolating 997.25 million medical device units"
+      ],
+      "text_overlay": {
+        "text": "997.25M Medical Device Units"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Regulatory filings logged 776 medical device recalls through September 2026. Federal tracking covered agencies including NHTSA, CPSC, and FDA.",
+      "b_roll": [
+        "Data card displaying 776 medical device recall filings",
+        "Comparison bar graph matching 1.72 billion units in 2026 against 1.48 billion units in 2022",
+        "List icon showing federal agency acronyms NHTSA, CPSC, and FDA"
+      ],
+      "text_overlay": {
+        "text": "Surpasses 2022 Record"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "That 1.72 billion figure set a new national recall record.",
+      "b_roll": [
+        "Final summary graphic displaying the 1.72 billion unit record"
+      ],
+      "text_overlay": {
+        "text": "Record 1.72B Units"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.sedgwick.com/press-release/u-s-recall-volume-tops-annual-record-in-just-nine-months",
+    "https://newsfilter.io/articles/u-s-recall-volume-tops-annual-record-in-just-nine-months-9a58ca16e81f58219c02e5b7a34efd70",
+    "https://www.fdaweb.com/medical-device-recalls-up-again-drug-recalls-down"
+  ]
+}
