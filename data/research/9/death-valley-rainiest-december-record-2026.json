@@ -1,0 +1,51 @@
+{
+  "topic_slug": "death-valley-rainiest-december-record-2026",
+  "strongest_angle": "Death Valley National Park experienced unprecedented flash flooding on December 1 and 2, 2026, when a slow-moving winter storm fueled by super El Nino dropped 1.73 inches of rain at Furnace Creek, shattering historical December rainfall records.",
+  "key_facts": [
+    {
+      "fact": "Death Valley National Park experienced widespread flash floods on December 1 and 2, 2026.",
+      "source_url": "https://www.nps.gov/deva/learn/news/2026-flooding.htm",
+      "source_name": "U.S. National Park Service",
+      "confidence": "high"
+    },
+    {
+      "fact": "A storm dropped 1.73 inches of rain Tuesday and Wednesday at Furnace Creek, making this Death Valley’s wettest December on record, according to the National Park Service.",
+      "source_url": "https://lasvegassun.com/news/2026/dec/04/death-valley-crews-begin-cleanup-after-heavy-rains",
+      "source_name": "Las Vegas Sun",
+      "confidence": "high"
+    },
+    {
+      "fact": "A powerful slow-moving winter storm hammered Death Valley National Park earlier this week, setting a new record for the rainiest December in the park's history.",
+      "source_url": "https://nevadacurrent.com/2026/12/04/3-days-in-death-valley-sets-record-for-rainiest-december",
+      "source_name": "Nevada Current",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Furnace Creek Rainfall Accumulation",
+      "value": 1.73,
+      "unit": "inches",
+      "source_url": "https://lasvegassun.com/news/2026/dec/04/death-valley-crews-begin-cleanup-after-heavy-rains"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "Death Valley National Park",
+      "kind": "place"
+    },
+    {
+      "name": "Furnace Creek",
+      "kind": "place"
+    },
+    {
+      "name": "National Park Service",
+      "kind": "organization"
+    },
+    {
+      "name": "Caltrans",
+      "kind": "organization"
+    }
+  ],
+  "quotes": []
+}
