@@ -1,0 +1,71 @@
+{
+  "channel_id": "17",
+  "topic_slug": "toba-supervolcano-magma-reservoir-180-cubic-kilometres",
+  "format": "shorts",
+  "hook": "Beneath Sumatra's Toba supervolcano, there's a reservoir holding roughly 180 cubic kilometres of molten rock.",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "0:00-0:05",
+      "voiceover": "Beneath Sumatra's Toba supervolcano, there's a reservoir holding roughly 180 cubic kilometres of molten rock.",
+      "visual_cue": "Satellite radar map of Lake Toba caldera on the island of Sumatra.",
+      "sfx_cue": "Low seismic hum",
+      "text_overlay": {
+        "text": "180 KM³ MOLTEN ROCK"
+      }
+    },
+    {
+      "id": "setup",
+      "timing": "0:05-0:20",
+      "voiceover": "74,000 years ago, the Toba volcano on Sumatra erupted 5,300 cubic kilometres of magma. At Mainz University, Professor Boris Kaus measured the underground reservoir in Indonesia. How much molten magma remains under Toba?",
+      "visual_cue": "Geological cross-section illustration of Sumatra island showing subsurface volcanic reservoirs.",
+      "b_roll": [
+        "Sumatra volcanic landscape wide shot",
+        "Mainz University computer geological model"
+      ],
+      "sfx_cue": "Deep rumbling bass drop",
+      "text_overlay": {
+        "text": "74,000 YEARS AGO"
+      }
+    },
+    {
+      "id": "rehook",
+      "timing": "0:20-0:26",
+      "voiceover": "Except the reservoir still holds 180 cubic kilometres of liquid magma beneath Toba.",
+      "visual_cue": "Subsurface thermal tomographic map highlighting liquid magma under Lake Toba.",
+      "sfx_cue": "Subterranean impact pulse",
+      "text_overlay": {
+        "text": "180 KM³ STILL REMAINS"
+      }
+    },
+    {
+      "id": "payoff",
+      "timing": "0:26-0:41",
+      "voiceover": "That follows the historic eruption of 5,300 cubic kilometres.",
+      "visual_cue": "3D seismic tomography rendering of the active Toba volcanic reservoir system.",
+      "b_roll": [
+        "Nature research journal title banner",
+        "Aerial perspective of Lake Toba landscape"
+      ],
+      "sfx_cue": "Rising atmospheric riser",
+      "text_overlay": {
+        "text": "5,300 KM³ HISTORIC ERUPTION"
+      }
+    },
+    {
+      "id": "close",
+      "timing": "0:41-0:45",
+      "voiceover": "In Indonesia, Kaus's team at Mainz University confirmed there's 180 cubic kilometres of magma beneath Toba.",
+      "visual_cue": "Cinematic wide view across Lake Toba caldera ringed by volcanic slopes.",
+      "transition_out": "Fade to black",
+      "text_overlay": {
+        "text": "TOBA SUPERVOLCANO"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.nature.com/articles/d41586-026-03983-3",
+    "https://magazine.unibo.it/en/articles/ambient-noise-reveals-what-the-toba-super-volcano-is-made-of",
+    "https://press.uni-mainz.de/amount-of-magma-beneath-indonesias-toba-supervolcano-determined"
+  ]
+}

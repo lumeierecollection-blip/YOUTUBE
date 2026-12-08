@@ -1,0 +1,67 @@
+{
+  "topic_slug": "toba-supervolcano-magma-reservoir-180-cubic-kilometres",
+  "strongest_angle": "Volcanologists have determined that the magma reservoir beneath Indonesia's Toba supervolcano holds roughly 180 cubic kilometres of molten rock following a historic eruption 74,000 years ago.",
+  "key_facts": [
+    {
+      "fact": "Scientists estimate that the reservoir beneath the Toba supervolcano holds roughly 180 cubic kilometres of molten rock.",
+      "source_url": "https://www.nature.com/articles/d41586-026-03983-3",
+      "source_name": "Nature",
+      "confidence": "high"
+    },
+    {
+      "fact": "Approximately 74,000 years ago, the Toba volcano on the island of Sumatra, in Indonesia, erupted an estimated 5,300 cubic kilometres of magma.",
+      "source_url": "https://magazine.unibo.it/en/articles/ambient-noise-reveals-what-the-toba-super-volcano-is-made-of",
+      "source_name": "University of Bologna Magazine",
+      "confidence": "high"
+    },
+    {
+      "fact": "An international research team led by Professor Boris Kaus of Mainz University has determined the amount of magma beneath Indonesia’s Toba supervolcano.",
+      "source_url": "https://press.uni-mainz.de/amount-of-magma-beneath-indonesias-toba-supervolcano-determined",
+      "source_name": "Mainz University Press",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Molten rock reservoir volume",
+      "value": 180,
+      "unit": "cubic kilometres",
+      "source_url": "https://www.nature.com/articles/d41586-026-03983-3"
+    },
+    {
+      "label": "Years ago of historic eruption",
+      "value": 74000,
+      "unit": "years",
+      "source_url": "https://magazine.unibo.it/en/articles/ambient-noise-reveals-what-the-toba-super-volcano-is-made-of"
+    },
+    {
+      "label": "Magma erupted 74,000 years ago",
+      "value": 5300,
+      "unit": "cubic kilometres",
+      "source_url": "https://magazine.unibo.it/en/articles/ambient-noise-reveals-what-the-toba-super-volcano-is-made-of"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Toba",
+      "kind": "place"
+    },
+    {
+      "name": "Sumatra",
+      "kind": "place"
+    },
+    {
+      "name": "Indonesia",
+      "kind": "place"
+    },
+    {
+      "name": "Boris Kaus",
+      "kind": "person"
+    },
+    {
+      "name": "Mainz University",
+      "kind": "organization"
+    }
+  ]
+}
