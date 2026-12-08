@@ -1,0 +1,86 @@
+{
+  "topic_slug": "ntsb-septa-silverliner-iv-train-fire-report",
+  "strongest_angle": "The National Transportation Safety Board's final report on the February 6, 2025 SEPTA Silverliner IV train fire in Ridley Park, Pennsylvania, revealed that inadequate maintenance, outdated monitoring systems, and nine subsequent smoke incidents prompted urgent safety recommendations.",
+  "key_facts": [
+    {
+      "fact": "The National Transportation Safety Board released its final investigation report regarding the February 6, 2025, SEPTA Silverliner IV train fire in Ridley Park, Pennsylvania.",
+      "source_url": "https://www.fox29.com/news/ntsb-faults-septa-final-report-ridley-park-train-fire-entirely-preventable",
+      "source_name": "FOX 29 Philadelphia",
+      "confidence": "high"
+    },
+    {
+      "fact": "More than 300 passengers were able to evacuate safely during the Ridley Park train fire incident involving SEPTA train 3223.",
+      "source_url": "https://whyy.org/articles/ntsb-septa-fire-ridley-park-delaware-county",
+      "source_name": "WHYY",
+      "confidence": "high"
+    },
+    {
+      "fact": "Four people reported minor injuries following the SEPTA Silverliner IV train fire incident in Ridley Park.",
+      "source_url": "https://whyy.org/articles/ntsb-septa-fire-ridley-park-delaware-county",
+      "source_name": "WHYY",
+      "confidence": "high"
+    },
+    {
+      "fact": "The probable cause of the fire was identified as a short-circuit in an electrical cable linking the traction motors on two Silverliner IV railcars in a six-car train.",
+      "source_url": "https://www.inquirer.com/transportation/ntsb-septa-train-fire-investigation-final-report-20261208.html",
+      "source_name": "The Philadelphia Inquirer",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Passengers evacuated",
+      "value": 300,
+      "unit": "passengers",
+      "source_url": "https://whyy.org/articles/ntsb-septa-fire-ridley-park-delaware-county"
+    },
+    {
+      "label": "Minor injuries reported",
+      "value": 4,
+      "unit": "people",
+      "source_url": "https://whyy.org/articles/ntsb-septa-fire-ridley-park-delaware-county"
+    },
+    {
+      "label": "Train number",
+      "value": 3223,
+      "unit": "train",
+      "source_url": "https://www.fox29.com/news/ntsb-faults-septa-final-report-ridley-park-train-fire-entirely-preventable"
+    },
+    {
+      "label": "Railcars in train",
+      "value": 6,
+      "unit": "railcars",
+      "source_url": "https://www.inquirer.com/transportation/ntsb-septa-train-fire-investigation-final-report-20261208.html"
+    }
+  ],
+  "quotes": [
+    {
+      "text": "The National Transportation Safety Board has released its final investigation report into the Feb. 6, 2025, SEPTA Silverliner IV train fire in Ridley Park, Pennsylvania, along with nine subsequent fire and smoke incidents recorded later that year.",
+      "speaker": "Amanda Hurley",
+      "source_name": "FOX 29 Philadelphia",
+      "source_url": "https://www.fox29.com/news/ntsb-faults-septa-final-report-ridley-park-train-fire-entirely-preventable"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "National Transportation Safety Board",
+      "kind": "organization"
+    },
+    {
+      "name": "Southeastern Pennsylvania Transportation Authority",
+      "kind": "organization"
+    },
+    {
+      "name": "Silverliner IV",
+      "kind": "object"
+    },
+    {
+      "name": "Ridley Park",
+      "kind": "place"
+    },
+    {
+      "name": "Pennsylvania",
+      "kind": "place"
+    }
+  ]
+}

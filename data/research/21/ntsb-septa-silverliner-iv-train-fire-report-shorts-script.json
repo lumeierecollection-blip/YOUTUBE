@@ -1,0 +1,86 @@
+{
+  "channel_id": "21",
+  "topic_slug": "ntsb-septa-silverliner-iv-train-fire-report",
+  "format": "shorts",
+  "hook": "300 passengers evacuated SEPTA train 3223 during a sudden fire.",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "0:00-0:05",
+      "voiceover": "300 passengers evacuated SEPTA train 3223 during a sudden fire.",
+      "visual_cue": "Archival footage of SEPTA commuter train cars stopped along tracks in Ridley Park with emergency responder lights flashing.",
+      "sfx_cue": "Distant train horn and emergency siren rise",
+      "b_roll": [
+        "SEPTA Silverliner IV train on tracks",
+        "Emergency response vehicles in Ridley Park"
+      ],
+      "text_overlay": {
+        "text": "300 PASSENGERS EVACUATED"
+      },
+      "transition_out": "Hard cut"
+    },
+    {
+      "id": "setup",
+      "timing": "0:05-0:20",
+      "voiceover": "On February 6, 2025, SEPTA train 3223 caught fire in Ridley Park, Pennsylvania. Four people reported minor injuries inside the six-car train. What caused the electrical short-circuit between traction motor cables on Silverliner IV railcars?",
+      "visual_cue": "Map graphic highlighting Ridley Park Pennsylvania, followed by detailed diagrams of a six-car passenger train electrical assembly.",
+      "sfx_cue": "Subtle electrical hum and low rhythmic bass drone",
+      "b_roll": [
+        "Pennsylvania rail corridor map graphic",
+        "Passenger train undercarriage technical diagram"
+      ],
+      "text_overlay": {
+        "text": "RIDLEY PARK, PA — FEB 6, 2025"
+      },
+      "transition_out": "Wipe left"
+    },
+    {
+      "id": "rehook",
+      "timing": "0:20-0:26",
+      "voiceover": "Worse, investigators later discovered nine subsequent smoke incidents on SEPTA trains.",
+      "visual_cue": "Document graphic listing incident logs with nine highlighted timeline markers across rail network records.",
+      "sfx_cue": "Low metallic thud",
+      "b_roll": [
+        "Official incident log records with highlighted entries"
+      ],
+      "text_overlay": {
+        "text": "9 SUBSEQUENT INCIDENTS"
+      },
+      "transition_out": "Fade to black"
+    },
+    {
+      "id": "payoff",
+      "timing": "0:26-0:42",
+      "voiceover": "The National Transportation Safety Board issued its final report on the incident. Investigators traced the probable cause to a short-circuit in an electrical cable. That cable linked traction motors across two Silverliner IV railcars.",
+      "visual_cue": "National Transportation Safety Board official report document header giving way to an exploded technical view of Silverliner IV traction motor cabling.",
+      "sfx_cue": "Document page flip sound followed by sharp rise in low tone",
+      "b_roll": [
+        "NTSB investigation report cover page",
+        "Traction motor cable connection diagram"
+      ],
+      "text_overlay": {
+        "text": "NTSB PROBABLE CAUSE: SHORT-CIRCUIT"
+      },
+      "transition_out": "Dissolve"
+    },
+    {
+      "id": "close",
+      "timing": "0:42-0:47",
+      "voiceover": "Nine subsequent smoke incidents prompted the National Transportation Safety Board, so they've issued urgent safety recommendations.",
+      "visual_cue": "Clear view of Silverliner IV train moving along clean tracks under blue skies.",
+      "sfx_cue": "Train rail clatter resolving to quiet ambient air sound",
+      "b_roll": [
+        "SEPTA passenger train moving along regional rail line"
+      ],
+      "text_overlay": {
+        "text": "SAFETY RECOMMENDATIONS ISSUED"
+      },
+      "transition_out": "Fade out"
+    }
+  ],
+  "sources_used": [
+    "https://whyy.org/articles/ntsb-septa-fire-ridley-park-delaware-county",
+    "https://www.fox29.com/news/ntsb-faults-septa-final-report-ridley-park-train-fire-entirely-preventable",
+    "https://www.inquirer.com/transportation/ntsb-septa-train-fire-investigation-final-report-20261208.html"
+  ]
+}
