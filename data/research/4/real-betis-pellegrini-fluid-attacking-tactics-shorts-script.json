@@ -1,0 +1,65 @@
+{
+  "channel_id": "4",
+  "topic_slug": "real-betis-pellegrini-fluid-attacking-tactics",
+  "format": "shorts",
+  "hook": "Real Betis scored 6 goals against Atlético Madrid in La Liga.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "Real Betis scored 6 goals against Atlético Madrid in La Liga.",
+      "b_roll": [
+        "tactical diagram showing Real Betis scoreboard displaying 6 goals"
+      ],
+      "text_overlay": {
+        "text": "Real Betis Scores 6 Goals"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "Real Betis defeated Atlético Madrid 6-5 using fluid midfield rotations. During build-up, Marc Bartra and Natan set up closer to the goal line. How did Marc Bartra manage that deep goal line position?",
+      "b_roll": [
+        "stadium photo of La Liga match pitch",
+        "diagram of Marc Bartra and Natan positioned near the goal line"
+      ],
+      "text_overlay": {
+        "text": "Real Betis 6 - 5 Atlético Madrid"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "However, it's Real Betis's 4-2-3-1 formation where a consistent double pivot provides adequate defensive cover.",
+      "b_roll": [
+        "tactical board highlighting 4-2-3-1 double pivot structure"
+      ],
+      "text_overlay": {
+        "text": "4-2-3-1 Double Pivot Cover"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "The 4-2-3-1 structure integrated fluid midfield rotations with advanced full-backs. That setup secured 6 goals against Atlético Madrid.",
+      "b_roll": [
+        "animated movement of advanced full-backs and midfield rotation",
+        "diagram showing deep build-up structure with Bartra and Natan"
+      ],
+      "text_overlay": {
+        "text": "Fluid Rotations & Advanced Full-Backs"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Manuel Pellegrini drove Real Betis to a 6-5 victory.",
+      "b_roll": [
+        "historic stadium photo with match final score diagram"
+      ],
+      "text_overlay": {
+        "text": "Manuel Pellegrini Victory"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://tacticalfootballanalysis.com/atletico-madrid-real-betis-la-liga-2026-2027-tactical-analysis",
+    "https://tacticalfootballanalysis.com/manuel-pellegrini-tactics-real-betis-2026-2027-tactical-analysis",
+    "https://totalfootballanalysis.com/player-analysis/isco-real-betis-202324-scout-report-tactical-analysis-tactics"
+  ]
+}
