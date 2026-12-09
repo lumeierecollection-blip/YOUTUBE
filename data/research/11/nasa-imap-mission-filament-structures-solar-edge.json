@@ -1,0 +1,86 @@
+{
+  "topic_slug": "nasa-imap-mission-filament-structures-solar-edge",
+  "strongest_angle": "Early scientific data from NASA's Interstellar Mapping and Acceleration Probe presented at the American Geophysical Union meeting in San Francisco reveal scalloped filament structures at the boundary of our heliosphere.",
+  "key_facts": [
+    {
+      "fact": "Launched in 2025, NASA's IMAP charts the heliosphere from its location at Lagrange point 1, which is a million miles away.",
+      "source_url": "https://svs.gsfc.nasa.gov/15125",
+      "source_name": "NASA SVS",
+      "confidence": "high"
+    },
+    {
+      "fact": "Findings from NASA's IMAP mission were presented in multiple sessions at the American Geophysical Union’s 2026 Annual Meeting in San Francisco on December 8.",
+      "source_url": "https://svs.gsfc.nasa.gov/15125",
+      "source_name": "NASA SVS",
+      "confidence": "high"
+    },
+    {
+      "fact": "The newly discovered filament structure forms as the Sun transitions through its 11-year cycle from low to high activity.",
+      "source_url": "https://science.nasa.gov/svs/filament-structure-found-at-solar-systems-edge-with-nasas-imap",
+      "source_name": "NASA Science",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Launch Year",
+      "value": 2025,
+      "unit": "year",
+      "source_url": "https://svs.gsfc.nasa.gov/15125"
+    },
+    {
+      "label": "Lagrange Point",
+      "value": 1,
+      "unit": "point",
+      "source_url": "https://svs.gsfc.nasa.gov/15125"
+    },
+    {
+      "label": "Distance to Lagrange Point 1",
+      "value": 1000000,
+      "unit": "miles",
+      "source_url": "https://svs.gsfc.nasa.gov/15125"
+    },
+    {
+      "label": "Meeting Date Day",
+      "value": 8,
+      "unit": "day",
+      "source_url": "https://svs.gsfc.nasa.gov/15125"
+    },
+    {
+      "label": "Solar Cycle Duration",
+      "value": 11,
+      "unit": "years",
+      "source_url": "https://science.nasa.gov/svs/filament-structure-found-at-solar-systems-edge-with-nasas-imap"
+    }
+  ],
+  "quotes": [
+    {
+      "text": "We think there are these vortical structures in the boundary between the fast solar wind and the slow solar wind, and we're able to actually see these now in IMAP,",
+      "speaker": "McComas",
+      "source_name": "Universe Today",
+      "source_url": "https://www.universetoday.com/articles/nasas-imap-takes-its-turn-in-the-spotlight-reveals-new-structures-in-the-heliosphere"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "IMAP",
+      "kind": "object"
+    },
+    {
+      "name": "NASA",
+      "kind": "organization"
+    },
+    {
+      "name": "San Francisco",
+      "kind": "place"
+    },
+    {
+      "name": "American Geophysical Union",
+      "kind": "organization"
+    },
+    {
+      "name": "McComas",
+      "kind": "person"
+    }
+  ]
+}

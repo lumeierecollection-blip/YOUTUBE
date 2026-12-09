@@ -1,0 +1,81 @@
+{
+  "channel_id": "11",
+  "topic_slug": "nasa-imap-mission-filament-structures-solar-edge",
+  "format": "shorts",
+  "hook": "You won't believe how NASA's IMAP spacecraft detected scalloped filament structures at our heliosphere's boundary!",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "0:00-0:05",
+      "voiceover": "You won't believe how NASA's IMAP spacecraft detected scalloped filament structures at our heliosphere's boundary!",
+      "visual_cue": "Cinematic deep space visualization showing NASA's IMAP spacecraft orbiting in space.",
+      "sfx_cue": "Low cosmic sub-bass swoop",
+      "b_roll": [
+        "NASA IMAP spacecraft animation"
+      ],
+      "text_overlay": {
+        "text": "1,000,000 miles"
+      },
+      "transition_out": "Fast whip pan"
+    },
+    {
+      "id": "setup",
+      "timing": "0:05-0:20",
+      "voiceover": "In 2025, NASA launched IMAP to Lagrange point 1. Scientists presented boundary data at the American Geophysical Union meeting in San Francisco on December 8. How's NASA's IMAP spacecraft observing this newly discovered filament structure from Lagrange point 1?",
+      "visual_cue": "Illustration of Lagrange point 1 location relative to Earth and Sun, shifting to conference presentation graphics.",
+      "sfx_cue": "Subtle digital data ping",
+      "b_roll": [
+        "Lagrange point orbit illustration",
+        "San Francisco city view"
+      ],
+      "text_overlay": {
+        "text": "Lagrange point 1"
+      },
+      "transition_out": "Cut"
+    },
+    {
+      "id": "rehook",
+      "timing": "0:20-0:27",
+      "voiceover": "But NASA's IMAP revealed this filament structure forms during the Sun's 11-year cycle.",
+      "visual_cue": "Sun visualization showing solar magnetic activity changing over an 11 year cycle.",
+      "sfx_cue": "Rumbling solar swell",
+      "b_roll": [
+        "Sun solar cycle animation"
+      ],
+      "text_overlay": {
+        "text": "11 year cycle"
+      },
+      "transition_out": "Dissolve"
+    },
+    {
+      "id": "payoff",
+      "timing": "0:27-0:42",
+      "voiceover": "Solar activity shifts from low to high during this 11 year timeline. NASA's IMAP charts these heliosphere activity changes from its station at Lagrange point 1.",
+      "visual_cue": "Data visualization of boundary filaments at the edge of the heliosphere responding to solar wind.",
+      "sfx_cue": "Deep ambient synth tone",
+      "b_roll": [
+        "Heliosphere boundary visualization"
+      ],
+      "text_overlay": {
+        "text": "IMAP"
+      },
+      "transition_out": "Fade"
+    },
+    {
+      "id": "close",
+      "timing": "0:42-0:47",
+      "voiceover": "NASA's IMAP continues tracking solar cycles from 1,000,000 miles away.",
+      "visual_cue": "Wide cinematic view of IMAP facing outward into space at Lagrange point 1.",
+      "sfx_cue": "Soft lingering musical chime",
+      "b_roll": [
+        "NASA IMAP spacecraft render"
+      ],
+      "text_overlay": null,
+      "transition_out": "Fade to black"
+    }
+  ],
+  "sources_used": [
+    "https://svs.gsfc.nasa.gov/15125",
+    "https://science.nasa.gov/svs/filament-structure-found-at-solar-systems-edge-with-nasas-imap"
+  ]
+}
