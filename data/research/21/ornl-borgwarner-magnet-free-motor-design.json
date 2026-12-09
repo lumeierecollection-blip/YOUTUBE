@@ -1,0 +1,53 @@
+{
+  "topic_slug": "ornl-borgwarner-magnet-free-motor-design",
+  "strongest_angle": "Oak Ridge National Laboratory and BorgWarner developed a wireless excitation system for brushless, magnet-free electric motors that reduces motor size by 15 to 20 percent.",
+  "key_facts": [
+    {
+      "fact": "Oak Ridge National Laboratory and BorgWarner developed a wireless excitation system that uses a rotary transformer to transfer electrical power wirelessly to the motor's rotor.",
+      "source_url": "https://www.theregister.com/science/2026/12/08/oak-ridge-motor-gives-rare-earth-magnets-the-brush-off/5315276",
+      "source_name": "The Register",
+      "confidence": "high"
+    },
+    {
+      "fact": "The researchers from Oak Ridge National Laboratory and BorgWarner state that eliminating brushes and slip rings produces a motor that is 15-20 percent smaller than similar brushed designs.",
+      "source_url": "https://drivesncontrols.com/brushless-magnet-free-motor-is-15-20-smaller-than-brushed-designs",
+      "source_name": "Drives&Controls",
+      "confidence": "high"
+    },
+    {
+      "fact": "Oak Ridge National Laboratory, which is part of the U.S. Department of Energy, partnered with U.S. automotive supplier BorgWarner to develop the magnet-free motor.",
+      "source_url": "https://www.heise.de/en/news/Brushless-wirelessly-excited-motor-needs-no-permanent-magnets-11554574.html",
+      "source_name": "heise online",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Minimum size reduction percentage",
+      "value": 15,
+      "unit": "percent",
+      "source_url": "https://drivesncontrols.com/brushless-magnet-free-motor-is-15-20-smaller-than-brushed-designs"
+    },
+    {
+      "label": "Maximum size reduction percentage",
+      "value": 20,
+      "unit": "percent",
+      "source_url": "https://drivesncontrols.com/brushless-magnet-free-motor-is-15-20-smaller-than-brushed-designs"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Oak Ridge National Laboratory",
+      "kind": "organization"
+    },
+    {
+      "name": "BorgWarner",
+      "kind": "organization"
+    },
+    {
+      "name": "U.S. Department of Energy",
+      "kind": "organization"
+    }
+  ]
+}

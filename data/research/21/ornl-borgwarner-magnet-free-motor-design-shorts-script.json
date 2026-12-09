@@ -1,0 +1,82 @@
+{
+  "channel_id": "21",
+  "topic_slug": "ornl-borgwarner-magnet-free-motor-design",
+  "format": "shorts",
+  "hook": "Oak Ridge National Laboratory built a motor 20% smaller without magnets.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "Oak Ridge National Laboratory built a motor 20% smaller without magnets.",
+      "visual_cue": "Close-up technical render of a compact magnet-free electric motor assembly.",
+      "sfx_cue": "Low mechanical hum with subtle synth sting.",
+      "b_roll": [
+        "Oak Ridge National Laboratory high-tech engineering facility",
+        "Electric motor housing prototype on testing bench"
+      ],
+      "text_overlay": {
+        "text": "20% Smaller Motor"
+      },
+      "transition_out": "whip_left"
+    },
+    {
+      "id": "setup",
+      "voiceover": "The U.S. Department of Energy partnered with BorgWarner on magnet-free electric motors. Oak Ridge National Laboratory eliminated traditional brushes and physical slip rings. Where would BorgWarner send electrical power without physical contacts?",
+      "visual_cue": "3D CAD model showing physical brushes and slip rings detaching from motor shaft.",
+      "sfx_cue": "Mechanical click and steady ambient drone.",
+      "b_roll": [
+        "BorgWarner automotive research equipment in motion",
+        "Diagram highlighting mechanical motor brushes"
+      ],
+      "text_overlay": {
+        "text": "No Brushes Or Slip Rings"
+      },
+      "transition_out": "fade"
+    },
+    {
+      "id": "rehook",
+      "voiceover": "Except Oak Ridge National Laboratory didn't use brushes, requiring a wireless excitation system for the rotor.",
+      "visual_cue": "Cross-section animation illustrating wireless energy transfer gap across rotor assembly.",
+      "sfx_cue": "Rising tension riser sound effect.",
+      "b_roll": [
+        "Rotor component spinning rapidly in testing rig",
+        "Schematic of wireless electromagnetic coupling"
+      ],
+      "text_overlay": {
+        "text": "Wireless Excitation Challenge"
+      },
+      "transition_out": "whip_right"
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Oak Ridge National Laboratory developed a rotary transformer with BorgWarner. BorgWarner confirmed the motor is 15 to 20% smaller than brushed designs.",
+      "visual_cue": "Animated diagram displaying rotary transformer sending electromagnetic field directly into rotor.",
+      "sfx_cue": "Clean digital chime and low hum resolution.",
+      "b_roll": [
+        "Rotary transformer module assembly rendering",
+        "Graphic comparison of brushed versus magnet-free motor volumes"
+      ],
+      "text_overlay": {
+        "text": "15-20% Size Reduction"
+      },
+      "transition_out": "fade"
+    },
+    {
+      "id": "close",
+      "voiceover": "BorgWarner and Oak Ridge National Laboratory didn't use slip rings, reducing motor size by 15 to 20 percent.",
+      "visual_cue": "Final view of completed magnet-free electric motor with technical specifications overlay.",
+      "sfx_cue": "Subtle bass drop out.",
+      "b_roll": [
+        "Oak Ridge National Laboratory research seal and prototype motor",
+        "Finished electric motor unit"
+      ],
+      "text_overlay": {
+        "text": "Magnet-Free Innovation"
+      },
+      "transition_out": "none"
+    }
+  ],
+  "sources_used": [
+    "https://www.theregister.com/science/2026/12/08/oak-ridge-motor-gives-rare-earth-magnets-the-brush-off/5315276",
+    "https://drivesncontrols.com/brushless-magnet-free-motor-is-15-20-smaller-than-brushed-designs"
+  ]
+}
