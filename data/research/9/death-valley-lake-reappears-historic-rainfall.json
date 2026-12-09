@@ -1,0 +1,65 @@
+{
+  "topic_slug": "death-valley-lake-reappears-historic-rainfall",
+  "strongest_angle": "Analyze the record-shattering December 2026 storms that brought heavy rainfall to Death Valley, transforming Badwater Basin from a dry salt flat into a transient lake known as Lake Manly.",
+  "key_facts": [
+    {
+      "fact": "Runoff from powerful storms on December 1 and 2, 2026, filled Badwater Basin in Death Valley National Park, California, creating a shallow, temporary lake known as Lake Manly.",
+      "source_url": "https://lasvegassun.com/news/2026/dec/09/death-valley-national-park-reopens-road-to-badwate",
+      "source_name": "Las Vegas Sun",
+      "confidence": "high"
+    },
+    {
+      "fact": "By December 8, 2026, visitors to Death Valley National Park could once again glide over Lake Manly on shallow-water kayaks and paddleboards while viewing reflections of the Panamint Range.",
+      "source_url": "https://www.sfgate.com/national-parks/article/lake-manly-death-valley-22573252.php",
+      "source_name": "SFGATE",
+      "confidence": "high"
+    },
+    {
+      "fact": "Death Valley National Park reopened the first 17 miles of Badwater Road, restoring public access to Badwater Basin following the recent heavy rainfall.",
+      "source_url": "https://www.reviewjournal.com/news/environment/recent-rainfall-brings-back-lake-manly-to-death-valley-3924678",
+      "source_name": "Las Vegas Review-Journal",
+      "confidence": "high"
+    },
+    {
+      "fact": "Satellite images comparing November 24 and December 6 captured the dramatic return of the transient lake across the normally dry salt flat in Death Valley.",
+      "source_url": "https://www.newsweek.com/satellite-images-show-death-valleys-lake-reappearing-after-historic-rain-12808332",
+      "source_name": "Newsweek",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "First reopened miles of Badwater Road",
+      "value": 17,
+      "unit": "miles",
+      "source_url": "https://www.reviewjournal.com/news/environment/recent-rainfall-brings-back-lake-manly-to-death-valley-3924678"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Death Valley National Park",
+      "kind": "organization"
+    },
+    {
+      "name": "Badwater Basin",
+      "kind": "place"
+    },
+    {
+      "name": "Lake Manly",
+      "kind": "place"
+    },
+    {
+      "name": "Panamint Range",
+      "kind": "place"
+    },
+    {
+      "name": "Badwater Road",
+      "kind": "place"
+    },
+    {
+      "name": "California",
+      "kind": "place"
+    }
+  ]
+}
