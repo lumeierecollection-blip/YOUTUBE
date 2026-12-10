@@ -1,0 +1,66 @@
+{
+  "channel_id": "3",
+  "topic_slug": "universal-music-concord-anthropic-lawsuit",
+  "format": "shorts",
+  "hook": "A $3 billion lawsuit targets Anthropic over alleged illegal torrenting.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "A $3 billion lawsuit targets Anthropic over alleged illegal torrenting.",
+      "b_roll": [
+        "Financial scale graphic displaying $3 billion target"
+      ],
+      "text_overlay": {
+        "text": "$3 Billion AI Lawsuit"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "On December 4, 2026, music publishers sued Anthropic in California federal court. The complaint names Dario Amodei and Benjamin Mann for copyright infringement. How did publishers discover the alleged torrenting in July 2025?",
+      "b_roll": [
+        "Federal court document overlay showing December 4, 2026 date",
+        "Defendant names list featuring Dario Amodei and Benjamin Mann",
+        "Timeline highlighting July 2025 discovery benchmark"
+      ],
+      "text_overlay": {
+        "text": "Federal Court Filing"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "Except the discovery came only after Judge Alsup issued a separate court ruling.",
+      "b_roll": [
+        "Judicial ruling emblem highlighting Judge Alsup"
+      ],
+      "text_overlay": {
+        "text": "Judge Alsup Ruling"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Publishers didn't find Anthropic's alleged illegal torrenting of musical compositions until July 2025. Universal Music Publishing Group and ABKCO filed docket 5:26-cv-00880 in California. The third amended complaint targets $3 billion in total damages.",
+      "b_roll": [
+        "Alleged torrenting evidence flow diagram",
+        "Official docket display showing 5:26-cv-00880",
+        "Damages total card showing $3 billion"
+      ],
+      "text_overlay": {
+        "text": "Docket 5:26-cv-00880"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "That $3 billion lawsuit now rests in federal court.",
+      "b_roll": [
+        "Federal court building outline with case status indicator"
+      ],
+      "text_overlay": {
+        "text": "Case Pending"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.musicbusinessworldwide.com/umpg-concord-and-abkco-file-third-amended-complaint-in-3b-lawsuit-against-anthropic-and-its-ceo",
+    "https://storage.courtlistener.com/recap/gov.uscourts.cand.463362/gov.uscourts.cand.463362.147.0.pdf"
+  ]
+}
