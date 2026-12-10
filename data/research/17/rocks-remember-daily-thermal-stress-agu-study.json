@@ -1,0 +1,74 @@
+{
+  "topic_slug": "rocks-remember-daily-thermal-stress-agu-study",
+  "strongboard": null,
+  "strongest_angle": "A December 2026 American Geophysical Union study published in the Journal of Geophysical Research: Earth Surface details how outdoor thermal stress creates microcracks in rocks while simultaneously building mechanical resilience up to a threshold.",
+  "key_facts": [
+    {
+      "fact": "Published on December 7, 2026, a study released by the American Geophysical Union revealed that daily thermal stress from outdoor heat and cold causes tiny cracks to form in rocks while conferring resilience up to a certain threshold.",
+      "source_url": "https://news.agu.org/press-release/rocks-remember-the-stress-of-everyday-heat-and-cold-and-it-makes-them-more-resilient-up-to-a-point",
+      "source_name": "AGU Newsroom",
+      "confidence": "high"
+    },
+    {
+      "fact": "A research paper authored by M. C. Eppes, C. David, L. Griffiths, M. J. Heap, and P. Baud was published on December 1, 2026, in the Journal of Geophysical Research: Earth Surface regarding environmental thermal stress memory.",
+      "source_url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2026JF009275",
+      "source_name": "Wiley Online Library",
+      "confidence": "high"
+    },
+    {
+      "fact": "According to Popular Science reporting on December 7, 2026, a chunk drilled from the sunny side of a New Mexico rock added about 8 percent more cracks, while the sample from its cooler interior added over 40 percent more rifts.",
+      "source_url": "https://www.popsci.com/environment/stress-builds-muscle-in-rocks",
+      "source_name": "Popular Science",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Sunny side crack increase",
+      "value": 8,
+      "unit": "percent",
+      "source_url": "https://www.popsci.com/environment/stress-builds-muscle-in-rocks"
+    },
+    {
+      "label": "Cooler interior crack increase",
+      "value": 40,
+      "unit": "percent",
+      "source_url": "https://www.popsci.com/environment/stress-builds-muscle-in-rocks"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "American Geophysical Union",
+      "kind": "organization"
+    },
+    {
+      "name": "Journal of Geophysical Research: Earth Surface",
+      "kind": "organization"
+    },
+    {
+      "name": "M. C. Eppes",
+      "kind": "person"
+    },
+    {
+      "name": "C. David",
+      "kind": "person"
+    },
+    {
+      "name": "L. Griffiths",
+      "kind": "person"
+    },
+    {
+      "name": "M. J. Heap",
+      "kind": "person"
+    },
+    {
+      "name": "P. Baud",
+      "kind": "person"
+    },
+    {
+      "name": "New Mexico",
+      "kind": "place"
+    }
+  ]
+}

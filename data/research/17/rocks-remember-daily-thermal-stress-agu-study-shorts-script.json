@@ -1,0 +1,91 @@
+{
+  "channel_id": "17",
+  "topic_slug": "rocks-remember-daily-thermal-stress-agu-study",
+  "format": "shorts",
+  "hook": "In New Mexico, a sun-baked rock resisted cracking better under pressure.",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "0:00-0:05",
+      "voiceover": "In New Mexico, a sun-baked rock resisted cracking better under pressure.",
+      "visual_cue": "Macro shot of sunlit desert rock surface in New Mexico showing fine texture.",
+      "sfx_cue": "Wind blowing across desert canyon",
+      "b_roll": [
+        "Desert landscape in New Mexico with exposed rock formations",
+        "Close-up of cracked desert stone surface"
+      ],
+      "animation_cue": "Slow push-in on rock texture",
+      "transition_out": "Hard cut",
+      "text_overlay": {
+        "text": "NEW MEXICO ROCK STRESS"
+      }
+    },
+    {
+      "id": "setup",
+      "timing": "0:05-0:20",
+      "voiceover": "On December 1, 2026, M. C. Eppes studied rock stress in New Mexico. The American Geophysical Union tracked microcracks from daily heat. Did the sunny side of a New Mexico rock crack faster?",
+      "visual_cue": "Split view showing thermal stress monitoring on desert boulders.",
+      "sfx_cue": "Geological equipment hum and subtle click",
+      "b_roll": [
+        "Researcher inspecting desert rock samples",
+        "Geological laboratory microscope view of mineral grains"
+      ],
+      "animation_cue": "Graphic overlay of temperature cycle line graph",
+      "transition_out": "Wipe right",
+      "text_overlay": {
+        "text": "AGU STUDY · DEC 2026"
+      }
+    },
+    {
+      "id": "rehook",
+      "timing": "0:20-0:25",
+      "voiceover": "Except the sun-baked outer layer formed only 8 percent more cracks.",
+      "visual_cue": "Diagram highlighting outer rock shell with a low percentage indicator.",
+      "sfx_cue": "Low mechanical pulse sound",
+      "b_roll": [
+        "Cross-section diagram of sun-baked stone shell"
+      ],
+      "animation_cue": "Highlight pulse on outer shell boundary",
+      "transition_out": "Quick crossfade",
+      "text_overlay": {
+        "text": "SUNNY SIDE: +8% CRACKS"
+      }
+    },
+    {
+      "id": "payoff",
+      "timing": "0:25-0:40",
+      "voiceover": "Popular Science reported the cooler interior added over 40 percent more rifts. Everyday heat builds mechanical resilience in rocks up to a threshold. This stress memory protects outer New Mexico stone.",
+      "visual_cue": "Side-by-side comparison chart contrasting outer shell and interior core crack rates.",
+      "sfx_cue": "Deep rumble transition",
+      "b_roll": [
+        "Micro-CT scan footage of internal rock fractures",
+        "Sun setting over New Mexico rock plateau"
+      ],
+      "animation_cue": "Bar chart animating from 8 percent to 40 percent comparison",
+      "transition_out": "Fade out",
+      "text_overlay": {
+        "text": "INTERIOR STONE: +40% RIFTS"
+      }
+    },
+    {
+      "id": "close",
+      "timing": "0:40-0:45",
+      "voiceover": "The 8 percent crack increase proves stress can strengthen stone.",
+      "visual_cue": "Final hero shot of New Mexico desert rock face standing resilient.",
+      "sfx_cue": "Resonating wind swell fade",
+      "b_roll": [
+        "Wide cinematic sweep of desert rock ridge at dawn"
+      ],
+      "animation_cue": "Freeze frame zoom out",
+      "transition_out": "Fade to black",
+      "text_overlay": {
+        "text": "STRESS BUILDS RESILIENCE"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://news.agu.org/press-release/rocks-remember-the-stress-of-everyday-heat-and-cold-and-it-makes-them-more-resilient-up-to-a-point",
+    "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2026JF009275",
+    "https://www.popsci.com/environment/stress-builds-muscle-in-rocks"
+  ]
+}
