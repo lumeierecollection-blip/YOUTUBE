@@ -22,7 +22,7 @@ psd = list(csv.reader(open(R / "pyscenedetect-content.csv")))[2:] if (R / "pysce
 ri = jl("reav-index/index.json"); dur = facts.get("duration_s")
 ocr_frames = (ri or {}).get("frames", []); ocr_text = [f for f in ocr_frames if (f.get("text") or "").strip()]
 n = {"shots_pyscenedetect": psd and len(psd), "shots_video_teardown": td and td["pacing"]["scene_count"], "beats_video_teardown": td and td["pacing"]["beat_count"],
-     "cuts_per_min_pyscenedetect": psd and dur and round((len(psd) - 1) * 60 / dur, 1), "words": tr and tr["stats"]["words"], "wpm": tr and tr["stats"]["words_per_minute_over_speech"], "language": tr and tr["stats"]["language"],
+     "cuts_per_min_pyscenedetect": psd and dur and round((len(psd) - 1) * 60 / dur, 1), "cuts_per_min_teardown": td and dur and round((td["pacing"]["scene_count"] - 1) * 60 / dur, 1), "words": tr and tr["stats"]["words"], "wpm": tr and tr["stats"]["words_per_minute_over_speech"], "language": tr and tr["stats"]["language"],
      "tempo_bpm": au and au["tempo_bpm"], "audio_layers_window_counts": au and au["layer_window_counts"], "sound_event_candidates": au and len(au["sound_events"]),
      "ocr_frames_sampled": ri and len(ocr_frames), "ocr_frames_with_text": ri and len(ocr_text), "ocr_text_share": ri and ocr_frames and round(len(ocr_text) / len(ocr_frames), 2),
      "palette_teardown": td and td.get("palette") or td and td.get("colors")}

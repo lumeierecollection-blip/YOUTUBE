@@ -9,7 +9,7 @@ def jl(p):
 SEL = set(json.loads(os.environ.get("SELECTED_IDS") or "null") or [m["id"] for m in man["media"]])
 rows, profiles = [], collections.defaultdict(list)
 for m in man["media"]:
-    d = items / f"item-{m['id']}"; acq = jl(d / "acquisition.json"); v = jl(d / "qa.json"); rep = jl(d / "report.json")
+    d = items / f"item-{m['id']}"; acq = jl(d / "acquisition.json"); v = jl(d / "qa.json"); rep = jl(d / "report" / "report.json") or jl(d / "report.json")
     st = {"id": m["id"], "role": m["role"], "channel_key": m.get("channel_key"), "channel_name": m.get("channel_name"), "source": m["source"].get("path") or m["source"].get("url") or m["source"].get("identifier"),
           "acquisition": (acq or {}).get("status", "NOT_RUN"), "reason": (acq or {}).get("reason", "no item artifact"), "verdict": (v or {}).get("verdict", "NOT_RUN"), "stages": (v or {}).get("stage_statuses", {})}
     if m["id"] not in SEL: st.update(acquisition="NOT_SELECTED", verdict="NOT_SELECTED", reason="not in this run's selection (max_items/channel/roles/ids filter)")
@@ -32,19 +32,20 @@ prof = {}
 for ch, L in profiles.items():
     num = lambda k: [x[k] for x in L if isinstance(x.get(k), (int, float))]
     med = lambda k: round(statistics.median(num(k)), 2) if num(k) else None
-    prof[ch] = {"items_analysed": len(L), "roles": sorted({x["role"] for x in L}), "median_cuts_per_min_pyscenedetect": med("cuts_per_min_pyscenedetect"), "median_wpm": med("wpm"), "median_tempo_bpm": med("tempo_bpm"), "median_ocr_text_share": med("ocr_text_share"),
+    prof[ch] = {"items_analysed": len(L), "roles": sorted({x["role"] for x in L}), "median_cuts_per_min_pyscenedetect": med("cuts_per_min_pyscenedetect"), "median_cuts_per_min_teardown": med("cuts_per_min_teardown"), "median_wpm": med("wpm"), "median_tempo_bpm": med("tempo_bpm"), "median_ocr_text_share": med("ocr_text_share"),
                 "total_duration_s": round(sum(num("duration_s")), 1), "per_item": L, "basis": "audiovisual measurements of media that was actually acquired; YouTube references contribute metadata only, never audiovisual numbers"}
 comp = {}
 for ch, p in prof.items():
     ref = [x for x in p["per_item"] if x["role"] == "owner-reference"]; own = [x for x in p["per_item"] if x["role"] == "own-render"]
     if ref and own:
         g = lambda L, k: round(statistics.median([x[k] for x in L if isinstance(x.get(k), (int, float))]), 2) if any(isinstance(x.get(k), (int, float)) for x in L) else None
-        comp[ch] = {k: {"reference": g(ref, k), "own_render": g(own, k)} for k in ("cuts_per_min_pyscenedetect", "wpm", "tempo_bpm", "ocr_text_share")}
+        comp[ch] = {k: {"reference": g(ref, k), "own_render": g(own, k)} for k in ("cuts_per_min_pyscenedetect", "cuts_per_min_teardown", "wpm", "tempo_bpm", "ocr_text_share")}
 json.dump(prof, open(out / "channel-profiles.json", "w"), indent=1, default=str); json.dump({"comparisons": comp, "note": "only channels with BOTH an acquired owner reference and an own render appear; others have no valid comparison"}, open(out / "comparative.json", "w"), indent=1)
+sc = collections.Counter((k, v) for r in rows if r.get("role") in ("owner-reference", "own-render") for k, v in r.get("stages", {}).items() if v != "PASS")
 ytc = collections.Counter(r.get("metadata") for r in rows if r["role"] == "youtube-reference")
-fin = ["# Final run report", "", f"Items by role/verdict: {dict(cnt)}", f"YouTube metadata statuses: {dict(ytc)}", f"Channels with audiovisual profiles: {sorted(prof)}", f"Channels with a reference-vs-own comparison: {sorted(comp)}", "",
+fin = ["# Final run report", "", f"Items by role/verdict: {dict(cnt)}", f"YouTube metadata statuses: {dict(ytc)}", f"Non-PASS stage outcomes (stage, status): {dict(sc)}", f"Channels with audiovisual profiles: {sorted(prof)}", f"Channels with a reference-vs-own comparison: {sorted(comp)}", "",
        "## Genuine limitations", "- No YouTube video/audio was acquired or analysed (no authorised download route exists for them); YouTube rows carry metadata + thumbnail only.",
        "- Metadata, thumbnails and titles are not equivalent to watching a video.", "- Measurements are tool outputs; accuracy was verified only on the synthetic clips and any hand-annotated item listed in BENCHMARK-RESULTS.md.",
        "- Whole-frame shot detectors undercount cuts inside picture-in-picture layouts (observed on data/reference/style.mp4)."]
-(out / "final-report.md").write_text("\n".join(fin) + "\n"); print("\n".join(fin)); print(json.dumps({k: {"items": v["items_analysed"], "cuts_min": v["median_cuts_per_min_pyscenedetect"], "wpm": v["median_wpm"], "bpm": v["median_tempo_bpm"]} for k, v in prof.items()}))
+(out / "final-report.md").write_text("\n".join(fin) + "\n"); print("\n".join(fin)); print(json.dumps({k: {"items": v["items_analysed"], "cuts_min_psd": v["median_cuts_per_min_pyscenedetect"], "cuts_min_td": v["median_cuts_per_min_teardown"], "wpm": v["median_wpm"], "bpm": v["median_tempo_bpm"]} for k, v in prof.items()}))
 sys.exit(1 if any(r["verdict"] in ("FAIL", "NOT_RUN") for r in rows) else 0)
