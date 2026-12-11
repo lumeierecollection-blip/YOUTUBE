@@ -331,7 +331,7 @@ jobs:
           V=$(cat in/video_path 2>/dev/null || true)
           sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr
           python3 -m pip install -q pillow numpy
-          python3 reverse-engineering/scripts/stage.py packaging out -- python3 reverse-engineering/scripts/packaging.py in/acq out
+          python3 reverse-engineering/scripts/stage.py packaging out -- python3 reverse-engineering/scripts/thumbnail_seo.py in/acq out
           df -h / | tail -1 > out/disk.txt; free -m | sed -n 2p > out/mem.txt
       - name: Fail the job if any tool in this stage failed (so failures are never cached or shown green)
         if: steps.c.outputs.cache-hit != 'true' || needs.select.outputs.force_analyze == 'true'

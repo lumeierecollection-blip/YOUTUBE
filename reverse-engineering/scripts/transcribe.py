@@ -5,7 +5,9 @@ from faster_whisper import WhisperModel
 v, out = sys.argv[1], pathlib.Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
 wav = out / "audio16k.wav"; subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", v, "-vn", "-ac", "1", "-ar", "16000", str(wav)], check=True)
 model = WhisperModel(os.environ.get("WHISPER_MODEL", "small"), device="cpu", compute_type="int8")
-segs, info = model.transcribe(str(wav), word_timestamps=True, vad_filter=True, beam_size=1)
+import wave, numpy as np
+wf = wave.open(str(wav)); audio = np.frombuffer(wf.readframes(wf.getnframes()), dtype="<i2").astype("float32") / 32768.0; wf.close()   # decode ourselves: avoids faster-whisper/PyAV version mismatches
+segs, info = model.transcribe(audio, word_timestamps=True, vad_filter=True, beam_size=1)
 S, W = [], []
 for s in segs:
     S.append({"start": round(s.start, 3), "end": round(s.end, 3), "text": s.text.strip(), "avg_logprob": round(s.avg_logprob, 3), "no_speech_prob": round(s.no_speech_prob, 3)})
