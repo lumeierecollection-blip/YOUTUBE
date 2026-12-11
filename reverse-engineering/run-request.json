@@ -1,9 +1,9 @@
 {
-  "_comment": "Pushing this file on a claude/** or reverse/** branch starts the RE pipeline with this request. Same fields as the manual dispatch form.",
-  "channel_key": "hidden-past",
-  "video_ids": "WiRLNEl-4bk",
+  "_comment": "Pushing this file on a claude/** or reverse/** branch starts the RE pipeline with this request. Same fields as the manual dispatch form. repo-file = a reference already supplied in this repository (docs/REFERENCE-STYLE.md); it exercises every downstream stage but is NOT proof of YouTube acquisition.",
+  "source_kind": "repo-file",
+  "source": "data/reference/style.mp4",
+  "video_ids": "",
   "max_videos": "1",
-  "source_kind": "youtube",
   "force_acquire": "false",
   "force_analyze": "false",
   "whisper_model": "small",

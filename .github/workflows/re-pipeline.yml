@@ -474,7 +474,7 @@ jobs:
         run: |
           mkdir -p res out
           for d in res/raw/stage-*-${{ matrix.id }}; do [ -d "$d" ] || continue; n=${d#res/raw/stage-}; n=${n%-${{ matrix.id }}}; mv "$d" "res/$n"; done
-          set +e; python3 reverse-engineering/scripts/qa.py res out/qa.json | tee out/qa.txt; rc=$?
+          set +e; python3 reverse-engineering/scripts/qa.py res out/qa.json > out/qa.txt; rc=$?; cat out/qa.txt
           { echo "## ${{ matrix.id }}"; python3 - <<'PY'
           import json
           r = json.load(open("res/report/report.json")) if __import__("os").path.exists("res/report/report.json") else None
