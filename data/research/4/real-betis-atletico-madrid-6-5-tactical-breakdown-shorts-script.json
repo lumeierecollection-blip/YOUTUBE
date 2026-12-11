@@ -1,0 +1,69 @@
+{
+  "channel_id": "4",
+  "topic_slug": "real-betis-atletico-madrid-6-5-tactical-breakdown",
+  "format": "shorts",
+  "hook": "Real Betis beat Atletico Madrid 6-5 in a historic 11 goal match.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "Real Betis beat Atletico Madrid 6-5 in a historic 11 goal match.",
+      "b_roll": [
+        "tactical diagram showing scoreline 6-5 and 11 match goal counters",
+        "stadium photo of Matchday in Seville"
+      ],
+      "text_overlay": {
+        "text": "REAL BETIS 6 - 5 ATLETICO MADRID"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "In goal, Álvaro Valles started for Betis in a 4-2-3-1 formation. Within 10 minutes after half, Cucho Hernández and Nelson Deossa made it 4-2. Could Atletico Madrid survive 3 separate comebacks?",
+      "b_roll": [
+        "formation pitch diagram displaying 4-2-3-1 layout with goalkeeper Álvaro Valles",
+        "timeline chart tracking score progression from half-time to 4-2",
+        "graphic stat card showing 3 comebacks tracker"
+      ],
+      "text_overlay": {
+        "text": "4-2-3-1 FORMATION | 4-2 AT 55'"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "However, Diego Simeone responded with a triple substitution, helping Atletico Madrid score 2 quick goals.",
+      "b_roll": [
+        "manager tactical board illustrating triple substitution maneuver",
+        "trend graphic showing 2 quick goals scored in rapid succession"
+      ],
+      "text_overlay": {
+        "text": "TRIPLE SUB | 2 QUICK GOALS"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "The wild thriller produced 10 different scorers across both teams. Real Betis secured the dramatic 6-5 victory in minute 99.",
+      "b_roll": [
+        "list graphic displaying 10 match goalscorers",
+        "defensive zone heat map highlighting Marc Bartra and Natan central clearances",
+        "digital scoreboard timer counting up to minute 99"
+      ],
+      "text_overlay": {
+        "text": "10 SCORERS | MINUTE 99 WINNER"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "An 11 goal thriller delivered 3 comebacks in 99 minutes.",
+      "b_roll": [
+        "full match recap infographic summarizing 11 goals and 3 comebacks"
+      ],
+      "text_overlay": {
+        "text": "11 GOALS. 3 COMEBACKS. 99 MINUTES."
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.theguardian.com/football/2026/dec/07/real-betis-atletico-madrid-6-5-la-liga",
+    "https://tacticalfootballanalysis.com/atletico-madrid-real-betis-la-liga-2026-2027-tactical-analysis",
+    "https://www.espn.co.uk/football/report/_/gameId/401882784"
+  ]
+}
