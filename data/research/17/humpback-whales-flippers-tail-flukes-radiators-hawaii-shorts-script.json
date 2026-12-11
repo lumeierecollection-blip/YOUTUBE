@@ -1,0 +1,89 @@
+{
+  "channel_id": "17",
+  "topic_slug": "humpback-whales-flippers-tail-flukes-radiators-hawaii",
+  "format": "shorts",
+  "hook": "In 25 degrees Celsius Hawaii waters, humpback whales risk overheating.",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "0:00-0:05",
+      "voiceover": "In 25 degrees Celsius Hawaii waters, humpback whales risk overheating.",
+      "visual_cue": "Underwater cinematic shot of a humpback whale swimming gracefully near the sunny ocean surface in tropical water.",
+      "sfx_cue": "Low deep ocean rumble with soft water swish",
+      "b_roll": [
+        "Humpback whale underwater Hawaii sunshine rays",
+        "Clear blue sea water surface"
+      ],
+      "text_overlay": {
+        "text": "25°C Hawaii Waters"
+      },
+      "transition_out": "cut"
+    },
+    {
+      "id": "setup",
+      "timing": "0:05-0:20",
+      "voiceover": "Humpback whales migrate from chilly Alaskan waters to warm Hawaii. How do humpback flippers shed heat in 25 degrees Celsius Hawaii?",
+      "visual_cue": "Map graphic indicating migration route from icy Alaska waters down to tropical Hawaii, transitioning to a close-up visual of colossal whale flippers.",
+      "sfx_cue": "Whale call echo followed by crisp data ping",
+      "b_roll": [
+        "Map graphic showing Alaska to Hawaii migration",
+        "Detailed underwater side shot of humpback pectoral flippers"
+      ],
+      "text_overlay": {
+        "text": "Journal of Experimental Biology (Dec 2026)"
+      },
+      "transition_out": "whip_pan"
+    },
+    {
+      "id": "rehook",
+      "timing": "0:20-0:26",
+      "voiceover": "But in chilly Alaskan waters, researchers hypothesize humpbacks shut down blood flow so they don't lose heat.",
+      "visual_cue": "Underwater footage of a humpback diving into dark icy Alaskan ocean, highlighting the tail fluke vascular structure.",
+      "sfx_cue": "Chilly wind howl softening into deep water immersion",
+      "b_roll": [
+        "Humpback whale fluke diving in dark cold waters",
+        "Close up tail fluke edge in sea"
+      ],
+      "text_overlay": {
+        "text": "Cold Water Response: Blood Flow Shutdown"
+      },
+      "transition_out": "fade_to_black"
+    },
+    {
+      "id": "payoff",
+      "timing": "0:26-0:42",
+      "voiceover": "Detailed calculations published in December 2026 show humpbacks shed most body heat through their massive flippers. Massive flippers stop whales from overheating in 25 degrees Celsius water.",
+      "visual_cue": "High-contrast visual highlighting thermal radiation points across huge pectoral fins and flukes as the whale glides through warm Hawaiian ocean.",
+      "sfx_cue": "Warm rising synth chord and gentle bubble sounds",
+      "b_roll": [
+        "Detailed view of massive humpback pectoral fin",
+        "Humpback whale mother and calf swimming near Hawaii"
+      ],
+      "text_overlay": {
+        "text": "New Scientist & SOEST Research"
+      },
+      "transition_out": "slow_dissolve"
+    },
+    {
+      "id": "close",
+      "timing": "0:42-0:48",
+      "voiceover": "Humpback whales migrate to 25 degrees Celsius Hawaii waters where they'll give birth and breed.",
+      "visual_cue": "Majestic wide shot of a humpback whale breaching the calm blue ocean against the Hawaiian shoreline.",
+      "sfx_cue": "Ocean wave splash and resonant humpback whale song fading out",
+      "b_roll": [
+        "Humpback whale breaching near coast of Hawaii",
+        "Sun reflection over pacific ocean waves"
+      ],
+      "text_overlay": {
+        "text": "Colossal Fin Radiators"
+      },
+      "transition_out": "fade_to_black"
+    }
+  ],
+  "sources_used": [
+    "https://www.soest.hawaii.edu/soestwp/announce/news/whales-overheating-colossal-fin-radiators",
+    "https://www.newscientist.com/article/2603452-humpback-whales-use-their-huge-fins-as-radiators-to-avoid-overheating",
+    "https://journals.biologists.com/jeb/article/229/23/jeb253679/373588/Outsized-flippers-stop-adult-humpback-whales-from",
+    "https://nautil.us/how-humpback-whale-fins-act-like-radiators-1287504"
+  ]
+}
