@@ -1,0 +1,79 @@
+{
+  "topic_slug": "hse-uk-work-related-stress-anxiety-statistics-2026",
+  "strongest_angle": "Official 2025/26 Health and Safety Executive statistics reveal that 1.8 million workers in Great Britain suffered from work-related ill health, with work-related stress, depression, or anxiety accounting for 891,000 cases and 18.2 million lost working days.",
+  "key_facts": [
+    {
+      "fact": "The Health and Safety Executive reported that 1.8 million workers in Great Britain suffered from work-related ill health in 2025/26.",
+      "source_url": "https://press.hse.gov.uk/2026/11/20/annual-workplace-health-and-safety-statistics-show-challenge-of-addressing-ill-health-remains",
+      "source_name": "HSE Media Centre",
+      "confidence": "high"
+    },
+    {
+      "fact": "According to Health and Safety Executive statistics, 891,000 workers suffered from work-related stress, depression, or anxiety in Great Britain in 2025/26.",
+      "source_url": "https://www.hse.gov.uk/statistics/assets/docs/stress.pdf",
+      "source_name": "Health and Safety Executive",
+      "confidence": "high"
+    },
+    {
+      "fact": "Health and Safety Executive data shows 357,000 workers suffered from a new case of work-related stress, depression, or anxiety in Great Britain in 2025/26.",
+      "source_url": "https://www.hse.gov.uk/statistics/assets/docs/hssh2526.pdf",
+      "source_name": "Health and Safety Executive",
+      "confidence": "high"
+    },
+    {
+      "fact": "Work-related stress, depression, or anxiety caused an estimated 18.2 million working days lost in Great Britain during 2025/26.",
+      "source_url": "https://press.hse.gov.uk/2026/11/23/hse-publishes-new-research-to-help-employers-tackle-work-related-stress",
+      "source_name": "HSE Media Centre",
+      "confidence": "high"
+    },
+    {
+      "fact": "In Great Britain, 0.5 million workers suffered from work-related musculoskeletal disorders during 2025/26 according to the Health and Safety Executive.",
+      "source_url": "https://www.hse.gov.uk/statistics/assets/docs/hssh2526.pdf",
+      "source_name": "Health and Safety Executive",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Workers suffering from work-related ill health in Great Britain in 2025/26",
+      "value": 1.8,
+      "unit": "million workers",
+      "source_url": "https://press.hse.gov.uk/2026/11/20/annual-workplace-health-and-safety-statistics-show-challenge-of-addressing-ill-health-remains"
+    },
+    {
+      "label": "Workers suffering from work-related stress, depression or anxiety in 2025/26",
+      "value": 891000,
+      "unit": "workers",
+      "source_url": "https://www.hse.gov.uk/statistics/assets/docs/stress.pdf"
+    },
+    {
+      "label": "Workers suffering from a new case of work-related stress, depression or anxiety in 2025/26",
+      "value": 357000,
+      "unit": "workers",
+      "source_url": "https://www.hse.gov.uk/statistics/assets/docs/hssh2526.pdf"
+    },
+    {
+      "label": "Working days lost due to work-related stress, depression or anxiety in 2025/26",
+      "value": 18.2,
+      "unit": "million days",
+      "source_url": "https://press.hse.gov.uk/2026/11/23/hse-publishes-new-research-to-help-employers-tackle-work-related-stress"
+    },
+    {
+      "label": "Workers suffering from work-related musculoskeletal disorders in 2025/26",
+      "value": 0.5,
+      "unit": "million workers",
+      "source_url": "https://www.hse.gov.uk/statistics/assets/docs/hssh2526.pdf"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Health and Safety Executive",
+      "kind": "organization"
+    },
+    {
+      "name": "Great Britain",
+      "kind": "place"
+    }
+  ]
+}

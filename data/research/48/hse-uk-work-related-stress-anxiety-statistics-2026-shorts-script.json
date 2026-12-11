@@ -1,0 +1,49 @@
+{
+  "channel_id": "48",
+  "topic_slug": "hse-uk-work-related-stress-anxiety-statistics-2026",
+  "format": "shorts",
+  "hook": "In Great Britain, 1.8 million workers suffered work-related ill health.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "In Great Britain, 1.8 million workers suffered work-related ill health.",
+      "text_overlay": {
+        "text": "1.8M Ill Health Cases"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "The Health and Safety Executive recorded 357,000 new stress cases. Total stress, depression, and anxiety cases reached 891,000 workers. How many working days vanished across Great Britain from these cases?",
+      "text_overlay": {
+        "text": "891,000 Stress & Anxiety Cases"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "Yet physical issues were lower, at 0.5 million musculoskeletal cases.",
+      "text_overlay": {
+        "text": "0.5M Musculoskeletal Cases"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Stress, depression, and anxiety caused 18.2 million lost working days. Health and Safety Executive data shows stress drove 891,000 of those cases.",
+      "text_overlay": {
+        "text": "18.2 Million Working Days Lost"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Great Britain lost 18.2 million working days to workplace stress.",
+      "text_overlay": {
+        "text": "18.2M Days Lost"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://press.hse.gov.uk/2026/11/20/annual-workplace-health-and-safety-statistics-show-challenge-of-addressing-ill-health-remains",
+    "https://press.hse.gov.uk/2026/11/23/hse-publishes-new-research-to-help-employers-tackle-work-related-stress",
+    "https://www.hse.gov.uk/statistics/assets/docs/stress.pdf",
+    "https://www.hse.gov.uk/statistics/assets/docs/hssh2526.pdf"
+  ]
+}
