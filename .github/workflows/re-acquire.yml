@@ -32,11 +32,12 @@ jobs:
       run:
         shell: bash
     env:
-      PY: ${{ runner.os == 'Windows' && 'python' || 'python3' }}
       PYTHONUTF8: "1"
     steps:
-      - name: Start from a clean local media folder
-        run: rm -rf acq rec vid
+      - name: Start from a clean local media folder; pick the python launcher
+        run: |
+          rm -rf acq rec vid
+          if [ "$RUNNER_OS" = "Windows" ]; then echo "PY=python" >> "$GITHUB_ENV"; else echo "PY=python3" >> "$GITHUB_ENV"; fi
       - uses: actions/checkout@v4
       - name: Prerequisites (hosted Linux installs them; the Windows runner must already have them - one-time setup)
         run: |
