@@ -1,0 +1,75 @@
+{
+  "channel_id": "11",
+  "topic_slug": "nasa-mars-odyssey-orbiter-25-year-mission-ends",
+  "format": "shorts",
+  "hook": "NASA's longest-running Mars explorer just went silent after 25 years of service.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "NASA's longest-running Mars explorer just went silent after 25 years of service.",
+      "visual_cue": "Wide shot of the Mars Odyssey orbiter against the backdrop of Mars.",
+      "sfx_cue": "Low, resonant space hum fading into silence.",
+      "b_roll": [
+        "NASA public domain render of Mars Odyssey orbiter"
+      ],
+      "text_overlay": {
+        "text": "25 Years at Mars"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "On December 8, 2026, NASA officials confirmed that the Mars Odyssey orbiter ceased all science operations. What secrets did this machine uncover before running out of fuel?",
+      "visual_cue": "Graphic showing the timeline from 2001 to 2026.",
+      "sfx_cue": "Subtle data transmission beeps.",
+      "b_roll": [
+        "Historical NASA mission footage of Mars orbit",
+        "Graphic timeline of 2001-2026"
+      ],
+      "text_overlay": {
+        "text": "Mission Ended: Dec 8, 2026"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "Except this mission did more than just circle the planet for decades.",
+      "visual_cue": "Close-up of Martian terrain showing icy regions.",
+      "sfx_cue": "Wind-like ethereal sound.",
+      "b_roll": [
+        "NASA imagery of Martian polar ice deposits"
+      ],
+      "text_overlay": {
+        "text": "Beyond the Orbit"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "It mapped global elements across the surface and discovered vast ice deposits near the Martian poles. NASA successfully conducted its primary science mission starting in February 2002. This orbiter fundamentally changed our understanding of the planet.",
+      "visual_cue": "Animation showing element mapping layers on Mars.",
+      "sfx_cue": "Soft, cinematic orchestral swells.",
+      "b_roll": [
+        "NASA element mapping data visualization",
+        "Close-up of Martian polar ice caps"
+      ],
+      "text_overlay": {
+        "text": "Global Element Mapping"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "A quarter-century of discovery now rests in the Martian silence.",
+      "visual_cue": "Slow zoom out from Mars into the deep darkness of space.",
+      "sfx_cue": "Final echo of a radio signal fading out.",
+      "b_roll": [
+        "Distant view of Mars in space"
+      ],
+      "text_overlay": {
+        "text": "25 Years of Discovery"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.space.com/space-exploration/mars-rovers/nasas-mars-odyssey-orbiter-ends-its-record-setting-25-year-mission-at-the-red-planet",
+    "https://www.livescience.com/space/mars/nasa-shuts-down-mars-odyssey-orbiter-after-historic-25-year-mission",
+    "https://arstechnica.com/space/2026/12/nasas-mars-odyssey-orbiter-ends-record-setting-mission"
+  ]
+}

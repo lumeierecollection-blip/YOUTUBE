@@ -1,0 +1,63 @@
+{
+  "topic_slug": "nasa-mars-odyssey-orbiter-25-year-mission-ends",
+  "strongest_angle": "NASA's Mars Odyssey orbiter ended its historic 25-year mission in December 2026 after running out of fuel, leaving behind a legacy of global Martian element mapping and polar ice discoveries.",
+  "key_facts": [
+    {
+      "fact": "NASA launched the Mars Odyssey spacecraft in April 2001, and the orbiter entered orbit around Mars in October 2001.",
+      "source_url": "https://www.space.com/space-exploration/mars-rovers/nasas-mars-odyssey-orbiter-ends-its-record-setting-25-year-mission-at-the-red-planet",
+      "source_name": "Space.com",
+      "confidence": "high"
+    },
+    {
+      "fact": "NASA conducted the primary science mission for Mars Odyssey from February 2002 through August 2004.",
+      "source_url": "https://science.nasa.gov/mission/odyssey",
+      "source_name": "NASA Science",
+      "confidence": "high"
+    },
+    {
+      "fact": "NASA officials announced on December 8, 2026, that Mars Odyssey ceased science operations after 25 years of service.",
+      "source_url": "https://www.livescience.com/space/mars/nasa-shuts-down-mars-odyssey-orbiter-after-historic-25-year-mission",
+      "source_name": "Live Science",
+      "confidence": "high"
+    },
+    {
+      "fact": "NASA's Mars Odyssey orbiter ran out of fuel in December 2026 after a 25-year mission that discovered vast ice deposits near the Martian poles.",
+      "source_url": "https://arstechnica.com/space/2026/12/nasas-mars-odyssey-orbiter-ends-record-setting-mission",
+      "source_name": "Ars Technica",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Mars Odyssey mission lifespan",
+      "value": 25,
+      "unit": "years",
+      "source_url": "https://www.livescience.com/space/mars/nasa-shuts-down-mars-odyssey-orbiter-after-historic-25-year-mission"
+    },
+    {
+      "label": "Robotic mission duration",
+      "value": 25,
+      "unit": "years",
+      "source_url": "https://arstechnica.com/space/2026/12/nasas-mars-odyssey-orbiter-ends-record-setting-mission"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "NASA",
+      "kind": "organization"
+    },
+    {
+      "name": "Mars Odyssey",
+      "kind": "object"
+    },
+    {
+      "name": "Mars",
+      "kind": "place"
+    },
+    {
+      "name": "Martian poles",
+      "kind": "place"
+    }
+  ]
+}
