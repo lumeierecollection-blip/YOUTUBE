@@ -1,0 +1,63 @@
+name: RE benchmark (synthetic ground truth)
+
+# Part of the reference reverse-engineering system (reverse-engineering/). Needs no YouTube access and no secrets:
+# regenerates the constructed benchmark and scores each shot-detection candidate against known cut times.
+# Does not touch the daily pipeline; the cron in daily-pipeline-v2.yml is unaffected.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**", "reverse/**"]
+    paths: ["reverse-engineering/**", ".github/workflows/re-benchmark.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  shots-and-audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: reverse-engineering/requirements.txt }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -q -r reverse-engineering/requirements.txt
+      - name: Check out pinned third-party checkouts (commits come from registry.json)
+        run: |
+          mkdir -p ext && cd ext
+          pin() { git init -q "$1" && git -C "$1" fetch -q --depth 1 "https://github.com/$2" "$3" && git -C "$1" checkout -q FETCH_HEAD; }
+          pin video-teardown RomanSlack/video-teardown b044873ac0e9e0024898a5e865f78cacda8c9c80
+          pin video-sharingan nikolasfaria/video-sharingan c7c2458335042eddc38b23777e13807ac627e3d1
+      - name: Generate benchmark media
+        working-directory: reverse-engineering/benchmark
+        run: |
+          ./make_synthetic.sh synthetic-cuts.mp4
+          python3 make_synthetic_audio.py synthetic-beats.wav
+      - name: Run candidates
+        working-directory: reverse-engineering/benchmark
+        run: |
+          V=synthetic-cuts.mp4; mkdir -p out/psd out/shr out/vs out/td out/reav
+          for d in content adaptive threshold; do scenedetect -i $V -q detect-$d list-scenes -f out/psd/$d.csv; done
+          pip install -q -r ../../ext/video-sharingan/requirements.txt
+          python3 ../../ext/video-sharingan/scripts/cuts.py $V -o out/shr/cuts.json
+          cp $V out/td/in.mp4 && python3 ../../ext/video-teardown/teardown.py out/td/in.mp4
+          rmdir out/reav && reverse-engineer-any-video evidence $V --out out/reav --no-transcript --detect-dissolves
+      - name: Score
+        working-directory: reverse-engineering/benchmark
+        run: |
+          python3 score_shots.py synthetic-cuts.truth.json \
+            pysd_content=pyscenedetect_csv:out/psd/content.csv pysd_adaptive=pyscenedetect_csv:out/psd/adaptive.csv \
+            pysd_threshold=pyscenedetect_csv:out/psd/threshold.csv sharingan=sharingan_cuts:out/shr/cuts.json \
+            video_teardown=teardown_manifest:out/td/in.teardown/manifest.json \
+            reverse_engineer_any_video=reav_changes:out/reav/changes.json | tee scores.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: re-benchmark-${{ github.run_id }}
+          retention-days: 14
+          path: |
+            reverse-engineering/benchmark/scores.json
+            reverse-engineering/benchmark/out/psd/*.csv
+            reverse-engineering/benchmark/out/shr/cuts.json
+            reverse-engineering/benchmark/out/td/in.teardown/manifest.json
+            reverse-engineering/benchmark/out/td/in.teardown/sheets/*
+            reverse-engineering/benchmark/out/reav/changes.json

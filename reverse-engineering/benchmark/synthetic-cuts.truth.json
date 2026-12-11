@@ -1,0 +1,11 @@
+{
+  "video": "synthetic-cuts.mp4",
+  "generator": "make_synthetic.sh",
+  "kind": "constructed ground truth (not eye-annotated); tests shot detection only",
+  "duration_s": 29.0,
+  "fps": 30,
+  "hard_cuts_s": [4.0, 7.5, 12.5, 15.0, 21.0],
+  "dissolves_s": [[18.0, 19.0]],
+  "fades_through_black_s": [[25.0, 26.0]],
+  "expected_shots": 9
+}
