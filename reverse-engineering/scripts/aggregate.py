@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """Aggregate every item verdict + YouTube metadata into: acquisition matrix, channel profiles, comparative report, final report. Reads only what jobs produced; nothing is inferred.
 usage: aggregate.py <manifest> <items_dir (item-<id>/ subdirs)> <youtube_meta_dir> <outdir>"""
-import collections, html, json, pathlib, statistics, sys
+import collections, html, json, os, pathlib, statistics, sys
 man, items, ytd, out = json.load(open(sys.argv[1])), pathlib.Path(sys.argv[2]), pathlib.Path(sys.argv[3]), pathlib.Path(sys.argv[4]); out.mkdir(parents=True, exist_ok=True)
 def jl(p):
     try: return json.load(open(p))
     except Exception: return None
+SEL = set(json.loads(os.environ.get("SELECTED_IDS") or "null") or [m["id"] for m in man["media"]])
 rows, profiles = [], collections.defaultdict(list)
 for m in man["media"]:
     d = items / f"item-{m['id']}"; acq = jl(d / "acquisition.json"); v = jl(d / "qa.json"); rep = jl(d / "report.json")
     st = {"id": m["id"], "role": m["role"], "channel_key": m.get("channel_key"), "channel_name": m.get("channel_name"), "source": m["source"].get("path") or m["source"].get("url") or m["source"].get("identifier"),
           "acquisition": (acq or {}).get("status", "NOT_RUN"), "reason": (acq or {}).get("reason", "no item artifact"), "verdict": (v or {}).get("verdict", "NOT_RUN"), "stages": (v or {}).get("stage_statuses", {})}
+    if m["id"] not in SEL: st.update(acquisition="NOT_SELECTED", verdict="NOT_SELECTED", reason="not in this run's selection (max_items/channel/roles/ids filter)")
     rows.append(st)
     if rep and st["acquisition"] == "PASS": profiles[m.get("channel_key") or "unassigned"].append({"id": m["id"], "role": m["role"], **{k: x for k, x in rep["numbers"].items() if k != "palette_teardown"}, "duration_s": rep["facts"].get("duration_s")})
 yt = jl(ytd / "youtube-metadata.json") or []; ytm = {r["video_id"]: r for r in yt}
@@ -20,7 +22,7 @@ for r in man["youtube_references"]:
 for x in man["excluded"]: rows.append({"id": x["pattern"], "role": "excluded", "acquisition": "NOT_APPLICABLE", "reason": x["reason"], "verdict": "NOT_APPLICABLE", "files": x["files"]})
 cnt = collections.Counter((r["role"], r["verdict"]) for r in rows)
 json.dump({"rows": rows, "counts": {f"{a}/{b}": n for (a, b), n in sorted(cnt.items())}}, open(out / "acquisition-matrix.json", "w"), indent=1)
-col = {"PASS": "#2a7", "PARTIAL": "#c80", "BLOCKED": "#68a", "FAIL": "#c33", "NOT_APPLICABLE": "#888", "NOT_RUN": "#c33"}
+col = {"PASS": "#2a7", "PARTIAL": "#c80", "BLOCKED": "#68a", "FAIL": "#c33", "NOT_APPLICABLE": "#888", "NOT_RUN": "#c33", "NOT_SELECTED": "#aaa"}
 T = lambda r: f"<tr><td>{html.escape(str(r['id']))[:50]}<td>{r['role']}<td>{r.get('channel_key') or ''}<td style='color:{col.get(r['acquisition'],'#000')}'>{r['acquisition']}<td style='color:{col.get(r['verdict'],'#000')}'><b>{r['verdict']}</b><td>{html.escape(str(r['reason']))[:160]}</tr>"
 (out / "acquisition-matrix.html").write_text("<!doctype html><meta charset=utf-8><body style='font:13px sans-serif'><h1>Reference acquisition matrix</h1><table border=1 cellpadding=3><tr><th>id<th>role<th>channel<th>acquisition<th>verdict<th>reason</tr>" + "".join(T(r) for r in rows) + "</table>")
 md = ["# Reference acquisition matrix", "", "| id | role | channel | acquisition | verdict | reason |", "|---|---|---|---|---|---|"] + [f"| {str(r['id'])[:44]} | {r['role']} | {r.get('channel_key') or ''} | {r['acquisition']} | **{r['verdict']}** | {str(r['reason'])[:110]} |" for r in rows]

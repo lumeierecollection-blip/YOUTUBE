@@ -179,6 +179,8 @@ jobs:
           path: ytmeta
         continue-on-error: true
       - name: Acquisition matrix, channel profiles, comparisons, final report
+        env:
+          SELECTED_IDS: ${{ needs.select.outputs.ids }}
         run: |
           mkdir -p items ytmeta
           set +e; python3 reverse-engineering/scripts/aggregate.py reverse-engineering/media-manifest.json items ytmeta final > agg.log 2>&1; rc=$?; cat agg.log
