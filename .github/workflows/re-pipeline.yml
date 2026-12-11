@@ -89,7 +89,9 @@ jobs:
               time.sleep(15)
           msg = (f"ACQUISITION IS WAITING FOR THE RUNNER: no runner with labels self-hosted/windows/x64/video-acquisition took the job within {os.environ['LIMIT_MIN']} min. "
                  "The runner is offline or busy. Nothing was downloaded, no substitute video was used, and no analysis ran (NOT RUN). Start the runner, then use 'Re-run all jobs' on this run.")
-          print("::error::" + msg); open(os.environ["GITHUB_STEP_SUMMARY"], "a").write("## Acquisition waiting for runner\n" + msg + "\n")
+          print("::error title=Acquisition waiting for runner::" + msg, flush=True)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f: f.write("## Acquisition waiting for runner\n" + msg + "\n")
+          time.sleep(10)   # let the runner upload this log before the cancel below ends the job
           subprocess.run(["gh", "api", "-X", "POST", f"repos/{repo}/actions/runs/{run}/cancel"]); time.sleep(60); sys.exit(1)
           PY
 
