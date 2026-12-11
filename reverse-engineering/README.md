@@ -5,11 +5,8 @@ Everything here wires together existing open-source tools; the only code written
 ## Status (2026-12-11) — honest
 **Operating model.** Select a channel or video (dispatch form, or push `run-request.json`), then `re-pipeline.yml` runs: select -> acquire (reusable `re-acquire.yml`, verified, stored as artifact) -> parallel stage jobs (visual, ocr, transcribe, audio, packaging) -> align -> report -> review (Chrome-checked reviewer) -> QA. Stage jobs refuse to run without a verified acquisition and show red "NOT RUN" instead of green.
 
-**YouTube acquisition from GitHub-hosted runners does not work.** Plain yt-dlp (no cookies, tokens or spoofing) is refused for every documented reference ID with YouTube's bot check (class `bot_check`). No bypass is attempted, no account cookies are used. Lawful routes built in, in order of preference:
-1. `runner` input = `["self-hosted"]`: acquire from a runner on your own network (same workflow, still automatic; needs a GitHub self-hosted runner registered on a machine you control - not set up yet).
-2. `source_kind=url`: an owner-provided credential-free https link to the file (e.g. a release asset).
-3. `source_kind=repo-file`: a reference already supplied in the repo (used for the demonstration below).
-Until route 1 is set up, real YouTube references cannot be acquired automatically; that is unresolved.
+**YouTube acquisition runs only on a dedicated self-hosted Windows runner** (labels `self-hosted, windows, x64, video-acquisition`), because YouTube's bot check refuses GitHub-hosted runners (plain yt-dlp, 8/8 documented IDs, class `bot_check`). The runner does acquisition + ffprobe/full-decode validation + sha256 only, uploads the verified file as an artifact, deletes local media, and everything else runs on hosted runners. No cookies, tokens or credentials; no bypass. One-time setup: `SETUP-ACQUISITION-RUNNER.md`. If the runner is offline, `acquisition-watchdog` reports it, cancels the run, nothing is analysed or substituted; start the runner and re-run.
+**Status: runner prepared but not yet registered, so real YouTube acquisition has NOT been demonstrated.** `url` and `repo-file` sources still work on hosted runners.
 
 | Evidence | Result |
 |---|---|
