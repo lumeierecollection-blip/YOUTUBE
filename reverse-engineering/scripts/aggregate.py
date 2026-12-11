@@ -42,6 +42,11 @@ for ch, p in prof.items():
         comp[ch] = {k: {"reference": g(ref, k), "own_render": g(own, k)} for k in ("cuts_per_min_pyscenedetect", "cuts_per_min_roi", "cuts_per_min_teardown", "wpm", "tempo_bpm", "ocr_text_share")}
 json.dump(prof, open(out / "channel-profiles.json", "w"), indent=1, default=str); json.dump({"comparisons": comp, "note": "only channels with BOTH an acquired owner reference and an own render appear; others have no valid comparison"}, open(out / "comparative.json", "w"), indent=1)
 sc = collections.Counter((k, v) for r in rows if r.get("role") in ("owner-reference", "own-render") for k, v in r.get("stages", {}).items() if v != "PASS")
+cm = ["# Channel profiles side by side (NOT like-for-like comparisons)", "", "Medians over items that were really acquired and analysed. Different channels, durations and roles: read as descriptions, not as a score.", "",
+      "| channel | items | roles | cuts/min whole-frame | cuts/min ROI | cuts/min teardown | wpm | tempo BPM | OCR text share |", "|---|---|---|---|---|---|---|---|---|"]
+for ch, p in sorted(prof.items()): cm.append(f"| {ch} | {p['items_analysed']} | {','.join(p['roles'])} | {p['median_cuts_per_min_pyscenedetect']} | {p['median_cuts_per_min_roi']} | {p['median_cuts_per_min_teardown']} | {p['median_wpm']} | {p['median_tempo_bpm']} | {p['median_ocr_text_share']} |")
+cm += ["", f"Channels with BOTH an acquired owner reference and an own render (the only valid like-for-like pairs): {sorted(comp) or 'none'}.", "Reverse-engineer-any-video `compare` is therefore not run: there is no valid pair."]
+(out / "comparative.md").write_text("\n".join(cm) + "\n")
 ytc = collections.Counter(r.get("metadata") for r in rows if r["role"] == "youtube-reference")
 fin = ["# Final run report", "", f"Items by role/verdict: {dict(cnt)}", f"YouTube metadata statuses: {dict(ytc)}", f"Non-PASS stage outcomes (stage, status): {dict(sc)}", f"Channels with audiovisual profiles: {sorted(prof)}", f"Channels with a reference-vs-own comparison: {sorted(comp)}", "",
        "## Genuine limitations", "- No YouTube video/audio was acquired or analysed (no authorised download route exists for them); YouTube rows carry metadata + thumbnail only.",

@@ -1,36 +1,37 @@
-# Reference reverse-engineering system (assembled from existing repos)
+# Reference reverse-engineering system (assembled from existing open-source repos)
 
-Everything here wires together existing open-source tools; the only code written is launchers, a scorer and two adapters-in-waiting. **Read "Status" first: this is not a validated system.**
+Cloud-only: everything runs on **GitHub-hosted runners**. No self-hosted runner, no user-operated machine, no cookies, no accounts, no proxies, no paid service. The user is never asked to install, download or register anything.
 
-## Status (2026-12-11) — honest
-**Operating model.** Select a channel or video (dispatch form, or push `run-request.json`), then `re-pipeline.yml` runs: select -> acquire (reusable `re-acquire.yml`, verified, stored as artifact) -> parallel stage jobs (visual, ocr, transcribe, audio, packaging) -> align -> report -> review (Chrome-checked reviewer) -> QA. Stage jobs refuse to run without a verified acquisition and show red "NOT RUN" instead of green.
+## Architecture (one workflow: `.github/workflows/re-pipeline.yml`)
+```
+select ─┬─> item[ one job per manifest item, max-parallel 8, fail-fast OFF ]
+        │      acquire (authorised source) -> validate (ffprobe + full decode + sha256)
+        │      -> stages, each independent with its own status:
+        │         inspect · roi_detect · shots (whole frame) · shots (ROI) · frames/contact sheets/colour (video-teardown)
+        │         · motion evidence + OCR (reverse-engineer-any-video) · transcribe (faster-whisper) · audio (librosa + AST)
+        │         · thumbnail/SEO (YouTube metadata only) · narration-to-visual alignment
+        │      -> report -> reviewer (REAV `view`, opened in Chrome and smoke-tested) -> QA + verdict
+        ├─> youtube-metadata   oEmbed + public thumbnail CDN (+ Data API only if a YOUTUBE_API_KEY secret exists) for the 44 YouTube references
+        └─> aggregate          acquisition matrix, channel profiles, reference-vs-own comparison, final report
+```
+A blocked or failed item never cancels another item or channel. The workflow is red **only** for `FAIL` (an implementation/processing error).
 
-**YouTube acquisition runs only on a dedicated self-hosted Windows runner** (labels `self-hosted, windows, x64, video-acquisition`), because YouTube's bot check refuses GitHub-hosted runners (plain yt-dlp, 8/8 documented IDs, class `bot_check`). The runner does acquisition + ffprobe/full-decode validation + sha256 only, uploads the verified file as an artifact, deletes local media, and everything else runs on hosted runners. No cookies, tokens or credentials; no bypass. One-time setup: `SETUP-ACQUISITION-RUNNER.md`. If the runner is offline, `acquisition-watchdog` reports it, cancels the run, nothing is analysed or substituted; start the runner and re-run.
-**Status: runner prepared but not yet registered, so real YouTube acquisition has NOT been demonstrated.** `url` and `repo-file` sources still work on hosted runners.
+### Statuses (never promoted)
+`PASS` completed and evidence validated · `PARTIAL` some evidence, limitation recorded · `BLOCKED` external restriction · `FAIL` our implementation/processing error · `NOT_APPLICABLE`. `BLOCKED`, `PARTIAL` and `NOT_APPLICABLE` are never reported as `PASS`.
 
-| Evidence | Result |
-|---|---|
-| Real-reference YouTube acquisition | FAILED, recorded exactly (run 48775325241): bot_check at metadata; downstream NOT RUN; QA failed 3 checks |
-| Full pipeline on `data/reference/style.mp4` (repo-supplied, **not** YouTube) | run 48783228824: 11/11 jobs green; QA 14 passed, 1 warning (PySceneDetect 1 shot vs teardown 10) |
-| Acquisition verify + artifact + checksum re-verified downstream | yes (sha256 3f88ea99..., ffprobe + full decode) |
-| Cache reuse of a verified video | observed in run 48781607658 (cached file restored and re-verified) |
-| Reviewer | Chrome opened it: video ready, 0 console errors |
-| Resource use (4-core hosted runner) | transcribe 13 s / 1.0 GB; audio (AST) 71 s / 1.2 GB; teardown 8.5 s / 0.3 GB; total wall ~8 min |
-| Accuracy vs verified annotations | **not computed**; only the synthetic shot/beat benchmark has measured numbers |
-| SFX detection | plumbing ran, found 0 candidates; unverified by listening |
-| Thumbnail/SEO | runs only for YouTube sources; unavailable for the repo-file demo |
-| Diarisation, music identification, channel profiles | not done |
+### Where media comes from (`media-manifest.json`, built by `scripts/build_manifest.py`)
+Priority: (1) direct URL from the rights holder, (2) official creator download, (3) public-domain/openly-licensed archive item whose own metadata carries a licence URL, (4) reference assets already in this repo, (5) official YouTube Data API / oEmbed for **metadata only**. YouTube audio/video is **never downloaded**; those rows are `BLOCKED` for audiovisual stages. Metadata, thumbnails and transcripts are never treated as equivalent to watching the video. Rights-unclear footage (Rival Lines match footage, bundled skill clips, sourced stock clips) is excluded and listed with the reason.
 
-## Artifacts and limits
-`acq-<id>` (record, thumbnail, info) and `video-<id>` (verified file, uncompressed) and `review-<id>` (HTML, browser-playable copy, sheets) keep for `retention_days` (default 3, public repo: third-party media, keep short). Stage artifacts 7 days. Caches hold the verified video (reuse key = video id, re-verified by sha256) and per-stage results keyed by video checksum + registry/script hash (resume: a failed stage is not cached, so rerun redoes only it). GitHub cache cap 10 GB per repo; artifact size is bounded by the 2 GB download cap in `acquire.py`. This session cannot download artifacts (storage host blocked); the QA job prints an evidence digest into its log.
+## Running it
+Push a change to `reverse-engineering/run-request.json` on a `claude/**` or `reverse/**` branch (fields: `channel_key`, `roles`, `ids`, `max_items`, `force_analyze`, `whisper_model`, `retention_days`, `youtube_metadata`; bump `_run` to re-trigger), or use *Run workflow* on the default branch. Weekly schedule is main-only. `re-benchmark.yml` runs the benchmarks + regression guard on every push touching this folder.
+
+## Cloud hygiene
+pip cache; HF model cache (not in Git); per-item resume cache keyed by video sha256 + script/requirements/registry hash + whisper model (a FAIL is never cached); no media or models in Git; artifacts: `item-<id>` 7 d, `review-<id>` `retention_days` (default 3), `youtube-metadata` 14 d, `final-report` 30 d. Key evidence is also printed into job logs (`digest.py`) and the run summary.
 
 ## Layout
-- `registry.json` — the central manifest (capability → selected repo, pin, licence, status, alternatives). Replace a tool by editing it.
-- `CANDIDATES.md`, `BENCHMARK-RESULTS.md` — comparison and measured numbers.
-- `benchmark/` — synthetic video/audio generators with constructed truth, `score_shots.py`.
-- `scripts/run_tools.sh` — runs selected tools on one video; `scripts/build_catalogue.py` — regenerates catalogues.
-- Workflows: `re-benchmark.yml` (no network needs; runs on pushes), `re-analyze.yml` (manual; downloads references; 1-day derived artifacts; no schedule on purpose).
+- `registry.json` central manifest (capability → selected repo, pin, licence, status, alternatives, measured results) · `CANDIDATES.md` · `BENCHMARK-RESULTS.md` · `LIMITATIONS.md`
+- `media-manifest.json`, `channels.catalogue.json`, `reference-videos.json`
+- `benchmark/` synthetic generators + `style-cuts.truth.json` (eye-annotated) + scorers + `regression.py`
+- `scripts/` adapters only: `acquire.py`, `analyze_item.py`, `stage.py`, `auto_roi.py`, `transcribe.py`, `audio.py`, `align.py`, `report.py`, `qa.py`, `aggregate.py`, `youtube_meta.py`, `thumbnail_seo.py`, `build_review.sh`, `review_smoke.py`, `digest.py`
 
-## Operating
-Benchmark: push or dispatch `RE benchmark`. Analyse: dispatch `RE analyze reference videos` with `channel_key` or `video_ids`, once downloads are unblocked. Locally: `pip install -r requirements.txt; scripts/run_tools.sh video.mp4 out/`.
-Existing production pipeline and cron are untouched.
+The existing production pipelines and cron are untouched.

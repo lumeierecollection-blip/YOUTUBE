@@ -11,22 +11,27 @@
  "acceptance_gate": "80/100 weighted score from MEASURED results against verified annotations (see benchmark/). No capability is 'accepted' until it has a tested-real result.",
  "capabilities": {
   "discovery_and_download": {
-   "selected": "yt-dlp",
-   "upstream": "https://github.com/yt-dlp/yt-dlp",
-   "license": "Unlicense",
-   "integration": "pip, unpinned on purpose (YouTube extractors break within weeks; pin by date in the workflow log instead)",
-   "tested_version": "2026.12.06",
-   "status": "tested-real: BLOCKED on GitHub-hosted runners",
-   "note": "Already used by data/clone and rival-lines-audio workflows in this repo, so it is known to run in Actions. Not re-tested here: YouTube is unreachable from this session.",
+   "selected": "none for YouTube media (deliberately); acquire.py adapters for authorised sources",
+   "status": "implemented-and-run (authorised sources) / BLOCKED by design (YouTube audiovisual)",
+   "sources_in_priority_order": [
+    "direct media URL from rights holder or authorised source (kind url, needs --rights)",
+    "official creator downloads (same url kind)",
+    "public-domain / openly licensed archive item with a licence URL in its own metadata (kind archive-org; no licence -> BLOCKED)",
+    "existing repo reference assets and artifacts (kind repo-file) - 32 items acquired and analysed in run 48850665788",
+    "official YouTube Data API / oEmbed / public thumbnail CDN for metadata only (youtube_meta.py; 44/44 PASS metadata+thumbnail in run 48850665788)"
+   ],
+   "never_used": [
+    "cookies",
+    "account sessions or auth exports",
+    "personal credentials",
+    "anti-bot circumvention",
+    "rotating/residential proxies",
+    "third-party downloader APIs or unofficial mirrors",
+    "self-hosted or user-operated machines"
+   ],
+   "youtube_audiovisual": "BLOCKED: no authorised download route. Plain yt-dlp from hosted runners was refused 8/8 (runs 48774395284, 48775325241) and no workaround is attempted; yt-dlp is no longer installed. Metadata/thumbnails/titles are never treated as equivalent to watching a video.",
    "alternatives": [],
-   "result": "Plain yt-dlp 2026.12.06, no cookies: 8/8 documented reference IDs refused with 'Sign in to confirm you're not a bot' at the metadata stage (probe run 48774395284; pipeline run 48775325241). Pipeline records class=bot_check and runs nothing downstream. Authorised routes implemented: runner label input (self-hosted runner on the owner's own network), owner-provided https URL, repo-supplied file.",
-   "acquisition_runner": {
-    "label": "self-hosted, windows, x64, video-acquisition",
-    "setup": "reverse-engineering/SETUP-ACQUISITION-RUNNER.md",
-    "status": "prepared, NOT yet registered; real YouTube acquisition NOT yet demonstrated",
-    "offline_behaviour_verified": "run 48789181450: no runner -> watchdog error 'ACQUISITION IS WAITING FOR THE RUNNER', run cancelled, 0 analysis jobs ran",
-    "hosted_regression_after_refactor": "run 48789975996 green (11 jobs, repo-file source)"
-   }
+   "result": "Run 48850665788: 32 repo-file items acquired (sha256 + full decode); 44 YouTube references BLOCKED for audiovisual, metadata PASS; 4 exclusion patterns NOT_APPLICABLE (rights unclear)."
   },
   "technical_inspection": {
    "selected": "ffprobe (FFmpeg)",
@@ -188,9 +193,10 @@
    "note": "Not inspected beyond VideoAnalyzer / ai-powered-video-analyzer READMEs."
   },
   "thumbnail_and_seo": {
-   "selected": null,
-   "status": "unresolved",
-   "note": "yt-dlp provides thumbnails + titles/tags/descriptions; existing repo files docs/moon-study/measure-thumbnails.py and CATALOGUE.csv already do per-thumbnail measurement. No external repo evaluated yet."
+   "selected": "custom adapters over official public endpoints: scripts/youtube_meta.py (oEmbed, i.ytimg.com thumbnails, optional Data API) + scripts/thumbnail_seo.py (Pillow/Tesseract)",
+   "status": "implemented-and-run (metadata only)",
+   "note": "Existing repo files docs/moon-study/measure-thumbnails.py and CATALOGUE.csv overlap and were not merged.",
+   "result": "Run 48855775415: 44/44 YouTube references metadata+thumbnail PASS; this is NOT audiovisual analysis. CTR/retention are private and not known. Title-only fields without a YOUTUBE_API_KEY (no description/tags/stats)."
   },
   "script_to_visual_alignment": {
    "selected": null,
@@ -243,6 +249,17 @@
      "note": "agent skills; some skills need ElevenLabs (paid), analyze-video-editing skill not inspected"
     }
    ]
+  },
+  "shot_detection_framed_layouts": {
+   "selected": "PySceneDetect --crop on an automatically detected changing region (scripts/auto_roi.py: custom ~40-line adapter)",
+   "upstream": "https://github.com/Breakthrough/PySceneDetect",
+   "license": "BSD-3-Clause",
+   "status": "tested-real (one clip)",
+   "result": "data/reference/style.mp4, 19 eye-annotated boundaries, tol 0.5 s: whole-frame detect-content 0/19; auto-ROI + detect-content -t 8: 16/19 recall, 0.94 precision, MAE 0.06 s (CI run 48855775427). Threshold 8 was tuned on this single clip - not generalised. Annotation is AI-read from contact sheets, not human-verified.",
+   "alternatives": [
+    "video-teardown (8/19, precision 0.89)",
+    "reverse-engineer-any-video evidence (1/19)"
+   ]
   }
  },
  "real_clip_runs": [
@@ -255,5 +272,6 @@
    "failure_path_youtube": "run 48775325241",
    "full_path_repo_file": "run 48783228824"
   }
- }
+ },
+ "status_note": "Cloud-only (GitHub-hosted runners). No capability has passed the 80/100 gate: accuracy exists only for shot detection on synthetic clips and one eye-annotated real clip."
 }

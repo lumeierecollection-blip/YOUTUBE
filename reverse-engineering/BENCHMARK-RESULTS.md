@@ -24,3 +24,17 @@ PySceneDetect whole-frame: 1 scene. video-teardown: 10 scenes/20 beats. reverse-
 
 ## Blocked
 yt-dlp on GitHub runner: "Sign in to confirm you're not a bot" (run 48771192206). Hugging Face and YouTube are unreachable from the authoring session, so Whisper/AST/CLAP were not run.
+
+## Update (cloud-only architecture)
+**Real-clip benchmark, `data/reference/style.mp4`** (framed layout, 576x1024, 39.6 s). Truth = 19 scene boundaries *read by the AI author from 4 fps contact sheets* (`benchmark/style-cuts.truth.json`; resolution ±0.25 s, tolerance 0.5 s; **not human-verified**). CI run 48855775427, reproduced locally:
+
+| detector | reported | matched | recall | precision | MAE |
+|---|---|---|---|---|---|
+| PySceneDetect detect-content, whole frame | 0 | 0/19 | 0.0 | - | - |
+| **PySceneDetect detect-content -t 8 inside auto-detected region (`auto_roi.py`)** | 17 | 16/19 | 0.84 | 0.94 | 0.06 s |
+| video-teardown | 9 | 8/19 | 0.42 | 0.89 | 0.08 s |
+| reverse-engineer-any-video evidence | 1 | 1/19 | 0.05 | 1.0 | 0 |
+
+Caveats: threshold 8 was chosen on this one clip (a manual box gave 18/19 at the same threshold; t=12/15/27 trade recall for precision) - it is **not** shown to generalise. Only one real clip is annotated. `benchmark/regression.py` fails the benchmark workflow if these numbers drop below floors.
+
+**Fleet run** (run 48855775415, 32 acquired items): whole-frame PySceneDetect reported 1 shot for 16 items while the ROI pass reported 2-18 and video-teardown 1-20; the two agree within 2x for most, but no accuracy is claimed for them (no annotations). No capability reaches the 80/100 gate on measured results; the gate is not computed for any capability.
