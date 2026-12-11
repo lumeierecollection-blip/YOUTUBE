@@ -3,7 +3,7 @@
 usage: report.py <itemdir> <id> <outdir>"""
 import csv, html, json, pathlib, sys
 R, vid, out = pathlib.Path(sys.argv[1]), sys.argv[2], pathlib.Path(sys.argv[3]); out.mkdir(parents=True, exist_ok=True)
-REQ = {"inspect": "metadata and technical inspection", "shots_pyscenedetect": "scene/shot detection", "frames_teardown": "frames, contact sheets, colour", "motion_evidence_reav": "motion/animation evidence",
+REQ = {"inspect": "metadata and technical inspection", "roi_detect": "locate the changing region (framed layouts)", "shots_pyscenedetect": "scene/shot detection (whole frame)", "shots_roi_pyscenedetect": "scene/shot detection inside the auto-detected changing region", "frames_teardown": "frames, contact sheets, colour", "motion_evidence_reav": "motion/animation evidence",
        "ocr_index_reav": "OCR and typography", "transcribe": "transcription, word timestamps", "audio": "audio, music, sound events", "thumbnail_seo": "thumbnail and SEO", "align": "narration-to-visual and audio alignment"}
 def jl(p):
     try: return json.load(open(R / p))
@@ -19,10 +19,11 @@ if ff:
     v = next((s for s in ff["streams"] if s["codec_type"] == "video"), {}); facts = {"duration_s": round(float(ff["format"]["duration"]), 2), "resolution": f"{v.get('width')}x{v.get('height')}", "fps": v.get("avg_frame_rate"), "has_audio": any(s["codec_type"] == "audio" for s in ff["streams"])}
 tr, au, al, td = jl("transcript.json"), jl("audio.json"), jl("alignment.json"), jl("teardown/manifest.json")
 psd = list(csv.reader(open(R / "pyscenedetect-content.csv")))[2:] if (R / "pyscenedetect-content.csv").exists() else None
+roi_s = list(csv.reader(open(R / "pyscenedetect-roi.csv")))[2:] if (R / "pyscenedetect-roi.csv").exists() else None
 ri = jl("reav-index/index.json"); dur = facts.get("duration_s")
 ocr_frames = (ri or {}).get("frames", []); ocr_text = [f for f in ocr_frames if (f.get("text") or "").strip()]
 n = {"shots_pyscenedetect": psd and len(psd), "shots_video_teardown": td and td["pacing"]["scene_count"], "beats_video_teardown": td and td["pacing"]["beat_count"],
-     "cuts_per_min_pyscenedetect": psd and dur and round((len(psd) - 1) * 60 / dur, 1), "cuts_per_min_teardown": td and dur and round((td["pacing"]["scene_count"] - 1) * 60 / dur, 1), "words": tr and tr["stats"]["words"], "wpm": tr and tr["stats"]["words_per_minute_over_speech"], "language": tr and tr["stats"]["language"],
+     "cuts_per_min_pyscenedetect": psd and dur and round((len(psd) - 1) * 60 / dur, 1), "shots_roi_pyscenedetect": roi_s and len(roi_s), "cuts_per_min_roi": roi_s and dur and round((len(roi_s) - 1) * 60 / dur, 1), "cuts_per_min_teardown": td and dur and round((td["pacing"]["scene_count"] - 1) * 60 / dur, 1), "words": tr and tr["stats"]["words"], "wpm": tr and tr["stats"]["words_per_minute_over_speech"], "language": tr and tr["stats"]["language"],
      "tempo_bpm": au and au["tempo_bpm"], "audio_layers_window_counts": au and au["layer_window_counts"], "sound_event_candidates": au and len(au["sound_events"]),
      "ocr_frames_sampled": ri and len(ocr_frames), "ocr_frames_with_text": ri and len(ocr_text), "ocr_text_share": ri and ocr_frames and round(len(ocr_text) / len(ocr_frames), 2),
      "palette_teardown": td and td.get("palette") or td and td.get("colors")}

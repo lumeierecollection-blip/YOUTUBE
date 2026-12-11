@@ -32,14 +32,14 @@ prof = {}
 for ch, L in profiles.items():
     num = lambda k: [x[k] for x in L if isinstance(x.get(k), (int, float))]
     med = lambda k: round(statistics.median(num(k)), 2) if num(k) else None
-    prof[ch] = {"items_analysed": len(L), "roles": sorted({x["role"] for x in L}), "median_cuts_per_min_pyscenedetect": med("cuts_per_min_pyscenedetect"), "median_cuts_per_min_teardown": med("cuts_per_min_teardown"), "median_wpm": med("wpm"), "median_tempo_bpm": med("tempo_bpm"), "median_ocr_text_share": med("ocr_text_share"),
+    prof[ch] = {"items_analysed": len(L), "roles": sorted({x["role"] for x in L}), "median_cuts_per_min_pyscenedetect": med("cuts_per_min_pyscenedetect"), "median_cuts_per_min_teardown": med("cuts_per_min_teardown"), "median_cuts_per_min_roi": med("cuts_per_min_roi"), "median_wpm": med("wpm"), "median_tempo_bpm": med("tempo_bpm"), "median_ocr_text_share": med("ocr_text_share"),
                 "total_duration_s": round(sum(num("duration_s")), 1), "per_item": L, "basis": "audiovisual measurements of media that was actually acquired; YouTube references contribute metadata only, never audiovisual numbers"}
 comp = {}
 for ch, p in prof.items():
     ref = [x for x in p["per_item"] if x["role"] == "owner-reference"]; own = [x for x in p["per_item"] if x["role"] == "own-render"]
     if ref and own:
         g = lambda L, k: round(statistics.median([x[k] for x in L if isinstance(x.get(k), (int, float))]), 2) if any(isinstance(x.get(k), (int, float)) for x in L) else None
-        comp[ch] = {k: {"reference": g(ref, k), "own_render": g(own, k)} for k in ("cuts_per_min_pyscenedetect", "cuts_per_min_teardown", "wpm", "tempo_bpm", "ocr_text_share")}
+        comp[ch] = {k: {"reference": g(ref, k), "own_render": g(own, k)} for k in ("cuts_per_min_pyscenedetect", "cuts_per_min_roi", "cuts_per_min_teardown", "wpm", "tempo_bpm", "ocr_text_share")}
 json.dump(prof, open(out / "channel-profiles.json", "w"), indent=1, default=str); json.dump({"comparisons": comp, "note": "only channels with BOTH an acquired owner reference and an own render appear; others have no valid comparison"}, open(out / "comparative.json", "w"), indent=1)
 sc = collections.Counter((k, v) for r in rows if r.get("role") in ("owner-reference", "own-render") for k, v in r.get("stages", {}).items() if v != "PASS")
 ytc = collections.Counter(r.get("metadata") for r in rows if r["role"] == "youtube-reference")

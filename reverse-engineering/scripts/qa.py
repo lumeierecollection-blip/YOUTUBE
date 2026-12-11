@@ -25,6 +25,8 @@ if acq and acq["status"] == "PASS":
         miss = [k for b in td["beats"] for k in b["keyframes"] if not (R / "teardown" / k).exists()]; chk("teardown keyframe files exist", not miss, f"{len(miss)} missing")
     if psd and td:
         a, b = len(psd), td["pacing"]["scene_count"]; chk("shot detectors agree within 2x", max(a, b) <= 2 * max(1, min(a, b)), f"PySceneDetect {a} vs teardown {b}: layout likely needs eyes on frames", level="PARTIAL")
+    roi_s = [float(r[3]) for r in list(csv.reader(open(R / "pyscenedetect-roi.csv")))[2:]] if (R / "pyscenedetect-roi.csv").exists() else None
+    if roi_s and dur: chk("ROI PySceneDetect cut times increasing and inside video", all(0 <= a < b <= dur + 0.1 for a, b in zip(roi_s, roi_s[1:])))
     tr = jl("transcript.json")
     if tr and dur:
         w = tr["words"]; chk("word timestamps monotone and inside duration", all(x["start"] <= x["end"] <= dur + 0.5 for x in w) and all(a["start"] <= b["start"] for a, b in zip(w, w[1:])))

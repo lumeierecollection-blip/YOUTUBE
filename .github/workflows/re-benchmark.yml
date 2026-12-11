@@ -50,12 +50,28 @@ jobs:
             pysd_threshold=pyscenedetect_csv:out/psd/threshold.csv sharingan=sharingan_cuts:out/shr/cuts.json \
             video_teardown=teardown_manifest:out/td/in.teardown/manifest.json \
             reverse_engineer_any_video=reav_changes:out/reav/changes.json | tee scores.json
+      - name: Real-clip benchmark (data/reference/style.mp4, eye-annotated) + regression guard
+        working-directory: reverse-engineering/benchmark
+        run: |
+          V=../../data/reference/style.mp4; mkdir -p out/style/td
+          scenedetect -i $V -q detect-content list-scenes -f out/style/psd_full.csv
+          python3 ../scripts/auto_roi.py $V out/style/roi.json
+          read X0 Y0 X1 Y1 < <(python3 -c "import json;r=json.load(open('out/style/roi.json'));print(r['x0'],r['y0'],r['x1'],r['y1'])")
+          scenedetect -i $V -q --crop $X0 $Y0 $X1 $Y1 detect-content -t 8 list-scenes -f out/style/psd_roi.csv
+          cp $V out/style/td/in.mp4 && python3 ../../ext/video-teardown/teardown.py out/style/td/in.mp4
+          reverse-engineer-any-video evidence $V --out out/style/reav --no-transcript --detect-dissolves
+          python3 score_annotated.py style-cuts.truth.json psd_full=pyscenedetect_csv:out/style/psd_full.csv psd_roi=pyscenedetect_csv:out/style/psd_roi.csv \
+            teardown=teardown_manifest:out/style/td/in.teardown/manifest.json reav=reav_changes:out/style/reav/changes.json | tee style-scores.json
+          python3 regression.py scores.json style-scores.json
       - uses: actions/upload-artifact@v4
         with:
           name: re-benchmark-${{ github.run_id }}
           retention-days: 14
           path: |
             reverse-engineering/benchmark/scores.json
+            reverse-engineering/benchmark/style-scores.json
+            reverse-engineering/benchmark/out/style/*.csv
+            reverse-engineering/benchmark/out/style/roi.json
             reverse-engineering/benchmark/out/psd/*.csv
             reverse-engineering/benchmark/out/shr/cuts.json
             reverse-engineering/benchmark/out/td/in.teardown/manifest.json
