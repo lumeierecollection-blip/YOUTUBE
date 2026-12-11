@@ -1,0 +1,33 @@
+name: re-fetch
+description: Retrieve the acquisition record and the verified video artifact for one id, re-verify the checksum, or fail loudly (never pretend a stage ran).
+inputs:
+  id: { description: "video id", required: true }
+  need-video: { description: "download the video file too", default: "true" }
+runs:
+  using: composite
+  steps:
+    - uses: actions/download-artifact@v4
+      with: { name: "acq-${{ inputs.id }}", path: in/acq }
+      continue-on-error: true
+    - name: Gate on acquisition
+      shell: bash
+      run: |
+        if [ ! -f in/acq/acquisition.json ]; then echo "::error::NOT RUN - no acquisition record for ${{ inputs.id }} (acquisition job produced nothing)"; exit 1; fi
+        st=$(python3 -c "import json;print(json.load(open('in/acq/acquisition.json'))['status'])")
+        if [ "$st" != "ok" ]; then echo "::error::NOT RUN - acquisition of ${{ inputs.id }} ended with status '$st'; analysis is not attempted on an unverified or missing video"; python3 -c "import json;print(json.load(open('in/acq/acquisition.json')).get('failure'))"; exit 1; fi
+    - uses: actions/download-artifact@v4
+      if: inputs.need-video == 'true'
+      with: { name: "video-${{ inputs.id }}", path: in/video }
+    - name: Re-verify checksum
+      if: inputs.need-video == 'true'
+      shell: bash
+      run: |
+        python3 - <<'PY'
+        import glob, hashlib, json, sys
+        want = json.load(open("in/acq/acquisition.json"))["sha256"]
+        f = sorted(glob.glob("in/video/video.*"))[0]
+        h = hashlib.sha256(); h.update(open(f, "rb").read())
+        if h.hexdigest() != want: sys.exit(f"checksum mismatch for {f}")
+        print("verified", f, want[:16])
+        open("in/video_path", "w").write(f)
+        PY

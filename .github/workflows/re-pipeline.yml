@@ -1,0 +1,496 @@
+name: RE pipeline (acquire -> analyse -> report -> review -> QA)
+
+# One request in, whole reverse-engineering run out. Acquisition is the prerequisite for every stage; if it fails the stages report NOT RUN (red), never green.
+# Request sources: manual dispatch inputs | push of reverse-engineering/run-request.json on a claude/** or reverse/** branch | weekly schedule (main only).
+# No credentials, cookies or tokens are used. Third-party media lives only in short-retention artifacts and caches; it is never committed.
+on:
+  workflow_dispatch:
+    inputs:
+      channel_key: { description: "reference-videos.json key (hidden-past, the-last-clause, rival-lines, ai-tested, court-and-spotlight)", default: "hidden-past" }
+      video_ids: { description: "explicit YouTube ids, space separated (overrides channel_key)", default: "" }
+      max_videos: { description: "cap on videos this run", default: "1" }
+      source_kind: { description: "youtube | url (owner-provided https file) | repo-file", default: "youtube", type: choice, options: [youtube, url, repo-file] }
+      source: { description: "for url/repo-file: the https URL or repo-relative path", default: "" }
+      runner: { description: "runner label(s) as JSON; use [\"self-hosted\"] to acquire from your own network", default: '"ubuntu-latest"' }
+      force_acquire: { description: "re-download even if a verified copy is cached", type: boolean, default: false }
+      force_analyze: { description: "re-run stages even if cached", type: boolean, default: false }
+      whisper_model: { description: "faster-whisper model", default: "small" }
+      retention_days: { description: "artifact retention for media (1-90)", default: "3" }
+  push:
+    branches: ["claude/**", "reverse/**"]
+    paths: ["reverse-engineering/run-request.json"]
+  schedule:
+    - cron: "17 4 * * 1"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  select:
+    runs-on: ubuntu-latest
+    outputs:
+      ids: ${{ steps.pick.outputs.ids }}
+      kind: ${{ steps.pick.outputs.kind }}
+      source: ${{ steps.pick.outputs.source }}
+      runs_on: ${{ steps.pick.outputs.runs_on }}
+      force_acquire: ${{ steps.pick.outputs.force_acquire }}
+      force_analyze: ${{ steps.pick.outputs.force_analyze }}
+      retention: ${{ steps.pick.outputs.retention }}
+      whisper_model: ${{ steps.pick.outputs.whisper_model }}
+      max_height: ${{ steps.pick.outputs.max_height }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: pick
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          GH_TOKEN: ${{ github.token }}
+          REGISTRY_HASH: ${{ hashFiles('reverse-engineering/registry.json', 'reverse-engineering/scripts/**', 'reverse-engineering/requirements.txt') }}
+          INPUT_CHANNEL_KEY: ${{ inputs.channel_key }}
+          INPUT_VIDEO_IDS: ${{ inputs.video_ids }}
+          INPUT_MAX_VIDEOS: ${{ inputs.max_videos }}
+          INPUT_SOURCE_KIND: ${{ inputs.source_kind }}
+          INPUT_SOURCE: ${{ inputs.source }}
+          INPUT_RUNNER: ${{ inputs.runner }}
+          INPUT_FORCE_ACQUIRE: ${{ inputs.force_acquire }}
+          INPUT_FORCE_ANALYZE: ${{ inputs.force_analyze }}
+          INPUT_RETENTION_DAYS: ${{ inputs.retention_days }}
+          INPUT_WHISPER_MODEL: ${{ inputs.whisper_model }}
+        run: python3 reverse-engineering/scripts/select_refs.py
+
+  acquire:
+    needs: select
+    if: needs.select.outputs.ids != '[]'
+    uses: ./.github/workflows/re-acquire.yml
+    with:
+      ids: ${{ needs.select.outputs.ids }}
+      kind: ${{ needs.select.outputs.kind }}
+      source: ${{ needs.select.outputs.source }}
+      runs_on: ${{ needs.select.outputs.runs_on }}
+      force: ${{ needs.select.outputs.force_acquire == 'true' }}
+      retention: ${{ needs.select.outputs.retention }}
+      max_height: ${{ needs.select.outputs.max_height }}
+
+  visual:
+    needs: [select, acquire]
+    if: ${{ !cancelled() && needs.select.result == 'success' }}
+    runs-on: ${{ fromJSON(needs.select.outputs.runs_on) }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        id: ${{ fromJSON(needs.select.outputs.ids) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/re-fetch
+        with: { id: "${{ matrix.id }}", need-video: "true" }
+      - name: Video identity for the resume cache
+        id: sha
+        run: echo "sha=$(python3 -c "import json;print(json.load(open('in/acq/acquisition.json'))['sha256'][:16])")" >> "$GITHUB_OUTPUT"
+      - name: Resume cache for this stage (video checksum + registry version)
+        id: c
+        uses: actions/cache@v4
+        with:
+          path: out
+          key: re-stage-visual-${{ matrix.id }}-${{ steps.sha.outputs.sha }}-${{ hashFiles('reverse-engineering/registry.json', 'reverse-engineering/scripts/**', 'reverse-engineering/requirements.txt') }}-${{ needs.select.outputs.whisper_model }}
+      - uses: actions/setup-python@v5
+        if: steps.c.outputs.cache-hit != 'true' || needs.select.outputs.force_analyze == 'true'
+        with: { python-version: "3.12" }
+      - name: Run stage
+        if: steps.c.outputs.cache-hit != 'true' || needs.select.outputs.force_analyze == 'true'
+        env:
+          WHISPER_MODEL: ${{ needs.select.outputs.whisper_model }}
+          ID: ${{ matrix.id }}
+        run: |
+          rm -rf out && mkdir -p out
+          V=$(cat in/video_path 2>/dev/null || true)
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          python3 -m pip install -q -r reverse-engineering/requirements.txt
+          git init -q ext-td && git -C ext-td fetch -q --depth 1 https://github.com/RomanSlack/video-teardown b044873ac0e9e0024898a5e865f78cacda8c9c80 && git -C ext-td checkout -q FETCH_HEAD
+          TEARDOWN_DIR=$PWD/ext-td bash reverse-engineering/scripts/stage_visual.sh "$V" out
+          df -h / | tail -1 > out/disk.txt; free -m | sed -n 2p > out/mem.txt
+      - name: Fail the job if any tool in this stage failed (so failures are never cached or shown green)
+        if: steps.c.outputs.cache-hit != 'true' || needs.select.outputs.force_analyze == 'true'
+        run: |
+          python3 - <<'PY'
+          import glob, json, sys
+          bad = []
+          for f in glob.glob("out/status/*.json"):
+              d = json.load(open(f))
+              if d["status"] != "ok" and "UNAVAILABLE" not in d.get("log_tail", ""): bad.append(d["stage"] + " rc=" + str(d["rc"]))
+          print("failed stages:", bad or "none"); sys.exit(1 if bad or not glob.glob("out/status/*.json") else 0)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage-visual-${{ matrix.id }}
+          path: out
+          retention-days: 7
+
+  ocr:
+    needs: [select, acquire]
+    if: ${{ !cancelled() && needs.select.result == 'success' }}
+    runs-on: ${{ fromJSON(needs.select.outputs.runs_on) }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        id: ${{ fromJSON(needs.select.outputs.ids) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/re-fetch
+        with: { id: "${{ matrix.id }}", need-video: "true" }
+      - name: Video identity for the resume cache
+        id: sha
+        run: echo "sha=$(python3 -c "import json;print(json.load(open('in/acq/acquisition.json'))['sha256'][:16])")" >> "$GITHUB_OUTPUT"
+      - name: Resume cache for this stage (video checksum + registry version)
+        id: c
+        uses: actions/cache@v4
+        with:
+          path: out
+          key: re-stage-ocr-${{ matrix.id }}-${{ steps.sha.outputs.sha }}-${{ hashFiles('reverse-engineering/registry.json', 'reverse-engineering/scripts/**', 'reverse-engineering/requirements.txt') }}-${{ needs.select.outputs.whisper_model }}
+      - uses: actions/setup-python@v5
+        if: steps.c.outputs.cache-hit != 'true' || needs.select.outputs.force_analyze == 'true'
+        with: { python-version: "3.12" }
+      - name: Run stage
+        if: steps.c.outputs.cache-hit != 'true' || needs.select.outputs.force_analyze == 'true'
+        env:
+          WHISPER_MODEL: ${{ needs.select.outputs.whisper_model }}
+          ID: ${{ matrix.id }}
+        run: |
+          rm -rf out && mkdir -p out
+          V=$(cat in/video_path 2>/dev/null || true)
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg tesseract-ocr
+          python3 -m pip install -q -r reverse-engineering/requirements.txt
+          bash reverse-engineering/scripts/stage_ocr.sh "$V" out
+          df -h / | tail -1 > out/disk.txt; free -m | sed -n 2p > out/mem.txt
+      - name: Fail the job if any tool in this stage failed (so failures are never cached or shown green)
+        if: steps.c.outputs.cache-hit != 'true' || needs.select.outputs.force_analyze == 'true'
+        run: |
+          python3 - <<'PY'
+          import glob, json, sys
+          bad = []
+          for f in glob.glob("out/status/*.json"):
+              d = json.load(open(f))
+              if d["status"] != "ok" and "UNAVAILABLE" not in d.get("log_tail", ""): bad.append(d["stage"] + " rc=" + str(d["rc"]))
+          print("failed stages:", bad or "none"); sys.exit(1 if bad or not glob.glob("out/status/*.json") else 0)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage-ocr-${{ matrix.id }}
+          path: out
+          retention-days: 7
+
+  transcribe:
+    needs: [select, acquire]
+    if: ${{ !cancelled() && needs.select.result == 'success' }}
+    runs-on: ${{ fromJSON(needs.select.outputs.runs_on) }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        id: ${{ fromJSON(needs.select.outputs.ids) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/re-fetch
+        with: { id: "${{ matrix.id }}", need-video: "true" }
+      - name: Video identity for the resume cache
+        id: sha
+        run: echo "sha=$(python3 -c "import json;print(json.load(open('in/acq/acquisition.json'))['sha256'][:16])")" >> "$GITHUB_OUTPUT"
+      - name: Resume cache for this stage (video checksum + registry version)
+        id: c
+        uses: actions/cache@v4
+        with:
+          path: out
+          key: re-stage-transcribe-${{ matrix.id }}-${{ steps.sha.outputs.sha }}-${{ hashFiles('reverse-engineering/registry.json', 'reverse-engineering/scripts/**', 'reverse-engineering/requirements.txt') }}-${{ needs.select.outputs.whisper_model }}
+      - uses: actions/setup-python@v5
+        if: steps.c.outputs.cache-hit != 'true' || needs.select.outputs.force_analyze == 'true'
+        with: { python-version: "3.12" }
+      - name: Run stage
+        if: steps.c.outputs.cache-hit != 'true' || needs.select.outputs.force_analyze == 'true'
+        env:
+          WHISPER_MODEL: ${{ needs.select.outputs.whisper_model }}
+          ID: ${{ matrix.id }}
+        run: |
+          rm -rf out && mkdir -p out
+          V=$(cat in/video_path 2>/dev/null || true)
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          python3 -m pip install -q faster-whisper
+          python3 reverse-engineering/scripts/stage.py transcribe out -- python3 reverse-engineering/scripts/transcribe.py "$V" out
+          df -h / | tail -1 > out/disk.txt; free -m | sed -n 2p > out/mem.txt
+      - name: Fail the job if any tool in this stage failed (so failures are never cached or shown green)
+        if: steps.c.outputs.cache-hit != 'true' || needs.select.outputs.force_analyze == 'true'
+        run: |
+          python3 - <<'PY'
+          import glob, json, sys
+          bad = []
+          for f in glob.glob("out/status/*.json"):
+              d = json.load(open(f))
+              if d["status"] != "ok" and "UNAVAILABLE" not in d.get("log_tail", ""): bad.append(d["stage"] + " rc=" + str(d["rc"]))
+          print("failed stages:", bad or "none"); sys.exit(1 if bad or not glob.glob("out/status/*.json") else 0)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage-transcribe-${{ matrix.id }}
+          path: out
+          retention-days: 7
+
+  audio:
+    needs: [select, acquire]
+    if: ${{ !cancelled() && needs.select.result == 'success' }}
+    runs-on: ${{ fromJSON(needs.select.outputs.runs_on) }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        id: ${{ fromJSON(needs.select.outputs.ids) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/re-fetch
+        with: { id: "${{ matrix.id }}", need-video: "true" }
+      - name: Video identity for the resume cache
+        id: sha
+        run: echo "sha=$(python3 -c "import json;print(json.load(open('in/acq/acquisition.json'))['sha256'][:16])")" >> "$GITHUB_OUTPUT"
+      - name: Resume cache for this stage (video checksum + registry version)
+        id: c
+        uses: actions/cache@v4
+        with:
+          path: out
+          key: re-stage-audio-${{ matrix.id }}-${{ steps.sha.outputs.sha }}-${{ hashFiles('reverse-engineering/registry.json', 'reverse-engineering/scripts/**', 'reverse-engineering/requirements.txt') }}-${{ needs.select.outputs.whisper_model }}
+      - uses: actions/setup-python@v5
+        if: steps.c.outputs.cache-hit != 'true' || needs.select.outputs.force_analyze == 'true'
+        with: { python-version: "3.12" }
+      - name: Run stage
+        if: steps.c.outputs.cache-hit != 'true' || needs.select.outputs.force_analyze == 'true'
+        env:
+          WHISPER_MODEL: ${{ needs.select.outputs.whisper_model }}
+          ID: ${{ matrix.id }}
+        run: |
+          rm -rf out && mkdir -p out
+          V=$(cat in/video_path 2>/dev/null || true)
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libsndfile1
+          python3 -m pip install -q librosa numpy transformers soundfile torch --extra-index-url https://download.pytorch.org/whl/cpu
+          python3 reverse-engineering/scripts/stage.py audio out -- python3 reverse-engineering/scripts/audio.py "$V" out
+          df -h / | tail -1 > out/disk.txt; free -m | sed -n 2p > out/mem.txt
+      - name: Fail the job if any tool in this stage failed (so failures are never cached or shown green)
+        if: steps.c.outputs.cache-hit != 'true' || needs.select.outputs.force_analyze == 'true'
+        run: |
+          python3 - <<'PY'
+          import glob, json, sys
+          bad = []
+          for f in glob.glob("out/status/*.json"):
+              d = json.load(open(f))
+              if d["status"] != "ok" and "UNAVAILABLE" not in d.get("log_tail", ""): bad.append(d["stage"] + " rc=" + str(d["rc"]))
+          print("failed stages:", bad or "none"); sys.exit(1 if bad or not glob.glob("out/status/*.json") else 0)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage-audio-${{ matrix.id }}
+          path: out
+          retention-days: 7
+
+  packaging:
+    needs: [select, acquire]
+    if: ${{ !cancelled() && needs.select.result == 'success' }}
+    runs-on: ${{ fromJSON(needs.select.outputs.runs_on) }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        id: ${{ fromJSON(needs.select.outputs.ids) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/re-fetch
+        with: { id: "${{ matrix.id }}", need-video: "false" }
+      - name: Video identity for the resume cache
+        id: sha
+        run: echo "sha=$(python3 -c "import json;print(json.load(open('in/acq/acquisition.json'))['sha256'][:16])")" >> "$GITHUB_OUTPUT"
+      - name: Resume cache for this stage (video checksum + registry version)
+        id: c
+        uses: actions/cache@v4
+        with:
+          path: out
+          key: re-stage-packaging-${{ matrix.id }}-${{ steps.sha.outputs.sha }}-${{ hashFiles('reverse-engineering/registry.json', 'reverse-engineering/scripts/**', 'reverse-engineering/requirements.txt') }}-${{ needs.select.outputs.whisper_model }}
+      - uses: actions/setup-python@v5
+        if: steps.c.outputs.cache-hit != 'true' || needs.select.outputs.force_analyze == 'true'
+        with: { python-version: "3.12" }
+      - name: Run stage
+        if: steps.c.outputs.cache-hit != 'true' || needs.select.outputs.force_analyze == 'true'
+        env:
+          WHISPER_MODEL: ${{ needs.select.outputs.whisper_model }}
+          ID: ${{ matrix.id }}
+        run: |
+          rm -rf out && mkdir -p out
+          V=$(cat in/video_path 2>/dev/null || true)
+          sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr
+          python3 -m pip install -q pillow numpy
+          python3 reverse-engineering/scripts/stage.py packaging out -- python3 reverse-engineering/scripts/packaging.py in/acq out
+          df -h / | tail -1 > out/disk.txt; free -m | sed -n 2p > out/mem.txt
+      - name: Fail the job if any tool in this stage failed (so failures are never cached or shown green)
+        if: steps.c.outputs.cache-hit != 'true' || needs.select.outputs.force_analyze == 'true'
+        run: |
+          python3 - <<'PY'
+          import glob, json, sys
+          bad = []
+          for f in glob.glob("out/status/*.json"):
+              d = json.load(open(f))
+              if d["status"] != "ok" and "UNAVAILABLE" not in d.get("log_tail", ""): bad.append(d["stage"] + " rc=" + str(d["rc"]))
+          print("failed stages:", bad or "none"); sys.exit(1 if bad or not glob.glob("out/status/*.json") else 0)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage-packaging-${{ matrix.id }}
+          path: out
+          retention-days: 7
+
+  align:
+    needs: [select, visual, transcribe, audio]
+    if: ${{ !cancelled() && needs.select.result == 'success' && needs.select.outputs.ids != '[]' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        id: ${{ fromJSON(needs.select.outputs.ids) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/re-fetch
+        with: { id: "${{ matrix.id }}", need-video: "false" }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "stage-*-${{ matrix.id }}", path: res/raw }
+        continue-on-error: true
+      - name: Align by time
+        run: |
+          mkdir -p res out
+          for d in res/raw/stage-*-${{ matrix.id }}; do n=${d#res/raw/stage-}; n=${n%-${{ matrix.id }}}; mv "$d" "res/$n"; done
+          python3 reverse-engineering/scripts/stage.py align out -- python3 reverse-engineering/scripts/align.py res out/alignment.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "stage-align-${{ matrix.id }}", path: out, retention-days: 7 }
+
+  report:
+    needs: [select, align, ocr, packaging]
+    if: ${{ !cancelled() && needs.select.result == 'success' && needs.select.outputs.ids != '[]' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        id: ${{ fromJSON(needs.select.outputs.ids) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: "acq-${{ matrix.id }}", path: res/acquisition }
+        continue-on-error: true
+      - uses: actions/download-artifact@v4
+        with: { pattern: "stage-*-${{ matrix.id }}", path: res/raw }
+        continue-on-error: true
+      - name: Integrated report (records every stage, including failed / not run)
+        run: |
+          mkdir -p res out
+          for d in res/raw/stage-*-${{ matrix.id }}; do [ -d "$d" ] || continue; n=${d#res/raw/stage-}; n=${n%-${{ matrix.id }}}; mv "$d" "res/$n"; done
+          python3 reverse-engineering/scripts/report.py res "${{ matrix.id }}" out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "stage-report-${{ matrix.id }}", path: out, retention-days: 7 }
+
+  review:
+    needs: [select, report]
+    if: ${{ !cancelled() && needs.select.result == 'success' && needs.select.outputs.ids != '[]' }}
+    runs-on: ${{ fromJSON(needs.select.outputs.runs_on) }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        id: ${{ fromJSON(needs.select.outputs.ids) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/re-fetch
+        with: { id: "${{ matrix.id }}", need-video: "true" }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "stage-*-${{ matrix.id }}", path: res/raw }
+        continue-on-error: true
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Build the reviewer (existing reverse-engineer-any-video `view`) beside a browser-playable copy of the video
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          python3 -m pip install -q -r reverse-engineering/requirements.txt playwright
+          for d in res/raw/stage-*-${{ matrix.id }}; do [ -d "$d" ] || continue; n=${d#res/raw/stage-}; n=${n%-${{ matrix.id }}}; mv "$d" "res/$n"; done
+          mkdir -p review out
+          V=$(cat in/video_path)
+          ffmpeg -v error -y -i "$V" -vf "scale='min(1280,iw)':-2" -c:v libx264 -preset veryfast -crf 23 -c:a aac -movflags +faststart review/video.mp4
+          if [ -d res/ocr/reav-index ]; then cp -r res/ocr/reav-index review/index; else reverse-engineer-any-video index review/video.mp4 --out review/index --no-transcript --no-ocr; fi
+          python3 - <<'PY'
+          import json
+          p = "review/index/index.json"; d = json.load(open(p)); d["video"] = "../video.mp4"; json.dump(d, open(p, "w"))
+          PY
+          reverse-engineer-any-video view review/index --out review/review.html --detect-dissolves
+          cp -r res/report/report.html res/report/report.json review/ 2>/dev/null || true
+          mkdir -p review/visual && cp -r res/visual/teardown review/visual/ 2>/dev/null || true
+          cp in/acq/thumbnail.jpg review/ 2>/dev/null || true
+          echo "video.mp4 is a browser-playable re-encode (max 1280 px wide) of the verified original; analysis ran on the original, sha256 $(python3 -c "import json;print(json.load(open('in/acq/acquisition.json'))['sha256'])")" > review/README.txt
+      - name: Open the reviewer in Chrome and check it
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          from playwright.sync_api import sync_playwright
+          errs = []
+          with sync_playwright() as p:
+              b = p.chromium.launch(channel="chrome"); pg = b.new_page(viewport={"width": 1400, "height": 900})
+              pg.on("pageerror", lambda e: errs.append(str(e))); pg.on("console", lambda m: m.type == "error" and errs.append(m.text))
+              pg.goto("file://" + str(pathlib.Path("review/review.html").resolve())); pg.wait_for_timeout(3000)
+              r = {"video_elements": pg.locator("video").count(), "video_ready_state": pg.evaluate("document.querySelector('video') ? document.querySelector('video').readyState : -1"),
+                   "video_duration": pg.evaluate("document.querySelector('video') ? document.querySelector('video').duration : null"), "console_errors": errs}
+              pg.screenshot(path="review/review-screenshot.png"); b.close()
+          pathlib.Path("out").mkdir(exist_ok=True); json.dump(r, open("out/review_smoke.json", "w"), indent=1); print(r)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "review-${{ matrix.id }}", path: review, retention-days: "${{ needs.select.outputs.retention }}" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "stage-review-${{ matrix.id }}", path: out, retention-days: 7 }
+
+  qa:
+    needs: [select, review]
+    if: ${{ !cancelled() && needs.select.result == 'success' && needs.select.outputs.ids != '[]' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        id: ${{ fromJSON(needs.select.outputs.ids) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: "acq-${{ matrix.id }}", path: res/acquisition }
+        continue-on-error: true
+      - uses: actions/download-artifact@v4
+        with: { pattern: "stage-*-${{ matrix.id }}", path: res/raw }
+        continue-on-error: true
+      - name: Quality checks and final summary
+        run: |
+          mkdir -p res out
+          for d in res/raw/stage-*-${{ matrix.id }}; do [ -d "$d" ] || continue; n=${d#res/raw/stage-}; n=${n%-${{ matrix.id }}}; mv "$d" "res/$n"; done
+          set +e; python3 reverse-engineering/scripts/qa.py res out/qa.json | tee out/qa.txt; rc=$?
+          { echo "## ${{ matrix.id }}"; python3 - <<'PY'
+          import json
+          r = json.load(open("res/report/report.json")) if __import__("os").path.exists("res/report/report.json") else None
+          print("acquisition:", r and r["acquisition"]["status"])
+          for s in (r or {"stages": []})["stages"]: print(f"- {s['stage']}: **{s['status']}** {s.get('seconds','')}s {s.get('peak_rss_mb','')}MB")
+          PY
+          echo; echo '```'; cat out/qa.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $rc
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "qa-${{ matrix.id }}", path: out, retention-days: 7 }
+      - name: Mark this reference done for this registry version (incremental schedule)
+        if: success()
+        run: mkdir -p done && echo ok > done/marker
+      - uses: actions/cache/save@v4
+        if: success()
+        with:
+          path: done
+          key: re-done-${{ matrix.id }}-${{ hashFiles('reverse-engineering/registry.json', 'reverse-engineering/scripts/**', 'reverse-engineering/requirements.txt') }}

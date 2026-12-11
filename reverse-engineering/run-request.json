@@ -1,0 +1,11 @@
+{
+  "_comment": "Pushing this file on a claude/** or reverse/** branch starts the RE pipeline with this request. Same fields as the manual dispatch form.",
+  "channel_key": "hidden-past",
+  "video_ids": "WiRLNEl-4bk",
+  "max_videos": "1",
+  "source_kind": "youtube",
+  "force_acquire": "false",
+  "force_analyze": "false",
+  "whisper_model": "small",
+  "retention_days": "3"
+}
