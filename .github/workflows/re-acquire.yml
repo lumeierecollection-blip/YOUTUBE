@@ -27,6 +27,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - name: Install ffmpeg/ffprobe (needed to verify, including cached files)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg curl
       - name: Restore previously verified video (if any)
         id: restore
         if: ${{ !inputs.force }}
@@ -49,10 +51,9 @@ jobs:
           print("reused=" + ("true" if ok else "false"))
           PY
           fi
-      - name: Install tools
+      - name: Install yt-dlp
         if: steps.reuse.outputs.reused != 'true'
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg curl || true
           python3 -m pip install -q -U "yt-dlp[default]" && yt-dlp --version
       - name: Acquire and verify
         id: acq
