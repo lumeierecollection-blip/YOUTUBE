@@ -479,6 +479,7 @@ jobs:
         run: |
           mkdir -p res out
           for d in res/raw/stage-*-${{ matrix.id }}; do [ -d "$d" ] || continue; n=${d#res/raw/stage-}; n=${n%-${{ matrix.id }}}; mv "$d" "res/$n"; done
+          python3 reverse-engineering/scripts/digest.py res | tee out/digest.txt | cut -c1-600
           set +e; python3 reverse-engineering/scripts/qa.py res out/qa.json > out/qa.txt; rc=$?; cat out/qa.txt
           { echo "## ${{ matrix.id }}"; python3 - <<'PY'
           import json

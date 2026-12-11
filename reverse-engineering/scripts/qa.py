@@ -4,7 +4,7 @@ usage: qa.py <results_dir> <outfile> [review_smoke.json]"""
 import csv, json, pathlib, sys
 R, outf = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]); checks = []
 def chk(name, ok, detail="", level="fail"):
-    checks.append({"check": name, "result": "pass" if ok else level, "detail": detail})
+    checks.append({"check": name, "result": "pass" if ok else level, "detail": "" if ok else detail})
 def jl(p):
     try: return json.load(open(R / p))
     except Exception: return None
