@@ -1,0 +1,32 @@
+name: RE acquisition probe
+
+# Records, for each documented reference ID, what plain (non-evasive, no cookies, no tokens) yt-dlp does from a GitHub-hosted runner.
+# Metadata-only (--simulate) so nothing is downloaded. Output is the exact yt-dlp message per ID.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/re-acquire-probe.yml"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -U "yt-dlp[default]" && yt-dlp --version && curl -s https://api.ipify.org | sed 's/[0-9]*$/x/' | sed 's/^/runner ip prefix: /'
+      - name: Probe
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+          vids = json.load(open("reverse-engineering/reference-videos.json"))["videos"]
+          seen=set(); pick=[]
+          for v in vids:
+              if v["channel_key"] not in seen: seen.add(v["channel_key"]); pick.append(v)
+          for v in pick[:8]:
+              r = subprocess.run(["yt-dlp","--no-warnings","--simulate","--print","%(id)s|%(duration)s|%(availability)s|%(height)s","-f","bv*+ba/b",v["url"]],capture_output=True,text=True,timeout=120)
+              print(v["channel_key"], v["video_id"], "rc=",r.returncode, "OUT:",r.stdout.strip()[:200], "ERR:", r.stderr.strip()[-300:], flush=True)
+          PY
