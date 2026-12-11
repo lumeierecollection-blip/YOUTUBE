@@ -34,6 +34,7 @@ rs = jl("review/review_smoke.json")
 if rs: chk("reviewer opens, video element loads, no console errors", rs["video_elements"] >= 1 and rs["video_ready_state"] >= 1 and not rs["console_errors"], json.dumps(rs)[:300])
 else: chk("reviewer smoke test ran", False, "no review_smoke.json")
 rep = jl("report/report.json")
+if rep: chk("every stage ok or unavailable (none failed)", all(s["status"] in ("ok", "unavailable") for s in rep["stages"]), ",".join(f"{s['stage']}={s['status']}" for s in rep["stages"] if s["status"] not in ("ok", "unavailable")))
 if rep: chk("no required stage is not_run", all(s["status"] != "not_run" for s in rep["stages"]), ",".join(s["stage"] for s in rep["stages"] if s["status"] == "not_run"))
 res = {"checks": checks, "passed": sum(c["result"] == "pass" for c in checks), "warnings": sum(c["result"] == "warn" for c in checks), "failed": sum(c["result"] == "fail" for c in checks)}
 json.dump(res, open(outf, "w"), indent=1); [print(f"{c['result']:5} {c['check']} {c['detail'][:100]}") for c in checks]; print(res["passed"], "passed", res["warnings"], "warn", res["failed"], "failed")

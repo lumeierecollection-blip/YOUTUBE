@@ -117,6 +117,7 @@ jobs:
           bad = []
           for f in glob.glob("out/status/*.json"):
               d = json.load(open(f))
+              if d["status"] != "ok": print("---", d["stage"], "log tail ---"); print(d.get("log_tail", ""))
               if d["status"] != "ok" and "UNAVAILABLE" not in d.get("log_tail", ""): bad.append(d["stage"] + " rc=" + str(d["rc"]))
           print("failed stages:", bad or "none"); sys.exit(1 if bad or not glob.glob("out/status/*.json") else 0)
           PY
@@ -172,6 +173,7 @@ jobs:
           bad = []
           for f in glob.glob("out/status/*.json"):
               d = json.load(open(f))
+              if d["status"] != "ok": print("---", d["stage"], "log tail ---"); print(d.get("log_tail", ""))
               if d["status"] != "ok" and "UNAVAILABLE" not in d.get("log_tail", ""): bad.append(d["stage"] + " rc=" + str(d["rc"]))
           print("failed stages:", bad or "none"); sys.exit(1 if bad or not glob.glob("out/status/*.json") else 0)
           PY
@@ -227,6 +229,7 @@ jobs:
           bad = []
           for f in glob.glob("out/status/*.json"):
               d = json.load(open(f))
+              if d["status"] != "ok": print("---", d["stage"], "log tail ---"); print(d.get("log_tail", ""))
               if d["status"] != "ok" and "UNAVAILABLE" not in d.get("log_tail", ""): bad.append(d["stage"] + " rc=" + str(d["rc"]))
           print("failed stages:", bad or "none"); sys.exit(1 if bad or not glob.glob("out/status/*.json") else 0)
           PY
@@ -282,6 +285,7 @@ jobs:
           bad = []
           for f in glob.glob("out/status/*.json"):
               d = json.load(open(f))
+              if d["status"] != "ok": print("---", d["stage"], "log tail ---"); print(d.get("log_tail", ""))
               if d["status"] != "ok" and "UNAVAILABLE" not in d.get("log_tail", ""): bad.append(d["stage"] + " rc=" + str(d["rc"]))
           print("failed stages:", bad or "none"); sys.exit(1 if bad or not glob.glob("out/status/*.json") else 0)
           PY
@@ -337,6 +341,7 @@ jobs:
           bad = []
           for f in glob.glob("out/status/*.json"):
               d = json.load(open(f))
+              if d["status"] != "ok": print("---", d["stage"], "log tail ---"); print(d.get("log_tail", ""))
               if d["status"] != "ok" and "UNAVAILABLE" not in d.get("log_tail", ""): bad.append(d["stage"] + " rc=" + str(d["rc"]))
           print("failed stages:", bad or "none"); sys.exit(1 if bad or not glob.glob("out/status/*.json") else 0)
           PY
