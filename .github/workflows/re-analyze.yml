@@ -27,7 +27,7 @@ on:
         type: boolean
         default: false
   push:
-    branches: ["reverse/**"]
+    branches: ["reverse/**", "claude/**"]
     paths: ["reverse-engineering/reference-videos.json", ".github/workflows/re-analyze.yml"]
 
 permissions:
