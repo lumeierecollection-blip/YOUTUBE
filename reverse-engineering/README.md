@@ -3,17 +3,29 @@
 Everything here wires together existing open-source tools; the only code written is launchers, a scorer and two adapters-in-waiting. **Read "Status" first: this is not a validated system.**
 
 ## Status (2026-12-11) — honest
-| Definition-of-done item | State |
+**Operating model.** Select a channel or video (dispatch form, or push `run-request.json`), then `re-pipeline.yml` runs: select -> acquire (reusable `re-acquire.yml`, verified, stored as artifact) -> parallel stage jobs (visual, ocr, transcribe, audio, packaging) -> align -> report -> review (Chrome-checked reviewer) -> QA. Stage jobs refuse to run without a verified acquisition and show red "NOT RUN" instead of green.
+
+**YouTube acquisition from GitHub-hosted runners does not work.** Plain yt-dlp (no cookies, tokens or spoofing) is refused for every documented reference ID with YouTube's bot check (class `bot_check`). No bypass is attempted, no account cookies are used. Lawful routes built in, in order of preference:
+1. `runner` input = `["self-hosted"]`: acquire from a runner on your own network (same workflow, still automatic; needs a GitHub self-hosted runner registered on a machine you control - not set up yet).
+2. `source_kind=url`: an owner-provided credential-free https link to the file (e.g. a release asset).
+3. `source_kind=repo-file`: a reference already supplied in the repo (used for the demonstration below).
+Until route 1 is set up, real YouTube references cannot be acquired automatically; that is unresolved.
+
+| Evidence | Result |
 |---|---|
-| Existing channels/references inventoried | Done: `channels.catalogue.json` (52 configured, 39 not paused), `reference-videos.json` (44 IDs, each with its source doc) |
-| Candidate repos inspected (source cloned at pinned SHAs) | 16 repos, see `CANDIDATES.md` |
-| Shot detection tested on constructed ground truth | Done, reproduced in Actions run 48770718246 |
-| Shot detection tested on a real clip | **Failed for whole-frame detection** on `data/reference/style.mp4` (see registry) |
-| Reference videos downloaded in Actions | **Blocked**: YouTube bot check rejects yt-dlp from GitHub runners (run 48771192206). Needs the owner's decision (cookies secret, or run on own machine) |
-| Transcripts / word timings, OCR, SFX/music tagging, diarisation | **Not run** (model hosts unreachable here; needs a real-reference Actions run) |
-| Side-by-side viewer | `reverse-engineer-any-video view` produces a working HTML page (screenshot-checked locally); source video must sit beside the HTML (artifacts never contain third-party media) |
-| 80/100 weighted benchmark | **Not computed.** Only shot/beat timing has measured numbers; no capability is "accepted" |
-| Channel profiles, SEO/thumbnail, SFX library | Not built here |
+| Real-reference YouTube acquisition | FAILED, recorded exactly (run 48775325241): bot_check at metadata; downstream NOT RUN; QA failed 3 checks |
+| Full pipeline on `data/reference/style.mp4` (repo-supplied, **not** YouTube) | run 48783228824: 11/11 jobs green; QA 14 passed, 1 warning (PySceneDetect 1 shot vs teardown 10) |
+| Acquisition verify + artifact + checksum re-verified downstream | yes (sha256 3f88ea99..., ffprobe + full decode) |
+| Cache reuse of a verified video | observed in run 48781607658 (cached file restored and re-verified) |
+| Reviewer | Chrome opened it: video ready, 0 console errors |
+| Resource use (4-core hosted runner) | transcribe 13 s / 1.0 GB; audio (AST) 71 s / 1.2 GB; teardown 8.5 s / 0.3 GB; total wall ~8 min |
+| Accuracy vs verified annotations | **not computed**; only the synthetic shot/beat benchmark has measured numbers |
+| SFX detection | plumbing ran, found 0 candidates; unverified by listening |
+| Thumbnail/SEO | runs only for YouTube sources; unavailable for the repo-file demo |
+| Diarisation, music identification, channel profiles | not done |
+
+## Artifacts and limits
+`acq-<id>` (record, thumbnail, info) and `video-<id>` (verified file, uncompressed) and `review-<id>` (HTML, browser-playable copy, sheets) keep for `retention_days` (default 3, public repo: third-party media, keep short). Stage artifacts 7 days. Caches hold the verified video (reuse key = video id, re-verified by sha256) and per-stage results keyed by video checksum + registry/script hash (resume: a failed stage is not cached, so rerun redoes only it). GitHub cache cap 10 GB per repo; artifact size is bounded by the 2 GB download cap in `acquire.py`. This session cannot download artifacts (storage host blocked); the QA job prints an evidence digest into its log.
 
 ## Layout
 - `registry.json` — the central manifest (capability → selected repo, pin, licence, status, alternatives). Replace a tool by editing it.

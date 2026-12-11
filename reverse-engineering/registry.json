@@ -16,9 +16,10 @@
    "license": "Unlicense",
    "integration": "pip, unpinned on purpose (YouTube extractors break within weeks; pin by date in the workflow log instead)",
    "tested_version": "2026.12.06",
-   "status": "untested",
+   "status": "tested-real: BLOCKED on GitHub-hosted runners",
    "note": "Already used by data/clone and rival-lines-audio workflows in this repo, so it is known to run in Actions. Not re-tested here: YouTube is unreachable from this session.",
-   "alternatives": []
+   "alternatives": [],
+   "result": "Plain yt-dlp 2026.12.06, no cookies: 8/8 documented reference IDs refused with 'Sign in to confirm you're not a bot' at the metadata stage (probe run 48774395284; pipeline run 48775325241). Pipeline records class=bot_check and runs nothing downstream. Authorised routes implemented: runner label input (self-hosted runner on the owner's own network), owner-provided https URL, repo-supplied file."
   },
   "technical_inspection": {
    "selected": "ffprobe (FFmpeg)",
@@ -88,8 +89,9 @@
    "upstream": "https://github.com/lisn0/reverse-engineer-any-video",
    "license": "MIT",
    "integration": "pip ==0.2.1; run in re-analyze workflow after `index`",
-   "status": "untested",
-   "note": "`view` and `compare` exist in the CLI help; they need an index of a real video. Not yet run. The brief's side-by-side requirement stays UNRESOLVED until a run's output is opened and checked."
+   "status": "tested-real (1 clip)",
+   "note": "`view` and `compare` exist in the CLI help; they need an index of a real video. Not yet run. The brief's side-by-side requirement stays UNRESOLVED until a run's output is opened and checked.",
+   "result": "Actions run 48783228824 on data/reference/style.mp4 (repo-supplied reference, 39.6 s): reverse-engineer-any-video view built review.html beside a browser-playable copy of the video; Chrome opened it: 1 video element, readyState 4, duration 39.64 s, 0 console errors."
   },
   "transcription_word_timestamps": {
    "selected": "faster-whisper",
@@ -97,7 +99,7 @@
    "license": "MIT",
    "integration": "pip faster-whisper; model weights download from Hugging Face at run time (blocked in this session, fine on runners)",
    "pinned_source_commit": "6cb639e70786aea42b9233006ae60eaf07190bdb",
-   "status": "untested",
+   "status": "tested-real (1 clip, unverified against a human transcript)",
    "note": "Already used in .github/workflows/clone-research.yml (base.en, CPU int8). Word timestamps (word_timestamps=True) not yet measured against a hand-checked transcript.",
    "alternatives": [
     {
@@ -106,7 +108,8 @@
      "status": "untested",
      "note": "forced-alignment word timings + diarisation; diarisation models need a Hugging Face token (free) - check before adopting"
     }
-   ]
+   ],
+   "result": "Actions run 48783228824 on data/reference/style.mp4 (repo-supplied reference, 39.6 s): language en (p 0.94), 105 words, 165.5 wpm, word timings monotone; text is consistent with the on-screen content I viewed (Liquid Death, $1.4 billion, skull cans). Peak 1.0 GB, 13 s on a 4-core runner with the 'small' model. No WER computed."
   },
   "speaker_diarisation": {
    "selected": null,
@@ -122,13 +125,14 @@
    "license": "MIT",
    "integration": "git checkout at pinned commit, uv venv, ~3 GB of models on first run",
    "pinned_source_commit": "0b4e1b329c38e7420aeb6d11488ab4c49ef90e7d",
-   "status": "untested",
+   "status": "tested-real (1 clip, plumbing only)",
    "note": "The only candidate found whose README claims model-based SFX/music tagging with no key. Claim not verified. Mandatory: run on a real reference video in Actions, then check flagged events by listening/spectrogram before any score.",
    "alternatives": [
     "MTG/essentia (AGPL-3.0 - copyleft; fine for internal analysis, do not vendor into the render pipeline)",
     "PANNs / YAMNet / BEATs (direct repos not yet inspected)",
     "arashsajjadi/ai-powered-video-analyzer (PANNs CNN14; pyproject says MIT but no LICENSE file in repo)"
-   ]
+   ],
+   "result": "Actions run 48783228824 on data/reference/style.mp4 (repo-supplied reference, 39.6 s): AST ran via transformers (hosted on Hugging Face, free): 39 one-second-hop windows, labelled music 29 / speech 10; 0 sound-effect candidates over score 0.25. Not verified by listening, so detection of SFX is NOT shown to work. Peak 1.2 GB, 71 s. Selected tool for this stage is now MIT/ast-finetuned-audioset via transformers, not kelano86/reverse-video (not run)."
   },
   "beat_tempo_onset": {
    "selected": "librosa",
@@ -147,13 +151,14 @@
    "note": "~6.5 min cap in reverse-video; check on long-form."
   },
   "ocr_typography": {
-   "selected": null,
-   "status": "unresolved",
+   "selected": "Tesseract via lisn0/reverse-engineer-any-video index",
+   "status": "tested-real (1 clip, noisy)",
    "candidates": [
     "EasyOCR (used by VideoAnalyzer, no licence file in that repo)",
     "lisn0/reverse-engineer-any-video visible-text search (OCR engine not yet inspected)",
     "PaddleOCR / Tesseract (not yet inspected)"
-   ]
+   ],
+   "result": "Actions run 48783228824 on data/reference/style.mp4 (repo-supplied reference, 39.6 s): 20 sampled frames; legible phrases recovered ('14 billion dollar', 'to the tagline', 'they have carved out', 'MY EDIT') alongside garbage ('Lida AW'). Typography (font/size/animation timing) not measured."
   },
   "camera_motion_optical_flow": {
    "selected": "nikolasfaria/video-sharingan camera_track.py (LK + RANSAC) and lisn0/reverse-engineer-any-video picture_motion (labelled a 1.19x zoom on synthetic content)",
@@ -235,5 +240,13 @@
  },
  "real_clip_runs": [
   "data/reference/style.mp4 (local, offline tools only: ffprobe, PySceneDetect, video-teardown, reverse-engineer-any-video index/evidence/view). Audio models, transcription and OCR not run."
- ]
+ ],
+ "pipeline": {
+  "workflow": ".github/workflows/re-pipeline.yml (+ re-acquire.yml reusable, .github/actions/re-fetch)",
+  "request_file": "reverse-engineering/run-request.json",
+  "demonstrated": {
+   "failure_path_youtube": "run 48775325241",
+   "full_path_repo_file": "run 48783228824"
+  }
+ }
 }

@@ -5,8 +5,8 @@
   "video_ids": "",
   "max_videos": "1",
   "force_acquire": "false",
-  "force_analyze": "true",
+  "force_analyze": "false",
   "whisper_model": "small",
   "retention_days": "3",
-  "_run": 3
+  "_run": 4
 }
