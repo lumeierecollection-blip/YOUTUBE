@@ -24,9 +24,6 @@ on:
 permissions:
   contents: read
 
-env:
-  SCRIPTS_HASH: ${{ hashFiles('reverse-engineering/scripts/**', 'reverse-engineering/requirements.txt', 'reverse-engineering/registry.json') }}
-
 jobs:
   select:
     runs-on: ubuntu-latest
@@ -90,7 +87,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ github.workspace }}/res
-          key: re-item-${{ matrix.id }}-${{ steps.acq.outputs.sha }}-${{ env.SCRIPTS_HASH }}-${{ needs.select.outputs.whisper_model }}
+          key: re-item-${{ matrix.id }}-${{ steps.acq.outputs.sha }}-${{ hashFiles('reverse-engineering/scripts/**', 'reverse-engineering/requirements.txt', 'reverse-engineering/registry.json') }}-${{ needs.select.outputs.whisper_model }}
       - name: Model cache (not in Git)
         uses: actions/cache@v4
         with:
