@@ -1,0 +1,87 @@
+{
+  "topic_slug": "death-valley-ephemeral-lake-december-2026",
+  "strongest_angle": "Explore how an intense storm on December 1-2, 2026, dropped 1.73 inches of rain at Furnace Creek in Death Valley National Park, reviving the temporary Lake Manly across Badwater Basin.",
+  "key_facts": [
+    {
+      "fact": "Death Valley National Park experienced a storm on December 1-2, 2026, that dropped 1.73 inches of rain at Furnace Creek.",
+      "source_url": "https://www.yahoo.com/news/weather-news/articles/lake-manly-returns-death-valley-153059773.html",
+      "source_name": "Yahoo Weather",
+      "confidence": "high"
+    },
+    {
+      "fact": "The December 2026 rainfall delivered roughly 80% of Death Valley's typical annual precipitation in just two days.",
+      "source_url": "https://gizmodo.com/californias-torrential-rains-revive-a-rare-death-valley-wonder-2000851313",
+      "source_name": "Gizmodo",
+      "confidence": "high"
+    },
+    {
+      "fact": "Death Valley National Park reopened the first 17 miles of Badwater Road to restore access to Badwater Basin after the floods.",
+      "source_url": "https://www.reviewjournal.com/news/environment/recent-rainfall-brings-back-lake-manly-to-death-valley-3924678",
+      "source_name": "Las Vegas Review-Journal",
+      "confidence": "high"
+    },
+    {
+      "fact": "Visitors were able to glide over the re-formed Lake Manly in Badwater Basin on shallow-water kayaks and paddleboards as of December 8, 2026.",
+      "source_url": "https://www.sfgate.com/national-parks/article/lake-manly-death-valley-22573252.php",
+      "source_name": "SFGate",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Rainfall at Furnace Creek",
+      "value": 1.73,
+      "unit": "inches",
+      "source_url": "https://www.yahoo.com/news/weather-news/articles/lake-manly-returns-death-valley-153059773.html"
+    },
+    {
+      "label": "Rainfall in centimeters",
+      "value": 4.39,
+      "unit": "centimeters",
+      "source_url": "https://gizmodo.com/californias-torrential-rains-revive-a-rare-death-valley-wonder-2000851313"
+    },
+    {
+      "label": "Percentage of typical annual rainfall",
+      "value": 80,
+      "unit": "percent",
+      "source_url": "https://gizmodo.com/californias-torrential-rains-revive-a-rare-death-valley-wonder-2000851313"
+    },
+    {
+      "label": "Reopened miles of Badwater Road",
+      "value": 17,
+      "unit": "miles",
+      "source_url": "https://www.reviewjournal.com/news/environment/recent-rainfall-brings-back-lake-manly-to-death-valley-3924678"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Death Valley National Park",
+      "kind": "place"
+    },
+    {
+      "name": "Furnace Creek",
+      "kind": "place"
+    },
+    {
+      "name": "Badwater Basin",
+      "kind": "place"
+    },
+    {
+      "name": "Lake Manly",
+      "kind": "place"
+    },
+    {
+      "name": "Badwater Road",
+      "kind": "object"
+    },
+    {
+      "name": "Panamint Range",
+      "kind": "place"
+    },
+    {
+      "name": "National Park Service",
+      "kind": "organization"
+    }
+  ]
+}

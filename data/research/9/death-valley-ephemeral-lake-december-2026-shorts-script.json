@@ -1,0 +1,66 @@
+{
+  "channel_id": "9",
+  "topic_slug": "death-valley-ephemeral-lake-december-2026",
+  "format": "shorts",
+  "hook": "A 2-day storm dropped 80% of Death Valley's annual rainfall.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "A 2-day storm dropped 80% of Death Valley's annual rainfall.",
+      "b_roll": [
+        "Satellite loop showing storm system moving over Death Valley National Park"
+      ],
+      "text_overlay": {
+        "text": "80% Annual Rainfall in 2 Days"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "On December 1, 2026, rain poured 1.73 inches onto Furnace Creek. The downpour filled Badwater Basin and restored Lake Manly. How could 1.73 inches of water transform this desert floor?",
+      "b_roll": [
+        "Map showing Furnace Creek and Badwater Basin in Death Valley National Park",
+        "Water filling the salt flats of Badwater Basin"
+      ],
+      "text_overlay": {
+        "text": "Furnace Creek: 1.73 Inches of Rain"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "Except access was blocked until park crews reopened 17 miles of Badwater Road.",
+      "b_roll": [
+        "Road sign for Badwater Road inside Death Valley National Park"
+      ],
+      "text_overlay": {
+        "text": "Except Access Was Blocked"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Death Valley National Park cleared those 17 miles of Badwater Road. By December 8, 2026, visitors paddled kayaks across Badwater Basin. The 1.73 inches of rain turned dry salt flats into Lake Manly.",
+      "b_roll": [
+        "Park vehicles clearing Badwater Road",
+        "Kayaks paddling across the shallow waters of Lake Manly in Badwater Basin"
+      ],
+      "text_overlay": {
+        "text": "Badwater Road Reopened: 17 Miles"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Furnace Creek recorded 80% of its annual rainfall in 48 hours.",
+      "b_roll": [
+        "Wide shot of Lake Manly stretching across Badwater Basin"
+      ],
+      "text_overlay": {
+        "text": "Furnace Creek: 80% Annual Rain"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.yahoo.com/news/weather-news/articles/lake-manly-returns-death-valley-153059773.html",
+    "https://gizmodo.com/californias-torrential-rains-revive-a-rare-death-valley-wonder-2000851313",
+    "https://www.reviewjournal.com/news/environment/recent-rainfall-brings-back-lake-manly-to-death-valley-3924678",
+    "https://www.sfgate.com/national-parks/article/lake-manly-death-valley-22573252.php"
+  ]
+}
