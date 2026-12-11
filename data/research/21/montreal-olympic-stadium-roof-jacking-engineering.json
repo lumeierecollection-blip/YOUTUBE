@@ -1,0 +1,95 @@
+{
+  "topic_slug": "montreal-olympic-stadium-roof-jacking-engineering",
+  "strongest_angle": "Analyze the record-breaking jacking engineering and heavy lifting technology used by Mammoet and Groupe Construction Pomerleau-Canam to raise the 3,350-tonne steel roof 180 feet high on Montreal's Olympic Stadium.",
+  "key_facts": [
+    {
+      "fact": "Specialist contractor Mammoet raised the 3,350-tonne replacement roof for Montreal's Olympic Stadium approximately 55 metres, or 180 feet, using six specially configured hydraulic jacking towers.",
+      "source_url": "https://insitemagazine.co.uk/mammoet-completes-record-breaking-stadium-roof-lift",
+      "source_name": "IN Site",
+      "confidence": "high"
+    },
+    {
+      "fact": "Groupe Construction Pomerleau-Canam leads the $870 million Canadian-dollar redevelopment project for Montreal's Olympic Stadium, originally built as the main venue for the 1976 Summer Olympics.",
+      "source_url": "https://www.enr.com/articles/64421-new-steel-roof-jacks-into-place-180-ft-high-on-montreals-olympic-stadium",
+      "source_name": "Engineering News-Record",
+      "confidence": "high"
+    },
+    {
+      "fact": "The lifting operation by Mammoet began on November 16 and successfully reached its intended elevation on November 27, utilizing Mega Jack towers spaced approximately 30 metres apart across the width and 130 metres apart longitudinally.",
+      "source_url": "https://insitemagazine.co.uk/mammoet-completes-record-breaking-stadium-roof-lift",
+      "source_name": "IN Site",
+      "confidence": "high"
+    },
+    {
+      "fact": "Mammoet engineered a specialized positioning solution where two plates placed on top of the mega jack towers could move the roof up to 200mm in either the X or Y direction using hydraulic cylinders.",
+      "source_url": "https://builtcurrent.com/articles/mammoet-lifts-3-350-tonne-roof-onto-montreal-olympic-stadium",
+      "source_name": "Built Current",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Roof weight",
+      "value": 3350,
+      "unit": "tonnes",
+      "source_url": "https://insitemagazine.co.uk/mammoet-completes-record-breaking-stadium-roof-lift"
+    },
+    {
+      "label": "Lift height",
+      "value": 55,
+      "unit": "metres",
+      "source_url": "https://insitemagazine.co.uk/mammoet-completes-record-breaking-stadium-roof-lift"
+    },
+    {
+      "label": "Lift height in feet",
+      "value": 180,
+      "unit": "feet",
+      "source_url": "https://www.enr.com/articles/64421-new-steel-roof-jacks-into-place-180-ft-high-on-montreals-olympic-stadium"
+    },
+    {
+      "label": "Project cost",
+      "value": 870,
+      "unit": "million dollars CAD",
+      "source_url": "https://www.enr.com/articles/64421-new-steel-roof-jacks-into-place-180-ft-high-on-montreals-olympic-stadium"
+    },
+    {
+      "label": "Project cost USD equivalent",
+      "value": 625,
+      "unit": "million dollars",
+      "source_url": "https://constructionreviewonline.com/montreal-olympic-stadium-625m-steel-roof-construction-lifted-180-feet-in-record-breaking-operation"
+    },
+    {
+      "label": "Hydraulic tower transverse spacing",
+      "value": 30,
+      "unit": "metres",
+      "source_url": "https://insitemagazine.co.uk/mammoet-completes-record-breaking-stadium-roof-lift"
+    },
+    {
+      "label": "Hydraulic tower longitudinal spacing",
+      "value": 130,
+      "unit": "metres",
+      "source_url": "https://insitemagazine.co.uk/mammoet-completes-record-breaking-stadium-roof-lift"
+    },
+    {
+      "label": "X or Y position adjustment",
+      "value": 200,
+      "unit": "mm",
+      "source_url": "https://builtcurrent.com/articles/mammoet-lifts-3-350-tonne-roof-onto-montreal-olympic-stadium"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Groupe Construction Pomerleau-Canam",
+      "kind": "organization"
+    },
+    {
+      "name": "Mammoet",
+      "kind": "organization"
+    },
+    {
+      "name": "Montreal Olympic Stadium",
+      "kind": "place"
+    }
+  ]
+}

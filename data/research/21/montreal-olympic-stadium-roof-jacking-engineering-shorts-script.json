@@ -1,0 +1,83 @@
+{
+  "channel_id": "21",
+  "topic_slug": "montreal-olympic-stadium-roof-jacking-engineering",
+  "format": "shorts",
+  "hook": "Lifting a 3,350-tonne stadium roof 180 feet required hydraulic precision.",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "0:00-0:05",
+      "voiceover": "Lifting a 3,350-tonne stadium roof 180 feet required hydraulic precision.",
+      "visual_cue": "Low-angle view of the massive steel stadium roof suspended high above the structure",
+      "sfx_cue": "Low metallic hum",
+      "b_roll": [
+        "Archival footage of Montreal Olympic Stadium structural framework"
+      ],
+      "text_overlay": {
+        "text": "3,350 TONNES / 180 FEET"
+      },
+      "transition_out": "cut"
+    },
+    {
+      "id": "setup",
+      "timing": "0:05-0:20",
+      "voiceover": "On November 16, Mammoet lifted a roof at Montreal's Olympic Stadium. How did six towers spaced 130 metres apart align the roof?",
+      "visual_cue": "Diagram showing six heavy hydraulic jack towers positioned around the stadium base",
+      "sfx_cue": "Heavy industrial thud",
+      "b_roll": [
+        "Construction site overview of hydraulic tower assembly"
+      ],
+      "text_overlay": {
+        "text": "$870M CAD REDEVELOPMENT"
+      },
+      "transition_out": "dissolve"
+    },
+    {
+      "id": "rehook",
+      "timing": "0:20-0:25",
+      "voiceover": "But raising the 3,350-tonne roof across 30-metre gaps didn't allow misalignment in X or Y directions.",
+      "visual_cue": "Close-up technical diagram highlighting transverse distance between hydraulic jacking points",
+      "sfx_cue": "Tension riser",
+      "b_roll": [
+        "Detailed view of tower top alignment points"
+      ],
+      "text_overlay": {
+        "text": "30M SPACING RISKS"
+      },
+      "transition_out": "cut"
+    },
+    {
+      "id": "payoff",
+      "timing": "0:25-0:40",
+      "voiceover": "Engineers placed specialized plates on towers driven by hydraulic cylinders. On November 27, the team reached the 55-metre elevation.",
+      "visual_cue": "3D animation showing hydraulic cylinders adjusting top plates in multi-axis movement",
+      "sfx_cue": "Hydraulic press hiss",
+      "b_roll": [
+        "Time-lapse footage of roof reaching full height"
+      ],
+      "text_overlay": {
+        "text": "200MM PRECISION CONTROL"
+      },
+      "transition_out": "fade"
+    },
+    {
+      "id": "close",
+      "timing": "0:40-0:45",
+      "voiceover": "The lift locked the 3,350-tonne structure into place.",
+      "visual_cue": "Wide wide-angle shot of the newly installed roof securely mounted over the stadium",
+      "sfx_cue": "Final metallic latch sound",
+      "b_roll": [
+        "Completed Montreal Olympic Stadium aerial view"
+      ],
+      "text_overlay": {
+        "text": "RECORD HEAVY LIFT"
+      },
+      "transition_out": "fade_to_black"
+    }
+  ],
+  "sources_used": [
+    "https://insitemagazine.co.uk/mammoet-completes-record-breaking-stadium-roof-lift",
+    "https://www.enr.com/articles/64421-new-steel-roof-jacks-into-place-180-ft-high-on-montreals-olympic-stadium",
+    "https://builtcurrent.com/articles/mammoet-lifts-3-350-tonne-roof-onto-montreal-olympic-stadium"
+  ]
+}
