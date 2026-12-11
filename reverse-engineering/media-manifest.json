@@ -1,0 +1,929 @@
+{
+ "generated_by": "scripts/build_manifest.py",
+ "media": [
+  {
+   "id": "4-5764834761163939028-475aa0",
+   "role": "owner-reference",
+   "channel_key": "ch-49",
+   "channel_name": "Picture House",
+   "source": {
+    "kind": "repo-file",
+    "path": "research/4_5764834761163939028.mp4"
+   },
+   "title": "4_5764834761163939028.mp4",
+   "provenance": "owner-supplied reference video in research/ (mapping from research/channel-map.md)",
+   "rights": "supplied by the repository owner for analysis"
+  },
+  {
+   "id": "4-5904230506030964428-9ace8c",
+   "role": "owner-reference",
+   "channel_key": "proposed-N1",
+   "channel_name": "proposed-N1",
+   "source": {
+    "kind": "repo-file",
+    "path": "research/4_5904230506030964428.mp4"
+   },
+   "title": "4_5904230506030964428.mp4",
+   "provenance": "owner-supplied reference video in research/ (mapping from research/channel-map.md)",
+   "rights": "supplied by the repository owner for analysis"
+  },
+  {
+   "id": "4-5917850534521349135-43c034",
+   "role": "owner-reference",
+   "channel_key": "proposed-N1",
+   "channel_name": "proposed-N1",
+   "source": {
+    "kind": "repo-file",
+    "path": "research/4_5917850534521349135.mp4"
+   },
+   "title": "4_5917850534521349135.mp4",
+   "provenance": "owner-supplied reference video in research/ (mapping from research/channel-map.md)",
+   "rights": "supplied by the repository owner for analysis"
+  },
+  {
+   "id": "4-5917850534521349237-bba063",
+   "role": "owner-reference",
+   "channel_key": "proposed-N4",
+   "channel_name": "proposed-N4",
+   "source": {
+    "kind": "repo-file",
+    "path": "research/4_5917850534521349237.mp4"
+   },
+   "title": "4_5917850534521349237.mp4",
+   "provenance": "owner-supplied reference video in research/ (mapping from research/channel-map.md)",
+   "rights": "supplied by the repository owner for analysis"
+  },
+  {
+   "id": "4-5917850534521349240-d7f6b5",
+   "role": "owner-reference",
+   "channel_key": "proposed-N1",
+   "channel_name": "proposed-N1",
+   "source": {
+    "kind": "repo-file",
+    "path": "research/4_5917850534521349240.mp4"
+   },
+   "title": "4_5917850534521349240.mp4",
+   "provenance": "owner-supplied reference video in research/ (mapping from research/channel-map.md)",
+   "rights": "supplied by the repository owner for analysis"
+  },
+  {
+   "id": "4-5917850534521349251-2dbc29",
+   "role": "owner-reference",
+   "channel_key": "proposed-N1",
+   "channel_name": "proposed-N1",
+   "source": {
+    "kind": "repo-file",
+    "path": "research/4_5917850534521349251.mp4"
+   },
+   "title": "4_5917850534521349251.mp4",
+   "provenance": "owner-supplied reference video in research/ (mapping from research/channel-map.md)",
+   "rights": "supplied by the repository owner for analysis"
+  },
+  {
+   "id": "4-5917850534521349253-a93c55",
+   "role": "owner-reference",
+   "channel_key": "proposed-N1",
+   "channel_name": "proposed-N1",
+   "source": {
+    "kind": "repo-file",
+    "path": "research/4_5917850534521349253.mp4"
+   },
+   "title": "4_5917850534521349253.mp4",
+   "provenance": "owner-supplied reference video in research/ (mapping from research/channel-map.md)",
+   "rights": "supplied by the repository owner for analysis"
+  },
+  {
+   "id": "4-5917850534521349255-ec16ff",
+   "role": "owner-reference",
+   "channel_key": "proposed-N3",
+   "channel_name": "proposed-N3",
+   "source": {
+    "kind": "repo-file",
+    "path": "research/4_5917850534521349255.mp4"
+   },
+   "title": "4_5917850534521349255.mp4",
+   "provenance": "owner-supplied reference video in research/ (mapping from research/channel-map.md)",
+   "rights": "supplied by the repository owner for analysis"
+  },
+  {
+   "id": "4-5917850534521349257-b97acd",
+   "role": "owner-reference",
+   "channel_key": "proposed-N1",
+   "channel_name": "proposed-N1",
+   "source": {
+    "kind": "repo-file",
+    "path": "research/4_5917850534521349257.mp4"
+   },
+   "title": "4_5917850534521349257.mp4",
+   "provenance": "owner-supplied reference video in research/ (mapping from research/channel-map.md)",
+   "rights": "supplied by the repository owner for analysis"
+  },
+  {
+   "id": "4-5917850534521349262-487b4a",
+   "role": "owner-reference",
+   "channel_key": "proposed-N1",
+   "channel_name": "proposed-N1",
+   "source": {
+    "kind": "repo-file",
+    "path": "research/4_5917850534521349262.mp4"
+   },
+   "title": "4_5917850534521349262.mp4",
+   "provenance": "owner-supplied reference video in research/ (mapping from research/channel-map.md)",
+   "rights": "supplied by the repository owner for analysis"
+  },
+  {
+   "id": "4-5917850534521349264-a53dd6",
+   "role": "owner-reference",
+   "channel_key": "ch-40",
+   "channel_name": "Logos",
+   "source": {
+    "kind": "repo-file",
+    "path": "research/4_5917850534521349264.mp4"
+   },
+   "title": "4_5917850534521349264.mp4",
+   "provenance": "owner-supplied reference video in research/ (mapping from research/channel-map.md)",
+   "rights": "supplied by the repository owner for analysis"
+  },
+  {
+   "id": "vid-20261002-003228-944-a7c111",
+   "role": "owner-reference",
+   "channel_key": "proposed-N2",
+   "channel_name": "proposed-N2",
+   "source": {
+    "kind": "repo-file",
+    "path": "research/VID_20261002_003228_944.mp4"
+   },
+   "title": "VID_20261002_003228_944.mp4",
+   "provenance": "owner-supplied reference video in research/ (mapping from research/channel-map.md)",
+   "rights": "supplied by the repository owner for analysis"
+  },
+  {
+   "id": "vid-20261002-003244-575-c6e33a",
+   "role": "owner-reference",
+   "channel_key": "proposed-N2",
+   "channel_name": "proposed-N2",
+   "source": {
+    "kind": "repo-file",
+    "path": "research/VID_20261002_003244_575.mp4"
+   },
+   "title": "VID_20261002_003244_575.mp4",
+   "provenance": "owner-supplied reference video in research/ (mapping from research/channel-map.md)",
+   "rights": "supplied by the repository owner for analysis"
+  },
+  {
+   "id": "vid-20261002-003250-292-9ea105",
+   "role": "owner-reference",
+   "channel_key": "ch-22",
+   "channel_name": "Mind Lab",
+   "source": {
+    "kind": "repo-file",
+    "path": "research/VID_20261002_003250_292.mp4"
+   },
+   "title": "VID_20261002_003250_292.mp4",
+   "provenance": "owner-supplied reference video in research/ (mapping from research/channel-map.md)",
+   "rights": "supplied by the repository owner for analysis"
+  },
+  {
+   "id": "vid-20261002-003254-139-b55b2e",
+   "role": "owner-reference",
+   "channel_key": "proposed-N5",
+   "channel_name": "proposed-N5",
+   "source": {
+    "kind": "repo-file",
+    "path": "research/VID_20261002_003254_139.mp4"
+   },
+   "title": "VID_20261002_003254_139.mp4",
+   "provenance": "owner-supplied reference video in research/ (mapping from research/channel-map.md)",
+   "rights": "supplied by the repository owner for analysis"
+  },
+  {
+   "id": "ref-01-0f5760",
+   "role": "owner-reference",
+   "channel_key": "proposed-N1",
+   "channel_name": "proposed-N1",
+   "source": {
+    "kind": "repo-file",
+    "path": "research/motion-graphics-ref/ref-01.mp4"
+   },
+   "title": "ref-01.mp4",
+   "provenance": "owner-supplied reference video in research/ (mapping from research/channel-map.md)",
+   "rights": "supplied by the repository owner for analysis"
+  },
+  {
+   "id": "ref-02-b27f71",
+   "role": "owner-reference",
+   "channel_key": "proposed-N2",
+   "channel_name": "proposed-N2",
+   "source": {
+    "kind": "repo-file",
+    "path": "research/motion-graphics-ref/ref-02.mp4"
+   },
+   "title": "ref-02.mp4",
+   "provenance": "owner-supplied reference video in research/ (mapping from research/channel-map.md)",
+   "rights": "supplied by the repository owner for analysis"
+  },
+  {
+   "id": "ref-03-b87a58",
+   "role": "owner-reference",
+   "channel_key": "proposed-N2",
+   "channel_name": "proposed-N2",
+   "source": {
+    "kind": "repo-file",
+    "path": "research/motion-graphics-ref/ref-03.mp4"
+   },
+   "title": "ref-03.mp4",
+   "provenance": "owner-supplied reference video in research/ (mapping from research/channel-map.md)",
+   "rights": "supplied by the repository owner for analysis"
+  },
+  {
+   "id": "style-f41bc6",
+   "role": "owner-reference",
+   "channel_key": "style-reference",
+   "channel_name": "style-reference",
+   "source": {
+    "kind": "repo-file",
+    "path": "data/reference/style.mp4"
+   },
+   "title": "style.mp4",
+   "provenance": "owner-supplied style reference, documented in docs/REFERENCE-STYLE.md",
+   "rights": "supplied by the repository owner for analysis"
+  },
+  {
+   "id": "short-22-f5dcfc",
+   "role": "own-render",
+   "channel_key": "ch-02",
+   "channel_name": "AI Tested",
+   "source": {
+    "kind": "repo-file",
+    "path": "data/ai-tested/uploads/short-22.mp4"
+   },
+   "title": "short-22.mp4",
+   "provenance": "rendered by this repository's pipeline",
+   "rights": "owner's own output"
+  },
+  {
+   "id": "short-24-8a2691",
+   "role": "own-render",
+   "channel_key": "ch-02",
+   "channel_name": "AI Tested",
+   "source": {
+    "kind": "repo-file",
+    "path": "data/ai-tested/uploads/short-24.mp4"
+   },
+   "title": "short-24.mp4",
+   "provenance": "rendered by this repository's pipeline",
+   "rights": "owner's own output"
+  },
+  {
+   "id": "short-31-fc3985",
+   "role": "own-render",
+   "channel_key": "ch-02",
+   "channel_name": "AI Tested",
+   "source": {
+    "kind": "repo-file",
+    "path": "data/ai-tested/uploads/short-31.mp4"
+   },
+   "title": "short-31.mp4",
+   "provenance": "rendered by this repository's pipeline",
+   "rights": "owner's own output"
+  },
+  {
+   "id": "short-32-c934c2",
+   "role": "own-render",
+   "channel_key": "ch-02",
+   "channel_name": "AI Tested",
+   "source": {
+    "kind": "repo-file",
+    "path": "data/ai-tested/uploads/short-32.mp4"
+   },
+   "title": "short-32.mp4",
+   "provenance": "rendered by this repository's pipeline",
+   "rights": "owner's own output"
+  },
+  {
+   "id": "short-33-9a513a",
+   "role": "own-render",
+   "channel_key": "ch-02",
+   "channel_name": "AI Tested",
+   "source": {
+    "kind": "repo-file",
+    "path": "data/ai-tested/uploads/short-33.mp4"
+   },
+   "title": "short-33.mp4",
+   "provenance": "rendered by this repository's pipeline",
+   "rights": "owner's own output"
+  },
+  {
+   "id": "short-40-a01ba8",
+   "role": "own-render",
+   "channel_key": "ch-02",
+   "channel_name": "AI Tested",
+   "source": {
+    "kind": "repo-file",
+    "path": "data/ai-tested/uploads/short-40.mp4"
+   },
+   "title": "short-40.mp4",
+   "provenance": "rendered by this repository's pipeline",
+   "rights": "owner's own output"
+  },
+  {
+   "id": "short-41-b048f7",
+   "role": "own-render",
+   "channel_key": "ch-02",
+   "channel_name": "AI Tested",
+   "source": {
+    "kind": "repo-file",
+    "path": "data/ai-tested/uploads/short-41.mp4"
+   },
+   "title": "short-41.mp4",
+   "provenance": "rendered by this repository's pipeline",
+   "rights": "owner's own output"
+  },
+  {
+   "id": "final-5aecc3",
+   "role": "own-render",
+   "channel_key": "ch-02",
+   "channel_name": "AI Tested",
+   "source": {
+    "kind": "repo-file",
+    "path": "output/final-pipeline-repair/ai-tested/final.mp4"
+   },
+   "title": "final.mp4",
+   "provenance": "rendered by this repository's pipeline",
+   "rights": "owner's own output"
+  },
+  {
+   "id": "aberfan-60-years-books-of-remembrance-shor-5d61d4",
+   "role": "own-render",
+   "channel_key": "ch-01",
+   "channel_name": "Hidden Past",
+   "source": {
+    "kind": "repo-file",
+    "path": "data/failing-videos/aberfan-qa/approved/aberfan-60-years-books-of-remembrance-shorts-shorts-2026-10-24.mp4"
+   },
+   "title": "aberfan-60-years-books-of-remembrance-shorts-shorts-2026-10-24.mp4",
+   "provenance": "rendered by this repository's pipeline",
+   "rights": "owner's own output"
+  },
+  {
+   "id": "ancient-egypts-first-female-king-royal-sea-f53d1d",
+   "role": "own-render",
+   "channel_key": "ch-01",
+   "channel_name": "Hidden Past",
+   "source": {
+    "kind": "repo-file",
+    "path": "data/failing-videos/egypt-qa/approved-review/ancient-egypts-first-female-king-royal-seals-shorts-shorts-2026-10-23.mp4"
+   },
+   "title": "ancient-egypts-first-female-king-royal-seals-shorts-shorts-2026-10-23.mp4",
+   "provenance": "rendered by this repository's pipeline",
+   "rights": "owner's own output"
+  },
+  {
+   "id": "loudun-possessions-ken-russell-the-devils--175627",
+   "role": "own-render",
+   "channel_key": "ch-01",
+   "channel_name": "Hidden Past",
+   "source": {
+    "kind": "repo-file",
+    "path": "qa-queues-1/rejected/loudun-possessions-ken-russell-the-devils-4k-shorts-shorts-2026-10-31.mp4"
+   },
+   "title": "loudun-possessions-ken-russell-the-devils-4k-shorts-shorts-2026-10-31.mp4",
+   "provenance": "rendered by this repository's pipeline",
+   "rights": "owner's own output"
+  },
+  {
+   "id": "trunk-head-contribution-angular-momentum-p-fa43ba",
+   "role": "own-render",
+   "channel_key": "unassigned",
+   "channel_name": "unassigned",
+   "source": {
+    "kind": "repo-file",
+    "path": "qa-queues-48/approved-review/trunk-head-contribution-angular-momentum-perturbed-condition-shorts-shorts-2026-10-31.mp4"
+   },
+   "title": "trunk-head-contribution-angular-momentum-perturbed-condition-shorts-shorts-2026-10-31.mp4",
+   "provenance": "rendered by this repository's pipeline",
+   "rights": "owner's own output"
+  },
+  {
+   "id": "debt-snowball-shorts-final-6f05d1",
+   "role": "own-render",
+   "channel_key": "unassigned",
+   "channel_name": "unassigned",
+   "source": {
+    "kind": "repo-file",
+    "path": "ci-artifacts/debt-snowball-shorts-final.mp4"
+   },
+   "title": "debt-snowball-shorts-final.mp4",
+   "provenance": "rendered by this repository's pipeline",
+   "rights": "owner's own output"
+  }
+ ],
+ "youtube_references": [
+  {
+   "id": "yt-t7STD2ESmWg",
+   "video_id": "t7STD2ESmWg",
+   "role": "youtube-reference",
+   "channel_key": "the-last-clause",
+   "reference_channel": "MOON (@Moon-Real)",
+   "url": "https://www.youtube.com/watch?v=t7STD2ESmWg",
+   "source_doc": "docs/moon-study/REFERENCE-VIDEO-INDEX.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt-cHdp4iGjVUs",
+   "video_id": "cHdp4iGjVUs",
+   "role": "youtube-reference",
+   "channel_key": "the-last-clause",
+   "reference_channel": "MOON (@Moon-Real)",
+   "url": "https://www.youtube.com/watch?v=cHdp4iGjVUs",
+   "source_doc": "docs/moon-study/REFERENCE-VIDEO-INDEX.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt-uZOWRbixDPw",
+   "video_id": "uZOWRbixDPw",
+   "role": "youtube-reference",
+   "channel_key": "the-last-clause",
+   "reference_channel": "MOON (@Moon-Real)",
+   "url": "https://www.youtube.com/watch?v=uZOWRbixDPw",
+   "source_doc": "docs/moon-study/REFERENCE-VIDEO-INDEX.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt-qJqqw1S8nHI",
+   "video_id": "qJqqw1S8nHI",
+   "role": "youtube-reference",
+   "channel_key": "the-last-clause",
+   "reference_channel": "MOON (@Moon-Real)",
+   "url": "https://www.youtube.com/watch?v=qJqqw1S8nHI",
+   "source_doc": "docs/moon-study/REFERENCE-VIDEO-INDEX.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt-uVlj_MhIxmc",
+   "video_id": "uVlj_MhIxmc",
+   "role": "youtube-reference",
+   "channel_key": "the-last-clause",
+   "reference_channel": "MOON (@Moon-Real)",
+   "url": "https://www.youtube.com/watch?v=uVlj_MhIxmc",
+   "source_doc": "docs/moon-study/REFERENCE-VIDEO-INDEX.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt-Rfwa9J2NZKc",
+   "video_id": "Rfwa9J2NZKc",
+   "role": "youtube-reference",
+   "channel_key": "the-last-clause",
+   "reference_channel": "MOON (@Moon-Real)",
+   "url": "https://www.youtube.com/watch?v=Rfwa9J2NZKc",
+   "source_doc": "docs/moon-study/REFERENCE-VIDEO-INDEX.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt-GAIcet1mQwg",
+   "video_id": "GAIcet1mQwg",
+   "role": "youtube-reference",
+   "channel_key": "the-last-clause",
+   "reference_channel": "MOON (@Moon-Real)",
+   "url": "https://www.youtube.com/watch?v=GAIcet1mQwg",
+   "source_doc": "docs/moon-study/REFERENCE-VIDEO-INDEX.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt-uvNkdAggUGU",
+   "video_id": "uvNkdAggUGU",
+   "role": "youtube-reference",
+   "channel_key": "the-last-clause",
+   "reference_channel": "MOON (@Moon-Real)",
+   "url": "https://www.youtube.com/watch?v=uvNkdAggUGU",
+   "source_doc": "docs/moon-study/REFERENCE-VIDEO-INDEX.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt-1exiUZncNnA",
+   "video_id": "1exiUZncNnA",
+   "role": "youtube-reference",
+   "channel_key": "the-last-clause",
+   "reference_channel": "MOON (@Moon-Real)",
+   "url": "https://www.youtube.com/watch?v=1exiUZncNnA",
+   "source_doc": "docs/moon-study/REFERENCE-VIDEO-INDEX.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt-YKGGUexEhUw",
+   "video_id": "YKGGUexEhUw",
+   "role": "youtube-reference",
+   "channel_key": "the-last-clause",
+   "reference_channel": "MOON (@Moon-Real)",
+   "url": "https://www.youtube.com/watch?v=YKGGUexEhUw",
+   "source_doc": "docs/moon-study/REFERENCE-VIDEO-INDEX.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt-WiRLNEl-4bk",
+   "video_id": "WiRLNEl-4bk",
+   "role": "youtube-reference",
+   "channel_key": "hidden-past",
+   "reference_channel": "RealLifeLore",
+   "url": "https://www.youtube.com/watch?v=WiRLNEl-4bk",
+   "source_doc": "docs/longform/research/phase3/VIDEO-RECORDS.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt-U_UoAZrOTNU",
+   "video_id": "U_UoAZrOTNU",
+   "role": "youtube-reference",
+   "channel_key": "hidden-past",
+   "reference_channel": "RealLifeLore",
+   "url": "https://www.youtube.com/watch?v=U_UoAZrOTNU",
+   "source_doc": "docs/longform/research/phase3/VIDEO-RECORDS.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt-FA-oEtccS_k",
+   "video_id": "FA-oEtccS_k",
+   "role": "youtube-reference",
+   "channel_key": "hidden-past",
+   "reference_channel": "RealLifeLore",
+   "url": "https://www.youtube.com/watch?v=FA-oEtccS_k",
+   "source_doc": "docs/longform/research/phase3/VIDEO-RECORDS.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt-R60ZGwd3n9E",
+   "video_id": "R60ZGwd3n9E",
+   "role": "youtube-reference",
+   "channel_key": "hidden-past",
+   "reference_channel": "RealLifeLore",
+   "url": "https://www.youtube.com/watch?v=R60ZGwd3n9E",
+   "source_doc": "docs/longform/research/phase3/VIDEO-RECORDS.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt-3IVbe0xrRt8",
+   "video_id": "3IVbe0xrRt8",
+   "role": "youtube-reference",
+   "channel_key": "hidden-past",
+   "reference_channel": "RealLifeLore",
+   "url": "https://www.youtube.com/watch?v=3IVbe0xrRt8",
+   "source_doc": "docs/longform/research/phase3/VIDEO-RECORDS.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt-1Aqhg0FVm-w",
+   "video_id": "1Aqhg0FVm-w",
+   "role": "youtube-reference",
+   "channel_key": "ai-tested",
+   "reference_channel": "AI Search",
+   "url": "https://www.youtube.com/watch?v=1Aqhg0FVm-w",
+   "source_doc": "docs/longform/research/phase3/VIDEO-RECORDS.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt-h5zkzon0gM4",
+   "video_id": "h5zkzon0gM4",
+   "role": "youtube-reference",
+   "channel_key": "ai-tested",
+   "reference_channel": "AI Search",
+   "url": "https://www.youtube.com/watch?v=h5zkzon0gM4",
+   "source_doc": "docs/longform/research/phase3/VIDEO-RECORDS.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt-cUeZMUGCxrw",
+   "video_id": "cUeZMUGCxrw",
+   "role": "youtube-reference",
+   "channel_key": "ai-tested",
+   "reference_channel": "AI Search",
+   "url": "https://www.youtube.com/watch?v=cUeZMUGCxrw",
+   "source_doc": "docs/longform/research/phase3/VIDEO-RECORDS.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt-tDWtcyeNNew",
+   "video_id": "tDWtcyeNNew",
+   "role": "youtube-reference",
+   "channel_key": "ai-tested",
+   "reference_channel": "AI Search",
+   "url": "https://www.youtube.com/watch?v=tDWtcyeNNew",
+   "source_doc": "docs/longform/research/phase3/VIDEO-RECORDS.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt-EfyQOAJjx1A",
+   "video_id": "EfyQOAJjx1A",
+   "role": "youtube-reference",
+   "channel_key": "ai-tested",
+   "reference_channel": "AI Search",
+   "url": "https://www.youtube.com/watch?v=EfyQOAJjx1A",
+   "source_doc": "docs/longform/research/phase3/VIDEO-RECORDS.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt-mxCZUz2F24E",
+   "video_id": "mxCZUz2F24E",
+   "role": "youtube-reference",
+   "channel_key": "court-and-spotlight",
+   "reference_channel": "SunnyV2",
+   "url": "https://www.youtube.com/watch?v=mxCZUz2F24E",
+   "source_doc": "docs/longform/research/phase3/VIDEO-RECORDS.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt-1aAGV7G5zbo",
+   "video_id": "1aAGV7G5zbo",
+   "role": "youtube-reference",
+   "channel_key": "court-and-spotlight",
+   "reference_channel": "SunnyV2",
+   "url": "https://www.youtube.com/watch?v=1aAGV7G5zbo",
+   "source_doc": "docs/longform/research/phase3/VIDEO-RECORDS.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt-jZpq6BCud7s",
+   "video_id": "jZpq6BCud7s",
+   "role": "youtube-reference",
+   "channel_key": "court-and-spotlight",
+   "reference_channel": "SunnyV2",
+   "url": "https://www.youtube.com/watch?v=jZpq6BCud7s",
+   "source_doc": "docs/longform/research/phase3/VIDEO-RECORDS.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt--p_TBe0Re_s",
+   "video_id": "-p_TBe0Re_s",
+   "role": "youtube-reference",
+   "channel_key": "court-and-spotlight",
+   "reference_channel": "Themaxready",
+   "url": "https://www.youtube.com/watch?v=-p_TBe0Re_s",
+   "source_doc": "docs/longform/research/phase3/VIDEO-RECORDS.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt-OJ8fsE_GOlg",
+   "video_id": "OJ8fsE_GOlg",
+   "role": "youtube-reference",
+   "channel_key": "court-and-spotlight",
+   "reference_channel": "FRONTLINE PBS | Official",
+   "url": "https://www.youtube.com/watch?v=OJ8fsE_GOlg",
+   "source_doc": "docs/longform/research/phase3/VIDEO-RECORDS.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt-8r3RQD8rE9E",
+   "video_id": "8r3RQD8rE9E",
+   "role": "youtube-reference",
+   "channel_key": "celebrity-news",
+   "reference_channel": "Patrick Cc:",
+   "url": "https://www.youtube.com/watch?v=8r3RQD8rE9E",
+   "source_doc": "docs/longform/research/phase3/VIDEO-RECORDS.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt-nOZQlDg_Ei4",
+   "video_id": "nOZQlDg_Ei4",
+   "role": "youtube-reference",
+   "channel_key": "celebrity-news",
+   "reference_channel": "Nicki Swift",
+   "url": "https://www.youtube.com/watch?v=nOZQlDg_Ei4",
+   "source_doc": "docs/longform/research/phase3/VIDEO-RECORDS.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt-N8PZt_9_adI",
+   "video_id": "N8PZt_9_adI",
+   "role": "youtube-reference",
+   "channel_key": "rival-lines",
+   "reference_channel": "Football Made Simple",
+   "url": "https://www.youtube.com/watch?v=N8PZt_9_adI",
+   "source_doc": "docs/longform/research/phase3/VIDEO-RECORDS.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt-KC2Vgjw282s",
+   "video_id": "KC2Vgjw282s",
+   "role": "youtube-reference",
+   "channel_key": "rival-lines",
+   "reference_channel": "Football Made Simple",
+   "url": "https://www.youtube.com/watch?v=KC2Vgjw282s",
+   "source_doc": "docs/longform/research/phase3/VIDEO-RECORDS.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt-Nx8h403Sj_s",
+   "video_id": "Nx8h403Sj_s",
+   "role": "youtube-reference",
+   "channel_key": "rival-lines",
+   "reference_channel": "Football Made Simple",
+   "url": "https://www.youtube.com/watch?v=Nx8h403Sj_s",
+   "source_doc": "docs/longform/research/phase3/VIDEO-RECORDS.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt-oZaPKaIVIA0",
+   "video_id": "oZaPKaIVIA0",
+   "role": "youtube-reference",
+   "channel_key": "rival-lines",
+   "reference_channel": "Football Made Simple",
+   "url": "https://www.youtube.com/watch?v=oZaPKaIVIA0",
+   "source_doc": "docs/longform/research/phase3/VIDEO-RECORDS.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt-Dki5tjN0rDE",
+   "video_id": "Dki5tjN0rDE",
+   "role": "youtube-reference",
+   "channel_key": "rival-lines",
+   "reference_channel": "Football Made Simple",
+   "url": "https://www.youtube.com/watch?v=Dki5tjN0rDE",
+   "source_doc": "docs/longform/research/phase3/VIDEO-RECORDS.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt-pZh5BWCNmmE",
+   "video_id": "pZh5BWCNmmE",
+   "role": "youtube-reference",
+   "channel_key": "red-space-facts",
+   "reference_channel": "Astrum",
+   "url": "https://www.youtube.com/watch?v=pZh5BWCNmmE",
+   "source_doc": "docs/longform/research/phase3/VIDEO-RECORDS.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt-s0mNlXGd2Bc",
+   "video_id": "s0mNlXGd2Bc",
+   "role": "youtube-reference",
+   "channel_key": "red-space-facts",
+   "reference_channel": "The Space Race",
+   "url": "https://www.youtube.com/watch?v=s0mNlXGd2Bc",
+   "source_doc": "docs/longform/research/phase3/VIDEO-RECORDS.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt-4iC9Qi3y9q8",
+   "video_id": "4iC9Qi3y9q8",
+   "role": "youtube-reference",
+   "channel_key": "red-space-facts",
+   "reference_channel": "SEA",
+   "url": "https://www.youtube.com/watch?v=4iC9Qi3y9q8",
+   "source_doc": "docs/longform/research/phase3/VIDEO-RECORDS.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt-_IkaetPoBZM",
+   "video_id": "_IkaetPoBZM",
+   "role": "youtube-reference",
+   "channel_key": "red-space-facts",
+   "reference_channel": "History of the Universe",
+   "url": "https://www.youtube.com/watch?v=_IkaetPoBZM",
+   "source_doc": "docs/longform/research/phase3/VIDEO-RECORDS.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt-0FH9cgRhQ-k",
+   "video_id": "0FH9cgRhQ-k",
+   "role": "youtube-reference",
+   "channel_key": "red-space-facts",
+   "reference_channel": "Kurzgesagt – In a Nutshell",
+   "url": "https://www.youtube.com/watch?v=0FH9cgRhQ-k",
+   "source_doc": "docs/longform/research/phase3/VIDEO-RECORDS.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt-ZEyAs3NWH4A",
+   "video_id": "ZEyAs3NWH4A",
+   "role": "youtube-reference",
+   "channel_key": "red-space-facts",
+   "reference_channel": "ElderFox Documentaries",
+   "url": "https://www.youtube.com/watch?v=ZEyAs3NWH4A",
+   "source_doc": "docs/longform/research/phase3/VIDEO-RECORDS.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt-4aN5TbGW5JA",
+   "video_id": "4aN5TbGW5JA",
+   "role": "youtube-reference",
+   "channel_key": "psychology",
+   "reference_channel": "Sprouts",
+   "url": "https://www.youtube.com/watch?v=4aN5TbGW5JA",
+   "source_doc": "docs/longform/research/phase3/VIDEO-RECORDS.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt-CkP_8bkjf1E",
+   "video_id": "CkP_8bkjf1E",
+   "role": "youtube-reference",
+   "channel_key": "psychology",
+   "reference_channel": "PsychToons",
+   "url": "https://www.youtube.com/watch?v=CkP_8bkjf1E",
+   "source_doc": "docs/longform/research/phase3/VIDEO-RECORDS.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt-fTltSulVbs8",
+   "video_id": "fTltSulVbs8",
+   "role": "youtube-reference",
+   "channel_key": "psychology",
+   "reference_channel": "Psych2Go",
+   "url": "https://www.youtube.com/watch?v=fTltSulVbs8",
+   "source_doc": "docs/longform/research/phase3/VIDEO-RECORDS.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt--W-ML_dG_4Y",
+   "video_id": "-W-ML_dG_4Y",
+   "role": "youtube-reference",
+   "channel_key": "psychology",
+   "reference_channel": "Practical Psychology",
+   "url": "https://www.youtube.com/watch?v=-W-ML_dG_4Y",
+   "source_doc": "docs/longform/research/phase3/VIDEO-RECORDS.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt-IqXpzcfdtn4",
+   "video_id": "IqXpzcfdtn4",
+   "role": "youtube-reference",
+   "channel_key": "psychology",
+   "reference_channel": "Aperture",
+   "url": "https://www.youtube.com/watch?v=IqXpzcfdtn4",
+   "source_doc": "docs/longform/research/phase3/VIDEO-RECORDS.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  },
+  {
+   "id": "yt-YN31DA3o2Qs",
+   "video_id": "YN31DA3o2Qs",
+   "role": "youtube-reference",
+   "channel_key": "rival-lines",
+   "reference_channel": "The Football Realm",
+   "url": "https://www.youtube.com/watch?v=YN31DA3o2Qs",
+   "source_doc": "data/rival-lines/paperpitch-footballrealm-reference-study.md",
+   "media_acquisition": "BLOCKED",
+   "reason": "YouTube provides no download permission for this video and refuses automated download from cloud runners (plain yt-dlp from hosted runners: 8/8 IDs bot-check, runs 48774395284 and 48775325241). No rights-holder file or open licence is on record, and no workaround is attempted."
+  }
+ ],
+ "excluded": [
+  {
+   "pattern": "channels/rival-lines/episodes/*/footage/*.mp4",
+   "files": 98,
+   "reason": "third-party match/press footage used in episodes; rights not established for analysis here"
+  },
+  {
+   "pattern": "data/rival-lines/penalties-ruining-football/public/footage/*.mp4",
+   "files": 3,
+   "reason": "third-party broadcast footage; rights not established"
+  },
+  {
+   "pattern": ".agents/skills/*/assets/**/*.mp4",
+   "files": 9,
+   "reason": "example clips bundled with third-party skills; rights not established"
+  },
+  {
+   "pattern": "src/skills/remotion-render/public/lf2/hidden-past/clips/*.mp4",
+   "files": 10,
+   "reason": "sourced stock/archive clips used inside videos, not references; excluded to keep the set about references and our renders"
+  }
+ ]
+}

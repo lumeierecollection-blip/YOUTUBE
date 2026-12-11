@@ -4,9 +4,10 @@ usage: packaging.py <acquisition_dir> <outdir>     Unavailable (status failed wi
 import json, pathlib, re, subprocess, sys, datetime
 import numpy as np
 from PIL import Image, ImageFilter
-acq, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
+acq, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+PART = 10; out.mkdir(parents=True, exist_ok=True)
 info_p, th_p = acq / "info.json", acq / "thumbnail.jpg"
-if not info_p.exists(): sys.exit("UNAVAILABLE: no YouTube metadata (source was not YouTube, or acquisition did not reach the metadata step)")
+if not info_p.exists(): sys.exit(12)
 m = json.load(open(info_p)); res = {"public_data_only": True}
 t = m.get("title") or ""; d = m.get("description") or ""; tags = m.get("tags") or []
 words = re.findall(r"[\w']+", t.lower())

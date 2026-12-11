@@ -20,3 +20,4 @@ stats = {"language": info.language, "language_probability": round(info.language_
          "median_sentence_words": sorted(sent)[len(sent) // 2] if sent else None, "caveat": "machine transcript, not checked against a human transcript"}
 json.dump({"stats": stats, "segments": S, "words": W}, open(out / "transcript.json", "w"), indent=1, ensure_ascii=False)
 wav.unlink(); print(json.dumps(stats))
+if not W: print("no speech detected: transcript is empty"); sys.exit(10)   # PARTIAL: ran, nothing to validate

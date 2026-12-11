@@ -1,7 +1,10 @@
-# Versions that were actually run in the benchmark (see BENCHMARK-RESULTS.md). yt-dlp is deliberately unpinned: extractors break within weeks.
+# Versions actually run (see BENCHMARK-RESULTS.md). No downloader for YouTube is installed: it is never fetched.
 scenedetect[opencv-headless]==0.7.4
 reverse-engineer-any-video==0.2.1
 librosa
 numpy
 pillow
-yt-dlp
+faster-whisper
+transformers
+soundfile
+playwright

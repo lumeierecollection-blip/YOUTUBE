@@ -7,9 +7,9 @@ def load(p):
     p = pathlib.Path(p)
     if p.exists(): return json.load(open(p))
     miss.append(str(p.relative_to(R))); return None
-td = load(R / "visual/teardown/manifest.json"); tr = load(R / "transcribe/transcript.json"); au = load(R / "audio/audio.json")
+td = load(R / "teardown/manifest.json"); tr = load(R / "transcript.json"); au = load(R / "audio.json")
 psd = []
-f = R / "visual/pyscenedetect-content.csv"
+f = R / "pyscenedetect-content.csv"
 if f.exists(): psd = [float(r[3]) for r in list(csv.reader(open(f)))[2:]]
 shots, src = [], None
 if td: shots = [{"start": s["start"], "end": s["end"]} for s in td["scenes"]]; src = "video-teardown scenes"
@@ -20,7 +20,7 @@ for s in shots:
     s["words"] = " ".join(w["word"] for w in words if s["start"] <= w["start"] < (s["end"] if s["end"] is not None else 1e9))
     if td:
         for b in td["beats"]:
-            if abs(b["start"] - s["start"]) < 1e-6: s["keyframe"] = "visual/teardown/" + b["keyframes"][0]; break
+            if abs(b["start"] - s["start"]) < 1e-6: s["keyframe"] = "teardown/" + b["keyframes"][0]; break
 cuts = []
 for s in shots[1:]:
     t0 = s["start"]; w = min(words, key=lambda w: abs(w["start"] - t0), default=None)
@@ -33,4 +33,7 @@ for e in (au or {}).get("sound_events", []):
                        "near_cut_s": min((abs(o - c["cut_s"]) for c in cuts), default=None)})
 json.dump({"shots_source": src, "shots": shots, "cuts_vs_words": cuts, "sound_events_vs_words_and_shots": events, "missing_inputs": miss,
            "caveat": "time coincidence only; relationship type (illustrative/contrast/decorative) not judged; AST event times are window-resolution"}, open(outf, "w"), indent=1, ensure_ascii=False)
+sys.exit_code = 10 if miss else 0
 print("shots", len(shots), "cuts", len(cuts), "events", len(events), "missing", miss)
+
+sys.exit(10 if miss else 0)

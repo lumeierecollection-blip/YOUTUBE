@@ -12,8 +12,11 @@ silent = db < (db.max() - 50)
 res = {"duration_s": round(dur, 2), "tempo_bpm": round(float(np.atleast_1d(tempo)[0]), 1), "beat_count": int(len(beats)), "onset_count": int(len(onsets)),
        "loudness_db_rel_peak": {"median": round(float(np.median(db - db.max())), 1), "p10": round(float(np.percentile(db - db.max(), 10)), 1)},
        "silence_share": round(float(silent.mean()), 3), "beats_s": [round(float(b), 2) for b in beats[:400]], "onsets_s": [round(float(o), 3) for o in onsets[:2000]]}
-from transformers import pipeline
-clf = pipeline("audio-classification", model=os.environ.get("AST_MODEL", "MIT/ast-finetuned-audioset-10-10-0.4593"), device=-1)
+try:
+    from transformers import pipeline
+    clf = pipeline("audio-classification", model=os.environ.get("AST_MODEL", "MIT/ast-finetuned-audioset-10-10-0.4593"), device=-1)
+except Exception as e:
+    res["ast_error"] = str(e)[:300]; json.dump(res, open(out / "audio.json", "w"), indent=1); wav.unlink(); print("AST unavailable:", e); sys.exit(10)   # PARTIAL: librosa part only
 win, n_max = 10.24, int(os.environ.get("AST_MAX_WINDOWS", "300")); hop = max(1.0, dur / n_max); frames = []
 s = 0.0
 while s < max(dur - 1.0, 0.1):
@@ -28,7 +31,7 @@ for f in frames:
 sfx = {}
 for f in frames:
     for r in f["top"]:
-        if r["label"] not in SPEECH | MUSIC and r["score"] >= 0.25: sfx.setdefault(r["label"], []).append((f["start"], f["end"], r["score"]))
+        if r["label"] not in SPEECH | MUSIC and r["score"] >= 0.10: sfx.setdefault(r["label"], []).append((f["start"], f["end"], r["score"]))
 events = []
 for lab, spans in sfx.items():
     spans.sort(); cur = list(spans[0]); 

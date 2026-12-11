@@ -1,13 +1,11 @@
 {
-  "_comment": "Pushing this file on a claude/** or reverse/** branch starts the RE pipeline with this request. youtube = acquired by the self-hosted 'video-acquisition' Windows runner (SETUP-ACQUISITION-RUNNER.md). repo-file = reference supplied in this repo, hosted runner (demo only).",
-  "source_kind": "youtube",
-  "source": "",
-  "video_ids": "WiRLNEl-4bk",
-  "max_videos": "1",
-  "force_acquire": "false",
-  "force_analyze": "false",
+  "_run": 1,
+  "channel_key": "",
+  "roles": ["owner-reference", "own-render"],
+  "ids": [],
+  "max_items": 3,
+  "force_analyze": false,
   "whisper_model": "small",
-  "retention_days": "3",
-  "_run": 9,
-  "queue_timeout_min": "10"
+  "retention_days": 3,
+  "youtube_metadata": true
 }
