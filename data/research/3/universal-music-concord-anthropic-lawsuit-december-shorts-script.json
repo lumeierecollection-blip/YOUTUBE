@@ -1,0 +1,48 @@
+{
+  "channel_id": "3",
+  "topic_slug": "universal-music-concord-anthropic-lawsuit-december",
+  "format": "shorts",
+  "hook": "A $3 billion lawsuit now targets AI executives personally over copyright infringement.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "A $3 billion lawsuit now targets AI executives personally over copyright infringement.",
+      "text_overlay": {
+        "text": "$3B AI Copyright Lawsuit"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "On December 4, 2026, music publishers filed a third amended complaint in California. The lawsuit cites 21,000 copyrighted musical works used for AI training. Who directed torrenting for those 21,000 works?",
+      "text_overlay": {
+        "text": "21,000 Copyrighted Works"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "But the complaint doesn't stop at Anthropic; it targets CEO Dario Amodei personally.",
+      "text_overlay": {
+        "text": "Executives Named Directly"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Court filings allege both executives engaged in contributory infringement. Universal Music Publishing Group alleges they've torrented copyrighted works for AI training. The music companies seek statutory damages of $3 billion.",
+      "text_overlay": {
+        "text": "Contributory Infringement Alleged"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "US District Judge Eumi Lee oversees the unresolved $3 billion suit.",
+      "text_overlay": {
+        "text": "$3B Case Unresolved"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.musicbusinessworldwide.com/umpg-concord-and-abkco-file-third-amended-complaint-in-3b-lawsuit-against-anthropic-and-its-ceo",
+    "https://news.nakoda.ai/article/judge-music-publishers-refile-claims-anthropic-ceo-amodei-lyrics",
+    "https://www.digitalmusicnews.com/2026/12/09/concord-anthropic-book-torrenting-amodei"
+  ]
+}

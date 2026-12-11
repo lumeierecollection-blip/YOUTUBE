@@ -1,0 +1,79 @@
+{
+  "topic_slug": "universal-music-concord-anthropic-lawsuit-december",
+  "strongest_angle": "The third amended complaint filed in December 2026 escalates the $3 billion copyright lawsuit against Anthropic by directly targeting CEO Dario Amodei and Benjamin Mann over AI model training data and central library torrenting.",
+  "key_facts": [
+    {
+      "fact": "Universal Music Publishing Group, Concord Music Group, and ABKCO filed a third amended complaint on December 4, 2026, in the US District Court for the Northern District of California against Anthropic PBC, Dario Amodei, and Benjamin Mann.",
+      "source_url": "https://www.musicbusinessworldwide.com/umpg-concord-and-abkco-file-third-amended-complaint-in-3b-lawsuit-against-anthropic-and-its-ceo",
+      "source_name": "Music Business Worldwide",
+      "confidence": "high"
+    },
+    {
+      "fact": "Music publishers Universal Music Publishing Group, Concord, and ABKCO are seeking statutory damages of more than 3 billion dollars over roughly 21000 copyrighted musical works.",
+      "source_url": "https://news.nakoda.ai/article/judge-music-publishers-refile-claims-anthropic-ceo-amodei-lyrics",
+      "source_name": "Nakoda News",
+      "confidence": "high"
+    },
+    {
+      "fact": "US District Judge Eumi Lee of the Northern District of California issued a ruling on motions to dismiss in the copyright lawsuit brought by music publishers against Anthropic.",
+      "source_url": "https://news.nakoda.ai/article/judge-music-publishers-refile-claims-anthropic-ceo-amodei-lyrics",
+      "source_name": "Nakoda News",
+      "confidence": "high"
+    },
+    {
+      "fact": "The complaint alleges that Anthropic CEO Dario Amodei and co-founder Benjamin Mann personally engaged in contributory infringement related to torrenting copyrighted works for AI training.",
+      "source_url": "https://www.digitalmusicnews.com/2026/12/09/concord-anthropic-book-torrenting-amodei",
+      "source_name": "Digital Music News",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Statutory damages sought by music publishers",
+      "value": 3000000000,
+      "unit": "USD",
+      "source_url": "https://news.nakoda.ai/article/judge-music-publishers-refile-claims-anthropic-ceo-amodei-lyrics"
+    },
+    {
+      "label": "Copyrighted works cited in lawsuit",
+      "value": 21000,
+      "unit": "works",
+      "source_url": "https://news.nakoda.ai/article/judge-music-publishers-refile-claims-anthropic-ceo-amodei-lyrics"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Universal Music Publishing Group",
+      "kind": "organization"
+    },
+    {
+      "name": "Concord Music Group",
+      "kind": "organization"
+    },
+    {
+      "name": "ABKCO Music",
+      "kind": "organization"
+    },
+    {
+      "name": "Anthropic PBC",
+      "kind": "organization"
+    },
+    {
+      "name": "Dario Amodei",
+      "kind": "person"
+    },
+    {
+      "name": "Benjamin Mann",
+      "kind": "person"
+    },
+    {
+      "name": "Eumi Lee",
+      "kind": "person"
+    },
+    {
+      "name": "US District Court for the Northern District of California",
+      "kind": "organization"
+    }
+  ]
+}
