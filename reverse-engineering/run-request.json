@@ -1,12 +1,13 @@
 {
-  "_comment": "Pushing this file on a claude/** or reverse/** branch starts the RE pipeline with this request. Same fields as the manual dispatch form. repo-file = a reference already supplied in this repository (docs/REFERENCE-STYLE.md); it exercises every downstream stage but is NOT proof of YouTube acquisition.",
-  "source_kind": "repo-file",
-  "source": "data/reference/style.mp4",
-  "video_ids": "",
+  "_comment": "Pushing this file on a claude/** or reverse/** branch starts the RE pipeline with this request. youtube = acquired by the self-hosted 'video-acquisition' Windows runner (SETUP-ACQUISITION-RUNNER.md). repo-file = reference supplied in this repo, hosted runner (demo only).",
+  "source_kind": "youtube",
+  "source": "",
+  "video_ids": "WiRLNEl-4bk",
   "max_videos": "1",
   "force_acquire": "false",
   "force_analyze": "false",
   "whisper_model": "small",
   "retention_days": "3",
-  "_run": 4
+  "_run": 5,
+  "queue_timeout_min": "3"
 }

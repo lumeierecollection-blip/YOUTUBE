@@ -21,7 +21,7 @@ def validate_video(path, expected_duration=None, expect_audio=True, duration_tol
             dur = float(fmt.get("duration") or 0)
             info = {"duration_s": dur, "bytes": p.stat().st_size, "container": fmt.get("format_name"),
                     "width": v and v.get("width"), "height": v and v.get("height"), "video_codec": v and v.get("codec_name"),
-                    "fps": v and v.get("avg_frame_rate"), "audio_codec": a and a.get("codec_name"), "audio_channels": a and a.get("channels")}
+                    "fps": v and v.get("avg_frame_rate"), "audio_streams": sum(1 for x in st if x["codec_type"] == "audio"), "audio_codec": a and a.get("codec_name"), "audio_channels": a and a.get("channels")}
             checks["duration_valid"] = dur > 0
             checks["video_stream"] = v is not None
             checks["audio_stream"] = a is not None if expect_audio else True

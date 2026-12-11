@@ -31,7 +31,7 @@ meta = {}; target = None; expected = None
 if a.kind == "youtube":
     url = f"https://www.youtube.com/watch?v={a.id}"; rec["source"] = url
     for n in range(1, a.retries + 1):                                   # 1) metadata probe (also checks availability, age/geo/region)
-        rc, so, se, dt = run(["yt-dlp", "--no-warnings", "--skip-download", "-J", url], 180)
+        rc, so, se, dt = run([sys.executable, "-m", "yt_dlp", "--no-warnings", "--skip-download", "-J", url], 180)
         rec["attempts"].append({"stage": "metadata", "n": n, "rc": rc, "seconds": round(dt, 1), "error_class": classify_error(se) if rc else None, "stderr_tail": sanitize(se) if rc else None})
         if rc == 0: meta = json.loads(so); break
         if classify_error(se) in ("bot_check", "private", "members_only", "age_restricted", "geo_blocked", "unavailable"): break   # retrying cannot fix these; do not hammer the platform
@@ -47,7 +47,7 @@ if a.kind == "youtube":
     fmt = f"bv*[height<={a.max_height}]+ba/b[height<={a.max_height}]"
     for n in range(1, a.retries + 1):                                   # 2) download
         for old in out.glob("video.*"): old.unlink()
-        rc, so, se, dt = run(["yt-dlp", "--no-warnings", "-f", fmt, "--merge-output-format", "mkv", "-o", str(out / "video.%(ext)s"), "--write-thumbnail", "--convert-thumbnails", "jpg", "--socket-timeout", "30", "--max-filesize", str(a.max_bytes), url], a.timeout)
+        rc, so, se, dt = run([sys.executable, "-m", "yt_dlp", "--no-warnings", "-f", fmt, "--merge-output-format", "mkv", "-o", str(out / "video.%(ext)s"), "--write-thumbnail", "--convert-thumbnails", "jpg", "--socket-timeout", "30", "--max-filesize", str(a.max_bytes), url], a.timeout)
         rec["attempts"].append({"stage": "download", "n": n, "rc": rc, "seconds": round(dt, 1), "format": fmt, "error_class": classify_error(se) if rc else None, "stderr_tail": sanitize(se) if rc else None})
         cand = next(iter(sorted(out.glob("video.mkv"))), None) or next(iter(sorted(out.glob("video.*"))), None)
         if rc == 0 and cand:

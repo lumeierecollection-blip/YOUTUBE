@@ -11,10 +11,11 @@ on:
       max_videos: { description: "cap on videos this run", default: "1" }
       source_kind: { description: "youtube | url (owner-provided https file) | repo-file", default: "youtube", type: choice, options: [youtube, url, repo-file] }
       source: { description: "for url/repo-file: the https URL or repo-relative path", default: "" }
-      runner: { description: "runner label(s) as JSON; use [\"self-hosted\"] to acquire from your own network", default: '"ubuntu-latest"' }
+      runner: { description: "ACQUISITION runner override as JSON (blank = automatic: the self-hosted 'video-acquisition' Windows runner for youtube, hosted for url/repo-file). Analysis always runs on GitHub-hosted runners.", default: "" }
       force_acquire: { description: "re-download even if a verified copy is cached", type: boolean, default: false }
       force_analyze: { description: "re-run stages even if cached", type: boolean, default: false }
       whisper_model: { description: "faster-whisper model", default: "small" }
+      queue_timeout_min: { description: "minutes to wait for the acquisition runner before reporting it offline and stopping the run", default: "10" }
       retention_days: { description: "artifact retention for media (1-90)", default: "3" }
   push:
     branches: ["claude/**", "reverse/**"]
@@ -33,7 +34,8 @@ jobs:
       ids: ${{ steps.pick.outputs.ids }}
       kind: ${{ steps.pick.outputs.kind }}
       source: ${{ steps.pick.outputs.source }}
-      runs_on: ${{ steps.pick.outputs.runs_on }}
+      acq_runs_on: ${{ steps.pick.outputs.acq_runs_on }}
+      queue_timeout_min: ${{ steps.pick.outputs.queue_timeout_min }}
       force_acquire: ${{ steps.pick.outputs.force_acquire }}
       force_analyze: ${{ steps.pick.outputs.force_analyze }}
       retention: ${{ steps.pick.outputs.retention }}
@@ -56,7 +58,40 @@ jobs:
           INPUT_FORCE_ANALYZE: ${{ inputs.force_analyze }}
           INPUT_RETENTION_DAYS: ${{ inputs.retention_days }}
           INPUT_WHISPER_MODEL: ${{ inputs.whisper_model }}
+          INPUT_QUEUE_TIMEOUT_MIN: ${{ inputs.queue_timeout_min }}
         run: python3 reverse-engineering/scripts/select_refs.py
+
+  acquisition-watchdog:
+    # If no acquisition runner picks the job up, say so plainly and stop: no analysis runs, the run is NOT successful, and it can be re-run.
+    needs: select
+    if: needs.select.outputs.kind == 'youtube' && needs.select.outputs.ids != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - name: Wait for the video-acquisition runner to start the job
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LIMIT_MIN: ${{ needs.select.outputs.queue_timeout_min }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, sys, time
+          repo, run = os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_RUN_ID"]; limit = float(os.environ["LIMIT_MIN"]) * 60; t0 = time.time()
+          def jobs():
+              r = subprocess.run(["gh", "api", f"repos/{repo}/actions/runs/{run}/jobs?per_page=100", "--jq", "[.jobs[]|select(.name|startswith(\"acquire\"))|{n:.name,s:.status}]"], capture_output=True, text=True)
+              return json.loads(r.stdout or "[]")
+          while time.time() - t0 < limit:
+              js = jobs()
+              if js and any(j["s"] != "queued" for j in js):
+                  print("acquisition runner picked the job up:", js); sys.exit(0)
+              time.sleep(15)
+          msg = (f"ACQUISITION IS WAITING FOR THE RUNNER: no runner with labels self-hosted/windows/x64/video-acquisition took the job within {os.environ['LIMIT_MIN']} min. "
+                 "The runner is offline or busy. Nothing was downloaded, no substitute video was used, and no analysis ran (NOT RUN). Start the runner, then use 'Re-run all jobs' on this run.")
+          print("::error::" + msg); open(os.environ["GITHUB_STEP_SUMMARY"], "a").write("## Acquisition waiting for runner\n" + msg + "\n")
+          subprocess.run(["gh", "api", "-X", "POST", f"repos/{repo}/actions/runs/{run}/cancel"]); time.sleep(60); sys.exit(1)
+          PY
 
   acquire:
     needs: select
@@ -66,7 +101,7 @@ jobs:
       ids: ${{ needs.select.outputs.ids }}
       kind: ${{ needs.select.outputs.kind }}
       source: ${{ needs.select.outputs.source }}
-      runs_on: ${{ needs.select.outputs.runs_on }}
+      runs_on: ${{ needs.select.outputs.acq_runs_on }}
       force: ${{ needs.select.outputs.force_acquire == 'true' }}
       retention: ${{ needs.select.outputs.retention }}
       max_height: ${{ needs.select.outputs.max_height }}
@@ -74,7 +109,7 @@ jobs:
   visual:
     needs: [select, acquire]
     if: ${{ !cancelled() && needs.select.result == 'success' }}
-    runs-on: ${{ fromJSON(needs.select.outputs.runs_on) }}
+    runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
       fail-fast: false
@@ -131,7 +166,7 @@ jobs:
   ocr:
     needs: [select, acquire]
     if: ${{ !cancelled() && needs.select.result == 'success' }}
-    runs-on: ${{ fromJSON(needs.select.outputs.runs_on) }}
+    runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
       fail-fast: false
@@ -187,7 +222,7 @@ jobs:
   transcribe:
     needs: [select, acquire]
     if: ${{ !cancelled() && needs.select.result == 'success' }}
-    runs-on: ${{ fromJSON(needs.select.outputs.runs_on) }}
+    runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
       fail-fast: false
@@ -243,7 +278,7 @@ jobs:
   audio:
     needs: [select, acquire]
     if: ${{ !cancelled() && needs.select.result == 'success' }}
-    runs-on: ${{ fromJSON(needs.select.outputs.runs_on) }}
+    runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
       fail-fast: false
@@ -299,7 +334,7 @@ jobs:
   packaging:
     needs: [select, acquire]
     if: ${{ !cancelled() && needs.select.result == 'success' }}
-    runs-on: ${{ fromJSON(needs.select.outputs.runs_on) }}
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
       fail-fast: false
@@ -404,7 +439,7 @@ jobs:
   review:
     needs: [select, report]
     if: ${{ !cancelled() && needs.select.result == 'success' && needs.select.outputs.ids != '[]' }}
-    runs-on: ${{ fromJSON(needs.select.outputs.runs_on) }}
+    runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
       fail-fast: false
