@@ -1,0 +1,68 @@
+name: gemini-video-analysis
+
+# Sends PUBLIC YouTube URLs to the Gemini API's official video-understanding input (no download, no cookies, no proxy).
+# Output is labelled AI VIDEO+AUDIO ANALYSIS, never human viewing. Results are committed to the same branch under
+# docs/channel-studies/gemini-analysis/. Key: repository secret GEMINI_API_KEY (+ _1.._3), never printed.
+# Triggers only on claude/** branches, only when the request file changes: inert on main.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["reverse-engineering/gemini/run-request.json"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gemini-video-analysis
+  cancel-in-progress: false
+
+jobs:
+  analyse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+      GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+      GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Snapshot the official docs (limits, pricing, video input) as text
+        continue-on-error: true
+        run: |
+          OUT=docs/channel-studies/gemini-analysis/docs-snapshot; mkdir -p $OUT
+          for p in video-understanding pricing rate-limits models; do
+            curl -fsSL --retry 2 -A "Mozilla/5.0" -o /tmp/$p.html "https://ai.google.dev/gemini-api/docs/$p" || { echo "FETCH FAILED $p" > $OUT/$p.txt; continue; }
+            python3 -I - "$p" "$OUT" <<'PY'
+          import re, sys, html
+          p, out = sys.argv[1], sys.argv[2]
+          t = open(f"/tmp/{p}.html", encoding="utf-8", errors="replace").read()
+          t = re.sub(r"(?is)<(script|style|nav|header|footer)[^>]*>.*?</\1>", " ", t)
+          t = re.sub(r"(?s)<[^>]+>", "\n", t); t = html.unescape(t)
+          t = "\n".join(l.strip() for l in t.splitlines() if l.strip())
+          open(f"{out}/{p}.txt", "w").write("source: https://ai.google.dev/gemini-api/docs/" + p + "\n" + t[:60000])
+          PY
+          done
+      - name: Analyse the requested videos
+        run: |
+          python3 -I reverse-engineering/gemini/analyze_video.py reverse-engineering/gemini/run-request.json docs/channel-studies/gemini-analysis
+      - name: Validate every report against the quality gate
+        if: ${{ always() }}
+        run: |
+          python3 - <<'PY'
+          import json, subprocess, pathlib
+          req = json.load(open("reverse-engineering/gemini/run-request.json")); bad = 0
+          for v in req["videos"]:
+              p = pathlib.Path(f"docs/channel-studies/gemini-analysis/report/{v['video_id']}.json")
+              if not p.exists(): print(v["video_id"], "NO REPORT"); continue
+              r = subprocess.run(["python3", "-I", "reverse-engineering/gemini/validate_report.py", str(p), str(v.get("known_duration_seconds", ""))], capture_output=True, text=True)
+              print(r.stdout); open(f"docs/channel-studies/gemini-analysis/report/{v['video_id']}.validation.json", "w").write(r.stdout)
+          PY
+      - name: Commit results to this branch
+        if: ${{ always() }}
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/channel-studies/gemini-analysis
+          git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
+          git commit -m "gemini-video-analysis: results for run request (AI video+audio analysis, not human viewing)"
+          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break || sleep 5; done
