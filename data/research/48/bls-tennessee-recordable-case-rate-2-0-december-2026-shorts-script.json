@@ -1,0 +1,64 @@
+{
+  "channel_id": "48",
+  "topic_slug": "bls-tennessee-recordable-case-rate-2-0-december-2026",
+  "format": "shorts",
+  "hook": "In Tennessee, private employers reported 48,800 workplace injuries in 2025.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "In Tennessee, private employers reported 48,800 workplace injuries in 2025.",
+      "b_roll": [
+        "State map of Tennessee highlighting 48,800 workplace injuries metric"
+      ],
+      "text_overlay": {
+        "text": "48,800 Workplace Injuries"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "On December 8, 2026, an official report tracked workplace safety in Tennessee. Did Tennessee beat the 2.3 national rate?",
+      "b_roll": [
+        "Timeline showing December 8, 2026 release date",
+        "Bar chart displaying 2.0 cases per 100 workers"
+      ],
+      "text_overlay": {
+        "text": "2.0 vs 2.3 Rate"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "Yet Tennessee still recorded 48,800 total nonfatal workplace injuries.",
+      "b_roll": [
+        "Counter graphic displaying 48,800 nonfatal injuries"
+      ],
+      "text_overlay": {
+        "text": "48,800 Nonfatal Cases"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "The 2025 data proved Tennessee maintained a 2.0 recordable case rate. That benchmark beat the U.S. Private sector employers filed 48,800 injury records during that single annual cycle.",
+      "b_roll": [
+        "Comparison chart showing Tennessee rate of 2.0 versus national rate of 2.3",
+        "Filing documents showing 48,800 injury records"
+      ],
+      "text_overlay": {
+        "text": "Tennessee 2.0 | US 2.3"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Tennessee ended 2025 with 48,800 total private sector injury cases.",
+      "b_roll": [
+        "Summary graphic displaying Tennessee 2025 total of 48,800 cases"
+      ],
+      "text_overlay": {
+        "text": "Tennessee 2025 Data"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.bls.gov/regions/southeast/news-release/workplaceinjuriesandillnesses_tennessee.htm",
+    "https://ehsleaders.org/2026/12/bls-tennessees-recordable-case-rate-lower-than-national-rate"
+  ]
+}
