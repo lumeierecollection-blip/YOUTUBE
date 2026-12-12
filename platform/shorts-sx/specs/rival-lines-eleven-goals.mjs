@@ -17,11 +17,12 @@ export const PHOTOS = [];
 export const CAPTURES = [];
 export const TAG = null;
 export const CTA = null;
-export const SHOTS = [
+export const SHOTS = [   // v2: v1 contact sheet showed "5–0 · 6–2" wrapping over its caption and both closing pages overflowing the frame
   { at: "Eleven", kind: "stat", value: "11", unit: "Barcelona goals, two Clásicos" },
-  { at: "Barcelona", kind: "stat", value: "5–0 · 6–2", unit: "29 Nov 2010 · 2 May 2009" },
+  { at: "Barcelona", kind: "stat", value: "5–0", unit: "Barcelona v Real Madrid, 29 Nov 2010" },
+  { at: "Clásicos.", kind: "stat", value: "6–2", unit: "Real Madrid v Barcelona, 2 May 2009" },
   { at: "Their", kind: "stat", value: "5.04", unit: "expected goals (StatsBomb model)" },
   { at: "Real", kind: "stat", value: "2", unit: "Real Madrid goals, from 0.80 xG" },
-  { at: "Two", kind: "page", page: "Two matches can't say why." },
-  { at: "Data:", kind: "page", page: "Data: StatsBomb open data" },
+  { at: "Two", kind: "stat", value: "Why?", unit: "two matches can't say" },
+  { at: "Data:", kind: "stat", value: "Data", unit: "StatsBomb open data" },
 ];
