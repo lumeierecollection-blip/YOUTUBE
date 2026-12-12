@@ -23,6 +23,6 @@ export const SHOTS = [   // v2: v1 contact sheet showed "5–0 · 6–2" wrappin
   { at: "Clásicos.", kind: "stat", value: "6–2", unit: "Real Madrid v Barcelona, 2 May 2009" },
   { at: "Their", kind: "stat", value: "5.04", unit: "expected goals (StatsBomb model)" },
   { at: "Real", kind: "stat", value: "2", unit: "Real Madrid goals, from 0.80 xG" },
-  { at: "Two", kind: "stat", value: "Why?", unit: "two matches can't say" },
+  { at: "matches", kind: "stat", value: "Why?", unit: "two matches can't say" },
   { at: "Data:", kind: "stat", value: "Data", unit: "StatsBomb open data" },
 ];
