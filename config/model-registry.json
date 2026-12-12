@@ -72,5 +72,10 @@
     "id": "gemini-3.6-flash",
     "called": false,
     "role": "named in a comment and in the model-status probe; the 3.6 Flash model, not called by the pipeline"
+  },
+  {
+    "provider": "gemini",
+    "id": "gemini-4-hydrogen",
+    "role": "AI Tested on-demand multiplication test (.github/workflows/new-model-test.yml); results stored in data/longform/ai-tested/gemini4-hydrogen-run1-4096tokens.json; not used by the daily pipeline"
   }
 ]

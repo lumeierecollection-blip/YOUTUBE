@@ -1,0 +1,39 @@
+name: channel-studies-check
+
+# Validates docs/channel-studies (bibles, packages, mapping, numbers vs stored data, referenced paths).
+# Read-only. Touches no production config, upload code or secrets.
+on:
+  push:
+    paths: ["docs/channel-studies/**", "reverse-engineering/scripts/validate_studies.py", ".github/workflows/channel-studies-check.yml", "data/ai-tested/tests/2026-11-29-groq.json"]
+  pull_request:
+    paths: ["docs/channel-studies/**", "reverse-engineering/scripts/validate_studies.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Recompute the AI Tested summary from the stored run and compare
+        run: |
+          python3 -I docs/channel-studies/next-video/ai-tested/summarise_run.py data/ai-tested/tests/2026-11-29-groq.json > /tmp/ai.json
+          diff <(python3 -c "import json;print(json.dumps(json.load(open('/tmp/ai.json')),sort_keys=True))") <(python3 -c "import json;print(json.dumps(json.load(open('docs/channel-studies/next-video/ai-tested/stats.json')),sort_keys=True))")
+      - name: Re-fetch StatsBomb events and recompute the Rival Lines numbers
+        run: |
+          mkdir -p /tmp/ev
+          for id in 69299 69249; do curl -fsS --retry 3 -o /tmp/ev/$id.json https://raw.githubusercontent.com/statsbomb/open-data/master/data/events/$id.json; done
+          python3 -I docs/channel-studies/next-video/rival-lines/compute_stats.py /tmp/ev > /tmp/sb.json
+          python3 - <<'PY'
+          import json
+          a=json.load(open('/tmp/sb.json')); b=json.load(open('docs/channel-studies/next-video/rival-lines/stats.json'))
+          for d in (a,b): d.pop('data_source')
+          assert a==b, 'recomputed StatsBomb numbers differ from stats.json'
+          print('Rival Lines numbers reproduce from freshly fetched StatsBomb files')
+          PY
+      - name: Validate studies
+        run: python3 -I reverse-engineering/scripts/validate_studies.py

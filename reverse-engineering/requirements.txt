@@ -1,0 +1,10 @@
+# Versions actually run (see BENCHMARK-RESULTS.md). No downloader for YouTube is installed: it is never fetched.
+scenedetect[opencv-headless]==0.7.4
+reverse-engineer-any-video==0.2.1
+librosa
+numpy
+pillow
+faster-whisper
+transformers
+soundfile
+playwright

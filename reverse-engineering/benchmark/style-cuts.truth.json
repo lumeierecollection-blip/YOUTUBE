@@ -1,0 +1,11 @@
+{
+  "video": "data/reference/style.mp4",
+  "kind": "EYE-ANNOTATED (by the AI author, from 4 fps contact sheets) - NOT human-verified. Boundary = first frame at which the content inside the central paper no longer shows the previous scene. Resolution +/-0.25 s; ambiguous transitions (blur-out frames, blank bridging frames) noted below.",
+  "method": "ffmpeg -vf fps=4,scale=200:-1,tile=8x5 on four 10 s windows; every sheet viewed; time = window start + 0.25*frame index",
+  "duration_s": 39.64,
+  "tolerance_s": 0.5,
+  "scene_boundaries_s": [3.0, 6.25, 6.5, 7.75, 9.25, 12.0, 14.5, 17.6, 19.75, 20.5, 21.75, 23.5, 25.0, 27.75, 29.5, 31.9, 34.25, 37.0, 39.5],
+  "ambiguous": {"6.25": "one-frame money close-up between briefcase and bottle scenes", "17.6": "blur-out frame at 17.5 then brain at 17.75", "23.5": "possible second change at 23.75", "31.9": "blur-out at 31.75, dark phone at 32.0", "39.5": "black end card (clip ends 39.64)"},
+  "not_counted": "changes of caption text or element motion inside a scene (e.g. 'Their content' -> 'viral stunts' at 20.75) are not scene boundaries here",
+  "layout_note": "picture-in-picture: static studio frame (palm-shadow background, 'MY EDIT' label, timeline strip) around a central 'paper' whose content changes. Whole-frame detectors see little change."
+}

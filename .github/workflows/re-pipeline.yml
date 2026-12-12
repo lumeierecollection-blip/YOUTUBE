@@ -1,0 +1,197 @@
+name: RE pipeline (cloud-only, per-item, independent stages)
+
+# GitHub-hosted runners only. Reads reverse-engineering/media-manifest.json: every item is acquired from an AUTHORISED source (repo file / rights-holder URL / open-licence archive),
+# validated, analysed by independent stages, reported, reviewed and QA'd. A blocked or failed item NEVER cancels other items or channels.
+# YouTube references are never downloaded (no cookies, accounts, proxies, downloader APIs or anti-bot workarounds): they get metadata + thumbnail only, via official public endpoints.
+# Statuses: PASS | PARTIAL | BLOCKED | FAIL | NOT_APPLICABLE. The workflow is red only for FAIL (an implementation/processing error).
+on:
+  workflow_dispatch:
+    inputs:
+      channel_key: { description: "only items of this channel_key (blank = all)", default: "" }
+      roles: { description: "space separated: owner-reference own-render exemplar (blank = all)", default: "" }
+      ids: { description: "space separated manifest ids (blank = all)", default: "" }
+      max_items: { description: "cap on items (0 = no cap)", default: "0" }
+      force_analyze: { description: "ignore the resume cache", type: boolean, default: false }
+      whisper_model: { description: "faster-whisper model", default: "small" }
+      retention_days: { description: "artifact retention for review bundles (1-90)", default: "3" }
+      youtube_metadata: { description: "also run the YouTube metadata-only job", type: boolean, default: true }
+  push:
+    branches: ["claude/**", "reverse/**"]
+    paths: ["reverse-engineering/run-request.json"]
+  schedule:
+    - cron: "17 4 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  select:
+    runs-on: ubuntu-latest
+    outputs:
+      ids: ${{ steps.pick.outputs.ids }}
+      n: ${{ steps.pick.outputs.n }}
+      force_analyze: ${{ steps.pick.outputs.force_analyze }}
+      whisper_model: ${{ steps.pick.outputs.whisper_model }}
+      retention: ${{ steps.pick.outputs.retention }}
+      youtube_metadata: ${{ steps.pick.outputs.youtube_metadata }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: pick
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_CHANNEL_KEY: ${{ inputs.channel_key }}
+          INPUT_ROLES: ${{ inputs.roles }}
+          INPUT_IDS: ${{ inputs.ids }}
+          INPUT_MAX_ITEMS: ${{ inputs.max_items }}
+          INPUT_FORCE_ANALYZE: ${{ inputs.force_analyze }}
+          INPUT_WHISPER_MODEL: ${{ inputs.whisper_model }}
+          INPUT_RETENTION_DAYS: ${{ inputs.retention_days }}
+          INPUT_YOUTUBE_METADATA: ${{ inputs.youtube_metadata }}
+        run: python3 reverse-engineering/scripts/select_refs.py
+
+  item:
+    needs: select
+    if: needs.select.outputs.n != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        id: ${{ fromJSON(needs.select.outputs.ids) }}
+    env:
+      OUT: ${{ github.workspace }}/out
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: reverse-engineering/requirements.txt
+      - name: System packages
+        run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources 2>/dev/null || true
+          for i in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg tesseract-ocr libsndfile1 && break || sleep 10; done
+          command -v ffprobe tesseract
+      - name: Acquire from the authorised source in the manifest (BLOCKED is a result, not an error)
+        id: acq
+        env:
+          ID: ${{ matrix.id }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          m = next(x for x in json.load(open("reverse-engineering/media-manifest.json"))["media"] if x["id"] == os.environ["ID"]); s = m["source"]
+          print("kind=" + s["kind"]); print("source=" + (s.get("path") or s.get("url") or s.get("identifier") or "")); print("rights=" + (m.get("rights") or ""))
+          PY
+          python3 reverse-engineering/scripts/acquire.py --kind "$(grep -m1 '^kind=' "$GITHUB_OUTPUT" | cut -d= -f2-)" --id "$ID" --source "$(grep -m1 '^source=' "$GITHUB_OUTPUT" | cut -d= -f2-)" --rights "$(grep -m1 '^rights=' "$GITHUB_OUTPUT" | cut -d= -f2-)" --out "$OUT/acq"
+          echo "sha=$(python3 -c "import json;print((json.load(open('$OUT/acq/acquisition.json')).get('sha256') or 'none')[:16])")" >> "$GITHUB_OUTPUT"
+      - name: Resume cache (video sha256 + tool/script versions + whisper model)
+        id: c
+        uses: actions/cache@v4
+        with:
+          path: ${{ github.workspace }}/res
+          key: re-item-${{ matrix.id }}-${{ steps.acq.outputs.sha }}-${{ hashFiles('reverse-engineering/scripts/**', 'reverse-engineering/requirements.txt', 'reverse-engineering/registry.json') }}-${{ needs.select.outputs.whisper_model }}
+      - name: Model cache (not in Git)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: re-hf-${{ needs.select.outputs.whisper_model }}-ast
+      - name: Install analysis tools
+        id: tools
+        if: steps.acq.outputs.sha != 'none' && (steps.c.outputs.cache-hit != 'true' || needs.select.outputs.force_analyze == 'true')
+        run: |
+          python3 -m pip install -q -r reverse-engineering/requirements.txt torch --extra-index-url https://download.pytorch.org/whl/cpu
+          git init -q ext-td && git -C ext-td fetch -q --depth 1 https://github.com/RomanSlack/video-teardown b044873ac0e9e0024898a5e865f78cacda8c9c80 && git -C ext-td checkout -q FETCH_HEAD
+      - name: Analyse (each stage independent; statuses recorded per stage)
+        if: steps.c.outputs.cache-hit != 'true' || needs.select.outputs.force_analyze == 'true'
+        env:
+          ID: ${{ matrix.id }}
+          WHISPER_MODEL: ${{ needs.select.outputs.whisper_model }}
+        run: |
+          rm -rf res && mkdir -p res
+          export TEARDOWN_DIR=$PWD/ext-td
+          python3 reverse-engineering/scripts/analyze_item.py --id "$ID" --acq "$OUT/acq" --out res
+          python3 reverse-engineering/scripts/report.py res "$ID" res/report
+      - name: Reviewer (side-by-side, built and opened in Chrome)
+        if: steps.acq.outputs.sha != 'none' && (steps.c.outputs.cache-hit != 'true' || needs.select.outputs.force_analyze == 'true')
+        run: |
+          V=$(ls "$OUT"/acq/video.* | head -1)
+          bash reverse-engineering/scripts/build_review.sh res "$V" res/review && python3 reverse-engineering/scripts/review_smoke.py res/review res/review/review_smoke.json || echo "reviewer step failed (recorded by QA)"
+      - name: QA + verdict (red only for FAIL), evidence digest
+        id: qa
+        env:
+          ID: ${{ matrix.id }}
+        run: |
+          cp "$OUT/acq/acquisition.json" res/acquisition.json
+          mkdir -p res/review; [ -f res/review/review_smoke.json ] || true
+          python3 reverse-engineering/scripts/digest.py res || true
+          set +e; python3 reverse-engineering/scripts/qa.py res res/qa.json > qa.log 2>&1; rc=$?; cat qa.log
+          { echo "### $ID"; tail -1 qa.log; python3 reverse-engineering/scripts/report.py res "$ID" res/report | head -12; } >> "$GITHUB_STEP_SUMMARY"
+          exit $rc
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: item-${{ matrix.id }}
+          path: res
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.acq.outputs.sha != 'none'
+        with:
+          name: review-${{ matrix.id }}
+          path: res/review
+          retention-days: ${{ needs.select.outputs.retention }}
+
+  youtube-metadata:
+    needs: select
+    if: needs.select.outputs.youtube_metadata == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: reverse-engineering/requirements.txt
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr && python3 -m pip install -q pillow numpy
+      - name: Metadata and thumbnails from official public endpoints only (no video, no audio, no cookies)
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python3 reverse-engineering/scripts/youtube_meta.py reverse-engineering/media-manifest.json ytmeta
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: youtube-metadata
+          path: ytmeta
+          retention-days: 14
+
+  aggregate:
+    needs: [select, item, youtube-metadata]
+    if: ${{ !cancelled() && needs.select.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: item-*
+          path: items
+        continue-on-error: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: youtube-metadata
+          path: ytmeta
+        continue-on-error: true
+      - name: Acquisition matrix, channel profiles, comparisons, final report
+        env:
+          SELECTED_IDS: ${{ needs.select.outputs.ids }}
+        run: |
+          mkdir -p items ytmeta
+          set +e; python3 reverse-engineering/scripts/aggregate.py reverse-engineering/media-manifest.json items ytmeta final > agg.log 2>&1; rc=$?; cat agg.log
+          cp final/final-report.md "$GITHUB_STEP_SUMMARY" 2>/dev/null; cat final/acquisition-matrix.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null
+          exit $rc
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-report
+          path: final
+          retention-days: 30

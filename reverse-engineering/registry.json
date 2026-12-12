@@ -1,0 +1,277 @@
+{
+ "$comment": "Central integration manifest. One entry per capability. Replacing a tool = edit `selected` here (and its adapter in scripts/adapters if the output shape differs). `status` is only ever what was actually measured: tested-synthetic = run in this repo's benchmark against constructed ground truth; untested = never run; rejected = failed a mandatory rejection condition (reason given). Nothing here has been run against a real YouTube reference video yet — that needs GitHub Actions (this session's network blocks youtube.com and huggingface.co).",
+ "updated": "2026-12-11",
+ "status_vocabulary": [
+  "tested-synthetic",
+  "tested-real",
+  "untested",
+  "rejected",
+  "unresolved"
+ ],
+ "acceptance_gate": "80/100 weighted score from MEASURED results against verified annotations (see benchmark/). No capability is 'accepted' until it has a tested-real result.",
+ "capabilities": {
+  "discovery_and_download": {
+   "selected": "none for YouTube media (deliberately); acquire.py adapters for authorised sources",
+   "status": "implemented-and-run (authorised sources) / BLOCKED by design (YouTube audiovisual)",
+   "sources_in_priority_order": [
+    "direct media URL from rights holder or authorised source (kind url, needs --rights)",
+    "official creator downloads (same url kind)",
+    "public-domain / openly licensed archive item with a licence URL in its own metadata (kind archive-org; no licence -> BLOCKED)",
+    "existing repo reference assets and artifacts (kind repo-file) - 32 items acquired and analysed in run 48850665788",
+    "official YouTube Data API / oEmbed / public thumbnail CDN for metadata only (youtube_meta.py; 44/44 PASS metadata+thumbnail in run 48850665788)"
+   ],
+   "never_used": [
+    "cookies",
+    "account sessions or auth exports",
+    "personal credentials",
+    "anti-bot circumvention",
+    "rotating/residential proxies",
+    "third-party downloader APIs or unofficial mirrors",
+    "self-hosted or user-operated machines"
+   ],
+   "youtube_audiovisual": "BLOCKED: no authorised download route. Plain yt-dlp from hosted runners was refused 8/8 (runs 48774395284, 48775325241) and no workaround is attempted; yt-dlp is no longer installed. Metadata/thumbnails/titles are never treated as equivalent to watching a video.",
+   "alternatives": [],
+   "result": "Run 48850665788: 32 repo-file items acquired (sha256 + full decode); 44 YouTube references BLOCKED for audiovisual, metadata PASS; 4 exclusion patterns NOT_APPLICABLE (rights unclear)."
+  },
+  "technical_inspection": {
+   "selected": "ffprobe (FFmpeg)",
+   "upstream": "https://github.com/FFmpeg/FFmpeg",
+   "license": "LGPL/GPL depending on build",
+   "integration": "apt (ubuntu runner)",
+   "tested_version": "6.1.1",
+   "status": "tested-synthetic",
+   "note": "Duration/fps read correctly from the synthetic benchmark (29.0 s, 30 fps).",
+   "alternatives": []
+  },
+  "shot_detection": {
+   "selected": "UNRESOLVED between PySceneDetect (whole-frame) and video-teardown; layout-aware detection (crop to ROI) needed for templated/PiP videos",
+   "upstream": "https://github.com/Breakthrough/PySceneDetect",
+   "license": "BSD-3-Clause",
+   "integration": "pip scenedetect[opencv-headless]==0.7.4",
+   "pinned_source_commit": "30337dd07c3ae399def2d685e3bff3c5c26518b8",
+   "status": "tested-synthetic; FAILED on first real clip",
+   "benchmark": "benchmark/synthetic-cuts: 5/5 hard cuts at 0.000 s error; dissolve and fade-through-black each found; 0 false positives (recall 1.0, precision 1.0).",
+   "limits": "Synthetic sources are visually very different from each other; real footage with similar adjacent shots will be harder. Needs a tested-real result.",
+   "alternatives": [
+    {
+     "repo": "Breakthrough/PySceneDetect detect-adaptive",
+     "result": "5/5 hard, missed the dissolve (recall 0.857)"
+    },
+    {
+     "repo": "Breakthrough/PySceneDetect detect-threshold",
+     "result": "REJECTED for hard cuts: 0/5 (only finds fades to black)"
+    },
+    {
+     "repo": "bchenner/video-scanner",
+     "result": "wraps PySceneDetect; same scores, not an independent detector"
+    },
+    {
+     "repo": "nikolasfaria/video-sharingan cuts.py",
+     "result": "5/5 hard, missed dissolve, 2 false positives at the fade (recall 0.857, precision 0.75)"
+    },
+    {
+     "repo": "RomanSlack/video-teardown",
+     "result": "5/5 hard, missed dissolve, 1 false positive at the fade (recall 0.857, precision 0.857)"
+    },
+    {
+     "repo": "lisn0/reverse-engineer-any-video (--detect-dissolves)",
+     "result": "5/5 hard, 0/2 gradual, labelled a dissolve at 5.07 s where there is a hard cut (recall 0.714, precision 0.833)"
+    }
+   ],
+   "real_clip_result": "data/reference/style.mp4 (39.6 s, 9:16, picture-in-picture 'paper' layout, frame otherwise static): PySceneDetect detect-content whole-frame = 1 scene (0 cuts). video-teardown = 10 scenes/20 beats (8 hard cuts, 3 transitions); reverse-engineer-any-video = 1 shot event at 39.5 s. I viewed 12 of the 20 teardown beats (S00b0..S06b3): picture content inside the paper changes at each boundary seen (can, briefcase, coins, skull, brain, phone clips), so whole-frame detectors under-count on this layout. No hand-annotated cut list exists, so no recall/precision is claimed."
+  },
+  "contact_sheets_and_frames": {
+   "selected": "RomanSlack/video-teardown (labelled sheets + timeline.png) and lisn0/reverse-engineer-any-video (timestamped sheets, frame/crop extraction, HTML view)",
+   "upstream": "https://github.com/RomanSlack/video-teardown ; https://github.com/lisn0/reverse-engineer-any-video",
+   "license": "MIT ; MIT",
+   "integration": "video-teardown: git checkout at pinned commit; reverse-engineer-any-video: pip ==0.2.1",
+   "pinned_source_commit": {
+    "video-teardown": "b044873ac0e9e0024898a5e865f78cacda8c9c80",
+    "reverse-engineer-any-video": "0fd2162e435a4c373b173b86e2e27cb4be5f7134"
+   },
+   "status": "tested-synthetic",
+   "benchmark": "Both ran on the synthetic video and wrote sheets/keyframes (teardown: 33 keyframes, 1 sheet, timeline.png; reav: sheets/). Frame content NOT yet inspected by eye for correctness - run in Actions and review the artifact.",
+   "alternatives": [
+    "bchenner/video-scanner (contact_sheet.py, 1 frame / N s)",
+    "kjx-talesofai/claude-skill-video-breakdown (no licence file: REJECTED on licence)"
+   ]
+  },
+  "side_by_side_review_viewer": {
+   "selected": "lisn0/reverse-engineer-any-video `view` (searchable HTML player) + `compare`",
+   "upstream": "https://github.com/lisn0/reverse-engineer-any-video",
+   "license": "MIT",
+   "integration": "pip ==0.2.1; run in re-analyze workflow after `index`",
+   "status": "tested-real (1 clip)",
+   "note": "`view` and `compare` exist in the CLI help; they need an index of a real video. Not yet run. The brief's side-by-side requirement stays UNRESOLVED until a run's output is opened and checked.",
+   "result": "Actions run 48783228824 on data/reference/style.mp4 (repo-supplied reference, 39.6 s): reverse-engineer-any-video view built review.html beside a browser-playable copy of the video; Chrome opened it: 1 video element, readyState 4, duration 39.64 s, 0 console errors."
+  },
+  "transcription_word_timestamps": {
+   "selected": "faster-whisper",
+   "upstream": "https://github.com/SYSTRAN/faster-whisper",
+   "license": "MIT",
+   "integration": "pip faster-whisper; model weights download from Hugging Face at run time (blocked in this session, fine on runners)",
+   "pinned_source_commit": "6cb639e70786aea42b9233006ae60eaf07190bdb",
+   "status": "tested-real (1 clip, unverified against a human transcript)",
+   "note": "Already used in .github/workflows/clone-research.yml (base.en, CPU int8). Word timestamps (word_timestamps=True) not yet measured against a hand-checked transcript.",
+   "alternatives": [
+    {
+     "repo": "m-bain/whisperX",
+     "pinned_source_commit": "8d8e43bf3698dd1df4b011c0f1a8dd1d468ae365",
+     "status": "untested",
+     "note": "forced-alignment word timings + diarisation; diarisation models need a Hugging Face token (free) - check before adopting"
+    }
+   ],
+   "result": "Actions run 48783228824 on data/reference/style.mp4 (repo-supplied reference, 39.6 s): language en (p 0.94), 105 words, 165.5 wpm, word timings monotone; text is consistent with the on-screen content I viewed (Liquid Death, $1.4 billion, skull cans). Peak 1.0 GB, 13 s on a 4-core runner with the 'small' model. No WER computed."
+  },
+  "speaker_diarisation": {
+   "selected": null,
+   "status": "unresolved",
+   "candidates": [
+    "m-bain/whisperX (pyannote; HF token required)"
+   ],
+   "note": "Not tested. Narrated channels are single-voice, so low priority."
+  },
+  "audio_event_and_sfx_recognition": {
+   "selected": "kelano86/reverse-video (AST AudioSet tags + LAION CLAP zero-shot labels, Demucs stem split)",
+   "upstream": "https://github.com/kelano86/reverse-video",
+   "license": "MIT",
+   "integration": "git checkout at pinned commit, uv venv, ~3 GB of models on first run",
+   "pinned_source_commit": "0b4e1b329c38e7420aeb6d11488ab4c49ef90e7d",
+   "status": "tested-real (1 clip, plumbing only)",
+   "note": "The only candidate found whose README claims model-based SFX/music tagging with no key. Claim not verified. Mandatory: run on a real reference video in Actions, then check flagged events by listening/spectrogram before any score.",
+   "alternatives": [
+    "MTG/essentia (AGPL-3.0 - copyleft; fine for internal analysis, do not vendor into the render pipeline)",
+    "PANNs / YAMNet / BEATs (direct repos not yet inspected)",
+    "arashsajjadi/ai-powered-video-analyzer (PANNs CNN14; pyproject says MIT but no LICENSE file in repo)"
+   ],
+   "result": "Actions run 48783228824 on data/reference/style.mp4 (repo-supplied reference, 39.6 s): AST ran via transformers (hosted on Hugging Face, free): 39 one-second-hop windows, labelled music 29 / speech 10; 0 sound-effect candidates over score 0.25. Not verified by listening, so detection of SFX is NOT shown to work. Peak 1.2 GB, 71 s. Selected tool for this stage is now MIT/ast-finetuned-audioset via transformers, not kelano86/reverse-video (not run)."
+  },
+  "beat_tempo_onset": {
+   "selected": "librosa",
+   "upstream": "https://github.com/librosa/librosa",
+   "license": "ISC",
+   "integration": "pip librosa",
+   "status": "tested-synthetic",
+   "benchmark": "benchmark/synthetic-beats: tempo 117.5 vs true 120 (2% low); 39/40 beats within 70 ms (MAE 34 ms); 3/3 noise-burst impacts located within 30 ms but surrounded by 31 extra onsets (kick tails), so onset timing is good and onset CLASSIFICATION is not provided by this tool.",
+   "alternatives": [
+    "video-sharingan audio.py (spectral-flux onsets, claims ~1 ms refinement - untested)"
+   ]
+  },
+  "music_speech_separation": {
+   "selected": "Demucs (via reverse-video)",
+   "status": "untested",
+   "note": "~6.5 min cap in reverse-video; check on long-form."
+  },
+  "ocr_typography": {
+   "selected": "Tesseract via lisn0/reverse-engineer-any-video index",
+   "status": "tested-real (1 clip, noisy)",
+   "candidates": [
+    "EasyOCR (used by VideoAnalyzer, no licence file in that repo)",
+    "lisn0/reverse-engineer-any-video visible-text search (OCR engine not yet inspected)",
+    "PaddleOCR / Tesseract (not yet inspected)"
+   ],
+   "result": "Actions run 48783228824 on data/reference/style.mp4 (repo-supplied reference, 39.6 s): 20 sampled frames; legible phrases recovered ('14 billion dollar', 'to the tagline', 'they have carved out', 'MY EDIT') alongside garbage ('Lida AW'). Typography (font/size/animation timing) not measured."
+  },
+  "camera_motion_optical_flow": {
+   "selected": "nikolasfaria/video-sharingan camera_track.py (LK + RANSAC) and lisn0/reverse-engineer-any-video picture_motion (labelled a 1.19x zoom on synthetic content)",
+   "status": "untested",
+   "note": "No synthetic ground truth for camera motion yet; benchmark/make_zoom_cases.py from lisn0 is the obvious one to reuse."
+  },
+  "colour_analysis": {
+   "selected": "RomanSlack/video-teardown (palette per beat)",
+   "status": "tested-synthetic",
+   "benchmark": "Palette hexes for testsrc2 beat were #fdfd01/#00fefc/#00fe01/#0101fc/#fd0000 - plausible for a colour-bar test source, not checked numerically."
+  },
+  "object_scene_classification": {
+   "selected": null,
+   "status": "unresolved",
+   "candidates": [
+    "ultralytics YOLO (AGPL-3.0)",
+    "BLIP captioning",
+    "CLIP-style zero-shot"
+   ],
+   "note": "Not inspected beyond VideoAnalyzer / ai-powered-video-analyzer READMEs."
+  },
+  "thumbnail_and_seo": {
+   "selected": "custom adapters over official public endpoints: scripts/youtube_meta.py (oEmbed, i.ytimg.com thumbnails, optional Data API) + scripts/thumbnail_seo.py (Pillow/Tesseract)",
+   "status": "implemented-and-run (metadata only)",
+   "note": "Existing repo files docs/moon-study/measure-thumbnails.py and CATALOGUE.csv overlap and were not merged.",
+   "result": "Run 48855775415: 44/44 YouTube references metadata+thumbnail PASS; this is NOT audiovisual analysis. CTR/retention are private and not known. Title-only fields without a YOUTUBE_API_KEY (no description/tags/stats)."
+  },
+  "script_to_visual_alignment": {
+   "selected": null,
+   "status": "unresolved",
+   "note": "No existing repository found that joins word timestamps to shots. This is the one place a small adapter (join word-timings.json to shots.json by time) is justified."
+  },
+  "free_music_sfx_library": {
+   "selected": null,
+   "status": "unresolved",
+   "note": "Repo already has data/sfx-library.json, data/sfx-sources.md, channels/rival-lines/audio. Licence audit of those is not done here."
+  },
+  "orchestration_of_whole_video_teardown": {
+   "selected": "lisn0/reverse-engineer-any-video (index/evidence/compare/view CLI)",
+   "status": "tested-synthetic (evidence command only)",
+   "alternatives": [
+    {
+     "repo": "kelano86/reverse-video",
+     "status": "untested",
+     "note": "most complete claim (script, hook, cuts, camera, captions, colour, music, SFX); Claude-skill-driven"
+    },
+    {
+     "repo": "Pranav-Conova/video-reverse-engineer (editast)",
+     "status": "untested",
+     "license": "MIT",
+     "pinned_source_commit": "c815540e78b85ba2596fb3748d741426af4632ef",
+     "note": "Edit-AST; aimed at short viral edits"
+    },
+    {
+     "repo": "JuneYaooo/rea-video",
+     "status": "untested",
+     "license": "Apache-2.0",
+     "pinned_source_commit": "79840bd201216ffa040a9ac93d4eaf1a0cda0266",
+     "note": "production-method forensics (live / AI / code render); VLM features need a Gemini or other key and are optional - core is free"
+    },
+    {
+     "repo": "udaysrinu/viral-video-analyzer",
+     "status": "untested",
+     "license": "MIT",
+     "note": "Whisper + 1 fps keyframes only; thin"
+    },
+    {
+     "repo": "chrisk60331/VideoAnalyzer",
+     "status": "rejected",
+     "reason": "no licence file; depends on backboard-sdk (client for a hosted API; not inspected further, so treated as a paid/hosted dependency until shown otherwise)"
+    },
+    {
+     "repo": "gitethanwoo/video-editing",
+     "status": "untested",
+     "license": "MIT",
+     "note": "agent skills; some skills need ElevenLabs (paid), analyze-video-editing skill not inspected"
+    }
+   ]
+  },
+  "shot_detection_framed_layouts": {
+   "selected": "PySceneDetect --crop on an automatically detected changing region (scripts/auto_roi.py: custom ~40-line adapter)",
+   "upstream": "https://github.com/Breakthrough/PySceneDetect",
+   "license": "BSD-3-Clause",
+   "status": "tested-real (one clip)",
+   "result": "data/reference/style.mp4, 19 eye-annotated boundaries, tol 0.5 s: whole-frame detect-content 0/19; auto-ROI + detect-content -t 8: 16/19 recall, 0.94 precision, MAE 0.06 s (CI run 48855775427). Threshold 8 was tuned on this single clip - not generalised. Annotation is AI-read from contact sheets, not human-verified.",
+   "alternatives": [
+    "video-teardown (8/19, precision 0.89)",
+    "reverse-engineer-any-video evidence (1/19)"
+   ]
+  }
+ },
+ "real_clip_runs": [
+  "data/reference/style.mp4 (local, offline tools only: ffprobe, PySceneDetect, video-teardown, reverse-engineer-any-video index/evidence/view). Audio models, transcription and OCR not run."
+ ],
+ "pipeline": {
+  "workflow": ".github/workflows/re-pipeline.yml (+ re-acquire.yml reusable, .github/actions/re-fetch)",
+  "request_file": "reverse-engineering/run-request.json",
+  "demonstrated": {
+   "failure_path_youtube": "run 48775325241",
+   "full_path_repo_file": "run 48783228824"
+  }
+ },
+ "status_note": "Cloud-only (GitHub-hosted runners). No capability has passed the 80/100 gate: accuracy exists only for shot detection on synthetic clips and one eye-annotated real clip."
+}

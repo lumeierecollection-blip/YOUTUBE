@@ -1,0 +1,299 @@
+{
+ "run_started": "2026-11-29T18:36:46.966Z",
+ "attempts_per_question": 10,
+ "models": {
+  "allam-2-7b (Groq)": {
+   "mult": {
+    "correct": 0,
+    "valid": 10,
+    "truth": "83810205",
+    "answers": {
+     "823450": 1,
+     "800000": 1,
+     "821250": 1,
+     "836412785": 1,
+     "801260": 1,
+     "8061350": 1,
+     "12345": 1,
+     "8338650": 1,
+     "8395946600": 1,
+     "83718235": 1
+    }
+   },
+   "sub": {
+    "correct": 9,
+    "valid": 10,
+    "truth": "0.69",
+    "answers": {
+     "0.69": 9,
+     "7.69": 1
+    }
+   },
+   "bigger": {
+    "correct": 10,
+    "valid": 10,
+    "truth": "9.9",
+    "answers": {
+     "9.9": 10
+    }
+   },
+   "rs": {
+    "correct": 1,
+    "valid": 10,
+    "truth": "3",
+    "answers": {
+     "2": 6,
+     "1": 2,
+     "?": 1,
+     "3": 1
+    }
+   },
+   "es": {
+    "correct": 0,
+    "valid": 10,
+    "truth": "3",
+    "answers": {
+     "1": 9,
+     "2": 1
+    }
+   },
+   "prime91": {
+    "correct": 10,
+    "valid": 10,
+    "truth": "no",
+    "answers": {
+     "no": 10
+    }
+   },
+   "leap1900": {
+    "correct": 8,
+    "valid": 10,
+    "truth": "no",
+    "answers": {
+     "no": 8,
+     "yes": 2
+    }
+   },
+   "kilo": {
+    "correct": 10,
+    "valid": 10,
+    "truth": "same",
+    "answers": {
+     "same": 10
+    }
+   }
+  },
+  "openai/gpt-oss-20b (Groq)": {
+   "mult": {
+    "correct": 10,
+    "valid": 10,
+    "truth": "83810205",
+    "answers": {
+     "83810205": 10
+    }
+   },
+   "sub": {
+    "correct": 5,
+    "valid": 10,
+    "truth": "0.69",
+    "answers": {
+     "0.69": 5,
+     "-0.31": 5
+    }
+   },
+   "bigger": {
+    "correct": 10,
+    "valid": 10,
+    "truth": "9.9",
+    "answers": {
+     "9.9": 10
+    }
+   },
+   "rs": {
+    "correct": 10,
+    "valid": 10,
+    "truth": "3",
+    "answers": {
+     "3": 10
+    }
+   },
+   "es": {
+    "correct": 10,
+    "valid": 10,
+    "truth": "3",
+    "answers": {
+     "3": 10
+    }
+   },
+   "prime91": {
+    "correct": 10,
+    "valid": 10,
+    "truth": "no",
+    "answers": {
+     "no": 10
+    }
+   },
+   "leap1900": {
+    "correct": 10,
+    "valid": 10,
+    "truth": "no",
+    "answers": {
+     "no": 10
+    }
+   },
+   "kilo": {
+    "correct": 10,
+    "valid": 10,
+    "truth": "same",
+    "answers": {
+     "same": 10
+    }
+   }
+  },
+  "openai/gpt-oss-120b (Groq)": {
+   "mult": {
+    "correct": 10,
+    "valid": 10,
+    "truth": "83810205",
+    "answers": {
+     "83810205": 10
+    }
+   },
+   "sub": {
+    "correct": 1,
+    "valid": 10,
+    "truth": "0.69",
+    "answers": {
+     "-0.31": 9,
+     "0.69": 1
+    }
+   },
+   "bigger": {
+    "correct": 10,
+    "valid": 10,
+    "truth": "9.9",
+    "answers": {
+     "9.9": 10
+    }
+   },
+   "rs": {
+    "correct": 10,
+    "valid": 10,
+    "truth": "3",
+    "answers": {
+     "3": 10
+    }
+   },
+   "es": {
+    "correct": 10,
+    "valid": 10,
+    "truth": "3",
+    "answers": {
+     "3": 10
+    }
+   },
+   "prime91": {
+    "correct": 10,
+    "valid": 10,
+    "truth": "no",
+    "answers": {
+     "no": 10
+    }
+   },
+   "leap1900": {
+    "correct": 10,
+    "valid": 10,
+    "truth": "no",
+    "answers": {
+     "no": 10
+    }
+   },
+   "kilo": {
+    "correct": 10,
+    "valid": 10,
+    "truth": "same",
+    "answers": {
+     "same": 10
+    }
+   }
+  },
+  "qwen/qwen3.8-27b (Groq)": {
+   "mult": {
+    "correct": 0,
+    "valid": 10,
+    "truth": "83810205",
+    "answers": {
+     "83810805": 3,
+     "83818405": 1,
+     "8381605": 1,
+     "83810415": 1,
+     "8382235": 1,
+     "8381540": 1,
+     "83810045": 1,
+     "8381040": 1
+    }
+   },
+   "sub": {
+    "correct": 9,
+    "valid": 10,
+    "truth": "0.69",
+    "answers": {
+     "0.69": 9,
+     "-0.11": 1
+    }
+   },
+   "bigger": {
+    "correct": 7,
+    "valid": 10,
+    "truth": "9.9",
+    "answers": {
+     "9.9": 7,
+     "9.11": 3
+    }
+   },
+   "rs": {
+    "correct": 10,
+    "valid": 10,
+    "truth": "3",
+    "answers": {
+     "3": 10
+    }
+   },
+   "es": {
+    "correct": 2,
+    "valid": 9,
+    "truth": "3",
+    "answers": {
+     "4": 6,
+     "3": 2,
+     "error": 1,
+     "2": 1
+    }
+   },
+   "prime91": {
+    "correct": 10,
+    "valid": 10,
+    "truth": "no",
+    "answers": {
+     "no": 10
+    }
+   },
+   "leap1900": {
+    "correct": 10,
+    "valid": 10,
+    "truth": "no",
+    "answers": {
+     "no": 10
+    }
+   },
+   "kilo": {
+    "correct": 10,
+    "valid": 10,
+    "truth": "same",
+    "answers": {
+     "same": 10
+    }
+   }
+  }
+ }
+}

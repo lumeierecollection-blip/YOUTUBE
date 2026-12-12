@@ -1,0 +1,11 @@
+{
+  "_run": 7,
+  "channel_key": "",
+  "roles": ["owner-reference", "own-render"],
+  "ids": [],
+  "max_items": 0,
+  "force_analyze": false,
+  "whisper_model": "small",
+  "retention_days": 3,
+  "youtube_metadata": true
+}

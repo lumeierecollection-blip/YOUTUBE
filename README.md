@@ -147,6 +147,13 @@ gh secret set CHANNEL_01_REFRESH_TOKEN --body="your-refresh-token"
 # Repeat for channels 02-50
 ```
 
+## Next production run and the reverse-engineering studies
+
+- **Where to start the next video:** `docs/channel-studies/README.md` — per-channel dossiers, 19-section production bibles and one pre-production package each for Hidden Past, AI Tested, The Last Clause and Rival Lines. Pre-production only: nothing is rendered or uploaded, and each package lists what must still be verified or approved.
+- **What the evidence really is:** `docs/channel-studies/EVIDENCE-REGISTER.md`. No reference video was watched end-to-end or listened to; the studies are frame-sampled, transcript-based or metadata-only.
+- **The reverse-engineering pipeline** (cloud-only, GitHub-hosted runners; its 44 YouTube references are metadata-only and *not* analysed audiovisually): `reverse-engineering/README.md`, limits in `reverse-engineering/LIMITATIONS.md`.
+- Checks: `channel-studies-check` and `re-benchmark` workflows. None of this changes the daily pipeline, channel config, upload behaviour or secrets.
+
 ## What's in here
 - `PROMPT_FOR_OPENCODE.md` — master kickoff prompt
 - `.opencode/skills/` — every skill OpenCode needs, auto-discovered:
