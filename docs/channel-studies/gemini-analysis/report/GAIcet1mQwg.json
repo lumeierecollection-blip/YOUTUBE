@@ -1,0 +1,92 @@
+{
+ "video_id": "GAIcet1mQwg",
+ "url": "https://www.youtube.com/watch?v=GAIcet1mQwg",
+ "channel_key": "the-last-clause",
+ "reference_channel": "MOON (@Moon-Real)",
+ "media_resolution": "default",
+ "segment_seconds": 150,
+ "analysis_date": "2026-12-12",
+ "label": "AI VIDEO+AUDIO ANALYSIS (Gemini); not human viewing or listening",
+ "attempts": [
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 200,
+   "seconds": 119.9,
+   "error": ""
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 200,
+   "seconds": 81.6,
+   "error": ""
+  },
+  {
+   "seg": [
+    300,
+    450
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 200,
+   "seconds": 147.0,
+   "error": ""
+  },
+  {
+   "seg": [
+    450,
+    600
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 200,
+   "seconds": 102.7,
+   "error": ""
+  },
+  {
+   "seg": [
+    600,
+    750
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    600,
+    750
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 503,
+   "seconds": 19.3,
+   "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+  },
+  {
+   "seg": [
+    600,
+    750
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 200,
+   "seconds": 98.3,
+   "error": ""
+  }
+ ],
+ "status": "PARSE_FAILED",
+ "parse_error": "Expecting property name enclosed in double quotes: line 767 column 3 (char 31735)",
+ "response_text_head": "{\n \"video\": {\n  \"title_as_shown\": \"NOT OBSERVED\",\n  \"duration_seconds_perceived\": 150,\n  \"language\": \"en\"\n },\n \"opening\": null,\n \"visual_timeline\": [\n  {\n   \"t_start\": 600,\n   \"t_end\": 601,\n   \"observed\": \"Document snippet titled 'ABSTRACT' with highlighted text: 'we document widespread behind-the-scenes intervention as well as governance-motivated exit.'\",\n   \"asset_type\": \"document\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Slow camera zoom and pan over text\",\n   \"on_screen_text\": \"ABSTRACT We survey institutional investors to better understand their role in the corporate governance of firms. Consistent with a number of theories, we document widespread behind-the-scenes intervention as well as governance-motivated exit...\",\n   \"typography_colour\": \"white text on dark grey background, yellow highlight box\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Provides academic backing to claims about institutional intervention.\"\n  },\n  {\n   \"t_start\": 601,\n   \"t_end\": 604,\n   \"observed\": \"Film clip of a middle-aged man in a suit sitting on an armchair overlooking a city through large windows.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Slight pan/drift\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"thematic b-roll\",\n   \"interpretation\": \"Represents corporate executive or high finance elite.\"\n  },\n  {\n   \"t_start\": 604,\n  "
+}

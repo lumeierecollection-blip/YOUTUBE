@@ -1,0 +1,20 @@
+{
+ "video_id": "GAIcet1mQwg",
+ "model": null,
+ "result": "FAIL",
+ "failures": [
+  "FAIL: status PARSE_FAILED",
+  "FAIL: visual_timeline entries: 0 (>= max(15, duration/30) = 31)",
+  "FAIL: audio_timeline entries: 0 (>= 10)",
+  "FAIL: opening and ending spoken lines quoted",
+  "FAIL: audio entries describe delivery/music/effects with substance",
+  "FAIL: video-input tokens 0 vs duration 938.8s (0.0/s; >=45/s expected with audio)"
+ ],
+ "checks": [
+  "ok: duration 938.8",
+  "ok: timestamps beyond video end (+3s): 0",
+  "ok: visual entries have ordered numeric t_start/t_end",
+  "ok: visual timeline is chronological",
+  "ok: thin visual observations: 0"
+ ]
+}
