@@ -1,0 +1,22 @@
+{
+ "video_id": "Nx8h403Sj_s",
+ "model": "gemini-3.8-flash",
+ "result": "FAIL",
+ "failures": [
+  "FAIL: visual_timeline entries: 12 (>=15)",
+  "FAIL: audio_timeline entries: 6 (>=8)",
+  "FAIL: API usage shows VIDEO and AUDIO tokens ingested: {'TEXT': 837, 'VIDEO': 45423}"
+ ],
+ "checks": [
+  "ok: status OK",
+  "ok: duration 500.0",
+  "ok: timestamps beyond video end (+3s): 0",
+  "ok: visual entries have ordered numeric t_start/t_end",
+  "ok: visual timeline is chronological",
+  "ok: visual timeline covers >=80% of the video (ends 500s of 500.0s)",
+  "ok: audio timeline covers >=80% of the video",
+  "ok: opening and ending spoken lines quoted",
+  "ok: audio entries describe delivery/music/effects with substance",
+  "ok: thin visual observations: 0"
+ ]
+}

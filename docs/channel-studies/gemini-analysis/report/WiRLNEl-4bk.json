@@ -1,0 +1,519 @@
+{
+ "video_id": "WiRLNEl-4bk",
+ "url": "https://www.youtube.com/watch?v=WiRLNEl-4bk",
+ "channel_key": "hidden-past",
+ "reference_channel": "RealLifeLore",
+ "media_resolution": "low",
+ "analysis_date": "2026-12-12",
+ "label": "AI VIDEO+AUDIO ANALYSIS (Gemini); not human viewing or listening",
+ "attempts": [
+  {
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 200,
+   "seconds": 93.8,
+   "error": ""
+  }
+ ],
+ "status": "OK",
+ "model": "gemini-3.8-flash",
+ "usage": {
+  "promptTokenCount": 165558,
+  "candidatesTokenCount": 6873,
+  "totalTokenCount": 172758,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 837
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 164721
+   }
+  ],
+  "thoughtsTokenCount": 327,
+  "serviceTier": "standard"
+ },
+ "finish_reason": "STOP",
+ "analysis": {
+  "video": {
+   "title_as_shown": "NOT OBSERVED",
+   "duration_seconds_perceived": 1810,
+   "language": "en"
+  },
+  "opening": {
+   "first_visual": {
+    "t": 0,
+    "observed": "Security camera surveillance feed overlooking the Gyirong border checkpoint facility in Gyirong County, Nepal with mountain slopes in the background and a digital timestamp reading 2026-08-26."
+   },
+   "first_spoken_line": {
+    "t": 0.5,
+    "quote": "On the morning of the 26th of August, 2026, some of the most terrifying footage of a natural disaster that the internet has ever seen began emerging from the Himalayas."
+   },
+   "first_major_edit_or_transition": {
+    "t": 19,
+    "observed": "A sudden rush of an enormous debris and water wall strikes the camera view, obliterating the checkpoint and completely obscuring the lens with gray mist and mud."
+   },
+   "hook_mechanism": {
+    "observed": "Dramatic CCTV footage of an instantaneous cataclysm wiping out a major international border crossing facility within seconds, followed by drone shots of pulverized towns and massive mud fields.",
+    "interpretation": "Creates an immediate sense of shock and existential dread, prompting the viewer to seek an explanation for how such colossal destruction could occur on a clear morning without warning."
+   },
+   "promise_to_viewer": {
+    "interpretation": "The video will investigate and reconstruct the exact sequence of events, geological triggers, catastrophic propagation downstream, and geopolitical/economic aftermath of the disaster."
+   }
+  },
+  "visual_timeline": [
+   {
+    "t_start": 0,
+    "t_end": 55,
+    "observed": "CCTV surveillance footage shows the Gyirong port border crossing between Nepal and China. An enormous surge of floodwater and debris engulfs the facility, pulverizing structures and washing over the lens.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Static surveillance camera shakes violently as debris cloud arrives and obscures the camera lens.",
+    "on_screen_text": "CCTV captured the moment a wall of water wiped out a border crossing in Nepal as flash floods devastated the region.",
+    "typography_colour": "black text on white box",
+    "transition_in": "none",
+    "narration_relation": "direct illustration of spoken description",
+    "interpretation": "Demonstrates the violent onset of the disaster directly at the border post."
+   },
+   {
+    "t_start": 56,
+    "t_end": 123,
+    "observed": "Drone aerial footage panning over completely devastated Himalayan valley towns blanketed in deep gray silt, ruined multi-story concrete structures, and muddy river channels.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Smooth aerial drone crane and tracking shots descending over debris fields and collapsed buildings.",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "illustrates physical destruction and geological time-scale impact",
+    "interpretation": "Conveys the vast geographic scale and apocalyptic devastation inflicted across riverbank communities."
+   },
+   {
+    "t_start": 124,
+    "t_end": 210,
+    "observed": "Ground-level footage showing displaced survivors, search and rescue teams wearing hard hats and orange life vests walking through knee-deep mud, and crowds gathered on elevated perches.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Handheld tracking and pan shots following rescue personnel and locals navigating ruins.",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "corresponds to casualty statistics and missing foreign nationals",
+    "interpretation": "Humanizes the tragedy by showing the immediate humanitarian aftermath and rescue challenges."
+   },
+   {
+    "t_start": 211,
+    "t_end": 325,
+    "observed": "Montage of ruined buildings, excavators clearing mud, aerial views of devastated urban corridors, followed by a wide panoramic view of Kathmandu Valley at sunrise.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Drone pans across urban landscape and quiet dawn skies.",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "contrasts the calm morning weather with the suddenness of the disaster onset at 8:37 AM",
+    "interpretation": "Emphasizes the bizarre absence of standard meteorological warning signs like rainstorms."
+   },
+   {
+    "t_start": 326,
+    "t_end": 447,
+    "observed": "3D Google Earth satellite terrain visualization flying around Langtang Lirung mountain peak (7,227m), highlighting the northern face, elevation callouts, and animated blue/red mass displacement overlay.",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "3D orbital flight around peak with graphic vector outlines and height comparison graphic to Burj Khalifa (828m).",
+    "on_screen_text": "LANGTANG LIRUNG / ALTITUDE 5,200M / 1.4 KM / BURJ KHALIFA 828 M",
+    "typography_colour": "white and yellow on dark graphic overlays",
+    "transition_in": "cut",
+    "narration_relation": "breaks down the exact physical geometry and volume of the rock-ice collapse",
+    "interpretation": "Provides scientific scale by visually demonstrating how immense the collapsing mass was."
+   },
+   {
+    "t_start": 448,
+    "t_end": 555,
+    "observed": "Footage of muddy river torrents combined with historical archival footage of the Hiroshima atomic explosion and seismograph instruments recording ground tremors.",
+    "asset_type": "mixed",
+    "motion": "mixed",
+    "motion_detail": "Archival black and white footage dissolves into shots of a drum seismometer tracing sharp spikes.",
+    "on_screen_text": "HIROSHIMA / SEISMOGRAAF",
+    "typography_colour": "white stencil text / stamped black text",
+    "transition_in": "cut",
+    "narration_relation": "explains the energy equivalent to an atomic bomb and magnitude 5.2 seismic signature",
+    "interpretation": "Equates kinetic impact force to familiar benchmarks to highlight magnitude."
+   },
+   {
+    "t_start": 556,
+    "t_end": 725,
+    "observed": "3D topographic map animation illustrating the flow trajectory from the Langtang Lirung glacial cirque down into the Lhende River valley, showing the path past the Nepal-China border.",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "Colored flow vectors (blue glacier, orange slide, red flow line) trace the path through winding mountain canyons.",
+    "on_screen_text": "LANGTANG LIRUNG / GLACIER / AREA OF FLOODING / NEPAL / CHINA / GYIRONG BORDER CROSSING",
+    "typography_colour": "white and yellow with red label boxes",
+    "transition_in": "cut",
+    "narration_relation": "reconstructs step-by-step downstream propagation of the debris slurry",
+    "interpretation": "Clarifies the precise geography of how the avalanche turned into a channelized hydraulic surge."
+   },
+   {
+    "t_start": 726,
+    "t_end": 830,
+    "observed": "Topographic map route zoom, followed by speed graphics indicating ~50 m/s (~110 mph) velocity, interspersed with drone shots of flooded settlements and river bridges under stress.",
+    "asset_type": "mixed",
+    "motion": "animated",
+    "motion_detail": "Speed callouts and trajectory lines animating along river course to the border post.",
+    "on_screen_text": "50 M/S / ~110 MPH / GYIRONG BORDER CROSSING",
+    "typography_colour": "yellow and white text",
+    "transition_in": "cut",
+    "narration_relation": "describes extreme velocity and rapid transit time of seven minutes to the border",
+    "interpretation": "Highlights the impossibility of human reaction time or manual evacuation."
+   },
+   {
+    "t_start": 831,
+    "t_end": 965,
+    "observed": "Surveillance camera footage from the border crossing showing the destruction, followed by footage of commercial cargo trucks, Chinese emergency response vehicles, and post-disaster rescue operations on rubble.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Surveillance footage shakes and clips, transitioning to ground shots of lined emergency vehicles and orange-suited rescue workers.",
+    "on_screen_text": "source: YouTube @AssociatedPress / @TheIndependent",
+    "typography_colour": "white text on translucent black bar",
+    "transition_in": "cut",
+    "narration_relation": "documents human and logistical losses at Gyirong / Rasuwagadhi border facility",
+    "interpretation": "Reveals the compound human tragedy at a concentrated international transit bottleneck."
+   },
+   {
+    "t_start": 966,
+    "t_end": 1137,
+    "observed": "Satellite before-and-after comparison slider showing the total erasure of border facilities, custom buildings, and roads along the gorge into bare gravel and mud.",
+    "asset_type": "photo",
+    "motion": "animated",
+    "motion_detail": "Vertical split wipe line panning horizontally revealing pre-flood vs post-flood satellite imagery.",
+    "on_screen_text": "Vantor",
+    "typography_colour": "white logo watermark",
+    "transition_in": "cut",
+    "narration_relation": "details physical scouring of ground zero down to foundational bedrock",
+    "interpretation": "Provides definitive visual proof of total structural obliteration."
+   },
+   {
+    "t_start": 1138,
+    "t_end": 1304,
+    "observed": "3D terrain map and before-and-after satellite comparison of downstream towns including Timure, the 111 MW Rasuwagadhi hydroelectric plant, and Syabrubesi, alongside footage of flooded rivers.",
+    "asset_type": "mixed",
+    "motion": "animated",
+    "motion_detail": "Satellite split sliders and 3D flight tracing river junction at Syabrubesi.",
+    "on_screen_text": "TIMURE / SYAPRU BESI / Vantor",
+    "typography_colour": "white and red label badges",
+    "transition_in": "cut",
+    "narration_relation": "explains sequential impact on downstream energy infrastructure and commercial centers",
+    "interpretation": "Shows that devastation expanded rather than dissipated over several kilometers."
+   },
+   {
+    "t_start": 1305,
+    "t_end": 1430,
+    "observed": "Footage of pedestrian suspension bridges crowded with evacuees, destroyed riverfront homes with sheared facades, and 3D route map tracking path to Mailung, Betrawati, and Trishuli.",
+    "asset_type": "mixed",
+    "motion": "mixed",
+    "motion_detail": "Tracking shots across suspension bridges and map panning along Trishuli river valley.",
+    "on_screen_text": "MAILUNG / BETRAWATI BAZAAR / TRISHULI BAZAAR",
+    "typography_colour": "white and red labels",
+    "transition_in": "cut",
+    "narration_relation": "chronicles arrival of flood warnings at 9:15-9:16 AM, 40 minutes post-collapse",
+    "interpretation": "Illustrates how delayed emergency SMS warnings arrived too late for upstream settlements."
+   },
+   {
+    "t_start": 1431,
+    "t_end": 1518,
+    "observed": "Elevation profile infographic and map illustrating elevation drop from 5,127m glacier collapse down to 800m over 100 km, showing towns Devighat and Kolpu.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Line graph plotting altitude versus downstream distance with animated numbered location pins (1 to 8).",
+    "on_screen_text": "1 GLACIER LANGTANG LIRUNG / 2 TIMURE / 3 SYAPRU BESI / 4 HAKUBESI / 5 BETRAWATI / 6 TRISHULI / 7 DEVIGHAT / 8 KOLPURTA / 5,127 M APPROXIMATE ELEVATION",
+    "typography_colour": "yellow and white on black HUD overlay",
+    "transition_in": "cut",
+    "narration_relation": "demonstrates continuous gravity-fed energy through 4,500 vertical meters",
+    "interpretation": "Explains why the flood wave maintained deadly destructive velocity over 100+ kilometers."
+   },
+   {
+    "t_start": 1519,
+    "t_end": 1645,
+    "observed": "Archival footage of Nepal's civil war, 2015 earthquake ruins, state ceremonies, and Gen Z protest street unrest in 2025 with burning barricades and tear gas.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Fast-paced documentary edit combining police clashes, rubble cleanup, and protests.",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "contextualizes economic vulnerability, sovereign debt, and compounding national crises",
+    "interpretation": "Frames the natural catastrophe within Nepal's fragile socio-economic reality."
+   },
+   {
+    "t_start": 1646,
+    "t_end": 1810,
+    "observed": "Footage of Himalayan rivers, dams, hydroelectric turbines, and aerial views of Langtang peaks, transitioning to the FarmKind sponsored segment with animation and web interface captures.",
+    "asset_type": "mixed",
+    "motion": "mixed",
+    "motion_detail": "Aerial footage of mountain valleys followed by 2D vector animation of farm animals and website walkthrough.",
+    "on_screen_text": "FarmKind / farmkind.giving / code: 'reallifelore'",
+    "typography_colour": "teal, white, and yellow",
+    "transition_in": "cut",
+    "narration_relation": "addresses hydropower losses, climate warming drivers, and transitions into channel sponsor",
+    "interpretation": "Concludes the documentary analysis and presents an actionable call to support effective animal welfare."
+   }
+  ],
+  "audio_timeline": [
+   {
+    "t_start": 0,
+    "t_end": 35,
+    "narration_delivery": "Serious, measured, dramatic narrative tone emphasizing shock and scale.",
+    "music": "Low ambient synthesizer drone with dark swelling undertones.",
+    "sound_effects": "Subtle low rumble under CCTV impact footage.",
+    "intensity_change": "Builds rapidly as narrator describes the sudden appearance of the black cloud.",
+    "pause": "none",
+    "observed": "Narration introduces the date of August 26, 2026, and the unprecedented footage.",
+    "interpretation": "Establishes narrative gravitas and grips viewer attention."
+   },
+   {
+    "t_start": 36,
+    "t_end": 120,
+    "narration_delivery": "Somber, descriptive recounting of immediate casualties, missing persons, and physical destruction.",
+    "music": "Melancholic minor-key synthesizer pads with gentle pulses.",
+    "sound_effects": "none",
+    "intensity_change": "Steady, reflective intensity.",
+    "pause": "Brief breath pause after mentioning hundreds missing.",
+    "observed": "Explains the crushing power of the mud and boulder slurry sweeping through buildings.",
+    "interpretation": "Maintains respect for human tragedy while outlining physical scale."
+   },
+   {
+    "t_start": 121,
+    "t_end": 325,
+    "narration_delivery": "Analytical and clinical, detailing death toll estimates and economic loss figures.",
+    "music": "Subdued electronic underscore maintaining tension.",
+    "sound_effects": "none",
+    "intensity_change": "Subtle dip during mention of Kathmandu morning calmness.",
+    "pause": "Pause before introducing the exact time stamp 8:37 AM.",
+    "observed": "Narrator notes clear blue skies prior to collapse, ruling out heavy rain or direct earthquake triggers.",
+    "interpretation": "Highlights the mystery and unpredictability of the event."
+   },
+   {
+    "t_start": 326,
+    "t_end": 560,
+    "narration_delivery": "Technical, explanatory delivery focusing on mass, altitude, and kinetic physics.",
+    "music": "Pulsing rhythmic ambient track with technical scientific feel.",
+    "sound_effects": "Whoosh transitions accompanying 3D map zooms.",
+    "intensity_change": "Rises when comparing energy release to Hiroshima atomic bomb.",
+    "pause": "none",
+    "observed": "Explains bedrock failure, glacial ice volume, and seismic equivalent magnitude 5.2.",
+    "interpretation": "Transforms narrative into an investigative geological case study."
+   },
+   {
+    "t_start": 561,
+    "t_end": 965,
+    "narration_delivery": "Urgent pacing describing the terrifying speed of the debris surge down the gorge.",
+    "music": "Driving rhythmic synth baseline with sharp electronic percussion.",
+    "sound_effects": "Subtle rushing wind/rumble accents.",
+    "intensity_change": "High tension as timeline ticks from 8:37 AM to 8:44 AM.",
+    "pause": "none",
+    "observed": "Narrator emphasizes the 7-minute travel time over 20 kilometers to the border.",
+    "interpretation": "Builds suspense by contrasting human vulnerability with unstoppable momentum."
+   },
+   {
+    "t_start": 966,
+    "t_end": 1518,
+    "narration_delivery": "Methodical chronological reporting covering each settlement and monitoring station downstream.",
+    "music": "Complex atmospheric electronic texture with somber undertones.",
+    "sound_effects": "Digital click and whoosh sounds during graphic transitions.",
+    "intensity_change": "Steady analytical flow with heightened moments when discussing hydroelectric dam destruction.",
+    "pause": "Short pause between river station milestones.",
+    "observed": "Traces floodwave past Timure, Syabrubesi, Trishuli, and towards the Indian border plains.",
+    "interpretation": "Demonstrates the systemic interconnectedness of the river corridor."
+   },
+   {
+    "t_start": 1519,
+    "t_end": 1735,
+    "narration_delivery": "Thoughtful geopolitical and economic analysis connecting historical trauma with current crisis.",
+    "music": "Somber, reflective strings and low synth drones.",
+    "sound_effects": "none",
+    "intensity_change": "Subdued and contemplative.",
+    "pause": "none",
+    "observed": "Narrator details civil war history, 2015 earthquake debt, and ruined hydropower ambitions.",
+    "interpretation": "Contextualizes disaster impact within systemic national fragility."
+   },
+   {
+    "t_start": 1736,
+    "t_end": 1810,
+    "narration_delivery": "Warm, engaging, conversational promotional pitch.",
+    "music": "Upbeat, light acoustic and modern electronic sponsor backing music.",
+    "sound_effects": "Subtle UI chime and mouse click sounds.",
+    "intensity_change": "Shifts from somber documentary to energetic, optimistic presentation.",
+    "pause": "none",
+    "observed": "Narrator introduces FarmKind and explains effective animal welfare philanthropy.",
+    "interpretation": "Encourages positive viewer action through effective charitable giving."
+   }
+  ],
+  "story_structure": [
+   {
+    "stage": "setup",
+    "t_start": 0,
+    "t_end": 123,
+    "observed": "Introduction of the August 26 catastrophe at Gyirong border crossing via chilling CCTV footage and aerial aftermath views.",
+    "interpretation": "Hooks the audience with terrifying visuals of instant destruction and sets up the scope of the catastrophe."
+   },
+   {
+    "stage": "development",
+    "t_start": 124,
+    "t_end": 555,
+    "observed": "Identification of the source: Langtang Lirung peak, bedrock collapse, glacial ice incorporation, and seismic misidentification.",
+    "interpretation": "Deconstructs the geological origin, dispelling myths about weather or preceding tectonic earthquakes."
+   },
+   {
+    "stage": "escalation",
+    "t_start": 556,
+    "t_end": 1137,
+    "observed": "Minute-by-minute timeline of the surge travelling at 110 mph down the canyon, pulverizing the border station and trapping workers and tourists.",
+    "interpretation": "Creates relentless narrative momentum illustrating the devastating physics of debris flows."
+   },
+   {
+    "stage": "evidence",
+    "t_start": 1138,
+    "t_end": 1518,
+    "observed": "Downstream propagation mapped across 100+ km, tracking impacts on towns (Timure, Syabrubesi, Trishuli) and 14 hydroelectric plants.",
+    "interpretation": "Provides empirical data, satellite before/after evidence, and elevation profiles verifying widespread devastation."
+   },
+   {
+    "stage": "payoff",
+    "t_start": 1519,
+    "t_end": 1735,
+    "observed": "Synthesis of economic fallout ($5 billion, 10% of GDP), impact on trade with China, loss of power generation, and future climate risks.",
+    "interpretation": "Delivers the overarching geopolitical and climatological thesis on mounting Himalayan natural hazard risks."
+   },
+   {
+    "stage": "ending",
+    "t_start": 1736,
+    "t_end": 1740,
+    "observed": "Concluding reflection on whether scientists will be able to monitor the right peaks before future collapses occur.",
+    "interpretation": "Leaves the viewer with an unsettling realization of unavoidable future hazards in high-altitude environments."
+   },
+   {
+    "stage": "cta",
+    "t_start": 1741,
+    "t_end": 1810,
+    "observed": "Sponsorship presentation for FarmKind, showing impact calculators, corporate commitments, and donation matching code 'reallifelore'.",
+    "interpretation": "Channels viewer engagement towards effective altruism and supporting channel production."
+   }
+  ],
+  "production": {
+   "editing_rhythm": {
+    "observed": "Deliberate and rhythmic pacing averaging between 12 to 18 cuts per minute during narrative and analysis sections, increasing during the initial CCTV impact sequence and map animations.",
+    "estimated_cuts_per_minute": 15,
+    "measured": false,
+    "counted_over": "3:00 to 6:00"
+   },
+   "recurring_visual_devices": [
+    {
+     "device": "3D Google Earth satellite terrain flythroughs with customized vector trails and location callouts",
+     "example_timestamps": [
+      326,
+      565,
+      737,
+      820,
+      1218,
+      1350,
+      1418
+     ]
+    },
+    {
+     "device": "Split-screen before-and-after satellite imagery sliders",
+     "example_timestamps": [
+      928,
+      1115,
+      1151,
+      1198,
+      1228
+     ]
+    },
+    {
+     "device": "Color-coded HUD graphics and elevation/profile charts",
+     "example_timestamps": [
+      350,
+      644,
+      1431
+     ]
+    }
+   ],
+   "graphic_design_language": {
+    "observed": "Clean, technical cartographic presentation using sharp sans-serif typography, vibrant colored vector lines (cyan for glaciers, orange for avalanches, yellow/red for flood paths), high-contrast labels on dark semi-transparent backing plates, and sleek elevation graphs."
+   },
+   "colour": {
+    "observed": "Dominated by cold, muted earth tones (slate gray silt, muddy brown river waters, snowy alpine peaks) contrasted against bright graphical accents in safety orange, cyan blue, and warning yellow."
+   },
+   "typography": {
+    "observed": "Bold, condensed sans-serif all-caps headers (e.g. 'LANGTANG LIRUNG', 'TIMURE', 'SYAPRU BESI') paired with clean secondary technical callouts."
+   },
+   "visual_evidence_quality": {
+    "observed": "Mix of raw surveillance footage, on-the-ground news reportage from AP/The Independent, high-resolution commercial satellite imagery (Vantor/Maxar), and official hydrological diagrams.",
+    "interpretation": "Provides high evidential authenticity by corroborating first-hand video with spaceborne optical tracking and topographic models."
+   },
+   "techniques_worth_learning": [
+    {
+     "technique": "Elevation cross-section HUD synced with map trajectory to explain potential energy conversion",
+     "example_t": 1435,
+     "interpretation": "Visually translates abstract vertical height loss into an intuitive explanation of hydraulic force and destruction over vast distances."
+    },
+    {
+     "technique": "Split satellite slider aligned along natural riverbeds",
+     "example_t": 1228,
+     "interpretation": "Offers instantly comprehensible proof of erosion and infrastructure loss without requiring geological expertise."
+    }
+   ]
+  },
+  "ending": {
+   "final_visual": {
+    "t": 1809,
+    "observed": "Dark blue background screen with FarmKind logo and on-screen clickable link prompt reading 'farmkind.giving | use code: 'reallifelore'' alongside YouTube end screen channel prompts."
+   },
+   "final_spoken_line": {
+    "t": 1807,
+    "quote": "It's a great way to help support my channel at the same time, and as always, thank you so much for watching."
+   },
+   "cta": {
+    "t": 1800,
+    "observed": "On-screen card and verbal prompt directing viewers to visit farmkind.giving using promo code 'reallifelore' to boost their donation by 50%."
+   }
+  },
+  "specific_examples": [
+   {
+    "t": 20,
+    "claim": "Wall of water and debris destroys Gyirong border checkpoint at 11:00 AM local time on August 26.",
+    "evidence": "CCTV camera timestamp on top right corner marks 2026-08-26 10:59:33 as debris rushes into frame and covers camera at 11:00:00."
+   },
+   {
+    "t": 352,
+    "claim": "The collapsing rock and ice mass was comparable in scale to major human skyscrapers.",
+    "evidence": "On-screen motion graphic displays 1.4 km mass height profile alongside a scaled graphic of the Burj Khalifa at 828 meters."
+   },
+   {
+    "t": 505,
+    "claim": "The kinetic impact triggered seismic waves detected worldwide equivalent to an earthquake.",
+    "evidence": "Narrator states the collapse registered as an equivalent magnitude 5.2 tremor, accompanied by seismograph recording imagery."
+   },
+   {
+    "t": 926,
+    "claim": "The electronic immigration system registered its final transaction moments prior to impact.",
+    "evidence": "Narrator notes the last transaction occurred at 8:35 AM, two minutes before mountain collapse and less than ten minutes before flood arrival."
+   },
+   {
+    "t": 1436,
+    "claim": "The debris slurry descended over 4,500 vertical meters.",
+    "evidence": "Animated elevation chart shows the start altitude at approximately 5,127m descending to below 800m at Kolpu/Galchhi over 100 km."
+   }
+  ],
+  "limitations": [
+   "Specific victim names and precise micro-level local casualty lists cannot be verified purely from on-screen graphics.",
+   "Exact date depicted in surveillance camera (marked 2026 in video graphics) serves as part of the video's dramatized documentary presentation style."
+  ],
+  "confidence": {
+   "visual": "high",
+   "audio": "high",
+   "notes": "Video analysis completed with exact timestamps and visual/auditory corroboration throughout."
+  }
+ }
+}

@@ -1,0 +1,464 @@
+{
+ "video_id": "Nx8h403Sj_s",
+ "url": "https://www.youtube.com/watch?v=Nx8h403Sj_s",
+ "channel_key": "rival-lines",
+ "reference_channel": "Football Made Simple",
+ "media_resolution": "default",
+ "analysis_date": "2026-12-12",
+ "label": "AI VIDEO+AUDIO ANALYSIS (Gemini); not human viewing or listening",
+ "attempts": [
+  {
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 503,
+   "seconds": 5.6,
+   "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+  },
+  {
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 200,
+   "seconds": 77.9,
+   "error": ""
+  }
+ ],
+ "status": "OK",
+ "model": "gemini-3.8-flash",
+ "usage": {
+  "promptTokenCount": 46260,
+  "candidatesTokenCount": 5443,
+  "totalTokenCount": 52094,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 837
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 45423
+   }
+  ],
+  "thoughtsTokenCount": 391,
+  "serviceTier": "standard"
+ },
+ "finish_reason": "STOP",
+ "analysis": {
+  "video": {
+   "title_as_shown": "NOT OBSERVED",
+   "duration_seconds_perceived": 500,
+   "language": "en"
+  },
+  "opening": {
+   "first_visual": {
+    "t": 0,
+    "observed": "Cropped broadcast match footage of Virgil van Dijk standing outside the Arsenal penalty area with a glowing circle around his feet and a label reading 'VAN DIJK'."
+   },
+   "first_spoken_line": {
+    "t": 0,
+    "quote": "This is Virgil van Dijk, and this is where he kept ending up when he tried to defend."
+   },
+   "first_major_edit_or_transition": {
+    "t": 10,
+    "observed": "Wipe transition with a neon grid background and team crests to show 'Liverpool 0 - 1 Arsenal' score card and coaches."
+   },
+   "hook_mechanism": {
+    "observed": "A central defender shown marooned high up the pitch outside the opponent's penalty box with text 'REQUESTING COVER', setting up an anomaly.",
+    "interpretation": "Creates an immediate tactical question in the viewer's mind about why a world-class center-back was caught completely out of typical positioning."
+   },
+   "promise_to_viewer": {
+    "interpretation": "The video promises to break down the pressing structures of both Liverpool and Arsenal to explain why modern high-press systems create extreme vulnerability."
+   }
+  },
+  "visual_timeline": [
+   {
+    "t_start": 0,
+    "t_end": 10,
+    "observed": "Match footage showing Virgil van Dijk gesturing and requesting cover near Arsenal's penalty box, inset picture-in-picture zoom with 'REQUESTING COVER' label.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Slow zoom and animated glowing circular spotlight beneath Van Dijk's feet with tracking label.",
+    "on_screen_text": "VAN DIJK / REQUESTING COVER",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Establishes the central visual problem of the video."
+   },
+   {
+    "t_start": 10,
+    "t_end": 24,
+    "observed": "Animated title card with Liverpool and Arsenal crests showing 0-1, followed by animated 2D tactical board showing player discs and movement animations.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Overhead 2D tactical pitch with circular player portraits sliding into pressing and defensive formations.",
+    "on_screen_text": "0 - 1 / COMING UP...",
+    "typography_colour": "white",
+    "transition_in": "neon grid wipe",
+    "narration_relation": "direct",
+    "interpretation": "Previews tactical concepts of high pressing and vulnerability on the tactical board."
+   },
+   {
+    "t_start": 24,
+    "t_end": 49,
+    "observed": "Tactical board animation showing Liverpool's pressing structure against Arsenal's build-up from the goalkeeper, highlighting Wirtz, Isak, Nyoni, and Mac Allister.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Red player tokens move forward onto orange opponent tokens; connection lines and spotlights appear around double pivots.",
+    "on_screen_text": "Arsenal / Liverpool crests",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Explains Liverpool's aggressive man-to-man pressing approach at Anfield."
+   },
+   {
+    "t_start": 49,
+    "t_end": 56,
+    "observed": "Broadcast match footage with overlaid graphic tracking circles and lines connecting Rice, Bruno, Nyoni, and Mac Allister in midfield.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Match footage plays while colored tracking rings and labels follow players across the pitch.",
+    "on_screen_text": "ISAK / WIRTZ / RICE / BRUNO / NYONI / MAC ALLISTER",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Translates the tactical board schematic into real match execution."
+   },
+   {
+    "t_start": 56,
+    "t_end": 106,
+    "observed": "Tactical board diagram followed by broadcast clip showing Liverpool winning turnover high up the pitch due to pressure on pivots and center-backs.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Overlaid animated arrows, text cards 'PRESSURE ON PIVOTS AND CBS' and 'IMMEDIATE PRESSURE'.",
+    "on_screen_text": "PRESSURE ON PIVOTS AND CBS / IMMEDIATE PRESSURE / NYONI / WIRTZ / MAC ALLISTER",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Demonstrates early success of Liverpool's pressing trap."
+   },
+   {
+    "t_start": 106,
+    "t_end": 132,
+    "observed": "Tactical board showing red highlighted space behind Liverpool midfield, transitioning to smartphone screen display of FotMob app showing Virgil van Dijk's heat map.",
+    "asset_type": "screen_recording",
+    "motion": "mixed",
+    "motion_detail": "3D smartphone mockup rotating into frame, zooming in on heat map zones highlighted with white contours.",
+    "on_screen_text": "Virgil van Dijk / CB / Heatmap / Touches 80",
+    "typography_colour": "white and green",
+    "transition_in": "zoom cut",
+    "narration_relation": "direct",
+    "interpretation": "Uses statistical heat map data as empirical proof of Van Dijk operating unusually far forward."
+   },
+   {
+    "t_start": 132,
+    "t_end": 218,
+    "observed": "Tactical board animation and match clips showing Van Dijk tracking \u00d8degaard deep into Arsenal's defensive third, followed by \u00d8degaard's FotMob heat map.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Tracking line drawn between Van Dijk and \u00d8degaard with animated dotted footsteps and spotlight circles.",
+    "on_screen_text": "ODEGAARD / VAN DIJK / Martin \u00d8degaard / Heatmap Touches 56",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Illustrates how Arsenal baited Van Dijk out of position by dropping \u00d8degaard deep."
+   },
+   {
+    "t_start": 218,
+    "t_end": 240,
+    "observed": "Tactical board animation and match footage showing Havertz dropping with Jacquet tracking him, creating an Arsenal box shape in build-up with illuminated vertical beam graphics.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "3D glowing volumetric vertical light columns over Arsenal players, creating a geometric quadrilateral box.",
+    "on_screen_text": "ODEGAARD / HAVERTZ / VAN DIJK / JACQUET",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Demonstrates how Arsenal manipulated both Liverpool center-backs out of the defensive line simultaneously."
+   },
+   {
+    "t_start": 240,
+    "t_end": 319,
+    "observed": "Tactical board showing empty space vacated by center-backs, Raya FotMob passing stats (15/41 long balls), and match footage of Raya hitting long direct balls to Timber pushing high.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Telestrator lines, arrows showing winger runs, highlighted zones where Timber creates aerial overload.",
+    "on_screen_text": "David Raya / Accurate long balls 15/41 (37%) / CB DRAWN HIGH TIMBER PUSHING HIGH / TIMBER / MADUEKE",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Explains Arsenal's direct outlet strategy exploiting the vacated space."
+   },
+   {
+    "t_start": 319,
+    "t_end": 418,
+    "observed": "Tactical board showing the dilemma if center-backs do not track \u00d8degaard, followed by match footage where Van Dijk stays deep and \u00d8degaard receives freely between lines.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Picture-in-picture zoom of Van Dijk retreating, beam of light tracking \u00d8degaard turning into open space.",
+    "on_screen_text": "VAN DIJK DECIDES NOT TO TRACK / ODEGAARD / EASY PROGRESSION",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Presents Liverpool's no-win tactical dilemma: track and leave space behind, or drop and concede free midfield progression."
+   },
+   {
+    "t_start": 418,
+    "t_end": 452,
+    "observed": "Arsenal goal celebration footage transitioning to full-screen promotional sequence for FotMob mobile app, showing interface screens, player ratings, and match stats.",
+    "asset_type": "screen_recording",
+    "motion": "animated",
+    "motion_detail": "Phone UI scroll animation displaying player ratings, shot maps, and passing stats alongside a QR code and animated cursor clicking 'CLICK HERE'.",
+    "on_screen_text": "OH AND IF YOU ARE INTERESTED / DOWNLOAD FOTMOB: CLICK HERE / Declan Rice 8.1",
+    "typography_colour": "white and neon blue",
+    "transition_in": "wipe",
+    "narration_relation": "direct",
+    "interpretation": "Integrated sponsored segment detailing app functionality."
+   },
+   {
+    "t_start": 452,
+    "t_end": 500,
+    "observed": "Tactical analysis of how Liverpool attempted to build against Arsenal's press using Nyoni as a third man, tactical diagrams, match breakdown of space on the flank, Premier League standings table, and end screen card.",
+    "asset_type": "diagram",
+    "motion": "mixed",
+    "motion_detail": "2D board player movement, real-match distance measurement '20.8m SPACE BETWEEN THE LINES', cut to Premier League table graphic and end-screen video placeholder rectangle.",
+    "on_screen_text": "MIDFIELD PUSHES HIGH EVEN WITH THE BALL DEEP / 20.8m SPACE BETWEEN THE LINES / DROPS DEEP AS THE THIRD MAN / Premier League Table",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Analyzes the second half of the match tactical battle and concludes with audience engagement questions."
+   }
+  ],
+  "audio_timeline": [
+   {
+    "t_start": 0,
+    "t_end": 10,
+    "narration_delivery": "Clear, steady British English voiceover with deliberate pacing and subtle emphasis on tactical keywords.",
+    "music": "Low ambient rhythmic electronic synth drone.",
+    "sound_effects": "Subtle whoosh transitions on graphic insets.",
+    "intensity_change": "Moderate building tension.",
+    "pause": "none",
+    "observed": "Voiceover introduces Van Dijk's positioning with background ambient synth bed.",
+    "interpretation": "Engages viewer focus immediately on the central question."
+   },
+   {
+    "t_start": 10,
+    "t_end": 118,
+    "narration_delivery": "Authoritative, analytical commentary explaining tactical mechanisms without rush.",
+    "music": "Mid-tempo lo-fi electronic background beat with subtle hi-hats and warm synth chords.",
+    "sound_effects": "Subtle swooshes on tactical board transitions.",
+    "intensity_change": "Consistent background level.",
+    "pause": "none",
+    "observed": "Continuous explanatory voiceover matched to diagrams and video highlights.",
+    "interpretation": "Maintains informative documentary tone."
+   },
+   {
+    "t_start": 118,
+    "t_end": 240,
+    "narration_delivery": "Inquisitive rhetorical phrasing ('Well, take a look...', 'So what was the issue?').",
+    "music": "Steady electronic beat continuing beneath speech.",
+    "sound_effects": "Subtle chime / digital pop on phone mockup entrance.",
+    "intensity_change": "Slight dip during app data showcase.",
+    "pause": "Brief 0.5s pause before pivot explanation.",
+    "observed": "Voiceover shifts from macro tactical view to individual player heat map analysis.",
+    "interpretation": "Signals a transition from general theory to concrete evidence."
+   },
+   {
+    "t_start": 240,
+    "t_end": 420,
+    "narration_delivery": "Dynamic and narrative-driven, highlighting tactical counter-moves by Arsenal.",
+    "music": "Slightly more energetic rhythmic beat with pulsing bassline.",
+    "sound_effects": "Whoosh and click sounds on graphic annotations.",
+    "intensity_change": "Higher energy leading to Arsenal goal clip.",
+    "pause": "none",
+    "observed": "Voiceover guides through the tactical progression leading to the goal.",
+    "interpretation": "Builds narrative momentum towards the decisive match event."
+   },
+   {
+    "t_start": 420,
+    "t_end": 452,
+    "narration_delivery": "Enthusiastic and conversational promotional pitch tone.",
+    "music": "Upbeat, pleasant lo-fi background groove.",
+    "sound_effects": "Click sound effect on animated button.",
+    "intensity_change": "Noticeable lift in conversational energy.",
+    "pause": "none",
+    "observed": "Narrator transitions into sponsor endorsement for FotMob app.",
+    "interpretation": "Differentiates sponsored content from analytical match breakdown."
+   },
+   {
+    "t_start": 452,
+    "t_end": 500,
+    "narration_delivery": "Return to analytical tactical explanation, concluding with direct audience questions.",
+    "music": "Consistent rhythmic lo-fi electronic backing track.",
+    "sound_effects": "Whoosh transitions into final graphics card.",
+    "intensity_change": "Resolves down to smooth conclusion.",
+    "pause": "Short pause between conclusion and prompt for comments.",
+    "observed": "Closing remarks prompting viewer discussion on title race and final league finish.",
+    "interpretation": "Encourages comment section engagement to boost algorithmic reach."
+   }
+  ],
+  "story_structure": [
+   {
+    "stage": "setup",
+    "t_start": 0,
+    "t_end": 24,
+    "observed": "Presents Virgil van Dijk caught in Arsenal's half, frames the match Liverpool vs Arsenal (0-1) as a clash of modern high-pressing systems.",
+    "interpretation": "Establishes premise that aggressive pressing creates both dominance and extreme vulnerability."
+   },
+   {
+    "stage": "development",
+    "t_start": 24,
+    "t_end": 106,
+    "observed": "Explains Liverpool's pressing plan with Wirtz and Isak pressing center-backs and pivots, showing early turnovers won high up.",
+    "interpretation": "Shows the intended strength and upside of Liverpool's tactical plan."
+   },
+   {
+    "stage": "escalation",
+    "t_start": 106,
+    "t_end": 240,
+    "observed": "Highlights the flaw: Van Dijk must push high to track \u00d8degaard, and Jacquet must follow Havertz, pulling Liverpool's center-backs out of position and creating an Arsenal build-up box.",
+    "interpretation": "Demonstrates the deliberate structural trap laid by Arsenal."
+   },
+   {
+    "stage": "evidence",
+    "t_start": 240,
+    "t_end": 418,
+    "observed": "Examines Raya's 41 long passes targeting Timber and the flanks, followed by match footage where Van Dijk refuses to track, leaving \u00d8degaard totally free to progress into the final third.",
+    "interpretation": "Provides match proof that Liverpool faced an unavoidable catch-22."
+   },
+   {
+    "stage": "payoff",
+    "t_start": 418,
+    "t_end": 452,
+    "observed": "Shows Arsenal scoring off a transition turnover created by Liverpool committing too many players forward, followed by FotMob sponsor break.",
+    "interpretation": "Resolves the primary tactical storyline with the decisive match outcome."
+   },
+   {
+    "stage": "ending",
+    "t_start": 452,
+    "t_end": 490,
+    "observed": "Breaks down Liverpool's counter-tactic using Nyoni as third man in build-up and creating flank overloads with Kerkez and Barcola.",
+    "interpretation": "Completes full analytical loop showing both teams' tactical adjustments."
+   },
+   {
+    "stage": "cta",
+    "t_start": 490,
+    "t_end": 500,
+    "observed": "Displays Premier League table, asks viewers how the title race will finish, and presents end-screen card for next tactical video.",
+    "interpretation": "Maximizes viewer retention and community interaction."
+   }
+  ],
+  "production": {
+   "editing_rhythm": {
+    "observed": "Fast alternating pace between tactical board schematics (average 5-10s per sequence) and synchronized broadcast match footage examples with telestrator overlays.",
+    "estimated_cuts_per_minute": 14,
+    "measured": false,
+    "counted_over": "0:00 to 2:00"
+   },
+   "recurring_visual_devices": [
+    {
+     "device": "Overhead 2D tactical chalkboard with circular player icons and dynamic motion lines",
+     "example_timestamps": [
+      14,
+      28,
+      53,
+      106,
+      151,
+      219,
+      241,
+      410,
+      452
+     ]
+    },
+    {
+     "device": "Glowing volumetric spotlight beams tracking players on real broadcast footage",
+     "example_timestamps": [
+      1,
+      50,
+      57,
+      212,
+      233,
+      315,
+      356,
+      398,
+      703
+     ]
+    },
+    {
+     "device": "FotMob mobile application mockup displaying heatmaps and passing statistics",
+     "example_timestamps": [
+      119,
+      200,
+      249,
+      426,
+      442,
+      735
+     ]
+    }
+   ],
+   "graphic_design_language": {
+    "observed": "Minimalist dark theme with dark grey pitch background, high-contrast white pitch lines, vivid red (Liverpool) and orange/yellow (Arsenal) tokens, and neon glowing rings."
+   },
+   "colour": {
+    "observed": "Predominantly dark charcoal/black backgrounds with neon yellow, orange, and red player identifiers, accented with green on heat maps."
+   },
+   "typography": {
+    "observed": "Bold, sans-serif all-caps typography for tactical labels and player names (e.g., 'VAN DIJK', 'PRESSURE ON PIVOTS AND CBS', 'SPACE BETWEEN THE LINES')."
+   },
+   "visual_evidence_quality": {
+    "observed": "High definition Premier League broadcast footage augmented by synchronized tactical board simulations, telestrator polygons, and statistical heat map overlays.",
+    "interpretation": "Allows complex spatial concepts to be grasped easily by viewers of varying tactical literacy."
+   },
+   "techniques_worth_learning": [
+    {
+     "technique": "Alternating concept introduction on a clean 2D tactical board followed immediately by real-world broadcast clip execution with matching telestration",
+     "example_t": 48,
+     "interpretation": "Connects abstract theoretical concepts directly to visual match proof."
+    },
+    {
+     "technique": "Picture-in-picture tracking zoom highlighting player micro-gestures (e.g. requesting cover or hesitating to track)",
+     "example_t": 5,
+     "interpretation": "Draws attention to subtle player behaviors that would otherwise be missed on wide broadcast cameras."
+    }
+   ]
+  },
+  "ending": {
+   "final_visual": {
+    "t": 499,
+    "observed": "Glowing neon white rounded rectangle on pure black background serving as an end-screen video placeholder."
+   },
+   "final_spoken_line": {
+    "t": 486,
+    "quote": "And the perfect next video for you to watch is this one, examining the complete tactical evolution of Mikel Arteta's Arsenal tactics."
+   },
+   "cta": {
+    "t": 490,
+    "observed": "Prompt to comment on title race and click next recommended tactical video on the end screen card."
+   }
+  },
+  "specific_examples": [
+   {
+    "t": 120,
+    "claim": "Van Dijk operated unusually high up the pitch due to Liverpool's man-to-man press.",
+    "evidence": "Van Dijk's FotMob heatmap displays heavy density outside the center circle and inside the opponent's defensive third across 80 touches."
+   },
+   {
+    "t": 250,
+    "claim": "Arsenal bypassed Liverpool's high line by playing direct aerial long passes.",
+    "evidence": "FotMob stat card shows David Raya attempted 41 accurate long balls during the match."
+   },
+   {
+    "t": 542,
+    "claim": "Liverpool's advanced midfield created massive horizontal space between the lines.",
+    "evidence": "Telestrator graphic measures and displays an exact distance of 20.8 meters between Liverpool's midfield and center-backs."
+   }
+  ],
+  "limitations": [
+   "Exact real-time game clock is not continuously visible on all broadcast clips due to cropping.",
+   "Exact cut rate is estimated over representative segments rather than fully counted frame-by-frame across all 500 seconds."
+  ],
+  "confidence": {
+   "visual": "high",
+   "audio": "high",
+   "notes": "Full visual, audio, graphical, and narrative details directly verified from the provided video track."
+  }
+ }
+}

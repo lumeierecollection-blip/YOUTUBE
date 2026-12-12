@@ -1,0 +1,538 @@
+{
+ "video_id": "h5zkzon0gM4",
+ "url": "https://www.youtube.com/watch?v=h5zkzon0gM4",
+ "channel_key": "ai-tested",
+ "reference_channel": "AI Search",
+ "media_resolution": "default",
+ "analysis_date": "2026-12-12",
+ "label": "AI VIDEO+AUDIO ANALYSIS (Gemini); not human viewing or listening",
+ "attempts": [
+  {
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 503,
+   "seconds": 8.4,
+   "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+  },
+  {
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 200,
+   "seconds": 273.1,
+   "error": ""
+  }
+ ],
+ "status": "OK",
+ "model": "gemini-3.8-flash",
+ "usage": {
+  "promptTokenCount": 79910,
+  "candidatesTokenCount": 7029,
+  "totalTokenCount": 87935,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 79073
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 837
+   }
+  ],
+  "thoughtsTokenCount": 996,
+  "serviceTier": "standard"
+ },
+ "finish_reason": "STOP",
+ "analysis": {
+  "video": {
+   "title_as_shown": "NOT OBSERVED",
+   "duration_seconds_perceived": 869,
+   "language": "en"
+  },
+  "opening": {
+   "first_visual": {
+    "t": 0,
+    "observed": "Gameplay footage of Super Mario running inside the beach landing level of Halo: Combat Evolved alongside UNSC Marines."
+   },
+   "first_spoken_line": {
+    "t": 0,
+    "quote": "Folks, this is pretty crazy."
+   },
+   "first_major_edit_or_transition": {
+    "t": 3,
+    "observed": "Hard cut from Halo/Mario gameplay to Steve from Minecraft jumping in Super Mario Galaxy."
+   },
+   "hook_mechanism": {
+    "observed": "Rapid montage of surreal video game mashups with badges like 'Black Ops x Elden Ring', 'Minecraft x GTA V', and 'Halo x MW2' paired with urgent narration about AI disrupting gaming.",
+    "interpretation": "Catches gamer curiosity immediately by demonstrating visually shocking, impossible game mashups that viewer intuition recognizes as traditionally requiring months of modding."
+   },
+   "promise_to_viewer": {
+    "interpretation": "The video promises to reveal how modern AI reverse-engineers game binaries, how viewers can do it themselves, and the wider economic consequences for software."
+   }
+  },
+  "visual_timeline": [
+   {
+    "t_start": 0,
+    "t_end": 37,
+    "observed": "Rapid montage of various game mashups: Super Mario in Halo, Steve in Mario Galaxy, Call of Duty HUD in Elden Ring, Minecraft bow and diamond sword in GTA V, Spider-Man swinging in Batman Arkham Knight, Mario fighting Margit in Elden Ring, Mirror's Edge parkour in Skyrim, and Animal Crossing third-person running.",
+    "asset_type": "footage",
+    "motion": "animated",
+    "motion_detail": "Gameplay capture clips cut together rapidly with small pop-up labels indicating game crossover titles.",
+    "on_screen_text": "Black Ops x Elden Ring; Minecraft x GTA V; Black Ops x Minecraft; Minecraft x Elden Ring; Halo x MW2; Portal x Half-Life 2; Mario 64 x Elden Ring",
+    "typography_colour": "white with dark grey rounded badge containers",
+    "transition_in": "none",
+    "narration_relation": "direct illustration of spoken examples of AI game mashups",
+    "interpretation": "Establishes visual evidence of the phenomenon before explaining the technical underpinnings."
+   },
+   {
+    "t_start": 37,
+    "t_end": 53,
+    "observed": "First-person gameplay of Minecraft climbing combined with parkour mechanics, cutting to conceptual mockups of AI software (CafeAI UI, spreadsheet dashboards).",
+    "asset_type": "screen_recording",
+    "motion": "animated",
+    "motion_detail": "Fast gameplay perspective switching to smooth animated marketing interface captures.",
+    "on_screen_text": "CafeAI Announcement; Sales Dashboard; Introducing CafeAI",
+    "typography_colour": "black and green on white UI",
+    "transition_in": "cut",
+    "narration_relation": "supports argument that the tech impacts software broadly beyond gaming",
+    "interpretation": "Expands the scope from fun game mods to enterprise software implications."
+   },
+   {
+    "t_start": 53,
+    "t_end": 124,
+    "observed": "Webpage interface showing 'OpenM' with cosmic spiral animation, 'GPT Astra', switching to a line graph benchmark titled 'SRE-Bench' comparing API cost vs success rate for GPT-6 Astra and GPT-5.6 Sol.",
+    "asset_type": "screen_recording",
+    "motion": "camera_move",
+    "motion_detail": "Cursor hovering and zooming into data point showing 'Model: GPT-6 Astra, Reasoning effort: Max, API cost (USD): $82.13, Success rate: 99.2%'.",
+    "on_screen_text": "OpenM GPT Astra; SRE-Bench API Cost; Success rate 99.2%",
+    "typography_colour": "white and light blue on dark background",
+    "transition_in": "cut",
+    "narration_relation": "illustrates the benchmark results discussed by narrator",
+    "interpretation": "Presents empirical benchmark evidence to justify claims of AI reverse-engineering breakthroughs."
+   },
+   {
+    "t_start": 124,
+    "t_end": 154,
+    "observed": "Diagram showing 'source code' (C++ style code snippet) pointing via arrow labeled 'compilation' to 'binary' (GTA V PS5 cover), followed by an analogy diagram with a chocolate cake recipe pointing to a chocolate cake photo.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Static black background with clean rounded cards fading or transitioning in sequence.",
+    "on_screen_text": "source code -> compilation -> binary; Recipe: Cake -> compilation -> binary",
+    "typography_colour": "white on black/grey",
+    "transition_in": "cut",
+    "narration_relation": "visual metaphor explaining how code turns into binaries",
+    "interpretation": "Simplifies technical software architecture concepts for a non-technical audience."
+   },
+   {
+    "t_start": 154,
+    "t_end": 211,
+    "observed": "Return to diagram with two-way compilation arrow highlighted, illustrating the historical gap between binary and source code.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Highlighting oval pulses around the arrow connecting source code and binary.",
+    "on_screen_text": "source code compilation binary",
+    "typography_colour": "white and cyan on black",
+    "transition_in": "cut",
+    "narration_relation": "narrator explains proprietary software security barrier",
+    "interpretation": "Clarifies why reverse-engineering compiled binaries was historically prohibitively difficult."
+   },
+   {
+    "t_start": 211,
+    "t_end": 240,
+    "observed": "SRE-bench chart reappears with 99.2% circled, followed by Anthropic-style Claude Opus 5.5 release page, Super Smash Bros 64 gameplay (Pikachu vs Link), and GitHub repositories for decompilations.",
+    "asset_type": "screen_recording",
+    "motion": "camera_move",
+    "motion_detail": "Scrolling down GitHub readmes for Super Smash Bros Melee, Mario Kart 64, Halo 1, Fire Emblem.",
+    "on_screen_text": "Claude Opus 5.5; Super Smash Bros Melee; Mario Kart 64; Halo 1 decompilation; Fire Emblem: Seima no Kouseki",
+    "typography_colour": "white, green, blue on dark background",
+    "transition_in": "cut",
+    "narration_relation": "enumerates actual games decompiled with AI assistance",
+    "interpretation": "Demonstrates tangible real-world projects already achieving full decompilation."
+   },
+   {
+    "t_start": 240,
+    "t_end": 319,
+    "observed": "Mario Kart 8 Deluxe gameplay, Halo Mario mod, grid of Adobe application icons, Microsoft 365 webpage, Windows 11 download page, Microsoft Office icons, and stock price chart for Adobe (ADBE) overlaid with 'This is fine' dog meme.",
+    "asset_type": "screen_recording",
+    "motion": "mixed",
+    "motion_detail": "Gameplay cuts mixed with corporate website scrolls and animated stock ticker overlay with animated meme.",
+    "on_screen_text": "Download Windows 11; ADBE Inc. - 1D - NASDAQ; THIS IS FINE",
+    "typography_colour": "multi-colour brand icons and white meme text",
+    "transition_in": "cut",
+    "narration_relation": "discusses financial/SaaS vulnerability to AI decompilation",
+    "interpretation": "Humorously highlights the threat to proprietary SaaS business models."
+   },
+   {
+    "t_start": 319,
+    "t_end": 336,
+    "observed": "The Office meme clip of Steve Carell (Michael Scott) saying 'don't you dare' over Adobe icons, transitioning back to Mario Halo gameplay.",
+    "asset_type": "footage",
+    "motion": "animated",
+    "motion_detail": "Video clip embedded inside center frame over darkened Adobe logos.",
+    "on_screen_text": "don't you dare",
+    "typography_colour": "white with black outline",
+    "transition_in": "cut",
+    "narration_relation": "serves as legal disclaimer about cracking commercial software",
+    "interpretation": "Uses popular culture meme to pivot away from illegal software cracking to gaming mods."
+   },
+   {
+    "t_start": 336,
+    "t_end": 424,
+    "observed": "Text card 'pass through mod', followed by Minecraft/GTA V mashup clips, system flow diagram ('Minecraft' -> 'AI Mod/Bridge' -> 'GTA'), diagram showing TNT explosion translated to GTA explosion.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Step-by-step block diagram animated with arrows showing translation between Minecraft and GTA.",
+    "on_screen_text": "pass through mod; Minecraft -> AI Mod/Bridge -> GTA; TNT explodes -> Translate action + position -> AI bridge translates explosion -> GTA applies explosion",
+    "typography_colour": "white on black background",
+    "transition_in": "cut",
+    "narration_relation": "breaks down technical mechanism of pass-through bridge modding",
+    "interpretation": "Visual architecture explanation makes abstract multi-process linking clear."
+   },
+   {
+    "t_start": 424,
+    "t_end": 446,
+    "observed": "Spider-Man model gliding and swinging around Gotham City in Batman: Arkham Knight.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Third-person game camera following Spider-Man swinging from buildings at night.",
+    "on_screen_text": "OCCUPY GOTHAM; Ryker Heights; Founders Island",
+    "typography_colour": "white and orange game HUD",
+    "transition_in": "cut",
+    "narration_relation": "illustrates pass-through limitations like collision and physics glitches",
+    "interpretation": "Shows both the cool aesthetic and the imperfect nature of pass-through mods."
+   },
+   {
+    "t_start": 446,
+    "t_end": 536,
+    "observed": "GitHub repository page for 'universal-modder', scrolling to 'Pattern 2: passthrough (two games at once)', switching to coding agent prompt UI with GPT-6.1 Sol High selected, then GitHub page for 'REA: Reverse Engineer Anything'.",
+    "asset_type": "screen_recording",
+    "motion": "camera_move",
+    "motion_detail": "Browser scrolling through documentation, typing prompt in agent interface, highlighting MCP tool integrations.",
+    "on_screen_text": "universal-modder; Mashups: putting one game inside another; Pattern 2: passthrough; What should we build?; REA: Reverse Engineer Anything",
+    "typography_colour": "white, green, blue on dark background",
+    "transition_in": "cut",
+    "narration_relation": "provides actionable tools and GitHub links for the viewer",
+    "interpretation": "Gives practical tutorial-style steps for viewer implementation."
+   },
+   {
+    "t_start": 536,
+    "t_end": 622,
+    "observed": "Modern Warfare 2 soldier skateboarding in Favela/Terminal maps, World of Warcraft character riding a skateboard through Elwynn Forest, GitHub page for 'Ghidra MCP Server', Rust programming language homepage.",
+    "asset_type": "mixed",
+    "motion": "mixed",
+    "motion_detail": "Skateboarding game mechanics mapped to FPS/MMO character models, transitioning to repo documentation.",
+    "on_screen_text": "Ghidra MCP Server; Rust A language empowering everyone to build reliable and efficient software",
+    "typography_colour": "white and green branding",
+    "transition_in": "cut",
+    "narration_relation": "introduces second approach: rewriting games in Rust using AI and Ghidra",
+    "interpretation": "Outlines complete game engine recreation as a more robust alternative to bridge mods."
+   },
+   {
+    "t_start": 622,
+    "t_end": 747,
+    "observed": "Commercial segment for Runway AI: video generations of sneakers in water, cosmetics ads, matcha commercial project timeline, model selection menus ('GPT Image 2.5 Flare', 'Kling O3 Pro', 'Aleph 2.0'), prompt text input ('Make it snowing heavily'), workflow node canvas, QR code with promo discount.",
+    "asset_type": "screen_recording",
+    "motion": "mixed",
+    "motion_detail": "Slick promotional video demonstrations, software interface recordings, workflow canvas panning.",
+    "on_screen_text": "runway; Introducing CafeAI; AURA Matcha Commercial; Make it snowing heavily; MKTG50 for 50% off the 1st month",
+    "typography_colour": "white on black with brand accents",
+    "transition_in": "cut",
+    "narration_relation": "sponsored integration detailing Runway AI's creative generative capabilities",
+    "interpretation": "Sponsorship integration connecting AI video creation to the broader theme of AI generation."
+   },
+   {
+    "t_start": 747,
+    "t_end": 815,
+    "observed": "Call of Duty skateboarding gameplay, Call of Duty MW2 sniper shooting Minecraft sheep and creepers from a blocky treehouse, AC-130 thermal screen in Minecraft landscape.",
+    "asset_type": "footage",
+    "motion": "animated",
+    "motion_detail": "FPS sniper scope view tracking Minecraft voxel animals with realistic gun recoil and military HUD.",
+    "on_screen_text": "Minecraft x Skate 3 x MW2; AC130 HUD markers",
+    "typography_colour": "white and green HUD typography",
+    "transition_in": "cut",
+    "narration_relation": "exemplifies total game recreation combining MW2 weapons and Minecraft environment",
+    "interpretation": "Highlights how rewriting code allows seamless mechanical and visual fusion."
+   },
+   {
+    "t_start": 815,
+    "t_end": 855,
+    "observed": "GitHub pages for decompilation tools: 'Ghidra MCP Server', 'Hex-Rays IDA MCP', 'ILSpy', 'Cpp2IL', gameplay of God of War Sons of Sparta on PC, Super Mario Galaxy VR Settings menu in Meta Quest, Mario Kart 64 in VR, PS5 controller connecting to PC ('AnyPS5', 'PortPS5', 'DeadCells-PS5 Native').",
+    "asset_type": "screen_recording",
+    "motion": "camera_move",
+    "motion_detail": "Fast scrolling through GitHub repositories and demonstrating game emulation / porting in action.",
+    "on_screen_text": "Ghidra MCP Server; Hex-Rays IDA MCP; ILSpy; Cpp2IL; VR SETTINGS; Good Egg Galaxy; Dino Piranha; PortPS5; AnyPS5",
+    "typography_colour": "white, blue, green on dark UI",
+    "transition_in": "cut",
+    "narration_relation": "shows tools for .NET, Unity, VR conversion, and PS5 PC native ports",
+    "interpretation": "Reveals the variety of specialized tools enabling cross-platform AI porting."
+   },
+   {
+    "t_start": 855,
+    "t_end": 869,
+    "observed": "AI Search newsletter homepage scrolling through articles with thumbnails ('Stable Hair Swapper', 'Robots learn by watching online videos'), cursor clicks blue 'Subscribe' button on white and blue card.",
+    "asset_type": "screen_recording",
+    "motion": "camera_move",
+    "motion_detail": "Vertical scroll through web newsletter archive ending on subscription box click.",
+    "on_screen_text": "AI Search; Welcome to the AI Search newsletter; Subscribe",
+    "typography_colour": "blue and black on white",
+    "transition_in": "cut",
+    "narration_relation": "final call-to-action to subscribe to the free AI newsletter",
+    "interpretation": "Channel conversion funnel directing YouTube viewers into an email newsletter subscriber list."
+   }
+  ],
+  "audio_timeline": [
+   {
+    "t_start": 0,
+    "t_end": 37,
+    "narration_delivery": "energetic, conversational, astonished tone",
+    "music": "ambient electronic synth beat, mid-tempo",
+    "sound_effects": "in-game shooting, explosions, jumping sounds, sniper crack",
+    "intensity_change": "starts high with exciting hook",
+    "pause": "none",
+    "observed": "Voiceover introduces the premise while background game sound effects blend under rhythmic modern synth music.",
+    "interpretation": "Creates high engagement through fast auditory and visual pacing."
+   },
+   {
+    "t_start": 37,
+    "t_end": 124,
+    "narration_delivery": "informative, analytical, measured expository delivery",
+    "music": "subtle, low-frequency atmospheric tech synth pulse",
+    "sound_effects": "subtle mouse clicks and UI swooshes",
+    "intensity_change": "drops slightly into educational mode",
+    "pause": "brief pause at 00:53 before 'Let's jump right in.'",
+    "observed": "Narrator shifts to breaking down technical benchmark scores and model capabilities.",
+    "interpretation": "Signals to the viewer that serious technical analysis is beginning."
+   },
+   {
+    "t_start": 124,
+    "t_end": 211,
+    "narration_delivery": "didactic, patient, explanatory tone using analogies",
+    "music": "light rhythmic background synth with steady bassline",
+    "sound_effects": "none",
+    "intensity_change": "steady and calm",
+    "pause": "none",
+    "observed": "Narrator uses the baking cake analogy to explain source code versus compiled binaries.",
+    "interpretation": "Maintains comprehension for viewers who lack computer science backgrounds."
+   },
+   {
+    "t_start": 211,
+    "t_end": 320,
+    "narration_delivery": "enthusiastic and slightly provocative, especially during SaaS stock comments",
+    "music": "uptempo synth pulse continues",
+    "sound_effects": "in-game Mario Kart drifting sound, smash announcer 'GO!'",
+    "intensity_change": "rises as industry disruption is discussed",
+    "pause": "micro-pause before 'Now is probably a good time to sell...'",
+    "observed": "Vocal inflections introduce humor and drama around SaaS software vulnerability.",
+    "interpretation": "Adds entertainment value and relatable finance/tech humor."
+   },
+   {
+    "t_start": 320,
+    "t_end": 336,
+    "narration_delivery": "humorous, cautionary disclaimer tone",
+    "music": "briefly lowers under dialogue audio",
+    "sound_effects": "The Office TV clip audio: 'don't you dare'",
+    "intensity_change": "comedic dip",
+    "pause": "pause for meme quote delivery",
+    "observed": "Steve Carell's voice clip interrupts the presenter's voiceover.",
+    "interpretation": "Breaks lecture monotony with a well-known meme trope."
+   },
+   {
+    "t_start": 336,
+    "t_end": 622,
+    "narration_delivery": "structured tutorial-style explanation, clear and authoritative",
+    "music": "consistent tech-documentary pulsing electronic bed",
+    "sound_effects": "Minecraft block place, explosion SFX, Spider-Man web zip",
+    "intensity_change": "steady informational flow",
+    "pause": "none",
+    "observed": "Narrator walks through Method 1 (pass-through mod) and Method 2 (engine rewrite in Rust).",
+    "interpretation": "Establishes structured taxonomy for viewers trying to understand technical options."
+   },
+   {
+    "t_start": 622,
+    "t_end": 747,
+    "narration_delivery": "enthusiastic commercial read, clear product endorsement tone",
+    "music": "upbeat, polished commercial electronic beat with brighter treble",
+    "sound_effects": "matcha whisking, water pouring, video generator UI click SFX",
+    "intensity_change": "commercial lift in audio brightness",
+    "pause": "none",
+    "observed": "Narrator pitches Runway AI platform, mentioning promo code MKTG50.",
+    "interpretation": "Seamless transition into sponsor ad integration."
+   },
+   {
+    "t_start": 747,
+    "t_end": 855,
+    "narration_delivery": "fast-paced, detailed breakdown of specific tools and porting methods",
+    "music": "resumes energetic documentary synth groove",
+    "sound_effects": "sniper rifle gunshot, grenade launcher explosion, VR menu select click",
+    "intensity_change": "high energy and fast information density",
+    "pause": "none",
+    "observed": "Narrator details advanced decompilation and cross-platform porting to VR and PC.",
+    "interpretation": "Delivers the technical payoff of the video."
+   },
+   {
+    "t_start": 855,
+    "t_end": 869,
+    "narration_delivery": "warm, friendly outro call-to-action",
+    "music": "synth music gradually fades down toward the end",
+    "sound_effects": "mouse click sound on 'Subscribe'",
+    "intensity_change": "descending resolution",
+    "pause": "short pause before final signoff",
+    "observed": "Narrator wraps up the video asking viewer opinions and directing to newsletter.",
+    "interpretation": "Standard YouTube closing retention and subscriber conversion sequence."
+   }
+  ],
+  "story_structure": [
+   {
+    "stage": "setup",
+    "t_start": 0,
+    "t_end": 53,
+    "observed": "Montage of incredible game mashups (Mario in Halo, Steve in GTA, Spider-Man in Batman) introducing the premise that AI is revolutionizing software and game development.",
+    "interpretation": "Hooks the audience with sensational visual proof before raising the question of how it is done."
+   },
+   {
+    "stage": "development",
+    "t_start": 53,
+    "t_end": 211,
+    "observed": "Explanation of the foundational breakthrough: SRE-Bench benchmark and how AI bridges the gap between binary machine code and human-readable source code using the cake recipe metaphor.",
+    "interpretation": "Builds technical credibility and educates the viewer on the core computer science concepts."
+   },
+   {
+    "stage": "escalation",
+    "t_start": 211,
+    "t_end": 336,
+    "observed": "Discussion of existing decompilations (Melee, Halo, Mario Kart) followed by the broader disruption to proprietary SaaS software (Adobe, Microsoft Office), concluding with legal warnings and meme.",
+    "interpretation": "Escalates stakes from hobbyist gaming modding to multi-billion-dollar enterprise software threats."
+   },
+   {
+    "stage": "evidence",
+    "t_start": 336,
+    "t_end": 622,
+    "observed": "Detailed walkthrough of Method 1: Pass-Through Mods using AI bridges (universal-modder, REA GitHub repositories) and practical demonstrations.",
+    "interpretation": "Supplies practical evidence and actionable guides for users interested in trying it."
+   },
+   {
+    "stage": "payoff",
+    "t_start": 747,
+    "t_end": 855,
+    "observed": "Breakdown of Method 2 (Engine rewrites in Rust, Ghidra MCP server, ILSpy, Cpp2IL) and cross-platform ports (PC to VR, PS5 native to PC).",
+    "interpretation": "Delivers full technical depth, demonstrating advanced applications like VR conversions and console-to-PC native execution."
+   },
+   {
+    "stage": "cta",
+    "t_start": 855,
+    "t_end": 869,
+    "observed": "Narrator asks audience questions about legal implications, requests comments, and promotes AI Search newsletter on screen.",
+    "interpretation": "Drives community engagement and newsletter subscriber acquisition."
+   }
+  ],
+  "production": {
+   "editing_rhythm": {
+    "observed": "Very rapid pacing in the opening montage (cuts every 1-3 seconds), settling to 4-8 second intervals during diagrams and technical explanations, with constant visual motion.",
+    "estimated_cuts_per_minute": 16,
+    "measured": false,
+    "counted_over": "00:00 to 02:00"
+   },
+   "recurring_visual_devices": [
+    {
+     "device": "Game crossover pill badge overlay in top right corner",
+     "example_timestamps": [
+      6,
+      8,
+      10,
+      12,
+      1036
+     ]
+    },
+    {
+     "device": "Black-background schematic flow diagrams with rounded boxes and arrows",
+     "example_timestamps": [
+      134,
+      147,
+      350,
+      400
+     ]
+    },
+    {
+     "device": "GitHub README scrolling capture with highlighted sections",
+     "example_timestamps": [
+      233,
+      447,
+      522,
+      557,
+      817,
+      843
+     ]
+    }
+   ],
+   "graphic_design_language": {
+    "observed": "Dark mode aesthetic, minimalist rounded vector cards, clean white typography, high contrast screenshots of GitHub and terminal tools."
+   },
+   "colour": {
+    "observed": "Predominantly deep black and dark slate grey backgrounds with neon cyan, emerald green, and white graphic accents."
+   },
+   "typography": {
+    "observed": "Clean geometric sans-serif typeface used for all diagram titles, captions, and on-screen callouts."
+   },
+   "visual_evidence_quality": {
+    "observed": "Direct high-resolution 60fps screen recordings of functional gameplay mods alongside live GitHub repositories.",
+    "interpretation": "Strongly substantiates claims by showing real repository URLs, live code trees, and gameplay rather than conceptual mockups."
+   },
+   "techniques_worth_learning": [
+    {
+     "technique": "Dual-game bridge diagram with simultaneous action-translation illustration",
+     "example_t": 354,
+     "interpretation": "Breaks down an abstract multi-engine architecture into easily understandable sequential cause-and-effect stages."
+    },
+    {
+     "technique": "Recipe and cake metaphor for source code compilation",
+     "example_t": 147,
+     "interpretation": "Instantly demystifies the one-way nature of binary compilation for lay viewers."
+    }
+   ]
+  },
+  "ending": {
+   "final_visual": {
+    "t": 869,
+    "observed": "AI Search newsletter website showing articles and the subscribe button being clicked with the cursor."
+   },
+   "final_spoken_line": {
+    "t": 866,
+    "quote": "Thanks for watching and I'll see you in the next one."
+   },
+   "cta": {
+    "t": 855,
+    "observed": "Verbal request to comment opinions below, like, share, subscribe, and sign up for the free weekly AI Search newsletter linked in description."
+   }
+  },
+  "specific_examples": [
+   {
+    "t": 111,
+    "claim": "GPT-6 Astra achieved over 99% success rate on the SRE-Bench benchmark.",
+    "evidence": "On-screen tooltip shows 'Model: GPT-6 Astra, Reasoning effort: Max, API cost (USD): $82.13, Success rate: 99.2%' on SRE-Bench chart."
+   },
+   {
+    "t": 234,
+    "claim": "AI has decompiled games like Super Smash Bros, Mario Kart 64, Halo 1, and Fire Emblem.",
+    "evidence": "GitHub repository pages are displayed showing decompilation projects matching those specific game titles."
+   },
+   {
+    "t": 502,
+    "claim": "Universal-modder repo provides a specific pattern for passthrough modding two games at once.",
+    "evidence": "On-screen markdown file 'SKILL.md' displays 'Pattern 2: passthrough (two games at once)' with architecture details."
+   },
+   {
+    "t": 951,
+    "claim": "PS5 games can run natively on Windows PC through projects enabled by AI.",
+    "evidence": "GitHub repositories 'SonsOfSparta-PS5 Native' and 'DeadCells-PS5 Native' are shown running under AnyPS5."
+   }
+  ],
+  "limitations": [
+   "Exact author/narrator identity is not displayed as a face cam or full on-screen name (only voiceover and AI Search channel branding).",
+   "Some benchmark references (e.g. GPT-6 Astra and Claude Opus 5.5 release dates in late 2026) appear to represent speculative, future-projected or synthetic scenario framing presented in the video's commentary."
+  ],
+  "confidence": {
+   "visual": "high",
+   "audio": "high",
+   "notes": "Video and audio tracks are clear and fully audible. Timestamps, text on screen, and speech quotes are directly documented from playback."
+  }
+ }
+}

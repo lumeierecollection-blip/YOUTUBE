@@ -1,0 +1,22 @@
+{
+ "video_id": "GAIcet1mQwg",
+ "model": "gemini-3.8-flash",
+ "result": "FAIL",
+ "failures": [
+  "FAIL: API usage shows VIDEO and AUDIO tokens ingested: {'VIDEO': 85445, 'TEXT': 837}"
+ ],
+ "checks": [
+  "ok: status OK",
+  "ok: visual_timeline entries: 19 (>=15)",
+  "ok: audio_timeline entries: 8 (>=8)",
+  "ok: duration 938.8",
+  "ok: timestamps beyond video end (+3s): 0",
+  "ok: visual entries have ordered numeric t_start/t_end",
+  "ok: visual timeline is chronological",
+  "ok: visual timeline covers >=80% of the video (ends 940s of 938.8s)",
+  "ok: audio timeline covers >=80% of the video",
+  "ok: opening and ending spoken lines quoted",
+  "ok: audio entries describe delivery/music/effects with substance",
+  "ok: thin visual observations: 0"
+ ]
+}
