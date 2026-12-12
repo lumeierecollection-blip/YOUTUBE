@@ -1,20 +1,21 @@
 {
  "video_id": "GAIcet1mQwg",
- "model": null,
- "result": "FAIL",
- "failures": [
-  "FAIL: status PARSE_FAILED",
-  "FAIL: visual_timeline entries: 0 (>= max(15, duration/30) = 31)",
-  "FAIL: audio_timeline entries: 0 (>= 10)",
-  "FAIL: opening and ending spoken lines quoted",
-  "FAIL: audio entries describe delivery/music/effects with substance",
-  "FAIL: video-input tokens 0 vs duration 938.8s (0.0/s; >=45/s expected with audio)"
- ],
+ "model": "gemini-3.8-flash",
+ "result": "PASS",
+ "failures": [],
  "checks": [
+  "ok: status OK",
   "ok: duration 938.8",
+  "ok: visual_timeline entries: 249 (>= max(15, duration/30) = 31)",
+  "ok: audio_timeline entries: 56 (>= 10)",
   "ok: timestamps beyond video end (+3s): 0",
   "ok: visual entries have ordered numeric t_start/t_end",
   "ok: visual timeline is chronological",
-  "ok: thin visual observations: 0"
+  "ok: visual timeline covers >=80% of the video (ends 939.0s of 938.8s)",
+  "ok: audio timeline covers >=80% of the video",
+  "ok: opening and ending spoken lines quoted",
+  "ok: audio entries describe delivery/music/effects with substance",
+  "ok: thin visual observations: 3",
+  "ok: video-input tokens 99095 vs duration 938.8s (105.6/s; >=45/s expected with audio)"
  ]
 }
