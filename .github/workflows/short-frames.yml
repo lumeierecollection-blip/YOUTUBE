@@ -3,6 +3,9 @@ name: short-frames
 # Read-only helper: downloads the finished SX Short of a given run, extracts a contact sheet + stills + ffprobe/loudness numbers,
 # and commits them to the SAME claude/** branch so the result can be inspected. Uploads nothing to YouTube. Inert on main.
 on:
+  push:
+    branches: ["claude/**"]
+    paths: ["docs/channel-studies/shorts/request.json"]
   workflow_dispatch:
     inputs:
       run: { description: "SX Shorts run id", required: true }
@@ -20,8 +23,9 @@ jobs:
       - name: Download the Short and extract evidence
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          D=docs/channel-studies/shorts/${{ inputs.slug }}; mkdir -p $D/frames /tmp/s
-          gh run download ${{ inputs.run }} -n "sx-short-${{ inputs.slug }}" -D /tmp/s
+          RUN=$(jq -r .run docs/channel-studies/shorts/request.json); SLUG=$(jq -r .slug docs/channel-studies/shorts/request.json)
+          D=docs/channel-studies/shorts/$SLUG; mkdir -p $D/frames /tmp/s
+          gh run download $RUN -n "sx-short-$SLUG" -D /tmp/s
           F=/tmp/s/short.mp4
           ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,r_frame_rate -of json $F > $D/ffprobe.json
           ffmpeg -hide_banner -nostats -i $F -af ebur128=peak=true -f null - 2>&1 | grep -A12 "Summary" > $D/loudness.txt || true
@@ -32,5 +36,5 @@ jobs:
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/channel-studies/shorts; git commit -qm "short-frames: evidence for ${{ inputs.slug }} (run ${{ inputs.run }})"
+          git add docs/channel-studies/shorts; git commit -qm "short-frames: evidence for $(jq -r .slug docs/channel-studies/shorts/request.json)"
           for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break || sleep 5; done
