@@ -1,0 +1,63 @@
+{
+  "topic_slug": "jared-kushner-simon-schuster-lawsuit-book",
+  "strongest_angle": "Examine Jared Kushner's December 2026 lawsuit against publisher Simon & Schuster over Matthew Cole's book Princes and Thieves.",
+  "key_facts": [
+    {
+      "fact": "On December 3, 2026, Jared Kushner filed a 71-page defamation complaint in the U.S. District Court for the Southern District of Florida against publisher Simon & Schuster and author Matthew Cole.",
+      "source_url": "https://apnews.com/article/jared-kushner-lawsuit-simon-schuster-8de40e05af35b9ff039470f8f1736544",
+      "source_name": "Associated Press",
+      "confidence": "high"
+    },
+    {
+      "fact": "The book Princes and Thieves, written by Matthew Cole and published by Simon & Schuster, details allegations that Jared Kushner used his role as a Middle East negotiator to enrich himself.",
+      "source_url": "https://apnews.com/article/jared-kushner-lawsuit-simon-schuster-8de40e05af35b9ff039470f8f1736544",
+      "source_name": "Associated Press",
+      "confidence": "high"
+    },
+    {
+      "fact": "In the legal complaint filed in federal district court in West Palm Beach, Jared Kushner's lawyer Joshua Dolan detailed claims that Kushner secured billions of dollars from foreign rulers.",
+      "source_url": "https://deadline.com/2026/12/jared-kushner-sues-simon-schuster-1237239909",
+      "source_name": "Deadline",
+      "confidence": "medium"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Complaint page count",
+      "value": 71,
+      "unit": "pages",
+      "source_url": "https://apnews.com/article/jared-kushner-lawsuit-simon-schuster-8de40e05af35b9ff039470f8f1736544"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Jared Kushner",
+      "kind": "person"
+    },
+    {
+      "name": "Simon & Schuster",
+      "kind": "organization"
+    },
+    {
+      "name": "Matthew Cole",
+      "kind": "person"
+    },
+    {
+      "name": "Princes and Thieves",
+      "kind": "object"
+    },
+    {
+      "name": "U.S. District Court for the Southern District of Florida",
+      "kind": "place"
+    },
+    {
+      "name": "Joshua Dolan",
+      "kind": "person"
+    },
+    {
+      "name": "West Palm Beach",
+      "kind": "place"
+    }
+  ]
+}
