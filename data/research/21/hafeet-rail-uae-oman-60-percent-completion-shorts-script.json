@@ -1,0 +1,80 @@
+{
+  "channel_id": "21",
+  "topic_slug": "hafeet-rail-uae-oman-60-percent-completion",
+  "format": "shorts",
+  "hook": "Building a $2.5 billion cross-border railway reached 60% completion across 238 kilometers.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "Building a $2.5 billion cross-border railway reached 60% completion across 238 kilometers.",
+      "visual_cue": "Aerial drone footage over the mountain railway track linking UAE and Oman under bright daylight.",
+      "sfx_cue": "Deep cinematic riser fading into low rumble.",
+      "b_roll": [
+        "Drone shot of railway tracks passing through desert mountain pass"
+      ],
+      "transition_out": "Quick whip pan right",
+      "text_overlay": {
+        "text": "HAFEET RAIL: 60% COMPLETE"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "Hafeet Rail completed 59 of 92 planned bridges. How fast will trains run along this 238-kilometer route?",
+      "visual_cue": "Wide shot of concrete railway bridge construction spanning across dry valley terrain, followed by heavy earthmoving machinery.",
+      "sfx_cue": "Heavy machinery engine hum and clinking metal.",
+      "b_roll": [
+        "Construction workers operating heavy excavators near Al Ain",
+        "Concrete railway bridge piers under construction"
+      ],
+      "transition_out": "Cross dissolve",
+      "text_overlay": {
+        "text": "59 OF 92 BRIDGES BUILT"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "But passenger trains will reach speeds up to 200 kilometers per hour across the border.",
+      "visual_cue": "High-speed modern passenger train silhouette speeding along newly laid steel track.",
+      "sfx_cue": "Fast whoosh of high-speed train passing camera.",
+      "b_roll": [
+        "High-speed passenger train moving past camera at speed"
+      ],
+      "transition_out": "Flash cut",
+      "text_overlay": {
+        "text": "TOP SPEED: 200 KM/H"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "The route cuts travel time from Sohar to Abu Dhabi to 100 minutes. Teams achieved 26 million safe man-hours without injury.",
+      "visual_cue": "Split view of passenger and freight train tracks leading toward Abu Dhabi and Sohar terminals.",
+      "sfx_cue": "Subtle metallic train track hum and soft bass drop.",
+      "b_roll": [
+        "Freight train hauling cargo across desert terrain",
+        "Industrial port connectivity terminal in Sohar"
+      ],
+      "transition_out": "Fade to dark",
+      "text_overlay": {
+        "text": "SOHAR TO ABU DHABI: 100 MINS"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Hafeet Rail's already built 9.1 million cubic meters of embankments across Al Buraimi.",
+      "visual_cue": "Cinematic wide overview shot of the completed railway line extending into the horizon.",
+      "sfx_cue": "Resolving low orchestral tone.",
+      "b_roll": [
+        "Panoramic aerial shot of 238km railway route at sunset"
+      ],
+      "transition_out": "Fade to black",
+      "text_overlay": {
+        "text": "238 KM MEGAPROJECT"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://gulfnews.com/uae/hafeet-rail-passes-60-completion-on-omanuae-railway-project-1.500778452",
+    "https://economymiddleeast.com/news/hafeet-rail-surpasses-60-percent-completion-on-2-5-billion-oman-uae-railway-project-with-59-of-92-bridges-completed",
+    "https://www.zawya.com/en/business/oman-hafeet-rail-is-60-complete-including-59-bridges-2908500"
+  ]
+}
