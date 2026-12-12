@@ -8,12 +8,12 @@ const eq = (name, got, want) => { const ok = JSON.stringify(got) === JSON.string
 const prompt = readFileSync(new URL("../prompts/write-script.md", import.meta.url), "utf8");
 for (const [name, re] of [
   ["hook survives muted autoplay", /survives muted autoplay/],
-  ["confirm beat", /Confirm the hook/],
-  ["escalation", /Escalate/],
-  ["one idea per step", /one idea per step/],
-  ["loop or act", /Close on the loop or the act/],
+  ["confirm beat: the first SETUP sentence proves the hook with something showable", /first SETUP sentence proves the hook with something that can be shown/],
+  ["escalation: each sentence bigger or closer than the one before", /each is bigger or closer than the\s+one before/],
+  ["one idea per step", /One idea per sentence, one drawable thing per idea/],
+  ["close: a specific sentence or an echo of the hook's key noun or number", /CLOSE is one specific, actionable sentence, or echoes the hook's own\s+key noun or number/],
   ["at most one words-only in three", /at most one words-only card in any three sentences/],
-  ["grounding preserved: nothing invented to draw", /never\s+invent an object/],
+  ["grounding preserved: nothing invented", /Never invent a figure, a name, a date or a consequence/],
 ]) eq(`prompt carries: ${name}`, re.test(prompt), true);
 
 const shown = [{ voiceover: "Banks held $352 million. Powell raised rates in Washington. The vault in Ohio held 40 bars. Then the audit began." }];
