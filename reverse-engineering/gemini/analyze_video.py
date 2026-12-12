@@ -90,23 +90,33 @@ def run_one(v, models, force, out, seg_len):
            "label": "AI VIDEO+AUDIO ANALYSIS (Gemini); not human viewing or listening", "attempts": attempts, "status": "FAILED"}
     rawp.parent.mkdir(parents=True, exist_ok=True); rp.parent.mkdir(parents=True, exist_ok=True)
     parts, raws, usage, model = [], [], [], None
-    for seg in segs:
+    def do_seg(seg, depth=0):
+        """Returns (ok, [(seg, analysis)], model). A reply that is not valid JSON (e.g. cut off mid-list) is retried on the two halves of the segment."""
+        nonlocal model
         st, j, model = ask(models, url, res, seg, attempts, vid + (f"@{seg[0]}" if seg else ""))
         if st != 200:
-            rec["status"] = "BLOCKED" if st in (400, 403, 404, 429) else "FAILED"; rec["error"] = j; rec["failed_segment"] = seg and seg[:2]
-            rawp.write_text(json.dumps({**rec, "raw_segments": raws}, indent=1)); rp.write_text(json.dumps(rec, indent=1)); return rec["status"]
+            rec["status"] = "BLOCKED" if st in (400, 403, 404, 429) else "FAILED"; rec["error"] = j; rec["failed_segment"] = seg and seg[:2]; return False, []
         text = "".join(p.get("text", "") for p in (j.get("candidates") or [{}])[0].get("content", {}).get("parts", []))
         usage.append(j.get("usageMetadata")); raws.append({"seg": seg and seg[:2], "model": model, "finish_reason": (j.get("candidates") or [{}])[0].get("finishReason"), "response_text": text})
-        try: a = parse(text)
+        try: return True, [(seg or (0, int(dur or 0), True), parse(text))]
         except Exception as e:
-            rec["status"] = "PARSE_FAILED"; rec["parse_error"] = str(e)[:300]; rec["response_text_head"] = text[:1500]
+            if seg and depth < 2 and seg[1] - seg[0] > 50:
+                mid = (seg[0] + seg[1]) // 2; print(f"[{vid}] unparsable reply for {seg[:2]} ({str(e)[:60]}); retrying as halves", flush=True)
+                ok1, p1 = do_seg((seg[0], mid, False), depth + 1)
+                if not ok1: return False, []
+                ok2, p2 = do_seg((mid, seg[1], seg[2]), depth + 1)
+                return ok2, p1 + p2
+            rec["status"] = "PARSE_FAILED"; rec["parse_error"] = str(e)[:300]; rec["response_text_head"] = text[-1500:]; return False, []
+    for seg in segs:
+        ok, got = do_seg(seg)
+        if not ok:
             rawp.write_text(json.dumps({**rec, "raw_segments": raws}, indent=1)); rp.write_text(json.dumps(rec, indent=1)); return rec["status"]
-        parts.append((seg or (0, int(dur or 0), True), a))
+        parts += got
         if seg and seg is not segs[-1]: time.sleep(int(v.get("segment_pause_seconds", 8)))
     rec["model"] = model; rec["usage_by_request"] = usage
     rec["usage_total_tokens"] = sum((u or {}).get("totalTokenCount", 0) for u in usage)
     rec["usage_video_tokens"] = sum(d.get("tokenCount", 0) for u in usage for d in (u or {}).get("promptTokensDetails", []) if d.get("modality") == "VIDEO")
-    rec["analysis"] = merge(parts) if segs[0] else parts[0][1]; rec["status"] = "OK"
+    rec["analysis"] = merge(sorted(parts, key=lambda x: x[0][0])) if segs[0] else parts[0][1]; rec["status"] = "OK"
     rawp.write_text(json.dumps({**rec, "raw_segments": raws}, indent=1)); rp.write_text(json.dumps(rec, indent=1)); return "OK"
 
 def main():

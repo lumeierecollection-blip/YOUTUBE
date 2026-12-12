@@ -1,12 +1,12 @@
 {
-  "_run": 2,
+  "_run": 3,
   "models": [
     "gemini-3.8-flash",
     "gemini-3.5-flash",
     "gemini-3.6-flash"
   ],
-  "force": true,
-  "pause_seconds": 30,
+  "force": false,
+  "pause_seconds": 10,
   "videos": [
     {
       "video_id": "Nx8h403Sj_s",
