@@ -1,0 +1,90 @@
+{
+  "channel_id": "17",
+  "topic_slug": "dwarf-reed-snakes-cartwheel-escape-mechanics",
+  "format": "shorts",
+  "hook": "Dwarf reed snakes escape by cartwheeling at 3.7 meters per second.",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "0:00-0:05",
+      "voiceover": "Dwarf reed snakes escape by cartwheeling at 3.7 meters per second.",
+      "visual_cue": "Macro camera shot of a Pseudorabdion dwarf reed snake performing a rotational cartwheel across terrain.",
+      "sfx_cue": "Fast whip-whoosh sound effect",
+      "b_roll": [
+        "High-speed tracking shot of Pseudorabdion snake rolling over ground"
+      ],
+      "animation_cue": "Text pop-in with digital velocity meter graphic",
+      "transition_out": "whip_pan",
+      "text_overlay": {
+        "text": "3.7 M/S CARTWHEEL ESCAPE"
+      }
+    },
+    {
+      "id": "setup",
+      "timing": "0:05-0:20",
+      "voiceover": "In October 2026, Yosuke Kojima studied 3 dwarf reed snake species. How fast do they cross a 20 centimeters wide racetrack?",
+      "visual_cue": "Top-down view of an enclosed 20-centimeter wide laboratory testing racetrack container with millimeter markers.",
+      "sfx_cue": "Subtle camera shutter and digital timer click",
+      "b_roll": [
+        "Laboratory apparatus showing 20-centimeter scale measurement",
+        "Document view of Current Biology publication headline"
+      ],
+      "animation_cue": "Overlay dimension lines highlighting 20-centimeter width",
+      "transition_out": "cut",
+      "text_overlay": {
+        "text": "20 CM RACETRACK TEST"
+      }
+    },
+    {
+      "id": "rehook",
+      "timing": "0:20-0:27",
+      "voiceover": "But the snake's acrobatic cartwheel escape moves 4 times faster than its quickest slither.",
+      "visual_cue": "Split-screen animated comparison between standard lateral undulation and dynamic wheel rotation motion.",
+      "sfx_cue": "Low rising riser tension effect",
+      "b_roll": [
+        "Motion graphic side-by-side speed multiplier graphic"
+      ],
+      "animation_cue": "Dynamic 4X speed comparison bar highlighting acceleration",
+      "transition_out": "crossfade",
+      "text_overlay": {
+        "text": "4X FASTER THAN SLITHERING"
+      }
+    },
+    {
+      "id": "payoff",
+      "timing": "0:27-0:43",
+      "voiceover": "During laboratory racetrack testing, cartwheeling reached 3.7 meters per second. Evan Seng Huat Quah documented Pseudorabdion longiceps using rapid bodily loops in 2023.",
+      "visual_cue": "High-speed laboratory breakdown tracking bodily loop contact points during peak rotational speed.",
+      "sfx_cue": "Mechanical speed measurement chime",
+      "b_roll": [
+        "Slow-motion analysis of snake body coil launch",
+        "Field documentation photo of Pseudorabdion longiceps"
+      ],
+      "animation_cue": "Speed readout converting 3.7 m/s to 12.1 ft/s on screen",
+      "transition_out": "fade",
+      "text_overlay": {
+        "text": "12.1 FEET PER SECOND"
+      }
+    },
+    {
+      "id": "close",
+      "timing": "0:43-0:48",
+      "voiceover": "The acrobatic loop remains 4 times faster than slithering.",
+      "visual_cue": "Final loop playback showing complete cartwheel rotation cycle to standstill.",
+      "sfx_cue": "Deep bass drop resolution sound",
+      "b_roll": [
+        "Full frame motion highlight of snake completing cartwheel"
+      ],
+      "animation_cue": "Final stat card freeze frame",
+      "transition_out": "none",
+      "text_overlay": {
+        "text": "4X SPEED ESCAPE"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.cell.com/current-biology/fulltext/S0960-9822%2826%2901108-5",
+    "https://www.sciencefocus.com/news/snakes-cartwheel-footage",
+    "https://doi.org/10.33256/hb172.3940"
+  ]
+}

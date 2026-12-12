@@ -1,0 +1,97 @@
+{
+  "topic_slug": "dwarf-reed-snakes-cartwheel-escape-mechanics",
+  "strongest_angle": "Pseudorabdion dwarf reed snakes in Southeast Asia use rapid bodily loops to cartwheel down narrow 20-centimeter racetracks at speeds up to 3.7 meters per second, four times faster than slithering.",
+  "key_facts": [
+    {
+      "fact": "In October 2026, researcher Yosuke Kojima and colleagues published a locomotor study in Current Biology analyzing cartwheeling escape mechanics across 3 Pseudorabdion dwarf reed snake species.",
+      "source_url": "https://www.cell.com/current-biology/fulltext/S0960-9822%2826%2901108-5",
+      "source_name": "Current Biology",
+      "confidence": "high"
+    },
+    {
+      "fact": "During laboratory racetrack testing, Pseudorabdion dwarf reed snakes achieved cartwheeling escape speeds of up to 3.7 meters per second (12.1 feet per second).",
+      "source_url": "https://www.sciencefocus.com/news/snakes-cartwheel-footage",
+      "source_name": "BBC Science Focus Magazine",
+      "confidence": "high"
+    },
+    {
+      "fact": "The acrobatic cartwheel escape allows Pseudorabdion reed snakes to travel 4 times faster than their quickest slither while remaining inside a laboratory racetrack measuring 20 centimeters wide.",
+      "source_url": "https://www.sciencefocus.com/news/snakes-cartwheel-footage",
+      "source_name": "BBC Science Focus Magazine",
+      "confidence": "high"
+    },
+    {
+      "fact": "Cartwheeling behavior in Pseudorabdion longiceps was first documented by Evan Seng Huat Quah in 2023, following an earlier observation of Pseudorabdion albonuchalis recorded by Oldrich Kopecky on July 20, 2017.",
+      "source_url": "https://doi.org/10.33256/hb172.3940",
+      "source_name": "Herpetological Bulletin",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Pseudorabdion species studied",
+      "value": 3,
+      "unit": "species",
+      "source_url": "https://www.cell.com/current-biology/fulltext/S0960-9822%2826%2901108-5"
+    },
+    {
+      "label": "Maximum cartwheeling speed in meters per second",
+      "value": 3.7,
+      "unit": "meters per second",
+      "source_url": "https://www.sciencefocus.com/news/snakes-cartwheel-footage"
+    },
+    {
+      "label": "Maximum cartwheeling speed in feet per second",
+      "value": 12.1,
+      "unit": "feet per second",
+      "source_url": "https://www.sciencefocus.com/news/snakes-cartwheel-footage"
+    },
+    {
+      "label": "Speed multiplier over slithering",
+      "value": 4,
+      "unit": "times faster",
+      "source_url": "https://www.sciencefocus.com/news/snakes-cartwheel-footage"
+    },
+    {
+      "label": "Laboratory racetrack width",
+      "value": 20,
+      "unit": "centimeters",
+      "source_url": "https://www.sciencefocus.com/news/snakes-cartwheel-footage"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Yosuke Kojima",
+      "kind": "person"
+    },
+    {
+      "name": "Oldřich Kopecký",
+      "kind": "person"
+    },
+    {
+      "name": "Evan Seng Huat Quah",
+      "kind": "person"
+    },
+    {
+      "name": "Pseudorabdion longiceps",
+      "kind": "object"
+    },
+    {
+      "name": "Pseudorabdion albonuchalis",
+      "kind": "object"
+    },
+    {
+      "name": "Pseudorabdion saravacense",
+      "kind": "object"
+    },
+    {
+      "name": "Current Biology",
+      "kind": "organization"
+    },
+    {
+      "name": "Southeast Asia",
+      "kind": "place"
+    }
+  ]
+}
