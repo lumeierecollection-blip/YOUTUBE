@@ -1,0 +1,36 @@
+name: short-frames
+
+# Read-only helper: downloads the finished SX Short of a given run, extracts a contact sheet + stills + ffprobe/loudness numbers,
+# and commits them to the SAME claude/** branch so the result can be inspected. Uploads nothing to YouTube. Inert on main.
+on:
+  workflow_dispatch:
+    inputs:
+      run: { description: "SX Shorts run id", required: true }
+      slug: { description: "Short slug", required: true }
+permissions:
+  contents: write
+  actions: read
+jobs:
+  frames:
+    if: startsWith(github.ref_name, 'claude/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: for t in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg imagemagick && break; sleep 15; done
+      - name: Download the Short and extract evidence
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          D=docs/channel-studies/shorts/${{ inputs.slug }}; mkdir -p $D/frames /tmp/s
+          gh run download ${{ inputs.run }} -n "sx-short-${{ inputs.slug }}" -D /tmp/s
+          F=/tmp/s/short.mp4
+          ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,r_frame_rate -of json $F > $D/ffprobe.json
+          ffmpeg -hide_banner -nostats -i $F -af ebur128=peak=true -f null - 2>&1 | grep -A12 "Summary" > $D/loudness.txt || true
+          ffmpeg -v error -i $F -vf "fps=2,scale=270:-1" /tmp/s/t_%03d.png
+          montage /tmp/s/t_*.png -tile 10x -geometry +4+4 -background '#222' $D/contact-sheet-2fps.jpg
+          for t in 0.3 1 2 4 7 10 14 18 22 25; do ffmpeg -v error -ss $t -i $F -frames:v 1 -vf scale=540:-1 $D/frames/t$t.jpg; done
+          ffmpeg -hide_banner -i $F -vf "select='gt(scene,0.25)',showinfo" -f null - 2>&1 | grep -c "pts_time" > $D/scene-change-count.txt || true
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/channel-studies/shorts; git commit -qm "short-frames: evidence for ${{ inputs.slug }} (run ${{ inputs.run }})"
+          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break || sleep 5; done
