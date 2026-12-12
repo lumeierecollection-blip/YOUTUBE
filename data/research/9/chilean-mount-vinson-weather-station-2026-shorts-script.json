@@ -1,0 +1,67 @@
+{
+  "channel_id": "9",
+  "topic_slug": "chilean-mount-vinson-weather-station-2026",
+  "format": "shorts",
+  "hook": "What if Antarctica's highest weather station sits at 4,860 meters?",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "What if Antarctica's highest weather station sits at 4,860 meters?",
+      "b_roll": [
+        "Graphic map of Antarctica highlighting Mount Vinson with elevation marker 4,860 meters."
+      ],
+      "text_overlay": {
+        "text": "4,860 METERS HIGH"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "On December 1, 2026, a Chilean team reached Mount Vinson. How close did they get to the 4,892-meter summit?",
+      "b_roll": [
+        "Timeline graphic showing December 1, 2026.",
+        "Logos of INACH and the Chilean Army.",
+        "Graphic showing peak elevation of 4,892 meters on Mount Vinson."
+      ],
+      "text_overlay": {
+        "text": "MOUNT VINSON EXPEDITION"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "However, they placed the automatic weather station just 32 meters below the 4,892-meter summit.",
+      "b_roll": [
+        "Diagram showing distance marker of 32 meters below summit."
+      ],
+      "text_overlay": {
+        "text": "32 METERS FROM SUMMIT"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "At 20:06 hours, the Chilean expedition finished the installation at 4,860 meters. The Chilean team didn't stop until reaching 4,860 meters above sea level.",
+      "b_roll": [
+        "Digital clock graphic displaying 20:06 hours.",
+        "Label graphic for Antarctic Terrestrial Exploration Unit.",
+        "Schematic of automatic weather station equipment."
+      ],
+      "text_overlay": {
+        "text": "INSTALLED AT 20:06 HOURS"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Chile created Antarctica's highest weather monitor at 4,860 meters.",
+      "b_roll": [
+        "Map graphic showing Chile's station placement in Antarctica."
+      ],
+      "text_overlay": {
+        "text": "RECORD ANTARCTIC STATION"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.inach.cl/hito-mundial-en-la-antartica-chile-instala-la-estacion-meteorologica-mas-alta-bajo-la-cumbre-del-monte-vinson",
+    "https://explorersweb.com/antarcticas-highest-weather-station-installed-near-vinsons-summit",
+    "https://www.latercera.com/nacional/noticia/expedicion-chilena-concreta-instalacion-de-estacion-meteorologica-en-el-punto-mas-alto-de-la-antartica-la-cumbre-del-monte-vinson"
+  ]
+}
