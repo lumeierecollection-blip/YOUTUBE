@@ -1,0 +1,135 @@
+{
+ "data_source": "StatsBomb open data (github.com/statsbomb/open-data), event files fetched from the master branch via raw.githubusercontent.com on 2026-12-12; a sparse clone of the repo the same day was at commit 4b73468fc5b0f1950f9f66fada70ad3a4f9327cb. The file hashes were not pinned: re-fetch and re-run to confirm.",
+ "matches": {
+  "69299": {
+   "label": "2010-11-29 Barcelona 5-0 Real Madrid (La Liga 2010/2011, Camp Nou)",
+   "teams": {
+    "Barcelona": {
+     "passes": 723,
+     "passes_complete": 637,
+     "shots": 14,
+     "xg": 2.77,
+     "goals": 5,
+     "p_at_least_actual_goals_given_shot_xg": 0.0768,
+     "pressures": 95,
+     "goal_list": [
+      {
+       "minute": 9,
+       "player": "Xavier Hern\u00e1ndez Creus",
+       "xg": 0.43
+      },
+      {
+       "minute": 17,
+       "player": "Pedro Eliezer Rodr\u00edguez Ledesma",
+       "xg": 0.9
+      },
+      {
+       "minute": 54,
+       "player": "David Villa S\u00e1nchez",
+       "xg": 0.36
+      },
+      {
+       "minute": 57,
+       "player": "David Villa S\u00e1nchez",
+       "xg": 0.16
+      },
+      {
+       "minute": 90,
+       "player": "Jeffren Isaac Su\u00e1rez Berm\u00fadez",
+       "xg": 0.27
+      }
+     ]
+    },
+    "Real Madrid": {
+     "passes": 371,
+     "passes_complete": 274,
+     "shots": 5,
+     "xg": 0.13,
+     "goals": 0,
+     "p_at_least_actual_goals_given_shot_xg": 1.0,
+     "pressures": 240,
+     "goal_list": []
+    }
+   }
+  },
+  "69249": {
+   "label": "2009-05-02 Real Madrid 2-6 Barcelona (La Liga 2008/2009, Bernabeu)",
+   "teams": {
+    "Real Madrid": {
+     "passes": 407,
+     "passes_complete": 312,
+     "shots": 5,
+     "xg": 0.67,
+     "goals": 2,
+     "p_at_least_actual_goals_given_shot_xg": 0.1261,
+     "pressures": 184,
+     "goal_list": [
+      {
+       "minute": 13,
+       "player": "Gonzalo Gerardo Higua\u00edn",
+       "xg": 0.12
+      },
+      {
+       "minute": 55,
+       "player": "Sergio Ramos Garc\u00eda",
+       "xg": 0.32
+      }
+     ]
+    },
+    "Barcelona": {
+     "passes": 619,
+     "passes_complete": 522,
+     "shots": 17,
+     "xg": 2.27,
+     "goals": 6,
+     "p_at_least_actual_goals_given_shot_xg": 0.0093,
+     "pressures": 115,
+     "goal_list": [
+      {
+       "minute": 17,
+       "player": "Thierry Henry",
+       "xg": 0.15
+      },
+      {
+       "minute": 19,
+       "player": "Carles Puyol i Saforcada",
+       "xg": 0.07
+      },
+      {
+       "minute": 35,
+       "player": "Lionel Andr\u00e9s Messi Cuccittini",
+       "xg": 0.29
+      },
+      {
+       "minute": 57,
+       "player": "Thierry Henry",
+       "xg": 0.06
+      },
+      {
+       "minute": 74,
+       "player": "Lionel Andr\u00e9s Messi Cuccittini",
+       "xg": 0.36
+      },
+      {
+       "minute": 82,
+       "player": "Gerard Piqu\u00e9 Bernab\u00e9u",
+       "xg": 0.02
+      }
+     ]
+    }
+   }
+  }
+ },
+ "two_match_totals": {
+  "Barcelona": {
+   "goals": 11,
+   "xg": 5.04,
+   "shots": 31
+  },
+  "Real Madrid": {
+   "goals": 2,
+   "xg": 0.8,
+   "shots": 10
+  }
+ }
+}

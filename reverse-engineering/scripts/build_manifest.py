@@ -10,7 +10,7 @@ items = []; excluded = []
 import hashlib
 def slug(p): return re.sub(r"[^a-z0-9]+", "-", pathlib.Path(p).stem.lower()).strip("-")[:42] + "-" + hashlib.sha1(p.encode()).hexdigest()[:6]
 def add(path, role, channel_key, note, why=""):
-    items.append({"id": slug(path), "role": role, "channel_key": channel_key, "channel_name": cname(channel_key) if channel_key.startswith("ch-") else channel_key,
+    items.append({"id": slug(path), "role": role, "channel_key": channel_key, "channel_name": cname(channel_key) if channel_key.startswith("ch-") else (("PROPOSED group, not an established channel: " + channel_key) if channel_key.startswith("proposed-") else channel_key),
                   "source": {"kind": "repo-file", "path": path}, "title": pathlib.Path(path).name, "provenance": note, "rights": why})
 # 1) owner-supplied references with the owner's own channel map (research/channel-map.md)
 cm = (R / "research/channel-map.md").read_text(encoding="utf-8"); mapping = {}
