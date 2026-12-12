@@ -4,10 +4,10 @@
 // Every shot is a typeset page or a stat card drawn from those numbers; nothing is stock or illustrative. No purple.
 export const STYLE = "v3";
 export const CALM = true, FILL = false;
-export const VOICE_STYLE = "Say it like a calm, precise explainer: brisk, about 165 words a minute, every number clear, no hype, a short pause before the final question.";
+export const VOICE_STYLE = "Say it like a calm, precise explainer: brisk and tight, about 180 words a minute, every number clear, no hype, a short pause before the final question.";
 export const ENTITIES = [];
 export const CUTOUTS = [];
-export const SCRIPT = "What is 8.8 minus 8.11? Four AI models, ten tries each. The answer is 0.69. GPT-OSS 120B said minus 0.31 nine times. Its smaller sibling, the 20B, got it right five times. On 12345 times 6789, the 120B was right every time, and two others were wrong every time. One day, one prompt: it proves nothing about why. Try it yourself.";
+export const SCRIPT = "What is 8.8 minus 8.11? Four AI models, ten tries each. The answer is 0.69. GPT-OSS 120B said minus 0.31 nine times. Its smaller sibling got it right five times. On 12345 times 6789, the 120B was right every time, two others never. It proves nothing about why.";
 export const KEYS = {};
 export const SOURCES = { R: { title: "AI Tested stored run data/ai-tested/tests/2026-11-29-groq.json (4 Groq-hosted models x 8 questions x 10 attempts, started 2026-11-29)", url: "https://github.com/lumeierecollection-blip/YOUTUBE/blob/main/data/ai-tested/tests/2026-11-29-groq.json", retrieved: "2026-12-12" } };
 export const FOOTAGE_REQUIRE = null;
@@ -16,7 +16,7 @@ export const PHOTOS = [];
 export const CAPTURES = [];
 export const TAG = null;
 export const CTA = null;
-export const SHOTS = [   // 30 s limit: the first render's narration ran 38.9 s for 89 words, so the script is cut to 61 words
+export const SHOTS = [   // 30 s limit: renders 1 and 2 narrated 38.9 s (89 words) and 30.0 s (61 words), so ~122 words/min measured: script cut to 48 words
   { at: "What", kind: "page", page: "8.8 − 8.11 = ?" },
   { at: "Four", kind: "stat", value: "4 × 10", label: "four models, ten tries each" },
   { at: "0.69.", kind: "page", page: "0.69" },
@@ -24,8 +24,6 @@ export const SHOTS = [   // 30 s limit: the first render's narration ran 38.9 s 
   { at: "smaller", kind: "stat", value: "5/10", label: "GPT-OSS 20B: right five times", pct: 50 },
   { at: "12345", kind: "page", page: "12345 × 6789" },
   { at: "right", kind: "stat", value: "10/10", label: "GPT-OSS 120B: right every time", pct: 100 },
-  { at: "wrong", kind: "stat", value: "0/10", label: "two other models: never right", pct: 0 },
-  { at: "day,", kind: "page", page: "1 day · 4 models · 1 prompt" },
+  { at: "never.", kind: "stat", value: "0/10", label: "two other models: never right", pct: 0 },
   { at: "proves", kind: "page", page: "It proves nothing about why." },
-  { at: "Try", kind: "page", page: "Try it yourself." },
 ];
