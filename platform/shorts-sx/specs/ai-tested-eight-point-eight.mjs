@@ -16,14 +16,14 @@ export const PHOTOS = [];
 export const CAPTURES = [];
 export const TAG = null;
 export const CTA = null;
-export const SHOTS = [   // 30 s limit: renders 1 and 2 narrated 38.9 s (89 words) and 30.0 s (61 words), so ~122 words/min measured: script cut to 48 words
-  { at: "What", kind: "page", page: "8.8 − 8.11 = ?" },
-  { at: "Four", kind: "stat", value: "4 × 10", label: "four models, ten tries each" },
-  { at: "0.69.", kind: "page", page: "0.69" },
-  { at: "GPT-OSS", kind: "stat", value: "1/10", label: "GPT-OSS 120B: right once", pct: 10 },
-  { at: "smaller", kind: "stat", value: "5/10", label: "GPT-OSS 20B: right five times", pct: 50 },
+export const SHOTS = [   // v2 (12 Dec): the first render's contact sheet showed a tiny italic line in a white frame for ~4 s, and stat labels missing (the renderer reads `unit`, not `label`)
+  { at: "What", kind: "stat", value: "8.8 − 8.11", unit: "= ?" },
+  { at: "Four", kind: "stat", value: "4 × 10", unit: "four models, ten tries each" },
+  { at: "0.69.", kind: "stat", value: "0.69", unit: "the correct answer" },
+  { at: "GPT-OSS", kind: "stat", value: "1/10", unit: "GPT-OSS 120B: right once", pct: 10 },
+  { at: "smaller", kind: "stat", value: "5/10", unit: "GPT-OSS 20B: right five times", pct: 50 },
   { at: "12345", kind: "page", page: "12345 × 6789" },
-  { at: "right", kind: "stat", value: "10/10", label: "GPT-OSS 120B: right every time", pct: 100 },
-  { at: "never.", kind: "stat", value: "0/10", label: "two other models: never right", pct: 0 },
+  { at: "right", kind: "stat", value: "10/10", unit: "GPT-OSS 120B: right every time", pct: 100 },
+  { at: "never.", kind: "stat", value: "0/10", unit: "two other models: never right", pct: 0 },
   { at: "proves", kind: "page", page: "It proves nothing about why." },
 ];
