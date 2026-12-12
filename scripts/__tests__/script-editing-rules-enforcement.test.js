@@ -20,7 +20,10 @@ const prompt = readFileSync(new URL("../../prompts/write-script.md", import.meta
 test("the hook rules the prompt states are present in the prompt", () => {
   assert.match(prompt, /HOOK:\s+9.12 words/);
   assert.match(prompt, /RE-HOOK:\s+9.14 words/);
-  assert.match(prompt, /Close on the loop or the act/);
+  // The closing rule is "fact or echo": the CLOSE is a specific sentence or echoes the hook's key noun/number, and is never an instruction.
+  assert.match(prompt, /CLOSE:\s+7.11 words/);
+  assert.match(prompt, /CLOSE is one specific, actionable sentence, or echoes the hook's own\s+key noun or number/);
+  assert.match(prompt, /The close must not\s+be an instruction\. Move it to a fact, or to an echo of the hook's key noun or\s+number/);
 });
 
 test("KNOWN LIMIT: the hook word count is not gated; the schema bounds it only in characters", () => {
