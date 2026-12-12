@@ -1,12 +1,41 @@
 {
-  "_run": 1,
-  "models": ["gemini-3.8-flash", "gemini-3.5-flash", "gemini-3.6-flash"],
-  "force": false,
-  "pause_seconds": 70,
+  "_run": 2,
+  "models": [
+    "gemini-3.8-flash",
+    "gemini-3.5-flash",
+    "gemini-3.6-flash"
+  ],
+  "force": true,
+  "pause_seconds": 30,
   "videos": [
-    {"video_id": "Nx8h403Sj_s", "channel_key": "rival-lines", "reference_channel": "Football Made Simple", "known_duration_seconds": 500, "media_resolution": "default"},
-    {"video_id": "h5zkzon0gM4", "channel_key": "ai-tested", "reference_channel": "AI Search", "known_duration_seconds": 869, "media_resolution": "default"},
-    {"video_id": "GAIcet1mQwg", "channel_key": "the-last-clause", "reference_channel": "MOON (@Moon-Real)", "known_duration_seconds": 938.8, "media_resolution": "default"},
-    {"video_id": "WiRLNEl-4bk", "channel_key": "hidden-past", "reference_channel": "RealLifeLore", "known_duration_seconds": 1810, "media_resolution": "low"}
-  ]
+    {
+      "video_id": "Nx8h403Sj_s",
+      "channel_key": "rival-lines",
+      "reference_channel": "Football Made Simple",
+      "known_duration_seconds": 500,
+      "media_resolution": "default"
+    },
+    {
+      "video_id": "h5zkzon0gM4",
+      "channel_key": "ai-tested",
+      "reference_channel": "AI Search",
+      "known_duration_seconds": 869,
+      "media_resolution": "default"
+    },
+    {
+      "video_id": "GAIcet1mQwg",
+      "channel_key": "the-last-clause",
+      "reference_channel": "MOON (@Moon-Real)",
+      "known_duration_seconds": 938.8,
+      "media_resolution": "default"
+    },
+    {
+      "video_id": "WiRLNEl-4bk",
+      "channel_key": "hidden-past",
+      "reference_channel": "RealLifeLore",
+      "known_duration_seconds": 1810,
+      "media_resolution": "default"
+    }
+  ],
+  "segment_seconds": 150
 }
