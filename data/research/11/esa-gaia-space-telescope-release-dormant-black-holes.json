@@ -1,0 +1,99 @@
+{
+  "topic_slug": "esa-gaia-space-telescope-release-dormant-black-holes",
+  "strongest_angle": "The December 2026 European Space Agency Gaia data release expands known dormant black holes with 23 new discoveries, including Gaia BH21 near Earth, challenging theoretical mass limits of 20 solar masses.",
+  "key_facts": [
+    {
+      "fact": "The European Space Agency added 23 dormant stellar-mass black holes to the Gaia dataset, expanding on the 3 dormant stellar-mass black holes previously identified.",
+      "source_url": "https://www.esa.int/cs/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond",
+      "source_name": "European Space Agency",
+      "confidence": "high"
+    },
+    {
+      "fact": "All 23 newly identified dormant black holes in the European Space Agency Gaia dataset have masses exceeding 5 Suns.",
+      "source_url": "https://www.esa.int/cs/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond",
+      "source_name": "European Space Agency",
+      "confidence": "high"
+    },
+    {
+      "fact": "The Gaia Collaboration identified Gaia BH21 as a dormant black hole orbiting a white dwarf companion star, making Gaia BH21 the closest black hole to Earth.",
+      "source_url": "https://www.cosmos.esa.int/web/gaia/dr4-black-holes",
+      "source_name": "Cosmos ESA",
+      "confidence": "high"
+    },
+    {
+      "fact": "Nature reported on December 2, 2026 that theoretical models predict star evolution mass loss normally caps dormant black hole sizes at 20 solar masses.",
+      "source_url": "https://www.nature.com/articles/d41586-026-03929-9",
+      "source_name": "Nature",
+      "confidence": "high"
+    },
+    {
+      "fact": "The European Space Agency released observations from the Gaia space telescope covering 11 years of mission operation lifetime.",
+      "source_url": "https://www.esa.int/media/about-us/directorates/science/gaia/gaia-s-new-data-release-reveals-23-dormant-black-holes",
+      "source_name": "European Space Agency",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "New dormant stellar-mass black holes discovered by Gaia",
+      "value": 23,
+      "unit": "black holes",
+      "source_url": "https://www.esa.int/cs/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond"
+    },
+    {
+      "label": "Dormant stellar-mass black holes previously identified by Gaia",
+      "value": 3,
+      "unit": "black holes",
+      "source_url": "https://www.esa.int/cs/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond"
+    },
+    {
+      "label": "Minimum mass threshold for new Gaia dormant black holes",
+      "value": 5,
+      "unit": "solar masses",
+      "source_url": "https://www.esa.int/cs/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond"
+    },
+    {
+      "label": "Theoretical upper mass cap for stellar-mass black holes",
+      "value": 20,
+      "unit": "solar masses",
+      "source_url": "https://www.nature.com/articles/d41586-026-03929-9"
+    },
+    {
+      "label": "Gaia mission operation lifetime",
+      "value": 11,
+      "unit": "years",
+      "source_url": "https://www.esa.int/media/about-us/directorates/science/gaia/gaia-s-new-data-release-reveals-23-dormant-black-holes"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "European Space Agency",
+      "kind": "organization"
+    },
+    {
+      "name": "Gaia",
+      "kind": "object"
+    },
+    {
+      "name": "Gaia Collaboration",
+      "kind": "organization"
+    },
+    {
+      "name": "Gaia BH21",
+      "kind": "object"
+    },
+    {
+      "name": "Earth",
+      "kind": "place"
+    },
+    {
+      "name": "Sun",
+      "kind": "object"
+    },
+    {
+      "name": "Nature",
+      "kind": "organization"
+    }
+  ]
+}

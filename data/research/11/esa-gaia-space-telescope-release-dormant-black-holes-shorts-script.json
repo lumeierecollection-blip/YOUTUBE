@@ -1,0 +1,88 @@
+{
+  "channel_id": "11",
+  "topic_slug": "esa-gaia-space-telescope-release-dormant-black-holes",
+  "format": "shorts",
+  "hook": "The European Space Agency added 23 dormant black holes to Gaia.",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "0:00-0:05",
+      "voiceover": "The European Space Agency added 23 dormant black holes to Gaia.",
+      "visual_cue": "Deep space animation featuring European Space Agency logo alongside a rendering of black hole accretion.",
+      "sfx_cue": "Low sub-bass rumble swell",
+      "b_roll": [
+        "European Space Agency satellite render",
+        "Deep space star field visualization"
+      ],
+      "text_overlay": {
+        "text": "23 NEW DORMANT BLACK HOLES"
+      },
+      "transition_out": "Fast push-in glow wipe"
+    },
+    {
+      "id": "setup",
+      "timing": "0:05-0:18",
+      "voiceover": "Observations covering 11 years of Gaia mission operation expanded on 3 previously identified black holes. All 23 new objects exceed 5 Suns in mass. Could any reach 20 solar masses?",
+      "visual_cue": "Graphic showing numerical increment from 3 to 23 alongside mass scale graphics relative to 5 solar masses.",
+      "sfx_cue": "Mechanical digital data ticking sound",
+      "b_roll": [
+        "Gaia space telescope official animation",
+        "Solar mass graphic comparison"
+      ],
+      "text_overlay": {
+        "text": "11 YEARS OF DATA: 3 → 23 BLACK HOLES"
+      },
+      "transition_out": "Wipe down"
+    },
+    {
+      "id": "rehook",
+      "timing": "0:18-0:24",
+      "voiceover": "But Nature reported that theoretical models cap dormant black hole sizes at 20 solar masses.",
+      "visual_cue": "Publication header snippet for Nature journal above a stellar evolution diagram.",
+      "sfx_cue": "Cinematic tension pulse",
+      "b_roll": [
+        "Nature journal cover archive shot",
+        "Stellar evolution collapse model animation"
+      ],
+      "text_overlay": {
+        "text": "THEORETICAL LIMIT: 20 SOLAR MASSES"
+      },
+      "transition_out": "Hard cut to black"
+    },
+    {
+      "id": "payoff",
+      "timing": "0:24-0:38",
+      "voiceover": "The Gaia Collaboration identified Gaia BH21 as a dormant black hole. Gaia BH21 orbits a white dwarf companion star among the 23 new discoveries. This discovery makes Gaia BH21 the closest black hole to Earth.",
+      "visual_cue": "3D orbital trajectory simulation showing Gaia BH21 and its white dwarf companion.",
+      "sfx_cue": "Resonant synth chime",
+      "b_roll": [
+        "Binary star system scientific rendering",
+        "Distance track graphic to Earth"
+      ],
+      "text_overlay": {
+        "text": "GAIA BH21: CLOSEST TO EARTH"
+      },
+      "transition_out": "Slow zoom dissolve"
+    },
+    {
+      "id": "close",
+      "timing": "0:38-0:44",
+      "voiceover": "Gaia BH21 remains the closest dormant black hole to Earth.",
+      "visual_cue": "Final majestic camera pan over Gaia space telescope observing the Milky Way.",
+      "sfx_cue": "Deep fading chord",
+      "b_roll": [
+        "Gaia spacecraft orbiting in space illustration"
+      ],
+      "text_overlay": {
+        "text": "GAIA DATASET EXPANSION"
+      },
+      "transition_out": "Fade to dark"
+    }
+  ],
+  "sources_used": [
+    "https://www.esa.int/cs/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond",
+    "https://www.cosmos.esa.int/web/gaia/dr4-black-holes",
+    "https://www.nature.com/articles/d41586-026-03929-9",
+    "https://www.esa.int/media/about-us/directorates/science/gaia/gaia-s-new-data-release-reveals-23-dormant-black-holes"
+  ]
+}
