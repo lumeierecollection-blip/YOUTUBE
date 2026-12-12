@@ -1,0 +1,47 @@
+{
+  "channel_id": "4",
+  "topic_slug": "slavia-prague-bayern-munich-5-3-champions-league",
+  "format": "shorts",
+  "hook": "Bayern Munich held a 40-match unbeaten Champions League home record.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "Bayern Munich held a 40-match unbeaten Champions League home record.",
+      "text_overlay": {
+        "text": "40-Match Streak"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "On December 8, 2026, Slavia Prague defeated Bayern Munich 5-3 in Munich. Both David Jurasek and Oskar Kubiak scored 2 goals each. What historic milestone did Slavia Prague achieve against Bayern Munich in Munich?",
+      "text_overlay": {
+        "text": "Slavia Prague 5 - 3 Bayern Munich"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "However, Slavia Prague hadn't secured an away win in Champions League competition before Munich.",
+      "text_overlay": {
+        "text": "First Away Victory"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Slavia Prague became the first visiting UEFA team to score 5 goals against Bayern Munich in Munich.",
+      "text_overlay": {
+        "text": "Historic 5-Goal Win"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Slavia Prague departed Munich with a historic 5-3 victory.",
+      "text_overlay": {
+        "text": "Historic Triumph"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.goal.com/en/news/slavia-prague-end-bayern-munich-s-40-match-unbeaten-champions-league-home-record-with-5-3-victory/bltbca45dc6ea0c2354",
+    "https://www.espn.com/soccer/story/_/id/50726016/bayern-munich-humiliated-home-champions-league-historic"
+  ]
+}
