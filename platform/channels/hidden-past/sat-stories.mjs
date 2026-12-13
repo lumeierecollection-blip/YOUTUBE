@@ -361,7 +361,7 @@ const BA_SCENES = [
   { kind: "houses", objective: "Tight on the town centre where the border crosses buildings", background: "satellite imagery", cam: { at: BA_TOWN, z: 14.6 }, tag: "The border runs through the town",
     overlays: [...BA_FILLS(0.35)] },
   { kind: "tables", objective: "Town centre with the restaurant label", background: "satellite imagery", cam: { at: BA_TOWN, z: 14.4 }, tag: "Move one table, change country",
-    overlays: [...BA_FILLS(0.35), BA_LBL(BA_TOWN, "Belgian side stays open", "zone", 0.5, -40)] },
+    overlays: [...BA_FILLS(0.35), BA_LBL(BA_TOWN, "Belgian side stays open", "zone", 0.5, 60)] },
   { kind: "fireworks", objective: "The exclaves again with the fireworks tag", background: "satellite imagery", cam: { at: BA_BIG, z: 13.6 }, tag: "Belgian fireworks, Dutch buyers",
     overlays: [...BA_FILLS(0.4)] },
   { kind: "close", objective: "Pull back to the whole patchwork, then the question", background: "satellite imagery", cam: { at: BA_ALL, z: 12.9 }, tag: "Which side would you sit on?",
