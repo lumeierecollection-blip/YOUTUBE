@@ -30,7 +30,7 @@ jobs:
         include:
           - name: pushback
             file: data/ai-tested/tests/pushback-2026-12.json
-            runs: 6
+            runs: 10
           - name: ignorance
             file: data/ai-tested/tests/ignorance-2026-12.json
             runs: 8
