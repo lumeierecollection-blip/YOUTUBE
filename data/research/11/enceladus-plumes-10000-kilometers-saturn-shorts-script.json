@@ -1,0 +1,82 @@
+{
+  "channel_id": "11",
+  "topic_slug": "enceladus-plumes-10000-kilometers-saturn",
+  "format": "shorts",
+  "hook": "Saturn's moon Enceladus streams a water plume spanning 10,000 kilometers.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "Saturn's moon Enceladus streams a water plume spanning 10,000 kilometers.",
+      "visual_cue": "Wide cinematic space view of Saturn and its icy moon Enceladus emitting a massive glowing water vapor plume into space.",
+      "sfx_cue": "Deep space rumble building to a low synth swell",
+      "b_roll": [
+        "NASA illustration of Enceladus orbiting Saturn",
+        "James Webb Space Telescope deep field image of Saturnian system"
+      ],
+      "text_overlay": {
+        "text": "10,000 KM WATER PLUME"
+      },
+      "transition_out": "Cut"
+    },
+    {
+      "id": "setup",
+      "voiceover": "In May 2023, the James Webb Space Telescope observed Enceladus for 8 minutes. Researchers using the James Webb Space Telescope detected a water vapour plume on Enceladus. Where did that 9,600-kilometre cloud originate on Saturn's moon?",
+      "visual_cue": "Detailed rendering of the James Webb Space Telescope pointing near Saturn, with a diagram highlighting the 9,600-kilometre water vapour cloud.",
+      "sfx_cue": "Subtle camera shutter click and telemetry beep",
+      "b_roll": [
+        "ESA Webb Space Telescope official render in orbit",
+        "Diagram of Enceladus ice crust and ocean cross section"
+      ],
+      "text_overlay": {
+        "text": "MAY 2023 OBSERVATION"
+      },
+      "transition_out": "Wipe"
+    },
+    {
+      "id": "rehook",
+      "voiceover": "Except new data from December 2026 showed those plumes are mostly sublimated ice.",
+      "visual_cue": "Close-up cinematic animation of surface ice sublimating directly into gas under cosmic sunlight, contrasting with erupting ocean geysers.",
+      "sfx_cue": "Dramatic bass drop with static tension sound",
+      "b_roll": [
+        "Computer model of sublimating ice grains under space vacuum",
+        "American Geophysical Union research presentation graphics"
+      ],
+      "text_overlay": {
+        "text": "DECEMBER 2026 FINDING"
+      },
+      "transition_out": "Cut"
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Oceanographer Elizabeth Spiers of UT Austin examined the jets. She noted those grains of salt and rock in jets don't rule out material from below Enceladus.",
+      "visual_cue": "High-magnification visualization of microscopic salt and rock particles suspended inside the water vapor stream, with UT Austin attribution.",
+      "sfx_cue": "Rising metallic chord resolving into low resonant tone",
+      "b_roll": [
+        "Microscopic rendering of sodium salt and mineral grains in ice mist",
+        "Enceladus south pole terrain high resolution imagery"
+      ],
+      "text_overlay": {
+        "text": "SALT & ROCK DETECTED"
+      },
+      "transition_out": "Fade"
+    },
+    {
+      "id": "close",
+      "voiceover": "Researchers present new data about Enceladus at the American Geophysical Union meeting in December 2026.",
+      "visual_cue": "Slow pullback shot showing the moon Enceladus glowing faintly against Saturn's majestic rings.",
+      "sfx_cue": "Soft ethereal chime fading out",
+      "b_roll": [
+        "Cassini spacecraft archival view of Saturn rings and moon shadow"
+      ],
+      "text_overlay": {
+        "text": "OCEAN ON ENCELADUS"
+      },
+      "transition_out": "Fade to black"
+    }
+  ],
+  "sources_used": [
+    "https://esawebb.org/news/weic2314",
+    "https://www.science.org/content/article/new-telescope-data-complicate-search-life-saturn-s-moon",
+    "https://samweber.si/en/2026/12/12/enceladus-plumes-sublimated-ice-webb-mike-brown"
+  ]
+}
