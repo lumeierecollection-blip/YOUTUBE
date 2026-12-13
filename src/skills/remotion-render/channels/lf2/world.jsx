@@ -7,7 +7,7 @@
 // Every frame number is a beat-relative frame at 30 fps; the episode gives { $w: "word" } and render-episode.mjs turns it into the frame that word starts.
 // All colours come from the theme t (config/longform-v2.json); the only literals are black, white and their alphas.
 import React from "react";
-import { AbsoluteFill, Easing, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Easing, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { F, Fonts, Finish, clamp, eio, eo, lerp, ramp } from "./kit.jsx";
 import { Bug, CreditTag, Status } from "./court.jsx";
 
@@ -56,6 +56,14 @@ function Ground({ t, cam, f }) {
   </>);
 }
 
+// Plate: a real clip or photograph, dimmed and slowly pushed, under the board or chapter title, so no scene is type on an empty field (rebuild 2026-12-13).
+function Plate({ plate }) {
+  const f = useCurrentFrame();
+  if (!plate || (!plate.video && !plate.image)) return null;
+  const st = { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: plate.pos || "50% 50%", transform: `scale(${1.05 + f * 0.0005})`, filter: `blur(${plate.blur ?? 2}px) saturate(0.85)` };
+  return <AbsoluteFill style={{ opacity: plate.opacity ?? 0.42 }}>{plate.video ? <OffthreadVideo src={staticFile(plate.video)} muted startFrom={Math.round((plate.ss || 0) * 30)} style={st} /> : <Img src={staticFile(plate.image)} style={st} />}</AbsoluteFill>;
+}
+
 // ---------- title that tracks in and unscrambles
 const GL = "ABCDEFGHKLMNPRSTUVWXZ0123456789#%&/";
 function Title({ t, lines, at, x, y, size = 190, scramble, color }) {
@@ -81,6 +89,18 @@ const anchor = (n, s) => ({ l: [n.x - n.w / 2, n.y], r: [n.x + n.w / 2, n.y], t:
 function Node({ t, n }) {
   const f = useCurrentFrame(), p = ramp(f, n.at, n.at + 9, back), o = ramp(f, n.at, n.at + 5), tone = n.tone === "mark" ? t.mark : n.tone === "red" ? t.accent : "rgba(255,255,255,0.75)";
   if (f < n.at) return null;
+  // n.img: a real photograph fills the box (slow push), the text sits on a dark strip at the bottom; n.credit is printed small inside the box (rebuild 2026-12-13: boards were empty)
+  if (n.img) { const z = 1.04 + 0.08 * Math.min(1, Math.max(0, (f - n.at) / 240));
+    return (
+      <div style={{ position: "absolute", left: n.x - n.w / 2, top: n.y - n.h / 2, width: n.w, height: n.h, opacity: o, transform: `scale(${0.55 + 0.45 * p})`, border: `3px solid ${tone}`, boxShadow: `0 24px 70px rgba(0,0,0,0.65), 0 0 38px ${tone}33`, overflow: "hidden", background: "#000" }}>
+        <Img src={staticFile(n.img)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: n.pos || "50% 50%", transform: `scale(${z})` }} />
+        <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, padding: "16px 22px 18px", background: "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.82) 38%)" }}>
+          {n.tag ? <div style={{ fontFamily: F.mono, fontWeight: 700, fontSize: 24, letterSpacing: "0.12em", color: tone }}>{n.tag}</div> : null}
+          {n.label ? <div style={{ fontFamily: F.cond, fontWeight: 900, fontSize: n.size || 52, lineHeight: 1, color: "#fff" }}>{n.label}</div> : null}
+          {n.sub ? <div style={{ fontFamily: F.sans, fontWeight: 500, fontSize: 26, lineHeight: 1.2, color: "rgba(255,255,255,0.85)" }}>{n.sub}</div> : null}
+        </div>
+        {n.credit ? <div style={{ position: "absolute", right: 8, top: 6, fontFamily: F.sans, fontSize: 15, color: "rgba(255,255,255,0.85)", textShadow: "0 1px 3px #000" }}>{n.credit}</div> : null}
+      </div>); }
   return (
     <div style={{ position: "absolute", left: n.x - n.w / 2, top: n.y - n.h / 2, width: n.w, height: n.h, opacity: o, transform: `scale(${0.55 + 0.45 * p})`, background: `linear-gradient(160deg, ${t.bg2}, ${t.bg})`, border: `3px solid ${tone}`, boxShadow: `0 24px 70px rgba(0,0,0,0.65), 0 0 38px ${tone}33`, padding: "20px 26px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center", gap: 8 }}>
       {n.tag ? <div style={{ fontFamily: F.mono, fontWeight: 700, fontSize: 26, letterSpacing: "0.12em", color: tone }}>{n.tag}</div> : null}
@@ -105,11 +125,13 @@ function Window({ t, w }) {
   if (f < w.at) return null;
   return (
     <div style={{ position: "absolute", left: w.x - w.w / 2, top: w.y - w.h / 2, width: w.w, height: w.h, opacity: ramp(f, w.at, w.at + 5), transform: `scale(${0.6 + 0.4 * p})`, background: "#000", border: `4px solid ${t.mark}`, boxShadow: "0 30px 90px rgba(0,0,0,0.7)", overflow: "hidden" }}>
-      <Sequence from={w.at} layout="none"><OffthreadVideo src={staticFile(w.video)} muted startFrom={Math.round((w.ss || 0) * 30)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} /></Sequence>
+      {w.video ? <Sequence from={w.at} layout="none"><OffthreadVideo src={staticFile(w.video)} muted startFrom={Math.round((w.ss || 0) * 30)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} /></Sequence>
+        : w.image ? <Img src={staticFile(w.image)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: w.pos || "50% 50%", transform: `scale(${1.03 + 0.1 * Math.min(1, (f - w.at) / 300)})` }} /> : null}
+      {w.credit ? <div style={{ position: "absolute", right: 10, bottom: 8, fontFamily: F.sans, fontSize: 16, color: "rgba(255,255,255,0.85)", textShadow: "0 1px 3px #000" }}>{w.credit}</div> : null}
     </div>);
 }
 
-export function World({ t, cam, title, nodes = [], edges = [], window: win, chip, credit, status = "finding", bug }) {
+export function World({ t, cam, title, nodes = [], edges = [], window: win, chip, credit, status = "finding", bug, plate }) {
   const f = useCurrentFrame(), c = withDrift(camAt(cam, f), f), byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
   const std = blurFor(cam, f), inWin = win ? ramp(f, win.fillAt - 6, win.fillAt) : 0;
   return (
@@ -117,6 +139,7 @@ export function World({ t, cam, title, nodes = [], edges = [], window: win, chip
       <Fonts />
       <MotionBlur id="mbw" std={std}>
         <Ground t={t} cam={c} f={f} />
+        <Plate plate={plate} />
         <div style={{ position: "absolute", left: 960, top: 540, width: 0, height: 0, transform: `scale(${c.z}) translate(${-c.x}px, ${-c.y}px)`, transformOrigin: "0 0" }}>
           <svg width="1" height="1" style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>{edges.map((e, i) => <Edge key={i} t={t} e={e} nodes={byId} />)}</svg>
           {title ? <Title t={t} {...title} /> : null}
@@ -132,7 +155,7 @@ export function World({ t, cam, title, nodes = [], edges = [], window: win, chip
 }
 
 // ---------- chapter title: type-on word by word, a glitch step per word, a dated rule, a black beat
-export function Chapter({ t, kicker, words, rule = [], playhead = 0, blackFrom, bug, status = "finding" }) {
+export function Chapter({ t, kicker, words, rule = [], playhead = 0, blackFrom, bug, status = "finding", plate, credit }) {
   const f = useCurrentFrame(), cam = { x: 960, y: 540, z: 1 + f * 0.00045 };
   const cfg = rule.length ? rule : [];
   const lead = words.map((w) => Math.max(0, f - w.at)), last = words[words.length - 1].at;
@@ -141,6 +164,7 @@ export function Chapter({ t, kicker, words, rule = [], playhead = 0, blackFrom, 
     <AbsoluteFill style={{ background: t.bg }}>
       <Fonts />
       <Ground t={t} cam={cam} f={f} />
+      <Plate plate={plate} />
       <div style={{ position: "absolute", left: 120, right: 120, top: 120, textAlign: "left", fontFamily: F.cond, fontWeight: 900, fontSize: 330, lineHeight: 0.92, color: t.accent, letterSpacing: "0.01em", textTransform: "uppercase" }}>
         {kicker ? <div style={{ fontFamily: F.mono, fontWeight: 700, fontSize: 30, letterSpacing: "0.22em", color: "rgba(255,255,255,0.8)", marginBottom: 26, opacity: ramp(f, 0, 10) }}>{kicker}</div> : null}
         {words.map((w, i) => {
@@ -164,7 +188,7 @@ export function Chapter({ t, kicker, words, rule = [], playhead = 0, blackFrom, 
         </div>
       </div> : null}
       <Finish grain={0.06} vignette={0.55} />
-      <Status kind={status} from={4} /><Bug text={bug} />
+      <Status kind={status} from={4} /><Bug text={bug} />{credit ? <CreditTag text={credit} /> : null}
       <AbsoluteFill style={{ background: "#000", opacity: black }} />
     </AbsoluteFill>);
 }
@@ -192,11 +216,19 @@ function ReelShot({ t, s, len, n, tf }) {
   const gIn = s.enter === "glitch" ? 4 : 0, gOut = s.exit === "glitch" ? 4 : 0, g = f < gIn ? 1 - f / gIn : f >= len - gOut ? (f - (len - gOut) + 1) / gOut : 0;
   const whip = s.enter === "whip" ? Math.max(0, 1 - f / 12) : 0, dIn = s.enter === "defocus" ? Math.max(0, 1 - f / 16) : 0, dOut = s.exit === "defocus" ? Math.max(0, (f - (len - 18)) / 18) : 0;
   const blurPx = Math.max(whip * 38, dIn * 26, dOut * 26), wash = Math.max(dIn, dOut) * 0.28;
+  const mst = { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: s.pos || "50% 50%", transform: `scale(${sc * (1 + whip * 0.22)}) translateX(${whip * 120 * (n % 2 ? 1 : -1)}px)`, filter: blurPx > 0.4 ? `blur(${blurPx.toFixed(1)}px)` : undefined };
   const clip = (<AbsoluteFill style={{ background: "#000" }}>
-    <OffthreadVideo src={staticFile(s.video)} muted startFrom={Math.round((s.ss || 0) * 30)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: s.pos || "50% 50%", transform: `scale(${sc * (1 + whip * 0.22)}) translateX(${whip * 120 * (n % 2 ? 1 : -1)}px)`, filter: blurPx > 0.4 ? `blur(${blurPx.toFixed(1)}px)` : undefined }} />
+    {s.video ? <OffthreadVideo src={staticFile(s.video)} muted startFrom={Math.round((s.ss || 0) * 30)} style={mst} /> : <Img src={staticFile(s.image)} style={mst} />}
     <AbsoluteFill style={{ background: `rgba(255,255,255,${wash})` }} />
   </AbsoluteFill>);
   return g > 0 ? <Glitch id={`gl${tf}`} amt={0.25 + 0.75 * g} seed={(tf * 7 + n) % 90}>{clip}</Glitch> : clip;
+}
+// Caption over footage: one short line of the spoken claim, condensed and heavy, with a marker bar drawn under it (Moon's keyword captions).
+function Caption({ t, text, f }) {
+  const p = ramp(f, 0, 8, eo), bar = ramp(f, 4, 14, eio);
+  return <div style={{ position: "absolute", left: 0, right: 0, bottom: 150, textAlign: "center", opacity: p, transform: `translateY(${(1 - p) * 24}px)` }}>
+    <span style={{ position: "relative", display: "inline-block", padding: "6px 26px", fontFamily: F.cond, fontWeight: 900, fontSize: 92, lineHeight: 1, color: "#fff", textShadow: "0 6px 30px rgba(0,0,0,0.85)" }}>
+      <span style={{ position: "absolute", left: 0, bottom: 6, height: 26, width: `${bar * 100}%`, background: t.mark, opacity: 0.9 }} /><span style={{ position: "relative" }}>{text}</span></span></div>;
 }
 export function Reel({ t, shots, chip, bug, status = "reported", credit }) {
   const f = useCurrentFrame(), { durationInFrames: total } = useVideoConfig();
@@ -209,8 +241,9 @@ export function Reel({ t, shots, chip, bug, status = "reported", credit }) {
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 24%, rgba(0,0,0,0) 66%, rgba(0,0,0,0.55) 100%)" }} />
       <Finish grain={0.07} vignette={0.5} />
       <Status kind={status} from={2} /><Bug text={bug} />
-      {chip ? <div style={{ position: "absolute", right: 60, bottom: 54, fontFamily: F.mono, fontWeight: 700, fontSize: 22, letterSpacing: "0.12em", color: "#fff", background: "rgba(0,0,0,0.68)", border: `2px solid ${t.accent}`, padding: "7px 14px" }}>{chip}</div> : null}
-      <CreditTag text={credit || shots[i].credit || "Footage: Pixabay Content License · illustrative"} />
+      {shots[i].caption ? <Caption t={t} text={shots[i].caption} f={f - shots[i].at} /> : null}
+      {(shots[i].chip || chip) ? <div style={{ position: "absolute", right: 60, bottom: 54, fontFamily: F.mono, fontWeight: 700, fontSize: 22, letterSpacing: "0.12em", color: "#fff", background: "rgba(0,0,0,0.68)", border: `2px solid ${t.accent}`, padding: "7px 14px" }}>{shots[i].chip || chip}</div> : null}
+      <CreditTag text={shots[i].credit || credit || "Footage: Pixabay Content License · illustrative"} />
     </AbsoluteFill>);
 }
 

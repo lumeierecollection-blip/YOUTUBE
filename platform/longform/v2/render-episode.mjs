@@ -57,6 +57,11 @@ function sceneProps(scene, b) {
   const ac = autoCredit(ch, scene); if (ac.length) p.autoCredit = ac;
   // a clip that could not be fetched must not break the render: drop cutaways and montage shots whose file is missing
   const have = (m) => !(m.video && !existsSync(join(REMOTION, "public", m.video))) && !(m.image && !existsSync(join(REMOTION, "public", m.image)));
+  // a clip referenced anywhere else (world window, plate, reel shot, node) that was not fetched: use the entry's fallbackImage if it has one, else drop the video key
+  // (Window and Plate draw nothing without media; reel shots with neither are removed). Added 2026-12-13 for the Last Clause rebuild.
+  const fixMissing = (o) => { if (Array.isArray(o)) o.forEach(fixMissing); else if (o && typeof o === "object") { if (typeof o.video === "string" && !existsSync(join(REMOTION, "public", o.video))) { if (o.fallbackImage) { o.image = o.fallbackImage; if (o.fallbackCredit) o.credit = o.fallbackCredit; } delete o.video; } Object.values(o).forEach(fixMissing); } };
+  fixMissing(p);
+  if (p.type === "reel" && p.shots) p.shots = p.shots.filter((s) => s.video || s.image);
   const cm = (() => { try { const d = join(REMOTION, "public/lf2/footage"); return readdirSync(d).filter((f) => f.startsWith("footage-commons-")).flatMap((f) => JSON.parse(readFileSync(join(d, f), "utf8"))); } catch { return []; } })();
   const withCredit = (m) => { const e = cm.find((c) => m.video && m.video.endsWith(c.file.split("/").pop())); return e ? { ...m, credit: e.credit } : m; };
   if (p.cutaways) p.cutaways = p.cutaways.filter(have).map(withCredit);

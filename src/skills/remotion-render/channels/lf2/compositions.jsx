@@ -30,11 +30,13 @@ const Shot = ({ sh, n }) => {
     <AbsoluteFill style={{ background: "#000" }}>
       {sh.video ? <OffthreadVideo src={staticFile(sh.video)} muted startFrom={Math.round((sh.ss || 0) * 30)} style={media} /> : <Img src={staticFile(sh.image)} style={media} />}
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 25%, rgba(0,0,0,0) 70%, rgba(0,0,0,0.5) 100%)" }} />
+      {sh.label ? <div style={{ position: "absolute", left: 60, bottom: 60, fontFamily: "JetBrains Mono, monospace", fontWeight: 700, fontSize: 26, letterSpacing: "0.12em", color: "#fff", background: "rgba(0,0,0,0.68)", padding: "8px 16px", borderLeft: "6px solid rgba(255,255,255,0.9)" }}>{sh.label}</div> : null}
       <div style={{ position: "absolute", right: 28, bottom: 18, fontFamily: "Inter, Helvetica, Arial, sans-serif", fontSize: 16, color: "rgba(255,255,255,0.8)", textShadow: "0 1px 3px #000" }}>{sh.credit || "Footage: Pixabay Content License · illustrative"}</div>
     </AbsoluteFill>
   );
 };
-const Cutaways = ({ list }) => <>{list.map((c, i) => <Sequence key={i} from={Math.round((c.at || 0) * 30)} durationInFrames={Math.max(1, Math.round((c.dur || 2.5) * 30))} layout="none"><Shot sh={c} n={i} /></Sequence>)}</>;
+// c.f (a frame, e.g. resolved from a narration cue { $w }) takes precedence over c.at (seconds), so a cutaway lands on the word it illustrates.
+const Cutaways = ({ list }) => <>{list.map((c, i) => <Sequence key={i} from={c.f != null ? c.f : Math.round((c.at || 0) * 30)} durationInFrames={Math.max(1, Math.round((c.dur || 2.5) * 30))} layout="none"><Shot sh={c} n={i} /></Sequence>)}</>;
 // The shots repeat in order until the beat ends: a beat longer than its shots used to end on the black background (2.75 s and 6.75 s of black in the
 // 18 Nov 2026 home-advantage render). Repeats start later in each clip (ss + 1.5 s per pass, wrapped at 5 s so it stays inside a 9 s clip) so a repeat is not the identical picture.
 const Montage = ({ shots = [] }) => { const { durationInFrames: total } = useVideoConfig(); const list = []; let at = 0, pass = 0;
