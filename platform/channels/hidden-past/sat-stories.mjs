@@ -18,6 +18,7 @@ const LOC_EU = JSON.parse(readFileSync(join(here, "../../../data/geo/phase-b/hp-
 const GEO_BU = JSON.parse(readFileSync(join(here, "../../../data/geo/phase-b/hp-geo-busingen.json"), "utf8"));
 const GEO_JU = JSON.parse(readFileSync(join(here, "../../../data/geo/phase-b/hp-geo-jungholz.json"), "utf8"));
 const GEO_BA = JSON.parse(readFileSync(join(here, "../../../data/geo/phase-b/hp-geo-baarle.json"), "utf8"));
+const GEO_DI = JSON.parse(readFileSync(join(here, "../../../data/geo/phase-b/hp-geo-diomede.json"), "utf8"));
 
 // Overlay colours come from config/hp-geo-palette.json (the same family the long-form GeoMap uses: zone red, white guide lines).
 const LOC = JSON.parse(readFileSync(join(here, "../../../data/geo/phase-b/hp-locator.json"), "utf8"));
@@ -369,6 +370,60 @@ const BA_META = {
   tags: ["Baarle-Hertog", "Baarle-Nassau", "enclave", "exclave", "Belgium", "Netherlands", "border", "Hidden Past"],
 };
 
+// ---------------------------------------------------------------- Diomede Islands
+// Geometry: scripts/phase-b/build-hp-geo-diomede.mjs (OSM outlines; border line at the article's 168°58'37"W). The measured closest gap, 3.74 km, agrees with the
+// article's 3.8 km, which is the figure the narration uses. Script order: the strange fact first (near in space, far in time), the map proof, the answer, then escalation.
+const DI_SRC = { id: "wiki-diomede-islands", url: "https://en.wikipedia.org/wiki/Diomede_Islands", api: "Diomede Islands" };
+const DI_BIG = GEO_DI.coords["Big Diomede Island"], DI_LIT = GEO_DI.coords["Little Diomede Island"], DI_VIL = GEO_DI.coords["Diomede, Alaska"];
+const DI_MID = [(DI_BIG[0] + DI_LIT[0]) / 2, (DI_BIG[1] + DI_LIT[1]) / 2];
+const DI_GAP = GEO_DI.measured.gap_points;
+const di = (id, text, ...m) => claim(DI_SRC, id, text, m);
+const DI_CLAIMS = [
+  di("D1", "Big Diomede is Russian (Chukotka); Little Diomede is a U.S. island (Alaska).", "One is the Russian island of Big Diomede (part of Chukotka). The other is the U.S. island of Little Diomede (part of Alaska)"),
+  di("D2", "At their closest points the two islands are about 3.8 km apart.", "At their closest points, the two islands are approximately 2.4 miles (3.8 km) away from each other"),
+  di("D3", "They are separated by the International Date Line; Big Diomede is 21 hours ahead of Little Diomede (20 in summer).", "Because they are separated by the International Date Line", "Big Diomede is 21 hours ahead of Little Diomede (20 in summer)"),
+  di("D4", "The islands are sometimes called Tomorrow Island and Yesterday Island.", "the islands are sometimes called Tomorrow Island (Big Diomede) and Yesterday Island (Little Diomede)"),
+  di("D5", "During the Cold War the gap was the border between the United States and the Soviet Union, known as the Ice Curtain.", "During the Cold War, that gap constituted the border between the United States and the Soviet Union, and became known as the", "Ice Curtain"),
+  di("D6", "In 1987 Lynne Cox swam from one island to the other and was congratulated by both Gorbachev and Reagan.", "In 1987, however, Lynne Cox swam from one island to the other and was congratulated by both Mikhail Gorbachev and Ronald Reagan for her feat"),
+  di("D7", "After a military base was set up in 1948, the Soviet government moved Big Diomede's indigenous population to the mainland; only military units live there now.", "After establishing a military base there in 1948, the Soviet government relocated the indigenous population of Big Diomede Island to mainland Russia", "The island is now inhabited only by military units"),
+  di("D8", "Under the right winter conditions, an ice bridge spans the distance between the islands.", "Under the right winter conditions, an ice bridge spans the distance between the two islands"),
+];
+const DI_SLOTS = [
+  { id: "hook", scene: 0, variants: [V("These two islands are three point eight kilometres apart, and twenty-one hours apart.", ["D2", "D3"]), V("These islands are under four kilometres apart, and a day apart in time.", ["D2", "D3"])] },
+  { id: "line", scene: 1, variants: [V("The left one is Russia. The right one is the United States, and the International Date Line runs between them.", ["D1", "D3"]), V("Russia on the left, the United States on the right, the date line between.", ["D1", "D3"])] },
+  { id: "names", scene: 2, variants: [V("So people call them Tomorrow Island and Yesterday Island.", ["D4"])] },
+  { id: "curtain", scene: 3, variants: [V("In the Cold War, this gap was the border between America and the Soviet Union: the Ice Curtain.", ["D5"]), V("In the Cold War, this gap was the Ice Curtain.", ["D5"])] },
+  { id: "swim", scene: 4, variants: [V("In 1987, Lynne Cox swam across, and both Gorbachev and Reagan congratulated her.", ["D6"]), V("In 1987, a swimmer crossed it, and Gorbachev and Reagan both praised her.", ["D6"])] },
+  { id: "base", scene: 5, optional: true, variants: [V("In 1948 the Soviets moved Big Diomede's native people to the mainland. Only soldiers live there now.", ["D7"]), V("Today only soldiers live on the Russian island.", ["D7"])] },
+  { id: "ice", scene: 6, optional: true, variants: [V("Some winters, ice bridges the gap.", ["D8"])] },
+  { id: "cta", scene: 7, ...NR, variants: [V("Would you swim from yesterday into tomorrow?"), V("Would you make that swim?")] },
+];
+const DI_FILLS = (o = 0.45) => [{ k: "fill", geo: "bigDiomede", color: C.zone, outline: C.guide, opacity: o, keep: true, t: 0.1 }, { k: "fill", geo: "littleDiomede", color: C.water, outline: C.guide, opacity: o, keep: true, t: 0.3 }];
+const DI_LINE = (t = 0.4) => ({ k: "line", geo: "diomedeBorder", color: C.route, width: 6, dash: [3, 2], d: 1.6, t, casing: false });
+const DI_SCENES = [
+  { kind: "hook", objective: "Both islands in one frame, the gap between them drawn", background: "satellite imagery", cam: { at: DI_MID, z: 12.6 }, tag: "3.8 km apart, 21 hours apart",
+    overlays: [...DI_FILLS(0.4), { k: "line", coords: DI_GAP, color: C.guide, width: 5, d: 1.0, t: 0.6, casing: false }, { k: "label", at: [(DI_GAP[0][0] + DI_GAP[1][0]) / 2, (DI_GAP[0][1] + DI_GAP[1][1]) / 2], text: "3.8 km", kind: "place", dy: -36, t: 1.0 }] },
+  { kind: "line", objective: "The date line drawn down the strait between Russia and the US", background: "satellite imagery", cam: { at: DI_MID, z: 12.3 }, tag: "Russia | the date line | United States",
+    overlays: [...DI_FILLS(0.45), DI_LINE(0.3), { k: "label", at: DI_BIG, text: "Russia", kind: "zone", dy: -6, t: 0.4 }, { k: "label", at: DI_LIT, text: "United States", kind: "place", dy: -6, t: 0.9 }] },
+  { kind: "names", objective: "Each island labelled with its nickname", background: "satellite imagery", cam: { at: DI_MID, z: 12.5 }, tag: "Tomorrow Island, Yesterday Island",
+    overlays: [...DI_FILLS(0.45), DI_LINE(0.1), { k: "label", at: DI_BIG, text: "Tomorrow", kind: "zone", dy: -6, t: 0.3 }, { k: "label", at: DI_LIT, text: "Yesterday", kind: "place", dy: -6, t: 0.8 }] },
+  { kind: "curtain", objective: "Close on the gap with the border line", background: "satellite imagery", cam: { at: [(DI_GAP[0][0] + DI_GAP[1][0]) / 2, (DI_GAP[0][1] + DI_GAP[1][1]) / 2], z: 13.4 }, tag: "Cold War: the Ice Curtain",
+    overlays: [...DI_FILLS(0.4), DI_LINE(0.2), { k: "label", at: [GEO_DI.border[0][0], DI_MID[1] + 0.02], text: "USA | USSR", kind: "place", t: 0.7 }] },
+  { kind: "swim", objective: "The crossing drawn from one island to the other", background: "satellite imagery", cam: { at: DI_MID, z: 12.8 }, tag: "1987: swum across",
+    overlays: [...DI_FILLS(0.4), DI_LINE(0.1), { k: "line", coords: [DI_GAP[1], DI_GAP[0]], color: C.route, width: 7, d: 1.8, t: 0.4, arrow: true }], stat: { color: C.zone, t: 1.4, rows: [{ value: "1987", label: "Lynne Cox swims between the islands" }], source: "Source: Wikipedia, Diomede Islands" } },
+  { kind: "base", objective: "Close on Big Diomede with the military tag", background: "satellite imagery", cam: { at: DI_BIG, z: 13.2 }, tag: "Since 1948: soldiers only",
+    overlays: [DI_FILLS(0.45)[0], { k: "label", at: DI_BIG, text: "Military only", kind: "zone", dy: -6, t: 0.5 }] },
+  { kind: "ice", objective: "Both islands, the gap filled with the ice-bridge label", background: "satellite imagery", cam: { at: DI_MID, z: 12.4 }, tag: "Some winters: an ice bridge",
+    overlays: [...DI_FILLS(0.4), { k: "line", coords: DI_GAP, color: C.guide, width: 12, d: 1.2, t: 0.3, casing: false }] },
+  { kind: "close", objective: "Pull back to the Bering Strait, then the question", background: "satellite imagery", cam: { at: DI_MID, z: 11.4 }, tag: "Would you swim it?",
+    overlays: [...DI_FILLS(0.45), DI_LINE(0.1), { k: "label", at: [DI_MID[0] - 0.25, DI_MID[1] + 0.08], text: "Russia", kind: "country", t: 0.6 }, { k: "label", at: [DI_MID[0] + 0.25, DI_MID[1] - 0.08], text: "Alaska (US)", kind: "country", t: 0.8 }] },
+];
+const DI_META = {
+  title: "These Islands Are 3.8 km Apart and 21 Hours Apart #Shorts",
+  description: "The Diomede Islands sit in the middle of the Bering Strait: Big Diomede is Russian, Little Diomede is part of Alaska. At their closest points they are about 3.8 km apart, but the International Date Line runs between them, so Big Diomede is 21 hours ahead (20 in summer). They are sometimes called Tomorrow Island and Yesterday Island. In the Cold War the gap was known as the Ice Curtain; in 1987 Lynne Cox swam across.\n\nSource: https://en.wikipedia.org/wiki/Diomede_Islands (secondary summary).\nImagery: Sentinel-2 cloudless by EOX (CC BY 4.0). Island outlines: © OpenStreetMap contributors (ODbL); border line at 168°58'37\"W as given in the article. Locator outlines: Natural Earth (public domain); flags: Wikimedia Commons.\n\n#Shorts #geography #maps #HiddenPast",
+  tags: ["Diomede Islands", "Big Diomede", "Little Diomede", "Bering Strait", "International Date Line", "Ice Curtain", "Russia", "Alaska", "Hidden Past"],
+};
+
 // Locator inset content: which country, where in it, and the neighbour. Outlines and flags are fetched data (hp-locator.json), the marker is the article's own coordinate.
 const locator = (marker, place) => ({ countries: LOC.countries, flagData: LOC.flags, flags: ["United States", "Canada"], labels: [{ text: "United States", at: [-100, 39] }, { text: "Canada", at: [-100, 53] }], marker, place });
 
@@ -380,6 +435,7 @@ export const STORIES = {
   busingen: { topic: "Büsingen: the German village that voted to join Switzerland", sources: { wi: BU_SRC }, claims: BU_CLAIMS, slots: BU_SLOTS, scenes: BU_SCENES, meta: BU_META, locator: locatorEu(BU, "Büsingen, Germany", ["Germany", "Switzerland"], { Germany: "home", Switzerland: "neighbor" }, { bbox: [3.5, 44.5, 15.5, 54.5], labels: [{ text: "Germany", at: [10.3, 51.2] }, { text: "Switzerland", at: [8.2, 46.8] }] }), sourceTag: "Source: Wikipedia, Büsingen am Hochrhein. Road shown: computed route to Gailingen, about 3 miles." },
   jungholz: { topic: "Jungholz: the Austrian village that touches Austria at one point", sources: { wi: JU_SRC }, claims: JU_CLAIMS, slots: JU_SLOTS, scenes: JU_SCENES, meta: JU_META, locator: locatorEu(JU, "Jungholz, Austria", ["Austria", "Germany"], { Austria: "home", Germany: "neighbor" }, { bbox: [5.5, 45.5, 17.5, 55], labels: [{ text: "Germany", at: [10.3, 51.2] }, { text: "Austria", at: [14.3, 47.5] }] }), sourceTag: "Source: Wikipedia, Jungholz. Road shown: computed route to Schattwald, about 14 km." },
   baarle: { topic: "Baarle: 22 pieces of Belgium inside the Netherlands, and 7 Dutch pieces inside those", sources: { wi: BA_SRC }, claims: BA_CLAIMS, slots: BA_SLOTS, scenes: BA_SCENES, meta: BA_META, locator: locatorEu(BA_TOWN, "Baarle, Belgium and the Netherlands", ["Belgium", "Netherlands"], { Belgium: "home", Netherlands: "neighbor" }, { bbox: [1.5, 48.8, 9.5, 54.2], labels: [{ text: "Netherlands", at: [5.6, 52.6] }, { text: "Belgium", at: [4.6, 50.5] }] }), sourceTag: "Source: Wikipedia, Baarle-Hertog. Areas: OpenStreetMap municipal boundaries." },
+  diomede: { topic: "The Diomede Islands: 3.8 km apart and 21 hours apart", sources: { wi: DI_SRC }, claims: DI_CLAIMS, slots: DI_SLOTS, scenes: DI_SCENES, meta: DI_META, locator: { countries: LOC_EU.countries, flagData: { ...LOC_EU.flags, "United States": LOC_EU.flags["United States of America"] }, bbox: [-180, 58, -150, 71.5], roles: { Russia: "home", "United States of America": "neighbor" }, flags: ["Russia", "United States"], labels: [{ text: "Russia", at: [-174.5, 67.3] }, { text: "Alaska", at: [-156, 65.2] }], marker: DI_MID, place: "Diomede Islands, Bering Strait" }, sourceTag: "Source: Wikipedia, Diomede Islands. Border line at 168°58'37\"W as the article gives it." },
   "point-roberts": { topic: "Point Roberts: the US town reached only through Canada", sources: { wi: PR_SRC }, claims: PR_CLAIMS, slots: PR_SLOTS, scenes: PR_SCENES, meta: PR_META, locator: locator(PRC, "Point Roberts, Washington"), sourceTag: "Source: Wikipedia, Point Roberts, Washington. Road shown: computed route, about 26 miles." },
 };
-export const GEO_PROPS = { ...GEO, busingen: GEO_BU.busingen, dorflingen: GEO_BU.dorflingen, stripRoute: GEO_BU.strip.route, jungholz: GEO_JU.jungholz, schattwald: GEO_JU.schattwald, jungholzRoute: GEO_JU.route.coords, baarleBE: GEO_BA.belgianExclaves, baarleNL: GEO_BA.dutchCounterEnclaves, llivia: GEO_EU.llivia, ur: GEO_EU.ur, bourgMadame: GEO_EU.bourgMadame, corridorRoute: GEO_EU.corridor.route, lakeRing: GEO.lake.geometry.coordinates[0], routeCoords: GEO.route.coords };
+export const GEO_PROPS = { ...GEO, busingen: GEO_BU.busingen, dorflingen: GEO_BU.dorflingen, stripRoute: GEO_BU.strip.route, jungholz: GEO_JU.jungholz, schattwald: GEO_JU.schattwald, jungholzRoute: GEO_JU.route.coords, baarleBE: GEO_BA.belgianExclaves, baarleNL: GEO_BA.dutchCounterEnclaves, bigDiomede: GEO_DI.bigDiomede, littleDiomede: GEO_DI.littleDiomede, diomedeBorder: GEO_DI.border, llivia: GEO_EU.llivia, ur: GEO_EU.ur, bourgMadame: GEO_EU.bourgMadame, corridorRoute: GEO_EU.corridor.route, lakeRing: GEO.lake.geometry.coordinates[0], routeCoords: GEO.route.coords };
