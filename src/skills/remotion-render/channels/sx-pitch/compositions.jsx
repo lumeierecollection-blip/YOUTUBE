@@ -2,8 +2,11 @@
 // claude/rl-pitch-shorts after the 12-12 "eleven goals" attempt (channels/sx) was rejected for being 100% text cards.
 // Reuses, deliberately, instead of reinventing:
 //  - the shot-map formula from channels/lf2/rival.jsx ShotMap: circle radius = 7 + sqrt(xg)*46 (area proportional to xG), filled = goal,
-//    the "home attacks right / away mirrored" convention for combining two matches' events onto one shot map, the real pitch marking
-//    coordinates (penalty boxes, six-yard boxes, penalty arcs, centre circle, goal mouths) from its Pitch() component.
+//    and the real pitch marking coordinates (penalty boxes, six-yard boxes, penalty arcs, centre circle, goal mouths) from its Pitch()
+//    component. NOT reused: ShotMap's "home attacks right / away mirrored" convention, which is right for combining two teams within
+//    ONE match but wrong across two different matches (build-pitch.mjs found, from the actual fetched data, that a team's own shot
+//    location is already given in its own attacking direction in every match - mirroring by home/away sent Barcelona's two matches to
+//    opposite ends of the pitch; see build-pitch.mjs's comment for the measurement that caught it).
 //  - the theme shape (t.bg/turfA/turfB/line/accent/teams{fill,ring,ink}) from config/longform-v2.json's rival-lines theme, where colour
 //    for this whole render pipeline is required to live (CHECK-REGISTER.md SCR-13 / DEL-30) - Barcelona/Real Madrid were added there,
 //    not here.
@@ -37,12 +40,15 @@ const COMMON_NAME = {
 const shortName = (full) => COMMON_NAME[full] || full.split(" ").slice(-1)[0];
 
 function cam(scenes, f) {
+  // BUG (run 49165381934's frames: the hook scene was already zoomed to m1's framing by ~1s in): the transition window used to run
+  // [a.f0, a.f0+22] - the 22 frames right after scene a STARTS - so on any scene longer than 22 frames, interpolate's clamped
+  // extrapolation held the pan/zoom at "fully arrived at b" for the whole rest of scene a. The window has to be the 22 frames
+  // BEFORE scene b starts, so the camera holds a's framing until just before the cut.
   let i = 0; while (i < scenes.length - 1 && f >= scenes[i + 1].f0) i++;
   const a = scenes[i], b = scenes[Math.min(i + 1, scenes.length - 1)];
   if (a === b) return { ...a, S: BASE_S * a.zoom };
-  const t = interpolate(f, [a.f0, a.f0 + 22], [0, 1], { ...clamp, easing: eio });   // 22-frame pan/zoom into the next scene
-  const k = f >= b.f0 ? 1 : t;
-  const cx = a.cx + (b.cx - a.cx) * k, cy = a.cy + (b.cy - a.cy) * k, zoom = a.zoom + (b.zoom - a.zoom) * k;
+  const t = interpolate(f, [b.f0 - 22, b.f0], [0, 1], { ...clamp, easing: eio });
+  const cx = a.cx + (b.cx - a.cx) * t, cy = a.cy + (b.cy - a.cy) * t, zoom = a.zoom + (b.zoom - a.zoom) * t;
   return { ...a, cx, cy, zoom, S: BASE_S * zoom };
 }
 const proj = (c) => (x, y) => [540 + (y - c.cy) * c.S, VCENTER + (x - c.cx) * c.S, c.zoom];
@@ -129,9 +135,13 @@ export function SXPitch({ words = [], shots = [], scenes = [], credit, payoff, h
         <Markings P={P} t={t_bg} />
         {revealed.map((s, i) => <ShotDot key={i} P={P} s={s} f={f} t={t_bg} glow={!!activeHi && activeHi.player === s.player} />)}
         <rect width="1080" height="1920" fill="url(#pv)" />
+        {/* BUG (run 49165381934: both scoreboard chips never appeared at all, in any frame) - Chip renders raw <g>/<rect>/<text>,
+            which a browser drops silently outside an <svg> parent; these two calls used to sit directly under AbsoluteFill. They use
+            the same 1080x1920 screen-pixel space as this svg (not the pitch projector), so they belong here, drawn after the pitch
+            and its vignette so they sit visibly on top of the grass. */}
+        <Chip x={30} align="left" team="Barcelona" totals={totB} t={t_bg} op={chipOp} />
+        <Chip x={1050} align="right" team="Real Madrid" totals={totR} t={t_bg} op={chipOp} />
       </svg>
-      <Chip x={30} align="left" team="Barcelona" totals={totB} t={t_bg} op={chipOp} />
-      <Chip x={1050} align="right" team="Real Madrid" totals={totR} t={t_bg} op={chipOp} />
       <div style={{ position: "absolute", left: 0, right: 0, top: 158, textAlign: "center", fontFamily: F.cond, fontWeight: 700, fontSize: 26, letterSpacing: "0.18em", color: "rgba(255,255,255,0.78)", opacity: sceneLabelOp }}>{scene.label}</div>
       {payoff && f >= payoff.f0 && (() => { const a = ramp(f - payoff.f0, 0, 16, expo); return (
         <div style={{ position: "absolute", left: 0, right: 0, top: 232, textAlign: "center", opacity: a, transform: `translateY(${(1 - a) * -16}px)` }}>

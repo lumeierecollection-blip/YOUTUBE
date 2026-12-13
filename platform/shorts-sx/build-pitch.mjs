@@ -39,13 +39,17 @@ if ((words[words.length - 1].t1 + 0.3) * FPS > frames) throw new Error(`narratio
 const scenes = S.SCENES.map((sc) => ({ ...sc, f0: sc.at ? frameOf(findWord(sc.at)) : 0 }));
 console.log("scenes:", scenes.map((s) => `${s.id}@${(s.f0 / FPS).toFixed(1)}s`).join(" "));
 
-// ---- 3. shots: real StatsBomb events, mirrored onto one shot map per match (rival.jsx ShotMap convention: home attacks "right"/toward
-// x=120, away mirrored (120-x, 80-y), so both matches' shots land on the same half of the pitch) -------------------------------------
+// ---- 3. shots: real StatsBomb events. rival.jsx's ShotMap mirrors the away team (120-x, 80-y) to bring both sides of ONE match onto
+// the same half of the pitch; checked here against the actual fetched data (node -e printing each team's average raw shot x per
+// match) and that does NOT apply across two different matches: StatsBomb's own "location" for a Shot is already given in that team's
+// attacking direction (both Barcelona AND Real Madrid average x = 93-106 in BOTH matches, home or away - run 49165381934's frames
+// showed why this matters: mirroring by home/away sent Barcelona's two matches' shots to opposite ends of the pitch). No mirroring
+// needed: every shot's real x,y already points at the goal it was actually at.
 const DATA = JSON.parse(readFileSync(join(ROOT, "data/rival-lines/clasicos-shots.json"), "utf8"));
 const matchScenes = scenes.filter((sc) => sc.matchId && sc.matchId !== "combined");
 const shots = [], highlights = [];
 for (const sc of matchScenes) {
-  const m = DATA[sc.matchId], home = m.info.home;
+  const m = DATA[sc.matchId];
   const next = scenes[scenes.indexOf(sc) + 1];
   const end = next ? next.f0 : frames;
   const ordered = m.shots.slice().sort((a, b) => a.minute - b.minute || a.second - b.second);
@@ -55,7 +59,7 @@ for (const sc of matchScenes) {
   for (const pa of anchors) { const g = ordered.find((x) => x.player === pa.player && x.outcome === "Goal"); if (g) { const wf = frameOf(findWord(pa.at)); lockedFrame[`${g.player}|${g.minute}|${g.second}`] = wf; highlights.push({ f0: wf, player: g.player }); } }
   const buf = 10, span = Math.max(1, end - sc.f0 - 2 * buf);
   ordered.forEach((sh, i) => {
-    const display = { x: sh.team === home ? sh.x : 120 - sh.x, y: sh.team === home ? sh.y : 80 - sh.y };
+    const display = { x: sh.x, y: sh.y };
     const evenFrame = Math.round(sc.f0 + buf + ((i + 0.5) / ordered.length) * span);
     // an anchored goal reveals AT its natural slot or earlier (never later), so it already exists on the pitch by the moment the
     // narration says the player's name and the highlight glow (above) actually has something to glow on
