@@ -1,0 +1,6 @@
+Error: slot "hook" has more than one sentence ending in: Twenty-two pieces of Belgium sit inside the Netherlands. And seven pieces of the Netherlands sit inside those.
+    at fitScript (file:///home/runner/work/YOUTUBE/YOUTUBE/platform/production/fitscript.mjs:11:171)
+    at fitFor (file:///home/runner/work/YOUTUBE/YOUTUBE/platform/channels/hidden-past/sat-short-preview.mjs:56:41)
+    at Module.satShortPreview (file:///home/runner/work/YOUTUBE/YOUTUBE/platform/channels/hidden-past/sat-short-preview.mjs:57:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///home/runner/work/YOUTUBE/YOUTUBE/platform/preview/run.mjs:20:3
