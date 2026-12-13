@@ -41,8 +41,8 @@ def metrics(r):
         "text_card_pct": share("asset_type", lambda s: s == "text_card"),
         "animation_pct": share("asset_type", lambda s: s == "animation"),
         "static_pct": share("motion", lambda s: s == "static"),
-        "music_pct": ashare(lambda e: present(e.get("music"))),
-        "sfx_pct": ashare(lambda e: present(e.get("sound_effects"))),
+        "music_claimed_pct": ashare(lambda e: present(e.get("music"))),
+        "sfx_claimed_pct": ashare(lambda e: present(e.get("sound_effects"))),
         "first_visual": (op.get("first_visual") or {}).get("observed"),
         "first_line": (op.get("first_spoken_line") or {}).get("quote"),
         "hook": (op.get("hook_mechanism") or {}).get("observed"),
@@ -54,7 +54,7 @@ def metrics(r):
         "music_examples": list(dict.fromkeys(str(e.get("music")) for e in at if present(e.get("music"))))[:3],
     }
 
-COLS = ["changes_per_min", "median_shot_s", "changes_first_30s", "footage_pct", "photo_pct", "map_pct", "chart_diagram_pct", "document_pct", "text_card_pct", "animation_pct", "static_pct", "music_pct", "sfx_pct"]
+COLS = ["changes_per_min", "median_shot_s", "changes_first_30s", "footage_pct", "photo_pct", "map_pct", "chart_diagram_pct", "document_pct", "text_card_pct", "animation_pct", "static_pct", "music_claimed_pct", "sfx_claimed_pct"]
 
 def main():
     src, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
@@ -76,7 +76,7 @@ def main():
     for ch in sorted({r["channel"] for r in rows}):
         R = [r for r in rows if r["channel"] == ch]; ours = [r for r in R if r["role"] == "ours"]; refs = [r for r in R if r["role"] != "ours"]
         L = [f"# {ch}: our published videos vs references (Gemini video+audio analysis)", "",
-             "Label: AI VIDEO+AUDIO ANALYSIS, not a person watching or listening. Same prompt for both sides. `changes_per_min` counts the visual changes the model described per analysed minute: a floor, not a measured cut rate. Shares are % of described screen time (visual) or audio-timeline time (music, SFX).", "",
+             "**AUDIO CLAIMS ARE NOT EVIDENCE.** audio-truth run 49150518891 measured our uploaded Llívia Short at 14 silent gaps (16% of runtime under -45 dB) and Büsingen at 10, while Gemini described a continuous synth bed and whooshes on both; their render records hold no music or sfx manifest. `music_claimed_pct` and `sfx_claimed_pct` are what the model said, kept only to show the failure. Use measured audio (reverse-engineering/audio-truth, docs/moon-study/SOUND-AND-MOTION-REPORT.md, VIDEO-RECORDS AUDIO-MEASURED) instead.", "", "Label: AI VIDEO+AUDIO ANALYSIS, not a person watching or listening. Same prompt for both sides. `changes_per_min` counts the visual changes the model described per analysed minute: a floor, not a measured cut rate. Shares are % of described screen time (visual) or audio-timeline time (music, SFX).", "",
              "## Medians", "", "| metric | ours (n=%d) | references (n=%d) |" % (len(ours), len(refs)), "|---|---|---|"]
         med = lambda xs, k: (round(st.median([x[k] for x in xs if x[k] is not None]), 1) if [x for x in xs if x[k] is not None] else "-")
         for k in COLS: L.append(f"| {k} | {med(ours, k)} | {med(refs, k)} |")
