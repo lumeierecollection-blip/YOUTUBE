@@ -1,0 +1,87 @@
+{
+  "topic_slug": "esa-gaia-dr4-adds-550-exoplanets-2-8-billion-stars",
+  "strongest_angle": "The European Space Agency's Gaia space telescope released Data Release 4 containing 1.5 trillion observations, mapping 2.8 billion celestial objects and uncovering approximately 9,600 exoplanet candidates with about 550 confirmed.",
+  "key_facts": [
+    {
+      "fact": "The European Space Agency released Gaia Data Release 4 containing positions, motions, and characteristics of approximately 2.8 billion stars and celestial objects.",
+      "source_url": "https://www.nature.com/articles/d41586-026-03929-9",
+      "source_name": "Nature",
+      "confidence": "high"
+    },
+    {
+      "fact": "The European Space Agency's Gaia spacecraft made 1.5 trillion observations between 2014 and 2020 for Data Release 4.",
+      "source_url": "https://www.nature.com/articles/d41586-026-03929-9",
+      "source_name": "Nature",
+      "confidence": "high"
+    },
+    {
+      "fact": "Gaia Data Release 4 publishes a huge sample of approximately 9,600 exoplanet candidates, of which about 550 are as good as confirmed.",
+      "source_url": "https://www.cosmos.esa.int/web/gaia/dr4-exoplanets",
+      "source_name": "COSMOS Gaia",
+      "confidence": "high"
+    },
+    {
+      "fact": "The colossal Gaia Data Release 4 dataset contains more than 400 terabytes, equivalent to 400,000 gigabytes of information.",
+      "source_url": "https://www.livescience.com/space/astronomy/gaia-spacecrafts-largest-ever-map-of-the-milky-way-reveals-billions-of-stars-planets-and-black-holes-never-seen-before",
+      "source_name": "Live Science",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Celestial objects and stars mapped",
+      "value": 2800000000,
+      "unit": "stars and celestial objects",
+      "source_url": "https://www.nature.com/articles/d41586-026-03929-9"
+    },
+    {
+      "label": "Observations made by Gaia",
+      "value": 1500000000000,
+      "unit": "observations",
+      "source_url": "https://www.nature.com/articles/d41586-026-03929-9"
+    },
+    {
+      "label": "Exoplanet candidates published",
+      "value": 9600,
+      "unit": "exoplanet candidates",
+      "source_url": "https://www.cosmos.esa.int/web/gaia/dr4-exoplanets"
+    },
+    {
+      "label": "Confirmed exoplanets",
+      "value": 550,
+      "unit": "confirmed exoplanets",
+      "source_url": "https://www.cosmos.esa.int/web/gaia/dr4-exoplanets"
+    },
+    {
+      "label": "Dataset data volume",
+      "value": 400,
+      "unit": "terabytes",
+      "source_url": "https://www.livescience.com/space/astronomy/gaia-spacecrafts-largest-ever-map-of-the-milky-way-reveals-billions-of-stars-planets-and-black-holes-never-seen-before"
+    },
+    {
+      "label": "Dataset gigabytes",
+      "value": 400000,
+      "unit": "gigabytes",
+      "source_url": "https://www.livescience.com/space/astronomy/gaia-spacecrafts-largest-ever-map-of-the-milky-way-reveals-billions-of-stars-planets-and-black-holes-never-seen-before"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "European Space Agency",
+      "kind": "organization"
+    },
+    {
+      "name": "Gaia",
+      "kind": "object"
+    },
+    {
+      "name": "Milky Way",
+      "kind": "place"
+    },
+    {
+      "name": "Alexandra Witze",
+      "kind": "person"
+    }
+  ]
+}

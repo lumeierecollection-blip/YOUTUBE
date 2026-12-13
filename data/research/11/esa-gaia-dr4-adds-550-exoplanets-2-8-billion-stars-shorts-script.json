@@ -1,0 +1,91 @@
+{
+  "channel_id": "11",
+  "topic_slug": "esa-gaia-dr4-adds-550-exoplanets-2-8-billion-stars",
+  "format": "shorts",
+  "hook": "One satellite just mapped 2.8 billion stars across our galaxy.",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "0:00-0:05",
+      "voiceover": "One satellite just mapped 2.8 billion stars across our galaxy.",
+      "visual_cue": "Ultra-high-definition panoramic star map of the Milky Way galaxy expanding across the frame.",
+      "sfx_cue": "Deep sub-bass rumble followed by low cosmic swell",
+      "b_roll": [
+        "ESA Gaia spacecraft operational animation in deep space",
+        "3D point cloud visualization of Milky Way star positions"
+      ],
+      "animation_cue": "Slow push-in on dense galactic core with faint particle trail overlay",
+      "transition_out": "Fast whip pan left",
+      "text_overlay": {
+        "text": "2.8 BILLION STARS MAPPED"
+      }
+    },
+    {
+      "id": "setup",
+      "timing": "0:05-0:20",
+      "voiceover": "From 2014 to 2020, European Space Agency spacecraft Gaia made 1.5 trillion observations. This massive survey created 400 terabytes of raw astronomical data. How many exoplanets sit inside this 400 terabyte survey?",
+      "visual_cue": "Sequence showing Gaia solar panels reflecting starlight, transitioning to massive digital data streams and star density charts.",
+      "sfx_cue": "Rhythmic telemetry pings and soft mechanical hum",
+      "b_roll": [
+        "European Space Agency laboratory telemetry screens",
+        "Visualization of 1.5 trillion scan line sweeps across celestial sphere"
+      ],
+      "animation_cue": "Data counter scrolling rapidly up to 400 Terabytes",
+      "transition_out": "Dissolve to grid network",
+      "text_overlay": {
+        "text": "1.5 TRILLION OBSERVATIONS"
+      }
+    },
+    {
+      "id": "rehook",
+      "timing": "0:20-0:26",
+      "voiceover": "But Gaia's Data Release 4 uncovered roughly 9,600 exoplanet candidates across the Milky Way.",
+      "visual_cue": "Graphic overlay revealing thousands of glowing yellow candidate markers across star systems.",
+      "sfx_cue": "Sharp synth riser with sudden drop",
+      "b_roll": [
+        "Astrometric wobble diagram showing star reacting to unseen planet",
+        "Deep field star cluster scanning animation"
+      ],
+      "animation_cue": "Rapid zoom-in on single flickering star target",
+      "transition_out": "Glitch cut",
+      "text_overlay": {
+        "text": "9,600 EXOPLANET CANDIDATES"
+      }
+    },
+    {
+      "id": "payoff",
+      "timing": "0:26-0:40",
+      "voiceover": "They've already confirmed about 550 of those brand new exoplanets using Gaia's data.",
+      "visual_cue": "Cinematic rendering of a confirmed alien world orbiting a distant star, surrounded by trajectory lines.",
+      "sfx_cue": "Resonant metallic pulse shifting into warm atmospheric pad",
+      "b_roll": [
+        "Artist concept of confirmed gas giant exoplanet orbit",
+        "Multi-layer star movement mapping software interface"
+      ],
+      "animation_cue": "Smooth camera arc around newly confirmed exoplanet model",
+      "transition_out": "Fade to black cut",
+      "text_overlay": {
+        "text": "550 CONFIRMED EXOPLANETS"
+      }
+    },
+    {
+      "id": "close",
+      "timing": "0:40-0:45",
+      "voiceover": "Gaia's already recorded the exact positions, motions, and characteristics for 2.8 billion celestial objects.",
+      "visual_cue": "Full panoramic wide shot of the Gaia spacecraft framing the complete 3D structure of the Milky Way.",
+      "sfx_cue": "Sustained low ambient reverberation fading out",
+      "b_roll": [
+        "Final wide view of ESA Gaia spacecraft silhouetted against galactic disk"
+      ],
+      "animation_cue": "Slow fade out of grid lines leaving pure starry expanse",
+      "transition_out": "Fade to black",
+      "text_overlay": {
+        "text": "GAIA DATA RELEASE 4"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.nature.com/articles/d41586-026-03929-9",
+    "https://www.cosmos.esa.int/web/gaia/dr4-exoplanets"
+  ]
+}
