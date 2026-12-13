@@ -1,0 +1,104 @@
+{
+  "topic_slug": "ntsb-septa-silverliner-iv-replacement-urged",
+  "strongest_angle": "Examine the National Transportation Safety Board's findings from the February 2025 train fire in Ridley Park, Pennsylvania, urging the Southeastern Pennsylvania Transportation Authority to accelerate the replacement of its aging Silverliner IV railcar fleet.",
+  "key_facts": [
+    {
+      "fact": "The National Transportation Safety Board investigated a train fire that occurred in Ridley Park on February 6, 2025, involving the Southeastern Pennsylvania Transportation Authority.",
+      "source_url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/RIR2619.pdf",
+      "source_name": "National Transportation Safety Board",
+      "confidence": "high"
+    },
+    {
+      "fact": "The probable cause of the Ridley Park fire was identified as a short circuit in an electrical cable linking traction motors on two Silverliner IV railcars inside a six-car train.",
+      "source_url": "https://www.inquirer.com/transportation/ntsb-septa-train-fire-investigation-final-report-20261208.html",
+      "source_name": "The Inquirer",
+      "confidence": "high"
+    },
+    {
+      "fact": "The Silverliner IV railcars comprise roughly two-thirds of the Southeastern Pennsylvania Transportation Authority fleet and were originally constructed during the 1970s.",
+      "source_url": "https://www.phillyvoice.com/ntsb-report-septa-silverliner-cars-fires",
+      "source_name": "PhillyVoice",
+      "confidence": "high"
+    },
+    {
+      "fact": "In December, the transit agency leased 10 cars from Maryland's public transit system MARC, which entered service in January, followed by the purchase of 24 used Bombardier Comet cars from Montreal's Exo in April.",
+      "source_url": "https://www.phillyvoice.com/ntsb-report-septa-silverliner-cars-fires",
+      "source_name": "PhillyVoice",
+      "confidence": "medium"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Month and year of the Ridley Park train fire",
+      "value": 2025,
+      "unit": "year",
+      "source_url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/RIR2619.pdf"
+    },
+    {
+      "label": "Day of the month of the Ridley Park train fire",
+      "value": 6,
+      "unit": "day",
+      "source_url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/RIR2619.pdf"
+    },
+    {
+      "label": "Number of railcars involved in the train configuration",
+      "value": 6,
+      "unit": "railcars",
+      "source_url": "https://www.inquirer.com/transportation/ntsb-septa-train-fire-investigation-final-report-20261208.html"
+    },
+    {
+      "label": "Number of MARC cars leased from Maryland",
+      "value": 10,
+      "unit": "cars",
+      "source_url": "https://www.phillyvoice.com/ntsb-report-septa-silverliner-cars-fires"
+    },
+    {
+      "label": "Number of Bombardier Comet cars bought from Montreal",
+      "value": 24,
+      "unit": "cars",
+      "source_url": "https://www.phillyvoice.com/ntsb-report-septa-silverliner-cars-fires"
+    }
+  ],
+  "quotes": [
+    {
+      "text": "The probable cause of the fire was a short circuit in an electrical cable linking the traction motors on two Silverliner IV railcars in the six-car train, the NTSB found.",
+      "speaker": "The Inquirer",
+      "source_name": "The Inquirer",
+      "source_url": "https://www.inquirer.com/transportation/ntsb-septa-train-fire-investigation-final-report-20261208.html"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "National Transportation Safety Board",
+      "kind": "organization"
+    },
+    {
+      "name": "Southeastern Pennsylvania Transportation Authority",
+      "kind": "organization"
+    },
+    {
+      "name": "Ridley Park",
+      "kind": "place"
+    },
+    {
+      "name": "Silverliner IV",
+      "kind": "object"
+    },
+    {
+      "name": "MARC",
+      "kind": "organization"
+    },
+    {
+      "name": "Exo",
+      "kind": "organization"
+    },
+    {
+      "name": "Bombardier Comet",
+      "kind": "object"
+    },
+    {
+      "name": "Scott A. Sauer",
+      "kind": "person"
+    }
+  ]
+}

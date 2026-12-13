@@ -1,0 +1,82 @@
+{
+  "channel_id": "21",
+  "topic_slug": "ntsb-septa-silverliner-iv-replacement-urged",
+  "format": "shorts",
+  "hook": "An aging train caught fire in Ridley Park on February 6, 2025.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "An aging train caught fire in Ridley Park on February 6, 2025.",
+      "visual_cue": "Archival footage of SEPTA Silverliner IV train car on rail tracks with emergency lights visible.",
+      "sfx_cue": "Low dramatic bass rumble",
+      "b_roll": [
+        "SEPTA commuter train moving down suburban tracks",
+        "Ridley Park Pennsylvania station signage"
+      ],
+      "text_overlay": {
+        "text": "RIDLEY PARK, PA | FEB 6, 2025"
+      },
+      "transition_out": "Hard cut"
+    },
+    {
+      "id": "setup",
+      "voiceover": "On February 6, 2025, a six-car Southeastern Pennsylvania Transportation Authority train suffered a short circuit. How many aging Silverliner IV railcars remained active?",
+      "visual_cue": "Technical diagram showing 6-car railcar layout with glowing short circuit hazard highlight between two cars.",
+      "sfx_cue": "Electrical crackle effect",
+      "b_roll": [
+        "Underside of Silverliner IV railcar traction motors",
+        "Close up of electrical cabling conduit"
+      ],
+      "text_overlay": {
+        "text": "ELECTRICAL SHORT CIRCUIT"
+      },
+      "transition_out": "Wipe right"
+    },
+    {
+      "id": "rehook",
+      "voiceover": "But those 1970s Silverliner IV railcars weren't rare, as they made up two-thirds of the fleet.",
+      "visual_cue": "Data graphic showing 66% bar chart highlight representing 1970s fleet proportion.",
+      "sfx_cue": "Subtle tense synth riser",
+      "b_roll": [
+        "Row of Silverliner IV railcars parked at train yard"
+      ],
+      "text_overlay": {
+        "text": "2/3 OF REGIONAL FLEET"
+      },
+      "transition_out": "Quick dissolve"
+    },
+    {
+      "id": "payoff",
+      "voiceover": "The National Transportation Safety Board investigated and urged immediate fleet replacements. Officials didn't wait long, leasing 10 MARC cars from Maryland back in December. In April, officials bought 24 Bombardier Comet cars from Exo.",
+      "visual_cue": "Document graphic showing National Transportation Safety Board logo with highlighted findings, transitioning to leased MARC and Exo Bombardier Comet train cars.",
+      "sfx_cue": "Camera shutter click",
+      "b_roll": [
+        "National Transportation Safety Board official report cover",
+        "MARC train passenger cars on rail line",
+        "Exo Bombardier Comet passenger cars on tracks"
+      ],
+      "text_overlay": {
+        "text": "NTSB SAFETY REPORT"
+      },
+      "transition_out": "Fade out"
+    },
+    {
+      "id": "close",
+      "voiceover": "The fleet replacement urgency began with six cars in Ridley Park.",
+      "visual_cue": "Wide aerial shot of Ridley Park railway line under clear morning sky.",
+      "sfx_cue": "Deep tone resolve sound effect",
+      "b_roll": [
+        "Wide perspective of train tracks disappearing into horizon"
+      ],
+      "text_overlay": {
+        "text": "RIDLEY PARK INVESTIGATION"
+      },
+      "transition_out": "Fade to black"
+    }
+  ],
+  "sources_used": [
+    "https://www.ntsb.gov/investigations/AccidentReports/Reports/RIR2619.pdf",
+    "https://www.inquirer.com/transportation/ntsb-septa-train-fire-investigation-final-report-20261208.html",
+    "https://www.phillyvoice.com/ntsb-report-septa-silverliner-cars-fires"
+  ]
+}
