@@ -1,0 +1,78 @@
+{
+  "topic_slug": "drake-universal-music-group-defamation-hearing",
+  "strongest_angle": "Analyze the December 2026 federal appeals court hearing in New York where Drake's legal team attempted to revive his defamation lawsuit against Universal Music Group over Kendrick Lamar's track Not Like Us.",
+  "key_facts": [
+    {
+      "fact": "On December 4, 2026, an appeals court in New York heard arguments regarding Drake's defamation lawsuit against Universal Music Group over Kendrick Lamar's song 'Not Like Us'.",
+      "source_url": "https://www.rollingstone.com/music/music-news/drake-kendrick-lamar-umg-not-like-us-defamation-appeal-1235670106",
+      "source_name": "Rolling Stone",
+      "confidence": "high"
+    },
+    {
+      "fact": "Drake originally took Universal Music Group to court in January 2025 over the song 'Not Like Us', accusing the label of severely harming his reputation.",
+      "source_url": "https://www.billboard.com/pro/drake-lawsuit-over-kendrick-lamar-not-like-us-hearing-recap",
+      "source_name": "Billboard",
+      "confidence": "high"
+    },
+    {
+      "fact": "During the December 2026 appellate hearing, lawyer Erica L. Ross represented Drake before the federal appeals court in New York.",
+      "source_url": "https://www.rollingstone.com/music/music-news/drake-kendrick-lamar-umg-not-like-us-defamation-appeal-1235670106",
+      "source_name": "Rolling Stone",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Month and year of initial lawsuit",
+      "value": 2025,
+      "unit": "year",
+      "source_url": "https://www.billboard.com/pro/drake-lawsuit-over-kendrick-lamar-not-like-us-hearing-recap"
+    },
+    {
+      "label": "Month and year of appellate hearing",
+      "value": 2026,
+      "unit": "year",
+      "source_url": "https://www.rollingstone.com/music/music-news/drake-kendrick-lamar-umg-not-like-us-defamation-appeal-1235670106"
+    },
+    {
+      "label": "Day of the December 2026 hearing",
+      "value": 4,
+      "unit": "day",
+      "source_url": "https://www.rollingstone.com/music/music-news/drake-kendrick-lamar-umg-not-like-us-defamation-appeal-1235670106"
+    }
+  ],
+  "quotes": [
+    {
+      "text": "Would a reasonable observer understand that a diss track that's part of a rap beef, as this clearly was, would have hyperbolic language that would have inflammatory insults and epithets rather than facts?",
+      "speaker": "Circuit Judge Bianco",
+      "source_name": "Associated Press",
+      "source_url": "https://apnews.com/article/drake-kendrick-lawsuit-universal-7c45df0887383063937edda2d58112f3"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "Drake",
+      "kind": "person"
+    },
+    {
+      "name": "Universal Music Group",
+      "kind": "organization"
+    },
+    {
+      "name": "Kendrick Lamar",
+      "kind": "person"
+    },
+    {
+      "name": "Not Like Us",
+      "kind": "object"
+    },
+    {
+      "name": "Erica L. Ross",
+      "kind": "person"
+    },
+    {
+      "name": "New York",
+      "kind": "place"
+    }
+  ]
+}
