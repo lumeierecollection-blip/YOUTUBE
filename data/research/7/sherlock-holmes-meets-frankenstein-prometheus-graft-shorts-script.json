@@ -1,0 +1,86 @@
+{
+  "channel_id": "7",
+  "topic_slug": "sherlock-holmes-meets-frankenstein-prometheus-graft",
+  "format": "shorts",
+  "hook": "In December 2026, publisher Oni Press turns Frankenstein's Monster into gentleman detective Prometheus Graft.",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "0:00-0:06",
+      "voiceover": "In December 2026, publisher Oni Press turns Frankenstein's Monster into gentleman detective Prometheus Graft.",
+      "visual_cue": "Vintage leather-bound detective journal resting on a wooden table beside an antique magnifying glass.",
+      "sfx_cue": "Thunder rumble with low orchestral pad",
+      "b_roll": [
+        "19th century vintage book illustration",
+        "magnifying glass over old paper"
+      ],
+      "transition_out": "Fast cut",
+      "text_overlay": {
+        "text": "DECEMBER 2026"
+      }
+    },
+    {
+      "id": "setup",
+      "timing": "0:06-0:21",
+      "voiceover": "On September 14, 2026, publisher Oni Press announced Prometheus Graft. Writer George Northy and artist Caitlin Yarsky created the gothic story. Where does Sherlock Holmes collide with Frankenstein's Monster?",
+      "visual_cue": "Historical printing press operating alongside Victorian street maps and ink pens.",
+      "sfx_cue": "Paper rustle and subtle clock ticking",
+      "b_roll": [
+        "Victorian street map archival print",
+        "vintage printing press apparatus"
+      ],
+      "transition_out": "Dissolve",
+      "text_overlay": {
+        "text": "ONI PRESS ANNOUNCEMENT"
+      }
+    },
+    {
+      "id": "rehook",
+      "timing": "0:21-0:27",
+      "voiceover": "But publisher Oni Press collides two of the 19th century's biggest literary sensations in Prometheus Graft.",
+      "visual_cue": "Split frame featuring classical drawings of a Victorian detective coat and stitched lab notes.",
+      "sfx_cue": "Dramatically building string tension",
+      "b_roll": [
+        "19th century coat illustration",
+        "historical scientific lab diagram"
+      ],
+      "transition_out": "Wipe left",
+      "text_overlay": {
+        "text": "LITERARY COLLISION"
+      }
+    },
+    {
+      "id": "payoff",
+      "timing": "0:27-0:42",
+      "voiceover": "Publisher Oni Press dates to 1997, and it's releasing this murder mystery with Caitlin Yarsky. Prometheus Graft blends Holmesian deduction with gothic horror. Oni Press launches the series in December 2026.",
+      "visual_cue": "Archival Victorian streetscape sketch shifting to a magnifying glass over handwritten crime logs.",
+      "sfx_cue": "Subtle bass drop and typewriter strike",
+      "b_roll": [
+        "Victorian London archival sketch",
+        "handwritten 19th century logbook"
+      ],
+      "transition_out": "Fade to black",
+      "text_overlay": {
+        "text": "THE SLAYINGS AT DEATH'S END #1"
+      }
+    },
+    {
+      "id": "close",
+      "timing": "0:42-0:46",
+      "voiceover": "Gothic horror meets classic deduction in December 2026.",
+      "visual_cue": "Antique pocket watch closing on a polished mahogany surface.",
+      "sfx_cue": "Pocket watch latch snap sound",
+      "b_roll": [
+        "antique pocket watch macro shot"
+      ],
+      "transition_out": "Fade",
+      "text_overlay": {
+        "text": "DECEMBER 2026"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.onipress.com/news/a-monstrous-new-detective-is-born-in-prometheus-graft-the-slayings-at-deaths-end-1-beginning-in-december",
+    "https://screenrant.com/prometheus-graft-sherlock-holmes-frankenstein"
+  ]
+}
