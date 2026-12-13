@@ -324,7 +324,9 @@ const JU_META = {
 const BA_SRC = { id: "wiki-baarle-hertog", url: "https://en.wikipedia.org/wiki/Baarle-Hertog", api: "Baarle-Hertog" };
 const BA_TOWN = GEO_BA.coords["Baarle-Hertog"];
 const BA_BIG = (() => { const p = [...GEO_BA.belgianExclaves.geometry.coordinates].sort((a, b) => b[0].length - a[0].length)[0][0]; return [p.reduce((s, q) => s + q[0], 0) / p.length, p.reduce((s, q) => s + q[1], 0) / p.length]; })();
-const BA_BB = GEO_BA.exclaves_bbox, BA_ALL = [(BA_BB[0] + BA_BB[2]) / 2, (BA_BB[1] + BA_BB[3]) / 2];
+// Wide shots centre on the town (Wikipedia coordinate), not on the exclaves' bounding box: a few outlying parcels pull that box's centre into empty fields
+// (Baarle preview run 49143666584, scenes all/war/close).
+const BA_BB = GEO_BA.exclaves_bbox, BA_ALL = [BA_TOWN[0] - 0.004, BA_TOWN[1] - 0.004];
 const ba = (id, text, ...m) => claim(BA_SRC, id, text, m);
 const BA_CLAIMS = [
   ba("A1", "There are 22 Belgian exclaves fully within the Netherlands.", "there are 22 Belgian exclaves fully within the Netherlands"),
@@ -350,20 +352,20 @@ const BA_LBL = (at, text, kind, t, dy = 0) => ({ k: "label", at, text, kind, t, 
 const BA_SCENES = [
   { kind: "hook", objective: "Close on the largest Belgian exclave: red Belgium with blue Dutch holes inside it", background: "satellite imagery", cam: { at: BA_BIG, z: 14.4 }, tag: "Belgium inside the Netherlands",
     overlays: [...BA_FILLS(0.5), BA_LBL(BA_BIG, "Belgium", "zone", 0.5, -40)] },
-  { kind: "all", objective: "Pull out to all 22 Belgian exclaves around Baarle", background: "satellite imagery", cam: { at: BA_ALL, z: 12.6 }, tag: "22 Belgian exclaves, 7 Dutch inside them",
-    overlays: [...BA_FILLS(0.5), BA_LBL([BA_BB[0] + 0.01, BA_BB[3] + 0.004], "Netherlands", "country", 0.8)] },
+  { kind: "all", objective: "Pull out to all 22 Belgian exclaves around Baarle", background: "satellite imagery", cam: { at: BA_ALL, z: 13.1 }, tag: "22 Belgian exclaves, 7 Dutch inside them",
+    overlays: [...BA_FILLS(0.5), BA_LBL([BA_TOWN[0] + 0.02, BA_TOWN[1] - 0.03], "Netherlands", "country", 0.8)] },
   { kind: "why", objective: "The town centre with the treaty year", background: "satellite imagery", cam: { at: BA_TOWN, z: 14.0 }, tag: "Breda and Brabant land deals",
     overlays: [...BA_FILLS(0.4)], stat: { color: C.zone, t: 0.5, rows: [{ value: "1843", label: "Treaty of Maastricht fixes the border" }], source: "Source: Wikipedia, Baarle-Hertog" } },
-  { kind: "war", objective: "Wide view of the exclaves with the First World War tag", background: "satellite imagery", cam: { at: BA_ALL, z: 12.9 }, tag: "1914-18: out of German reach",
+  { kind: "war", objective: "Wide view of the exclaves with the First World War tag", background: "satellite imagery", cam: { at: BA_ALL, z: 13.3 }, tag: "1914-18: out of German reach",
     overlays: [...BA_FILLS(0.45), BA_LBL(BA_BIG, "Refuge for Belgians", "zone", 0.6, -40)] },
-  { kind: "houses", objective: "Tight on the town centre where the border crosses buildings", background: "satellite imagery", cam: { at: BA_TOWN, z: 15.6 }, tag: "The border runs through houses",
+  { kind: "houses", objective: "Tight on the town centre where the border crosses buildings", background: "satellite imagery", cam: { at: BA_TOWN, z: 14.6 }, tag: "The border runs through the town",
     overlays: [...BA_FILLS(0.35)] },
-  { kind: "tables", objective: "Town centre with the restaurant label", background: "satellite imagery", cam: { at: BA_TOWN, z: 15.2 }, tag: "Move one table, change country",
+  { kind: "tables", objective: "Town centre with the restaurant label", background: "satellite imagery", cam: { at: BA_TOWN, z: 14.4 }, tag: "Move one table, change country",
     overlays: [...BA_FILLS(0.35), BA_LBL(BA_TOWN, "Belgian side stays open", "zone", 0.5, -40)] },
   { kind: "fireworks", objective: "The exclaves again with the fireworks tag", background: "satellite imagery", cam: { at: BA_BIG, z: 13.6 }, tag: "Belgian fireworks, Dutch buyers",
     overlays: [...BA_FILLS(0.4)] },
-  { kind: "close", objective: "Pull back to the whole patchwork, then the question", background: "satellite imagery", cam: { at: BA_ALL, z: 12.3 }, tag: "Which side would you sit on?",
-    overlays: [...BA_FILLS(0.45), BA_LBL([BA_ALL[0], BA_BB[1] - 0.012], "Belgium", "country", 0.6)] },
+  { kind: "close", objective: "Pull back to the whole patchwork, then the question", background: "satellite imagery", cam: { at: BA_ALL, z: 12.9 }, tag: "Which side would you sit on?",
+    overlays: [...BA_FILLS(0.45), BA_LBL([BA_TOWN[0] + 0.02, BA_TOWN[1] - 0.035], "Netherlands all around", "country", 0.6)] },
 ];
 const BA_META = {
   title: "22 Pieces of Belgium Are Stuck Inside the Netherlands #Shorts",
