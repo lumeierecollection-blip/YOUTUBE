@@ -13,7 +13,10 @@ export const KIND = "pitch";   // tells build-pitch.mjs / render-pitch.mjs which
 export const STYLE = "pitch1";
 export const VOICE_STYLE = "Say it like an upbeat, curious football analyst on a British-leaning explainer: brisk and clear, about 168 words a minute, light emphasis on club names, player names and every number. Never hyped, never slow.";
 export const EDGE_VOICE = "en-GB-RyanNeural";   // Rival Lines' own long-form voice (render-episode.mjs VOICE["rival-lines"]), not the SX default US voice
-export const SCRIPT = "Barcelona. Real Madrid. Two Clasicos, eleven goals. Camp Nou, November twenty-ten: five-nil. David Villa scored twice. The shots were worth two point seven seven expected goals. The Bernabeu, May two thousand nine: six-two. Messi scored twice there. Barcelona's shots across both matches: thirty-one, worth five point oh four expected goals, for eleven goals. Real Madrid: ten shots, nought point eight expected goals, two goals. Two matches can't say why. Data: StatsBomb open data.";
+// v2 (run 49164172605): v1 measured 32.7s of real narration against the 30s hard cap (edge-tts has no pace control - the per-match xG
+// figures were cut, not just re-worded, to actually shorten what gets spoken; the combined totals, both scorelines and both named
+// scorers are kept, since those are the strongest facts).
+export const SCRIPT = "Barcelona. Real Madrid. Two Clasicos, eleven goals. Camp Nou, twenty ten: five nil. David Villa scored twice. The Bernabeu, two thousand nine: six two. Messi scored twice. Across both matches, Barcelona: eleven goals from five point oh four expected goals. Real Madrid: two goals, from nought point eight. Two matches can't say why. Data: StatsBomb open data.";
 export const SOURCES = {
   SB1: { title: "StatsBomb open data, event file 69299 (2010-11-29 Barcelona 5-0 Real Madrid, La Liga 2010/2011, Camp Nou)", url: "https://github.com/statsbomb/open-data/blob/master/data/events/69299.json", retrieved: "2026-12-13" },
   SB2: { title: "StatsBomb open data, event file 69249 (2009-05-02 Real Madrid 2-6 Barcelona, La Liga 2008/2009, Bernabeu)", url: "https://github.com/statsbomb/open-data/blob/master/data/events/69249.json", retrieved: "2026-12-13" },
@@ -24,7 +27,7 @@ export const SCENES = [
   { id: "hook", at: null, matchId: null, label: "TWO CLASICOS", cx: 60, cy: 40, zoom: 0.92 },
   { id: "m1", at: "Nou,", matchId: "69299", label: "CAMP NOU · 29 NOV 2010", cx: 92, cy: 38, zoom: 1.18 },
   { id: "m2", at: "Bernabeu,", matchId: "69249", label: "BERNABEU · 2 MAY 2009", cx: 92, cy: 42, zoom: 1.22 },
-  { id: "payoff", at: "Barcelona's", matchId: "combined", label: "BOTH MATCHES COMBINED", cx: 88, cy: 40, zoom: 1.05 },
+  { id: "payoff", at: "Across", matchId: "combined", label: "BOTH MATCHES COMBINED", cx: 88, cy: 40, zoom: 1.05 },
 ];
 // named-goal anchors: a scorer's name in the script locks that exact shot's reveal frame to the word (others in that scene fill in
 // evenly across the scene window, in minute order, which is the real reveal order either way)
