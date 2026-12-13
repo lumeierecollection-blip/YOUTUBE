@@ -336,8 +336,8 @@ const BA_CLAIMS = [
   ba("A7", "Many Dutch tourists come to Baarle-Hertog to buy fireworks for New Year, as Belgian fireworks laws are more lenient.", "Belgian laws controlling the sale of fireworks are more lenient than those of the Netherlands", "Many Dutch tourists come to Baarle-Hertog to buy fireworks to celebrate the New Year"),
 ];
 const BA_SLOTS = [
-  { id: "hook", scene: 0, variants: [V("Twenty-two pieces of Belgium sit inside the Netherlands. And seven pieces of the Netherlands sit inside those.", ["A1", "A2"]), V("Twenty-two pieces of Belgium sit inside the Netherlands.", ["A1"])] },
-  { id: "all", scene: 1, variants: [V("Red is Belgium. Everything around it, and the blue holes inside it, is the Netherlands.", ["A1", "A2"]), V("Red is Belgium; the blue holes are Dutch.", ["A1", "A2"])] },
+  { id: "hook", scene: 0, variants: [V("Twenty-two pieces of Belgium sit inside the Netherlands, and seven Dutch pieces sit inside those.", ["A1", "A2"]), V("Twenty-two pieces of Belgium sit inside the Netherlands.", ["A1"])] },
+  { id: "all", scene: 1, variants: [V("Red is Belgium; everything around it, and the blue holes inside it, is the Netherlands.", ["A1", "A2"]), V("Red is Belgium; the blue holes are Dutch.", ["A1", "A2"])] },
   { id: "why", scene: 2, variants: [V("It comes from medieval land deals between the Lords of Breda and the Dukes of Brabant, fixed by a treaty in 1843.", ["A3"]), V("Medieval land deals, fixed by a treaty in 1843.", ["A3"])] },
   { id: "war", scene: 3, variants: [V("In the First World War, the German army could not reach these bits of Belgium without crossing the Netherlands, so refugees sheltered here.", ["A4"]), V("In World War One, refugees sheltered here, out of German reach.", ["A4"])] },
   { id: "houses", scene: 4, variants: [V("Today the border runs through some houses.", ["A5"])] },
@@ -391,11 +391,11 @@ const DI_CLAIMS = [
 ];
 const DI_SLOTS = [
   { id: "hook", scene: 0, variants: [V("These two islands are three point eight kilometres apart, and twenty-one hours apart.", ["D2", "D3"]), V("These islands are under four kilometres apart, and a day apart in time.", ["D2", "D3"])] },
-  { id: "line", scene: 1, variants: [V("The left one is Russia. The right one is the United States, and the International Date Line runs between them.", ["D1", "D3"]), V("Russia on the left, the United States on the right, the date line between.", ["D1", "D3"])] },
+  { id: "line", scene: 1, variants: [V("The left one is Russia, the right one is the United States, and the International Date Line runs between them.", ["D1", "D3"]), V("Russia on the left, the United States on the right, the date line between.", ["D1", "D3"])] },
   { id: "names", scene: 2, variants: [V("So people call them Tomorrow Island and Yesterday Island.", ["D4"])] },
   { id: "curtain", scene: 3, variants: [V("In the Cold War, this gap was the border between America and the Soviet Union: the Ice Curtain.", ["D5"]), V("In the Cold War, this gap was the Ice Curtain.", ["D5"])] },
   { id: "swim", scene: 4, variants: [V("In 1987, Lynne Cox swam across, and both Gorbachev and Reagan congratulated her.", ["D6"]), V("In 1987, a swimmer crossed it, and Gorbachev and Reagan both praised her.", ["D6"])] },
-  { id: "base", scene: 5, optional: true, variants: [V("In 1948 the Soviets moved Big Diomede's native people to the mainland. Only soldiers live there now.", ["D7"]), V("Today only soldiers live on the Russian island.", ["D7"])] },
+  { id: "base", scene: 5, optional: true, variants: [V("In 1948 the Soviets moved Big Diomede's native people to the mainland, and only soldiers live there now.", ["D7"]), V("Today only soldiers live on the Russian island.", ["D7"])] },
   { id: "ice", scene: 6, optional: true, variants: [V("Some winters, ice bridges the gap.", ["D8"])] },
   { id: "cta", scene: 7, ...NR, variants: [V("Would you swim from yesterday into tomorrow?"), V("Would you make that swim?")] },
 ];
@@ -445,7 +445,7 @@ const CA_CLAIMS = [
 const CA_SLOTS = [
   { id: "hook", scene: 0, variants: [V("This Italian town is less than a kilometre from the rest of Italy, but the road there runs more than fourteen kilometres through Switzerland.", ["C2"]), V("This Italian town is under a kilometre from Italy, but the road there runs through Switzerland.", ["C2"])] },
   { id: "around", scene: 1, variants: [V("It is completely surrounded by the Swiss canton of Ticino.", ["C1"]), V("Switzerland surrounds it.", ["C1"])] },
-  { id: "payoff", scene: 2, variants: [V("In 1848 it asked to join Switzerland. The Swiss said no, because they wanted to stay neutral.", ["C3"]), V("In 1848 it asked to join Switzerland, and was refused.", ["C3"])] },
+  { id: "payoff", scene: 2, variants: [V("In 1848 it asked to join Switzerland, and the Swiss said no, because they wanted to stay neutral.", ["C3"]), V("In 1848 it asked to join Switzerland, and was refused.", ["C3"])] },
   { id: "name", scene: 3, variants: [V("In the 1930s, Mussolini's regime added the words d'Italia to its name.", ["C4"]), V("Mussolini added d'Italia to its name.", ["C4"])] },
   { id: "francs", scene: 4, variants: [V("Salaries are paid in Swiss francs.", ["C5"])] },
   { id: "phone", scene: 5, variants: [V("To phone it, you dial Switzerland's plus forty-one, except the town hall, which is Italy's plus thirty-nine.", ["C6"]), V("Its phones use Switzerland's code, except the town hall.", ["C6"])] },
