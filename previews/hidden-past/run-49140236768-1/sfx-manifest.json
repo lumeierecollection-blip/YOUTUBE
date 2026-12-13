@@ -1,0 +1,88 @@
+{
+  "file": "voice-music-sfx.mp3",
+  "base": "voice-and-music.mp3",
+  "count": 9,
+  "events": [
+    {
+      "t_s": 5.547,
+      "file": "whoosh.mp3",
+      "gain": 0.28,
+      "why": "camera move into scene s2",
+      "licence": "CC0 1.0",
+      "author": "Swishes Sound Pack (swish-9)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 10.547,
+      "file": "whoosh.mp3",
+      "gain": 0.28,
+      "why": "camera move into scene s3",
+      "licence": "CC0 1.0",
+      "author": "Swishes Sound Pack (swish-9)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 11.167,
+      "file": "pop.mp3",
+      "gain": 0.45,
+      "why": "figure lands in scene s3",
+      "licence": "CC0 1.0",
+      "author": "Kenney, Interface Sounds (drop_001)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 16.347,
+      "file": "whoosh.mp3",
+      "gain": 0.28,
+      "why": "camera move into scene s4",
+      "licence": "CC0 1.0",
+      "author": "Swishes Sound Pack (swish-9)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 19.347,
+      "file": "whoosh.mp3",
+      "gain": 0.28,
+      "why": "camera move into scene s5",
+      "licence": "CC0 1.0",
+      "author": "Swishes Sound Pack (swish-9)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 23.047,
+      "file": "whoosh.mp3",
+      "gain": 0.28,
+      "why": "camera move into scene s6",
+      "licence": "CC0 1.0",
+      "author": "Swishes Sound Pack (swish-9)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 23.567,
+      "file": "pop.mp3",
+      "gain": 0.45,
+      "why": "figure lands in scene s6",
+      "licence": "CC0 1.0",
+      "author": "Kenney, Interface Sounds (drop_001)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 26.313,
+      "file": "whoosh.mp3",
+      "gain": 0.28,
+      "why": "camera move into scene s7",
+      "licence": "CC0 1.0",
+      "author": "Swishes Sound Pack (swish-9)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 31.18,
+      "file": "whoosh.mp3",
+      "gain": 0.28,
+      "why": "camera move into scene s8",
+      "licence": "CC0 1.0",
+      "author": "Swishes Sound Pack (swish-9)",
+      "proof": "public/sfx/CREDITS.md"
+    }
+  ]
+}
