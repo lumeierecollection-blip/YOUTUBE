@@ -1,0 +1,123 @@
+# SX Shorts, pitch variant (claude/rl-pitch-shorts, 13 Dec 2026): every scene is the animated StatsBomb pitch itself
+# (src/skills/remotion-render/channels/sx-pitch/compositions.jsx), not a text/photo card (that pipeline is shorts-sx.yml).
+# No Pixabay/Commons/entity fetching here: the pitch specs carry no PHOTOS/FOOTAGE/CAPTURES - every visual is drawn from
+# data/rival-lines/clasicos-shots.json. Rendered on GitHub only. Push a branch named rlpitch/<anything>, or dispatch with a slug.
+# Nothing uploads to YouTube.
+name: SX Shorts (pitch)
+on:
+  push:
+    branches: ["rlpitch/**", "claude/rl-pitch-shorts"]
+  workflow_dispatch:
+    inputs:
+      slug: { description: "Pitch Short spec slug (platform/shorts-sx/specs/<slug>.mjs, KIND === \"pitch\")", required: true }
+permissions:
+  contents: read
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    outputs: { slug: "${{ steps.s.outputs.slug }}" }
+    steps:
+      - id: s
+        run: |
+          S="${{ inputs.slug }}"; [ -z "$S" ] && S="rival-lines-pitch-clasicos"
+          echo "slug=$S" >> "$GITHUB_OUTPUT"; echo "building $S"
+  prep:
+    needs: pick
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Install tools
+        run: |
+          npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+          for t in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && break; sleep 15; done
+          pip install --quiet edge-tts faster-whisper "av==15.1.0" numpy
+      - name: Narration (Gemini TTS, edge-tts fallback)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GOOGLE_GENERATIVE_AI_API_KEY: ${{ secrets.GOOGLE_GENERATIVE_AI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+        run: node platform/shorts-sx/voice.mjs "${{ needs.pick.outputs.slug }}"
+      - name: Word timings and props (pitch builder)
+        run: |
+          python platform/shorts-sx/words.py "${{ needs.pick.outputs.slug }}"
+          node platform/shorts-sx/build-pitch.mjs "${{ needs.pick.outputs.slug }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sxp-prep-${{ needs.pick.outputs.slug }}
+          retention-days: 14
+          path: output/sx/${{ needs.pick.outputs.slug }}
+
+  shards:
+    needs: [pick, prep]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - name: Install tools
+        run: |
+          npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+          cd src/skills/remotion-render && (npm ci --no-audit --no-fund || npm install --no-audit --no-fund)
+      - uses: browser-actions/setup-chrome@v1
+        with: { chrome-version: stable }
+      - uses: actions/download-artifact@v4
+        with: { name: "sxp-prep-${{ needs.pick.outputs.slug }}", path: "output/sx/${{ needs.pick.outputs.slug }}" }
+      - name: Render shard ${{ matrix.shard }}/8
+        run: node platform/shorts-sx/render-pitch.mjs "${{ needs.pick.outputs.slug }}" --shard ${{ matrix.shard }}/8
+      - uses: actions/upload-artifact@v4
+        with: { name: "sxp-part-${{ needs.pick.outputs.slug }}-${{ matrix.shard }}", path: "output/sx/${{ needs.pick.outputs.slug }}/parts/part-${{ matrix.shard }}.mp4", retention-days: 7 }
+
+  join:
+    needs: [pick, shards]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          pip install --quiet numpy
+          for t in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && break; sleep 15; done
+      - uses: actions/download-artifact@v4
+        with: { name: "sxp-prep-${{ needs.pick.outputs.slug }}", path: "output/sx/${{ needs.pick.outputs.slug }}" }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "sxp-part-${{ needs.pick.outputs.slug }}-*", path: "output/sx/${{ needs.pick.outputs.slug }}/parts", merge-multiple: true }
+      - name: Join the shards with narration + bed + event SFX
+        run: node platform/shorts-sx/render-pitch.mjs "${{ needs.pick.outputs.slug }}" --join
+      - uses: actions/upload-artifact@v4
+        with: { name: "sxp-short-${{ needs.pick.outputs.slug }}", path: "output/sx/${{ needs.pick.outputs.slug }}/short.mp4", retention-days: 30 }
+
+  frames:
+    needs: [pick, join]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: for t in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && break; sleep 15; done
+      - uses: actions/download-artifact@v4
+        with: { name: "sxp-short-${{ needs.pick.outputs.slug }}", path: "output/sx/${{ needs.pick.outputs.slug }}" }
+      - name: Contact sheet (2 fps) and loudness/ffprobe evidence, for Read-tool review - never judged locally
+        run: |
+          D="output/sx/${{ needs.pick.outputs.slug }}"
+          mkdir -p "$D/evidence"
+          ffmpeg -v error -y -i "$D/short.mp4" -vf "fps=2,scale=270:-1,tile=6x10" "$D/evidence/contact-sheet-2fps.jpg"
+          ffprobe -v error -show_format -show_streams "$D/short.mp4" > "$D/evidence/ffprobe.json" || true
+          ffmpeg -v error -y -i "$D/short.mp4" -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null - 2> "$D/evidence/loudness.txt" || true
+      - uses: actions/upload-artifact@v4
+        with: { name: "sxp-evidence-${{ needs.pick.outputs.slug }}", path: "output/sx/${{ needs.pick.outputs.slug }}/evidence", retention-days: 30 }

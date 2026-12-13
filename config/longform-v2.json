@@ -231,6 +231,22 @@
         "ink": "#111111",
         "heat": "#aaaaaa",
         "bar": "#C9CED8"
+      },
+      "Barcelona": {
+        "_from": "club's own brand colours (blaugrana): A50044 / 004D98, as on FC Barcelona's official badge",
+        "fill": "#A50044",
+        "ring": "#004D98",
+        "ink": "#ffffff",
+        "heat": "#C23A6B",
+        "bar": "#A50044"
+      },
+      "Real Madrid": {
+        "_from": "club's own brand colours: white shirt, 00529F navy trim, as on Real Madrid's official badge",
+        "fill": "#F5F5F5",
+        "ring": "#00529F",
+        "ink": "#0a1a33",
+        "heat": "#8FB4DE",
+        "bar": "#C9CED8"
       }
     }
   },

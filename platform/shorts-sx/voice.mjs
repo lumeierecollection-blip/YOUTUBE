@@ -15,9 +15,10 @@ const style = S.VOICE_STYLE || "Say it clearly, like a friendly, confident expla
 // owner rule 30 s max: Gemini takes of one script vary in pace, so a take that would run past 29.5 s is re-taken (up to 3 takes, the
 // fastest kept). The audio itself is never sped up.
 const text = S.SCRIPT.replace(/\*/g, ""), n = text.split(/\s+/).length, secs = (w) => (n / w) * 60 + 0.7;
+const edgeVoice = S.EDGE_VOICE || "en-US-AndrewNeural";   // a spec may ask for its channel's own voice (e.g. Rival Lines: en-GB-RyanNeural, render-episode.mjs VOICE)
 let best = null;
 for (let take = 1; take <= 3; take++) {
-  const r = await narrate({ text, edgeVoice: "en-US-AndrewNeural", outDir: OUT, name: `voice.take${take}`, style });
+  const r = await narrate({ text, edgeVoice, outDir: OUT, name: `voice.take${take}`, style });
   console.log(`take ${take}: ${r.engine}, ${r.wpm} wpm, ~${secs(r.wpm).toFixed(1)} s`);
   if (!best || r.wpm > best.wpm) best = r;
   if (secs(r.wpm) <= 29.5) break;
