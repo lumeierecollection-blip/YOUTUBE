@@ -1,0 +1,2425 @@
+{
+ "video_id": "N8PZt_9_adI",
+ "url": "https://www.youtube.com/watch?v=N8PZt_9_adI",
+ "channel_key": "rival-lines",
+ "reference_channel": "Football Made Simple",
+ "role": "reference",
+ "media_resolution": "default",
+ "duration_seconds": 683,
+ "analysed_windows": [
+  [
+   0,
+   684
+  ]
+ ],
+ "not_analysed": null,
+ "segment_seconds": 150,
+ "analysis_date": "2026-12-13",
+ "label": "AI VIDEO+AUDIO ANALYSIS (Gemini); not human viewing or listening",
+ "attempts": [
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 3,
+   "http": 200,
+   "seconds": 68.1,
+   "error": ""
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 3,
+   "http": 200,
+   "seconds": 37.8,
+   "error": ""
+  },
+  {
+   "seg": [
+    300,
+    450
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    300,
+    450
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    300,
+    450
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    300,
+    450
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    300,
+    450
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    300,
+    450
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    300,
+    450
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    300,
+    450
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    300,
+    450
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    300,
+    450
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 3,
+   "http": 200,
+   "seconds": 50.4,
+   "error": ""
+  },
+  {
+   "seg": [
+    450,
+    600
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    450,
+    600
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    450,
+    600
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    450,
+    600
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    450,
+    600
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    450,
+    600
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    450,
+    600
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    450,
+    600
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    450,
+    600
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    450,
+    600
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 3,
+   "http": 200,
+   "seconds": 41.8,
+   "error": ""
+  },
+  {
+   "seg": [
+    600,
+    684
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    600,
+    684
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    600,
+    684
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    600,
+    684
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    600,
+    684
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    600,
+    684
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    600,
+    684
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    600,
+    684
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    600,
+    684
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    600,
+    684
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 3,
+   "http": 200,
+   "seconds": 47.1,
+   "error": ""
+  }
+ ],
+ "status": "OK",
+ "model": "gemini-3.8-flash",
+ "usage_by_request": [
+  {
+   "promptTokenCount": 14585,
+   "candidatesTokenCount": 4925,
+   "totalTokenCount": 20171,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 934
+    },
+    {
+     "modality": "VIDEO",
+     "tokenCount": 13651
+    }
+   ],
+   "thoughtsTokenCount": 661,
+   "serviceTier": "standard"
+  },
+  {
+   "promptTokenCount": 14593,
+   "candidatesTokenCount": 3759,
+   "totalTokenCount": 18352,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 942
+    },
+    {
+     "modality": "VIDEO",
+     "tokenCount": 13651
+    }
+   ],
+   "serviceTier": "standard"
+  },
+  {
+   "promptTokenCount": 14593,
+   "candidatesTokenCount": 4769,
+   "totalTokenCount": 21057,
+   "promptTokensDetails": [
+    {
+     "modality": "VIDEO",
+     "tokenCount": 13651
+    },
+    {
+     "modality": "TEXT",
+     "tokenCount": 942
+    }
+   ],
+   "thoughtsTokenCount": 1695,
+   "serviceTier": "standard"
+  },
+  {
+   "promptTokenCount": 14593,
+   "candidatesTokenCount": 4591,
+   "totalTokenCount": 20174,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 942
+    },
+    {
+     "modality": "VIDEO",
+     "tokenCount": 13651
+    }
+   ],
+   "thoughtsTokenCount": 990,
+   "serviceTier": "standard"
+  },
+  {
+   "promptTokenCount": 8494,
+   "candidatesTokenCount": 3433,
+   "totalTokenCount": 12603,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 938
+    },
+    {
+     "modality": "VIDEO",
+     "tokenCount": 7556
+    }
+   ],
+   "thoughtsTokenCount": 676,
+   "serviceTier": "standard"
+  }
+ ],
+ "usage_total_tokens": 92357,
+ "usage_video_tokens": 62160,
+ "analysis": {
+  "video": {
+   "title_as_shown": "NOT OBSERVED",
+   "duration_seconds_perceived": 150.0,
+   "language": "en"
+  },
+  "opening": {
+   "first_visual": {
+    "t": 0,
+    "observed": "Bold white numbers counting up rapidly on a black screen, settling on '168 GOALS'."
+   },
+   "first_spoken_line": {
+    "t": 0,
+    "quote": "168 goals. That's what Flick's tactics have Barcelona on track to score in La Liga alone."
+   },
+   "first_major_edit_or_transition": {
+    "t": 2,
+    "observed": "Hard cut from the '168 GOALS' title card to match footage of Barcelona player celebrating with clenched fists."
+   },
+   "hook_mechanism": {
+    "observed": "A shocking statistical projection (168 goals in a season) presented in bold animated typography and immediate voiceover proclamation.",
+    "interpretation": "Generates curiosity and skepticism about how such a historic scoring pace is possible under Hansi Flick."
+   },
+   "promise_to_viewer": {
+    "interpretation": "The video promises an in-depth tactical breakdown explaining the mechanics of Hansi Flick's high-scoring Barcelona system."
+   }
+  },
+  "ending": {
+   "final_visual": {
+    "t": 684,
+    "observed": "Raphinha in Barcelona home shirt clapping hands above head towards the crowd against a stadium backdrop."
+   },
+   "final_spoken_line": {
+    "t": 683,
+    "quote": "...examining the tactics of every post-Pep Barcelona manager, including Flick."
+   },
+   "cta": {
+    "t": 673,
+    "observed": "Drop it down below. And if you liked this video, you'll love this one, examining the tactics of every post-Pep Barcelona manager, including Flick."
+   }
+  },
+  "visual_timeline": [
+   {
+    "t_start": 0,
+    "t_end": 2,
+    "observed": "Large white text counter rolling up on a solid black screen to '168 GOALS'.",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Rapid digital counter flipping upward to reveal '168 GOALS'.",
+    "on_screen_text": "168 GOALS",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct_sync",
+    "interpretation": "Establishes the core premise and statistical hook."
+   },
+   {
+    "t_start": 2,
+    "t_end": 3,
+    "observed": "Match footage of Jules Kound\u00e9 celebrating passionately on the pitch.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Medium close-up tracking shot of the celebration.",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "flash cut",
+    "narration_relation": "illustrative",
+    "interpretation": "Injects high energy and emotional celebration early on."
+   },
+   {
+    "t_start": 3,
+    "t_end": 7,
+    "observed": "Black graphic showing high-scoring match results with club badges (Elche 0 - 5 Barcelona, Barcelona 7 - 2 Real Racing Santander).",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Sliding match score cards appearing sequentially.",
+    "on_screen_text": "0 - 5 / 7 - 2",
+    "typography_colour": "white",
+    "transition_in": "whip pan/slide",
+    "narration_relation": "direct_sync",
+    "interpretation": "Provides evidence of recent lopsided scorelines."
+   },
+   {
+    "t_start": 7,
+    "t_end": 11,
+    "observed": "Match footage showing Ferran Torres smiling and embracing teammate Ferm\u00edn L\u00f3pez in yellow away kits.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Tracking shot following players hugging.",
+    "on_screen_text": "FERRAN 7 / FERM\u00cdN 16",
+    "typography_colour": "black on yellow jersey",
+    "transition_in": "cut",
+    "narration_relation": "contextual",
+    "interpretation": "Illustrates key contributors within the squad."
+   },
+   {
+    "t_start": 11,
+    "t_end": 14,
+    "observed": "Slow-motion tunnel footage of Robert Lewandowski walking down stairs in Barcelona home jersey.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Tracking shot behind Lewandowski walking.",
+    "on_screen_text": "LEWANDOWSKI 9",
+    "typography_colour": "yellow on jersey",
+    "transition_in": "cut",
+    "narration_relation": "direct_sync",
+    "interpretation": "Highlights the absence/context of star strikers."
+   },
+   {
+    "t_start": 14,
+    "t_end": 18,
+    "observed": "Graphic card showing a news article about Juli\u00e1n \u00c1lvarez's transfer collapse with Atl\u00e9tico Madrid block.",
+    "asset_type": "document",
+    "motion": "camera_move",
+    "motion_detail": "Slow zoom in on news headline and photo of Juli\u00e1n \u00c1lvarez.",
+    "on_screen_text": "\u00c1lvarez's Barcelona Transfer Collapse as Atl\u00e9tico Madrid Blocks Move",
+    "typography_colour": "white and red highlight",
+    "transition_in": "cut",
+    "narration_relation": "direct_sync",
+    "interpretation": "Documents failed transfer pursuits that left Barcelona without an additional marquee striker."
+   },
+   {
+    "t_start": 18,
+    "t_end": 28,
+    "observed": "Montage of match footage: Barcelona and opponent walking out, Raphinha running and celebrating.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Quick cuts of pre-match handshake and in-match goal celebrations.",
+    "on_screen_text": "sesame",
+    "typography_colour": "white",
+    "transition_in": "quick cuts",
+    "narration_relation": "illustrative",
+    "interpretation": "Depicts Barcelona's relentless attitude and dominant performances."
+   },
+   {
+    "t_start": 28,
+    "t_end": 32,
+    "observed": "Tactical pitch board overview in 2D/3D perspective with player icons moving; 'Coming up...' text in bottom right corner.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Player markers shifting into formation with passing arrows.",
+    "on_screen_text": "Coming up...",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "complementary",
+    "interpretation": "Teases the tactical animation and visual analysis to follow."
+   },
+   {
+    "t_start": 32,
+    "t_end": 37,
+    "observed": "Statistical league table ranking teams by Possession% with Barcelona top at 68.7%, 31 goals, 21.4 shots per game.",
+    "asset_type": "chart",
+    "motion": "animated",
+    "motion_detail": "Table appears, highlighting possession column with green glowing highlight.",
+    "on_screen_text": "Team Goals Shots pg Possession% Barcelona 31 21.4 68.7%",
+    "typography_colour": "white and green",
+    "transition_in": "cut",
+    "narration_relation": "direct_sync",
+    "interpretation": "Quantifies Barcelona's absolute dominance in possession and shot volume."
+   },
+   {
+    "t_start": 37,
+    "t_end": 46,
+    "observed": "Triptych comparison of tactical 2D pitches displaying defensive block setups of Athletic Bilbao, Sevilla, and Valencia.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Three pitches pan smoothly across the screen side by side with club logos fading in.",
+    "on_screen_text": "none",
+    "typography_colour": "white",
+    "transition_in": "slide",
+    "narration_relation": "direct_sync",
+    "interpretation": "Visually compares how traditional La Liga opponents set up low defensive blocks."
+   },
+   {
+    "t_start": 46,
+    "t_end": 51,
+    "observed": "Footage of teams walking out onto the pitch, cutting back to the 3-pitch low block diagram.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Match footage cut into schematic pitch visual.",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "illustrative",
+    "interpretation": "Reinforces the match environment where opponents implemented compact defensive tactics."
+   },
+   {
+    "t_start": 51,
+    "t_end": 56,
+    "observed": "Tactical boards show possession overlays of 28%, 29%, 30%, followed by final scoreline overlays of 0-2, 1-3, 0-5.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Percentage stamps and large score text slam onto each board.",
+    "on_screen_text": "28% 29% 30% / 0-2 1-3 0-5",
+    "typography_colour": "blue and white/grey",
+    "transition_in": "overlay animation",
+    "narration_relation": "direct_sync",
+    "interpretation": "Demonstrates the failure of the low block strategy against Flick's side."
+   },
+   {
+    "t_start": 56,
+    "t_end": 105,
+    "observed": "Tactical board showing Elche's aggressive high pressing structure (green circles), displaying 45% possession and 0-5 defeat.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Opponent markers push high up into Barcelona's defensive third.",
+    "on_screen_text": "45% / 0 - 5",
+    "typography_colour": "blue and white",
+    "transition_in": "cut",
+    "narration_relation": "direct_sync",
+    "interpretation": "Shows that alternative high-press approaches suffered an equally severe outcome."
+   },
+   {
+    "t_start": 105,
+    "t_end": 108,
+    "observed": "Broadcast sideline footage of Hansi Flick standing intently in black polo shirt.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Tracking panning shot of Flick on the touchline.",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "direct_sync",
+    "interpretation": "Introduces the tactical architect behind Barcelona's tactical identity."
+   },
+   {
+    "t_start": 108,
+    "t_end": 137,
+    "observed": "Tactical 2D pitch animation demonstrating build-up play: goalkeeper Joan Garc\u00eda and central defenders passing under high press, with Pedri and Bernal dropping deep.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Puck tokens shift with passing line arrows connecting defenders and deep mid pivot.",
+    "on_screen_text": "none",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct_sync",
+    "interpretation": "Details the build-up progression pattern drawing opponents out."
+   },
+   {
+    "t_start": 137,
+    "t_end": 146,
+    "observed": "Broadcast match footage against Rayo Vallecano with graphic circular tracking rings around Bernal and Pedri dropping deep.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Live action with graphic spotlight callouts tracked to players.",
+    "on_screen_text": "BERNAL / PEDRI",
+    "typography_colour": "white in black box",
+    "transition_in": "cut",
+    "narration_relation": "direct_sync",
+    "interpretation": "Provides in-game proof of double pivot positioning attracting the press."
+   },
+   {
+    "t_start": 146,
+    "t_end": 150,
+    "observed": "Tactical diagram showing attacking midfielder position (#10) rotating into space, transitioning to Ferm\u00edn L\u00f3pez in match footage.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Animated markers rotating into the midfield pocket.",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "direct_sync",
+    "interpretation": "Explains how the #10 exploits the vacant space created between opposing lines."
+   },
+   {
+    "t_start": 150,
+    "t_end": 154,
+    "observed": "Table showing match scores and possession percentages for Barcelona vs various teams. The word 'COINCIDENCE' flashes across the table with glitch effects.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Glitch transitions and animated text overlaying the table",
+    "on_screen_text": "COINCIDENCE; vs Team; Score; Possession; Elche 5 - 0 54%; Valencia 5 - 0 73%; Sevilla 3 - 1 69%; Racing Santander 7 - 2 69%; Athletic Club 2 - 0 70%; Levante 4 - 2 75%; Rayo Vallecano 5 - 2 69%",
+    "typography_colour": "white, red, black",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Illustrates the argument that high possession is merely a byproduct rather than the explicit goal."
+   },
+   {
+    "t_start": 154,
+    "t_end": 159,
+    "observed": "Table slides left as curved line graphics connect possession stats to labels 'CONSEQUENCE' and 'THE GOAL' (with 'THE GOAL' struck through in red).",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Vector lines draw out from table to reveal text labels",
+    "on_screen_text": "CONSEQUENCE; THE GOAL",
+    "typography_colour": "white with red strikethrough",
+    "transition_in": "slide",
+    "narration_relation": "direct",
+    "interpretation": "Emphasizes conceptually that possession is a consequence of dominance, not the main goal."
+   },
+   {
+    "t_start": 159,
+    "t_end": 179,
+    "observed": "2D tactical football pitch diagram showing player tokens. Animated vertical arrows indicate forward runs and vertical passing channels from defense to midfield/attack, highlighting spaces behind the opponent's press.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Player icons shift positions, arrows draw forward, blue shaded area highlights open space behind the defensive line.",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Explains the tactical principle of verticality and breaking opponent lines directly."
+   },
+   {
+    "t_start": 179,
+    "t_end": 191,
+    "observed": "Broadcast match footage showing Dani Olmo dropping deep to drag a center-back out of position, tagged with graphic overlays ('OLMO', 'CB', spotlight ring, running line).",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Broadcast pan following play with tracking graphics attached to players.",
+    "on_screen_text": "OLMO; CB; EA SPORTS",
+    "typography_colour": "white on black badges",
+    "transition_in": "cut",
+    "narration_relation": "illustrative",
+    "interpretation": "Provides real-match evidence of Olmo's movement triggering space for forward runs."
+   },
+   {
+    "t_start": 191,
+    "t_end": 213,
+    "observed": "2D tactical board view resuming: illustrates Rodri and Pedri's positioning in the build-up phase, drawing passing options with white arrows through central midfield.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Tokens move into formation, white arrows animate passing directions through midfield lines.",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Demonstrates how deep playmakers bypass pressing traps."
+   },
+   {
+    "t_start": 213,
+    "t_end": 220,
+    "observed": "Tactical board shows Barcelona's deep build-up shape shifting between a back 4 and back 3 with connecting white lines.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Connecting white lines trace between backline players to demonstrate structural shift.",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Shows structural asymmetry depending on right-back movement."
+   },
+   {
+    "t_start": 220,
+    "t_end": 230,
+    "observed": "Table displaying La Liga teams' percentage of attacks through Left Side, Middle of the pitch, and Right Side, with 'Middle of the pitch' highlighted in green.",
+    "asset_type": "chart",
+    "motion": "animated",
+    "motion_detail": "Table elements fade in and highlight vertical column for middle pitch attacks.",
+    "on_screen_text": "R; Team; Left Side; Middle of the pitch; Right Side; 1 Espanyol; 2 Celta Vigo; 3 Barcelona; 4 Villarreal; 5 Malaga; 6 Real Madrid",
+    "typography_colour": "white, green, black",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Provides statistical support for Barcelona's high frequency of attacking through central areas."
+   },
+   {
+    "t_start": 230,
+    "t_end": 251,
+    "observed": "Tactical board illustrating Flick's nominal 3-5-2 system versus theoretical 3-5-2 shapes, showing wingers wide, fullbacks tucked in, and a central midfield box/pentagon.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Formations morph with white connecting lines showing pentagon / midfield cluster.",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Dissects the precise positional structure implemented by Hansi Flick."
+   },
+   {
+    "t_start": 251,
+    "t_end": 258,
+    "observed": "Video game / 3D tactical simulation view showing Barcelona's shape on the pitch connected by blue geometric web lines.",
+    "asset_type": "animation",
+    "motion": "camera_move",
+    "motion_detail": "Slow panning camera across 3D simulation pitch displaying structural web.",
+    "on_screen_text": "SPOTIFY CAMP NOU",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "illustrative",
+    "interpretation": "Provides an in-game simulated perspective of the central overload shape."
+   },
+   {
+    "t_start": 258,
+    "t_end": 300,
+    "observed": "2D tactical board detailing Raphinha's central dropping movements, central 5 overload box, and runs made into vacated half-spaces behind the opponent's defensive line.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Blue zone highlighting midfield superiority, ball passing animations between central players and through-balls to wings.",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Explains how Raphinha acts as the catalyst for opening defenses from deep central positions."
+   },
+   {
+    "t_start": 300,
+    "t_end": 313,
+    "observed": "A 3D tactical whiteboard graphic representing a football pitch. Player pucks representing Barcelona and an opponent shift positions centrally while the ball circulates.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Top-down angled camera view showing player discs moving between lines to simulate midfield possession.",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "illustrative",
+    "interpretation": "Visualises tactical positioning of a false nine and supporting tens operating between opponent lines."
+   },
+   {
+    "t_start": 314,
+    "t_end": 320,
+    "observed": "Match broadcast footage of FC Barcelona attacking. Graphical tracking circles and text labels highlight 'FERMIN' and 'RAPHINA', with white dotted trail lines indicating forward running paths.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Live action panning right as tracking graphics follow player runs off the ball.",
+    "on_screen_text": "FERMIN, RAPHINA",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct_support",
+    "interpretation": "Provides real-game evidence of the midfield runner penetrating behind the defensive line."
+   },
+   {
+    "t_start": 321,
+    "t_end": 324,
+    "observed": "Return to the 3D dark-themed tactical pitch board showing central discs rotating possession around the center circle.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Smooth movement of player markers shifting towards the center.",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "illustrative",
+    "interpretation": "Resets the tactical animation to describe deep dropping movements."
+   },
+   {
+    "t_start": 325,
+    "t_end": 333,
+    "observed": "Match footage showing Barcelona attacking against an opponent in white shorts. Raphinha is marked by a spotlight beam and tracker labeled 'STARTS DEEP' and 'RAPHINA', showing his sprint from midfield into the box.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Camera tracks attacking transition toward the penalty area as Raphinha surges into the box.",
+    "on_screen_text": "STARTS DEEP, RAPHINA",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct_support",
+    "interpretation": "Demonstrates Raphinha's dual role dropping deep to create numbers and bursting into the box like a traditional striker."
+   },
+   {
+    "t_start": 334,
+    "t_end": 338,
+    "observed": "Tactical board view panning diagonally toward Barcelona's left flank, highlighting player tokens positioned out wide.",
+    "asset_type": "animation",
+    "motion": "camera_move",
+    "motion_detail": "Camera tilts and pans across the pitch to isolate left-wing players.",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "illustrative",
+    "interpretation": "Directs viewer focus toward the left wing and the individual threats placed there."
+   },
+   {
+    "t_start": 339,
+    "t_end": 345,
+    "observed": "Match footage showing explosive left-side pace, with a winger bursting past opposing defenders into open field.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "High-angle telephoto tracking of a fast sprint down the touchline.",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "direct_support",
+    "interpretation": "Illustrates raw pace down the flanks disrupting opposition right-backs."
+   },
+   {
+    "t_start": 346,
+    "t_end": 354,
+    "observed": "Match broadcast clip annotated with tracking rings labeled 'GORDON' and 'RAPHINA', followed by a large red arrow pointing toward the left attacking flank.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Live action plays while graphics highlight player space and attacking directions.",
+    "on_screen_text": "GORDON, RAPHINA",
+    "typography_colour": "white with red arrow",
+    "transition_in": "cut",
+    "narration_relation": "direct_support",
+    "interpretation": "Visualises vacated central space exploited by rapid runners moving inside when fullbacks offer width."
+   },
+   {
+    "t_start": 355,
+    "t_end": 366,
+    "observed": "Tactical board view zooming in on Barcelona's center-backs in possession, passing forward through central opponent markers.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Ball moves from CB token through opponent midfield lines directly to the feet of an advanced player.",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "direct_support",
+    "interpretation": "Explains the necessity of line-breaking passes from center-backs like Pau Cubars\u00ed to initiate attacks."
+   },
+   {
+    "t_start": 367,
+    "t_end": 377,
+    "observed": "Tactical board showing white connecting lines forming a central pentagonal overload, followed by an overlaid translucent Valencia CF badge.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Overlay polygons connect midfielders and forwards to show defensive compression.",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "illustrative",
+    "interpretation": "Shows how opposing teams respond to central overloads by packing the middle, using Valencia as an example."
+   },
+   {
+    "t_start": 378,
+    "t_end": 385,
+    "observed": "Match footage from Barcelona vs Valencia. White graphical line segments connect a 5-man backline and a 4-man midfield squeezed tightly within the width of the penalty area.",
+    "asset_type": "footage",
+    "motion": "static",
+    "motion_detail": "Lines track player positions in real time as Valencia holds an ultra-compact defensive block.",
+    "on_screen_text": "none",
+    "typography_colour": "white lines",
+    "transition_in": "cut",
+    "narration_relation": "direct_support",
+    "interpretation": "Proves empirically how opponents condense their block to deny central penetration."
+   },
+   {
+    "t_start": 386,
+    "t_end": 392,
+    "observed": "Tactical board highlighting the wide pitch flanks in blue shaded zones, with a dark central vertical strip.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Flank corridors light up with blue overlays to illustrate space created outside.",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "illustrative",
+    "interpretation": "Highlights how defensive narrowness concedes space out wide for Barcelona's wingers and fullbacks."
+   },
+   {
+    "t_start": 393,
+    "t_end": 412,
+    "observed": "Tactical board animation showing wide overloads. A blue circle highlights a 3v2 and 4v3 localized numerical superiority on the right wing.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Tokens shift outward; a pulsing blue circle surrounds the overload zone.",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "direct_support",
+    "interpretation": "Illustrates how Barcelona uses wide center-backs and drifting midfielders to create wing overloads."
+   },
+   {
+    "t_start": 413,
+    "t_end": 425,
+    "observed": "Match footage with tactical graphics and on-screen text overlays displaying 'CENTRAL PROTECTION', 'WIDE PROGRESSION', and 'DRAW OPPONENTS' as play shifts from side to side.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Live play shows Barcelona recycling possession across the pitch, drawing defenders before finding free players.",
+    "on_screen_text": "CENTRAL PROTECTION, WIDE PROGRESSION, DRAW OPPONENTS",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct_support",
+    "interpretation": "Demonstrates the bait-and-switch principle: overloading one flank to open space on the opposite side."
+   },
+   {
+    "t_start": 426,
+    "t_end": 429,
+    "observed": "Short video clip of Joan Laporta and Deco admiring an architectural model of the renovated Spotify Camp Nou stadium.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Slow push-in on the club directors gesturing toward the miniature stadium.",
+    "on_screen_text": "SPOTIFY CAMP NOU",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "contextual",
+    "interpretation": "Serves as a transition break into the discussion of club structure and key tactical personnel."
+   },
+   {
+    "t_start": 430,
+    "t_end": 446,
+    "observed": "Tactical board with diagrammatic callouts on the right side: 'Verticality - Moving the ball up the pitch quickly' and 'Horizontality - Switching from side to side quickly', while tokens pass horizontally.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "White curved brackets and text slide in alongside animated passing between midfield tokens.",
+    "on_screen_text": "Verticality - Moving the ball up the pitch quickly\nHorizontality - Switching from side to side quickly",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct_support",
+    "interpretation": "Defines Flick's tactical dual concepts of verticality and rapid horizontal ball circulation."
+   },
+   {
+    "t_start": 447,
+    "t_end": 450,
+    "observed": "Match footage showing a midfielder in possession, spotlighted with a glowing orange ring and labeled 'RODRI' as he prepares to switch play.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Broadcast angle follows the midfielder scanning and passing toward the flank.",
+    "on_screen_text": "RODRI",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct_support",
+    "interpretation": "Introduces the central pivot player responsible for orchestrating tempo and switching play wide."
+   },
+   {
+    "t_start": 450,
+    "t_end": 453,
+    "observed": "Broadcast match footage of a football match with Rodri circled in red and labeled 'RODRI' playing in midfield.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Pan following midfield action",
+    "on_screen_text": "RODRI",
+    "typography_colour": "white on black tag",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Illustrates Rodri's role in distributing the ball."
+   },
+   {
+    "t_start": 453,
+    "t_end": 460,
+    "observed": "Graphic table comparing players' Touches, Accurate passes, and Accurate long balls, highlighting Rodri's stats with a bright green outline.",
+    "asset_type": "chart",
+    "motion": "animated",
+    "motion_detail": "Green highlight box zooms and emphasizes Rodri's row",
+    "on_screen_text": "Player | Touches | Accurate passes | Accurate long balls\nRodri 131 | 111/117 (95%) | 12/12 (100%)\nHugo Sotelo 21 | 11/16 (69%) | 4/5 (80%)\nManuel S\u00e1nchez 44 | 18/23 (78%) | 3/6 (50%)\nAdri\u00e1n De La Fuente 40 | 19/24 (79%) | 3/7 (43%)",
+    "typography_colour": "white and green",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Provides quantitative evidence of passing accuracy against Levante."
+   },
+   {
+    "t_start": 460,
+    "t_end": 464,
+    "observed": "Tactical board animation on a dark field showing player tokens representing Barcelona dropping deep and shifting wide.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Tokens move fluidly to show player movements and spacing",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Visualises tactical rotations designed to stretch opponent defensive blocks."
+   },
+   {
+    "t_start": 464,
+    "t_end": 469,
+    "observed": "Match footage showing a Barcelona player highlighted as 'LB' moving inside, with an arrow and caption 'DRAWS ATTENTION MAKING SPACE WIDE'.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Wide camera tracking left wing attack",
+    "on_screen_text": "LB\nDRAWS ATTENTION MAKING SPACE WIDE",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Demonstrates how off-ball movement creates crossing or receiving room out wide."
+   },
+   {
+    "t_start": 469,
+    "t_end": 473,
+    "observed": "Tactical board animation showing left flank highlighted in dark blue, then a half-space vertical corridor highlighted in blue.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Corridor overlays light up sequentially",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Illustrates the option to exploit wide space or underlapping half-space channels."
+   },
+   {
+    "t_start": 473,
+    "t_end": 477,
+    "observed": "Clips and photos of Hansi Flick smiling, lifting the Bundesliga shield with Bayern Munich, and passionately gesturing on the sideline.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Rapid cuts between close-up archival shots",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Links current Barcelona tactical traits to Flick's successful Bayern Munich tenure."
+   },
+   {
+    "t_start": 477,
+    "t_end": 488,
+    "observed": "Tactical board animation showing white arrows storming the penalty box to demonstrate box overload.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Tokens surge forward with directional arrow animations",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Explains how overloading the box maximizes chances of converting crosses."
+   },
+   {
+    "t_start": 488,
+    "t_end": 499,
+    "observed": "Match broadcast footage of Barcelona crossing into Rayo Vallecano's crowded penalty box.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Broadcast tracking pan into the 18-yard box",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "illustrative",
+    "interpretation": "Provides in-game example of multiple runners attacking a cross."
+   },
+   {
+    "t_start": 499,
+    "t_end": 508,
+    "observed": "Match footage paused and highlighting two central defenders positioned near the halfway line with yellow glowing circular graphics and 'CB' labels.",
+    "asset_type": "footage",
+    "motion": "animated",
+    "motion_detail": "Freeze-frame with animated graphic rings around defenders",
+    "on_screen_text": "CB",
+    "typography_colour": "white on black",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Highlights how high Barcelona's centre-backs push up in rest defence."
+   },
+   {
+    "t_start": 508,
+    "t_end": 531,
+    "observed": "Tactical board animation showing defensive rest structure, opponent clearance intercepted or punted long, and the resulting counter-press.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Opponent cleared ball tracked towards center circle, then blue zone highlighted in defensive half",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Explains both the upside of counter-pressing and the severe risk of open space behind."
+   },
+   {
+    "t_start": 531,
+    "t_end": 542,
+    "observed": "Footage of Pau Cubars\u00ed celebrating, Jules Kound\u00e9 in match action, and Hansi Flick at a press conference with the word 'AGGRESSIVE' displayed.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Rapid montage cuts",
+    "on_screen_text": "CUBARS\u00cd\nAGGRESSIVE",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Highlights Flick's aggressive mindset applied across defense and press."
+   },
+   {
+    "t_start": 542,
+    "t_end": 552,
+    "observed": "Tactical board animation showing front three pressing opponent centre-backs and pivot in build-up.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Pressing markers advance aggressively against backline",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Details the single-pivot press setup deployed by Flick."
+   },
+   {
+    "t_start": 552,
+    "t_end": 556,
+    "observed": "Match footage overlaid with numbered pitch zones (4, 5, 6) in colored grids and player tags 'RAPHINHA', 'GORDON', and 'YAMAL'.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Pitched perspective overlay tracked over live field",
+    "on_screen_text": "RAPHINA\nGORDON\nYAMAL",
+    "typography_colour": "white on black",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Shows the front three closing central spaces to steer play wide."
+   },
+   {
+    "t_start": 556,
+    "t_end": 574,
+    "observed": "Tactical board animations demonstrating the wide pressing trap and Raphinha triggering a sprint to press the opponent goalkeeper.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Player token surges forward towards goalkeeper token",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Illustrates how Raphinha acts as the primary trigger for Barcelona's high press."
+   },
+   {
+    "t_start": 574,
+    "t_end": 587,
+    "observed": "Tactical board animation highlighting the right flank channel in blue, then opponent switching play to the unmarked opposite winger.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Vertical blue lane highlighted, long switch ball passed across",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Identifies the tactical weakness when opponents switch play against the narrow press."
+   },
+   {
+    "t_start": 587,
+    "t_end": 595,
+    "observed": "Broadcast match footage showing opponent switching play via a diagonal ball towards Yamal's side, with Yamal highlighted in a ring.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "High broadcast angle panning to follow cross-field switch",
+    "on_screen_text": "YAMAL",
+    "typography_colour": "white on black",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Shows live match breakdown of opponent exploiting the space behind the narrow winger."
+   },
+   {
+    "t_start": 595,
+    "t_end": 600,
+    "observed": "Image of Hansi Flick pointing, followed by match footage where Raphinha and Yamal are labeled and connected by a blue tactical line as a front two.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Sideline photo cut to live broadcast with tracked graphic line between two forwards",
+    "on_screen_text": "RAPHINA\nYAMAL",
+    "typography_colour": "white on black",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Shows Flick's tactical adaptation to operate Raphinha and Yamal as a paired front line."
+   },
+   {
+    "t_start": 600,
+    "t_end": 601,
+    "observed": "Match footage freeze frame with player tracker labels 'RAPHINA' and 'YAMAL' connected by a blue-and-white graphical vector line across the pitch.",
+    "asset_type": "footage",
+    "motion": "static",
+    "motion_detail": "Frozen match frame with graphics overlay",
+    "on_screen_text": "RAPHINA, YAMAL",
+    "typography_colour": "white on black/purple badge",
+    "transition_in": "none",
+    "narration_relation": "complementary",
+    "interpretation": "Demonstrates tactical spacing between wide attackers during buildup or pressing."
+   },
+   {
+    "t_start": 601,
+    "t_end": 618,
+    "observed": "Dark-themed 2.5D tactical chalkboard board animation showing player tokens with Barcelona crests and neutral white opponent tokens; animated arrows and highlight cones illustrate pressing triggers, shift movements, and full-back positioning.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Player icons sliding and highlighting in tactical board setup",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "illustrative",
+    "interpretation": "Visualises tactical adjustments in Flick's pressing scheme, highlighting how full-backs track opponent switches."
+   },
+   {
+    "t_start": 618,
+    "t_end": 626,
+    "observed": "Tactical board shows a thick white line connecting the four defenders across the defensive third to demonstrate Barcelona's extremely high defensive line.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Thick white connecting line draws across back four",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Emphasises the aggressive high defensive offside trap maintained by Barcelona."
+   },
+   {
+    "t_start": 626,
+    "t_end": 628,
+    "observed": "A statistical table overlays the tactical animation comparing matches against Elche, Athletic, Levante, and Vallecano with columns 'vs Team', 'Score', and 'Long balls vs Barca'.",
+    "asset_type": "chart",
+    "motion": "animated",
+    "motion_detail": "Card pops up onto the board",
+    "on_screen_text": "vs Team, Score, Long balls vs Barca, Barcelona vs Elche 5-0 67, Barcelona vs Athletic 2-0 51, Barcelona vs Levante 4-2 59, Barcelona vs Vallecano 5-2 50",
+    "typography_colour": "white and green on dark grey card",
+    "transition_in": "pop-in",
+    "narration_relation": "direct",
+    "interpretation": "Quantifies how opponent teams regularly resort to long passes to bypass the high line."
+   },
+   {
+    "t_start": 628,
+    "t_end": 631,
+    "observed": "Broadcast match footage showing an opponent hitting a direct long aerial pass over Barcelona's high line into open turf.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Pannning wide tracking shot of ball in the air",
+    "on_screen_text": "SPOTIFY CAMP NOU",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Real-game example of opponent exploiting space behind Barcelona's defensive unit."
+   },
+   {
+    "t_start": 631,
+    "t_end": 640,
+    "observed": "Return to tactical animation board showing red offside line, double runner runs behind the defence, and the goalkeeper token moving high up out of the penalty box to intercept.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Opponent tokens make runs; goalkeeper token rushes out to clear",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Explains the role of the sweeper keeper in extinguishing long ball threats."
+   },
+   {
+    "t_start": 640,
+    "t_end": 644,
+    "observed": "Live match footage showing Barcelona goalkeeper rushing outside the penalty box to kick the ball clear ahead of a charging opponent forward.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Tracking panning shot following goalkeeper clearance",
+    "on_screen_text": "SPOTIFY CAMP NOU",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Authenticates the tactical diagram with actual match execution."
+   },
+   {
+    "t_start": 645,
+    "t_end": 651,
+    "observed": "Still photograph of Hansi Flick conversing closely with Raphinha on the pitch with prominent bold sans-serif text overlay in all caps.",
+    "asset_type": "photo",
+    "motion": "static",
+    "motion_detail": "Still image with animated typography appearing",
+    "on_screen_text": "IF YOU'RE A FAN OF THE TACTICAL SIDE OF THE GAME AND WANT TO LEVEL UP YOUR TACTICAL KNOWLEDGE",
+    "typography_colour": "white with red accent ('LEVEL UP')",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Pivots from match analysis to channel callout/promotional course."
+   },
+   {
+    "t_start": 651,
+    "t_end": 661,
+    "observed": "Graphic card animation showing 'Football Fundamentals' with channel banner, handwritten description, and red oval highlighting 'click here'.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Graphic cards slide and red highlight box draws around link",
+    "on_screen_text": "FootballMadeSimple, 800K Subscribers, Football Fundamentals: click here, My free 30 day program designed to teach you the building blocks of tactical analysis, from the ground up.",
+    "typography_colour": "white, light blue, and red on dark background",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Promotes creator's free 30-day tactical course linked in video description."
+   },
+   {
+    "t_start": 662,
+    "t_end": 667,
+    "observed": "Bold typography animation displaying '168 GOALS' with an animated glowing question mark replacing the digit 6.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Pulsing glow and drop-shadow on large typography",
+    "on_screen_text": "168 GOALS, ?",
+    "typography_colour": "white and grey",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Poses the central hypothetical concluding question regarding Barcelona's goal tally."
+   },
+   {
+    "t_start": 667,
+    "t_end": 684,
+    "observed": "Montage of match celebration footage featuring Dani Olmo, Raphinha, and teammates celebrating goals and applauding fans in stadium lights.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Slow-motion tracking and medium close-up shots of players smiling and applauding",
+    "on_screen_text": "OLMO 20, ESTRELLA DAMM, Spotify",
+    "typography_colour": "yellow, white",
+    "transition_in": "quick cuts",
+    "narration_relation": "complementary",
+    "interpretation": "Concluding celebratory imagery reinforcing the optimism around Hansi Flick's Barcelona."
+   }
+  ],
+  "audio_timeline": [
+   {
+    "t_start": 0,
+    "t_end": 31,
+    "narration_delivery": "Confident, energetic British male voiceover delivering analytical commentary at a brisk cadence.",
+    "music": "Pulsing electronic cinematic synth bed creating urgency and intrigue.",
+    "sound_effects": "Subtle digital whoosh on text pop-ups and transition swooshes.",
+    "intensity_change": "High at the opening hook, sustaining tension into the tactical setup.",
+    "pause": "Brief 0.5s pause before 'And here's exactly how they're doing it.'",
+    "observed": "Voiceover details scoring statistics, striker transfer context, and sets up tactical analysis.",
+    "interpretation": "Captures viewer interest by contrasting absence of traditional #9 with extreme offensive output."
+   },
+   {
+    "t_start": 31,
+    "t_end": 33,
+    "narration_delivery": "none",
+    "music": "Sub bass drop transitioning to rhythmic minimal electronic groove.",
+    "sound_effects": "Impact hit on blackout.",
+    "intensity_change": "Sudden drop into atmospheric breakdown.",
+    "pause": "Full two-second narration pause between intro hook and body breakdown.",
+    "observed": "Silence in voiceover, music shift.",
+    "interpretation": "Marks clear boundary between video hook and technical analysis section."
+   },
+   {
+    "t_start": 33,
+    "t_end": 105,
+    "narration_delivery": "Clear, measured analytical tone explaining opponent tactics (Bilbao, Sevilla, Valencia, Elche).",
+    "music": "Steady pulsing electronic beat maintaining analytical focus.",
+    "sound_effects": "Soft swish sounds when tactical boards slide and possession counters stamp down.",
+    "intensity_change": "Steady and informative.",
+    "pause": "none",
+    "observed": "Narration dissects failed defensive approaches against Barcelona.",
+    "interpretation": "Systematically builds the argument that neither low blocks nor high presses have contained Barcelona."
+   },
+   {
+    "t_start": 105,
+    "t_end": 150,
+    "narration_delivery": "Engaging, pedagogical delivery explaining deep build-up mechanics and player movements.",
+    "music": "Subtle melodic synth layers building slightly under the rhythmic electronic track.",
+    "sound_effects": "Chime/pop sound effects highlighting tactical tokens and tracked players.",
+    "intensity_change": "Rising intrigue as tactical solutions are revealed.",
+    "pause": "none",
+    "observed": "Speaker describes goalkeeper and pivot positioning (Joan Garc\u00eda, Pedri, Bernal).",
+    "interpretation": "Guides viewer attention through complex tactical concepts with clear spoken cues."
+   },
+   {
+    "t_start": 150,
+    "t_end": 178,
+    "narration_delivery": "Confident, analytical male voiceover with British accent speaking clearly at a moderate tempo.",
+    "music": "Low electronic ambient synth groove with subtle pulsing percussion.",
+    "sound_effects": "Digital glitch whoosh, subtle UI click sounds during diagram transitions.",
+    "intensity_change": "Steady and analytical.",
+    "pause": "none",
+    "observed": "Narrator explains possession as a consequence rather than a goal, and introduces verticality.",
+    "interpretation": "Establishes foundational tactical concepts clearly."
+   },
+   {
+    "t_start": 178,
+    "t_end": 192,
+    "narration_delivery": "Fast-paced analysis referencing specific match movements of Olmo.",
+    "music": "Subtle bass pulse underneath broadcast stadium ambiance.",
+    "sound_effects": "Crowd noise muffled in background from match footage.",
+    "intensity_change": "Slight rise during real-game demonstration.",
+    "pause": "none",
+    "observed": "Narrator breaks down Olmo's movement as a false 9.",
+    "interpretation": "Connects tactical concept directly to match application."
+   },
+   {
+    "t_start": 192,
+    "t_end": 240,
+    "narration_delivery": "Clear, informative delivery discussing Rodri, Pedri, defensive shifting, and league statistics.",
+    "music": "Continuous minimal synth beat.",
+    "sound_effects": "Subtle swoosh effects on table and diagram transitions.",
+    "intensity_change": "Consistent, professional tactical analysis tone.",
+    "pause": "none",
+    "observed": "Narrator describes defensive shifts to a back 3 and attacking centrally.",
+    "interpretation": "Maintains informative documentary momentum."
+   },
+   {
+    "t_start": 240,
+    "t_end": 300,
+    "narration_delivery": "Engaging, emphatic delivery highlighting Flick's 3-5-2 system and Raphinha's specialized role.",
+    "music": "Electronic track adds rhythmic kick drum and synth arpeggios.",
+    "sound_effects": "Low pass filter whooshes and tactical marker pings.",
+    "intensity_change": "Builds slightly towards tactical climax describing the 'magic' of central five.",
+    "pause": "none",
+    "observed": "Narrator details the central 5 outnumbering opponents and Raphinha's role.",
+    "interpretation": "Presents Raphinha's role as the pivotal solution to Flick's system."
+   },
+   {
+    "t_start": 300,
+    "t_end": 333,
+    "narration_delivery": "Clear, informative British-accented voiceover explaining false-nine mechanics and runners.",
+    "music": "Continuous electronic synth-driven ambient music in background.",
+    "sound_effects": "Subtle swooshes on tactical graphic transitions.",
+    "intensity_change": "steady",
+    "pause": "none",
+    "observed": "Narrator explains: 'Neither is good. But a deep false nine only works if somebody is going the other way...'",
+    "interpretation": "Maintains an analytical, educational tone for tactical football analysis."
+   },
+   {
+    "t_start": 334,
+    "t_end": 385,
+    "narration_delivery": "Upbeat, rhythmic narration describing wide players' pace and defensive counter-tactics.",
+    "music": "Consistent rhythmic beat underpinning spoken points.",
+    "sound_effects": "none",
+    "intensity_change": "steady",
+    "pause": "none",
+    "observed": "Narrator details wide threat, raw explosive pace, and how Valencia defended with an ultra-compact block.",
+    "interpretation": "Builds tactical contrast between offensive overloads and opposition defensive schemes."
+   },
+   {
+    "t_start": 386,
+    "t_end": 425,
+    "narration_delivery": "Engaging expository delivery breaking down 3v2 and 4v3 overloads.",
+    "music": "Mid-tempo ambient synth track continues.",
+    "sound_effects": "Soft accent hits on graphic highlights.",
+    "intensity_change": "moderate rise",
+    "pause": "none",
+    "observed": "Narration notes: 'Overload where the opponent is, to attack where they aren't...'",
+    "interpretation": "Emphasises the strategic core of modern positional play."
+   },
+   {
+    "t_start": 426,
+    "t_end": 450,
+    "narration_delivery": "Measured, assertive explanation introducing Rodri's role and tactical definitions.",
+    "music": "Ambient melodic synth bed.",
+    "sound_effects": "none",
+    "intensity_change": "steady",
+    "pause": "none",
+    "observed": "Narrator introduces concepts of verticality and horizontality under Flick.",
+    "interpretation": "Frames the broader tactical philosophy governing Barcelona's ball progression."
+   },
+   {
+    "t_start": 450,
+    "t_end": 473,
+    "narration_delivery": "Clear, steady British English male commentary presenting tactical explanations and statistical points.",
+    "music": "Subtle, rhythmic ambient electronic background music at moderate volume.",
+    "sound_effects": "Subtle digital whoosh/click sound effects coinciding with graphic stat highlights and tactical diagrams.",
+    "intensity_change": "Steady and analytical.",
+    "pause": "none",
+    "observed": "Narrator explains Rodri's passing statistics against Levante and movement mechanics creating space wide.",
+    "interpretation": "Keeps viewer engaged with analytical pacing."
+   },
+   {
+    "t_start": 473,
+    "t_end": 531,
+    "narration_delivery": "More energetic and assertive delivery emphasizing the attacking volume and high defensive line.",
+    "music": "Electronic synth beat continues steadily underneath speech.",
+    "sound_effects": "Light swoosh transitions on tactical diagram arrow reveals.",
+    "intensity_change": "Builds slightly as box overloading and counter-pressing are explained.",
+    "pause": "none",
+    "observed": "Narrator describes Flick's philosophy of overwhelming the opposition in the box and counter-pressing high.",
+    "interpretation": "Elevates drama while maintaining tactical focus."
+   },
+   {
+    "t_start": 531,
+    "t_end": 600,
+    "narration_delivery": "Analytical, slightly urgent when discussing defensive risks and tactical changes.",
+    "music": "Persistent synth pulse maintaining consistent background rhythm.",
+    "sound_effects": "Digital alert clicks accompanying player circle highlights and tactical line renders.",
+    "intensity_change": "Moderate and focused.",
+    "pause": "none",
+    "observed": "Narrator covers defensive pressing traps, vulnerabilities to switches of play, and Flick's tactical adjustments.",
+    "interpretation": "Communicates problem-solving narrative within tactical breakdown."
+   },
+   {
+    "t_start": 600,
+    "t_end": 628,
+    "narration_delivery": "Measured, analytical British English voiceover explaining pressing mechanics and high-line vulnerability.",
+    "music": "Low electronic ambient synth track playing under narration.",
+    "sound_effects": "Subtle UI digital whoosh and click effects during tactical animation transitions.",
+    "intensity_change": "Steady and analytical.",
+    "pause": "Brief pauses between tactical points.",
+    "observed": "Voice describes left winger position, midfield marking, and opponents' long-ball tactics.",
+    "interpretation": "Maintains informative, analytical mood."
+   },
+   {
+    "t_start": 628,
+    "t_end": 645,
+    "narration_delivery": "Engaging, crisp narration detailing the sweeper keeper's role.",
+    "music": "Electronic beat continues underneath.",
+    "sound_effects": "Subtle swoosh sounds on tactical line draws.",
+    "intensity_change": "Slight rise during description of breakaways.",
+    "pause": "none",
+    "observed": "Narrator notes: 'It helps that in I\u00f1aki Pe\u00f1a, Bar\u00e7a have an excellent sweeper keeper...'",
+    "interpretation": "Highlights how the keeper acts as the final insurance policy for the system."
+   },
+   {
+    "t_start": 645,
+    "t_end": 661,
+    "narration_delivery": "Direct promotional pitch delivery addressing viewer directly.",
+    "music": "Continuous modern synth track.",
+    "sound_effects": "Interface click sounds when highlighting the subscription/course link.",
+    "intensity_change": "Direct and friendly promotional cadence.",
+    "pause": "Brief pause before returning to conclusion.",
+    "observed": "Narrator invites viewer to join free 30-day tactical course via description link.",
+    "interpretation": "Mid-roll style creator CTA seamlessly embedded into video flow."
+   },
+   {
+    "t_start": 662,
+    "t_end": 684,
+    "narration_delivery": "Conclusive, rhetorical closing narration followed by video recommendation CTA.",
+    "music": "Synth instrumental swells slightly towards the outro.",
+    "sound_effects": "none",
+    "intensity_change": "Warm, reflective wind-down.",
+    "pause": "Short pause between question and video link recommendation.",
+    "observed": "Narrator asks if Barca will win the Champions League and suggests the post-Pep manager tactics video.",
+    "interpretation": "Encourages audience engagement in comments and click-through to related channel video."
+   }
+  ],
+  "story_structure": [
+   {
+    "stage": "setup",
+    "t_start": 0,
+    "t_end": 32,
+    "observed": "Presentation of Barcelona's historic scoring pace (168 projected goals) despite playing without an orthodox marquee striker.",
+    "interpretation": "Establishes the core mystery/premise that the video will solve."
+   },
+   {
+    "stage": "development",
+    "t_start": 32,
+    "t_end": 106,
+    "observed": "Analysis of how opponents attempted to counter Barcelona: low blocks (Athletic Club, Sevilla, Valencia) vs high pressing (Elche), all ending in heavy defeats.",
+    "interpretation": "Demonstrates that Barcelona's success is robust across varying opponent tactical schemes."
+   },
+   {
+    "stage": "evidence",
+    "t_start": 106,
+    "t_end": 150,
+    "observed": "Tactical deconstruction of Barcelona's build-up phase from goalkeeper Joan Garc\u00eda through double pivots Pedri and Bernal, showing both 2D animation and real match footage.",
+    "interpretation": "Provides concrete tactical evidence explaining how Barcelona bypasses opponent defensive structures."
+   },
+   {
+    "stage": "development",
+    "t_start": 150,
+    "t_end": 178,
+    "observed": "Discussion of possession versus verticality, transitioning into tactical board animations.",
+    "interpretation": "Clarifies tactical identity beyond simple possession metrics."
+   },
+   {
+    "stage": "evidence",
+    "t_start": 178,
+    "t_end": 191,
+    "observed": "Real match footage demonstrating Olmo dragging defenders and releasing Gordon.",
+    "interpretation": "Grounds tactical theory in actual pitch evidence."
+   },
+   {
+    "stage": "escalation",
+    "t_start": 191,
+    "t_end": 250,
+    "observed": "Detailed tactical breakdown of deep progression, Rodri/Pedri dynamic, and Flick's asymmetric 3-5-2 formation.",
+    "interpretation": "Expands on tactical complexity and system mechanics."
+   },
+   {
+    "stage": "payoff",
+    "t_start": 250,
+    "t_end": 300,
+    "observed": "Showcase of the central five midfield overload and Raphinha's specific dropping actions.",
+    "interpretation": "Delivers the core insight explaining Barcelona's dominant chance creation."
+   },
+   {
+    "stage": "development",
+    "t_start": 300,
+    "t_end": 333,
+    "observed": "Explanation of how a false nine requires opposite runners, evidenced by Raphinha and Ferm\u00edn Lopez.",
+    "interpretation": "Establishes the complementary off-the-ball movements required to exploit central spaces."
+   },
+   {
+    "stage": "escalation",
+    "t_start": 334,
+    "t_end": 385,
+    "observed": "Exploration of left-wing pace, center-back passing (Cubars\u00ed), and opposition narrow defensive blocks (Valencia).",
+    "interpretation": "Shows the dynamic action-reaction dynamic between attacking threats and defensive adaptations."
+   },
+   {
+    "stage": "evidence",
+    "t_start": 386,
+    "t_end": 425,
+    "observed": "Demonstration of wide overload creation (3v2, 4v3) and drawing opponents to switch sides.",
+    "interpretation": "Validates the effectiveness of stretching narrow blocks via tactical game clips."
+   },
+   {
+    "stage": "payoff",
+    "t_start": 426,
+    "t_end": 450,
+    "observed": "Introduction of the pivot's role in balancing verticality with horizontality.",
+    "interpretation": "Synthesises the tactical concepts into a unified philosophy of ball movement."
+   },
+   {
+    "stage": "evidence",
+    "t_start": 450,
+    "t_end": 473,
+    "observed": "Presentation of long-ball completion data and movement creating space in the half-spaces and wings.",
+    "interpretation": "Provides quantitative and positional proof of attacking progression."
+   },
+   {
+    "stage": "development",
+    "t_start": 473,
+    "t_end": 531,
+    "observed": "Detailed breakdown of Flick's box-flooding tactics, rest defense, and counter-press structure.",
+    "interpretation": "Explains how Barcelona sustains relentless pressure in the attacking third."
+   },
+   {
+    "stage": "escalation",
+    "t_start": 531,
+    "t_end": 574,
+    "observed": "Examination of the high pressing setup, player-specific roles (Raphinha trigger), and central blocking.",
+    "interpretation": "Unpacks the proactive defensive system enabling the attacking style."
+   },
+   {
+    "stage": "payoff",
+    "t_start": 574,
+    "t_end": 600,
+    "observed": "Identification of vulnerabilities to cross-field switches and Flick's adjustment to a paired front press.",
+    "interpretation": "Demonstrates tactical evolution and tactical nuances under Flick."
+   },
+   {
+    "stage": "evidence",
+    "t_start": 600,
+    "t_end": 645,
+    "observed": "Tactical analysis dissecting the defensive vulnerability of Flick's high defensive line and the necessity of proactive sweeper-keeping.",
+    "interpretation": "Addresses potential counterarguments or flaws in the aggressive system."
+   },
+   {
+    "stage": "cta",
+    "t_start": 645,
+    "t_end": 661,
+    "observed": "Host promotes the channel's 'Football Fundamentals' educational course.",
+    "interpretation": "Monetisation / audience retention segment converting tactical fans to email/subscriber funnel."
+   },
+   {
+    "stage": "payoff",
+    "t_start": 662,
+    "t_end": 674,
+    "observed": "Evaluation of whether Barcelona can sustain this offensive rate (168 goals) and praise for Flick's all-out football.",
+    "interpretation": "Delivers conclusion to the premise raised throughout the video."
+   },
+   {
+    "stage": "ending",
+    "t_start": 674,
+    "t_end": 684,
+    "observed": "Viewer prompt to comment thoughts and recommendation of next video on post-Pep managers.",
+    "interpretation": "Standard YouTube end screen engagement strategy."
+   }
+  ],
+  "specific_examples": [
+   {
+    "t": 33,
+    "claim": "Barcelona holds 68.7% possession and 21.4 shots per game.",
+    "evidence": "On-screen data table showing La Liga stats ranking Barcelona #1 with 31 goals, 21.4 shots pg, and 68.7% possession."
+   },
+   {
+    "t": 138,
+    "claim": "Pedri and Bernal drop deep together to draw Rayo Vallecano's press.",
+    "evidence": "Broadcast footage with tracking circles showing both players positioning right outside their own 18-yard box to invite pressure."
+   },
+   {
+    "t": 153,
+    "claim": "Possession stats are presented as coincidental rather than the goal.",
+    "evidence": "On-screen text shows word 'COINCIDENCE' stamped over possession table, followed by 'THE GOAL' crossed out in red."
+   },
+   {
+    "t": 180,
+    "claim": "Dani Olmo's movement as a false nine is analyzed using match footage.",
+    "evidence": "Broadcast footage features an 'OLMO' graphic badge and tracking halo as he drops deep to drag out an Elche defender."
+   },
+   {
+    "t": 221,
+    "claim": "Barcelona attacks through the middle more than typical La Liga teams.",
+    "evidence": "Table displays Barcelona tied for 2nd/3rd with 30% middle pitch attacks alongside other La Liga teams."
+   },
+   {
+    "t": 325,
+    "claim": "Raphinha drops deep for overloads but also works hard to arrive in the penalty box like a traditional striker.",
+    "evidence": "Broadcast footage with 'STARTS DEEP' and 'RAPHINA' graphics tracks him sprinting from the center circle into the 6-yard box."
+   },
+   {
+    "t": 378,
+    "claim": "Valencia compacted their entire block into the width of the penalty box.",
+    "evidence": "Broadcast footage shows animated white lines linking 5 defenders and 4 midfielders squeezed inside the penalty area's horizontal bounds."
+   },
+   {
+    "t": 430,
+    "claim": "Hansi Flick's tactical system prioritises both verticality and horizontality.",
+    "evidence": "On-screen graphical annotations define verticality as 'Moving the ball up the pitch quickly' and horizontality as 'Switching from side to side quickly'."
+   },
+   {
+    "t": 453,
+    "claim": "Rodri completed 100% of his long balls against Levante",
+    "evidence": "On-screen stat table displays '12/12 (100%)' for Rodri under 'Accurate long balls'."
+   },
+   {
+    "t": 552,
+    "claim": "The front three channel play out wide by flooding central areas",
+    "evidence": "On-screen footage shows pitch zoning overlays with Yamal, Gordon, and Raphinha blocking central zones 4, 5, and 6."
+   },
+   {
+    "t": 598,
+    "claim": "Flick adapted his pressing shape to feature Raphinha and Yamal together",
+    "evidence": "Match footage shows Raphinha and Yamal linked by an animated tactical line as a front two pressing the opposition backline."
+   },
+   {
+    "t": 626,
+    "claim": "Opponents frequently play long balls against Barcelona's high line",
+    "evidence": "Table graphic displays long ball totals against Barca: Elche (67), Athletic (51), Levante (59), Vallecano (50)."
+   },
+   {
+    "t": 638,
+    "claim": "Goalkeeper serves as an active sweeper keeper",
+    "evidence": "Tactical board shows GK token rushing outside the 18-yard box, followed by live match footage of I\u00f1aki Pe\u00f1a clearing the ball outside the penalty area."
+   }
+  ],
+  "limitations": [
+   "Exact end screen overlay cards might be native YouTube annotations that do not show embedded in the raw video stream.",
+   "Only the video clip between 150s and 300s was provided; full context of surrounding segments is not available.",
+   "Segment is restricted to 450s - 600s; full tactical context outside this window is not analysed.",
+   "This review covers only the initial 150-second segment of the full video; later tactical phases (attacking third dynamics, counter-pressing) are not evaluated here.",
+   "This segment represents only the final 84 seconds of an approximately 11-minute video.",
+   "This segment spans strictly from 300s to 450s of the source video; earlier setup and final conclusions are outside this window."
+  ],
+  "production_by_segment": [
+   {
+    "segment": [
+     0,
+     150
+    ],
+    "production": {
+     "editing_rhythm": {
+      "observed": "Frequent cuts alternating every 2 to 5 seconds between custom 2D animated pitch boards and live La Liga broadcast clips.",
+      "estimated_cuts_per_minute": 18,
+      "measured": false,
+      "counted_over": "00:00 to 02:30"
+     },
+     "recurring_visual_devices": [
+      {
+       "device": "Top-down stylized dark tactical pitch board with glowing circular player markers and passing vector lines.",
+       "example_timestamps": [
+        29,
+        37,
+        57,
+        108,
+        146
+       ]
+      },
+      {
+       "device": "Split-screen / multi-pitch comparative board view.",
+       "example_timestamps": [
+        37,
+        48,
+        55
+       ]
+      },
+      {
+       "device": "Player circular tracker rings and on-screen name tags over broadcast footage.",
+       "example_timestamps": [
+        138,
+        154,
+        209,
+        218
+       ]
+      }
+     ],
+     "graphic_design_language": {
+      "observed": "Monochrome dark aesthetic (black background with subtle starfield/grid texture) contrasted with high-contrast club colors (Blaugrana blue/garnet, clean white lines, vibrant green highlights)."
+     },
+     "colour": {
+      "observed": "Dark slate and black dominant background, bright white typography, Barcelona red-and-blue jersey/tokens, and accent neon green."
+     },
+     "typography": {
+      "observed": "Bold sans-serif typography (impactful headline font) for stats and clean medium-weight sans-serif for player tags and tactical notes."
+     },
+     "visual_evidence_quality": {
+      "observed": "Seamless pairing of theoretical schematic diagrams with real in-game match clips proving the schematic in execution.",
+      "interpretation": "Gives the tactical analysis high credibility and instructional clarity."
+     },
+     "techniques_worth_learning": [
+      {
+       "technique": "Triptych tactical boards to demonstrate tactical trends across multiple fixtures simultaneously.",
+       "example_t": 37,
+       "interpretation": "Saves time and visually reinforces systemic patterns rather than isolated occurrences."
+      },
+      {
+       "technique": "Synchronized transition from 2D schematic diagram directly to identical live match camera angle.",
+       "example_t": 136,
+       "interpretation": "Bridges theoretical tactical concepts with tangible pitch reality for the audience."
+      }
+     ]
+    }
+   },
+   {
+    "segment": [
+     150,
+     300
+    ],
+    "production": {
+     "editing_rhythm": {
+      "observed": "Steady, purposeful cuts between custom 2D animated pitch boards, match footage, and statistical tables every 5 to 20 seconds.",
+      "estimated_cuts_per_minute": 6,
+      "measured": false,
+      "counted_over": "150s to 300s (2.5 minutes)"
+     },
+     "recurring_visual_devices": [
+      {
+       "device": "2D bird's-eye tactical chalkboard with animated tokens and chalk-style vector arrows",
+       "example_timestamps": [
+        160,
+        193,
+        215,
+        232,
+        260
+       ]
+      },
+      {
+       "device": "Match broadcast footage tracked with graphic badges and spotlight rings",
+       "example_timestamps": [
+        180
+       ]
+      },
+      {
+       "device": "Dark-themed data comparison tables with green and red accents",
+       "example_timestamps": [
+        151,
+        221
+       ]
+      }
+     ],
+     "graphic_design_language": {
+      "observed": "Dark aesthetic with deep charcoal pitch boards, neon white lines, custom circular player tokens bearing club jerseys, and clean rounded typography."
+     },
+     "colour": {
+      "observed": "Dominated by dark grey/black background, crisp white line markings, neon green/yellow highlights, and blue pitch zones."
+     },
+     "typography": {
+      "observed": "Bold modern sans-serif fonts in uppercase for emphasis and clean tabular numerals."
+     },
+     "visual_evidence_quality": {
+      "observed": "Mix of broadcast footage with graphical tracking and precise tactical board animations.",
+      "interpretation": "Enhances viewer comprehension by pairing abstract tactical schemes with concrete game action."
+     },
+     "techniques_worth_learning": [
+      {
+       "technique": "Transitioning from statistical data directly into animated pitch simulations to prove a thesis",
+       "example_t": 158,
+       "interpretation": "Keeps analytical videos fast-paced and logically structured."
+      },
+      {
+       "technique": "Annotated broadcast footage using spotlight cones and movement lines to direct viewer focus",
+       "example_t": 182,
+       "interpretation": "Helps viewers immediately identify subtle player movements off the ball."
+      }
+     ]
+    }
+   },
+   {
+    "segment": [
+     300,
+     450
+    ],
+    "production": {
+     "editing_rhythm": {
+      "observed": "Alternates smoothly between 3D tactical whiteboard animations (averaging 5\u201312 seconds) and illustrative broadcast match clips with tracking graphics (3\u20138 seconds).",
+      "estimated_cuts_per_minute": 6,
+      "measured": false,
+      "counted_over": "300s to 450s"
+     },
+     "recurring_visual_devices": [
+      {
+       "device": "3D dark-themed tactical pitch board with custom team player tokens",
+       "example_timestamps": [
+        300,
+        321,
+        355,
+        386,
+        430
+       ]
+      },
+      {
+       "device": "Player tracking rings, spotlights, and white text name tags on live match footage",
+       "example_timestamps": [
+        314,
+        325,
+        346,
+        413,
+        447
+       ]
+      },
+      {
+       "device": "Drawn connected lines and geometric shapes illustrating compactness and overloads",
+       "example_timestamps": [
+        367,
+        378,
+        413
+       ]
+      }
+     ],
+     "graphic_design_language": {
+      "observed": "Minimalist dark aesthetic with black pitch background, stark white pitch lines, glowing circular player markers, and clean sans-serif typography."
+     },
+     "colour": {
+      "observed": "Predominantly dark pitch background (black/grey) with glowing blue highlights, red arrows, and full-colour broadcast match footage."
+     },
+     "typography": {
+      "observed": "Modern bold sans-serif font in clean white uppercase and title case."
+     },
+     "visual_evidence_quality": {
+      "observed": "High-definition broadcast video synchronised precisely with corresponding animated board diagrams.",
+      "interpretation": "Builds high credibility by showing the abstract tactical theory immediately validated in real match scenarios."
+     },
+     "techniques_worth_learning": [
+      {
+       "technique": "Alternating abstract tactical board diagrams with real match clips highlighted with motion-tracked circles and text",
+       "example_t": 314,
+       "interpretation": "Makes complex tactical systems immediately understandable for general football audiences."
+      },
+      {
+       "technique": "Dual conceptual framing with simultaneous on-screen definition cards (Verticality vs Horizontality)",
+       "example_t": 430,
+       "interpretation": "Helps viewers retain key terminology by pairing spoken narration with clean on-screen definitions."
+      }
+     ]
+    }
+   },
+   {
+    "segment": [
+     450,
+     600
+    ],
+    "production": {
+     "editing_rhythm": {
+      "observed": "Fast-paced alternation between 2D tactical board animations, freeze-frame telestrations on live footage, and short archival photos/clips.",
+      "estimated_cuts_per_minute": 10,
+      "measured": false,
+      "counted_over": "450s to 600s (2.5 minutes)"
+     },
+     "recurring_visual_devices": [
+      {
+       "device": "Custom 2D/3D tactical board animation on dark grey background",
+       "example_timestamps": [
+        460,
+        469,
+        477,
+        508,
+        542,
+        556,
+        574
+       ]
+      },
+      {
+       "device": "Graphic overlay with player names and tracker rings on live broadcast footage",
+       "example_timestamps": [
+        450,
+        464,
+        499,
+        552,
+        587,
+        598
+       ]
+      }
+     ],
+     "graphic_design_language": {
+      "observed": "Dark slate grey tactical pitch with brightly colored tokens (blue, red/blue striped, white) and bold sans-serif text labels."
+     },
+     "colour": {
+      "observed": "Predominantly dark aesthetic (black, grey pitch) accented with neon blue, yellow rings, and bright green statistical highlights."
+     },
+     "typography": {
+      "observed": "Clean, heavy sans-serif uppercase typography used for player labels, tactical directives, and data tables."
+     },
+     "visual_evidence_quality": {
+      "observed": "High definition tactical animations paired directly with broadcast match footage verifying the animated patterns.",
+      "interpretation": "Strong correlation between tactical diagrams and actual in-match execution gives high credibility."
+     },
+     "techniques_worth_learning": [
+      {
+       "technique": "Alternating between theoretical animated board mechanics and real match footage showing the exact same pattern",
+       "example_t": 460,
+       "interpretation": "Helps viewers immediately understand abstract tactical concepts by seeing both the theory and the real-world execution."
+      }
+     ]
+    }
+   },
+   {
+    "segment": [
+     600,
+     684
+    ],
+    "production": {
+     "editing_rhythm": {
+      "observed": "Alternates between extended chalkboard tactical animations (10-15s segments) and fast-paced match clip cuts (2-4s), concluding with celebratory footage.",
+      "estimated_cuts_per_minute": 9,
+      "measured": false,
+      "counted_over": "84 seconds from 10:00 to 11:24"
+     },
+     "recurring_visual_devices": [
+      {
+       "device": "Custom 2.5D dark-mode tactical chalkboard with crest player tokens",
+       "example_timestamps": [
+        601,
+        618,
+        631
+       ]
+      },
+      {
+       "device": "Kinetic typography overlay over still photographs",
+       "example_timestamps": [
+        645,
+        662
+       ]
+      },
+      {
+       "device": "Player tracking broadcast graphic overlay",
+       "example_timestamps": [
+        600
+       ]
+      }
+     ],
+     "graphic_design_language": {
+      "observed": "Minimalist dark grey pitch with glowing white/coloured tactical lines, circular player badges, and high-contrast bold sans-serif text overlays."
+     },
+     "colour": {
+      "observed": "Predominantly dark charcoal/black tactical board with Barcelona blaugrana badges, white lines, bright red offside/highlight accents, and stadium green match footage."
+     },
+     "typography": {
+      "observed": "Heavy bold sans-serif typeface (similar to Montserrat or Futura Bold) in all-caps for headings and CTA banners."
+     },
+     "visual_evidence_quality": {
+      "observed": "Combination of broadcast match replays precisely corresponding to animated chalkboard schematics and verified match statistic tables.",
+      "interpretation": "Provides high credibility by immediately demonstrating tactical concepts on real game footage."
+     },
+     "techniques_worth_learning": [
+      {
+       "technique": "Seamless transition from tactical pitch schematic to broadcast match angle of the identical phase of play",
+       "example_t": 628,
+       "interpretation": "Bridges theoretical diagrammatic concepts to real-world visual reality for viewers."
+      }
+     ]
+    }
+   }
+  ],
+  "confidence_by_segment": [
+   {
+    "segment": [
+     0,
+     150
+    ],
+    "confidence": {
+     "visual": "high",
+     "audio": "high",
+     "notes": "Both visual animations and speech track are sharp and directly interpretable."
+    }
+   },
+   {
+    "segment": [
+     150,
+     300
+    ],
+    "confidence": {
+     "visual": "high",
+     "audio": "high",
+     "notes": "Clear visual animations and audible narration throughout the entire segment."
+    }
+   },
+   {
+    "segment": [
+     300,
+     450
+    ],
+    "confidence": {
+     "visual": "high",
+     "audio": "high",
+     "notes": "All graphics, text tags, player movements, and spoken narration clearly identifiable."
+    }
+   },
+   {
+    "segment": [
+     450,
+     600
+    ],
+    "confidence": {
+     "visual": "high",
+     "audio": "high",
+     "notes": "Both visual diagrams, on-screen text, and narration audio are sharp and clearly discernible throughout."
+    }
+   },
+   {
+    "segment": [
+     600,
+     684
+    ],
+    "confidence": {
+     "visual": "high",
+     "audio": "high",
+     "notes": "Clear HD broadcast clips, legible on-screen tactical boards and graphics, clear voiceover."
+    }
+   }
+  ]
+ }
+}
