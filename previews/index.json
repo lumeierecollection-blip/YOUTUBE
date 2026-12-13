@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-13T17:54:46.583Z",
+  "rebuilt_at": "2026-12-13T17:59:05.964Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -118,21 +118,21 @@
     {
       "key": "hidden-past",
       "agent": "agent-hidden-past",
-      "stage": "failed",
-      "status": "failed",
-      "at": "2026-12-13T17:54:46.173Z",
+      "stage": "started",
+      "status": "running",
+      "at": "2026-12-13T17:58:46.235Z",
       "branch": "preview/hidden-past-baarle",
-      "commit": "d3246a45",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/49143170147#artifacts)",
+      "commit": "e26563e5",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/49143666584#artifacts)",
       "sheet": "",
       "scenes": "",
       "voice": "",
       "script": "",
       "plan": "",
       "qa": "",
-      "blocker": "slot \"hook\" has more than one sentence ending in: Twenty-two pieces of Belgium sit inside the Netherlands. And seven pieces of the Netherlands sit inside those.",
+      "blocker": "",
       "lastOk": "2026-12-13T17:50:25.867Z",
-      "run": "run-49143170147-1"
+      "run": "run-49143666584-1"
     },
     {
       "key": "red-space-facts",
