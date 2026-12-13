@@ -380,7 +380,7 @@ const DI_SRC = { id: "wiki-diomede-islands", url: "https://en.wikipedia.org/wiki
 const DI_BIG = GEO_DI.coords["Big Diomede Island"], DI_LIT = GEO_DI.coords["Little Diomede Island"], DI_VIL = GEO_DI.coords["Diomede, Alaska"];
 // The portrait frame is narrow: below about z11.8 both islands fit side by side. Cameras sit slightly north of the gap so the islands land below the locator inset
 // (Diomede preview run 49148170274: at z12.3 to z13.4 both islands were cut at the frame edges and their labels clipped).
-const DI_MID = [(DI_BIG[0] + DI_LIT[0]) / 2, (DI_BIG[1] + DI_LIT[1]) / 2 + 0.012];
+const DI_MID = [(DI_BIG[0] + DI_LIT[0]) / 2, (DI_BIG[1] + DI_LIT[1]) / 2 + 0.035]; // +0.035: run 49154995632 still had Big Diomede under the inset at +0.012
 const DI_GAP = GEO_DI.measured.gap_points;
 const di = (id, text, ...m) => claim(DI_SRC, id, text, m);
 const DI_CLAIMS = [
