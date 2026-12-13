@@ -1,0 +1,76 @@
+{
+  "measured_wpm": 144.3,
+  "voice": "gemini:Rasalgethi",
+  "sentences": [
+    {
+      "text": "This Austrian village touches Austria at one point: a mountaintop.",
+      "scene": 0,
+      "claim_ids": [
+        "J1",
+        "J2"
+      ]
+    },
+    {
+      "text": "So every road out to the rest of Austria runs through Germany.",
+      "scene": 1,
+      "claim_ids": [
+        "J1"
+      ]
+    },
+    {
+      "text": "In 1342, a German farmer sold it to an Austrian taxman.",
+      "scene": 2,
+      "claim_ids": [
+        "J3"
+      ]
+    },
+    {
+      "text": "Four borders meet on that mountaintop.",
+      "scene": 3,
+      "claim_ids": [
+        "J4"
+      ]
+    },
+    {
+      "text": "It used the German mark until 2002.",
+      "scene": 4,
+      "claim_ids": [
+        "J5"
+      ]
+    },
+    {
+      "text": "Under three hundred people, three bank branches.",
+      "scene": 5,
+      "claim_ids": [
+        "J6"
+      ]
+    },
+    {
+      "text": "Letters can carry a German or an Austrian postcode.",
+      "scene": 6,
+      "claim_ids": [
+        "J7"
+      ]
+    },
+    {
+      "text": "Would you bank here?",
+      "scene": 7,
+      "claim_ids": [],
+      "allow_no_claim": true,
+      "editorial": "question to the viewer, not a factual claim"
+    }
+  ],
+  "words": 66,
+  "estimated_seconds": 31.6,
+  "inside_window": true,
+  "kept": [
+    "quad",
+    "post",
+    "hook",
+    "route",
+    "payoff",
+    "mark",
+    "banks",
+    "cta"
+  ]
+}
