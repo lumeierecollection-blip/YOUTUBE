@@ -1,0 +1,758 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "objective": "Close on the largest Belgian exclave: red Belgium with blue Dutch holes inside it",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          4.928941873643408,
+          51.438917913565895
+        ],
+        "z": 14.4
+      },
+      "tag": "Belgium inside the Netherlands",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "baarleBE",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.5,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "baarleNL",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.7,
+          "keep": true,
+          "t": 0.4
+        },
+        {
+          "k": "label",
+          "at": [
+            4.928941873643408,
+            51.438917913565895
+          ],
+          "text": "Belgium",
+          "kind": "zone",
+          "t": 0.5,
+          "dy": -40
+        }
+      ],
+      "from": 0,
+      "to": 125,
+      "start_s": 0,
+      "end_s": 4.166666666666667
+    },
+    {
+      "id": "s2",
+      "kind": "all",
+      "objective": "Pull out to all 22 Belgian exclaves around Baarle",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          4.8942514500000005,
+          51.430372250000005
+        ],
+        "z": 12.6
+      },
+      "tag": "22 Belgian exclaves, 7 Dutch inside them",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "baarleBE",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.5,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "baarleNL",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.7,
+          "keep": true,
+          "t": 0.4
+        },
+        {
+          "k": "label",
+          "at": [
+            4.8457449,
+            51.45963
+          ],
+          "text": "Netherlands",
+          "kind": "country",
+          "t": 0.8,
+          "dy": 0
+        }
+      ],
+      "from": 125,
+      "to": 235,
+      "start_s": 4.166666666666667,
+      "end_s": 7.833333333333333
+    },
+    {
+      "id": "s3",
+      "kind": "why",
+      "objective": "The town centre with the treaty year",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          4.93333333,
+          51.45
+        ],
+        "z": 14
+      },
+      "tag": "Breda and Brabant land deals",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "baarleBE",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "baarleNL",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.6000000000000001,
+          "keep": true,
+          "t": 0.4
+        }
+      ],
+      "stat": {
+        "color": "#E5484D",
+        "t": 0.5,
+        "rows": [
+          {
+            "value": "1843",
+            "label": "Treaty of Maastricht fixes the border"
+          }
+        ],
+        "source": "Source: Wikipedia, Baarle-Hertog"
+      },
+      "from": 235,
+      "to": 472,
+      "start_s": 7.833333333333333,
+      "end_s": 15.733333333333333
+    },
+    {
+      "id": "s4",
+      "kind": "war",
+      "objective": "Wide view of the exclaves with the First World War tag",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          4.8942514500000005,
+          51.430372250000005
+        ],
+        "z": 12.9
+      },
+      "tag": "1914-18: out of German reach",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "baarleBE",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.45,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "baarleNL",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.65,
+          "keep": true,
+          "t": 0.4
+        },
+        {
+          "k": "label",
+          "at": [
+            4.928941873643408,
+            51.438917913565895
+          ],
+          "text": "Refuge for Belgians",
+          "kind": "zone",
+          "t": 0.6,
+          "dy": -40
+        }
+      ],
+      "from": 472,
+      "to": 611,
+      "start_s": 15.733333333333333,
+      "end_s": 20.366666666666667
+    },
+    {
+      "id": "s5",
+      "kind": "houses",
+      "objective": "Tight on the town centre where the border crosses buildings",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          4.93333333,
+          51.45
+        ],
+        "z": 15.6
+      },
+      "tag": "The border runs through houses",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "baarleBE",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.35,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "baarleNL",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.55,
+          "keep": true,
+          "t": 0.4
+        }
+      ],
+      "from": 611,
+      "to": 698,
+      "start_s": 20.366666666666667,
+      "end_s": 23.266666666666666
+    },
+    {
+      "id": "s6",
+      "kind": "tables",
+      "objective": "Town centre with the restaurant label",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          4.93333333,
+          51.45
+        ],
+        "z": 15.2
+      },
+      "tag": "Move one table, change country",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "baarleBE",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.35,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "baarleNL",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.55,
+          "keep": true,
+          "t": 0.4
+        },
+        {
+          "k": "label",
+          "at": [
+            4.93333333,
+            51.45
+          ],
+          "text": "Belgian side stays open",
+          "kind": "zone",
+          "t": 0.5,
+          "dy": -40
+        }
+      ],
+      "from": 698,
+      "to": 786,
+      "start_s": 23.266666666666666,
+      "end_s": 26.2
+    },
+    {
+      "id": "s7",
+      "kind": "close",
+      "objective": "Pull back to the whole patchwork, then the question",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          4.8942514500000005,
+          51.430372250000005
+        ],
+        "z": 12.3
+      },
+      "tag": "Which side would you sit on?",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "baarleBE",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.45,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "baarleNL",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.65,
+          "keep": true,
+          "t": 0.4
+        },
+        {
+          "k": "label",
+          "at": [
+            4.8942514500000005,
+            51.3931145
+          ],
+          "text": "Belgium",
+          "kind": "country",
+          "t": 0.6,
+          "dy": 0
+        }
+      ],
+      "from": 786,
+      "to": 860,
+      "start_s": 26.2,
+      "end_s": 28.666666666666668
+    }
+  ],
+  "captions": [
+    {
+      "text": "Twenty-two pieces of Belgium sit",
+      "from": 0,
+      "to": 67,
+      "words": [
+        {
+          "text": "Twenty-two",
+          "from": 0
+        },
+        {
+          "text": "pieces",
+          "from": 16
+        },
+        {
+          "text": "of",
+          "from": 32
+        },
+        {
+          "text": "Belgium",
+          "from": 40
+        },
+        {
+          "text": "sit",
+          "from": 49
+        }
+      ]
+    },
+    {
+      "text": "inside the Netherlands",
+      "from": 67,
+      "to": 103,
+      "words": [
+        {
+          "text": "inside",
+          "from": 67
+        },
+        {
+          "text": "the",
+          "from": 79
+        },
+        {
+          "text": "Netherlands",
+          "from": 92
+        }
+      ]
+    },
+    {
+      "text": "Red is Belgium",
+      "from": 125,
+      "to": 150,
+      "words": [
+        {
+          "text": "Red",
+          "from": 125
+        },
+        {
+          "text": "is",
+          "from": 131
+        },
+        {
+          "text": "Belgium",
+          "from": 140
+        }
+      ]
+    },
+    {
+      "text": "the blue holes are Dutch",
+      "from": 170,
+      "to": 209,
+      "words": [
+        {
+          "text": "the",
+          "from": 170
+        },
+        {
+          "text": "blue",
+          "from": 170
+        },
+        {
+          "text": "holes",
+          "from": 176
+        },
+        {
+          "text": "are",
+          "from": 186
+        },
+        {
+          "text": "Dutch",
+          "from": 199
+        }
+      ]
+    },
+    {
+      "text": "It comes from medieval land",
+      "from": 235,
+      "to": 274,
+      "words": [
+        {
+          "text": "It",
+          "from": 235
+        },
+        {
+          "text": "comes",
+          "from": 237
+        },
+        {
+          "text": "from",
+          "from": 244
+        },
+        {
+          "text": "medieval",
+          "from": 251
+        },
+        {
+          "text": "land",
+          "from": 260
+        }
+      ]
+    },
+    {
+      "text": "deals between the Lords of",
+      "from": 274,
+      "to": 315,
+      "words": [
+        {
+          "text": "deals",
+          "from": 274
+        },
+        {
+          "text": "between",
+          "from": 283
+        },
+        {
+          "text": "the",
+          "from": 294
+        },
+        {
+          "text": "Lords",
+          "from": 301
+        },
+        {
+          "text": "of",
+          "from": 308
+        }
+      ]
+    },
+    {
+      "text": "Breda and the Dukes of",
+      "from": 315,
+      "to": 353,
+      "words": [
+        {
+          "text": "Breda",
+          "from": 315
+        },
+        {
+          "text": "and",
+          "from": 328
+        },
+        {
+          "text": "the",
+          "from": 337
+        },
+        {
+          "text": "Dukes",
+          "from": 341
+        },
+        {
+          "text": "of",
+          "from": 349
+        }
+      ]
+    },
+    {
+      "text": "Brabant fixed by a treaty",
+      "from": 353,
+      "to": 407,
+      "words": [
+        {
+          "text": "Brabant",
+          "from": 353
+        },
+        {
+          "text": "fixed",
+          "from": 376
+        },
+        {
+          "text": "by",
+          "from": 388
+        },
+        {
+          "text": "a",
+          "from": 397
+        },
+        {
+          "text": "treaty",
+          "from": 400
+        }
+      ]
+    },
+    {
+      "text": "in 1843",
+      "from": 407,
+      "to": 448,
+      "words": [
+        {
+          "text": "in",
+          "from": 407
+        },
+        {
+          "text": "1843",
+          "from": 419
+        }
+      ]
+    },
+    {
+      "text": "In World War One refugees",
+      "from": 472,
+      "to": 523,
+      "words": [
+        {
+          "text": "In",
+          "from": 472
+        },
+        {
+          "text": "World",
+          "from": 478
+        },
+        {
+          "text": "War",
+          "from": 483
+        },
+        {
+          "text": "One",
+          "from": 492
+        },
+        {
+          "text": "refugees",
+          "from": 508
+        }
+      ]
+    },
+    {
+      "text": "sheltered here out of German",
+      "from": 523,
+      "to": 577,
+      "words": [
+        {
+          "text": "sheltered",
+          "from": 523
+        },
+        {
+          "text": "here",
+          "from": 540
+        },
+        {
+          "text": "out",
+          "from": 559
+        },
+        {
+          "text": "of",
+          "from": 565
+        },
+        {
+          "text": "German",
+          "from": 569
+        }
+      ]
+    },
+    {
+      "text": "reach",
+      "from": 577,
+      "to": 587,
+      "words": [
+        {
+          "text": "reach",
+          "from": 577
+        }
+      ]
+    },
+    {
+      "text": "Today the border runs through",
+      "from": 611,
+      "to": 656,
+      "words": [
+        {
+          "text": "Today",
+          "from": 611
+        },
+        {
+          "text": "the",
+          "from": 626
+        },
+        {
+          "text": "border",
+          "from": 631
+        },
+        {
+          "text": "runs",
+          "from": 638
+        },
+        {
+          "text": "through",
+          "from": 648
+        }
+      ]
+    },
+    {
+      "text": "some houses",
+      "from": 656,
+      "to": 674,
+      "words": [
+        {
+          "text": "some",
+          "from": 656
+        },
+        {
+          "text": "houses",
+          "from": 662
+        }
+      ]
+    },
+    {
+      "text": "Diners once moved tables to",
+      "from": 698,
+      "to": 745,
+      "words": [
+        {
+          "text": "Diners",
+          "from": 698
+        },
+        {
+          "text": "once",
+          "from": 705
+        },
+        {
+          "text": "moved",
+          "from": 714
+        },
+        {
+          "text": "tables",
+          "from": 723
+        },
+        {
+          "text": "to",
+          "from": 731
+        }
+      ]
+    },
+    {
+      "text": "stay open longer",
+      "from": 745,
+      "to": 769,
+      "words": [
+        {
+          "text": "stay",
+          "from": 745
+        },
+        {
+          "text": "open",
+          "from": 749
+        },
+        {
+          "text": "longer",
+          "from": 756
+        }
+      ]
+    },
+    {
+      "text": "Which side of the table",
+      "from": 786,
+      "to": 811,
+      "words": [
+        {
+          "text": "Which",
+          "from": 786
+        },
+        {
+          "text": "side",
+          "from": 789
+        },
+        {
+          "text": "of",
+          "from": 797
+        },
+        {
+          "text": "the",
+          "from": 800
+        },
+        {
+          "text": "table",
+          "from": 803
+        }
+      ]
+    },
+    {
+      "text": "would you sit on",
+      "from": 811,
+      "to": 836,
+      "words": [
+        {
+          "text": "would",
+          "from": 811
+        },
+        {
+          "text": "you",
+          "from": 817
+        },
+        {
+          "text": "sit",
+          "from": 821
+        },
+        {
+          "text": "on",
+          "from": 828
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 860,
+  "duration_s": 28.666666666666668
+}
