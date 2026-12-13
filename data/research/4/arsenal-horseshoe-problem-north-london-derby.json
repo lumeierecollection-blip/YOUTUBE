@@ -1,0 +1,95 @@
+{
+  "topic_slug": "arsenal-horseshoe-problem-north-london-derby",
+  "strongest_angle": "Break down how Roberto De Zerbi's Tottenham shut off the middle of the pitch against Mikel Arteta's Arsenal, holding them to just 0.19 xG in the first half despite 63% possession.",
+  "key_facts": [
+    {
+      "fact": "Tottenham held Arsenal to 0.19 xG in the first half of the north London derby while Mikel Arteta's side recorded 63% possession.",
+      "source_url": "https://thetacticsb0ard.substack.com/p/arsenals-horseshoe-problem-the-defensive",
+      "source_name": "The Tactics Board",
+      "confidence": "high"
+    },
+    {
+      "fact": "Tottenham recorded 39 per cent possession against Arsenal, representing their first time holding under 50 per cent possession in the season under Roberto De Zerbi.",
+      "source_url": "https://www.fourfourtwo.com/competition/how-roberto-de-zerbis-secret-marseille-blueprint-stunned-arsenal-and-left-mikel-arteta-with-no-answer",
+      "source_name": "FourFourTwo",
+      "confidence": "high"
+    },
+    {
+      "fact": "During the December 6 2026 Premier League fixture, Tottenham registered 38% possession compared to Arsenal's 62%, while accumulating 2.19 expected goals against Arsenal's 0.97.",
+      "source_url": "https://learning.coachesvoice.com/cv/tottenham-arsenal-tactics-december-2026",
+      "source_name": "Coaches' Voice",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "First half expected goals",
+      "value": 0.19,
+      "unit": "xG",
+      "source_url": "https://thetacticsb0ard.substack.com/p/arsenals-horseshoe-problem-the-defensive"
+    },
+    {
+      "label": "First half possession share",
+      "value": 63,
+      "unit": "percent",
+      "source_url": "https://thetacticsb0ard.substack.com/p/arsenals-horseshoe-problem-the-defensive"
+    },
+    {
+      "label": "Tottenham possession share",
+      "value": 39,
+      "unit": "percent",
+      "source_url": "https://www.fourfourtwo.com/competition/how-roberto-de-zerbis-secret-marseille-blueprint-stunned-arsenal-and-left-mikel-arteta-with-no-answer"
+    },
+    {
+      "label": "Match possession Tottenham",
+      "value": 38,
+      "unit": "percent",
+      "source_url": "https://learning.coachesvoice.com/cv/tottenham-arsenal-tactics-december-2026"
+    },
+    {
+      "label": "Match possession Arsenal",
+      "value": 62,
+      "unit": "percent",
+      "source_url": "https://learning.coachesvoice.com/cv/tottenham-arsenal-tactics-december-2026"
+    },
+    {
+      "label": "Tottenham expected goals",
+      "value": 2.19,
+      "unit": "xG",
+      "source_url": "https://learning.coachesvoice.com/cv/tottenham-arsenal-tactics-december-2026"
+    },
+    {
+      "label": "Arsenal expected goals",
+      "value": 0.97,
+      "unit": "xG",
+      "source_url": "https://learning.coachesvoice.com/cv/tottenham-arsenal-tactics-december-2026"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Arsenal",
+      "kind": "organization"
+    },
+    {
+      "name": "Tottenham",
+      "kind": "organization"
+    },
+    {
+      "name": "Roberto De Zerbi",
+      "kind": "person"
+    },
+    {
+      "name": "Mikel Arteta",
+      "kind": "person"
+    },
+    {
+      "name": "Peter Clayton",
+      "kind": "person"
+    },
+    {
+      "name": "Alex Keble",
+      "kind": "person"
+    }
+  ]
+}

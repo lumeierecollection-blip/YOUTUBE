@@ -1,0 +1,65 @@
+{
+  "channel_id": "4",
+  "topic_slug": "arsenal-horseshoe-problem-north-london-derby",
+  "format": "shorts",
+  "hook": "Arsenal held 63% possession, but recorded just 0.19 expected goals.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "Arsenal held 63% possession, but recorded just 0.19 expected goals.",
+      "b_roll": [
+        "Tactical diagram showing Arsenal possession vs expected goals low output"
+      ],
+      "text_overlay": {
+        "text": "63% Possession / 0.19 xG"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "On December 6 2026, Roberto De Zerbi led Tottenham against Mikel Arteta's Arsenal. Arteta's side controlled 62% match possession while pushing forward. Where did Arsenal's 62% possession disappear?",
+      "b_roll": [
+        "Match graphics showing December 6 2026 fixture stats",
+        "Pitch diagram showing Arsenal possession control"
+      ],
+      "text_overlay": {
+        "text": "Arsenal 62% Possession"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "Except Tottenham generated 2.19 expected goals with only 38% ball possession.",
+      "b_roll": [
+        "Comparison chart of Tottenham 2.19 xG versus 38% possession"
+      ],
+      "text_overlay": {
+        "text": "Tottenham 2.19 xG / 38% Possession"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Tottenham shut off the middle of the pitch completely. Arsenal struggled to convert territorial control into real chances. Arsenal didn't generate more than 0.97 expected goals throughout the entire match.",
+      "b_roll": [
+        "Tactical pitch block diagram",
+        "Arsenal 0.97 xG stats breakdown"
+      ],
+      "text_overlay": {
+        "text": "Arsenal 0.97 Total xG"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Tottenham won the tactical fight with 2.19 expected goals.",
+      "b_roll": [
+        "Final stat graphic showing expected goals comparison"
+      ],
+      "text_overlay": {
+        "text": "2.19 xG Victory"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://thetacticsb0ard.substack.com/p/arsenals-horseshoe-problem-the-defensive",
+    "https://learning.coachesvoice.com/cv/tottenham-arsenal-tactics-december-2026",
+    "https://www.fourfourtwo.com/competition/how-roberto-de-zerbis-secret-marseille-blueprint-stunned-arsenal-and-left-mikel-arteta-with-no-answer"
+  ]
+}
