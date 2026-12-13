@@ -19,6 +19,7 @@ const GEO_BU = JSON.parse(readFileSync(join(here, "../../../data/geo/phase-b/hp-
 const GEO_JU = JSON.parse(readFileSync(join(here, "../../../data/geo/phase-b/hp-geo-jungholz.json"), "utf8"));
 const GEO_BA = JSON.parse(readFileSync(join(here, "../../../data/geo/phase-b/hp-geo-baarle.json"), "utf8"));
 const GEO_DI = JSON.parse(readFileSync(join(here, "../../../data/geo/phase-b/hp-geo-diomede.json"), "utf8"));
+const GEO_CA = JSON.parse(readFileSync(join(here, "../../../data/geo/phase-b/hp-geo-campione.json"), "utf8"));
 
 // Overlay colours come from config/hp-geo-palette.json (the same family the long-form GeoMap uses: zone red, white guide lines).
 const LOC = JSON.parse(readFileSync(join(here, "../../../data/geo/phase-b/hp-locator.json"), "utf8"));
@@ -424,6 +425,59 @@ const DI_META = {
   tags: ["Diomede Islands", "Big Diomede", "Little Diomede", "Bering Strait", "International Date Line", "Ice Curtain", "Russia", "Alaska", "Hidden Past"],
 };
 
+// ---------------------------------------------------------------- Campione d'Italia
+// Geometry: scripts/phase-b/build-hp-geo-campione.mjs. The computed OSRM route to Lanzo d'Intelvi is 13.9 km and passes through Bissone (Switzerland); the article says
+// "over 14 km" (its end point is the town, ours is the OSM place point). The narration quotes the article; the map never prints a distance for the route.
+const CA_SRC = { id: "wiki-campione", url: "https://en.wikipedia.org/wiki/Campione_d%27Italia", api: "Campione d'Italia" };
+const CA = GEO_CA.coords["Campione d'Italia"], BIS = GEO_CA.coords["Bissone"], LANZO = GEO_CA.coords["Lanzo d'Intelvi"];
+const CA_BB = GEO_CA.campione_bbox, CA_C = [(CA_BB[0] + CA_BB[2]) / 2, (CA_BB[1] + CA_BB[3]) / 2];
+const CA_WIDE = [(CA_C[0] + LANZO[0]) / 2, (CA_C[1] + LANZO[1]) / 2];
+const ca = (id, text, ...m) => claim(CA_SRC, id, text, m);
+const CA_CLAIMS = [
+  ca("C1", "Campione d'Italia is an Italian enclave surrounded by the Swiss canton of Ticino.", "it is an enclave surrounded by the Swiss canton of Ticino"),
+  ca("C2", "At its closest it is less than one kilometre from the rest of Italy, but the road to the nearest Italian town, Lanzo d'Intelvi, runs through the Swiss village of Bissone for over 14 km.", "At its closest, the enclave is less than one kilometre (0.6 mi) from the rest of Italy", "requires a journey by road through the Swiss village of Bissone of over 14 km (9 mi) to reach the nearest Italian town, Lanzo d'Intelvi"),
+  ca("C3", "In 1848 Campione petitioned Switzerland for annexation but was rejected due to the Swiss desire for neutrality.", "In 1848, during the First Italian War of Independence, Campione petitioned Switzerland for annexation, but was rejected due to the Swiss desire for neutrality"),
+  ca("C4", "'d'Italia' was added to the name in the 1930s by Mussolini's regime.", "The d'Italia was added to the name of Campione in the 1930s by the regime of Italian dictator Benito Mussolini"),
+  ca("C5", "In practice the main currency has been the Swiss franc, and salaries are paid in Swiss francs.", "in practice the main operating currency in the commune has been the Swiss franc", "Salaries are paid in Swiss francs"),
+  ca("C6", "Calls from outside Switzerland need the Swiss code +41, except the town hall, which uses Italy's +39.", "require the international dialling code for Switzerland, +41, with the exception of the town hall, which can be reached using the code for Italy, +39"),
+  ca("C7", "Firefighters and ambulances are Swiss; security is provided by the Carabinieri.", "Firefighters and ambulances are provided by the Swiss authorities", "security is provided by the Carabinieri"),
+];
+const CA_SLOTS = [
+  { id: "hook", scene: 0, variants: [V("This Italian town is less than a kilometre from the rest of Italy, but the road there runs more than fourteen kilometres through Switzerland.", ["C2"]), V("This Italian town is under a kilometre from Italy, but the road there runs through Switzerland.", ["C2"])] },
+  { id: "around", scene: 1, variants: [V("It is completely surrounded by the Swiss canton of Ticino.", ["C1"]), V("Switzerland surrounds it.", ["C1"])] },
+  { id: "payoff", scene: 2, variants: [V("In 1848 it asked to join Switzerland. The Swiss said no, because they wanted to stay neutral.", ["C3"]), V("In 1848 it asked to join Switzerland, and was refused.", ["C3"])] },
+  { id: "name", scene: 3, variants: [V("In the 1930s, Mussolini's regime added the words d'Italia to its name.", ["C4"]), V("Mussolini added d'Italia to its name.", ["C4"])] },
+  { id: "francs", scene: 4, variants: [V("Salaries are paid in Swiss francs.", ["C5"])] },
+  { id: "phone", scene: 5, variants: [V("To phone it, you dial Switzerland's plus forty-one, except the town hall, which is Italy's plus thirty-nine.", ["C6"]), V("Its phones use Switzerland's code, except the town hall.", ["C6"])] },
+  { id: "services", scene: 6, optional: true, variants: [V("Swiss firefighters and ambulances, Italian Carabinieri.", ["C7"])] },
+  { id: "cta", scene: 7, ...NR, variants: [V("So which country is it really in?"), V("Which country would you say it's in?")] },
+];
+const CA_FILL = (o = 0.45) => ({ k: "fill", geo: "campione", color: C.zone, outline: C.guide, opacity: o, keep: true, t: 0.1 });
+const CA_CH = (lon, lat, t) => ({ k: "label", at: [lon, lat], text: "Switzerland", kind: "country", t });
+const CA_SCENES = [
+  { kind: "hook", objective: "Campione filled red on the lake shore; the computed road out drawn through Bissone towards Lanzo", background: "satellite imagery", cam: { at: CA_WIDE, z: 12.6 }, tag: "Under 1 km from Italy, the road goes via Switzerland",
+    overlays: [CA_FILL(0.5), { k: "line", geo: "campioneRoute", color: C.route, width: 7, d: 2.6, t: 0.6, arrow: true }, { k: "label", at: CA_C, text: "Campione (Italy)", kind: "zone", dy: -40, t: 0.4 }, { k: "label", at: BIS, text: "Bissone (CH)", kind: "place", dy: 36, t: 1.4 }, { k: "label", at: LANZO, text: "Lanzo d'Intelvi (Italy)", kind: "place", dy: -36, t: 2.6 }] },
+  { kind: "around", objective: "Close on Campione, Switzerland labelled around it", background: "satellite imagery", cam: { at: CA_C, z: 13.8 }, tag: "Surrounded by Ticino",
+    overlays: [CA_FILL(0.5), CA_CH(CA_C[0] - 0.02, CA_C[1] + 0.012, 0.5), CA_CH(CA_C[0] + 0.02, CA_C[1] - 0.014, 0.8)] },
+  { kind: "payoff", objective: "Campione with the 1848 petition as a figure", background: "satellite imagery", cam: { at: CA_C, z: 14.2 }, tag: "1848: it asked to join Switzerland",
+    overlays: [CA_FILL(0.4)], stat: { color: C.zone, t: 0.5, rows: [{ value: "1848", label: "asks to join Switzerland; refused" }], source: "Source: Wikipedia, Campione d'Italia" } },
+  { kind: "name", objective: "The town with its name label", background: "satellite imagery", cam: { at: CA, z: 14.6 }, tag: "1930s: 'd'Italia' added",
+    overlays: [CA_FILL(0.35), { k: "label", at: CA, text: "Campione d'Italia", kind: "zone", dy: -40, t: 0.5 }] },
+  { kind: "francs", objective: "The town with the currency label", background: "satellite imagery", cam: { at: CA, z: 14.3 }, tag: "Paid in Swiss francs",
+    overlays: [CA_FILL(0.35), { k: "label", at: CA, text: "Salaries in Swiss francs", kind: "zone", dy: -40, t: 0.5 }] },
+  { kind: "phone", objective: "The town with the two dialling codes", background: "satellite imagery", cam: { at: CA, z: 14.0 }, tag: "+41, except the town hall: +39",
+    overlays: [CA_FILL(0.35)], stat: { color: C.zone, t: 0.4, rows: [{ value: "+41", label: "the town's phones (Switzerland)" }, { value: "+39", label: "the town hall (Italy)" }], source: "Source: Wikipedia, Campione d'Italia" } },
+  { kind: "services", objective: "Campione with the services label", background: "satellite imagery", cam: { at: CA_C, z: 13.6 }, tag: "Swiss ambulances, Italian police",
+    overlays: [CA_FILL(0.4), { k: "label", at: CA_C, text: "Swiss firefighters, Italian Carabinieri", kind: "zone", dy: -40, t: 0.5 }] },
+  { kind: "close", objective: "Pull back over Lake Lugano, then the question", background: "satellite imagery", cam: { at: CA_WIDE, z: 12.0 }, tag: "Which country is it really in?",
+    overlays: [CA_FILL(0.45), CA_CH(CA_C[0] - 0.05, CA_C[1] + 0.03, 0.6), { k: "label", at: [LANZO[0] + 0.03, LANZO[1] + 0.01], text: "Italy", kind: "country", t: 0.8 }] },
+];
+const CA_META = {
+  title: "This Italian Town Is Surrounded by Switzerland #Shorts",
+  description: "Campione d'Italia, on Lake Lugano, is an Italian enclave surrounded by the Swiss canton of Ticino. At its closest it is less than one kilometre from the rest of Italy, but the road to the nearest Italian town runs through the Swiss village of Bissone for over 14 km. In 1848 it asked to join Switzerland and was refused; salaries are paid in Swiss francs, and its phones use Switzerland's +41, except the town hall.\n\nSource: https://en.wikipedia.org/wiki/Campione_d%27Italia (secondary summary).\nImagery: Sentinel-2 cloudless by EOX (CC BY 4.0). Boundaries and route: © OpenStreetMap contributors (ODbL); the road shown is a computed route from Campione d'Italia to Lanzo d'Intelvi through Bissone. Locator outlines: Natural Earth (public domain); flags: Wikimedia Commons.\n\n#Shorts #geography #maps #HiddenPast",
+  tags: ["Campione d'Italia", "enclave", "Italy", "Switzerland", "Ticino", "Lake Lugano", "border", "Hidden Past"],
+};
+
 // Locator inset content: which country, where in it, and the neighbour. Outlines and flags are fetched data (hp-locator.json), the marker is the article's own coordinate.
 const locator = (marker, place) => ({ countries: LOC.countries, flagData: LOC.flags, flags: ["United States", "Canada"], labels: [{ text: "United States", at: [-100, 39] }, { text: "Canada", at: [-100, 53] }], marker, place });
 
@@ -436,6 +490,7 @@ export const STORIES = {
   jungholz: { topic: "Jungholz: the Austrian village that touches Austria at one point", sources: { wi: JU_SRC }, claims: JU_CLAIMS, slots: JU_SLOTS, scenes: JU_SCENES, meta: JU_META, locator: locatorEu(JU, "Jungholz, Austria", ["Austria", "Germany"], { Austria: "home", Germany: "neighbor" }, { bbox: [5.5, 45.5, 17.5, 55], labels: [{ text: "Germany", at: [10.3, 51.2] }, { text: "Austria", at: [14.3, 47.5] }] }), sourceTag: "Source: Wikipedia, Jungholz. Road shown: computed route to Schattwald, about 14 km." },
   baarle: { topic: "Baarle: 22 pieces of Belgium inside the Netherlands, and 7 Dutch pieces inside those", sources: { wi: BA_SRC }, claims: BA_CLAIMS, slots: BA_SLOTS, scenes: BA_SCENES, meta: BA_META, locator: locatorEu(BA_TOWN, "Baarle, Belgium and the Netherlands", ["Belgium", "Netherlands"], { Belgium: "home", Netherlands: "neighbor" }, { bbox: [1.5, 48.8, 9.5, 54.2], labels: [{ text: "Netherlands", at: [5.6, 52.6] }, { text: "Belgium", at: [4.6, 50.5] }] }), sourceTag: "Source: Wikipedia, Baarle-Hertog. Areas: OpenStreetMap municipal boundaries." },
   diomede: { topic: "The Diomede Islands: 3.8 km apart and 21 hours apart", sources: { wi: DI_SRC }, claims: DI_CLAIMS, slots: DI_SLOTS, scenes: DI_SCENES, meta: DI_META, locator: { countries: LOC_EU.countries, flagData: { ...LOC_EU.flags, "United States": LOC_EU.flags["United States of America"] }, bbox: [-180, 58, -150, 71.5], roles: { Russia: "home", "United States of America": "neighbor" }, flags: ["Russia", "United States"], labels: [{ text: "Russia", at: [-174.5, 67.3] }, { text: "Alaska", at: [-156, 65.2] }], marker: DI_MID, place: "Diomede Islands, Bering Strait" }, sourceTag: "Source: Wikipedia, Diomede Islands. Border line at 168°58'37\"W as the article gives it." },
+  campione: { topic: "Campione d'Italia: the Italian town surrounded by Switzerland", sources: { wi: CA_SRC }, claims: CA_CLAIMS, slots: CA_SLOTS, scenes: CA_SCENES, meta: CA_META, locator: locatorEu(CA, "Campione d'Italia, Italy", ["Italy", "Switzerland"], { Italy: "home", Switzerland: "neighbor" }, { bbox: [3.5, 41.5, 15.5, 49.5], labels: [{ text: "Switzerland", at: [8.2, 47.1] }, { text: "Italy", at: [12.0, 43.6] }] }), sourceTag: "Source: Wikipedia, Campione d'Italia. Road shown: computed route to Lanzo d'Intelvi." },
   "point-roberts": { topic: "Point Roberts: the US town reached only through Canada", sources: { wi: PR_SRC }, claims: PR_CLAIMS, slots: PR_SLOTS, scenes: PR_SCENES, meta: PR_META, locator: locator(PRC, "Point Roberts, Washington"), sourceTag: "Source: Wikipedia, Point Roberts, Washington. Road shown: computed route, about 26 miles." },
 };
-export const GEO_PROPS = { ...GEO, busingen: GEO_BU.busingen, dorflingen: GEO_BU.dorflingen, stripRoute: GEO_BU.strip.route, jungholz: GEO_JU.jungholz, schattwald: GEO_JU.schattwald, jungholzRoute: GEO_JU.route.coords, baarleBE: GEO_BA.belgianExclaves, baarleNL: GEO_BA.dutchCounterEnclaves, bigDiomede: GEO_DI.bigDiomede, littleDiomede: GEO_DI.littleDiomede, diomedeBorder: GEO_DI.border, llivia: GEO_EU.llivia, ur: GEO_EU.ur, bourgMadame: GEO_EU.bourgMadame, corridorRoute: GEO_EU.corridor.route, lakeRing: GEO.lake.geometry.coordinates[0], routeCoords: GEO.route.coords };
+export const GEO_PROPS = { ...GEO, busingen: GEO_BU.busingen, dorflingen: GEO_BU.dorflingen, stripRoute: GEO_BU.strip.route, jungholz: GEO_JU.jungholz, schattwald: GEO_JU.schattwald, jungholzRoute: GEO_JU.route.coords, baarleBE: GEO_BA.belgianExclaves, baarleNL: GEO_BA.dutchCounterEnclaves, bigDiomede: GEO_DI.bigDiomede, littleDiomede: GEO_DI.littleDiomede, diomedeBorder: GEO_DI.border, campione: GEO_CA.campione, campioneRoute: GEO_CA.route.coords, llivia: GEO_EU.llivia, ur: GEO_EU.ur, bourgMadame: GEO_EU.bourgMadame, corridorRoute: GEO_EU.corridor.route, lakeRing: GEO.lake.geometry.coordinates[0], routeCoords: GEO.route.coords };
