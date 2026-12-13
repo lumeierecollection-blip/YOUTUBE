@@ -458,23 +458,24 @@ const CA_SLOTS = [
 ];
 const CA_FILL = (o = 0.45) => ({ k: "fill", geo: "campione", color: C.zone, outline: C.guide, opacity: o, keep: true, t: 0.1 });
 const CA_CH = (lon, lat, t) => ({ k: "label", at: [lon, lat], text: "Switzerland", kind: "country", t });
+// Close scenes centre on the enclave's bounding box, not the Wikipedia point (which sits at its southern edge), at z13.4 to 13.7 (run 49151506208 frames).
 const CA_SCENES = [
   { kind: "hook", objective: "Campione filled red on the lake shore; the computed road out drawn through Bissone towards Lanzo", background: "satellite imagery", cam: { at: CA_WIDE, z: 12.6 }, tag: "Under 1 km from Italy, the road goes via Switzerland",
     overlays: [CA_FILL(0.5), { k: "line", geo: "campioneRoute", color: C.route, width: 7, d: 2.6, t: 0.6, arrow: true }, { k: "label", at: CA_C, text: "Campione (Italy)", kind: "zone", dy: -40, t: 0.4 }, { k: "label", at: BIS, text: "Bissone (CH)", kind: "place", dy: 36, t: 1.4 }, { k: "label", at: LANZO, text: "Lanzo d'Intelvi (Italy)", kind: "place", dy: -36, t: 2.6 }] },
-  { kind: "around", objective: "Close on Campione, Switzerland labelled around it", background: "satellite imagery", cam: { at: CA_C, z: 13.8 }, tag: "Surrounded by Ticino",
-    overlays: [CA_FILL(0.5), CA_CH(CA_C[0] - 0.02, CA_C[1] + 0.012, 0.5), CA_CH(CA_C[0] + 0.02, CA_C[1] - 0.014, 0.8)] },
-  { kind: "payoff", objective: "Campione with the 1848 petition as a figure", background: "satellite imagery", cam: { at: CA_C, z: 14.2 }, tag: "1848: it asked to join Switzerland",
+  { kind: "around", objective: "Close on Campione, Switzerland labelled around it", background: "satellite imagery", cam: { at: [CA_C[0], CA_C[1] + 0.006], z: 13.4 }, tag: "Surrounded by Ticino",
+    overlays: [CA_FILL(0.5), CA_CH(CA_C[0] - 0.012, CA_C[1] - 0.018, 0.5), CA_CH(CA_C[0] + 0.02, CA_C[1] - 0.014, 0.8)] },
+  { kind: "payoff", objective: "Campione with the 1848 petition as a figure", background: "satellite imagery", cam: { at: [CA_C[0], CA_C[1] + 0.006], z: 13.5 }, tag: "1848: it asked to join Switzerland",
     overlays: [CA_FILL(0.4)], stat: { color: C.zone, t: 0.5, rows: [{ value: "1848", label: "asks to join Switzerland; refused" }], source: "Source: Wikipedia, Campione d'Italia" } },
-  { kind: "name", objective: "The town with its name label", background: "satellite imagery", cam: { at: CA, z: 14.6 }, tag: "1930s: 'd'Italia' added",
-    overlays: [CA_FILL(0.35), { k: "label", at: CA, text: "Campione d'Italia", kind: "zone", dy: -40, t: 0.5 }] },
-  { kind: "francs", objective: "The town with the currency label", background: "satellite imagery", cam: { at: CA, z: 14.3 }, tag: "Paid in Swiss francs",
-    overlays: [CA_FILL(0.35), { k: "label", at: CA, text: "Salaries in Swiss francs", kind: "zone", dy: -40, t: 0.5 }] },
-  { kind: "phone", objective: "The town with the two dialling codes", background: "satellite imagery", cam: { at: CA, z: 14.0 }, tag: "+41, except the town hall: +39",
+  { kind: "name", objective: "The town with its name label", background: "satellite imagery", cam: { at: [CA_C[0], CA_C[1] + 0.006], z: 13.7 }, tag: "1930s: 'd'Italia' added",
+    overlays: [CA_FILL(0.35), { k: "label", at: CA_C, text: "Campione d'Italia", kind: "zone", dy: 0, t: 0.5 }] },
+  { kind: "francs", objective: "The town with the currency label", background: "satellite imagery", cam: { at: [CA_C[0], CA_C[1] + 0.006], z: 13.6 }, tag: "Paid in Swiss francs",
+    overlays: [CA_FILL(0.35), { k: "label", at: CA_C, text: "Salaries in Swiss francs", kind: "zone", dy: 0, t: 0.5 }] },
+  { kind: "phone", objective: "The town with the two dialling codes", background: "satellite imagery", cam: { at: [CA_C[0], CA_C[1] + 0.008], z: 13.4 }, tag: "+41, except the town hall: +39",
     overlays: [CA_FILL(0.35)], stat: { color: C.zone, t: 0.4, rows: [{ value: "+41", label: "the town's phones (Switzerland)" }, { value: "+39", label: "the town hall (Italy)" }], source: "Source: Wikipedia, Campione d'Italia" } },
-  { kind: "services", objective: "Campione with the services label", background: "satellite imagery", cam: { at: CA_C, z: 13.6 }, tag: "Swiss ambulances, Italian police",
+  { kind: "services", objective: "Campione with the services label", background: "satellite imagery", cam: { at: [CA_C[0], CA_C[1] + 0.006], z: 13.4 }, tag: "Swiss ambulances, Italian police",
     overlays: [CA_FILL(0.4), { k: "label", at: CA_C, text: "Swiss firefighters, Italian Carabinieri", kind: "zone", dy: -40, t: 0.5 }] },
   { kind: "close", objective: "Pull back over Lake Lugano, then the question", background: "satellite imagery", cam: { at: CA_WIDE, z: 12.0 }, tag: "Which country is it really in?",
-    overlays: [CA_FILL(0.45), CA_CH(CA_C[0] - 0.05, CA_C[1] + 0.03, 0.6), { k: "label", at: [LANZO[0] + 0.03, LANZO[1] + 0.01], text: "Italy", kind: "country", t: 0.8 }] },
+    overlays: [CA_FILL(0.45), CA_CH(CA_C[0] - 0.02, CA_C[1] - 0.05, 0.6), { k: "label", at: [LANZO[0] + 0.03, LANZO[1] + 0.01], text: "Italy", kind: "country", t: 0.8 }] },
 ];
 const CA_META = {
   title: "This Italian Town Is Surrounded by Switzerland #Shorts",
