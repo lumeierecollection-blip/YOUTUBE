@@ -1,0 +1,66 @@
+{
+  "channel_id": "3",
+  "topic_slug": "chris-brown-housekeeper-dog-attack-settlement",
+  "format": "shorts",
+  "hook": "A 200-pound guard dog attack sparked a $9.5 million legal battle.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "A 200-pound guard dog attack sparked a $9.5 million legal battle.",
+      "b_roll": [
+        "Graphic motion headline of legal dispute",
+        "Motion graphic depicting 200-pound guard dog weight metric"
+      ],
+      "text_overlay": {
+        "text": "$9.5 Million Legal Battle"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "In Tarzana, a 200-pound guard dog mauled housekeeper Maria Avila. Rolling Stone reported a jury awarded $12.9 million after a 2-week trial. Would Chris Brown actually pay the $9.5 million judgment?",
+      "b_roll": [
+        "Map graphic illustrating Tarzana California",
+        "Stat graphic showing initial $12.9 million award after 2-week trial"
+      ],
+      "text_overlay": {
+        "text": "$12.9M Awarded After 2-Week Trial"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "However, AllHipHop reported Avila targeted earnings from Brown's stadium tour to enforce her award.",
+      "b_roll": [
+        "Document graphic showing legal motion targeting stadium tour revenue"
+      ],
+      "text_overlay": {
+        "text": "Targeting Tour Revenue"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "A judge reduced the initial award from $12.9 million down to $9.5 million. AllHipHop confirmed the confidential deal closed in December 2026.",
+      "b_roll": [
+        "Bar chart comparing $12.9 million initial award versus $9.5 million reduced judgment",
+        "Timeline graphic marking December 2026 confidential deal"
+      ],
+      "text_overlay": {
+        "text": "Judgment Reduced to $9.5M"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "The confidential $9.5 million settlement leaves exact terms undisclosed.",
+      "b_roll": [
+        "Closing graphic of official court record stamp"
+      ],
+      "text_overlay": {
+        "text": "Terms Undisclosed"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.billboard.com/pro/chris-brown-settles-housekeeper-lawsuit-dog-attack",
+    "https://www.rollingstone.com/music/music-news/chris-brown-housekeeper-dog-attack-settlement-1235672637",
+    "https://allhiphop.com/news/chris-brown-reaches-deal-with-housekeeper-who-sought-his-tour-earnings-after-dog-attack"
+  ]
+}
