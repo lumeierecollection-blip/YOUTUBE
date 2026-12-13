@@ -307,7 +307,7 @@ const JU_SCENES = [
     overlays: [JU_FILLS(0.4)[0], { k: "label", at: JU, text: "Deutsche Mark until 2002", kind: "zone", dy: -6, t: 0.5 }] },
   { kind: "banks", objective: "The village close up with the bank figure", background: "satellite imagery", cam: { at: JU, z: 14.0 }, tag: "Austria's highest bank density",
     overlays: [JU_FILLS(0.35)[0]], stat: { color: C.zone, t: 0.4, rows: [{ value: "3", label: "Austrian bank branches until 2015" }, { value: "<300", label: "inhabitants" }], source: "Source: Wikipedia, Jungholz" } },
-  { kind: "post", objective: "Jungholz with the two postcode label", background: "satellite imagery", cam: { at: JU, z: 13.4 }, tag: "Two countries' postcodes",
+  { kind: "post", objective: "Jungholz with the two postcode label", background: "satellite imagery", cam: { at: [JU[0] + 0.004, JU[1] + 0.012], z: 13.4 }, tag: "Two countries' postcodes",
     overlays: [JU_FILLS(0.4)[0], { k: "label", at: JU, text: "German or Austrian postcode", kind: "zone", dy: 70, t: 0.5 }] },
   { kind: "close", objective: "Pull back to Jungholz between Germany and Austria, then the question", background: "satellite imagery", cam: { at: JU_CENTRE, z: 11.6 }, tag: "Would you keep your money here?",
     overlays: [...JU_FILLS(0.4), JU_DE(JU[0] + 0.06, JU[1] + 0.035, 0.6), JU_AT(SCHW[0] + 0.03, SCHW[1] - 0.03, 0.8)] },
