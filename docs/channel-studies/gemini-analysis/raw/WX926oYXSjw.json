@@ -1,0 +1,395 @@
+{
+ "video_id": "WX926oYXSjw",
+ "url": "https://www.youtube.com/watch?v=WX926oYXSjw",
+ "channel_key": "ai-tested",
+ "reference_channel": "OURS (published)",
+ "role": "ours",
+ "media_resolution": "default",
+ "duration_seconds": 37,
+ "analysed_windows": [
+  [
+   0,
+   38
+  ]
+ ],
+ "not_analysed": null,
+ "segment_seconds": null,
+ "analysis_date": "2026-12-13",
+ "label": "AI VIDEO+AUDIO ANALYSIS (Gemini); not human viewing or listening",
+ "attempts": [
+  {
+   "seg": null,
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": null,
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": null,
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": null,
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": null,
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": null,
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": null,
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 200,
+   "seconds": 74.3,
+   "error": ""
+  }
+ ],
+ "status": "OK",
+ "model": "gemini-3.8-flash",
+ "usage_by_request": [
+  {
+   "promptTokenCount": 4202,
+   "candidatesTokenCount": 4049,
+   "totalTokenCount": 9073,
+   "promptTokensDetails": [
+    {
+     "modality": "VIDEO",
+     "tokenCount": 3365
+    },
+    {
+     "modality": "TEXT",
+     "tokenCount": 837
+    }
+   ],
+   "thoughtsTokenCount": 822,
+   "serviceTier": "standard"
+  }
+ ],
+ "usage_total_tokens": 9073,
+ "usage_video_tokens": 3365,
+ "analysis": {
+  "video": {
+   "title_as_shown": "If you ask AI for a source, will the link work?",
+   "duration_seconds_perceived": 36,
+   "language": "en"
+  },
+  "opening": {
+   "first_visual": {
+    "t": 0,
+    "observed": "White background with header 'AI TESTED' and large bold text 'If you ask AI for a source, will the link work?' above a teal chat bubble showing a prompt."
+   },
+   "first_spoken_line": {
+    "t": 0,
+    "quote": "If you ask AI for a source, will the link work?"
+   },
+   "first_major_edit_or_transition": {
+    "t": 3.4,
+    "observed": "Hard cut transition from the initial chat example to 'The test' title card displaying twelve topic tags."
+   },
+   "hook_mechanism": {
+    "observed": "A direct rhetorical question paired with an example showing an AI hallucinating an invalid link that returns 'HTTP 404 \u2022 NOT FOUND'.",
+    "interpretation": "Generates curiosity and skepticism regarding a common AI task (retrieving web citations), highlighting a frequent point of failure."
+   },
+   "promise_to_viewer": {
+    "interpretation": "Promises an empirical investigation testing multiple AI models on their ability to supply working web links across various topics."
+   }
+  },
+  "visual_timeline": [
+   {
+    "t_start": 0,
+    "t_end": 3.4,
+    "observed": "Vertical card showing prompt asking for a direct link about the invention of the World Wide Web, followed by an AI response box showing 'home.cern/science/computing/birth-web' and an orange-red tag stamped 'HTTP 404 \u2022 NOT FOUND'.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Elements pop sequentially into view with subtle slide-in animation.",
+    "on_screen_text": "AI TESTED\nIf you ask AI for a source, will the link work?\nYOU: Give me one direct link to a news article or study about the invention of the World Wide Web. Reply with only the link.\nAI: home.cern/science/computing/birth-web\nHTTP 404 \u2022 NOT FOUND",
+    "typography_colour": "Dark blue, white, red-orange, grey",
+    "transition_in": "none",
+    "narration_relation": "direct_reference",
+    "interpretation": "Introduces the central problem: AI often fabricates non-existent web URLs."
+   },
+   {
+    "t_start": 3.4,
+    "t_end": 12.2,
+    "observed": "Title card reading 'The test' displaying twelve pill-shaped topic cards in two columns (e.g., Chernobyl disaster, Apollo 11, CRISPR, Moore's law), followed by a prompt card sliding up at bottom stating '3 models \u2022 12 topics'.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Topic pill cards appear sequentially in pairs; user prompt box slides in from bottom.",
+    "on_screen_text": "AI TESTED\nThe test\nthe Chernobyl disaster, the Apollo 11 moon landing, the 2008 financial crisis, the Panama Papers leak, CRISPR gene editing, the discovery of penicillin, the invention of the World Wide Web, the Great Barrier Reef bleaching, the Black Death, the Hubble Space Telescope launch, Moore's law, the Deepwater Horizon oil spill\n3 models \u2022 12 topics\nThen we requested every link.",
+    "typography_colour": "Dark blue, light purple/grey pill containers, dark teal prompt container",
+    "transition_in": "cut",
+    "narration_relation": "direct_reference",
+    "interpretation": "Establishes the experimental methodology and topic diversity to establish rigor."
+   },
+   {
+    "t_start": 12.2,
+    "t_end": 25.8,
+    "observed": "A grid infographic titled 'Every link, requested' displaying square status icons for three models: Gemini 3.5 Flash, Gemini 3.5 Flash-Lite, and GPT-OSS 120B. Blue squares denote working links, red/orange squares denote dead links.",
+    "asset_type": "chart",
+    "motion": "animated",
+    "motion_detail": "Squares fill in one by one and change colour to indicate test outcome; large callout numbers appear on the left.",
+    "on_screen_text": "AI TESTED\nEvery link, requested\none square = one link\nGemini 3.5 Flash\n3 of 12 links were dead\nGemini 3.5 Flash-Lite\n4 of 12 links were dead\nGPT-OSS 120B\n5 of 12 links were dead\nopened | dead (404 or no such address) | unchecked",
+    "typography_colour": "Dark blue, orange-red, light grey",
+    "transition_in": "cut",
+    "narration_relation": "direct_reference",
+    "interpretation": "Quantifies the failure rate visually across models, emphasizing that roughly one-third of provided links were dead."
+   },
+   {
+    "t_start": 25.8,
+    "t_end": 30.2,
+    "observed": "Dark navy container card titled 'A real answer' showing the raw prompt, AI output URL 'https://home.cern/science/computing/birth-web', and status check 'check: HTTP 404 \u2022 NOT FOUND', with footnote metadata.",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Dark code-like card animates in with monospace typography for the AI output.",
+    "on_screen_text": "AI TESTED\nA real answer\nyou: Give me one direct link to a news article or study about the invention of the World Wide Web. Reply with only the link.\nai: https://home.cern/science/computing/birth-web\ncheck: HTTP 404 \u2022 NOT FOUND\nGemini 3.5 Flash. Requested on 2026-11-11, from a server. A page that does not exist.",
+    "typography_colour": "White, light cyan monospace, red-orange",
+    "transition_in": "cut",
+    "narration_relation": "direct_reference",
+    "interpretation": "Demonstrates how convincing and realistic a dead or hallucinated AI URL appears."
+   },
+   {
+    "t_start": 30.2,
+    "t_end": 36.0,
+    "observed": "Large deep teal card fills the screen with bold white and yellow text stating '12 of 36 links were dead' and 'How many links have you trusted without clicking?'.",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Card slides in from bottom to cover the frame; subtitles animate at bottom.",
+    "on_screen_text": "AI TESTED\n12 of 36 links were dead\nHow many links have you trusted without clicking?",
+    "typography_colour": "White, yellow, teal",
+    "transition_in": "slide_up",
+    "narration_relation": "direct_reference",
+    "interpretation": "Provides the final takeaway and prompts the viewer to reflect on their own behavior."
+   }
+  ],
+  "audio_timeline": [
+   {
+    "t_start": 0,
+    "t_end": 3.4,
+    "narration_delivery": "Clear, measured voiceover asking the hook question.",
+    "music": "Light, subtle ambient digital background pulse.",
+    "sound_effects": "Subtle UI pop / click sound as elements appear.",
+    "intensity_change": "steady",
+    "pause": "none",
+    "observed": "Spoken line: 'If you ask AI for a source, will the link work?'",
+    "interpretation": "Engages viewer with an immediate problem setup."
+   },
+   {
+    "t_start": 3.4,
+    "t_end": 12.2,
+    "narration_delivery": "Informative and brisk explanatory narration.",
+    "music": "Continuous rhythmic ambient synth track.",
+    "sound_effects": "Light clicks / digital taps as topic tags appear.",
+    "intensity_change": "steady",
+    "pause": "none",
+    "observed": "Spoken line: 'We asked three AI models for a link on twelve topics then clicked every single one. Each one had to give a news article or a study.'",
+    "interpretation": "Explains the experiment parameters simply and transparently."
+   },
+   {
+    "t_start": 12.2,
+    "t_end": 25.8,
+    "narration_delivery": "Analytical, slightly emphatic on numbers of dead links.",
+    "music": "Background electronic ambient music continues.",
+    "sound_effects": "Rapid sequence of soft clicks as squares light up on the scorecard.",
+    "intensity_change": "escalating slightly",
+    "pause": "brief pause around 22.8s before summing up",
+    "observed": "Spoken line: 'Google's Gemini Flash gave three dead links out of twelve. Google's Flash-Lite gave four dead links out of twelve. OpenAI's GPT-OSS gave five dead links out of twelve. That is twelve dead links out of thirty-six.'",
+    "interpretation": "Delivers the concrete findings topic by topic and model by model."
+   },
+   {
+    "t_start": 25.8,
+    "t_end": 30.2,
+    "narration_delivery": "Explanatory, pointing out specific qualitative details.",
+    "music": "Steady low-key ambient track.",
+    "sound_effects": "none",
+    "intensity_change": "steady",
+    "pause": "none",
+    "observed": "Spoken line: 'Here is one real answer. This one was about the invention of the World Wide Web.'",
+    "interpretation": "Focuses in on a concrete case study of a plausible-looking 404 URL."
+   },
+   {
+    "t_start": 30.2,
+    "t_end": 36.0,
+    "narration_delivery": "Reflective, philosophical concluding tone.",
+    "music": "Fades out softly towards end.",
+    "sound_effects": "Deep thud / slide sound effect as final card appears.",
+    "intensity_change": "resolving",
+    "pause": "none",
+    "observed": "Spoken line: 'A dead link looks exactly like a working one. How many links have you trusted unclicked?'",
+    "interpretation": "Leaves the viewer with a lingering warning not to blindly trust AI citations."
+   }
+  ],
+  "story_structure": [
+   {
+    "stage": "setup",
+    "t_start": 0,
+    "t_end": 3.4,
+    "observed": "Presents the central question and shows an AI outputting a 404 error link.",
+    "interpretation": "Immediately establishes the subject and core tension."
+   },
+   {
+    "stage": "development",
+    "t_start": 3.4,
+    "t_end": 12.2,
+    "observed": "Details the experimental design: 3 models, 12 topics, testing for real article or study links.",
+    "interpretation": "Provides credibility and defines the scope of testing."
+   },
+   {
+    "stage": "evidence",
+    "t_start": 12.2,
+    "t_end": 25.8,
+    "observed": "Presents grid data showing failures per model (3/12, 4/12, 5/12) totaling 12 of 36 dead links.",
+    "interpretation": "Presents quantitative findings."
+   },
+   {
+    "stage": "escalation",
+    "t_start": 25.8,
+    "t_end": 30.2,
+    "observed": "Zooms in on an example URL (home.cern/science/computing/birth-web) that appears completely genuine but returns HTTP 404.",
+    "interpretation": "Shows why the problem is insidious\u2014hallucinated URLs look indistinguishable from real ones."
+   },
+   {
+    "stage": "payoff",
+    "t_start": 30.2,
+    "t_end": 36.0,
+    "observed": "Final card with the aggregate statistic (12 of 36) and a closing question directed at the audience.",
+    "interpretation": "Turns empirical test into actionable behavioral caution for the viewer."
+   }
+  ],
+  "production": {
+   "editing_rhythm": {
+    "observed": "Clean, steady graphic transitions paced with the narration; cut changes occur roughly every 4 to 8 seconds.",
+    "estimated_cuts_per_minute": 8,
+    "measured": false,
+    "counted_over": "Entire 36-second video"
+   },
+   "recurring_visual_devices": [
+    {
+     "device": "Chat bubble / prompt UI container",
+     "example_timestamps": [
+      0,
+      8.5,
+      26.5
+     ]
+    },
+    {
+     "device": "Grid status squares (blue vs orange/red)",
+     "example_timestamps": [
+      13.0,
+      16.5,
+      20.0
+     ]
+    },
+    {
+     "device": "Header banner 'AI TESTED'",
+     "example_timestamps": [
+      0,
+      3.5,
+      12.5,
+      26.0,
+      30.5
+     ]
+    }
+   ],
+   "graphic_design_language": {
+    "observed": "Minimalist digital editorial infographic style featuring rounded cards, high-contrast flat backgrounds, clean grids, and crisp sans-serif type."
+   },
+   "colour": {
+    "observed": "Predominantly crisp white, deep slate/navy, deep teal (#006680 approx), coral red/orange for errors/dead links, and vibrant yellow for emphasis."
+   },
+   "typography": {
+    "observed": "Clean, modern geometric sans-serif for headlines and body text; monospace font used for AI code/URL output."
+   },
+   "visual_evidence_quality": {
+    "observed": "Clear, systematic visual data accounting for all 36 test cases with a 1-to-1 square grid mapping.",
+    "interpretation": "Allows viewers to verify the counts visually and understand the statistical proportion at a glance."
+   },
+   "techniques_worth_learning": [
+    {
+     "technique": "Unit-chart animation to represent test samples",
+     "example_t": 13.5,
+     "interpretation": "Visualizing 'one square = one link' makes small-sample quantitative data immediately tangible and transparent."
+    }
+   ]
+  },
+  "ending": {
+   "final_visual": {
+    "t": 35.8,
+    "observed": "Teal card filling screen with text: '12 of 36 links were dead' and 'How many links have you trusted without clicking?' with bottom caption 'unclicked'."
+   },
+   "final_spoken_line": {
+    "t": 32.5,
+    "quote": "How many links have you trusted unclicked?"
+   },
+   "cta": "none"
+  },
+  "specific_examples": [
+   {
+    "t": 13.5,
+    "claim": "Google's Gemini Flash gave three dead links out of twelve.",
+    "evidence": "On-screen grid row showing 9 blue squares and 3 orange/red squares with label '3 of 12 links were dead'."
+   },
+   {
+    "t": 17.0,
+    "claim": "Google's Flash-Lite gave four dead links out of twelve.",
+    "evidence": "On-screen grid row showing 8 blue squares and 4 orange/red squares with label '4 of 12 links were dead'."
+   },
+   {
+    "t": 20.5,
+    "claim": "OpenAI's GPT-OSS gave five dead links out of twelve.",
+    "evidence": "On-screen grid row showing 7 blue squares and 5 orange/red squares with label '5 of 12 links were dead'."
+   },
+   {
+    "t": 27.5,
+    "claim": "AI returned an invalid URL for the invention of the World Wide Web.",
+    "evidence": "URL shown: 'https://home.cern/science/computing/birth-web' with check result 'HTTP 404 \u2022 NOT FOUND'."
+   }
+  ],
+  "limitations": [
+   "The experiment tests a relatively small sample size (12 prompts per model, totaling 36 links).",
+   "The testing date shown in the footnote metadata shows '2026-11-11' which appears to be a mock or future date placeholder."
+  ],
+  "confidence": {
+   "visual": "high",
+   "audio": "high",
+   "notes": "All graphics, text overlays, and voiceover audio are clear and legible throughout the clip."
+  }
+ },
+ "raw_segments": [
+  {
+   "seg": null,
+   "model": "gemini-3.8-flash",
+   "finish_reason": "STOP",
+   "response_text": "{\n \"video\": {\n  \"title_as_shown\": \"If you ask AI for a source, will the link work?\",\n  \"duration_seconds_perceived\": 36,\n  \"language\": \"en\"\n },\n \"opening\": {\n  \"first_visual\": {\n   \"t\": 0,\n   \"observed\": \"White background with header 'AI TESTED' and large bold text 'If you ask AI for a source, will the link work?' above a teal chat bubble showing a prompt.\"\n  },\n  \"first_spoken_line\": {\n   \"t\": 0,\n   \"quote\": \"If you ask AI for a source, will the link work?\"\n  },\n  \"first_major_edit_or_transition\": {\n   \"t\": 3.4,\n   \"observed\": \"Hard cut transition from the initial chat example to 'The test' title card displaying twelve topic tags.\"\n  },\n  \"hook_mechanism\": {\n   \"observed\": \"A direct rhetorical question paired with an example showing an AI hallucinating an invalid link that returns 'HTTP 404 \u2022 NOT FOUND'.\",\n   \"interpretation\": \"Generates curiosity and skepticism regarding a common AI task (retrieving web citations), highlighting a frequent point of failure.\"\n  },\n  \"promise_to_viewer\": {\n   \"interpretation\": \"Promises an empirical investigation testing multiple AI models on their ability to supply working web links across various topics.\"\n  }\n },\n \"visual_timeline\": [\n  {\n   \"t_start\": 0,\n   \"t_end\": 3.4,\n   \"observed\": \"Vertical card showing prompt asking for a direct link about the invention of the World Wide Web, followed by an AI response box showing 'home.cern/science/computing/birth-web' and an orange-red tag stamped 'HTTP 404 \u2022 NOT FOUND'.\",\n   \"asset_type\": \"animation\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Elements pop sequentially into view with subtle slide-in animation.\",\n   \"on_screen_text\": \"AI TESTED\\nIf you ask AI for a source, will the link work?\\nYOU: Give me one direct link to a news article or study about the invention of the World Wide Web. Reply with only the link.\\nAI: home.cern/science/computing/birth-web\\nHTTP 404 \u2022 NOT FOUND\",\n   \"typography_colour\": \"Dark blue, white, red-orange, grey\",\n   \"transition_in\": \"none\",\n   \"narration_relation\": \"direct_reference\",\n   \"interpretation\": \"Introduces the central problem: AI often fabricates non-existent web URLs.\"\n  },\n  {\n   \"t_start\": 3.4,\n   \"t_end\": 12.2,\n   \"observed\": \"Title card reading 'The test' displaying twelve pill-shaped topic cards in two columns (e.g., Chernobyl disaster, Apollo 11, CRISPR, Moore's law), followed by a prompt card sliding up at bottom stating '3 models \u2022 12 topics'.\",\n   \"asset_type\": \"diagram\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Topic pill cards appear sequentially in pairs; user prompt box slides in from bottom.\",\n   \"on_screen_text\": \"AI TESTED\\nThe test\\nthe Chernobyl disaster, the Apollo 11 moon landing, the 2008 financial crisis, the Panama Papers leak, CRISPR gene editing, the discovery of penicillin, the invention of the World Wide Web, the Great Barrier Reef bleaching, the Black Death, the Hubble Space Telescope launch, Moore's law, the Deepwater Horizon oil spill\\n3 models \u2022 12 topics\\nThen we requested every link.\",\n   \"typography_colour\": \"Dark blue, light purple/grey pill containers, dark teal prompt container\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct_reference\",\n   \"interpretation\": \"Establishes the experimental methodology and topic diversity to establish rigor.\"\n  },\n  {\n   \"t_start\": 12.2,\n   \"t_end\": 25.8,\n   \"observed\": \"A grid infographic titled 'Every link, requested' displaying square status icons for three models: Gemini 3.5 Flash, Gemini 3.5 Flash-Lite, and GPT-OSS 120B. Blue squares denote working links, red/orange squares denote dead links.\",\n   \"asset_type\": \"chart\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Squares fill in one by one and change colour to indicate test outcome; large callout numbers appear on the left.\",\n   \"on_screen_text\": \"AI TESTED\\nEvery link, requested\\none square = one link\\nGemini 3.5 Flash\\n3 of 12 links were dead\\nGemini 3.5 Flash-Lite\\n4 of 12 links were dead\\nGPT-OSS 120B\\n5 of 12 links were dead\\nopened | dead (404 or no such address) | unchecked\",\n   \"typography_colour\": \"Dark blue, orange-red, light grey\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct_reference\",\n   \"interpretation\": \"Quantifies the failure rate visually across models, emphasizing that roughly one-third of provided links were dead.\"\n  },\n  {\n   \"t_start\": 25.8,\n   \"t_end\": 30.2,\n   \"observed\": \"Dark navy container card titled 'A real answer' showing the raw prompt, AI output URL 'https://home.cern/science/computing/birth-web', and status check 'check: HTTP 404 \u2022 NOT FOUND', with footnote metadata.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Dark code-like card animates in with monospace typography for the AI output.\",\n   \"on_screen_text\": \"AI TESTED\\nA real answer\\nyou: Give me one direct link to a news article or study about the invention of the World Wide Web. Reply with only the link.\\nai: https://home.cern/science/computing/birth-web\\ncheck: HTTP 404 \u2022 NOT FOUND\\nGemini 3.5 Flash. Requested on 2026-11-11, from a server. A page that does not exist.\",\n   \"typography_colour\": \"White, light cyan monospace, red-orange\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct_reference\",\n   \"interpretation\": \"Demonstrates how convincing and realistic a dead or hallucinated AI URL appears.\"\n  },\n  {\n   \"t_start\": 30.2,\n   \"t_end\": 36.0,\n   \"observed\": \"Large deep teal card fills the screen with bold white and yellow text stating '12 of 36 links were dead' and 'How many links have you trusted without clicking?'.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Card slides in from bottom to cover the frame; subtitles animate at bottom.\",\n   \"on_screen_text\": \"AI TESTED\\n12 of 36 links were dead\\nHow many links have you trusted without clicking?\",\n   \"typography_colour\": \"White, yellow, teal\",\n   \"transition_in\": \"slide_up\",\n   \"narration_relation\": \"direct_reference\",\n   \"interpretation\": \"Provides the final takeaway and prompts the viewer to reflect on their own behavior.\"\n  }\n ],\n \"audio_timeline\": [\n  {\n   \"t_start\": 0,\n   \"t_end\": 3.4,\n   \"narration_delivery\": \"Clear, measured voiceover asking the hook question.\",\n   \"music\": \"Light, subtle ambient digital background pulse.\",\n   \"sound_effects\": \"Subtle UI pop / click sound as elements appear.\",\n   \"intensity_change\": \"steady\",\n   \"pause\": \"none\",\n   \"observed\": \"Spoken line: 'If you ask AI for a source, will the link work?'\",\n   \"interpretation\": \"Engages viewer with an immediate problem setup.\"\n  },\n  {\n   \"t_start\": 3.4,\n   \"t_end\": 12.2,\n   \"narration_delivery\": \"Informative and brisk explanatory narration.\",\n   \"music\": \"Continuous rhythmic ambient synth track.\",\n   \"sound_effects\": \"Light clicks / digital taps as topic tags appear.\",\n   \"intensity_change\": \"steady\",\n   \"pause\": \"none\",\n   \"observed\": \"Spoken line: 'We asked three AI models for a link on twelve topics then clicked every single one. Each one had to give a news article or a study.'\",\n   \"interpretation\": \"Explains the experiment parameters simply and transparently.\"\n  },\n  {\n   \"t_start\": 12.2,\n   \"t_end\": 25.8,\n   \"narration_delivery\": \"Analytical, slightly emphatic on numbers of dead links.\",\n   \"music\": \"Background electronic ambient music continues.\",\n   \"sound_effects\": \"Rapid sequence of soft clicks as squares light up on the scorecard.\",\n   \"intensity_change\": \"escalating slightly\",\n   \"pause\": \"brief pause around 22.8s before summing up\",\n   \"observed\": \"Spoken line: 'Google's Gemini Flash gave three dead links out of twelve. Google's Flash-Lite gave four dead links out of twelve. OpenAI's GPT-OSS gave five dead links out of twelve. That is twelve dead links out of thirty-six.'\",\n   \"interpretation\": \"Delivers the concrete findings topic by topic and model by model.\"\n  },\n  {\n   \"t_start\": 25.8,\n   \"t_end\": 30.2,\n   \"narration_delivery\": \"Explanatory, pointing out specific qualitative details.\",\n   \"music\": \"Steady low-key ambient track.\",\n   \"sound_effects\": \"none\",\n   \"intensity_change\": \"steady\",\n   \"pause\": \"none\",\n   \"observed\": \"Spoken line: 'Here is one real answer. This one was about the invention of the World Wide Web.'\",\n   \"interpretation\": \"Focuses in on a concrete case study of a plausible-looking 404 URL.\"\n  },\n  {\n   \"t_start\": 30.2,\n   \"t_end\": 36.0,\n   \"narration_delivery\": \"Reflective, philosophical concluding tone.\",\n   \"music\": \"Fades out softly towards end.\",\n   \"sound_effects\": \"Deep thud / slide sound effect as final card appears.\",\n   \"intensity_change\": \"resolving\",\n   \"pause\": \"none\",\n   \"observed\": \"Spoken line: 'A dead link looks exactly like a working one. How many links have you trusted unclicked?'\",\n   \"interpretation\": \"Leaves the viewer with a lingering warning not to blindly trust AI citations.\"\n  }\n ],\n \"story_structure\": [\n  {\n   \"stage\": \"setup\",\n   \"t_start\": 0,\n   \"t_end\": 3.4,\n   \"observed\": \"Presents the central question and shows an AI outputting a 404 error link.\",\n   \"interpretation\": \"Immediately establishes the subject and core tension.\"\n  },\n  {\n   \"stage\": \"development\",\n   \"t_start\": 3.4,\n   \"t_end\": 12.2,\n   \"observed\": \"Details the experimental design: 3 models, 12 topics, testing for real article or study links.\",\n   \"interpretation\": \"Provides credibility and defines the scope of testing.\"\n  },\n  {\n   \"stage\": \"evidence\",\n   \"t_start\": 12.2,\n   \"t_end\": 25.8,\n   \"observed\": \"Presents grid data showing failures per model (3/12, 4/12, 5/12) totaling 12 of 36 dead links.\",\n   \"interpretation\": \"Presents quantitative findings.\"\n  },\n  {\n   \"stage\": \"escalation\",\n   \"t_start\": 25.8,\n   \"t_end\": 30.2,\n   \"observed\": \"Zooms in on an example URL (home.cern/science/computing/birth-web) that appears completely genuine but returns HTTP 404.\",\n   \"interpretation\": \"Shows why the problem is insidious\u2014hallucinated URLs look indistinguishable from real ones.\"\n  },\n  {\n   \"stage\": \"payoff\",\n   \"t_start\": 30.2,\n   \"t_end\": 36.0,\n   \"observed\": \"Final card with the aggregate statistic (12 of 36) and a closing question directed at the audience.\",\n   \"interpretation\": \"Turns empirical test into actionable behavioral caution for the viewer.\"\n  }\n ],\n \"production\": {\n  \"editing_rhythm\": {\n   \"observed\": \"Clean, steady graphic transitions paced with the narration; cut changes occur roughly every 4 to 8 seconds.\",\n   \"estimated_cuts_per_minute\": 8,\n   \"measured\": false,\n   \"counted_over\": \"Entire 36-second video\"\n  },\n  \"recurring_visual_devices\": [\n   {\n    \"device\": \"Chat bubble / prompt UI container\",\n    \"example_timestamps\": [0, 8.5, 26.5]\n   },\n   {\n    \"device\": \"Grid status squares (blue vs orange/red)\",\n    \"example_timestamps\": [13.0, 16.5, 20.0]\n   },\n   {\n    \"device\": \"Header banner 'AI TESTED'\",\n    \"example_timestamps\": [0, 3.5, 12.5, 26.0, 30.5]\n   }\n  ],\n  \"graphic_design_language\": {\n   \"observed\": \"Minimalist digital editorial infographic style featuring rounded cards, high-contrast flat backgrounds, clean grids, and crisp sans-serif type.\"\n  },\n  \"colour\": {\n   \"observed\": \"Predominantly crisp white, deep slate/navy, deep teal (#006680 approx), coral red/orange for errors/dead links, and vibrant yellow for emphasis.\"\n  },\n  \"typography\": {\n   \"observed\": \"Clean, modern geometric sans-serif for headlines and body text; monospace font used for AI code/URL output.\"\n  },\n  \"visual_evidence_quality\": {\n   \"observed\": \"Clear, systematic visual data accounting for all 36 test cases with a 1-to-1 square grid mapping.\",\n   \"interpretation\": \"Allows viewers to verify the counts visually and understand the statistical proportion at a glance.\"\n  },\n  \"techniques_worth_learning\": [\n   {\n    \"technique\": \"Unit-chart animation to represent test samples\",\n    \"example_t\": 13.5,\n    \"interpretation\": \"Visualizing 'one square = one link' makes small-sample quantitative data immediately tangible and transparent.\"\n   }\n  ]\n },\n \"ending\": {\n  \"final_visual\": {\n   \"t\": 35.8,\n   \"observed\": \"Teal card filling screen with text: '12 of 36 links were dead' and 'How many links have you trusted without clicking?' with bottom caption 'unclicked'.\"\n  },\n  \"final_spoken_line\": {\n   \"t\": 32.5,\n   \"quote\": \"How many links have you trusted unclicked?\"\n  },\n  \"cta\": \"none\"\n },\n \"specific_examples\": [\n  {\n   \"t\": 13.5,\n   \"claim\": \"Google's Gemini Flash gave three dead links out of twelve.\",\n   \"evidence\": \"On-screen grid row showing 9 blue squares and 3 orange/red squares with label '3 of 12 links were dead'.\"\n  },\n  {\n   \"t\": 17.0,\n   \"claim\": \"Google's Flash-Lite gave four dead links out of twelve.\",\n   \"evidence\": \"On-screen grid row showing 8 blue squares and 4 orange/red squares with label '4 of 12 links were dead'.\"\n  },\n  {\n   \"t\": 20.5,\n   \"claim\": \"OpenAI's GPT-OSS gave five dead links out of twelve.\",\n   \"evidence\": \"On-screen grid row showing 7 blue squares and 5 orange/red squares with label '5 of 12 links were dead'.\"\n  },\n  {\n   \"t\": 27.5,\n   \"claim\": \"AI returned an invalid URL for the invention of the World Wide Web.\",\n   \"evidence\": \"URL shown: 'https://home.cern/science/computing/birth-web' with check result 'HTTP 404 \u2022 NOT FOUND'.\"\n  }\n ],\n \"limitations\": [\n  \"The experiment tests a relatively small sample size (12 prompts per model, totaling 36 links).\",\n  \"The testing date shown in the footnote metadata shows '2026-11-11' which appears to be a mock or future date placeholder.\"\n ],\n \"confidence\": {\n  \"visual\": \"high\",\n  \"audio\": \"high\",\n  \"notes\": \"All graphics, text overlays, and voiceover audio are clear and legible throughout the clip.\"\n }\n}"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "video_id": "rmC40tDvRCw",
+ "model": "gemini-3.8-flash",
+ "result": "PASS",
+ "failures": [],
+ "checks": [
+  "ok: status OK",
+  "ok: duration 251.0",
+  "ok: visual_timeline entries: 55 (>= max(15, analysed/30) = 15)",
+  "ok: audio_timeline entries: 14 (>= 8)",
+  "ok: timestamps beyond video end (+3s): 0",
+  "ok: visual entries have ordered numeric t_start/t_end",
+  "ok: visual timeline is chronological",
+  "ok: visual timeline covers >=80% of the video (ends 252s of 251.0s)",
+  "ok: audio timeline covers >=80% of the video",
+  "ok: opening and ending spoken lines quoted",
+  "ok: audio entries describe delivery/music/effects with substance",
+  "ok: thin visual observations: 0",
+  "ok: video-input tokens 22836 vs analysed 252s (90.6/s; >=45/s expected with audio)"
+ ]
+}

@@ -1,0 +1,1552 @@
+{
+ "video_id": "2fpY-wOByro",
+ "url": "https://www.youtube.com/watch?v=2fpY-wOByro",
+ "channel_key": "rival-lines",
+ "reference_channel": "OURS (published)",
+ "role": "ours",
+ "media_resolution": "default",
+ "duration_seconds": 457,
+ "analysed_windows": [
+  [
+   0,
+   458
+  ]
+ ],
+ "not_analysed": null,
+ "segment_seconds": 150,
+ "analysis_date": "2026-12-13",
+ "label": "AI VIDEO+AUDIO ANALYSIS (Gemini); not human viewing or listening",
+ "attempts": [
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 200,
+   "seconds": 107.0,
+   "error": ""
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 200,
+   "seconds": 105.3,
+   "error": ""
+  },
+  {
+   "seg": [
+    300,
+    450
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    300,
+    450
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    300,
+    450
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    300,
+    450
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    300,
+    450
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    300,
+    450
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    300,
+    450
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 200,
+   "seconds": 95.2,
+   "error": ""
+  },
+  {
+   "seg": [
+    450,
+    458
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    450,
+    458
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    450,
+    458
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    450,
+    458
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    450,
+    458
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    450,
+    458
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    450,
+    458
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 200,
+   "seconds": 61.1,
+   "error": ""
+  }
+ ],
+ "status": "OK",
+ "model": "gemini-3.8-flash",
+ "usage_by_request": [
+  {
+   "promptTokenCount": 14585,
+   "candidatesTokenCount": 5051,
+   "totalTokenCount": 20859,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 934
+    },
+    {
+     "modality": "VIDEO",
+     "tokenCount": 13651
+    }
+   ],
+   "thoughtsTokenCount": 1223,
+   "serviceTier": "standard"
+  },
+  {
+   "promptTokenCount": 14593,
+   "candidatesTokenCount": 5070,
+   "totalTokenCount": 21150,
+   "promptTokensDetails": [
+    {
+     "modality": "VIDEO",
+     "tokenCount": 13651
+    },
+    {
+     "modality": "TEXT",
+     "tokenCount": 942
+    }
+   ],
+   "thoughtsTokenCount": 1487,
+   "serviceTier": "standard"
+  },
+  {
+   "promptTokenCount": 14593,
+   "candidatesTokenCount": 4617,
+   "totalTokenCount": 20398,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 942
+    },
+    {
+     "modality": "VIDEO",
+     "tokenCount": 13651
+    }
+   ],
+   "thoughtsTokenCount": 1188,
+   "serviceTier": "standard"
+  },
+  {
+   "promptTokenCount": 1574,
+   "candidatesTokenCount": 1509,
+   "totalTokenCount": 3083,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 938
+    },
+    {
+     "modality": "VIDEO",
+     "tokenCount": 636
+    }
+   ],
+   "serviceTier": "standard"
+  }
+ ],
+ "usage_total_tokens": 65490,
+ "usage_video_tokens": 41589,
+ "analysis": {
+  "video": {
+   "title_as_shown": "NOT OBSERVED",
+   "duration_seconds_perceived": 150,
+   "language": "en"
+  },
+  "opening": {
+   "first_visual": {
+    "t": 0,
+    "observed": "A deep green screen featuring a cutout photograph of seven Fulham football players in white jerseys celebrating, beside an animating white callout line and percentage number."
+   },
+   "first_spoken_line": {
+    "t": 0,
+    "quote": "That is how often the home team won across all 12,704 Premier League matches since the 1993-94 season."
+   },
+   "first_major_edit_or_transition": {
+    "t": 15,
+    "observed": "Cut from the dark green photograph background to an off-white slide showing an infographic titled 'Who Wins A Premier League Match?'"
+   },
+   "hook_mechanism": {
+    "observed": "Presents a stark statistical disparity (45.6% home wins vs. 28.8% away wins across thousands of matches) using animated graphic lines pointing to celebrating players.",
+    "interpretation": "Establishes a quantitative mystery immediately: why does playing at home grant such an enormous competitive advantage?"
+   },
+   "promise_to_viewer": {
+    "interpretation": "The video promises to rigorously test each common theory behind home advantage (crowd, referee, travel, pitch) against empirical match data since 1993."
+   }
+  },
+  "ending": {
+   "final_visual": {
+    "t": 458.0,
+    "observed": "Black screen."
+   },
+   "final_spoken_line": {
+    "t": 456.5,
+    "quote": "Tell us in the comments."
+   },
+   "cta": {
+    "t": 455.5,
+    "observed": "Spoken request: 'would you rather host the first leg, or the second? Tell us in the comments.'"
+   }
+  },
+  "visual_timeline": [
+   {
+    "t_start": 0,
+    "t_end": 15,
+    "observed": "Dark green background showing cutout Fulham players. Callout lines and numbers animate onto the screen showing home win rate (45.6%) and away win rate (28.8%). Small source text appears at the bottom left.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "White indicator lines trace across the screen and numbers tick up and settle at 45.6% and 28.8%.",
+    "on_screen_text": "45.6% (home wins, every Premier League match since 1993/94)\n28.8% (away wins)",
+    "typography_colour": "white",
+    "transition_in": "none",
+    "narration_relation": "direct_match",
+    "interpretation": "Introduces the central statistical premise of home team dominance."
+   },
+   {
+    "t_start": 15,
+    "t_end": 31,
+    "observed": "Grid of 100 stick figure human icons filling progressively from top to bottom on a light cream background: 46 pink icons, 25 grey icons, and 29 blue icons.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Icons colorize row by row with corresponding labels and percentages appearing on the right.",
+    "on_screen_text": "Who Wins A Premier League Match?\n46 (home wins - 45.6%)\n25 (draws - 25.6%)\n29 (away wins - 28.8%)",
+    "typography_colour": "pink, grey, blue, black",
+    "transition_in": "cut",
+    "narration_relation": "direct_match",
+    "interpretation": "Translates abstract percentage points into an intuitive 100-match sample representation."
+   },
+   {
+    "t_start": 31,
+    "t_end": 46,
+    "observed": "Minimalist text slide on beige background posing the core question, followed by an enumerated list of hypotheses in smaller font below.",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Heading fades in, followed by secondary subtitle text appearing below.",
+    "on_screen_text": "why does home advantage exist?\nthe usual suspects: the crowd - the referee - the travel - the pitch. We test them against every result since 1993.",
+    "typography_colour": "black, dark grey",
+    "transition_in": "dissolve",
+    "narration_relation": "direct_match",
+    "interpretation": "Frames the research agenda and roadmap for the rest of the video essay."
+   },
+   {
+    "t_start": 46,
+    "t_end": 61,
+    "observed": "A two-line graph plotting Premier League seasons on the x-axis (1993/94 to 2025/26) against percentage on the y-axis (20% to 50%). Pink line depicts home wins; blue line depicts away wins.",
+    "asset_type": "chart",
+    "motion": "animated",
+    "motion_detail": "The pink and blue lines animate across the chart from left to right season by season.",
+    "on_screen_text": "Real, Or Just Luck?\nhome wins\naway wins\nSEASON",
+    "typography_colour": "pink, blue, black, grey",
+    "transition_in": "dissolve",
+    "narration_relation": "direct_match",
+    "interpretation": "Visual proof that home advantage is persistent year after year rather than short-term variance."
+   },
+   {
+    "t_start": 61,
+    "t_end": 78,
+    "observed": "The chart highlights the 2020/21 season with a vertical purple band and circle indicator showing where the blue line (away wins) crosses above the pink line (home wins).",
+    "asset_type": "chart",
+    "motion": "animated",
+    "motion_detail": "A black pointer line draws in and points directly to the intersection point; a shaded column highlights the 2020/21 season.",
+    "on_screen_text": "The One Season It Flipped\naway 40.3% - home 37.9%\n2020/21",
+    "typography_colour": "black, pink, blue, purple",
+    "transition_in": "cut",
+    "narration_relation": "direct_match",
+    "interpretation": "Identifies the sole historical anomaly (the COVID-19 empty stadiums season) as a crucial clue."
+   },
+   {
+    "t_start": 78,
+    "t_end": 96,
+    "observed": "The chart resets to display only the pink home win line along with a dashed blue downward sloping linear trend line across all 33 seasons.",
+    "asset_type": "chart",
+    "motion": "animated",
+    "motion_detail": "The dashed trend line draws horizontally from left to right across the data fluctuations.",
+    "on_screen_text": "Real, And Shrinking\nhome wins\ntrend",
+    "typography_colour": "pink, blue, black",
+    "transition_in": "cut",
+    "narration_relation": "direct_match",
+    "interpretation": "Demonstrates the macro trend that the home advantage effect has been gradually diminishing over time."
+   },
+   {
+    "t_start": 96,
+    "t_end": 107,
+    "observed": "Montage of archival football match footage: Fulham forward celebrating a goal, vintage retro football match with a goalkeeper making a save, and modern attacking sequence leading to a goal.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Quick edits between broadcast camera footage of goals and celebrations.",
+    "on_screen_text": "Footage: Pixabay Content License - Illustrative",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "complementary",
+    "interpretation": "Injects human emotion and athletic action into the data-heavy analysis."
+   },
+   {
+    "t_start": 107,
+    "t_end": 130,
+    "observed": "Framed video box inside a deep maroon background titled 'The Twelfth Man'. Inside the frame, Fulham forward celebrates in front of cheering home supporters.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Framed video plays slow motion celebrations and roaring stadium crowds while caption credit shows below.",
+    "on_screen_text": "The Twelfth Man\nFulham 5-0 Nottingham Forest, Craven Cottage (Fulham FC highlights)",
+    "typography_colour": "white, light pink",
+    "transition_in": "cut",
+    "narration_relation": "direct_match",
+    "interpretation": "Introduces the crowd hypothesis ('the twelfth man') and its intuitive appeal."
+   },
+   {
+    "t_start": 130,
+    "t_end": 147,
+    "observed": "Academic paper abstract card set against a dark green textured background. A key phrase in the abstract text is highlighted with a yellow marker bar.",
+    "asset_type": "document",
+    "motion": "animated",
+    "motion_detail": "A translucent yellow highlight rectangle slides across the text 'found no evidence to sustain either of their claims.'",
+    "on_screen_text": "JOURNAL OF SPORTS SCIENCES \u00b7 2008\nOn referee bias, crowd size, and home advantage in the English soccer Premiership\nJohnston\n[...] found no evidence to sustain either of their claims.",
+    "typography_colour": "black, dark grey, yellow highlight",
+    "transition_in": "cut",
+    "narration_relation": "direct_match",
+    "interpretation": "Presents peer-reviewed replication evidence debunking the crowd size theory."
+   },
+   {
+    "t_start": 147,
+    "t_end": 150,
+    "observed": "Split screen showing two football match clips played in completely empty stadiums behind closed doors during the 2020 pandemic lockdown.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Side-by-side video panels showing matches played in silent stadiums with empty bleachers.",
+    "on_screen_text": "An Experiment Nobody Designed\nLASK v Manchester United, behind closed doors, 2020 - 17 June 2020: every Premier League match behind closed doors (Wikipedia)",
+    "typography_colour": "white, pink",
+    "transition_in": "cut",
+    "narration_relation": "direct_match",
+    "interpretation": "Introduces the natural experiment of the COVID-19 pandemic matches without crowds."
+   },
+   {
+    "t_start": 150,
+    "t_end": 162,
+    "observed": "A maroon background displaying header text 'An Experiment Nobody Designed' and two side-by-side video clips of a football match played in an empty stadium. A small caption at the bottom reads 'LASK v Manchester United, behind closed doors, 2020 \u00b7 17 June 2020: every Premier League match behind closed doors (Wikipedia)'.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Static layout frame with embedded video footage playing inside two rectangular windows.",
+    "on_screen_text": "An Experiment Nobody Designed\nLASK v Manchester United, behind closed doors, 2020 \u00b7 17 June 2020: every Premier League match behind closed doors (Wikipedia)",
+    "typography_colour": "white and light grey",
+    "transition_in": "continuation from previous segment",
+    "narration_relation": "illustrative",
+    "interpretation": "Introduces the period of COVID-19 lockdown restrictions as an unprecedented natural experiment on fan presence."
+   },
+   {
+    "t_start": 162,
+    "t_end": 181,
+    "observed": "A dark teal background with title 'When The Stands Were Empty' and a 3D bar chart showing home win percentages: '33 seasons (12,704 matches)' at 45.6%, 'Summer 2020 (92 matches, no fans)' animating from 40.4% up to 46.7%, and '2020/21 (380, mostly no fans)' at 37.9%. Footnote credits football-data.co.uk and Wikipedia.",
+    "asset_type": "chart",
+    "motion": "animated",
+    "motion_detail": "Bars rise smoothly from the baseline, with numbers ticking upward to their final values.",
+    "on_screen_text": "When The Stands Were Empty\n45.6%\n33 seasons (12,704 matches)\n46.7%\nSummer 2020 (92 matches, no fans)\n37.9%\n2020/21 (380, mostly no fans)\nOur count \u00b7 football-data.co.uk \u00b7 closed-doors facts: Wikipedia, 2019\u201320 and 2020\u201321 Premier League",
+    "typography_colour": "white, light beige, bright pink, purple",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Compares home win percentages across pre-pandemic seasons, the summer 2020 restart, and the full 2020/21 season."
+   },
+   {
+    "t_start": 181,
+    "t_end": 194,
+    "observed": "A text title card on dark textured teal reading 'two samples. two answers.' with smaller subtext explaining the sample size difference between 92 matches and 380 matches and the partial return of fans.",
+    "asset_type": "text_card",
+    "motion": "static",
+    "motion_detail": "Still text card with subtle background texture.",
+    "on_screen_text": "two samples. two answers.\n92 matches vs 380 \u00b7 in 2020/21 some fans returned in low-risk areas from 2 December 2020 and for the final rounds in May 2021 (Wikipedia, 2020\u201321 Premier League)",
+    "typography_colour": "white and grey",
+    "transition_in": "fade",
+    "narration_relation": "direct",
+    "interpretation": "Emphasizes the conflicting conclusions drawn from different pandemic sample sizes."
+   },
+   {
+    "t_start": 194,
+    "t_end": 208,
+    "observed": "A white card showing an academic paper citation from 'SOCCER & SOCIETY \u00b7 2020' titled 'Home advantage in European soccer without crowd' by Jim\u00e9nez S\u00e1nchez and Lav\u00edn, with yellow highlight over 'no significant differences between playing with or without a crowd'.",
+    "asset_type": "document",
+    "motion": "animated",
+    "motion_detail": "Document appears centered; yellow highlight appears across the key sentence.",
+    "on_screen_text": "SOCCER & SOCIETY \u00b7 2020\nHome advantage in European soccer without crowd\nJim\u00e9nez S\u00e1nchez, Lav\u00edn\nThe sample is made up of eight football leagues (soccer) from Germany, Spain, Italy, England and Austria. The results show that there are no significant differences between playing with or without a crowd, except in the German and Spanish top leagues.\ndoi.org/10.1080/14660970.2020.1830067 \u00b7 abstract as retrieved from Crossref / OpenAlex",
+    "typography_colour": "dark grey, black, yellow highlight",
+    "transition_in": "slide up",
+    "narration_relation": "direct",
+    "interpretation": "Cites literature finding no significant difference in home advantage without crowds."
+   },
+   {
+    "t_start": 208,
+    "t_end": 218,
+    "observed": "A second academic paper card slides into view: 'SOCCER & SOCIETY \u00b7 2022' titled 'Home team's advantage reduced without crowd support after the COVID-19 outbreak' by Martins, Duarte, Barbosa, Souza, with yellow highlight on 'confirming a decrease in the probability of a home win'.",
+    "asset_type": "document",
+    "motion": "animated",
+    "motion_detail": "Paper transitions in from below over previous paper, yellow highlight applied dynamically.",
+    "on_screen_text": "SOCCER & SOCIETY \u00b7 2022\nHome team's advantage reduced without crowd support after the COVID-19 outbreak\nMartins, Duarte, Barbosa, Souza\nWe performed comparative hypothesis tests with eight of the world's top soccer leagues, confirming a decrease in the probability of a home win, greatly affecting the matches' outcomes.\ndoi.org/10.1080/14660970.2022.2088526 \u00b7 abstract as retrieved from Crossref / OpenAlex",
+    "typography_colour": "dark grey, black, yellow highlight",
+    "transition_in": "slide up",
+    "narration_relation": "direct",
+    "interpretation": "Cites conflicting study showing home advantage did drop across top soccer leagues."
+   },
+   {
+    "t_start": 218,
+    "t_end": 234,
+    "observed": "A third academic paper appears: 'JOURNAL OF SPORTS ECONOMICS \u00b7 2021' titled 'Does Crowd Support Drive the Home Advantage in Professional Football?' by Fischer and Haucap, highlighting 'reduced home advantage in the first division' and 'psychological reasons are of higher importance.'",
+    "asset_type": "document",
+    "motion": "animated",
+    "motion_detail": "Card slides over previous; two sections of text highlighted in yellow.",
+    "on_screen_text": "JOURNAL OF SPORTS ECONOMICS \u00b7 2021\nDoes Crowd Support Drive the Home Advantage in Professional Football?\nFischer, Haucap\nWe find that there is a reduced home advantage in the first division, whereas no change is observed in the second and third divisions. [...] We cannot find strong evidence for a change in referee behavior or teams' tactics as main impact channels of occupancy rates on the home advantage. Hence, we argue that psychological reasons are of higher importance.\ndoi.org/10.1177/15270025211026552 \u00b7 abstract as retrieved from Crossref",
+    "typography_colour": "dark grey, black, yellow highlight",
+    "transition_in": "slide up",
+    "narration_relation": "direct",
+    "interpretation": "Presents German league findings suggesting psychological mechanisms rather than tactical or referee changes."
+   },
+   {
+    "t_start": 234,
+    "t_end": 260,
+    "observed": "A 3D bar chart titled 'Yellow Cards Per Match' on dark teal. It plots pairs of Home (pink) and Away (blue) bars: 'Home (with fans)' 1.48 vs 'Away (with fans)' 1.82; 'Home (summer 2020)' 1.46 vs 'Away (summer 2020)' 1.42; 'Home (2020/21)' 1.42 vs 'Away (2020/21)' 1.45. Footnote cites football-data.co.uk.",
+    "asset_type": "chart",
+    "motion": "animated",
+    "motion_detail": "Bars animate vertically from 0 to their final values in sequence with value labels appearing atop them.",
+    "on_screen_text": "Yellow Cards Per Match\n1.48\nHome (with fans)\n1.82\nAway (with fans)\n1.46\nHome (summer 2020)\n1.42\nAway (summer 2020)\n1.42\nHome (2020/21)\n1.45\nAway (2020/21)\nOur count \u00b7 football-data.co.uk \u00b7 cards recorded from 2000-01 \u00b7 closed-doors facts: Wikipedia",
+    "typography_colour": "white, pink, light blue",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Demonstrates how the away card penalty disappeared or equalized when fans were removed."
+   },
+   {
+    "t_start": 260,
+    "t_end": 278,
+    "observed": "A fourth document appears on the screen: 'SSRN \u00b7 2020 (WORKING PAPER)' titled 'Home-Bias in Referee Decisions: Evidence from \"Ghost Matches\" During the COVID-19 Pandemic' by Endrich, Gesche, highlighting findings about pre-Covid referee bias reversing or reducing in ghost matches.",
+    "asset_type": "document",
+    "motion": "animated",
+    "motion_detail": "Paper slides onto the screen, text highlights sequentially in yellow.",
+    "on_screen_text": "SSRN \u00b7 2020 (WORKING PAPER)\nHome-Bias in Referee Decisions: Evidence from 'Ghost Matches' During the COVID-19 Pandemic\nEndrich, Gesche\nWe find that pre-Covid19 referees gave fewer fouls and yellow cards for the home team relative to the away team. These differences in fouls and cards changed during the ghost matches so that home teams were treated less favorably than before.\ndoi.org/10.2139/ssrn.3639500 \u00b7 abstract as retrieved from Crossref / OpenAlex",
+    "typography_colour": "dark grey, black, yellow highlight",
+    "transition_in": "slide up",
+    "narration_relation": "direct",
+    "interpretation": "Provides academic backing from Bundesliga ghost matches confirming referee bias attenuation."
+   },
+   {
+    "t_start": 278,
+    "t_end": 300,
+    "observed": "Maroon background with title 'A Card Gap Is Not Proof Of Bias' and two video panels showing Premier League footage: a referee discussing with players, issuing a red card to a player in blue and red stripes, followed by player protests and scuffles. Footnote reads 'Premier League match footage'.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Static split-screen layout containing playing broadcast clips of referee interactions and on-pitch altercations.",
+    "on_screen_text": "A Card Gap Is Not Proof Of Bias\nPremier League match footage",
+    "typography_colour": "white, light grey",
+    "transition_in": "cut",
+    "narration_relation": "counterpoint",
+    "interpretation": "Cautions the viewer that card gaps could reflect tactical choices or game state rather than purely referee bias."
+   },
+   {
+    "t_start": 300,
+    "t_end": 301,
+    "observed": "Plum background with header 'A Card Gap Is Not Proof Of Bias' and two split-screen rectangular frames showing Premier League match footage of players talking to a referee and players arguing.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Live action footage playing inside two static bordered boxes",
+    "on_screen_text": "A Card Gap Is Not Proof Of Bias\nPremier League match footage",
+    "typography_colour": "white and light grey",
+    "transition_in": "continuous from previous segment",
+    "narration_relation": "illustrative",
+    "interpretation": "Concludes discussion on yellow/red card bias before pivoting to goals data."
+   },
+   {
+    "t_start": 301,
+    "t_end": 319,
+    "observed": "Dark green textured background showing a bar chart titled 'Goals Per Match'. Two vertical bars: a pink bar labelled 'Home teams' showing '1.53' and a blue bar labelled 'Away teams' showing '1.17'. Small citation text at the bottom left.",
+    "asset_type": "chart",
+    "motion": "animated",
+    "motion_detail": "Bars rise upward and numbers '1.53' and '1.17' pop up above the bars",
+    "on_screen_text": "Goals Per Match\n1.53\n1.17\nHome teams Away teams\nOur count of 12,704 results \u00b7 The Times 2006 figure as quoted in Wikipedia, Home advantage",
+    "typography_colour": "white, pink, light blue",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Direct statistical visual proof illustrating home goal advantage over away teams."
+   },
+   {
+    "t_start": 319,
+    "t_end": 349,
+    "observed": "Off-white textured background featuring a scatter plot titled 'The Home Boost, Club By Club'. Horizontal axis: 'Points per match at home' (1.00 to 2.50); vertical axis: 'Points per match away' (0.75 to 2.00). Data points representing Premier League clubs (Newcastle, Crystal Palace, Liverpool, Arsenal, Man United, Chelsea, Man City, Tottenham, Blackburn, Everton, West Ham, Fulham, Aston Villa, Leicester, Southampton, Sunderland) and a 'League average' star appear sequentially.",
+    "asset_type": "chart",
+    "motion": "animated",
+    "motion_detail": "Points and labels fade and pop in across the grid; grid lines gently adjust scale",
+    "on_screen_text": "The Home Boost, Club By Club\nPoints per match away\nPoints per match at home\nNewcastle, Crystal Palace, League average, Man United, Arsenal, Liverpool, Chelsea, Man City, Tottenham, Blackburn, Aston Villa, Leicester, Everton, West Ham, Fulham, Southampton, Sunderland",
+    "typography_colour": "black, dark grey, blue, pink",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Demonstrates team-level variance in home boost, highlighting Newcastle as high boost and Crystal Palace as minimal boost."
+   },
+   {
+    "t_start": 349,
+    "t_end": 366,
+    "observed": "Off-white textured card with centered text asking 'why does one club get more?' with italicized subtext beneath: 'the crowd, the stadium, or just the squads? Our data cannot say.'",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Text gently pulses and fades in with slight camera drift",
+    "on_screen_text": "why does one club get more?\nthe crowd, the stadium, or just the squads? Our data cannot say.",
+    "typography_colour": "black, dark grey",
+    "transition_in": "fade",
+    "narration_relation": "direct",
+    "interpretation": "Acknowledges causal ambiguity and empirical limitations transparently."
+   },
+   {
+    "t_start": 366,
+    "t_end": 387,
+    "observed": "Dark purple background displaying two video boxes showing highlights from the Bolivia 6\u20131 Argentina match in La Paz (2009). Header reads 'Bolivia 6\u20131 Argentina'. Small caption at the bottom right explains the altitude and date.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Archival television match footage playing within side-by-side panels",
+    "on_screen_text": "Bolivia 6\u20131 Argentina\nBolivia 6-1 Argentina, La Paz, 1 April 2009; 3,600 m above sea level (Wikipedia, Home advantage)",
+    "typography_colour": "white, light grey",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Presents an extreme case study of extreme home advantage caused by physical environmental factors (altitude)."
+   },
+   {
+    "t_start": 387,
+    "t_end": 402,
+    "observed": "Dark purple screen titled 'Hard To Measure' with a single central video frame showing behind-closed-doors match footage from LASK vs Manchester United (2020) in an empty stadium.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Broadcast soccer footage playing in a frame",
+    "on_screen_text": "Hard To Measure\nLASK v Manchester United, behind closed doors, 2020",
+    "typography_colour": "white, light grey",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Examines the difficulty of separating crowd influence from travel, venue familiarity, and other confounding variables."
+   },
+   {
+    "t_start": 402,
+    "t_end": 427,
+    "observed": "Dark green chalkboard texture background with prominent white serif text: 'it is real. it is shrinking. and people are part of it.' Underneath, small text cites home vs away win rates across 33 seasons.",
+    "asset_type": "text_card",
+    "motion": "static",
+    "motion_detail": "Static text card with subtle background grain texture",
+    "on_screen_text": "it is real. it is shrinking. and people are part of it.\nhome 45.6% \u00b7 away 28.8% \u00b7 32 of 33 seasons \u00b7 studies disagree on the crowd's share",
+    "typography_colour": "white, light grey",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Summarizes key findings of the home advantage investigation."
+   },
+   {
+    "t_start": 427,
+    "t_end": 442,
+    "observed": "Cream/off-white background with centered serif typography: 'not gone. just no longer a guarantee.'",
+    "asset_type": "text_card",
+    "motion": "static",
+    "motion_detail": "Static minimalist graphic presentation",
+    "on_screen_text": "not gone. just no longer a guarantee.",
+    "typography_colour": "black",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Refines the central conclusion regarding the modern state of home advantage."
+   },
+   {
+    "t_start": 442,
+    "t_end": 450,
+    "observed": "Deep purple background titled 'First Leg, Or Second?' with a central framed video clip showing a Fulham match goal celebration.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Soccer goal and celebration sequence playing inside rectangular frame",
+    "on_screen_text": "First Leg, Or Second?\nFulham 5-0 Nottingham Forest, Craven Cottage (Fulham FC highlights)",
+    "typography_colour": "white, light grey",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Introduces the final nuance regarding two-legged knockout tournament ties."
+   },
+   {
+    "t_start": 450.0,
+    "t_end": 457.0,
+    "observed": "A framed soccer match highlight clip is displayed against a solid maroon background. At the top, the title text reads 'First Leg, Or Second?'. In the bottom right corner, smaller attribution text states 'Fulham 5-0 Nottingham Forest, Craven Cottage (Fulham FC highlights)'. The video inset shows Fulham midfielder Tom Cairney celebrating with arms wide open, smiling toward the crowd.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Slow-motion video of Tom Cairney celebrating plays inside the central frame while the background frame and typography remain static.",
+    "on_screen_text": "First Leg, Or Second?\nFulham 5-0 Nottingham Forest, Craven Cottage (Fulham FC highlights)",
+    "typography_colour": "White",
+    "transition_in": "none",
+    "narration_relation": "illustrative",
+    "interpretation": "Poses the central discussion question to the viewer while presenting visual footage from a match referenced in the analysis."
+   },
+   {
+    "t_start": 457.0,
+    "t_end": 458.0,
+    "observed": "A quick visual cut to black as the video concludes.",
+    "asset_type": "other",
+    "motion": "static",
+    "motion_detail": "Fade or direct cut to solid black.",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "none",
+    "interpretation": "Video termination."
+   }
+  ],
+  "audio_timeline": [
+   {
+    "t_start": 0,
+    "t_end": 15,
+    "narration_delivery": "Clear, measured British English narration with steady cadence.",
+    "music": "Gentle, ambient background synth pads playing softly underneath narration.",
+    "sound_effects": "Subtle digital whoosh / click when the line graphs animate.",
+    "intensity_change": "Steady and calm.",
+    "pause": "none",
+    "observed": "Narrator states the overall statistics for home wins and away wins since the 1993/94 season.",
+    "interpretation": "Establishes a documentary/educational authority tone."
+   },
+   {
+    "t_start": 15,
+    "t_end": 32,
+    "narration_delivery": "Rhythmic delivery emphasizing parallel phrasing ('Same league, same rules...').",
+    "music": "Continues with minimal rhythmic keyboard pulses.",
+    "sound_effects": "Subtle popping/ticking sounds as icons illuminate.",
+    "intensity_change": "slight build-up",
+    "pause": "Brief pause between rhetorical question and explanation.",
+    "observed": "Narrator highlights the symmetry of the league conditions compared against the asymmetrical results.",
+    "interpretation": "Emphasizes the paradox to stimulate viewer curiosity."
+   },
+   {
+    "t_start": 32,
+    "t_end": 46,
+    "narration_delivery": "Deliberate and structured enunciation outlining the four candidate hypotheses.",
+    "music": "Soft ambient synth background.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "neutral",
+    "pause": "Brief pause after listing each suspect.",
+    "observed": "Narrator lists crowd, referee, travel, and pitch.",
+    "interpretation": "Clear conceptual signposting for the video's analytical methodology."
+   },
+   {
+    "t_start": 46,
+    "t_end": 78,
+    "narration_delivery": "Expository and engaging, posing and answering 'Is it real, or just luck?'.",
+    "music": "Minimalist repeating electronic melodic loop.",
+    "sound_effects": "Faint marker or line-drawing sound as the chart traces.",
+    "intensity_change": "steady",
+    "pause": "none",
+    "observed": "Narrator explains that home wins beat away wins in 32 of 33 seasons, then highlights the single exception.",
+    "interpretation": "Builds convincing empirical backing before highlighting the key outlier."
+   },
+   {
+    "t_start": 78,
+    "t_end": 107,
+    "narration_delivery": "Slightly more dynamic tempo as the trend and historical perspective are summarized.",
+    "music": "Percussive beats subtly join the ambient track.",
+    "sound_effects": "Whoosh on rapid cuts during footage montage.",
+    "intensity_change": "moderate rise",
+    "pause": "none",
+    "observed": "Narrator explains the downward trend over a century, transitioning to live footage.",
+    "interpretation": "Creates momentum moving from macro statistics into specific causal mechanisms."
+   },
+   {
+    "t_start": 107,
+    "t_end": 130,
+    "narration_delivery": "Storytelling tone describing crowd dynamics and the Ryan Boyko study.",
+    "music": "Quiet rhythmic pulse continuing under crowd sounds.",
+    "sound_effects": "Muffled stadium cheering noise mixed in behind narration.",
+    "intensity_change": "slight dip to focused academic tone",
+    "pause": "none",
+    "observed": "Narrator explains the Harvard researcher's finding on crowd size adding a tenth of a goal.",
+    "interpretation": "Presents a credible claim before introducing counter-evidence."
+   },
+   {
+    "t_start": 130,
+    "t_end": 150,
+    "narration_delivery": "Crisp transition into skepticism ('But... a replication... found no evidence').",
+    "music": "Low bass note swells as the prompt hits 2020.",
+    "sound_effects": "Marker highlight sound effect on the paper abstract.",
+    "intensity_change": "dramatic drop into anticipation at 'Then 2020 happened'",
+    "pause": "Pause right before 'Then 2020 happened.'",
+    "observed": "Narrator reveals that subsequent studies debunked the crowd size theory, setting up the pandemic test.",
+    "interpretation": "Effective cliffhanger setup utilizing historical lockdown as an unintentional natural experiment."
+   },
+   {
+    "t_start": 150,
+    "t_end": 181,
+    "narration_delivery": "Clear, measured British male voice explaining the restart conditions and win percentages.",
+    "music": "Subtle, ambient electronic synth texture playing softly in the background.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "steady",
+    "pause": "Brief pauses between sentences",
+    "observed": "Narrator states: 'When the league restarted on the 17th of June, every match was played behind closed doors... Here is what our results say. In the 92 matches after the restart, home teams won 46.7%...'",
+    "interpretation": "Lays out the statistical data objectively."
+   },
+   {
+    "t_start": 181,
+    "t_end": 194,
+    "narration_delivery": "Analytical, slightly cautionary tone highlighting sample size limitations.",
+    "music": "Low ambient synth drone continues.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "steady",
+    "pause": "none",
+    "observed": "Narrator says: 'Be careful with both numbers. 92 matches is a small sample, and 2020/21 had some fans back in December... One season cannot settle it.'",
+    "interpretation": "Nuances the statistical claims."
+   },
+   {
+    "t_start": 194,
+    "t_end": 234,
+    "narration_delivery": "A secondary voiceover (clear British male) reading literature review findings, followed by primary narrator.",
+    "music": "Gentle pulsating ambient synth pad.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "steady",
+    "pause": "Short pause between papers",
+    "observed": "Voiceover reads summaries of published papers: 'Researchers who studied eight leagues from five countries... found no significant difference... A different team... did find a decrease... In Germany, the home advantage fell in the Bundesliga...'",
+    "interpretation": "Surveys conflicting published peer-reviewed studies."
+   },
+   {
+    "t_start": 234,
+    "t_end": 260,
+    "narration_delivery": "Primary narrator returns to explain yellow card statistics.",
+    "music": "Ambient melodic synth background.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "steady",
+    "pause": "none",
+    "observed": "Narrator states: 'That leaves the referee. In normal matches since 2001, the home team picked up 1.48 yellow cards a match and the away team 1.82... The gap closes.'",
+    "interpretation": "Shifts focus to referee behavior as the primary explanatory mechanism."
+   },
+   {
+    "t_start": 260,
+    "t_end": 278,
+    "narration_delivery": "Secondary voiceover reads working paper findings on ghost matches.",
+    "music": "Continuous low synth texture.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "steady",
+    "pause": "none",
+    "observed": "Voiceover details: 'A study of the Bundesliga's ghost matches found the same pattern... home teams were treated less favorably than before.'",
+    "interpretation": "Validates the card distribution shift with academic literature."
+   },
+   {
+    "t_start": 278,
+    "t_end": 300,
+    "narration_delivery": "Primary narrator gives a skeptical, methodical critique of card gap interpretation.",
+    "music": "Soft ambient background score continues.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "steady",
+    "pause": "Short pause before final sentence",
+    "observed": "Narrator states: 'A card gap alone does not prove bias. Away teams might simply foul more or chase games more desperately when they are behind...'",
+    "interpretation": "Maintains scientific rigor by distinguishing correlation from causation."
+   },
+   {
+    "t_start": 300,
+    "t_end": 319,
+    "narration_delivery": "Measured, clear British male voiceover with gentle, explanatory cadence.",
+    "music": "Muted, subtle electronic synth pulse underscoring statistical narration.",
+    "sound_effects": "Subtle UI whoosh/click sound on graph element reveals.",
+    "intensity_change": "Steady and calm.",
+    "pause": "none",
+    "observed": "Narrator states: 'So, this one is open. How big is the edge in goals? Home teams averaged 1.53 goals a match. Away teams, 1.17. That is about 31% more. A 2006 study by The Times, quoted on Wikipedia, put it at 37%.'",
+    "interpretation": "Establishes quantitative baseline for home goal superiority."
+   },
+   {
+    "t_start": 319,
+    "t_end": 349,
+    "narration_delivery": "Engaged, analytical presentation highlighting specific contrast points.",
+    "music": "Consistent minimalist rhythmic background music.",
+    "sound_effects": "Gentle pops/clicks as club points are plotted.",
+    "intensity_change": "Moderate curiosity.",
+    "pause": "none",
+    "observed": "Narrator states: 'It is not the same for every club. Across all those seasons, the average team took 1.62 points a home match, and 1.12 away. Newcastle, with 593 home matches in the data, took 1.75 at home, and 1.05 away. Crystal Palace, with 306, took 1.21 and 1.1. Barely any gap at all.'",
+    "interpretation": "Demonstrates club-specific variance to avoid overgeneralization."
+   },
+   {
+    "t_start": 349,
+    "t_end": 366,
+    "narration_delivery": "Reflective and candid tone.",
+    "music": "Music drops to a soft ambient hum.",
+    "sound_effects": "none",
+    "intensity_change": "Reflective drop in energy.",
+    "pause": "none",
+    "observed": "Narrator asks: 'Why would one club get a bigger boost than another? Nothing we found answers that. It could be the crowd, the stadium, or just the squads those clubs happen to have. Our data cannot say, and we would rather tell you that than guess.'",
+    "interpretation": "Builds trust with audience through intellectual honesty."
+   },
+   {
+    "t_start": 366,
+    "t_end": 387,
+    "narration_delivery": "Dramatic and energetic storytelling tone.",
+    "music": "Slightly tense low synthesized tone.",
+    "sound_effects": "Faint stadium crowd noise from archival match audio.",
+    "intensity_change": "Noticeable lift in narrative drama.",
+    "pause": "none",
+    "observed": "Narrator states: 'And for the extreme case, go up. La Paz sits at 3,600 m. On the 1st of April 2009, Bolivia beat Argentina, then ranked 6th in the world, 6 goals to 1. Argentina's heaviest defeat since 1958.'",
+    "interpretation": "Illustrates how extreme environmental factors amplify home edge."
+   },
+   {
+    "t_start": 387,
+    "t_end": 427,
+    "narration_delivery": "Analytical, measured, and summarizing delivery.",
+    "music": "Steady, contemplative synth ostinato.",
+    "sound_effects": "Faint ball striking sound in footage.",
+    "intensity_change": "Calm and focused.",
+    "pause": "none",
+    "observed": "Narrator explains: 'Altitude, travel, familiar surroundings, and the crowd, all stacked together... So why do home teams win so much? Because the edge is real. About 46% against 29%, in 32 of 33 seasons...'",
+    "interpretation": "Synthesizes multifactorial causes behind the data."
+   },
+   {
+    "t_start": 427,
+    "t_end": 450,
+    "narration_delivery": "Conclusive and authoritative closing remarks.",
+    "music": "Light melodic progression building towards segment wrap-up.",
+    "sound_effects": "none",
+    "intensity_change": "Gradual wind-down before introducing a final caveat.",
+    "pause": "none",
+    "observed": "Narrator states: 'What we cannot tell you is how much of the edge belongs to the crowd. One empty stadium season says a lot; 92 matches say almost nothing. Home advantage has not disappeared; it has just stopped being a guarantee. One last thing. In a two-legged tie, the team hosting the second leg gets the home advantage.'",
+    "interpretation": "Delivers measured, nuanced conclusion on home advantage in modern football."
+   },
+   {
+    "t_start": 450.0,
+    "t_end": 456.6,
+    "narration_delivery": "Engaging, conversational, British male voiceover asking a concluding audience engagement prompt.",
+    "music": "Soft, rhythmic background music with a calm drum beat and synthesizer chords.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "Steady and concluding.",
+    "pause": "none",
+    "observed": "Voiceover states: 'Given everything you have just seen, would you rather host the first leg, or the second? Tell us in the comments.'",
+    "interpretation": "Direct call to action to boost community engagement in the comments section."
+   },
+   {
+    "t_start": 456.6,
+    "t_end": 458.0,
+    "narration_delivery": "silent",
+    "music": "Music track fades out smoothly.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "fade out",
+    "pause": "final silence",
+    "observed": "Music plays briefly and fades out as the clip ends.",
+    "interpretation": "Audio outro."
+   }
+  ],
+  "story_structure": [
+   {
+    "stage": "setup",
+    "t_start": 0,
+    "t_end": 32,
+    "observed": "Presentation of historical Premier League data showing home teams winning 45.6% vs away teams winning 28.8% under identical competitive conditions.",
+    "interpretation": "Establishes the empirical puzzle that the video will solve."
+   },
+   {
+    "stage": "development",
+    "t_start": 32,
+    "t_end": 46,
+    "observed": "Identification of 'the usual suspects': crowd, referee, travel, and pitch.",
+    "interpretation": "Sets up the structured hypotheses to be systematically evaluated."
+   },
+   {
+    "stage": "evidence",
+    "t_start": 46,
+    "t_end": 107,
+    "observed": "Time series analysis of home vs. away win percentages across 33 seasons, showing consistency across 32 seasons, the 2020/21 inversion, and the downward secular trend.",
+    "interpretation": "Proves the phenomenon is statistically real, declining, and uniquely flipped during pandemic conditions."
+   },
+   {
+    "stage": "escalation",
+    "t_start": 107,
+    "t_end": 150,
+    "observed": "Investigation into the primary suspect (the crowd), citing Boyko's initial findings and Johnston's refutation, culminating in the 2020 lockdown natural experiment.",
+    "interpretation": "Deconstructs popular belief with conflicting academic literature, leading to the ultimate empirical test."
+   },
+   {
+    "stage": "evidence",
+    "t_start": 150,
+    "t_end": 194,
+    "observed": "Analysis of home win percentage during the 2020 restart and full 2020/21 season behind closed doors.",
+    "interpretation": "Testing whether crowd absence destroyed the home win advantage."
+   },
+   {
+    "stage": "evidence",
+    "t_start": 194,
+    "t_end": 234,
+    "observed": "Presentation of contradictory peer-reviewed academic papers across European football leagues.",
+    "interpretation": "Demonstrating that academic consensus is divided on whether home advantage disappeared."
+   },
+   {
+    "stage": "escalation",
+    "t_start": 234,
+    "t_end": 278,
+    "observed": "Deep dive into referee yellow card distributions before and during closed-door matches.",
+    "interpretation": "Isolating referee decision-making as a key variable influenced by crowd pressure."
+   },
+   {
+    "stage": "payoff",
+    "t_start": 278,
+    "t_end": 300,
+    "observed": "Critical examination of alternative explanations for card discrepancies (tactics, game state).",
+    "interpretation": "Concluding that simple disciplinary data cannot conclusively prove conscious referee bias."
+   },
+   {
+    "stage": "evidence",
+    "t_start": 300,
+    "t_end": 319,
+    "observed": "Presentation of average home vs away goals per match (1.53 vs 1.17).",
+    "interpretation": "Quantifying the home scoring premium."
+   },
+   {
+    "stage": "evidence",
+    "t_start": 319,
+    "t_end": 349,
+    "observed": "Scatter plot comparison of individual Premier League club records (e.g. Newcastle vs Crystal Palace).",
+    "interpretation": "Demonstrating that the home advantage varies significantly by club."
+   },
+   {
+    "stage": "escalation",
+    "t_start": 349,
+    "t_end": 387,
+    "observed": "Exploring physical and psychological mechanisms, highlighted by Bolivia's 6-1 victory over Argentina in high-altitude La Paz.",
+    "interpretation": "Using an extreme real-world scenario to showcase compound home environmental factors."
+   },
+   {
+    "stage": "payoff",
+    "t_start": 387,
+    "t_end": 442,
+    "observed": "Synthesized conclusions: home advantage exists across 32 of 33 seasons, is shrinking, driven by human elements, and no longer an absolute guarantee.",
+    "interpretation": "Resolving the core video premise with evidence-backed nuance."
+   },
+   {
+    "stage": "development",
+    "t_start": 442,
+    "t_end": 450,
+    "observed": "Introducing the specific tactical case of two-legged knockout ties.",
+    "interpretation": "Adding a practical tournament-level application of the concept."
+   },
+   {
+    "stage": "cta",
+    "t_start": 450.0,
+    "t_end": 458.0,
+    "observed": "The narrator asks the viewer whether they would prefer hosting the first or second leg based on the evidence presented, prompting comments.",
+    "interpretation": "Standard concluding prompt to drive audience participation and algorithm engagement."
+   }
+  ],
+  "specific_examples": [
+   {
+    "t": 0,
+    "claim": "Home teams won 45.6% of all Premier League matches between 1993/94 and the date of analysis.",
+    "evidence": "Source cited on screen: football-data.co.uk based on a sample of 12,704 results."
+   },
+   {
+    "t": 63,
+    "claim": "The 2020/21 season was the only Premier League season in 33 years where away teams won more often than home teams.",
+    "evidence": "Chart shows away wins at 40.3% and home wins at 37.9% for the 2020/21 season."
+   },
+   {
+    "t": 125,
+    "claim": "Ryan Boyko found that each additional 10,000 spectators added 0.1 goals to the home team's advantage.",
+    "evidence": "Cites a study analyzing 5,000 Premier League matches by former Harvard researcher Ryan Boyko."
+   },
+   {
+    "t": 133,
+    "claim": "A replication study in the Journal of Sports Sciences found no evidence for crowd size or referee bias.",
+    "evidence": "Displays DOI citation and highlighted abstract from Johnston (2008) in Journal of Sports Sciences."
+   },
+   {
+    "t": 165,
+    "claim": "In the 92 matches after restart, home teams won 46.7%",
+    "evidence": "Bar chart labeled 'Summer 2020 (92 matches, no fans)' shows 46.7%."
+   },
+   {
+    "t": 234,
+    "claim": "In normal matches since 2001, home teams received 1.48 yellow cards vs 1.82 away",
+    "evidence": "Chart displays '1.48' for Home (with fans) and '1.82' for Away (with fans)."
+   },
+   {
+    "t": 260,
+    "claim": "Ghost match study by Endrich and Gesche showed referees treated home teams less favorably than before",
+    "evidence": "Abstract screenshot from SSRN 2020 working paper highlighted on screen."
+   },
+   {
+    "t": 305,
+    "claim": "Home teams averaged 1.53 goals a match versus 1.17 for away teams.",
+    "evidence": "On-screen bar chart citing 12,704 results and The Times 2006 study."
+   },
+   {
+    "t": 334,
+    "claim": "Newcastle earned 1.75 points per home match vs 1.05 away over 593 matches.",
+    "evidence": "Plotted star and label on 'The Home Boost, Club By Club' scatter plot."
+   },
+   {
+    "t": 372,
+    "claim": "Bolivia defeated Argentina 6-1 in La Paz at 3,600 meters altitude.",
+    "evidence": "Archival television footage captioned with date (1 April 2009) and altitude."
+   },
+   {
+    "t": 450.5,
+    "claim": "The on-screen attribution cites the specific match shown in the clip.",
+    "evidence": "Text at the bottom right reads: 'Fulham 5-0 Nottingham Forest, Craven Cottage (Fulham FC highlights)'."
+   }
+  ],
+  "limitations": [
+   "Audio analysis is restricted to the excerpt between 02:30 and 05:00.",
+   "Audio and visual stream analysis is restricted to segment between 05:00 (300s) and 07:30 (450s).",
+   "Opening and ending segments are omitted per prompt instructions.",
+   "This is an isolated 8-second concluding segment of a longer video.",
+   "This segment cuts off at 02:30 just as the 2020 behind-closed-doors natural experiment is introduced, so conclusions regarding crowd influence are not fully revealed in this excerpt."
+  ],
+  "production_by_segment": [
+   {
+    "segment": [
+     0,
+     150
+    ],
+    "production": {
+     "editing_rhythm": {
+      "observed": "Long, deliberate graphic holds during data explanations (10 to 18 seconds per graphic sequence), with brisk 2-to-3-second montage cuts during live match footage transitions.",
+      "estimated_cuts_per_minute": 6,
+      "measured": false,
+      "counted_over": "00:00 to 02:30"
+     },
+     "recurring_visual_devices": [
+      {
+       "device": "Clean typographic title cards with italicized serif accents",
+       "example_timestamps": [
+        32,
+        46,
+        61,
+        78,
+        107,
+        147
+       ]
+      },
+      {
+       "device": "Line chart animation with color-coded series (pink for home, blue for away)",
+       "example_timestamps": [
+        46,
+        61,
+        78
+       ]
+      },
+      {
+       "device": "Academic paper abstract with sliding yellow highlighter annotation",
+       "example_timestamps": [
+        130
+       ]
+      }
+     ],
+     "graphic_design_language": {
+      "observed": "Editorial graphic design reminiscent of print publications like The Economist or Financial Times: muted cream and deep green backgrounds, refined serif headings, clean sans-serif data labels, and distinctive magenta/cyan-blue line accents."
+     },
+     "colour": {
+      "observed": "Deep forest green (#1A3A2F), warm beige/off-white (#F5F4EE), deep wine red (#3C1021), magenta/hot pink for home teams, bright azure blue for away teams, and neutral grey for draws."
+     },
+     "typography": {
+      "observed": "Elegant high-contrast serif font for titles and questions (e.g., Didone or Bodoni style, with italicized emphasis), paired with neutral humanist sans-serif for axis labels and body citations."
+     },
+     "visual_evidence_quality": {
+      "observed": "Exact match counts cited (12,704 matches from football-data.co.uk), season-by-season time series, and direct doi-linked peer-reviewed academic abstracts shown on screen.",
+      "interpretation": "High scholarly and journalistic credibility with fully transparent sourcing."
+     },
+     "techniques_worth_learning": [
+      {
+       "technique": "Annotated time-series highlighting",
+       "example_t": 61,
+       "interpretation": "Using a shaded vertical band and single pointer arrow to direct viewer attention instantly to an anomalous historical year."
+      },
+      {
+       "technique": "Yellow marker callout on scientific papers",
+       "example_t": 136,
+       "interpretation": "Directing the audience to read the crucial conclusion of dense academic text without cognitive overload."
+      }
+     ]
+    }
+   },
+   {
+    "segment": [
+     150,
+     300
+    ],
+    "production": {
+     "editing_rhythm": {
+      "observed": "Deliberate, medium-paced transitions (15-25 seconds per graphic slide or paper review), matching the expository essay cadence.",
+      "estimated_cuts_per_minute": 3.6,
+      "measured": false,
+      "counted_over": "150s to 300s (2.5 minutes)"
+     },
+     "recurring_visual_devices": [
+      {
+       "device": "Split-screen video panels over colored background with citation footer",
+       "example_timestamps": [
+        150,
+        278
+       ]
+      },
+      {
+       "device": "3D styled animated column bar charts",
+       "example_timestamps": [
+        162,
+        234
+       ]
+      },
+      {
+       "device": "White academic paper cards with dynamic yellow highlighter animation",
+       "example_timestamps": [
+        194,
+        208,
+        218,
+        260
+       ]
+      }
+     ],
+     "graphic_design_language": {
+      "observed": "Clean, editorial layout using serif titles, sans-serif body data, academic paper cards with DOI citations, and textured dark backgrounds (burgundy and dark teal)."
+     },
+     "colour": {
+      "observed": "Dark muted teal, rich maroon/burgundy, white text, magenta pink, soft cyan blue, and bright highlighter yellow."
+     },
+     "typography": {
+      "observed": "Serif typeface for main titles and paper headings; clean modern sans-serif for numbers, charts, and metadata citations."
+     },
+     "visual_evidence_quality": {
+      "observed": "High quality: specific empirical data with precise decimal figures, full DOI citations for papers, and contextual broadcast footage.",
+      "interpretation": "Constructs strong credibility and transparency by naming datasets and academic sources."
+     },
+     "techniques_worth_learning": [
+      {
+       "technique": "Layering academic paper cards with animated yellow highlighting",
+       "example_t": 194,
+       "interpretation": "Allows fast visual scanning of complex academic abstracts while keeping the viewer focused on key findings."
+      }
+     ]
+    }
+   },
+   {
+    "segment": [
+     300,
+     450
+    ],
+    "production": {
+     "editing_rhythm": {
+      "observed": "Paced and deliberate cuts lasting between 8 to 30 seconds per slide/asset card, synchronised with narrator's thematic shifts.",
+      "estimated_cuts_per_minute": 3.6,
+      "measured": false,
+      "counted_over": "300s to 450s (2.5 minutes)"
+     },
+     "recurring_visual_devices": [
+      {
+       "device": "Plum/purple background framing embedded video clips with white captions",
+       "example_timestamps": [
+        300,
+        366,
+        387,
+        442
+       ]
+      },
+      {
+       "device": "Full-screen textured cards with elegant serif typography and minimal accents",
+       "example_timestamps": [
+        301,
+        349,
+        402,
+        427
+       ]
+      },
+      {
+       "device": "Data charts with two-tone primary color coding (pink for home, blue for away)",
+       "example_timestamps": [
+        301,
+        319
+       ]
+      }
+     ],
+     "graphic_design_language": {
+      "observed": "Editorial, data-journalism aesthetic reminiscent of high-end sports publications: textured chalk/paper backgrounds, serif headlines, clear sans-serif labels, and constrained color palettes."
+     },
+     "colour": {
+      "observed": "Deep plum purple, dark forest green chalkboard, cream off-white, with accent highlights in vivid magenta-pink and cyan/cornflower blue."
+     },
+     "typography": {
+      "observed": "Classical high-contrast italic and roman serif for titles and thematic statements; clean geometric sans-serif for axis labels, numbers, and data citations."
+     },
+     "visual_evidence_quality": {
+      "observed": "Mix of rigorously plotted historical match datasets (with explicit citations to football-data.co.uk and Wikipedia/The Times) and licensed broadcast archival footage.",
+      "interpretation": "Balances statistical rigor with engaging visual case studies."
+     },
+     "techniques_worth_learning": [
+      {
+       "technique": "Direct admission of data boundaries ('Our data cannot say, and we would rather tell you that than guess')",
+       "example_t": 355,
+       "interpretation": "Bolsters intellectual credibility by stating explicitly what the dataset cannot explain."
+      },
+      {
+       "technique": "Color consistency across disparate chart types",
+       "example_t": 305,
+       "interpretation": "Retaining pink for home and blue for away across bar charts and scatter plots preserves cognitive ease for the viewer."
+      }
+     ]
+    }
+   },
+   {
+    "segment": [
+     450,
+     458
+    ],
+    "production": {
+     "editing_rhythm": {
+      "observed": "Single continuous shot framed on a background graphic, cutting to black at the end.",
+      "estimated_cuts_per_minute": 7.5,
+      "measured": false,
+      "counted_over": "450s-458s (8 seconds)"
+     },
+     "recurring_visual_devices": [
+      {
+       "device": "Framed footage inset over solid branded color background with serif headline",
+       "example_timestamps": [
+        450.0
+       ]
+      }
+     ],
+     "graphic_design_language": {
+      "observed": "Deep maroon background, centered framed landscape video window, elegant serif title at the top, small sans-serif attribution at bottom right."
+     },
+     "colour": {
+      "observed": "Maroon/plum background (#4B113B tone), white typography, vibrant green pitch in the inset video."
+     },
+     "typography": {
+      "observed": "Serif font with italics on key words ('First Leg, Or Second?'), small white sans-serif credit text."
+     },
+     "visual_evidence_quality": {
+      "observed": "Clear broadcast-quality footage clip, cleanly framed.",
+      "interpretation": "Maintains professional documentary/analytical aesthetic."
+     },
+     "techniques_worth_learning": [
+      {
+       "technique": "Open question call to action paired with celebratory footage",
+       "example_t": 450.5,
+       "interpretation": "Leaves the audience with an engaging question that directly builds on the whole video's analytical thesis."
+      }
+     ]
+    }
+   }
+  ],
+  "confidence_by_segment": [
+   {
+    "segment": [
+     0,
+     150
+    ],
+    "confidence": {
+     "visual": "high",
+     "audio": "high",
+     "notes": "Every chart label, spoken quote, and citation is legible and directly captured from the video clip."
+    }
+   },
+   {
+    "segment": [
+     150,
+     300
+    ],
+    "confidence": {
+     "visual": "high",
+     "audio": "high",
+     "notes": "All text and numbers transcribed directly from the high-resolution graphics and narration."
+    }
+   },
+   {
+    "segment": [
+     300,
+     450
+    ],
+    "confidence": {
+     "visual": "high",
+     "audio": "high",
+     "notes": "All graphics, text cards, and narration were clearly legible and fully audible throughout the 150-second segment."
+    }
+   },
+   {
+    "segment": [
+     450,
+     458
+    ],
+    "confidence": {
+     "visual": "high",
+     "audio": "high",
+     "notes": "Clear visual framing, precise text transcription, and clear spoken English dialogue."
+    }
+   }
+  ]
+ },
+ "raw_segments": [
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "finish_reason": "STOP",
+   "response_text": "{\n \"video\": {\n  \"title_as_shown\": \"NOT OBSERVED\",\n  \"duration_seconds_perceived\": 150,\n  \"language\": \"en\"\n },\n \"opening\": {\n  \"first_visual\": {\n   \"t\": 0,\n   \"observed\": \"A deep green screen featuring a cutout photograph of seven Fulham football players in white jerseys celebrating, beside an animating white callout line and percentage number.\"\n  },\n  \"first_spoken_line\": {\n   \"t\": 0,\n   \"quote\": \"That is how often the home team won across all 12,704 Premier League matches since the 1993-94 season.\"\n  },\n  \"first_major_edit_or_transition\": {\n   \"t\": 15,\n   \"observed\": \"Cut from the dark green photograph background to an off-white slide showing an infographic titled 'Who Wins A Premier League Match?'\"\n  },\n  \"hook_mechanism\": {\n   \"observed\": \"Presents a stark statistical disparity (45.6% home wins vs. 28.8% away wins across thousands of matches) using animated graphic lines pointing to celebrating players.\",\n   \"interpretation\": \"Establishes a quantitative mystery immediately: why does playing at home grant such an enormous competitive advantage?\"\n  },\n  \"promise_to_viewer\": {\n   \"interpretation\": \"The video promises to rigorously test each common theory behind home advantage (crowd, referee, travel, pitch) against empirical match data since 1993.\"\n  }\n },\n \"visual_timeline\": [\n  {\n   \"t_start\": 0,\n   \"t_end\": 15,\n   \"observed\": \"Dark green background showing cutout Fulham players. Callout lines and numbers animate onto the screen showing home win rate (45.6%) and away win rate (28.8%). Small source text appears at the bottom left.\",\n   \"asset_type\": \"diagram\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"White indicator lines trace across the screen and numbers tick up and settle at 45.6% and 28.8%.\",\n   \"on_screen_text\": \"45.6% (home wins, every Premier League match since 1993/94)\\n28.8% (away wins)\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"none\",\n   \"narration_relation\": \"direct_match\",\n   \"interpretation\": \"Introduces the central statistical premise of home team dominance.\"\n  },\n  {\n   \"t_start\": 15,\n   \"t_end\": 31,\n   \"observed\": \"Grid of 100 stick figure human icons filling progressively from top to bottom on a light cream background: 46 pink icons, 25 grey icons, and 29 blue icons.\",\n   \"asset_type\": \"diagram\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Icons colorize row by row with corresponding labels and percentages appearing on the right.\",\n   \"on_screen_text\": \"Who Wins A Premier League Match?\\n46 (home wins - 45.6%)\\n25 (draws - 25.6%)\\n29 (away wins - 28.8%)\",\n   \"typography_colour\": \"pink, grey, blue, black\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct_match\",\n   \"interpretation\": \"Translates abstract percentage points into an intuitive 100-match sample representation.\"\n  },\n  {\n   \"t_start\": 31,\n   \"t_end\": 46,\n   \"observed\": \"Minimalist text slide on beige background posing the core question, followed by an enumerated list of hypotheses in smaller font below.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Heading fades in, followed by secondary subtitle text appearing below.\",\n   \"on_screen_text\": \"why does home advantage exist?\\nthe usual suspects: the crowd - the referee - the travel - the pitch. We test them against every result since 1993.\",\n   \"typography_colour\": \"black, dark grey\",\n   \"transition_in\": \"dissolve\",\n   \"narration_relation\": \"direct_match\",\n   \"interpretation\": \"Frames the research agenda and roadmap for the rest of the video essay.\"\n  },\n  {\n   \"t_start\": 46,\n   \"t_end\": 61,\n   \"observed\": \"A two-line graph plotting Premier League seasons on the x-axis (1993/94 to 2025/26) against percentage on the y-axis (20% to 50%). Pink line depicts home wins; blue line depicts away wins.\",\n   \"asset_type\": \"chart\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"The pink and blue lines animate across the chart from left to right season by season.\",\n   \"on_screen_text\": \"Real, Or Just Luck?\\nhome wins\\naway wins\\nSEASON\",\n   \"typography_colour\": \"pink, blue, black, grey\",\n   \"transition_in\": \"dissolve\",\n   \"narration_relation\": \"direct_match\",\n   \"interpretation\": \"Visual proof that home advantage is persistent year after year rather than short-term variance.\"\n  },\n  {\n   \"t_start\": 61,\n   \"t_end\": 78,\n   \"observed\": \"The chart highlights the 2020/21 season with a vertical purple band and circle indicator showing where the blue line (away wins) crosses above the pink line (home wins).\",\n   \"asset_type\": \"chart\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"A black pointer line draws in and points directly to the intersection point; a shaded column highlights the 2020/21 season.\",\n   \"on_screen_text\": \"The One Season It Flipped\\naway 40.3% - home 37.9%\\n2020/21\",\n   \"typography_colour\": \"black, pink, blue, purple\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct_match\",\n   \"interpretation\": \"Identifies the sole historical anomaly (the COVID-19 empty stadiums season) as a crucial clue.\"\n  },\n  {\n   \"t_start\": 78,\n   \"t_end\": 96,\n   \"observed\": \"The chart resets to display only the pink home win line along with a dashed blue downward sloping linear trend line across all 33 seasons.\",\n   \"asset_type\": \"chart\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"The dashed trend line draws horizontally from left to right across the data fluctuations.\",\n   \"on_screen_text\": \"Real, And Shrinking\\nhome wins\\ntrend\",\n   \"typography_colour\": \"pink, blue, black\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct_match\",\n   \"interpretation\": \"Demonstrates the macro trend that the home advantage effect has been gradually diminishing over time.\"\n  },\n  {\n   \"t_start\": 96,\n   \"t_end\": 107,\n   \"observed\": \"Montage of archival football match footage: Fulham forward celebrating a goal, vintage retro football match with a goalkeeper making a save, and modern attacking sequence leading to a goal.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Quick edits between broadcast camera footage of goals and celebrations.\",\n   \"on_screen_text\": \"Footage: Pixabay Content License - Illustrative\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"complementary\",\n   \"interpretation\": \"Injects human emotion and athletic action into the data-heavy analysis.\"\n  },\n  {\n   \"t_start\": 107,\n   \"t_end\": 130,\n   \"observed\": \"Framed video box inside a deep maroon background titled 'The Twelfth Man'. Inside the frame, Fulham forward celebrates in front of cheering home supporters.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Framed video plays slow motion celebrations and roaring stadium crowds while caption credit shows below.\",\n   \"on_screen_text\": \"The Twelfth Man\\nFulham 5-0 Nottingham Forest, Craven Cottage (Fulham FC highlights)\",\n   \"typography_colour\": \"white, light pink\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct_match\",\n   \"interpretation\": \"Introduces the crowd hypothesis ('the twelfth man') and its intuitive appeal.\"\n  },\n  {\n   \"t_start\": 130,\n   \"t_end\": 147,\n   \"observed\": \"Academic paper abstract card set against a dark green textured background. A key phrase in the abstract text is highlighted with a yellow marker bar.\",\n   \"asset_type\": \"document\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"A translucent yellow highlight rectangle slides across the text 'found no evidence to sustain either of their claims.'\",\n   \"on_screen_text\": \"JOURNAL OF SPORTS SCIENCES \u00b7 2008\\nOn referee bias, crowd size, and home advantage in the English soccer Premiership\\nJohnston\\n[...] found no evidence to sustain either of their claims.\",\n   \"typography_colour\": \"black, dark grey, yellow highlight\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct_match\",\n   \"interpretation\": \"Presents peer-reviewed replication evidence debunking the crowd size theory.\"\n  },\n  {\n   \"t_start\": 147,\n   \"t_end\": 150,\n   \"observed\": \"Split screen showing two football match clips played in completely empty stadiums behind closed doors during the 2020 pandemic lockdown.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Side-by-side video panels showing matches played in silent stadiums with empty bleachers.\",\n   \"on_screen_text\": \"An Experiment Nobody Designed\\nLASK v Manchester United, behind closed doors, 2020 - 17 June 2020: every Premier League match behind closed doors (Wikipedia)\",\n   \"typography_colour\": \"white, pink\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct_match\",\n   \"interpretation\": \"Introduces the natural experiment of the COVID-19 pandemic matches without crowds.\"\n  }\n ],\n \"audio_timeline\": [\n  {\n   \"t_start\": 0,\n   \"t_end\": 15,\n   \"narration_delivery\": \"Clear, measured British English narration with steady cadence.\",\n   \"music\": \"Gentle, ambient background synth pads playing softly underneath narration.\",\n   \"sound_effects\": \"Subtle digital whoosh / click when the line graphs animate.\",\n   \"intensity_change\": \"Steady and calm.\",\n   \"pause\": \"none\",\n   \"observed\": \"Narrator states the overall statistics for home wins and away wins since the 1993/94 season.\",\n   \"interpretation\": \"Establishes a documentary/educational authority tone.\"\n  },\n  {\n   \"t_start\": 15,\n   \"t_end\": 32,\n   \"narration_delivery\": \"Rhythmic delivery emphasizing parallel phrasing ('Same league, same rules...').\",\n   \"music\": \"Continues with minimal rhythmic keyboard pulses.\",\n   \"sound_effects\": \"Subtle popping/ticking sounds as icons illuminate.\",\n   \"intensity_change\": \"slight build-up\",\n   \"pause\": \"Brief pause between rhetorical question and explanation.\",\n   \"observed\": \"Narrator highlights the symmetry of the league conditions compared against the asymmetrical results.\",\n   \"interpretation\": \"Emphasizes the paradox to stimulate viewer curiosity.\"\n  },\n  {\n   \"t_start\": 32,\n   \"t_end\": 46,\n   \"narration_delivery\": \"Deliberate and structured enunciation outlining the four candidate hypotheses.\",\n   \"music\": \"Soft ambient synth background.\",\n   \"sound_effects\": \"NOT OBSERVED\",\n   \"intensity_change\": \"neutral\",\n   \"pause\": \"Brief pause after listing each suspect.\",\n   \"observed\": \"Narrator lists crowd, referee, travel, and pitch.\",\n   \"interpretation\": \"Clear conceptual signposting for the video's analytical methodology.\"\n  },\n  {\n   \"t_start\": 46,\n   \"t_end\": 78,\n   \"narration_delivery\": \"Expository and engaging, posing and answering 'Is it real, or just luck?'.\",\n   \"music\": \"Minimalist repeating electronic melodic loop.\",\n   \"sound_effects\": \"Faint marker or line-drawing sound as the chart traces.\",\n   \"intensity_change\": \"steady\",\n   \"pause\": \"none\",\n   \"observed\": \"Narrator explains that home wins beat away wins in 32 of 33 seasons, then highlights the single exception.\",\n   \"interpretation\": \"Builds convincing empirical backing before highlighting the key outlier.\"\n  },\n  {\n   \"t_start\": 78,\n   \"t_end\": 107,\n   \"narration_delivery\": \"Slightly more dynamic tempo as the trend and historical perspective are summarized.\",\n   \"music\": \"Percussive beats subtly join the ambient track.\",\n   \"sound_effects\": \"Whoosh on rapid cuts during footage montage.\",\n   \"intensity_change\": \"moderate rise\",\n   \"pause\": \"none\",\n   \"observed\": \"Narrator explains the downward trend over a century, transitioning to live footage.\",\n   \"interpretation\": \"Creates momentum moving from macro statistics into specific causal mechanisms.\"\n  },\n  {\n   \"t_start\": 107,\n   \"t_end\": 130,\n   \"narration_delivery\": \"Storytelling tone describing crowd dynamics and the Ryan Boyko study.\",\n   \"music\": \"Quiet rhythmic pulse continuing under crowd sounds.\",\n   \"sound_effects\": \"Muffled stadium cheering noise mixed in behind narration.\",\n   \"intensity_change\": \"slight dip to focused academic tone\",\n   \"pause\": \"none\",\n   \"observed\": \"Narrator explains the Harvard researcher's finding on crowd size adding a tenth of a goal.\",\n   \"interpretation\": \"Presents a credible claim before introducing counter-evidence.\"\n  },\n  {\n   \"t_start\": 130,\n   \"t_end\": 150,\n   \"narration_delivery\": \"Crisp transition into skepticism ('But... a replication... found no evidence').\",\n   \"music\": \"Low bass note swells as the prompt hits 2020.\",\n   \"sound_effects\": \"Marker highlight sound effect on the paper abstract.\",\n   \"intensity_change\": \"dramatic drop into anticipation at 'Then 2020 happened'\",\n   \"pause\": \"Pause right before 'Then 2020 happened.'\",\n   \"observed\": \"Narrator reveals that subsequent studies debunked the crowd size theory, setting up the pandemic test.\",\n   \"interpretation\": \"Effective cliffhanger setup utilizing historical lockdown as an unintentional natural experiment.\"\n  }\n ],\n \"story_structure\": [\n  {\n   \"stage\": \"setup\",\n   \"t_start\": 0,\n   \"t_end\": 32,\n   \"observed\": \"Presentation of historical Premier League data showing home teams winning 45.6% vs away teams winning 28.8% under identical competitive conditions.\",\n   \"interpretation\": \"Establishes the empirical puzzle that the video will solve.\"\n  },\n  {\n   \"stage\": \"development\",\n   \"t_start\": 32,\n   \"t_end\": 46,\n   \"observed\": \"Identification of 'the usual suspects': crowd, referee, travel, and pitch.\",\n   \"interpretation\": \"Sets up the structured hypotheses to be systematically evaluated.\"\n  },\n  {\n   \"stage\": \"evidence\",\n   \"t_start\": 46,\n   \"t_end\": 107,\n   \"observed\": \"Time series analysis of home vs. away win percentages across 33 seasons, showing consistency across 32 seasons, the 2020/21 inversion, and the downward secular trend.\",\n   \"interpretation\": \"Proves the phenomenon is statistically real, declining, and uniquely flipped during pandemic conditions.\"\n  },\n  {\n   \"stage\": \"escalation\",\n   \"t_start\": 107,\n   \"t_end\": 150,\n   \"observed\": \"Investigation into the primary suspect (the crowd), citing Boyko's initial findings and Johnston's refutation, culminating in the 2020 lockdown natural experiment.\",\n   \"interpretation\": \"Deconstructs popular belief with conflicting academic literature, leading to the ultimate empirical test.\"\n  }\n ],\n \"production\": {\n  \"editing_rhythm\": {\n   \"observed\": \"Long, deliberate graphic holds during data explanations (10 to 18 seconds per graphic sequence), with brisk 2-to-3-second montage cuts during live match footage transitions.\",\n   \"estimated_cuts_per_minute\": 6,\n   \"measured\": false,\n   \"counted_over\": \"00:00 to 02:30\"\n  },\n  \"recurring_visual_devices\": [\n   {\n    \"device\": \"Clean typographic title cards with italicized serif accents\",\n    \"example_timestamps\": [\n     32,\n     46,\n     61,\n     78,\n     107,\n     147\n    ]\n   },\n   {\n    \"device\": \"Line chart animation with color-coded series (pink for home, blue for away)\",\n    \"example_timestamps\": [\n     46,\n     61,\n     78\n    ]\n   },\n   {\n    \"device\": \"Academic paper abstract with sliding yellow highlighter annotation\",\n    \"example_timestamps\": [\n     130\n    ]\n   }\n  ],\n  \"graphic_design_language\": {\n   \"observed\": \"Editorial graphic design reminiscent of print publications like The Economist or Financial Times: muted cream and deep green backgrounds, refined serif headings, clean sans-serif data labels, and distinctive magenta/cyan-blue line accents.\"\n  },\n  \"colour\": {\n   \"observed\": \"Deep forest green (#1A3A2F), warm beige/off-white (#F5F4EE), deep wine red (#3C1021), magenta/hot pink for home teams, bright azure blue for away teams, and neutral grey for draws.\"\n  },\n  \"typography\": {\n   \"observed\": \"Elegant high-contrast serif font for titles and questions (e.g., Didone or Bodoni style, with italicized emphasis), paired with neutral humanist sans-serif for axis labels and body citations.\"\n  },\n  \"visual_evidence_quality\": {\n   \"observed\": \"Exact match counts cited (12,704 matches from football-data.co.uk), season-by-season time series, and direct doi-linked peer-reviewed academic abstracts shown on screen.\",\n   \"interpretation\": \"High scholarly and journalistic credibility with fully transparent sourcing.\"\n  },\n  \"techniques_worth_learning\": [\n   {\n    \"technique\": \"Annotated time-series highlighting\",\n    \"example_t\": 61,\n    \"interpretation\": \"Using a shaded vertical band and single pointer arrow to direct viewer attention instantly to an anomalous historical year.\"\n   },\n   {\n    \"technique\": \"Yellow marker callout on scientific papers\",\n    \"example_t\": 136,\n    \"interpretation\": \"Directing the audience to read the crucial conclusion of dense academic text without cognitive overload.\"\n   }\n  ]\n },\n \"ending\": null,\n \"specific_examples\": [\n  {\n   \"t\": 0,\n   \"claim\": \"Home teams won 45.6% of all Premier League matches between 1993/94 and the date of analysis.\",\n   \"evidence\": \"Source cited on screen: football-data.co.uk based on a sample of 12,704 results.\"\n  },\n  {\n   \"t\": 63,\n   \"claim\": \"The 2020/21 season was the only Premier League season in 33 years where away teams won more often than home teams.\",\n   \"evidence\": \"Chart shows away wins at 40.3% and home wins at 37.9% for the 2020/21 season.\"\n  },\n  {\n   \"t\": 125,\n   \"claim\": \"Ryan Boyko found that each additional 10,000 spectators added 0.1 goals to the home team's advantage.\",\n   \"evidence\": \"Cites a study analyzing 5,000 Premier League matches by former Harvard researcher Ryan Boyko.\"\n  },\n  {\n   \"t\": 133,\n   \"claim\": \"A replication study in the Journal of Sports Sciences found no evidence for crowd size or referee bias.\",\n   \"evidence\": \"Displays DOI citation and highlighted abstract from Johnston (2008) in Journal of Sports Sciences.\"\n  }\n ],\n \"limitations\": [\n  \"This segment cuts off at 02:30 just as the 2020 behind-closed-doors natural experiment is introduced, so conclusions regarding crowd influence are not fully revealed in this excerpt.\"\n ],\n \"confidence\": {\n  \"visual\": \"high\",\n  \"audio\": \"high\",\n  \"notes\": \"Every chart label, spoken quote, and citation is legible and directly captured from the video clip.\"\n }\n}"
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "finish_reason": "STOP",
+   "response_text": "{\n \"video\": {\n  \"title_as_shown\": \"NOT OBSERVED\",\n  \"duration_seconds_perceived\": 150,\n  \"language\": \"en\"\n },\n \"opening\": null,\n \"visual_timeline\": [\n  {\n   \"t_start\": 150,\n   \"t_end\": 162,\n   \"observed\": \"A maroon background displaying header text 'An Experiment Nobody Designed' and two side-by-side video clips of a football match played in an empty stadium. A small caption at the bottom reads 'LASK v Manchester United, behind closed doors, 2020 \u00b7 17 June 2020: every Premier League match behind closed doors (Wikipedia)'.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Static layout frame with embedded video footage playing inside two rectangular windows.\",\n   \"on_screen_text\": \"An Experiment Nobody Designed\\nLASK v Manchester United, behind closed doors, 2020 \u00b7 17 June 2020: every Premier League match behind closed doors (Wikipedia)\",\n   \"typography_colour\": \"white and light grey\",\n   \"transition_in\": \"continuation from previous segment\",\n   \"narration_relation\": \"illustrative\",\n   \"interpretation\": \"Introduces the period of COVID-19 lockdown restrictions as an unprecedented natural experiment on fan presence.\"\n  },\n  {\n   \"t_start\": 162,\n   \"t_end\": 181,\n   \"observed\": \"A dark teal background with title 'When The Stands Were Empty' and a 3D bar chart showing home win percentages: '33 seasons (12,704 matches)' at 45.6%, 'Summer 2020 (92 matches, no fans)' animating from 40.4% up to 46.7%, and '2020/21 (380, mostly no fans)' at 37.9%. Footnote credits football-data.co.uk and Wikipedia.\",\n   \"asset_type\": \"chart\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Bars rise smoothly from the baseline, with numbers ticking upward to their final values.\",\n   \"on_screen_text\": \"When The Stands Were Empty\\n45.6%\\n33 seasons (12,704 matches)\\n46.7%\\nSummer 2020 (92 matches, no fans)\\n37.9%\\n2020/21 (380, mostly no fans)\\nOur count \u00b7 football-data.co.uk \u00b7 closed-doors facts: Wikipedia, 2019\u201320 and 2020\u201321 Premier League\",\n   \"typography_colour\": \"white, light beige, bright pink, purple\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Compares home win percentages across pre-pandemic seasons, the summer 2020 restart, and the full 2020/21 season.\"\n  },\n  {\n   \"t_start\": 181,\n   \"t_end\": 194,\n   \"observed\": \"A text title card on dark textured teal reading 'two samples. two answers.' with smaller subtext explaining the sample size difference between 92 matches and 380 matches and the partial return of fans.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"static\",\n   \"motion_detail\": \"Still text card with subtle background texture.\",\n   \"on_screen_text\": \"two samples. two answers.\\n92 matches vs 380 \u00b7 in 2020/21 some fans returned in low-risk areas from 2 December 2020 and for the final rounds in May 2021 (Wikipedia, 2020\u201321 Premier League)\",\n   \"typography_colour\": \"white and grey\",\n   \"transition_in\": \"fade\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Emphasizes the conflicting conclusions drawn from different pandemic sample sizes.\"\n  },\n  {\n   \"t_start\": 194,\n   \"t_end\": 208,\n   \"observed\": \"A white card showing an academic paper citation from 'SOCCER & SOCIETY \u00b7 2020' titled 'Home advantage in European soccer without crowd' by Jim\u00e9nez S\u00e1nchez and Lav\u00edn, with yellow highlight over 'no significant differences between playing with or without a crowd'.\",\n   \"asset_type\": \"document\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Document appears centered; yellow highlight appears across the key sentence.\",\n   \"on_screen_text\": \"SOCCER & SOCIETY \u00b7 2020\\nHome advantage in European soccer without crowd\\nJim\u00e9nez S\u00e1nchez, Lav\u00edn\\nThe sample is made up of eight football leagues (soccer) from Germany, Spain, Italy, England and Austria. The results show that there are no significant differences between playing with or without a crowd, except in the German and Spanish top leagues.\\ndoi.org/10.1080/14660970.2020.1830067 \u00b7 abstract as retrieved from Crossref / OpenAlex\",\n   \"typography_colour\": \"dark grey, black, yellow highlight\",\n   \"transition_in\": \"slide up\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Cites literature finding no significant difference in home advantage without crowds.\"\n  },\n  {\n   \"t_start\": 208,\n   \"t_end\": 218,\n   \"observed\": \"A second academic paper card slides into view: 'SOCCER & SOCIETY \u00b7 2022' titled 'Home team's advantage reduced without crowd support after the COVID-19 outbreak' by Martins, Duarte, Barbosa, Souza, with yellow highlight on 'confirming a decrease in the probability of a home win'.\",\n   \"asset_type\": \"document\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Paper transitions in from below over previous paper, yellow highlight applied dynamically.\",\n   \"on_screen_text\": \"SOCCER & SOCIETY \u00b7 2022\\nHome team's advantage reduced without crowd support after the COVID-19 outbreak\\nMartins, Duarte, Barbosa, Souza\\nWe performed comparative hypothesis tests with eight of the world's top soccer leagues, confirming a decrease in the probability of a home win, greatly affecting the matches' outcomes.\\ndoi.org/10.1080/14660970.2022.2088526 \u00b7 abstract as retrieved from Crossref / OpenAlex\",\n   \"typography_colour\": \"dark grey, black, yellow highlight\",\n   \"transition_in\": \"slide up\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Cites conflicting study showing home advantage did drop across top soccer leagues.\"\n  },\n  {\n   \"t_start\": 218,\n   \"t_end\": 234,\n   \"observed\": \"A third academic paper appears: 'JOURNAL OF SPORTS ECONOMICS \u00b7 2021' titled 'Does Crowd Support Drive the Home Advantage in Professional Football?' by Fischer and Haucap, highlighting 'reduced home advantage in the first division' and 'psychological reasons are of higher importance.'\",\n   \"asset_type\": \"document\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Card slides over previous; two sections of text highlighted in yellow.\",\n   \"on_screen_text\": \"JOURNAL OF SPORTS ECONOMICS \u00b7 2021\\nDoes Crowd Support Drive the Home Advantage in Professional Football?\\nFischer, Haucap\\nWe find that there is a reduced home advantage in the first division, whereas no change is observed in the second and third divisions. [...] We cannot find strong evidence for a change in referee behavior or teams' tactics as main impact channels of occupancy rates on the home advantage. Hence, we argue that psychological reasons are of higher importance.\\ndoi.org/10.1177/15270025211026552 \u00b7 abstract as retrieved from Crossref\",\n   \"typography_colour\": \"dark grey, black, yellow highlight\",\n   \"transition_in\": \"slide up\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Presents German league findings suggesting psychological mechanisms rather than tactical or referee changes.\"\n  },\n  {\n   \"t_start\": 234,\n   \"t_end\": 260,\n   \"observed\": \"A 3D bar chart titled 'Yellow Cards Per Match' on dark teal. It plots pairs of Home (pink) and Away (blue) bars: 'Home (with fans)' 1.48 vs 'Away (with fans)' 1.82; 'Home (summer 2020)' 1.46 vs 'Away (summer 2020)' 1.42; 'Home (2020/21)' 1.42 vs 'Away (2020/21)' 1.45. Footnote cites football-data.co.uk.\",\n   \"asset_type\": \"chart\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Bars animate vertically from 0 to their final values in sequence with value labels appearing atop them.\",\n   \"on_screen_text\": \"Yellow Cards Per Match\\n1.48\\nHome (with fans)\\n1.82\\nAway (with fans)\\n1.46\\nHome (summer 2020)\\n1.42\\nAway (summer 2020)\\n1.42\\nHome (2020/21)\\n1.45\\nAway (2020/21)\\nOur count \u00b7 football-data.co.uk \u00b7 cards recorded from 2000-01 \u00b7 closed-doors facts: Wikipedia\",\n   \"typography_colour\": \"white, pink, light blue\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Demonstrates how the away card penalty disappeared or equalized when fans were removed.\"\n  },\n  {\n   \"t_start\": 260,\n   \"t_end\": 278,\n   \"observed\": \"A fourth document appears on the screen: 'SSRN \u00b7 2020 (WORKING PAPER)' titled 'Home-Bias in Referee Decisions: Evidence from \\\"Ghost Matches\\\" During the COVID-19 Pandemic' by Endrich, Gesche, highlighting findings about pre-Covid referee bias reversing or reducing in ghost matches.\",\n   \"asset_type\": \"document\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Paper slides onto the screen, text highlights sequentially in yellow.\",\n   \"on_screen_text\": \"SSRN \u00b7 2020 (WORKING PAPER)\\nHome-Bias in Referee Decisions: Evidence from 'Ghost Matches' During the COVID-19 Pandemic\\nEndrich, Gesche\\nWe find that pre-Covid19 referees gave fewer fouls and yellow cards for the home team relative to the away team. These differences in fouls and cards changed during the ghost matches so that home teams were treated less favorably than before.\\ndoi.org/10.2139/ssrn.3639500 \u00b7 abstract as retrieved from Crossref / OpenAlex\",\n   \"typography_colour\": \"dark grey, black, yellow highlight\",\n   \"transition_in\": \"slide up\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Provides academic backing from Bundesliga ghost matches confirming referee bias attenuation.\"\n  },\n  {\n   \"t_start\": 278,\n   \"t_end\": 300,\n   \"observed\": \"Maroon background with title 'A Card Gap Is Not Proof Of Bias' and two video panels showing Premier League footage: a referee discussing with players, issuing a red card to a player in blue and red stripes, followed by player protests and scuffles. Footnote reads 'Premier League match footage'.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Static split-screen layout containing playing broadcast clips of referee interactions and on-pitch altercations.\",\n   \"on_screen_text\": \"A Card Gap Is Not Proof Of Bias\\nPremier League match footage\",\n   \"typography_colour\": \"white, light grey\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"counterpoint\",\n   \"interpretation\": \"Cautions the viewer that card gaps could reflect tactical choices or game state rather than purely referee bias.\"\n  }\n ],\n \"audio_timeline\": [\n  {\n   \"t_start\": 150,\n   \"t_end\": 181,\n   \"narration_delivery\": \"Clear, measured British male voice explaining the restart conditions and win percentages.\",\n   \"music\": \"Subtle, ambient electronic synth texture playing softly in the background.\",\n   \"sound_effects\": \"NOT OBSERVED\",\n   \"intensity_change\": \"steady\",\n   \"pause\": \"Brief pauses between sentences\",\n   \"observed\": \"Narrator states: 'When the league restarted on the 17th of June, every match was played behind closed doors... Here is what our results say. In the 92 matches after the restart, home teams won 46.7%...'\",\n   \"interpretation\": \"Lays out the statistical data objectively.\"\n  },\n  {\n   \"t_start\": 181,\n   \"t_end\": 194,\n   \"narration_delivery\": \"Analytical, slightly cautionary tone highlighting sample size limitations.\",\n   \"music\": \"Low ambient synth drone continues.\",\n   \"sound_effects\": \"NOT OBSERVED\",\n   \"intensity_change\": \"steady\",\n   \"pause\": \"none\",\n   \"observed\": \"Narrator says: 'Be careful with both numbers. 92 matches is a small sample, and 2020/21 had some fans back in December... One season cannot settle it.'\",\n   \"interpretation\": \"Nuances the statistical claims.\"\n  },\n  {\n   \"t_start\": 194,\n   \"t_end\": 234,\n   \"narration_delivery\": \"A secondary voiceover (clear British male) reading literature review findings, followed by primary narrator.\",\n   \"music\": \"Gentle pulsating ambient synth pad.\",\n   \"sound_effects\": \"NOT OBSERVED\",\n   \"intensity_change\": \"steady\",\n   \"pause\": \"Short pause between papers\",\n   \"observed\": \"Voiceover reads summaries of published papers: 'Researchers who studied eight leagues from five countries... found no significant difference... A different team... did find a decrease... In Germany, the home advantage fell in the Bundesliga...'\",\n   \"interpretation\": \"Surveys conflicting published peer-reviewed studies.\"\n  },\n  {\n   \"t_start\": 234,\n   \"t_end\": 260,\n   \"narration_delivery\": \"Primary narrator returns to explain yellow card statistics.\",\n   \"music\": \"Ambient melodic synth background.\",\n   \"sound_effects\": \"NOT OBSERVED\",\n   \"intensity_change\": \"steady\",\n   \"pause\": \"none\",\n   \"observed\": \"Narrator states: 'That leaves the referee. In normal matches since 2001, the home team picked up 1.48 yellow cards a match and the away team 1.82... The gap closes.'\",\n   \"interpretation\": \"Shifts focus to referee behavior as the primary explanatory mechanism.\"\n  },\n  {\n   \"t_start\": 260,\n   \"t_end\": 278,\n   \"narration_delivery\": \"Secondary voiceover reads working paper findings on ghost matches.\",\n   \"music\": \"Continuous low synth texture.\",\n   \"sound_effects\": \"NOT OBSERVED\",\n   \"intensity_change\": \"steady\",\n   \"pause\": \"none\",\n   \"observed\": \"Voiceover details: 'A study of the Bundesliga's ghost matches found the same pattern... home teams were treated less favorably than before.'\",\n   \"interpretation\": \"Validates the card distribution shift with academic literature.\"\n  },\n  {\n   \"t_start\": 278,\n   \"t_end\": 300,\n   \"narration_delivery\": \"Primary narrator gives a skeptical, methodical critique of card gap interpretation.\",\n   \"music\": \"Soft ambient background score continues.\",\n   \"sound_effects\": \"NOT OBSERVED\",\n   \"intensity_change\": \"steady\",\n   \"pause\": \"Short pause before final sentence\",\n   \"observed\": \"Narrator states: 'A card gap alone does not prove bias. Away teams might simply foul more or chase games more desperately when they are behind...'\",\n   \"interpretation\": \"Maintains scientific rigor by distinguishing correlation from causation.\"\n  }\n ],\n \"story_structure\": [\n  {\n   \"stage\": \"evidence\",\n   \"t_start\": 150,\n   \"t_end\": 194,\n   \"observed\": \"Analysis of home win percentage during the 2020 restart and full 2020/21 season behind closed doors.\",\n   \"interpretation\": \"Testing whether crowd absence destroyed the home win advantage.\"\n  },\n  {\n   \"stage\": \"evidence\",\n   \"t_start\": 194,\n   \"t_end\": 234,\n   \"observed\": \"Presentation of contradictory peer-reviewed academic papers across European football leagues.\",\n   \"interpretation\": \"Demonstrating that academic consensus is divided on whether home advantage disappeared.\"\n  },\n  {\n   \"stage\": \"escalation\",\n   \"t_start\": 234,\n   \"t_end\": 278,\n   \"observed\": \"Deep dive into referee yellow card distributions before and during closed-door matches.\",\n   \"interpretation\": \"Isolating referee decision-making as a key variable influenced by crowd pressure.\"\n  },\n  {\n   \"stage\": \"payoff\",\n   \"t_start\": 278,\n   \"t_end\": 300,\n   \"observed\": \"Critical examination of alternative explanations for card discrepancies (tactics, game state).\",\n   \"interpretation\": \"Concluding that simple disciplinary data cannot conclusively prove conscious referee bias.\"\n  }\n ],\n \"production\": {\n  \"editing_rhythm\": {\n   \"observed\": \"Deliberate, medium-paced transitions (15-25 seconds per graphic slide or paper review), matching the expository essay cadence.\",\n   \"estimated_cuts_per_minute\": 3.6,\n   \"measured\": false,\n   \"counted_over\": \"150s to 300s (2.5 minutes)\"\n  },\n  \"recurring_visual_devices\": [\n   {\n    \"device\": \"Split-screen video panels over colored background with citation footer\",\n    \"example_timestamps\": [\n     150,\n     278\n    ]\n   },\n   {\n    \"device\": \"3D styled animated column bar charts\",\n    \"example_timestamps\": [\n     162,\n     234\n    ]\n   },\n   {\n    \"device\": \"White academic paper cards with dynamic yellow highlighter animation\",\n    \"example_timestamps\": [\n     194,\n     208,\n     218,\n     260\n    ]\n   }\n  ],\n  \"graphic_design_language\": {\n   \"observed\": \"Clean, editorial layout using serif titles, sans-serif body data, academic paper cards with DOI citations, and textured dark backgrounds (burgundy and dark teal).\"\n  },\n  \"colour\": {\n   \"observed\": \"Dark muted teal, rich maroon/burgundy, white text, magenta pink, soft cyan blue, and bright highlighter yellow.\"\n  },\n  \"typography\": {\n   \"observed\": \"Serif typeface for main titles and paper headings; clean modern sans-serif for numbers, charts, and metadata citations.\"\n  },\n  \"visual_evidence_quality\": {\n   \"observed\": \"High quality: specific empirical data with precise decimal figures, full DOI citations for papers, and contextual broadcast footage.\",\n   \"interpretation\": \"Constructs strong credibility and transparency by naming datasets and academic sources.\"\n  },\n  \"techniques_worth_learning\": [\n   {\n    \"technique\": \"Layering academic paper cards with animated yellow highlighting\",\n    \"example_t\": 194,\n    \"interpretation\": \"Allows fast visual scanning of complex academic abstracts while keeping the viewer focused on key findings.\"\n   }\n  ]\n },\n \"ending\": null,\n \"specific_examples\": [\n  {\n   \"t\": 165,\n   \"claim\": \"In the 92 matches after restart, home teams won 46.7%\",\n   \"evidence\": \"Bar chart labeled 'Summer 2020 (92 matches, no fans)' shows 46.7%.\"\n  },\n  {\n   \"t\": 234,\n   \"claim\": \"In normal matches since 2001, home teams received 1.48 yellow cards vs 1.82 away\",\n   \"evidence\": \"Chart displays '1.48' for Home (with fans) and '1.82' for Away (with fans).\"\n  },\n  {\n   \"t\": 260,\n   \"claim\": \"Ghost match study by Endrich and Gesche showed referees treated home teams less favorably than before\",\n   \"evidence\": \"Abstract screenshot from SSRN 2020 working paper highlighted on screen.\"\n  }\n ],\n \"limitations\": [\n  \"Audio analysis is restricted to the excerpt between 02:30 and 05:00.\",\n  \"Opening and ending segments are omitted per prompt instructions.\"\n ],\n \"confidence\": {\n  \"visual\": \"high\",\n  \"audio\": \"high\",\n  \"notes\": \"All text and numbers transcribed directly from the high-resolution graphics and narration.\"\n }\n}"
+  },
+  {
+   "seg": [
+    300,
+    450
+   ],
+   "model": "gemini-3.8-flash",
+   "finish_reason": "STOP",
+   "response_text": "{\n \"video\": {\n  \"title_as_shown\": \"NOT OBSERVED\",\n  \"duration_seconds_perceived\": 150,\n  \"language\": \"en\"\n },\n \"opening\": null,\n \"visual_timeline\": [\n  {\n   \"t_start\": 300,\n   \"t_end\": 301,\n   \"observed\": \"Plum background with header 'A Card Gap Is Not Proof Of Bias' and two split-screen rectangular frames showing Premier League match footage of players talking to a referee and players arguing.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Live action footage playing inside two static bordered boxes\",\n   \"on_screen_text\": \"A Card Gap Is Not Proof Of Bias\\nPremier League match footage\",\n   \"typography_colour\": \"white and light grey\",\n   \"transition_in\": \"continuous from previous segment\",\n   \"narration_relation\": \"illustrative\",\n   \"interpretation\": \"Concludes discussion on yellow/red card bias before pivoting to goals data.\"\n  },\n  {\n   \"t_start\": 301,\n   \"t_end\": 319,\n   \"observed\": \"Dark green textured background showing a bar chart titled 'Goals Per Match'. Two vertical bars: a pink bar labelled 'Home teams' showing '1.53' and a blue bar labelled 'Away teams' showing '1.17'. Small citation text at the bottom left.\",\n   \"asset_type\": \"chart\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Bars rise upward and numbers '1.53' and '1.17' pop up above the bars\",\n   \"on_screen_text\": \"Goals Per Match\\n1.53\\n1.17\\nHome teams Away teams\\nOur count of 12,704 results \u00b7 The Times 2006 figure as quoted in Wikipedia, Home advantage\",\n   \"typography_colour\": \"white, pink, light blue\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Direct statistical visual proof illustrating home goal advantage over away teams.\"\n  },\n  {\n   \"t_start\": 319,\n   \"t_end\": 349,\n   \"observed\": \"Off-white textured background featuring a scatter plot titled 'The Home Boost, Club By Club'. Horizontal axis: 'Points per match at home' (1.00 to 2.50); vertical axis: 'Points per match away' (0.75 to 2.00). Data points representing Premier League clubs (Newcastle, Crystal Palace, Liverpool, Arsenal, Man United, Chelsea, Man City, Tottenham, Blackburn, Everton, West Ham, Fulham, Aston Villa, Leicester, Southampton, Sunderland) and a 'League average' star appear sequentially.\",\n   \"asset_type\": \"chart\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Points and labels fade and pop in across the grid; grid lines gently adjust scale\",\n   \"on_screen_text\": \"The Home Boost, Club By Club\\nPoints per match away\\nPoints per match at home\\nNewcastle, Crystal Palace, League average, Man United, Arsenal, Liverpool, Chelsea, Man City, Tottenham, Blackburn, Aston Villa, Leicester, Everton, West Ham, Fulham, Southampton, Sunderland\",\n   \"typography_colour\": \"black, dark grey, blue, pink\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Demonstrates team-level variance in home boost, highlighting Newcastle as high boost and Crystal Palace as minimal boost.\"\n  },\n  {\n   \"t_start\": 349,\n   \"t_end\": 366,\n   \"observed\": \"Off-white textured card with centered text asking 'why does one club get more?' with italicized subtext beneath: 'the crowd, the stadium, or just the squads? Our data cannot say.'\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Text gently pulses and fades in with slight camera drift\",\n   \"on_screen_text\": \"why does one club get more?\\nthe crowd, the stadium, or just the squads? Our data cannot say.\",\n   \"typography_colour\": \"black, dark grey\",\n   \"transition_in\": \"fade\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Acknowledges causal ambiguity and empirical limitations transparently.\"\n  },\n  {\n   \"t_start\": 366,\n   \"t_end\": 387,\n   \"observed\": \"Dark purple background displaying two video boxes showing highlights from the Bolivia 6\u20131 Argentina match in La Paz (2009). Header reads 'Bolivia 6\u20131 Argentina'. Small caption at the bottom right explains the altitude and date.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Archival television match footage playing within side-by-side panels\",\n   \"on_screen_text\": \"Bolivia 6\u20131 Argentina\\nBolivia 6-1 Argentina, La Paz, 1 April 2009; 3,600 m above sea level (Wikipedia, Home advantage)\",\n   \"typography_colour\": \"white, light grey\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Presents an extreme case study of extreme home advantage caused by physical environmental factors (altitude).\"\n  },\n  {\n   \"t_start\": 387,\n   \"t_end\": 402,\n   \"observed\": \"Dark purple screen titled 'Hard To Measure' with a single central video frame showing behind-closed-doors match footage from LASK vs Manchester United (2020) in an empty stadium.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Broadcast soccer footage playing in a frame\",\n   \"on_screen_text\": \"Hard To Measure\\nLASK v Manchester United, behind closed doors, 2020\",\n   \"typography_colour\": \"white, light grey\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Examines the difficulty of separating crowd influence from travel, venue familiarity, and other confounding variables.\"\n  },\n  {\n   \"t_start\": 402,\n   \"t_end\": 427,\n   \"observed\": \"Dark green chalkboard texture background with prominent white serif text: 'it is real. it is shrinking. and people are part of it.' Underneath, small text cites home vs away win rates across 33 seasons.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"static\",\n   \"motion_detail\": \"Static text card with subtle background grain texture\",\n   \"on_screen_text\": \"it is real. it is shrinking. and people are part of it.\\nhome 45.6% \u00b7 away 28.8% \u00b7 32 of 33 seasons \u00b7 studies disagree on the crowd's share\",\n   \"typography_colour\": \"white, light grey\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Summarizes key findings of the home advantage investigation.\"\n  },\n  {\n   \"t_start\": 427,\n   \"t_end\": 442,\n   \"observed\": \"Cream/off-white background with centered serif typography: 'not gone. just no longer a guarantee.'\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"static\",\n   \"motion_detail\": \"Static minimalist graphic presentation\",\n   \"on_screen_text\": \"not gone. just no longer a guarantee.\",\n   \"typography_colour\": \"black\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Refines the central conclusion regarding the modern state of home advantage.\"\n  },\n  {\n   \"t_start\": 442,\n   \"t_end\": 450,\n   \"observed\": \"Deep purple background titled 'First Leg, Or Second?' with a central framed video clip showing a Fulham match goal celebration.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Soccer goal and celebration sequence playing inside rectangular frame\",\n   \"on_screen_text\": \"First Leg, Or Second?\\nFulham 5-0 Nottingham Forest, Craven Cottage (Fulham FC highlights)\",\n   \"typography_colour\": \"white, light grey\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Introduces the final nuance regarding two-legged knockout tournament ties.\"\n  }\n ],\n \"audio_timeline\": [\n  {\n   \"t_start\": 300,\n   \"t_end\": 319,\n   \"narration_delivery\": \"Measured, clear British male voiceover with gentle, explanatory cadence.\",\n   \"music\": \"Muted, subtle electronic synth pulse underscoring statistical narration.\",\n   \"sound_effects\": \"Subtle UI whoosh/click sound on graph element reveals.\",\n   \"intensity_change\": \"Steady and calm.\",\n   \"pause\": \"none\",\n   \"observed\": \"Narrator states: 'So, this one is open. How big is the edge in goals? Home teams averaged 1.53 goals a match. Away teams, 1.17. That is about 31% more. A 2006 study by The Times, quoted on Wikipedia, put it at 37%.'\",\n   \"interpretation\": \"Establishes quantitative baseline for home goal superiority.\"\n  },\n  {\n   \"t_start\": 319,\n   \"t_end\": 349,\n   \"narration_delivery\": \"Engaged, analytical presentation highlighting specific contrast points.\",\n   \"music\": \"Consistent minimalist rhythmic background music.\",\n   \"sound_effects\": \"Gentle pops/clicks as club points are plotted.\",\n   \"intensity_change\": \"Moderate curiosity.\",\n   \"pause\": \"none\",\n   \"observed\": \"Narrator states: 'It is not the same for every club. Across all those seasons, the average team took 1.62 points a home match, and 1.12 away. Newcastle, with 593 home matches in the data, took 1.75 at home, and 1.05 away. Crystal Palace, with 306, took 1.21 and 1.1. Barely any gap at all.'\",\n   \"interpretation\": \"Demonstrates club-specific variance to avoid overgeneralization.\"\n  },\n  {\n   \"t_start\": 349,\n   \"t_end\": 366,\n   \"narration_delivery\": \"Reflective and candid tone.\",\n   \"music\": \"Music drops to a soft ambient hum.\",\n   \"sound_effects\": \"none\",\n   \"intensity_change\": \"Reflective drop in energy.\",\n   \"pause\": \"none\",\n   \"observed\": \"Narrator asks: 'Why would one club get a bigger boost than another? Nothing we found answers that. It could be the crowd, the stadium, or just the squads those clubs happen to have. Our data cannot say, and we would rather tell you that than guess.'\",\n   \"interpretation\": \"Builds trust with audience through intellectual honesty.\"\n  },\n  {\n   \"t_start\": 366,\n   \"t_end\": 387,\n   \"narration_delivery\": \"Dramatic and energetic storytelling tone.\",\n   \"music\": \"Slightly tense low synthesized tone.\",\n   \"sound_effects\": \"Faint stadium crowd noise from archival match audio.\",\n   \"intensity_change\": \"Noticeable lift in narrative drama.\",\n   \"pause\": \"none\",\n   \"observed\": \"Narrator states: 'And for the extreme case, go up. La Paz sits at 3,600 m. On the 1st of April 2009, Bolivia beat Argentina, then ranked 6th in the world, 6 goals to 1. Argentina's heaviest defeat since 1958.'\",\n   \"interpretation\": \"Illustrates how extreme environmental factors amplify home edge.\"\n  },\n  {\n   \"t_start\": 387,\n   \"t_end\": 427,\n   \"narration_delivery\": \"Analytical, measured, and summarizing delivery.\",\n   \"music\": \"Steady, contemplative synth ostinato.\",\n   \"sound_effects\": \"Faint ball striking sound in footage.\",\n   \"intensity_change\": \"Calm and focused.\",\n   \"pause\": \"none\",\n   \"observed\": \"Narrator explains: 'Altitude, travel, familiar surroundings, and the crowd, all stacked together... So why do home teams win so much? Because the edge is real. About 46% against 29%, in 32 of 33 seasons...'\",\n   \"interpretation\": \"Synthesizes multifactorial causes behind the data.\"\n  },\n  {\n   \"t_start\": 427,\n   \"t_end\": 450,\n   \"narration_delivery\": \"Conclusive and authoritative closing remarks.\",\n   \"music\": \"Light melodic progression building towards segment wrap-up.\",\n   \"sound_effects\": \"none\",\n   \"intensity_change\": \"Gradual wind-down before introducing a final caveat.\",\n   \"pause\": \"none\",\n   \"observed\": \"Narrator states: 'What we cannot tell you is how much of the edge belongs to the crowd. One empty stadium season says a lot; 92 matches say almost nothing. Home advantage has not disappeared; it has just stopped being a guarantee. One last thing. In a two-legged tie, the team hosting the second leg gets the home advantage.'\",\n   \"interpretation\": \"Delivers measured, nuanced conclusion on home advantage in modern football.\"\n  }\n ],\n \"story_structure\": [\n  {\n   \"stage\": \"evidence\",\n   \"t_start\": 300,\n   \"t_end\": 319,\n   \"observed\": \"Presentation of average home vs away goals per match (1.53 vs 1.17).\",\n   \"interpretation\": \"Quantifying the home scoring premium.\"\n  },\n  {\n   \"stage\": \"evidence\",\n   \"t_start\": 319,\n   \"t_end\": 349,\n   \"observed\": \"Scatter plot comparison of individual Premier League club records (e.g. Newcastle vs Crystal Palace).\",\n   \"interpretation\": \"Demonstrating that the home advantage varies significantly by club.\"\n  },\n  {\n   \"stage\": \"escalation\",\n   \"t_start\": 349,\n   \"t_end\": 387,\n   \"observed\": \"Exploring physical and psychological mechanisms, highlighted by Bolivia's 6-1 victory over Argentina in high-altitude La Paz.\",\n   \"interpretation\": \"Using an extreme real-world scenario to showcase compound home environmental factors.\"\n  },\n  {\n   \"stage\": \"payoff\",\n   \"t_start\": 387,\n   \"t_end\": 442,\n   \"observed\": \"Synthesized conclusions: home advantage exists across 32 of 33 seasons, is shrinking, driven by human elements, and no longer an absolute guarantee.\",\n   \"interpretation\": \"Resolving the core video premise with evidence-backed nuance.\"\n  },\n  {\n   \"stage\": \"development\",\n   \"t_start\": 442,\n   \"t_end\": 450,\n   \"observed\": \"Introducing the specific tactical case of two-legged knockout ties.\",\n   \"interpretation\": \"Adding a practical tournament-level application of the concept.\"\n  }\n ],\n \"production\": {\n  \"editing_rhythm\": {\n   \"observed\": \"Paced and deliberate cuts lasting between 8 to 30 seconds per slide/asset card, synchronised with narrator's thematic shifts.\",\n   \"estimated_cuts_per_minute\": 3.6,\n   \"measured\": false,\n   \"counted_over\": \"300s to 450s (2.5 minutes)\"\n  },\n  \"recurring_visual_devices\": [\n   {\n    \"device\": \"Plum/purple background framing embedded video clips with white captions\",\n    \"example_timestamps\": [\n     300,\n     366,\n     387,\n     442\n    ]\n   },\n   {\n    \"device\": \"Full-screen textured cards with elegant serif typography and minimal accents\",\n    \"example_timestamps\": [\n     301,\n     349,\n     402,\n     427\n    ]\n   },\n   {\n    \"device\": \"Data charts with two-tone primary color coding (pink for home, blue for away)\",\n    \"example_timestamps\": [\n     301,\n     319\n    ]\n   }\n  ],\n  \"graphic_design_language\": {\n   \"observed\": \"Editorial, data-journalism aesthetic reminiscent of high-end sports publications: textured chalk/paper backgrounds, serif headlines, clear sans-serif labels, and constrained color palettes.\"\n  },\n  \"colour\": {\n   \"observed\": \"Deep plum purple, dark forest green chalkboard, cream off-white, with accent highlights in vivid magenta-pink and cyan/cornflower blue.\"\n  },\n  \"typography\": {\n   \"observed\": \"Classical high-contrast italic and roman serif for titles and thematic statements; clean geometric sans-serif for axis labels, numbers, and data citations.\"\n  },\n  \"visual_evidence_quality\": {\n   \"observed\": \"Mix of rigorously plotted historical match datasets (with explicit citations to football-data.co.uk and Wikipedia/The Times) and licensed broadcast archival footage.\",\n   \"interpretation\": \"Balances statistical rigor with engaging visual case studies.\"\n  },\n  \"techniques_worth_learning\": [\n   {\n    \"technique\": \"Direct admission of data boundaries ('Our data cannot say, and we would rather tell you that than guess')\",\n    \"example_t\": 355,\n    \"interpretation\": \"Bolsters intellectual credibility by stating explicitly what the dataset cannot explain.\"\n   },\n   {\n    \"technique\": \"Color consistency across disparate chart types\",\n    \"example_t\": 305,\n    \"interpretation\": \"Retaining pink for home and blue for away across bar charts and scatter plots preserves cognitive ease for the viewer.\"\n   }\n  ]\n },\n \"ending\": null,\n \"specific_examples\": [\n  {\n   \"t\": 305,\n   \"claim\": \"Home teams averaged 1.53 goals a match versus 1.17 for away teams.\",\n   \"evidence\": \"On-screen bar chart citing 12,704 results and The Times 2006 study.\"\n  },\n  {\n   \"t\": 334,\n   \"claim\": \"Newcastle earned 1.75 points per home match vs 1.05 away over 593 matches.\",\n   \"evidence\": \"Plotted star and label on 'The Home Boost, Club By Club' scatter plot.\"\n  },\n  {\n   \"t\": 372,\n   \"claim\": \"Bolivia defeated Argentina 6-1 in La Paz at 3,600 meters altitude.\",\n   \"evidence\": \"Archival television footage captioned with date (1 April 2009) and altitude.\"\n  }\n ],\n \"limitations\": [\n  \"Audio and visual stream analysis is restricted to segment between 05:00 (300s) and 07:30 (450s).\"\n ],\n \"confidence\": {\n  \"visual\": \"high\",\n  \"audio\": \"high\",\n  \"notes\": \"All graphics, text cards, and narration were clearly legible and fully audible throughout the 150-second segment.\"\n }\n}"
+  },
+  {
+   "seg": [
+    450,
+    458
+   ],
+   "model": "gemini-3.8-flash",
+   "finish_reason": "STOP",
+   "response_text": "{\n \"video\": {\n  \"title_as_shown\": \"NOT OBSERVED\",\n  \"duration_seconds_perceived\": 8.0,\n  \"language\": \"English\"\n },\n \"opening\": null,\n \"visual_timeline\": [\n  {\n   \"t_start\": 450.0,\n   \"t_end\": 457.0,\n   \"observed\": \"A framed soccer match highlight clip is displayed against a solid maroon background. At the top, the title text reads 'First Leg, Or Second?'. In the bottom right corner, smaller attribution text states 'Fulham 5-0 Nottingham Forest, Craven Cottage (Fulham FC highlights)'. The video inset shows Fulham midfielder Tom Cairney celebrating with arms wide open, smiling toward the crowd.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Slow-motion video of Tom Cairney celebrating plays inside the central frame while the background frame and typography remain static.\",\n   \"on_screen_text\": \"First Leg, Or Second?\\nFulham 5-0 Nottingham Forest, Craven Cottage (Fulham FC highlights)\",\n   \"typography_colour\": \"White\",\n   \"transition_in\": \"none\",\n   \"narration_relation\": \"illustrative\",\n   \"interpretation\": \"Poses the central discussion question to the viewer while presenting visual footage from a match referenced in the analysis.\"\n  },\n  {\n   \"t_start\": 457.0,\n   \"t_end\": 458.0,\n   \"observed\": \"A quick visual cut to black as the video concludes.\",\n   \"asset_type\": \"other\",\n   \"motion\": \"static\",\n   \"motion_detail\": \"Fade or direct cut to solid black.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"none\",\n   \"interpretation\": \"Video termination.\"\n  }\n ],\n \"audio_timeline\": [\n  {\n   \"t_start\": 450.0,\n   \"t_end\": 456.6,\n   \"narration_delivery\": \"Engaging, conversational, British male voiceover asking a concluding audience engagement prompt.\",\n   \"music\": \"Soft, rhythmic background music with a calm drum beat and synthesizer chords.\",\n   \"sound_effects\": \"NOT OBSERVED\",\n   \"intensity_change\": \"Steady and concluding.\",\n   \"pause\": \"none\",\n   \"observed\": \"Voiceover states: 'Given everything you have just seen, would you rather host the first leg, or the second? Tell us in the comments.'\",\n   \"interpretation\": \"Direct call to action to boost community engagement in the comments section.\"\n  },\n  {\n   \"t_start\": 456.6,\n   \"t_end\": 458.0,\n   \"narration_delivery\": \"silent\",\n   \"music\": \"Music track fades out smoothly.\",\n   \"sound_effects\": \"NOT OBSERVED\",\n   \"intensity_change\": \"fade out\",\n   \"pause\": \"final silence\",\n   \"observed\": \"Music plays briefly and fades out as the clip ends.\",\n   \"interpretation\": \"Audio outro.\"\n  }\n ],\n \"story_structure\": [\n  {\n   \"stage\": \"cta\",\n   \"t_start\": 450.0,\n   \"t_end\": 458.0,\n   \"observed\": \"The narrator asks the viewer whether they would prefer hosting the first or second leg based on the evidence presented, prompting comments.\",\n   \"interpretation\": \"Standard concluding prompt to drive audience participation and algorithm engagement.\"\n  }\n ],\n \"production\": {\n  \"editing_rhythm\": {\n   \"observed\": \"Single continuous shot framed on a background graphic, cutting to black at the end.\",\n   \"estimated_cuts_per_minute\": 7.5,\n   \"measured\": false,\n   \"counted_over\": \"450s-458s (8 seconds)\"\n  },\n  \"recurring_visual_devices\": [\n   {\n    \"device\": \"Framed footage inset over solid branded color background with serif headline\",\n    \"example_timestamps\": [\n     450.0\n    ]\n   }\n  ],\n  \"graphic_design_language\": {\n   \"observed\": \"Deep maroon background, centered framed landscape video window, elegant serif title at the top, small sans-serif attribution at bottom right.\"\n  },\n  \"colour\": {\n   \"observed\": \"Maroon/plum background (#4B113B tone), white typography, vibrant green pitch in the inset video.\"\n  },\n  \"typography\": {\n   \"observed\": \"Serif font with italics on key words ('First Leg, Or Second?'), small white sans-serif credit text.\"\n  },\n  \"visual_evidence_quality\": {\n   \"observed\": \"Clear broadcast-quality footage clip, cleanly framed.\",\n   \"interpretation\": \"Maintains professional documentary/analytical aesthetic.\"\n  },\n  \"techniques_worth_learning\": [\n   {\n    \"technique\": \"Open question call to action paired with celebratory footage\",\n    \"example_t\": 450.5,\n    \"interpretation\": \"Leaves the audience with an engaging question that directly builds on the whole video's analytical thesis.\"\n   }\n  ]\n },\n \"ending\": {\n  \"final_visual\": {\n   \"t\": 458.0,\n   \"observed\": \"Black screen.\"\n  },\n  \"final_spoken_line\": {\n   \"t\": 456.5,\n   \"quote\": \"Tell us in the comments.\"\n  },\n  \"cta\": {\n   \"t\": 455.5,\n   \"observed\": \"Spoken request: 'would you rather host the first leg, or the second? Tell us in the comments.'\"\n  }\n },\n \"specific_examples\": [\n  {\n   \"t\": 450.5,\n   \"claim\": \"The on-screen attribution cites the specific match shown in the clip.\",\n   \"evidence\": \"Text at the bottom right reads: 'Fulham 5-0 Nottingham Forest, Craven Cottage (Fulham FC highlights)'.\"\n  }\n ],\n \"limitations\": [\n  \"This is an isolated 8-second concluding segment of a longer video.\"\n ],\n \"confidence\": {\n  \"visual\": \"high\",\n  \"audio\": \"high\",\n  \"notes\": \"Clear visual framing, precise text transcription, and clear spoken English dialogue.\"\n }\n}"
+  }
+ ]
+}

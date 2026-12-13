@@ -1,0 +1,1590 @@
+{
+ "video_id": "En_5tKCiH2I",
+ "url": "https://www.youtube.com/watch?v=En_5tKCiH2I",
+ "channel_key": "the-last-clause",
+ "reference_channel": "OURS (published)",
+ "role": "ours",
+ "media_resolution": "default",
+ "duration_seconds": 423,
+ "analysed_windows": [
+  [
+   0,
+   424
+  ]
+ ],
+ "not_analysed": null,
+ "segment_seconds": 150,
+ "analysis_date": "2026-12-13",
+ "label": "AI VIDEO+AUDIO ANALYSIS (Gemini); not human viewing or listening",
+ "attempts": [
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 200,
+   "seconds": 140.7,
+   "error": ""
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 200,
+   "seconds": 139.7,
+   "error": ""
+  },
+  {
+   "seg": [
+    300,
+    424
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 200,
+   "seconds": 128.7,
+   "error": ""
+  }
+ ],
+ "status": "OK",
+ "model": "gemini-3.8-flash",
+ "usage_by_request": [
+  {
+   "promptTokenCount": 14585,
+   "candidatesTokenCount": 7683,
+   "totalTokenCount": 22268,
+   "promptTokensDetails": [
+    {
+     "modality": "VIDEO",
+     "tokenCount": 13651
+    },
+    {
+     "modality": "TEXT",
+     "tokenCount": 934
+    }
+   ],
+   "serviceTier": "standard"
+  },
+  {
+   "promptTokenCount": 14593,
+   "candidatesTokenCount": 7248,
+   "totalTokenCount": 24006,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 942
+    },
+    {
+     "modality": "VIDEO",
+     "tokenCount": 13651
+    }
+   ],
+   "thoughtsTokenCount": 2165,
+   "serviceTier": "standard"
+  },
+  {
+   "promptTokenCount": 12122,
+   "candidatesTokenCount": 4087,
+   "totalTokenCount": 17495,
+   "promptTokensDetails": [
+    {
+     "modality": "VIDEO",
+     "tokenCount": 11184
+    },
+    {
+     "modality": "TEXT",
+     "tokenCount": 938
+    }
+   ],
+   "thoughtsTokenCount": 1286,
+   "serviceTier": "standard"
+  }
+ ],
+ "usage_total_tokens": 63769,
+ "usage_video_tokens": 38486,
+ "analysis": {
+  "video": {
+   "title_as_shown": "NOT OBSERVED",
+   "duration_seconds_perceived": 150,
+   "language": "en"
+  },
+  "opening": {
+   "first_visual": {
+    "t": 0,
+    "observed": "Basketball rim with chain net in dark lighting, glowing red stylized text '\"RIGGED\"' displayed in the center, CLAUSE logo in upper right corner."
+   },
+   "first_spoken_line": {
+    "t": 0,
+    "quote": "I knew these games were rigged, and that players were being cheated."
+   },
+   "first_major_edit_or_transition": {
+    "t": 2,
+    "observed": "Cut to photo of Damon Jones in a Cleveland Cavaliers jersey with animated audio waveform overlay and quote card text."
+   },
+   "hook_mechanism": {
+    "observed": "A bold red title 'RIGGED' followed immediately by a direct guilty confession quote from former NBA player Damon Jones.",
+    "interpretation": "Instantly establishes high stakes and illicit insider corruption in professional sports to grab viewer attention."
+   },
+   "promise_to_viewer": {
+    "interpretation": "The video promises an evidence-based investigation into sports rigging, illegal gambling, and federal indictments across major leagues."
+   }
+  },
+  "ending": {
+   "final_visual": {
+    "t": 424,
+    "observed": "Empty lit sports stadium background with red glowing headline 'JUST AN OFF NIGHT?' centered, fading to total black."
+   },
+   "final_spoken_line": {
+    "t": 420,
+    "quote": "Will you just think he had an off night?"
+   },
+   "cta": "none"
+  },
+  "visual_timeline": [
+   {
+    "t_start": 0,
+    "t_end": 2,
+    "observed": "Basketball net from below with glowing red text '\"RIGGED\"' and channel watermark 'CLAUSE'.",
+    "asset_type": "footage",
+    "motion": "animated",
+    "motion_detail": "Subtle slow motion of basketball passing through net with pulsing red text",
+    "on_screen_text": "\"RIGGED\"",
+    "typography_colour": "red and white",
+    "transition_in": "fade in",
+    "narration_relation": "illustrates quote",
+    "interpretation": "Dramatic intro hook setting the premise."
+   },
+   {
+    "t_start": 2,
+    "t_end": 4,
+    "observed": "Cutout photo of Damon Jones in Cavs uniform on blurred court background with audio waveform graphic and court statement quote.",
+    "asset_type": "photo",
+    "motion": "animated",
+    "motion_detail": "Audio waveform animates at the bottom; text appears center",
+    "on_screen_text": "I knew these games were rigged, and that players were be Damon Jones, in court, April 2026, as reported by the Associated Press",
+    "typography_colour": "white",
+    "transition_in": "hard cut",
+    "narration_relation": "transcribes spoken court confession",
+    "interpretation": "Identifies the source of the confession."
+   },
+   {
+    "t_start": 4,
+    "t_end": 7,
+    "observed": "Isolated cutout photo of Damon Jones against black background with red identifier banner 'DAMON JONES Former NBA player and assistant coach'.",
+    "asset_type": "photo",
+    "motion": "camera_move",
+    "motion_detail": "Slight zoom on Damon Jones cutout",
+    "on_screen_text": "DAMON JONES Former NBA player and assistant coach",
+    "typography_colour": "white on red banner, white subtitle",
+    "transition_in": "hard cut",
+    "narration_relation": "introduces Damon Jones",
+    "interpretation": "Establishes subject's identity and professional credentials."
+   },
+   {
+    "t_start": 7,
+    "t_end": 10,
+    "observed": "Close up stock footage of hands turning pages of a legal volume beside a gavel, with lower third 'IN COURT' and 'reported by the Associated Press'.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Slow push in on hands flipping pages",
+    "on_screen_text": "IN COURT reported by the Associated Press",
+    "typography_colour": "white and red",
+    "transition_in": "hard cut",
+    "narration_relation": "illustrates courtroom context",
+    "interpretation": "Provides courtroom atmosphere."
+   },
+   {
+    "t_start": 10,
+    "t_end": 12,
+    "observed": "Animated tear-off calendar card showing 'APRIL 2026 FEDERAL COURT' over blurred scales of justice.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Calendar page drops down and settles with a bounce",
+    "on_screen_text": "APRIL 2026 FEDERAL COURT",
+    "typography_colour": "red, black, white",
+    "transition_in": "hard cut with motion",
+    "narration_relation": "establishes legal date",
+    "interpretation": "Timestamps the plea event."
+   },
+   {
+    "t_start": 12,
+    "t_end": 15,
+    "observed": "Scrollable DOJ press release document highlighting 'Damon Jones pleaded guilty to two counts of wire fraud conspiracy in two separate cases'.",
+    "asset_type": "document",
+    "motion": "camera_move",
+    "motion_detail": "Camera zooms and highlights yellow marker over text",
+    "on_screen_text": "Defendant Used Non-Public Injury and Lineup Information... Damon Jones pleaded guilty to two counts of wire fraud conspiracy...",
+    "typography_colour": "black on white with yellow highlight",
+    "transition_in": "hard cut",
+    "narration_relation": "directly quotes DOJ indictment/plea record",
+    "interpretation": "Presents primary source documentary evidence."
+   },
+   {
+    "t_start": 15,
+    "t_end": 17,
+    "observed": "Large number '2' with subtitle 'COUNTS OF WIRE FRAUD CONSPIRACY' overlaid on judge reading law book.",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Large number pops onto screen over darkened background",
+    "on_screen_text": "2 COUNTS OF WIRE FRAUD CONSPIRACY",
+    "typography_colour": "white, red banner",
+    "transition_in": "hard cut",
+    "narration_relation": "reinforces plea details",
+    "interpretation": "Emphasizes the severity of charges."
+   },
+   {
+    "t_start": 17,
+    "t_end": 19,
+    "observed": "Damon Jones cutout photo on illustrated stadium turf background with red banner 'ONE CORNER OF IT'.",
+    "asset_type": "photo",
+    "motion": "camera_move",
+    "motion_detail": "Subtle floating animation of cutout",
+    "on_screen_text": "ONE CORNER OF IT",
+    "typography_colour": "white on red banner",
+    "transition_in": "hard cut",
+    "narration_relation": "indicates Jones is only a part of a larger scandal",
+    "interpretation": "Expands scope beyond just one individual."
+   },
+   {
+    "t_start": 19,
+    "t_end": 20,
+    "observed": "Footage of basketball dribbling on outdoor asphalt court with label 'BASKETBALL'.",
+    "asset_type": "footage",
+    "motion": "animated",
+    "motion_detail": "Legs and ball dribbling",
+    "on_screen_text": "BASKETBALL",
+    "typography_colour": "white on red banner",
+    "transition_in": "hard cut",
+    "narration_relation": "names affected sport",
+    "interpretation": "Lists sports impacted."
+   },
+   {
+    "t_start": 20,
+    "t_end": 21,
+    "observed": "Footage of baseball pitcher readying pitch on sunny field with label 'BASEBALL'.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Pitcher in batting/fielding posture",
+    "on_screen_text": "BASEBALL",
+    "typography_colour": "white on red banner",
+    "transition_in": "hard cut",
+    "narration_relation": "names baseball",
+    "interpretation": "Broadens scope of sports impacted."
+   },
+   {
+    "t_start": 21,
+    "t_end": 22,
+    "observed": "Footage of college-level basketball practice inside gym with label 'COLLEGE GAMES'.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Players moving across basketball court",
+    "on_screen_text": "COLLEGE GAMES",
+    "typography_colour": "white on red banner",
+    "transition_in": "hard cut",
+    "narration_relation": "mentions college basketball",
+    "interpretation": "Highlights amateur/NCAA involvement."
+   },
+   {
+    "t_start": 22,
+    "t_end": 23,
+    "observed": "Footage of poker chips in glass on casino poker table with label 'A POKER TABLE'.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Depth of field focus on poker chips",
+    "on_screen_text": "A POKER TABLE",
+    "typography_colour": "white on red banner",
+    "transition_in": "hard cut",
+    "narration_relation": "mentions illegal poker games",
+    "interpretation": "Connects scandal to illegal poker rings."
+   },
+   {
+    "t_start": 23,
+    "t_end": 27,
+    "observed": "Graphic display showing logos of NBA, MLB, NCAA, and FBI Seal appearing sequentially over black backdrop under label 'ABOUT ONE YEAR' and 'FEDERAL CASES'.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Logos slide in and scale with sound hits",
+    "on_screen_text": "ABOUT ONE YEAR NBA MLB NCAA FEDERAL CASES",
+    "typography_colour": "white and red",
+    "transition_in": "wipe / hard cut",
+    "narration_relation": "summarizes federal investigations across leagues",
+    "interpretation": "Summarizes the widespread legal crackdown across American sports."
+   },
+   {
+    "t_start": 27,
+    "t_end": 29,
+    "observed": "Stock footage of friends watching sports game in living room cheering with flags and beers, with text 'EVERY TIME YOU WATCH'.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Panning across excited sports fans",
+    "on_screen_text": "EVERY TIME YOU WATCH",
+    "typography_colour": "white on red banner",
+    "transition_in": "hard cut",
+    "narration_relation": "addresses viewer experience",
+    "interpretation": "Connects high-level corruption to the everyday fan experience."
+   },
+   {
+    "t_start": 29,
+    "t_end": 31,
+    "observed": "Packed sports stadium crowd behind goal net with bold text 'ONE QUIET ASSUMPTION'.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Crowd waving banners, text pops on screen",
+    "on_screen_text": "ONE QUIET ASSUMPTION",
+    "typography_colour": "white and red",
+    "transition_in": "hard cut",
+    "narration_relation": "leads into core premise of sports fandom",
+    "interpretation": "Builds dramatic tension."
+   },
+   {
+    "t_start": 31,
+    "t_end": 33,
+    "observed": "Group of fans at sports bar watching intently with drinks, caption 'EVERYONE IS TRYING TO WIN'.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Subtle dolly towards patrons looking up at TV",
+    "on_screen_text": "EVERYONE IS TRYING TO WIN",
+    "typography_colour": "white on red banner",
+    "transition_in": "hard cut",
+    "narration_relation": "articulates the basic assumption broken by fixing",
+    "interpretation": "Underlines the shattered illusion of fair play."
+   },
+   {
+    "t_start": 33,
+    "t_end": 35,
+    "observed": "Multiple legal documents from justice.gov and CNBC news articles fanning out on screen under header 'WHAT IS ACTUALLY ON THE RECORD'.",
+    "asset_type": "document",
+    "motion": "animated",
+    "motion_detail": "Documents slide and stack on top of each other",
+    "on_screen_text": "WHAT IS ACTUALLY ON THE RECORD justice.gov CNBC",
+    "typography_colour": "white on black/red headers",
+    "transition_in": "hard cut",
+    "narration_relation": "announces review of primary legal documentation",
+    "interpretation": "Validates journalistic rigor and methodology."
+   },
+   {
+    "t_start": 35,
+    "t_end": 39,
+    "observed": "Split screen comparison of Damon Jones (labeled 'ADMITTED IT') and Chauncey Billups (labeled 'SAYS HE DID NOT') in their respective NBA uniforms.",
+    "asset_type": "archival_photo",
+    "motion": "animated",
+    "motion_detail": "Jones shown on left, Billups slides in on right",
+    "on_screen_text": "ADMITTED IT SAYS HE DID NOT DAMON JONES PLEADED GUILTY, CHAUNCEY BILLUPS PLEADED NOT GUILTY",
+    "typography_colour": "white, red banner, blue banner",
+    "transition_in": "split slide",
+    "narration_relation": "contrasts those who confessed versus those contesting charges",
+    "interpretation": "Establishes crucial distinction between admitted conspirators and contested defendants."
+   },
+   {
+    "t_start": 39,
+    "t_end": 42,
+    "observed": "Black screen with striking animated bold text 'MIX THEM UP AND YOU GET IT WRONG'.",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Text animates in two pulses with red glowing underline",
+    "on_screen_text": "MIX THEM UP AND YOU GET IT WRONG",
+    "typography_colour": "white and glowing red",
+    "transition_in": "hard cut",
+    "narration_relation": "warns viewer against conflating cases",
+    "interpretation": "Editorial emphasis on nuance and accuracy."
+   },
+   {
+    "t_start": 42,
+    "t_end": 45,
+    "observed": "Still portrait photo of U.S. Attorney David Metcalf on black background with red identifier card.",
+    "asset_type": "photo",
+    "motion": "camera_move",
+    "motion_detail": "Slow zoom in on Metcalf photo",
+    "on_screen_text": "DAVID METCALF U.S. Attorney, Eastern District of Pennsylvania",
+    "typography_colour": "white on red banner",
+    "transition_in": "hard cut",
+    "narration_relation": "introduces federal prosecutor",
+    "interpretation": "Introduces prosecutor before playing his press conference clip."
+   },
+   {
+    "t_start": 45,
+    "t_end": 46,
+    "observed": "Dark courtroom stock image with red title 'WHAT IS AT STAKE'.",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Text glows red over blurred book and gavel",
+    "on_screen_text": "WHAT IS AT STAKE",
+    "typography_colour": "red glow",
+    "transition_in": "hard cut",
+    "narration_relation": "frames the upcoming prosecutor quote",
+    "interpretation": "Elevates moral significance."
+   },
+   {
+    "t_start": 46,
+    "t_end": 112,
+    "observed": "Press conference video of David Metcalf, U.S. Attorney, speaking at podium with Department of Justice seal and flags behind him.",
+    "asset_type": "talking_head",
+    "motion": "footage",
+    "motion_detail": "Live podium remarks with hand gestures and microphone setup",
+    "on_screen_text": "DAVID METCALF U.S. Attorney, Eastern District of Pennsylvania, 15 January 2026",
+    "typography_colour": "white on black banner with red highlight",
+    "transition_in": "hard cut",
+    "narration_relation": "source speech audio",
+    "interpretation": "Official DOJ press briefing explaining societal danger of sports corruption."
+   },
+   {
+    "t_start": 112,
+    "t_end": 114,
+    "observed": "Dark background with judge and text 'SOUNDS LIKE A SPEECH' followed by calendar card 'MAY 20 2026 FOUR MONTHS LATER'.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Calendar card flips in with drop shadow",
+    "on_screen_text": "SOUNDS LIKE A SPEECH MAY 20 2026 FOUR MONTHS LATER",
+    "typography_colour": "white, red banner",
+    "transition_in": "hard cut",
+    "narration_relation": "bridges from prosecutor press conference to Senate hearing",
+    "interpretation": "Chronological progression to legislative scrutiny."
+   },
+   {
+    "t_start": 114,
+    "t_end": 118,
+    "observed": "Photo of Senator Marsha Blackburn against Washington Monument background with name card.",
+    "asset_type": "photo",
+    "motion": "camera_move",
+    "motion_detail": "Slow zoom in",
+    "on_screen_text": "SEN. MARSHA BLACKBURN Chair of the Senate hearing on sports rigging",
+    "typography_colour": "white on red banner",
+    "transition_in": "hard cut",
+    "narration_relation": "introduces Sen. Blackburn",
+    "interpretation": "Introduces congressional oversight figure."
+   },
+   {
+    "t_start": 118,
+    "t_end": 135,
+    "observed": "Footage of Senate Commerce Committee hearing with Senator Marsha Blackburn speaking from the dais reading from prepared notes.",
+    "asset_type": "talking_head",
+    "motion": "footage",
+    "motion_detail": "Senator speaking into desk microphone while referencing papers",
+    "on_screen_text": "MARSHA BLACKBURN U.S. senator, chair of the hearing, 20 May 2026 MRS. BLACKBURN",
+    "typography_colour": "white on black banner, blue nameplate",
+    "transition_in": "hard cut",
+    "narration_relation": "source speech audio",
+    "interpretation": "Demonstrates political and congressional concern over sports integrity."
+   },
+   {
+    "t_start": 135,
+    "t_end": 139,
+    "observed": "Animated countdown number '1' in tech hallway transitioning to calendar card 'OCTOBER 23 2025'.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Large '1' centers, then calendar page drops down",
+    "on_screen_text": "1 OCTOBER 23 2025",
+    "typography_colour": "white and red",
+    "transition_in": "fast cut",
+    "narration_relation": "marks chapter 1 beginning in October 2025",
+    "interpretation": "Organizes the documentary into structured chapters."
+   },
+   {
+    "t_start": 139,
+    "t_end": 141,
+    "observed": "Map of eastern United States zooming into Brooklyn, New York with target callout and photo of prosecutor Joseph Nocella Jr.",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "Red target pulses over Brooklyn, New York with locator card",
+    "on_screen_text": "ANNOUNCED IN NEW YORK BROOKLYN JOSEPH NOCELLA JR.",
+    "typography_colour": "white, red banner",
+    "transition_in": "hard cut",
+    "narration_relation": "identifies jurisdiction where indictments were announced",
+    "interpretation": "Geographic localization of legal action."
+   },
+   {
+    "t_start": 141,
+    "t_end": 145,
+    "observed": "Still of Joseph Nocella Jr. speaking at DOJ podium with federal agents behind him.",
+    "asset_type": "photo",
+    "motion": "camera_move",
+    "motion_detail": "Slow zoom on Nocella at podium",
+    "on_screen_text": "JOSEPH NOCELLA JR. U.S. Attorney, Eastern District of New York, based in Brooklyn",
+    "typography_colour": "white on red banner",
+    "transition_in": "hard cut",
+    "narration_relation": "identifies speaker",
+    "interpretation": "Establishes lead prosecutor for Eastern District of NY."
+   },
+   {
+    "t_start": 145,
+    "t_end": 150,
+    "observed": "Video of U.S. Attorney Joseph Nocella Jr. delivering press conference flanked by law enforcement officials and agents.",
+    "asset_type": "talking_head",
+    "motion": "footage",
+    "motion_detail": "Live press conference speaking into microphones",
+    "on_screen_text": "JOSEPH NOCELLA JR. U.S. Attorney, Eastern District of New York, 23 October 2025",
+    "typography_colour": "white on black banner",
+    "transition_in": "hard cut",
+    "narration_relation": "source speech audio",
+    "interpretation": "Announcement of the dual sports gambling and illegal poker indictments."
+   },
+   {
+    "t_start": 150,
+    "t_end": 152,
+    "observed": "Still photograph of Terry Rozier in a Boston Celtics jersey framed on a dark textured background with red and white graphics.",
+    "asset_type": "archival_photo",
+    "motion": "animated",
+    "motion_detail": "Photo slides and settles slightly; graphic overlay snaps in.",
+    "on_screen_text": "TERRY ROZIER / Charged in the inside information case",
+    "typography_colour": "White and red on dark background",
+    "transition_in": "cut",
+    "narration_relation": "direct_reference",
+    "interpretation": "Identifies the first athlete involved in the sports insider trading/betting cases."
+   },
+   {
+    "t_start": 152,
+    "t_end": 156,
+    "observed": "Still photograph of Chauncey Billups in a Denver Nuggets jersey with text cards and a red 'PLEADED NOT GUILTY' stamp.",
+    "asset_type": "archival_photo",
+    "motion": "animated",
+    "motion_detail": "Text changes dynamically from case identification to coaching context.",
+    "on_screen_text": "CHAUNCEY BILLUPS / Poker case / PLEADED NOT GUILTY / He was coaching in the NBA",
+    "typography_colour": "Red, white, and black",
+    "transition_in": "cut",
+    "narration_relation": "direct_reference",
+    "interpretation": "Introduces Billups as part of a distinct illegal poker scheme."
+   },
+   {
+    "t_start": 156,
+    "t_end": 160,
+    "observed": "Side-by-side comparison graphic featuring Terry Rozier on the left and Chauncey Billups on the right under a banner.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Two photos animate into split screen positions with respective captions.",
+    "on_screen_text": "TWO DIFFERENT CASES / ROZIER Inside information case / BILLUPS Poker case",
+    "typography_colour": "White, red, and black on dark background",
+    "transition_in": "slide",
+    "narration_relation": "direct_reference",
+    "interpretation": "Clarifies for the audience that these are two separate federal cases."
+   },
+   {
+    "t_start": 160,
+    "t_end": 163,
+    "observed": "Close-up stock video of hands dealing cards and chips across a felt poker table.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Slow push-in on the cards and chip stacks.",
+    "on_screen_text": "LIKE A FILM",
+    "typography_colour": "Red and white badge",
+    "transition_in": "cut",
+    "narration_relation": "illustrative",
+    "interpretation": "Dramatizes the underground poker narrative."
+   },
+   {
+    "t_start": 163,
+    "t_end": 165,
+    "observed": "Grid of 31 human silhouette icons arranged in rows, with several turning red.",
+    "asset_type": "chart",
+    "motion": "animated",
+    "motion_detail": "Icons appear and highlight in sequence.",
+    "on_screen_text": "31 PEOPLE CHARGED",
+    "typography_colour": "Red and white",
+    "transition_in": "cut",
+    "narration_relation": "direct_reference",
+    "interpretation": "Visualizes the scale of the federal indictment."
+   },
+   {
+    "t_start": 165,
+    "t_end": 168,
+    "observed": "Close-up footage of poker chips behind a glass tumbler over an animated background of green matrix computer code.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Footage blurred into digital rain code graphic.",
+    "on_screen_text": "WIRELESS CHEATING TECHNOLOGY",
+    "typography_colour": "Glowing red and white",
+    "transition_in": "wipe",
+    "narration_relation": "direct_reference",
+    "interpretation": "Emphasizes the sophisticated high-tech cheating mechanism alleged by prosecutors."
+   },
+   {
+    "t_start": 168,
+    "t_end": 172,
+    "observed": "Stock clip of hands handling piles of poker chips.",
+    "asset_type": "footage",
+    "motion": "static",
+    "motion_detail": "Hands raking in chips.",
+    "on_screen_text": "ORGANIZED CRIME",
+    "typography_colour": "Red banner with white text",
+    "transition_in": "cut",
+    "narration_relation": "direct_reference",
+    "interpretation": "Highlights the organized crime connection in the poker scheme."
+   },
+   {
+    "t_start": 172,
+    "t_end": 180,
+    "observed": "Graphic title 'THE BAIT' followed by a line of gray silhouette icons and dealer handling chips.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Icons pop onto the screen, transitioning to hands sliding chips.",
+    "on_screen_text": "THE BAIT / FORMER PRO ATHLETES, ALLEGEDLY USED / 'FACE CARDS' famous enough to pull people to the table",
+    "typography_colour": "Red and white",
+    "transition_in": "cut",
+    "narration_relation": "direct_reference",
+    "interpretation": "Explains the role of celebrities and athletes as lures for wealthy victims."
+   },
+   {
+    "t_start": 180,
+    "t_end": 187,
+    "observed": "Digital document extract with yellow highlighter over text, followed by an animated digital counter of monetary loss.",
+    "asset_type": "document",
+    "motion": "animated",
+    "motion_detail": "Yellow line animates across the news article snippet; numbers increment rapidly to $7.15M.",
+    "on_screen_text": "Victims of the alleged scheme have lost at least $7.15 million since 2019... / $7.15M LOST BY VICTIMS, AT LEAST",
+    "typography_colour": "Black, white, and red",
+    "transition_in": "cut",
+    "narration_relation": "direct_reference",
+    "interpretation": "Provides documentary evidence of the financial losses incurred by victims."
+   },
+   {
+    "t_start": 187,
+    "t_end": 198,
+    "observed": "Night cityscape transitioning to a Department of Justice press conference podium where FBI Assistant Director Christopher Raia speaks.",
+    "asset_type": "footage",
+    "motion": "static",
+    "motion_detail": "Recorded press conference footage; speaker talks at microphone.",
+    "on_screen_text": "THE SAME PRESS CONFERENCE / CHRISTOPHER RAIA / PAGE ONE / CHRISTOPHER RAIA Assistant Director in Charge, FBI New York, 23 October 2025",
+    "typography_colour": "Red, white, and gray",
+    "transition_in": "cut",
+    "narration_relation": "direct_reference",
+    "interpretation": "Presents primary source audio and visual confirmation from law enforcement."
+   },
+   {
+    "t_start": 198,
+    "t_end": 201,
+    "observed": "Large white number '2' transition graphic against a server rack backdrop, moving into an East Coast US map pinning Brooklyn and Cleveland.",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "Map zooms into the Midwest/Northeast corridor with target circles over cities.",
+    "on_screen_text": "2 / NEXT: A PITCHER'S MOUND / BROOKLYN / CLEVELAND",
+    "typography_colour": "White and red",
+    "transition_in": "zoom",
+    "narration_relation": "direct_reference",
+    "interpretation": "Acts as a chapter divider transitioning to the second case involving Major League Baseball."
+   },
+   {
+    "t_start": 201,
+    "t_end": 208,
+    "observed": "Action sports photos of MLB pitchers Emmanuel Clase and Luis Ortiz, accompanied by calendar and stamp graphics.",
+    "asset_type": "archival_photo",
+    "motion": "animated",
+    "motion_detail": "Cards slide into place; calendar flips to November 2025.",
+    "on_screen_text": "EMMANUEL CLASE Cleveland pitcher / LUIS ORTIZ / NOVEMBER 2025 INDICTMENT / BOTH INDICTED / BOTH DENY THE CHARGES",
+    "typography_colour": "White, red, and black",
+    "transition_in": "slide",
+    "narration_relation": "direct_reference",
+    "interpretation": "Introduces the MLB pitching pair indicted for fixing specific pitches."
+   },
+   {
+    "t_start": 208,
+    "t_end": 224,
+    "observed": "Cinematic stock footage of a pitcher throwing and a batter swinging, interspersed with money counting graphic.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Low-angle dynamic tracking shot of pitcher throwing; bills rapidly flip on screen.",
+    "on_screen_text": "ONE PITCH / THAT WAS THE POINT prosecutors say / AS ALLEGED PITCH AGREED IN ADVANCE / FIRST PITCH / THEN THE WAGER / $450,000 ALLEGEDLY WON BY BETTORS",
+    "typography_colour": "White and red",
+    "transition_in": "cut",
+    "narration_relation": "direct_reference",
+    "interpretation": "Illustrates the micro-betting scheme focused on predetermined individual pitches."
+   },
+   {
+    "t_start": 224,
+    "t_end": 234,
+    "observed": "Split comparison graphics of Clase and Ortiz alongside legal team stock imagery.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Split screen dividing pitchers; text boxes slide into position.",
+    "on_screen_text": "18+ PITCHES, AT LEAST, ACCORDING TO ESPN / CLASE: 18+ / ORTIZ: 2 / WHAT CLASE'S LAWYERS ARGUE / DEFENSE: NORMAL BASEBALL STRATEGY",
+    "typography_colour": "White and red",
+    "transition_in": "cut",
+    "narration_relation": "direct_reference",
+    "interpretation": "Contrasts prosecution allegations regarding number of fixed pitches with the defense argument."
+   },
+   {
+    "t_start": 234,
+    "t_end": 246,
+    "observed": "Calendar graphic flipping to November 2026, followed by an open dossier/folder graphic with photos and a 'NOT PROVEN' rubber stamp.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Calendar date flips; folder opens and stamp slams down; scale of justice background appears.",
+    "on_screen_text": "NOVEMBER 2026 TRIAL / NOVEMBER 30 2026 CLOSING ARGUMENTS SET / DEFENSE normal strategy / TRIAL began Nov 2026 / CLOSINGS set for 30 Nov / VERDICT none yet / NOT PROVEN / NO VERDICT NEITHER MAN CONVICTED",
+    "typography_colour": "Red, black, and white",
+    "transition_in": "cut",
+    "narration_relation": "direct_reference",
+    "interpretation": "Provides the legal timeline and status of the MLB trial, clarifying that neither has been convicted."
+   },
+   {
+    "t_start": 246,
+    "t_end": 250,
+    "observed": "Large white numeral '3' graphic over server corridor background, cutting to stock basketball court and a stadium calendar.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Fast cut to basketball game action, then stadium background with flipping calendar.",
+    "on_screen_text": "3 / THE COLLEGES / JANUARY 2026 COLLEGE CASE / A NEW SET OF CHARGES",
+    "typography_colour": "White and red",
+    "transition_in": "zoom",
+    "narration_relation": "direct_reference",
+    "interpretation": "Chapter divider moving into college sports betting scandals."
+   },
+   {
+    "t_start": 250,
+    "t_end": 260,
+    "observed": "Infographic showing rows of 26 person icons, transitioning to an indictment text excerpt and court-level footage of a basketball dribbler.",
+    "asset_type": "chart",
+    "motion": "animated",
+    "motion_detail": "Icons colorize; document highlight animates; basketball dribbler footage cuts in with stat callouts.",
+    "on_screen_text": "26 PEOPLE CHARGED / more than 39 players on more than 17 different NCAA Division I men's basketball teams... fix more than 29 NCAA games... / 17+ DIVISION ONE TEAMS INVOLVED / 29+ GAMES FIXED OR TARGETED",
+    "typography_colour": "White, red, and yellow",
+    "transition_in": "cut",
+    "narration_relation": "direct_reference",
+    "interpretation": "Details the scope of the NCAA Division I point-shaving indictment."
+   },
+   {
+    "t_start": 260,
+    "t_end": 270,
+    "observed": "Stadium graphic transitioning to a flow chart diagram illustrating 'Point Shaving' mechanics.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Diagram connects player, bribe money, and spread decision with animated dashed lines and arrows.",
+    "on_screen_text": "THE OLD NAME / POINT SHAVING / THE PLAY / THE PLAYER / THE PAYERS / Bribe / WHAT GETS DECIDED / THE POINT SPREAD COVER IT, OR NOT / WHILE PAYERS BET ON IT",
+    "typography_colour": "Red, white, and black",
+    "transition_in": "cut",
+    "narration_relation": "direct_reference",
+    "interpretation": "Explains how point shaving works mechanically between fixers, athletes, and the betting market."
+   },
+   {
+    "t_start": 270,
+    "t_end": 277,
+    "observed": "Stock clip of a judge in robes reading legal books, followed by a still of Dr. Harry Levant and a silhouetted Washington Monument.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Book turning shot cuts to portrait graphic with red glowing text.",
+    "on_screen_text": "PEOPLE ACCUSED OF BREAKING RULES / DR. HARRY LEVANT Witness on gambling policy and counseling / WRONG PLACE?",
+    "typography_colour": "Red and white",
+    "transition_in": "cut",
+    "narration_relation": "direct_reference",
+    "interpretation": "Shifts focus from individual athletes to institutional and systemic gambling policy."
+   },
+   {
+    "t_start": 277,
+    "t_end": 290,
+    "observed": "Recorded Senate committee hearing footage of Dr. Harry Levant speaking into a microphone at a witness table.",
+    "asset_type": "footage",
+    "motion": "static",
+    "motion_detail": "Medium close-up of Dr. Levant gesturing while delivering testimony.",
+    "on_screen_text": "DR. HARRY LEVANT Witness on gambling policy and counseling, 20 May 2026",
+    "typography_colour": "White with red header bar",
+    "transition_in": "cut",
+    "narration_relation": "direct_reference",
+    "interpretation": "Provides direct testimony questioning whether sports integrity has been compromised by commercial gambling partnerships."
+   },
+   {
+    "t_start": 290,
+    "t_end": 300,
+    "observed": "Close-up of bills passing through an automated money counter, cutting back to Dr. Levant speaking at the Senate hearing.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Rapid mechanical feeding of cash cuts back to testifying witness.",
+    "on_screen_text": "DR. HARRY LEVANT / Then he went after the business itself / DR. HARRY LEVANT Witness on gambling policy and counseling, 20 May 2026",
+    "typography_colour": "White and red",
+    "transition_in": "cut",
+    "narration_relation": "direct_reference",
+    "interpretation": "Connects Levant's testimony directly to the financial revenue model of sports leagues and gambling operators."
+   },
+   {
+    "t_start": 300,
+    "t_end": 327,
+    "observed": "Hearing footage of Dr. Harry Levant speaking passionately with hand gestures into a microphone behind nameplate 'DR. LEVANT'. Lower-third text card on screen.",
+    "asset_type": "talking_head",
+    "motion": "camera_move",
+    "motion_detail": "Slight camera shake and subtle zoom on Dr. Levant testifying",
+    "on_screen_text": "DR. HARRY LEVANT\nWitness on gambling policy and counseling, 20 May 2026",
+    "typography_colour": "white and black on white banner",
+    "transition_in": "cut",
+    "narration_relation": "complementary",
+    "interpretation": "Presents primary source testimony of an expert witness detailing the systemic partnership between leagues, sportsbooks, and data providers."
+   },
+   {
+    "t_start": 327,
+    "t_end": 333,
+    "observed": "Montage of street basketball dribbling footage with bold text cards appearing sequentially, followed by a close-up angle looking through a basketball hoop chain net.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Live action handheld camera with layered motion graphic kinetic typography",
+    "on_screen_text": "HIS POINT, PUT SIMPLY\nLIVE GAME DATA\nGETS SOLD ON\nBECOMES BETS\nON TINY MOMENTS\nONE MOMENT, ONE BET",
+    "typography_colour": "white and red",
+    "transition_in": "cut",
+    "narration_relation": "illustrative",
+    "interpretation": "Simplifies Dr. Levant's technical explanation of micro-betting into concise graphic bullet points."
+   },
+   {
+    "t_start": 334,
+    "t_end": 336,
+    "observed": "Cutout graphic of Dr. Harry Levant positioned against an evening urban backdrop.",
+    "asset_type": "photo",
+    "motion": "animated",
+    "motion_detail": "Dr. Levant cutout animates forward slightly with lower third text",
+    "on_screen_text": "DR. HARRY LEVANT\nNot only speaking as a researcher",
+    "typography_colour": "white and red",
+    "transition_in": "cut",
+    "narration_relation": "complementary",
+    "interpretation": "Transitions back to Levant's credibility and personal history."
+   },
+   {
+    "t_start": 337,
+    "t_end": 351,
+    "observed": "Hearing testimony footage of Dr. Harry Levant recounting his personal history of gambling addiction and recovery. Helpline advisory banner at top left.",
+    "asset_type": "talking_head",
+    "motion": "static",
+    "motion_detail": "Medium shot of Dr. Levant speaking",
+    "on_screen_text": "Mentions suicide. In the US, call or text 988 for support.\nDR. HARRY LEVANT\nSpeaking about his own recovery, 20 May 2026",
+    "typography_colour": "white on black / white on dark grey",
+    "transition_in": "cut",
+    "narration_relation": "complementary",
+    "interpretation": "Provides emotional human stakes through personal lived experience testimony."
+   },
+   {
+    "t_start": 352,
+    "t_end": 357,
+    "observed": "Time-lapse footage of the Washington Monument followed by three graphic cards showing an empty city plaza ('STATES'), a stadium ('LEAGUES'), and poker chips ('OPERATORS').",
+    "asset_type": "mixed",
+    "motion": "mixed",
+    "motion_detail": "Time-lapse sky movement followed by cards popping into a 3-column layout",
+    "on_screen_text": "THE INDUSTRY'S ANSWER\nWORKING TOGETHER ON PROTECTIONS, THEY SAID\nSTATES | LEAGUES | OPERATORS",
+    "typography_colour": "white and red",
+    "transition_in": "cut",
+    "narration_relation": "illustrative",
+    "interpretation": "Summarizes the defense offered by the gambling and sporting establishment."
+   },
+   {
+    "t_start": 358,
+    "t_end": 365,
+    "observed": "Dark graphic map highlighting Tennessee in red, followed by stock footage of counting US hundred-dollar bills, and hands using a smartphone.",
+    "asset_type": "mixed",
+    "motion": "animated",
+    "motion_detail": "Map zoom into Tennessee, then close-up macro shots with animated text overlays",
+    "on_screen_text": "A STATE REGULATOR SPOKE\nTENNESSEE\nNO CREDIT CARD DEPOSITS\nYOU CAN SET LIMITS\nSOMETHING NEWER\nPREDICTION MARKETS",
+    "typography_colour": "white and red",
+    "transition_in": "cut",
+    "narration_relation": "illustrative",
+    "interpretation": "Outlines specific state-level consumer protection regulations before pivoting to unregulated prediction markets."
+   },
+   {
+    "t_start": 366,
+    "t_end": 375,
+    "observed": "Portrait graphic of Sen. Ted Cruz followed by Senate Commerce Committee footage of Ted Cruz speaking from his chairman desk.",
+    "asset_type": "talking_head",
+    "motion": "mixed",
+    "motion_detail": "Graphic card slide followed by committee hearing video feed",
+    "on_screen_text": "SEN. TED CRUZ\nChairman, Senate Commerce Committee\nTED CRUZ\nU.S. senator, chairman of the Senate Commerce Committee, 20 May 2026",
+    "typography_colour": "white on red / white",
+    "transition_in": "cut",
+    "narration_relation": "complementary",
+    "interpretation": "Introduces congressional scrutiny focused specifically on proposition bets and game-fixing."
+   },
+   {
+    "t_start": 376,
+    "t_end": 386,
+    "observed": "Silhouette of a soldier against dusk, calendar graphic for 'APRIL 2026', Department of Justice seal, DOJ press release excerpt, and portrait of Nicol\u00e1s Maduro.",
+    "asset_type": "mixed",
+    "motion": "animated",
+    "motion_detail": "Sliding paper graphics and text highlights over digital code background",
+    "on_screen_text": "NOT ONLY SPORT\nAPRIL 2026\nJUSTICE DEPARTMENT\nA NEW CHARGE\nGANNON KEN VAN DYKE\nA U.S. SOLDIER\nNICOL\u00c1S MADURO",
+    "typography_colour": "white, red, black",
+    "transition_in": "cut",
+    "narration_relation": "illustrative",
+    "interpretation": "Broadens scope beyond athletics to demonstrate national security insider trading on prediction markets."
+   },
+   {
+    "t_start": 387,
+    "t_end": 395,
+    "observed": "Polymarket logo on digital background, cash being counted with '$400,000+' text, silhouette of judge with law book and scales of justice, calendar for December 2026 trial.",
+    "asset_type": "mixed",
+    "motion": "mixed",
+    "motion_detail": "Animated number counter, macro footage, sliding calendar card",
+    "on_screen_text": "Polymarket\nTRADES ON POLYMARKET\n$397,875+\n$400,000+\nALLEGEDLY MADE, MORE THAN\nPLEADED NOT GUILTY\nDECEMBER 2026\nTRIAL\nWAS SET FOR DECEMBER",
+    "typography_colour": "white, red, cyan",
+    "transition_in": "cut",
+    "narration_relation": "illustrative",
+    "interpretation": "Details the financial scope and legal status of the Polymarket soldier indictment."
+   },
+   {
+    "t_start": 396,
+    "t_end": 411,
+    "observed": "Rapid visual summary of individuals implicated: photo of Damon Jones in Cavaliers uniform, photos of Terry Rozier and Chauncey Billups, photos of Emmanuel Clase and Luis Ortiz, grid of 26 stick-figure icons turning red for college athletes, and Dr. Harry Levant cutout.",
+    "asset_type": "archival_photo",
+    "motion": "animated",
+    "motion_detail": "Sequential card reveals and icon color fills",
+    "on_screen_text": "DAMON JONES / PLEADED GUILTY\nNOT GUILTY PLEAS / ROZIER says innocent / BILLUPS says innocent\nCLASE no verdict yet / LUIS ORTIZ\nCHARGED OVER COLLEGE GAMES\nDR. HARRY LEVANT / Told the Senate the business itself is crushing families",
+    "typography_colour": "white and red",
+    "transition_in": "cut",
+    "narration_relation": "illustrative",
+    "interpretation": "Provides a comprehensive tally of legal proceedings across professional and collegiate sports."
+   },
+   {
+    "t_start": 412,
+    "t_end": 424,
+    "observed": "Close-up of basketball entering and missing a hoop, stacks of cash, street basketball dribbler, settling on an empty blurred stadium field with pulsating red text, fading to black.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Slow-motion sports and cash footage leading to static stadium shot with text pulse",
+    "on_screen_text": "ONE MISSED SHOT\nTHAT MISS HAS A PRICE\nTHE NEXT TIME A STAR MISSES\nJUST AN OFF NIGHT?",
+    "typography_colour": "white and glowing red",
+    "transition_in": "cut",
+    "narration_relation": "illustrative",
+    "interpretation": "Leaves the viewer with an unsettling rhetorical question challenging how they perceive unexpected sports outcomes."
+   }
+  ],
+  "audio_timeline": [
+   {
+    "t_start": 0,
+    "t_end": 7,
+    "narration_delivery": "Clear, steady documentary voiceover reading quote and introducing Damon Jones.",
+    "music": "Low ambient bass drone.",
+    "sound_effects": "Swish of basketball through chain net.",
+    "intensity_change": "starts intense, settles into deliberate exposition",
+    "pause": "none",
+    "observed": "Voiceover reads quote: 'I knew these games were rigged, and that players were being cheated. That's Damon Jones...'",
+    "interpretation": "Engaging hook with solemn journalistic tone."
+   },
+   {
+    "t_start": 7,
+    "t_end": 23,
+    "narration_delivery": "Measured, rhythmic enumeration of facts.",
+    "music": "Rhythmic synth pulsing background bed.",
+    "sound_effects": "Subtle swooshes on text card appearances and transitions.",
+    "intensity_change": "building tension through rapid naming of sports",
+    "pause": "none",
+    "observed": "Narrator details Jones's guilty plea to two counts of wire fraud conspiracy, then lists sports: 'Basketball. Baseball. College games. A poker table.'",
+    "interpretation": "Broadens the scope from one athlete to an entire systemic issue."
+   },
+   {
+    "t_start": 23,
+    "t_end": 46,
+    "narration_delivery": "Reflective and analytical narration explaining public assumptions versus facts.",
+    "music": "Suspenseful electronic pulse continuing.",
+    "sound_effects": "Logo pop hits at 0:24-0:26.",
+    "intensity_change": "steady",
+    "pause": "short pause before prosecutor speech at 0:46",
+    "observed": "Narrator discusses fan assumptions and primary records: 'So I went through what's actually on the record...'",
+    "interpretation": "Positions channel as an objective examiner of complex records."
+   },
+   {
+    "t_start": 46,
+    "t_end": 112,
+    "narration_delivery": "Oratorical, formal federal prosecutor delivery.",
+    "music": "Very faint low tone underneath archival speech.",
+    "sound_effects": "Press conference room reverb, camera shutter clicks.",
+    "intensity_change": "crescendo towards moral plea regarding sports integrity",
+    "pause": "natural oratorical pauses",
+    "observed": "David Metcalf speaks about criminals polluting sports purity and the DOJ stepping in.",
+    "interpretation": "Federal authority articulating the legal and moral stakes."
+   },
+   {
+    "t_start": 112,
+    "t_end": 118,
+    "narration_delivery": "Dry, observant voiceover transition.",
+    "music": "Subtle bass pulse re-enters.",
+    "sound_effects": "Paper flutter / calendar slide sound.",
+    "intensity_change": "neutral",
+    "pause": "none",
+    "observed": "Narrator: 'It sounds like a speech. Four months later, the Senate was worried about the very same thing.'",
+    "interpretation": "Smooth transition linking judicial rhetoric to legislative worry."
+   },
+   {
+    "t_start": 118,
+    "t_end": 134,
+    "narration_delivery": "Measured southern cadence of Senator reading hearing statement.",
+    "music": "none",
+    "sound_effects": "Committee room acoustic resonance, paper shuffling.",
+    "intensity_change": "deliberate and solemn",
+    "pause": "measured pauses between sentences",
+    "observed": "Sen. Blackburn: 'When Americans watch their favorite sports team, they don't want to worry about the game being rigged...'",
+    "interpretation": "Framing the scandal from the perspective of fan trust and sports culture."
+   },
+   {
+    "t_start": 134,
+    "t_end": 145,
+    "narration_delivery": "Energetic, narrative-driving documentary tone setting the scene in Brooklyn.",
+    "music": "Tense investigative electronic rhythm with rising percussion.",
+    "sound_effects": "Number cue sound, digital whoosh on map animation.",
+    "intensity_change": "rises abruptly with chapter marker",
+    "pause": "none",
+    "observed": "Narrator: 'So start on October 23rd, 2025. One morning, two federal cases...'",
+    "interpretation": "Initiates the detailed case-by-case breakdown."
+   },
+   {
+    "t_start": 145,
+    "t_end": 150,
+    "narration_delivery": "Formal announcement delivery at press briefing.",
+    "music": "Low background drone beneath press conference audio.",
+    "sound_effects": "Room microphone ambiance.",
+    "intensity_change": "steady",
+    "pause": "none",
+    "observed": "Joseph Nocella Jr.: 'To be clear, we're announcing today indictments in two major cases...'",
+    "interpretation": "Primary official record outlining the two distinct criminal schemes."
+   },
+   {
+    "t_start": 150,
+    "t_end": 160,
+    "narration_delivery": "Clear, steady, documentary narrator delivering factual updates on legal pleas.",
+    "music": "Low ambient synth drone maintaining investigative tension.",
+    "sound_effects": "Subtle digital clicks on graphic transitions.",
+    "intensity_change": "Steady and informative.",
+    "pause": "Brief breath between sentences.",
+    "observed": "Narrator states: 'Rozier is charged there. He's pleaded not guilty. Chauncey Billups, who was coaching in the NBA, is charged in the other case, the poker one. He's pleaded not guilty too.'",
+    "interpretation": "Establishes parallel cases and formal plea statuses."
+   },
+   {
+    "t_start": 160,
+    "t_end": 178,
+    "narration_delivery": "Engaged and narrative, emphasizing dramatic elements.",
+    "music": "Pulsing electronic bassline underneath narration.",
+    "sound_effects": "Ruffling card and chip audio cues coinciding with visuals.",
+    "intensity_change": "Rises slightly to match the movie-like comparison.",
+    "pause": "Short pause after 'like a film'.",
+    "observed": "Narrator states: 'And that poker case sounds like a film. 31 people charged. Prosecutors say the games were rigged with wireless cheating technology, some of them backed by organized crime families.'",
+    "interpretation": "Heightens viewer engagement by highlighting sensational aspects of the indictment."
+   },
+   {
+    "t_start": 178,
+    "t_end": 191,
+    "narration_delivery": "Analytical, reading key statistics.",
+    "music": "Low sustained synth pad with soft percussive ticking.",
+    "sound_effects": "Highlighter marker squeak and cash counter digital flutter.",
+    "intensity_change": "Measured.",
+    "pause": "none",
+    "observed": "Narrator states: 'The part that got me is the bait. Former pro athletes were allegedly used as 'face cards', famous enough to pull people to the table. According to CNBC, victims lost at least $7.15 million.'",
+    "interpretation": "Explains how celebrity status was exploited to lure victims."
+   },
+   {
+    "t_start": 191,
+    "t_end": 198,
+    "narration_delivery": "Official press conference address by FBI Assistant Director.",
+    "music": "Music drops out completely for authentic press conference audio.",
+    "sound_effects": "Room reverberation and microphone proximity effect.",
+    "intensity_change": "Authoritative and serious.",
+    "pause": "Natural speaker pause before 'this is only the tip'.",
+    "observed": "Christopher Raia says: 'As with most cases we work, this is only the tip of the iceberg for the FBI and the US Attorney's office.'",
+    "interpretation": "Direct quote establishing that further investigations and charges are likely."
+   },
+   {
+    "t_start": 198,
+    "t_end": 208,
+    "narration_delivery": "Narrator resumes with transitional phrase.",
+    "music": "Rhythmic low-tempo synth beat starts up.",
+    "sound_effects": "Deep sub-bass impact whoosh at chapter number '2'.",
+    "intensity_change": "Picks up momentum.",
+    "pause": "none",
+    "observed": "Narrator states: 'Which brings us to a mound in Cleveland. Pitchers Emmanuel Clase and Luis Ortiz were indicted in November 2025. Both deny the charges.'",
+    "interpretation": "Smooth transition from basketball/poker to baseball."
+   },
+   {
+    "t_start": 208,
+    "t_end": 234,
+    "narration_delivery": "Deliberate and explanatory, pacing out the mechanics of pitch-fixing.",
+    "music": "Minimalist synth pulse with repetitive bass notes.",
+    "sound_effects": "Subtle whoosh on text pop-ups.",
+    "intensity_change": "Steady.",
+    "pause": "none",
+    "observed": "Narrator explains: 'Think about how small a single pitch is. Prosecutors say that was the point. They say the two agreed on specific pitches in advance, often the first of an at-bat, so bettors could wager on them... ESPN reports Clase is accused over at least 18 pitches in 17 games, and Ortiz over two.'",
+    "interpretation": "Breaks down micro-betting manipulation in baseball."
+   },
+   {
+    "t_start": 234,
+    "t_end": 246,
+    "narration_delivery": "Formal and neutral legal reporting.",
+    "music": "Subdued ambient bed.",
+    "sound_effects": "Heavy stamp thud effect when 'NOT PROVEN' hits the dossier.",
+    "intensity_change": "Lower, grounded tone.",
+    "pause": "none",
+    "observed": "Narrator states: 'Clase's lawyers argue those were normal baseball strategy. The trial began in November 2026, with closing arguments set for November 30th. When this was made, there was no verdict. Neither man had been convicted.'",
+    "interpretation": "Adheres to responsible journalism by outlining defense arguments and lack of conviction."
+   },
+   {
+    "t_start": 246,
+    "t_end": 270,
+    "narration_delivery": "Energetic transition into third scandal topic.",
+    "music": "New bassline groove begins with electronic percussion.",
+    "sound_effects": "Deep boom on chapter number '3' card.",
+    "intensity_change": "Rises with new topic introduction.",
+    "pause": "Short pause after 'The colleges.'",
+    "observed": "Narrator states: 'Then the colleges. In January 2026, 26 people were charged. Prosecutors allege players on more than 17 Division One teams were involved, with more than 29 games fixed or targeted. The method has an old name: point shaving...'",
+    "interpretation": "Introduces college basketball point shaving allegations."
+   },
+   {
+    "t_start": 270,
+    "t_end": 277,
+    "narration_delivery": "Reflective and pivoting toward broader systemic questions.",
+    "music": "Music thins out to high ambient pads.",
+    "sound_effects": "none",
+    "intensity_change": "Subdued, contemplative.",
+    "pause": "Brief pause before introducing the witness.",
+    "observed": "Narrator notes: 'So far this is about people accused of breaking rules. But one witness at that Senate hearing said you're looking in the wrong place.'",
+    "interpretation": "Sets up a conceptual pivot from individual wrongdoing to systemic industry failure."
+   },
+   {
+    "t_start": 277,
+    "t_end": 300,
+    "narration_delivery": "Passionate, clear spoken testimony by congressional hearing witness.",
+    "music": "Subtle low ambient tone underneath, but speech dominates cleanly.",
+    "sound_effects": "Microphone acoustic resonance from congressional committee room.",
+    "intensity_change": "Emotionally charged and serious.",
+    "pause": "Natural oratorical pauses between sentences.",
+    "observed": "Dr. Harry Levant speaks: 'Integrity isn't just can the American people trust the result of the Cubs-Cardinals game? Each of us now have to make that decision for ourselves because sports have sold their integrity to the gambling industry... There's a much broader issue here, which is how the sports leagues, including the NCAA...'",
+    "interpretation": "Delivers an indictment of the commercial alliance between sports institutions and sports betting corporations."
+   },
+   {
+    "t_start": 300,
+    "t_end": 327,
+    "narration_delivery": "Dr. Levant delivering impassioned testimony with deliberate, articulate cadence",
+    "music": "very low subtle ambient drone",
+    "sound_effects": "microphone acoustic resonance of hearing chamber",
+    "intensity_change": "rising emotional and argumentative intensity",
+    "pause": "brief rhetorical pauses between key phrases",
+    "observed": "Live speech by Dr. Levant describing how leagues, owners, and players sell real-time data to sportsbooks for billions.",
+    "interpretation": "Establishes institutional critique directly through expert witness testimony."
+   },
+   {
+    "t_start": 327,
+    "t_end": 336,
+    "narration_delivery": "male voiceover, clear, documentary explainer tone, measured pacing",
+    "music": "tense electronic pulse and bass synth",
+    "sound_effects": "whooshes on text card appearances, basketball dribbling sound effect",
+    "intensity_change": "steady",
+    "pause": "none",
+    "observed": "Narrator summarizes Levant's testimony regarding micro-betting.",
+    "interpretation": "Distills complex systemic issue into accessible narrative stakes."
+   },
+   {
+    "t_start": 337,
+    "t_end": 351,
+    "narration_delivery": "vulnerable, somber personal recollection by Dr. Levant",
+    "music": "melancholic, soft atmospheric pad",
+    "sound_effects": "room reverberation",
+    "intensity_change": "subdued, deeply serious",
+    "pause": "slight pause after mentioning suicide attempt",
+    "observed": "Levant recounts his gambling addiction, suicide attempt in 2014, and first bets as a youth.",
+    "interpretation": "Underscores severe human toll of gambling addiction."
+   },
+   {
+    "t_start": 352,
+    "t_end": 365,
+    "narration_delivery": "analytical, brisk investigative reporting style",
+    "music": "rhythmic suspenseful electronic percussion and synth pad",
+    "sound_effects": "subtle paper/card transition thuds",
+    "intensity_change": "moderate upward momentum",
+    "pause": "short pause between industry arguments and state regulations",
+    "observed": "Narrator explains how regulators and leagues claim they are collaborating on protections.",
+    "interpretation": "Examines counterarguments and existing regulatory frameworks."
+   },
+   {
+    "t_start": 366,
+    "t_end": 375,
+    "narration_delivery": "Sen. Cruz speaking with gravelly, authoritative congressional cadence",
+    "music": "subtle low bass drone",
+    "sound_effects": "committee microphone ambience and paper rustling",
+    "intensity_change": "firm and serious",
+    "pause": "none",
+    "observed": "Ted Cruz states that prop bets are at the center of recent game rigging allegations.",
+    "interpretation": "Validates concern at the highest legislative level."
+   },
+   {
+    "t_start": 376,
+    "t_end": 411,
+    "narration_delivery": "firm, rapid-fire journalistic recap",
+    "music": "driving, urgent investigative synth track with ticking percussion",
+    "sound_effects": "digital click and riser accents",
+    "intensity_change": "high intensity during case rollup",
+    "pause": "brief pauses separating each legal case",
+    "observed": "Narrator chronicles the soldier's insider trading case on Polymarket and tallies all defendants.",
+    "interpretation": "Demonstrates epidemic breadth of integrity issues across domains."
+   },
+   {
+    "t_start": 412,
+    "t_end": 424,
+    "narration_delivery": "reflective, thought-provoking final rhetorical delivery",
+    "music": "lingering dark synth tone decaying into silence",
+    "sound_effects": "basketball rim clank, swoosh",
+    "intensity_change": "tapering down to ominous unresolved ending",
+    "pause": "deliberate silence following final spoken question",
+    "observed": "Narrator poses final thought: 'Will you just think he had an off night?'",
+    "interpretation": "Plants lasting skepticism in viewer's mind regarding athletic integrity."
+   }
+  ],
+  "story_structure": [
+   {
+    "stage": "setup",
+    "t_start": 0,
+    "t_end": 26,
+    "observed": "Opens with Damon Jones's confession and wire fraud plea, linking NBA, MLB, NCAA, and illegal gambling.",
+    "interpretation": "Establishes premise that sports rigging is no longer a fringe suspicion but an established federal crime."
+   },
+   {
+    "stage": "escalation",
+    "t_start": 27,
+    "t_end": 134,
+    "observed": "Contrasts the fans' assumption of competitive honesty against federal prosecutors' warnings and Senate hearings.",
+    "interpretation": "Demonstrates how deep public trust was breached, justifying government intervention."
+   },
+   {
+    "stage": "development",
+    "t_start": 135,
+    "t_end": 150,
+    "observed": "Introduces Chapter 1, anchoring the chronological timeline on October 23, 2025 with the Brooklyn U.S. Attorney's dual indictment announcement.",
+    "interpretation": "Shifts into granular documentary reporting of specific indictments."
+   },
+   {
+    "stage": "development",
+    "t_start": 150,
+    "t_end": 198,
+    "observed": "Covers the federal illegal poker ring indictment involving Terry Rozier and Chauncey Billups, including high-tech cheating and organized crime involvement.",
+    "interpretation": "Deepens the ongoing exploration of professional athletes entangled in illegal gambling schemes."
+   },
+   {
+    "stage": "escalation",
+    "t_start": 198,
+    "t_end": 246,
+    "observed": "Section 2 focuses on MLB pitchers Emmanuel Clase and Luis Ortiz, their alleged pitch manipulation, betting sums, and upcoming trial.",
+    "interpretation": "Broadens the scope from basketball/poker to micro-betting fixing within Major League Baseball."
+   },
+   {
+    "stage": "evidence",
+    "t_start": 246,
+    "t_end": 270,
+    "observed": "Section 3 details the college basketball point-shaving indictment involving over 17 Division I teams and 29 games.",
+    "interpretation": "Shows that corruption spans amateur/collegiate levels as well as professional leagues."
+   },
+   {
+    "stage": "payoff",
+    "t_start": 270,
+    "t_end": 300,
+    "observed": "Shifts from criminal prosecutions to Senate testimony by Dr. Harry Levant criticizing sports leagues' monetization of gambling.",
+    "interpretation": "Elevates the video from a crime rundown to an institutional critique of sports league ethics."
+   },
+   {
+    "stage": "escalation",
+    "t_start": 300,
+    "t_end": 351,
+    "observed": "Expert witness explains structural micro-betting incentives and shares harrowing personal addiction history.",
+    "interpretation": "Deepens moral and human urgency of the issue beyond simple rule-breaking."
+   },
+   {
+    "stage": "evidence",
+    "t_start": 352,
+    "t_end": 395,
+    "observed": "Examines state regulatory responses, Senate hearings, and expanding scandals into military insider prediction markets.",
+    "interpretation": "Demonstrates that the crisis touches federal law enforcement, financial speculation, and national security."
+   },
+   {
+    "stage": "payoff",
+    "t_start": 396,
+    "t_end": 411,
+    "observed": "Comprehensive scorecard of all implicated athletes, coaches, and college players identified in the report.",
+    "interpretation": "Consolidates all investigations covered into an undeniable pattern."
+   },
+   {
+    "stage": "ending",
+    "t_start": 412,
+    "t_end": 424,
+    "observed": "Rhetorical question framed over imagery of a missed basketball shot and an empty stadium.",
+    "interpretation": "Leaves viewer questioning the authenticity of modern televised sports."
+   }
+  ],
+  "specific_examples": [
+   {
+    "t": 13,
+    "claim": "Damon Jones pleaded guilty to two counts of wire fraud conspiracy",
+    "evidence": "On-screen DOJ press release document from Eastern District of New York explicitly stating this plea."
+   },
+   {
+    "t": 46,
+    "claim": "U.S. Attorney David Metcalf delivered remarks on sports corruption in January 2026",
+    "evidence": "Broadcast footage with lower third identifying David Metcalf, Eastern District of Pennsylvania, dated 15 January 2026."
+   },
+   {
+    "t": 118,
+    "claim": "Senator Marsha Blackburn chaired a Senate hearing on sports rigging",
+    "evidence": "C-SPAN committee hearing footage with desk nameplate reading 'MRS. BLACKBURN'."
+   },
+   {
+    "t": 180,
+    "claim": "Victims of the poker scheme lost at least $7.15 million.",
+    "evidence": "On-screen highlight of CNBC reporting quoting the Brooklyn federal court indictment."
+   },
+   {
+    "t": 224,
+    "claim": "Emmanuel Clase was accused of fixing over 18 pitches across 17 games.",
+    "evidence": "On-screen ESPN attribution graphic displayed with specific pitch count breakdown."
+   },
+   {
+    "t": 252,
+    "claim": "Over 39 players on more than 17 NCAA Division I teams were implicated.",
+    "evidence": "Text excerpt from justice.gov indictment document displayed on screen."
+   },
+   {
+    "t": 340,
+    "claim": "Dr. Levant attempted suicide due to gambling addiction",
+    "evidence": "Dr. Levant directly testifies under oath: 'I made my last bet on April 27th, 2014, and survived a near-suicide attempt that same night.'"
+   },
+   {
+    "t": 379,
+    "claim": "U.S. soldier indicted for trading on Polymarket using classified intelligence",
+    "evidence": "DOJ press release excerpt shows indictment of Gannon Ken Van Dyke for allegedly making over $400,000 trading on Polymarket regarding the capture of Nicol\u00e1s Maduro."
+   }
+  ],
+  "limitations": [
+   "Case names and full docket numbers are partially cropped on some DOJ document screen captures.",
+   "Dates depicted in on-screen graphics reference future/projected trial events (e.g. 2025/2026), indicating either speculative reporting or forward-dated legal timeline documentation.",
+   "Evaluation is limited strictly to the first 150 seconds of the video as per instructions.",
+   "This review covers only the middle segment between 150s and 300s of the full video.",
+   "Visual segment begins mid-testimony at 300 seconds as instructed; earlier context from 00:00 to 05:00 is not included in this evaluation window."
+  ],
+  "production_by_segment": [
+   {
+    "segment": [
+     0,
+     150
+    ],
+    "production": {
+     "editing_rhythm": {
+      "observed": "Rapid, punchy cuts during introductory montage and text callouts (1-2 seconds per visual), followed by longer sustained clips (30-60 seconds) for official speeches.",
+      "estimated_cuts_per_minute": 18,
+      "measured": false,
+      "counted_over": "0:00 to 2:30"
+     },
+     "recurring_visual_devices": [
+      {
+       "device": "Tear-off calendar graphic marking specific dates",
+       "example_timestamps": [
+        11,
+        113,
+        136
+       ]
+      },
+      {
+       "device": "Red text pill banner with white bold lettering",
+       "example_timestamps": [
+        4,
+        15,
+        18,
+        19,
+        20,
+        21,
+        22,
+        37,
+        42,
+        115,
+        141
+       ]
+      },
+      {
+       "device": "DOJ court document zoom with yellow highlight",
+       "example_timestamps": [
+        13,
+        33
+       ]
+      }
+     ],
+     "graphic_design_language": {
+      "observed": "Clean minimalist dark mode aesthetic with bold sans-serif type, red rectangular badges, white body text, and glowing red headline text."
+     },
+     "colour": {
+      "observed": "Predominantly dark gray/black backgrounds, stark white typography, and vibrant red accent highlights."
+     },
+     "typography": {
+      "observed": "Heavy bold sans-serif font (resembling Montserrat or similar grotesque sans) in uppercase for titles, clean readable weights for subtitles."
+     },
+     "visual_evidence_quality": {
+      "observed": "Primary court records from justice.gov, official C-SPAN and DOJ press briefing video, and attributed news articles.",
+      "interpretation": "High credibility due to reliance on unedited federal press conferences and verbatim filings."
+     },
+     "techniques_worth_learning": [
+      {
+       "technique": "Contrasting guilty pleas with not-guilty pleas side-by-side to maintain legal fairness and clarity",
+       "example_t": 36,
+       "interpretation": "Prevents misleading viewers while handling co-defendants with different legal postures."
+      },
+      {
+       "technique": "Using animated date cards to ground non-linear storytelling",
+       "example_t": 11,
+       "interpretation": "Ensures the viewer tracks chronological legal developments effortlessly."
+      }
+     ]
+    }
+   },
+   {
+    "segment": [
+     150,
+     300
+    ],
+    "production": {
+     "editing_rhythm": {
+      "observed": "Rapid, motion-graphic driven cuts averaging 3-5 seconds during narration, slowing down for real-world footage clips (press conference and Senate testimony).",
+      "estimated_cuts_per_minute": 18,
+      "measured": false,
+      "counted_over": "150s to 300s (2.5 minutes)"
+     },
+     "recurring_visual_devices": [
+      {
+       "device": "Red and white boxed text labels with dark background",
+       "example_timestamps": [
+        150,
+        152,
+        156,
+        201,
+        273
+       ]
+      },
+      {
+       "device": "Numbered chapter cards with server room background",
+       "example_timestamps": [
+        198,
+        246
+       ]
+      },
+      {
+       "device": "Document excerpts with animated yellow highlighter",
+       "example_timestamps": [
+        180,
+        252
+       ]
+      },
+      {
+       "device": "Icon arrays representing groups of indicted individuals",
+       "example_timestamps": [
+        163,
+        172,
+        250
+       ]
+      }
+     ],
+     "graphic_design_language": {
+      "observed": "Clean investigative crime journalism style using high-contrast bold sans-serif type, red warning banners, white accents, and dark vignette textures."
+     },
+     "colour": {
+      "observed": "Predominantly dark charcoal/black backgrounds with vibrant red accent bars, bright white typography, and yellow highlighting."
+     },
+     "typography": {
+      "observed": "Bold uppercase sans-serif font for headlines and badges; clean medium sans-serif for secondary descriptive labels."
+     },
+     "visual_evidence_quality": {
+      "observed": "Includes official press conference video (FBI / DOJ), authentic Senate hearing broadcast footage, and highlighted court document transcripts.",
+      "interpretation": "Combines authoritative primary sources with stock illustrative footage to maintain visual rhythm while preserving credibility."
+     },
+     "techniques_worth_learning": [
+      {
+       "technique": "Flowchart diagramming of complex criminal schemes (point-shaving breakdown)",
+       "example_t": 263,
+       "interpretation": "Visualizing the mechanics of point shaving with connecting lines and icons makes abstract sports betting manipulation instantly comprehensible."
+      },
+      {
+       "technique": "Numbered structural transition cards between topic pillars",
+       "example_t": 198,
+       "interpretation": "Keeps multi-faceted reporting structured and easy to follow across different sports."
+      }
+     ]
+    }
+   },
+   {
+    "segment": [
+     300,
+     424
+    ],
+    "production": {
+     "editing_rhythm": {
+      "observed": "Fast-paced documentary edit combining live archival hearing footage, motion graphics cards, and cinematic stock B-roll.",
+      "estimated_cuts_per_minute": 15,
+      "measured": false,
+      "counted_over": "300s to 424s"
+     },
+     "recurring_visual_devices": [
+      {
+       "device": "Lower-third identity cards with two-tone rectangular banners",
+       "example_timestamps": [
+        300,
+        337,
+        361
+       ]
+      },
+      {
+       "device": "Bold kinetic typographic phrases breaking down complex testimony",
+       "example_timestamps": [
+        328,
+        353,
+        413
+       ]
+      },
+      {
+       "device": "Calendar graphic representing indictment and trial dates",
+       "example_timestamps": [
+        377,
+        393
+       ]
+      }
+     ],
+     "graphic_design_language": {
+      "observed": "Dark corporate investigative theme with dark grey/black backgrounds, crisp white and glowing crimson typography, and branded CLAUSE watermark in top right corner."
+     },
+     "colour": {
+      "observed": "Predominantly dark moody palette accented by saturated warning red, crisp white, and occasional institutional blue."
+     },
+     "typography": {
+      "observed": "Heavy condensed modern sans-serif uppercase font for titles and keywords; clean regular sans-serif for secondary informational captions."
+     },
+     "visual_evidence_quality": {
+      "observed": "Direct official U.S. Senate Commerce Committee video feeds, DOJ indictment press releases, and verifiable player portraits.",
+      "interpretation": "Provides high evidential authenticity grounded in official government proceedings."
+     },
+     "techniques_worth_learning": [
+      {
+       "technique": "Tricolor graphic categorization (States/Leagues/Operators) to synthesize regulatory responses in seconds",
+       "example_t": 355,
+       "interpretation": "Organizes complex bureaucratic relationships into an easily readable visual taxonomy."
+      }
+     ]
+    }
+   }
+  ],
+  "confidence_by_segment": [
+   {
+    "segment": [
+     0,
+     150
+    ],
+    "confidence": {
+     "visual": "high",
+     "audio": "high",
+     "notes": "Both visual graphics, transcripts, and speaker identifications are verified directly from clear on-screen titles and crisp audio."
+    }
+   },
+   {
+    "segment": [
+     150,
+     300
+    ],
+    "confidence": {
+     "visual": "high",
+     "audio": "high",
+     "notes": "Both video and audio elements are completely clear, with legible on-screen text and distinct spoken audio throughout the segment."
+    }
+   },
+   {
+    "segment": [
+     300,
+     424
+    ],
+    "confidence": {
+     "visual": "high",
+     "audio": "high",
+     "notes": "Direct official transcripts, captions, and graphics are clearly legible throughout the segment."
+    }
+   }
+  ]
+ }
+}

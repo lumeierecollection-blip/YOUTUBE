@@ -1,0 +1,328 @@
+{
+ "video_id": "5ygk42Oso1U",
+ "url": "https://www.youtube.com/watch?v=5ygk42Oso1U",
+ "channel_key": "hidden-past",
+ "reference_channel": "OURS (published)",
+ "role": "ours",
+ "media_resolution": "default",
+ "duration_seconds": 31,
+ "analysed_windows": [
+  [
+   0,
+   32
+  ]
+ ],
+ "not_analysed": null,
+ "segment_seconds": null,
+ "analysis_date": "2026-12-13",
+ "label": "AI VIDEO+AUDIO ANALYSIS (Gemini); not human viewing or listening",
+ "attempts": [
+  {
+   "seg": null,
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 200,
+   "seconds": 100.4,
+   "error": ""
+  }
+ ],
+ "status": "OK",
+ "model": "gemini-3.8-flash",
+ "usage_by_request": [
+  {
+   "promptTokenCount": 3578,
+   "candidatesTokenCount": 3200,
+   "totalTokenCount": 7357,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 837
+    },
+    {
+     "modality": "VIDEO",
+     "tokenCount": 2741
+    }
+   ],
+   "thoughtsTokenCount": 579,
+   "serviceTier": "standard"
+  }
+ ],
+ "usage_total_tokens": 7357,
+ "usage_video_tokens": 2741,
+ "analysis": {
+  "video": {
+   "title_as_shown": "NOT OBSERVED",
+   "duration_seconds_perceived": 30,
+   "language": "en"
+  },
+  "opening": {
+   "first_visual": {
+    "t": 0,
+    "observed": "Satellite map view of the Pacific Northwest boundary area around Point Roberts and Blaine, Washington, with a top header box reading '25 MILES THROUGH CANADA'."
+   },
+   "first_spoken_line": {
+    "t": 0,
+    "quote": "To drive from here to the rest of Washington..."
+   },
+   "first_major_edit_or_transition": {
+    "t": 5.5,
+    "observed": "Camera zooms in smoothly toward the Point Roberts peninsula as a dashed line depicting the 49th parallel appears."
+   },
+   "hook_mechanism": {
+    "observed": "A yellow route line animates across the Canada-US border, showing a commute requiring international transit.",
+    "interpretation": "Piques geographic curiosity by highlighting an odd exclave where residents must travel through a foreign country."
+   },
+   "promise_to_viewer": {
+    "interpretation": "Explains why Point Roberts exists as an exclave and what daily life implications arise from this historic border anomaly."
+   }
+  },
+  "visual_timeline": [
+   {
+    "t_start": 0,
+    "t_end": 5.5,
+    "observed": "Satellite imagery of the border region between Washington state and British Columbia. An animated yellow path connects Point Roberts to Blaine, WA, traversing through Canada. Top banner reads '25 MILES THROUGH CANADA'.",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "Yellow line draws along road path; subtle camera drift.",
+    "on_screen_text": "25 MILES THROUGH CANADA / CANADA / POINT ROBERTS / BLAINE, WA / To drive from here to the rest of Washington you go twenty-five miles through Canada",
+    "typography_colour": "white with yellow/red accents",
+    "transition_in": "direct start",
+    "narration_relation": "direct illustration",
+    "interpretation": "Establishes the geographic puzzle and commute distance."
+   },
+   {
+    "t_start": 5.5,
+    "t_end": 10.5,
+    "observed": "Zoom into the Point Roberts peninsula, shaded in translucent red. A white dashed line sweeps across horizontally labeled '49TH PARALLEL'. Top banner switches to 'OREGON TREATY, 1846'.",
+    "asset_type": "map",
+    "motion": "camera_move",
+    "motion_detail": "Smooth zoom in on the peninsula; dashed line and label animate in.",
+    "on_screen_text": "OREGON TREATY, 1846 / 49TH PARALLEL / In 1846 the Oregon Treaty set the border on the 49th parallel",
+    "typography_colour": "white, red banner accents",
+    "transition_in": "continuous camera push",
+    "narration_relation": "direct illustration",
+    "interpretation": "Explains the historical treaty that created the border cutoff."
+   },
+   {
+    "t_start": 10.5,
+    "t_end": 14.5,
+    "observed": "Peninsula boundary remains highlighted in red with a circular target icon. Top banner changes to 'BRITAIN ASKED FOR IT, PER WIKIPEDIA'.",
+    "asset_type": "map",
+    "motion": "static",
+    "motion_detail": "Subtle slow zoom/drift over satellite terrain.",
+    "on_screen_text": "BRITAIN ASKED FOR IT, PER WIKIPEDIA / Britain asked for Point Roberts to be left to Britain",
+    "typography_colour": "white, red fill box",
+    "transition_in": "text replacement",
+    "narration_relation": "direct illustration",
+    "interpretation": "Points out historical negotiations over ownership of the enclave."
+   },
+   {
+    "t_start": 14.5,
+    "t_end": 16.5,
+    "observed": "Camera pulls back slightly. Header bar updates to 'STATUS UNCHANGED'.",
+    "asset_type": "map",
+    "motion": "camera_move",
+    "motion_detail": "Slow zoom out from peninsula.",
+    "on_screen_text": "STATUS UNCHANGED / Its status has stayed unchanged",
+    "typography_colour": "white",
+    "transition_in": "text replacement",
+    "narration_relation": "direct illustration",
+    "interpretation": "Reinforces that the historical anomaly persists to this day."
+   },
+   {
+    "t_start": 16.5,
+    "t_end": 23.5,
+    "observed": "Wider zoom out showing British Columbia and Washington border. A pin with an American flag and a yellow route line re-emerges across the border. Top banner reads 'GRADE 4 ONWARD: A 40-MINUTE RIDE'.",
+    "asset_type": "map",
+    "motion": "mixed",
+    "motion_detail": "Zoom out combined with route redraw across Canada.",
+    "on_screen_text": "GRADE 4 ONWARD: A 40-MINUTE RIDE / BRITISH COLUMBIA / Its school ends at third grade / From fourth grade children take a forty minute ride through British Columbia",
+    "typography_colour": "white, yellow line",
+    "transition_in": "camera motion and text change",
+    "narration_relation": "direct illustration",
+    "interpretation": "Demonstrates practical, real-world consequences for local children commuting to school."
+   },
+   {
+    "t_start": 23.5,
+    "t_end": 30.0,
+    "observed": "Wide view of boundary line (dashed 49th parallel) crossing Point Roberts. Header bar changes to 'WOULD YOU HAVE MOVED IT?'.",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "Dashed border line flashes/redraws across the strait.",
+    "on_screen_text": "WOULD YOU HAVE MOVED IT? / One line from 1846 still shapes this town / Would you have moved it?",
+    "typography_colour": "white",
+    "transition_in": "text replacement",
+    "narration_relation": "direct illustration",
+    "interpretation": "Closing rhetorical prompt inviting user comments and engagement."
+   }
+  ],
+  "audio_timeline": [
+   {
+    "t_start": 0,
+    "t_end": 10.5,
+    "narration_delivery": "Clear, informative, steady pace documentary-style narration.",
+    "music": "Low ambient synthesizer / drone pad with subtle rhythmic pulse.",
+    "sound_effects": "Subtle whoosh/click sound on map graphics.",
+    "intensity_change": "low",
+    "pause": "none",
+    "observed": "Narrator states the travel route constraint and introduces the 1846 Oregon Treaty.",
+    "interpretation": "Establishes a calm, educational tone."
+   },
+   {
+    "t_start": 10.5,
+    "t_end": 23.5,
+    "narration_delivery": "Engaging, factual, slightly intrigued cadence.",
+    "music": "Consistent subtle ambient synth bed continues.",
+    "sound_effects": "Soft interface sound effect transitions.",
+    "intensity_change": "none",
+    "pause": "none",
+    "observed": "Narrator explains Britain's request and the school commute for grade four students.",
+    "interpretation": "Maintains interest through relatable everyday human details."
+   },
+   {
+    "t_start": 23.5,
+    "t_end": 30.0,
+    "narration_delivery": "Reflective concluding statement ending in an open rhetorical question.",
+    "music": "Ambient synth chords fade gently.",
+    "sound_effects": "Soft end tone.",
+    "intensity_change": "slight fade",
+    "pause": "brief pause before final question",
+    "observed": "Narrator asks: 'One line from 1846 still shapes this town. Would you have moved it?'",
+    "interpretation": "Encourages viewer reflection and drives comment engagement."
+   }
+  ],
+  "story_structure": [
+   {
+    "stage": "setup",
+    "t_start": 0,
+    "t_end": 5.5,
+    "observed": "Presents Point Roberts exclave and the 25-mile drive required across Canada to reach mainland Washington.",
+    "interpretation": "Hooks viewers with an unexpected geographical reality."
+   },
+   {
+    "stage": "development",
+    "t_start": 5.5,
+    "t_end": 16.5,
+    "observed": "Explains historical background: the 1846 Oregon Treaty establishing the 49th parallel boundary line.",
+    "interpretation": "Provides historical context for why the odd border was drawn."
+   },
+   {
+    "stage": "evidence",
+    "t_start": 16.5,
+    "t_end": 23.5,
+    "observed": "Illustrates daily life implications, citing school ending at grade three and older children crossing through BC.",
+    "interpretation": "Grounds historical trivia in tangible present-day human consequences."
+   },
+   {
+    "stage": "payoff",
+    "t_start": 23.5,
+    "t_end": 27.5,
+    "observed": "Summarizes the lasting power of an 1846 treaty line.",
+    "interpretation": "Synthesizes the historical and modern elements."
+   },
+   {
+    "stage": "cta",
+    "t_start": 27.5,
+    "t_end": 30.0,
+    "observed": "Displays and narrates: 'Would you have moved it?'",
+    "interpretation": "Comment-bait question prompting viewer participation."
+   }
+  ],
+  "production": {
+   "editing_rhythm": {
+    "observed": "Single continuous camera movement across satellite map with dynamic graphic overlays, boundary highlights, and text updates roughly every 4-6 seconds.",
+    "estimated_cuts_per_minute": 0,
+    "measured": false,
+    "counted_over": "Entire 30-second duration"
+   },
+   "recurring_visual_devices": [
+    {
+     "device": "Top rectangular information header card with bold capital text",
+     "example_timestamps": [
+      0,
+      5.5,
+      10.5,
+      14.5,
+      16.5,
+      23.5
+     ]
+    },
+    {
+     "device": "Animated boundary and path vector overlays (yellow road line, dashed 49th parallel, red shaded polygon)",
+     "example_timestamps": [
+      1,
+      7,
+      18,
+      25
+     ]
+    },
+    {
+     "device": "Synchronized word-by-word bottom subtitles",
+     "example_timestamps": [
+      0,
+      8,
+      20,
+      28
+     ]
+    }
+   ],
+   "graphic_design_language": {
+    "observed": "Clean geospatial cartography overlaying Sentinel satellite imagery, with high-contrast sans-serif type, rectangular title cards, and standard map legend markers."
+   },
+   "colour": {
+    "observed": "Naturalistic dark satellite landscape (deep greens and blues) contrasted with high-visibility bright yellow routes, white dashed lines, and red translucent boundary fills."
+   },
+   "typography": {
+    "observed": "Bold sans-serif typeface in all-caps for title banners and proper nouns; mixed-case bold sans-serif for spoken captions."
+   },
+   "visual_evidence_quality": {
+    "observed": "High-resolution satellite imagery with credited data sources (Sentinel-2, OpenStreetMap, Wikipedia).",
+    "interpretation": "Provides credible, precise visual backing to the narration."
+   },
+   "techniques_worth_learning": [
+    {
+     "technique": "Continuous virtual camera zoom combined with responsive text headers to maintain visual flow without hard cuts",
+     "example_t": 5.5,
+     "interpretation": "Keeps map context intuitive while directing viewer attention between broad geographic scale and local detail."
+    }
+   ]
+  },
+  "ending": {
+   "final_visual": {
+    "t": 30,
+    "observed": "Satellite map centered on the 49th parallel crossing Point Roberts with banner 'WOULD YOU HAVE MOVED IT?' and bottom credit text visible."
+   },
+   "final_spoken_line": {
+    "t": 28,
+    "quote": "Would you have moved it?"
+   },
+   "cta": {
+    "t": 27.5,
+    "observed": "On-screen text and voiceover asking: 'Would you have moved it?' to provoke comments."
+   }
+  },
+  "specific_examples": [
+   {
+    "t": 17.5,
+    "claim": "School ends at third grade, requiring older children to commute through Canada.",
+    "evidence": "Map animates bus route from Point Roberts through British Columbia to Blaine, accompanied by on-screen text and voiceover detailing the 40-minute ride."
+   }
+  ],
+  "limitations": [
+   "No talking-head footage or live-action ground footage; presentation relies entirely on digital cartography and motion graphics."
+  ],
+  "confidence": {
+   "visual": "high",
+   "audio": "high",
+   "notes": "Full visual details, text overlays, and audio narration are clearly distinguishable."
+  }
+ },
+ "raw_segments": [
+  {
+   "seg": null,
+   "model": "gemini-3.8-flash",
+   "finish_reason": "STOP",
+   "response_text": "{\n \"video\": {\n  \"title_as_shown\": \"NOT OBSERVED\",\n  \"duration_seconds_perceived\": 30,\n  \"language\": \"en\"\n },\n \"opening\": {\n  \"first_visual\": {\n   \"t\": 0,\n   \"observed\": \"Satellite map view of the Pacific Northwest boundary area around Point Roberts and Blaine, Washington, with a top header box reading '25 MILES THROUGH CANADA'.\"\n  },\n  \"first_spoken_line\": {\n   \"t\": 0,\n   \"quote\": \"To drive from here to the rest of Washington...\"\n  },\n  \"first_major_edit_or_transition\": {\n   \"t\": 5.5,\n   \"observed\": \"Camera zooms in smoothly toward the Point Roberts peninsula as a dashed line depicting the 49th parallel appears.\"\n  },\n  \"hook_mechanism\": {\n   \"observed\": \"A yellow route line animates across the Canada-US border, showing a commute requiring international transit.\",\n   \"interpretation\": \"Piques geographic curiosity by highlighting an odd exclave where residents must travel through a foreign country.\"\n  },\n  \"promise_to_viewer\": {\n   \"interpretation\": \"Explains why Point Roberts exists as an exclave and what daily life implications arise from this historic border anomaly.\"\n  }\n },\n \"visual_timeline\": [\n  {\n   \"t_start\": 0,\n   \"t_end\": 5.5,\n   \"observed\": \"Satellite imagery of the border region between Washington state and British Columbia. An animated yellow path connects Point Roberts to Blaine, WA, traversing through Canada. Top banner reads '25 MILES THROUGH CANADA'.\",\n   \"asset_type\": \"map\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Yellow line draws along road path; subtle camera drift.\",\n   \"on_screen_text\": \"25 MILES THROUGH CANADA / CANADA / POINT ROBERTS / BLAINE, WA / To drive from here to the rest of Washington you go twenty-five miles through Canada\",\n   \"typography_colour\": \"white with yellow/red accents\",\n   \"transition_in\": \"direct start\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Establishes the geographic puzzle and commute distance.\"\n  },\n  {\n   \"t_start\": 5.5,\n   \"t_end\": 10.5,\n   \"observed\": \"Zoom into the Point Roberts peninsula, shaded in translucent red. A white dashed line sweeps across horizontally labeled '49TH PARALLEL'. Top banner switches to 'OREGON TREATY, 1846'.\",\n   \"asset_type\": \"map\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Smooth zoom in on the peninsula; dashed line and label animate in.\",\n   \"on_screen_text\": \"OREGON TREATY, 1846 / 49TH PARALLEL / In 1846 the Oregon Treaty set the border on the 49th parallel\",\n   \"typography_colour\": \"white, red banner accents\",\n   \"transition_in\": \"continuous camera push\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Explains the historical treaty that created the border cutoff.\"\n  },\n  {\n   \"t_start\": 10.5,\n   \"t_end\": 14.5,\n   \"observed\": \"Peninsula boundary remains highlighted in red with a circular target icon. Top banner changes to 'BRITAIN ASKED FOR IT, PER WIKIPEDIA'.\",\n   \"asset_type\": \"map\",\n   \"motion\": \"static\",\n   \"motion_detail\": \"Subtle slow zoom/drift over satellite terrain.\",\n   \"on_screen_text\": \"BRITAIN ASKED FOR IT, PER WIKIPEDIA / Britain asked for Point Roberts to be left to Britain\",\n   \"typography_colour\": \"white, red fill box\",\n   \"transition_in\": \"text replacement\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Points out historical negotiations over ownership of the enclave.\"\n  },\n  {\n   \"t_start\": 14.5,\n   \"t_end\": 16.5,\n   \"observed\": \"Camera pulls back slightly. Header bar updates to 'STATUS UNCHANGED'.\",\n   \"asset_type\": \"map\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Slow zoom out from peninsula.\",\n   \"on_screen_text\": \"STATUS UNCHANGED / Its status has stayed unchanged\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"text replacement\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Reinforces that the historical anomaly persists to this day.\"\n  },\n  {\n   \"t_start\": 16.5,\n   \"t_end\": 23.5,\n   \"observed\": \"Wider zoom out showing British Columbia and Washington border. A pin with an American flag and a yellow route line re-emerges across the border. Top banner reads 'GRADE 4 ONWARD: A 40-MINUTE RIDE'.\",\n   \"asset_type\": \"map\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Zoom out combined with route redraw across Canada.\",\n   \"on_screen_text\": \"GRADE 4 ONWARD: A 40-MINUTE RIDE / BRITISH COLUMBIA / Its school ends at third grade / From fourth grade children take a forty minute ride through British Columbia\",\n   \"typography_colour\": \"white, yellow line\",\n   \"transition_in\": \"camera motion and text change\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Demonstrates practical, real-world consequences for local children commuting to school.\"\n  },\n  {\n   \"t_start\": 23.5,\n   \"t_end\": 30.0,\n   \"observed\": \"Wide view of boundary line (dashed 49th parallel) crossing Point Roberts. Header bar changes to 'WOULD YOU HAVE MOVED IT?'.\",\n   \"asset_type\": \"map\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Dashed border line flashes/redraws across the strait.\",\n   \"on_screen_text\": \"WOULD YOU HAVE MOVED IT? / One line from 1846 still shapes this town / Would you have moved it?\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"text replacement\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Closing rhetorical prompt inviting user comments and engagement.\"\n  }\n ],\n \"audio_timeline\": [\n  {\n   \"t_start\": 0,\n   \"t_end\": 10.5,\n   \"narration_delivery\": \"Clear, informative, steady pace documentary-style narration.\",\n   \"music\": \"Low ambient synthesizer / drone pad with subtle rhythmic pulse.\",\n   \"sound_effects\": \"Subtle whoosh/click sound on map graphics.\",\n   \"intensity_change\": \"low\",\n   \"pause\": \"none\",\n   \"observed\": \"Narrator states the travel route constraint and introduces the 1846 Oregon Treaty.\",\n   \"interpretation\": \"Establishes a calm, educational tone.\"\n  },\n  {\n   \"t_start\": 10.5,\n   \"t_end\": 23.5,\n   \"narration_delivery\": \"Engaging, factual, slightly intrigued cadence.\",\n   \"music\": \"Consistent subtle ambient synth bed continues.\",\n   \"sound_effects\": \"Soft interface sound effect transitions.\",\n   \"intensity_change\": \"none\",\n   \"pause\": \"none\",\n   \"observed\": \"Narrator explains Britain's request and the school commute for grade four students.\",\n   \"interpretation\": \"Maintains interest through relatable everyday human details.\"\n  },\n  {\n   \"t_start\": 23.5,\n   \"t_end\": 30.0,\n   \"narration_delivery\": \"Reflective concluding statement ending in an open rhetorical question.\",\n   \"music\": \"Ambient synth chords fade gently.\",\n   \"sound_effects\": \"Soft end tone.\",\n   \"intensity_change\": \"slight fade\",\n   \"pause\": \"brief pause before final question\",\n   \"observed\": \"Narrator asks: 'One line from 1846 still shapes this town. Would you have moved it?'\",\n   \"interpretation\": \"Encourages viewer reflection and drives comment engagement.\"\n  }\n ],\n \"story_structure\": [\n  {\n   \"stage\": \"setup\",\n   \"t_start\": 0,\n   \"t_end\": 5.5,\n   \"observed\": \"Presents Point Roberts exclave and the 25-mile drive required across Canada to reach mainland Washington.\",\n   \"interpretation\": \"Hooks viewers with an unexpected geographical reality.\"\n  },\n  {\n   \"stage\": \"development\",\n   \"t_start\": 5.5,\n   \"t_end\": 16.5,\n   \"observed\": \"Explains historical background: the 1846 Oregon Treaty establishing the 49th parallel boundary line.\",\n   \"interpretation\": \"Provides historical context for why the odd border was drawn.\"\n  },\n  {\n   \"stage\": \"evidence\",\n   \"t_start\": 16.5,\n   \"t_end\": 23.5,\n   \"observed\": \"Illustrates daily life implications, citing school ending at grade three and older children crossing through BC.\",\n   \"interpretation\": \"Grounds historical trivia in tangible present-day human consequences.\"\n  },\n  {\n   \"stage\": \"payoff\",\n   \"t_start\": 23.5,\n   \"t_end\": 27.5,\n   \"observed\": \"Summarizes the lasting power of an 1846 treaty line.\",\n   \"interpretation\": \"Synthesizes the historical and modern elements.\"\n  },\n  {\n   \"stage\": \"cta\",\n   \"t_start\": 27.5,\n   \"t_end\": 30.0,\n   \"observed\": \"Displays and narrates: 'Would you have moved it?'\",\n   \"interpretation\": \"Comment-bait question prompting viewer participation.\"\n  }\n ],\n \"production\": {\n  \"editing_rhythm\": {\n   \"observed\": \"Single continuous camera movement across satellite map with dynamic graphic overlays, boundary highlights, and text updates roughly every 4-6 seconds.\",\n   \"estimated_cuts_per_minute\": 0,\n   \"measured\": false,\n   \"counted_over\": \"Entire 30-second duration\"\n  },\n  \"recurring_visual_devices\": [\n   {\n    \"device\": \"Top rectangular information header card with bold capital text\",\n    \"example_timestamps\": [0, 5.5, 10.5, 14.5, 16.5, 23.5]\n   },\n   {\n    \"device\": \"Animated boundary and path vector overlays (yellow road line, dashed 49th parallel, red shaded polygon)\",\n    \"example_timestamps\": [1, 7, 18, 25]\n   },\n   {\n    \"device\": \"Synchronized word-by-word bottom subtitles\",\n    \"example_timestamps\": [0, 8, 20, 28]\n   }\n  ],\n  \"graphic_design_language\": {\n   \"observed\": \"Clean geospatial cartography overlaying Sentinel satellite imagery, with high-contrast sans-serif type, rectangular title cards, and standard map legend markers.\"\n  },\n  \"colour\": {\n   \"observed\": \"Naturalistic dark satellite landscape (deep greens and blues) contrasted with high-visibility bright yellow routes, white dashed lines, and red translucent boundary fills.\"\n  },\n  \"typography\": {\n   \"observed\": \"Bold sans-serif typeface in all-caps for title banners and proper nouns; mixed-case bold sans-serif for spoken captions.\"\n  },\n  \"visual_evidence_quality\": {\n   \"observed\": \"High-resolution satellite imagery with credited data sources (Sentinel-2, OpenStreetMap, Wikipedia).\",\n   \"interpretation\": \"Provides credible, precise visual backing to the narration.\"\n  },\n  \"techniques_worth_learning\": [\n   {\n    \"technique\": \"Continuous virtual camera zoom combined with responsive text headers to maintain visual flow without hard cuts\",\n    \"example_t\": 5.5,\n    \"interpretation\": \"Keeps map context intuitive while directing viewer attention between broad geographic scale and local detail.\"\n   }\n  ]\n },\n \"ending\": {\n  \"final_visual\": {\n   \"t\": 30,\n   \"observed\": \"Satellite map centered on the 49th parallel crossing Point Roberts with banner 'WOULD YOU HAVE MOVED IT?' and bottom credit text visible.\"\n  },\n  \"final_spoken_line\": {\n   \"t\": 28,\n   \"quote\": \"Would you have moved it?\"\n  },\n  \"cta\": {\n   \"t\": 27.5,\n   \"observed\": \"On-screen text and voiceover asking: 'Would you have moved it?' to provoke comments.\"\n  }\n },\n \"specific_examples\": [\n  {\n   \"t\": 17.5,\n   \"claim\": \"School ends at third grade, requiring older children to commute through Canada.\",\n   \"evidence\": \"Map animates bus route from Point Roberts through British Columbia to Blaine, accompanied by on-screen text and voiceover detailing the 40-minute ride.\"\n  }\n ],\n \"limitations\": [\n  \"No talking-head footage or live-action ground footage; presentation relies entirely on digital cartography and motion graphics.\"\n ],\n \"confidence\": {\n  \"visual\": \"high\",\n  \"audio\": \"high\",\n  \"notes\": \"Full visual details, text overlays, and audio narration are clearly distinguishable.\"\n }\n}"
+  }
+ ]
+}

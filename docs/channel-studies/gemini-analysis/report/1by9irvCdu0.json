@@ -1,0 +1,375 @@
+{
+ "video_id": "1by9irvCdu0",
+ "url": "https://www.youtube.com/watch?v=1by9irvCdu0",
+ "channel_key": "hidden-past",
+ "reference_channel": "OURS (published)",
+ "role": "ours",
+ "media_resolution": "default",
+ "duration_seconds": 36,
+ "analysed_windows": [
+  [
+   0,
+   37
+  ]
+ ],
+ "not_analysed": null,
+ "segment_seconds": null,
+ "analysis_date": "2026-12-13",
+ "label": "AI VIDEO+AUDIO ANALYSIS (Gemini); not human viewing or listening",
+ "attempts": [
+  {
+   "seg": null,
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 503,
+   "seconds": 11.0,
+   "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+  },
+  {
+   "seg": null,
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 200,
+   "seconds": 116.4,
+   "error": ""
+  }
+ ],
+ "status": "OK",
+ "model": "gemini-3.8-flash",
+ "usage_by_request": [
+  {
+   "promptTokenCount": 4031,
+   "candidatesTokenCount": 3902,
+   "totalTokenCount": 8951,
+   "promptTokensDetails": [
+    {
+     "modality": "VIDEO",
+     "tokenCount": 3194
+    },
+    {
+     "modality": "TEXT",
+     "tokenCount": 837
+    }
+   ],
+   "thoughtsTokenCount": 1018,
+   "serviceTier": "standard"
+  }
+ ],
+ "usage_total_tokens": 8951,
+ "usage_video_tokens": 3194,
+ "analysis": {
+  "video": {
+   "title_as_shown": "A SPANISH TOWN INSIDE FRANCE",
+   "duration_seconds_perceived": 35.6,
+   "language": "en"
+  },
+  "opening": {
+   "first_visual": {
+    "t": 0,
+    "observed": "Satellite topography map of the Pyrenees border area between Spain and France with an inset map of Western Europe at top left, a top title card reading 'A SPANISH TOWN INSIDE FRANCE', and a red polygon highlighting Ll\u00edvia."
+   },
+   "first_spoken_line": {
+    "t": 0,
+    "quote": "This Spanish town is surrounded by France."
+   },
+   "first_major_edit_or_transition": {
+    "t": 3.8,
+    "observed": "The top title banner swaps to 'A FRENCH CORRIDOR, ABOUT 1.6 KM WIDE' and blue polygons for French communes appear with a yellow connecting road line."
+   },
+   "hook_mechanism": {
+    "observed": "Visual presentation of a geographical border anomaly with bold text and instant verbal statement of the paradox.",
+    "interpretation": "Engages viewers curious about geopolitical quirks and enclaves."
+   },
+   "promise_to_viewer": {
+    "interpretation": "Explains why and how this enclave exists inside French territory and how its status evolved over time."
+   }
+  },
+  "visual_timeline": [
+   {
+    "t_start": 0,
+    "t_end": 3.8,
+    "observed": "Overview satellite map showing Ll\u00edvia highlighted in red surrounded by France, with Spanish territory to the south. An inset map indicates location on the France-Spain border.",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "Camera zooms smoothly towards Ll\u00edvia while the red polygon fills in and boundary borders pulse.",
+    "on_screen_text": "A SPANISH TOWN INSIDE FRANCE\nLL\u00cdVIA, SPAIN\nLL\u00cdVIA\nSPAIN / FRANCE",
+    "typography_colour": "white and red on dark background",
+    "transition_in": "none",
+    "narration_relation": "direct",
+    "interpretation": "Introduces the geographical position of the enclave."
+   },
+   {
+    "t_start": 3.8,
+    "t_end": 9.5,
+    "observed": "Zoomed view displaying the French corridor between Ll\u00edvia and Puigcerd\u00e0 (Spain), highlighting the French communes Ur and Bourg-Madame in blue, connected by a yellow route.",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "Yellow line draws along the road connecting Puigcerd\u00e0 to Ll\u00edvia through French territory.",
+    "on_screen_text": "A FRENCH CORRIDOR, ABOUT 1.6 KM WIDE\nUR (FRANCE)\nBOURG-MADAME (FRANCE)\nPUIGCERD\u00c0\nLL\u00cdVIA",
+    "typography_colour": "white, yellow, blue",
+    "transition_in": "graphic update / text swap",
+    "narration_relation": "direct",
+    "interpretation": "Visualises the narrow corridor separating Ll\u00edvia from mainland Spain."
+   },
+   {
+    "t_start": 9.5,
+    "t_end": 15.5,
+    "observed": "Map refocused on Ll\u00edvia with label 'A TOWN, NOT A VILLAGE' overlaid inside the red enclave outline.",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "Subtle zoom out and highlighting text popping inside the red boundary.",
+    "on_screen_text": "TREATY OF THE PYRENEES, 1659\nA TOWN, NOT A VILLAGE\nLL\u00cdVIA",
+    "typography_colour": "white on red banner",
+    "transition_in": "banner slide / text cut",
+    "narration_relation": "direct",
+    "interpretation": "Highlights the legal loophole in the 1659 Treaty of the Pyrenees that caused the enclave."
+   },
+   {
+    "t_start": 15.5,
+    "t_end": 19.5,
+    "observed": "Map zooms out further showing surrounding Pyrenean mountain ranges around Ll\u00edvia.",
+    "asset_type": "map",
+    "motion": "camera_move",
+    "motion_detail": "Slow camera pull-out to give wider terrain perspective.",
+    "on_screen_text": "THE MAPS WERE NOT ACCURATE\nFRANCE\nSPAIN",
+    "typography_colour": "white",
+    "transition_in": "title text change",
+    "narration_relation": "direct",
+    "interpretation": "Explains historical cartographic errors in recognising the enclave's isolation."
+   },
+   {
+    "t_start": 19.5,
+    "t_end": 23.5,
+    "observed": "The yellow road across French territory reappears with a pass icon and label 'SPECIAL PASS NEEDED'.",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "Yellow road animates and an icon with text pops along the road route.",
+    "on_screen_text": "FRANCO ERA: SPECIAL PASSES\nSPECIAL PASS NEEDED\nPUIGCERD\u00c0\nLL\u00cdVIA",
+    "typography_colour": "white and yellow",
+    "transition_in": "title text change",
+    "narration_relation": "direct",
+    "interpretation": "Shows the restriction placed on movement during the Franco dictatorship."
+   },
+   {
+    "t_start": 23.5,
+    "t_end": 28.0,
+    "observed": "Map highlights road crossing near the French-Spanish border with red arrows and label 'STOP SIGNS REMOVED OVERNIGHT'.",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "Red curved arrow indicates protest action along the connecting roadway.",
+    "on_screen_text": "1980S: THE WAR OF THE STOP SIGNS\nSTOP SIGNS REMOVED OVERNIGHT",
+    "typography_colour": "white",
+    "transition_in": "title text change",
+    "narration_relation": "direct",
+    "interpretation": "Depicts local resistance to French transit restrictions during the 1980s."
+   },
+   {
+    "t_start": 28.0,
+    "t_end": 32.5,
+    "observed": "Yellow transit line shown again with label 'NO FORMAL BORDERS' near Puigcerd\u00e0 border crossing.",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "Yellow route line flashes and border label highlights.",
+    "on_screen_text": "SINCE 1995: NO FORMAL BORDERS\nNO FORMAL BORDERS",
+    "typography_colour": "white and yellow",
+    "transition_in": "title text change",
+    "narration_relation": "direct",
+    "interpretation": "Reflects the implementation of the Schengen Agreement eliminating formal border checks."
+   },
+   {
+    "t_start": 32.5,
+    "t_end": 35.6,
+    "observed": "Overhead satellite map view focusing back onto the red polygon of Ll\u00edvia with a pulsating circle indicator.",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "Pulsing circle marker over town center of Ll\u00edvia.",
+    "on_screen_text": "WOULD YOU HAVE CALLED IT A VILLAGE?\nVillage or town",
+    "typography_colour": "white",
+    "transition_in": "title text change",
+    "narration_relation": "direct",
+    "interpretation": "Concluding call-to-action prompting viewer interaction in comments."
+   }
+  ],
+  "audio_timeline": [
+   {
+    "t_start": 0,
+    "t_end": 9.5,
+    "narration_delivery": "Clear, steady, documentary explanation in neutral English accent.",
+    "music": "Low ambient synth pad background music.",
+    "sound_effects": "Subtle UI digital sound effect on graphic appearance.",
+    "intensity_change": "Steady and informative.",
+    "pause": "none",
+    "observed": "Spoken: 'This Spanish town is surrounded by France. To reach the rest of Spain, you drive through a French corridor about a mile wide.'",
+    "interpretation": "Establishes premise and geographical constraint clearly."
+   },
+   {
+    "t_start": 9.5,
+    "t_end": 19.5,
+    "narration_delivery": "Explanatory, historical narrative style.",
+    "music": "Continuous subtle synth score.",
+    "sound_effects": "Light swoosh on text transition.",
+    "intensity_change": "Even.",
+    "pause": "none",
+    "observed": "Spoken: 'The 1659 treaty gave France only villages, and Ll\u00edvia was a town. At first, it was not obvious that Ll\u00edvia would be an enclave.'",
+    "interpretation": "Details the historical treaty quirk behind the enclave."
+   },
+   {
+    "t_start": 19.5,
+    "t_end": 28.0,
+    "narration_delivery": "Engaged storytelling pacing.",
+    "music": "Continuous ambient music.",
+    "sound_effects": "Soft graphic transition accents.",
+    "intensity_change": "Slightly more dynamic for conflict elements.",
+    "pause": "none",
+    "observed": "Spoken: 'Under Franco, residents needed passes to cross France. In the 1980s protesters removed French stop signs overnight.'",
+    "interpretation": "Covers political conflicts resulting from the border setup."
+   },
+   {
+    "t_start": 28.0,
+    "t_end": 35.6,
+    "narration_delivery": "Resolving cadence ending on an open question to the viewer.",
+    "music": "Fades out softly at end.",
+    "sound_effects": "none",
+    "intensity_change": "Decreasing intensity to conclusion.",
+    "pause": "Brief pause before final question.",
+    "observed": "Spoken: 'Since 1995, there have been no formal borders. Village or town?'",
+    "interpretation": "Concludes chronological timeline and asks question to drive comments."
+   }
+  ],
+  "story_structure": [
+   {
+    "stage": "setup",
+    "t_start": 0,
+    "t_end": 9.5,
+    "observed": "Explanation of Ll\u00edvia as a Spanish exclave inside France requiring transit through a 1.6 km corridor.",
+    "interpretation": "Presents the geographical puzzle to hook interest."
+   },
+   {
+    "stage": "development",
+    "t_start": 9.5,
+    "t_end": 19.5,
+    "observed": "Citing the 1659 Treaty of the Pyrenees distinction between 'villages' and 'towns'.",
+    "interpretation": "Provides the historical explanation for why Ll\u00edvia remained Spanish."
+   },
+   {
+    "stage": "escalation",
+    "t_start": 19.5,
+    "t_end": 28.0,
+    "observed": "Historical border friction during the Franco era and the 'War of the Stop Signs' in the 1980s.",
+    "interpretation": "Shows the practical human frictions created by the unusual border."
+   },
+   {
+    "stage": "payoff",
+    "t_start": 28.0,
+    "t_end": 32.5,
+    "observed": "Schengen agreement resolution in 1995 leading to open borders.",
+    "interpretation": "Provides historical closure to the border tension."
+   },
+   {
+    "stage": "cta",
+    "t_start": 32.5,
+    "t_end": 35.6,
+    "observed": "Narrator asks 'Village or town?' while on-screen text echoes the question.",
+    "interpretation": "Viewer engagement prompt for comment section discussions."
+   }
+  ],
+  "production": {
+   "editing_rhythm": {
+    "observed": "Cuts and graphic state transitions occur consistently every 3.5 to 5 seconds matching chronological thematic beats.",
+    "estimated_cuts_per_minute": 13,
+    "measured": false,
+    "counted_over": "0:00 - 0:35"
+   },
+   "recurring_visual_devices": [
+    {
+     "device": "Top black banner box with white bold title text indicating current topic",
+     "example_timestamps": [
+      0,
+      3.8,
+      9.5,
+      15.5,
+      19.5,
+      23.5,
+      28.0,
+      32.5
+     ]
+    },
+    {
+     "device": "Upper-left inset regional locator map showing Spain and France",
+     "example_timestamps": [
+      0,
+      4.0,
+      10.0,
+      20.0,
+      28.0
+     ]
+    },
+    {
+     "device": "Red translucent highlight polygon delineating Ll\u00edvia's municipal territory",
+     "example_timestamps": [
+      1.0,
+      5.0,
+      12.0,
+      21.0,
+      30.0,
+      34.0
+     ]
+    }
+   ],
+   "graphic_design_language": {
+    "observed": "Minimalist cartographic GIS overlay on realistic satellite imagery, using distinct contrast colours (red for Spain/Ll\u00edvia, blue for French communes, yellow for connecting road corridor)."
+   },
+   "colour": {
+    "observed": "Dominant natural greens and browns of satellite terrain; thematic accents in red (#E74C3C), yellow (#F1C40F), and translucent slate blue."
+   },
+   "typography": {
+    "observed": "Clean, heavy condensed sans-serif uppercase font for top titles and map annotations; bold modern subtitle text at bottom center."
+   },
+   "visual_evidence_quality": {
+    "observed": "High-resolution satellite base map with precise boundary coordinates attributed to Wikipedia and OpenStreetMap contributors.",
+    "interpretation": "Lends authoritative geographic credibility to the explainer."
+   },
+   "techniques_worth_learning": [
+    {
+     "technique": "Top-bar topic chapters in vertical short-form video",
+     "example_t": 9.5,
+     "interpretation": "Keeping a clear headline card at the top anchors viewer comprehension even if audio is muted."
+    }
+   ]
+  },
+  "ending": {
+   "final_visual": {
+    "t": 35.0,
+    "observed": "Satellite map centered on Ll\u00edvia with top card 'WOULD YOU HAVE CALLED IT A VILLAGE?' and pulsing center dot."
+   },
+   "final_spoken_line": {
+    "t": 33.5,
+    "quote": "Village or town?"
+   },
+   "cta": {
+    "t": 33.5,
+    "observed": "Spoken and written prompt 'Village or town?' asking viewers for their opinion."
+   }
+  },
+  "specific_examples": [
+   {
+    "t": 9.5,
+    "claim": "The 1659 Treaty of the Pyrenees ceded only villages to France, exempting Ll\u00edvia because it held the legal status of a town.",
+    "evidence": "On-screen text 'TREATY OF THE PYRENEES, 1659' and 'A TOWN, NOT A VILLAGE' matches voiceover stating France was given only villages."
+   },
+   {
+    "t": 24.5,
+    "claim": "Protesters removed French stop signs in the 1980s along the transit corridor.",
+    "evidence": "On-screen title '1980S: THE WAR OF THE STOP SIGNS' and label 'STOP SIGNS REMOVED OVERNIGHT' appear as narrator describes the event."
+   }
+  ],
+  "limitations": [
+   "No archival photographic footage from 1659, the Franco era, or the 1980s is displayed; all visual representation relies entirely on animated satellite cartography."
+  ],
+  "confidence": {
+   "visual": "high",
+   "audio": "high",
+   "notes": "Clear visual graphics, text labels, and pristine voiceover throughout."
+  }
+ }
+}

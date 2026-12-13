@@ -1,0 +1,656 @@
+{
+ "video_id": "P_CYP9kbEBY",
+ "url": "https://www.youtube.com/watch?v=P_CYP9kbEBY",
+ "channel_key": "hidden-past",
+ "reference_channel": "OURS (published)",
+ "role": "ours",
+ "media_resolution": "default",
+ "duration_seconds": 257,
+ "analysed_windows": [
+  [
+   0,
+   258
+  ]
+ ],
+ "not_analysed": null,
+ "segment_seconds": 150,
+ "analysis_date": "2026-12-13",
+ "label": "AI VIDEO+AUDIO ANALYSIS (Gemini); not human viewing or listening",
+ "attempts": [
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 503,
+   "seconds": 12.5,
+   "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+  },
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 200,
+   "seconds": 87.1,
+   "error": ""
+  },
+  {
+   "seg": [
+    150,
+    258
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 200,
+   "seconds": 89.9,
+   "error": ""
+  }
+ ],
+ "status": "OK",
+ "model": "gemini-3.8-flash",
+ "usage_by_request": [
+  {
+   "promptTokenCount": 14585,
+   "candidatesTokenCount": 4258,
+   "totalTokenCount": 19951,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 934
+    },
+    {
+     "modality": "VIDEO",
+     "tokenCount": 13651
+    }
+   ],
+   "thoughtsTokenCount": 1108,
+   "serviceTier": "standard"
+  },
+  {
+   "promptTokenCount": 10598,
+   "candidatesTokenCount": 3129,
+   "totalTokenCount": 14573,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 938
+    },
+    {
+     "modality": "VIDEO",
+     "tokenCount": 9660
+    }
+   ],
+   "thoughtsTokenCount": 846,
+   "serviceTier": "standard"
+  }
+ ],
+ "usage_total_tokens": 34524,
+ "usage_video_tokens": 23311,
+ "analysis": {
+  "video": {
+   "title_as_shown": "NOT OBSERVED",
+   "duration_seconds_perceived": 150,
+   "language": "en"
+  },
+  "opening": {
+   "first_visual": {
+    "t": 0,
+    "observed": "Grainy archival film footage of a snow-streaked volcanic peak with a dark plume of smoke and ash billowing from its summit."
+   },
+   "first_spoken_line": {
+    "t": 0.5,
+    "quote": "At 8:32 on the morning of the 18th of May 1980, Mount St. Helens in Washington State exploded."
+   },
+   "first_major_edit_or_transition": {
+    "t": 15,
+    "observed": "Cut from archival film to a dark graphic screen with a textured ash cloud photo background and animated statistics."
+   },
+   "hook_mechanism": {
+    "observed": "Opens directly with authentic historical footage of Mount St. Helens erupting, accompanied by precise date, time, and impact statistics.",
+    "interpretation": "Instantly establishes gravity, historical authenticity, and scale to hook documentary viewers."
+   },
+   "promise_to_viewer": {
+    "interpretation": "The video promises a detailed chronological investigation into the causes and progression of the 1980 Mount St. Helens volcanic catastrophe."
+   }
+  },
+  "ending": {
+   "final_visual": {
+    "t": 258,
+    "observed": "A static shot of the massive ash plume rising above Mount St. Helens with white explanatory text box at bottom and date stamp in top left."
+   },
+   "final_spoken_line": {
+    "t": 253,
+    "quote": "and the blast came a few seconds after the landslide began."
+   },
+   "cta": "none"
+  },
+  "visual_timeline": [
+   {
+    "t_start": 0,
+    "t_end": 15,
+    "observed": "Archival footage of the volcano steaming, overlaid with a white text box citing Wikipedia at the bottom center.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Archival camera panning slowly across the mountain; rising smoke plume.",
+    "on_screen_text": "On May 18, 1980, at 8:32 a.m., Mount St. Helens in Skamania County, Washington, United States, experienced a catastrophic explosive eruption.",
+    "typography_colour": "black text on white box",
+    "transition_in": "fade in",
+    "narration_relation": "direct match",
+    "interpretation": "Provides primary visual evidence and historical grounding."
+   },
+   {
+    "t_start": 15,
+    "t_end": 29,
+    "observed": "Dark background showing an ash cloud photo with typographic statistics fading in sequentially on the left.",
+    "asset_type": "chart",
+    "motion": "animated",
+    "motion_detail": "Text elements animate on successively down the screen.",
+    "on_screen_text": "18 MAY 1980\n57 people killed\n230 square miles of forest knocked down (600 km\u00b2)\n15 miles high: the ash column (24 km)\n$1bn+ in damage",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct match",
+    "interpretation": "Summarizes the catastrophic scale and impact of the eruption with bold numerical data."
+   },
+   {
+    "t_start": 29,
+    "t_end": 42,
+    "observed": "Archival shot of the summit crater steaming, with a white informational card at the bottom.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Slow zoom/pan on archival footage of the smoking summit.",
+    "on_screen_text": "At 6:00 am Johnston's measurements did not indicate any unusual activity.",
+    "typography_colour": "black text on white card",
+    "transition_in": "cut",
+    "narration_relation": "illustrative",
+    "interpretation": "Contrasts the calm measurements on the morning of the disaster with the impending cataclysm."
+   },
+   {
+    "t_start": 42,
+    "t_end": 57,
+    "observed": "Top-down 3D satellite topography map showing the Cascade mountain range, zooming into Mount St. Helens and Spirit Lake.",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "Smooth zoom in from regional terrain to the mountain peak with animated marker pinpointing earthquake epicenter.",
+    "on_screen_text": "20 MARCH 1980\nSPIRIT LAKE\nMOUNT ST. HELENS\nMAGNITUDE 4.2 \u2022 20 MARCH 1980",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct match",
+    "interpretation": "Establishes geographical context and timeline of precursory seismic activity."
+   },
+   {
+    "t_start": 57,
+    "t_end": 113,
+    "observed": "Archival photograph of Mount St. Helens covered in snow with dark ash and steam vents erupting from the top; citation text card appears below.",
+    "asset_type": "archival_photo",
+    "motion": "static",
+    "motion_detail": "Static photo with subtle drift.",
+    "on_screen_text": "10 APRIL 1980\n...phreatic eruptions ... excavating a new crater 250 feet (75 m) wide, and sending an ash column about 7,000 feet (2.1 km) into the air.",
+    "typography_colour": "white card with black text",
+    "transition_in": "cut",
+    "narration_relation": "direct match",
+    "interpretation": "Documents the initial phreatic steam explosions that signaled the awakening of the volcano."
+   },
+   {
+    "t_start": 113,
+    "t_end": 127,
+    "observed": "Data infographic screen showing bullet points explaining 'THE BULGE' over a muted photo background.",
+    "asset_type": "chart",
+    "motion": "animated",
+    "motion_detail": "Sequential fade-in of statistics and metric equivalents.",
+    "on_screen_text": "THE BULGE\n1.5 mi wide: the section of the north face pushed outward (2.4 km)\n5-6 ft growth per day in April and May (1.5 to 1.8 m)\n400+ ft how far it extended north by mid-May (120 m)",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct match",
+    "interpretation": "Clarifies the physical scale of the swelling north face caused by cryptodome intrusion."
+   },
+   {
+    "t_start": 127,
+    "t_end": 143,
+    "observed": "Aerial archival footage flying over the snow-covered peak emitting a plume of smoke, with a text card citing geological warnings.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Aerial flyover perspective circling the mountain.",
+    "on_screen_text": "Geologists announced on April 30 that sliding of the bulge area was the greatest immediate danger and that such a landslide might spark an eruption.",
+    "typography_colour": "black text on white box",
+    "transition_in": "cut",
+    "narration_relation": "direct match",
+    "interpretation": "Underlines the accurate scientific forecast of a landslide-triggered eruption."
+   },
+   {
+    "t_start": 143,
+    "t_end": 202,
+    "observed": "3D topographic map view oriented looking toward Mount St. Helens and Coldwater II Observation Post, highlighting the magnitude 5.1 earthquake.",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "3D map view tilt with pulsing red epicenter indicator on the north slope.",
+    "on_screen_text": "18 MAY 1980 8:32 A.M.\nCOLDWATER II OBSERVATION POST\nMOUNT ST. HELENS\nMAGNITUDE 5.1 - DIRECTLY BENEATH THE NORTH SLOPE",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct match",
+    "interpretation": "Illustrates the exact spatial relationship between David Johnston's observation post and the trigger earthquake."
+   },
+   {
+    "t_start": 202,
+    "t_end": 215,
+    "observed": "Dramatic black-and-white photo showing the massive vertical and lateral blast cloud towering above the mountain, with a quote card.",
+    "asset_type": "archival_photo",
+    "motion": "static",
+    "motion_detail": "Static photo with subtle zoom.",
+    "on_screen_text": "18 MAY 1980\n...the entire weakened north face to slide away, a sector collapse which was the largest subaerial landslide in recorded history.",
+    "typography_colour": "white card with black text",
+    "transition_in": "cut",
+    "narration_relation": "direct match",
+    "interpretation": "Shows the catastrophic moment of the sector collapse and lateral blast."
+   },
+   {
+    "t_start": 215,
+    "t_end": 226,
+    "observed": "Graphic card listing statistics regarding 'THE LANDSLIDE' over a darkened mountain terrain photo.",
+    "asset_type": "chart",
+    "motion": "animated",
+    "motion_detail": "Text statistics animate sequentially on screen.",
+    "on_screen_text": "THE LANDSLIDE\n17 mi long: the rubble deposit (27 km)\n150 ft thick on average (46 m)\n0.7 mi\u00b3 the volume of the deposit (2.9 km\u00b3)",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct match",
+    "interpretation": "Presents quantitative measurements describing the vast debris avalanche deposit."
+   },
+   {
+    "t_start": 226,
+    "t_end": 150,
+    "observed": "Close archival footage of violent, dense turbulent ash and gas boiling and expanding upward.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Fast-moving billowing pyroclastic cloud expanding across frame.",
+    "on_screen_text": "USDA Forest Service film (1980), via National Archives - public domain - shot dates not labeled",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct match",
+    "interpretation": "Depicts the violent decompression of volatile-rich magma following the landslide."
+   },
+   {
+    "t_start": 150,
+    "t_end": 163,
+    "observed": "Archival footage of a massive, billowing pyroclastic ash cloud expanding rapidly. A white rectangular lower-third text box displays historical blast speed data.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Turbulent volumetric expansion of volcanic ash clouds moving towards camera.",
+    "on_screen_text": "Initially moving about 220 mph (350 km/h), the blast quickly accelerated to around 670 mph (1,080 km/h), and it may have briefly passed the speed of sound. Wikipedia, '1980 eruption of Mount St. Helens'",
+    "typography_colour": "black text on white card",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Illustrates the immense speed and explosive scale of the lateral blast described in the voiceover."
+   },
+   {
+    "t_start": 163,
+    "t_end": 179,
+    "observed": "Top-down satellite terrain map labeled '18 MAY 1980' with a red point on 'MOUNT ST. HELENS'. A translucent red circular sector graphic animates outward to depict the fan-shaped blast zone.",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "Red fan sector sweeps and expands northward over the topographic relief map.",
+    "on_screen_text": "18 MAY 1980; MOUNT ST. HELENS; BLAST FAN, APPROXIMATE: DRAWN FROM THE STATED SIZE (31 KM LONG, 37 KM ACROSS), NOT A SURVEY",
+    "typography_colour": "white with red accent graphic",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Provides geographic context and visualizes the directional destruction across hundreds of square miles."
+   },
+   {
+    "t_start": 179,
+    "t_end": 199,
+    "observed": "Color photograph taken from a distance showing Mount St. Helens' newly opened crater rim post-eruption under a clear sky. A quote box appears at 184s documenting Robert Landsberg's sacrifice.",
+    "asset_type": "archival_photo",
+    "motion": "camera_move",
+    "motion_detail": "Slow subtle digital pan across the crater vista.",
+    "on_screen_text": "10 SEPTEMBER 1980; He was able to protect his film with his body, and the surviving photos provided geologists with valuable documentation of the historic eruption. Wikipedia, '1980 eruption of Mount St. Helens'",
+    "typography_colour": "white label header, black text on white box",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Honors the human casualties and specifically the photographers and scientists who documented the eruption."
+   },
+   {
+    "t_start": 199,
+    "t_end": 219,
+    "observed": "Archival footage showing a rushing mudflow/lahar filled with logs and debris carrying away bridge structures and overflowing river channels.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Handheld vintage 16mm film panning along bridge railing and down into rushing river filled with floating timber.",
+    "on_screen_text": "By 2:30 pm the massive mudflow had destroyed Camp Baker, and in the following hours, seven bridges were carried away. Wikipedia, '1980 eruption of Mount St. Helens'",
+    "typography_colour": "black text on white box",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Depicts the secondary destructive phase of lahars moving downstream along river valleys."
+   },
+   {
+    "t_start": 219,
+    "t_end": 237,
+    "observed": "Desaturated archival photograph of crushed, mud-covered residential mailboxes in the ash wasteland, overlaid with bold statistical typographic callouts.",
+    "asset_type": "chart",
+    "motion": "animated",
+    "motion_detail": "Typography lines animate in sequentially over the stationary background photo.",
+    "on_screen_text": "WHAT WAS LOST; 200 houses destroyed; 47 bridges destroyed; 185 mi of highway destroyed (298 km); -400 m the height of the mountain: 13% of its cone removed",
+    "typography_colour": "white",
+    "transition_in": "fade",
+    "narration_relation": "direct",
+    "interpretation": "Summarizes the physical and infrastructural toll of the disaster in quantifiable terms."
+   },
+   {
+    "t_start": 237,
+    "t_end": 258,
+    "observed": "Dramatic archival still photo and slow zoom into the vertical towering eruption column of ash and pyroclastic surge. White lower-third card details the triggering earthquake sequence.",
+    "asset_type": "archival_photo",
+    "motion": "camera_move",
+    "motion_detail": "Slow digital zoom-in into the billows of the vertical eruption column.",
+    "on_screen_text": "18 MAY 1980; An earthquake at 8:32:11 am PDT on May 18, 1980, caused the entire weakened north face to slide away. Wikipedia, '1980 eruption of Mount St. Helens'",
+    "typography_colour": "white label, black text on white box",
+    "transition_in": "fade",
+    "narration_relation": "direct",
+    "interpretation": "Reconstructs the exact chronological trigger of the north face landslide and subsequent blast."
+   }
+  ],
+  "audio_timeline": [
+   {
+    "t_start": 0,
+    "t_end": 42,
+    "narration_delivery": "Clear, sober British male voiceover delivered with measured, documentary pacing.",
+    "music": "Low, ominous ambient synthesizer drone and bass rumble.",
+    "sound_effects": "Subtle low rumble and atmospheric white noise.",
+    "intensity_change": "Steady low-frequency tension.",
+    "pause": "none",
+    "observed": "Spoken introduction detailing the date, casualties, damage costs, and the calm morning readings.",
+    "interpretation": "Sets an authoritative and serious documentary mood."
+   },
+   {
+    "t_start": 42,
+    "t_end": 113,
+    "narration_delivery": "Explanatory, rhythmic delivery chronicling March and April precursor events.",
+    "music": "Deep atmospheric synth pulse maintaining ongoing background tension.",
+    "sound_effects": "Subtle whoosh/click sound on map pin graphics.",
+    "intensity_change": "Gradually building tension as activity escalates.",
+    "pause": "none",
+    "observed": "Voiceover recounts the 4.2 earthquake on March 20, 1980, the steam explosions, and crater enlargement.",
+    "interpretation": "Guides the viewer through the escalating timeline of scientific observations."
+   },
+   {
+    "t_start": 113,
+    "t_end": 150,
+    "narration_delivery": "Dramatic, tense narrative delivery describing the bulge, warning announcements, and the trigger earthquake at 8:32 AM.",
+    "music": "Deepening drone with subtle percussive sub-bass accents.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "Reaches a dramatic climax at the 8:32 AM earthquake description.",
+    "pause": "none",
+    "observed": "Narrator describes the rapid deformation of the north face, Johnston at Coldwater II, the 5.1 quake, and the collapse.",
+    "interpretation": "Creates gripping suspense leading directly into the catastrophic sector collapse."
+   },
+   {
+    "t_start": 150,
+    "t_end": 178,
+    "narration_delivery": "Clear, measured British English documentary narration explaining velocity and geometry of the lateral blast.",
+    "music": "Low dramatic ambient synthesizer drone.",
+    "sound_effects": "Subtle deep rumbling undertones.",
+    "intensity_change": "steady",
+    "pause": "none",
+    "observed": "Voiceover details blast speed accelerating to 1,080 km/h and flattening 230 square miles of forest.",
+    "interpretation": "Conveys scientific awe and physical destructive magnitude."
+   },
+   {
+    "t_start": 178,
+    "t_end": 204,
+    "narration_delivery": "Somber, respectful tone narrating deaths and actions of volcanologists and photographers.",
+    "music": "Melancholic, subdued drone with faint high tones.",
+    "sound_effects": "none",
+    "intensity_change": "lowered",
+    "pause": "brief pause between victim names",
+    "observed": "Narrator notes 57 people died mostly from asphyxiation, including David Johnston, Reid Blackburn, and Robert Landsburg.",
+    "interpretation": "Elicits empathy and memorializes the deceased."
+   },
+   {
+    "t_start": 204,
+    "t_end": 236,
+    "narration_delivery": "Informative and brisk delivery detailing melting glaciers, lahars, and river blockage.",
+    "music": "Low continuous tension bed.",
+    "sound_effects": "none",
+    "intensity_change": "steady",
+    "pause": "none",
+    "observed": "Narration tracks mudflows moving 50 miles down to the Columbia River, raising channel depth by 25 feet.",
+    "interpretation": "Explains hydrologic and commercial impacts downstream."
+   },
+   {
+    "t_start": 236,
+    "t_end": 258,
+    "narration_delivery": "Analytical, precise breakdown of timing down to seconds.",
+    "music": "Gradually tapering ambient synth chord fading out.",
+    "sound_effects": "none",
+    "intensity_change": "fading",
+    "pause": "none",
+    "observed": "Narrator details the 8:32:11 am earthquake, landslide 20 seconds later, and blast following seconds after.",
+    "interpretation": "Provides the definitive chronological post-mortem of how the event initiated."
+   }
+  ],
+  "story_structure": [
+   {
+    "stage": "setup",
+    "t_start": 0,
+    "t_end": 42,
+    "observed": "Introduction of the May 18, 1980 eruption, key casualty and damage statistics, followed by the puzzling lack of unusual instruments at 6:00 AM.",
+    "interpretation": "Establishes the magnitude of the disaster and the central enigma of how suddenly it unfolded."
+   },
+   {
+    "stage": "development",
+    "t_start": 42,
+    "t_end": 113,
+    "observed": "Flashback to March 20, 1980: the 4.2 earthquake ending 123 years of dormancy, followed by initial phreatic crater explosions.",
+    "interpretation": "Builds the chronological narrative from dormancy to reawakening."
+   },
+   {
+    "stage": "escalation",
+    "t_start": 113,
+    "t_end": 150,
+    "observed": "Detailed description of the rapidly swelling 1.5-mile bulge on the north flank, scientific warnings of landslide risk, and the morning of May 18.",
+    "interpretation": "Escalates tension by highlighting the impending structural collapse of the mountain."
+   },
+   {
+    "stage": "escalation",
+    "t_start": 150,
+    "t_end": 178,
+    "observed": "Visual and geographic description of the lateral blast fan and forest devastation.",
+    "interpretation": "Establishes the sheer physical power and geographic reach of the blast."
+   },
+   {
+    "stage": "payoff",
+    "t_start": 178,
+    "t_end": 236,
+    "observed": "Recounting casualties, photographer documentation, mudflows, and total infrastructure lost.",
+    "interpretation": "Details the tragic human and material consequences of the eruption."
+   },
+   {
+    "stage": "ending",
+    "t_start": 236,
+    "t_end": 258,
+    "observed": "Final chronological breakdown of the triggering earthquake, landslide, and blast timing.",
+    "interpretation": "Closes the narrative arc by returning to the exact second-by-second genesis of the catastrophic collapse."
+   }
+  ],
+  "specific_examples": [
+   {
+    "t": 16,
+    "claim": "57 people were killed and $1bn+ in damage occurred.",
+    "evidence": "Text graphic on screen shows '57 people killed' and '$1bn+ in damage', citing Wikipedia '1980 eruption of Mount St. Helens'."
+   },
+   {
+    "t": 48,
+    "claim": "A magnitude 4.2 earthquake on March 20, 1980 ended 123 years of silence.",
+    "evidence": "Narrator states this verbatim and the map shows 'MAGNITUDE 4.2 \u2022 20 MARCH 1980'."
+   },
+   {
+    "t": 114,
+    "claim": "The bulge grew 5-6 feet per day.",
+    "evidence": "On-screen card displays '5-6 ft growth per day in April and May (1.5 to 1.8 m)'."
+   },
+   {
+    "t": 165,
+    "claim": "The blast fan covered an area 31 km long and 37 km across.",
+    "evidence": "On-screen vector graphic fans out from Mount St. Helens with caption: 'BLAST FAN, APPROXIMATE: DRAWN FROM THE STATED SIZE (31 KM LONG, 37 KM ACROSS), NOT A SURVEY'."
+   },
+   {
+    "t": 221,
+    "claim": "Specific tally of destruction is enumerated on screen.",
+    "evidence": "Animated text list displays '200 houses destroyed', '47 bridges destroyed', '185 mi of highway destroyed (298 km)', and '-400 m the height of the mountain'."
+   }
+  ],
+  "limitations": [
+   "Audio analysis is restricted to what is perceived in the supplied clip.",
+   "Audio contains no distinct source separation between background ambient tone and voice track.",
+   "Clip terminates at 150 seconds, cutting off midway through the eruption sequence."
+  ],
+  "production_by_segment": [
+   {
+    "segment": [
+     0,
+     150
+    ],
+    "production": {
+     "editing_rhythm": {
+      "observed": "Deliberate documentary pace, cutting roughly every 10 to 15 seconds between archival footage, graphic text cards, and animated satellite terrain maps.",
+      "estimated_cuts_per_minute": 5,
+      "measured": false,
+      "counted_over": "0:00 - 2:30"
+     },
+     "recurring_visual_devices": [
+      {
+       "device": "White rectangular citation card with black serif/sans-serif text summarizing historical or scientific quotes",
+       "example_timestamps": [
+        1,
+        29,
+        58,
+        128,
+        204
+       ]
+      },
+      {
+       "device": "Dark graphic slide with large white numbers and metric conversions",
+       "example_timestamps": [
+        16,
+        114,
+        216
+       ]
+      },
+      {
+       "device": "3D satellite topography map with red pinpoint locations and coordinate tags",
+       "example_timestamps": [
+        43,
+        144
+       ]
+      }
+     ],
+     "graphic_design_language": {
+      "observed": "Clean, minimalist, high-contrast typography over dark imagery with clean white cards and precise dual-unit measurements (imperial and metric)."
+     },
+     "colour": {
+      "observed": "Monochromatic and muted earthy palette consisting of volcanic ash greys, slate, dark forest greens, and stark white text with subtle red map markers."
+     },
+     "typography": {
+      "observed": "Clean modern sans-serif for statistics and headings, paired with readable sans-serif/serif body text on quote cards."
+     },
+     "visual_evidence_quality": {
+      "observed": "Authentic public domain archival film from the USDA Forest Service and National Archives, high-resolution historical USGS photos, and modern satellite digital elevation data.",
+      "interpretation": "Gives high credibility and historical authority to the video."
+     },
+     "techniques_worth_learning": [
+      {
+       "technique": "Alternating primary historical source footage with clean statistical summary slides to prevent information overload",
+       "example_t": 15,
+       "interpretation": "Allows viewers to digest hard figures without interrupting the emotional impact of documentary footage."
+      },
+      {
+       "technique": "3D terrain elevation maps with spatial markers to clarify complex geographic relationships for general audiences",
+       "example_t": 144,
+       "interpretation": "Clearly explains the spatial proximity of observation posts relative to geological faulting and slope collapse."
+      }
+     ]
+    }
+   },
+   {
+    "segment": [
+     150,
+     258
+    ],
+    "production": {
+     "editing_rhythm": {
+      "observed": "Long, contemplative cuts averaging roughly 15-20 seconds per graphic/photo sequence.",
+      "estimated_cuts_per_minute": 3.3,
+      "measured": false,
+      "counted_over": "150s to 258s (108 seconds, 6 visual setups)"
+     },
+     "recurring_visual_devices": [
+      {
+       "device": "White rounded/sharp card lower-third containing cited Wikipedia summary text",
+       "example_timestamps": [
+        150,
+        184,
+        204,
+        242
+       ]
+      },
+      {
+       "device": "Date stamp badge in upper left corner (e.g. '18 MAY 1980')",
+       "example_timestamps": [
+        163,
+        179,
+        237
+       ]
+      }
+     ],
+     "graphic_design_language": {
+      "observed": "Clean minimalist infographic design with sans-serif typography, monochrome cards, and semi-transparent red overlays on satellite terrain imagery."
+     },
+     "colour": {
+      "observed": "Earthy volcanic palette dominated by ash grays, forest greens, muted blues, and stark red hazard accent tones."
+     },
+     "typography": {
+      "observed": "Clean geometric sans-serif typeface used for statistics and titles; serif typeface used within white citation boxes."
+     },
+     "visual_evidence_quality": {
+      "observed": "Historical public domain photos and Forest Service archival film clips combined with modern satellite data visualization.",
+      "interpretation": "Enhances documentary authenticity and educational rigor."
+     },
+     "techniques_worth_learning": [
+      {
+       "technique": "Overlaying simple geometric vector masks (fan blast) onto satellite terrain to clearly convey spatial metrics mentioned in narration.",
+       "example_t": 165,
+       "interpretation": "Helps viewers instantly grasp abstract dimensional claims like '31 km long, 37 km across'."
+      }
+     ]
+    }
+   }
+  ],
+  "confidence_by_segment": [
+   {
+    "segment": [
+     0,
+     150
+    ],
+    "confidence": {
+     "visual": "high",
+     "audio": "high",
+     "notes": "Clear narration and explicit on-screen visual labeling throughout segment."
+    }
+   },
+   {
+    "segment": [
+     150,
+     258
+    ],
+    "confidence": {
+     "visual": "high",
+     "audio": "high",
+     "notes": "Video segment contains clearly visible on-screen titles, citations, and articulate voiceover narration."
+    }
+   }
+  ]
+ }
+}

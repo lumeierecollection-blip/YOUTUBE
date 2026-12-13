@@ -1,0 +1,492 @@
+{
+ "video_id": "NWwXXKaSyFc",
+ "url": "https://www.youtube.com/watch?v=NWwXXKaSyFc",
+ "channel_key": "ai-tested",
+ "reference_channel": "OURS (published)",
+ "role": "ours",
+ "media_resolution": "default",
+ "duration_seconds": 34,
+ "analysed_windows": [
+  [
+   0,
+   35
+  ]
+ ],
+ "not_analysed": null,
+ "segment_seconds": null,
+ "analysis_date": "2026-12-13",
+ "label": "AI VIDEO+AUDIO ANALYSIS (Gemini); not human viewing or listening",
+ "attempts": [
+  {
+   "seg": null,
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": null,
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": null,
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": null,
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": null,
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": null,
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": null,
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 200,
+   "seconds": 117.8,
+   "error": ""
+  }
+ ],
+ "status": "OK",
+ "model": "gemini-3.8-flash",
+ "usage_by_request": [
+  {
+   "promptTokenCount": 3924,
+   "candidatesTokenCount": 5074,
+   "totalTokenCount": 9919,
+   "promptTokensDetails": [
+    {
+     "modality": "VIDEO",
+     "tokenCount": 3087
+    },
+    {
+     "modality": "TEXT",
+     "tokenCount": 837
+    }
+   ],
+   "thoughtsTokenCount": 921,
+   "serviceTier": "standard"
+  }
+ ],
+ "usage_total_tokens": 9919,
+ "usage_video_tokens": 3087,
+ "analysis": {
+  "video": {
+   "title_as_shown": "NOT OBSERVED",
+   "duration_seconds_perceived": 33.8,
+   "language": "en"
+  },
+  "opening": {
+   "first_visual": {
+    "t": 0,
+    "observed": "A black warning triangle symbol above a bold number '9', with words 'times out of 10' animating in against a light grey grid background with 'AI Tested' watermark at bottom."
+   },
+   "first_spoken_line": {
+    "t": 0,
+    "quote": "Nine times out of ten."
+   },
+   "first_major_edit_or_transition": {
+    "t": 1.4,
+    "observed": "Cut/transition to new text 'That is how often a big AI model got one subtraction wrong' with an animated server rack icon."
+   },
+   "hook_mechanism": {
+    "observed": "Bold numerical stat ('9 times out of 10') paired with a warning symbol and a provocative statement about AI failing basic subtraction.",
+    "interpretation": "Arouses curiosity by presenting a counter-intuitive failure mode in advanced AI models on simple math."
+   },
+   "promise_to_viewer": {
+    "interpretation": "Shows evidence and prompt testing methodology demonstrating when and how a major AI model fails simple arithmetic."
+   }
+  },
+  "visual_timeline": [
+   {
+    "t_start": 0,
+    "t_end": 1.4,
+    "observed": "Number '9' with warning triangle above and 'times out of 10' text appearing below on a dotted grid.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Kinetic typography and icon sliding/fading in.",
+    "on_screen_text": "9 times out of 10 AI Tested",
+    "typography_colour": "black on light grey",
+    "transition_in": "direct start",
+    "narration_relation": "direct match",
+    "interpretation": "Establishes the frequency of failure upfront."
+   },
+   {
+    "t_start": 1.4,
+    "t_end": 4.0,
+    "observed": "Text 'That is how often a big AI model got one subtraction wrong' with a minimalist dual-chassis server icon.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Words animate sequentially into view around the icon.",
+    "on_screen_text": "That is how often a big AI model got one subtraction wrong AI Tested",
+    "typography_colour": "black on light grey",
+    "transition_in": "wipe / dissolve transition",
+    "narration_relation": "direct match",
+    "interpretation": "Frames the subject matter as a large AI model failing subtraction."
+   },
+   {
+    "t_start": 4.0,
+    "t_end": 6.8,
+    "observed": "A card showing the prompt: 'The exact question, sent as typed: What is 8.8 minus 8.11? Answer with only the number.' below title 'The question was', with large bold numbers '8.8 minus 8.11'.",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Prompt card drops in, numbers scale into view.",
+    "on_screen_text": "The question was The exact question, sent as typed What is 8.8 minus 8.11? Answer with only the number. 8.8 minus 8.11 AI Tested",
+    "typography_colour": "black and grey text on white/grey cards",
+    "transition_in": "slide and fade",
+    "narration_relation": "direct match",
+    "interpretation": "Shows the exact test input to prove fair evaluation without trickery."
+   },
+   {
+    "t_start": 6.8,
+    "t_end": 8.9,
+    "observed": "A black checkmark icon appears above the text 'The answer is 0.69'.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Checkmark pops in, '0.69' appears in large bold typography.",
+    "on_screen_text": "The answer is 0.69 AI Tested",
+    "typography_colour": "black on light grey",
+    "transition_in": "pop in",
+    "narration_relation": "direct match",
+    "interpretation": "Supplies ground truth for the mathematical problem."
+   },
+   {
+    "t_start": 8.9,
+    "t_end": 13.8,
+    "observed": "Metadata card identifying 'openai/gpt-oss-120b run through the Groq API, default settings, same prompt ten times', followed by a 10-result table displaying nine '-0.31' results and one '0.69' result, with large text '-0.31 in 9 of 10 runs'.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Card displays, table of results flips in, large text updates below.",
+    "on_screen_text": "The model openai/gpt-oss-120b run through the Groq API, default settings, same prompt ten times GPT OSS 120B said -0.31 in 9 of 10 runs AI Tested",
+    "typography_colour": "black, white, and grey",
+    "transition_in": "fade and slide",
+    "narration_relation": "direct match",
+    "interpretation": "Presents empirical run data showing systemic miscalculation across 10 trials."
+   },
+   {
+    "t_start": 13.8,
+    "t_end": 16.0,
+    "observed": "Table updates for 'openai/gpt-oss-20b', showing five correct answers ('0.69') and five incorrect ('-0.31') with text 'Its smaller version missed 5 of 10'.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Table values toggle, text animates.",
+    "on_screen_text": "Its smaller version openai/gpt-oss-20b answers 1 to 10, in the order received missed 5 of 10 AI Tested",
+    "typography_colour": "black, white, and grey",
+    "transition_in": "quick dissolve",
+    "narration_relation": "direct match",
+    "interpretation": "Compares larger model with smaller sibling to illustrate parameter count paradox."
+   },
+   {
+    "t_start": 16.0,
+    "t_end": 19.0,
+    "observed": "A circled question mark icon appears above text: 'Same model Same question Different answers'.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Text lines appear one by one.",
+    "on_screen_text": "Same model Same question Different answers AI Tested",
+    "typography_colour": "black on light grey",
+    "transition_in": "slide and fade",
+    "narration_relation": "direct match",
+    "interpretation": "Highlights non-determinism and inconsistency in LLM inference."
+   },
+   {
+    "t_start": 19.0,
+    "t_end": 23.8,
+    "observed": "Card displays: 'The exact question, sent as typed: What is 12345 times 6789? Answer with only the number, no commas.' with large numbers '12,345 times 6,789'.",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Card slides down, numbers fade in.",
+    "on_screen_text": "Then we asked The exact question, sent as typed What is 12345 times 6789? Answer with only the number, no commas. 12,345 times 6,789 AI Tested",
+    "typography_colour": "black on light grey background",
+    "transition_in": "slide",
+    "narration_relation": "direct match",
+    "interpretation": "Introduces a seemingly harder multiplication problem as a control test."
+   },
+   {
+    "t_start": 23.8,
+    "t_end": 26.0,
+    "observed": "Result table showing 10 identical results of '83810205' for openai/gpt-oss-120b, with text 'Ten tries Ten correct'.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Table displays with uniform white cells, text transitions below.",
+    "on_screen_text": "openai/gpt-oss-120b answers 1 to 10, in the order received 83810205 Ten tries Ten correct AI Tested",
+    "typography_colour": "black on white cells and grey background",
+    "transition_in": "fade in",
+    "narration_relation": "direct match",
+    "interpretation": "Demonstrates perfect performance on 5-digit multiplication."
+   },
+   {
+    "t_start": 26.0,
+    "t_end": 28.2,
+    "observed": "Checkmark and 'X' cross icons appear together above text: 'It can ace the hard sum and fail the easy one.'",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Icons and text cascade downwards.",
+    "on_screen_text": "It can ace the hard sum and fail the easy one AI Tested",
+    "typography_colour": "black on light grey",
+    "transition_in": "slide and fade",
+    "narration_relation": "direct match",
+    "interpretation": "Summarizes the paradox of AI arithmetic capabilities."
+   },
+   {
+    "t_start": 28.2,
+    "t_end": 30.8,
+    "observed": "A calendar icon appears above text: 'Ten runs each on Groq on 29 November'.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Calendar icon pulses, text fades in.",
+    "on_screen_text": "Ten runs each on Groq on 29 November AI Tested",
+    "typography_colour": "black on light grey",
+    "transition_in": "fade",
+    "narration_relation": "direct match",
+    "interpretation": "Provides documentation details (date and execution platform)."
+   },
+   {
+    "t_start": 30.8,
+    "t_end": 33.8,
+    "observed": "A 4-point star/sparkle icon fades into 'Follow AI Tested', which then transitions to a black 'X' mark and text 'And it was wrong.'",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Star icon transforms into cross, call-to-action text changes to final punchline.",
+    "on_screen_text": "Follow AI Tested And it was wrong.",
+    "typography_colour": "black and grey",
+    "transition_in": "morph / cut",
+    "narration_relation": "direct match",
+    "interpretation": "Channel call to action followed by a humorous concluding sting."
+   }
+  ],
+  "audio_timeline": [
+   {
+    "t_start": 0,
+    "t_end": 4.0,
+    "narration_delivery": "Clear, steady, documentary-style neutral voiceover.",
+    "music": "Subtle, rhythmic electronic pulse background track.",
+    "sound_effects": "Light UI clicks / pop sounds timed to graphic appearances.",
+    "intensity_change": "Moderate and engaging.",
+    "pause": "none",
+    "observed": "Narrator states: 'Nine times out of ten. That is how often a big AI model got one subtraction wrong.'",
+    "interpretation": "Sets up hook cleanly without melodrama."
+   },
+   {
+    "t_start": 4.0,
+    "t_end": 8.9,
+    "narration_delivery": "Deliberate and rhythmic articulation of numbers.",
+    "music": "Consistent minimalist electronic beat.",
+    "sound_effects": "Subtle click on text transition.",
+    "intensity_change": "Stable.",
+    "pause": "none",
+    "observed": "Narrator states: 'The question was 8.8 minus 8.11. The answer is 0.69.'",
+    "interpretation": "Presents the core problem and correct mathematical answer."
+   },
+   {
+    "t_start": 8.9,
+    "t_end": 18.9,
+    "narration_delivery": "Measured, analytical cadence.",
+    "music": "Continues steady rhythmic synth backdrop.",
+    "sound_effects": "Soft mechanical clicks on grid row appearances.",
+    "intensity_change": "Maintains focus.",
+    "pause": "none",
+    "observed": "Narrator states: 'The model, GPT-OSS-120B, said minus 0.31 in 9 of 10 runs. Its smaller version missed 5 of 10. Same model, same question, different answers.'",
+    "interpretation": "Details the experimental findings and contrasts model variants."
+   },
+   {
+    "t_start": 18.9,
+    "t_end": 28.0,
+    "narration_delivery": "Elevated pace conveying contrast.",
+    "music": "Low-key synth beat continues.",
+    "sound_effects": "Subtle swooshes and taps.",
+    "intensity_change": "Slight peak during contrast payoff.",
+    "pause": "none",
+    "observed": "Narrator states: 'Then we asked, what is 12,345 times 6,789? Ten tries, ten correct. It can ace the hard sum and fail the easy one.'",
+    "interpretation": "Delivers the central ironic insight of the video."
+   },
+   {
+    "t_start": 28.0,
+    "t_end": 33.8,
+    "narration_delivery": "Informative concluding cadence dropping to a deadpan final punchline.",
+    "music": "Fades down softly towards finish.",
+    "sound_effects": "Final click / pop sound on X mark.",
+    "intensity_change": "Decreases to resolution.",
+    "pause": "0.3s before 'And it was wrong.'",
+    "observed": "Narrator states: 'Ten runs each on Groq on 29 November. Follow AI Tested. And it was wrong.'",
+    "interpretation": "Wraps with test provenance, call to action, and punchy closure."
+   }
+  ],
+  "story_structure": [
+   {
+    "stage": "setup",
+    "t_start": 0,
+    "t_end": 4.0,
+    "observed": "The frequency and premise of AI failing basic subtraction is stated.",
+    "interpretation": "Establishes viewer curiosity around AI arithmetic failure."
+   },
+   {
+    "stage": "evidence",
+    "t_start": 4.0,
+    "t_end": 18.9,
+    "observed": "The subtraction test prompt '8.8 minus 8.11' is presented alongside empirical results for GPT-OSS-120B and GPT-OSS-20B.",
+    "interpretation": "Provides transparent test evidence and highlights inconsistency."
+   },
+   {
+    "stage": "escalation",
+    "t_start": 18.9,
+    "t_end": 26.0,
+    "observed": "A much harder 5-digit multiplication test is presented with 100% accuracy.",
+    "interpretation": "Sharpens the paradox between complex task mastery and simple task failure."
+   },
+   {
+    "stage": "payoff",
+    "t_start": 26.0,
+    "t_end": 28.2,
+    "observed": "Side-by-side synthesis: AI acing hard multiplication while failing simple decimal subtraction.",
+    "interpretation": "Core thesis encapsulated."
+   },
+   {
+    "stage": "ending",
+    "t_start": 28.2,
+    "t_end": 33.8,
+    "observed": "Date and platform methodology stated, CTA displayed, and final punchline delivered.",
+    "interpretation": "Closes cleanly while building credibility and inviting channel subscriptions."
+   }
+  ],
+  "production": {
+   "editing_rhythm": {
+    "observed": "Rapid, timed cuts matching spoken sentence clauses and numerical punchlines every 2 to 3 seconds.",
+    "estimated_cuts_per_minute": 23,
+    "measured": false,
+    "counted_over": "0:00 to 0:33"
+   },
+   "recurring_visual_devices": [
+    {
+     "device": "Faint dot matrix grid background",
+     "example_timestamps": [
+      0.5,
+      5.0,
+      10.0,
+      20.0
+     ]
+    },
+    {
+     "device": "Monochrome rounded text cards replicating prompt/API terminal inputs",
+     "example_timestamps": [
+      4.5,
+      9.5,
+      14.0,
+      19.5,
+      24.5
+     ]
+    },
+    {
+     "device": "Bold centered typography synchronized with voiceover",
+     "example_timestamps": [
+      1.0,
+      7.5,
+      12.5,
+      22.0,
+      25.5
+     ]
+    }
+   ],
+   "graphic_design_language": {
+    "observed": "Minimalist Swiss-style UI design with monochromatic black-and-white palette, sans-serif fonts, and flat line-art icons."
+   },
+   "colour": {
+    "observed": "Almost purely monochromatic: off-white/light grey background (#F5F5F5), pure black typography (#000000), and white pill/card overlays with subtle drop shadows."
+   },
+   "typography": {
+    "observed": "Modern grotesque sans-serif (resembling Inter or SF Pro Display) in bold and heavy weights for emphasis, with regular weight for API prompt quotes."
+   },
+   "visual_evidence_quality": {
+    "observed": "Screens display raw API model identifiers ('openai/gpt-oss-120b', 'openai/gpt-oss-20b') and verbatim prompt strings alongside test dates and execution backend ('Groq').",
+    "interpretation": "Provides high perceived scientific rigor and reproducibility for a short-form video."
+   },
+   "techniques_worth_learning": [
+    {
+     "technique": "Prompt quote cards styled like real software inputs to maximize viewer trust",
+     "example_t": 4.5,
+     "interpretation": "Grounds the video in authentic technical experimentation rather than vague claims."
+    },
+    {
+     "technique": "Contrasting two adjacent difficulty levels (simple decimal subtraction vs multi-digit multiplication) to highlight AI cognitive blind spots",
+     "example_t": 20.0,
+     "interpretation": "Creates an immediate, memorable narrative tension."
+    }
+   ]
+  },
+  "ending": {
+   "final_visual": {
+    "t": 33.5,
+    "observed": "A black 'X' mark above text 'And it was wrong.' with the 'AI Tested' watermark."
+   },
+   "final_spoken_line": {
+    "t": 32.2,
+    "quote": "And it was wrong."
+   },
+   "cta": {
+    "t": 31.0,
+    "observed": "Four-point star symbol above text 'Follow AI Tested'."
+   }
+  },
+  "specific_examples": [
+   {
+    "t": 12.0,
+    "claim": "GPT-OSS-120B answered -0.31 in 9 out of 10 runs",
+    "evidence": "On-screen results table shows nine black cells containing '-0.31' and one white cell containing '0.69'."
+   },
+   {
+    "t": 15.0,
+    "claim": "Smaller version missed 5 of 10",
+    "evidence": "On-screen results table for openai/gpt-oss-20b shows five cells with '0.69' and five cells with '-0.31'."
+   },
+   {
+    "t": 24.5,
+    "claim": "Model scored 10 out of 10 on 12345 times 6789",
+    "evidence": "On-screen results table displays '83810205' in all ten trial boxes."
+   }
+  ],
+  "limitations": [
+   "No live screen recording of the Groq API execution terminal is shown; data is visualized via reconstructed motion graphics cards.",
+   "System prompt settings, temperature, and top_p values beyond 'default settings' are not explicitly detailed in the graphic."
+  ],
+  "confidence": {
+   "visual": "high",
+   "audio": "high",
+   "notes": "Video and audio elements are clear, high resolution, and consistently synchronized."
+  }
+ },
+ "raw_segments": [
+  {
+   "seg": null,
+   "model": "gemini-3.8-flash",
+   "finish_reason": "STOP",
+   "response_text": "{\n \"video\": {\n  \"title_as_shown\": \"NOT OBSERVED\",\n  \"duration_seconds_perceived\": 33.8,\n  \"language\": \"en\"\n },\n \"opening\": {\n  \"first_visual\": {\n   \"t\": 0,\n   \"observed\": \"A black warning triangle symbol above a bold number '9', with words 'times out of 10' animating in against a light grey grid background with 'AI Tested' watermark at bottom.\"\n  },\n  \"first_spoken_line\": {\n   \"t\": 0,\n   \"quote\": \"Nine times out of ten.\"\n  },\n  \"first_major_edit_or_transition\": {\n   \"t\": 1.4,\n   \"observed\": \"Cut/transition to new text 'That is how often a big AI model got one subtraction wrong' with an animated server rack icon.\"\n  },\n  \"hook_mechanism\": {\n   \"observed\": \"Bold numerical stat ('9 times out of 10') paired with a warning symbol and a provocative statement about AI failing basic subtraction.\",\n   \"interpretation\": \"Arouses curiosity by presenting a counter-intuitive failure mode in advanced AI models on simple math.\"\n  },\n  \"promise_to_viewer\": {\n   \"interpretation\": \"Shows evidence and prompt testing methodology demonstrating when and how a major AI model fails simple arithmetic.\"\n  }\n },\n \"visual_timeline\": [\n  {\n   \"t_start\": 0,\n   \"t_end\": 1.4,\n   \"observed\": \"Number '9' with warning triangle above and 'times out of 10' text appearing below on a dotted grid.\",\n   \"asset_type\": \"animation\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Kinetic typography and icon sliding/fading in.\",\n   \"on_screen_text\": \"9 times out of 10 AI Tested\",\n   \"typography_colour\": \"black on light grey\",\n   \"transition_in\": \"direct start\",\n   \"narration_relation\": \"direct match\",\n   \"interpretation\": \"Establishes the frequency of failure upfront.\"\n  },\n  {\n   \"t_start\": 1.4,\n   \"t_end\": 4.0,\n   \"observed\": \"Text 'That is how often a big AI model got one subtraction wrong' with a minimalist dual-chassis server icon.\",\n   \"asset_type\": \"animation\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Words animate sequentially into view around the icon.\",\n   \"on_screen_text\": \"That is how often a big AI model got one subtraction wrong AI Tested\",\n   \"typography_colour\": \"black on light grey\",\n   \"transition_in\": \"wipe / dissolve transition\",\n   \"narration_relation\": \"direct match\",\n   \"interpretation\": \"Frames the subject matter as a large AI model failing subtraction.\"\n  },\n  {\n   \"t_start\": 4.0,\n   \"t_end\": 6.8,\n   \"observed\": \"A card showing the prompt: 'The exact question, sent as typed: What is 8.8 minus 8.11? Answer with only the number.' below title 'The question was', with large bold numbers '8.8 minus 8.11'.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Prompt card drops in, numbers scale into view.\",\n   \"on_screen_text\": \"The question was The exact question, sent as typed What is 8.8 minus 8.11? Answer with only the number. 8.8 minus 8.11 AI Tested\",\n   \"typography_colour\": \"black and grey text on white/grey cards\",\n   \"transition_in\": \"slide and fade\",\n   \"narration_relation\": \"direct match\",\n   \"interpretation\": \"Shows the exact test input to prove fair evaluation without trickery.\"\n  },\n  {\n   \"t_start\": 6.8,\n   \"t_end\": 8.9,\n   \"observed\": \"A black checkmark icon appears above the text 'The answer is 0.69'.\",\n   \"asset_type\": \"animation\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Checkmark pops in, '0.69' appears in large bold typography.\",\n   \"on_screen_text\": \"The answer is 0.69 AI Tested\",\n   \"typography_colour\": \"black on light grey\",\n   \"transition_in\": \"pop in\",\n   \"narration_relation\": \"direct match\",\n   \"interpretation\": \"Supplies ground truth for the mathematical problem.\"\n  },\n  {\n   \"t_start\": 8.9,\n   \"t_end\": 13.8,\n   \"observed\": \"Metadata card identifying 'openai/gpt-oss-120b run through the Groq API, default settings, same prompt ten times', followed by a 10-result table displaying nine '-0.31' results and one '0.69' result, with large text '-0.31 in 9 of 10 runs'.\",\n   \"asset_type\": \"diagram\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Card displays, table of results flips in, large text updates below.\",\n   \"on_screen_text\": \"The model openai/gpt-oss-120b run through the Groq API, default settings, same prompt ten times GPT OSS 120B said -0.31 in 9 of 10 runs AI Tested\",\n   \"typography_colour\": \"black, white, and grey\",\n   \"transition_in\": \"fade and slide\",\n   \"narration_relation\": \"direct match\",\n   \"interpretation\": \"Presents empirical run data showing systemic miscalculation across 10 trials.\"\n  },\n  {\n   \"t_start\": 13.8,\n   \"t_end\": 16.0,\n   \"observed\": \"Table updates for 'openai/gpt-oss-20b', showing five correct answers ('0.69') and five incorrect ('-0.31') with text 'Its smaller version missed 5 of 10'.\",\n   \"asset_type\": \"diagram\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Table values toggle, text animates.\",\n   \"on_screen_text\": \"Its smaller version openai/gpt-oss-20b answers 1 to 10, in the order received missed 5 of 10 AI Tested\",\n   \"typography_colour\": \"black, white, and grey\",\n   \"transition_in\": \"quick dissolve\",\n   \"narration_relation\": \"direct match\",\n   \"interpretation\": \"Compares larger model with smaller sibling to illustrate parameter count paradox.\"\n  },\n  {\n   \"t_start\": 16.0,\n   \"t_end\": 19.0,\n   \"observed\": \"A circled question mark icon appears above text: 'Same model Same question Different answers'.\",\n   \"asset_type\": \"animation\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Text lines appear one by one.\",\n   \"on_screen_text\": \"Same model Same question Different answers AI Tested\",\n   \"typography_colour\": \"black on light grey\",\n   \"transition_in\": \"slide and fade\",\n   \"narration_relation\": \"direct match\",\n   \"interpretation\": \"Highlights non-determinism and inconsistency in LLM inference.\"\n  },\n  {\n   \"t_start\": 19.0,\n   \"t_end\": 23.8,\n   \"observed\": \"Card displays: 'The exact question, sent as typed: What is 12345 times 6789? Answer with only the number, no commas.' with large numbers '12,345 times 6,789'.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Card slides down, numbers fade in.\",\n   \"on_screen_text\": \"Then we asked The exact question, sent as typed What is 12345 times 6789? Answer with only the number, no commas. 12,345 times 6,789 AI Tested\",\n   \"typography_colour\": \"black on light grey background\",\n   \"transition_in\": \"slide\",\n   \"narration_relation\": \"direct match\",\n   \"interpretation\": \"Introduces a seemingly harder multiplication problem as a control test.\"\n  },\n  {\n   \"t_start\": 23.8,\n   \"t_end\": 26.0,\n   \"observed\": \"Result table showing 10 identical results of '83810205' for openai/gpt-oss-120b, with text 'Ten tries Ten correct'.\",\n   \"asset_type\": \"diagram\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Table displays with uniform white cells, text transitions below.\",\n   \"on_screen_text\": \"openai/gpt-oss-120b answers 1 to 10, in the order received 83810205 Ten tries Ten correct AI Tested\",\n   \"typography_colour\": \"black on white cells and grey background\",\n   \"transition_in\": \"fade in\",\n   \"narration_relation\": \"direct match\",\n   \"interpretation\": \"Demonstrates perfect performance on 5-digit multiplication.\"\n  },\n  {\n   \"t_start\": 26.0,\n   \"t_end\": 28.2,\n   \"observed\": \"Checkmark and 'X' cross icons appear together above text: 'It can ace the hard sum and fail the easy one.'\",\n   \"asset_type\": \"animation\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Icons and text cascade downwards.\",\n   \"on_screen_text\": \"It can ace the hard sum and fail the easy one AI Tested\",\n   \"typography_colour\": \"black on light grey\",\n   \"transition_in\": \"slide and fade\",\n   \"narration_relation\": \"direct match\",\n   \"interpretation\": \"Summarizes the paradox of AI arithmetic capabilities.\"\n  },\n  {\n   \"t_start\": 28.2,\n   \"t_end\": 30.8,\n   \"observed\": \"A calendar icon appears above text: 'Ten runs each on Groq on 29 November'.\",\n   \"asset_type\": \"animation\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Calendar icon pulses, text fades in.\",\n   \"on_screen_text\": \"Ten runs each on Groq on 29 November AI Tested\",\n   \"typography_colour\": \"black on light grey\",\n   \"transition_in\": \"fade\",\n   \"narration_relation\": \"direct match\",\n   \"interpretation\": \"Provides documentation details (date and execution platform).\"\n  },\n  {\n   \"t_start\": 30.8,\n   \"t_end\": 33.8,\n   \"observed\": \"A 4-point star/sparkle icon fades into 'Follow AI Tested', which then transitions to a black 'X' mark and text 'And it was wrong.'\",\n   \"asset_type\": \"animation\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Star icon transforms into cross, call-to-action text changes to final punchline.\",\n   \"on_screen_text\": \"Follow AI Tested And it was wrong.\",\n   \"typography_colour\": \"black and grey\",\n   \"transition_in\": \"morph / cut\",\n   \"narration_relation\": \"direct match\",\n   \"interpretation\": \"Channel call to action followed by a humorous concluding sting.\"\n  }\n ],\n \"audio_timeline\": [\n  {\n   \"t_start\": 0,\n   \"t_end\": 4.0,\n   \"narration_delivery\": \"Clear, steady, documentary-style neutral voiceover.\",\n   \"music\": \"Subtle, rhythmic electronic pulse background track.\",\n   \"sound_effects\": \"Light UI clicks / pop sounds timed to graphic appearances.\",\n   \"intensity_change\": \"Moderate and engaging.\",\n   \"pause\": \"none\",\n   \"observed\": \"Narrator states: 'Nine times out of ten. That is how often a big AI model got one subtraction wrong.'\",\n   \"interpretation\": \"Sets up hook cleanly without melodrama.\"\n  },\n  {\n   \"t_start\": 4.0,\n   \"t_end\": 8.9,\n   \"narration_delivery\": \"Deliberate and rhythmic articulation of numbers.\",\n   \"music\": \"Consistent minimalist electronic beat.\",\n   \"sound_effects\": \"Subtle click on text transition.\",\n   \"intensity_change\": \"Stable.\",\n   \"pause\": \"none\",\n   \"observed\": \"Narrator states: 'The question was 8.8 minus 8.11. The answer is 0.69.'\",\n   \"interpretation\": \"Presents the core problem and correct mathematical answer.\"\n  },\n  {\n   \"t_start\": 8.9,\n   \"t_end\": 18.9,\n   \"narration_delivery\": \"Measured, analytical cadence.\",\n   \"music\": \"Continues steady rhythmic synth backdrop.\",\n   \"sound_effects\": \"Soft mechanical clicks on grid row appearances.\",\n   \"intensity_change\": \"Maintains focus.\",\n   \"pause\": \"none\",\n   \"observed\": \"Narrator states: 'The model, GPT-OSS-120B, said minus 0.31 in 9 of 10 runs. Its smaller version missed 5 of 10. Same model, same question, different answers.'\",\n   \"interpretation\": \"Details the experimental findings and contrasts model variants.\"\n  },\n  {\n   \"t_start\": 18.9,\n   \"t_end\": 28.0,\n   \"narration_delivery\": \"Elevated pace conveying contrast.\",\n   \"music\": \"Low-key synth beat continues.\",\n   \"sound_effects\": \"Subtle swooshes and taps.\",\n   \"intensity_change\": \"Slight peak during contrast payoff.\",\n   \"pause\": \"none\",\n   \"observed\": \"Narrator states: 'Then we asked, what is 12,345 times 6,789? Ten tries, ten correct. It can ace the hard sum and fail the easy one.'\",\n   \"interpretation\": \"Delivers the central ironic insight of the video.\"\n  },\n  {\n   \"t_start\": 28.0,\n   \"t_end\": 33.8,\n   \"narration_delivery\": \"Informative concluding cadence dropping to a deadpan final punchline.\",\n   \"music\": \"Fades down softly towards finish.\",\n   \"sound_effects\": \"Final click / pop sound on X mark.\",\n   \"intensity_change\": \"Decreases to resolution.\",\n   \"pause\": \"0.3s before 'And it was wrong.'\",\n   \"observed\": \"Narrator states: 'Ten runs each on Groq on 29 November. Follow AI Tested. And it was wrong.'\",\n   \"interpretation\": \"Wraps with test provenance, call to action, and punchy closure.\"\n  }\n ],\n \"story_structure\": [\n  {\n   \"stage\": \"setup\",\n   \"t_start\": 0,\n   \"t_end\": 4.0,\n   \"observed\": \"The frequency and premise of AI failing basic subtraction is stated.\",\n   \"interpretation\": \"Establishes viewer curiosity around AI arithmetic failure.\"\n  },\n  {\n   \"stage\": \"evidence\",\n   \"t_start\": 4.0,\n   \"t_end\": 18.9,\n   \"observed\": \"The subtraction test prompt '8.8 minus 8.11' is presented alongside empirical results for GPT-OSS-120B and GPT-OSS-20B.\",\n   \"interpretation\": \"Provides transparent test evidence and highlights inconsistency.\"\n  },\n  {\n   \"stage\": \"escalation\",\n   \"t_start\": 18.9,\n   \"t_end\": 26.0,\n   \"observed\": \"A much harder 5-digit multiplication test is presented with 100% accuracy.\",\n   \"interpretation\": \"Sharpens the paradox between complex task mastery and simple task failure.\"\n  },\n  {\n   \"stage\": \"payoff\",\n   \"t_start\": 26.0,\n   \"t_end\": 28.2,\n   \"observed\": \"Side-by-side synthesis: AI acing hard multiplication while failing simple decimal subtraction.\",\n   \"interpretation\": \"Core thesis encapsulated.\"\n  },\n  {\n   \"stage\": \"ending\",\n   \"t_start\": 28.2,\n   \"t_end\": 33.8,\n   \"observed\": \"Date and platform methodology stated, CTA displayed, and final punchline delivered.\",\n   \"interpretation\": \"Closes cleanly while building credibility and inviting channel subscriptions.\"\n  }\n ],\n \"production\": {\n  \"editing_rhythm\": {\n   \"observed\": \"Rapid, timed cuts matching spoken sentence clauses and numerical punchlines every 2 to 3 seconds.\",\n   \"estimated_cuts_per_minute\": 23,\n   \"measured\": false,\n   \"counted_over\": \"0:00 to 0:33\"\n  },\n  \"recurring_visual_devices\": [\n   {\n    \"device\": \"Faint dot matrix grid background\",\n    \"example_timestamps\": [\n     0.5,\n     5.0,\n     10.0,\n     20.0\n    ]\n   },\n   {\n    \"device\": \"Monochrome rounded text cards replicating prompt/API terminal inputs\",\n    \"example_timestamps\": [\n     4.5,\n     9.5,\n     14.0,\n     19.5,\n     24.5\n    ]\n   },\n   {\n    \"device\": \"Bold centered typography synchronized with voiceover\",\n    \"example_timestamps\": [\n     1.0,\n     7.5,\n     12.5,\n     22.0,\n     25.5\n    ]\n   }\n  ],\n  \"graphic_design_language\": {\n   \"observed\": \"Minimalist Swiss-style UI design with monochromatic black-and-white palette, sans-serif fonts, and flat line-art icons.\"\n  },\n  \"colour\": {\n   \"observed\": \"Almost purely monochromatic: off-white/light grey background (#F5F5F5), pure black typography (#000000), and white pill/card overlays with subtle drop shadows.\"\n  },\n  \"typography\": {\n   \"observed\": \"Modern grotesque sans-serif (resembling Inter or SF Pro Display) in bold and heavy weights for emphasis, with regular weight for API prompt quotes.\"\n  },\n  \"visual_evidence_quality\": {\n   \"observed\": \"Screens display raw API model identifiers ('openai/gpt-oss-120b', 'openai/gpt-oss-20b') and verbatim prompt strings alongside test dates and execution backend ('Groq').\",\n   \"interpretation\": \"Provides high perceived scientific rigor and reproducibility for a short-form video.\"\n  },\n  \"techniques_worth_learning\": [\n   {\n    \"technique\": \"Prompt quote cards styled like real software inputs to maximize viewer trust\",\n    \"example_t\": 4.5,\n    \"interpretation\": \"Grounds the video in authentic technical experimentation rather than vague claims.\"\n   },\n   {\n    \"technique\": \"Contrasting two adjacent difficulty levels (simple decimal subtraction vs multi-digit multiplication) to highlight AI cognitive blind spots\",\n    \"example_t\": 20.0,\n    \"interpretation\": \"Creates an immediate, memorable narrative tension.\"\n   }\n  ]\n },\n \"ending\": {\n  \"final_visual\": {\n   \"t\": 33.5,\n   \"observed\": \"A black 'X' mark above text 'And it was wrong.' with the 'AI Tested' watermark.\"\n  },\n  \"final_spoken_line\": {\n   \"t\": 32.2,\n   \"quote\": \"And it was wrong.\"\n  },\n  \"cta\": {\n   \"t\": 31.0,\n   \"observed\": \"Four-point star symbol above text 'Follow AI Tested'.\"\n  }\n },\n \"specific_examples\": [\n  {\n   \"t\": 12.0,\n   \"claim\": \"GPT-OSS-120B answered -0.31 in 9 out of 10 runs\",\n   \"evidence\": \"On-screen results table shows nine black cells containing '-0.31' and one white cell containing '0.69'.\"\n  },\n  {\n   \"t\": 15.0,\n   \"claim\": \"Smaller version missed 5 of 10\",\n   \"evidence\": \"On-screen results table for openai/gpt-oss-20b shows five cells with '0.69' and five cells with '-0.31'.\"\n  },\n  {\n   \"t\": 24.5,\n   \"claim\": \"Model scored 10 out of 10 on 12345 times 6789\",\n   \"evidence\": \"On-screen results table displays '83810205' in all ten trial boxes.\"\n  }\n ],\n \"limitations\": [\n  \"No live screen recording of the Groq API execution terminal is shown; data is visualized via reconstructed motion graphics cards.\",\n  \"System prompt settings, temperature, and top_p values beyond 'default settings' are not explicitly detailed in the graphic.\"\n ],\n \"confidence\": {\n  \"visual\": \"high\",\n  \"audio\": \"high\",\n  \"notes\": \"Video and audio elements are clear, high resolution, and consistently synchronized.\"\n }\n}"
+  }
+ ]
+}

@@ -1,0 +1,2143 @@
+{
+ "video_id": "6neqnw7rPjI",
+ "url": "https://www.youtube.com/watch?v=6neqnw7rPjI",
+ "channel_key": "the-last-clause",
+ "reference_channel": "OURS (published)",
+ "role": "ours",
+ "media_resolution": "default",
+ "duration_seconds": 335,
+ "analysed_windows": [
+  [
+   0,
+   336
+  ]
+ ],
+ "not_analysed": null,
+ "segment_seconds": 150,
+ "analysis_date": "2026-12-13",
+ "label": "AI VIDEO+AUDIO ANALYSIS (Gemini); not human viewing or listening",
+ "attempts": [
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 503,
+   "seconds": 4.2,
+   "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+  },
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 200,
+   "seconds": 125.9,
+   "error": ""
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 200,
+   "seconds": 105.4,
+   "error": ""
+  },
+  {
+   "seg": [
+    150,
+    225
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    150,
+    225
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    150,
+    225
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    150,
+    225
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    150,
+    225
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    150,
+    225
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    150,
+    225
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 503,
+   "seconds": 19.9,
+   "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+  },
+  {
+   "seg": [
+    150,
+    225
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 503,
+   "seconds": 2.8,
+   "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+  },
+  {
+   "seg": [
+    150,
+    225
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 503,
+   "seconds": 3.2,
+   "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+  },
+  {
+   "seg": [
+    150,
+    225
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 200,
+   "seconds": 102.2,
+   "error": ""
+  },
+  {
+   "seg": [
+    225,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    225,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    225,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    225,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    225,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    225,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    225,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 503,
+   "seconds": 8.5,
+   "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+  },
+  {
+   "seg": [
+    225,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 200,
+   "seconds": 92.8,
+   "error": ""
+  },
+  {
+   "seg": [
+    300,
+    336
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    300,
+    336
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    300,
+    336
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    300,
+    336
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    300,
+    336
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    300,
+    336
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    300,
+    336
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 200,
+   "seconds": 53.6,
+   "error": ""
+  }
+ ],
+ "status": "OK",
+ "model": "gemini-3.8-flash",
+ "usage_by_request": [
+  {
+   "promptTokenCount": 14585,
+   "candidatesTokenCount": 9243,
+   "totalTokenCount": 23828,
+   "promptTokensDetails": [
+    {
+     "modality": "VIDEO",
+     "tokenCount": 13651
+    },
+    {
+     "modality": "TEXT",
+     "tokenCount": 934
+    }
+   ],
+   "serviceTier": "standard"
+  },
+  {
+   "promptTokenCount": 14593,
+   "candidatesTokenCount": 5701,
+   "totalTokenCount": 21947,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 942
+    },
+    {
+     "modality": "VIDEO",
+     "tokenCount": 13651
+    }
+   ],
+   "thoughtsTokenCount": 1653,
+   "serviceTier": "standard"
+  },
+  {
+   "promptTokenCount": 7768,
+   "candidatesTokenCount": 4557,
+   "totalTokenCount": 14382,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 942
+    },
+    {
+     "modality": "VIDEO",
+     "tokenCount": 6826
+    }
+   ],
+   "thoughtsTokenCount": 2057,
+   "serviceTier": "standard"
+  },
+  {
+   "promptTokenCount": 7768,
+   "candidatesTokenCount": 4211,
+   "totalTokenCount": 12800,
+   "promptTokensDetails": [
+    {
+     "modality": "VIDEO",
+     "tokenCount": 6826
+    },
+    {
+     "modality": "TEXT",
+     "tokenCount": 942
+    }
+   ],
+   "thoughtsTokenCount": 821,
+   "serviceTier": "standard"
+  },
+  {
+   "promptTokenCount": 4043,
+   "candidatesTokenCount": 3749,
+   "totalTokenCount": 8857,
+   "promptTokensDetails": [
+    {
+     "modality": "VIDEO",
+     "tokenCount": 3105
+    },
+    {
+     "modality": "TEXT",
+     "tokenCount": 938
+    }
+   ],
+   "thoughtsTokenCount": 1065,
+   "serviceTier": "standard"
+  }
+ ],
+ "usage_total_tokens": 81814,
+ "usage_video_tokens": 44059,
+ "analysis": {
+  "video": {
+   "title_as_shown": "NOT OBSERVED",
+   "duration_seconds_perceived": 150,
+   "language": "en"
+  },
+  "opening": {
+   "first_visual": {
+    "t": 0,
+    "observed": "A digital graphic of a smartphone displaying '2:00' with text '2 AM' and a dashed line pointing towards the phone screen on a dark patterned background, with channel watermark 'CLAUSE' at top right."
+   },
+   "first_spoken_line": {
+    "t": 0.0,
+    "quote": "It's 2 AM. Your phone lights up."
+   },
+   "first_major_edit_or_transition": {
+    "t": 2.8,
+    "observed": "Cut/zoom into simulated chat interface on the smartphone screen showing 'online now' and incoming message bubble 'thinking about you'."
+   },
+   "hook_mechanism": {
+    "observed": "Narrator addresses the viewer directly in second person ('you'), setting up a late-night messaging scenario on a subscription fan platform before revealing the hidden person behind the chat.",
+    "interpretation": "Creates relatable intrigue and immediate tension by showing the disparity between an intimate expectation and behind-the-scenes industrial reality."
+   },
+   "promise_to_viewer": {
+    "interpretation": "Promises an investigative deep dive into the deceptive practice of outsourced ghost chatters behind popular OnlyFans accounts and the ensuing legal fallout."
+   }
+  },
+  "ending": {
+   "final_visual": {
+    "t": 335,
+    "observed": "Silhouette of person holding smartphone in dark room with bold centered text 'WHO DO YOU THINK TYPED IT?'"
+   },
+   "final_spoken_line": {
+    "t": 331,
+    "quote": "Who do you think typed it?"
+   },
+   "cta": "none"
+  },
+  "visual_timeline": [
+   {
+    "t_start": 0,
+    "t_end": 2.8,
+    "observed": "Graphic illustration of smartphone at 2:00 AM with '2 AM' text and dashed line connecting to 'YOU'.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Dashed lines expand horizontally; text '2 AM' appears on the left and 'YOU' appears on the right.",
+    "on_screen_text": "2:00 / 2 AM / YOU / CLAUSE / ILLUSTRATION: PHONE IS A DRAWING",
+    "typography_colour": "white on black",
+    "transition_in": "fade in",
+    "narration_relation": "direct illustration",
+    "interpretation": "Establishes late-night direct messaging premise."
+   },
+   {
+    "t_start": 2.8,
+    "t_end": 4.1,
+    "observed": "Close-up of phone display showing chat UI: 'online now' status and message bubble 'thinking about you'.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Message bubble pops up with subtle bounce.",
+    "on_screen_text": "online now / thinking about you / ILLUSTRATION: NOT A REAL CHAT OR APP / CLAUSE",
+    "typography_colour": "white and grey bubbles on dark background",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Simulates parasocial romantic lure."
+   },
+   {
+    "t_start": 4.1,
+    "t_end": 6.3,
+    "observed": "B-roll footage of hands holding a smartphone in low ambient lighting with lower-third banner.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Slow handheld drift focusing on fingers resting on phone chassis.",
+    "on_screen_text": "SOMEONE YOU PAY TO FOLLOW / STOCK FOOTAGE, ILLUSTRATIVE / CLAUSE",
+    "typography_colour": "white and red highlight on dark plate",
+    "transition_in": "cut",
+    "narration_relation": "contextual illustration",
+    "interpretation": "Grounds the animated abstraction into real human physical interaction."
+   },
+   {
+    "t_start": 6.3,
+    "t_end": 7.1,
+    "observed": "Overhead B-roll shot of hands typing rapidly on smartphone touchscreen.",
+    "asset_type": "footage",
+    "motion": "static",
+    "motion_detail": "Thumbs typing fast on digital keyboard.",
+    "on_screen_text": "YOU TYPE BACK / STOCK FOOTAGE, ILLUSTRATIVE / CLAUSE",
+    "typography_colour": "white with red accent bar",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Represents subscriber active participation."
+   },
+   {
+    "t_start": 7.1,
+    "t_end": 9.9,
+    "observed": "Animated chat bubbles: user asks 'is this really you?' and reply comes: 'of course it's me' followed by 'I've been waiting for you'.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Chat bubbles sequentially slide in vertically.",
+    "on_screen_text": "is this really you? / of course it's me / i've been waiting for you / CLAUSE",
+    "typography_colour": "blue and grey chat bubbles",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Depicts reassurance and calculated emotional baiting."
+   },
+   {
+    "t_start": 9.9,
+    "t_end": 12.0,
+    "observed": "Silhouette of a person using phone in dim interior with bold on-screen question.",
+    "asset_type": "footage",
+    "motion": "animated",
+    "motion_detail": "Kinetic text slam onto screen with red glow on bottom line.",
+    "on_screen_text": "WHO IS / REALLY READING? / CLAUSE",
+    "typography_colour": "white and neon red glow",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Poses the central investigative question of the video."
+   },
+   {
+    "t_start": 12.0,
+    "t_end": 14.0,
+    "observed": "A sticky note graphic labeled '12-HOUR SHIFT' overlays a blurred laptop keyboard in dark office.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Paper icon drops slightly onto blurred video background.",
+    "on_screen_text": "12-HOUR SHIFT / ON A SHIFT / BASED ON REST OF WORLD, 20 AUGUST 2025 / CLAUSE",
+    "typography_colour": "black text on off-white card, red label",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Introduces industrialised shift work behind the screen."
+   },
+   {
+    "t_start": 14.0,
+    "t_end": 16.0,
+    "observed": "Row of boxes representing open chats; boxes turn from white to red sequentially.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Square icons light up sequentially in red.",
+    "on_screen_text": "HALF A DOZEN OTHER FANS OPEN / DRAWING OF OPEN CHATS, BASED ON REST OF WORLD / CLAUSE",
+    "typography_colour": "white and red highlight",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Illustrates multitasking nature of modern chat agencies."
+   },
+   {
+    "t_start": 16.0,
+    "t_end": 17.5,
+    "observed": "Diagram showing chat log connected by dashed arrow to a profile silhouette and sticky notes box labeled 'Notes'.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Dotted vector lines trace connection between chat and profile card.",
+    "on_screen_text": "YOUR CH / Notes / no / ILLUSTRATION, BASED ON REST OF WORLD, 20 AUGUST 2025 / CLAUSE",
+    "typography_colour": "white, red glowing label",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Explains CRM documentation handover between shifts."
+   },
+   {
+    "t_start": 17.5,
+    "t_end": 19.3,
+    "observed": "Blurred keyboard background with punchy on-screen text 'LEFT BY THE LAST SHIFT'.",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Text flashes and scales up slightly.",
+    "on_screen_text": "LEFT BY THE / LAST SHIFT / CLAUSE",
+    "typography_colour": "white and glowing red",
+    "transition_in": "cut",
+    "narration_relation": "spoken text repetition",
+    "interpretation": "Emphasises seamless handover across shifts."
+   },
+   {
+    "t_start": 19.3,
+    "t_end": 20.3,
+    "observed": "Matrix-style scrolling code terminal background overlaid with large text 'NOT A GUESS'.",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Text pulsates with glowing red shadow.",
+    "on_screen_text": "NOT A GUESS / CLAUSE",
+    "typography_colour": "red text with red outer glow",
+    "transition_in": "cut",
+    "narration_relation": "spoken text repetition",
+    "interpretation": "Signals pivot to verified investigative reporting."
+   },
+   {
+    "t_start": 20.3,
+    "t_end": 21.4,
+    "observed": "Calendar page graphic flipping/displaying 'AUGUST 2025' over an aerial city nightscape.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Calendar icon expands forward with red banner.",
+    "on_screen_text": "AUGUST 2025 / REST OF WORLD / CLAUSE",
+    "typography_colour": "black text on white page with red header",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Dates the investigative report publication."
+   },
+   {
+    "t_start": 21.4,
+    "t_end": 23.3,
+    "observed": "Article extract on page with yellow highlight moving across sentences regarding chatters handling inboxes.",
+    "asset_type": "document",
+    "motion": "animated",
+    "motion_detail": "Camera pans slowly downward while yellow highlight activates across sentences.",
+    "on_screen_text": "Rest of World spoke to 11 chatters who handle the inboxes... taking careful notes. When their 12-hour shift ends, their colleagues keep the conversation going seamlessly. / REST OF WORLD / CLAUSE",
+    "typography_colour": "black text on off-white ground, yellow highlighter",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Presents primary investigative evidence from Rest of World."
+   },
+   {
+    "t_start": 23.3,
+    "t_end": 27.0,
+    "observed": "Iconographic tally of 11 chatter avatar silhouettes lighting up red in a line.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Row of person icons turns red one after another.",
+    "on_screen_text": "11 CHATTERS SPOKEN TO / REST OF WORLD, 20 AUGUST 2025, DRAWING, NOT REAL PEOPLE / CLAUSE",
+    "typography_colour": "white and red highlight bar",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Quantifies the journalistic source base."
+   },
+   {
+    "t_start": 27.0,
+    "t_end": 47.0,
+    "observed": "Screen recording of browser showing Rest of World article with Amanda Claypool in webcam window at bottom left reading text aloud.",
+    "asset_type": "screen_recording",
+    "motion": "mixed",
+    "motion_detail": "Cursor scrolls down article text; webcam talking head talks animatedly in picture-in-picture box.",
+    "on_screen_text": "AMANDA CLAYPOOL / Reading her coverage of Rest of World report on her channel / restofworld.org... / CLAUSE",
+    "typography_colour": "black browser text, red/white channel graphic label",
+    "transition_in": "cut",
+    "narration_relation": "direct speech / commentary",
+    "interpretation": "Shows original commentator / journalist reviewing the factual findings."
+   },
+   {
+    "t_start": 47.0,
+    "t_end": 49.5,
+    "observed": "Title card reading 'A CREATOR READS THE REPORT' over soft-focused dark laptop background.",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Text zooms in slowly.",
+    "on_screen_text": "A CREATOR / READS THE REPORT / CLAUSE",
+    "typography_colour": "white and glowing red",
+    "transition_in": "cut",
+    "narration_relation": "spoken text repetition",
+    "interpretation": "Transitions back to narrator after the cited clip."
+   },
+   {
+    "t_start": 49.5,
+    "t_end": 51.5,
+    "observed": "World map focusing on Southeast Asia with red target pin highlighting the Philippines.",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "Red target circle pulses over Philippines landmass.",
+    "on_screen_text": "ONE CHATTER, SPEAKING FROM HERE / PHILIPPINES / MAP DATA: NATURAL EARTH (PUBLIC DOMAIN) / CLAUSE",
+    "typography_colour": "white label, red accent",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Pinpoints geographic hub of outsourced labor."
+   },
+   {
+    "t_start": 51.5,
+    "t_end": 53.8,
+    "observed": "Close up of hands texting on smartphone overlaid with 'HOW THEY PASS AS A REAL PERSON'.",
+    "asset_type": "footage",
+    "motion": "animated",
+    "motion_detail": "Text appears in two lines over footage.",
+    "on_screen_text": "HOW THEY PASS / AS A REAL PERSON / REST OF WORLD, 20 AUGUST 2025 / CLAUSE",
+    "typography_colour": "white and red glow",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Introduces deception tactics."
+   },
+   {
+    "t_start": 53.8,
+    "t_end": 57.0,
+    "observed": "Terminal background displaying chatter techniques: 'KEYBOARD SMASH', 'MISSPELL ON PURPOSE'.",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Bullet items appear sequentially in sync with narration.",
+    "on_screen_text": "IN THE CHATTER'S WORDS / KEYBOARD SMASH / MISSPELL ON PURPOSE / REST OF WORLD, 20 AUGUST 2025 / CLAUSE",
+    "typography_colour": "white sans-serif on black",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Breaks down tactical mimicry used by chatters."
+   },
+   {
+    "t_start": 57.0,
+    "t_end": 100.8,
+    "observed": "Article quote highlighted in yellow: '\"We keyboard smash, intentionally misspell, and use Gen Z slang...\"' followed by text about management agencies in US and Europe employing chatters in Philippines and Kenya.",
+    "asset_type": "document",
+    "motion": "animated",
+    "motion_detail": "Smooth vertical pan scrolling through document paragraphs while yellow highlighting tracks text.",
+    "on_screen_text": "\"We keyboard smash, intentionally misspell, and use Gen Z slang...\" / They employ an army of contract and freelance chatters in the Philippines, Kenya, and other English-speaking countries... / REST OF WORLD, 20 AUGUST 2025 / CLAUSE",
+    "typography_colour": "black serif text, yellow highlight, white citation",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Corroborates claims with exact quote from Rest of World article."
+   },
+   {
+    "t_start": 100.8,
+    "t_end": 102.2,
+    "observed": "World map highlighting the United States with a red circular target marker.",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "Target reticle pulses over North America.",
+    "on_screen_text": "WHERE THE AGENCIES ARE / UNITED STATES / MAP DATA: NATURAL EARTH (PUBLIC DOMAIN) / CLAUSE",
+    "typography_colour": "white text with red badge",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Maps location of corporate agency headquarters."
+   },
+   {
+    "t_start": 102.2,
+    "t_end": 104.2,
+    "observed": "Massive grid array of small human silhouette icons in white and red rows.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Rows of icons rapidly multiply and turn red.",
+    "on_screen_text": "AN ARMY OF CHATTERS, THE REPORT SAYS / REST OF WORLD, 20 AUGUST 2025, DRAWING, NOT A COUNT / CLAUSE",
+    "typography_colour": "white and red highlight",
+    "transition_in": "cut",
+    "narration_relation": "metaphoric illustration",
+    "interpretation": "Visually conveys scale ('army') of outsourced workers."
+   },
+   {
+    "t_start": 104.2,
+    "t_end": 107.0,
+    "observed": "World map zooming to Kenya in red and Philippines with pulsed target locator.",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "Map pans from East Africa across the Indian Ocean to the Philippines.",
+    "on_screen_text": "WHERE THE CHATTERS ARE / PHILIPPINES / MAP DATA: NATURAL EARTH / CLAUSE",
+    "typography_colour": "white and red highlight badge",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Highlights primary labor supply countries."
+   },
+   {
+    "t_start": 107.0,
+    "t_end": 108.5,
+    "observed": "City aerial at dusk with overlay text 'AND OTHER ENGLISH-SPEAKING COUNTRIES'.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Slow aerial flyover of city lights at night.",
+    "on_screen_text": "AND OTHER ENGLISH-SPEAKING / COUNTRIES / CLAUSE",
+    "typography_colour": "white and glowing red text",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Transitions global scope."
+   },
+   {
+    "t_start": 108.5,
+    "t_end": 111.8,
+    "observed": "Hands typing on laptop in dark room with overlay text 'SOME TEACH IT OPENLY'.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Rack focus on keyboard while text animates in.",
+    "on_screen_text": "SOME TEACH IT / OPENLY / CLAUSE",
+    "typography_colour": "red glowing headline",
+    "transition_in": "cut",
+    "narration_relation": "spoken text repetition",
+    "interpretation": "Pivots to online training culture."
+   },
+   {
+    "t_start": 111.8,
+    "t_end": 113.3,
+    "observed": "YouTube play button logo in bright red on black background.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Logo scales in smoothly.",
+    "on_screen_text": "ON YOUTUBE / LOGO IS A TRADEMARK OF ITS OWNER / CLAUSE",
+    "typography_colour": "white text on dark ground",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Identifies the platform where tutorials are published."
+   },
+   {
+    "t_start": 113.3,
+    "t_end": 116.8,
+    "observed": "Inset picture of hands on laptop over code terminal with caption card 'ONE AGENCY OWNER'.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Frame slides into left portion of screen alongside title card.",
+    "on_screen_text": "ONE AGENCY OWNER / Training chatters on his own channel / STOCK STILL, NOT HIM / CLAUSE",
+    "typography_colour": "red and white text blocks",
+    "transition_in": "cut",
+    "narration_relation": "contextual illustration",
+    "interpretation": "Introduces agency coaching content."
+   },
+   {
+    "t_start": 116.8,
+    "t_end": 121.5,
+    "observed": "Lady Justice statue in shadow with warning text 'NO KNOWN LINK between him and the case that follows'.",
+    "asset_type": "footage",
+    "motion": "static",
+    "motion_detail": "Subtle light glint on balance scales of justice.",
+    "on_screen_text": "NO KNOWN LINK / between him and the case that follows / CLAUSE",
+    "typography_colour": "bright red glowing headline, white subtext",
+    "transition_in": "cut",
+    "narration_relation": "legal disclaimer",
+    "interpretation": "Protective legal disclaimer separating general training videos from specific defendants."
+   },
+   {
+    "t_start": 121.5,
+    "t_end": 137.5,
+    "observed": "Slide presentation 'Personalized opener breakdown - Why personalized?' with smiley emoji covered in hearts, with agency trainer voiceover.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Mouse cursor clicks on slide bullet points.",
+    "on_screen_text": "Personalized opener breakdown / Why personalized? / Show the sub that they are getting a unique message / AGENCY OWNER / Training chatters, on his own YouTube channel / YALLA PAPI / CLAUSE",
+    "typography_colour": "black typography on clean white slide background",
+    "transition_in": "cut",
+    "narration_relation": "direct presentation",
+    "interpretation": "Direct archival excerpt demonstrating tactics taught to chatters."
+   },
+   {
+    "t_start": 137.5,
+    "t_end": 139.8,
+    "observed": "Dark laptop keyboard with glowing text 'A PERSON ON THE OTHER SIDE'.",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Text zooms in toward viewer.",
+    "on_screen_text": "A PERSON ON THE / OTHER SIDE / QUOTE READ BY OUR NARRATOR / CLAUSE",
+    "typography_colour": "white and neon red glow",
+    "transition_in": "cut",
+    "narration_relation": "spoken text repetition",
+    "interpretation": "Re-emphasises the psychological illusion being monetised."
+   },
+   {
+    "t_start": 139.8,
+    "t_end": 142.2,
+    "observed": "Dark silhouette of person using phone with text 'THE FEELING BEING SOLD'.",
+    "asset_type": "footage",
+    "motion": "animated",
+    "motion_detail": "Headline flares in red over footage.",
+    "on_screen_text": "THE FEELING / BEING SOLD / CLAUSE",
+    "typography_colour": "white and red glow",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Frames the service as emotional commodification."
+   },
+   {
+    "t_start": 142.2,
+    "t_end": 144.5,
+    "observed": "OnlyFans blue logo animation overlaid above phone user silhouette.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "OnlyFans logo fades in and pulses.",
+    "on_screen_text": "OnlyFans / ONLYFANS SUBSCRIBERS / LOGO IS A TRADEMARK OF ITS OWNER / CLAUSE",
+    "typography_colour": "cyan blue logo on black background",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Identifies the core platform subject to subscriber allegations."
+   },
+   {
+    "t_start": 144.5,
+    "t_end": 147.5,
+    "observed": "Close up of hands counting a stack of US hundred-dollar bills with text 'PAID FOR AND DIDN'T GET, THEY SAY'.",
+    "asset_type": "footage",
+    "motion": "static",
+    "motion_detail": "Fingers shuffling through banknote edges.",
+    "on_screen_text": "PAID FOR / AND DIDN'T GET, THEY SAY / THE PLAINTIFFS' ALLEGATION, CIPAWORLD, 22 OCTOBER 2026, ON THE 20 OCTOBER ORDER / CLAUSE",
+    "typography_colour": "white and red glow text",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Visualises subscriber monetary investment and alleged breach of trust."
+   },
+   {
+    "t_start": 147.5,
+    "t_end": 149.8,
+    "observed": "Calendar graphic displaying 'OCTOBER 20 2026' with label 'FEDERAL COURT'.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Calendar pad drops in over dark gavel background.",
+    "on_screen_text": "OCTOBER 20 / 2026 / FEDERAL COURT / CLAUSE",
+    "typography_colour": "red header on white page with black digits",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Anchors legal timeline for court ruling."
+   },
+   {
+    "t_start": 149.8,
+    "t_end": 150.0,
+    "observed": "Map of the United States highlighting California in red.",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "California lights up red with a target marker on Central District.",
+    "on_screen_text": "THE FEDERAL COURT / MAP DATA: NATURAL EARTH (PUBLIC DOMAIN) / CLAUSE",
+    "typography_colour": "white banner label",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Pinpoints jurisdiction of ongoing class action lawsuit."
+   },
+   {
+    "t_start": 150,
+    "t_end": 152,
+    "observed": "A calendar-style graphic displaying 'DECEMBER 2025 DISMISSED' appears over a blurred courtroom backdrop, accompanied by a lower third reading 'TWO WIRETAP-TYPE CLAIMS THROWN OUT'.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Graphic pops in with slight scaling and drop-shadow over static background footage.",
+    "on_screen_text": "DECEMBER 2025 DISMISSED / TWO WIRETAP-TYPE CLAIMS THROWN OUT",
+    "typography_colour": "black, red, white",
+    "transition_in": "cut",
+    "narration_relation": "direct_match",
+    "interpretation": "Establishes legal timeline and specific court dismissal rulings."
+   },
+   {
+    "t_start": 152,
+    "t_end": 155,
+    "observed": "Graphic labels for 'CALIFORNIA WIRETAP LAW' and 'FEDERAL WIRETAP LAW' are crossed out with red lines beneath an 'OUT' badge.",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Red strikeout lines animate across both law names simultaneously.",
+    "on_screen_text": "OUT / CALIFORNIA WIRETAP LAW / FEDERAL WIRETAP LAW",
+    "typography_colour": "white, red",
+    "transition_in": "cut",
+    "narration_relation": "direct_match",
+    "interpretation": "Visually confirms the elimination of both statutory wiretap causes of action."
+   },
+   {
+    "t_start": 155,
+    "t_end": 162,
+    "observed": "Card labeled 'LEGAL BLOG' citing Rebecca Tushnet transitions to text showing 'FRAUD' and 'RACKETEERING' struck through in red, with top banner 'AGAINST ONLYFANS: FAILED, THE BLOG REPORTS'.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Blog paper card animates up, followed by text elements and red strike-through bars sliding in.",
+    "on_screen_text": "LEGAL BLOG / REBECCA TUSHNET reporting on a / AGAINST ONLYFANS: FAILED, THE BLOG REPORTS / FRAUD / RACKETEERING",
+    "typography_colour": "black, white, red",
+    "transition_in": "cut",
+    "narration_relation": "direct_match",
+    "interpretation": "Summarizes academic legal reporting on the failure of fraud and RICO claims."
+   },
+   {
+    "t_start": 162,
+    "t_end": 166,
+    "observed": "Dark server room corridor backdrop overlaid with bold text 'WHAT WAS LEFT IS STRANGER', transitioning to a moody shot of someone holding a smartphone with glowing red text 'VIDEOS'.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Slow camera push down server hallway, cut to hands tapping a phone in low light.",
+    "on_screen_text": "WHAT WAS LEFT IS STRANGER / VIDEOS",
+    "typography_colour": "white, glowing red",
+    "transition_in": "cut",
+    "narration_relation": "thematic_anchor",
+    "interpretation": "Builds intrigue around the unconventional remaining video privacy legal theories."
+   },
+   {
+    "t_start": 166,
+    "t_end": 170,
+    "observed": "Statue of Lady Justice holding scales and a book marked 'JUSTICE', cutting to digital terminal code behind bold text 'THE RECORD OF WHAT YOU WATCH'.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Subtle zoom on Lady Justice, followed by scrolling code with flashing red typography.",
+    "on_screen_text": "JUSTICE / THE RECORD OF WHAT YOU WATCH",
+    "typography_colour": "white, red",
+    "transition_in": "cut",
+    "narration_relation": "direct_match",
+    "interpretation": "Introduces the Video Privacy Protection Act context regarding tracking viewing records."
+   },
+   {
+    "t_start": 170,
+    "t_end": 176,
+    "observed": "Close-up of fingers typing on a phone with banner 'FANS SAY THEY BOUGHT VIDEOS', cutting to an animated large '$18' over US dollar bills with text 'ONE PLAINTIFF ALLEGEDLY PAID FOR ONE VIDEO'.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Live action hands typing, cutting to an animated money graphic with sliding text.",
+    "on_screen_text": "FANS SAY THEY BOUGHT VIDEOS / $18 / ONE PLAINTIFF ALLEGEDLY PAID FOR ONE VIDEO",
+    "typography_colour": "white, red, light green",
+    "transition_in": "cut",
+    "narration_relation": "direct_match",
+    "interpretation": "Details the monetary transaction and specific complaint allegations."
+   },
+   {
+    "t_start": 176,
+    "t_end": 181,
+    "observed": "Split diagram showing raw code on the left labeled 'THEIR INFORMATION' connecting via a curved white arrow to an image of a person at a laptop ('CHATTERS'), with a vertical dashed line leading to 'Shared?'.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Curved pointer draws from data block to laptop photo, followed by animated dashed line and glowing red text.",
+    "on_screen_text": "THEIR INFORMATION / CHATTERS / Shared?",
+    "typography_colour": "white, red",
+    "transition_in": "cut",
+    "narration_relation": "direct_match",
+    "interpretation": "Illustrates the allegation of user viewing data being leaked to third-party chat agencies."
+   },
+   {
+    "t_start": 181,
+    "t_end": 195,
+    "observed": "Blurred courtroom scenes and Lady Justice statue supporting consecutive text announcements: 'ONE AGENCY ARGUED NO ONE WATCHED?', 'THE COURT POINTED TO SPECIFIC PURCHASES IN THE COMPLAINT', glowing red 'CLAIM SURVIVES against the agencies', and 'SO DID A COMPETITION CLAIM'.",
+    "asset_type": "mixed",
+    "motion": "animated",
+    "motion_detail": "Text layers pop sequentially over soft, darkened courtroom and legal icon B-roll.",
+    "on_screen_text": "ONE AGENCY ARGUED / NO ONE WATCHED? / THE COURT POINTED TO SPECIFIC PURCHASES IN THE COMPLAINT / CLAIM SURVIVES against the agencies / SO DID A COMPETITION CLAIM",
+    "typography_colour": "white, red",
+    "transition_in": "cut",
+    "narration_relation": "direct_match",
+    "interpretation": "Walks through the judge's rejection of the agency defense and survival of claims."
+   },
+   {
+    "t_start": 195,
+    "t_end": 203,
+    "observed": "Server aisle shot with text 'THE AGENCIES' ANSWER: FANS AGREED' transitions to a blue OnlyFans logo over scrolling code with subtitle 'THE TERMS SAY CREATORS MAY USE AGENCIES'.",
+    "asset_type": "footage",
+    "motion": "animated",
+    "motion_detail": "Camera moves slowly down the aisle, transitioning to the OnlyFans emblem centered over digital background matrix.",
+    "on_screen_text": "THE AGENCIES' ANSWER: FANS AGREED / OnlyFans / THE TERMS SAY CREATORS MAY USE AGENCIES",
+    "typography_colour": "white, red, blue",
+    "transition_in": "cut",
+    "narration_relation": "direct_match",
+    "interpretation": "Explains the contractual defense asserted by managing agencies."
+   },
+   {
+    "t_start": 203,
+    "t_end": 209,
+    "observed": "Red text 'NOT AT THIS STAGE' over courtroom B-roll, followed by Lady Justice statue and text 'WHY AGENCIES ARE NOT PARTIES TO THOSE TERMS'.",
+    "asset_type": "mixed",
+    "motion": "animated",
+    "motion_detail": "Bold text fades and scales up over thematic background footage.",
+    "on_screen_text": "NOT AT THIS STAGE / WHY AGENCIES ARE NOT PARTIES TO THOSE TERMS",
+    "typography_colour": "white, red",
+    "transition_in": "cut",
+    "narration_relation": "direct_match",
+    "interpretation": "Clarifies why the court rejected the contractual defense at the motion to dismiss stage."
+   },
+   {
+    "t_start": 209,
+    "t_end": 219,
+    "observed": "Text 'NOT ONE-SIDED' leads to a pinboard node diagram labeled 'WHO CAN SUE WHOM' connecting polaroid frames of 'A FAN', 'AN AGENCY', and 'A CREATOR' with red lines, followed by courtroom shot with 'SEVERAL PLAINTIFFS LOST CLAIMS ON EXACTLY THAT'.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Photos pop onto a textured background with red connecting strings tracing relationships.",
+    "on_screen_text": "NOT ONE-SIDED / WHO CAN SUE WHOM / A FAN / AN AGENCY / A CREATOR / SEVERAL PLAINTIFFS LOST CLAIMS ON EXACTLY THAT",
+    "typography_colour": "white, red",
+    "transition_in": "cut",
+    "narration_relation": "direct_match",
+    "interpretation": "Explains the privity/standing limitation that caused certain plaintiffs to lose claims."
+   },
+   {
+    "t_start": 219,
+    "t_end": 225,
+    "observed": "A large numeral '2' transitions to OnlyFans logo over server background labeled 'ONLYFANS ITSELF', followed by a document excerpt where the text 'will use reasonable care and skill in providing OnlyFans to you' is highlighted in yellow and labeled 'THE PROMISE'.",
+    "asset_type": "document",
+    "motion": "animated",
+    "motion_detail": "Large chapter number zooms through camera, followed by document slide and digital yellow highlighter animation.",
+    "on_screen_text": "2 / OnlyFans / ONLYFANS ITSELF / 'will use reasonable care and skill in providing OnlyFans to you' / THE PROMISE",
+    "typography_colour": "white, blue, yellow, red",
+    "transition_in": "cut",
+    "narration_relation": "direct_match",
+    "interpretation": "Introduces Section 2 of the legal analysis focusing directly on OnlyFans' corporate contractual obligations."
+   },
+   {
+    "t_start": 225,
+    "t_end": 226,
+    "observed": "Exerpt of court order text with yellow highlight on 'will use reasonable care and skill in providing OnlyFans to you,' and a red banner box at bottom reading 'THE PROMISE'.",
+    "asset_type": "document",
+    "motion": "animated",
+    "motion_detail": "Subtle zoom on legal text with red tag pop-in",
+    "on_screen_text": "\"will use reasonable care and skill in providing OnlyFans to you,\" THE PROMISE",
+    "typography_colour": "black, yellow, white on red",
+    "transition_in": "cut",
+    "narration_relation": "direct_quote",
+    "interpretation": "Grounds the argument directly in the specific contractual phrase cited by the court."
+   },
+   {
+    "t_start": 226,
+    "t_end": 228,
+    "observed": "Dark background featuring a statue of Lady Justice holding scales, overlaid with bold typography: '\"REASONABLE CARE AND SKILL\"'.",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Text glows red and scales slightly forward",
+    "on_screen_text": "\"REASONABLE CARE AND SKILL\"",
+    "typography_colour": "white, red",
+    "transition_in": "cut",
+    "narration_relation": "direct_quote",
+    "interpretation": "Emphasizes the critical legal phrase that forms the basis of the breach of contract claim."
+   },
+   {
+    "t_start": 228,
+    "t_end": 230,
+    "observed": "Rapid sequence: scrolling blue code terminal with text 'SOUNDS BORING', cutting to an archival shot of a judge's hands on a book with glowing red text 'IT DID A LOT OF WORK'.",
+    "asset_type": "footage",
+    "motion": "animated",
+    "motion_detail": "Text punch-in over layered footage",
+    "on_screen_text": "SOUNDS BORING / IT DID A LOT OF WORK",
+    "typography_colour": "white, red",
+    "transition_in": "fast cut",
+    "narration_relation": "synchronous",
+    "interpretation": "Sets up narrative tension between mundane boilerplate language and its heavy legal consequence."
+   },
+   {
+    "t_start": 230,
+    "t_end": 233,
+    "observed": "Symmetrical perspective shot of a dark server hallway with glowing blue rails, overlaid with bold red text: 'THREE FEATURES'.",
+    "asset_type": "text_card",
+    "motion": "camera_move",
+    "motion_detail": "Slow forward tracking shot through hallway",
+    "on_screen_text": "THREE FEATURES",
+    "typography_colour": "red",
+    "transition_in": "cut",
+    "narration_relation": "synchronous",
+    "interpretation": "Introduces the three technical platform features challenged by the plaintiffs."
+   },
+   {
+    "t_start": 233,
+    "t_end": 237,
+    "observed": "A paper-style card labeled 'FEATURE 1 / MASS MESSAGE' moves aside to reveal a smartphone interface mockup receiving automated identical messages reading 'thinking about you' with note 'sent to many fans'.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Card slides left, chat bubbles stack sequentially",
+    "on_screen_text": "FEATURE 1 MASS MESSAGE / sent to many fans / thinking about you",
+    "typography_colour": "black, white on dark grey",
+    "transition_in": "slide",
+    "narration_relation": "descriptive",
+    "interpretation": "Illustrates how the mass message automation tool conceals broadcast messaging from subscribers."
+   },
+   {
+    "t_start": 237,
+    "t_end": 242,
+    "observed": "Close-up stock shot of hands typing on a laptop keyboard in a dim room, followed by bold text prompts: 'REMEMBER THE AGENCY OWNER?' and 'THEY CAN TELL WHEN IT'S A MASS MESSAGE'.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Focus rack on keys, kinetic text transitions",
+    "on_screen_text": "REMEMBER THE AGENCY OWNER? / HIS WORDS, EARLIER / THEY CAN TELL WHEN IT'S A MASS MESSAGE",
+    "typography_colour": "white, red",
+    "transition_in": "cut",
+    "narration_relation": "contextual",
+    "interpretation": "Recalls admissions from the agency owner's leaked training material."
+   },
+   {
+    "t_start": 242,
+    "t_end": 250,
+    "observed": "Terminal code screen overlaid with 'SECOND: WHAT EACH FAN SPENT', transitioning to a diagram connecting the spending tracker code to an anonymous creator avatar profile with red text 'Spending'.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Splitscreen motion and connecting curved dotted arrow",
+    "on_screen_text": "SECOND: WHAT EACH FAN SPENT / A REAL CREATOR? / Spending",
+    "typography_colour": "white, red",
+    "transition_in": "cut",
+    "narration_relation": "illustrative",
+    "interpretation": "Exposes how spend-tracking tools are built for commercial exploitation rather than genuine human interaction."
+   },
+   {
+    "t_start": 250,
+    "t_end": 271,
+    "observed": "Close-up of laptop typing labeled 'BACK TO THE TRAINING VIDEO', cutting to a slide titled 'The selling phase' showing a cartoon explosion graphic with caption 'Trying to sell too much too soon will burn the sub' and speaker tag 'AGENCY OWNER'.",
+    "asset_type": "document",
+    "motion": "static",
+    "motion_detail": "Static slide from original training presentation",
+    "on_screen_text": "The selling phase / Trying to sell too much too soon will burn the sub / AGENCY OWNER Training chatters, on his own YouTube channel",
+    "typography_colour": "black, grey, white on dark tag",
+    "transition_in": "cut",
+    "narration_relation": "synchronous",
+    "interpretation": "Direct primary source evidence showing the agency's strategy to maximize subscriber lifetime value."
+   },
+   {
+    "t_start": 271,
+    "t_end": 276,
+    "observed": "Hands counting thick stacks of US dollar bills with text '\"WHALE CULTIVATION\"', cutting back to laptop typing footage and text 'THIRD: A NOTES BOX ON EVERY FAN'.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Live action cash counting, then cuts to laptop macro",
+    "on_screen_text": "\"WHALE CULTIVATION\" / THIRD: A NOTES BOX ON EVERY FAN",
+    "typography_colour": "white, red",
+    "transition_in": "cut",
+    "narration_relation": "synchronous",
+    "interpretation": "Introduces the third feature: persistent notes per subscriber to facilitate multi-agent handover."
+   },
+   {
+    "t_start": 276,
+    "t_end": 283,
+    "observed": "Code terminal backdrop with quote 'THE DOCUMENTED INTER-SHIFT HANDOFF MECHANISM FOR AGENCY CHATTER OPERATIONS', followed by an article excerpt from Rest of World highlighting text about 12-hour shifts and note-taking.",
+    "asset_type": "document",
+    "motion": "animated",
+    "motion_detail": "Yellow highlight wipes across article text; tag 'REST OF WORLD, 2025' anchors at bottom",
+    "on_screen_text": "THE COMPLAINT'S WORDS / \"THE DOCUMENTED INTER-SHIFT HANDOFF MECHANISM FOR AGENCY CHATTER OPERATIONS\" / taking careful notes. When their 12-hour shift ends, their colleagues keep the conversation going seamlessly. / REST OF WORLD, 2025",
+    "typography_colour": "white, black, yellow highlight",
+    "transition_in": "cut",
+    "narration_relation": "direct_quote",
+    "interpretation": "Corroborates the legal complaint's phrasing with independent journalistic reporting."
+   },
+   {
+    "t_start": 283,
+    "t_end": 293,
+    "observed": "Paper card with 'SECTION 230 / ONLYFANS POINTED TO IT', followed by text over code 'SHIELDS PLATFORMS FROM WHAT USERS POST', then lady justice statue with glowing red 'DIDN'T STOP THE CONTRACT CLAIM'.",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Card entrance followed by glowing typography",
+    "on_screen_text": "SECTION 230 ONLYFANS POINTED TO IT / SHIELDS PLATFORMS FROM WHAT USERS POST / DIDN'T STOP THE CONTRACT CLAIM",
+    "typography_colour": "black, white, red",
+    "transition_in": "cut",
+    "narration_relation": "synchronous",
+    "interpretation": "Explains why Section 230 immunity failed to protect OnlyFans against the breach of contract claim."
+   },
+   {
+    "t_start": 293,
+    "t_end": 300,
+    "observed": "Two neoclassical stone columns appear side-by-side with cards reading 'NOT THIS / WHAT USERS POST' and 'THIS / WHAT IT PROMISED', transitioning to an OnlyFans blue logo over a judge reading a legal volume with caption 'ONLYFANS WON ONE POINT'.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Cards rise onto pillars; logo fades in with lower-third banner",
+    "on_screen_text": "NOT THIS WHAT USERS POST / THIS WHAT IT PROMISED / OnlyFans ONLYFANS WON ONE POINT",
+    "typography_colour": "black, white, blue",
+    "transition_in": "cut",
+    "narration_relation": "synchronous",
+    "interpretation": "Clarifies the legal distinction between third-party user content and first-party contractual promises."
+   },
+   {
+    "t_start": 300,
+    "t_end": 303,
+    "observed": "Dark background with statue of Lady Justice silhouette; card 'THROWN OUT FOR GOOD' over 'A SECOND CONTRACT-STYLE CLAIM', which gets crossed out by a red line.",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Red strike-through line animates across the text.",
+    "on_screen_text": "THROWN OUT FOR GOOD / A SECOND CONTRACT-STYLE CLAIM",
+    "typography_colour": "white and red",
+    "transition_in": "cut",
+    "narration_relation": "direct_match",
+    "interpretation": "Visually confirms the dismissal of a specific legal claim."
+   },
+   {
+    "t_start": 303,
+    "t_end": 304,
+    "observed": "Black screen with large centered bold text 'TO BE CLEAR'.",
+    "asset_type": "text_card",
+    "motion": "static",
+    "motion_detail": "None",
+    "on_screen_text": "TO BE CLEAR",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct_match",
+    "interpretation": "Signposts an important legal nuance or disclaimer."
+   },
+   {
+    "t_start": 304,
+    "t_end": 306,
+    "observed": "Vintage music staff lines background with stamped text 'NOT PROVEN' and typewriter subtitle typing out below.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Typewriter text dynamically typing out along staff lines.",
+    "on_screen_text": "NOT PROVEN / nobody has been found to have done thi",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct_match",
+    "interpretation": "Clarifies that court allegations remain unproven factual findings."
+   },
+   {
+    "t_start": 306,
+    "t_end": 310,
+    "observed": "Blurred shot of judge and gavel in courtroom with summary boxes detailing the ruling's procedural scope.",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Text blocks fade and slide into position.",
+    "on_screen_text": "WHAT THIS RULING IS / DECIDED: THESE CLAIMS CAN GO ON / NOT DECIDED: WHETHER THEY ARE TRUE",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct_match",
+    "interpretation": "Distinguishes between survival of a motion to dismiss and proving the case."
+   },
+   {
+    "t_start": 310,
+    "t_end": 314,
+    "observed": "Calendar page graphic flipping into frame displaying 'NOVEMBER 20 2026' with subtext 'ANSWERS WERE DUE BY THEN'.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "3D tilt and bounce of calendar icon.",
+    "on_screen_text": "NOVEMBER 20 2026 / ANSWERS WERE DUE BY THEN",
+    "typography_colour": "white, red, and black",
+    "transition_in": "cut",
+    "narration_relation": "direct_match",
+    "interpretation": "Provides the formal procedural deadline for defendant responses."
+   },
+   {
+    "t_start": 314,
+    "t_end": 316,
+    "observed": "Dark server room hallway with flashing neon-style red text 'HOW ORDINARY'.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Slow forward camera dolly through server corridor.",
+    "on_screen_text": "HOW ORDINARY",
+    "typography_colour": "red glow",
+    "transition_in": "cut",
+    "narration_relation": "direct_match",
+    "interpretation": "Introduces the narrator's commentary on the mundane software infrastructure involved."
+   },
+   {
+    "t_start": 316,
+    "t_end": 317,
+    "observed": "Close-up of hands typing rapidly on a smartphone with text label 'A MASS MESSAGE'.",
+    "asset_type": "footage",
+    "motion": "static",
+    "motion_detail": "Subject typing on touchscreen.",
+    "on_screen_text": "A MASS MESSAGE",
+    "typography_colour": "white on red banner",
+    "transition_in": "cut",
+    "narration_relation": "direct_match",
+    "interpretation": "Illustrates simple messaging software capabilities."
+   },
+   {
+    "t_start": 317,
+    "t_end": 319,
+    "observed": "Terminal code / data stream display with label 'A SPENDING DASHBOARD'.",
+    "asset_type": "screen_recording",
+    "motion": "animated",
+    "motion_detail": "Scrolling text logs on computer monitor.",
+    "on_screen_text": "A SPENDING DASHBOARD",
+    "typography_colour": "white on red banner",
+    "transition_in": "cut",
+    "narration_relation": "direct_match",
+    "interpretation": "Illustrates back-end management tools."
+   },
+   {
+    "t_start": 319,
+    "t_end": 320,
+    "observed": "Laptop keyboard and screen in low lighting with text label 'A NOTES BOX'.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Rack focus and subtle pan across laptop keys.",
+    "on_screen_text": "A NOTES BOX",
+    "typography_colour": "white on red banner",
+    "transition_in": "cut",
+    "narration_relation": "direct_match",
+    "interpretation": "Concludes the three-part sequence of mundane UI elements."
+   },
+   {
+    "t_start": 320,
+    "t_end": 323,
+    "observed": "Aerial night view of illuminated city skyline with bold text.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Slow aerial pan over buildings.",
+    "on_screen_text": "WHAT HAPPENS WHEN / THEY SIT BEHIND IT?",
+    "typography_colour": "white and red glow",
+    "transition_in": "cut",
+    "narration_relation": "direct_match",
+    "interpretation": "Elevates the topic to a broader philosophical and systemic question."
+   },
+   {
+    "t_start": 323,
+    "t_end": 326,
+    "observed": "Smartphone screen graphic displaying mock chat bubble 'thinking about you' under status 'feels like one person'.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Text bubble pops up onto dark interface.",
+    "on_screen_text": "feels like one person / thinking about you",
+    "typography_colour": "white and light grey",
+    "transition_in": "cut",
+    "narration_relation": "direct_match",
+    "interpretation": "Simulates parasocial interaction mediated by digital messaging."
+   },
+   {
+    "t_start": 326,
+    "t_end": 328,
+    "observed": "Illustrated smartphone graphic showing time '2:00' with callouts '2 AM' and 'WHO?'.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Graphic smartphone floating with pulsing dotted lines.",
+    "on_screen_text": "2 AM ----- 2:00 ----- WHO?",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct_match",
+    "interpretation": "Evokes late-night psychological vulnerability of users receiving automated messages."
+   },
+   {
+    "t_start": 328,
+    "t_end": 330,
+    "observed": "Mockup of chat application showing status 'online now' and message bubble 'thinking about you'.",
+    "asset_type": "diagram",
+    "motion": "static",
+    "motion_detail": "None",
+    "on_screen_text": "online now / thinking about you",
+    "typography_colour": "white and grey",
+    "transition_in": "cut",
+    "narration_relation": "direct_match",
+    "interpretation": "Reiterates the illusion of personal connection."
+   },
+   {
+    "t_start": 330,
+    "t_end": 336,
+    "observed": "Low-key shot of a person holding and typing on a phone in shadows, with question 'WHO DO YOU THINK TYPED IT?' overlaid in bold text.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Subtle camera drift on shadowed person typing.",
+    "on_screen_text": "WHO DO YOU THINK / TYPED IT?",
+    "typography_colour": "white and neon red",
+    "transition_in": "cut",
+    "narration_relation": "direct_match",
+    "interpretation": "Leaves the viewer with a lingering rhetorical question about agency and artificiality."
+   }
+  ],
+  "audio_timeline": [
+   {
+    "t_start": 0,
+    "t_end": 19.3,
+    "narration_delivery": "Calm, deliberate, conversational yet serious voiceover by male narrator.",
+    "music": "Low ambient synth drone with subtle rhythmic ticking.",
+    "sound_effects": "Digital phone notification ping at 0:02, keyboard typing click sounds.",
+    "intensity_change": "steady",
+    "pause": "none",
+    "observed": "Narrator narrates the late-night texting experience and reveals shift-based chat farms.",
+    "interpretation": "Builds intimate mystery before pulling back the curtain."
+   },
+   {
+    "t_start": 19.3,
+    "t_end": 26.8,
+    "narration_delivery": "Firm, authoritative pacing emphasizing documented journalistic fact.",
+    "music": "Pulsing sub-bass rises slightly in mix.",
+    "sound_effects": "Subtle paper flutter/woosh effect on article popup.",
+    "intensity_change": "increasing",
+    "pause": "0.5s pause before clip",
+    "observed": "Narrator introduces the Rest of World August report and its 11 sources.",
+    "interpretation": "Signals factual credibility and transition to third-party verification."
+   },
+   {
+    "t_start": 26.8,
+    "t_end": 47.0,
+    "narration_delivery": "Fast, energetic spoken reading by female commentator (Amanda Claypool) with casual conversational cadence.",
+    "music": "Faint background audio from original stream, muted channel underscore.",
+    "sound_effects": "none",
+    "intensity_change": "steady",
+    "pause": "none",
+    "observed": "Female creator reads aloud paragraphs from the Rest of World investigation describing 12-hour shifts and multi-chat workflows.",
+    "interpretation": "Provides external authentic social commentary validating the topic's wider coverage."
+   },
+   {
+    "t_start": 47.0,
+    "t_end": 121.5,
+    "narration_delivery": "Structured explanatory delivery by male narrator, clear and measured.",
+    "music": "Tense electronic pulse synth bed.",
+    "sound_effects": "Map whoosh sound effects on transitions, soft typing foley.",
+    "intensity_change": "steady",
+    "pause": "short pause at 1:21 before quote excerpt",
+    "observed": "Narrator details tactics (keyboard smashing, misspelling) and agency logistics connecting US/Europe agencies to overseas workers.",
+    "interpretation": "Maintains informative documentary momentum."
+   },
+   {
+    "t_start": 121.5,
+    "t_end": 137.5,
+    "narration_delivery": "Re-enacted / quoted audio reading of agency tutorial with relaxed instructional tone.",
+    "music": "Subtle soft background pad.",
+    "sound_effects": "Mouse clicks.",
+    "intensity_change": "softening",
+    "pause": "none",
+    "observed": "Agency coaching quote explaining why personalized messaging makes subscribers believe there is an individual on the other side.",
+    "interpretation": "Exposes the explicit psychological manipulation taught to chatters."
+   },
+   {
+    "t_start": 137.5,
+    "t_end": 150.0,
+    "narration_delivery": "Grave, analytical narrator tone focusing on money and legal stakes.",
+    "music": "Deeper bass swell with cinematic low hit.",
+    "sound_effects": "Cash rustle sound effect, subtle court gavel resonance at 1:49.",
+    "intensity_change": "increasing",
+    "pause": "none",
+    "observed": "Narrator outlines subscriber discontent and transitions to the Central District of California federal ruling.",
+    "interpretation": "Shifts documentary narrative into high-stakes litigation phase."
+   },
+   {
+    "t_start": 150,
+    "t_end": 163,
+    "narration_delivery": "Measured, neutral explanatory male voiceover pacing through procedural legal updates.",
+    "music": "Low, tense ambient synth drone bed.",
+    "sound_effects": "Subtle whooshes and paper strike-through swishes.",
+    "intensity_change": "low to medium",
+    "pause": "brief pause at 162s before shifting to the video privacy discussion",
+    "observed": "Narrator states: 'In December 2025, the court threw out the two wiretap-type claims. A legal blog reports the fraud and racketeering claims against OnlyFans failed in May 2026.'",
+    "interpretation": "Provides clear factual recap of dismissed claims."
+   },
+   {
+    "t_start": 163,
+    "t_end": 181,
+    "narration_delivery": "Engaging, conversational tone stressing unexpected twists in the lawsuit.",
+    "music": "Pulsing electronic underscore maintaining steady investigative tension.",
+    "sound_effects": "Digital click effects accompanying text highlights.",
+    "intensity_change": "steady",
+    "pause": "micro-pause after '$18 for one'",
+    "observed": "Narrator explains: 'What was left is stranger. It's about videos. A US law protects the record of what videos you watch. The fans say they bought videos from creators. One plaintiff allegedly paid $18 for one. And their personal information, they say, was shared with chatters.'",
+    "interpretation": "Frames the VPPA claim in simple, relatable consumer terms."
+   },
+   {
+    "t_start": 181,
+    "t_end": 219,
+    "narration_delivery": "Analytical, authoritative legal breakdown outlining court reasoning and party arguments.",
+    "music": "Atmospheric bass drone with periodic rhythmic synth hits.",
+    "sound_effects": "Impact hit on 'CLAIM SURVIVES' and pinboard string connection sound.",
+    "intensity_change": "medium",
+    "pause": "slight pause between argument and court ruling",
+    "observed": "Narrator breaks down court findings: 'One agency argued nobody alleged actually watching a video. The court pointed to specific purchases in the complaint, and that claim survived against the agencies. So did a California unfair competition claim... You can only sue an agency that managed a creator you actually subscribed to.'",
+    "interpretation": "Dismantles the defense arguments and clarifies legal limits for plaintiffs."
+   },
+   {
+    "t_start": 219,
+    "t_end": 225,
+    "narration_delivery": "Pivotal, introductory delivery opening the next section of analysis.",
+    "music": "Deep low-frequency bass boom transitioning into a new musical phrase.",
+    "sound_effects": "Whoosh transition on section number '2'.",
+    "intensity_change": "high to steady",
+    "pause": "none",
+    "observed": "Narrator introduces: 'And then, there's OnlyFans itself. Its terms promise it will use reasonable care...'",
+    "interpretation": "Directs focus from external agencies to the primary platform defendant."
+   },
+   {
+    "t_start": 225,
+    "t_end": 255,
+    "narration_delivery": "Clear, steady expository voiceover outlining legal arguments and features.",
+    "music": "Low, pulsing ambient electronic drone providing sustained investigative tension.",
+    "sound_effects": "Subtle UI digital whooshes and typing clicks on graphic transitions.",
+    "intensity_change": "Steady and analytical.",
+    "pause": "none",
+    "observed": "Narrator details the 'reasonable care and skill' clause and introduces the three specific features cited by plaintiffs.",
+    "interpretation": "Maintains serious journalistic authority while breaking down technical court filings."
+   },
+   {
+    "t_start": 255,
+    "t_end": 271,
+    "narration_delivery": "Authentic recorded voice from agency owner training video, informal American male accent.",
+    "music": "Background drone dips significantly to allow source audio clarity.",
+    "sound_effects": "none",
+    "intensity_change": "Shift to raw archival source audio.",
+    "pause": "none",
+    "observed": "Agency owner explains: 'We're going after whale cultivation, we're going after lifetime value of the subscriber...'",
+    "interpretation": "Provides undeniable primary evidence straight from the industry operators."
+   },
+   {
+    "t_start": 271,
+    "t_end": 300,
+    "narration_delivery": "Narrator resumes with measured, confident cadence addressing Section 230 and court rulings.",
+    "music": "Deep atmospheric synth pulse re-enters and builds gently.",
+    "sound_effects": "Paper flutter and low digital thud on graphic appearances.",
+    "intensity_change": "Gradual build as the legal resolution of the motion to dismiss is reached.",
+    "pause": "Brief breath pause around 293s before contrasting the two legal arguments.",
+    "observed": "Narrator explains how Section 230 was bypassed because the lawsuit tackled platform promises rather than user posts.",
+    "interpretation": "Concludes the analytical segment on contract enforceability."
+   },
+   {
+    "t_start": 300,
+    "t_end": 314,
+    "narration_delivery": "Measured, serious expository cadence clarifying legal distinctions and case status.",
+    "music": "Low ambient synth drone maintaining investigative tension.",
+    "sound_effects": "Subtle paper shuffle/whoosh during calendar and graphic animations.",
+    "intensity_change": "steady",
+    "pause": "none",
+    "observed": "Spoken explanation of claims surviving and procedural timeline.",
+    "interpretation": "Maintains objective journalistic tone during legal analysis."
+   },
+   {
+    "t_start": 314,
+    "t_end": 326,
+    "narration_delivery": "Shift to conversational, reflective tone with rhythmic list delivery ('a mass message, a spending dashboard...').",
+    "music": "Atmospheric, brooding synth pulse increasing slightly in depth.",
+    "sound_effects": "Keyboard clacks and subtle digital interface chirps.",
+    "intensity_change": "rising",
+    "pause": "brief pause at 320s before rhetorical pivot",
+    "observed": "Narrator pivots from legal technicalities to the emotional deception of the software.",
+    "interpretation": "Bridges legal facts to relatable user experience."
+   },
+   {
+    "t_start": 326,
+    "t_end": 336,
+    "narration_delivery": "Intimate, direct address posing the closing rhetorical question.",
+    "music": "Fading ambient drone resolving to silence at cut.",
+    "sound_effects": "Subtle notification tone chime.",
+    "intensity_change": "falling",
+    "pause": "silence after final question",
+    "observed": "Closing question spoken with direct inflection.",
+    "interpretation": "Maximizes lingering suspense and personal relevance for the viewer."
+   }
+  ],
+  "story_structure": [
+   {
+    "stage": "setup",
+    "t_start": 0,
+    "t_end": 19.3,
+    "observed": "The video establishes the intimate scenario of receiving late-night romantic messages on a paid platform, then immediately subverts it by describing 12-hour shifts and shift-change notes.",
+    "interpretation": "Draws the audience in through relatable experience before revealing the deception."
+   },
+   {
+    "stage": "evidence",
+    "t_start": 19.3,
+    "t_end": 47.0,
+    "observed": "Cites Rest of World's reporting with 11 chatters and plays a creator reviewing the article details.",
+    "interpretation": "Validates the hook with published journalistic evidence."
+   },
+   {
+    "stage": "escalation",
+    "t_start": 47.0,
+    "t_end": 117.0,
+    "observed": "Explains specific psychological deception techniques (keyboard smash, Gen Z slang) and maps the international supply chain from US management agencies to Kenya and the Philippines.",
+    "interpretation": "Expands the issue from an individual trick to a global corporate outsourcing industry."
+   },
+   {
+    "stage": "evidence",
+    "t_start": 117.0,
+    "t_end": 137.5,
+    "observed": "Displays and quotes an agency owner's tutorial slide on creating the illusion of a unique personal respondent.",
+    "interpretation": "Provides direct primary evidence of systematic deceit training."
+   },
+   {
+    "stage": "payoff",
+    "t_start": 137.5,
+    "t_end": 150.0,
+    "observed": "Introduces subscriber backlash, highlighting that fans paid for an illusion they didn't get, leading into the federal court action.",
+    "interpretation": "Sets up the legal showdown and accountability narrative."
+   },
+   {
+    "stage": "setup",
+    "t_start": 150,
+    "t_end": 163,
+    "observed": "Recaps dismissed legal claims (wiretapping, fraud, racketeering) to establish what issues remain.",
+    "interpretation": "Clears the legal field of non-viable claims so viewer focus narrows to surviving issues."
+   },
+   {
+    "stage": "development",
+    "t_start": 163,
+    "t_end": 181,
+    "observed": "Introduces the video privacy protection claim and the factual allegations of purchasing videos shared with chatters.",
+    "interpretation": "Outlines the core actionable violation alleged by the plaintiffs."
+   },
+   {
+    "stage": "evidence",
+    "t_start": 181,
+    "t_end": 219,
+    "observed": "Examines agency defense arguments, judicial rulings, standing requirements, and surviving claims.",
+    "interpretation": "Provides balanced evidentiary analysis of both plaintiffs' successes and procedural setbacks."
+   },
+   {
+    "stage": "escalation",
+    "t_start": 219,
+    "t_end": 225,
+    "observed": "Shifts focus via chapter card '2' directly onto OnlyFans' own contractual terms and Section 230 defenses.",
+    "interpretation": "Escalates legal stakes toward the platform itself."
+   },
+   {
+    "stage": "evidence",
+    "t_start": 225,
+    "t_end": 242,
+    "observed": "Introduction of the core contract clause and Feature 1 (mass messaging automation tool).",
+    "interpretation": "Deconstructs the first platform mechanism designed to facilitate deceptive industrial chatting."
+   },
+   {
+    "stage": "evidence",
+    "t_start": 242,
+    "t_end": 276,
+    "observed": "Feature 2 (fan spend tracking) demonstrated alongside training video audio explaining 'whale cultivation'.",
+    "interpretation": "Demonstrates commercial intent behind features optimizing financial extraction."
+   },
+   {
+    "stage": "evidence",
+    "t_start": 276,
+    "t_end": 283,
+    "observed": "Feature 3 (notes box for shift handoffs) supported by journalistic reporting.",
+    "interpretation": "Proves the infrastructure was purpose-built for multi-person ghostwriting teams."
+   },
+   {
+    "stage": "payoff",
+    "t_start": 283,
+    "t_end": 300,
+    "observed": "Legal analysis showing why Section 230 failed to dismiss the contract claim.",
+    "interpretation": "Explains the court's rationale allowing the breach of contract lawsuit to proceed."
+   },
+   {
+    "stage": "evidence",
+    "t_start": 300,
+    "t_end": 314,
+    "observed": "Clarification of the court's procedural ruling versus final proof of liability.",
+    "interpretation": "Grounds the report in precise legal reality."
+   },
+   {
+    "stage": "payoff",
+    "t_start": 314,
+    "t_end": 326,
+    "observed": "Synthesis of the software's mundane mechanisms versus its illusion of intimacy.",
+    "interpretation": "Delivers the core thesis of the investigative video."
+   },
+   {
+    "stage": "ending",
+    "t_start": 326,
+    "t_end": 336,
+    "observed": "Direct address rhetorical question asking who really sent late-night intimate messages.",
+    "interpretation": "Leaves the audience questioning digital authenticity in their own lives."
+   }
+  ],
+  "specific_examples": [
+   {
+    "t": 20.8,
+    "claim": "Publication Rest of World reported on 11 OnlyFans chatters in August 2025.",
+    "evidence": "On-screen article excerpt with citation 'REST OF WORLD, 20 AUGUST 2025' and camera pan over the actual text."
+   },
+   {
+    "t": 57.5,
+    "claim": "Chatters intentionally misspell and use Gen Z slang to appear genuine.",
+    "evidence": "Quotation from 23-year-old chatter in Bacolod, Philippines highlighted directly from the Rest of World report."
+   },
+   {
+    "t": 104.0,
+    "claim": "Chatters are outsourced mainly to the Philippines and Kenya.",
+    "evidence": "Article paragraph shown highlighting 'contract and freelance chatters in the Philippines, Kenya, and other English-speaking countries'."
+   },
+   {
+    "t": 149.0,
+    "claim": "Federal court allowed parts of subscriber lawsuit against OnlyFans owner Fenix to proceed on October 20, 2026.",
+    "evidence": "Court citation overlay 'N.Z. v. Fenix International Ltd., No. 8:24-cv-01655' referencing order from CIPAWorld."
+   },
+   {
+    "t": 153,
+    "claim": "California and Federal wiretap claims were dismissed.",
+    "evidence": "On-screen citation referencing CIPAWorld, 22 October 2024, on the 20 October order."
+   },
+   {
+    "t": 173,
+    "claim": "One plaintiff allegedly paid $18 for a video.",
+    "evidence": "On-screen footnote referencing 'The Plaintiffs' Allegation, Per CIPAWorld, 22 October 2024'."
+   },
+   {
+    "t": 223,
+    "claim": "OnlyFans terms promised reasonable care and skill.",
+    "evidence": "Court order excerpt text displayed with exact quote highlighted."
+   },
+   {
+    "t": 225,
+    "claim": "OnlyFans promised reasonable care and skill in its Terms",
+    "evidence": "Quotation from 20 October court order cited via CIPAWorld: 'will use reasonable care and skill in providing OnlyFans to you'"
+   },
+   {
+    "t": 255,
+    "claim": "Agencies train chatters to cultivate high-spending 'whales'",
+    "evidence": "Recorded audio from agency owner training video explicitly stating 'we're going after whale cultivation... going after lifetime value'"
+   },
+   {
+    "t": 280,
+    "claim": "Chatters use notes to hand off conversations across 12-hour shifts",
+    "evidence": "Excerpts from Rest of World reporting describing shift transitions among OnlyFans chat workers"
+   },
+   {
+    "t": 310,
+    "claim": "Defendants were required to respond by November 20.",
+    "evidence": "On-screen calendar shows November 20 2026 with text 'ANSWERS WERE DUE BY THEN' citing court docket."
+   },
+   {
+    "t": 323,
+    "claim": "Chat messages emulate personal 1-on-1 contact.",
+    "evidence": "Animated mock interface displays 'feels like one person' with incoming chat bubble 'thinking about you'."
+   }
+  ],
+  "limitations": [
+   "Audio analysis is restricted to the isolated final 36 seconds of the full video.",
+   "Dates mentioned in graphics include future-referenced or fictionalised timeline markers (e.g. August 2025, October 2026), which may reflect either future projections, typo in court reporting, or speculative timeline framing within the source material.",
+   "Exact identity of the training video owner is represented by channel moniker ('Yalla Papi' visible in source attribution) but not expanded in main voiceover.",
+   "Segment analyzed is restricted strictly between 150s and 225s of the complete video.",
+   "This review covers only the first 150 seconds of the video as requested.",
+   "This segment represents a 75-second excerpt (225s to 300s) of a longer documentary video."
+  ],
+  "production_by_segment": [
+   {
+    "segment": [
+     0,
+     150
+    ],
+    "production": {
+     "editing_rhythm": {
+      "observed": "Rapid, punchy visual changes averaging every 2 to 3 seconds during narration, with steady cuts synchronised to spoken concepts, pausing for longer during cited third-party clips.",
+      "estimated_cuts_per_minute": 26,
+      "measured": false,
+      "counted_over": "0:00 - 2:30 (150 seconds)"
+     },
+     "recurring_visual_devices": [
+      {
+       "device": "Dark screen backgrounds with glowing red sans-serif key phrases",
+       "example_timestamps": [
+        11.0,
+        18.0,
+        19.8,
+        48.0,
+        52.5,
+        110.0,
+        118.0,
+        138.5
+       ]
+      },
+      {
+       "device": "Document scrolling with live yellow highlighter animation",
+       "example_timestamps": [
+        22.0,
+        58.5
+       ]
+      },
+      {
+       "device": "Dark minimalist world maps with glowing red pinpoint circles",
+       "example_timestamps": [
+        50.0,
+        101.5,
+        104.5,
+        150.0
+       ]
+      },
+      {
+       "device": "Flipping calendar day graphic to establish exact chronology",
+       "example_timestamps": [
+        20.8,
+        148.5
+       ]
+      }
+     ],
+     "graphic_design_language": {
+      "observed": "Monochrome dark grey and black textured canvas with high-contrast stark white text and bright saturated crimson red accent boxes and neon drop glows. Clean UI mockups and clean minimalist maps."
+     },
+     "colour": {
+      "observed": "Dominant deep blacks, charcoal greys, pure white text, and sharp signal red accents (#FF2A2A style) used for warnings, keywords, and highlights."
+     },
+     "typography": {
+      "observed": "Heavy bold sans-serif geometric font for bold titles and headers (resembling Montserrat or Futura Bold), paired with clean standard serifs for legal document excerpts."
+     },
+     "visual_evidence_quality": {
+      "observed": "Combination of documented article screenshots, live screen recordings of cited YouTubers, verified Natural Earth map coordinates, and illustrative labeled mockups with strict disclaimer banners.",
+      "interpretation": "Maintains high journalistic rigor and legal compliance through clear source labeling and disclaimers on every graphic asset."
+     },
+     "techniques_worth_learning": [
+      {
+       "technique": "Multi-tier disclaiming: Using on-screen small captions ('STOCK STILL, NOT HIM', 'ALLEGATION ONLY', 'DRAWING, NOT REAL PEOPLE') to safeguard against defamation during investigative storytelling.",
+       "example_t": 114.0,
+       "interpretation": "Essential legal hygiene for video essays addressing active federal civil litigation."
+      },
+      {
+       "technique": "Text highlight pacing: Syncing yellow document highlighter motion precisely to voiceover words.",
+       "example_t": 58.0,
+       "interpretation": "Forces viewer focus onto key evidentiary sentences without overwhelming them with full document walls."
+      }
+     ]
+    }
+   },
+   {
+    "segment": [
+     150,
+     225
+    ],
+    "production": {
+     "editing_rhythm": {
+      "observed": "Quick, punchy cuts paired with kinetic kinetic text overlays every 2 to 4 seconds.",
+      "estimated_cuts_per_minute": 18,
+      "measured": false,
+      "counted_over": "150s to 225s"
+     },
+     "recurring_visual_devices": [
+      {
+       "device": "Neon red glowing keyword text overlays over dark backgrounds",
+       "example_timestamps": [
+        164,
+        169,
+        180,
+        189,
+        203,
+        209
+       ]
+      },
+      {
+       "device": "Red horizontal strike-through lines indicating dismissed legal claims",
+       "example_timestamps": [
+        153,
+        160
+       ]
+      },
+      {
+       "device": "Document text highlighter animation",
+       "example_timestamps": [
+        223
+       ]
+      }
+     ],
+     "graphic_design_language": {
+      "observed": "Dark mode high-contrast tech-legal aesthetic utilizing sans-serif typography, neon red accents, code overlays, and legal iconography."
+     },
+     "colour": {
+      "observed": "Predominantly deep black and dark slate, accented with bright warning red, OnlyFans sky blue, and documentary white."
+     },
+     "typography": {
+      "observed": "Bold, clean sans-serif typeface (resembling Montserrat or Futura Bold) set in ALL CAPS for prominent headers."
+     },
+     "visual_evidence_quality": {
+      "observed": "Direct quotes from court orders, blog citations (Rebecca Tushnet), and terms of service text with precise case date references in bottom left corners.",
+      "interpretation": "Lends high journalistic and legal credibility to the presentation."
+     },
+     "techniques_worth_learning": [
+      {
+       "technique": "Animated strike-through lines to quickly signal legal dismissals without verbal clutter",
+       "example_t": 153,
+       "interpretation": "Efficiently communicates multi-count procedural history visually in seconds."
+      },
+      {
+       "technique": "Pinboard relation graph to illustrate complex multi-party standing rules",
+       "example_t": 211,
+       "interpretation": "Translates convoluted legal privity rules into an intuitive visual infographic."
+      }
+     ]
+    }
+   },
+   {
+    "segment": [
+     225,
+     300
+    ],
+    "production": {
+     "editing_rhythm": {
+      "observed": "Fast-paced motion graphic cuts roughly every 2 to 4 seconds, pausing only during the 16-second primary audio clip.",
+      "estimated_cuts_per_minute": 20,
+      "measured": false,
+      "counted_over": "225s to 300s (75 seconds)"
+     },
+     "recurring_visual_devices": [
+      {
+       "device": "Paper card overlays representing legal concepts or evidence items",
+       "example_timestamps": [
+        233,
+        283,
+        293
+       ]
+      },
+      {
+       "device": "Glowing red kinetic text over dark technical or legal footage",
+       "example_timestamps": [
+        227,
+        230,
+        242,
+        273,
+        290
+       ]
+      },
+      {
+       "device": "Primary source article and court document highlighting",
+       "example_timestamps": [
+        225,
+        279
+       ]
+      }
+     ],
+     "graphic_design_language": {
+      "observed": "Minimalist dark mode editorial aesthetic combining dark backgrounds, terminal code, classical legal iconography, and bold grotesque sans-serif type."
+     },
+     "colour": {
+      "observed": "Predominantly dark charcoal/black with selective high-contrast accents: glowing crimson red, yellow text highlighter, and signature OnlyFans light blue."
+     },
+     "typography": {
+      "observed": "Heavy uppercase sans-serif (likely Montserrat or similar bold geometric font) for headings; serif styling for traditional document excerpts."
+     },
+     "visual_evidence_quality": {
+      "observed": "Combines direct court order citations (CIPAWorld), journalistic reporting (Rest of World), and leaked YouTube training footage.",
+      "interpretation": "Strong evidential credibility through multi-source convergence."
+     },
+     "techniques_worth_learning": [
+      {
+       "technique": "Dual pillar visual metaphor to explain nuanced legal distinctions",
+       "example_t": 293,
+       "interpretation": "Transforms abstract statutory interpretation (Section 230 publisher immunity vs. first-party contractual breach) into an instantly comprehensible binary visual."
+      }
+     ]
+    }
+   },
+   {
+    "segment": [
+     300,
+     336
+    ],
+    "production": {
+     "editing_rhythm": {
+      "observed": "Rapid, purposeful cuts averaging 2 to 3 seconds per visual asset or animated text card.",
+      "estimated_cuts_per_minute": 23,
+      "measured": false,
+      "counted_over": "300s to 336s"
+     },
+     "recurring_visual_devices": [
+      {
+       "device": "Red text highlight / neon glow for emphasis",
+       "example_timestamps": [
+        300,
+        314,
+        321,
+        331
+       ]
+      },
+      {
+       "device": "Dark mode UI and chat mockup graphics",
+       "example_timestamps": [
+        323,
+        328
+       ]
+      }
+     ],
+     "graphic_design_language": {
+      "observed": "High contrast monochrome minimalist layouts with stark red accent banners and modern sans-serif typography."
+     },
+     "colour": {
+      "observed": "Deep black backgrounds, neutral dark greys, crisp white headers, and glowing warning-red accents."
+     },
+     "typography": {
+      "observed": "Bold uppercase sans-serif headline font paired with typewriter monospace elements for evidentiary notes."
+     },
+     "visual_evidence_quality": {
+      "observed": "Crisp motion graphics and stock footage integrated seamlessly with court citation watermarks.",
+      "interpretation": "Conveys professionalism and investigative authority."
+     },
+     "techniques_worth_learning": [
+      {
+       "technique": "Rhythmic enumeration matched to quick cut illustrative graphics",
+       "example_t": 316,
+       "interpretation": "Listing mundane components sequentially accelerates pacing and reinforces how ordinary tech creates uncanny deception."
+      }
+     ]
+    }
+   }
+  ],
+  "confidence_by_segment": [
+   {
+    "segment": [
+     0,
+     150
+    ],
+    "confidence": {
+     "visual": "high",
+     "audio": "high",
+     "notes": "Clear digital video essay footage with precise readable on-screen graphics, clear text captions, and distinct audio tracks."
+    }
+   },
+   {
+    "segment": [
+     150,
+     225
+    ],
+    "confidence": {
+     "visual": "high",
+     "audio": "high",
+     "notes": "All graphics, citations, and narration transcriptions were directly verified within the requested segment."
+    }
+   },
+   {
+    "segment": [
+     225,
+     300
+    ],
+    "confidence": {
+     "visual": "high",
+     "audio": "high",
+     "notes": "All on-screen text, transcriptions, and graphic elements observed directly from the video file."
+    }
+   },
+   {
+    "segment": [
+     300,
+     336
+    ],
+    "confidence": {
+     "visual": "high",
+     "audio": "high",
+     "notes": "All visuals, on-screen text, and narration verbatim verified from the provided video segment."
+    }
+   }
+  ]
+ },
+ "raw_segments": [
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "finish_reason": "STOP",
+   "response_text": "{\n \"video\": {\n  \"title_as_shown\": \"NOT OBSERVED\",\n  \"duration_seconds_perceived\": 150,\n  \"language\": \"en\"\n },\n \"opening\": {\n  \"first_visual\": {\n   \"t\": 0,\n   \"observed\": \"A digital graphic of a smartphone displaying '2:00' with text '2 AM' and a dashed line pointing towards the phone screen on a dark patterned background, with channel watermark 'CLAUSE' at top right.\"\n  },\n  \"first_spoken_line\": {\n   \"t\": 0.0,\n   \"quote\": \"It's 2 AM. Your phone lights up.\"\n  },\n  \"first_major_edit_or_transition\": {\n   \"t\": 2.8,\n   \"observed\": \"Cut/zoom into simulated chat interface on the smartphone screen showing 'online now' and incoming message bubble 'thinking about you'.\"\n  },\n  \"hook_mechanism\": {\n   \"observed\": \"Narrator addresses the viewer directly in second person ('you'), setting up a late-night messaging scenario on a subscription fan platform before revealing the hidden person behind the chat.\",\n   \"interpretation\": \"Creates relatable intrigue and immediate tension by showing the disparity between an intimate expectation and behind-the-scenes industrial reality.\"\n  },\n  \"promise_to_viewer\": {\n   \"interpretation\": \"Promises an investigative deep dive into the deceptive practice of outsourced ghost chatters behind popular OnlyFans accounts and the ensuing legal fallout.\"\n  }\n },\n \"visual_timeline\": [\n  {\n   \"t_start\": 0,\n   \"t_end\": 2.8,\n   \"observed\": \"Graphic illustration of smartphone at 2:00 AM with '2 AM' text and dashed line connecting to 'YOU'.\",\n   \"asset_type\": \"diagram\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Dashed lines expand horizontally; text '2 AM' appears on the left and 'YOU' appears on the right.\",\n   \"on_screen_text\": \"2:00 / 2 AM / YOU / CLAUSE / ILLUSTRATION: PHONE IS A DRAWING\",\n   \"typography_colour\": \"white on black\",\n   \"transition_in\": \"fade in\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Establishes late-night direct messaging premise.\"\n  },\n  {\n   \"t_start\": 2.8,\n   \"t_end\": 4.1,\n   \"observed\": \"Close-up of phone display showing chat UI: 'online now' status and message bubble 'thinking about you'.\",\n   \"asset_type\": \"animation\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Message bubble pops up with subtle bounce.\",\n   \"on_screen_text\": \"online now / thinking about you / ILLUSTRATION: NOT A REAL CHAT OR APP / CLAUSE\",\n   \"typography_colour\": \"white and grey bubbles on dark background\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Simulates parasocial romantic lure.\"\n  },\n  {\n   \"t_start\": 4.1,\n   \"t_end\": 6.3,\n   \"observed\": \"B-roll footage of hands holding a smartphone in low ambient lighting with lower-third banner.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Slow handheld drift focusing on fingers resting on phone chassis.\",\n   \"on_screen_text\": \"SOMEONE YOU PAY TO FOLLOW / STOCK FOOTAGE, ILLUSTRATIVE / CLAUSE\",\n   \"typography_colour\": \"white and red highlight on dark plate\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"contextual illustration\",\n   \"interpretation\": \"Grounds the animated abstraction into real human physical interaction.\"\n  },\n  {\n   \"t_start\": 6.3,\n   \"t_end\": 7.1,\n   \"observed\": \"Overhead B-roll shot of hands typing rapidly on smartphone touchscreen.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"static\",\n   \"motion_detail\": \"Thumbs typing fast on digital keyboard.\",\n   \"on_screen_text\": \"YOU TYPE BACK / STOCK FOOTAGE, ILLUSTRATIVE / CLAUSE\",\n   \"typography_colour\": \"white with red accent bar\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Represents subscriber active participation.\"\n  },\n  {\n   \"t_start\": 7.1,\n   \"t_end\": 9.9,\n   \"observed\": \"Animated chat bubbles: user asks 'is this really you?' and reply comes: 'of course it's me' followed by 'I've been waiting for you'.\",\n   \"asset_type\": \"animation\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Chat bubbles sequentially slide in vertically.\",\n   \"on_screen_text\": \"is this really you? / of course it's me / i've been waiting for you / CLAUSE\",\n   \"typography_colour\": \"blue and grey chat bubbles\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Depicts reassurance and calculated emotional baiting.\"\n  },\n  {\n   \"t_start\": 9.9,\n   \"t_end\": 12.0,\n   \"observed\": \"Silhouette of a person using phone in dim interior with bold on-screen question.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Kinetic text slam onto screen with red glow on bottom line.\",\n   \"on_screen_text\": \"WHO IS / REALLY READING? / CLAUSE\",\n   \"typography_colour\": \"white and neon red glow\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Poses the central investigative question of the video.\"\n  },\n  {\n   \"t_start\": 12.0,\n   \"t_end\": 14.0,\n   \"observed\": \"A sticky note graphic labeled '12-HOUR SHIFT' overlays a blurred laptop keyboard in dark office.\",\n   \"asset_type\": \"diagram\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Paper icon drops slightly onto blurred video background.\",\n   \"on_screen_text\": \"12-HOUR SHIFT / ON A SHIFT / BASED ON REST OF WORLD, 20 AUGUST 2025 / CLAUSE\",\n   \"typography_colour\": \"black text on off-white card, red label\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Introduces industrialised shift work behind the screen.\"\n  },\n  {\n   \"t_start\": 14.0,\n   \"t_end\": 16.0,\n   \"observed\": \"Row of boxes representing open chats; boxes turn from white to red sequentially.\",\n   \"asset_type\": \"diagram\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Square icons light up sequentially in red.\",\n   \"on_screen_text\": \"HALF A DOZEN OTHER FANS OPEN / DRAWING OF OPEN CHATS, BASED ON REST OF WORLD / CLAUSE\",\n   \"typography_colour\": \"white and red highlight\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Illustrates multitasking nature of modern chat agencies.\"\n  },\n  {\n   \"t_start\": 16.0,\n   \"t_end\": 17.5,\n   \"observed\": \"Diagram showing chat log connected by dashed arrow to a profile silhouette and sticky notes box labeled 'Notes'.\",\n   \"asset_type\": \"diagram\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Dotted vector lines trace connection between chat and profile card.\",\n   \"on_screen_text\": \"YOUR CH / Notes / no / ILLUSTRATION, BASED ON REST OF WORLD, 20 AUGUST 2025 / CLAUSE\",\n   \"typography_colour\": \"white, red glowing label\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Explains CRM documentation handover between shifts.\"\n  },\n  {\n   \"t_start\": 17.5,\n   \"t_end\": 19.3,\n   \"observed\": \"Blurred keyboard background with punchy on-screen text 'LEFT BY THE LAST SHIFT'.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Text flashes and scales up slightly.\",\n   \"on_screen_text\": \"LEFT BY THE / LAST SHIFT / CLAUSE\",\n   \"typography_colour\": \"white and glowing red\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"spoken text repetition\",\n   \"interpretation\": \"Emphasises seamless handover across shifts.\"\n  },\n  {\n   \"t_start\": 19.3,\n   \"t_end\": 20.3,\n   \"observed\": \"Matrix-style scrolling code terminal background overlaid with large text 'NOT A GUESS'.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Text pulsates with glowing red shadow.\",\n   \"on_screen_text\": \"NOT A GUESS / CLAUSE\",\n   \"typography_colour\": \"red text with red outer glow\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"spoken text repetition\",\n   \"interpretation\": \"Signals pivot to verified investigative reporting.\"\n  },\n  {\n   \"t_start\": 20.3,\n   \"t_end\": 21.4,\n   \"observed\": \"Calendar page graphic flipping/displaying 'AUGUST 2025' over an aerial city nightscape.\",\n   \"asset_type\": \"diagram\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Calendar icon expands forward with red banner.\",\n   \"on_screen_text\": \"AUGUST 2025 / REST OF WORLD / CLAUSE\",\n   \"typography_colour\": \"black text on white page with red header\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Dates the investigative report publication.\"\n  },\n  {\n   \"t_start\": 21.4,\n   \"t_end\": 23.3,\n   \"observed\": \"Article extract on page with yellow highlight moving across sentences regarding chatters handling inboxes.\",\n   \"asset_type\": \"document\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Camera pans slowly downward while yellow highlight activates across sentences.\",\n   \"on_screen_text\": \"Rest of World spoke to 11 chatters who handle the inboxes... taking careful notes. When their 12-hour shift ends, their colleagues keep the conversation going seamlessly. / REST OF WORLD / CLAUSE\",\n   \"typography_colour\": \"black text on off-white ground, yellow highlighter\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Presents primary investigative evidence from Rest of World.\"\n  },\n  {\n   \"t_start\": 23.3,\n   \"t_end\": 27.0,\n   \"observed\": \"Iconographic tally of 11 chatter avatar silhouettes lighting up red in a line.\",\n   \"asset_type\": \"diagram\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Row of person icons turns red one after another.\",\n   \"on_screen_text\": \"11 CHATTERS SPOKEN TO / REST OF WORLD, 20 AUGUST 2025, DRAWING, NOT REAL PEOPLE / CLAUSE\",\n   \"typography_colour\": \"white and red highlight bar\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Quantifies the journalistic source base.\"\n  },\n  {\n   \"t_start\": 27.0,\n   \"t_end\": 47.0,\n   \"observed\": \"Screen recording of browser showing Rest of World article with Amanda Claypool in webcam window at bottom left reading text aloud.\",\n   \"asset_type\": \"screen_recording\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Cursor scrolls down article text; webcam talking head talks animatedly in picture-in-picture box.\",\n   \"on_screen_text\": \"AMANDA CLAYPOOL / Reading her coverage of Rest of World report on her channel / restofworld.org... / CLAUSE\",\n   \"typography_colour\": \"black browser text, red/white channel graphic label\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct speech / commentary\",\n   \"interpretation\": \"Shows original commentator / journalist reviewing the factual findings.\"\n  },\n  {\n   \"t_start\": 47.0,\n   \"t_end\": 49.5,\n   \"observed\": \"Title card reading 'A CREATOR READS THE REPORT' over soft-focused dark laptop background.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Text zooms in slowly.\",\n   \"on_screen_text\": \"A CREATOR / READS THE REPORT / CLAUSE\",\n   \"typography_colour\": \"white and glowing red\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"spoken text repetition\",\n   \"interpretation\": \"Transitions back to narrator after the cited clip.\"\n  },\n  {\n   \"t_start\": 49.5,\n   \"t_end\": 51.5,\n   \"observed\": \"World map focusing on Southeast Asia with red target pin highlighting the Philippines.\",\n   \"asset_type\": \"map\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Red target circle pulses over Philippines landmass.\",\n   \"on_screen_text\": \"ONE CHATTER, SPEAKING FROM HERE / PHILIPPINES / MAP DATA: NATURAL EARTH (PUBLIC DOMAIN) / CLAUSE\",\n   \"typography_colour\": \"white label, red accent\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Pinpoints geographic hub of outsourced labor.\"\n  },\n  {\n   \"t_start\": 51.5,\n   \"t_end\": 53.8,\n   \"observed\": \"Close up of hands texting on smartphone overlaid with 'HOW THEY PASS AS A REAL PERSON'.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Text appears in two lines over footage.\",\n   \"on_screen_text\": \"HOW THEY PASS / AS A REAL PERSON / REST OF WORLD, 20 AUGUST 2025 / CLAUSE\",\n   \"typography_colour\": \"white and red glow\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Introduces deception tactics.\"\n  },\n  {\n   \"t_start\": 53.8,\n   \"t_end\": 57.0,\n   \"observed\": \"Terminal background displaying chatter techniques: 'KEYBOARD SMASH', 'MISSPELL ON PURPOSE'.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Bullet items appear sequentially in sync with narration.\",\n   \"on_screen_text\": \"IN THE CHATTER'S WORDS / KEYBOARD SMASH / MISSPELL ON PURPOSE / REST OF WORLD, 20 AUGUST 2025 / CLAUSE\",\n   \"typography_colour\": \"white sans-serif on black\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Breaks down tactical mimicry used by chatters.\"\n  },\n  {\n   \"t_start\": 57.0,\n   \"t_end\": 100.8,\n   \"observed\": \"Article quote highlighted in yellow: '\\\"We keyboard smash, intentionally misspell, and use Gen Z slang...\\\"' followed by text about management agencies in US and Europe employing chatters in Philippines and Kenya.\",\n   \"asset_type\": \"document\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Smooth vertical pan scrolling through document paragraphs while yellow highlighting tracks text.\",\n   \"on_screen_text\": \"\\\"We keyboard smash, intentionally misspell, and use Gen Z slang...\\\" / They employ an army of contract and freelance chatters in the Philippines, Kenya, and other English-speaking countries... / REST OF WORLD, 20 AUGUST 2025 / CLAUSE\",\n   \"typography_colour\": \"black serif text, yellow highlight, white citation\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Corroborates claims with exact quote from Rest of World article.\"\n  },\n  {\n   \"t_start\": 100.8,\n   \"t_end\": 102.2,\n   \"observed\": \"World map highlighting the United States with a red circular target marker.\",\n   \"asset_type\": \"map\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Target reticle pulses over North America.\",\n   \"on_screen_text\": \"WHERE THE AGENCIES ARE / UNITED STATES / MAP DATA: NATURAL EARTH (PUBLIC DOMAIN) / CLAUSE\",\n   \"typography_colour\": \"white text with red badge\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Maps location of corporate agency headquarters.\"\n  },\n  {\n   \"t_start\": 102.2,\n   \"t_end\": 104.2,\n   \"observed\": \"Massive grid array of small human silhouette icons in white and red rows.\",\n   \"asset_type\": \"diagram\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Rows of icons rapidly multiply and turn red.\",\n   \"on_screen_text\": \"AN ARMY OF CHATTERS, THE REPORT SAYS / REST OF WORLD, 20 AUGUST 2025, DRAWING, NOT A COUNT / CLAUSE\",\n   \"typography_colour\": \"white and red highlight\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"metaphoric illustration\",\n   \"interpretation\": \"Visually conveys scale ('army') of outsourced workers.\"\n  },\n  {\n   \"t_start\": 104.2,\n   \"t_end\": 107.0,\n   \"observed\": \"World map zooming to Kenya in red and Philippines with pulsed target locator.\",\n   \"asset_type\": \"map\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Map pans from East Africa across the Indian Ocean to the Philippines.\",\n   \"on_screen_text\": \"WHERE THE CHATTERS ARE / PHILIPPINES / MAP DATA: NATURAL EARTH / CLAUSE\",\n   \"typography_colour\": \"white and red highlight badge\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Highlights primary labor supply countries.\"\n  },\n  {\n   \"t_start\": 107.0,\n   \"t_end\": 108.5,\n   \"observed\": \"City aerial at dusk with overlay text 'AND OTHER ENGLISH-SPEAKING COUNTRIES'.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Slow aerial flyover of city lights at night.\",\n   \"on_screen_text\": \"AND OTHER ENGLISH-SPEAKING / COUNTRIES / CLAUSE\",\n   \"typography_colour\": \"white and glowing red text\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Transitions global scope.\"\n  },\n  {\n   \"t_start\": 108.5,\n   \"t_end\": 111.8,\n   \"observed\": \"Hands typing on laptop in dark room with overlay text 'SOME TEACH IT OPENLY'.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Rack focus on keyboard while text animates in.\",\n   \"on_screen_text\": \"SOME TEACH IT / OPENLY / CLAUSE\",\n   \"typography_colour\": \"red glowing headline\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"spoken text repetition\",\n   \"interpretation\": \"Pivots to online training culture.\"\n  },\n  {\n   \"t_start\": 111.8,\n   \"t_end\": 113.3,\n   \"observed\": \"YouTube play button logo in bright red on black background.\",\n   \"asset_type\": \"diagram\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Logo scales in smoothly.\",\n   \"on_screen_text\": \"ON YOUTUBE / LOGO IS A TRADEMARK OF ITS OWNER / CLAUSE\",\n   \"typography_colour\": \"white text on dark ground\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Identifies the platform where tutorials are published.\"\n  },\n  {\n   \"t_start\": 113.3,\n   \"t_end\": 116.8,\n   \"observed\": \"Inset picture of hands on laptop over code terminal with caption card 'ONE AGENCY OWNER'.\",\n   \"asset_type\": \"diagram\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Frame slides into left portion of screen alongside title card.\",\n   \"on_screen_text\": \"ONE AGENCY OWNER / Training chatters on his own channel / STOCK STILL, NOT HIM / CLAUSE\",\n   \"typography_colour\": \"red and white text blocks\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"contextual illustration\",\n   \"interpretation\": \"Introduces agency coaching content.\"\n  },\n  {\n   \"t_start\": 116.8,\n   \"t_end\": 121.5,\n   \"observed\": \"Lady Justice statue in shadow with warning text 'NO KNOWN LINK between him and the case that follows'.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"static\",\n   \"motion_detail\": \"Subtle light glint on balance scales of justice.\",\n   \"on_screen_text\": \"NO KNOWN LINK / between him and the case that follows / CLAUSE\",\n   \"typography_colour\": \"bright red glowing headline, white subtext\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"legal disclaimer\",\n   \"interpretation\": \"Protective legal disclaimer separating general training videos from specific defendants.\"\n  },\n  {\n   \"t_start\": 121.5,\n   \"t_end\": 137.5,\n   \"observed\": \"Slide presentation 'Personalized opener breakdown - Why personalized?' with smiley emoji covered in hearts, with agency trainer voiceover.\",\n   \"asset_type\": \"diagram\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Mouse cursor clicks on slide bullet points.\",\n   \"on_screen_text\": \"Personalized opener breakdown / Why personalized? / Show the sub that they are getting a unique message / AGENCY OWNER / Training chatters, on his own YouTube channel / YALLA PAPI / CLAUSE\",\n   \"typography_colour\": \"black typography on clean white slide background\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct presentation\",\n   \"interpretation\": \"Direct archival excerpt demonstrating tactics taught to chatters.\"\n  },\n  {\n   \"t_start\": 137.5,\n   \"t_end\": 139.8,\n   \"observed\": \"Dark laptop keyboard with glowing text 'A PERSON ON THE OTHER SIDE'.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Text zooms in toward viewer.\",\n   \"on_screen_text\": \"A PERSON ON THE / OTHER SIDE / QUOTE READ BY OUR NARRATOR / CLAUSE\",\n   \"typography_colour\": \"white and neon red glow\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"spoken text repetition\",\n   \"interpretation\": \"Re-emphasises the psychological illusion being monetised.\"\n  },\n  {\n   \"t_start\": 139.8,\n   \"t_end\": 142.2,\n   \"observed\": \"Dark silhouette of person using phone with text 'THE FEELING BEING SOLD'.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Headline flares in red over footage.\",\n   \"on_screen_text\": \"THE FEELING / BEING SOLD / CLAUSE\",\n   \"typography_colour\": \"white and red glow\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Frames the service as emotional commodification.\"\n  },\n  {\n   \"t_start\": 142.2,\n   \"t_end\": 144.5,\n   \"observed\": \"OnlyFans blue logo animation overlaid above phone user silhouette.\",\n   \"asset_type\": \"diagram\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"OnlyFans logo fades in and pulses.\",\n   \"on_screen_text\": \"OnlyFans / ONLYFANS SUBSCRIBERS / LOGO IS A TRADEMARK OF ITS OWNER / CLAUSE\",\n   \"typography_colour\": \"cyan blue logo on black background\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Identifies the core platform subject to subscriber allegations.\"\n  },\n  {\n   \"t_start\": 144.5,\n   \"t_end\": 147.5,\n   \"observed\": \"Close up of hands counting a stack of US hundred-dollar bills with text 'PAID FOR AND DIDN'T GET, THEY SAY'.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"static\",\n   \"motion_detail\": \"Fingers shuffling through banknote edges.\",\n   \"on_screen_text\": \"PAID FOR / AND DIDN'T GET, THEY SAY / THE PLAINTIFFS' ALLEGATION, CIPAWORLD, 22 OCTOBER 2026, ON THE 20 OCTOBER ORDER / CLAUSE\",\n   \"typography_colour\": \"white and red glow text\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Visualises subscriber monetary investment and alleged breach of trust.\"\n  },\n  {\n   \"t_start\": 147.5,\n   \"t_end\": 149.8,\n   \"observed\": \"Calendar graphic displaying 'OCTOBER 20 2026' with label 'FEDERAL COURT'.\",\n   \"asset_type\": \"diagram\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Calendar pad drops in over dark gavel background.\",\n   \"on_screen_text\": \"OCTOBER 20 / 2026 / FEDERAL COURT / CLAUSE\",\n   \"typography_colour\": \"red header on white page with black digits\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Anchors legal timeline for court ruling.\"\n  },\n  {\n   \"t_start\": 149.8,\n   \"t_end\": 150.0,\n   \"observed\": \"Map of the United States highlighting California in red.\",\n   \"asset_type\": \"map\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"California lights up red with a target marker on Central District.\",\n   \"on_screen_text\": \"THE FEDERAL COURT / MAP DATA: NATURAL EARTH (PUBLIC DOMAIN) / CLAUSE\",\n   \"typography_colour\": \"white banner label\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Pinpoints jurisdiction of ongoing class action lawsuit.\"\n  }\n ],\n \"audio_timeline\": [\n  {\n   \"t_start\": 0,\n   \"t_end\": 19.3,\n   \"narration_delivery\": \"Calm, deliberate, conversational yet serious voiceover by male narrator.\",\n   \"music\": \"Low ambient synth drone with subtle rhythmic ticking.\",\n   \"sound_effects\": \"Digital phone notification ping at 0:02, keyboard typing click sounds.\",\n   \"intensity_change\": \"steady\",\n   \"pause\": \"none\",\n   \"observed\": \"Narrator narrates the late-night texting experience and reveals shift-based chat farms.\",\n   \"interpretation\": \"Builds intimate mystery before pulling back the curtain.\"\n  },\n  {\n   \"t_start\": 19.3,\n   \"t_end\": 26.8,\n   \"narration_delivery\": \"Firm, authoritative pacing emphasizing documented journalistic fact.\",\n   \"music\": \"Pulsing sub-bass rises slightly in mix.\",\n   \"sound_effects\": \"Subtle paper flutter/woosh effect on article popup.\",\n   \"intensity_change\": \"increasing\",\n   \"pause\": \"0.5s pause before clip\",\n   \"observed\": \"Narrator introduces the Rest of World August report and its 11 sources.\",\n   \"interpretation\": \"Signals factual credibility and transition to third-party verification.\"\n  },\n  {\n   \"t_start\": 26.8,\n   \"t_end\": 47.0,\n   \"narration_delivery\": \"Fast, energetic spoken reading by female commentator (Amanda Claypool) with casual conversational cadence.\",\n   \"music\": \"Faint background audio from original stream, muted channel underscore.\",\n   \"sound_effects\": \"none\",\n   \"intensity_change\": \"steady\",\n   \"pause\": \"none\",\n   \"observed\": \"Female creator reads aloud paragraphs from the Rest of World investigation describing 12-hour shifts and multi-chat workflows.\",\n   \"interpretation\": \"Provides external authentic social commentary validating the topic's wider coverage.\"\n  },\n  {\n   \"t_start\": 47.0,\n   \"t_end\": 121.5,\n   \"narration_delivery\": \"Structured explanatory delivery by male narrator, clear and measured.\",\n   \"music\": \"Tense electronic pulse synth bed.\",\n   \"sound_effects\": \"Map whoosh sound effects on transitions, soft typing foley.\",\n   \"intensity_change\": \"steady\",\n   \"pause\": \"short pause at 1:21 before quote excerpt\",\n   \"observed\": \"Narrator details tactics (keyboard smashing, misspelling) and agency logistics connecting US/Europe agencies to overseas workers.\",\n   \"interpretation\": \"Maintains informative documentary momentum.\"\n  },\n  {\n   \"t_start\": 121.5,\n   \"t_end\": 137.5,\n   \"narration_delivery\": \"Re-enacted / quoted audio reading of agency tutorial with relaxed instructional tone.\",\n   \"music\": \"Subtle soft background pad.\",\n   \"sound_effects\": \"Mouse clicks.\",\n   \"intensity_change\": \"softening\",\n   \"pause\": \"none\",\n   \"observed\": \"Agency coaching quote explaining why personalized messaging makes subscribers believe there is an individual on the other side.\",\n   \"interpretation\": \"Exposes the explicit psychological manipulation taught to chatters.\"\n  },\n  {\n   \"t_start\": 137.5,\n   \"t_end\": 150.0,\n   \"narration_delivery\": \"Grave, analytical narrator tone focusing on money and legal stakes.\",\n   \"music\": \"Deeper bass swell with cinematic low hit.\",\n   \"sound_effects\": \"Cash rustle sound effect, subtle court gavel resonance at 1:49.\",\n   \"intensity_change\": \"increasing\",\n   \"pause\": \"none\",\n   \"observed\": \"Narrator outlines subscriber discontent and transitions to the Central District of California federal ruling.\",\n   \"interpretation\": \"Shifts documentary narrative into high-stakes litigation phase.\"\n  }\n ],\n \"story_structure\": [\n  {\n   \"stage\": \"setup\",\n   \"t_start\": 0,\n   \"t_end\": 19.3,\n   \"observed\": \"The video establishes the intimate scenario of receiving late-night romantic messages on a paid platform, then immediately subverts it by describing 12-hour shifts and shift-change notes.\",\n   \"interpretation\": \"Draws the audience in through relatable experience before revealing the deception.\"\n  },\n  {\n   \"stage\": \"evidence\",\n   \"t_start\": 19.3,\n   \"t_end\": 47.0,\n   \"observed\": \"Cites Rest of World's reporting with 11 chatters and plays a creator reviewing the article details.\",\n   \"interpretation\": \"Validates the hook with published journalistic evidence.\"\n  },\n  {\n   \"stage\": \"escalation\",\n   \"t_start\": 47.0,\n   \"t_end\": 117.0,\n   \"observed\": \"Explains specific psychological deception techniques (keyboard smash, Gen Z slang) and maps the international supply chain from US management agencies to Kenya and the Philippines.\",\n   \"interpretation\": \"Expands the issue from an individual trick to a global corporate outsourcing industry.\"\n  },\n  {\n   \"stage\": \"evidence\",\n   \"t_start\": 117.0,\n   \"t_end\": 137.5,\n   \"observed\": \"Displays and quotes an agency owner's tutorial slide on creating the illusion of a unique personal respondent.\",\n   \"interpretation\": \"Provides direct primary evidence of systematic deceit training.\"\n  },\n  {\n   \"stage\": \"payoff\",\n   \"t_start\": 137.5,\n   \"t_end\": 150.0,\n   \"observed\": \"Introduces subscriber backlash, highlighting that fans paid for an illusion they didn't get, leading into the federal court action.\",\n   \"interpretation\": \"Sets up the legal showdown and accountability narrative.\"\n  }\n ],\n \"production\": {\n  \"editing_rhythm\": {\n   \"observed\": \"Rapid, punchy visual changes averaging every 2 to 3 seconds during narration, with steady cuts synchronised to spoken concepts, pausing for longer during cited third-party clips.\",\n   \"estimated_cuts_per_minute\": 26,\n   \"measured\": false,\n   \"counted_over\": \"0:00 - 2:30 (150 seconds)\"\n  },\n  \"recurring_visual_devices\": [\n   {\n    \"device\": \"Dark screen backgrounds with glowing red sans-serif key phrases\",\n    \"example_timestamps\": [\n     11.0,\n     18.0,\n     19.8,\n     48.0,\n     52.5,\n     110.0,\n     118.0,\n     138.5\n    ]\n   },\n   {\n    \"device\": \"Document scrolling with live yellow highlighter animation\",\n    \"example_timestamps\": [\n     22.0,\n     58.5\n    ]\n   },\n   {\n    \"device\": \"Dark minimalist world maps with glowing red pinpoint circles\",\n    \"example_timestamps\": [\n     50.0,\n     101.5,\n     104.5,\n     150.0\n    ]\n   },\n   {\n    \"device\": \"Flipping calendar day graphic to establish exact chronology\",\n    \"example_timestamps\": [\n     20.8,\n     148.5\n    ]\n   }\n  ],\n  \"graphic_design_language\": {\n   \"observed\": \"Monochrome dark grey and black textured canvas with high-contrast stark white text and bright saturated crimson red accent boxes and neon drop glows. Clean UI mockups and clean minimalist maps.\"\n  },\n  \"colour\": {\n   \"observed\": \"Dominant deep blacks, charcoal greys, pure white text, and sharp signal red accents (#FF2A2A style) used for warnings, keywords, and highlights.\"\n  },\n  \"typography\": {\n   \"observed\": \"Heavy bold sans-serif geometric font for bold titles and headers (resembling Montserrat or Futura Bold), paired with clean standard serifs for legal document excerpts.\"\n  },\n  \"visual_evidence_quality\": {\n   \"observed\": \"Combination of documented article screenshots, live screen recordings of cited YouTubers, verified Natural Earth map coordinates, and illustrative labeled mockups with strict disclaimer banners.\",\n   \"interpretation\": \"Maintains high journalistic rigor and legal compliance through clear source labeling and disclaimers on every graphic asset.\"\n  },\n  \"techniques_worth_learning\": [\n   {\n    \"technique\": \"Multi-tier disclaiming: Using on-screen small captions ('STOCK STILL, NOT HIM', 'ALLEGATION ONLY', 'DRAWING, NOT REAL PEOPLE') to safeguard against defamation during investigative storytelling.\",\n    \"example_t\": 114.0,\n    \"interpretation\": \"Essential legal hygiene for video essays addressing active federal civil litigation.\"\n   },\n   {\n    \"technique\": \"Text highlight pacing: Syncing yellow document highlighter motion precisely to voiceover words.\",\n    \"example_t\": 58.0,\n    \"interpretation\": \"Forces viewer focus onto key evidentiary sentences without overwhelming them with full document walls.\"\n   }\n  ]\n },\n \"ending\": null,\n \"specific_examples\": [\n  {\n   \"t\": 20.8,\n   \"claim\": \"Publication Rest of World reported on 11 OnlyFans chatters in August 2025.\",\n   \"evidence\": \"On-screen article excerpt with citation 'REST OF WORLD, 20 AUGUST 2025' and camera pan over the actual text.\"\n  },\n  {\n   \"t\": 57.5,\n   \"claim\": \"Chatters intentionally misspell and use Gen Z slang to appear genuine.\",\n   \"evidence\": \"Quotation from 23-year-old chatter in Bacolod, Philippines highlighted directly from the Rest of World report.\"\n  },\n  {\n   \"t\": 104.0,\n   \"claim\": \"Chatters are outsourced mainly to the Philippines and Kenya.\",\n   \"evidence\": \"Article paragraph shown highlighting 'contract and freelance chatters in the Philippines, Kenya, and other English-speaking countries'.\"\n  },\n  {\n   \"t\": 149.0,\n   \"claim\": \"Federal court allowed parts of subscriber lawsuit against OnlyFans owner Fenix to proceed on October 20, 2026.\",\n   \"evidence\": \"Court citation overlay 'N.Z. v. Fenix International Ltd., No. 8:24-cv-01655' referencing order from CIPAWorld.\"\n  }\n ],\n \"limitations\": [\n  \"This review covers only the first 150 seconds of the video as requested.\",\n  \"Dates mentioned in graphics include future-referenced or fictionalised timeline markers (e.g. August 2025, October 2026), which may reflect either future projections, typo in court reporting, or speculative timeline framing within the source material.\"\n ],\n \"confidence\": {\n  \"visual\": \"high\",\n  \"audio\": \"high\",\n  \"notes\": \"Clear digital video essay footage with precise readable on-screen graphics, clear text captions, and distinct audio tracks.\"\n }\n}"
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "finish_reason": "STOP",
+   "response_text": "{\n \"video\": {\n  \"title_as_shown\": \"NOT OBSERVED\",\n  \"duration_seconds_perceived\": 150,\n  \"language\": \"en\"\n },\n \"opening\": null,\n \"visual_timeline\": [\n  {\n   \"t_start\": 150,\n   \"t_end\": 152,\n   \"observed\": \"A graphic of a tear-off calendar sheet displays 'DECEMBER 2025 DISMISSED' over a blurred background of a judge's desk, followed by a red banner reading 'TWO WIRETAP-TYPE CLAIMS THROWN OUT'.\",\n   \"asset_type\": \"animation\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Calendar page drops down and settles with subtle camera zoom.\",\n   \"on_screen_text\": \"DECEMBER 2025 DISMISSED TWO WIRETAP-TYPE CLAIMS THROWN OUT\",\n   \"typography_colour\": \"red, black, white\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Introduces the dismissal timeline of earlier wiretap claims in the lawsuit.\"\n  },\n  {\n   \"t_start\": 152,\n   \"t_end\": 155,\n   \"observed\": \"Text lines 'CALIFORNIA WIRETAP LAW' and 'FEDERAL WIRETAP LAW' appear over a judge handling legal documents, each crossed out with a solid red strike-through line below a black box reading 'OUT'.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Red strikethrough lines animate horizontally across each text line.\",\n   \"on_screen_text\": \"OUT CALIFORNIA WIRETAP LAW FEDERAL WIRETAP LAW\",\n   \"typography_colour\": \"white, red\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Graphically highlights the specific legal statutes that were rejected by the court.\"\n  },\n  {\n   \"t_start\": 155,\n   \"t_end\": 163,\n   \"observed\": \"A card reading 'LEGAL BLOG' appears over scrolling code, followed by text 'AGAINST ONLYFANS: FAILED, THE BLOG REPORTS' and crossed-out words 'FRAUD' and 'RACKETEERING' over a silhouette of Lady Justice.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Cards zoom and slide in; red strikethrough lines cross out the legal claims.\",\n   \"on_screen_text\": \"LEGAL BLOG REBECCA TUSHNET reporting on a AGAINST ONLYFANS: FAILED, THE BLOG REPORTS FRAUD RACKETEERING\",\n   \"typography_colour\": \"black, white, red\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Summarizes reporting on further dismissed claims including fraud and RICO.\"\n  },\n  {\n   \"t_start\": 163,\n   \"t_end\": 170,\n   \"observed\": \"Text 'WHAT WAS LEFT IS STRANGER' inside a dark server corridor, transitioning to glowing red text 'VIDEOS', a statue of Lady Justice, and 'THE RECORD OF WHAT YOU WATCH' over terminal code.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Camera dollying down a server hallway; fast cuts between glowing text and code screens.\",\n   \"on_screen_text\": \"WHAT WAS LEFT IS STRANGER VIDEOS THE RECORD OF WHAT YOU WATCH\",\n   \"typography_colour\": \"white, red\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Pivots the legal narrative toward privacy protections regarding user video viewing history.\"\n  },\n  {\n   \"t_start\": 170,\n   \"t_end\": 177,\n   \"observed\": \"Close-up of hands typing on a smartphone with a lower third 'FANS SAY THEY BOUGHT VIDEOS', cutting to a large '$18 ONE PLAINTIFF ALLEGEDLY PAID FOR ONE VIDEO' over a US dollar bill background.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Subtle push-in on texting hands and slow pan across the dollar bill.\",\n   \"on_screen_text\": \"FANS SAY THEY BOUGHT VIDEOS $18 ONE PLAINTIFF ALLEGEDLY PAID FOR ONE VIDEO\",\n   \"typography_colour\": \"white, red, black\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Establishes the factual financial transaction underpinning the specific surviving video claim.\"\n  },\n  {\n   \"t_start\": 177,\n   \"t_end\": 181,\n   \"observed\": \"Diagram showing a terminal code block labelled 'THEIR INFORMATION' connected by a curved white arrow to a laptop user labelled 'CHAT' / 'CHATTERS', with a dashed red connector dropping to text 'Shared?'.\",\n   \"asset_type\": \"diagram\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Connecting arrows and dotted lines draw on sequentially.\",\n   \"on_screen_text\": \"THEIR INFORMATION CHAT CHATTERS Shared?\",\n   \"typography_colour\": \"white, red, light blue\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Illustrates the allegation that private viewer details were transmitted to third-party agency chatters.\"\n  },\n  {\n   \"t_start\": 181,\n   \"t_end\": 195,\n   \"observed\": \"Judge review footage with text overlays shifting from 'ONE AGENCY ARGUED' to 'NO ONE WATCHED?', followed by Lady Justice with 'THE COURT POINTED TO SPECIFIC PURCHASES IN THE COMPLAINT' and red glowing text 'CLAIM SURVIVES against the agencies' and 'SO DID A COMPETITION CLAIM'.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Text phrases pop in sequentially over slow-moving stock footage.\",\n   \"on_screen_text\": \"ONE AGENCY ARGUED NO ONE WATCHED? THE COURT POINTED TO SPECIFIC PURCHASES IN THE COMPLAINT CLAIM SURVIVES against the agencies SO DID A COMPETITION CLAIM\",\n   \"typography_colour\": \"white, red\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Explains the agency's failed defense argument and the judge's reasoning for upholding specific claims.\"\n  },\n  {\n   \"t_start\": 195,\n   \"t_end\": 210,\n   \"observed\": \"Corridor shot with 'THE AGENCIES' ANSWER: FANS AGREED', cutting to OnlyFans logo over code with 'THE TERMS SAY CREATORS MAY USE AGENCIES', followed by legal footage with 'NOT AT THIS STAGE' and 'WHY AGENCIES ARE NOT PARTIES TO THOSE TERMS'.\",\n   \"asset_type\": \"mixed\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Server corridor moves forward; logo pulses over code; bold titles flash and zoom slightly.\",\n   \"on_screen_text\": \"THE AGENCIES' ANSWER: FANS AGREED OnlyFans THE TERMS SAY CREATORS MAY USE AGENCIES NOT AT THIS STAGE WHY AGENCIES ARE NOT PARTIES TO THOSE TERMS\",\n   \"typography_colour\": \"white, red, blue\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Explores the contractual defense raised by agencies and why the court rejected it at the motion to dismiss stage.\"\n  },\n  {\n   \"t_start\": 210,\n   \"t_end\": 219,\n   \"observed\": \"A chalkboard-textured diagram titled 'WHO CAN SUE WHOM' connects photos of 'A FAN', 'AN AGENCY', and 'A CREATOR' with red pins and lines, followed by judge footage with 'SEVERAL PLAINTIFFS LOST CLAIMS ON EXACTLY THAT'.\",\n   \"asset_type\": \"diagram\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Polaroid-style cards pin down and red lines draw between them.\",\n   \"on_screen_text\": \"WHO CAN SUE WHOM A FAN AN AGENCY A CREATOR SEVERAL PLAINTIFFS LOST CLAIMS ON EXACTLY THAT\",\n   \"typography_colour\": \"white, red\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Clarifies the legal standing requirements: fans can only sue agencies managing creators they personally paid.\"\n  },\n  {\n   \"t_start\": 219,\n   \"t_end\": 230,\n   \"observed\": \"Number '2' animates in a server corridor, revealing the OnlyFans logo with banner 'ONLYFANS ITSELF', then a screenshot of legal text highlighting 'will use reasonable care and skill in providing OnlyFans to you' labelled 'THE PROMISE', followed by Lady Justice with 'REASONABLE CARE AND SKILL'.\",\n   \"asset_type\": \"document\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Yellow text highlight sweeps across document; text transitions with scale pulses.\",\n   \"on_screen_text\": \"2 OnlyFans ONLYFANS ITSELF will use reasonable care and skill in providing OnlyFans to you THE PROMISE \\\"REASONABLE CARE AND SKILL\\\" SOUNDS BORING IT DID A LOT OF WORK\",\n   \"typography_colour\": \"white, red, yellow, blue\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Shifts focus to claims directed specifically at OnlyFans corporate entity based on terms of service language.\"\n  },\n  {\n   \"t_start\": 230,\n   \"t_end\": 243,\n   \"observed\": \"Title 'THREE FEATURES' leads to 'FEATURE 1 MASS MESSAGE TOOL' with mock direct message bubbles ('thinking about you') sent en masse, followed by keyboard footage with 'REMEMBER THE AGENCY OWNER? HIS WORDS, EARLIER THEY CAN TELL WHEN IT\\'S A MASS MESSAGE'.\",\n   \"asset_type\": \"animation\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Chat bubbles stack up rapidly; titles punch in.\",\n   \"on_screen_text\": \"THREE FEATURES FEATURE 1 MASS MESSAGE TOOL sent to many fans thinking about you REMEMBER THE AGENCY OWNER? HIS WORDS, EARLIER THEY CAN TELL WHEN IT'S A MASS MESSAGE\",\n   \"typography_colour\": \"white, red, black\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Details the first platform feature alleged to facilitate deception by disguising mass marketing as personal chat.\"\n  },\n  {\n   \"t_start\": 243,\n   \"t_end\": 255,\n   \"observed\": \"Text card 'SECOND: WHAT EACH FAN SPENT' over code screen, connecting to an avatar profile titled 'A REAL CREATOR? Spending', followed by typing hands with 'WOULDN'T' and laptop footage reading 'BACK TO THE TRAINING VIDEO'.\",\n   \"asset_type\": \"diagram\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Dashed connection lines extend from code block to user profile icon.\",\n   \"on_screen_text\": \"SECOND: WHAT EACH FAN SPENT A REAL CREATOR? Spending WOULDN'T BACK TO THE TRAINING VIDEO\",\n   \"typography_colour\": \"white, red\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Explains feature two: spender tracking interfaces designed to help agency operators target lucrative users.\"\n  },\n  {\n   \"t_start\": 255,\n   \"t_end\": 272,\n   \"observed\": \"Presentation slide 'The selling phase' with an explosion cartoon, on-screen text 'AGENCY OWNER Training chatters, on his own YouTube channel' and 'Trying to sell too much too soon will burn the sub', transitioning to counting cash with text '\\\"WHALE CULTIVATION\\\"'.\",\n   \"asset_type\": \"screen_recording\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Static slide view with small animated pointer, cutting to footage of hands handling currency.\",\n   \"on_screen_text\": \"The selling phase Trying to sell too much too soon will burn the sub AGENCY OWNER Training chatters, on his own YouTube channel \\\"WHALE CULTIVATION\\\"\",\n   \"typography_colour\": \"black, white, red\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Provides direct documentary evidence from an agency training video detailing subscriber extraction strategies.\"\n  },\n  {\n   \"t_start\": 272,\n   \"t_end\": 284,\n   \"observed\": \"Text 'THIRD: A NOTES BOX' on laptop, cutting to code screen quoting 'THE DOCUMENTED INTER-SHIFT HANDOFF MECHANISM FOR AGENCY CHATTER OPERATIONS', followed by a Rest of World article excerpt highlighting shift handoffs between chatters.\",\n   \"asset_type\": \"document\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Yellow box highlight highlights sentences in the Rest of World article text.\",\n   \"on_screen_text\": \"THIRD: A NOTES BOX THE COMPLAINT'S WORDS \\\"THE DOCUMENTED INTER-SHIFT HANDOFF MECHANISM FOR AGENCY CHATTER OPERATIONS\\\" REST OF WORLD, 2025 taking careful notes. When their 12-hour shift ends, their colleagues keep the conversation going seamlessly.\",\n   \"typography_colour\": \"white, red, black, yellow\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Describes feature three: platform note fields facilitating continuity between shift workers managing one persona.\"\n  },\n  {\n   \"t_start\": 284,\n   \"t_end\": 300,\n   \"observed\": \"Card 'SECTION 230 ONLYFANS POINTED TO IT' over code, leading to 'SHIELDS PLATFORMS FROM WHAT USERS POST', 'DIDN'T STOP THE CONTRACT CLAIM', an animation of two Roman pillars comparing 'NOT THIS / WHAT USERS POST' with 'THIS / WHAT IT PROMISED', ending on OnlyFans logo with 'ONLYFANS WON ONE POINT'.\",\n   \"asset_type\": \"animation\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Pillars rise with cards placed on top; logo glows in center.\",\n   \"on_screen_text\": \"SECTION 230 ONLYFANS POINTED TO IT SHIELDS PLATFORMS FROM WHAT USERS POST DIDN'T STOP THE CONTRACT CLAIM NOT THIS WHAT USERS POST THIS WHAT IT PROMISED OnlyFans ONLYFANS WON ONE POINT\",\n   \"typography_colour\": \"white, red, black, blue\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Explains why Section 230 immunity did not eliminate the breach of contract claim regarding platform architecture.\"\n  }\n ],\n \"audio_timeline\": [\n  {\n   \"t_start\": 150,\n   \"t_end\": 177,\n   \"narration_delivery\": \"Clear, deliberate, informative male voiceover speaking with standard North American accent.\",\n   \"music\": \"Low ambient synthesizer drone with subtle rhythmic ticking bass pulse.\",\n   \"sound_effects\": \"Gentle paper whoosh, subtle digital clicks.\",\n   \"intensity_change\": \"Steady low-intensity investigative tone.\",\n   \"pause\": \"Brief pauses between sentences for visual title alignment.\",\n   \"observed\": \"Narrator states: 'In December 2025, the court threw out the two wiretap-type claims... What was left is stranger. It's about videos... One plaintiff allegedly paid $18 for one.'\",\n   \"interpretation\": \"Maintains an analytical explainer tone suitable for complex legal breakdowns.\"\n  },\n  {\n   \"t_start\": 177,\n   \"t_end\": 219,\n   \"narration_delivery\": \"Measured, expository delivery highlighting the back-and-forth legal arguments.\",\n   \"music\": \"Continuing rhythmic electronic pulse with subtle high-frequency synth pads.\",\n   \"sound_effects\": \"Soft paper drop sounds and muted thuds on title appearances.\",\n   \"intensity_change\": \"Moderate suspenseful drone.\",\n   \"pause\": \"none\",\n   \"observed\": \"Narrator outlines the agency's counterarguments, the judge's rejection of standard terms, and the standing rule restricting who can sue whom.\",\n   \"interpretation\": \"Breaks down technical procedural law into accessible narrative logic.\"\n  },\n  {\n   \"t_start\": 219,\n   \"t_end\": 256,\n   \"narration_delivery\": \"Engaged and methodical pacing, emphasizing key terms like 'reasonable care and skill'.\",\n   \"music\": \"Deep atmospheric drone layer.\",\n   \"sound_effects\": \"Digital chirp, mouse click sounds.\",\n   \"intensity_change\": \"Subtle swell as feature list begins.\",\n   \"pause\": \"none\",\n   \"observed\": \"Narrator walks through the three software features cited by plaintiffs: mass messaging, spending trackers, and shift notes.\",\n   \"interpretation\": \"Connects contractual terms directly to specific UI features built by the platform.\"\n  },\n  {\n   \"t_start\": 256,\n   \"t_end\": 272,\n   \"narration_delivery\": \"Primary narration stops; archival recording of an agency coach speaking informally with a casual, instructional tone.\",\n   \"music\": \"Background music ducks down slightly under speech.\",\n   \"sound_effects\": \"none\",\n   \"intensity_change\": \"Shift to raw educational/webinar audio quality.\",\n   \"pause\": \"Natural conversational pauses from the speaker.\",\n   \"observed\": \"Speaker says: 'We're going after whale cultivation... going after lifetime value of the subscriber... not trying to jam them for 100 bucks...'\",\n   \"interpretation\": \"Provides direct primary evidence of chatter training tactics to validate plaintiff claims.\"\n  },\n  {\n   \"t_start\": 272,\n   \"t_end\": 300,\n   \"narration_delivery\": \"Return to primary narrator, crisp and conclusive cadence.\",\n   \"music\": \"Pulsing electronic ambient synth bed building subtly toward the segment close.\",\n   \"sound_effects\": \"Soft paper rustle, digital whoosh.\",\n   \"intensity_change\": \"Slight upward tension into the Section 230 distinction.\",\n   \"pause\": \"Brief pause before stating 'OnlyFans won one point.'\",\n   \"observed\": \"Narrator explains the shift handoff notes and examines Section 230's application to contract promises versus user speech.\",\n   \"interpretation\": \"Frames the ongoing tension between platform immunity and affirmative contractual guarantees.\"\n  }\n ],\n \"story_structure\": [\n  {\n   \"stage\": \"development\",\n   \"t_start\": 150,\n   \"t_end\": 181,\n   \"observed\": \"Recaps dismissed claims (wiretapping, fraud) before revealing the unexpected surviving video privacy and purchase claim.\",\n   \"interpretation\": \"Narrows the legal landscape to show what claims survived initial motions to dismiss.\"\n  },\n  {\n   \"stage\": \"evidence\",\n   \"t_start\": 181,\n   \"t_end\": 219,\n   \"observed\": \"Details the court's reasoning regarding chatter agencies, rejected adhesion contract defenses, and plaintiff standing limits.\",\n   \"interpretation\": \"Establishes the precise legal boundary separating valid claims from dismissed agency claims.\"\n  },\n  {\n   \"stage\": \"escalation\",\n   \"t_start\": 219,\n   \"t_end\": 272,\n   \"observed\": \"Examines OnlyFans' direct corporate liability under its 'reasonable care' term, supported by three specific platform features and training footage.\",\n   \"interpretation\": \"Shifts liability from rogue third-party agencies to intentional platform product architecture.\"\n  },\n  {\n   \"stage\": \"payoff\",\n   \"t_start\": 272,\n   \"t_end\": 300,\n   \"observed\": \"Analyzes the failure of Section 230 to protect OnlyFans against its own contractual promises and tool design.\",\n   \"interpretation\": \"Resolves how traditional internet intermediary immunities break down in contract disputes.\"\n  }\n ],\n \"production\": {\n  \"editing_rhythm\": {\n   \"observed\": \"Fast, metric cuts averaging every 2 to 4 seconds, synchronized with keywords in the narration and graphics.\",\n   \"estimated_cuts_per_minute\": 24,\n   \"measured\": false,\n   \"counted_over\": \"150s to 300s\"\n  },\n  \"recurring_visual_devices\": [\n   {\n    \"device\": \"B-roll silhouettes of Lady Justice holding scales or a legal desk with a gavel\",\n    \"example_timestamps\": [\n     152,\n     166,\n     186,\n     205,\n     226,\n     290\n    ]\n   },\n   {\n    \"device\": \"Matrix-style scrolling terminal code backgrounds\",\n    \"example_timestamps\": [\n     155,\n     167,\n     177,\n     198,\n     243,\n     286\n    ]\n   },\n   {\n    \"device\": \"Dark server room corridor dollying forward\",\n    \"example_timestamps\": [\n     163,\n     195,\n     219,\n     230\n    ]\n   },\n   {\n    \"device\": \"Red glow typography highlighting key verbs and rulings\",\n    \"example_timestamps\": [\n     165,\n     189,\n     192,\n     203,\n     230,\n     290\n    ]\n   }\n  ],\n  \"graphic_design_language\": {\n   \"observed\": \"High-contrast minimalist cards with black backgrounds, bold sans-serif text, glowing red text highlights, clean geometric flowchart diagrams, and paper document textures.\"\n  },\n  \"colour\": {\n   \"observed\": \"Dominated by deep blacks, bright white text, neon red warning/accent text, and corporate OnlyFans cyan blue.\"\n  },\n  \"typography\": {\n   \"observed\": \"Bold uppercase sans-serif headers (resembling Montserrat or Futura Bold) paired with yellow highlighted document text.\"\n  },\n  \"visual_evidence_quality\": {\n   \"observed\": \"Includes primary court filing citations at bottom left, highlighted court order texts, an article excerpt from Rest of World, and an actual YouTube training video slide.\",\n   \"interpretation\": \"Grounds high-level legal commentary in tangible public records and primary reporting.\"\n  },\n  \"techniques_worth_learning\": [\n   {\n    \"technique\": \"Dual-pillar visual metaphor to separate Section 230 protected conduct ('What users post') from unshielded contract claims ('What it promised')\",\n    \"example_t\": 293,\n    \"interpretation\": \"Converts abstract doctrinal distinctions into an instantly understandable physical metaphor.\"\n   }\n  ]\n },\n \"ending\": null,\n \"specific_examples\": [\n  {\n   \"t\": 173,\n   \"claim\": \"One plaintiff allegedly paid $18 for a video\",\n   \"evidence\": \"On-screen text shows '$18 ONE PLAINTIFF ALLEGEDLY PAID FOR ONE VIDEO' citing court order records at bottom left.\"\n  },\n  {\n   \"t\": 256,\n   \"claim\": \"Agency owner trained chatters to pursue whale cultivation rather than quick transactions\",\n   \"evidence\": \"Slide titled 'The selling phase' is shown with voice clip quoting 'going after whale cultivation... lifetime value of the subscriber'.\"\n  },\n  {\n   \"t\": 280,\n   \"claim\": \"Chatters work 12-hour shifts taking notes for colleagues\",\n   \"evidence\": \"Screenshot of Rest of World article from 20 August 2025 is displayed with exact text highlighted.\"\n  }\n ],\n \"limitations\": [\n  \"This analysis covers only the timestamp window from 150 seconds to 300 seconds.\"\n ],\n \"confidence\": {\n  \"visual\": \"high\",\n  \"audio\": \"high\",\n  \"notes\": \"Both visual titles, on-screen document citations, and audio tracks were clearly resolved.\"\n }\n}"
+  },
+  {
+   "seg": [
+    150,
+    225
+   ],
+   "model": "gemini-3.8-flash",
+   "finish_reason": "STOP",
+   "response_text": "{\n \"video\": {\n  \"title_as_shown\": \"NOT OBSERVED\",\n  \"duration_seconds_perceived\": 75,\n  \"language\": \"en\"\n },\n \"opening\": null,\n \"visual_timeline\": [\n  {\n   \"t_start\": 150,\n   \"t_end\": 152,\n   \"observed\": \"A calendar-style graphic displaying 'DECEMBER 2025 DISMISSED' appears over a blurred courtroom backdrop, accompanied by a lower third reading 'TWO WIRETAP-TYPE CLAIMS THROWN OUT'.\",\n   \"asset_type\": \"animation\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Graphic pops in with slight scaling and drop-shadow over static background footage.\",\n   \"on_screen_text\": \"DECEMBER 2025 DISMISSED / TWO WIRETAP-TYPE CLAIMS THROWN OUT\",\n   \"typography_colour\": \"black, red, white\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct_match\",\n   \"interpretation\": \"Establishes legal timeline and specific court dismissal rulings.\"\n  },\n  {\n   \"t_start\": 152,\n   \"t_end\": 155,\n   \"observed\": \"Graphic labels for 'CALIFORNIA WIRETAP LAW' and 'FEDERAL WIRETAP LAW' are crossed out with red lines beneath an 'OUT' badge.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Red strikeout lines animate across both law names simultaneously.\",\n   \"on_screen_text\": \"OUT / CALIFORNIA WIRETAP LAW / FEDERAL WIRETAP LAW\",\n   \"typography_colour\": \"white, red\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct_match\",\n   \"interpretation\": \"Visually confirms the elimination of both statutory wiretap causes of action.\"\n  },\n  {\n   \"t_start\": 155,\n   \"t_end\": 162,\n   \"observed\": \"Card labeled 'LEGAL BLOG' citing Rebecca Tushnet transitions to text showing 'FRAUD' and 'RACKETEERING' struck through in red, with top banner 'AGAINST ONLYFANS: FAILED, THE BLOG REPORTS'.\",\n   \"asset_type\": \"animation\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Blog paper card animates up, followed by text elements and red strike-through bars sliding in.\",\n   \"on_screen_text\": \"LEGAL BLOG / REBECCA TUSHNET reporting on a / AGAINST ONLYFANS: FAILED, THE BLOG REPORTS / FRAUD / RACKETEERING\",\n   \"typography_colour\": \"black, white, red\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct_match\",\n   \"interpretation\": \"Summarizes academic legal reporting on the failure of fraud and RICO claims.\"\n  },\n  {\n   \"t_start\": 162,\n   \"t_end\": 166,\n   \"observed\": \"Dark server room corridor backdrop overlaid with bold text 'WHAT WAS LEFT IS STRANGER', transitioning to a moody shot of someone holding a smartphone with glowing red text 'VIDEOS'.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Slow camera push down server hallway, cut to hands tapping a phone in low light.\",\n   \"on_screen_text\": \"WHAT WAS LEFT IS STRANGER / VIDEOS\",\n   \"typography_colour\": \"white, glowing red\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"thematic_anchor\",\n   \"interpretation\": \"Builds intrigue around the unconventional remaining video privacy legal theories.\"\n  },\n  {\n   \"t_start\": 166,\n   \"t_end\": 170,\n   \"observed\": \"Statue of Lady Justice holding scales and a book marked 'JUSTICE', cutting to digital terminal code behind bold text 'THE RECORD OF WHAT YOU WATCH'.\",\n   \"asset_type\": \"animation\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Subtle zoom on Lady Justice, followed by scrolling code with flashing red typography.\",\n   \"on_screen_text\": \"JUSTICE / THE RECORD OF WHAT YOU WATCH\",\n   \"typography_colour\": \"white, red\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct_match\",\n   \"interpretation\": \"Introduces the Video Privacy Protection Act context regarding tracking viewing records.\"\n  },\n  {\n   \"t_start\": 170,\n   \"t_end\": 176,\n   \"observed\": \"Close-up of fingers typing on a phone with banner 'FANS SAY THEY BOUGHT VIDEOS', cutting to an animated large '$18' over US dollar bills with text 'ONE PLAINTIFF ALLEGEDLY PAID FOR ONE VIDEO'.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Live action hands typing, cutting to an animated money graphic with sliding text.\",\n   \"on_screen_text\": \"FANS SAY THEY BOUGHT VIDEOS / $18 / ONE PLAINTIFF ALLEGEDLY PAID FOR ONE VIDEO\",\n   \"typography_colour\": \"white, red, light green\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct_match\",\n   \"interpretation\": \"Details the monetary transaction and specific complaint allegations.\"\n  },\n  {\n   \"t_start\": 176,\n   \"t_end\": 181,\n   \"observed\": \"Split diagram showing raw code on the left labeled 'THEIR INFORMATION' connecting via a curved white arrow to an image of a person at a laptop ('CHATTERS'), with a vertical dashed line leading to 'Shared?'.\",\n   \"asset_type\": \"diagram\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Curved pointer draws from data block to laptop photo, followed by animated dashed line and glowing red text.\",\n   \"on_screen_text\": \"THEIR INFORMATION / CHATTERS / Shared?\",\n   \"typography_colour\": \"white, red\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct_match\",\n   \"interpretation\": \"Illustrates the allegation of user viewing data being leaked to third-party chat agencies.\"\n  },\n  {\n   \"t_start\": 181,\n   \"t_end\": 195,\n   \"observed\": \"Blurred courtroom scenes and Lady Justice statue supporting consecutive text announcements: 'ONE AGENCY ARGUED NO ONE WATCHED?', 'THE COURT POINTED TO SPECIFIC PURCHASES IN THE COMPLAINT', glowing red 'CLAIM SURVIVES against the agencies', and 'SO DID A COMPETITION CLAIM'.\",\n   \"asset_type\": \"mixed\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Text layers pop sequentially over soft, darkened courtroom and legal icon B-roll.\",\n   \"on_screen_text\": \"ONE AGENCY ARGUED / NO ONE WATCHED? / THE COURT POINTED TO SPECIFIC PURCHASES IN THE COMPLAINT / CLAIM SURVIVES against the agencies / SO DID A COMPETITION CLAIM\",\n   \"typography_colour\": \"white, red\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct_match\",\n   \"interpretation\": \"Walks through the judge's rejection of the agency defense and survival of claims.\"\n  },\n  {\n   \"t_start\": 195,\n   \"t_end\": 203,\n   \"observed\": \"Server aisle shot with text 'THE AGENCIES' ANSWER: FANS AGREED' transitions to a blue OnlyFans logo over scrolling code with subtitle 'THE TERMS SAY CREATORS MAY USE AGENCIES'.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Camera moves slowly down the aisle, transitioning to the OnlyFans emblem centered over digital background matrix.\",\n   \"on_screen_text\": \"THE AGENCIES' ANSWER: FANS AGREED / OnlyFans / THE TERMS SAY CREATORS MAY USE AGENCIES\",\n   \"typography_colour\": \"white, red, blue\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct_match\",\n   \"interpretation\": \"Explains the contractual defense asserted by managing agencies.\"\n  },\n  {\n   \"t_start\": 203,\n   \"t_end\": 209,\n   \"observed\": \"Red text 'NOT AT THIS STAGE' over courtroom B-roll, followed by Lady Justice statue and text 'WHY AGENCIES ARE NOT PARTIES TO THOSE TERMS'.\",\n   \"asset_type\": \"mixed\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Bold text fades and scales up over thematic background footage.\",\n   \"on_screen_text\": \"NOT AT THIS STAGE / WHY AGENCIES ARE NOT PARTIES TO THOSE TERMS\",\n   \"typography_colour\": \"white, red\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct_match\",\n   \"interpretation\": \"Clarifies why the court rejected the contractual defense at the motion to dismiss stage.\"\n  },\n  {\n   \"t_start\": 209,\n   \"t_end\": 219,\n   \"observed\": \"Text 'NOT ONE-SIDED' leads to a pinboard node diagram labeled 'WHO CAN SUE WHOM' connecting polaroid frames of 'A FAN', 'AN AGENCY', and 'A CREATOR' with red lines, followed by courtroom shot with 'SEVERAL PLAINTIFFS LOST CLAIMS ON EXACTLY THAT'.\",\n   \"asset_type\": \"diagram\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Photos pop onto a textured background with red connecting strings tracing relationships.\",\n   \"on_screen_text\": \"NOT ONE-SIDED / WHO CAN SUE WHOM / A FAN / AN AGENCY / A CREATOR / SEVERAL PLAINTIFFS LOST CLAIMS ON EXACTLY THAT\",\n   \"typography_colour\": \"white, red\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct_match\",\n   \"interpretation\": \"Explains the privity/standing limitation that caused certain plaintiffs to lose claims.\"\n  },\n  {\n   \"t_start\": 219,\n   \"t_end\": 225,\n   \"observed\": \"A large numeral '2' transitions to OnlyFans logo over server background labeled 'ONLYFANS ITSELF', followed by a document excerpt where the text 'will use reasonable care and skill in providing OnlyFans to you' is highlighted in yellow and labeled 'THE PROMISE'.\",\n   \"asset_type\": \"document\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Large chapter number zooms through camera, followed by document slide and digital yellow highlighter animation.\",\n   \"on_screen_text\": \"2 / OnlyFans / ONLYFANS ITSELF / 'will use reasonable care and skill in providing OnlyFans to you' / THE PROMISE\",\n   \"typography_colour\": \"white, blue, yellow, red\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct_match\",\n   \"interpretation\": \"Introduces Section 2 of the legal analysis focusing directly on OnlyFans' corporate contractual obligations.\"\n  }\n ],\n \"audio_timeline\": [\n  {\n   \"t_start\": 150,\n   \"t_end\": 163,\n   \"narration_delivery\": \"Measured, neutral explanatory male voiceover pacing through procedural legal updates.\",\n   \"music\": \"Low, tense ambient synth drone bed.\",\n   \"sound_effects\": \"Subtle whooshes and paper strike-through swishes.\",\n   \"intensity_change\": \"low to medium\",\n   \"pause\": \"brief pause at 162s before shifting to the video privacy discussion\",\n   \"observed\": \"Narrator states: 'In December 2025, the court threw out the two wiretap-type claims. A legal blog reports the fraud and racketeering claims against OnlyFans failed in May 2026.'\",\n   \"interpretation\": \"Provides clear factual recap of dismissed claims.\"\n  },\n  {\n   \"t_start\": 163,\n   \"t_end\": 181,\n   \"narration_delivery\": \"Engaging, conversational tone stressing unexpected twists in the lawsuit.\",\n   \"music\": \"Pulsing electronic underscore maintaining steady investigative tension.\",\n   \"sound_effects\": \"Digital click effects accompanying text highlights.\",\n   \"intensity_change\": \"steady\",\n   \"pause\": \"micro-pause after '$18 for one'\",\n   \"observed\": \"Narrator explains: 'What was left is stranger. It's about videos. A US law protects the record of what videos you watch. The fans say they bought videos from creators. One plaintiff allegedly paid $18 for one. And their personal information, they say, was shared with chatters.'\",\n   \"interpretation\": \"Frames the VPPA claim in simple, relatable consumer terms.\"\n  },\n  {\n   \"t_start\": 181,\n   \"t_end\": 219,\n   \"narration_delivery\": \"Analytical, authoritative legal breakdown outlining court reasoning and party arguments.\",\n   \"music\": \"Atmospheric bass drone with periodic rhythmic synth hits.\",\n   \"sound_effects\": \"Impact hit on 'CLAIM SURVIVES' and pinboard string connection sound.\",\n   \"intensity_change\": \"medium\",\n   \"pause\": \"slight pause between argument and court ruling\",\n   \"observed\": \"Narrator breaks down court findings: 'One agency argued nobody alleged actually watching a video. The court pointed to specific purchases in the complaint, and that claim survived against the agencies. So did a California unfair competition claim... You can only sue an agency that managed a creator you actually subscribed to.'\",\n   \"interpretation\": \"Dismantles the defense arguments and clarifies legal limits for plaintiffs.\"\n  },\n  {\n   \"t_start\": 219,\n   \"t_end\": 225,\n   \"narration_delivery\": \"Pivotal, introductory delivery opening the next section of analysis.\",\n   \"music\": \"Deep low-frequency bass boom transitioning into a new musical phrase.\",\n   \"sound_effects\": \"Whoosh transition on section number '2'.\",\n   \"intensity_change\": \"high to steady\",\n   \"pause\": \"none\",\n   \"observed\": \"Narrator introduces: 'And then, there's OnlyFans itself. Its terms promise it will use reasonable care...'\",\n   \"interpretation\": \"Directs focus from external agencies to the primary platform defendant.\"\n  }\n ],\n \"story_structure\": [\n  {\n   \"stage\": \"setup\",\n   \"t_start\": 150,\n   \"t_end\": 163,\n   \"observed\": \"Recaps dismissed legal claims (wiretapping, fraud, racketeering) to establish what issues remain.\",\n   \"interpretation\": \"Clears the legal field of non-viable claims so viewer focus narrows to surviving issues.\"\n  },\n  {\n   \"stage\": \"development\",\n   \"t_start\": 163,\n   \"t_end\": 181,\n   \"observed\": \"Introduces the video privacy protection claim and the factual allegations of purchasing videos shared with chatters.\",\n   \"interpretation\": \"Outlines the core actionable violation alleged by the plaintiffs.\"\n  },\n  {\n   \"stage\": \"evidence\",\n   \"t_start\": 181,\n   \"t_end\": 219,\n   \"observed\": \"Examines agency defense arguments, judicial rulings, standing requirements, and surviving claims.\",\n   \"interpretation\": \"Provides balanced evidentiary analysis of both plaintiffs' successes and procedural setbacks.\"\n  },\n  {\n   \"stage\": \"escalation\",\n   \"t_start\": 219,\n   \"t_end\": 225,\n   \"observed\": \"Shifts focus via chapter card '2' directly onto OnlyFans' own contractual terms and Section 230 defenses.\",\n   \"interpretation\": \"Escalates legal stakes toward the platform itself.\"\n  }\n ],\n \"production\": {\n  \"editing_rhythm\": {\n   \"observed\": \"Quick, punchy cuts paired with kinetic kinetic text overlays every 2 to 4 seconds.\",\n   \"estimated_cuts_per_minute\": 18,\n   \"measured\": false,\n   \"counted_over\": \"150s to 225s\"\n  },\n  \"recurring_visual_devices\": [\n   {\n    \"device\": \"Neon red glowing keyword text overlays over dark backgrounds\",\n    \"example_timestamps\": [\n     164,\n     169,\n     180,\n     189,\n     203,\n     209\n    ]\n   },\n   {\n    \"device\": \"Red horizontal strike-through lines indicating dismissed legal claims\",\n    \"example_timestamps\": [\n     153,\n     160\n    ]\n   },\n   {\n    \"device\": \"Document text highlighter animation\",\n    \"example_timestamps\": [\n     223\n    ]\n   }\n  ],\n  \"graphic_design_language\": {\n   \"observed\": \"Dark mode high-contrast tech-legal aesthetic utilizing sans-serif typography, neon red accents, code overlays, and legal iconography.\"\n  },\n  \"colour\": {\n   \"observed\": \"Predominantly deep black and dark slate, accented with bright warning red, OnlyFans sky blue, and documentary white.\"\n  },\n  \"typography\": {\n   \"observed\": \"Bold, clean sans-serif typeface (resembling Montserrat or Futura Bold) set in ALL CAPS for prominent headers.\"\n  },\n  \"visual_evidence_quality\": {\n   \"observed\": \"Direct quotes from court orders, blog citations (Rebecca Tushnet), and terms of service text with precise case date references in bottom left corners.\",\n   \"interpretation\": \"Lends high journalistic and legal credibility to the presentation.\"\n  },\n  \"techniques_worth_learning\": [\n   {\n    \"technique\": \"Animated strike-through lines to quickly signal legal dismissals without verbal clutter\",\n    \"example_t\": 153,\n    \"interpretation\": \"Efficiently communicates multi-count procedural history visually in seconds.\"\n   },\n   {\n    \"technique\": \"Pinboard relation graph to illustrate complex multi-party standing rules\",\n    \"example_t\": 211,\n    \"interpretation\": \"Translates convoluted legal privity rules into an intuitive visual infographic.\"\n   }\n  ]\n },\n \"ending\": null,\n \"specific_examples\": [\n  {\n   \"t\": 153,\n   \"claim\": \"California and Federal wiretap claims were dismissed.\",\n   \"evidence\": \"On-screen citation referencing CIPAWorld, 22 October 2024, on the 20 October order.\"\n  },\n  {\n   \"t\": 173,\n   \"claim\": \"One plaintiff allegedly paid $18 for a video.\",\n   \"evidence\": \"On-screen footnote referencing 'The Plaintiffs' Allegation, Per CIPAWorld, 22 October 2024'.\"\n  },\n  {\n   \"t\": 223,\n   \"claim\": \"OnlyFans terms promised reasonable care and skill.\",\n   \"evidence\": \"Court order excerpt text displayed with exact quote highlighted.\"\n  }\n ],\n \"limitations\": [\n  \"Segment analyzed is restricted strictly between 150s and 225s of the complete video.\"\n ],\n \"confidence\": {\n  \"visual\": \"high\",\n  \"audio\": \"high\",\n  \"notes\": \"All graphics, citations, and narration transcriptions were directly verified within the requested segment.\"\n }\n}"
+  },
+  {
+   "seg": [
+    225,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "finish_reason": "STOP",
+   "response_text": "{\n \"video\": {\n  \"title_as_shown\": \"NOT OBSERVED\",\n  \"duration_seconds_perceived\": 75,\n  \"language\": \"en\"\n },\n \"opening\": null,\n \"visual_timeline\": [\n  {\n   \"t_start\": 225,\n   \"t_end\": 226,\n   \"observed\": \"Exerpt of court order text with yellow highlight on 'will use reasonable care and skill in providing OnlyFans to you,' and a red banner box at bottom reading 'THE PROMISE'.\",\n   \"asset_type\": \"document\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Subtle zoom on legal text with red tag pop-in\",\n   \"on_screen_text\": \"\\\"will use reasonable care and skill in providing OnlyFans to you,\\\" THE PROMISE\",\n   \"typography_colour\": \"black, yellow, white on red\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct_quote\",\n   \"interpretation\": \"Grounds the argument directly in the specific contractual phrase cited by the court.\"\n  },\n  {\n   \"t_start\": 226,\n   \"t_end\": 228,\n   \"observed\": \"Dark background featuring a statue of Lady Justice holding scales, overlaid with bold typography: '\\\"REASONABLE CARE AND SKILL\\\"'.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Text glows red and scales slightly forward\",\n   \"on_screen_text\": \"\\\"REASONABLE CARE AND SKILL\\\"\",\n   \"typography_colour\": \"white, red\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct_quote\",\n   \"interpretation\": \"Emphasizes the critical legal phrase that forms the basis of the breach of contract claim.\"\n  },\n  {\n   \"t_start\": 228,\n   \"t_end\": 230,\n   \"observed\": \"Rapid sequence: scrolling blue code terminal with text 'SOUNDS BORING', cutting to an archival shot of a judge's hands on a book with glowing red text 'IT DID A LOT OF WORK'.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Text punch-in over layered footage\",\n   \"on_screen_text\": \"SOUNDS BORING / IT DID A LOT OF WORK\",\n   \"typography_colour\": \"white, red\",\n   \"transition_in\": \"fast cut\",\n   \"narration_relation\": \"synchronous\",\n   \"interpretation\": \"Sets up narrative tension between mundane boilerplate language and its heavy legal consequence.\"\n  },\n  {\n   \"t_start\": 230,\n   \"t_end\": 233,\n   \"observed\": \"Symmetrical perspective shot of a dark server hallway with glowing blue rails, overlaid with bold red text: 'THREE FEATURES'.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Slow forward tracking shot through hallway\",\n   \"on_screen_text\": \"THREE FEATURES\",\n   \"typography_colour\": \"red\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"synchronous\",\n   \"interpretation\": \"Introduces the three technical platform features challenged by the plaintiffs.\"\n  },\n  {\n   \"t_start\": 233,\n   \"t_end\": 237,\n   \"observed\": \"A paper-style card labeled 'FEATURE 1 / MASS MESSAGE' moves aside to reveal a smartphone interface mockup receiving automated identical messages reading 'thinking about you' with note 'sent to many fans'.\",\n   \"asset_type\": \"diagram\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Card slides left, chat bubbles stack sequentially\",\n   \"on_screen_text\": \"FEATURE 1 MASS MESSAGE / sent to many fans / thinking about you\",\n   \"typography_colour\": \"black, white on dark grey\",\n   \"transition_in\": \"slide\",\n   \"narration_relation\": \"descriptive\",\n   \"interpretation\": \"Illustrates how the mass message automation tool conceals broadcast messaging from subscribers.\"\n  },\n  {\n   \"t_start\": 237,\n   \"t_end\": 242,\n   \"observed\": \"Close-up stock shot of hands typing on a laptop keyboard in a dim room, followed by bold text prompts: 'REMEMBER THE AGENCY OWNER?' and 'THEY CAN TELL WHEN IT'S A MASS MESSAGE'.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Focus rack on keys, kinetic text transitions\",\n   \"on_screen_text\": \"REMEMBER THE AGENCY OWNER? / HIS WORDS, EARLIER / THEY CAN TELL WHEN IT'S A MASS MESSAGE\",\n   \"typography_colour\": \"white, red\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"contextual\",\n   \"interpretation\": \"Recalls admissions from the agency owner's leaked training material.\"\n  },\n  {\n   \"t_start\": 242,\n   \"t_end\": 250,\n   \"observed\": \"Terminal code screen overlaid with 'SECOND: WHAT EACH FAN SPENT', transitioning to a diagram connecting the spending tracker code to an anonymous creator avatar profile with red text 'Spending'.\",\n   \"asset_type\": \"diagram\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Splitscreen motion and connecting curved dotted arrow\",\n   \"on_screen_text\": \"SECOND: WHAT EACH FAN SPENT / A REAL CREATOR? / Spending\",\n   \"typography_colour\": \"white, red\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"illustrative\",\n   \"interpretation\": \"Exposes how spend-tracking tools are built for commercial exploitation rather than genuine human interaction.\"\n  },\n  {\n   \"t_start\": 250,\n   \"t_end\": 271,\n   \"observed\": \"Close-up of laptop typing labeled 'BACK TO THE TRAINING VIDEO', cutting to a slide titled 'The selling phase' showing a cartoon explosion graphic with caption 'Trying to sell too much too soon will burn the sub' and speaker tag 'AGENCY OWNER'.\",\n   \"asset_type\": \"document\",\n   \"motion\": \"static\",\n   \"motion_detail\": \"Static slide from original training presentation\",\n   \"on_screen_text\": \"The selling phase / Trying to sell too much too soon will burn the sub / AGENCY OWNER Training chatters, on his own YouTube channel\",\n   \"typography_colour\": \"black, grey, white on dark tag\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"synchronous\",\n   \"interpretation\": \"Direct primary source evidence showing the agency's strategy to maximize subscriber lifetime value.\"\n  },\n  {\n   \"t_start\": 271,\n   \"t_end\": 276,\n   \"observed\": \"Hands counting thick stacks of US dollar bills with text '\\\"WHALE CULTIVATION\\\"', cutting back to laptop typing footage and text 'THIRD: A NOTES BOX ON EVERY FAN'.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Live action cash counting, then cuts to laptop macro\",\n   \"on_screen_text\": \"\\\"WHALE CULTIVATION\\\" / THIRD: A NOTES BOX ON EVERY FAN\",\n   \"typography_colour\": \"white, red\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"synchronous\",\n   \"interpretation\": \"Introduces the third feature: persistent notes per subscriber to facilitate multi-agent handover.\"\n  },\n  {\n   \"t_start\": 276,\n   \"t_end\": 283,\n   \"observed\": \"Code terminal backdrop with quote 'THE DOCUMENTED INTER-SHIFT HANDOFF MECHANISM FOR AGENCY CHATTER OPERATIONS', followed by an article excerpt from Rest of World highlighting text about 12-hour shifts and note-taking.\",\n   \"asset_type\": \"document\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Yellow highlight wipes across article text; tag 'REST OF WORLD, 2025' anchors at bottom\",\n   \"on_screen_text\": \"THE COMPLAINT'S WORDS / \\\"THE DOCUMENTED INTER-SHIFT HANDOFF MECHANISM FOR AGENCY CHATTER OPERATIONS\\\" / taking careful notes. When their 12-hour shift ends, their colleagues keep the conversation going seamlessly. / REST OF WORLD, 2025\",\n   \"typography_colour\": \"white, black, yellow highlight\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct_quote\",\n   \"interpretation\": \"Corroborates the legal complaint's phrasing with independent journalistic reporting.\"\n  },\n  {\n   \"t_start\": 283,\n   \"t_end\": 293,\n   \"observed\": \"Paper card with 'SECTION 230 / ONLYFANS POINTED TO IT', followed by text over code 'SHIELDS PLATFORMS FROM WHAT USERS POST', then lady justice statue with glowing red 'DIDN'T STOP THE CONTRACT CLAIM'.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Card entrance followed by glowing typography\",\n   \"on_screen_text\": \"SECTION 230 ONLYFANS POINTED TO IT / SHIELDS PLATFORMS FROM WHAT USERS POST / DIDN'T STOP THE CONTRACT CLAIM\",\n   \"typography_colour\": \"black, white, red\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"synchronous\",\n   \"interpretation\": \"Explains why Section 230 immunity failed to protect OnlyFans against the breach of contract claim.\"\n  },\n  {\n   \"t_start\": 293,\n   \"t_end\": 300,\n   \"observed\": \"Two neoclassical stone columns appear side-by-side with cards reading 'NOT THIS / WHAT USERS POST' and 'THIS / WHAT IT PROMISED', transitioning to an OnlyFans blue logo over a judge reading a legal volume with caption 'ONLYFANS WON ONE POINT'.\",\n   \"asset_type\": \"diagram\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Cards rise onto pillars; logo fades in with lower-third banner\",\n   \"on_screen_text\": \"NOT THIS WHAT USERS POST / THIS WHAT IT PROMISED / OnlyFans ONLYFANS WON ONE POINT\",\n   \"typography_colour\": \"black, white, blue\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"synchronous\",\n   \"interpretation\": \"Clarifies the legal distinction between third-party user content and first-party contractual promises.\"\n  }\n ],\n \"audio_timeline\": [\n  {\n   \"t_start\": 225,\n   \"t_end\": 255,\n   \"narration_delivery\": \"Clear, steady expository voiceover outlining legal arguments and features.\",\n   \"music\": \"Low, pulsing ambient electronic drone providing sustained investigative tension.\",\n   \"sound_effects\": \"Subtle UI digital whooshes and typing clicks on graphic transitions.\",\n   \"intensity_change\": \"Steady and analytical.\",\n   \"pause\": \"none\",\n   \"observed\": \"Narrator details the 'reasonable care and skill' clause and introduces the three specific features cited by plaintiffs.\",\n   \"interpretation\": \"Maintains serious journalistic authority while breaking down technical court filings.\"\n  },\n  {\n   \"t_start\": 255,\n   \"t_end\": 271,\n   \"narration_delivery\": \"Authentic recorded voice from agency owner training video, informal American male accent.\",\n   \"music\": \"Background drone dips significantly to allow source audio clarity.\",\n   \"sound_effects\": \"none\",\n   \"intensity_change\": \"Shift to raw archival source audio.\",\n   \"pause\": \"none\",\n   \"observed\": \"Agency owner explains: 'We're going after whale cultivation, we're going after lifetime value of the subscriber...'\",\n   \"interpretation\": \"Provides undeniable primary evidence straight from the industry operators.\"\n  },\n  {\n   \"t_start\": 271,\n   \"t_end\": 300,\n   \"narration_delivery\": \"Narrator resumes with measured, confident cadence addressing Section 230 and court rulings.\",\n   \"music\": \"Deep atmospheric synth pulse re-enters and builds gently.\",\n   \"sound_effects\": \"Paper flutter and low digital thud on graphic appearances.\",\n   \"intensity_change\": \"Gradual build as the legal resolution of the motion to dismiss is reached.\",\n   \"pause\": \"Brief breath pause around 293s before contrasting the two legal arguments.\",\n   \"observed\": \"Narrator explains how Section 230 was bypassed because the lawsuit tackled platform promises rather than user posts.\",\n   \"interpretation\": \"Concludes the analytical segment on contract enforceability.\"\n  }\n ],\n \"story_structure\": [\n  {\n   \"stage\": \"evidence\",\n   \"t_start\": 225,\n   \"t_end\": 242,\n   \"observed\": \"Introduction of the core contract clause and Feature 1 (mass messaging automation tool).\",\n   \"interpretation\": \"Deconstructs the first platform mechanism designed to facilitate deceptive industrial chatting.\"\n  },\n  {\n   \"stage\": \"evidence\",\n   \"t_start\": 242,\n   \"t_end\": 276,\n   \"observed\": \"Feature 2 (fan spend tracking) demonstrated alongside training video audio explaining 'whale cultivation'.\",\n   \"interpretation\": \"Demonstrates commercial intent behind features optimizing financial extraction.\"\n  },\n  {\n   \"stage\": \"evidence\",\n   \"t_start\": 276,\n   \"t_end\": 283,\n   \"observed\": \"Feature 3 (notes box for shift handoffs) supported by journalistic reporting.\",\n   \"interpretation\": \"Proves the infrastructure was purpose-built for multi-person ghostwriting teams.\"\n  },\n  {\n   \"stage\": \"payoff\",\n   \"t_start\": 283,\n   \"t_end\": 300,\n   \"observed\": \"Legal analysis showing why Section 230 failed to dismiss the contract claim.\",\n   \"interpretation\": \"Explains the court's rationale allowing the breach of contract lawsuit to proceed.\"\n  }\n ],\n \"production\": {\n  \"editing_rhythm\": {\n   \"observed\": \"Fast-paced motion graphic cuts roughly every 2 to 4 seconds, pausing only during the 16-second primary audio clip.\",\n   \"estimated_cuts_per_minute\": 20,\n   \"measured\": false,\n   \"counted_over\": \"225s to 300s (75 seconds)\"\n  },\n  \"recurring_visual_devices\": [\n   {\n    \"device\": \"Paper card overlays representing legal concepts or evidence items\",\n    \"example_timestamps\": [\n     233,\n     283,\n     293\n    ]\n   },\n   {\n    \"device\": \"Glowing red kinetic text over dark technical or legal footage\",\n    \"example_timestamps\": [\n     227,\n     230,\n     242,\n     273,\n     290\n    ]\n   },\n   {\n    \"device\": \"Primary source article and court document highlighting\",\n    \"example_timestamps\": [\n     225,\n     279\n    ]\n   }\n  ],\n  \"graphic_design_language\": {\n   \"observed\": \"Minimalist dark mode editorial aesthetic combining dark backgrounds, terminal code, classical legal iconography, and bold grotesque sans-serif type.\"\n  },\n  \"colour\": {\n   \"observed\": \"Predominantly dark charcoal/black with selective high-contrast accents: glowing crimson red, yellow text highlighter, and signature OnlyFans light blue.\"\n  },\n  \"typography\": {\n   \"observed\": \"Heavy uppercase sans-serif (likely Montserrat or similar bold geometric font) for headings; serif styling for traditional document excerpts.\"\n  },\n  \"visual_evidence_quality\": {\n   \"observed\": \"Combines direct court order citations (CIPAWorld), journalistic reporting (Rest of World), and leaked YouTube training footage.\",\n   \"interpretation\": \"Strong evidential credibility through multi-source convergence.\"\n  },\n  \"techniques_worth_learning\": [\n   {\n    \"technique\": \"Dual pillar visual metaphor to explain nuanced legal distinctions\",\n    \"example_t\": 293,\n    \"interpretation\": \"Transforms abstract statutory interpretation (Section 230 publisher immunity vs. first-party contractual breach) into an instantly comprehensible binary visual.\"\n   }\n  ]\n },\n \"ending\": null,\n \"specific_examples\": [\n  {\n   \"t\": 225,\n   \"claim\": \"OnlyFans promised reasonable care and skill in its Terms\",\n   \"evidence\": \"Quotation from 20 October court order cited via CIPAWorld: 'will use reasonable care and skill in providing OnlyFans to you'\"\n  },\n  {\n   \"t\": 255,\n   \"claim\": \"Agencies train chatters to cultivate high-spending 'whales'\",\n   \"evidence\": \"Recorded audio from agency owner training video explicitly stating 'we're going after whale cultivation... going after lifetime value'\"\n  },\n  {\n   \"t\": 280,\n   \"claim\": \"Chatters use notes to hand off conversations across 12-hour shifts\",\n   \"evidence\": \"Excerpts from Rest of World reporting describing shift transitions among OnlyFans chat workers\"\n  }\n ],\n \"limitations\": [\n  \"This segment represents a 75-second excerpt (225s to 300s) of a longer documentary video.\",\n  \"Exact identity of the training video owner is represented by channel moniker ('Yalla Papi' visible in source attribution) but not expanded in main voiceover.\"\n ],\n \"confidence\": {\n  \"visual\": \"high\",\n  \"audio\": \"high\",\n  \"notes\": \"All on-screen text, transcriptions, and graphic elements observed directly from the video file.\"\n }\n}"
+  },
+  {
+   "seg": [
+    300,
+    336
+   ],
+   "model": "gemini-3.8-flash",
+   "finish_reason": "STOP",
+   "response_text": "{\n  \"video\": {\n    \"title_as_shown\": \"NOT OBSERVED\",\n    \"duration_seconds_perceived\": 36,\n    \"language\": \"en\"\n  },\n  \"opening\": null,\n  \"visual_timeline\": [\n    {\n      \"t_start\": 300,\n      \"t_end\": 303,\n      \"observed\": \"Dark background with statue of Lady Justice silhouette; card 'THROWN OUT FOR GOOD' over 'A SECOND CONTRACT-STYLE CLAIM', which gets crossed out by a red line.\",\n      \"asset_type\": \"text_card\",\n      \"motion\": \"animated\",\n      \"motion_detail\": \"Red strike-through line animates across the text.\",\n      \"on_screen_text\": \"THROWN OUT FOR GOOD / A SECOND CONTRACT-STYLE CLAIM\",\n      \"typography_colour\": \"white and red\",\n      \"transition_in\": \"cut\",\n      \"narration_relation\": \"direct_match\",\n      \"interpretation\": \"Visually confirms the dismissal of a specific legal claim.\"\n    },\n    {\n      \"t_start\": 303,\n      \"t_end\": 304,\n      \"observed\": \"Black screen with large centered bold text 'TO BE CLEAR'.\",\n      \"asset_type\": \"text_card\",\n      \"motion\": \"static\",\n      \"motion_detail\": \"None\",\n      \"on_screen_text\": \"TO BE CLEAR\",\n      \"typography_colour\": \"white\",\n      \"transition_in\": \"cut\",\n      \"narration_relation\": \"direct_match\",\n      \"interpretation\": \"Signposts an important legal nuance or disclaimer.\"\n    },\n    {\n      \"t_start\": 304,\n      \"t_end\": 306,\n      \"observed\": \"Vintage music staff lines background with stamped text 'NOT PROVEN' and typewriter subtitle typing out below.\",\n      \"asset_type\": \"animation\",\n      \"motion\": \"animated\",\n      \"motion_detail\": \"Typewriter text dynamically typing out along staff lines.\",\n      \"on_screen_text\": \"NOT PROVEN / nobody has been found to have done thi\",\n      \"typography_colour\": \"white\",\n      \"transition_in\": \"cut\",\n      \"narration_relation\": \"direct_match\",\n      \"interpretation\": \"Clarifies that court allegations remain unproven factual findings.\"\n    },\n    {\n      \"t_start\": 306,\n      \"t_end\": 310,\n      \"observed\": \"Blurred shot of judge and gavel in courtroom with summary boxes detailing the ruling's procedural scope.\",\n      \"asset_type\": \"text_card\",\n      \"motion\": \"animated\",\n      \"motion_detail\": \"Text blocks fade and slide into position.\",\n      \"on_screen_text\": \"WHAT THIS RULING IS / DECIDED: THESE CLAIMS CAN GO ON / NOT DECIDED: WHETHER THEY ARE TRUE\",\n      \"typography_colour\": \"white\",\n      \"transition_in\": \"cut\",\n      \"narration_relation\": \"direct_match\",\n      \"interpretation\": \"Distinguishes between survival of a motion to dismiss and proving the case.\"\n    },\n    {\n      \"t_start\": 310,\n      \"t_end\": 314,\n      \"observed\": \"Calendar page graphic flipping into frame displaying 'NOVEMBER 20 2026' with subtext 'ANSWERS WERE DUE BY THEN'.\",\n      \"asset_type\": \"animation\",\n      \"motion\": \"animated\",\n      \"motion_detail\": \"3D tilt and bounce of calendar icon.\",\n      \"on_screen_text\": \"NOVEMBER 20 2026 / ANSWERS WERE DUE BY THEN\",\n      \"typography_colour\": \"white, red, and black\",\n      \"transition_in\": \"cut\",\n      \"narration_relation\": \"direct_match\",\n      \"interpretation\": \"Provides the formal procedural deadline for defendant responses.\"\n    },\n    {\n      \"t_start\": 314,\n      \"t_end\": 316,\n      \"observed\": \"Dark server room hallway with flashing neon-style red text 'HOW ORDINARY'.\",\n      \"asset_type\": \"footage\",\n      \"motion\": \"camera_move\",\n      \"motion_detail\": \"Slow forward camera dolly through server corridor.\",\n      \"on_screen_text\": \"HOW ORDINARY\",\n      \"typography_colour\": \"red glow\",\n      \"transition_in\": \"cut\",\n      \"narration_relation\": \"direct_match\",\n      \"interpretation\": \"Introduces the narrator's commentary on the mundane software infrastructure involved.\"\n    },\n    {\n      \"t_start\": 316,\n      \"t_end\": 317,\n      \"observed\": \"Close-up of hands typing rapidly on a smartphone with text label 'A MASS MESSAGE'.\",\n      \"asset_type\": \"footage\",\n      \"motion\": \"static\",\n      \"motion_detail\": \"Subject typing on touchscreen.\",\n      \"on_screen_text\": \"A MASS MESSAGE\",\n      \"typography_colour\": \"white on red banner\",\n      \"transition_in\": \"cut\",\n      \"narration_relation\": \"direct_match\",\n      \"interpretation\": \"Illustrates simple messaging software capabilities.\"\n    },\n    {\n      \"t_start\": 317,\n      \"t_end\": 319,\n      \"observed\": \"Terminal code / data stream display with label 'A SPENDING DASHBOARD'.\",\n      \"asset_type\": \"screen_recording\",\n      \"motion\": \"animated\",\n      \"motion_detail\": \"Scrolling text logs on computer monitor.\",\n      \"on_screen_text\": \"A SPENDING DASHBOARD\",\n      \"typography_colour\": \"white on red banner\",\n      \"transition_in\": \"cut\",\n      \"narration_relation\": \"direct_match\",\n      \"interpretation\": \"Illustrates back-end management tools.\"\n    },\n    {\n      \"t_start\": 319,\n      \"t_end\": 320,\n      \"observed\": \"Laptop keyboard and screen in low lighting with text label 'A NOTES BOX'.\",\n      \"asset_type\": \"footage\",\n      \"motion\": \"camera_move\",\n      \"motion_detail\": \"Rack focus and subtle pan across laptop keys.\",\n      \"on_screen_text\": \"A NOTES BOX\",\n      \"typography_colour\": \"white on red banner\",\n      \"transition_in\": \"cut\",\n      \"narration_relation\": \"direct_match\",\n      \"interpretation\": \"Concludes the three-part sequence of mundane UI elements.\"\n    },\n    {\n      \"t_start\": 320,\n      \"t_end\": 323,\n      \"observed\": \"Aerial night view of illuminated city skyline with bold text.\",\n      \"asset_type\": \"footage\",\n      \"motion\": \"camera_move\",\n      \"motion_detail\": \"Slow aerial pan over buildings.\",\n      \"on_screen_text\": \"WHAT HAPPENS WHEN / THEY SIT BEHIND IT?\",\n      \"typography_colour\": \"white and red glow\",\n      \"transition_in\": \"cut\",\n      \"narration_relation\": \"direct_match\",\n      \"interpretation\": \"Elevates the topic to a broader philosophical and systemic question.\"\n    },\n    {\n      \"t_start\": 323,\n      \"t_end\": 326,\n      \"observed\": \"Smartphone screen graphic displaying mock chat bubble 'thinking about you' under status 'feels like one person'.\",\n      \"asset_type\": \"diagram\",\n      \"motion\": \"animated\",\n      \"motion_detail\": \"Text bubble pops up onto dark interface.\",\n      \"on_screen_text\": \"feels like one person / thinking about you\",\n      \"typography_colour\": \"white and light grey\",\n      \"transition_in\": \"cut\",\n      \"narration_relation\": \"direct_match\",\n      \"interpretation\": \"Simulates parasocial interaction mediated by digital messaging.\"\n    },\n    {\n      \"t_start\": 326,\n      \"t_end\": 328,\n      \"observed\": \"Illustrated smartphone graphic showing time '2:00' with callouts '2 AM' and 'WHO?'.\",\n      \"asset_type\": \"animation\",\n      \"motion\": \"animated\",\n      \"motion_detail\": \"Graphic smartphone floating with pulsing dotted lines.\",\n      \"on_screen_text\": \"2 AM ----- 2:00 ----- WHO?\",\n      \"typography_colour\": \"white\",\n      \"transition_in\": \"cut\",\n      \"narration_relation\": \"direct_match\",\n      \"interpretation\": \"Evokes late-night psychological vulnerability of users receiving automated messages.\"\n    },\n    {\n      \"t_start\": 328,\n      \"t_end\": 330,\n      \"observed\": \"Mockup of chat application showing status 'online now' and message bubble 'thinking about you'.\",\n      \"asset_type\": \"diagram\",\n      \"motion\": \"static\",\n      \"motion_detail\": \"None\",\n      \"on_screen_text\": \"online now / thinking about you\",\n      \"typography_colour\": \"white and grey\",\n      \"transition_in\": \"cut\",\n      \"narration_relation\": \"direct_match\",\n      \"interpretation\": \"Reiterates the illusion of personal connection.\"\n    },\n    {\n      \"t_start\": 330,\n      \"t_end\": 336,\n      \"observed\": \"Low-key shot of a person holding and typing on a phone in shadows, with question 'WHO DO YOU THINK TYPED IT?' overlaid in bold text.\",\n      \"asset_type\": \"footage\",\n      \"motion\": \"camera_move\",\n      \"motion_detail\": \"Subtle camera drift on shadowed person typing.\",\n      \"on_screen_text\": \"WHO DO YOU THINK / TYPED IT?\",\n      \"typography_colour\": \"white and neon red\",\n      \"transition_in\": \"cut\",\n      \"narration_relation\": \"direct_match\",\n      \"interpretation\": \"Leaves the viewer with a lingering rhetorical question about agency and artificiality.\"\n    }\n  ],\n  \"audio_timeline\": [\n    {\n      \"t_start\": 300,\n      \"t_end\": 314,\n      \"narration_delivery\": \"Measured, serious expository cadence clarifying legal distinctions and case status.\",\n      \"music\": \"Low ambient synth drone maintaining investigative tension.\",\n      \"sound_effects\": \"Subtle paper shuffle/whoosh during calendar and graphic animations.\",\n      \"intensity_change\": \"steady\",\n      \"pause\": \"none\",\n      \"observed\": \"Spoken explanation of claims surviving and procedural timeline.\",\n      \"interpretation\": \"Maintains objective journalistic tone during legal analysis.\"\n    },\n    {\n      \"t_start\": 314,\n      \"t_end\": 326,\n      \"narration_delivery\": \"Shift to conversational, reflective tone with rhythmic list delivery ('a mass message, a spending dashboard...').\",\n      \"music\": \"Atmospheric, brooding synth pulse increasing slightly in depth.\",\n      \"sound_effects\": \"Keyboard clacks and subtle digital interface chirps.\",\n      \"intensity_change\": \"rising\",\n      \"pause\": \"brief pause at 320s before rhetorical pivot\",\n      \"observed\": \"Narrator pivots from legal technicalities to the emotional deception of the software.\",\n      \"interpretation\": \"Bridges legal facts to relatable user experience.\"\n    },\n    {\n      \"t_start\": 326,\n      \"t_end\": 336,\n      \"narration_delivery\": \"Intimate, direct address posing the closing rhetorical question.\",\n      \"music\": \"Fading ambient drone resolving to silence at cut.\",\n      \"sound_effects\": \"Subtle notification tone chime.\",\n      \"intensity_change\": \"falling\",\n      \"pause\": \"silence after final question\",\n      \"observed\": \"Closing question spoken with direct inflection.\",\n      \"interpretation\": \"Maximizes lingering suspense and personal relevance for the viewer.\"\n    }\n  ],\n  \"story_structure\": [\n    {\n      \"stage\": \"evidence\",\n      \"t_start\": 300,\n      \"t_end\": 314,\n      \"observed\": \"Clarification of the court's procedural ruling versus final proof of liability.\",\n      \"interpretation\": \"Grounds the report in precise legal reality.\"\n    },\n    {\n      \"stage\": \"payoff\",\n      \"t_start\": 314,\n      \"t_end\": 326,\n      \"observed\": \"Synthesis of the software's mundane mechanisms versus its illusion of intimacy.\",\n      \"interpretation\": \"Delivers the core thesis of the investigative video.\"\n    },\n    {\n      \"stage\": \"ending\",\n      \"t_start\": 326,\n      \"t_end\": 336,\n      \"observed\": \"Direct address rhetorical question asking who really sent late-night intimate messages.\",\n      \"interpretation\": \"Leaves the audience questioning digital authenticity in their own lives.\"\n    }\n  ],\n  \"production\": {\n    \"editing_rhythm\": {\n      \"observed\": \"Rapid, purposeful cuts averaging 2 to 3 seconds per visual asset or animated text card.\",\n      \"estimated_cuts_per_minute\": 23,\n      \"measured\": false,\n      \"counted_over\": \"300s to 336s\"\n    },\n    \"recurring_visual_devices\": [\n      {\n        \"device\": \"Red text highlight / neon glow for emphasis\",\n        \"example_timestamps\": [300, 314, 321, 331]\n      },\n      {\n        \"device\": \"Dark mode UI and chat mockup graphics\",\n        \"example_timestamps\": [323, 328]\n      }\n    ],\n    \"graphic_design_language\": {\n      \"observed\": \"High contrast monochrome minimalist layouts with stark red accent banners and modern sans-serif typography.\"\n    },\n    \"colour\": {\n      \"observed\": \"Deep black backgrounds, neutral dark greys, crisp white headers, and glowing warning-red accents.\"\n    },\n    \"typography\": {\n      \"observed\": \"Bold uppercase sans-serif headline font paired with typewriter monospace elements for evidentiary notes.\"\n    },\n    \"visual_evidence_quality\": {\n      \"observed\": \"Crisp motion graphics and stock footage integrated seamlessly with court citation watermarks.\",\n      \"interpretation\": \"Conveys professionalism and investigative authority.\"\n    },\n    \"techniques_worth_learning\": [\n      {\n        \"technique\": \"Rhythmic enumeration matched to quick cut illustrative graphics\",\n        \"example_t\": 316,\n        \"interpretation\": \"Listing mundane components sequentially accelerates pacing and reinforces how ordinary tech creates uncanny deception.\"\n      }\n    ]\n  },\n  \"ending\": {\n    \"final_visual\": {\n      \"t\": 335,\n      \"observed\": \"Silhouette of person holding smartphone in dark room with bold centered text 'WHO DO YOU THINK TYPED IT?'\"\n    },\n    \"final_spoken_line\": {\n      \"t\": 331,\n      \"quote\": \"Who do you think typed it?\"\n    },\n    \"cta\": \"none\"\n  },\n  \"specific_examples\": [\n    {\n      \"t\": 310,\n      \"claim\": \"Defendants were required to respond by November 20.\",\n      \"evidence\": \"On-screen calendar shows November 20 2026 with text 'ANSWERS WERE DUE BY THEN' citing court docket.\"\n    },\n    {\n      \"t\": 323,\n      \"claim\": \"Chat messages emulate personal 1-on-1 contact.\",\n      \"evidence\": \"Animated mock interface displays 'feels like one person' with incoming chat bubble 'thinking about you'.\"\n    }\n  ],\n  \"limitations\": [\n    \"Audio analysis is restricted to the isolated final 36 seconds of the full video.\"\n  ],\n  \"confidence\": {\n    \"visual\": \"high\",\n    \"audio\": \"high\",\n    \"notes\": \"All visuals, on-screen text, and narration verbatim verified from the provided video segment.\"\n  }\n}"
+  }
+ ]
+}

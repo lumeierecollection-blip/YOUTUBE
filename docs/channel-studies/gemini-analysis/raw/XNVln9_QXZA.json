@@ -1,0 +1,816 @@
+{
+ "video_id": "XNVln9_QXZA",
+ "url": "https://www.youtube.com/watch?v=XNVln9_QXZA",
+ "channel_key": "rival-lines",
+ "reference_channel": "OURS (published)",
+ "role": "ours",
+ "media_resolution": "default",
+ "duration_seconds": 245,
+ "analysed_windows": [
+  [
+   0,
+   246
+  ]
+ ],
+ "not_analysed": null,
+ "segment_seconds": 150,
+ "analysis_date": "2026-12-13",
+ "label": "AI VIDEO+AUDIO ANALYSIS (Gemini); not human viewing or listening",
+ "attempts": [
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 200,
+   "seconds": 108.8,
+   "error": ""
+  },
+  {
+   "seg": [
+    150,
+    246
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    150,
+    246
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    150,
+    246
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    150,
+    246
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    150,
+    246
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    150,
+    246
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    150,
+    246
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 200,
+   "seconds": 89.4,
+   "error": ""
+  }
+ ],
+ "status": "OK",
+ "model": "gemini-3.8-flash",
+ "usage_by_request": [
+  {
+   "promptTokenCount": 14585,
+   "candidatesTokenCount": 3892,
+   "totalTokenCount": 19660,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 934
+    },
+    {
+     "modality": "VIDEO",
+     "tokenCount": 13651
+    }
+   ],
+   "thoughtsTokenCount": 1183,
+   "serviceTier": "standard"
+  },
+  {
+   "promptTokenCount": 9507,
+   "candidatesTokenCount": 3283,
+   "totalTokenCount": 12790,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 938
+    },
+    {
+     "modality": "VIDEO",
+     "tokenCount": 8569
+    }
+   ],
+   "serviceTier": "standard"
+  }
+ ],
+ "usage_total_tokens": 32450,
+ "usage_video_tokens": 22220,
+ "analysis": {
+  "video": {
+   "title_as_shown": "NOT OBSERVED",
+   "duration_seconds_perceived": 150,
+   "language": "en"
+  },
+  "opening": {
+   "first_visual": {
+    "t": 0,
+    "observed": "A dark green chalkboard-like background with a cut-out photo of celebrating Fulham players on the left and white graphic lines drawing out to stats on the right."
+   },
+   "first_spoken_line": {
+    "t": 0,
+    "quote": "Three times, a Premier League team has been three goals down at half-time and still won the match."
+   },
+   "first_major_edit_or_transition": {
+    "t": 21,
+    "observed": "Crossfade to a light beige screen with an infographic grid of 100 human figure icons titled 'Losing At Half-Time: Every 100 Teams'."
+   },
+   "hook_mechanism": {
+    "observed": "The narrator states the extreme rarity of recovering from three goals down (only 3 times in Premier League history) before introducing the broader bleak reality that trailing teams win only 7.4% of the time.",
+    "interpretation": "Hooks sports fans by highlighting dramatic historic comebacks before setting up an empirical investigation of comeback probabilities."
+   },
+   "promise_to_viewer": {
+    "interpretation": "The video promises to quantify the exact odds of a team coming back from one, two, or three goals down at half-time and examine when hope is statistically futile."
+   }
+  },
+  "ending": {
+   "final_visual": {
+    "t": 246,
+    "observed": "Plum background graphic card with photo of West Ham United players and prompt 'The Best Comeback You Have Seen?'"
+   },
+   "final_spoken_line": {
+    "t": 243,
+    "quote": "Tell us in the comments."
+   },
+   "cta": {
+    "t": 243,
+    "observed": "Spoken line 'Tell us in the comments.' combined with on-screen question 'The Best Comeback You Have Seen?'"
+   }
+  },
+  "visual_timeline": [
+   {
+    "t_start": 0,
+    "t_end": 21,
+    "observed": "Green background featuring cut-out photograph of Fulham players with animated white leader lines pointing to the number '3' and percentage '7.4%' with supporting text.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Graphic lines and text elements write on and expand sequentially alongside the static player cutout.",
+    "on_screen_text": "3 times a team has won after trailing by three at half-time | 7.4% (of teams losing at half-time won: 510 of 6,931)",
+    "typography_colour": "white",
+    "transition_in": "none",
+    "narration_relation": "direct",
+    "interpretation": "Introduces the central theme using striking key figures."
+   },
+   {
+    "t_start": 21,
+    "t_end": 37,
+    "observed": "100 stick figures arranged in a 10x10 grid on an off-white textured backdrop. Figures animate into distinct colours representing match outcomes.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Icons sequentially fill with pink (7), grey (17), and blue (76) colours as text labels fade in on the right.",
+    "on_screen_text": "Losing At Half-Time: Every 100 Teams | 7 (win - 7.4%) | 17 (draw - 16.7%) | 76 (lose - 76.0%)",
+    "typography_colour": "pink, grey, blue, black",
+    "transition_in": "crossfade",
+    "narration_relation": "direct",
+    "interpretation": "Visualises probability using a standard 100-person proportion array for intuitive comprehension."
+   },
+   {
+    "t_start": 37,
+    "t_end": 56,
+    "observed": "Off-white slide displaying large serif typography explaining dataset size and scope.",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Words 'two scores each.' write on with smooth fading text.",
+    "on_screen_text": "11,780 matches. two scores each. | the half-time score and the full-time score \u00b7 31 seasons, 1995/96 to 2025/26",
+    "typography_colour": "black, dark grey",
+    "transition_in": "fade",
+    "narration_relation": "direct",
+    "interpretation": "Establishes dataset authority and methodology."
+   },
+   {
+    "t_start": 56,
+    "t_end": 113,
+    "observed": "Dark green grid background with title 'Leading At Half-Time' and a three-bar chart rising up showing Win (75.9%), Draw (16.7%), Lose (7.4%).",
+    "asset_type": "chart",
+    "motion": "animated",
+    "motion_detail": "Bars grow vertically from the baseline with percentage numbers appearing above them.",
+    "on_screen_text": "Leading At Half-Time | Win 75.9% | Draw 16.7% | Lose 7.4%",
+    "typography_colour": "white, pink, beige, light blue",
+    "transition_in": "crossfade",
+    "narration_relation": "direct",
+    "interpretation": "Presents the baseline inverse metric: teams leading at the interval."
+   },
+   {
+    "t_start": 113,
+    "t_end": 130,
+    "observed": "Dark purple background showing a photograph of a crowded soccer grandstand, with headline text above.",
+    "asset_type": "photo",
+    "motion": "static",
+    "motion_detail": "Photo appears centered with static title text and attribution caption at bottom.",
+    "on_screen_text": "Level At Half-Time: 31 \u00b7 37 \u00b7 31",
+    "typography_colour": "white, grey",
+    "transition_in": "crossfade",
+    "narration_relation": "direct",
+    "interpretation": "Displays outcome distribution when the score is tied at half-time."
+   },
+   {
+    "t_start": 130,
+    "t_end": 146,
+    "observed": "Dark green background titled 'How Far Behind?' with four vertical bars comparing win/draw rates for 'One down' versus 'Two+ down'.",
+    "asset_type": "chart",
+    "motion": "animated",
+    "motion_detail": "Bars animate upward in sequence showing 9.4% (win), 21.4% (draw), 2.0% (win), and 4.5% (draw).",
+    "on_screen_text": "How Far Behind? | One down (win) 9.4% | One down (draw) 21.4% | Two+ down (win) 2.0% | Two+ down (draw) 4.5%",
+    "typography_colour": "white, pink, beige",
+    "transition_in": "crossfade",
+    "narration_relation": "direct",
+    "interpretation": "Illustrates the steep cliff in comeback probability when falling two or more goals behind."
+   },
+   {
+    "t_start": 146,
+    "t_end": 200,
+    "observed": "Dark purple textured screen centered on a large white number '39', which flips from 36 to 39, with explanatory subtitle below.",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Number numeral animates/ticks from 36 up to 39.",
+    "on_screen_text": "39 | (wins from two or more goals down at half-time, in 1,946 attempts)",
+    "typography_colour": "white, light grey",
+    "transition_in": "crossfade",
+    "narration_relation": "direct",
+    "interpretation": "Emphasises the absolute tally of comebacks from a deficit of 2+ goals."
+   },
+   {
+    "t_start": 200,
+    "t_end": 222,
+    "observed": "Dark green background displaying serif title 'three goals down. three comebacks.' with match details listed beneath.",
+    "asset_type": "text_card",
+    "motion": "static",
+    "motion_detail": "Text card fades in cleanly.",
+    "on_screen_text": "three goals down. three comebacks. | Tottenham 3-5 Man United, 29 Sep 2001 \u00b7 Wolves 4-3 Leicester, 25 Oct 2003 \u00b7 Bournemouth 4-3 Luton, 13 Mar 2024 \u00b7 half-time 3-0, 0-3 and 0-3",
+    "typography_colour": "white, pale green",
+    "transition_in": "crossfade",
+    "narration_relation": "direct",
+    "interpretation": "Documents the three specific historic matches meeting the 3-goal deficit comeback criteria."
+   },
+   {
+    "t_start": 222,
+    "t_end": 150,
+    "observed": "Green background with title 'Behind At Half-Time: Home Or Away?' and a comparison bar chart between home team (10.2%) and away team (5.4%).",
+    "asset_type": "chart",
+    "motion": "animated",
+    "motion_detail": "Pink and blue bars rise vertically from baseline.",
+    "on_screen_text": "Behind At Half-Time: Home Or Away? | Home team 10.2% | Away team 5.4%",
+    "typography_colour": "white, pink, blue",
+    "transition_in": "crossfade",
+    "narration_relation": "direct",
+    "interpretation": "Analyses home field advantage in mounting a second-half turnaround."
+   },
+   {
+    "t_start": 150,
+    "t_end": 154,
+    "observed": "3D bar chart showing percentage of comebacks when behind at half-time: Home team 10.2% (magenta bar), Away team 5.4% (blue bar) against green background.",
+    "asset_type": "chart",
+    "motion": "static",
+    "motion_detail": "Static display of bar chart with percentage labels.",
+    "on_screen_text": "Behind At Half-Time: Home Or Away?\n10.2% Home team (1,780 teams)\n5.4% Away team (1,470 teams)",
+    "typography_colour": "White title, magenta and blue bar values",
+    "transition_in": "none",
+    "narration_relation": "Illustrates the spoken statistic comparing home vs away comeback rates.",
+    "interpretation": "Reinforces home field advantage in comeback potential."
+   },
+   {
+    "t_start": 154,
+    "t_end": 172,
+    "observed": "Beige text card stating 'why? our data cannot say.' followed by fine print explaining limitations.",
+    "asset_type": "text_card",
+    "motion": "static",
+    "motion_detail": "Static minimalist text screen with slight focus/texture.",
+    "on_screen_text": "why? our data cannot say.\nscores only: no minutes, no shots, no substitutions",
+    "typography_colour": "Black / dark brown on beige background",
+    "transition_in": "cut",
+    "narration_relation": "Directly matches spoken commentary conceding the data's explanatory limits.",
+    "interpretation": "Transparently communicates data boundaries and methodology constraints."
+   },
+   {
+    "t_start": 172,
+    "t_end": 192,
+    "observed": "Line graph showing comeback rates season by season from 1995/96 to 2023/24, with pink glowing line drawing across timeline.",
+    "asset_type": "chart",
+    "motion": "animated",
+    "motion_detail": "Pink line graph draws dynamically across horizontal axis from left to right.",
+    "on_screen_text": "Comebacks, Season By Season\n30%\n20%\n10%\nlosing teams that won\n0%\n95/96 99/00 03/04 07/08 11/12 15/16 19/20 23/24\nSEASON",
+    "typography_colour": "Dark serif font, pink glowing line and text",
+    "transition_in": "cut",
+    "narration_relation": "Corresponds to voiceover detailing seasonal trends and recent spike in comeback rates.",
+    "interpretation": "Shows recent upward anomaly in comebacks across historical Premier League seasons."
+   },
+   {
+    "t_start": 192,
+    "t_end": 207,
+    "observed": "Dark green screen displaying 'worth watching. not proof.' with subtitle beneath.",
+    "asset_type": "text_card",
+    "motion": "static",
+    "motion_detail": "Static centered typographic card with subtle background grid texture.",
+    "on_screen_text": "worth watching. not proof.\nabout 220 teams trail at half-time each season; a small sample moves a lot",
+    "typography_colour": "White serif text on dark green textured background",
+    "transition_in": "cut",
+    "narration_relation": "Directly aligns with narration cautioning against over-interpreting small sample sizes.",
+    "interpretation": "Statistical caveats presented prominently to maintain analytical integrity."
+   },
+   {
+    "t_start": 207,
+    "t_end": 218,
+    "observed": "Animated percentage counter rapidly scrolling up from 29.4% through 68.5% and settling on 69.0%, with clarifying subtext below.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Numbers tick up smoothly and stop at 69.0%.",
+    "on_screen_text": "69.0%\n(of teams one goal up at half-time won - 4,985 teams)",
+    "typography_colour": "White serif text on dark green textured background",
+    "transition_in": "cut",
+    "narration_relation": "Mirrors spoken explanation of win rate for teams leading by one goal at half-time.",
+    "interpretation": "Visualises win probability for the leading team."
+   },
+   {
+    "t_start": 218,
+    "t_end": 236,
+    "observed": "Text card stating 'possible. just rare.' with breakdown of outcomes when behind at half-time.",
+    "asset_type": "text_card",
+    "motion": "static",
+    "motion_detail": "Static title with small statistical details underneath.",
+    "on_screen_text": "possible. just rare.\nbehind at half-time: win 7.4% \u00b7 draw 16.7% \u00b7 lose 76.0%",
+    "typography_colour": "White serif font on dark green textured background",
+    "transition_in": "cut",
+    "narration_relation": "Accompanies narration listing probability of winning from 1, 2, and 3 goals down.",
+    "interpretation": "Provides overall contextual summary of comeback probabilities."
+   },
+   {
+    "t_start": 236,
+    "t_end": 246,
+    "observed": "Plum/burgundy colored screen with centered photograph of West Ham United players on the pitch, title question above, and attribution below.",
+    "asset_type": "photo",
+    "motion": "static",
+    "motion_detail": "Static photograph within a bordered card frame on maroon background.",
+    "on_screen_text": "The Best Comeback You Have Seen?\nEgghead06, CC BY 4.0, via Wikimedia Commons - West Ham United, 7 May 2023",
+    "typography_colour": "White serif heading, faint attribution line below photo",
+    "transition_in": "cut",
+    "narration_relation": "Narrator asks the audience what the best comeback they have seen is and prompts comments.",
+    "interpretation": "Call to action prompt inviting audience engagement."
+   }
+  ],
+  "audio_timeline": [
+   {
+    "t_start": 0,
+    "t_end": 37,
+    "narration_delivery": "Clear, measured British English male voiceover with analytical inflection.",
+    "music": "Gentle, understated ambient synth and electric piano track in the background.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "low and steady",
+    "pause": "brief pause at 00:20 between opening statement and data exploration",
+    "observed": "Narrator introduces the 3 historical comebacks and the 7.4% baseline.",
+    "interpretation": "Establishes a calm, essayistic explanatory atmosphere."
+   },
+   {
+    "t_start": 37,
+    "t_end": 113,
+    "narration_delivery": "Even-paced, instructional, explaining methodology and data points precisely.",
+    "music": "Continuous subtle acoustic/electronic chords continuing underneath speech.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "constant low intensity",
+    "pause": "none",
+    "observed": "Narrator details the match dataset of 11,780 matches across 31 seasons and leading team probabilities.",
+    "interpretation": "Maintains informative focus on statistical evidence."
+   },
+   {
+    "t_start": 113,
+    "t_end": 150,
+    "narration_delivery": "Engaged and methodical, emphasising numerical contrasts like '2% sounds like nothing'.",
+    "music": "Continuous mellow background bed.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "slight vocal emphasis on extreme statistics",
+    "pause": "brief rhetorical pause before discussing the three historic 3-goal comeback games",
+    "observed": "Narrator covers half-time ties, deficits of 1 vs 2+ goals, and the home vs away split.",
+    "interpretation": "Emphasises dramatic contrasts in football odds."
+   },
+   {
+    "t_start": 150,
+    "t_end": 154,
+    "narration_delivery": "Measured, clear British accent.",
+    "music": "Muted, subtle ambient electronic pulse in background.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "Steady and analytical.",
+    "pause": "Brief pause between lines.",
+    "observed": "Speaker finishes reporting home vs away comeback numbers.",
+    "interpretation": "Direct delivery of data findings."
+   },
+   {
+    "t_start": 154,
+    "t_end": 172,
+    "narration_delivery": "Reflective, honest, conversational tone.",
+    "music": "Gentle, understated background ambient tone continues.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "Softened tone reflecting scientific humility.",
+    "pause": "Deliberate pauses between clauses.",
+    "observed": "Speaker lists factors that the raw score data cannot capture (tactics, crowds, subs).",
+    "interpretation": "Emphasises honesty and the limits of purely scoreline-based data."
+   },
+   {
+    "t_start": 172,
+    "t_end": 192,
+    "narration_delivery": "Engaged and explanatory.",
+    "music": "Low ambient rhythmic drone continuing underneath.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "Slightly elevated energy highlighting seasonal records.",
+    "pause": "none",
+    "observed": "Speaker quotes exact percentages for the last three Premier League seasons.",
+    "interpretation": "Direct numerical exposition of trend data."
+   },
+   {
+    "t_start": 192,
+    "t_end": 207,
+    "narration_delivery": "Cautionary and informative.",
+    "music": "Quiet ambient synth drone.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "Steady, advisory cadence.",
+    "pause": "Brief pause after 'not proof'.",
+    "observed": "Speaker warns that sample size is relatively small per season.",
+    "interpretation": "Guards the audience against jumping to premature conclusions."
+   },
+   {
+    "t_start": 207,
+    "t_end": 218,
+    "narration_delivery": "Crisp and definitive.",
+    "music": "Continuing subtle ambient background music.",
+    "sound_effects": "Subtle ticking/counting sound during number rise.",
+    "intensity_change": "Normal conversational volume.",
+    "pause": "none",
+    "observed": "Narrator states the win percentage for teams ahead by one goal at half-time.",
+    "interpretation": "Converts match totals into intuitive win probabilities."
+   },
+   {
+    "t_start": 218,
+    "t_end": 236,
+    "narration_delivery": "Rhythmic, punchy enumeration.",
+    "music": "Subdued ambient pad.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "Staccato delivery of distinct statistics (1 goal, 2 goals, 3 goals).",
+    "pause": "Short dramatic pauses between numbers.",
+    "observed": "Narrator breaks down exact odds of comebacks from 1, 2, and 3 goals behind.",
+    "interpretation": "Leaves the viewer with memorable, bite-sized conclusions."
+   },
+   {
+    "t_start": 236,
+    "t_end": 246,
+    "narration_delivery": "Warm, inviting closing tone.",
+    "music": "Soft ambient music slowly fades out.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "Fading toward closing silence.",
+    "pause": "Pause before the final prompt.",
+    "observed": "Narrator asks the audience for their favourite comeback and signs off.",
+    "interpretation": "Standard YouTube engagement call to action."
+   }
+  ],
+  "story_structure": [
+   {
+    "stage": "setup",
+    "t_start": 0,
+    "t_end": 37,
+    "observed": "Introduces the central puzzle: how rare are half-time comebacks in the Premier League, contrasting the legendary 3-goal turnaround with general 7.4% odds.",
+    "interpretation": "Frames viewer curiosity around statistical likelihood versus football mythology."
+   },
+   {
+    "stage": "development",
+    "t_start": 37,
+    "t_end": 56,
+    "observed": "Defines the dataset scope (11,780 matches across 31 seasons from 1995/96 to 2025/26).",
+    "interpretation": "Validates the mathematical rigor behind subsequent claims."
+   },
+   {
+    "stage": "evidence",
+    "t_start": 56,
+    "t_end": 150,
+    "observed": "Systematically breaks down scenarios: leading at half-time, tied at half-time, trailing by 1 goal, trailing by 2+ goals, the 3-goal comebacks, and home vs away comeback rates.",
+    "interpretation": "Progresses from broad baseline to granular situational variables."
+   },
+   {
+    "stage": "evidence",
+    "t_start": 150,
+    "t_end": 172,
+    "observed": "Comparison of home vs away team comeback rates followed by admission of dataset limits.",
+    "interpretation": "Contextualises the findings and establishes methodological transparency."
+   },
+   {
+    "stage": "escalation",
+    "t_start": 172,
+    "t_end": 207,
+    "observed": "Season-by-season time series analysis showing recent spikes, balanced with statistical caveats.",
+    "interpretation": "Explores whether comeback frequency is genuinely increasing or just variance."
+   },
+   {
+    "stage": "payoff",
+    "t_start": 207,
+    "t_end": 236,
+    "observed": "Synthesis of final probabilities: leading win rate and comebacks broken down by goal margin.",
+    "interpretation": "Delivers definitive answer to the video's core premise."
+   },
+   {
+    "stage": "cta",
+    "t_start": 236,
+    "t_end": 246,
+    "observed": "Question card with soccer photo prompting viewers to comment with their favourite comebacks.",
+    "interpretation": "Encourages viewer participation and community interaction."
+   }
+  ],
+  "specific_examples": [
+   {
+    "t": 12,
+    "claim": "Teams losing at half-time win only 7.4% of the time.",
+    "evidence": "On-screen text shows: '7.4% (of teams losing at half-time won: 510 of 6,931)'."
+   },
+   {
+    "t": 141,
+    "claim": "Teams two or more goals down at half-time win only 2.0% of matches.",
+    "evidence": "Bar chart shows pink bar for 'Two+ down (win)' at 2.0% and beige bar for 'Two+ down (draw)' at 4.5%."
+   },
+   {
+    "t": 204,
+    "claim": "Only three teams have won after being three goals down at half-time.",
+    "evidence": "Text card cites Tottenham 3-5 Man United (2001), Wolves 4-3 Leicester (2003), and Bournemouth 4-3 Luton (2024)."
+   },
+   {
+    "t": 172,
+    "claim": "Comebacks peaked in recent seasons",
+    "evidence": "Line graph displays seasons 21/22, 22/23, and 23/24 reaching 10.6%, 11.8%, and 9.7% respectively."
+   },
+   {
+    "t": 221,
+    "claim": "Overall comeback win rate from behind at half-time is 7.4%",
+    "evidence": "Subtext on 'possible. just rare.' screen reads 'win 7.4% \u00b7 draw 16.7% \u00b7 lose 76.0%'."
+   }
+  ],
+  "limitations": [
+   "Audio contains low ambient synth which is deliberately minimal without discernible song titles.",
+   "This segment cuts off at 02:30, so subsequent sections and overall conclusions are not observed."
+  ],
+  "production_by_segment": [
+   {
+    "segment": [
+     0,
+     150
+    ],
+    "production": {
+     "editing_rhythm": {
+      "observed": "Long, steady graphic cards lasting between 15 and 25 seconds each with subtle transitions.",
+      "estimated_cuts_per_minute": 3.6,
+      "measured": false,
+      "counted_over": "00:00 to 02:30"
+     },
+     "recurring_visual_devices": [
+      {
+       "device": "Dark green textured chalkboard background with minimalist bar charts",
+       "example_timestamps": [
+        0,
+        56,
+        130,
+        200,
+        222
+       ]
+      },
+      {
+       "device": "Plum/purple textured background for contrast milestones and text",
+       "example_timestamps": [
+        113,
+        146
+       ]
+      }
+     ],
+     "graphic_design_language": {
+      "observed": "Elegant editorial layout utilizing serif typefaces, subtle grid backgrounds, and restrained bar/pictogram charts with high colour contrast."
+     },
+     "colour": {
+      "observed": "Dark forest green, deep plum/burgundy, off-white, with accent colours of bright magenta/pink, sky blue, and muted beige."
+     },
+     "typography": {
+      "observed": "High-contrast editorial serif headers paired with clean sans-serif and italicised subtitles."
+     },
+     "visual_evidence_quality": {
+      "observed": "All charts directly attribute data source ('football-data.co.uk') and provide exact match sample sizes and date ranges in fine print.",
+      "interpretation": "High transparency enhances credibility and scientific rigor."
+     },
+     "techniques_worth_learning": [
+      {
+       "technique": "100-figure icon grid for proportion representation",
+       "example_t": 21,
+       "interpretation": "Translating percentages directly into 'out of every 100 teams' makes abstract probability immediately tangible for general viewers."
+      }
+     ]
+    }
+   },
+   {
+    "segment": [
+     150,
+     246
+    ],
+    "production": {
+     "editing_rhythm": {
+      "observed": "Deliberately slow, contemplative pace with cards lingering for 10-20 seconds to allow full comprehension.",
+      "estimated_cuts_per_minute": 4.4,
+      "measured": false,
+      "counted_over": "150s to 246s (7 shots across 96 seconds)"
+     },
+     "recurring_visual_devices": [
+      {
+       "device": "Full-frame minimalist typographic text cards with serif font and subtle texture",
+       "example_timestamps": [
+        154,
+        192,
+        218
+       ]
+      },
+      {
+       "device": "Simple 2D/3D data visualisations on solid textured backgrounds",
+       "example_timestamps": [
+        150,
+        172,
+        207
+       ]
+      }
+     ],
+     "graphic_design_language": {
+      "observed": "Editorial aesthetic characterised by classical serif typography (Didone/Bodoni style), deep rich green and cream/plum background tones, and fine line accents."
+     },
+     "colour": {
+      "observed": "Deep forest green chalkboard/paper texture, warm cream/off-white, vibrant accent magenta/pink, and deep burgundy."
+     },
+     "typography": {
+      "observed": "High-contrast Didone/modern serif headline typeface paired with clean italicised serif captions and numerals."
+     },
+     "visual_evidence_quality": {
+      "observed": "Accurate, clearly labeled statistical graphs sourced explicitly from football-data.co.uk.",
+      "interpretation": "High credibility presentation that prioritises clarity over visual clutter."
+     },
+     "techniques_worth_learning": [
+      {
+       "technique": "Admitting dataset limitations on a dedicated typographic slide to build viewer trust",
+       "example_t": 154,
+       "interpretation": "Enhances analytical credibility by explicitly setting boundaries on what data can prove."
+      },
+      {
+       "technique": "Pairing a surprising trendline with an immediate warning about small sample variance",
+       "example_t": 192,
+       "interpretation": "Prevents sensationalism in statistical journalism."
+      }
+     ]
+    }
+   }
+  ],
+  "confidence_by_segment": [
+   {
+    "segment": [
+     0,
+     150
+    ],
+    "confidence": {
+     "visual": "high",
+     "audio": "high",
+     "notes": "Clear on-screen typography and unhurried speech allow exact recording of figures and dates."
+    }
+   },
+   {
+    "segment": [
+     150,
+     246
+    ],
+    "confidence": {
+     "visual": "high",
+     "audio": "high",
+     "notes": "Full visual and textual elements clearly legible; speech is crisp and well-recorded."
+    }
+   }
+  ]
+ },
+ "raw_segments": [
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "finish_reason": "STOP",
+   "response_text": "{\n \"video\": {\n  \"title_as_shown\": \"NOT OBSERVED\",\n  \"duration_seconds_perceived\": 150,\n  \"language\": \"en\"\n },\n \"opening\": {\n  \"first_visual\": {\n   \"t\": 0,\n   \"observed\": \"A dark green chalkboard-like background with a cut-out photo of celebrating Fulham players on the left and white graphic lines drawing out to stats on the right.\"\n  },\n  \"first_spoken_line\": {\n   \"t\": 0,\n   \"quote\": \"Three times, a Premier League team has been three goals down at half-time and still won the match.\"\n  },\n  \"first_major_edit_or_transition\": {\n   \"t\": 21,\n   \"observed\": \"Crossfade to a light beige screen with an infographic grid of 100 human figure icons titled 'Losing At Half-Time: Every 100 Teams'.\"\n  },\n  \"hook_mechanism\": {\n   \"observed\": \"The narrator states the extreme rarity of recovering from three goals down (only 3 times in Premier League history) before introducing the broader bleak reality that trailing teams win only 7.4% of the time.\",\n   \"interpretation\": \"Hooks sports fans by highlighting dramatic historic comebacks before setting up an empirical investigation of comeback probabilities.\"\n  },\n  \"promise_to_viewer\": {\n   \"interpretation\": \"The video promises to quantify the exact odds of a team coming back from one, two, or three goals down at half-time and examine when hope is statistically futile.\"\n  }\n },\n \"visual_timeline\": [\n  {\n   \"t_start\": 0,\n   \"t_end\": 21,\n   \"observed\": \"Green background featuring cut-out photograph of Fulham players with animated white leader lines pointing to the number '3' and percentage '7.4%' with supporting text.\",\n   \"asset_type\": \"diagram\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Graphic lines and text elements write on and expand sequentially alongside the static player cutout.\",\n   \"on_screen_text\": \"3 times a team has won after trailing by three at half-time | 7.4% (of teams losing at half-time won: 510 of 6,931)\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"none\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Introduces the central theme using striking key figures.\"\n  },\n  {\n   \"t_start\": 21,\n   \"t_end\": 37,\n   \"observed\": \"100 stick figures arranged in a 10x10 grid on an off-white textured backdrop. Figures animate into distinct colours representing match outcomes.\",\n   \"asset_type\": \"diagram\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Icons sequentially fill with pink (7), grey (17), and blue (76) colours as text labels fade in on the right.\",\n   \"on_screen_text\": \"Losing At Half-Time: Every 100 Teams | 7 (win - 7.4%) | 17 (draw - 16.7%) | 76 (lose - 76.0%)\",\n   \"typography_colour\": \"pink, grey, blue, black\",\n   \"transition_in\": \"crossfade\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Visualises probability using a standard 100-person proportion array for intuitive comprehension.\"\n  },\n  {\n   \"t_start\": 37,\n   \"t_end\": 56,\n   \"observed\": \"Off-white slide displaying large serif typography explaining dataset size and scope.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Words 'two scores each.' write on with smooth fading text.\",\n   \"on_screen_text\": \"11,780 matches. two scores each. | the half-time score and the full-time score \u00b7 31 seasons, 1995/96 to 2025/26\",\n   \"typography_colour\": \"black, dark grey\",\n   \"transition_in\": \"fade\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Establishes dataset authority and methodology.\"\n  },\n  {\n   \"t_start\": 56,\n   \"t_end\": 113,\n   \"observed\": \"Dark green grid background with title 'Leading At Half-Time' and a three-bar chart rising up showing Win (75.9%), Draw (16.7%), Lose (7.4%).\",\n   \"asset_type\": \"chart\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Bars grow vertically from the baseline with percentage numbers appearing above them.\",\n   \"on_screen_text\": \"Leading At Half-Time | Win 75.9% | Draw 16.7% | Lose 7.4%\",\n   \"typography_colour\": \"white, pink, beige, light blue\",\n   \"transition_in\": \"crossfade\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Presents the baseline inverse metric: teams leading at the interval.\"\n  },\n  {\n   \"t_start\": 113,\n   \"t_end\": 130,\n   \"observed\": \"Dark purple background showing a photograph of a crowded soccer grandstand, with headline text above.\",\n   \"asset_type\": \"photo\",\n   \"motion\": \"static\",\n   \"motion_detail\": \"Photo appears centered with static title text and attribution caption at bottom.\",\n   \"on_screen_text\": \"Level At Half-Time: 31 \u00b7 37 \u00b7 31\",\n   \"typography_colour\": \"white, grey\",\n   \"transition_in\": \"crossfade\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Displays outcome distribution when the score is tied at half-time.\"\n  },\n  {\n   \"t_start\": 130,\n   \"t_end\": 146,\n   \"observed\": \"Dark green background titled 'How Far Behind?' with four vertical bars comparing win/draw rates for 'One down' versus 'Two+ down'.\",\n   \"asset_type\": \"chart\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Bars animate upward in sequence showing 9.4% (win), 21.4% (draw), 2.0% (win), and 4.5% (draw).\",\n   \"on_screen_text\": \"How Far Behind? | One down (win) 9.4% | One down (draw) 21.4% | Two+ down (win) 2.0% | Two+ down (draw) 4.5%\",\n   \"typography_colour\": \"white, pink, beige\",\n   \"transition_in\": \"crossfade\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Illustrates the steep cliff in comeback probability when falling two or more goals behind.\"\n  },\n  {\n   \"t_start\": 146,\n   \"t_end\": 200,\n   \"observed\": \"Dark purple textured screen centered on a large white number '39', which flips from 36 to 39, with explanatory subtitle below.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Number numeral animates/ticks from 36 up to 39.\",\n   \"on_screen_text\": \"39 | (wins from two or more goals down at half-time, in 1,946 attempts)\",\n   \"typography_colour\": \"white, light grey\",\n   \"transition_in\": \"crossfade\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Emphasises the absolute tally of comebacks from a deficit of 2+ goals.\"\n  },\n  {\n   \"t_start\": 200,\n   \"t_end\": 222,\n   \"observed\": \"Dark green background displaying serif title 'three goals down. three comebacks.' with match details listed beneath.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"static\",\n   \"motion_detail\": \"Text card fades in cleanly.\",\n   \"on_screen_text\": \"three goals down. three comebacks. | Tottenham 3-5 Man United, 29 Sep 2001 \u00b7 Wolves 4-3 Leicester, 25 Oct 2003 \u00b7 Bournemouth 4-3 Luton, 13 Mar 2024 \u00b7 half-time 3-0, 0-3 and 0-3\",\n   \"typography_colour\": \"white, pale green\",\n   \"transition_in\": \"crossfade\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Documents the three specific historic matches meeting the 3-goal deficit comeback criteria.\"\n  },\n  {\n   \"t_start\": 222,\n   \"t_end\": 150,\n   \"observed\": \"Green background with title 'Behind At Half-Time: Home Or Away?' and a comparison bar chart between home team (10.2%) and away team (5.4%).\",\n   \"asset_type\": \"chart\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Pink and blue bars rise vertically from baseline.\",\n   \"on_screen_text\": \"Behind At Half-Time: Home Or Away? | Home team 10.2% | Away team 5.4%\",\n   \"typography_colour\": \"white, pink, blue\",\n   \"transition_in\": \"crossfade\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Analyses home field advantage in mounting a second-half turnaround.\"\n  }\n ],\n \"audio_timeline\": [\n  {\n   \"t_start\": 0,\n   \"t_end\": 37,\n   \"narration_delivery\": \"Clear, measured British English male voiceover with analytical inflection.\",\n   \"music\": \"Gentle, understated ambient synth and electric piano track in the background.\",\n   \"sound_effects\": \"NOT OBSERVED\",\n   \"intensity_change\": \"low and steady\",\n   \"pause\": \"brief pause at 00:20 between opening statement and data exploration\",\n   \"observed\": \"Narrator introduces the 3 historical comebacks and the 7.4% baseline.\",\n   \"interpretation\": \"Establishes a calm, essayistic explanatory atmosphere.\"\n  },\n  {\n   \"t_start\": 37,\n   \"t_end\": 113,\n   \"narration_delivery\": \"Even-paced, instructional, explaining methodology and data points precisely.\",\n   \"music\": \"Continuous subtle acoustic/electronic chords continuing underneath speech.\",\n   \"sound_effects\": \"NOT OBSERVED\",\n   \"intensity_change\": \"constant low intensity\",\n   \"pause\": \"none\",\n   \"observed\": \"Narrator details the match dataset of 11,780 matches across 31 seasons and leading team probabilities.\",\n   \"interpretation\": \"Maintains informative focus on statistical evidence.\"\n  },\n  {\n   \"t_start\": 113,\n   \"t_end\": 150,\n   \"narration_delivery\": \"Engaged and methodical, emphasising numerical contrasts like '2% sounds like nothing'.\",\n   \"music\": \"Continuous mellow background bed.\",\n   \"sound_effects\": \"NOT OBSERVED\",\n   \"intensity_change\": \"slight vocal emphasis on extreme statistics\",\n   \"pause\": \"brief rhetorical pause before discussing the three historic 3-goal comeback games\",\n   \"observed\": \"Narrator covers half-time ties, deficits of 1 vs 2+ goals, and the home vs away split.\",\n   \"interpretation\": \"Emphasises dramatic contrasts in football odds.\"\n  }\n ],\n \"story_structure\": [\n  {\n   \"stage\": \"setup\",\n   \"t_start\": 0,\n   \"t_end\": 37,\n   \"observed\": \"Introduces the central puzzle: how rare are half-time comebacks in the Premier League, contrasting the legendary 3-goal turnaround with general 7.4% odds.\",\n   \"interpretation\": \"Frames viewer curiosity around statistical likelihood versus football mythology.\"\n  },\n  {\n   \"stage\": \"development\",\n   \"t_start\": 37,\n   \"t_end\": 56,\n   \"observed\": \"Defines the dataset scope (11,780 matches across 31 seasons from 1995/96 to 2025/26).\",\n   \"interpretation\": \"Validates the mathematical rigor behind subsequent claims.\"\n  },\n  {\n   \"stage\": \"evidence\",\n   \"t_start\": 56,\n   \"t_end\": 150,\n   \"observed\": \"Systematically breaks down scenarios: leading at half-time, tied at half-time, trailing by 1 goal, trailing by 2+ goals, the 3-goal comebacks, and home vs away comeback rates.\",\n   \"interpretation\": \"Progresses from broad baseline to granular situational variables.\"\n  }\n ],\n \"production\": {\n  \"editing_rhythm\": {\n   \"observed\": \"Long, steady graphic cards lasting between 15 and 25 seconds each with subtle transitions.\",\n   \"estimated_cuts_per_minute\": 3.6,\n   \"measured\": false,\n   \"counted_over\": \"00:00 to 02:30\"\n  },\n  \"recurring_visual_devices\": [\n   {\n    \"device\": \"Dark green textured chalkboard background with minimalist bar charts\",\n    \"example_timestamps\": [\n     0,\n     56,\n     130,\n     200,\n     222\n    ]\n   },\n   {\n    \"device\": \"Plum/purple textured background for contrast milestones and text\",\n    \"example_timestamps\": [\n     113,\n     146\n    ]\n   }\n  ],\n  \"graphic_design_language\": {\n   \"observed\": \"Elegant editorial layout utilizing serif typefaces, subtle grid backgrounds, and restrained bar/pictogram charts with high colour contrast.\"\n  },\n  \"colour\": {\n   \"observed\": \"Dark forest green, deep plum/burgundy, off-white, with accent colours of bright magenta/pink, sky blue, and muted beige.\"\n  },\n  \"typography\": {\n   \"observed\": \"High-contrast editorial serif headers paired with clean sans-serif and italicised subtitles.\"\n  },\n  \"visual_evidence_quality\": {\n   \"observed\": \"All charts directly attribute data source ('football-data.co.uk') and provide exact match sample sizes and date ranges in fine print.\",\n   \"interpretation\": \"High transparency enhances credibility and scientific rigor.\"\n  },\n  \"techniques_worth_learning\": [\n   {\n    \"technique\": \"100-figure icon grid for proportion representation\",\n    \"example_t\": 21,\n    \"interpretation\": \"Translating percentages directly into 'out of every 100 teams' makes abstract probability immediately tangible for general viewers.\"\n   }\n  ]\n },\n \"ending\": null,\n \"specific_examples\": [\n  {\n   \"t\": 12,\n   \"claim\": \"Teams losing at half-time win only 7.4% of the time.\",\n   \"evidence\": \"On-screen text shows: '7.4% (of teams losing at half-time won: 510 of 6,931)'.\"\n  },\n  {\n   \"t\": 141,\n   \"claim\": \"Teams two or more goals down at half-time win only 2.0% of matches.\",\n   \"evidence\": \"Bar chart shows pink bar for 'Two+ down (win)' at 2.0% and beige bar for 'Two+ down (draw)' at 4.5%.\"\n  },\n  {\n   \"t\": 204,\n   \"claim\": \"Only three teams have won after being three goals down at half-time.\",\n   \"evidence\": \"Text card cites Tottenham 3-5 Man United (2001), Wolves 4-3 Leicester (2003), and Bournemouth 4-3 Luton (2024).\"\n  }\n ],\n \"limitations\": [\n  \"This segment cuts off at 02:30, so subsequent sections and overall conclusions are not observed.\"\n ],\n \"confidence\": {\n  \"visual\": \"high\",\n  \"audio\": \"high\",\n  \"notes\": \"Clear on-screen typography and unhurried speech allow exact recording of figures and dates.\"\n }\n}"
+  },
+  {
+   "seg": [
+    150,
+    246
+   ],
+   "model": "gemini-3.8-flash",
+   "finish_reason": "STOP",
+   "response_text": "{\n \"video\": {\n  \"title_as_shown\": \"NOT OBSERVED\",\n  \"duration_seconds_perceived\": 96,\n  \"language\": \"English\"\n },\n \"opening\": null,\n \"visual_timeline\": [\n  {\"t_start\": 150, \"t_end\": 154, \"observed\": \"3D bar chart showing percentage of comebacks when behind at half-time: Home team 10.2% (magenta bar), Away team 5.4% (blue bar) against green background.\", \"asset_type\": \"chart\", \"motion\": \"static\", \"motion_detail\": \"Static display of bar chart with percentage labels.\", \"on_screen_text\": \"Behind At Half-Time: Home Or Away?\\n10.2% Home team (1,780 teams)\\n5.4% Away team (1,470 teams)\", \"typography_colour\": \"White title, magenta and blue bar values\", \"transition_in\": \"none\", \"narration_relation\": \"Illustrates the spoken statistic comparing home vs away comeback rates.\", \"interpretation\": \"Reinforces home field advantage in comeback potential.\"},\n  {\"t_start\": 154, \"t_end\": 172, \"observed\": \"Beige text card stating 'why? our data cannot say.' followed by fine print explaining limitations.\", \"asset_type\": \"text_card\", \"motion\": \"static\", \"motion_detail\": \"Static minimalist text screen with slight focus/texture.\", \"on_screen_text\": \"why? our data cannot say.\\nscores only: no minutes, no shots, no substitutions\", \"typography_colour\": \"Black / dark brown on beige background\", \"transition_in\": \"cut\", \"narration_relation\": \"Directly matches spoken commentary conceding the data's explanatory limits.\", \"interpretation\": \"Transparently communicates data boundaries and methodology constraints.\"},\n  {\"t_start\": 172, \"t_end\": 192, \"observed\": \"Line graph showing comeback rates season by season from 1995/96 to 2023/24, with pink glowing line drawing across timeline.\", \"asset_type\": \"chart\", \"motion\": \"animated\", \"motion_detail\": \"Pink line graph draws dynamically across horizontal axis from left to right.\", \"on_screen_text\": \"Comebacks, Season By Season\\n30%\\n20%\\n10%\\nlosing teams that won\\n0%\\n95/96 99/00 03/04 07/08 11/12 15/16 19/20 23/24\\nSEASON\", \"typography_colour\": \"Dark serif font, pink glowing line and text\", \"transition_in\": \"cut\", \"narration_relation\": \"Corresponds to voiceover detailing seasonal trends and recent spike in comeback rates.\", \"interpretation\": \"Shows recent upward anomaly in comebacks across historical Premier League seasons.\"},\n  {\"t_start\": 192, \"t_end\": 207, \"observed\": \"Dark green screen displaying 'worth watching. not proof.' with subtitle beneath.\", \"asset_type\": \"text_card\", \"motion\": \"static\", \"motion_detail\": \"Static centered typographic card with subtle background grid texture.\", \"on_screen_text\": \"worth watching. not proof.\\nabout 220 teams trail at half-time each season; a small sample moves a lot\", \"typography_colour\": \"White serif text on dark green textured background\", \"transition_in\": \"cut\", \"narration_relation\": \"Directly aligns with narration cautioning against over-interpreting small sample sizes.\", \"interpretation\": \"Statistical caveats presented prominently to maintain analytical integrity.\"},\n  {\"t_start\": 207, \"t_end\": 218, \"observed\": \"Animated percentage counter rapidly scrolling up from 29.4% through 68.5% and settling on 69.0%, with clarifying subtext below.\", \"asset_type\": \"animation\", \"motion\": \"animated\", \"motion_detail\": \"Numbers tick up smoothly and stop at 69.0%.\", \"on_screen_text\": \"69.0%\\n(of teams one goal up at half-time won - 4,985 teams)\", \"typography_colour\": \"White serif text on dark green textured background\", \"transition_in\": \"cut\", \"narration_relation\": \"Mirrors spoken explanation of win rate for teams leading by one goal at half-time.\", \"interpretation\": \"Visualises win probability for the leading team.\"},\n  {\"t_start\": 218, \"t_end\": 236, \"observed\": \"Text card stating 'possible. just rare.' with breakdown of outcomes when behind at half-time.\", \"asset_type\": \"text_card\", \"motion\": \"static\", \"motion_detail\": \"Static title with small statistical details underneath.\", \"on_screen_text\": \"possible. just rare.\\nbehind at half-time: win 7.4% \u00b7 draw 16.7% \u00b7 lose 76.0%\", \"typography_colour\": \"White serif font on dark green textured background\", \"transition_in\": \"cut\", \"narration_relation\": \"Accompanies narration listing probability of winning from 1, 2, and 3 goals down.\", \"interpretation\": \"Provides overall contextual summary of comeback probabilities.\"},\n  {\"t_start\": 236, \"t_end\": 246, \"observed\": \"Plum/burgundy colored screen with centered photograph of West Ham United players on the pitch, title question above, and attribution below.\", \"asset_type\": \"photo\", \"motion\": \"static\", \"motion_detail\": \"Static photograph within a bordered card frame on maroon background.\", \"on_screen_text\": \"The Best Comeback You Have Seen?\\nEgghead06, CC BY 4.0, via Wikimedia Commons - West Ham United, 7 May 2023\", \"typography_colour\": \"White serif heading, faint attribution line below photo\", \"transition_in\": \"cut\", \"narration_relation\": \"Narrator asks the audience what the best comeback they have seen is and prompts comments.\", \"interpretation\": \"Call to action prompt inviting audience engagement.\"}\n ],\n \"audio_timeline\": [\n  {\"t_start\": 150, \"t_end\": 154, \"narration_delivery\": \"Measured, clear British accent.\", \"music\": \"Muted, subtle ambient electronic pulse in background.\", \"sound_effects\": \"NOT OBSERVED\", \"intensity_change\": \"Steady and analytical.\", \"pause\": \"Brief pause between lines.\", \"observed\": \"Speaker finishes reporting home vs away comeback numbers.\", \"interpretation\": \"Direct delivery of data findings.\"},\n  {\"t_start\": 154, \"t_end\": 172, \"narration_delivery\": \"Reflective, honest, conversational tone.\", \"music\": \"Gentle, understated background ambient tone continues.\", \"sound_effects\": \"NOT OBSERVED\", \"intensity_change\": \"Softened tone reflecting scientific humility.\", \"pause\": \"Deliberate pauses between clauses.\", \"observed\": \"Speaker lists factors that the raw score data cannot capture (tactics, crowds, subs).\", \"interpretation\": \"Emphasises honesty and the limits of purely scoreline-based data.\"},\n  {\"t_start\": 172, \"t_end\": 192, \"narration_delivery\": \"Engaged and explanatory.\", \"music\": \"Low ambient rhythmic drone continuing underneath.\", \"sound_effects\": \"NOT OBSERVED\", \"intensity_change\": \"Slightly elevated energy highlighting seasonal records.\", \"pause\": \"none\", \"observed\": \"Speaker quotes exact percentages for the last three Premier League seasons.\", \"interpretation\": \"Direct numerical exposition of trend data.\"},\n  {\"t_start\": 192, \"t_end\": 207, \"narration_delivery\": \"Cautionary and informative.\", \"music\": \"Quiet ambient synth drone.\", \"sound_effects\": \"NOT OBSERVED\", \"intensity_change\": \"Steady, advisory cadence.\", \"pause\": \"Brief pause after 'not proof'.\", \"observed\": \"Speaker warns that sample size is relatively small per season.\", \"interpretation\": \"Guards the audience against jumping to premature conclusions.\"},\n  {\"t_start\": 207, \"t_end\": 218, \"narration_delivery\": \"Crisp and definitive.\", \"music\": \"Continuing subtle ambient background music.\", \"sound_effects\": \"Subtle ticking/counting sound during number rise.\", \"intensity_change\": \"Normal conversational volume.\", \"pause\": \"none\", \"observed\": \"Narrator states the win percentage for teams ahead by one goal at half-time.\", \"interpretation\": \"Converts match totals into intuitive win probabilities.\"},\n  {\"t_start\": 218, \"t_end\": 236, \"narration_delivery\": \"Rhythmic, punchy enumeration.\", \"music\": \"Subdued ambient pad.\", \"sound_effects\": \"NOT OBSERVED\", \"intensity_change\": \"Staccato delivery of distinct statistics (1 goal, 2 goals, 3 goals).\", \"pause\": \"Short dramatic pauses between numbers.\", \"observed\": \"Narrator breaks down exact odds of comebacks from 1, 2, and 3 goals behind.\", \"interpretation\": \"Leaves the viewer with memorable, bite-sized conclusions.\"},\n  {\"t_start\": 236, \"t_end\": 246, \"narration_delivery\": \"Warm, inviting closing tone.\", \"music\": \"Soft ambient music slowly fades out.\", \"sound_effects\": \"NOT OBSERVED\", \"intensity_change\": \"Fading toward closing silence.\", \"pause\": \"Pause before the final prompt.\", \"observed\": \"Narrator asks the audience for their favourite comeback and signs off.\", \"interpretation\": \"Standard YouTube engagement call to action.\"}\n ],\n \"story_structure\": [\n  {\"stage\": \"evidence\", \"t_start\": 150, \"t_end\": 172, \"observed\": \"Comparison of home vs away team comeback rates followed by admission of dataset limits.\", \"interpretation\": \"Contextualises the findings and establishes methodological transparency.\"},\n  {\"stage\": \"escalation\", \"t_start\": 172, \"t_end\": 207, \"observed\": \"Season-by-season time series analysis showing recent spikes, balanced with statistical caveats.\", \"interpretation\": \"Explores whether comeback frequency is genuinely increasing or just variance.\"},\n  {\"stage\": \"payoff\", \"t_start\": 207, \"t_end\": 236, \"observed\": \"Synthesis of final probabilities: leading win rate and comebacks broken down by goal margin.\", \"interpretation\": \"Delivers definitive answer to the video's core premise.\"},\n  {\"stage\": \"cta\", \"t_start\": 236, \"t_end\": 246, \"observed\": \"Question card with soccer photo prompting viewers to comment with their favourite comebacks.\", \"interpretation\": \"Encourages viewer participation and community interaction.\"}\n ],\n \"production\": {\n  \"editing_rhythm\": {\n   \"observed\": \"Deliberately slow, contemplative pace with cards lingering for 10-20 seconds to allow full comprehension.\",\n   \"estimated_cuts_per_minute\": 4.4,\n   \"measured\": false,\n   \"counted_over\": \"150s to 246s (7 shots across 96 seconds)\"\n  },\n  \"recurring_visual_devices\": [\n   {\"device\": \"Full-frame minimalist typographic text cards with serif font and subtle texture\", \"example_timestamps\": [154, 192, 218]},\n   {\"device\": \"Simple 2D/3D data visualisations on solid textured backgrounds\", \"example_timestamps\": [150, 172, 207]}\n  ],\n  \"graphic_design_language\": {\n   \"observed\": \"Editorial aesthetic characterised by classical serif typography (Didone/Bodoni style), deep rich green and cream/plum background tones, and fine line accents.\"\n  },\n  \"colour\": {\n   \"observed\": \"Deep forest green chalkboard/paper texture, warm cream/off-white, vibrant accent magenta/pink, and deep burgundy.\"\n  },\n  \"typography\": {\n   \"observed\": \"High-contrast Didone/modern serif headline typeface paired with clean italicised serif captions and numerals.\"\n  },\n  \"visual_evidence_quality\": {\n   \"observed\": \"Accurate, clearly labeled statistical graphs sourced explicitly from football-data.co.uk.\",\n   \"interpretation\": \"High credibility presentation that prioritises clarity over visual clutter.\"\n  },\n  \"techniques_worth_learning\": [\n   {\"technique\": \"Admitting dataset limitations on a dedicated typographic slide to build viewer trust\", \"example_t\": 154, \"interpretation\": \"Enhances analytical credibility by explicitly setting boundaries on what data can prove.\"},\n   {\"technique\": \"Pairing a surprising trendline with an immediate warning about small sample variance\", \"example_t\": 192, \"interpretation\": \"Prevents sensationalism in statistical journalism.\"}\n  ]\n },\n \"ending\": {\n  \"final_visual\": {\"t\": 246, \"observed\": \"Plum background graphic card with photo of West Ham United players and prompt 'The Best Comeback You Have Seen?'\"},\n  \"final_spoken_line\": {\"t\": 243, \"quote\": \"Tell us in the comments.\"},\n  \"cta\": {\"t\": 243, \"observed\": \"Spoken line 'Tell us in the comments.' combined with on-screen question 'The Best Comeback You Have Seen?'\"}\n },\n \"specific_examples\": [\n  {\"t\": 172, \"claim\": \"Comebacks peaked in recent seasons\", \"evidence\": \"Line graph displays seasons 21/22, 22/23, and 23/24 reaching 10.6%, 11.8%, and 9.7% respectively.\"},\n  {\"t\": 221, \"claim\": \"Overall comeback win rate from behind at half-time is 7.4%\", \"evidence\": \"Subtext on 'possible. just rare.' screen reads 'win 7.4% \u00b7 draw 16.7% \u00b7 lose 76.0%'.\"}\n ],\n \"limitations\": [\n  \"Audio contains low ambient synth which is deliberately minimal without discernible song titles.\"\n ],\n \"confidence\": {\n  \"visual\": \"high\",\n  \"audio\": \"high\",\n  \"notes\": \"Full visual and textual elements clearly legible; speech is crisp and well-recorded.\"\n }\n}"
+  }
+ ]
+}

@@ -1,0 +1,368 @@
+{
+ "video_id": "R9YQLFqYfHA",
+ "url": "https://www.youtube.com/watch?v=R9YQLFqYfHA",
+ "channel_key": "hidden-past",
+ "reference_channel": "OURS (published)",
+ "role": "ours",
+ "media_resolution": "default",
+ "duration_seconds": 52,
+ "analysed_windows": [
+  [
+   0,
+   53
+  ]
+ ],
+ "not_analysed": null,
+ "segment_seconds": null,
+ "analysis_date": "2026-12-13",
+ "label": "AI VIDEO+AUDIO ANALYSIS (Gemini); not human viewing or listening",
+ "attempts": [
+  {
+   "seg": null,
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 200,
+   "seconds": 112.7,
+   "error": ""
+  }
+ ],
+ "status": "OK",
+ "model": "gemini-3.8-flash",
+ "usage_by_request": [
+  {
+   "promptTokenCount": 5565,
+   "candidatesTokenCount": 3630,
+   "totalTokenCount": 9898,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 837
+    },
+    {
+     "modality": "VIDEO",
+     "tokenCount": 4728
+    }
+   ],
+   "thoughtsTokenCount": 703,
+   "serviceTier": "standard"
+  }
+ ],
+ "usage_total_tokens": 9898,
+ "usage_video_tokens": 4728,
+ "analysis": {
+  "video": {
+   "title_as_shown": "NOT OBSERVED",
+   "duration_seconds_perceived": 52,
+   "language": "en"
+  },
+  "opening": {
+   "first_visual": {
+    "t": 0,
+    "observed": "A vertical shot of a modern dental/medical exam room with clinical equipment, overlaid with a spinning number counter inside an oval graphic and bottom subtitle text."
+   },
+   "first_spoken_line": {
+    "t": 0,
+    "quote": "Scientists analyzed teeth from 152 people to uncover a hidden history."
+   },
+   "first_major_edit_or_transition": {
+    "t": 6,
+    "observed": "Cut from the modern dental clinic shot to an archival sketch of a pier and harbor."
+   },
+   "hook_mechanism": {
+    "observed": "Rapidly rolling digital number counter stopping at 152 combined with the intriguing opening sentence about uncovering hidden history from teeth.",
+    "interpretation": "Draws curiosity by pairing a forensic scientific hook with dramatic historical discovery."
+   },
+   "promise_to_viewer": {
+    "interpretation": "The video promises to reveal the untold origins and historical truth about enslaved people uncovered through forensic dental science."
+   }
+  },
+  "visual_timeline": [
+   {
+    "t_start": 0,
+    "t_end": 6,
+    "observed": "Modern dental examination room with a dental light arm. A circular/oval animated counter counts rapidly up to 152.",
+    "asset_type": "footage",
+    "motion": "static",
+    "motion_detail": "Static clinical room view with animated number rolling up from 142 to 152.",
+    "on_screen_text": "152\nSource: science.org\nScientists analyzed teeth from 152 people to uncover a hidden history.",
+    "typography_colour": "white with yellow highlight",
+    "transition_in": "none",
+    "narration_relation": "direct",
+    "interpretation": "Introduces the scientific sample size analyzed in the study."
+   },
+   {
+    "t_start": 6,
+    "t_end": 13,
+    "observed": "Historical sepia drawing/sketch of a harbor pier titled 'HELENA ISLAND, PORT ROYAL'. A counter rolls up to 450.",
+    "asset_type": "archival_photo",
+    "motion": "camera_move",
+    "motion_detail": "Slow zoom out on archival sketch while number rolls from 278 to 450.",
+    "on_screen_text": "450\nSource: smithsonianmag.com\nThe British Royal Navy brought 450 intercepted slave ships to St. Helena.",
+    "typography_colour": "white with yellow highlight",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Illustrates the maritime interception operations conducted by the Royal Navy."
+   },
+   {
+    "t_start": 13,
+    "t_end": 20,
+    "observed": "Monochrome/muted photo of an overgrown cemetery with white gravestones. Animated counter counts up to 27,000.",
+    "asset_type": "photo",
+    "motion": "camera_move",
+    "motion_detail": "Slow zoom in on gravestones with number rolling from 25,760 to 27,000.",
+    "on_screen_text": "27,000\nSource: nature.com\nNearly 27,000 liberated Africans arrived there, but 8,000 died soon after.",
+    "typography_colour": "white with yellow highlight",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Depicts the mass mortality and final resting place of thousands of liberated Africans."
+   },
+   {
+    "t_start": 20,
+    "t_end": 24,
+    "observed": "Close-up photograph of an archaeological excavation trench showing skeletal remains, bones, and paper notes.",
+    "asset_type": "photo",
+    "motion": "camera_move",
+    "motion_detail": "Gentle slow pan/drift across archaeological skeletal remains.",
+    "on_screen_text": "What did their remains reveal about their lost homes?",
+    "typography_colour": "white with yellow highlight",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Shifts focus to the tangible bioarchaeological evidence and the central research question."
+   },
+   {
+    "t_start": 24,
+    "t_end": 31,
+    "observed": "Historical archival sketch of a steam tugboat and pier labeled 'PORT ROYAL HARBOR S.C.'.",
+    "asset_type": "archival_photo",
+    "motion": "camera_move",
+    "motion_detail": "Slow pan across sketch.",
+    "on_screen_text": "But scientists couldn't prove their origins until testing tooth enamel from the St. Helena burials.",
+    "typography_colour": "white with yellow highlight",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Emphasizes the historical difficulty in establishing geographical origins without modern chemical testing."
+   },
+   {
+    "t_start": 31,
+    "t_end": 37,
+    "observed": "Modern laboratory scientific instrumentation (spectrometer). Animated counter rolls up to 193.",
+    "asset_type": "photo",
+    "motion": "static",
+    "motion_detail": "Static view of mass spectrometer laboratory machine with number counting from 192 to 193.",
+    "on_screen_text": "193\nResearchers at the Globe Institute performed 193 strontium isotope measurements.",
+    "typography_colour": "white with yellow highlight",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Shows the high-tech analytical method (strontium isotope analysis) used by researchers."
+   },
+   {
+    "t_start": 37,
+    "t_end": 44,
+    "observed": "Vintage natural history illustration of two African antelopes/gazelles. Counter rolls from 67 to 152.",
+    "asset_type": "archival_photo",
+    "motion": "camera_move",
+    "motion_detail": "Subtle zoom on the wildlife illustration while counter updates.",
+    "on_screen_text": "152\nSource: science.org\nThese tests confirmed all 152 individuals grew up in sub-Saharan Africa.",
+    "typography_colour": "white with yellow highlight",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Visually references the African homeland where all tested individuals originated."
+   },
+   {
+    "t_start": 44,
+    "t_end": 52,
+    "observed": "High-angle exterior view of a modern university research building with a 'SCIENCE' sign on the lawn.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Slow forward aerial/high-angle drift toward the university building.",
+    "on_screen_text": "Researchers at the University of Copenhagen and UC Santa Cruz published these findings in Science.",
+    "typography_colour": "white with yellow highlight",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Credits the academic institutions responsible for the published study."
+   }
+  ],
+  "audio_timeline": [
+   {
+    "t_start": 0,
+    "t_end": 13,
+    "narration_delivery": "Clear, deliberate, British male voiceover with measured cadence.",
+    "music": "Low ambient synth drone and subtle melancholic pads in the background.",
+    "sound_effects": "Rapid digital mechanical clicker/ticker sound accompanying the spinning numbers.",
+    "intensity_change": "Steady and informative.",
+    "pause": "none",
+    "observed": "Narration introduces the 152 individuals' teeth analyzed and the 450 intercepted ships brought to St. Helena.",
+    "interpretation": "Establishes a serious, documentary tone appropriate for the solemn historical subject."
+   },
+   {
+    "t_start": 13,
+    "t_end": 25,
+    "narration_delivery": "Somber, empathetic delivery recounting the high death toll and asking the core question.",
+    "music": "Somber atmospheric synth chord sustained.",
+    "sound_effects": "Rapid ticking SFX during counter up to 27,000.",
+    "intensity_change": "Dips into a reflective, solemn tone.",
+    "pause": "Brief pause between sentences around 20s.",
+    "observed": "Speaker relates the 27,000 arrivals and 8,000 deaths, then poses what remains revealed.",
+    "interpretation": "Highlights the human tragedy of the transatlantic slave trade and liberation aftermath."
+   },
+   {
+    "t_start": 25,
+    "t_end": 52,
+    "narration_delivery": "Authoritative, scientific explanatory tone resolving the research findings.",
+    "music": "Soft ambient electronic background track continues quietly beneath speech.",
+    "sound_effects": "Clicking ticker sound during counter increments at 32s and 38s.",
+    "intensity_change": "Resolves clearly and calmly.",
+    "pause": "Natural short pauses between clauses.",
+    "observed": "Speaker describes strontium isotope analysis, confirmation of sub-Saharan Africa origins, and publication in Science.",
+    "interpretation": "Concludes with scientific validation and publication closure."
+   }
+  ],
+  "story_structure": [
+   {
+    "stage": "setup",
+    "t_start": 0,
+    "t_end": 6,
+    "observed": "Introduction of 152 analyzed individuals' teeth to uncover hidden history.",
+    "interpretation": "Hooks the audience with a concrete dataset and mystery."
+   },
+   {
+    "stage": "development",
+    "t_start": 6,
+    "t_end": 20,
+    "observed": "Historical background on British Royal Navy bringing intercepted slave ships to St. Helena and the 8,000 deaths among arrivals.",
+    "interpretation": "Provides the historical context and human stakes."
+   },
+   {
+    "stage": "escalation",
+    "t_start": 20,
+    "t_end": 31,
+    "observed": "Questioning what skeletal remains revealed and noting origins could not be proven without testing tooth enamel.",
+    "interpretation": "Identifies the historical gap in knowledge that scientific testing aimed to bridge."
+   },
+   {
+    "stage": "evidence",
+    "t_start": 31,
+    "t_end": 44,
+    "observed": "Performance of 193 strontium isotope measurements confirming sub-Saharan African origins for all 152 individuals.",
+    "interpretation": "Delivers the forensic scientific answer."
+   },
+   {
+    "stage": "payoff",
+    "t_start": 44,
+    "t_end": 52,
+    "observed": "Announcement of the collaborative publication by University of Copenhagen and UC Santa Cruz in Science.",
+    "interpretation": "Validates the discovery through formal academic publication."
+   }
+  ],
+  "production": {
+   "editing_rhythm": {
+    "observed": "Measured pacing with 7 cuts across 52 seconds, each scene lasting roughly 5 to 8 seconds.",
+    "estimated_cuts_per_minute": 8,
+    "measured": false,
+    "counted_over": "00:00 to 00:52"
+   },
+   "recurring_visual_devices": [
+    {
+     "device": "Animated rolling number counter enclosed in an oval ring",
+     "example_timestamps": [
+      1,
+      8,
+      15,
+      33,
+      39
+     ]
+    },
+    {
+     "device": "Source citation text beneath counter",
+     "example_timestamps": [
+      2,
+      9,
+      16,
+      40
+     ]
+    },
+    {
+     "device": "Orange framing corner brackets",
+     "example_timestamps": [
+      21,
+      25,
+      45
+     ]
+    },
+    {
+     "device": "Dynamic kinetic subtitles with yellow highlighted active words",
+     "example_timestamps": [
+      3,
+      10,
+      18,
+      28,
+      42,
+      49
+     ]
+    }
+   ],
+   "graphic_design_language": {
+    "observed": "Minimalist documentary graphics using thin orange geometric framing accents, white bold counters in thin rounded ovals, and bottom-aligned captions with warm golden/yellow word tracking."
+   },
+   "colour": {
+    "observed": "Muted, desaturated vintage tones (sepia, gray, washed-out green) contrasted with bright white typography and subtle orange accents."
+   },
+   "typography": {
+    "observed": "Modern bold sans-serif font for central numbers and clean serif/sans-serif hybrid for captions."
+   },
+   "visual_evidence_quality": {
+    "observed": "Mix of authentic historical sketches, cemetery photography, excavated bone documentation, and modern laboratory imagery.",
+    "interpretation": "Grounds historical narrative in scientific documentation and historical archives."
+   },
+   "techniques_worth_learning": [
+    {
+     "technique": "Data counter animation paired with ticking audio",
+     "example_t": 1,
+     "interpretation": "Keeps viewer retention high by providing continuous micro-motion on otherwise static imagery."
+    }
+   ]
+  },
+  "ending": {
+   "final_visual": {
+    "t": 51,
+    "observed": "Exterior view of university building campus with street in foreground and text crediting publication in Science."
+   },
+   "final_spoken_line": {
+    "t": 48,
+    "quote": "Researchers at the University of Copenhagen and UC Santa Cruz published these findings in Science."
+   },
+   "cta": "none"
+  },
+  "specific_examples": [
+   {
+    "t": 1,
+    "claim": "152 people's teeth were analyzed.",
+    "evidence": "On-screen counter displays '152' with citation 'Source: science.org'."
+   },
+   {
+    "t": 8,
+    "claim": "The British Royal Navy brought 450 intercepted slave ships to St. Helena.",
+    "evidence": "On-screen counter displays '450' with citation 'Source: smithsonianmag.com'."
+   },
+   {
+    "t": 15,
+    "claim": "Nearly 27,000 liberated Africans arrived and 8,000 died soon after.",
+    "evidence": "Counter reaches '27,000' with citation 'Source: nature.com'."
+   },
+   {
+    "t": 33,
+    "claim": "193 strontium isotope measurements were performed.",
+    "evidence": "Counter reaches '193' showing laboratory mass spectrometer equipment."
+   }
+  ],
+  "limitations": [
+   "No explicit visual title card shown.",
+   "Video ends abruptly without a specific call to action."
+  ],
+  "confidence": {
+   "visual": "high",
+   "audio": "high",
+   "notes": "Direct observation of all textual overlays, voiceover audio, and visual cuts."
+  }
+ }
+}

@@ -1,0 +1,873 @@
+{
+ "video_id": "pSwCdO8ob7A",
+ "url": "https://www.youtube.com/watch?v=pSwCdO8ob7A",
+ "channel_key": "hidden-past",
+ "reference_channel": "OURS (published)",
+ "role": "ours",
+ "media_resolution": "default",
+ "duration_seconds": 341,
+ "analysed_windows": [
+  [
+   0,
+   342
+  ]
+ ],
+ "not_analysed": null,
+ "segment_seconds": 150,
+ "analysis_date": "2026-12-13",
+ "label": "AI VIDEO+AUDIO ANALYSIS (Gemini); not human viewing or listening",
+ "attempts": [
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 200,
+   "seconds": 109.7,
+   "error": ""
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 200,
+   "seconds": 89.7,
+   "error": ""
+  },
+  {
+   "seg": [
+    300,
+    342
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 503,
+   "seconds": 3.4,
+   "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+  },
+  {
+   "seg": [
+    300,
+    342
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 503,
+   "seconds": 2.8,
+   "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+  },
+  {
+   "seg": [
+    300,
+    342
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 200,
+   "seconds": 90.5,
+   "error": ""
+  }
+ ],
+ "status": "OK",
+ "model": "gemini-3.8-flash",
+ "usage_by_request": [
+  {
+   "promptTokenCount": 14585,
+   "candidatesTokenCount": 4060,
+   "totalTokenCount": 22086,
+   "promptTokensDetails": [
+    {
+     "modality": "VIDEO",
+     "tokenCount": 13651
+    },
+    {
+     "modality": "TEXT",
+     "tokenCount": 934
+    }
+   ],
+   "thoughtsTokenCount": 3441,
+   "serviceTier": "standard"
+  },
+  {
+   "promptTokenCount": 14593,
+   "candidatesTokenCount": 3901,
+   "totalTokenCount": 18494,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 942
+    },
+    {
+     "modality": "VIDEO",
+     "tokenCount": 13651
+    }
+   ],
+   "serviceTier": "standard"
+  },
+  {
+   "promptTokenCount": 4587,
+   "candidatesTokenCount": 1977,
+   "totalTokenCount": 7359,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 938
+    },
+    {
+     "modality": "VIDEO",
+     "tokenCount": 3649
+    }
+   ],
+   "thoughtsTokenCount": 795,
+   "serviceTier": "standard"
+  }
+ ],
+ "usage_total_tokens": 47939,
+ "usage_video_tokens": 30951,
+ "analysis": {
+  "video": {
+   "title_as_shown": "NOT OBSERVED",
+   "duration_seconds_perceived": 150,
+   "language": "English"
+  },
+  "opening": {
+   "first_visual": {
+    "t": 0,
+    "observed": "A wide photograph of the Soyuz launch pad at Baikonur during sunset, silhouetted against an orange sky with communication towers and setting sun. A location badge 'BAIKONUR, KAZAKHSTAN' is visible at the top left."
+   },
+   "first_spoken_line": {
+    "t": 0,
+    "quote": "Every Russian crewed spaceflight launches from Baikonur, and Baikonur is not in Russia."
+   },
+   "first_major_edit_or_transition": {
+    "t": 6,
+    "observed": "Straight cut from the sunset launch pad photo to a satellite map of northern Eurasia centered on Russia and Central Asia."
+   },
+   "hook_mechanism": {
+    "observed": "The narrator states an apparent geopolitical contradiction: Russia's entire crewed space programme launches from a site situated in a different sovereign nation (Kazakhstan) which Russia rents.",
+    "interpretation": "Intrigues the audience by presenting an unexpected paradox about Russian space capability and sovereignty."
+   },
+   "promise_to_viewer": {
+    "interpretation": "Sets up an explanatory documentary detailing the historical, geographical, and legal circumstances that led Russia to rent its premier spaceport."
+   }
+  },
+  "ending": {
+   "final_visual": {
+    "t": 342,
+    "observed": "Top-down satellite overview of Gagarin's Start launchpad complex in the Kazakh steppe at Baikonur."
+   },
+   "final_spoken_line": {
+    "t": 338,
+    "quote": "Tell us what you think in the comments."
+   },
+   "cta": {
+    "t": 338,
+    "observed": "Verbal call to action asking viewers to comment: 'Tell us what you think in the comments.'"
+   }
+  },
+  "visual_timeline": [
+   {
+    "t_start": 0,
+    "t_end": 6,
+    "observed": "Sunset photograph of the Soyuz launch pad at Baikonur. A black label in the top left reads 'BAIKONUR, KAZAKHSTAN', and a white citation card at the bottom provides photo attribution.",
+    "asset_type": "photo",
+    "motion": "camera_move",
+    "motion_detail": "Slow push-in zoom on the horizon silhouette.",
+    "on_screen_text": "BAIKONUR, KAZAKHSTAN\nThe Soyuz launch pad at Baikonur, 10 October 2008.\nBill Ingalls, NASA, public domain, via Wikimedia Commons",
+    "typography_colour": "white on black / black on white",
+    "transition_in": "fade in from black",
+    "narration_relation": "direct illustration of Baikonur",
+    "interpretation": "Introduces the central subject with an iconic silhouette of Russian spaceflight hardware."
+   },
+   {
+    "t_start": 6,
+    "t_end": 26,
+    "observed": "Satellite overview map of Eurasia. Label markers for 'MOSCOW', 'RUSSIA', 'ASTANA', 'KAZAKHSTAN', 'UZBEKISTAN', and 'BAIKONUR' appear alongside red location pins. A top-left badge reads 'RUSSIAN SPACEPORT. KAZAKH LAND.'",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "Map slowly pans and zooms toward Central Asia as labels pop up in sequence.",
+    "on_screen_text": "RUSSIAN SPACEPORT. KAZAKH LAND.\nRUSSIA\nMOSCOW\nASTANA\nKAZAKHSTAN\nBAIKONUR\nUZBEKISTAN",
+    "typography_colour": "white text on black banners",
+    "transition_in": "cut",
+    "narration_relation": "directly mirrors narration about borders, Kazakhstan, and the lease terms ($115M/year until 2050)",
+    "interpretation": "Visually separates Russian territory from the spaceport's physical location in Kazakhstan."
+   },
+   {
+    "t_start": 26,
+    "t_end": 45,
+    "observed": "Top-down satellite imagery of the arid Kazakh steppe with a drawn circular outline indicating the perimeter of Baikonur Cosmodrome.",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "A circular line draws on around the cosmodrome with animated label banners pointing to it.",
+    "on_screen_text": "OUTLINE DRAWN FROM THE STATED 90 x 85 KM\nKAZAKHSTAN\nBAIKONUR COSMODROME",
+    "typography_colour": "white on black",
+    "transition_in": "cut",
+    "narration_relation": "illustrates geographic coordinates and dimensions (90 km east-to-west by 85 km north-to-south)",
+    "interpretation": "Clarifies the immense scale and isolated desert positioning chosen for the facility."
+   },
+   {
+    "t_start": 45,
+    "t_end": 74,
+    "observed": "Dark background featuring an image of the spherical Sputnik 1 satellite with antennae extending across the frame. Top-left caption shows '12 FEBRUARY 1955'.",
+    "asset_type": "photo",
+    "motion": "camera_move",
+    "motion_detail": "Gentle pan and drift across the metallic surface of the satellite.",
+    "on_screen_text": "12 FEBRUARY 1955\nFounded as a test centre for the world's first ICBM, the R-7.\nWikipedia: Baikonur Cosmodrome. Picture: Sputnik 1 model, NSSDC, NASA, public domain",
+    "typography_colour": "white on black",
+    "transition_in": "cut",
+    "narration_relation": "aligns with narration describing the decree establishing Scientific Research Test Range No. 5 for the R-7 missile",
+    "interpretation": "Reminds viewers of the cosmodrome's dual military and pioneering space exploration heritage."
+   },
+   {
+    "t_start": 74,
+    "t_end": 103,
+    "observed": "Black-and-white historical photograph of crowds assembled before a Soviet administrative building decorated with portraits of Karl Marx and Vladimir Lenin. Badge at top-left reads 'LENINSK, 1975'.",
+    "asset_type": "archival_photo",
+    "motion": "camera_move",
+    "motion_detail": "Subtle slow drift across the historical crowd scene.",
+    "on_screen_text": "LENINSK, 1975\nA closed city: it \"did not appear on publicly available maps.\"\nWikipedia: Baikonur. Photograph, 1975 as dated on Commons: Vyacheslav Argenberg, CC BY 4.0",
+    "typography_colour": "white on black",
+    "transition_in": "cut",
+    "narration_relation": "supports description of Leninsk as a secret closed city and the deceptive naming of Baikonur",
+    "interpretation": "Highlights Soviet secrecy and the civilian infrastructure hidden behind classified space operations."
+   },
+   {
+    "t_start": 103,
+    "t_end": 120,
+    "observed": "Graphic timeline listing key dates over a dark background with faint Sputnik graphic elements.",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Three date rows and descriptions fade in sequentially down the screen.",
+    "on_screen_text": "BAIKONUR, FIRST DECADE\n12 FEB 1955 Soviet decree founds the test range\n4 OCT 1957 Sputnik 1, the first satellite\n12 APR 1961 Gagarin, first crewed orbital flight\nSource: Wikipedia: Baikonur Cosmodrome",
+    "typography_colour": "white text on black background",
+    "transition_in": "cut",
+    "narration_relation": "matches narration listing the three foundational dates in the site's first decade",
+    "interpretation": "Summarizes the rapid escalation from weapons test range to world-first orbital human flight."
+   },
+   {
+    "t_start": 120,
+    "t_end": 144,
+    "observed": "Aerial satellite image looking directly down at launch complex infrastructure in the desert. Top-left label: 'GAGARIN'S START'.",
+    "asset_type": "photo",
+    "motion": "camera_move",
+    "motion_detail": "Slow zoom on the desert facility complex.",
+    "on_screen_text": "GAGARIN'S START\nLast launch: 25 September 2019. Planned to become a museum.\nWikipedia: Baikonur Cosmodrome. Satellite image: Planet Labs, via Wikimedia Commons",
+    "typography_colour": "white on translucent black card",
+    "transition_in": "cut",
+    "narration_relation": "describes Site 1/5 ('Gagarin's Start'), its final crewed launch in September 2019, and plans to convert it into a museum",
+    "interpretation": "Connects early space history with modern decommissioning and heritage preservation."
+   },
+   {
+    "t_start": 144,
+    "t_end": 150,
+    "observed": "Monochrome image of a monument topped with an allegorical Soviet statue, overlaid with large bold typography outlining the terms of the lease.",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Large figures appear sequentially on the screen.",
+    "on_screen_text": "THE LEASE\n99 YEARS the lease Russia wanted\n$115 MILLION the rent, fixed, every year\n2050 term, per the agreement ratified 8 June 2005\nSource: Wikipedia: Baikonur Cosmodrome; rent and 2050 also Jamestown Foundation, 2018 (summaries, not the agreement text)\nVyacheslav Argenberg / Transfer from A. S., CC BY 4.0, via Wikimedia Commons",
+    "typography_colour": "white on grayscale image background",
+    "transition_in": "cut",
+    "narration_relation": "accompanies narration detailing the 1991 Soviet collapse and subsequent lease negotiations between Kazakhstan and Russia",
+    "interpretation": "Emphasizes the scale and duration of Russia's diplomatic and commercial compromise."
+   },
+   {
+    "t_start": 150,
+    "t_end": 176,
+    "observed": "Text graphic showing 'THE LEASE', '99 YEARS the lease Russia wanted', '$115 MILLION the rent, fixed, every year', and '2050 term, per the agreement ratified 8 June 2005' overlaid on a black and white monument statue.",
+    "asset_type": "text_card",
+    "motion": "static",
+    "motion_detail": "Static text on background photo with citation metadata at bottom left",
+    "on_screen_text": "THE LEASE\n99 YEARS the lease Russia wanted\n$115 MILLION the rent, fixed, every year\n2050 term, per the agreement ratified 8 June 2005",
+    "typography_colour": "white and light grey on dark background",
+    "transition_in": "continuation from previous segment",
+    "narration_relation": "direct illustration",
+    "interpretation": "Summarises the core financial and temporal terms of the Baikonur lease agreement."
+   },
+   {
+    "t_start": 176,
+    "t_end": 200,
+    "observed": "Black-and-white photograph of the statue in Baikonur holding an orbital ring overhead, labeled 'THE CITY', followed by lower-third text detailing the renaming and administrative status of Baikonur City.",
+    "asset_type": "archival_photo",
+    "motion": "camera_move",
+    "motion_detail": "Slow subtle zoom in on the statue with vintage film grain overlay effect",
+    "on_screen_text": "THE CITY\nRenamed from Leninsk on 20 December 1995; leased and administered by Russia until 2050.",
+    "typography_colour": "white on semi-transparent dark banner",
+    "transition_in": "crossfade",
+    "narration_relation": "direct illustration",
+    "interpretation": "Illustrates the civic context and dual governance of Baikonur under Russian administration."
+   },
+   {
+    "t_start": 200,
+    "t_end": 226,
+    "observed": "Dark background graphic titled 'BAIKONUR AND THE ISS' highlighting '51.6\u00b0 the lowest Soyuz inclination without flying over China', '2011 - 2020 the only site for crewed station flights', and 'ONLY spaceport for Russian missions to the ISS'.",
+    "asset_type": "chart",
+    "motion": "static",
+    "motion_detail": "Static infographic overlaid on dimmed launchpad photography",
+    "on_screen_text": "BAIKONUR AND THE ISS\n51.6\u00b0 the lowest Soyuz inclination without flying over China\n2011 - 2020 the only site for crewed station flights\nONLY spaceport for Russian missions to the ISS",
+    "typography_colour": "white and light grey",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Explains the orbital mechanics and strategic monopoly Baikonur held over ISS crewed transport."
+   },
+   {
+    "t_start": 226,
+    "t_end": 252,
+    "observed": "Satellite map of Eurasia marking Moscow, Baikonur (Kazakhstan), and Vostochny (Russia), with title card 'VOSTOCHNY, AMUR OBLAST' added at upper left.",
+    "asset_type": "map",
+    "motion": "camera_move",
+    "motion_detail": "Slow zoom out across continental Russia and Central Asia, tracking markers",
+    "on_screen_text": "VOSTOCHNY, AMUR OBLAST\nMOSCOW\nBAIKONUR KAZAKHSTAN\nVOSTOCHNY RUSSIA",
+    "typography_colour": "white on black label boxes",
+    "transition_in": "fade",
+    "narration_relation": "direct illustration",
+    "interpretation": "Shows the geographic distance and strategic alternative Russia attempted to develop at Vostochny."
+   },
+   {
+    "t_start": 252,
+    "t_end": 277,
+    "observed": "Aerial / orbital satellite photo looking down at the desert launch facility with tracks and buildings, titled '7 MARCH 2023' at top left, followed by a caption detailing Kazakhstan seizing the Baiterek launch complex.",
+    "asset_type": "photo",
+    "motion": "static",
+    "motion_detail": "Static satellite view",
+    "on_screen_text": "7 MARCH 2023\nKazakhstan seized the Baiterek launch complex over a $29.7 million debt, among other reasons.",
+    "typography_colour": "white text on black banner and upper badge",
+    "transition_in": "fade",
+    "narration_relation": "direct illustration",
+    "interpretation": "Provides photographic evidence and chronological marker for the asset seizure event."
+   },
+   {
+    "t_start": 277,
+    "t_end": 295,
+    "observed": "Silhouette of rocket gantry towers and a launch pad framed against an intense orange-red sunrise or sunset, with date stamp '27 NOVEMBER 2025' and a text banner explaining damage to Site 31/6 after Soyuz MS-28.",
+    "asset_type": "photo",
+    "motion": "static",
+    "motion_detail": "Static photo with dust/grain filter",
+    "on_screen_text": "27 NOVEMBER 2025\nSite 31/6 damaged after the Soyuz MS-28 launch; restoration announced 3 March 2026.",
+    "typography_colour": "white text on semi-transparent dark banner",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Documents recent infrastructural damage and operational vulnerability at Baikonur's primary pad."
+   },
+   {
+    "t_start": 295,
+    "t_end": 300,
+    "observed": "Satellite map panning across arid terrain showing Kazakhstan and the marker for Baikonur, with a label 'LEASE TO 2050. RENT FIXED AT $115 MILLION.'",
+    "asset_type": "map",
+    "motion": "camera_move",
+    "motion_detail": "Slow pan and drift across the satellite terrain",
+    "on_screen_text": "LEASE TO 2050. RENT FIXED AT $115 MILLION.\nBAIKONUR\nKAZAKHSTAN",
+    "typography_colour": "white and red badge on dark background",
+    "transition_in": "dissolve",
+    "narration_relation": "direct illustration",
+    "interpretation": "Re-anchors the geographic and legal baseline as the narrator shifts to discussing source caveats."
+   },
+   {
+    "t_start": 300,
+    "t_end": 316.5,
+    "observed": "Satellite relief map of Kazakhstan highlighting Baikonur with a red marker dot and label 'BAIKONUR', 'KAZAKHSTAN' along the bottom river area, and a white info card at top left reading 'LEASE TO 2050. RENT FIXED AT $115 MILLION. SOURCE: WIKIPEDIA SUMMARIES, NOT THE AGREEMENT'.",
+    "asset_type": "map",
+    "motion": "camera_move",
+    "motion_detail": "Subtle slow zoom and pan across the desert terrain",
+    "on_screen_text": "LEASE TO 2050. RENT FIXED AT $115 MILLION. SOURCE: WIKIPEDIA SUMMARIES, NOT THE AGREEMENT / BAIKONUR / KAZAKHSTAN",
+    "typography_colour": "black text on white cards, white label text with drop shadow",
+    "transition_in": "continuous from previous segment",
+    "narration_relation": "direct",
+    "interpretation": "Highlights the unreliability of surface-level summaries versus treaty text regarding Baikonur's lease and rent terms."
+   },
+   {
+    "t_start": 316.5,
+    "t_end": 342,
+    "observed": "Satellite top-down photograph of Gagarin's Start launch complex at Baikonur Cosmodrome in the desert, labeled 'BAIKONUR' top left and caption card at the bottom reading 'Gagarin's Start, from space. Satellite image: Planet Labs, via Wikimedia Commons'.",
+    "asset_type": "photo",
+    "motion": "camera_move",
+    "motion_detail": "Very slow gentle zoom out / drift over the launch facilities",
+    "on_screen_text": "BAIKONUR / Gagarin's Start, from space. Satellite image: Planet Labs, via Wikimedia Commons / Planet Labs, Inc., CC BY-SA 4.0, via Wikimedia Commons",
+    "typography_colour": "white text, dark grey/black text on semi-transparent white card",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Provides physical visual context for the historic launchpad now facing obsolescence and museum status as the narrator poses the core closing question."
+   }
+  ],
+  "audio_timeline": [
+   {
+    "t_start": 0,
+    "t_end": 45,
+    "narration_delivery": "Clear, measured British English narration with formal documentary pacing.",
+    "music": "Low ambient synthesizer drone providing continuous background atmosphere.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "Steady and calm.",
+    "pause": "Brief pauses between sentences (~0.5s to 1s).",
+    "observed": "Narrator opens with the anomaly of Baikonur's location outside Russia, detailing its lease price and geography.",
+    "interpretation": "Creates an authoritative educational tone."
+   },
+   {
+    "t_start": 45,
+    "t_end": 103,
+    "narration_delivery": "Even, articulate narration outlining institutional and Cold War history.",
+    "music": "Subtle electronic drone continuing underneath speech.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "Maintains uniform volume and tone.",
+    "pause": "Natural pacing between sentences.",
+    "observed": "Narrator discusses the 1955 creation of the test site, Chief Designer Korolev, Sputnik, Leninsk, and Western U-2 surveillance.",
+    "interpretation": "Reinforces historical gravitas without sensationalism."
+   },
+   {
+    "t_start": 103,
+    "t_end": 150,
+    "narration_delivery": "Informative, rhythmic delivery listing historical dates and modern lease terms.",
+    "music": "Ambient synth pad with a slight rhythmic progression.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "Slight rise in musical presence underneath timeline points.",
+    "pause": "Paced deliberately between date entries.",
+    "observed": "Narrator summarizes the 1955-1961 milestones, the history of Gagarin's Start up to 2019/2023, and the post-1991 lease arrangements.",
+    "interpretation": "Helps listener digest chronological milestones clearly."
+   },
+   {
+    "t_start": 150,
+    "t_end": 176,
+    "narration_delivery": "Clear, measured British accent reading financial details and treaty timelines deliberately.",
+    "music": "Low ambient synth drone and quiet percussive pulse.",
+    "sound_effects": "Subtle UI clicking/glitch accents on graphic displays.",
+    "intensity_change": "Steady and analytical.",
+    "pause": "Brief breath pause around 167s before mentioning the ratification date.",
+    "observed": "Spoken: 'Russia wanted a 99-year lease. It agreed instead to $115 million a year for 20 years...'",
+    "interpretation": "Conveys legal and transactional formality."
+   },
+   {
+    "t_start": 176,
+    "t_end": 200,
+    "narration_delivery": "Measured, expository tone explaining city governance and historical dates.",
+    "music": "Continuing low-register ambient synth bed.",
+    "sound_effects": "Very low ambient hum.",
+    "intensity_change": "Neutral and steady.",
+    "pause": "Short pause between sentences at 184s and 191s.",
+    "observed": "Spoken: 'The city came with the lease. Baikonur City is leased and administered by Russia until 2050...'",
+    "interpretation": "Reinforces the unusual geopolitical anomaly of Russian municipal control inside Kazakhstan."
+   },
+   {
+    "t_start": 200,
+    "t_end": 226,
+    "narration_delivery": "Authoritative and technical, emphasizing figures like 51.6 degrees and mission dates.",
+    "music": "Subtle rhythmic synth pulse builds slightly beneath the bed.",
+    "sound_effects": "Soft static / radio texture in background.",
+    "intensity_change": "Slightly elevated emphasis on technical parameters.",
+    "pause": "Clear phrasing between orbital mechanics and crew flight exclusivity.",
+    "observed": "Spoken: 'The location shaped the International Space Station itself. It is mostly the border's position that led to the 51.6-degree orbital inclination...'",
+    "interpretation": "Stresses Baikonur's indispensable status in global spaceflight history."
+   },
+   {
+    "t_start": 226,
+    "t_end": 252,
+    "narration_delivery": "Expository, charting geopolitical strategies and financial setbacks.",
+    "music": "Tense, darker synth texture.",
+    "sound_effects": "None distinct.",
+    "intensity_change": "Shifts toward diplomatic tension and project stalling.",
+    "pause": "Natural conversational cadence.",
+    "observed": "Spoken: 'Russia has tried to reduce its dependence. It built the Vostochny Cosmodrome... The Kazakh side expected to spend $223 million...'",
+    "interpretation": "Depicts Russia's struggle to decouple from Kazakh territory."
+   },
+   {
+    "t_start": 252,
+    "t_end": 277,
+    "narration_delivery": "Slightly heightened gravity addressing asset seizure and geopolitical conflict.",
+    "music": "Deep low drone with subtle metallic clangs.",
+    "sound_effects": "None.",
+    "intensity_change": "Increased tension.",
+    "pause": "Short dramatic pause before 'The seizure came as relations grew tense...'",
+    "observed": "Spoken: 'On the 7th of March 2023, Kazakhstan seized the Baiterek launch complex...'",
+    "interpretation": "Highlights the direct impact of the Ukraine war on regional space cooperation."
+   },
+   {
+    "t_start": 277,
+    "t_end": 300,
+    "narration_delivery": "Fact-reporting moving into meta-commentary on research limitations.",
+    "music": "Subdued ambient drone continuing into transition.",
+    "sound_effects": "None.",
+    "intensity_change": "Reflective and cautious.",
+    "pause": "Noticeable pause at 295s before 'Here is what this video cannot tell you.'",
+    "observed": "Spoken: 'On the 27th of November 2025, a launch pad at Site 31/6 was significantly damaged... Here is what this video cannot tell you.'",
+    "interpretation": "Sets up epistemic transparency about data reliability and open sources."
+   },
+   {
+    "t_start": 300,
+    "t_end": 316.5,
+    "narration_delivery": "measured, explanatory documentary voiceover",
+    "music": "ambient electronic synth pad drone",
+    "sound_effects": "none",
+    "intensity_change": "steady",
+    "pause": "brief pause at 316s before next sentence",
+    "observed": "Narrator notes the limitations of relying on Wikipedia summaries rather than source treaties regarding rent and seizure disputes.",
+    "interpretation": "Clarifies research methodology and source limitations."
+   },
+   {
+    "t_start": 316.5,
+    "t_end": 342,
+    "narration_delivery": "contemplative, rising to an engaging rhetorical question and clear call to action",
+    "music": "ambient synth drone slowly fading out towards the final seconds",
+    "sound_effects": "none",
+    "intensity_change": "fading",
+    "pause": "brief pauses separating rhetorical questions",
+    "observed": "Narrator outlines the trajectory of Baikonur from Soviet secret to leased Russian facility and asks viewers to debate ownership in the comments.",
+    "interpretation": "Concludes the video by framing the core geopolitical ambiguity and prompting community interaction."
+   }
+  ],
+  "story_structure": [
+   {
+    "stage": "setup",
+    "t_start": 0,
+    "t_end": 26,
+    "observed": "Introduction of the core premise: Russia launches all crewed spaceflights from Baikonur, which is in Kazakhstan and leased for $115 million annually until 2050.",
+    "interpretation": "Hooks viewers with an unexpected geopolitical fact."
+   },
+   {
+    "stage": "development",
+    "t_start": 26,
+    "t_end": 45,
+    "observed": "Geographic breakdown of the cosmodrome's location, desert terrain, and physical dimensions in the Kazakh steppe.",
+    "interpretation": "Grounds the topic in spatial reality."
+   },
+   {
+    "stage": "evidence",
+    "t_start": 45,
+    "t_end": 120,
+    "observed": "Historical background: 1955 R-7 missile test decree, Korolev, Sputnik 1 launch, Leninsk secrecy, and Gagarin's orbital flight.",
+    "interpretation": "Explains why the facility was built in this specific location during the USSR era."
+   },
+   {
+    "stage": "payoff",
+    "t_start": 120,
+    "t_end": 150,
+    "observed": "Modern fate of Gagarin's Start and the post-Soviet geopolitical reality of lease agreements after 1991.",
+    "interpretation": "Brings the story back to the central hook of how Kazakhstan inherited the facility."
+   },
+   {
+    "stage": "development",
+    "t_start": 150,
+    "t_end": 200,
+    "observed": "Details the contractual terms of the Baikonur lease and its administrative integration with Moscow Oblast.",
+    "interpretation": "Establishes the political baseline governing the site."
+   },
+   {
+    "stage": "evidence",
+    "t_start": 200,
+    "t_end": 226,
+    "observed": "Presents technical facts regarding ISS inclination and the post-Shuttle crew launch monopoly.",
+    "interpretation": "Demonstrates Baikonur's critical leverage over international space operations."
+   },
+   {
+    "stage": "escalation",
+    "t_start": 226,
+    "t_end": 277,
+    "observed": "Covers Russian attempts to substitute Baikonur with Vostochny, leading to Kazakh asset seizures in 2023 following the Ukraine invasion.",
+    "interpretation": "Narrates the breakdown of the bilateral space partnership."
+   },
+   {
+    "stage": "payoff",
+    "t_start": 277,
+    "t_end": 300,
+    "observed": "Presents the 2025 launch pad damage incident and pivots into an explicit statement on source limitations.",
+    "interpretation": "Transitions from historical narrative to critical analysis of public information."
+   },
+   {
+    "stage": "payoff",
+    "t_start": 300,
+    "t_end": 332,
+    "observed": "Recap of the legal, geopolitical, and historical circumstances defining Baikonur's status between Kazakhstan and Russia through 2050.",
+    "interpretation": "Synthesizes the findings of the investigative essay."
+   },
+   {
+    "stage": "ending",
+    "t_start": 332,
+    "t_end": 338,
+    "observed": "Rhetorical question asked: 'So who really holds a spaceport? The country whose ground it is, or the country that pays the rent?'",
+    "interpretation": "Leaves the audience with the thematic core paradox of the topic."
+   },
+   {
+    "stage": "cta",
+    "t_start": 338,
+    "t_end": 342,
+    "observed": "Narrator states: 'Tell us what you think in the comments.' followed by silence and fade out.",
+    "interpretation": "Standard audience engagement prompt to drive comments."
+   }
+  ],
+  "specific_examples": [
+   {
+    "t": 13,
+    "claim": "The rent for Baikonur is fixed at $115 million a year and the lease runs until 2050.",
+    "evidence": "Spoken by narrator and displayed on screen during map and lease graphics."
+   },
+   {
+    "t": 56,
+    "claim": "The cosmodrome was founded on 2 June 1955 as a test site for the R-7 ICBM.",
+    "evidence": "Spoken by narrator and shown on screen text card referencing the Soviet decree."
+   },
+   {
+    "t": 128,
+    "claim": "The final launch from Gagarin's Start took place on 25 September 2019.",
+    "evidence": "Narrated and explicitly captioned on satellite slide: 'Last launch: 25 September 2019. Planned to become a museum.'"
+   },
+   {
+    "t": 150,
+    "claim": "Lease cost and duration",
+    "evidence": "On-screen text: '99 YEARS the lease Russia wanted / $115 MILLION the rent, fixed, every year / 2050 term, per the agreement ratified 8 June 2005'"
+   },
+   {
+    "t": 200,
+    "claim": "Orbital inclination dictated by geography",
+    "evidence": "On-screen text and voiceover cite 51.6\u00b0 inclination as lowest Soyuz trajectory avoiding Chinese territory."
+   },
+   {
+    "t": 252,
+    "claim": "Asset seizure by Kazakhstan",
+    "evidence": "Caption text states Kazakhstan seized the Baiterek launch complex on 7 March 2023 over a $29.7 million debt."
+   },
+   {
+    "t": 300,
+    "claim": "Lease to 2050 rent fixed at $115 million sourced from Wikipedia summaries",
+    "evidence": "On-screen graphic text box explicitly states: 'LEASE TO 2050. RENT FIXED AT $115 MILLION. SOURCE: WIKIPEDIA SUMMARIES, NOT THE AGREEMENT'"
+   },
+   {
+    "t": 319,
+    "claim": "Satellite image depicts Gagarin's Start launchpad",
+    "evidence": "Lower third text card reads 'Gagarin's Start, from space. Satellite image: Planet Labs, via Wikimedia Commons'"
+   }
+  ],
+  "limitations": [
+   "Only a 42-second concluding segment was provided; full narrative arc and prior contextual arguments cannot be directly verified.",
+   "This review covers only the first 150 seconds of the video as requested.",
+   "This review covers only the middle segment between 02:30 and 05:00 (150s to 300s). Neither the beginning nor the end of the full video was observed."
+  ],
+  "production_by_segment": [
+   {
+    "segment": [
+     0,
+     150
+    ],
+    "production": {
+     "editing_rhythm": {
+      "observed": "Long, steady takes lasting between 15 and 30 seconds each, using static imagery, maps, and archival photographs with minimal camera movement.",
+      "estimated_cuts_per_minute": 3,
+      "measured": false,
+      "counted_over": "0:00 to 2:30 (7 cuts across 150 seconds)"
+     },
+     "recurring_visual_devices": [
+      {
+       "device": "Black header badge in upper-left corner showing location or topic in all-caps bold sans-serif",
+       "example_timestamps": [
+        0,
+        6,
+        45,
+        74,
+        103,
+        120,
+        144
+       ]
+      },
+      {
+       "device": "Lower third attribution and citation card detailing image source and license",
+       "example_timestamps": [
+        0,
+        45,
+        74,
+        120,
+        144
+       ]
+      }
+     ],
+     "graphic_design_language": {
+      "observed": "Minimalist documentary styling with high-contrast monochrome text boxes, bold sans-serif headers, clean circular map overlays, and complete citation metadata."
+     },
+     "colour": {
+      "observed": "Muted earth tones from satellite maps, monochrome archival photographs, and high-contrast black backgrounds."
+     },
+     "typography": {
+      "observed": "Uppercase geometric sans-serif typeface in bold white lettering against dark rectangular containers."
+     },
+     "visual_evidence_quality": {
+      "observed": "High-resolution satellite maps, archival public domain photography, and clear citation of public sources including NASA, Wikimedia Commons, and Wikipedia.",
+      "interpretation": "Lends strong credibility and academic transparency to the video."
+     },
+     "techniques_worth_learning": [
+      {
+       "technique": "Direct source citation cards embedded directly into every slide or visual asset",
+       "example_t": 45,
+       "interpretation": "Establishes institutional trust and clarifies legal licensing for public domain and Creative Commons materials."
+      }
+     ]
+    }
+   },
+   {
+    "segment": [
+     150,
+     300
+    ],
+    "production": {
+     "editing_rhythm": {
+      "observed": "Long, static holds on information cards and archival photos matching complete narrative paragraphs (average shot length 20 to 25 seconds).",
+      "estimated_cuts_per_minute": 2.5,
+      "measured": false,
+      "counted_over": "150s to 300s (2.5 minutes, 6 cut transitions)"
+     },
+     "recurring_visual_devices": [
+      {
+       "device": "Bold typography with large numbers paired with brief text descriptions on monochrome background",
+       "example_timestamps": [
+        150,
+        200
+       ]
+      },
+      {
+       "device": "Lower-third source citations and historical context banners",
+       "example_timestamps": [
+        178,
+        256,
+        280
+       ]
+      },
+      {
+       "device": "Top-left date and topic badges",
+       "example_timestamps": [
+        176,
+        200,
+        252,
+        277
+       ]
+      }
+     ],
+     "graphic_design_language": {
+      "observed": "Minimalist documentary styling: high-contrast white sans-serif text against desaturated or dark photographic backdrops, with boxed black labels for geographic markers."
+     },
+     "colour": {
+      "observed": "Predominantly monochrome (greyscale, deep charcoal) with occasional muted earth tones on satellite imagery and warm sunset hues at 277-295s."
+     },
+     "typography": {
+      "observed": "Heavy modern sans-serif for numerical callouts (e.g., '99 YEARS', '51.6\u00b0'), clean medium sans-serif for explanatory sentences, and small credits in standard legible sans-serif."
+     },
+     "visual_evidence_quality": {
+      "observed": "Sourced public domain and Creative Commons imagery from Wikimedia Commons, NASA (Bill Ingalls), and Copernicus Sentinel data, all credited on screen.",
+      "interpretation": "Transparent sourcing provides strong credibility."
+     },
+     "techniques_worth_learning": [
+      {
+       "technique": "Data callout text stacking over relevant thematic archival photo",
+       "example_t": 150,
+       "interpretation": "Allows complex legal and financial figures to be digested without requiring complex video animation."
+      }
+     ]
+    }
+   },
+   {
+    "segment": [
+     300,
+     342
+    ],
+    "production": {
+     "editing_rhythm": {
+      "observed": "Extremely deliberate, featuring only one cut across the entire 42-second segment.",
+      "estimated_cuts_per_minute": 1.4,
+      "measured": false,
+      "counted_over": "42 seconds"
+     },
+     "recurring_visual_devices": [
+      {
+       "device": "Clean text label cards with source attributions overlaid on high-resolution satellite cartography",
+       "example_timestamps": [
+        300,
+        318
+       ]
+      }
+     ],
+     "graphic_design_language": {
+      "observed": "Minimalist rectangular cards, sans-serif typography, stark white and muted background palette matching satellite earth tones."
+     },
+     "colour": {
+      "observed": "Arid earth tones, beige, tan, desert brown with high contrast white informational boxes."
+     },
+     "typography": {
+      "observed": "Bold uppercase geometric sans-serif for headers ('BAIKONUR', 'LEASE TO 2050') and mixed-case clean sans-serif for descriptive captions."
+     },
+     "visual_evidence_quality": {
+      "observed": "High-resolution satellite imagery from Planet Labs showing clear infrastructural grid of Gagarin's Start.",
+      "interpretation": "Demonstrates credible open-source geographic intelligence."
+     },
+     "techniques_worth_learning": [
+      {
+       "technique": "Ending on a broad open question paired with a slow visual zoom of the focal location to encourage audience engagement",
+       "example_t": 333,
+       "interpretation": "Gives the viewer time to digest the prompt while keeping visual focus locked onto the subject."
+      }
+     ]
+    }
+   }
+  ],
+  "confidence_by_segment": [
+   {
+    "segment": [
+     0,
+     150
+    ],
+    "confidence": {
+     "visual": "high",
+     "audio": "high",
+     "notes": "Clear visual titles, maps, dates, and audio narration throughout the 150-second window."
+    }
+   },
+   {
+    "segment": [
+     150,
+     300
+    ],
+    "confidence": {
+     "visual": "high",
+     "audio": "high",
+     "notes": "All text cards, dates, and voiceover audio clearly perceived and documented directly from the provided segment."
+    }
+   },
+   {
+    "segment": [
+     300,
+     342
+    ],
+    "confidence": {
+     "visual": "high",
+     "audio": "high",
+     "notes": "Clear visual graphics, pristine audio narration, and unambiguous single cut."
+    }
+   }
+  ]
+ },
+ "raw_segments": [
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "finish_reason": "STOP",
+   "response_text": "{\n \"video\": {\n  \"title_as_shown\": \"NOT OBSERVED\",\n  \"duration_seconds_perceived\": 150,\n  \"language\": \"English\"\n },\n \"opening\": {\n  \"first_visual\": {\n   \"t\": 0,\n   \"observed\": \"A wide photograph of the Soyuz launch pad at Baikonur during sunset, silhouetted against an orange sky with communication towers and setting sun. A location badge 'BAIKONUR, KAZAKHSTAN' is visible at the top left.\"\n  },\n  \"first_spoken_line\": {\n   \"t\": 0,\n   \"quote\": \"Every Russian crewed spaceflight launches from Baikonur, and Baikonur is not in Russia.\"\n  },\n  \"first_major_edit_or_transition\": {\n   \"t\": 6,\n   \"observed\": \"Straight cut from the sunset launch pad photo to a satellite map of northern Eurasia centered on Russia and Central Asia.\"\n  },\n  \"hook_mechanism\": {\n   \"observed\": \"The narrator states an apparent geopolitical contradiction: Russia's entire crewed space programme launches from a site situated in a different sovereign nation (Kazakhstan) which Russia rents.\",\n   \"interpretation\": \"Intrigues the audience by presenting an unexpected paradox about Russian space capability and sovereignty.\"\n  },\n  \"promise_to_viewer\": {\n   \"interpretation\": \"Sets up an explanatory documentary detailing the historical, geographical, and legal circumstances that led Russia to rent its premier spaceport.\"\n  }\n },\n \"visual_timeline\": [\n  {\n   \"t_start\": 0,\n   \"t_end\": 6,\n   \"observed\": \"Sunset photograph of the Soyuz launch pad at Baikonur. A black label in the top left reads 'BAIKONUR, KAZAKHSTAN', and a white citation card at the bottom provides photo attribution.\",\n   \"asset_type\": \"photo\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Slow push-in zoom on the horizon silhouette.\",\n   \"on_screen_text\": \"BAIKONUR, KAZAKHSTAN\\nThe Soyuz launch pad at Baikonur, 10 October 2008.\\nBill Ingalls, NASA, public domain, via Wikimedia Commons\",\n   \"typography_colour\": \"white on black / black on white\",\n   \"transition_in\": \"fade in from black\",\n   \"narration_relation\": \"direct illustration of Baikonur\",\n   \"interpretation\": \"Introduces the central subject with an iconic silhouette of Russian spaceflight hardware.\"\n  },\n  {\n   \"t_start\": 6,\n   \"t_end\": 26,\n   \"observed\": \"Satellite overview map of Eurasia. Label markers for 'MOSCOW', 'RUSSIA', 'ASTANA', 'KAZAKHSTAN', 'UZBEKISTAN', and 'BAIKONUR' appear alongside red location pins. A top-left badge reads 'RUSSIAN SPACEPORT. KAZAKH LAND.'\",\n   \"asset_type\": \"map\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Map slowly pans and zooms toward Central Asia as labels pop up in sequence.\",\n   \"on_screen_text\": \"RUSSIAN SPACEPORT. KAZAKH LAND.\\nRUSSIA\\nMOSCOW\\nASTANA\\nKAZAKHSTAN\\nBAIKONUR\\nUZBEKISTAN\",\n   \"typography_colour\": \"white text on black banners\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"directly mirrors narration about borders, Kazakhstan, and the lease terms ($115M/year until 2050)\",\n   \"interpretation\": \"Visually separates Russian territory from the spaceport's physical location in Kazakhstan.\"\n  },\n  {\n   \"t_start\": 26,\n   \"t_end\": 45,\n   \"observed\": \"Top-down satellite imagery of the arid Kazakh steppe with a drawn circular outline indicating the perimeter of Baikonur Cosmodrome.\",\n   \"asset_type\": \"map\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"A circular line draws on around the cosmodrome with animated label banners pointing to it.\",\n   \"on_screen_text\": \"OUTLINE DRAWN FROM THE STATED 90 x 85 KM\\nKAZAKHSTAN\\nBAIKONUR COSMODROME\",\n   \"typography_colour\": \"white on black\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"illustrates geographic coordinates and dimensions (90 km east-to-west by 85 km north-to-south)\",\n   \"interpretation\": \"Clarifies the immense scale and isolated desert positioning chosen for the facility.\"\n  },\n  {\n   \"t_start\": 45,\n   \"t_end\": 74,\n   \"observed\": \"Dark background featuring an image of the spherical Sputnik 1 satellite with antennae extending across the frame. Top-left caption shows '12 FEBRUARY 1955'.\",\n   \"asset_type\": \"photo\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Gentle pan and drift across the metallic surface of the satellite.\",\n   \"on_screen_text\": \"12 FEBRUARY 1955\\nFounded as a test centre for the world's first ICBM, the R-7.\\nWikipedia: Baikonur Cosmodrome. Picture: Sputnik 1 model, NSSDC, NASA, public domain\",\n   \"typography_colour\": \"white on black\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"aligns with narration describing the decree establishing Scientific Research Test Range No. 5 for the R-7 missile\",\n   \"interpretation\": \"Reminds viewers of the cosmodrome's dual military and pioneering space exploration heritage.\"\n  },\n  {\n   \"t_start\": 74,\n   \"t_end\": 103,\n   \"observed\": \"Black-and-white historical photograph of crowds assembled before a Soviet administrative building decorated with portraits of Karl Marx and Vladimir Lenin. Badge at top-left reads 'LENINSK, 1975'.\",\n   \"asset_type\": \"archival_photo\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Subtle slow drift across the historical crowd scene.\",\n   \"on_screen_text\": \"LENINSK, 1975\\nA closed city: it \\\"did not appear on publicly available maps.\\\"\\nWikipedia: Baikonur. Photograph, 1975 as dated on Commons: Vyacheslav Argenberg, CC BY 4.0\",\n   \"typography_colour\": \"white on black\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"supports description of Leninsk as a secret closed city and the deceptive naming of Baikonur\",\n   \"interpretation\": \"Highlights Soviet secrecy and the civilian infrastructure hidden behind classified space operations.\"\n  },\n  {\n   \"t_start\": 103,\n   \"t_end\": 120,\n   \"observed\": \"Graphic timeline listing key dates over a dark background with faint Sputnik graphic elements.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Three date rows and descriptions fade in sequentially down the screen.\",\n   \"on_screen_text\": \"BAIKONUR, FIRST DECADE\\n12 FEB 1955 Soviet decree founds the test range\\n4 OCT 1957 Sputnik 1, the first satellite\\n12 APR 1961 Gagarin, first crewed orbital flight\\nSource: Wikipedia: Baikonur Cosmodrome\",\n   \"typography_colour\": \"white text on black background\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"matches narration listing the three foundational dates in the site's first decade\",\n   \"interpretation\": \"Summarizes the rapid escalation from weapons test range to world-first orbital human flight.\"\n  },\n  {\n   \"t_start\": 120,\n   \"t_end\": 144,\n   \"observed\": \"Aerial satellite image looking directly down at launch complex infrastructure in the desert. Top-left label: 'GAGARIN'S START'.\",\n   \"asset_type\": \"photo\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Slow zoom on the desert facility complex.\",\n   \"on_screen_text\": \"GAGARIN'S START\\nLast launch: 25 September 2019. Planned to become a museum.\\nWikipedia: Baikonur Cosmodrome. Satellite image: Planet Labs, via Wikimedia Commons\",\n   \"typography_colour\": \"white on translucent black card\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"describes Site 1/5 ('Gagarin's Start'), its final crewed launch in September 2019, and plans to convert it into a museum\",\n   \"interpretation\": \"Connects early space history with modern decommissioning and heritage preservation.\"\n  },\n  {\n   \"t_start\": 144,\n   \"t_end\": 150,\n   \"observed\": \"Monochrome image of a monument topped with an allegorical Soviet statue, overlaid with large bold typography outlining the terms of the lease.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Large figures appear sequentially on the screen.\",\n   \"on_screen_text\": \"THE LEASE\\n99 YEARS the lease Russia wanted\\n$115 MILLION the rent, fixed, every year\\n2050 term, per the agreement ratified 8 June 2005\\nSource: Wikipedia: Baikonur Cosmodrome; rent and 2050 also Jamestown Foundation, 2018 (summaries, not the agreement text)\\nVyacheslav Argenberg / Transfer from A. S., CC BY 4.0, via Wikimedia Commons\",\n   \"typography_colour\": \"white on grayscale image background\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"accompanies narration detailing the 1991 Soviet collapse and subsequent lease negotiations between Kazakhstan and Russia\",\n   \"interpretation\": \"Emphasizes the scale and duration of Russia's diplomatic and commercial compromise.\"\n  }\n ],\n \"audio_timeline\": [\n  {\n   \"t_start\": 0,\n   \"t_end\": 45,\n   \"narration_delivery\": \"Clear, measured British English narration with formal documentary pacing.\",\n   \"music\": \"Low ambient synthesizer drone providing continuous background atmosphere.\",\n   \"sound_effects\": \"NOT OBSERVED\",\n   \"intensity_change\": \"Steady and calm.\",\n   \"pause\": \"Brief pauses between sentences (~0.5s to 1s).\",\n   \"observed\": \"Narrator opens with the anomaly of Baikonur's location outside Russia, detailing its lease price and geography.\",\n   \"interpretation\": \"Creates an authoritative educational tone.\"\n  },\n  {\n   \"t_start\": 45,\n   \"t_end\": 103,\n   \"narration_delivery\": \"Even, articulate narration outlining institutional and Cold War history.\",\n   \"music\": \"Subtle electronic drone continuing underneath speech.\",\n   \"sound_effects\": \"NOT OBSERVED\",\n   \"intensity_change\": \"Maintains uniform volume and tone.\",\n   \"pause\": \"Natural pacing between sentences.\",\n   \"observed\": \"Narrator discusses the 1955 creation of the test site, Chief Designer Korolev, Sputnik, Leninsk, and Western U-2 surveillance.\",\n   \"interpretation\": \"Reinforces historical gravitas without sensationalism.\"\n  },\n  {\n   \"t_start\": 103,\n   \"t_end\": 150,\n   \"narration_delivery\": \"Informative, rhythmic delivery listing historical dates and modern lease terms.\",\n   \"music\": \"Ambient synth pad with a slight rhythmic progression.\",\n   \"sound_effects\": \"NOT OBSERVED\",\n   \"intensity_change\": \"Slight rise in musical presence underneath timeline points.\",\n   \"pause\": \"Paced deliberately between date entries.\",\n   \"observed\": \"Narrator summarizes the 1955-1961 milestones, the history of Gagarin's Start up to 2019/2023, and the post-1991 lease arrangements.\",\n   \"interpretation\": \"Helps listener digest chronological milestones clearly.\"\n  }\n ],\n \"story_structure\": [\n  {\n   \"stage\": \"setup\",\n   \"t_start\": 0,\n   \"t_end\": 26,\n   \"observed\": \"Introduction of the core premise: Russia launches all crewed spaceflights from Baikonur, which is in Kazakhstan and leased for $115 million annually until 2050.\",\n   \"interpretation\": \"Hooks viewers with an unexpected geopolitical fact.\"\n  },\n  {\n   \"stage\": \"development\",\n   \"t_start\": 26,\n   \"t_end\": 45,\n   \"observed\": \"Geographic breakdown of the cosmodrome's location, desert terrain, and physical dimensions in the Kazakh steppe.\",\n   \"interpretation\": \"Grounds the topic in spatial reality.\"\n  },\n  {\n   \"stage\": \"evidence\",\n   \"t_start\": 45,\n   \"t_end\": 120,\n   \"observed\": \"Historical background: 1955 R-7 missile test decree, Korolev, Sputnik 1 launch, Leninsk secrecy, and Gagarin's orbital flight.\",\n   \"interpretation\": \"Explains why the facility was built in this specific location during the USSR era.\"\n  },\n  {\n   \"stage\": \"payoff\",\n   \"t_start\": 120,\n   \"t_end\": 150,\n   \"observed\": \"Modern fate of Gagarin's Start and the post-Soviet geopolitical reality of lease agreements after 1991.\",\n   \"interpretation\": \"Brings the story back to the central hook of how Kazakhstan inherited the facility.\"\n  }\n ],\n \"production\": {\n  \"editing_rhythm\": {\n   \"observed\": \"Long, steady takes lasting between 15 and 30 seconds each, using static imagery, maps, and archival photographs with minimal camera movement.\",\n   \"estimated_cuts_per_minute\": 3,\n   \"measured\": false,\n   \"counted_over\": \"0:00 to 2:30 (7 cuts across 150 seconds)\"\n  },\n  \"recurring_visual_devices\": [\n   {\n    \"device\": \"Black header badge in upper-left corner showing location or topic in all-caps bold sans-serif\",\n    \"example_timestamps\": [\n     0,\n     6,\n     45,\n     74,\n     103,\n     120,\n     144\n    ]\n   },\n   {\n    \"device\": \"Lower third attribution and citation card detailing image source and license\",\n    \"example_timestamps\": [\n     0,\n     45,\n     74,\n     120,\n     144\n    ]\n   }\n  ],\n  \"graphic_design_language\": {\n   \"observed\": \"Minimalist documentary styling with high-contrast monochrome text boxes, bold sans-serif headers, clean circular map overlays, and complete citation metadata.\"\n  },\n  \"colour\": {\n   \"observed\": \"Muted earth tones from satellite maps, monochrome archival photographs, and high-contrast black backgrounds.\"\n  },\n  \"typography\": {\n   \"observed\": \"Uppercase geometric sans-serif typeface in bold white lettering against dark rectangular containers.\"\n  },\n  \"visual_evidence_quality\": {\n   \"observed\": \"High-resolution satellite maps, archival public domain photography, and clear citation of public sources including NASA, Wikimedia Commons, and Wikipedia.\",\n   \"interpretation\": \"Lends strong credibility and academic transparency to the video.\"\n  },\n  \"techniques_worth_learning\": [\n   {\n    \"technique\": \"Direct source citation cards embedded directly into every slide or visual asset\",\n    \"example_t\": 45,\n    \"interpretation\": \"Establishes institutional trust and clarifies legal licensing for public domain and Creative Commons materials.\"\n   }\n  ]\n },\n \"ending\": null,\n \"specific_examples\": [\n  {\n   \"t\": 13,\n   \"claim\": \"The rent for Baikonur is fixed at $115 million a year and the lease runs until 2050.\",\n   \"evidence\": \"Spoken by narrator and displayed on screen during map and lease graphics.\"\n  },\n  {\n   \"t\": 56,\n   \"claim\": \"The cosmodrome was founded on 2 June 1955 as a test site for the R-7 ICBM.\",\n   \"evidence\": \"Spoken by narrator and shown on screen text card referencing the Soviet decree.\"\n  },\n  {\n   \"t\": 128,\n   \"claim\": \"The final launch from Gagarin's Start took place on 25 September 2019.\",\n   \"evidence\": \"Narrated and explicitly captioned on satellite slide: 'Last launch: 25 September 2019. Planned to become a museum.'\"\n  }\n ],\n \"limitations\": [\n  \"This review covers only the first 150 seconds of the video as requested.\"\n ],\n \"confidence\": {\n  \"visual\": \"high\",\n  \"audio\": \"high\",\n  \"notes\": \"Clear visual titles, maps, dates, and audio narration throughout the 150-second window.\"\n }\n}"
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "finish_reason": "STOP",
+   "response_text": "{\n \"video\": {\n  \"title_as_shown\": \"NOT OBSERVED\",\n  \"duration_seconds_perceived\": 150,\n  \"language\": \"en\"\n },\n \"opening\": null,\n \"visual_timeline\": [\n  {\n   \"t_start\": 150,\n   \"t_end\": 176,\n   \"observed\": \"Text graphic showing 'THE LEASE', '99 YEARS the lease Russia wanted', '$115 MILLION the rent, fixed, every year', and '2050 term, per the agreement ratified 8 June 2005' overlaid on a black and white monument statue.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"static\",\n   \"motion_detail\": \"Static text on background photo with citation metadata at bottom left\",\n   \"on_screen_text\": \"THE LEASE\\n99 YEARS the lease Russia wanted\\n$115 MILLION the rent, fixed, every year\\n2050 term, per the agreement ratified 8 June 2005\",\n   \"typography_colour\": \"white and light grey on dark background\",\n   \"transition_in\": \"continuation from previous segment\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Summarises the core financial and temporal terms of the Baikonur lease agreement.\"\n  },\n  {\n   \"t_start\": 176,\n   \"t_end\": 200,\n   \"observed\": \"Black-and-white photograph of the statue in Baikonur holding an orbital ring overhead, labeled 'THE CITY', followed by lower-third text detailing the renaming and administrative status of Baikonur City.\",\n   \"asset_type\": \"archival_photo\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Slow subtle zoom in on the statue with vintage film grain overlay effect\",\n   \"on_screen_text\": \"THE CITY\\nRenamed from Leninsk on 20 December 1995; leased and administered by Russia until 2050.\",\n   \"typography_colour\": \"white on semi-transparent dark banner\",\n   \"transition_in\": \"crossfade\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Illustrates the civic context and dual governance of Baikonur under Russian administration.\"\n  },\n  {\n   \"t_start\": 200,\n   \"t_end\": 226,\n   \"observed\": \"Dark background graphic titled 'BAIKONUR AND THE ISS' highlighting '51.6\u00b0 the lowest Soyuz inclination without flying over China', '2011 - 2020 the only site for crewed station flights', and 'ONLY spaceport for Russian missions to the ISS'.\",\n   \"asset_type\": \"chart\",\n   \"motion\": \"static\",\n   \"motion_detail\": \"Static infographic overlaid on dimmed launchpad photography\",\n   \"on_screen_text\": \"BAIKONUR AND THE ISS\\n51.6\u00b0 the lowest Soyuz inclination without flying over China\\n2011 - 2020 the only site for crewed station flights\\nONLY spaceport for Russian missions to the ISS\",\n   \"typography_colour\": \"white and light grey\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Explains the orbital mechanics and strategic monopoly Baikonur held over ISS crewed transport.\"\n  },\n  {\n   \"t_start\": 226,\n   \"t_end\": 252,\n   \"observed\": \"Satellite map of Eurasia marking Moscow, Baikonur (Kazakhstan), and Vostochny (Russia), with title card 'VOSTOCHNY, AMUR OBLAST' added at upper left.\",\n   \"asset_type\": \"map\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Slow zoom out across continental Russia and Central Asia, tracking markers\",\n   \"on_screen_text\": \"VOSTOCHNY, AMUR OBLAST\\nMOSCOW\\nBAIKONUR KAZAKHSTAN\\nVOSTOCHNY RUSSIA\",\n   \"typography_colour\": \"white on black label boxes\",\n   \"transition_in\": \"fade\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Shows the geographic distance and strategic alternative Russia attempted to develop at Vostochny.\"\n  },\n  {\n   \"t_start\": 252,\n   \"t_end\": 277,\n   \"observed\": \"Aerial / orbital satellite photo looking down at the desert launch facility with tracks and buildings, titled '7 MARCH 2023' at top left, followed by a caption detailing Kazakhstan seizing the Baiterek launch complex.\",\n   \"asset_type\": \"photo\",\n   \"motion\": \"static\",\n   \"motion_detail\": \"Static satellite view\",\n   \"on_screen_text\": \"7 MARCH 2023\\nKazakhstan seized the Baiterek launch complex over a $29.7 million debt, among other reasons.\",\n   \"typography_colour\": \"white text on black banner and upper badge\",\n   \"transition_in\": \"fade\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Provides photographic evidence and chronological marker for the asset seizure event.\"\n  },\n  {\n   \"t_start\": 277,\n   \"t_end\": 295,\n   \"observed\": \"Silhouette of rocket gantry towers and a launch pad framed against an intense orange-red sunrise or sunset, with date stamp '27 NOVEMBER 2025' and a text banner explaining damage to Site 31/6 after Soyuz MS-28.\",\n   \"asset_type\": \"photo\",\n   \"motion\": \"static\",\n   \"motion_detail\": \"Static photo with dust/grain filter\",\n   \"on_screen_text\": \"27 NOVEMBER 2025\\nSite 31/6 damaged after the Soyuz MS-28 launch; restoration announced 3 March 2026.\",\n   \"typography_colour\": \"white text on semi-transparent dark banner\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Documents recent infrastructural damage and operational vulnerability at Baikonur's primary pad.\"\n  },\n  {\n   \"t_start\": 295,\n   \"t_end\": 300,\n   \"observed\": \"Satellite map panning across arid terrain showing Kazakhstan and the marker for Baikonur, with a label 'LEASE TO 2050. RENT FIXED AT $115 MILLION.'\",\n   \"asset_type\": \"map\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Slow pan and drift across the satellite terrain\",\n   \"on_screen_text\": \"LEASE TO 2050. RENT FIXED AT $115 MILLION.\\nBAIKONUR\\nKAZAKHSTAN\",\n   \"typography_colour\": \"white and red badge on dark background\",\n   \"transition_in\": \"dissolve\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Re-anchors the geographic and legal baseline as the narrator shifts to discussing source caveats.\"\n  }\n ],\n \"audio_timeline\": [\n  {\n   \"t_start\": 150,\n   \"t_end\": 176,\n   \"narration_delivery\": \"Clear, measured British accent reading financial details and treaty timelines deliberately.\",\n   \"music\": \"Low ambient synth drone and quiet percussive pulse.\",\n   \"sound_effects\": \"Subtle UI clicking/glitch accents on graphic displays.\",\n   \"intensity_change\": \"Steady and analytical.\",\n   \"pause\": \"Brief breath pause around 167s before mentioning the ratification date.\",\n   \"observed\": \"Spoken: 'Russia wanted a 99-year lease. It agreed instead to $115 million a year for 20 years...'\",\n   \"interpretation\": \"Conveys legal and transactional formality.\"\n  },\n  {\n   \"t_start\": 176,\n   \"t_end\": 200,\n   \"narration_delivery\": \"Measured, expository tone explaining city governance and historical dates.\",\n   \"music\": \"Continuing low-register ambient synth bed.\",\n   \"sound_effects\": \"Very low ambient hum.\",\n   \"intensity_change\": \"Neutral and steady.\",\n   \"pause\": \"Short pause between sentences at 184s and 191s.\",\n   \"observed\": \"Spoken: 'The city came with the lease. Baikonur City is leased and administered by Russia until 2050...'\",\n   \"interpretation\": \"Reinforces the unusual geopolitical anomaly of Russian municipal control inside Kazakhstan.\"\n  },\n  {\n   \"t_start\": 200,\n   \"t_end\": 226,\n   \"narration_delivery\": \"Authoritative and technical, emphasizing figures like 51.6 degrees and mission dates.\",\n   \"music\": \"Subtle rhythmic synth pulse builds slightly beneath the bed.\",\n   \"sound_effects\": \"Soft static / radio texture in background.\",\n   \"intensity_change\": \"Slightly elevated emphasis on technical parameters.\",\n   \"pause\": \"Clear phrasing between orbital mechanics and crew flight exclusivity.\",\n   \"observed\": \"Spoken: 'The location shaped the International Space Station itself. It is mostly the border's position that led to the 51.6-degree orbital inclination...'\",\n   \"interpretation\": \"Stresses Baikonur's indispensable status in global spaceflight history.\"\n  },\n  {\n   \"t_start\": 226,\n   \"t_end\": 252,\n   \"narration_delivery\": \"Expository, charting geopolitical strategies and financial setbacks.\",\n   \"music\": \"Tense, darker synth texture.\",\n   \"sound_effects\": \"None distinct.\",\n   \"intensity_change\": \"Shifts toward diplomatic tension and project stalling.\",\n   \"pause\": \"Natural conversational cadence.\",\n   \"observed\": \"Spoken: 'Russia has tried to reduce its dependence. It built the Vostochny Cosmodrome... The Kazakh side expected to spend $223 million...'\",\n   \"interpretation\": \"Depicts Russia's struggle to decouple from Kazakh territory.\"\n  },\n  {\n   \"t_start\": 252,\n   \"t_end\": 277,\n   \"narration_delivery\": \"Slightly heightened gravity addressing asset seizure and geopolitical conflict.\",\n   \"music\": \"Deep low drone with subtle metallic clangs.\",\n   \"sound_effects\": \"None.\",\n   \"intensity_change\": \"Increased tension.\",\n   \"pause\": \"Short dramatic pause before 'The seizure came as relations grew tense...'\",\n   \"observed\": \"Spoken: 'On the 7th of March 2023, Kazakhstan seized the Baiterek launch complex...'\",\n   \"interpretation\": \"Highlights the direct impact of the Ukraine war on regional space cooperation.\"\n  },\n  {\n   \"t_start\": 277,\n   \"t_end\": 300,\n   \"narration_delivery\": \"Fact-reporting moving into meta-commentary on research limitations.\",\n   \"music\": \"Subdued ambient drone continuing into transition.\",\n   \"sound_effects\": \"None.\",\n   \"intensity_change\": \"Reflective and cautious.\",\n   \"pause\": \"Noticeable pause at 295s before 'Here is what this video cannot tell you.'\",\n   \"observed\": \"Spoken: 'On the 27th of November 2025, a launch pad at Site 31/6 was significantly damaged... Here is what this video cannot tell you.'\",\n   \"interpretation\": \"Sets up epistemic transparency about data reliability and open sources.\"\n  }\n ],\n \"story_structure\": [\n  {\n   \"stage\": \"development\",\n   \"t_start\": 150,\n   \"t_end\": 200,\n   \"observed\": \"Details the contractual terms of the Baikonur lease and its administrative integration with Moscow Oblast.\",\n   \"interpretation\": \"Establishes the political baseline governing the site.\"\n  },\n  {\n   \"stage\": \"evidence\",\n   \"t_start\": 200,\n   \"t_end\": 226,\n   \"observed\": \"Presents technical facts regarding ISS inclination and the post-Shuttle crew launch monopoly.\",\n   \"interpretation\": \"Demonstrates Baikonur's critical leverage over international space operations.\"\n  },\n  {\n   \"stage\": \"escalation\",\n   \"t_start\": 226,\n   \"t_end\": 277,\n   \"observed\": \"Covers Russian attempts to substitute Baikonur with Vostochny, leading to Kazakh asset seizures in 2023 following the Ukraine invasion.\",\n   \"interpretation\": \"Narrates the breakdown of the bilateral space partnership.\"\n  },\n  {\n   \"stage\": \"payoff\",\n   \"t_start\": 277,\n   \"t_end\": 300,\n   \"observed\": \"Presents the 2025 launch pad damage incident and pivots into an explicit statement on source limitations.\",\n   \"interpretation\": \"Transitions from historical narrative to critical analysis of public information.\"\n  }\n ],\n \"production\": {\n  \"editing_rhythm\": {\n   \"observed\": \"Long, static holds on information cards and archival photos matching complete narrative paragraphs (average shot length 20 to 25 seconds).\",\n   \"estimated_cuts_per_minute\": 2.5,\n   \"measured\": false,\n   \"counted_over\": \"150s to 300s (2.5 minutes, 6 cut transitions)\"\n  },\n  \"recurring_visual_devices\": [\n   {\"device\": \"Bold typography with large numbers paired with brief text descriptions on monochrome background\", \"example_timestamps\": [150, 200]},\n   {\"device\": \"Lower-third source citations and historical context banners\", \"example_timestamps\": [178, 256, 280]},\n   {\"device\": \"Top-left date and topic badges\", \"example_timestamps\": [176, 200, 252, 277]}\n  ],\n  \"graphic_design_language\": {\n   \"observed\": \"Minimalist documentary styling: high-contrast white sans-serif text against desaturated or dark photographic backdrops, with boxed black labels for geographic markers.\"\n  },\n  \"colour\": {\n   \"observed\": \"Predominantly monochrome (greyscale, deep charcoal) with occasional muted earth tones on satellite imagery and warm sunset hues at 277-295s.\"\n  },\n  \"typography\": {\n   \"observed\": \"Heavy modern sans-serif for numerical callouts (e.g., '99 YEARS', '51.6\u00b0'), clean medium sans-serif for explanatory sentences, and small credits in standard legible sans-serif.\"\n  },\n  \"visual_evidence_quality\": {\n   \"observed\": \"Sourced public domain and Creative Commons imagery from Wikimedia Commons, NASA (Bill Ingalls), and Copernicus Sentinel data, all credited on screen.\",\n   \"interpretation\": \"Transparent sourcing provides strong credibility.\"\n  },\n  \"techniques_worth_learning\": [\n   {\n    \"technique\": \"Data callout text stacking over relevant thematic archival photo\",\n    \"example_t\": 150,\n    \"interpretation\": \"Allows complex legal and financial figures to be digested without requiring complex video animation.\"\n   }\n  ]\n },\n \"ending\": null,\n \"specific_examples\": [\n  {\n   \"t\": 150,\n   \"claim\": \"Lease cost and duration\",\n   \"evidence\": \"On-screen text: '99 YEARS the lease Russia wanted / $115 MILLION the rent, fixed, every year / 2050 term, per the agreement ratified 8 June 2005'\"\n  },\n  {\n   \"t\": 200,\n   \"claim\": \"Orbital inclination dictated by geography\",\n   \"evidence\": \"On-screen text and voiceover cite 51.6\u00b0 inclination as lowest Soyuz trajectory avoiding Chinese territory.\"\n  },\n  {\n   \"t\": 252,\n   \"claim\": \"Asset seizure by Kazakhstan\",\n   \"evidence\": \"Caption text states Kazakhstan seized the Baiterek launch complex on 7 March 2023 over a $29.7 million debt.\"\n  }\n ],\n \"limitations\": [\n  \"This review covers only the middle segment between 02:30 and 05:00 (150s to 300s). Neither the beginning nor the end of the full video was observed.\"\n ],\n \"confidence\": {\n  \"visual\": \"high\",\n  \"audio\": \"high\",\n  \"notes\": \"All text cards, dates, and voiceover audio clearly perceived and documented directly from the provided segment.\"\n }\n}"
+  },
+  {
+   "seg": [
+    300,
+    342
+   ],
+   "model": "gemini-3.8-flash",
+   "finish_reason": "STOP",
+   "response_text": "{\n \"video\": {\n  \"title_as_shown\": \"NOT OBSERVED\",\n  \"duration_seconds_perceived\": 42,\n  \"language\": \"en\"\n },\n \"opening\": null,\n \"visual_timeline\": [\n  {\n   \"t_start\": 300,\n   \"t_end\": 316.5,\n   \"observed\": \"Satellite relief map of Kazakhstan highlighting Baikonur with a red marker dot and label 'BAIKONUR', 'KAZAKHSTAN' along the bottom river area, and a white info card at top left reading 'LEASE TO 2050. RENT FIXED AT $115 MILLION. SOURCE: WIKIPEDIA SUMMARIES, NOT THE AGREEMENT'.\",\n   \"asset_type\": \"map\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Subtle slow zoom and pan across the desert terrain\",\n   \"on_screen_text\": \"LEASE TO 2050. RENT FIXED AT $115 MILLION. SOURCE: WIKIPEDIA SUMMARIES, NOT THE AGREEMENT / BAIKONUR / KAZAKHSTAN\",\n   \"typography_colour\": \"black text on white cards, white label text with drop shadow\",\n   \"transition_in\": \"continuous from previous segment\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Highlights the unreliability of surface-level summaries versus treaty text regarding Baikonur's lease and rent terms.\"\n  },\n  {\n   \"t_start\": 316.5,\n   \"t_end\": 342,\n   \"observed\": \"Satellite top-down photograph of Gagarin's Start launch complex at Baikonur Cosmodrome in the desert, labeled 'BAIKONUR' top left and caption card at the bottom reading 'Gagarin's Start, from space. Satellite image: Planet Labs, via Wikimedia Commons'.\",\n   \"asset_type\": \"photo\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Very slow gentle zoom out / drift over the launch facilities\",\n   \"on_screen_text\": \"BAIKONUR / Gagarin's Start, from space. Satellite image: Planet Labs, via Wikimedia Commons / Planet Labs, Inc., CC BY-SA 4.0, via Wikimedia Commons\",\n   \"typography_colour\": \"white text, dark grey/black text on semi-transparent white card\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Provides physical visual context for the historic launchpad now facing obsolescence and museum status as the narrator poses the core closing question.\"\n  }\n ],\n \"audio_timeline\": [\n  {\n   \"t_start\": 300,\n   \"t_end\": 316.5,\n   \"narration_delivery\": \"measured, explanatory documentary voiceover\",\n   \"music\": \"ambient electronic synth pad drone\",\n   \"sound_effects\": \"none\",\n   \"intensity_change\": \"steady\",\n   \"pause\": \"brief pause at 316s before next sentence\",\n   \"observed\": \"Narrator notes the limitations of relying on Wikipedia summaries rather than source treaties regarding rent and seizure disputes.\",\n   \"interpretation\": \"Clarifies research methodology and source limitations.\"\n  },\n  {\n   \"t_start\": 316.5,\n   \"t_end\": 342,\n   \"narration_delivery\": \"contemplative, rising to an engaging rhetorical question and clear call to action\",\n   \"music\": \"ambient synth drone slowly fading out towards the final seconds\",\n   \"sound_effects\": \"none\",\n   \"intensity_change\": \"fading\",\n   \"pause\": \"brief pauses separating rhetorical questions\",\n   \"observed\": \"Narrator outlines the trajectory of Baikonur from Soviet secret to leased Russian facility and asks viewers to debate ownership in the comments.\",\n   \"interpretation\": \"Concludes the video by framing the core geopolitical ambiguity and prompting community interaction.\"\n  }\n ],\n \"story_structure\": [\n  {\n   \"stage\": \"payoff\",\n   \"t_start\": 300,\n   \"t_end\": 332,\n   \"observed\": \"Recap of the legal, geopolitical, and historical circumstances defining Baikonur's status between Kazakhstan and Russia through 2050.\",\n   \"interpretation\": \"Synthesizes the findings of the investigative essay.\"\n  },\n  {\n   \"stage\": \"ending\",\n   \"t_start\": 332,\n   \"t_end\": 338,\n   \"observed\": \"Rhetorical question asked: 'So who really holds a spaceport? The country whose ground it is, or the country that pays the rent?'\",\n   \"interpretation\": \"Leaves the audience with the thematic core paradox of the topic.\"\n  },\n  {\n   \"stage\": \"cta\",\n   \"t_start\": 338,\n   \"t_end\": 342,\n   \"observed\": \"Narrator states: 'Tell us what you think in the comments.' followed by silence and fade out.\",\n   \"interpretation\": \"Standard audience engagement prompt to drive comments.\"\n  }\n ],\n \"production\": {\n  \"editing_rhythm\": {\n   \"observed\": \"Extremely deliberate, featuring only one cut across the entire 42-second segment.\",\n   \"estimated_cuts_per_minute\": 1.4,\n   \"measured\": false,\n   \"counted_over\": \"42 seconds\"\n  },\n  \"recurring_visual_devices\": [\n   {\n    \"device\": \"Clean text label cards with source attributions overlaid on high-resolution satellite cartography\",\n    \"example_timestamps\": [\n     300,\n     318\n    ]\n   }\n  ],\n  \"graphic_design_language\": {\n   \"observed\": \"Minimalist rectangular cards, sans-serif typography, stark white and muted background palette matching satellite earth tones.\"\n  },\n  \"colour\": {\n   \"observed\": \"Arid earth tones, beige, tan, desert brown with high contrast white informational boxes.\"\n  },\n  \"typography\": {\n   \"observed\": \"Bold uppercase geometric sans-serif for headers ('BAIKONUR', 'LEASE TO 2050') and mixed-case clean sans-serif for descriptive captions.\"\n  },\n  \"visual_evidence_quality\": {\n   \"observed\": \"High-resolution satellite imagery from Planet Labs showing clear infrastructural grid of Gagarin's Start.\",\n   \"interpretation\": \"Demonstrates credible open-source geographic intelligence.\"\n  },\n  \"techniques_worth_learning\": [\n   {\n    \"technique\": \"Ending on a broad open question paired with a slow visual zoom of the focal location to encourage audience engagement\",\n    \"example_t\": 333,\n    \"interpretation\": \"Gives the viewer time to digest the prompt while keeping visual focus locked onto the subject.\"\n   }\n  ]\n },\n \"ending\": {\n  \"final_visual\": {\n   \"t\": 342,\n   \"observed\": \"Top-down satellite overview of Gagarin's Start launchpad complex in the Kazakh steppe at Baikonur.\"\n  },\n  \"final_spoken_line\": {\n   \"t\": 338,\n   \"quote\": \"Tell us what you think in the comments.\"\n  },\n  \"cta\": {\n   \"t\": 338,\n   \"observed\": \"Verbal call to action asking viewers to comment: 'Tell us what you think in the comments.'\"\n  }\n },\n \"specific_examples\": [\n  {\n   \"t\": 300,\n   \"claim\": \"Lease to 2050 rent fixed at $115 million sourced from Wikipedia summaries\",\n   \"evidence\": \"On-screen graphic text box explicitly states: 'LEASE TO 2050. RENT FIXED AT $115 MILLION. SOURCE: WIKIPEDIA SUMMARIES, NOT THE AGREEMENT'\"\n  },\n  {\n   \"t\": 319,\n   \"claim\": \"Satellite image depicts Gagarin's Start launchpad\",\n   \"evidence\": \"Lower third text card reads 'Gagarin's Start, from space. Satellite image: Planet Labs, via Wikimedia Commons'\"\n  }\n ],\n \"limitations\": [\n  \"Only a 42-second concluding segment was provided; full narrative arc and prior contextual arguments cannot be directly verified.\"\n ],\n \"confidence\": {\n  \"visual\": \"high\",\n  \"audio\": \"high\",\n  \"notes\": \"Clear visual graphics, pristine audio narration, and unambiguous single cut.\"\n }\n}"
+  }
+ ]
+}

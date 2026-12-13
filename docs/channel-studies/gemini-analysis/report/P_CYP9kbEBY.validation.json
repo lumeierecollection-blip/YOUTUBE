@@ -1,0 +1,22 @@
+{
+ "video_id": "P_CYP9kbEBY",
+ "model": "gemini-3.8-flash",
+ "result": "FAIL",
+ "failures": [
+  "FAIL: audio_timeline entries: 7 (>= 8)",
+  "FAIL: visual entries have ordered numeric t_start/t_end",
+  "FAIL: visual timeline is chronological"
+ ],
+ "checks": [
+  "ok: status OK",
+  "ok: duration 257.0",
+  "ok: visual_timeline entries: 17 (>= max(15, analysed/30) = 15)",
+  "ok: timestamps beyond video end (+3s): 0",
+  "ok: visual timeline covers >=80% of the video (ends 258s of 257.0s)",
+  "ok: audio timeline covers >=80% of the video",
+  "ok: opening and ending spoken lines quoted",
+  "ok: audio entries describe delivery/music/effects with substance",
+  "ok: thin visual observations: 0",
+  "ok: video-input tokens 23311 vs analysed 258s (90.4/s; >=45/s expected with audio)"
+ ]
+}

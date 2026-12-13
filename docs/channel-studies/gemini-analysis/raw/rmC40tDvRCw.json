@@ -1,0 +1,1398 @@
+{
+ "video_id": "rmC40tDvRCw",
+ "url": "https://www.youtube.com/watch?v=rmC40tDvRCw",
+ "channel_key": "the-last-clause",
+ "reference_channel": "OURS (published)",
+ "role": "ours",
+ "media_resolution": "default",
+ "duration_seconds": 251,
+ "analysed_windows": [
+  [
+   0,
+   252
+  ]
+ ],
+ "not_analysed": null,
+ "segment_seconds": 150,
+ "analysis_date": "2026-12-13",
+ "label": "AI VIDEO+AUDIO ANALYSIS (Gemini); not human viewing or listening",
+ "attempts": [
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 200,
+   "seconds": 99.5,
+   "error": ""
+  },
+  {
+   "seg": [
+    150,
+    252
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    150,
+    252
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    150,
+    252
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    150,
+    252
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    150,
+    252
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    150,
+    252
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g"
+  },
+  {
+   "seg": [
+    150,
+    252
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 200,
+   "seconds": 71.0,
+   "error": ""
+  }
+ ],
+ "status": "OK",
+ "model": "gemini-3.8-flash",
+ "usage_by_request": [
+  {
+   "promptTokenCount": 14585,
+   "candidatesTokenCount": 9579,
+   "totalTokenCount": 26426,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 934
+    },
+    {
+     "modality": "VIDEO",
+     "tokenCount": 13651
+    }
+   ],
+   "thoughtsTokenCount": 2262,
+   "serviceTier": "standard"
+  },
+  {
+   "promptTokenCount": 10123,
+   "candidatesTokenCount": 4401,
+   "totalTokenCount": 15450,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 938
+    },
+    {
+     "modality": "VIDEO",
+     "tokenCount": 9185
+    }
+   ],
+   "thoughtsTokenCount": 926,
+   "serviceTier": "standard"
+  }
+ ],
+ "usage_total_tokens": 41876,
+ "usage_video_tokens": 22836,
+ "analysis": {
+  "video": {
+   "title_as_shown": "NOT OBSERVED",
+   "duration_seconds_perceived": 150,
+   "language": "en"
+  },
+  "opening": {
+   "first_visual": {
+    "t": 0,
+    "observed": "A flip-calendar graphic reading 'APRIL 2023 ONE MONTH' over a blurred, dark background of someone holding white headphones."
+   },
+   "first_spoken_line": {
+    "t": 0,
+    "quote": "April 2023."
+   },
+   "first_major_edit_or_transition": {
+    "t": 2,
+    "observed": "Quick cut to a red YouTube play button icon centered on screen with headphones in the background."
+   },
+   "hook_mechanism": {
+    "observed": "Comparison of Taylor Swift's streaming numbers on YouTube Music (9.3 million) against a single fraudster's AI bot streams (80.9 million) in the exact same month.",
+    "interpretation": "Establishes an extreme numerical disparity between the world's biggest pop star and a single fraudulent operator to immediately shock and engage the viewer."
+   },
+   "promise_to_viewer": {
+    "interpretation": "Sets up an investigation into music streaming fraud and ticket monopolies, addressing where listeners' money actually goes."
+   }
+  },
+  "ending": {
+   "final_visual": {
+    "t": 251,
+    "observed": "Close-up of hands holding folded hundred dollar bills with glowing red title text: 'WHO IS GETTING PAID?'"
+   },
+   "final_spoken_line": {
+    "t": 249,
+    "quote": "The next time you press play or buy a ticket, who do you think is getting paid?"
+   },
+   "cta": "none"
+  },
+  "visual_timeline": [
+   {
+    "t_start": 0,
+    "t_end": 2,
+    "observed": "A digital calendar card displaying 'APRIL 2023 ONE MONTH' drops into view over hands holding headphones. Lower banner text appears.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Card slides down and settles with subtle camera zoom.",
+    "on_screen_text": "APRIL 2023 ONE MONTH / ONE MONTH, TWO NUMBERS",
+    "typography_colour": "white and red on dark background",
+    "transition_in": "none",
+    "narration_relation": "direct",
+    "interpretation": "Establishes the initial timeframe of the case study."
+   },
+   {
+    "t_start": 2,
+    "t_end": 4,
+    "observed": "Red YouTube play logo appears centered over dark shot of headphones.",
+    "asset_type": "footage",
+    "motion": "animated",
+    "motion_detail": "Logo scales in; lower third banner fades in.",
+    "on_screen_text": "YOUTUBE MUSIC family plan streams",
+    "typography_colour": "white on red banner",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Identifies the platform being discussed."
+   },
+   {
+    "t_start": 4,
+    "t_end": 6,
+    "observed": "Photo of Taylor Swift performing on stage during the Eras Tour.",
+    "asset_type": "photo",
+    "motion": "camera_move",
+    "motion_detail": "Slow push in on the performer.",
+    "on_screen_text": "TAYLOR SWIFT Her entire catalogue",
+    "typography_colour": "white on red and white banner",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Introduces the legitimate artist benchmark."
+   },
+   {
+    "t_start": 6,
+    "t_end": 9,
+    "observed": "Dark background of concert crowd with large bold text '9.3M' centered.",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Text pops into frame with a red lower banner.",
+    "on_screen_text": "9.3M STREAMS: THE WHOLE TAYLOR SWIFT CATALOGUE",
+    "typography_colour": "white and red",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Highlights the legitimate stream count figure."
+   },
+   {
+    "t_start": 9,
+    "t_end": 11,
+    "observed": "Scrolling computer code on a black terminal screen with overlay text.",
+    "asset_type": "screen_recording",
+    "motion": "animated",
+    "motion_detail": "Code scrolls rapidly downwards behind glowing text overlay.",
+    "on_screen_text": "THE SAME MONTH ONE MAN'S BOTS",
+    "typography_colour": "white and glowing red",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Shifts focus to the bot operation."
+   },
+   {
+    "t_start": 11,
+    "t_end": 14,
+    "observed": "Large bold text '80.9M' centered over scrolling code background.",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Text pops in with scale bounce over rolling code.",
+    "on_screen_text": "80.9M STREAMS: HIS AI MUSIC, PLAYED BY BOTS",
+    "typography_colour": "white and red",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Presents the staggering bot stream figure."
+   },
+   {
+    "t_start": 14,
+    "t_end": 16,
+    "observed": "White paper card reading 'MICHAEL SMITH' centered on terminal background.",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Paper card slides and twists into place.",
+    "on_screen_text": "MICHAEL SMITH no verified photo",
+    "typography_colour": "black on off-white card, white on red banner",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Names the defendant while noting the lack of verified imagery."
+   },
+   {
+    "t_start": 16,
+    "t_end": 18,
+    "observed": "Dark thematic map of the Eastern United States with North Carolina highlighted in red with a pin.",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "North Carolina glows red and a pin icon drops onto the location.",
+    "on_screen_text": "WHERE HE IS FROM / NORTH CAROLINA",
+    "typography_colour": "white on red and dark gray",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Geographic localization of the perpetrator."
+   },
+   {
+    "t_start": 18,
+    "t_end": 20,
+    "observed": "Calendar card reading 'OCTOBER 2026 SENTENCED' over a blurred court gavel setting.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Calendar card drops and settles.",
+    "on_screen_text": "OCTOBER 2026 SENTENCED / A JUDGE SENTENCED HIM",
+    "typography_colour": "white and red on dark background",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Visualises legal sentencing milestone."
+   },
+   {
+    "t_start": 20,
+    "t_end": 22,
+    "observed": "Zoom into a legal court document highlighting '18 Months' in yellow.",
+    "asset_type": "document",
+    "motion": "camera_move",
+    "motion_detail": "Fast push-in zoom on highlighted phrase '18 Months In'.",
+    "on_screen_text": "18 Months In",
+    "typography_colour": "black on yellow highlight",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Presents direct legal proof of prison sentence."
+   },
+   {
+    "t_start": 22,
+    "t_end": 24,
+    "observed": "Manila case file folder with details on Michael Smith and a red 'GUILTY PLEA' stamp.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Folder flips open and 'GUILTY PLEA' stamp slams down.",
+    "on_screen_text": "NAME Michael Smith FROM North Carolina PLEA guilty SENTENCE 18 months / GUILTY PLEA",
+    "typography_colour": "typewriter black and stamped red",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Summarizes the criminal case disposition."
+   },
+   {
+    "t_start": 24,
+    "t_end": 27,
+    "observed": "Silhouette of Lady Justice statue holding scales with bold text on screen.",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Text 'CONSPIRACY TO COMMIT WIRE FRAUD' animates into view.",
+    "on_screen_text": "CONSPIRACY TO COMMIT WIRE FRAUD",
+    "typography_colour": "white and red neon glow",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Outlines the specific criminal charges."
+   },
+   {
+    "t_start": 27,
+    "t_end": 29,
+    "observed": "Dark music production studio with glowing audio mixer and text 'TWO QUESTIONS'.",
+    "asset_type": "footage",
+    "motion": "animated",
+    "motion_detail": "Slow zoom on DAW interface.",
+    "on_screen_text": "TWO QUESTIONS",
+    "typography_colour": "red neon",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Transitions the video into its core inquiry."
+   },
+   {
+    "t_start": 29,
+    "t_end": 31,
+    "observed": "Hands placing white headphones down, accompanied by Spotify, Deezer, and YouTube icons.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Hands move headphones while company logos animate above them.",
+    "on_screen_text": "SPOTIFY DEEZER YOUTUBE",
+    "typography_colour": "green, purple, red logos with white text",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Posits question about real listening across major streaming services."
+   },
+   {
+    "t_start": 31,
+    "t_end": 34,
+    "observed": "Crowd at a live concert with stage lights, followed by close-up of cash bills with text overlay.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Stage strobe effects followed by tilt on US hundred-dollar bills.",
+    "on_screen_text": "WHEN YOU PAY FOR MUSIC / WHERE DOES THE MONEY GO?",
+    "typography_colour": "white and glowing red",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Introduces the financial flow question."
+   },
+   {
+    "t_start": 34,
+    "t_end": 36,
+    "observed": "Dark server room hallway with bold text 'ALMOST BORING'.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Forward tracking shot down server corridor.",
+    "on_screen_text": "ALMOST BORING",
+    "typography_colour": "white and red",
+    "transition_in": "flash cut",
+    "narration_relation": "direct",
+    "interpretation": "Frames the fraud technique as surprisingly simple."
+   },
+   {
+    "t_start": 36,
+    "t_end": 38,
+    "observed": "A grid of small gray squares filling up with red squares to depict fake accounts.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Squares consecutively highlight in red.",
+    "on_screen_text": "FAKE ACCOUNTS, PROSECUTORS SAY",
+    "typography_colour": "white on red banner",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Visualises automated accounts created for streaming manipulation."
+   },
+   {
+    "t_start": 38,
+    "t_end": 41,
+    "observed": "Spotify logo floating in the center of the server room corridor.",
+    "asset_type": "animation",
+    "motion": "camera_move",
+    "motion_detail": "Push-in down corridor towards circular Spotify icon.",
+    "on_screen_text": "INCLUDING SPOTIFY",
+    "typography_colour": "white on red banner",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Identifies Spotify among targeted platforms."
+   },
+   {
+    "t_start": 41,
+    "t_end": 43,
+    "observed": "Computer terminal with running code scripts and text 'SOFTWARE PRESSED PLAY'.",
+    "asset_type": "screen_recording",
+    "motion": "animated",
+    "motion_detail": "Rapid text generation on command prompt.",
+    "on_screen_text": "SOFTWARE PRESSED PLAY",
+    "typography_colour": "white on red banner",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Depicts automation executing music streams."
+   },
+   {
+    "t_start": 43,
+    "t_end": 46,
+    "observed": "Music studio DAW display screen with layered text cards.",
+    "asset_type": "footage",
+    "motion": "animated",
+    "motion_detail": "Labels appear sequentially over dark studio shot.",
+    "on_screen_text": "WHAT THE ACCOUNTS PLAYED / SONGS HE OWNED / GENERALLY MADE WITH AI",
+    "typography_colour": "black on white cards",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Explains the content streamed was AI-generated music owned by Smith."
+   },
+   {
+    "t_start": 46,
+    "t_end": 49,
+    "observed": "Bold text '10,000' appearing over computer code.",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Scale bump and floating code background.",
+    "on_screen_text": "10,000 BOT ACCOUNTS AT ONCE, AT TIMES",
+    "typography_colour": "white and red banner",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Demonstrates the scale of the bot farm."
+   },
+   {
+    "t_start": 49,
+    "t_end": 53,
+    "observed": "Text '$7M+' over US currency bills, transitioning to Justice Department legal filing highlighting the $8 million figure.",
+    "asset_type": "document",
+    "motion": "camera_move",
+    "motion_detail": "Push into highlighted paragraph of Department of Justice indictment.",
+    "on_screen_text": "$7M+ / ...entire catalogue of Taylor Swift received 9.3 million streams... fraudulently obtain more than $8 million in royalties...",
+    "typography_colour": "white and yellow highlight on document",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Provides legal documentation of total illicit royalties collected."
+   },
+   {
+    "t_start": 53,
+    "t_end": 56,
+    "observed": "Silhouette of Lady Justice statue with bold text about forfeiture.",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Text illuminates with red drop glow.",
+    "on_screen_text": "ORDERED TO FORFEIT JUST OVER $8M",
+    "typography_colour": "white and red",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "States financial consequence of the criminal sentence."
+   },
+   {
+    "t_start": 56,
+    "t_end": 60,
+    "observed": "Hands with headphones followed by an expanding grid of white squares filling the screen.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Grid duplicates across screen to illustrate volume.",
+    "on_screen_text": "THAT'S ONE MAN / WHAT ARRIVES EVERY DAY",
+    "typography_colour": "white and red",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Bridges from one individual case to industry-wide upload volume."
+   },
+   {
+    "t_start": 60,
+    "t_end": 62,
+    "observed": "Giant white numeral '2' in the center of the dark server room corridor.",
+    "asset_type": "text_card",
+    "motion": "camera_move",
+    "motion_detail": "Camera tracks through the giant '2'.",
+    "on_screen_text": "2",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "structural",
+    "interpretation": "Chapter marker for section 2."
+   },
+   {
+    "t_start": 62,
+    "t_end": 64,
+    "observed": "Producer in studio, Deezer purple heart logo displays prominently.",
+    "asset_type": "footage",
+    "motion": "animated",
+    "motion_detail": "Deezer icon pulses into view with caption.",
+    "on_screen_text": "DEEZER, A STREAMING SERVICE",
+    "typography_colour": "purple logo, white text on red banner",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Introduces Deezer's platform findings."
+   },
+   {
+    "t_start": 64,
+    "t_end": 68,
+    "observed": "Calendar card 'JUNE 2026 PEAK' transitions into an official Deezer newsroom press release screenshot.",
+    "asset_type": "document",
+    "motion": "animated",
+    "motion_detail": "Card drops, then cuts to press release with yellow highlight on 'more than 50% of total uploads of new music'.",
+    "on_screen_text": "JUNE 2026 PEAK / MORE THAN HALF OF NEW UPLOADS, AT PEAK / Deezer Newsroom... more than 50% of total uploads of new music...",
+    "typography_colour": "white and red banner, yellow highlight",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Documents Deezer's announcement on AI music upload volume surpassing human uploads."
+   },
+   {
+    "t_start": 68,
+    "t_end": 70,
+    "observed": "Dark headphones shot overlaid with 'THE STRANGE PART'.",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Pulsing red glow text.",
+    "on_screen_text": "THE STRANGE PART",
+    "typography_colour": "white and glowing red",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Builds suspense before revealing listener metrics."
+   },
+   {
+    "t_start": 70,
+    "t_end": 74,
+    "observed": "Deezer logo with an animated row of squares where only 1 to 3 out of 100 turn red.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Squares light up sequentially, illustrating 1 to 3 percent.",
+    "on_screen_text": "DEEZER SAYS / ONLY 1 TO 3 IN 100 STREAMS",
+    "typography_colour": "white and red",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Illustrates that despite 50% of uploads being AI, only 1-3% of streams go to AI music."
+   },
+   {
+    "t_start": 74,
+    "t_end": 80,
+    "observed": "Code terminal transitioning to a square grid where up to 85 out of 100 squares turn red, followed by Deezer article highlighting.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Blocks rapidly fill red; document excerpt slides into frame highlighting 'Up to 85% of streams on fully AI-generated tracks were identified as fraudulent'.",
+    "on_screen_text": "ON THOSE TRACKS / UP TO 85 IN 100 IDENTIFIED AS FRAUDULENT, 2025",
+    "typography_colour": "white and red, yellow document highlight",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Visualizes that the majority of streams on AI tracks are artificial/bot fraud."
+   },
+   {
+    "t_start": 80,
+    "t_end": 85,
+    "observed": "Server room corridor with horizontal rule and text emphasizing platform measurement context.",
+    "asset_type": "text_card",
+    "motion": "camera_move",
+    "motion_detail": "Slow forward dolly down server racks.",
+    "on_screen_text": "KEEP IN MIND ONE COMPANY MEASURING ITS OWN PLATFORM",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Contextualizes data source limitations."
+   },
+   {
+    "t_start": 85,
+    "t_end": 90,
+    "observed": "Studio setting and hands holding headphones with bold glowing text summaries.",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Text cards fade in and glow sequentially.",
+    "on_screen_text": "A FLOOD OF SONGS / MUCH OF THE LISTENING ISN'T LISTENING",
+    "typography_colour": "white and glowing red",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Concludes section 2 by summarizing synthetic listening."
+   },
+   {
+    "t_start": 90,
+    "t_end": 92,
+    "observed": "Giant white numeral '3' moving through server room corridor.",
+    "asset_type": "text_card",
+    "motion": "camera_move",
+    "motion_detail": "Push through numeral '3'.",
+    "on_screen_text": "3",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "structural",
+    "interpretation": "Chapter marker for section 3 on live music."
+   },
+   {
+    "t_start": 92,
+    "t_end": 96,
+    "observed": "Split screen: left shows person with headphones labeled 'STREAMS', right shows concert crowd labeled 'THE LIVE SHOW', then expands to full concert.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Split screen wipes to full concert crowd shot.",
+    "on_screen_text": "STREAMS / THE LIVE SHOW / THE NIGHT YOU ACTUALLY GO",
+    "typography_colour": "white on red banner and bold white text",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Contrasts streaming with live touring revenue."
+   },
+   {
+    "t_start": 96,
+    "t_end": 100,
+    "observed": "Calendar card 'JANUARY 2023 PRE-SALE' flips into Ticketmaster logo over concert backdrop.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Calendar card drops and shifts into Ticketmaster logo graphic.",
+    "on_screen_text": "JANUARY 2023 PRE-SALE / A PRE-SALE BREAKS DOWN / ticketmaster / TICKETMASTER'S SYSTEM BROKE DOWN",
+    "typography_colour": "white and red banners",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Introduces the infamous Ticketmaster Eras Tour presale meltdown."
+   },
+   {
+    "t_start": 100,
+    "t_end": 102,
+    "observed": "Taylor Swift on stage singing in glittery outfit.",
+    "asset_type": "photo",
+    "motion": "camera_move",
+    "motion_detail": "Slow zoom in.",
+    "on_screen_text": "TAYLOR SWIFT Her tour pre-sale",
+    "typography_colour": "white on red banner",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Connects incident back to Taylor Swift's tour."
+   },
+   {
+    "t_start": 102,
+    "t_end": 107,
+    "observed": "Washington Monument against blue sky with text, fading into portrait of Senator Amy Klobuchar.",
+    "asset_type": "photo",
+    "motion": "animated",
+    "motion_detail": "Cross-dissolve from monument to senator portrait with lower third.",
+    "on_screen_text": "THE SENATE HELD A HEARING / SEN. AMY KLOBUCHAR Chair of the antitrust subcommittee",
+    "typography_colour": "white on red banners",
+    "transition_in": "dissolve",
+    "narration_relation": "direct",
+    "interpretation": "Introduces the congressional antitrust hearing on Ticketmaster."
+   },
+   {
+    "t_start": 107,
+    "t_end": 120,
+    "observed": "C-SPAN / Yahoo Finance broadcast footage of Senator Amy Klobuchar addressing the hearing committee from the dais.",
+    "asset_type": "talking_head",
+    "motion": "camera_move",
+    "motion_detail": "Static broadcast framing with minor reframing.",
+    "on_screen_text": "AMY KLOBUCHAR U.S. senator, chair of the antitrust subcommittee, 24 January 2023 / MS. KLOBUCHAR",
+    "typography_colour": "white on dark lower-third banner",
+    "transition_in": "cut",
+    "narration_relation": "complementary",
+    "interpretation": "Presents primary testimony criticizing Live Nation's monopoly power."
+   },
+   {
+    "t_start": 120,
+    "t_end": 126,
+    "observed": "Ticketmaster logo labeled 'OWNED BY LIVE NATION', followed by split graphics introducing Joe Berchtold and Jack Groetzinger.",
+    "asset_type": "photo",
+    "motion": "animated",
+    "motion_detail": "Sliding split screen with 'VS' graphic between Live Nation and SeatGeek.",
+    "on_screen_text": "ticketmaster OWNED BY LIVE NATION / JOE BERCHTOLD President, Live Nation Entertainment / JACK GROETZINGER Chief executive and co-founder, SeatGeek / LIVE NATION VS SEATGEEK",
+    "typography_colour": "white on red banners, red VS badge",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Frames the hearing clash between industry incumbent and challenger."
+   },
+   {
+    "t_start": 126,
+    "t_end": 140,
+    "observed": "Hearing footage of Joe Berchtold testifying at witness table.",
+    "asset_type": "talking_head",
+    "motion": "static",
+    "motion_detail": "Broadcast television close-up shot.",
+    "on_screen_text": "JOE BERCHTOLD President, Live Nation Entertainment, 24 January 2023 / Mr. Joe Berchtold",
+    "typography_colour": "white on dark lower third banner",
+    "transition_in": "cut",
+    "narration_relation": "complementary",
+    "interpretation": "Presents Live Nation's defense regarding service fees and pricing."
+   },
+   {
+    "t_start": 140,
+    "t_end": 150,
+    "observed": "Hearing footage of Jack Groetzinger (SeatGeek CEO) testifying at witness table.",
+    "asset_type": "talking_head",
+    "motion": "static",
+    "motion_detail": "Broadcast television close-up shot.",
+    "on_screen_text": "JACK GROETZINGER Chief executive and co-founder, SeatGeek, 24 January 2023 / Mr. Jack Groetzinger",
+    "typography_colour": "white on dark lower third banner",
+    "transition_in": "cut",
+    "narration_relation": "complementary",
+    "interpretation": "Presents competitor testimony alleging venue coercion by Live Nation."
+   },
+   {
+    "t_start": 150,
+    "t_end": 153,
+    "observed": "Congressional hearing video of Jack Groetzinger speaking at a microphone with nameplate and lower-third identification.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Static medium shot with slight natural movement, lower third present",
+    "on_screen_text": "JACK GROETZINGER Chief executive and co-founder, SeatGeek, 24 January 2023",
+    "typography_colour": "white on dark grey",
+    "transition_in": "cut",
+    "narration_relation": "source_audio",
+    "interpretation": "Provides direct testimony from an industry competitor advocating for breaking up Ticketmaster."
+   },
+   {
+    "t_start": 153,
+    "t_end": 156,
+    "observed": "Concert crowd silhouette in the background with centered glowing text overlay.",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Pulsing text zoom and red glow",
+    "on_screen_text": "SOMEONE WHO PLAYS THE SHOWS",
+    "typography_colour": "white and glowing red",
+    "transition_in": "flash cut",
+    "narration_relation": "spoken_words_match",
+    "interpretation": "Transitions topic from industry executives to the perspective of performing artists."
+   },
+   {
+    "t_start": 156,
+    "t_end": 158,
+    "observed": "Still portrait cut-out of Clyde Lawrence against a dark concert background with red name box.",
+    "asset_type": "archival_photo",
+    "motion": "animated",
+    "motion_detail": "Subtle zoom",
+    "on_screen_text": "CLYDE LAWRENCE Musician, of the band Lawrence",
+    "typography_colour": "white and red",
+    "transition_in": "cut",
+    "narration_relation": "illustrative",
+    "interpretation": "Introduces the musician witness testifying on ticket split economics."
+   },
+   {
+    "t_start": 158,
+    "t_end": 160,
+    "observed": "Close-up of hands counting US hundred dollar bills with glowing title text overlay.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Hand movement holding cash with red glowing text",
+    "on_screen_text": "THE SUMS ON ONE TICKET",
+    "typography_colour": "white and red",
+    "transition_in": "cut",
+    "narration_relation": "spoken_words_match",
+    "interpretation": "Sets up the breakdown of ticket fee allocations."
+   },
+   {
+    "t_start": 160,
+    "t_end": 180,
+    "observed": "Congressional hearing footage of Clyde Lawrence testifying with hand gestures in front of microphone.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Static medium shot of witness speaking",
+    "on_screen_text": "CLYDE LAWRENCE Musician, the band Lawrence, 24 January 2023",
+    "typography_colour": "white on dark grey",
+    "transition_in": "cut",
+    "narration_relation": "source_audio",
+    "interpretation": "Shows Clyde Lawrence explaining the $30 face value ticket split vs actual paid price of $42."
+   },
+   {
+    "t_start": 180,
+    "t_end": 188,
+    "observed": "Rapid animated sequence displaying ticket numbers: $30 listed price, $42 total paid, $12 band take, over concert and cash backgrounds.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Large typography slamming on screen sequentially",
+    "on_screen_text": "$30 THE LISTED PRICE / $42 / $12 ABOUT WHAT THE BAND GOT / A FEE THEY CAN'T SEE COMING",
+    "typography_colour": "white and glowing red",
+    "transition_in": "rapid cuts",
+    "narration_relation": "spoken_words_match",
+    "interpretation": "Emphasizes the disproportionate distribution of revenue and hidden fees for artists and consumers."
+   },
+   {
+    "t_start": 188,
+    "t_end": 201,
+    "observed": "Return to hearing testimony footage of Clyde Lawrence explaining lack of visibility into fees.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Medium shot of witness speaking and gesturing",
+    "on_screen_text": "CLYDE LAWRENCE Musician, the band Lawrence, 24 January 2023",
+    "typography_colour": "white on dark grey",
+    "transition_in": "cut",
+    "narration_relation": "source_audio",
+    "interpretation": "Concludes musician's testimony about having no prior knowledge of fee levels until tickets go on public sale."
+   },
+   {
+    "t_start": 201,
+    "t_end": 206,
+    "observed": "Countdown number graphic transitioning to a calendar block showing April 15, 2026.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Calendar page flip / slide animation over dark law library background",
+    "on_screen_text": "4 / APRIL 15 2026 THREE YEARS LATER, A JURY",
+    "typography_colour": "white, red, and black",
+    "transition_in": "whip transition",
+    "narration_relation": "spoken_words_match",
+    "interpretation": "Introduces chapter 4 detailing the antitrust verdict outcome."
+   },
+   {
+    "t_start": 206,
+    "t_end": 213,
+    "observed": "Simulated news article excerpt detailing jury finding against Live Nation and Ticketmaster, transitioning to statue of Lady Justice with glowing text overlay.",
+    "asset_type": "document",
+    "motion": "animated",
+    "motion_detail": "Text scrolling with yellow highlight, dissolving to statue",
+    "on_screen_text": "ILLEGALLY MAINTAINED MONOPOLY POWER",
+    "typography_colour": "white and red",
+    "transition_in": "dissolve",
+    "narration_relation": "spoken_words_match",
+    "interpretation": "Provides documentation of the legal finding that Ticketmaster held an illegal monopoly."
+   },
+   {
+    "t_start": 213,
+    "t_end": 220,
+    "observed": "Highlighting news article excerpt regarding overcharge per ticket, dissolving to $1.72 graphic card.",
+    "asset_type": "chart",
+    "motion": "animated",
+    "motion_detail": "Number ticker and text reveal",
+    "on_screen_text": "$1.72 OVERCHARGE PER TICKET IN THE STATES THAT SUED, AT MAJOR VENUES",
+    "typography_colour": "white and red",
+    "transition_in": "cut",
+    "narration_relation": "spoken_words_match",
+    "interpretation": "Shows the specific calculated overcharge damages per ticket found by the jury."
+   },
+   {
+    "t_start": 220,
+    "t_end": 226,
+    "observed": "Dark courtroom background with text 'IT ISN'T OVER', followed by calendar icon of March 2026 settlement and text 'NO ADMISSION OF WRONGDOING'.",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Fading in text overlays with glowing red drop shadow",
+    "on_screen_text": "IT ISN'T OVER / MARCH 2026 SETTLEMENT / NO ADMISSION OF WRONGDOING",
+    "typography_colour": "white and glowing red",
+    "transition_in": "fade",
+    "narration_relation": "spoken_words_match",
+    "interpretation": "Explains that the Department of Justice settled separately and the verdict is being appealed."
+   },
+   {
+    "t_start": 226,
+    "t_end": 233,
+    "observed": "Archival photo of Live Nation president at hearing and portrait of Judge Arun Subramanian.",
+    "asset_type": "archival_photo",
+    "motion": "animated",
+    "motion_detail": "Sliding cards side by side",
+    "on_screen_text": "LIVE NATION The company is challenging the verdict / JUDGE ARUN SUBRAMANIAN Still to decide what happens next",
+    "typography_colour": "white and red",
+    "transition_in": "slide",
+    "narration_relation": "spoken_words_match",
+    "interpretation": "Identifies the key actors involved in the unresolved legal aftermath."
+   },
+   {
+    "t_start": 233,
+    "t_end": 243,
+    "observed": "Sequential cards recapping the video's three core case studies: Deezer streaming fraud, Ticketmaster antitrust verdict, with headlines side-by-side.",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Quick flashes of logos and DOJ press release documents",
+    "on_screen_text": "ONE MAN'S GUILTY PLEA / DEEZER ONE SERVICE'S ALARM / ticketmaster ONE JURY VERDICT / NONE IS THE WHOLE INDUSTRY / TOGETHER",
+    "typography_colour": "white, purple, and red",
+    "transition_in": "rapid cuts",
+    "narration_relation": "spoken_words_match",
+    "interpretation": "Synthesizes the three investigations presented in the video to summarize systemic industry-wide issues."
+   },
+   {
+    "t_start": 243,
+    "t_end": 252,
+    "observed": "Montage of person picking up headphones, concert stage lights with crowd, cash counting, and final question text card.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Rapid cuts with slow motion footage and final glowing text",
+    "on_screen_text": "YOU PRESS PLAY / OR BUY A TICKET / WHO IS GETTING PAID?",
+    "typography_colour": "white and red",
+    "transition_in": "cut",
+    "narration_relation": "spoken_words_match",
+    "interpretation": "Leaves the viewer with a lingering rhetorical question about music industry compensation."
+   }
+  ],
+  "audio_timeline": [
+   {
+    "t_start": 0,
+    "t_end": 35,
+    "narration_delivery": "Clear, steady, documentary narrator delivering factual setup and figures.",
+    "music": "Low ambient synth drone building subtle tension.",
+    "sound_effects": "Subtle paper shuffle and digital whoosh sound effects on graphic entrances.",
+    "intensity_change": "Moderate building intensity.",
+    "pause": "none",
+    "observed": "Narrator contrasts Taylor Swift's 9.3 million streams with Michael Smith's 80.9 million bot streams, describes Smith's sentencing, and poses the central investigation questions.",
+    "interpretation": "Engages viewer curiosity with dramatic contrast in numbers."
+   },
+   {
+    "t_start": 35,
+    "t_end": 60,
+    "narration_delivery": "Informative expository tone explaining mechanics.",
+    "music": "Pulsing electronic bassline and ticking rhythmic synth.",
+    "sound_effects": "Digital computer clicks, whooshes, mechanical stamp slam at 0:23.",
+    "intensity_change": "Maintains steady rhythmic pace.",
+    "pause": "Brief pause around 0:34 before chapter 1 topic.",
+    "observed": "Narrator describes fake accounts, automated software playing AI music, the 10,000 concurrent bot accounts, and the $8M+ in royalties.",
+    "interpretation": "Demystifies the mechanical nature of streaming bot fraud."
+   },
+   {
+    "t_start": 60,
+    "t_end": 90,
+    "narration_delivery": "Analytical and reflective tone.",
+    "music": "Sparse atmospheric electronic pad with pulsing sub-bass.",
+    "sound_effects": "Digital glitch and UI chime on square animations.",
+    "intensity_change": "Heightened curiosity when presenting Deezer's paradox.",
+    "pause": "Short pause at 1:25 ('But sit with it...').",
+    "observed": "Narrator discusses Deezer's data showing AI uploads passing 50% of total, yet only driving 1-3% of streams, with 85% of those streams being fake.",
+    "interpretation": "Highlights the irony that most AI music is streamed by bots rather than human listeners."
+   },
+   {
+    "t_start": 90,
+    "t_end": 107,
+    "narration_delivery": "Direct and dramatic transition to live music.",
+    "music": "Subtle low bass rumble and distant stadium reverb.",
+    "sound_effects": "Whoosh transitions.",
+    "intensity_change": "Rising intensity as live concerts and Ticketmaster meltdown are introduced.",
+    "pause": "Pause before congressional hearing clip.",
+    "observed": "Narrator explains live shows represent the other half of music revenue, recounting the January 2023 Ticketmaster breakdown and Senate hearing.",
+    "interpretation": "Shifts the narrative from digital streaming fraud to live ticketing monopolies."
+   },
+   {
+    "t_start": 107,
+    "t_end": 126,
+    "narration_delivery": "Direct hearing audio: Amy Klobuchar speaking firmly and critically.",
+    "music": "None (original broadcast audio).",
+    "sound_effects": "Microphone room acoustics and gavel/paper handling.",
+    "intensity_change": "High rhetorical intensity from senator's speech.",
+    "pause": "none",
+    "observed": "Senator Klobuchar states: 'This is all a definition of monopoly, because Live Nation is so powerful that it doesn't even need to exert pressure...'. Narrator briefly resumes at 1:20 to introduce executives.",
+    "interpretation": "Establishes institutional condemnation of Live Nation's market dominance."
+   },
+   {
+    "t_start": 126,
+    "t_end": 150,
+    "narration_delivery": "Direct hearing audio: Joe Berchtold speaking defensively, followed by Jack Groetzinger testifying firmly.",
+    "music": "None.",
+    "sound_effects": "Hearing room ambience.",
+    "intensity_change": "Adversarial contrast between corporate defense and competitor allegation.",
+    "pause": "none",
+    "observed": "Berchtold claims Live Nation does not set service fees and artists control pricing. Groetzinger counters that venues fear losing Live Nation concerts if they don't use Ticketmaster.",
+    "interpretation": "Presents the direct conflict between Live Nation's claims and competitor pushback."
+   },
+   {
+    "t_start": 150,
+    "t_end": 153,
+    "narration_delivery": "live witness testimony",
+    "music": "faint low ambient drone",
+    "sound_effects": "microphone acoustic resonance",
+    "intensity_change": "steady",
+    "pause": "none",
+    "observed": "Jack Groetzinger: 'in this industry is to break up Ticketmaster and Live Nation.'",
+    "interpretation": "Direct archival quote establishing the antitrust call."
+   },
+   {
+    "t_start": 153,
+    "t_end": 160,
+    "narration_delivery": "narrator, assertive and measured",
+    "music": "dark pulsating synth bass",
+    "sound_effects": "whoosh impact",
+    "intensity_change": "rising",
+    "pause": "none",
+    "observed": "Narrator: 'Then came someone who actually plays the shows. Clyde Lawrence, of the band Lawrence, did the sums on one ticket.'",
+    "interpretation": "Introduces witness testimony from the perspective of an artist."
+   },
+   {
+    "t_start": 160,
+    "t_end": 180,
+    "narration_delivery": "live witness testimony, conversational and detailed",
+    "music": "subtle low pad under speech",
+    "sound_effects": "hearing room acoustics",
+    "intensity_change": "calm, explanatory",
+    "pause": "brief pauses between sentences",
+    "observed": "Clyde Lawrence: 'The tickets were listed at $30, and our pay ended up shaking out to about $12 of each ticket. But in this hypothetical show, the fan did not pay $30 for that ticket. The fan paid $42 because Ticketmaster tacked on a 40% fee. And for the record, we've had them go as high as 82%.'",
+    "interpretation": "Clear breakdown of ticket fees versus band compensation."
+   },
+   {
+    "t_start": 180,
+    "t_end": 188,
+    "narration_delivery": "narrator, fast-paced punchy recap",
+    "music": "syncopated electronic beat kicks in",
+    "sound_effects": "bass drop / riser",
+    "intensity_change": "sharp increase",
+    "pause": "micro pauses between numbers",
+    "observed": "Narrator: 'Listed at 30. You pay 42. The band gets about 12. And the band doesn't get to see that fee coming.'",
+    "interpretation": "Reinforces the math with rapid-fire delivery."
+   },
+   {
+    "t_start": 188,
+    "t_end": 201,
+    "narration_delivery": "live witness testimony, emphatic",
+    "music": "low sustained electronic tone",
+    "sound_effects": "room acoustics",
+    "intensity_change": "moderate",
+    "pause": "none",
+    "observed": "Clyde Lawrence: 'And to be clear, we have absolutely zero say or visibility in how much these fees will be. We find out the same way as everyone else, by logging onto Ticketmaster once the show already goes on sale.'",
+    "interpretation": "Highlights lack of transparency."
+   },
+   {
+    "t_start": 201,
+    "t_end": 220,
+    "narration_delivery": "narrator, investigative and authoritative",
+    "music": "steady investigative bassline and synth pulse",
+    "sound_effects": "riser transition, paper rustle",
+    "intensity_change": "building",
+    "pause": "none",
+    "observed": "Narrator: 'Three years later, a jury weighed in. On April 15, 2026, it found Live Nation and Ticketmaster illegally maintained monopoly power in ticketing, and that Ticketmaster overcharged concertgoers in the states that sued by a $1.72 a ticket at major venues.'",
+    "interpretation": "Reports legal verdict finding monopoly abuse."
+   },
+   {
+    "t_start": 220,
+    "t_end": 233,
+    "narration_delivery": "narrator, cautious and serious",
+    "music": "dark ambient suspense drone",
+    "sound_effects": "soft thud transition",
+    "intensity_change": "lowered intensity",
+    "pause": "slight pause after 'It isn't over'",
+    "observed": "Narrator: 'It isn't over. The Justice Department had already settled with the company in March, with no admission of wrongdoing. Live Nation is challenging the verdict, and the judge still has to decide what happens next.'",
+    "interpretation": "Notes the complexity and ongoing nature of the legal battle."
+   },
+   {
+    "t_start": 233,
+    "t_end": 252,
+    "narration_delivery": "narrator, climactic and reflective",
+    "music": "full cinematic synth chord progression resolving to low drone",
+    "sound_effects": "impact hits on title cards",
+    "intensity_change": "climactic peak then fading out",
+    "pause": "pause before final line",
+    "observed": "Narrator: 'So, one man's guilty plea, one streaming service's alarm, and one jury verdict that's still being fought. None of them is the whole industry. Together, they're hard to unhear. The next time you press play or buy a ticket, who do you think is getting paid?'",
+    "interpretation": "Concluding synthesis and thought-provoking question for the audience."
+   }
+  ],
+  "story_structure": [
+   {
+    "stage": "setup",
+    "t_start": 0,
+    "t_end": 34,
+    "observed": "Introduction of Michael Smith's bot scheme compared to Taylor Swift, his guilty plea, and the core questions about where music money goes.",
+    "interpretation": "Hooks the audience with a stark case study before expanding scope."
+   },
+   {
+    "stage": "development",
+    "t_start": 34,
+    "t_end": 60,
+    "observed": "Detailed breakdown of the streaming bot farm mechanics, scale, and millions in fraudulent royalties.",
+    "interpretation": "Explains how fake streaming works in practice."
+   },
+   {
+    "stage": "evidence",
+    "t_start": 60,
+    "t_end": 90,
+    "observed": "Deezer platform data revealing over 50% AI uploads at peak, but only 1-3% of listening, of which up to 85% is fraudulent.",
+    "interpretation": "Proves the systemic, platform-wide scale of ghost listening."
+   },
+   {
+    "stage": "escalation",
+    "t_start": 90,
+    "t_end": 150,
+    "observed": "Shift to live concerts, the Ticketmaster Eras Tour presale crash, and Senate antitrust hearing testimony between Live Nation and SeatGeek.",
+    "interpretation": "Expands the investigation from recorded music streaming manipulation to live entertainment monopolization."
+   },
+   {
+    "stage": "evidence",
+    "t_start": 150,
+    "t_end": 201,
+    "observed": "Witness testimony from Clyde Lawrence dissecting ticket pricing fees versus artist revenue.",
+    "interpretation": "Demonstrates consumer and artist harm caused by ticketing fee structures."
+   },
+   {
+    "stage": "payoff",
+    "t_start": 201,
+    "t_end": 220,
+    "observed": "Presentation of jury verdict against Live Nation / Ticketmaster finding illegal monopoly power.",
+    "interpretation": "Delivers the legal resolution and validation of the antitrust concerns."
+   },
+   {
+    "stage": "ending",
+    "t_start": 220,
+    "t_end": 252,
+    "observed": "Caveats regarding appeals and settlements, recap of three case studies, and closing philosophical question.",
+    "interpretation": "Wraps up the video by linking all three segments into a unified commentary on music industry exploitation."
+   }
+  ],
+  "specific_examples": [
+   {
+    "t": 7,
+    "claim": "Taylor Swift's entire catalogue had 9.3 million streams on YouTube Music family plan in April 2023.",
+    "evidence": "On-screen graphic '9.3M STREAMS: THE WHOLE TAYLOR SWIFT CATALOGUE' citing justice.gov filing."
+   },
+   {
+    "t": 12,
+    "claim": "Michael Smith's bot accounts streamed his AI music 80.9 million times in the same month.",
+    "evidence": "Graphic '80.9M STREAMS: HIS AI MUSIC, PLAYED BY BOTS' citing justice.gov indictment excerpt."
+   },
+   {
+    "t": 66,
+    "claim": "Deezer reported that AI-generated tracks reached over 50% of new uploads at their peak in June.",
+    "evidence": "Deezer Newsroom press release excerpt shown with text 'more than 50% of total uploads of new music'."
+   },
+   {
+    "t": 118,
+    "claim": "Up to 85% of streams on AI tracks on Deezer were identified as fraudulent.",
+    "evidence": "Deezer documentation highlighted on screen stating 'Up to 85% of streams on fully AI-generated tracks were identified as fraudulent in 2025'."
+   },
+   {
+    "t": 162,
+    "claim": "Band Lawrence received $12 from a $30 ticket while fans paid $42 total due to a 40% Ticketmaster fee",
+    "evidence": "Testimony of Clyde Lawrence before Senate Judiciary Committee."
+   },
+   {
+    "t": 208,
+    "claim": "Jury found Live Nation and Ticketmaster illegally maintained monopoly power and overcharged concertgoers by $1.72 per ticket",
+    "evidence": "NBC News article graphic shown on screen citing court verdict."
+   }
+  ],
+  "limitations": [
+   "Only the first 150 seconds were analyzed as requested; conclusion and call to action are in later segments.",
+   "Segment starts mid-thought during Jack Groetzinger's Senate testimony at 150 seconds."
+  ],
+  "production_by_segment": [
+   {
+    "segment": [
+     0,
+     150
+    ],
+    "production": {
+     "editing_rhythm": {
+      "observed": "Fast, metric-driven editing in the first 90 seconds with graphic changes every 2 to 3 seconds, settling into longer documentary hearing clips after 1:47.",
+      "estimated_cuts_per_minute": 24,
+      "measured": false,
+      "counted_over": "0:00 to 2:30"
+     },
+     "recurring_visual_devices": [
+      {
+       "device": "Flip-calendar cards with bold year and month for temporal markers",
+       "example_timestamps": [
+        0,
+        18,
+        64,
+        96
+       ]
+      },
+      {
+       "device": "Grid of small square icons highlighting percentages and volume",
+       "example_timestamps": [
+        36,
+        58,
+        71,
+        76
+       ]
+      },
+      {
+       "device": "Server room corridor as transitional / thematic background",
+       "example_timestamps": [
+        35,
+        60,
+        80,
+        90
+       ]
+      },
+      {
+       "device": "Official document zooms with yellow highlighting",
+       "example_timestamps": [
+        20,
+        51,
+        66,
+        78
+       ]
+      }
+     ],
+     "graphic_design_language": {
+      "observed": "Clean minimalist cards on dark backgrounds, using red accent banners, bold sans-serif typography, and animated diagrams illustrating streaming metrics."
+     },
+     "colour": {
+      "observed": "Dominated by dark gray and black backgrounds with high-contrast red highlights, white text, and platform brand colors (Spotify green, Deezer purple, YouTube red)."
+     },
+     "typography": {
+      "observed": "Heavy bold sans-serif font for headlines and numbers; clean medium-weight sans-serif for secondary captions and labels."
+     },
+     "visual_evidence_quality": {
+      "observed": "Primary legal documents from justice.gov, verified newsroom statements from Deezer, and official C-SPAN/Yahoo Finance senate committee testimony.",
+      "interpretation": "Provides rigorous, verifiable evidence directly corroborating narration claims."
+     },
+     "techniques_worth_learning": [
+      {
+       "technique": "Unit-grid visualization for percentages (1 to 3 out of 100, 85 out of 100)",
+       "example_t": 71,
+       "interpretation": "Instantly communicates abstract statistical fractions in an intuitive visual form."
+      },
+      {
+       "technique": "Contrasting giant headline figures side-by-side (9.3M vs 80.9M)",
+       "example_t": 7,
+       "interpretation": "Creates immediate cognitive dissonance that draws viewers deeper into the video."
+      }
+     ]
+    }
+   },
+   {
+    "segment": [
+     150,
+     252
+    ],
+    "production": {
+     "editing_rhythm": {
+      "observed": "Fast rhythmic cuts during statistical cards and summary recaps alternating with longer uninterrupted takes of congressional hearing testimony.",
+      "estimated_cuts_per_minute": 24,
+      "measured": false,
+      "counted_over": "150s to 252s (102 seconds)"
+     },
+     "recurring_visual_devices": [
+      {
+       "device": "Bold white center text with glowing neon red emphasis keywords",
+       "example_timestamps": [
+        154,
+        159,
+        187,
+        209,
+        240
+       ]
+      },
+      {
+       "device": "Calendar flip date card indicating chronological progression",
+       "example_timestamps": [
+        203,
+        222
+       ]
+      },
+      {
+       "device": "Split-screen document / article presentation with highlighted lines",
+       "example_timestamps": [
+        207,
+        214,
+        242
+       ]
+      }
+     ],
+     "graphic_design_language": {
+      "observed": "Minimalist dark editorial aesthetic featuring high-contrast sans-serif bold typography, glowing red accents, and neat documentary lower thirds."
+     },
+     "colour": {
+      "observed": "Dark charcoal, deep slate, cold blue accents, with intense saturated red used as the sole pop colour for critical numbers and verbs."
+     },
+     "typography": {
+      "observed": "Heavy geometric sans-serif (resembling Montserrat or Futura Bold) in all-caps for impact statements; clean standard sans-serif for citations and subtitles."
+     },
+     "visual_evidence_quality": {
+      "observed": "Direct broadcast congressional footage (Yahoo Finance watermark), public court documents, and cited news reports.",
+      "interpretation": "High journalistic credibility supported by direct primary sources."
+     },
+     "techniques_worth_learning": [
+      {
+       "technique": "Translating complex auditory testimony into rapid punchy on-screen math cards",
+       "example_t": 181,
+       "interpretation": "Helps viewers immediately digest financial figures that are easily missed in spoken testimony."
+      }
+     ]
+    }
+   }
+  ],
+  "confidence_by_segment": [
+   {
+    "segment": [
+     0,
+     150
+    ],
+    "confidence": {
+     "visual": "high",
+     "audio": "high",
+     "notes": "Direct inspection of exact timestamps, graphics, audio narration, and hearing testimonies."
+    }
+   },
+   {
+    "segment": [
+     150,
+     252
+    ],
+    "confidence": {
+     "visual": "high",
+     "audio": "high",
+     "notes": "Clear audio and high-resolution on-screen text and dates throughout the segment."
+    }
+   }
+  ]
+ },
+ "raw_segments": [
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "finish_reason": "STOP",
+   "response_text": "{\n \"video\": {\n  \"title_as_shown\": \"NOT OBSERVED\",\n  \"duration_seconds_perceived\": 150,\n  \"language\": \"en\"\n },\n \"opening\": {\n  \"first_visual\": {\n   \"t\": 0,\n   \"observed\": \"A flip-calendar graphic reading 'APRIL 2023 ONE MONTH' over a blurred, dark background of someone holding white headphones.\"\n  },\n  \"first_spoken_line\": {\n   \"t\": 0,\n   \"quote\": \"April 2023.\"\n  },\n  \"first_major_edit_or_transition\": {\n   \"t\": 2,\n   \"observed\": \"Quick cut to a red YouTube play button icon centered on screen with headphones in the background.\"\n  },\n  \"hook_mechanism\": {\n   \"observed\": \"Comparison of Taylor Swift's streaming numbers on YouTube Music (9.3 million) against a single fraudster's AI bot streams (80.9 million) in the exact same month.\",\n   \"interpretation\": \"Establishes an extreme numerical disparity between the world's biggest pop star and a single fraudulent operator to immediately shock and engage the viewer.\"\n  },\n  \"promise_to_viewer\": {\n   \"interpretation\": \"Sets up an investigation into music streaming fraud and ticket monopolies, addressing where listeners' money actually goes.\"\n  }\n },\n \"visual_timeline\": [\n  {\n   \"t_start\": 0,\n   \"t_end\": 2,\n   \"observed\": \"A digital calendar card displaying 'APRIL 2023 ONE MONTH' drops into view over hands holding headphones. Lower banner text appears.\",\n   \"asset_type\": \"animation\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Card slides down and settles with subtle camera zoom.\",\n   \"on_screen_text\": \"APRIL 2023 ONE MONTH / ONE MONTH, TWO NUMBERS\",\n   \"typography_colour\": \"white and red on dark background\",\n   \"transition_in\": \"none\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Establishes the initial timeframe of the case study.\"\n  },\n  {\n   \"t_start\": 2,\n   \"t_end\": 4,\n   \"observed\": \"Red YouTube play logo appears centered over dark shot of headphones.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Logo scales in; lower third banner fades in.\",\n   \"on_screen_text\": \"YOUTUBE MUSIC family plan streams\",\n   \"typography_colour\": \"white on red banner\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Identifies the platform being discussed.\"\n  },\n  {\n   \"t_start\": 4,\n   \"t_end\": 6,\n   \"observed\": \"Photo of Taylor Swift performing on stage during the Eras Tour.\",\n   \"asset_type\": \"photo\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Slow push in on the performer.\",\n   \"on_screen_text\": \"TAYLOR SWIFT Her entire catalogue\",\n   \"typography_colour\": \"white on red and white banner\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Introduces the legitimate artist benchmark.\"\n  },\n  {\n   \"t_start\": 6,\n   \"t_end\": 9,\n   \"observed\": \"Dark background of concert crowd with large bold text '9.3M' centered.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Text pops into frame with a red lower banner.\",\n   \"on_screen_text\": \"9.3M STREAMS: THE WHOLE TAYLOR SWIFT CATALOGUE\",\n   \"typography_colour\": \"white and red\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Highlights the legitimate stream count figure.\"\n  },\n  {\n   \"t_start\": 9,\n   \"t_end\": 11,\n   \"observed\": \"Scrolling computer code on a black terminal screen with overlay text.\",\n   \"asset_type\": \"screen_recording\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Code scrolls rapidly downwards behind glowing text overlay.\",\n   \"on_screen_text\": \"THE SAME MONTH ONE MAN'S BOTS\",\n   \"typography_colour\": \"white and glowing red\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Shifts focus to the bot operation.\"\n  },\n  {\n   \"t_start\": 11,\n   \"t_end\": 14,\n   \"observed\": \"Large bold text '80.9M' centered over scrolling code background.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Text pops in with scale bounce over rolling code.\",\n   \"on_screen_text\": \"80.9M STREAMS: HIS AI MUSIC, PLAYED BY BOTS\",\n   \"typography_colour\": \"white and red\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Presents the staggering bot stream figure.\"\n  },\n  {\n   \"t_start\": 14,\n   \"t_end\": 16,\n   \"observed\": \"White paper card reading 'MICHAEL SMITH' centered on terminal background.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Paper card slides and twists into place.\",\n   \"on_screen_text\": \"MICHAEL SMITH no verified photo\",\n   \"typography_colour\": \"black on off-white card, white on red banner\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Names the defendant while noting the lack of verified imagery.\"\n  },\n  {\n   \"t_start\": 16,\n   \"t_end\": 18,\n   \"observed\": \"Dark thematic map of the Eastern United States with North Carolina highlighted in red with a pin.\",\n   \"asset_type\": \"map\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"North Carolina glows red and a pin icon drops onto the location.\",\n   \"on_screen_text\": \"WHERE HE IS FROM / NORTH CAROLINA\",\n   \"typography_colour\": \"white on red and dark gray\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Geographic localization of the perpetrator.\"\n  },\n  {\n   \"t_start\": 18,\n   \"t_end\": 20,\n   \"observed\": \"Calendar card reading 'OCTOBER 2026 SENTENCED' over a blurred court gavel setting.\",\n   \"asset_type\": \"animation\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Calendar card drops and settles.\",\n   \"on_screen_text\": \"OCTOBER 2026 SENTENCED / A JUDGE SENTENCED HIM\",\n   \"typography_colour\": \"white and red on dark background\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Visualises legal sentencing milestone.\"\n  },\n  {\n   \"t_start\": 20,\n   \"t_end\": 22,\n   \"observed\": \"Zoom into a legal court document highlighting '18 Months' in yellow.\",\n   \"asset_type\": \"document\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Fast push-in zoom on highlighted phrase '18 Months In'.\",\n   \"on_screen_text\": \"18 Months In\",\n   \"typography_colour\": \"black on yellow highlight\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Presents direct legal proof of prison sentence.\"\n  },\n  {\n   \"t_start\": 22,\n   \"t_end\": 24,\n   \"observed\": \"Manila case file folder with details on Michael Smith and a red 'GUILTY PLEA' stamp.\",\n   \"asset_type\": \"diagram\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Folder flips open and 'GUILTY PLEA' stamp slams down.\",\n   \"on_screen_text\": \"NAME Michael Smith FROM North Carolina PLEA guilty SENTENCE 18 months / GUILTY PLEA\",\n   \"typography_colour\": \"typewriter black and stamped red\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Summarizes the criminal case disposition.\"\n  },\n  {\n   \"t_start\": 24,\n   \"t_end\": 27,\n   \"observed\": \"Silhouette of Lady Justice statue holding scales with bold text on screen.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Text 'CONSPIRACY TO COMMIT WIRE FRAUD' animates into view.\",\n   \"on_screen_text\": \"CONSPIRACY TO COMMIT WIRE FRAUD\",\n   \"typography_colour\": \"white and red neon glow\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Outlines the specific criminal charges.\"\n  },\n  {\n   \"t_start\": 27,\n   \"t_end\": 29,\n   \"observed\": \"Dark music production studio with glowing audio mixer and text 'TWO QUESTIONS'.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Slow zoom on DAW interface.\",\n   \"on_screen_text\": \"TWO QUESTIONS\",\n   \"typography_colour\": \"red neon\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Transitions the video into its core inquiry.\"\n  },\n  {\n   \"t_start\": 29,\n   \"t_end\": 31,\n   \"observed\": \"Hands placing white headphones down, accompanied by Spotify, Deezer, and YouTube icons.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Hands move headphones while company logos animate above them.\",\n   \"on_screen_text\": \"SPOTIFY DEEZER YOUTUBE\",\n   \"typography_colour\": \"green, purple, red logos with white text\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Posits question about real listening across major streaming services.\"\n  },\n  {\n   \"t_start\": 31,\n   \"t_end\": 34,\n   \"observed\": \"Crowd at a live concert with stage lights, followed by close-up of cash bills with text overlay.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Stage strobe effects followed by tilt on US hundred-dollar bills.\",\n   \"on_screen_text\": \"WHEN YOU PAY FOR MUSIC / WHERE DOES THE MONEY GO?\",\n   \"typography_colour\": \"white and glowing red\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Introduces the financial flow question.\"\n  },\n  {\n   \"t_start\": 34,\n   \"t_end\": 36,\n   \"observed\": \"Dark server room hallway with bold text 'ALMOST BORING'.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Forward tracking shot down server corridor.\",\n   \"on_screen_text\": \"ALMOST BORING\",\n   \"typography_colour\": \"white and red\",\n   \"transition_in\": \"flash cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Frames the fraud technique as surprisingly simple.\"\n  },\n  {\n   \"t_start\": 36,\n   \"t_end\": 38,\n   \"observed\": \"A grid of small gray squares filling up with red squares to depict fake accounts.\",\n   \"asset_type\": \"diagram\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Squares consecutively highlight in red.\",\n   \"on_screen_text\": \"FAKE ACCOUNTS, PROSECUTORS SAY\",\n   \"typography_colour\": \"white on red banner\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Visualises automated accounts created for streaming manipulation.\"\n  },\n  {\n   \"t_start\": 38,\n   \"t_end\": 41,\n   \"observed\": \"Spotify logo floating in the center of the server room corridor.\",\n   \"asset_type\": \"animation\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Push-in down corridor towards circular Spotify icon.\",\n   \"on_screen_text\": \"INCLUDING SPOTIFY\",\n   \"typography_colour\": \"white on red banner\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Identifies Spotify among targeted platforms.\"\n  },\n  {\n   \"t_start\": 41,\n   \"t_end\": 43,\n   \"observed\": \"Computer terminal with running code scripts and text 'SOFTWARE PRESSED PLAY'.\",\n   \"asset_type\": \"screen_recording\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Rapid text generation on command prompt.\",\n   \"on_screen_text\": \"SOFTWARE PRESSED PLAY\",\n   \"typography_colour\": \"white on red banner\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Depicts automation executing music streams.\"\n  },\n  {\n   \"t_start\": 43,\n   \"t_end\": 46,\n   \"observed\": \"Music studio DAW display screen with layered text cards.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Labels appear sequentially over dark studio shot.\",\n   \"on_screen_text\": \"WHAT THE ACCOUNTS PLAYED / SONGS HE OWNED / GENERALLY MADE WITH AI\",\n   \"typography_colour\": \"black on white cards\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Explains the content streamed was AI-generated music owned by Smith.\"\n  },\n  {\n   \"t_start\": 46,\n   \"t_end\": 49,\n   \"observed\": \"Bold text '10,000' appearing over computer code.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Scale bump and floating code background.\",\n   \"on_screen_text\": \"10,000 BOT ACCOUNTS AT ONCE, AT TIMES\",\n   \"typography_colour\": \"white and red banner\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Demonstrates the scale of the bot farm.\"\n  },\n  {\n   \"t_start\": 49,\n   \"t_end\": 53,\n   \"observed\": \"Text '$7M+' over US currency bills, transitioning to Justice Department legal filing highlighting the $8 million figure.\",\n   \"asset_type\": \"document\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Push into highlighted paragraph of Department of Justice indictment.\",\n   \"on_screen_text\": \"$7M+ / ...entire catalogue of Taylor Swift received 9.3 million streams... fraudulently obtain more than $8 million in royalties...\",\n   \"typography_colour\": \"white and yellow highlight on document\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Provides legal documentation of total illicit royalties collected.\"\n  },\n  {\n   \"t_start\": 53,\n   \"t_end\": 56,\n   \"observed\": \"Silhouette of Lady Justice statue with bold text about forfeiture.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Text illuminates with red drop glow.\",\n   \"on_screen_text\": \"ORDERED TO FORFEIT JUST OVER $8M\",\n   \"typography_colour\": \"white and red\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"States financial consequence of the criminal sentence.\"\n  },\n  {\n   \"t_start\": 56,\n   \"t_end\": 60,\n   \"observed\": \"Hands with headphones followed by an expanding grid of white squares filling the screen.\",\n   \"asset_type\": \"diagram\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Grid duplicates across screen to illustrate volume.\",\n   \"on_screen_text\": \"THAT'S ONE MAN / WHAT ARRIVES EVERY DAY\",\n   \"typography_colour\": \"white and red\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Bridges from one individual case to industry-wide upload volume.\"\n  },\n  {\n   \"t_start\": 60,\n   \"t_end\": 62,\n   \"observed\": \"Giant white numeral '2' in the center of the dark server room corridor.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Camera tracks through the giant '2'.\",\n   \"on_screen_text\": \"2\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"structural\",\n   \"interpretation\": \"Chapter marker for section 2.\"\n  },\n  {\n   \"t_start\": 62,\n   \"t_end\": 64,\n   \"observed\": \"Producer in studio, Deezer purple heart logo displays prominently.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Deezer icon pulses into view with caption.\",\n   \"on_screen_text\": \"DEEZER, A STREAMING SERVICE\",\n   \"typography_colour\": \"purple logo, white text on red banner\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Introduces Deezer's platform findings.\"\n  },\n  {\n   \"t_start\": 64,\n   \"t_end\": 68,\n   \"observed\": \"Calendar card 'JUNE 2026 PEAK' transitions into an official Deezer newsroom press release screenshot.\",\n   \"asset_type\": \"document\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Card drops, then cuts to press release with yellow highlight on 'more than 50% of total uploads of new music'.\",\n   \"on_screen_text\": \"JUNE 2026 PEAK / MORE THAN HALF OF NEW UPLOADS, AT PEAK / Deezer Newsroom... more than 50% of total uploads of new music...\",\n   \"typography_colour\": \"white and red banner, yellow highlight\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Documents Deezer's announcement on AI music upload volume surpassing human uploads.\"\n  },\n  {\n   \"t_start\": 68,\n   \"t_end\": 70,\n   \"observed\": \"Dark headphones shot overlaid with 'THE STRANGE PART'.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Pulsing red glow text.\",\n   \"on_screen_text\": \"THE STRANGE PART\",\n   \"typography_colour\": \"white and glowing red\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Builds suspense before revealing listener metrics.\"\n  },\n  {\n   \"t_start\": 70,\n   \"t_end\": 74,\n   \"observed\": \"Deezer logo with an animated row of squares where only 1 to 3 out of 100 turn red.\",\n   \"asset_type\": \"diagram\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Squares light up sequentially, illustrating 1 to 3 percent.\",\n   \"on_screen_text\": \"DEEZER SAYS / ONLY 1 TO 3 IN 100 STREAMS\",\n   \"typography_colour\": \"white and red\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Illustrates that despite 50% of uploads being AI, only 1-3% of streams go to AI music.\"\n  },\n  {\n   \"t_start\": 74,\n   \"t_end\": 80,\n   \"observed\": \"Code terminal transitioning to a square grid where up to 85 out of 100 squares turn red, followed by Deezer article highlighting.\",\n   \"asset_type\": \"diagram\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Blocks rapidly fill red; document excerpt slides into frame highlighting 'Up to 85% of streams on fully AI-generated tracks were identified as fraudulent'.\",\n   \"on_screen_text\": \"ON THOSE TRACKS / UP TO 85 IN 100 IDENTIFIED AS FRAUDULENT, 2025\",\n   \"typography_colour\": \"white and red, yellow document highlight\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Visualizes that the majority of streams on AI tracks are artificial/bot fraud.\"\n  },\n  {\n   \"t_start\": 80,\n   \"t_end\": 85,\n   \"observed\": \"Server room corridor with horizontal rule and text emphasizing platform measurement context.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Slow forward dolly down server racks.\",\n   \"on_screen_text\": \"KEEP IN MIND ONE COMPANY MEASURING ITS OWN PLATFORM\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Contextualizes data source limitations.\"\n  },\n  {\n   \"t_start\": 85,\n   \"t_end\": 90,\n   \"observed\": \"Studio setting and hands holding headphones with bold glowing text summaries.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Text cards fade in and glow sequentially.\",\n   \"on_screen_text\": \"A FLOOD OF SONGS / MUCH OF THE LISTENING ISN'T LISTENING\",\n   \"typography_colour\": \"white and glowing red\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Concludes section 2 by summarizing synthetic listening.\"\n  },\n  {\n   \"t_start\": 90,\n   \"t_end\": 92,\n   \"observed\": \"Giant white numeral '3' moving through server room corridor.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Push through numeral '3'.\",\n   \"on_screen_text\": \"3\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"structural\",\n   \"interpretation\": \"Chapter marker for section 3 on live music.\"\n  },\n  {\n   \"t_start\": 92,\n   \"t_end\": 96,\n   \"observed\": \"Split screen: left shows person with headphones labeled 'STREAMS', right shows concert crowd labeled 'THE LIVE SHOW', then expands to full concert.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Split screen wipes to full concert crowd shot.\",\n   \"on_screen_text\": \"STREAMS / THE LIVE SHOW / THE NIGHT YOU ACTUALLY GO\",\n   \"typography_colour\": \"white on red banner and bold white text\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Contrasts streaming with live touring revenue.\"\n  },\n  {\n   \"t_start\": 96,\n   \"t_end\": 100,\n   \"observed\": \"Calendar card 'JANUARY 2023 PRE-SALE' flips into Ticketmaster logo over concert backdrop.\",\n   \"asset_type\": \"animation\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Calendar card drops and shifts into Ticketmaster logo graphic.\",\n   \"on_screen_text\": \"JANUARY 2023 PRE-SALE / A PRE-SALE BREAKS DOWN / ticketmaster / TICKETMASTER'S SYSTEM BROKE DOWN\",\n   \"typography_colour\": \"white and red banners\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Introduces the infamous Ticketmaster Eras Tour presale meltdown.\"\n  },\n  {\n   \"t_start\": 100,\n   \"t_end\": 102,\n   \"observed\": \"Taylor Swift on stage singing in glittery outfit.\",\n   \"asset_type\": \"photo\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Slow zoom in.\",\n   \"on_screen_text\": \"TAYLOR SWIFT Her tour pre-sale\",\n   \"typography_colour\": \"white on red banner\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Connects incident back to Taylor Swift's tour.\"\n  },\n  {\n   \"t_start\": 102,\n   \"t_end\": 107,\n   \"observed\": \"Washington Monument against blue sky with text, fading into portrait of Senator Amy Klobuchar.\",\n   \"asset_type\": \"photo\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Cross-dissolve from monument to senator portrait with lower third.\",\n   \"on_screen_text\": \"THE SENATE HELD A HEARING / SEN. AMY KLOBUCHAR Chair of the antitrust subcommittee\",\n   \"typography_colour\": \"white on red banners\",\n   \"transition_in\": \"dissolve\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Introduces the congressional antitrust hearing on Ticketmaster.\"\n  },\n  {\n   \"t_start\": 107,\n   \"t_end\": 120,\n   \"observed\": \"C-SPAN / Yahoo Finance broadcast footage of Senator Amy Klobuchar addressing the hearing committee from the dais.\",\n   \"asset_type\": \"talking_head\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Static broadcast framing with minor reframing.\",\n   \"on_screen_text\": \"AMY KLOBUCHAR U.S. senator, chair of the antitrust subcommittee, 24 January 2023 / MS. KLOBUCHAR\",\n   \"typography_colour\": \"white on dark lower-third banner\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"complementary\",\n   \"interpretation\": \"Presents primary testimony criticizing Live Nation's monopoly power.\"\n  },\n  {\n   \"t_start\": 120,\n   \"t_end\": 126,\n   \"observed\": \"Ticketmaster logo labeled 'OWNED BY LIVE NATION', followed by split graphics introducing Joe Berchtold and Jack Groetzinger.\",\n   \"asset_type\": \"photo\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Sliding split screen with 'VS' graphic between Live Nation and SeatGeek.\",\n   \"on_screen_text\": \"ticketmaster OWNED BY LIVE NATION / JOE BERCHTOLD President, Live Nation Entertainment / JACK GROETZINGER Chief executive and co-founder, SeatGeek / LIVE NATION VS SEATGEEK\",\n   \"typography_colour\": \"white on red banners, red VS badge\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Frames the hearing clash between industry incumbent and challenger.\"\n  },\n  {\n   \"t_start\": 126,\n   \"t_end\": 140,\n   \"observed\": \"Hearing footage of Joe Berchtold testifying at witness table.\",\n   \"asset_type\": \"talking_head\",\n   \"motion\": \"static\",\n   \"motion_detail\": \"Broadcast television close-up shot.\",\n   \"on_screen_text\": \"JOE BERCHTOLD President, Live Nation Entertainment, 24 January 2023 / Mr. Joe Berchtold\",\n   \"typography_colour\": \"white on dark lower third banner\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"complementary\",\n   \"interpretation\": \"Presents Live Nation's defense regarding service fees and pricing.\"\n  },\n  {\n   \"t_start\": 140,\n   \"t_end\": 150,\n   \"observed\": \"Hearing footage of Jack Groetzinger (SeatGeek CEO) testifying at witness table.\",\n   \"asset_type\": \"talking_head\",\n   \"motion\": \"static\",\n   \"motion_detail\": \"Broadcast television close-up shot.\",\n   \"on_screen_text\": \"JACK GROETZINGER Chief executive and co-founder, SeatGeek, 24 January 2023 / Mr. Jack Groetzinger\",\n   \"typography_colour\": \"white on dark lower third banner\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"complementary\",\n   \"interpretation\": \"Presents competitor testimony alleging venue coercion by Live Nation.\"\n  }\n ],\n \"audio_timeline\": [\n  {\n   \"t_start\": 0,\n   \"t_end\": 35,\n   \"narration_delivery\": \"Clear, steady, documentary narrator delivering factual setup and figures.\",\n   \"music\": \"Low ambient synth drone building subtle tension.\",\n   \"sound_effects\": \"Subtle paper shuffle and digital whoosh sound effects on graphic entrances.\",\n   \"intensity_change\": \"Moderate building intensity.\",\n   \"pause\": \"none\",\n   \"observed\": \"Narrator contrasts Taylor Swift's 9.3 million streams with Michael Smith's 80.9 million bot streams, describes Smith's sentencing, and poses the central investigation questions.\",\n   \"interpretation\": \"Engages viewer curiosity with dramatic contrast in numbers.\"\n  },\n  {\n   \"t_start\": 35,\n   \"t_end\": 60,\n   \"narration_delivery\": \"Informative expository tone explaining mechanics.\",\n   \"music\": \"Pulsing electronic bassline and ticking rhythmic synth.\",\n   \"sound_effects\": \"Digital computer clicks, whooshes, mechanical stamp slam at 0:23.\",\n   \"intensity_change\": \"Maintains steady rhythmic pace.\",\n   \"pause\": \"Brief pause around 0:34 before chapter 1 topic.\",\n   \"observed\": \"Narrator describes fake accounts, automated software playing AI music, the 10,000 concurrent bot accounts, and the $8M+ in royalties.\",\n   \"interpretation\": \"Demystifies the mechanical nature of streaming bot fraud.\"\n  },\n  {\n   \"t_start\": 60,\n   \"t_end\": 90,\n   \"narration_delivery\": \"Analytical and reflective tone.\",\n   \"music\": \"Sparse atmospheric electronic pad with pulsing sub-bass.\",\n   \"sound_effects\": \"Digital glitch and UI chime on square animations.\",\n   \"intensity_change\": \"Heightened curiosity when presenting Deezer's paradox.\",\n   \"pause\": \"Short pause at 1:25 ('But sit with it...').\",\n   \"observed\": \"Narrator discusses Deezer's data showing AI uploads passing 50% of total, yet only driving 1-3% of streams, with 85% of those streams being fake.\",\n   \"interpretation\": \"Highlights the irony that most AI music is streamed by bots rather than human listeners.\"\n  },\n  {\n   \"t_start\": 90,\n   \"t_end\": 107,\n   \"narration_delivery\": \"Direct and dramatic transition to live music.\",\n   \"music\": \"Subtle low bass rumble and distant stadium reverb.\",\n   \"sound_effects\": \"Whoosh transitions.\",\n   \"intensity_change\": \"Rising intensity as live concerts and Ticketmaster meltdown are introduced.\",\n   \"pause\": \"Pause before congressional hearing clip.\",\n   \"observed\": \"Narrator explains live shows represent the other half of music revenue, recounting the January 2023 Ticketmaster breakdown and Senate hearing.\",\n   \"interpretation\": \"Shifts the narrative from digital streaming fraud to live ticketing monopolies.\"\n  },\n  {\n   \"t_start\": 107,\n   \"t_end\": 126,\n   \"narration_delivery\": \"Direct hearing audio: Amy Klobuchar speaking firmly and critically.\",\n   \"music\": \"None (original broadcast audio).\",\n   \"sound_effects\": \"Microphone room acoustics and gavel/paper handling.\",\n   \"intensity_change\": \"High rhetorical intensity from senator's speech.\",\n   \"pause\": \"none\",\n   \"observed\": \"Senator Klobuchar states: 'This is all a definition of monopoly, because Live Nation is so powerful that it doesn't even need to exert pressure...'. Narrator briefly resumes at 1:20 to introduce executives.\",\n   \"interpretation\": \"Establishes institutional condemnation of Live Nation's market dominance.\"\n  },\n  {\n   \"t_start\": 126,\n   \"t_end\": 150,\n   \"narration_delivery\": \"Direct hearing audio: Joe Berchtold speaking defensively, followed by Jack Groetzinger testifying firmly.\",\n   \"music\": \"None.\",\n   \"sound_effects\": \"Hearing room ambience.\",\n   \"intensity_change\": \"Adversarial contrast between corporate defense and competitor allegation.\",\n   \"pause\": \"none\",\n   \"observed\": \"Berchtold claims Live Nation does not set service fees and artists control pricing. Groetzinger counters that venues fear losing Live Nation concerts if they don't use Ticketmaster.\",\n   \"interpretation\": \"Presents the direct conflict between Live Nation's claims and competitor pushback.\"\n  }\n ],\n \"story_structure\": [\n  {\n   \"stage\": \"setup\",\n   \"t_start\": 0,\n   \"t_end\": 34,\n   \"observed\": \"Introduction of Michael Smith's bot scheme compared to Taylor Swift, his guilty plea, and the core questions about where music money goes.\",\n   \"interpretation\": \"Hooks the audience with a stark case study before expanding scope.\"\n  },\n  {\n   \"stage\": \"development\",\n   \"t_start\": 34,\n   \"t_end\": 60,\n   \"observed\": \"Detailed breakdown of the streaming bot farm mechanics, scale, and millions in fraudulent royalties.\",\n   \"interpretation\": \"Explains how fake streaming works in practice.\"\n  },\n  {\n   \"stage\": \"evidence\",\n   \"t_start\": 60,\n   \"t_end\": 90,\n   \"observed\": \"Deezer platform data revealing over 50% AI uploads at peak, but only 1-3% of listening, of which up to 85% is fraudulent.\",\n   \"interpretation\": \"Proves the systemic, platform-wide scale of ghost listening.\"\n  },\n  {\n   \"stage\": \"escalation\",\n   \"t_start\": 90,\n   \"t_end\": 150,\n   \"observed\": \"Shift to live concerts, the Ticketmaster Eras Tour presale crash, and Senate antitrust hearing testimony between Live Nation and SeatGeek.\",\n   \"interpretation\": \"Expands the investigation from recorded music streaming manipulation to live entertainment monopolization.\"\n  }\n ],\n \"production\": {\n  \"editing_rhythm\": {\n   \"observed\": \"Fast, metric-driven editing in the first 90 seconds with graphic changes every 2 to 3 seconds, settling into longer documentary hearing clips after 1:47.\",\n   \"estimated_cuts_per_minute\": 24,\n   \"measured\": false,\n   \"counted_over\": \"0:00 to 2:30\"\n  },\n  \"recurring_visual_devices\": [\n   {\n    \"device\": \"Flip-calendar cards with bold year and month for temporal markers\",\n    \"example_timestamps\": [\n     0,\n     18,\n     64,\n     96\n    ]\n   },\n   {\n    \"device\": \"Grid of small square icons highlighting percentages and volume\",\n    \"example_timestamps\": [\n     36,\n     58,\n     71,\n     76\n    ]\n   },\n   {\n    \"device\": \"Server room corridor as transitional / thematic background\",\n    \"example_timestamps\": [\n     35,\n     60,\n     80,\n     90\n    ]\n   },\n   {\n    \"device\": \"Official document zooms with yellow highlighting\",\n    \"example_timestamps\": [\n     20,\n     51,\n     66,\n     78\n    ]\n   }\n  ],\n  \"graphic_design_language\": {\n   \"observed\": \"Clean minimalist cards on dark backgrounds, using red accent banners, bold sans-serif typography, and animated diagrams illustrating streaming metrics.\"\n  },\n  \"colour\": {\n   \"observed\": \"Dominated by dark gray and black backgrounds with high-contrast red highlights, white text, and platform brand colors (Spotify green, Deezer purple, YouTube red).\"\n  },\n  \"typography\": {\n   \"observed\": \"Heavy bold sans-serif font for headlines and numbers; clean medium-weight sans-serif for secondary captions and labels.\"\n  },\n  \"visual_evidence_quality\": {\n   \"observed\": \"Primary legal documents from justice.gov, verified newsroom statements from Deezer, and official C-SPAN/Yahoo Finance senate committee testimony.\",\n   \"interpretation\": \"Provides rigorous, verifiable evidence directly corroborating narration claims.\"\n  },\n  \"techniques_worth_learning\": [\n   {\n    \"technique\": \"Unit-grid visualization for percentages (1 to 3 out of 100, 85 out of 100)\",\n    \"example_t\": 71,\n    \"interpretation\": \"Instantly communicates abstract statistical fractions in an intuitive visual form.\"\n   },\n   {\n    \"technique\": \"Contrasting giant headline figures side-by-side (9.3M vs 80.9M)\",\n    \"example_t\": 7,\n    \"interpretation\": \"Creates immediate cognitive dissonance that draws viewers deeper into the video.\"\n   }\n  ]\n },\n \"ending\": null,\n \"specific_examples\": [\n  {\n   \"t\": 7,\n   \"claim\": \"Taylor Swift's entire catalogue had 9.3 million streams on YouTube Music family plan in April 2023.\",\n   \"evidence\": \"On-screen graphic '9.3M STREAMS: THE WHOLE TAYLOR SWIFT CATALOGUE' citing justice.gov filing.\"\n  },\n  {\n   \"t\": 12,\n   \"claim\": \"Michael Smith's bot accounts streamed his AI music 80.9 million times in the same month.\",\n   \"evidence\": \"Graphic '80.9M STREAMS: HIS AI MUSIC, PLAYED BY BOTS' citing justice.gov indictment excerpt.\"\n  },\n  {\n   \"t\": 66,\n   \"claim\": \"Deezer reported that AI-generated tracks reached over 50% of new uploads at their peak in June.\",\n   \"evidence\": \"Deezer Newsroom press release excerpt shown with text 'more than 50% of total uploads of new music'.\"\n  },\n  {\n   \"t\": 118,\n   \"claim\": \"Up to 85% of streams on AI tracks on Deezer were identified as fraudulent.\",\n   \"evidence\": \"Deezer documentation highlighted on screen stating 'Up to 85% of streams on fully AI-generated tracks were identified as fraudulent in 2025'.\"\n  }\n ],\n \"limitations\": [\n  \"Only the first 150 seconds were analyzed as requested; conclusion and call to action are in later segments.\"\n ],\n \"confidence\": {\n  \"visual\": \"high\",\n  \"audio\": \"high\",\n  \"notes\": \"Direct inspection of exact timestamps, graphics, audio narration, and hearing testimonies.\"\n }\n}"
+  },
+  {
+   "seg": [
+    150,
+    252
+   ],
+   "model": "gemini-3.8-flash",
+   "finish_reason": "STOP",
+   "response_text": "{\n \"video\": {\n  \"title_as_shown\": \"NOT OBSERVED\",\n  \"duration_seconds_perceived\": 102,\n  \"language\": \"en\"\n },\n \"opening\": null,\n \"visual_timeline\": [\n  {\"t_start\": 150, \"t_end\": 153, \"observed\": \"Congressional hearing video of Jack Groetzinger speaking at a microphone with nameplate and lower-third identification.\", \"asset_type\": \"footage\", \"motion\": \"camera_move\", \"motion_detail\": \"Static medium shot with slight natural movement, lower third present\", \"on_screen_text\": \"JACK GROETZINGER Chief executive and co-founder, SeatGeek, 24 January 2023\", \"typography_colour\": \"white on dark grey\", \"transition_in\": \"cut\", \"narration_relation\": \"source_audio\", \"interpretation\": \"Provides direct testimony from an industry competitor advocating for breaking up Ticketmaster.\"},\n  {\"t_start\": 153, \"t_end\": 156, \"observed\": \"Concert crowd silhouette in the background with centered glowing text overlay.\", \"asset_type\": \"text_card\", \"motion\": \"animated\", \"motion_detail\": \"Pulsing text zoom and red glow\", \"on_screen_text\": \"SOMEONE WHO PLAYS THE SHOWS\", \"typography_colour\": \"white and glowing red\", \"transition_in\": \"flash cut\", \"narration_relation\": \"spoken_words_match\", \"interpretation\": \"Transitions topic from industry executives to the perspective of performing artists.\"},\n  {\"t_start\": 156, \"t_end\": 158, \"observed\": \"Still portrait cut-out of Clyde Lawrence against a dark concert background with red name box.\", \"asset_type\": \"archival_photo\", \"motion\": \"animated\", \"motion_detail\": \"Subtle zoom\", \"on_screen_text\": \"CLYDE LAWRENCE Musician, of the band Lawrence\", \"typography_colour\": \"white and red\", \"transition_in\": \"cut\", \"narration_relation\": \"illustrative\", \"interpretation\": \"Introduces the musician witness testifying on ticket split economics.\"},\n  {\"t_start\": 158, \"t_end\": 160, \"observed\": \"Close-up of hands counting US hundred dollar bills with glowing title text overlay.\", \"asset_type\": \"footage\", \"motion\": \"camera_move\", \"motion_detail\": \"Hand movement holding cash with red glowing text\", \"on_screen_text\": \"THE SUMS ON ONE TICKET\", \"typography_colour\": \"white and red\", \"transition_in\": \"cut\", \"narration_relation\": \"spoken_words_match\", \"interpretation\": \"Sets up the breakdown of ticket fee allocations.\"},\n  {\"t_start\": 160, \"t_end\": 180, \"observed\": \"Congressional hearing footage of Clyde Lawrence testifying with hand gestures in front of microphone.\", \"asset_type\": \"footage\", \"motion\": \"camera_move\", \"motion_detail\": \"Static medium shot of witness speaking\", \"on_screen_text\": \"CLYDE LAWRENCE Musician, the band Lawrence, 24 January 2023\", \"typography_colour\": \"white on dark grey\", \"transition_in\": \"cut\", \"narration_relation\": \"source_audio\", \"interpretation\": \"Shows Clyde Lawrence explaining the $30 face value ticket split vs actual paid price of $42.\"},\n  {\"t_start\": 180, \"t_end\": 188, \"observed\": \"Rapid animated sequence displaying ticket numbers: $30 listed price, $42 total paid, $12 band take, over concert and cash backgrounds.\", \"asset_type\": \"animation\", \"motion\": \"animated\", \"motion_detail\": \"Large typography slamming on screen sequentially\", \"on_screen_text\": \"$30 THE LISTED PRICE / $42 / $12 ABOUT WHAT THE BAND GOT / A FEE THEY CAN'T SEE COMING\", \"typography_colour\": \"white and glowing red\", \"transition_in\": \"rapid cuts\", \"narration_relation\": \"spoken_words_match\", \"interpretation\": \"Emphasizes the disproportionate distribution of revenue and hidden fees for artists and consumers.\"},\n  {\"t_start\": 188, \"t_end\": 201, \"observed\": \"Return to hearing testimony footage of Clyde Lawrence explaining lack of visibility into fees.\", \"asset_type\": \"footage\", \"motion\": \"camera_move\", \"motion_detail\": \"Medium shot of witness speaking and gesturing\", \"on_screen_text\": \"CLYDE LAWRENCE Musician, the band Lawrence, 24 January 2023\", \"typography_colour\": \"white on dark grey\", \"transition_in\": \"cut\", \"narration_relation\": \"source_audio\", \"interpretation\": \"Concludes musician's testimony about having no prior knowledge of fee levels until tickets go on public sale.\"},\n  {\"t_start\": 201, \"t_end\": 206, \"observed\": \"Countdown number graphic transitioning to a calendar block showing April 15, 2026.\", \"asset_type\": \"animation\", \"motion\": \"animated\", \"motion_detail\": \"Calendar page flip / slide animation over dark law library background\", \"on_screen_text\": \"4 / APRIL 15 2026 THREE YEARS LATER, A JURY\", \"typography_colour\": \"white, red, and black\", \"transition_in\": \"whip transition\", \"narration_relation\": \"spoken_words_match\", \"interpretation\": \"Introduces chapter 4 detailing the antitrust verdict outcome.\"},\n  {\"t_start\": 206, \"t_end\": 213, \"observed\": \"Simulated news article excerpt detailing jury finding against Live Nation and Ticketmaster, transitioning to statue of Lady Justice with glowing text overlay.\", \"asset_type\": \"document\", \"motion\": \"animated\", \"motion_detail\": \"Text scrolling with yellow highlight, dissolving to statue\", \"on_screen_text\": \"ILLEGALLY MAINTAINED MONOPOLY POWER\", \"typography_colour\": \"white and red\", \"transition_in\": \"dissolve\", \"narration_relation\": \"spoken_words_match\", \"interpretation\": \"Provides documentation of the legal finding that Ticketmaster held an illegal monopoly.\"},\n  {\"t_start\": 213, \"t_end\": 220, \"observed\": \"Highlighting news article excerpt regarding overcharge per ticket, dissolving to $1.72 graphic card.\", \"asset_type\": \"chart\", \"motion\": \"animated\", \"motion_detail\": \"Number ticker and text reveal\", \"on_screen_text\": \"$1.72 OVERCHARGE PER TICKET IN THE STATES THAT SUED, AT MAJOR VENUES\", \"typography_colour\": \"white and red\", \"transition_in\": \"cut\", \"narration_relation\": \"spoken_words_match\", \"interpretation\": \"Shows the specific calculated overcharge damages per ticket found by the jury.\"},\n  {\"t_start\": 220, \"t_end\": 226, \"observed\": \"Dark courtroom background with text 'IT ISN'T OVER', followed by calendar icon of March 2026 settlement and text 'NO ADMISSION OF WRONGDOING'.\", \"asset_type\": \"text_card\", \"motion\": \"animated\", \"motion_detail\": \"Fading in text overlays with glowing red drop shadow\", \"on_screen_text\": \"IT ISN'T OVER / MARCH 2026 SETTLEMENT / NO ADMISSION OF WRONGDOING\", \"typography_colour\": \"white and glowing red\", \"transition_in\": \"fade\", \"narration_relation\": \"spoken_words_match\", \"interpretation\": \"Explains that the Department of Justice settled separately and the verdict is being appealed.\"},\n  {\"t_start\": 226, \"t_end\": 233, \"observed\": \"Archival photo of Live Nation president at hearing and portrait of Judge Arun Subramanian.\", \"asset_type\": \"archival_photo\", \"motion\": \"animated\", \"motion_detail\": \"Sliding cards side by side\", \"on_screen_text\": \"LIVE NATION The company is challenging the verdict / JUDGE ARUN SUBRAMANIAN Still to decide what happens next\", \"typography_colour\": \"white and red\", \"transition_in\": \"slide\", \"narration_relation\": \"spoken_words_match\", \"interpretation\": \"Identifies the key actors involved in the unresolved legal aftermath.\"},\n  {\"t_start\": 233, \"t_end\": 243, \"observed\": \"Sequential cards recapping the video's three core case studies: Deezer streaming fraud, Ticketmaster antitrust verdict, with headlines side-by-side.\", \"asset_type\": \"text_card\", \"motion\": \"animated\", \"motion_detail\": \"Quick flashes of logos and DOJ press release documents\", \"on_screen_text\": \"ONE MAN'S GUILTY PLEA / DEEZER ONE SERVICE'S ALARM / ticketmaster ONE JURY VERDICT / NONE IS THE WHOLE INDUSTRY / TOGETHER\", \"typography_colour\": \"white, purple, and red\", \"transition_in\": \"rapid cuts\", \"narration_relation\": \"spoken_words_match\", \"interpretation\": \"Synthesizes the three investigations presented in the video to summarize systemic industry-wide issues.\"},\n  {\"t_start\": 243, \"t_end\": 252, \"observed\": \"Montage of person picking up headphones, concert stage lights with crowd, cash counting, and final question text card.\", \"asset_type\": \"footage\", \"motion\": \"camera_move\", \"motion_detail\": \"Rapid cuts with slow motion footage and final glowing text\", \"on_screen_text\": \"YOU PRESS PLAY / OR BUY A TICKET / WHO IS GETTING PAID?\", \"typography_colour\": \"white and red\", \"transition_in\": \"cut\", \"narration_relation\": \"spoken_words_match\", \"interpretation\": \"Leaves the viewer with a lingering rhetorical question about music industry compensation.\"}\n ],\n \"audio_timeline\": [\n  {\"t_start\": 150, \"t_end\": 153, \"narration_delivery\": \"live witness testimony\", \"music\": \"faint low ambient drone\", \"sound_effects\": \"microphone acoustic resonance\", \"intensity_change\": \"steady\", \"pause\": \"none\", \"observed\": \"Jack Groetzinger: 'in this industry is to break up Ticketmaster and Live Nation.'\", \"interpretation\": \"Direct archival quote establishing the antitrust call.\"},\n  {\"t_start\": 153, \"t_end\": 160, \"narration_delivery\": \"narrator, assertive and measured\", \"music\": \"dark pulsating synth bass\", \"sound_effects\": \"whoosh impact\", \"intensity_change\": \"rising\", \"pause\": \"none\", \"observed\": \"Narrator: 'Then came someone who actually plays the shows. Clyde Lawrence, of the band Lawrence, did the sums on one ticket.'\", \"interpretation\": \"Introduces witness testimony from the perspective of an artist.\"},\n  {\"t_start\": 160, \"t_end\": 180, \"narration_delivery\": \"live witness testimony, conversational and detailed\", \"music\": \"subtle low pad under speech\", \"sound_effects\": \"hearing room acoustics\", \"intensity_change\": \"calm, explanatory\", \"pause\": \"brief pauses between sentences\", \"observed\": \"Clyde Lawrence: 'The tickets were listed at $30, and our pay ended up shaking out to about $12 of each ticket. But in this hypothetical show, the fan did not pay $30 for that ticket. The fan paid $42 because Ticketmaster tacked on a 40% fee. And for the record, we've had them go as high as 82%.'\", \"interpretation\": \"Clear breakdown of ticket fees versus band compensation.\"},\n  {\"t_start\": 180, \"t_end\": 188, \"narration_delivery\": \"narrator, fast-paced punchy recap\", \"music\": \"syncopated electronic beat kicks in\", \"sound_effects\": \"bass drop / riser\", \"intensity_change\": \"sharp increase\", \"pause\": \"micro pauses between numbers\", \"observed\": \"Narrator: 'Listed at 30. You pay 42. The band gets about 12. And the band doesn't get to see that fee coming.'\", \"interpretation\": \"Reinforces the math with rapid-fire delivery.\"},\n  {\"t_start\": 188, \"t_end\": 201, \"narration_delivery\": \"live witness testimony, emphatic\", \"music\": \"low sustained electronic tone\", \"sound_effects\": \"room acoustics\", \"intensity_change\": \"moderate\", \"pause\": \"none\", \"observed\": \"Clyde Lawrence: 'And to be clear, we have absolutely zero say or visibility in how much these fees will be. We find out the same way as everyone else, by logging onto Ticketmaster once the show already goes on sale.'\", \"interpretation\": \"Highlights lack of transparency.\"},\n  {\"t_start\": 201, \"t_end\": 220, \"narration_delivery\": \"narrator, investigative and authoritative\", \"music\": \"steady investigative bassline and synth pulse\", \"sound_effects\": \"riser transition, paper rustle\", \"intensity_change\": \"building\", \"pause\": \"none\", \"observed\": \"Narrator: 'Three years later, a jury weighed in. On April 15, 2026, it found Live Nation and Ticketmaster illegally maintained monopoly power in ticketing, and that Ticketmaster overcharged concertgoers in the states that sued by a $1.72 a ticket at major venues.'\", \"interpretation\": \"Reports legal verdict finding monopoly abuse.\"},\n  {\"t_start\": 220, \"t_end\": 233, \"narration_delivery\": \"narrator, cautious and serious\", \"music\": \"dark ambient suspense drone\", \"sound_effects\": \"soft thud transition\", \"intensity_change\": \"lowered intensity\", \"pause\": \"slight pause after 'It isn't over'\", \"observed\": \"Narrator: 'It isn't over. The Justice Department had already settled with the company in March, with no admission of wrongdoing. Live Nation is challenging the verdict, and the judge still has to decide what happens next.'\", \"interpretation\": \"Notes the complexity and ongoing nature of the legal battle.\"},\n  {\"t_start\": 233, \"t_end\": 252, \"narration_delivery\": \"narrator, climactic and reflective\", \"music\": \"full cinematic synth chord progression resolving to low drone\", \"sound_effects\": \"impact hits on title cards\", \"intensity_change\": \"climactic peak then fading out\", \"pause\": \"pause before final line\", \"observed\": \"Narrator: 'So, one man's guilty plea, one streaming service's alarm, and one jury verdict that's still being fought. None of them is the whole industry. Together, they're hard to unhear. The next time you press play or buy a ticket, who do you think is getting paid?'\", \"interpretation\": \"Concluding synthesis and thought-provoking question for the audience.\"}\n ],\n \"story_structure\": [\n  {\"stage\": \"evidence\", \"t_start\": 150, \"t_end\": 201, \"observed\": \"Witness testimony from Clyde Lawrence dissecting ticket pricing fees versus artist revenue.\", \"interpretation\": \"Demonstrates consumer and artist harm caused by ticketing fee structures.\"},\n  {\"stage\": \"payoff\", \"t_start\": 201, \"t_end\": 220, \"observed\": \"Presentation of jury verdict against Live Nation / Ticketmaster finding illegal monopoly power.\", \"interpretation\": \"Delivers the legal resolution and validation of the antitrust concerns.\"},\n  {\"stage\": \"ending\", \"t_start\": 220, \"t_end\": 252, \"observed\": \"Caveats regarding appeals and settlements, recap of three case studies, and closing philosophical question.\", \"interpretation\": \"Wraps up the video by linking all three segments into a unified commentary on music industry exploitation.\"}\n ],\n \"production\": {\n  \"editing_rhythm\": {\n   \"observed\": \"Fast rhythmic cuts during statistical cards and summary recaps alternating with longer uninterrupted takes of congressional hearing testimony.\",\n   \"estimated_cuts_per_minute\": 24,\n   \"measured\": false,\n   \"counted_over\": \"150s to 252s (102 seconds)\"\n  },\n  \"recurring_visual_devices\": [\n   {\"device\": \"Bold white center text with glowing neon red emphasis keywords\", \"example_timestamps\": [154, 159, 187, 209, 240]},\n   {\"device\": \"Calendar flip date card indicating chronological progression\", \"example_timestamps\": [203, 222]},\n   {\"device\": \"Split-screen document / article presentation with highlighted lines\", \"example_timestamps\": [207, 214, 242]}\n  ],\n  \"graphic_design_language\": {\n   \"observed\": \"Minimalist dark editorial aesthetic featuring high-contrast sans-serif bold typography, glowing red accents, and neat documentary lower thirds.\"\n  },\n  \"colour\": {\n   \"observed\": \"Dark charcoal, deep slate, cold blue accents, with intense saturated red used as the sole pop colour for critical numbers and verbs.\"\n  },\n  \"typography\": {\n   \"observed\": \"Heavy geometric sans-serif (resembling Montserrat or Futura Bold) in all-caps for impact statements; clean standard sans-serif for citations and subtitles.\"\n  },\n  \"visual_evidence_quality\": {\n   \"observed\": \"Direct broadcast congressional footage (Yahoo Finance watermark), public court documents, and cited news reports.\",\n   \"interpretation\": \"High journalistic credibility supported by direct primary sources.\"\n  },\n  \"techniques_worth_learning\": [\n   {\"technique\": \"Translating complex auditory testimony into rapid punchy on-screen math cards\", \"example_t\": 181, \"interpretation\": \"Helps viewers immediately digest financial figures that are easily missed in spoken testimony.\"}\n  ]\n },\n \"ending\": {\n  \"final_visual\": {\n   \"t\": 251,\n   \"observed\": \"Close-up of hands holding folded hundred dollar bills with glowing red title text: 'WHO IS GETTING PAID?'\"\n  },\n  \"final_spoken_line\": {\n   \"t\": 249,\n   \"quote\": \"The next time you press play or buy a ticket, who do you think is getting paid?\"\n  },\n  \"cta\": \"none\"\n },\n \"specific_examples\": [\n  {\"t\": 162, \"claim\": \"Band Lawrence received $12 from a $30 ticket while fans paid $42 total due to a 40% Ticketmaster fee\", \"evidence\": \"Testimony of Clyde Lawrence before Senate Judiciary Committee.\"},\n  {\"t\": 208, \"claim\": \"Jury found Live Nation and Ticketmaster illegally maintained monopoly power and overcharged concertgoers by $1.72 per ticket\", \"evidence\": \"NBC News article graphic shown on screen citing court verdict.\"}\n ],\n \"limitations\": [\n  \"Segment starts mid-thought during Jack Groetzinger's Senate testimony at 150 seconds.\"\n ],\n \"confidence\": {\n  \"visual\": \"high\",\n  \"audio\": \"high\",\n  \"notes\": \"Clear audio and high-resolution on-screen text and dates throughout the segment.\"\n }\n}"
+  }
+ ]
+}

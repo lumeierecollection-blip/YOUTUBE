@@ -1,0 +1,1972 @@
+{
+ "video_id": "5Lq95IVXXnQ",
+ "url": "https://www.youtube.com/watch?v=5Lq95IVXXnQ",
+ "channel_key": "hidden-past",
+ "reference_channel": "OURS (published)",
+ "role": "ours",
+ "media_resolution": "default",
+ "duration_seconds": 589,
+ "analysed_windows": [
+  [
+   0,
+   590
+  ]
+ ],
+ "not_analysed": null,
+ "segment_seconds": 150,
+ "analysis_date": "2026-12-13",
+ "label": "AI VIDEO+AUDIO ANALYSIS (Gemini); not human viewing or listening",
+ "attempts": [
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 200,
+   "seconds": 125.6,
+   "error": ""
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 503,
+   "seconds": 3.2,
+   "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 200,
+   "seconds": 100.8,
+   "error": ""
+  },
+  {
+   "seg": [
+    300,
+    450
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 200,
+   "seconds": 47.6,
+   "error": ""
+  },
+  {
+   "seg": [
+    450,
+    590
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 200,
+   "seconds": 104.4,
+   "error": ""
+  }
+ ],
+ "status": "OK",
+ "model": "gemini-3.8-flash",
+ "usage_by_request": [
+  {
+   "promptTokenCount": 14585,
+   "candidatesTokenCount": 6405,
+   "totalTokenCount": 21965,
+   "promptTokensDetails": [
+    {
+     "modality": "VIDEO",
+     "tokenCount": 13651
+    },
+    {
+     "modality": "TEXT",
+     "tokenCount": 934
+    }
+   ],
+   "thoughtsTokenCount": 975,
+   "serviceTier": "standard"
+  },
+  {
+   "promptTokenCount": 14593,
+   "candidatesTokenCount": 6847,
+   "totalTokenCount": 23045,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 942
+    },
+    {
+     "modality": "VIDEO",
+     "tokenCount": 13651
+    }
+   ],
+   "thoughtsTokenCount": 1605,
+   "serviceTier": "standard"
+  },
+  {
+   "promptTokenCount": 14593,
+   "candidatesTokenCount": 5917,
+   "totalTokenCount": 21355,
+   "promptTokensDetails": [
+    {
+     "modality": "VIDEO",
+     "tokenCount": 13651
+    },
+    {
+     "modality": "TEXT",
+     "tokenCount": 942
+    }
+   ],
+   "thoughtsTokenCount": 845,
+   "serviceTier": "standard"
+  },
+  {
+   "promptTokenCount": 13506,
+   "candidatesTokenCount": 5309,
+   "totalTokenCount": 20147,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 938
+    },
+    {
+     "modality": "VIDEO",
+     "tokenCount": 12568
+    }
+   ],
+   "thoughtsTokenCount": 1332,
+   "serviceTier": "standard"
+  }
+ ],
+ "usage_total_tokens": 86512,
+ "usage_video_tokens": 53521,
+ "analysis": {
+  "video": {
+   "title_as_shown": "NOT OBSERVED",
+   "duration_seconds_perceived": 150,
+   "language": "en"
+  },
+  "opening": {
+   "first_visual": {
+    "t": 0,
+    "observed": "A flat 2D graphic map of Central/Eastern Europe displaying Poland, Lithuania, Belarus, and the Kaliningrad exclave in bright red, with water bodies in dark navy and NATO countries in blue."
+   },
+   "first_spoken_line": {
+    "t": 0.5,
+    "quote": "On the border between Poland and Lithuania lies a sparsely populated stretch of land called the Suwa\u0142ki Gap."
+   },
+   "first_major_edit_or_transition": {
+    "t": 8.0,
+    "observed": "Zooming camera movement and graphic shift highlighting Belarus and the corridor connecting Belarus to Kaliningrad."
+   },
+   "hook_mechanism": {
+    "observed": "Geographic animation focusing immediately on a geopolitical flashpoint (the Suwa\u0142ki Gap) between Poland and Lithuania connecting Belarus to Kaliningrad.",
+    "interpretation": "Draws viewers in using high-stakes contemporary geopolitical vulnerability before delving into historical background."
+   },
+   "promise_to_viewer": {
+    "interpretation": "The video promises to explain why Kaliningrad exists as an isolated Russian exclave surrounded by NATO and why the Suwa\u0142ki Gap is strategically critical."
+   }
+  },
+  "ending": {
+   "final_visual": {
+    "t": 589,
+    "observed": "Geopolitical map of Central and Eastern Europe with 'KALININGRAD', 'THE GAP', and a top-right card reading 'WORRY MORE, OR LESS?'."
+   },
+   "final_spoken_line": {
+    "t": 585,
+    "quote": "Tell us what you think in the comments."
+   },
+   "cta": {
+    "t": 585,
+    "observed": "Spoken invitation: 'Tell us what you think in the comments.'"
+   }
+  },
+  "visual_timeline": [
+   {
+    "t_start": 0,
+    "t_end": 8,
+    "observed": "Vector map of north-eastern Europe showing Poland, Lithuania, Kaliningrad highlighted in red, and Belarus in dark red. A label pin points to Suwa\u0142ki and 'THE SUWA\u0141KI GAP'.",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "Labels fade in and text boxes slide into place.",
+    "on_screen_text": "POLAND, LITHUANIA, SUWA\u0141KI, THE SUWA\u0141KI GAP",
+    "typography_colour": "white with black backing box",
+    "transition_in": "direct cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Introduces the strategic geographical choke point known as the Suwa\u0142ki Gap."
+   },
+   {
+    "t_start": 8,
+    "t_end": 16,
+    "observed": "Map view animates a dashed yellow line from Belarus across Suwa\u0142ki into Kaliningrad (Russia).",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "Dashed arrow expands from Belarus to Kaliningrad.",
+    "on_screen_text": "BELARUS, SUWA\u0141KI, KALININGRAD (RUSSIA)",
+    "typography_colour": "white on black",
+    "transition_in": "pan and zoom",
+    "narration_relation": "direct illustration",
+    "interpretation": "Illustrates the shortest overland route linking Russia's ally Belarus to Kaliningrad."
+   },
+   {
+    "t_start": 16,
+    "t_end": 26,
+    "observed": "Close-up map view focusing on Kaliningrad Oblast bordered by Poland, Lithuania, and the Baltic Sea.",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "Zooming into Kaliningrad Oblast with animated labels appearing.",
+    "on_screen_text": "BALTIC SEA, KALININGRAD OBLAST, POLAND, LITHUANIA",
+    "typography_colour": "white on black",
+    "transition_in": "zoom",
+    "narration_relation": "direct illustration",
+    "interpretation": "Outlines Kaliningrad's border situation and access to the sea."
+   },
+   {
+    "t_start": 26,
+    "t_end": 36,
+    "observed": "Map displays a solid yellow route line from Warsaw through Suwa\u0142ki to Vilnius, labeled 'NATO'S ONLY LAND ROUTE TO THE BALTIC STATES'.",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "Line draws upward from Warsaw to Vilnius.",
+    "on_screen_text": "WARSAW, SUWA\u0141KI, VILNIUS, NATO'S ONLY LAND ROUTE TO THE BALTIC STATES",
+    "typography_colour": "white on black",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Clarifies why the corridor is a military bottleneck for NATO."
+   },
+   {
+    "t_start": 36,
+    "t_end": 48,
+    "observed": "Map of NATO expansion indicating accession dates for Poland (1999) and the Baltic states (Lithuania, Latvia, Estonia in 2004).",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "Text labels slide in chronologically along the left.",
+    "on_screen_text": "POLAND JOINS NATO: 1999, LITHUANIA JOINS NATO: 2004, 1 LAND ROUTE TO THE BALTIC STATES, ESTONIA, LATVIA, LITHUANIA, POLAND",
+    "typography_colour": "white on black",
+    "transition_in": "zoom out",
+    "narration_relation": "direct illustration",
+    "interpretation": "Shows the historical context of how the border became an external NATO border."
+   },
+   {
+    "t_start": 48,
+    "t_end": 52,
+    "observed": "Aerial drone shot panning over contemporary Kaliningrad city rooftops and greenery.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Forward aerial drone glide.",
+    "on_screen_text": "KALININGRAD TODAY",
+    "typography_colour": "white on black",
+    "transition_in": "cut",
+    "narration_relation": "complementary",
+    "interpretation": "Presents modern-day Kaliningrad to establish a question about its origins."
+   },
+   {
+    "t_start": 52,
+    "t_end": 55,
+    "observed": "Night view of K\u00f6nigsberg Cathedral lit up along the river.",
+    "asset_type": "photo",
+    "motion": "camera_move",
+    "motion_detail": "Slight digital push-in.",
+    "on_screen_text": "KALININGRAD TODAY / Until 1946 known in English as K\u00f6nigsberg.",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Introduces the historic German identity of the city."
+   },
+   {
+    "t_start": 55,
+    "t_end": 58,
+    "observed": "Drone footage flying above an avenue with residential homes and lush green trees.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Low-altitude forward drone tracking shot.",
+    "on_screen_text": "KALININGRAD TODAY",
+    "typography_colour": "white on black",
+    "transition_in": "cut",
+    "narration_relation": "complementary",
+    "interpretation": "Displays the urban character and neighborhood aesthetics."
+   },
+   {
+    "t_start": 58,
+    "t_end": 67,
+    "observed": "High aerial drone perspective of Kaliningrad parks, lake, Ferris wheel, and city skyline.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Slow aerial pedestal down and pan.",
+    "on_screen_text": "KALININGRAD TODAY / 489,359 people in the city (2020); about 1 million in the oblast (2021).",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Gives demographic statistics for the city and oblast."
+   },
+   {
+    "t_start": 67,
+    "t_end": 74,
+    "observed": "Calm water and docked vessel at Baltiysk harbor under dramatic cloudy skies.",
+    "asset_type": "photo",
+    "motion": "camera_move",
+    "motion_detail": "Slow zoom on photo.",
+    "on_screen_text": "BALTIC COAST / Baltiysk, the port on the Baltic.",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Highlights the strategic ice-free naval port of Baltiysk."
+   },
+   {
+    "t_start": 74,
+    "t_end": 78,
+    "observed": "Waves breaking against wet boulders on a Baltic Sea shoreline.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Static tripod shot of shoreline waves.",
+    "on_screen_text": "BALTIC COAST",
+    "typography_colour": "white on black",
+    "transition_in": "cut",
+    "narration_relation": "complementary",
+    "interpretation": "Visual atmospheric filler showcasing the Baltic marine environment."
+   },
+   {
+    "t_start": 78,
+    "t_end": 83,
+    "observed": "Massive open-cast quarry pit with heavy industrial excavation cranes.",
+    "asset_type": "photo",
+    "motion": "camera_move",
+    "motion_detail": "Slow digital zoom out.",
+    "on_screen_text": "AMBER LAND / Roughly 90% of global amber deposits.",
+    "typography_colour": "white",
+    "transition_in": "crossfade",
+    "narration_relation": "direct illustration",
+    "interpretation": "Shows the region's prominent amber mining operations."
+   },
+   {
+    "t_start": 83,
+    "t_end": 87,
+    "observed": "Close-up studio photograph of two polished raw amber stones against a clean white backdrop.",
+    "asset_type": "photo",
+    "motion": "static",
+    "motion_detail": "Static macro shot.",
+    "on_screen_text": "AMBER LAND",
+    "typography_colour": "white on black",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Displays the natural amber resource discussed by narrator."
+   },
+   {
+    "t_start": 87,
+    "t_end": 92,
+    "observed": "Black-and-white historic photograph of K\u00f6nigsberg Castle and its courtyard tower.",
+    "asset_type": "archival_photo",
+    "motion": "camera_move",
+    "motion_detail": "Subtle zoom in on architecture.",
+    "on_screen_text": "BEFORE 1946 / TODAY / K\u00f6nigsberg Castle and the monument to Emperor William I, before 1945.",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Begins historical narrative showing pre-war Prussian heritage."
+   },
+   {
+    "t_start": 92,
+    "t_end": 95,
+    "observed": "Gentle surf crashing along a sandy Baltic cliff coast during overcast daylight.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Static coastline shot.",
+    "on_screen_text": "BEFORE 1946 / TODAY",
+    "typography_colour": "white on black",
+    "transition_in": "cut",
+    "narration_relation": "complementary",
+    "interpretation": "Transition visual evoking deep historical time and geography."
+   },
+   {
+    "t_start": 95,
+    "t_end": 105,
+    "observed": "Satellite map overlay marking 'OLD PRUSSIAN LANDS' and the settlement 'TWANGSTE' on the Pregolya river.",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "Map rotates slightly as markers fade in.",
+    "on_screen_text": "BEFORE 1255 / BALTIC SEA / OLD PRUSSIAN LANDS / TWANGSTE",
+    "typography_colour": "white on black",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Locates the indigenous Baltic Old Prussian settlement Twangste before Teutonic colonization."
+   },
+   {
+    "t_start": 105,
+    "t_end": 109,
+    "observed": "Photograph of Malbork (Marienburg) brick castle complex reflected in the river.",
+    "asset_type": "photo",
+    "motion": "camera_move",
+    "motion_detail": "Slow zoom in.",
+    "on_screen_text": "13TH CENTURY / The Teutonic Order established the State of the Teutonic Order, a theocracy.",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Depicts Teutonic stronghold established during Northern Crusades."
+   },
+   {
+    "t_start": 109,
+    "t_end": 113,
+    "observed": "Historical map of Teutonic Prussia peppered with red marker dots indicating monastic castles and settlements.",
+    "asset_type": "map",
+    "motion": "camera_move",
+    "motion_detail": "Pan and push across medieval map.",
+    "on_screen_text": "13TH CENTURY",
+    "typography_colour": "white on black",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Demonstrates the extensive network of the Teutonic Order state."
+   },
+   {
+    "t_start": 113,
+    "t_end": 117,
+    "observed": "Black-and-white historic image of K\u00f6nigsberg Castle facade and tower.",
+    "asset_type": "archival_photo",
+    "motion": "camera_move",
+    "motion_detail": "Slight zoom.",
+    "on_screen_text": "FOUNDED 1255 / Twangste was destroyed and replaced with a new fortress known as Conigsberg.",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Documents the replacement of Twangste by the fortress of K\u00f6nigsberg."
+   },
+   {
+    "t_start": 117,
+    "t_end": 121,
+    "observed": "Vintage historical woodcut map/engraving showing the fortified island city of K\u00f6nigsberg.",
+    "asset_type": "document",
+    "motion": "camera_move",
+    "motion_detail": "Slow pan across engraving.",
+    "on_screen_text": "FOUNDED 1255",
+    "typography_colour": "white on black",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Shows the early urban topography of K\u00f6nigsberg."
+   },
+   {
+    "t_start": 121,
+    "t_end": 132,
+    "observed": "Satellite map showing a red arrow drawing from Marienburg (Malbork) north-east to K\u00f6nigsberg, labeled 'CAPITAL MOVES TO K\u00d6NIGSBERG'.",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "Animated arrow draws across map.",
+    "on_screen_text": "1457 / MARIENBURG (MALBORK) / K\u00d6NIGSBERG / CAPITAL MOVES TO K\u00d6NIGSBERG",
+    "typography_colour": "white on black",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Depicts relocation of Teutonic capital following defeats to Poland."
+   },
+   {
+    "t_start": 132,
+    "t_end": 140,
+    "observed": "Jan Matejko's 1882 oil painting 'Prussian Homage' depicting Albert of Brandenburg kneeling before King Sigismund I.",
+    "asset_type": "photo",
+    "motion": "camera_move",
+    "motion_detail": "Digital pan over the crowd in the painting.",
+    "on_screen_text": "1525 / Albert of Brandenburg pays homage to King Sigismund I of Poland, 1525; painting by Jan Matejko, 1882.",
+    "typography_colour": "white",
+    "transition_in": "crossfade",
+    "narration_relation": "direct illustration",
+    "interpretation": "Visual record of secularization and fealty to Polish crown."
+   },
+   {
+    "t_start": 140,
+    "t_end": 145,
+    "observed": "Painted portrait of Duke Albert of Prussia by Hans Krell.",
+    "asset_type": "photo",
+    "motion": "camera_move",
+    "motion_detail": "Slow zoom in on face.",
+    "on_screen_text": "1525",
+    "typography_colour": "white on black",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Portrays Albert of Brandenburg, first Duke of Prussia."
+   },
+   {
+    "t_start": 145,
+    "t_end": 150,
+    "observed": "Archival black-and-white photo of the University of K\u00f6nigsberg (Albertina) situated beside the canal.",
+    "asset_type": "archival_photo",
+    "motion": "camera_move",
+    "motion_detail": "Subtle zoom.",
+    "on_screen_text": "1544 / The University of K\u00f6nigsberg, founded by Duke Albert in 1544.",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Introduces the historic founding of the Albertina university."
+   },
+   {
+    "t_start": 150,
+    "t_end": 155,
+    "observed": "Black-and-white historical photo of the University of K\u00f6nigsberg next to a river with trees and ivy-covered walls.",
+    "asset_type": "archival_photo",
+    "motion": "camera_move",
+    "motion_detail": "Slow subtle zoom in on the archival photograph",
+    "on_screen_text": "1544\nThe University of K\u00f6nigsberg, founded by Duke Albert in 1544.\nWikipedia, 'K\u00f6nigsberg'",
+    "typography_colour": "white text on semi-transparent dark banner",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Establishes the early intellectual and religious significance of K\u00f6nigsberg in the 16th century."
+   },
+   {
+    "t_start": 155,
+    "t_end": 164,
+    "observed": "Color painting showing the coronation of Frederick I inside a grand palace hall with courtiers and spectators.",
+    "asset_type": "photo",
+    "motion": "camera_move",
+    "motion_detail": "Subtle zoom in on the coronation assembly",
+    "on_screen_text": "18 JANUARY 1701\nCoronation of Frederick I in K\u00f6nigsberg Castle.\nWikipedia, 'K\u00f6nigsberg'",
+    "typography_colour": "white text on dark box",
+    "transition_in": "cross-dissolve",
+    "narration_relation": "direct",
+    "interpretation": "Illustrates the elevation of K\u00f6nigsberg to royal status within Prussia."
+   },
+   {
+    "t_start": 164,
+    "t_end": 170,
+    "observed": "Painted portrait of philosopher Immanuel Kant against a dark background.",
+    "asset_type": "photo",
+    "motion": "camera_move",
+    "motion_detail": "Slow zoom in on Kant's face",
+    "on_screen_text": "IMMANUEL KANT / THE CITY TODAY\nLived in K\u00f6nigsberg virtually all his life.\nWikipedia, 'K\u00f6nigsberg'",
+    "typography_colour": "white",
+    "transition_in": "cross-dissolve",
+    "narration_relation": "direct",
+    "interpretation": "Associates the city with Enlightenment philosophy through its most famous resident."
+   },
+   {
+    "t_start": 170,
+    "t_end": 176,
+    "observed": "Aerial drone shot panning over a lake, residential houses, and lush green park paths in modern Kaliningrad.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Smooth descending drone forward track",
+    "on_screen_text": "IMMANUEL KANT / THE CITY TODAY",
+    "typography_colour": "white",
+    "transition_in": "cross-dissolve",
+    "narration_relation": "illustrative",
+    "interpretation": "Contrasts Kant's historical hometown with contemporary scenic views of the city."
+   },
+   {
+    "t_start": 176,
+    "t_end": 188,
+    "observed": "Satellite map of Northern Europe zooming into Central Europe, showing Berlin, Poland, and K\u00f6nigsberg, animating the Polish Corridor and dashed transit line.",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "Camera zooms and rotates towards East Prussia while dotted red line and region labels animate in",
+    "on_screen_text": "1928\nBERLIN\nPOLAND\nK\u00d6NIGSBERG\nEAST PRUSSIA: AN EXCLAVE OF GERMANY\nPOLISH CORRIDOR",
+    "typography_colour": "white and red on dark labels",
+    "transition_in": "cross-dissolve",
+    "narration_relation": "direct",
+    "interpretation": "Explains the geopolitical isolation of East Prussia created by the Treaty of Versailles."
+   },
+   {
+    "t_start": 188,
+    "t_end": 202,
+    "observed": "Animated bar chart superimposed on a dark aerial background comparing Nazi party vote shares in East Prussia's Landtag between 1925/1929 (4%) and 1933 (58%).",
+    "asset_type": "chart",
+    "motion": "animated",
+    "motion_detail": "Bars rise smoothly from the bottom to represent percentage votes",
+    "on_screen_text": "NAZI PARTY VOTE, EAST PRUSSIA'S LANDTAG\nSHARE OF THE VOTE\n4%\n1925 / 1929\n58%\n1933\nSource: Wikipedia, 'K\u00f6nigsberg'",
+    "typography_colour": "white on dark grey card",
+    "transition_in": "cross-dissolve",
+    "narration_relation": "direct",
+    "interpretation": "Demonstrates the dramatic electoral surge of National Socialism in East Prussia before WWII."
+   },
+   {
+    "t_start": 202,
+    "t_end": 213,
+    "observed": "Aerial black-and-white photograph of the dense urban fabric of K\u00f6nigsberg with bridges across the Pregel river, annotated with bombing destruction information.",
+    "asset_type": "archival_photo",
+    "motion": "camera_move",
+    "motion_detail": "Slow zoom in on the historic river island and castle district",
+    "on_screen_text": "1944\nHeavy damage from British bombing in 1944; the city burned for several days.\nThe historic centre, cathedral, castle, old churches and old university were destroyed.\nWikipedia, 'K\u00f6nigsberg'",
+    "typography_colour": "white on semi-transparent dark banner",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Details the physical devastation of K\u00f6nigsberg's architectural heritage during Allied bombing."
+   },
+   {
+    "t_start": 213,
+    "t_end": 222,
+    "observed": "Black-and-white photo showing crowds of civilians and soldiers with baggage boarding naval vessels during the evacuation.",
+    "asset_type": "archival_photo",
+    "motion": "camera_move",
+    "motion_detail": "Slow zoom out on the crowded ship deck and pier",
+    "on_screen_text": "1945\nRefugees fleeing K\u00f6nigsberg before the advancing Red Army, 1945.\nOver two million people fled East Prussia, evacuated by sea.\nWikipedia, 'Kaliningrad Oblast'",
+    "typography_colour": "white on dark banner",
+    "transition_in": "cross-dissolve",
+    "narration_relation": "direct",
+    "interpretation": "Highlights the mass displacement of German civilians ahead of Soviet military advances."
+   },
+   {
+    "t_start": 222,
+    "t_end": 231,
+    "observed": "Black-and-white photo of Red Army soldiers advancing along a smoke-filled street past damaged buildings.",
+    "asset_type": "archival_photo",
+    "motion": "camera_move",
+    "motion_detail": "Slow pan and zoom across combat troops and burning structures",
+    "on_screen_text": "9 APRIL 1945\nStreet fighting in K\u00f6nigsberg, 9 April 1945.\nWikipedia, 'Battle of K\u00f6nigsberg'",
+    "typography_colour": "white on dark banner",
+    "transition_in": "cross-dissolve",
+    "narration_relation": "direct",
+    "interpretation": "Documents the final Soviet assault and capitulation of the garrison under General Otto Lasch."
+   },
+   {
+    "t_start": 231,
+    "t_end": 238,
+    "observed": "Black-and-white photograph of Clement Attlee, Harry S. Truman, and Joseph Stalin seated in wicker chairs in a garden at Potsdam, transitioning to a wide shot of the round conference table.",
+    "asset_type": "archival_photo",
+    "motion": "camera_move",
+    "motion_detail": "Slow zoom in followed by cross-dissolve to wide room view",
+    "on_screen_text": "JULY - AUGUST 1945\nAttlee, Truman and Stalin at the Potsdam Conference.\nWikimedia Commons",
+    "typography_colour": "white on dark box",
+    "transition_in": "cross-dissolve",
+    "narration_relation": "direct",
+    "interpretation": "Introduces the diplomatic negotiations between Allied leaders determining postwar borders."
+   },
+   {
+    "t_start": 238,
+    "t_end": 248,
+    "observed": "Archival photo of the Potsdam conference table with an animated quote box displaying text from the Potsdam Agreement.",
+    "asset_type": "archival_photo",
+    "motion": "static",
+    "motion_detail": "Static background with text panel animating onto screen",
+    "on_screen_text": "1 AUGUST 1945\n\"The Conference has agreed in principle to the proposal of the Soviet Government concerning the ultimate transfer to the Soviet Union of the City of Koenigsberg and the area adjacent to it.\"\nPotsdam Agreement, section V",
+    "typography_colour": "white on semi-transparent dark card",
+    "transition_in": "cross-dissolve",
+    "narration_relation": "direct",
+    "interpretation": "Provides direct primary source evidence of the Allied decision regarding K\u00f6nigsberg."
+   },
+   {
+    "t_start": 248,
+    "t_end": 255,
+    "observed": "Black-and-white portrait of Soviet politician Mikhail Kalinin wearing glasses and a goatee.",
+    "asset_type": "archival_photo",
+    "motion": "camera_move",
+    "motion_detail": "Slow zoom into Kalinin's portrait",
+    "on_screen_text": "1946 / TODAY\nRenamed Kaliningrad after Mikhail Kalinin, who was unrelated to the city.\nWikipedia, 'Kaliningrad'",
+    "typography_colour": "white on dark banner",
+    "transition_in": "cross-dissolve",
+    "narration_relation": "direct",
+    "interpretation": "Explains the namesake of the newly established Soviet city."
+   },
+   {
+    "t_start": 255,
+    "t_end": 260,
+    "observed": "Aerial drone shot looking down at a tall church spire and adjacent park in contemporary Kaliningrad.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Descending aerial pan past the church spire",
+    "on_screen_text": "1946 / TODAY",
+    "typography_colour": "white",
+    "transition_in": "cross-dissolve",
+    "narration_relation": "illustrative",
+    "interpretation": "Shows remaining historical German architecture integrated into modern Kaliningrad."
+   },
+   {
+    "t_start": 260,
+    "t_end": 266,
+    "observed": "Satellite map overlay animating the change of place names from German (Pillau, K\u00f6nigsberg, Insterburg) to Russian (Baltiysk, Kaliningrad, Chernyakhovsk).",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "Red label badges replace black label badges across the satellite map",
+    "on_screen_text": "1946\nPILLAU -> BALTIYSK\nK\u00d6NIGSBERG -> KALININGRAD\nINSTERBURG -> CHERNYAKHOVSK",
+    "typography_colour": "white on black and red rounded rectangles",
+    "transition_in": "cross-dissolve",
+    "narration_relation": "direct",
+    "interpretation": "Demonstrates the systematic Russification of toponyms throughout the oblast."
+   },
+   {
+    "t_start": 266,
+    "t_end": 282,
+    "observed": "Bar chart showing causes of death for German civilians remaining in the city: Hunger (75%) and Violence (15%), set against a dark combat photograph background.",
+    "asset_type": "chart",
+    "motion": "animated",
+    "motion_detail": "Bars dynamically rise to indicate casualty causes",
+    "on_screen_text": "CAUSES OF DEATH, GERMAN CIVILIANS\nESTIMATE BY ANDREAS KOSSERT; EPIDEMICS 2.6% NOT SHOWN\n75%\nHUNGER\n15%\nVIOLENCE\nSource: Wikipedia, 'K\u00f6nigsberg'; citing Andreas Kossert",
+    "typography_colour": "white on dark container, red bar for hunger, white bar for violence",
+    "transition_in": "cross-dissolve",
+    "narration_relation": "direct",
+    "interpretation": "Exposes the severe humanitarian catastrophe and mortality among remaining German civilians."
+   },
+   {
+    "t_start": 282,
+    "t_end": 298,
+    "observed": "Satellite map showing Kaliningrad adjacent to Lithuanian SSR and the broader Soviet Union, with population statistic pin appearing.",
+    "asset_type": "map",
+    "motion": "camera_move",
+    "motion_detail": "Slow zoom out across the Baltic region as labels pop up",
+    "on_screen_text": "1950\nKALININGRAD\nLITHUANIAN SSR\nSOVIET UNION\n1,165,000 INHABITANTS IN 1950",
+    "typography_colour": "white on dark badges",
+    "transition_in": "cross-dissolve",
+    "narration_relation": "direct",
+    "interpretation": "Depicts postwar demographic replacement and repopulation by Soviet settlers."
+   },
+   {
+    "t_start": 298,
+    "t_end": 300,
+    "observed": "Color-coded geopolitical map transition showing Kaliningrad highlighted in red between blue-coded neighboring territories.",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "Bold color blocks snap into view with highlighted red territory",
+    "on_screen_text": "KALININGRAD",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Frames the geopolitical question regarding Stalin's territorial motivations."
+   },
+   {
+    "t_start": 300,
+    "t_end": 313,
+    "observed": "Graphic map showing Kaliningrad Oblast in red, surrounded by Lithuanian SSR in light blue, Poland/Baltic Sea, and Soviet territory in red.",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "Camera zooms and pans slightly across the Baltic region while text labels stay anchored.",
+    "on_screen_text": "LITHUANIAN SSR, KALININGRAD, VILNIUS",
+    "typography_colour": "white with black outline",
+    "transition_in": "continuous from previous segment",
+    "narration_relation": "direct",
+    "interpretation": "Illustrates the administrative borders and geographic situation of Kaliningrad relative to Soviet Lithuania."
+   },
+   {
+    "t_start": 313,
+    "t_end": 324,
+    "observed": "Satellite map perspective with yellow dotted arrow extending from Kaliningrad to Lithuanian SSR, labeled 'OFFER REFUSED'. Year indicator '1950s' in top-left corner.",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "Dashed line expands eastwards towards Lithuania, followed by the appearance of a refusal label.",
+    "on_screen_text": "1950s, KALININGRAD, LITHUANIAN SSR, OFFER REFUSED",
+    "typography_colour": "white on black tag",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Depicts Khrushchev's offer to transfer Kaliningrad to Soviet Lithuania and Lithuania's rejection."
+   },
+   {
+    "t_start": 324,
+    "t_end": 330,
+    "observed": "Black and white historical photograph showing the ruined K\u00f6nigsberg Castle in 1965 with rubble and a carriage in foreground.",
+    "asset_type": "archival_photo",
+    "motion": "camera_move",
+    "motion_detail": "Slow zoom into the castle ruins photograph.",
+    "on_screen_text": "1965, Castle ruins, 1965. Wikimedia Commons",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Documents the postwar decay of the historic castle before its final destruction."
+   },
+   {
+    "t_start": 330,
+    "t_end": 334,
+    "observed": "Black and white photograph showing the controlled demolition explosion and smoke collapsing the remains of K\u00f6nigsberg Castle.",
+    "asset_type": "archival_photo",
+    "motion": "static",
+    "motion_detail": "Static view of the explosion plume rising from the castle ruins.",
+    "on_screen_text": "1965",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Visual evidence of Brezhnev's order to demolish the Prussian heritage symbol."
+   },
+   {
+    "t_start": 334,
+    "t_end": 338,
+    "observed": "Document image displaying signatures on the Treaty on the Final Settlement with Respect to Germany.",
+    "asset_type": "document",
+    "motion": "camera_move",
+    "motion_detail": "Slow tilt and pan across official signature blocks.",
+    "on_screen_text": "12 SEPTEMBER 1990, The borders left open at Potsdam were settled. Wikipedia, 'K\u00f6nigsberg'",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Highlights the diplomatic finality of European borders in 1990."
+   },
+   {
+    "t_start": 338,
+    "t_end": 341,
+    "observed": "Black and white photo of international diplomats and dignitaries standing in a hallway after signing.",
+    "asset_type": "archival_photo",
+    "motion": "static",
+    "motion_detail": "Static group portrait.",
+    "on_screen_text": "12 SEPTEMBER 1990",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "complementary",
+    "interpretation": "Provides context to the signing of the 'Two Plus Four' Treaty."
+   },
+   {
+    "t_start": 341,
+    "t_end": 352,
+    "observed": "Color-coded map of the Baltic and Eastern Europe showing independent Lithuania, Belarus, and Kaliningrad highlighted in red with 'CUT OFF FROM RUSSIA' tag.",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "Color shifts represent state independence; label 'CUT OFF FROM RUSSIA' pops up.",
+    "on_screen_text": "1990 - 1991, KALININGRAD, LITHUANIA, BELARUS, MOSCOW, CUT OFF FROM RUSSIA",
+    "typography_colour": "white with black background banners",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Shows Kaliningrad's sudden isolation as an exclave following the collapse of the USSR."
+   },
+   {
+    "t_start": 352,
+    "t_end": 366,
+    "observed": "Map illustrating transit corridor from Kaliningrad across Lithuania (NATO, EU) and Belarus to Moscow with a dashed yellow line.",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "Yellow line with arrow animates eastward from Kaliningrad across bordering states to Moscow.",
+    "on_screen_text": "KALININGRAD, POLAND (NATO, EU), LITHUANIA (NATO, EU), MOSCOW",
+    "typography_colour": "white",
+    "transition_in": "crossfade",
+    "narration_relation": "direct",
+    "interpretation": "Demonstrates the logistical encirclement of Kaliningrad by NATO and EU member states."
+   },
+   {
+    "t_start": 366,
+    "t_end": 376,
+    "observed": "Photograph of the Suwa\u0142ki Gap tripoint border pillar monument between Poland, Lithuania, and Russia (Kaliningrad), fading into the background behind map overlay.",
+    "asset_type": "photo",
+    "motion": "mixed",
+    "motion_detail": "Slow zoom in on the obelisk pillar in a grassy border strip.",
+    "on_screen_text": "1990, Gorbachev vetoed the proposal, urging them to 'stop spreading panic'. Wikipedia, 'Suwa\u0142ki Gap'",
+    "typography_colour": "white",
+    "transition_in": "crossfade",
+    "narration_relation": "direct",
+    "interpretation": "Depicts the border marker at the strategic Suwa\u0142ki corridor and Gorbachev's dismissal of early concerns."
+   },
+   {
+    "t_start": 376,
+    "t_end": 389,
+    "observed": "Map of northeastern Poland, Kaliningrad, and western Belarus showing a proposed corridor line from Kaliningrad to Grodno.",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "A dashed yellow line extends southeast from Kaliningrad to Grodno in Belarus.",
+    "on_screen_text": "1994 - 1996, KALININGRAD, POLAND, GRODNO, PROPOSED CORRIDOR (SCHEMATIC)",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Illustrates Russian proposals during the Yeltsin era to secure a land corridor across Poland."
+   },
+   {
+    "t_start": 389,
+    "t_end": 401,
+    "observed": "Historical color map titled 'East Prussia' showing the Interwar Polish Corridor, Danzig, and East Prussia.",
+    "asset_type": "map",
+    "motion": "camera_move",
+    "motion_detail": "Gentle zoom into the Polish Corridor / Danzig area on historical map.",
+    "on_screen_text": "POLAND REFUSES, 'A corridor' sounded like the German request before the 1939 invasion of Poland. Wikipedia, 'Suwa\u0142ki Gap'",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Explains why Poland rejected the Russian corridor proposal due to traumatic historical parallels with 1939."
+   },
+   {
+    "t_start": 401,
+    "t_end": 418,
+    "observed": "Regional map with text boxes explaining transit rules: '12 HOURS FREE TRANSIT: REJECTED', 'FTD: ROAD TRIPS THROUGH LITHUANIA', 'FRTD: TRAINS THROUGH LITHUANIA'.",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "Transit schematic line tracks along rail/road connections between Kaliningrad, Vilnius, and Belarus.",
+    "on_screen_text": "2001 - 2002, 12 HOURS FREE TRANSIT: REJECTED, FTD: ROAD TRIPS THROUGH LITHUANIA, FRTD: TRAINS THROUGH LITHUANIA, ROUTE SCHEMATIC, KALININGRAD, LITHUANIA, VILNIUS, BELARUS",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Outlines the negotiated compromise of Facilitated Transit Documents (FTD/FRTD) instead of unrestricted transit."
+   },
+   {
+    "t_start": 418,
+    "t_end": 431,
+    "observed": "Aerial drone footage sweeping over the city of Kaliningrad, green residential avenues, and Baltic coastal beaches.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Forward aerial flight over city buildings and coastline.",
+    "on_screen_text": "KALININGRAD OBLAST TODAY, 1996: special economic status, with tax incentives. 2022: gross regional product about US$10.6 billion. Wikipedia, 'Kaliningrad Oblast'",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Displays the contemporary civilian and economic state of Kaliningrad under special economic zone status."
+   },
+   {
+    "t_start": 431,
+    "t_end": 442,
+    "observed": "Map of the Baltic region showing power grid disconnection. Labels appear: 'BALTIC STATES', 'KALININGRAD GRID', 'GRID ISLANDED'.",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "Grid status boxes fade in alongside the borders of the Baltic states and Kaliningrad.",
+    "on_screen_text": "FEBRUARY 2025, BALTIC STATES, KALININGRAD GRID, POLAND, GRID ISLANDED",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Illustrates the geopolitical consequence of the Baltic states desynchronizing from the Russian power grid."
+   },
+   {
+    "t_start": 442,
+    "t_end": 450,
+    "observed": "Footage of a harbor water basin and vessel docked along the seawall under dramatic cloudy skies.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Slow handheld pan over port waters.",
+    "on_screen_text": "BEFORE 2022, Over 12,000 dedicated land troops; substantial portions redeployed to the front lines in Ukraine. Wikipedia, 'Kaliningrad Oblast'",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Introduces the strategic military deployment in Kaliningrad and the drawdown caused by the war in Ukraine."
+   },
+   {
+    "t_start": 450,
+    "t_end": 456,
+    "observed": "Still photograph of a harbor and shoreline with docked barge under stormy clouds in Kaliningrad. Text card at bottom and 'BEFORE 2022' tag in top left.",
+    "asset_type": "photo",
+    "motion": "static",
+    "motion_detail": "Static photo with subtle zoom or still hold; lower third text banner overlay.",
+    "on_screen_text": "BEFORE 2022\nOver 12,000 dedicated land troops; substantial portions redeployed to the front lines in Ukraine.\nWikipedia, 'Kaliningrad Oblast'",
+    "typography_colour": "white on black/semi-transparent background",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Provides context on Russian ground troop strength stationed in Kaliningrad prior to redeployment to Ukraine."
+   },
+   {
+    "t_start": 456,
+    "t_end": 470,
+    "observed": "Photograph of an Iskander missile transporter erector launcher vehicle on an asphalt road during a parade rehearsal. Top-left badge displays '2018'.",
+    "asset_type": "photo",
+    "motion": "static",
+    "motion_detail": "Static photo display with animated lower text card.",
+    "on_screen_text": "2018\nAn Iskander launcher. Iskander-M missiles were installed in the region in 2018.\nWikipedia, 'Suwalki Gap'; photo: Wikimedia Commons",
+    "typography_colour": "white on black",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Illustrates Russian deployment of nuclear-capable Iskander-M missiles into the Kaliningrad exclave."
+   },
+   {
+    "t_start": 470,
+    "t_end": 481,
+    "observed": "2D geopolitical map centered on the Baltic region, highlighting Kaliningrad in red, NATO/EU members in blue, and Belarus in dark red. A yellow arrow connects Kaliningrad to 'THE GAP', followed by a white arrow pointing north-west indicating 'SEA ROUTES'.",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "Animated vector lines and text labels popping up over the Baltic Sea and border corridor.",
+    "on_screen_text": "KALININGRAD\nTHE GAP\nSEA ROUTES\nSEA AND AIR ROUTES ARE THREATENED TOO",
+    "typography_colour": "white, yellow, red on dark blue/grey background",
+    "transition_in": "fade",
+    "narration_relation": "direct",
+    "interpretation": "Demonstrates the strategic vulnerability of maritime and air routes around Kaliningrad and the Suwa\u0142ki Gap."
+   },
+   {
+    "t_start": 481,
+    "t_end": 494,
+    "observed": "Map of Eastern Europe showing transit routes from Moscow through Belarus and Lithuania to Kaliningrad. A yellow line illustrates the rail transit route. Information card appears on upper left.",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "Yellow route line draws from Moscow across Belarus and Lithuania into Kaliningrad.",
+    "on_screen_text": "2022\nLITHUANIA (EU, NATO)\nKALININGRAD\nBELARUS\nMOSCOW\n~50% OF GOODS BY RAIL BLOCKED\nFOOD, MEDICINE, PASSENGERS: EXEMPT\nROUTE SCHEMATIC",
+    "typography_colour": "white, yellow",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Outlines the 2022 Lithuanian enforcement of EU sanctions on Russian rail transit to Kaliningrad."
+   },
+   {
+    "t_start": 494,
+    "t_end": 504,
+    "observed": "Close-up map view of the Suwa\u0142ki Gap between Poland and Lithuania, bordered by Kaliningrad (red) and Belarus (dark red).",
+    "asset_type": "map",
+    "motion": "camera_move",
+    "motion_detail": "Pan and zoom in towards Suwa\u0142ki corridor with text overlay sliding in.",
+    "on_screen_text": "SUWA\u0141KI\nPOLAND\nLITHUANIA\n2 MAJOR ROADS, 1 RAIL LINE",
+    "typography_colour": "white on black",
+    "transition_in": "zoom transition",
+    "narration_relation": "direct",
+    "interpretation": "Emphasizes the narrow infrastructure bottleneck linking the Baltic states to mainland NATO territory."
+   },
+   {
+    "t_start": 504,
+    "t_end": 533,
+    "observed": "Wider regional map showing Poland, Lithuania, Latvia, Belarus, and Kaliningrad, tracing infrastructure links running from Warsaw through Vilnius to Riga across the Suwa\u0142ki Gap.",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "Yellow transit line extends northwards linking Warsaw, Vilnius, and Riga; layered list of infrastructure projects animates on the left.",
+    "on_screen_text": "E67 VIA BALTICA ROAD (SCHEMATIC)\nGAS LINK OPENS 1 MAY 2022\nLITPOL LINK POWER LINE, 2015\nRAIL BALTICA: UNDER CONSTRUCTION\nWARSAW\nTHE GAP\nVILNIUS\nRIGA",
+    "typography_colour": "white, yellow",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Details critical transportation, gas, power, and rail corridors passing through the narrow Suwa\u0142ki corridor."
+   },
+   {
+    "t_start": 533,
+    "t_end": 549,
+    "observed": "Photograph of a convoy of US/NATO Stryker armored military vehicles lined up at a Polish border checkpoint marked 'Granica Pa\u0144stwa'.",
+    "asset_type": "photo",
+    "motion": "camera_move",
+    "motion_detail": "Slow push-in zoom on the convoy at the border station.",
+    "on_screen_text": "NATO'S RESPONSE\nGranica Pa\u0144stwa\nGermany announced in June 2023 that it would increase its presence to 4,000 troops.\nWikipedia, 'Suwa\u0142ki Gap'",
+    "typography_colour": "white on black",
+    "transition_in": "crossfade",
+    "narration_relation": "direct",
+    "interpretation": "Highlights NATO troop reinforcements and deployment of rotational battle groups to the region."
+   },
+   {
+    "t_start": 549,
+    "t_end": 564,
+    "observed": "Map of the Baltic region citing a 2016 RAND Corporation study. Animated arrows point westward from Russia towards Riga and Tallinn.",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "White and yellow arrows advance toward Tallinn and Riga from the Russian border.",
+    "on_screen_text": "RAND, 2016\n36 TO 60 HOURS\nUNTIL RUSSIAN TROOPS ENTER OR APPROACH RIGA AND TALLINN\nARROWS SCHEMATIC\nTALLINN\nESTONIA\nLATVIA\nRIGA\nLITHUANIA",
+    "typography_colour": "white, yellow on dark grey/blue/red map",
+    "transition_in": "crossfade",
+    "narration_relation": "direct",
+    "interpretation": "References war games finding that Russian forces could rapidly overpower the Baltic capitals under 2016 force posture."
+   },
+   {
+    "t_start": 564,
+    "t_end": 575,
+    "observed": "Montage of Kaliningrad city and nature scenery: sunset over the Baltic sea with a vessel silhouette, night view of the illuminated K\u00f6nigsberg Cathedral over water, aerial drone shot of the Church of Queen Louise, and aerial drone shot of a sandy Baltic beach with fallen pine trees.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Sequence of scenic shots, panning and drone aerial tracking.",
+    "on_screen_text": "KALININGRAD\nThe coronation city of the Prussian monarchy.\nWikipedia, 'Kaliningrad'",
+    "typography_colour": "white on black",
+    "transition_in": "cut",
+    "narration_relation": "complementary",
+    "interpretation": "Provides geographic and historical imagery of Kaliningrad, contrasting Prussian history with current strategic significance."
+   },
+   {
+    "t_start": 575,
+    "t_end": 589,
+    "observed": "Regional overview map of Central/Eastern Europe highlighting Kaliningrad in red with 'THE GAP' marked between Poland, Lithuania, and Belarus. Question box appears in top right corner.",
+    "asset_type": "map",
+    "motion": "animated",
+    "motion_detail": "Static map frame with text banner card sliding into the top-right corner.",
+    "on_screen_text": "KALININGRAD\nTHE GAP\nWORRY MORE, OR LESS?",
+    "typography_colour": "white, red on dark map",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Final prompt encouraging viewer debate on the threat level posed by Kaliningrad and the Suwa\u0142ki Gap."
+   }
+  ],
+  "audio_timeline": [
+   {
+    "t_start": 0,
+    "t_end": 16,
+    "narration_delivery": "Clear, measured British English male voiceover explaining the geography.",
+    "music": "Low ambient synth drone establishing tension and strategic atmosphere.",
+    "sound_effects": "Subtle digital clicks/whooshes on text and line animations.",
+    "intensity_change": "Steady and calm.",
+    "pause": "none",
+    "observed": "Voiceover starts immediately at 0.5s describing the Suwa\u0142ki Gap.",
+    "interpretation": "Establishes a serious, documentary tone."
+   },
+   {
+    "t_start": 16,
+    "t_end": 48,
+    "narration_delivery": "Informative exposition explaining military geography and NATO accession dates.",
+    "music": "Continuous rhythmic electronic background track with pulsating bass.",
+    "sound_effects": "Faint whoosh sounds synchronized with graphical line draws.",
+    "intensity_change": "Constant low intensity.",
+    "pause": "Short pause between sentences around 25s.",
+    "observed": "Narrator shifts from Kaliningrad's location to NATO's vulnerabilities.",
+    "interpretation": "Provides clear factual context without dramatic sensationalism."
+   },
+   {
+    "t_start": 48,
+    "t_end": 87,
+    "narration_delivery": "Transitions to descriptive storytelling highlighting city facts, population, port, and amber.",
+    "music": "Mellow ambient electronic bed with light percussion beats.",
+    "sound_effects": "None prominent.",
+    "intensity_change": "Gentle, conversational documentary tone.",
+    "pause": "none",
+    "observed": "Narration details city population, Baltiysk naval port, and amber deposits.",
+    "interpretation": "Humanizes and contextualizes the territory beyond pure military strategy."
+   },
+   {
+    "t_start": 87,
+    "t_end": 150,
+    "narration_delivery": "Chronological historical storytelling describing medieval and Renaissance events.",
+    "music": "Subtle atmospheric electronic pads continuing under voiceover.",
+    "sound_effects": "Subtle transition whooshes between historical eras.",
+    "intensity_change": "Steady expository delivery.",
+    "pause": "Pacing pauses between date segments.",
+    "observed": "Narrator recounts Old Prussians, Teutonic Order, Marienburg capital move, and Duke Albert.",
+    "interpretation": "Maintains informative documentary flow."
+   },
+   {
+    "t_start": 150,
+    "t_end": 155,
+    "narration_delivery": "Clear, steady British male voiceover with measured cadence.",
+    "music": "Quiet, reflective ambient synthesized background music.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "low",
+    "pause": "none",
+    "observed": "Spoken line: '...It became a center of Protestant teaching, and left a deep mark on Lithuanian culture.'",
+    "interpretation": "Sets an informative, documentary tone."
+   },
+   {
+    "t_start": 155,
+    "t_end": 164,
+    "narration_delivery": "Formal historical exposition.",
+    "music": "Soft ambient synth drone continues beneath narration.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "medium",
+    "pause": "brief pause at 160s between clauses",
+    "observed": "Spoken line: 'On the 18th of January 1701, Elector Frederick III was crowned in K\u00f6nigsberg Castle, and became Frederick I, King in Prussia.'",
+    "interpretation": "Marks the transition of Prussia from duchy to kingdom."
+   },
+   {
+    "t_start": 164,
+    "t_end": 176,
+    "narration_delivery": "Reflective and narrative pacing.",
+    "music": "Gentle ambient pad melody.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "low",
+    "pause": "none",
+    "observed": "Spoken line: 'It was also a city of ideas. The philosopher Immanuel Kant lived there virtually all his life, and rarely traveled more than 10 miles from it.'",
+    "interpretation": "Evokes intellectual heritage and the localized life of Kant."
+   },
+   {
+    "t_start": 176,
+    "t_end": 188,
+    "narration_delivery": "Analytical, slightly rising tension.",
+    "music": "Low bass synth notes building subtle tension.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "medium",
+    "pause": "none",
+    "observed": "Spoken line: 'After the First World War, the Treaty of Versailles gave most of West Prussia to Poland. East Prussia became an exclave, cut off from the rest of Germany by the Polish Corridor.'",
+    "interpretation": "Introduces the geopolitical friction point leading up to WWII."
+   },
+   {
+    "t_start": 188,
+    "t_end": 202,
+    "narration_delivery": "Measured, objective statistical presentation.",
+    "music": "Pulsing understated electronic rhythm.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "medium",
+    "pause": "slight pause between election comparisons",
+    "observed": "Spoken line: 'In East Prussia's regional elections, the Nazi Party won only 4% of the vote in 1925 and 1929. In 1933, it won 58%.'",
+    "interpretation": "Emphasizes the stark political radicalization of the electorate."
+   },
+   {
+    "t_start": 202,
+    "t_end": 213,
+    "narration_delivery": "Somber, serious tone.",
+    "music": "Darker ambient chords.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "medium",
+    "pause": "short pause after mentioning several days of burning",
+    "observed": "Spoken line: 'In 1944 British bombing burned K\u00f6nigsberg for several days. The old centre, the cathedral, the castle, the old churches and the old university were destroyed.'",
+    "interpretation": "Underlines the physical annihilation of the historic urban fabric."
+   },
+   {
+    "t_start": 213,
+    "t_end": 231,
+    "narration_delivery": "Grave historical reporting.",
+    "music": "Solemn low synth pad.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "high",
+    "pause": "brief pause after 'people fled'",
+    "observed": "Spoken line: 'As the Red Army advanced, people fled. In the last days of the war, more than two million people left East Prussia by sea. After a siege of three months, General Otto Lasch surrendered what remained of his forces on the 9th of April, a month before the war in Europe ended.'",
+    "interpretation": "Conveys the catastrophic scale of civilian flight and military defeat."
+   },
+   {
+    "t_start": 231,
+    "t_end": 248,
+    "narration_delivery": "Diplomatic, quoting official documents.",
+    "music": "Sustained quiet synth chord.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "low",
+    "pause": "slight pause before direct quote",
+    "observed": "Spoken line: 'At the Potsdam Conference that summer, the Allies considered a Soviet request: the city of K\u00f6nigsberg and the area around it. The agreement says: The Conference has agreed in principle to the proposal of the Soviet Government concerning the ultimate transfer of the city to the Soviet Union, pending the peace settlement.'",
+    "interpretation": "Shifts focus to international diplomacy and geopolitical realignment."
+   },
+   {
+    "t_start": 248,
+    "t_end": 266,
+    "narration_delivery": "Direct, informative commentary.",
+    "music": "Neutral ambient background music.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "medium",
+    "pause": "none",
+    "observed": "Spoken line: 'In 1946 K\u00f6nigsberg was renamed Kaliningrad, after Mikhail Kalinin, a Soviet leader who had no connection to the city. Two other places already carried his name. The German language was replaced by Russian, and German names across the region were replaced by Russian ones.'",
+    "interpretation": "Documents cultural erasure and total administrative transformation."
+   },
+   {
+    "t_start": 266,
+    "t_end": 282,
+    "narration_delivery": "Solemn, steady recitation of grim figures.",
+    "music": "Low somber droning music.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "high",
+    "pause": "pause before stating hunger cause",
+    "observed": "Spoken line: 'The German historian Andreas Kossert estimates that of up to 126,000 German civilians in the city when it fell, only 24,000 lived to be deported. Hunger caused three-quarters of the deaths.'",
+    "interpretation": "Conveys the staggering mortality suffered by the surviving German populace."
+   },
+   {
+    "t_start": 282,
+    "t_end": 300,
+    "narration_delivery": "Informative conclusion transitioning into a rhetorical question.",
+    "music": "Bass chord transition building into next chapter.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "medium",
+    "pause": "cut off at 300s mid-question",
+    "observed": "Spoken line: 'The land was resettled with Soviet citizens, mostly ethnic Russians, but also Ukrainians and Belarusians. In 1950, the region had 1,165,000 inhabitants, about half the pre-war number. Why did Sta--'",
+    "interpretation": "Sets up the strategic inquiry into Stalin's motivations for acquiring the enclave."
+   },
+   {
+    "t_start": 300,
+    "t_end": 313,
+    "narration_delivery": "Clear, informative British-accented voice explaining historical views on Stalin's territorial choice.",
+    "music": "Low ambient synth drone with subtle rhythmic undertone.",
+    "sound_effects": "none",
+    "intensity_change": "steady",
+    "pause": "brief breath at 309",
+    "observed": "Narration: '...make it a Russian region, not part of Soviet Lithuania. Some historians say it separated the Baltic states from the West, others that it was too strategic for any other republic.'",
+    "interpretation": "Sets up the post-WWII administrative logic behind creating the Russian exclave."
+   },
+   {
+    "t_start": 313,
+    "t_end": 324,
+    "narration_delivery": "Second narrator with slightly different timbre continues historical chronology.",
+    "music": "Minimalist brooding background chord.",
+    "sound_effects": "soft whoosh during graphic text appearance",
+    "intensity_change": "steady",
+    "pause": "pause between 317 and 318",
+    "observed": "Narration: 'In the 1950s Khrushchev offered the whole oblast to Lithuania. Its leader, Antanas Snie\u010dkus, refused, because it would add at least a million ethnic Russians.'",
+    "interpretation": "Explains why Lithuania rejected absorbing Kaliningrad to avoid ethnic demographic dilution."
+   },
+   {
+    "t_start": 324,
+    "t_end": 334,
+    "narration_delivery": "Solemn, steady documentary narration detailing Soviet urban policy.",
+    "music": "Muted, somber strings and synth bed.",
+    "sound_effects": "none",
+    "intensity_change": "steady",
+    "pause": "none",
+    "observed": "Narration: 'The old city was never restored. In the late 1960s, the ruins of K\u00f6nigsberg Castle were demolished on Leonid Brezhnev's personal orders, despite protests.'",
+    "interpretation": "Conveys the deliberate erasure of German cultural heritage in the Soviet era."
+   },
+   {
+    "t_start": 334,
+    "t_end": 352,
+    "narration_delivery": "Measured, factual presentation of diplomatic treaties and Soviet dissolution.",
+    "music": "Subtle bass pulse building slightly.",
+    "sound_effects": "subtle page flutter or whoosh on slide",
+    "intensity_change": "slight increase",
+    "pause": "pause around 341-342 during date card change",
+    "observed": "Narration: 'The final word came on the 12th of September 1990, when the Treaty on the Final Settlement with Respect to Germany was signed. Lithuania became independent in 1990 and the Soviet Union dissolved in 1991. Kaliningrad was suddenly cut off from the rest of Russia.'",
+    "interpretation": "Marks the pivot from Cold War stability to new exclave vulnerability."
+   },
+   {
+    "t_start": 352,
+    "t_end": 366,
+    "narration_delivery": "Engaged and deliberate, highlighting geopolitical friction.",
+    "music": "Pulsing electronic underscore.",
+    "sound_effects": "none",
+    "intensity_change": "steady",
+    "pause": "pause between 359 and 360",
+    "observed": "Narration: 'Then Poland and Lithuania joined NATO and the European Union, and imposed strict border controls. Every land link between the region and the rest of Russia now crosses NATO and EU territory.'",
+    "interpretation": "Emphasizes the strategic encirclement of Kaliningrad."
+   },
+   {
+    "t_start": 366,
+    "t_end": 401,
+    "narration_delivery": "Alternating narrative voices recounting failed transit corridor diplomacy.",
+    "music": "Low tension pulsing synthesizer bed.",
+    "sound_effects": "subtle click/tap when labels pop up",
+    "intensity_change": "steady",
+    "pause": "pauses between diplomatic proposal stages",
+    "observed": "Narration covers Gorbachev's 1990 veto, Yeltsin's 1994-1996 motorway proposals through Poland to Grodno, and Poland's refusal due to historical memory of the 1939 German corridor ultimatum.",
+    "interpretation": "Explores how historical memory blocked Russian transport ambitions."
+   },
+   {
+    "t_start": 401,
+    "t_end": 431,
+    "narration_delivery": "Informative, analytical tone transitioning from transit agreements to regional economy.",
+    "music": "Reflective synth pads.",
+    "sound_effects": "none",
+    "intensity_change": "calm",
+    "pause": "pause at 418 transition to modern footage",
+    "observed": "Narration: 'In 2001 and 2002... Russia asked for free 12-hour transit. That was rejected too... The isolation hurt. In 1996, Russia gave the oblast special economic status...'",
+    "interpretation": "Details the economic coping mechanisms Russia devised to sustain the exclave."
+   },
+   {
+    "t_start": 431,
+    "t_end": 450,
+    "narration_delivery": "Serious, foreboding delivery outlining recent escalation and troop movements.",
+    "music": "Deepening, tense bass drone.",
+    "sound_effects": "none",
+    "intensity_change": "increasing tension",
+    "pause": "pause between 421 and 422",
+    "observed": "Narration explains the planned February 2025 Baltic electrical grid disconnection, leaving Kaliningrad grid-islanded, and introduces Kaliningrad's military garrison redeployments to Ukraine.",
+    "interpretation": "Frames modern Kaliningrad as increasingly fragile, isolated, and militarily strained."
+   },
+   {
+    "t_start": 450,
+    "t_end": 457,
+    "narration_delivery": "Clear, deep British male narrator delivery.",
+    "music": "Low ambient synth drone.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "steady",
+    "pause": "short pause between 455s and 457s",
+    "observed": "Spoken line: 'The 11th Army Corps, over 12,000 troops, much of it was redeployed to Ukraine.'",
+    "interpretation": "Sets up the shift in ground force balance due to the war in Ukraine."
+   },
+   {
+    "t_start": 457,
+    "t_end": 470,
+    "narration_delivery": "Second male voice (neutral, measured documentary style).",
+    "music": "Suspenseful pulsating low synth bass.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "steady",
+    "pause": "none",
+    "observed": "Spoken line: 'Iskander-M missiles, which can carry thermonuclear warheads, were installed in 2018. More followed in the late 2010s: Bastion-P and Oniks anti-ship missiles and S-400 air defence.'",
+    "interpretation": "Describes the potent missile deterrence and anti-access/area-denial (A2/AD) capabilities installed in Kaliningrad."
+   },
+   {
+    "t_start": 470,
+    "t_end": 481,
+    "narration_delivery": "Second male narrator continues explanation.",
+    "music": "Rhythmic synth drone continues.",
+    "sound_effects": "Subtle digital whoosh on map label reveals.",
+    "intensity_change": "steady",
+    "pause": "none",
+    "observed": "Spoken line: 'That is why the gap worries NATO planners. Short-range rockets could reach supplies moving through it, and missiles in Kaliningrad threaten the sea and air routes as well.'",
+    "interpretation": "Outlines why NATO regards the corridor and exclave as critical strategic threats."
+   },
+   {
+    "t_start": 481,
+    "t_end": 494,
+    "narration_delivery": "First narrator returns with firm British accent.",
+    "music": "Low electronic pulse.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "steady",
+    "pause": "none",
+    "observed": "Spoken line: 'In 2022, Lithuania began enforcing EU sanctions, and about half of the goods going into Kaliningrad by rail were blocked. Food, medicine, and passenger travel were exempt.'",
+    "interpretation": "Details the transit dispute and sanctions compliance surrounding rail cargo."
+   },
+   {
+    "t_start": 494,
+    "t_end": 504,
+    "narration_delivery": "Second narrator speaking in clear documentary tone.",
+    "music": "Tense ambient synth drone.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "steady",
+    "pause": "none",
+    "observed": "Spoken line: 'Now look at the gap again. Its hills, lakes, and forests are crossed by only two major roads and one rail line linking Poland with Lithuania.'",
+    "interpretation": "Focuses attention on the terrain and physical infrastructure constraints of the corridor."
+   },
+   {
+    "t_start": 504,
+    "t_end": 533,
+    "narration_delivery": "First narrator begins, cuts off at 514s, speaks text generation instruction out loud: 'Say in a firm, composed news voice in a natural British English accent.' and then restarts and completes the sentence smoothly.",
+    "music": "Subtle atmospheric background synth drone.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "noticeable retake artifact in voice track",
+    "pause": "brief pause after prompt error",
+    "observed": "Spoken line: 'Through this strip run the Via Baltica road, a gas pipeline that opened on the 1st of May 2022, a power line opened in late 20... Say in a firm, composed news voice in a natural British English accent. Through this strip run the Via Baltica road, a gas pipeline that opened on the 1st of May 2022, a power line opened in late 2015, and the Rail Baltica railway, still under construction.'",
+    "interpretation": "An AI voice prompt was mistakenly retained in the audio edit before reading the full line."
+   },
+   {
+    "t_start": 533,
+    "t_end": 564,
+    "narration_delivery": "First narrator continues in steady journalistic cadence.",
+    "music": "Sombre, brooding synth pad.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "steady",
+    "pause": "pause between 549s and 550s",
+    "observed": "Spoken lines: 'NATO added forces. In spring 2022, about 1,600 troops from Germany, Czechia, Norway, and the Netherlands stood in Lithuania, and Germany later said it would raise its presence to 4,000. In 2016, the RAND Corporation ran simulations. With the NATO forces then available, an unexpected attack would have Russian troops enter or approach Riga and Tallinn within 36 to 60 hours.'",
+    "interpretation": "Outlines NATO deterrent reinforcements versus the stark findings of previous war gaming."
+   },
+   {
+    "t_start": 564,
+    "t_end": 589,
+    "narration_delivery": "First narrator delivers historical reflection (564s-575s); second narrator poses final discussion questions and call to action (575s-589s).",
+    "music": "Warm, reflective synth progression fading gently.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "decreasing toward conclusion",
+    "pause": "slight pause between rhetorical questions",
+    "observed": "Spoken lines: 'A city founded by crusading knights and crowned with Prussian kings, renamed after a Soviet official, now sits at the centre of NATO's planning. Some analysts say the gap is NATO's Achilles' heel. Others say it is overblown. Should Europe worry more about Kaliningrad, or less? Tell us what you think in the comments.'",
+    "interpretation": "Closes the video by summarizing the core debate and soliciting viewer engagement."
+   }
+  ],
+  "story_structure": [
+   {
+    "stage": "setup",
+    "t_start": 0,
+    "t_end": 48,
+    "observed": "Introduction of the Suwa\u0142ki Gap, Kaliningrad's isolation from mainland Russia, and NATO's vulnerable land corridor to the Baltic states.",
+    "interpretation": "Frames the subject around modern geopolitical importance to create viewer interest."
+   },
+   {
+    "stage": "development",
+    "t_start": 48,
+    "t_end": 87,
+    "observed": "Exploration of modern Kaliningrad Oblast: population, Baltic fleet base at Baltiysk, and global significance of amber deposits.",
+    "interpretation": "Presents the physical and economic reality of the exclave today."
+   },
+   {
+    "stage": "evidence",
+    "t_start": 87,
+    "t_end": 150,
+    "observed": "Historical timeline beginning before 1255 with Old Prussian Twangste, Teutonic conquest, K\u00f6nigsberg fortress founding, transfer of capital in 1457, Prussian homage in 1525, and founding of the university in 1544.",
+    "interpretation": "Builds the foundational historical backstory explaining how this territory evolved."
+   },
+   {
+    "stage": "setup",
+    "t_start": 150,
+    "t_end": 176,
+    "observed": "Review of K\u00f6nigsberg's Prussian heritage, founding of the university, coronation of Frederick I, and philosopher Immanuel Kant.",
+    "interpretation": "Establishes the historical identity of K\u00f6nigsberg as a cultural and royal center of Prussia."
+   },
+   {
+    "stage": "escalation",
+    "t_start": 176,
+    "t_end": 213,
+    "observed": "Geographic isolation after WWI via the Polish Corridor, rise of the Nazi vote from 4% to 58%, and the destructive 1944 British air raids.",
+    "interpretation": "Shows how geopolitical friction and political extremism led directly to the city's destruction."
+   },
+   {
+    "stage": "payoff",
+    "t_start": 213,
+    "t_end": 248,
+    "observed": "Flight of 2 million refugees by sea, Soviet siege and surrender in April 1945, and the diplomatic transfer at the Potsdam Conference.",
+    "interpretation": "Depicts the total collapse of German rule and the Allied legitimization of Soviet annexation."
+   },
+   {
+    "stage": "development",
+    "t_start": 248,
+    "t_end": 300,
+    "observed": "Renaming of the city to Kaliningrad, renaming of settlements, civilian death toll from hunger, repopulation by Soviet citizens, and setup of Stalin's rationale.",
+    "interpretation": "Details the erasure of German presence and the reconstruction of the territory as a Soviet stronghold."
+   },
+   {
+    "stage": "development",
+    "t_start": 300,
+    "t_end": 334,
+    "observed": "Historical background covering the Soviet decision to attach Kaliningrad to the RSFSR, Lithuania's refusal, and Brezhnev's demolition of K\u00f6nigsberg Castle.",
+    "interpretation": "Establishes how Soviet internal administration created an isolated Russian island."
+   },
+   {
+    "stage": "escalation",
+    "t_start": 334,
+    "t_end": 376,
+    "observed": "The collapse of the Soviet Union, Baltic independence, and Polish/Lithuanian entry into NATO and EU, turning Kaliningrad into an external exclave.",
+    "interpretation": "Elevates the stakes from internal Soviet administrative quirks to major international flashpoint."
+   },
+   {
+    "stage": "evidence",
+    "t_start": 376,
+    "t_end": 418,
+    "observed": "Detailed diplomatic proposals (1990s corridor proposals via Poland, 2001-2002 transit visa negotiations) and Polish refusal based on 1939 analogies.",
+    "interpretation": "Provides specific historical documentation of Russia's unsuccessful efforts to bypass Western border controls."
+   },
+   {
+    "stage": "payoff",
+    "t_start": 418,
+    "t_end": 450,
+    "observed": "Modern consequences: economic special status, energy grid isolation in 2025, and redeployment of garrison forces to the Ukraine war.",
+    "interpretation": "Brings the historical trajectory up to contemporary security dilemmas."
+   },
+   {
+    "stage": "evidence",
+    "t_start": 450,
+    "t_end": 533,
+    "observed": "Presentation of missile systems, transit blockades, and transport infrastructure in and around Kaliningrad and the Suwa\u0142ki Gap.",
+    "interpretation": "Builds the factual foundation for why the territory is strategically contested."
+   },
+   {
+    "stage": "escalation",
+    "t_start": 533,
+    "t_end": 564,
+    "observed": "Discussion of NATO troop buildup in Lithuania and citation of the 2016 RAND simulation showing rapid vulnerability of Baltic capitals.",
+    "interpretation": "Shows the high stakes and worst-case war-game scenarios."
+   },
+   {
+    "stage": "payoff",
+    "t_start": 564,
+    "t_end": 575,
+    "observed": "Visual montage of Kaliningrad's urban and natural landscape paired with a summary of its historical transformation from Prussian royal city to modern Russian military bastion.",
+    "interpretation": "Provides thematic synthesis linking past history to current military reality."
+   },
+   {
+    "stage": "ending",
+    "t_start": 575,
+    "t_end": 585,
+    "observed": "Narrator poses the open question of whether Europe should worry more or less about the Suwa\u0142ki Gap and Kaliningrad.",
+    "interpretation": "Frames the conflicting strategic viewpoints for the audience."
+   },
+   {
+    "stage": "cta",
+    "t_start": 585,
+    "t_end": 589,
+    "observed": "Spoken request to leave opinions in the comments while on-screen text asks 'WORRY MORE, OR LESS?'.",
+    "interpretation": "Standard audience engagement hook concluding the video."
+   }
+  ],
+  "specific_examples": [
+   {
+    "t": 6,
+    "claim": "The Suwa\u0142ki Gap is named after the nearby Polish town of Suwa\u0142ki.",
+    "evidence": "Map places Suwa\u0142ki marker precisely between the Kaliningrad border and Belarus with 'THE SUWA\u0141KI GAP' label."
+   },
+   {
+    "t": 37,
+    "claim": "Poland joined NATO in 1999 and Lithuania in 2004.",
+    "evidence": "On-screen text displays 'POLAND JOINS NATO: 1999' and 'LITHUANIA JOINS NATO: 2004'."
+   },
+   {
+    "t": 120,
+    "claim": "Roughly 90% of global amber deposits are located in Kaliningrad Oblast.",
+    "evidence": "On-screen caption cites 'Roughly 90% of global amber deposits. Wikipedia, Kaliningrad Oblast'."
+   },
+   {
+    "t": 208,
+    "claim": "The Teutonic capital moved from Marienburg to K\u00f6nigsberg in 1457.",
+    "evidence": "Graphic red arrow connects Malbork/Marienburg to K\u00f6nigsberg with text '1457 / CAPITAL MOVES TO K\u00d6NIGSBERG'."
+   },
+   {
+    "t": 188,
+    "claim": "Nazi Party vote share rose from 4% in 1925/1929 to 58% in 1933 in East Prussia's Landtag.",
+    "evidence": "On-screen animated bar chart labeled 'NAZI PARTY VOTE, EAST PRUSSIA'S LANDTAG' showing '4%' for 1925/1929 and '58%' for 1933."
+   },
+   {
+    "t": 238,
+    "claim": "Allies agreed at Potsdam to transfer K\u00f6nigsberg to the Soviet Union.",
+    "evidence": "On-screen quotation from Section V of the Potsdam Agreement dated '1 AUGUST 1945'."
+   },
+   {
+    "t": 266,
+    "claim": "Hunger caused 75% of German civilian deaths in K\u00f6nigsberg after its fall.",
+    "evidence": "Bar chart citing historian Andreas Kossert with a red bar marked '75% HUNGER' and a white bar marked '15% VIOLENCE'."
+   },
+   {
+    "t": 313,
+    "claim": "Khrushchev offered Kaliningrad to Lithuania in the 1950s",
+    "evidence": "Map graphic displays 'OFFER REFUSED' with arrow towards Lithuanian SSR while narrator quotes Antanas Snie\u010dkus's rationale."
+   },
+   {
+    "t": 330,
+    "claim": "K\u00f6nigsberg Castle was demolished on Brezhnev's order",
+    "evidence": "Photo showing the explosion and smoke destroying the castle ruins with caption '1965'."
+   },
+   {
+    "t": 379,
+    "claim": "Russia proposed a corridor through Poland to Grodno in Belarus",
+    "evidence": "Schematic route arrow drawn between Kaliningrad and Grodno across Polish territory with '1994 - 1996' tag."
+   },
+   {
+    "t": 431,
+    "claim": "The Baltic states disconnected their power grid from Russia in February 2025",
+    "evidence": "Map graphic with text 'FEBRUARY 2025' and 'GRID ISLANDED' identifying Kaliningrad's grid."
+   },
+   {
+    "t": 514,
+    "claim": "AI voice prompt text read verbatim on track",
+    "evidence": "Narrator clearly reads: 'Say in a firm, composed news voice in a natural British English accent.' before re-reading the intended sentence."
+   },
+   {
+    "t": 549,
+    "claim": "Reference to 2016 RAND war-game results",
+    "evidence": "On-screen graphic explicitly quotes: '36 TO 60 HOURS UNTIL RUSSIAN TROOPS ENTER OR APPROACH RIGA AND TALLINN'."
+   }
+  ],
+  "limitations": [
+   "Audio contains an unedited vocal prompt retake at 08:34 (514s).",
+   "Exact speaker identities are not listed on screen, though two distinct narrators are audible.",
+   "Segment ends at 150s mid-narrative; full video content and conclusion are outside this analysis window.",
+   "This review analyzes strictly the isolated segment between 02:30 and 05:00 (150s - 300s); opening and ending segments were excluded per instructions.",
+   "This segment contains only timestamps 300 to 450; full video context prior to 05:00 and after 07:30 is not analyzed."
+  ],
+  "production_by_segment": [
+   {
+    "segment": [
+     0,
+     150
+    ],
+    "production": {
+     "editing_rhythm": {
+      "observed": "Average shot length of roughly 5 to 8 seconds, alternating between clean motion graphic maps, modern drone footage, and historical imagery.",
+      "estimated_cuts_per_minute": 9,
+      "measured": false,
+      "counted_over": "0:00 to 2:30 (150 seconds, 23 visual segments)"
+     },
+     "recurring_visual_devices": [
+      {
+       "device": "Top-left date or chapter badge in white text on dark rectangle",
+       "example_timestamps": [
+        48,
+        67,
+        78,
+        87,
+        95,
+        105,
+        113,
+        121,
+        132,
+        145
+       ]
+      },
+      {
+       "device": "Lower third attribution banner with white text on translucent black bar",
+       "example_timestamps": [
+        52,
+        58,
+        67,
+        78,
+        87,
+        105,
+        113,
+        132,
+        145
+       ]
+      },
+      {
+       "device": "Top-down satellite and stylized vector maps with drawn vector connection routes",
+       "example_timestamps": [
+        0,
+        8,
+        26,
+        95,
+        121
+       ]
+      }
+     ],
+     "graphic_design_language": {
+      "observed": "Minimalist cartography with clean high-contrast fills (deep navy water, blue NATO states, red/burgundy Russian and Belarusian territories) and sans-serif bold type in black label pills."
+     },
+     "colour": {
+      "observed": "Palette relies on geopolitical color coding: blue for NATO allies, red/crimson for Russia/Kaliningrad, deep maroon for Belarus, contrasted with dark navy oceans."
+     },
+     "typography": {
+      "observed": "Heavy bold sans-serif capitals (resembling Montserrat or Futura Bold) for map labels and chapter tags; clean regular sans-serif for descriptive captions."
+     },
+     "visual_evidence_quality": {
+      "observed": "High-resolution satellite imagery, smooth 4K drone cinematography, archival high-resolution museum artwork scans, and clean vector graphics.",
+      "interpretation": "Imparts professional educational documentary authority."
+     },
+     "techniques_worth_learning": [
+      {
+       "technique": "Anchoring geopolitical stakes in the present before transitioning into chronological centuries-old history.",
+       "example_t": 0,
+       "interpretation": "Ensures viewers understand why centuries-old Prussian history matters for current world events."
+      },
+      {
+       "technique": "Consistent visual era branding using a standardized year badge in the top-left corner.",
+       "example_t": 105,
+       "interpretation": "Keeps the viewer oriented through rapid chronological transitions."
+      }
+     ]
+    }
+   },
+   {
+    "segment": [
+     150,
+     300
+    ],
+    "production": {
+     "editing_rhythm": {
+      "observed": "Measured documentary pace with visual assets held between 5 and 15 seconds to allow full comprehension of voiceover and on-screen data.",
+      "estimated_cuts_per_minute": 6.8,
+      "measured": false,
+      "counted_over": "150s to 300s (17 visual changes across 2.5 minutes)"
+     },
+     "recurring_visual_devices": [
+      {
+       "device": "Historical year / date badge in top-left corner",
+       "example_timestamps": [
+        150,
+        155,
+        176,
+        202,
+        213,
+        222,
+        231,
+        238,
+        248,
+        260,
+        282
+       ]
+      },
+      {
+       "device": "Lower-third semi-transparent dark card with explanatory caption and source citation",
+       "example_timestamps": [
+        150,
+        155,
+        164,
+        202,
+        213,
+        222,
+        231,
+        238,
+        248,
+        266
+       ]
+      },
+      {
+       "device": "Animated bar charts highlighting historical statistics",
+       "example_timestamps": [
+        188,
+        266
+       ]
+      },
+      {
+       "device": "Custom satellite cartography with animated route lines and replacement name badges",
+       "example_timestamps": [
+        176,
+        260,
+        282
+       ]
+      }
+     ],
+     "graphic_design_language": {
+      "observed": "Clean, minimalist dark mode aesthetic with sans-serif bold typography, dark grey semi-transparent panels, and contrasting red and white accent elements."
+     },
+     "colour": {
+      "observed": "Monochromatic dark tones dominant in archival imagery and maps, accented with bright red indicators and white statistical bars."
+     },
+     "typography": {
+      "observed": "Modern grotesque sans-serif uppercase headers paired with legible mixed-case body text."
+     },
+     "visual_evidence_quality": {
+      "observed": "High-resolution scans of archival photographs, historical paintings, official treaty text, and satellite GIS maps.",
+      "interpretation": "Bolsters historical credibility by directly citing Wikipedia and academic sources on screen."
+     },
+     "techniques_worth_learning": [
+      {
+       "technique": "Animated name badge replacement on satellite maps to show toponym changes",
+       "example_t": 260,
+       "interpretation": "Effectively communicates the administrative Russification process visually without needing extra exposition."
+      },
+      {
+       "technique": "Data visualization directly over contextual historical combat photo",
+       "example_t": 266,
+       "interpretation": "Anchors abstract mortality statistics to the visceral human tragedy of the battlefield."
+      }
+     ]
+    }
+   },
+   {
+    "segment": [
+     300,
+     450
+    ],
+    "production": {
+     "editing_rhythm": {
+      "observed": "Cuts occur every 4 to 15 seconds, matching narrated topic transitions.",
+      "estimated_cuts_per_minute": 6,
+      "measured": false,
+      "counted_over": "300s to 450s"
+     },
+     "recurring_visual_devices": [
+      {
+       "device": "Top-left date / era pill tag (e.g., '1950s', '1965', '12 SEPTEMBER 1990', 'FEBRUARY 2025')",
+       "example_timestamps": [
+        313,
+        324,
+        334,
+        342,
+        376,
+        401,
+        431,
+        442
+       ]
+      },
+      {
+       "device": "Bottom citation / explanatory text box with Wikipedia / source attribution",
+       "example_timestamps": [
+        324,
+        334,
+        366,
+        389,
+        418,
+        442
+       ]
+      },
+      {
+       "device": "Animated dotted transit/corridor lines on custom geographic maps",
+       "example_timestamps": [
+        313,
+        355,
+        379,
+        404
+       ]
+      }
+     ],
+     "graphic_design_language": {
+      "observed": "Clean minimalist cartography with high-contrast color fills (red for Russian/Soviet entities, dark/slate blue for NATO/EU/Baltic states, green for Poland/Belarus where neutral or distinct) and stark black rectangular pill badges for metadata."
+     },
+     "colour": {
+      "observed": "Deep marine blue sea, crimson red for Kaliningrad/Russia, muted slate blue for Lithuania/Baltic, green for Poland/Belarus, contrasting with white and yellow annotations."
+     },
+     "typography": {
+      "observed": "Bold grotesque sans-serif typeface in all-caps for location markers and dates, with regular weight serif or sans-serif for lower citation banners."
+     },
+     "visual_evidence_quality": {
+      "observed": "Combination of archival photography from Wikimedia Commons, scanned treaty documents, historical boundary maps, and customized vector map graphics.",
+      "interpretation": "Reinforces credibility through credited historical artifacts and accessible geographic diagrams."
+     },
+     "techniques_worth_learning": [
+      {
+       "technique": "Superimposing a historical map (1930s East Prussia) to contextualize psychological resistance to modern corridor proposals",
+       "example_t": 389,
+       "interpretation": "Efficiently communicates historical memory's impact on contemporary geopolitics."
+      }
+     ]
+    }
+   },
+   {
+    "segment": [
+     450,
+     590
+    ],
+    "production": {
+     "editing_rhythm": {
+      "observed": "Paced documentary cutting alternating between informative motion graphic maps, archival photos, and drone footage.",
+      "estimated_cuts_per_minute": 5,
+      "measured": false,
+      "counted_over": "450s to 589s"
+     },
+     "recurring_visual_devices": [
+      {
+       "device": "Top-left date or topic context tag (e.g., 'BEFORE 2022', '2018', '2022', 'NATO'S RESPONSE', 'RAND, 2016', 'KALININGRAD')",
+       "example_timestamps": [
+        450,
+        456,
+        481,
+        533,
+        549,
+        564
+       ]
+      },
+      {
+       "device": "Dark custom political maps with color-coded national blocs and schematic transit route overlays",
+       "example_timestamps": [
+        470,
+        481,
+        494,
+        504,
+        549,
+        575
+       ]
+      },
+      {
+       "device": "Translucent dark lower-third info cards with Wikipedia / source citations",
+       "example_timestamps": [
+        450,
+        456,
+        533,
+        567
+       ]
+      }
+     ],
+     "graphic_design_language": {
+      "observed": "Minimalist cartographic vectors; blue for NATO/EU, red for Kaliningrad, dark red for Belarus, green for Ukraine; clean sans-serif typography on black rectangular containers."
+     },
+     "colour": {
+      "observed": "High contrast geopolitical map palette: navy blue, crimson red, forest green, with yellow schematic routing highlights."
+     },
+     "typography": {
+      "observed": "Clean, bold sans-serif typeface (resembling DIN or Roboto Condense) set in all-caps for map annotations and title tags."
+     },
+     "visual_evidence_quality": {
+      "observed": "Combination of licensed/Creative Commons high-resolution photography, drone b-roll, and custom vector map schematics.",
+      "interpretation": "Presents clear, easily digestible geospatial and military information to general audiences."
+     },
+     "techniques_worth_learning": [
+      {
+       "technique": "Schematic transit line animation over simplified political maps to explain geographic chokepoints clearly.",
+       "example_t": 504,
+       "interpretation": "Effectively isolates critical infrastructure without visually cluttering the viewer with extraneous road networks."
+      }
+     ]
+    }
+   }
+  ],
+  "confidence_by_segment": [
+   {
+    "segment": [
+     0,
+     150
+    ],
+    "confidence": {
+     "visual": "high",
+     "audio": "high",
+     "notes": "Video quality, audio narration, and text overlays are crisp and clearly legible throughout."
+    }
+   },
+   {
+    "segment": [
+     150,
+     300
+    ],
+    "confidence": {
+     "visual": "high",
+     "audio": "high",
+     "notes": "Both audio narration and visual graphics were clear and completely transcribed."
+    }
+   },
+   {
+    "segment": [
+     300,
+     450
+    ],
+    "confidence": {
+     "visual": "high",
+     "audio": "high",
+     "notes": "Every graphic label, map change, and narration line in the 300s-450s window was clearly observed."
+    }
+   },
+   {
+    "segment": [
+     450,
+     590
+    ],
+    "confidence": {
+     "visual": "high",
+     "audio": "high",
+     "notes": "Segment covers the conclusion of the video from 450s to 589s."
+    }
+   }
+  ]
+ },
+ "raw_segments": [
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "finish_reason": "STOP",
+   "response_text": "{\n \"video\": {\n  \"title_as_shown\": \"NOT OBSERVED\",\n  \"duration_seconds_perceived\": 150,\n  \"language\": \"en\"\n },\n \"opening\": {\n  \"first_visual\": {\n   \"t\": 0,\n   \"observed\": \"A flat 2D graphic map of Central/Eastern Europe displaying Poland, Lithuania, Belarus, and the Kaliningrad exclave in bright red, with water bodies in dark navy and NATO countries in blue.\"\n  },\n  \"first_spoken_line\": {\n   \"t\": 0.5,\n   \"quote\": \"On the border between Poland and Lithuania lies a sparsely populated stretch of land called the Suwa\u0142ki Gap.\"\n  },\n  \"first_major_edit_or_transition\": {\n   \"t\": 8.0,\n   \"observed\": \"Zooming camera movement and graphic shift highlighting Belarus and the corridor connecting Belarus to Kaliningrad.\"\n  },\n  \"hook_mechanism\": {\n   \"observed\": \"Geographic animation focusing immediately on a geopolitical flashpoint (the Suwa\u0142ki Gap) between Poland and Lithuania connecting Belarus to Kaliningrad.\",\n   \"interpretation\": \"Draws viewers in using high-stakes contemporary geopolitical vulnerability before delving into historical background.\"\n  },\n  \"promise_to_viewer\": {\n   \"interpretation\": \"The video promises to explain why Kaliningrad exists as an isolated Russian exclave surrounded by NATO and why the Suwa\u0142ki Gap is strategically critical.\"\n  }\n },\n \"visual_timeline\": [\n  {\n   \"t_start\": 0,\n   \"t_end\": 8,\n   \"observed\": \"Vector map of north-eastern Europe showing Poland, Lithuania, Kaliningrad highlighted in red, and Belarus in dark red. A label pin points to Suwa\u0142ki and 'THE SUWA\u0141KI GAP'.\",\n   \"asset_type\": \"map\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Labels fade in and text boxes slide into place.\",\n   \"on_screen_text\": \"POLAND, LITHUANIA, SUWA\u0141KI, THE SUWA\u0141KI GAP\",\n   \"typography_colour\": \"white with black backing box\",\n   \"transition_in\": \"direct cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Introduces the strategic geographical choke point known as the Suwa\u0142ki Gap.\"\n  },\n  {\n   \"t_start\": 8,\n   \"t_end\": 16,\n   \"observed\": \"Map view animates a dashed yellow line from Belarus across Suwa\u0142ki into Kaliningrad (Russia).\",\n   \"asset_type\": \"map\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Dashed arrow expands from Belarus to Kaliningrad.\",\n   \"on_screen_text\": \"BELARUS, SUWA\u0141KI, KALININGRAD (RUSSIA)\",\n   \"typography_colour\": \"white on black\",\n   \"transition_in\": \"pan and zoom\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Illustrates the shortest overland route linking Russia's ally Belarus to Kaliningrad.\"\n  },\n  {\n   \"t_start\": 16,\n   \"t_end\": 26,\n   \"observed\": \"Close-up map view focusing on Kaliningrad Oblast bordered by Poland, Lithuania, and the Baltic Sea.\",\n   \"asset_type\": \"map\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Zooming into Kaliningrad Oblast with animated labels appearing.\",\n   \"on_screen_text\": \"BALTIC SEA, KALININGRAD OBLAST, POLAND, LITHUANIA\",\n   \"typography_colour\": \"white on black\",\n   \"transition_in\": \"zoom\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Outlines Kaliningrad's border situation and access to the sea.\"\n  },\n  {\n   \"t_start\": 26,\n   \"t_end\": 36,\n   \"observed\": \"Map displays a solid yellow route line from Warsaw through Suwa\u0142ki to Vilnius, labeled 'NATO'S ONLY LAND ROUTE TO THE BALTIC STATES'.\",\n   \"asset_type\": \"map\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Line draws upward from Warsaw to Vilnius.\",\n   \"on_screen_text\": \"WARSAW, SUWA\u0141KI, VILNIUS, NATO'S ONLY LAND ROUTE TO THE BALTIC STATES\",\n   \"typography_colour\": \"white on black\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Clarifies why the corridor is a military bottleneck for NATO.\"\n  },\n  {\n   \"t_start\": 36,\n   \"t_end\": 48,\n   \"observed\": \"Map of NATO expansion indicating accession dates for Poland (1999) and the Baltic states (Lithuania, Latvia, Estonia in 2004).\",\n   \"asset_type\": \"map\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Text labels slide in chronologically along the left.\",\n   \"on_screen_text\": \"POLAND JOINS NATO: 1999, LITHUANIA JOINS NATO: 2004, 1 LAND ROUTE TO THE BALTIC STATES, ESTONIA, LATVIA, LITHUANIA, POLAND\",\n   \"typography_colour\": \"white on black\",\n   \"transition_in\": \"zoom out\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Shows the historical context of how the border became an external NATO border.\"\n  },\n  {\n   \"t_start\": 48,\n   \"t_end\": 52,\n   \"observed\": \"Aerial drone shot panning over contemporary Kaliningrad city rooftops and greenery.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Forward aerial drone glide.\",\n   \"on_screen_text\": \"KALININGRAD TODAY\",\n   \"typography_colour\": \"white on black\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"complementary\",\n   \"interpretation\": \"Presents modern-day Kaliningrad to establish a question about its origins.\"\n  },\n  {\n   \"t_start\": 52,\n   \"t_end\": 55,\n   \"observed\": \"Night view of K\u00f6nigsberg Cathedral lit up along the river.\",\n   \"asset_type\": \"photo\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Slight digital push-in.\",\n   \"on_screen_text\": \"KALININGRAD TODAY / Until 1946 known in English as K\u00f6nigsberg.\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Introduces the historic German identity of the city.\"\n  },\n  {\n   \"t_start\": 55,\n   \"t_end\": 58,\n   \"observed\": \"Drone footage flying above an avenue with residential homes and lush green trees.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Low-altitude forward drone tracking shot.\",\n   \"on_screen_text\": \"KALININGRAD TODAY\",\n   \"typography_colour\": \"white on black\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"complementary\",\n   \"interpretation\": \"Displays the urban character and neighborhood aesthetics.\"\n  },\n  {\n   \"t_start\": 58,\n   \"t_end\": 67,\n   \"observed\": \"High aerial drone perspective of Kaliningrad parks, lake, Ferris wheel, and city skyline.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Slow aerial pedestal down and pan.\",\n   \"on_screen_text\": \"KALININGRAD TODAY / 489,359 people in the city (2020); about 1 million in the oblast (2021).\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Gives demographic statistics for the city and oblast.\"\n  },\n  {\n   \"t_start\": 67,\n   \"t_end\": 74,\n   \"observed\": \"Calm water and docked vessel at Baltiysk harbor under dramatic cloudy skies.\",\n   \"asset_type\": \"photo\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Slow zoom on photo.\",\n   \"on_screen_text\": \"BALTIC COAST / Baltiysk, the port on the Baltic.\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Highlights the strategic ice-free naval port of Baltiysk.\"\n  },\n  {\n   \"t_start\": 74,\n   \"t_end\": 78,\n   \"observed\": \"Waves breaking against wet boulders on a Baltic Sea shoreline.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Static tripod shot of shoreline waves.\",\n   \"on_screen_text\": \"BALTIC COAST\",\n   \"typography_colour\": \"white on black\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"complementary\",\n   \"interpretation\": \"Visual atmospheric filler showcasing the Baltic marine environment.\"\n  },\n  {\n   \"t_start\": 78,\n   \"t_end\": 83,\n   \"observed\": \"Massive open-cast quarry pit with heavy industrial excavation cranes.\",\n   \"asset_type\": \"photo\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Slow digital zoom out.\",\n   \"on_screen_text\": \"AMBER LAND / Roughly 90% of global amber deposits.\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"crossfade\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Shows the region's prominent amber mining operations.\"\n  },\n  {\n   \"t_start\": 83,\n   \"t_end\": 87,\n   \"observed\": \"Close-up studio photograph of two polished raw amber stones against a clean white backdrop.\",\n   \"asset_type\": \"photo\",\n   \"motion\": \"static\",\n   \"motion_detail\": \"Static macro shot.\",\n   \"on_screen_text\": \"AMBER LAND\",\n   \"typography_colour\": \"white on black\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Displays the natural amber resource discussed by narrator.\"\n  },\n  {\n   \"t_start\": 87,\n   \"t_end\": 92,\n   \"observed\": \"Black-and-white historic photograph of K\u00f6nigsberg Castle and its courtyard tower.\",\n   \"asset_type\": \"archival_photo\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Subtle zoom in on architecture.\",\n   \"on_screen_text\": \"BEFORE 1946 / TODAY / K\u00f6nigsberg Castle and the monument to Emperor William I, before 1945.\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Begins historical narrative showing pre-war Prussian heritage.\"\n  },\n  {\n   \"t_start\": 92,\n   \"t_end\": 95,\n   \"observed\": \"Gentle surf crashing along a sandy Baltic cliff coast during overcast daylight.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Static coastline shot.\",\n   \"on_screen_text\": \"BEFORE 1946 / TODAY\",\n   \"typography_colour\": \"white on black\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"complementary\",\n   \"interpretation\": \"Transition visual evoking deep historical time and geography.\"\n  },\n  {\n   \"t_start\": 95,\n   \"t_end\": 105,\n   \"observed\": \"Satellite map overlay marking 'OLD PRUSSIAN LANDS' and the settlement 'TWANGSTE' on the Pregolya river.\",\n   \"asset_type\": \"map\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Map rotates slightly as markers fade in.\",\n   \"on_screen_text\": \"BEFORE 1255 / BALTIC SEA / OLD PRUSSIAN LANDS / TWANGSTE\",\n   \"typography_colour\": \"white on black\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Locates the indigenous Baltic Old Prussian settlement Twangste before Teutonic colonization.\"\n  },\n  {\n   \"t_start\": 105,\n   \"t_end\": 109,\n   \"observed\": \"Photograph of Malbork (Marienburg) brick castle complex reflected in the river.\",\n   \"asset_type\": \"photo\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Slow zoom in.\",\n   \"on_screen_text\": \"13TH CENTURY / The Teutonic Order established the State of the Teutonic Order, a theocracy.\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Depicts Teutonic stronghold established during Northern Crusades.\"\n  },\n  {\n   \"t_start\": 109,\n   \"t_end\": 113,\n   \"observed\": \"Historical map of Teutonic Prussia peppered with red marker dots indicating monastic castles and settlements.\",\n   \"asset_type\": \"map\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Pan and push across medieval map.\",\n   \"on_screen_text\": \"13TH CENTURY\",\n   \"typography_colour\": \"white on black\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Demonstrates the extensive network of the Teutonic Order state.\"\n  },\n  {\n   \"t_start\": 113,\n   \"t_end\": 117,\n   \"observed\": \"Black-and-white historic image of K\u00f6nigsberg Castle facade and tower.\",\n   \"asset_type\": \"archival_photo\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Slight zoom.\",\n   \"on_screen_text\": \"FOUNDED 1255 / Twangste was destroyed and replaced with a new fortress known as Conigsberg.\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Documents the replacement of Twangste by the fortress of K\u00f6nigsberg.\"\n  },\n  {\n   \"t_start\": 117,\n   \"t_end\": 121,\n   \"observed\": \"Vintage historical woodcut map/engraving showing the fortified island city of K\u00f6nigsberg.\",\n   \"asset_type\": \"document\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Slow pan across engraving.\",\n   \"on_screen_text\": \"FOUNDED 1255\",\n   \"typography_colour\": \"white on black\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Shows the early urban topography of K\u00f6nigsberg.\"\n  },\n  {\n   \"t_start\": 121,\n   \"t_end\": 132,\n   \"observed\": \"Satellite map showing a red arrow drawing from Marienburg (Malbork) north-east to K\u00f6nigsberg, labeled 'CAPITAL MOVES TO K\u00d6NIGSBERG'.\",\n   \"asset_type\": \"map\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Animated arrow draws across map.\",\n   \"on_screen_text\": \"1457 / MARIENBURG (MALBORK) / K\u00d6NIGSBERG / CAPITAL MOVES TO K\u00d6NIGSBERG\",\n   \"typography_colour\": \"white on black\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Depicts relocation of Teutonic capital following defeats to Poland.\"\n  },\n  {\n   \"t_start\": 132,\n   \"t_end\": 140,\n   \"observed\": \"Jan Matejko's 1882 oil painting 'Prussian Homage' depicting Albert of Brandenburg kneeling before King Sigismund I.\",\n   \"asset_type\": \"photo\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Digital pan over the crowd in the painting.\",\n   \"on_screen_text\": \"1525 / Albert of Brandenburg pays homage to King Sigismund I of Poland, 1525; painting by Jan Matejko, 1882.\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"crossfade\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Visual record of secularization and fealty to Polish crown.\"\n  },\n  {\n   \"t_start\": 140,\n   \"t_end\": 145,\n   \"observed\": \"Painted portrait of Duke Albert of Prussia by Hans Krell.\",\n   \"asset_type\": \"photo\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Slow zoom in on face.\",\n   \"on_screen_text\": \"1525\",\n   \"typography_colour\": \"white on black\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Portrays Albert of Brandenburg, first Duke of Prussia.\"\n  },\n  {\n   \"t_start\": 145,\n   \"t_end\": 150,\n   \"observed\": \"Archival black-and-white photo of the University of K\u00f6nigsberg (Albertina) situated beside the canal.\",\n   \"asset_type\": \"archival_photo\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Subtle zoom.\",\n   \"on_screen_text\": \"1544 / The University of K\u00f6nigsberg, founded by Duke Albert in 1544.\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Introduces the historic founding of the Albertina university.\"\n  }\n ],\n \"audio_timeline\": [\n  {\n   \"t_start\": 0,\n   \"t_end\": 16,\n   \"narration_delivery\": \"Clear, measured British English male voiceover explaining the geography.\",\n   \"music\": \"Low ambient synth drone establishing tension and strategic atmosphere.\",\n   \"sound_effects\": \"Subtle digital clicks/whooshes on text and line animations.\",\n   \"intensity_change\": \"Steady and calm.\",\n   \"pause\": \"none\",\n   \"observed\": \"Voiceover starts immediately at 0.5s describing the Suwa\u0142ki Gap.\",\n   \"interpretation\": \"Establishes a serious, documentary tone.\"\n  },\n  {\n   \"t_start\": 16,\n   \"t_end\": 48,\n   \"narration_delivery\": \"Informative exposition explaining military geography and NATO accession dates.\",\n   \"music\": \"Continuous rhythmic electronic background track with pulsating bass.\",\n   \"sound_effects\": \"Faint whoosh sounds synchronized with graphical line draws.\",\n   \"intensity_change\": \"Constant low intensity.\",\n   \"pause\": \"Short pause between sentences around 25s.\",\n   \"observed\": \"Narrator shifts from Kaliningrad's location to NATO's vulnerabilities.\",\n   \"interpretation\": \"Provides clear factual context without dramatic sensationalism.\"\n  },\n  {\n   \"t_start\": 48,\n   \"t_end\": 87,\n   \"narration_delivery\": \"Transitions to descriptive storytelling highlighting city facts, population, port, and amber.\",\n   \"music\": \"Mellow ambient electronic bed with light percussion beats.\",\n   \"sound_effects\": \"None prominent.\",\n   \"intensity_change\": \"Gentle, conversational documentary tone.\",\n   \"pause\": \"none\",\n   \"observed\": \"Narration details city population, Baltiysk naval port, and amber deposits.\",\n   \"interpretation\": \"Humanizes and contextualizes the territory beyond pure military strategy.\"\n  },\n  {\n   \"t_start\": 87,\n   \"t_end\": 150,\n   \"narration_delivery\": \"Chronological historical storytelling describing medieval and Renaissance events.\",\n   \"music\": \"Subtle atmospheric electronic pads continuing under voiceover.\",\n   \"sound_effects\": \"Subtle transition whooshes between historical eras.\",\n   \"intensity_change\": \"Steady expository delivery.\",\n   \"pause\": \"Pacing pauses between date segments.\",\n   \"observed\": \"Narrator recounts Old Prussians, Teutonic Order, Marienburg capital move, and Duke Albert.\",\n   \"interpretation\": \"Maintains informative documentary flow.\"\n  }\n ],\n \"story_structure\": [\n  {\n   \"stage\": \"setup\",\n   \"t_start\": 0,\n   \"t_end\": 48,\n   \"observed\": \"Introduction of the Suwa\u0142ki Gap, Kaliningrad's isolation from mainland Russia, and NATO's vulnerable land corridor to the Baltic states.\",\n   \"interpretation\": \"Frames the subject around modern geopolitical importance to create viewer interest.\"\n  },\n  {\n   \"stage\": \"development\",\n   \"t_start\": 48,\n   \"t_end\": 87,\n   \"observed\": \"Exploration of modern Kaliningrad Oblast: population, Baltic fleet base at Baltiysk, and global significance of amber deposits.\",\n   \"interpretation\": \"Presents the physical and economic reality of the exclave today.\"\n  },\n  {\n   \"stage\": \"evidence\",\n   \"t_start\": 87,\n   \"t_end\": 150,\n   \"observed\": \"Historical timeline beginning before 1255 with Old Prussian Twangste, Teutonic conquest, K\u00f6nigsberg fortress founding, transfer of capital in 1457, Prussian homage in 1525, and founding of the university in 1544.\",\n   \"interpretation\": \"Builds the foundational historical backstory explaining how this territory evolved.\"\n  }\n ],\n \"production\": {\n  \"editing_rhythm\": {\n   \"observed\": \"Average shot length of roughly 5 to 8 seconds, alternating between clean motion graphic maps, modern drone footage, and historical imagery.\",\n   \"estimated_cuts_per_minute\": 9,\n   \"measured\": false,\n   \"counted_over\": \"0:00 to 2:30 (150 seconds, 23 visual segments)\"\n  },\n  \"recurring_visual_devices\": [\n   {\n    \"device\": \"Top-left date or chapter badge in white text on dark rectangle\",\n    \"example_timestamps\": [\n     48,\n     67,\n     78,\n     87,\n     95,\n     105,\n     113,\n     121,\n     132,\n     145\n    ]\n   },\n   {\n    \"device\": \"Lower third attribution banner with white text on translucent black bar\",\n    \"example_timestamps\": [\n     52,\n     58,\n     67,\n     78,\n     87,\n     105,\n     113,\n     132,\n     145\n    ]\n   },\n   {\n    \"device\": \"Top-down satellite and stylized vector maps with drawn vector connection routes\",\n    \"example_timestamps\": [\n     0,\n     8,\n     26,\n     95,\n     121\n    ]\n   }\n  ],\n  \"graphic_design_language\": {\n   \"observed\": \"Minimalist cartography with clean high-contrast fills (deep navy water, blue NATO states, red/burgundy Russian and Belarusian territories) and sans-serif bold type in black label pills.\"\n  },\n  \"colour\": {\n   \"observed\": \"Palette relies on geopolitical color coding: blue for NATO allies, red/crimson for Russia/Kaliningrad, deep maroon for Belarus, contrasted with dark navy oceans.\"\n  },\n  \"typography\": {\n   \"observed\": \"Heavy bold sans-serif capitals (resembling Montserrat or Futura Bold) for map labels and chapter tags; clean regular sans-serif for descriptive captions.\"\n  },\n  \"visual_evidence_quality\": {\n   \"observed\": \"High-resolution satellite imagery, smooth 4K drone cinematography, archival high-resolution museum artwork scans, and clean vector graphics.\",\n   \"interpretation\": \"Imparts professional educational documentary authority.\"\n  },\n  \"techniques_worth_learning\": [\n   {\n    \"technique\": \"Anchoring geopolitical stakes in the present before transitioning into chronological centuries-old history.\",\n    \"example_t\": 0,\n    \"interpretation\": \"Ensures viewers understand why centuries-old Prussian history matters for current world events.\"\n   },\n   {\n    \"technique\": \"Consistent visual era branding using a standardized year badge in the top-left corner.\",\n    \"example_t\": 105,\n    \"interpretation\": \"Keeps the viewer oriented through rapid chronological transitions.\"\n   }\n  ]\n },\n \"ending\": null,\n \"specific_examples\": [\n  {\n   \"t\": 6,\n   \"claim\": \"The Suwa\u0142ki Gap is named after the nearby Polish town of Suwa\u0142ki.\",\n   \"evidence\": \"Map places Suwa\u0142ki marker precisely between the Kaliningrad border and Belarus with 'THE SUWA\u0141KI GAP' label.\"\n  },\n  {\n   \"t\": 37,\n   \"claim\": \"Poland joined NATO in 1999 and Lithuania in 2004.\",\n   \"evidence\": \"On-screen text displays 'POLAND JOINS NATO: 1999' and 'LITHUANIA JOINS NATO: 2004'.\"\n  },\n  {\n   \"t\": 120,\n   \"claim\": \"Roughly 90% of global amber deposits are located in Kaliningrad Oblast.\",\n   \"evidence\": \"On-screen caption cites 'Roughly 90% of global amber deposits. Wikipedia, Kaliningrad Oblast'.\"\n  },\n  {\n   \"t\": 208,\n   \"claim\": \"The Teutonic capital moved from Marienburg to K\u00f6nigsberg in 1457.\",\n   \"evidence\": \"Graphic red arrow connects Malbork/Marienburg to K\u00f6nigsberg with text '1457 / CAPITAL MOVES TO K\u00d6NIGSBERG'.\"\n  }\n ],\n \"limitations\": [\n  \"Segment ends at 150s mid-narrative; full video content and conclusion are outside this analysis window.\"\n ],\n \"confidence\": {\n  \"visual\": \"high\",\n  \"audio\": \"high\",\n  \"notes\": \"Video quality, audio narration, and text overlays are crisp and clearly legible throughout.\"\n }\n}"
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "finish_reason": "STOP",
+   "response_text": "{\n \"video\": {\n  \"title_as_shown\": \"NOT OBSERVED\",\n  \"duration_seconds_perceived\": 150,\n  \"language\": \"en\"\n },\n \"opening\": null,\n \"visual_timeline\": [\n  {\n   \"t_start\": 150,\n   \"t_end\": 155,\n   \"observed\": \"Black-and-white historical photo of the University of K\u00f6nigsberg next to a river with trees and ivy-covered walls.\",\n   \"asset_type\": \"archival_photo\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Slow subtle zoom in on the archival photograph\",\n   \"on_screen_text\": \"1544\\nThe University of K\u00f6nigsberg, founded by Duke Albert in 1544.\\nWikipedia, 'K\u00f6nigsberg'\",\n   \"typography_colour\": \"white text on semi-transparent dark banner\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Establishes the early intellectual and religious significance of K\u00f6nigsberg in the 16th century.\"\n  },\n  {\n   \"t_start\": 155,\n   \"t_end\": 164,\n   \"observed\": \"Color painting showing the coronation of Frederick I inside a grand palace hall with courtiers and spectators.\",\n   \"asset_type\": \"photo\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Subtle zoom in on the coronation assembly\",\n   \"on_screen_text\": \"18 JANUARY 1701\\nCoronation of Frederick I in K\u00f6nigsberg Castle.\\nWikipedia, 'K\u00f6nigsberg'\",\n   \"typography_colour\": \"white text on dark box\",\n   \"transition_in\": \"cross-dissolve\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Illustrates the elevation of K\u00f6nigsberg to royal status within Prussia.\"\n  },\n  {\n   \"t_start\": 164,\n   \"t_end\": 170,\n   \"observed\": \"Painted portrait of philosopher Immanuel Kant against a dark background.\",\n   \"asset_type\": \"photo\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Slow zoom in on Kant's face\",\n   \"on_screen_text\": \"IMMANUEL KANT / THE CITY TODAY\\nLived in K\u00f6nigsberg virtually all his life.\\nWikipedia, 'K\u00f6nigsberg'\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"cross-dissolve\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Associates the city with Enlightenment philosophy through its most famous resident.\"\n  },\n  {\n   \"t_start\": 170,\n   \"t_end\": 176,\n   \"observed\": \"Aerial drone shot panning over a lake, residential houses, and lush green park paths in modern Kaliningrad.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Smooth descending drone forward track\",\n   \"on_screen_text\": \"IMMANUEL KANT / THE CITY TODAY\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"cross-dissolve\",\n   \"narration_relation\": \"illustrative\",\n   \"interpretation\": \"Contrasts Kant's historical hometown with contemporary scenic views of the city.\"\n  },\n  {\n   \"t_start\": 176,\n   \"t_end\": 188,\n   \"observed\": \"Satellite map of Northern Europe zooming into Central Europe, showing Berlin, Poland, and K\u00f6nigsberg, animating the Polish Corridor and dashed transit line.\",\n   \"asset_type\": \"map\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Camera zooms and rotates towards East Prussia while dotted red line and region labels animate in\",\n   \"on_screen_text\": \"1928\\nBERLIN\\nPOLAND\\nK\u00d6NIGSBERG\\nEAST PRUSSIA: AN EXCLAVE OF GERMANY\\nPOLISH CORRIDOR\",\n   \"typography_colour\": \"white and red on dark labels\",\n   \"transition_in\": \"cross-dissolve\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Explains the geopolitical isolation of East Prussia created by the Treaty of Versailles.\"\n  },\n  {\n   \"t_start\": 188,\n   \"t_end\": 202,\n   \"observed\": \"Animated bar chart superimposed on a dark aerial background comparing Nazi party vote shares in East Prussia's Landtag between 1925/1929 (4%) and 1933 (58%).\",\n   \"asset_type\": \"chart\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Bars rise smoothly from the bottom to represent percentage votes\",\n   \"on_screen_text\": \"NAZI PARTY VOTE, EAST PRUSSIA'S LANDTAG\\nSHARE OF THE VOTE\\n4%\\n1925 / 1929\\n58%\\n1933\\nSource: Wikipedia, 'K\u00f6nigsberg'\",\n   \"typography_colour\": \"white on dark grey card\",\n   \"transition_in\": \"cross-dissolve\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Demonstrates the dramatic electoral surge of National Socialism in East Prussia before WWII.\"\n  },\n  {\n   \"t_start\": 202,\n   \"t_end\": 213,\n   \"observed\": \"Aerial black-and-white photograph of the dense urban fabric of K\u00f6nigsberg with bridges across the Pregel river, annotated with bombing destruction information.\",\n   \"asset_type\": \"archival_photo\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Slow zoom in on the historic river island and castle district\",\n   \"on_screen_text\": \"1944\\nHeavy damage from British bombing in 1944; the city burned for several days.\\nThe historic centre, cathedral, castle, old churches and old university were destroyed.\\nWikipedia, 'K\u00f6nigsberg'\",\n   \"typography_colour\": \"white on semi-transparent dark banner\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Details the physical devastation of K\u00f6nigsberg's architectural heritage during Allied bombing.\"\n  },\n  {\n   \"t_start\": 213,\n   \"t_end\": 222,\n   \"observed\": \"Black-and-white photo showing crowds of civilians and soldiers with baggage boarding naval vessels during the evacuation.\",\n   \"asset_type\": \"archival_photo\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Slow zoom out on the crowded ship deck and pier\",\n   \"on_screen_text\": \"1945\\nRefugees fleeing K\u00f6nigsberg before the advancing Red Army, 1945.\\nOver two million people fled East Prussia, evacuated by sea.\\nWikipedia, 'Kaliningrad Oblast'\",\n   \"typography_colour\": \"white on dark banner\",\n   \"transition_in\": \"cross-dissolve\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Highlights the mass displacement of German civilians ahead of Soviet military advances.\"\n  },\n  {\n   \"t_start\": 222,\n   \"t_end\": 231,\n   \"observed\": \"Black-and-white photo of Red Army soldiers advancing along a smoke-filled street past damaged buildings.\",\n   \"asset_type\": \"archival_photo\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Slow pan and zoom across combat troops and burning structures\",\n   \"on_screen_text\": \"9 APRIL 1945\\nStreet fighting in K\u00f6nigsberg, 9 April 1945.\\nWikipedia, 'Battle of K\u00f6nigsberg'\",\n   \"typography_colour\": \"white on dark banner\",\n   \"transition_in\": \"cross-dissolve\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Documents the final Soviet assault and capitulation of the garrison under General Otto Lasch.\"\n  },\n  {\n   \"t_start\": 231,\n   \"t_end\": 238,\n   \"observed\": \"Black-and-white photograph of Clement Attlee, Harry S. Truman, and Joseph Stalin seated in wicker chairs in a garden at Potsdam, transitioning to a wide shot of the round conference table.\",\n   \"asset_type\": \"archival_photo\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Slow zoom in followed by cross-dissolve to wide room view\",\n   \"on_screen_text\": \"JULY - AUGUST 1945\\nAttlee, Truman and Stalin at the Potsdam Conference.\\nWikimedia Commons\",\n   \"typography_colour\": \"white on dark box\",\n   \"transition_in\": \"cross-dissolve\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Introduces the diplomatic negotiations between Allied leaders determining postwar borders.\"\n  },\n  {\n   \"t_start\": 238,\n   \"t_end\": 248,\n   \"observed\": \"Archival photo of the Potsdam conference table with an animated quote box displaying text from the Potsdam Agreement.\",\n   \"asset_type\": \"archival_photo\",\n   \"motion\": \"static\",\n   \"motion_detail\": \"Static background with text panel animating onto screen\",\n   \"on_screen_text\": \"1 AUGUST 1945\\n\\\"The Conference has agreed in principle to the proposal of the Soviet Government concerning the ultimate transfer to the Soviet Union of the City of Koenigsberg and the area adjacent to it.\\\"\\nPotsdam Agreement, section V\",\n   \"typography_colour\": \"white on semi-transparent dark card\",\n   \"transition_in\": \"cross-dissolve\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Provides direct primary source evidence of the Allied decision regarding K\u00f6nigsberg.\"\n  },\n  {\n   \"t_start\": 248,\n   \"t_end\": 255,\n   \"observed\": \"Black-and-white portrait of Soviet politician Mikhail Kalinin wearing glasses and a goatee.\",\n   \"asset_type\": \"archival_photo\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Slow zoom into Kalinin's portrait\",\n   \"on_screen_text\": \"1946 / TODAY\\nRenamed Kaliningrad after Mikhail Kalinin, who was unrelated to the city.\\nWikipedia, 'Kaliningrad'\",\n   \"typography_colour\": \"white on dark banner\",\n   \"transition_in\": \"cross-dissolve\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Explains the namesake of the newly established Soviet city.\"\n  },\n  {\n   \"t_start\": 255,\n   \"t_end\": 260,\n   \"observed\": \"Aerial drone shot looking down at a tall church spire and adjacent park in contemporary Kaliningrad.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Descending aerial pan past the church spire\",\n   \"on_screen_text\": \"1946 / TODAY\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"cross-dissolve\",\n   \"narration_relation\": \"illustrative\",\n   \"interpretation\": \"Shows remaining historical German architecture integrated into modern Kaliningrad.\"\n  },\n  {\n   \"t_start\": 260,\n   \"t_end\": 266,\n   \"observed\": \"Satellite map overlay animating the change of place names from German (Pillau, K\u00f6nigsberg, Insterburg) to Russian (Baltiysk, Kaliningrad, Chernyakhovsk).\",\n   \"asset_type\": \"map\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Red label badges replace black label badges across the satellite map\",\n   \"on_screen_text\": \"1946\\nPILLAU -> BALTIYSK\\nK\u00d6NIGSBERG -> KALININGRAD\\nINSTERBURG -> CHERNYAKHOVSK\",\n   \"typography_colour\": \"white on black and red rounded rectangles\",\n   \"transition_in\": \"cross-dissolve\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Demonstrates the systematic Russification of toponyms throughout the oblast.\"\n  },\n  {\n   \"t_start\": 266,\n   \"t_end\": 282,\n   \"observed\": \"Bar chart showing causes of death for German civilians remaining in the city: Hunger (75%) and Violence (15%), set against a dark combat photograph background.\",\n   \"asset_type\": \"chart\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Bars dynamically rise to indicate casualty causes\",\n   \"on_screen_text\": \"CAUSES OF DEATH, GERMAN CIVILIANS\\nESTIMATE BY ANDREAS KOSSERT; EPIDEMICS 2.6% NOT SHOWN\\n75%\\nHUNGER\\n15%\\nVIOLENCE\\nSource: Wikipedia, 'K\u00f6nigsberg'; citing Andreas Kossert\",\n   \"typography_colour\": \"white on dark container, red bar for hunger, white bar for violence\",\n   \"transition_in\": \"cross-dissolve\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Exposes the severe humanitarian catastrophe and mortality among remaining German civilians.\"\n  },\n  {\n   \"t_start\": 282,\n   \"t_end\": 298,\n   \"observed\": \"Satellite map showing Kaliningrad adjacent to Lithuanian SSR and the broader Soviet Union, with population statistic pin appearing.\",\n   \"asset_type\": \"map\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Slow zoom out across the Baltic region as labels pop up\",\n   \"on_screen_text\": \"1950\\nKALININGRAD\\nLITHUANIAN SSR\\nSOVIET UNION\\n1,165,000 INHABITANTS IN 1950\",\n   \"typography_colour\": \"white on dark badges\",\n   \"transition_in\": \"cross-dissolve\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Depicts postwar demographic replacement and repopulation by Soviet settlers.\"\n  },\n  {\n   \"t_start\": 298,\n   \"t_end\": 300,\n   \"observed\": \"Color-coded geopolitical map transition showing Kaliningrad highlighted in red between blue-coded neighboring territories.\",\n   \"asset_type\": \"map\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Bold color blocks snap into view with highlighted red territory\",\n   \"on_screen_text\": \"KALININGRAD\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Frames the geopolitical question regarding Stalin's territorial motivations.\"\n  }\n ],\n \"audio_timeline\": [\n  {\n   \"t_start\": 150,\n   \"t_end\": 155,\n   \"narration_delivery\": \"Clear, steady British male voiceover with measured cadence.\",\n   \"music\": \"Quiet, reflective ambient synthesized background music.\",\n   \"sound_effects\": \"NOT OBSERVED\",\n   \"intensity_change\": \"low\",\n   \"pause\": \"none\",\n   \"observed\": \"Spoken line: '...It became a center of Protestant teaching, and left a deep mark on Lithuanian culture.'\",\n   \"interpretation\": \"Sets an informative, documentary tone.\"\n  },\n  {\n   \"t_start\": 155,\n   \"t_end\": 164,\n   \"narration_delivery\": \"Formal historical exposition.\",\n   \"music\": \"Soft ambient synth drone continues beneath narration.\",\n   \"sound_effects\": \"NOT OBSERVED\",\n   \"intensity_change\": \"medium\",\n   \"pause\": \"brief pause at 160s between clauses\",\n   \"observed\": \"Spoken line: 'On the 18th of January 1701, Elector Frederick III was crowned in K\u00f6nigsberg Castle, and became Frederick I, King in Prussia.'\",\n   \"interpretation\": \"Marks the transition of Prussia from duchy to kingdom.\"\n  },\n  {\n   \"t_start\": 164,\n   \"t_end\": 176,\n   \"narration_delivery\": \"Reflective and narrative pacing.\",\n   \"music\": \"Gentle ambient pad melody.\",\n   \"sound_effects\": \"NOT OBSERVED\",\n   \"intensity_change\": \"low\",\n   \"pause\": \"none\",\n   \"observed\": \"Spoken line: 'It was also a city of ideas. The philosopher Immanuel Kant lived there virtually all his life, and rarely traveled more than 10 miles from it.'\",\n   \"interpretation\": \"Evokes intellectual heritage and the localized life of Kant.\"\n  },\n  {\n   \"t_start\": 176,\n   \"t_end\": 188,\n   \"narration_delivery\": \"Analytical, slightly rising tension.\",\n   \"music\": \"Low bass synth notes building subtle tension.\",\n   \"sound_effects\": \"NOT OBSERVED\",\n   \"intensity_change\": \"medium\",\n   \"pause\": \"none\",\n   \"observed\": \"Spoken line: 'After the First World War, the Treaty of Versailles gave most of West Prussia to Poland. East Prussia became an exclave, cut off from the rest of Germany by the Polish Corridor.'\",\n   \"interpretation\": \"Introduces the geopolitical friction point leading up to WWII.\"\n  },\n  {\n   \"t_start\": 188,\n   \"t_end\": 202,\n   \"narration_delivery\": \"Measured, objective statistical presentation.\",\n   \"music\": \"Pulsing understated electronic rhythm.\",\n   \"sound_effects\": \"NOT OBSERVED\",\n   \"intensity_change\": \"medium\",\n   \"pause\": \"slight pause between election comparisons\",\n   \"observed\": \"Spoken line: 'In East Prussia's regional elections, the Nazi Party won only 4% of the vote in 1925 and 1929. In 1933, it won 58%.'\",\n   \"interpretation\": \"Emphasizes the stark political radicalization of the electorate.\"\n  },\n  {\n   \"t_start\": 202,\n   \"t_end\": 213,\n   \"narration_delivery\": \"Somber, serious tone.\",\n   \"music\": \"Darker ambient chords.\",\n   \"sound_effects\": \"NOT OBSERVED\",\n   \"intensity_change\": \"medium\",\n   \"pause\": \"short pause after mentioning several days of burning\",\n   \"observed\": \"Spoken line: 'In 1944 British bombing burned K\u00f6nigsberg for several days. The old centre, the cathedral, the castle, the old churches and the old university were destroyed.'\",\n   \"interpretation\": \"Underlines the physical annihilation of the historic urban fabric.\"\n  },\n  {\n   \"t_start\": 213,\n   \"t_end\": 231,\n   \"narration_delivery\": \"Grave historical reporting.\",\n   \"music\": \"Solemn low synth pad.\",\n   \"sound_effects\": \"NOT OBSERVED\",\n   \"intensity_change\": \"high\",\n   \"pause\": \"brief pause after 'people fled'\",\n   \"observed\": \"Spoken line: 'As the Red Army advanced, people fled. In the last days of the war, more than two million people left East Prussia by sea. After a siege of three months, General Otto Lasch surrendered what remained of his forces on the 9th of April, a month before the war in Europe ended.'\",\n   \"interpretation\": \"Conveys the catastrophic scale of civilian flight and military defeat.\"\n  },\n  {\n   \"t_start\": 231,\n   \"t_end\": 248,\n   \"narration_delivery\": \"Diplomatic, quoting official documents.\",\n   \"music\": \"Sustained quiet synth chord.\",\n   \"sound_effects\": \"NOT OBSERVED\",\n   \"intensity_change\": \"low\",\n   \"pause\": \"slight pause before direct quote\",\n   \"observed\": \"Spoken line: 'At the Potsdam Conference that summer, the Allies considered a Soviet request: the city of K\u00f6nigsberg and the area around it. The agreement says: The Conference has agreed in principle to the proposal of the Soviet Government concerning the ultimate transfer of the city to the Soviet Union, pending the peace settlement.'\",\n   \"interpretation\": \"Shifts focus to international diplomacy and geopolitical realignment.\"\n  },\n  {\n   \"t_start\": 248,\n   \"t_end\": 266,\n   \"narration_delivery\": \"Direct, informative commentary.\",\n   \"music\": \"Neutral ambient background music.\",\n   \"sound_effects\": \"NOT OBSERVED\",\n   \"intensity_change\": \"medium\",\n   \"pause\": \"none\",\n   \"observed\": \"Spoken line: 'In 1946 K\u00f6nigsberg was renamed Kaliningrad, after Mikhail Kalinin, a Soviet leader who had no connection to the city. Two other places already carried his name. The German language was replaced by Russian, and German names across the region were replaced by Russian ones.'\",\n   \"interpretation\": \"Documents cultural erasure and total administrative transformation.\"\n  },\n  {\n   \"t_start\": 266,\n   \"t_end\": 282,\n   \"narration_delivery\": \"Solemn, steady recitation of grim figures.\",\n   \"music\": \"Low somber droning music.\",\n   \"sound_effects\": \"NOT OBSERVED\",\n   \"intensity_change\": \"high\",\n   \"pause\": \"pause before stating hunger cause\",\n   \"observed\": \"Spoken line: 'The German historian Andreas Kossert estimates that of up to 126,000 German civilians in the city when it fell, only 24,000 lived to be deported. Hunger caused three-quarters of the deaths.'\",\n   \"interpretation\": \"Conveys the staggering mortality suffered by the surviving German populace.\"\n  },\n  {\n   \"t_start\": 282,\n   \"t_end\": 300,\n   \"narration_delivery\": \"Informative conclusion transitioning into a rhetorical question.\",\n   \"music\": \"Bass chord transition building into next chapter.\",\n   \"sound_effects\": \"NOT OBSERVED\",\n   \"intensity_change\": \"medium\",\n   \"pause\": \"cut off at 300s mid-question\",\n   \"observed\": \"Spoken line: 'The land was resettled with Soviet citizens, mostly ethnic Russians, but also Ukrainians and Belarusians. In 1950, the region had 1,165,000 inhabitants, about half the pre-war number. Why did Sta--'\",\n   \"interpretation\": \"Sets up the strategic inquiry into Stalin's motivations for acquiring the enclave.\"\n  }\n ],\n \"story_structure\": [\n  {\n   \"stage\": \"setup\",\n   \"t_start\": 150,\n   \"t_end\": 176,\n   \"observed\": \"Review of K\u00f6nigsberg's Prussian heritage, founding of the university, coronation of Frederick I, and philosopher Immanuel Kant.\",\n   \"interpretation\": \"Establishes the historical identity of K\u00f6nigsberg as a cultural and royal center of Prussia.\"\n  },\n  {\n   \"stage\": \"escalation\",\n   \"t_start\": 176,\n   \"t_end\": 213,\n   \"observed\": \"Geographic isolation after WWI via the Polish Corridor, rise of the Nazi vote from 4% to 58%, and the destructive 1944 British air raids.\",\n   \"interpretation\": \"Shows how geopolitical friction and political extremism led directly to the city's destruction.\"\n  },\n  {\n   \"stage\": \"payoff\",\n   \"t_start\": 213,\n   \"t_end\": 248,\n   \"observed\": \"Flight of 2 million refugees by sea, Soviet siege and surrender in April 1945, and the diplomatic transfer at the Potsdam Conference.\",\n   \"interpretation\": \"Depicts the total collapse of German rule and the Allied legitimization of Soviet annexation.\"\n  },\n  {\n   \"stage\": \"development\",\n   \"t_start\": 248,\n   \"t_end\": 300,\n   \"observed\": \"Renaming of the city to Kaliningrad, renaming of settlements, civilian death toll from hunger, repopulation by Soviet citizens, and setup of Stalin's rationale.\",\n   \"interpretation\": \"Details the erasure of German presence and the reconstruction of the territory as a Soviet stronghold.\"\n  }\n ],\n \"production\": {\n  \"editing_rhythm\": {\n   \"observed\": \"Measured documentary pace with visual assets held between 5 and 15 seconds to allow full comprehension of voiceover and on-screen data.\",\n   \"estimated_cuts_per_minute\": 6.8,\n   \"measured\": false,\n   \"counted_over\": \"150s to 300s (17 visual changes across 2.5 minutes)\"\n  },\n  \"recurring_visual_devices\": [\n   {\n    \"device\": \"Historical year / date badge in top-left corner\",\n    \"example_timestamps\": [\n     150,\n     155,\n     176,\n     202,\n     213,\n     222,\n     231,\n     238,\n     248,\n     260,\n     282\n    ]\n   },\n   {\n    \"device\": \"Lower-third semi-transparent dark card with explanatory caption and source citation\",\n    \"example_timestamps\": [\n     150,\n     155,\n     164,\n     202,\n     213,\n     222,\n     231,\n     238,\n     248,\n     266\n    ]\n   },\n   {\n    \"device\": \"Animated bar charts highlighting historical statistics\",\n    \"example_timestamps\": [\n     188,\n     266\n    ]\n   },\n   {\n    \"device\": \"Custom satellite cartography with animated route lines and replacement name badges\",\n    \"example_timestamps\": [\n     176,\n     260,\n     282\n    ]\n   }\n  ],\n  \"graphic_design_language\": {\n   \"observed\": \"Clean, minimalist dark mode aesthetic with sans-serif bold typography, dark grey semi-transparent panels, and contrasting red and white accent elements.\"\n  },\n  \"colour\": {\n   \"observed\": \"Monochromatic dark tones dominant in archival imagery and maps, accented with bright red indicators and white statistical bars.\"\n  },\n  \"typography\": {\n   \"observed\": \"Modern grotesque sans-serif uppercase headers paired with legible mixed-case body text.\"\n  },\n  \"visual_evidence_quality\": {\n   \"observed\": \"High-resolution scans of archival photographs, historical paintings, official treaty text, and satellite GIS maps.\",\n   \"interpretation\": \"Bolsters historical credibility by directly citing Wikipedia and academic sources on screen.\"\n  },\n  \"techniques_worth_learning\": [\n   {\n    \"technique\": \"Animated name badge replacement on satellite maps to show toponym changes\",\n    \"example_t\": 260,\n    \"interpretation\": \"Effectively communicates the administrative Russification process visually without needing extra exposition.\"\n   },\n   {\n    \"technique\": \"Data visualization directly over contextual historical combat photo\",\n    \"example_t\": 266,\n    \"interpretation\": \"Anchors abstract mortality statistics to the visceral human tragedy of the battlefield.\"\n   }\n  ]\n },\n \"ending\": null,\n \"specific_examples\": [\n  {\n   \"t\": 188,\n   \"claim\": \"Nazi Party vote share rose from 4% in 1925/1929 to 58% in 1933 in East Prussia's Landtag.\",\n   \"evidence\": \"On-screen animated bar chart labeled 'NAZI PARTY VOTE, EAST PRUSSIA'S LANDTAG' showing '4%' for 1925/1929 and '58%' for 1933.\"\n  },\n  {\n   \"t\": 238,\n   \"claim\": \"Allies agreed at Potsdam to transfer K\u00f6nigsberg to the Soviet Union.\",\n   \"evidence\": \"On-screen quotation from Section V of the Potsdam Agreement dated '1 AUGUST 1945'.\"\n  },\n  {\n   \"t\": 266,\n   \"claim\": \"Hunger caused 75% of German civilian deaths in K\u00f6nigsberg after its fall.\",\n   \"evidence\": \"Bar chart citing historian Andreas Kossert with a red bar marked '75% HUNGER' and a white bar marked '15% VIOLENCE'.\"\n  }\n ],\n \"limitations\": [\n  \"This review analyzes strictly the isolated segment between 02:30 and 05:00 (150s - 300s); opening and ending segments were excluded per instructions.\"\n ],\n \"confidence\": {\n  \"visual\": \"high\",\n  \"audio\": \"high\",\n  \"notes\": \"Both audio narration and visual graphics were clear and completely transcribed.\"\n }\n}"
+  },
+  {
+   "seg": [
+    300,
+    450
+   ],
+   "model": "gemini-3.8-flash",
+   "finish_reason": "STOP",
+   "response_text": "{\n \"video\": {\n  \"title_as_shown\": \"NOT OBSERVED\",\n  \"duration_seconds_perceived\": 150,\n  \"language\": \"en\"\n },\n \"opening\": null,\n \"visual_timeline\": [\n  {\n   \"t_start\": 300,\n   \"t_end\": 313,\n   \"observed\": \"Graphic map showing Kaliningrad Oblast in red, surrounded by Lithuanian SSR in light blue, Poland/Baltic Sea, and Soviet territory in red.\",\n   \"asset_type\": \"map\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Camera zooms and pans slightly across the Baltic region while text labels stay anchored.\",\n   \"on_screen_text\": \"LITHUANIAN SSR, KALININGRAD, VILNIUS\",\n   \"typography_colour\": \"white with black outline\",\n   \"transition_in\": \"continuous from previous segment\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Illustrates the administrative borders and geographic situation of Kaliningrad relative to Soviet Lithuania.\"\n  },\n  {\n   \"t_start\": 313,\n   \"t_end\": 324,\n   \"observed\": \"Satellite map perspective with yellow dotted arrow extending from Kaliningrad to Lithuanian SSR, labeled 'OFFER REFUSED'. Year indicator '1950s' in top-left corner.\",\n   \"asset_type\": \"map\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Dashed line expands eastwards towards Lithuania, followed by the appearance of a refusal label.\",\n   \"on_screen_text\": \"1950s, KALININGRAD, LITHUANIAN SSR, OFFER REFUSED\",\n   \"typography_colour\": \"white on black tag\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Depicts Khrushchev's offer to transfer Kaliningrad to Soviet Lithuania and Lithuania's rejection.\"\n  },\n  {\n   \"t_start\": 324,\n   \"t_end\": 330,\n   \"observed\": \"Black and white historical photograph showing the ruined K\u00f6nigsberg Castle in 1965 with rubble and a carriage in foreground.\",\n   \"asset_type\": \"archival_photo\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Slow zoom into the castle ruins photograph.\",\n   \"on_screen_text\": \"1965, Castle ruins, 1965. Wikimedia Commons\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Documents the postwar decay of the historic castle before its final destruction.\"\n  },\n  {\n   \"t_start\": 330,\n   \"t_end\": 334,\n   \"observed\": \"Black and white photograph showing the controlled demolition explosion and smoke collapsing the remains of K\u00f6nigsberg Castle.\",\n   \"asset_type\": \"archival_photo\",\n   \"motion\": \"static\",\n   \"motion_detail\": \"Static view of the explosion plume rising from the castle ruins.\",\n   \"on_screen_text\": \"1965\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Visual evidence of Brezhnev's order to demolish the Prussian heritage symbol.\"\n  },\n  {\n   \"t_start\": 334,\n   \"t_end\": 338,\n   \"observed\": \"Document image displaying signatures on the Treaty on the Final Settlement with Respect to Germany.\",\n   \"asset_type\": \"document\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Slow tilt and pan across official signature blocks.\",\n   \"on_screen_text\": \"12 SEPTEMBER 1990, The borders left open at Potsdam were settled. Wikipedia, 'K\u00f6nigsberg'\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Highlights the diplomatic finality of European borders in 1990.\"\n  },\n  {\n   \"t_start\": 338,\n   \"t_end\": 341,\n   \"observed\": \"Black and white photo of international diplomats and dignitaries standing in a hallway after signing.\",\n   \"asset_type\": \"archival_photo\",\n   \"motion\": \"static\",\n   \"motion_detail\": \"Static group portrait.\",\n   \"on_screen_text\": \"12 SEPTEMBER 1990\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"complementary\",\n   \"interpretation\": \"Provides context to the signing of the 'Two Plus Four' Treaty.\"\n  },\n  {\n   \"t_start\": 341,\n   \"t_end\": 352,\n   \"observed\": \"Color-coded map of the Baltic and Eastern Europe showing independent Lithuania, Belarus, and Kaliningrad highlighted in red with 'CUT OFF FROM RUSSIA' tag.\",\n   \"asset_type\": \"map\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Color shifts represent state independence; label 'CUT OFF FROM RUSSIA' pops up.\",\n   \"on_screen_text\": \"1990 - 1991, KALININGRAD, LITHUANIA, BELARUS, MOSCOW, CUT OFF FROM RUSSIA\",\n   \"typography_colour\": \"white with black background banners\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Shows Kaliningrad's sudden isolation as an exclave following the collapse of the USSR.\"\n  },\n  {\n   \"t_start\": 352,\n   \"t_end\": 366,\n   \"observed\": \"Map illustrating transit corridor from Kaliningrad across Lithuania (NATO, EU) and Belarus to Moscow with a dashed yellow line.\",\n   \"asset_type\": \"map\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Yellow line with arrow animates eastward from Kaliningrad across bordering states to Moscow.\",\n   \"on_screen_text\": \"KALININGRAD, POLAND (NATO, EU), LITHUANIA (NATO, EU), MOSCOW\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"crossfade\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Demonstrates the logistical encirclement of Kaliningrad by NATO and EU member states.\"\n  },\n  {\n   \"t_start\": 366,\n   \"t_end\": 376,\n   \"observed\": \"Photograph of the Suwa\u0142ki Gap tripoint border pillar monument between Poland, Lithuania, and Russia (Kaliningrad), fading into the background behind map overlay.\",\n   \"asset_type\": \"photo\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Slow zoom in on the obelisk pillar in a grassy border strip.\",\n   \"on_screen_text\": \"1990, Gorbachev vetoed the proposal, urging them to 'stop spreading panic'. Wikipedia, 'Suwa\u0142ki Gap'\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"crossfade\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Depicts the border marker at the strategic Suwa\u0142ki corridor and Gorbachev's dismissal of early concerns.\"\n  },\n  {\n   \"t_start\": 376,\n   \"t_end\": 389,\n   \"observed\": \"Map of northeastern Poland, Kaliningrad, and western Belarus showing a proposed corridor line from Kaliningrad to Grodno.\",\n   \"asset_type\": \"map\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"A dashed yellow line extends southeast from Kaliningrad to Grodno in Belarus.\",\n   \"on_screen_text\": \"1994 - 1996, KALININGRAD, POLAND, GRODNO, PROPOSED CORRIDOR (SCHEMATIC)\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Illustrates Russian proposals during the Yeltsin era to secure a land corridor across Poland.\"\n  },\n  {\n   \"t_start\": 389,\n   \"t_end\": 401,\n   \"observed\": \"Historical color map titled 'East Prussia' showing the Interwar Polish Corridor, Danzig, and East Prussia.\",\n   \"asset_type\": \"map\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Gentle zoom into the Polish Corridor / Danzig area on historical map.\",\n   \"on_screen_text\": \"POLAND REFUSES, 'A corridor' sounded like the German request before the 1939 invasion of Poland. Wikipedia, 'Suwa\u0142ki Gap'\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Explains why Poland rejected the Russian corridor proposal due to traumatic historical parallels with 1939.\"\n  },\n  {\n   \"t_start\": 401,\n   \"t_end\": 418,\n   \"observed\": \"Regional map with text boxes explaining transit rules: '12 HOURS FREE TRANSIT: REJECTED', 'FTD: ROAD TRIPS THROUGH LITHUANIA', 'FRTD: TRAINS THROUGH LITHUANIA'.\",\n   \"asset_type\": \"map\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Transit schematic line tracks along rail/road connections between Kaliningrad, Vilnius, and Belarus.\",\n   \"on_screen_text\": \"2001 - 2002, 12 HOURS FREE TRANSIT: REJECTED, FTD: ROAD TRIPS THROUGH LITHUANIA, FRTD: TRAINS THROUGH LITHUANIA, ROUTE SCHEMATIC, KALININGRAD, LITHUANIA, VILNIUS, BELARUS\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Outlines the negotiated compromise of Facilitated Transit Documents (FTD/FRTD) instead of unrestricted transit.\"\n  },\n  {\n   \"t_start\": 418,\n   \"t_end\": 431,\n   \"observed\": \"Aerial drone footage sweeping over the city of Kaliningrad, green residential avenues, and Baltic coastal beaches.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Forward aerial flight over city buildings and coastline.\",\n   \"on_screen_text\": \"KALININGRAD OBLAST TODAY, 1996: special economic status, with tax incentives. 2022: gross regional product about US$10.6 billion. Wikipedia, 'Kaliningrad Oblast'\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Displays the contemporary civilian and economic state of Kaliningrad under special economic zone status.\"\n  },\n  {\n   \"t_start\": 431,\n   \"t_end\": 442,\n   \"observed\": \"Map of the Baltic region showing power grid disconnection. Labels appear: 'BALTIC STATES', 'KALININGRAD GRID', 'GRID ISLANDED'.\",\n   \"asset_type\": \"map\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Grid status boxes fade in alongside the borders of the Baltic states and Kaliningrad.\",\n   \"on_screen_text\": \"FEBRUARY 2025, BALTIC STATES, KALININGRAD GRID, POLAND, GRID ISLANDED\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Illustrates the geopolitical consequence of the Baltic states desynchronizing from the Russian power grid.\"\n  },\n  {\n   \"t_start\": 442,\n   \"t_end\": 450,\n   \"observed\": \"Footage of a harbor water basin and vessel docked along the seawall under dramatic cloudy skies.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Slow handheld pan over port waters.\",\n   \"on_screen_text\": \"BEFORE 2022, Over 12,000 dedicated land troops; substantial portions redeployed to the front lines in Ukraine. Wikipedia, 'Kaliningrad Oblast'\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Introduces the strategic military deployment in Kaliningrad and the drawdown caused by the war in Ukraine.\"\n  }\n ],\n \"audio_timeline\": [\n  {\n   \"t_start\": 300,\n   \"t_end\": 313,\n   \"narration_delivery\": \"Clear, informative British-accented voice explaining historical views on Stalin's territorial choice.\",\n   \"music\": \"Low ambient synth drone with subtle rhythmic undertone.\",\n   \"sound_effects\": \"none\",\n   \"intensity_change\": \"steady\",\n   \"pause\": \"brief breath at 309\",\n   \"observed\": \"Narration: '...make it a Russian region, not part of Soviet Lithuania. Some historians say it separated the Baltic states from the West, others that it was too strategic for any other republic.'\",\n   \"interpretation\": \"Sets up the post-WWII administrative logic behind creating the Russian exclave.\"\n  },\n  {\n   \"t_start\": 313,\n   \"t_end\": 324,\n   \"narration_delivery\": \"Second narrator with slightly different timbre continues historical chronology.\",\n   \"music\": \"Minimalist brooding background chord.\",\n   \"sound_effects\": \"soft whoosh during graphic text appearance\",\n   \"intensity_change\": \"steady\",\n   \"pause\": \"pause between 317 and 318\",\n   \"observed\": \"Narration: 'In the 1950s Khrushchev offered the whole oblast to Lithuania. Its leader, Antanas Snie\u010dkus, refused, because it would add at least a million ethnic Russians.'\",\n   \"interpretation\": \"Explains why Lithuania rejected absorbing Kaliningrad to avoid ethnic demographic dilution.\"\n  },\n  {\n   \"t_start\": 324,\n   \"t_end\": 334,\n   \"narration_delivery\": \"Solemn, steady documentary narration detailing Soviet urban policy.\",\n   \"music\": \"Muted, somber strings and synth bed.\",\n   \"sound_effects\": \"none\",\n   \"intensity_change\": \"steady\",\n   \"pause\": \"none\",\n   \"observed\": \"Narration: 'The old city was never restored. In the late 1960s, the ruins of K\u00f6nigsberg Castle were demolished on Leonid Brezhnev's personal orders, despite protests.'\",\n   \"interpretation\": \"Conveys the deliberate erasure of German cultural heritage in the Soviet era.\"\n  },\n  {\n   \"t_start\": 334,\n   \"t_end\": 352,\n   \"narration_delivery\": \"Measured, factual presentation of diplomatic treaties and Soviet dissolution.\",\n   \"music\": \"Subtle bass pulse building slightly.\",\n   \"sound_effects\": \"subtle page flutter or whoosh on slide\",\n   \"intensity_change\": \"slight increase\",\n   \"pause\": \"pause around 341-342 during date card change\",\n   \"observed\": \"Narration: 'The final word came on the 12th of September 1990, when the Treaty on the Final Settlement with Respect to Germany was signed. Lithuania became independent in 1990 and the Soviet Union dissolved in 1991. Kaliningrad was suddenly cut off from the rest of Russia.'\",\n   \"interpretation\": \"Marks the pivot from Cold War stability to new exclave vulnerability.\"\n  },\n  {\n   \"t_start\": 352,\n   \"t_end\": 366,\n   \"narration_delivery\": \"Engaged and deliberate, highlighting geopolitical friction.\",\n   \"music\": \"Pulsing electronic underscore.\",\n   \"sound_effects\": \"none\",\n   \"intensity_change\": \"steady\",\n   \"pause\": \"pause between 359 and 360\",\n   \"observed\": \"Narration: 'Then Poland and Lithuania joined NATO and the European Union, and imposed strict border controls. Every land link between the region and the rest of Russia now crosses NATO and EU territory.'\",\n   \"interpretation\": \"Emphasizes the strategic encirclement of Kaliningrad.\"\n  },\n  {\n   \"t_start\": 366,\n   \"t_end\": 401,\n   \"narration_delivery\": \"Alternating narrative voices recounting failed transit corridor diplomacy.\",\n   \"music\": \"Low tension pulsing synthesizer bed.\",\n   \"sound_effects\": \"subtle click/tap when labels pop up\",\n   \"intensity_change\": \"steady\",\n   \"pause\": \"pauses between diplomatic proposal stages\",\n   \"observed\": \"Narration covers Gorbachev's 1990 veto, Yeltsin's 1994-1996 motorway proposals through Poland to Grodno, and Poland's refusal due to historical memory of the 1939 German corridor ultimatum.\",\n   \"interpretation\": \"Explores how historical memory blocked Russian transport ambitions.\"\n  },\n  {\n   \"t_start\": 401,\n   \"t_end\": 431,\n   \"narration_delivery\": \"Informative, analytical tone transitioning from transit agreements to regional economy.\",\n   \"music\": \"Reflective synth pads.\",\n   \"sound_effects\": \"none\",\n   \"intensity_change\": \"calm\",\n   \"pause\": \"pause at 418 transition to modern footage\",\n   \"observed\": \"Narration: 'In 2001 and 2002... Russia asked for free 12-hour transit. That was rejected too... The isolation hurt. In 1996, Russia gave the oblast special economic status...'\",\n   \"interpretation\": \"Details the economic coping mechanisms Russia devised to sustain the exclave.\"\n  },\n  {\n   \"t_start\": 431,\n   \"t_end\": 450,\n   \"narration_delivery\": \"Serious, foreboding delivery outlining recent escalation and troop movements.\",\n   \"music\": \"Deepening, tense bass drone.\",\n   \"sound_effects\": \"none\",\n   \"intensity_change\": \"increasing tension\",\n   \"pause\": \"pause between 421 and 422\",\n   \"observed\": \"Narration explains the planned February 2025 Baltic electrical grid disconnection, leaving Kaliningrad grid-islanded, and introduces Kaliningrad's military garrison redeployments to Ukraine.\",\n   \"interpretation\": \"Frames modern Kaliningrad as increasingly fragile, isolated, and militarily strained.\"\n  }\n ],\n \"story_structure\": [\n  {\n   \"stage\": \"development\",\n   \"t_start\": 300,\n   \"t_end\": 334,\n   \"observed\": \"Historical background covering the Soviet decision to attach Kaliningrad to the RSFSR, Lithuania's refusal, and Brezhnev's demolition of K\u00f6nigsberg Castle.\",\n   \"interpretation\": \"Establishes how Soviet internal administration created an isolated Russian island.\"\n  },\n  {\n   \"stage\": \"escalation\",\n   \"t_start\": 334,\n   \"t_end\": 376,\n   \"observed\": \"The collapse of the Soviet Union, Baltic independence, and Polish/Lithuanian entry into NATO and EU, turning Kaliningrad into an external exclave.\",\n   \"interpretation\": \"Elevates the stakes from internal Soviet administrative quirks to major international flashpoint.\"\n  },\n  {\n   \"stage\": \"evidence\",\n   \"t_start\": 376,\n   \"t_end\": 418,\n   \"observed\": \"Detailed diplomatic proposals (1990s corridor proposals via Poland, 2001-2002 transit visa negotiations) and Polish refusal based on 1939 analogies.\",\n   \"interpretation\": \"Provides specific historical documentation of Russia's unsuccessful efforts to bypass Western border controls.\"\n  },\n  {\n   \"stage\": \"payoff\",\n   \"t_start\": 418,\n   \"t_end\": 450,\n   \"observed\": \"Modern consequences: economic special status, energy grid isolation in 2025, and redeployment of garrison forces to the Ukraine war.\",\n   \"interpretation\": \"Brings the historical trajectory up to contemporary security dilemmas.\"\n  }\n ],\n \"production\": {\n  \"editing_rhythm\": {\n   \"observed\": \"Cuts occur every 4 to 15 seconds, matching narrated topic transitions.\",\n   \"estimated_cuts_per_minute\": 6,\n   \"measured\": false,\n   \"counted_over\": \"300s to 450s\"\n  },\n  \"recurring_visual_devices\": [\n   {\n    \"device\": \"Top-left date / era pill tag (e.g., '1950s', '1965', '12 SEPTEMBER 1990', 'FEBRUARY 2025')\",\n    \"example_timestamps\": [\n     313,\n     324,\n     334,\n     342,\n     376,\n     401,\n     431,\n     442\n    ]\n   },\n   {\n    \"device\": \"Bottom citation / explanatory text box with Wikipedia / source attribution\",\n    \"example_timestamps\": [\n     324,\n     334,\n     366,\n     389,\n     418,\n     442\n    ]\n   },\n   {\n    \"device\": \"Animated dotted transit/corridor lines on custom geographic maps\",\n    \"example_timestamps\": [\n     313,\n     355,\n     379,\n     404\n    ]\n   }\n  ],\n  \"graphic_design_language\": {\n   \"observed\": \"Clean minimalist cartography with high-contrast color fills (red for Russian/Soviet entities, dark/slate blue for NATO/EU/Baltic states, green for Poland/Belarus where neutral or distinct) and stark black rectangular pill badges for metadata.\"\n  },\n  \"colour\": {\n   \"observed\": \"Deep marine blue sea, crimson red for Kaliningrad/Russia, muted slate blue for Lithuania/Baltic, green for Poland/Belarus, contrasting with white and yellow annotations.\"\n  },\n  \"typography\": {\n   \"observed\": \"Bold grotesque sans-serif typeface in all-caps for location markers and dates, with regular weight serif or sans-serif for lower citation banners.\"\n  },\n  \"visual_evidence_quality\": {\n   \"observed\": \"Combination of archival photography from Wikimedia Commons, scanned treaty documents, historical boundary maps, and customized vector map graphics.\",\n   \"interpretation\": \"Reinforces credibility through credited historical artifacts and accessible geographic diagrams.\"\n  },\n  \"techniques_worth_learning\": [\n   {\n    \"technique\": \"Superimposing a historical map (1930s East Prussia) to contextualize psychological resistance to modern corridor proposals\",\n    \"example_t\": 389,\n    \"interpretation\": \"Efficiently communicates historical memory's impact on contemporary geopolitics.\"\n   }\n  ]\n },\n \"ending\": null,\n \"specific_examples\": [\n  {\n   \"t\": 313,\n   \"claim\": \"Khrushchev offered Kaliningrad to Lithuania in the 1950s\",\n   \"evidence\": \"Map graphic displays 'OFFER REFUSED' with arrow towards Lithuanian SSR while narrator quotes Antanas Snie\u010dkus's rationale.\"\n  },\n  {\n   \"t\": 330,\n   \"claim\": \"K\u00f6nigsberg Castle was demolished on Brezhnev's order\",\n   \"evidence\": \"Photo showing the explosion and smoke destroying the castle ruins with caption '1965'.\"\n  },\n  {\n   \"t\": 379,\n   \"claim\": \"Russia proposed a corridor through Poland to Grodno in Belarus\",\n   \"evidence\": \"Schematic route arrow drawn between Kaliningrad and Grodno across Polish territory with '1994 - 1996' tag.\"\n  },\n  {\n   \"t\": 431,\n   \"claim\": \"The Baltic states disconnected their power grid from Russia in February 2025\",\n   \"evidence\": \"Map graphic with text 'FEBRUARY 2025' and 'GRID ISLANDED' identifying Kaliningrad's grid.\"\n  }\n ],\n \"limitations\": [\n  \"This segment contains only timestamps 300 to 450; full video context prior to 05:00 and after 07:30 is not analyzed.\",\n  \"Exact speaker identities are not listed on screen, though two distinct narrators are audible.\"\n ],\n \"confidence\": {\n  \"visual\": \"high\",\n  \"audio\": \"high\",\n  \"notes\": \"Every graphic label, map change, and narration line in the 300s-450s window was clearly observed.\"\n }\n}"
+  },
+  {
+   "seg": [
+    450,
+    590
+   ],
+   "model": "gemini-3.8-flash",
+   "finish_reason": "STOP",
+   "response_text": "{\n \"video\": {\n  \"title_as_shown\": \"NOT OBSERVED\",\n  \"duration_seconds_perceived\": 589,\n  \"language\": \"en\"\n },\n \"opening\": null,\n \"visual_timeline\": [\n  {\n   \"t_start\": 450,\n   \"t_end\": 456,\n   \"observed\": \"Still photograph of a harbor and shoreline with docked barge under stormy clouds in Kaliningrad. Text card at bottom and 'BEFORE 2022' tag in top left.\",\n   \"asset_type\": \"photo\",\n   \"motion\": \"static\",\n   \"motion_detail\": \"Static photo with subtle zoom or still hold; lower third text banner overlay.\",\n   \"on_screen_text\": \"BEFORE 2022\\nOver 12,000 dedicated land troops; substantial portions redeployed to the front lines in Ukraine.\\nWikipedia, 'Kaliningrad Oblast'\",\n   \"typography_colour\": \"white on black/semi-transparent background\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Provides context on Russian ground troop strength stationed in Kaliningrad prior to redeployment to Ukraine.\"\n  },\n  {\n   \"t_start\": 456,\n   \"t_end\": 470,\n   \"observed\": \"Photograph of an Iskander missile transporter erector launcher vehicle on an asphalt road during a parade rehearsal. Top-left badge displays '2018'.\",\n   \"asset_type\": \"photo\",\n   \"motion\": \"static\",\n   \"motion_detail\": \"Static photo display with animated lower text card.\",\n   \"on_screen_text\": \"2018\\nAn Iskander launcher. Iskander-M missiles were installed in the region in 2018.\\nWikipedia, 'Suwalki Gap'; photo: Wikimedia Commons\",\n   \"typography_colour\": \"white on black\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Illustrates Russian deployment of nuclear-capable Iskander-M missiles into the Kaliningrad exclave.\"\n  },\n  {\n   \"t_start\": 470,\n   \"t_end\": 481,\n   \"observed\": \"2D geopolitical map centered on the Baltic region, highlighting Kaliningrad in red, NATO/EU members in blue, and Belarus in dark red. A yellow arrow connects Kaliningrad to 'THE GAP', followed by a white arrow pointing north-west indicating 'SEA ROUTES'.\",\n   \"asset_type\": \"map\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Animated vector lines and text labels popping up over the Baltic Sea and border corridor.\",\n   \"on_screen_text\": \"KALININGRAD\\nTHE GAP\\nSEA ROUTES\\nSEA AND AIR ROUTES ARE THREATENED TOO\",\n   \"typography_colour\": \"white, yellow, red on dark blue/grey background\",\n   \"transition_in\": \"fade\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Demonstrates the strategic vulnerability of maritime and air routes around Kaliningrad and the Suwa\u0142ki Gap.\"\n  },\n  {\n   \"t_start\": 481,\n   \"t_end\": 494,\n   \"observed\": \"Map of Eastern Europe showing transit routes from Moscow through Belarus and Lithuania to Kaliningrad. A yellow line illustrates the rail transit route. Information card appears on upper left.\",\n   \"asset_type\": \"map\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Yellow route line draws from Moscow across Belarus and Lithuania into Kaliningrad.\",\n   \"on_screen_text\": \"2022\\nLITHUANIA (EU, NATO)\\nKALININGRAD\\nBELARUS\\nMOSCOW\\n~50% OF GOODS BY RAIL BLOCKED\\nFOOD, MEDICINE, PASSENGERS: EXEMPT\\nROUTE SCHEMATIC\",\n   \"typography_colour\": \"white, yellow\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Outlines the 2022 Lithuanian enforcement of EU sanctions on Russian rail transit to Kaliningrad.\"\n  },\n  {\n   \"t_start\": 494,\n   \"t_end\": 504,\n   \"observed\": \"Close-up map view of the Suwa\u0142ki Gap between Poland and Lithuania, bordered by Kaliningrad (red) and Belarus (dark red).\",\n   \"asset_type\": \"map\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Pan and zoom in towards Suwa\u0142ki corridor with text overlay sliding in.\",\n   \"on_screen_text\": \"SUWA\u0141KI\\nPOLAND\\nLITHUANIA\\n2 MAJOR ROADS, 1 RAIL LINE\",\n   \"typography_colour\": \"white on black\",\n   \"transition_in\": \"zoom transition\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Emphasizes the narrow infrastructure bottleneck linking the Baltic states to mainland NATO territory.\"\n  },\n  {\n   \"t_start\": 504,\n   \"t_end\": 533,\n   \"observed\": \"Wider regional map showing Poland, Lithuania, Latvia, Belarus, and Kaliningrad, tracing infrastructure links running from Warsaw through Vilnius to Riga across the Suwa\u0142ki Gap.\",\n   \"asset_type\": \"map\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Yellow transit line extends northwards linking Warsaw, Vilnius, and Riga; layered list of infrastructure projects animates on the left.\",\n   \"on_screen_text\": \"E67 VIA BALTICA ROAD (SCHEMATIC)\\nGAS LINK OPENS 1 MAY 2022\\nLITPOL LINK POWER LINE, 2015\\nRAIL BALTICA: UNDER CONSTRUCTION\\nWARSAW\\nTHE GAP\\nVILNIUS\\nRIGA\",\n   \"typography_colour\": \"white, yellow\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Details critical transportation, gas, power, and rail corridors passing through the narrow Suwa\u0142ki corridor.\"\n  },\n  {\n   \"t_start\": 533,\n   \"t_end\": 549,\n   \"observed\": \"Photograph of a convoy of US/NATO Stryker armored military vehicles lined up at a Polish border checkpoint marked 'Granica Pa\u0144stwa'.\",\n   \"asset_type\": \"photo\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Slow push-in zoom on the convoy at the border station.\",\n   \"on_screen_text\": \"NATO'S RESPONSE\\nGranica Pa\u0144stwa\\nGermany announced in June 2023 that it would increase its presence to 4,000 troops.\\nWikipedia, 'Suwa\u0142ki Gap'\",\n   \"typography_colour\": \"white on black\",\n   \"transition_in\": \"crossfade\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Highlights NATO troop reinforcements and deployment of rotational battle groups to the region.\"\n  },\n  {\n   \"t_start\": 549,\n   \"t_end\": 564,\n   \"observed\": \"Map of the Baltic region citing a 2016 RAND Corporation study. Animated arrows point westward from Russia towards Riga and Tallinn.\",\n   \"asset_type\": \"map\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"White and yellow arrows advance toward Tallinn and Riga from the Russian border.\",\n   \"on_screen_text\": \"RAND, 2016\\n36 TO 60 HOURS\\nUNTIL RUSSIAN TROOPS ENTER OR APPROACH RIGA AND TALLINN\\nARROWS SCHEMATIC\\nTALLINN\\nESTONIA\\nLATVIA\\nRIGA\\nLITHUANIA\",\n   \"typography_colour\": \"white, yellow on dark grey/blue/red map\",\n   \"transition_in\": \"crossfade\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"References war games finding that Russian forces could rapidly overpower the Baltic capitals under 2016 force posture.\"\n  },\n  {\n   \"t_start\": 564,\n   \"t_end\": 575,\n   \"observed\": \"Montage of Kaliningrad city and nature scenery: sunset over the Baltic sea with a vessel silhouette, night view of the illuminated K\u00f6nigsberg Cathedral over water, aerial drone shot of the Church of Queen Louise, and aerial drone shot of a sandy Baltic beach with fallen pine trees.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Sequence of scenic shots, panning and drone aerial tracking.\",\n   \"on_screen_text\": \"KALININGRAD\\nThe coronation city of the Prussian monarchy.\\nWikipedia, 'Kaliningrad'\",\n   \"typography_colour\": \"white on black\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"complementary\",\n   \"interpretation\": \"Provides geographic and historical imagery of Kaliningrad, contrasting Prussian history with current strategic significance.\"\n  },\n  {\n   \"t_start\": 575,\n   \"t_end\": 589,\n   \"observed\": \"Regional overview map of Central/Eastern Europe highlighting Kaliningrad in red with 'THE GAP' marked between Poland, Lithuania, and Belarus. Question box appears in top right corner.\",\n   \"asset_type\": \"map\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Static map frame with text banner card sliding into the top-right corner.\",\n   \"on_screen_text\": \"KALININGRAD\\nTHE GAP\\nWORRY MORE, OR LESS?\",\n   \"typography_colour\": \"white, red on dark map\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Final prompt encouraging viewer debate on the threat level posed by Kaliningrad and the Suwa\u0142ki Gap.\"\n  }\n ],\n \"audio_timeline\": [\n  {\n   \"t_start\": 450,\n   \"t_end\": 457,\n   \"narration_delivery\": \"Clear, deep British male narrator delivery.\",\n   \"music\": \"Low ambient synth drone.\",\n   \"sound_effects\": \"NOT OBSERVED\",\n   \"intensity_change\": \"steady\",\n   \"pause\": \"short pause between 455s and 457s\",\n   \"observed\": \"Spoken line: 'The 11th Army Corps, over 12,000 troops, much of it was redeployed to Ukraine.'\",\n   \"interpretation\": \"Sets up the shift in ground force balance due to the war in Ukraine.\"\n  },\n  {\n   \"t_start\": 457,\n   \"t_end\": 470,\n   \"narration_delivery\": \"Second male voice (neutral, measured documentary style).\",\n   \"music\": \"Suspenseful pulsating low synth bass.\",\n   \"sound_effects\": \"NOT OBSERVED\",\n   \"intensity_change\": \"steady\",\n   \"pause\": \"none\",\n   \"observed\": \"Spoken line: 'Iskander-M missiles, which can carry thermonuclear warheads, were installed in 2018. More followed in the late 2010s: Bastion-P and Oniks anti-ship missiles and S-400 air defence.'\",\n   \"interpretation\": \"Describes the potent missile deterrence and anti-access/area-denial (A2/AD) capabilities installed in Kaliningrad.\"\n  },\n  {\n   \"t_start\": 470,\n   \"t_end\": 481,\n   \"narration_delivery\": \"Second male narrator continues explanation.\",\n   \"music\": \"Rhythmic synth drone continues.\",\n   \"sound_effects\": \"Subtle digital whoosh on map label reveals.\",\n   \"intensity_change\": \"steady\",\n   \"pause\": \"none\",\n   \"observed\": \"Spoken line: 'That is why the gap worries NATO planners. Short-range rockets could reach supplies moving through it, and missiles in Kaliningrad threaten the sea and air routes as well.'\",\n   \"interpretation\": \"Outlines why NATO regards the corridor and exclave as critical strategic threats.\"\n  },\n  {\n   \"t_start\": 481,\n   \"t_end\": 494,\n   \"narration_delivery\": \"First narrator returns with firm British accent.\",\n   \"music\": \"Low electronic pulse.\",\n   \"sound_effects\": \"NOT OBSERVED\",\n   \"intensity_change\": \"steady\",\n   \"pause\": \"none\",\n   \"observed\": \"Spoken line: 'In 2022, Lithuania began enforcing EU sanctions, and about half of the goods going into Kaliningrad by rail were blocked. Food, medicine, and passenger travel were exempt.'\",\n   \"interpretation\": \"Details the transit dispute and sanctions compliance surrounding rail cargo.\"\n  },\n  {\n   \"t_start\": 494,\n   \"t_end\": 504,\n   \"narration_delivery\": \"Second narrator speaking in clear documentary tone.\",\n   \"music\": \"Tense ambient synth drone.\",\n   \"sound_effects\": \"NOT OBSERVED\",\n   \"intensity_change\": \"steady\",\n   \"pause\": \"none\",\n   \"observed\": \"Spoken line: 'Now look at the gap again. Its hills, lakes, and forests are crossed by only two major roads and one rail line linking Poland with Lithuania.'\",\n   \"interpretation\": \"Focuses attention on the terrain and physical infrastructure constraints of the corridor.\"\n  },\n  {\n   \"t_start\": 504,\n   \"t_end\": 533,\n   \"narration_delivery\": \"First narrator begins, cuts off at 514s, speaks text generation instruction out loud: 'Say in a firm, composed news voice in a natural British English accent.' and then restarts and completes the sentence smoothly.\",\n   \"music\": \"Subtle atmospheric background synth drone.\",\n   \"sound_effects\": \"NOT OBSERVED\",\n   \"intensity_change\": \"noticeable retake artifact in voice track\",\n   \"pause\": \"brief pause after prompt error\",\n   \"observed\": \"Spoken line: 'Through this strip run the Via Baltica road, a gas pipeline that opened on the 1st of May 2022, a power line opened in late 20... Say in a firm, composed news voice in a natural British English accent. Through this strip run the Via Baltica road, a gas pipeline that opened on the 1st of May 2022, a power line opened in late 2015, and the Rail Baltica railway, still under construction.'\",\n   \"interpretation\": \"An AI voice prompt was mistakenly retained in the audio edit before reading the full line.\"\n  },\n  {\n   \"t_start\": 533,\n   \"t_end\": 564,\n   \"narration_delivery\": \"First narrator continues in steady journalistic cadence.\",\n   \"music\": \"Sombre, brooding synth pad.\",\n   \"sound_effects\": \"NOT OBSERVED\",\n   \"intensity_change\": \"steady\",\n   \"pause\": \"pause between 549s and 550s\",\n   \"observed\": \"Spoken lines: 'NATO added forces. In spring 2022, about 1,600 troops from Germany, Czechia, Norway, and the Netherlands stood in Lithuania, and Germany later said it would raise its presence to 4,000. In 2016, the RAND Corporation ran simulations. With the NATO forces then available, an unexpected attack would have Russian troops enter or approach Riga and Tallinn within 36 to 60 hours.'\",\n   \"interpretation\": \"Outlines NATO deterrent reinforcements versus the stark findings of previous war gaming.\"\n  },\n  {\n   \"t_start\": 564,\n   \"t_end\": 589,\n   \"narration_delivery\": \"First narrator delivers historical reflection (564s-575s); second narrator poses final discussion questions and call to action (575s-589s).\",\n   \"music\": \"Warm, reflective synth progression fading gently.\",\n   \"sound_effects\": \"NOT OBSERVED\",\n   \"intensity_change\": \"decreasing toward conclusion\",\n   \"pause\": \"slight pause between rhetorical questions\",\n   \"observed\": \"Spoken lines: 'A city founded by crusading knights and crowned with Prussian kings, renamed after a Soviet official, now sits at the centre of NATO's planning. Some analysts say the gap is NATO's Achilles' heel. Others say it is overblown. Should Europe worry more about Kaliningrad, or less? Tell us what you think in the comments.'\",\n   \"interpretation\": \"Closes the video by summarizing the core debate and soliciting viewer engagement.\"\n  }\n ],\n \"story_structure\": [\n  {\n   \"stage\": \"evidence\",\n   \"t_start\": 450,\n   \"t_end\": 533,\n   \"observed\": \"Presentation of missile systems, transit blockades, and transport infrastructure in and around Kaliningrad and the Suwa\u0142ki Gap.\",\n   \"interpretation\": \"Builds the factual foundation for why the territory is strategically contested.\"\n  },\n  {\n   \"stage\": \"escalation\",\n   \"t_start\": 533,\n   \"t_end\": 564,\n   \"observed\": \"Discussion of NATO troop buildup in Lithuania and citation of the 2016 RAND simulation showing rapid vulnerability of Baltic capitals.\",\n   \"interpretation\": \"Shows the high stakes and worst-case war-game scenarios.\"\n  },\n  {\n   \"stage\": \"payoff\",\n   \"t_start\": 564,\n   \"t_end\": 575,\n   \"observed\": \"Visual montage of Kaliningrad's urban and natural landscape paired with a summary of its historical transformation from Prussian royal city to modern Russian military bastion.\",\n   \"interpretation\": \"Provides thematic synthesis linking past history to current military reality.\"\n  },\n  {\n   \"stage\": \"ending\",\n   \"t_start\": 575,\n   \"t_end\": 585,\n   \"observed\": \"Narrator poses the open question of whether Europe should worry more or less about the Suwa\u0142ki Gap and Kaliningrad.\",\n   \"interpretation\": \"Frames the conflicting strategic viewpoints for the audience.\"\n  },\n  {\n   \"stage\": \"cta\",\n   \"t_start\": 585,\n   \"t_end\": 589,\n   \"observed\": \"Spoken request to leave opinions in the comments while on-screen text asks 'WORRY MORE, OR LESS?'.\",\n   \"interpretation\": \"Standard audience engagement hook concluding the video.\"\n  }\n ],\n \"production\": {\n  \"editing_rhythm\": {\n   \"observed\": \"Paced documentary cutting alternating between informative motion graphic maps, archival photos, and drone footage.\",\n   \"estimated_cuts_per_minute\": 5,\n   \"measured\": false,\n   \"counted_over\": \"450s to 589s\"\n  },\n  \"recurring_visual_devices\": [\n   {\n    \"device\": \"Top-left date or topic context tag (e.g., 'BEFORE 2022', '2018', '2022', 'NATO'S RESPONSE', 'RAND, 2016', 'KALININGRAD')\",\n    \"example_timestamps\": [450, 456, 481, 533, 549, 564]\n   },\n   {\n    \"device\": \"Dark custom political maps with color-coded national blocs and schematic transit route overlays\",\n    \"example_timestamps\": [470, 481, 494, 504, 549, 575]\n   },\n   {\n    \"device\": \"Translucent dark lower-third info cards with Wikipedia / source citations\",\n    \"example_timestamps\": [450, 456, 533, 567]\n   }\n  ],\n  \"graphic_design_language\": {\n   \"observed\": \"Minimalist cartographic vectors; blue for NATO/EU, red for Kaliningrad, dark red for Belarus, green for Ukraine; clean sans-serif typography on black rectangular containers.\"\n  },\n  \"colour\": {\n   \"observed\": \"High contrast geopolitical map palette: navy blue, crimson red, forest green, with yellow schematic routing highlights.\"\n  },\n  \"typography\": {\n   \"observed\": \"Clean, bold sans-serif typeface (resembling DIN or Roboto Condense) set in all-caps for map annotations and title tags.\"\n  },\n  \"visual_evidence_quality\": {\n   \"observed\": \"Combination of licensed/Creative Commons high-resolution photography, drone b-roll, and custom vector map schematics.\",\n   \"interpretation\": \"Presents clear, easily digestible geospatial and military information to general audiences.\"\n  },\n  \"techniques_worth_learning\": [\n   {\n    \"technique\": \"Schematic transit line animation over simplified political maps to explain geographic chokepoints clearly.\",\n    \"example_t\": 504,\n    \"interpretation\": \"Effectively isolates critical infrastructure without visually cluttering the viewer with extraneous road networks.\"\n   }\n  ]\n },\n \"ending\": {\n  \"final_visual\": {\n   \"t\": 589,\n   \"observed\": \"Geopolitical map of Central and Eastern Europe with 'KALININGRAD', 'THE GAP', and a top-right card reading 'WORRY MORE, OR LESS?'.\"\n  },\n  \"final_spoken_line\": {\n   \"t\": 585,\n   \"quote\": \"Tell us what you think in the comments.\"\n  },\n  \"cta\": {\n   \"t\": 585,\n   \"observed\": \"Spoken invitation: 'Tell us what you think in the comments.'\"\n  }\n },\n \"specific_examples\": [\n  {\n   \"t\": 514,\n   \"claim\": \"AI voice prompt text read verbatim on track\",\n   \"evidence\": \"Narrator clearly reads: 'Say in a firm, composed news voice in a natural British English accent.' before re-reading the intended sentence.\"\n  },\n  {\n   \"t\": 549,\n   \"claim\": \"Reference to 2016 RAND war-game results\",\n   \"evidence\": \"On-screen graphic explicitly quotes: '36 TO 60 HOURS UNTIL RUSSIAN TROOPS ENTER OR APPROACH RIGA AND TALLINN'.\"\n  }\n ],\n \"limitations\": [\n  \"Audio contains an unedited vocal prompt retake at 08:34 (514s).\"\n ],\n \"confidence\": {\n  \"visual\": \"high\",\n  \"audio\": \"high\",\n  \"notes\": \"Segment covers the conclusion of the video from 450s to 589s.\"\n }\n}"
+  }
+ ]
+}
