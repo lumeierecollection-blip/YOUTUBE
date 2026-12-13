@@ -1,0 +1,98 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-49148170274-1",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "These two islands are three point eight kilometres apart, and twenty-one hours apart.",
+      "main_point": "Both islands in one frame, the gap between them drawn",
+      "visual_objective": "Both islands in one frame, the gap between them drawn",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "D2",
+        "D3"
+      ],
+      "start_s": 0,
+      "end_s": 6.566666666666666
+    },
+    {
+      "scene_id": "s2",
+      "narration": "Russia on the left, the United States on the right, the date line between.",
+      "main_point": "The date line drawn down the strait between Russia and the US",
+      "visual_objective": "The date line drawn down the strait between Russia and the US",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "D1",
+        "D3"
+      ],
+      "start_s": 6.566666666666666,
+      "end_s": 12.033333333333333
+    },
+    {
+      "scene_id": "s3",
+      "narration": "So people call them Tomorrow Island and Yesterday Island.",
+      "main_point": "Each island labelled with its nickname",
+      "visual_objective": "Each island labelled with its nickname",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "D4"
+      ],
+      "start_s": 12.033333333333333,
+      "end_s": 16.1
+    },
+    {
+      "scene_id": "s4",
+      "narration": "In the Cold War, this gap was the Ice Curtain.",
+      "main_point": "Close on the gap with the border line",
+      "visual_objective": "Close on the gap with the border line",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "D5"
+      ],
+      "start_s": 16.1,
+      "end_s": 19.933333333333334
+    },
+    {
+      "scene_id": "s5",
+      "narration": "In 1987, Lynne Cox swam across, and both Gorbachev and Reagan congratulated her.",
+      "main_point": "The crossing drawn from one island to the other",
+      "visual_objective": "The crossing drawn from one island to the other",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "D6"
+      ],
+      "start_s": 19.933333333333334,
+      "end_s": 26.266666666666666
+    },
+    {
+      "scene_id": "s6",
+      "narration": "Some winters, ice bridges the gap.",
+      "main_point": "Both islands, the gap filled with the ice-bridge label",
+      "visual_objective": "Both islands, the gap filled with the ice-bridge label",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "D8"
+      ],
+      "start_s": 26.266666666666666,
+      "end_s": 29.833333333333332
+    },
+    {
+      "scene_id": "s7",
+      "narration": "Would you make that swim?",
+      "main_point": "Pull back to the Bering Strait, then the question",
+      "visual_objective": "Pull back to the Bering Strait, then the question",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [],
+      "start_s": 29.833333333333332,
+      "end_s": 31.633333333333333
+    }
+  ]
+}
