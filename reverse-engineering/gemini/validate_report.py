@@ -10,8 +10,10 @@ a = r.get("analysis") or {}
 vt, at = a.get("visual_timeline") or [], a.get("audio_timeline") or []
 dur = known or (a.get("video") or {}).get("duration_seconds_perceived") or 0
 chk(bool(dur), f"duration {dur}")
-chk(len(vt) >= max(15, dur / 30), f"visual_timeline entries: {len(vt)} (>= max(15, duration/30) = {max(15, round(dur/30))})")
-chk(len(at) >= max(8, dur / 90), f"audio_timeline entries: {len(at)} (>= {max(8, round(dur/90))})")
+# Capped long videos: counts and token checks use the seconds actually analysed (report["analysed_windows"]).
+span = sum(b - a for a, b in (r.get("analysed_windows") or [])) or dur
+chk(len(vt) >= max(15, span / 30), f"visual_timeline entries: {len(vt)} (>= max(15, analysed/30) = {max(15, round(span/30))})")
+chk(len(at) >= max(8, span / 90), f"audio_timeline entries: {len(at)} (>= {max(8, round(span/90))})")
 ts = [x.get(k) for x in vt + at for k in ("t_start", "t_end") if isinstance(x.get(k), (int, float))]
 over = [t for t in ts if dur and t > dur + 3]
 chk(not over, f"timestamps beyond video end (+3s): {len(over)}")
@@ -28,6 +30,6 @@ chk(generic <= 0.1 * max(len(vt), 1), f"thin visual observations: {generic}")
 # Audio is part of the VIDEO input for YouTube URLs (docs: frames + audio by default; audio ~32 tokens/s). The API reports no separate AUDIO modality here,
 # so the token check is "VIDEO tokens >= 50/s" (frames alone are well under that), and audio is proven by content: see audio_corroboration in the review.
 vtok = r.get("usage_video_tokens") or sum(d.get("tokenCount", 0) for d in (r.get("usage") or {}).get("promptTokensDetails", []) if d.get("modality") == "VIDEO")
-chk(bool(dur) and vtok >= 50 * dur * 0.9, f"video-input tokens {vtok} vs duration {dur}s ({round(vtok/dur,1) if dur else 0}/s; >=45/s expected with audio)")
+chk(bool(span) and vtok >= 50 * span * 0.9, f"video-input tokens {vtok} vs analysed {span}s ({round(vtok/span,1) if span else 0}/s; >=45/s expected with audio)")
 print(json.dumps({"video_id": r.get("video_id"), "model": r.get("model"), "result": "FAIL" if f else "PASS", "failures": f, "checks": notes}, indent=1))
 sys.exit(1 if f else 0)

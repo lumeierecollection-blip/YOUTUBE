@@ -44,6 +44,16 @@ def call(model, url, res, key, seg=None):
     body = {"contents": [{"role": "user", "parts": [part, {"text": (HERE / "prompt.md").read_text(encoding="utf-8") + note}]}], "generationConfig": gc}
     return http("POST", f"{API}/models/{model}:generateContent", key, body)
 
+MAX_ANALYSE = 1200
+
+def watch_page_duration(vid):
+    """Reads lengthSeconds from the public watch page (metadata only, no media). None if YouTube does not serve it."""
+    try:
+        req = urllib.request.Request(f"https://www.youtube.com/watch?v={vid}", headers={"User-Agent": "Mozilla/5.0", "Accept-Language": "en"})
+        with urllib.request.urlopen(req, timeout=30) as r: m = re.search(r'"lengthSeconds":"(\d+)"', r.read().decode("utf-8", "replace"))
+        return int(m.group(1)) if m else None
+    except Exception: return None
+
 def parse(text):
     t = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
     return json.loads(t)
@@ -81,11 +91,20 @@ def run_one(v, models, force, out, seg_len):
     if rp.exists() and not force and json.loads(rp.read_text()).get("status") == "OK":
         print(f"[skip] {vid} already analysed"); return "SKIPPED"
     url = f"https://www.youtube.com/watch?v={vid}"; res = v.get("media_resolution", "default"); attempts = []
-    dur = v.get("known_duration_seconds")
+    dur = v.get("known_duration_seconds") or watch_page_duration(vid)
     segs = [None]
+    # Long videos: analyse the first `cap` seconds plus the last 150 s (so the ending and CTA are still seen).
+    # The gap in between is NOT analysed and is recorded in the report as `not_analysed`.
+    cap = int(v.get("max_analyse_seconds", MAX_ANALYSE))
+    windows = [(0, int(dur) + 1)] if dur else []
+    if dur and cap and dur > cap + 300: windows = [(0, cap), (int(dur) - 150, int(dur) + 1)]
     if seg_len and dur and dur > seg_len * 1.3:
-        n = -(-int(dur) // seg_len); segs = [(i * seg_len, min(int(dur) + 1, (i + 1) * seg_len), i == n - 1) for i in range(n)]
-    rec = {"video_id": vid, "url": url, "channel_key": v.get("channel_key"), "reference_channel": v.get("reference_channel"), "media_resolution": res,
+        segs = []
+        for wi, (a, b) in enumerate(windows):
+            n = -(-(b - a) // seg_len)
+            segs += [(a + i * seg_len, min(b, a + (i + 1) * seg_len), wi == len(windows) - 1 and i == n - 1) for i in range(n)]
+    rec = {"video_id": vid, "url": url, "channel_key": v.get("channel_key"), "reference_channel": v.get("reference_channel"), "role": v.get("role", "reference"), "media_resolution": res,
+           "duration_seconds": dur, "analysed_windows": windows, "not_analysed": [windows[0][1], windows[1][0]] if len(windows) > 1 else None,
            "segment_seconds": seg_len if segs[0] else None, "analysis_date": datetime.date.today().isoformat(),
            "label": "AI VIDEO+AUDIO ANALYSIS (Gemini); not human viewing or listening", "attempts": attempts, "status": "FAILED"}
     rawp.parent.mkdir(parents=True, exist_ok=True); rp.parent.mkdir(parents=True, exist_ok=True)
@@ -128,11 +147,13 @@ def main():
     print("generateContent models:", ", ".join(names))
     order = [m for m in req.get("models", []) if m in names] or [n for n in names if re.search(r"gemini-.*(flash|pro)", n) and not re.search(r"tts|image|embed|live|audio|lite|robotics|computer|learn", n)][:3]
     print("model order:", order)
-    results = {}
+    results = {}; t_start = time.time(); budget = int(os.environ.get("TIME_BUDGET_SECONDS", "5400"))
     for i, v in enumerate(req["videos"]):
+        if time.time() - t_start > budget:
+            results[v["video_id"]] = "DEFERRED"; continue   # picked up by the next run (done videos are skipped)
         results[v["video_id"]] = run_one(v, order, req.get("force", False), out, int(req.get("segment_seconds", 0)))
         if i < len(req["videos"]) - 1: time.sleep(int(req.get("pause_seconds", 20)))
     print(json.dumps(results, indent=1))
-    sys.exit(0 if all(r in ("OK", "SKIPPED", "BLOCKED") for r in results.values()) else 1)
+    sys.exit(0 if all(r in ("OK", "SKIPPED", "BLOCKED", "DEFERRED") for r in results.values()) else 1)
 
 if __name__ == "__main__": main()

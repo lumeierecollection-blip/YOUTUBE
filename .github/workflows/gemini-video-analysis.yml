@@ -19,7 +19,7 @@ concurrency:
 jobs:
   analyse:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
@@ -44,6 +44,8 @@ jobs:
           PY
           done
       - name: Analyse the requested videos
+        env:
+          TIME_BUDGET_SECONDS: "8400"
         run: |
           python3 -I reverse-engineering/gemini/analyze_video.py reverse-engineering/gemini/run-request.json docs/channel-studies/gemini-analysis
       - name: Validate every report against the quality gate

@@ -71,6 +71,17 @@ async function channelReport(slot) {
       const c = await get(`${AN}?${q}&metrics=audienceWatchRatio&dimensions=elapsedVideoTimeRatio`, token);
       const curve = (c.rows || []).map(([x, y]) => [x, y]);
       row.curve = curve;
+      // Discovery data (added 2026-12-13): where views come from, and thumbnail impressions/CTR if this API exposes them.
+      // Each is tried on its own; an unsupported metric is recorded as an error, never guessed.
+      try {
+        const t = await get(`${AN}?${q}&metrics=views,estimatedMinutesWatched&dimensions=insightTrafficSourceType&sort=-views`, token);
+        row.traffic_sources = (t.rows || []).map(([src, views, minutes]) => ({ source: src, views, minutes }));
+      } catch (e) { row.traffic_sources_error = String(e.message).slice(0, 160); }
+      try {
+        const im = await get(`${AN}?${q}&metrics=videoThumbnailImpressions,videoThumbnailImpressionsClickRate`, token);
+        const ir = im.rows?.[0];
+        if (ir) Object.assign(row, { impressions: ir[0], impressions_ctr: ir[1] });
+      } catch (e) { row.impressions_error = String(e.message).slice(0, 160); }
       row.diagnosis = diagnose(curve, row.duration_s);
       if (!row.diagnosis) row.note = "no curve yet: YouTube has too few views to report retention";
     } catch (e) { row.note = `analytics unavailable: ${String(e.message).slice(0, 160)}`; }
@@ -94,6 +105,8 @@ function markdown(reports) {
       L.push(`### ${v.title}`, `https://youtu.be/${v.id} · ${v.published} · ${v.privacy} · ${v.duration_s}s · ${v.views} views`);
       if (v.average_view_percentage != null) L.push(`Average viewed: ${v.average_view_percentage.toFixed(1)}% (${v.average_view_duration_s}s). Subscribers gained: ${v.subscribers_gained}.`);
       if (v.diagnosis) { const d = v.diagnosis; L.push(`Still watching: start ${pct(d.start)}, at 3s ${pct(d.at_3s)}, 25% ${pct(d.at_25)}, 50% ${pct(d.at_50)}, 75% ${pct(d.at_75)}, end ${pct(d.at_end)}.`, `Steepest single drop: ${pct(d.steepest_drop.lost)} at ${d.steepest_drop.at_s}s.`, "", "| Part | Seconds | Viewers lost | Lost per second |", "|---|---|---|---|", ...d.segments.map((s) => `| ${s.name}${s.name === d.weakest_segment ? " (weakest)" : ""} | ${s.from_s}-${s.to_s} | ${pct(s.lost)} | ${(s.lost_per_second * 100).toFixed(1)}% |`)); }
+      if (v.impressions != null) L.push(`Impressions: ${v.impressions}, click-through ${v.impressions_ctr}%.`);
+      if (v.traffic_sources?.length) L.push(`Traffic sources (views): ${v.traffic_sources.map((s) => `${s.source} ${s.views}`).join(", ")}.`);
       if (v.note) L.push(`Note: ${v.note}.`);
       L.push("");
     }
