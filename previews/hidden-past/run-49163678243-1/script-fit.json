@@ -1,0 +1,68 @@
+{
+  "measured_wpm": 151.1,
+  "voice": "gemini:Rasalgethi",
+  "sentences": [
+    {
+      "text": "Twenty-two pieces of Belgium sit inside the Netherlands.",
+      "scene": 0,
+      "claim_ids": [
+        "A1"
+      ]
+    },
+    {
+      "text": "Red is Belgium; the blue holes are Dutch.",
+      "scene": 1,
+      "claim_ids": [
+        "A1",
+        "A2"
+      ]
+    },
+    {
+      "text": "It comes from medieval land deals between the Lords of Breda and the Dukes of Brabant, fixed by a treaty in 1843.",
+      "scene": 2,
+      "claim_ids": [
+        "A3"
+      ]
+    },
+    {
+      "text": "In World War One, refugees sheltered here, out of German reach.",
+      "scene": 3,
+      "claim_ids": [
+        "A4"
+      ]
+    },
+    {
+      "text": "Today the border runs through some houses.",
+      "scene": 4,
+      "claim_ids": [
+        "A5"
+      ]
+    },
+    {
+      "text": "Diners once moved tables to stay open longer.",
+      "scene": 5,
+      "claim_ids": [
+        "A6"
+      ]
+    },
+    {
+      "text": "Which side would you pick?",
+      "scene": 7,
+      "claim_ids": [],
+      "allow_no_claim": true,
+      "editorial": "question to the viewer, not a factual claim"
+    }
+  ],
+  "words": 69,
+  "estimated_seconds": 31.6,
+  "inside_window": true,
+  "kept": [
+    "tables",
+    "hook",
+    "all",
+    "why",
+    "war",
+    "houses",
+    "cta"
+  ]
+}
