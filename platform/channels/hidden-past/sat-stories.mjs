@@ -16,6 +16,7 @@ const GEO_EU = JSON.parse(readFileSync(join(here, "../../../data/geo/phase-b/hp-
 const LOC_EU = JSON.parse(readFileSync(join(here, "../../../data/geo/phase-b/hp-locator-eu.json"), "utf8"));
 // Büsingen: geometry from scripts/phase-b/build-hp-geo-busingen.mjs.
 const GEO_BU = JSON.parse(readFileSync(join(here, "../../../data/geo/phase-b/hp-geo-busingen.json"), "utf8"));
+const GEO_JU = JSON.parse(readFileSync(join(here, "../../../data/geo/phase-b/hp-geo-jungholz.json"), "utf8"));
 
 // Overlay colours come from config/hp-geo-palette.json (the same family the long-form GeoMap uses: zone red, white guide lines).
 const LOC = JSON.parse(readFileSync(join(here, "../../../data/geo/phase-b/hp-locator.json"), "utf8"));
@@ -259,6 +260,61 @@ const BU_META = {
   tags: ["Büsingen", "Büsingen am Hochrhein", "exclave", "Germany", "Switzerland", "Schaffhausen", "1918 referendum", "border", "Hidden Past"],
 };
 
+// ---------------------------------------------------------------- Jungholz (Tyrol)
+// Same script order as Llívia and Büsingen (Point Roberts retention read): line 1 is the strange fact with its proof on screen, line 2 the consequence on the map,
+// line 3 the answer (1342), then one escalating fact per line. Geometry: scripts/phase-b/build-hp-geo-jungholz.mjs. The computed route crosses Wertach and Bad Hindelang (Germany);
+// the film says only that the road to the rest of Austria goes through Germany, which is the article's own claim (J1).
+const JU_SRC = { id: "wiki-jungholz", url: "https://en.wikipedia.org/wiki/Jungholz", api: "Jungholz" };
+const JU = GEO_JU.coords["Jungholz"], SUMMIT = GEO_JU.coords["Sorgschrofen"], SCHW = GEO_JU.coords["Schattwald"];
+const JU_ROUTE = GEO_JU.route.coords, JU_MID = JU_ROUTE[Math.floor(JU_ROUTE.length / 2)];
+const JU_CENTRE = [(JU[0] + SCHW[0]) / 2, (JU[1] + SCHW[1]) / 2];
+const ju = (id, text, ...m) => claim(JU_SRC, id, text, m);
+const JU_CLAIMS = [
+  ju("J1", "Jungholz is a pene-exclave of Austria, connected to the rest of Austria by a single point, so access is only possible via Germany.", "connected to the rest of Austria by a single point, access is only possible via Germany"),
+  ju("J2", "Jungholz forms a pene-exclave at the summit of the mountain Sorgschrofen (1,636 m).", "Jungholz forms a pene-exclave at the summit of the mountain Sorgschrofen (1,636 m, 5,367 ft)"),
+  ju("J3", "On 24 June 1342, Hermann Häselin, a farmer from Wertach in Germany, sold the area to Heinz Lochpyler, an Austrian taxman from nearby Tannheim.", "On 24 June 1342, Hermann Häselin, a farmer from Wertach in Germany, sold the area to Heinz Lochpyler, an Austrian taxman from nearby Tannheim"),
+  ju("J4", "Borders extend in four directions from the summit, a quadripoint where two Austrian and two German municipalities meet.", "There are thus borders extending in four directions from the summit, called a quadripoint", "Two Austrian (Tyrolean, Reutte) and two German (Bavarian, Oberallgäu) municipalities meet at that point"),
+  ju("J5", "Jungholz used the Deutsche Mark instead of the Austrian schilling until the euro in 2002.", "It also used the Deutsche Mark instead of the Austrian schilling as currency until being superseded by the Euro in 2002"),
+  ju("J6", "With fewer than 300 inhabitants, the village had three branches of Austrian banks until 2015, the highest bank density in Austria.", "Despite having fewer than 300 inhabitants, the village had three branches of Austrian banks until 2015, making Jungholz the municipality with the highest bank density in Austria"),
+  ju("J7", "Letters to Jungholz can be addressed with either a German or an Austrian postal code.", "Letters to Jungholz can be addressed with either a German or an Austrian postal code"),
+];
+const JU_SLOTS = [
+  { id: "hook", scene: 0, variants: [V("This Austrian village touches the rest of Austria at exactly one point: the top of a mountain.", ["J1", "J2"]), V("This Austrian village touches Austria at one single point.", ["J1"])] },
+  { id: "route", scene: 1, variants: [V("So every road out to the rest of Austria runs through Germany.", ["J1"]), V("Every road to Austria runs through Germany.", ["J1"])] },
+  { id: "payoff", scene: 2, variants: [V("In 1342, a farmer from Wertach in Germany sold this land to an Austrian taxman.", ["J3"]), V("In 1342, a German farmer sold it to an Austrian taxman.", ["J3"])] },
+  { id: "quad", scene: 3, optional: true, variants: [V("On that summit, four borders meet: two Austrian villages and two German ones.", ["J4"]), V("Four borders meet on that summit.", ["J4"])] },
+  { id: "mark", scene: 4, variants: [V("Until 2002 it used the German mark, not the Austrian schilling.", ["J5"]), V("It used the German mark until 2002.", ["J5"])] },
+  { id: "banks", scene: 5, variants: [V("Fewer than three hundred people, and three Austrian bank branches: the highest bank density in Austria.", ["J6"]), V("Under three hundred people, three bank branches.", ["J6"])] },
+  { id: "post", scene: 6, optional: true, variants: [V("Letters can carry a German or an Austrian postcode.", ["J7"])] },
+  { id: "cta", scene: 7, ...NR, variants: [V("Would you keep your money here?"), V("Would you bank here?")] },
+];
+const JU_DE = (lon, lat, t) => ({ k: "label", at: [lon, lat], text: "Germany", kind: "country", t });
+const JU_AT = (lon, lat, t) => ({ k: "label", at: [lon, lat], text: "Austria", kind: "country", t });
+const JU_FILLS = (o = 0.45) => [{ k: "fill", geo: "jungholz", color: C.zone, outline: C.guide, opacity: o, keep: true, t: 0.1 }, { k: "fill", geo: "schattwald", color: C.water, outline: C.guide, opacity: o * 0.6, keep: true, t: 0.2 }];
+const JU_SCENES = [
+  { kind: "hook", objective: "Close on the Sorgschrofen summit: Jungholz (red) and the rest of Austria (blue) touching at one point", background: "satellite imagery", cam: { at: SUMMIT, z: 13.6 }, tag: "Touches Austria at one point",
+    overlays: [...JU_FILLS(0.5), { k: "point", at: SUMMIT, color: C.route, pulse: true, t: 0.6 }, { k: "label", at: SUMMIT, text: "Sorgschrofen summit", kind: "place", dy: 40, t: 0.9 }] },
+  { kind: "route", objective: "Pull out; the computed road from Jungholz to Schattwald drawn through Germany", background: "satellite imagery", cam: { at: JU_CENTRE, z: 11.9 }, tag: "The road out runs through Germany",
+    overlays: [...JU_FILLS(0.4), { k: "line", geo: "jungholzRoute", color: C.route, width: 7, d: 2.4, t: 0.3, arrow: true }, { k: "label", at: JU, text: "Jungholz", kind: "zone", dy: -44, t: 0.3 }, { k: "label", at: SCHW, text: "Schattwald (Austria)", kind: "place", dy: 40, t: 1.2 }, JU_DE(JU_MID[0] - 0.03, JU_MID[1], 0.8)] },
+  { kind: "payoff", objective: "Jungholz filled, the 1342 sale as a figure", background: "satellite imagery", cam: { at: JU, z: 13.0 }, tag: "1342: sold by a farmer from Wertach",
+    overlays: [JU_FILLS(0.45)[0]], stat: { color: C.zone, t: 0.5, rows: [{ value: "1342", label: "sold to an Austrian taxman" }], source: "Source: Wikipedia, Jungholz" } },
+  { kind: "quad", objective: "The summit again: four municipalities around one point", background: "satellite imagery", cam: { at: SUMMIT, z: 14.2 }, tag: "Four borders meet on the summit",
+    overlays: [...JU_FILLS(0.45), { k: "point", at: SUMMIT, color: C.route, pulse: true, t: 0.3 }, { k: "label", at: [SUMMIT[0], SUMMIT[1] + 0.006], text: "Jungholz (AT)", kind: "zone", t: 0.5 }, { k: "label", at: [SUMMIT[0], SUMMIT[1] - 0.006], text: "Schattwald (AT)", kind: "place", t: 0.8 }, { k: "label", at: [SUMMIT[0] + 0.012, SUMMIT[1]], text: "Pfronten (DE)", kind: "place", t: 1.1 }, { k: "label", at: [SUMMIT[0] - 0.012, SUMMIT[1]], text: "Bad Hindelang (DE)", kind: "place", t: 1.4 }] },
+  { kind: "mark", objective: "Jungholz with the currency label", background: "satellite imagery", cam: { at: JU, z: 13.2 }, tag: "German mark, not Austrian schilling",
+    overlays: [JU_FILLS(0.4)[0], { k: "label", at: JU, text: "Deutsche Mark until 2002", kind: "zone", dy: -6, t: 0.5 }] },
+  { kind: "banks", objective: "The village close up with the bank figure", background: "satellite imagery", cam: { at: JU, z: 14.0 }, tag: "Austria's highest bank density",
+    overlays: [JU_FILLS(0.35)[0]], stat: { color: C.zone, t: 0.4, rows: [{ value: "3", label: "Austrian bank branches until 2015" }, { value: "<300", label: "inhabitants" }], source: "Source: Wikipedia, Jungholz" } },
+  { kind: "post", objective: "Jungholz with the two postcode label", background: "satellite imagery", cam: { at: JU, z: 13.4 }, tag: "Two countries' postcodes",
+    overlays: [JU_FILLS(0.4)[0], { k: "label", at: JU, text: "German or Austrian postcode", kind: "zone", dy: -6, t: 0.5 }] },
+  { kind: "close", objective: "Pull back to Jungholz between Germany and Austria, then the question", background: "satellite imagery", cam: { at: JU_CENTRE, z: 11.6 }, tag: "Would you keep your money here?",
+    overlays: [...JU_FILLS(0.4), JU_DE(JU[0] - 0.07, JU[1] + 0.02, 0.6), JU_AT(SCHW[0] + 0.03, SCHW[1] - 0.03, 0.8)] },
+];
+const JU_META = {
+  title: "This Austrian Village Touches Austria at Just One Point #Shorts",
+  description: "Jungholz in Tyrol is a pene-exclave of Austria: it is connected to the rest of Austria by a single point, the summit of the Sorgschrofen, so access is only possible via Germany. In 1342 a farmer from Wertach sold the area to an Austrian taxman from Tannheim. It used the Deutsche Mark until the euro, and with fewer than 300 inhabitants it had three Austrian bank branches until 2015.\n\nSource: https://en.wikipedia.org/wiki/Jungholz (secondary summary).\nImagery: Sentinel-2 cloudless by EOX (CC BY 4.0). Boundaries and route: © OpenStreetMap contributors (ODbL); the road shown is a computed route from Jungholz to Schattwald, about 14 km, through Wertach and Bad Hindelang in Germany. Locator outlines: Natural Earth (public domain); flags: Wikimedia Commons.\n\n#Shorts #geography #maps #HiddenPast",
+  tags: ["Jungholz", "pene-exclave", "Austria", "Germany", "Tyrol", "Sorgschrofen", "quadripoint", "border", "Hidden Past"],
+};
+
 // Locator inset content: which country, where in it, and the neighbour. Outlines and flags are fetched data (hp-locator.json), the marker is the article's own coordinate.
 const locator = (marker, place) => ({ countries: LOC.countries, flagData: LOC.flags, flags: ["United States", "Canada"], labels: [{ text: "United States", at: [-100, 39] }, { text: "Canada", at: [-100, 53] }], marker, place });
 
@@ -268,6 +324,7 @@ export const STORIES = {
   "northwest-angle": { topic: "The Northwest Angle: how a map error left part of Minnesota above the 49th parallel", sources: { wi: NWA_SRC }, claims: NWA_CLAIMS, slots: NWA_SLOTS, scenes: NWA_SCENES, meta: NWA_META, locator: locator(NW, "Northwest Angle, Minnesota"), sourceTag: "Wikipedia: the only place in the contiguous United States north of the 49th parallel, excluding surveying errors." },
   llivia: { topic: "Llívia: the Spanish town surrounded by France", sources: { wi: LL_SRC }, claims: LL_CLAIMS, slots: LL_SLOTS, scenes: LL_SCENES, meta: LL_META, locator: locatorEu(LL, "Llívia, Spain", ["Spain", "France"], { Spain: "home", France: "neighbor" }), sourceTag: "Source: Wikipedia, Llívia. Road shown: computed route to Puigcerdà, about 4 miles." },
   busingen: { topic: "Büsingen: the German village that voted to join Switzerland", sources: { wi: BU_SRC }, claims: BU_CLAIMS, slots: BU_SLOTS, scenes: BU_SCENES, meta: BU_META, locator: locatorEu(BU, "Büsingen, Germany", ["Germany", "Switzerland"], { Germany: "home", Switzerland: "neighbor" }, { bbox: [3.5, 44.5, 15.5, 54.5], labels: [{ text: "Germany", at: [10.3, 51.2] }, { text: "Switzerland", at: [8.2, 46.8] }] }), sourceTag: "Source: Wikipedia, Büsingen am Hochrhein. Road shown: computed route to Gailingen, about 3 miles." },
+  jungholz: { topic: "Jungholz: the Austrian village that touches Austria at one point", sources: { wi: JU_SRC }, claims: JU_CLAIMS, slots: JU_SLOTS, scenes: JU_SCENES, meta: JU_META, locator: locatorEu(JU, "Jungholz, Austria", ["Austria", "Germany"], { Austria: "home", Germany: "neighbor" }, { bbox: [5.5, 45.5, 17.5, 55], labels: [{ text: "Germany", at: [10.3, 51.2] }, { text: "Austria", at: [14.3, 47.5] }] }), sourceTag: "Source: Wikipedia, Jungholz. Road shown: computed route to Schattwald, about 14 km." },
   "point-roberts": { topic: "Point Roberts: the US town reached only through Canada", sources: { wi: PR_SRC }, claims: PR_CLAIMS, slots: PR_SLOTS, scenes: PR_SCENES, meta: PR_META, locator: locator(PRC, "Point Roberts, Washington"), sourceTag: "Source: Wikipedia, Point Roberts, Washington. Road shown: computed route, about 26 miles." },
 };
-export const GEO_PROPS = { ...GEO, busingen: GEO_BU.busingen, dorflingen: GEO_BU.dorflingen, stripRoute: GEO_BU.strip.route, llivia: GEO_EU.llivia, ur: GEO_EU.ur, bourgMadame: GEO_EU.bourgMadame, corridorRoute: GEO_EU.corridor.route, lakeRing: GEO.lake.geometry.coordinates[0], routeCoords: GEO.route.coords };
+export const GEO_PROPS = { ...GEO, busingen: GEO_BU.busingen, dorflingen: GEO_BU.dorflingen, stripRoute: GEO_BU.strip.route, jungholz: GEO_JU.jungholz, schattwald: GEO_JU.schattwald, jungholzRoute: GEO_JU.route.coords, llivia: GEO_EU.llivia, ur: GEO_EU.ur, bourgMadame: GEO_EU.bourgMadame, corridorRoute: GEO_EU.corridor.route, lakeRing: GEO.lake.geometry.coordinates[0], routeCoords: GEO.route.coords };

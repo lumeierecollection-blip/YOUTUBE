@@ -6,7 +6,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const UA = { "User-Agent": "HiddenPastPreview/1.0 (https://github.com/lumeierecollection-blip/YOUTUBE; evidence-led geography)" };
 const NE = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson";
 const WANT = ["Spain", "France", "Portugal", "Germany", "Switzerland", "Italy", "Austria", "Belgium", "Netherlands", "Luxembourg", "Slovenia", "Czechia", "Poland", "Denmark", "Croatia", "Hungary", "Slovakia", "Morocco", "Algeria", "Tunisia", "United Kingdom", "Ireland", "Bosnia and Herz.", "Serbia", "Lithuania", "Russia"];
-const FLAGS = { Spain: "Flag of Spain.svg", France: "Flag of France.svg", Germany: "Flag of Germany.svg", Switzerland: "Flag of Switzerland.svg", Italy: "Flag of Italy.svg" };
+const FLAGS = { Spain: "Flag of Spain.svg", France: "Flag of France.svg", Germany: "Flag of Germany.svg", Switzerland: "Flag of Switzerland.svg", Italy: "Flag of Italy.svg", Austria: "Flag of Austria.svg" };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const get = async (url) => { const r = await fetch(url, { headers: UA, redirect: "follow" }); if (!r.ok) throw new Error(`${url} -> ${r.status}`); return r; };
 const round = (c) => (typeof c[0] === "number" ? [Math.round(c[0] * 100) / 100, Math.round(c[1] * 100) / 100] : c.map(round));
