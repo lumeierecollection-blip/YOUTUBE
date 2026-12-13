@@ -20,6 +20,8 @@ const GEO_JU = JSON.parse(readFileSync(join(here, "../../../data/geo/phase-b/hp-
 const GEO_BA = JSON.parse(readFileSync(join(here, "../../../data/geo/phase-b/hp-geo-baarle.json"), "utf8"));
 const GEO_DI = JSON.parse(readFileSync(join(here, "../../../data/geo/phase-b/hp-geo-diomede.json"), "utf8"));
 const GEO_CA = JSON.parse(readFileSync(join(here, "../../../data/geo/phase-b/hp-geo-campione.json"), "utf8"));
+// Kleinwalsertal: geometry from scripts/phase-b/build-hp-geo-kleinwalsertal.mjs.
+const GEO_KW = JSON.parse(readFileSync(join(here, "../../../data/geo/phase-b/hp-geo-kleinwalsertal.json"), "utf8"));
 
 // Overlay colours come from config/hp-geo-palette.json (the same family the long-form GeoMap uses: zone red, white guide lines).
 const LOC = JSON.parse(readFileSync(join(here, "../../../data/geo/phase-b/hp-locator.json"), "utf8"));
@@ -483,6 +485,62 @@ const CA_META = {
   tags: ["Campione d'Italia", "enclave", "Italy", "Switzerland", "Ticino", "Lake Lugano", "border", "Hidden Past"],
 };
 
+// ---------------------------------------------------------------- Kleinwalsertal
+// Geometry: scripts/phase-b/build-hp-geo-kleinwalsertal.mjs. Kleinwalsertal is one municipality, Mittelberg (Bregenz district, Vorarlberg, Austria); the computed route
+// (Mittelberg to Oberstdorf, 17.2 km) is the only public road out, the article's own claim (K1/K2). Unlike Campione/Jungholz, the stronger hook here is not the road
+// itself but two later facts the article states plainly: the dropped German phone code (K4) and that Austrian police still cannot drive an arrested German national
+// out through Germany and use a police helicopter instead (K6) - that fact closes the escalation, ahead of the CTA.
+const KW_SRC = { id: "wiki-kleinwalsertal", url: "https://en.wikipedia.org/wiki/Kleinwalsertal", api: "Kleinwalsertal" };
+const MB = GEO_KW.coords["Mittelberg"], OB = GEO_KW.coords["Oberstdorf"], RZ = GEO_KW.coords["Riezlern"];
+const KW_BB = GEO_KW.mittelberg_bbox, KW_C = [(KW_BB[0] + KW_BB[2]) / 2, (KW_BB[1] + KW_BB[3]) / 2];
+const KW_WIDE = [(KW_C[0] + OB[0]) / 2, (KW_C[1] + OB[1]) / 2];
+const KW_ROUTE = GEO_KW.route.coords, KW_MID = KW_ROUTE[Math.floor(KW_ROUTE.length / 2)];
+const kw = (id, text, ...m) => claim(KW_SRC, id, text, m);
+const KW_CLAIMS = [
+  kw("K1", "Kleinwalsertal has no direct traffic connection to the rest of Vorarlberg and is accessible only via Oberstdorf, Germany, making it an Austrian \"practical exclave\" or \"pene-exclave\".", "the Kleinwalsertal has no direct traffic connection to the rest of Vorarlberg", "It is accessible only via Oberstdorf, Germany, to the north", "is an Austrian \"practical exclave\" or \"pene-exclave\""),
+  kw("K2", "It can only be reached via one public road, from the German town of Oberstdorf, and has no connection to the rest of the Austrian road network, making it a functional enclave.", "Kleinwalsertal can only be reached via one public road, the Kleinwalsertalstraße (L201), from the German-Bavarian Oberstdorf", "has no connection to the rest of the Austrian road network, making Kleinwalsertal a functional enclave"),
+  kw("K3", "From 1891 until 1995, Kleinwalsertal had a customs union with Germany, a free border, and used the German Mark as its currency.", "From 1891 until 1995, the Kleinwalsertal enjoyed a customs union with Germany, a free border, and used the German Mark as currency"),
+  kw("K4", "It still uses German postal codes alongside its Austrian ones, but the German telephone area code was discontinued in 2003, leaving only the Austrian one.", "The German postal codes (87567 Riezlern, 87568 Hirschegg, 87569 Mittelberg) were actually supposed to be abolished on December 31, 2006, but were retained after protests", "The German telephone area code 08329, on the other hand, was discontinued on July 1, 2003", "only the Austrian area code 05517"),
+  kw("K5", "Its VAT rate is based on Germany's, not the rest of Austria's, and an estimated six billion euros of German black money has been hidden there.", "the applicable rate for full VAT is 19% (rest of Austria 20%) and is therefore based on the rate applicable in Germany", "It is estimated that six billion euros of German black money was hidden in Kleinwalsertal"),
+  kw("K6", "Austrian police still cannot drive a German national arrested here out through Germany to face court; they are flown out by police helicopter instead.", "police in Austria are not allowed to bring German nationals arrested in Vorarlberg to court via Germany", "They are flown out with the police helicopter Libelle of the Ministry of the Interior (BMI)"),
+  kw("K7", "Its rescue service is operated by the Bavarian Red Cross, a German organisation.", "The rescue service is operated by the Bavarian Red Cross, Oberallgäu district association"),
+];
+const KW_SLOTS = [
+  { id: "hook", scene: 0, variants: [V("This Austrian valley has no road connecting it to the rest of Austria; the only way in or out is through Germany.", ["K1"]), V("This Austrian valley has no road to the rest of Austria at all.", ["K1"])] },
+  { id: "route", scene: 1, variants: [V("Its one public road runs north into the German town of Oberstdorf, with no connection to Austria's own road network.", ["K2"]), V("The only road out runs through Germany.", ["K2"])] },
+  { id: "history", scene: 2, variants: [V("From 1891 until 1995 it had a customs union with Germany and used the German Mark as its money.", ["K3"]), V("Until 1995 it used the German Mark, not Austrian money.", ["K3"])] },
+  { id: "post", scene: 3, optional: true, variants: [V("It still carries a German postcode too, though its German phone code was dropped in 2003.", ["K4"]), V("Letters still use a German postcode; the phone code was dropped in 2003.", ["K4"])] },
+  { id: "tax", scene: 4, variants: [V("Its sales tax matches Germany's rate, not Austria's, and an estimated six billion euros of German money has been hidden here.", ["K5"]), V("Its tax rate matches Germany's, and billions in German money has been hidden here.", ["K5"])] },
+  { id: "police", scene: 5, variants: [V("Austrian police still can't drive an arrested German national out through Germany, so they fly them out by helicopter instead.", ["K6"]), V("Police can't drive an arrested German out through Germany; they use a helicopter.", ["K6"])] },
+  { id: "services", scene: 6, optional: true, variants: [V("Even the ambulance service is German, run by the Bavarian Red Cross.", ["K7"])] },
+  { id: "cta", scene: 7, ...NR, variants: [V("So is this valley really in Austria, or is it Germany with an Austrian postcode?"), V("So which country is this valley really in?")] },
+];
+const KW_FILL = (o = 0.45) => ({ k: "fill", geo: "mittelberg", color: C.zone, outline: C.guide, opacity: o, keep: true, t: 0.1 });
+const KW_DE = (lon, lat, t) => ({ k: "label", at: [lon, lat], text: "Germany", kind: "country", t });
+const KW_SCENES = [
+  { kind: "hook", objective: "Kleinwalsertal filled red in its ring of mountains, Oberstdorf and the route out drawn to the north", background: "satellite imagery", cam: { at: KW_WIDE, z: 12.1 }, tag: "No road to the rest of Austria",
+    overlays: [KW_FILL(0.5), { k: "line", geo: "kleinwalsertalRoute", color: C.route, width: 7, d: 2.6, t: 0.6, arrow: true }, { k: "label", at: KW_C, text: "Kleinwalsertal (Austria)", kind: "zone", dy: -40, t: 0.4 }, { k: "label", at: OB, text: "Oberstdorf (Germany)", kind: "place", dy: -36, t: 1.6 }] },
+  { kind: "route", objective: "Pull out along the full computed road to Oberstdorf", background: "satellite imagery", cam: { at: KW_WIDE, z: 11.6 }, tag: "The only road out runs through Germany",
+    overlays: [KW_FILL(0.4), { k: "line", geo: "kleinwalsertalRoute", color: C.route, width: 7, d: 2.4, t: 0.3, arrow: true }, KW_DE(KW_MID[0] + 0.03, KW_MID[1] + 0.01, 0.9), { k: "label", at: RZ, text: "Riezlern", kind: "place", dy: 30, t: 1.3 }] },
+  { kind: "history", objective: "The valley with the 1891-1995 customs union as a figure", background: "satellite imagery", cam: { at: [MB[0], MB[1] + 0.006], z: 13.2 }, tag: "1891-1995: customs union with Germany",
+    overlays: [KW_FILL(0.4)], stat: { color: C.zone, t: 0.5, rows: [{ value: "1891-1995", label: "customs union with Germany; paid in German Mark" }], source: "Source: Wikipedia, Kleinwalsertal" } },
+  { kind: "post", objective: "The valley with the postcode and phone-code label", background: "satellite imagery", cam: { at: [MB[0], MB[1] + 0.006], z: 13.4 }, tag: "German postcode kept; phone code dropped 2003",
+    overlays: [KW_FILL(0.35), { k: "label", at: MB, text: "German postcode still used", kind: "zone", dy: 0, t: 0.5 }] },
+  { kind: "tax", objective: "The valley with the VAT and hidden-money figure", background: "satellite imagery", cam: { at: [MB[0], MB[1] + 0.006], z: 13.3 }, tag: "€6bn in hidden German money",
+    overlays: [KW_FILL(0.35)], stat: { color: C.zone, t: 0.4, rows: [{ value: "19%", label: "VAT, Germany's rate, not Austria's 20%" }, { value: "€6 BILLION", label: "estimated hidden German money" }], source: "Source: Wikipedia, Kleinwalsertal" } },
+  { kind: "police", objective: "The valley with the police-helicopter label", background: "satellite imagery", cam: { at: [MB[0], MB[1] + 0.006], z: 13.1 }, tag: "Arrested Germans are flown out",
+    overlays: [KW_FILL(0.4), { k: "label", at: MB, text: "Police fly suspects out by helicopter", kind: "zone", dy: -40, t: 0.5 }] },
+  { kind: "services", objective: "The valley with the ambulance-service label", background: "satellite imagery", cam: { at: [MB[0], MB[1] + 0.006], z: 13.3 }, tag: "Ambulances: Bavarian Red Cross",
+    overlays: [KW_FILL(0.35), { k: "label", at: MB, text: "Ambulance service: Bavarian Red Cross", kind: "zone", dy: 0, t: 0.5 }] },
+  { kind: "close", objective: "Pull back over the whole valley between Germany and Austria, then the question", background: "satellite imagery", cam: { at: KW_WIDE, z: 11.3 }, tag: "Is this really Austria?",
+    overlays: [KW_FILL(0.45), KW_DE(OB[0] + 0.02, OB[1] + 0.01, 0.6), { k: "label", at: [MB[0] - 0.05, MB[1] - 0.04], text: "Austria", kind: "country", t: 0.8 }] },
+];
+const KW_META = {
+  title: "This Austrian Valley Has No Road to the Rest of Austria #Shorts",
+  description: "Kleinwalsertal, in Vorarlberg, has no direct traffic connection to the rest of Austria: it is accessible only via Oberstdorf in Germany, making it an Austrian \"practical exclave\" or \"pene-exclave\". From 1891 to 1995 it had a customs union with Germany and used the German Mark; it still carries a German postcode, its VAT rate matches Germany's, and an estimated six billion euros of German black money has been hidden there. Austrian police still cannot drive a German national arrested here out through Germany to face court - they are flown out by police helicopter.\n\nSource: https://en.wikipedia.org/wiki/Kleinwalsertal (secondary summary).\nImagery: Sentinel-2 cloudless by EOX (CC BY 4.0). Boundaries and route: © OpenStreetMap contributors (ODbL); the road shown is a computed route from Mittelberg to Oberstdorf, about 17 km. Locator outlines: Natural Earth (public domain); flags: Wikimedia Commons.\n\n#Shorts #geography #maps #HiddenPast",
+  tags: ["Kleinwalsertal", "exclave", "pene-exclave", "Austria", "Germany", "Vorarlberg", "Oberstdorf", "border", "Hidden Past"],
+};
+
 // Locator inset content: which country, where in it, and the neighbour. Outlines and flags are fetched data (hp-locator.json), the marker is the article's own coordinate.
 const locator = (marker, place) => ({ countries: LOC.countries, flagData: LOC.flags, flags: ["United States", "Canada"], labels: [{ text: "United States", at: [-100, 39] }, { text: "Canada", at: [-100, 53] }], marker, place });
 
@@ -497,5 +555,6 @@ export const STORIES = {
   diomede: { topic: "The Diomede Islands: 3.8 km apart and 21 hours apart", sources: { wi: DI_SRC }, claims: DI_CLAIMS, slots: DI_SLOTS, scenes: DI_SCENES, meta: DI_META, locator: { countries: LOC_EU.countries, flagData: { ...LOC_EU.flags, "United States": LOC_EU.flags["United States of America"] }, bbox: [-180, 58, -150, 71.5], roles: { Russia: "home", "United States of America": "neighbor" }, flags: ["Russia", "United States"], labels: [{ text: "Russia", at: [-174.5, 67.3] }, { text: "Alaska", at: [-156, 65.2] }], marker: DI_MID, place: "Diomede Islands, Bering Strait" }, sourceTag: "Source: Wikipedia, Diomede Islands. Border line at 168°58'37\"W as the article gives it." },
   campione: { topic: "Campione d'Italia: the Italian town surrounded by Switzerland", sources: { wi: CA_SRC }, claims: CA_CLAIMS, slots: CA_SLOTS, scenes: CA_SCENES, meta: CA_META, locator: locatorEu(CA, "Campione d'Italia, Italy", ["Italy", "Switzerland"], { Italy: "home", Switzerland: "neighbor" }, { bbox: [3.5, 41.5, 15.5, 49.5], labels: [{ text: "Switzerland", at: [8.2, 47.1] }, { text: "Italy", at: [12.0, 43.6] }] }), sourceTag: "Source: Wikipedia, Campione d'Italia. Road shown: computed route to Lanzo d'Intelvi." },
   "point-roberts": { topic: "Point Roberts: the US town reached only through Canada", sources: { wi: PR_SRC }, claims: PR_CLAIMS, slots: PR_SLOTS, scenes: PR_SCENES, meta: PR_META, locator: locator(PRC, "Point Roberts, Washington"), sourceTag: "Source: Wikipedia, Point Roberts, Washington. Road shown: computed route, about 26 miles." },
+  kleinwalsertal: { topic: "Kleinwalsertal: the Austrian valley with no road to the rest of Austria", sources: { wi: KW_SRC }, claims: KW_CLAIMS, slots: KW_SLOTS, scenes: KW_SCENES, meta: KW_META, locator: locatorEu(MB, "Kleinwalsertal, Austria", ["Austria", "Germany"], { Austria: "home", Germany: "neighbor" }, { bbox: [5.5, 45.5, 17.5, 55], labels: [{ text: "Germany", at: [10.3, 51.2] }, { text: "Austria", at: [14.3, 47.5] }] }), sourceTag: "Source: Wikipedia, Kleinwalsertal. Road shown: computed route, Mittelberg to Oberstdorf, about 17 km." },
 };
-export const GEO_PROPS = { ...GEO, busingen: GEO_BU.busingen, dorflingen: GEO_BU.dorflingen, stripRoute: GEO_BU.strip.route, jungholz: GEO_JU.jungholz, schattwald: GEO_JU.schattwald, jungholzRoute: GEO_JU.route.coords, baarleBE: GEO_BA.belgianExclaves, baarleNL: GEO_BA.dutchCounterEnclaves, bigDiomede: GEO_DI.bigDiomede, littleDiomede: GEO_DI.littleDiomede, diomedeBorder: GEO_DI.border, campione: GEO_CA.campione, campioneRoute: GEO_CA.route.coords, llivia: GEO_EU.llivia, ur: GEO_EU.ur, bourgMadame: GEO_EU.bourgMadame, corridorRoute: GEO_EU.corridor.route, lakeRing: GEO.lake.geometry.coordinates[0], routeCoords: GEO.route.coords };
+export const GEO_PROPS = { ...GEO, busingen: GEO_BU.busingen, dorflingen: GEO_BU.dorflingen, stripRoute: GEO_BU.strip.route, jungholz: GEO_JU.jungholz, schattwald: GEO_JU.schattwald, jungholzRoute: GEO_JU.route.coords, baarleBE: GEO_BA.belgianExclaves, baarleNL: GEO_BA.dutchCounterEnclaves, bigDiomede: GEO_DI.bigDiomede, littleDiomede: GEO_DI.littleDiomede, diomedeBorder: GEO_DI.border, campione: GEO_CA.campione, campioneRoute: GEO_CA.route.coords, mittelberg: GEO_KW.mittelberg, kleinwalsertalRoute: GEO_KW.route.coords, llivia: GEO_EU.llivia, ur: GEO_EU.ur, bourgMadame: GEO_EU.bourgMadame, corridorRoute: GEO_EU.corridor.route, lakeRing: GEO.lake.geometry.coordinates[0], routeCoords: GEO.route.coords };
