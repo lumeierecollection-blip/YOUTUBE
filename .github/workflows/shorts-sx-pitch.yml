@@ -74,6 +74,11 @@ jobs:
         run: |
           npm ci --no-audit --no-fund || npm install --no-audit --no-fund
           cd src/skills/remotion-render && (npm ci --no-audit --no-fund || npm install --no-audit --no-fund)
+      # render-pitch.mjs makes a 1 s silent vo.mp3 before bundling (Root.jsx's directed-scene.jsx imports it statically, so
+      # webpack needs the file on disk even though this composition never plays it) - needs ffmpeg on PATH. Run 49164632304:
+      # every shard failed with "Module not found: Can't resolve './vo.mp3'" because ffmpeg was only installed in prep/join.
+      - name: ffmpeg
+        run: for t in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && break; sleep 15; done
       - uses: browser-actions/setup-chrome@v1
         with: { chrome-version: stable }
       - uses: actions/download-artifact@v4
