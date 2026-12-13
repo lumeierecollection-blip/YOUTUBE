@@ -282,10 +282,10 @@ const JU_CLAIMS = [
   ju("J7", "Letters to Jungholz can be addressed with either a German or an Austrian postal code.", "Letters to Jungholz can be addressed with either a German or an Austrian postal code"),
 ];
 const JU_SLOTS = [
-  { id: "hook", scene: 0, variants: [V("This Austrian village touches the rest of Austria at exactly one point: the top of a mountain.", ["J1", "J2"]), V("This Austrian village touches Austria at one single point.", ["J1"])] },
+  { id: "hook", scene: 0, variants: [V("This Austrian village touches the rest of Austria at exactly one point: the top of a mountain.", ["J1", "J2"]), V("This Austrian village touches Austria at one point: a mountaintop.", ["J1", "J2"])] },
   { id: "route", scene: 1, variants: [V("So every road out to the rest of Austria runs through Germany.", ["J1"]), V("Every road to Austria runs through Germany.", ["J1"])] },
   { id: "payoff", scene: 2, variants: [V("In 1342, a farmer from Wertach in Germany sold this land to an Austrian taxman.", ["J3"]), V("In 1342, a German farmer sold it to an Austrian taxman.", ["J3"])] },
-  { id: "quad", scene: 3, optional: true, variants: [V("On that summit, four borders meet: two Austrian villages and two German ones.", ["J4"]), V("Four borders meet on that summit.", ["J4"])] },
+  { id: "quad", scene: 3, optional: true, variants: [V("On that summit, four borders meet: two Austrian villages and two German ones.", ["J4"]), V("Four borders meet on that mountaintop.", ["J4"])] },
   { id: "mark", scene: 4, variants: [V("Until 2002 it used the German mark, not the Austrian schilling.", ["J5"]), V("It used the German mark until 2002.", ["J5"])] },
   { id: "banks", scene: 5, variants: [V("Fewer than three hundred people, and three Austrian bank branches: the highest bank density in Austria.", ["J6"]), V("Under three hundred people, three bank branches.", ["J6"])] },
   { id: "post", scene: 6, optional: true, variants: [V("Letters can carry a German or an Austrian postcode.", ["J7"])] },
@@ -297,8 +297,8 @@ const JU_FILLS = (o = 0.45) => [{ k: "fill", geo: "jungholz", color: C.zone, out
 const JU_SCENES = [
   { kind: "hook", objective: "Close on the Sorgschrofen summit: Jungholz (red) and the rest of Austria (blue) touching at one point", background: "satellite imagery", cam: { at: SUMMIT, z: 13.6 }, tag: "Touches Austria at one point",
     overlays: [...JU_FILLS(0.5), { k: "point", at: SUMMIT, color: C.route, pulse: true, t: 0.6 }, { k: "label", at: SUMMIT, text: "Sorgschrofen summit", kind: "place", dy: 40, t: 0.9 }] },
-  { kind: "route", objective: "Pull out; the computed road from Jungholz to Schattwald drawn through Germany", background: "satellite imagery", cam: { at: JU_CENTRE, z: 11.9 }, tag: "The road out runs through Germany",
-    overlays: [...JU_FILLS(0.4), { k: "line", geo: "jungholzRoute", color: C.route, width: 7, d: 2.4, t: 0.3, arrow: true }, { k: "label", at: JU, text: "Jungholz", kind: "zone", dy: -44, t: 0.3 }, { k: "label", at: SCHW, text: "Schattwald (Austria)", kind: "place", dy: 40, t: 1.2 }, JU_DE(JU_MID[0] - 0.03, JU_MID[1], 0.8)] },
+  { kind: "route", objective: "Pull out; the computed road from Jungholz to Schattwald drawn through Germany", background: "satellite imagery", cam: { at: [JU_CENTRE[0], JU_CENTRE[1] + 0.014], z: 11.9 }, tag: "The road out runs through Germany",
+    overlays: [...JU_FILLS(0.4), { k: "line", geo: "jungholzRoute", color: C.route, width: 7, d: 2.4, t: 0.3, arrow: true }, { k: "label", at: JU, text: "Jungholz", kind: "zone", dy: 44, t: 0.3 }, { k: "label", at: SCHW, text: "Schattwald (Austria)", kind: "place", dy: 40, t: 1.2 }, JU_DE(JU_MID[0] - 0.03, JU_MID[1], 0.8)] },
   { kind: "payoff", objective: "Jungholz filled, the 1342 sale as a figure", background: "satellite imagery", cam: { at: JU, z: 13.0 }, tag: "1342: sold by a farmer from Wertach",
     overlays: [JU_FILLS(0.45)[0]], stat: { color: C.zone, t: 0.5, rows: [{ value: "1342", label: "sold to an Austrian taxman" }], source: "Source: Wikipedia, Jungholz" } },
   { kind: "quad", objective: "The summit again: four municipalities around one point", background: "satellite imagery", cam: { at: SUMMIT, z: 14.2 }, tag: "Four borders meet on the summit",
@@ -308,9 +308,9 @@ const JU_SCENES = [
   { kind: "banks", objective: "The village close up with the bank figure", background: "satellite imagery", cam: { at: JU, z: 14.0 }, tag: "Austria's highest bank density",
     overlays: [JU_FILLS(0.35)[0]], stat: { color: C.zone, t: 0.4, rows: [{ value: "3", label: "Austrian bank branches until 2015" }, { value: "<300", label: "inhabitants" }], source: "Source: Wikipedia, Jungholz" } },
   { kind: "post", objective: "Jungholz with the two postcode label", background: "satellite imagery", cam: { at: JU, z: 13.4 }, tag: "Two countries' postcodes",
-    overlays: [JU_FILLS(0.4)[0], { k: "label", at: JU, text: "German or Austrian postcode", kind: "zone", dy: -6, t: 0.5 }] },
+    overlays: [JU_FILLS(0.4)[0], { k: "label", at: JU, text: "German or Austrian postcode", kind: "zone", dy: 70, t: 0.5 }] },
   { kind: "close", objective: "Pull back to Jungholz between Germany and Austria, then the question", background: "satellite imagery", cam: { at: JU_CENTRE, z: 11.6 }, tag: "Would you keep your money here?",
-    overlays: [...JU_FILLS(0.4), JU_DE(JU[0] - 0.07, JU[1] + 0.02, 0.6), JU_AT(SCHW[0] + 0.03, SCHW[1] - 0.03, 0.8)] },
+    overlays: [...JU_FILLS(0.4), JU_DE(JU[0] + 0.06, JU[1] + 0.035, 0.6), JU_AT(SCHW[0] + 0.03, SCHW[1] - 0.03, 0.8)] },
 ];
 const JU_META = {
   title: "This Austrian Village Touches Austria at Just One Point #Shorts",

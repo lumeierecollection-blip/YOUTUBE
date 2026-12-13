@@ -70,7 +70,8 @@ export function buildTimeline({ narration, sceneOfSentence, sceneMeta, tail = 0.
   const captions = [];
   let group = [];
   const flush = () => { if (group.length) { captions.push({ text: group.map((w) => w.text).join(" "), from: Math.round(group[0].start * FPS), to: Math.round(group.at(-1).end * FPS) + 3, words: group.map((w) => ({ text: w.text, from: Math.round(w.start * FPS) })) }); group = []; } };
-  words.forEach((w, i) => { group.push(w); const ends = /[.!?,;:]$/.test(w.text); const nextGap = words[i + 1] ? words[i + 1].start - w.end : 9; if (group.length >= maxWordsPerCaption || ends || nextGap > 0.35) flush(); });
+  // Aligned words often carry no punctuation, so a caption also breaks wherever the word's sentence index changes.
+  words.forEach((w, i) => { group.push(w); const ends = /[.!?,;:]$/.test(w.text) || (words[i + 1] && w.sentence !== undefined && words[i + 1].sentence !== w.sentence); const nextGap = words[i + 1] ? words[i + 1].start - w.end : 9; if (group.length >= maxWordsPerCaption || ends || nextGap > 0.35) flush(); });
   flush();
   for (let i = 0; i < captions.length - 1; i++) captions[i].to = Math.min(captions[i].to, captions[i + 1].from);
   return { scenes, captions, durationInFrames: total, duration_s: total / FPS };

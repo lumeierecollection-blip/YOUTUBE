@@ -1,5 +1,5 @@
 // Hidden Past satellite-map Short (reference 3wFAMwKi3O0): one continuous satellite camera, overlays drawn on real imagery. Same engine as vox-zim-preview.mjs (runFixedShort, fitScript).
-// One fetched Wikipedia page per story; every claim's text must be found in it or nothing renders. 25 to 40 seconds at the voice's own measured pace, never sped up.
+// One fetched Wikipedia page per story; every claim's text must be found in it or nothing renders. 25 to 35 seconds (Shorts cap set 2026-12-13; Jungholz run 49136944769 came out at 35.48 s) at the voice's own measured pace, never sped up.
 import { spawnSync } from "node:child_process";
 import { readFileSync, renameSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -53,13 +53,13 @@ export default async function satShortPreview({ key, runId, tools, story }) {
 
   // 2. Script: wording and optional lines that land inside 25 to 40 seconds at this voice's measured pace.
   const cal = await narrate({ text: CALIBRATION, edgeVoice: channel.voice.tts, outDir: tools.outDir, name: "calibration", style: STYLE });
-  const fitFor = (wpm) => { const fit = fitScript({ slots: S.slots, wpm, targetSeconds: 34, minSeconds: 29, maxSeconds: 37.5 }); return { fit, ...compactScenes({ scenes: S.scenes, sentences: fit.sentences }) }; };
+  const fitFor = (wpm) => { const fit = fitScript({ slots: S.slots, wpm, targetSeconds: 31.5, minSeconds: 27, maxSeconds: 34 }); return { fit, ...compactScenes({ scenes: S.scenes, sentences: fit.sentences }) }; };
   const first = fitFor(cal.wpm * 0.88);
   tools.write("script-fit.json", { measured_wpm: cal.wpm, voice: cal.engine, ...first.fit });
   console.log(`script fit: ${cal.wpm} wpm -> ${first.fit.words} words, about ${first.fit.estimated_seconds}s, ${first.sentences.length} beats`);
 
   const makeProps = async () => ({ geo: GEO_PROPS, credit: CREDIT, sourceTag: S.sourceTag, locator: S.locator, palette: PALETTE });
-  const spec = { topic: S.topic, claims, sources, sentences: first.sentences, scenes: first.scenes, compositionId: "HiddenPastSatShort", music: SOUND.music, sfxFor: SOUND.sfxFor, edgeVoice: channel.voice.tts, style: STYLE, metadata: { ...S.meta }, minSeconds: 25, maxSeconds: 40, refit: (wpm) => { const x = fitFor(wpm * 0.98); return { sentences: x.sentences, scenes: x.scenes }; }, makeProps };
+  const spec = { topic: S.topic, claims, sources, sentences: first.sentences, scenes: first.scenes, compositionId: "HiddenPastSatShort", music: SOUND.music, sfxFor: SOUND.sfxFor, edgeVoice: channel.voice.tts, style: STYLE, metadata: { ...S.meta }, minSeconds: 25, maxSeconds: 35, refit: (wpm) => { const x = fitFor(wpm * 0.98); return { sentences: x.sentences, scenes: x.scenes }; }, makeProps };
   const result = await runFixedShort({ key, runId, tools, spec });
 
   // The voice track is about -19 LUFS; a Short should sit near -14. Two-pass loudnorm on the audio only, video stream copied.
