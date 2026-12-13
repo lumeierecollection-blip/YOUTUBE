@@ -1,0 +1,59 @@
+{
+  "measured_wpm": 147.1,
+  "voice": "gemini:Rasalgethi",
+  "sentences": [
+    {
+      "text": "This Austrian valley has no road to the rest of Austria at all.",
+      "scene": 0,
+      "claim_ids": [
+        "K1"
+      ]
+    },
+    {
+      "text": "The only road out runs through Germany.",
+      "scene": 1,
+      "claim_ids": [
+        "K2"
+      ]
+    },
+    {
+      "text": "Until 1995 it used the German Mark, not Austrian money.",
+      "scene": 2,
+      "claim_ids": [
+        "K3"
+      ]
+    },
+    {
+      "text": "Its tax rate matches Germany's, and billions in German money has been hidden here.",
+      "scene": 4,
+      "claim_ids": [
+        "K5"
+      ]
+    },
+    {
+      "text": "Police can't drive an arrested German out through Germany; they use a helicopter.",
+      "scene": 5,
+      "claim_ids": [
+        "K6"
+      ]
+    },
+    {
+      "text": "So which country is this valley really in?",
+      "scene": 7,
+      "claim_ids": [],
+      "allow_no_claim": true,
+      "editorial": "question to the viewer, not a factual claim"
+    }
+  ],
+  "words": 65,
+  "estimated_seconds": 30.6,
+  "inside_window": true,
+  "kept": [
+    "hook",
+    "route",
+    "history",
+    "tax",
+    "police",
+    "cta"
+  ]
+}
