@@ -1,0 +1,53 @@
+{
+  "channel_id": "48",
+  "topic_slug": "sedgwick-1-72-billion-units-recalled-2026",
+  "format": "shorts",
+  "hook": "American product recalls hit 1.72 billion units in nine months.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "American product recalls hit 1.72 billion units in nine months.",
+      "b_roll": [],
+      "text_overlay": {
+        "text": "1.72 Billion Recalled Units"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "From January through September 2026, Sedgwick tracked 2,546 U.S. recall events. Volume rose from 2,418 events in the same nine-month 2025 period. Which sector pushed total U.S. recalls to 1.72 billion units?",
+      "b_roll": [],
+      "text_overlay": {
+        "text": "2,546 Total Recall Events"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "But medical device recall events didn't fall, jumping 5.5% through September 2026.",
+      "b_roll": [],
+      "text_overlay": {
+        "text": "+5.5% Device Recall Events"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Medical device recalls hit 997.25 million units in Q1 through Q3 2026. That surged from 159.15 million units in Q1 through Q3 2025. Logged device events reached 776 versus 726 in that 2025 period.",
+      "b_roll": [],
+      "text_overlay": {
+        "text": "997.25M Device Units Recalled"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Sedgwick logged 1.72 billion units with three months remaining.",
+      "b_roll": [],
+      "text_overlay": {
+        "text": "Annual Record Broken Early"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.sedgwick.com/press-release/u-s-recall-volume-tops-annual-record-in-just-nine-months",
+    "https://www.fdaweb.com/medical-device-recalls-up-again-drug-recalls-down",
+    "https://www.editusa.com/life/us-recalls-2026-medical-devices-sedgwick-recalled-products"
+  ]
+}
