@@ -17,6 +17,7 @@ const LOC_EU = JSON.parse(readFileSync(join(here, "../../../data/geo/phase-b/hp-
 // Büsingen: geometry from scripts/phase-b/build-hp-geo-busingen.mjs.
 const GEO_BU = JSON.parse(readFileSync(join(here, "../../../data/geo/phase-b/hp-geo-busingen.json"), "utf8"));
 const GEO_JU = JSON.parse(readFileSync(join(here, "../../../data/geo/phase-b/hp-geo-jungholz.json"), "utf8"));
+const GEO_BA = JSON.parse(readFileSync(join(here, "../../../data/geo/phase-b/hp-geo-baarle.json"), "utf8"));
 
 // Overlay colours come from config/hp-geo-palette.json (the same family the long-form GeoMap uses: zone red, white guide lines).
 const LOC = JSON.parse(readFileSync(join(here, "../../../data/geo/phase-b/hp-locator.json"), "utf8"));
@@ -315,6 +316,59 @@ const JU_META = {
   tags: ["Jungholz", "pene-exclave", "Austria", "Germany", "Tyrol", "Sorgschrofen", "quadripoint", "border", "Hidden Past"],
 };
 
+// ---------------------------------------------------------------- Baarle-Hertog / Baarle-Nassau
+// Geometry: scripts/phase-b/build-hp-geo-baarle.mjs. Its computed counts (22 Belgian parts inside Baarle-Nassau, 7 holes in them) equal the article's 22 and 7;
+// the narration quotes the article. Script order as for the other satellite Shorts: the strange fact with its proof first, then the answer, then escalation.
+const BA_SRC = { id: "wiki-baarle-hertog", url: "https://en.wikipedia.org/wiki/Baarle-Hertog", api: "Baarle-Hertog" };
+const BA_TOWN = GEO_BA.coords["Baarle-Hertog"];
+const BA_BIG = (() => { const p = [...GEO_BA.belgianExclaves.geometry.coordinates].sort((a, b) => b[0].length - a[0].length)[0][0]; return [p.reduce((s, q) => s + q[0], 0) / p.length, p.reduce((s, q) => s + q[1], 0) / p.length]; })();
+const BA_BB = GEO_BA.exclaves_bbox, BA_ALL = [(BA_BB[0] + BA_BB[2]) / 2, (BA_BB[1] + BA_BB[3]) / 2];
+const ba = (id, text, ...m) => claim(BA_SRC, id, text, m);
+const BA_CLAIMS = [
+  ba("A1", "There are 22 Belgian exclaves fully within the Netherlands.", "there are 22 Belgian exclaves fully within the Netherlands"),
+  ba("A2", "There are also seven Dutch enclaves within the Belgian exclaves.", "There are also seven Dutch enclaves within the Belgian exclaves"),
+  ba("A3", "The border results from medieval treaties, land-swaps and sales between the Lords of Breda and the Dukes of Brabant, clarified by the Treaty of Maastricht in 1843.", "a number of medieval treaties, agreements, land-swaps and sales between the Lords of Breda and the Dukes of Brabant", "the Treaty of Maastricht in 1843"),
+  ba("A4", "In the First World War the German army could not occupy these parts of Belgium without crossing the Netherlands, which the Dutch did not allow, so refugees could stay there safely.", "the Imperial German Army could not occupy these parts of Belgium without crossing the Netherlands, which the Dutch government did not allow", "these pieces of Belgium became a place where refugees could safely stay"),
+  ba("A5", "Some houses in the town are divided between the two countries.", "Some houses in the town of Baarle-Hertog/Baarle-Nassau are divided between the two countries"),
+  ba("A6", "When Dutch restaurants had to close earlier, customers at some restaurants on the border moved to a table on the Belgian side.", "restaurants in the Netherlands had to close earlier than those in Belgium", "customers had to move to a table on the Belgian side"),
+  ba("A7", "Many Dutch tourists come to Baarle-Hertog to buy fireworks for New Year, as Belgian fireworks laws are more lenient.", "Belgian laws controlling the sale of fireworks are more lenient than those of the Netherlands", "Many Dutch tourists come to Baarle-Hertog to buy fireworks to celebrate the New Year"),
+];
+const BA_SLOTS = [
+  { id: "hook", scene: 0, variants: [V("Twenty-two pieces of Belgium sit inside the Netherlands. And seven pieces of the Netherlands sit inside those.", ["A1", "A2"]), V("Twenty-two pieces of Belgium sit inside the Netherlands.", ["A1"])] },
+  { id: "all", scene: 1, variants: [V("Red is Belgium. Everything around it, and the blue holes inside it, is the Netherlands.", ["A1", "A2"]), V("Red is Belgium; the blue holes are Dutch.", ["A1", "A2"])] },
+  { id: "why", scene: 2, variants: [V("It comes from medieval land deals between the Lords of Breda and the Dukes of Brabant, fixed by a treaty in 1843.", ["A3"]), V("Medieval land deals, fixed by a treaty in 1843.", ["A3"])] },
+  { id: "war", scene: 3, variants: [V("In the First World War, the German army could not reach these bits of Belgium without crossing the Netherlands, so refugees sheltered here.", ["A4"]), V("In World War One, refugees sheltered here, out of German reach.", ["A4"])] },
+  { id: "houses", scene: 4, variants: [V("Today the border runs through some houses.", ["A5"])] },
+  { id: "tables", scene: 5, optional: true, variants: [V("When Dutch restaurants had to close earlier, diners just moved to a table on the Belgian side.", ["A6"]), V("Diners once moved tables to stay open longer.", ["A6"])] },
+  { id: "fireworks", scene: 6, optional: true, variants: [V("Dutch tourists still come here to buy Belgian fireworks for New Year.", ["A7"])] },
+  { id: "cta", scene: 7, ...NR, variants: [V("Which side of the table would you sit on?"), V("Which side would you pick?")] },
+];
+const BA_FILLS = (o = 0.5) => [{ k: "fill", geo: "baarleBE", color: C.zone, outline: C.guide, opacity: o, keep: true, t: 0.1 }, { k: "fill", geo: "baarleNL", color: C.water, outline: C.guide, opacity: Math.min(0.75, o + 0.2), keep: true, t: 0.4 }];
+const BA_LBL = (at, text, kind, t, dy = 0) => ({ k: "label", at, text, kind, t, dy });
+const BA_SCENES = [
+  { kind: "hook", objective: "Close on the largest Belgian exclave: red Belgium with blue Dutch holes inside it", background: "satellite imagery", cam: { at: BA_BIG, z: 14.4 }, tag: "Belgium inside the Netherlands",
+    overlays: [...BA_FILLS(0.5), BA_LBL(BA_BIG, "Belgium", "zone", 0.5, -40)] },
+  { kind: "all", objective: "Pull out to all 22 Belgian exclaves around Baarle", background: "satellite imagery", cam: { at: BA_ALL, z: 12.6 }, tag: "22 Belgian exclaves, 7 Dutch inside them",
+    overlays: [...BA_FILLS(0.5), BA_LBL([BA_BB[0] + 0.01, BA_BB[3] + 0.004], "Netherlands", "country", 0.8)] },
+  { kind: "why", objective: "The town centre with the treaty year", background: "satellite imagery", cam: { at: BA_TOWN, z: 14.0 }, tag: "Breda and Brabant land deals",
+    overlays: [...BA_FILLS(0.4)], stat: { color: C.zone, t: 0.5, rows: [{ value: "1843", label: "Treaty of Maastricht fixes the border" }], source: "Source: Wikipedia, Baarle-Hertog" } },
+  { kind: "war", objective: "Wide view of the exclaves with the First World War tag", background: "satellite imagery", cam: { at: BA_ALL, z: 12.9 }, tag: "1914-18: out of German reach",
+    overlays: [...BA_FILLS(0.45), BA_LBL(BA_BIG, "Refuge for Belgians", "zone", 0.6, -40)] },
+  { kind: "houses", objective: "Tight on the town centre where the border crosses buildings", background: "satellite imagery", cam: { at: BA_TOWN, z: 15.6 }, tag: "The border runs through houses",
+    overlays: [...BA_FILLS(0.35)] },
+  { kind: "tables", objective: "Town centre with the restaurant label", background: "satellite imagery", cam: { at: BA_TOWN, z: 15.2 }, tag: "Move one table, change country",
+    overlays: [...BA_FILLS(0.35), BA_LBL(BA_TOWN, "Belgian side stays open", "zone", 0.5, -40)] },
+  { kind: "fireworks", objective: "The exclaves again with the fireworks tag", background: "satellite imagery", cam: { at: BA_BIG, z: 13.6 }, tag: "Belgian fireworks, Dutch buyers",
+    overlays: [...BA_FILLS(0.4)] },
+  { kind: "close", objective: "Pull back to the whole patchwork, then the question", background: "satellite imagery", cam: { at: BA_ALL, z: 12.3 }, tag: "Which side would you sit on?",
+    overlays: [...BA_FILLS(0.45), BA_LBL([BA_ALL[0], BA_BB[1] - 0.012], "Belgium", "country", 0.6)] },
+];
+const BA_META = {
+  title: "22 Pieces of Belgium Are Stuck Inside the Netherlands #Shorts",
+  description: "Baarle-Hertog in Belgium is made up largely of small exclaves surrounded by the Netherlands: 22 Belgian exclaves lie fully within the Netherlands, and seven Dutch enclaves sit inside those Belgian exclaves. The border comes from medieval deals between the Lords of Breda and the Dukes of Brabant, clarified by the Treaty of Maastricht in 1843.\n\nSource: https://en.wikipedia.org/wiki/Baarle-Hertog (secondary summary).\nImagery: Sentinel-2 cloudless by EOX (CC BY 4.0). Boundaries: © OpenStreetMap contributors (ODbL); exclaves computed from the Baarle-Hertog and Baarle-Nassau municipal boundaries. Locator outlines: Natural Earth (public domain); flags: Wikimedia Commons.\n\n#Shorts #geography #maps #HiddenPast",
+  tags: ["Baarle-Hertog", "Baarle-Nassau", "enclave", "exclave", "Belgium", "Netherlands", "border", "Hidden Past"],
+};
+
 // Locator inset content: which country, where in it, and the neighbour. Outlines and flags are fetched data (hp-locator.json), the marker is the article's own coordinate.
 const locator = (marker, place) => ({ countries: LOC.countries, flagData: LOC.flags, flags: ["United States", "Canada"], labels: [{ text: "United States", at: [-100, 39] }, { text: "Canada", at: [-100, 53] }], marker, place });
 
@@ -325,6 +379,7 @@ export const STORIES = {
   llivia: { topic: "Llívia: the Spanish town surrounded by France", sources: { wi: LL_SRC }, claims: LL_CLAIMS, slots: LL_SLOTS, scenes: LL_SCENES, meta: LL_META, locator: locatorEu(LL, "Llívia, Spain", ["Spain", "France"], { Spain: "home", France: "neighbor" }), sourceTag: "Source: Wikipedia, Llívia. Road shown: computed route to Puigcerdà, about 4 miles." },
   busingen: { topic: "Büsingen: the German village that voted to join Switzerland", sources: { wi: BU_SRC }, claims: BU_CLAIMS, slots: BU_SLOTS, scenes: BU_SCENES, meta: BU_META, locator: locatorEu(BU, "Büsingen, Germany", ["Germany", "Switzerland"], { Germany: "home", Switzerland: "neighbor" }, { bbox: [3.5, 44.5, 15.5, 54.5], labels: [{ text: "Germany", at: [10.3, 51.2] }, { text: "Switzerland", at: [8.2, 46.8] }] }), sourceTag: "Source: Wikipedia, Büsingen am Hochrhein. Road shown: computed route to Gailingen, about 3 miles." },
   jungholz: { topic: "Jungholz: the Austrian village that touches Austria at one point", sources: { wi: JU_SRC }, claims: JU_CLAIMS, slots: JU_SLOTS, scenes: JU_SCENES, meta: JU_META, locator: locatorEu(JU, "Jungholz, Austria", ["Austria", "Germany"], { Austria: "home", Germany: "neighbor" }, { bbox: [5.5, 45.5, 17.5, 55], labels: [{ text: "Germany", at: [10.3, 51.2] }, { text: "Austria", at: [14.3, 47.5] }] }), sourceTag: "Source: Wikipedia, Jungholz. Road shown: computed route to Schattwald, about 14 km." },
+  baarle: { topic: "Baarle: 22 pieces of Belgium inside the Netherlands, and 7 Dutch pieces inside those", sources: { wi: BA_SRC }, claims: BA_CLAIMS, slots: BA_SLOTS, scenes: BA_SCENES, meta: BA_META, locator: locatorEu(BA_TOWN, "Baarle, Belgium and the Netherlands", ["Belgium", "Netherlands"], { Belgium: "home", Netherlands: "neighbor" }, { bbox: [1.5, 48.8, 9.5, 54.2], labels: [{ text: "Netherlands", at: [5.6, 52.6] }, { text: "Belgium", at: [4.6, 50.5] }] }), sourceTag: "Source: Wikipedia, Baarle-Hertog. Areas: OpenStreetMap municipal boundaries." },
   "point-roberts": { topic: "Point Roberts: the US town reached only through Canada", sources: { wi: PR_SRC }, claims: PR_CLAIMS, slots: PR_SLOTS, scenes: PR_SCENES, meta: PR_META, locator: locator(PRC, "Point Roberts, Washington"), sourceTag: "Source: Wikipedia, Point Roberts, Washington. Road shown: computed route, about 26 miles." },
 };
-export const GEO_PROPS = { ...GEO, busingen: GEO_BU.busingen, dorflingen: GEO_BU.dorflingen, stripRoute: GEO_BU.strip.route, jungholz: GEO_JU.jungholz, schattwald: GEO_JU.schattwald, jungholzRoute: GEO_JU.route.coords, llivia: GEO_EU.llivia, ur: GEO_EU.ur, bourgMadame: GEO_EU.bourgMadame, corridorRoute: GEO_EU.corridor.route, lakeRing: GEO.lake.geometry.coordinates[0], routeCoords: GEO.route.coords };
+export const GEO_PROPS = { ...GEO, busingen: GEO_BU.busingen, dorflingen: GEO_BU.dorflingen, stripRoute: GEO_BU.strip.route, jungholz: GEO_JU.jungholz, schattwald: GEO_JU.schattwald, jungholzRoute: GEO_JU.route.coords, baarleBE: GEO_BA.belgianExclaves, baarleNL: GEO_BA.dutchCounterEnclaves, llivia: GEO_EU.llivia, ur: GEO_EU.ur, bourgMadame: GEO_EU.bourgMadame, corridorRoute: GEO_EU.corridor.route, lakeRing: GEO.lake.geometry.coordinates[0], routeCoords: GEO.route.coords };
