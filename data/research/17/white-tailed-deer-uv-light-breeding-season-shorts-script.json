@@ -1,0 +1,86 @@
+{
+  "channel_id": "17",
+  "topic_slug": "white-tailed-deer-uv-light-breeding-season",
+  "format": "shorts",
+  "hook": "You won't believe that white-tailed deer actually glow under ultraviolet light during autumn breeding season.",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "0:00-0:05",
+      "voiceover": "You won't believe that white-tailed deer actually glow under ultraviolet light during autumn breeding season.",
+      "visual_cue": "Macro shot of white-tailed deer hide under dark field conditions revealing ultraviolet luminescence on anatomical glands.",
+      "sfx_cue": "Subtle atmospheric hum with soft UV pulse chime",
+      "b_roll": [
+        "White-tailed deer in natural forest environment",
+        "Ultraviolet light illumination on deer hide specimen"
+      ],
+      "text_overlay": {
+        "text": "White-Tailed Deer Photoluminescence"
+      },
+      "transition_out": "cut"
+    },
+    {
+      "id": "setup",
+      "timing": "0:05-0:18",
+      "voiceover": "Why did November 25, 2026 findings show this glow shifting across seasons?",
+      "visual_cue": "University laboratory setting with research document display showing anatomical diagrams of white-tailed deer scent glands.",
+      "sfx_cue": "Low ambient synth drone",
+      "b_roll": [
+        "University laboratory research equipment",
+        "Anatomical diagram of deer scent gland locations"
+      ],
+      "text_overlay": {
+        "text": "University of Georgia Study — Nov 25, 2026"
+      },
+      "transition_out": "whip_pan"
+    },
+    {
+      "id": "rehook",
+      "timing": "0:18-0:23",
+      "voiceover": "Yet University of Georgia scientists found white-tailed deer scent glands don't glow as brightly during winter.",
+      "visual_cue": "Split graphical view comparing bright autumn glow against dim winter luminescence readings.",
+      "sfx_cue": "Low pitch drop accent sound",
+      "b_roll": [
+        "Snow-covered winter forest landscape",
+        "Comparative spectral intensity measurement graphic"
+      ],
+      "text_overlay": {
+        "text": "Seasonal Intensity Shift"
+      },
+      "transition_out": "cut"
+    },
+    {
+      "id": "payoff",
+      "timing": "0:23-0:38",
+      "voiceover": "Biologist Gino J. D'Angelo found that fall breeding triggers peak photoluminescence. The November 25, 2026 study proved fall luminescence exceeds winter brightness.",
+      "visual_cue": "Close inspection view of deer scent gland illumination during peak autumn breeding season conditions.",
+      "sfx_cue": "Resonant swell resolving to clear acoustic chime",
+      "b_roll": [
+        "White-tailed deer buck in autumn woods",
+        "Spectroscopic measurement visualization of gland luminescence"
+      ],
+      "text_overlay": {
+        "text": "Peak Glow During Autumn Breeding Season"
+      },
+      "transition_out": "fade"
+    },
+    {
+      "id": "close",
+      "timing": "0:38-0:43",
+      "voiceover": "Scientific Reports documented this seasonal photoluminescence on November 25, 2026.",
+      "visual_cue": "Title view of Scientific Reports publication cover with University of Georgia attribution credit.",
+      "sfx_cue": "Clean lingering reverb tail",
+      "b_roll": [
+        "Scientific Reports publication masthead display"
+      ],
+      "text_overlay": {
+        "text": "Published in Scientific Reports"
+      },
+      "transition_out": "fade_to_black"
+    }
+  ],
+  "sources_used": [
+    "https://www.nature.com/articles/s41598-026-81780-8",
+    "https://news.uga.edu/glowing-deer"
+  ]
+}
