@@ -1,5 +1,5 @@
 {
-  "_run": 4,
+  "_run": 5,
   "models": [
     "gemini-3.8-flash",
     "gemini-3.5-flash",
@@ -8,6 +8,184 @@
   "force": false,
   "pause_seconds": 15,
   "videos": [
+    {
+      "video_id": "qJqqw1S8nHI",
+      "channel_key": "the-last-clause",
+      "reference_channel": "MOON (@Moon-Real)",
+      "role": "reference",
+      "known_duration_seconds": 1006,
+      "media_resolution": "default"
+    },
+    {
+      "video_id": "U_UoAZrOTNU",
+      "channel_key": "hidden-past",
+      "reference_channel": "RealLifeLore",
+      "role": "reference",
+      "known_duration_seconds": 1520,
+      "media_resolution": "default"
+    },
+    {
+      "video_id": "N8PZt_9_adI",
+      "channel_key": "rival-lines",
+      "reference_channel": "Football Made Simple",
+      "role": "reference",
+      "known_duration_seconds": 683,
+      "media_resolution": "default"
+    },
+    {
+      "video_id": "irXFtcohTco",
+      "channel_key": "ai-tested",
+      "reference_channel": "InsiderForce (Shorts)",
+      "role": "reference",
+      "media_resolution": "default"
+    },
+    {
+      "video_id": "YKGGUexEhUw",
+      "channel_key": "the-last-clause",
+      "reference_channel": "MOON (@Moon-Real)",
+      "role": "reference",
+      "known_duration_seconds": 970,
+      "media_resolution": "default"
+    },
+    {
+      "video_id": "3IVbe0xrRt8",
+      "channel_key": "hidden-past",
+      "reference_channel": "RealLifeLore",
+      "role": "reference",
+      "known_duration_seconds": 2466,
+      "media_resolution": "default"
+    },
+    {
+      "video_id": "KC2Vgjw282s",
+      "channel_key": "rival-lines",
+      "reference_channel": "Football Made Simple",
+      "role": "reference",
+      "known_duration_seconds": 535,
+      "media_resolution": "default"
+    },
+    {
+      "video_id": "0JZtdAtJiyk",
+      "channel_key": "ai-tested",
+      "reference_channel": "InsiderForce (Shorts)",
+      "role": "reference",
+      "media_resolution": "default"
+    },
+    {
+      "video_id": "uVlj_MhIxmc",
+      "channel_key": "the-last-clause",
+      "reference_channel": "MOON (@Moon-Real)",
+      "role": "reference",
+      "known_duration_seconds": 1059,
+      "media_resolution": "default"
+    },
+    {
+      "video_id": "FA-oEtccS_k",
+      "channel_key": "hidden-past",
+      "reference_channel": "RealLifeLore",
+      "role": "reference",
+      "known_duration_seconds": 2623,
+      "media_resolution": "default"
+    },
+    {
+      "video_id": "oZaPKaIVIA0",
+      "channel_key": "rival-lines",
+      "reference_channel": "Football Made Simple",
+      "role": "reference",
+      "media_resolution": "default"
+    },
+    {
+      "video_id": "1Aqhg0FVm-w",
+      "channel_key": "ai-tested",
+      "reference_channel": "AI Search",
+      "role": "reference",
+      "known_duration_seconds": 1641,
+      "media_resolution": "default"
+    },
+    {
+      "video_id": "Rfwa9J2NZKc",
+      "channel_key": "the-last-clause",
+      "reference_channel": "MOON (@Moon-Real)",
+      "role": "reference",
+      "known_duration_seconds": 1208,
+      "media_resolution": "default"
+    },
+    {
+      "video_id": "R60ZGwd3n9E",
+      "channel_key": "hidden-past",
+      "reference_channel": "RealLifeLore",
+      "role": "reference",
+      "known_duration_seconds": 3183,
+      "media_resolution": "default"
+    },
+    {
+      "video_id": "Dki5tjN0rDE",
+      "channel_key": "rival-lines",
+      "reference_channel": "Football Made Simple",
+      "role": "reference",
+      "media_resolution": "default"
+    },
+    {
+      "video_id": "cUeZMUGCxrw",
+      "channel_key": "ai-tested",
+      "reference_channel": "AI Search",
+      "role": "reference",
+      "known_duration_seconds": 1315,
+      "media_resolution": "default"
+    },
+    {
+      "video_id": "cHdp4iGjVUs",
+      "channel_key": "the-last-clause",
+      "reference_channel": "MOON (@Moon-Real)",
+      "role": "reference",
+      "known_duration_seconds": 1212,
+      "media_resolution": "default"
+    },
+    {
+      "video_id": "YN31DA3o2Qs",
+      "channel_key": "rival-lines",
+      "reference_channel": "The Football Realm",
+      "role": "reference",
+      "media_resolution": "default"
+    },
+    {
+      "video_id": "1exiUZncNnA",
+      "channel_key": "the-last-clause",
+      "reference_channel": "MOON (@Moon-Real)",
+      "role": "reference",
+      "known_duration_seconds": 1421,
+      "media_resolution": "default"
+    },
+    {
+      "video_id": "B264MXP1nDc",
+      "channel_key": "rival-lines",
+      "reference_channel": "Paper Pitch",
+      "role": "reference",
+      "media_resolution": "default"
+    },
+    {
+      "video_id": "uvNkdAggUGU",
+      "channel_key": "the-last-clause",
+      "reference_channel": "MOON (@Moon-Real)",
+      "role": "reference",
+      "known_duration_seconds": 1445,
+      "media_resolution": "default"
+    },
+    {
+      "video_id": "t7STD2ESmWg",
+      "channel_key": "the-last-clause",
+      "reference_channel": "MOON (@Moon-Real)",
+      "role": "reference",
+      "known_duration_seconds": 1962,
+      "media_resolution": "default"
+    },
+    {
+      "video_id": "uZOWRbixDPw",
+      "channel_key": "the-last-clause",
+      "reference_channel": "MOON (@Moon-Real)",
+      "role": "reference",
+      "known_duration_seconds": 3004,
+      "media_resolution": "default"
+    },
     {
       "video_id": "5Lq95IVXXnQ",
       "channel_key": "hidden-past",
@@ -142,184 +320,6 @@
       "reference_channel": "OURS (published)",
       "role": "ours",
       "known_duration_seconds": 31,
-      "media_resolution": "default"
-    },
-    {
-      "video_id": "qJqqw1S8nHI",
-      "channel_key": "the-last-clause",
-      "reference_channel": "MOON (@Moon-Real)",
-      "role": "reference",
-      "known_duration_seconds": 1006,
-      "media_resolution": "default"
-    },
-    {
-      "video_id": "YKGGUexEhUw",
-      "channel_key": "the-last-clause",
-      "reference_channel": "MOON (@Moon-Real)",
-      "role": "reference",
-      "known_duration_seconds": 970,
-      "media_resolution": "default"
-    },
-    {
-      "video_id": "uVlj_MhIxmc",
-      "channel_key": "the-last-clause",
-      "reference_channel": "MOON (@Moon-Real)",
-      "role": "reference",
-      "known_duration_seconds": 1059,
-      "media_resolution": "default"
-    },
-    {
-      "video_id": "Rfwa9J2NZKc",
-      "channel_key": "the-last-clause",
-      "reference_channel": "MOON (@Moon-Real)",
-      "role": "reference",
-      "known_duration_seconds": 1208,
-      "media_resolution": "default"
-    },
-    {
-      "video_id": "cHdp4iGjVUs",
-      "channel_key": "the-last-clause",
-      "reference_channel": "MOON (@Moon-Real)",
-      "role": "reference",
-      "known_duration_seconds": 1212,
-      "media_resolution": "default"
-    },
-    {
-      "video_id": "1exiUZncNnA",
-      "channel_key": "the-last-clause",
-      "reference_channel": "MOON (@Moon-Real)",
-      "role": "reference",
-      "known_duration_seconds": 1421,
-      "media_resolution": "default"
-    },
-    {
-      "video_id": "uvNkdAggUGU",
-      "channel_key": "the-last-clause",
-      "reference_channel": "MOON (@Moon-Real)",
-      "role": "reference",
-      "known_duration_seconds": 1445,
-      "media_resolution": "default"
-    },
-    {
-      "video_id": "t7STD2ESmWg",
-      "channel_key": "the-last-clause",
-      "reference_channel": "MOON (@Moon-Real)",
-      "role": "reference",
-      "known_duration_seconds": 1962,
-      "media_resolution": "default"
-    },
-    {
-      "video_id": "uZOWRbixDPw",
-      "channel_key": "the-last-clause",
-      "reference_channel": "MOON (@Moon-Real)",
-      "role": "reference",
-      "known_duration_seconds": 3004,
-      "media_resolution": "default"
-    },
-    {
-      "video_id": "U_UoAZrOTNU",
-      "channel_key": "hidden-past",
-      "reference_channel": "RealLifeLore",
-      "role": "reference",
-      "known_duration_seconds": 1520,
-      "media_resolution": "default"
-    },
-    {
-      "video_id": "3IVbe0xrRt8",
-      "channel_key": "hidden-past",
-      "reference_channel": "RealLifeLore",
-      "role": "reference",
-      "known_duration_seconds": 2466,
-      "media_resolution": "default"
-    },
-    {
-      "video_id": "FA-oEtccS_k",
-      "channel_key": "hidden-past",
-      "reference_channel": "RealLifeLore",
-      "role": "reference",
-      "known_duration_seconds": 2623,
-      "media_resolution": "default"
-    },
-    {
-      "video_id": "R60ZGwd3n9E",
-      "channel_key": "hidden-past",
-      "reference_channel": "RealLifeLore",
-      "role": "reference",
-      "known_duration_seconds": 3183,
-      "media_resolution": "default"
-    },
-    {
-      "video_id": "N8PZt_9_adI",
-      "channel_key": "rival-lines",
-      "reference_channel": "Football Made Simple",
-      "role": "reference",
-      "known_duration_seconds": 683,
-      "media_resolution": "default"
-    },
-    {
-      "video_id": "KC2Vgjw282s",
-      "channel_key": "rival-lines",
-      "reference_channel": "Football Made Simple",
-      "role": "reference",
-      "known_duration_seconds": 535,
-      "media_resolution": "default"
-    },
-    {
-      "video_id": "oZaPKaIVIA0",
-      "channel_key": "rival-lines",
-      "reference_channel": "Football Made Simple",
-      "role": "reference",
-      "media_resolution": "default"
-    },
-    {
-      "video_id": "Dki5tjN0rDE",
-      "channel_key": "rival-lines",
-      "reference_channel": "Football Made Simple",
-      "role": "reference",
-      "media_resolution": "default"
-    },
-    {
-      "video_id": "YN31DA3o2Qs",
-      "channel_key": "rival-lines",
-      "reference_channel": "The Football Realm",
-      "role": "reference",
-      "media_resolution": "default"
-    },
-    {
-      "video_id": "B264MXP1nDc",
-      "channel_key": "rival-lines",
-      "reference_channel": "Paper Pitch",
-      "role": "reference",
-      "media_resolution": "default"
-    },
-    {
-      "video_id": "irXFtcohTco",
-      "channel_key": "ai-tested",
-      "reference_channel": "InsiderForce (Shorts)",
-      "role": "reference",
-      "media_resolution": "default"
-    },
-    {
-      "video_id": "0JZtdAtJiyk",
-      "channel_key": "ai-tested",
-      "reference_channel": "InsiderForce (Shorts)",
-      "role": "reference",
-      "media_resolution": "default"
-    },
-    {
-      "video_id": "1Aqhg0FVm-w",
-      "channel_key": "ai-tested",
-      "reference_channel": "AI Search",
-      "role": "reference",
-      "known_duration_seconds": 1641,
-      "media_resolution": "default"
-    },
-    {
-      "video_id": "cUeZMUGCxrw",
-      "channel_key": "ai-tested",
-      "reference_channel": "AI Search",
-      "role": "reference",
-      "known_duration_seconds": 1315,
       "media_resolution": "default"
     }
   ],
