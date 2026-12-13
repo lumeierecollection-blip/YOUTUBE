@@ -1,0 +1,67 @@
+{
+  "measured_wpm": 157.1,
+  "voice": "gemini:Rasalgethi",
+  "sentences": [
+    {
+      "text": "This Italian town is less than a kilometre from the rest of Italy, but the road there runs more than fourteen kilometres through Switzerland.",
+      "scene": 0,
+      "claim_ids": [
+        "C2"
+      ]
+    },
+    {
+      "text": "It is completely surrounded by the Swiss canton of Ticino.",
+      "scene": 1,
+      "claim_ids": [
+        "C1"
+      ]
+    },
+    {
+      "text": "In 1848 it asked to join Switzerland, and was refused.",
+      "scene": 2,
+      "claim_ids": [
+        "C3"
+      ]
+    },
+    {
+      "text": "Mussolini added d'Italia to its name.",
+      "scene": 3,
+      "claim_ids": [
+        "C4"
+      ]
+    },
+    {
+      "text": "Salaries are paid in Swiss francs.",
+      "scene": 4,
+      "claim_ids": [
+        "C5"
+      ]
+    },
+    {
+      "text": "Its phones use Switzerland's code, except the town hall.",
+      "scene": 5,
+      "claim_ids": [
+        "C6"
+      ]
+    },
+    {
+      "text": "So which country is it really in?",
+      "scene": 7,
+      "claim_ids": [],
+      "allow_no_claim": true,
+      "editorial": "question to the viewer, not a factual claim"
+    }
+  ],
+  "words": 72,
+  "estimated_seconds": 31.7,
+  "inside_window": true,
+  "kept": [
+    "hook",
+    "around",
+    "payoff",
+    "name",
+    "francs",
+    "phone",
+    "cta"
+  ]
+}
