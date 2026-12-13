@@ -1,0 +1,51 @@
+name: audio-truth
+
+# Ground truth for the audio claims in the Gemini reports: does a file of OURS have anything under the narration?
+# For each listed git ref + path (our own uploaded MP4s kept on upload/* branches), it measures silence (ffmpeg silencedetect at -45 dB, 0.25 s)
+# and loudness range. A narration-only track has many silent gaps between sentences; a track with a continuous bed has almost none.
+# Measurement only: it does not say what the sound IS or whether it sounds good. No upload, no credentials.
+# Triggers only on claude/** when the request file changes: inert on main.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["reverse-engineering/audio-truth/request.json"]
+
+permissions:
+  contents: write
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: Measure each file
+        run: |
+          OUT=reverse-engineering/audio-truth/results.md; mkdir -p tmp
+          echo "# Audio truth ($(date -u +%F), run ${GITHUB_RUN_ID})" > $OUT
+          echo "" >> $OUT
+          echo "Silence = ffmpeg silencedetect at -45 dB lasting 0.25 s or more. Narration-only tracks show many gaps; a continuous bed shows almost none." >> $OUT
+          echo "" >> $OUT
+          echo "| name | ref:path | duration s | silent gaps | silent s | silent % | integrated LUFS | LRA |" >> $OUT
+          echo "|---|---|---|---|---|---|---|---|" >> $OUT
+          jq -c '.files[]' reverse-engineering/audio-truth/request.json | while read -r f; do
+            name=$(echo "$f" | jq -r .name); ref=$(echo "$f" | jq -r .ref); path=$(echo "$f" | jq -r .path)
+            git fetch -q --depth 1 origin "$ref" && git show "FETCH_HEAD:$path" > "tmp/$name.mp4" || { echo "| $name | $ref:$path | FETCH FAILED | | | | | |" >> $OUT; continue; }
+            dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "tmp/$name.mp4")
+            ffmpeg -hide_banner -nostats -i "tmp/$name.mp4" -vn -af silencedetect=noise=-45dB:d=0.25 -f null - 2> tmp/sd.txt || true
+            n=$(grep -c silence_duration tmp/sd.txt || true); tot=$(grep -o 'silence_duration: [0-9.]*' tmp/sd.txt | awk '{s+=$2} END {printf "%.2f", s+0}')
+            ffmpeg -hide_banner -nostats -i "tmp/$name.mp4" -vn -af ebur128 -f null - 2> tmp/lu.txt || true
+            I=$(grep -E '^\s+I:' tmp/lu.txt | tail -1 | awk '{print $2}'); LRA=$(grep -E '^\s+LRA:' tmp/lu.txt | tail -1 | awk '{print $2}')
+            pct=$(awk -v t="$tot" -v d="$dur" 'BEGIN {printf "%.1f", 100*t/d}')
+            echo "| $name | $ref:$path | $(printf %.1f $dur) | $n | $tot | $pct | $I | $LRA |" >> $OUT
+          done
+          cat $OUT >> $GITHUB_STEP_SUMMARY
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reverse-engineering/audio-truth/results.md
+          git diff --cached --quiet && exit 0
+          git commit -m "audio-truth: measured silence and loudness of our own files (run ${GITHUB_RUN_ID})"
+          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break || sleep 5; done

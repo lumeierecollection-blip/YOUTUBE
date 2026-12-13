@@ -12,8 +12,10 @@ dur = known or (a.get("video") or {}).get("duration_seconds_perceived") or 0
 chk(bool(dur), f"duration {dur}")
 # Capped long videos: counts and token checks use the seconds actually analysed (report["analysed_windows"]).
 span = sum(b - a for a, b in (r.get("analysed_windows") or [])) or dur
-chk(len(vt) >= max(15, span / 30), f"visual_timeline entries: {len(vt)} (>= max(15, analysed/30) = {max(15, round(span/30))})")
-chk(len(at) >= max(8, span / 90), f"audio_timeline entries: {len(at)} (>= {max(8, round(span/90))})")
+# Shorts (60 s or less): the long-form minimums (15 visual, 8 audio entries) are impossible for a 30 s video; use one visual entry per 8 s and 3 audio entries.
+vmin, amin = (max(4, span / 8), 3) if span <= 60 else (max(15, span / 30), max(8, span / 90))
+chk(len(vt) >= vmin, f"visual_timeline entries: {len(vt)} (>= {round(vmin)})")
+chk(len(at) >= amin, f"audio_timeline entries: {len(at)} (>= {round(amin)})")
 ts = [x.get(k) for x in vt + at for k in ("t_start", "t_end") if isinstance(x.get(k), (int, float))]
 over = [t for t in ts if dur and t > dur + 3]
 chk(not over, f"timestamps beyond video end (+3s): {len(over)}")
