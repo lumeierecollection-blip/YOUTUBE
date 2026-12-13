@@ -378,7 +378,9 @@ const BA_META = {
 // article's 3.8 km, which is the figure the narration uses. Script order: the strange fact first (near in space, far in time), the map proof, the answer, then escalation.
 const DI_SRC = { id: "wiki-diomede-islands", url: "https://en.wikipedia.org/wiki/Diomede_Islands", api: "Diomede Islands" };
 const DI_BIG = GEO_DI.coords["Big Diomede Island"], DI_LIT = GEO_DI.coords["Little Diomede Island"], DI_VIL = GEO_DI.coords["Diomede, Alaska"];
-const DI_MID = [(DI_BIG[0] + DI_LIT[0]) / 2, (DI_BIG[1] + DI_LIT[1]) / 2];
+// The portrait frame is narrow: below about z11.8 both islands fit side by side. Cameras sit slightly north of the gap so the islands land below the locator inset
+// (Diomede preview run 49148170274: at z12.3 to z13.4 both islands were cut at the frame edges and their labels clipped).
+const DI_MID = [(DI_BIG[0] + DI_LIT[0]) / 2, (DI_BIG[1] + DI_LIT[1]) / 2 + 0.012];
 const DI_GAP = GEO_DI.measured.gap_points;
 const di = (id, text, ...m) => claim(DI_SRC, id, text, m);
 const DI_CLAIMS = [
@@ -404,21 +406,21 @@ const DI_SLOTS = [
 const DI_FILLS = (o = 0.45) => [{ k: "fill", geo: "bigDiomede", color: C.zone, outline: C.guide, opacity: o, keep: true, t: 0.1 }, { k: "fill", geo: "littleDiomede", color: C.water, outline: C.guide, opacity: o, keep: true, t: 0.3 }];
 const DI_LINE = (t = 0.4) => ({ k: "line", geo: "diomedeBorder", color: C.route, width: 6, dash: [3, 2], d: 1.6, t, casing: false });
 const DI_SCENES = [
-  { kind: "hook", objective: "Both islands in one frame, the gap between them drawn", background: "satellite imagery", cam: { at: DI_MID, z: 12.6 }, tag: "3.8 km apart, 21 hours apart",
+  { kind: "hook", objective: "Both islands in one frame, the gap between them drawn", background: "satellite imagery", cam: { at: DI_MID, z: 11.6 }, tag: "3.8 km apart, 21 hours apart",
     overlays: [...DI_FILLS(0.4), { k: "line", coords: DI_GAP, color: C.guide, width: 5, d: 1.0, t: 0.6, casing: false }, { k: "label", at: [(DI_GAP[0][0] + DI_GAP[1][0]) / 2, (DI_GAP[0][1] + DI_GAP[1][1]) / 2], text: "3.8 km", kind: "place", dy: -36, t: 1.0 }] },
-  { kind: "line", objective: "The date line drawn down the strait between Russia and the US", background: "satellite imagery", cam: { at: DI_MID, z: 12.3 }, tag: "Russia | the date line | United States",
+  { kind: "line", objective: "The date line drawn down the strait between Russia and the US", background: "satellite imagery", cam: { at: DI_MID, z: 11.5 }, tag: "Russia | the date line | United States",
     overlays: [...DI_FILLS(0.45), DI_LINE(0.3), { k: "label", at: DI_BIG, text: "Russia", kind: "zone", dy: -6, t: 0.4 }, { k: "label", at: DI_LIT, text: "United States", kind: "place", dy: -6, t: 0.9 }] },
-  { kind: "names", objective: "Each island labelled with its nickname", background: "satellite imagery", cam: { at: DI_MID, z: 12.5 }, tag: "Tomorrow Island, Yesterday Island",
+  { kind: "names", objective: "Each island labelled with its nickname", background: "satellite imagery", cam: { at: DI_MID, z: 11.5 }, tag: "Tomorrow Island, Yesterday Island",
     overlays: [...DI_FILLS(0.45), DI_LINE(0.1), { k: "label", at: DI_BIG, text: "Tomorrow", kind: "zone", dy: -6, t: 0.3 }, { k: "label", at: DI_LIT, text: "Yesterday", kind: "place", dy: -6, t: 0.8 }] },
-  { kind: "curtain", objective: "Close on the gap with the border line", background: "satellite imagery", cam: { at: [(DI_GAP[0][0] + DI_GAP[1][0]) / 2, (DI_GAP[0][1] + DI_GAP[1][1]) / 2], z: 13.4 }, tag: "Cold War: the Ice Curtain",
+  { kind: "curtain", objective: "Close on the gap with the border line", background: "satellite imagery", cam: { at: [(DI_GAP[0][0] + DI_GAP[1][0]) / 2, (DI_GAP[0][1] + DI_GAP[1][1]) / 2], z: 12.2 }, tag: "Cold War: the Ice Curtain",
     overlays: [...DI_FILLS(0.4), DI_LINE(0.2), { k: "label", at: [GEO_DI.border[0][0], DI_MID[1] + 0.02], text: "USA | USSR", kind: "place", t: 0.7 }] },
-  { kind: "swim", objective: "The crossing drawn from one island to the other", background: "satellite imagery", cam: { at: DI_MID, z: 12.8 }, tag: "1987: swum across",
+  { kind: "swim", objective: "The crossing drawn from one island to the other", background: "satellite imagery", cam: { at: DI_MID, z: 11.7 }, tag: "1987: swum across",
     overlays: [...DI_FILLS(0.4), DI_LINE(0.1), { k: "line", coords: [DI_GAP[1], DI_GAP[0]], color: C.route, width: 7, d: 1.8, t: 0.4, arrow: true }], stat: { color: C.zone, t: 1.4, rows: [{ value: "1987", label: "Lynne Cox swims between the islands" }], source: "Source: Wikipedia, Diomede Islands" } },
-  { kind: "base", objective: "Close on Big Diomede with the military tag", background: "satellite imagery", cam: { at: DI_BIG, z: 13.2 }, tag: "Since 1948: soldiers only",
+  { kind: "base", objective: "Close on Big Diomede with the military tag", background: "satellite imagery", cam: { at: [DI_BIG[0], DI_BIG[1] + 0.01], z: 12.3 }, tag: "Since 1948: soldiers only",
     overlays: [DI_FILLS(0.45)[0], { k: "label", at: DI_BIG, text: "Military only", kind: "zone", dy: -6, t: 0.5 }] },
-  { kind: "ice", objective: "Both islands, the gap filled with the ice-bridge label", background: "satellite imagery", cam: { at: DI_MID, z: 12.4 }, tag: "Some winters: an ice bridge",
+  { kind: "ice", objective: "Both islands, the gap filled with the ice-bridge label", background: "satellite imagery", cam: { at: DI_MID, z: 11.6 }, tag: "Some winters: an ice bridge",
     overlays: [...DI_FILLS(0.4), { k: "line", coords: DI_GAP, color: C.guide, width: 12, d: 1.2, t: 0.3, casing: false }] },
-  { kind: "close", objective: "Pull back to the Bering Strait, then the question", background: "satellite imagery", cam: { at: DI_MID, z: 11.4 }, tag: "Would you swim it?",
+  { kind: "close", objective: "Pull back to the Bering Strait, then the question", background: "satellite imagery", cam: { at: [DI_MID[0] + 0.03, DI_MID[1] + 0.02], z: 10.9 }, tag: "Would you swim it?",
     overlays: [...DI_FILLS(0.45), DI_LINE(0.1), { k: "label", at: [DI_MID[0] - 0.25, DI_MID[1] + 0.08], text: "Russia", kind: "country", t: 0.6 }, { k: "label", at: [DI_MID[0] + 0.25, DI_MID[1] - 0.08], text: "Alaska (US)", kind: "country", t: 0.8 }] },
 ];
 const DI_META = {
