@@ -35,7 +35,10 @@ export default function build(T) {
     { i: 29, els: [
       { k: "card", img: R + "q-shoe.png", y: 240, w: 480, h: 220, t: T[35] },
       { k: "card", img: R + "q-espresso.png", y: 560, w: 480, h: 190, t: T[38] },
-      { k: "lines", lines: [{ y: 60, ...N, words: run(29, ["We", "tried", "two", "more", "invented", "products"]) }] },
+      { k: "lines", lines: [
+        { y: 40, ...N, words: run(29, ["We", "tried", "two", "more"]) },
+        { y: 110, ...N, words: run(33, ["invented", "products"]) },
+      ] },
     ] },
     { i: 41, grid: true, els: [
       { k: "cut", img: R + "x.svg", y: 150, w: 150, h: 150, t: T[41] },

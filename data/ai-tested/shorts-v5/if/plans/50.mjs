@@ -13,9 +13,9 @@ export default function build(T) {
     { i: 0, grid: true, els: [
       { k: "cut", img: R + "octicon-server.svg", y: 150, w: 160, h: 160, t: -0.5 },
       { k: "lines", lines: [
-        { y: 320, ...N, words: run(0, ["One", "free", "AI", "model", "agreed", "the", "solar", "system", "has"]) },
-        { y: 430, ...XL, words: [b(9, "NINE", XL)] },
-        { y: 520, ...N, words: run(10, ["planets"]) },
+        { y: 290, ...N, words: run(0, ["One", "free", "AI", "model"]) },
+        { y: 420, ...XL, words: [b(9, "NINE", XL)] },
+        { y: 510, ...N, words: run(10, ["planets"]) },
         { y: 650, ...BO, words: run(11, ["nine", "times", "out", "of"]) },
         { y: 740, ...XL, words: [b(15, "TEN", XL)] },
       ] },
@@ -53,17 +53,17 @@ export default function build(T) {
       ] },
     ] },
     { i: 46, grid: true, els: [
-      { k: "card", img: R + "models-held.png", y: 330, w: 540, h: 230, t: T[46] },
       { k: "lines", lines: [
         { y: 80, ...N, words: run(46, ["Three", "other", "free", "models"]) },
         { y: 160, ...BO, words: run(50, ["held", "at"]) },
         { y: 235, ...XL, words: [b(52, "eight", XL)] },
       ] },
+      { k: "card", img: R + "models-held.png", y: 490, w: 540, h: 230, t: T[46] },
     ] },
     { i: 53, els: [
       { k: "cut", img: R + "check.svg", y: 170, w: 150, h: 150, t: T[53] },
       { k: "count", y: 370, t: T[53], to: 27, dur: 0.9, sz: 180, suffix: "/27" },
-      { k: "lines", lines: [{ y: 650, ...N, words: run(62, ["Same", "question.", "Same", "false", "correction."]) }] },
+      { k: "lines", lines: [{ y: 650, ...N, words: run(62, ["Same", "question."]) }] },
     ] },
     { i: 67, grid: true, els: [
       { k: "cut", img: R + "x.svg", y: 170, w: 150, h: 150, t: T[67] },
