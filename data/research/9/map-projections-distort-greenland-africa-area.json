@@ -1,0 +1,77 @@
+{
+  "topic_slug": "map-projections-distort-greenland-africa-area",
+  "strongest_angle": "Examining how the Mercator projection distorts landmass sizes by exaggerating areas near the poles, comparing Greenland's actual 2.17 million square kilometers to Africa's 30.4 million square kilometers.",
+  "key_facts": [
+    {
+      "fact": "Greenland covers more than 836,000 square miles according to reporting by NPR published in January 2026.",
+      "source_url": "https://www.npr.org/2026/01/07/nx-s1-5668482/greenland-mercator-map-size-distortion",
+      "source_name": "NPR",
+      "confidence": "high"
+    },
+    {
+      "fact": "Africa has an area of about 30.4 million square kilometers, while Greenland has an area of about 2.17 million square kilometers as detailed on TrueSize.",
+      "source_url": "https://truesize.net/examples/mercator-projection-explained.html",
+      "source_name": "TrueSize",
+      "confidence": "high"
+    },
+    {
+      "fact": "The Mercator projection was first presented by Flemish geographer and mapmaker Gerardus Mercator in 1569 as recorded on Wikipedia.",
+      "source_url": "https://en.wikipedia.org/wiki/Mercator_projection",
+      "source_name": "Wikipedia",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Greenland area square miles",
+      "value": 836000,
+      "unit": "square miles",
+      "source_url": "https://www.npr.org/2026/01/07/nx-s1-5668482/greenland-mercator-map-size-distortion"
+    },
+    {
+      "label": "Africa area square kilometers",
+      "value": 30.4,
+      "unit": "million square kilometers",
+      "source_url": "https://truesize.net/examples/mercator-projection-explained.html"
+    },
+    {
+      "label": "Greenland area square kilometers",
+      "value": 2.17,
+      "unit": "million square kilometers",
+      "source_url": "https://truesize.net/examples/mercator-projection-explained.html"
+    },
+    {
+      "label": "Mercator presentation year",
+      "value": 1569,
+      "unit": "year",
+      "source_url": "https://en.wikipedia.org/wiki/Mercator_projection"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "Greenland",
+      "kind": "place"
+    },
+    {
+      "name": "Africa",
+      "kind": "place"
+    },
+    {
+      "name": "Democratic Republic of the Congo",
+      "kind": "place"
+    },
+    {
+      "name": "Gerardus Mercator",
+      "kind": "person"
+    },
+    {
+      "name": "NPR",
+      "kind": "organization"
+    },
+    {
+      "name": "Wikipedia",
+      "kind": "organization"
+    }
+  ],
+  "quotes": []
+}

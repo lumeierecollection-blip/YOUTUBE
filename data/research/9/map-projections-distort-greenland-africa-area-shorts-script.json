@@ -1,0 +1,67 @@
+{
+  "channel_id": "9",
+  "topic_slug": "map-projections-distort-greenland-africa-area",
+  "format": "shorts",
+  "hook": "The Mercator projection exaggerates landmass sizes near the poles, so Greenland doesn't equal Africa.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "The Mercator projection exaggerates landmass sizes near the poles, so Greenland doesn't equal Africa.",
+      "b_roll": [
+        "World map showing Mercator projection highlighting Greenland and Africa"
+      ],
+      "text_overlay": {
+        "text": "Map Size Illusion"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "In 1569 Flemish geographer Gerardus Mercator presented his map projection. NPR reported in January 2026 that Greenland covers 836,000 square miles. How big is Greenland next to Africa's 30.4 million square kilometers?",
+      "b_roll": [
+        "Historical portrait diagram of Gerardus Mercator from 1569",
+        "Graphic display of NPR reporting on Greenland's 836000 square miles area",
+        "Split map comparison between Greenland and the continent of Africa"
+      ],
+      "text_overlay": {
+        "text": "30.4M sq km vs 836K sq mi"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "But TrueSize shows Greenland's real area isn't bigger than 2.17 million square kilometers.",
+      "b_roll": [
+        "TrueSize digital map tool displaying Greenland's 2.17 million sq km boundary"
+      ],
+      "text_overlay": {
+        "text": "Actual Area: 2.17M sq km"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Africa measures 30.4 million square kilometers on TrueSize. Greenland measures only 2.17 million square kilometers in real geographic area.",
+      "b_roll": [
+        "Animation demonstrating poleward distortion on Mercator map grid",
+        "Outline of Africa displaying 30.4 million square kilometers measurement",
+        "Direct overlay comparing Greenland's 2.17 million sq km inside Africa"
+      ],
+      "text_overlay": {
+        "text": "Africa: 30.4M | Greenland: 2.17M"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Mercator's 1569 map projection still skews global landmass sizes.",
+      "b_roll": [
+        "Modern classroom globe turning next to flat 1569 Mercator map projection"
+      ],
+      "text_overlay": {
+        "text": "Map Distortion Since 1569"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.npr.org/2026/01/07/nx-s1-5668482/greenland-mercator-map-size-distortion",
+    "https://truesize.net/examples/mercator-projection-explained.html",
+    "https://en.wikipedia.org/wiki/Mercator_projection"
+  ]
+}
