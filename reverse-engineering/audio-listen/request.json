@@ -1,0 +1,7 @@
+{
+  "_why": "Owner: the Rival Lines pitch Short is too noisy and the voice starts too late. Measure it (and the published long-form for contrast) with the reference analyser.",
+  "files": [
+    { "id": "rl-pitch-clasicos-v1", "run": 49166981570, "artifact": "sxp-short-rival-lines-pitch-clasicos", "file": "short.mp4" },
+    { "id": "rl-halftime-published", "ref": "upload/short-rl-halftime", "path": "data/uploads/rl-halftime/episode.mp4" }
+  ]
+}

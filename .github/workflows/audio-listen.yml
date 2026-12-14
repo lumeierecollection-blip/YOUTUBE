@@ -1,0 +1,73 @@
+name: audio-listen
+
+# "Listen" to our own renders with the SAME measurement the Rival Lines reference audio library was built with
+# (channels/rival-lines/audio/asr.py = faster-whisper word timings; analyze.py = bed level in speech gaps, effect candidates, silences),
+# so our numbers sit next to the reference numbers in data/rival-lines/audio-library/audio-design-analysis.md.
+# It measures; it does not judge taste. Inputs: reverse-engineering/audio-listen/request.json, files from run artifacts or git refs.
+# Triggers only on claude/** when the request file changes: inert on main. No upload, no credentials beyond reading artifacts.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["reverse-engineering/audio-listen/request.json"]
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q faster-whisper librosa numpy
+      - name: Fetch each file and extract audio
+        run: |
+          W=$RUNNER_TEMP/work; mkdir -p $W
+          jq -c '.files[]' reverse-engineering/audio-listen/request.json | while read -r f; do
+            id=$(echo "$f" | jq -r .id); mkdir -p $W/$id; src=$W/$id/src.mp4
+            if [ "$(echo "$f" | jq -r '.run // empty')" != "" ]; then
+              gh run download "$(echo "$f" | jq -r .run)" -n "$(echo "$f" | jq -r .artifact)" -D $W/$id/dl -R "$GITHUB_REPOSITORY"
+              cp "$(find $W/$id/dl -name "$(echo "$f" | jq -r .file)" | head -1)" $src
+            else
+              git fetch -q --depth 1 origin "$(echo "$f" | jq -r .ref)" && git show "FETCH_HEAD:$(echo "$f" | jq -r .path)" > $src
+            fi
+            ffmpeg -v error -y -i $src -vn -ac 1 -ar 22050 $W/$id/audio.wav
+          done
+      - name: Word timings (asr.py) and signal analysis (analyze.py)
+        run: |
+          python channels/rival-lines/audio/asr.py $RUNNER_TEMP/work
+          python channels/rival-lines/audio/analyze.py $RUNNER_TEMP/work
+      - name: Report next to the reference targets
+        run: |
+          python - <<'PY'
+          import json, os, statistics as st
+          W = os.path.join(os.environ["RUNNER_TEMP"], "work"); req = json.load(open("reverse-engineering/audio-listen/request.json"))
+          L = ["# Audio listen report", "", f"Run {os.environ['GITHUB_RUN_ID']}. Same analyser as the reference audio library (asr.py + analyze.py). Measured, not judged by ear.", "",
+               "Reference targets (data/rival-lines/audio-library/audio-design-analysis.md): Football Made Simple first word 0:00.0, speech ~84% of runtime, bed about -12 dB under the voice, impacts ~0.6/min, whooshes ~0.9/min. Paper Pitch bed about -14 dB.", "",
+               "| id | duration s | first speech s | speech % | bed vs voice dB (median) | music sections | impacts/min | whooshes/min | clicks/min | silences |", "|---|---|---|---|---|---|---|---|---|---|"]
+          for f in req["files"]:
+              p = os.path.join(W, f["id"], "analysis.json")
+              if not os.path.exists(p): L.append(f"| {f['id']} | NO ANALYSIS | | | | | | | | |"); continue
+              a = json.load(open(p)); m = a["duration"] / 60
+              bv = [s["bed_vs_voice_db"] for s in a["music_sections"] if s.get("bed_vs_voice_db") is not None]
+              n = lambda k: sum(1 for e in a["events"] if e["kind"] == k)
+              L.append(f"| {f['id']} | {a['duration']} | {a['first_speech_s']} | {round(100*a['speech_fraction'])} | {round(st.median(bv),1) if bv else 'n/a'} | {sum(1 for s in a['music_sections'] if s['music_likely'])} of {len(a['music_sections'])} | {round(n('impact')/m,1)} | {round(n('whoosh')/m,1)} | {round(n('click_like')/m,1)} | {n('silence')} |")
+          os.makedirs("reverse-engineering/audio-listen", exist_ok=True)
+          open("reverse-engineering/audio-listen/REPORT.md", "w").write("\n".join(L) + "\n")
+          for f in req["files"]:
+              p = os.path.join(W, f["id"], "analysis.json")
+              if os.path.exists(p): json.dump(json.load(open(p)), open(f"reverse-engineering/audio-listen/{f['id']}.analysis.json", "w"), indent=1)
+          print("\n".join(L))
+          PY
+          cat reverse-engineering/audio-listen/REPORT.md >> $GITHUB_STEP_SUMMARY
+      - name: Commit the report
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reverse-engineering/audio-listen; git diff --cached --quiet && exit 0
+          git commit -m "audio-listen: measured report (run ${GITHUB_RUN_ID})"
+          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break || sleep 5; done
