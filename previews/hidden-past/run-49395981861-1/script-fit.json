@@ -1,0 +1,67 @@
+{
+  "measured_wpm": 172.6,
+  "voice": "gemini:Rasalgethi",
+  "sentences": [
+    {
+      "text": "This Austrian valley has no road to the rest of Austria at all.",
+      "scene": 0,
+      "claim_ids": [
+        "K1"
+      ]
+    },
+    {
+      "text": "Its one public road runs north, here, into the German town of Oberstdorf, with no link to Austria's own roads.",
+      "scene": 1,
+      "claim_ids": [
+        "K2"
+      ]
+    },
+    {
+      "text": "Until 1995 it even used the German Mark.",
+      "scene": 2,
+      "claim_ids": [
+        "K3"
+      ]
+    },
+    {
+      "text": "It still has a German postcode.",
+      "scene": 3,
+      "claim_ids": [
+        "K4"
+      ]
+    },
+    {
+      "text": "Its sales tax matches Germany's rate, not Austria's, and an estimated six billion euros of German money has been hidden here.",
+      "scene": 4,
+      "claim_ids": [
+        "K5"
+      ]
+    },
+    {
+      "text": "Police fly arrested Germans out by helicopter instead.",
+      "scene": 5,
+      "claim_ids": [
+        "K6"
+      ]
+    },
+    {
+      "text": "Austria, or Germany?",
+      "scene": 7,
+      "claim_ids": [],
+      "allow_no_claim": true,
+      "editorial": "question to the viewer, not a factual claim"
+    }
+  ],
+  "words": 79,
+  "estimated_seconds": 31.7,
+  "inside_window": true,
+  "kept": [
+    "post",
+    "hook",
+    "route",
+    "history",
+    "tax",
+    "police",
+    "cta"
+  ]
+}
