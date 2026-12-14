@@ -30,7 +30,10 @@ async function pageText(src) {
 // by platform/production/music.py and ducked under the voice; the effects are the CC0 files licensed in platform/production/sfx-mix.mjs.
 // A whoosh marks each camera move to a new scene, a pop marks a figure landing. Placement is by the measured timeline; nobody has listened to it yet.
 const SOUND = {
-  music: { mood: "editorial", level: 0.3 },
+  // Bed (owner 2026-12-14: "fixed sound"): RealLifeLore's Shorts carry a constant tech-house bed with pizzicato strings, "confident and cool", -17.3 LUFS
+  // (earshot timeline of 3wFAMwKi3O0). Shazam could not identify their track (no match in 39 clips; the method identified a known song), so the closest
+  // licensed track was chosen by `earshot rank` against that description: "Trance Etude 2" by Zeropage, CC BY (z +3.0, strong).
+  music: { mood: "editorial", level: 1.0, file: join(here, "../../longform/v2/audio/music/MUSIC_TRANCE_ETUDE.mp3"), credit: '"Trance Etude 2" by Zeropage, CC BY 3.0 (jamendo.com)' },
   sfxFor: (timeline) => timeline.scenes.flatMap((s, i) => [
     ...(i > 0 ? [{ t_s: Math.max(0, s.start_s - 0.12), file: "whoosh.mp3", gain: 0.28, why: `camera move into scene ${s.id || i}` }] : []),
     ...(s.stat ? [{ t_s: s.start_s + (s.stat.t ?? 0.5), file: "pop.mp3", gain: 0.45, why: `figure lands in scene ${s.id || i}` }] : []),
@@ -60,7 +63,7 @@ export default async function satShortPreview({ key, runId, tools, story }) {
   console.log(`script fit: ${cal.wpm} wpm -> ${first.fit.words} words, about ${first.fit.estimated_seconds}s, ${first.sentences.length} beats`);
 
   const makeProps = async () => ({ geo: GEO_PROPS, credit: CREDIT, sourceTag: S.sourceTag, locator: S.locator, palette: PALETTE });
-  const spec = { topic: S.topic, claims, sources, sentences: first.sentences, scenes: first.scenes, compositionId: "HiddenPastSatShort", music: SOUND.music, sfxFor: SOUND.sfxFor, edgeVoice: channel.voice.tts, style, metadata: { ...S.meta }, minSeconds: 25, maxSeconds: 35, refit: (wpm) => { const x = fitFor(wpm * 0.98); return { sentences: x.sentences, scenes: x.scenes }; }, makeProps };
+  const spec = { topic: S.topic, claims, sources, sentences: first.sentences, scenes: first.scenes, compositionId: "HiddenPastSatShort", music: SOUND.music, sfxFor: SOUND.sfxFor, edgeVoice: channel.voice.tts, style, metadata: { ...S.meta, description: S.meta.description.replace("#Shorts #geography", "Music: " + SOUND.music.credit + ".\n\n#Shorts #geography") }, minSeconds: 25, maxSeconds: 35, refit: (wpm) => { const x = fitFor(wpm * 0.98); return { sentences: x.sentences, scenes: x.scenes }; }, makeProps };
   const result = await runFixedShort({ key, runId, tools, spec });
 
   // The voice track is about -19 LUFS; a Short should sit near -14. Two-pass loudnorm on the audio only, video stream copied.
