@@ -1,0 +1,77 @@
+{
+  "measured_wpm": 195,
+  "voice": "gemini:Rasalgethi",
+  "sentences": [
+    {
+      "text": "These two islands are only three point eight kilometres apart, but twenty-one hours apart.",
+      "scene": 0,
+      "claim_ids": [
+        "D2",
+        "D3"
+      ]
+    },
+    {
+      "text": "Russia on the left, the United States on the right, and the date line right between them.",
+      "scene": 1,
+      "claim_ids": [
+        "D1",
+        "D3"
+      ]
+    },
+    {
+      "text": "Which is why they are sometimes called Tomorrow Island and Yesterday Island.",
+      "scene": 2,
+      "claim_ids": [
+        "D4"
+      ]
+    },
+    {
+      "text": "In the Cold War, this gap was the Ice Curtain.",
+      "scene": 3,
+      "claim_ids": [
+        "D5"
+      ]
+    },
+    {
+      "text": "In 1987, a swimmer crossed it, and Gorbachev and Reagan both praised her.",
+      "scene": 4,
+      "claim_ids": [
+        "D6"
+      ]
+    },
+    {
+      "text": "Today only soldiers live on the Russian island.",
+      "scene": 5,
+      "claim_ids": [
+        "D7"
+      ]
+    },
+    {
+      "text": "And in some winters, ice bridges the gap.",
+      "scene": 6,
+      "claim_ids": [
+        "D8"
+      ]
+    },
+    {
+      "text": "Would you swim from yesterday into tomorrow?",
+      "scene": 7,
+      "claim_ids": [],
+      "allow_no_claim": true,
+      "editorial": "question to the viewer, not a factual claim"
+    }
+  ],
+  "words": 89,
+  "estimated_seconds": 31.6,
+  "inside_window": true,
+  "kept": [
+    "base",
+    "ice",
+    "hook",
+    "line",
+    "names",
+    "curtain",
+    "swim",
+    "cta"
+  ]
+}
