@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-14T21:51:26.079Z",
+  "rebuilt_at": "2026-12-14T21:51:53.465Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -118,20 +118,20 @@
     {
       "key": "hidden-past",
       "agent": "agent-hidden-past",
-      "stage": "render_complete",
+      "stage": "qa_passed",
       "status": "ok",
-      "at": "2026-12-14T21:51:24.397Z",
+      "at": "2026-12-14T21:51:52.981Z",
       "branch": "preview/hidden-past-kleinwalsertal",
       "commit": "7db2a963",
       "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/49395981861#artifacts)",
-      "sheet": "",
-      "scenes": "",
+      "sheet": "[contact-sheet.jpg](hidden-past/run-49395981861-1/contact-sheet.jpg)",
+      "scenes": "[scene-s1.jpg](hidden-past/run-49395981861-1/scene-s1.jpg) [scene-s2.jpg](hidden-past/run-49395981861-1/scene-s2.jpg) [scene-s3.jpg](hidden-past/run-49395981861-1/scene-s3.jpg) [scene-s4.jpg](hidden-past/run-49395981861-1/scene-s4.jpg)",
       "voice": "",
       "script": "",
       "plan": "[scene-plan.json](hidden-past/run-49395981861-1/scene-plan.json)",
-      "qa": "",
+      "qa": "[qa-report.json](hidden-past/run-49395981861-1/qa-report.json)",
       "blocker": "",
-      "lastOk": "2026-12-14T21:51:24.397Z",
+      "lastOk": "2026-12-14T21:51:52.981Z",
       "run": "run-49395981861-1"
     },
     {
