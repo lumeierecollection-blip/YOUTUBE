@@ -10,7 +10,7 @@
  "checks": [
   "ok: status OK",
   "ok: duration 257.0",
-  "ok: visual_timeline entries: 17 (>= max(15, analysed/30) = 15)",
+  "ok: visual_timeline entries: 17 (>= 15)",
   "ok: timestamps beyond video end (+3s): 0",
   "ok: visual timeline covers >=80% of the video (ends 258s of 257.0s)",
   "ok: audio timeline covers >=80% of the video",

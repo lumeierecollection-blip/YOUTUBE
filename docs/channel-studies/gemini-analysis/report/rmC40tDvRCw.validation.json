@@ -6,7 +6,7 @@
  "checks": [
   "ok: status OK",
   "ok: duration 251.0",
-  "ok: visual_timeline entries: 55 (>= max(15, analysed/30) = 15)",
+  "ok: visual_timeline entries: 55 (>= 15)",
   "ok: audio_timeline entries: 14 (>= 8)",
   "ok: timestamps beyond video end (+3s): 0",
   "ok: visual entries have ordered numeric t_start/t_end",

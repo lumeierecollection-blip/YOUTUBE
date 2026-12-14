@@ -1,0 +1,623 @@
+{
+ "video_id": "FA-oEtccS_k",
+ "url": "https://www.youtube.com/watch?v=FA-oEtccS_k",
+ "channel_key": "hidden-past",
+ "reference_channel": "RealLifeLore",
+ "role": "reference",
+ "media_resolution": "default",
+ "duration_seconds": 2623,
+ "analysed_windows": [
+  [
+   0,
+   600
+  ],
+  [
+   2473,
+   2624
+  ]
+ ],
+ "not_analysed": [
+  600,
+  2473
+ ],
+ "segment_seconds": 150,
+ "analysis_date": "2026-12-14",
+ "label": "AI VIDEO+AUDIO ANALYSIS (Gemini); not human viewing or listening",
+ "attempts": [
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.2,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 200,
+   "seconds": 147.1,
+   "error": ""
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.2,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.2,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 503,
+   "seconds": 6.0,
+   "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 503,
+   "seconds": 1.3,
+   "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 503,
+   "seconds": 205.0,
+   "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 200,
+   "seconds": 185.6,
+   "error": ""
+  },
+  {
+   "seg": [
+    300,
+    450
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.2,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    300,
+    450
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    300,
+    450
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    300,
+    450
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    300,
+    450
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    300,
+    450
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    300,
+    450
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 200,
+   "seconds": 200.3,
+   "error": ""
+  },
+  {
+   "seg": [
+    450,
+    600
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.2,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    450,
+    600
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.2,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    450,
+    600
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    450,
+    600
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 503,
+   "seconds": 4.6,
+   "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+  },
+  {
+   "seg": [
+    450,
+    600
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    450,
+    600
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    450,
+    600
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 200,
+   "seconds": 38.1,
+   "error": ""
+  },
+  {
+   "seg": [
+    2473,
+    2623
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.2,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    2473,
+    2623
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.2,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    2473,
+    2623
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    2473,
+    2623
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 200,
+   "seconds": 177.9,
+   "error": ""
+  },
+  {
+   "seg": [
+    2623,
+    2624
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    2623,
+    2624
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    2623,
+    2624
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    2623,
+    2624
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    2623,
+    2624
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    2623,
+    2624
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    2623,
+    2624
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 400,
+   "seconds": 0.4,
+   "error": "Unable to process input: the file or media data is empty, corrupted, or malformed."
+  },
+  {
+   "seg": [
+    2623,
+    2624
+   ],
+   "model": "gemini-3.5-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    2623,
+    2624
+   ],
+   "model": "gemini-3.5-flash",
+   "key_index": 0,
+   "http": 400,
+   "seconds": 0.4,
+   "error": "Unable to process input: the file or media data is empty, corrupted, or malformed."
+  },
+  {
+   "seg": [
+    2623,
+    2624
+   ],
+   "model": "gemini-3.6-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    2623,
+    2624
+   ],
+   "model": "gemini-3.6-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.2,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    2623,
+    2624
+   ],
+   "model": "gemini-3.6-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.2,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    2623,
+    2624
+   ],
+   "model": "gemini-3.6-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    2623,
+    2624
+   ],
+   "model": "gemini-3.6-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    2623,
+    2624
+   ],
+   "model": "gemini-3.6-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    2623,
+    2624
+   ],
+   "model": "gemini-3.6-flash",
+   "key_index": 2,
+   "http": 429,
+   "seconds": 0.2,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    2623,
+    2624
+   ],
+   "model": "gemini-3.6-flash",
+   "key_index": 2,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    2623,
+    2624
+   ],
+   "model": "gemini-3.6-flash",
+   "key_index": 2,
+   "http": 400,
+   "seconds": 0.4,
+   "error": "Unable to process input: the file or media data is empty, corrupted, or malformed."
+  }
+ ],
+ "status": "BLOCKED",
+ "error": {
+  "error": {
+   "code": 400,
+   "message": "Unable to process input: the file or media data is empty, corrupted, or malformed.",
+   "status": "INVALID_ARGUMENT"
+  }
+ },
+ "failed_segment": [
+  2623,
+  2624
+ ]
+}

@@ -1,0 +1,442 @@
+{
+ "video_id": "0JZtdAtJiyk",
+ "url": "https://www.youtube.com/watch?v=0JZtdAtJiyk",
+ "channel_key": "ai-tested",
+ "reference_channel": "InsiderForce (Shorts)",
+ "role": "reference",
+ "media_resolution": "default",
+ "duration_seconds": null,
+ "analysed_windows": [],
+ "not_analysed": null,
+ "segment_seconds": null,
+ "analysis_date": "2026-12-14",
+ "label": "AI VIDEO+AUDIO ANALYSIS (Gemini); not human viewing or listening",
+ "attempts": [
+  {
+   "seg": null,
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": null,
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": null,
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 200,
+   "seconds": 256.0,
+   "error": ""
+  }
+ ],
+ "status": "OK",
+ "model": "gemini-3.8-flash",
+ "usage_by_request": [
+  {
+   "promptTokenCount": 6383,
+   "candidatesTokenCount": 4349,
+   "totalTokenCount": 11178,
+   "promptTokensDetails": [
+    {
+     "modality": "VIDEO",
+     "tokenCount": 5546
+    },
+    {
+     "modality": "TEXT",
+     "tokenCount": 837
+    }
+   ],
+   "thoughtsTokenCount": 446,
+   "serviceTier": "standard"
+  }
+ ],
+ "usage_total_tokens": 11178,
+ "usage_video_tokens": 5546,
+ "analysis": {
+  "video": {
+   "title_as_shown": "NOT OBSERVED",
+   "duration_seconds_perceived": 60,
+   "language": "en"
+  },
+  "opening": {
+   "first_visual": {
+    "t": 0,
+    "observed": "A grid-lined off-white background with a paint palette, key, terracotta asterisk graphic elements, and animated text reading '3 Claude Code Skills'."
+   },
+   "first_spoken_line": {
+    "t": 0,
+    "quote": "Three Claude Code skills that make you look like a designer overnight."
+   },
+   "first_major_edit_or_transition": {
+    "t": 3,
+    "observed": "Slide transition to a product banner card labeled 'Taste Skill' and title 'First TASTE SKILL'."
+   },
+   "hook_mechanism": {
+    "observed": "Direct promise highlighting 3 Claude Code skills that make the user look like a professional designer overnight.",
+    "interpretation": "Targets developers and creators wanting polished UI design without manual design skills."
+   },
+   "promise_to_viewer": {
+    "interpretation": "Promises three specific skills/tools to drastically upgrade Claude's UI generation output from generic AI look to human designer quality."
+   }
+  },
+  "visual_timeline": [
+   {
+    "t_start": 0,
+    "t_end": 3,
+    "observed": "Title card displaying '3 Claude Code Skills that make you look like a designer overnight' with decorative background shapes.",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Kinetic typography reveals words progressively with popping letter blocks.",
+    "on_screen_text": "3 Claude Code Skills that make you look like a designer overnight insiderforce.io",
+    "typography_colour": "black and grey on white",
+    "transition_in": "none",
+    "narration_relation": "direct_match",
+    "interpretation": "Acts as title card and video hook."
+   },
+   {
+    "t_start": 3,
+    "t_end": 5,
+    "observed": "Card introduction: 'First TASTE SKILL' with horizontal card graphic of Taste Skill.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Card slides upwards onto a subtle grid backdrop.",
+    "on_screen_text": "First TASTE SKILL Taste Skill The Anti-Slop Frontend Framework for AI Agents insiderforce.io",
+    "typography_colour": "black on white",
+    "transition_in": "slide up",
+    "narration_relation": "direct_match",
+    "interpretation": "Introduces first recommendation."
+   },
+   {
+    "t_start": 5,
+    "t_end": 13,
+    "observed": "Smartphone mockup showing ChatGPT interface beside OpenAI and Anthropic icons, bullet points animating in listing AI interface tells.",
+    "asset_type": "screen_recording",
+    "motion": "animated",
+    "motion_detail": "Bullet items slide up sequentially alongside mobile phone display.",
+    "on_screen_text": "AI interfaces all have the same tell: same fonts same gradients same 'a machine made this' energy Taste Skill fixes the root cause.",
+    "typography_colour": "black on white",
+    "transition_in": "wipe / slide",
+    "narration_relation": "illustrative",
+    "interpretation": "Points out generic aesthetic flaws of default AI-generated UIs."
+   },
+   {
+    "t_start": 13,
+    "t_end": 18,
+    "observed": "Minimalist layout with OpenAI and Anthropic circular logos floating vertically around centered text.",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Text animates in line by line with bold emphasis.",
+    "on_screen_text": "It gives Claude an actual AESTHETIC OPINION so what comes out looks like a HUMAN DESIGNER touched it.",
+    "typography_colour": "black on light grey",
+    "transition_in": "cut",
+    "narration_relation": "direct_match",
+    "interpretation": "Emphasizes the qualitative value proposition of Taste Skill."
+   },
+   {
+    "t_start": 18,
+    "t_end": 21,
+    "observed": "Profile card for Emil Kowalski showing Twitter/X profile and 'Second EMIL KOWALSKI'S MOTION SKILL.' header.",
+    "asset_type": "photo",
+    "motion": "animated",
+    "motion_detail": "Profile card pops onto the screen over grid lines.",
+    "on_screen_text": "Second EMIL KOWALSKI'S MOTION SKILL. Emil Kowalski @emilkowalski_ Currently @Linear, animations.dev",
+    "typography_colour": "black and dark grey on white",
+    "transition_in": "cut",
+    "narration_relation": "direct_match",
+    "interpretation": "Introduces the creator and the second recommended skill."
+   },
+   {
+    "t_start": 21,
+    "t_end": 27,
+    "observed": "Smartphone mockup displaying a dental clinic UI ('Regain your natural SMILE') while bullet points animate below.",
+    "asset_type": "screen_recording",
+    "motion": "animated",
+    "motion_detail": "Phone floats gently; text bullets appear smoothly.",
+    "on_screen_text": "Static UIs feel flat because nothing moves nothing responds One command and Claude starts adding Real Motion",
+    "typography_colour": "black on white",
+    "transition_in": "slide",
+    "narration_relation": "illustrative",
+    "interpretation": "Illustrates why static UIs fall short and how motion adds depth."
+   },
+   {
+    "t_start": 27,
+    "t_end": 32,
+    "observed": "Cinematic responsive website mockup for Deadpool III displaying interactive animated transitions, scrolling, and layout changes.",
+    "asset_type": "screen_recording",
+    "motion": "animated",
+    "motion_detail": "Dynamic UI interaction demo scrolling through styled movie interface with custom typography.",
+    "on_screen_text": "DEADPOOL III DIRECTED BY SHAWN LEVY intentional easing animations that actually make sense Interfaces that feel alive",
+    "typography_colour": "white and black",
+    "transition_in": "cut",
+    "narration_relation": "illustrative",
+    "interpretation": "Visual proof of advanced animated motion UI."
+   },
+   {
+    "t_start": 32,
+    "t_end": 34,
+    "observed": "Text screen displaying 'Third IMPECCABLE' over dotted grid.",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Typography zooms slightly in center.",
+    "on_screen_text": "Third IMPECCABLE insiderforce.io",
+    "typography_colour": "black on off-white",
+    "transition_in": "cut",
+    "narration_relation": "direct_match",
+    "interpretation": "Announces third skill."
+   },
+   {
+    "t_start": 34,
+    "t_end": 41,
+    "observed": "Sliding card deck showcasing typography, color contrast, spacing, and a clean crypto/finance wallet mobile app mockup.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Cards shuffle vertically revealing UI design system elements.",
+    "on_screen_text": "TWENTY COMMANDS COVERING Typography Color Spacing Layout 'a complete design system handed to Claude at once'",
+    "typography_colour": "black on white",
+    "transition_in": "slide up",
+    "narration_relation": "direct_match",
+    "interpretation": "Outlines the comprehensive nature of the Impeccable design system."
+   },
+   {
+    "t_start": 41,
+    "t_end": 47,
+    "observed": "Minimalist centered text cards showing prompt command 'run /polish before you ship' transitioning to 'Tightening every loose detail Automatically'.",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Text zooms in and cross-fades.",
+    "on_screen_text": "run /polish before you ship and Claude Sweeps your entire ui Tightening every loose detail Automatically",
+    "typography_colour": "black and grey on white",
+    "transition_in": "cut",
+    "narration_relation": "direct_match",
+    "interpretation": "Explains the automated polish workflow."
+   },
+   {
+    "t_start": 47,
+    "t_end": 55,
+    "observed": "3D book mockup titled 'THEY'LL NEVER KNOW AI WROTE IT' showing cover and opening to chapter pages.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Book rotates into view, opens up to show Chapter 1 and internal pages.",
+    "on_screen_text": "Comment 'HUMAN' I'll send you my ebook They Will Never Know AI Wrote It. A Simple Step-by-Step Guide To make AI copy sound 100% HUMAN",
+    "typography_colour": "black and grey on white",
+    "transition_in": "cut",
+    "narration_relation": "direct_match",
+    "interpretation": "Promotes free lead magnet / ebook incentive."
+   },
+   {
+    "t_start": 55,
+    "t_end": 60,
+    "observed": "InsiderForce logo (black 'r' with a crown) centered over grid background with call to action text.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Logo rests with subtle shadow while text fades in below.",
+    "on_screen_text": "make sure you Follow InsiderForce the system only sends it to FOLLOWERS insiderforce.io",
+    "typography_colour": "black on white",
+    "transition_in": "cut",
+    "narration_relation": "direct_match",
+    "interpretation": "Direct follow conversion call to action."
+   }
+  ],
+  "audio_timeline": [
+   {
+    "t_start": 0,
+    "t_end": 18,
+    "narration_delivery": "Clear, steady, professional English male voiceover explaining AI design limitations and Skill 1.",
+    "music": "Subtle upbeat electronic lo-fi background beat playing continuously under voiceover.",
+    "sound_effects": "Subtle digital clicks/pops on text appearances.",
+    "intensity_change": "steady",
+    "pause": "brief pause at 0:03 before presenting Taste Skill",
+    "observed": "Voiceover details Taste Skill and aesthetic opinion for Claude.",
+    "interpretation": "Maintains informative, authoritative tone."
+   },
+   {
+    "t_start": 18,
+    "t_end": 32,
+    "narration_delivery": "Engaging, conversational tone pacing through the motion skill benefits.",
+    "music": "Consistent rhythmic background track continues.",
+    "sound_effects": "Gentle swoosh/whoosh sound effects on transitions.",
+    "intensity_change": "steady",
+    "pause": "micro-pause around 0:27",
+    "observed": "Explains Emil Kowalski's motion skill and realistic easing.",
+    "interpretation": "Builds interest in animation capability."
+   },
+   {
+    "t_start": 32,
+    "t_end": 46,
+    "narration_delivery": "Confident delivery detailing the commands and the /polish command.",
+    "music": "Consistent light electronic rhythm.",
+    "sound_effects": "Soft snap and paper slide sounds matching UI card flips.",
+    "intensity_change": "steady",
+    "pause": "brief pause at 0:41",
+    "observed": "Explains Impeccable and its 20 design commands.",
+    "interpretation": "Emphasizes ease and completeness of the tool."
+   },
+   {
+    "t_start": 46,
+    "t_end": 60,
+    "narration_delivery": "Direct and persuasive call to action delivery.",
+    "music": "Music track fades out slightly toward final second.",
+    "sound_effects": "Book thud and chime effects.",
+    "intensity_change": "slight lift",
+    "pause": "none",
+    "observed": "Prompts viewer to comment HUMAN and follow account.",
+    "interpretation": "Conversion funnel engagement driver."
+   }
+  ],
+  "story_structure": [
+   {
+    "stage": "setup",
+    "t_start": 0,
+    "t_end": 3,
+    "observed": "Presents core hook: 3 Claude Code skills to look like a designer overnight.",
+    "interpretation": "Frames the value and sets expectation for 3 tips."
+   },
+   {
+    "stage": "development",
+    "t_start": 3,
+    "t_end": 18,
+    "observed": "Skill 1 (Taste Skill) introduced to solve generic AI design tells.",
+    "interpretation": "Identifies common problem (AI slop) and offers solution."
+   },
+   {
+    "stage": "escalation",
+    "t_start": 18,
+    "t_end": 32,
+    "observed": "Skill 2 (Emil Kowalski's Motion Skill) introduces dynamic animation and easing.",
+    "interpretation": "Elevates UI quality from static to lively dynamic design."
+   },
+   {
+    "stage": "evidence",
+    "t_start": 32,
+    "t_end": 46,
+    "observed": "Skill 3 (Impeccable) showcases 20 design system commands and automated UI polishing.",
+    "interpretation": "Offers complete, systematic UI control."
+   },
+   {
+    "stage": "cta",
+    "t_start": 46,
+    "t_end": 60,
+    "observed": "Call to comment 'HUMAN' for free ebook and requirement to follow InsiderForce.",
+    "interpretation": "Lead generation and follower growth strategy."
+   }
+  ],
+  "production": {
+   "editing_rhythm": {
+    "observed": "Fast-paced edits synchronised with voiceover sentences, averaging a visual transition or animation shift every 2 to 4 seconds.",
+    "estimated_cuts_per_minute": 24,
+    "measured": false,
+    "counted_over": "Entire 60-second video"
+   },
+   "recurring_visual_devices": [
+    {
+     "device": "Faint background dotted grid with watermark 'insiderforce.io'",
+     "example_timestamps": [
+      2,
+      4,
+      20,
+      33,
+      45,
+      58
+     ]
+    },
+    {
+     "device": "Floating phone / card mockups highlighting UI elements",
+     "example_timestamps": [
+      6,
+      22,
+      37
+     ]
+    },
+    {
+     "device": "Minimalist monochrome typography with bold high-contrast keywords",
+     "example_timestamps": [
+      2,
+      15,
+      24,
+      45
+     ]
+    }
+   ],
+   "graphic_design_language": {
+    "observed": "Swiss-style minimalist digital product design: clean sans-serif typography, off-white background with subtle dotted matrix, stark black accents, and soft drop shadows on card components."
+   },
+   "colour": {
+    "observed": "Predominantly monochrome (off-white, black, greys) with subtle muted terracotta/coral accents in opening and book graphics."
+   },
+   "typography": {
+    "observed": "Modern grotesque / neo-grotesque sans-serif typeface (Inter or similar) set in high contrast weights (Regular and Bold/Black)."
+   },
+   "visual_evidence_quality": {
+    "observed": "High visual clarity using crisp vector mockups, screen demos, and smooth motion graphics.",
+    "interpretation": "Demonstrates high visual taste in line with the topic of the video."
+   },
+   "techniques_worth_learning": [
+    {
+     "technique": "Card-stack vertical scroll for presenting multiple feature categories in seconds",
+     "example_t": 36,
+     "interpretation": "Condenses 4 distinct topics (typography, color, spacing, layout) without cluttering the screen."
+    },
+    {
+     "technique": "Direct problem-solution framing with immediate visual counter-examples",
+     "example_t": 6,
+     "interpretation": "Keeps retention high by validating viewer frustration with AI visuals."
+    }
+   ]
+  },
+  "ending": {
+   "final_visual": {
+    "t": 59,
+    "observed": "Crown on stylised lowercase 'r' with text 'make sure you Follow InsiderForce the system only sends it to FOLLOWERS insiderforce.io'."
+   },
+   "final_spoken_line": {
+    "t": 57,
+    "quote": "The system only sends it to followers."
+   },
+   "cta": {
+    "t": 47,
+    "observed": "Comment 'HUMAN' to receive ebook and follow InsiderForce."
+   }
+  },
+  "specific_examples": [
+   {
+    "t": 3,
+    "claim": "Taste Skill gives Claude an actual aesthetic opinion",
+    "evidence": "Displays Taste Skill graphic card with subtitle 'The Anti-Slop Frontend Framework for AI Agents'."
+   },
+   {
+    "t": 19,
+    "claim": "Emil Kowalski's Motion Skill adds motion",
+    "evidence": "Displays Emil Kowalski's verified profile and a demo website animation with intentional easing."
+   },
+   {
+    "t": 41,
+    "claim": "Impeccable features /polish command",
+    "evidence": "Shows text 'run /polish before you ship and Claude Sweeps your entire ui'."
+   }
+  ],
+  "limitations": [
+   "Actual terminal code execution for the Claude skills is not directly filmed in a CLI terminal; instead illustrated through UI cards and concepts."
+  ],
+  "confidence": {
+   "visual": "high",
+   "audio": "high",
+   "notes": "Video and audio quality are clear and crisp throughout."
+  }
+ },
+ "raw_segments": [
+  {
+   "seg": null,
+   "model": "gemini-3.8-flash",
+   "finish_reason": "STOP",
+   "response_text": "{\n \"video\": {\n  \"title_as_shown\": \"NOT OBSERVED\",\n  \"duration_seconds_perceived\": 60,\n  \"language\": \"en\"\n },\n \"opening\": {\n  \"first_visual\": {\n   \"t\": 0,\n   \"observed\": \"A grid-lined off-white background with a paint palette, key, terracotta asterisk graphic elements, and animated text reading '3 Claude Code Skills'.\"\n  },\n  \"first_spoken_line\": {\n   \"t\": 0,\n   \"quote\": \"Three Claude Code skills that make you look like a designer overnight.\"\n  },\n  \"first_major_edit_or_transition\": {\n   \"t\": 3,\n   \"observed\": \"Slide transition to a product banner card labeled 'Taste Skill' and title 'First TASTE SKILL'.\"\n  },\n  \"hook_mechanism\": {\n   \"observed\": \"Direct promise highlighting 3 Claude Code skills that make the user look like a professional designer overnight.\",\n   \"interpretation\": \"Targets developers and creators wanting polished UI design without manual design skills.\"\n  },\n  \"promise_to_viewer\": {\n   \"interpretation\": \"Promises three specific skills/tools to drastically upgrade Claude's UI generation output from generic AI look to human designer quality.\"\n  }\n },\n \"visual_timeline\": [\n  {\n   \"t_start\": 0,\n   \"t_end\": 3,\n   \"observed\": \"Title card displaying '3 Claude Code Skills that make you look like a designer overnight' with decorative background shapes.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Kinetic typography reveals words progressively with popping letter blocks.\",\n   \"on_screen_text\": \"3 Claude Code Skills that make you look like a designer overnight insiderforce.io\",\n   \"typography_colour\": \"black and grey on white\",\n   \"transition_in\": \"none\",\n   \"narration_relation\": \"direct_match\",\n   \"interpretation\": \"Acts as title card and video hook.\"\n  },\n  {\n   \"t_start\": 3,\n   \"t_end\": 5,\n   \"observed\": \"Card introduction: 'First TASTE SKILL' with horizontal card graphic of Taste Skill.\",\n   \"asset_type\": \"animation\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Card slides upwards onto a subtle grid backdrop.\",\n   \"on_screen_text\": \"First TASTE SKILL Taste Skill The Anti-Slop Frontend Framework for AI Agents insiderforce.io\",\n   \"typography_colour\": \"black on white\",\n   \"transition_in\": \"slide up\",\n   \"narration_relation\": \"direct_match\",\n   \"interpretation\": \"Introduces first recommendation.\"\n  },\n  {\n   \"t_start\": 5,\n   \"t_end\": 13,\n   \"observed\": \"Smartphone mockup showing ChatGPT interface beside OpenAI and Anthropic icons, bullet points animating in listing AI interface tells.\",\n   \"asset_type\": \"screen_recording\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Bullet items slide up sequentially alongside mobile phone display.\",\n   \"on_screen_text\": \"AI interfaces all have the same tell: same fonts same gradients same 'a machine made this' energy Taste Skill fixes the root cause.\",\n   \"typography_colour\": \"black on white\",\n   \"transition_in\": \"wipe / slide\",\n   \"narration_relation\": \"illustrative\",\n   \"interpretation\": \"Points out generic aesthetic flaws of default AI-generated UIs.\"\n  },\n  {\n   \"t_start\": 13,\n   \"t_end\": 18,\n   \"observed\": \"Minimalist layout with OpenAI and Anthropic circular logos floating vertically around centered text.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Text animates in line by line with bold emphasis.\",\n   \"on_screen_text\": \"It gives Claude an actual AESTHETIC OPINION so what comes out looks like a HUMAN DESIGNER touched it.\",\n   \"typography_colour\": \"black on light grey\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct_match\",\n   \"interpretation\": \"Emphasizes the qualitative value proposition of Taste Skill.\"\n  },\n  {\n   \"t_start\": 18,\n   \"t_end\": 21,\n   \"observed\": \"Profile card for Emil Kowalski showing Twitter/X profile and 'Second EMIL KOWALSKI'S MOTION SKILL.' header.\",\n   \"asset_type\": \"photo\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Profile card pops onto the screen over grid lines.\",\n   \"on_screen_text\": \"Second EMIL KOWALSKI'S MOTION SKILL. Emil Kowalski @emilkowalski_ Currently @Linear, animations.dev\",\n   \"typography_colour\": \"black and dark grey on white\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct_match\",\n   \"interpretation\": \"Introduces the creator and the second recommended skill.\"\n  },\n  {\n   \"t_start\": 21,\n   \"t_end\": 27,\n   \"observed\": \"Smartphone mockup displaying a dental clinic UI ('Regain your natural SMILE') while bullet points animate below.\",\n   \"asset_type\": \"screen_recording\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Phone floats gently; text bullets appear smoothly.\",\n   \"on_screen_text\": \"Static UIs feel flat because nothing moves nothing responds One command and Claude starts adding Real Motion\",\n   \"typography_colour\": \"black on white\",\n   \"transition_in\": \"slide\",\n   \"narration_relation\": \"illustrative\",\n   \"interpretation\": \"Illustrates why static UIs fall short and how motion adds depth.\"\n  },\n  {\n   \"t_start\": 27,\n   \"t_end\": 32,\n   \"observed\": \"Cinematic responsive website mockup for Deadpool III displaying interactive animated transitions, scrolling, and layout changes.\",\n   \"asset_type\": \"screen_recording\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Dynamic UI interaction demo scrolling through styled movie interface with custom typography.\",\n   \"on_screen_text\": \"DEADPOOL III DIRECTED BY SHAWN LEVY intentional easing animations that actually make sense Interfaces that feel alive\",\n   \"typography_colour\": \"white and black\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"illustrative\",\n   \"interpretation\": \"Visual proof of advanced animated motion UI.\"\n  },\n  {\n   \"t_start\": 32,\n   \"t_end\": 34,\n   \"observed\": \"Text screen displaying 'Third IMPECCABLE' over dotted grid.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Typography zooms slightly in center.\",\n   \"on_screen_text\": \"Third IMPECCABLE insiderforce.io\",\n   \"typography_colour\": \"black on off-white\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct_match\",\n   \"interpretation\": \"Announces third skill.\"\n  },\n  {\n   \"t_start\": 34,\n   \"t_end\": 41,\n   \"observed\": \"Sliding card deck showcasing typography, color contrast, spacing, and a clean crypto/finance wallet mobile app mockup.\",\n   \"asset_type\": \"animation\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Cards shuffle vertically revealing UI design system elements.\",\n   \"on_screen_text\": \"TWENTY COMMANDS COVERING Typography Color Spacing Layout 'a complete design system handed to Claude at once'\",\n   \"typography_colour\": \"black on white\",\n   \"transition_in\": \"slide up\",\n   \"narration_relation\": \"direct_match\",\n   \"interpretation\": \"Outlines the comprehensive nature of the Impeccable design system.\"\n  },\n  {\n   \"t_start\": 41,\n   \"t_end\": 47,\n   \"observed\": \"Minimalist centered text cards showing prompt command 'run /polish before you ship' transitioning to 'Tightening every loose detail Automatically'.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Text zooms in and cross-fades.\",\n   \"on_screen_text\": \"run /polish before you ship and Claude Sweeps your entire ui Tightening every loose detail Automatically\",\n   \"typography_colour\": \"black and grey on white\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct_match\",\n   \"interpretation\": \"Explains the automated polish workflow.\"\n  },\n  {\n   \"t_start\": 47,\n   \"t_end\": 55,\n   \"observed\": \"3D book mockup titled 'THEY'LL NEVER KNOW AI WROTE IT' showing cover and opening to chapter pages.\",\n   \"asset_type\": \"animation\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Book rotates into view, opens up to show Chapter 1 and internal pages.\",\n   \"on_screen_text\": \"Comment 'HUMAN' I'll send you my ebook They Will Never Know AI Wrote It. A Simple Step-by-Step Guide To make AI copy sound 100% HUMAN\",\n   \"typography_colour\": \"black and grey on white\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct_match\",\n   \"interpretation\": \"Promotes free lead magnet / ebook incentive.\"\n  },\n  {\n   \"t_start\": 55,\n   \"t_end\": 60,\n   \"observed\": \"InsiderForce logo (black 'r' with a crown) centered over grid background with call to action text.\",\n   \"asset_type\": \"animation\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Logo rests with subtle shadow while text fades in below.\",\n   \"on_screen_text\": \"make sure you Follow InsiderForce the system only sends it to FOLLOWERS insiderforce.io\",\n   \"typography_colour\": \"black on white\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct_match\",\n   \"interpretation\": \"Direct follow conversion call to action.\"\n  }\n ],\n \"audio_timeline\": [\n  {\n   \"t_start\": 0,\n   \"t_end\": 18,\n   \"narration_delivery\": \"Clear, steady, professional English male voiceover explaining AI design limitations and Skill 1.\",\n   \"music\": \"Subtle upbeat electronic lo-fi background beat playing continuously under voiceover.\",\n   \"sound_effects\": \"Subtle digital clicks/pops on text appearances.\",\n   \"intensity_change\": \"steady\",\n   \"pause\": \"brief pause at 0:03 before presenting Taste Skill\",\n   \"observed\": \"Voiceover details Taste Skill and aesthetic opinion for Claude.\",\n   \"interpretation\": \"Maintains informative, authoritative tone.\"\n  },\n  {\n   \"t_start\": 18,\n   \"t_end\": 32,\n   \"narration_delivery\": \"Engaging, conversational tone pacing through the motion skill benefits.\",\n   \"music\": \"Consistent rhythmic background track continues.\",\n   \"sound_effects\": \"Gentle swoosh/whoosh sound effects on transitions.\",\n   \"intensity_change\": \"steady\",\n   \"pause\": \"micro-pause around 0:27\",\n   \"observed\": \"Explains Emil Kowalski's motion skill and realistic easing.\",\n   \"interpretation\": \"Builds interest in animation capability.\"\n  },\n  {\n   \"t_start\": 32,\n   \"t_end\": 46,\n   \"narration_delivery\": \"Confident delivery detailing the commands and the /polish command.\",\n   \"music\": \"Consistent light electronic rhythm.\",\n   \"sound_effects\": \"Soft snap and paper slide sounds matching UI card flips.\",\n   \"intensity_change\": \"steady\",\n   \"pause\": \"brief pause at 0:41\",\n   \"observed\": \"Explains Impeccable and its 20 design commands.\",\n   \"interpretation\": \"Emphasizes ease and completeness of the tool.\"\n  },\n  {\n   \"t_start\": 46,\n   \"t_end\": 60,\n   \"narration_delivery\": \"Direct and persuasive call to action delivery.\",\n   \"music\": \"Music track fades out slightly toward final second.\",\n   \"sound_effects\": \"Book thud and chime effects.\",\n   \"intensity_change\": \"slight lift\",\n   \"pause\": \"none\",\n   \"observed\": \"Prompts viewer to comment HUMAN and follow account.\",\n   \"interpretation\": \"Conversion funnel engagement driver.\"\n  }\n ],\n \"story_structure\": [\n  {\n   \"stage\": \"setup\",\n   \"t_start\": 0,\n   \"t_end\": 3,\n   \"observed\": \"Presents core hook: 3 Claude Code skills to look like a designer overnight.\",\n   \"interpretation\": \"Frames the value and sets expectation for 3 tips.\"\n  },\n  {\n   \"stage\": \"development\",\n   \"t_start\": 3,\n   \"t_end\": 18,\n   \"observed\": \"Skill 1 (Taste Skill) introduced to solve generic AI design tells.\",\n   \"interpretation\": \"Identifies common problem (AI slop) and offers solution.\"\n  },\n  {\n   \"stage\": \"escalation\",\n   \"t_start\": 18,\n   \"t_end\": 32,\n   \"observed\": \"Skill 2 (Emil Kowalski's Motion Skill) introduces dynamic animation and easing.\",\n   \"interpretation\": \"Elevates UI quality from static to lively dynamic design.\"\n  },\n  {\n   \"stage\": \"evidence\",\n   \"t_start\": 32,\n   \"t_end\": 46,\n   \"observed\": \"Skill 3 (Impeccable) showcases 20 design system commands and automated UI polishing.\",\n   \"interpretation\": \"Offers complete, systematic UI control.\"\n  },\n  {\n   \"stage\": \"cta\",\n   \"t_start\": 46,\n   \"t_end\": 60,\n   \"observed\": \"Call to comment 'HUMAN' for free ebook and requirement to follow InsiderForce.\",\n   \"interpretation\": \"Lead generation and follower growth strategy.\"\n  }\n ],\n \"production\": {\n  \"editing_rhythm\": {\n   \"observed\": \"Fast-paced edits synchronised with voiceover sentences, averaging a visual transition or animation shift every 2 to 4 seconds.\",\n   \"estimated_cuts_per_minute\": 24,\n   \"measured\": false,\n   \"counted_over\": \"Entire 60-second video\"\n  },\n  \"recurring_visual_devices\": [\n   {\n    \"device\": \"Faint background dotted grid with watermark 'insiderforce.io'\",\n    \"example_timestamps\": [\n     2,\n     4,\n     20,\n     33,\n     45,\n     58\n    ]\n   },\n   {\n    \"device\": \"Floating phone / card mockups highlighting UI elements\",\n    \"example_timestamps\": [\n     6,\n     22,\n     37\n    ]\n   },\n   {\n    \"device\": \"Minimalist monochrome typography with bold high-contrast keywords\",\n    \"example_timestamps\": [\n     2,\n     15,\n     24,\n     45\n    ]\n   }\n  ],\n  \"graphic_design_language\": {\n   \"observed\": \"Swiss-style minimalist digital product design: clean sans-serif typography, off-white background with subtle dotted matrix, stark black accents, and soft drop shadows on card components.\"\n  },\n  \"colour\": {\n   \"observed\": \"Predominantly monochrome (off-white, black, greys) with subtle muted terracotta/coral accents in opening and book graphics.\"\n  },\n  \"typography\": {\n   \"observed\": \"Modern grotesque / neo-grotesque sans-serif typeface (Inter or similar) set in high contrast weights (Regular and Bold/Black).\"\n  },\n  \"visual_evidence_quality\": {\n   \"observed\": \"High visual clarity using crisp vector mockups, screen demos, and smooth motion graphics.\",\n   \"interpretation\": \"Demonstrates high visual taste in line with the topic of the video.\"\n  },\n  \"techniques_worth_learning\": [\n   {\n    \"technique\": \"Card-stack vertical scroll for presenting multiple feature categories in seconds\",\n    \"example_t\": 36,\n    \"interpretation\": \"Condenses 4 distinct topics (typography, color, spacing, layout) without cluttering the screen.\"\n   },\n   {\n    \"technique\": \"Direct problem-solution framing with immediate visual counter-examples\",\n    \"example_t\": 6,\n    \"interpretation\": \"Keeps retention high by validating viewer frustration with AI visuals.\"\n   }\n  ]\n },\n \"ending\": {\n  \"final_visual\": {\n   \"t\": 59,\n   \"observed\": \"Crown on stylised lowercase 'r' with text 'make sure you Follow InsiderForce the system only sends it to FOLLOWERS insiderforce.io'.\"\n  },\n  \"final_spoken_line\": {\n   \"t\": 57,\n   \"quote\": \"The system only sends it to followers.\"\n  },\n  \"cta\": {\n   \"t\": 47,\n   \"observed\": \"Comment 'HUMAN' to receive ebook and follow InsiderForce.\"\n  }\n },\n \"specific_examples\": [\n  {\n   \"t\": 3,\n   \"claim\": \"Taste Skill gives Claude an actual aesthetic opinion\",\n   \"evidence\": \"Displays Taste Skill graphic card with subtitle 'The Anti-Slop Frontend Framework for AI Agents'.\"\n  },\n  {\n   \"t\": 19,\n   \"claim\": \"Emil Kowalski's Motion Skill adds motion\",\n   \"evidence\": \"Displays Emil Kowalski's verified profile and a demo website animation with intentional easing.\"\n  },\n  {\n   \"t\": 41,\n   \"claim\": \"Impeccable features /polish command\",\n   \"evidence\": \"Shows text 'run /polish before you ship and Claude Sweeps your entire ui'.\"\n  }\n ],\n \"limitations\": [\n  \"Actual terminal code execution for the Claude skills is not directly filmed in a CLI terminal; instead illustrated through UI cards and concepts.\"\n ],\n \"confidence\": {\n  \"visual\": \"high\",\n  \"audio\": \"high\",\n  \"notes\": \"Video and audio quality are clear and crisp throughout.\"\n }\n}"
+  }
+ ]
+}

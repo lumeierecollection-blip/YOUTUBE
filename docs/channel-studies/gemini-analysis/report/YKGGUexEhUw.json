@@ -1,0 +1,172 @@
+{
+ "video_id": "YKGGUexEhUw",
+ "url": "https://www.youtube.com/watch?v=YKGGUexEhUw",
+ "channel_key": "the-last-clause",
+ "reference_channel": "MOON (@Moon-Real)",
+ "role": "reference",
+ "media_resolution": "default",
+ "duration_seconds": 970,
+ "analysed_windows": [
+  [
+   0,
+   600
+  ],
+  [
+   820,
+   971
+  ]
+ ],
+ "not_analysed": [
+  600,
+  820
+ ],
+ "segment_seconds": 150,
+ "analysis_date": "2026-12-14",
+ "label": "AI VIDEO+AUDIO ANALYSIS (Gemini); not human viewing or listening",
+ "attempts": [
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 200,
+   "seconds": 101.3,
+   "error": ""
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 200,
+   "seconds": 88.3,
+   "error": ""
+  },
+  {
+   "seg": [
+    300,
+    450
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 200,
+   "seconds": 193.7,
+   "error": ""
+  },
+  {
+   "seg": [
+    450,
+    600
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 200,
+   "seconds": 98.0,
+   "error": ""
+  },
+  {
+   "seg": [
+    820,
+    970
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 200,
+   "seconds": 171.2,
+   "error": ""
+  },
+  {
+   "seg": [
+    970,
+    971
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 400,
+   "seconds": 0.3,
+   "error": "Unable to process input: the file or media data is empty, corrupted, or malformed."
+  },
+  {
+   "seg": [
+    970,
+    971
+   ],
+   "model": "gemini-3.5-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    970,
+    971
+   ],
+   "model": "gemini-3.5-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    970,
+    971
+   ],
+   "model": "gemini-3.5-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.2,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    970,
+    971
+   ],
+   "model": "gemini-3.5-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    970,
+    971
+   ],
+   "model": "gemini-3.5-flash",
+   "key_index": 1,
+   "http": 400,
+   "seconds": 0.3,
+   "error": "Unable to process input: the file or media data is empty, corrupted, or malformed."
+  },
+  {
+   "seg": [
+    970,
+    971
+   ],
+   "model": "gemini-3.6-flash",
+   "key_index": 0,
+   "http": 400,
+   "seconds": 0.4,
+   "error": "Unable to process input: the file or media data is empty, corrupted, or malformed."
+  }
+ ],
+ "status": "BLOCKED",
+ "error": {
+  "error": {
+   "code": 400,
+   "message": "Unable to process input: the file or media data is empty, corrupted, or malformed.",
+   "status": "INVALID_ARGUMENT"
+  }
+ },
+ "failed_segment": [
+  970,
+  971
+ ]
+}

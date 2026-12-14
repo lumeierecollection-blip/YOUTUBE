@@ -1,0 +1,659 @@
+{
+ "video_id": "uVlj_MhIxmc",
+ "url": "https://www.youtube.com/watch?v=uVlj_MhIxmc",
+ "channel_key": "the-last-clause",
+ "reference_channel": "MOON (@Moon-Real)",
+ "role": "reference",
+ "media_resolution": "default",
+ "duration_seconds": 1059,
+ "analysed_windows": [
+  [
+   0,
+   600
+  ],
+  [
+   909,
+   1060
+  ]
+ ],
+ "not_analysed": [
+  600,
+  909
+ ],
+ "segment_seconds": 150,
+ "analysis_date": "2026-12-14",
+ "label": "AI VIDEO+AUDIO ANALYSIS (Gemini); not human viewing or listening",
+ "attempts": [
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 200,
+   "seconds": 101.9,
+   "error": ""
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.2,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 200,
+   "seconds": 136.8,
+   "error": ""
+  },
+  {
+   "seg": [
+    300,
+    450
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 200,
+   "seconds": 189.2,
+   "error": ""
+  },
+  {
+   "seg": [
+    450,
+    600
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.2,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    450,
+    600
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    450,
+    600
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    450,
+    600
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    450,
+    600
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    450,
+    600
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    450,
+    600
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 503,
+   "seconds": 5.2,
+   "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+  },
+  {
+   "seg": [
+    450,
+    600
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 503,
+   "seconds": 10.7,
+   "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+  },
+  {
+   "seg": [
+    450,
+    600
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 200,
+   "seconds": 114.8,
+   "error": ""
+  },
+  {
+   "seg": [
+    909,
+    1059
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.2,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    909,
+    1059
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    909,
+    1059
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    909,
+    1059
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    909,
+    1059
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    909,
+    1059
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    909,
+    1059
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 503,
+   "seconds": 4.0,
+   "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+  },
+  {
+   "seg": [
+    909,
+    1059
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 200,
+   "seconds": 151.7,
+   "error": ""
+  },
+  {
+   "seg": [
+    1059,
+    1060
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.2,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    1059,
+    1060
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    1059,
+    1060
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    1059,
+    1060
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 400,
+   "seconds": 0.5,
+   "error": "Unable to process input: the file or media data is empty, corrupted, or malformed."
+  },
+  {
+   "seg": [
+    1059,
+    1060
+   ],
+   "model": "gemini-3.5-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    1059,
+    1060
+   ],
+   "model": "gemini-3.5-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    1059,
+    1060
+   ],
+   "model": "gemini-3.5-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    1059,
+    1060
+   ],
+   "model": "gemini-3.5-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    1059,
+    1060
+   ],
+   "model": "gemini-3.5-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.2,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    1059,
+    1060
+   ],
+   "model": "gemini-3.5-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.2,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    1059,
+    1060
+   ],
+   "model": "gemini-3.5-flash",
+   "key_index": 2,
+   "http": 400,
+   "seconds": 0.3,
+   "error": "Unable to process input: the file or media data is empty, corrupted, or malformed."
+  },
+  {
+   "seg": [
+    1059,
+    1060
+   ],
+   "model": "gemini-3.6-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    1059,
+    1060
+   ],
+   "model": "gemini-3.6-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    1059,
+    1060
+   ],
+   "model": "gemini-3.6-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    1059,
+    1060
+   ],
+   "model": "gemini-3.6-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    1059,
+    1060
+   ],
+   "model": "gemini-3.6-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    1059,
+    1060
+   ],
+   "model": "gemini-3.6-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.2,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    1059,
+    1060
+   ],
+   "model": "gemini-3.6-flash",
+   "key_index": 2,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    1059,
+    1060
+   ],
+   "model": "gemini-3.6-flash",
+   "key_index": 2,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    1059,
+    1060
+   ],
+   "model": "gemini-3.6-flash",
+   "key_index": 2,
+   "http": 400,
+   "seconds": 0.3,
+   "error": "Unable to process input: the file or media data is empty, corrupted, or malformed."
+  }
+ ],
+ "status": "BLOCKED",
+ "error": {
+  "error": {
+   "code": 400,
+   "message": "Unable to process input: the file or media data is empty, corrupted, or malformed.",
+   "status": "INVALID_ARGUMENT"
+  }
+ },
+ "failed_segment": [
+  1059,
+  1060
+ ],
+ "raw_segments": [
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "finish_reason": "STOP",
+   "response_text": "{\n \"video\": {\n  \"title_as_shown\": \"NOT OBSERVED\",\n  \"duration_seconds_perceived\": 150,\n  \"language\": \"en\"\n },\n \"opening\": {\n  \"first_visual\": {\n   \"t\": 0,\n   \"observed\": \"Extreme close-up on Patrick Bateman's eyes and face looking forward in neutral lighting.\"\n  },\n  \"first_spoken_line\": {\n   \"t\": 0,\n   \"quote\": \"American Psycho is a warning.\"\n  },\n  \"first_major_edit_or_transition\": {\n   \"t\": 1,\n   \"observed\": \"Bold white capitalised text 'WARNING' flashes across Bateman's face, followed by a cut to the title card at 0:02.\"\n  },\n  \"hook_mechanism\": {\n   \"observed\": \"A bold thematic thesis statement ('American Psycho is a warning') delivered over a tight close-up of Christian Bale, immediately paired with blood-dripping title text and fast-cut violence and internet culture references.\",\n   \"interpretation\": \"Establishes high stakes by reframing a familiar pop-culture cult film as an urgent philosophical caution rather than mere entertainment.\"\n  },\n  \"promise_to_viewer\": {\n   \"interpretation\": \"The video promises to explain why the film maintains an enduring cultural grip and why its diagnosis of modern alienation and psychological repression acts as an antidote to contemporary society.\"\n  }\n },\n \"visual_timeline\": [\n  {\n   \"t_start\": 0,\n   \"t_end\": 2,\n   \"observed\": \"Close-up of Patrick Bateman looking at camera; bold text 'WARNING' flashes on screen.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"static\",\n   \"motion_detail\": \"Static framing of Bateman's face staring directly ahead.\",\n   \"on_screen_text\": \"WARNING\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"none\",\n   \"narration_relation\": \"direct_sync\",\n   \"interpretation\": \"Frames the subject as cautionary and intense.\"\n  },\n  {\n   \"t_start\": 2,\n   \"t_end\": 3,\n   \"observed\": \"Title card reading 'AMERICAN PSYCHO' on a white background with drops of simulated blood dripping down.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Red droplets bleed and smear downwards across stark white backdrop.\",\n   \"on_screen_text\": \"AMERICAN PSYCHO\",\n   \"typography_colour\": \"black with red blood drops\",\n   \"transition_in\": \"hard cut\",\n   \"narration_relation\": \"direct_sync\",\n   \"interpretation\": \"Recalls the iconic opening title graphics of the film.\"\n  },\n  {\n   \"t_start\": 3,\n   \"t_end\": 7,\n   \"observed\": \"Rapid montage of film clips: axe dragging across floor, Bateman in a transparent raincoat splattered with blood, Bateman peeling a cosmetic face mask.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Tracking shot of axe head, medium shot of Bateman walking, tight close-up of Bateman peeling mask.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"hard cut\",\n   \"narration_relation\": \"illustrative\",\n   \"interpretation\": \"Highlights the visceral, superficial, and violent motifs of the character.\"\n  },\n  {\n   \"t_start\": 7,\n   \"t_end\": 12,\n   \"observed\": \"A smartphone displaying YouTube video details, hands holding an iPhone, and an Instagram circle avatar showing Patrick Bateman smoking a cigar with a mobile phone.\",\n   \"asset_type\": \"screen_recording\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Puck zoom onto phone screen and panning between avatar cutouts.\",\n   \"on_screen_text\": \"Creating with Common Sense: YouTube Community Guidelines\",\n   \"typography_colour\": \"white and red\",\n   \"transition_in\": \"slide cut\",\n   \"narration_relation\": \"direct_sync\",\n   \"interpretation\": \"Demonstrates Bateman's ubiquitous presence as profile avatars across social media platforms.\"\n  },\n  {\n   \"t_start\": 12,\n   \"t_end\": 16,\n   \"observed\": \"Hands typing on laptop keyboard transitioning to an expanding grid collage of Patrick Bateman internet memes.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Memes pop and multiply onto screen covering the frame in a dense mosaic.\",\n   \"on_screen_text\": \"EXCUSE ME PAUL\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"overlay pop-in\",\n   \"narration_relation\": \"direct_sync\",\n   \"interpretation\": \"Visually confirms the assertion that American Psycho memes spread like wildfire online.\"\n  },\n  {\n   \"t_start\": 16,\n   \"t_end\": 21,\n   \"observed\": \"Fast-paced stylized montage featuring motion blur, color flashes, Bateman walking in suit with headphones, axe swing, and Bateman smiling in tortoiseshell glasses.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Glitch distortion filters, chromatic aberration, and jump cuts.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"flash transition\",\n   \"narration_relation\": \"illustrative\",\n   \"interpretation\": \"Evokes modern phonk edit / 'sigma male' aesthetic popular on TikTok and YouTube Shorts.\"\n  },\n  {\n   \"t_start\": 21,\n   \"t_end\": 28,\n   \"observed\": \"Film clips of Bateman smiling at an associate, Paul Allen speaking across an office desk, and Bateman shouting intensely in conversation.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Dialogue cuts alternating between character perspectives.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"hard cut\",\n   \"narration_relation\": \"direct_sync\",\n   \"interpretation\": \"Introduces the interpersonal dynamics and simmering aggression beneath formal manners.\"\n  },\n  {\n   \"t_start\": 28,\n   \"t_end\": 33,\n   \"observed\": \"Double exposure overlay of Bateman peeling off his cosmetic face mask over a nighttime Manhattan city skyline, cutting to an aerial panning shot of New York rooftops.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Slow dissolves and aerial pan across skyscrapers.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"dissolve\",\n   \"narration_relation\": \"metaphorical\",\n   \"interpretation\": \"Connects Bateman's internal identity dissociation directly to the cold corporate cityscape.\"\n  },\n  {\n   \"t_start\": 33,\n   \"t_end\": 39,\n   \"observed\": \"Bateman walking through corporate office corridor, followed by dancers on stage in a dim cabaret nightclub under red velvet curtains.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Steadicam follow shot behind Bateman, wide shot of stage performance.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"hard cut\",\n   \"narration_relation\": \"illustrative\",\n   \"interpretation\": \"Contrasts sterile corporate environments with chaotic, hedonistic nightlife.\"\n  },\n  {\n   \"t_start\": 39,\n   \"t_end\": 46,\n   \"observed\": \"Boardroom scene where Bateman and colleagues sit in identical suits and glasses discussing business cards; close-ups of smirking, tense colleagues.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"static\",\n   \"motion_detail\": \"Subtle character movements and eyeline glances around conference table.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"hard cut\",\n   \"narration_relation\": \"direct_sync\",\n   \"interpretation\": \"Illustrates the uniformity, vanity, and interchangeable identity of Wall Street yuppies.\"\n  },\n  {\n   \"t_start\": 46,\n   \"t_end\": 51,\n   \"observed\": \"Bateman in a public telephone booth sobbing uncontrollably into receiver with sweat pouring down his face.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Tight handheld framing capturing emotional breakdown.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"hard cut\",\n   \"narration_relation\": \"contrastive\",\n   \"interpretation\": \"Depicts the ultimate collapse of Bateman's emotional mask.\"\n  },\n  {\n   \"t_start\": 51,\n   \"t_end\": 55,\n   \"observed\": \"News headline 'Netflix employees stage walkout over Dave Chappelle special', academic article abstract 'The Epidemic of Mental Disorders in Business...', and neon smartphone frames with TikTok logo.\",\n   \"asset_type\": \"screen_recording\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Vertical scrolling across articles and neon pulsing framing on app logo.\",\n   \"on_screen_text\": \"Netflix employees stage walkout over Dave Chappelle special\",\n   \"typography_colour\": \"orange and white\",\n   \"transition_in\": \"slide\",\n   \"narration_relation\": \"direct_sync\",\n   \"interpretation\": \"Links the film's themes to modern cultural phenomena: cancel culture, corporate mental illness, and algorithmic addiction.\"\n  },\n  {\n   \"t_start\": 55,\n   \"t_end\": 59,\n   \"observed\": \"Restaurant dialogue scene with Bryce gesturing, Bateman reacting, cutting to a simulated CRT television set displaying static noise.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Static lines and scanlines roll on an old TV graphic frame.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"glitch\",\n   \"narration_relation\": \"illustrative\",\n   \"interpretation\": \"Acts as an episodic chapter break before diving into scene-by-scene analysis.\"\n  },\n  {\n   \"t_start\": 59,\n   \"t_end\": 110,\n   \"observed\": \"Inside the CRT frame, a waiter in a white tuxedo and black bow tie rattles off an elaborate gourmet dinner menu, transitioning to full screen restaurant scene.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Medium close-up of waiter delivering lines smoothly, cutting between waiters.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"zoom out of CRT frame\",\n   \"narration_relation\": \"direct_sync\",\n   \"interpretation\": \"Parodies the pretentious, homogenized culinary consumerism of elite 1980s New York.\"\n  },\n  {\n   \"t_start\": 110,\n   \"t_end\": 120,\n   \"observed\": \"Bateman and three colleagues seated at a dining table with cocktails and a flower vase, engaged in superficial, arrogant conversation.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Medium group shot cutting to close-ups of Carruthers and colleagues.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"hard cut\",\n   \"narration_relation\": \"direct_sync\",\n   \"interpretation\": \"Highlights the narcissism and petty competition among the group.\"\n  },\n  {\n   \"t_start\": 120,\n   \"t_end\": 125,\n   \"observed\": \"The dining table scene appears enclosed within a floating glass crystal sphere / snowglobe against a blue backdrop.\",\n   \"asset_type\": \"animation\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Spherical refraction graphic floating and rotating over table footage.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"graphic overlay\",\n   \"narration_relation\": \"direct_sync\",\n   \"interpretation\": \"Visual metaphor illustrating the narrator's line that the characters are trapped inside their own bubble.\"\n  },\n  {\n   \"t_start\": 125,\n   \"t_end\": 133,\n   \"observed\": \"Office interior where employees work at computers; red animated puppet heads are superimposed over colleagues' heads while Bateman reads a paper and laughs.\",\n   \"asset_type\": \"animation\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Tracking overlay of whimsical red puppets over human faces in office.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"dissolve\",\n   \"narration_relation\": \"metaphorical\",\n   \"interpretation\": \"Emphasizes the idea that colleagues are merely hollow puppets or caricatures rather than real people to one another.\"\n  },\n  {\n   \"t_start\": 133,\n   \"t_end\": 143,\n   \"observed\": \"Noisy nightclub scene: Bateman walks to the crowded bar holding cash; a female bartender screams irritably at him over loud music.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Handheld club footage under neon green and magenta lighting.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"hard cut\",\n   \"narration_relation\": \"direct_sync\",\n   \"interpretation\": \"Sets up the hostile public interaction where Bateman reveals his inner psychosis.\"\n  },\n  {\n   \"t_start\": 143,\n   \"t_end\": 148,\n   \"observed\": \"Bateman calmly and smilingly speaks horrific violent threats to the bartender while leaning against the counter.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"static\",\n   \"motion_detail\": \"Medium close-up of Bateman speaking with a steady sinister smile.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"hard cut\",\n   \"narration_relation\": \"direct_sync\",\n   \"interpretation\": \"Demonstrates Bateman's suppressed murderous desires spilling out in plain sight.\"\n  },\n  {\n   \"t_start\": 148,\n   \"t_end\": 150,\n   \"observed\": \"Bartender hands him glasses without reacting to his words; Bateman turns away into the flashing club crowd.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Bateman turns around holding drinks, lights flicker.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"hard cut\",\n   \"narration_relation\": \"direct_sync\",\n   \"interpretation\": \"Reinforces that people in this society do not listen or care, isolating Bateman in his hallucinated reality.\"\n  }\n ],\n \"audio_timeline\": [\n  {\n   \"t_start\": 0,\n   \"t_end\": 16,\n   \"narration_delivery\": \"Clear, measured British accent with serious, analytical pacing.\",\n   \"music\": \"Low ambient synth drone underneath narrator's voice.\",\n   \"sound_effects\": \"Subtle whooshes on text card and meme pop-ins.\",\n   \"intensity_change\": \"Steady, controlled introduction building momentum.\",\n   \"pause\": \"none\",\n   \"observed\": \"Narrator states: 'American Psycho is a warning. More than 20 years after its release, and American Psycho continues to maintain its cultural grip...'\",\n   \"interpretation\": \"Commands viewer attention with an authoritative analytical tone.\"\n  },\n  {\n   \"t_start\": 16,\n   \"t_end\": 21,\n   \"narration_delivery\": \"Pause in narration during visual meme montage.\",\n   \"music\": \"High-energy electronic phonk / bass-heavy synth snippet.\",\n   \"sound_effects\": \"Glitch sound effects and tape rewinds.\",\n   \"intensity_change\": \"Sudden sharp spike in musical loudness and pace.\",\n   \"pause\": \"16-21\",\n   \"observed\": \"Phonk music beat plays over fast edits before cutting back to film audio.\",\n   \"interpretation\": \"Directly mimics the social media edit culture surrounding Patrick Bateman.\"\n  },\n  {\n   \"t_start\": 21,\n   \"t_end\": 58,\n   \"narration_delivery\": \"Reflective, philosophical essayist delivery, articulating cultural critique.\",\n   \"music\": \"Gentle, atmospheric ambient pad with soft piano notes.\",\n   \"sound_effects\": \"Faint film audio whispers and telephone ring.\",\n   \"intensity_change\": \"Subdued and contemplative.\",\n   \"pause\": \"none\",\n   \"observed\": \"Narrator discusses how the film taps into the psyche of men, masks, and post-modern absurdities.\",\n   \"interpretation\": \"Draws academic and psychological frameworks around the film's satire.\"\n  },\n  {\n   \"t_start\": 58,\n   \"t_end\": 100,\n   \"narration_delivery\": \"Narrator introduces the film's opening scene.\",\n   \"music\": \"Muted transition drone ending into film audio dialogue.\",\n   \"sound_effects\": \"CRT television static buzz and click.\",\n   \"intensity_change\": \"Drops down to let dialogue from the movie take over.\",\n   \"pause\": \"none\",\n   \"observed\": \"Narrator: 'The movie begins in a high-end restaurant where the waiters sound exactly the same...'\",\n   \"interpretation\": \"Transitions smoothly from broad philosophical premise into textual film breakdown.\"\n  },\n  {\n   \"t_start\": 100,\n   \"t_end\": 120,\n   \"narration_delivery\": \"Narration interjected between film dialogue clips.\",\n   \"music\": \"Soft lounge jazz background music from restaurant film audio.\",\n   \"sound_effects\": \"Clinking glasses and restaurant murmur.\",\n   \"intensity_change\": \"Subtle and diegetic.\",\n   \"pause\": \"103-110\",\n   \"observed\": \"Film dialogue of waiter reading specials, followed by Carruthers complaining about the restaurant table.\",\n   \"interpretation\": \"Lets original film audio establish the superficial atmosphere of the characters.\"\n  },\n  {\n   \"t_start\": 120,\n   \"t_end\": 143,\n   \"narration_delivery\": \"Analytical, thematic commentary describing masks and facades.\",\n   \"music\": \"Ambient melodic synth pad with rhythmic pulses.\",\n   \"sound_effects\": \"Club bass thumping beginning around 1:33.\",\n   \"intensity_change\": \"Gradually building towards club scene.\",\n   \"pause\": \"none\",\n   \"observed\": \"Narrator explains how the characters don't know each other and put up facades.\",\n   \"interpretation\": \"Highlights the irony of hyper-social settings masking profound alienation.\"\n  },\n  {\n   \"t_start\": 143,\n   \"t_end\": 150,\n   \"narration_delivery\": \"No voiceover; original film dialogue takes prominence.\",\n   \"music\": \"Loud electronic dance / techno club music playing diegetically.\",\n   \"sound_effects\": \"Club crowd chatter, glasses clinking.\",\n   \"intensity_change\": \"Loud, punchy club atmosphere.\",\n   \"pause\": \"143-150\",\n   \"observed\": \"Bateman speaks line: 'I want to stab you to death and play around with your blood.'\",\n   \"interpretation\": \"Preserves dramatic impact of Bateman's shocking psychopathic declaration.\"\n  }\n ],\n \"story_structure\": [\n  {\n   \"stage\": \"setup\",\n   \"t_start\": 0,\n   \"t_end\": 21,\n   \"observed\": \"Introduces the thesis that American Psycho remains culturally prevalent 20 years later via memes, social media profiles, and viral edits.\",\n   \"interpretation\": \"Establishes cultural relevance and captures the modern internet audience's interest.\"\n  },\n  {\n   \"stage\": \"development\",\n   \"t_start\": 21,\n   \"t_end\": 58,\n   \"observed\": \"Expands on why the film resonates: psychological masking, corporate atomization, loss of authentic self, and postmodern conformity.\",\n   \"interpretation\": \"Lays down the psychological and philosophical lenses (Jungian shadow, persona) through which the film will be examined.\"\n  },\n  {\n   \"stage\": \"evidence\",\n   \"t_start\": 58,\n   \"t_end\": 150,\n   \"observed\": \"Analyses the opening restaurant scene and the nightclub exchange as concrete narrative evidence of social facades and suppressed psychopathy.\",\n   \"interpretation\": \"Demonstrates how specific comedic and terrifying scenes support the overarching thesis of alienation.\"\n  }\n ],\n \"production\": {\n  \"editing_rhythm\": {\n   \"observed\": \"Rapid, dynamic montage cuts during the opening hook and internet culture segments (1 cut every 1-2 seconds), easing into deliberate, longer scene extracts (3-8 seconds) during textual film analysis.\",\n   \"estimated_cuts_per_minute\": 24,\n   \"measured\": false,\n   \"counted_over\": \"0:00 to 2:30\"\n  },\n  \"recurring_visual_devices\": [\n   {\n    \"device\": \"Retro CRT television frame with static overlay\",\n    \"example_timestamps\": [\n     59\n    ]\n   },\n   {\n    \"device\": \"Double exposure / dissolve overlay between character face and environment\",\n    \"example_timestamps\": [\n     28,\n     128\n    ]\n   },\n   {\n    \"device\": \"Collage of digital UI, memes, and social media screenshots\",\n    \"example_timestamps\": [\n     7,\n     14,\n     51\n    ]\n   }\n  ],\n  \"graphic_design_language\": {\n   \"observed\": \"Combination of clean sans-serif typography, stark white title cards with visceral red blood splatter, glitch distortion lines, and smartphone mockups.\"\n  },\n  \"colour\": {\n   \"observed\": \"High contrast palettes ranging from sterile white corporate boardroom hues to warm, saturated amber restaurant lighting and fluorescent neon magenta/green club lighting.\"\n  },\n  \"typography\": {\n   \"observed\": \"Uppercase sans-serif bold type in stark white ('WARNING', 'AMERICAN PSYCHO') and standard screen capture sans-serif font for headlines.\"\n  },\n  \"visual_evidence_quality\": {\n   \"observed\": \"High-definition film clips from American Psycho (2000) mixed with crisp web screenshots, motion graphics, and podcast footage.\",\n   \"interpretation\": \"Maintains professional documentary video-essay standards.\"\n  },\n  \"techniques_worth_learning\": [\n   {\n    \"technique\": \"Incorporating the contemporary meme culture surrounding a classic film into the opening hook\",\n    \"example_t\": 13,\n    \"interpretation\": \"Instantly connects classic cinema analysis to modern youth internet culture.\"\n   },\n   {\n    \"technique\": \"Metaphorical visual overlays (crystal ball, puppet overlays on coworkers)\",\n    \"example_t\": 121,\n    \"interpretation\": \"Translates abstract psychological concepts into memorable, whimsical visual metaphors.\"\n   }\n  ]\n },\n \"ending\": null,\n \"specific_examples\": [\n  {\n   \"t\": 1,\n   \"claim\": \"The film is positioned explicitly as a warning.\",\n   \"evidence\": \"On-screen text 'WARNING' displays across Bateman's face while narrator says 'American Psycho is a warning.'\"\n  },\n  {\n   \"t\": 144,\n   \"claim\": \"Bateman speaks his inner violent thoughts directly to public figures who fail to register them.\",\n   \"evidence\": \"Bateman whispers 'I want to stab you to death and play around with your blood' to the oblivious bartender.\"\n  }\n ],\n \"limitations\": [\n  \"Analysis restricted to the first 150 seconds of the video.\",\n  \"Full resolution of thematic arguments occurs in subsequent segments.\"\n ],\n \"confidence\": {\n  \"visual\": \"high\",\n  \"audio\": \"high\",\n  \"notes\": \"All dialogue, visual assets, film clips, and timestamps directly verified from the provided video segment.\"\n }\n}"
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "finish_reason": "STOP",
+   "response_text": "{\n \"video\": {\n  \"title_as_shown\": \"NOT OBSERVED\",\n  \"duration_seconds_perceived\": 150,\n  \"language\": \"en\"\n },\n \"opening\": null,\n \"visual_timeline\": [\n  {\n   \"t_start\": 150,\n   \"t_end\": 152,\n   \"observed\": \"Christian Bale as Patrick Bateman looking into a mirror with a transparent overlay portrait.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"static\",\n   \"motion_detail\": \"Still shot of Bateman staring intently into the mirror.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"continuation\",\n   \"narration_relation\": \"complementary\",\n   \"interpretation\": \"Illustrates the split identity concept discussed by the narrator.\"\n  },\n  {\n   \"t_start\": 152,\n   \"t_end\": 156,\n   \"observed\": \"Classical artwork showing a figure bent in prayer or submission beneath a glowing celestial disc/sun.\",\n   \"asset_type\": \"archival_photo\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Slow zoom in on the artwork.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Evokes mythological and psychological depth regarding the self and repression.\"\n  },\n  {\n   \"t_start\": 156,\n   \"t_end\": 161,\n   \"observed\": \"Black-and-white illustration of a muscular man seen from behind holding a torch aloft.\",\n   \"asset_type\": \"archival_photo\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Slow zoom into the figure holding the torch.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Visual metaphor for integrating repressed elements of the psyche into consciousness.\"\n  },\n  {\n   \"t_start\": 161,\n   \"t_end\": 164,\n   \"observed\": \"Profile shot of Patrick Bateman smoking a cigar in a dimly lit setting.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Gentle camera drift showing Bateman with blood on his face.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"complementary\",\n   \"interpretation\": \"Shows Bateman indulging in dark hedonism/shadow side.\"\n  },\n  {\n   \"t_start\": 164,\n   \"t_end\": 165,\n   \"observed\": \"Split-screen comparing Bateman smoking a cigar with blood on his face against a close-up of him in conversation.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Two contrasting shots juxtaposed side-by-side.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Contrasting Bateman's shadow self with his outward public persona.\"\n  },\n  {\n   \"t_start\": 165,\n   \"t_end\": 172,\n   \"observed\": \"Bold typography on black screen reading 'INCREASINGLY PROBLEMATIC'.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Text pops onto screen with kinetic motion on black void.\",\n   \"on_screen_text\": \"INCREASINGLY PROBLEMATIC\",\n   \"typography_colour\": \"white and red\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Emphasizes the narrative shift toward Bateman's psychological crisis.\"\n  },\n  {\n   \"t_start\": 172,\n   \"t_end\": 179,\n   \"observed\": \"Bateman washing his face in the shower, followed by standing before a bathroom cabinet mirror filled with grooming products.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Close-up of face washing, then reverse shot behind Bateman looking at shelves.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Introduces the iconic morning routine illustrating Bateman's obsession with superficial perfection.\"\n  },\n  {\n   \"t_start\": 179,\n   \"t_end\": 186,\n   \"observed\": \"Close-ups of designer cosmetics and skincare bottles, interspersed with Bateman lying down wearing an eye ice-pack mask.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Panning across cosmetic labels; cutting to wide low shot on the floor.\",\n   \"on_screen_text\": \"POUR HOMME\",\n   \"typography_colour\": \"gold/black\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Depicts consumerism as a tool for constructing an artificial identity.\"\n  },\n  {\n   \"t_start\": 186,\n   \"t_end\": 199,\n   \"observed\": \"Bateman looking into the mirror with a clear peel-off facial mask, then slowly beginning to peel it off from his forehead and cheeks.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Extreme close-up as fingers grip and peel the transparent layer.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Visually embodies the literal and metaphorical peeling off of a mask/persona.\"\n  },\n  {\n   \"t_start\": 199,\n   \"t_end\": 217,\n   \"observed\": \"Montage of towering, repetitive glass-and-steel skyscrapers in a modern metropolis, shot from low and high angles.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Tilting and tracking shots along monolithic office facades.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Illustrates the soul-crushing corporate monotony and interchangeable architecture of modern city life.\"\n  },\n  {\n   \"t_start\": 217,\n   \"t_end\": 223,\n   \"observed\": \"Corporate office corridor where identically dressed men in suits pass each other holding briefcases.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Tracking shot following Bateman from behind as colleagues walk past.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Highlights corporate conformity and identity erasure among executives.\"\n  },\n  {\n   \"t_start\": 223,\n   \"t_end\": 230,\n   \"observed\": \"Secretary walks into Bateman's minimalist office where he hangs up his suit coat by large high-rise windows.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Medium wide shot tracking Jean entering the office.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"complementary\",\n   \"interpretation\": \"Demonstrates the clinical, pristine environment in which Bateman operates.\"\n  },\n  {\n   \"t_start\": 230,\n   \"t_end\": 241,\n   \"observed\": \"Montage of office culture across cinematic history: vintage black-and-white cubicles, robotic 3D animations, bureaucratic chaos, and corporate satire films (Office Space, Swimming with Sharks).\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Rapid cuts between various film clips depicting bleak corporate environments.\",\n   \"on_screen_text\": \"Is This Good for the COMPANY\",\n   \"typography_colour\": \"green and black\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Provides cultural context of the dehumanizing office archetype.\"\n  },\n  {\n   \"t_start\": 241,\n   \"t_end\": 249,\n   \"observed\": \"Silhouette of a man sitting in despair before floor-to-ceiling windows, followed by Bateman on the telephone in his office.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Static dramatic silhouette followed by close medium shot of Bateman talking on the phone.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Underlines loneliness and emotional emptiness hidden behind high-flying careers.\"\n  },\n  {\n   \"t_start\": 249,\n   \"t_end\": 255,\n   \"observed\": \"High contrast black-and-white image of a man holding his head in anguish, followed by book cover of Friedrich Nietzsche's 'Beyond Good and Evil'.\",\n   \"asset_type\": \"document\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Book cover graphic zooms in over blurred office background.\",\n   \"on_screen_text\": \"BEYOND GOOD AND EVIL FRIEDRICH NIETZSCHE\",\n   \"typography_colour\": \"black and white\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Frames Bateman's internal rupture within Nietzschean philosophical concepts.\"\n  },\n  {\n   \"t_start\": 255,\n   \"t_end\": 260,\n   \"observed\": \"Bateman peeling the translucent mask completely from his face in a continuous slow movement.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Close-up on his eyes and nose as mask stretches and pulls away.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"complementary\",\n   \"interpretation\": \"Metaphor for attempting to escape the confines of conventional social roles.\"\n  },\n  {\n   \"t_start\": 260,\n   \"t_end\": 274,\n   \"observed\": \"Bateman in dark suit staring ahead intensely, then cuts to businessmen laughing, smoking cigars, and clinking drinks at an upscale bar, ending on the red droplet title screen of 'AMERICAN PSYCHO'.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Shots of shallow socializing cut to graphic red liquid splash on white background with title.\",\n   \"on_screen_text\": \"AMERICAN PSYCHO\",\n   \"typography_colour\": \"black\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Sets up the core thesis of the video essay before transitioning into the film analysis.\"\n  },\n  {\n   \"t_start\": 274,\n   \"t_end\": 286,\n   \"observed\": \"Bateman and Evelyn sitting in the back of a taxi cab at night; Bateman is wearing headphones and staring blankly ahead.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Medium two-shot tracking cab movement, cutting to close-up of Bateman removing earphone.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Demonstrates his alienation from his fiancee and his desire merely to blend into society.\"\n  },\n  {\n   \"t_start\": 286,\n   \"t_end\": 300,\n   \"observed\": \"Exterior of trendy nightclub/restaurant 'espace', followed by Evelyn and Patrick entering and greeting acquaintances.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Tracking exterior shot into brick hallway, then cutting to restaurant floor.\",\n   \"on_screen_text\": \"espace\",\n   \"typography_colour\": \"stencil cutout on metallic sign\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Illustrates the performative and superficial nature of Bateman's social milieu.\"\n  }\n ],\n \"audio_timeline\": [\n  {\n   \"t_start\": 150,\n   \"t_end\": 165,\n   \"narration_delivery\": \"Analytical and measured tone, switching between philosophical voiceover clip and main essay narrator.\",\n   \"music\": \"Low ambient synth drone and atmospheric underscore.\",\n   \"sound_effects\": \"none\",\n   \"intensity_change\": \"steady\",\n   \"pause\": \"none\",\n   \"observed\": \"Spoken: '...a path to a greater character, to a more effectual approach to life, lies in integrating those elements of our psyche that for too long have been repressed and denied.'\",\n   \"interpretation\": \"Introduces the Jungian shadow integration framework.\"\n  },\n  {\n   \"t_start\": 165,\n   \"t_end\": 172,\n   \"narration_delivery\": \"Clear, slightly rhythmic British narrator accent.\",\n   \"music\": \"Deep pulsing electronic bass pad building momentum.\",\n   \"sound_effects\": \"Subtle whoosh on text transition.\",\n   \"intensity_change\": \"rising\",\n   \"pause\": \"brief pause after 'increasingly problematic'\",\n   \"observed\": \"Spoken: '...the bifurcation between Patrick's shadow self and his public persona becomes increasingly problematic.'\",\n   \"interpretation\": \"Establishes narrative stakes.\"\n  },\n  {\n   \"t_start\": 172,\n   \"t_end\": 188,\n   \"narration_delivery\": \"Engaging expository delivery breaking down Bateman's routine.\",\n   \"music\": \"Gentle, elegant synth texture mimicking sterile morning routine.\",\n   \"sound_effects\": \"none\",\n   \"intensity_change\": \"steady\",\n   \"pause\": \"none\",\n   \"observed\": \"Spoken: 'The film then cuts to the infamous scene of Bateman's morning beautification routine... the film makes a key point in showing the plasticness and the absurdity of the efforts we go to...'\",\n   \"interpretation\": \"Critiques consumerist self-care as masking genuine selfhood.\"\n  },\n  {\n   \"t_start\": 188,\n   \"t_end\": 199,\n   \"narration_delivery\": \"Whispered internal monologue from Christian Bale (film audio clip).\",\n   \"music\": \"Chilling, minimalist synth note hanging in air.\",\n   \"sound_effects\": \"Subtle peel sound as mask is pulled.\",\n   \"intensity_change\": \"quiet and intimate\",\n   \"pause\": \"measured pauses between sentences\",\n   \"observed\": \"Spoken dialogue from film: 'There is an idea of a Patrick Bateman, some kind of abstraction, but there is no real me, only an entity, something illusory.'\",\n   \"interpretation\": \"Direct articulation of the protagonist's derealization.\"\n  },\n  {\n   \"t_start\": 199,\n   \"t_end\": 223,\n   \"narration_delivery\": \"Narrator resumes with critical cultural analysis.\",\n   \"music\": \"Driving rhythmic synth baseline enters.\",\n   \"sound_effects\": \"none\",\n   \"intensity_change\": \"rising\",\n   \"pause\": \"none\",\n   \"observed\": \"Spoken: 'And this is seen everywhere within the film, where we see the bland staleness of modern metropolises... with each office within each building being the same artificial box with the same artificial lighting...'\",\n   \"interpretation\": \"Connects Bateman's empty identity to modern urban architecture and workplaces.\"\n  },\n  {\n   \"t_start\": 223,\n   \"t_end\": 255,\n   \"narration_delivery\": \"Passionate, slightly melancholic critique of modern work culture.\",\n   \"music\": \"Layered electronic drone with emotive synth progression.\",\n   \"sound_effects\": \"none\",\n   \"intensity_change\": \"moderate\",\n   \"pause\": \"slight breath before philosophy section\",\n   \"observed\": \"Spoken: '...where you live in a box and work for an uncaring machine that demands productivity... where everyone's wearing the exact same clothes they don't want to wear...'\",\n   \"interpretation\": \"Appeals to viewer empathy regarding the alienation of corporate employment.\"\n  },\n  {\n   \"t_start\": 255,\n   \"t_end\": 274,\n   \"narration_delivery\": \"Intellectual exposition summarizing Nietzschean concepts and cultural repression.\",\n   \"music\": \"Crescendo in electronic synth pads culminating at the title card.\",\n   \"sound_effects\": \"Impact hit on title drop.\",\n   \"intensity_change\": \"climax\",\n   \"pause\": \"short pause as title appears\",\n   \"observed\": \"Spoken: '...which to Nietzsche was a key part of self-development... And this is exactly what American Psycho taps into.'\",\n   \"interpretation\": \"Concludes the philosophical introduction of the video essay.\"\n  },\n  {\n   \"t_start\": 274,\n   \"t_end\": 300,\n   \"narration_delivery\": \"Narrator transitions into scene-by-scene analysis; film audio dialogue cut in.\",\n   \"music\": \"Low background synth pad underneath diegetic film sound.\",\n   \"sound_effects\": \"Taxi engine hum, restaurant chatter, clinking cutlery.\",\n   \"intensity_change\": \"steady\",\n   \"pause\": \"pause for Bateman's spoken line: 'Because I want to fit in.'\",\n   \"observed\": \"Spoken: 'We see this in the next scene where Patrick is with his fiancee on another night out... In this scene it quickly becomes obvious that their relationship is only a social mask...'\",\n   \"interpretation\": \"Demonstrates Bateman's social facade in practice.\"\n  }\n ],\n \"story_structure\": [\n  {\n   \"stage\": \"setup\",\n   \"t_start\": 150,\n   \"t_end\": 172,\n   \"observed\": \"The narrator explains psychological theories of the shadow self and the crisis created by repressing it.\",\n   \"interpretation\": \"Frames the upcoming analysis within psychological concepts.\"\n  },\n  {\n   \"stage\": \"evidence\",\n   \"t_start\": 172,\n   \"t_end\": 199,\n   \"observed\": \"Analysis of Bateman's morning beauty routine as physical proof of constructing an artificial persona.\",\n   \"interpretation\": \"Uses the movie's most famous monologue to ground the essay's philosophical thesis.\"\n  },\n  {\n   \"stage\": \"escalation\",\n   \"t_start\": 199,\n   \"t_end\": 260,\n   \"observed\": \"Broadening the critique from Bateman's individual psychology to the modern corporate ecosystem and postmodern office life.\",\n   \"interpretation\": \"Validates the viewer's likely feelings of corporate disillusionment.\"\n  },\n  {\n   \"stage\": \"development\",\n   \"t_start\": 260,\n   \"t_end\": 300,\n   \"observed\": \"Title card drop followed by analysis of Bateman's relationship with his fiancee and high-society dining.\",\n   \"interpretation\": \"Transitions into deep structural examination of the movie's social scenes.\"\n  }\n ],\n \"production\": {\n  \"editing_rhythm\": {\n   \"observed\": \"Consistent cutting between movie footage, B-roll clips, archival art, and motion graphics timed smoothly with narrator cadences.\",\n   \"estimated_cuts_per_minute\": 15,\n   \"measured\": false,\n   \"counted_over\": \"150s to 300s\"\n  },\n  \"recurring_visual_devices\": [\n   {\n    \"device\": \"Direct quotes from the film layered over character close-ups\",\n    \"example_timestamps\": [\n     188,\n     286\n    ]\n   },\n   {\n    \"device\": \"Juxtaposition of film scenes with external cultural/cinematic references\",\n    \"example_timestamps\": [\n     232,\n     252\n    ]\n   }\n  ],\n  \"graphic_design_language\": {\n   \"observed\": \"Minimalist bold sans-serif text cards on pure black and stark white backgrounds, mirroring the film's aesthetic.\"\n  },\n  \"colour\": {\n   \"observed\": \"Muted, desaturated cool tones (grays, blues) in office and skyscraper scenes punctuated by blood red and sterile white.\"\n  },\n  \"typography\": {\n   \"observed\": \"Clean, bold uppercase sans-serif fonts in white and red.\"\n  },\n  \"visual_evidence_quality\": {\n   \"observed\": \"High-definition film transfers combined with scans of historical artworks and book covers.\",\n   \"interpretation\": \"Gives the essay an academic yet cinematic quality.\"\n  },\n  \"techniques_worth_learning\": [\n   {\n    \"technique\": \"Seamless audio handoff between narrator commentary and iconic film dialogue\",\n    \"example_t\": 188,\n    \"interpretation\": \"Lets the film character articulate the exact emotional point the narrator just established.\"\n   }\n  ]\n },\n \"ending\": null,\n \"specific_examples\": [\n  {\n   \"t\": 188,\n   \"claim\": \"Bateman acknowledges his own complete lack of genuine identity.\",\n   \"evidence\": \"Christian Bale's character states in voiceover: 'There is an idea of a Patrick Bateman... but there is no real me.'\"\n  },\n  {\n   \"t\": 289,\n   \"claim\": \"Bateman explicitly confirms his motive for conformity.\",\n   \"evidence\": \"Bateman says aloud in the taxi: 'Because I want to fit in.'\"\n  }\n ],\n \"limitations\": [\n  \"This review represents only the 150-300 second segment of the full video.\"\n ],\n \"confidence\": {\n  \"visual\": \"high\",\n  \"audio\": \"high\",\n  \"notes\": \"Both visuals and dialogue tracks were clear and readily identifiable.\"\n }\n}"
+  },
+  {
+   "seg": [
+    300,
+    450
+   ],
+   "model": "gemini-3.8-flash",
+   "finish_reason": "STOP",
+   "response_text": "{\n \"video\": {\n  \"title_as_shown\": \"NOT OBSERVED\",\n  \"duration_seconds_perceived\": 450,\n  \"language\": \"en\"\n },\n \"opening\": null,\n \"visual_timeline\": [\n  {\n   \"t_start\": 300,\n   \"t_end\": 306,\n   \"observed\": \"Film clip from American Psycho: Courtney and Luis seated at a dimly lit restaurant table, smoking and whispering.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Slow pan across the dinner table past restaurant decorations\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"illustrative\",\n   \"interpretation\": \"Introduces the dysfunctional social dynamic and underlying affairs among Bateman's peer group.\"\n  },\n  {\n   \"t_start\": 306,\n   \"t_end\": 312,\n   \"observed\": \"Bryce eats sushi with chopsticks while smiling beside Courtney at the dinner table.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Medium two-shot tracking slightly\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"illustrative\",\n   \"interpretation\": \"Depicts immediate sensory gratification and superficial socializing.\"\n  },\n  {\n   \"t_start\": 312,\n   \"t_end\": 319,\n   \"observed\": \"Patrick Bateman speaks at the dinner table, then cut to Luis Carruthers smiling across the table.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"static\",\n   \"motion_detail\": \"Shot-reverse-shot dialogue setup\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"lead-in\",\n   \"interpretation\": \"Sets up Bateman's performative speech to his dinner companions.\"\n  },\n  {\n   \"t_start\": 319,\n   \"t_end\": 337,\n   \"observed\": \"Bateman speaks aloud directly to the group; cuts show Evelyn (Reese Witherspoon) holding chopsticks, Luis smoking, and gothic patrons at an adjacent table listening.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Alternating close-ups and reaction shots across the restaurant table\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct_speech\",\n   \"interpretation\": \"Showcases Bateman reciting virtuous talking points in an utterly robotic, performative manner.\"\n  },\n  {\n   \"t_start\": 338,\n   \"t_end\": 340,\n   \"observed\": \"Bateman sits in his corporate office in front of closed window blinds, wearing a tailored suit.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"static\",\n   \"motion_detail\": \"Static medium close-up\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"illustrative\",\n   \"interpretation\": \"Visualizes Bateman as an interchangeable corporate clone.\"\n  },\n  {\n   \"t_start\": 341,\n   \"t_end\": 346,\n   \"observed\": \"Brief cuts back to Bateman speaking at the dinner table and Bryce reacting.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"static\",\n   \"motion_detail\": \"Rapid cuts between speaker and listener\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"illustrative\",\n   \"interpretation\": \"Emphasizes the sterile social feedback loop among the characters.\"\n  },\n  {\n   \"t_start\": 346,\n   \"t_end\": 350,\n   \"observed\": \"Four businessmen in suits recline in leather armchairs at a private lounge, laughing and gesturing.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"static\",\n   \"motion_detail\": \"Wide shot of corporate lounge interior\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"illustrative\",\n   \"interpretation\": \"Illustrates the uniform lifestyle and smug comfort of Wall Street bankers.\"\n  },\n  {\n   \"t_start\": 350,\n   \"t_end\": 358,\n   \"observed\": \"Rapid montage: Bateman flexing during a sexual encounter, talking at dinner, grimacing during intimacy, and smiling while walking down a dark street.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Montage of disparate short clips from across the film\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"illustrative\",\n   \"interpretation\": \"Contrasts the public mask with Bateman's private narcissism and depravity.\"\n  },\n  {\n   \"t_start\": 359,\n   \"t_end\": 365,\n   \"observed\": \"Alternative patrons in black gothic styling observing Bateman at the dinner table as he speaks.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"static\",\n   \"motion_detail\": \"Medium close-ups of observers\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"illustrative\",\n   \"interpretation\": \"Highlights the juxtaposition of Bateman's moralizing speech with an indifferent or bewildered audience.\"\n  },\n  {\n   \"t_start\": 365,\n   \"t_end\": 382,\n   \"observed\": \"Bateman at a dry cleaner shop, aggressively gesturing and yelling at the elderly Asian proprietors behind the counter; a bloody sheet in clear plastic is held up.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Medium shots tracking Bateman pacing agitatedly in his overcoat\",\n   \"on_screen_text\": \"Better When Your Clothes Look Better! / You Feel Better When Your Clothes Look Better !\",\n   \"typography_colour\": \"black, white, red banner\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct_speech\",\n   \"interpretation\": \"Demonstrates the sudden eruption of Bateman's genuine hostility and racism beneath his polite facade.\"\n  },\n  {\n   \"t_start\": 382,\n   \"t_end\": 384,\n   \"observed\": \"Extreme close-up of Bateman peeling a transparent facial mask off his forehead.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Slow hand movement peeling mask\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"metaphorical\",\n   \"interpretation\": \"Visual metaphor for shedding the false persona and exposing the underlying monster.\"\n  },\n  {\n   \"t_start\": 384,\n   \"t_end\": 397,\n   \"observed\": \"Bateman continues shouting at the dry cleaner staff, then instantly snaps into a calm, charming smile as an acquaintance enters through the door.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Two-shot to Bateman medium shot showing abrupt facial transformation\",\n   \"on_screen_text\": \"Sorry We're CLOSED\",\n   \"typography_colour\": \"red and white sign\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"illustrative\",\n   \"interpretation\": \"Illustrates how seamlessly Bateman toggles between psychotic rage and polished etiquette depending on social status.\"\n  },\n  {\n   \"t_start\": 397,\n   \"t_end\": 402,\n   \"observed\": \"Bateman in a white bathrobe looking impassively into a mirror.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"static\",\n   \"motion_detail\": \"Static medium shot\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"illustrative\",\n   \"interpretation\": \"Emphasizes his emotional detachment and empty self-obsession.\"\n  },\n  {\n   \"t_start\": 402,\n   \"t_end\": 415,\n   \"observed\": \"Bateman, Van Patten, and Bryce in the boardroom comparing business cards; Paul Allen enters and smirks.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Shifts between medium shots and tight facial close-ups with glasses\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"illustrative\",\n   \"interpretation\": \"Depicts corporate posturing and hyper-competitive insecurity over trivial signifiers.\"\n  },\n  {\n   \"t_start\": 416,\n   \"t_end\": 420,\n   \"observed\": \"Screen recording of YouTube news segment showing Harvey Weinstein on MSNBC.\",\n   \"asset_type\": \"screen_recording\",\n   \"motion\": \"static\",\n   \"motion_detail\": \"Web interface frame with video playback\",\n   \"on_screen_text\": \"Hillary Clinton Surrogate Harvey Weinstein Smears Bernie Sanders As Sexist On MSNBC\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"supporting_evidence\",\n   \"interpretation\": \"Draws a real-world parallel to Hollywood figures publicly championing progressive causes while harboring abusive behavior.\"\n  },\n  {\n   \"t_start\": 420,\n   \"t_end\": 425,\n   \"observed\": \"Black-and-white close-up footage of Harvey Weinstein's face.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Slow zoom in on face\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"supporting_evidence\",\n   \"interpretation\": \"Reinforces the narrative of a concealed predatory reputation.\"\n  },\n  {\n   \"t_start\": 425,\n   \"t_end\": 434,\n   \"observed\": \"Former NY Governor Andrew Cuomo speaking at a press conference podium in front of wooden paneling and flags.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Medium talking head with hand gestures\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"supporting_evidence\",\n   \"interpretation\": \"Provides another real-world political example of public moralizing juxtaposed against subsequent misconduct allegations.\"\n  },\n  {\n   \"t_start\": 434,\n   \"t_end\": 445,\n   \"observed\": \"New York State Attorney General Letitia James delivering a press briefing behind a seal and flags, with a sign language interpreter inset on the right.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"static\",\n   \"motion_detail\": \"Static wide-medium shot of podium\",\n   \"on_screen_text\": \"New York State Attorney General Letitia James / Letitia James New York State Attorney General\",\n   \"typography_colour\": \"white on blue bar\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"supporting_evidence\",\n   \"interpretation\": \"Presents official legal confirmation of the political misconduct referenced by the narrator.\"\n  },\n  {\n   \"t_start\": 445,\n   \"t_end\": 450,\n   \"observed\": \"Bateman talking on a black corded landline phone at home; cut to Bateman donning black leather gloves behind Luis Carruthers at a public restroom urinal.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Close-up tracking behind Luis to Bateman's stalking posture\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"illustrative\",\n   \"interpretation\": \"Returns to Bateman's extreme violent reality compared to his public posturing.\"\n  }\n ],\n \"audio_timeline\": [\n  {\n   \"t_start\": 300,\n   \"t_end\": 319,\n   \"narration_delivery\": \"analytical, measured British accent\",\n   \"music\": \"low ambient synth underscore\",\n   \"sound_effects\": \"restaurant murmurs and glass clinks\",\n   \"intensity_change\": \"steady\",\n   \"pause\": \"none\",\n   \"observed\": \"Narrator explains that Patrick is indifferent to his fianc\u00e9e's affair because of his own hedonism and introduces Bateman's speech.\",\n   \"interpretation\": \"Frames the upcoming scene as the thematic crux of the video essay.\"\n  },\n  {\n   \"t_start\": 319,\n   \"t_end\": 337,\n   \"narration_delivery\": \"film dialogue (Christian Bale)\",\n   \"music\": \"diegetic background restaurant jazz\",\n   \"sound_effects\": \"glassware clinking, restaurant ambience\",\n   \"intensity_change\": \"rising clarity\",\n   \"pause\": \"voiceover paused\",\n   \"observed\": \"Bateman speaks aloud: 'and oppose racial discrimination and promote civil rights while also promoting equal rights for women. Most importantly, we have to promote general social concern. We have to encourage a return to traditional moral values.'\",\n   \"interpretation\": \"Demonstrates Bateman reciting a checklist of acceptable social talking points.\"\n  },\n  {\n   \"t_start\": 337,\n   \"t_end\": 365,\n   \"narration_delivery\": \"analytical essay narration\",\n   \"music\": \"ambient synth drone\",\n   \"sound_effects\": \"none\",\n   \"intensity_change\": \"moderate\",\n   \"pause\": \"none\",\n   \"observed\": \"Narrator analyzes Bateman as a corporate clone maintaining a bland public persona while leading an opposing private life.\",\n   \"interpretation\": \"Connects Bateman's speech directly to the concept of the 'shadow self' and moral hypocrisy.\"\n  },\n  {\n   \"t_start\": 365,\n   \"t_end\": 382,\n   \"narration_delivery\": \"film dialogue and shouts (Christian Bale)\",\n   \"music\": \"tense film score\",\n   \"sound_effects\": \"dry cleaning plastic rustling\",\n   \"intensity_change\": \"sharp spike\",\n   \"pause\": \"voiceover paused\",\n   \"observed\": \"Bateman yells hysterically: 'Listen, I cannot understand you! It's crazy! You're a fool! I can't cope with this stupid bitch!' while dry cleaner owners shout back.\",\n   \"interpretation\": \"Sonic rupture demonstrating Bateman's loss of control and underlying bigotry.\"\n  },\n  {\n   \"t_start\": 382,\n   \"t_end\": 416,\n   \"narration_delivery\": \"analytical voiceover\",\n   \"music\": \"rhythmic low electronic pulse\",\n   \"sound_effects\": \"none\",\n   \"intensity_change\": \"steady\",\n   \"pause\": \"none\",\n   \"observed\": \"Narrator discusses Bateman's repressed shadow side, the mask falling off, and compares it to real-world elites preaching social justice.\",\n   \"interpretation\": \"Pivots the film critique to real-world political and cultural commentary.\"\n  },\n  {\n   \"t_start\": 416,\n   \"t_end\": 445,\n   \"narration_delivery\": \"broadcast news archival audio\",\n   \"music\": \"low somber background drone\",\n   \"sound_effects\": \"none\",\n   \"intensity_change\": \"documentary style\",\n   \"pause\": \"essay narration paused\",\n   \"observed\": \"MSNBC interview audio with Harvey Weinstein, followed by news anchor voiceover, Andrew Cuomo stating 'Harassment, sexual abuse of women is a widespread, pervasive issue', and Letitia James announcing investigation findings against Cuomo.\",\n   \"interpretation\": \"Utilizes actual news broadcasts as external evidence to validate the video's thesis on corporate/political hypocrisy.\"\n  },\n  {\n   \"t_start\": 445,\n   \"t_end\": 450,\n   \"narration_delivery\": \"analytical voiceover\",\n   \"music\": \"dark ambient synthesizer\",\n   \"sound_effects\": \"leather glove stretch sound\",\n   \"intensity_change\": \"subdued, sinister\",\n   \"pause\": \"none\",\n   \"observed\": \"Narrator resumes: 'However, in American Psycho, this is represented with Bateman watching porn, murdering people...'\",\n   \"interpretation\": \"Re-grounds the essay back in the fictional narrative of American Psycho.\"\n  }\n ],\n \"story_structure\": [\n  {\n   \"stage\": \"development\",\n   \"t_start\": 300,\n   \"t_end\": 337,\n   \"observed\": \"Examination of Patrick Bateman's dinner speech on civil rights, women's rights, and traditional moral values.\",\n   \"interpretation\": \"Exposes the performative moralism mandated by the film's elite social circle.\"\n  },\n  {\n   \"stage\": \"escalation\",\n   \"t_start\": 338,\n   \"t_end\": 397,\n   \"observed\": \"Juxtaposition of Bateman's high-minded monologue against his erratic, abusive tirade at the dry cleaner over bloodstained sheets.\",\n   \"interpretation\": \"Demonstrates the violent contradiction between the outward persona and the repressed shadow reality.\"\n  },\n  {\n   \"stage\": \"evidence\",\n   \"t_start\": 398,\n   \"t_end\": 445,\n   \"observed\": \"Comparison of the film's satirical depiction with real-world news footage involving Harvey Weinstein and Andrew Cuomo.\",\n   \"interpretation\": \"Extends the film's satire to modern sociopolitical elites who weaponize virtuous rhetoric to mask predatory behavior.\"\n  },\n  {\n   \"stage\": \"payoff\",\n   \"t_start\": 446,\n   \"t_end\": 450,\n   \"observed\": \"Return to Bateman's literal criminal and murderous private life in the film.\",\n   \"interpretation\": \"Reiterates the extreme fictional representation of this cultural phenomenon.\"\n  }\n ],\n \"production\": {\n  \"editing_rhythm\": {\n   \"observed\": \"Fast, montage-driven cutting when highlighting Bateman's hypocrisy (shots lasting 1-3 seconds), slowing down during archival speech clips (5-10 seconds per clip).\",\n   \"estimated_cuts_per_minute\": 24,\n   \"measured\": false,\n   \"counted_over\": \"300s to 450s (150-second window)\"\n  },\n  \"recurring_visual_devices\": [\n   {\"device\": \"Direct movie dialogue extraction\", \"example_timestamps\": [319, 375]},\n   {\"device\": \"Archival news screen captures and broadcasts\", \"example_timestamps\": [416, 425, 434]},\n   {\"device\": \"Thematic contrast montages (public vs. private Bateman)\", \"example_timestamps\": [350, 382]}\n  ],\n  \"graphic_design_language\": {\n   \"observed\": \"Unmodified movie footage interspersed with standard broadcast news overlays and YouTube UI captures.\"\n  },\n  \"colour\": {\n   \"observed\": \"Warm, amber-toned interior lighting in movie scenes contrasted with sterile news studio lighting and cool grey institutional press briefing palettes.\"\n  },\n  \"typography\": {\n   \"observed\": \"Broadcast lower-third white sans-serif text on blue/black boxes from official press conferences and YouTube channel titles.\"\n  },\n  \"visual_evidence_quality\": {\n   \"observed\": \"High-definition film transfer mixed with standard 1080p web broadcast clips.\",\n   \"interpretation\": \"Straightforward visual curation typical of analytical video essays.\"\n  },\n  \"techniques_worth_learning\": [\n   {\n    \"technique\": \"Juxtaposition of speech with contradictory action\",\n    \"example_t\": 365,\n    \"interpretation\": \"Cutting directly from high-minded moral lecturing to an abusive tantrum over bloodied sheets highlights character hypocrisy without needing verbose explanation.\"\n   }\n  ]\n },\n \"ending\": null,\n \"specific_examples\": [\n  {\n   \"t\": 320,\n   \"claim\": \"Bateman delivers a socially conscious speech advocating civil rights and moral values.\",\n   \"evidence\": \"Christian Bale's Bateman states: 'and oppose racial discrimination and promote civil rights while also promoting equal rights for women... return to traditional moral values.'\"\n  },\n  {\n   \"t\": 375,\n   \"claim\": \"Bateman drops his moral mask at the dry cleaners.\",\n   \"evidence\": \"Bateman screams at the elderly shopkeeper: 'Listen, I cannot understand you! It's crazy! You're a fool! I can't cope with this stupid bitch!'\"\n  },\n  {\n   \"t\": 435,\n   \"claim\": \"Real-world politicians accused of hypocrisy are presented as parallels.\",\n   \"evidence\": \"Attorney General Letitia James is seen announcing that 'Governor Andrew Cuomo sexually harassed multiple women'.\"\n  }\n ],\n \"limitations\": [\n  \"Only the segment from 300 to 450 seconds was analyzed as instructed.\",\n  \"Video title and end screen CTA were outside this segment boundary.\"\n ],\n \"confidence\": {\n  \"visual\": \"high\",\n  \"audio\": \"high\",\n  \"notes\": \"Both visual footage and audio dialogue tracks are clear and cleanly transcribed.\"\n }\n}"
+  },
+  {
+   "seg": [
+    450,
+    600
+   ],
+   "model": "gemini-3.8-flash",
+   "finish_reason": "STOP",
+   "response_text": "{\n \"video\": {\n  \"title_as_shown\": \"NOT OBSERVED\",\n  \"duration_seconds_perceived\": 150,\n  \"language\": \"en\"\n },\n \"opening\": null,\n \"visual_timeline\": [\n  {\n   \"t_start\": 450,\n   \"t_end\": 452,\n   \"observed\": \"Patrick Bateman flexing in mirror while engaging in sexual encounter in his apartment.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Hand and body movement across mirror reflection.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"illustrative\",\n   \"interpretation\": \"Highlights Bateman's extreme narcissism and vanity.\"\n  },\n  {\n   \"t_start\": 452,\n   \"t_end\": 455,\n   \"observed\": \"A woman lying in bed on the phone, visibly crying.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"static\",\n   \"motion_detail\": \"Subtle character facial movement as she holds phone receiver.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"illustrative\",\n   \"interpretation\": \"Depicts emotional distress caused by shallow social dynamics.\"\n  },\n  {\n   \"t_start\": 455,\n   \"t_end\": 458,\n   \"observed\": \"Solid black transition screen.\",\n   \"asset_type\": \"other\",\n   \"motion\": \"static\",\n   \"motion_detail\": \"None\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"off-topic\",\n   \"interpretation\": \"Acts as a chapter or scene divider in the essay.\"\n  },\n  {\n   \"t_start\": 458,\n   \"t_end\": 465,\n   \"observed\": \"Corporate businessmen in grey suits enter a boardroom; Paul Allen (Jared Leto) gestures while speaking.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Tracking characters entering and sitting down at table.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"supportive\",\n   \"interpretation\": \"Introduces the iconic business card sequence.\"\n  },\n  {\n   \"t_start\": 465,\n   \"t_end\": 475,\n   \"observed\": \"Paul Allen inspects business cards, intercut with close-ups of Patrick Bateman's and David Van Patten's nearly identical business cards on dark table.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Hand slides business card onto tabletop.\",\n   \"on_screen_text\": \"PATRICK BATEMAN / DAVID VAN PATTEN / PIERCE & PIERCE\",\n   \"typography_colour\": \"black on white card\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"supportive\",\n   \"interpretation\": \"Visualizes the complete conformity and lack of identity among the corporate peers.\"\n  },\n  {\n   \"t_start\": 475,\n   \"t_end\": 480,\n   \"observed\": \"Finger placing Timothy Bryce's business card down; cut to Patrick Bateman wearing tortoiseshell glasses smiling tightly.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"static\",\n   \"motion_detail\": \"Bateman's subtle forced facial expressions.\",\n   \"on_screen_text\": \"TIMOTHY BRYCE / Vice President / PIERCE & PIERCE\",\n   \"typography_colour\": \"black on white card\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"supportive\",\n   \"interpretation\": \"Shows Bateman's internal crisis over superficial status symbols.\"\n  },\n  {\n   \"t_start\": 480,\n   \"t_end\": 491,\n   \"observed\": \"Bateman smiles in boardroom while voiceover recounts Paul Allen mistaking him for Marcus Halberstram; shot cuts to Marcus in hallway.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Panning and framing Bateman's smug yet frustrated expression.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"supportive\",\n   \"interpretation\": \"Emphasizes the interchangeable nature of all the Wall Street executives.\"\n  },\n  {\n   \"t_start\": 491,\n   \"t_end\": 507,\n   \"observed\": \"Close-up of Paul Allen's card followed by extreme close-up of Bateman sweating, wide-eyed, in near-breakdown.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Slow zoom on Bateman's face beaded with sweat.\",\n   \"on_screen_text\": \"PAUL ALLEN / Vice President / PIERCE & PIERCE\",\n   \"typography_colour\": \"black on white card\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"supportive\",\n   \"interpretation\": \"Represents Bateman's acute psychological fragility over minute status differences.\"\n  },\n  {\n   \"t_start\": 507,\n   \"t_end\": 527,\n   \"observed\": \"Bateman in a dark alley talking to a homeless man on the ground, leaning in before attacking and stabbing him.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Bateman leans down, smiles sadistically, then stabs downward repeatedly.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"supportive\",\n   \"interpretation\": \"Illustrates Bateman venting his ego injury and status anxiety through sadistic violence.\"\n  },\n  {\n   \"t_start\": 527,\n   \"t_end\": 538,\n   \"observed\": \"Bateman wearing a tan trench coat at an ATM machine at night, walking urgently along dark city sidewalks.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Tracking Bateman walking briskly through nighttime streetlights.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"supportive\",\n   \"interpretation\": \"Conveys the isolating, paranoid lifestyle of postmodern urban existence.\"\n  },\n  {\n   \"t_start\": 538,\n   \"t_end\": 543,\n   \"observed\": \"Andrew Garfield walking rapidly through a brightly lit open office in a black suit from The Social Network.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Forward dolly tracking character walking towards camera.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"illustrative\",\n   \"interpretation\": \"Modern cinema parallel used to illustrate corporate culture saturating psyche.\"\n  },\n  {\n   \"t_start\": 544,\n   \"t_end\": 568,\n   \"observed\": \"Christmas party scene: Asian waiter in elf costume carries champagne glasses; Bateman drinks champagne; Evelyn holds small dog in Santa outfit talking to Bateman.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Steadicam pans across party guests in formal evening wear.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"supportive\",\n   \"interpretation\": \"Exposes the shallow, performative cheer of high-society gatherings.\"\n  },\n  {\n   \"t_start\": 568,\n   \"t_end\": 577,\n   \"observed\": \"Bateman speaks to Paul Allen across the party crowd, inviting him out to dinner.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Shot-reverse-shot dialogue between Bateman and Paul Allen.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"supportive\",\n   \"interpretation\": \"Bateman manipulating Allen to set up his retribution.\"\n  },\n  {\n   \"t_start\": 577,\n   \"t_end\": 591,\n   \"observed\": \"Dinner scene at restaurant: Paul Allen speaks dismissively of Bateman ('what a dork'), while Bateman smiles intensely and holds back rage.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Cuts between Allen speaking drunk and Bateman's frozen grin.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"supportive\",\n   \"interpretation\": \"The culmination of Bateman's social humiliation driving him to murder.\"\n  },\n  {\n   \"t_start\": 591,\n   \"t_end\": 600,\n   \"observed\": \"Bateman in apartment wearing a transparent raincoat holding a long-handled axe, pacing and swinging it up shouting 'Hey Paul!'.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Bateman talks animatedly before raising axe and swinging forward.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"supportive\",\n   \"interpretation\": \"The eruption of Bateman's suppressed rage into overt murderous violence.\"\n  }\n ],\n \"audio_timeline\": [\n  {\n   \"t_start\": 450,\n   \"t_end\": 455,\n   \"narration_delivery\": \"casual, analytical voiceover mixed with original film dialogue\",\n   \"music\": \"ambient subtle underscore\",\n   \"sound_effects\": \"muffled telephone dial and sobbing\",\n   \"intensity_change\": \"low to medium\",\n   \"pause\": \"short pause during phone dialogue\",\n   \"observed\": \"Voiceover narrates: 'drugged up women...'; film audio plays woman on phone.\",\n   \"interpretation\": \"Establishes Bateman's emotional hollowness.\"\n  },\n  {\n   \"t_start\": 455,\n   \"t_end\": 479,\n   \"narration_delivery\": \"confident, measured British-accented essayist commentary\",\n   \"music\": \"gentle electronic/ambient background track\",\n   \"sound_effects\": \"paper cards sliding and tapping on wood\",\n   \"intensity_change\": \"steady\",\n   \"pause\": \"none\",\n   \"observed\": \"Narrator introduces the business card sequence and describes conformity and loss of authenticity.\",\n   \"interpretation\": \"Guides viewer to thematic meaning beyond the comedy.\"\n  },\n  {\n   \"t_start\": 479,\n   \"t_end\": 507,\n   \"narration_delivery\": \"narration yields entirely to film audio monologue\",\n   \"music\": \"eerie dramatic orchestral film score\",\n   \"sound_effects\": \"room chatter, deep bass thrumming during card reveal\",\n   \"intensity_change\": \"escalating suspense\",\n   \"pause\": \"narration ceases to allow scene dialogue and inner thoughts\",\n   \"observed\": \"Christian Bale's internal voiceover: 'Allen has mistaken me... Look at that subtle off-white coloring... Oh my god, it even has a watermark.'\",\n   \"interpretation\": \"Showcases the film's iconic dark humor and dramatic tension.\"\n  },\n  {\n   \"t_start\": 507,\n   \"t_end\": 527,\n   \"narration_delivery\": \"analytical, serious video essayist delivery over film dialogue\",\n   \"music\": \"tense cinematic underscore\",\n   \"sound_effects\": \"knife stabbing sounds, street ambient wind\",\n   \"intensity_change\": \"high intensity impact\",\n   \"pause\": \"brief pause right as attack occurs\",\n   \"observed\": \"Narrator explains Bateman venting frustration on homeless man; Bale says: 'You know how bad you smell?'\",\n   \"interpretation\": \"Explains psychological displacement of corporate frustration onto vulnerable victims.\"\n  },\n  {\n   \"t_start\": 527,\n   \"t_end\": 543,\n   \"narration_delivery\": \"intellectual, analytical critique\",\n   \"music\": \"somber synth texture\",\n   \"sound_effects\": \"none\",\n   \"intensity_change\": \"medium\",\n   \"pause\": \"none\",\n   \"observed\": \"Narrator discusses toxic corporate culture saturating psyche and stunting emotional development.\",\n   \"interpretation\": \"Universalizes the film's satire to modern society.\"\n  },\n  {\n   \"t_start\": 544,\n   \"t_end\": 577,\n   \"narration_delivery\": \"conversational analysis transitioning into movie audio\",\n   \"music\": \"festive party music / holiday jazz\",\n   \"sound_effects\": \"glasses clinking, party crowd chatter\",\n   \"intensity_change\": \"lively\",\n   \"pause\": \"pauses to feature dialogue between Bateman, Hamilton, Evelyn, and Allen\",\n   \"observed\": \"Dialogue from party: 'Hey Hamilton, have a holly jolly Christmas... What does Mr. Grinch want for Christmas?'\",\n   \"interpretation\": \"Contrasts cheery exterior social atmosphere with Bateman's inner revulsion.\"\n  },\n  {\n   \"t_start\": 577,\n   \"t_end\": 600,\n   \"narration_delivery\": \"concise narration transitioning into climax of the murder preparation\",\n   \"music\": \"pop track ('Hip to Be Square' beginning) under dialogue\",\n   \"sound_effects\": \"axe whoosh, loud shout\",\n   \"intensity_change\": \"escalates sharply to climax\",\n   \"pause\": \"brief pause before axe swing\",\n   \"observed\": \"Paul Allen says: 'What a dork...'; Bateman: 'Another martini, Paul?'; Bateman in raincoat yells: 'Hey Paul!'\",\n   \"interpretation\": \"Reaches the film's famous climax of stylized corporate murder.\"\n  }\n ],\n \"story_structure\": [\n  {\n   \"stage\": \"setup\",\n   \"t_start\": 450,\n   \"t_end\": 458,\n   \"observed\": \"Recap of Bateman's superficial romantic life and intro to corporate office setting.\",\n   \"interpretation\": \"Sets stage for social critique of corporate identity.\"\n  },\n  {\n   \"stage\": \"evidence\",\n   \"t_start\": 458,\n   \"t_end\": 507,\n   \"observed\": \"Detailed presentation and analysis of the business card scene.\",\n   \"interpretation\": \"Provides primary cinematic evidence of hyper-conformity and ego fragility.\"\n  },\n  {\n   \"stage\": \"escalation\",\n   \"t_start\": 507,\n   \"t_end\": 543,\n   \"observed\": \"Bateman attacking a homeless man; walking paranoid through city streets; Social Network comparison.\",\n   \"interpretation\": \"Demonstrates the violent, pathological outlet of repressed corporate frustration.\"\n  },\n  {\n   \"stage\": \"development\",\n   \"t_start\": 544,\n   \"t_end\": 591,\n   \"observed\": \"Christmas party scene and drunken dinner encounter between Bateman and Paul Allen.\",\n   \"interpretation\": \"Builds direct conflict and interpersonal jealousy between Bateman and Allen.\"\n  },\n  {\n   \"stage\": \"payoff\",\n   \"t_start\": 591,\n   \"t_end\": 600,\n   \"observed\": \"Bateman holding the axe in the plastic raincoat preparing to kill Allen.\",\n   \"interpretation\": \"The thematic breakdown of the social mask erupting into murder.\"\n  }\n ],\n \"production\": {\n  \"editing_rhythm\": {\n   \"observed\": \"Pacing alternates between steady scene analysis with 3-5 second clip lengths and uninterrupted extended film dialogue segments during pivotal scenes.\",\n   \"estimated_cuts_per_minute\": 16,\n   \"measured\": false,\n   \"counted_over\": \"450s to 600s\"\n  },\n  \"recurring_visual_devices\": [\n   {\n    \"device\": \"Original movie clips interspersed with voiceover critique\",\n    \"example_timestamps\": [\n     458,\n     507,\n     544,\n     592\n    ]\n   },\n   {\n    \"device\": \"Thematic cross-cut to external contemporary film\",\n    \"example_timestamps\": [\n     538\n    ]\n   }\n  ],\n  \"graphic_design_language\": {\n   \"observed\": \"Direct reliance on cinematic source visuals without external motion graphics or overlay text banners in this segment.\"\n  },\n  \"colour\": {\n   \"observed\": \"Muted, sterile corporate palette in office scenes; dark amber tones during night street scenes; warm festive hues during Christmas party.\"\n  },\n  \"typography\": {\n   \"observed\": \"High-contrast serif typography on the business cards shown in-film.\"\n  },\n  \"visual_evidence_quality\": {\n   \"observed\": \"High-definition film transfer footage retaining native cinematic aspect ratio and color grading.\",\n   \"interpretation\": \"Ensures the visual satire and facial micro-expressions are clearly legible.\"\n  },\n  \"techniques_worth_learning\": [\n   {\n    \"technique\": \"Letting pivotal scene dialogue play out without voiceover commentary\",\n    \"example_t\": 485,\n    \"interpretation\": \"Preserves dramatic comedic timing and lets the movie's script speak directly to the essay's point.\"\n   }\n  ]\n },\n \"ending\": null,\n \"specific_examples\": [\n  {\n   \"t\": 471,\n   \"claim\": \"All corporate characters share identical job titles and card designs.\",\n   \"evidence\": \"Business cards for Patrick Bateman and David Van Patten both display 'Vice President' at 'Pierce & Pierce'.\"\n  },\n  {\n   \"t\": 538,\n   \"claim\": \"The essay connects American Psycho's themes to modern corporate culture depictions.\",\n   \"evidence\": \"Cut to Andrew Garfield as Eduardo Saverin in The Social Network walking through corporate offices.\"\n  },\n  {\n   \"t\": 592,\n   \"claim\": \"Bateman dons a protective clear raincoat before attacking Paul Allen.\",\n   \"evidence\": \"Bateman appears wearing a buttoned translucent rain jacket holding an axe and calls out 'Hey Paul!'.\"\n  }\n ],\n \"limitations\": [\n  \"This is a segment analysis (450s to 600s); beginning and ending segments are omitted.\"\n ],\n \"confidence\": {\n  \"visual\": \"high\",\n  \"audio\": \"high\",\n  \"notes\": \"Accurate timestamps and exact quotes drawn from audio and visual elements of the specified segment.\"\n }\n}"
+  },
+  {
+   "seg": [
+    909,
+    1059
+   ],
+   "model": "gemini-3.8-flash",
+   "finish_reason": "STOP",
+   "response_text": "{\n \"video\": {\n  \"title_as_shown\": \"NOT OBSERVED\",\n  \"duration_seconds_perceived\": 150,\n  \"language\": \"en\"\n },\n \"opening\": null,\n \"visual_timeline\": [\n  {\"t_start\": 909, \"t_end\": 912, \"observed\": \"Screen recording of the Masterworks.io website showing trading metrics and current offerings including a Claude Monet painting.\", \"asset_type\": \"screen_recording\", \"motion\": \"animated\", \"motion_detail\": \"Page scrolling and cursor moving over interface elements\", \"on_screen_text\": \"MASTERWORKS OFFERINGS PRICE DATABASE TRADING MY PORTFOLIO MATTHEW\", \"typography_colour\": \"black, blue, red\", \"transition_in\": \"direct cut\", \"narration_relation\": \"illustrative\", \"interpretation\": \"Promotional showcase of platform features during sponsored segment.\"},\n  {\"t_start\": 913, \"t_end\": 914, \"observed\": \"Close-up footage of a hand inserting a credit card into a payment terminal.\", \"asset_type\": \"footage\", \"motion\": \"camera_move\", \"motion_detail\": \"Hand slides card into card reader slot\", \"on_screen_text\": \"none\", \"typography_colour\": \"none\", \"transition_in\": \"cut\", \"narration_relation\": \"illustrative\", \"interpretation\": \"Visually conveys commercial demand and payment transactions.\"},\n  {\"t_start\": 915, \"t_end\": 921, \"observed\": \"Masterworks logo and sponsor callout graphics on white background with an animated pixelated cursor hand clicking.\", \"asset_type\": \"animation\", \"motion\": \"animated\", \"motion_detail\": \"Cursor clicks text on screen\", \"on_screen_text\": \"MASTERWORKS SKIP THE WAITLIST LINK IN DESCRIPTION\", \"typography_colour\": \"black\", \"transition_in\": \"cut\", \"narration_relation\": \"direct_reference\", \"interpretation\": \"Call to action concluding the sponsor endorsement.\"},\n  {\"t_start\": 921, \"t_end\": 923, \"observed\": \"Solid black frame.\", \"asset_type\": \"other\", \"motion\": \"static\", \"motion_detail\": \"Static black screen\", \"on_screen_text\": \"none\", \"typography_colour\": \"none\", \"transition_in\": \"cut\", \"narration_relation\": \"none\", \"interpretation\": \"Pacing breather separating commercial segment from main video essay content.\"},\n  {\"t_start\": 923, \"t_end\": 928, \"observed\": \"Film clip from American Psycho: Patrick Bateman leaning onto a car hood in the street at night.\", \"asset_type\": \"footage\", \"motion\": \"camera_move\", \"motion_detail\": \"Pan following Bateman scrambling across street cars\", \"on_screen_text\": \"none\", \"typography_colour\": \"none\", \"transition_in\": \"cut\", \"narration_relation\": \"direct_reference\", \"interpretation\": \"Introduces the narrative climax of the film.\"},\n  {\"t_start\": 929, \"t_end\": 929, \"observed\": \"Close-up of ATM screen text reading 'FEED ME A STRAY CAT'.\", \"asset_type\": \"footage\", \"motion\": \"static\", \"motion_detail\": \"Static macro shot\", \"on_screen_text\": \"FEED ME A STRAY CAT\", \"typography_colour\": \"white on black\", \"transition_in\": \"cut\", \"narration_relation\": \"direct_reference\", \"interpretation\": \"Highlights Bateman's psychological hallucination sequence.\"},\n  {\"t_start\": 930, \"t_end\": 932, \"observed\": \"Bateman looking downwards solemnly, holding a cat before drawing his handgun.\", \"asset_type\": \"footage\", \"motion\": \"camera_move\", \"motion_detail\": \"Bateman turns and draws pistol\", \"on_screen_text\": \"none\", \"typography_colour\": \"none\", \"transition_in\": \"cut\", \"narration_relation\": \"illustrative\", \"interpretation\": \"Portrays Bateman acting on violent impulses.\"},\n  {\"t_start\": 932, \"t_end\": 938, \"observed\": \"Bateman shooting police officers, followed by shooting a police cruiser which immediately explodes in a massive fireball.\", \"asset_type\": \"footage\", \"motion\": \"mixed\", \"motion_detail\": \"Gunfire, muzzle flash, car detonating into flames\", \"on_screen_text\": \"none\", \"typography_colour\": \"none\", \"transition_in\": \"rapid cuts\", \"narration_relation\": \"direct_reference\", \"interpretation\": \"Illustrates the unhinged, heightened shootout sequence.\"},\n  {\"t_start\": 938, \"t_end\": 948, \"observed\": \"Bateman staring in disbelief at his gun, then continuing to fire at another squad car which explodes.\", \"asset_type\": \"footage\", \"motion\": \"camera_move\", \"motion_detail\": \"Bateman looks bewildered at his firearm, pans to second explosion\", \"on_screen_text\": \"none\", \"typography_colour\": \"none\", \"transition_in\": \"cut\", \"narration_relation\": \"direct_reference\", \"interpretation\": \"Visual evidence supporting the narrator's point that the sequence reflects fantasy rather than physical reality.\"},\n  {\"t_start\": 949, \"t_end\": 956, \"observed\": \"Bateman running into an office building, diving under a desk in a dark room overlooking city skyscrapers.\", \"asset_type\": \"footage\", \"motion\": \"camera_move\", \"motion_detail\": \"Bateman rushes across room and slides under office desk\", \"on_screen_text\": \"none\", \"typography_colour\": \"none\", \"transition_in\": \"cut\", \"narration_relation\": \"illustrative\", \"interpretation\": \"Demonstrates Bateman retreating into isolation as his breakdown peaks.\"},\n  {\"t_start\": 957, \"t_end\": 961, \"observed\": \"Bateman crying hysterically inside a public telephone booth while making a call; cuts briefly to his secretary Jean answering in her office.\", \"asset_type\": \"footage\", \"motion\": \"mixed\", \"motion_detail\": \"Bateman weeping into receiver; Jean listening attentively\", \"on_screen_text\": \"none\", \"typography_colour\": \"none\", \"transition_in\": \"shot-reverse-shot cuts\", \"narration_relation\": \"direct_reference\", \"interpretation\": \"Captures Bateman's emotional breakdown and confession.\"},\n  {\"t_start\": 962, \"t_end\": 1008, \"observed\": \"Bateman sobbing and screaming into the payphone receiver during his confession message.\", \"asset_type\": \"footage\", \"motion\": \"camera_move\", \"motion_detail\": \"Profile shot of Bateman yelling into receiver\", \"on_screen_text\": \"none\", \"typography_colour\": \"none\", \"transition_in\": \"cut\", \"narration_relation\": \"direct_reference\", \"interpretation\": \"Climax of Bateman's confession and psychic collapse.\"},\n  {\"t_start\": 1008, \"t_end\": 1019, \"observed\": \"Bateman encountering lawyer Harold Carnes in a restaurant, laughing hysterically when Carnes mistakes him for Davis.\", \"asset_type\": \"footage\", \"motion\": \"mixed\", \"motion_detail\": \"Bateman's manic laughter and exchange with Carnes\", \"on_screen_text\": \"none\", \"typography_colour\": \"none\", \"transition_in\": \"shot-reverse-shot\", \"narration_relation\": \"direct_reference\", \"interpretation\": \"Highlights the theme of indistinguishable identity and lack of accountability.\"},\n  {\"t_start\": 1020, \"t_end\": 1033, \"observed\": \"Yuppies sitting at a restaurant table having trivial conversations about reservations, overlaid with a rotating transparent clock face dissolving into a ticking wall clock.\", \"asset_type\": \"mixed\", \"motion\": \"animated\", \"motion_detail\": \"Superimposed transparent clock rotating over seated men, transitioning into ticking clock\", \"on_screen_text\": \"none\", \"typography_colour\": \"none\", \"transition_in\": \"cross-dissolve overlay\", \"narration_relation\": \"direct_reference\", \"interpretation\": \"Visual metaphor for repetitive, indifferent societal routine.\"},\n  {\"t_start\": 1034, \"t_end\": 1040, \"observed\": \"Bateman in bathroom peeling off a facial mask in a mirror, superimposed over corporate skyscraper towers.\", \"asset_type\": \"footage\", \"motion\": \"mixed\", \"motion_detail\": \"Peeling mask from face combined with vertical tilt of skyscraper\", \"on_screen_text\": \"none\", \"typography_colour\": \"none\", \"transition_in\": \"composite overlay\", \"narration_relation\": \"direct_reference\", \"interpretation\": \"Symbol of the false persona masking corporate despair.\"},\n  {\"t_start\": 1041, \"t_end\": 1046, \"observed\": \"Overhead drone shot of city railway line followed by Joaquin Phoenix as Arthur Fleck looking through bus window in 'Joker'.\", \"asset_type\": \"footage\", \"motion\": \"camera_move\", \"motion_detail\": \"Aerial tracking over train tracks, cut to side profile tracking on bus passenger\", \"on_screen_text\": \"none\", \"typography_colour\": \"none\", \"transition_in\": \"cut\", \"narration_relation\": \"illustrative\", \"interpretation\": \"Broadens the critique of urban alienation to other cinematic depictions.\"},\n  {\"t_start\": 1047, \"t_end\": 1050, \"observed\": \"Black-and-white clip from The Simpsons of an angry mob carrying torches and clubs through the streets.\", \"asset_type\": \"animation\", \"motion\": \"camera_move\", \"motion_detail\": \"Animated tracking shot of shouting crowd marching with torches\", \"on_screen_text\": \"none\", \"typography_colour\": \"none\", \"transition_in\": \"cut\", \"narration_relation\": \"illustrative\", \"interpretation\": \"Visual satire representing societal conformity and mob mentality against nonconformity.\"},\n  {\"t_start\": 1051, \"t_end\": 1056, \"observed\": \"Out-of-focus news anchor clips followed by Stephen Colbert dancing on late night TV with dancers in vaccine costume props.\", \"asset_type\": \"footage\", \"motion\": \"mixed\", \"motion_detail\": \"Dancing figures on stage with animated syringe cartoon overlays\", \"on_screen_text\": \"THE VAX-SCENE\", \"typography_colour\": \"blue, white, red\", \"transition_in\": \"cut\", \"narration_relation\": \"illustrative\", \"interpretation\": \"Visual critique of corporate media spectacle and cultural superficiality.\"},\n  {\"t_start\": 1057, \"t_end\": 1059, \"observed\": \"Clip from The Matrix: Keanu Reeves as Neo standing in an office observing an agent.\", \"asset_type\": \"footage\", \"motion\": \"camera_move\", \"motion_detail\": \"Neo turns head in office hallway\", \"on_screen_text\": \"none\", \"typography_colour\": \"none\", \"transition_in\": \"cut\", \"narration_relation\": \"illustrative\", \"interpretation\": \"Connects Bateman's struggle to cinematic themes of waking up from an artificial reality.\"}\n ],\n \"audio_timeline\": [\n  {\"t_start\": 909, \"t_end\": 921, \"narration_delivery\": \"Clear, friendly commercial delivery pitching Masterworks.\", \"music\": \"Mellow background promotional electronic beat.\", \"sound_effects\": \"none\", \"intensity_change\": \"low, steady\", \"pause\": \"none\", \"observed\": \"Narrator provides discount and priority access information for the sponsor.\", \"interpretation\": \"Standard sponsored integration close.\"},\n  {\"t_start\": 921, \"t_end\": 923, \"narration_delivery\": \"none\", \"music\": \"Silence.\", \"sound_effects\": \"none\", \"intensity_change\": \"silence\", \"pause\": \"2-second silence\", \"observed\": \"Complete audio pause over black screen.\", \"interpretation\": \"Clean break between advertisement and essay.\"},\n  {\"t_start\": 923, \"t_end\": 938, \"narration_delivery\": \"Measured, analytical voiceover returning to film breakdown.\", \"music\": \"Tense low synth pad beneath dialogue and effects.\", \"sound_effects\": \"Gunshots, ricochets, explosions from film soundtrack.\", \"intensity_change\": \"rising\", \"pause\": \"brief pauses allowing film explosions to be heard\", \"observed\": \"Narrator describes Bateman's breakdown and the escalating psychotic delusion.\", \"interpretation\": \"Combines essayist commentary with visceral film audio.\"},\n  {\"t_start\": 938, \"t_end\": 956, \"narration_delivery\": \"Reflective and interpretive cadence.\", \"music\": \"Subdued ambient drone.\", \"sound_effects\": \"Faint explosion reverb, footstep rustling from film.\", \"intensity_change\": \"moderate\", \"pause\": \"none\", \"observed\": \"Narrator explains why the sequence is interpreted as fantasy rather than real murder.\", \"interpretation\": \"Intellectual deconstruction of scene mechanics.\"},\n  {\"t_start\": 957, \"t_end\": 1008, \"narration_delivery\": \"Low, focused voiceover preceding film audio.\", \"music\": \"Melancholic synth strings.\", \"sound_effects\": \"Dial tone, phone ringing, Bateman's loud crying and screaming into receiver.\", \"intensity_change\": \"high\", \"pause\": \"long pause in narration to let Bateman's confession monologue play\", \"observed\": \"Bateman screams into phone: '...Patrick, I can't hear you... What am I doing?!'\", \"interpretation\": \"Allows dramatic audio performance to drive emotional weight.\"},\n  {\"t_start\": 1008, \"t_end\": 1020, \"narration_delivery\": \"Narrator summarizes the cynical reaction of Harold Carnes.\", \"music\": \"Light jazz cocktail piano from restaurant background.\", \"sound_effects\": \"none\", \"intensity_change\": \"moderate\", \"pause\": \"pause for film dialogue\", \"observed\": \"Film dialogue plays: 'Davis, how are you?' 'I'm not Davis, I'm Patrick Bateman.'\", \"interpretation\": \"Highlights absurdity and social indifference.\"},\n  {\"t_start\": 1020, \"t_end\": 1040, \"narration_delivery\": \"Philosophical, solemn tone.\", \"music\": \"Eerie clock ticking sound effect building over atmospheric synth chords.\", \"sound_effects\": \"Loud rhythmic ticking of clock, running water from faucet.\", \"intensity_change\": \"rising tension\", \"pause\": \"none\", \"observed\": \"Narrator describes the cycle of repression and indifference in corporate culture.\", \"interpretation\": \"Builds ominous philosophical critique of modern alienation.\"},\n  {\"t_start\": 1041, \"t_end\": 1059, \"narration_delivery\": \"Passionate, polemical voiceover delivering societal thesis.\", \"music\": \"Dark symphonic strings and ambient resonance.\", \"sound_effects\": \"none\", \"intensity_change\": \"high\", \"pause\": \"none\", \"observed\": \"Narrator critiques the silencing of dissent and hollow plastic media culture.\", \"interpretation\": \"Elevates specific film analysis to a broader critique of contemporary society.\"}\n ],\n \"story_structure\": [\n  {\"stage\": \"cta\", \"t_start\": 909, \"t_end\": 921, \"observed\": \"Sponsorship callout urging viewers to use the link in the description to skip the waitlist.\", \"interpretation\": \"Monetization segment ending.\"},\n  {\"stage\": \"escalation\", \"t_start\": 923, \"t_end\": 956, \"observed\": \"Analysis of Bateman's shooting spree and mental unraveling culminating in full psychotic fantasy.\", \"interpretation\": \"Examines narrative peak of Bateman's psychological break.\"},\n  {\"stage\": \"payoff\", \"t_start\": 957, \"t_end\": 1020, \"observed\": \"Bateman's desperate phone confession and the subsequent indifference and misrecognition by his lawyer Harold.\", \"interpretation\": \"Delivers the narrative paradox: total confession met with absolute indifference.\"},\n  {\"stage\": \"development\", \"t_start\": 1021, \"t_end\": 1059, \"observed\": \"Synthesizing the film's message into a broader social thesis on conformity, alienation, and media noise.\", \"interpretation\": \"Expands thematic implications to contemporary modern existence.\"}\n ],\n \"production\": {\n  \"editing_rhythm\": {\n   \"observed\": \"Fast montage during the shootout sequence, switching to sustained scene excerpts for the phone call and dinner conversation, followed by rapid multi-source associative montage.\",\n   \"estimated_cuts_per_minute\": 24,\n   \"measured\": false,\n   \"counted_over\": \"909s to 1059s (150 seconds)\"\n  },\n  \"recurring_visual_devices\": [\n   {\"device\": \"Film excerpt with source audio and voiceover overlay\", \"example_timestamps\": [925, 960, 1010]},\n   {\"device\": \"Double exposure / composite transparency overlay\", \"example_timestamps\": [1028, 1037]},\n   {\"device\": \"Associative pop culture clips illustrating cultural critique\", \"example_timestamps\": [1044, 1047, 1054, 1057]}\n  ],\n  \"graphic_design_language\": {\n   \"observed\": \"Clean minimalist branding during sponsorship; in essay body, editing relies on atmospheric film footage and transparent composite layers rather than heavy graphic cards.\"\n  },\n  \"colour\": {\n   \"observed\": \"Cold nighttime blues, muted corporate office fluorescent tones, punctuated by fiery orange explosion flames and warm restaurant interiors.\"\n  },\n  \"typography\": {\n   \"observed\": \"High-contrast sans-serif and serif typography during sponsorship cards; vintage digital monospace text in ATM film footage.\"\n  },\n  \"visual_evidence_quality\": {\n   \"observed\": \"High definition clips taken directly from the film and relevant pop culture media, synchronized precisely with verbal arguments.\",\n   \"interpretation\": \"Reinforces credibility of the analysis by pairing exact dialogue scenes with thematic commentary.\"\n  },\n  \"techniques_worth_learning\": [\n   {\"technique\": \"Superimposing symbolic motifs (analog clock) over conversational scenes to visualize subtextual themes (monotonous time / endless cycle)\", \"example_t\": 1028, \"interpretation\": \"Visually articulates internal psychological and social stagnation without interrupting narrative flow.\"}\n  ]\n },\n \"ending\": null,\n \"specific_examples\": [\n  {\"t\": 929, \"claim\": \"Bateman's psyche manifests psychotic hallucinations.\", \"evidence\": \"The ATM screen visibly displays 'FEED ME A STRAY CAT' in capital letters.\"},\n  {\"t\": 937, \"claim\": \"The shootout features absurd over-the-top elements indicating fantasy.\", \"evidence\": \"A single handgun bullet hits a police car, which immediately explodes into an enormous fire ball.\"},\n  {\"t\": 1017, \"claim\": \"Bateman's identity is completely disregarded and unacknowledged.\", \"evidence\": \"Harold Carnes calls Bateman 'Davis', prompting Bateman to explicitly state 'I'm not Davis, I'm Patrick Bateman'.\"}\n ],\n \"limitations\": [\n  \"This segment cuts off before the full conclusion and credits finish.\",\n  \"Clip extracts from external media (Joker, Simpsons, Colbert, Matrix) are briefly juxtaposed without title cards naming their sources.\"\n ],\n \"confidence\": {\n  \"visual\": \"high\",\n  \"audio\": \"high\",\n  \"notes\": \"Video and audio tracks are clean and unambiguous across this segment.\"\n }\n}"
+  }
+ ]
+}

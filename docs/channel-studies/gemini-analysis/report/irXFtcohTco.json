@@ -1,0 +1,541 @@
+{
+ "video_id": "irXFtcohTco",
+ "url": "https://www.youtube.com/watch?v=irXFtcohTco",
+ "channel_key": "ai-tested",
+ "reference_channel": "InsiderForce (Shorts)",
+ "role": "reference",
+ "media_resolution": "default",
+ "duration_seconds": null,
+ "analysed_windows": [],
+ "not_analysed": null,
+ "segment_seconds": null,
+ "analysis_date": "2026-12-14",
+ "label": "AI VIDEO+AUDIO ANALYSIS (Gemini); not human viewing or listening",
+ "attempts": [
+  {
+   "seg": null,
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 200,
+   "seconds": 86.4,
+   "error": ""
+  }
+ ],
+ "status": "OK",
+ "model": "gemini-3.8-flash",
+ "usage_by_request": [
+  {
+   "promptTokenCount": 10124,
+   "candidatesTokenCount": 6286,
+   "totalTokenCount": 17174,
+   "promptTokensDetails": [
+    {
+     "modality": "VIDEO",
+     "tokenCount": 9287
+    },
+    {
+     "modality": "TEXT",
+     "tokenCount": 837
+    }
+   ],
+   "thoughtsTokenCount": 764,
+   "serviceTier": "standard"
+  }
+ ],
+ "usage_total_tokens": 17174,
+ "usage_video_tokens": 9287,
+ "analysis": {
+  "video": {
+   "title_as_shown": "NOT OBSERVED",
+   "duration_seconds_perceived": 103,
+   "language": "en"
+  },
+  "opening": {
+   "first_visual": {
+    "t": 0,
+    "observed": "A rounded square app icon with an orange asterism / flower shape (Claude Anthropic logo style) centered against a light gray background with text below reading 'The open'."
+   },
+   "first_spoken_line": {
+    "t": 0,
+    "quote": "The open source model that just beat Claude."
+   },
+   "first_major_edit_or_transition": {
+    "t": 2,
+    "observed": "The Claude icon tile shatters into pieces with a cracking sound effect, revealing a black square icon with a stylized 'K' above it."
+   },
+   "hook_mechanism": {
+    "observed": "A visual destruction of the Claude logo paired with the statement that an open-source model surpassed it and can run locally on cheap hardware.",
+    "interpretation": "Disrupts expectations by presenting cutting-edge AI running without expensive infrastructure or subscription costs."
+   },
+   "promise_to_viewer": {
+    "interpretation": "Promises to reveal a free method to run massive frontier AI models locally on standard consumer laptops."
+   }
+  },
+  "visual_timeline": [
+   {
+    "t_start": 0,
+    "t_end": 2,
+    "observed": "White tile showing Anthropic Claude logo icon on a gray backdrop; text updates word by word: 'The open source model that just beat Claude.' Tile cracks and shatters as a black 'K' icon appears.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Icon tile splits into shattered fragments radiating outward.",
+    "on_screen_text": "The open source model that just beat Claude insiderforce.io",
+    "typography_colour": "black and grey",
+    "transition_in": "none",
+    "narration_relation": "direct",
+    "interpretation": "Symbolizes open source outperforming proprietary Claude."
+   },
+   {
+    "t_start": 2,
+    "t_end": 6,
+    "observed": "A laptop appears in center frame opening up; code editor and terminal windows pop out from the screen. Text reads: 'you can now run it locally on any cheap laptop for free forever'.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Windows cascade and float above the laptop display.",
+    "on_screen_text": "you can now run it locally on any cheap laptop for free forever insiderforce.io",
+    "typography_colour": "black",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Demonstrates consumer accessibility on everyday laptops."
+   },
+   {
+    "t_start": 6,
+    "t_end": 9,
+    "observed": "Three checklist items appear sequentially with crossed 'x' icons: 'No subscriptions.', 'No usage restrictions.', 'No internet required.'",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Sequential list fade-in with animated strike icons.",
+    "on_screen_text": "No subscriptions. No usage restrictions. No internet required. insiderforce.io",
+    "typography_colour": "black",
+    "transition_in": "slide",
+    "narration_relation": "direct",
+    "interpretation": "Removes perceived barriers to AI deployment."
+   },
+   {
+    "t_start": 9,
+    "t_end": 12,
+    "observed": "A blue outline rocket icon launches upward, settling above text reading 'AirLLM'.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Rocket swoops upward with motion blur and settles.",
+    "on_screen_text": "AirLLM insiderforce.io",
+    "typography_colour": "dark blue",
+    "transition_in": "wipe",
+    "narration_relation": "direct",
+    "interpretation": "Introduces the primary software tool being showcased."
+   },
+   {
+    "t_start": 12,
+    "t_end": 15,
+    "observed": "Question marks float around the text: 'and to understand why this matters? you need to know one thing first'.",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Subtle pulsing grid and rotating question marks.",
+    "on_screen_text": "and to understand why this matters? you need to know one thing first insiderforce.io",
+    "typography_colour": "black",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Sets up context regarding standard computational constraints."
+   },
+   {
+    "t_start": 15,
+    "t_end": 21,
+    "observed": "A smartphone/tablet frame displays AI web interfaces, accompanied by icons for Kimi and DeepSeek. A red triangular 'OUT OF MEMORY' warning alert appears.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "UI elements shift and flash with an error dialogue overlay.",
+    "on_screen_text": "running a model like normally requires around 1400GB of memory OUT OF MEMORY insiderforce.io",
+    "typography_colour": "black and red",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Visualizes the extreme VRAM barrier of running large frontier models."
+   },
+   {
+    "t_start": 21,
+    "t_end": 25,
+    "observed": "A stack of four NVIDIA GeForce RTX 5090 GPU graphics cards appears against a gray background. Text reads: 'the hardware alone costs more than most people make in a year'.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "GPU cards stack vertically with lighting highlights.",
+    "on_screen_text": "the hardware alone costs more than most people make in a year insiderforce.io",
+    "typography_colour": "black",
+    "transition_in": "slide",
+    "narration_relation": "direct",
+    "interpretation": "Emphasizes the prohibitive financial barrier of standard AI hardware rigs."
+   },
+   {
+    "t_start": 25,
+    "t_end": 31,
+    "observed": "A central server stack icon surrounded by orbiting model icons (OpenAI, Claude/Anthropic, DeepSeek, Meta Llama, etc.). Arrows connect outwards.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Icons orbit circularly around the central server rack graphic.",
+    "on_screen_text": "which is exactly why these models have always lived on someone else's server you have been paying to access them through an API. insiderforce.io",
+    "typography_colour": "black",
+    "transition_in": "fade",
+    "narration_relation": "direct",
+    "interpretation": "Explains why cloud hosting and API paywalls dominate AI access."
+   },
+   {
+    "t_start": 31,
+    "t_end": 36,
+    "observed": "AirLLM text appears, followed by an animated loading bar reaching 74% and terminal loading progress.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Progress bar increments horizontally across the screen.",
+    "on_screen_text": "AirLLM just broke that completely. LOADING... 74% instead of loading the entire massive model into memory at once insiderforce.io",
+    "typography_colour": "dark blue and black",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Contrasts monolithic memory loading with AirLLM's mechanism."
+   },
+   {
+    "t_start": 36,
+    "t_end": 41,
+    "observed": "AirLLM icon connects to a terminal window showing layer-by-layer weight loading lines. Text lists: '-> Runs it', '-> Unloads it', '-> Then pulls in the next one'.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Terminal scrolling text and step-by-step checklist appearing.",
+    "on_screen_text": "it loads one layer at a time -> Runs it -> Unloads it -> Then pulls in the next one insiderforce.io",
+    "typography_colour": "black",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Visually breaks down the sequential layer execution strategy."
+   },
+   {
+    "t_start": 41,
+    "t_end": 47,
+    "observed": "A desktop inkjet printer outputs one sheet of paper cleanly, followed by an animation showing a massive stack of paper violently jamming into the printer.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Single sheet prints smoothly, then an exaggerated paper stack vibrates and jams.",
+    "on_screen_text": "think of it like printing one page at a time instead of jamming an entire book into the printer and hoping it works insiderforce.io",
+    "typography_colour": "black",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Provides a relatable physical analogy for memory paging vs full model loading."
+   },
+   {
+    "t_start": 47,
+    "t_end": 55,
+    "observed": "Kimi logo appears, connecting lines to Claude, Anthropic, ChatGPT, and Gemini logos. Text reads: 'the model that just beat Claude and every other frontier AI on major benchmarks'.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Lines draw dynamically from Kimi icon to competing AI company icons.",
+    "on_screen_text": "Kimi K3 the model that just beat Claude and every other frontier AI on major benchmarks insiderforce.io",
+    "typography_colour": "black",
+    "transition_in": "fade",
+    "narration_relation": "direct",
+    "interpretation": "Highlights the benchmark superiority of the cited model."
+   },
+   {
+    "t_start": 55,
+    "t_end": 60,
+    "observed": "Icons for Kimi, DeepSeek, and Llama align. Below, a laptop displays with '4GB Ram' over the screen.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Logos hover and land over the laptop bezel.",
+    "on_screen_text": "DeepSeek R1 Llama 405B 4GB Ram insiderforce.io",
+    "typography_colour": "black",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Demonstrates massive model compatibility on minimal 4GB hardware."
+   },
+   {
+    "t_start": 60,
+    "t_end": 70,
+    "observed": "A MacBook is connected via branching wires to Apple Silicon chip badges: M1, M2, M3, and M4, which swap to show AI model logos running directly on the CPU/unified memory.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Lines branch upward and downward to processor icons.",
+    "on_screen_text": "free to run as many times as you want Apple M1 M2 M3 M4 without needing a GPU at all insiderforce.io",
+    "typography_colour": "black",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Explains Apple Silicon unified memory optimization without dedicated GPU requirement."
+   },
+   {
+    "t_start": 70,
+    "t_end": 75,
+    "observed": "Large text 'Speed' appears, followed by a dark loading bar with pulsing dots and text 'one to three minutes per response.'",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Loading dots oscillate in a black rounded box.",
+    "on_screen_text": "It does have one limitation Speed Loading..... one to three minutes per response. insiderforce.io",
+    "typography_colour": "grey and black",
+    "transition_in": "fade",
+    "narration_relation": "direct",
+    "interpretation": "Transparently addresses the trade-off: high latency / slower generation speed."
+   },
+   {
+    "t_start": 75,
+    "t_end": 84,
+    "observed": "A full-screen code terminal displays script logic, then transitions back to a laptop showing Llama, Kimi, and DeepSeek icons. Text highlights running privately.",
+    "asset_type": "screen_recording",
+    "motion": "animated",
+    "motion_detail": "Terminal scrolling into a laptop mockup view.",
+    "on_screen_text": "but consider what you are actually getting in return the most powerful open source models in the world running privately on your own machine completely free forever. insiderforce.io",
+    "typography_colour": "black",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Reiterates the immense value of free, private local execution over speed penalties."
+   },
+   {
+    "t_start": 84,
+    "t_end": 88,
+    "observed": "Text reads 'you just cut your AI costs to zero' followed by 'now make sure everything they write sounds human enough to pass'.",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Text changes dynamically with bold highlighting on key words.",
+    "on_screen_text": "you just cut your AI costs to zero now make sure everything they write sounds human enough to pass insiderforce.io",
+    "typography_colour": "black",
+    "transition_in": "fade",
+    "narration_relation": "direct",
+    "interpretation": "Pivots from local model deployment to AI text humanization."
+   },
+   {
+    "t_start": 88,
+    "t_end": 96,
+    "observed": "A physical 3D book mockup titled 'THEY'LL NEVER KNOW AI WROTE IT' spins in. Text prompts 'Comment \"HUMAN\"'. The book opens to show 'CHAPTER 1: WHY AI SOUNDS LIKE AI'.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Book rotates into perspective and unfolds its pages.",
+    "on_screen_text": "Comment \"HUMAN\" I'll send you my ebook They Will Never Know AI Wrote It. A Simple Step-by-Step Guide To make AI copy sound 100% HUMAN insiderforce.io",
+    "typography_colour": "black and grey",
+    "transition_in": "zoom",
+    "narration_relation": "direct",
+    "interpretation": "Call to action offering an ebook lead magnet."
+   },
+   {
+    "t_start": 96,
+    "t_end": 102,
+    "observed": "A black stylized letter 'r' with a crown on top rests on a subtle grid background. Text instructs viewers to follow.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Crown drops onto the logo mark; grid lines fade in.",
+    "on_screen_text": "make sure you Follow InsiderForce the system only sends it to FOLLOWERS insiderforce.io",
+    "typography_colour": "black",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Direct follow conversion mechanic to receive the promised resource."
+   }
+  ],
+  "audio_timeline": [
+   {
+    "t_start": 0,
+    "t_end": 10,
+    "narration_delivery": "Energetic, clear, confident synthesized or studio male voiceover.",
+    "music": "Low ambient tech synth drone underlying speech.",
+    "sound_effects": "Glass shattering sound at 0:02; UI swooshes at 0:04 and 0:09; rocket launch whoosh at 0:10.",
+    "intensity_change": "High energy hook settling into informative rhythm.",
+    "pause": "none",
+    "observed": "Narration introduces the open-source breakthrough and free local running capability.",
+    "interpretation": "Hooks viewers through immediate high-value assertions."
+   },
+   {
+    "t_start": 10,
+    "t_end": 32,
+    "narration_delivery": "Measured explanatory tone detailing the computational problem.",
+    "music": "Consistent subtle rhythmic electronic background track.",
+    "sound_effects": "Digital alert beep at 0:19 (out of memory error); metallic clunk when GPU cards drop at 0:22.",
+    "intensity_change": "Tension builds around cost and hardware impossibility.",
+    "pause": "Micro-pause at 0:15 before explaining memory requirements.",
+    "observed": "Explains 1400GB requirement and enterprise server dependence.",
+    "interpretation": "Establishes high stakes before presenting the solution."
+   },
+   {
+    "t_start": 32,
+    "t_end": 50,
+    "narration_delivery": "Enthusiastic and educational breakdown of AirLLM's operation.",
+    "music": "Driving electronic synth pulse continues.",
+    "sound_effects": "Terminal typing sounds at 0:37; mechanical printer sound at 0:42; loud paper jam crunch at 0:45.",
+    "intensity_change": "Playful and clear.",
+    "pause": "none",
+    "observed": "Explains layer-by-layer sequential execution using the printer analogy.",
+    "interpretation": "Simplifies complex deep learning memory management for general audiences."
+   },
+   {
+    "t_start": 50,
+    "t_end": 75,
+    "narration_delivery": "Impressive tone listing models, then candid and transparent when discussing speed.",
+    "music": "Continuous modern synth track.",
+    "sound_effects": "Pop effects on model badges at 0:56; subdued tick on 'Speed' text at 0:71.",
+    "intensity_change": "Brief drop in intensity during limitation disclosure, rebounding on payoff.",
+    "pause": "Brief pause after 'Speed' at 0:12.",
+    "observed": "Names Kimi K3, DeepSeek R1, Llama 405B, Mac M-series compatibility, and 1-3 minute latency.",
+    "interpretation": "Builds trust by acknowledging limitations honestly."
+   },
+   {
+    "t_start": 75,
+    "t_end": 103,
+    "narration_delivery": "Persuasive call-to-action delivery.",
+    "music": "Uplifting synth finish fading out at video end.",
+    "sound_effects": "Page turn sound at 0:93; soft swoosh on logo lockup at 0:97.",
+    "intensity_change": "Direct, conversion-oriented call to action.",
+    "pause": "none",
+    "observed": "Summarizes total zero-cost AI setup and pitches the ebook lead magnet.",
+    "interpretation": "Converts viral educational interest into Instagram/social follower growth."
+   }
+  ],
+  "story_structure": [
+   {
+    "stage": "setup",
+    "t_start": 0,
+    "t_end": 12,
+    "observed": "Hook announces an open-source model beating Claude, runnable locally on cheap hardware without internet or subscriptions using AirLLM.",
+    "interpretation": "Captures attention by solving a universal problem: high cost of AI."
+   },
+   {
+    "stage": "escalation",
+    "t_start": 12,
+    "t_end": 31,
+    "observed": "Explains why massive models normally need 1400GB of VRAM and expensive multi-GPU server clusters.",
+    "interpretation": "Validates viewer skepticism and illustrates the magnitude of the technical problem."
+   },
+   {
+    "stage": "development",
+    "t_start": 31,
+    "t_end": 49,
+    "observed": "Reveals the AirLLM mechanism: loading one layer at a time, illustrated by the printer analogy.",
+    "interpretation": "Makes deep technical architecture instantly comprehensible."
+   },
+   {
+    "stage": "evidence",
+    "t_start": 49,
+    "t_end": 70,
+    "observed": "Specifies compatible frontier models (Kimi K3, DeepSeek R1, Llama 405B) and hardware specs (4GB laptop, Apple Silicon M1-M4).",
+    "interpretation": "Delivers concrete, actionable proof of broad compatibility."
+   },
+   {
+    "stage": "payoff",
+    "t_start": 70,
+    "t_end": 87,
+    "observed": "Addresses the latency caveat (1-3 min per response) but emphasizes total privacy and zero ongoing cost.",
+    "interpretation": "Positions the speed trade-off as negligible compared to complete data privacy and free access."
+   },
+   {
+    "stage": "cta",
+    "t_start": 87,
+    "t_end": 103,
+    "observed": "Directs viewers to comment 'HUMAN' to receive a free guide on humanizing AI text, requiring a follow to receive the automated DM.",
+    "interpretation": "Funnel mechanic leveraging ManyChat/DM automation for account growth."
+   }
+  ],
+  "production": {
+   "editing_rhythm": {
+    "observed": "Snappy, rapid-paced motion graphics editing with cuts or element transitions every 2 to 4 seconds, perfectly synchronized to word emphasis.",
+    "estimated_cuts_per_minute": 22,
+    "measured": false,
+    "counted_over": "00:00 to 01:43"
+   },
+   "recurring_visual_devices": [
+    {
+     "device": "Minimalist off-white background with subtle drop shadows on floating assets",
+     "example_timestamps": [
+      1,
+      22,
+      59,
+      89
+     ]
+    },
+    {
+     "device": "Bold keyword text emphasis in centered modern sans-serif typography",
+     "example_timestamps": [
+      4,
+      23,
+      35,
+      78
+     ]
+    },
+    {
+     "device": "Floating hardware and software app icon tiles with connected wiring diagrams",
+     "example_timestamps": [
+      16,
+      37,
+      53,
+      104
+     ]
+    },
+    {
+     "device": "Persistent watermark 'insiderforce.io' centered at lower third",
+     "example_timestamps": [
+      5,
+      25,
+      50,
+      95
+     ]
+    }
+   ],
+   "graphic_design_language": {
+    "observed": "Clean Apple-inspired tech aesthetic: monochromatic off-white canvas, clean dark typography, rounded UI container cards, realistic 3D product renders, and tasteful neon accent glow."
+   },
+   "colour": {
+    "observed": "Dominant light gray/off-white background (#F2F2F2), charcoal and black typography, with targeted color accents (DeepSeek blue, Claude orange, NVIDIA green, Apple Silicon badge gradients)."
+   },
+   "typography": {
+    "observed": "Modern grotesque sans-serif (resembling Inter or SF Pro Display) with dynamic weight changes highlighting keywords in bold black."
+   },
+   "visual_evidence_quality": {
+    "observed": "Conceptual animations, UI mockups, terminal logs, and 3D device renders represent technical operations accurately rather than showing raw continuous screen capture.",
+    "interpretation": "Optimized for maximum visual retention and clarity on short-form vertical screens rather than serving as a raw technical walkthrough."
+   },
+   "techniques_worth_learning": [
+    {
+     "technique": "Layered conceptual analogy visualization",
+     "example_t": 42,
+     "interpretation": "Translating abstract memory streaming into an intuitive physical printer paper feed immediately clarifies complex algorithmic behavior."
+    },
+    {
+     "technique": "Proactive trade-off disclosure",
+     "example_t": 71,
+     "interpretation": "Directly framing the limitation (speed) increases credibility and viewer trust rather than over-promising."
+    }
+   ]
+  },
+  "ending": {
+   "final_visual": {
+    "t": 102,
+    "observed": "Centered black 'r' monogram with a crown above it, surrounded by a light dot-grid and text: 'make sure you Follow InsiderForce the system only sends it to FOLLOWERS'."
+   },
+   "final_spoken_line": {
+    "t": 100,
+    "quote": "The system only sends it to followers."
+   },
+   "cta": {
+    "t": 88,
+    "observed": "Comment 'HUMAN' and follow InsiderForce to get the free ebook guide."
+   }
+  },
+  "specific_examples": [
+   {
+    "t": 11,
+    "claim": "Tool identity",
+    "evidence": "Text and logo on screen displaying 'AirLLM'."
+   },
+   {
+    "t": 19,
+    "claim": "Standard memory requirement",
+    "evidence": "Text on screen stating 'normally requires around 1400GB of memory' with an out-of-memory error alert."
+   },
+   {
+    "t": 58,
+    "claim": "Hardware requirement for running models",
+    "evidence": "Visual of laptop with label '4GB Ram' running DeepSeek R1 and Llama 405B."
+   },
+   {
+    "t": 113,
+    "claim": "Response latency limitation",
+    "evidence": "Graphic stating 'one to three minutes per response'."
+   }
+  ],
+  "limitations": [
+   "No actual command line installation or execution terminal commands are shown in full detail.",
+   "Does not benchmark token generation per second on specific hardware live during the video."
+  ],
+  "confidence": {
+   "visual": "high",
+   "audio": "high",
+   "notes": "Video and audio tracks are fully intelligible with synchronized text and voiceover."
+  }
+ }
+}

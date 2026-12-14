@@ -4,11 +4,11 @@
  "result": "FAIL",
  "failures": [
   "FAIL: status BLOCKED",
-  "FAIL: visual_timeline entries: 0 (>= max(15, analysed/30) = 45)",
-  "FAIL: audio_timeline entries: 0 (>= 15)",
+  "FAIL: visual_timeline entries: 0 (>= 25)",
+  "FAIL: audio_timeline entries: 0 (>= 8)",
   "FAIL: opening and ending spoken lines quoted",
   "FAIL: audio entries describe delivery/music/effects with substance",
-  "FAIL: video-input tokens 0 vs analysed 1351s (0.0/s; >=45/s expected with audio)"
+  "FAIL: video-input tokens 0 vs analysed 751s (0.0/s; >=45/s expected with audio)"
  ],
  "checks": [
   "ok: duration 1520.0",

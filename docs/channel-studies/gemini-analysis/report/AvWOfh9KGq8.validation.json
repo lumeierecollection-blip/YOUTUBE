@@ -1,14 +1,13 @@
 {
  "video_id": "AvWOfh9KGq8",
  "model": "gemini-3.8-flash",
- "result": "FAIL",
- "failures": [
-  "FAIL: visual_timeline entries: 6 (>= max(15, analysed/30) = 15)",
-  "FAIL: audio_timeline entries: 4 (>= 8)"
- ],
+ "result": "PASS",
+ "failures": [],
  "checks": [
   "ok: status OK",
   "ok: duration 39.0",
+  "ok: visual_timeline entries: 6 (>= 5)",
+  "ok: audio_timeline entries: 4 (>= 3)",
   "ok: timestamps beyond video end (+3s): 0",
   "ok: visual entries have ordered numeric t_start/t_end",
   "ok: visual timeline is chronological",

@@ -1,0 +1,1539 @@
+{
+ "video_id": "KC2Vgjw282s",
+ "url": "https://www.youtube.com/watch?v=KC2Vgjw282s",
+ "channel_key": "rival-lines",
+ "reference_channel": "Football Made Simple",
+ "role": "reference",
+ "media_resolution": "default",
+ "duration_seconds": 535,
+ "analysed_windows": [
+  [
+   0,
+   536
+  ]
+ ],
+ "not_analysed": null,
+ "segment_seconds": 150,
+ "analysis_date": "2026-12-14",
+ "label": "AI VIDEO+AUDIO ANALYSIS (Gemini); not human viewing or listening",
+ "attempts": [
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 200,
+   "seconds": 95.6,
+   "error": ""
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 200,
+   "seconds": 82.5,
+   "error": ""
+  },
+  {
+   "seg": [
+    300,
+    450
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.5,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    300,
+    450
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    300,
+    450
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    300,
+    450
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    300,
+    450
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    300,
+    450
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 1,
+   "http": 429,
+   "seconds": 0.2,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    300,
+    450
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 2,
+   "http": 200,
+   "seconds": 193.8,
+   "error": ""
+  },
+  {
+   "seg": [
+    450,
+    536
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 429,
+   "seconds": 0.1,
+   "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.goo"
+  },
+  {
+   "seg": [
+    450,
+    536
+   ],
+   "model": "gemini-3.8-flash",
+   "key_index": 0,
+   "http": 200,
+   "seconds": 224.0,
+   "error": ""
+  }
+ ],
+ "status": "OK",
+ "model": "gemini-3.8-flash",
+ "usage_by_request": [
+  {
+   "promptTokenCount": 14585,
+   "candidatesTokenCount": 4828,
+   "totalTokenCount": 20551,
+   "promptTokensDetails": [
+    {
+     "modality": "VIDEO",
+     "tokenCount": 13651
+    },
+    {
+     "modality": "TEXT",
+     "tokenCount": 934
+    }
+   ],
+   "thoughtsTokenCount": 1138,
+   "serviceTier": "standard"
+  },
+  {
+   "promptTokenCount": 14593,
+   "candidatesTokenCount": 3861,
+   "totalTokenCount": 19079,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 942
+    },
+    {
+     "modality": "VIDEO",
+     "tokenCount": 13651
+    }
+   ],
+   "thoughtsTokenCount": 625,
+   "serviceTier": "standard"
+  },
+  {
+   "promptTokenCount": 14593,
+   "candidatesTokenCount": 3990,
+   "totalTokenCount": 19206,
+   "promptTokensDetails": [
+    {
+     "modality": "VIDEO",
+     "tokenCount": 13651
+    },
+    {
+     "modality": "TEXT",
+     "tokenCount": 942
+    }
+   ],
+   "thoughtsTokenCount": 623,
+   "serviceTier": "standard"
+  },
+  {
+   "promptTokenCount": 8678,
+   "candidatesTokenCount": 3254,
+   "totalTokenCount": 12805,
+   "promptTokensDetails": [
+    {
+     "modality": "VIDEO",
+     "tokenCount": 7740
+    },
+    {
+     "modality": "TEXT",
+     "tokenCount": 938
+    }
+   ],
+   "thoughtsTokenCount": 873,
+   "serviceTier": "standard"
+  }
+ ],
+ "usage_total_tokens": 71641,
+ "usage_video_tokens": 48693,
+ "analysis": {
+  "video": {
+   "title_as_shown": "NOT OBSERVED",
+   "duration_seconds_perceived": 150,
+   "language": "en"
+  },
+  "opening": {
+   "first_visual": {
+    "t": 0,
+    "observed": "A digital graphic card on a dark gradient background displaying Chelsea Football Club vs Manchester United scoreline graphic, shifting from full-time 2-0 to 60th minute 1-0."
+   },
+   "first_spoken_line": {
+    "t": 0,
+    "quote": "For 60 minutes, Chelsea versus United was one of the most entertaining matches of the season."
+   },
+   "first_major_edit_or_transition": {
+    "t": 4.8,
+    "observed": "Hard cut from the match title card to broadcast footage of Michael Carrick on the sideline adjusting his ear monitor."
+   },
+   "hook_mechanism": {
+    "observed": "The narrator contrasts the final scoreline with the first 60 minutes of tactical battle before key match events altered the game, promising an in-depth breakdown.",
+    "interpretation": "Establishes tactical relevance by focusing on the competitive tactical setup before game-changing events distorted the balance."
+   },
+   "promise_to_viewer": {
+    "interpretation": "The viewer is promised a comprehensive tactical breakdown of both teams' formations, offensive patterns, and vulnerabilities during the first hour of play."
+   }
+  },
+  "ending": {
+   "final_visual": {
+    "t": 535,
+    "observed": "End-screen graphic featuring Sir Alex Ferguson (2008), Jose Mourinho (2015), and Pep Guardiola (2024) seated above tactical diagrams with yellow arrows."
+   },
+   "final_spoken_line": {
+    "t": 533,
+    "quote": "Examining the complete tactical evolution of the Premier League."
+   },
+   "cta": {
+    "t": 517,
+    "observed": "Prompts viewers to drop thoughts below, like, subscribe, sign up for Football Fundamentals via the description link, and click the recommended next video."
+   }
+  },
+  "visual_timeline": [
+   {
+    "t_start": 0,
+    "t_end": 4.8,
+    "observed": "Full-screen graphic showing Chelsea FC vs Manchester United logos and scoreline shifting from 2-0 (FT) to 1-0 (60').",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Score numbers animate and change while goalscorer text updates.",
+    "on_screen_text": "FT 2-0 31/10/2026 Rogers 50' Martinez 63' Palmer 64' / 60' 1-0 Rogers 50'",
+    "typography_colour": "white, red, cyan",
+    "transition_in": "none",
+    "narration_relation": "direct",
+    "interpretation": "Grounds the analysis in the specific game state prior to the red card and second goal."
+   },
+   {
+    "t_start": 4.8,
+    "t_end": 11.2,
+    "observed": "Rapid montage of match broadcast footage showing coaches Carrick and Maresca reacting on sidelines and players competing and confronting each other.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Broadcast pan and zoom on manager close-ups and pitch action.",
+    "on_screen_text": "WORLD CHAMPION / ROGERS 17",
+    "typography_colour": "white, yellow",
+    "transition_in": "cut",
+    "narration_relation": "illustrative",
+    "interpretation": "Creates emotional tension and visual pacing before transitioning into tactical diagrams."
+   },
+   {
+    "t_start": 11.2,
+    "t_end": 20.9,
+    "observed": "Animated preview montage showing 3D digital football pitch with player tokens, passing lanes, and heat/pass network graphics with 'COMING UP...' text in lower right.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Camera zooms and rotates around digital tactical pitch with glowing graphical elements.",
+    "on_screen_text": "COMING UP... / HOW THEY OPERATE, WHERE THEY ARE VULNERABLE",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Previews key tactical concepts that will be analyzed in detail later in the video."
+   },
+   {
+    "t_start": 20.9,
+    "t_end": 29.8,
+    "observed": "Bird's-eye view animation of digital pitch showing Chelsea's 4-2-3-1 in-possession shape connected by white unit lines.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Player icons move slightly into positional lines highlighted by connecting white bars.",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Demonstrates Chelsea's primary attacking formation structure."
+   },
+   {
+    "t_start": 29.8,
+    "t_end": 38.0,
+    "observed": "Digital tactical pitch showing Manchester United's 4-4-2 defensive shape with red tokens and connecting lines, highlighting Mbeumo and Fernandes as the front two.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "White connecting bars appear across Manchester United's back four, midfield four, and front pairing.",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "animated",
+    "narration_relation": "direct",
+    "interpretation": "Illustrates Manchester United's defensive structure off the ball."
+   },
+   {
+    "t_start": 38.0,
+    "t_end": 45.1,
+    "observed": "Tactical board shows Chelsea's back four pushing up aggressively, showing fullbacks Acheampong and Palestra alternating higher positioning.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Tokens move forward dynamically with yellow highlighting circle on the active fullback.",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Shows Chelsea's positional rotation in the first phase of build-up."
+   },
+   {
+    "t_start": 45.1,
+    "t_end": 53.6,
+    "observed": "Tactical board demonstrates two pressing options for United's front two against Chelsea's center-backs.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "United forward tokens step up with animated glowing circles.",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Outlines the theoretical choices available to United's pressing unit."
+   },
+   {
+    "t_start": 53.6,
+    "t_end": 60.6,
+    "observed": "Broadcast match footage showing Fernandes and Mbeumo pressing Chelsea's defenders with graphical tracking circles and dashed red arrows labeled '2 MAN PRESS'.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Telestrator graphics track players moving across live pitch footage.",
+    "on_screen_text": "FERNANDES / MBEUMO / 2 MAN PRESS",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Validates the tactical diagram with real match evidence of United's aggressive front press."
+   },
+   {
+    "t_start": 60.6,
+    "t_end": 108.5,
+    "observed": "Tactical board animation showing United's front two dropping back to sit on Chelsea's double pivot, highlighting defensive zones between midfield and forward lines in blue.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Blue circular zones highlight Chelsea pivots; horizontal blue shaded bands mark spatial intervals between lines.",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Explains United's mid-block alternative to direct pressing."
+   },
+   {
+    "t_start": 108.5,
+    "t_end": 113.9,
+    "observed": "Match footage demonstrating United's midfield shape blocking central passing lanes into Chelsea's double pivot, with graphical connections and on-screen text.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Graphic lines connect United players with animated rings around their feet.",
+    "on_screen_text": "CUTTING PASSES INTO PIVOTS",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Shows match implementation of United's line-blocking strategy."
+   },
+   {
+    "t_start": 113.9,
+    "t_end": 124.0,
+    "observed": "Tactical board shows Chelsea's Caicedo dropping into the space between center-backs to disrupt United's marking structure.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Caicedo's token drops deep into the defensive line, highlighted with a yellow ring and directional arrow.",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Introduces Chelsea's primary counter-tactical adjustment."
+   },
+   {
+    "t_start": 124.0,
+    "t_end": 130.4,
+    "observed": "Tactical board showing 3v2 numerical overload created in Chelsea's build-up phase highlighted in a blue rectangle.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Blue highlighted rectangle frames three Chelsea players against two United forwards.",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Quantifies the tactical advantage gained by dropping Caicedo."
+   },
+   {
+    "t_start": 130.4,
+    "t_end": 144.2,
+    "observed": "Tactical board shows Caicedo's movement pulling United midfielder Amad out of shape, opening space both centrally and out wide.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Tokens move dynamically; blue rectangles highlight newly created vacant zones.",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Shows the domino effect of Caicedo's movement on United's shape."
+   },
+   {
+    "t_start": 144.2,
+    "t_end": 149.8,
+    "observed": "Broadcast match footage with light beam highlighting Caicedo as the third man receiving possession.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Animated spotlight beam tracks Caicedo receiving the pass.",
+    "on_screen_text": "CAICEDO IS THE THIRD MAN / CAICEDO",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Supplies empirical footage proof of the third-man concept explained previously."
+   },
+   {
+    "t_start": 149.8,
+    "t_end": 150.0,
+    "observed": "Tactical board begins animating movement into the wide channel towards Palestra.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Ball travels wide to Palestra token.",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Transitions the tactical breakdown to wide progression."
+   },
+   {
+    "t_start": 150,
+    "t_end": 152,
+    "observed": "A 3D perspective tactical board displaying football pitch markers with Chelsea FC and Manchester United crests, showing player tokens positioned on the pitch.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Subtle camera angle tilt and token positions shifting slightly.",
+    "on_screen_text": "none",
+    "typography_colour": "NOT APPLICABLE",
+    "transition_in": "continuation from previous segment",
+    "narration_relation": "illustrative",
+    "interpretation": "Introduces the spatial positioning of the wingers and forwards in the tactical setup."
+   },
+   {
+    "t_start": 152,
+    "t_end": 155,
+    "observed": "A WhoScored average position map graphic featuring orange numbered circles on a pitch layout, highlighting player number 17 (Rogers).",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "A glowing circular highlight pulses behind player 17.",
+    "on_screen_text": "WhoScored.com",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Provides statistical evidence of Rogers's inverted average position."
+   },
+   {
+    "t_start": 155,
+    "t_end": 200,
+    "observed": "Top-down 3D tactical board animation illustrating Chelsea (blue tokens) creating a central midfield overload against Manchester United (red tokens), with Maguire highlighted pushing high.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Tokens move dynamically; blue shaded box appears highlighting the central area, followed by circular glowing indicators around Maguire and midfielders. A subscribe prompt animates at 169s.",
+    "on_screen_text": "SUBSCRIBE",
+    "typography_colour": "white on red button",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Visualises Chelsea's strategy of overloading the center of the pitch and forcing United's center-back out of position."
+   },
+   {
+    "t_start": 200,
+    "t_end": 208,
+    "observed": "Broadcast match footage of Chelsea vs Manchester United with tactical motion graphics tracking Morgan Rogers and Harry Maguire.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Standard broadcast camera pan following the ball, augmented with tracking circles, spotlight beams, and animated dashed connection lines.",
+    "on_screen_text": "ROGERS\nMAGUIRE\nMAGUIRE HAVING TO AGGRESSIVELY PUSH HIGH",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Demonstrates the real-world execution of Maguire stepping up to track Rogers into midfield."
+   },
+   {
+    "t_start": 208,
+    "t_end": 239,
+    "observed": "Tactical board view showing United defending in a narrow 4-4-2 structure, with Chelsea right-back Acheampong highlighted in a blue shaded zone on the wide right wing.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Lines connect defensive units, shaded blue quadrant highlights space out wide, and tokens reposition dynamically.",
+    "on_screen_text": "none",
+    "typography_colour": "NOT APPLICABLE",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Explains how central congestion forced United narrow, leaving vast space on the flanks for full-backs to exploit."
+   },
+   {
+    "t_start": 239,
+    "t_end": 262,
+    "observed": "Match footage showing Cunha positioning centrally, allowing Acheampong acres of space to attack on the right flank.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Broadcast panning shot with player spotlight, tracker labels, and on-screen text overlays.",
+    "on_screen_text": "CUNHA\nACHEAMPONG\nRB ATTACKS THE SPACE OUTSIDE CUNHA\nCUNHA CAUGHT NARROW\nSPACE OUTSIDE OF HIM",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Serves as visual match proof of Cunha defending too narrow, leaving space out wide."
+   },
+   {
+    "t_start": 262,
+    "t_end": 271,
+    "observed": "Tactical board displaying a graphical profile card of Cole Palmer containing player photo, nationality (England), age (24), position (AM), touch count (83), and heatmap.",
+    "asset_type": "chart",
+    "motion": "animated",
+    "motion_detail": "Card pops up onto the screen over the tactical board, then slides down.",
+    "on_screen_text": "Cole Palmer\nAM\nEngland\n24\nPosition\nCountry\nAge\nHeatmap\nTouches 83",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Introduces Cole Palmer's individual tactical role and statistical influence on the right flank."
+   },
+   {
+    "t_start": 271,
+    "t_end": 286,
+    "observed": "Tactical board animation showing blue vertical shading on both wings, illustrating Chelsea stretching United's defense wide.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Two vertical blue columns appear along the sidelines, tokens reposition as the ball is passed.",
+    "on_screen_text": "none",
+    "typography_colour": "NOT APPLICABLE",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Illustrates how Chelsea opened up wide spaces for Palmer to operate when United collapsed centrally."
+   },
+   {
+    "t_start": 286,
+    "t_end": 295,
+    "observed": "Match footage tracking Cole Palmer dropping deep on the right flank to receive possession freely.",
+    "asset_type": "footage",
+    "motion": "camera_move",
+    "motion_detail": "Broadcast tracking shot with spotlight circle following Palmer.",
+    "on_screen_text": "PALMER\nPALMER MOVES DEEP TO GET SPACE",
+    "typography_colour": "white",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Evidence of Palmer dropping deep to exploit space created by United's defensive narrowness."
+   },
+   {
+    "t_start": 295,
+    "t_end": 300,
+    "observed": "Tactical board animation showing right-back Acheampong surging forward with a white directional arrow down the right flank.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "A white arrow draws along the flank indicating forward movement of the right-back token.",
+    "on_screen_text": "none",
+    "typography_colour": "NOT APPLICABLE",
+    "transition_in": "cut",
+    "narration_relation": "direct",
+    "interpretation": "Shows the attacking run of Acheampong overlapping into space."
+   },
+   {
+    "t_start": 300,
+    "t_end": 307,
+    "observed": "Top-down 2D tactical board animation showing Chelsea and Manchester United player tokens on pitch with club badges on the left. White curved arrow and blue rectangular overlay highlighting Chelsea's overload flank.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Tokens move into tactical positions, white arrow draws downwards, transparent blue rectangle appears over left flank",
+    "on_screen_text": "CHELSEA FOOTBALL CLUB, MANCHESTER UNITED",
+    "typography_colour": "white",
+    "transition_in": "continuous segment flow",
+    "narration_relation": "illustrative",
+    "interpretation": "Visualises Chelsea's flank overload tactic creating 3v2 situations."
+   },
+   {
+    "t_start": 307,
+    "t_end": 320,
+    "observed": "Broadcast match footage showing Acheampong and Cunha with dynamic tracking distance overlays measuring space in metres (4.8m to 7.3m) and dotted running line overlay with text banner.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Camera tracks live match play panning left towards goal; graphic tracking tags follow players with dynamically changing distance measurements",
+    "on_screen_text": "ACHEA, CUNHA, 4.8m, 3.9m, 4.1m, 0.8m, 0.4m, 2.4m, 4.5m, 6.1m, 7.3m, ACHEAMPONG ATTACKS THE SPACE BEHIND CUNHA",
+    "typography_colour": "black, white, red, blue",
+    "transition_in": "hard cut",
+    "narration_relation": "direct_evidence",
+    "interpretation": "Provides real match footage proof of Acheampong exploiting space behind Cunha."
+   },
+   {
+    "t_start": 320,
+    "t_end": 351,
+    "observed": "Top-down tactical board animation analysing Chelsea's in-possession build-up structure, showing Caicedo advancing, back-two structure, blue highlighted zones behind fullbacks, and animated white arrows showing United counter-attack routes.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Player tokens glide into build-up shape; highlighted blue zones fade in behind fullbacks; white directional arrows point forward towards Chelsea's goal",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "hard cut",
+    "narration_relation": "illustrative",
+    "interpretation": "Illustrates Chelsea's defensive vulnerabilities during transition when fullbacks push high."
+   },
+   {
+    "t_start": 351,
+    "t_end": 366,
+    "observed": "Sponsor/promotional sequence on a dark curved-grid background featuring animated red dots passing a soccer ball, transitioning to a YouTube channel card and animated handwritten text elements.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Text card slides in, animated red circles simulate passing sequence, simulated UI channel card appears with animated red highlight oval, white handwritten style text writes onto screen",
+    "on_screen_text": "IF YOU ARE ENJOYING THIS VIDEO, FootballMadeSimple, 850K Subscribers, Football Fundamentals: click here, Football Fundamentals, Free 30 day program, designed to teach you the basics of tactical analysis. FOR FREE",
+    "typography_colour": "white, red, blue",
+    "transition_in": "fade to black grid",
+    "narration_relation": "direct_evidence",
+    "interpretation": "Mid-roll call-to-action promoting the creator's tactical analysis course."
+   },
+   {
+    "t_start": 366,
+    "t_end": 384,
+    "observed": "Top-down tactical board animation showing Chelsea's 4-4-2 defensive block structure with solid white connecting lines between defensive and midfield units, highlighting Palmer and Estevao tucking inside.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Solid white lines draw between player tokens forming horizontal unit lines; tokens shift laterally and vertically",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "fade in from black",
+    "narration_relation": "illustrative",
+    "interpretation": "Demonstrates Chelsea's tactical shift to a 4-4-2 shape when defending high."
+   },
+   {
+    "t_start": 384,
+    "t_end": 389,
+    "observed": "Broadcast match footage with overlaid graphic spotlights (illuminated circles) under Chelsea and Manchester United players, connected by dark geometric tracking lines representing tactical lines.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Live camera pan following player with ball while anchored graphical lines and player highlight circles track on pitch",
+    "on_screen_text": "TIEMPO",
+    "typography_colour": "white",
+    "transition_in": "hard cut",
+    "narration_relation": "direct_evidence",
+    "interpretation": "Validates the animated tactical diagram with real match footage of the defensive setup."
+   },
+   {
+    "t_start": 389,
+    "t_end": 414,
+    "observed": "Tactical board diagram displaying Dalot, Cunha, and Fernandes positioning, showing Estevao tracking back to form a lopsided 5-3-2 with white defensive arc and lines, and a blue highlighted vacant zone on United's left.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "White curved line forms a 5-man backline; blue rectangular overlay highlights unoccupied wide defensive area",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "hard cut",
+    "narration_relation": "illustrative",
+    "interpretation": "Explains how Dalot's positioning forced Chelsea into a lopsided back-5 defensive shape."
+   },
+   {
+    "t_start": 414,
+    "t_end": 430,
+    "observed": "Broadcast match footage with tactical overlays: highlighted circles under players connected by black lines, on-screen text caption, and dynamic light beam tracking Estevao tracking back as a wingback.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Camera follows ball movement across pitch; illuminated spotlight column tracks player retreating back along the sideline",
+    "on_screen_text": "ESTVAO DEEP SO IT BECOMES A 3-2, TRACKS LIKE A WB",
+    "typography_colour": "white",
+    "transition_in": "hard cut",
+    "narration_relation": "direct_evidence",
+    "interpretation": "Shows match proof of Estevao tracking back deep to complete the defensive line."
+   },
+   {
+    "t_start": 430,
+    "t_end": 450,
+    "observed": "Top-down tactical board showing Chelsea defending deeper: Palmer blocking central passing lanes indicated by a dashed white line, and United's right flank highlighted in translucent amber.",
+    "asset_type": "diagram",
+    "motion": "animated",
+    "motion_detail": "Dashed white line animates to indicate blocked passing lane; translucent amber rectangle highlights right flank zone",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "hard cut",
+    "narration_relation": "illustrative",
+    "interpretation": "Demonstrates Palmer's lane-blocking role and highlights where United found success on the right flank."
+   },
+   {
+    "t_start": 450,
+    "t_end": 470,
+    "observed": "A dark 3D animated tactical board depicting Chelsea and Manchester United player markers. The ball moves to the right wing, illustrating Diallo receiving and Yoro making an underlapping/overlapping run into space behind Chelsea's wide player.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Player circular tokens move smoothly along programmed trajectory paths; the camera angles diagonally over the pitch.",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Visualises United's intended tactical pattern to bypass Chelsea's wide pressing and exploit space behind Rogers."
+   },
+   {
+    "t_start": 470,
+    "t_end": 479,
+    "observed": "Broadcast match footage showing Yoro running forward with Rogers tracking him, tracked with dynamic distance markers and player labels ('YORO', 'ROGERS', 'PALESTRA', distance measurements from 2.7m to 6.3m).",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Live camera pan following player run, accompanied by motion-tracked graphics, circular rings, and dynamic measurement lines.",
+    "on_screen_text": "YORO / ROGERS / 2.7m / 0.5m / 1.6m / 2.1m / 3.9m / 6.1m / 6.3m / PALESTRA",
+    "typography_colour": "white on blue and red tags",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Provides match evidence showing Yoro executing the overlapping sprint while Rogers struggles to track back."
+   },
+   {
+    "t_start": 479,
+    "t_end": 489,
+    "observed": "Returns to the 3D dark-mode tactical board. Tokens illustrate Diallo receiving inside the half-space, followed by a transition showing Chelsea countering into the exposed defensive space on United's flank. Club crests appear on the left sideline.",
+    "asset_type": "animation",
+    "motion": "animated",
+    "motion_detail": "Camera zooms out slightly as Chelsea and Manchester United logos animate in and player markers shift to demonstrate transition vulnerability.",
+    "on_screen_text": "none",
+    "typography_colour": "none",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Explains how excessive attacking aggression left defensive vacancies that led directly to Chelsea's goal."
+   },
+   {
+    "t_start": 489,
+    "t_end": 506,
+    "observed": "Broadcast footage of Chelsea's counter-attack goal. Overlays highlight Yoro high up the pitch, Rogers receiving, space opened up, and Maguire forced to cover two threats before Rogers scores.",
+    "asset_type": "footage",
+    "motion": "mixed",
+    "motion_detail": "Broadcast pan and tilt with motion tracking, shaded zones indicating vacated space, dotted line indicators, and glowing rings around players.",
+    "on_screen_text": "YORO LOOKING TO ATTACK BEHIND ROGERS / ATTACKS THE SPACE / YORO / ROGERS / MAGUIRE",
+    "typography_colour": "white bold sans-serif",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Demonstrates the failure mode of United's tactical plan when possession was turned over."
+   },
+   {
+    "t_start": 506,
+    "t_end": 516,
+    "observed": "Montage of high-resolution match still photos: Bruno Fernandes looking distressed in red jersey; Chelsea players (Est\u00eav\u00e3o, Cole Palmer) celebrating animatedly; Ruud van Nistelrooy and coaching staff seated with heads in hands on the bench.",
+    "asset_type": "photo",
+    "motion": "camera_move",
+    "motion_detail": "Slow zoom and pan across still photographs.",
+    "on_screen_text": "Snapdragon / USDC / SDC / betway",
+    "typography_colour": "white / yellow sponsor logos on shirts",
+    "transition_in": "crossfade",
+    "narration_relation": "reinforcement",
+    "interpretation": "Captures emotional aftermath of the match for both sides, marking the conclusion of the tactical analysis."
+   },
+   {
+    "t_start": 516,
+    "t_end": 527,
+    "observed": "Channel branding card on a dark grid: 'FootballMadeSimple' channel header with subscriber count, and a banner reading 'Football Fundamentals: click here' encircled by a drawn red neon ring.",
+    "asset_type": "text_card",
+    "motion": "animated",
+    "motion_detail": "Red outline glows and loops around the call-to-action text.",
+    "on_screen_text": "FootballMadeSimple / 850K Subscribers / Football Fundamentals: click here",
+    "typography_colour": "white and red",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "Direct call-to-action promoting the creator's course."
+   },
+   {
+    "t_start": 527,
+    "t_end": 536,
+    "observed": "Promo graphic displaying cutouts of Sir Alex Ferguson (2008), Jose Mourinho (2015), and Pep Guardiola (2024) seated at tactical pitch boards with formations and passing networks drawn, linked by yellow curved arrows.",
+    "asset_type": "graphic_design_language",
+    "motion": "static",
+    "motion_detail": "Static graphic presentation with minor lighting effects for video recommendation.",
+    "on_screen_text": "2008 / 2015 / 2024 / FOOTBALL MADE SIMPLE",
+    "typography_colour": "yellow and white bold sans-serif",
+    "transition_in": "cut",
+    "narration_relation": "direct illustration",
+    "interpretation": "End screen promotional graphic directing viewers to another tactical analysis video on the channel."
+   }
+  ],
+  "audio_timeline": [
+   {
+    "t_start": 0,
+    "t_end": 11.2,
+    "narration_delivery": "Clear, steady, measured British male vocal delivery with engaging storytelling tone.",
+    "music": "Low electronic ambient synth groove with subtle steady beat.",
+    "sound_effects": "Subtle whoosh sound on graphic score transition.",
+    "intensity_change": "Moderate and engaging.",
+    "pause": "Brief 0.3s pause between intro sentences.",
+    "observed": "Narration introduces the premise: analyzing the first 60 minutes before external events changed the game.",
+    "interpretation": "Engages viewers by proposing a deeper tactical reality behind the surface scoreline."
+   },
+   {
+    "t_start": 11.2,
+    "t_end": 53.6,
+    "narration_delivery": "Analytical, instructional delivery breaking down formations systematically.",
+    "music": "Consistent rhythmic synthesizer bassline continuing at medium-low volume.",
+    "sound_effects": "Subtle digital clicks/whooshes on visual graphic pop-ups.",
+    "intensity_change": "Neutral, didactic.",
+    "pause": "none",
+    "observed": "Speaker describes Chelsea's hybrid 4-2-3-1 and United's 4-4-2 defensive block.",
+    "interpretation": "Establishes baseline tactical knowledge for subsequent breakdowns."
+   },
+   {
+    "t_start": 53.6,
+    "t_end": 113.9,
+    "narration_delivery": "Conversational yet analytical tone walking through tactical trade-offs.",
+    "music": "Electronic synth background music with faint percussion elements.",
+    "sound_effects": "Subtle swoosh as match footage transitions in and out.",
+    "intensity_change": "Steady.",
+    "pause": "Brief pauses when emphasizing United's alternative defensive approaches.",
+    "observed": "Explains the difference between United's 2-man high press and their conservative pivot-blocking mid block.",
+    "interpretation": "Clarifies tactical decision-making and coach instructions."
+   },
+   {
+    "t_start": 113.9,
+    "t_end": 150.0,
+    "narration_delivery": "Energetic, analytical pacing focusing on Caicedo's specific movements.",
+    "music": "Continuous electronic synth-driven background track.",
+    "sound_effects": "Light accent whoosh at spotlight graphics on match footage.",
+    "intensity_change": "Slight crescendo during tactical problem-solving explanation.",
+    "pause": "none",
+    "observed": "Explains how Caicedo's dropping movement dismantled United's defensive shape.",
+    "interpretation": "Focuses the viewer's attention on individual tactical agency."
+   },
+   {
+    "t_start": 150,
+    "t_end": 200,
+    "narration_delivery": "Clear, steady analytical voiceover delivered in a British accent, pacing explanations smoothly with visual cues.",
+    "music": "Low ambient rhythmic electronic background track playing continuously underneath narration.",
+    "sound_effects": "Subtle UI whoosh effects accompanying visual transitions and highlights.",
+    "intensity_change": "Steady and calm throughout.",
+    "pause": "none",
+    "observed": "Continuous narration explaining Morgan Rogers's inverted positioning, Chelsea's central overload, and Maguire having to push up.",
+    "interpretation": "Maintains an informative, tactical lecture tone."
+   },
+   {
+    "t_start": 200,
+    "t_end": 208,
+    "narration_delivery": "Narration continues discussing Maguire's lack of recovery pace against tricky wingers.",
+    "music": "Low ambient electronic synth track continues at uniform volume.",
+    "sound_effects": "Faint stadium crowd noise mixed in under match footage.",
+    "intensity_change": "Slight emphasis on the phrase 'not an ideal scenario'.",
+    "pause": "Brief 0.5s pause between 207s and 208s.",
+    "observed": "Narration bridges from theoretical board animation into match clip evidence.",
+    "interpretation": "Highlights defensive vulnerability for Manchester United."
+   },
+   {
+    "t_start": 208,
+    "t_end": 262,
+    "narration_delivery": "Methodical narration explaining United's 4-4-2 block, Cunha's narrow positioning, and wide exploitation.",
+    "music": "Consistent subtle electronic backing track continues.",
+    "sound_effects": "Occasional subdued UI chime and crowd ambient audio.",
+    "intensity_change": "Steady.",
+    "pause": "none",
+    "observed": "Speaker describes how Cunha was caught narrow, creating space for Acheampong.",
+    "interpretation": "Constructs a clear tactical argument supported by consecutive footage clips."
+   },
+   {
+    "t_start": 262,
+    "t_end": 300,
+    "narration_delivery": "Engaged and precise delivery breaking down Cole Palmer's heatmap and touchline dynamics.",
+    "music": "Low-level electronic background music continues steadily.",
+    "sound_effects": "Soft whoosh on graphic card pop-up.",
+    "intensity_change": "Steady with slight emphasis on 'Palmer was key to this'.",
+    "pause": "none",
+    "observed": "Detailed voiceover describing Palmer's positioning on the right flank and Acheampong's overlapping runs.",
+    "interpretation": "Connects statistical data to on-pitch tactical patterns."
+   },
+   {
+    "t_start": 300,
+    "t_end": 320,
+    "narration_delivery": "Clear, informative British English voiceover explaining tactical movements with measured pacing.",
+    "music": "Soft, rhythmic background ambient electronic beat.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "steady",
+    "pause": "brief breath pauses between sentences",
+    "observed": "Narrator discusses Chelsea creating 3v2 situations on the flank and Acheampong attacking space behind Cunha.",
+    "interpretation": "Maintains an analytical and instructional atmosphere."
+   },
+   {
+    "t_start": 320,
+    "t_end": 351,
+    "narration_delivery": "Engaging explanatory tone dissecting defensive flaws.",
+    "music": "Continuous electronic synth and percussion track at consistent background volume.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "slight increase in urgency describing counter-attack risks",
+    "pause": "none",
+    "observed": "Narrator notes Chelsea's in-possession vulnerabilities, Caicedo's role, and spaces conceded in transition.",
+    "interpretation": "Creates analytical tension by pointing out tactical vulnerabilities."
+   },
+   {
+    "t_start": 351,
+    "t_end": 366,
+    "narration_delivery": "Conversational, direct audience address.",
+    "music": "Lofi hip-hop ambient beat continues beneath speech.",
+    "sound_effects": "subtle whoosh / writing sound on text animations",
+    "intensity_change": "friendly, promotional shift",
+    "pause": "brief pause after 'FOR FREE'",
+    "observed": "Narrator promotes the free 'Football Fundamentals' 30-day educational course.",
+    "interpretation": "Smooth mid-roll CTA integrated directly by narrator."
+   },
+   {
+    "t_start": 366,
+    "t_end": 420,
+    "narration_delivery": "Precise analytical delivery resuming tactical breakdown.",
+    "music": "Steady ambient electronic background music.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "steady",
+    "pause": "slight pause between formation explanations",
+    "observed": "Narrator details Chelsea's out-of-possession shifts from 4-2-3-1 to 4-4-2, Dalot's role, and Estevao tracking back.",
+    "interpretation": "Guides the viewer through tactical shape adjustments."
+   },
+   {
+    "t_start": 420,
+    "t_end": 450,
+    "narration_delivery": "Systematic breakdown describing pressing lanes and target flank areas.",
+    "music": "Low ambient instrumental track playing under voiceover.",
+    "sound_effects": "NOT OBSERVED",
+    "intensity_change": "steady",
+    "pause": "brief pause before discussing United's right flank",
+    "observed": "Narrator breaks down Palmer blocking the passing lane and United attacking down their right flank.",
+    "interpretation": "Sets up the strategic payoff for how United attacked the defensive system."
+   },
+   {
+    "t_start": 450,
+    "t_end": 478,
+    "narration_delivery": "measured, clear, analytical British English monologue explaining tactical mechanics",
+    "music": "ambient electronic background beat with subtle synths and percussive pulse",
+    "sound_effects": "none",
+    "intensity_change": "steady",
+    "pause": "short pauses between sentences",
+    "observed": "Narrator describes Yoro's overlapping run, Rogers' defensive tracking weakness, and tactical exploitation.",
+    "interpretation": "Maintains informative, objective tone typical of tactical breakdown channels."
+   },
+   {
+    "t_start": 478,
+    "t_end": 506,
+    "narration_delivery": "steady, building narrative tension around United's tactical risk resulting in Chelsea's goal",
+    "music": "continuous electronic beat with subtle bass line",
+    "sound_effects": "none",
+    "intensity_change": "slight crescendo during Chelsea goal sequence",
+    "pause": "none",
+    "observed": "Narrator explains how an aggressive tactical push caused the turnover and conceded goal.",
+    "interpretation": "Connects tactical strategy directly to match consequences."
+   },
+   {
+    "t_start": 506,
+    "t_end": 527,
+    "narration_delivery": "reflective and concluding tone, shifting into direct call-to-action prompt",
+    "music": "synth melody continuing smoothly underneath",
+    "sound_effects": "none",
+    "intensity_change": "steady",
+    "pause": "brief pause before CTA",
+    "observed": "Narrator summarises the match quality, asks for viewer thoughts, prompts like/sub, and promotes Football Fundamentals course.",
+    "interpretation": "Standard audience engagement conversion sequence."
+   },
+   {
+    "t_start": 527,
+    "t_end": 536,
+    "narration_delivery": "enthusiastic sign-off and recommendation for the next video",
+    "music": "synth backing track fades out towards the end",
+    "sound_effects": "none",
+    "intensity_change": "gradual fade-out",
+    "pause": "none",
+    "observed": "Narrator invites viewer to check out the video examining the complete tactical evolution of the Premier League.",
+    "interpretation": "Channel retention strategy encouraging continuous viewing."
+   }
+  ],
+  "story_structure": [
+   {
+    "stage": "setup",
+    "t_start": 0,
+    "t_end": 20.9,
+    "observed": "Introduction of the match context (Chelsea vs Manchester United), qualifying the analysis to the first 60 minutes.",
+    "interpretation": "Frames the scope of analysis to avoid post-red card skew."
+   },
+   {
+    "stage": "development",
+    "t_start": 20.9,
+    "t_end": 53.6,
+    "observed": "Detailed description of both teams' primary formations: Chelsea's fluid 4-2-3-1 and United's 4-4-2 defensive structure.",
+    "interpretation": "Provides structural context before examining specific dynamic movements."
+   },
+   {
+    "stage": "escalation",
+    "t_start": 53.6,
+    "t_end": 113.9,
+    "observed": "Exploration of United's pressing options (high 2-man press vs sitting on Chelsea's double pivot) with match examples.",
+    "interpretation": "Demonstrates the tactical chess match between the two sides."
+   },
+   {
+    "stage": "evidence",
+    "t_start": 113.9,
+    "t_end": 150.0,
+    "observed": "Analysis of Chelsea's tactical countermeasure: Caicedo dropping deep to create a 3v2 build-up and dragging United midfielders out of position.",
+    "interpretation": "Shows cause-and-effect relationship between tactical adjustment and match outcomes."
+   },
+   {
+    "stage": "development",
+    "t_start": 150,
+    "t_end": 200,
+    "observed": "Explanation of Chelsea's tactical scheme: inverted winger Rogers creating central numerical superiority and forcing Maguire high.",
+    "interpretation": "Establishes the tactical problem posed by Chelsea to United's defensive structure."
+   },
+   {
+    "stage": "evidence",
+    "t_start": 200,
+    "t_end": 208,
+    "observed": "Video replay highlighting Maguire pushing high out of defense to press Rogers.",
+    "interpretation": "Verifies the tactical diagram claim using actual match footage."
+   },
+   {
+    "stage": "escalation",
+    "t_start": 208,
+    "t_end": 239,
+    "observed": "Analysis expands to show the secondary effect: United defending narrower, leaving Acheampong free out wide.",
+    "interpretation": "Demonstrates the cascading defensive breakdown caused by Chelsea's central overload."
+   },
+   {
+    "stage": "evidence",
+    "t_start": 239,
+    "t_end": 262,
+    "observed": "Match clips showing Cunha drawn inside and Acheampong attacking wide space.",
+    "interpretation": "Provides tangible visual proof of the secondary tactical vulnerability."
+   },
+   {
+    "stage": "development",
+    "t_start": 262,
+    "t_end": 300,
+    "observed": "Introduction of Cole Palmer's heatmap and tactical role dropping deep and wide to orchestrate attacks.",
+    "interpretation": "Adds depth to the analysis by examining the individual playmaker orchestrating the wide superiority."
+   },
+   {
+    "stage": "evidence",
+    "t_start": 300,
+    "t_end": 320,
+    "observed": "Tactical diagram followed by match clip of Acheampong exploiting space behind Cunha.",
+    "interpretation": "Grounds theoretical tactical advantages in practical match footage."
+   },
+   {
+    "stage": "escalation",
+    "t_start": 320,
+    "t_end": 351,
+    "observed": "Analysis of Chelsea's structural trade-offs in possession exposing spaces to United's transitions.",
+    "interpretation": "Introduces conflict and structural vulnerability in Chelsea's game plan."
+   },
+   {
+    "stage": "cta",
+    "t_start": 351,
+    "t_end": 366,
+    "observed": "Direct audience address promoting the creator's tactical course.",
+    "interpretation": "Monetisation and audience acquisition interlude."
+   },
+   {
+    "stage": "development",
+    "t_start": 366,
+    "t_end": 430,
+    "observed": "Detailed analysis of Chelsea's out-of-possession adaptation to United's fullback movements, forming a 5-3-2.",
+    "interpretation": "Explains tactical chess match and adjustments between managers."
+   },
+   {
+    "stage": "escalation",
+    "t_start": 430,
+    "t_end": 450,
+    "observed": "Analysis moves to United identifying and exploiting Chelsea's defensive weaknesses on the right flank.",
+    "interpretation": "Builds anticipation toward United's specific attacking success."
+   },
+   {
+    "stage": "evidence",
+    "t_start": 450,
+    "t_end": 506,
+    "observed": "Visual tactical animation and video footage detailing United's tactical setup on the right flank and the counter-attack conceded.",
+    "interpretation": "Presents tactical hypothesis followed by in-game proof of how the strategy succeeded and failed."
+   },
+   {
+    "stage": "payoff",
+    "t_start": 506,
+    "t_end": 516,
+    "observed": "Summary of match emotions through photos of disappointed United players/staff and celebrating Chelsea players.",
+    "interpretation": "Concludes the match narrative and contextualises broader seasonal implications."
+   },
+   {
+    "stage": "cta",
+    "t_start": 516,
+    "t_end": 536,
+    "observed": "Call to comment, like, subscribe, enroll in Football Fundamentals, and watch an accompanying video about Premier League tactical evolution.",
+    "interpretation": "Standard end-of-video conversion funnel."
+   }
+  ],
+  "specific_examples": [
+   {
+    "t": 55,
+    "claim": "United utilized a two-man press with Fernandes and Mbeumo.",
+    "evidence": "Broadcast footage displays Fernandes and Mbeumo stepping up together with labeled tracking rings and '2 MAN PRESS' caption."
+   },
+   {
+    "t": 145,
+    "claim": "Caicedo acted as the third man in Chelsea's build-up phase.",
+    "evidence": "Broadcast footage with animated spotlight beam and graphic caption 'CAICEDO IS THE THIRD MAN'."
+   },
+   {
+    "t": 152,
+    "claim": "Rogers average position is very narrow.",
+    "evidence": "Graphic from WhoScored.com displays player 17 situated almost centrally alongside player 25 and 7."
+   },
+   {
+    "t": 200,
+    "claim": "Maguire was forced to push higher up the pitch to track Rogers.",
+    "evidence": "Broadcast footage with telestrator highlights Maguire stepping aggressively past the halfway line to contest Rogers."
+   },
+   {
+    "t": 240,
+    "claim": "Cunha defended narrow, leaving Acheampong wide open on the right flank.",
+    "evidence": "Telestrator tracks Cunha positioned near the center circle while Acheampong is unmarked out on the touchline."
+   },
+   {
+    "t": 262,
+    "claim": "Palmer spent almost all his time on the right-hand side.",
+    "evidence": "Cole Palmer's heatmap graphic shows concentrated red and orange touch clusters along the right flank."
+   },
+   {
+    "t": 314,
+    "claim": "Acheampong attacks space behind Cunha with on-screen measurement and text",
+    "evidence": "On-screen text reads 'ACHEAMPONG ATTACKS THE SPACE BEHIND CUNHA' while distance between players tracks dynamically from 0.8m to 7.3m."
+   },
+   {
+    "t": 416,
+    "claim": "Estevao drops deep forming a 5-man backline",
+    "evidence": "Broadcast footage displays on-screen overlay text 'ESTVAO DEEP SO IT BECOMES A 3-2' and 'TRACKS LIKE A WB' accompanied by light tracking beam."
+   },
+   {
+    "t": 475,
+    "claim": "Rogers was unable to track back consistently against Yoro's run.",
+    "evidence": "On-screen distance meter tracks Rogers falling from 0.5m behind Yoro to 6.3m behind during a single sprint."
+   },
+   {
+    "t": 501,
+    "claim": "United's aggressive positioning left space that led directly to Chelsea's opening goal.",
+    "evidence": "Match footage shows Rogers exploiting the vacated wide corridor where Yoro would have been positioned, forcing Maguire to stretch and concede."
+   }
+  ],
+  "limitations": [
+   "Analysis is restricted strictly to the first 150 seconds of the video as requested.",
+   "Broadcast audio from the original stadium commentary is muted/replaced entirely by background music and narrator voiceover.",
+   "Only English language audio is present.",
+   "This review covers only the middle segment between 02:30 and 05:00 of the full video.",
+   "This segment represents only the final 86 seconds of the full video.",
+   "Video title and final outro are outside this specific timestamp window."
+  ],
+  "production_by_segment": [
+   {
+    "segment": [
+     0,
+     150
+    ],
+    "production": {
+     "editing_rhythm": {
+      "observed": "Alternates smoothly between 3D/2D digital tactical pitch animations (8-15 second segments) and real broadcast telestrations (4-8 second segments).",
+      "estimated_cuts_per_minute": 8,
+      "measured": false,
+      "counted_over": "00:00 to 02:30"
+     },
+     "recurring_visual_devices": [
+      {
+       "device": "Top-down 3D digital tactic board with colored player tokens and white connection lines",
+       "example_timestamps": [
+        11,
+        21,
+        30,
+        38,
+        45,
+        60,
+        114,
+        124,
+        133,
+        149
+       ]
+      },
+      {
+       "device": "Telestrated broadcast match footage with circular player spotlights, beam of light overlays, and connecting tracking lines",
+       "example_timestamps": [
+        54,
+        109,
+        144,
+        203
+       ]
+      }
+     ],
+     "graphic_design_language": {
+      "observed": "Dark slate grey/black pitch background with neon accents, custom 3D player circular tokens bearing player names and numbers, clean white typography, and shaded colored geometric overlays (blue, red, yellow)."
+     },
+     "colour": {
+      "observed": "Dominated by dark grey pitch canvas, Chelsea royal blue tokens, Manchester United red tokens, bright white tactical lines, and yellow tracking rings."
+     },
+     "typography": {
+      "observed": "Clean, bold sans-serif geometric font used for all title graphics, player name tags, and analytical captions."
+     },
+     "visual_evidence_quality": {
+      "observed": "Tactical diagram concepts are directly paired with corresponding broadcast footage clips within seconds of being explained.",
+      "interpretation": "High credibility and pedagogical clarity, as theoretical concepts are immediately verified by match reality."
+     },
+     "techniques_worth_learning": [
+      {
+       "technique": "Vertical spotlight beam on broadcast footage to highlight the 'third man'",
+       "example_t": 145,
+       "interpretation": "Draws immediate viewer focus to an off-the-ball player who becomes the critical passing recipient."
+      },
+      {
+       "technique": "Semi-transparent colored spatial rectangles on tactical board to depict vacated zones",
+       "example_t": 126,
+       "interpretation": "Effectively visualizes abstract tactical concepts like overload and vacant space."
+      }
+     ]
+    }
+   },
+   {
+    "segment": [
+     150,
+     300
+    ],
+    "production": {
+     "editing_rhythm": {
+      "observed": "Alternates regularly between 2D/3D custom tactical animations (10 to 40 seconds) and illustrative broadcast match replays with telestrator graphics (7 to 20 seconds).",
+      "estimated_cuts_per_minute": 6,
+      "measured": false,
+      "counted_over": "150s-300s"
+     },
+     "recurring_visual_devices": [
+      {
+       "device": "3D overhead tactical pitch animation with circular tokens and shaded zones",
+       "example_timestamps": [
+        150,
+        155,
+        208,
+        271,
+        295
+       ]
+      },
+      {
+       "device": "Telestrator spotlights, player tracking rings, and on-screen text overlays on real footage",
+       "example_timestamps": [
+        200,
+        240,
+        246,
+        286
+       ]
+      },
+      {
+       "device": "Statistical overlay card with heatmap and player metrics",
+       "example_timestamps": [
+        152,
+        262
+       ]
+      }
+     ],
+     "graphic_design_language": {
+      "observed": "Dark mode aesthetic with high-contrast glowing elements: cyan/blue spotlight rings for Chelsea players, red rings for Manchester United, white sans-serif uppercase typography, and translucent blue rectangular pitch zones."
+     },
+     "colour": {
+      "observed": "Dark charcoal pitch background in animations, vibrant pitch green in footage, neon blue and red accents representing Chelsea and Manchester United respectively."
+     },
+     "typography": {
+      "observed": "Bold, clean sans-serif typeface in uppercase for player names and tactical explanatory notes."
+     },
+     "visual_evidence_quality": {
+      "observed": "Clear broadcast television match footage seamlessly paired with accurate tactical reconstruction on the virtual board.",
+      "interpretation": "High production quality that effectively bridges abstract tactical concepts with real match events."
+     },
+     "techniques_worth_learning": [
+      {
+       "technique": "Alternating between virtual tactical board animations to explain concepts and tracked broadcast footage to prove them in practice.",
+       "example_t": 200,
+       "interpretation": "Builds credibility and keeps analytical content visually engaging."
+      }
+     ]
+    }
+   },
+   {
+    "segment": [
+     300,
+     450
+    ],
+    "production": {
+     "editing_rhythm": {
+      "observed": "Alternates regularly between clean 2D custom-animated tactical pitch boards and real-life Premier League broadcast footage enhanced with bespoke Telestrator-style graphics.",
+      "estimated_cuts_per_minute": 5,
+      "measured": false,
+      "counted_over": "300s to 450s (2.5 minutes, approx 11 cuts/transitions)"
+     },
+     "recurring_visual_devices": [
+      {
+       "device": "Custom 2D overhead chalkboard pitch with detailed avatar player tokens",
+       "example_timestamps": [
+        300,
+        320,
+        366,
+        389,
+        430
+       ]
+      },
+      {
+       "device": "Augmented broadcast footage with dynamic player tracking circles and connecting lines",
+       "example_timestamps": [
+        307,
+        384,
+        414
+       ]
+      },
+      {
+       "device": "Translucent colour zone overlays highlighting spatial superiority or vulnerability",
+       "example_timestamps": [
+        303,
+        335,
+        410,
+        440
+       ]
+      }
+     ],
+     "graphic_design_language": {
+      "observed": "Minimalist dark mode visual design; pitch rendered in dark grey/black with crisp white field lines, high-contrast coloured player tokens, glowing spotlight columns, and clean tracking graphics."
+     },
+     "colour": {
+      "observed": "Predominantly dark charcoal/black field backgrounds, contrasting Chelsea royal blue and Manchester United red tokens, with white accent lines and translucent blue/amber zone highlights."
+     },
+     "typography": {
+      "observed": "Modern sans-serif typography in all-caps for labels and captions, with handwritten script font accents on promotional cards."
+     },
+     "visual_evidence_quality": {
+      "observed": "Broadcast match video excerpts are synchronized with precise graphical tracking showing distance measurements and structural shapes.",
+      "interpretation": "Provides high credibility by immediately verifying whiteboard concepts with actual in-game footage."
+     },
+     "techniques_worth_learning": [
+      {
+       "technique": "Alternating diagrammatic theory with broadcast empirical proof",
+       "example_t": 307,
+       "interpretation": "Explaining the mechanism on a clean board first allows the viewer to spot complex player movements immediately when shown live-action footage."
+      },
+      {
+       "technique": "Dynamic distance measurement tracking lines",
+       "example_t": 314,
+       "interpretation": "Quantifies spatial separation between attacker and defender, converting subjective impressions into measurable data points."
+      }
+     ]
+    }
+   },
+   {
+    "segment": [
+     450,
+     536
+    ],
+    "production": {
+     "editing_rhythm": {
+      "observed": "Mix of 10-20 second tactical demonstrations and 8-15 second footage breakdowns, followed by ~5 second montage cuts.",
+      "estimated_cuts_per_minute": 8,
+      "measured": false,
+      "counted_over": "450s to 536s"
+     },
+     "recurring_visual_devices": [
+      {
+       "device": "3D dark-mode virtual pitch with circular player tokens",
+       "example_timestamps": [
+        450,
+        479
+       ]
+      },
+      {
+       "device": "Motion-tracked player labels, distance calipers, and zone highlights on match footage",
+       "example_timestamps": [
+        471,
+        490,
+        502
+       ]
+      }
+     ],
+     "graphic_design_language": {
+      "observed": "Minimalist dark mode with glowing circular rings, translucent directional cones, bold clean text cards, and clear team-coloured indicators (red for United, blue for Chelsea)."
+     },
+     "colour": {
+      "observed": "Dark pitch black/charcoal backgrounds contrasting with vibrant green turf, blue and red team accents, and yellow/white text."
+     },
+     "typography": {
+      "observed": "Bold, clean sans-serif typeface in uppercase for player names and tactical callouts."
+     },
+     "visual_evidence_quality": {
+      "observed": "Broadcast match footage synced with tracking graphics and distance meters correlating precisely with voiceover statements.",
+      "interpretation": "High analytical clarity providing concrete proof for tactical claims."
+     },
+     "techniques_worth_learning": [
+      {
+       "technique": "Alternating between virtual 3D board to outline intent and broadcast footage with tracked metrics to show actual execution",
+       "example_t": 470,
+       "interpretation": "Bridges conceptual tactics with real-world execution, making complex spatial ideas easy to grasp."
+      }
+     ]
+    }
+   }
+  ],
+  "confidence_by_segment": [
+   {
+    "segment": [
+     0,
+     150
+    ],
+    "confidence": {
+     "visual": "high",
+     "audio": "high",
+     "notes": "Video and audio are sharp and clear, allowing precise identification of all visual elements, captions, and vocal commentary."
+    }
+   },
+   {
+    "segment": [
+     150,
+     300
+    ],
+    "confidence": {
+     "visual": "high",
+     "audio": "high",
+     "notes": "Video graphics, narration, and match footage are clearly visible and audible throughout the segment."
+    }
+   },
+   {
+    "segment": [
+     300,
+     450
+    ],
+    "confidence": {
+     "visual": "high",
+     "audio": "high",
+     "notes": "Segment clearly perceived with distinct tactical graphics and clean narration."
+    }
+   },
+   {
+    "segment": [
+     450,
+     536
+    ],
+    "confidence": {
+     "visual": "high",
+     "audio": "high",
+     "notes": "Video graphics, text overlays, and voiceover are clear and unambiguous throughout the segment."
+    }
+   }
+  ]
+ },
+ "raw_segments": [
+  {
+   "seg": [
+    0,
+    150
+   ],
+   "model": "gemini-3.8-flash",
+   "finish_reason": "STOP",
+   "response_text": "{\n  \"video\": {\n    \"title_as_shown\": \"NOT OBSERVED\",\n    \"duration_seconds_perceived\": 150,\n    \"language\": \"en\"\n  },\n  \"opening\": {\n    \"first_visual\": {\n      \"t\": 0,\n      \"observed\": \"A digital graphic card on a dark gradient background displaying Chelsea Football Club vs Manchester United scoreline graphic, shifting from full-time 2-0 to 60th minute 1-0.\"\n    },\n    \"first_spoken_line\": {\n      \"t\": 0,\n      \"quote\": \"For 60 minutes, Chelsea versus United was one of the most entertaining matches of the season.\"\n    },\n    \"first_major_edit_or_transition\": {\n      \"t\": 4.8,\n      \"observed\": \"Hard cut from the match title card to broadcast footage of Michael Carrick on the sideline adjusting his ear monitor.\"\n    },\n    \"hook_mechanism\": {\n      \"observed\": \"The narrator contrasts the final scoreline with the first 60 minutes of tactical battle before key match events altered the game, promising an in-depth breakdown.\",\n      \"interpretation\": \"Establishes tactical relevance by focusing on the competitive tactical setup before game-changing events distorted the balance.\"\n    },\n    \"promise_to_viewer\": {\n      \"interpretation\": \"The viewer is promised a comprehensive tactical breakdown of both teams' formations, offensive patterns, and vulnerabilities during the first hour of play.\"\n    }\n  },\n  \"visual_timeline\": [\n    {\n      \"t_start\": 0,\n      \"t_end\": 4.8,\n      \"observed\": \"Full-screen graphic showing Chelsea FC vs Manchester United logos and scoreline shifting from 2-0 (FT) to 1-0 (60').\",\n      \"asset_type\": \"text_card\",\n      \"motion\": \"animated\",\n      \"motion_detail\": \"Score numbers animate and change while goalscorer text updates.\",\n      \"on_screen_text\": \"FT 2-0 31/10/2026 Rogers 50' Martinez 63' Palmer 64' / 60' 1-0 Rogers 50'\",\n      \"typography_colour\": \"white, red, cyan\",\n      \"transition_in\": \"none\",\n      \"narration_relation\": \"direct\",\n      \"interpretation\": \"Grounds the analysis in the specific game state prior to the red card and second goal.\"\n    },\n    {\n      \"t_start\": 4.8,\n      \"t_end\": 11.2,\n      \"observed\": \"Rapid montage of match broadcast footage showing coaches Carrick and Maresca reacting on sidelines and players competing and confronting each other.\",\n      \"asset_type\": \"footage\",\n      \"motion\": \"camera_move\",\n      \"motion_detail\": \"Broadcast pan and zoom on manager close-ups and pitch action.\",\n      \"on_screen_text\": \"WORLD CHAMPION / ROGERS 17\",\n      \"typography_colour\": \"white, yellow\",\n      \"transition_in\": \"cut\",\n      \"narration_relation\": \"illustrative\",\n      \"interpretation\": \"Creates emotional tension and visual pacing before transitioning into tactical diagrams.\"\n    },\n    {\n      \"t_start\": 11.2,\n      \"t_end\": 20.9,\n      \"observed\": \"Animated preview montage showing 3D digital football pitch with player tokens, passing lanes, and heat/pass network graphics with 'COMING UP...' text in lower right.\",\n      \"asset_type\": \"animation\",\n      \"motion\": \"animated\",\n      \"motion_detail\": \"Camera zooms and rotates around digital tactical pitch with glowing graphical elements.\",\n      \"on_screen_text\": \"COMING UP... / HOW THEY OPERATE, WHERE THEY ARE VULNERABLE\",\n      \"typography_colour\": \"white\",\n      \"transition_in\": \"cut\",\n      \"narration_relation\": \"direct\",\n      \"interpretation\": \"Previews key tactical concepts that will be analyzed in detail later in the video.\"\n    },\n    {\n      \"t_start\": 20.9,\n      \"t_end\": 29.8,\n      \"observed\": \"Bird's-eye view animation of digital pitch showing Chelsea's 4-2-3-1 in-possession shape connected by white unit lines.\",\n      \"asset_type\": \"animation\",\n      \"motion\": \"animated\",\n      \"motion_detail\": \"Player icons move slightly into positional lines highlighted by connecting white bars.\",\n      \"on_screen_text\": \"none\",\n      \"typography_colour\": \"none\",\n      \"transition_in\": \"cut\",\n      \"narration_relation\": \"direct\",\n      \"interpretation\": \"Demonstrates Chelsea's primary attacking formation structure.\"\n    },\n    {\n      \"t_start\": 29.8,\n      \"t_end\": 38.0,\n      \"observed\": \"Digital tactical pitch showing Manchester United's 4-4-2 defensive shape with red tokens and connecting lines, highlighting Mbeumo and Fernandes as the front two.\",\n      \"asset_type\": \"animation\",\n      \"motion\": \"animated\",\n      \"motion_detail\": \"White connecting bars appear across Manchester United's back four, midfield four, and front pairing.\",\n      \"on_screen_text\": \"none\",\n      \"typography_colour\": \"none\",\n      \"transition_in\": \"animated\",\n      \"narration_relation\": \"direct\",\n      \"interpretation\": \"Illustrates Manchester United's defensive structure off the ball.\"\n    },\n    {\n      \"t_start\": 38.0,\n      \"t_end\": 45.1,\n      \"observed\": \"Tactical board shows Chelsea's back four pushing up aggressively, showing fullbacks Acheampong and Palestra alternating higher positioning.\",\n      \"asset_type\": \"animation\",\n      \"motion\": \"animated\",\n      \"motion_detail\": \"Tokens move forward dynamically with yellow highlighting circle on the active fullback.\",\n      \"on_screen_text\": \"none\",\n      \"typography_colour\": \"none\",\n      \"transition_in\": \"cut\",\n      \"narration_relation\": \"direct\",\n      \"interpretation\": \"Shows Chelsea's positional rotation in the first phase of build-up.\"\n    },\n    {\n      \"t_start\": 45.1,\n      \"t_end\": 53.6,\n      \"observed\": \"Tactical board demonstrates two pressing options for United's front two against Chelsea's center-backs.\",\n      \"asset_type\": \"animation\",\n      \"motion\": \"animated\",\n      \"motion_detail\": \"United forward tokens step up with animated glowing circles.\",\n      \"on_screen_text\": \"none\",\n      \"typography_colour\": \"none\",\n      \"transition_in\": \"cut\",\n      \"narration_relation\": \"direct\",\n      \"interpretation\": \"Outlines the theoretical choices available to United's pressing unit.\"\n    },\n    {\n      \"t_start\": 53.6,\n      \"t_end\": 60.6,\n      \"observed\": \"Broadcast match footage showing Fernandes and Mbeumo pressing Chelsea's defenders with graphical tracking circles and dashed red arrows labeled '2 MAN PRESS'.\",\n      \"asset_type\": \"footage\",\n      \"motion\": \"camera_move\",\n      \"motion_detail\": \"Telestrator graphics track players moving across live pitch footage.\",\n      \"on_screen_text\": \"FERNANDES / MBEUMO / 2 MAN PRESS\",\n      \"typography_colour\": \"white\",\n      \"transition_in\": \"cut\",\n      \"narration_relation\": \"direct\",\n      \"interpretation\": \"Validates the tactical diagram with real match evidence of United's aggressive front press.\"\n    },\n    {\n      \"t_start\": 60.6,\n      \"t_end\": 108.5,\n      \"observed\": \"Tactical board animation showing United's front two dropping back to sit on Chelsea's double pivot, highlighting defensive zones between midfield and forward lines in blue.\",\n      \"asset_type\": \"animation\",\n      \"motion\": \"animated\",\n      \"motion_detail\": \"Blue circular zones highlight Chelsea pivots; horizontal blue shaded bands mark spatial intervals between lines.\",\n      \"on_screen_text\": \"none\",\n      \"typography_colour\": \"none\",\n      \"transition_in\": \"cut\",\n      \"narration_relation\": \"direct\",\n      \"interpretation\": \"Explains United's mid-block alternative to direct pressing.\"\n    },\n    {\n      \"t_start\": 108.5,\n      \"t_end\": 113.9,\n      \"observed\": \"Match footage demonstrating United's midfield shape blocking central passing lanes into Chelsea's double pivot, with graphical connections and on-screen text.\",\n      \"asset_type\": \"footage\",\n      \"motion\": \"camera_move\",\n      \"motion_detail\": \"Graphic lines connect United players with animated rings around their feet.\",\n      \"on_screen_text\": \"CUTTING PASSES INTO PIVOTS\",\n      \"typography_colour\": \"white\",\n      \"transition_in\": \"cut\",\n      \"narration_relation\": \"direct\",\n      \"interpretation\": \"Shows match implementation of United's line-blocking strategy.\"\n    },\n    {\n      \"t_start\": 113.9,\n      \"t_end\": 124.0,\n      \"observed\": \"Tactical board shows Chelsea's Caicedo dropping into the space between center-backs to disrupt United's marking structure.\",\n      \"asset_type\": \"animation\",\n      \"motion\": \"animated\",\n      \"motion_detail\": \"Caicedo's token drops deep into the defensive line, highlighted with a yellow ring and directional arrow.\",\n      \"on_screen_text\": \"none\",\n      \"typography_colour\": \"none\",\n      \"transition_in\": \"cut\",\n      \"narration_relation\": \"direct\",\n      \"interpretation\": \"Introduces Chelsea's primary counter-tactical adjustment.\"\n    },\n    {\n      \"t_start\": 124.0,\n      \"t_end\": 130.4,\n      \"observed\": \"Tactical board showing 3v2 numerical overload created in Chelsea's build-up phase highlighted in a blue rectangle.\",\n      \"asset_type\": \"animation\",\n      \"motion\": \"animated\",\n      \"motion_detail\": \"Blue highlighted rectangle frames three Chelsea players against two United forwards.\",\n      \"on_screen_text\": \"none\",\n      \"typography_colour\": \"none\",\n      \"transition_in\": \"cut\",\n      \"narration_relation\": \"direct\",\n      \"interpretation\": \"Quantifies the tactical advantage gained by dropping Caicedo.\"\n    },\n    {\n      \"t_start\": 130.4,\n      \"t_end\": 144.2,\n      \"observed\": \"Tactical board shows Caicedo's movement pulling United midfielder Amad out of shape, opening space both centrally and out wide.\",\n      \"asset_type\": \"animation\",\n      \"motion\": \"animated\",\n      \"motion_detail\": \"Tokens move dynamically; blue rectangles highlight newly created vacant zones.\",\n      \"on_screen_text\": \"none\",\n      \"typography_colour\": \"none\",\n      \"transition_in\": \"cut\",\n      \"narration_relation\": \"direct\",\n      \"interpretation\": \"Shows the domino effect of Caicedo's movement on United's shape.\"\n    },\n    {\n      \"t_start\": 144.2,\n      \"t_end\": 149.8,\n      \"observed\": \"Broadcast match footage with light beam highlighting Caicedo as the third man receiving possession.\",\n      \"asset_type\": \"footage\",\n      \"motion\": \"camera_move\",\n      \"motion_detail\": \"Animated spotlight beam tracks Caicedo receiving the pass.\",\n      \"on_screen_text\": \"CAICEDO IS THE THIRD MAN / CAICEDO\",\n      \"typography_colour\": \"white\",\n      \"transition_in\": \"cut\",\n      \"narration_relation\": \"direct\",\n      \"interpretation\": \"Supplies empirical footage proof of the third-man concept explained previously.\"\n    },\n    {\n      \"t_start\": 149.8,\n      \"t_end\": 150.0,\n      \"observed\": \"Tactical board begins animating movement into the wide channel towards Palestra.\",\n      \"asset_type\": \"animation\",\n      \"motion\": \"animated\",\n      \"motion_detail\": \"Ball travels wide to Palestra token.\",\n      \"on_screen_text\": \"none\",\n      \"typography_colour\": \"none\",\n      \"transition_in\": \"cut\",\n      \"narration_relation\": \"direct\",\n      \"interpretation\": \"Transitions the tactical breakdown to wide progression.\"\n    }\n  ],\n  \"audio_timeline\": [\n    {\n      \"t_start\": 0,\n      \"t_end\": 11.2,\n      \"narration_delivery\": \"Clear, steady, measured British male vocal delivery with engaging storytelling tone.\",\n      \"music\": \"Low electronic ambient synth groove with subtle steady beat.\",\n      \"sound_effects\": \"Subtle whoosh sound on graphic score transition.\",\n      \"intensity_change\": \"Moderate and engaging.\",\n      \"pause\": \"Brief 0.3s pause between intro sentences.\",\n      \"observed\": \"Narration introduces the premise: analyzing the first 60 minutes before external events changed the game.\",\n      \"interpretation\": \"Engages viewers by proposing a deeper tactical reality behind the surface scoreline.\"\n    },\n    {\n      \"t_start\": 11.2,\n      \"t_end\": 53.6,\n      \"narration_delivery\": \"Analytical, instructional delivery breaking down formations systematically.\",\n      \"music\": \"Consistent rhythmic synthesizer bassline continuing at medium-low volume.\",\n      \"sound_effects\": \"Subtle digital clicks/whooshes on visual graphic pop-ups.\",\n      \"intensity_change\": \"Neutral, didactic.\",\n      \"pause\": \"none\",\n      \"observed\": \"Speaker describes Chelsea's hybrid 4-2-3-1 and United's 4-4-2 defensive block.\",\n      \"interpretation\": \"Establishes baseline tactical knowledge for subsequent breakdowns.\"\n    },\n    {\n      \"t_start\": 53.6,\n      \"t_end\": 113.9,\n      \"narration_delivery\": \"Conversational yet analytical tone walking through tactical trade-offs.\",\n      \"music\": \"Electronic synth background music with faint percussion elements.\",\n      \"sound_effects\": \"Subtle swoosh as match footage transitions in and out.\",\n      \"intensity_change\": \"Steady.\",\n      \"pause\": \"Brief pauses when emphasizing United's alternative defensive approaches.\",\n      \"observed\": \"Explains the difference between United's 2-man high press and their conservative pivot-blocking mid block.\",\n      \"interpretation\": \"Clarifies tactical decision-making and coach instructions.\"\n    },\n    {\n      \"t_start\": 113.9,\n      \"t_end\": 150.0,\n      \"narration_delivery\": \"Energetic, analytical pacing focusing on Caicedo's specific movements.\",\n      \"music\": \"Continuous electronic synth-driven background track.\",\n      \"sound_effects\": \"Light accent whoosh at spotlight graphics on match footage.\",\n      \"intensity_change\": \"Slight crescendo during tactical problem-solving explanation.\",\n      \"pause\": \"none\",\n      \"observed\": \"Explains how Caicedo's dropping movement dismantled United's defensive shape.\",\n      \"interpretation\": \"Focuses the viewer's attention on individual tactical agency.\"\n    }\n  ],\n  \"story_structure\": [\n    {\n      \"stage\": \"setup\",\n      \"t_start\": 0,\n      \"t_end\": 20.9,\n      \"observed\": \"Introduction of the match context (Chelsea vs Manchester United), qualifying the analysis to the first 60 minutes.\",\n      \"interpretation\": \"Frames the scope of analysis to avoid post-red card skew.\"\n    },\n    {\n      \"stage\": \"development\",\n      \"t_start\": 20.9,\n      \"t_end\": 53.6,\n      \"observed\": \"Detailed description of both teams' primary formations: Chelsea's fluid 4-2-3-1 and United's 4-4-2 defensive structure.\",\n      \"interpretation\": \"Provides structural context before examining specific dynamic movements.\"\n    },\n    {\n      \"stage\": \"escalation\",\n      \"t_start\": 53.6,\n      \"t_end\": 113.9,\n      \"observed\": \"Exploration of United's pressing options (high 2-man press vs sitting on Chelsea's double pivot) with match examples.\",\n      \"interpretation\": \"Demonstrates the tactical chess match between the two sides.\"\n    },\n    {\n      \"stage\": \"evidence\",\n      \"t_start\": 113.9,\n      \"t_end\": 150.0,\n      \"observed\": \"Analysis of Chelsea's tactical countermeasure: Caicedo dropping deep to create a 3v2 build-up and dragging United midfielders out of position.\",\n      \"interpretation\": \"Shows cause-and-effect relationship between tactical adjustment and match outcomes.\"\n    }\n  ],\n  \"production\": {\n    \"editing_rhythm\": {\n      \"observed\": \"Alternates smoothly between 3D/2D digital tactical pitch animations (8-15 second segments) and real broadcast telestrations (4-8 second segments).\",\n      \"estimated_cuts_per_minute\": 8,\n      \"measured\": false,\n      \"counted_over\": \"00:00 to 02:30\"\n    },\n    \"recurring_visual_devices\": [\n      {\n        \"device\": \"Top-down 3D digital tactic board with colored player tokens and white connection lines\",\n        \"example_timestamps\": [11, 21, 30, 38, 45, 60, 114, 124, 133, 149]\n      },\n      {\n        \"device\": \"Telestrated broadcast match footage with circular player spotlights, beam of light overlays, and connecting tracking lines\",\n        \"example_timestamps\": [54, 109, 144, 203]\n      }\n    ],\n    \"graphic_design_language\": {\n      \"observed\": \"Dark slate grey/black pitch background with neon accents, custom 3D player circular tokens bearing player names and numbers, clean white typography, and shaded colored geometric overlays (blue, red, yellow).\"\n    },\n    \"colour\": {\n      \"observed\": \"Dominated by dark grey pitch canvas, Chelsea royal blue tokens, Manchester United red tokens, bright white tactical lines, and yellow tracking rings.\"\n    },\n    \"typography\": {\n      \"observed\": \"Clean, bold sans-serif geometric font used for all title graphics, player name tags, and analytical captions.\"\n    },\n    \"visual_evidence_quality\": {\n      \"observed\": \"Tactical diagram concepts are directly paired with corresponding broadcast footage clips within seconds of being explained.\",\n      \"interpretation\": \"High credibility and pedagogical clarity, as theoretical concepts are immediately verified by match reality.\"\n    },\n    \"techniques_worth_learning\": [\n      {\n        \"technique\": \"Vertical spotlight beam on broadcast footage to highlight the 'third man'\",\n        \"example_t\": 145,\n        \"interpretation\": \"Draws immediate viewer focus to an off-the-ball player who becomes the critical passing recipient.\"\n      },\n      {\n        \"technique\": \"Semi-transparent colored spatial rectangles on tactical board to depict vacated zones\",\n        \"example_t\": 126,\n        \"interpretation\": \"Effectively visualizes abstract tactical concepts like overload and vacant space.\"\n      }\n    ]\n  },\n  \"ending\": null,\n  \"specific_examples\": [\n    {\n      \"t\": 55,\n      \"claim\": \"United utilized a two-man press with Fernandes and Mbeumo.\",\n      \"evidence\": \"Broadcast footage displays Fernandes and Mbeumo stepping up together with labeled tracking rings and '2 MAN PRESS' caption.\"\n    },\n    {\n      \"t\": 145,\n      \"claim\": \"Caicedo acted as the third man in Chelsea's build-up phase.\",\n      \"evidence\": \"Broadcast footage with animated spotlight beam and graphic caption 'CAICEDO IS THE THIRD MAN'.\"\n    }\n  ],\n  \"limitations\": [\n    \"Analysis is restricted strictly to the first 150 seconds of the video as requested.\"\n  ],\n  \"confidence\": {\n    \"visual\": \"high\",\n    \"audio\": \"high\",\n    \"notes\": \"Video and audio are sharp and clear, allowing precise identification of all visual elements, captions, and vocal commentary.\"\n  }\n}"
+  },
+  {
+   "seg": [
+    150,
+    300
+   ],
+   "model": "gemini-3.8-flash",
+   "finish_reason": "STOP",
+   "response_text": "{\n \"video\": {\n  \"title_as_shown\": \"NOT OBSERVED\",\n  \"duration_seconds_perceived\": 150,\n  \"language\": \"en\"\n },\n \"opening\": null,\n \"visual_timeline\": [\n  {\n   \"t_start\": 150,\n   \"t_end\": 152,\n   \"observed\": \"A 3D perspective tactical board displaying football pitch markers with Chelsea FC and Manchester United crests, showing player tokens positioned on the pitch.\",\n   \"asset_type\": \"animation\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Subtle camera angle tilt and token positions shifting slightly.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"NOT APPLICABLE\",\n   \"transition_in\": \"continuation from previous segment\",\n   \"narration_relation\": \"illustrative\",\n   \"interpretation\": \"Introduces the spatial positioning of the wingers and forwards in the tactical setup.\"\n  },\n  {\n   \"t_start\": 152,\n   \"t_end\": 155,\n   \"observed\": \"A WhoScored average position map graphic featuring orange numbered circles on a pitch layout, highlighting player number 17 (Rogers).\",\n   \"asset_type\": \"diagram\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"A glowing circular highlight pulses behind player 17.\",\n   \"on_screen_text\": \"WhoScored.com\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Provides statistical evidence of Rogers's inverted average position.\"\n  },\n  {\n   \"t_start\": 155,\n   \"t_end\": 200,\n   \"observed\": \"Top-down 3D tactical board animation illustrating Chelsea (blue tokens) creating a central midfield overload against Manchester United (red tokens), with Maguire highlighted pushing high.\",\n   \"asset_type\": \"animation\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Tokens move dynamically; blue shaded box appears highlighting the central area, followed by circular glowing indicators around Maguire and midfielders. A subscribe prompt animates at 169s.\",\n   \"on_screen_text\": \"SUBSCRIBE\",\n   \"typography_colour\": \"white on red button\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Visualises Chelsea's strategy of overloading the center of the pitch and forcing United's center-back out of position.\"\n  },\n  {\n   \"t_start\": 200,\n   \"t_end\": 208,\n   \"observed\": \"Broadcast match footage of Chelsea vs Manchester United with tactical motion graphics tracking Morgan Rogers and Harry Maguire.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Standard broadcast camera pan following the ball, augmented with tracking circles, spotlight beams, and animated dashed connection lines.\",\n   \"on_screen_text\": \"ROGERS\\nMAGUIRE\\nMAGUIRE HAVING TO AGGRESSIVELY PUSH HIGH\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Demonstrates the real-world execution of Maguire stepping up to track Rogers into midfield.\"\n  },\n  {\n   \"t_start\": 208,\n   \"t_end\": 239,\n   \"observed\": \"Tactical board view showing United defending in a narrow 4-4-2 structure, with Chelsea right-back Acheampong highlighted in a blue shaded zone on the wide right wing.\",\n   \"asset_type\": \"animation\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Lines connect defensive units, shaded blue quadrant highlights space out wide, and tokens reposition dynamically.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"NOT APPLICABLE\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Explains how central congestion forced United narrow, leaving vast space on the flanks for full-backs to exploit.\"\n  },\n  {\n   \"t_start\": 239,\n   \"t_end\": 262,\n   \"observed\": \"Match footage showing Cunha positioning centrally, allowing Acheampong acres of space to attack on the right flank.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Broadcast panning shot with player spotlight, tracker labels, and on-screen text overlays.\",\n   \"on_screen_text\": \"CUNHA\\nACHEAMPONG\\nRB ATTACKS THE SPACE OUTSIDE CUNHA\\nCUNHA CAUGHT NARROW\\nSPACE OUTSIDE OF HIM\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Serves as visual match proof of Cunha defending too narrow, leaving space out wide.\"\n  },\n  {\n   \"t_start\": 262,\n   \"t_end\": 271,\n   \"observed\": \"Tactical board displaying a graphical profile card of Cole Palmer containing player photo, nationality (England), age (24), position (AM), touch count (83), and heatmap.\",\n   \"asset_type\": \"chart\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Card pops up onto the screen over the tactical board, then slides down.\",\n   \"on_screen_text\": \"Cole Palmer\\nAM\\nEngland\\n24\\nPosition\\nCountry\\nAge\\nHeatmap\\nTouches 83\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Introduces Cole Palmer's individual tactical role and statistical influence on the right flank.\"\n  },\n  {\n   \"t_start\": 271,\n   \"t_end\": 286,\n   \"observed\": \"Tactical board animation showing blue vertical shading on both wings, illustrating Chelsea stretching United's defense wide.\",\n   \"asset_type\": \"animation\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Two vertical blue columns appear along the sidelines, tokens reposition as the ball is passed.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"NOT APPLICABLE\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Illustrates how Chelsea opened up wide spaces for Palmer to operate when United collapsed centrally.\"\n  },\n  {\n   \"t_start\": 286,\n   \"t_end\": 295,\n   \"observed\": \"Match footage tracking Cole Palmer dropping deep on the right flank to receive possession freely.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Broadcast tracking shot with spotlight circle following Palmer.\",\n   \"on_screen_text\": \"PALMER\\nPALMER MOVES DEEP TO GET SPACE\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Evidence of Palmer dropping deep to exploit space created by United's defensive narrowness.\"\n  },\n  {\n   \"t_start\": 295,\n   \"t_end\": 300,\n   \"observed\": \"Tactical board animation showing right-back Acheampong surging forward with a white directional arrow down the right flank.\",\n   \"asset_type\": \"animation\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"A white arrow draws along the flank indicating forward movement of the right-back token.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"NOT APPLICABLE\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct\",\n   \"interpretation\": \"Shows the attacking run of Acheampong overlapping into space.\"\n  }\n ],\n \"audio_timeline\": [\n  {\n   \"t_start\": 150,\n   \"t_end\": 200,\n   \"narration_delivery\": \"Clear, steady analytical voiceover delivered in a British accent, pacing explanations smoothly with visual cues.\",\n   \"music\": \"Low ambient rhythmic electronic background track playing continuously underneath narration.\",\n   \"sound_effects\": \"Subtle UI whoosh effects accompanying visual transitions and highlights.\",\n   \"intensity_change\": \"Steady and calm throughout.\",\n   \"pause\": \"none\",\n   \"observed\": \"Continuous narration explaining Morgan Rogers's inverted positioning, Chelsea's central overload, and Maguire having to push up.\",\n   \"interpretation\": \"Maintains an informative, tactical lecture tone.\"\n  },\n  {\n   \"t_start\": 200,\n   \"t_end\": 208,\n   \"narration_delivery\": \"Narration continues discussing Maguire's lack of recovery pace against tricky wingers.\",\n   \"music\": \"Low ambient electronic synth track continues at uniform volume.\",\n   \"sound_effects\": \"Faint stadium crowd noise mixed in under match footage.\",\n   \"intensity_change\": \"Slight emphasis on the phrase 'not an ideal scenario'.\",\n   \"pause\": \"Brief 0.5s pause between 207s and 208s.\",\n   \"observed\": \"Narration bridges from theoretical board animation into match clip evidence.\",\n   \"interpretation\": \"Highlights defensive vulnerability for Manchester United.\"\n  },\n  {\n   \"t_start\": 208,\n   \"t_end\": 262,\n   \"narration_delivery\": \"Methodical narration explaining United's 4-4-2 block, Cunha's narrow positioning, and wide exploitation.\",\n   \"music\": \"Consistent subtle electronic backing track continues.\",\n   \"sound_effects\": \"Occasional subdued UI chime and crowd ambient audio.\",\n   \"intensity_change\": \"Steady.\",\n   \"pause\": \"none\",\n   \"observed\": \"Speaker describes how Cunha was caught narrow, creating space for Acheampong.\",\n   \"interpretation\": \"Constructs a clear tactical argument supported by consecutive footage clips.\"\n  },\n  {\n   \"t_start\": 262,\n   \"t_end\": 300,\n   \"narration_delivery\": \"Engaged and precise delivery breaking down Cole Palmer's heatmap and touchline dynamics.\",\n   \"music\": \"Low-level electronic background music continues steadily.\",\n   \"sound_effects\": \"Soft whoosh on graphic card pop-up.\",\n   \"intensity_change\": \"Steady with slight emphasis on 'Palmer was key to this'.\",\n   \"pause\": \"none\",\n   \"observed\": \"Detailed voiceover describing Palmer's positioning on the right flank and Acheampong's overlapping runs.\",\n   \"interpretation\": \"Connects statistical data to on-pitch tactical patterns.\"\n  }\n ],\n \"story_structure\": [\n  {\n   \"stage\": \"development\",\n   \"t_start\": 150,\n   \"t_end\": 200,\n   \"observed\": \"Explanation of Chelsea's tactical scheme: inverted winger Rogers creating central numerical superiority and forcing Maguire high.\",\n   \"interpretation\": \"Establishes the tactical problem posed by Chelsea to United's defensive structure.\"\n  },\n  {\n   \"stage\": \"evidence\",\n   \"t_start\": 200,\n   \"t_end\": 208,\n   \"observed\": \"Video replay highlighting Maguire pushing high out of defense to press Rogers.\",\n   \"interpretation\": \"Verifies the tactical diagram claim using actual match footage.\"\n  },\n  {\n   \"stage\": \"escalation\",\n   \"t_start\": 208,\n   \"t_end\": 239,\n   \"observed\": \"Analysis expands to show the secondary effect: United defending narrower, leaving Acheampong free out wide.\",\n   \"interpretation\": \"Demonstrates the cascading defensive breakdown caused by Chelsea's central overload.\"\n  },\n  {\n   \"stage\": \"evidence\",\n   \"t_start\": 239,\n   \"t_end\": 262,\n   \"observed\": \"Match clips showing Cunha drawn inside and Acheampong attacking wide space.\",\n   \"interpretation\": \"Provides tangible visual proof of the secondary tactical vulnerability.\"\n  },\n  {\n   \"stage\": \"development\",\n   \"t_start\": 262,\n   \"t_end\": 300,\n   \"observed\": \"Introduction of Cole Palmer's heatmap and tactical role dropping deep and wide to orchestrate attacks.\",\n   \"interpretation\": \"Adds depth to the analysis by examining the individual playmaker orchestrating the wide superiority.\"\n  }\n ],\n \"production\": {\n  \"editing_rhythm\": {\n   \"observed\": \"Alternates regularly between 2D/3D custom tactical animations (10 to 40 seconds) and illustrative broadcast match replays with telestrator graphics (7 to 20 seconds).\",\n   \"estimated_cuts_per_minute\": 6,\n   \"measured\": false,\n   \"counted_over\": \"150s-300s\"\n  },\n  \"recurring_visual_devices\": [\n   {\n    \"device\": \"3D overhead tactical pitch animation with circular tokens and shaded zones\",\n    \"example_timestamps\": [150, 155, 208, 271, 295]\n   },\n   {\n    \"device\": \"Telestrator spotlights, player tracking rings, and on-screen text overlays on real footage\",\n    \"example_timestamps\": [200, 240, 246, 286]\n   },\n   {\n    \"device\": \"Statistical overlay card with heatmap and player metrics\",\n    \"example_timestamps\": [152, 262]\n   }\n  ],\n  \"graphic_design_language\": {\n   \"observed\": \"Dark mode aesthetic with high-contrast glowing elements: cyan/blue spotlight rings for Chelsea players, red rings for Manchester United, white sans-serif uppercase typography, and translucent blue rectangular pitch zones.\"\n  },\n  \"colour\": {\n   \"observed\": \"Dark charcoal pitch background in animations, vibrant pitch green in footage, neon blue and red accents representing Chelsea and Manchester United respectively.\"\n  },\n  \"typography\": {\n   \"observed\": \"Bold, clean sans-serif typeface in uppercase for player names and tactical explanatory notes.\"\n  },\n  \"visual_evidence_quality\": {\n   \"observed\": \"Clear broadcast television match footage seamlessly paired with accurate tactical reconstruction on the virtual board.\",\n   \"interpretation\": \"High production quality that effectively bridges abstract tactical concepts with real match events.\"\n  },\n  \"techniques_worth_learning\": [\n   {\n    \"technique\": \"Alternating between virtual tactical board animations to explain concepts and tracked broadcast footage to prove them in practice.\",\n    \"example_t\": 200,\n    \"interpretation\": \"Builds credibility and keeps analytical content visually engaging.\"\n   }\n  ]\n },\n \"ending\": null,\n \"specific_examples\": [\n  {\n   \"t\": 152,\n   \"claim\": \"Rogers average position is very narrow.\",\n   \"evidence\": \"Graphic from WhoScored.com displays player 17 situated almost centrally alongside player 25 and 7.\"\n  },\n  {\n   \"t\": 200,\n   \"claim\": \"Maguire was forced to push higher up the pitch to track Rogers.\",\n   \"evidence\": \"Broadcast footage with telestrator highlights Maguire stepping aggressively past the halfway line to contest Rogers.\"\n  },\n  {\n   \"t\": 240,\n   \"claim\": \"Cunha defended narrow, leaving Acheampong wide open on the right flank.\",\n   \"evidence\": \"Telestrator tracks Cunha positioned near the center circle while Acheampong is unmarked out on the touchline.\"\n  },\n  {\n   \"t\": 262,\n   \"claim\": \"Palmer spent almost all his time on the right-hand side.\",\n   \"evidence\": \"Cole Palmer's heatmap graphic shows concentrated red and orange touch clusters along the right flank.\"\n  }\n ],\n \"limitations\": [\n  \"This review covers only the middle segment between 02:30 and 05:00 of the full video.\",\n  \"Video title and final outro are outside this specific timestamp window.\"\n ],\n \"confidence\": {\n  \"visual\": \"high\",\n  \"audio\": \"high\",\n  \"notes\": \"Video graphics, narration, and match footage are clearly visible and audible throughout the segment.\"\n }\n}"
+  },
+  {
+   "seg": [
+    300,
+    450
+   ],
+   "model": "gemini-3.8-flash",
+   "finish_reason": "STOP",
+   "response_text": "{\n \"video\": {\n  \"title_as_shown\": \"NOT OBSERVED\",\n  \"duration_seconds_perceived\": 150,\n  \"language\": \"en\"\n },\n \"opening\": null,\n \"visual_timeline\": [\n  {\n   \"t_start\": 300,\n   \"t_end\": 307,\n   \"observed\": \"Top-down 2D tactical board animation showing Chelsea and Manchester United player tokens on pitch with club badges on the left. White curved arrow and blue rectangular overlay highlighting Chelsea's overload flank.\",\n   \"asset_type\": \"diagram\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Tokens move into tactical positions, white arrow draws downwards, transparent blue rectangle appears over left flank\",\n   \"on_screen_text\": \"CHELSEA FOOTBALL CLUB, MANCHESTER UNITED\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"continuous segment flow\",\n   \"narration_relation\": \"illustrative\",\n   \"interpretation\": \"Visualises Chelsea's flank overload tactic creating 3v2 situations.\"\n  },\n  {\n   \"t_start\": 307,\n   \"t_end\": 320,\n   \"observed\": \"Broadcast match footage showing Acheampong and Cunha with dynamic tracking distance overlays measuring space in metres (4.8m to 7.3m) and dotted running line overlay with text banner.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Camera tracks live match play panning left towards goal; graphic tracking tags follow players with dynamically changing distance measurements\",\n   \"on_screen_text\": \"ACHEA, CUNHA, 4.8m, 3.9m, 4.1m, 0.8m, 0.4m, 2.4m, 4.5m, 6.1m, 7.3m, ACHEAMPONG ATTACKS THE SPACE BEHIND CUNHA\",\n   \"typography_colour\": \"black, white, red, blue\",\n   \"transition_in\": \"hard cut\",\n   \"narration_relation\": \"direct_evidence\",\n   \"interpretation\": \"Provides real match footage proof of Acheampong exploiting space behind Cunha.\"\n  },\n  {\n   \"t_start\": 320,\n   \"t_end\": 351,\n   \"observed\": \"Top-down tactical board animation analysing Chelsea's in-possession build-up structure, showing Caicedo advancing, back-two structure, blue highlighted zones behind fullbacks, and animated white arrows showing United counter-attack routes.\",\n   \"asset_type\": \"diagram\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Player tokens glide into build-up shape; highlighted blue zones fade in behind fullbacks; white directional arrows point forward towards Chelsea's goal\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"hard cut\",\n   \"narration_relation\": \"illustrative\",\n   \"interpretation\": \"Illustrates Chelsea's defensive vulnerabilities during transition when fullbacks push high.\"\n  },\n  {\n   \"t_start\": 351,\n   \"t_end\": 366,\n   \"observed\": \"Sponsor/promotional sequence on a dark curved-grid background featuring animated red dots passing a soccer ball, transitioning to a YouTube channel card and animated handwritten text elements.\",\n   \"asset_type\": \"animation\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Text card slides in, animated red circles simulate passing sequence, simulated UI channel card appears with animated red highlight oval, white handwritten style text writes onto screen\",\n   \"on_screen_text\": \"IF YOU ARE ENJOYING THIS VIDEO, FootballMadeSimple, 850K Subscribers, Football Fundamentals: click here, Football Fundamentals, Free 30 day program, designed to teach you the basics of tactical analysis. FOR FREE\",\n   \"typography_colour\": \"white, red, blue\",\n   \"transition_in\": \"fade to black grid\",\n   \"narration_relation\": \"direct_evidence\",\n   \"interpretation\": \"Mid-roll call-to-action promoting the creator's tactical analysis course.\"\n  },\n  {\n   \"t_start\": 366,\n   \"t_end\": 384,\n   \"observed\": \"Top-down tactical board animation showing Chelsea's 4-4-2 defensive block structure with solid white connecting lines between defensive and midfield units, highlighting Palmer and Estevao tucking inside.\",\n   \"asset_type\": \"diagram\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Solid white lines draw between player tokens forming horizontal unit lines; tokens shift laterally and vertically\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"fade in from black\",\n   \"narration_relation\": \"illustrative\",\n   \"interpretation\": \"Demonstrates Chelsea's tactical shift to a 4-4-2 shape when defending high.\"\n  },\n  {\n   \"t_start\": 384,\n   \"t_end\": 389,\n   \"observed\": \"Broadcast match footage with overlaid graphic spotlights (illuminated circles) under Chelsea and Manchester United players, connected by dark geometric tracking lines representing tactical lines.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Live camera pan following player with ball while anchored graphical lines and player highlight circles track on pitch\",\n   \"on_screen_text\": \"TIEMPO\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"hard cut\",\n   \"narration_relation\": \"direct_evidence\",\n   \"interpretation\": \"Validates the animated tactical diagram with real match footage of the defensive setup.\"\n  },\n  {\n   \"t_start\": 389,\n   \"t_end\": 414,\n   \"observed\": \"Tactical board diagram displaying Dalot, Cunha, and Fernandes positioning, showing Estevao tracking back to form a lopsided 5-3-2 with white defensive arc and lines, and a blue highlighted vacant zone on United's left.\",\n   \"asset_type\": \"diagram\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"White curved line forms a 5-man backline; blue rectangular overlay highlights unoccupied wide defensive area\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"hard cut\",\n   \"narration_relation\": \"illustrative\",\n   \"interpretation\": \"Explains how Dalot's positioning forced Chelsea into a lopsided back-5 defensive shape.\"\n  },\n  {\n   \"t_start\": 414,\n   \"t_end\": 430,\n   \"observed\": \"Broadcast match footage with tactical overlays: highlighted circles under players connected by black lines, on-screen text caption, and dynamic light beam tracking Estevao tracking back as a wingback.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Camera follows ball movement across pitch; illuminated spotlight column tracks player retreating back along the sideline\",\n   \"on_screen_text\": \"ESTVAO DEEP SO IT BECOMES A 3-2, TRACKS LIKE A WB\",\n   \"typography_colour\": \"white\",\n   \"transition_in\": \"hard cut\",\n   \"narration_relation\": \"direct_evidence\",\n   \"interpretation\": \"Shows match proof of Estevao tracking back deep to complete the defensive line.\"\n  },\n  {\n   \"t_start\": 430,\n   \"t_end\": 450,\n   \"observed\": \"Top-down tactical board showing Chelsea defending deeper: Palmer blocking central passing lanes indicated by a dashed white line, and United's right flank highlighted in translucent amber.\",\n   \"asset_type\": \"diagram\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Dashed white line animates to indicate blocked passing lane; translucent amber rectangle highlights right flank zone\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"hard cut\",\n   \"narration_relation\": \"illustrative\",\n   \"interpretation\": \"Demonstrates Palmer's lane-blocking role and highlights where United found success on the right flank.\"\n  }\n ],\n \"audio_timeline\": [\n  {\n   \"t_start\": 300,\n   \"t_end\": 320,\n   \"narration_delivery\": \"Clear, informative British English voiceover explaining tactical movements with measured pacing.\",\n   \"music\": \"Soft, rhythmic background ambient electronic beat.\",\n   \"sound_effects\": \"NOT OBSERVED\",\n   \"intensity_change\": \"steady\",\n   \"pause\": \"brief breath pauses between sentences\",\n   \"observed\": \"Narrator discusses Chelsea creating 3v2 situations on the flank and Acheampong attacking space behind Cunha.\",\n   \"interpretation\": \"Maintains an analytical and instructional atmosphere.\"\n  },\n  {\n   \"t_start\": 320,\n   \"t_end\": 351,\n   \"narration_delivery\": \"Engaging explanatory tone dissecting defensive flaws.\",\n   \"music\": \"Continuous electronic synth and percussion track at consistent background volume.\",\n   \"sound_effects\": \"NOT OBSERVED\",\n   \"intensity_change\": \"slight increase in urgency describing counter-attack risks\",\n   \"pause\": \"none\",\n   \"observed\": \"Narrator notes Chelsea's in-possession vulnerabilities, Caicedo's role, and spaces conceded in transition.\",\n   \"interpretation\": \"Creates analytical tension by pointing out tactical vulnerabilities.\"\n  },\n  {\n   \"t_start\": 351,\n   \"t_end\": 366,\n   \"narration_delivery\": \"Conversational, direct audience address.\",\n   \"music\": \"Lofi hip-hop ambient beat continues beneath speech.\",\n   \"sound_effects\": \"subtle whoosh / writing sound on text animations\",\n   \"intensity_change\": \"friendly, promotional shift\",\n   \"pause\": \"brief pause after 'FOR FREE'\",\n   \"observed\": \"Narrator promotes the free 'Football Fundamentals' 30-day educational course.\",\n   \"interpretation\": \"Smooth mid-roll CTA integrated directly by narrator.\"\n  },\n  {\n   \"t_start\": 366,\n   \"t_end\": 420,\n   \"narration_delivery\": \"Precise analytical delivery resuming tactical breakdown.\",\n   \"music\": \"Steady ambient electronic background music.\",\n   \"sound_effects\": \"NOT OBSERVED\",\n   \"intensity_change\": \"steady\",\n   \"pause\": \"slight pause between formation explanations\",\n   \"observed\": \"Narrator details Chelsea's out-of-possession shifts from 4-2-3-1 to 4-4-2, Dalot's role, and Estevao tracking back.\",\n   \"interpretation\": \"Guides the viewer through tactical shape adjustments.\"\n  },\n  {\n   \"t_start\": 420,\n   \"t_end\": 450,\n   \"narration_delivery\": \"Systematic breakdown describing pressing lanes and target flank areas.\",\n   \"music\": \"Low ambient instrumental track playing under voiceover.\",\n   \"sound_effects\": \"NOT OBSERVED\",\n   \"intensity_change\": \"steady\",\n   \"pause\": \"brief pause before discussing United's right flank\",\n   \"observed\": \"Narrator breaks down Palmer blocking the passing lane and United attacking down their right flank.\",\n   \"interpretation\": \"Sets up the strategic payoff for how United attacked the defensive system.\"\n  }\n ],\n \"story_structure\": [\n  {\n   \"stage\": \"evidence\",\n   \"t_start\": 300,\n   \"t_end\": 320,\n   \"observed\": \"Tactical diagram followed by match clip of Acheampong exploiting space behind Cunha.\",\n   \"interpretation\": \"Grounds theoretical tactical advantages in practical match footage.\"\n  },\n  {\n   \"stage\": \"escalation\",\n   \"t_start\": 320,\n   \"t_end\": 351,\n   \"observed\": \"Analysis of Chelsea's structural trade-offs in possession exposing spaces to United's transitions.\",\n   \"interpretation\": \"Introduces conflict and structural vulnerability in Chelsea's game plan.\"\n  },\n  {\n   \"stage\": \"cta\",\n   \"t_start\": 351,\n   \"t_end\": 366,\n   \"observed\": \"Direct audience address promoting the creator's tactical course.\",\n   \"interpretation\": \"Monetisation and audience acquisition interlude.\"\n  },\n  {\n   \"stage\": \"development\",\n   \"t_start\": 366,\n   \"t_end\": 430,\n   \"observed\": \"Detailed analysis of Chelsea's out-of-possession adaptation to United's fullback movements, forming a 5-3-2.\",\n   \"interpretation\": \"Explains tactical chess match and adjustments between managers.\"\n  },\n  {\n   \"stage\": \"escalation\",\n   \"t_start\": 430,\n   \"t_end\": 450,\n   \"observed\": \"Analysis moves to United identifying and exploiting Chelsea's defensive weaknesses on the right flank.\",\n   \"interpretation\": \"Builds anticipation toward United's specific attacking success.\"\n  }\n ],\n \"production\": {\n  \"editing_rhythm\": {\n   \"observed\": \"Alternates regularly between clean 2D custom-animated tactical pitch boards and real-life Premier League broadcast footage enhanced with bespoke Telestrator-style graphics.\",\n   \"estimated_cuts_per_minute\": 5,\n   \"measured\": false,\n   \"counted_over\": \"300s to 450s (2.5 minutes, approx 11 cuts/transitions)\"\n  },\n  \"recurring_visual_devices\": [\n   {\n    \"device\": \"Custom 2D overhead chalkboard pitch with detailed avatar player tokens\",\n    \"example_timestamps\": [\n     300,\n     320,\n     366,\n     389,\n     430\n    ]\n   },\n   {\n    \"device\": \"Augmented broadcast footage with dynamic player tracking circles and connecting lines\",\n    \"example_timestamps\": [\n     307,\n     384,\n     414\n    ]\n   },\n   {\n    \"device\": \"Translucent colour zone overlays highlighting spatial superiority or vulnerability\",\n    \"example_timestamps\": [\n     303,\n     335,\n     410,\n     440\n    ]\n   }\n  ],\n  \"graphic_design_language\": {\n   \"observed\": \"Minimalist dark mode visual design; pitch rendered in dark grey/black with crisp white field lines, high-contrast coloured player tokens, glowing spotlight columns, and clean tracking graphics.\"\n  },\n  \"colour\": {\n   \"observed\": \"Predominantly dark charcoal/black field backgrounds, contrasting Chelsea royal blue and Manchester United red tokens, with white accent lines and translucent blue/amber zone highlights.\"\n  },\n  \"typography\": {\n   \"observed\": \"Modern sans-serif typography in all-caps for labels and captions, with handwritten script font accents on promotional cards.\"\n  },\n  \"visual_evidence_quality\": {\n   \"observed\": \"Broadcast match video excerpts are synchronized with precise graphical tracking showing distance measurements and structural shapes.\",\n   \"interpretation\": \"Provides high credibility by immediately verifying whiteboard concepts with actual in-game footage.\"\n  },\n  \"techniques_worth_learning\": [\n   {\n    \"technique\": \"Alternating diagrammatic theory with broadcast empirical proof\",\n    \"example_t\": 307,\n    \"interpretation\": \"Explaining the mechanism on a clean board first allows the viewer to spot complex player movements immediately when shown live-action footage.\"\n   },\n   {\n    \"technique\": \"Dynamic distance measurement tracking lines\",\n    \"example_t\": 314,\n    \"interpretation\": \"Quantifies spatial separation between attacker and defender, converting subjective impressions into measurable data points.\"\n   }\n  ]\n },\n \"ending\": null,\n \"specific_examples\": [\n  {\n   \"t\": 314,\n   \"claim\": \"Acheampong attacks space behind Cunha with on-screen measurement and text\",\n   \"evidence\": \"On-screen text reads 'ACHEAMPONG ATTACKS THE SPACE BEHIND CUNHA' while distance between players tracks dynamically from 0.8m to 7.3m.\"\n  },\n  {\n   \"t\": 416,\n   \"claim\": \"Estevao drops deep forming a 5-man backline\",\n   \"evidence\": \"Broadcast footage displays on-screen overlay text 'ESTVAO DEEP SO IT BECOMES A 3-2' and 'TRACKS LIKE A WB' accompanied by light tracking beam.\"\n  }\n ],\n \"limitations\": [\n  \"Broadcast audio from the original stadium commentary is muted/replaced entirely by background music and narrator voiceover.\"\n ],\n \"confidence\": {\n  \"visual\": \"high\",\n  \"audio\": \"high\",\n  \"notes\": \"Segment clearly perceived with distinct tactical graphics and clean narration.\"\n }\n}"
+  },
+  {
+   "seg": [
+    450,
+    536
+   ],
+   "model": "gemini-3.8-flash",
+   "finish_reason": "STOP",
+   "response_text": "{\n \"video\": {\n  \"title_as_shown\": \"NOT OBSERVED\",\n  \"duration_seconds_perceived\": 536,\n  \"language\": \"en\"\n },\n \"opening\": null,\n \"visual_timeline\": [\n  {\n   \"t_start\": 450,\n   \"t_end\": 470,\n   \"observed\": \"A dark 3D animated tactical board depicting Chelsea and Manchester United player markers. The ball moves to the right wing, illustrating Diallo receiving and Yoro making an underlapping/overlapping run into space behind Chelsea's wide player.\",\n   \"asset_type\": \"animation\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Player circular tokens move smoothly along programmed trajectory paths; the camera angles diagonally over the pitch.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Visualises United's intended tactical pattern to bypass Chelsea's wide pressing and exploit space behind Rogers.\"\n  },\n  {\n   \"t_start\": 470,\n   \"t_end\": 479,\n   \"observed\": \"Broadcast match footage showing Yoro running forward with Rogers tracking him, tracked with dynamic distance markers and player labels ('YORO', 'ROGERS', 'PALESTRA', distance measurements from 2.7m to 6.3m).\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Live camera pan following player run, accompanied by motion-tracked graphics, circular rings, and dynamic measurement lines.\",\n   \"on_screen_text\": \"YORO / ROGERS / 2.7m / 0.5m / 1.6m / 2.1m / 3.9m / 6.1m / 6.3m / PALESTRA\",\n   \"typography_colour\": \"white on blue and red tags\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Provides match evidence showing Yoro executing the overlapping sprint while Rogers struggles to track back.\"\n  },\n  {\n   \"t_start\": 479,\n   \"t_end\": 489,\n   \"observed\": \"Returns to the 3D dark-mode tactical board. Tokens illustrate Diallo receiving inside the half-space, followed by a transition showing Chelsea countering into the exposed defensive space on United's flank. Club crests appear on the left sideline.\",\n   \"asset_type\": \"animation\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Camera zooms out slightly as Chelsea and Manchester United logos animate in and player markers shift to demonstrate transition vulnerability.\",\n   \"on_screen_text\": \"none\",\n   \"typography_colour\": \"none\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Explains how excessive attacking aggression left defensive vacancies that led directly to Chelsea's goal.\"\n  },\n  {\n   \"t_start\": 489,\n   \"t_end\": 506,\n   \"observed\": \"Broadcast footage of Chelsea's counter-attack goal. Overlays highlight Yoro high up the pitch, Rogers receiving, space opened up, and Maguire forced to cover two threats before Rogers scores.\",\n   \"asset_type\": \"footage\",\n   \"motion\": \"mixed\",\n   \"motion_detail\": \"Broadcast pan and tilt with motion tracking, shaded zones indicating vacated space, dotted line indicators, and glowing rings around players.\",\n   \"on_screen_text\": \"YORO LOOKING TO ATTACK BEHIND ROGERS / ATTACKS THE SPACE / YORO / ROGERS / MAGUIRE\",\n   \"typography_colour\": \"white bold sans-serif\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Demonstrates the failure mode of United's tactical plan when possession was turned over.\"\n  },\n  {\n   \"t_start\": 506,\n   \"t_end\": 516,\n   \"observed\": \"Montage of high-resolution match still photos: Bruno Fernandes looking distressed in red jersey; Chelsea players (Est\u00eav\u00e3o, Cole Palmer) celebrating animatedly; Ruud van Nistelrooy and coaching staff seated with heads in hands on the bench.\",\n   \"asset_type\": \"photo\",\n   \"motion\": \"camera_move\",\n   \"motion_detail\": \"Slow zoom and pan across still photographs.\",\n   \"on_screen_text\": \"Snapdragon / USDC / SDC / betway\",\n   \"typography_colour\": \"white / yellow sponsor logos on shirts\",\n   \"transition_in\": \"crossfade\",\n   \"narration_relation\": \"reinforcement\",\n   \"interpretation\": \"Captures emotional aftermath of the match for both sides, marking the conclusion of the tactical analysis.\"\n  },\n  {\n   \"t_start\": 516,\n   \"t_end\": 527,\n   \"observed\": \"Channel branding card on a dark grid: 'FootballMadeSimple' channel header with subscriber count, and a banner reading 'Football Fundamentals: click here' encircled by a drawn red neon ring.\",\n   \"asset_type\": \"text_card\",\n   \"motion\": \"animated\",\n   \"motion_detail\": \"Red outline glows and loops around the call-to-action text.\",\n   \"on_screen_text\": \"FootballMadeSimple / 850K Subscribers / Football Fundamentals: click here\",\n   \"typography_colour\": \"white and red\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"Direct call-to-action promoting the creator's course.\"\n  },\n  {\n   \"t_start\": 527,\n   \"t_end\": 536,\n   \"observed\": \"Promo graphic displaying cutouts of Sir Alex Ferguson (2008), Jose Mourinho (2015), and Pep Guardiola (2024) seated at tactical pitch boards with formations and passing networks drawn, linked by yellow curved arrows.\",\n   \"asset_type\": \"graphic_design_language\",\n   \"motion\": \"static\",\n   \"motion_detail\": \"Static graphic presentation with minor lighting effects for video recommendation.\",\n   \"on_screen_text\": \"2008 / 2015 / 2024 / FOOTBALL MADE SIMPLE\",\n   \"typography_colour\": \"yellow and white bold sans-serif\",\n   \"transition_in\": \"cut\",\n   \"narration_relation\": \"direct illustration\",\n   \"interpretation\": \"End screen promotional graphic directing viewers to another tactical analysis video on the channel.\"\n  }\n ],\n \"audio_timeline\": [\n  {\n   \"t_start\": 450,\n   \"t_end\": 478,\n   \"narration_delivery\": \"measured, clear, analytical British English monologue explaining tactical mechanics\",\n   \"music\": \"ambient electronic background beat with subtle synths and percussive pulse\",\n   \"sound_effects\": \"none\",\n   \"intensity_change\": \"steady\",\n   \"pause\": \"short pauses between sentences\",\n   \"observed\": \"Narrator describes Yoro's overlapping run, Rogers' defensive tracking weakness, and tactical exploitation.\",\n   \"interpretation\": \"Maintains informative, objective tone typical of tactical breakdown channels.\"\n  },\n  {\n   \"t_start\": 478,\n   \"t_end\": 506,\n   \"narration_delivery\": \"steady, building narrative tension around United's tactical risk resulting in Chelsea's goal\",\n   \"music\": \"continuous electronic beat with subtle bass line\",\n   \"sound_effects\": \"none\",\n   \"intensity_change\": \"slight crescendo during Chelsea goal sequence\",\n   \"pause\": \"none\",\n   \"observed\": \"Narrator explains how an aggressive tactical push caused the turnover and conceded goal.\",\n   \"interpretation\": \"Connects tactical strategy directly to match consequences.\"\n  },\n  {\n   \"t_start\": 506,\n   \"t_end\": 527,\n   \"narration_delivery\": \"reflective and concluding tone, shifting into direct call-to-action prompt\",\n   \"music\": \"synth melody continuing smoothly underneath\",\n   \"sound_effects\": \"none\",\n   \"intensity_change\": \"steady\",\n   \"pause\": \"brief pause before CTA\",\n   \"observed\": \"Narrator summarises the match quality, asks for viewer thoughts, prompts like/sub, and promotes Football Fundamentals course.\",\n   \"interpretation\": \"Standard audience engagement conversion sequence.\"\n  },\n  {\n   \"t_start\": 527,\n   \"t_end\": 536,\n   \"narration_delivery\": \"enthusiastic sign-off and recommendation for the next video\",\n   \"music\": \"synth backing track fades out towards the end\",\n   \"sound_effects\": \"none\",\n   \"intensity_change\": \"gradual fade-out\",\n   \"pause\": \"none\",\n   \"observed\": \"Narrator invites viewer to check out the video examining the complete tactical evolution of the Premier League.\",\n   \"interpretation\": \"Channel retention strategy encouraging continuous viewing.\"\n  }\n ],\n \"story_structure\": [\n  {\n   \"stage\": \"evidence\",\n   \"t_start\": 450,\n   \"t_end\": 506,\n   \"observed\": \"Visual tactical animation and video footage detailing United's tactical setup on the right flank and the counter-attack conceded.\",\n   \"interpretation\": \"Presents tactical hypothesis followed by in-game proof of how the strategy succeeded and failed.\"\n  },\n  {\n   \"stage\": \"payoff\",\n   \"t_start\": 506,\n   \"t_end\": 516,\n   \"observed\": \"Summary of match emotions through photos of disappointed United players/staff and celebrating Chelsea players.\",\n   \"interpretation\": \"Concludes the match narrative and contextualises broader seasonal implications.\"\n  },\n  {\n   \"stage\": \"cta\",\n   \"t_start\": 516,\n   \"t_end\": 536,\n   \"observed\": \"Call to comment, like, subscribe, enroll in Football Fundamentals, and watch an accompanying video about Premier League tactical evolution.\",\n   \"interpretation\": \"Standard end-of-video conversion funnel.\"\n  }\n ],\n \"production\": {\n  \"editing_rhythm\": {\n   \"observed\": \"Mix of 10-20 second tactical demonstrations and 8-15 second footage breakdowns, followed by ~5 second montage cuts.\",\n   \"estimated_cuts_per_minute\": 8,\n   \"measured\": false,\n   \"counted_over\": \"450s to 536s\"\n  },\n  \"recurring_visual_devices\": [\n   {\n    \"device\": \"3D dark-mode virtual pitch with circular player tokens\",\n    \"example_timestamps\": [450, 479]\n   },\n   {\n    \"device\": \"Motion-tracked player labels, distance calipers, and zone highlights on match footage\",\n    \"example_timestamps\": [471, 490, 502]\n   }\n  ],\n  \"graphic_design_language\": {\n   \"observed\": \"Minimalist dark mode with glowing circular rings, translucent directional cones, bold clean text cards, and clear team-coloured indicators (red for United, blue for Chelsea).\"\n  },\n  \"colour\": {\n   \"observed\": \"Dark pitch black/charcoal backgrounds contrasting with vibrant green turf, blue and red team accents, and yellow/white text.\"\n  },\n  \"typography\": {\n   \"observed\": \"Bold, clean sans-serif typeface in uppercase for player names and tactical callouts.\"\n  },\n  \"visual_evidence_quality\": {\n   \"observed\": \"Broadcast match footage synced with tracking graphics and distance meters correlating precisely with voiceover statements.\",\n   \"interpretation\": \"High analytical clarity providing concrete proof for tactical claims.\"\n  },\n  \"techniques_worth_learning\": [\n   {\n    \"technique\": \"Alternating between virtual 3D board to outline intent and broadcast footage with tracked metrics to show actual execution\",\n    \"example_t\": 470,\n    \"interpretation\": \"Bridges conceptual tactics with real-world execution, making complex spatial ideas easy to grasp.\"\n   }\n  ]\n },\n \"ending\": {\n  \"final_visual\": {\n   \"t\": 535,\n   \"observed\": \"End-screen graphic featuring Sir Alex Ferguson (2008), Jose Mourinho (2015), and Pep Guardiola (2024) seated above tactical diagrams with yellow arrows.\"\n  },\n  \"final_spoken_line\": {\n   \"t\": 533,\n   \"quote\": \"Examining the complete tactical evolution of the Premier League.\"\n  },\n  \"cta\": {\n   \"t\": 517,\n   \"observed\": \"Prompts viewers to drop thoughts below, like, subscribe, sign up for Football Fundamentals via the description link, and click the recommended next video.\"\n  }\n },\n \"specific_examples\": [\n  {\n   \"t\": 475,\n   \"claim\": \"Rogers was unable to track back consistently against Yoro's run.\",\n   \"evidence\": \"On-screen distance meter tracks Rogers falling from 0.5m behind Yoro to 6.3m behind during a single sprint.\"\n  },\n  {\n   \"t\": 501,\n   \"claim\": \"United's aggressive positioning left space that led directly to Chelsea's opening goal.\",\n   \"evidence\": \"Match footage shows Rogers exploiting the vacated wide corridor where Yoro would have been positioned, forcing Maguire to stretch and concede.\"\n  }\n ],\n \"limitations\": [\n  \"This segment represents only the final 86 seconds of the full video.\",\n  \"Only English language audio is present.\"\n ],\n \"confidence\": {\n  \"visual\": \"high\",\n  \"audio\": \"high\",\n  \"notes\": \"Video graphics, text overlays, and voiceover are clear and unambiguous throughout the segment.\"\n }\n}"
+  }
+ ]
+}
