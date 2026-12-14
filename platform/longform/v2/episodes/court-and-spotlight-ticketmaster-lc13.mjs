@@ -39,7 +39,6 @@ export const FOOTAGE = [
   F("hands", "concert crowd hands", ["festival crowd", "concert fans"]),
   F("stage", "concert stage lights", ["stage lights concert", "concert stage"]),
   F("amph", "outdoor concert", ["open air concert", "concert night crowd"]),
-  F("ticket", "concert ticket", ["event ticket", "tickets"]),
   F("phone", "smartphone payment", ["mobile payment", "smartphone shopping"]),
   F("checkout", "online payment credit card", ["credit card laptop", "online shopping"]),
   F("court", "courthouse", ["court building", "court"]),
@@ -75,8 +74,8 @@ const H1 = { id: "H1", part: "cold open", src: ["N", "Q"], frames: [20, 120, 260
     shot(W("jury", -0.1), "court", "A FEDERAL JURY"),
     shot(W("unlawfully", -0.1), "gavel", "UNLAWFUL MONOPOLY"),
     shot(W("major", -0.1), "hands", "MAJOR CONCERT VENUES"),
-    shot(W("government's", -0.1), "lc-doj", "THE GOVERNMENT'S OWN LAWSUIT"),
-    shot(W("sold", -0.2), "ticket", "SELL OFF TICKETMASTER")] } };
+    shot(W("government's", -0.1), "capitol", "THE GOVERNMENT'S OWN LAWSUIT"),   // was the DOJ photo: run 49223414747's vision gate judged it unfitting for this line
+    shot(W("sold", -0.2), "phone", "SELL OFF TICKETMASTER")] } };
 
 const H2 = { id: "H2", part: "cold open", src: ["D", "Q"], frames: [40, 200, 380],
   vo: "But a week into that trial, the United States had already signed a deal with the company. The divestiture in that deal is not Ticketmaster. It is thirteen concert venues, along with a settlement fund of two hundred and eighty million dollars.",
@@ -141,7 +140,7 @@ const S = {
   L07: src("L07", [W("constitutes", -0.2), W("final", -0.3)],
     [cut(W("Department", -0.1), "capitol", 1.4), cut(W("signed", -0.1), "sign", 1.6), cut(W("footnote", -0.2), "gavel", 1.4)]),
   L08: src("L08", [W("four", -0.4), W("cap", -0.2), W("divest", -0.2)],
-    [cut(W("agree", -0.2), "ticket", 1.6), cut(W("amphitheatres", -0.1), "lc-pineknob-night", 1.8, { label: "PINE KNOB MUSIC THEATRE · LISTED IN APPENDIX A" })]),
+    [cut(W("agree", -0.2), "crowd", 1.6, { ss: 4 }), cut(W("amphitheatres", -0.1), "lc-pineknob-night", 1.8, { label: "PINE KNOB MUSIC THEATRE · LISTED IN APPENDIX A" })]),
   L09: src("L09", [W("lists", -0.1), W("Wharf", -0.2)],
     [cut(W("venues", 0.2), "lc-cwm-pavilion", 1.6, { label: "CYNTHIA WOODS MITCHELL PAVILION · APPENDIX A" }),
       cut(W("complaint", -0.1), "lc-ford-idaho", 1.6, { label: "FORD IDAHO CENTER · APPENDIX A" }),
@@ -167,7 +166,7 @@ const S = {
       { id: "r", x: -330, y: 280, w: 1100, h: 160, tone: "red", at: W("national", -0.6), tag: "NEW YORK ONLY", label: "NOT A NATIONAL TOTAL", size: 64 }],
     window: { x: 640, y: 60, w: 560, h: 620, video: fp("checkout"), ss: 0.4, at: W("dollar", 0.3), fillAt: 999999 },
     chip: { text: "ILLUSTRATIVE FOOTAGE", from: W("dollar", 0.5) } },
-  L17: src("L17", [W("verdict", -0.2), W("without", -0.2)], [cut(W("ticket", -0.1), "ticket", 1.3), cut(W("total", -0.1), "crowd", 1.6)]),
+  L17: src("L17", [W("verdict", -0.2), W("without", -0.2)], [cut(W("ticket", -0.1), "phone", 1.3), cut(W("total", -0.1), "crowd", 1.6)]),
   L18: src("L18", [W("legally", -0.2), W("appeal", -0.4), W("Those", -0.2)], [cut(W("disagrees", -0.2), "typing", 1.3), cut(W("July", -0.1), "court", 1.6)]),
   L19: { type: "world", status: "official", bug: "Source: Live Nation Form 10-Q, note 6", plate: plate("stocks", 0.28),
     title: { lines: ["NINE MONTHS TO", "30 SEPTEMBER 2026"], at: 4, x: -330, y: -390, size: 80 },
