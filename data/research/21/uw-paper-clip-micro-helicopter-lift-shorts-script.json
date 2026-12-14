@@ -1,0 +1,75 @@
+{
+  "channel_id": "21",
+  "topic_slug": "uw-paper-clip-micro-helicopter-lift",
+  "format": "shorts",
+  "hook": "This 1-gram micro helicopter can lift four times its own weight.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "This 1-gram micro helicopter can lift four times its own weight.",
+      "visual_cue": "Close up of the Coin-Copter hovering in a lab setting.",
+      "sfx_cue": "High-pitched, faint mechanical whirring.",
+      "b_roll": [
+        "University of Washington laboratory footage of the micro helicopter"
+      ],
+      "text_overlay": {
+        "text": "1g micro helicopter"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "At the University of Washington, researchers built the Coin-Copter with a 3.3-centimeter rotor diameter. The device requires just 341 milliwatts of motor power for tethered flight. Could this tiny machine carry its own battery?",
+      "visual_cue": "Side-by-side comparison showing the helicopter next to a coin for scale.",
+      "sfx_cue": "Soft electronic hum.",
+      "b_roll": [
+        "University of Washington lab workbench with Coin-Copter",
+        "Macro shot of small rotor blades"
+      ],
+      "text_overlay": {
+        "text": "3.3 cm rotor"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "Except the design actually achieves a massive 4.2 lift-to-weight ratio.",
+      "visual_cue": "Graphic displaying the 4.2 lift-to-weight ratio.",
+      "sfx_cue": "Mechanical click.",
+      "b_roll": [
+        "Digital animation of flight lift forces"
+      ],
+      "text_overlay": {
+        "text": "4.2 lift-to-weight ratio"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Researchers at the University of Washington estimate the 1-gram Coin-Copter provides 3 grams of excess lift. That's enough spare capacity to carry commercially available lithium batteries and flight electronics.",
+      "visual_cue": "Close-up of small lithium battery components sitting on a scale.",
+      "sfx_cue": "Subtle mechanical whirring increases.",
+      "b_roll": [
+        "Laboratory scales measuring 3 grams",
+        "Close-up of small flight circuit boards"
+      ],
+      "text_overlay": {
+        "text": "3 grams excess lift"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "They've achieved a tethered liftoff at the University of Washington using 341 milliwatts of power.",
+      "visual_cue": "The Coin-Copter hovering steadily in the air.",
+      "sfx_cue": "Whirring sound fades to silence.",
+      "b_roll": [
+        "Slow motion shot of the Coin-Copter"
+      ],
+      "text_overlay": {
+        "text": "1-gram design"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.nanowerk.com/news2/robotics/newsid=70791.php",
+    "https://visualize.jove.com/43171481-a-stable-coin-sized-helicopter-design-with-sufficient-lift-for-autonomy",
+    "https://weseattle.org/news/2026/12/11/uw-coin-sized-helicopter-lifts-weight"
+  ]
+}

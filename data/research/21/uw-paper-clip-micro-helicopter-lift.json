@@ -1,0 +1,87 @@
+{
+  "topic_slug": "uw-paper-clip-micro-helicopter-lift",
+  "strongest_angle": "Analyze the mechanical engineering, rotor diameter, and lift-to-weight ratio of the University of Washington 1-gram Coin-Copter capable of lifting four times its own weight.",
+  "key_facts": [
+    {
+      "fact": "At the University of Washington, researchers developed a coin-sized micro helicopter named Coin-Copter that weighs 1 gram and has a rotor diameter of 3.3 centimeters.",
+      "source_url": "https://www.nanowerk.com/news2/robotics/newsid=70791.php",
+      "source_name": "Nanowerk",
+      "confidence": "high"
+    },
+    {
+      "fact": "The University of Washington Coin-Copter achieves a tethered liftoff at 341 milliwatts of total motor power and reaches a maximum lift-to-weight ratio of 4.2 at higher input power.",
+      "source_url": "https://visualize.jove.com/43171481-a-stable-coin-sized-helicopter-design-with-sufficient-lift-for-autonomy",
+      "source_name": "JoVE Visualize",
+      "confidence": "high"
+    },
+    {
+      "fact": "Researchers at the University of Washington estimate that the 1-gram Coin-Copter has enough excess lift to carry about 3 grams of commercially available lithium batteries and flight electronics.",
+      "source_url": "https://weseattle.org/news/2026/12/11/uw-coin-sized-helicopter-lifts-weight",
+      "source_name": "We Are Seattle",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Vehicle Mass",
+      "value": 1,
+      "unit": "grams",
+      "source_url": "https://www.nanowerk.com/news2/robotics/newsid=70791.php"
+    },
+    {
+      "label": "Rotor Diameter",
+      "value": 3.3,
+      "unit": "centimeters",
+      "source_url": "https://www.nanowerk.com/news2/robotics/newsid=70791.php"
+    },
+    {
+      "label": "Total Motor Power",
+      "value": 341,
+      "unit": "milliwatts",
+      "source_url": "https://visualize.jove.com/43171481-a-stable-coin-sized-helicopter-design-with-sufficient-lift-for-autonomy"
+    },
+    {
+      "label": "Lift-to-Weight Ratio",
+      "value": 4.2,
+      "unit": "ratio",
+      "source_url": "https://visualize.jove.com/43171481-a-stable-coin-sized-helicopter-design-with-sufficient-lift-for-autonomy"
+    },
+    {
+      "label": "Excess Lift Capacity",
+      "value": 3,
+      "unit": "grams",
+      "source_url": "https://weseattle.org/news/2026/12/11/uw-coin-sized-helicopter-lifts-weight"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "University of Washington",
+      "kind": "organization"
+    },
+    {
+      "name": "Coin-Copter",
+      "kind": "object"
+    },
+    {
+      "name": "Kyle Johnson",
+      "kind": "person"
+    },
+    {
+      "name": "Vicente Arroyos",
+      "kind": "person"
+    },
+    {
+      "name": "Semayat Yewondwossen",
+      "kind": "person"
+    },
+    {
+      "name": "Ousman Njie",
+      "kind": "person"
+    },
+    {
+      "name": "Giannah Donahoe",
+      "kind": "person"
+    }
+  ]
+}
