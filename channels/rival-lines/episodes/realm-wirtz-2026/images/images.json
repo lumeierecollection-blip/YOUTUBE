@@ -29,7 +29,12 @@
    "w": 1088,
    "h": 1556,
    "id": "wirtz3",
-   "file": "files/wirtz3.jpg"
+   "file": "files/wirtz3.jpg",
+   "face": {
+    "w": 0.92,
+    "cx": 0.5,
+    "bottom": 0.78
+   }
   },
   {
    "key": "iraola",
@@ -74,7 +79,12 @@
    "w": 1041,
    "h": 1375,
    "id": "carragher2",
-   "file": "files/carragher2.jpg"
+   "file": "files/carragher2.jpg",
+   "face": {
+    "w": 0.92,
+    "cx": 0.55,
+    "bottom": 0.8
+   }
   },
   {
    "key": "klopp",
