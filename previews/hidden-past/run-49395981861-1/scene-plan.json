@@ -1,0 +1,96 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-49395981861-1",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "This Austrian valley has no road to the rest of Austria at all.",
+      "main_point": "Kleinwalsertal filled red in its ring of mountains, Oberstdorf and the route out drawn to the north",
+      "visual_objective": "Kleinwalsertal filled red in its ring of mountains, Oberstdorf and the route out drawn to the north",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "K1"
+      ],
+      "start_s": 0,
+      "end_s": 4.033333333333333
+    },
+    {
+      "scene_id": "s2",
+      "narration": "Its one public road runs north, here, into the German town of Oberstdorf, with no link to Austria's own roads.",
+      "main_point": "Pull out along the full computed road to Oberstdorf",
+      "visual_objective": "Pull out along the full computed road to Oberstdorf",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "K2"
+      ],
+      "start_s": 4.033333333333333,
+      "end_s": 11.6
+    },
+    {
+      "scene_id": "s3",
+      "narration": "Until 1995 it even used the German Mark.",
+      "main_point": "The valley with the 1891-1995 customs union as a figure; terrain and the valley's edge still visible",
+      "visual_objective": "The valley with the 1891-1995 customs union as a figure; terrain and the valley's edge still visible",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "K3"
+      ],
+      "start_s": 11.6,
+      "end_s": 14.933333333333334
+    },
+    {
+      "scene_id": "s4",
+      "narration": "It still has a German postcode.",
+      "main_point": "Panned north towards Riezlern, with the postcode and phone-code label",
+      "visual_objective": "Panned north towards Riezlern, with the postcode and phone-code label",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "K4"
+      ],
+      "start_s": 14.933333333333334,
+      "end_s": 17
+    },
+    {
+      "scene_id": "s5",
+      "narration": "Its sales tax matches Germany's rate, not Austria's, and an estimated six billion euros of German money has been hidden here.",
+      "main_point": "The whole valley from its centre, with the VAT and hidden-money figure",
+      "visual_objective": "The whole valley from its centre, with the VAT and hidden-money figure",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "K5"
+      ],
+      "start_s": 17,
+      "end_s": 24.733333333333334
+    },
+    {
+      "scene_id": "s6",
+      "narration": "Police fly arrested Germans out by helicopter instead.",
+      "main_point": "Panned south over Mittelberg, with the police-helicopter label",
+      "visual_objective": "Panned south over Mittelberg, with the police-helicopter label",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "K6"
+      ],
+      "start_s": 24.733333333333334,
+      "end_s": 27.166666666666668
+    },
+    {
+      "scene_id": "s7",
+      "narration": "Austria, or Germany?",
+      "main_point": "Pull back over the whole valley between Germany and Austria, then the question",
+      "visual_objective": "Pull back over the whole valley between Germany and Austria, then the question",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [],
+      "start_s": 27.166666666666668,
+      "end_s": 30.7
+    }
+  ]
+}
