@@ -11,7 +11,7 @@ import json, os, sys, time, datetime, urllib.request, urllib.error, pathlib, re
 
 API = "https://generativelanguage.googleapis.com/v1beta"
 HERE = pathlib.Path(__file__).resolve().parent
-KEYS = [k for k in (os.environ.get(n, "").strip() for n in ("GEMINI_API_KEY", "GEMINI_API_KEY_1", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3")) if k]
+KEYS = [k for k in (os.environ.get(n, "").strip() for n in ("GEMINI_API_KEY", "GEMINI_API_KEY_1", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3", "GEMINI_API_KEY_4")) if k]
 RES = {"low": "MEDIA_RESOLUTION_LOW", "medium": "MEDIA_RESOLUTION_MEDIUM", "default": None}
 
 def http(method, url, key, body=None, timeout=900):
@@ -44,7 +44,7 @@ def call(model, url, res, key, seg=None):
     body = {"contents": [{"role": "user", "parts": [part, {"text": (HERE / "prompt.md").read_text(encoding="utf-8") + note}]}], "generationConfig": gc}
     return http("POST", f"{API}/models/{model}:generateContent", key, body)
 
-MAX_ANALYSE = 1200
+MAX_ANALYSE = 600  # free-tier daily quota ran out after about 3 long references in run 49150308687 (163 HTTP 429); first 10 min + last 150 s per reference
 
 def watch_page_duration(vid):
     """Reads lengthSeconds from the public watch page (metadata only, no media). None if YouTube does not serve it."""
