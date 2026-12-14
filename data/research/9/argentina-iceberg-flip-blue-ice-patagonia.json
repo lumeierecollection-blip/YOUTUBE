@@ -1,0 +1,65 @@
+{
+  "topic_slug": "argentina-iceberg-flip-blue-ice-patagonia",
+  "strongest_angle": "Exploring the glaciological event in December 2026 where a massive iceberg overturned in Lake Argentino's Upsala Channel within Los Glaciares National Park, revealing dense compressed blue ice.",
+  "key_facts": [
+    {
+      "fact": "In December 2026, tourists aboard a boat in Lake Argentino's Upsala Channel witnessed a large iceberg roll over and rotate slowly.",
+      "source_url": "https://www.indiatoday.in/science/story/argentina-iceberg-flip-blue-ice-patagonia-video-climate-light-scattering-3059095-2026-12-11",
+      "source_name": "India Today",
+      "confidence": "high"
+    },
+    {
+      "fact": "The event took place in Los Glaciares National Park in southern Argentina near the Upsala Glacier.",
+      "source_url": "https://en.haberler.com/a-giant-iceberg-overturned-in-front-of-tourists-in-2356037",
+      "source_name": "Haberler",
+      "confidence": "high"
+    },
+    {
+      "fact": "Experts explain that nearly 90 percent of an iceberg's volume lies underwater.",
+      "source_url": "https://zamin.uz/en/world/229738-a-giant-iceberg-flips-over-before-tourists-in-argentina.html",
+      "source_name": "Zamin.uz",
+      "confidence": "medium"
+    },
+    {
+      "fact": "Passengers on a tourist boat in the Argentine Patagonia observed the slow overturning of an enormous iceberg that exposed its submerged structure.",
+      "source_url": "https://www.atv.pe/noticia/iceberg-se-vuelca-en-la-patagonia-y-muestra-su-intenso-hielo-azul",
+      "source_name": "ATV",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "submerged volume percentage",
+      "value": 90,
+      "unit": "percent",
+      "source_url": "https://zamin.uz/en/world/229738-a-giant-iceberg-flips-over-before-tourists-in-argentina.html"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Lake Argentino",
+      "kind": "place"
+    },
+    {
+      "name": "Upsala Channel",
+      "kind": "place"
+    },
+    {
+      "name": "Los Glaciares National Park",
+      "kind": "place"
+    },
+    {
+      "name": "Upsala Glacier",
+      "kind": "place"
+    },
+    {
+      "name": "Argentina",
+      "kind": "place"
+    },
+    {
+      "name": "Patagonia",
+      "kind": "place"
+    }
+  ]
+}
