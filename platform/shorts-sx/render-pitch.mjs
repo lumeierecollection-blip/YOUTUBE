@@ -36,7 +36,7 @@ if (process.argv.includes("--join")) {
   writeFileSync(join(OUT, "bed-credit.json"), JSON.stringify({ title: track.title, creator: track.creator, licence: track.license_url, attribution: track.attribution, landing_url: track.landing_url, licence_verified_at_source: track.licence_verified_at_source }, null, 2));
   const voiceAndMusic = join(OUT, "voice-bed.wav");
   const vb = spawnSync("ffmpeg", ["-v", "error", "-y", "-i", join(OUT, "voice.mp3"), "-stream_loop", "-1", "-i", bedFile, "-filter_complex",
-    `[0:a]aresample=48000,loudnorm=I=-16:TP=-2:LRA=7,asplit=2[v][key];[1:a]aresample=48000,loudnorm=I=-28:TP=-12:LRA=9,afade=t=in:d=0.3,afade=t=out:st=${(total - 1).toFixed(2)}:d=1[b];` +
+    `[0:a]aresample=48000,loudnorm=I=-16:TP=-2:LRA=7,asplit=2[v][key];[1:a]aresample=48000,loudnorm=I=-28:TP=-9:LRA=9,afade=t=in:d=0.3,afade=t=out:st=${(total - 1).toFixed(2)}:d=1[b];` +
     `[b][key]sidechaincompress=threshold=0.05:ratio=3:attack=20:release=350[bd];[v][bd]amix=inputs=2:normalize=0:duration=first,apad=whole_dur=${total.toFixed(3)}[o]`,
     "-map", "[o]", "-t", total.toFixed(3), "-ac", "2", voiceAndMusic], { stdio: "inherit" });
   if (vb.status !== 0) process.exit(vb.status);
