@@ -1,0 +1,87 @@
+{
+  "channel_id": "17",
+  "topic_slug": "mexican-hairy-dwarf-porcupines-uv-light-glow",
+  "format": "shorts",
+  "hook": "You didn't know Mexican hairy dwarf porcupine quills glow blue and green under UV!",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "0:00-0:05",
+      "voiceover": "You didn't know Mexican hairy dwarf porcupine quills glow blue and green under UV!",
+      "visual_cue": "Close-up shot of Mexican hairy dwarf porcupine quills glowing blue under ultraviolet illumination",
+      "sfx_cue": "Subtle low hum synth",
+      "b_roll": [
+        "Mexican hairy dwarf porcupine nocturnal habitat"
+      ],
+      "animation_cue": "Fade in text overlay",
+      "transition_out": "cut",
+      "text_overlay": {
+        "text": "UV BIOFLUORESCENCE"
+      }
+    },
+    {
+      "id": "setup",
+      "timing": "0:05-0:20",
+      "voiceover": "In late 2024, ECOSUR researchers conducted 12 night walks in Quintana Roo. They surveyed 10 observation points along a 1 kilometer route in Chetumal. Which species glowed across the 10 Chetumal observation points?",
+      "visual_cue": "Map graphic showing survey route in Chetumal Quintana Roo with 10 marked observation points",
+      "sfx_cue": "Night forest ambience with soft footsteps",
+      "b_roll": [
+        "ECOSUR researchers night survey route Chetumal"
+      ],
+      "animation_cue": "Highlight route path and markers",
+      "transition_out": "dissolve",
+      "text_overlay": {
+        "text": "12 NIGHT WALKS • 10 POINTS"
+      }
+    },
+    {
+      "id": "rehook",
+      "timing": "0:20-0:25",
+      "voiceover": "Except quills were not the only glowing body part discovered.",
+      "visual_cue": "Night vision footage transitioning into ultraviolet light scan of porcupine body",
+      "sfx_cue": "Sharp riser sound",
+      "b_roll": [
+        "Ultraviolet light scanning nocturnal mammal"
+      ],
+      "animation_cue": "Pulse visual effect on glow areas",
+      "transition_out": "cut",
+      "text_overlay": {
+        "text": "HIDDEN GLOW PATTERNS"
+      }
+    },
+    {
+      "id": "payoff",
+      "timing": "0:25-0:40",
+      "voiceover": "Physics World reported that soles and palms of Coendou mexicanus glow yellow. The head proved the brightest anatomical region during 12 night walks. ECOSUR logged blue and green quills in 15-minute search stops.",
+      "visual_cue": "Detailed view of Coendou mexicanus showing glowing yellow feet palms and blue green quills",
+      "sfx_cue": "Chime sound effect for detail reveal",
+      "b_roll": [
+        "Coendou mexicanus tree climbing night camera"
+      ],
+      "animation_cue": "Anatomical labels point to glowing regions",
+      "transition_out": "fade",
+      "text_overlay": {
+        "text": "COENDOU MEXICANUS"
+      }
+    },
+    {
+      "id": "close",
+      "timing": "0:40-0:45",
+      "voiceover": "ECOSUR documented photoluminescence across 10 Chetumal observation points.",
+      "visual_cue": "Wide shot of Mexican hairy dwarf porcupine in tree canopy at night under ultraviolet beam",
+      "sfx_cue": "Deep atmospheric bass drop",
+      "b_roll": [
+        "ECOSUR field study team Chetumal"
+      ],
+      "animation_cue": "Fade out overlay text",
+      "transition_out": "none",
+      "text_overlay": {
+        "text": "ECOSUR RESEARCH 2026"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://blog.pensoft.net/2026/11/25/mexican-hairy-dwarf-porcupines-glow-under-uv-light",
+    "https://physicsworld.com/a/mexican-hairy-dwarf-porcupines-glow-under-ultraviolet-light"
+  ]
+}
