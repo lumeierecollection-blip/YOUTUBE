@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-14T08:43:32.497Z",
+  "rebuilt_at": "2026-12-14T08:47:40.450Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -118,21 +118,21 @@
     {
       "key": "hidden-past",
       "agent": "agent-hidden-past",
-      "stage": "failed",
-      "status": "failed",
-      "at": "2026-12-14T08:43:32.056Z",
+      "stage": "started",
+      "status": "running",
+      "at": "2026-12-14T08:46:58.506Z",
       "branch": "preview/hidden-past-jungholz",
-      "commit": "4b774d55",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/49241568473#artifacts)",
-      "sheet": "[contact-sheet.jpg](hidden-past/run-49241568473-1/contact-sheet.jpg)",
-      "scenes": "[scene-s1.jpg](hidden-past/run-49241568473-1/scene-s1.jpg) [scene-s2.jpg](hidden-past/run-49241568473-1/scene-s2.jpg) [scene-s3.jpg](hidden-past/run-49241568473-1/scene-s3.jpg) [scene-s4.jpg](hidden-past/run-49241568473-1/scene-s4.jpg)",
+      "commit": "379ab8b8",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/49247154594#artifacts)",
+      "sheet": "",
+      "scenes": "",
       "voice": "",
       "script": "",
-      "plan": "[scene-plan.json](hidden-past/run-49241568473-1/scene-plan.json)",
-      "qa": "[qa-report.json](hidden-past/run-49241568473-1/qa-report.json)",
-      "blocker": "QA failed: narration runs 212.9 words a minute",
+      "plan": "",
+      "qa": "",
+      "blocker": "",
       "lastOk": "2026-12-14T06:16:31.374Z",
-      "run": "run-49241568473-1"
+      "run": "run-49247154594-1"
     },
     {
       "key": "red-space-facts",
