@@ -1,0 +1,109 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-49296066351-1",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "This Italian town is under a kilometre from Italy, but the road there runs through Switzerland.",
+      "main_point": "Campione filled red on the lake shore; the computed road out drawn through Bissone towards Lanzo",
+      "visual_objective": "Campione filled red on the lake shore; the computed road out drawn through Bissone towards Lanzo",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "C2"
+      ],
+      "start_s": 0,
+      "end_s": 6.533333333333333
+    },
+    {
+      "scene_id": "s2",
+      "narration": "It is completely surrounded by Switzerland.",
+      "main_point": "Close on Campione, Switzerland labelled around it",
+      "visual_objective": "Close on Campione, Switzerland labelled around it",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "C1"
+      ],
+      "start_s": 6.533333333333333,
+      "end_s": 9
+    },
+    {
+      "scene_id": "s3",
+      "narration": "Back in 1848 it actually asked to join Switzerland, but the Swiss said no, because they wanted to stay neutral.",
+      "main_point": "Campione with the 1848 petition as a figure",
+      "visual_objective": "Campione with the 1848 petition as a figure",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "C3"
+      ],
+      "start_s": 9,
+      "end_s": 16.333333333333332
+    },
+    {
+      "scene_id": "s4",
+      "narration": "Mussolini added d'Italia to its name.",
+      "main_point": "The town with its name label",
+      "visual_objective": "The town with its name label",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "C4"
+      ],
+      "start_s": 16.333333333333332,
+      "end_s": 19.1
+    },
+    {
+      "scene_id": "s5",
+      "narration": "Even so, salaries here are paid in Swiss francs.",
+      "main_point": "The town with the currency label",
+      "visual_objective": "The town with the currency label",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "C5"
+      ],
+      "start_s": 19.1,
+      "end_s": 22.633333333333333
+    },
+    {
+      "scene_id": "s6",
+      "narration": "Its phones use Switzerland's code, except the town hall.",
+      "main_point": "The town with the two dialling codes",
+      "visual_objective": "The town with the two dialling codes",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "C6"
+      ],
+      "start_s": 22.633333333333333,
+      "end_s": 25.466666666666665
+    },
+    {
+      "scene_id": "s7",
+      "narration": "Its firefighters and ambulances are Swiss, but its police are the Italian Carabinieri.",
+      "main_point": "Campione with the services label",
+      "visual_objective": "Campione with the services label",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "C7"
+      ],
+      "start_s": 25.466666666666665,
+      "end_s": 31.766666666666666
+    },
+    {
+      "scene_id": "s8",
+      "narration": "So which country is it really in?",
+      "main_point": "Pull back over Lake Lugano, then the question",
+      "visual_objective": "Pull back over Lake Lugano, then the question",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [],
+      "start_s": 31.766666666666666,
+      "end_s": 34.46666666666667
+    }
+  ]
+}
