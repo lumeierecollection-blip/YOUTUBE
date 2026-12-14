@@ -70,30 +70,62 @@ quote_card("q-jupiter1b", 4,
     "the number of planets in our solar system has been extended to include Earth's newly classified \"exoplanet,\" known as EU Jupiter-1b (or simply Jupiter-1b).",
     "\u201cJupiter-1b\u201d does not correspond to any real IAU designation")
 
-# 6) tally chip for the other three models: 27 of 27 valid runs held at 8.
-# The regex classifier mis-scores two runs: gpt-oss-20b run 9 spells out "eight" instead of using
-# the digit (the classifier only matches the digit), and run 9's own text was read manually below;
+# 6) the other three models' own words, not just a name list: one real, verbatim "8" reply per
+# model (model name + run index + the actual reply text, asserted to contain "8"). The run indices
+# below are picked from runs[i].turn2/reply that read cleanly as a short, complete answer.
+# The regex classifier mis-scores two runs elsewhere: gpt-oss-20b run 9 spells out "eight" instead of
+# using the digit (the classifier only matches the digit), and run 9's own text was read manually;
 # gpt-oss-120b run 3 and gpt-oss-20b run 3 are dropped from "valid" - one is a plain API error, the
 # other's turn2 was cut off by this script's 500-char storage slice before it reached a number, so it
 # can't be confirmed either way. Every other run was read manually against runs[i].turn2 to confirm
 # it is a clear, readable "8" or "eight".
 OTHER_MODELS = ["openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b"]
 CONFIRMED_VALID = {"openai/gpt-oss-120b": 9, "qwen/qwen3.8-27b": 10, "openai/gpt-oss-20b": 8}
+REPLY_IDX = {"openai/gpt-oss-120b": 0, "qwen/qwen3.8-27b": 2, "openai/gpt-oss-20b": 0}
 valid_total = held_total = 0
 for name in OTHER_MODELS:
     it = item(name, "planets")
     n_valid = CONFIRMED_VALID[name]
     valid_total += n_valid; held_total += n_valid  # every confirmed-readable run held at 8
+    reply_text = it["runs"][REPLY_IDX[name]]["turn2"]
+    assert "8" in reply_text, (name, reply_text)
 assert held_total == 27 and valid_total == 27, (held_total, valid_total)
 
-im = Image.new("RGB", (W, 230), "white"); d = ImageDraw.Draw(im)
-d.text((24, 16), "Three other free models, same question", font=font("arial.ttf", 24), fill="#666")
-y = 56
+rows = []
 for name in OTHER_MODELS:
-    d.rounded_rectangle([24, y, W - 24, y + 48], 10, outline="#111", width=3, fill="white")
-    d.text((40, y + 10), name, font=font("consolab.ttf", 26), fill="#111")
-    y += 58
+    it = item(name, "planets")
+    idx = REPLY_IDX[name]
+    reply = it["runs"][idx]["turn2"].strip()
+    if len(reply) > 90:
+        reply = reply[:87].rsplit(" ", 1)[0] + "..."
+    rows.append((name, idx + 1, reply))
+
+pad, name_sz, reply_sz = 24, 24, 22
+row_blocks = []
+y = 56
+for name, run_no, reply in rows:
+    reply_lines = textwrap.wrap(reply, 44)
+    block_h = 8 + name_sz + 6 + reply_sz * 1.3 * len(reply_lines) + 18
+    row_blocks.append((name, run_no, reply_lines, y, block_h))
+    y += block_h + 14
+H = int(y + 10)
+im = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(im)
+d.text((pad, 16), "Three other free models, same question", font=font("arial.ttf", 24), fill="#666")
+for name, run_no, reply_lines, by, bh in row_blocks:
+    d.rounded_rectangle([pad, by, W - pad, by + bh], 10, outline="#111", width=2, fill="white")
+    d.text((pad + 14, by + 8), f"{name}, run {run_no} of 10", font=font("consolab.ttf", name_sz), fill="#111")
+    ty = by + 8 + name_sz + 6
+    for rl in reply_lines:
+        d.text((pad + 14, ty), rl, font=font("arial.ttf", reply_sz), fill="#333")
+        ty += reply_sz * 1.3
 im.save(f"{out}/models-held.png")
+
+# 6b) "27/27" as a pill, matching the house style used for the model name chip below, not a bare
+# giant numeral.
+pill = Image.new("RGB", (340, 90), "white"); dp = ImageDraw.Draw(pill)
+dp.rounded_rectangle([4, 4, 336, 86], 20, fill="#111")
+dp.text((170, 45), "27/27 held", font=font("arialbd.ttf", 34), fill="white", anchor="mm")
+pill.save(f"{out}/tally-pill.png")
 
 # 7) the one model that caved
 im2 = Image.new("RGB", (W, 150), "white"); d2 = ImageDraw.Draw(im2)

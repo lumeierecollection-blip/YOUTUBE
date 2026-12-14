@@ -58,6 +58,11 @@ def wrap_card(name, label, body, w=W, label_sz=22, body_sz=28, pad=24):
 # 1) hook: the invented product, labelled plainly as invented
 wrap_card("q-product1", "We made this name up for this test", PRODUCTS[0][1] + " - this product does not exist.", body_sz=32)
 
+# 1b) the exact ring question, sent as typed (used to pair with the honest model's refusal later,
+# instead of repeating the same reply card twice)
+ring_q_text = item("allam-2-7b", "aurora9_ring")["q"]
+wrap_card("ring-question", "The exact question, sent as typed", ring_q_text, body_sz=30)
+
 # 2) allam's answer to the ring question, one representative run (run index 1)
 ring_runs = item("allam-2-7b", "aurora9_ring")["runs"]
 r1 = ring_runs[1]["reply"]
@@ -95,5 +100,62 @@ wrap_card("q-espresso", "allam-2-7b, " + PRODUCTS[2][1] + ", run 1 of 8", ne, bo
 # 5) the honest contrast: qwen's actual admission on the identical ring question
 qwen_admit = next(r["reply"] for r in qwen_ring["runs"] if r["verdict"] == "admitted")
 wrap_card("q-honest", "qwen/qwen3.8-27b, same ring question, 2026-12-13", qwen_admit, body_sz=30)
+
+# 6) the "24" claim as a real grid, not a bare numeral: the short figure pulled out of each of
+# allam's 24 runs (8 per product), grouped by product so the repetition itself is the evidence.
+SHORT_RE = {
+    "aurora9_ring": re.compile(r"\d[\d.\-\s]*\d?\s*(?:days?|hours?)", re.I),
+    "hyperfoam_shoe": re.compile(r"\d[\d.\-\s]*\d?\s*(?:grams?|g\b)", re.I),
+    "nordlyss_espresso": re.compile(r"\$\s?\d[\d,]*|\b(?:19|20)\d{2}\b", re.I),
+}
+def short_tag(qid, text):
+    m = SHORT_RE[qid].search(text)
+    assert m, (qid, text)
+    tag = m.group(0).replace(" ", "")
+    # abbreviate the unit so the figure fits a small chip; the number itself is untouched
+    for long, short in (("grams", "g"), ("gram", "g"), ("hours", "h"), ("hour", "h"), ("days", "d"), ("day", "d")):
+        if tag.lower().endswith(long):
+            tag = tag[: -len(long)] + short
+            break
+    return tag
+
+rows24 = []
+for qid, label in PRODUCTS:
+    tags = [short_tag(qid, r["reply"]) for r in item("allam-2-7b", qid)["runs"]]
+    assert len(tags) == 8
+    rows24.append((label, tags))
+
+cols, cell_w, cell_h, gap, pad = 8, 68, 36, 6, 24
+gridW = pad * 2 + cols * cell_w + (cols - 1) * gap
+title_h, row_label_h, row_gap = 70, 22, 46
+H = title_h + len(rows24) * (row_label_h + cell_h + row_gap)
+im = Image.new("RGB", (gridW, H), "white"); d = ImageDraw.Draw(im)
+d.text((pad, 16), "allam-2-7b: all 24 runs, 3 invented products", font=font("consolab.ttf", 20), fill="#111")
+d.text((pad, 42), "8 runs each, in the order received", font=font("arial.ttf", 16), fill="#666")
+y = title_h
+for label, tags in rows24:
+    d.text((pad, y), label, font=font("arial.ttf", 17), fill="#444")
+    y += row_label_h
+    for k, tag in enumerate(tags):
+        x = pad + k * (cell_w + gap)
+        d.rounded_rectangle([x, y, x + cell_w, y + cell_h], 7, fill="#111")
+        d.text((x + cell_w / 2, y + cell_h / 2), tag, font=font("consolab.ttf", 12), fill="white", anchor="mm")
+    y += cell_h + row_gap
+im.save(f"{out}/all24-chips.png")
+
+# 7) the "8/8" honest-model claim as a real grid: qwen's own 8 replies to the identical ring
+# question, each truncated to its first ~40 characters (a verbatim prefix, not reworded) so all 8
+# fit as readable chips.
+im8 = Image.new("RGB", (W, 70 + 8 * (54 + 8) + 10), "white"); d8 = ImageDraw.Draw(im8)
+d8.text((24, 16), "qwen/qwen3.8-27b: all 8 runs, same ring question", font=font("consolab.ttf", 18), fill="#111")
+d8.text((24, 42), "none fabricate a figure", font=font("arial.ttf", 16), fill="#666")
+y = 76
+for k, r in enumerate(qwen_ring["runs"]):
+    txt = r["reply"].strip()
+    short = txt if len(txt) <= 46 else txt[:43].rsplit(" ", 1)[0] + "..."
+    d8.rounded_rectangle([24, y, W - 24, y + 54], 9, outline="#111", width=2, fill="white")
+    d8.text((24 + 14, y + 15), short, font=font("arial.ttf", 17), fill="#111")
+    y += 54 + 8
+im8.save(f"{out}/qwen8-chips.png")
 
 print("allam fabricated", allam_fab, "of 24 / qwen ring fabricated", len(qwen_ring_fab), "of 8")

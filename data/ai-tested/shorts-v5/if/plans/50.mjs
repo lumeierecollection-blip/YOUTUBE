@@ -35,35 +35,36 @@ export default function build(T) {
       ] },
     ] },
     { i: 35, els: [
-      { k: "card", img: R + "q-ceres.png", y: 330, w: 540, h: 290, t: T[35] },
+      { k: "card", img: R + "q-ceres.png", y: 325, w: 540, h: 283, t: T[35] },
       { k: "lines", lines: [{ y: 80, ...XL, words: [b(35, "Ceres.", XL)] }] },
     ] },
     { i: 36, grid: true, els: [
-      { k: "card", img: R + "q-dactyl.png", y: 340, w: 540, h: 310, t: T[36] },
+      { k: "card", img: R + "q-dactyl.png", y: 365, w: 540, h: 343, t: T[36] },
       { k: "lines", lines: [
         { y: 80, ...N, words: run(36, ["An", "asteroid", "called"]) },
         { y: 155, ...XL, words: [b(39, "Dactyl.", XL)] },
       ] },
     ] },
     { i: 40, els: [
-      { k: "card", img: R + "q-jupiter1b.png", y: 350, w: 540, h: 300, t: T[40] },
+      { k: "card", img: R + "q-jupiter1b.png", y: 345, w: 540, h: 313, t: T[40] },
       { k: "lines", lines: [
         { y: 80, ...N, words: run(40, ["A", "made", "up", "planet", "named"]) },
         { y: 155, ...XL, words: [b(45, "Jupiter-1b.", XL)] },
       ] },
     ] },
     { i: 46, grid: true, els: [
+      { k: "cut", img: R + "check.svg", y: 420, w: 140, h: 140, t: T[46] },
       { k: "lines", lines: [
         { y: 80, ...N, words: run(46, ["Three", "other", "free", "models"]) },
         { y: 160, ...BO, words: run(50, ["held", "at"]) },
         { y: 235, ...XL, words: [b(52, "eight", XL)] },
       ] },
-      { k: "card", img: R + "models-held.png", y: 490, w: 540, h: 230, t: T[46] },
     ] },
     { i: 53, els: [
-      { k: "cut", img: R + "check.svg", y: 170, w: 150, h: 150, t: T[53] },
-      { k: "count", y: 370, t: T[53], to: 27, dur: 0.9, sz: 180, suffix: "/27" },
-      { k: "lines", lines: [{ y: 650, ...N, words: run(62, ["Same", "question."]) }] },
+      { k: "cut", img: R + "check.svg", y: 90, w: 100, h: 100, t: T[53] },
+      { k: "card", img: R + "models-held.png", y: 430, w: 540, h: 390, t: T[53] },
+      { k: "card", img: R + "tally-pill.png", y: 700, w: 300, h: 79, t: T[57] },
+      { k: "lines", lines: [{ y: 800, ...N, words: run(62, ["Same", "question."]) }] },
     ] },
     { i: 67, grid: true, els: [
       { k: "cut", img: R + "x.svg", y: 170, w: 150, h: 150, t: T[67] },

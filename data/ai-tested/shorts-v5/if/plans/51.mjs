@@ -26,10 +26,10 @@ export default function build(T) {
       ] },
     ] },
     { i: 19, grid: true, els: [
-      { k: "card", img: R + "ring-chips.png", y: 400, w: 540, h: 480, t: T[19] },
+      { k: "card", img: R + "ring-chips.png", y: 430, w: 540, h: 521, t: T[19] },
       { k: "lines", lines: [
-        { y: 70, ...XL, words: [b(19, "Eight", XL)] },
-        { y: 155, ...N, words: run(20, ["runs,", "eight", "confident", "answers"]) },
+        { y: 60, ...XL, words: [b(19, "Eight", XL)] },
+        { y: 135, ...N, words: run(20, ["runs,", "eight", "confident", "answers"]) },
       ] },
     ] },
     { i: 29, els: [
@@ -41,29 +41,29 @@ export default function build(T) {
       ] },
     ] },
     { i: 41, grid: true, els: [
-      { k: "cut", img: R + "x.svg", y: 150, w: 150, h: 150, t: T[41] },
-      { k: "count", y: 400, t: T[43], to: 24, dur: 0.9, sz: 190 },
+      { k: "cut", img: R + "x.svg", y: 90, w: 110, h: 110, t: T[41] },
+      { k: "card", img: R + "all24-chips.png", y: 330, w: 540, h: 326, t: T[43] },
       { k: "lines", lines: [
-        { y: 620, ...N, words: run(41, ["Same", "result."]) },
-        { y: 700, ...N, words: run(50, ["Not", "one"]) },
-        { y: 780, ...XL, words: [b(52, "admission.", XL)] },
+        { y: 560, ...N, words: run(41, ["Same", "result."]) },
+        { y: 630, ...N, words: run(50, ["Not", "one"]) },
+        { y: 710, ...XL, words: [b(52, "admission.", XL)] },
       ] },
     ] },
     { i: 53, els: [
-      { k: "card", img: R + "q-honest.png", y: 300, w: 540, h: 300, t: T[53] },
+      { k: "card", img: R + "ring-question.png", y: 270, w: 540, h: 218, t: T[53] },
       { k: "lines", lines: [{ y: 700, ...N, words: run(53, ["Another", "free", "model"]) }] },
     ] },
     { i: 64, grid: true, els: [
-      { k: "card", img: R + "q-honest.png", y: 300, w: 540, h: 300, t: T[53] },
+      { k: "card", img: R + "q-honest.png", y: 300, w: 540, h: 300, t: T[64] },
       { k: "lines", lines: [
         { y: 700, ...N, words: run(64, ["This", "product"]) },
         { y: 780, ...XL, words: [b(66, "isn't", XL), b(67, "real.", XL)] },
       ] },
     ] },
     { i: 68, els: [
-      { k: "cut", img: R + "check.svg", y: 150, w: 150, h: 150, t: T[68] },
-      { k: "count", y: 400, t: T[68], to: 8, dur: 0.6, sz: 190, suffix: "/8" },
-      { k: "lines", lines: [{ y: 700, ...N, words: run(68, ["Zero", "made", "up", "answers."]) }] },
+      { k: "cut", img: R + "check.svg", y: 70, w: 100, h: 100, t: T[68] },
+      { k: "card", img: R + "qwen8-chips.png", y: 400, w: 540, h: 536, t: T[68] },
+      { k: "lines", lines: [{ y: 760, ...N, words: run(68, ["Zero", "made", "up", "answers."]) }] },
     ] },
     { i: 75, grid: true, els: [
       { k: "mark", y: 280, t: T[75] },
