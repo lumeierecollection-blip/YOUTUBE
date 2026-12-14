@@ -1,0 +1,59 @@
+{
+  "measured_wpm": 178,
+  "voice": "gemini:Rasalgethi",
+  "sentences": [
+    {
+      "text": "You would think a border is one line, but this red patch is Belgium, sitting completely inside the Netherlands, and it is one of twenty-two.",
+      "scene": 0,
+      "claim_ids": [
+        "A1"
+      ]
+    },
+    {
+      "text": "And the blue holes inside them are Dutch again, seven of them.",
+      "scene": 1,
+      "claim_ids": [
+        "A2"
+      ]
+    },
+    {
+      "text": "It goes back to medieval land deals, fixed by a treaty in 1843.",
+      "scene": 2,
+      "claim_ids": [
+        "A3"
+      ]
+    },
+    {
+      "text": "In World War One, refugees sheltered here, out of German reach.",
+      "scene": 3,
+      "claim_ids": [
+        "A4"
+      ]
+    },
+    {
+      "text": "Today the border even runs through some houses in the town.",
+      "scene": 4,
+      "claim_ids": [
+        "A5"
+      ]
+    },
+    {
+      "text": "Which side of the table would you sit on?",
+      "scene": 7,
+      "claim_ids": [],
+      "allow_no_claim": true,
+      "editorial": "question to the viewer, not a factual claim"
+    }
+  ],
+  "words": 81,
+  "estimated_seconds": 31.5,
+  "inside_window": true,
+  "kept": [
+    "hook",
+    "all",
+    "why",
+    "war",
+    "houses",
+    "cta"
+  ]
+}
