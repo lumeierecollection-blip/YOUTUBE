@@ -235,7 +235,12 @@ const QuoteScene: React.FC<{ v: any; dur: number }> = ({ v }) => {
         <OffthreadVideo src={staticFile(clip.file)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
       </AbsoluteFill>
       <div style={{ position: "absolute", inset: 0, background: `linear-gradient(to top, ${shade(theme.black, 80)} 0%, ${shade(theme.black, 40)} 30%, transparent 55%)` }} />
-      <Lower clip={clip} t={t} hold />
+      {(() => {
+        /* a quote clip can join two speakers (clip.parts: [{at, lower_name, lower_sub}]); the label follows whoever is speaking */
+        const parts: any[] = clip.parts || [];
+        const part = [...parts].reverse().find((p) => t >= p.at);
+        return part ? <Lower key={part.at} clip={part} t={t - part.at} hold /> : <Lower clip={clip} t={t} hold />;
+      })()}
       <div style={{ position: "absolute", left: 160, right: 160, bottom: 90, textAlign: "center", fontFamily: sans, fontWeight: 900, fontSize: 74, lineHeight: 1.12, color: theme.white, textShadow: `0 3px 14px ${shade(theme.black, 85)}, 0 0 34px ${shade(theme.black, 70)}` }}>
         {lines.map((ln, i) => (
           <div key={i}>

@@ -50,7 +50,7 @@ for (let k = 0; k < plan.beds.length; k++) {
   const b = plan.beds[k];
   const f = path.join(cache, `${b.track_id}.mp3`);
   await download(b.download_url, f);
-  const gain = rules.bed_lufs_under_voice - b.measured.mean_db;
+  const gain = (b.level_db ?? rules.bed_lufs_under_voice) - b.measured.mean_db;
   const len = b.t1 - b.t0 + xf, at = Math.max(0, b.t0 - xf / 2);
   const idx = inputs.push(f) - 1;
   const loop = b.loops ? "aloop=loop=-1:size=2000000000," : "";

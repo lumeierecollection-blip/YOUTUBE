@@ -101,6 +101,11 @@ for (const [id, c] of Object.entries(props.footage || {})) {
   if (!/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(c.url || "")) fail("FTG", `clip ${id} url is not a YouTube watch url: ${c.url}`);
   if (!c.lower_name || !/(19|20)\d\d/.test(c.lower_sub || "")) fail("FTG", `clip ${id} on-screen label lacks the owner or a dated line`);
   if (!(c.dur > 0 && c.dur <= 8)) fail("FTG", `clip ${id} is ${c.dur} s; the limit is 8 s`);
+  // a quote clip that joins two speakers carries each speaker's own source in parts[]; every part is held to the same rules
+  for (const p of c.parts || []) {
+    if (!p.owner || !/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(p.url || "") || !p.upload_date) fail("FTG", `clip ${id} part at ${p.at} s lacks owner, YouTube url or upload_date`);
+    if (!p.lower_name || !/(19|20)\d\d/.test(p.lower_sub || "")) fail("FTG", `clip ${id} part at ${p.at} s on-screen label lacks a name or a dated line`);
+  }
   const f = path.join(pubDir, c.file);
   if (!fs.existsSync(f)) { fail("FTG", `clip ${id} file missing: ${c.file}`); continue; }
   if (hasFfprobe) {

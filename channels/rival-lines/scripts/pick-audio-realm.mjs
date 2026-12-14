@@ -30,6 +30,8 @@ const bed = {
   attribution: c.attribution, licence_verified_at_source: true,
   measured: { tempo_bpm: m.tempo_bpm_est, arc: m.arc, duration_s: m.duration_s, mean_db: m.mean_db },
   start_in_track_s: 0, loops: m.duration_s < dur, why: pick.why,
+  // optional per-episode bed level (mean dB before the duck); mix-audio.mjs falls back to selection-rules.json when absent
+  ...(pick.bed_lufs_under_voice != null ? { level_db: pick.bed_lufs_under_voice } : {}),
 };
 
 const sfx = [];

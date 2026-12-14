@@ -120,7 +120,7 @@ if (fs.existsSync(fpath)) {
   fs.mkdirSync(path.join(pub, "footage"), { recursive: true });
   for (const c of clips) {
     fs.copyFileSync(path.join(fdir, c.file), path.join(pub, "footage", c.file));
-    footage[c.id] = { file: `ep/footage/${c.file}`, w: c.w, h: c.h, dur: c.dur, audio: !!c.audio, words: c.words, emph: c.emph, owner: c.owner, url: c.url, upload_date: c.upload_date, video_title: c.video_title, lower_name: c.lower_name, lower_sub: c.lower_sub };
+    footage[c.id] = { file: `ep/footage/${c.file}`, w: c.w, h: c.h, dur: c.dur, audio: !!c.audio, words: c.words, emph: c.emph, owner: c.owner, url: c.url, upload_date: c.upload_date, video_title: c.video_title, lower_name: c.lower_name, lower_sub: c.lower_sub, parts: c.parts };
   }
   for (const id of used) if (!footage[id]) throw new Error(`clip ${id} not in footage.json`);
 }

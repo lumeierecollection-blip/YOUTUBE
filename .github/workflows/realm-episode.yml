@@ -6,7 +6,7 @@ name: Rival Lines Realm episodes
 # contains "[upload-realm]" and "upload-ep:<episode folder>" naming the one episode to upload (private only, scripts/upload-private.mjs fixes the privacy status).
 on:
   push:
-    branches: [render/short-26-rewrite]
+    branches: [render/short-26-rewrite, "render/realm-**"]
     paths:
       - '.github/workflows/realm-episode.yml'
       - 'channels/rival-lines/episodes/realm-*/**'

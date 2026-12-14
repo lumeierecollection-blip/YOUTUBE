@@ -1,0 +1,13 @@
+{
+ "note": "A/B pair on the Football Realm 'faces' formula: same photos, same layout, same size; only the two words change, so the test measures the words. Carragher's words are from the Sky Sports clip of 20 Sep 2026 ('can't be in the team', 'nowhere near enough'); Player of the Month is on premierleague.com, 11 Dec 2026.",
+ "variants": [
+  { "id": "a", "kind": "faces",
+    "left": { "img": "carragher2", "word": "DROP HIM", "x": -40, "h": 600, "y": 560 },
+    "right": { "img": "wirtz3", "word": "WRONG", "x": -20, "h": 600, "y": 560 },
+    "size": 112 },
+  { "id": "b", "kind": "faces",
+    "left": { "img": "carragher2", "word": "NOT ENOUGH", "x": -40, "h": 600, "y": 560 },
+    "right": { "img": "wirtz3", "word": "PROVED IT", "x": -20, "h": 600, "y": 560 },
+    "size": 112 }
+ ]
+}
