@@ -123,6 +123,8 @@ jobs:
           mkdir -p "$D/evidence"
           ffmpeg -v error -y -i "$D/short.mp4" -vf "fps=2,scale=270:-1,tile=6x10" "$D/evidence/contact-sheet-2fps.jpg"
           ffprobe -v error -show_format -show_streams "$D/short.mp4" > "$D/evidence/ffprobe.json" || true
-          ffmpeg -v error -y -i "$D/short.mp4" -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null - 2> "$D/evidence/loudness.txt" || true
+          # loudnorm's measured-pass stats print at ffmpeg's default "info" log level - "-v error" (used above) was silencing them,
+          # so loudness.txt came back empty on runs 49165381934 and 49166981570. No -v flag here so the stats actually land in the file.
+          ffmpeg -y -i "$D/short.mp4" -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null - 2> "$D/evidence/loudness.txt" || true
       - uses: actions/upload-artifact@v4
         with: { name: "sxp-evidence-${{ needs.pick.outputs.slug }}", path: "output/sx/${{ needs.pick.outputs.slug }}/evidence", retention-days: 30 }
