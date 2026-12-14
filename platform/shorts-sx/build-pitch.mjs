@@ -70,6 +70,19 @@ for (const sc of matchScenes) {
 shots.sort((a, b) => a.f0 - b.f0);
 console.log(`shots: ${shots.length} placed across ${matchScenes.length} match scene(s); highlights: ${highlights.length}`);
 
+// ---- 3b. hook teaser (orchestrator review of run 49166981570: "the first ~5s are an empty pitch with only the caption: the first
+// frame must already show the hook - e.g. a goal shot dot landing, scoreline drawn on the pitch"). Pulls the match's opening goal's
+// own shot forward to reveal near frame 0 instead of its normal place in the match-1 build; it is the same real shot, so it still
+// has its own real xG/minute/player, and the normal build simply finds it already on screen when it gets there.
+let hookScoreline = null;
+if (S.HOOK_TEASER) {
+  const teaser = shots.find((s) => s.player === S.HOOK_TEASER.player && s.minute === S.HOOK_TEASER.minute);
+  if (!teaser) throw new Error(`HOOK_TEASER ${S.HOOK_TEASER.player} ${S.HOOK_TEASER.minute}' not found in the shot data`);
+  teaser.f0 = frameOf(0.25);
+  shots.sort((a, b) => a.f0 - b.f0);
+  if (S.HOOK_SCORELINE) hookScoreline = { f0: frameOf(0.6), ...S.HOOK_SCORELINE };
+}
+
 // ---- 4. payoff numbers (drawn over the pitch, not a separate text screen - rendered by SXPitch when f >= payoff.f0) ------------------
 const payoffScene = scenes.find((sc) => sc.id === "payoff");
 const totals = (team) => shots.filter((s) => s.team === team).reduce((a, s) => ({ shots: a.shots + 1, xg: a.xg + s.xg, goals: a.goals + (s.outcome === "Goal" ? 1 : 0) }), { shots: 0, xg: 0, goals: 0 });
@@ -81,6 +94,6 @@ const THEMES = JSON.parse(readFileSync(join(ROOT, "config/longform-v2.json"), "u
 const t = THEMES["rival-lines"];
 for (const team of ["Barcelona", "Real Madrid"]) if (!t.teams[team]) throw new Error(`config/longform-v2.json rival-lines.teams is missing "${team}"`);
 
-const props = { words, shots, scenes, highlights, payoff, credit: S.CREDIT || "Data: StatsBomb open data", t, frames };
+const props = { words, shots, scenes, highlights, payoff, hookScoreline, credit: S.CREDIT || "Data: StatsBomb open data", t, frames };
 writeFileSync(join(OUT, "props.json"), JSON.stringify(props));
 console.log(`${slug}: ${words.length} words, ${shots.length} shots, ${scenes.length} scenes, ${frames} frames (${(frames / FPS).toFixed(1)} s)`);

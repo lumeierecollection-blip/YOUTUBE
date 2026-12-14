@@ -16,19 +16,29 @@ export const EDGE_VOICE = "en-GB-RyanNeural";   // Rival Lines' own long-form vo
 // v2 (run 49164172605): v1 measured 32.7s of real narration against the 30s hard cap (edge-tts has no pace control - the per-match xG
 // figures were cut, not just re-worded, to actually shorten what gets spoken; the combined totals, both scorelines and both named
 // scorers are kept, since those are the strongest facts).
-export const SCRIPT = "Barcelona. Real Madrid. Two Clasicos, eleven goals. Camp Nou, twenty ten: five nil. David Villa scored twice. The Bernabeu, two thousand nine: six two. Messi scored twice. Across both matches, Barcelona: eleven goals from five point oh four expected goals. Real Madrid: two goals, from nought point eight. Two matches can't say why. Data: StatsBomb open data.";
+// v3 (owner, 2026-12-14: "the voice starts too late"): v2 opened with "Barcelona. Real Madrid." as two one-word sentences, and the first
+// full sentence landed about 5 s in (audio-listen run 49224880872: first speech 5.53 s). The claim now comes in the first sentence.
+export const SCRIPT = "Barcelona scored eleven goals in two Clasicos from chances worth about five. Camp Nou, twenty ten: five nil, David Villa twice. The Bernabeu, two thousand nine: six two, Messi twice. Across both matches: eleven goals from five point oh four expected goals. Real Madrid: two goals, from nought point eight. Two matches can't say why. Data: StatsBomb open data.";
 export const SOURCES = {
   SB1: { title: "StatsBomb open data, event file 69299 (2010-11-29 Barcelona 5-0 Real Madrid, La Liga 2010/2011, Camp Nou)", url: "https://github.com/statsbomb/open-data/blob/master/data/events/69299.json", retrieved: "2026-12-13" },
   SB2: { title: "StatsBomb open data, event file 69249 (2009-05-02 Real Madrid 2-6 Barcelona, La Liga 2008/2009, Bernabeu)", url: "https://github.com/statsbomb/open-data/blob/master/data/events/69249.json", retrieved: "2026-12-13" },
 };
 // scene anchors: the exact script words that mark where each pitch scene starts (build-pitch.mjs finds these in the aligned transcript,
-// the same anchor mechanism platform/shorts-sx/build.mjs uses for its SHOTS, reused here for scenes instead of cards)
+// the same anchor mechanism platform/shorts-sx/build.mjs uses for its SHOTS, reused here for scenes instead of cards).
+// Camera v2 (orchestrator review of run 49166981570: "most frames show the whole pitch with the action packed in one small corner" -
+// zoom tight on the box in every scene, hook included, instead of the old wide establishing shot (cx 60, zoom 0.92) that left most
+// frames mostly empty grass. Both teams' shots sit between x~65-120 (checked in build-pitch.mjs's own log), so cx~95-98 with zoom
+// ~1.9-2.2 keeps the whole cluster on screen, large.
 export const SCENES = [
-  { id: "hook", at: null, matchId: null, label: "TWO CLASICOS", cx: 60, cy: 40, zoom: 0.92 },
-  { id: "m1", at: "Nou,", matchId: "69299", label: "CAMP NOU · 29 NOV 2010", cx: 92, cy: 38, zoom: 1.18 },
-  { id: "m2", at: "Bernabeu,", matchId: "69249", label: "BERNABEU · 2 MAY 2009", cx: 92, cy: 42, zoom: 1.22 },
-  { id: "payoff", at: "Across", matchId: "combined", label: "BOTH MATCHES COMBINED", cx: 88, cy: 40, zoom: 1.05 },
+  { id: "hook", at: null, matchId: null, label: "TWO CLASICOS", cx: 98, cy: 40, zoom: 1.85 },
+  { id: "m1", at: "Nou,", matchId: "69299", label: "CAMP NOU · 29 NOV 2010", cx: 95, cy: 38, zoom: 2.0 },
+  { id: "m2", at: "Bernabeu,", matchId: "69249", label: "BERNABEU · 2 MAY 2009", cx: 97, cy: 42, zoom: 2.15 },
+  { id: "payoff", at: "Across", matchId: "combined", label: "BOTH MATCHES COMBINED", cx: 96, cy: 40, zoom: 1.9 },
 ];
+// the match 1 opening goal (earliest by minute), used as the hook's teaser dot (orchestrator: "the first frame must already show the
+// hook - e.g. a goal shot dot landing, scoreline drawn on the pitch" instead of an empty pitch under a caption)
+export const HOOK_TEASER = { matchId: "69299", player: "Xavier Hernández Creus", minute: 9 };
+export const HOOK_SCORELINE = { line1: "5-0 · CAMP NOU 2010", line2: "6-2 · BERNABEU 2009" };
 // named-goal anchors: a scorer's name in the script locks that exact shot's reveal frame to the word (others in that scene fill in
 // evenly across the scene window, in minute order, which is the real reveal order either way)
 export const PLAYER_ANCHORS = [
