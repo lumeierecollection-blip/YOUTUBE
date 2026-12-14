@@ -1,7 +1,7 @@
 {
  "duration": 28.3,
- "speech_fraction": 0.584,
- "speech_level_db": 38.6,
+ "speech_fraction": 0.652,
+ "speech_level_db": 38.4,
  "floor_db": -120.0,
  "music_floor_db": -106.0,
  "first_speech_s": 5.53,
@@ -16,61 +16,90 @@
    "music": false
   },
   {
-   "t": 6.33,
+   "t": 6.3,
    "dur": 0.28,
-   "db": 33.5,
-   "low_db": 14.1,
+   "db": 34.5,
+   "low_db": 12.5,
    "centroid": 2306,
    "flatness": 0.0071,
    "music": true
   },
   {
-   "t": 7.43,
-   "dur": 0.21,
-   "db": 25.5,
-   "low_db": 17.6,
-   "centroid": 1994,
-   "flatness": 0.0137,
-   "music": true
-  },
-  {
-   "t": 10.65,
+   "t": 7.42,
    "dur": 0.23,
-   "db": 36.5,
-   "low_db": 16.7,
-   "centroid": 2124,
-   "flatness": 0.009,
+   "db": 29.1,
+   "low_db": 17.8,
+   "centroid": 1759,
+   "flatness": 0.01,
    "music": true
   },
   {
-   "t": 16.0,
-   "dur": 0.72,
-   "db": 36.7,
-   "low_db": 23.2,
-   "centroid": 2807,
-   "flatness": 0.0211,
+   "t": 11.87,
+   "dur": 0.58,
+   "db": 34.6,
+   "low_db": 21.8,
+   "centroid": 2114,
+   "flatness": 0.011,
    "music": true
   },
   {
-   "t": 18.24,
-   "dur": 1.07,
-   "db": 37.2,
-   "low_db": 17.7,
-   "centroid": 3193,
-   "flatness": 0.0312,
+   "t": 14.43,
+   "dur": 0.56,
+   "db": 29.2,
+   "low_db": 17.1,
+   "centroid": 1850,
+   "flatness": 0.0078,
    "music": true
   },
   {
-   "t": 24.17,
-   "dur": 2.9,
-   "db": 33.8,
-   "low_db": 20.3,
-   "centroid": 2171,
-   "flatness": 0.0155,
+   "t": 15.1,
+   "dur": 0.23,
+   "db": 36.8,
+   "low_db": 26.8,
+   "centroid": 1627,
+   "flatness": 0.0041,
+   "music": true
+  },
+  {
+   "t": 16.51,
+   "dur": 0.44,
+   "db": 37.5,
+   "low_db": 21.1,
+   "centroid": 2272,
+   "flatness": 0.0087,
+   "music": true
+  },
+  {
+   "t": 23.45,
+   "dur": 0.16,
+   "db": 33.4,
+   "low_db": 15.5,
+   "centroid": 1772,
+   "flatness": 0.0052,
+   "music": true
+  },
+  {
+   "t": 28.12,
+   "dur": 0.21,
+   "db": 27.9,
+   "low_db": 20.9,
+   "centroid": 3480,
+   "flatness": 0.0413,
    "music": true
   }
  ],
- "music_sections": [],
+ "music_sections": [
+  {
+   "start": 2.8,
+   "end": 28.3,
+   "bed_db": 33.4,
+   "bed_vs_voice_db": -5.0,
+   "music_likely": true,
+   "gaps": 9,
+   "centroid": 1850,
+   "tempo_bpm_approx": 117
+  }
+ ],
  "events": [
   {
    "t": 0.0,
@@ -99,7 +128,7 @@
    "to_db": 9.6,
    "phrase": "Barcelona, Real Madrid,",
    "intensity": "high",
-   "music_section": false
+   "music_section": true
   },
   {
    "t": 7.92,
@@ -111,9 +140,21 @@
    "flatness": 0.0762,
    "low_peak_db": 44.0,
    "isolated": true,
-   "phrase": "Real Madrid, Two Classico's Eleven",
+   "phrase": "Real Madrid, two classicos 11 goals.",
    "intensity": "high",
-   "music_section": false
+   "music_section": true
+  },
+  {
+   "t": 11.61,
+   "dur": 0.05,
+   "kind": "click_like",
+   "over_baseline_db": 17.5,
+   "in_speech": 0.0,
+   "centroid": 2986,
+   "flatness": 0.0415,
+   "phrase": "Trae Alna, Trae Alna, two classico",
+   "intensity": "medium",
+   "music_section": true
   },
   {
    "t": 12.7,
@@ -125,83 +166,35 @@
    "flatness": 0.0197,
    "low_peak_db": 44.1,
    "isolated": true,
-   "phrase": "Trailhead, Five New Classico, David Villar, Viva,",
+   "phrase": "two classico 11 goals.",
    "intensity": "high",
-   "music_section": false
+   "music_section": true
+  },
+  {
+   "t": 14.33,
+   "dur": 0.05,
+   "kind": "click_like",
+   "over_baseline_db": 17.8,
+   "in_speech": 0.0,
+   "centroid": 6285,
+   "flatness": 0.1594,
+   "phrase": "11 goals. Barcelona, Trae",
+   "intensity": "medium",
+   "music_section": true
   },
   {
    "t": 14.63,
    "dur": 0.09,
    "kind": "impact",
    "over_baseline_db": 21.8,
-   "in_speech": 1.0,
+   "in_speech": 0.0,
    "centroid": 1352,
    "flatness": 0.0013,
    "low_peak_db": 43.8,
    "isolated": true,
-   "phrase": "Villar, Viva, Barcelona, Real Madrid,",
+   "phrase": "goals. Barcelona, Trae Alna,",
    "intensity": "high",
-   "music_section": false
-  },
-  {
-   "t": 17.74,
-   "dur": 0.05,
-   "kind": "click_like",
-   "over_baseline_db": 15.2,
-   "in_speech": 0.0,
-   "centroid": 5583,
-   "flatness": 0.0224,
-   "phrase": "New, Dei Villar, Six New, Dei Villar, Six",
-   "intensity": "medium",
-   "music_section": false
-  },
-  {
-   "t": 18.69,
-   "dur": 0.05,
-   "kind": "click_like",
-   "over_baseline_db": 15.7,
-   "in_speech": 0.0,
-   "centroid": 4652,
-   "flatness": 0.1296,
-   "phrase": "Villar, Six New, Dei Villar,",
-   "intensity": "medium",
-   "music_section": false
-  },
-  {
-   "t": 22.96,
-   "dur": 0.05,
-   "kind": "click_like",
-   "over_baseline_db": 17.0,
-   "in_speech": 0.0,
-   "centroid": 4854,
-   "flatness": 0.1663,
-   "phrase": "Villar, Six New, Dei Villar,",
-   "intensity": "medium",
-   "music_section": false
-  },
-  {
-   "t": 24.22,
-   "dur": 0.05,
-   "kind": "click_like",
-   "over_baseline_db": 19.0,
-   "in_speech": 0.0,
-   "centroid": 5508,
-   "flatness": 0.1505,
-   "phrase": "",
-   "intensity": "high",
-   "music_section": false
-  },
-  {
-   "t": 24.78,
-   "dur": 0.05,
-   "kind": "click_like",
-   "over_baseline_db": 17.1,
-   "in_speech": 0.0,
-   "centroid": 3642,
-   "flatness": 0.0511,
-   "phrase": "Six New,",
-   "intensity": "medium",
-   "music_section": false
+   "music_section": true
   }
  ]
 }

@@ -1,0 +1,324 @@
+{
+ "duration": 25.6,
+ "speech_fraction": 0.731,
+ "speech_level_db": 43.6,
+ "floor_db": 10.1,
+ "music_floor_db": 24.1,
+ "first_speech_s": 0.21,
+ "bed": [
+  {
+   "t": 6.01,
+   "dur": 0.63,
+   "db": 29.7,
+   "low_db": 20.2,
+   "centroid": 2596,
+   "flatness": 0.0262,
+   "music": true
+  },
+  {
+   "t": 7.48,
+   "dur": 0.53,
+   "db": 30.9,
+   "low_db": 21.3,
+   "centroid": 3346,
+   "flatness": 0.0431,
+   "music": true
+  },
+  {
+   "t": 8.3,
+   "dur": 0.56,
+   "db": 38.9,
+   "low_db": 18.2,
+   "centroid": 2165,
+   "flatness": 0.009,
+   "music": true
+  },
+  {
+   "t": 9.6,
+   "dur": 0.37,
+   "db": 29.8,
+   "low_db": 18.7,
+   "centroid": 4036,
+   "flatness": 0.1414,
+   "music": true
+  },
+  {
+   "t": 11.2,
+   "dur": 0.19,
+   "db": 43.9,
+   "low_db": 9.3,
+   "centroid": 1282,
+   "flatness": 0.0009,
+   "music": true
+  },
+  {
+   "t": 13.31,
+   "dur": 0.44,
+   "db": 29.0,
+   "low_db": 14.9,
+   "centroid": 3206,
+   "flatness": 0.0672,
+   "music": true
+  },
+  {
+   "t": 14.58,
+   "dur": 0.21,
+   "db": 38.7,
+   "low_db": 28.9,
+   "centroid": 3435,
+   "flatness": 0.082,
+   "music": true
+  },
+  {
+   "t": 18.26,
+   "dur": 0.51,
+   "db": 30.5,
+   "low_db": 28.5,
+   "centroid": 2738,
+   "flatness": 0.0467,
+   "music": true
+  },
+  {
+   "t": 19.05,
+   "dur": 0.19,
+   "db": 43.0,
+   "low_db": 21.5,
+   "centroid": 2387,
+   "flatness": 0.0071,
+   "music": true
+  },
+  {
+   "t": 21.39,
+   "dur": 0.44,
+   "db": 30.9,
+   "low_db": 24.3,
+   "centroid": 1837,
+   "flatness": 0.004,
+   "music": true
+  },
+  {
+   "t": 23.27,
+   "dur": 0.44,
+   "db": 35.4,
+   "low_db": 26.7,
+   "centroid": 1736,
+   "flatness": 0.0039,
+   "music": true
+  },
+  {
+   "t": 25.3,
+   "dur": 0.51,
+   "db": 22.3,
+   "low_db": 18.8,
+   "centroid": 2140,
+   "flatness": 0.0293,
+   "music": false
+  }
+ ],
+ "music_sections": [
+  {
+   "start": 6.0,
+   "end": 25.8,
+   "bed_db": 30.9,
+   "bed_vs_voice_db": -12.7,
+   "music_likely": true,
+   "gaps": 12,
+   "centroid": 2491,
+   "tempo_bpm_approx": 92
+  }
+ ],
+ "events": [
+  {
+   "t": 0.37,
+   "dur": 0.16,
+   "kind": "impact",
+   "over_baseline_db": 25.7,
+   "in_speech": 1.0,
+   "centroid": 1829,
+   "flatness": 0.0082,
+   "low_peak_db": 28.4,
+   "isolated": true,
+   "phrase": "Bar Salona scored 11",
+   "intensity": "high",
+   "music_section": false
+  },
+  {
+   "t": 1.18,
+   "dur": 0.09,
+   "kind": "impact",
+   "over_baseline_db": 19.7,
+   "in_speech": 1.0,
+   "centroid": 2111,
+   "flatness": 0.0256,
+   "low_peak_db": 30.7,
+   "isolated": true,
+   "phrase": "Bar Salona scored 11 goals",
+   "intensity": "high",
+   "music_section": false
+  },
+  {
+   "t": 2.93,
+   "dur": 0.07,
+   "kind": "impact",
+   "over_baseline_db": 16.1,
+   "in_speech": 1.0,
+   "centroid": 1792,
+   "flatness": 0.0041,
+   "low_peak_db": 32.2,
+   "isolated": true,
+   "phrase": "11 goals in two classicos from",
+   "intensity": "medium",
+   "music_section": false
+  },
+  {
+   "t": 7.29,
+   "dur": 0.05,
+   "kind": "click_like",
+   "over_baseline_db": 27.5,
+   "in_speech": 0.0,
+   "centroid": 4165,
+   "flatness": 0.1169,
+   "phrase": "Camp Nou, 2010, 5 -0,",
+   "intensity": "high",
+   "music_section": true
+  },
+  {
+   "t": 8.5,
+   "dur": 0.05,
+   "kind": "click_like",
+   "over_baseline_db": 24.0,
+   "in_speech": 0.0,
+   "centroid": 2929,
+   "flatness": 0.045,
+   "phrase": "5 -0, David via twice.",
+   "intensity": "high",
+   "music_section": true
+  },
+  {
+   "t": 9.59,
+   "dur": 0.05,
+   "kind": "click_like",
+   "over_baseline_db": 23.6,
+   "in_speech": 0.0,
+   "centroid": 6130,
+   "flatness": 0.154,
+   "phrase": "David via twice. The Burn of Ayo 2009,",
+   "intensity": "high",
+   "music_section": true
+  },
+  {
+   "t": 10.98,
+   "dur": 0.09,
+   "kind": "impact",
+   "over_baseline_db": 18.2,
+   "in_speech": 0.6,
+   "centroid": 1105,
+   "flatness": 0.0008,
+   "low_peak_db": 36.5,
+   "isolated": true,
+   "phrase": "The Burn of Ayo 2009, 6 -2,",
+   "intensity": "high",
+   "music_section": true
+  },
+  {
+   "t": 12.59,
+   "dur": 0.09,
+   "kind": "impact",
+   "over_baseline_db": 23.8,
+   "in_speech": 1.0,
+   "centroid": 6166,
+   "flatness": 0.1035,
+   "low_peak_db": 42.7,
+   "isolated": true,
+   "phrase": "6 -2, Messi twice. Across both",
+   "intensity": "high",
+   "music_section": true
+  },
+  {
+   "t": 13.19,
+   "dur": 0.05,
+   "kind": "click_like",
+   "over_baseline_db": 26.2,
+   "in_speech": 0.0,
+   "centroid": 6037,
+   "flatness": 0.176,
+   "phrase": "-2, Messi twice. Across both matches,",
+   "intensity": "high",
+   "music_section": true
+  },
+  {
+   "t": 14.61,
+   "dur": 0.05,
+   "kind": "click_like",
+   "over_baseline_db": 24.6,
+   "in_speech": 0.0,
+   "centroid": 5979,
+   "flatness": 0.1496,
+   "phrase": "Across both matches, 11 goals from",
+   "intensity": "high",
+   "music_section": true
+  },
+  {
+   "t": 18.09,
+   "dur": 0.05,
+   "kind": "click_like",
+   "over_baseline_db": 26.3,
+   "in_speech": 0.0,
+   "centroid": 5290,
+   "flatness": 0.1526,
+   "phrase": ".04 expected goals. Real Madrid,",
+   "intensity": "high",
+   "music_section": true
+  },
+  {
+   "t": 19.09,
+   "dur": 0.05,
+   "kind": "click_like",
+   "over_baseline_db": 21.0,
+   "in_speech": 0.0,
+   "centroid": 4986,
+   "flatness": 0.2263,
+   "phrase": "Real Madrid, 2 goals from 0",
+   "intensity": "high",
+   "music_section": true
+  },
+  {
+   "t": 21.15,
+   "dur": 0.05,
+   "kind": "click_like",
+   "over_baseline_db": 28.7,
+   "in_speech": 0.0,
+   "centroid": 6105,
+   "flatness": 0.2262,
+   "phrase": "from 0 .8. Two matches can't",
+   "intensity": "high",
+   "music_section": true
+  },
+  {
+   "t": 23.43,
+   "dur": 0.05,
+   "kind": "click_like",
+   "over_baseline_db": 25.5,
+   "in_speech": 0.0,
+   "centroid": 2352,
+   "flatness": 0.009,
+   "phrase": "can't say why. Data, stats form open data.",
+   "intensity": "high",
+   "music_section": true
+  },
+  {
+   "t": 25.4,
+   "dur": 0.07,
+   "kind": "abrupt_cut",
+   "over_baseline_db": 29.8,
+   "in_speech": 0.0,
+   "centroid": 1929,
+   "flatness": 0.0082,
+   "from_db": 24.0,
+   "to_db": -5.9,
+   "phrase": "form open data.",
+   "intensity": "high",
+   "music_section": true
+  }
+ ]
+}
