@@ -1,0 +1,70 @@
+name: rl-ref-watch
+
+# Watches each top-performing Rival Lines reference video in full on GitHub (football clips included): contact sheets of the whole video
+# (1 frame per 4 s), cut rate, earshot timeline of the whole soundtrack (github.com/Leonxlnx/earshot, MIT, listening model), full transcript
+# (faster-whisper). Media come from the DRAFT release rl-ref-media (not public; YouTube blocks runner downloads) and are never committed;
+# only the reports are. Triggers on claude/** when reverse-engineering/rl-ref-watch/request.json changes.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["reverse-engineering/rl-ref-watch/request.json"]
+permissions:
+  contents: write
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        vid: [oZaPKaIVIA0, N8PZt_9_adI, pc-_0XaVEDo, J3zO45VdjNA, kCfEvDWkA-Q, muoxrPZzgcA, 1POv-9P51Tc]
+    env: { GH_TOKEN: "${{ github.token }}", VID: "${{ matrix.vid }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: for t in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg imagemagick && break; sleep 15; done
+      - run: pip install -q faster-whisper "av<14" "earshot[listen] @ git+https://github.com/Leonxlnx/earshot"
+      - name: Fetch the video from the draft release
+        run: gh release download rl-ref-media -p "$VID.mp4" -D /tmp/v -R "$GITHUB_REPOSITORY"
+      - name: Watch it
+        run: |
+          D=reverse-engineering/rl-ref-watch/$VID; mkdir -p $D; F=/tmp/v/$VID.mp4
+          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $F)
+          ffmpeg -v error -i $F -vf "fps=1/4,scale=240:-1,drawtext=text='%{pts\:hms}':x=3:y=3:fontsize=13:fontcolor=yellow:box=1:boxcolor=black@0.5" /tmp/t_%04d.png
+          ls /tmp/t_*.png | split -l 120 - /tmp/grp_; i=0; for g in /tmp/grp_*; do montage $(cat $g) -tile 12x -geometry +2+2 -background '#111' $D/sheet-$i.jpg; i=$((i+1)); done
+          ffmpeg -hide_banner -i $F -vf "select='gt(scene,0.30)',showinfo" -an -f null - 2>&1 | grep -o 'pts_time:[0-9.]*' | cut -d: -f2 > $D/cuts.txt || true
+          python -m earshot timeline $F --detail low --json --out $D/earshot.json || echo '{"summary":"earshot failed"}' > $D/earshot.json
+          ffmpeg -v error -y -i $F -ac 1 -ar 16000 /tmp/a.wav
+          python - "$D" "$DUR" <<'PY'
+          import json, sys, statistics as st
+          from faster_whisper import WhisperModel
+          d, dur = sys.argv[1], float(sys.argv[2]); c = [float(x) for x in open(f"{d}/cuts.txt") if x.strip()]
+          b = [0.0] + c + [dur]; shots = [b[i + 1] - b[i] for i in range(len(b) - 1)]
+          segs, _ = WhisperModel("base.en", device="cpu", compute_type="int8").transcribe("/tmp/a.wav", language="en", vad_filter=True, beam_size=1)
+          lines = [f"[{int(s.start // 60)}:{int(s.start % 60):02d}] {s.text.strip()}" for s in segs]; words = sum(len(l.split()) - 1 for l in lines)
+          es = json.load(open(f"{d}/earshot.json")).get("summary", "")
+          rep = [f"# {d.split('/')[-1]}", "", f"Duration {dur/60:.1f} min, watched in full.", "",
+                 f"- Cuts: {len(c)} ({len(c)/(dur/60):.1f}/min); median shot {st.median(shots):.1f} s; longest hold {max(shots):.1f} s",
+                 f"- Speech: {words} words ({words/(dur/60):.0f}/min)", "- Contact sheets: sheet-*.jpg (1 frame per 4 s)", "",
+                 "## Sound (earshot timeline, whole video)", "", es, "", "## Transcript (machine, faster-whisper base.en)", ""] + lines
+          open(f"{d}/REPORT.md", "w").write("\n".join(rep))
+          PY
+          rm -f $D/cuts.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: "watch-${{ matrix.vid }}", path: "reverse-engineering/rl-ref-watch/${{ matrix.vid }}" }
+  commit:
+    needs: watch
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: /tmp/w }
+      - run: |
+          for d in /tmp/w/watch-*; do v=${d##*/watch-}; mkdir -p reverse-engineering/rl-ref-watch/$v; cp -r $d/* reverse-engineering/rl-ref-watch/$v/; done
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reverse-engineering/rl-ref-watch; git diff --cached --quiet && exit 0
+          git commit -m "rl-ref-watch: full-video reports (run ${GITHUB_RUN_ID})"
+          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break || sleep 5; done
