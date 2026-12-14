@@ -17,7 +17,7 @@ export default function build(T) {
         { y: 165, ...N, words: run(2, ["on", "your", "ChatGPT", "plan."]) },
       ] },
       { k: "card", img: R + "panel-light.png", y: 470, w: 400, h: 427, t: T[0] },
-      { k: "lines", lines: [{ y: 820, ...BO, words: run(6, ["Codex", "on", "your", "Claude", "plan."]) }] },
+      { k: "lines", lines: [{ y: 790, ...BO, words: run(6, ["Codex", "on", "your"]) }, { y: 865, ...BO, words: run(9, ["Claude", "plan."]) }] },
     ] },
     { i: 11, els: [
       { k: "card", img: R + "icon-256.png", y: 200, w: 170, h: 170, t: T[11] },
@@ -32,7 +32,7 @@ export default function build(T) {
         { y: 80, ...N, words: run(24, ["Every", "plan", "you", "pay", "for"]) },
         { y: 160, ...BO, words: run(29, ["goes", "into", "one", "pool"]) },
       ] },
-      { k: "card", img: R + "agents-light.png", y: 430, w: 560, h: 338, t: T[29] },
+      { k: "card", img: R + "agents-crop.png", y: 440, w: 500, h: 302, t: T[29] },
       { k: "lines", lines: [
         { y: 720, ...BO, words: run(33, ["and", "every", "agent"]) },
         { y: 800, ...N, words: run(36, ["can", "use", "all", "of", "them."]) },
@@ -40,8 +40,8 @@ export default function build(T) {
     ] },
     { i: 41, els: [
       { k: "lines", lines: [{ y: 120, ...N, words: run(41, ["When", "one", "plan", "runs", "out,"]) }] },
-      { k: "card", img: R + "architecture.svg", y: 420, w: 560, h: 207, t: T[41] },
-      { k: "lines", lines: [{ y: 700, ...BO, words: run(46, ["the", "next", "one", "takes", "over."]) }] },
+      { k: "card", img: R + "architecture.svg", y: 420, w: 600, h: 221, t: T[41] },
+      { k: "lines", lines: [{ y: 690, ...BO, words: run(46, ["the", "next", "one"]) }, { y: 770, ...BO, words: run(49, ["takes", "over."]) }] },
     ] },
     { i: 51, grid: true, els: [
       { k: "lines", lines: [

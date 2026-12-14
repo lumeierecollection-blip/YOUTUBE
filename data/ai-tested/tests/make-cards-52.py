@@ -15,7 +15,7 @@ assert repo["full_name"] == "yetone/magpie" and stars >= 48000 and lic == "MIT",
 im = Image.new("RGB", (580, 250), "white"); d = ImageDraw.Draw(im)
 d.text((26, 20), "github.com  ·  GitHub API, 14 Dec 2026", font=font("arial.ttf", 22), fill="#666")
 d.text((26, 62), repo["full_name"], font=font("arialbd.ttf", 44), fill="#111")
-d.text((26, 128), f"★ {stars:,} stars", font=font("arialbd.ttf", 40), fill="#111")
+d.text((26, 128), f"{stars:,} GitHub stars", font=font("arialbd.ttf", 40), fill="#111")
 d.text((26, 188), f"{lic} licence  ·  open source", font=font("arial.ttf", 28), fill="#333")
 im.save(f"{out}/repo-card.png")
 
