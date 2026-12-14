@@ -1,0 +1,835 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "objective": "Campione filled red on the lake shore; the computed road out drawn through Bissone towards Lanzo",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          8.994856275,
+          45.976008525
+        ],
+        "z": 12.6
+      },
+      "tag": "Under 1 km from Italy, the road goes via Switzerland",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "campione",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.5,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "line",
+          "geo": "campioneRoute",
+          "color": "#FFD23F",
+          "width": 7,
+          "d": 2.6,
+          "t": 0.6,
+          "arrow": true
+        },
+        {
+          "k": "label",
+          "at": [
+            8.96895215,
+            45.972888850000004
+          ],
+          "text": "Campione (Italy)",
+          "kind": "zone",
+          "dy": -40,
+          "t": 0.4
+        },
+        {
+          "k": "label",
+          "at": [
+            8.96666667,
+            45.95
+          ],
+          "text": "Bissone (CH)",
+          "kind": "place",
+          "dy": 36,
+          "t": 1.4
+        },
+        {
+          "k": "label",
+          "at": [
+            9.0207604,
+            45.9791282
+          ],
+          "text": "Lanzo d'Intelvi (Italy)",
+          "kind": "place",
+          "dy": -36,
+          "t": 2.6
+        }
+      ],
+      "from": 0,
+      "to": 289,
+      "start_s": 0,
+      "end_s": 9.633333333333333
+    },
+    {
+      "id": "s2",
+      "kind": "around",
+      "objective": "Close on Campione, Switzerland labelled around it",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          8.96895215,
+          45.978888850000004
+        ],
+        "z": 13.4
+      },
+      "tag": "Surrounded by Ticino",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "campione",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.5,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            8.95695215,
+            45.95488885
+          ],
+          "text": "Switzerland",
+          "kind": "country",
+          "t": 0.5
+        },
+        {
+          "k": "label",
+          "at": [
+            8.98895215,
+            45.95888885
+          ],
+          "text": "Switzerland",
+          "kind": "country",
+          "t": 0.8
+        }
+      ],
+      "from": 289,
+      "to": 371,
+      "start_s": 9.633333333333333,
+      "end_s": 12.366666666666667
+    },
+    {
+      "id": "s3",
+      "kind": "payoff",
+      "objective": "Campione with the 1848 petition as a figure",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          8.96895215,
+          45.978888850000004
+        ],
+        "z": 13.5
+      },
+      "tag": "1848: it asked to join Switzerland",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "campione",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.1
+        }
+      ],
+      "stat": {
+        "color": "#E5484D",
+        "t": 0.5,
+        "rows": [
+          {
+            "value": "1848",
+            "label": "asks to join Switzerland; refused"
+          }
+        ],
+        "source": "Source: Wikipedia, Campione d'Italia"
+      },
+      "from": 371,
+      "to": 570,
+      "start_s": 12.366666666666667,
+      "end_s": 19
+    },
+    {
+      "id": "s4",
+      "kind": "name",
+      "objective": "The town with its name label",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          8.96895215,
+          45.978888850000004
+        ],
+        "z": 13.7
+      },
+      "tag": "1930s: 'd'Italia' added",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "campione",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.35,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            8.96895215,
+            45.972888850000004
+          ],
+          "text": "Campione d'Italia",
+          "kind": "zone",
+          "dy": 0,
+          "t": 0.5
+        }
+      ],
+      "from": 570,
+      "to": 654,
+      "start_s": 19,
+      "end_s": 21.8
+    },
+    {
+      "id": "s5",
+      "kind": "francs",
+      "objective": "The town with the currency label",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          8.96895215,
+          45.978888850000004
+        ],
+        "z": 13.6
+      },
+      "tag": "Paid in Swiss francs",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "campione",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.35,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            8.96895215,
+            45.972888850000004
+          ],
+          "text": "Salaries in Swiss francs",
+          "kind": "zone",
+          "dy": 0,
+          "t": 0.5
+        }
+      ],
+      "from": 654,
+      "to": 755,
+      "start_s": 21.8,
+      "end_s": 25.166666666666668
+    },
+    {
+      "id": "s6",
+      "kind": "phone",
+      "objective": "The town with the two dialling codes",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          8.96895215,
+          45.98088885000001
+        ],
+        "z": 13.4
+      },
+      "tag": "+41, except the town hall: +39",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "campione",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.35,
+          "keep": true,
+          "t": 0.1
+        }
+      ],
+      "stat": {
+        "color": "#E5484D",
+        "t": 0.4,
+        "rows": [
+          {
+            "value": "+41",
+            "label": "the town's phones (Switzerland)"
+          },
+          {
+            "value": "+39",
+            "label": "the town hall (Italy)"
+          }
+        ],
+        "source": "Source: Wikipedia, Campione d'Italia"
+      },
+      "from": 755,
+      "to": 843,
+      "start_s": 25.166666666666668,
+      "end_s": 28.1
+    },
+    {
+      "id": "s7",
+      "kind": "close",
+      "objective": "Pull back over Lake Lugano, then the question",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          8.994856275,
+          45.976008525
+        ],
+        "z": 12
+      },
+      "tag": "Which country is it really in?",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "campione",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.45,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            8.94895215,
+            45.92288885000001
+          ],
+          "text": "Switzerland",
+          "kind": "country",
+          "t": 0.6
+        },
+        {
+          "k": "label",
+          "at": [
+            9.0507604,
+            45.989128199999996
+          ],
+          "text": "Italy",
+          "kind": "country",
+          "t": 0.8
+        }
+      ],
+      "from": 843,
+      "to": 949,
+      "start_s": 28.1,
+      "end_s": 31.633333333333333
+    }
+  ],
+  "captions": [
+    {
+      "text": "This town is in Italy",
+      "from": 0,
+      "to": 59,
+      "words": [
+        {
+          "text": "This",
+          "from": 0
+        },
+        {
+          "text": "town",
+          "from": 17
+        },
+        {
+          "text": "is",
+          "from": 28
+        },
+        {
+          "text": "in",
+          "from": 40
+        },
+        {
+          "text": "Italy",
+          "from": 44
+        }
+      ]
+    },
+    {
+      "text": "and it is less than",
+      "from": 65,
+      "to": 91,
+      "words": [
+        {
+          "text": "and",
+          "from": 65
+        },
+        {
+          "text": "it",
+          "from": 70
+        },
+        {
+          "text": "is",
+          "from": 76
+        },
+        {
+          "text": "less",
+          "from": 78
+        },
+        {
+          "text": "than",
+          "from": 85
+        }
+      ]
+    },
+    {
+      "text": "a kilometre",
+      "from": 91,
+      "to": 107,
+      "words": [
+        {
+          "text": "a",
+          "from": 91
+        },
+        {
+          "text": "kilometre",
+          "from": 92
+        }
+      ]
+    },
+    {
+      "text": "from the rest of Italy",
+      "from": 116,
+      "to": 150,
+      "words": [
+        {
+          "text": "from",
+          "from": 116
+        },
+        {
+          "text": "the",
+          "from": 120
+        },
+        {
+          "text": "rest",
+          "from": 124
+        },
+        {
+          "text": "of",
+          "from": 131
+        },
+        {
+          "text": "Italy",
+          "from": 139
+        }
+      ]
+    },
+    {
+      "text": "but the road there runs",
+      "from": 159,
+      "to": 189,
+      "words": [
+        {
+          "text": "but",
+          "from": 159
+        },
+        {
+          "text": "the",
+          "from": 162
+        },
+        {
+          "text": "road",
+          "from": 164
+        },
+        {
+          "text": "there",
+          "from": 169
+        },
+        {
+          "text": "runs",
+          "from": 176
+        }
+      ]
+    },
+    {
+      "text": "more than fourteen kilometres through",
+      "from": 189,
+      "to": 250,
+      "words": [
+        {
+          "text": "more",
+          "from": 189
+        },
+        {
+          "text": "than",
+          "from": 196
+        },
+        {
+          "text": "fourteen",
+          "from": 199
+        },
+        {
+          "text": "kilometres",
+          "from": 215
+        },
+        {
+          "text": "through",
+          "from": 232
+        }
+      ]
+    },
+    {
+      "text": "Switzerland",
+      "from": 250,
+      "to": 270,
+      "words": [
+        {
+          "text": "Switzerland",
+          "from": 250
+        }
+      ]
+    },
+    {
+      "text": "It is completely surrounded by",
+      "from": 289,
+      "to": 340,
+      "words": [
+        {
+          "text": "It",
+          "from": 289
+        },
+        {
+          "text": "is",
+          "from": 293
+        },
+        {
+          "text": "completely",
+          "from": 296
+        },
+        {
+          "text": "surrounded",
+          "from": 307
+        },
+        {
+          "text": "by",
+          "from": 329
+        }
+      ]
+    },
+    {
+      "text": "Switzerland",
+      "from": 340,
+      "to": 352,
+      "words": [
+        {
+          "text": "Switzerland",
+          "from": 340
+        }
+      ]
+    },
+    {
+      "text": "Back in 1848 it actually",
+      "from": 371,
+      "to": 418,
+      "words": [
+        {
+          "text": "Back",
+          "from": 371
+        },
+        {
+          "text": "in",
+          "from": 376
+        },
+        {
+          "text": "1848",
+          "from": 382
+        },
+        {
+          "text": "it",
+          "from": 401
+        },
+        {
+          "text": "actually",
+          "from": 408
+        }
+      ]
+    },
+    {
+      "text": "asked to join Switzerland",
+      "from": 418,
+      "to": 466,
+      "words": [
+        {
+          "text": "asked",
+          "from": 418
+        },
+        {
+          "text": "to",
+          "from": 428
+        },
+        {
+          "text": "join",
+          "from": 435
+        },
+        {
+          "text": "Switzerland",
+          "from": 445
+        }
+      ]
+    },
+    {
+      "text": "but the Swiss said no",
+      "from": 479,
+      "to": 510,
+      "words": [
+        {
+          "text": "but",
+          "from": 479
+        },
+        {
+          "text": "the",
+          "from": 482
+        },
+        {
+          "text": "Swiss",
+          "from": 487
+        },
+        {
+          "text": "said",
+          "from": 491
+        },
+        {
+          "text": "no",
+          "from": 499
+        }
+      ]
+    },
+    {
+      "text": "because they wanted to stay",
+      "from": 514,
+      "to": 540,
+      "words": [
+        {
+          "text": "because",
+          "from": 514
+        },
+        {
+          "text": "they",
+          "from": 519
+        },
+        {
+          "text": "wanted",
+          "from": 525
+        },
+        {
+          "text": "to",
+          "from": 530
+        },
+        {
+          "text": "stay",
+          "from": 533
+        }
+      ]
+    },
+    {
+      "text": "neutral",
+      "from": 540,
+      "to": 551,
+      "words": [
+        {
+          "text": "neutral",
+          "from": 540
+        }
+      ]
+    },
+    {
+      "text": "Mussolini added d'Italia",
+      "from": 570,
+      "to": 607,
+      "words": [
+        {
+          "text": "Mussolini",
+          "from": 570
+        },
+        {
+          "text": "added",
+          "from": 580
+        },
+        {
+          "text": "d'Italia",
+          "from": 593
+        }
+      ]
+    },
+    {
+      "text": "to its name",
+      "from": 615,
+      "to": 640,
+      "words": [
+        {
+          "text": "to",
+          "from": 615
+        },
+        {
+          "text": "its",
+          "from": 626
+        },
+        {
+          "text": "name",
+          "from": 631
+        }
+      ]
+    },
+    {
+      "text": "Even so salaries here are",
+      "from": 654,
+      "to": 701,
+      "words": [
+        {
+          "text": "Even",
+          "from": 654
+        },
+        {
+          "text": "so",
+          "from": 662
+        },
+        {
+          "text": "salaries",
+          "from": 675
+        },
+        {
+          "text": "here",
+          "from": 684
+        },
+        {
+          "text": "are",
+          "from": 695
+        }
+      ]
+    },
+    {
+      "text": "paid in Swiss francs",
+      "from": 701,
+      "to": 749,
+      "words": [
+        {
+          "text": "paid",
+          "from": 701
+        },
+        {
+          "text": "in",
+          "from": 708
+        },
+        {
+          "text": "Swiss",
+          "from": 714
+        },
+        {
+          "text": "francs",
+          "from": 722
+        }
+      ]
+    },
+    {
+      "text": "Its phones use Switzerland's code",
+      "from": 755,
+      "to": 806,
+      "words": [
+        {
+          "text": "Its",
+          "from": 755
+        },
+        {
+          "text": "phones",
+          "from": 757
+        },
+        {
+          "text": "use",
+          "from": 767
+        },
+        {
+          "text": "Switzerland's",
+          "from": 775
+        },
+        {
+          "text": "code",
+          "from": 795
+        }
+      ]
+    },
+    {
+      "text": "except the town hall",
+      "from": 815,
+      "to": 843,
+      "words": [
+        {
+          "text": "except",
+          "from": 815
+        },
+        {
+          "text": "the",
+          "from": 824
+        },
+        {
+          "text": "town",
+          "from": 832
+        },
+        {
+          "text": "hall",
+          "from": 836
+        }
+      ]
+    },
+    {
+      "text": "So which country is it",
+      "from": 843,
+      "to": 894,
+      "words": [
+        {
+          "text": "So",
+          "from": 843
+        },
+        {
+          "text": "which",
+          "from": 866
+        },
+        {
+          "text": "country",
+          "from": 872
+        },
+        {
+          "text": "is",
+          "from": 882
+        },
+        {
+          "text": "it",
+          "from": 891
+        }
+      ]
+    },
+    {
+      "text": "really in",
+      "from": 894,
+      "to": 920,
+      "words": [
+        {
+          "text": "really",
+          "from": 894
+        },
+        {
+          "text": "in",
+          "from": 905
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 949,
+  "duration_s": 31.633333333333333
+}
