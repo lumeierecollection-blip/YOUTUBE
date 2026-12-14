@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-14T21:23:20.403Z",
+  "rebuilt_at": "2026-12-14T21:23:27.016Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -118,9 +118,9 @@
     {
       "key": "hidden-past",
       "agent": "agent-hidden-past",
-      "stage": "awaiting_approval",
+      "stage": "finished",
       "status": "ok",
-      "at": "2026-12-14T21:23:19.957Z",
+      "at": "2026-12-14T21:23:26.520Z",
       "branch": "preview/hidden-past-jungholz",
       "commit": "7db2a963",
       "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/49390021232#artifacts)",
@@ -131,7 +131,7 @@
       "plan": "[scene-plan.json](hidden-past/run-49390021232-1/scene-plan.json)",
       "qa": "[qa-report.json](hidden-past/run-49390021232-1/qa-report.json)",
       "blocker": "",
-      "lastOk": "2026-12-14T21:23:19.957Z",
+      "lastOk": "2026-12-14T21:23:26.520Z",
       "run": "run-49390021232-1"
     },
     {
