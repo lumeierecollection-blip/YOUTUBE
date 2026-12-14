@@ -28,6 +28,7 @@ const ATT = JSON.parse(readFileSync(join(ROOT, "src/skills/remotion-render/publi
 const PH = (id) => `lf2/court-and-spotlight/${id}.jpg`, CR = (id) => ATT[id].credit_line;
 const fp = (id) => `lf2/footage/lc13-${id}.mp4`;
 const W = (w, dt = 0, n) => ({ $w: w, dt, ...(n ? { n } : {}) });
+const DOJV = { credit: "U.S. Department of Justice, 23 May 2024 · public domain" };   // lc13-doj-*.mp4, see public/lf2/footage/lc13-doj-CREDITS.md
 const BUG = "Primary sources: SEC filing · court docket · NY Attorney General";
 const ILLUS = "Footage: Pixabay Content License · illustrative";
 
@@ -60,7 +61,7 @@ const cut = (w, pic, dur = 1.8, extra = {}) => pic.startsWith("lc-")
   : { f: w, dur, video: fp(pic), ss: 0.4, zoom: [1.0, 1.12], credit: ILLUS, ...extra };
 const shot = (at, pic, caption, extra = {}) => pic.startsWith("lc-")
   ? { at, image: PH(pic), credit: CR(pic), zoom: [1.03, 1.14], caption, ...extra }
-  : { at, video: fp(pic), ss: 0.3, zoom: [1.0, 1.12], caption, ...extra };   // no fallback picture: a missing clip is dropped (the vision gate would judge a fallback photo against this narration)
+  : { at, video: fp(pic), ss: 0.3, zoom: [1.0, 1.12], caption, credit: ILLUS, ...extra };   // no fallback picture: a missing clip is dropped (the vision gate would judge a fallback photo against this narration)
 const plate = (pic, o = 0.4) => pic.startsWith("lc-") ? { image: PH(pic), opacity: o } : { video: fp(pic), ss: 0.5, opacity: o };
 const RULE = [{ date: "MAY 2024", text: "Complaint" }, { date: "9 MAR 2026", text: "Term sheet" }, { date: "15 APR 2026", text: "Verdict" }, { date: "30 SEP 2026", text: "Filing" }];
 
@@ -68,14 +69,14 @@ const RULE = [{ date: "MAY 2024", text: "Complaint" }, { date: "9 MAR 2026", tex
 const H1 = { id: "H1", part: "cold open", src: ["N", "Q"], frames: [20, 120, 260],
   vo: "This is Live Nation, the company behind Ticketmaster. In April 2026, a federal jury found that Ticketmaster unlawfully maintains a monopoly over ticketing at major concert venues. And the government's own lawsuit had asked for Ticketmaster to be sold off.",
   scene: { type: "reel", status: "finding", bug: BUG, shots: [
-    shot(0, "crowd", "LIVE NATION"),
-    shot(W("Ticketmaster", -0.1), "stage", "TICKETMASTER"),
-    shot(W("April", -0.1), "lc-pineknob-night", "APRIL 2026"),
-    shot(W("jury", -0.1), "court", "A FEDERAL JURY"),
+    shot(0, "lc-ln-logo", ""),   // Moon device: the subject's logo on a dark textured plate (BlackRock 0:00-0:30)
+    shot(W("Ticketmaster", -0.1), "lc-tm-logo", ""),
+    shot(W("April", -0.1), "lc-sdny-court", "APRIL 2026"),
+    shot(W("jury", -0.1), "lc-sdny-seal", "A FEDERAL JURY"),
     shot(W("unlawfully", -0.1), "gavel", "UNLAWFUL MONOPOLY"),
     shot(W("major", -0.1), "hands", "MAJOR CONCERT VENUES"),
-    shot(W("government's", -0.1), "capitol", "THE GOVERNMENT'S OWN LAWSUIT"),   // was the DOJ photo: run 49223414747's vision gate judged it unfitting for this line
-    shot(W("sold", -0.2), "phone", "SELL OFF TICKETMASTER")] } };
+    shot(W("government's", -0.1), "doj-garland", "THE GOVERNMENT'S OWN LAWSUIT", DOJV),   // the real DOJ announcement, May 2024 (public domain)   // was the DOJ photo: run 49223414747's vision gate judged it unfitting for this line
+    shot(W("sold", -0.2), "lc-tm-ticket", "SELL OFF TICKETMASTER")] } };
 
 const H2 = { id: "H2", part: "cold open", src: ["D", "Q"], frames: [40, 200, 380],
   vo: "But a week into that trial, the United States had already signed a deal with the company. The divestiture in that deal is not Ticketmaster. It is thirteen concert venues, along with a settlement fund of two hundred and eighty million dollars.",
@@ -86,7 +87,7 @@ const H2 = { id: "H2", part: "cold open", src: ["D", "Q"], frames: [40, 200, 380
       { f: W("fund", 0.3), mv: 40, x: 0, y: 120, z: 0.7, e: "eio" }],
     nodes: [
       { id: "us", x: -760, y: -300, w: 640, h: 380, tone: "mark", at: W("United", -0.2), img: PH("lc-doj"), credit: CR("lc-doj"), tag: "THE UNITED STATES", label: "DEPT. OF JUSTICE", size: 54 },
-      { id: "ln", x: 60, y: -300, w: 620, h: 250, tone: "red", at: W("company", -0.3), tag: "THE COMPANY", label: "LIVE NATION", sub: "and Ticketmaster" },
+      { id: "ln", x: 60, y: -300, w: 620, h: 380, tone: "red", at: W("company", -0.3), img: PH("lc-ln-logo"), credit: CR("lc-ln-logo"), tag: "THE COMPANY", label: "LIVE NATION", sub: "and Ticketmaster" },
       { id: "no", x: 820, y: -300, w: 560, h: 250, tone: "red", at: W("not", -0.1), tag: "DIVESTED", label: "NOT TICKETMASTER", size: 58 },
       { id: "v1", x: -640, y: 260, w: 600, h: 400, tone: "mark", at: W("thirteen", -0.1), img: PH("lc-pineknob-night"), credit: CR("lc-pineknob-night"), tag: "APPENDIX A", label: "PINE KNOB MUSIC THEATRE", size: 40, sub: "Clarkston, Michigan" },
       { id: "v2", x: 0, y: 260, w: 600, h: 400, tone: "mark", at: W("thirteen", 0.25), img: PH("lc-cwm-pavilion"), credit: CR("lc-cwm-pavilion"), tag: "APPENDIX A", label: "CYNTHIA WOODS MITCHELL PAVILION", size: 34, sub: "Woodlands, Texas" },
@@ -101,12 +102,12 @@ const H3 = { id: "H3", part: "cold open", src: ["N", "Q"], frames: [40, 220, 420
   vo: "Thirty-four attorneys general rejected that deal and went on to a verdict. By the end of this, you'll know what the government signed, what the jury found, and why the company has now recorded four hundred and fifty million dollars as its best estimate of the loss.",
   scene: { type: "reel", status: "official", bug: BUG, shots: [
     shot(0, "hands", "34 ATTORNEYS GENERAL"),
-    shot(W("rejected", -0.1), "press", "REJECTED THE DEAL"),
-    shot(W("verdict", -0.1), "court", "WENT ON TO A VERDICT"),
-    shot(W("signed", -0.2), "sign", "WHAT THE GOVERNMENT SIGNED"),
-    shot(W("found", -0.2), "scales", "WHAT THE JURY FOUND"),
+    shot(W("rejected", -0.1), "lc-letitia-james", "REJECTED THE DEAL"),
+    shot(W("verdict", -0.1), "lc-sdny-court", "WENT ON TO A VERDICT"),
+    shot(W("signed", -0.2), "lc-doj-seal", "WHAT THE GOVERNMENT SIGNED"),
+    shot(W("found", -0.2), "lc-sdny-seal", "WHAT THE JURY FOUND"),
     shot(W("four", -0.1), "money", "$450 MILLION"),
-    shot(W("best", -0.2), "stocks", "THE COMPANY'S OWN ESTIMATE")] } };
+    shot(W("best", -0.2), "lc-ln-hq", "THE COMPANY'S OWN ESTIMATE")] } };
 
 // ---------- the body: BASE beats L02-L21, narration unchanged, scenes rebuilt
 const byId = Object.fromEntries(BASE.beats.map((b) => [b.id, b]));
@@ -134,7 +135,7 @@ const S = {
   L03: { type: "chapter", status: "official", bug: BUG, kicker: "THE LAST CLAUSE", plate: plate("docs", 0.4),
     words: [{ text: "MAY", at: 4 }, { text: "2024", at: W("2024", -0.1) }], rule: RULE, playhead: 0 },
   L04: src("L04", [W("twenty-nine", -0.2), W("Ten", -0.1), W("divestiture", -0.2)],
-    [cut(W("Department", -0.1), "lc-doj", 1.8, { label: "U.S. DEPARTMENT OF JUSTICE, WASHINGTON" }), cut(W("York", -0.3), "nyc", 1.6), cut(W("relief", -0.2), "docs", 1.6)]),
+    [cut(W("Department", -0.1), "doj-garland", 2.0, { ...DOJV, label: "ANNOUNCING THE LAWSUIT · 23 MAY 2024" }), cut(W("York", -0.3), "doj-wide", 1.6, DOJV), cut(W("relief", -0.2), "doj-kanter", 1.8, DOJV)]),
   L06: { type: "chapter", status: "official", bug: BUG, kicker: "THE LAST CLAUSE", plate: plate("sign", 0.4),
     words: [{ text: "9 MARCH", at: 4 }, { text: "2026", at: W("2026", -0.1) }], rule: RULE, playhead: 1 },
   L07: src("L07", [W("constitutes", -0.2), W("final", -0.3)],
@@ -159,8 +160,8 @@ const S = {
     [cut(W("filing", -0.1), "typing", 1.5), cut(W("weeks", -0.2), "capitol", 1.5), cut(W("judge", -0.1), "court", 1.4)]),
   L13: { type: "chapter", status: "finding", bug: BUG, kicker: "THE LAST CLAUSE", plate: plate("court", 0.4),
     words: [{ text: "15 APRIL", at: 4 }, { text: "2026", at: W("2026", -0.1) }], rule: RULE, playhead: 2 },
-  L14: src("L14", [W("release", -0.2), W("five-week", -0.2)], [cut(W("coalition", 0.1), "nyc", 1.6)]),
-  L15: { ...byId.L15.scene, cutaways: [cut(W("Department", -0.1), "capitol", 1.5), cut(W("rejected", -0.1), "crowd", 1.5), cut(W("describes", -0.1), "amph", 1.4)] },
+  L14: src("L14", [W("release", -0.2), W("five-week", -0.2)], [cut(W("coalition", 0.1), "lc-letitia-james", 1.8)]),
+  L15: { ...byId.L15.scene, cutaways: [cut(W("Department", -0.1), "capitol", 1.5), cut(W("rejected", -0.1), "lc-letitia-james", 1.5), cut(W("describes", -0.1), "amph", 1.4)] },
   L16: { type: "world", status: "official", bug: "Source: New York Attorney General, 15 April 2026", plate: plate("nyc", 0.3),
     cam: [{ x: 0, y: 0, z: 0.9 }, { f: W("national", 0.3), mv: 160, x: -100, y: 40, z: 1.04, e: "eio" }],
     nodes: [
@@ -177,7 +178,7 @@ const S = {
     window: { x: 640, y: 40, w: 560, h: 620, video: fp("money"), ss: 3.5, at: W("four", 0.4), fillAt: 999999 },
     chip: { text: "ILLUSTRATIVE FOOTAGE", from: W("four", 0.6) },
     // run 49224323999: this beat and the next held 28 s with no cut (4:30-4:58); three cue-timed cutaways break it
-    cutaways: [cut(W("recognised", -0.1), "stocks", 1.4), cut(W("estimate", -0.1), "money", 1.3), cut(W("damages", -0.1), "court", 1.4)] },
+    cutaways: [cut(W("recognised", -0.1), "lc-ln-hq", 1.4), cut(W("estimate", -0.1), "money", 1.3), cut(W("damages", -0.1), "court", 1.4)] },
   L20: { type: "world", status: "allegation", bug: "Sources: Live Nation Form 10-Q, note 6 · FTC complaint (allegations)", credits: "inline", plate: plate("lc-ftc", 0.22),
     cam: [{ x: -300, y: -120, z: 0.95 }, { f: W("sued", 0.3), mv: 40, x: 120, y: -60, z: 0.92, e: "eio" }, { f: W("denied", -0.4), mv: 60, x: 0, y: 160, z: 0.82, e: "eio" }],
     nodes: [
@@ -190,7 +191,7 @@ const S = {
       { a: "ftc", b: "ln", sa: "r", sb: "l", at: W("sued", 0.1), dur: 18, tone: "red", label: "ALLEGES" },
       { a: "st", b: "ln", sa: "r", sb: "l", at: W("sued", 0.3), dur: 18, tone: "red" },
       { a: "ln", b: "cl", sa: "b", sb: "t", at: W("allege", 0.1), dur: 18, tone: "red", label: "ALLEGED" }],
-    cutaways: [cut(W("checkout", -0.1), "checkout", 1.6)] },
+    cutaways: [cut(W("Commission", -0.1), "lc-ftc-seal", 1.4), cut(W("checkout", -0.1), "checkout", 1.6)] },
 };
 
 // L05: the dated sequence, six boxes the camera travels along, on a plate
