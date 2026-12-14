@@ -52,14 +52,15 @@ export default async function satShortPreview({ key, runId, tools, story }) {
   const sources = Object.values(S.sources).map((s) => ({ source_id: s.id, url: s.url, published: "2026-12-04" }));
 
   // 2. Script: wording and optional lines that land inside 25 to 40 seconds at this voice's measured pace.
-  const cal = await narrate({ text: CALIBRATION, edgeVoice: channel.voice.tts, outDir: tools.outDir, name: "calibration", style: STYLE });
+  const style = S.voiceStyle || STYLE;   // per-story voice (RealLifeLore-paced stories set their own; see sat-stories.mjs)
+  const cal = await narrate({ text: CALIBRATION, edgeVoice: channel.voice.tts, outDir: tools.outDir, name: "calibration", style });
   const fitFor = (wpm) => { const fit = fitScript({ slots: S.slots, wpm, targetSeconds: 31.5, minSeconds: 27, maxSeconds: 34 }); return { fit, ...compactScenes({ scenes: S.scenes, sentences: fit.sentences }) }; };
   const first = fitFor(cal.wpm * 0.88);
   tools.write("script-fit.json", { measured_wpm: cal.wpm, voice: cal.engine, ...first.fit });
   console.log(`script fit: ${cal.wpm} wpm -> ${first.fit.words} words, about ${first.fit.estimated_seconds}s, ${first.sentences.length} beats`);
 
   const makeProps = async () => ({ geo: GEO_PROPS, credit: CREDIT, sourceTag: S.sourceTag, locator: S.locator, palette: PALETTE });
-  const spec = { topic: S.topic, claims, sources, sentences: first.sentences, scenes: first.scenes, compositionId: "HiddenPastSatShort", music: SOUND.music, sfxFor: SOUND.sfxFor, edgeVoice: channel.voice.tts, style: STYLE, metadata: { ...S.meta }, minSeconds: 25, maxSeconds: 35, refit: (wpm) => { const x = fitFor(wpm * 0.98); return { sentences: x.sentences, scenes: x.scenes }; }, makeProps };
+  const spec = { topic: S.topic, claims, sources, sentences: first.sentences, scenes: first.scenes, compositionId: "HiddenPastSatShort", music: SOUND.music, sfxFor: SOUND.sfxFor, edgeVoice: channel.voice.tts, style, metadata: { ...S.meta }, minSeconds: 25, maxSeconds: 35, refit: (wpm) => { const x = fitFor(wpm * 0.98); return { sentences: x.sentences, scenes: x.scenes }; }, makeProps };
   const result = await runFixedShort({ key, runId, tools, spec });
 
   // The voice track is about -19 LUFS; a Short should sit near -14. Two-pass loudnorm on the audio only, video stream copied.
