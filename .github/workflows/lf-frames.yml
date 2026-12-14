@@ -1,0 +1,48 @@
+name: lf-frames
+
+# Evidence for a finished long-form (or any MP4 in a run artifact), computed on GitHub: contact sheet (1 frame per N s), cut rate from
+# ffmpeg scene changes, the longest stretch with no scene change, loudness, silences. Numbers sit next to the Moon reference numbers in
+# docs/moon-study/SOUND-AND-MOTION-REPORT.md (median shot 1.6-3.5 s, -10 to -17 LUFS, almost no silence). Read-only; no upload.
+# Triggers only on claude/** when the request file changes: inert on main.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["reverse-engineering/lf-frames/request.json"]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  frames:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: for t in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg imagemagick && break; sleep 15; done
+      - name: Evidence per file
+        run: |
+          jq -c '.files[]' reverse-engineering/lf-frames/request.json | while read -r f; do
+            id=$(echo "$f" | jq -r .id); every=$(echo "$f" | jq -r '.every // 10'); D=reverse-engineering/lf-frames/$id; mkdir -p $D /tmp/$id
+            gh run download "$(echo "$f" | jq -r .run)" -n "$(echo "$f" | jq -r .artifact)" -D /tmp/$id/dl
+            F=$(find /tmp/$id/dl -name "$(echo "$f" | jq -r .file)" | head -1)
+            dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$F")
+            ffmpeg -v error -i "$F" -vf "fps=1/$every,scale=320:-1,drawtext=text='%{pts\:hms}':x=6:y=6:fontsize=16:fontcolor=white:box=1:boxcolor=black@0.6" /tmp/$id/t_%04d.png
+            montage /tmp/$id/t_*.png -tile 6x -geometry +3+3 -background '#222' $D/contact-sheet.jpg
+            ffmpeg -hide_banner -i "$F" -vf "select='gt(scene,0.30)',showinfo" -an -f null - 2>&1 | grep -o 'pts_time:[0-9.]*' | cut -d: -f2 > $D/cuts.txt || true
+            ffmpeg -hide_banner -nostats -i "$F" -af ebur128 -f null - 2>&1 | grep -A8 Summary > $D/loudness.txt || true
+            ffmpeg -hide_banner -nostats -i "$F" -af silencedetect=noise=-45dB:d=0.25 -f null - 2>&1 | grep -c silence_end > $D/silences.txt || true
+            python3 - "$D" "$dur" <<'PY'
+          import sys, statistics as st
+          d, dur = sys.argv[1], float(sys.argv[2]); c = [float(x) for x in open(f"{d}/cuts.txt") if x.strip()]
+          b = [0.0] + c + [dur]; shots = [b[i + 1] - b[i] for i in range(len(b) - 1)]; L = max(range(len(shots)), key=lambda i: shots[i])
+          out = f"duration {dur:.1f} s; cuts {len(c)} ({len(c) / (dur / 60):.1f}/min); median shot {st.median(shots):.1f} s; longest hold {shots[L]:.1f} s at {b[L]:.1f} s; silences {open(f'{d}/silences.txt').read().strip()}"
+          open(f"{d}/SUMMARY.txt", "w").write(out + "\n"); print(out)
+          PY
+            echo "### $id" >> $GITHUB_STEP_SUMMARY; cat $D/SUMMARY.txt >> $GITHUB_STEP_SUMMARY
+          done
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reverse-engineering/lf-frames; git diff --cached --quiet && exit 0
+          git commit -qm "lf-frames: evidence (run ${GITHUB_RUN_ID})"
+          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break || sleep 5; done
