@@ -1,0 +1,83 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-49390095272-1",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "You would think a border is one line, but this red patch is Belgium, sitting completely inside the Netherlands, and it is one of twenty-two.",
+      "main_point": "Close on the largest Belgian exclave: red Belgium with blue Dutch holes inside it",
+      "visual_objective": "Close on the largest Belgian exclave: red Belgium with blue Dutch holes inside it",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "A1"
+      ],
+      "start_s": 0,
+      "end_s": 9.433333333333334
+    },
+    {
+      "scene_id": "s2",
+      "narration": "And the blue holes inside them are Dutch again, seven of them.",
+      "main_point": "Pull out to all 22 Belgian exclaves around Baarle",
+      "visual_objective": "Pull out to all 22 Belgian exclaves around Baarle",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "A2"
+      ],
+      "start_s": 9.433333333333334,
+      "end_s": 13.133333333333333
+    },
+    {
+      "scene_id": "s3",
+      "narration": "It goes back to medieval land deals, fixed by a treaty in 1843.",
+      "main_point": "The town centre with the treaty year",
+      "visual_objective": "The town centre with the treaty year",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "A3"
+      ],
+      "start_s": 13.133333333333333,
+      "end_s": 17.166666666666668
+    },
+    {
+      "scene_id": "s4",
+      "narration": "In World War One, refugees sheltered here, out of German reach.",
+      "main_point": "Wide view of the exclaves with the First World War tag",
+      "visual_objective": "Wide view of the exclaves with the First World War tag",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "A4"
+      ],
+      "start_s": 17.166666666666668,
+      "end_s": 21.066666666666666
+    },
+    {
+      "scene_id": "s5",
+      "narration": "Today the border even runs through some houses in the town.",
+      "main_point": "Tight on the town centre where the border crosses buildings",
+      "visual_objective": "Tight on the town centre where the border crosses buildings",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "A5"
+      ],
+      "start_s": 21.066666666666666,
+      "end_s": 24.533333333333335
+    },
+    {
+      "scene_id": "s6",
+      "narration": "Which side of the table would you sit on?",
+      "main_point": "Pull back to the whole patchwork, then the question",
+      "visual_objective": "Pull back to the whole patchwork, then the question",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [],
+      "start_s": 24.533333333333335,
+      "end_s": 27.366666666666667
+    }
+  ]
+}
