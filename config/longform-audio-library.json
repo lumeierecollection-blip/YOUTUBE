@@ -1162,6 +1162,30 @@
     "verdict": "SOFT BED"
    },
    "status": "downloaded via Wikimedia Commons API, licence checked by platform/production/commons.mjs; NOT auditioned by ear"
+  },
+  {
+   "slot": "MUSIC_DARK_DOC",
+   "kind": "music",
+   "title": "Status Quo",
+   "creator": "recyclesound",
+   "license": "by 3.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0/",
+   "source_provider": "jamendo",
+   "source_page": "https://www.jamendo.com/track/1531755",
+   "download_url": "https://prod-1.storage.jamendo.com/?trackid=1531755&format=mp32",
+   "channels": [
+    "court-and-spotlight"
+   ],
+   "intended_use": "dark driving bed for The Last Clause, chosen by earshot rank against Moon's measured soundtrack (2026-12-14)",
+   "attribution": "\"Status Quo\" by recyclesound is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+   "commercial_use": "yes (licence permits)",
+   "editing": "yes (licence permits adaptation)",
+   "auditioned_by_ear": false,
+   "status": "downloaded, licence verified at source 2026-11-28 (channels/rival-lines/audio/tracks_manual.json)",
+   "measured": {
+    "integrated_lufs": -15.0
+   },
+   "file": "platform/longform/v2/audio/music/MUSIC_DARK_DOC.mp3"
   }
  ],
  "measured_on": "2026-11-13"

@@ -168,6 +168,20 @@ for (const rule of CUE.rules[ch] || []) {
     if (rule.first) break;
   }
 }
+// Scene-driven effects (ep.sceneSfx, 2026-12-14): a whoosh on each reel shot change and cutaway, an impact when a dollar figure lands, paper when a
+// document beat opens, a shutter on a photo cutaway. Files are rendered by earshot (github.com/Leonxlnx/earshot, MIT; every sound is generated, no third-party
+// audio). Spacing: at least 0.9 s between effects. Check after rendering with `earshot timeline <video> --cues <sfx events>`.
+if (ep.sceneSfx) {
+  const num = (v) => (typeof v === "number" ? v : null), add = (asset, i, fr, why, rel = -16) => { const f = num(fr); if (f === null) return; events.push({ asset, at: starts[i] + f / 30, rel, why, beat: beats[i].id }); };
+  beats.forEach((b, i) => {
+    const sc = sceneProps(b.scene, b) || {};   // cue words resolved to beat-relative frames
+    (sc.shots || []).forEach((sh, k) => { if (k) add("SFX_E_WHOOSH", i, num(sh.at) - 3, "reel shot change", -17); });
+    (sc.cutaways || []).forEach((c) => add(c.image ? "SFX_E_SHUTTER" : "SFX_E_WHOOSH", i, num(c.f) - 2, c.image ? "photo cutaway" : "cutaway", -18));
+    (sc.nodes || []).forEach((n) => { if (/^[-+]?\$/.test(String(n.label || ""))) add("SFX_E_IMPACT", i, num(n.at), `figure lands: ${n.label}`, -13); });
+    if (sc.type === "source") add("SFX_E_PAPER", i, 2, "document opens", -19);
+  });
+  events.sort((a, b) => a.at - b.at); const kept = []; for (const e of events) { if (kept.length && e.at - kept.at(-1).at < 0.9) continue; kept.push(e); } events.length = 0; events.push(...kept);
+}
 // one soft whoosh where a new part of the story starts (not at every cut)
 beats.forEach((b, i) => { if (i && b.part !== beats[i - 1].part) events.push({ asset: "SFX_WHOOSH", at: Math.max(0, starts[i] - 0.1), rel: -18, why: `new part: ${b.part}`, beat: b.id }); });
 // the SFX library says "max 4 per 5 minutes": keep a part-change whoosh only if the previous kept whoosh is at least 45 s earlier (the chapter-change whooshes carry no story; the action and accent cues always stay)

@@ -216,4 +216,6 @@ const body = BASE.beats.filter((b) => b.id !== "L01").map((b) => ({ ...b, scene:
 const beats = [H1, { ...H2, xf: XF.H2 }, { ...H3, xf: XF.H3 }, ...body];
 for (const b of beats) if (!S[b.id] && !["H1", "H2", "H3"].includes(b.id)) throw new Error(`beat ${b.id} has no rebuilt scene`);
 
-export const EPISODE = { ...BASE, voiceStyle: "Say in a brisk, confident investigative YouTube documentary voice, quick and steady, short pauses, firm emphasis on names and numbers:", slug: "ticketmaster-lc13", title: "The US Settled With Ticketmaster. Then a Jury Found It Was an Illegal Monopoly.", beats, transitions: [], thumbs: [] };
+// Sound (owner 2026-12-14: SFX and a serious bed). earshot timeline of Moon BlackRock 0-90 s: constant beat-driven bed, -11.5 LUFS, LRA 2.4, 88% of cuts
+// with an onset within 100 ms, few distinct effects. Bed chosen by earshot rank (z +4.1); effects rendered by earshot and placed on scene events.
+export const EPISODE = { ...BASE, sound: { bed: "MUSIC_DARK_DOC", bed_rel_db: -14, dip_scenes: [] }, sceneSfx: true, voiceStyle: "Say in a brisk, confident investigative YouTube documentary voice, quick and steady, short pauses, firm emphasis on names and numbers:", slug: "ticketmaster-lc13", title: "Why The Government Didn't Break Up Ticketmaster", beats, transitions: [], thumbs: [] };
