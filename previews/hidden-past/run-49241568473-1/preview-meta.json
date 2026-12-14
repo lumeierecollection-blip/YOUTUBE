@@ -2,10 +2,11 @@
   "channel": "hidden-past",
   "production_run": "run-49241568473-1",
   "agent": "agent-hidden-past",
-  "stage": "render_complete",
-  "status": "ok",
-  "timestamp": "2026-12-14T08:43:04.480Z",
+  "stage": "blocked",
+  "status": "failed",
+  "timestamp": "2026-12-14T08:43:29.333Z",
   "branch": "preview/hidden-past-jungholz",
   "commit": "4b774d5556bf56b8732f3da73f7c204dfe9f8f92",
-  "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/49241568473#artifacts"
+  "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/49241568473#artifacts",
+  "issues": "narration runs 212.9 words a minute"
 }
