@@ -1,0 +1,59 @@
+{
+ "id": "52",
+ "note": "Tool explainer in the InsiderForce lane (reference topic catalogue, docs/channel-studies/REFERENCE-TOPICS-2026-12-14.md on claude/remaster-2026-12). Every fact is from magpie's own README and the GitHub API record, both fetched 2026-12-14 and stored in this repo. Nothing here was tested by us; the video says what the project says it does.",
+ "sources": [
+  {
+   "url": "https://github.com/yetone/magpie",
+   "fetched": true,
+   "note": "README stored as data/ai-tested/tests/raw/magpie-README-2026-12-14.md"
+  },
+  {
+   "url": "https://api.github.com/repos/yetone/magpie",
+   "fetched": true,
+   "note": "API record stored as data/ai-tested/tests/raw/magpie-repo-2026-12-14.json (stargazers_count 48546, license MIT, 2026-12-14)"
+  },
+  {
+   "url": "https://github.com/yetone/magpie/tree/main/site/public/img",
+   "fetched": true,
+   "note": "panel-light.png, agents-light.png, architecture.svg, icon-256.png: the project's own screenshots, diagram and icon (MIT repository)"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "claim": "magpie lets Claude Code run on a ChatGPT plan and Codex on a Claude plan.",
+   "verbatim_support": "Claude Code on your ChatGPT Pro. Codex on your Claude Max.",
+   "url": "data/ai-tested/tests/raw/magpie-README-2026-12-14.md"
+  },
+  {
+   "id": "f2",
+   "claim": "magpie is open source (MIT) with about 48 thousand GitHub stars.",
+   "verbatim_support": "stargazers_count 48546; license.spdx_id MIT",
+   "url": "data/ai-tested/tests/raw/magpie-repo-2026-12-14.json"
+  },
+  {
+   "id": "f3",
+   "claim": "Every plan you pay for goes into one pool that every agent can use.",
+   "verbatim_support": "Add every plan you pay for once, and every agent can use all of them.",
+   "url": "data/ai-tested/tests/raw/magpie-README-2026-12-14.md"
+  },
+  {
+   "id": "f4",
+   "claim": "When one plan runs out, the next takes over.",
+   "verbatim_support": "when one runs out, the next takes over. (Limit stated in the README: with one account and no routing group there is nothing to move to, and the error reaches the agent.)",
+   "url": "data/ai-tested/tests/raw/magpie-README-2026-12-14.md"
+  },
+  {
+   "id": "f5",
+   "claim": "It works with over a hundred agents.",
+   "verbatim_support": "101 names listed under 'Supported agents' (counted by make-cards-52.py)",
+   "url": "data/ai-tested/tests/raw/magpie-README-2026-12-14.md"
+  },
+  {
+   "id": "f6",
+   "claim": "Once switched on, it masks keys and passwords before a prompt leaves your computer.",
+   "verbatim_support": "once you turn masking on in Settings → Privacy (it's off by default), keys, passwords and emails in a prompt are masked on your computer before the request leaves it",
+   "url": "data/ai-tested/tests/raw/magpie-README-2026-12-14.md"
+  }
+ ]
+}
