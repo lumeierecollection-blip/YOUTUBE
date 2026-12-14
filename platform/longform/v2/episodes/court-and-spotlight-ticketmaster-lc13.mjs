@@ -161,7 +161,7 @@ const S = {
   L13: { type: "chapter", status: "finding", bug: BUG, kicker: "THE LAST CLAUSE", plate: plate("court", 0.4),
     words: [{ text: "15 APRIL", at: 4 }, { text: "2026", at: W("2026", -0.1) }], rule: RULE, playhead: 2 },
   L14: src("L14", [W("release", -0.2), W("five-week", -0.2)], [cut(W("coalition", 0.1), "lc-letitia-james", 1.8)]),
-  L15: { ...byId.L15.scene, cutaways: [cut(W("Department", -0.1), "capitol", 1.5), cut(W("rejected", -0.1), "lc-letitia-james", 1.5), cut(W("describes", -0.1), "amph", 1.4)] },
+  L15: { ...byId.L15.scene, cutaways: [cut(W("Department", -0.1), "capitol", 1.5), cut(W("rejected", -0.1), "lc-sdny-court", 1.5), cut(W("describes", -0.1), "amph", 1.4)] },
   L16: { type: "world", status: "official", bug: "Source: New York Attorney General, 15 April 2026", plate: plate("nyc", 0.3),
     cam: [{ x: 0, y: 0, z: 0.9 }, { f: W("national", 0.3), mv: 160, x: -100, y: 40, z: 1.04, e: "eio" }],
     nodes: [
