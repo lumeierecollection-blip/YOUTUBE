@@ -2,10 +2,11 @@
   "channel": "hidden-past",
   "production_run": "run-49291302094-1",
   "agent": "agent-hidden-past",
-  "stage": "script_complete",
-  "status": "ok",
-  "timestamp": "2026-12-14T12:58:36.742Z",
+  "stage": "script_approved",
+  "status": "pending",
+  "timestamp": "2026-12-14T12:58:38.553Z",
   "branch": "preview/hidden-past-diomede",
   "commit": "09fe43ea5b7aaa2a8a6abe17519ff04fbaf61dac",
-  "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/49291302094#artifacts"
+  "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/49291302094#artifacts",
+  "note": "not reviewed by the engine critic"
 }
