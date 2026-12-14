@@ -151,7 +151,9 @@ const S = {
       { id: "n", x: -330, y: -110, w: 1150, h: 440, tone: "mark", at: W("fund", -0.2), tag: "THE SETTLEMENT FUND", label: "$280,388,297", size: 150, sub: "to settle claims for monetary relief or civil penalties brought by certain states" },
       { id: "r", x: -330, y: 290, w: 1150, h: 170, tone: "red", at: W("restitution", -0.4), tag: "PAID, IN PART, AS", label: "COMPENSATORY RESTITUTION", size: 64 }],
     window: { x: 640, y: 80, w: 560, h: 620, video: fp("money"), ss: 0.4, at: W("fund", 0.4), fillAt: 999999 },
-    chip: { text: "ILLUSTRATIVE FOOTAGE", from: W("fund", 0.6) } },
+    chip: { text: "ILLUSTRATIVE FOOTAGE", from: W("fund", 0.6) },
+    // pass 4 (lf-frames run on pilot 49241234499): this board held 24.9 s from 2:32; full-frame cutaways on three narration cues break it
+    cutaways: [cut(W("monetary", -0.1), "sign", 1.5), cut(W("states", -0.1), "capitol", 1.4), cut(W("consumers", -0.1), "crowd", 1.5)] },
   L11: src("L11", [W("decree", -0.2), W("penalty", -0.3)], [cut(W("violation", 0.1), "gavel", 1.6)]),
   L12: src("L12", [W("initially", -0.2), W("six", -0.2), W("formalised", -0.2)],
     [cut(W("filing", -0.1), "typing", 1.5), cut(W("weeks", -0.2), "capitol", 1.5), cut(W("judge", -0.1), "court", 1.4)]),
