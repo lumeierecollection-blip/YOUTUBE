@@ -33,14 +33,14 @@ const ILLUS = "Footage: Pixabay Content License · illustrative";
 
 const F = (id, q, alt) => ({ id: `lc13-${id}`, q, alt, plain: true, optional: true });
 // run 49163083800 pulled a kettlebell clip for "press", a zodiac for "scales", a Bangkok fare gate for "ticket" and a handbag-and-tulips desk for "checkout": excluded below
-export const FOOTAGE_EXCLUDE = /castle|temple|palace|pagoda|shrine|selfie|landscape|nature|wedding|christmas|halloween|beach|\bsea\b|ocean|forest|animal|\bdog\b|\bcat\b|bird|kettlebell|fitness|workout|astrology|zodiac|horoscope|metro|subway|turnstile|fare gate|handbag|tulip|flower|real estate|\bDJ\b|nightclub|techno/i;
+export const FOOTAGE_EXCLUDE = /castle|temple|palace|pagoda|shrine|selfie|landscape|nature|wedding|christmas|halloween|beach|\bsea\b|ocean|forest|animal|\bdog\b|\bcat\b|bird|kettlebell|fitness|workout|astrology|zodiac|horoscope|metro|subway|cartoon|animation|animated|illustration|vector|clipart|flat design|motion graphics|turnstile|fare gate|handbag|tulip|flower|real estate|\bDJ\b|nightclub|techno/i;
 export const FOOTAGE = [
   F("crowd", "concert crowd", ["music festival crowd", "concert audience"]),
   F("hands", "concert crowd hands", ["festival crowd", "concert fans"]),
   F("stage", "concert stage lights", ["stage lights concert", "concert stage"]),
   F("amph", "outdoor concert", ["open air concert", "concert night crowd"]),
   F("phone", "smartphone payment", ["mobile payment", "smartphone shopping"]),
-  F("checkout", "online payment credit card", ["credit card laptop", "online shopping"]),
+  F("checkout", "card payment terminal", ["contactless payment", "credit card reader"]),   // run 49224323999 pulled a cartoon illustration for "online payment": replaced
   F("court", "courthouse", ["court building", "court"]),
   F("gavel", "judge gavel", ["gavel", "judge"]),
   F("scales", "lady justice statue", ["justice statue", "scales of justice"]),
@@ -173,7 +173,9 @@ const S = {
     cam: [{ x: 0, y: -40, z: 0.9 }, { f: W("best", 0.3), mv: 200, x: -120, y: 20, z: 1.04, e: "eio" }],
     nodes: [{ id: "n", x: -330, y: 60, w: 1150, h: 480, tone: "mark", at: W("four", -0.3), tag: "RECOGNISED", label: "$450 million", size: 160, sub: "the company's best estimate of the ultimate loss from the settling states and the jury's damages award" }],
     window: { x: 640, y: 40, w: 560, h: 620, video: fp("money"), ss: 3.5, at: W("four", 0.4), fillAt: 999999 },
-    chip: { text: "ILLUSTRATIVE FOOTAGE", from: W("four", 0.6) } },
+    chip: { text: "ILLUSTRATIVE FOOTAGE", from: W("four", 0.6) },
+    // run 49224323999: this beat and the next held 28 s with no cut (4:30-4:58); three cue-timed cutaways break it
+    cutaways: [cut(W("recognised", -0.1), "stocks", 1.4), cut(W("estimate", -0.1), "money", 1.3), cut(W("damages", -0.1), "court", 1.4)] },
   L20: { type: "world", status: "allegation", bug: "Sources: Live Nation Form 10-Q, note 6 · FTC complaint (allegations)", credits: "inline", plate: plate("lc-ftc", 0.22),
     cam: [{ x: -300, y: -120, z: 0.95 }, { f: W("sued", 0.3), mv: 40, x: 120, y: -60, z: 0.92, e: "eio" }, { f: W("denied", -0.4), mv: 60, x: 0, y: 160, z: 0.82, e: "eio" }],
     nodes: [
@@ -198,7 +200,7 @@ const S = {
     cutaways: [cut(W("summary", -0.1), "docs", 1.2), cut(W("trial", -0.1), "court", 1.4)] }; }
 
 // L21: where it stood. Four boxes in a 2 x 2 grid that the camera sees whole (the old version sat on one box in an empty field), linked in order, on a crowd plate.
-{ const n = byId.L21.scene.nodes, cue = [W("proposed", -0.3), W("post-trial", -0.3), W("remedies", -0.3), W("appeal", -0.5)], pos = [[-470, -230], [470, -230], [-470, 260], [470, 260]];
+{ const n = byId.L21.scene.nodes, cue = [W("stood", -0.3), W("post-trial", -0.3), W("remedies", -0.3), W("appeal", -0.5)], pos = [[-470, -230], [470, -230], [-470, 260], [470, 260]];
   S.L21 = { type: "world", status: "official", bug: "Source: Live Nation Form 10-Q for the quarter ended 30 September 2026", plate: plate("crowd", 0.28),
     cam: [{ x: -470, y: -230, z: 1.2 }, { f: W("post-trial", 0.2), mv: 30, x: 470, y: -230, z: 1.2, e: "eio" }, { f: W("remedies", 0.2), mv: 30, x: -470, y: 260, z: 1.2, e: "eio" },
       { f: W("appeal", 0.3), mv: 30, x: 470, y: 260, z: 1.2, e: "eio" }, { f: W("documents", 0), mv: 40, x: 0, y: 15, z: 0.85, e: "eio" }],
