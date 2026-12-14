@@ -60,7 +60,7 @@ function Ground({ t, cam, f }) {
 function Plate({ plate }) {
   const f = useCurrentFrame();
   if (!plate || (!plate.video && !plate.image)) return null;
-  const st = { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: plate.pos || "50% 50%", transform: `scale(${1.05 + f * 0.0005})`, filter: `blur(${plate.blur ?? 2}px) saturate(0.85)` };
+  const st = { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: plate.pos || "50% 50%", transform: `scale(${1.05 + f * 0.0005})`, filter: plate.blur ? `blur(${plate.blur}px)` : undefined };   // no default blur: a full-frame CSS blur on a video made world beats take 3-6 s per frame (run 49163083800)
   return <AbsoluteFill style={{ opacity: plate.opacity ?? 0.42 }}>{plate.video ? <OffthreadVideo src={staticFile(plate.video)} muted startFrom={Math.round((plate.ss || 0) * 30)} style={st} /> : <Img src={staticFile(plate.image)} style={st} />}</AbsoluteFill>;
 }
 
@@ -137,9 +137,9 @@ export function World({ t, cam, title, nodes = [], edges = [], window: win, chip
   return (
     <AbsoluteFill style={{ background: t.bg }}>
       <Fonts />
+      <Ground t={t} cam={c} f={f} />
+      <Plate plate={plate} />
       <MotionBlur id="mbw" std={std}>
-        <Ground t={t} cam={c} f={f} />
-        <Plate plate={plate} />
         <div style={{ position: "absolute", left: 960, top: 540, width: 0, height: 0, transform: `scale(${c.z}) translate(${-c.x}px, ${-c.y}px)`, transformOrigin: "0 0" }}>
           <svg width="1" height="1" style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>{edges.map((e, i) => <Edge key={i} t={t} e={e} nodes={byId} />)}</svg>
           {title ? <Title t={t} {...title} /> : null}

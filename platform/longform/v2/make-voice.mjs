@@ -48,7 +48,7 @@ for (const [gi, group] of groups.entries()) {
   const WAIT = [45, 90, 150, 240, 300, 300, 300, 300]; // seconds: Gemini TTS answers HTTP 429 (per-minute quota) when two takes or two runs ask close together
   for (let attempt = 1; attempt <= WAIT.length && !r; attempt++) {
     try {
-      const x = await narrate({ text, edgeVoice: VOICE[ch], outDir: OUT, name: `section${gi}`, style: STYLE[ch], gravity: null });
+      const x = await narrate({ text, edgeVoice: VOICE[ch], outDir: OUT, name: `section${gi}`, style: ep.voiceStyle || STYLE[ch], gravity: null });   // ep.voiceStyle: one episode may ask for its own read (Last Clause rebuild 2026-12-13: the default read measured 129-162 wpm against Moon's 178-226)
       if (hasGemini && !String(x.engine).startsWith("gemini")) { last = `engine ${x.engine}: ${x.notes.join(" | ").slice(0, 200)}`; console.log("retry: not Gemini", last); rmSync(x.mp3, { force: true }); await new Promise((s) => setTimeout(s, WAIT[attempt - 1] * 1000)); continue; }
       r = x;
     } catch (e) { last = String(e.message).slice(0, 200); console.log("retry:", last); await new Promise((s) => setTimeout(s, WAIT[attempt - 1] * 1000)); }

@@ -32,26 +32,27 @@ const BUG = "Primary sources: SEC filing · court docket · NY Attorney General"
 const ILLUS = "Footage: Pixabay Content License · illustrative";
 
 const F = (id, q, alt) => ({ id: `lc13-${id}`, q, alt, plain: true, optional: true });
-export const FOOTAGE_EXCLUDE = /castle|temple|palace|pagoda|shrine|selfie|landscape|nature|wedding|christmas|halloween|beach|sea|ocean|forest|animal|dog|cat|bird/i;
+// run 49163083800 pulled a kettlebell clip for "press", a zodiac for "scales", a Bangkok fare gate for "ticket" and a handbag-and-tulips desk for "checkout": excluded below
+export const FOOTAGE_EXCLUDE = /castle|temple|palace|pagoda|shrine|selfie|landscape|nature|wedding|christmas|halloween|beach|\bsea\b|ocean|forest|animal|\bdog\b|\bcat\b|bird|kettlebell|fitness|workout|astrology|zodiac|horoscope|metro|subway|turnstile|fare gate|handbag|tulip|flower|real estate|\bDJ\b|nightclub|techno/i;
 export const FOOTAGE = [
   F("crowd", "concert crowd", ["music festival crowd", "concert audience"]),
-  F("hands", "concert hands", ["crowd hands concert", "festival crowd"]),
+  F("hands", "concert crowd hands", ["festival crowd", "concert fans"]),
   F("stage", "concert stage lights", ["stage lights concert", "concert stage"]),
   F("amph", "outdoor concert", ["open air concert", "concert night crowd"]),
-  F("ticket", "ticket", ["concert ticket", "tickets"]),
+  F("ticket", "concert ticket", ["event ticket", "tickets"]),
   F("phone", "smartphone payment", ["mobile payment", "smartphone shopping"]),
-  F("checkout", "online shopping laptop", ["online payment", "credit card laptop"]),
+  F("checkout", "online payment credit card", ["credit card laptop", "online shopping"]),
   F("court", "courthouse", ["court building", "court"]),
   F("gavel", "judge gavel", ["gavel", "judge"]),
-  F("scales", "scales of justice", ["justice statue", "lady justice"]),
+  F("scales", "lady justice statue", ["justice statue", "scales of justice"]),
   F("capitol", "washington dc", ["capitol building", "washington"]),
   F("nyc", "new york city", ["manhattan", "new york"]),
-  F("sign", "signing contract", ["signing document", "signature pen"]),
+  F("sign", "signing document pen", ["signature pen", "signing contract"]),
   F("docs", "documents office", ["paperwork", "documents"]),
   F("money", "counting money", ["dollar bills", "money"]),
   F("stocks", "stock market", ["financial chart", "stock exchange"]),
   F("typing", "typing keyboard", ["laptop typing", "keyboard"]),
-  F("press", "press conference microphones", ["microphones", "press conference"]),
+  F("press", "press conference", ["news conference", "microphones podium"]),
 ];
 
 // a cutaway on a narration cue; picture = footage id or photo id (photo ids start with "lc-")
@@ -211,4 +212,4 @@ const body = BASE.beats.filter((b) => b.id !== "L01").map((b) => ({ ...b, scene:
 const beats = [H1, { ...H2, xf: XF.H2 }, { ...H3, xf: XF.H3 }, ...body];
 for (const b of beats) if (!S[b.id] && !["H1", "H2", "H3"].includes(b.id)) throw new Error(`beat ${b.id} has no rebuilt scene`);
 
-export const EPISODE = { ...BASE, slug: "ticketmaster-lc13", title: "The US Settled With Ticketmaster. Then a Jury Found It Was an Illegal Monopoly.", beats, transitions: [], thumbs: [] };
+export const EPISODE = { ...BASE, voiceStyle: "Say in a brisk, confident investigative YouTube documentary voice, quick and steady, short pauses, firm emphasis on names and numbers:", slug: "ticketmaster-lc13", title: "The US Settled With Ticketmaster. Then a Jury Found It Was an Illegal Monopoly.", beats, transitions: [], thumbs: [] };
