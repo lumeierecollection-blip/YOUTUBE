@@ -1,6 +1,12 @@
 {
-  "_why": "The Last Clause Ticketmaster rebuild pass 3 (pilot run 49224323999) against the published Last Clause long-form for contrast.",
+  "_why": "Last Clause Ticketmaster pass 4 (pilot run 49241234499) after the pass 3 fixes.",
   "files": [
-    { "id": "lc-ticketmaster-pass3", "run": 49224323999, "artifact": "episode", "file": "episode-480p.mp4", "every": 8 }
+    {
+      "id": "lc-ticketmaster-pass4",
+      "run": 49241234499,
+      "artifact": "episode",
+      "file": "episode-480p.mp4",
+      "every": 8
+    }
   ]
 }
