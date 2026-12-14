@@ -1,0 +1,75 @@
+{
+  "measured_wpm": 189.8,
+  "voice": "gemini:Rasalgethi",
+  "sentences": [
+    {
+      "text": "This Italian town is under a kilometre from Italy, but the road there runs through Switzerland.",
+      "scene": 0,
+      "claim_ids": [
+        "C2"
+      ]
+    },
+    {
+      "text": "It is completely surrounded by Switzerland.",
+      "scene": 1,
+      "claim_ids": [
+        "C1"
+      ]
+    },
+    {
+      "text": "Back in 1848 it actually asked to join Switzerland, but the Swiss said no, because they wanted to stay neutral.",
+      "scene": 2,
+      "claim_ids": [
+        "C3"
+      ]
+    },
+    {
+      "text": "Mussolini added d'Italia to its name.",
+      "scene": 3,
+      "claim_ids": [
+        "C4"
+      ]
+    },
+    {
+      "text": "Even so, salaries here are paid in Swiss francs.",
+      "scene": 4,
+      "claim_ids": [
+        "C5"
+      ]
+    },
+    {
+      "text": "Its phones use Switzerland's code, except the town hall.",
+      "scene": 5,
+      "claim_ids": [
+        "C6"
+      ]
+    },
+    {
+      "text": "Its firefighters and ambulances are Swiss, but its police are the Italian Carabinieri.",
+      "scene": 6,
+      "claim_ids": [
+        "C7"
+      ]
+    },
+    {
+      "text": "So which country is it really in?",
+      "scene": 7,
+      "claim_ids": [],
+      "allow_no_claim": true,
+      "editorial": "question to the viewer, not a factual claim"
+    }
+  ],
+  "words": 86,
+  "estimated_seconds": 31.3,
+  "inside_window": true,
+  "kept": [
+    "services",
+    "hook",
+    "around",
+    "payoff",
+    "name",
+    "francs",
+    "phone",
+    "cta"
+  ]
+}
