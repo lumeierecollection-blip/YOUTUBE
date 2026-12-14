@@ -116,7 +116,19 @@ const DEFAULT_T = { bg: "#050607", turfA: "#101412", turfB: "#0c100e", line: "#e
 // build-pitch.mjs, never hard-coded in this component file - CHECK-REGISTER.md SCR-13 / DEL-30).
 export function SXPitch({ words = [], shots = [], scenes = [], credit, payoff, highlights = [], t }) {
   const t_bg = t || DEFAULT_T;
-  const f = useCurrentFrame(), c = cam(scenes, f), P = proj(c);
+  const f = useCurrentFrame(), c0 = cam(scenes, f);
+  // Payoff drift (owner review 2026-12-14: the last ~12 s were a held still): a slow push-in once the payoff starts.
+  const pay = payoff && f >= payoff.f0 ? (f - payoff.f0) / 30 : 0, c = pay ? { ...c0, S: c0.S * (1 + Math.min(0.12, pay * 0.012)) } : c0, P = proj(c);
+  const m1f = scenes[1] ? scenes[1].f0 : 210;
+  // Hook (owner review: ~7 s of one dot on an empty pitch): every Barcelona goal of both matches lands in turn, at its real position,
+  // while the narration says "eleven goals ... from chances worth about five"; a counter adds the goals and their xG as they land.
+  const hookGoals = shots.filter((s) => s.team === "Barcelona" && s.outcome === "Goal").sort((a, b) => (a.matchId || "").localeCompare(b.matchId || "") || a.minute - b.minute);
+  const allBarca = shots.filter((s) => s.team === "Barcelona"), xgAll = allBarca.reduce((a, s) => a + s.xg, 0);
+  const hookSpan = Math.max(30, m1f - 24), inHook = f < m1f - 6;
+  const hookN = inHook ? Math.min(hookGoals.length, Math.floor((f / hookSpan) * hookGoals.length) + 1) : 0;
+  // Payoff highlight: misses dim, the goals light up one after another with their scorer's name.
+  const goalsAll = shots.filter((s) => s.outcome === "Goal" && s.team === "Barcelona");
+  const cyc = pay ? goalsAll[Math.floor(((f - payoff.f0) / 14)) % Math.max(1, goalsAll.length)] : null;
   const revealed = shots.filter((s) => s.f0 <= f);
   const activeHi = highlights.find((h) => f >= h.f0 && f < h.f0 + 22);
   const totalsFor = (team) => revealed.filter((s) => s.team === team).reduce((a, s) => ({ shots: a.shots + 1, xg: a.xg + s.xg, goals: a.goals + (s.outcome === "Goal" ? 1 : 0) }), { shots: 0, xg: 0, goals: 0 });
@@ -133,7 +145,8 @@ export function SXPitch({ words = [], shots = [], scenes = [], credit, payoff, h
         </defs>
         {Array.from({ length: 12 }, (_, i) => rect(i * 10, 0, i * 10 + 10, 80)).map((b, i) => <path key={i} d={path(P, b, true)} fill={i % 2 ? t_bg.turfA : t_bg.turfB} />)}
         <Markings P={P} t={t_bg} />
-        {revealed.map((s, i) => <ShotDot key={i} P={P} s={s} f={f} t={t_bg} glow={!!activeHi && activeHi.player === s.player} />)}
+        {inHook && hookGoals.slice(0, hookN).map((s, i) => <ShotDot key={`h${i}`} P={P} s={{ ...s, f0: Math.floor((i / hookGoals.length) * hookSpan) }} f={f} t={t_bg} glow={i === hookN - 1} />)}
+        {!inHook && revealed.map((s, i) => <g key={i} opacity={pay && s.outcome !== "Goal" ? 0.32 : 1}><ShotDot P={P} s={s} f={f} t={t_bg} glow={(!!activeHi && activeHi.player === s.player) || s === cyc} /></g>)}
         <rect width="1080" height="1920" fill="url(#pv)" />
         {/* BUG (run 49165381934: both scoreboard chips never appeared at all, in any frame) - Chip renders raw <g>/<rect>/<text>,
             which a browser drops silently outside an <svg> parent; these two calls used to sit directly under AbsoluteFill. They use
@@ -148,6 +161,16 @@ export function SXPitch({ words = [], shots = [], scenes = [], credit, payoff, h
           <div style={{ fontFamily: F.cond, fontWeight: 700, fontSize: 40, color: "#fff", textShadow: "0 2px 10px rgba(0,0,0,0.8)" }}>{payoff.line1}</div>
           <div style={{ fontFamily: F.cond, fontWeight: 700, fontSize: 40, color: "rgba(255,255,255,0.85)", textShadow: "0 2px 10px rgba(0,0,0,0.8)", marginTop: 4 }}>{payoff.line2}</div>
         </div>); })()}
+      {inHook && (() => { const g = hookGoals.slice(0, hookN); return (
+        <div style={{ position: "absolute", left: 0, right: 0, top: 230, textAlign: "center", fontFamily: F.cond, fontWeight: 700, color: "#fff", textShadow: "0 3px 14px rgba(0,0,0,0.85)" }}>
+          <div style={{ fontSize: 150, lineHeight: 1, color: t_bg.accent }}>{g.length}</div>
+          <div style={{ fontSize: 34, letterSpacing: "0.12em" }}>BARCELONA GOALS · TWO CLÁSICOS</div>
+          <div style={{ fontSize: 30, marginTop: 10, color: "rgba(255,255,255,0.8)", opacity: g.length === hookGoals.length ? 1 : 0 }}>from {allBarca.length} shots worth {xgAll.toFixed(2)} xG</div>
+        </div>); })()}
+      {pay > 0.6 && (() => { const a = ramp((pay - 0.6) * 30, 0, 24, expo), maxv = 11, W = 760;
+        const bar = (label, v, col, y) => <div style={{ position: "absolute", left: 160, top: y, fontFamily: F.cond, fontWeight: 700, fontSize: 28, color: "#fff" }}>
+          <div style={{ marginBottom: 4 }}>{label}</div><div style={{ width: (v / maxv) * W * a, height: 26, background: col, borderRadius: 3 }} /></div>;
+        return <>{bar(`BARCELONA GOALS · 11`, 11, t_bg.accent, 1500)}{bar(`BARCELONA xG · ${xgAll.toFixed(2)}`, xgAll, "rgba(255,255,255,0.55)", 1570)}</>; })()}
       <Captions words={words} f={f} />
       <div style={{ position: "absolute", left: 24, bottom: 36, fontFamily: F.sans, fontSize: 16, color: "rgba(255,255,255,0.55)" }}>{credit}</div>
     </AbsoluteFill>
