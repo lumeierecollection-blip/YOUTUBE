@@ -1,0 +1,1017 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "objective": "Both islands in one frame, the gap between them drawn",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          -168.988888885,
+          65.80263889
+        ],
+        "z": 11.6
+      },
+      "tag": "3.8 km apart, 21 hours apart",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "bigDiomede",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "littleDiomede",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.3
+        },
+        {
+          "k": "line",
+          "coords": [
+            [
+              -169.0130565,
+              65.7819521
+            ],
+            [
+              -168.9543948,
+              65.7585076
+            ]
+          ],
+          "color": "#FFFFFF",
+          "width": 5,
+          "d": 1,
+          "t": 0.6,
+          "casing": false
+        },
+        {
+          "k": "label",
+          "at": [
+            -168.98372565,
+            65.77022984999999
+          ],
+          "text": "3.8 km",
+          "kind": "place",
+          "dy": -36,
+          "t": 1
+        }
+      ],
+      "from": 0,
+      "to": 188,
+      "start_s": 0,
+      "end_s": 6.266666666666667
+    },
+    {
+      "id": "s2",
+      "kind": "line",
+      "objective": "The date line drawn down the strait between Russia and the US",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          -168.988888885,
+          65.80263889
+        ],
+        "z": 11.5
+      },
+      "tag": "Russia | the date line | United States",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "bigDiomede",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.45,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "littleDiomede",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.45,
+          "keep": true,
+          "t": 0.3
+        },
+        {
+          "k": "line",
+          "geo": "diomedeBorder",
+          "color": "#FFD23F",
+          "width": 6,
+          "dash": [
+            3,
+            2
+          ],
+          "d": 1.6,
+          "t": 0.3,
+          "casing": false
+        },
+        {
+          "k": "label",
+          "at": [
+            -169.05694444,
+            65.78111111
+          ],
+          "text": "Russia",
+          "kind": "zone",
+          "dy": -6,
+          "t": 0.4
+        },
+        {
+          "k": "label",
+          "at": [
+            -168.92083333,
+            65.75416667
+          ],
+          "text": "United States",
+          "kind": "place",
+          "dy": -6,
+          "t": 0.9
+        }
+      ],
+      "from": 188,
+      "to": 334,
+      "start_s": 6.266666666666667,
+      "end_s": 11.133333333333333
+    },
+    {
+      "id": "s3",
+      "kind": "names",
+      "objective": "Each island labelled with its nickname",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          -168.988888885,
+          65.80263889
+        ],
+        "z": 11.5
+      },
+      "tag": "Tomorrow Island, Yesterday Island",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "bigDiomede",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.45,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "littleDiomede",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.45,
+          "keep": true,
+          "t": 0.3
+        },
+        {
+          "k": "line",
+          "geo": "diomedeBorder",
+          "color": "#FFD23F",
+          "width": 6,
+          "dash": [
+            3,
+            2
+          ],
+          "d": 1.6,
+          "t": 0.1,
+          "casing": false
+        },
+        {
+          "k": "label",
+          "at": [
+            -169.05694444,
+            65.78111111
+          ],
+          "text": "Tomorrow",
+          "kind": "zone",
+          "dy": -6,
+          "t": 0.3
+        },
+        {
+          "k": "label",
+          "at": [
+            -168.92083333,
+            65.75416667
+          ],
+          "text": "Yesterday",
+          "kind": "place",
+          "dy": -6,
+          "t": 0.8
+        }
+      ],
+      "from": 334,
+      "to": 466,
+      "start_s": 11.133333333333333,
+      "end_s": 15.533333333333333
+    },
+    {
+      "id": "s4",
+      "kind": "curtain",
+      "objective": "Close on the gap with the border line",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          -168.98372565,
+          65.77022984999999
+        ],
+        "z": 12.2
+      },
+      "tag": "Cold War: the Ice Curtain",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "bigDiomede",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "littleDiomede",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.3
+        },
+        {
+          "k": "line",
+          "geo": "diomedeBorder",
+          "color": "#FFD23F",
+          "width": 6,
+          "dash": [
+            3,
+            2
+          ],
+          "d": 1.6,
+          "t": 0.2,
+          "casing": false
+        },
+        {
+          "k": "label",
+          "at": [
+            -168.97694444444446,
+            65.82263889
+          ],
+          "text": "USA | USSR",
+          "kind": "place",
+          "t": 0.7
+        }
+      ],
+      "from": 466,
+      "to": 552,
+      "start_s": 15.533333333333333,
+      "end_s": 18.4
+    },
+    {
+      "id": "s5",
+      "kind": "swim",
+      "objective": "The crossing drawn from one island to the other",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          -168.988888885,
+          65.80263889
+        ],
+        "z": 11.7
+      },
+      "tag": "1987: swum across",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "bigDiomede",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "littleDiomede",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.3
+        },
+        {
+          "k": "line",
+          "geo": "diomedeBorder",
+          "color": "#FFD23F",
+          "width": 6,
+          "dash": [
+            3,
+            2
+          ],
+          "d": 1.6,
+          "t": 0.1,
+          "casing": false
+        },
+        {
+          "k": "line",
+          "coords": [
+            [
+              -168.9543948,
+              65.7585076
+            ],
+            [
+              -169.0130565,
+              65.7819521
+            ]
+          ],
+          "color": "#FFD23F",
+          "width": 7,
+          "d": 1.8,
+          "t": 0.4,
+          "arrow": true
+        }
+      ],
+      "stat": {
+        "color": "#E5484D",
+        "t": 1.4,
+        "rows": [
+          {
+            "value": "1987",
+            "label": "Lynne Cox swims between the islands"
+          }
+        ],
+        "source": "Source: Wikipedia, Diomede Islands"
+      },
+      "from": 552,
+      "to": 703,
+      "start_s": 18.4,
+      "end_s": 23.433333333333334
+    },
+    {
+      "id": "s6",
+      "kind": "base",
+      "objective": "Close on Big Diomede with the military tag",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          -169.05694444,
+          65.79111111
+        ],
+        "z": 12.3
+      },
+      "tag": "Since 1948: soldiers only",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "bigDiomede",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.45,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            -169.05694444,
+            65.78111111
+          ],
+          "text": "Military only",
+          "kind": "zone",
+          "dy": -6,
+          "t": 0.5
+        }
+      ],
+      "from": 703,
+      "to": 774,
+      "start_s": 23.433333333333334,
+      "end_s": 25.8
+    },
+    {
+      "id": "s7",
+      "kind": "ice",
+      "objective": "Both islands, the gap filled with the ice-bridge label",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          -168.988888885,
+          65.80263889
+        ],
+        "z": 11.6
+      },
+      "tag": "Some winters: an ice bridge",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "bigDiomede",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "littleDiomede",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.3
+        },
+        {
+          "k": "line",
+          "coords": [
+            [
+              -169.0130565,
+              65.7819521
+            ],
+            [
+              -168.9543948,
+              65.7585076
+            ]
+          ],
+          "color": "#FFFFFF",
+          "width": 12,
+          "d": 1.2,
+          "t": 0.3,
+          "casing": false
+        }
+      ],
+      "from": 774,
+      "to": 845,
+      "start_s": 25.8,
+      "end_s": 28.166666666666668
+    },
+    {
+      "id": "s8",
+      "kind": "close",
+      "objective": "Pull back to the Bering Strait, then the question",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          -168.958888885,
+          65.82263889
+        ],
+        "z": 10.9
+      },
+      "tag": "Would you swim it?",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "bigDiomede",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.45,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "littleDiomede",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.45,
+          "keep": true,
+          "t": 0.3
+        },
+        {
+          "k": "line",
+          "geo": "diomedeBorder",
+          "color": "#FFD23F",
+          "width": 6,
+          "dash": [
+            3,
+            2
+          ],
+          "d": 1.6,
+          "t": 0.1,
+          "casing": false
+        },
+        {
+          "k": "label",
+          "at": [
+            -169.238888885,
+            65.88263889
+          ],
+          "text": "Russia",
+          "kind": "country",
+          "t": 0.6
+        },
+        {
+          "k": "label",
+          "at": [
+            -168.738888885,
+            65.72263889
+          ],
+          "text": "Alaska (US)",
+          "kind": "country",
+          "t": 0.8
+        }
+      ],
+      "from": 845,
+      "to": 915,
+      "start_s": 28.166666666666668,
+      "end_s": 30.5
+    }
+  ],
+  "captions": [
+    {
+      "text": "These two islands are only",
+      "from": 0,
+      "to": 44,
+      "words": [
+        {
+          "text": "These",
+          "from": 0
+        },
+        {
+          "text": "two",
+          "from": 14
+        },
+        {
+          "text": "islands",
+          "from": 20
+        },
+        {
+          "text": "are",
+          "from": 29
+        },
+        {
+          "text": "only",
+          "from": 39
+        }
+      ]
+    },
+    {
+      "text": "three point eight kilometres apart",
+      "from": 44,
+      "to": 103,
+      "words": [
+        {
+          "text": "three",
+          "from": 44
+        },
+        {
+          "text": "point",
+          "from": 55
+        },
+        {
+          "text": "eight",
+          "from": 65
+        },
+        {
+          "text": "kilometres",
+          "from": 76
+        },
+        {
+          "text": "apart",
+          "from": 82
+        }
+      ]
+    },
+    {
+      "text": "but twenty-one hours apart",
+      "from": 116,
+      "to": 174,
+      "words": [
+        {
+          "text": "but",
+          "from": 116
+        },
+        {
+          "text": "twenty-one",
+          "from": 119
+        },
+        {
+          "text": "hours",
+          "from": 134
+        },
+        {
+          "text": "apart",
+          "from": 158
+        }
+      ]
+    },
+    {
+      "text": "Russia on the left",
+      "from": 188,
+      "to": 215,
+      "words": [
+        {
+          "text": "Russia",
+          "from": 188
+        },
+        {
+          "text": "on",
+          "from": 195
+        },
+        {
+          "text": "the",
+          "from": 203
+        },
+        {
+          "text": "left",
+          "from": 206
+        }
+      ]
+    },
+    {
+      "text": "the United States on the",
+      "from": 223,
+      "to": 254,
+      "words": [
+        {
+          "text": "the",
+          "from": 223
+        },
+        {
+          "text": "United",
+          "from": 224
+        },
+        {
+          "text": "States",
+          "from": 232
+        },
+        {
+          "text": "on",
+          "from": 244
+        },
+        {
+          "text": "the",
+          "from": 251
+        }
+      ]
+    },
+    {
+      "text": "right and the date line",
+      "from": 254,
+      "to": 293,
+      "words": [
+        {
+          "text": "right",
+          "from": 254
+        },
+        {
+          "text": "and",
+          "from": 269
+        },
+        {
+          "text": "the",
+          "from": 274
+        },
+        {
+          "text": "date",
+          "from": 278
+        },
+        {
+          "text": "line",
+          "from": 286
+        }
+      ]
+    },
+    {
+      "text": "right between them",
+      "from": 293,
+      "to": 328,
+      "words": [
+        {
+          "text": "right",
+          "from": 293
+        },
+        {
+          "text": "between",
+          "from": 307
+        },
+        {
+          "text": "them",
+          "from": 319
+        }
+      ]
+    },
+    {
+      "text": "Which is why they are",
+      "from": 334,
+      "to": 359,
+      "words": [
+        {
+          "text": "Which",
+          "from": 334
+        },
+        {
+          "text": "is",
+          "from": 340
+        },
+        {
+          "text": "why",
+          "from": 344
+        },
+        {
+          "text": "they",
+          "from": 350
+        },
+        {
+          "text": "are",
+          "from": 356
+        }
+      ]
+    },
+    {
+      "text": "sometimes called Tomorrow Island and",
+      "from": 359,
+      "to": 419,
+      "words": [
+        {
+          "text": "sometimes",
+          "from": 359
+        },
+        {
+          "text": "called",
+          "from": 368
+        },
+        {
+          "text": "Tomorrow",
+          "from": 379
+        },
+        {
+          "text": "Island",
+          "from": 393
+        },
+        {
+          "text": "and",
+          "from": 406
+        }
+      ]
+    },
+    {
+      "text": "Yesterday Island",
+      "from": 419,
+      "to": 448,
+      "words": [
+        {
+          "text": "Yesterday",
+          "from": 419
+        },
+        {
+          "text": "Island",
+          "from": 428
+        }
+      ]
+    },
+    {
+      "text": "In the Cold War this",
+      "from": 466,
+      "to": 497,
+      "words": [
+        {
+          "text": "In",
+          "from": 466
+        },
+        {
+          "text": "the",
+          "from": 469
+        },
+        {
+          "text": "Cold",
+          "from": 471
+        },
+        {
+          "text": "War",
+          "from": 476
+        },
+        {
+          "text": "this",
+          "from": 491
+        }
+      ]
+    },
+    {
+      "text": "gap was the Ice Curtain",
+      "from": 497,
+      "to": 536,
+      "words": [
+        {
+          "text": "gap",
+          "from": 497
+        },
+        {
+          "text": "was",
+          "from": 505
+        },
+        {
+          "text": "the",
+          "from": 513
+        },
+        {
+          "text": "Ice",
+          "from": 517
+        },
+        {
+          "text": "Curtain",
+          "from": 525
+        }
+      ]
+    },
+    {
+      "text": "In 1987 a swimmer crossed",
+      "from": 552,
+      "to": 607,
+      "words": [
+        {
+          "text": "In",
+          "from": 552
+        },
+        {
+          "text": "1987",
+          "from": 556
+        },
+        {
+          "text": "a",
+          "from": 570
+        },
+        {
+          "text": "swimmer",
+          "from": 586
+        },
+        {
+          "text": "crossed",
+          "from": 599
+        }
+      ]
+    },
+    {
+      "text": "it and Gorbachev and Reagan",
+      "from": 607,
+      "to": 649,
+      "words": [
+        {
+          "text": "it",
+          "from": 607
+        },
+        {
+          "text": "and",
+          "from": 614
+        },
+        {
+          "text": "Gorbachev",
+          "from": 620
+        },
+        {
+          "text": "and",
+          "from": 633
+        },
+        {
+          "text": "Reagan",
+          "from": 649
+        }
+      ]
+    },
+    {
+      "text": "both praised her",
+      "from": 649,
+      "to": 681,
+      "words": [
+        {
+          "text": "both",
+          "from": 649
+        },
+        {
+          "text": "praised",
+          "from": 660
+        },
+        {
+          "text": "her",
+          "from": 671
+        }
+      ]
+    },
+    {
+      "text": "Today only soldiers live on",
+      "from": 703,
+      "to": 743,
+      "words": [
+        {
+          "text": "Today",
+          "from": 703
+        },
+        {
+          "text": "only",
+          "from": 706
+        },
+        {
+          "text": "soldiers",
+          "from": 717
+        },
+        {
+          "text": "live",
+          "from": 727
+        },
+        {
+          "text": "on",
+          "from": 739
+        }
+      ]
+    },
+    {
+      "text": "the Russian island",
+      "from": 743,
+      "to": 764,
+      "words": [
+        {
+          "text": "the",
+          "from": 743
+        },
+        {
+          "text": "Russian",
+          "from": 746
+        },
+        {
+          "text": "island",
+          "from": 751
+        }
+      ]
+    },
+    {
+      "text": "And in some winters",
+      "from": 774,
+      "to": 802,
+      "words": [
+        {
+          "text": "And",
+          "from": 774
+        },
+        {
+          "text": "in",
+          "from": 781
+        },
+        {
+          "text": "some",
+          "from": 783
+        },
+        {
+          "text": "winters",
+          "from": 790
+        }
+      ]
+    },
+    {
+      "text": "ice bridges the gap",
+      "from": 812,
+      "to": 845,
+      "words": [
+        {
+          "text": "ice",
+          "from": 812
+        },
+        {
+          "text": "bridges",
+          "from": 815
+        },
+        {
+          "text": "the",
+          "from": 829
+        },
+        {
+          "text": "gap",
+          "from": 840
+        }
+      ]
+    },
+    {
+      "text": "Would you make that swim",
+      "from": 845,
+      "to": 890,
+      "words": [
+        {
+          "text": "Would",
+          "from": 845
+        },
+        {
+          "text": "you",
+          "from": 867
+        },
+        {
+          "text": "make",
+          "from": 871
+        },
+        {
+          "text": "that",
+          "from": 875
+        },
+        {
+          "text": "swim",
+          "from": 880
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 915,
+  "duration_s": 30.5
+}
