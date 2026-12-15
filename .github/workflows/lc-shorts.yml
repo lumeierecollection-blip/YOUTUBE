@@ -25,21 +25,35 @@ jobs:
       - run: pip install -q faster-whisper "av<14"
       - name: Fetch the long-form
         run: |
-          RUN=$(python -c "import json;print(json.load(open('reverse-engineering/lc-shorts/request.json'))['run'])")
-          ART=$(python -c "import json;print(json.load(open('reverse-engineering/lc-shorts/request.json')).get('artifact','episode'))")
-          gh run download $RUN -p "$ART" -D /tmp/ep -R "$GITHUB_REPOSITORY"
-          F=$(find /tmp/ep -name "*.mp4" -size +5M | head -1); echo "LF=$F" >> $GITHUB_ENV; ffprobe -v error -show_entries format=duration:stream=width,height -of compact "$F"
+          # each Short may name its own long-form (run, artifact, file); the request's run/artifact are the default
+          python - <<'PY'
+          import json, subprocess, os, glob
+          req = json.load(open("reverse-engineering/lc-shorts/request.json"))
+          done = {}
+          for sh in req["shorts"]:
+              run, art = sh.get("run", req.get("run")), sh.get("artifact", req.get("artifact", "episode"))
+              key = f"{run}|{art}"
+              if key not in done:
+                  d = f"/tmp/ep-{len(done)}"; subprocess.run(["gh", "run", "download", str(run), "-p", art, "-D", d, "-R", os.environ["GITHUB_REPOSITORY"]], check=True)
+                  done[key] = d
+              fs = [f for f in glob.glob(done[key] + "/**/*.mp4", recursive=True) if os.path.getsize(f) > 5e6 and "480p" not in f and (not sh.get("file") or os.path.basename(f) == sh["file"])]
+              sh["lf"] = fs[0]
+          json.dump(req, open("/tmp/req.json", "w"))
+          print({s["name"]: s["lf"] for s in req["shorts"]})
+          PY
       - name: Cut, reframe, caption
         run: |
           mkdir -p /tmp/out reverse-engineering/lc-shorts
           python - <<'PY'
           import json, os, re, subprocess, sys
           from faster_whisper import WhisperModel
-          req = json.load(open("reverse-engineering/lc-shorts/request.json")); LF = os.environ["LF"]
-          subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", LF, "-ac", "1", "-ar", "16000", "/tmp/lf.wav"], check=True)
-          segs, _ = WhisperModel("small.en", device="cpu", compute_type="int8").transcribe("/tmp/lf.wav", language="en", word_timestamps=True, beam_size=1, vad_filter=True)
-          W = [(w.start, w.end, w.word.strip()) for s in segs for w in s.words]
-          json.dump(W, open("reverse-engineering/lc-shorts/words.json", "w"))
+          req = json.load(open("/tmp/req.json")); MODEL = WhisperModel("small.en", device="cpu", compute_type="int8"); CACHE = {}
+          def words_of(lf):
+              if lf not in CACHE:
+                  subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", lf, "-ac", "1", "-ar", "16000", "/tmp/lf.wav"], check=True)
+                  segs, _ = MODEL.transcribe("/tmp/lf.wav", language="en", word_timestamps=True, beam_size=1, vad_filter=True)
+                  CACHE[lf] = [(w.start, w.end, w.word.strip()) for s in segs for w in s.words]
+              return CACHE[lf]
           norm = lambda x: re.sub(r"[^a-z0-9]", "", x.lower())
           # An anchor is a number-free phrase (the recogniser writes numbers as digits); the cut snaps to the start (or end) of the
           # sentence that contains it, so a Short always starts and ends on a whole sentence of the long-form's narration.
@@ -60,6 +74,7 @@ jobs:
           def ts(t): h = int(t // 3600); m = int(t % 3600 // 60); s = t % 60; return f"{h}:{m:02d}:{s:05.2f}"
           report = []
           for sh in req["shorts"]:
+              LF = sh["lf"]; W = words_of(LF)
               parts = []
               for a, b in sh["spans"]:
                   t0 = find(a); t1 = find(b, after=t0, end=True); parts.append((max(0, t0 - 0.12), t1 + 0.25))
@@ -100,7 +115,7 @@ jobs:
               subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", out, "-vf", "fps=1/3,scale=270:-1", f"/tmp/{sh['name']}-%02d.png"], check=True)
               subprocess.run(f"montage /tmp/{sh['name']}-*.png -tile 6x -geometry +3+3 -background '#111' reverse-engineering/lc-shorts/{sh['name']}-sheet.jpg", shell=True, check=True)
               report.append(f"- {sh['name']}: {real:.1f} s, title \"{sh['title']}\", spans {[(round(a, 2), round(b, 2)) for a, b in parts]}")
-          open("reverse-engineering/lc-shorts/REPORT.md", "w").write("# Last Clause Shorts\n\nCut from render run %s (artifact episode).\n\n" % req["run"] + "\n".join(report) + "\n")
+          open("reverse-engineering/lc-shorts/REPORT.md", "w").write("# Last Clause Shorts\n\nCut from render run %s (artifact episode).\n\n" % req.get("run", "per Short") + "\n".join(report) + "\n")
           print("\n".join(report))
           PY
       - uses: actions/upload-artifact@v4
