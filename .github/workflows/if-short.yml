@@ -56,7 +56,9 @@ jobs:
             if [ ! -f if/audio/$id.mp3 ]; then
               pip install -q edge-tts
               case $id in L1) R="+6%";; L*) R="+16%";; *) R="+12%";; esac
-              TTS_RATE="$R" python tts-words.py en-US-AndrewNeural if/$id.txt if/audio/$id.mp3 if/audio/$id.vtt
+              # the TTS service sometimes closes before sending audio (service side); retry with a pause
+              for try in 1 2 3 4 5; do TTS_RATE="$R" python tts-words.py en-US-AndrewNeural if/$id.txt if/audio/$id.mp3 if/audio/$id.vtt && break; echo "tts attempt $try failed"; sleep $((try * 20)); done
+              [ -f if/audio/$id.mp3 ]
             fi
           done
 
