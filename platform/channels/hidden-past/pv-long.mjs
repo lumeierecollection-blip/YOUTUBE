@@ -75,7 +75,7 @@ export default async function pvLong({ key, runId, tools }) {
     tags: ["preah vihear", "thailand cambodia", "thailand cambodia border", "border dispute", "icj", "khmer empire", "history", "geography", "maps", "hidden past"],
   };
   const style = "Measured, curious and explanatory, like a RealLifeLore narrator walking through a map, about 166 words a minute, long flowing sentences, short natural pauses between them";
-  const spec = { topic: "Why Thailand and Cambodia keep fighting over Preah Vihear", claims, sources: [{ source_id: SRC.id, url: SRC.url, published: "2026-12-15" }], sentences, scenes: SCENES, compositionId: "HiddenPastSatLong", size: { width: 1920, height: 1080 }, music: SOUND.music, sfxFor: SOUND.sfxFor, edgeVoice: channel.voice.tts, style, metadata: meta, minSeconds: 150, maxSeconds: 540, makeProps };
+  const spec = { topic: "Why Thailand and Cambodia keep fighting over Preah Vihear", claims, sources: [{ source_id: SRC.id, url: SRC.url, published: "2026-12-15" }], sentences, scenes: SCENES, compositionId: "HiddenPastSatLong", size: { width: Math.round(1920 * (Number(process.env.PREVIEW_SCALE) || 1)), height: Math.round(1080 * (Number(process.env.PREVIEW_SCALE) || 1)) }, music: SOUND.music, sfxFor: SOUND.sfxFor, edgeVoice: channel.voice.tts, style, metadata: meta, minSeconds: 150, maxSeconds: 540, makeProps };
   const result = await runFixedShort({ key, runId, tools, spec });
   // RealLifeLore long-forms measure -16.3 to -17.2 LUFS (channel audit): master at -16.7
   const ff = (args) => spawnSync("ffmpeg", args, { encoding: "utf8", maxBuffer: 1 << 26 });

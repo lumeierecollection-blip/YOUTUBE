@@ -63,7 +63,7 @@ export default async function satLong({ key, runId, tools }) {
     description: `Six places in Europe whose only road home runs through a foreign country: Jungholz and the Kleinwalsertal (Austria), Büsingen (Germany), Campione d'Italia (Italy), Llívia (Spain) and Baarle (Belgium and the Netherlands).\n\nEvery fact is from the Wikipedia article on each place, fetched and checked when this video was made.\n\nMusic: ${SOUND.music.credit}.\n\n#geography #borders #maps`,
     tags: ["geography", "borders", "enclaves", "exclaves", "europe", "maps", "jungholz", "kleinwalsertal", "busingen", "campione d'italia", "llivia", "baarle"],
   };
-  const spec = { topic: "Six places in Europe you can only reach through another country", claims, sources: [...new Map(sources.map((s) => [s.url, s])).values()], sentences: finalSentences, scenes: finalScenes, compositionId: "HiddenPastSatLong", size: { width: 1920, height: 1080 }, music: SOUND.music, sfxFor: SOUND.sfxFor, edgeVoice: channel.voice.tts, style: STYLE, metadata: meta, minSeconds: 120, maxSeconds: 480, makeProps };
+  const spec = { topic: "Six places in Europe you can only reach through another country", claims, sources: [...new Map(sources.map((s) => [s.url, s])).values()], sentences: finalSentences, scenes: finalScenes, compositionId: "HiddenPastSatLong", size: { width: Math.round(1920 * (Number(process.env.PREVIEW_SCALE) || 1)), height: Math.round(1080 * (Number(process.env.PREVIEW_SCALE) || 1)) }, music: SOUND.music, sfxFor: SOUND.sfxFor, edgeVoice: channel.voice.tts, style: STYLE, metadata: meta, minSeconds: 120, maxSeconds: 480, makeProps };
   const result = await runFixedShort({ key, runId, tools, spec });
 
   // Loudness: about -14 LUFS like the Shorts, audio only, video copied.
