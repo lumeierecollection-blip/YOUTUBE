@@ -1,0 +1,216 @@
+name: yt-privates-list
+
+# READ-ONLY (owner request 2026-12-15): list every PRIVATE video on every upload slot, so the owner can confirm
+# exactly what will be deleted before anything is. Never deletes, edits or uploads; never prints a token.
+# Output: job log + job summary + artifact "privates" (privates.json, PRIVATES.md).
+on:
+  push:
+    branches: ["claude/determined-knuth-b7kvr6"]
+    paths: [".github/workflows/yt-privates-list.yml", "scripts/youtube/list-privates.mjs"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CH01_CLIENT_ID: ${{ secrets.CHANNEL_01_CLIENT_ID }}
+      CH01_CLIENT_SECRET: ${{ secrets.CHANNEL_01_CLIENT_SECRET }}
+      CH01_REFRESH_TOKEN: ${{ secrets.CHANNEL_01_REFRESH_TOKEN }}
+      CH02_CLIENT_ID: ${{ secrets.CHANNEL_02_CLIENT_ID }}
+      CH02_CLIENT_SECRET: ${{ secrets.CHANNEL_02_CLIENT_SECRET }}
+      CH02_REFRESH_TOKEN: ${{ secrets.CHANNEL_02_REFRESH_TOKEN }}
+      CH03_CLIENT_ID: ${{ secrets.CHANNEL_03_CLIENT_ID }}
+      CH03_CLIENT_SECRET: ${{ secrets.CHANNEL_03_CLIENT_SECRET }}
+      CH03_REFRESH_TOKEN: ${{ secrets.CHANNEL_03_REFRESH_TOKEN }}
+      CH04_CLIENT_ID: ${{ secrets.CHANNEL_04_CLIENT_ID }}
+      CH04_CLIENT_SECRET: ${{ secrets.CHANNEL_04_CLIENT_SECRET }}
+      CH04_REFRESH_TOKEN: ${{ secrets.CHANNEL_04_REFRESH_TOKEN }}
+      CH05_CLIENT_ID: ${{ secrets.CHANNEL_05_CLIENT_ID }}
+      CH05_CLIENT_SECRET: ${{ secrets.CHANNEL_05_CLIENT_SECRET }}
+      CH05_REFRESH_TOKEN: ${{ secrets.CHANNEL_05_REFRESH_TOKEN }}
+      CH06_CLIENT_ID: ${{ secrets.CHANNEL_06_CLIENT_ID }}
+      CH06_CLIENT_SECRET: ${{ secrets.CHANNEL_06_CLIENT_SECRET }}
+      CH06_REFRESH_TOKEN: ${{ secrets.CHANNEL_06_REFRESH_TOKEN }}
+      CH07_CLIENT_ID: ${{ secrets.CHANNEL_07_CLIENT_ID }}
+      CH07_CLIENT_SECRET: ${{ secrets.CHANNEL_07_CLIENT_SECRET }}
+      CH07_REFRESH_TOKEN: ${{ secrets.CHANNEL_07_REFRESH_TOKEN }}
+      CH08_CLIENT_ID: ${{ secrets.CHANNEL_08_CLIENT_ID }}
+      CH08_CLIENT_SECRET: ${{ secrets.CHANNEL_08_CLIENT_SECRET }}
+      CH08_REFRESH_TOKEN: ${{ secrets.CHANNEL_08_REFRESH_TOKEN }}
+      CH09_CLIENT_ID: ${{ secrets.CHANNEL_09_CLIENT_ID }}
+      CH09_CLIENT_SECRET: ${{ secrets.CHANNEL_09_CLIENT_SECRET }}
+      CH09_REFRESH_TOKEN: ${{ secrets.CHANNEL_09_REFRESH_TOKEN }}
+      CH10_CLIENT_ID: ${{ secrets.CHANNEL_10_CLIENT_ID }}
+      CH10_CLIENT_SECRET: ${{ secrets.CHANNEL_10_CLIENT_SECRET }}
+      CH10_REFRESH_TOKEN: ${{ secrets.CHANNEL_10_REFRESH_TOKEN }}
+      CH11_CLIENT_ID: ${{ secrets.CHANNEL_11_CLIENT_ID }}
+      CH11_CLIENT_SECRET: ${{ secrets.CHANNEL_11_CLIENT_SECRET }}
+      CH11_REFRESH_TOKEN: ${{ secrets.CHANNEL_11_REFRESH_TOKEN }}
+      CH12_CLIENT_ID: ${{ secrets.CHANNEL_12_CLIENT_ID }}
+      CH12_CLIENT_SECRET: ${{ secrets.CHANNEL_12_CLIENT_SECRET }}
+      CH12_REFRESH_TOKEN: ${{ secrets.CHANNEL_12_REFRESH_TOKEN }}
+      CH13_CLIENT_ID: ${{ secrets.CHANNEL_13_CLIENT_ID }}
+      CH13_CLIENT_SECRET: ${{ secrets.CHANNEL_13_CLIENT_SECRET }}
+      CH13_REFRESH_TOKEN: ${{ secrets.CHANNEL_13_REFRESH_TOKEN }}
+      CH14_CLIENT_ID: ${{ secrets.CHANNEL_14_CLIENT_ID }}
+      CH14_CLIENT_SECRET: ${{ secrets.CHANNEL_14_CLIENT_SECRET }}
+      CH14_REFRESH_TOKEN: ${{ secrets.CHANNEL_14_REFRESH_TOKEN }}
+      CH15_CLIENT_ID: ${{ secrets.CHANNEL_15_CLIENT_ID }}
+      CH15_CLIENT_SECRET: ${{ secrets.CHANNEL_15_CLIENT_SECRET }}
+      CH15_REFRESH_TOKEN: ${{ secrets.CHANNEL_15_REFRESH_TOKEN }}
+      CH16_CLIENT_ID: ${{ secrets.CHANNEL_16_CLIENT_ID }}
+      CH16_CLIENT_SECRET: ${{ secrets.CHANNEL_16_CLIENT_SECRET }}
+      CH16_REFRESH_TOKEN: ${{ secrets.CHANNEL_16_REFRESH_TOKEN }}
+      CH17_CLIENT_ID: ${{ secrets.CHANNEL_17_CLIENT_ID }}
+      CH17_CLIENT_SECRET: ${{ secrets.CHANNEL_17_CLIENT_SECRET }}
+      CH17_REFRESH_TOKEN: ${{ secrets.CHANNEL_17_REFRESH_TOKEN }}
+      CH18_CLIENT_ID: ${{ secrets.CHANNEL_18_CLIENT_ID }}
+      CH18_CLIENT_SECRET: ${{ secrets.CHANNEL_18_CLIENT_SECRET }}
+      CH18_REFRESH_TOKEN: ${{ secrets.CHANNEL_18_REFRESH_TOKEN }}
+      CH19_CLIENT_ID: ${{ secrets.CHANNEL_19_CLIENT_ID }}
+      CH19_CLIENT_SECRET: ${{ secrets.CHANNEL_19_CLIENT_SECRET }}
+      CH19_REFRESH_TOKEN: ${{ secrets.CHANNEL_19_REFRESH_TOKEN }}
+      CH20_CLIENT_ID: ${{ secrets.CHANNEL_20_CLIENT_ID }}
+      CH20_CLIENT_SECRET: ${{ secrets.CHANNEL_20_CLIENT_SECRET }}
+      CH20_REFRESH_TOKEN: ${{ secrets.CHANNEL_20_REFRESH_TOKEN }}
+      CH21_CLIENT_ID: ${{ secrets.CHANNEL_21_CLIENT_ID }}
+      CH21_CLIENT_SECRET: ${{ secrets.CHANNEL_21_CLIENT_SECRET }}
+      CH21_REFRESH_TOKEN: ${{ secrets.CHANNEL_21_REFRESH_TOKEN }}
+      CH22_CLIENT_ID: ${{ secrets.CHANNEL_22_CLIENT_ID }}
+      CH22_CLIENT_SECRET: ${{ secrets.CHANNEL_22_CLIENT_SECRET }}
+      CH22_REFRESH_TOKEN: ${{ secrets.CHANNEL_22_REFRESH_TOKEN }}
+      CH23_CLIENT_ID: ${{ secrets.CHANNEL_23_CLIENT_ID }}
+      CH23_CLIENT_SECRET: ${{ secrets.CHANNEL_23_CLIENT_SECRET }}
+      CH23_REFRESH_TOKEN: ${{ secrets.CHANNEL_23_REFRESH_TOKEN }}
+      CH24_CLIENT_ID: ${{ secrets.CHANNEL_24_CLIENT_ID }}
+      CH24_CLIENT_SECRET: ${{ secrets.CHANNEL_24_CLIENT_SECRET }}
+      CH24_REFRESH_TOKEN: ${{ secrets.CHANNEL_24_REFRESH_TOKEN }}
+      CH25_CLIENT_ID: ${{ secrets.CHANNEL_25_CLIENT_ID }}
+      CH25_CLIENT_SECRET: ${{ secrets.CHANNEL_25_CLIENT_SECRET }}
+      CH25_REFRESH_TOKEN: ${{ secrets.CHANNEL_25_REFRESH_TOKEN }}
+      CH26_CLIENT_ID: ${{ secrets.CHANNEL_26_CLIENT_ID }}
+      CH26_CLIENT_SECRET: ${{ secrets.CHANNEL_26_CLIENT_SECRET }}
+      CH26_REFRESH_TOKEN: ${{ secrets.CHANNEL_26_REFRESH_TOKEN }}
+      CH27_CLIENT_ID: ${{ secrets.CHANNEL_27_CLIENT_ID }}
+      CH27_CLIENT_SECRET: ${{ secrets.CHANNEL_27_CLIENT_SECRET }}
+      CH27_REFRESH_TOKEN: ${{ secrets.CHANNEL_27_REFRESH_TOKEN }}
+      CH28_CLIENT_ID: ${{ secrets.CHANNEL_28_CLIENT_ID }}
+      CH28_CLIENT_SECRET: ${{ secrets.CHANNEL_28_CLIENT_SECRET }}
+      CH28_REFRESH_TOKEN: ${{ secrets.CHANNEL_28_REFRESH_TOKEN }}
+      CH29_CLIENT_ID: ${{ secrets.CHANNEL_29_CLIENT_ID }}
+      CH29_CLIENT_SECRET: ${{ secrets.CHANNEL_29_CLIENT_SECRET }}
+      CH29_REFRESH_TOKEN: ${{ secrets.CHANNEL_29_REFRESH_TOKEN }}
+      CH30_CLIENT_ID: ${{ secrets.CHANNEL_30_CLIENT_ID }}
+      CH30_CLIENT_SECRET: ${{ secrets.CHANNEL_30_CLIENT_SECRET }}
+      CH30_REFRESH_TOKEN: ${{ secrets.CHANNEL_30_REFRESH_TOKEN }}
+      CH31_CLIENT_ID: ${{ secrets.CHANNEL_31_CLIENT_ID }}
+      CH31_CLIENT_SECRET: ${{ secrets.CHANNEL_31_CLIENT_SECRET }}
+      CH31_REFRESH_TOKEN: ${{ secrets.CHANNEL_31_REFRESH_TOKEN }}
+      CH32_CLIENT_ID: ${{ secrets.CHANNEL_32_CLIENT_ID }}
+      CH32_CLIENT_SECRET: ${{ secrets.CHANNEL_32_CLIENT_SECRET }}
+      CH32_REFRESH_TOKEN: ${{ secrets.CHANNEL_32_REFRESH_TOKEN }}
+      CH33_CLIENT_ID: ${{ secrets.CHANNEL_33_CLIENT_ID }}
+      CH33_CLIENT_SECRET: ${{ secrets.CHANNEL_33_CLIENT_SECRET }}
+      CH33_REFRESH_TOKEN: ${{ secrets.CHANNEL_33_REFRESH_TOKEN }}
+      CH34_CLIENT_ID: ${{ secrets.CHANNEL_34_CLIENT_ID }}
+      CH34_CLIENT_SECRET: ${{ secrets.CHANNEL_34_CLIENT_SECRET }}
+      CH34_REFRESH_TOKEN: ${{ secrets.CHANNEL_34_REFRESH_TOKEN }}
+      CH35_CLIENT_ID: ${{ secrets.CHANNEL_35_CLIENT_ID }}
+      CH35_CLIENT_SECRET: ${{ secrets.CHANNEL_35_CLIENT_SECRET }}
+      CH35_REFRESH_TOKEN: ${{ secrets.CHANNEL_35_REFRESH_TOKEN }}
+      CH36_CLIENT_ID: ${{ secrets.CHANNEL_36_CLIENT_ID }}
+      CH36_CLIENT_SECRET: ${{ secrets.CHANNEL_36_CLIENT_SECRET }}
+      CH36_REFRESH_TOKEN: ${{ secrets.CHANNEL_36_REFRESH_TOKEN }}
+      CH37_CLIENT_ID: ${{ secrets.CHANNEL_37_CLIENT_ID }}
+      CH37_CLIENT_SECRET: ${{ secrets.CHANNEL_37_CLIENT_SECRET }}
+      CH37_REFRESH_TOKEN: ${{ secrets.CHANNEL_37_REFRESH_TOKEN }}
+      CH38_CLIENT_ID: ${{ secrets.CHANNEL_38_CLIENT_ID }}
+      CH38_CLIENT_SECRET: ${{ secrets.CHANNEL_38_CLIENT_SECRET }}
+      CH38_REFRESH_TOKEN: ${{ secrets.CHANNEL_38_REFRESH_TOKEN }}
+      CH39_CLIENT_ID: ${{ secrets.CHANNEL_39_CLIENT_ID }}
+      CH39_CLIENT_SECRET: ${{ secrets.CHANNEL_39_CLIENT_SECRET }}
+      CH39_REFRESH_TOKEN: ${{ secrets.CHANNEL_39_REFRESH_TOKEN }}
+      CH40_CLIENT_ID: ${{ secrets.CHANNEL_40_CLIENT_ID }}
+      CH40_CLIENT_SECRET: ${{ secrets.CHANNEL_40_CLIENT_SECRET }}
+      CH40_REFRESH_TOKEN: ${{ secrets.CHANNEL_40_REFRESH_TOKEN }}
+      CH41_CLIENT_ID: ${{ secrets.CHANNEL_41_CLIENT_ID }}
+      CH41_CLIENT_SECRET: ${{ secrets.CHANNEL_41_CLIENT_SECRET }}
+      CH41_REFRESH_TOKEN: ${{ secrets.CHANNEL_41_REFRESH_TOKEN }}
+      CH42_CLIENT_ID: ${{ secrets.CHANNEL_42_CLIENT_ID }}
+      CH42_CLIENT_SECRET: ${{ secrets.CHANNEL_42_CLIENT_SECRET }}
+      CH42_REFRESH_TOKEN: ${{ secrets.CHANNEL_42_REFRESH_TOKEN }}
+      CH43_CLIENT_ID: ${{ secrets.CHANNEL_43_CLIENT_ID }}
+      CH43_CLIENT_SECRET: ${{ secrets.CHANNEL_43_CLIENT_SECRET }}
+      CH43_REFRESH_TOKEN: ${{ secrets.CHANNEL_43_REFRESH_TOKEN }}
+      CH44_CLIENT_ID: ${{ secrets.CHANNEL_44_CLIENT_ID }}
+      CH44_CLIENT_SECRET: ${{ secrets.CHANNEL_44_CLIENT_SECRET }}
+      CH44_REFRESH_TOKEN: ${{ secrets.CHANNEL_44_REFRESH_TOKEN }}
+      CH45_CLIENT_ID: ${{ secrets.CHANNEL_45_CLIENT_ID }}
+      CH45_CLIENT_SECRET: ${{ secrets.CHANNEL_45_CLIENT_SECRET }}
+      CH45_REFRESH_TOKEN: ${{ secrets.CHANNEL_45_REFRESH_TOKEN }}
+      CH46_CLIENT_ID: ${{ secrets.CHANNEL_46_CLIENT_ID }}
+      CH46_CLIENT_SECRET: ${{ secrets.CHANNEL_46_CLIENT_SECRET }}
+      CH46_REFRESH_TOKEN: ${{ secrets.CHANNEL_46_REFRESH_TOKEN }}
+      CH47_CLIENT_ID: ${{ secrets.CHANNEL_47_CLIENT_ID }}
+      CH47_CLIENT_SECRET: ${{ secrets.CHANNEL_47_CLIENT_SECRET }}
+      CH47_REFRESH_TOKEN: ${{ secrets.CHANNEL_47_REFRESH_TOKEN }}
+      CH48_CLIENT_ID: ${{ secrets.CHANNEL_48_CLIENT_ID }}
+      CH48_CLIENT_SECRET: ${{ secrets.CHANNEL_48_CLIENT_SECRET }}
+      CH48_REFRESH_TOKEN: ${{ secrets.CHANNEL_48_REFRESH_TOKEN }}
+      CH49_CLIENT_ID: ${{ secrets.CHANNEL_49_CLIENT_ID }}
+      CH49_CLIENT_SECRET: ${{ secrets.CHANNEL_49_CLIENT_SECRET }}
+      CH49_REFRESH_TOKEN: ${{ secrets.CHANNEL_49_REFRESH_TOKEN }}
+      CH50_CLIENT_ID: ${{ secrets.CHANNEL_50_CLIENT_ID }}
+      CH50_CLIENT_SECRET: ${{ secrets.CHANNEL_50_CLIENT_SECRET }}
+      CH50_REFRESH_TOKEN: ${{ secrets.CHANNEL_50_REFRESH_TOKEN }}
+      CH51_CLIENT_ID: ${{ secrets.CHANNEL_51_CLIENT_ID }}
+      CH51_CLIENT_SECRET: ${{ secrets.CHANNEL_51_CLIENT_SECRET }}
+      CH51_REFRESH_TOKEN: ${{ secrets.CHANNEL_51_REFRESH_TOKEN }}
+      CH52_CLIENT_ID: ${{ secrets.CHANNEL_52_CLIENT_ID }}
+      CH52_CLIENT_SECRET: ${{ secrets.CHANNEL_52_CLIENT_SECRET }}
+      CH52_REFRESH_TOKEN: ${{ secrets.CHANNEL_52_REFRESH_TOKEN }}
+      CH53_CLIENT_ID: ${{ secrets.CHANNEL_53_CLIENT_ID }}
+      CH53_CLIENT_SECRET: ${{ secrets.CHANNEL_53_CLIENT_SECRET }}
+      CH53_REFRESH_TOKEN: ${{ secrets.CHANNEL_53_REFRESH_TOKEN }}
+      CH54_CLIENT_ID: ${{ secrets.CHANNEL_54_CLIENT_ID }}
+      CH54_CLIENT_SECRET: ${{ secrets.CHANNEL_54_CLIENT_SECRET }}
+      CH54_REFRESH_TOKEN: ${{ secrets.CHANNEL_54_REFRESH_TOKEN }}
+      CH55_CLIENT_ID: ${{ secrets.CHANNEL_55_CLIENT_ID }}
+      CH55_CLIENT_SECRET: ${{ secrets.CHANNEL_55_CLIENT_SECRET }}
+      CH55_REFRESH_TOKEN: ${{ secrets.CHANNEL_55_REFRESH_TOKEN }}
+      CH56_CLIENT_ID: ${{ secrets.CHANNEL_56_CLIENT_ID }}
+      CH56_CLIENT_SECRET: ${{ secrets.CHANNEL_56_CLIENT_SECRET }}
+      CH56_REFRESH_TOKEN: ${{ secrets.CHANNEL_56_REFRESH_TOKEN }}
+      CH57_CLIENT_ID: ${{ secrets.CHANNEL_57_CLIENT_ID }}
+      CH57_CLIENT_SECRET: ${{ secrets.CHANNEL_57_CLIENT_SECRET }}
+      CH57_REFRESH_TOKEN: ${{ secrets.CHANNEL_57_REFRESH_TOKEN }}
+      CH58_CLIENT_ID: ${{ secrets.CHANNEL_58_CLIENT_ID }}
+      CH58_CLIENT_SECRET: ${{ secrets.CHANNEL_58_CLIENT_SECRET }}
+      CH58_REFRESH_TOKEN: ${{ secrets.CHANNEL_58_REFRESH_TOKEN }}
+      CH59_CLIENT_ID: ${{ secrets.CHANNEL_59_CLIENT_ID }}
+      CH59_CLIENT_SECRET: ${{ secrets.CHANNEL_59_CLIENT_SECRET }}
+      CH59_REFRESH_TOKEN: ${{ secrets.CHANNEL_59_REFRESH_TOKEN }}
+      CH60_CLIENT_ID: ${{ secrets.CHANNEL_60_CLIENT_ID }}
+      CH60_CLIENT_SECRET: ${{ secrets.CHANNEL_60_CLIENT_SECRET }}
+      CH60_REFRESH_TOKEN: ${{ secrets.CHANNEL_60_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - name: List private videos (read-only)
+        run: |
+          node scripts/youtube/list-privates.mjs
+          cat PRIVATES.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: privates
+          path: |
+            privates.json
+            PRIVATES.md
+          if-no-files-found: ignore
+          retention-days: 7
