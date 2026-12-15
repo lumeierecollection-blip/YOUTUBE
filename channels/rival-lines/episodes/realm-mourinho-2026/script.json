@@ -1,0 +1,469 @@
+{
+  "episode": "realm-mourinho-2026",
+  "format": "realm",
+  "title_working": "Mourinho Benched Mbappé. It Cost Real Madrid.",
+  "as_of": "2026-12-15",
+  "sources_used": [
+    "https://www.espn.in/football/report/_/gameId/401882785",
+    "https://www.razonysaber.com/en/2026/laliga/athletic-real-madrid-recap-december-6-2026/",
+    "https://www.beinsports.com/en-us/soccer/la-liga/articles/real-madrid-5-0-osasuna-mourinho-brings-up-century-of-laliga-victories-in-style-2026-12-13",
+    "https://journalarta.com/en/2026/12/11/jose-mourinho-real-madrid-arsenal-win-la-liga/",
+    "https://www.youtube.com/watch?v=unHjBUqFpFo"
+  ],
+  "beats": [
+    {
+      "id": "b00",
+      "accent": [],
+      "visual": {
+        "type": "quote",
+        "clip": "q_open"
+      }
+    },
+    {
+      "id": "b01",
+      "accent": [
+        "bench",
+        "Arsenal"
+      ],
+      "text": "That was José Mourinho after Real Madrid won four-two at Arsenal, talking about a goal from Kylian Mbappé, and only days earlier Mourinho had started that same Mbappé on the bench.",
+      "visual": {
+        "type": "seq",
+        "parts": [
+          {
+            "type": "clip",
+            "shots": [
+              "ars_mbappe",
+              "ars_solo"
+            ],
+            "tag": {
+              "right": 120,
+              "top": 90,
+              "value": "2-4",
+              "label": "Arsenal v Real Madrid",
+              "cue": "Arsenal"
+            }
+          },
+          {
+            "type": "circle",
+            "img": "mourinho2",
+            "side": "left",
+            "from": "earlier",
+            "bigcap": {
+              "text": "Mbappé *on the bench*",
+              "pos": "right",
+              "cue": "bench"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "b02",
+      "accent": [
+        "one-all",
+        "eight"
+      ],
+      "text": "Without him from the start, Madrid drew one-all at Athletic Club, and the result left them eight points behind Barcelona.",
+      "visual": {
+        "type": "clip",
+        "shots": [
+          "bil_goal1",
+          "bil_goal2",
+          "bil_end"
+        ],
+        "tag": {
+          "right": 120,
+          "top": 90,
+          "value": "1-1",
+          "label": "Athletic Club, 6 Dec",
+          "cue": "drew"
+        },
+        "bigcap": {
+          "top": 620,
+          "text": "*8 points* behind Barcelona",
+          "cue": "eight"
+        }
+      }
+    },
+    {
+      "id": "b03",
+      "accent": [
+        "mistake",
+        "Rival Lines"
+      ],
+      "text": "So was benching the best goalscorer in the team a mistake, or did Mourinho know exactly what he was doing? You're watching Rival Lines, and let's get right into it.",
+      "visual": {
+        "type": "seq",
+        "parts": [
+          {
+            "type": "trio",
+            "sting": true,
+            "cues": [
+              "benching",
+              "mistake",
+              "Mourinho"
+            ],
+            "items": [
+              {
+                "kicker": "THE BENCH",
+                "img": "mbappe1",
+                "value": "MBAPPÉ"
+              },
+              {
+                "kicker": "THE COST",
+                "img": "huijsen1",
+                "value": "1-1"
+              },
+              {
+                "kicker": "THE COACH",
+                "img": "mourinho2",
+                "value": "MOURINHO",
+                "hot": true
+              }
+            ]
+          },
+          {
+            "type": "clip",
+            "shots": [
+              "osa_open",
+              "ars_open"
+            ],
+            "from": "watching"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b04",
+      "accent": [
+        "twenty-three",
+        "career"
+      ],
+      "text": "To understand why it mattered, you need to understand Mbappé's season, because he has scored twenty-three goals in twenty-three matches for Madrid in all competitions, the best average of his entire career at the top level of European football.",
+      "visual": {
+        "type": "seq",
+        "parts": [
+          {
+            "type": "strip",
+            "img": "mbappe1",
+            "side": "right",
+            "lines": [
+              "23 GOALS",
+              "23 MATCHES"
+            ],
+            "cues": [
+              "twenty-three",
+              "matches"
+            ]
+          },
+          {
+            "type": "clip",
+            "shots": [
+              "osa_mbappe",
+              "osa_cel"
+            ],
+            "from": "average"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b05",
+      "accent": [
+        "bench",
+        "VAR"
+      ],
+      "text": "On the sixth of December at Athletic Club, Mbappé started on the bench, and just over half an hour in, Aurélien Tchouaméni was sent off after a VAR review.",
+      "visual": {
+        "type": "clip",
+        "shots": [
+          "bil_open",
+          "bil_duel",
+          "bil_open@3"
+        ],
+        "tag": {
+          "right": 120,
+          "top": 90,
+          "value": "33'",
+          "label": "Tchouaméni sent off (VAR)",
+          "cue": "sent"
+        },
+        "bigcap": {
+          "top": 620,
+          "text": "Mbappé *starts on the bench*",
+          "cue": "started"
+        }
+      }
+    },
+    {
+      "id": "b06",
+      "accent": [
+        "Laporte",
+        "Huijsen"
+      ],
+      "text": "Aymeric Laporte put Athletic ahead early in the second half, and Dean Huijsen equalised five minutes later, so ten-man Madrid left with a one-all draw.",
+      "visual": {
+        "type": "seq",
+        "parts": [
+          {
+            "type": "clip",
+            "shots": [
+              "bil_goal1"
+            ],
+            "tag": {
+              "right": 120,
+              "top": 90,
+              "value": "51'",
+              "label": "Laporte",
+              "cue": "Laporte"
+            }
+          },
+          {
+            "type": "circle",
+            "img": "huijsen1",
+            "side": "right",
+            "from": "Huijsen",
+            "tag": {
+              "value": "56'",
+              "label": "Huijsen equalises",
+              "cue": "Huijsen",
+              "left": 140,
+              "top": 140,
+              "size": 100
+            }
+          },
+          {
+            "type": "clip",
+            "shots": [
+              "bil_goal2@2"
+            ],
+            "from": "ten-man"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b07",
+      "accent": [
+        "final stretch",
+        "eight"
+      ],
+      "text": "Mbappé only came on for the final stretch, and the result left second-placed Real eight points behind the leaders, Barcelona.",
+      "visual": {
+        "type": "clip",
+        "shots": [
+          "bil_sub",
+          "bil_end@2"
+        ],
+        "tag": {
+          "right": 120,
+          "top": 90,
+          "value": "8 PTS",
+          "label": "behind Barcelona",
+          "cue": "eight"
+        }
+      }
+    },
+    {
+      "id": "b08",
+      "accent": [
+        "Arsenal",
+        "twice"
+      ],
+      "text": "Then came the Champions League, and at the Emirates Madrid beat Arsenal four-two, with Mbappé scoring twice.",
+      "visual": {
+        "type": "clip",
+        "shots": [
+          "ars_open@2",
+          "ars_solo",
+          "ars_cel"
+        ],
+        "tag": {
+          "right": 120,
+          "top": 90,
+          "value": "2-4",
+          "label": "at the Emirates",
+          "cue": "beat"
+        },
+        "bigcap": {
+          "top": 620,
+          "text": "Mbappé scores *twice*",
+          "cue": "twice"
+        }
+      }
+    },
+    {
+      "id": "b09",
+      "accent": [
+        "nobody",
+        "eighteen"
+      ],
+      "text": "Afterwards Mourinho said that everyone knows, but nobody says it, about the points Madrid have dropped in La Liga, and pointed out that in the Champions League they have eighteen points from eighteen.",
+      "visual": {
+        "type": "clip",
+        "shots": [
+          "jm_a",
+          "jm_b"
+        ],
+        "bigcap": {
+          "top": 590,
+          "text": "“Everyone knows, but *nobody says it*.”",
+          "size": 54,
+          "src": "José Mourinho, via journalarta.com, 11 Dec 2026",
+          "cue": "everyone"
+        },
+        "tag": {
+          "right": 120,
+          "top": 90,
+          "value": "18/18",
+          "label": "Champions League points",
+          "cue": "eighteen"
+        }
+      }
+    },
+    {
+      "id": "b10",
+      "accent": [
+        "five-nil",
+        "penalty"
+      ],
+      "text": "And on the thirteenth of December, Madrid thrashed Osasuna five-nil at the Bernabéu, with Mbappé scoring from the penalty spot.",
+      "visual": {
+        "type": "clip",
+        "shots": [
+          "osa_open@2",
+          "osa_pen",
+          "osa_cel"
+        ],
+        "tag": {
+          "right": 120,
+          "top": 90,
+          "value": "5-0",
+          "label": "Osasuna, 13 Dec",
+          "cue": "thrashed"
+        }
+      }
+    },
+    {
+      "id": "b11",
+      "accent": [
+        "hundredth",
+        "Guardiola"
+      ],
+      "text": "It was Mourinho's hundredth La Liga win, in a hundred and thirty-one games, the fastest any coach has reached that mark, one game quicker than Pep Guardiola.",
+      "visual": {
+        "type": "seq",
+        "parts": [
+          {
+            "type": "circle",
+            "img": "mourinho2",
+            "side": "left",
+            "tag": {
+              "value": "100",
+              "label": "La Liga wins in 131 games",
+              "cue": "hundredth",
+              "right": 150,
+              "top": 150,
+              "size": 100
+            }
+          },
+          {
+            "type": "clip",
+            "shots": [
+              "osa_cel@2"
+            ],
+            "from": "fastest"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b12",
+      "accent": [
+        "eight",
+        "Barcelona"
+      ],
+      "text": "But the gap at the top has not closed, and Madrid are still eight points behind Barcelona.",
+      "visual": {
+        "type": "clip",
+        "shots": [
+          "osa_end",
+          "bil_end"
+        ],
+        "bigcap": {
+          "top": 620,
+          "text": "Still *8 points* behind Barcelona",
+          "cue": "eight"
+        }
+      }
+    },
+    {
+      "id": "b13",
+      "accent": [
+        "two points",
+        "twice"
+      ],
+      "text": "So did the bench cost Madrid two points in Bilbao, or did it buy them a night at the Emirates when Mbappé scored twice?",
+      "visual": {
+        "type": "seq",
+        "parts": [
+          {
+            "type": "clip",
+            "shots": [
+              "ars_mbappe@2"
+            ]
+          },
+          {
+            "type": "circle",
+            "imgs": [
+              "mourinho2",
+              "mbappe1"
+            ],
+            "from": "buy",
+            "bigcap": {
+              "text": "Two points *or* two goals?",
+              "pos": "center",
+              "top": 820,
+              "size": 80,
+              "cue": "Emirates"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "b14",
+      "accent": [
+        "Mourinho",
+        "Mbappé"
+      ],
+      "text": "Mourinho or Mbappé? Let me know in the comments, and subscribe to Rival Lines.",
+      "visual": {
+        "type": "seq",
+        "parts": [
+          {
+            "type": "clip",
+            "shots": [
+              "osa_mbappe@2"
+            ]
+          },
+          {
+            "type": "circle",
+            "imgs": [
+              "mourinho2",
+              "mbappe1"
+            ],
+            "from": "Let",
+            "bigcap": {
+              "text": "Mourinho *or* Mbappé?",
+              "pos": "center",
+              "top": 820,
+              "size": 90,
+              "cue": "comments"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

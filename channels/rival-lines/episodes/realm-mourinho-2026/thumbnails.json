@@ -1,0 +1,43 @@
+{
+ "note": "A/B pair on the Football Realm 'faces' formula: same photos and layout, only the words change.",
+ "variants": [
+  {
+   "id": "a",
+   "kind": "faces",
+   "left": {
+    "img": "mourinho2",
+    "word": "BENCHED",
+    "x": -40,
+    "h": 600,
+    "y": 560
+   },
+   "right": {
+    "img": "mbappe1",
+    "word": "23 IN 23",
+    "x": -20,
+    "h": 600,
+    "y": 560
+   },
+   "size": 112
+  },
+  {
+   "id": "b",
+   "kind": "faces",
+   "left": {
+    "img": "mourinho2",
+    "word": "WHY?",
+    "x": -40,
+    "h": 600,
+    "y": 560
+   },
+   "right": {
+    "img": "mbappe1",
+    "word": "BENCHED",
+    "x": -20,
+    "h": 600,
+    "y": 560
+   },
+   "size": 112
+  }
+ ]
+}
