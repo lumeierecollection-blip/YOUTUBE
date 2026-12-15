@@ -1,0 +1,5 @@
+Error: voice produced 53 sentences for 52 script sentences; use exactly one sentence-ending mark per sentence
+    at runFixedShort (file:///home/runner/work/YOUTUBE/YOUTUBE/platform/production/fixed-short.mjs:44:62)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Module.satLong (file:///home/runner/work/YOUTUBE/YOUTUBE/platform/channels/hidden-past/sat-long.mjs:66:18)
+    at async file:///home/runner/work/YOUTUBE/YOUTUBE/platform/preview/run.mjs:20:3
