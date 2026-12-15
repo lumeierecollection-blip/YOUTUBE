@@ -61,7 +61,7 @@ export function GeoMap({ views, base = "s2", terrain = 1.4, hillshade = true, gr
       container: ref.current, interactive: false, attributionControl: false, fadeDuration: 0, canvasContextAttributes: { preserveDrawingBuffer: true }, maxPitch: 80,
       style: { version: 8, sources: { base: { type: "raster", tiles: b.tiles, tileSize: 256, maxzoom: b.maxzoom }, dem: DEM, dem2: DEM }, layers: [
         { id: "bg", type: "background", paint: { "background-color": "#06090f" } },
-        { id: "base", type: "raster", source: "base", paint: { "raster-saturation": grade.saturation ?? -0.25, "raster-contrast": grade.contrast ?? 0.12, "raster-brightness-max": grade.brightnessMax ?? 0.92, "raster-fade-duration": 0 } },
+        { id: "base", type: "raster", source: "base", paint: { "raster-saturation": grade.saturation ?? -0.25, "raster-contrast": grade.contrast ?? 0.12, "raster-brightness-max": grade.brightnessMax ?? 0.92, ...(grade.brightnessMin != null ? { "raster-brightness-min": grade.brightnessMin } : {}), "raster-fade-duration": 0 } },
         ...(hillshade !== false ? [{ id: "hill", type: "hillshade", source: "dem2", paint: { "hillshade-exaggeration": 0.35, "hillshade-shadow-color": "#05070c", "hillshade-highlight-color": "#fff6e0", "hillshade-accent-color": "#0b0f18" } }] : []),
       ], ...(terrain ? { terrain: { source: "dem", exaggeration: terrain } } : {}), sky: { "sky-color": "#0a1220", "horizon-color": "#1b2a44", "fog-color": "#0c1626", "sky-horizon-blend": 0.6, "horizon-fog-blend": 0.7, "fog-ground-blend": 0.35, "atmosphere-blend": 0.6 } },
       center: cam.center, zoom: cam.zoom, pitch: cam.pitch || 0, bearing: cam.bearing || 0,

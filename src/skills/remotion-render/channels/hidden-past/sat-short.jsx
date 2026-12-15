@@ -33,7 +33,7 @@ function RllCap({ captions, pal }) {
   const cur = [...chunks].reverse().find((k) => f >= k.from) || chunks[0];
   const sc = interpolate(f, [cur.from, cur.from + 3], [0.86, 1], clampOpt);
   return (
-    <div style={{ position: "absolute", left: 40, top: 1300, width: 1000, textAlign: "center", fontFamily: '"Nunito", sans-serif', fontWeight: 700, fontSize: 104, lineHeight: 1, color: pal.caption, WebkitTextStroke: `16px ${pal.captionStroke}`, paintOrder: "stroke fill", textShadow: "0 6px 18px rgba(0,0,0,0.55)", transform: `scale(${sc})` }}>{cur.text}</div>
+    <div style={{ position: "absolute", left: 40, top: 1300, width: 1000, textAlign: "center", fontFamily: '"Nunito", sans-serif', fontWeight: 700, fontSize: 104, lineHeight: 1, color: pal.caption, textShadow: [...Array(16)].map((_, i) => { const a = (i / 16) * Math.PI * 2; return `${(Math.cos(a) * 7).toFixed(1)}px ${(Math.sin(a) * 7).toFixed(1)}px 0 ${pal.captionStroke}`; }).join(", ") + ", 0 8px 18px rgba(0,0,0,0.6)", transform: `scale(${sc})` }}>{cur.text}</div>
   );
 }
 
@@ -151,7 +151,7 @@ export function HiddenPastSatShort({ durationInFrames, scenes, captions, geo, cr
   if (!scenes.length) return null;
   const rll = palette && palette.rll;
   const first = camOf(scenes[0].cam), views = [{ f: 0, ...first, zoom: first.zoom - 0.7 }, ...scenes.map((s) => ({ f: Math.round((s.from + s.to) / 2), ...camOf(s.cam) })), { f: durationInFrames, ...camOf(scenes.at(-1).cam) }];
-  // a country label gets its flag badge when the locator data holds that country's flag (data/geo/phase-b/hp-locator.json)
+  // a label that names a country exactly (any kind but water) gets its flag badge when the locator data holds that country's flag (data/geo/phase-b/hp-locator.json)
   const flagOf = (name) => { if (!locator || !locator.flagData) return undefined; const k = Object.keys(locator.flagData).find((n) => n.toLowerCase() === String(name).toLowerCase()); return k ? locator.flagData[k] : undefined; };
   const fills = [], lines = [], points = [], labels = [];
   scenes.forEach((s, si) => (s.overlays || []).forEach((o, oi) => {
@@ -160,15 +160,15 @@ export function HiddenPastSatShort({ durationInFrames, scenes, captions, geo, cr
     if (o.k === "fill") fills.push({ id, data: geo[o.geo], color: o.color, opacity: rll ? Math.max(o.opacity ?? 0.5, 0.8) : o.opacity ?? 0.5, outline: rll ? o.outline || rll.chipText : o.outline, outlineWidth: rll ? Math.max(o.outlineWidth || 0, 4) : o.outlineWidth, from, dur: rll ? 8 : 16, to });
     if (o.k === "line") lines.push({ id, coords: o.geo ? geo[o.geo] : o.coords, color: o.color, width: o.width || 7, dash: o.dash, arrow: o.arrow, from, to, dur: Math.round((o.d ?? 1.2) * FPS) });
     if (o.k === "point") points.push({ id, at: o.at, color: o.color, r: o.r || 10, pulse: o.pulse, from });
-    if (o.k === "label") labels.push({ at: o.at, text: o.text, kind: o.kind || "place", from, to, dx: o.dx, dy: o.dy, flag: rll && (o.kind || "place") === "country" ? flagOf(o.text) : undefined });
+    if (o.k === "label") labels.push({ at: o.at, text: o.text, kind: o.kind || "place", from, to, dx: o.dx, dy: o.dy, flag: rll && o.kind !== "water" ? flagOf(o.text) : undefined });
   }));
   return (
     <AbsoluteFill style={{ background: "#06090f" }}>
       <style>{FONT_FACES}</style>
       {rll ? (
         <>
-          <GeoMap views={views} base="s2" terrain={0} hillshade={false} grade={{ saturation: 0.15, contrast: 0.18, brightnessMax: 1 }} fills={fills} lines={lines} points={points} labels={labels} credit={credit} vignette={0.2}
-            theme={{ rll: true, label: rll.chipText, labelBg: rll.chipBg, zone: palette.overlay.zone, font: COND, flagRim: rll.flagRim, flagSize: 96, rllKinds: { country: { fontSize: 40, letterSpacing: "0.1em", padding: "9px 18px 8px" }, place: { fontSize: 32, letterSpacing: "0.08em", padding: "7px 14px 6px" } } }} />
+          <GeoMap views={views} base="s2" terrain={0} hillshade={false} grade={{ saturation: 0.25, contrast: 0.22, brightnessMax: 1, brightnessMin: 0.06 }} fills={fills} lines={lines} points={points} labels={labels} credit={credit} vignette={0.2}
+            theme={{ rll: true, label: rll.chipText, labelBg: rll.chipBg, zone: palette.overlay.zone, font: COND, flagRim: rll.flagRim, flagSize: 96, rllKinds: { country: { fontSize: 40, letterSpacing: "0.1em", padding: "9px 18px 8px" }, place: { fontSize: 32, letterSpacing: "0.08em", padding: "7px 14px 6px" }, zone: { fontSize: 32, letterSpacing: "0.08em", padding: "7px 14px 6px" } } }} />
           {scenes.map((s, i) => s.stat && <Stat key={i} stat={s.stat} from={s.from + Math.round((s.stat.t ?? 0.4) * FPS)} to={s.to} pop />)}
           <RllFrame pal={rll} sourceTag={sourceTag} />
           <RllCap captions={captions} pal={rll} />
