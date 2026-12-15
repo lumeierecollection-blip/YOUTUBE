@@ -1,0 +1,4378 @@
+{
+ "ok": true,
+ "video": "/tmp/v/YN31DA3o2Qs.mp4",
+ "grid": "4x4",
+ "start": 0,
+ "end": 718.75,
+ "fps": 30,
+ "duration": 718.75,
+ "counts": { "cut": 214, "flash": 0, "appear": 197, "disappear": 146, "change": 954, "hold": 286 },
+ "shots": [
+  { "start": 0, "end": 1.1 },
+  { "start": 1.1, "end": 3.2 },
+  { "start": 3.2, "end": 5.6 },
+  { "start": 5.6, "end": 8.967 },
+  { "start": 8.967, "end": 13.367 },
+  { "start": 13.367, "end": 13.633 },
+  { "start": 13.633, "end": 15.9 },
+  { "start": 15.9, "end": 18.433 },
+  { "start": 18.433, "end": 22.033 },
+  { "start": 22.033, "end": 23.867 },
+  { "start": 23.867, "end": 24.033 },
+  { "start": 24.033, "end": 29.3 },
+  { "start": 29.3, "end": 32.1 },
+  { "start": 32.1, "end": 34.833 },
+  { "start": 34.833, "end": 39.367 },
+  { "start": 39.367, "end": 41.567 },
+  { "start": 41.567, "end": 44.867 },
+  { "start": 44.867, "end": 51.667 },
+  { "start": 51.667, "end": 55.033 },
+  { "start": 55.033, "end": 57.5 },
+  { "start": 57.5, "end": 59.733 },
+  { "start": 59.733, "end": 62.7 },
+  { "start": 62.7, "end": 64.7 },
+  { "start": 64.7, "end": 68.033 },
+  { "start": 68.033, "end": 70.167 },
+  { "start": 70.167, "end": 73.133 },
+  { "start": 73.133, "end": 76.733 },
+  { "start": 76.733, "end": 79.767 },
+  { "start": 79.767, "end": 83.133 },
+  { "start": 83.133, "end": 86.267 },
+  { "start": 86.267, "end": 87.233 },
+  { "start": 87.233, "end": 89.033 },
+  { "start": 89.033, "end": 90.2 },
+  { "start": 90.2, "end": 94.033 },
+  { "start": 94.033, "end": 94.9 },
+  { "start": 94.9, "end": 100.433 },
+  { "start": 100.433, "end": 102.733 },
+  { "start": 102.733, "end": 106.967 },
+  { "start": 106.967, "end": 110.833 },
+  { "start": 110.833, "end": 113.067 },
+  { "start": 113.067, "end": 119.633 },
+  { "start": 119.633, "end": 120.567 },
+  { "start": 120.567, "end": 121.7 },
+  { "start": 121.7, "end": 124.2 },
+  { "start": 124.2, "end": 126.233 },
+  { "start": 126.233, "end": 127.167 },
+  { "start": 127.167, "end": 129.533 },
+  { "start": 129.533, "end": 132.267 },
+  { "start": 132.267, "end": 134.267 },
+  { "start": 134.267, "end": 137.7 },
+  { "start": 137.7, "end": 138.033 },
+  { "start": 138.033, "end": 142.367 },
+  { "start": 142.367, "end": 146.367 },
+  { "start": 146.367, "end": 147.967 },
+  { "start": 147.967, "end": 150.133 },
+  { "start": 150.133, "end": 155.3 },
+  { "start": 155.3, "end": 157.3 },
+  { "start": 157.3, "end": 157.8 },
+  { "start": 157.8, "end": 163.867 },
+  { "start": 163.867, "end": 166.667 },
+  { "start": 166.667, "end": 168.767 },
+  { "start": 168.767, "end": 174.967 },
+  { "start": 174.967, "end": 175.333 },
+  { "start": 175.333, "end": 175.7 },
+  { "start": 175.7, "end": 187 },
+  { "start": 187, "end": 191.8 },
+  { "start": 191.8, "end": 193.367 },
+  { "start": 193.367, "end": 194.833 },
+  { "start": 194.833, "end": 199.733 },
+  { "start": 199.733, "end": 216.133 },
+  { "start": 216.133, "end": 218.067 },
+  { "start": 218.067, "end": 221.4 },
+  { "start": 221.4, "end": 222.467 },
+  { "start": 222.467, "end": 224.533 },
+  { "start": 224.533, "end": 228.767 },
+  { "start": 228.767, "end": 231.467 },
+  { "start": 231.467, "end": 236.033 },
+  { "start": 236.033, "end": 245.967 },
+  { "start": 245.967, "end": 248.2 },
+  { "start": 248.2, "end": 248.367 },
+  { "start": 248.367, "end": 254.367 },
+  { "start": 254.367, "end": 262.467 },
+  { "start": 262.467, "end": 274.9 },
+  { "start": 274.9, "end": 282.033 },
+  { "start": 282.033, "end": 284.1 },
+  { "start": 284.1, "end": 286.267 },
+  { "start": 286.267, "end": 287.467 },
+  { "start": 287.467, "end": 290.833 },
+  { "start": 290.833, "end": 305.6 },
+  { "start": 305.6, "end": 310.333 },
+  { "start": 310.333, "end": 313.367 },
+  { "start": 313.367, "end": 315.867 },
+  { "start": 315.867, "end": 325 },
+  { "start": 325, "end": 325.233 },
+  { "start": 325.233, "end": 330.467 },
+  { "start": 330.467, "end": 335.433 },
+  { "start": 335.433, "end": 340.767 },
+  { "start": 340.767, "end": 344.767 },
+  { "start": 344.767, "end": 348.2 },
+  { "start": 348.2, "end": 348.5 },
+  { "start": 348.5, "end": 351.567 },
+  { "start": 351.567, "end": 355.467 },
+  { "start": 355.467, "end": 361.233 },
+  { "start": 361.233, "end": 363.5 },
+  { "start": 363.5, "end": 364.8 },
+  { "start": 364.8, "end": 372.767 },
+  { "start": 372.767, "end": 378.033 },
+  { "start": 378.033, "end": 387.967 },
+  { "start": 387.967, "end": 393.633 },
+  { "start": 393.633, "end": 396.767 },
+  { "start": 396.767, "end": 400.767 },
+  { "start": 400.767, "end": 402.967 },
+  { "start": 402.967, "end": 407.5 },
+  { "start": 407.5, "end": 412.767 },
+  { "start": 412.767, "end": 417.1 },
+  { "start": 417.1, "end": 421.3 },
+  { "start": 421.3, "end": 424.767 },
+  { "start": 424.767, "end": 427.567 },
+  { "start": 427.567, "end": 430 },
+  { "start": 430, "end": 431.633 },
+  { "start": 431.633, "end": 433.833 },
+  { "start": 433.833, "end": 439.867 },
+  { "start": 439.867, "end": 447.967 },
+  { "start": 447.967, "end": 454.2 },
+  { "start": 454.2, "end": 457.5 },
+  { "start": 457.5, "end": 461.633 },
+  { "start": 461.633, "end": 466.533 },
+  { "start": 466.533, "end": 468.167 },
+  { "start": 468.167, "end": 469.467 },
+  { "start": 469.467, "end": 469.733 },
+  { "start": 469.733, "end": 471.267 },
+  { "start": 471.267, "end": 473 },
+  { "start": 473, "end": 479.567 },
+  { "start": 479.567, "end": 485.967 },
+  { "start": 485.967, "end": 487.733 },
+  { "start": 487.733, "end": 489.733 },
+  { "start": 489.733, "end": 492.367 },
+  { "start": 492.367, "end": 493.4 },
+  { "start": 493.4, "end": 495.267 },
+  { "start": 495.267, "end": 496.2 },
+  { "start": 496.2, "end": 497.133 },
+  { "start": 497.133, "end": 498.267 },
+  { "start": 498.267, "end": 502 },
+  { "start": 502, "end": 504.7 },
+  { "start": 504.7, "end": 507.033 },
+  { "start": 507.033, "end": 520 },
+  { "start": 520, "end": 522.3 },
+  { "start": 522.3, "end": 524.1 },
+  { "start": 524.1, "end": 532.667 },
+  { "start": 532.667, "end": 534.5 },
+  { "start": 534.5, "end": 536.967 },
+  { "start": 536.967, "end": 539.767 },
+  { "start": 539.767, "end": 542.233 },
+  { "start": 542.233, "end": 545.5 },
+  { "start": 545.5, "end": 548.133 },
+  { "start": 548.133, "end": 553.133 },
+  { "start": 553.133, "end": 555.933 },
+  { "start": 555.933, "end": 565.167 },
+  { "start": 565.167, "end": 569.833 },
+  { "start": 569.833, "end": 572.3 },
+  { "start": 572.3, "end": 573.7 },
+  { "start": 573.7, "end": 575.567 },
+  { "start": 575.567, "end": 577.033 },
+  { "start": 577.033, "end": 579.5 },
+  { "start": 579.5, "end": 580.867 },
+  { "start": 580.867, "end": 582.033 },
+  { "start": 582.033, "end": 583.3 },
+  { "start": 583.3, "end": 584.067 },
+  { "start": 584.067, "end": 591.167 },
+  { "start": 591.167, "end": 593.767 },
+  { "start": 593.767, "end": 599.4 },
+  { "start": 599.4, "end": 601.033 },
+  { "start": 601.033, "end": 603.7 },
+  { "start": 603.7, "end": 610.967 },
+  { "start": 610.967, "end": 616.967 },
+  { "start": 616.967, "end": 620.333 },
+  { "start": 620.333, "end": 621.167 },
+  { "start": 621.167, "end": 623.3 },
+  { "start": 623.3, "end": 624.3 },
+  { "start": 624.3, "end": 625.667 },
+  { "start": 625.667, "end": 627.4 },
+  { "start": 627.4, "end": 628.567 },
+  { "start": 628.567, "end": 630.167 },
+  { "start": 630.167, "end": 630.933 },
+  { "start": 630.933, "end": 632.467 },
+  { "start": 632.467, "end": 633.933 },
+  { "start": 633.933, "end": 637.133 },
+  { "start": 637.133, "end": 639.133 },
+  { "start": 639.133, "end": 643.933 },
+  { "start": 643.933, "end": 646.5 },
+  { "start": 646.5, "end": 647.2 },
+  { "start": 647.2, "end": 648 },
+  { "start": 648, "end": 649.867 },
+  { "start": 649.867, "end": 651.7 },
+  { "start": 651.7, "end": 653.533 },
+  { "start": 653.533, "end": 663.633 },
+  { "start": 663.633, "end": 667.4 },
+  { "start": 667.4, "end": 668.433 },
+  { "start": 668.433, "end": 668.567 },
+  { "start": 668.567, "end": 669.633 },
+  { "start": 669.633, "end": 672.2 },
+  { "start": 672.2, "end": 675.4 },
+  { "start": 675.4, "end": 679.733 },
+  { "start": 679.733, "end": 681.9 },
+  { "start": 681.9, "end": 686.067 },
+  { "start": 686.067, "end": 686.433 },
+  { "start": 686.433, "end": 688.033 },
+  { "start": 688.033, "end": 691.333 },
+  { "start": 691.333, "end": 700.533 },
+  { "start": 700.533, "end": 702.7 },
+  { "start": 702.7, "end": 706.833 },
+  { "start": 706.833, "end": 708.533 },
+  { "start": 708.533, "end": 710.2 },
+  { "start": 710.2, "end": 712.367 },
+  { "start": 712.367, "end": 718.75 }
+ ],
+ "holds": [
+  { "t": 3.2, "seconds": 0.63 },
+  { "t": 4.533, "seconds": 0.67 },
+  { "t": 16.3, "seconds": 0.93 },
+  { "t": 17.5, "seconds": 0.93 },
+  { "t": 30.967, "seconds": 0.63 },
+  { "t": 31.6, "seconds": 0.5 },
+  { "t": 44.867, "seconds": 0.8 },
+  { "t": 45.667, "seconds": 0.97 },
+  { "t": 46.633, "seconds": 0.63 },
+  { "t": 47.733, "seconds": 0.9 },
+  { "t": 49.333, "seconds": 1.6 },
+  { "t": 50.933, "seconds": 0.73 },
+  { "t": 51.667, "seconds": 0.8 },
+  { "t": 52.467, "seconds": 1.1 },
+  { "t": 53.567, "seconds": 1.47 },
+  { "t": 55.033, "seconds": 0.87 },
+  { "t": 56.7, "seconds": 0.8 },
+  { "t": 58.3, "seconds": 1.43 },
+  { "t": 65.533, "seconds": 0.63 },
+  { "t": 66.833, "seconds": 1.2 },
+  { "t": 69.567, "seconds": 0.6 },
+  { "t": 72.6, "seconds": 0.53 },
+  { "t": 73.7, "seconds": 0.5 },
+  { "t": 90.333, "seconds": 0.83 },
+  { "t": 92.567, "seconds": 0.63 },
+  { "t": 96.033, "seconds": 1.03 },
+  { "t": 97.067, "seconds": 0.8 },
+  { "t": 97.867, "seconds": 0.63 },
+  { "t": 98.5, "seconds": 0.83 },
+  { "t": 99.467, "seconds": 0.97 },
+  { "t": 100.433, "seconds": 0.6 },
+  { "t": 101.433, "seconds": 0.5 },
+  { "t": 101.933, "seconds": 0.63 },
+  { "t": 103.5, "seconds": 1.8 },
+  { "t": 105.3, "seconds": 0.97 },
+  { "t": 106.267, "seconds": 0.7 },
+  { "t": 107.2, "seconds": 0.67 },
+  { "t": 107.867, "seconds": 0.57 },
+  { "t": 108.433, "seconds": 0.87 },
+  { "t": 109.3, "seconds": 1.53 },
+  { "t": 146.367, "seconds": 1.1 },
+  { "t": 147.467, "seconds": 0.5 },
+  { "t": 158.033, "seconds": 0.5 },
+  { "t": 158.533, "seconds": 1.1 },
+  { "t": 159.633, "seconds": 0.57 },
+  { "t": 160.333, "seconds": 0.6 },
+  { "t": 162.333, "seconds": 0.6 },
+  { "t": 163.133, "seconds": 0.73 },
+  { "t": 165.5, "seconds": 0.6 },
+  { "t": 166.1, "seconds": 0.5 },
+  { "t": 171.267, "seconds": 1.13 },
+  { "t": 172.967, "seconds": 0.87 },
+  { "t": 178.6, "seconds": 0.6 },
+  { "t": 180.867, "seconds": 0.6 },
+  { "t": 185.3, "seconds": 1.7 },
+  { "t": 209.2, "seconds": 1.1 },
+  { "t": 210.3, "seconds": 1.2 },
+  { "t": 211.5, "seconds": 0.63 },
+  { "t": 212.833, "seconds": 0.87 },
+  { "t": 214.767, "seconds": 1.37 },
+  { "t": 236.233, "seconds": 0.83 },
+  { "t": 237.067, "seconds": 0.67 },
+  { "t": 237.933, "seconds": 0.63 },
+  { "t": 238.867, "seconds": 1.03 },
+  { "t": 240.267, "seconds": 0.87 },
+  { "t": 241.167, "seconds": 0.6 },
+  { "t": 242.533, "seconds": 0.6 },
+  { "t": 243.5, "seconds": 0.73 },
+  { "t": 244.567, "seconds": 0.77 },
+  { "t": 245.333, "seconds": 0.63 },
+  { "t": 247.533, "seconds": 0.67 },
+  { "t": 252.6, "seconds": 1.77 },
+  { "t": 258.133, "seconds": 0.53 },
+  { "t": 261.7, "seconds": 0.53 },
+  { "t": 275.233, "seconds": 1.2 },
+  { "t": 276.433, "seconds": 0.7 },
+  { "t": 277.133, "seconds": 0.57 },
+  { "t": 277.7, "seconds": 0.8 },
+  { "t": 279.467, "seconds": 1.27 },
+  { "t": 280.733, "seconds": 1.3 },
+  { "t": 297.967, "seconds": 0.5 },
+  { "t": 302.767, "seconds": 0.6 },
+  { "t": 305.633, "seconds": 1.33 },
+  { "t": 307.467, "seconds": 0.67 },
+  { "t": 309.233, "seconds": 1.1 },
+  { "t": 330.633, "seconds": 1.67 },
+  { "t": 332.3, "seconds": 0.97 },
+  { "t": 333.267, "seconds": 0.57 },
+  { "t": 334.5, "seconds": 0.93 },
+  { "t": 336.767, "seconds": 0.9 },
+  { "t": 338.933, "seconds": 0.5 },
+  { "t": 342.7, "seconds": 1.07 },
+  { "t": 345.667, "seconds": 0.87 },
+  { "t": 346.533, "seconds": 0.5 },
+  { "t": 347.333, "seconds": 0.6 },
+  { "t": 348.5, "seconds": 0.63 },
+  { "t": 351, "seconds": 0.57 },
+  { "t": 355.767, "seconds": 0.7 },
+  { "t": 356.8, "seconds": 0.7 },
+  { "t": 358.4, "seconds": 0.87 },
+  { "t": 359.267, "seconds": 1.03 },
+  { "t": 360.3, "seconds": 0.93 },
+  { "t": 362.3, "seconds": 1 },
+  { "t": 363.867, "seconds": 0.93 },
+  { "t": 365.1, "seconds": 1.9 },
+  { "t": 367.433, "seconds": 0.8 },
+  { "t": 368.233, "seconds": 1.17 },
+  { "t": 370.133, "seconds": 2.1 },
+  { "t": 372.233, "seconds": 0.53 },
+  { "t": 373.6, "seconds": 0.83 },
+  { "t": 374.967, "seconds": 1.8 },
+  { "t": 377.267, "seconds": 0.77 },
+  { "t": 381.167, "seconds": 0.97 },
+  { "t": 382.133, "seconds": 0.53 },
+  { "t": 384.833, "seconds": 0.8 },
+  { "t": 385.633, "seconds": 1.03 },
+  { "t": 386.667, "seconds": 1.3 },
+  { "t": 390.167, "seconds": 0.57 },
+  { "t": 391.467, "seconds": 0.93 },
+  { "t": 392.833, "seconds": 0.8 },
+  { "t": 393.633, "seconds": 0.57 },
+  { "t": 395.733, "seconds": 0.53 },
+  { "t": 396.267, "seconds": 0.5 },
+  { "t": 417.9, "seconds": 0.63 },
+  { "t": 421.533, "seconds": 0.73 },
+  { "t": 422.267, "seconds": 1.03 },
+  { "t": 424.133, "seconds": 0.63 },
+  { "t": 428.367, "seconds": 0.93 },
+  { "t": 429.3, "seconds": 0.7 },
+  { "t": 431.633, "seconds": 0.77 },
+  { "t": 433.233, "seconds": 0.6 },
+  { "t": 434.2, "seconds": 1.27 },
+  { "t": 435.467, "seconds": 0.73 },
+  { "t": 436.667, "seconds": 0.57 },
+  { "t": 437.467, "seconds": 0.63 },
+  { "t": 438.267, "seconds": 0.5 },
+  { "t": 439.167, "seconds": 0.7 },
+  { "t": 461.833, "seconds": 1.4 },
+  { "t": 463.8, "seconds": 0.57 },
+  { "t": 465.233, "seconds": 1.3 },
+  { "t": 478.4, "seconds": 0.63 },
+  { "t": 492.9, "seconds": 0.5 },
+  { "t": 505.033, "seconds": 0.7 },
+  { "t": 505.733, "seconds": 1.3 },
+  { "t": 521.767, "seconds": 0.53 },
+  { "t": 540.633, "seconds": 0.63 },
+  { "t": 544.3, "seconds": 1.2 },
+  { "t": 549.133, "seconds": 0.7 },
+  { "t": 549.833, "seconds": 1.43 },
+  { "t": 553.333, "seconds": 1.5 },
+  { "t": 554.833, "seconds": 1.1 },
+  { "t": 557.333, "seconds": 0.77 },
+  { "t": 558.1, "seconds": 0.7 },
+  { "t": 558.833, "seconds": 0.6 },
+  { "t": 559.433, "seconds": 0.63 },
+  { "t": 565.833, "seconds": 0.7 },
+  { "t": 567.567, "seconds": 0.67 },
+  { "t": 568.933, "seconds": 0.5 },
+  { "t": 576.533, "seconds": 0.5 },
+  { "t": 577.433, "seconds": 0.93 },
+  { "t": 580.267, "seconds": 0.6 },
+  { "t": 581.1, "seconds": 0.93 },
+  { "t": 582.367, "seconds": 0.9 },
+  { "t": 584.3, "seconds": 0.9 },
+  { "t": 585.2, "seconds": 1.37 },
+  { "t": 586.567, "seconds": 0.7 },
+  { "t": 589.033, "seconds": 0.63 },
+  { "t": 589.667, "seconds": 1.5 },
+  { "t": 601.967, "seconds": 0.93 },
+  { "t": 602.9, "seconds": 0.8 },
+  { "t": 642.367, "seconds": 0.63 },
+  { "t": 643.4, "seconds": 0.53 },
+  { "t": 645.467, "seconds": 1 },
+  { "t": 650.9, "seconds": 0.6 },
+  { "t": 654.067, "seconds": 0.6 },
+  { "t": 659.067, "seconds": 0.63 },
+  { "t": 669.8, "seconds": 1.1 },
+  { "t": 671.133, "seconds": 1.07 },
+  { "t": 674.567, "seconds": 0.83 },
+  { "t": 675.4, "seconds": 0.93 },
+  { "t": 714.167, "seconds": 1 },
+  { "t": 715.167, "seconds": 1.2 },
+  { "t": 716.367, "seconds": 0.73 },
+  { "t": 717.1, "seconds": 1.57 }
+ ],
+ "sound": {
+  "bpm": null,
+  "beats": 0,
+  "onsets": 4402,
+  "strong_onsets": [ 1.744, 2.862, 22.681, 26.445, 29.632, 30.815, 34.488, 43.669, 45.137, 46.585, 47.332, 48.635, 52.303, 53.06, 53.366, 56.573, 63.053, 77.11, 81.665, 84.622, 94.168, 95.682, 97.06, 133.427, 134.57, 161.13, 161.165, 164.457, 168.992, 169.539, 179.286, 179.321, 179.366, 181.651, 181.686, 183.941, 183.976, 194.27, 194.686, 203.019, 206.267, 207.344, 208.687, 212.175, 212.686, 229.098, 231.514, 231.905, 236.014, 237.152, 239.507, 239.783, 241.812, 248.447, 284.834, 329.851, 333.84, 335.915, 349.32, 372.067, 377.223, 378.516, 390.779, 390.839 ]
+ },
+ "windows": [
+  {
+   "start": 0,
+   "end": 1.366,
+   "what": [ "appear r3c0", "change r0c0,r0c1,r0c2,r1c1,r1c2,r2c1,r3c1,r3c2", "cut", "change r3c3" ],
+   "onsets": [ 0.195, 0.662, 0.812, 0.862, 1.318 ],
+   "onset_frames": [ 2, 33, 37 ]
+  },
+  {
+   "start": 1.5,
+   "end": 1.8,
+   "what": [ "change r3c1", "change r3c0,r3c1" ],
+   "onsets": [ 1.554, 1.744 ],
+   "onset_frames": [ 47, 51 ]
+  },
+  {
+   "start": 2.066,
+   "end": 3.267,
+   "what": [ "change r0c1,r1c1,r2c1,r3c0,r3c2,r3c3", "change r0c1,r1c1,r3c0,r3c2", "change r3c0,r3c2", "change r1c1,r3c2", "cut" ],
+   "onsets": [ 2.28, 2.411, 2.646, 2.862, 3.102 ],
+   "onset_frames": [ 64, 73, 83, 88, 96 ]
+  },
+  {
+   "start": 3.766,
+   "end": 4.6,
+   "what": [ "appear r1c1,r2c1", "appear r1c3,r2c3", "change r1c2,r2c2" ],
+   "onsets": [ 4.365, 4.535 ],
+   "onset_frames": [ 115, 128, 130 ]
+  },
+  {
+   "start": 5.133,
+   "end": 5.267,
+   "what": [ "appear r1c2,r2c2" ],
+   "onset_frames": [ 156 ]
+  },
+  {
+   "start": 5.533,
+   "end": 6.5,
+   "what": [ "cut", "change r0c2,r1c2,r2c1", "change r0c2,r1c2,r2c1,r3c2", "change r0c2,r1c2,r3c2", "change r2c2", "change r2c2" ],
+   "onsets": [ 6.004, 6.089, 6.229, 6.47 ],
+   "onset_frames": [ 168, 172, 175, 178, 185, 190 ]
+  },
+  {
+   "start": 6.566,
+   "end": 7.7,
+   "what": [ "change r0c2,r1c2,r2c1,r2c2,r2c3,r3c2", "appear r3c1" ],
+   "onsets": [ 6.745, 6.896, 7.006, 7.091, 7.302, 7.512, 7.552 ],
+   "onset_frames": [ 199, 211 ]
+  },
+  {
+   "start": 7.666,
+   "end": 9.034,
+   "what": [ "change r0c2,r2c2,r2c3,r3c2", "change r0c2,r1c1,r1c2,r1c3,r2c1,r3c2", "change r0c2,r0c3,r1c1,r1c2,r1c3,r2c1", "cut" ],
+   "onsets": [ 7.768, 7.923, 8.123, 8.264, 8.354, 8.504, 8.67, 8.85, 8.97 ],
+   "onset_frames": [ 232, 244, 251, 269 ]
+  },
+  {
+   "start": 9,
+   "end": 9.867,
+   "what": [ "change r0c0,r1c3,r3c1,r3c3", "change r1c3,r3c3", "change r1c2,r1c3,r2c1,r2c3" ],
+   "onsets": [ 9.035, 9.071, 9.276, 9.356, 9.446 ],
+   "onset_frames": [ 272, 285, 291 ]
+  },
+  {
+   "start": 9.833,
+   "end": 11.267,
+   "what": [ "change r0c2,r1c1,r1c2,r1c3,r2c1,r2c3,r3c2,r3c3", "appear r3c1", "change r0c2,r1c2,r1c3,r2c3,r3c2,r3c3", "change r2c3" ],
+   "onsets": [ 10.108, 10.208, 10.424, 10.584, 11.22 ],
+   "onset_frames": [ 297, 302, 333, 336 ]
+  },
+  {
+   "start": 11.333,
+   "end": 12.367,
+   "what": [ "change r2c2,r3c2,r3c3", "change r2c2,r2c3,r3c2,r3c3", "appear r3c1", "change r2c2,r3c2,r3c3", "change r3c2" ],
+   "onsets": [ 11.591, 11.912, 11.992, 12.052, 12.178 ],
+   "onset_frames": [ 342, 345, 350, 363, 369 ]
+  },
+  {
+   "start": 12.333,
+   "end": 13.7,
+   "what": [ "change r0c2,r1c2,r2c2,r2c3,r3c2,r3c3", "disappear r0c0", "change r2c2,r3c2,r3c3", "change r2c2", "cut", "change r0c3,r3c1,r3c2", "cut" ],
+   "onsets": [ 12.659, 12.844, 13.466 ],
+   "onset_frames": [ 372, 374, 387, 393, 401, 406, 409 ]
+  },
+  {
+   "start": 13.8,
+   "end": 14.034,
+   "what": [ "change r3c3" ],
+   "onsets": [ 13.907, 14.007 ],
+   "onset_frames": [ 416 ]
+  },
+  {
+   "start": 14,
+   "end": 15.467,
+   "what": [ "change r0c1,r0c2,r0c3,r1c0,r2c3,r3c0,r3c1,r3c3" ],
+   "onsets": [ 14.007, 14.363, 14.728, 14.874, 14.974, 15.114, 15.305 ],
+   "onset_frames": [ 422 ]
+  },
+  {
+   "start": 15.633,
+   "end": 15.967,
+   "what": [ "change r0c2", "cut" ],
+   "onset_frames": [ 471, 477 ]
+  },
+  {
+   "start": 16.233,
+   "end": 16.367,
+   "what": [ "appear r3c1,r3c2" ],
+   "onsets": [ 16.242 ],
+   "onset_frames": [ 489 ]
+  },
+  {
+   "start": 17.166,
+   "end": 17.6,
+   "what": [ "change r1c3,r2c3", "appear r1c2,r2c2,r3c1,r3c2" ],
+   "onsets": [ 17.229 ],
+   "onset_frames": [ 517, 520 ]
+  },
+  {
+   "start": 18.366,
+   "end": 18.5,
+   "what": [ "cut" ],
+   "onset_frames": [ 553 ]
+  },
+  {
+   "start": 18.933,
+   "end": 19.133,
+   "what": [ "change r1c3,r3c1,r3c2" ],
+   "onsets": [ 19.028, 19.093 ],
+   "onset_frames": [ 570 ]
+  },
+  {
+   "start": 19.533,
+   "end": 21.933,
+   "what": [ "change r1c0,r1c3,r2c0,r2c1,r3c2", "appear r3c1,r3c2" ],
+   "onsets": [ 19.715, 19.82, 20.246, 20.491, 20.687, 20.827, 20.972, 21.143, 21.429, 21.559, 21.634 ],
+   "onset_frames": [ 588, 589 ]
+  },
+  {
+   "start": 21.166,
+   "end": 21.3,
+   "what": [ "disappear r3c1" ],
+   "onset_frames": [ 637 ]
+  },
+  {
+   "start": 21.966,
+   "end": 22.366,
+   "what": [ "cut", "change r3c2,r3c3" ],
+   "onsets": [ 22.095, 22.15, 22.316 ],
+   "onset_frames": [ 661, 667 ]
+  },
+  {
+   "start": 22.466,
+   "end": 23.934,
+   "what": [ "change r0c3,r1c0,r1c3,r2c2,r3c2,r3c3", "change r3c2", "cut" ],
+   "onsets": [ 22.571, 22.681, 22.757, 22.887, 23.067, 23.193, 23.268, 23.353, 23.478, 23.704, 23.759 ],
+   "onset_frames": [ 676, 714, 716 ]
+  },
+  {
+   "start": 23.966,
+   "end": 24.967,
+   "what": [ "cut", "change r0c0,r1c1,r1c2", "change r1c1,r1c2,r2c0,r2c1,r2c2", "appear r3c2", "change r1c1,r1c2,r2c0,r2c1,r2c2", "appear r3c1", "change r2c2" ],
+   "onsets": [ 24.12, 24.25, 24.45, 24.566, 24.826 ],
+   "onset_frames": [ 721, 726, 733, 736, 739, 747 ]
+  },
+  {
+   "start": 24.933,
+   "end": 26.367,
+   "what": [ "change r1c1,r1c2,r2c1,r2c2", "appear r3c1", "change r1c1,r1c2,r2c1,r2c2", "appear r3c1", "appear r3c2", "change r1c0,r1c2,r1c3,r2c1" ],
+   "onsets": [ 25.042, 25.252, 25.448, 25.568, 25.763, 25.904, 26.009, 26.249 ],
+   "onset_frames": [ 750, 758, 768, 769, 780, 789 ]
+  },
+  {
+   "start": 26.433,
+   "end": 27.633,
+   "what": [ "disappear r3c0,r3c1,r3c2", "change r2c1", "change r2c1", "appear r3c1", "change r2c1,r3c2", "change r3c2", "change r2c1", "change r0c0,r3c2,r3c3" ],
+   "onsets": [ 26.445, 26.505, 26.575, 26.675, 26.856, 27.081 ],
+   "onset_frames": [ 795, 798, 808, 820, 823, 826 ]
+  },
+  {
+   "start": 27.566,
+   "end": 28.733,
+   "what": [ "appear r3c0,r3c1,r3c2", "change r2c1", "change r0c1,r0c2,r1c1,r1c2,r2c1,r2c2", "change r1c2,r2c1", "change r2c1" ],
+   "onsets": [ 27.768, 27.903, 28.064, 28.164, 28.234, 28.344, 28.495, 28.545 ],
+   "onset_frames": [ 829, 832, 835, 846, 858 ]
+  },
+  {
+   "start": 28.733,
+   "end": 30.167,
+   "what": [ "change r1c1,r1c2,r2c1", "cut", "change r1c0,r1c1", "appear r1c1", "change r1c0,r2c0" ],
+   "onsets": [ 28.81, 28.981, 29.081, 29.116, 29.186, 29.372, 29.632, 29.717, 29.823, 30.078 ],
+   "onset_frames": [ 864, 879, 884, 891, 903 ]
+  },
+  {
+   "start": 30.2,
+   "end": 30.567,
+   "what": [ "change r2c1", "change r1c1,r2c1" ],
+   "onsets": [ 30.264, 30.504 ],
+   "onset_frames": [ 908, 915 ]
+  },
+  {
+   "start": 30.9,
+   "end": 31.667,
+   "what": [ "appear r2c0", "change r2c0", "change r2c1", "change r2c1" ],
+   "onsets": [ 31.05, 31.1, 31.291, 31.446, 31.541, 31.597 ],
+   "onset_frames": [ 929, 939, 944, 948 ]
+  },
+  {
+   "start": 32.033,
+   "end": 33.467,
+   "what": [ "cut", "change r0c0,r1c1,r2c1,r3c1,r3c2", "change r2c1", "change r1c1,r3c3" ],
+   "onsets": [ 32.138, 32.178, 32.298, 32.524, 32.609, 32.784, 33.14, 33.396 ],
+   "onset_frames": [ 963, 966, 991, 996 ]
+  },
+  {
+   "start": 33.4,
+   "end": 34.9,
+   "what": [ "appear r3c0", "change r3c1", "change r1c1,r2c1,r2c2,r3c1,r3c2", "change r3c2", "change r3c2", "change r3c3", "cut" ],
+   "onsets": [ 33.556, 33.701, 33.736, 33.812, 33.902, 33.952, 34.067, 34.197, 34.368, 34.488, 34.663 ],
+   "onset_frames": [ 1004, 1006, 1011, 1025, 1030, 1035, 1045 ]
+  },
+  {
+   "start": 35.766,
+   "end": 37.034,
+   "what": [ "change r1c0,r1c1,r1c2,r2c1,r2c2", "disappear r3c2", "change r1c0,r1c1,r1c2,r2c1,r2c2,r3c1" ],
+   "onsets": [ 35.946, 36.077, 36.157, 36.503, 36.633, 36.703, 36.788, 36.924 ],
+   "onset_frames": [ 1075, 1091 ]
+  },
+  {
+   "start": 37.1,
+   "end": 38.3,
+   "what": [ "change r2c1", "appear r3c2", "change r3c1", "change r1c0,r1c1,r1c2,r1c3,r2c0,r2c2,r2c3,r3c0,r3c1,r3c3", "change r1c0,r1c3,r2c2,r2c3,r3c3" ],
+   "onsets": [ 37.274, 37.38, 37.525, 37.68, 37.841, 38.091, 38.206 ],
+   "onset_frames": [ 1115, 1120, 1123, 1146 ]
+  },
+  {
+   "start": 38.566,
+   "end": 38.966,
+   "what": [ "change r1c0,r1c2,r2c2,r2c3,r3c3", "disappear r3c1,r3c2" ],
+   "onsets": [ 38.582, 38.708, 38.798, 38.923 ],
+   "onset_frames": [ 1159, 1161 ]
+  },
+  {
+   "start": 39.3,
+   "end": 39.434,
+   "what": [ "cut" ],
+   "onsets": [ 39.369, 39.424 ],
+   "onset_frames": [ 1181 ]
+  },
+  {
+   "start": 39.4,
+   "end": 41.5,
+   "what": [ "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c3,r3c0,r3c1,r3c2,r3c3" ],
+   "onsets": [ 39.424, 39.545, 39.82, 39.86, 39.965, 40.076, 40.757, 41.108, 41.198, 41.339 ],
+   "onset_frames": [ 1184 ]
+  },
+  {
+   "start": 41.5,
+   "end": 41.767,
+   "what": [ "cut", "change r0c2" ],
+   "onsets": [ 41.644 ],
+   "onset_frames": [ 1247, 1251 ]
+  },
+  {
+   "start": 42.566,
+   "end": 42.7,
+   "what": [ "disappear r3c1", "change r3c2" ],
+   "onsets": [ 42.576 ],
+   "onset_frames": [ 1279 ]
+  },
+  {
+   "start": 43.033,
+   "end": 44.5,
+   "what": [ "change r0c2,r1c2,r2c2,r3c2", "change r0c1,r0c2,r1c1,r1c2,r2c1,r2c2,r3c0,r3c1,r3c2", "change r0c1,r0c2,r1c2,r2c2" ],
+   "onsets": [ 43.072, 43.368, 43.498, 43.569, 43.669, 43.839, 43.995, 44.155, 44.255, 44.385 ],
+   "onset_frames": [ 1293, 1299, 1330 ]
+  },
+  {
+   "start": 44.466,
+   "end": 44.934,
+   "what": [ "change r0c1,r0c2,r1c2,r2c2", "cut" ],
+   "onsets": [ 44.551, 44.596, 44.666 ],
+   "onset_frames": [ 1336, 1346 ]
+  },
+  {
+   "start": 45.6,
+   "end": 45.734,
+   "what": [ "appear r3c1,r3c2" ],
+   "onset_frames": [ 1370 ]
+  },
+  {
+   "start": 46.566,
+   "end": 46.7,
+   "what": [ "disappear r3c1,r3c2" ],
+   "onsets": [ 46.585, 46.671 ],
+   "onset_frames": [ 1399 ]
+  },
+  {
+   "start": 47.2,
+   "end": 47.8,
+   "what": [ "change r1c0,r1c1", "appear r3c1,r3c2" ],
+   "onsets": [ 47.332, 47.417, 47.638, 47.798 ],
+   "onset_frames": [ 1418, 1432 ]
+  },
+  {
+   "start": 48.566,
+   "end": 48.933,
+   "what": [ "disappear r1c0,r1c1" ],
+   "onsets": [ 48.635, 48.891 ],
+   "onset_frames": [ 1459 ]
+  },
+  {
+   "start": 49.266,
+   "end": 49.4,
+   "what": [ "disappear r3c1,r3c2" ],
+   "onsets": [ 49.327 ],
+   "onset_frames": [ 1480 ]
+  },
+  {
+   "start": 50.866,
+   "end": 51,
+   "what": [ "disappear r3c1,r3c2" ],
+   "onsets": [ 50.95 ],
+   "onset_frames": [ 1528 ]
+  },
+  {
+   "start": 51.6,
+   "end": 51.734,
+   "what": [ "cut" ],
+   "onset_frames": [ 1550 ]
+  },
+  {
+   "start": 52.4,
+   "end": 52.534,
+   "what": [ "appear r3c1,r3c2" ],
+   "onsets": [ 52.439 ],
+   "onset_frames": [ 1574 ]
+  },
+  {
+   "start": 53.5,
+   "end": 53.634,
+   "what": [ "disappear r3c1,r3c2" ],
+   "onsets": [ 53.581 ],
+   "onset_frames": [ 1607 ]
+  },
+  {
+   "start": 54.966,
+   "end": 55.1,
+   "what": [ "cut" ],
+   "onset_frames": [ 1651 ]
+  },
+  {
+   "start": 56.633,
+   "end": 56.767,
+   "what": [ "appear r3c1,r3c2" ],
+   "onsets": [ 56.748 ],
+   "onset_frames": [ 1701 ]
+  },
+  {
+   "start": 57.433,
+   "end": 57.867,
+   "what": [ "cut", "change r2c2" ],
+   "onsets": [ 57.475, 57.56, 57.691, 57.756, 57.796 ],
+   "onset_frames": [ 1725, 1734 ]
+  },
+  {
+   "start": 58.233,
+   "end": 58.367,
+   "what": [ "appear r3c1,r3c2" ],
+   "onsets": [ 58.277 ],
+   "onset_frames": [ 1749 ]
+  },
+  {
+   "start": 59.666,
+   "end": 60.067,
+   "what": [ "cut", "change r0c2,r2c0,r3c1" ],
+   "onsets": [ 59.77, 59.916, 60.066 ],
+   "onset_frames": [ 1792, 1796 ]
+  },
+  {
+   "start": 60.066,
+   "end": 61.366,
+   "what": [ "change r0c1,r1c0,r1c1,r2c0,r2c3,r3c0,r3c3" ],
+   "onsets": [ 60.171, 60.512, 60.677, 60.722, 60.883, 60.923, 61.128 ],
+   "onset_frames": [ 1804 ]
+  },
+  {
+   "start": 61.433,
+   "end": 62.933,
+   "what": [ "change r1c1,r2c0,r2c1,r3c0", "change r0c0,r1c1,r1c3,r2c0,r2c1,r2c3,r3c0,r3c3", "cut", "change r0c1" ],
+   "onsets": [ 61.599, 61.74, 61.96, 62.055, 62.151, 62.246, 62.456, 62.516, 62.642 ],
+   "onset_frames": [ 1845, 1850, 1881, 1885 ]
+  },
+  {
+   "start": 62.9,
+   "end": 64.4,
+   "what": [ "change r0c1,r3c1,r3c2", "change r0c1,r3c1", "change r3c1", "disappear r2c2" ],
+   "onsets": [ 63.053, 63.133, 63.373, 63.429, 63.644, 63.789, 63.87, 63.97, 64.145 ],
+   "onset_frames": [ 1889, 1909, 1915, 1916 ]
+  },
+  {
+   "start": 63.866,
+   "end": 65.334,
+   "what": [ "change r0c1,r1c2,r2c2,r3c1", "cut", "change r1c1,r1c2,r2c1,r2c2" ],
+   "onsets": [ 63.87, 63.97, 64.145, 64.511, 64.606, 64.907, 65.137, 65.263, 65.298 ],
+   "onset_frames": [ 1918, 1941, 1949 ]
+  },
+  {
+   "start": 65.3,
+   "end": 65.634,
+   "what": [ "appear r2c1,r2c2", "change r1c1,r1c2" ],
+   "onsets": [ 65.383, 65.548 ],
+   "onset_frames": [ 1961 ]
+  },
+  {
+   "start": 66.066,
+   "end": 66.967,
+   "what": [ "disappear r2c2", "change r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3" ],
+   "onsets": [ 66.165, 66.255, 66.41, 66.47, 66.666, 66.831 ],
+   "onset_frames": [ 1984, 1985 ]
+  },
+  {
+   "start": 67.966,
+   "end": 68.4,
+   "what": [ "cut", "change r1c2,r2c2" ],
+   "onsets": [ 68.119, 68.31 ],
+   "onset_frames": [ 2041, 2049 ]
+  },
+  {
+   "start": 69.2,
+   "end": 69.334,
+   "what": [ "appear r3c1", "change r3c2" ],
+   "onsets": [ 69.212 ],
+   "onset_frames": [ 2078 ]
+  },
+  {
+   "start": 70.1,
+   "end": 70.467,
+   "what": [ "cut", "change r3c1,r3c2" ],
+   "onsets": [ 70.144, 70.264, 70.299, 70.439 ],
+   "onset_frames": [ 2105, 2112 ]
+  },
+  {
+   "start": 71.1,
+   "end": 72.167,
+   "what": [ "change r2c3,r3c1,r3c2", "change r2c3" ],
+   "onsets": [ 71.166, 71.331, 71.427, 71.657, 71.983, 72.038 ],
+   "onset_frames": [ 2135, 2163 ]
+  },
+  {
+   "start": 73.066,
+   "end": 73.2,
+   "what": [ "cut" ],
+   "onsets": [ 73.176 ],
+   "onset_frames": [ 2194 ]
+  },
+  {
+   "start": 73.466,
+   "end": 73.6,
+   "what": [ "appear r3c1", "change r3c2" ],
+   "onsets": [ 73.521 ],
+   "onset_frames": [ 2206 ]
+  },
+  {
+   "start": 74.333,
+   "end": 75.8,
+   "what": [ "change r0c1,r0c2,r1c1,r1c2,r2c1,r2c2,r3c0,r3c1,r3c2" ],
+   "onsets": [ 74.534, 74.569, 74.739, 74.854, 74.995, 75.11, 75.325, 75.501, 75.656, 75.771 ],
+   "onset_frames": [ 2232 ]
+  },
+  {
+   "start": 76,
+   "end": 76.134,
+   "what": [ "disappear r3c1", "change r3c2" ],
+   "onsets": [ 76.037 ],
+   "onset_frames": [ 2282 ]
+  },
+  {
+   "start": 76.433,
+   "end": 77.133,
+   "what": [ "change r0c1,r0c2,r1c1,r2c1,r3c0", "cut", "change r1c2,r2c1,r3c1,r3c2" ],
+   "onsets": [ 76.849, 76.889, 76.974, 77.11 ],
+   "onset_frames": [ 2295, 2302, 2310 ]
+  },
+  {
+   "start": 78,
+   "end": 78.134,
+   "what": [ "disappear r3c1,r3c2" ],
+   "onset_frames": [ 2342 ]
+  },
+  {
+   "start": 78.966,
+   "end": 79.1,
+   "what": [ "disappear r3c1,r3c2" ],
+   "onsets": [ 78.969, 79.094 ],
+   "onset_frames": [ 2371 ]
+  },
+  {
+   "start": 79.7,
+   "end": 79.834,
+   "what": [ "cut" ],
+   "onset_frames": [ 2393 ]
+  },
+  {
+   "start": 80.333,
+   "end": 82.1,
+   "what": [ "change r0c1,r0c2,r1c1,r1c2,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2" ],
+   "onsets": [ 80.452, 81.509, 81.665, 81.95, 82.036 ],
+   "onset_frames": [ 2412 ]
+  },
+  {
+   "start": 82.066,
+   "end": 83.2,
+   "what": [ "change r2c2,r3c0,r3c2", "change r0c1,r0c2,r1c1,r1c2,r2c1,r2c2,r3c0,r3c2", "change r2c2", "cut" ],
+   "onsets": [ 82.111, 82.467 ],
+   "onset_frames": [ 2464, 2470, 2489, 2494 ]
+  },
+  {
+   "start": 83.333,
+   "end": 84.567,
+   "what": [ "change r2c2,r3c2", "appear r3c1", "change r0c1,r0c2,r1c1,r1c2,r2c1,r2c2,r3c0,r3c2", "change r2c2" ],
+   "onsets": [ 83.755, 84.466 ],
+   "onset_frames": [ 2502, 2506, 2516, 2534 ]
+  },
+  {
+   "start": 84.7,
+   "end": 86.134,
+   "what": [ "change r2c2", "change r2c2", "change r0c1,r0c2,r1c1,r1c2,r2c1,r2c2,r3c0,r3c2", "change r1c2" ],
+   "onsets": [ 84.712, 84.862, 84.942, 85.308 ],
+   "onset_frames": [ 2543, 2549, 2561, 2582 ]
+  },
+  {
+   "start": 86.2,
+   "end": 87.533,
+   "what": [ "cut", "change r0c1,r0c2,r2c2,r3c1,r3c2", "change r1c1,r1c2,r2c2", "cut", "change r3c2" ],
+   "onsets": [ 86.416, 86.676, 87.192, 87.247, 87.373, 87.518 ],
+   "onset_frames": [ 2588, 2592, 2611, 2617, 2622 ]
+  },
+  {
+   "start": 87.766,
+   "end": 88.634,
+   "what": [ "change r2c2", "change r2c2", "change r0c1,r1c2,r2c2,r3c0", "change r2c2,r3c2", "disappear r3c1" ],
+   "onsets": [ 87.869, 88.039, 88.17, 88.39, 88.54 ],
+   "onset_frames": [ 2635, 2643, 2647, 2654, 2657 ]
+  },
+  {
+   "start": 88.966,
+   "end": 90.267,
+   "what": [ "cut", "change r3c1,r3c2", "change r0c2,r1c1,r1c2,r2c1,r2c2,r3c2", "change r0c1,r0c2,r1c1,r1c2,r2c1,r2c2", "cut" ],
+   "onsets": [ 89.162, 89.372, 89.618, 89.723, 90.024 ],
+   "onset_frames": [ 2671, 2676, 2687, 2694, 2706 ]
+  },
+  {
+   "start": 90.366,
+   "end": 90.5,
+   "what": [ "change r2c2" ],
+   "onset_frames": [ 2713 ]
+  },
+  {
+   "start": 91.1,
+   "end": 92.434,
+   "what": [ "change r0c1,r0c2,r1c1,r1c2,r2c2,r3c0,r3c1,r3c2", "change r0c1,r0c2,r1c1,r1c2,r2c2,r3c2", "change r2c2,r3c0", "disappear r0c0,r0c1,r0c2,r0c3,r1c0,r1c2,r1c3,r2c0,r2c3", "change r1c1,r3c0,r3c3" ],
+   "onsets": [ 91.181, 91.327, 91.462, 91.522, 91.587, 91.773, 91.823 ],
+   "onset_frames": [ 2735, 2743, 2750, 2765 ]
+  },
+  {
+   "start": 92.4,
+   "end": 93.867,
+   "what": [ "change r2c1,r2c2,r3c1,r3c2", "change r3c1", "change r3c2", "change r0c2,r1c2,r2c2,r3c0,r3c2", "change r0c1,r0c2,r1c1,r1c2,r2c2,r3c0" ],
+   "onsets": [ 92.509, 92.625, 92.895, 93.041, 93.231, 93.692 ],
+   "onset_frames": [ 2774, 2786, 2796, 2801, 2808 ]
+  },
+  {
+   "start": 93.966,
+   "end": 94.533,
+   "what": [ "cut", "change r0c1", "change r0c1,r1c1,r1c2,r2c2" ],
+   "onsets": [ 94.168, 94.349, 94.469 ],
+   "onset_frames": [ 2821, 2825, 2829 ]
+  },
+  {
+   "start": 94.833,
+   "end": 95.634,
+   "what": [ "cut", "change r1c2,r2c2", "change r2c2" ],
+   "onsets": [ 94.94, 95.165, 95.296, 95.471 ],
+   "onset_frames": [ 2847, 2858, 2867 ]
+  },
+  {
+   "start": 95.966,
+   "end": 96.1,
+   "what": [ "appear r3c1,r3c2" ],
+   "onsets": [ 96.052, 96.097 ],
+   "onset_frames": [ 2881 ]
+  },
+  {
+   "start": 97,
+   "end": 97.134,
+   "what": [ "disappear r3c1,r3c2" ],
+   "onsets": [ 97.06 ],
+   "onset_frames": [ 2912 ]
+  },
+  {
+   "start": 97.8,
+   "end": 97.934,
+   "what": [ "disappear r3c1,r3c2" ],
+   "onsets": [ 97.841, 97.917 ],
+   "onset_frames": [ 2936 ]
+  },
+  {
+   "start": 98.433,
+   "end": 98.567,
+   "what": [ "appear r3c1,r3c2" ],
+   "onsets": [ 98.523 ],
+   "onset_frames": [ 2955 ]
+  },
+  {
+   "start": 99.266,
+   "end": 99.534,
+   "what": [ "change r2c2,r3c2", "disappear r3c1" ],
+   "onsets": [ 99.445 ],
+   "onset_frames": [ 2980, 2984 ]
+  },
+  {
+   "start": 100.366,
+   "end": 100.5,
+   "what": [ "cut" ],
+   "onset_frames": [ 3013 ]
+  },
+  {
+   "start": 100.966,
+   "end": 101.6,
+   "what": [ "appear r0c1,r0c2,r0c3,r1c1,r1c2,r1c3,r2c1,r2c2,r2c3,r3c1,r3c2,r3c3", "change r1c0", "change r1c0,r1c1" ],
+   "onsets": [ 101.089, 101.209, 101.324, 101.485 ],
+   "onset_frames": [ 3031, 3035, 3040 ]
+  },
+  {
+   "start": 101.866,
+   "end": 102,
+   "what": [ "disappear r3c1,r3c2" ],
+   "onsets": [ 101.891 ],
+   "onset_frames": [ 3058 ]
+  },
+  {
+   "start": 102.5,
+   "end": 103.567,
+   "what": [ "change r3c1,r3c2", "cut", "change r1c0,r2c1,r3c0,r3c1", "appear r1c1,r1c2,r1c3,r2c0,r2c2,r2c3,r3c2,r3c3", "change r3c0,r3c1" ],
+   "onsets": [ 102.552, 102.642, 102.873, 103.259, 103.324, 103.434 ],
+   "onset_frames": [ 3077, 3082, 3086, 3087, 3101 ]
+  },
+  {
+   "start": 105.233,
+   "end": 105.367,
+   "what": [ "disappear r3c1,r3c2", "change r3c0,r3c3" ],
+   "onsets": [ 105.308 ],
+   "onset_frames": [ 3159 ]
+  },
+  {
+   "start": 106.2,
+   "end": 106.334,
+   "what": [ "disappear r3c1,r3c2" ],
+   "onsets": [ 106.255, 106.306 ],
+   "onset_frames": [ 3188 ]
+  },
+  {
+   "start": 106.9,
+   "end": 107.034,
+   "what": [ "cut" ],
+   "onset_frames": [ 3209 ]
+  },
+  {
+   "start": 107.8,
+   "end": 107.934,
+   "what": [ "disappear r3c1,r3c2" ],
+   "onset_frames": [ 3236 ]
+  },
+  {
+   "start": 108.366,
+   "end": 108.5,
+   "what": [ "appear r3c1,r3c2" ],
+   "onsets": [ 108.37, 108.455 ],
+   "onset_frames": [ 3253 ]
+  },
+  {
+   "start": 109.233,
+   "end": 109.367,
+   "what": [ "appear r3c1,r3c2" ],
+   "onset_frames": [ 3279 ]
+  },
+  {
+   "start": 110.766,
+   "end": 110.9,
+   "what": [ "cut" ],
+   "onsets": [ 110.851 ],
+   "onset_frames": [ 3325 ]
+  },
+  {
+   "start": 110.9,
+   "end": 112.967,
+   "what": [ "change r2c3,r3c1" ],
+   "onsets": [ 110.981, 111.091, 111.242, 111.367, 111.502, 111.628, 111.888, 112.003, 112.164, 112.249, 112.409, 112.625, 112.77 ],
+   "onset_frames": [ 3329 ]
+  },
+  {
+   "start": 113,
+   "end": 113.733,
+   "what": [ "cut", "change r0c1" ],
+   "onsets": [ 113.076, 113.171, 113.331, 113.467, 113.682 ],
+   "onset_frames": [ 3392, 3403 ]
+  },
+  {
+   "start": 113.766,
+   "end": 115.566,
+   "what": [ "change r0c0,r0c1,r2c0,r3c0" ],
+   "onsets": [ 113.983, 114.048, 114.208, 114.344, 114.384, 114.524, 114.73, 114.84, 114.99, 115.271, 115.411 ],
+   "onset_frames": [ 3415 ]
+  },
+  {
+   "start": 115.533,
+   "end": 117.933,
+   "what": [ "change r0c0,r0c1,r2c0,r3c0" ],
+   "onsets": [ 115.582, 115.617, 115.692, 115.752, 115.887, 115.922, 116.028, 116.243, 116.328, 116.464, 116.509, 116.569, 116.654, 116.784, 116.834, 117.06, 117.22, 117.401, 117.481, 117.516, 117.922 ],
+   "onset_frames": [ 3468 ]
+  },
+  {
+   "start": 117.766,
+   "end": 117.933,
+   "what": [ "appear r3c0" ],
+   "onsets": [ 117.922 ],
+   "onset_frames": [ 3535 ]
+  },
+  {
+   "start": 117.933,
+   "end": 119.4,
+   "what": [ "change r0c1,r0c2,r1c1,r1c2,r2c1,r2c2,r3c0,r3c1,r3c2" ],
+   "onsets": [ 118.057, 118.233, 118.498, 118.593, 118.789, 118.834, 119.019, 119.24, 119.275 ],
+   "onset_frames": [ 3540 ]
+  },
+  {
+   "start": 119.566,
+   "end": 120.067,
+   "what": [ "cut", "change r0c1" ],
+   "onsets": [ 119.761, 119.891, 120.037 ],
+   "onset_frames": [ 3589, 3593 ]
+  },
+  {
+   "start": 120.5,
+   "end": 121.767,
+   "what": [ "cut", "change r0c1,r0c2,r1c1,r3c0,r3c1", "change r0c1,r0c2,r1c1,r2c1,r3c1,r3c2", "cut" ],
+   "onsets": [ 120.573, 120.698, 120.954, 121.139, 121.375 ],
+   "onset_frames": [ 3617, 3621, 3633, 3651 ]
+  },
+  {
+   "start": 121.766,
+   "end": 122.633,
+   "what": [ "change r0c1,r0c2,r1c1,r2c1,r3c0,r3c1,r3c2,r3c3" ],
+   "onsets": [ 121.841, 122.267, 122.397, 122.582 ],
+   "onset_frames": [ 3655 ]
+  },
+  {
+   "start": 122.866,
+   "end": 124.267,
+   "what": [ "change r0c1,r0c2,r1c1,r2c1,r2c2,r3c0,r3c1,r3c2", "cut" ],
+   "onsets": [ 123.189, 123.565, 123.735 ],
+   "onset_frames": [ 3688, 3726 ]
+  },
+  {
+   "start": 124.366,
+   "end": 125.633,
+   "what": [ "change r0c1,r0c2,r1c1,r1c2,r2c1,r3c1,r3c2", "disappear r3c0", "change r0c1,r0c2,r1c1,r1c2,r2c1,r2c2,r3c1,r3c2" ],
+   "onsets": [ 124.777, 125.359 ],
+   "onset_frames": [ 3733, 3739, 3756 ]
+  },
+  {
+   "start": 125.6,
+   "end": 126.867,
+   "what": [ "change r0c1,r0c2,r3c0,r3c1,r3c2", "cut", "change r3c0,r3c1", "change r0c1,r3c2" ],
+   "onsets": [ 125.654, 125.93, 126.09, 126.376, 126.692 ],
+   "onset_frames": [ 3770, 3787, 3790, 3797 ]
+  },
+  {
+   "start": 127.1,
+   "end": 128.034,
+   "what": [ "cut", "change r0c2,r3c1,r3c2", "change r0c1,r0c2,r1c1,r1c2,r2c1,r3c0,r3c1,r3c2" ],
+   "onsets": [ 127.383, 127.594, 127.744, 127.945 ],
+   "onset_frames": [ 3815, 3820, 3827 ]
+  },
+  {
+   "start": 128.333,
+   "end": 129.6,
+   "what": [ "change r0c2,r1c2,r2c2", "change r0c1,r0c2,r1c1,r1c2,r2c2,r3c1,r3c2", "cut" ],
+   "onsets": [ 128.501, 128.842, 129.057, 129.182, 129.403, 129.563 ],
+   "onset_frames": [ 3852, 3869, 3886 ]
+  },
+  {
+   "start": 129.633,
+   "end": 130.633,
+   "what": [ "change r0c2,r3c1,r3c2", "change r0c2,r1c2,r3c2", "change r0c2,r1c2", "change r0c2,r1c2,r2c2" ],
+   "onsets": [ 129.809, 129.949, 130.255, 130.41, 130.52 ],
+   "onset_frames": [ 3891, 3897, 3903, 3910 ]
+  },
+  {
+   "start": 130.6,
+   "end": 131.667,
+   "what": [ "change r0c1,r0c2,r1c1,r1c2,r2c2,r3c0,r3c1,r3c2", "change r0c1,r0c2,r1c1,r1c2,r2c2,r3c1,r3c2" ],
+   "onsets": [ 130.696, 131.092, 131.332, 131.377, 131.623, 131.663 ],
+   "onset_frames": [ 3920, 3938 ]
+  },
+  {
+   "start": 131.666,
+   "end": 132.334,
+   "what": [ "change r0c1,r1c1,r2c1,r3c0,r3c1,r3c2,r3c3", "cut" ],
+   "onsets": [ 131.848, 131.964, 132.159 ],
+   "onset_frames": [ 3952, 3968 ]
+  },
+  {
+   "start": 132.7,
+   "end": 132.834,
+   "what": [ "change r1c2" ],
+   "onsets": [ 132.77 ],
+   "onset_frames": [ 3983 ]
+  },
+  {
+   "start": 133.266,
+   "end": 133.4,
+   "what": [ "change r3c1,r3c2" ],
+   "onset_frames": [ 4000 ]
+  },
+  {
+   "start": 134.2,
+   "end": 134.367,
+   "what": [ "cut" ],
+   "onsets": [ 134.249 ],
+   "onset_frames": [ 4028 ]
+  },
+  {
+   "start": 134.433,
+   "end": 137.633,
+   "what": [ "change r0c0,r0c2,r0c3,r3c3" ],
+   "onsets": [ 134.57, 134.705, 134.89, 134.995, 135.141, 135.406, 135.577, 135.697, 135.792, 135.903, 135.988, 136.073, 136.414, 136.965, 137.08, 137.195, 137.251, 137.436, 137.561 ],
+   "onset_frames": [ 4035 ]
+  },
+  {
+   "start": 137.633,
+   "end": 138.3,
+   "what": [ "cut", "change r0c3", "cut", "change r2c2,r2c3" ],
+   "onsets": [ 138.087, 138.228 ],
+   "onset_frames": [ 4131, 4137, 4141, 4147 ]
+  },
+  {
+   "start": 138.4,
+   "end": 139.667,
+   "what": [ "change r2c3,r3c3" ],
+   "onsets": [ 138.443, 138.493, 138.564, 138.724, 138.774, 138.924, 139.02, 139.11, 139.18, 139.265, 139.3, 139.335, 139.561, 139.661 ],
+   "onset_frames": [ 4154 ]
+  },
+  {
+   "start": 140.6,
+   "end": 141.434,
+   "what": [ "change r3c3", "change r3c3", "change r3c3" ],
+   "onsets": [ 140.618, 140.849, 140.894, 141.004, 141.054, 141.35 ],
+   "onset_frames": [ 4220, 4231, 4238 ]
+  },
+  {
+   "start": 142.3,
+   "end": 142.434,
+   "what": [ "cut" ],
+   "onset_frames": [ 4271 ]
+  },
+  {
+   "start": 142.733,
+   "end": 144.867,
+   "what": [ "change r1c1,r2c1" ],
+   "onsets": [ 142.778, 143.319, 143.44, 143.82, 143.991, 144.337, 144.652, 144.707, 144.838 ],
+   "onset_frames": [ 4284 ]
+  },
+  {
+   "start": 144.966,
+   "end": 146.434,
+   "what": [ "change r3c1", "change r3c1", "change r3c1", "cut" ],
+   "onsets": [ 145.189, 145.294, 145.369, 145.469, 145.519, 145.705, 145.885, 146.04, 146.091, 146.371 ],
+   "onset_frames": [ 4351, 4356, 4379, 4391 ]
+  },
+  {
+   "start": 147.4,
+   "end": 147.534,
+   "what": [ "appear r3c1,r3c2" ],
+   "onsets": [ 147.494 ],
+   "onset_frames": [ 4424 ]
+  },
+  {
+   "start": 147.9,
+   "end": 149.334,
+   "what": [ "cut", "change r2c1,r2c2", "change r2c1", "change r2c1", "appear r3c1", "change r3c2", "change r2c1", "change r1c0,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3" ],
+   "onsets": [ 147.97, 148.11, 148.21, 148.296, 148.391, 148.546, 148.606, 148.691, 148.847, 148.952 ],
+   "onset_frames": [ 4439, 4445, 4448, 4451, 4456, 4459, 4463 ]
+  },
+  {
+   "start": 149.3,
+   "end": 150.266,
+   "what": [ "change r1c0,r1c2,r2c0,r2c1", "appear r3c1,r3c2", "change r1c0,r1c2,r2c1", "change r1c0,r1c2", "change r2c1,r2c3", "cut" ],
+   "onsets": [ 149.398, 149.438, 149.548, 149.609, 149.679, 149.809, 149.954, 150.255 ],
+   "onset_frames": [ 4481, 4484, 4487, 4493, 4499, 4504 ]
+  },
+  {
+   "start": 150.433,
+   "end": 152,
+   "what": [ "change r3c1" ],
+   "onsets": [ 150.455, 150.666, 150.746, 150.881, 151.042, 151.147, 151.317, 151.443, 151.648, 151.788 ],
+   "onset_frames": [ 4515 ]
+  },
+  {
+   "start": 152,
+   "end": 153.267,
+   "what": [ "change r0c0,r0c1,r0c2,r0c3,r1c2", "change r0c0,r0c1,r0c3,r1c3", "appear r3c1", "change r0c0,r0c1,r0c2,r1c2,r1c3" ],
+   "onsets": [ 152.004, 152.234, 152.285, 152.39, 152.826, 152.976, 153.116, 153.167 ],
+   "onset_frames": [ 4562, 4574, 4578, 4592 ]
+  },
+  {
+   "start": 153.333,
+   "end": 154.067,
+   "what": [ "change r0c0,r0c1,r0c2,r1c2,r1c3,r2c3", "change r0c3,r1c1,r1c3,r2c3" ],
+   "onsets": [ 153.598, 153.743, 153.998 ],
+   "onset_frames": [ 4602, 4611 ]
+  },
+  {
+   "start": 154.033,
+   "end": 155.367,
+   "what": [ "change r0c3,r2c2,r2c3,r3c1", "appear r3c1", "cut" ],
+   "onsets": [ 154.174, 154.319, 154.374, 154.545, 154.635, 154.7, 154.755, 154.89, 154.981, 155.231, 155.342 ],
+   "onset_frames": [ 4623, 4624, 4659 ]
+  },
+  {
+   "start": 155.533,
+   "end": 156.833,
+   "what": [ "change r0c0,r0c1,r0c3,r1c3,r2c3,r3c3" ],
+   "onsets": [ 155.642, 155.752, 155.893, 156.188, 156.399, 156.434, 156.544, 156.695 ],
+   "onset_frames": [ 4668 ]
+  },
+  {
+   "start": 157.233,
+   "end": 157.367,
+   "what": [ "cut" ],
+   "onsets": [ 157.286 ],
+   "onset_frames": [ 4719 ]
+  },
+  {
+   "start": 157.733,
+   "end": 157.867,
+   "what": [ "cut" ],
+   "onset_frames": [ 4734 ]
+  },
+  {
+   "start": 158.466,
+   "end": 158.6,
+   "what": [ "appear r3c1,r3c2" ],
+   "onsets": [ 158.504, 158.584 ],
+   "onset_frames": [ 4756 ]
+  },
+  {
+   "start": 159.566,
+   "end": 159.7,
+   "what": [ "disappear r3c1,r3c2" ],
+   "onsets": [ 159.681 ],
+   "onset_frames": [ 4789 ]
+  },
+  {
+   "start": 160.133,
+   "end": 160.4,
+   "what": [ "appear r0c2,r1c2,r2c1,r2c2" ],
+   "onsets": [ 160.223 ],
+   "onset_frames": [ 4806 ]
+  },
+  {
+   "start": 160.866,
+   "end": 162.3,
+   "what": [ "change r3c1,r3c2", "disappear r0c2,r1c2,r2c1,r2c2", "change r0c0,r0c1,r0c2,r1c0,r1c1,r2c0,r2c2,r3c0,r3c1,r3c2", "appear r0c3,r1c2,r1c3,r2c3,r3c3", "change r0c0,r0c1,r1c0" ],
+   "onsets": [ 161.13, 161.165, 161.23, 161.315, 161.385, 161.43, 161.531, 161.576, 161.701, 161.821, 161.861, 162.242 ],
+   "onset_frames": [ 4828, 4835, 4836, 4846, 4859 ]
+  },
+  {
+   "start": 161.933,
+   "end": 162.433,
+   "what": [ "appear r1c1" ],
+   "onsets": [ 162.242, 162.377 ],
+   "onset_frames": [ 4860 ]
+  },
+  {
+   "start": 162.866,
+   "end": 163.267,
+   "what": [ "appear r1c0,r2c0,r3c1,r3c2", "change r1c0,r1c1,r2c0,r2c1" ],
+   "onsets": [ 162.884, 163.039, 163.154 ],
+   "onset_frames": [ 4888, 4889 ]
+  },
+  {
+   "start": 163.8,
+   "end": 165.033,
+   "what": [ "cut", "change r0c0,r0c1,r1c0,r1c1,r2c0,r2c1", "appear r3c1,r3c2" ],
+   "onsets": [ 163.846, 164.041, 164.457, 164.492, 164.638, 164.868 ],
+   "onset_frames": [ 4916, 4926, 4933 ]
+  },
+  {
+   "start": 165.4,
+   "end": 165.534,
+   "what": [ "disappear r3c1,r3c2" ],
+   "onset_frames": [ 4964 ]
+  },
+  {
+   "start": 166.6,
+   "end": 166.734,
+   "what": [ "cut" ],
+   "onset_frames": [ 5000 ]
+  },
+  {
+   "start": 166.966,
+   "end": 168.433,
+   "what": [ "change r2c0,r2c3,r3c0,r3c1,r3c2,r3c3" ],
+   "onsets": [ 166.973, 167.063, 167.223, 167.263, 167.404, 167.634, 167.72, 167.92, 168.065, 168.14, 168.261 ],
+   "onset_frames": [ 5011 ]
+  },
+  {
+   "start": 168.7,
+   "end": 168.934,
+   "what": [ "cut" ],
+   "onsets": [ 168.787 ],
+   "onset_frames": [ 5063 ]
+  },
+  {
+   "start": 169.366,
+   "end": 170.7,
+   "what": [ "appear r2c1,r2c2", "change r3c1,r3c2", "change r3c0,r3c1,r3c2" ],
+   "onsets": [ 169.433, 169.539, 169.589, 169.654, 169.719, 169.769, 170.03, 170.09, 170.295, 170.431, 170.516 ],
+   "onset_frames": [ 5083, 5105, 5114 ]
+  },
+  {
+   "start": 170.666,
+   "end": 171.334,
+   "what": [ "change r3c0", "disappear r3c1", "change r3c2" ],
+   "onsets": [ 170.796, 170.882, 171.237 ],
+   "onset_frames": [ 5122, 5138 ]
+  },
+  {
+   "start": 172.333,
+   "end": 173.033,
+   "what": [ "appear r3c1,r3c2", "change r1c2,r3c0" ],
+   "onsets": [ 172.51, 172.756, 172.971 ],
+   "onset_frames": [ 5172, 5182 ]
+  },
+  {
+   "start": 173.766,
+   "end": 173.9,
+   "what": [ "disappear r3c1,r3c2" ],
+   "onsets": [ 173.818 ],
+   "onset_frames": [ 5215 ]
+  },
+  {
+   "start": 174.466,
+   "end": 175.767,
+   "what": [ "change r3c0,r3c2", "cut", "cut", "cut" ],
+   "onsets": [ 174.57, 174.665, 174.765, 175.111, 175.232, 175.432, 175.482, 175.577, 175.708 ],
+   "onset_frames": [ 5236, 5249, 5260, 5271 ]
+  },
+  {
+   "start": 177.433,
+   "end": 178.733,
+   "what": [ "change r1c0,r1c1", "disappear r3c1,r3c2", "change r2c0,r2c1" ],
+   "onsets": [ 177.472, 177.647, 177.973, 178.063, 178.248, 178.329, 178.709 ],
+   "onset_frames": [ 5325, 5338, 5349 ]
+  },
+  {
+   "start": 179.133,
+   "end": 180.433,
+   "what": [ "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c2,r1c3,r2c0,r2c2,r2c3,r3c0,r3c2,r3c3", "disappear r1c1,r2c1,r3c1" ],
+   "onsets": [ 179.286, 179.321, 179.366, 179.471, 179.556, 179.616, 179.687, 179.857, 179.967, 180.027, 180.173, 180.293, 180.413 ],
+   "onset_frames": [ 5376, 5379 ]
+  },
+  {
+   "start": 180.5,
+   "end": 181.033,
+   "what": [ "disappear r3c1,r3c2", "change r2c0,r2c1" ],
+   "onsets": [ 180.549, 180.774, 180.954 ],
+   "onset_frames": [ 5417, 5418 ]
+  },
+  {
+   "start": 181.4,
+   "end": 181.534,
+   "what": [ "change r3c1,r3c2" ],
+   "onset_frames": [ 5444 ]
+  },
+  {
+   "start": 181.5,
+   "end": 183.267,
+   "what": [ "change r0c0,r0c1,r0c2,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3", "disappear r0c2,r1c2,r2c2", "appear r1c0,r2c0,r3c0", "appear r3c2" ],
+   "onsets": [ 181.651, 181.686, 181.836, 181.952, 182.097, 182.222, 182.333, 182.668, 182.849 ],
+   "onset_frames": [ 5447, 5450, 5465, 5469 ]
+  },
+  {
+   "start": 183.033,
+   "end": 183.6,
+   "what": [ "appear r1c2,r1c3,r2c2,r2c3,r3c1,r3c2,r3c3", "change r0c2,r0c3" ],
+   "onset_frames": [ 5493, 5502 ]
+  },
+  {
+   "start": 183.566,
+   "end": 184.933,
+   "what": [ "change r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3", "disappear r0c0", "appear r0c0", "change r0c2,r0c3" ],
+   "onsets": [ 183.941, 183.976, 184.127, 184.242, 184.342, 184.387, 184.512, 184.623, 184.748, 184.818 ],
+   "onset_frames": [ 5509, 5516, 5530, 5542 ]
+  },
+  {
+   "start": 184.933,
+   "end": 185.367,
+   "what": [ "change r0c2,r0c3", "disappear r3c1,r3c2" ],
+   "onsets": [ 184.948, 184.994, 185.289 ],
+   "onset_frames": [ 5550, 5559 ]
+  },
+  {
+   "start": 186.933,
+   "end": 187.067,
+   "what": [ "cut" ],
+   "onsets": [ 187.053 ],
+   "onset_frames": [ 5610 ]
+  },
+  {
+   "start": 187.233,
+   "end": 188.833,
+   "what": [ "change r0c1,r1c1,r1c2,r1c3,r2c1,r2c2,r3c1,r3c2", "disappear r3c1,r3c2" ],
+   "onsets": [ 187.504, 187.675, 187.84, 187.875, 188.076, 188.131, 188.211, 188.421, 188.617 ],
+   "onset_frames": [ 5619, 5621 ]
+  },
+  {
+   "start": 188.8,
+   "end": 190.434,
+   "what": [ "change r0c1,r1c1,r1c2,r2c0,r2c1,r2c2,r3c1,r3c2,r3c3", "appear r3c0" ],
+   "onsets": [ 189.168, 189.248, 189.353, 189.584, 189.689, 189.855, 189.985, 190.025, 190.185, 190.341 ],
+   "onset_frames": [ 5666, 5672 ]
+  },
+  {
+   "start": 190.4,
+   "end": 191.867,
+   "what": [ "change r0c0,r0c1,r1c1,r1c2,r2c1,r2c2,r3c1,r3c2", "appear r3c1", "cut" ],
+   "onsets": [ 190.626, 190.686, 190.727, 190.912, 191.022, 191.112, 191.173, 191.298, 191.523 ],
+   "onset_frames": [ 5714, 5722, 5754 ]
+  },
+  {
+   "start": 191.866,
+   "end": 193.334,
+   "what": [ "change r0c1,r2c1,r2c2,r3c1,r3c3", "change r2c2", "change r0c1,r1c1,r2c1,r2c2,r3c3", "change r1c1" ],
+   "onsets": [ 191.894, 192.014, 192.175, 192.255, 192.29, 192.355, 192.541, 192.691, 193.022, 193.112, 193.147, 193.262 ],
+   "onset_frames": [ 5758, 5776, 5780, 5798 ]
+  },
+  {
+   "start": 193.3,
+   "end": 194.433,
+   "what": [ "cut", "change r3c1", "change r0c1,r1c1,r1c2,r3c3", "change r0c1,r1c1,r1c2,r2c2,r3c3", "change r0c1,r1c1,r1c2,r3c1,r3c2,r3c3" ],
+   "onsets": [ 193.423, 193.588, 193.653, 193.688, 193.778, 193.839, 194.019, 194.164, 194.27 ],
+   "onset_frames": [ 5801, 5804, 5807, 5812, 5818 ]
+  },
+  {
+   "start": 194.766,
+   "end": 195.067,
+   "what": [ "cut", "change r2c2" ],
+   "onsets": [ 194.856, 195.021 ],
+   "onset_frames": [ 5845, 5850 ]
+  },
+  {
+   "start": 195.033,
+   "end": 198.167,
+   "what": [ "change r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c1,r3c2,r3c3" ],
+   "onsets": [ 195.182, 195.352, 195.537, 195.688, 195.848, 195.998, 196.149, 196.354, 196.5, 196.605, 196.69, 196.86, 197.006, 197.281, 197.352, 197.412, 197.467, 197.512, 197.687, 197.808, 197.943, 198.023 ],
+   "onset_frames": [ 5853 ]
+  },
+  {
+   "start": 197.766,
+   "end": 199.167,
+   "what": [ "disappear r1c2,r2c0,r2c1,r3c0,r3c1,r3c2,r3c3", "change r3c1,r3c2", "change r1c0,r2c0", "appear r1c1,r2c1,r2c2", "change r1c2,r1c3,r2c3", "change r3c1,r3c2" ],
+   "onsets": [ 197.808, 197.943, 198.023, 198.193, 198.269, 198.354, 198.624, 198.69, 198.82, 199.055 ],
+   "onset_frames": [ 5935, 5946, 5951, 5953, 5959, 5973 ]
+  },
+  {
+   "start": 199.2,
+   "end": 199.8,
+   "what": [ "change r1c2", "cut" ],
+   "onsets": [ 199.291, 199.436, 199.521 ],
+   "onset_frames": [ 5978, 5992 ]
+  },
+  {
+   "start": 199.8,
+   "end": 209.267,
+   "what": [ "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3", "disappear r3c1,r3c2" ],
+   "onsets": [ 199.827, 199.887, 199.977, 200.023, 200.088, 200.163, 200.273, 200.313, 200.353, 200.504, 200.689, 200.779, 201.02, 201.15, 201.311, 201.426, 201.496, 201.912, 202.047, 202.198, 202.398, 202.463, 202.558, 202.689, 202.739, 202.864, 203.019, 203.19, 203.25, 203.355, 203.561, 203.641, 203.831, 203.866, 203.931, 203.997, 204.102, 204.187, 204.222, 204.357, 204.553, 204.593, 204.653, 204.743, 204.869, 205.054, 205.154, 205.269, 205.375, 205.49, 205.575, 205.685, 205.801, 205.866, 206.021, 206.212, 206.267, 206.552, 206.688, 206.828, 206.988, 207.344, 207.429, 207.525, 207.58, 207.825, 207.996, 208.101, 208.146, 208.221, 208.316, 208.351, 208.392, 208.522, 208.582, 208.687, 208.978, 209.023 ],
+   "onset_frames": [ 5996, 6028 ]
+  },
+  {
+   "start": 201.733,
+   "end": 201.867,
+   "what": [ "appear r3c1,r3c2" ],
+   "onset_frames": [ 6054 ]
+  },
+  {
+   "start": 210.233,
+   "end": 210.367,
+   "what": [ "disappear r3c1,r3c2" ],
+   "onsets": [ 210.256, 210.326 ],
+   "onset_frames": [ 6309 ]
+  },
+  {
+   "start": 211.433,
+   "end": 211.567,
+   "what": [ "disappear r3c1,r3c2" ],
+   "onset_frames": [ 6345 ]
+  },
+  {
+   "start": 212.066,
+   "end": 212.9,
+   "what": [ "change r0c0,r0c1,r0c2,r0c3,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3", "disappear r1c0", "appear r2c1,r2c2" ],
+   "onsets": [ 212.115, 212.175, 212.235, 212.3, 212.416, 212.461, 212.521, 212.561, 212.686, 212.736 ],
+   "onset_frames": [ 6364, 6366, 6375 ]
+  },
+  {
+   "start": 213.633,
+   "end": 214.433,
+   "what": [ "appear r0c2,r1c0,r1c2,r1c3,r2c1,r2c2,r2c3,r3c1,r3c2,r3c3", "change r0c1,r1c1", "change r1c1", "change r1c1", "appear r2c0", "change r1c0,r1c1,r2c1" ],
+   "onsets": [ 213.689, 213.769, 213.884, 214.004, 214.22 ],
+   "onset_frames": [ 6411, 6419, 6426, 6429 ]
+  },
+  {
+   "start": 214.7,
+   "end": 214.834,
+   "what": [ "appear r2c1", "change r1c1" ],
+   "onsets": [ 214.706 ],
+   "onset_frames": [ 6443 ]
+  },
+  {
+   "start": 215.166,
+   "end": 215.8,
+   "what": [ "appear r2c0", "change r2c1", "change r2c1" ],
+   "onsets": [ 215.192, 215.287, 215.528, 215.688 ],
+   "onset_frames": [ 6457, 6465, 6472 ]
+  },
+  {
+   "start": 216.066,
+   "end": 216.834,
+   "what": [ "cut", "change r0c0,r0c2,r1c1,r1c2,r2c2,r3c2" ],
+   "onsets": [ 216.189, 216.37, 216.545, 216.695, 216.816 ],
+   "onset_frames": [ 6484, 6488 ]
+  },
+  {
+   "start": 216.8,
+   "end": 218.134,
+   "what": [ "change r0c2,r1c1,r1c2,r2c1,r2c2,r3c1,r3c2", "change r0c2,r1c2,r2c2,r3c2", "cut" ],
+   "onsets": [ 216.816, 216.856, 217.026, 217.096, 217.191, 217.357, 217.522, 217.592, 218.013 ],
+   "onset_frames": [ 6506, 6536, 6542 ]
+  },
+  {
+   "start": 218.133,
+   "end": 219.2,
+   "what": [ "change r0c1,r0c2,r1c1,r3c0,r3c1,r3c2", "change r1c2,r2c2,r3c2", "change r1c2,r2c2" ],
+   "onsets": [ 218.209, 218.349, 218.439, 218.605, 218.805, 219.096, 219.161 ],
+   "onset_frames": [ 6546, 6561, 6572 ]
+  },
+  {
+   "start": 219.233,
+   "end": 220.467,
+   "what": [ "change r0c1,r0c2,r1c1,r1c2,r2c2,r3c0,r3c1", "disappear r3c2", "disappear r0c0", "change r0c1,r0c2,r1c1,r1c2,r2c2,r3c0,r3c1,r3c2" ],
+   "onsets": [ 219.356, 219.502, 219.587, 219.857, 219.923, 220.058 ],
+   "onset_frames": [ 6579, 6582, 6589, 6594 ]
+  },
+  {
+   "start": 220.433,
+   "end": 221.933,
+   "what": [ "change r0c1,r0c2,r1c1,r1c2,r2c1,r3c0,r3c1,r3c2,r3c3", "cut", "change r3c3", "change r1c1,r2c1,r3c1,r3c2" ],
+   "onsets": [ 220.714, 220.82, 220.95, 221.135, 221.346, 221.521, 221.571, 221.847 ],
+   "onset_frames": [ 6615, 6642, 6648, 6652 ]
+  },
+  {
+   "start": 221.9,
+   "end": 223.167,
+   "what": [ "change r3c1,r3c2", "change r0c2,r3c2", "cut", "change r0c1,r0c2,r1c1,r3c0,r3c1,r3c3" ],
+   "onsets": [ 221.952, 222.022, 222.183, 222.233, 222.353, 222.523, 222.684, 222.924, 223.115 ],
+   "onset_frames": [ 6659, 6665, 6674, 6678 ]
+  },
+  {
+   "start": 223.433,
+   "end": 224.6,
+   "what": [ "change r0c1,r1c1,r2c1,r3c0,r3c2,r3c3", "change r0c1,r1c1,r3c0,r3c2", "change r1c1,r3c2", "cut" ],
+   "onsets": [ 223.506, 223.656, 223.781, 224.012, 224.187, 224.232, 224.353, 224.513 ],
+   "onset_frames": [ 6705, 6714, 6730, 6736 ]
+  },
+  {
+   "start": 224.733,
+   "end": 228.633,
+   "what": [ "change r0c2,r0c3,r1c0,r1c1,r2c1,r2c2", "appear r3c1,r3c2" ],
+   "onsets": [ 224.819, 224.994, 225.094, 225.35, 225.52, 225.681, 225.736, 225.846, 225.886, 226.036, 226.187, 226.337, 226.447, 226.523, 226.658, 226.703, 226.853, 227.019, 227.149, 227.304, 227.645, 227.68, 227.815, 227.976, 228.016, 228.101, 228.191, 228.352, 228.472 ],
+   "onset_frames": [ 6744, 6767 ]
+  },
+  {
+   "start": 227.1,
+   "end": 227.234,
+   "what": [ "appear r3c1,r3c2" ],
+   "onsets": [ 227.149 ],
+   "onset_frames": [ 6815 ]
+  },
+  {
+   "start": 228.7,
+   "end": 228.834,
+   "what": [ "cut" ],
+   "onset_frames": [ 6863 ]
+  },
+  {
+   "start": 229.566,
+   "end": 229.7,
+   "what": [ "appear r3c1", "change r3c2" ],
+   "onsets": [ 229.62, 229.685 ],
+   "onset_frames": [ 6889 ]
+  },
+  {
+   "start": 230.1,
+   "end": 230.9,
+   "what": [ "change r1c0", "change r1c1", "change r1c1" ],
+   "onsets": [ 230.181, 230.241, 230.346, 230.582, 230.677, 230.842 ],
+   "onset_frames": [ 6905, 6913, 6921 ]
+  },
+  {
+   "start": 231.166,
+   "end": 232.566,
+   "what": [ "change r0c1,r3c1", "cut", "change r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c1,r3c2,r3c3", "change r0c1,r0c2,r0c3,r1c1,r1c2,r1c3,r2c1,r2c2,r2c3,r3c1,r3c2,r3c3", "change r0c1,r0c2,r0c3,r1c1,r1c2,r1c3,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3", "change r0c1,r0c2,r0c3,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3", "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3" ],
+   "onsets": [ 231.183, 231.353, 231.514, 231.584, 231.689, 231.83, 231.905, 232.01, 232.23, 232.296, 232.351, 232.446, 232.516 ],
+   "onset_frames": [ 6937, 6944, 6949, 6954, 6961, 6966, 6973 ]
+  },
+  {
+   "start": 232.533,
+   "end": 234,
+   "what": [ "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3", "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3", "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3", "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c1,r3c2,r3c3", "change r0c0,r0c1,r0c2,r0c3,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3", "change r0c1,r0c2,r0c3,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c1,r3c2,r3c3", "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3" ],
+   "onsets": [ 232.686, 232.862, 233.007, 233.102, 233.268, 233.303, 233.353, 233.488, 233.523, 233.684, 233.719, 233.964 ],
+   "onset_frames": [ 6978, 6985, 6990, 6997, 7002, 7009, 7014 ]
+  },
+  {
+   "start": 233.966,
+   "end": 235.366,
+   "what": [ "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3", "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3", "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3", "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3", "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c1,r3c2,r3c3", "change r0c1,r0c2,r0c3,r1c1,r1c2,r1c3,r2c1,r2c2,r2c3,r3c1,r3c2,r3c3" ],
+   "onsets": [ 234.014, 234.32, 234.471, 234.506, 234.631, 234.736, 234.876, 235.022, 235.102, 235.182, 235.312, 235.353 ],
+   "onset_frames": [ 7021, 7026, 7033, 7045, 7050, 7057 ]
+  },
+  {
+   "start": 235.333,
+   "end": 236.1,
+   "what": [ "change r0c1,r0c2,r0c3,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3", "change r0c1,r0c2,r0c3,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3", "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3", "cut" ],
+   "onsets": [ 235.353, 235.563, 235.688, 235.778, 235.854, 236.014 ],
+   "onset_frames": [ 7062, 7069, 7074, 7081 ]
+  },
+  {
+   "start": 237,
+   "end": 237.134,
+   "what": [ "change r3c1,r3c2" ],
+   "onset_frames": [ 7112 ]
+  },
+  {
+   "start": 237.666,
+   "end": 238,
+   "what": [ "appear r3c1", "change r3c2", "appear r2c2", "change r2c1,r3c2" ],
+   "onsets": [ 237.688, 237.783, 237.818, 237.968 ],
+   "onset_frames": [ 7132, 7137 ]
+  },
+  {
+   "start": 238.466,
+   "end": 238.966,
+   "what": [ "appear r1c1,r1c2,r2c1,r2c2,r2c3,r3c1,r3c2,r3c3" ],
+   "onsets": [ 238.69 ],
+   "onset_frames": [ 7156 ]
+  },
+  {
+   "start": 239.466,
+   "end": 240.3,
+   "what": [ "appear r0c2", "appear r0c2,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3" ],
+   "onsets": [ 239.507, 239.783, 239.893, 240.013 ],
+   "onset_frames": [ 7186, 7197 ]
+  },
+  {
+   "start": 241.066,
+   "end": 241.266,
+   "what": [ "appear r0c3", "disappear r3c1,r3c2" ],
+   "onsets": [ 241.191 ],
+   "onset_frames": [ 7234, 7235 ]
+  },
+  {
+   "start": 241.7,
+   "end": 242.8,
+   "what": [ "change r0c0,r0c1,r0c3,r1c0,r1c1,r2c0,r2c1,r2c2,r3c0,r3c1,r3c2", "disappear r0c2,r0c3,r1c2,r1c3,r2c3,r3c3", "change r0c1" ],
+   "onsets": [ 241.777, 241.812, 241.877, 242.048, 242.178, 242.348, 242.509, 242.679, 242.764 ],
+   "onset_frames": [ 7253, 7254, 7282 ]
+  },
+  {
+   "start": 243.033,
+   "end": 243.767,
+   "what": [ "appear r0c1,r0c2,r1c1,r1c2,r2c1,r2c2,r3c1,r3c2", "change r0c1,r0c2" ],
+   "onsets": [ 243.18, 243.356, 243.506, 243.686 ],
+   "onset_frames": [ 7293, 7308 ]
+  },
+  {
+   "start": 244.166,
+   "end": 244.733,
+   "what": [ "appear r0c2,r0c3,r1c2,r1c3,r2c2,r2c3,r3c2,r3c3", "change r0c3,r3c1" ],
+   "onsets": [ 244.172, 244.348, 244.458, 244.568, 244.689 ],
+   "onset_frames": [ 7327, 7331 ]
+  },
+  {
+   "start": 245.266,
+   "end": 245.4,
+   "what": [ "appear r3c1,r3c2" ],
+   "onsets": [ 245.355 ],
+   "onset_frames": [ 7360 ]
+  },
+  {
+   "start": 245.9,
+   "end": 246.034,
+   "what": [ "cut" ],
+   "onsets": [ 245.916, 246.007 ],
+   "onset_frames": [ 7379 ]
+  },
+  {
+   "start": 246.366,
+   "end": 246.5,
+   "what": [ "appear r3c1,r3c2" ],
+   "onsets": [ 246.488 ],
+   "onset_frames": [ 7393 ]
+  },
+  {
+   "start": 248.133,
+   "end": 248.8,
+   "what": [ "cut", "cut", "change r0c0" ],
+   "onsets": [ 248.352, 248.447, 248.592, 248.758 ],
+   "onset_frames": [ 7446, 7451, 7462 ]
+  },
+  {
+   "start": 248.9,
+   "end": 252.434,
+   "what": [ "change r0c0,r2c0,r3c0,r3c2,r3c3" ],
+   "onsets": [ 248.963, 249.154, 249.194, 249.289, 249.344, 249.52, 249.75, 249.941, 250.096, 250.206, 250.452, 250.587, 250.647, 250.787, 251.013, 251.053, 251.198, 251.384, 251.509, 251.664, 251.855, 251.97, 252.015, 252.095, 252.296 ],
+   "onset_frames": [ 7469 ]
+  },
+  {
+   "start": 254.3,
+   "end": 254.967,
+   "what": [ "cut", "change r2c2,r3c1,r3c2", "change r0c2,r1c2,r2c1" ],
+   "onsets": [ 254.496, 254.661, 254.802 ],
+   "onset_frames": [ 7631, 7635, 7640 ]
+  },
+  {
+   "start": 255.5,
+   "end": 255.7,
+   "what": [ "change r2c1,r3c1,r3c2" ],
+   "onset_frames": [ 7667 ]
+  },
+  {
+   "start": 255.733,
+   "end": 257.367,
+   "what": [ "change r0c1,r0c2,r1c0,r1c1,r1c2,r1c3,r2c1,r2c2,r3c1,r3c2" ],
+   "onsets": [ 256.26, 256.435, 256.611, 256.871, 257.002, 257.282 ],
+   "onset_frames": [ 7674 ]
+  },
+  {
+   "start": 257.333,
+   "end": 258.2,
+   "what": [ "change r0c0,r0c1,r0c2,r1c1,r1c2,r2c1,r2c2,r3c0,r3c1,r3c2" ],
+   "onsets": [ 257.563, 257.713, 257.914, 258.084 ],
+   "onset_frames": [ 7722 ]
+  },
+  {
+   "start": 258.766,
+   "end": 259.4,
+   "what": [ "change r0c1,r0c2,r1c1,r1c2,r2c1,r2c2,r3c1,r3c2", "disappear r2c1" ],
+   "onsets": [ 259.302, 259.397 ],
+   "onset_frames": [ 7765, 7766 ]
+  },
+  {
+   "start": 259.366,
+   "end": 260.6,
+   "what": [ "change r0c1,r0c2,r1c1,r1c2,r2c1,r2c2,r3c0,r3c2,r3c3", "disappear r3c1,r3c2", "change r0c1,r1c1,r2c1,r2c2" ],
+   "onsets": [ 259.397, 260.023, 260.269, 260.354, 260.429 ],
+   "onset_frames": [ 7783, 7802, 7813 ]
+  },
+  {
+   "start": 260.8,
+   "end": 261.367,
+   "what": [ "change r2c2", "disappear r3c1,r3c2", "change r1c1" ],
+   "onsets": [ 261.036, 261.091 ],
+   "onset_frames": [ 7826, 7838 ]
+  },
+  {
+   "start": 261.633,
+   "end": 261.8,
+   "what": [ "change r2c2" ],
+   "onset_frames": [ 7851 ]
+  },
+  {
+   "start": 262.4,
+   "end": 263.7,
+   "what": [ "cut", "change r0c1,r1c0,r1c1,r1c2,r2c1,r2c2,r3c1,r3c2" ],
+   "onsets": [ 262.519, 262.639, 262.915, 263.125, 263.366, 263.536, 263.687 ],
+   "onset_frames": [ 7874, 7881 ]
+  },
+  {
+   "start": 263.766,
+   "end": 263.966,
+   "what": [ "change r2c2" ],
+   "onsets": [ 263.797 ],
+   "onset_frames": [ 7915 ]
+  },
+  {
+   "start": 264.366,
+   "end": 266.633,
+   "what": [ "change r0c0,r0c1,r0c2,r1c0,r1c1,r1c2,r2c1,r2c2,r3c1,r3c2" ],
+   "onsets": [ 264.373, 264.544, 264.709, 264.829, 264.97, 265.075, 265.536, 265.726, 266.062, 266.393, 266.523 ],
+   "onset_frames": [ 7933 ]
+  },
+  {
+   "start": 266.166,
+   "end": 267.566,
+   "what": [ "disappear r3c1", "change r2c2", "change r0c1,r1c1,r1c2,r2c1,r2c2,r3c1,r3c2", "change r0c1,r1c1", "change r1c1,r2c2" ],
+   "onsets": [ 266.393, 266.523, 266.774, 266.904, 266.954, 267.2, 267.41 ],
+   "onset_frames": [ 7987, 8001, 8008, 8016, 8023 ]
+  },
+  {
+   "start": 267.766,
+   "end": 269.266,
+   "what": [ "change r2c1,r2c2", "change r0c1,r0c2,r1c0,r1c1,r1c2,r2c1,r2c2,r3c1,r3c2", "change r2c2", "change r0c1,r1c1,r1c2" ],
+   "onsets": [ 268.082, 268.487, 268.653, 268.748, 268.863, 268.928, 268.984, 269.079, 269.254 ],
+   "onset_frames": [ 8035, 8040, 8069, 8074 ]
+  },
+  {
+   "start": 269.4,
+   "end": 270.2,
+   "what": [ "change r0c1,r1c1,r1c2,r2c1,r2c2,r2c3,r3c1", "change r0c1,r0c2,r1c1,r1c2,r2c1,r2c2" ],
+   "onsets": [ 269.6, 269.936, 270.101 ],
+   "onset_frames": [ 8084, 8094 ]
+  },
+  {
+   "start": 270.233,
+   "end": 271.6,
+   "what": [ "change r0c1,r0c2,r1c1,r1c2,r2c1,r2c2,r3c1,r3c2", "change r0c1,r1c1,r2c2" ],
+   "onsets": [ 270.312, 270.592, 270.773, 270.948, 271.053, 271.159, 271.274, 271.389 ],
+   "onset_frames": [ 8109, 8146 ]
+  },
+  {
+   "start": 271.566,
+   "end": 273.666,
+   "what": [ "change r0c0,r0c1,r0c2,r1c0,r1c1,r1c2,r2c1,r2c2,r3c1,r3c2" ],
+   "onsets": [ 271.605, 271.705, 272.121, 272.211, 272.296, 272.386, 272.502, 272.667, 272.787, 272.867, 273.359 ],
+   "onset_frames": [ 8149 ]
+  },
+  {
+   "start": 272.666,
+   "end": 273.2,
+   "what": [ "disappear r0c2" ],
+   "onsets": [ 272.667, 272.787, 272.867 ],
+   "onset_frames": [ 8182 ]
+  },
+  {
+   "start": 273.666,
+   "end": 274.967,
+   "what": [ "change r0c1,r1c1,r2c2", "change r0c1,r1c1,r1c2,r2c1,r2c2", "change r2c2", "change r0c1,r1c1", "change r0c1,r3c1", "cut" ],
+   "onsets": [ 273.835, 273.98, 274.105, 274.18, 274.461, 274.656, 274.827 ],
+   "onset_frames": [ 8212, 8218, 8225, 8232, 8241, 8247 ]
+  },
+  {
+   "start": 275.133,
+   "end": 275.3,
+   "what": [ "change r2c2,r3c2" ],
+   "onsets": [ 275.138 ],
+   "onset_frames": [ 8256 ]
+  },
+  {
+   "start": 276.366,
+   "end": 276.5,
+   "what": [ "disappear r3c1,r3c2" ],
+   "onset_frames": [ 8293 ]
+  },
+  {
+   "start": 277.066,
+   "end": 277.2,
+   "what": [ "appear r1c1,r2c0,r2c1,r3c1,r3c2", "change r1c0" ],
+   "onsets": [ 277.147 ],
+   "onset_frames": [ 8314 ]
+  },
+  {
+   "start": 277.633,
+   "end": 277.767,
+   "what": [ "appear r3c1,r3c2" ],
+   "onsets": [ 277.693, 277.753 ],
+   "onset_frames": [ 8331 ]
+  },
+  {
+   "start": 278.433,
+   "end": 278.634,
+   "what": [ "disappear r1c0,r2c0,r2c1,r3c1,r3c2", "change r1c1" ],
+   "onset_frames": [ 8355, 8357 ]
+  },
+  {
+   "start": 279.4,
+   "end": 279.534,
+   "what": [ "appear r3c1,r3c2" ],
+   "onsets": [ 279.492, 279.532 ],
+   "onset_frames": [ 8384 ]
+  },
+  {
+   "start": 280.666,
+   "end": 280.8,
+   "what": [ "disappear r3c1,r3c2" ],
+   "onsets": [ 280.725, 280.79 ],
+   "onset_frames": [ 8422 ]
+  },
+  {
+   "start": 281.966,
+   "end": 282.1,
+   "what": [ "cut" ],
+   "onsets": [ 282.043 ],
+   "onset_frames": [ 8461 ]
+  },
+  {
+   "start": 282.4,
+   "end": 284.067,
+   "what": [ "change r0c3,r1c0,r3c1,r3c2,r3c3" ],
+   "onsets": [ 282.454, 282.554, 282.69, 282.825, 283, 283.286, 283.436, 283.572, 283.752, 283.867, 284.063 ],
+   "onset_frames": [ 8474 ]
+  },
+  {
+   "start": 284.033,
+   "end": 284.167,
+   "what": [ "cut" ],
+   "onsets": [ 284.063, 284.163 ],
+   "onset_frames": [ 8523 ]
+  },
+  {
+   "start": 284.6,
+   "end": 285.2,
+   "what": [ "change r1c2", "change r1c2", "disappear r3c1", "change r3c2" ],
+   "onsets": [ 284.679, 284.834, 285.175 ],
+   "onset_frames": [ 8540, 8543, 8554 ]
+  },
+  {
+   "start": 286.2,
+   "end": 287.534,
+   "what": [ "cut", "change r1c2,r2c0", "change r2c0", "change r0c2,r2c0", "cut" ],
+   "onsets": [ 286.273, 286.403, 286.488, 286.523, 286.729, 286.834, 286.889, 286.954, 287.145, 287.205, 287.295 ],
+   "onset_frames": [ 8588, 8592, 8601, 8606, 8624 ]
+  },
+  {
+   "start": 288.033,
+   "end": 289.366,
+   "what": [ "change r1c0", "change r1c0", "change r1c0,r3c1,r3c2", "change r1c0,r3c0", "change r1c0" ],
+   "onsets": [ 288.177, 288.302, 288.352, 288.438, 288.503, 288.884, 288.919, 288.954, 289.054, 289.154, 289.249 ],
+   "onset_frames": [ 8643, 8649, 8653, 8658, 8677 ]
+  },
+  {
+   "start": 289.433,
+   "end": 290.367,
+   "what": [ "change r0c3", "change r1c1", "change r1c1", "change r1c1", "disappear r3c1", "change r3c2", "change r0c1", "change r0c1" ],
+   "onsets": [ 289.56, 289.7, 289.856, 290.162, 290.202 ],
+   "onset_frames": [ 8685, 8691, 8694, 8697, 8701, 8706, 8709 ]
+  },
+  {
+   "start": 290.633,
+   "end": 291,
+   "what": [ "change r2c2", "cut", "change r3c2" ],
+   "onsets": [ 290.663, 290.998 ],
+   "onset_frames": [ 8721, 8725, 8728 ]
+  },
+  {
+   "start": 291.166,
+   "end": 295.6,
+   "what": [ "change r2c1,r3c0,r3c1,r3c2,r3c3" ],
+   "onsets": [ 291.234, 291.309, 291.379, 291.429, 291.6, 291.825, 291.951, 292.176, 292.246, 292.362, 292.622, 292.762, 292.943, 293.138, 293.183, 293.309, 293.579, 293.695, 293.77, 293.915, 294.08, 294.181, 294.311, 294.511, 294.572, 294.612, 294.877, 295.002, 295.043, 295.123, 295.403 ],
+   "onset_frames": [ 8737 ]
+  },
+  {
+   "start": 295.466,
+   "end": 296.267,
+   "what": [ "appear r3c3", "change r0c0,r3c1,r3c2", "change r1c1,r1c3,r2c3", "change r0c1,r1c1" ],
+   "onsets": [ 295.664, 296.17 ],
+   "onset_frames": [ 8866, 8870, 8876, 8883 ]
+  },
+  {
+   "start": 297.5,
+   "end": 297.934,
+   "what": [ "change r1c1", "change r1c1,r1c3", "disappear r3c2", "change r3c1" ],
+   "onsets": [ 297.653, 297.739, 297.864 ],
+   "onset_frames": [ 8927, 8930, 8936 ]
+  },
+  {
+   "start": 298.733,
+   "end": 300.2,
+   "what": [ "change r1c1", "disappear r0c0", "change r0c1,r1c1", "change r2c1,r3c1", "change r1c1", "appear r3c1,r3c2" ],
+   "onsets": [ 299.087, 299.603, 299.939 ],
+   "onset_frames": [ 8964, 8971, 8973, 8987, 8998, 9001 ]
+  },
+  {
+   "start": 300.4,
+   "end": 301.434,
+   "what": [ "change r1c1", "change r1c1", "change r1c1", "disappear r3c2", "change r3c1" ],
+   "onsets": [ 300.435, 300.69, 300.866, 300.906, 301.031, 301.116, 301.337 ],
+   "onset_frames": [ 9014, 9023, 9030, 9041 ]
+  },
+  {
+   "start": 302.066,
+   "end": 302.634,
+   "what": [ "change r1c1,r1c2,r2c1,r3c1", "appear r3c2", "change r3c1", "change r1c1,r2c1" ],
+   "onsets": [ 302.124, 302.299, 302.459, 302.535 ],
+   "onset_frames": [ 9064, 9070, 9077 ]
+  },
+  {
+   "start": 303.3,
+   "end": 303.434,
+   "what": [ "change r1c1" ],
+   "onsets": [ 303.361 ],
+   "onset_frames": [ 9101 ]
+  },
+  {
+   "start": 304.033,
+   "end": 305.467,
+   "what": [ "disappear r3c2", "change r2c1,r3c1", "change r1c1,r2c1", "change r1c1,r2c1,r3c1", "change r2c1", "change r1c1", "change r2c1" ],
+   "onsets": [ 304.148, 304.319, 304.444, 304.659, 304.765, 304.995, 305.155, 305.331 ],
+   "onset_frames": [ 9123, 9131, 9134, 9146, 9153, 9159 ]
+  },
+  {
+   "start": 305.533,
+   "end": 305.667,
+   "what": [ "cut" ],
+   "onset_frames": [ 9168 ]
+  },
+  {
+   "start": 306.2,
+   "end": 306.334,
+   "what": [ "change r2c1" ],
+   "onset_frames": [ 9188 ]
+  },
+  {
+   "start": 306.9,
+   "end": 307.533,
+   "what": [ "disappear r3c1,r3c2", "change r1c1,r2c1", "change r1c1,r2c1", "appear r3c1,r3c2" ],
+   "onsets": [ 307.08, 307.35, 307.496 ],
+   "onset_frames": [ 9209, 9210, 9220, 9221 ]
+  },
+  {
+   "start": 308.133,
+   "end": 309.4,
+   "what": [ "appear r3c1", "change r0c1,r1c1,r2c1,r3c0,r3c1,r3c2", "change r1c1" ],
+   "onsets": [ 308.192, 308.528, 308.834, 309.079, 309.195, 309.345 ],
+   "onset_frames": [ 9246, 9280 ]
+  },
+  {
+   "start": 309.533,
+   "end": 310.6,
+   "what": [ "change r1c1", "change r2c1", "change r1c1", "cut", "change r1c3" ],
+   "onsets": [ 309.54, 309.716, 309.826, 310.011, 310.112, 310.242, 310.553 ],
+   "onset_frames": [ 9288, 9298, 9307, 9310, 9315 ]
+  },
+  {
+   "start": 311.966,
+   "end": 312.1,
+   "what": [ "disappear r3c1,r3c2" ],
+   "onsets": [ 312.016 ],
+   "onset_frames": [ 9361 ]
+  },
+  {
+   "start": 312.9,
+   "end": 313.034,
+   "what": [ "disappear r3c1,r3c2" ],
+   "onsets": [ 312.913 ],
+   "onset_frames": [ 9389 ]
+  },
+  {
+   "start": 313.3,
+   "end": 313.434,
+   "what": [ "cut" ],
+   "onset_frames": [ 9401 ]
+  },
+  {
+   "start": 314.266,
+   "end": 314.4,
+   "what": [ "change r3c1,r3c2" ],
+   "onset_frames": [ 9430 ]
+  },
+  {
+   "start": 315.8,
+   "end": 315.934,
+   "what": [ "cut" ],
+   "onset_frames": [ 9476 ]
+  },
+  {
+   "start": 315.933,
+   "end": 318.767,
+   "what": [ "change r0c0,r0c1,r0c2,r0c3,r1c1,r1c2,r1c3,r2c1,r2c2,r2c3,r3c1,r3c2,r3c3" ],
+   "onsets": [ 315.945, 316.095, 316.205, 316.391, 316.576, 316.697, 317.112, 317.273, 317.413, 317.468, 317.589, 317.714, 317.914, 318.16, 318.385, 318.581, 318.711 ],
+   "onset_frames": [ 9480 ]
+  },
+  {
+   "start": 318.733,
+   "end": 319.3,
+   "what": [ "change r1c2,r3c3", "appear r2c3,r3c3" ],
+   "onsets": [ 318.836, 318.992, 319.112 ],
+   "onset_frames": [ 9564, 9568 ]
+  },
+  {
+   "start": 318.866,
+   "end": 324.366,
+   "what": [ "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r3c0,r3c1,r3c2,r3c3", "disappear r0c0" ],
+   "onsets": [ 318.992, 319.112, 319.383, 319.438, 319.538, 319.814, 320.069, 320.33, 320.5, 320.671, 320.836, 320.891, 321.006, 321.167, 321.412, 321.568, 321.608, 321.868, 321.963, 322.169, 322.329, 322.58, 322.966, 323.016, 323.091, 323.322, 323.572, 323.748, 323.868, 324.073, 324.214, 324.329 ],
+   "onset_frames": [ 9568, 9581 ]
+  },
+  {
+   "start": 324.4,
+   "end": 324.534,
+   "what": [ "change r1c3" ],
+   "onsets": [ 324.469 ],
+   "onset_frames": [ 9734 ]
+  },
+  {
+   "start": 324.933,
+   "end": 325.3,
+   "what": [ "cut", "cut" ],
+   "onsets": [ 325.045, 325.211 ],
+   "onset_frames": [ 9750, 9757 ]
+  },
+  {
+   "start": 325.366,
+   "end": 328.566,
+   "what": [ "change r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3" ],
+   "onsets": [ 325.557, 325.722, 325.892, 326.038, 326.123, 326.313, 326.569, 326.734, 326.905, 326.975, 327.366, 327.531, 328.032, 328.473 ],
+   "onset_frames": [ 9763 ]
+  },
+  {
+   "start": 328.533,
+   "end": 330.4,
+   "what": [ "change r0c1,r0c2,r0c3,r1c2,r1c3,r2c0,r2c2,r3c0,r3c1,r3c2,r3c3", "appear r3c2", "disappear r0c1", "disappear r2c0,r3c0" ],
+   "onsets": [ 328.603, 328.749, 328.904, 329.195, 329.37, 329.425, 329.556, 329.851, 330.252 ],
+   "onset_frames": [ 9858, 9859, 9878, 9884 ]
+  },
+  {
+   "start": 330.4,
+   "end": 330.534,
+   "what": [ "cut" ],
+   "onset_frames": [ 9914 ]
+  },
+  {
+   "start": 332.233,
+   "end": 332.367,
+   "what": [ "disappear r3c1,r3c2" ],
+   "onsets": [ 332.272 ],
+   "onset_frames": [ 9969 ]
+  },
+  {
+   "start": 333.2,
+   "end": 333.334,
+   "what": [ "disappear r3c1,r3c2" ],
+   "onsets": [ 333.224 ],
+   "onset_frames": [ 9998 ]
+  },
+  {
+   "start": 333.766,
+   "end": 334.566,
+   "what": [ "change r0c0,r0c1,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3", "appear r0c2" ],
+   "onsets": [ 333.84, 333.9, 333.961, 334.041, 334.141, 334.276, 334.412, 334.487 ],
+   "onset_frames": [ 10015, 10026 ]
+  },
+  {
+   "start": 335.366,
+   "end": 336.467,
+   "what": [ "cut", "change r0c0,r3c1,r3c2", "change r1c1,r1c2", "change r1c1", "change r1c1", "change r1c1" ],
+   "onsets": [ 335.489, 335.579, 335.68, 335.79, 335.915, 336.06, 336.241, 336.361 ],
+   "onset_frames": [ 10063, 10066, 10075, 10081, 10087, 10092 ]
+  },
+  {
+   "start": 337.6,
+   "end": 337.933,
+   "what": [ "change r1c1", "disappear r3c1,r3c2", "change r1c0,r1c1,r1c3" ],
+   "onsets": [ 337.694, 337.794 ],
+   "onset_frames": [ 10130, 10135 ]
+  },
+  {
+   "start": 338.866,
+   "end": 339,
+   "what": [ "appear r0c0" ],
+   "onset_frames": [ 10168 ]
+  },
+  {
+   "start": 339.366,
+   "end": 340.834,
+   "what": [ "appear r3c1,r3c2", "change r0c2,r1c1,r1c2,r2c2", "change r1c1,r1c2,r2c2", "cut" ],
+   "onsets": [ 339.538, 339.769, 339.844, 339.889, 340.089, 340.225, 340.285, 340.4, 340.465, 340.631 ],
+   "onset_frames": [ 10183, 10189, 10208, 10223 ]
+  },
+  {
+   "start": 340.8,
+   "end": 341.8,
+   "what": [ "change r0c1,r3c1,r3c2", "change r1c1,r1c2,r2c1", "change r1c1,r1c2" ],
+   "onsets": [ 340.841, 340.886, 341.017, 341.112, 341.237, 341.297, 341.392, 341.438, 341.528 ],
+   "onset_frames": [ 10226, 10234, 10246 ]
+  },
+  {
+   "start": 342.633,
+   "end": 342.767,
+   "what": [ "disappear r3c1,r3c2" ],
+   "onsets": [ 342.66 ],
+   "onset_frames": [ 10281 ]
+  },
+  {
+   "start": 343.7,
+   "end": 344.834,
+   "what": [ "change r0c2,r1c1,r1c2,r2c1,r2c2", "change r1c1,r1c2,r2c1", "cut" ],
+   "onsets": [ 343.818, 343.923, 343.973, 344.129, 344.219, 344.429, 344.565, 344.725, 344.83 ],
+   "onset_frames": [ 10313, 10325, 10343 ]
+  },
+  {
+   "start": 344.966,
+   "end": 345.734,
+   "what": [ "disappear r1c2", "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3", "change r2c1,r3c1,r3c2", "appear r3c1" ],
+   "onsets": [ 345.266, 345.316, 345.502, 345.667 ],
+   "onset_frames": [ 10351, 10360, 10370 ]
+  },
+  {
+   "start": 346.466,
+   "end": 346.6,
+   "what": [ "appear r3c2", "change r2c2" ],
+   "onsets": [ 346.569 ],
+   "onset_frames": [ 10396 ]
+  },
+  {
+   "start": 346.933,
+   "end": 347.4,
+   "what": [ "change r2c3,r3c1,r3c3", "appear r3c2", "change r3c1" ],
+   "onsets": [ 347.035, 347.341 ],
+   "onset_frames": [ 10410, 10420 ]
+  },
+  {
+   "start": 347.766,
+   "end": 348.567,
+   "what": [ "appear r3c2", "change r1c0,r1c3", "change r1c0", "cut", "cut" ],
+   "onsets": [ 348.027, 348.268, 348.373 ],
+   "onset_frames": [ 10435, 10438, 10441, 10446, 10455 ]
+  },
+  {
+   "start": 349.633,
+   "end": 350.567,
+   "what": [ "change r3c0", "change r2c0,r3c0,r3c1", "appear r3c2", "change r3c0" ],
+   "onsets": [ 349.786, 349.977, 350.022, 350.127, 350.268, 350.403, 350.483 ],
+   "onset_frames": [ 10491, 10494, 10499, 10515 ]
+  },
+  {
+   "start": 350.933,
+   "end": 351.067,
+   "what": [ "disappear r3c1,r3c2" ],
+   "onsets": [ 350.984 ],
+   "onset_frames": [ 10530 ]
+  },
+  {
+   "start": 351.5,
+   "end": 352.267,
+   "what": [ "cut", "change r1c1,r2c1", "change r2c1", "change r2c1" ],
+   "onsets": [ 351.51, 351.671, 351.811, 351.886, 351.921, 352.087 ],
+   "onset_frames": [ 10547, 10552, 10561, 10566 ]
+  },
+  {
+   "start": 352.933,
+   "end": 353.6,
+   "what": [ "appear r3c1,r3c2", "change r2c1", "change r2c1", "change r0c2" ],
+   "onsets": [ 352.989, 353.184, 353.36, 353.55 ],
+   "onset_frames": [ 10590, 10596, 10601, 10606 ]
+  },
+  {
+   "start": 354.2,
+   "end": 354.334,
+   "what": [ "disappear r3c1,r3c2" ],
+   "onsets": [ 354.327 ],
+   "onset_frames": [ 10628 ]
+  },
+  {
+   "start": 354.833,
+   "end": 354.967,
+   "what": [ "change r3c1,r3c2" ],
+   "onsets": [ 354.848, 354.908 ],
+   "onset_frames": [ 10647 ]
+  },
+  {
+   "start": 355.4,
+   "end": 355.834,
+   "what": [ "cut", "change r1c2,r2c1" ],
+   "onsets": [ 355.419, 355.66 ],
+   "onset_frames": [ 10664, 10667 ]
+  },
+  {
+   "start": 356.4,
+   "end": 356.867,
+   "what": [ "appear r1c1,r1c2,r2c1,r2c2,r3c1,r3c2", "change r2c0" ],
+   "onsets": [ 356.406, 356.742, 356.792 ],
+   "onset_frames": [ 10694, 10702 ]
+  },
+  {
+   "start": 357.433,
+   "end": 358.467,
+   "what": [ "appear r0c1,r0c2,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3", "change r0c0,r0c1,r0c2,r0c3,r1c1,r1c2,r1c3", "appear r3c1,r3c2" ],
+   "onsets": [ 357.639, 357.85, 357.985, 358.19, 358.271, 358.411 ],
+   "onset_frames": [ 10725, 10738, 10752 ]
+  },
+  {
+   "start": 359.2,
+   "end": 359.334,
+   "what": [ "disappear r3c1,r3c2" ],
+   "onsets": [ 359.263 ],
+   "onset_frames": [ 10778 ]
+  },
+  {
+   "start": 360.233,
+   "end": 360.367,
+   "what": [ "disappear r3c1,r3c2" ],
+   "onsets": [ 360.235 ],
+   "onset_frames": [ 10809 ]
+  },
+  {
+   "start": 361.166,
+   "end": 361.4,
+   "what": [ "cut", "change r1c1" ],
+   "onset_frames": [ 10837, 10840 ]
+  },
+  {
+   "start": 361.733,
+   "end": 361.9,
+   "what": [ "change r1c1" ],
+   "onset_frames": [ 10854 ]
+  },
+  {
+   "start": 362.233,
+   "end": 362.367,
+   "what": [ "disappear r3c2", "change r3c1" ],
+   "onsets": [ 362.24 ],
+   "onset_frames": [ 10869 ]
+  },
+  {
+   "start": 363.433,
+   "end": 364.234,
+   "what": [ "cut", "change r0c0,r0c1,r1c0,r1c1,r2c1,r3c1,r3c2", "change r2c1", "change r2c1" ],
+   "onsets": [ 363.928, 364.014 ],
+   "onset_frames": [ 10905, 10909, 10922, 10925 ]
+  },
+  {
+   "start": 364.733,
+   "end": 365.167,
+   "what": [ "cut", "change r3c1,r3c2" ],
+   "onset_frames": [ 10944, 10953 ]
+  },
+  {
+   "start": 366.566,
+   "end": 367.067,
+   "what": [ "change r3c1", "disappear r0c0" ],
+   "onsets": [ 367.015 ],
+   "onset_frames": [ 10999, 11010 ]
+  },
+  {
+   "start": 367.366,
+   "end": 367.667,
+   "what": [ "disappear r3c1,r3c2", "change r3c1" ],
+   "onsets": [ 367.602 ],
+   "onset_frames": [ 11023, 11028 ]
+  },
+  {
+   "start": 368.633,
+   "end": 368.767,
+   "what": [ "change r3c1,r3c2" ],
+   "onset_frames": [ 11061 ]
+  },
+  {
+   "start": 369.333,
+   "end": 370.034,
+   "what": [ "change r0c3,r1c0,r2c0", "change r0c3,r1c3", "appear r3c1,r3c2", "change r0c3,r1c3" ],
+   "onsets": [ 369.391, 369.606, 369.757, 369.847 ],
+   "onset_frames": [ 11082, 11090, 11093, 11096 ]
+  },
+  {
+   "start": 372.166,
+   "end": 372.3,
+   "what": [ "disappear r3c2", "change r3c1" ],
+   "onsets": [ 372.237 ],
+   "onset_frames": [ 11167 ]
+  },
+  {
+   "start": 372.7,
+   "end": 373.7,
+   "what": [ "cut", "change r2c1,r3c1,r3c2", "change r2c1", "change r2c1", "change r1c1,r2c1" ],
+   "onsets": [ 373.36, 373.445, 373.61, 373.68 ],
+   "onset_frames": [ 11183, 11191, 11197, 11200, 11206 ]
+  },
+  {
+   "start": 374.2,
+   "end": 375.4,
+   "what": [ "change r1c1,r2c1,r3c1,r3c2", "change r2c1" ],
+   "onsets": [ 374.232, 374.277, 374.492, 374.598, 374.703, 374.858, 375.299 ],
+   "onset_frames": [ 11228, 11258 ]
+  },
+  {
+   "start": 376.333,
+   "end": 377.5,
+   "what": [ "change r2c1", "change r1c1,r2c1,r3c1", "disappear r3c2" ],
+   "onsets": [ 376.567, 376.757, 376.963, 377.223, 377.269, 377.429 ],
+   "onset_frames": [ 11292, 11299, 11306 ]
+  },
+  {
+   "start": 377.966,
+   "end": 378.166,
+   "what": [ "cut" ],
+   "onsets": [ 378.025 ],
+   "onset_frames": [ 11341 ]
+  },
+  {
+   "start": 379.833,
+   "end": 381.233,
+   "what": [ "change r3c0", "disappear r3c0" ],
+   "onsets": [ 379.89, 380.05, 380.13, 380.265, 380.315, 380.491, 380.671, 380.772, 380.817, 380.872, 381.042, 381.208 ],
+   "onset_frames": [ 11397, 11424 ]
+  },
+  {
+   "start": 382.066,
+   "end": 382.2,
+   "what": [ "appear r3c1,r3c2" ],
+   "onsets": [ 382.165 ],
+   "onset_frames": [ 11464 ]
+  },
+  {
+   "start": 382.566,
+   "end": 383.733,
+   "what": [ "appear r0c1,r0c2,r1c1,r1c2,r2c1,r2c2,r3c1", "change r3c2", "appear r1c1,r1c2,r2c1,r2c2,r3c1,r3c2", "change r3c3" ],
+   "onsets": [ 382.611, 382.786, 382.896, 383.057, 383.327, 383.518, 383.733 ],
+   "onset_frames": [ 11479, 11483, 11500, 11502 ]
+  },
+  {
+   "start": 383.966,
+   "end": 384.433,
+   "what": [ "appear r1c0,r1c1,r1c2,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3", "change r1c3" ],
+   "onsets": [ 384.219 ],
+   "onset_frames": [ 11521, 11525 ]
+  },
+  {
+   "start": 384.766,
+   "end": 384.9,
+   "what": [ "disappear r3c2", "change r3c1" ],
+   "onset_frames": [ 11545 ]
+  },
+  {
+   "start": 385.566,
+   "end": 385.7,
+   "what": [ "appear r3c1,r3c2" ],
+   "onsets": [ 385.643 ],
+   "onset_frames": [ 11569 ]
+  },
+  {
+   "start": 386.6,
+   "end": 386.734,
+   "what": [ "disappear r3c1,r3c2" ],
+   "onset_frames": [ 11600 ]
+  },
+  {
+   "start": 387.9,
+   "end": 388.434,
+   "what": [ "cut", "change r1c1,r2c1", "change r1c1" ],
+   "onsets": [ 387.943, 388.013, 388.238 ],
+   "onset_frames": [ 11639, 11643, 11651 ]
+  },
+  {
+   "start": 388.7,
+   "end": 388.834,
+   "what": [ "change r3c1,r3c2" ],
+   "onsets": [ 388.735 ],
+   "onset_frames": [ 11663 ]
+  },
+  {
+   "start": 390.066,
+   "end": 390.2,
+   "what": [ "appear r3c1,r3c2" ],
+   "onset_frames": [ 11704 ]
+  },
+  {
+   "start": 390.666,
+   "end": 391.533,
+   "what": [ "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3" ],
+   "onsets": [ 390.779, 390.839, 390.899, 390.965, 391.08, 391.155, 391.35, 391.411, 391.476 ],
+   "onset_frames": [ 11722 ]
+  },
+  {
+   "start": 392.366,
+   "end": 392.5,
+   "what": [ "disappear r3c1,r3c2" ],
+   "onsets": [ 392.458 ],
+   "onset_frames": [ 11773 ]
+  },
+  {
+   "start": 393.566,
+   "end": 393.7,
+   "what": [ "cut" ],
+   "onsets": [ 393.666 ],
+   "onset_frames": [ 11809 ]
+  },
+  {
+   "start": 394.133,
+   "end": 395,
+   "what": [ "change r0c0,r0c1", "appear r3c1,r3c2" ],
+   "onsets": [ 394.317, 394.352, 394.538, 394.613, 394.688, 394.858 ],
+   "onset_frames": [ 11826, 11848 ]
+  },
+  {
+   "start": 396.2,
+   "end": 396.334,
+   "what": [ "disappear r3c1,r3c2" ],
+   "onsets": [ 396.272 ],
+   "onset_frames": [ 11888 ]
+  },
+  {
+   "start": 396.7,
+   "end": 396.834,
+   "what": [ "cut" ],
+   "onsets": [ 396.743 ],
+   "onset_frames": [ 11903 ]
+  },
+  {
+   "start": 396.9,
+   "end": 400.167,
+   "what": [ "change r1c1,r1c2,r1c3,r2c0,r2c1,r2c3,r3c0,r3c1,r3c2" ],
+   "onsets": [ 396.953, 397.053, 397.314, 397.349, 397.449, 397.605, 397.74, 397.82, 397.96, 398.091, 398.131, 398.356, 398.442, 398.557, 398.837, 398.978, 399.063, 399.188, 399.293, 399.449, 399.549, 399.664, 399.915, 400.005, 400.055 ],
+   "onset_frames": [ 11909 ]
+  },
+  {
+   "start": 398.533,
+   "end": 398.667,
+   "what": [ "appear r3c1" ],
+   "onsets": [ 398.557 ],
+   "onset_frames": [ 11958 ]
+  },
+  {
+   "start": 400.7,
+   "end": 401.267,
+   "what": [ "cut", "change r0c0,r2c1,r3c1", "change r2c1" ],
+   "onsets": [ 400.752 ],
+   "onset_frames": [ 12023, 12027, 12035 ]
+  },
+  {
+   "start": 401.233,
+   "end": 402.833,
+   "what": [ "change r0c1,r0c2,r1c1,r1c3,r2c1,r2c3,r3c1,r3c2" ],
+   "onsets": [ 401.308, 401.604, 401.829, 401.995, 402.305, 402.436, 402.486, 402.776 ],
+   "onset_frames": [ 12039 ]
+  },
+  {
+   "start": 402.9,
+   "end": 403.034,
+   "what": [ "cut" ],
+   "onsets": [ 402.952, 403.022 ],
+   "onset_frames": [ 12089 ]
+  },
+  {
+   "start": 403.266,
+   "end": 407.2,
+   "what": [ "change r0c1,r0c2,r1c0,r1c1,r1c3,r2c0,r2c3,r3c0,r3c1,r3c2,r3c3", "disappear r3c1", "disappear r3c3", "disappear r0c0" ],
+   "onsets": [ 403.353, 403.493, 403.678, 403.834, 403.984, 404.044, 404.159, 404.26, 404.455, 404.646, 405.011, 405.092, 405.232, 405.693, 405.813, 405.984, 406.194, 406.48, 406.515, 406.73, 406.861, 407.086, 407.176 ],
+   "onset_frames": [ 12100, 12116, 12124, 12128 ]
+  },
+  {
+   "start": 407.266,
+   "end": 407.567,
+   "what": [ "change r0c1,r1c3", "cut" ],
+   "onsets": [ 407.337, 407.472 ],
+   "onset_frames": [ 12220, 12225 ]
+  },
+  {
+   "start": 408.166,
+   "end": 408.3,
+   "what": [ "appear r3c1,r3c2" ],
+   "onsets": [ 408.219 ],
+   "onset_frames": [ 12247 ]
+  },
+  {
+   "start": 408.166,
+   "end": 411.733,
+   "what": [ "change r0c0,r0c1,r1c0,r1c2,r2c0,r3c1,r3c2", "appear r3c2" ],
+   "onsets": [ 408.219, 408.344, 408.499, 408.62, 408.665, 408.805, 408.875, 408.91, 408.985, 409.04, 409.196, 409.346, 409.502, 409.562, 409.847, 409.897, 410.023, 410.198, 410.328, 410.519, 410.704, 410.845, 411.045, 411.165, 411.266, 411.466, 411.591 ],
+   "onset_frames": [ 12247, 12285 ]
+  },
+  {
+   "start": 411.366,
+   "end": 412.834,
+   "what": [ "disappear r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3", "change r1c1,r1c2,r2c1,r2c2,r3c1,r3c2", "change r0c2,r1c3", "cut" ],
+   "onsets": [ 411.466, 411.591, 411.837, 412.047, 412.193, 412.243, 412.503, 412.624, 412.804 ],
+   "onset_frames": [ 12343, 12357, 12373, 12383 ]
+  },
+  {
+   "start": 412.866,
+   "end": 414.134,
+   "what": [ "change r0c0,r0c1,r1c0,r1c1", "appear r1c1", "change r0c1", "change r1c0", "change r1c1", "change r1c1", "appear r1c0", "change r1c1" ],
+   "onsets": [ 412.889, 413.024, 413.12, 413.395, 413.631, 413.886, 413.987 ],
+   "onset_frames": [ 12388, 12398, 12405, 12412, 12417, 12422 ]
+  },
+  {
+   "start": 414.233,
+   "end": 415.5,
+   "what": [ "change r1c1", "change r1c1", "appear r2c0", "change r2c1", "change r2c1", "change r2c0" ],
+   "onsets": [ 414.363, 414.508, 414.633, 414.819, 414.924, 415.064, 415.46 ],
+   "onset_frames": [ 12429, 12436, 12441, 12448, 12453, 12463 ]
+  },
+  {
+   "start": 415.6,
+   "end": 416.7,
+   "what": [ "change r2c0,r2c1", "change r2c1", "change r2c0,r2c1,r3c0", "change r2c1", "change r2c1,r3c1" ],
+   "onsets": [ 415.665, 415.816, 415.896, 416.096, 416.182, 416.307, 416.342, 416.432, 416.603 ],
+   "onset_frames": [ 12470, 12475, 12484, 12491, 12499 ]
+  },
+  {
+   "start": 417.033,
+   "end": 417.967,
+   "what": [ "cut", "change r0c0,r3c0", "change r3c0", "change r1c1", "appear r3c1" ],
+   "onsets": [ 417.109, 417.269, 417.82, 417.946 ],
+   "onset_frames": [ 12513, 12516, 12527, 12530, 12537 ]
+  },
+  {
+   "start": 418.466,
+   "end": 419.9,
+   "what": [ "change r3c1", "change r1c1,r1c2,r2c1,r2c2,r3c1,r3c2", "appear r3c3", "change r1c2", "change r1c2,r3c0" ],
+   "onsets": [ 418.647, 418.868, 419.008, 419.103, 419.294, 419.464 ],
+   "onset_frames": [ 12556, 12560, 12583, 12584, 12592 ]
+  },
+  {
+   "start": 419.9,
+   "end": 420.934,
+   "what": [ "change r3c0", "change r3c1", "change r3c1", "appear r3c2", "disappear r0c0", "appear r3c3" ],
+   "onsets": [ 419.96, 420.055, 420.201, 420.391, 420.456, 420.577, 420.662, 420.782 ],
+   "onset_frames": [ 12599, 12602, 12609, 12611, 12618, 12626 ]
+  },
+  {
+   "start": 421.233,
+   "end": 421.367,
+   "what": [ "cut" ],
+   "onsets": [ 421.248, 421.348 ],
+   "onset_frames": [ 12639 ]
+  },
+  {
+   "start": 422.2,
+   "end": 422.334,
+   "what": [ "appear r3c1,r3c2" ],
+   "onsets": [ 422.235 ],
+   "onset_frames": [ 12668 ]
+  },
+  {
+   "start": 423.233,
+   "end": 424.3,
+   "what": [ "change r3c1,r3c2", "appear r0c1,r1c1,r1c2,r1c3,r2c0,r2c1,r2c3,r3c0,r3c1", "change r1c2,r2c2,r3c2", "change r2c2", "change r1c2,r1c3,r2c2,r2c3" ],
+   "onsets": [ 423.268, 423.448, 423.488, 423.674, 423.819, 423.854, 423.969, 424.004, 424.28 ],
+   "onset_frames": [ 12699, 12706, 12717, 12723 ]
+  },
+  {
+   "start": 424.7,
+   "end": 425.834,
+   "what": [ "cut", "change r0c2,r0c3,r1c1,r1c2,r1c3,r2c1,r2c3,r3c0,r3c3", "change r0c1,r0c2,r0c3,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r3c0,r3c1,r3c2,r3c3" ],
+   "onsets": [ 424.816, 424.891, 425.002, 425.052, 425.087, 425.187, 425.297, 425.382, 425.463, 425.703, 425.748 ],
+   "onset_frames": [ 12743, 12749, 12761 ]
+  },
+  {
+   "start": 425.833,
+   "end": 427.1,
+   "what": [ "change r0c1,r0c2,r0c3,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r3c0,r3c1,r3c2,r3c3", "change r2c1,r3c1", "change r2c1,r2c2,r3c1,r3c2", "change r2c1" ],
+   "onsets": [ 425.874, 426.099, 426.174, 426.445, 426.545, 426.731, 426.931, 426.966, 427.041 ],
+   "onset_frames": [ 12777, 12798, 12801, 12811 ]
+  },
+  {
+   "start": 427.5,
+   "end": 428.434,
+   "what": [ "cut", "appear r0c1,r0c2", "change r0c1,r0c2", "disappear r3c1,r3c2" ],
+   "onsets": [ 427.577, 427.778, 427.898, 428.059, 428.169, 428.284, 428.389 ],
+   "onset_frames": [ 12827, 12838, 12844, 12851 ]
+  },
+  {
+   "start": 429.233,
+   "end": 429.367,
+   "what": [ "disappear r3c1,r3c2" ],
+   "onsets": [ 429.346 ],
+   "onset_frames": [ 12879 ]
+  },
+  {
+   "start": 429.933,
+   "end": 430.067,
+   "what": [ "cut" ],
+   "onset_frames": [ 12900 ]
+  },
+  {
+   "start": 430.733,
+   "end": 431.067,
+   "what": [ "change r2c0", "change r2c0,r3c1,r3c2" ],
+   "onsets": [ 430.83, 430.875 ],
+   "onset_frames": [ 12924, 12930 ]
+  },
+  {
+   "start": 431.566,
+   "end": 431.7,
+   "what": [ "cut" ],
+   "onset_frames": [ 12949 ]
+  },
+  {
+   "start": 432.6,
+   "end": 432.734,
+   "what": [ "change r3c1,r3c2" ],
+   "onsets": [ 432.699 ],
+   "onset_frames": [ 12980 ]
+  },
+  {
+   "start": 433.766,
+   "end": 434.267,
+   "what": [ "cut", "appear r3c1,r3c2" ],
+   "onsets": [ 433.917 ],
+   "onset_frames": [ 13015, 13026 ]
+  },
+  {
+   "start": 435.4,
+   "end": 435.534,
+   "what": [ "disappear r3c1,r3c2" ],
+   "onsets": [ 435.41 ],
+   "onset_frames": [ 13064 ]
+  },
+  {
+   "start": 436.133,
+   "end": 436.734,
+   "what": [ "disappear r3c2", "change r1c0,r3c1", "change r1c0", "appear r1c1", "change r1c0" ],
+   "onsets": [ 436.227, 436.468, 436.613 ],
+   "onset_frames": [ 13086, 13091, 13098, 13100 ]
+  },
+  {
+   "start": 437.166,
+   "end": 437.534,
+   "what": [ "appear r1c0", "appear r1c1" ],
+   "onsets": [ 437.169, 437.314, 437.42, 437.525 ],
+   "onset_frames": [ 13117, 13124 ]
+  },
+  {
+   "start": 437.9,
+   "end": 438.834,
+   "what": [ "change r2c0", "change r2c0", "appear r2c1", "change r2c0", "appear r2c1", "change r2c0" ],
+   "onsets": [ 437.986, 438.196, 438.562 ],
+   "onset_frames": [ 13139, 13143, 13148, 13158, 13163 ]
+  },
+  {
+   "start": 439.1,
+   "end": 439.234,
+   "what": [ "appear r2c1" ],
+   "onsets": [ 439.169 ],
+   "onset_frames": [ 13175 ]
+  },
+  {
+   "start": 439.8,
+   "end": 440.5,
+   "what": [ "cut", "change r3c1", "change r1c1,r2c1" ],
+   "onsets": [ 439.82, 439.975, 440.286, 440.366 ],
+   "onset_frames": [ 13196, 13200, 13209 ]
+  },
+  {
+   "start": 440.633,
+   "end": 447.733,
+   "what": [ "change r0c0,r0c1,r0c2,r1c0,r1c1,r1c2,r2c0,r2c1,r2c2,r3c0,r3c1,r3c2" ],
+   "onsets": [ 440.652, 441.298, 441.539, 441.855, 441.905, 441.965, 442.065, 442.261, 443.228, 443.584, 443.714, 444.481, 444.746, 444.887, 445.187, 445.408, 445.463, 445.744, 446.049, 446.365, 446.46, 446.676, 446.721, 447.062, 447.117, 447.182, 447.332 ],
+   "onset_frames": [ 13221 ]
+  },
+  {
+   "start": 443,
+   "end": 444.133,
+   "what": [ "appear r0c0,r1c0", "appear r0c0" ],
+   "onsets": [ 443.228, 443.584, 443.714 ],
+   "onset_frames": [ 13292, 13314 ]
+  },
+  {
+   "start": 444.266,
+   "end": 444.766,
+   "what": [ "disappear r0c0,r1c0" ],
+   "onsets": [ 444.481, 444.746 ],
+   "onset_frames": [ 13330 ]
+  },
+  {
+   "start": 445.166,
+   "end": 445.4,
+   "what": [ "disappear r3c2" ],
+   "onsets": [ 445.187 ],
+   "onset_frames": [ 13357 ]
+  },
+  {
+   "start": 446.266,
+   "end": 446.766,
+   "what": [ "disappear r2c2,r3c2" ],
+   "onsets": [ 446.365, 446.46, 446.676, 446.721 ],
+   "onset_frames": [ 13390 ]
+  },
+  {
+   "start": 447.733,
+   "end": 448.034,
+   "what": [ "change r3c1,r3c2", "cut" ],
+   "onsets": [ 447.943 ],
+   "onset_frames": [ 13434, 13439 ]
+  },
+  {
+   "start": 448.333,
+   "end": 449.167,
+   "what": [ "change r0c1,r2c2,r3c2", "change r0c0,r0c1,r1c1,r3c2" ],
+   "onsets": [ 448.575, 448.79, 449.086 ],
+   "onset_frames": [ 13452, 13467 ]
+  },
+  {
+   "start": 449.133,
+   "end": 453.967,
+   "what": [ "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r3c0,r3c1,r3c2,r3c3" ],
+   "onsets": [ 449.221, 449.352, 449.397, 449.507, 449.843, 450.294, 450.424, 450.93, 451.096, 451.727, 452.173, 452.424, 452.644, 452.82, 452.96, 453.18, 453.516, 453.581 ],
+   "onset_frames": [ 13476 ]
+  },
+  {
+   "start": 451.833,
+   "end": 452.4,
+   "what": [ "disappear r0c0" ],
+   "onsets": [ 452.173 ],
+   "onset_frames": [ 13557 ]
+  },
+  {
+   "start": 454.033,
+   "end": 454.533,
+   "what": [ "change r3c0", "cut" ],
+   "onsets": [ 454.077, 454.258, 454.428 ],
+   "onset_frames": [ 13623, 13626 ]
+  },
+  {
+   "start": 454.6,
+   "end": 455.9,
+   "what": [ "change r3c0,r3c1,r3c2" ],
+   "onsets": [ 454.654, 454.714, 454.894, 455.009, 455.09, 455.225, 455.315, 455.44, 455.511, 455.776, 455.896 ],
+   "onset_frames": [ 13640 ]
+  },
+  {
+   "start": 456.066,
+   "end": 457.1,
+   "what": [ "change r3c2", "change r3c2", "change r3c2" ],
+   "onsets": [ 456.147, 456.262, 456.468, 456.598, 456.789, 456.934, 457.064 ],
+   "onset_frames": [ 13684, 13697, 13703 ]
+  },
+  {
+   "start": 457.433,
+   "end": 457.567,
+   "what": [ "cut" ],
+   "onsets": [ 457.55 ],
+   "onset_frames": [ 13725 ]
+  },
+  {
+   "start": 458.3,
+   "end": 458.6,
+   "what": [ "change r1c0,r2c0,r2c1", "appear r1c1", "disappear r3c1,r3c2", "change r1c0,r2c0,r2c1" ],
+   "onsets": [ 458.387, 458.522 ],
+   "onset_frames": [ 13751, 13752, 13756 ]
+  },
+  {
+   "start": 459.266,
+   "end": 459.4,
+   "what": [ "appear r3c1,r3c2" ],
+   "onset_frames": [ 13780 ]
+  },
+  {
+   "start": 460.766,
+   "end": 460.9,
+   "what": [ "disappear r3c1,r3c2" ],
+   "onsets": [ 460.833, 460.888 ],
+   "onset_frames": [ 13825 ]
+  },
+  {
+   "start": 461.566,
+   "end": 461.7,
+   "what": [ "cut" ],
+   "onset_frames": [ 13849 ]
+  },
+  {
+   "start": 463.166,
+   "end": 463.467,
+   "what": [ "disappear r3c1,r3c2", "appear r1c0,r1c1" ],
+   "onsets": [ 463.233, 463.368 ],
+   "onset_frames": [ 13897, 13902 ]
+  },
+  {
+   "start": 463.733,
+   "end": 463.867,
+   "what": [ "appear r2c0,r2c1" ],
+   "onsets": [ 463.734, 463.769, 463.809 ],
+   "onset_frames": [ 13914 ]
+  },
+  {
+   "start": 464.3,
+   "end": 465.3,
+   "what": [ "appear r3c2", "change r3c0,r3c1", "disappear r2c1", "change r0c0,r0c1,r0c2,r1c0,r1c1,r1c2,r2c0,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3", "appear r0c3,r1c3" ],
+   "onsets": [ 464.571, 464.606, 464.772, 464.857, 465.007, 465.142, 465.268 ],
+   "onset_frames": [ 13931, 13934, 13946 ]
+  },
+  {
+   "start": 466.466,
+   "end": 467.867,
+   "what": [ "cut", "change r1c0,r2c0,r2c2", "change r1c0,r2c0,r2c2,r2c3,r3c1,r3c2,r3c3", "change r1c0,r2c0,r2c2,r2c3,r3c1,r3c2,r3c3", "appear r3c2", "change r3c1" ],
+   "onsets": [ 466.776, 466.821, 467.027, 467.142, 467.212, 467.327, 467.408, 467.533, 467.663 ],
+   "onset_frames": [ 13996, 14001, 14006, 14019, 14034 ]
+  },
+  {
+   "start": 467.9,
+   "end": 468.267,
+   "what": [ "change r1c0", "cut" ],
+   "onsets": [ 467.919, 468.044, 468.184 ],
+   "onset_frames": [ 14039, 14045 ]
+  },
+  {
+   "start": 468.666,
+   "end": 468.833,
+   "what": [ "change r0c0" ],
+   "onsets": [ 468.776 ],
+   "onset_frames": [ 14062 ]
+  },
+  {
+   "start": 469.4,
+   "end": 469.8,
+   "what": [ "cut", "change r3c3", "cut" ],
+   "onsets": [ 469.487, 469.683 ],
+   "onset_frames": [ 14084, 14085, 14092 ]
+  },
+  {
+   "start": 469.933,
+   "end": 471.334,
+   "what": [ "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c2,r2c2", "disappear r3c1,r3c2", "cut" ],
+   "onsets": [ 469.963, 470.124, 470.294, 470.6, 470.66, 470.71, 470.865, 471.166, 471.301 ],
+   "onset_frames": [ 14100, 14113, 14138 ]
+  },
+  {
+   "start": 471.366,
+   "end": 472.8,
+   "what": [ "change r0c0,r0c1,r0c3,r1c0,r1c3" ],
+   "onsets": [ 471.412, 471.492, 471.677, 471.722, 471.762, 471.878, 471.953, 472.073, 472.319, 472.409, 472.544, 472.715 ],
+   "onset_frames": [ 14143 ]
+  },
+  {
+   "start": 472.933,
+   "end": 474.334,
+   "what": [ "cut", "change r0c0,r0c2,r0c3,r1c0,r1c1,r2c0,r2c1,r3c1", "change r0c0,r1c0,r1c1,r2c0,r2c1" ],
+   "onsets": [ 473.015, 473.171, 473.276, 473.476, 473.526, 473.561, 473.682, 473.772, 473.837, 473.997, 474.153, 474.203 ],
+   "onset_frames": [ 14190, 14194, 14219 ]
+  },
+  {
+   "start": 474.3,
+   "end": 474.533,
+   "what": [ "disappear r3c1,r3c2", "change r1c0" ],
+   "onset_frames": [ 14231, 14233 ]
+  },
+  {
+   "start": 474.866,
+   "end": 476.2,
+   "what": [ "change r0c0,r1c0", "disappear r3c1,r3c2", "change r0c0,r1c0", "change r0c0,r1c0", "appear r0c1", "appear r3c1,r3c2" ],
+   "onsets": [ 474.899, 474.975, 475.065, 475.1, 475.195, 475.28, 475.441, 475.511, 475.581, 475.691, 475.882 ],
+   "onset_frames": [ 14248, 14255, 14262, 14267, 14268, 14284 ]
+  },
+  {
+   "start": 476.1,
+   "end": 477.6,
+   "what": [ "disappear r1c0", "change r1c0,r1c1,r2c0", "change r1c0,r1c1,r2c0", "change r1c0,r1c1", "change r1c1", "appear r3c1,r3c2", "change r1c1" ],
+   "onsets": [ 476.308, 476.548, 476.804, 477.064, 477.265, 477.54, 477.596 ],
+   "onset_frames": [ 14285, 14309, 14312, 14322, 14325, 14326 ]
+  },
+  {
+   "start": 477.6,
+   "end": 477.734,
+   "what": [ "change r1c1" ],
+   "onset_frames": [ 14330 ]
+  },
+  {
+   "start": 478,
+   "end": 478.3,
+   "what": [ "change r1c0,r1c1,r2c0" ],
+   "onsets": [ 478.107, 478.262 ],
+   "onset_frames": [ 14342 ]
+  },
+  {
+   "start": 479.333,
+   "end": 480.7,
+   "what": [ "change r1c1,r2c0", "cut", "change r1c1,r1c2,r2c1,r2c2,r3c1,r3c2", "change r2c2,r3c2", "change r2c2,r3c2", "change r2c1,r2c2,r3c1,r3c2", "change r3c2", "change r3c1,r3c2" ],
+   "onsets": [ 479.345, 479.735, 479.781, 479.851, 479.901, 480.081, 480.156, 480.282, 480.472, 480.537, 480.642 ],
+   "onset_frames": [ 14382, 14387, 14392, 14398, 14401, 14404, 14412, 14416 ]
+  },
+  {
+   "start": 480.666,
+   "end": 481.7,
+   "what": [ "change r3c1,r3c2", "change r3c2", "change r3c1,r3c2", "change r3c1,r3c2" ],
+   "onsets": [ 480.763, 480.828, 480.918, 481.104, 481.149, 481.264, 481.409, 481.585 ],
+   "onset_frames": [ 14422, 14433, 14440, 14449 ]
+  },
+  {
+   "start": 481.966,
+   "end": 483.4,
+   "what": [ "change r1c1,r2c2,r3c0,r3c1,r3c2", "change r3c1,r3c2", "change r2c1,r2c2,r3c1,r3c2", "change r3c2", "change r0c0,r3c2", "change r3c1,r3c2", "change r3c1,r3c2" ],
+   "onsets": [ 482.036, 482.176, 482.662, 482.792, 482.968, 483.108 ],
+   "onset_frames": [ 14461, 14476, 14481, 14487, 14490, 14497, 14500 ]
+  },
+  {
+   "start": 483.366,
+   "end": 484.667,
+   "what": [ "change r3c1,r3c2", "change r2c1,r2c2,r3c1,r3c2", "change r2c2", "change r1c1,r1c2,r2c2,r3c1,r3c2" ],
+   "onsets": [ 483.404, 483.504, 483.765, 484.521, 484.606 ],
+   "onset_frames": [ 14503, 14511, 14521, 14526 ]
+  },
+  {
+   "start": 485.033,
+   "end": 485.3,
+   "what": [ "change r3c2", "change r2c2" ],
+   "onsets": [ 485.173 ],
+   "onset_frames": [ 14553, 14556 ]
+  },
+  {
+   "start": 485.9,
+   "end": 486.034,
+   "what": [ "cut" ],
+   "onset_frames": [ 14579 ]
+  },
+  {
+   "start": 486.533,
+   "end": 487,
+   "what": [ "change r1c0", "disappear r3c1" ],
+   "onsets": [ 486.581, 486.726, 486.786, 486.952 ],
+   "onset_frames": [ 14598, 14608 ]
+  },
+  {
+   "start": 487.466,
+   "end": 488.133,
+   "what": [ "change r2c1", "cut", "change r1c0" ],
+   "onsets": [ 487.513, 487.668, 487.944, 488.059 ],
+   "onset_frames": [ 14626, 14632, 14637 ]
+  },
+  {
+   "start": 488.133,
+   "end": 489.433,
+   "what": [ "change r1c0,r1c1,r2c1,r3c1,r3c2", "disappear r3c2", "change r1c1,r2c1" ],
+   "onsets": [ 488.144, 488.205, 488.485, 488.585, 488.741, 488.946, 489.107, 489.237, 489.352 ],
+   "onset_frames": [ 14646, 14675, 14680 ]
+  },
+  {
+   "start": 489.4,
+   "end": 489.8,
+   "what": [ "change r1c0,r1c1", "cut" ],
+   "onset_frames": [ 14684, 14692 ]
+  },
+  {
+   "start": 489.833,
+   "end": 491.833,
+   "what": [ "change r1c1,r1c2,r1c3", "disappear r3c1,r3c2" ],
+   "onsets": [ 489.888, 490.129, 490.354, 490.4, 490.515, 490.655, 490.7, 490.795, 490.941, 491.106, 491.251, 491.357, 491.512, 491.607, 491.713 ],
+   "onset_frames": [ 14697, 14735 ]
+  },
+  {
+   "start": 492.3,
+   "end": 492.667,
+   "what": [ "cut", "change r3c1,r3c2" ],
+   "onsets": [ 492.489, 492.625 ],
+   "onset_frames": [ 14771, 14778 ]
+  },
+  {
+   "start": 493.333,
+   "end": 493.467,
+   "what": [ "cut" ],
+   "onset_frames": [ 14802 ]
+  },
+  {
+   "start": 493.9,
+   "end": 495.334,
+   "what": [ "change r2c1,r3c1,r3c2", "change r1c1,r1c2,r2c1,r2c2", "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r2c0,r2c1,r2c2,r2c3,r3c1,r3c2", "change r0c1,r1c2,r2c0,r2c1,r2c2,r2c3", "cut" ],
+   "onsets": [ 493.978, 494.023, 494.128, 494.253, 494.409, 494.774, 494.905, 495.05, 495.135, 495.256 ],
+   "onset_frames": [ 14819, 14824, 14843, 14852, 14858 ]
+  },
+  {
+   "start": 495.366,
+   "end": 496.467,
+   "what": [ "change r2c1", "change r3c2", "change r2c1", "change r0c0,r0c1,r1c1,r1c2,r2c1,r3c2", "cut", "change r2c1,r2c3,r3c1,r3c2" ],
+   "onsets": [ 495.466, 495.967, 496.338 ],
+   "onset_frames": [ 14863, 14867, 14870, 14874, 14886, 14891 ]
+  },
+  {
+   "start": 497.066,
+   "end": 497.567,
+   "what": [ "cut", "change r3c1,r3c2", "change r1c1" ],
+   "onsets": [ 497.165, 497.42 ],
+   "onset_frames": [ 14914, 14918, 14925 ]
+  },
+  {
+   "start": 498.2,
+   "end": 498.8,
+   "what": [ "cut", "change r3c1,r3c2", "change r1c1,r1c2,r2c2" ],
+   "onsets": [ 498.428, 498.568, 498.723 ],
+   "onset_frames": [ 14948, 14951, 14954 ]
+  },
+  {
+   "start": 499.133,
+   "end": 500.533,
+   "what": [ "change r0c1,r0c2,r1c1,r1c2,r2c1,r2c2,r3c1,r3c2", "change r0c1,r1c1,r1c2,r2c1,r2c2,r3c1", "change r2c1,r2c2" ],
+   "onsets": [ 499.22, 499.37, 499.53, 499.635, 499.896, 499.936, 500.096, 500.222, 500.282, 500.382 ],
+   "onset_frames": [ 14976, 14995, 15013 ]
+  },
+  {
+   "start": 500.533,
+   "end": 501.867,
+   "what": [ "change r2c1", "change r2c1", "change r1c1,r2c1", "disappear r3c2", "change r3c1", "change r0c1,r1c1,r2c1", "change r1c1,r2c1", "change r1c1" ],
+   "onsets": [ 500.698, 500.908, 500.978, 501.089, 501.124, 501.209, 501.369, 501.46, 501.73 ],
+   "onset_frames": [ 15018, 15021, 15027, 15033, 15038, 15042, 15054 ]
+  },
+  {
+   "start": 501.933,
+   "end": 503.234,
+   "what": [ "cut", "change r1c1,r2c0,r2c1,r3c1", "appear r3c2", "change r2c1", "change r3c2" ],
+   "onsets": [ 502.191, 502.251, 502.327, 502.572, 502.622, 502.798, 502.878, 503.153 ],
+   "onset_frames": [ 15060, 15064, 15083, 15088, 15095 ]
+  },
+  {
+   "start": 503.266,
+   "end": 504.534,
+   "what": [ "appear r3c3", "change r3c0,r3c1", "change r1c1,r3c1", "change r3c2", "change r3c2", "change r3c3" ],
+   "onsets": [ 503.364, 503.504, 503.624, 503.75, 503.825, 503.915, 503.965, 504.156, 504.211, 504.281, 504.471 ],
+   "onset_frames": [ 15100, 15105, 15112, 15124, 15129, 15134 ]
+  },
+  {
+   "start": 504.633,
+   "end": 505.1,
+   "what": [ "cut", "change r0c1,r1c1,r3c1" ],
+   "onsets": [ 504.787, 504.877, 504.988 ],
+   "onset_frames": [ 15141, 15150 ]
+  },
+  {
+   "start": 505.666,
+   "end": 505.8,
+   "what": [ "appear r3c1,r3c2" ],
+   "onsets": [ 505.734 ],
+   "onset_frames": [ 15172 ]
+  },
+  {
+   "start": 506.966,
+   "end": 508.334,
+   "what": [ "cut", "change r0c0,r0c3,r1c1,r1c2", "change r0c1,r0c2,r1c0,r1c1,r1c2,r1c3", "appear r3c1,r3c2", "change r0c1,r0c2,r1c0,r1c3", "change r0c1,r0c2,r1c0,r1c2,r1c3", "change r0c1,r0c2,r1c0,r1c3", "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3", "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3" ],
+   "onsets": [ 507.002, 507.157, 507.313, 507.629, 507.789, 507.944, 508.08, 508.2, 508.265 ],
+   "onset_frames": [ 15211, 15215, 15224, 15226, 15228, 15233, 15236, 15240, 15245 ]
+  },
+  {
+   "start": 508.3,
+   "end": 509.366,
+   "what": [ "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3", "change r0c1,r0c2,r1c3", "disappear r3c1,r3c2", "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c1,r3c2" ],
+   "onsets": [ 508.596, 508.811, 508.896, 509.057, 509.207 ],
+   "onset_frames": [ 15251, 15264, 15271 ]
+  },
+  {
+   "start": 509.333,
+   "end": 510.6,
+   "what": [ "appear r1c1", "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c2,r1c3,r2c1,r2c2,r2c3,r3c1,r3c2", "change r0c1,r0c2,r1c0,r1c3", "change r0c1,r0c2,r1c0,r1c1,r1c2", "change r0c0,r0c1,r0c2,r1c1,r1c2,r1c3", "appear r3c1,r3c2" ],
+   "onsets": [ 509.382, 509.523, 509.703, 509.748, 509.844, 509.989, 510.059, 510.154, 510.214, 510.315, 510.47, 510.55, 510.595 ],
+   "onset_frames": [ 15282, 15296, 15308, 15312, 15315 ]
+  },
+  {
+   "start": 511.333,
+   "end": 512.234,
+   "what": [ "change r1c1,r2c1", "change r0c2,r1c0,r1c3", "disappear r3c1,r3c2", "disappear r1c1", "change r1c2,r2c1", "change r1c2" ],
+   "onsets": [ 511.402, 511.507, 511.577, 511.623, 511.728, 512.054, 512.209 ],
+   "onset_frames": [ 15342, 15347, 15353, 15354, 15355, 15365 ]
+  },
+  {
+   "start": 512.5,
+   "end": 512.967,
+   "what": [ "change r1c1,r1c2", "change r1c1" ],
+   "onsets": [ 512.685, 512.835 ],
+   "onset_frames": [ 15377, 15386 ]
+  },
+  {
+   "start": 513.333,
+   "end": 514.667,
+   "what": [ "change r0c1,r0c2,r1c1", "change r0c2,r1c1", "appear r3c1,r3c2", "change r0c0,r0c1,r0c2,r1c0,r1c1,r1c3,r2c1", "change r1c1", "change r0c1,r0c2,r1c0,r1c1,r1c2,r1c3,r2c3", "change r0c0,r0c1,r0c2,r1c0,r1c1,r1c2,r1c3", "change r0c1,r0c2,r1c1,r1c2,r1c3" ],
+   "onsets": [ 513.447, 513.617, 513.792, 513.948, 514.048, 514.133, 514.324, 514.424, 514.564 ],
+   "onset_frames": [ 15402, 15405, 15408, 15414, 15421, 15426, 15438 ]
+  },
+  {
+   "start": 514.633,
+   "end": 514.967,
+   "what": [ "change r0c1,r0c2,r1c1,r2c1", "disappear r3c1,r3c2" ],
+   "onsets": [ 514.674, 514.735, 514.89 ],
+   "onset_frames": [ 15441, 15444 ]
+  },
+  {
+   "start": 515.333,
+   "end": 516.7,
+   "what": [ "change r0c1,r0c2,r1c1,r1c2,r2c1", "disappear r3c2", "change r1c1,r1c2,r3c0,r3c1", "change r1c1,r1c2,r3c1,r3c2" ],
+   "onsets": [ 515.351, 515.416, 515.521, 515.572, 515.742, 515.837, 516.023, 516.148, 516.218, 516.473, 516.629 ],
+   "onset_frames": [ 15462, 15478, 15495 ]
+  },
+  {
+   "start": 516.666,
+   "end": 517.933,
+   "what": [ "change r0c1,r0c2,r1c1,r1c2,r3c1,r3c2,r3c3", "appear r3c0", "change r0c2,r1c1,r1c2,r2c1,r3c2", "appear r3c1", "change r0c2,r1c3,r3c2", "change r0c2,r3c2,r3c3" ],
+   "onsets": [ 516.774, 517.1, 517.416, 517.536, 517.721, 517.877 ],
+   "onset_frames": [ 15502, 15509, 15517, 15519, 15531, 15535 ]
+  },
+  {
+   "start": 517.933,
+   "end": 518.867,
+   "what": [ "change r0c1,r0c2,r1c0,r1c1,r1c2,r1c3,r3c3", "disappear r3c0,r3c1,r3c2", "change r3c1", "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c1,r3c1,r3c2", "change r0c2,r1c1,r1c2,r3c2" ],
+   "onsets": [ 518.047, 518.212, 518.358, 518.438, 518.648, 518.684, 518.834 ],
+   "onset_frames": [ 15540, 15543, 15547, 15552, 15560 ]
+  },
+  {
+   "start": 519.933,
+   "end": 521.067,
+   "what": [ "cut", "change r0c0,r0c1,r0c3,r1c3,r3c0,r3c3", "change r3c0,r3c1,r3c3", "change r3c0,r3c1,r3c2,r3c3", "change r3c1", "change r3c0,r3c1,r3c3", "change r3c0,r3c1,r3c3" ],
+   "onsets": [ 519.941, 520.102, 520.262, 520.367, 520.417, 520.573, 520.733, 521.004 ],
+   "onset_frames": [ 15600, 15605, 15613, 15617, 15620, 15625, 15630 ]
+  },
+  {
+   "start": 521.3,
+   "end": 521.7,
+   "what": [ "change r3c0,r3c1,r3c2,r3c3", "change r3c1,r3c2" ],
+   "onsets": [ 521.314, 521.405, 521.53, 521.615, 521.68 ],
+   "onset_frames": [ 15641, 15647 ]
+  },
+  {
+   "start": 522.233,
+   "end": 522.733,
+   "what": [ "cut", "change r0c0,r1c1,r2c1,r3c1" ],
+   "onsets": [ 522.312, 522.467 ],
+   "onset_frames": [ 15669, 15673 ]
+  },
+  {
+   "start": 522.8,
+   "end": 524.167,
+   "what": [ "change r0c0,r0c1,r1c1,r1c2,r1c3,r2c1,r3c1,r3c3", "cut" ],
+   "onsets": [ 522.848, 522.943, 523.063, 523.104, 523.309, 523.419, 523.78, 524.051 ],
+   "onset_frames": [ 15686, 15723 ]
+  },
+  {
+   "start": 524.166,
+   "end": 525.6,
+   "what": [ "change r0c1,r0c2,r1c1,r1c2,r2c1,r2c2,r3c1,r3c2", "change r3c1,r3c2", "change r0c1,r1c1,r2c1,r3c1", "change r3c1" ],
+   "onsets": [ 524.211, 524.361, 524.517, 524.677, 524.837, 524.998, 525.118, 525.208 ],
+   "onset_frames": [ 15727, 15743, 15747, 15766 ]
+  },
+  {
+   "start": 525.633,
+   "end": 526.833,
+   "what": [ "change r0c0,r0c1,r0c2,r1c0,r1c1,r1c2,r2c1,r2c2,r3c1,r3c2", "disappear r0c2" ],
+   "onsets": [ 525.805, 525.915, 526.196, 526.792, 526.832 ],
+   "onset_frames": [ 15771, 15779 ]
+  },
+  {
+   "start": 527.266,
+   "end": 528.567,
+   "what": [ "change r1c1", "change r0c1,r1c1", "change r3c1,r3c2", "change r0c1,r0c2,r1c1,r2c1,r2c2,r3c1,r3c2,r3c3" ],
+   "onsets": [ 527.544, 527.96, 528.32 ],
+   "onset_frames": [ 15820, 15825, 15830, 15833 ]
+  },
+  {
+   "start": 528.7,
+   "end": 529.733,
+   "what": [ "change r1c1,r2c1,r3c1,r3c2", "change r0c1,r0c2,r1c1,r1c2,r2c1,r3c1", "change r1c1" ],
+   "onsets": [ 528.726, 528.842 ],
+   "onset_frames": [ 15863, 15877, 15886 ]
+  },
+  {
+   "start": 530.1,
+   "end": 530.766,
+   "what": [ "change r1c1,r2c1,r3c1", "change r0c2,r1c0" ],
+   "onsets": [ 530.31, 530.37, 530.49, 530.681 ],
+   "onset_frames": [ 15905, 15919 ]
+  },
+  {
+   "start": 530.966,
+   "end": 532.2,
+   "what": [ "change r0c0,r0c2,r0c3,r1c0,r1c1,r1c2,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3" ],
+   "onsets": [ 530.991, 531.954 ],
+   "onset_frames": [ 15931 ]
+  },
+  {
+   "start": 532.166,
+   "end": 533,
+   "what": [ "change r0c1,r0c2,r1c0,r1c2,r2c1,r2c2,r3c1", "cut", "change r0c2,r1c1,r3c1" ],
+   "onsets": [ 532.264, 532.375, 532.565, 532.685, 532.77, 532.856, 532.976 ],
+   "onset_frames": [ 15967, 15980, 15984 ]
+  },
+  {
+   "start": 532.966,
+   "end": 534.466,
+   "what": [ "change r0c0,r0c1,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c3,r3c0,r3c1,r3c2,r3c3" ],
+   "onsets": [ 532.976, 533.071, 533.216, 533.758, 534.103, 534.194, 534.334 ],
+   "onset_frames": [ 15991 ]
+  },
+  {
+   "start": 534.433,
+   "end": 535.9,
+   "what": [ "cut", "change r0c1,r1c2,r2c2,r3c1,r3c2", "change r0c1,r0c2,r1c0,r1c1,r1c2,r2c1,r2c2,r3c1,r3c2", "appear r3c1" ],
+   "onsets": [ 534.605, 535.116, 535.191, 535.281, 535.562 ],
+   "onset_frames": [ 16035, 16039, 16046, 16069 ]
+  },
+  {
+   "start": 535.6,
+   "end": 537.034,
+   "what": [ "change r0c1,r0c2,r1c0,r1c1,r2c0,r2c1,r3c0,r3c2", "change r0c0,r0c1,r0c3,r1c1,r1c2,r2c1,r2c3,r3c2", "cut" ],
+   "onsets": [ 535.918, 535.958, 536.078, 536.338, 536.479 ],
+   "onset_frames": [ 16070, 16090, 16109 ]
+  },
+  {
+   "start": 537.666,
+   "end": 539.033,
+   "what": [ "change r1c0,r1c1,r1c3,r3c1,r3c2", "change r1c3", "change r1c0,r3c2" ],
+   "onsets": [ 537.692, 537.987, 538.097, 538.263, 538.338, 538.483, 538.604, 538.659, 538.864 ],
+   "onset_frames": [ 16132, 16158, 16164 ]
+  },
+  {
+   "start": 539.033,
+   "end": 540.467,
+   "what": [ "change r1c3,r3c2", "change r2c0,r2c2", "cut", "change r1c0,r1c1", "change r1c1", "change r1c1", "change r1c0,r2c0" ],
+   "onsets": [ 539.04, 539.27, 539.36, 539.516, 539.781, 539.821, 539.922, 539.997, 540.282, 540.328 ],
+   "onset_frames": [ 16173, 16187, 16193, 16198, 16202, 16205, 16212 ]
+  },
+  {
+   "start": 540.566,
+   "end": 540.7,
+   "what": [ "appear r2c1", "change r1c0,r1c1,r2c0" ],
+   "onsets": [ 540.628 ],
+   "onset_frames": [ 16219 ]
+  },
+  {
+   "start": 541.2,
+   "end": 541.9,
+   "what": [ "appear r2c1", "change r1c1", "change r2c0", "change r2c0,r2c1", "change r2c1" ],
+   "onsets": [ 541.22, 541.355, 541.39, 541.555, 541.711, 541.816 ],
+   "onset_frames": [ 16238, 16246, 16250, 16255 ]
+  },
+  {
+   "start": 542.166,
+   "end": 542.967,
+   "what": [ "cut", "change r0c0", "change r0c1,r0c2,r1c1,r1c2,r3c1", "appear r3c2" ],
+   "onsets": [ 542.312, 542.422, 542.633, 542.778 ],
+   "onset_frames": [ 16267, 16271, 16275, 16282 ]
+  },
+  {
+   "start": 543.3,
+   "end": 544.367,
+   "what": [ "change r0c2,r1c2,r2c2", "appear r3c1", "change r0c2,r1c1,r1c2,r2c2,r3c1,r3c2" ],
+   "onsets": [ 543.535, 543.876, 544.096, 544.221 ],
+   "onset_frames": [ 16301, 16308, 16317 ]
+  },
+  {
+   "start": 545.433,
+   "end": 546.9,
+   "what": [ "cut", "change r0c0,r0c2,r1c2,r3c1", "change r0c2,r1c2,r2c2,r3c2", "change r0c1,r0c2,r1c1,r1c2,r2c2,r3c0,r3c1,r3c2", "change r1c2" ],
+   "onsets": [ 545.494, 545.614, 545.82, 545.92, 546.071, 546.181, 546.381, 546.527, 546.737 ],
+   "onset_frames": [ 16365, 16370, 16377, 16387, 16405 ]
+  },
+  {
+   "start": 546.866,
+   "end": 548.2,
+   "what": [ "change r0c1,r0c2,r1c1,r1c2,r2c1,r2c2,r3c0,r3c1,r3c2,r3c3", "cut" ],
+   "onsets": [ 546.993, 547.163, 547.288, 547.328, 547.509, 547.634, 547.819 ],
+   "onset_frames": [ 16408, 16444 ]
+  },
+  {
+   "start": 548.266,
+   "end": 548.5,
+   "what": [ "change r1c2,r1c3,r2c3" ],
+   "onsets": [ 548.341, 548.391 ],
+   "onset_frames": [ 16450 ]
+  },
+  {
+   "start": 548.966,
+   "end": 549.1,
+   "what": [ "change r3c1,r3c2" ],
+   "onsets": [ 549.022 ],
+   "onset_frames": [ 16471 ]
+  },
+  {
+   "start": 549.766,
+   "end": 549.9,
+   "what": [ "disappear r3c1,r3c2" ],
+   "onsets": [ 549.869 ],
+   "onset_frames": [ 16495 ]
+  },
+  {
+   "start": 551.2,
+   "end": 552.6,
+   "what": [ "appear r1c1", "appear r3c1,r3c2", "change r1c0", "change r1c0,r1c1", "change r1c1", "change r2c0", "appear r2c1", "change r2c0", "change r2c0,r2c1", "change r2c1" ],
+   "onsets": [ 551.317, 551.458, 551.563, 551.643, 551.758, 551.813, 552.029, 552.164, 552.29, 552.33 ],
+   "onset_frames": [ 16538, 16543, 16552, 16560, 16561, 16564, 16569, 16576 ]
+  },
+  {
+   "start": 552.866,
+   "end": 553.2,
+   "what": [ "change r0c0,r0c1,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3", "cut" ],
+   "onsets": [ 552.876, 553.011, 553.046 ],
+   "onset_frames": [ 16588, 16594 ]
+  },
+  {
+   "start": 554.766,
+   "end": 554.9,
+   "what": [ "disappear r3c1,r3c2" ],
+   "onset_frames": [ 16645 ]
+  },
+  {
+   "start": 555.866,
+   "end": 557.167,
+   "what": [ "cut", "change r0c0,r0c2,r3c1,r3c2", "change r1c2", "change r0c2,r1c2,r2c2", "change r2c2,r3c2", "change r2c2" ],
+   "onsets": [ 555.908, 556.148, 556.203, 556.344, 556.459, 556.539, 556.614, 556.765, 557.045 ],
+   "onset_frames": [ 16678, 16682, 16691, 16694, 16708, 16713 ]
+  },
+  {
+   "start": 558.733,
+   "end": 558.9,
+   "what": [ "disappear r3c1,r3c2" ],
+   "onsets": [ 558.814 ],
+   "onset_frames": [ 16764 ]
+  },
+  {
+   "start": 559.366,
+   "end": 559.5,
+   "what": [ "disappear r0c0" ],
+   "onsets": [ 559.396 ],
+   "onset_frames": [ 16783 ]
+  },
+  {
+   "start": 560.133,
+   "end": 560.433,
+   "what": [ "change r0c2,r1c2" ],
+   "onsets": [ 560.142, 560.253, 560.368 ],
+   "onset_frames": [ 16806 ]
+  },
+  {
+   "start": 560.7,
+   "end": 561,
+   "what": [ "change r1c2", "change r1c2" ],
+   "onsets": [ 560.979 ],
+   "onset_frames": [ 16823, 16826 ]
+  },
+  {
+   "start": 561.5,
+   "end": 564.034,
+   "what": [ "change r0c2,r0c3,r1c2,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3", "appear r1c3", "appear r3c3" ],
+   "onsets": [ 561.866, 561.906, 562.032, 562.122, 562.428, 562.463, 562.608, 562.713, 562.763, 562.833, 562.889, 562.979, 563.109, 563.289, 563.44, 563.475, 563.68, 563.745, 563.801 ],
+   "onset_frames": [ 16847, 16848 ]
+  },
+  {
+   "start": 563.833,
+   "end": 564.434,
+   "what": [ "appear r3c1", "change r3c2", "change r3c2" ],
+   "onset_frames": [ 16917, 16928, 16931 ]
+  },
+  {
+   "start": 564.933,
+   "end": 565.9,
+   "what": [ "change r0c2,r2c2", "cut", "change r0c2,r1c0", "change r1c0,r1c1", "change r1c1", "appear r1c0" ],
+   "onsets": [ 564.953, 564.998, 565.104, 565.229, 565.359, 565.68, 565.72, 565.835 ],
+   "onset_frames": [ 16950, 16955, 16958, 16965, 16970, 16975 ]
+  },
+  {
+   "start": 566.466,
+   "end": 567.234,
+   "what": [ "appear r1c1", "appear r1c0", "change r1c1", "appear r2c0" ],
+   "onsets": [ 566.502, 566.567, 566.692, 566.812, 567.028, 567.128, 567.233 ],
+   "onset_frames": [ 16996, 17003, 17011, 17015 ]
+  },
+  {
+   "start": 567.5,
+   "end": 567.634,
+   "what": [ "appear r2c1", "change r2c0" ],
+   "onsets": [ 567.589 ],
+   "onset_frames": [ 17027 ]
+  },
+  {
+   "start": 568.166,
+   "end": 568.3,
+   "what": [ "appear r2c0" ],
+   "onset_frames": [ 17047 ]
+  },
+  {
+   "start": 568.566,
+   "end": 569,
+   "what": [ "appear r2c1", "appear r2c0", "change r2c1" ],
+   "onsets": [ 568.692, 568.747, 568.862, 568.977 ],
+   "onset_frames": [ 17059, 17066, 17068 ]
+  },
+  {
+   "start": 569.366,
+   "end": 569.5,
+   "what": [ "appear r2c1" ],
+   "onsets": [ 569.453 ],
+   "onset_frames": [ 17083 ]
+  },
+  {
+   "start": 569.766,
+   "end": 569.9,
+   "what": [ "cut" ],
+   "onsets": [ 569.864 ],
+   "onset_frames": [ 17095 ]
+  },
+  {
+   "start": 570.033,
+   "end": 572.1,
+   "what": [ "change r0c0,r0c1,r0c2,r1c0,r1c2,r1c3,r2c0,r2c1,r2c3,r3c1,r3c3" ],
+   "onsets": [ 570.06, 570.17, 570.31, 570.411, 570.556, 570.816, 570.967, 571.127, 571.217, 571.252, 571.383, 571.493, 571.623, 571.814, 572.009 ],
+   "onset_frames": [ 17103 ]
+  },
+  {
+   "start": 572.233,
+   "end": 572.367,
+   "what": [ "cut" ],
+   "onset_frames": [ 17169 ]
+  },
+  {
+   "start": 572.8,
+   "end": 572.934,
+   "what": [ "change r1c1" ],
+   "onset_frames": [ 17186 ]
+  },
+  {
+   "start": 573.2,
+   "end": 573.9,
+   "what": [ "change r3c1,r3c2", "change r1c1", "cut" ],
+   "onsets": [ 573.282, 573.372, 573.628, 573.723, 573.818 ],
+   "onset_frames": [ 17198, 17206, 17211 ]
+  },
+  {
+   "start": 574,
+   "end": 575,
+   "what": [ "change r0c2,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c3", "appear r2c2" ],
+   "onsets": [ 574.029, 574.144, 574.239, 574.385, 574.535, 574.635, 574.816, 574.946 ],
+   "onset_frames": [ 17222, 17227 ]
+  },
+  {
+   "start": 575.5,
+   "end": 576.534,
+   "what": [ "cut", "change r0c0", "change r3c0,r3c1", "change r3c1", "change r1c1,r1c2,r2c2", "change r2c2,r3c2", "appear r3c1" ],
+   "onsets": [ 575.833 ],
+   "onset_frames": [ 17267, 17271, 17275, 17284, 17289, 17293, 17294 ]
+  },
+  {
+   "start": 576.966,
+   "end": 577.1,
+   "what": [ "cut" ],
+   "onset_frames": [ 17311 ]
+  },
+  {
+   "start": 577.366,
+   "end": 577.5,
+   "what": [ "appear r3c2" ],
+   "onset_frames": [ 17323 ]
+  },
+  {
+   "start": 578.3,
+   "end": 579.567,
+   "what": [ "appear r3c3", "change r1c2,r2c2,r3c1", "change r3c1", "disappear r0c0", "change r2c2", "cut" ],
+   "onsets": [ 578.619, 578.79, 578.94, 579.19 ],
+   "onset_frames": [ 17351, 17355, 17368, 17372, 17376, 17385 ]
+  },
+  {
+   "start": 579.566,
+   "end": 580.334,
+   "what": [ "change r0c2,r1c1,r1c2,r2c1,r2c2", "change r1c2,r2c2", "appear r3c2" ],
+   "onsets": [ 579.641, 579.972, 580.173 ],
+   "onset_frames": [ 17389, 17402, 17404 ]
+  },
+  {
+   "start": 580.8,
+   "end": 581.167,
+   "what": [ "cut", "change r2c2,r3c0,r3c2,r3c3", "disappear r3c1" ],
+   "onsets": [ 581.09, 581.13 ],
+   "onset_frames": [ 17426, 17430, 17433 ]
+  },
+  {
+   "start": 581.966,
+   "end": 582.434,
+   "what": [ "cut", "appear r3c2", "change r3c1" ],
+   "onsets": [ 582.202 ],
+   "onset_frames": [ 17461, 17471 ]
+  },
+  {
+   "start": 583.233,
+   "end": 583.734,
+   "what": [ "cut", "change r2c2" ],
+   "onsets": [ 583.49, 583.61 ],
+   "onset_frames": [ 17499, 17510 ]
+  },
+  {
+   "start": 584,
+   "end": 584.3,
+   "what": [ "cut", "change r0c0" ],
+   "onsets": [ 584.197 ],
+   "onset_frames": [ 17522, 17526 ]
+  },
+  {
+   "start": 585.133,
+   "end": 585.267,
+   "what": [ "disappear r3c1,r3c2" ],
+   "onset_frames": [ 17556 ]
+  },
+  {
+   "start": 586.5,
+   "end": 586.634,
+   "what": [ "appear r3c1,r3c2" ],
+   "onsets": [ 586.532 ],
+   "onset_frames": [ 17597 ]
+  },
+  {
+   "start": 587.2,
+   "end": 587.634,
+   "what": [ "change r1c3", "disappear r0c0" ],
+   "onsets": [ 587.334 ],
+   "onset_frames": [ 17618, 17627 ]
+  },
+  {
+   "start": 587.966,
+   "end": 589.1,
+   "what": [ "disappear r0c3", "change r0c2,r1c2,r1c3", "change r1c3", "disappear r3c1,r3c2", "change r0c3,r1c3" ],
+   "onsets": [ 587.99, 588.061, 588.677, 588.767, 589.038 ],
+   "onset_frames": [ 17641, 17653, 17659, 17668 ]
+  },
+  {
+   "start": 589.6,
+   "end": 589.734,
+   "what": [ "disappear r3c2", "change r3c1" ],
+   "onsets": [ 589.709 ],
+   "onset_frames": [ 17690 ]
+  },
+  {
+   "start": 591.1,
+   "end": 591.7,
+   "what": [ "cut", "change r0c0,r3c2", "change r0c2" ],
+   "onsets": [ 591.147, 591.198, 591.313, 591.508 ],
+   "onset_frames": [ 17735, 17739, 17749 ]
+  },
+  {
+   "start": 591.666,
+   "end": 593.5,
+   "what": [ "change r0c1,r0c2,r1c1,r1c2,r2c0,r2c1,r2c2,r3c0,r3c1,r3c2" ],
+   "onsets": [ 591.739, 592.37, 592.506, 592.621, 592.666, 592.826, 593.092, 593.142, 593.347, 593.423, 593.468 ],
+   "onset_frames": [ 17752 ]
+  },
+  {
+   "start": 593.7,
+   "end": 594.734,
+   "what": [ "cut", "change r0c1,r1c1", "disappear r0c0" ],
+   "onsets": [ 593.708, 593.798, 594.45, 594.54, 594.64 ],
+   "onset_frames": [ 17813, 17818, 17840 ]
+  },
+  {
+   "start": 594.633,
+   "end": 598.3,
+   "what": [ "change r0c1,r0c2,r1c0,r1c1,r2c0,r2c1,r2c2,r3c0,r3c1,r3c2,r3c3", "disappear r3c2" ],
+   "onsets": [ 594.64, 594.826, 594.961, 595.076, 595.121, 595.277, 595.457, 595.542, 595.773, 595.943, 596.039, 596.274, 596.369, 596.54, 596.865, 596.941, 597.201, 597.372, 597.497, 597.637, 597.752, 597.888, 598.078, 598.183, 598.254, 598.299 ],
+   "onset_frames": [ 17841, 17859 ]
+  },
+  {
+   "start": 596.8,
+   "end": 596.934,
+   "what": [ "disappear r3c2" ],
+   "onsets": [ 596.865 ],
+   "onset_frames": [ 17906 ]
+  },
+  {
+   "start": 597.266,
+   "end": 597.4,
+   "what": [ "appear r3c2" ],
+   "onsets": [ 597.372 ],
+   "onset_frames": [ 17920 ]
+  },
+  {
+   "start": 598.266,
+   "end": 599.733,
+   "what": [ "change r2c2", "change r0c1,r1c1,r2c1,r2c2,r3c0,r3c1,r3c2", "change r2c1,r2c2,r3c2", "cut", "change r2c2,r3c2", "change r1c1" ],
+   "onsets": [ 598.299, 598.499, 598.96, 599.035, 599.166, 599.266, 599.346, 599.456, 599.531, 599.702 ],
+   "onset_frames": [ 17950, 17954, 17973, 17982, 17985, 17989 ]
+  },
+  {
+   "start": 599.8,
+   "end": 601.1,
+   "what": [ "change r1c0,r1c1,r2c0,r2c1,r3c0,r3c2", "change r1c0,r1c1,r2c0,r2c1", "disappear r3c2", "change r1c1", "cut" ],
+   "onsets": [ 599.887, 600.038, 600.188, 600.459, 600.709, 600.859, 601.035 ],
+   "onset_frames": [ 17996, 18005, 18016, 18025, 18031 ]
+  },
+  {
+   "start": 601.066,
+   "end": 602.2,
+   "what": [ "change r0c1,r0c2,r0c3,r1c1,r1c2", "appear r0c0,r1c1,r1c2,r2c0,r2c1,r2c2,r2c3,r3c1,r3c2,r3c3", "change r0c2" ],
+   "onsets": [ 601.2, 601.305, 601.576, 601.686, 601.772, 601.887, 602.017 ],
+   "onset_frames": [ 18034, 18046, 18064 ]
+  },
+  {
+   "start": 602.833,
+   "end": 602.967,
+   "what": [ "disappear r3c1,r3c2", "change r3c0,r3c3" ],
+   "onsets": [ 602.834, 602.949 ],
+   "onset_frames": [ 18087 ]
+  },
+  {
+   "start": 603.633,
+   "end": 603.9,
+   "what": [ "cut", "change r2c1" ],
+   "onsets": [ 603.701, 603.861 ],
+   "onset_frames": [ 18111, 18115 ]
+  },
+  {
+   "start": 603.866,
+   "end": 610.7,
+   "what": [ "change r0c0,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3" ],
+   "onsets": [ 604.007, 604.067, 604.267, 604.372, 604.428, 604.553, 604.703, 604.859, 604.924, 605.044, 605.305, 605.365, 605.635, 605.67, 605.871, 605.936, 606.227, 606.292, 606.517, 606.673, 606.813, 606.933, 607.154, 607.424, 607.535, 607.655, 607.805, 608.206, 608.321, 608.537, 608.742, 608.863, 608.993, 609.183, 609.309, 609.344, 609.539, 609.85, 610.04, 610.201, 610.371, 610.406, 610.541, 610.687 ],
+   "onset_frames": [ 18118 ]
+  },
+  {
+   "start": 609.233,
+   "end": 609.367,
+   "what": [ "appear r3c1,r3c2" ],
+   "onsets": [ 609.309, 609.344 ],
+   "onset_frames": [ 18279 ]
+  },
+  {
+   "start": 610.9,
+   "end": 611.3,
+   "what": [ "cut", "change r1c0" ],
+   "onsets": [ 611.037, 611.133, 611.258 ],
+   "onset_frames": [ 18329, 18334 ]
+  },
+  {
+   "start": 611.533,
+   "end": 614.267,
+   "what": [ "change r1c0,r1c1,r1c2,r1c3", "disappear r3c1,r3c2" ],
+   "onsets": [ 611.574, 611.704, 611.854, 611.995, 612.13, 612.21, 612.381, 612.506, 612.541, 612.726, 612.837, 612.907, 612.987, 613.112, 613.202, 613.247, 613.418, 613.573, 613.709, 613.759, 613.869, 613.964, 614.2 ],
+   "onset_frames": [ 18348, 18377 ]
+  },
+  {
+   "start": 613.466,
+   "end": 613.6,
+   "what": [ "appear r3c1,r3c2" ],
+   "onsets": [ 613.573 ],
+   "onset_frames": [ 18406 ]
+  },
+  {
+   "start": 614.433,
+   "end": 614.567,
+   "what": [ "change r1c0" ],
+   "onsets": [ 614.455, 614.535 ],
+   "onset_frames": [ 18435 ]
+  },
+  {
+   "start": 614.533,
+   "end": 616.7,
+   "what": [ "change r1c0,r1c2,r1c3,r3c1,r3c2,r3c3", "disappear r3c1" ],
+   "onsets": [ 614.535, 614.811, 614.906, 615.027, 615.177, 615.357, 615.493, 615.618, 615.868, 616.064, 616.234, 616.339, 616.45, 616.535, 616.655 ],
+   "onset_frames": [ 18438, 18444 ]
+  },
+  {
+   "start": 616.9,
+   "end": 618.3,
+   "what": [ "cut", "change r1c2,r2c3,r3c1,r3c3", "disappear r3c2" ],
+   "onsets": [ 617.036, 617.176, 617.342, 617.617, 617.743, 617.843, 618.033, 618.224 ],
+   "onset_frames": [ 18509, 18513, 18545 ]
+  },
+  {
+   "start": 618.3,
+   "end": 619.667,
+   "what": [ "change r0c1,r0c2,r1c1,r1c2,r2c0,r2c1,r2c3,r3c0,r3c1,r3c2,r3c3" ],
+   "onsets": [ 618.329, 618.369, 618.414, 618.534, 618.655, 618.72, 618.87, 618.96, 619.176, 619.281, 619.532, 619.607 ],
+   "onset_frames": [ 18551 ]
+  },
+  {
+   "start": 619.633,
+   "end": 621.133,
+   "what": [ "change r0c2,r2c0,r2c1,r2c3,r3c1", "cut", "change r0c0,r0c2,r1c2,r3c1,r3c2", "change r0c2,r3c2" ],
+   "onsets": [ 619.837, 619.968, 620.008, 620.148, 620.208, 620.349, 620.459, 620.499, 620.689, 620.865 ],
+   "onset_frames": [ 18591, 18610, 18614, 18627 ]
+  },
+  {
+   "start": 621.1,
+   "end": 621.234,
+   "what": [ "cut" ],
+   "onset_frames": [ 18635 ]
+  },
+  {
+   "start": 621.233,
+   "end": 623.267,
+   "what": [ "change r0c1,r0c2,r1c1,r1c2,r2c0,r2c1,r2c3,r3c0,r3c1,r3c2,r3c3" ],
+   "onsets": [ 621.411, 621.471, 621.682, 621.842, 622.313, 622.503, 623, 623.17, 623.205 ],
+   "onset_frames": [ 18639 ]
+  },
+  {
+   "start": 623.233,
+   "end": 624.367,
+   "what": [ "cut", "change r0c1,r0c2,r1c1,r2c1,r2c2,r3c0,r3c1,r3c2", "disappear r0c0", "change r2c2,r3c0,r3c1", "cut" ],
+   "onsets": [ 623.37, 623.531, 623.611, 623.806, 624.207 ],
+   "onset_frames": [ 18699, 18703, 18715, 18716, 18729 ]
+  },
+  {
+   "start": 624.366,
+   "end": 625.734,
+   "what": [ "change r0c1,r1c1,r2c1,r3c0,r3c1,r3c2,r3c3", "change r0c1,r0c2,r1c1,r3c0,r3c2,r3c3", "cut" ],
+   "onsets": [ 624.368, 624.533, 624.939, 625.195, 625.54, 625.706 ],
+   "onset_frames": [ 18733, 18751, 18770 ]
+  },
+  {
+   "start": 626.066,
+   "end": 627.467,
+   "what": [ "change r0c1,r0c2,r1c1,r1c2,r2c1,r2c2,r3c0,r3c1,r3c2", "change r1c1,r1c2,r2c2,r3c0,r3c1,r3c2", "cut" ],
+   "onsets": [ 626.197, 626.372, 626.538, 626.763, 626.828, 627.029, 627.204, 627.379 ],
+   "onset_frames": [ 18784, 18816, 18822 ]
+  },
+  {
+   "start": 627.533,
+   "end": 628.634,
+   "what": [ "change r0c1,r2c1,r3c1,r3c2", "change r0c2,r1c2,r2c2", "cut" ],
+   "onsets": [ 627.535, 628.026, 628.201, 628.241, 628.537 ],
+   "onset_frames": [ 18828, 18851, 18857 ]
+  },
+  {
+   "start": 628.633,
+   "end": 630.067,
+   "what": [ "change r0c1,r1c1,r1c3,r2c0,r2c3,r3c3" ],
+   "onsets": [ 628.722, 628.773, 628.913, 629.098, 629.399, 629.439, 629.529, 629.875, 630.035 ],
+   "onset_frames": [ 18861 ]
+  },
+  {
+   "start": 630.1,
+   "end": 630.234,
+   "what": [ "cut" ],
+   "onsets": [ 630.206 ],
+   "onset_frames": [ 18905 ]
+  },
+  {
+   "start": 630.866,
+   "end": 632.2,
+   "what": [ "cut", "change r3c1,r3c2", "change r0c1,r0c2,r1c1,r1c2,r2c1,r2c2,r3c2", "change r1c1,r1c2,r2c2,r3c1,r3c2", "change r2c2" ],
+   "onsets": [ 630.872, 631.033, 631.203, 631.368, 631.484, 631.634, 631.709, 631.87, 632.04 ],
+   "onset_frames": [ 18928, 18936, 18941, 18951, 18964 ]
+  },
+  {
+   "start": 632.4,
+   "end": 633.8,
+   "what": [ "cut", "change r0c1,r0c2,r1c1,r1c2,r2c2,r3c0,r3c1,r3c2" ],
+   "onsets": [ 632.536, 632.666, 632.892, 633.203, 633.243, 633.368, 633.433, 633.538 ],
+   "onset_frames": [ 18974, 18977 ]
+  },
+  {
+   "start": 633.866,
+   "end": 634.467,
+   "what": [ "cut", "change r2c2,r3c2", "change r3c2" ],
+   "onsets": [ 633.869, 634.03, 634.2, 634.31, 634.345 ],
+   "onset_frames": [ 19018, 19023, 19032 ]
+  },
+  {
+   "start": 634.466,
+   "end": 635.533,
+   "what": [ "change r0c1,r0c2,r1c1,r1c2,r2c2,r3c0,r3c1,r3c2", "appear r3c3" ],
+   "onsets": [ 634.541, 634.681, 635.037, 635.222, 635.373, 635.518 ],
+   "onset_frames": [ 19036, 19037 ]
+  },
+  {
+   "start": 635.6,
+   "end": 636.833,
+   "what": [ "change r1c2,r2c2,r3c1", "appear r3c1", "appear r3c2", "change r1c2", "appear r3c3", "change r0c1,r1c1,r3c1,r3c2" ],
+   "onsets": [ 635.688, 635.869, 635.969, 636.039, 636.154, 636.25, 636.31, 636.37, 636.49, 636.535, 636.816 ],
+   "onset_frames": [ 19070, 19073, 19083, 19095 ]
+  },
+  {
+   "start": 637.066,
+   "end": 637.533,
+   "what": [ "cut", "change r1c0,r2c0,r2c3,r3c0" ],
+   "onsets": [ 637.202, 637.337, 637.527 ],
+   "onset_frames": [ 19114, 19119 ]
+  },
+  {
+   "start": 637.5,
+   "end": 639.034,
+   "what": [ "change r0c0,r0c3,r1c0,r2c0,r2c3,r3c0,r3c3" ],
+   "onsets": [ 637.527, 637.663, 637.813, 638.064, 638.204, 638.369, 638.439, 638.535, 638.7, 638.85 ],
+   "onset_frames": [ 19127 ]
+  },
+  {
+   "start": 639.066,
+   "end": 639.266,
+   "what": [ "cut" ],
+   "onsets": [ 639.201 ],
+   "onset_frames": [ 19174 ]
+  },
+  {
+   "start": 640.033,
+   "end": 642.3,
+   "what": [ "change r1c1,r1c2,r2c2,r3c2" ],
+   "onsets": [ 640.198, 640.334, 640.534, 640.855, 640.96, 641.166, 641.206, 641.266, 641.366, 641.506, 641.632, 641.702, 641.822, 641.867, 642.038, 642.143, 642.203 ],
+   "onset_frames": [ 19203 ]
+  },
+  {
+   "start": 642.233,
+   "end": 642.6,
+   "what": [ "appear r0c1", "change r0c1,r0c2" ],
+   "onsets": [ 642.343, 642.534 ],
+   "onset_frames": [ 19269, 19271 ]
+  },
+  {
+   "start": 642.933,
+   "end": 644.333,
+   "what": [ "appear r0c0,r0c1,r1c1,r1c2,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3", "change r0c2,r1c3", "change r0c2,r0c3", "cut", "change r0c0,r3c1,r3c2", "change r1c3" ],
+   "onsets": [ 643.005, 643.2, 643.456, 643.586, 643.686, 643.967, 644.032, 644.253 ],
+   "onset_frames": [ 19290, 19291, 19301, 19318, 19322, 19326 ]
+  },
+  {
+   "start": 644.3,
+   "end": 645.534,
+   "what": [ "change r1c2,r1c3,r2c2", "appear r3c1,r3c2", "change r1c1,r2c1", "appear r3c1,r3c2" ],
+   "onsets": [ 644.368, 644.478, 644.533, 645.039, 645.2, 645.255, 645.37 ],
+   "onset_frames": [ 19331, 19347, 19364 ]
+  },
+  {
+   "start": 646.433,
+   "end": 647.833,
+   "what": [ "cut", "change r0c1,r0c3,r1c3,r3c0,r3c1", "cut", "change r0c0,r2c1,r3c2" ],
+   "onsets": [ 646.468, 646.518, 646.593, 646.708, 646.934, 647.199, 647.405, 647.65 ],
+   "onset_frames": [ 19395, 19400, 19416, 19423 ]
+  },
+  {
+   "start": 647.933,
+   "end": 649.267,
+   "what": [ "cut", "change r1c2,r3c2", "change r3c2", "appear r3c1", "change r3c2", "change r0c2,r1c2,r3c2" ],
+   "onsets": [ 648.016, 648.237, 648.367, 648.532, 648.597, 648.808 ],
+   "onset_frames": [ 19440, 19443, 19450, 19457, 19462, 19467 ]
+  },
+  {
+   "start": 649.233,
+   "end": 650.667,
+   "what": [ "change r0c2,r1c2,r2c2,r3c2", "change r0c2,r1c2,r2c2,r3c1,r3c2", "change r0c2,r1c0,r1c2,r2c2,r2c3,r3c1,r3c2", "cut", "change r0c0,r1c2,r2c2,r3c1,r3c2", "change r1c2,r2c2,r3c2", "change r1c2,r2c2" ],
+   "onsets": [ 649.369, 649.494 ],
+   "onset_frames": [ 19479, 19484, 19489, 19496, 19499, 19510, 19518 ]
+  },
+  {
+   "start": 650.633,
+   "end": 650.966,
+   "what": [ "change r2c2", "change r2c2,r3c1,r3c2" ],
+   "onsets": [ 650.868 ],
+   "onset_frames": [ 19521, 19525 ]
+  },
+  {
+   "start": 651.466,
+   "end": 652.766,
+   "what": [ "change r1c2", "cut", "change r1c2,r2c2,r3c1,r3c2", "change r3c1", "change r1c2,r2c2,r3c1,r3c2" ],
+   "onsets": [ 651.539, 651.644, 651.72, 651.865, 651.97, 652.035, 652.201, 652.246, 652.366, 652.531 ],
+   "onset_frames": [ 19546, 19551, 19555, 19573, 19576 ]
+  },
+  {
+   "start": 652.833,
+   "end": 654.167,
+   "what": [ "disappear r3c2", "change r1c2,r2c2", "change r1c2", "change r0c0,r2c2", "cut", "change r3c1,r3c2", "change r1c2,r2c2", "change r2c2" ],
+   "onsets": [ 652.867, 653.203, 653.368, 653.534, 653.719, 653.784, 653.864, 654.015, 654.115 ],
+   "onset_frames": [ 19587, 19591, 19597, 19600, 19606, 19609, 19616, 19622 ]
+  },
+  {
+   "start": 654.2,
+   "end": 655.6,
+   "what": [ "change r2c2", "change r2c2", "change r0c2,r1c2,r2c2,r3c1,r3c2", "change r1c2,r2c2", "change r2c2,r3c1,r3c2" ],
+   "onsets": [ 654.25, 654.315, 654.371, 654.531, 654.701, 654.872, 654.982, 655.017, 655.082, 655.117, 655.182, 655.217, 655.253, 655.318, 655.353, 655.543 ],
+   "onset_frames": [ 19628, 19635, 19641, 19659, 19665 ]
+  },
+  {
+   "start": 655.7,
+   "end": 655.834,
+   "what": [ "change r1c2,r2c2" ],
+   "onsets": [ 655.794 ],
+   "onset_frames": [ 19673 ]
+  },
+  {
+   "start": 655.8,
+   "end": 658.134,
+   "what": [ "change r0c1,r0c2,r1c1,r1c2,r2c1,r2c2,r3c1,r3c2,r3c3" ],
+   "onsets": [ 655.919, 655.954, 656.15, 656.285, 656.45, 656.535, 656.701, 656.856, 656.921, 656.986, 657.022, 657.367, 657.402, 657.533, 657.688, 657.753, 657.818, 657.868, 658.034 ],
+   "onset_frames": [ 19676 ]
+  },
+  {
+   "start": 658.2,
+   "end": 659.334,
+   "what": [ "change r0c2,r1c1,r1c2,r2c2,r3c1,r3c2", "change r2c2" ],
+   "onsets": [ 658.365, 658.455, 658.535, 658.64, 658.786, 658.871, 659.021, 659.106, 659.201, 659.322 ],
+   "onset_frames": [ 19748, 19778 ]
+  },
+  {
+   "start": 659.633,
+   "end": 660.967,
+   "what": [ "change r3c1,r3c2", "change r1c2,r2c2", "change r1c2,r2c2", "change r1c2,r2c2" ],
+   "onsets": [ 659.703, 659.768, 659.868, 659.988, 660.033, 660.189, 660.449, 660.69, 660.84 ],
+   "onset_frames": [ 19791, 19797, 19820, 19824 ]
+  },
+  {
+   "start": 661.066,
+   "end": 662.4,
+   "what": [ "change r2c2", "appear r3c0", "change r1c2,r2c2,r3c1,r3c2", "change r1c2,r2c2,r3c2,r3c3", "change r2c2", "appear r3c0", "change r2c2,r3c1" ],
+   "onsets": [ 661.181, 661.291, 661.537, 661.602, 661.742, 661.867, 662.374 ],
+   "onset_frames": [ 19834, 19841, 19848, 19856, 19861, 19868 ]
+  },
+  {
+   "start": 662.4,
+   "end": 663.7,
+   "what": [ "change r1c2,r2c2,r3c1", "appear r3c2", "change r2c2", "disappear r3c2", "change r2c2", "change r1c2,r2c2,r3c3", "cut" ],
+   "onsets": [ 662.534, 662.704, 662.87, 663.035, 663.201, 663.316, 663.531 ],
+   "onset_frames": [ 19874, 19875, 19880, 19889, 19892, 19909 ]
+  },
+  {
+   "start": 663.7,
+   "end": 666.567,
+   "what": [ "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c3,r2c0,r2c3,r3c0,r3c1,r3c2,r3c3" ],
+   "onsets": [ 663.702, 663.957, 664.093, 664.428, 664.534, 664.774, 664.814, 664.954, 665.035, 665.1, 665.2, 665.235, 665.37, 665.536, 665.701, 665.786, 665.867, 666.027, 666.112, 666.202, 666.368, 666.533 ],
+   "onset_frames": [ 19913 ]
+  },
+  {
+   "start": 666.533,
+   "end": 667.467,
+   "what": [ "change r2c0,r3c0,r3c1,r3c2,r3c3", "cut" ],
+   "onsets": [ 666.658, 666.698, 666.849, 667.004, 667.084, 667.139, 667.2 ],
+   "onset_frames": [ 19998, 20022 ]
+  },
+  {
+   "start": 667.4,
+   "end": 668.634,
+   "what": [ "change r2c0,r2c1,r3c1,r3c2", "cut", "cut" ],
+   "onsets": [ 667.485, 667.595, 667.661, 667.771, 667.831, 667.866, 667.976, 668.097, 668.267, 668.533 ],
+   "onset_frames": [ 20024, 20053, 20057 ]
+  },
+  {
+   "start": 669.566,
+   "end": 669.7,
+   "what": [ "cut" ],
+   "onset_frames": [ 20089 ]
+  },
+  {
+   "start": 670.833,
+   "end": 671.2,
+   "what": [ "change r3c1,r3c2", "change r3c1,r3c2" ],
+   "onsets": [ 670.848, 670.918, 671.023, 671.199 ],
+   "onset_frames": [ 20127, 20134 ]
+  },
+  {
+   "start": 672.133,
+   "end": 673.2,
+   "what": [ "cut", "change r0c0", "change r0c1,r0c2,r1c1,r1c2,r2c2,r3c0,r3c2" ],
+   "onsets": [ 672.216, 672.567 ],
+   "onset_frames": [ 20166, 20169, 20182 ]
+  },
+  {
+   "start": 673.9,
+   "end": 674.534,
+   "what": [ "change r0c1,r0c2,r1c1,r1c2,r2c2,r3c2" ],
+   "onsets": [ 674.08, 674.261, 674.381 ],
+   "onset_frames": [ 20219 ]
+  },
+  {
+   "start": 675.333,
+   "end": 675.467,
+   "what": [ "cut" ],
+   "onsets": [ 675.448 ],
+   "onset_frames": [ 20262 ]
+  },
+  {
+   "start": 676.366,
+   "end": 676.5,
+   "what": [ "disappear r3c1,r3c2" ],
+   "onsets": [ 676.39 ],
+   "onset_frames": [ 20293 ]
+  },
+  {
+   "start": 676.533,
+   "end": 678.7,
+   "what": [ "change r0c0,r0c3,r1c0,r1c1,r1c3,r2c0,r2c1,r2c3,r3c1,r3c2" ],
+   "onsets": [ 676.596, 676.821, 677.037, 677.097, 677.197, 677.262, 677.503, 677.668, 677.994, 678.204, 678.315, 678.355, 678.545 ],
+   "onset_frames": [ 20298 ]
+  },
+  {
+   "start": 678.733,
+   "end": 679.8,
+   "what": [ "change r2c0", "change r2c1", "cut" ],
+   "onsets": [ 678.736, 678.786, 678.911, 679.016, 679.096, 679.242, 679.332, 679.447, 679.748 ],
+   "onset_frames": [ 20364, 20374, 20392 ]
+  },
+  {
+   "start": 680.7,
+   "end": 680.834,
+   "what": [ "change r3c1,r3c2" ],
+   "onsets": [ 680.74, 680.8 ],
+   "onset_frames": [ 20423 ]
+  },
+  {
+   "start": 681.833,
+   "end": 683.3,
+   "what": [ "cut", "change r1c1,r2c0,r2c1,r3c1", "change r1c1,r2c0,r2c1", "change r1c1,r2c0,r2c1", "change r1c1,r2c0,r2c1", "change r1c1,r2c0,r2c1,r3c1", "change r1c1,r2c0,r2c1", "change r1c0,r1c1,r2c0,r2c1", "change r1c0,r1c1,r2c0,r2c1,r3c1", "change r0c0,r1c0,r2c0,r2c1" ],
+   "onsets": [ 681.863, 682.123, 682.439, 682.559, 682.805, 682.925, 683.211 ],
+   "onset_frames": [ 20457, 20460, 20465, 20468, 20473, 20476, 20481, 20484, 20489, 20492 ]
+  },
+  {
+   "start": 683.266,
+   "end": 684.634,
+   "what": [ "change r1c0,r2c0,r2c1", "change r1c0,r2c0,r2c1", "change r1c0,r2c0,r2c1,r3c0", "change r0c1,r1c0,r2c0,r3c0", "change r0c1,r1c0,r1c1,r2c0,r3c0", "change r0c1,r1c0,r1c1,r2c0,r3c0", "change r0c1,r1c0,r1c1,r2c0,r3c0,r3c1", "change r1c0,r2c0,r3c0", "change r0c1,r1c0,r2c0,r3c0", "change r1c0,r1c1,r2c0,r3c0" ],
+   "onsets": [ 683.431, 683.557, 684.113, 684.203, 684.363 ],
+   "onset_frames": [ 20500, 20505, 20508, 20513, 20516, 20521, 20524, 20529, 20532, 20537 ]
+  },
+  {
+   "start": 684.6,
+   "end": 685.967,
+   "what": [ "change r1c0,r1c1,r2c0,r3c0,r3c1", "change r1c0,r2c0,r3c0", "change r1c0,r2c0,r3c0", "change r1c0,r2c0,r3c0", "change r1c0,r1c1,r2c0,r2c1,r3c0", "change r1c0,r1c1,r2c0,r2c1,r3c0", "change r0c1,r1c0,r1c1,r2c0,r2c1,r3c0,r3c1", "change r0c0,r0c1,r1c0,r1c1,r2c0,r2c1,r3c0,r3c1", "change r0c0,r0c1,r1c0,r1c1,r2c0,r2c1,r3c0,r3c1", "change r0c0,r0c1,r1c0,r1c1,r2c0,r2c1,r3c0,r3c1" ],
+   "onsets": [ 684.669, 684.819, 685.115, 685.16, 685.29, 685.466, 685.616, 685.736, 685.912 ],
+   "onset_frames": [ 20540, 20545, 20548, 20553, 20556, 20561, 20564, 20569, 20572, 20577 ]
+  },
+  {
+   "start": 686,
+   "end": 687.466,
+   "what": [ "cut", "change r0c0,r0c1,r1c0,r1c1,r2c0,r2c1,r3c0", "change r0c0,r0c1,r1c0,r1c1,r2c0,r2c1,r3c0", "cut", "change r0c1,r1c0,r1c1,r2c0,r3c0", "change r0c1,r1c0,r1c1,r2c0,r3c0", "change r0c1,r1c0,r1c1,r2c0,r3c0", "change r0c1,r1c0,r1c1,r2c0,r2c1,r3c0", "change r0c1,r1c0,r1c1,r2c0,r2c1,r3c0", "change r0c1,r1c0,r1c1,r2c0,r2c1,r3c0,r3c1", "change r0c0,r0c1,r1c0,r1c1,r2c0,r2c1,r3c0,r3c1" ],
+   "onsets": [ 686.092, 686.147, 686.649, 686.779, 686.849, 687.1, 687.15, 687.27, 687.37 ],
+   "onset_frames": [ 20582, 20585, 20588, 20593, 20596, 20601, 20604, 20609, 20612, 20617, 20620 ]
+  },
+  {
+   "start": 687.433,
+   "end": 688.3,
+   "what": [ "change r0c0,r0c1,r1c0,r1c1,r2c0,r3c0", "change r0c0,r0c1,r1c0,r1c1,r2c0,r2c1,r3c0,r3c1", "change r0c0,r0c1,r1c0,r1c1,r2c0,r2c1,r3c0,r3c1", "change r0c0,r0c1,r1c0,r1c1,r2c0,r2c1,r3c0", "cut", "change r1c0,r1c1" ],
+   "onsets": [ 687.536, 687.866, 688.152 ],
+   "onset_frames": [ 20625, 20628, 20633, 20636, 20641, 20647 ]
+  },
+  {
+   "start": 688.3,
+   "end": 691.3,
+   "what": [ "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3" ],
+   "onsets": [ 688.408, 688.498, 688.538, 688.688, 688.783, 688.874, 688.954, 689.189, 689.28, 689.45, 689.58, 689.64, 689.961, 690.101, 690.257, 690.482, 690.537, 690.738, 690.838, 691.069 ],
+   "onset_frames": [ 20651 ]
+  },
+  {
+   "start": 691.266,
+   "end": 691.4,
+   "what": [ "cut" ],
+   "onset_frames": [ 20740 ]
+  },
+  {
+   "start": 691.4,
+   "end": 699.234,
+   "what": [ "change r0c0,r0c1,r0c2,r0c3,r1c1,r1c2,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3" ],
+   "onsets": [ 691.545, 691.64, 691.83, 691.87, 691.966, 692.151, 692.261, 692.346, 692.497, 692.612, 692.998, 693.033, 693.153, 693.359, 693.554, 693.95, 694.04, 694.1, 694.201, 694.516, 694.612, 694.887, 694.932, 695.068, 695.393, 695.484, 695.719, 695.829, 695.869, 695.975, 696.02, 696.125, 696.23, 696.401, 696.456, 696.536, 696.867, 696.957, 697.142, 697.368, 697.473, 697.533, 697.734, 697.829, 698.004, 698.18, 698.35, 698.44, 698.48, 698.616, 698.826, 698.941, 698.991, 699.057, 699.107, 699.227 ],
+   "onset_frames": [ 20744 ]
+  },
+  {
+   "start": 696.466,
+   "end": 696.9,
+   "what": [ "appear r3c3", "appear r1c3" ],
+   "onsets": [ 696.536, 696.867 ],
+   "onset_frames": [ 20896, 20902 ]
+  },
+  {
+   "start": 697.166,
+   "end": 697.733,
+   "what": [ "appear r3c3" ],
+   "onsets": [ 697.368, 697.473, 697.533 ],
+   "onset_frames": [ 20917 ]
+  },
+  {
+   "start": 700.133,
+   "end": 701.434,
+   "what": [ "change r1c2,r2c2,r3c1", "cut", "change r1c1,r1c2,r2c1,r2c2", "appear r3c1,r3c2", "change r2c0" ],
+   "onsets": [ 700.264, 700.41, 700.595, 700.811, 700.951, 701.166, 701.267, 701.347 ],
+   "onset_frames": [ 21006, 21016, 21027, 21037, 21041 ]
+  },
+  {
+   "start": 701.4,
+   "end": 702.833,
+   "what": [ "change r1c0,r1c1,r2c0", "disappear r3c1,r3c2", "change r1c0,r1c1", "cut" ],
+   "onsets": [ 701.597, 701.693, 701.798, 701.983, 702.124, 702.199, 702.354, 702.394, 702.534, 702.7, 702.795 ],
+   "onset_frames": [ 21044, 21066, 21068, 21081 ]
+  },
+  {
+   "start": 702.8,
+   "end": 704.234,
+   "what": [ "change r3c3" ],
+   "onsets": [ 702.905, 703.171, 703.401, 703.532, 703.667, 703.827, 703.988, 704.108, 704.208 ],
+   "onset_frames": [ 21086 ]
+  },
+  {
+   "start": 704.4,
+   "end": 704.834,
+   "what": [ "disappear r1c0,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3", "change r3c1,r3c2" ],
+   "onsets": [ 704.534, 704.644, 704.744, 704.81 ],
+   "onset_frames": [ 21134, 21143 ]
+  },
+  {
+   "start": 704.9,
+   "end": 706,
+   "what": [ "change r0c0,r1c1,r1c2", "appear r2c1,r2c2", "appear r3c1,r3c2" ],
+   "onsets": [ 705.02, 705.17, 705.416, 705.456, 705.596, 705.687, 705.827, 705.977 ],
+   "onset_frames": [ 21149, 21150, 21169 ]
+  },
+  {
+   "start": 706.766,
+   "end": 708.166,
+   "what": [ "cut", "change r0c3,r3c2", "change r0c3,r3c2" ],
+   "onsets": [ 706.874, 707.015, 707.115, 707.446, 707.606, 707.681, 707.791, 707.842, 708.012, 708.137 ],
+   "onset_frames": [ 21205, 21208, 21214 ]
+  },
+  {
+   "start": 708.466,
+   "end": 708.6,
+   "what": [ "cut" ],
+   "onsets": [ 708.523, 708.588 ],
+   "onset_frames": [ 21256 ]
+  },
+  {
+   "start": 710.133,
+   "end": 710.267,
+   "what": [ "cut" ],
+   "onset_frames": [ 21306 ]
+  },
+  {
+   "start": 710.8,
+   "end": 711.767,
+   "what": [ "change r1c3,r2c0,r2c3,r3c3" ],
+   "onsets": [ 710.928, 711.059, 711.124, 711.159, 711.209, 711.254, 711.319, 711.465, 711.535, 711.64 ],
+   "onset_frames": [ 21326 ]
+  },
+  {
+   "start": 712.3,
+   "end": 712.434,
+   "what": [ "cut" ],
+   "onsets": [ 712.372 ],
+   "onset_frames": [ 21371 ]
+  },
+  {
+   "start": 712.633,
+   "end": 714.133,
+   "what": [ "change r0c0,r0c1,r0c2,r1c0,r1c2,r3c1,r3c2" ],
+   "onsets": [ 712.718, 713.008, 713.149, 713.254, 713.394, 713.459, 713.529, 713.64, 713.75, 713.815, 713.87, 714.02, 714.076 ],
+   "onset_frames": [ 21381 ]
+  },
+  {
+   "start": 713.633,
+   "end": 714.133,
+   "what": [ "disappear r1c0,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3" ],
+   "onsets": [ 713.64, 713.75, 713.815, 713.87, 714.02, 714.076 ],
+   "onset_frames": [ 21411 ]
+  },
+  {
+   "start": 715.1,
+   "end": 715.234,
+   "what": [ "disappear r3c1,r3c2" ],
+   "onsets": [ 715.103, 715.138, 715.233 ],
+   "onset_frames": [ 21455 ]
+  },
+  {
+   "start": 716.3,
+   "end": 716.434,
+   "what": [ "disappear r3c1,r3c2" ],
+   "onsets": [ 716.381 ],
+   "onset_frames": [ 21491 ]
+  },
+  {
+   "start": 717.033,
+   "end": 717.167,
+   "what": [ "appear r3c1,r3c2" ],
+   "onset_frames": [ 21513 ]
+  }
+ ],
+ "strip": "/tmp/hf-events/events-0-718.75s.png",
+ "file": "/tmp/hf-events/events-0-718.75s-map.json",
+ "next": "look at each window's frames: npx hyperframes measure frames <video> --events",
+ "_meta": { "version": "0.10.45", "updateAvailable": false }
+}

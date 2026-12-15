@@ -1,0 +1,18 @@
+{
+ "ok": true,
+ "video": "/tmp/v/eAR4yrcLxbE.mp4",
+ "width": 720,
+ "height": 1280,
+ "fps": 30,
+ "fps_text": "30",
+ "duration": 59.699,
+ "frames": 1789,
+ "picture_duration": 59.633,
+ "audio": true,
+ "vfr": false,
+ "hdr": false,
+ "codec": "h264",
+ "canvas": { "width": 720, "height": 1280, "fps": "30", "duration": 59.633, "note": "data-width, data-height and data-duration (the picture's length) on the root composition; render with --fps at this rate" },
+ "notes": [],
+ "_meta": { "version": "0.10.45", "updateAvailable": false }
+}

@@ -1,0 +1,317 @@
+{
+ "ok": true,
+ "video": "/tmp/v/dF_f92aW2TI.mp4",
+ "fps": 30,
+ "windows": [
+  {
+   "start": 0,
+   "end": 1.466,
+   "what": [ "appear r2c1,r2c2", "disappear r2c1,r2c2", "change r1c2,r3c1,r3c2", "appear r2c1,r2c2", "change r2c0", "change r2c1,r2c2" ],
+   "frames": 19,
+   "thinned": "onsets kept, about every 3th frame between",
+   "strip": "/tmp/hf-strips/window-01-0s.jpg"
+  },
+  {
+   "start": 1.466,
+   "end": 2.7,
+   "what": [ "change r1c1", "change r1c1,r2c1,r2c2,r3c1,r3c2", "appear r2c1,r2c2", "change r3c2" ],
+   "frames": 14,
+   "thinned": "onsets kept, about every 3th frame between",
+   "strip": "/tmp/hf-strips/window-02-1.466s.jpg"
+  },
+  {
+   "start": 3.066,
+   "end": 3.666,
+   "what": [ "disappear r2c2", "change r2c1,r3c1,r3c2", "disappear r2c1,r2c2", "change r3c1" ],
+   "frames": 10,
+   "thinned": "onsets kept, about every 2th frame between",
+   "strip": "/tmp/hf-strips/window-03-3.066s.jpg"
+  },
+  {
+   "start": 4.066,
+   "end": 4.7,
+   "what": [ "disappear r2c2", "change r2c1", "appear r2c1,r2c2" ],
+   "frames": 10,
+   "thinned": "onsets kept, about every 3th frame between",
+   "strip": "/tmp/hf-strips/window-04-4.066s.jpg"
+  },
+  {
+   "start": 5.166,
+   "end": 6.2,
+   "what": [ "change r2c1,r2c2,r3c1,r3c2", "change r2c0,r2c1,r2c2", "disappear r2c2", "change r2c1,r3c1,r3c2" ],
+   "frames": 14,
+   "thinned": "onsets kept, about every 3th frame between",
+   "strip": "/tmp/hf-strips/window-05-5.166s.jpg"
+  },
+  {
+   "start": 6.6,
+   "end": 7.1,
+   "what": [ "change r2c1,r2c2,r3c2", "change r2c1,r2c2" ],
+   "frames": 10,
+   "thinned": "onsets kept, about every 2th frame between",
+   "strip": "/tmp/hf-strips/window-06-6.6s.jpg"
+  },
+  {
+   "start": 7.2,
+   "end": 10.634,
+   "what": [ "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2" ],
+   "frames": 12,
+   "thinned": "onsets kept, about every 10th frame between",
+   "strip": "/tmp/hf-strips/window-07-7.2s.jpg"
+  },
+  {
+   "start": 10.633,
+   "end": 12.4,
+   "what": [ "change r0c0,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2", "disappear r0c1" ],
+   "frames": 12,
+   "thinned": "onsets kept, about every 5th frame between",
+   "strip": "/tmp/hf-strips/window-08-10.633s.jpg"
+  },
+  {
+   "start": 12.5,
+   "end": 12.7,
+   "what": [ "change r2c1,r2c2" ],
+   "frames": 7,
+   "strip": "/tmp/hf-strips/window-09-12.5s.jpg"
+  },
+  {
+   "start": 12.966,
+   "end": 13.966,
+   "what": [ "change r2c1,r2c2,r3c1,r3c2", "change r2c1,r2c2,r3c2", "appear r2c1", "change r2c2,r3c1,r3c2" ],
+   "frames": 15,
+   "thinned": "onsets kept, about every 3th frame between",
+   "strip": "/tmp/hf-strips/window-10-12.966s.jpg"
+  },
+  {
+   "start": 14.3,
+   "end": 14.933,
+   "what": [ "change r2c1,r2c2,r3c2", "change r2c1,r2c2" ],
+   "frames": 11,
+   "thinned": "onsets kept, about every 2th frame between",
+   "strip": "/tmp/hf-strips/window-11-14.3s.jpg"
+  },
+  {
+   "start": 15.633,
+   "end": 16.233,
+   "what": [ "appear r0c0,r0c1,r0c2,r0c3", "disappear r3c2,r3c3" ],
+   "frames": 11,
+   "thinned": "onsets kept, about every 2th frame between",
+   "strip": "/tmp/hf-strips/window-12-15.633s.jpg"
+  },
+  {
+   "start": 15.633,
+   "end": 18.733,
+   "what": [ "change r1c2,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2" ],
+   "frames": 12,
+   "thinned": "onsets kept, about every 9th frame between",
+   "strip": "/tmp/hf-strips/window-13-15.633s.jpg"
+  },
+  {
+   "start": 18.7,
+   "end": 19.6,
+   "what": [ "change r2c0", "change r2c0,r2c3,r3c0,r3c1,r3c2,r3c3", "appear r3c0" ],
+   "frames": 13,
+   "thinned": "onsets kept, about every 3th frame between",
+   "strip": "/tmp/hf-strips/window-14-18.7s.jpg"
+  },
+  {
+   "start": 19.033,
+   "end": 20.6,
+   "what": [ "change r0c0,r0c1,r0c2,r0c3,r3c0,r3c1" ],
+   "frames": 12,
+   "thinned": "onsets kept, about every 5th frame between",
+   "strip": "/tmp/hf-strips/window-15-19.033s.jpg"
+  },
+  {
+   "start": 20.633,
+   "end": 21.667,
+   "what": [ "change r0c0,r3c0", "cut" ],
+   "frames": 12,
+   "thinned": "onsets kept, about every 3th frame between",
+   "strip": "/tmp/hf-strips/window-16-20.633s.jpg"
+  },
+  {
+   "start": 21.666,
+   "end": 22.8,
+   "what": [ "change r0c0,r3c0", "change r0c0", "change r0c0" ],
+   "frames": 15,
+   "thinned": "onsets kept, about every 3th frame between",
+   "strip": "/tmp/hf-strips/window-17-21.666s.jpg"
+  },
+  {
+   "start": 23,
+   "end": 24.233,
+   "what": [ "change r0c0,r0c1,r3c0", "change r0c0,r0c1,r0c2", "change r0c0,r0c1,r0c2" ],
+   "frames": 14,
+   "thinned": "onsets kept, about every 3th frame between",
+   "strip": "/tmp/hf-strips/window-18-23s.jpg"
+  },
+  {
+   "start": 24.5,
+   "end": 25.134,
+   "what": [ "change r0c2,r0c3", "cut", "change r0c1" ],
+   "frames": 14,
+   "thinned": "onsets kept, about every 2th frame between",
+   "strip": "/tmp/hf-strips/window-19-24.5s.jpg"
+  },
+  {
+   "start": 25.1,
+   "end": 27.934,
+   "what": [ "change r0c0,r0c1,r0c3" ],
+   "frames": 12,
+   "thinned": "onsets kept, about every 8th frame between",
+   "strip": "/tmp/hf-strips/window-20-25.1s.jpg"
+  },
+  {
+   "start": 27.933,
+   "end": 29.5,
+   "what": [ "change r0c1,r0c2,r0c3,r3c0,r3c2,r3c3" ],
+   "frames": 12,
+   "thinned": "onsets kept, about every 5th frame between",
+   "strip": "/tmp/hf-strips/window-21-27.933s.jpg"
+  },
+  {
+   "start": 29.833,
+   "end": 30.033,
+   "what": [ "appear r2c1,r2c2" ],
+   "frames": 7,
+   "strip": "/tmp/hf-strips/window-22-29.833s.jpg"
+  },
+  {
+   "start": 30.533,
+   "end": 31.133,
+   "what": [ "disappear r2c1,r2c2", "disappear r2c1,r2c2" ],
+   "frames": 11,
+   "thinned": "onsets kept, about every 2th frame between",
+   "strip": "/tmp/hf-strips/window-23-30.533s.jpg"
+  },
+  {
+   "start": 31.966,
+   "end": 32.166,
+   "what": [ "disappear r2c1,r2c2" ],
+   "frames": 7,
+   "strip": "/tmp/hf-strips/window-24-31.966s.jpg"
+  },
+  {
+   "start": 32.466,
+   "end": 33.366,
+   "what": [ "change r2c1,r2c2", "change r2c1,r2c2", "change r2c1,r2c2" ],
+   "frames": 15,
+   "thinned": "onsets kept, about every 2th frame between",
+   "strip": "/tmp/hf-strips/window-25-32.466s.jpg"
+  },
+  {
+   "start": 33.633,
+   "end": 33.833,
+   "what": [ "disappear r2c1,r2c2" ],
+   "frames": 7,
+   "strip": "/tmp/hf-strips/window-26-33.633s.jpg"
+  },
+  {
+   "start": 34.2,
+   "end": 34.633,
+   "what": [ "change r2c1,r2c2", "change r2c1,r2c2" ],
+   "frames": 9,
+   "thinned": "onsets kept, about every 2th frame between",
+   "strip": "/tmp/hf-strips/window-27-34.2s.jpg"
+  },
+  {
+   "start": 35,
+   "end": 35.267,
+   "what": [ "appear r2c1,r2c2" ],
+   "frames": 9,
+   "strip": "/tmp/hf-strips/window-28-35s.jpg"
+  },
+  {
+   "start": 35.866,
+   "end": 37,
+   "what": [ "change r2c1,r2c2,r3c1", "change r2c1,r2c2", "change r2c1,r2c2,r3c2", "change r2c1,r2c2" ],
+   "frames": 16,
+   "thinned": "onsets kept, about every 3th frame between",
+   "strip": "/tmp/hf-strips/window-29-35.866s.jpg"
+  },
+  {
+   "start": 37.366,
+   "end": 37.866,
+   "what": [ "change r2c1,r2c2,r3c1", "appear r2c3", "change r2c0,r2c1,r2c2" ],
+   "frames": 10,
+   "thinned": "onsets kept, about every 2th frame between",
+   "strip": "/tmp/hf-strips/window-30-37.366s.jpg"
+  },
+  {
+   "start": 38.3,
+   "end": 42.334,
+   "what": [ "change r0c0,r0c1,r0c2,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2", "disappear r0c3", "appear r0c0" ],
+   "frames": 15,
+   "thinned": "onsets kept, about every 9th frame between",
+   "strip": "/tmp/hf-strips/window-31-38.3s.jpg"
+  },
+  {
+   "start": 39.7,
+   "end": 40.333,
+   "what": [ "disappear r2c2", "appear r2c2" ],
+   "frames": 11,
+   "thinned": "onsets kept, about every 2th frame between",
+   "strip": "/tmp/hf-strips/window-32-39.7s.jpg"
+  },
+  {
+   "start": 40.766,
+   "end": 40.966,
+   "what": [ "appear r2c1,r2c2" ],
+   "frames": 7,
+   "strip": "/tmp/hf-strips/window-33-40.766s.jpg"
+  },
+  {
+   "start": 41.3,
+   "end": 41.5,
+   "what": [ "appear r2c1,r2c2" ],
+   "frames": 7,
+   "strip": "/tmp/hf-strips/window-34-41.3s.jpg"
+  },
+  {
+   "start": 42.966,
+   "end": 51.933,
+   "what": [ "change r0c0,r0c1,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r3c0,r3c1,r3c2", "disappear r2c1,r2c2" ],
+   "frames": 12,
+   "thinned": "onsets kept, about every 25th frame between",
+   "strip": "/tmp/hf-strips/window-35-42.966s.jpg"
+  },
+  {
+   "start": 44.7,
+   "end": 44.9,
+   "what": [ "disappear r2c1,r2c2" ],
+   "frames": 7,
+   "strip": "/tmp/hf-strips/window-36-44.7s.jpg"
+  },
+  {
+   "start": 45.2,
+   "end": 45.534,
+   "what": [ "appear r2c2" ],
+   "frames": 11,
+   "strip": "/tmp/hf-strips/window-37-45.2s.jpg"
+  },
+  {
+   "start": 45.8,
+   "end": 46,
+   "what": [ "disappear r2c2" ],
+   "frames": 7,
+   "strip": "/tmp/hf-strips/window-38-45.8s.jpg"
+  },
+  {
+   "start": 49.8,
+   "end": 50,
+   "what": [ "disappear r2c2" ],
+   "frames": 7,
+   "strip": "/tmp/hf-strips/window-39-49.8s.jpg"
+  },
+  {
+   "start": 51.966,
+   "end": 52.833,
+   "what": [ "change r2c0", "change r2c0", "appear r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3", "change r3c0" ],
+   "frames": 14,
+   "thinned": "onsets kept, about every 3th frame between",
+   "strip": "/tmp/hf-strips/window-40-51.966s.jpg"
+  }
+ ],
+ "_meta": { "version": "0.10.45", "updateAvailable": false }
+}

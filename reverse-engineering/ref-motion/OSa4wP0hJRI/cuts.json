@@ -1,0 +1,16 @@
+{
+ "ok": true,
+ "video": "/tmp/v/OSa4wP0hJRI.mp4",
+ "start": 0,
+ "end": 59.095,
+ "fps": 30,
+ "cuts": [
+  { "t": 59, "frame": 1770, "change": 81.5 }
+ ],
+ "not_cuts": [],
+ "shots": [
+  { "start": 0, "end": 59, "seconds": 59 },
+  { "start": 59, "end": 59.095, "seconds": 0.09 }
+ ],
+ "_meta": { "version": "0.10.45", "updateAvailable": false }
+}

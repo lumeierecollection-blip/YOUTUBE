@@ -1,0 +1,291 @@
+{
+ "ok": true,
+ "video": "/tmp/v/eAR4yrcLxbE.mp4",
+ "fps": 30,
+ "windows": [
+  {
+   "start": 0,
+   "end": 0.133,
+   "what": [ "appear r2c1,r2c2" ],
+   "frames": 5,
+   "strip": "/tmp/hf-strips/window-01-0s.jpg"
+  },
+  {
+   "start": 0.533,
+   "end": 0.733,
+   "what": [ "disappear r2c1", "change r2c2" ],
+   "frames": 7,
+   "strip": "/tmp/hf-strips/window-02-0.533s.jpg"
+  },
+  {
+   "start": 1.133,
+   "end": 2.567,
+   "what": [ "change r2c1,r2c2", "change r2c1,r2c2", "change r2c1,r2c2", "change r2c1,r2c2" ],
+   "frames": 18,
+   "thinned": "onsets kept, about every 3th frame between",
+   "strip": "/tmp/hf-strips/window-03-1.133s.jpg"
+  },
+  {
+   "start": 3.133,
+   "end": 3.333,
+   "what": [ "change r2c1,r2c2" ],
+   "frames": 7,
+   "strip": "/tmp/hf-strips/window-04-3.133s.jpg"
+  },
+  {
+   "start": 3.633,
+   "end": 4.033,
+   "what": [ "change r2c1,r2c2", "change r2c1,r2c2" ],
+   "frames": 10,
+   "thinned": "onsets kept, about every 2th frame between",
+   "strip": "/tmp/hf-strips/window-05-3.633s.jpg"
+  },
+  {
+   "start": 4.766,
+   "end": 5.3,
+   "what": [ "change r2c1,r2c2", "change r2c0,r2c1,r2c2,r2c3" ],
+   "frames": 10,
+   "thinned": "onsets kept, about every 2th frame between",
+   "strip": "/tmp/hf-strips/window-06-4.766s.jpg"
+  },
+  {
+   "start": 5.966,
+   "end": 6.433,
+   "what": [ "change r2c0,r2c1,r2c2,r2c3", "change r2c1,r2c2" ],
+   "frames": 10,
+   "thinned": "onsets kept, about every 2th frame between",
+   "strip": "/tmp/hf-strips/window-07-5.966s.jpg"
+  },
+  {
+   "start": 6.733,
+   "end": 6.933,
+   "what": [ "change r2c1,r2c2" ],
+   "frames": 7,
+   "strip": "/tmp/hf-strips/window-08-6.733s.jpg"
+  },
+  {
+   "start": 7.2,
+   "end": 8.634,
+   "what": [ "change r2c1,r2c2", "change r2c1,r2c2", "change r2c1,r2c2", "change r2c1,r2c2" ],
+   "frames": 17,
+   "thinned": "onsets kept, about every 3th frame between",
+   "strip": "/tmp/hf-strips/window-09-7.2s.jpg"
+  },
+  {
+   "start": 8.733,
+   "end": 8.933,
+   "what": [ "change r2c1,r2c2" ],
+   "frames": 7,
+   "strip": "/tmp/hf-strips/window-10-8.733s.jpg"
+  },
+  {
+   "start": 9.233,
+   "end": 9.966,
+   "what": [ "change r2c1,r2c2", "change r2c1,r2c2", "change r2c1,r2c2" ],
+   "frames": 13,
+   "thinned": "onsets kept, about every 2th frame between",
+   "strip": "/tmp/hf-strips/window-11-9.233s.jpg"
+  },
+  {
+   "start": 10.4,
+   "end": 10.6,
+   "what": [ "disappear r2c1,r2c2" ],
+   "frames": 7,
+   "strip": "/tmp/hf-strips/window-12-10.4s.jpg"
+  },
+  {
+   "start": 10.933,
+   "end": 11.133,
+   "what": [ "appear r2c2", "change r2c1" ],
+   "frames": 7,
+   "strip": "/tmp/hf-strips/window-13-10.933s.jpg"
+  },
+  {
+   "start": 11.733,
+   "end": 13,
+   "what": [ "change r2c1,r2c2", "change r2c1,r2c2", "change r2c1,r2c2", "change r2c1,r2c2", "change r2c1,r2c2" ],
+   "frames": 20,
+   "thinned": "onsets kept, about every 2th frame between",
+   "strip": "/tmp/hf-strips/window-14-11.733s.jpg"
+  },
+  {
+   "start": 13.166,
+   "end": 13.366,
+   "what": [ "change r2c1,r2c2" ],
+   "frames": 7,
+   "strip": "/tmp/hf-strips/window-15-13.166s.jpg"
+  },
+  {
+   "start": 13.866,
+   "end": 14.366,
+   "what": [ "change r2c1,r2c2", "change r2c1,r2c2" ],
+   "frames": 10,
+   "thinned": "onsets kept, about every 2th frame between",
+   "strip": "/tmp/hf-strips/window-16-13.866s.jpg"
+  },
+  {
+   "start": 14.833,
+   "end": 15.033,
+   "what": [ "change r2c1,r2c2" ],
+   "frames": 7,
+   "strip": "/tmp/hf-strips/window-17-14.833s.jpg"
+  },
+  {
+   "start": 15.366,
+   "end": 15.833,
+   "what": [ "change r2c1,r2c2", "change r2c1,r2c2" ],
+   "frames": 10,
+   "thinned": "onsets kept, about every 2th frame between",
+   "strip": "/tmp/hf-strips/window-18-15.366s.jpg"
+  },
+  {
+   "start": 16.166,
+   "end": 17,
+   "what": [ "change r1c1,r1c2,r2c1,r2c2", "change r2c1,r2c2" ],
+   "frames": 11,
+   "thinned": "onsets kept, about every 3th frame between",
+   "strip": "/tmp/hf-strips/window-19-16.166s.jpg"
+  },
+  {
+   "start": 17.566,
+   "end": 17.766,
+   "what": [ "change r2c1,r2c2" ],
+   "frames": 7,
+   "strip": "/tmp/hf-strips/window-20-17.566s.jpg"
+  },
+  {
+   "start": 17.866,
+   "end": 22.6,
+   "what": [ "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3" ],
+   "frames": 12,
+   "thinned": "onsets kept, about every 13th frame between",
+   "strip": "/tmp/hf-strips/window-21-17.866s.jpg"
+  },
+  {
+   "start": 22.633,
+   "end": 23.066,
+   "what": [ "change r2c1,r2c2", "change r2c1,r2c2" ],
+   "frames": 10,
+   "thinned": "onsets kept, about every 2th frame between",
+   "strip": "/tmp/hf-strips/window-22-22.633s.jpg"
+  },
+  {
+   "start": 23.133,
+   "end": 28.367,
+   "what": [ "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3" ],
+   "frames": 12,
+   "thinned": "onsets kept, about every 15th frame between",
+   "strip": "/tmp/hf-strips/window-23-23.133s.jpg"
+  },
+  {
+   "start": 28.9,
+   "end": 32.7,
+   "what": [ "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1" ],
+   "frames": 12,
+   "thinned": "onsets kept, about every 11th frame between",
+   "strip": "/tmp/hf-strips/window-24-28.9s.jpg"
+  },
+  {
+   "start": 32.833,
+   "end": 36.2,
+   "what": [ "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c2,r3c3" ],
+   "frames": 12,
+   "thinned": "onsets kept, about every 10th frame between",
+   "strip": "/tmp/hf-strips/window-25-32.833s.jpg"
+  },
+  {
+   "start": 36.2,
+   "end": 39.6,
+   "what": [ "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3" ],
+   "frames": 12,
+   "thinned": "onsets kept, about every 10th frame between",
+   "strip": "/tmp/hf-strips/window-26-36.2s.jpg"
+  },
+  {
+   "start": 39.766,
+   "end": 39.966,
+   "what": [ "change r2c0,r2c1,r2c2,r2c3" ],
+   "frames": 7,
+   "strip": "/tmp/hf-strips/window-27-39.766s.jpg"
+  },
+  {
+   "start": 40.033,
+   "end": 42.133,
+   "what": [ "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c3,r2c0,r2c1,r2c2,r2c3" ],
+   "frames": 12,
+   "thinned": "onsets kept, about every 6th frame between",
+   "strip": "/tmp/hf-strips/window-28-40.033s.jpg"
+  },
+  {
+   "start": 42.166,
+   "end": 43.9,
+   "what": [ "change r2c0,r2c1,r2c2,r3c0,r3c2,r3c3" ],
+   "frames": 12,
+   "thinned": "onsets kept, about every 5th frame between",
+   "strip": "/tmp/hf-strips/window-29-42.166s.jpg"
+  },
+  {
+   "start": 43.933,
+   "end": 44.6,
+   "what": [ "cut", "change r3c0" ],
+   "frames": 11,
+   "thinned": "onsets kept, about every 2th frame between",
+   "strip": "/tmp/hf-strips/window-30-43.933s.jpg"
+  },
+  {
+   "start": 44.9,
+   "end": 46.5,
+   "what": [ "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3" ],
+   "frames": 12,
+   "thinned": "onsets kept, about every 5th frame between",
+   "strip": "/tmp/hf-strips/window-31-44.9s.jpg"
+  },
+  {
+   "start": 46.533,
+   "end": 47.9,
+   "what": [ "change r2c1,r2c2", "change r2c1,r2c2", "change r2c1,r2c2", "appear r0c0,r0c1,r0c2,r0c3" ],
+   "frames": 17,
+   "thinned": "onsets kept, about every 3th frame between",
+   "strip": "/tmp/hf-strips/window-32-46.533s.jpg"
+  },
+  {
+   "start": 47.3,
+   "end": 50.134,
+   "what": [ "change r1c0,r1c1,r1c2,r1c3" ],
+   "frames": 12,
+   "thinned": "onsets kept, about every 8th frame between",
+   "strip": "/tmp/hf-strips/window-33-47.3s.jpg"
+  },
+  {
+   "start": 50.366,
+   "end": 50.666,
+   "what": [ "change r1c2" ],
+   "frames": 10,
+   "strip": "/tmp/hf-strips/window-34-50.366s.jpg"
+  },
+  {
+   "start": 53.8,
+   "end": 54.7,
+   "what": [ "change r0c3" ],
+   "frames": 11,
+   "thinned": "onsets kept, about every 3th frame between",
+   "strip": "/tmp/hf-strips/window-35-53.8s.jpg"
+  },
+  {
+   "start": 55.333,
+   "end": 55.467,
+   "what": [ "cut" ],
+   "frames": 5,
+   "strip": "/tmp/hf-strips/window-36-55.333s.jpg"
+  },
+  {
+   "start": 56.133,
+   "end": 57.433,
+   "what": [ "change r2c0,r3c0", "appear r2c0", "change r3c1,r3c2" ],
+   "frames": 14,
+   "thinned": "onsets kept, about every 3th frame between",
+   "strip": "/tmp/hf-strips/window-37-56.133s.jpg"
+  }
+ ],
+ "_meta": { "version": "0.10.45", "updateAvailable": false }
+}
