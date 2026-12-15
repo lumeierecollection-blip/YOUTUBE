@@ -1,0 +1,21 @@
+{
+ "duration_s": 86.4,
+ "format": "short",
+ "cut_per_min": 4.9,
+ "appear_per_min": 7.6,
+ "disappear_per_min": 16.0,
+ "change_per_min": 50.0,
+ "hold_per_min": 19.4,
+ "flash_per_min": 0.0,
+ "median_shot_s": 9.21,
+ "longest_shot_s": 31.0,
+ "lufs": -13.3,
+ "lra": 1.3,
+ "sound": "HMYQqZfFsBQ.mp4: 0:00.00-1:26.40 (86.4 s). Loudness -13.3 LUFS integrated, true peak 0.1 dBTP, LRA 1.3 LU; loudest 0:06.00-0:09.00 (-11.9 LUFS short-term). CLIPPING: 2 runs of clipped samples (first at 0:11.72). No steady beat grid (pulse clarity 0.09 < 0.15). 8 section(s): 0:00.00-0:11.90 glitch hop music?, vocal chop; 0:11.90-0:16.85 glitch hop music?, vocal chop, confident and cool; 0:16.85-0:27.05 glitch hop music, vocal chop, confident and cool; 0:27.05-0:56.60 inspirational corporate background music, vocal chop, confident and cool; 0:56.60-1:01.35 future bass music, synthesizer lead; 1:01.35-1:06.35 house music?, vocal chop. 695 events (8.0/s); 12 tagged (5 ui, 5 voice, 1 whoosh, 1 note; tags are hints). Strongest accents over a running bed: 1:08.38 +31 dB, 0:10.37 +28 dB, 0:08.07 +24 dB. Sync to 29 cuts: 38% have an onset within 1 frame (chance 51%), 79% within 100 ms, median |of",
+ "wpm": 190,
+ "mean_sentence_words": 10.9,
+ "first_number_s": 0.0,
+ "questions_first_30s": 0,
+ "you_first_30s": 5,
+ "opening_60s": "3. Claude Code commands that stop you from hitting your usage limits every single day. 1. Slash Model Opus Plan This is Anthropic's own recommended pattern built directly into Claude Code. It routes planning to Opus and execution to Sonnet automatically. Opus thinks through the problem. Sonnet does the actual work. You get the intelligence of the expensive model at a fraction of the cost per task. 2. Slash Compact Use this anytime your conversation gets long. Claude resends your entire conversation history with every single turn. By message 80, you are burning tokens on context that stopped mattering at message 20. Slash Compact compresses all of it into a tight summary, and you keep working without losing a single important detail. 3. Ultra Think Add this at the end of any complex prompt before you start a big task. It pushes Claude into its deepest reasoning mode before writing a single line of code. The output quality on hard problems is noticeably different when you use it. Splitting planning and execution across models is now the standard way serious developers work"
+}

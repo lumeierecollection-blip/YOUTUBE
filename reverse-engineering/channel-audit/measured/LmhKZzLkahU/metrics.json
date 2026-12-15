@@ -1,0 +1,21 @@
+{
+ "duration_s": 36.2,
+ "format": "short",
+ "cut_per_min": 1.7,
+ "appear_per_min": 31.5,
+ "disappear_per_min": 16.6,
+ "change_per_min": 76.3,
+ "hold_per_min": 49.8,
+ "flash_per_min": 0.0,
+ "median_shot_s": 18.08,
+ "longest_shot_s": 35.9,
+ "lufs": -15.0,
+ "lra": 3.5,
+ "sound": "LmhKZzLkahU.mp4: 0:00.00-0:36.16 (36.2 s). Loudness -12.0 LUFS integrated, true peak -1.4 dBTP, LRA 3.4 LU; loudest 0:22.00-0:25.00 (-10.7 LUFS short-term). 14 stop-down(s)/gap(s): 0:06.20 0.4 s drop, 0:10.20 0.4 s drop, 0:12.80 0.5 s drop, 0:14.10 0.5 s drop, 0:15.05 0.3 s drop. Quiet tail 1.0 s (drop). No steady beat grid (pulse clarity 0.05 < 0.15). 2 section(s): 0:00.00-0:16.30 funk music, vocal chop, playful and quirky | voice: voice-over narration; 0:16.30-0:36.16 funk music, vocal chop, playful and quirky | voice: voice-over narration. 212 events (5.9/s); 12 tagged (3 voice, 3 ui, 2 foley, 2 drum, 1 key, 1 note; tags are hints). Strongest accents over a running bed: 0:22.44 +56 dB, 0:13.97 +52 dB, 0:32.43 +49 dB. Sync to 8 cuts: 75% have an onset within 1 frame (chance 38%), 75% within 100 ms, median |offset| 18 ms; 12% land on a strong accent (>= 31 dB over the bed) within 1 fram",
+ "wpm": 133,
+ "mean_sentence_words": 5.7,
+ "first_number_s": 3.44,
+ "questions_first_30s": 1,
+ "you_first_30s": 0,
+ "opening_60s": "We asked four AI models what day of the week for July 2019 was 10 times each. GPT -OSS 120B was right 10 times. GPT -OSS 20B -8. Q &2. Alum? None. Q &A gave five different answers. Alum said Sunday eight times and Saturday twice. The 120B model scored 70 out of 70. Q &A got 29. Alum got 6. That is one run on grok with default settings. A sample, not a ranking. What should we ask next?"
+}

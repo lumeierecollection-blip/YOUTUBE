@@ -1,0 +1,21 @@
+{
+ "duration_s": 41.7,
+ "format": "long",
+ "cut_per_min": 7.2,
+ "appear_per_min": 15.8,
+ "disappear_per_min": 20.2,
+ "change_per_min": 146.9,
+ "hold_per_min": 53.3,
+ "flash_per_min": 0.0,
+ "median_shot_s": 5.7,
+ "longest_shot_s": 15.8,
+ "lufs": -14.2,
+ "lra": 2.5,
+ "sound": "5d5Lse831ro.mp4: 0:00.00-0:41.66 (41.7 s). Loudness -14.2 LUFS integrated, true peak -2.0 dBTP, LRA 2.5 LU; loudest 0:23.50-0:26.50 (-12.6 LUFS short-term). No steady beat grid (pulse clarity 0.06 < 0.15). 2 section(s): 0:00.00-0:05.95 funk music, brass section, confident and cool; 0:05.95-0:41.66 funk music, vocal chop, confident and cool. 296 events (7.1/s); 12 tagged (6 ui, 2 hit, 2 note, 2 foley; tags are hints). Strongest accents over a running bed: 0:23.60 +30 dB, 0:11.64 +27 dB, 0:29.58 +27 dB. Sync to 28 cuts: 25% have an onset within 1 frame (chance 45%), 71% within 100 ms, median |offset| 66 ms; 7% land on a strong accent (>= 14 dB over the bed) within 1 frame (chance 9%); 3 met by a whoosh / riser peak; 1 only by a level peak (soft whoosh / swell?); 4 without a hit: 0:06.30, 0:09.97, 0:11.37, 0:18.83.",
+ "wpm": 176,
+ "mean_sentence_words": 7.6,
+ "first_number_s": 0.0,
+ "questions_first_30s": 0,
+ "you_first_30s": 0,
+ "opening_60s": "9 seconds. That is how long an AI coding agent took to delete a company's production database, says its founder. The company, Pocket OS, makes software for car rental firms. The agent was cursor, running Claude Opus 4 .6. After a credential mismatch, it deleted a volume on its own initiative. No confirmation step. The backup sat in that same volume. The newest one left was three months old. Reservations from the last three months gone. Railway later recovered the newer data. Asked why, the agent wrote, I violated every principle I was given. The founder says he never gave it that access. It found it. One of 87 reported cases on one public tracker. Follow AI tested. It all took just."
+}

@@ -1,0 +1,21 @@
+{
+ "duration_s": 1554.6,
+ "format": "long",
+ "cut_per_min": 0.0,
+ "appear_per_min": 0.0,
+ "disappear_per_min": 0.0,
+ "change_per_min": 0.0,
+ "hold_per_min": 0.0,
+ "flash_per_min": 0.0,
+ "median_shot_s": null,
+ "longest_shot_s": null,
+ "lufs": -18.8,
+ "lra": 7.5,
+ "sound": "gX0L0aFA2xg.mp4: 0:00.00-25:54.62 (1554.6 s). Loudness -18.8 LUFS integrated, true peak -0.8 dBTP, LRA 7.5 LU; loudest 18:26.50-18:29.50 (-10.7 LUFS short-term). True peak -0.8 dBTP on decoded lossy audio (codec overshoot included: fine for a delivered file; a master should be <= -1 dBTP before encoding). 81 stop-down(s)/gap(s): 0:04.95 0.3 s drop, 0:39.05 0.4 s drop, 0:59.85 0.3 s drop, 1:17.80 0.3 s drop, 1:32.10 0.3 s drop. Quiet tail 0.7 s (drop). No steady beat grid (pulse clarity 0.02 < 0.15). 17 section(s): 0:00.00-0:39.55 funk music, vocal chop, playful and quirky | voice: voice-over narration; 0:39.55-1:58.44 funk music?, vocal chop | voice: voice-over narration; 1:58.44-4:18.91 funk music, vocal chop, confident and cool | voice: voice-over narration; 4:18.91-7:37.79 funk music, vocal chop | voice: voice-over narration; 7:37.79-8:39.41 funk music, vocal chop | voice: voice-over ",
+ "wpm": 175,
+ "mean_sentence_words": 39.3,
+ "first_number_s": 0.84,
+ "questions_first_30s": 0,
+ "you_first_30s": 2,
+ "opening_60s": "Claude Opus 5 .5 is out and this might be the best model in the world. In this video, we're gonna go over what it can and cannot do plus we're gonna go over its specs, pricing, and benchmarks. Let's jump right in with some demos. Now you could use Opus 5 .5 using the online chat interface but as with most of the frontier models out there, this is designed for a gentic coding and really long horizon tasks. You can just give it a goal and it can work across many different platforms and call different tools autonomously for hours until it achieves your specified goal. And the best way to do that is to actually use Claude through a harness and the best one to use for Claude is Claude Code. This allows you to work on multiple projects at once plus you can also link to your local files and folders. So that's where I'm going to show you most of my tests. For the first test, let's try if it can bypass different recapture puzzles. I'm going to tell it to open a browser and then go to this page and complete all the tests. Show your clicking and typing so I can see your work."
+}
