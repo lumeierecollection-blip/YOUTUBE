@@ -2,10 +2,11 @@
   "channel": "hidden-past",
   "production_run": "run-49593843911-1",
   "agent": "agent-hidden-past",
-  "stage": "script_complete",
-  "status": "ok",
-  "timestamp": "2026-12-15T16:56:13.942Z",
+  "stage": "script_approved",
+  "status": "pending",
+  "timestamp": "2026-12-15T16:56:15.766Z",
   "branch": "preview/hidden-past-preah-vihear",
   "commit": "51c7d4879973e27c94d3e2b7d2b30f3760d1323f",
-  "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/49593843911#artifacts"
+  "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/49593843911#artifacts",
+  "note": "not reviewed by the engine critic"
 }
