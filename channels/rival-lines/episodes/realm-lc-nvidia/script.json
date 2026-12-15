@@ -113,7 +113,7 @@
           {
             "type": "clip",
             "shots": [
-              "nbc_nasdaq"
+              "cnbc_lows"
             ],
             "from": "filings"
           }
@@ -130,8 +130,8 @@
       "visual": {
         "type": "clip",
         "shots": [
-          "nbc_probe",
-          "nbc_logo@3"
+          "nbc_logo",
+          "aj_anchor"
         ],
         "tag": {
           "right": 120,
@@ -284,7 +284,7 @@
       "visual": {
         "type": "clip",
         "shots": [
-          "nbc_nasdaq@2",
+          "fox_ticker2@2",
           "cnbc_lows@2",
           "nbc_logo"
         ],
@@ -336,8 +336,8 @@
       "visual": {
         "type": "clip",
         "shots": [
-          "nbc_probe@2",
-          "nbc_sign@3"
+          "nbc_sign@3",
+          "aj_anchor@2"
         ],
         "bigcap": {
           "top": 620,

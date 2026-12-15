@@ -1,43 +1,43 @@
 {
- "note": "A/B on the faces formula with one face (Huang) and the reason/return words.",
+ "note": "A/B on the serif formula: one face (Huang, Commons), headline differs.",
  "variants": [
   {
    "id": "a",
-   "kind": "faces",
-   "left": {
-    "img": "jensen1",
-    "word": "BROKE RULES",
-    "x": -40,
-    "h": 620,
-    "y": 560
-   },
-   "right": {
-    "img": "jensen1",
-    "word": "BACK",
-    "x": -20,
-    "h": 620,
-    "y": 560
-   },
-   "size": 104
+   "kind": "serif",
+   "lines": [
+    "He broke",
+    "the rules."
+   ],
+   "hot": 1,
+   "img": "jensen1",
+   "note": "Back 11 days later",
+   "src": "face",
+   "h": 480,
+   "drop": 0,
+   "x": 420,
+   "arrowX": 120,
+   "arrowY": 330,
+   "noteX": 60,
+   "noteY": 560
   },
   {
    "id": "b",
-   "kind": "faces",
-   "left": {
-    "img": "jensen1",
-    "word": "11 DAYS",
-    "x": -40,
-    "h": 620,
-    "y": 560
-   },
-   "right": {
-    "img": "jensen1",
-    "word": "BACK",
-    "x": -20,
-    "h": 620,
-    "y": 560
-   },
-   "size": 104
+   "kind": "serif",
+   "lines": [
+    "Gone for",
+    "11 days."
+   ],
+   "hot": 1,
+   "img": "jensen1",
+   "note": "Nvidia's own filings",
+   "src": "face",
+   "h": 480,
+   "drop": 0,
+   "x": 420,
+   "arrowX": 120,
+   "arrowY": 330,
+   "noteX": 60,
+   "noteY": 560
   }
  ]
 }
