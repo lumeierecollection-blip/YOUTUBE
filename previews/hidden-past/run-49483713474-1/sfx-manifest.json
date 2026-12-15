@@ -1,0 +1,70 @@
+{
+  "file": "voice-music-sfx.mp3",
+  "base": "voice-and-music.mp3",
+  "count": 7,
+  "events": [
+    {
+      "t_s": 6.213,
+      "file": "whoosh.mp3",
+      "gain": 0.28,
+      "why": "camera move into scene s2",
+      "licence": "CC0 1.0",
+      "author": "Swishes Sound Pack (swish-9)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 10.613,
+      "file": "whoosh.mp3",
+      "gain": 0.28,
+      "why": "camera move into scene s3",
+      "licence": "CC0 1.0",
+      "author": "Swishes Sound Pack (swish-9)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 14.747,
+      "file": "whoosh.mp3",
+      "gain": 0.28,
+      "why": "camera move into scene s4",
+      "licence": "CC0 1.0",
+      "author": "Swishes Sound Pack (swish-9)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 17.147,
+      "file": "whoosh.mp3",
+      "gain": 0.28,
+      "why": "camera move into scene s5",
+      "licence": "CC0 1.0",
+      "author": "Swishes Sound Pack (swish-9)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 18.667,
+      "file": "pop.mp3",
+      "gain": 0.45,
+      "why": "figure lands in scene s5",
+      "licence": "CC0 1.0",
+      "author": "Kenney, Interface Sounds (drop_001)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 24.013,
+      "file": "whoosh.mp3",
+      "gain": 0.28,
+      "why": "camera move into scene s6",
+      "licence": "CC0 1.0",
+      "author": "Swishes Sound Pack (swish-9)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 26.247,
+      "file": "whoosh.mp3",
+      "gain": 0.28,
+      "why": "camera move into scene s7",
+      "licence": "CC0 1.0",
+      "author": "Swishes Sound Pack (swish-9)",
+      "proof": "public/sfx/CREDITS.md"
+    }
+  ]
+}
