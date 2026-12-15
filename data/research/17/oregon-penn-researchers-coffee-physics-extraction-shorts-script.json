@@ -1,0 +1,52 @@
+{
+  "channel_id": "17",
+  "topic_slug": "oregon-penn-researchers-coffee-physics-extraction",
+  "format": "shorts",
+  "hook": "Your morning coffee is weak because your pour height is wrong.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "Your morning coffee is weak because your pour height is wrong.",
+      "visual_cue": "Close up shot of a coffee pour over stream.",
+      "text_overlay": {
+        "text": "Pour height matters"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "On April 1, 2025, researchers at the University of Pennsylvania published a study in Physics of Fluids. How can a simple change in your pouring technique impact the strength of your brew?",
+      "visual_cue": "Graphic showing a coffee grounds container with fluid dynamics overlay.",
+      "text_overlay": {
+        "text": "Physics of Fluids study"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "Except, the University of Pennsylvania researchers found that maximizing pour height is only effective if you maintain laminar flow.",
+      "visual_cue": "Split screen showing laminar flow versus turbulent jet breakup.",
+      "text_overlay": {
+        "text": "Laminar flow is key"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "The study reveals that a stable, unbroken jet prevents jet breakup when it hits the coffee grinds. DongA Science also noted that wetting your beans before grinding further improves the process.",
+      "visual_cue": "Animation showing a steady stream of water hitting coffee grounds.",
+      "text_overlay": {
+        "text": "Optimize your extraction"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Physics World documented this exact process using rotating X-ray tomography.",
+      "visual_cue": "Historical illustration of an X-ray tomography system used for coffee.",
+      "text_overlay": {
+        "text": "X-ray tomography analysis"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://publishing.aip.org/publications/latest-content/coffee-too-weak-try-this",
+    "https://physicsworld.com/a/coffee-with-a-splash-of-physics-how-to-make-the-most-out-of-your-brew"
+  ]
+}
