@@ -1,0 +1,106 @@
+{
+  "topic_slug": "real-betis-atletico-madrid-historic-6-5-thriller",
+  "strongest_angle": "Analyze the wild defensive collapses, fluid attacking structures, and dramatic 100th-minute winner that produced an 11-goal La Liga thriller between Real Betis and Atletico Madrid at the Metropolitano.",
+  "key_facts": [
+    {
+      "fact": "Real Betis defeated Atletico Madrid 6-5 at the Metropolitano in a La Liga match featuring a 100th-minute winner scored by Abde Ezzalzouli.",
+      "source_url": "https://www.beinsports.com/en-us/soccer/la-liga/articles/a-match-for-the-history-books-real-betis-defeat-atl%C3%A9tico-madrid-6-5-2026-12-06",
+      "source_name": "beIN SPORTS",
+      "confidence": "high"
+    },
+    {
+      "fact": "The match featured 11 goals scored by 10 different players, with three separate comebacks during the fixture.",
+      "source_url": "https://www.theguardian.com/football/2026/dec/07/real-betis-atletico-madrid-6-5-la-liga",
+      "source_name": "The Guardian",
+      "confidence": "high"
+    },
+    {
+      "fact": "Atletico Madrid initially took a 2-0 lead after 31 minutes following goals from Marc Pubill and Giuliano Simeone.",
+      "source_url": "https://theanalyst.com/articles/atletico-madrid-vs-real-betis-stats-la-liga-12-2026",
+      "source_name": "Opta Analyst",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Final goals for Real Betis",
+      "value": 6,
+      "unit": "goals",
+      "source_url": "https://www.beinsports.com/en-us/soccer/la-liga/articles/a-match-for-the-history-books-real-betis-defeat-atl%C3%A9tico-madrid-6-5-2026-12-06"
+    },
+    {
+      "label": "Final goals for Atletico Madrid",
+      "value": 5,
+      "unit": "goals",
+      "source_url": "https://www.beinsports.com/en-us/soccer/la-liga/articles/a-match-for-the-history-books-real-betis-defeat-atl%C3%A9tico-madrid-6-5-2026-12-06"
+    },
+    {
+      "label": "Total match goals",
+      "value": 11,
+      "unit": "goals",
+      "source_url": "https://www.beinsports.com/en-us/soccer/la-liga/articles/a-match-for-the-history-books-real-betis-defeat-atl%C3%A9tico-madrid-6-5-2026-12-06"
+    },
+    {
+      "label": "Total goalscorers",
+      "value": 10,
+      "unit": "players",
+      "source_url": "https://www.theguardian.com/football/2026/dec/07/real-betis-atletico-madrid-6-5-la-liga"
+    },
+    {
+      "label": "Minute of the winning goal",
+      "value": 100,
+      "unit": "minute",
+      "source_url": "https://www.beinsports.com/en-us/soccer/la-liga/articles/a-match-for-the-history-books-real-betis-defeat-atl%C3%A9tico-madrid-6-5-2026-12-06"
+    },
+    {
+      "label": "Minute of the first goal by Marc Pubill",
+      "value": 6,
+      "unit": "minute",
+      "source_url": "https://www.bbc.com/sport/football/live/c6reg3nn87pwt"
+    },
+    {
+      "label": "Minute of Atletico Madrid's second opening goal",
+      "value": 31,
+      "unit": "minute",
+      "source_url": "https://theanalyst.com/articles/atletico-madrid-vs-real-betis-stats-la-liga-12-2026"
+    }
+  ],
+  "quotes": [
+    {
+      "text": "11 goals, 10 scorers, three comebacks and a 99th-minute winner, this was the most absurd end to the most absurd evening anyone ever experienced",
+      "speaker": "Sid Lowe",
+      "source_name": "The Guardian",
+      "source_url": "https://www.theguardian.com/football/2026/dec/07/real-betis-atletico-madrid-6-5-la-liga"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "Real Betis",
+      "kind": "organization"
+    },
+    {
+      "name": "Atlético Madrid",
+      "kind": "organization"
+    },
+    {
+      "name": "Abde Ezzalzouli",
+      "kind": "person"
+    },
+    {
+      "name": "Marc Pubill",
+      "kind": "person"
+    },
+    {
+      "name": "Giuliano Simeone",
+      "kind": "person"
+    },
+    {
+      "name": "Metropolitano",
+      "kind": "place"
+    },
+    {
+      "name": "La Liga",
+      "kind": "organization"
+    }
+  ]
+}

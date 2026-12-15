@@ -1,0 +1,47 @@
+{
+  "channel_id": "4",
+  "topic_slug": "real-betis-atletico-madrid-historic-6-5-thriller",
+  "format": "shorts",
+  "hook": "Real Betis and Atletico Madrid just played an 11-goal La Liga thriller that ignored defense.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "Real Betis and Atletico Madrid just played an 11-goal La Liga thriller that ignored defense.",
+      "text_overlay": {
+        "text": "11 Goals, 10 Scorers"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "At the Metropolitano, Atlético Madrid surged to a 2-0 lead by the 31st minute.",
+      "text_overlay": {
+        "text": "Atlético 2-0 Real Betis"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "However, the match featured three separate comebacks as 10 different players scored at the Metropolitano.",
+      "text_overlay": {
+        "text": "3 Separate Comebacks"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Real Betis overcame their 2-0 deficit to stun Atletico Madrid with a 6-5 final score. Marc Pubill and Giuliano Simeone were among the 10 players who scored in this clash.",
+      "text_overlay": {
+        "text": "Real Betis 6-5 Atlético"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Abde Ezzalzouli scored a 100th-minute winner to finish this 6-5 La Liga thriller.",
+      "text_overlay": {
+        "text": "100th Minute Winner"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.beinsports.com/en-us/soccer/la-liga/articles/a-match-for-the-history-books-real-betis-defeat-atl%C3%A9tico-madrid-6-5-2026-12-06",
+    "https://www.theguardian.com/football/2026/dec/07/real-betis-atletico-madrid-6-5-la-liga"
+  ]
+}
