@@ -1,0 +1,48 @@
+{
+ "id": "53",
+ "note": "Tool explainer in the InsiderForce lane (free tools and repos for coding agents; REFERENCE-TOPICS-2026-12-14.md). Every fact is from HyperFrames' own README and the GitHub API record, both fetched 2026-12-15 and stored in this repo. Nothing here was tested by us beyond installing it; the video says what the project says it does. Its paid features (Studio Pro, cloud render, reverse) are not mentioned.",
+ "sources": [
+  {
+   "url": "https://github.com/heygen-com/hyperframes",
+   "fetched": true,
+   "note": "README stored as data/ai-tested/tests/raw/hyperframes-README.md"
+  },
+  {
+   "url": "https://api.github.com/repos/heygen-com/hyperframes",
+   "fetched": true,
+   "note": "API record stored as data/ai-tested/tests/raw/hyperframes-repo.json"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "claim": "HyperFrames is an AI video editor that edits your own footage, used from Claude Code.",
+   "verbatim_support": "API description: Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
+   "url": "data/ai-tested/tests/raw/hyperframes-repo.json"
+  },
+  {
+   "id": "f2",
+   "claim": "It is free and open source, from HeyGen, with over a hundred thousand GitHub stars.",
+   "verbatim_support": "stargazers_count 105395; license.spdx_id Apache-2.0; owner heygen-com; README: 'a free, open-source framework (Apache 2.0)', 'By HeyGen'",
+   "url": "data/ai-tested/tests/raw/hyperframes-repo.json"
+  },
+  {
+   "id": "f3",
+   "claim": "You write HTML and it renders an MP4, the same every time.",
+   "verbatim_support": "Write HTML. Render video. ... turning HTML, CSS, JavaScript, media and seekable animations into deterministic MP4 videos.",
+   "url": "data/ai-tested/tests/raw/hyperframes-README.md"
+  },
+  {
+   "id": "f4",
+   "claim": "It makes captions, charts and map animations.",
+   "verbatim_support": "Social videos with kinetic captions, overlays, and music ... Data visualizations, chart races, and map animations",
+   "url": "data/ai-tested/tests/raw/hyperframes-README.md"
+  },
+  {
+   "id": "f5",
+   "claim": "One command gives a coding agent the skills; it works with Claude Code, Codex and Cursor.",
+   "verbatim_support": "npx skills add heygen-com/hyperframes ... Claude Code, Codex, Cursor, Gemini CLI and other agents",
+   "url": "data/ai-tested/tests/raw/hyperframes-README.md"
+  }
+ ]
+}

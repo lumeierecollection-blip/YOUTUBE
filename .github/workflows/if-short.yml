@@ -4,7 +4,7 @@ name: IF-style Short (single video)
 # feature branch, so a push to this branch touching the IF files runs it.
 on:
   push:
-    branches: [render/short-26-rewrite, claude/ait-pushback-shorts, claude/ait-magpie]
+    branches: [render/short-26-rewrite, claude/ait-pushback-shorts, claude/ait-magpie, claude/ait-hyperframes]
     paths:
       - '.github/workflows/if-short.yml'
       - 'data/ai-tested/shorts-v5/if/**'
@@ -28,7 +28,7 @@ jobs:
         shell: bash
     env:
       V5: data/ai-tested/shorts-v5
-      IF_IDS: ${{ github.ref_name == 'claude/ait-magpie' && '52' || (github.ref_name == 'claude/ait-pushback-shorts' && '50 51' || '43') }}
+      IF_IDS: ${{ github.ref_name == 'claude/ait-hyperframes' && '53' || github.ref_name == 'claude/ait-magpie' && '52' || (github.ref_name == 'claude/ait-pushback-shorts' && '50 51' || '43') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
