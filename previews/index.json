@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-15T11:40:33.502Z",
+  "rebuilt_at": "2026-12-15T11:47:46.215Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -118,21 +118,21 @@
     {
       "key": "hidden-past",
       "agent": "agent-hidden-past",
-      "stage": "failed",
-      "status": "failed",
-      "at": "2026-12-15T11:40:32.726Z",
+      "stage": "started",
+      "status": "running",
+      "at": "2026-12-15T11:47:02.617Z",
       "branch": "preview/hidden-past-six-places",
-      "commit": "b08a737b",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/49529349199#artifacts)",
+      "commit": "557125a1",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/49532473985#artifacts)",
       "sheet": "",
       "scenes": "",
       "voice": "",
       "script": "",
-      "plan": "[scene-plan.json](hidden-past/run-49529349199-1/scene-plan.json)",
+      "plan": "",
       "qa": "",
-      "blocker": "node render-channel-composition.mjs /home/runner/work/YOUTUBE/YOUTUBE/output/previews/hidden-past/run-49529349199-1/preview.mp4.job.json failed (exit 1)",
+      "blocker": "",
       "lastOk": "2026-12-15T09:33:38.430Z",
-      "run": "run-49529349199-1"
+      "run": "run-49532473985-1"
     },
     {
       "key": "red-space-facts",
