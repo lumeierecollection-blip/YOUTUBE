@@ -1,0 +1,866 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "objective": "Kleinwalsertal filled red in its ring of mountains, Oberstdorf and the route out drawn to the north",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          10.218451365,
+          47.374637785
+        ],
+        "z": 12.1
+      },
+      "tag": "No road to the rest of Austria",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "mittelberg",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.5,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "line",
+          "geo": "kleinwalsertalRoute",
+          "color": "#FFD23F",
+          "width": 7,
+          "d": 2.6,
+          "t": 0.6,
+          "arrow": true
+        },
+        {
+          "k": "label",
+          "at": [
+            10.153569399999999,
+            47.3326089
+          ],
+          "text": "Kleinwalsertal (Austria)",
+          "kind": "zone",
+          "dy": -40,
+          "t": 0.4
+        },
+        {
+          "k": "label",
+          "at": [
+            10.28333333,
+            47.41666667
+          ],
+          "text": "Oberstdorf (Germany)",
+          "kind": "place",
+          "dy": -36,
+          "t": 1.6
+        }
+      ],
+      "from": 0,
+      "to": 144,
+      "start_s": 0,
+      "end_s": 4.8
+    },
+    {
+      "id": "s2",
+      "kind": "route",
+      "objective": "Pull out along the full computed road to Oberstdorf",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          10.218451365,
+          47.374637785
+        ],
+        "z": 11.6
+      },
+      "tag": "The only road out runs through Germany",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "mittelberg",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "line",
+          "geo": "kleinwalsertalRoute",
+          "color": "#FFD23F",
+          "width": 7,
+          "d": 2.4,
+          "t": 0.3,
+          "arrow": true
+        },
+        {
+          "k": "label",
+          "at": [
+            10.243324999999999,
+            47.386372
+          ],
+          "text": "Germany",
+          "kind": "country",
+          "t": 0.9
+        },
+        {
+          "k": "label",
+          "at": [
+            10.18694444,
+            47.35805556
+          ],
+          "text": "Riezlern",
+          "kind": "place",
+          "dy": 30,
+          "t": 1.3
+        }
+      ],
+      "from": 144,
+      "to": 227,
+      "start_s": 4.8,
+      "end_s": 7.566666666666666
+    },
+    {
+      "id": "s3",
+      "kind": "history",
+      "objective": "The valley with the 1891-1995 customs union as a figure; terrain and the valley's edge still visible",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          10.15555556,
+          47.32277778
+        ],
+        "z": 12
+      },
+      "tag": "1891-1995: customs union with Germany",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "mittelberg",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.1
+        }
+      ],
+      "stat": {
+        "color": "#E5484D",
+        "t": 0.5,
+        "rows": [
+          {
+            "value": "1891-1995",
+            "label": "customs union with Germany; paid in German Mark"
+          }
+        ],
+        "source": "Source: Wikipedia, Kleinwalsertal"
+      },
+      "from": 227,
+      "to": 332,
+      "start_s": 7.566666666666666,
+      "end_s": 11.066666666666666
+    },
+    {
+      "id": "s4",
+      "kind": "post",
+      "objective": "Panned north towards Riezlern, with the postcode and phone-code label",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          10.17125,
+          47.340416669999996
+        ],
+        "z": 12.1
+      },
+      "tag": "German postcode kept; phone code dropped 2003",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "mittelberg",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.35,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            10.18694444,
+            47.35805556
+          ],
+          "text": "German postcode still used",
+          "kind": "zone",
+          "dy": -40,
+          "t": 0.5
+        }
+      ],
+      "from": 332,
+      "to": 398,
+      "start_s": 11.066666666666666,
+      "end_s": 13.266666666666667
+    },
+    {
+      "id": "s5",
+      "kind": "tax",
+      "objective": "The whole valley from its centre, with the VAT and hidden-money figure",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          10.153569399999999,
+          47.3326089
+        ],
+        "z": 11.9
+      },
+      "tag": "€6bn in hidden German money",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "mittelberg",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.35,
+          "keep": true,
+          "t": 0.1
+        }
+      ],
+      "stat": {
+        "color": "#E5484D",
+        "t": 0.4,
+        "rows": [
+          {
+            "value": "19%",
+            "label": "VAT, Germany's rate, not Austria's 20%"
+          },
+          {
+            "value": "€6 BILLION",
+            "label": "estimated hidden German money"
+          }
+        ],
+        "source": "Source: Wikipedia, Kleinwalsertal"
+      },
+      "from": 398,
+      "to": 643,
+      "start_s": 13.266666666666667,
+      "end_s": 21.433333333333334
+    },
+    {
+      "id": "s6",
+      "kind": "police",
+      "objective": "Panned south over Mittelberg, with the police-helicopter label",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          10.15555556,
+          47.32277778
+        ],
+        "z": 12
+      },
+      "tag": "Arrested Germans are flown out",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "mittelberg",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            10.15555556,
+            47.32277778
+          ],
+          "text": "Police fly suspects out by helicopter",
+          "kind": "zone",
+          "dy": -50,
+          "t": 0.5
+        }
+      ],
+      "from": 643,
+      "to": 751,
+      "start_s": 21.433333333333334,
+      "end_s": 25.033333333333335
+    },
+    {
+      "id": "s7",
+      "kind": "services",
+      "objective": "The valley from Riezlern's side, with the ambulance-service label",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          10.18694444,
+          47.35805556
+        ],
+        "z": 12
+      },
+      "tag": "Ambulances: Bavarian Red Cross",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "mittelberg",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.35,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            10.18694444,
+            47.35805556
+          ],
+          "text": "Ambulance service: Bavarian Red Cross",
+          "kind": "zone",
+          "dy": -40,
+          "t": 0.5
+        }
+      ],
+      "from": 751,
+      "to": 862,
+      "start_s": 25.033333333333335,
+      "end_s": 28.733333333333334
+    },
+    {
+      "id": "s8",
+      "kind": "close",
+      "objective": "Pull back over the whole valley between Germany and Austria, then the question",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          10.218451365,
+          47.374637785
+        ],
+        "z": 11.3
+      },
+      "tag": "Is this really Austria?",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "mittelberg",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.45,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            10.30333333,
+            47.426666669999996
+          ],
+          "text": "Germany",
+          "kind": "country",
+          "t": 0.6
+        },
+        {
+          "k": "label",
+          "at": [
+            10.105555559999999,
+            47.28277778
+          ],
+          "text": "Austria",
+          "kind": "country",
+          "t": 0.8
+        }
+      ],
+      "from": 862,
+      "to": 985,
+      "start_s": 28.733333333333334,
+      "end_s": 32.833333333333336
+    }
+  ],
+  "captions": [
+    {
+      "text": "This Austrian valley has no",
+      "from": 0,
+      "to": 65,
+      "words": [
+        {
+          "text": "This",
+          "from": 0
+        },
+        {
+          "text": "Austrian",
+          "from": 16
+        },
+        {
+          "text": "valley",
+          "from": 27
+        },
+        {
+          "text": "has",
+          "from": 43
+        },
+        {
+          "text": "no",
+          "from": 54
+        }
+      ]
+    },
+    {
+      "text": "road to the rest of",
+      "from": 65,
+      "to": 97,
+      "words": [
+        {
+          "text": "road",
+          "from": 65
+        },
+        {
+          "text": "to",
+          "from": 77
+        },
+        {
+          "text": "the",
+          "from": 84
+        },
+        {
+          "text": "rest",
+          "from": 86
+        },
+        {
+          "text": "of",
+          "from": 91
+        }
+      ]
+    },
+    {
+      "text": "Austria at all",
+      "from": 97,
+      "to": 130,
+      "words": [
+        {
+          "text": "Austria",
+          "from": 97
+        },
+        {
+          "text": "at",
+          "from": 108
+        },
+        {
+          "text": "all",
+          "from": 118
+        }
+      ]
+    },
+    {
+      "text": "Its only road runs north",
+      "from": 144,
+      "to": 188,
+      "words": [
+        {
+          "text": "Its",
+          "from": 144
+        },
+        {
+          "text": "only",
+          "from": 146
+        },
+        {
+          "text": "road",
+          "from": 155
+        },
+        {
+          "text": "runs",
+          "from": 168
+        },
+        {
+          "text": "north",
+          "from": 175
+        }
+      ]
+    },
+    {
+      "text": "into Germany",
+      "from": 188,
+      "to": 215,
+      "words": [
+        {
+          "text": "into",
+          "from": 188
+        },
+        {
+          "text": "Germany",
+          "from": 196
+        }
+      ]
+    },
+    {
+      "text": "Until 1995",
+      "from": 227,
+      "to": 256,
+      "words": [
+        {
+          "text": "Until",
+          "from": 227
+        },
+        {
+          "text": "1995",
+          "from": 233
+        }
+      ]
+    },
+    {
+      "text": "it even used the German",
+      "from": 277,
+      "to": 303,
+      "words": [
+        {
+          "text": "it",
+          "from": 277
+        },
+        {
+          "text": "even",
+          "from": 280
+        },
+        {
+          "text": "used",
+          "from": 283
+        },
+        {
+          "text": "the",
+          "from": 290
+        },
+        {
+          "text": "German",
+          "from": 295
+        }
+      ]
+    },
+    {
+      "text": "Mark",
+      "from": 303,
+      "to": 317,
+      "words": [
+        {
+          "text": "Mark",
+          "from": 303
+        }
+      ]
+    },
+    {
+      "text": "It still has a German",
+      "from": 332,
+      "to": 363,
+      "words": [
+        {
+          "text": "It",
+          "from": 332
+        },
+        {
+          "text": "still",
+          "from": 335
+        },
+        {
+          "text": "has",
+          "from": 343
+        },
+        {
+          "text": "a",
+          "from": 352
+        },
+        {
+          "text": "German",
+          "from": 356
+        }
+      ]
+    },
+    {
+      "text": "postcode",
+      "from": 363,
+      "to": 386,
+      "words": [
+        {
+          "text": "postcode",
+          "from": 363
+        }
+      ]
+    },
+    {
+      "text": "Its sales tax matches Germany's",
+      "from": 398,
+      "to": 452,
+      "words": [
+        {
+          "text": "Its",
+          "from": 398
+        },
+        {
+          "text": "sales",
+          "from": 400
+        },
+        {
+          "text": "tax",
+          "from": 408
+        },
+        {
+          "text": "matches",
+          "from": 417
+        },
+        {
+          "text": "Germany's",
+          "from": 430
+        }
+      ]
+    },
+    {
+      "text": "rate not Austria's",
+      "from": 452,
+      "to": 492,
+      "words": [
+        {
+          "text": "rate",
+          "from": 452
+        },
+        {
+          "text": "not",
+          "from": 462
+        },
+        {
+          "text": "Austria's",
+          "from": 468
+        }
+      ]
+    },
+    {
+      "text": "and an estimated six billion",
+      "from": 503,
+      "to": 549,
+      "words": [
+        {
+          "text": "and",
+          "from": 503
+        },
+        {
+          "text": "an",
+          "from": 503
+        },
+        {
+          "text": "estimated",
+          "from": 505
+        },
+        {
+          "text": "six",
+          "from": 515
+        },
+        {
+          "text": "billion",
+          "from": 534
+        }
+      ]
+    },
+    {
+      "text": "euros of German money has",
+      "from": 549,
+      "to": 595,
+      "words": [
+        {
+          "text": "euros",
+          "from": 549
+        },
+        {
+          "text": "of",
+          "from": 561
+        },
+        {
+          "text": "German",
+          "from": 568
+        },
+        {
+          "text": "money",
+          "from": 575
+        },
+        {
+          "text": "has",
+          "from": 585
+        }
+      ]
+    },
+    {
+      "text": "been hidden here",
+      "from": 595,
+      "to": 624,
+      "words": [
+        {
+          "text": "been",
+          "from": 595
+        },
+        {
+          "text": "hidden",
+          "from": 599
+        },
+        {
+          "text": "here",
+          "from": 608
+        }
+      ]
+    },
+    {
+      "text": "Police fly arrested Germans out",
+      "from": 643,
+      "to": 691,
+      "words": [
+        {
+          "text": "Police",
+          "from": 643
+        },
+        {
+          "text": "fly",
+          "from": 644
+        },
+        {
+          "text": "arrested",
+          "from": 656
+        },
+        {
+          "text": "Germans",
+          "from": 666
+        },
+        {
+          "text": "out",
+          "from": 681
+        }
+      ]
+    },
+    {
+      "text": "by helicopter instead",
+      "from": 691,
+      "to": 727,
+      "words": [
+        {
+          "text": "by",
+          "from": 691
+        },
+        {
+          "text": "helicopter",
+          "from": 697
+        },
+        {
+          "text": "instead",
+          "from": 709
+        }
+      ]
+    },
+    {
+      "text": "Even the ambulances here are",
+      "from": 751,
+      "to": 797,
+      "words": [
+        {
+          "text": "Even",
+          "from": 751
+        },
+        {
+          "text": "the",
+          "from": 758
+        },
+        {
+          "text": "ambulances",
+          "from": 762
+        },
+        {
+          "text": "here",
+          "from": 784
+        },
+        {
+          "text": "are",
+          "from": 791
+        }
+      ]
+    },
+    {
+      "text": "German run by the Bavarian",
+      "from": 797,
+      "to": 845,
+      "words": [
+        {
+          "text": "German",
+          "from": 797
+        },
+        {
+          "text": "run",
+          "from": 815
+        },
+        {
+          "text": "by",
+          "from": 821
+        },
+        {
+          "text": "the",
+          "from": 826
+        },
+        {
+          "text": "Bavarian",
+          "from": 829
+        }
+      ]
+    },
+    {
+      "text": "Red Cross",
+      "from": 845,
+      "to": 862,
+      "words": [
+        {
+          "text": "Red",
+          "from": 845
+        },
+        {
+          "text": "Cross",
+          "from": 852
+        }
+      ]
+    },
+    {
+      "text": "So which country is this",
+      "from": 862,
+      "to": 917,
+      "words": [
+        {
+          "text": "So",
+          "from": 862
+        },
+        {
+          "text": "which",
+          "from": 886
+        },
+        {
+          "text": "country",
+          "from": 895
+        },
+        {
+          "text": "is",
+          "from": 905
+        },
+        {
+          "text": "this",
+          "from": 914
+        }
+      ]
+    },
+    {
+      "text": "valley really in",
+      "from": 917,
+      "to": 956,
+      "words": [
+        {
+          "text": "valley",
+          "from": 917
+        },
+        {
+          "text": "really",
+          "from": 928
+        },
+        {
+          "text": "in",
+          "from": 941
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 985,
+  "duration_s": 32.833333333333336
+}
