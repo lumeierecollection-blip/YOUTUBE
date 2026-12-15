@@ -16,6 +16,27 @@ function camOf(c, row = 700) {
   return { center: [c.at[0], c.at[1] - ((960 - row) * mpp) / 111320], zoom: c.z, pitch: c.pitch || 0, bearing: c.bearing || 0 };
 }
 
+// RealLifeLore caption (measured on dF_f92aW2TI, OSa4wP0hJRI, eAR4yrcLxbE): one or two words at a time, centred in the lower middle, heavy rounded
+// white type with a thick dark outline, switching with the voice every 0.2-0.4 s, each chunk popping in over 3 frames. Nunito 700 stands in for
+// their heavier face (the font loader has no 800/900 cut).
+function RllCap({ captions, pal }) {
+  const f = useCurrentFrame(), c = captions.find((x) => f >= x.from && f < x.to);
+  if (!c) return null;
+  const words = c.words || [{ text: c.text, from: c.from }];
+  const chunks = [];
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i], prev = chunks.at(-1);
+    // pair a short word with the next one, as the reference does ("of the", "Iran, and")
+    if (prev && prev.n === 1 && String(prev.text).length <= 4 && !/[.,?!]$/.test(prev.text)) { prev.text += " " + w.text; prev.n = 2; }
+    else chunks.push({ text: w.text, from: w.from, n: 1 });
+  }
+  const cur = [...chunks].reverse().find((k) => f >= k.from) || chunks[0];
+  const sc = interpolate(f, [cur.from, cur.from + 3], [0.86, 1], clampOpt);
+  return (
+    <div style={{ position: "absolute", left: 40, top: 1300, width: 1000, textAlign: "center", fontFamily: '"Nunito", sans-serif', fontWeight: 700, fontSize: 104, lineHeight: 1, color: pal.caption, WebkitTextStroke: `16px ${pal.captionStroke}`, paintOrder: "stroke fill", textShadow: "0 6px 18px rgba(0,0,0,0.55)", transform: `scale(${sc})` }}>{cur.text}</div>
+  );
+}
+
 function Cap({ captions }) {
   const f = useCurrentFrame(), c = captions.find((x) => f >= x.from && f < x.to);
   if (!c) return null;
@@ -38,12 +59,14 @@ function Tag({ text, from, to }) {
   );
 }
 
-function Stat({ stat, from, to }) {
-  const f = useCurrentFrame(), a = Math.min(interpolate(f, [from, from + 10], [0, 1], clampOpt), interpolate(f, [to - 8, to], [1, 0], clampOpt));
+function Stat({ stat, from, to, pop }) {
+  const f = useCurrentFrame(), a = pop ? Math.min(interpolate(f, [from, from + 1], [0, 1], clampOpt), interpolate(f, [to - 6, to], [1, 0], clampOpt)) : Math.min(interpolate(f, [from, from + 10], [0, 1], clampOpt), interpolate(f, [to - 8, to], [1, 0], clampOpt));
   if (a <= 0) return null;
+  // pop: the RealLifeLore entrance (scale from nothing over 3 frames, small overshoot, settled by frame 5)
+  const sc = pop ? interpolate(f, [from, from + 3, from + 5], [0, 1.06, 1], clampOpt) : 1;
   const grow = interpolate(f, [from + 6, from + 40], [0, 1], clampOpt);
   return (
-    <div style={{ position: "absolute", left: 60, top: 1010, width: 960, opacity: a, background: "rgba(10,12,16,0.9)", borderRadius: 4, padding: "22px 30px 20px", fontFamily: COND, color: "#fff" }}>
+    <div style={{ position: "absolute", left: 60, top: 1010, width: 960, opacity: a, transform: `scale(${sc})`, background: "rgba(10,12,16,0.9)", borderRadius: 4, padding: "22px 30px 20px", fontFamily: COND, color: "#fff" }}>
       {stat.rows.map((r, i) => (
         <div key={i} style={{ marginBottom: i < stat.rows.length - 1 ? 18 : 0 }}>
           <div style={{ display: "flex", alignItems: "baseline", gap: 18 }}>
@@ -109,28 +132,58 @@ function ScaleBar({ views, pal }) {
   );
 }
 
+// The RealLifeLore frame: black band with the channel mark on top, the map in the middle with black fades into the top and bottom, no inset, scale bar,
+// headline banner or progress bar (the reference has none). Used whenever palette.rll is present.
+function RllFrame({ pal, sourceTag }) {
+  return (
+    <>
+      <AbsoluteFill style={{ background: `linear-gradient(to bottom, ${pal.band} 0px, ${pal.band} 190px, rgba(0,0,0,0) 420px, rgba(0,0,0,0) 1380px, ${pal.band} 1700px)`, pointerEvents: "none" }} />
+      <div style={{ position: "absolute", left: 56, top: 92, display: "flex", alignItems: "center", gap: 16, fontFamily: COND, fontWeight: 700, fontSize: 40, letterSpacing: "0.04em", color: pal.markText }}>
+        <div style={{ width: 44, height: 44, background: pal.mark, clipPath: "polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%)" }} />HIDDEN PAST
+      </div>
+      {sourceTag && <div style={{ position: "absolute", left: 60, top: 1790, width: 960, lineHeight: 1.25, fontFamily: '"Inter", sans-serif', fontSize: 20, color: "rgba(255,255,255,0.55)" }}>{sourceTag}</div>}
+    </>
+  );
+}
+
 export function HiddenPastSatShort({ durationInFrames, scenes, captions, geo, credit, sourceTag, locator, palette }) {
   const f = useCurrentFrame();
   if (!scenes.length) return null;
+  const rll = palette && palette.rll;
   const first = camOf(scenes[0].cam), views = [{ f: 0, ...first, zoom: first.zoom - 0.7 }, ...scenes.map((s) => ({ f: Math.round((s.from + s.to) / 2), ...camOf(s.cam) })), { f: durationInFrames, ...camOf(scenes.at(-1).cam) }];
+  // a country label gets its flag badge when the locator data holds that country's flag (data/geo/phase-b/hp-locator.json)
+  const flagOf = (name) => { if (!locator || !locator.flagData) return undefined; const k = Object.keys(locator.flagData).find((n) => n.toLowerCase() === String(name).toLowerCase()); return k ? locator.flagData[k] : undefined; };
   const fills = [], lines = [], points = [], labels = [];
   scenes.forEach((s, si) => (s.overlays || []).forEach((o, oi) => {
     const id = `s${si}o${oi}`, from = s.from + Math.round((o.t ?? 0.25) * FPS), to = o.keep ? undefined : s.to + 8;
-    if (o.k === "fill") fills.push({ id, data: geo[o.geo], color: o.color, opacity: o.opacity ?? 0.5, outline: o.outline, outlineWidth: o.outlineWidth, from, dur: 16, to });
+    // RealLifeLore fills are flat and saturated (about 80 % opaque) with a white edge
+    if (o.k === "fill") fills.push({ id, data: geo[o.geo], color: o.color, opacity: rll ? Math.max(o.opacity ?? 0.5, 0.8) : o.opacity ?? 0.5, outline: rll ? o.outline || rll.chipText : o.outline, outlineWidth: rll ? Math.max(o.outlineWidth || 0, 4) : o.outlineWidth, from, dur: rll ? 8 : 16, to });
     if (o.k === "line") lines.push({ id, coords: o.geo ? geo[o.geo] : o.coords, color: o.color, width: o.width || 7, dash: o.dash, arrow: o.arrow, from, to, dur: Math.round((o.d ?? 1.2) * FPS) });
     if (o.k === "point") points.push({ id, at: o.at, color: o.color, r: o.r || 10, pulse: o.pulse, from });
-    if (o.k === "label") labels.push({ at: o.at, text: o.text, kind: o.kind || "place", from, to, dx: o.dx, dy: o.dy });
+    if (o.k === "label") labels.push({ at: o.at, text: o.text, kind: o.kind || "place", from, to, dx: o.dx, dy: o.dy, flag: rll && (o.kind || "place") === "country" ? flagOf(o.text) : undefined });
   }));
   return (
     <AbsoluteFill style={{ background: "#06090f" }}>
       <style>{FONT_FACES}</style>
-      <GeoMap views={views} base="s2" terrain={0} hillshade={false} grade={{ saturation: -0.1, contrast: 0.12, brightnessMax: 0.95 }} fills={fills} lines={lines} points={points} labels={labels} credit={credit} vignette={0.45} />
-      {scenes.map((s, i) => (<React.Fragment key={i}>{s.tag && <Tag text={s.tag} from={s.from + 4} to={s.to + 4} />}{s.stat && <Stat stat={s.stat} from={s.from + Math.round((s.stat.t ?? 0.4) * FPS)} to={s.to} />}</React.Fragment>))}
-      {locator && <Locator loc={locator} pal={palette.locator} views={views} from={6} to={durationInFrames - 6} />}
-      {locator && <ScaleBar views={views} pal={palette.locator} />}
-      {sourceTag && <div style={{ position: "absolute", left: 60, top: 1668, width: 960, lineHeight: 1.25, fontFamily: '"Inter", sans-serif', fontSize: 24, color: "rgba(255,255,255,0.8)", textShadow: "0 1px 4px #000" }}>{sourceTag}</div>}
-      <Cap captions={captions} />
-      <div style={{ position: "absolute", left: 36, top: 1884, width: 1008 * (f / durationInFrames), height: 8, background: "#fff", opacity: 0.85 }} />
+      {rll ? (
+        <>
+          <GeoMap views={views} base="s2" terrain={0} hillshade={false} grade={{ saturation: 0.15, contrast: 0.18, brightnessMax: 1 }} fills={fills} lines={lines} points={points} labels={labels} credit={credit} vignette={0.2}
+            theme={{ rll: true, label: rll.chipText, labelBg: rll.chipBg, zone: palette.overlay.zone, font: COND, flagRim: rll.flagRim, flagSize: 96, rllKinds: { country: { fontSize: 40, letterSpacing: "0.1em", padding: "9px 18px 8px" }, place: { fontSize: 32, letterSpacing: "0.08em", padding: "7px 14px 6px" } } }} />
+          {scenes.map((s, i) => s.stat && <Stat key={i} stat={s.stat} from={s.from + Math.round((s.stat.t ?? 0.4) * FPS)} to={s.to} pop />)}
+          <RllFrame pal={rll} sourceTag={sourceTag} />
+          <RllCap captions={captions} pal={rll} />
+        </>
+      ) : (
+        <>
+          <GeoMap views={views} base="s2" terrain={0} hillshade={false} grade={{ saturation: -0.1, contrast: 0.12, brightnessMax: 0.95 }} fills={fills} lines={lines} points={points} labels={labels} credit={credit} vignette={0.45} />
+          {scenes.map((s, i) => (<React.Fragment key={i}>{s.tag && <Tag text={s.tag} from={s.from + 4} to={s.to + 4} />}{s.stat && <Stat stat={s.stat} from={s.from + Math.round((s.stat.t ?? 0.4) * FPS)} to={s.to} />}</React.Fragment>))}
+          {locator && <Locator loc={locator} pal={palette.locator} views={views} from={6} to={durationInFrames - 6} />}
+          {locator && <ScaleBar views={views} pal={palette.locator} />}
+          {sourceTag && <div style={{ position: "absolute", left: 60, top: 1668, width: 960, lineHeight: 1.25, fontFamily: '"Inter", sans-serif', fontSize: 24, color: "rgba(255,255,255,0.8)", textShadow: "0 1px 4px #000" }}>{sourceTag}</div>}
+          <Cap captions={captions} />
+          <div style={{ position: "absolute", left: 36, top: 1884, width: 1008 * (f / durationInFrames), height: 8, background: "#fff", opacity: 0.85 }} />
+        </>
+      )}
     </AbsoluteFill>
   );
 }

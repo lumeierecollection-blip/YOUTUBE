@@ -74,7 +74,8 @@ export function GeoMap({ views, base = "s2", terrain = 1.4, hillshade = true, gr
       }
       for (const l of lines) {
         m.addSource(`l-${l.id}`, { type: "geojson", data: lineFeature(l.coords, 0) });
-        if (l.casing !== false) m.addLayer({ id: `lc-${l.id}`, type: "line", source: `l-${l.id}`, layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "rgba(0,0,0,0.55)", "line-width": (l.width || 6) + 5, "line-blur": 3 } });
+        // theme.rll (RealLifeLore Shorts, measured in reverse-engineering/ref-motion): the casing is a glow in the line's own colour, not a dark edge
+        if (l.casing !== false) m.addLayer({ id: `lc-${l.id}`, type: "line", source: `l-${l.id}`, layout: { "line-cap": "round", "line-join": "round" }, paint: t.rll ? { "line-color": l.color, "line-width": (l.width || 6) * 3, "line-blur": (l.width || 6) * 1.6, "line-opacity": 0.55 } : { "line-color": "rgba(0,0,0,0.55)", "line-width": (l.width || 6) + 5, "line-blur": 3 } });
         m.addLayer({ id: `l-${l.id}`, type: "line", source: `l-${l.id}`, layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": l.color, "line-width": l.width || 6, ...(l.dash ? { "line-dasharray": l.dash } : {}) } });
       }
       settled(m, () => { setMap(m); continueRender(boot); });
@@ -122,7 +123,25 @@ export function GeoMap({ views, base = "s2", terrain = 1.4, hillshade = true, gr
           {p.pulse && <div style={{ position: "absolute", left: -r * (1 + pulse * 3), top: -r * (1 + pulse * 3), width: r * 2 * (1 + pulse * 3), height: r * 2 * (1 + pulse * 3), borderRadius: "50%", border: `3px solid ${p.color || t.zone}`, opacity: 1 - pulse }} />}
           <div style={{ position: "absolute", left: -r, top: -r, width: r * 2, height: r * 2, borderRadius: "50%", background: p.color || t.zone, border: "3px solid #fff", boxShadow: "0 0 10px rgba(0,0,0,0.7)" }} />
         </div>); })}
-      {proj.frame === frame && labels.map((l, i) => { const a = fade(frame, l.from, 10, l.to), [x, y] = proj.pts[i], k = kinds[l.kind || "country"]; return a > 0 && (
+      {t.rll && proj.frame === frame && labels.map((l, i) => {
+        // RealLifeLore entrance, read from consecutive frames of dF_f92aW2TI: a chip or badge scales in from nothing over 4 frames with a small overshoot;
+        // a flag badge first shows as a plain white hexagon for 2 frames, then the flag scales in. Exit: 6-frame fade.
+        const [x, y] = proj.pts[i], k = { ...kinds[l.kind || "country"], ...(t.rllKinds || {})[l.kind || "country"] }, s0 = l.from || 0;
+        const out = l.to != null ? interpolate(frame, [l.to - 6, l.to], [1, 0], clampOpt) : 1;
+        const pop = (at) => interpolate(frame, [at, at + 3, at + 5], [0, 1.08, 1], clampOpt);
+        const flagAt = s0 + 2, sc = pop(l.flag ? s0 + 3 : s0) * out;
+        if (out <= 0 || frame < s0) return null;
+        const hex = "polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0% 50%)", hw = t.flagSize || 92;
+        return (
+          <div key={`r${i}`} style={{ position: "absolute", left: x + (l.dx || 0), top: y + (l.dy || 0), transform: "translate(-50%,-50%)", display: "flex", alignItems: "center", gap: 12 }}>
+            {l.flag && (
+              <div style={{ width: hw, height: hw * 0.88, transform: `scale(${(frame < flagAt + 3 ? pop(s0) : 1) * out})`, clipPath: hex, background: t.flagRim || "#fff", display: "grid", placeItems: "center", filter: "drop-shadow(0 4px 10px rgba(0,0,0,0.6))" }}>
+                {frame >= flagAt + 3 && <div style={{ width: hw - 12, height: hw * 0.88 - 11, clipPath: hex, transform: `scale(${pop(flagAt + 3)})`, backgroundImage: `url(${l.flag})`, backgroundSize: "cover", backgroundPosition: "center" }} />}
+              </div>)}
+            {l.text && <div style={{ transform: `scale(${sc})`, fontFamily: t.font, textTransform: "uppercase", whiteSpace: "nowrap", borderRadius: 4, lineHeight: 1.1, boxShadow: "0 4px 14px rgba(0,0,0,0.55)", ...k }}>{l.text}</div>}
+          </div>);
+      })}
+      {!t.rll && proj.frame === frame && labels.map((l, i) => { const a = fade(frame, l.from, 10, l.to), [x, y] = proj.pts[i], k = kinds[l.kind || "country"]; return a > 0 && (
         <div key={`t${i}`} style={{ position: "absolute", left: Math.min(Math.max(x + (l.dx || 0), String(l.text).length * 8.5 + 24), width - String(l.text).length * 8.5 - 24), top: y + (l.dy || 0), transform: `translate(-50%,-50%) translateY(${(1 - a) * 10}px)`, opacity: a, fontFamily: t.font, textTransform: "uppercase", whiteSpace: "nowrap", borderRadius: 4, lineHeight: 1.1, textShadow: l.kind === "water" ? "0 0 3px #000, 0 2px 10px rgba(0,0,0,0.95)" : "none", ...k }}>{l.text}</div>); })}
       {children}
       {credit !== false && <div style={{ position: "absolute", right: 22, bottom: 16, fontFamily: '"Inter", sans-serif', fontSize: 15, color: "rgba(255,255,255,0.62)", textShadow: "0 1px 3px #000" }}>{credit || `${BASES[base].credit} · elevation: Mapzen terrain tiles`}</div>}
