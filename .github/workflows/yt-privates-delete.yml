@@ -1,0 +1,45 @@
+name: yt-privates-delete
+
+# DESTRUCTIVE, owner-confirmed 2026-12-15 ("Delete all 179"): permanently deletes the private videos listed in
+# data/youtube/delete-*.json. Fires only when that list file changes on this branch. Per video it re-checks, live,
+# that the video is on the expected channel and still private; anything public or unlisted is never touched.
+on:
+  push:
+    branches: ["claude/determined-knuth-b7kvr6"]
+    paths: ["data/youtube/delete-2026-12-15.json"]
+
+permissions:
+  contents: read
+
+concurrency: { group: yt-privates-delete, cancel-in-progress: false }
+
+jobs:
+  delete:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CH01_CLIENT_ID: ${{ secrets.CHANNEL_01_CLIENT_ID }}
+      CH01_CLIENT_SECRET: ${{ secrets.CHANNEL_01_CLIENT_SECRET }}
+      CH01_REFRESH_TOKEN: ${{ secrets.CHANNEL_01_REFRESH_TOKEN }}
+      CH02_CLIENT_ID: ${{ secrets.CHANNEL_02_CLIENT_ID }}
+      CH02_CLIENT_SECRET: ${{ secrets.CHANNEL_02_CLIENT_SECRET }}
+      CH02_REFRESH_TOKEN: ${{ secrets.CHANNEL_02_REFRESH_TOKEN }}
+      CH04_CLIENT_ID: ${{ secrets.CHANNEL_04_CLIENT_ID }}
+      CH04_CLIENT_SECRET: ${{ secrets.CHANNEL_04_CLIENT_SECRET }}
+      CH04_REFRESH_TOKEN: ${{ secrets.CHANNEL_04_REFRESH_TOKEN }}
+      CH48_CLIENT_ID: ${{ secrets.CHANNEL_48_CLIENT_ID }}
+      CH48_CLIENT_SECRET: ${{ secrets.CHANNEL_48_CLIENT_SECRET }}
+      CH48_REFRESH_TOKEN: ${{ secrets.CHANNEL_48_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - name: Delete the confirmed private videos
+        run: node scripts/youtube/delete-privates.mjs data/youtube/delete-2026-12-15.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: delete-result
+          path: delete-result.json
+          if-no-files-found: ignore
+          retention-days: 30
