@@ -21,6 +21,7 @@ function camOf(c, row = 700, H = 1920) {
 // their heavier face (the font loader has no 800/900 cut).
 function RllCap({ captions, pal }) {
   const f = useCurrentFrame(), c = captions.find((x) => f >= x.from && f < x.to);
+  const { width: W, height: H } = useVideoConfig(), wide = W > H;   // hooks before any early return (React error #300 otherwise)
   if (!c) return null;
   const words = c.words || [{ text: c.text, from: c.from }];
   const chunks = [];
@@ -32,7 +33,6 @@ function RllCap({ captions, pal }) {
   }
   const cur = [...chunks].reverse().find((k) => f >= k.from) || chunks[0];
   const sc = interpolate(f, [cur.from, cur.from + 3], [0.86, 1], clampOpt);
-  const { width: W, height: H } = useVideoConfig(), wide = W > H;
   return (
     <div style={{ position: "absolute", left: wide ? 160 : 40, top: wide ? H - 250 : 1300, width: wide ? W - 320 : 1000, fontSize: wide ? 88 : 104, textAlign: "center", fontFamily: '"Nunito", sans-serif', fontWeight: 700, lineHeight: 1, color: pal.caption, textShadow: [...Array(16)].map((_, i) => { const a = (i / 16) * Math.PI * 2; return `${(Math.cos(a) * 7).toFixed(1)}px ${(Math.sin(a) * 7).toFixed(1)}px 0 ${pal.captionStroke}`; }).join(", ") + ", 0 8px 18px rgba(0,0,0,0.6)", transform: `scale(${sc})` }}>{cur.text}</div>
   );
