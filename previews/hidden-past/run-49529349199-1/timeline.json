@@ -1,0 +1,7221 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "flight",
+      "objective": "Europe from above; the six places marked as the camera settles",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          9.2,
+          47.6
+        ],
+        "z": 5.2
+      },
+      "tag": "Six places",
+      "overlays": [],
+      "from": 0,
+      "to": 209,
+      "start_s": 0,
+      "end_s": 6.966666666666667
+    },
+    {
+      "id": "s2",
+      "kind": "hook",
+      "objective": "Close on the Sorgschrofen summit: Jungholz (red) and the rest of Austria (blue) touching at one point",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          10.45416667,
+          47.55583333
+        ],
+        "z": 13.6
+      },
+      "tag": "Touches Austria at one point",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "jungholz",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.5,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "schattwald",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.3,
+          "keep": true,
+          "t": 0.2
+        },
+        {
+          "k": "point",
+          "at": [
+            10.45416667,
+            47.55583333
+          ],
+          "color": "#FFD23F",
+          "pulse": true,
+          "t": 0.6
+        },
+        {
+          "k": "label",
+          "at": [
+            10.45416667,
+            47.55583333
+          ],
+          "text": "Sorgschrofen summit",
+          "kind": "place",
+          "dy": 40,
+          "t": 0.9
+        }
+      ],
+      "from": 209,
+      "to": 447,
+      "start_s": 6.966666666666667,
+      "end_s": 14.9
+    },
+    {
+      "id": "s3",
+      "kind": "route",
+      "objective": "Pull out; the computed road from Jungholz to Schattwald drawn through Germany",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          10.454027775,
+          47.55747222
+        ],
+        "z": 11.9
+      },
+      "tag": "The road out runs through Germany",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "jungholz",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "schattwald",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.24,
+          "keep": true,
+          "t": 0.2
+        },
+        {
+          "k": "line",
+          "geo": "jungholzRoute",
+          "color": "#FFD23F",
+          "width": 7,
+          "d": 2.4,
+          "t": 0.3,
+          "arrow": true
+        },
+        {
+          "k": "label",
+          "at": [
+            10.44722222,
+            47.57361111
+          ],
+          "text": "Jungholz",
+          "kind": "zone",
+          "dy": 44,
+          "t": 0.3
+        },
+        {
+          "k": "label",
+          "at": [
+            10.46083333,
+            47.51333333
+          ],
+          "text": "Schattwald (Austria)",
+          "kind": "place",
+          "dy": 40,
+          "t": 1.2
+        },
+        {
+          "k": "label",
+          "at": [
+            10.384303000000001,
+            47.532157
+          ],
+          "text": "Germany",
+          "kind": "country",
+          "t": 0.8
+        }
+      ],
+      "from": 447,
+      "to": 584,
+      "start_s": 14.9,
+      "end_s": 19.466666666666665
+    },
+    {
+      "id": "s4",
+      "kind": "payoff",
+      "objective": "Jungholz filled, the 1342 sale as a figure",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          10.44722222,
+          47.57361111
+        ],
+        "z": 13
+      },
+      "tag": "1342: sold by a farmer from Wertach",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "jungholz",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.45,
+          "keep": true,
+          "t": 0.1
+        }
+      ],
+      "stat": {
+        "color": "#E5484D",
+        "t": 0.5,
+        "rows": [
+          {
+            "value": "1342",
+            "label": "sold to an Austrian taxman"
+          }
+        ],
+        "source": "Source: Wikipedia, Jungholz"
+      },
+      "from": 584,
+      "to": 805,
+      "start_s": 19.466666666666665,
+      "end_s": 26.833333333333332
+    },
+    {
+      "id": "s5",
+      "kind": "quad",
+      "objective": "The summit again: four municipalities around one point",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          10.45416667,
+          47.55583333
+        ],
+        "z": 14.2
+      },
+      "tag": "Four borders meet on the summit",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "jungholz",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.45,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "schattwald",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.27,
+          "keep": true,
+          "t": 0.2
+        },
+        {
+          "k": "point",
+          "at": [
+            10.45416667,
+            47.55583333
+          ],
+          "color": "#FFD23F",
+          "pulse": true,
+          "t": 0.3
+        },
+        {
+          "k": "label",
+          "at": [
+            10.45416667,
+            47.56183333
+          ],
+          "text": "Jungholz (AT)",
+          "kind": "zone",
+          "t": 0.5
+        },
+        {
+          "k": "label",
+          "at": [
+            10.45416667,
+            47.54983333
+          ],
+          "text": "Schattwald (AT)",
+          "kind": "place",
+          "t": 0.8
+        },
+        {
+          "k": "label",
+          "at": [
+            10.46616667,
+            47.55583333
+          ],
+          "text": "Pfronten (DE)",
+          "kind": "place",
+          "t": 1.1
+        },
+        {
+          "k": "label",
+          "at": [
+            10.442166669999999,
+            47.55583333
+          ],
+          "text": "Bad Hindelang (DE)",
+          "kind": "place",
+          "t": 1.4
+        }
+      ],
+      "from": 805,
+      "to": 970,
+      "start_s": 26.833333333333332,
+      "end_s": 32.333333333333336
+    },
+    {
+      "id": "s6",
+      "kind": "mark",
+      "objective": "Jungholz with the currency label",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          10.44722222,
+          47.57361111
+        ],
+        "z": 13.2
+      },
+      "tag": "German mark, not Austrian schilling",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "jungholz",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            10.44722222,
+            47.57361111
+          ],
+          "text": "Deutsche Mark until 2002",
+          "kind": "zone",
+          "dy": -6,
+          "t": 0.5
+        }
+      ],
+      "from": 970,
+      "to": 1106,
+      "start_s": 32.333333333333336,
+      "end_s": 36.86666666666667
+    },
+    {
+      "id": "s7",
+      "kind": "banks",
+      "objective": "The village close up with the bank figure",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          10.44722222,
+          47.57361111
+        ],
+        "z": 14
+      },
+      "tag": "Austria's highest bank density",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "jungholz",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.35,
+          "keep": true,
+          "t": 0.1
+        }
+      ],
+      "stat": {
+        "color": "#E5484D",
+        "t": 0.4,
+        "rows": [
+          {
+            "value": "3",
+            "label": "Austrian bank branches until 2015"
+          },
+          {
+            "value": "<300",
+            "label": "inhabitants"
+          }
+        ],
+        "source": "Source: Wikipedia, Jungholz"
+      },
+      "from": 1106,
+      "to": 1316,
+      "start_s": 36.86666666666667,
+      "end_s": 43.86666666666667
+    },
+    {
+      "id": "s8",
+      "kind": "post",
+      "objective": "Jungholz with the two postcode label",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          10.45122222,
+          47.58561111
+        ],
+        "z": 13.4
+      },
+      "tag": "Two countries' postcodes",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "jungholz",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            10.44722222,
+            47.57361111
+          ],
+          "text": "German or Austrian postcode",
+          "kind": "zone",
+          "dy": 70,
+          "t": 0.5
+        }
+      ],
+      "from": 1316,
+      "to": 1411,
+      "start_s": 43.86666666666667,
+      "end_s": 47.03333333333333
+    },
+    {
+      "id": "s9",
+      "kind": "flight",
+      "objective": "Fly out over Europe and in toward kleinwalsertal",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          10.218451365,
+          47.374637785
+        ],
+        "z": 7.2
+      },
+      "tag": "Number 2",
+      "overlays": [],
+      "from": 1411,
+      "to": 1507,
+      "start_s": 47.03333333333333,
+      "end_s": 50.233333333333334
+    },
+    {
+      "id": "s10",
+      "kind": "hook",
+      "objective": "Kleinwalsertal filled red in its ring of mountains, Oberstdorf and the route out drawn to the north",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          10.218451365,
+          47.374637785
+        ],
+        "z": 12.1
+      },
+      "tag": "No road to the rest of Austria",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "mittelberg",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.5,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "line",
+          "geo": "kleinwalsertalRoute",
+          "color": "#FFD23F",
+          "width": 7,
+          "d": 2.6,
+          "t": 0.6,
+          "arrow": true
+        },
+        {
+          "k": "label",
+          "at": [
+            10.153569399999999,
+            47.3326089
+          ],
+          "text": "Kleinwalsertal (Austria)",
+          "kind": "zone",
+          "dy": -40,
+          "t": 0.4
+        },
+        {
+          "k": "label",
+          "at": [
+            10.28333333,
+            47.41666667
+          ],
+          "text": "Oberstdorf (Germany)",
+          "kind": "place",
+          "dy": -36,
+          "t": 1.6
+        }
+      ],
+      "from": 1507,
+      "to": 1678,
+      "start_s": 50.233333333333334,
+      "end_s": 55.93333333333333
+    },
+    {
+      "id": "s11",
+      "kind": "route",
+      "objective": "Pull out along the full computed road to Oberstdorf",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          10.218451365,
+          47.374637785
+        ],
+        "z": 11.6
+      },
+      "tag": "The only road out runs through Germany",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "mittelberg",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "line",
+          "geo": "kleinwalsertalRoute",
+          "color": "#FFD23F",
+          "width": 7,
+          "d": 2.4,
+          "t": 0.3,
+          "arrow": true
+        },
+        {
+          "k": "label",
+          "at": [
+            10.243324999999999,
+            47.386372
+          ],
+          "text": "Germany",
+          "kind": "country",
+          "t": 0.9
+        },
+        {
+          "k": "label",
+          "at": [
+            10.18694444,
+            47.35805556
+          ],
+          "text": "Riezlern",
+          "kind": "place",
+          "dy": 30,
+          "t": 1.3
+        }
+      ],
+      "from": 1678,
+      "to": 1894,
+      "start_s": 55.93333333333333,
+      "end_s": 63.13333333333333
+    },
+    {
+      "id": "s12",
+      "kind": "history",
+      "objective": "The valley with the 1891-1995 customs union as a figure; terrain and the valley's edge still visible",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          10.15555556,
+          47.32277778
+        ],
+        "z": 12
+      },
+      "tag": "1891-1995: customs union with Germany",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "mittelberg",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.1
+        }
+      ],
+      "stat": {
+        "color": "#E5484D",
+        "t": 0.5,
+        "rows": [
+          {
+            "value": "1891-1995",
+            "label": "customs union with Germany; paid in German Mark"
+          }
+        ],
+        "source": "Source: Wikipedia, Kleinwalsertal"
+      },
+      "from": 1894,
+      "to": 2075,
+      "start_s": 63.13333333333333,
+      "end_s": 69.16666666666667
+    },
+    {
+      "id": "s13",
+      "kind": "post",
+      "objective": "Panned north towards Riezlern, with the postcode and phone-code label",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          10.17125,
+          47.340416669999996
+        ],
+        "z": 12.1
+      },
+      "tag": "German postcode kept; phone code dropped 2003",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "mittelberg",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.35,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            10.18694444,
+            47.35805556
+          ],
+          "text": "German postcode still used",
+          "kind": "zone",
+          "dy": -40,
+          "t": 0.5
+        }
+      ],
+      "from": 2075,
+      "to": 2214,
+      "start_s": 69.16666666666667,
+      "end_s": 73.8
+    },
+    {
+      "id": "s14",
+      "kind": "tax",
+      "objective": "The whole valley from its centre, with the VAT and hidden-money figure",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          10.153569399999999,
+          47.3326089
+        ],
+        "z": 11.9
+      },
+      "tag": "€6bn in hidden German money",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "mittelberg",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.35,
+          "keep": true,
+          "t": 0.1
+        }
+      ],
+      "stat": {
+        "color": "#E5484D",
+        "t": 0.4,
+        "rows": [
+          {
+            "value": "19%",
+            "label": "VAT, Germany's rate, not Austria's 20%"
+          },
+          {
+            "value": "€6 BILLION",
+            "label": "estimated hidden German money"
+          }
+        ],
+        "source": "Source: Wikipedia, Kleinwalsertal"
+      },
+      "from": 2214,
+      "to": 2411,
+      "start_s": 73.8,
+      "end_s": 80.36666666666666
+    },
+    {
+      "id": "s15",
+      "kind": "police",
+      "objective": "Panned south over Mittelberg, with the police-helicopter label",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          10.15555556,
+          47.32277778
+        ],
+        "z": 12
+      },
+      "tag": "Arrested Germans are flown out",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "mittelberg",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            10.15555556,
+            47.32277778
+          ],
+          "text": "Police fly suspects out by helicopter",
+          "kind": "zone",
+          "dy": -50,
+          "t": 0.5
+        }
+      ],
+      "from": 2411,
+      "to": 2582,
+      "start_s": 80.36666666666666,
+      "end_s": 86.06666666666666
+    },
+    {
+      "id": "s16",
+      "kind": "services",
+      "objective": "The valley from Riezlern's side, with the ambulance-service label",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          10.18694444,
+          47.35805556
+        ],
+        "z": 12
+      },
+      "tag": "Ambulances: Bavarian Red Cross",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "mittelberg",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.35,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            10.18694444,
+            47.35805556
+          ],
+          "text": "Ambulance service: Bavarian Red Cross",
+          "kind": "zone",
+          "dy": -40,
+          "t": 0.5
+        }
+      ],
+      "from": 2582,
+      "to": 2685,
+      "start_s": 86.06666666666666,
+      "end_s": 89.5
+    },
+    {
+      "id": "s17",
+      "kind": "flight",
+      "objective": "Fly out over Europe and in toward busingen",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          8.69027778,
+          47.69694444
+        ],
+        "z": 7.2
+      },
+      "tag": "Number 3",
+      "overlays": [],
+      "from": 2685,
+      "to": 2762,
+      "start_s": 89.5,
+      "end_s": 92.06666666666666
+    },
+    {
+      "id": "s18",
+      "kind": "hook",
+      "objective": "Open on Büsingen filled red inside Switzerland",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          8.69027778,
+          47.69694444
+        ],
+        "z": 12.5
+      },
+      "tag": "A German village inside Switzerland",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "busingen",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.5,
+          "keep": true,
+          "t": 0.3
+        },
+        {
+          "k": "label",
+          "at": [
+            8.69027778,
+            47.69694444
+          ],
+          "text": "Büsingen",
+          "kind": "zone",
+          "dy": -4,
+          "t": 0.5,
+          "keep": false
+        },
+        {
+          "k": "label",
+          "at": [
+            8.670277780000001,
+            47.671944440000004
+          ],
+          "text": "Switzerland",
+          "kind": "country",
+          "t": 0.9
+        },
+        {
+          "k": "label",
+          "at": [
+            8.71027778,
+            47.67694444
+          ],
+          "text": "Switzerland",
+          "kind": "country",
+          "t": 1.2
+        }
+      ],
+      "from": 2762,
+      "to": 2910,
+      "start_s": 92.06666666666666,
+      "end_s": 97
+    },
+    {
+      "id": "s19",
+      "kind": "surrounded",
+      "objective": "Büsingen stays filled while the surrounding Swiss land is labelled",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          8.69027778,
+          47.69694444
+        ],
+        "z": 12.2
+      },
+      "tag": "Surrounded by Schaffhausen, Zürich and Thurgau",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "busingen",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.45,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            8.69027778,
+            47.69694444
+          ],
+          "text": "Büsingen (Germany)",
+          "kind": "zone",
+          "dy": -4,
+          "t": 0.4
+        },
+        {
+          "k": "label",
+          "at": [
+            8.660277780000001,
+            47.66694444
+          ],
+          "text": "Switzerland",
+          "kind": "country",
+          "t": 0.7
+        },
+        {
+          "k": "label",
+          "at": [
+            8.72027778,
+            47.671944440000004
+          ],
+          "text": "Switzerland",
+          "kind": "country",
+          "t": 0.9
+        }
+      ],
+      "from": 2910,
+      "to": 3070,
+      "start_s": 97,
+      "end_s": 102.33333333333333
+    },
+    {
+      "id": "s20",
+      "kind": "payoff",
+      "objective": "The 1918 vote as a figure over Büsingen",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          8.69027778,
+          47.69694444
+        ],
+        "z": 12.8
+      },
+      "tag": "1918: the referendum",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "busingen",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.1
+        }
+      ],
+      "stat": {
+        "color": "#E5484D",
+        "t": 0.5,
+        "rows": [
+          {
+            "value": "96%",
+            "label": "of voters voted to become part of Switzerland, 1918",
+            "bar": 0.96
+          }
+        ],
+        "source": "Source: Wikipedia, Büsingen am Hochrhein"
+      },
+      "from": 3070,
+      "to": 3202,
+      "start_s": 102.33333333333333,
+      "end_s": 106.73333333333333
+    },
+    {
+      "id": "s21",
+      "kind": "strip",
+      "objective": "The road from Büsingen to Gailingen through the Swiss strip containing Dörflingen",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          8.72264719,
+          47.69686672
+        ],
+        "z": 12
+      },
+      "tag": "A Swiss strip, about 680 m wide at its narrowest",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "busingen",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.35,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "dorflingen",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.18,
+          "keep": true,
+          "t": 0.2
+        },
+        {
+          "k": "line",
+          "geo": "stripRoute",
+          "color": "#FFD23F",
+          "width": 7,
+          "d": 2.4,
+          "t": 0.5,
+          "arrow": true
+        },
+        {
+          "k": "label",
+          "at": [
+            8.69027778,
+            47.69694444
+          ],
+          "text": "Büsingen",
+          "kind": "zone",
+          "dy": -44,
+          "t": 0.5
+        },
+        {
+          "k": "label",
+          "at": [
+            8.7550166,
+            47.696789
+          ],
+          "text": "Gailingen (Germany)",
+          "kind": "place",
+          "dy": 40,
+          "t": 1.4
+        },
+        {
+          "k": "label",
+          "at": [
+            8.7144352,
+            47.70655275
+          ],
+          "text": "Dörflingen",
+          "kind": "place",
+          "dy": -30,
+          "t": 1
+        }
+      ],
+      "from": 3202,
+      "to": 3373,
+      "start_s": 106.73333333333333,
+      "end_s": 112.43333333333334
+    },
+    {
+      "id": "s22",
+      "kind": "francs",
+      "objective": "Büsingen with the currency label",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          8.69027778,
+          47.69694444
+        ],
+        "z": 12.9
+      },
+      "tag": "Euro legal, Swiss francs used",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "busingen",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            8.69027778,
+            47.69694444
+          ],
+          "text": "Mostly paid in Swiss francs",
+          "kind": "zone",
+          "dy": -6,
+          "t": 0.5
+        }
+      ],
+      "from": 3373,
+      "to": 3494,
+      "start_s": 112.43333333333334,
+      "end_s": 116.46666666666667
+    },
+    {
+      "id": "s23",
+      "kind": "police",
+      "objective": "A line from Schaffhausen to Büsingen with the police tag",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          8.661805555,
+          47.69847222
+        ],
+        "z": 12.4
+      },
+      "tag": "Schaffhausen police may arrest here",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "busingen",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "point",
+          "at": [
+            8.63333333,
+            47.7
+          ],
+          "color": "#FFD23F",
+          "pulse": true,
+          "t": 0.4
+        },
+        {
+          "k": "label",
+          "at": [
+            8.63333333,
+            47.7
+          ],
+          "text": "Schaffhausen",
+          "kind": "place",
+          "dy": 40,
+          "t": 0.5
+        },
+        {
+          "k": "line",
+          "coords": [
+            [
+              8.63333333,
+              47.7
+            ],
+            [
+              8.69027778,
+              47.69694444
+            ]
+          ],
+          "color": "#FFD23F",
+          "width": 6,
+          "dash": [
+            2,
+            1.6
+          ],
+          "d": 1.4,
+          "t": 0.8,
+          "casing": false
+        },
+        {
+          "k": "label",
+          "at": [
+            8.69027778,
+            47.69694444
+          ],
+          "text": "Büsingen",
+          "kind": "zone",
+          "dy": -44,
+          "t": 0.6
+        }
+      ],
+      "from": 3494,
+      "to": 3636,
+      "start_s": 116.46666666666667,
+      "end_s": 121.2
+    },
+    {
+      "id": "s24",
+      "kind": "border",
+      "objective": "The whole municipal boundary drawn as a dashed line",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          8.69027778,
+          47.69694444
+        ],
+        "z": 12.6
+      },
+      "tag": "123 border stones",
+      "overlays": [
+        {
+          "k": "line",
+          "coords": [
+            [
+              8.6586078,
+              47.6913387
+            ],
+            [
+              8.6586135,
+              47.6905926
+            ],
+            [
+              8.6599618,
+              47.6905592
+            ],
+            [
+              8.6596892,
+              47.6894841
+            ],
+            [
+              8.6624973,
+              47.688256
+            ],
+            [
+              8.6640523,
+              47.6881484
+            ],
+            [
+              8.6640659,
+              47.6869528
+            ],
+            [
+              8.6634117,
+              47.6857838
+            ],
+            [
+              8.6696394,
+              47.684844
+            ],
+            [
+              8.6717023,
+              47.68511
+            ],
+            [
+              8.6784409,
+              47.6874905
+            ],
+            [
+              8.6811337,
+              47.6893711
+            ],
+            [
+              8.685109,
+              47.6915329
+            ],
+            [
+              8.6882894,
+              47.6947544
+            ],
+            [
+              8.6900727,
+              47.6953733
+            ],
+            [
+              8.6918897,
+              47.6952391
+            ],
+            [
+              8.6997187,
+              47.692914
+            ],
+            [
+              8.7046446,
+              47.6904145
+            ],
+            [
+              8.7073848,
+              47.6896106
+            ],
+            [
+              8.7145965,
+              47.6896092
+            ],
+            [
+              8.7178712,
+              47.6906903
+            ],
+            [
+              8.7169674,
+              47.6924733
+            ],
+            [
+              8.7176041,
+              47.6927972
+            ],
+            [
+              8.7176272,
+              47.6949318
+            ],
+            [
+              8.7113958,
+              47.6963288
+            ],
+            [
+              8.7119468,
+              47.701129
+            ],
+            [
+              8.7115578,
+              47.7016365
+            ],
+            [
+              8.7118123,
+              47.7017397
+            ],
+            [
+              8.7089262,
+              47.7041445
+            ],
+            [
+              8.7069994,
+              47.7096012
+            ],
+            [
+              8.7061937,
+              47.7096487
+            ],
+            [
+              8.7060048,
+              47.7100642
+            ],
+            [
+              8.7066012,
+              47.7102261
+            ],
+            [
+              8.7064322,
+              47.7110752
+            ],
+            [
+              8.7055573,
+              47.7118246
+            ],
+            [
+              8.7046447,
+              47.7134265
+            ],
+            [
+              8.7029875,
+              47.7146236
+            ],
+            [
+              8.7012864,
+              47.7151897
+            ],
+            [
+              8.6985591,
+              47.7150095
+            ],
+            [
+              8.6974302,
+              47.7137527
+            ],
+            [
+              8.6896796,
+              47.7117138
+            ],
+            [
+              8.6898661,
+              47.7107772
+            ],
+            [
+              8.6903377,
+              47.7103071
+            ],
+            [
+              8.6903244,
+              47.7094499
+            ],
+            [
+              8.6863332,
+              47.7085701
+            ],
+            [
+              8.6838399,
+              47.7087275
+            ],
+            [
+              8.679933,
+              47.7105571
+            ],
+            [
+              8.6802852,
+              47.711489
+            ],
+            [
+              8.6814007,
+              47.7117788
+            ],
+            [
+              8.6813366,
+              47.7124149
+            ],
+            [
+              8.6778096,
+              47.7129275
+            ],
+            [
+              8.6778407,
+              47.7131702
+            ],
+            [
+              8.6742218,
+              47.7126893
+            ],
+            [
+              8.671379,
+              47.711003
+            ],
+            [
+              8.6691265,
+              47.7115225
+            ],
+            [
+              8.6646644,
+              47.7133619
+            ],
+            [
+              8.6660231,
+              47.7078602
+            ],
+            [
+              8.6735764,
+              47.7048862
+            ],
+            [
+              8.6764061,
+              47.698088
+            ],
+            [
+              8.6763153,
+              47.6975544
+            ],
+            [
+              8.6741098,
+              47.6978649
+            ],
+            [
+              8.6739477,
+              47.6956225
+            ],
+            [
+              8.6735517,
+              47.6950667
+            ],
+            [
+              8.6728387,
+              47.6947383
+            ],
+            [
+              8.6724307,
+              47.6949583
+            ],
+            [
+              8.6696815,
+              47.6936198
+            ],
+            [
+              8.6680537,
+              47.6932053
+            ],
+            [
+              8.6683864,
+              47.6920894
+            ],
+            [
+              8.6586078,
+              47.6913387
+            ]
+          ],
+          "color": "#FFFFFF",
+          "width": 6,
+          "dash": [
+            3,
+            2
+          ],
+          "d": 2.4,
+          "t": 0.3,
+          "casing": false
+        },
+        {
+          "k": "label",
+          "at": [
+            8.69027778,
+            47.69694444
+          ],
+          "text": "17 km of border",
+          "kind": "zone",
+          "dy": -6,
+          "t": 1
+        }
+      ],
+      "from": 3636,
+      "to": 3775,
+      "start_s": 121.2,
+      "end_s": 125.83333333333333
+    },
+    {
+      "id": "s25",
+      "kind": "pop",
+      "objective": "Population figure over Büsingen",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          8.69027778,
+          47.69694444
+        ],
+        "z": 12.7
+      },
+      "tag": "Büsingen today",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "busingen",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.1
+        }
+      ],
+      "stat": {
+        "color": "#E5484D",
+        "t": 0.5,
+        "rows": [
+          {
+            "value": "1,548",
+            "label": "inhabitants, about"
+          }
+        ],
+        "source": "Source: Wikipedia, Büsingen am Hochrhein"
+      },
+      "from": 3775,
+      "to": 3865,
+      "start_s": 125.83333333333333,
+      "end_s": 128.83333333333334
+    },
+    {
+      "id": "s26",
+      "kind": "flight",
+      "objective": "Fly out over Europe and in toward campione",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          8.994856275,
+          45.976008525
+        ],
+        "z": 7.2
+      },
+      "tag": "Number 4",
+      "overlays": [],
+      "from": 3865,
+      "to": 3957,
+      "start_s": 128.83333333333334,
+      "end_s": 131.9
+    },
+    {
+      "id": "s27",
+      "kind": "hook",
+      "objective": "Campione filled red on the lake shore; the computed road out drawn through Bissone towards Lanzo",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          8.994856275,
+          45.976008525
+        ],
+        "z": 12.6
+      },
+      "tag": "Under 1 km from Italy, the road goes via Switzerland",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "campione",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.5,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "line",
+          "geo": "campioneRoute",
+          "color": "#FFD23F",
+          "width": 7,
+          "d": 2.6,
+          "t": 0.6,
+          "arrow": true
+        },
+        {
+          "k": "label",
+          "at": [
+            8.96895215,
+            45.972888850000004
+          ],
+          "text": "Campione (Italy)",
+          "kind": "zone",
+          "dy": -40,
+          "t": 0.4
+        },
+        {
+          "k": "label",
+          "at": [
+            8.96666667,
+            45.95
+          ],
+          "text": "Bissone (CH)",
+          "kind": "place",
+          "dy": 36,
+          "t": 1.4
+        },
+        {
+          "k": "label",
+          "at": [
+            9.0207604,
+            45.9791282
+          ],
+          "text": "Lanzo d'Intelvi (Italy)",
+          "kind": "place",
+          "dy": -36,
+          "t": 2.6
+        }
+      ],
+      "from": 3957,
+      "to": 4184,
+      "start_s": 131.9,
+      "end_s": 139.46666666666667
+    },
+    {
+      "id": "s28",
+      "kind": "around",
+      "objective": "Close on Campione, Switzerland labelled around it",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          8.96895215,
+          45.978888850000004
+        ],
+        "z": 13.4
+      },
+      "tag": "Surrounded by Ticino",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "campione",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.5,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            8.95695215,
+            45.95488885
+          ],
+          "text": "Switzerland",
+          "kind": "country",
+          "t": 0.5
+        },
+        {
+          "k": "label",
+          "at": [
+            8.98895215,
+            45.95888885
+          ],
+          "text": "Switzerland",
+          "kind": "country",
+          "t": 0.8
+        }
+      ],
+      "from": 4184,
+      "to": 4336,
+      "start_s": 139.46666666666667,
+      "end_s": 144.53333333333333
+    },
+    {
+      "id": "s29",
+      "kind": "payoff",
+      "objective": "Campione with the 1848 petition as a figure",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          8.96895215,
+          45.978888850000004
+        ],
+        "z": 13.5
+      },
+      "tag": "1848: it asked to join Switzerland",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "campione",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.1
+        }
+      ],
+      "stat": {
+        "color": "#E5484D",
+        "t": 0.5,
+        "rows": [
+          {
+            "value": "1848",
+            "label": "asks to join Switzerland; refused"
+          }
+        ],
+        "source": "Source: Wikipedia, Campione d'Italia"
+      },
+      "from": 4336,
+      "to": 4508,
+      "start_s": 144.53333333333333,
+      "end_s": 150.26666666666668
+    },
+    {
+      "id": "s30",
+      "kind": "name",
+      "objective": "The town with its name label",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          8.96895215,
+          45.978888850000004
+        ],
+        "z": 13.7
+      },
+      "tag": "1930s: 'd'Italia' added",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "campione",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.35,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            8.96895215,
+            45.972888850000004
+          ],
+          "text": "Campione d'Italia",
+          "kind": "zone",
+          "dy": 0,
+          "t": 0.5
+        }
+      ],
+      "from": 4508,
+      "to": 4706,
+      "start_s": 150.26666666666668,
+      "end_s": 156.86666666666667
+    },
+    {
+      "id": "s31",
+      "kind": "francs",
+      "objective": "The town with the currency label",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          8.96895215,
+          45.978888850000004
+        ],
+        "z": 13.6
+      },
+      "tag": "Paid in Swiss francs",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "campione",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.35,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            8.96895215,
+            45.972888850000004
+          ],
+          "text": "Salaries in Swiss francs",
+          "kind": "zone",
+          "dy": 0,
+          "t": 0.5
+        }
+      ],
+      "from": 4706,
+      "to": 4790,
+      "start_s": 156.86666666666667,
+      "end_s": 159.66666666666666
+    },
+    {
+      "id": "s32",
+      "kind": "phone",
+      "objective": "The town with the two dialling codes",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          8.96895215,
+          45.98088885000001
+        ],
+        "z": 13.4
+      },
+      "tag": "+41, except the town hall: +39",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "campione",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.35,
+          "keep": true,
+          "t": 0.1
+        }
+      ],
+      "stat": {
+        "color": "#E5484D",
+        "t": 0.4,
+        "rows": [
+          {
+            "value": "+41",
+            "label": "the town's phones (Switzerland)"
+          },
+          {
+            "value": "+39",
+            "label": "the town hall (Italy)"
+          }
+        ],
+        "source": "Source: Wikipedia, Campione d'Italia"
+      },
+      "from": 4790,
+      "to": 4974,
+      "start_s": 159.66666666666666,
+      "end_s": 165.8
+    },
+    {
+      "id": "s33",
+      "kind": "services",
+      "objective": "Campione with the services label",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          8.96895215,
+          45.978888850000004
+        ],
+        "z": 13.4
+      },
+      "tag": "Swiss ambulances, Italian police",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "campione",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            8.96895215,
+            45.972888850000004
+          ],
+          "text": "Swiss firefighters, Italian Carabinieri",
+          "kind": "zone",
+          "dy": -40,
+          "t": 0.5
+        }
+      ],
+      "from": 4974,
+      "to": 5115,
+      "start_s": 165.8,
+      "end_s": 170.5
+    },
+    {
+      "id": "s34",
+      "kind": "flight",
+      "objective": "Fly out over Europe and in toward llivia",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          1.965,
+          42.452
+        ],
+        "z": 7.2
+      },
+      "tag": "Number 5",
+      "overlays": [],
+      "from": 5115,
+      "to": 5191,
+      "start_s": 170.5,
+      "end_s": 173.03333333333333
+    },
+    {
+      "id": "s35",
+      "kind": "hook",
+      "objective": "Open on Llívia filled red inside the French communes around it",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          1.965,
+          42.452
+        ],
+        "z": 11.9
+      },
+      "tag": "A Spanish town inside France",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "llivia",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.5,
+          "keep": true,
+          "t": 0.3
+        },
+        {
+          "k": "label",
+          "at": [
+            1.98083333,
+            42.46444444
+          ],
+          "text": "Llívia",
+          "kind": "zone",
+          "dy": -4,
+          "t": 0.5,
+          "keep": false
+        },
+        {
+          "k": "label",
+          "at": [
+            1.99,
+            42.525
+          ],
+          "text": "France",
+          "kind": "country",
+          "t": 0.9
+        },
+        {
+          "k": "label",
+          "at": [
+            2.055,
+            42.462
+          ],
+          "text": "France",
+          "kind": "country",
+          "t": 1.1
+        },
+        {
+          "k": "label",
+          "at": [
+            1.9,
+            42.4
+          ],
+          "text": "Spain",
+          "kind": "country",
+          "t": 1.3
+        }
+      ],
+      "from": 5191,
+      "to": 5327,
+      "start_s": 173.03333333333333,
+      "end_s": 177.56666666666666
+    },
+    {
+      "id": "s36",
+      "kind": "corridor",
+      "objective": "The road from Llívia to Puigcerdà drawn through the French communes of Ur and Bourg-Madame",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          1.954351315,
+          42.44812052
+        ],
+        "z": 12.5
+      },
+      "tag": "A French corridor, about 1.6 km wide",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "llivia",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.35,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "ur",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.18,
+          "keep": true,
+          "t": 0.2
+        },
+        {
+          "k": "fill",
+          "geo": "bourgMadame",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.18,
+          "keep": true,
+          "t": 0.2
+        },
+        {
+          "k": "line",
+          "geo": "corridorRoute",
+          "color": "#FFD23F",
+          "width": 7,
+          "d": 2.4,
+          "t": 0.5,
+          "arrow": true
+        },
+        {
+          "k": "label",
+          "at": [
+            1.98083333,
+            42.46444444
+          ],
+          "text": "Llívia",
+          "kind": "zone",
+          "dy": -44,
+          "t": 0.5
+        },
+        {
+          "k": "label",
+          "at": [
+            1.9278693,
+            42.4317966
+          ],
+          "text": "Puigcerdà",
+          "kind": "place",
+          "dy": 40,
+          "t": 1.4
+        },
+        {
+          "k": "label",
+          "at": [
+            1.93816735,
+            42.4594965
+          ],
+          "text": "Ur (France)",
+          "kind": "place",
+          "dy": 36,
+          "t": 1
+        },
+        {
+          "k": "label",
+          "at": [
+            1.96066695,
+            42.437978349999995
+          ],
+          "text": "Bourg-Madame (France)",
+          "kind": "place",
+          "dy": 36,
+          "t": 1.2
+        }
+      ],
+      "from": 5327,
+      "to": 5447,
+      "start_s": 177.56666666666666,
+      "end_s": 181.56666666666666
+    },
+    {
+      "id": "s37",
+      "kind": "payoff",
+      "objective": "Camera closes on Llívia and the word 'town, not a village'",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          1.98,
+          42.468
+        ],
+        "z": 12.7
+      },
+      "tag": "Treaty of the Pyrenees, 1659",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "llivia",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.45,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            1.98083333,
+            42.46444444
+          ],
+          "text": "A town, not a village",
+          "kind": "zone",
+          "dy": -6,
+          "t": 0.5
+        },
+        {
+          "k": "label",
+          "at": [
+            2.03,
+            42.5
+          ],
+          "text": "France",
+          "kind": "country",
+          "t": 0.9
+        },
+        {
+          "k": "label",
+          "at": [
+            1.93,
+            42.488
+          ],
+          "text": "France",
+          "kind": "country",
+          "t": 1
+        }
+      ],
+      "from": 5447,
+      "to": 5609,
+      "start_s": 181.56666666666666,
+      "end_s": 186.96666666666667
+    },
+    {
+      "id": "s38",
+      "kind": "maps",
+      "objective": "Pull out to the whole enclave, with the maps tag",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          1.965,
+          42.452
+        ],
+        "z": 11.8
+      },
+      "tag": "The maps were not accurate",
+      "overlays": [
+        {
+          "k": "point",
+          "at": [
+            1.98083333,
+            42.46444444
+          ],
+          "color": "#E5484D",
+          "pulse": true,
+          "t": 0.4
+        },
+        {
+          "k": "label",
+          "at": [
+            1.99,
+            42.525
+          ],
+          "text": "France",
+          "kind": "country",
+          "t": 0.6
+        },
+        {
+          "k": "label",
+          "at": [
+            2.055,
+            42.462
+          ],
+          "text": "France",
+          "kind": "country",
+          "t": 0.8
+        }
+      ],
+      "from": 5609,
+      "to": 5695,
+      "start_s": 186.96666666666667,
+      "end_s": 189.83333333333334
+    },
+    {
+      "id": "s39",
+      "kind": "franco",
+      "objective": "The road drawn again with the pass requirement",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          1.954351315,
+          42.44812052
+        ],
+        "z": 12.3
+      },
+      "tag": "Franco era: special passes",
+      "overlays": [
+        {
+          "k": "line",
+          "geo": "corridorRoute",
+          "color": "#FFD23F",
+          "width": 7,
+          "d": 1.8,
+          "t": 0.3,
+          "arrow": true
+        },
+        {
+          "k": "label",
+          "at": [
+            1.941671,
+            42.439677
+          ],
+          "text": "Special pass needed",
+          "kind": "place",
+          "dy": -40,
+          "t": 0.9
+        },
+        {
+          "k": "label",
+          "at": [
+            1.98083333,
+            42.46444444
+          ],
+          "text": "Llívia",
+          "kind": "zone",
+          "dy": -44,
+          "t": 0.4
+        },
+        {
+          "k": "label",
+          "at": [
+            1.9278693,
+            42.4317966
+          ],
+          "text": "Puigcerdà",
+          "kind": "place",
+          "dy": 40,
+          "t": 0.6
+        }
+      ],
+      "from": 5695,
+      "to": 5773,
+      "start_s": 189.83333333333334,
+      "end_s": 192.43333333333334
+    },
+    {
+      "id": "s40",
+      "kind": "signs",
+      "objective": "The same road, highlighted, with the stop-signs tag",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          1.954351315,
+          42.44812052
+        ],
+        "z": 12.7
+      },
+      "tag": "1980s: the war of the stop signs",
+      "overlays": [
+        {
+          "k": "line",
+          "geo": "corridorRoute",
+          "color": "#E5484D",
+          "width": 9,
+          "d": 1.4,
+          "t": 0.3
+        },
+        {
+          "k": "label",
+          "at": [
+            1.941671,
+            42.439677
+          ],
+          "text": "Stop signs removed overnight",
+          "kind": "place",
+          "dy": -40,
+          "t": 0.9
+        }
+      ],
+      "from": 5773,
+      "to": 5917,
+      "start_s": 192.43333333333334,
+      "end_s": 197.23333333333332
+    },
+    {
+      "id": "s41",
+      "kind": "open",
+      "objective": "The road in the route colour again with no formal borders",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          1.954351315,
+          42.44812052
+        ],
+        "z": 12.3
+      },
+      "tag": "Since 1995: no formal borders",
+      "overlays": [
+        {
+          "k": "line",
+          "geo": "corridorRoute",
+          "color": "#FFD23F",
+          "width": 7,
+          "d": 1.6,
+          "t": 0.3,
+          "arrow": true
+        },
+        {
+          "k": "label",
+          "at": [
+            1.941671,
+            42.439677
+          ],
+          "text": "No formal borders",
+          "kind": "place",
+          "dy": -40,
+          "t": 0.9
+        }
+      ],
+      "from": 5917,
+      "to": 6015,
+      "start_s": 197.23333333333332,
+      "end_s": 200.5
+    },
+    {
+      "id": "s42",
+      "kind": "pop",
+      "objective": "Population figure over the enclave",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          1.98,
+          42.468
+        ],
+        "z": 12.4
+      },
+      "tag": "Llívia today",
+      "stat": {
+        "color": "#E5484D",
+        "t": 0.5,
+        "rows": [
+          {
+            "value": "1,562",
+            "label": "people, register office 2025"
+          }
+        ],
+        "source": "Source: Wikipedia, Llívia"
+      },
+      "from": 6015,
+      "to": 6113,
+      "start_s": 200.5,
+      "end_s": 203.76666666666668
+    },
+    {
+      "id": "s43",
+      "kind": "flight",
+      "objective": "Fly out over Europe and in toward baarle",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          4.928941873643408,
+          51.438917913565895
+        ],
+        "z": 7.2
+      },
+      "tag": "Number 6",
+      "overlays": [],
+      "from": 6113,
+      "to": 6224,
+      "start_s": 203.76666666666668,
+      "end_s": 207.46666666666667
+    },
+    {
+      "id": "s44",
+      "kind": "hook",
+      "objective": "Close on the largest Belgian exclave: red Belgium with blue Dutch holes inside it",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          4.928941873643408,
+          51.438917913565895
+        ],
+        "z": 14.4
+      },
+      "tag": "Belgium inside the Netherlands",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "baarleBE",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.5,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "baarleNL",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.7,
+          "keep": true,
+          "t": 0.4
+        },
+        {
+          "k": "label",
+          "at": [
+            4.928941873643408,
+            51.438917913565895
+          ],
+          "text": "Belgium",
+          "kind": "zone",
+          "t": 0.5,
+          "dy": -40
+        }
+      ],
+      "from": 6224,
+      "to": 6475,
+      "start_s": 207.46666666666667,
+      "end_s": 215.83333333333334
+    },
+    {
+      "id": "s45",
+      "kind": "all",
+      "objective": "Pull out to all 22 Belgian exclaves around Baarle",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          4.92933333,
+          51.446000000000005
+        ],
+        "z": 13.1
+      },
+      "tag": "22 Belgian exclaves, 7 Dutch inside them",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "baarleBE",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.5,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "baarleNL",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.7,
+          "keep": true,
+          "t": 0.4
+        },
+        {
+          "k": "label",
+          "at": [
+            4.9533333299999995,
+            51.42
+          ],
+          "text": "Netherlands",
+          "kind": "country",
+          "t": 0.8,
+          "dy": 0
+        }
+      ],
+      "from": 6475,
+      "to": 6649,
+      "start_s": 215.83333333333334,
+      "end_s": 221.63333333333333
+    },
+    {
+      "id": "s46",
+      "kind": "why",
+      "objective": "The town centre with the treaty year",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          4.93333333,
+          51.45
+        ],
+        "z": 14
+      },
+      "tag": "Breda and Brabant land deals",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "baarleBE",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "baarleNL",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.6000000000000001,
+          "keep": true,
+          "t": 0.4
+        }
+      ],
+      "stat": {
+        "color": "#E5484D",
+        "t": 0.5,
+        "rows": [
+          {
+            "value": "1843",
+            "label": "Treaty of Maastricht fixes the border"
+          }
+        ],
+        "source": "Source: Wikipedia, Baarle-Hertog"
+      },
+      "from": 6649,
+      "to": 6899,
+      "start_s": 221.63333333333333,
+      "end_s": 229.96666666666667
+    },
+    {
+      "id": "s47",
+      "kind": "war",
+      "objective": "Wide view of the exclaves with the First World War tag",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          4.92933333,
+          51.446000000000005
+        ],
+        "z": 13.3
+      },
+      "tag": "1914-18: out of German reach",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "baarleBE",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.45,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "baarleNL",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.65,
+          "keep": true,
+          "t": 0.4
+        },
+        {
+          "k": "label",
+          "at": [
+            4.928941873643408,
+            51.438917913565895
+          ],
+          "text": "Refuge for Belgians",
+          "kind": "zone",
+          "t": 0.6,
+          "dy": -40
+        }
+      ],
+      "from": 6899,
+      "to": 7142,
+      "start_s": 229.96666666666667,
+      "end_s": 238.06666666666666
+    },
+    {
+      "id": "s48",
+      "kind": "houses",
+      "objective": "Tight on the town centre where the border crosses buildings",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          4.93333333,
+          51.45
+        ],
+        "z": 14.6
+      },
+      "tag": "The border runs through the town",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "baarleBE",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.35,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "baarleNL",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.55,
+          "keep": true,
+          "t": 0.4
+        }
+      ],
+      "from": 7142,
+      "to": 7241,
+      "start_s": 238.06666666666666,
+      "end_s": 241.36666666666667
+    },
+    {
+      "id": "s49",
+      "kind": "tables",
+      "objective": "Town centre with the restaurant label",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          4.93333333,
+          51.45
+        ],
+        "z": 14.4
+      },
+      "tag": "Move one table, change country",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "baarleBE",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.35,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "baarleNL",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.55,
+          "keep": true,
+          "t": 0.4
+        },
+        {
+          "k": "label",
+          "at": [
+            4.93333333,
+            51.45
+          ],
+          "text": "Belgian side stays open",
+          "kind": "zone",
+          "t": 0.5,
+          "dy": 60
+        }
+      ],
+      "from": 7241,
+      "to": 7400,
+      "start_s": 241.36666666666667,
+      "end_s": 246.66666666666666
+    },
+    {
+      "id": "s50",
+      "kind": "fireworks",
+      "objective": "The exclaves again with the fireworks tag",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          4.928941873643408,
+          51.438917913565895
+        ],
+        "z": 13.6
+      },
+      "tag": "Belgian fireworks, Dutch buyers",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "baarleBE",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "baarleNL",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.6000000000000001,
+          "keep": true,
+          "t": 0.4
+        }
+      ],
+      "from": 7400,
+      "to": 7516,
+      "start_s": 246.66666666666666,
+      "end_s": 250.53333333333333
+    },
+    {
+      "id": "s51",
+      "kind": "flight",
+      "objective": "Pull back over Europe for the question",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          9.2,
+          47.6
+        ],
+        "z": 5
+      },
+      "tag": "Which one?",
+      "overlays": [],
+      "from": 7516,
+      "to": 7631,
+      "start_s": 250.53333333333333,
+      "end_s": 254.36666666666667
+    }
+  ],
+  "captions": [
+    {
+      "text": "Here are six places in",
+      "from": 0,
+      "to": 35,
+      "words": [
+        {
+          "text": "Here",
+          "from": 0
+        },
+        {
+          "text": "are",
+          "from": 10
+        },
+        {
+          "text": "six",
+          "from": 14
+        },
+        {
+          "text": "places",
+          "from": 20
+        },
+        {
+          "text": "in",
+          "from": 29
+        }
+      ]
+    },
+    {
+      "text": "Europe you can only reach",
+      "from": 35,
+      "to": 70,
+      "words": [
+        {
+          "text": "Europe",
+          "from": 35
+        },
+        {
+          "text": "you",
+          "from": 41
+        },
+        {
+          "text": "can",
+          "from": 49
+        },
+        {
+          "text": "only",
+          "from": 53
+        },
+        {
+          "text": "reach",
+          "from": 60
+        }
+      ]
+    },
+    {
+      "text": "by road through another country",
+      "from": 70,
+      "to": 115,
+      "words": [
+        {
+          "text": "by",
+          "from": 70
+        },
+        {
+          "text": "road",
+          "from": 74
+        },
+        {
+          "text": "through",
+          "from": 85
+        },
+        {
+          "text": "another",
+          "from": 92
+        },
+        {
+          "text": "country",
+          "from": 100
+        }
+      ]
+    },
+    {
+      "text": "Number one Jungholz",
+      "from": 130,
+      "to": 157,
+      "words": [
+        {
+          "text": "Number",
+          "from": 130
+        },
+        {
+          "text": "one",
+          "from": 131
+        },
+        {
+          "text": "Jungholz",
+          "from": 140
+        }
+      ]
+    },
+    {
+      "text": "in Austria",
+      "from": 167,
+      "to": 184,
+      "words": [
+        {
+          "text": "in",
+          "from": 167
+        },
+        {
+          "text": "Austria",
+          "from": 170
+        }
+      ]
+    },
+    {
+      "text": "You would think every part",
+      "from": 209,
+      "to": 236,
+      "words": [
+        {
+          "text": "You",
+          "from": 209
+        },
+        {
+          "text": "would",
+          "from": 212
+        },
+        {
+          "text": "think",
+          "from": 215
+        },
+        {
+          "text": "every",
+          "from": 220
+        },
+        {
+          "text": "part",
+          "from": 227
+        }
+      ]
+    },
+    {
+      "text": "of Austria is connected to",
+      "from": 236,
+      "to": 275,
+      "words": [
+        {
+          "text": "of",
+          "from": 236
+        },
+        {
+          "text": "Austria",
+          "from": 239
+        },
+        {
+          "text": "is",
+          "from": 248
+        },
+        {
+          "text": "connected",
+          "from": 256
+        },
+        {
+          "text": "to",
+          "from": 265
+        }
+      ]
+    },
+    {
+      "text": "the rest of Austria but",
+      "from": 275,
+      "to": 312,
+      "words": [
+        {
+          "text": "the",
+          "from": 275
+        },
+        {
+          "text": "rest",
+          "from": 277
+        },
+        {
+          "text": "of",
+          "from": 282
+        },
+        {
+          "text": "Austria",
+          "from": 287
+        },
+        {
+          "text": "but",
+          "from": 307
+        }
+      ]
+    },
+    {
+      "text": "this village only touches it",
+      "from": 312,
+      "to": 356,
+      "words": [
+        {
+          "text": "this",
+          "from": 312
+        },
+        {
+          "text": "village",
+          "from": 319
+        },
+        {
+          "text": "only",
+          "from": 327
+        },
+        {
+          "text": "touches",
+          "from": 337
+        },
+        {
+          "text": "it",
+          "from": 348
+        }
+      ]
+    },
+    {
+      "text": "at one single point the",
+      "from": 356,
+      "to": 406,
+      "words": [
+        {
+          "text": "at",
+          "from": 356
+        },
+        {
+          "text": "one",
+          "from": 360
+        },
+        {
+          "text": "single",
+          "from": 367
+        },
+        {
+          "text": "point",
+          "from": 381
+        },
+        {
+          "text": "the",
+          "from": 401
+        }
+      ]
+    },
+    {
+      "text": "top of this mountain",
+      "from": 406,
+      "to": 428,
+      "words": [
+        {
+          "text": "top",
+          "from": 406
+        },
+        {
+          "text": "of",
+          "from": 411
+        },
+        {
+          "text": "this",
+          "from": 415
+        },
+        {
+          "text": "mountain",
+          "from": 418
+        }
+      ]
+    },
+    {
+      "text": "So to drive anywhere else",
+      "from": 447,
+      "to": 479,
+      "words": [
+        {
+          "text": "So",
+          "from": 447
+        },
+        {
+          "text": "to",
+          "from": 451
+        },
+        {
+          "text": "drive",
+          "from": 455
+        },
+        {
+          "text": "anywhere",
+          "from": 460
+        },
+        {
+          "text": "else",
+          "from": 468
+        }
+      ]
+    },
+    {
+      "text": "in Austria",
+      "from": 479,
+      "to": 495,
+      "words": [
+        {
+          "text": "in",
+          "from": 479
+        },
+        {
+          "text": "Austria",
+          "from": 484
+        }
+      ]
+    },
+    {
+      "text": "you have to leave the",
+      "from": 504,
+      "to": 519,
+      "words": [
+        {
+          "text": "you",
+          "from": 504
+        },
+        {
+          "text": "have",
+          "from": 505
+        },
+        {
+          "text": "to",
+          "from": 508
+        },
+        {
+          "text": "leave",
+          "from": 510
+        },
+        {
+          "text": "the",
+          "from": 515
+        }
+      ]
+    },
+    {
+      "text": "country and go through Germany",
+      "from": 519,
+      "to": 552,
+      "words": [
+        {
+          "text": "country",
+          "from": 519
+        },
+        {
+          "text": "and",
+          "from": 526
+        },
+        {
+          "text": "go",
+          "from": 534
+        },
+        {
+          "text": "through",
+          "from": 538
+        },
+        {
+          "text": "Germany",
+          "from": 542
+        }
+      ]
+    },
+    {
+      "text": "first",
+      "from": 552,
+      "to": 563,
+      "words": [
+        {
+          "text": "first",
+          "from": 552
+        }
+      ]
+    },
+    {
+      "text": "It ended up Austrian because",
+      "from": 584,
+      "to": 624,
+      "words": [
+        {
+          "text": "It",
+          "from": 584
+        },
+        {
+          "text": "ended",
+          "from": 587
+        },
+        {
+          "text": "up",
+          "from": 593
+        },
+        {
+          "text": "Austrian",
+          "from": 601
+        },
+        {
+          "text": "because",
+          "from": 613
+        }
+      ]
+    },
+    {
+      "text": "in 1342",
+      "from": 624,
+      "to": 652,
+      "words": [
+        {
+          "text": "in",
+          "from": 624
+        },
+        {
+          "text": "1342",
+          "from": 630
+        }
+      ]
+    },
+    {
+      "text": "a farmer from Wertach in",
+      "from": 663,
+      "to": 697,
+      "words": [
+        {
+          "text": "a",
+          "from": 663
+        },
+        {
+          "text": "farmer",
+          "from": 664
+        },
+        {
+          "text": "from",
+          "from": 669
+        },
+        {
+          "text": "Wertach",
+          "from": 677
+        },
+        {
+          "text": "in",
+          "from": 692
+        }
+      ]
+    },
+    {
+      "text": "Germany sold this land to",
+      "from": 697,
+      "to": 740,
+      "words": [
+        {
+          "text": "Germany",
+          "from": 697
+        },
+        {
+          "text": "sold",
+          "from": 706
+        },
+        {
+          "text": "this",
+          "from": 719
+        },
+        {
+          "text": "land",
+          "from": 727
+        },
+        {
+          "text": "to",
+          "from": 734
+        }
+      ]
+    },
+    {
+      "text": "an Austrian taxman from nearby",
+      "from": 740,
+      "to": 788,
+      "words": [
+        {
+          "text": "an",
+          "from": 740
+        },
+        {
+          "text": "Austrian",
+          "from": 742
+        },
+        {
+          "text": "taxman",
+          "from": 754
+        },
+        {
+          "text": "from",
+          "from": 772
+        },
+        {
+          "text": "nearby",
+          "from": 782
+        }
+      ]
+    },
+    {
+      "text": "Tannheim",
+      "from": 788,
+      "to": 799,
+      "words": [
+        {
+          "text": "Tannheim",
+          "from": 788
+        }
+      ]
+    },
+    {
+      "text": "And right here on the",
+      "from": 805,
+      "to": 844,
+      "words": [
+        {
+          "text": "And",
+          "from": 805
+        },
+        {
+          "text": "right",
+          "from": 827
+        },
+        {
+          "text": "here",
+          "from": 832
+        },
+        {
+          "text": "on",
+          "from": 838
+        },
+        {
+          "text": "the",
+          "from": 841
+        }
+      ]
+    },
+    {
+      "text": "summit",
+      "from": 844,
+      "to": 854,
+      "words": [
+        {
+          "text": "summit",
+          "from": 844
+        }
+      ]
+    },
+    {
+      "text": "four borders meet",
+      "from": 862,
+      "to": 890,
+      "words": [
+        {
+          "text": "four",
+          "from": 862
+        },
+        {
+          "text": "borders",
+          "from": 866
+        },
+        {
+          "text": "meet",
+          "from": 879
+        }
+      ]
+    },
+    {
+      "text": "two Austrian villages and two",
+      "from": 899,
+      "to": 940,
+      "words": [
+        {
+          "text": "two",
+          "from": 899
+        },
+        {
+          "text": "Austrian",
+          "from": 905
+        },
+        {
+          "text": "villages",
+          "from": 913
+        },
+        {
+          "text": "and",
+          "from": 923
+        },
+        {
+          "text": "two",
+          "from": 936
+        }
+      ]
+    },
+    {
+      "text": "German ones",
+      "from": 940,
+      "to": 958,
+      "words": [
+        {
+          "text": "German",
+          "from": 940
+        },
+        {
+          "text": "ones",
+          "from": 948
+        }
+      ]
+    },
+    {
+      "text": "Until 2002 the village even",
+      "from": 970,
+      "to": 1021,
+      "words": [
+        {
+          "text": "Until",
+          "from": 970
+        },
+        {
+          "text": "2002",
+          "from": 980
+        },
+        {
+          "text": "the",
+          "from": 1004
+        },
+        {
+          "text": "village",
+          "from": 1006
+        },
+        {
+          "text": "even",
+          "from": 1012
+        }
+      ]
+    },
+    {
+      "text": "used the German mark instead",
+      "from": 1021,
+      "to": 1057,
+      "words": [
+        {
+          "text": "used",
+          "from": 1021
+        },
+        {
+          "text": "the",
+          "from": 1028
+        },
+        {
+          "text": "German",
+          "from": 1031
+        },
+        {
+          "text": "mark",
+          "from": 1038
+        },
+        {
+          "text": "instead",
+          "from": 1048
+        }
+      ]
+    },
+    {
+      "text": "of the Austrian schilling",
+      "from": 1057,
+      "to": 1092,
+      "words": [
+        {
+          "text": "of",
+          "from": 1057
+        },
+        {
+          "text": "the",
+          "from": 1064
+        },
+        {
+          "text": "Austrian",
+          "from": 1066
+        },
+        {
+          "text": "schilling",
+          "from": 1072
+        }
+      ]
+    },
+    {
+      "text": "And with fewer than three",
+      "from": 1106,
+      "to": 1129,
+      "words": [
+        {
+          "text": "And",
+          "from": 1106
+        },
+        {
+          "text": "with",
+          "from": 1109
+        },
+        {
+          "text": "fewer",
+          "from": 1113
+        },
+        {
+          "text": "than",
+          "from": 1119
+        },
+        {
+          "text": "three",
+          "from": 1125
+        }
+      ]
+    },
+    {
+      "text": "hundred people it had three",
+      "from": 1129,
+      "to": 1169,
+      "words": [
+        {
+          "text": "hundred",
+          "from": 1129
+        },
+        {
+          "text": "people",
+          "from": 1133
+        },
+        {
+          "text": "it",
+          "from": 1152
+        },
+        {
+          "text": "had",
+          "from": 1156
+        },
+        {
+          "text": "three",
+          "from": 1159
+        }
+      ]
+    },
+    {
+      "text": "Austrian bank branches until 2015",
+      "from": 1169,
+      "to": 1231,
+      "words": [
+        {
+          "text": "Austrian",
+          "from": 1169
+        },
+        {
+          "text": "bank",
+          "from": 1180
+        },
+        {
+          "text": "branches",
+          "from": 1189
+        },
+        {
+          "text": "until",
+          "from": 1204
+        },
+        {
+          "text": "2015",
+          "from": 1211
+        }
+      ]
+    },
+    {
+      "text": "the highest bank density in",
+      "from": 1243,
+      "to": 1279,
+      "words": [
+        {
+          "text": "the",
+          "from": 1243
+        },
+        {
+          "text": "highest",
+          "from": 1247
+        },
+        {
+          "text": "bank",
+          "from": 1253
+        },
+        {
+          "text": "density",
+          "from": 1261
+        },
+        {
+          "text": "in",
+          "from": 1273
+        }
+      ]
+    },
+    {
+      "text": "all of Austria",
+      "from": 1279,
+      "to": 1302,
+      "words": [
+        {
+          "text": "all",
+          "from": 1279
+        },
+        {
+          "text": "of",
+          "from": 1285
+        },
+        {
+          "text": "Austria",
+          "from": 1290
+        }
+      ]
+    },
+    {
+      "text": "Letters can carry either a",
+      "from": 1316,
+      "to": 1349,
+      "words": [
+        {
+          "text": "Letters",
+          "from": 1316
+        },
+        {
+          "text": "can",
+          "from": 1323
+        },
+        {
+          "text": "carry",
+          "from": 1330
+        },
+        {
+          "text": "either",
+          "from": 1337
+        },
+        {
+          "text": "a",
+          "from": 1345
+        }
+      ]
+    },
+    {
+      "text": "German or an Austrian postcode",
+      "from": 1349,
+      "to": 1395,
+      "words": [
+        {
+          "text": "German",
+          "from": 1349
+        },
+        {
+          "text": "or",
+          "from": 1357
+        },
+        {
+          "text": "an",
+          "from": 1366
+        },
+        {
+          "text": "Austrian",
+          "from": 1370
+        },
+        {
+          "text": "postcode",
+          "from": 1379
+        }
+      ]
+    },
+    {
+      "text": "Number two the Kleinwalsertal",
+      "from": 1411,
+      "to": 1454,
+      "words": [
+        {
+          "text": "Number",
+          "from": 1411
+        },
+        {
+          "text": "two",
+          "from": 1420
+        },
+        {
+          "text": "the",
+          "from": 1435
+        },
+        {
+          "text": "Kleinwalsertal",
+          "from": 1435
+        }
+      ]
+    },
+    {
+      "text": "also in Austria",
+      "from": 1468,
+      "to": 1492,
+      "words": [
+        {
+          "text": "also",
+          "from": 1468
+        },
+        {
+          "text": "in",
+          "from": 1477
+        },
+        {
+          "text": "Austria",
+          "from": 1482
+        }
+      ]
+    },
+    {
+      "text": "You would think you could",
+      "from": 1507,
+      "to": 1532,
+      "words": [
+        {
+          "text": "You",
+          "from": 1507
+        },
+        {
+          "text": "would",
+          "from": 1517
+        },
+        {
+          "text": "think",
+          "from": 1520
+        },
+        {
+          "text": "you",
+          "from": 1524
+        },
+        {
+          "text": "could",
+          "from": 1528
+        }
+      ]
+    },
+    {
+      "text": "drive to every part of",
+      "from": 1532,
+      "to": 1556,
+      "words": [
+        {
+          "text": "drive",
+          "from": 1532
+        },
+        {
+          "text": "to",
+          "from": 1537
+        },
+        {
+          "text": "every",
+          "from": 1541
+        },
+        {
+          "text": "part",
+          "from": 1547
+        },
+        {
+          "text": "of",
+          "from": 1554
+        }
+      ]
+    },
+    {
+      "text": "Austria from Austria but this",
+      "from": 1556,
+      "to": 1610,
+      "words": [
+        {
+          "text": "Austria",
+          "from": 1556
+        },
+        {
+          "text": "from",
+          "from": 1567
+        },
+        {
+          "text": "Austria",
+          "from": 1577
+        },
+        {
+          "text": "but",
+          "from": 1586
+        },
+        {
+          "text": "this",
+          "from": 1605
+        }
+      ]
+    },
+    {
+      "text": "valley has no road to",
+      "from": 1610,
+      "to": 1649,
+      "words": [
+        {
+          "text": "valley",
+          "from": 1610
+        },
+        {
+          "text": "has",
+          "from": 1616
+        },
+        {
+          "text": "no",
+          "from": 1625
+        },
+        {
+          "text": "road",
+          "from": 1634
+        },
+        {
+          "text": "to",
+          "from": 1642
+        }
+      ]
+    },
+    {
+      "text": "the rest of the country",
+      "from": 1649,
+      "to": 1667,
+      "words": [
+        {
+          "text": "the",
+          "from": 1649
+        },
+        {
+          "text": "rest",
+          "from": 1651
+        },
+        {
+          "text": "of",
+          "from": 1655
+        },
+        {
+          "text": "the",
+          "from": 1660
+        },
+        {
+          "text": "country",
+          "from": 1662
+        }
+      ]
+    },
+    {
+      "text": "at all",
+      "from": 1667,
+      "to": 1678,
+      "words": [
+        {
+          "text": "at",
+          "from": 1667
+        },
+        {
+          "text": "all",
+          "from": 1673
+        }
+      ]
+    },
+    {
+      "text": "Its",
+      "from": 1678,
+      "to": 1692,
+      "words": [
+        {
+          "text": "Its",
+          "from": 1678
+        }
+      ]
+    },
+    {
+      "text": "one public road runs north",
+      "from": 1700,
+      "to": 1748,
+      "words": [
+        {
+          "text": "one",
+          "from": 1700
+        },
+        {
+          "text": "public",
+          "from": 1706
+        },
+        {
+          "text": "road",
+          "from": 1714
+        },
+        {
+          "text": "runs",
+          "from": 1727
+        },
+        {
+          "text": "north",
+          "from": 1734
+        }
+      ]
+    },
+    {
+      "text": "here into the German town",
+      "from": 1755,
+      "to": 1791,
+      "words": [
+        {
+          "text": "here",
+          "from": 1755
+        },
+        {
+          "text": "into",
+          "from": 1767
+        },
+        {
+          "text": "the",
+          "from": 1771
+        },
+        {
+          "text": "German",
+          "from": 1774
+        },
+        {
+          "text": "town",
+          "from": 1782
+        }
+      ]
+    },
+    {
+      "text": "of Oberstdorf",
+      "from": 1791,
+      "to": 1815,
+      "words": [
+        {
+          "text": "of",
+          "from": 1791
+        },
+        {
+          "text": "Oberstdorf",
+          "from": 1798
+        }
+      ]
+    },
+    {
+      "text": "with no link to Austria's",
+      "from": 1826,
+      "to": 1859,
+      "words": [
+        {
+          "text": "with",
+          "from": 1826
+        },
+        {
+          "text": "no",
+          "from": 1829
+        },
+        {
+          "text": "link",
+          "from": 1835
+        },
+        {
+          "text": "to",
+          "from": 1841
+        },
+        {
+          "text": "Austria's",
+          "from": 1846
+        }
+      ]
+    },
+    {
+      "text": "own roads",
+      "from": 1859,
+      "to": 1874,
+      "words": [
+        {
+          "text": "own",
+          "from": 1859
+        },
+        {
+          "text": "roads",
+          "from": 1864
+        }
+      ]
+    },
+    {
+      "text": "So from 1891 until 1995",
+      "from": 1894,
+      "to": 1952,
+      "words": [
+        {
+          "text": "So",
+          "from": 1894
+        },
+        {
+          "text": "from",
+          "from": 1900
+        },
+        {
+          "text": "1891",
+          "from": 1904
+        },
+        {
+          "text": "until",
+          "from": 1919
+        },
+        {
+          "text": "1995",
+          "from": 1934
+        }
+      ]
+    },
+    {
+      "text": "it was in a customs",
+      "from": 1965,
+      "to": 1981,
+      "words": [
+        {
+          "text": "it",
+          "from": 1965
+        },
+        {
+          "text": "was",
+          "from": 1966
+        },
+        {
+          "text": "in",
+          "from": 1969
+        },
+        {
+          "text": "a",
+          "from": 1972
+        },
+        {
+          "text": "customs",
+          "from": 1973
+        }
+      ]
+    },
+    {
+      "text": "union with Germany and used",
+      "from": 1981,
+      "to": 2018,
+      "words": [
+        {
+          "text": "union",
+          "from": 1981
+        },
+        {
+          "text": "with",
+          "from": 1991
+        },
+        {
+          "text": "Germany",
+          "from": 1997
+        },
+        {
+          "text": "and",
+          "from": 2003
+        },
+        {
+          "text": "used",
+          "from": 2014
+        }
+      ]
+    },
+    {
+      "text": "the German Mark as its",
+      "from": 2018,
+      "to": 2048,
+      "words": [
+        {
+          "text": "the",
+          "from": 2018
+        },
+        {
+          "text": "German",
+          "from": 2023
+        },
+        {
+          "text": "Mark",
+          "from": 2030
+        },
+        {
+          "text": "as",
+          "from": 2037
+        },
+        {
+          "text": "its",
+          "from": 2045
+        }
+      ]
+    },
+    {
+      "text": "money",
+      "from": 2048,
+      "to": 2057,
+      "words": [
+        {
+          "text": "money",
+          "from": 2048
+        }
+      ]
+    },
+    {
+      "text": "It still has a German",
+      "from": 2075,
+      "to": 2098,
+      "words": [
+        {
+          "text": "It",
+          "from": 2075
+        },
+        {
+          "text": "still",
+          "from": 2079
+        },
+        {
+          "text": "has",
+          "from": 2084
+        },
+        {
+          "text": "a",
+          "from": 2089
+        },
+        {
+          "text": "German",
+          "from": 2092
+        }
+      ]
+    },
+    {
+      "text": "postcode too although its German",
+      "from": 2098,
+      "to": 2144,
+      "words": [
+        {
+          "text": "postcode",
+          "from": 2098
+        },
+        {
+          "text": "too",
+          "from": 2111
+        },
+        {
+          "text": "although",
+          "from": 2129
+        },
+        {
+          "text": "its",
+          "from": 2134
+        },
+        {
+          "text": "German",
+          "from": 2137
+        }
+      ]
+    },
+    {
+      "text": "phone code was dropped in",
+      "from": 2144,
+      "to": 2173,
+      "words": [
+        {
+          "text": "phone",
+          "from": 2144
+        },
+        {
+          "text": "code",
+          "from": 2150
+        },
+        {
+          "text": "was",
+          "from": 2158
+        },
+        {
+          "text": "dropped",
+          "from": 2161
+        },
+        {
+          "text": "in",
+          "from": 2167
+        }
+      ]
+    },
+    {
+      "text": "2003",
+      "from": 2173,
+      "to": 2181,
+      "words": [
+        {
+          "text": "2003",
+          "from": 2173
+        }
+      ]
+    },
+    {
+      "text": "Its sales tax matches Germany's",
+      "from": 2214,
+      "to": 2262,
+      "words": [
+        {
+          "text": "Its",
+          "from": 2214
+        },
+        {
+          "text": "sales",
+          "from": 2219
+        },
+        {
+          "text": "tax",
+          "from": 2225
+        },
+        {
+          "text": "matches",
+          "from": 2233
+        },
+        {
+          "text": "Germany's",
+          "from": 2245
+        }
+      ]
+    },
+    {
+      "text": "rate not Austria's and an",
+      "from": 2262,
+      "to": 2303,
+      "words": [
+        {
+          "text": "rate",
+          "from": 2262
+        },
+        {
+          "text": "not",
+          "from": 2272
+        },
+        {
+          "text": "Austria's",
+          "from": 2275
+        },
+        {
+          "text": "and",
+          "from": 2299
+        },
+        {
+          "text": "an",
+          "from": 2302
+        }
+      ]
+    },
+    {
+      "text": "estimated six billion euros of",
+      "from": 2303,
+      "to": 2353,
+      "words": [
+        {
+          "text": "estimated",
+          "from": 2303
+        },
+        {
+          "text": "six",
+          "from": 2312
+        },
+        {
+          "text": "billion",
+          "from": 2326
+        },
+        {
+          "text": "euros",
+          "from": 2335
+        },
+        {
+          "text": "of",
+          "from": 2345
+        }
+      ]
+    },
+    {
+      "text": "German money has been hidden",
+      "from": 2353,
+      "to": 2383,
+      "words": [
+        {
+          "text": "German",
+          "from": 2353
+        },
+        {
+          "text": "money",
+          "from": 2359
+        },
+        {
+          "text": "has",
+          "from": 2368
+        },
+        {
+          "text": "been",
+          "from": 2372
+        },
+        {
+          "text": "hidden",
+          "from": 2376
+        }
+      ]
+    },
+    {
+      "text": "here",
+      "from": 2383,
+      "to": 2395,
+      "words": [
+        {
+          "text": "here",
+          "from": 2383
+        }
+      ]
+    },
+    {
+      "text": "And Austrian police can't drive",
+      "from": 2411,
+      "to": 2451,
+      "words": [
+        {
+          "text": "And",
+          "from": 2411
+        },
+        {
+          "text": "Austrian",
+          "from": 2416
+        },
+        {
+          "text": "police",
+          "from": 2425
+        },
+        {
+          "text": "can't",
+          "from": 2432
+        },
+        {
+          "text": "drive",
+          "from": 2446
+        }
+      ]
+    },
+    {
+      "text": "an arrested German out through",
+      "from": 2451,
+      "to": 2486,
+      "words": [
+        {
+          "text": "an",
+          "from": 2451
+        },
+        {
+          "text": "arrested",
+          "from": 2454
+        },
+        {
+          "text": "German",
+          "from": 2458
+        },
+        {
+          "text": "out",
+          "from": 2473
+        },
+        {
+          "text": "through",
+          "from": 2480
+        }
+      ]
+    },
+    {
+      "text": "Germany so they fly them",
+      "from": 2486,
+      "to": 2525,
+      "words": [
+        {
+          "text": "Germany",
+          "from": 2486
+        },
+        {
+          "text": "so",
+          "from": 2505
+        },
+        {
+          "text": "they",
+          "from": 2509
+        },
+        {
+          "text": "fly",
+          "from": 2513
+        },
+        {
+          "text": "them",
+          "from": 2519
+        }
+      ]
+    },
+    {
+      "text": "out by helicopter instead",
+      "from": 2525,
+      "to": 2557,
+      "words": [
+        {
+          "text": "out",
+          "from": 2525
+        },
+        {
+          "text": "by",
+          "from": 2529
+        },
+        {
+          "text": "helicopter",
+          "from": 2533
+        },
+        {
+          "text": "instead",
+          "from": 2543
+        }
+      ]
+    },
+    {
+      "text": "Even the ambulances here are",
+      "from": 2582,
+      "to": 2612,
+      "words": [
+        {
+          "text": "Even",
+          "from": 2582
+        },
+        {
+          "text": "the",
+          "from": 2582
+        },
+        {
+          "text": "ambulances",
+          "from": 2586
+        },
+        {
+          "text": "here",
+          "from": 2602
+        },
+        {
+          "text": "are",
+          "from": 2609
+        }
+      ]
+    },
+    {
+      "text": "German run by the Bavarian",
+      "from": 2612,
+      "to": 2649,
+      "words": [
+        {
+          "text": "German",
+          "from": 2612
+        },
+        {
+          "text": "run",
+          "from": 2626
+        },
+        {
+          "text": "by",
+          "from": 2629
+        },
+        {
+          "text": "the",
+          "from": 2634
+        },
+        {
+          "text": "Bavarian",
+          "from": 2637
+        }
+      ]
+    },
+    {
+      "text": "Red Cross",
+      "from": 2649,
+      "to": 2667,
+      "words": [
+        {
+          "text": "Red",
+          "from": 2649
+        },
+        {
+          "text": "Cross",
+          "from": 2654
+        }
+      ]
+    },
+    {
+      "text": "Number three Büsingen",
+      "from": 2685,
+      "to": 2714,
+      "words": [
+        {
+          "text": "Number",
+          "from": 2685
+        },
+        {
+          "text": "three",
+          "from": 2689
+        },
+        {
+          "text": "Büsingen",
+          "from": 2697
+        }
+      ]
+    },
+    {
+      "text": "in Germany",
+      "from": 2725,
+      "to": 2740,
+      "words": [
+        {
+          "text": "in",
+          "from": 2725
+        },
+        {
+          "text": "Germany",
+          "from": 2731
+        }
+      ]
+    },
+    {
+      "text": "In 1918",
+      "from": 2762,
+      "to": 2782,
+      "words": [
+        {
+          "text": "In",
+          "from": 2762
+        },
+        {
+          "text": "1918",
+          "from": 2768
+        }
+      ]
+    },
+    {
+      "text": "ninety-six percent of voters in",
+      "from": 2793,
+      "to": 2837,
+      "words": [
+        {
+          "text": "ninety-six",
+          "from": 2793
+        },
+        {
+          "text": "percent",
+          "from": 2808
+        },
+        {
+          "text": "of",
+          "from": 2817
+        },
+        {
+          "text": "voters",
+          "from": 2822
+        },
+        {
+          "text": "in",
+          "from": 2828
+        }
+      ]
+    },
+    {
+      "text": "this German village voted to",
+      "from": 2837,
+      "to": 2873,
+      "words": [
+        {
+          "text": "this",
+          "from": 2837
+        },
+        {
+          "text": "German",
+          "from": 2840
+        },
+        {
+          "text": "village",
+          "from": 2846
+        },
+        {
+          "text": "voted",
+          "from": 2855
+        },
+        {
+          "text": "to",
+          "from": 2867
+        }
+      ]
+    },
+    {
+      "text": "join Switzerland",
+      "from": 2873,
+      "to": 2891,
+      "words": [
+        {
+          "text": "join",
+          "from": 2873
+        },
+        {
+          "text": "Switzerland",
+          "from": 2879
+        }
+      ]
+    },
+    {
+      "text": "Today it is still German",
+      "from": 2910,
+      "to": 2944,
+      "words": [
+        {
+          "text": "Today",
+          "from": 2910
+        },
+        {
+          "text": "it",
+          "from": 2921
+        },
+        {
+          "text": "is",
+          "from": 2926
+        },
+        {
+          "text": "still",
+          "from": 2927
+        },
+        {
+          "text": "German",
+          "from": 2934
+        }
+      ]
+    },
+    {
+      "text": "surrounded by the Swiss cantons",
+      "from": 2950,
+      "to": 2992,
+      "words": [
+        {
+          "text": "surrounded",
+          "from": 2950
+        },
+        {
+          "text": "by",
+          "from": 2957
+        },
+        {
+          "text": "the",
+          "from": 2969
+        },
+        {
+          "text": "Swiss",
+          "from": 2971
+        },
+        {
+          "text": "cantons",
+          "from": 2976
+        }
+      ]
+    },
+    {
+      "text": "of Schaffhausen Zürich",
+      "from": 2992,
+      "to": 3032,
+      "words": [
+        {
+          "text": "of",
+          "from": 2992
+        },
+        {
+          "text": "Schaffhausen",
+          "from": 2998
+        },
+        {
+          "text": "Zürich",
+          "from": 3014
+        }
+      ]
+    },
+    {
+      "text": "and Thurgau",
+      "from": 3044,
+      "to": 3061,
+      "words": [
+        {
+          "text": "and",
+          "from": 3044
+        },
+        {
+          "text": "Thurgau",
+          "from": 3047
+        }
+      ]
+    },
+    {
+      "text": "No land moved because Switzerland",
+      "from": 3070,
+      "to": 3118,
+      "words": [
+        {
+          "text": "No",
+          "from": 3070
+        },
+        {
+          "text": "land",
+          "from": 3077
+        },
+        {
+          "text": "moved",
+          "from": 3084
+        },
+        {
+          "text": "because",
+          "from": 3094
+        },
+        {
+          "text": "Switzerland",
+          "from": 3106
+        }
+      ]
+    },
+    {
+      "text": "could not offer anything suitable",
+      "from": 3118,
+      "to": 3159,
+      "words": [
+        {
+          "text": "could",
+          "from": 3118
+        },
+        {
+          "text": "not",
+          "from": 3127
+        },
+        {
+          "text": "offer",
+          "from": 3132
+        },
+        {
+          "text": "anything",
+          "from": 3140
+        },
+        {
+          "text": "suitable",
+          "from": 3147
+        }
+      ]
+    },
+    {
+      "text": "in exchange",
+      "from": 3159,
+      "to": 3180,
+      "words": [
+        {
+          "text": "in",
+          "from": 3159
+        },
+        {
+          "text": "exchange",
+          "from": 3169
+        }
+      ]
+    },
+    {
+      "text": "A Swiss strip at its",
+      "from": 3202,
+      "to": 3244,
+      "words": [
+        {
+          "text": "A",
+          "from": 3202
+        },
+        {
+          "text": "Swiss",
+          "from": 3205
+        },
+        {
+          "text": "strip",
+          "from": 3212
+        },
+        {
+          "text": "at",
+          "from": 3232
+        },
+        {
+          "text": "its",
+          "from": 3241
+        }
+      ]
+    },
+    {
+      "text": "narrowest about 680 meters wide",
+      "from": 3244,
+      "to": 3307,
+      "words": [
+        {
+          "text": "narrowest",
+          "from": 3244
+        },
+        {
+          "text": "about",
+          "from": 3259
+        },
+        {
+          "text": "680",
+          "from": 3264
+        },
+        {
+          "text": "meters",
+          "from": 3275
+        },
+        {
+          "text": "wide",
+          "from": 3292
+        }
+      ]
+    },
+    {
+      "text": "separates it from the rest",
+      "from": 3315,
+      "to": 3347,
+      "words": [
+        {
+          "text": "separates",
+          "from": 3315
+        },
+        {
+          "text": "it",
+          "from": 3325
+        },
+        {
+          "text": "from",
+          "from": 3333
+        },
+        {
+          "text": "the",
+          "from": 3338
+        },
+        {
+          "text": "rest",
+          "from": 3342
+        }
+      ]
+    },
+    {
+      "text": "of Germany",
+      "from": 3347,
+      "to": 3364,
+      "words": [
+        {
+          "text": "of",
+          "from": 3347
+        },
+        {
+          "text": "Germany",
+          "from": 3353
+        }
+      ]
+    },
+    {
+      "text": "People there pay mostly in",
+      "from": 3373,
+      "to": 3412,
+      "words": [
+        {
+          "text": "People",
+          "from": 3373
+        },
+        {
+          "text": "there",
+          "from": 3380
+        },
+        {
+          "text": "pay",
+          "from": 3387
+        },
+        {
+          "text": "mostly",
+          "from": 3392
+        },
+        {
+          "text": "in",
+          "from": 3403
+        }
+      ]
+    },
+    {
+      "text": "Swiss francs although the euro",
+      "from": 3412,
+      "to": 3454,
+      "words": [
+        {
+          "text": "Swiss",
+          "from": 3412
+        },
+        {
+          "text": "francs",
+          "from": 3416
+        },
+        {
+          "text": "although",
+          "from": 3440
+        },
+        {
+          "text": "the",
+          "from": 3445
+        },
+        {
+          "text": "euro",
+          "from": 3449
+        }
+      ]
+    },
+    {
+      "text": "is legal tender",
+      "from": 3454,
+      "to": 3479,
+      "words": [
+        {
+          "text": "is",
+          "from": 3454
+        },
+        {
+          "text": "legal",
+          "from": 3463
+        },
+        {
+          "text": "tender",
+          "from": 3468
+        }
+      ]
+    },
+    {
+      "text": "Police from the Swiss canton",
+      "from": 3494,
+      "to": 3529,
+      "words": [
+        {
+          "text": "Police",
+          "from": 3494
+        },
+        {
+          "text": "from",
+          "from": 3501
+        },
+        {
+          "text": "the",
+          "from": 3508
+        },
+        {
+          "text": "Swiss",
+          "from": 3511
+        },
+        {
+          "text": "canton",
+          "from": 3516
+        }
+      ]
+    },
+    {
+      "text": "of Schaffhausen may arrest people",
+      "from": 3529,
+      "to": 3577,
+      "words": [
+        {
+          "text": "of",
+          "from": 3529
+        },
+        {
+          "text": "Schaffhausen",
+          "from": 3532
+        },
+        {
+          "text": "may",
+          "from": 3551
+        },
+        {
+          "text": "arrest",
+          "from": 3559
+        },
+        {
+          "text": "people",
+          "from": 3566
+        }
+      ]
+    },
+    {
+      "text": "there and bring them into",
+      "from": 3577,
+      "to": 3605,
+      "words": [
+        {
+          "text": "there",
+          "from": 3577
+        },
+        {
+          "text": "and",
+          "from": 3584
+        },
+        {
+          "text": "bring",
+          "from": 3590
+        },
+        {
+          "text": "them",
+          "from": 3596
+        },
+        {
+          "text": "into",
+          "from": 3601
+        }
+      ]
+    },
+    {
+      "text": "Switzerland",
+      "from": 3605,
+      "to": 3614,
+      "words": [
+        {
+          "text": "Switzerland",
+          "from": 3605
+        }
+      ]
+    },
+    {
+      "text": "Its border with Switzerland is",
+      "from": 3636,
+      "to": 3669,
+      "words": [
+        {
+          "text": "Its",
+          "from": 3636
+        },
+        {
+          "text": "border",
+          "from": 3639
+        },
+        {
+          "text": "with",
+          "from": 3646
+        },
+        {
+          "text": "Switzerland",
+          "from": 3652
+        },
+        {
+          "text": "is",
+          "from": 3658
+        }
+      ]
+    },
+    {
+      "text": "seventeen kilometers long and marked",
+      "from": 3669,
+      "to": 3715,
+      "words": [
+        {
+          "text": "seventeen",
+          "from": 3669
+        },
+        {
+          "text": "kilometers",
+          "from": 3678
+        },
+        {
+          "text": "long",
+          "from": 3688
+        },
+        {
+          "text": "and",
+          "from": 3702
+        },
+        {
+          "text": "marked",
+          "from": 3710
+        }
+      ]
+    },
+    {
+      "text": "by one hundred twenty-three stones",
+      "from": 3715,
+      "to": 3758,
+      "words": [
+        {
+          "text": "by",
+          "from": 3715
+        },
+        {
+          "text": "one",
+          "from": 3723
+        },
+        {
+          "text": "hundred",
+          "from": 3728
+        },
+        {
+          "text": "twenty-three",
+          "from": 3732
+        },
+        {
+          "text": "stones",
+          "from": 3741
+        }
+      ]
+    },
+    {
+      "text": "About one thousand five hundred",
+      "from": 3775,
+      "to": 3791,
+      "words": [
+        {
+          "text": "About",
+          "from": 3775
+        },
+        {
+          "text": "one",
+          "from": 3779
+        },
+        {
+          "text": "thousand",
+          "from": 3781
+        },
+        {
+          "text": "five",
+          "from": 3784
+        },
+        {
+          "text": "hundred",
+          "from": 3786
+        }
+      ]
+    },
+    {
+      "text": "forty-eight people live there",
+      "from": 3791,
+      "to": 3849,
+      "words": [
+        {
+          "text": "forty-eight",
+          "from": 3791
+        },
+        {
+          "text": "people",
+          "from": 3815
+        },
+        {
+          "text": "live",
+          "from": 3835
+        },
+        {
+          "text": "there",
+          "from": 3841
+        }
+      ]
+    },
+    {
+      "text": "Number four Campione d'Italia",
+      "from": 3865,
+      "to": 3902,
+      "words": [
+        {
+          "text": "Number",
+          "from": 3865
+        },
+        {
+          "text": "four",
+          "from": 3865
+        },
+        {
+          "text": "Campione",
+          "from": 3872
+        },
+        {
+          "text": "d'Italia",
+          "from": 3886
+        }
+      ]
+    },
+    {
+      "text": "in Italy",
+      "from": 3912,
+      "to": 3936,
+      "words": [
+        {
+          "text": "in",
+          "from": 3912
+        },
+        {
+          "text": "Italy",
+          "from": 3926
+        }
+      ]
+    },
+    {
+      "text": "This town is in Italy",
+      "from": 3957,
+      "to": 3997,
+      "words": [
+        {
+          "text": "This",
+          "from": 3957
+        },
+        {
+          "text": "town",
+          "from": 3965
+        },
+        {
+          "text": "is",
+          "from": 3972
+        },
+        {
+          "text": "in",
+          "from": 3981
+        },
+        {
+          "text": "Italy",
+          "from": 3987
+        }
+      ]
+    },
+    {
+      "text": "and it is less than",
+      "from": 3997,
+      "to": 4030,
+      "words": [
+        {
+          "text": "and",
+          "from": 3997
+        },
+        {
+          "text": "it",
+          "from": 4011
+        },
+        {
+          "text": "is",
+          "from": 4015
+        },
+        {
+          "text": "less",
+          "from": 4018
+        },
+        {
+          "text": "than",
+          "from": 4025
+        }
+      ]
+    },
+    {
+      "text": "a kilometre from the rest",
+      "from": 4030,
+      "to": 4061,
+      "words": [
+        {
+          "text": "a",
+          "from": 4030
+        },
+        {
+          "text": "kilometre",
+          "from": 4032
+        },
+        {
+          "text": "from",
+          "from": 4048
+        },
+        {
+          "text": "the",
+          "from": 4053
+        },
+        {
+          "text": "rest",
+          "from": 4057
+        }
+      ]
+    },
+    {
+      "text": "of Italy",
+      "from": 4061,
+      "to": 4077,
+      "words": [
+        {
+          "text": "of",
+          "from": 4061
+        },
+        {
+          "text": "Italy",
+          "from": 4067
+        }
+      ]
+    },
+    {
+      "text": "but the road there runs",
+      "from": 4085,
+      "to": 4114,
+      "words": [
+        {
+          "text": "but",
+          "from": 4085
+        },
+        {
+          "text": "the",
+          "from": 4091
+        },
+        {
+          "text": "road",
+          "from": 4094
+        },
+        {
+          "text": "there",
+          "from": 4099
+        },
+        {
+          "text": "runs",
+          "from": 4105
+        }
+      ]
+    },
+    {
+      "text": "more than fourteen kilometres through",
+      "from": 4114,
+      "to": 4160,
+      "words": [
+        {
+          "text": "more",
+          "from": 4114
+        },
+        {
+          "text": "than",
+          "from": 4121
+        },
+        {
+          "text": "fourteen",
+          "from": 4126
+        },
+        {
+          "text": "kilometres",
+          "from": 4134
+        },
+        {
+          "text": "through",
+          "from": 4145
+        }
+      ]
+    },
+    {
+      "text": "Switzerland",
+      "from": 4160,
+      "to": 4172,
+      "words": [
+        {
+          "text": "Switzerland",
+          "from": 4160
+        }
+      ]
+    },
+    {
+      "text": "That is because Campione d'Italia",
+      "from": 4184,
+      "to": 4222,
+      "words": [
+        {
+          "text": "That",
+          "from": 4184
+        },
+        {
+          "text": "is",
+          "from": 4190
+        },
+        {
+          "text": "because",
+          "from": 4195
+        },
+        {
+          "text": "Campione",
+          "from": 4199
+        },
+        {
+          "text": "d'Italia",
+          "from": 4209
+        }
+      ]
+    },
+    {
+      "text": "is completely surrounded by the",
+      "from": 4229,
+      "to": 4280,
+      "words": [
+        {
+          "text": "is",
+          "from": 4229
+        },
+        {
+          "text": "completely",
+          "from": 4244
+        },
+        {
+          "text": "surrounded",
+          "from": 4254
+        },
+        {
+          "text": "by",
+          "from": 4268
+        },
+        {
+          "text": "the",
+          "from": 4278
+        }
+      ]
+    },
+    {
+      "text": "Swiss canton of Ticino",
+      "from": 4280,
+      "to": 4325,
+      "words": [
+        {
+          "text": "Swiss",
+          "from": 4280
+        },
+        {
+          "text": "canton",
+          "from": 4285
+        },
+        {
+          "text": "of",
+          "from": 4301
+        },
+        {
+          "text": "Ticino",
+          "from": 4307
+        }
+      ]
+    },
+    {
+      "text": "Back in 1848 it actually",
+      "from": 4336,
+      "to": 4383,
+      "words": [
+        {
+          "text": "Back",
+          "from": 4336
+        },
+        {
+          "text": "in",
+          "from": 4341
+        },
+        {
+          "text": "1848",
+          "from": 4346
+        },
+        {
+          "text": "it",
+          "from": 4374
+        },
+        {
+          "text": "actually",
+          "from": 4376
+        }
+      ]
+    },
+    {
+      "text": "asked to join Switzerland",
+      "from": 4383,
+      "to": 4412,
+      "words": [
+        {
+          "text": "asked",
+          "from": 4383
+        },
+        {
+          "text": "to",
+          "from": 4390
+        },
+        {
+          "text": "join",
+          "from": 4396
+        },
+        {
+          "text": "Switzerland",
+          "from": 4401
+        }
+      ]
+    },
+    {
+      "text": "but the Swiss said no",
+      "from": 4420,
+      "to": 4447,
+      "words": [
+        {
+          "text": "but",
+          "from": 4420
+        },
+        {
+          "text": "the",
+          "from": 4423
+        },
+        {
+          "text": "Swiss",
+          "from": 4427
+        },
+        {
+          "text": "said",
+          "from": 4432
+        },
+        {
+          "text": "no",
+          "from": 4441
+        }
+      ]
+    },
+    {
+      "text": "because they wanted to stay",
+      "from": 4447,
+      "to": 4483,
+      "words": [
+        {
+          "text": "because",
+          "from": 4447
+        },
+        {
+          "text": "they",
+          "from": 4460
+        },
+        {
+          "text": "wanted",
+          "from": 4466
+        },
+        {
+          "text": "to",
+          "from": 4472
+        },
+        {
+          "text": "stay",
+          "from": 4477
+        }
+      ]
+    },
+    {
+      "text": "neutral",
+      "from": 4483,
+      "to": 4492,
+      "words": [
+        {
+          "text": "neutral",
+          "from": 4483
+        }
+      ]
+    },
+    {
+      "text": "Then in the 1930s Mussolini's",
+      "from": 4508,
+      "to": 4564,
+      "words": [
+        {
+          "text": "Then",
+          "from": 4508
+        },
+        {
+          "text": "in",
+          "from": 4513
+        },
+        {
+          "text": "the",
+          "from": 4516
+        },
+        {
+          "text": "1930s",
+          "from": 4519
+        },
+        {
+          "text": "Mussolini's",
+          "from": 4547
+        }
+      ]
+    },
+    {
+      "text": "regime added the words d'Italia",
+      "from": 4564,
+      "to": 4608,
+      "words": [
+        {
+          "text": "regime",
+          "from": 4564
+        },
+        {
+          "text": "added",
+          "from": 4570
+        },
+        {
+          "text": "the",
+          "from": 4583
+        },
+        {
+          "text": "words",
+          "from": 4589
+        },
+        {
+          "text": "d'Italia",
+          "from": 4594
+        }
+      ]
+    },
+    {
+      "text": "to its name",
+      "from": 4615,
+      "to": 4640,
+      "words": [
+        {
+          "text": "to",
+          "from": 4615
+        },
+        {
+          "text": "its",
+          "from": 4626
+        },
+        {
+          "text": "name",
+          "from": 4630
+        }
+      ]
+    },
+    {
+      "text": "to assert its Italian character",
+      "from": 4650,
+      "to": 4688,
+      "words": [
+        {
+          "text": "to",
+          "from": 4650
+        },
+        {
+          "text": "assert",
+          "from": 4653
+        },
+        {
+          "text": "its",
+          "from": 4658
+        },
+        {
+          "text": "Italian",
+          "from": 4667
+        },
+        {
+          "text": "character",
+          "from": 4676
+        }
+      ]
+    },
+    {
+      "text": "Even so salaries here are",
+      "from": 4706,
+      "to": 4748,
+      "words": [
+        {
+          "text": "Even",
+          "from": 4706
+        },
+        {
+          "text": "so",
+          "from": 4712
+        },
+        {
+          "text": "salaries",
+          "from": 4724
+        },
+        {
+          "text": "here",
+          "from": 4733
+        },
+        {
+          "text": "are",
+          "from": 4742
+        }
+      ]
+    },
+    {
+      "text": "paid in Swiss francs",
+      "from": 4748,
+      "to": 4780,
+      "words": [
+        {
+          "text": "paid",
+          "from": 4748
+        },
+        {
+          "text": "in",
+          "from": 4753
+        },
+        {
+          "text": "Swiss",
+          "from": 4757
+        },
+        {
+          "text": "francs",
+          "from": 4762
+        }
+      ]
+    },
+    {
+      "text": "And to phone it you",
+      "from": 4790,
+      "to": 4814,
+      "words": [
+        {
+          "text": "And",
+          "from": 4790
+        },
+        {
+          "text": "to",
+          "from": 4792
+        },
+        {
+          "text": "phone",
+          "from": 4796
+        },
+        {
+          "text": "it",
+          "from": 4801
+        },
+        {
+          "text": "you",
+          "from": 4814
+        }
+      ]
+    },
+    {
+      "text": "dial Switzerland's plus forty-one",
+      "from": 4814,
+      "to": 4861,
+      "words": [
+        {
+          "text": "dial",
+          "from": 4814
+        },
+        {
+          "text": "Switzerland's",
+          "from": 4820
+        },
+        {
+          "text": "plus",
+          "from": 4841
+        },
+        {
+          "text": "forty-one",
+          "from": 4847
+        }
+      ]
+    },
+    {
+      "text": "except for the town hall",
+      "from": 4877,
+      "to": 4906,
+      "words": [
+        {
+          "text": "except",
+          "from": 4877
+        },
+        {
+          "text": "for",
+          "from": 4886
+        },
+        {
+          "text": "the",
+          "from": 4892
+        },
+        {
+          "text": "town",
+          "from": 4894
+        },
+        {
+          "text": "hall",
+          "from": 4899
+        }
+      ]
+    },
+    {
+      "text": "which uses Italy's plus thirty-nine",
+      "from": 4906,
+      "to": 4959,
+      "words": [
+        {
+          "text": "which",
+          "from": 4906
+        },
+        {
+          "text": "uses",
+          "from": 4916
+        },
+        {
+          "text": "Italy's",
+          "from": 4922
+        },
+        {
+          "text": "plus",
+          "from": 4939
+        },
+        {
+          "text": "thirty-nine",
+          "from": 4945
+        }
+      ]
+    },
+    {
+      "text": "Its firefighters and ambulances are",
+      "from": 4974,
+      "to": 5025,
+      "words": [
+        {
+          "text": "Its",
+          "from": 4974
+        },
+        {
+          "text": "firefighters",
+          "from": 4981
+        },
+        {
+          "text": "and",
+          "from": 4990
+        },
+        {
+          "text": "ambulances",
+          "from": 5005
+        },
+        {
+          "text": "are",
+          "from": 5019
+        }
+      ]
+    },
+    {
+      "text": "Swiss",
+      "from": 5025,
+      "to": 5033,
+      "words": [
+        {
+          "text": "Swiss",
+          "from": 5025
+        }
+      ]
+    },
+    {
+      "text": "but its police are the",
+      "from": 5042,
+      "to": 5069,
+      "words": [
+        {
+          "text": "but",
+          "from": 5042
+        },
+        {
+          "text": "its",
+          "from": 5047
+        },
+        {
+          "text": "police",
+          "from": 5051
+        },
+        {
+          "text": "are",
+          "from": 5058
+        },
+        {
+          "text": "the",
+          "from": 5066
+        }
+      ]
+    },
+    {
+      "text": "Italian Carabinieri",
+      "from": 5069,
+      "to": 5101,
+      "words": [
+        {
+          "text": "Italian",
+          "from": 5069
+        },
+        {
+          "text": "Carabinieri",
+          "from": 5080
+        }
+      ]
+    },
+    {
+      "text": "Number five Llívia",
+      "from": 5115,
+      "to": 5147,
+      "words": [
+        {
+          "text": "Number",
+          "from": 5115
+        },
+        {
+          "text": "five",
+          "from": 5121
+        },
+        {
+          "text": "Llívia",
+          "from": 5132
+        }
+      ]
+    },
+    {
+      "text": "in Spain",
+      "from": 5155,
+      "to": 5176,
+      "words": [
+        {
+          "text": "in",
+          "from": 5155
+        },
+        {
+          "text": "Spain",
+          "from": 5166
+        }
+      ]
+    },
+    {
+      "text": "This Spanish town is surrounded",
+      "from": 5191,
+      "to": 5222,
+      "words": [
+        {
+          "text": "This",
+          "from": 5191
+        },
+        {
+          "text": "Spanish",
+          "from": 5195
+        },
+        {
+          "text": "town",
+          "from": 5202
+        },
+        {
+          "text": "is",
+          "from": 5212
+        },
+        {
+          "text": "surrounded",
+          "from": 5216
+        }
+      ]
+    },
+    {
+      "text": "by France",
+      "from": 5222,
+      "to": 5243,
+      "words": [
+        {
+          "text": "by",
+          "from": 5222
+        },
+        {
+          "text": "France",
+          "from": 5231
+        }
+      ]
+    },
+    {
+      "text": "and a technicality in a",
+      "from": 5251,
+      "to": 5289,
+      "words": [
+        {
+          "text": "and",
+          "from": 5251
+        },
+        {
+          "text": "a",
+          "from": 5258
+        },
+        {
+          "text": "technicality",
+          "from": 5263
+        },
+        {
+          "text": "in",
+          "from": 5283
+        },
+        {
+          "text": "a",
+          "from": 5287
+        }
+      ]
+    },
+    {
+      "text": "treaty is why",
+      "from": 5289,
+      "to": 5315,
+      "words": [
+        {
+          "text": "treaty",
+          "from": 5289
+        },
+        {
+          "text": "is",
+          "from": 5294
+        },
+        {
+          "text": "why",
+          "from": 5306
+        }
+      ]
+    },
+    {
+      "text": "To reach the rest of",
+      "from": 5327,
+      "to": 5351,
+      "words": [
+        {
+          "text": "To",
+          "from": 5327
+        },
+        {
+          "text": "reach",
+          "from": 5333
+        },
+        {
+          "text": "the",
+          "from": 5337
+        },
+        {
+          "text": "rest",
+          "from": 5342
+        },
+        {
+          "text": "of",
+          "from": 5347
+        }
+      ]
+    },
+    {
+      "text": "Spain you drive through a",
+      "from": 5351,
+      "to": 5378,
+      "words": [
+        {
+          "text": "Spain",
+          "from": 5351
+        },
+        {
+          "text": "you",
+          "from": 5359
+        },
+        {
+          "text": "drive",
+          "from": 5363
+        },
+        {
+          "text": "through",
+          "from": 5368
+        },
+        {
+          "text": "a",
+          "from": 5375
+        }
+      ]
+    },
+    {
+      "text": "French corridor about a mile",
+      "from": 5378,
+      "to": 5419,
+      "words": [
+        {
+          "text": "French",
+          "from": 5378
+        },
+        {
+          "text": "corridor",
+          "from": 5384
+        },
+        {
+          "text": "about",
+          "from": 5395
+        },
+        {
+          "text": "a",
+          "from": 5410
+        },
+        {
+          "text": "mile",
+          "from": 5412
+        }
+      ]
+    },
+    {
+      "text": "wide",
+      "from": 5419,
+      "to": 5433,
+      "words": [
+        {
+          "text": "wide",
+          "from": 5419
+        }
+      ]
+    },
+    {
+      "text": "In 1659 the Treaty of",
+      "from": 5447,
+      "to": 5494,
+      "words": [
+        {
+          "text": "In",
+          "from": 5447
+        },
+        {
+          "text": "1659",
+          "from": 5451
+        },
+        {
+          "text": "the",
+          "from": 5474
+        },
+        {
+          "text": "Treaty",
+          "from": 5482
+        },
+        {
+          "text": "of",
+          "from": 5486
+        }
+      ]
+    },
+    {
+      "text": "the Pyrenees gave France only",
+      "from": 5494,
+      "to": 5537,
+      "words": [
+        {
+          "text": "the",
+          "from": 5494
+        },
+        {
+          "text": "Pyrenees",
+          "from": 5496
+        },
+        {
+          "text": "gave",
+          "from": 5510
+        },
+        {
+          "text": "France",
+          "from": 5515
+        },
+        {
+          "text": "only",
+          "from": 5523
+        }
+      ]
+    },
+    {
+      "text": "villages",
+      "from": 5537,
+      "to": 5548,
+      "words": [
+        {
+          "text": "villages",
+          "from": 5537
+        }
+      ]
+    },
+    {
+      "text": "and Llívia was a town",
+      "from": 5563,
+      "to": 5599,
+      "words": [
+        {
+          "text": "and",
+          "from": 5563
+        },
+        {
+          "text": "Llívia",
+          "from": 5569
+        },
+        {
+          "text": "was",
+          "from": 5579
+        },
+        {
+          "text": "a",
+          "from": 5586
+        },
+        {
+          "text": "town",
+          "from": 5590
+        }
+      ]
+    },
+    {
+      "text": "At first it was not",
+      "from": 5609,
+      "to": 5630,
+      "words": [
+        {
+          "text": "At",
+          "from": 5609
+        },
+        {
+          "text": "first",
+          "from": 5614
+        },
+        {
+          "text": "it",
+          "from": 5623
+        },
+        {
+          "text": "was",
+          "from": 5624
+        },
+        {
+          "text": "not",
+          "from": 5626
+        }
+      ]
+    },
+    {
+      "text": "obvious that Llívia would be",
+      "from": 5630,
+      "to": 5665,
+      "words": [
+        {
+          "text": "obvious",
+          "from": 5630
+        },
+        {
+          "text": "that",
+          "from": 5640
+        },
+        {
+          "text": "Llívia",
+          "from": 5647
+        },
+        {
+          "text": "would",
+          "from": 5655
+        },
+        {
+          "text": "be",
+          "from": 5660
+        }
+      ]
+    },
+    {
+      "text": "an enclave",
+      "from": 5665,
+      "to": 5677,
+      "words": [
+        {
+          "text": "an",
+          "from": 5665
+        },
+        {
+          "text": "enclave",
+          "from": 5667
+        }
+      ]
+    },
+    {
+      "text": "Under Franco residents needed special",
+      "from": 5695,
+      "to": 5738,
+      "words": [
+        {
+          "text": "Under",
+          "from": 5695
+        },
+        {
+          "text": "Franco",
+          "from": 5696
+        },
+        {
+          "text": "residents",
+          "from": 5710
+        },
+        {
+          "text": "needed",
+          "from": 5716
+        },
+        {
+          "text": "special",
+          "from": 5730
+        }
+      ]
+    },
+    {
+      "text": "passes to cross France",
+      "from": 5738,
+      "to": 5773,
+      "words": [
+        {
+          "text": "passes",
+          "from": 5738
+        },
+        {
+          "text": "to",
+          "from": 5752
+        },
+        {
+          "text": "cross",
+          "from": 5760
+        },
+        {
+          "text": "France",
+          "from": 5765
+        }
+      ]
+    },
+    {
+      "text": "In the 1980s protesters kept",
+      "from": 5773,
+      "to": 5836,
+      "words": [
+        {
+          "text": "In",
+          "from": 5773
+        },
+        {
+          "text": "the",
+          "from": 5791
+        },
+        {
+          "text": "1980s",
+          "from": 5800
+        },
+        {
+          "text": "protesters",
+          "from": 5819
+        },
+        {
+          "text": "kept",
+          "from": 5826
+        }
+      ]
+    },
+    {
+      "text": "removing French stop signs from",
+      "from": 5836,
+      "to": 5879,
+      "words": [
+        {
+          "text": "removing",
+          "from": 5836
+        },
+        {
+          "text": "French",
+          "from": 5845
+        },
+        {
+          "text": "stop",
+          "from": 5853
+        },
+        {
+          "text": "signs",
+          "from": 5863
+        },
+        {
+          "text": "from",
+          "from": 5870
+        }
+      ]
+    },
+    {
+      "text": "the road overnight",
+      "from": 5879,
+      "to": 5899,
+      "words": [
+        {
+          "text": "the",
+          "from": 5879
+        },
+        {
+          "text": "road",
+          "from": 5881
+        },
+        {
+          "text": "overnight",
+          "from": 5887
+        }
+      ]
+    },
+    {
+      "text": "Since 1995 that road has",
+      "from": 5917,
+      "to": 5966,
+      "words": [
+        {
+          "text": "Since",
+          "from": 5917
+        },
+        {
+          "text": "1995",
+          "from": 5921
+        },
+        {
+          "text": "that",
+          "from": 5943
+        },
+        {
+          "text": "road",
+          "from": 5953
+        },
+        {
+          "text": "has",
+          "from": 5960
+        }
+      ]
+    },
+    {
+      "text": "had no formal borders",
+      "from": 5966,
+      "to": 5996,
+      "words": [
+        {
+          "text": "had",
+          "from": 5966
+        },
+        {
+          "text": "no",
+          "from": 5971
+        },
+        {
+          "text": "formal",
+          "from": 5977
+        },
+        {
+          "text": "borders",
+          "from": 5987
+        }
+      ]
+    },
+    {
+      "text": "Today 1,562 people live there",
+      "from": 6015,
+      "to": 6094,
+      "words": [
+        {
+          "text": "Today",
+          "from": 6015
+        },
+        {
+          "text": "1,562",
+          "from": 6031
+        },
+        {
+          "text": "people",
+          "from": 6059
+        },
+        {
+          "text": "live",
+          "from": 6079
+        },
+        {
+          "text": "there",
+          "from": 6086
+        }
+      ]
+    },
+    {
+      "text": "Number six Baarle",
+      "from": 6113,
+      "to": 6139,
+      "words": [
+        {
+          "text": "Number",
+          "from": 6113
+        },
+        {
+          "text": "six",
+          "from": 6113
+        },
+        {
+          "text": "Baarle",
+          "from": 6122
+        }
+      ]
+    },
+    {
+      "text": "on the border of Belgium",
+      "from": 6149,
+      "to": 6184,
+      "words": [
+        {
+          "text": "on",
+          "from": 6149
+        },
+        {
+          "text": "the",
+          "from": 6158
+        },
+        {
+          "text": "border",
+          "from": 6161
+        },
+        {
+          "text": "of",
+          "from": 6169
+        },
+        {
+          "text": "Belgium",
+          "from": 6175
+        }
+      ]
+    },
+    {
+      "text": "and the Netherlands",
+      "from": 6184,
+      "to": 6206,
+      "words": [
+        {
+          "text": "and",
+          "from": 6184
+        },
+        {
+          "text": "the",
+          "from": 6194
+        },
+        {
+          "text": "Netherlands",
+          "from": 6198
+        }
+      ]
+    },
+    {
+      "text": "You would think a border",
+      "from": 6224,
+      "to": 6250,
+      "words": [
+        {
+          "text": "You",
+          "from": 6224
+        },
+        {
+          "text": "would",
+          "from": 6231
+        },
+        {
+          "text": "think",
+          "from": 6233
+        },
+        {
+          "text": "a",
+          "from": 6238
+        },
+        {
+          "text": "border",
+          "from": 6242
+        }
+      ]
+    },
+    {
+      "text": "is one line",
+      "from": 6250,
+      "to": 6276,
+      "words": [
+        {
+          "text": "is",
+          "from": 6250
+        },
+        {
+          "text": "one",
+          "from": 6258
+        },
+        {
+          "text": "line",
+          "from": 6264
+        }
+      ]
+    },
+    {
+      "text": "but this red patch is",
+      "from": 6287,
+      "to": 6326,
+      "words": [
+        {
+          "text": "but",
+          "from": 6287
+        },
+        {
+          "text": "this",
+          "from": 6294
+        },
+        {
+          "text": "red",
+          "from": 6301
+        },
+        {
+          "text": "patch",
+          "from": 6308
+        },
+        {
+          "text": "is",
+          "from": 6317
+        }
+      ]
+    },
+    {
+      "text": "Belgium",
+      "from": 6326,
+      "to": 6338,
+      "words": [
+        {
+          "text": "Belgium",
+          "from": 6326
+        }
+      ]
+    },
+    {
+      "text": "sitting completely inside the Netherlands",
+      "from": 6347,
+      "to": 6407,
+      "words": [
+        {
+          "text": "sitting",
+          "from": 6347
+        },
+        {
+          "text": "completely",
+          "from": 6356
+        },
+        {
+          "text": "inside",
+          "from": 6371
+        },
+        {
+          "text": "the",
+          "from": 6385
+        },
+        {
+          "text": "Netherlands",
+          "from": 6395
+        }
+      ]
+    },
+    {
+      "text": "and it is one of",
+      "from": 6418,
+      "to": 6442,
+      "words": [
+        {
+          "text": "and",
+          "from": 6418
+        },
+        {
+          "text": "it",
+          "from": 6422
+        },
+        {
+          "text": "is",
+          "from": 6425
+        },
+        {
+          "text": "one",
+          "from": 6428
+        },
+        {
+          "text": "of",
+          "from": 6435
+        }
+      ]
+    },
+    {
+      "text": "twenty-two",
+      "from": 6442,
+      "to": 6455,
+      "words": [
+        {
+          "text": "twenty-two",
+          "from": 6442
+        }
+      ]
+    },
+    {
+      "text": "And those little blue holes",
+      "from": 6475,
+      "to": 6505,
+      "words": [
+        {
+          "text": "And",
+          "from": 6475
+        },
+        {
+          "text": "those",
+          "from": 6482
+        },
+        {
+          "text": "little",
+          "from": 6485
+        },
+        {
+          "text": "blue",
+          "from": 6491
+        },
+        {
+          "text": "holes",
+          "from": 6497
+        }
+      ]
+    },
+    {
+      "text": "inside it are the Netherlands",
+      "from": 6505,
+      "to": 6545,
+      "words": [
+        {
+          "text": "inside",
+          "from": 6505
+        },
+        {
+          "text": "it",
+          "from": 6518
+        },
+        {
+          "text": "are",
+          "from": 6524
+        },
+        {
+          "text": "the",
+          "from": 6533
+        },
+        {
+          "text": "Netherlands",
+          "from": 6538
+        }
+      ]
+    },
+    {
+      "text": "again",
+      "from": 6545,
+      "to": 6562,
+      "words": [
+        {
+          "text": "again",
+          "from": 6545
+        }
+      ]
+    },
+    {
+      "text": "seven Dutch enclaves inside the",
+      "from": 6584,
+      "to": 6635,
+      "words": [
+        {
+          "text": "seven",
+          "from": 6584
+        },
+        {
+          "text": "Dutch",
+          "from": 6585
+        },
+        {
+          "text": "enclaves",
+          "from": 6593
+        },
+        {
+          "text": "inside",
+          "from": 6613
+        },
+        {
+          "text": "the",
+          "from": 6622
+        }
+      ]
+    },
+    {
+      "text": "Belgian ones",
+      "from": 6635,
+      "to": 6649,
+      "words": [
+        {
+          "text": "Belgian",
+          "from": 6635
+        },
+        {
+          "text": "ones",
+          "from": 6641
+        }
+      ]
+    },
+    {
+      "text": "It goes back to medieval",
+      "from": 6649,
+      "to": 6693,
+      "words": [
+        {
+          "text": "It",
+          "from": 6649
+        },
+        {
+          "text": "goes",
+          "from": 6665
+        },
+        {
+          "text": "back",
+          "from": 6670
+        },
+        {
+          "text": "to",
+          "from": 6678
+        },
+        {
+          "text": "medieval",
+          "from": 6683
+        }
+      ]
+    },
+    {
+      "text": "land deals between the Lords",
+      "from": 6693,
+      "to": 6739,
+      "words": [
+        {
+          "text": "land",
+          "from": 6693
+        },
+        {
+          "text": "deals",
+          "from": 6707
+        },
+        {
+          "text": "between",
+          "from": 6714
+        },
+        {
+          "text": "the",
+          "from": 6726
+        },
+        {
+          "text": "Lords",
+          "from": 6731
+        }
+      ]
+    },
+    {
+      "text": "of Breda and the Dukes",
+      "from": 6739,
+      "to": 6782,
+      "words": [
+        {
+          "text": "of",
+          "from": 6739
+        },
+        {
+          "text": "Breda",
+          "from": 6746
+        },
+        {
+          "text": "and",
+          "from": 6759
+        },
+        {
+          "text": "the",
+          "from": 6769
+        },
+        {
+          "text": "Dukes",
+          "from": 6772
+        }
+      ]
+    },
+    {
+      "text": "of Brabant which a treaty",
+      "from": 6782,
+      "to": 6825,
+      "words": [
+        {
+          "text": "of",
+          "from": 6782
+        },
+        {
+          "text": "Brabant",
+          "from": 6786
+        },
+        {
+          "text": "which",
+          "from": 6805
+        },
+        {
+          "text": "a",
+          "from": 6812
+        },
+        {
+          "text": "treaty",
+          "from": 6817
+        }
+      ]
+    },
+    {
+      "text": "finally fixed in 1843",
+      "from": 6825,
+      "to": 6880,
+      "words": [
+        {
+          "text": "finally",
+          "from": 6825
+        },
+        {
+          "text": "fixed",
+          "from": 6838
+        },
+        {
+          "text": "in",
+          "from": 6847
+        },
+        {
+          "text": "1843",
+          "from": 6857
+        }
+      ]
+    },
+    {
+      "text": "In the First World War",
+      "from": 6899,
+      "to": 6934,
+      "words": [
+        {
+          "text": "In",
+          "from": 6899
+        },
+        {
+          "text": "the",
+          "from": 6904
+        },
+        {
+          "text": "First",
+          "from": 6907
+        },
+        {
+          "text": "World",
+          "from": 6913
+        },
+        {
+          "text": "War",
+          "from": 6920
+        }
+      ]
+    },
+    {
+      "text": "the German army could not",
+      "from": 6939,
+      "to": 6972,
+      "words": [
+        {
+          "text": "the",
+          "from": 6939
+        },
+        {
+          "text": "German",
+          "from": 6942
+        },
+        {
+          "text": "army",
+          "from": 6948
+        },
+        {
+          "text": "could",
+          "from": 6960
+        },
+        {
+          "text": "not",
+          "from": 6966
+        }
+      ]
+    },
+    {
+      "text": "reach these pieces of Belgium",
+      "from": 6972,
+      "to": 7010,
+      "words": [
+        {
+          "text": "reach",
+          "from": 6972
+        },
+        {
+          "text": "these",
+          "from": 6981
+        },
+        {
+          "text": "pieces",
+          "from": 6988
+        },
+        {
+          "text": "of",
+          "from": 6998
+        },
+        {
+          "text": "Belgium",
+          "from": 7003
+        }
+      ]
+    },
+    {
+      "text": "without crossing the Netherlands",
+      "from": 7010,
+      "to": 7055,
+      "words": [
+        {
+          "text": "without",
+          "from": 7010
+        },
+        {
+          "text": "crossing",
+          "from": 7021
+        },
+        {
+          "text": "the",
+          "from": 7037
+        },
+        {
+          "text": "Netherlands",
+          "from": 7046
+        }
+      ]
+    },
+    {
+      "text": "so refugees sheltered right here",
+      "from": 7066,
+      "to": 7129,
+      "words": [
+        {
+          "text": "so",
+          "from": 7066
+        },
+        {
+          "text": "refugees",
+          "from": 7072
+        },
+        {
+          "text": "sheltered",
+          "from": 7085
+        },
+        {
+          "text": "right",
+          "from": 7102
+        },
+        {
+          "text": "here",
+          "from": 7117
+        }
+      ]
+    },
+    {
+      "text": "Today the border even runs",
+      "from": 7142,
+      "to": 7187,
+      "words": [
+        {
+          "text": "Today",
+          "from": 7142
+        },
+        {
+          "text": "the",
+          "from": 7156
+        },
+        {
+          "text": "border",
+          "from": 7160
+        },
+        {
+          "text": "even",
+          "from": 7168
+        },
+        {
+          "text": "runs",
+          "from": 7177
+        }
+      ]
+    },
+    {
+      "text": "through some houses in the",
+      "from": 7187,
+      "to": 7220,
+      "words": [
+        {
+          "text": "through",
+          "from": 7187
+        },
+        {
+          "text": "some",
+          "from": 7195
+        },
+        {
+          "text": "houses",
+          "from": 7201
+        },
+        {
+          "text": "in",
+          "from": 7210
+        },
+        {
+          "text": "the",
+          "from": 7217
+        }
+      ]
+    },
+    {
+      "text": "town",
+      "from": 7220,
+      "to": 7229,
+      "words": [
+        {
+          "text": "town",
+          "from": 7220
+        }
+      ]
+    },
+    {
+      "text": "When Dutch restaurants had to",
+      "from": 7241,
+      "to": 7276,
+      "words": [
+        {
+          "text": "When",
+          "from": 7241
+        },
+        {
+          "text": "Dutch",
+          "from": 7247
+        },
+        {
+          "text": "restaurants",
+          "from": 7252
+        },
+        {
+          "text": "had",
+          "from": 7265
+        },
+        {
+          "text": "to",
+          "from": 7273
+        }
+      ]
+    },
+    {
+      "text": "close earlier",
+      "from": 7276,
+      "to": 7292,
+      "words": [
+        {
+          "text": "close",
+          "from": 7276
+        },
+        {
+          "text": "earlier",
+          "from": 7282
+        }
+      ]
+    },
+    {
+      "text": "diners simply moved to a",
+      "from": 7310,
+      "to": 7348,
+      "words": [
+        {
+          "text": "diners",
+          "from": 7310
+        },
+        {
+          "text": "simply",
+          "from": 7319
+        },
+        {
+          "text": "moved",
+          "from": 7329
+        },
+        {
+          "text": "to",
+          "from": 7340
+        },
+        {
+          "text": "a",
+          "from": 7345
+        }
+      ]
+    },
+    {
+      "text": "table on the Belgian side",
+      "from": 7348,
+      "to": 7387,
+      "words": [
+        {
+          "text": "table",
+          "from": 7348
+        },
+        {
+          "text": "on",
+          "from": 7357
+        },
+        {
+          "text": "the",
+          "from": 7363
+        },
+        {
+          "text": "Belgian",
+          "from": 7367
+        },
+        {
+          "text": "side",
+          "from": 7373
+        }
+      ]
+    },
+    {
+      "text": "Dutch tourists still come here",
+      "from": 7400,
+      "to": 7448,
+      "words": [
+        {
+          "text": "Dutch",
+          "from": 7400
+        },
+        {
+          "text": "tourists",
+          "from": 7407
+        },
+        {
+          "text": "still",
+          "from": 7417
+        },
+        {
+          "text": "come",
+          "from": 7435
+        },
+        {
+          "text": "here",
+          "from": 7444
+        }
+      ]
+    },
+    {
+      "text": "to buy Belgian fireworks for",
+      "from": 7448,
+      "to": 7494,
+      "words": [
+        {
+          "text": "to",
+          "from": 7448
+        },
+        {
+          "text": "buy",
+          "from": 7452
+        },
+        {
+          "text": "Belgian",
+          "from": 7456
+        },
+        {
+          "text": "fireworks",
+          "from": 7466
+        },
+        {
+          "text": "for",
+          "from": 7475
+        }
+      ]
+    },
+    {
+      "text": "New Year",
+      "from": 7494,
+      "to": 7507,
+      "words": [
+        {
+          "text": "New",
+          "from": 7494
+        },
+        {
+          "text": "Year",
+          "from": 7499
+        }
+      ]
+    },
+    {
+      "text": "So which of these six",
+      "from": 7516,
+      "to": 7543,
+      "words": [
+        {
+          "text": "So",
+          "from": 7516
+        },
+        {
+          "text": "which",
+          "from": 7525
+        },
+        {
+          "text": "of",
+          "from": 7529
+        },
+        {
+          "text": "these",
+          "from": 7534
+        },
+        {
+          "text": "six",
+          "from": 7538
+        }
+      ]
+    },
+    {
+      "text": "would you visit first",
+      "from": 7543,
+      "to": 7573,
+      "words": [
+        {
+          "text": "would",
+          "from": 7543
+        },
+        {
+          "text": "you",
+          "from": 7551
+        },
+        {
+          "text": "visit",
+          "from": 7555
+        },
+        {
+          "text": "first",
+          "from": 7561
+        }
+      ]
+    },
+    {
+      "text": "Tell me in the comments",
+      "from": 7588,
+      "to": 7610,
+      "words": [
+        {
+          "text": "Tell",
+          "from": 7588
+        },
+        {
+          "text": "me",
+          "from": 7588
+        },
+        {
+          "text": "in",
+          "from": 7592
+        },
+        {
+          "text": "the",
+          "from": 7595
+        },
+        {
+          "text": "comments",
+          "from": 7598
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 7631,
+  "duration_s": 254.36666666666667
+}
