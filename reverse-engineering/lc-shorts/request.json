@@ -1,29 +1,7 @@
-{
- "run": 49483876678,
- "artifact": "realm-video-realm-wirtz-2026-*",
- "note": "Rival Lines, Wirtz long-form round 4 (yt-realm render/realm-wirtz). Spans are whole sentences; the first span is the two-speaker quote clip.",
+{"note": "Shorts cut from the new long-forms (2026-12-15). Each names its own render run; spans are whole sentences, anchors avoid names and numbers.",
  "shorts": [
-  {
-   "name": "rl-short-wirtz",
-   "title": "Carragher Said Drop Him. Then This Happened.",
-   "spans": [
-    [
-     "not enough",
-     "in myself"
-    ],
-    [
-     "could not be in the Liverpool team",
-     "Premier League Player of the Month"
-    ],
-    [
-     "November was the month",
-     "assist in the Merseyside derby"
-    ],
-    [
-     "who was right about",
-     "who was right about"
-    ]
-   ]
-  }
- ]
-}
+  {"name": "rl-short-mourinho", "run": 49599931936, "artifact": "realm-video-realm-mourinho-2026-*", "file": "realm-mourinho-2026.mp4", "title": "Mourinho Benched Mbappé. It Cost Real Madrid.",
+   "spans": [["told him no comments", "how can I comment"], ["talking about a goal from", "on the bench"], ["from the start", "points behind"], ["did the bench cost", "the Emirates when"]]},
+  {"name": "ait-short-deepseek", "run": 49593889656, "artifact": "if-shorts-*", "file": "ifL2.mp4", "title": "This Free AI Model Just Got Scary Good",
+   "spans": [["just released a new model", "for free"], ["a test of whether", "previous version scored"], ["open model you would", "open model you would"]]}
+ ]}
