@@ -1,0 +1,4 @@
+Error: QA failed: resolution 1440x810
+    at runFixedShort (file:///home/runner/work/YOUTUBE/YOUTUBE/platform/production/fixed-short.mjs:64:95)
+    at async Module.pvLong (file:///home/runner/work/YOUTUBE/YOUTUBE/platform/channels/hidden-past/pv-long.mjs:79:18)
+    at async file:///home/runner/work/YOUTUBE/YOUTUBE/platform/preview/run.mjs:20:3
