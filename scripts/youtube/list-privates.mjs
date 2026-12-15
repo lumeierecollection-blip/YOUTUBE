@@ -10,6 +10,7 @@
  * status.publishAt is a SCHEDULED auto-publish (the pipeline's "private first, public later"),
  * and is flagged as such, because deleting it also cancels that publish.
  *
+ * Re-run 2026-12-15 after yt-privates-delete run 49433798117, to confirm the deletions.
  * Output: privates.json + PRIVATES.md in the cwd. Tokens are never printed.
  */
 import { writeFileSync } from "node:fs";
