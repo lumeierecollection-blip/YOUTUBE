@@ -1,0 +1,62 @@
+name: channel-audit
+# The channel audit system. For every video in reverse-engineering/channel-audit/channels.json (several winning references and our
+# own latest videos, per channel and per format), measure it the same way (measure.py), then write one report per channel and
+# format (aggregate.py): metrics against the references' range, what is outside it, every script's first minute side by side,
+# and a grid of contact sheets (several visual identities next to ours). Media come from the DRAFT release audit-media, put
+# there by fetch-media.py on the workstation (YouTube blocks runner downloads). Triggers when channels.json changes on claude/**.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["reverse-engineering/channel-audit/channels.json"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs: { vids: "${{ steps.l.outputs.vids }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: |
+          echo "vids=$(jq -c '[.channels[] | to_entries[] | .key as $f | (.value.refs + .value.ours)[] | {v: ., f: $f}] | unique' reverse-engineering/channel-audit/channels.json)" >> "$GITHUB_OUTPUT"
+  measure:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: { item: "${{ fromJson(needs.list.outputs.vids) }}" }
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: for t in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && break; sleep 15; done
+      - run: pip install -q faster-whisper "av<14" pillow "earshot[listen] @ git+https://github.com/Leonxlnx/earshot"
+      - run: gh release download audit-media -p "${{ matrix.item.v }}.mp4" -D /tmp/v -R "$GITHUB_REPOSITORY"
+      - run: python reverse-engineering/channel-audit/measure.py /tmp/v/${{ matrix.item.v }}.mp4 /tmp/m/${{ matrix.item.v }} ${{ matrix.item.f }}
+      - uses: actions/upload-artifact@v4
+        with: { name: "audit-${{ matrix.item.v }}", path: "/tmp/m/${{ matrix.item.v }}" }
+  report:
+    needs: measure
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pillow
+      - uses: actions/download-artifact@v4
+        with: { path: /tmp/w, pattern: "audit-*" }
+      - run: |
+          mkdir -p /tmp/m; for d in /tmp/w/audit-*; do v=${d##*/audit-}; mkdir -p /tmp/m/$v; cp -r $d/* /tmp/m/$v/; done
+          python reverse-engineering/channel-audit/aggregate.py reverse-engineering/channel-audit/channels.json /tmp/m reverse-engineering/channel-audit/report
+          mkdir -p reverse-engineering/channel-audit/measured; for d in /tmp/m/*; do v=${d##*/}; mkdir -p reverse-engineering/channel-audit/measured/$v; cp $d/metrics.json $d/transcript.json reverse-engineering/channel-audit/measured/$v/ 2>/dev/null || true; done
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reverse-engineering/channel-audit; git diff --cached --quiet && exit 0
+          git commit -m "channel-audit: reports (run ${GITHUB_RUN_ID})"
+          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break || sleep 5; done
