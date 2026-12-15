@@ -1,0 +1,3426 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "objective": "Thailand and Cambodia",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          102.9,
+          13.2
+        ],
+        "z": 5.7
+      },
+      "tag": "Thailand and Cambodia",
+      "overlays": [
+        {
+          "k": "label",
+          "at": [
+            101.6,
+            15.4
+          ],
+          "text": "Thailand",
+          "kind": "country",
+          "t": 0.3
+        },
+        {
+          "k": "label",
+          "at": [
+            104.6,
+            12.6
+          ],
+          "text": "Cambodia",
+          "kind": "country",
+          "t": 0.6
+        },
+        {
+          "k": "point",
+          "at": [
+            104.6803,
+            14.3883
+          ],
+          "color": "#E5484D",
+          "pulse": true,
+          "t": 0.9
+        },
+        {
+          "k": "label",
+          "at": [
+            100.5018,
+            13.7563
+          ],
+          "text": "Bangkok",
+          "kind": "place",
+          "t": 1.2
+        },
+        {
+          "k": "label",
+          "at": [
+            104.9282,
+            11.5564
+          ],
+          "text": "Phnom Penh",
+          "kind": "place",
+          "t": 1.4
+        }
+      ],
+      "from": 0,
+      "to": 348,
+      "start_s": 0,
+      "end_s": 11.6
+    },
+    {
+      "id": "s2",
+      "kind": "beat",
+      "objective": "The treaty vs the court",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          104.6803,
+          14.3883
+        ],
+        "z": 12.2
+      },
+      "tag": "The treaty vs the court",
+      "overlays": [
+        {
+          "k": "point",
+          "at": [
+            104.6803,
+            14.3883
+          ],
+          "color": "#E5484D",
+          "pulse": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            104.6803,
+            14.4583
+          ],
+          "text": "Thailand",
+          "kind": "country",
+          "t": 0.4
+        },
+        {
+          "k": "label",
+          "at": [
+            104.6803,
+            14.318299999999999
+          ],
+          "text": "Cambodia",
+          "kind": "country",
+          "t": 0.8
+        },
+        {
+          "k": "label",
+          "at": [
+            104.6803,
+            14.3883
+          ],
+          "text": "Preah Vihear Temple",
+          "kind": "zone",
+          "dy": 60,
+          "t": 0.2
+        }
+      ],
+      "from": 348,
+      "to": 644,
+      "start_s": 11.6,
+      "end_s": 21.466666666666665
+    },
+    {
+      "id": "s3",
+      "kind": "beat",
+      "objective": "Built by the Khmer Empire",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          104.6803,
+          14.3883
+        ],
+        "z": 16.2
+      },
+      "tag": "Built by the Khmer Empire",
+      "overlays": [
+        {
+          "k": "label",
+          "at": [
+            104.6803,
+            14.3883
+          ],
+          "text": "Khmer Empire, Hindu temple",
+          "kind": "zone",
+          "dy": 60,
+          "t": 0.4
+        }
+      ],
+      "from": 644,
+      "to": 983,
+      "start_s": 21.466666666666665,
+      "end_s": 32.766666666666666
+    },
+    {
+      "id": "s4",
+      "kind": "beat",
+      "objective": "1904: the watershed line",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          104.5303,
+          14.418299999999999
+        ],
+        "z": 10.4
+      },
+      "tag": "1904: the watershed line",
+      "overlays": [
+        {
+          "k": "label",
+          "at": [
+            104.33030000000001,
+            14.408299999999999
+          ],
+          "text": "Dângrêk Mountains",
+          "kind": "place",
+          "t": 0.5
+        },
+        {
+          "k": "label",
+          "at": [
+            104.6803,
+            14.3883
+          ],
+          "text": "Watershed: Thailand's side",
+          "kind": "zone",
+          "dy": 70,
+          "t": 1.2
+        }
+      ],
+      "from": 983,
+      "to": 1361,
+      "start_s": 32.766666666666666,
+      "end_s": 45.36666666666667
+    },
+    {
+      "id": "s5",
+      "kind": "beat",
+      "objective": "1907: the French map",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          104.6803,
+          14.3883
+        ],
+        "z": 13.4
+      },
+      "tag": "1907: the French map",
+      "overlays": [
+        {
+          "k": "label",
+          "at": [
+            104.6803,
+            14.3883
+          ],
+          "text": "1907 map: Cambodia's side",
+          "kind": "zone",
+          "dy": 60,
+          "t": 0.5
+        }
+      ],
+      "from": 1361,
+      "to": 1664,
+      "start_s": 45.36666666666667,
+      "end_s": 55.46666666666667
+    },
+    {
+      "id": "s6",
+      "kind": "beat",
+      "objective": "Five decades of silence",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          104.6803,
+          14.3883
+        ],
+        "z": 15
+      },
+      "tag": "Five decades of silence",
+      "overlays": [
+        {
+          "k": "label",
+          "at": [
+            104.6803,
+            14.3883
+          ],
+          "text": "1930: Prince Damrong's visit",
+          "kind": "zone",
+          "dy": 60,
+          "t": 0.6
+        }
+      ],
+      "from": 1664,
+      "to": 2042,
+      "start_s": 55.46666666666667,
+      "end_s": 68.06666666666666
+    },
+    {
+      "id": "s7",
+      "kind": "beat",
+      "objective": "1954: Thai troops",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          104.6803,
+          14.3883
+        ],
+        "z": 12.6
+      },
+      "tag": "1954: Thai troops",
+      "overlays": [
+        {
+          "k": "label",
+          "at": [
+            104.6803,
+            14.3883
+          ],
+          "text": "Thai forces occupy, 1954",
+          "kind": "zone",
+          "dy": 60,
+          "t": 0.5
+        },
+        {
+          "k": "label",
+          "at": [
+            104.6803,
+            14.4483
+          ],
+          "text": "Thailand",
+          "kind": "country",
+          "t": 0.9
+        }
+      ],
+      "from": 2042,
+      "to": 2390,
+      "start_s": 68.06666666666666,
+      "end_s": 79.66666666666667
+    },
+    {
+      "id": "s8",
+      "kind": "beat",
+      "objective": "Relations cut",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          102.9,
+          13.2
+        ],
+        "z": 6.2
+      },
+      "tag": "Relations cut",
+      "overlays": [
+        {
+          "k": "label",
+          "at": [
+            100.5018,
+            13.7563
+          ],
+          "text": "Bangkok",
+          "kind": "place",
+          "t": 0.3
+        },
+        {
+          "k": "label",
+          "at": [
+            104.9282,
+            11.5564
+          ],
+          "text": "Phnom Penh",
+          "kind": "place",
+          "t": 0.5
+        },
+        {
+          "k": "point",
+          "at": [
+            104.6803,
+            14.3883
+          ],
+          "color": "#E5484D",
+          "pulse": true,
+          "t": 0.7
+        }
+      ],
+      "from": 2390,
+      "to": 2496,
+      "start_s": 79.66666666666667,
+      "end_s": 83.2
+    },
+    {
+      "id": "s9",
+      "kind": "beat",
+      "objective": "1962: the court",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          104.6803,
+          14.3883
+        ],
+        "z": 14.2
+      },
+      "tag": "1962: the court",
+      "stat": {
+        "t": 0.6,
+        "color": "#E5484D",
+        "rows": [
+          {
+            "value": "9-3",
+            "label": "ICJ vote, 15 June 1962"
+          }
+        ],
+        "source": "Source: Wikipedia, Preah Vihear Temple"
+      },
+      "overlays": [
+        {
+          "k": "label",
+          "at": [
+            104.6803,
+            14.3583
+          ],
+          "text": "Cambodia",
+          "kind": "country",
+          "t": 0.4
+        }
+      ],
+      "from": 2496,
+      "to": 2816,
+      "start_s": 83.2,
+      "end_s": 93.86666666666666
+    },
+    {
+      "id": "s10",
+      "kind": "beat",
+      "objective": "Silence means consent",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          104.6803,
+          14.3883
+        ],
+        "z": 15.4
+      },
+      "tag": "Silence means consent",
+      "overlays": [
+        {
+          "k": "label",
+          "at": [
+            104.6803,
+            14.3883
+          ],
+          "text": "He who is silent is taken to agree",
+          "kind": "zone",
+          "dy": 60,
+          "t": 0.5
+        }
+      ],
+      "from": 2816,
+      "to": 3231,
+      "start_s": 93.86666666666666,
+      "end_s": 107.7
+    },
+    {
+      "id": "s11",
+      "kind": "beat",
+      "objective": "World Heritage, 2008",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          104.6803,
+          14.3883
+        ],
+        "z": 16
+      },
+      "tag": "World Heritage, 2008",
+      "overlays": [
+        {
+          "k": "label",
+          "at": [
+            104.6803,
+            14.3883
+          ],
+          "text": "World Heritage Site, 2008",
+          "kind": "zone",
+          "dy": 60,
+          "t": 0.5
+        }
+      ],
+      "from": 3231,
+      "to": 3544,
+      "start_s": 107.7,
+      "end_s": 118.13333333333334
+    },
+    {
+      "id": "s12",
+      "kind": "beat",
+      "objective": "2008 and 2011",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          104.6803,
+          14.3883
+        ],
+        "z": 12.8
+      },
+      "tag": "2008 and 2011",
+      "overlays": [
+        {
+          "k": "label",
+          "at": [
+            104.6803,
+            14.3883
+          ],
+          "text": "Clashes: 2008, 2011",
+          "kind": "zone",
+          "dy": 60,
+          "t": 0.5
+        },
+        {
+          "k": "label",
+          "at": [
+            104.6803,
+            14.4483
+          ],
+          "text": "Thailand",
+          "kind": "country",
+          "t": 0.8
+        },
+        {
+          "k": "label",
+          "at": [
+            104.6803,
+            14.328299999999999
+          ],
+          "text": "Cambodia",
+          "kind": "country",
+          "t": 1
+        }
+      ],
+      "from": 3544,
+      "to": 3880,
+      "start_s": 118.13333333333334,
+      "end_s": 129.33333333333334
+    },
+    {
+      "id": "s13",
+      "kind": "beat",
+      "objective": "2013: east and west",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          104.6803,
+          14.3883
+        ],
+        "z": 13.8
+      },
+      "tag": "2013: east and west",
+      "overlays": [
+        {
+          "k": "label",
+          "at": [
+            104.6603,
+            14.3883
+          ],
+          "text": "West: Cambodia",
+          "kind": "zone",
+          "t": 0.5
+        },
+        {
+          "k": "label",
+          "at": [
+            104.7003,
+            14.3883
+          ],
+          "text": "East: Cambodia",
+          "kind": "zone",
+          "t": 0.9
+        }
+      ],
+      "from": 3880,
+      "to": 4157,
+      "start_s": 129.33333333333334,
+      "end_s": 138.56666666666666
+    },
+    {
+      "id": "s14",
+      "kind": "beat",
+      "objective": "2025: the damage",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          104.6803,
+          14.3883
+        ],
+        "z": 16.4
+      },
+      "tag": "2025: the damage",
+      "stat": {
+        "t": 0.8,
+        "color": "#E5484D",
+        "rows": [
+          {
+            "value": "562",
+            "label": "sections damaged (Cambodia's ministry)"
+          }
+        ],
+        "source": "Source: Wikipedia, Preah Vihear Temple"
+      },
+      "overlays": [],
+      "from": 4157,
+      "to": 4541,
+      "start_s": 138.56666666666666,
+      "end_s": 151.36666666666667
+    },
+    {
+      "id": "s15",
+      "kind": "beat",
+      "objective": "Map or mountains?",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          102.9,
+          13.2
+        ],
+        "z": 5.9
+      },
+      "tag": "Map or mountains?",
+      "overlays": [
+        {
+          "k": "label",
+          "at": [
+            101.6,
+            15.4
+          ],
+          "text": "Thailand",
+          "kind": "country",
+          "t": 0.3
+        },
+        {
+          "k": "label",
+          "at": [
+            104.6,
+            12.6
+          ],
+          "text": "Cambodia",
+          "kind": "country",
+          "t": 0.5
+        },
+        {
+          "k": "point",
+          "at": [
+            104.6803,
+            14.3883
+          ],
+          "color": "#E5484D",
+          "pulse": true,
+          "t": 0.7
+        }
+      ],
+      "from": 4541,
+      "to": 4889,
+      "start_s": 151.36666666666667,
+      "end_s": 162.96666666666667
+    }
+  ],
+  "captions": [
+    {
+      "text": "High on a five hundred",
+      "from": 0,
+      "to": 46,
+      "words": [
+        {
+          "text": "High",
+          "from": 0
+        },
+        {
+          "text": "on",
+          "from": 17
+        },
+        {
+          "text": "a",
+          "from": 28
+        },
+        {
+          "text": "five",
+          "from": 29
+        },
+        {
+          "text": "hundred",
+          "from": 38
+        }
+      ]
+    },
+    {
+      "text": "and twenty-five metre cliff",
+      "from": 46,
+      "to": 99,
+      "words": [
+        {
+          "text": "and",
+          "from": 46
+        },
+        {
+          "text": "twenty-five",
+          "from": 46
+        },
+        {
+          "text": "metre",
+          "from": 63
+        },
+        {
+          "text": "cliff",
+          "from": 84
+        }
+      ]
+    },
+    {
+      "text": "right on the border between",
+      "from": 110,
+      "to": 146,
+      "words": [
+        {
+          "text": "right",
+          "from": 110
+        },
+        {
+          "text": "on",
+          "from": 116
+        },
+        {
+          "text": "the",
+          "from": 124
+        },
+        {
+          "text": "border",
+          "from": 127
+        },
+        {
+          "text": "between",
+          "from": 135
+        }
+      ]
+    },
+    {
+      "text": "Thailand and Cambodia",
+      "from": 146,
+      "to": 189,
+      "words": [
+        {
+          "text": "Thailand",
+          "from": 146
+        },
+        {
+          "text": "and",
+          "from": 157
+        },
+        {
+          "text": "Cambodia",
+          "from": 173
+        }
+      ]
+    },
+    {
+      "text": "sits a temple that the",
+      "from": 203,
+      "to": 244,
+      "words": [
+        {
+          "text": "sits",
+          "from": 203
+        },
+        {
+          "text": "a",
+          "from": 213
+        },
+        {
+          "text": "temple",
+          "from": 218
+        },
+        {
+          "text": "that",
+          "from": 231
+        },
+        {
+          "text": "the",
+          "from": 241
+        }
+      ]
+    },
+    {
+      "text": "two countries have fought over",
+      "from": 244,
+      "to": 292,
+      "words": [
+        {
+          "text": "two",
+          "from": 244
+        },
+        {
+          "text": "countries",
+          "from": 251
+        },
+        {
+          "text": "have",
+          "from": 264
+        },
+        {
+          "text": "fought",
+          "from": 271
+        },
+        {
+          "text": "over",
+          "from": 280
+        }
+      ]
+    },
+    {
+      "text": "again and again",
+      "from": 292,
+      "to": 335,
+      "words": [
+        {
+          "text": "again",
+          "from": 292
+        },
+        {
+          "text": "and",
+          "from": 306
+        },
+        {
+          "text": "again",
+          "from": 320
+        }
+      ]
+    },
+    {
+      "text": "The strange part is that",
+      "from": 348,
+      "to": 392,
+      "words": [
+        {
+          "text": "The",
+          "from": 348
+        },
+        {
+          "text": "strange",
+          "from": 355
+        },
+        {
+          "text": "part",
+          "from": 362
+        },
+        {
+          "text": "is",
+          "from": 373
+        },
+        {
+          "text": "that",
+          "from": 382
+        }
+      ]
+    },
+    {
+      "text": "the treaty which drew this",
+      "from": 392,
+      "to": 431,
+      "words": [
+        {
+          "text": "the",
+          "from": 392
+        },
+        {
+          "text": "treaty",
+          "from": 395
+        },
+        {
+          "text": "which",
+          "from": 405
+        },
+        {
+          "text": "drew",
+          "from": 413
+        },
+        {
+          "text": "this",
+          "from": 423
+        }
+      ]
+    },
+    {
+      "text": "border should have put the",
+      "from": 431,
+      "to": 469,
+      "words": [
+        {
+          "text": "border",
+          "from": 431
+        },
+        {
+          "text": "should",
+          "from": 439
+        },
+        {
+          "text": "have",
+          "from": 454
+        },
+        {
+          "text": "put",
+          "from": 460
+        },
+        {
+          "text": "the",
+          "from": 466
+        }
+      ]
+    },
+    {
+      "text": "temple in Thailand",
+      "from": 469,
+      "to": 500,
+      "words": [
+        {
+          "text": "temple",
+          "from": 469
+        },
+        {
+          "text": "in",
+          "from": 477
+        },
+        {
+          "text": "Thailand",
+          "from": 485
+        }
+      ]
+    },
+    {
+      "text": "and yet an international court",
+      "from": 512,
+      "to": 563,
+      "words": [
+        {
+          "text": "and",
+          "from": 512
+        },
+        {
+          "text": "yet",
+          "from": 521
+        },
+        {
+          "text": "an",
+          "from": 526
+        },
+        {
+          "text": "international",
+          "from": 532
+        },
+        {
+          "text": "court",
+          "from": 547
+        }
+      ]
+    },
+    {
+      "text": "decided that it belongs to",
+      "from": 563,
+      "to": 609,
+      "words": [
+        {
+          "text": "decided",
+          "from": 563
+        },
+        {
+          "text": "that",
+          "from": 580
+        },
+        {
+          "text": "it",
+          "from": 588
+        },
+        {
+          "text": "belongs",
+          "from": 591
+        },
+        {
+          "text": "to",
+          "from": 599
+        }
+      ]
+    },
+    {
+      "text": "Cambodia",
+      "from": 609,
+      "to": 626,
+      "words": [
+        {
+          "text": "Cambodia",
+          "from": 609
+        }
+      ]
+    },
+    {
+      "text": "It was built by the",
+      "from": 644,
+      "to": 673,
+      "words": [
+        {
+          "text": "It",
+          "from": 644
+        },
+        {
+          "text": "was",
+          "from": 652
+        },
+        {
+          "text": "built",
+          "from": 655
+        },
+        {
+          "text": "by",
+          "from": 662
+        },
+        {
+          "text": "the",
+          "from": 670
+        }
+      ]
+    },
+    {
+      "text": "Khmer Empire as a Hindu",
+      "from": 673,
+      "to": 720,
+      "words": [
+        {
+          "text": "Khmer",
+          "from": 673
+        },
+        {
+          "text": "Empire",
+          "from": 683
+        },
+        {
+          "text": "as",
+          "from": 697
+        },
+        {
+          "text": "a",
+          "from": 710
+        },
+        {
+          "text": "Hindu",
+          "from": 713
+        }
+      ]
+    },
+    {
+      "text": "temple",
+      "from": 720,
+      "to": 736,
+      "words": [
+        {
+          "text": "temple",
+          "from": 720
+        }
+      ]
+    },
+    {
+      "text": "most of it during the",
+      "from": 746,
+      "to": 772,
+      "words": [
+        {
+          "text": "most",
+          "from": 746
+        },
+        {
+          "text": "of",
+          "from": 755
+        },
+        {
+          "text": "it",
+          "from": 760
+        },
+        {
+          "text": "during",
+          "from": 762
+        },
+        {
+          "text": "the",
+          "from": 766
+        }
+      ]
+    },
+    {
+      "text": "reigns of the kings Suryavarman",
+      "from": 772,
+      "to": 806,
+      "words": [
+        {
+          "text": "reigns",
+          "from": 772
+        },
+        {
+          "text": "of",
+          "from": 784
+        },
+        {
+          "text": "the",
+          "from": 784
+        },
+        {
+          "text": "kings",
+          "from": 787
+        },
+        {
+          "text": "Suryavarman",
+          "from": 794
+        }
+      ]
+    },
+    {
+      "text": "the First",
+      "from": 806,
+      "to": 833,
+      "words": [
+        {
+          "text": "the",
+          "from": 806
+        },
+        {
+          "text": "First",
+          "from": 818
+        }
+      ]
+    },
+    {
+      "text": "and Suryavarman the Second and",
+      "from": 842,
+      "to": 900,
+      "words": [
+        {
+          "text": "and",
+          "from": 842
+        },
+        {
+          "text": "Suryavarman",
+          "from": 848
+        },
+        {
+          "text": "the",
+          "from": 856
+        },
+        {
+          "text": "Second",
+          "from": 863
+        },
+        {
+          "text": "and",
+          "from": 879
+        }
+      ]
+    },
+    {
+      "text": "over time it became a",
+      "from": 900,
+      "to": 940,
+      "words": [
+        {
+          "text": "over",
+          "from": 900
+        },
+        {
+          "text": "time",
+          "from": 907
+        },
+        {
+          "text": "it",
+          "from": 918
+        },
+        {
+          "text": "became",
+          "from": 926
+        },
+        {
+          "text": "a",
+          "from": 935
+        }
+      ]
+    },
+    {
+      "text": "Buddhist temple",
+      "from": 940,
+      "to": 967,
+      "words": [
+        {
+          "text": "Buddhist",
+          "from": 940
+        },
+        {
+          "text": "temple",
+          "from": 951
+        }
+      ]
+    },
+    {
+      "text": "In 1904",
+      "from": 983,
+      "to": 1010,
+      "words": [
+        {
+          "text": "In",
+          "from": 983
+        },
+        {
+          "text": "1904",
+          "from": 985
+        }
+      ]
+    },
+    {
+      "text": "Siam and the French colonial",
+      "from": 1018,
+      "to": 1061,
+      "words": [
+        {
+          "text": "Siam",
+          "from": 1018
+        },
+        {
+          "text": "and",
+          "from": 1032
+        },
+        {
+          "text": "the",
+          "from": 1042
+        },
+        {
+          "text": "French",
+          "from": 1045
+        },
+        {
+          "text": "colonial",
+          "from": 1052
+        }
+      ]
+    },
+    {
+      "text": "authorities ruling Cambodia agreed to",
+      "from": 1061,
+      "to": 1138,
+      "words": [
+        {
+          "text": "authorities",
+          "from": 1061
+        },
+        {
+          "text": "ruling",
+          "from": 1084
+        },
+        {
+          "text": "Cambodia",
+          "from": 1093
+        },
+        {
+          "text": "agreed",
+          "from": 1105
+        },
+        {
+          "text": "to",
+          "from": 1129
+        }
+      ]
+    },
+    {
+      "text": "draw their border along the",
+      "from": 1138,
+      "to": 1176,
+      "words": [
+        {
+          "text": "draw",
+          "from": 1138
+        },
+        {
+          "text": "their",
+          "from": 1146
+        },
+        {
+          "text": "border",
+          "from": 1151
+        },
+        {
+          "text": "along",
+          "from": 1159
+        },
+        {
+          "text": "the",
+          "from": 1171
+        }
+      ]
+    },
+    {
+      "text": "watershed line of the Dângrêk",
+      "from": 1176,
+      "to": 1221,
+      "words": [
+        {
+          "text": "watershed",
+          "from": 1176
+        },
+        {
+          "text": "line",
+          "from": 1189
+        },
+        {
+          "text": "of",
+          "from": 1202
+        },
+        {
+          "text": "the",
+          "from": 1209
+        },
+        {
+          "text": "Dângrêk",
+          "from": 1212
+        }
+      ]
+    },
+    {
+      "text": "mountains",
+      "from": 1224,
+      "to": 1239,
+      "words": [
+        {
+          "text": "mountains",
+          "from": 1224
+        }
+      ]
+    },
+    {
+      "text": "which placed nearly the entire",
+      "from": 1252,
+      "to": 1294,
+      "words": [
+        {
+          "text": "which",
+          "from": 1252
+        },
+        {
+          "text": "placed",
+          "from": 1255
+        },
+        {
+          "text": "nearly",
+          "from": 1262
+        },
+        {
+          "text": "the",
+          "from": 1273
+        },
+        {
+          "text": "entire",
+          "from": 1282
+        }
+      ]
+    },
+    {
+      "text": "temple on Thailand's side",
+      "from": 1294,
+      "to": 1347,
+      "words": [
+        {
+          "text": "temple",
+          "from": 1294
+        },
+        {
+          "text": "on",
+          "from": 1310
+        },
+        {
+          "text": "Thailand's",
+          "from": 1318
+        },
+        {
+          "text": "side",
+          "from": 1336
+        }
+      ]
+    },
+    {
+      "text": "But in 1907",
+      "from": 1361,
+      "to": 1385,
+      "words": [
+        {
+          "text": "But",
+          "from": 1361
+        },
+        {
+          "text": "in",
+          "from": 1364
+        },
+        {
+          "text": "1907",
+          "from": 1366
+        }
+      ]
+    },
+    {
+      "text": "after survey work French officers",
+      "from": 1399,
+      "to": 1454,
+      "words": [
+        {
+          "text": "after",
+          "from": 1399
+        },
+        {
+          "text": "survey",
+          "from": 1406
+        },
+        {
+          "text": "work",
+          "from": 1417
+        },
+        {
+          "text": "French",
+          "from": 1433
+        },
+        {
+          "text": "officers",
+          "from": 1440
+        }
+      ]
+    },
+    {
+      "text": "drew up a map of",
+      "from": 1454,
+      "to": 1493,
+      "words": [
+        {
+          "text": "drew",
+          "from": 1454
+        },
+        {
+          "text": "up",
+          "from": 1466
+        },
+        {
+          "text": "a",
+          "from": 1472
+        },
+        {
+          "text": "map",
+          "from": 1476
+        },
+        {
+          "text": "of",
+          "from": 1486
+        }
+      ]
+    },
+    {
+      "text": "the border",
+      "from": 1493,
+      "to": 1507,
+      "words": [
+        {
+          "text": "the",
+          "from": 1493
+        },
+        {
+          "text": "border",
+          "from": 1496
+        }
+      ]
+    },
+    {
+      "text": "and the version Cambodia used",
+      "from": 1516,
+      "to": 1562,
+      "words": [
+        {
+          "text": "and",
+          "from": 1516
+        },
+        {
+          "text": "the",
+          "from": 1519
+        },
+        {
+          "text": "version",
+          "from": 1522
+        },
+        {
+          "text": "Cambodia",
+          "from": 1528
+        },
+        {
+          "text": "used",
+          "from": 1539
+        }
+      ]
+    },
+    {
+      "text": "published in 1908",
+      "from": 1564,
+      "to": 1592,
+      "words": [
+        {
+          "text": "published",
+          "from": 1564
+        },
+        {
+          "text": "in",
+          "from": 1571
+        },
+        {
+          "text": "1908",
+          "from": 1576
+        }
+      ]
+    },
+    {
+      "text": "showed the temple on the",
+      "from": 1603,
+      "to": 1634,
+      "words": [
+        {
+          "text": "showed",
+          "from": 1603
+        },
+        {
+          "text": "the",
+          "from": 1613
+        },
+        {
+          "text": "temple",
+          "from": 1618
+        },
+        {
+          "text": "on",
+          "from": 1625
+        },
+        {
+          "text": "the",
+          "from": 1632
+        }
+      ]
+    },
+    {
+      "text": "Cambodian side",
+      "from": 1634,
+      "to": 1664,
+      "words": [
+        {
+          "text": "Cambodian",
+          "from": 1634
+        },
+        {
+          "text": "side",
+          "from": 1655
+        }
+      ]
+    },
+    {
+      "text": "For more than five decades",
+      "from": 1664,
+      "to": 1724,
+      "words": [
+        {
+          "text": "For",
+          "from": 1664
+        },
+        {
+          "text": "more",
+          "from": 1685
+        },
+        {
+          "text": "than",
+          "from": 1691
+        },
+        {
+          "text": "five",
+          "from": 1696
+        },
+        {
+          "text": "decades",
+          "from": 1707
+        }
+      ]
+    },
+    {
+      "text": "the Siamese and later Thai",
+      "from": 1734,
+      "to": 1774,
+      "words": [
+        {
+          "text": "the",
+          "from": 1734
+        },
+        {
+          "text": "Siamese",
+          "from": 1735
+        },
+        {
+          "text": "and",
+          "from": 1750
+        },
+        {
+          "text": "later",
+          "from": 1759
+        },
+        {
+          "text": "Thai",
+          "from": 1765
+        }
+      ]
+    },
+    {
+      "text": "authorities did not object to",
+      "from": 1774,
+      "to": 1826,
+      "words": [
+        {
+          "text": "authorities",
+          "from": 1774
+        },
+        {
+          "text": "did",
+          "from": 1784
+        },
+        {
+          "text": "not",
+          "from": 1798
+        },
+        {
+          "text": "object",
+          "from": 1807
+        },
+        {
+          "text": "to",
+          "from": 1816
+        }
+      ]
+    },
+    {
+      "text": "that map",
+      "from": 1826,
+      "to": 1837,
+      "words": [
+        {
+          "text": "that",
+          "from": 1826
+        },
+        {
+          "text": "map",
+          "from": 1830
+        }
+      ]
+    },
+    {
+      "text": "not even when a French",
+      "from": 1847,
+      "to": 1873,
+      "words": [
+        {
+          "text": "not",
+          "from": 1847
+        },
+        {
+          "text": "even",
+          "from": 1853
+        },
+        {
+          "text": "when",
+          "from": 1858
+        },
+        {
+          "text": "a",
+          "from": 1864
+        },
+        {
+          "text": "French",
+          "from": 1865
+        }
+      ]
+    },
+    {
+      "text": "colonial official received the Siamese",
+      "from": 1873,
+      "to": 1933,
+      "words": [
+        {
+          "text": "colonial",
+          "from": 1873
+        },
+        {
+          "text": "official",
+          "from": 1882
+        },
+        {
+          "text": "received",
+          "from": 1899
+        },
+        {
+          "text": "the",
+          "from": 1910
+        },
+        {
+          "text": "Siamese",
+          "from": 1918
+        }
+      ]
+    },
+    {
+      "text": "prince Damrong at the temple",
+      "from": 1933,
+      "to": 1978,
+      "words": [
+        {
+          "text": "prince",
+          "from": 1933
+        },
+        {
+          "text": "Damrong",
+          "from": 1940
+        },
+        {
+          "text": "at",
+          "from": 1958
+        },
+        {
+          "text": "the",
+          "from": 1969
+        },
+        {
+          "text": "temple",
+          "from": 1970
+        }
+      ]
+    },
+    {
+      "text": "itself in 1930",
+      "from": 1978,
+      "to": 2012,
+      "words": [
+        {
+          "text": "itself",
+          "from": 1978
+        },
+        {
+          "text": "in",
+          "from": 1993
+        },
+        {
+          "text": "1930",
+          "from": 2000
+        }
+      ]
+    },
+    {
+      "text": "When French troops withdrew from",
+      "from": 2042,
+      "to": 2084,
+      "words": [
+        {
+          "text": "When",
+          "from": 2042
+        },
+        {
+          "text": "French",
+          "from": 2046
+        },
+        {
+          "text": "troops",
+          "from": 2055
+        },
+        {
+          "text": "withdrew",
+          "from": 2062
+        },
+        {
+          "text": "from",
+          "from": 2070
+        }
+      ]
+    },
+    {
+      "text": "Cambodia in 1954",
+      "from": 2084,
+      "to": 2123,
+      "words": [
+        {
+          "text": "Cambodia",
+          "from": 2084
+        },
+        {
+          "text": "in",
+          "from": 2092
+        },
+        {
+          "text": "1954",
+          "from": 2103
+        }
+      ]
+    },
+    {
+      "text": "Thai forces occupied the temple",
+      "from": 2139,
+      "to": 2189,
+      "words": [
+        {
+          "text": "Thai",
+          "from": 2139
+        },
+        {
+          "text": "forces",
+          "from": 2147
+        },
+        {
+          "text": "occupied",
+          "from": 2158
+        },
+        {
+          "text": "the",
+          "from": 2171
+        },
+        {
+          "text": "temple",
+          "from": 2183
+        }
+      ]
+    },
+    {
+      "text": "to enforce their claim",
+      "from": 2189,
+      "to": 2222,
+      "words": [
+        {
+          "text": "to",
+          "from": 2189
+        },
+        {
+          "text": "enforce",
+          "from": 2196
+        },
+        {
+          "text": "their",
+          "from": 2205
+        },
+        {
+          "text": "claim",
+          "from": 2212
+        }
+      ]
+    },
+    {
+      "text": "and in 1959",
+      "from": 2234,
+      "to": 2261,
+      "words": [
+        {
+          "text": "and",
+          "from": 2234
+        },
+        {
+          "text": "in",
+          "from": 2237
+        },
+        {
+          "text": "1959",
+          "from": 2240
+        }
+      ]
+    },
+    {
+      "text": "Cambodia asked the International Court",
+      "from": 2273,
+      "to": 2327,
+      "words": [
+        {
+          "text": "Cambodia",
+          "from": 2273
+        },
+        {
+          "text": "asked",
+          "from": 2282
+        },
+        {
+          "text": "the",
+          "from": 2298
+        },
+        {
+          "text": "International",
+          "from": 2303
+        },
+        {
+          "text": "Court",
+          "from": 2312
+        }
+      ]
+    },
+    {
+      "text": "of Justice to rule on",
+      "from": 2327,
+      "to": 2365,
+      "words": [
+        {
+          "text": "of",
+          "from": 2327
+        },
+        {
+          "text": "Justice",
+          "from": 2332
+        },
+        {
+          "text": "to",
+          "from": 2341
+        },
+        {
+          "text": "rule",
+          "from": 2350
+        },
+        {
+          "text": "on",
+          "from": 2357
+        }
+      ]
+    },
+    {
+      "text": "it",
+      "from": 2365,
+      "to": 2372,
+      "words": [
+        {
+          "text": "it",
+          "from": 2365
+        }
+      ]
+    },
+    {
+      "text": "Diplomatic relations were severed and",
+      "from": 2390,
+      "to": 2439,
+      "words": [
+        {
+          "text": "Diplomatic",
+          "from": 2390
+        },
+        {
+          "text": "relations",
+          "from": 2397
+        },
+        {
+          "text": "were",
+          "from": 2405
+        },
+        {
+          "text": "severed",
+          "from": 2414
+        },
+        {
+          "text": "and",
+          "from": 2434
+        }
+      ]
+    },
+    {
+      "text": "threats of force were voiced",
+      "from": 2439,
+      "to": 2473,
+      "words": [
+        {
+          "text": "threats",
+          "from": 2439
+        },
+        {
+          "text": "of",
+          "from": 2446
+        },
+        {
+          "text": "force",
+          "from": 2452
+        },
+        {
+          "text": "were",
+          "from": 2462
+        },
+        {
+          "text": "voiced",
+          "from": 2468
+        }
+      ]
+    },
+    {
+      "text": "by both governments",
+      "from": 2473,
+      "to": 2496,
+      "words": [
+        {
+          "text": "by",
+          "from": 2473
+        },
+        {
+          "text": "both",
+          "from": 2481
+        },
+        {
+          "text": "governments",
+          "from": 2489
+        }
+      ]
+    },
+    {
+      "text": "On the fifteenth of June",
+      "from": 2496,
+      "to": 2551,
+      "words": [
+        {
+          "text": "On",
+          "from": 2496
+        },
+        {
+          "text": "the",
+          "from": 2525
+        },
+        {
+          "text": "fifteenth",
+          "from": 2528
+        },
+        {
+          "text": "of",
+          "from": 2544
+        },
+        {
+          "text": "June",
+          "from": 2544
+        }
+      ]
+    },
+    {
+      "text": "1962",
+      "from": 2551,
+      "to": 2575,
+      "words": [
+        {
+          "text": "1962",
+          "from": 2551
+        }
+      ]
+    },
+    {
+      "text": "the court ruled nine to",
+      "from": 2594,
+      "to": 2624,
+      "words": [
+        {
+          "text": "the",
+          "from": 2594
+        },
+        {
+          "text": "court",
+          "from": 2595
+        },
+        {
+          "text": "ruled",
+          "from": 2601
+        },
+        {
+          "text": "nine",
+          "from": 2608
+        },
+        {
+          "text": "to",
+          "from": 2624
+        }
+      ]
+    },
+    {
+      "text": "three that the temple belonged",
+      "from": 2624,
+      "to": 2669,
+      "words": [
+        {
+          "text": "three",
+          "from": 2624
+        },
+        {
+          "text": "that",
+          "from": 2641
+        },
+        {
+          "text": "the",
+          "from": 2649
+        },
+        {
+          "text": "temple",
+          "from": 2651
+        },
+        {
+          "text": "belonged",
+          "from": 2659
+        }
+      ]
+    },
+    {
+      "text": "to Cambodia",
+      "from": 2669,
+      "to": 2686,
+      "words": [
+        {
+          "text": "to",
+          "from": 2669
+        },
+        {
+          "text": "Cambodia",
+          "from": 2675
+        }
+      ]
+    },
+    {
+      "text": "and that Thailand was obliged",
+      "from": 2702,
+      "to": 2733,
+      "words": [
+        {
+          "text": "and",
+          "from": 2702
+        },
+        {
+          "text": "that",
+          "from": 2705
+        },
+        {
+          "text": "Thailand",
+          "from": 2708
+        },
+        {
+          "text": "was",
+          "from": 2717
+        },
+        {
+          "text": "obliged",
+          "from": 2726
+        }
+      ]
+    },
+    {
+      "text": "to withdraw all the troops",
+      "from": 2733,
+      "to": 2772,
+      "words": [
+        {
+          "text": "to",
+          "from": 2733
+        },
+        {
+          "text": "withdraw",
+          "from": 2741
+        },
+        {
+          "text": "all",
+          "from": 2752
+        },
+        {
+          "text": "the",
+          "from": 2763
+        },
+        {
+          "text": "troops",
+          "from": 2767
+        }
+      ]
+    },
+    {
+      "text": "it had stationed there",
+      "from": 2772,
+      "to": 2801,
+      "words": [
+        {
+          "text": "it",
+          "from": 2772
+        },
+        {
+          "text": "had",
+          "from": 2777
+        },
+        {
+          "text": "stationed",
+          "from": 2782
+        },
+        {
+          "text": "there",
+          "from": 2791
+        }
+      ]
+    },
+    {
+      "text": "The reasoning came down to",
+      "from": 2816,
+      "to": 2846,
+      "words": [
+        {
+          "text": "The",
+          "from": 2816
+        },
+        {
+          "text": "reasoning",
+          "from": 2818
+        },
+        {
+          "text": "came",
+          "from": 2827
+        },
+        {
+          "text": "down",
+          "from": 2835
+        },
+        {
+          "text": "to",
+          "from": 2842
+        }
+      ]
+    },
+    {
+      "text": "an old legal principle",
+      "from": 2846,
+      "to": 2879,
+      "words": [
+        {
+          "text": "an",
+          "from": 2846
+        },
+        {
+          "text": "old",
+          "from": 2849
+        },
+        {
+          "text": "legal",
+          "from": 2855
+        },
+        {
+          "text": "principle",
+          "from": 2865
+        }
+      ]
+    },
+    {
+      "text": "that he who is silent",
+      "from": 2890,
+      "to": 2920,
+      "words": [
+        {
+          "text": "that",
+          "from": 2890
+        },
+        {
+          "text": "he",
+          "from": 2894
+        },
+        {
+          "text": "who",
+          "from": 2902
+        },
+        {
+          "text": "is",
+          "from": 2909
+        },
+        {
+          "text": "silent",
+          "from": 2911
+        }
+      ]
+    },
+    {
+      "text": "is taken to agree",
+      "from": 2920,
+      "to": 2954,
+      "words": [
+        {
+          "text": "is",
+          "from": 2920
+        },
+        {
+          "text": "taken",
+          "from": 2930
+        },
+        {
+          "text": "to",
+          "from": 2938
+        },
+        {
+          "text": "agree",
+          "from": 2945
+        }
+      ]
+    },
+    {
+      "text": "because Thailand had stayed silent",
+      "from": 2966,
+      "to": 3011,
+      "words": [
+        {
+          "text": "because",
+          "from": 2966
+        },
+        {
+          "text": "Thailand",
+          "from": 2975
+        },
+        {
+          "text": "had",
+          "from": 2983
+        },
+        {
+          "text": "stayed",
+          "from": 2992
+        },
+        {
+          "text": "silent",
+          "from": 2998
+        }
+      ]
+    },
+    {
+      "text": "about the map for all",
+      "from": 3011,
+      "to": 3046,
+      "words": [
+        {
+          "text": "about",
+          "from": 3011
+        },
+        {
+          "text": "the",
+          "from": 3018
+        },
+        {
+          "text": "map",
+          "from": 3022
+        },
+        {
+          "text": "for",
+          "from": 3028
+        },
+        {
+          "text": "all",
+          "from": 3037
+        }
+      ]
+    },
+    {
+      "text": "those years",
+      "from": 3046,
+      "to": 3064,
+      "words": [
+        {
+          "text": "those",
+          "from": 3046
+        },
+        {
+          "text": "years",
+          "from": 3052
+        }
+      ]
+    },
+    {
+      "text": "One of the judges",
+      "from": 3083,
+      "to": 3102,
+      "words": [
+        {
+          "text": "One",
+          "from": 3083
+        },
+        {
+          "text": "of",
+          "from": 3088
+        },
+        {
+          "text": "the",
+          "from": 3092
+        },
+        {
+          "text": "judges",
+          "from": 3094
+        }
+      ]
+    },
+    {
+      "text": "the Australian Sir Percy Spender",
+      "from": 3110,
+      "to": 3157,
+      "words": [
+        {
+          "text": "the",
+          "from": 3110
+        },
+        {
+          "text": "Australian",
+          "from": 3113
+        },
+        {
+          "text": "Sir",
+          "from": 3124
+        },
+        {
+          "text": "Percy",
+          "from": 3134
+        },
+        {
+          "text": "Spender",
+          "from": 3143
+        }
+      ]
+    },
+    {
+      "text": "wrote a scathing dissent for",
+      "from": 3165,
+      "to": 3203,
+      "words": [
+        {
+          "text": "wrote",
+          "from": 3165
+        },
+        {
+          "text": "a",
+          "from": 3167
+        },
+        {
+          "text": "scathing",
+          "from": 3172
+        },
+        {
+          "text": "dissent",
+          "from": 3183
+        },
+        {
+          "text": "for",
+          "from": 3195
+        }
+      ]
+    },
+    {
+      "text": "the minority",
+      "from": 3203,
+      "to": 3215,
+      "words": [
+        {
+          "text": "the",
+          "from": 3203
+        },
+        {
+          "text": "minority",
+          "from": 3205
+        }
+      ]
+    },
+    {
+      "text": "On the eighth of July",
+      "from": 3231,
+      "to": 3262,
+      "words": [
+        {
+          "text": "On",
+          "from": 3231
+        },
+        {
+          "text": "the",
+          "from": 3242
+        },
+        {
+          "text": "eighth",
+          "from": 3244
+        },
+        {
+          "text": "of",
+          "from": 3254
+        },
+        {
+          "text": "July",
+          "from": 3254
+        }
+      ]
+    },
+    {
+      "text": "2008",
+      "from": 3262,
+      "to": 3281,
+      "words": [
+        {
+          "text": "2008",
+          "from": 3262
+        }
+      ]
+    },
+    {
+      "text": "the temple was added to",
+      "from": 3291,
+      "to": 3320,
+      "words": [
+        {
+          "text": "the",
+          "from": 3291
+        },
+        {
+          "text": "temple",
+          "from": 3296
+        },
+        {
+          "text": "was",
+          "from": 3303
+        },
+        {
+          "text": "added",
+          "from": 3309
+        },
+        {
+          "text": "to",
+          "from": 3315
+        }
+      ]
+    },
+    {
+      "text": "the World Heritage list despite",
+      "from": 3320,
+      "to": 3365,
+      "words": [
+        {
+          "text": "the",
+          "from": 3320
+        },
+        {
+          "text": "World",
+          "from": 3323
+        },
+        {
+          "text": "Heritage",
+          "from": 3330
+        },
+        {
+          "text": "list",
+          "from": 3341
+        },
+        {
+          "text": "despite",
+          "from": 3353
+        }
+      ]
+    },
+    {
+      "text": "several protests from Thailand",
+      "from": 3365,
+      "to": 3407,
+      "words": [
+        {
+          "text": "several",
+          "from": 3365
+        },
+        {
+          "text": "protests",
+          "from": 3379
+        },
+        {
+          "text": "from",
+          "from": 3391
+        },
+        {
+          "text": "Thailand",
+          "from": 3398
+        }
+      ]
+    },
+    {
+      "text": "because the map implied Cambodian",
+      "from": 3420,
+      "to": 3469,
+      "words": [
+        {
+          "text": "because",
+          "from": 3420
+        },
+        {
+          "text": "the",
+          "from": 3426
+        },
+        {
+          "text": "map",
+          "from": 3430
+        },
+        {
+          "text": "implied",
+          "from": 3438
+        },
+        {
+          "text": "Cambodian",
+          "from": 3451
+        }
+      ]
+    },
+    {
+      "text": "ownership of disputed land next",
+      "from": 3469,
+      "to": 3519,
+      "words": [
+        {
+          "text": "ownership",
+          "from": 3469
+        },
+        {
+          "text": "of",
+          "from": 3481
+        },
+        {
+          "text": "disputed",
+          "from": 3489
+        },
+        {
+          "text": "land",
+          "from": 3497
+        },
+        {
+          "text": "next",
+          "from": 3508
+        }
+      ]
+    },
+    {
+      "text": "to it",
+      "from": 3519,
+      "to": 3531,
+      "words": [
+        {
+          "text": "to",
+          "from": 3519
+        },
+        {
+          "text": "it",
+          "from": 3524
+        }
+      ]
+    },
+    {
+      "text": "A military clash followed in",
+      "from": 3544,
+      "to": 3585,
+      "words": [
+        {
+          "text": "A",
+          "from": 3544
+        },
+        {
+          "text": "military",
+          "from": 3548
+        },
+        {
+          "text": "clash",
+          "from": 3556
+        },
+        {
+          "text": "followed",
+          "from": 3567
+        },
+        {
+          "text": "in",
+          "from": 3580
+        }
+      ]
+    },
+    {
+      "text": "October 2008",
+      "from": 3585,
+      "to": 3607,
+      "words": [
+        {
+          "text": "October",
+          "from": 3585
+        },
+        {
+          "text": "2008",
+          "from": 3591
+        }
+      ]
+    },
+    {
+      "text": "and in February 2011",
+      "from": 3621,
+      "to": 3660,
+      "words": [
+        {
+          "text": "and",
+          "from": 3621
+        },
+        {
+          "text": "in",
+          "from": 3627
+        },
+        {
+          "text": "February",
+          "from": 3629
+        },
+        {
+          "text": "2011",
+          "from": 3638
+        }
+      ]
+    },
+    {
+      "text": "while Thai officials were in",
+      "from": 3676,
+      "to": 3704,
+      "words": [
+        {
+          "text": "while",
+          "from": 3676
+        },
+        {
+          "text": "Thai",
+          "from": 3679
+        },
+        {
+          "text": "officials",
+          "from": 3685
+        },
+        {
+          "text": "were",
+          "from": 3695
+        },
+        {
+          "text": "in",
+          "from": 3702
+        }
+      ]
+    },
+    {
+      "text": "Cambodia negotiating the dispute",
+      "from": 3704,
+      "to": 3752,
+      "words": [
+        {
+          "text": "Cambodia",
+          "from": 3704
+        },
+        {
+          "text": "negotiating",
+          "from": 3713
+        },
+        {
+          "text": "the",
+          "from": 3734
+        },
+        {
+          "text": "dispute",
+          "from": 3743
+        }
+      ]
+    },
+    {
+      "text": "the two armies clashed again",
+      "from": 3762,
+      "to": 3803,
+      "words": [
+        {
+          "text": "the",
+          "from": 3762
+        },
+        {
+          "text": "two",
+          "from": 3764
+        },
+        {
+          "text": "armies",
+          "from": 3768
+        },
+        {
+          "text": "clashed",
+          "from": 3776
+        },
+        {
+          "text": "again",
+          "from": 3784
+        }
+      ]
+    },
+    {
+      "text": "with injuries and deaths on",
+      "from": 3810,
+      "to": 3841,
+      "words": [
+        {
+          "text": "with",
+          "from": 3810
+        },
+        {
+          "text": "injuries",
+          "from": 3811
+        },
+        {
+          "text": "and",
+          "from": 3821
+        },
+        {
+          "text": "deaths",
+          "from": 3827
+        },
+        {
+          "text": "on",
+          "from": 3833
+        }
+      ]
+    },
+    {
+      "text": "both sides",
+      "from": 3841,
+      "to": 3862,
+      "words": [
+        {
+          "text": "both",
+          "from": 3841
+        },
+        {
+          "text": "sides",
+          "from": 3847
+        }
+      ]
+    },
+    {
+      "text": "In November 2013",
+      "from": 3880,
+      "to": 3908,
+      "words": [
+        {
+          "text": "In",
+          "from": 3880
+        },
+        {
+          "text": "November",
+          "from": 3884
+        },
+        {
+          "text": "2013",
+          "from": 3890
+        }
+      ]
+    },
+    {
+      "text": "the court ruled again",
+      "from": 3917,
+      "to": 3948,
+      "words": [
+        {
+          "text": "the",
+          "from": 3917
+        },
+        {
+          "text": "court",
+          "from": 3920
+        },
+        {
+          "text": "ruled",
+          "from": 3926
+        },
+        {
+          "text": "again",
+          "from": 3932
+        }
+      ]
+    },
+    {
+      "text": "this time that the land",
+      "from": 3956,
+      "to": 3982,
+      "words": [
+        {
+          "text": "this",
+          "from": 3956
+        },
+        {
+          "text": "time",
+          "from": 3961
+        },
+        {
+          "text": "that",
+          "from": 3968
+        },
+        {
+          "text": "the",
+          "from": 3973
+        },
+        {
+          "text": "land",
+          "from": 3976
+        }
+      ]
+    },
+    {
+      "text": "next to the temple on",
+      "from": 3982,
+      "to": 4012,
+      "words": [
+        {
+          "text": "next",
+          "from": 3982
+        },
+        {
+          "text": "to",
+          "from": 3992
+        },
+        {
+          "text": "the",
+          "from": 3996
+        },
+        {
+          "text": "temple",
+          "from": 3998
+        },
+        {
+          "text": "on",
+          "from": 4006
+        }
+      ]
+    },
+    {
+      "text": "its east and west sides",
+      "from": 4012,
+      "to": 4042,
+      "words": [
+        {
+          "text": "its",
+          "from": 4012
+        },
+        {
+          "text": "east",
+          "from": 4015
+        },
+        {
+          "text": "and",
+          "from": 4021
+        },
+        {
+          "text": "west",
+          "from": 4028
+        },
+        {
+          "text": "sides",
+          "from": 4033
+        }
+      ]
+    },
+    {
+      "text": "also belongs to Cambodia and",
+      "from": 4042,
+      "to": 4099,
+      "words": [
+        {
+          "text": "also",
+          "from": 4042
+        },
+        {
+          "text": "belongs",
+          "from": 4055
+        },
+        {
+          "text": "to",
+          "from": 4067
+        },
+        {
+          "text": "Cambodia",
+          "from": 4072
+        },
+        {
+          "text": "and",
+          "from": 4086
+        }
+      ]
+    },
+    {
+      "text": "that any Thai security forces",
+      "from": 4099,
+      "to": 4138,
+      "words": [
+        {
+          "text": "that",
+          "from": 4099
+        },
+        {
+          "text": "any",
+          "from": 4101
+        },
+        {
+          "text": "Thai",
+          "from": 4103
+        },
+        {
+          "text": "security",
+          "from": 4107
+        },
+        {
+          "text": "forces",
+          "from": 4125
+        }
+      ]
+    },
+    {
+      "text": "there should leave",
+      "from": 4138,
+      "to": 4157,
+      "words": [
+        {
+          "text": "there",
+          "from": 4138
+        },
+        {
+          "text": "should",
+          "from": 4145
+        },
+        {
+          "text": "leave",
+          "from": 4150
+        }
+      ]
+    },
+    {
+      "text": "Then during the 2025 border",
+      "from": 4157,
+      "to": 4229,
+      "words": [
+        {
+          "text": "Then",
+          "from": 4157
+        },
+        {
+          "text": "during",
+          "from": 4192
+        },
+        {
+          "text": "the",
+          "from": 4196
+        },
+        {
+          "text": "2025",
+          "from": 4200
+        },
+        {
+          "text": "border",
+          "from": 4219
+        }
+      ]
+    },
+    {
+      "text": "conflict",
+      "from": 4229,
+      "to": 4244,
+      "words": [
+        {
+          "text": "conflict",
+          "from": 4229
+        }
+      ]
+    },
+    {
+      "text": "Cambodia's Ministry of Culture said",
+      "from": 4252,
+      "to": 4298,
+      "words": [
+        {
+          "text": "Cambodia's",
+          "from": 4252
+        },
+        {
+          "text": "Ministry",
+          "from": 4268
+        },
+        {
+          "text": "of",
+          "from": 4276
+        },
+        {
+          "text": "Culture",
+          "from": 4281
+        },
+        {
+          "text": "said",
+          "from": 4289
+        }
+      ]
+    },
+    {
+      "text": "Thai attacks had damaged five",
+      "from": 4298,
+      "to": 4337,
+      "words": [
+        {
+          "text": "Thai",
+          "from": 4298
+        },
+        {
+          "text": "attacks",
+          "from": 4304
+        },
+        {
+          "text": "had",
+          "from": 4317
+        },
+        {
+          "text": "damaged",
+          "from": 4321
+        },
+        {
+          "text": "five",
+          "from": 4330
+        }
+      ]
+    },
+    {
+      "text": "hundred and sixty-two sections of",
+      "from": 4337,
+      "to": 4384,
+      "words": [
+        {
+          "text": "hundred",
+          "from": 4337
+        },
+        {
+          "text": "and",
+          "from": 4345
+        },
+        {
+          "text": "sixty-two",
+          "from": 4345
+        },
+        {
+          "text": "sections",
+          "from": 4361
+        },
+        {
+          "text": "of",
+          "from": 4376
+        }
+      ]
+    },
+    {
+      "text": "the temple complex",
+      "from": 4384,
+      "to": 4405,
+      "words": [
+        {
+          "text": "the",
+          "from": 4384
+        },
+        {
+          "text": "temple",
+          "from": 4387
+        },
+        {
+          "text": "complex",
+          "from": 4393
+        }
+      ]
+    },
+    {
+      "text": "while the Thai government said",
+      "from": 4418,
+      "to": 4446,
+      "words": [
+        {
+          "text": "while",
+          "from": 4418
+        },
+        {
+          "text": "the",
+          "from": 4421
+        },
+        {
+          "text": "Thai",
+          "from": 4424
+        },
+        {
+          "text": "government",
+          "from": 4430
+        },
+        {
+          "text": "said",
+          "from": 4437
+        }
+      ]
+    },
+    {
+      "text": "it was targeting Cambodian military",
+      "from": 4446,
+      "to": 4486,
+      "words": [
+        {
+          "text": "it",
+          "from": 4446
+        },
+        {
+          "text": "was",
+          "from": 4448
+        },
+        {
+          "text": "targeting",
+          "from": 4451
+        },
+        {
+          "text": "Cambodian",
+          "from": 4458
+        },
+        {
+          "text": "military",
+          "from": 4477
+        }
+      ]
+    },
+    {
+      "text": "assets inside it",
+      "from": 4486,
+      "to": 4527,
+      "words": [
+        {
+          "text": "assets",
+          "from": 4486
+        },
+        {
+          "text": "inside",
+          "from": 4503
+        },
+        {
+          "text": "it",
+          "from": 4515
+        }
+      ]
+    },
+    {
+      "text": "So a temple built a",
+      "from": 4541,
+      "to": 4573,
+      "words": [
+        {
+          "text": "So",
+          "from": 4541
+        },
+        {
+          "text": "a",
+          "from": 4549
+        },
+        {
+          "text": "temple",
+          "from": 4550
+        },
+        {
+          "text": "built",
+          "from": 4559
+        },
+        {
+          "text": "a",
+          "from": 4565
+        }
+      ]
+    },
+    {
+      "text": "thousand years ago now sits",
+      "from": 4576,
+      "to": 4619,
+      "words": [
+        {
+          "text": "thousand",
+          "from": 4576
+        },
+        {
+          "text": "years",
+          "from": 4586
+        },
+        {
+          "text": "ago",
+          "from": 4594
+        },
+        {
+          "text": "now",
+          "from": 4606
+        },
+        {
+          "text": "sits",
+          "from": 4610
+        }
+      ]
+    },
+    {
+      "text": "on a cliff",
+      "from": 4619,
+      "to": 4638,
+      "words": [
+        {
+          "text": "on",
+          "from": 4619
+        },
+        {
+          "text": "a",
+          "from": 4624
+        },
+        {
+          "text": "cliff",
+          "from": 4627
+        }
+      ]
+    },
+    {
+      "text": "where a map a long",
+      "from": 4646,
+      "to": 4678,
+      "words": [
+        {
+          "text": "where",
+          "from": 4646
+        },
+        {
+          "text": "a",
+          "from": 4649
+        },
+        {
+          "text": "map",
+          "from": 4651
+        },
+        {
+          "text": "a",
+          "from": 4670
+        },
+        {
+          "text": "long",
+          "from": 4671
+        }
+      ]
+    },
+    {
+      "text": "silence and two court rulings",
+      "from": 4678,
+      "to": 4724,
+      "words": [
+        {
+          "text": "silence",
+          "from": 4678
+        },
+        {
+          "text": "and",
+          "from": 4698
+        },
+        {
+          "text": "two",
+          "from": 4699
+        },
+        {
+          "text": "court",
+          "from": 4707
+        },
+        {
+          "text": "rulings",
+          "from": 4718
+        }
+      ]
+    },
+    {
+      "text": "decided which country it belongs",
+      "from": 4724,
+      "to": 4770,
+      "words": [
+        {
+          "text": "decided",
+          "from": 4724
+        },
+        {
+          "text": "which",
+          "from": 4737
+        },
+        {
+          "text": "country",
+          "from": 4748
+        },
+        {
+          "text": "it",
+          "from": 4759
+        },
+        {
+          "text": "belongs",
+          "from": 4763
+        }
+      ]
+    },
+    {
+      "text": "to",
+      "from": 4770,
+      "to": 4782,
+      "words": [
+        {
+          "text": "to",
+          "from": 4770
+        }
+      ]
+    },
+    {
+      "text": "Should a border follow the",
+      "from": 4803,
+      "to": 4825,
+      "words": [
+        {
+          "text": "Should",
+          "from": 4803
+        },
+        {
+          "text": "a",
+          "from": 4803
+        },
+        {
+          "text": "border",
+          "from": 4805
+        },
+        {
+          "text": "follow",
+          "from": 4811
+        },
+        {
+          "text": "the",
+          "from": 4820
+        }
+      ]
+    },
+    {
+      "text": "mountains",
+      "from": 4825,
+      "to": 4836,
+      "words": [
+        {
+          "text": "mountains",
+          "from": 4825
+        }
+      ]
+    },
+    {
+      "text": "or the map",
+      "from": 4847,
+      "to": 4862,
+      "words": [
+        {
+          "text": "or",
+          "from": 4847
+        },
+        {
+          "text": "the",
+          "from": 4850
+        },
+        {
+          "text": "map",
+          "from": 4853
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 4889,
+  "duration_s": 162.96666666666667
+}
