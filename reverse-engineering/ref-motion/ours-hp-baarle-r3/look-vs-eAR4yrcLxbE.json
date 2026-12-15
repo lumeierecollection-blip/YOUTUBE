@@ -1,0 +1,16 @@
+{
+ "ok": true,
+ "video": "/tmp/v/eAR4yrcLxbE.mp4",
+ "compare": "/tmp/o-hp-baarle-r3/preview-hidden-past-49503974589-1/hidden-past/run-49503974589-1/preview.mp4",
+ "start": 0,
+ "end": 30,
+ "reference": { "frames": 60, "luma": 33.2, "contrast": 44.5, "saturation": 0.37, "bw_share": 0, "warmth": -0.4 },
+ "other": { "frames": 60, "luma": 58.4, "contrast": 46.8, "saturation": 0.273, "bw_share": 0, "warmth": 3 },
+ "luma_ratio": 1.76,
+ "contrast_ratio": 1.05,
+ "saturation_ratio": 0.74,
+ "bw_share_diff": 0,
+ "warmth_diff": 3.4,
+ "same_look": false,
+ "_meta": { "version": "0.10.45", "updateAvailable": false }
+}

@@ -1,0 +1,18 @@
+{
+ "ok": true,
+ "video": "/tmp/o-ait-short-53/if-shorts-31/if53.mp4",
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "fps_text": "30",
+ "duration": 22.2,
+ "frames": 664,
+ "picture_duration": 22.133,
+ "audio": true,
+ "vfr": false,
+ "hdr": false,
+ "codec": "h264",
+ "canvas": { "width": 1080, "height": 1920, "fps": "30", "duration": 22.133, "note": "data-width, data-height and data-duration (the picture's length) on the root composition; render with --fps at this rate" },
+ "notes": [],
+ "_meta": { "version": "0.10.45", "updateAvailable": false }
+}

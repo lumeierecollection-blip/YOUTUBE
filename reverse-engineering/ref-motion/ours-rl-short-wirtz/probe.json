@@ -1,0 +1,18 @@
+{
+ "ok": true,
+ "video": "/tmp/o-rl-short-wirtz/lc-shorts/rl-short-wirtz.mp4",
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "fps_text": "30",
+ "duration": 28.767,
+ "frames": 863,
+ "picture_duration": 28.767,
+ "audio": true,
+ "vfr": false,
+ "hdr": false,
+ "codec": "h264",
+ "canvas": { "width": 1080, "height": 1920, "fps": "30", "duration": 28.767, "note": "data-width, data-height and data-duration (the picture's length) on the root composition; render with --fps at this rate" },
+ "notes": [],
+ "_meta": { "version": "0.10.45", "updateAvailable": false }
+}

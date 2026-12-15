@@ -1,0 +1,208 @@
+{
+ "ok": true,
+ "video": "/tmp/o-rl-short-wirtz/lc-shorts/rl-short-wirtz.mp4",
+ "grid": "4x4",
+ "start": 0,
+ "end": 28.767,
+ "fps": 30,
+ "duration": 28.767,
+ "counts": { "cut": 15, "flash": 0, "appear": 9, "disappear": 16, "change": 57, "hold": 11 },
+ "shots": [
+  { "start": 0, "end": 2.867 },
+  { "start": 2.867, "end": 4.933 },
+  { "start": 4.933, "end": 9.4 },
+  { "start": 9.4, "end": 12.567 },
+  { "start": 12.567, "end": 12.833 },
+  { "start": 12.833, "end": 13.067 },
+  { "start": 13.067, "end": 13.233 },
+  { "start": 13.233, "end": 15.4 },
+  { "start": 15.4, "end": 15.533 },
+  { "start": 15.533, "end": 18.667 },
+  { "start": 18.667, "end": 19.5 },
+  { "start": 19.5, "end": 23.333 },
+  { "start": 23.333, "end": 25.667 },
+  { "start": 25.667, "end": 26.8 },
+  { "start": 26.8, "end": 27.967 },
+  { "start": 27.967, "end": 28.767 }
+ ],
+ "holds": [
+  { "t": 2.967, "seconds": 1.2 },
+  { "t": 4.167, "seconds": 0.77 },
+  { "t": 5.067, "seconds": 0.53 },
+  { "t": 8.167, "seconds": 1.07 },
+  { "t": 18.667, "seconds": 0.53 }
+ ],
+ "sound": {
+  "bpm": null,
+  "beats": 0,
+  "onsets": 272,
+  "strong_onsets": [ 2.895, 3.975, 5.045, 5.265, 5.455, 5.755, 6.055, 6.29, 8.125, 8.29, 8.905, 9.955, 10.62, 11.68, 13.53, 13.75, 14.51, 15.02, 15.68, 16.655, 17.08, 17.485, 18.225, 18.36, 18.58, 18.71, 19.085, 19.485, 20.32, 20.775, 22.64, 22.805, 22.9, 23.585, 24.055, 24.37, 24.8, 27.495, 28.405 ]
+ },
+ "windows": [
+  {
+   "start": 0,
+   "end": 2.834,
+   "what": [ "change r0c0,r0c1,r0c2,r1c0,r1c1,r1c2,r2c0,r2c1,r2c2,r2c3,r3c1,r3c2", "appear r0c1", "appear r3c0", "appear r3c3" ],
+   "onsets": [ 0.055, 0.29, 0.395, 0.48, 0.64, 0.8, 1.34, 1.405, 1.545, 1.59, 1.645, 1.78, 1.9, 2.09, 2.125, 2.28, 2.34, 2.425, 2.495, 2.605, 2.72 ],
+   "onset_frames": [ 2, 14, 39 ]
+  },
+  {
+   "start": 1.866,
+   "end": 2.534,
+   "what": [ "disappear r0c0", "disappear r3c1,r3c2" ],
+   "onsets": [ 1.9, 2.09, 2.125, 2.28, 2.34, 2.425, 2.495 ],
+   "onset_frames": [ 58, 74 ]
+  },
+  {
+   "start": 2.8,
+   "end": 3.034,
+   "what": [ "cut", "change r2c1,r2c2,r3c1,r3c2" ],
+   "onsets": [ 2.895 ],
+   "onset_frames": [ 86, 89 ]
+  },
+  {
+   "start": 4.1,
+   "end": 4.234,
+   "what": [ "disappear r3c1,r3c2", "change r2c1,r2c2" ],
+   "onsets": [ 4.11, 4.205 ],
+   "onset_frames": [ 125 ]
+  },
+  {
+   "start": 4.866,
+   "end": 5.134,
+   "what": [ "cut", "change r2c1,r3c1,r3c2" ],
+   "onsets": [ 4.955, 5.045 ],
+   "onset_frames": [ 148, 152 ]
+  },
+  {
+   "start": 5.533,
+   "end": 6.967,
+   "what": [ "change r3c0,r3c3", "appear r3c2", "change r2c1,r2c2,r3c1", "change r2c1,r2c2,r3c0,r3c1,r3c3", "change r2c1,r2c2,r3c1,r3c3", "change r2c1,r2c2,r3c0,r3c1,r3c3", "disappear r3c2", "change r2c1,r2c2,r3c0,r3c2,r3c3" ],
+   "onsets": [ 5.605, 5.69, 5.755, 5.905, 5.95, 6.055, 6.23, 6.29, 6.335, 6.375, 6.465, 6.57, 6.76, 6.87 ],
+   "onset_frames": [ 168, 175, 178, 189, 195, 197, 207 ]
+  },
+  {
+   "start": 7.133,
+   "end": 8.567,
+   "what": [ "change r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3", "change r2c1,r2c2,r3c0,r3c1,r3c2,r3c3", "change r2c1,r2c2,r3c1,r3c2", "change r3c2", "change r2c1,r3c1,r3c2", "appear r3c0", "appear r3c3", "change r2c1,r2c2,r3c1,r3c2", "change r2c1,r3c3", "change r1c2", "change r1c2" ],
+   "onsets": [ 7.195, 7.235, 7.325, 7.405, 7.485, 7.62, 7.66, 7.725, 7.83, 7.865, 7.98, 8.05, 8.125, 8.16, 8.29, 8.475 ],
+   "onset_frames": [ 216, 219, 223, 226, 230, 234, 237, 245, 248, 255 ]
+  },
+  {
+   "start": 9.166,
+   "end": 10.4,
+   "what": [ "change r2c1,r2c2", "cut", "change r0c3", "appear r3c1", "change r2c1,r2c2,r3c2", "change r0c3", "disappear r3c0", "disappear r3c3", "change r2c1,r2c2,r3c1,r3c2" ],
+   "onsets": [ 9.23, 9.33, 9.44, 9.5, 9.55, 9.61, 9.725, 9.765, 9.84, 9.955, 10.01, 10.115, 10.19, 10.255, 10.31 ],
+   "onset_frames": [ 277, 282, 287, 297, 301, 310 ]
+  },
+  {
+   "start": 10.366,
+   "end": 11.733,
+   "what": [ "change r0c0,r0c1,r0c2,r0c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3", "change r0c0,r0c1,r2c1,r2c2,r3c0,r3c1,r3c2,r3c3", "change r2c1,r2c2,r3c0,r3c3", "change r0c0,r0c1,r0c2,r0c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2" ],
+   "onsets": [ 10.405, 10.62, 10.74, 10.875, 11.045, 11.185, 11.235, 11.335, 11.475, 11.605, 11.68 ],
+   "onset_frames": [ 313, 329, 346, 349 ]
+  },
+  {
+   "start": 11.733,
+   "end": 13.134,
+   "what": [ "change r0c0,r0c1,r0c2,r0c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3", "cut", "change r2c1,r2c2,r3c1,r3c2", "cut", "cut" ],
+   "onsets": [ 11.9, 12.01, 12.125, 12.23, 12.32, 12.455, 12.58, 12.68, 12.785, 12.94, 13.01, 13.075 ],
+   "onset_frames": [ 354, 377, 381, 385, 392 ]
+  },
+  {
+   "start": 13.166,
+   "end": 14.233,
+   "what": [ "cut", "change r3c0,r3c1,r3c2,r3c3" ],
+   "onsets": [ 13.225, 13.405, 13.53, 13.655, 13.75, 13.85, 13.985, 14.085, 14.195 ],
+   "onset_frames": [ 397, 402 ]
+  },
+  {
+   "start": 14.4,
+   "end": 15.6,
+   "what": [ "change r0c0,r2c1,r2c3", "disappear r3c0", "change r2c1,r3c1,r3c2,r3c3", "change r0c1,r0c2,r2c1,r3c0,r3c1,r3c2,r3c3", "cut", "cut" ],
+   "onsets": [ 14.415, 14.51, 14.64, 14.725, 14.835, 14.935, 15.02, 15.155, 15.245, 15.295, 15.37, 15.445 ],
+   "onset_frames": [ 434, 446, 449, 462, 466 ]
+  },
+  {
+   "start": 15.533,
+   "end": 18.1,
+   "what": [ "change r0c0,r0c1,r0c2,r0c3,r2c0,r2c1,r2c2,r3c0,r3c1,r3c2,r3c3" ],
+   "onsets": [ 15.615, 15.68, 15.795, 15.845, 15.91, 15.955, 16.045, 16.19, 16.225, 16.35, 16.43, 16.655, 16.765, 16.87, 17.08, 17.2, 17.295, 17.38, 17.485, 17.62, 17.715, 17.9, 18.005, 18.06 ],
+   "onset_frames": [ 468 ]
+  },
+  {
+   "start": 17.266,
+   "end": 17.4,
+   "what": [ "disappear r3c0", "disappear r3c3" ],
+   "onsets": [ 17.295, 17.38 ],
+   "onset_frames": [ 520 ]
+  },
+  {
+   "start": 18.233,
+   "end": 18.734,
+   "what": [ "change r2c3,r3c1,r3c2,r3c3", "cut" ],
+   "onsets": [ 18.265, 18.36, 18.485, 18.58, 18.65, 18.71 ],
+   "onset_frames": [ 549, 560 ]
+  },
+  {
+   "start": 19.133,
+   "end": 19.567,
+   "what": [ "change r2c1,r2c2,r3c1,r3c2", "disappear r3c0", "disappear r3c3", "change r2c0,r2c1,r2c2,r2c3,r3c1,r3c2", "cut" ],
+   "onsets": [ 19.135, 19.205, 19.335, 19.41, 19.485 ],
+   "onset_frames": [ 576, 580, 585 ]
+  },
+  {
+   "start": 19.833,
+   "end": 20.734,
+   "what": [ "appear r3c0", "appear r3c3", "change r3c1", "change r2c1,r2c2,r3c1,r3c2", "change r2c2,r3c0,r3c3", "change r2c1,r2c2,r3c0,r3c3", "disappear r3c1,r3c2" ],
+   "onsets": [ 19.905, 20.01, 20.08, 20.195, 20.32, 20.4, 20.49, 20.63, 20.72 ],
+   "onset_frames": [ 597, 600, 609, 618, 620 ]
+  },
+  {
+   "start": 20.866,
+   "end": 22.7,
+   "what": [ "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3", "disappear r3c0", "disappear r3c3" ],
+   "onsets": [ 20.94, 21.05, 21.165, 21.235, 21.345, 21.445, 21.485, 21.535, 21.58, 21.8, 21.92, 22.08, 22.175, 22.23, 22.315, 22.355, 22.495, 22.64 ],
+   "onset_frames": [ 628, 641 ]
+  },
+  {
+   "start": 22.666,
+   "end": 24.067,
+   "what": [ "change r1c0,r2c1,r2c2,r3c0,r3c2,r3c3", "change r2c1,r2c2,r3c1,r3c2,r3c3", "change r2c1,r2c2,r3c0,r3c1,r3c2,r3c3", "change r1c2,r1c3", "cut", "change r2c0,r2c2,r3c1,r3c2" ],
+   "onsets": [ 22.805, 22.9, 23.04, 23.09, 23.135, 23.23, 23.42, 23.515, 23.585, 23.63, 23.75, 23.825, 23.945, 24.055 ],
+   "onset_frames": [ 682, 685, 691, 694, 700, 707 ]
+  },
+  {
+   "start": 24.033,
+   "end": 25.633,
+   "what": [ "change r0c0,r0c1,r0c2,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3" ],
+   "onsets": [ 24.055, 24.23, 24.265, 24.37, 24.48, 24.585, 24.695, 24.8, 24.925, 25.015, 25.12, 25.23, 25.355, 25.475, 25.53, 25.61 ],
+   "onset_frames": [ 723 ]
+  },
+  {
+   "start": 25.6,
+   "end": 26.967,
+   "what": [ "cut", "change r0c3", "disappear r3c3", "change r0c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3", "cut", "change r2c1,r2c2,r3c1,r3c2" ],
+   "onsets": [ 25.61, 25.66, 25.73, 25.78, 25.835, 25.96, 26.05, 26.09, 26.19, 26.31, 26.38, 26.515, 26.64, 26.73, 26.83, 26.895 ],
+   "onset_frames": [ 770, 777, 785, 804, 807 ]
+  },
+  {
+   "start": 27,
+   "end": 28.2,
+   "what": [ "change r3c1,r3c2", "change r2c0,r2c1,r2c2,r3c0,r3c1,r3c2,r3c3", "change r2c0", "change r2c1,r2c2,r3c0,r3c1,r3c2", "cut", "disappear r3c1" ],
+   "onsets": [ 27.085, 27.12, 27.215, 27.255, 27.495, 27.55, 27.595, 27.68, 27.74, 27.975, 28.105, 28.195 ],
+   "onset_frames": [ 812, 816, 826, 829, 839, 842 ]
+  },
+  {
+   "start": 28,
+   "end": 28.8,
+   "what": [ "change r0c0,r0c1,r0c2,r1c2,r2c1,r2c2,r2c3,r3c1,r3c2" ],
+   "onsets": [ 28.105, 28.195, 28.305, 28.405, 28.475, 28.615 ],
+   "onset_frames": [ 842 ]
+  }
+ ],
+ "strip": "/tmp/ev-rl-short-wirtz/events-0-28.77s.png",
+ "file": "/tmp/ev-rl-short-wirtz/events-0-28.77s-map.json",
+ "next": "look at each window's frames: npx hyperframes measure frames <video> --events",
+ "_meta": { "version": "0.10.45", "updateAvailable": false }
+}

@@ -1,0 +1,30 @@
+{
+ "ok": true,
+ "video": "/tmp/o-ait-short-53/if-shorts-31/if53.mp4",
+ "start": 0,
+ "end": 22.2,
+ "fps": 30,
+ "cuts": [
+  { "t": 2.233, "frame": 67, "change": 64.4 },
+  { "t": 3.5, "frame": 105, "change": 12.7 },
+  { "t": 7.8, "frame": 234, "change": 16.7 },
+  { "t": 12, "frame": 360, "change": 63.4 },
+  { "t": 14.7, "frame": 441, "change": 50.4 },
+  { "t": 16.633, "frame": 499, "change": 53.1 },
+  { "t": 18.867, "frame": 566, "change": 14.6 },
+  { "t": 20.2, "frame": 606, "change": 12.2 }
+ ],
+ "not_cuts": [],
+ "shots": [
+  { "start": 0, "end": 2.233, "seconds": 2.23 },
+  { "start": 2.233, "end": 3.5, "seconds": 1.27 },
+  { "start": 3.5, "end": 7.8, "seconds": 4.3 },
+  { "start": 7.8, "end": 12, "seconds": 4.2 },
+  { "start": 12, "end": 14.7, "seconds": 2.7 },
+  { "start": 14.7, "end": 16.633, "seconds": 1.93 },
+  { "start": 16.633, "end": 18.867, "seconds": 2.23 },
+  { "start": 18.867, "end": 20.2, "seconds": 1.33 },
+  { "start": 20.2, "end": 22.2, "seconds": 2 }
+ ],
+ "_meta": { "version": "0.10.45", "updateAvailable": false }
+}

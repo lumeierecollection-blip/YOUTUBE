@@ -1,0 +1,42 @@
+{
+ "ok": true,
+ "video": "/tmp/o-rl-short-wirtz/lc-shorts/rl-short-wirtz.mp4",
+ "start": 0,
+ "end": 28.767,
+ "fps": 30,
+ "cuts": [
+  { "t": 2.867, "frame": 86, "change": 34 },
+  { "t": 4.933, "frame": 148, "change": 29.6 },
+  { "t": 9.4, "frame": 282, "change": 22.6 },
+  { "t": 12.567, "frame": 377, "change": 13.8 },
+  { "t": 12.833, "frame": 385, "change": 30.7 },
+  { "t": 15.4, "frame": 462, "change": 13.6 },
+  { "t": 15.533, "frame": 466, "change": 45.8 },
+  { "t": 18.667, "frame": 560, "change": 48.1 },
+  { "t": 23.333, "frame": 700, "change": 14.1 },
+  { "t": 25.4, "frame": 762, "change": 27.5 },
+  { "t": 25.667, "frame": 770, "change": 16.9 },
+  { "t": 26.333, "frame": 790, "change": 16 },
+  { "t": 26.8, "frame": 804, "change": 20.5 },
+  { "t": 27.967, "frame": 839, "change": 53.8 }
+ ],
+ "not_cuts": [],
+ "shots": [
+  { "start": 0, "end": 2.867, "seconds": 2.87 },
+  { "start": 2.867, "end": 4.933, "seconds": 2.07 },
+  { "start": 4.933, "end": 9.4, "seconds": 4.47 },
+  { "start": 9.4, "end": 12.567, "seconds": 3.17 },
+  { "start": 12.567, "end": 12.833, "seconds": 0.27 },
+  { "start": 12.833, "end": 15.4, "seconds": 2.57 },
+  { "start": 15.4, "end": 15.533, "seconds": 0.13, "continues": 4 },
+  { "start": 15.533, "end": 18.667, "seconds": 3.13 },
+  { "start": 18.667, "end": 23.333, "seconds": 4.67 },
+  { "start": 23.333, "end": 25.4, "seconds": 2.07 },
+  { "start": 25.4, "end": 25.667, "seconds": 0.27 },
+  { "start": 25.667, "end": 26.333, "seconds": 0.67 },
+  { "start": 26.333, "end": 26.8, "seconds": 0.47 },
+  { "start": 26.8, "end": 27.967, "seconds": 1.17 },
+  { "start": 27.967, "end": 28.767, "seconds": 0.8 }
+ ],
+ "_meta": { "version": "0.10.45", "updateAvailable": false }
+}

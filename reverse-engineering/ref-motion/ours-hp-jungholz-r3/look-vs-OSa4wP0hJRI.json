@@ -1,0 +1,16 @@
+{
+ "ok": true,
+ "video": "/tmp/v/OSa4wP0hJRI.mp4",
+ "compare": "/tmp/o-hp-jungholz-r3/preview-hidden-past-49503984583-1/hidden-past/run-49503984583-1/preview.mp4",
+ "start": 0,
+ "end": 30,
+ "reference": { "frames": 60, "luma": 81, "contrast": 72.2, "saturation": 0.381, "bw_share": 0, "warmth": 32.3 },
+ "other": { "frames": 60, "luma": 51.5, "contrast": 47.2, "saturation": 0.363, "bw_share": 0, "warmth": -12.2 },
+ "luma_ratio": 0.64,
+ "contrast_ratio": 0.65,
+ "saturation_ratio": 0.95,
+ "bw_share_diff": 0,
+ "warmth_diff": -44.5,
+ "same_look": false,
+ "_meta": { "version": "0.10.45", "updateAvailable": false }
+}

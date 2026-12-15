@@ -1,0 +1,16 @@
+{
+ "ok": true,
+ "video": "/tmp/v/muoxrPZzgcA.mp4",
+ "compare": "/tmp/o-rl-short-wirtz/lc-shorts/rl-short-wirtz.mp4",
+ "start": 0,
+ "end": 30,
+ "reference": { "frames": 60, "luma": 88.8, "contrast": 52.2, "saturation": 0.277, "bw_share": 0, "warmth": 3 },
+ "other": { "frames": 58, "luma": 52.1, "contrast": 52.3, "saturation": 0.533, "bw_share": 0, "warmth": 10.5 },
+ "luma_ratio": 0.59,
+ "contrast_ratio": 1,
+ "saturation_ratio": 1.92,
+ "bw_share_diff": 0,
+ "warmth_diff": 7.5,
+ "same_look": false,
+ "_meta": { "version": "0.10.45", "updateAvailable": false }
+}

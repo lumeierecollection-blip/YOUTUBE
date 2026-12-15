@@ -1,0 +1,16 @@
+{
+ "ok": true,
+ "video": "/tmp/v/dF_f92aW2TI.mp4",
+ "compare": "/tmp/o-hp-campione-r3/preview-hidden-past-49503964615-1/hidden-past/run-49503964615-1/preview.mp4",
+ "start": 0,
+ "end": 30,
+ "reference": { "frames": 60, "luma": 81.5, "contrast": 72.2, "saturation": 0.364, "bw_share": 0, "warmth": 25.5 },
+ "other": { "frames": 60, "luma": 44.1, "contrast": 38, "saturation": 0.315, "bw_share": 0, "warmth": -5.9 },
+ "luma_ratio": 0.54,
+ "contrast_ratio": 0.53,
+ "saturation_ratio": 0.87,
+ "bw_share_diff": 0,
+ "warmth_diff": -31.4,
+ "same_look": false,
+ "_meta": { "version": "0.10.45", "updateAvailable": false }
+}
