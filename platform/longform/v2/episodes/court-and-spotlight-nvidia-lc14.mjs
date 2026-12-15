@@ -12,7 +12,8 @@
 // forfeited, $1 salary), NT 10-Q of 4 Dec (investigation from 8 Nov, late filing, material weaknesses, "tone at the top", "no longer be
 // relied upon"). The market value is one outlet's figure (Businessday) and is narrated as reported and approximate.
 // Pictures: Commons photos (credited from ATTRIBUTIONS.json), document cards drawn from the filings' own text with the sentence being read
-// highlighted (lc-nv-doc-*), and Pixabay clips labelled illustrative.
+// highlighted (lc-nv-doc-*), and Pixabay clips labelled illustrative. Chapter cards sit on the filing of their date, and the closing question on
+// the two filings it asks about (run 49594874575's vision gate rejected the building and seal photos behind date-only lines).
 
 const BUG = "Primary sources: NVIDIA SEC filings (8-K, NT 10-Q) · sec.gov";
 const ILLUS = "Footage: Pixabay Content License · illustrative";
@@ -62,17 +63,17 @@ const beats = [
   chapter("L01", "the investigation", ["T"], "It began on the eighth of November.", [{ text: "8 NOVEMBER", at: 4 }, { text: "2026", at: W("November", 0) }], "board", 0),
   reel("L02", "the investigation", ["T"], "Following media reports, Nvidia's board started an independent investigation into Huang's relationship with a former executive of a company called Megaspeed International, and the independent members of the board hired outside counsel to run it under their oversight.", [
     shot(0, "lc-nv-doc-probe", "NT 10-Q · 4 DECEMBER"), shot(W("independent", -0.2, 2), "board", "INDEPENDENT DIRECTORS"), shot(W("counsel", -0.2), "docs", "OUTSIDE COUNSEL")]),
-  chapter("L03", "the resignation", ["E"], "Three days later came the eleventh of November.", [{ text: "11 NOVEMBER", at: 4 }, { text: "2026", at: W("November", 0) }], "lc-nv-hq", 1),
+  chapter("L03", "the resignation", ["E"], "Three days later came the eleventh of November.", [{ text: "11 NOVEMBER", at: 4 }, { text: "2026", at: W("November", 0) }], "lc-nv-doc-resign", 1),
   reel("L04", "the resignation", ["E"], "That day the board accepted Huang's resignation as president, chief executive and member of the board, effective immediately, and appointed the chief financial officer, Colette Kress, as interim chief executive while it searched for a new one.", [
     shot(0, "lc-nv-doc-resign", "8-K · 11 NOVEMBER"), shot(W("Kress", -0.2), "lc-nv-hq", "COLETTE KRESS · INTERIM CEO"), shot(W("searched", -0.2), "sign", "A SEARCH FOR A NEW CEO")]),
-  chapter("L05", "the return", ["R"], "Then came the twenty-second of November.", [{ text: "22 NOVEMBER", at: 4 }, { text: "2026", at: W("November", 0) }], "lc-nv-campus", 2),
+  chapter("L05", "the return", ["R"], "Then came the twenty-second of November.", [{ text: "22 NOVEMBER", at: 4 }, { text: "2026", at: W("November", 0) }], "lc-nv-doc-reinstate", 2),
   reel("L06", "the return", ["R"], "Eleven days after he left, the board reinstated Huang as president, chief executive and member of the board, again effective immediately, and Kress went back to being only the chief financial officer.", [
     shot(0, "lc-nv-doc-reinstate", "8-K · 22 NOVEMBER"), shot(W("reinstated", -0.2), "lc-nv-jensen", "REINSTATED"), shot(W("Kress", -0.2), "lc-nv-hq", "BACK TO CFO")], "finding"),
   reel("L07", "the reason", ["C"], "A filing on the seventh of December put the reason in writing: Huang resigned because of his violations of the Code of Conduct and the Conflict of Interest Policy, and on resigning he forfeited all of his unvested equity awards, valued at about one hundred and eighty-nine million dollars.", [
     shot(0, "lc-nv-doc-violations", "8-K · 7 DECEMBER"), shot(W("forfeited", -0.2), "lc-nv-doc-pay", "ABOUT $189 MILLION FORFEITED"), shot(W("hundred", -0.2), "money", "$189 MILLION")], "finding"),
   reel("L08", "the reason", ["C"], "With his return, his annual base salary was cut to one dollar, and he agreed to take part in no cash incentive plan through the end of fiscal 2028 and to receive no new equity awards in that year's pay round.", [
     shot(0, "lc-nv-doc-salary", "SALARY: $1"), shot(W("cash", -0.2), "money", "NO CASH INCENTIVE"), shot(W("equity", -0.2), "stocks", "NO NEW EQUITY AWARDS")]),
-  chapter("L09", "the filing", ["T"], "And then came the fourth of December.", [{ text: "4 DECEMBER", at: 4 }, { text: "2026", at: W("December", 0) }], "lc-sec-seal", 3),
+  chapter("L09", "the filing", ["T"], "And then came the fourth of December.", [{ text: "4 DECEMBER", at: 4 }, { text: "2026", at: W("December", 0) }], "lc-nv-doc-late", 3),
   reel("L10", "the filing", ["T"], "That day Nvidia filed a notice saying it was unable to file its quarterly report for the period that ended on the twenty-fifth of October by the prescribed due date.", [
     shot(0, "lc-nv-doc-late", "NT 10-Q · 4 DECEMBER"), shot(W("quarterly", -0.2), "lc-sec-seal", "THE SEC"), shot(W("due", -0.2), "typing", "PAST THE DEADLINE")]),
   reel("L11", "the filing", ["T"], "In the same notice Nvidia said it had identified material weaknesses in its internal control over financial reporting, including that senior management failed to set an appropriate tone at the top.", [
@@ -84,7 +85,7 @@ const beats = [
   reel("L14", "the ending", ["C", "T"], "So the filings answer some of the questions, like why he left and what it cost him, but they leave the investigation itself open, because Nvidia describes it as ongoing.", [
     shot(0, "lc-nv-doc-violations", "WHY HE LEFT"), shot(W("cost", -0.2), "lc-nv-doc-pay", "WHAT IT COST HIM"), shot(W("ongoing", -0.2), "lc-nv-doc-probe", "STILL ONGOING")]),
   reel("L15", "the ending", ["E", "R"], "Should a board bring back a chief executive eleven days after accepting his resignation for breaking its own rules? Tell me what you think in the comments.", [
-    shot(0, "lc-nv-jensen", "BACK AFTER 11 DAYS"), shot(W("Tell", -0.2), "lc-nv-hq", "")]),
+    shot(0, "lc-nv-doc-reinstate", "BACK AFTER 11 DAYS"), shot(W("Tell", -0.2), "lc-nv-doc-resign", "")]),
 ];
 const XF = ["fade", "hblur", "fadeblack", "fade", "fadeblack", "fade", "fadeblack", "fade", "hblur", "smoothleft", "fadeblack", "fade", "hblur", "fade", "zoomin", "fade", "fade"];
 export const EPISODE = {
