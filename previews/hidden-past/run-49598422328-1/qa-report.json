@@ -1,0 +1,120 @@
+{
+  "pass": false,
+  "failures": [
+    "resolution 1440x810"
+  ],
+  "duration_s": 162.752,
+  "width": 1440,
+  "height": 810,
+  "frame_rate": "30/1",
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "mean_volume_db": -26.4,
+  "max_volume_db": -5.3,
+  "black_segments": 0,
+  "frozen_segments": 0,
+  "narration": {
+    "engine": "gemini:Rasalgethi",
+    "seconds": 162.217958,
+    "wpm": 180.1,
+    "playback_speed": 1
+  },
+  "fps": 30,
+  "script": {
+    "approved_by": "not reviewed by the engine critic",
+    "written_by": "written directly on the owner's instruction from fetched sources",
+    "independent_provider": false
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "start_s": 0,
+      "end_s": 11.066666666666666
+    },
+    {
+      "id": "s2",
+      "kind": "beat",
+      "start_s": 11.066666666666666,
+      "end_s": 20.166666666666668
+    },
+    {
+      "id": "s3",
+      "kind": "beat",
+      "start_s": 20.166666666666668,
+      "end_s": 30.866666666666667
+    },
+    {
+      "id": "s4",
+      "kind": "beat",
+      "start_s": 30.866666666666667,
+      "end_s": 43.233333333333334
+    },
+    {
+      "id": "s5",
+      "kind": "beat",
+      "start_s": 43.233333333333334,
+      "end_s": 53.5
+    },
+    {
+      "id": "s6",
+      "kind": "beat",
+      "start_s": 53.5,
+      "end_s": 65.46666666666667
+    },
+    {
+      "id": "s7",
+      "kind": "beat",
+      "start_s": 65.46666666666667,
+      "end_s": 77
+    },
+    {
+      "id": "s8",
+      "kind": "beat",
+      "start_s": 77,
+      "end_s": 81.36666666666666
+    },
+    {
+      "id": "s9",
+      "kind": "beat",
+      "start_s": 81.36666666666666,
+      "end_s": 91.3
+    },
+    {
+      "id": "s10",
+      "kind": "beat",
+      "start_s": 91.3,
+      "end_s": 105.26666666666667
+    },
+    {
+      "id": "s11",
+      "kind": "beat",
+      "start_s": 105.26666666666667,
+      "end_s": 115.96666666666667
+    },
+    {
+      "id": "s12",
+      "kind": "beat",
+      "start_s": 115.96666666666667,
+      "end_s": 127.86666666666666
+    },
+    {
+      "id": "s13",
+      "kind": "beat",
+      "start_s": 127.86666666666666,
+      "end_s": 138.23333333333332
+    },
+    {
+      "id": "s14",
+      "kind": "beat",
+      "start_s": 138.23333333333332,
+      "end_s": 150.73333333333332
+    },
+    {
+      "id": "s15",
+      "kind": "beat",
+      "start_s": 150.73333333333332,
+      "end_s": 162.7
+    }
+  ]
+}
