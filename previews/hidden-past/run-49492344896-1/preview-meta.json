@@ -2,11 +2,12 @@
   "channel": "hidden-past",
   "production_run": "run-49492344896-1",
   "agent": "agent-hidden-past",
-  "stage": "script_approved",
-  "status": "pending",
-  "timestamp": "2026-12-15T07:58:31.790Z",
+  "stage": "voice_complete",
+  "status": "ok",
+  "timestamp": "2026-12-15T07:58:51.669Z",
   "branch": "preview/hidden-past-campione",
   "commit": "737f292796d073b1edbd7c482047fed7e9617df3",
   "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/49492344896#artifacts",
-  "note": "not reviewed by the engine critic"
+  "engine": "gemini:Rasalgethi",
+  "wpm": 189.6
 }
