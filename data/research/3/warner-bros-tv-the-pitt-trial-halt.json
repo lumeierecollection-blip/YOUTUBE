@@ -1,0 +1,104 @@
+{
+  "topic_slug": "warner-bros-tv-the-pitt-trial-halt",
+  "strongest_angle": "Review the petition filed by Warner Bros. Television on December 14, 2026, asking the California Supreme Court to overturn an appellate ruling and halt the trial brought by the Michael Crichton estate over the series The Pitt.",
+  "key_facts": [
+    {
+      "fact": "Warner Bros. Television asked the California Supreme Court on Monday, December 14, 2026, to overturn a unanimous decision by a three-judge appellate panel.",
+      "source_url": "https://variety.com/2026/tv/news/warner-bros-california-supreme-court-overturn-pitt-1236974571",
+      "source_name": "Variety",
+      "confidence": "high"
+    },
+    {
+      "fact": "The lawsuit, numbered 24STCV21825 in the Los Angeles County Superior Court, was filed by Roadrunner JMTC LLC representing Michael Crichton's estate.",
+      "source_url": "https://deadline.com/wp-content/uploads/2026/12/pitt-suit-ca-supreme-court-review-petition.pdf",
+      "source_name": "Deadline",
+      "confidence": "high"
+    },
+    {
+      "fact": "The petition involves the Second Appellate District, Division Three, under case number B344915, overseen by Judge Wendy Chang.",
+      "source_url": "https://deadline.com/wp-content/uploads/2026/12/pitt-suit-ca-supreme-court-review-petition.pdf",
+      "source_name": "Deadline",
+      "confidence": "high"
+    },
+    {
+      "fact": "Warner Bros. Television filed its petition asking the California Supreme Court to review the ruling and prevent a jury trial from proceeding.",
+      "source_url": "https://www.hollywoodreporter.com/business/business-news/warner-bros-warns-the-pitt-lawsuit-could-chill-hollywoods-creative-process-1236776725",
+      "source_name": "The Hollywood Reporter",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Appellate District Division",
+      "value": 3,
+      "unit": "division",
+      "source_url": "https://deadline.com/wp-content/uploads/2026/12/pitt-suit-ca-supreme-court-review-petition.pdf"
+    },
+    {
+      "label": "Appellate Court Case Number Prefix",
+      "value": 344915,
+      "unit": "case number",
+      "source_url": "https://deadline.com/wp-content/uploads/2026/12/pitt-suit-ca-supreme-court-review-petition.pdf"
+    },
+    {
+      "label": "Superior Court Case Year/Type Prefix",
+      "value": 24,
+      "unit": "year code",
+      "source_url": "https://deadline.com/wp-content/uploads/2026/12/pitt-suit-ca-supreme-court-review-petition.pdf"
+    },
+    {
+      "label": "Superior Court Case Number",
+      "value": 21825,
+      "unit": "case number",
+      "source_url": "https://deadline.com/wp-content/uploads/2026/12/pitt-suit-ca-supreme-court-review-petition.pdf"
+    }
+  ],
+  "quotes": [
+    {
+      "text": "WBTV continues to maintain that The Pitt is an entirely original series and that the claims against it are without merit.",
+      "speaker": "WBTV spokesperson",
+      "source_name": "Deadline",
+      "source_url": "https://deadline.com/2026/12/the-pitt-crichton-lawsuit-latest-1237250039"
+    },
+    {
+      "text": "Warner Bros. Television is asking the California Supreme Court to review a ruling rebuffing its bid to dismiss a lawsuit from the estate of Michael Crichton",
+      "speaker": "Winston Cho",
+      "source_name": "The Hollywood Reporter",
+      "source_url": "https://www.hollywoodreporter.com/business/business-news/warner-bros-warns-the-pitt-lawsuit-could-chill-hollywoods-creative-process-1236776725"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "Warner Bros. Television",
+      "kind": "organization"
+    },
+    {
+      "name": "California Supreme Court",
+      "kind": "organization"
+    },
+    {
+      "name": "The Pitt",
+      "kind": "object"
+    },
+    {
+      "name": "Michael Crichton",
+      "kind": "person"
+    },
+    {
+      "name": "Roadrunner JMTC LLC",
+      "kind": "organization"
+    },
+    {
+      "name": "Wendy Chang",
+      "kind": "person"
+    },
+    {
+      "name": "Los Angeles County Superior Court",
+      "kind": "organization"
+    },
+    {
+      "name": "Second Appellate District",
+      "kind": "organization"
+    }
+  ]
+}
