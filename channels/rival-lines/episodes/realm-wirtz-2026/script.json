@@ -249,8 +249,7 @@
             "type": "clip",
             "shots": [
               "pal_corner",
-              "eve_play",
-              "mu_iraola@2"
+              "eve_play"
             ]
           },
           {
@@ -314,8 +313,7 @@
         "type": "clip",
         "shots": [
           "carra_a",
-          "carra_b@2",
-          "carra_a@4"
+          "carra_b@2"
         ],
         "bigcap": {
           "top": 590,
@@ -336,7 +334,6 @@
       "visual": {
         "type": "clip",
         "shots": [
-          "city_play@2",
           "city_mac",
           "city_red",
           "city_goal",
@@ -370,8 +367,7 @@
             "type": "clip",
             "shots": [
               "pal_play",
-              "pal_cel@2",
-              "pal_corner@2"
+              "pal_cel@2"
             ],
             "tag": {
               "right": 120,
@@ -419,8 +415,7 @@
             "shots": [
               "mu_free",
               "mu_goal@1",
-              "mu_cel3@2",
-              "mu_run@1"
+              "mu_cel3@2"
             ],
             "from": "United",
             "tag": {
@@ -505,8 +500,7 @@
           "pc_a@2",
           "pc_c",
           "pc_b",
-          "pc_d",
-          "pc_b@3"
+          "pc_d"
         ],
         "bigcap": {
           "top": 590,

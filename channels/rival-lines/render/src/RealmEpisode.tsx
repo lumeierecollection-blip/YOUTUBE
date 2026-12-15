@@ -428,7 +428,9 @@ const SceneShell: React.FC<{ scene: any }> = ({ scene }) => {
 
 export const RealmEpisode: React.FC<any> = ({ theme, scenes, images, footage, audioSrc, fps }) => (
   <C.Provider value={{ theme, images, footage: footage || {} }}>
-    <AbsoluteFill style={{ background: theme.bg_dark }}>
+    {/* optional whole-film grade from config/channels.json ch-04.realm_colors.grade_saturate: the Realm reference measures saturation 0.28 and
+        warmth 3 (HyperFrames measure look, muoxrPZzgcA 0-30 s) against 0.49 and 32 for the Wirtz render before this */}
+    <AbsoluteFill style={{ background: theme.bg_dark, filter: theme.grade_saturate ? `saturate(${theme.grade_saturate})` : undefined }}>
       {scenes.map((s: any) => (
         <Sequence key={s.id} from={Math.round(s.t0 * fps)} durationInFrames={Math.max(1, Math.round((s.t1 - s.t0) * fps))}>
           <SceneShell scene={s} />
