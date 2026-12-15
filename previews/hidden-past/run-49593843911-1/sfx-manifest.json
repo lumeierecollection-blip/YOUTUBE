@@ -1,0 +1,304 @@
+{
+  "file": "voice-music-sfx.mp3",
+  "base": "voice-and-music.mp3",
+  "count": 33,
+  "events": [
+    {
+      "t_s": 0.3,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Thailand",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 1.2,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Bangkok",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 10.467,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s2",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 11.367,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Cambodia",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 20.033,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s3",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 20.533,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Khmer Empire, Hindu temple",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 30.567,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s4",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 31.167,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Dângrêk Mountains",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 31.867,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Watershed: Thailand's side",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 42.233,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s5",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 42.833,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: 1907 map: Cambodia's side",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 52.267,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s6",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 52.967,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: 1930: Prince Damrong's visit",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 63.633,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s7",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 64.233,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Thai forces occupy, 1954",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 64.633,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Thailand",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 74.867,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s8",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 75.267,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Bangkok",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 78.967,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s9",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 79.467,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Cambodia",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 88.367,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s10",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 88.967,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: He who is silent is taken to agree",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 101.8,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s11",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 102.4,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: World Heritage Site, 2008",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 111.567,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s12",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 112.167,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Clashes: 2008, 2011",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 122.567,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s13",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 123.167,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: West: Cambodia",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 123.567,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: East: Cambodia",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 132,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s14",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 132.9,
+      "file": "lx-hit.mp3",
+      "gain": 0.35,
+      "why": "figure lands in scene s14",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (energy-shield-block)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 143.967,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s15",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 144.367,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Thailand",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    }
+  ]
+}
