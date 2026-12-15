@@ -2,10 +2,11 @@
   "channel": "hidden-past",
   "production_run": "run-49529349199-1",
   "agent": "agent-hidden-past",
-  "stage": "visual_complete",
-  "status": "ok",
-  "timestamp": "2026-12-15T11:34:54.790Z",
+  "stage": "failed",
+  "status": "failed",
+  "timestamp": "2026-12-15T11:40:32.726Z",
   "branch": "preview/hidden-past-six-places",
   "commit": "b08a737bed0f7f1aa3f8b4233074a04b747eb2d1",
-  "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/49529349199#artifacts"
+  "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/49529349199#artifacts",
+  "error": "node render-channel-composition.mjs /home/runner/work/YOUTUBE/YOUTUBE/output/previews/hidden-past/run-49529349199-1/preview.mp4.job.json failed (exit 1)"
 }
