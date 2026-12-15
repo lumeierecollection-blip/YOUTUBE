@@ -34,7 +34,7 @@ jobs:
       - name: Tools
         run: |
           git clone -q --depth 1 https://github.com/NiazMorshed2007/reanimate /tmp/reanimate
-          cd /tmp/reanimate/skills/reanimate/scripts && bun install --silent
+          cd /tmp/reanimate/skills/reanimate/scripts && bun install --silent && bunx playwright install --with-deps chromium > /dev/null
           $HF --version
       - name: Fetch the video from the draft release
         run: gh release download ref-motion-media -p "$VID.mp4" -D /tmp/v -R "$GITHUB_REPOSITORY"
@@ -87,8 +87,49 @@ jobs:
         with: { name: "motion-${{ matrix.vid }}", path: "reverse-engineering/ref-motion/${{ matrix.vid }}" }
       - uses: actions/upload-artifact@v4
         with: { name: "strips-${{ matrix.vid }}", path: "/tmp/hf-strips", if-no-files-found: ignore }
+  ours:
+    # Our renders measured the same way, next to the reference they copy (request.json "ours": [{name, run, artifact, ref}]).
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: { GH_TOKEN: "${{ github.token }}", HF: "npx -y hyperframes@0.10.45" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: for t in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && break; sleep 15; done
+      - name: Measure our renders
+        run: |
+          python3 -c "import json; [print(o['name'], o['run'], o['artifact'], o['ref']) for o in json.load(open('reverse-engineering/ref-motion/request.json')).get('ours', [])]" > /tmp/ours.txt
+          while read name run art ref; do
+            D=reverse-engineering/ref-motion/ours-$name; mkdir -p $D/hf
+            gh run download $run -p "$art" -D /tmp/o-$name -R "$GITHUB_REPOSITORY" || { echo "no artifact for $name"; continue; }
+            F=$(find /tmp/o-$name -name "*.mp4" -size +1M | head -1); [ -n "$F" ] || continue
+            gh release download ref-motion-media -p "$ref.mp4" -D /tmp/v -R "$GITHUB_REPOSITORY" --skip-existing || true
+            $HF measure probe "$F" > $D/probe.json || true
+            $HF measure cuts "$F" > $D/cuts.json || true
+            $HF measure events "$F" --map -o /tmp/ev-$name > $D/events.json || true
+            $HF measure frames "$F" --every 4 -o /tmp/ev-every-$name > /dev/null || true
+            cp /tmp/ev-every-$name/*.jpg $D/hf/ 2>/dev/null || true
+            $HF measure look /tmp/v/$ref.mp4 --to 30 --compare "$F" > $D/look-vs-$ref.json || true
+            python3 - "$D" "$ref" <<'PY'
+          import json, sys, os
+          d, ref = sys.argv[1], sys.argv[2]
+          L = lambda p: json.load(open(p)) if os.path.exists(p) else {}
+          o, r = L(f"{d}/events.json"), L(f"reverse-engineering/ref-motion/{ref}/events.json")
+          def row(e):
+              c, du = e.get("counts", {}), e.get("duration") or 1
+              return {k: round(c.get(k, 0) / (du / 60), 1) for k in ("cut", "appear", "disappear", "change", "hold")} | {"duration_s": round(du, 1)}
+          lines = [f"# ours-{d.split('ours-')[-1]} vs {ref}", "", "Per-minute counts from HyperFrames measure events --map (same settings on both).", "", "| | ours | reference |", "|---|---|---|"]
+          a, b = row(o), row(r)
+          for k in a: lines.append(f"| {k} | {a[k]} | {b.get(k)} |")
+          lines += ["", "Look (grade) comparison: look-vs-" + ref + ".json"]
+          open(f"{d}/REPORT.md", "w").write(chr(10).join(lines))
+          PY
+          done < /tmp/ours.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: "motion-ours", path: "reverse-engineering/ref-motion/ours-*", if-no-files-found: ignore }
   commit:
-    needs: measure
+    needs: [measure, ours]
     if: ${{ always() }}
     runs-on: ubuntu-latest
     steps:
@@ -96,7 +137,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { path: /tmp/w, pattern: "motion-*" }
       - run: |
-          for d in /tmp/w/motion-*; do v=${d##*/motion-}; mkdir -p reverse-engineering/ref-motion/$v; cp -r $d/* reverse-engineering/ref-motion/$v/; done
+          for d in /tmp/w/motion-*; do v=${d##*/motion-}; [ "$v" = ours ] && { cp -r $d/* reverse-engineering/ref-motion/ 2>/dev/null; continue; }; mkdir -p reverse-engineering/ref-motion/$v; cp -r $d/* reverse-engineering/ref-motion/$v/; done
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add reverse-engineering/ref-motion; git diff --cached --quiet && exit 0
           git commit -m "ref-motion: HyperFrames measure and reanimate reports (run ${GITHUB_RUN_ID})"
