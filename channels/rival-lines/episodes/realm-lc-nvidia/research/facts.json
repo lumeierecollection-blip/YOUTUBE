@@ -1,0 +1,56 @@
+{
+ "as_of": "2026-12-15",
+ "note": "Filings read on sec.gov (text stored on claude/remaster-2026-12, docs/the-last-clause/nvidia, facts checked verbatim there). Huang's words are heard in the NBC clip; his written statement is shown and read in the CNBC clip; the unanimous vote is in Nvidia's statement shown in the Al Jazeera clip. The NBC report's other allegations are not used.",
+ "sources": [
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvda-20261111.htm",
+   "fetched": "2026-12-15"
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm",
+   "fetched": "2026-12-15"
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/nvda-20261207.htm",
+   "fetched": "2026-12-15"
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm",
+   "fetched": "2026-12-15"
+  },
+  {
+   "url": "https://businessday.ng/backpage/article/corporate-governance-lessons-from-the-nvidia-debacle/",
+   "fetched": "2026-12-15"
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=5mNCHODJ_HA",
+   "fetched": "2026-12-15"
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=2q1SEatlwqE",
+   "fetched": "2026-12-15"
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=9Dp3GIixooE",
+   "fetched": "2026-12-15"
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=hF1Zyc3P52w",
+   "fetched": "2026-12-15"
+  }
+ ],
+ "filings": {
+  "8 Nov": "board commenced an independent investigation of Huang's relationship with a former executive of Megaspeed International, following media reports (NT 10-Q)",
+  "11 Nov": "board accepted Huang's resignation effective immediately; CFO Colette Kress interim CEO (8-K)",
+  "22 Nov": "board reinstated Huang (8-K)",
+  "7 Dec": "resigned due to his violations of the Code of Conduct and Conflict of Interest Policy; forfeited unvested equity valued at about $189 million; base salary $1 (8-K)",
+  "4 Dec": "unable to file the 10-Q by the due date; material weaknesses; senior management failed to set an appropriate tone at the top (NT 10-Q); investigation ongoing"
+ },
+ "clips": {
+  "nbc": "Huang: I've made some very terrible mistakes. I'm going to be a better CEO the second time around (24 Nov 2026)",
+  "cnbc": "statement: I did not live up to the standards expected of everyone at NVIDIA ... I own my mistakes completely ... would be honored to answer those calls and return as CEO (17 Nov 2026)",
+  "aj": "Nvidia statement: the Board of Directors voted unanimously to reinstate Mr. Huang (23 Nov 2026)",
+  "fox": "ticker NVDA down 9.87 percent under 'Jensen Huang resigns' (12 Nov 2026)"
+ },
+ "market": "about $5.7T on 2 Oct to about $3.16T on 7 Dec (Businessday), narrated as about two and a half trillion"
+}

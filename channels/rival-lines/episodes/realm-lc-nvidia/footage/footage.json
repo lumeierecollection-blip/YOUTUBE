@@ -1,0 +1,337 @@
+{
+ "note": "Third-party news footage, each at most 8 s, sound removed except the 4.5 s quote of Jensen Huang (two cuts from the same NBC report), owner and date on screen, used with narration that comments on it. Cut 2026-12-15 from 720p.",
+ "clips": [
+  {
+   "id": "q_open",
+   "file": "q_open.mp4",
+   "w": 1280,
+   "h": 720,
+   "dur": 4.53,
+   "source_video": "5mNCHODJ_HA",
+   "url": "https://www.youtube.com/watch?v=5mNCHODJ_HA",
+   "owner": "NBC News",
+   "video_title": "Jensen Huang reinstated as NVIDIA CEO",
+   "upload_date": "2026-11-24",
+   "trim_start_s": 9.85,
+   "lower_name": "Jensen Huang",
+   "lower_sub": "Returning to Nvidia · NBC News · 24 Nov 2026",
+   "audio": true,
+   "words": [
+    {
+     "w": "I've",
+     "t0": 0.0,
+     "t1": 0.48
+    },
+    {
+     "w": "made",
+     "t0": 0.48,
+     "t1": 0.62
+    },
+    {
+     "w": "some",
+     "t0": 0.62,
+     "t1": 0.84
+    },
+    {
+     "w": "very",
+     "t0": 0.84,
+     "t1": 1.1
+    },
+    {
+     "w": "terrible",
+     "t0": 1.1,
+     "t1": 1.5
+    },
+    {
+     "w": "mistakes.",
+     "t0": 1.5,
+     "t1": 1.9
+    },
+    {
+     "w": "I'm",
+     "t0": 2.18,
+     "t1": 2.26
+    },
+    {
+     "w": "going",
+     "t0": 2.26,
+     "t1": 2.36
+    },
+    {
+     "w": "to",
+     "t0": 2.36,
+     "t1": 2.44
+    },
+    {
+     "w": "be",
+     "t0": 2.44,
+     "t1": 2.54
+    },
+    {
+     "w": "a",
+     "t0": 2.54,
+     "t1": 2.68
+    },
+    {
+     "w": "better",
+     "t0": 2.68,
+     "t1": 2.9
+    },
+    {
+     "w": "CEO",
+     "t0": 2.9,
+     "t1": 3.34
+    },
+    {
+     "w": "the",
+     "t0": 3.34,
+     "t1": 3.62
+    },
+    {
+     "w": "second",
+     "t0": 3.62,
+     "t1": 3.8
+    },
+    {
+     "w": "time",
+     "t0": 3.8,
+     "t1": 4.1
+    },
+    {
+     "w": "around.",
+     "t0": 4.1,
+     "t1": 4.36
+    }
+   ],
+   "emph": [
+    "terrible",
+    "better"
+   ]
+  },
+  {
+   "id": "nbc_walk",
+   "file": "nbc_walk.mp4",
+   "w": 1280,
+   "h": 720,
+   "dur": 7,
+   "source_video": "5mNCHODJ_HA",
+   "url": "https://www.youtube.com/watch?v=5mNCHODJ_HA",
+   "owner": "NBC News",
+   "video_title": "Jensen Huang reinstated as NVIDIA CEO",
+   "upload_date": "2026-11-24",
+   "trim_start_s": 0.5,
+   "lower_name": "NBC News",
+   "lower_sub": "NBC News · 24 Nov 2026"
+  },
+  {
+   "id": "nbc_jensen",
+   "file": "nbc_jensen.mp4",
+   "w": 1280,
+   "h": 720,
+   "dur": 6,
+   "source_video": "5mNCHODJ_HA",
+   "url": "https://www.youtube.com/watch?v=5mNCHODJ_HA",
+   "owner": "NBC News",
+   "video_title": "Jensen Huang reinstated as NVIDIA CEO",
+   "upload_date": "2026-11-24",
+   "trim_start_s": 42,
+   "lower_name": "NBC News",
+   "lower_sub": "NBC News · 24 Nov 2026"
+  },
+  {
+   "id": "nbc_sign",
+   "file": "nbc_sign.mp4",
+   "w": 1280,
+   "h": 720,
+   "dur": 6,
+   "source_video": "5mNCHODJ_HA",
+   "url": "https://www.youtube.com/watch?v=5mNCHODJ_HA",
+   "owner": "NBC News",
+   "video_title": "Jensen Huang reinstated as NVIDIA CEO",
+   "upload_date": "2026-11-24",
+   "trim_start_s": 56,
+   "lower_name": "NBC News",
+   "lower_sub": "NBC News · 24 Nov 2026"
+  },
+  {
+   "id": "nbc_logo",
+   "file": "nbc_logo.mp4",
+   "w": 1280,
+   "h": 720,
+   "dur": 6,
+   "source_video": "5mNCHODJ_HA",
+   "url": "https://www.youtube.com/watch?v=5mNCHODJ_HA",
+   "owner": "NBC News",
+   "video_title": "Jensen Huang reinstated as NVIDIA CEO",
+   "upload_date": "2026-11-24",
+   "trim_start_s": 70,
+   "lower_name": "NBC News",
+   "lower_sub": "NBC News · 24 Nov 2026"
+  },
+  {
+   "id": "nbc_nasdaq",
+   "file": "nbc_nasdaq.mp4",
+   "w": 1280,
+   "h": 720,
+   "dur": 6,
+   "source_video": "5mNCHODJ_HA",
+   "url": "https://www.youtube.com/watch?v=5mNCHODJ_HA",
+   "owner": "NBC News",
+   "video_title": "Jensen Huang reinstated as NVIDIA CEO",
+   "upload_date": "2026-11-24",
+   "trim_start_s": 84,
+   "lower_name": "NBC News",
+   "lower_sub": "NBC News · 24 Nov 2026"
+  },
+  {
+   "id": "nbc_probe",
+   "file": "nbc_probe.mp4",
+   "w": 1280,
+   "h": 720,
+   "dur": 6,
+   "source_video": "5mNCHODJ_HA",
+   "url": "https://www.youtube.com/watch?v=5mNCHODJ_HA",
+   "owner": "NBC News",
+   "video_title": "Jensen Huang reinstated as NVIDIA CEO",
+   "upload_date": "2026-11-24",
+   "trim_start_s": 98,
+   "lower_name": "NBC News",
+   "lower_sub": "NBC News · 24 Nov 2026"
+  },
+  {
+   "id": "cnbc_lows",
+   "file": "cnbc_lows.mp4",
+   "w": 1280,
+   "h": 720,
+   "dur": 6,
+   "source_video": "2q1SEatlwqE",
+   "url": "https://www.youtube.com/watch?v=2q1SEatlwqE",
+   "owner": "CNBC Television",
+   "video_title": "First statement from Jensen Huang since resignation as Nvidia CEO",
+   "upload_date": "2026-11-17",
+   "trim_start_s": 0,
+   "lower_name": "CNBC Television",
+   "lower_sub": "CNBC · 17 Nov 2026"
+  },
+  {
+   "id": "cnbc_stmt1",
+   "file": "cnbc_stmt1.mp4",
+   "w": 1280,
+   "h": 720,
+   "dur": 7,
+   "source_video": "2q1SEatlwqE",
+   "url": "https://www.youtube.com/watch?v=2q1SEatlwqE",
+   "owner": "CNBC Television",
+   "video_title": "First statement from Jensen Huang since resignation as Nvidia CEO",
+   "upload_date": "2026-11-17",
+   "trim_start_s": 27,
+   "lower_name": "CNBC Television",
+   "lower_sub": "CNBC · 17 Nov 2026"
+  },
+  {
+   "id": "cnbc_stmt2",
+   "file": "cnbc_stmt2.mp4",
+   "w": 1280,
+   "h": 720,
+   "dur": 6,
+   "source_video": "2q1SEatlwqE",
+   "url": "https://www.youtube.com/watch?v=2q1SEatlwqE",
+   "owner": "CNBC Television",
+   "video_title": "First statement from Jensen Huang since resignation as Nvidia CEO",
+   "upload_date": "2026-11-17",
+   "trim_start_s": 45,
+   "lower_name": "CNBC Television",
+   "lower_sub": "CNBC · 17 Nov 2026"
+  },
+  {
+   "id": "cnbc_stmt3",
+   "file": "cnbc_stmt3.mp4",
+   "w": 1280,
+   "h": 720,
+   "dur": 7,
+   "source_video": "2q1SEatlwqE",
+   "url": "https://www.youtube.com/watch?v=2q1SEatlwqE",
+   "owner": "CNBC Television",
+   "video_title": "First statement from Jensen Huang since resignation as Nvidia CEO",
+   "upload_date": "2026-11-17",
+   "trim_start_s": 75,
+   "lower_name": "CNBC Television",
+   "lower_sub": "CNBC · 17 Nov 2026"
+  },
+  {
+   "id": "aj_stmt",
+   "file": "aj_stmt.mp4",
+   "w": 1280,
+   "h": 720,
+   "dur": 7,
+   "source_video": "9Dp3GIixooE",
+   "url": "https://www.youtube.com/watch?v=9Dp3GIixooE",
+   "owner": "Al Jazeera English",
+   "video_title": "Nvidia reinstates Jensen Huang as CEO after unanimous board vote",
+   "upload_date": "2026-11-23",
+   "trim_start_s": 0,
+   "lower_name": "Al Jazeera English",
+   "lower_sub": "Al Jazeera · 23 Nov 2026"
+  },
+  {
+   "id": "aj_anchor",
+   "file": "aj_anchor.mp4",
+   "w": 1280,
+   "h": 720,
+   "dur": 6,
+   "source_video": "9Dp3GIixooE",
+   "url": "https://www.youtube.com/watch?v=9Dp3GIixooE",
+   "owner": "Al Jazeera English",
+   "video_title": "Nvidia reinstates Jensen Huang as CEO after unanimous board vote",
+   "upload_date": "2026-11-23",
+   "trim_start_s": 36,
+   "lower_name": "Al Jazeera English",
+   "lower_sub": "Al Jazeera · 23 Nov 2026"
+  },
+  {
+   "id": "fox_ticker",
+   "file": "fox_ticker.mp4",
+   "w": 1280,
+   "h": 720,
+   "dur": 6,
+   "source_video": "hF1Zyc3P52w",
+   "url": "https://www.youtube.com/watch?v=hF1Zyc3P52w",
+   "owner": "Fox Business",
+   "video_title": "BREAKING: Jensen Huang RESIGNS as CEO of Nvidia",
+   "upload_date": "2026-11-12",
+   "trim_start_s": 40,
+   "lower_name": "Fox Business",
+   "lower_sub": "Fox Business · 12 Nov 2026"
+  },
+  {
+   "id": "fox_ticker2",
+   "file": "fox_ticker2.mp4",
+   "w": 1280,
+   "h": 720,
+   "dur": 6,
+   "source_video": "hF1Zyc3P52w",
+   "url": "https://www.youtube.com/watch?v=hF1Zyc3P52w",
+   "owner": "Fox Business",
+   "video_title": "BREAKING: Jensen Huang RESIGNS as CEO of Nvidia",
+   "upload_date": "2026-11-12",
+   "trim_start_s": 200,
+   "lower_name": "Fox Business",
+   "lower_sub": "Fox Business · 12 Nov 2026"
+  },
+  {
+   "id": "fox_kress",
+   "file": "fox_kress.mp4",
+   "w": 1280,
+   "h": 720,
+   "dur": 6,
+   "source_video": "hF1Zyc3P52w",
+   "url": "https://www.youtube.com/watch?v=hF1Zyc3P52w",
+   "owner": "Fox Business",
+   "video_title": "BREAKING: Jensen Huang RESIGNS as CEO of Nvidia",
+   "upload_date": "2026-11-12",
+   "trim_start_s": 440,
+   "lower_name": "Fox Business",
+   "lower_sub": "Fox Business · 12 Nov 2026"
+  }
+ ]
+}

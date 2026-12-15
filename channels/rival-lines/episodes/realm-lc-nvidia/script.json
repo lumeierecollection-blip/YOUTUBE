@@ -1,0 +1,380 @@
+{
+  "episode": "realm-lc-nvidia",
+  "format": "realm",
+  "theme_key": "realm_colors_lc",
+  "title_working": "Nvidia Brought Back the CEO It Said Broke Its Rules",
+  "as_of": "2026-12-15",
+  "sources_used": [
+    "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvda-20261111.htm",
+    "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm",
+    "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/nvda-20261207.htm",
+    "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm",
+    "https://businessday.ng/backpage/article/corporate-governance-lessons-from-the-nvidia-debacle/",
+    "https://www.youtube.com/watch?v=5mNCHODJ_HA",
+    "https://www.youtube.com/watch?v=2q1SEatlwqE",
+    "https://www.youtube.com/watch?v=9Dp3GIixooE",
+    "https://www.youtube.com/watch?v=hF1Zyc3P52w"
+  ],
+  "beats": [
+    {
+      "id": "b00",
+      "accent": [],
+      "visual": {
+        "type": "quote",
+        "clip": "q_open"
+      }
+    },
+    {
+      "id": "b01",
+      "accent": [
+        "eleven days",
+        "resigned"
+      ],
+      "text": "That was Jensen Huang, walking back into Nvidia's headquarters eleven days after he resigned as its chief executive.",
+      "visual": {
+        "type": "clip",
+        "shots": [
+          "nbc_walk",
+          "nbc_sign"
+        ],
+        "tag": {
+          "right": 120,
+          "top": 90,
+          "value": "11 DAYS",
+          "label": "out, then back",
+          "cue": "eleven"
+        }
+      }
+    },
+    {
+      "id": "b02",
+      "accent": [
+        "resignation",
+        "immediately"
+      ],
+      "text": "On the eleventh of November, Nvidia's board accepted his resignation, effective immediately, and the shares fell hard that morning.",
+      "visual": {
+        "type": "clip",
+        "shots": [
+          "fox_ticker",
+          "cnbc_lows"
+        ],
+        "tag": {
+          "right": 120,
+          "top": 90,
+          "value": "11 NOV",
+          "label": "resignation accepted",
+          "cue": "eleventh"
+        }
+      }
+    },
+    {
+      "id": "b03",
+      "accent": [
+        "Code of Conduct",
+        "Conflict of Interest"
+      ],
+      "text": "And Nvidia's own filing says why: he resigned because of his violations of the company's Code of Conduct and its Conflict of Interest Policy.",
+      "visual": {
+        "type": "clip",
+        "shots": [
+          "nbc_logo",
+          "nbc_sign@2"
+        ],
+        "bigcap": {
+          "top": 560,
+          "text": "“resigned ... due to his *violations* of the Company’s Code of Conduct and Conflict of Interest Policy”",
+          "size": 46,
+          "src": "NVIDIA Form 8-K, 7 Dec 2026 · sec.gov",
+          "cue": "violations"
+        }
+      }
+    },
+    {
+      "id": "b04",
+      "accent": [
+        "eleven days",
+        "filings"
+      ],
+      "text": "This is the story of those eleven days, and of what came after, told from the company's own filings.",
+      "visual": {
+        "type": "seq",
+        "parts": [
+          {
+            "type": "circle",
+            "img": "jensen1",
+            "side": "left",
+            "bigcap": {
+              "text": "*11 days*, in the filings",
+              "pos": "right",
+              "cue": "eleven"
+            }
+          },
+          {
+            "type": "clip",
+            "shots": [
+              "nbc_nasdaq"
+            ],
+            "from": "filings"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b05",
+      "accent": [
+        "investigation",
+        "Megaspeed"
+      ],
+      "text": "It began on the eighth of November, when, following media reports, the board opened an independent investigation into Huang's relationship with a former executive of Megaspeed International.",
+      "visual": {
+        "type": "clip",
+        "shots": [
+          "nbc_probe",
+          "nbc_logo@3"
+        ],
+        "tag": {
+          "right": 120,
+          "top": 90,
+          "value": "8 NOV",
+          "label": "investigation opened",
+          "cue": "eighth"
+        },
+        "bigcap": {
+          "top": 620,
+          "text": "An *independent investigation*",
+          "cue": "investigation"
+        }
+      }
+    },
+    {
+      "id": "b06",
+      "accent": [
+        "Kress",
+        "interim"
+      ],
+      "text": "Three days later he was gone, and the chief financial officer, Colette Kress, became interim chief executive while the board searched for a replacement.",
+      "visual": {
+        "type": "clip",
+        "shots": [
+          "fox_kress",
+          "fox_ticker2"
+        ],
+        "tag": {
+          "right": 120,
+          "top": 90,
+          "value": "INTERIM",
+          "label": "Colette Kress",
+          "cue": "Kress"
+        }
+      }
+    },
+    {
+      "id": "b07",
+      "accent": [
+        "standards",
+        "own my mistakes"
+      ],
+      "text": "Six days after that, Huang released a statement, saying he did not live up to the standards expected of everyone at Nvidia, and that he owned his mistakes completely.",
+      "visual": {
+        "type": "clip",
+        "shots": [
+          "cnbc_stmt1",
+          "cnbc_stmt2"
+        ],
+        "tag": {
+          "right": 120,
+          "top": 90,
+          "value": "17 NOV",
+          "label": "his statement",
+          "cue": "statement"
+        }
+      }
+    },
+    {
+      "id": "b08",
+      "accent": [
+        "honored",
+        "return"
+      ],
+      "text": "He also said that if the board decided his return was in the best interests of shareholders, employees and America, he would be honored to come back.",
+      "visual": {
+        "type": "clip",
+        "shots": [
+          "cnbc_stmt3"
+        ],
+        "bigcap": {
+          "top": 600,
+          "text": "“I would be *honored* to answer those calls and return as CEO”",
+          "size": 50,
+          "src": "Jensen Huang's statement, as shown by CNBC, 17 Nov 2026",
+          "cue": "honored"
+        }
+      }
+    },
+    {
+      "id": "b09",
+      "accent": [
+        "unanimously",
+        "reinstated"
+      ],
+      "text": "On the twenty-second of November, the board voted unanimously to reinstate him as president and chief executive.",
+      "visual": {
+        "type": "clip",
+        "shots": [
+          "aj_stmt",
+          "aj_anchor"
+        ],
+        "tag": {
+          "right": 120,
+          "top": 90,
+          "value": "22 NOV",
+          "label": "reinstated, unanimously",
+          "cue": "reinstate"
+        }
+      }
+    },
+    {
+      "id": "b10",
+      "accent": [
+        "one hundred and eighty-nine",
+        "one dollar"
+      ],
+      "text": "Coming back had a price: he forfeited unvested stock worth about one hundred and eighty-nine million dollars, and his base salary was cut to one dollar.",
+      "visual": {
+        "type": "seq",
+        "parts": [
+          {
+            "type": "clip",
+            "shots": [
+              "nbc_jensen"
+            ],
+            "tag": {
+              "right": 120,
+              "top": 90,
+              "value": "$189M",
+              "label": "unvested stock forfeited",
+              "cue": "forfeited"
+            }
+          },
+          {
+            "type": "circle",
+            "img": "jensen1",
+            "side": "right",
+            "from": "salary",
+            "tag": {
+              "value": "$1",
+              "label": "base salary",
+              "cue": "dollar",
+              "left": 140,
+              "top": 140,
+              "size": 110
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "b11",
+      "accent": [
+        "could not file",
+        "tone at the top"
+      ],
+      "text": "Then, on the fourth of December, Nvidia told the regulator it could not file its quarterly report on time, and admitted material weaknesses, including that senior management failed to set an appropriate tone at the top.",
+      "visual": {
+        "type": "clip",
+        "shots": [
+          "nbc_nasdaq@2",
+          "cnbc_lows@2",
+          "nbc_logo"
+        ],
+        "tag": {
+          "right": 120,
+          "top": 90,
+          "value": "4 DEC",
+          "label": "late quarterly report",
+          "cue": "fourth"
+        },
+        "bigcap": {
+          "top": 590,
+          "text": "“senior management failed to set an appropriate *tone at the top*”",
+          "size": 46,
+          "src": "NVIDIA notice of late filing, 4 Dec 2026 · sec.gov",
+          "cue": "tone"
+        }
+      }
+    },
+    {
+      "id": "b12",
+      "accent": [
+        "two and a half trillion",
+        "market value"
+      ],
+      "text": "Over those same weeks, Nvidia lost about two and a half trillion dollars in market value.",
+      "visual": {
+        "type": "clip",
+        "shots": [
+          "fox_ticker@2",
+          "cnbc_lows@3"
+        ],
+        "tag": {
+          "right": 120,
+          "top": 90,
+          "value": "~$2.5T",
+          "label": "market value lost (reported)",
+          "cue": "trillion"
+        }
+      }
+    },
+    {
+      "id": "b13",
+      "accent": [
+        "why he left",
+        "ongoing"
+      ],
+      "text": "So the filings tell us why he left and what it cost him, but not how the investigation ends, because Nvidia says it is still ongoing.",
+      "visual": {
+        "type": "clip",
+        "shots": [
+          "nbc_probe@2",
+          "nbc_sign@3"
+        ],
+        "bigcap": {
+          "top": 620,
+          "text": "The investigation: *still ongoing*",
+          "cue": "ongoing"
+        }
+      }
+    },
+    {
+      "id": "b14",
+      "accent": [
+        "eleven days",
+        "comments"
+      ],
+      "text": "Was the board right to bring him back after eleven days? Tell me in the comments.",
+      "visual": {
+        "type": "seq",
+        "parts": [
+          {
+            "type": "clip",
+            "shots": [
+              "nbc_walk@3"
+            ]
+          },
+          {
+            "type": "circle",
+            "img": "jensen1",
+            "side": "left",
+            "from": "Tell",
+            "bigcap": {
+              "text": "Right to bring him *back*?",
+              "pos": "right",
+              "cue": "comments"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

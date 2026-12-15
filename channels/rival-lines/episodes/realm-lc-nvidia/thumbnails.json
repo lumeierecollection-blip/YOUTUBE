@@ -1,0 +1,43 @@
+{
+ "note": "A/B on the faces formula with one face (Huang) and the reason/return words.",
+ "variants": [
+  {
+   "id": "a",
+   "kind": "faces",
+   "left": {
+    "img": "jensen1",
+    "word": "BROKE RULES",
+    "x": -40,
+    "h": 620,
+    "y": 560
+   },
+   "right": {
+    "img": "jensen1",
+    "word": "BACK",
+    "x": -20,
+    "h": 620,
+    "y": 560
+   },
+   "size": 104
+  },
+  {
+   "id": "b",
+   "kind": "faces",
+   "left": {
+    "img": "jensen1",
+    "word": "11 DAYS",
+    "x": -40,
+    "h": 620,
+    "y": 560
+   },
+   "right": {
+    "img": "jensen1",
+    "word": "BACK",
+    "x": -20,
+    "h": 620,
+    "y": 560
+   },
+   "size": 104
+  }
+ ]
+}

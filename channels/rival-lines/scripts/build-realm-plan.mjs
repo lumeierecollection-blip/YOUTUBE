@@ -129,7 +129,8 @@ const hasMix = fs.existsSync(mixFile);
 fs.copyFileSync(path.join(ep, "audio", "narration.mp3"), path.join(pub, "narration.mp3"));
 if (hasMix) fs.copyFileSync(mixFile, path.join(pub, "mix.mp3"));
 
-const theme = { ...ch.realm_colors, font: ch.font };
+// an episode may name another palette in the same config entry (script.json theme_key), e.g. the dark Last Clause one
+const theme = { ...(script.theme_key && ch[script.theme_key] ? ch[script.theme_key] : ch.realm_colors), font: ch.font };
 delete theme.realm_note;
 if (pre > 0 && !hasMix) console.log("quote pre-roll: out/mix.mp3 not built yet, so this props.json has no narration delay (fine for stills, not for the video)");
 const props = { format: "realm", theme, durationSec: end, prerollSec: pre, fps: 30, audioSrc: hasMix ? "ep/mix.mp3" : "ep/narration.mp3", scenes, images, footage };
