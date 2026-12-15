@@ -60,3 +60,13 @@ where one already existed (no duplicates downloaded):
 | impact-low | impact.mp3 | -12 dB | above (Kenney impactSoft_heavy_000, CC0) |
 
 The brief named Kenney or Mixkit: Kenney (CC0) was used; Mixkit's licence is not CC0.
+
+
+## lumina-sfx (added 2026-12-15)
+
+lx-whoosh, lx-reveal, lx-swipe, lx-whip, lx-hit, lx-pop were rendered with lumina-sfx (github.com/LuminaBench/lumina-sfx,
+`node scripts/remix.mjs <id> --isolated --format wav`) from low-pass-page-wipe, clean-title-reveal-with-soft-hit, silk-swipe-left,
+silk-whip-cut, energy-shield-block and camera-shutter-button-press. Library licence: render, modify and ship in videos,
+royalty-free, no audio credit required; redistributing the collection as a sound pack is not allowed (these six files are used in
+our videos only). Each was checked by listening with earshot describe: fast whoosh z +4.3, fast whoosh z +3.7, quick swipe z +3.2,
+fast whoosh z +4.2, drum/block hit z +3.7, soft click/pop z +2.5.

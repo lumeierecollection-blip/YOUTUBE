@@ -33,11 +33,21 @@ const SOUND = {
   // Bed (owner 2026-12-14: "fixed sound"): RealLifeLore's Shorts carry a constant tech-house bed with pizzicato strings, "confident and cool", -17.3 LUFS
   // (earshot timeline of 3wFAMwKi3O0). Shazam could not identify their track (no match in 39 clips; the method identified a known song), so the closest
   // licensed track was chosen by `earshot rank` against that description: "Trance Etude 2" by Zeropage, CC BY (z +3.0, strong).
-  music: { mood: "editorial", level: 1.0, file: join(here, "../../longform/v2/audio/music/MUSIC_TRANCE_ETUDE.mp3"), credit: '"Trance Etude 2" by Zeropage, CC BY 3.0 (jamendo.com)' },
-  sfxFor: (timeline) => timeline.scenes.flatMap((s, i) => [
-    ...(i > 0 ? [{ t_s: Math.max(0, s.start_s - 0.12), file: "whoosh.mp3", gain: 0.28, why: `camera move into scene ${s.id || i}` }] : []),
-    ...(s.stat ? [{ t_s: s.start_s + (s.stat.t ?? 0.5), file: "pop.mp3", gain: 0.45, why: `figure lands in scene ${s.id || i}` }] : []),
-  ]).filter((e) => e.t_s < timeline.duration_s - 0.2),
+  // Bed (owner 2026-12-15): the owner asked for "Sneaking Into the Kitchen" (Arthur Benson). It is an Epidemic Sound track, licensed only by
+  // subscription, so until the owner supplies the licensed file the slot holds the closest free track by listening: earshot describe of that
+  // track reads "playful and quirky, kalimba / glockenspiel / music box, cheerful ukulele"; earshot rank of five CC BY 4.0 Kevin MacLeod
+  // tracks against that description put "Carefree" first (z +4.5, strong; next Fluffing a Duck z +3.6). Licence checked on incompetech.com.
+  music: { mood: "editorial", level: 1.0, file: join(here, "../../longform/v2/audio/music/MUSIC_CAREFREE.mp3"), credit: '"Carefree" by Kevin MacLeod (incompetech.com), CC BY 4.0' },
+  // Effects (lumina-sfx, checked with earshot; licences in platform/production/sfx-mix.mjs): a whoosh on each camera move to a new scene, a soft
+  // pop on each label or flag popping in (RealLifeLore's 4-frame pop), a hit when a figure lands. Overlapping events closer than 0.35 s are dropped.
+  sfxFor: (timeline) => {
+    const ev = timeline.scenes.flatMap((s, i) => [
+      ...(i > 0 ? [{ t_s: Math.max(0, s.start_s - 0.1), file: "lx-whoosh.mp3", gain: 0.4, why: `camera move into scene ${s.id || i}` }] : []),
+      ...(s.overlays || []).filter((o) => o.k === "label").map((o) => ({ t_s: s.start_s + (o.t ?? 0.25), file: "lx-pop.mp3", gain: 0.5, why: `label pops: ${o.text}` })),
+      ...(s.stat ? [{ t_s: s.start_s + (s.stat.t ?? 0.4), file: "lx-hit.mp3", gain: 0.35, why: `figure lands in scene ${s.id || i}` }] : []),
+    ]).filter((e) => e.t_s < timeline.duration_s - 0.2).sort((x, y) => x.t_s - y.t_s);
+    return ev.filter((e, i) => i === 0 || e.t_s - ev[i - 1].t_s >= 0.35);
+  },
 };
 
 export default async function satShortPreview({ key, runId, tools, story }) {
