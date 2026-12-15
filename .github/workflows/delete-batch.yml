@@ -1,0 +1,25 @@
+name: delete-batch
+# Owner-requested deletion of listed PRIVATE videos (data/uploads/batch/delete.json), one job per channel slot; guards in
+# scripts/clone/delete-private-batch.mjs (listed, own channel, private).
+on:
+  push:
+    branches: ["upload/batch-**"]
+    paths: ["data/uploads/batch/delete.json"]
+permissions:
+  contents: read
+jobs:
+  delete:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix: { slot: ["01", "02", "03", "04"] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - env:
+          CH_CLIENT_ID: ${{ secrets[format('CHANNEL_{0}_CLIENT_ID', matrix.slot)] }}
+          CH_CLIENT_SECRET: ${{ secrets[format('CHANNEL_{0}_CLIENT_SECRET', matrix.slot)] }}
+          CH_REFRESH_TOKEN: ${{ secrets[format('CHANNEL_{0}_REFRESH_TOKEN', matrix.slot)] }}
+        run: node scripts/clone/delete-private-batch.mjs ${{ matrix.slot }}
