@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-15T07:32:00.979Z",
+  "rebuilt_at": "2026-12-15T07:32:14.567Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -118,21 +118,21 @@
     {
       "key": "hidden-past",
       "agent": "agent-hidden-past",
-      "stage": "finished",
+      "stage": "qa_passed",
       "status": "ok",
-      "at": "2026-12-15T07:31:57.437Z",
-      "branch": "preview/hidden-past-kleinwalsertal",
+      "at": "2026-12-15T07:32:14.200Z",
+      "branch": "preview/hidden-past-jungholz",
       "commit": "1714c383",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/49483730083#artifacts)",
-      "sheet": "[contact-sheet.jpg](hidden-past/run-49483730083-1/contact-sheet.jpg)",
-      "scenes": "[scene-s1.jpg](hidden-past/run-49483730083-1/scene-s1.jpg) [scene-s2.jpg](hidden-past/run-49483730083-1/scene-s2.jpg) [scene-s3.jpg](hidden-past/run-49483730083-1/scene-s3.jpg) [scene-s4.jpg](hidden-past/run-49483730083-1/scene-s4.jpg)",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/49483722063#artifacts)",
+      "sheet": "[contact-sheet.jpg](hidden-past/run-49483722063-1/contact-sheet.jpg)",
+      "scenes": "[scene-s1.jpg](hidden-past/run-49483722063-1/scene-s1.jpg) [scene-s2.jpg](hidden-past/run-49483722063-1/scene-s2.jpg) [scene-s3.jpg](hidden-past/run-49483722063-1/scene-s3.jpg) [scene-s4.jpg](hidden-past/run-49483722063-1/scene-s4.jpg)",
       "voice": "",
       "script": "",
-      "plan": "[scene-plan.json](hidden-past/run-49483730083-1/scene-plan.json)",
-      "qa": "[qa-report.json](hidden-past/run-49483730083-1/qa-report.json)",
+      "plan": "[scene-plan.json](hidden-past/run-49483722063-1/scene-plan.json)",
+      "qa": "[qa-report.json](hidden-past/run-49483722063-1/qa-report.json)",
       "blocker": "",
-      "lastOk": "2026-12-15T07:31:57.437Z",
-      "run": "run-49483730083-1"
+      "lastOk": "2026-12-15T07:32:14.200Z",
+      "run": "run-49483722063-1"
     },
     {
       "key": "red-space-facts",
