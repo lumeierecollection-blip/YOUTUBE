@@ -2,7 +2,7 @@
 // scene times; fills, lines, markers and labels are drawn on the real imagery as each sentence is spoken. Real imagery and boundaries come from GeoMap (Sentinel-2 cloudless by EOX, CC BY 4.0).
 // Scene metadata (cam, tag, overlays, stat) is supplied by the story module, so the same composition serves every satellite Short.
 import React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
+import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { FONT_FACES } from "../../fonts-loader.js";
 import { GeoMap, cameraAt } from "../lf2/geomap.jsx";
 
@@ -10,10 +10,10 @@ const COND = '"Roboto Condensed", sans-serif';
 const clampOpt = { extrapolateLeft: "clamp", extrapolateRight: "clamp" };
 const FPS = 30;
 
-/** Camera centre so that the target sits at screen row `row` of 1920 (the lower third stays free for captions). */
-function camOf(c, row = 700) {
+/** Camera centre so that the target sits at screen row `row` of a frame `H` tall (the lower part stays free for captions). */
+function camOf(c, row = 700, H = 1920) {
   const mpp = (78271.52 * Math.cos((c.at[1] * Math.PI) / 180)) / 2 ** c.z;
-  return { center: [c.at[0], c.at[1] - ((960 - row) * mpp) / 111320], zoom: c.z, pitch: c.pitch || 0, bearing: c.bearing || 0 };
+  return { center: [c.at[0], c.at[1] - ((H / 2 - row) * mpp) / 111320], zoom: c.z, pitch: c.pitch || 0, bearing: c.bearing || 0 };
 }
 
 // RealLifeLore caption (measured on dF_f92aW2TI, OSa4wP0hJRI, eAR4yrcLxbE): one or two words at a time, centred in the lower middle, heavy rounded
@@ -32,8 +32,9 @@ function RllCap({ captions, pal }) {
   }
   const cur = [...chunks].reverse().find((k) => f >= k.from) || chunks[0];
   const sc = interpolate(f, [cur.from, cur.from + 3], [0.86, 1], clampOpt);
+  const { width: W, height: H } = useVideoConfig(), wide = W > H;
   return (
-    <div style={{ position: "absolute", left: 40, top: 1300, width: 1000, textAlign: "center", fontFamily: '"Nunito", sans-serif', fontWeight: 700, fontSize: 104, lineHeight: 1, color: pal.caption, textShadow: [...Array(16)].map((_, i) => { const a = (i / 16) * Math.PI * 2; return `${(Math.cos(a) * 7).toFixed(1)}px ${(Math.sin(a) * 7).toFixed(1)}px 0 ${pal.captionStroke}`; }).join(", ") + ", 0 8px 18px rgba(0,0,0,0.6)", transform: `scale(${sc})` }}>{cur.text}</div>
+    <div style={{ position: "absolute", left: wide ? 160 : 40, top: wide ? H - 250 : 1300, width: wide ? W - 320 : 1000, fontSize: wide ? 88 : 104, textAlign: "center", fontFamily: '"Nunito", sans-serif', fontWeight: 700, lineHeight: 1, color: pal.caption, textShadow: [...Array(16)].map((_, i) => { const a = (i / 16) * Math.PI * 2; return `${(Math.cos(a) * 7).toFixed(1)}px ${(Math.sin(a) * 7).toFixed(1)}px 0 ${pal.captionStroke}`; }).join(", ") + ", 0 8px 18px rgba(0,0,0,0.6)", transform: `scale(${sc})` }}>{cur.text}</div>
   );
 }
 
@@ -60,13 +61,14 @@ function Tag({ text, from, to }) {
 }
 
 function Stat({ stat, from, to, pop }) {
+  const vc = useVideoConfig(), statTop = pop ? (vc.width > vc.height ? 140 : 230) : 1010;
   const f = useCurrentFrame(), a = pop ? Math.min(interpolate(f, [from, from + 1], [0, 1], clampOpt), interpolate(f, [to - 6, to], [1, 0], clampOpt)) : Math.min(interpolate(f, [from, from + 10], [0, 1], clampOpt), interpolate(f, [to - 8, to], [1, 0], clampOpt));
   if (a <= 0) return null;
   // pop: the RealLifeLore entrance (scale from nothing over 3 frames, small overshoot, settled by frame 5); placed under the top band so it never covers the caption
   const sc = pop ? interpolate(f, [from, from + 3, from + 5], [0, 1.06, 1], clampOpt) : 1;
   const grow = interpolate(f, [from + 6, from + 40], [0, 1], clampOpt);
   return (
-    <div style={{ position: "absolute", left: 60, top: pop ? 230 : 1010, width: 960, opacity: a, transform: `scale(${sc})`, background: "rgba(10,12,16,0.9)", borderRadius: 4, padding: "22px 30px 20px", fontFamily: COND, color: "#fff" }}>
+    <div style={{ position: "absolute", left: 60, top: statTop, width: 960, opacity: a, transform: `scale(${sc})`, background: "rgba(10,12,16,0.9)", borderRadius: 4, padding: "22px 30px 20px", fontFamily: COND, color: "#fff" }}>
       {stat.rows.map((r, i) => (
         <div key={i} style={{ marginBottom: i < stat.rows.length - 1 ? 18 : 0 }}>
           <div style={{ display: "flex", alignItems: "baseline", gap: 18 }}>
@@ -135,13 +137,16 @@ function ScaleBar({ views, pal }) {
 // The RealLifeLore frame: black band with the channel mark on top, the map in the middle with black fades into the top and bottom, no inset, scale bar,
 // headline banner or progress bar (the reference has none). Used whenever palette.rll is present.
 function RllFrame({ pal, sourceTag }) {
+  const { width: W, height: H } = useVideoConfig(), wide = W > H;
+  // landscape: a thinner band and fades (the long-form keeps most of the map visible); portrait: as measured on the reference Shorts
+  const g = wide ? `${pal.band} 0px, ${pal.band} 96px, rgba(0,0,0,0) 230px, rgba(0,0,0,0) ${H - 330}px, ${pal.band} ${H}px` : `${pal.band} 0px, ${pal.band} 190px, rgba(0,0,0,0) 420px, rgba(0,0,0,0) 1380px, ${pal.band} 1700px`;
   return (
     <>
-      <AbsoluteFill style={{ background: `linear-gradient(to bottom, ${pal.band} 0px, ${pal.band} 190px, rgba(0,0,0,0) 420px, rgba(0,0,0,0) 1380px, ${pal.band} 1700px)`, pointerEvents: "none" }} />
-      <div style={{ position: "absolute", left: 56, top: 92, display: "flex", alignItems: "center", gap: 16, fontFamily: COND, fontWeight: 700, fontSize: 40, letterSpacing: "0.04em", color: pal.markText }}>
+      <AbsoluteFill style={{ background: `linear-gradient(to bottom, ${g})`, pointerEvents: "none" }} />
+      <div style={{ position: "absolute", left: 56, top: wide ? 30 : 92, display: "flex", alignItems: "center", gap: 16, fontFamily: COND, fontWeight: 700, fontSize: 40, letterSpacing: "0.04em", color: pal.markText }}>
         <div style={{ width: 44, height: 44, background: pal.mark, clipPath: "polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%)" }} />HIDDEN PAST
       </div>
-      {sourceTag && <div style={{ position: "absolute", left: 60, top: 1790, width: 960, lineHeight: 1.25, fontFamily: '"Inter", sans-serif', fontSize: 20, color: "rgba(255,255,255,0.55)" }}>{sourceTag}</div>}
+      {sourceTag && <div style={{ position: "absolute", left: 60, top: H - 130, width: wide ? 1400 : 960, lineHeight: 1.25, fontFamily: '"Inter", sans-serif', fontSize: 20, color: "rgba(255,255,255,0.55)" }}>{sourceTag}</div>}
     </>
   );
 }
@@ -150,7 +155,8 @@ export function HiddenPastSatShort({ durationInFrames, scenes, captions, geo, cr
   const f = useCurrentFrame();
   if (!scenes.length) return null;
   const rll = palette && palette.rll;
-  const first = camOf(scenes[0].cam), views = [{ f: 0, ...first, zoom: first.zoom - 0.7 }, ...scenes.map((s) => ({ f: Math.round((s.from + s.to) / 2), ...camOf(s.cam) })), { f: durationInFrames, ...camOf(scenes.at(-1).cam) }];
+  const { height: H } = useVideoConfig(), row = H > 1200 ? 700 : 470;
+  const first = camOf(scenes[0].cam, row, H), views = [{ f: 0, ...first, zoom: first.zoom - 0.7 }, ...scenes.map((s) => ({ f: Math.round((s.from + s.to) / 2), ...camOf(s.cam, row, H) })), { f: durationInFrames, ...camOf(scenes.at(-1).cam, row, H) }];
   // a label that names a country exactly (any kind but water) gets its flag badge when the locator data holds that country's flag (data/geo/phase-b/hp-locator.json)
   const flagOf = (name) => { if (!locator || !locator.flagData) return undefined; const k = Object.keys(locator.flagData).find((n) => n.toLowerCase() === String(name).toLowerCase()); return k ? locator.flagData[k] : undefined; };
   const fills = [], lines = [], points = [], labels = [];
@@ -189,4 +195,5 @@ export function HiddenPastSatShort({ durationInFrames, scenes, captions, geo, cr
 }
 
 const base = { fps: 30, width: 1080, height: 1920, durationInFrames: 1140, defaultProps: { durationInFrames: 1140, scenes: [], captions: [], geo: {}, credit: "", sourceTag: "", locator: null, palette: null } };
-export const satShortCompositions = [{ id: "HiddenPastSatShort", component: HiddenPastSatShort, ...base }];
+// The landscape long-form (platform/channels/hidden-past/sat-long.mjs) uses the same component at 1920x1080.
+export const satShortCompositions = [{ id: "HiddenPastSatShort", component: HiddenPastSatShort, ...base }, { id: "HiddenPastSatLong", component: HiddenPastSatShort, ...base, width: 1920, height: 1080, durationInFrames: 9000, defaultProps: { ...base.defaultProps, durationInFrames: 9000 } }];

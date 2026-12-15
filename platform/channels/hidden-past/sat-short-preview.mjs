@@ -86,3 +86,6 @@ export default async function satShortPreview({ key, runId, tools, story }) {
   tools.write("loudness.json", { before: m, target: "I=-14 TP=-1.5" });
   tools.write("quality-report.json", { format: `hidden_past_satellite_short_${story}`, technical: result.qa });
 }
+
+// shared with the landscape long-form (sat-long.mjs)
+export { channel, CREDIT, squash, pageText, SOUND };
