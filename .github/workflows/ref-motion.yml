@@ -97,6 +97,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: for t in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && break; sleep 15; done
+      - run: pip install -q "earshot[listen] @ git+https://github.com/Leonxlnx/earshot"
       - name: Measure our renders
         run: |
           python3 -c "import json; [print(o['name'], o['run'], o['artifact'], o['ref']) for o in json.load(open('reverse-engineering/ref-motion/request.json')).get('ours', [])]" > /tmp/ours.txt
@@ -111,6 +112,9 @@ jobs:
             $HF measure frames "$F" --every 4 -o /tmp/ev-every-$name > /dev/null || true
             cp /tmp/ev-every-$name/*.jpg $D/hf/ 2>/dev/null || true
             $HF measure look /tmp/v/$ref.mp4 --to 30 --compare "$F" > $D/look-vs-$ref.json || true
+            # listen back: what earshot hears on the final mix (effects, music, speech), and whether each planned effect is heard
+            python -m earshot timeline "$F" --detail high --json --out $D/earshot.json || echo '{"summary":"earshot failed"}' > $D/earshot.json
+            M=$(find /tmp/o-$name -name "sfx-manifest.json" | head -1); [ -n "$M" ] && cp "$M" $D/sfx-manifest.json || true
             python3 - "$D" "$ref" <<'PY'
           import json, sys, os
           d, ref = sys.argv[1], sys.argv[2]
@@ -123,6 +127,14 @@ jobs:
           a, b = row(o), row(r)
           for k in a: lines.append(f"| {k} | {a[k]} | {b.get(k)} |")
           lines += ["", "Look (grade) comparison: look-vs-" + ref + ".json"]
+          es, man = L(f"{d}/earshot.json"), L(f"{d}/sfx-manifest.json")
+          lines += ["", "## Listen back (earshot timeline of the final mix)", "", str(es.get("summary", ""))[:1500]]
+          if man.get("events"):
+              evs = [e for e in (es.get("events") or es.get("timeline") or []) if isinstance(e, dict)]
+              hits = lambda t: any(abs(float(e.get("t", e.get("start", -9))) - t) < 0.25 for e in evs)
+              heard = [m for m in man["events"] if hits(m["t_s"])]
+              lines += ["", f"Planned effects: {len(man['events'])}; with a sound event detected within 0.25 s: {len(heard)}"]
+              lines += [f"- {m['t_s']:.2f}s {m['file']} ({m['why']}): {'heard' if m in heard else 'NOT detected'}" for m in man["events"]]
           open(f"{d}/REPORT.md", "w").write(chr(10).join(lines))
           PY
           done < /tmp/ours.txt

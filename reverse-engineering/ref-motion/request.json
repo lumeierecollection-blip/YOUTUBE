@@ -1,6 +1,9 @@
-{"run": 2, "note": "Realm muoxrPZzgcA kCfEvDWkA-Q YN31DA3o2Qs; RealLifeLore Shorts dF_f92aW2TI OSa4wP0hJRI eAR4yrcLxbE; plus our renders measured the same way",
+{"run": 3, "note": "Listen-back pass on the new renders (earshot timeline of each final mix against its planned effects), plus the same measurements as run 2.",
  "ours": [
-  {"name": "hp-campione", "run": 49477991315, "artifact": "preview-hidden-past-49477991315-1", "ref": "dF_f92aW2TI"},
-  {"name": "hp-kleinwalsertal", "run": 49478022315, "artifact": "preview-hidden-past-49478022315-1", "ref": "OSa4wP0hJRI"},
-  {"name": "rl-wirtz", "run": 49478106773, "artifact": "realm-video-realm-wirtz-2026-*", "ref": "muoxrPZzgcA"}
+  {"name": "hp-campione-r3", "run": 49503964615, "artifact": "preview-hidden-past-49503964615-1", "ref": "dF_f92aW2TI"},
+  {"name": "hp-baarle-r3", "run": 49503974589, "artifact": "preview-hidden-past-49503974589-1", "ref": "eAR4yrcLxbE"},
+  {"name": "hp-jungholz-r3", "run": 49503984583, "artifact": "preview-hidden-past-49503984583-1", "ref": "OSa4wP0hJRI"},
+  {"name": "hp-kleinwalsertal-r3", "run": 49503995357, "artifact": "preview-hidden-past-49503995357-1", "ref": "OSa4wP0hJRI"},
+  {"name": "ait-short-53", "run": 49508964716, "artifact": "if-shorts-*", "ref": "dF_f92aW2TI"},
+  {"name": "rl-short-wirtz", "run": 49508997543, "artifact": "lc-shorts", "ref": "muoxrPZzgcA"}
  ]}
