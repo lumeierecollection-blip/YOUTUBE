@@ -1,8 +1,1 @@
-{"note": "Low-quality review copies of the new videos (2026-12-15, round 2).",
- "items": [
-  {"name": "AIT-long-deepseek", "run": 49593889656, "artifact": "if-shorts-*"},
-  {"name": "RL-long-mourinho", "run": 49599931936, "artifact": "realm-video-realm-mourinho-2026-*"},
-  {"name": "LC-long-nvidia", "run": 49604683634, "artifact": "episode"},
-  {"name": "SHORTS-mourinho-deepseek", "run": 49603985893, "artifact": "lc-shorts"},
-  {"name": "SHORT-nvidia", "run": 49613678379, "artifact": "lc-shorts"}
- ]}
+{"note":"LC Nvidia rebuild, footage-led","items":[{"name":"LC-nvidia-rebuild","run":49657439794,"artifact":"realm-video-realm-lc-nvidia-*"}]}
