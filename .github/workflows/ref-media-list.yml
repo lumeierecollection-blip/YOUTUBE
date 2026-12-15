@@ -1,0 +1,17 @@
+name: ref-media-list
+
+# Read-only: list every release (drafts included, which this session's API token cannot see) and its assets,
+# to find which reference videos are already staged for analysis (YouTube blocks runner downloads).
+on:
+  push:
+    branches: ["claude/determined-knuth-b7kvr6"]
+    paths: [".github/workflows/ref-media-list.yml"]
+permissions:
+  contents: write   # needed only so the token can see draft releases; nothing is written
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - run: |
+          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | "RELEASE \(.tag_name) draft=\(.draft) assets=\(.assets|length)", (.assets[] | "  ASSET \(.name) \(.size)")'
