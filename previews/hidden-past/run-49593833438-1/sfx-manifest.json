@@ -1,0 +1,943 @@
+{
+  "file": "voice-music-sfx.mp3",
+  "base": "voice-and-music.mp3",
+  "count": 104,
+  "events": [
+    {
+      "t_s": 6.033,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s2",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 7.033,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Sorgschrofen summit",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 13.267,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s3",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 13.667,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Jungholz",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 14.167,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Germany",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 14.567,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Schattwald (Austria)",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 17.5,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s4",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 18.1,
+      "file": "lx-hit.mp3",
+      "gain": 0.35,
+      "why": "figure lands in scene s4",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (energy-shield-block)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 24.633,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s5",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 25.233,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Jungholz (AT)",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 28.833,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s6",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 29.433,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Deutsche Mark until 2002",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 33.533,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s7",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 34.033,
+      "file": "lx-hit.mp3",
+      "gain": 0.35,
+      "why": "figure lands in scene s7",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (energy-shield-block)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 40.333,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s8",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 40.933,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: German or Austrian postcode",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 43.633,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s9",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 46.567,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s10",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 47.067,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Kleinwalsertal (Austria)",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 48.267,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Oberstdorf (Germany)",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 52.267,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s11",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 53.267,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Germany",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 53.667,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Riezlern",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 58.767,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s12",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 59.367,
+      "file": "lx-hit.mp3",
+      "gain": 0.35,
+      "why": "figure lands in scene s12",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (energy-shield-block)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 64.4,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s13",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 65,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: German postcode still used",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 69.033,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s14",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 69.533,
+      "file": "lx-hit.mp3",
+      "gain": 0.35,
+      "why": "figure lands in scene s14",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (energy-shield-block)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 75.567,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s15",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 76.167,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Police fly suspects out by helicopter",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 81.267,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s16",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 81.867,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Ambulance service: Bavarian Red Cross",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 84.6,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s17",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 87.367,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s18",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 87.967,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Büsingen",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 88.367,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Switzerland",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 91.833,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s19",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 92.333,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Büsingen (Germany)",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 96.867,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s20",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 97.467,
+      "file": "lx-hit.mp3",
+      "gain": 0.35,
+      "why": "figure lands in scene s20",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (energy-shield-block)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 101.533,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s21",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 102.133,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Büsingen",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 102.633,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Dörflingen",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 103.033,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Gailingen (Germany)",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 107.667,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s22",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 108.267,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Mostly paid in Swiss francs",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 111.067,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s23",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 111.667,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Schaffhausen",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 116.6,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s24",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 117.7,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: 17 km of border",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 121.867,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s25",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 122.467,
+      "file": "lx-hit.mp3",
+      "gain": 0.35,
+      "why": "figure lands in scene s25",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (energy-shield-block)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 125.067,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s26",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 128.4,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s27",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 128.9,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Campione (Italy)",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 129.9,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Bissone (CH)",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 131.1,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Lanzo d'Intelvi (Italy)",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 135.833,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s28",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 136.433,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Switzerland",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 140.333,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s29",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 140.933,
+      "file": "lx-hit.mp3",
+      "gain": 0.35,
+      "why": "figure lands in scene s29",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (energy-shield-block)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 146.833,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s30",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 147.433,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Campione d'Italia",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 153.5,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s31",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 154.1,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Salaries in Swiss francs",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 156.533,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s32",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 157.033,
+      "file": "lx-hit.mp3",
+      "gain": 0.35,
+      "why": "figure lands in scene s32",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (energy-shield-block)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 161.867,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s33",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 162.467,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Swiss firefighters, Italian Carabinieri",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 167.767,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s34",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 170.067,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s35",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 170.667,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Llívia",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 171.067,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: France",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 175.5,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s36",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 176.1,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Llívia",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 176.6,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Ur (France)",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 179.467,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s37",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 180.067,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: A town, not a village",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 180.467,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: France",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 185.233,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s38",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 185.933,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: France",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 188.133,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s39",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 188.633,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Llívia",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 191.633,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s40",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 192.633,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Stop signs removed overnight",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 196.133,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s41",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 197.133,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: No formal borders",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 199.4,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s42",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 200,
+      "file": "lx-hit.mp3",
+      "gain": 0.35,
+      "why": "figure lands in scene s42",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (energy-shield-block)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 202.567,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s43",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 206.833,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s44",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 207.433,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Belgium",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 215.667,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s45",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 216.567,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Netherlands",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 222.533,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s46",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 223.133,
+      "file": "lx-hit.mp3",
+      "gain": 0.35,
+      "why": "figure lands in scene s46",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (energy-shield-block)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 230.367,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s47",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 231.067,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Refuge for Belgians",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 238.133,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s48",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 241.033,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s49",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 241.633,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Belgian side stays open",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 246.267,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s50",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 249.733,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s51",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    }
+  ]
+}
