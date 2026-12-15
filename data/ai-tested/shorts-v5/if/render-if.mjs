@@ -31,6 +31,8 @@ const T = cues.map((c) => c.start);
 const ID = process.env.IF_ID || "25";
 const plan = { ...(await import(`./plans/${ID}.mjs`)).default(T), watermark: "AI Tested" };
 const planScenes = plan.scenes, sfx = plan.sfx;
+// a plan may reuse another video's assets (long-form L1 shows Short 52's and 53's cards): copy every v7/<id> folder it names
+for (const id of new Set([...JSON.stringify(plan).matchAll(/v7\/([\w-]+)\//g)].map((m) => m[1]))) copyDir(path.join(shorts, "assets", "v7", id), path.join(publicDir, "v7", id));
 const propsFile = path.join(outDir, `if${ID0}.props.json`);
 fs.writeFileSync(propsFile, JSON.stringify({ plan, audioSrc: `if/${ID0}.mp3`, audioDurationSec: dur }));
 console.log(`plan: ${planScenes.length} scenes, ${sfx.length} sfx, narration ${dur.toFixed(2)}s`);
