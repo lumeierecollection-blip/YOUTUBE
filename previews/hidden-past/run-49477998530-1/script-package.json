@@ -1,0 +1,155 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-49477998530-1",
+  "topic": "Baarle: 22 pieces of Belgium inside the Netherlands, and 7 Dutch pieces inside those",
+  "format": "short",
+  "sentences": [
+    {
+      "text": "This red patch is Belgium, completely inside the Netherlands, and it is one of twenty-two.",
+      "scene": 0,
+      "claim_ids": [
+        "A1"
+      ]
+    },
+    {
+      "text": "And the blue holes inside them are Dutch again, seven of them.",
+      "scene": 1,
+      "claim_ids": [
+        "A2"
+      ]
+    },
+    {
+      "text": "It goes back to medieval land deals, fixed by a treaty in 1843.",
+      "scene": 2,
+      "claim_ids": [
+        "A3"
+      ]
+    },
+    {
+      "text": "In World War One, refugees sheltered here, out of German reach.",
+      "scene": 3,
+      "claim_ids": [
+        "A4"
+      ]
+    },
+    {
+      "text": "Today the border even runs through some houses in the town.",
+      "scene": 4,
+      "claim_ids": [
+        "A5"
+      ]
+    },
+    {
+      "text": "Dutch tourists still come here to buy Belgian fireworks for New Year.",
+      "scene": 5,
+      "claim_ids": [
+        "A7"
+      ]
+    },
+    {
+      "text": "Which side of the table would you sit on?",
+      "scene": 6,
+      "claim_ids": [],
+      "allow_no_claim": true,
+      "editorial": "question to the viewer, not a factual claim"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "wiki-baarle-hertog",
+      "url": "https://en.wikipedia.org/wiki/Baarle-Hertog",
+      "published": "2026-12-04"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "A1",
+      "claim": "There are 22 Belgian exclaves fully within the Netherlands.",
+      "source_id": "wiki-baarle-hertog",
+      "source_url": "https://en.wikipedia.org/wiki/Baarle-Hertog",
+      "published": "2026-12-04",
+      "excerpt": "there are 22 Belgian exclaves fully within the Netherlands",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "A2",
+      "claim": "There are also seven Dutch enclaves within the Belgian exclaves.",
+      "source_id": "wiki-baarle-hertog",
+      "source_url": "https://en.wikipedia.org/wiki/Baarle-Hertog",
+      "published": "2026-12-04",
+      "excerpt": "There are also seven Dutch enclaves within the Belgian exclaves",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "A3",
+      "claim": "The border results from medieval treaties, land-swaps and sales between the Lords of Breda and the Dukes of Brabant, clarified by the Treaty of Maastricht in 1843.",
+      "source_id": "wiki-baarle-hertog",
+      "source_url": "https://en.wikipedia.org/wiki/Baarle-Hertog",
+      "published": "2026-12-04",
+      "excerpt": "a number of medieval treaties, agreements, land-swaps and sales between the Lords of Breda and the Dukes of Brabant / the Treaty of Maastricht in 1843",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "A4",
+      "claim": "In the First World War the German army could not occupy these parts of Belgium without crossing the Netherlands, which the Dutch did not allow, so refugees could stay there safely.",
+      "source_id": "wiki-baarle-hertog",
+      "source_url": "https://en.wikipedia.org/wiki/Baarle-Hertog",
+      "published": "2026-12-04",
+      "excerpt": "the Imperial German Army could not occupy these parts of Belgium without crossing the Netherlands, which the Dutch government did not allow / these pieces of Belgium became a place where refugees could safely stay",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "A5",
+      "claim": "Some houses in the town are divided between the two countries.",
+      "source_id": "wiki-baarle-hertog",
+      "source_url": "https://en.wikipedia.org/wiki/Baarle-Hertog",
+      "published": "2026-12-04",
+      "excerpt": "Some houses in the town of Baarle-Hertog/Baarle-Nassau are divided between the two countries",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "A6",
+      "claim": "When Dutch restaurants had to close earlier, customers at some restaurants on the border moved to a table on the Belgian side.",
+      "source_id": "wiki-baarle-hertog",
+      "source_url": "https://en.wikipedia.org/wiki/Baarle-Hertog",
+      "published": "2026-12-04",
+      "excerpt": "restaurants in the Netherlands had to close earlier than those in Belgium / customers had to move to a table on the Belgian side",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "A7",
+      "claim": "Many Dutch tourists come to Baarle-Hertog to buy fireworks for New Year, as Belgian fireworks laws are more lenient.",
+      "source_id": "wiki-baarle-hertog",
+      "source_url": "https://en.wikipedia.org/wiki/Baarle-Hertog",
+      "published": "2026-12-04",
+      "excerpt": "Belgian laws controlling the sale of fireworks are more lenient than those of the Netherlands / Many Dutch tourists come to Baarle-Hertog to buy fireworks to celebrate the New Year",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    }
+  ],
+  "quality_report": {
+    "approved_by": "not reviewed by the engine critic",
+    "written_by": "written directly on the owner's instruction from fetched sources",
+    "independent_provider": false
+  }
+}
