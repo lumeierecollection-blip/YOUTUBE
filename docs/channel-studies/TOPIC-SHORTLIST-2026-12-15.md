@@ -24,3 +24,12 @@ $3.16T on 7 Dec; in eleven days in November the board accepted Jensen Huang's re
 then unanimously reinstated him; on 4 Dec Nvidia missed its quarterly SEC filing deadline for the first time since 2006, admitting
 "material weaknesses" in internal controls. Before scripting: fetch Nvidia's own 8-K and NT 10-Q from sec.gov and use only what
 they and two independent outlets agree on; name no private person beyond what the filings name.
+
+## Lead candidates, sourced so far
+
+- **AI Tested long-form (AI Search shape, one model):** "DeepSeek V4.1 Flash" (released 14 Dec 2026). Reported (Tom's Hardware,
+  testingcatalog.com, llm-stats.com): MIT open weights at unchanged API prices; OSWorld V2.1 83.3 (from 74.9); Codeforces 3471
+  (above V4-Pro's 3348); GPQA Diamond 90.9 %; trained on Huawei Ascend 950DT alongside Nvidia GPUs; writes Ascend kernels about
+  3.57x faster than its predecessor (DeepSeek's own tests). Primary source to fetch: DeepSeek's model card and API release notes.
+- **Hidden Past long-form (RealLifeLore shape):** Preah Vihear, Thailand and Cambodia (docs/hidden-past/thailand-cambodia/).
+- **The Last Clause long-form (Moon shape):** Nvidia's governance crisis (docs/the-last-clause/nvidia/facts.json, 11 facts verbatim from SEC filings).
