@@ -1,0 +1,231 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-49613526481-2",
+  "topic": "Why Thailand and Cambodia keep fighting over Preah Vihear",
+  "format": "short",
+  "sentences": [
+    {
+      "text": "High on a five hundred and twenty-five metre cliff, right on the border between Thailand and Cambodia, sits a temple that the two countries have fought over again and again.",
+      "scene": 0,
+      "claim_ids": [
+        "P1"
+      ]
+    },
+    {
+      "text": "The strange part is that the treaty which drew this border should have put the temple in Thailand, and yet an international court decided that it belongs to Cambodia.",
+      "scene": 1,
+      "claim_ids": [
+        "P2"
+      ]
+    },
+    {
+      "text": "It was built by the Khmer Empire as a Hindu temple, most of it during the reigns of the kings Suryavarman the First and Suryavarman the Second, and over time it became a Buddhist temple.",
+      "scene": 2,
+      "claim_ids": [
+        "P3"
+      ]
+    },
+    {
+      "text": "In 1904, Siam and the French colonial authorities ruling Cambodia agreed to draw their border along the watershed line of the Dângrêk mountains, which placed nearly the entire temple on Thailand's side.",
+      "scene": 3,
+      "claim_ids": [
+        "P4"
+      ]
+    },
+    {
+      "text": "But in 1907, after survey work, French officers drew up a map of the border, and the version Cambodia used, published in 1908, showed the temple on the Cambodian side.",
+      "scene": 4,
+      "claim_ids": [
+        "P5"
+      ]
+    },
+    {
+      "text": "For more than five decades the Siamese and later Thai authorities did not object to that map, not even when a French colonial official received the Siamese prince Damrong at the temple itself in 1930.",
+      "scene": 5,
+      "claim_ids": [
+        "P6"
+      ]
+    },
+    {
+      "text": "When French troops withdrew from Cambodia in 1954, Thai forces occupied the temple to enforce their claim, and in 1959 Cambodia asked the International Court of Justice to rule on it.",
+      "scene": 6,
+      "claim_ids": [
+        "P7"
+      ]
+    },
+    {
+      "text": "Diplomatic relations were severed, and threats of force were voiced by both governments.",
+      "scene": 7,
+      "claim_ids": [
+        "P8"
+      ]
+    },
+    {
+      "text": "On the fifteenth of June 1962, the court ruled nine to three that the temple belonged to Cambodia, and that Thailand was obliged to withdraw all the troops it had stationed there.",
+      "scene": 8,
+      "claim_ids": [
+        "P9"
+      ]
+    },
+    {
+      "text": "The reasoning came down to an old legal principle, that he who is silent is taken to agree, because Thailand had stayed silent about the map for all those years.",
+      "scene": 9,
+      "claim_ids": [
+        "P10"
+      ]
+    },
+    {
+      "text": "One of the judges, the Australian Sir Percy Spender, wrote a scathing dissent for the minority.",
+      "scene": 9,
+      "claim_ids": [
+        "P11"
+      ]
+    },
+    {
+      "text": "On the eighth of July 2008, the temple was added to the World Heritage list despite several protests from Thailand, because the map implied Cambodian ownership of disputed land next to it.",
+      "scene": 10,
+      "claim_ids": [
+        "P12"
+      ]
+    },
+    {
+      "text": "A military clash followed in October 2008, and in February 2011, while Thai officials were in Cambodia negotiating the dispute, the two armies clashed again, with injuries and deaths on both sides.",
+      "scene": 11,
+      "claim_ids": [
+        "P13"
+      ]
+    },
+    {
+      "text": "In November 2013 the court ruled again, this time that the land next to the temple on its east and west sides also belongs to Cambodia, and that any Thai security forces there should leave.",
+      "scene": 12,
+      "claim_ids": [
+        "P14"
+      ]
+    },
+    {
+      "text": "Then, during the 2025 border conflict, Cambodia's Ministry of Culture said Thai attacks had damaged five hundred and sixty-two sections of the temple complex, while the Thai government said it was targeting Cambodian military assets inside it.",
+      "scene": 13,
+      "claim_ids": [
+        "P15"
+      ]
+    },
+    {
+      "text": "So a temple built a thousand years ago now sits on a cliff where a map, a long silence and two court rulings decided which country it belongs to.",
+      "scene": 14,
+      "claim_ids": [],
+      "allow_no_claim": true,
+      "editorial": "conclusion restating the checked facts above"
+    },
+    {
+      "text": "Should a border follow the mountains, or the map?",
+      "scene": 14,
+      "claim_ids": [],
+      "allow_no_claim": true,
+      "editorial": "question to the viewer, not a factual claim"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "wiki-preah-vihear",
+      "url": "https://en.wikipedia.org/wiki/Preah_Vihear_Temple",
+      "published": "2026-12-15"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "P1",
+      "claim": "High on a five hundred and twenty-five metre cliff, right on the border between Thailand and Cambodia, sits a temple that the two countries have fought over again and again.",
+      "source_id": "wiki-preah-vihear",
+      "source_url": "https://en.wikipedia.org/wiki/Preah_Vihear_Temple"
+    },
+    {
+      "claim_id": "P2",
+      "claim": "The strange part is that the treaty which drew this border should have put the temple in Thailand, and yet an international court decided that it belongs to Cambodia.",
+      "source_id": "wiki-preah-vihear",
+      "source_url": "https://en.wikipedia.org/wiki/Preah_Vihear_Temple"
+    },
+    {
+      "claim_id": "P3",
+      "claim": "It was built by the Khmer Empire as a Hindu temple, most of it during the reigns of the kings Suryavarman the First and Suryavarman the Second, and over time it became a Buddhist temple.",
+      "source_id": "wiki-preah-vihear",
+      "source_url": "https://en.wikipedia.org/wiki/Preah_Vihear_Temple"
+    },
+    {
+      "claim_id": "P4",
+      "claim": "In 1904, Siam and the French colonial authorities ruling Cambodia agreed to draw their border along the watershed line of the Dângrêk mountains, which placed nearly the entire temple on Thailand's side.",
+      "source_id": "wiki-preah-vihear",
+      "source_url": "https://en.wikipedia.org/wiki/Preah_Vihear_Temple"
+    },
+    {
+      "claim_id": "P5",
+      "claim": "But in 1907, after survey work, French officers drew up a map of the border, and the version Cambodia used, published in 1908, showed the temple on the Cambodian side.",
+      "source_id": "wiki-preah-vihear",
+      "source_url": "https://en.wikipedia.org/wiki/Preah_Vihear_Temple"
+    },
+    {
+      "claim_id": "P6",
+      "claim": "For more than five decades the Siamese and later Thai authorities did not object to that map, not even when a French colonial official received the Siamese prince Damrong at the temple itself in 1930.",
+      "source_id": "wiki-preah-vihear",
+      "source_url": "https://en.wikipedia.org/wiki/Preah_Vihear_Temple"
+    },
+    {
+      "claim_id": "P7",
+      "claim": "When French troops withdrew from Cambodia in 1954, Thai forces occupied the temple to enforce their claim, and in 1959 Cambodia asked the International Court of Justice to rule on it.",
+      "source_id": "wiki-preah-vihear",
+      "source_url": "https://en.wikipedia.org/wiki/Preah_Vihear_Temple"
+    },
+    {
+      "claim_id": "P8",
+      "claim": "Diplomatic relations were severed, and threats of force were voiced by both governments.",
+      "source_id": "wiki-preah-vihear",
+      "source_url": "https://en.wikipedia.org/wiki/Preah_Vihear_Temple"
+    },
+    {
+      "claim_id": "P9",
+      "claim": "On the fifteenth of June 1962, the court ruled nine to three that the temple belonged to Cambodia, and that Thailand was obliged to withdraw all the troops it had stationed there.",
+      "source_id": "wiki-preah-vihear",
+      "source_url": "https://en.wikipedia.org/wiki/Preah_Vihear_Temple"
+    },
+    {
+      "claim_id": "P10",
+      "claim": "The reasoning came down to an old legal principle, that he who is silent is taken to agree, because Thailand had stayed silent about the map for all those years.",
+      "source_id": "wiki-preah-vihear",
+      "source_url": "https://en.wikipedia.org/wiki/Preah_Vihear_Temple"
+    },
+    {
+      "claim_id": "P11",
+      "claim": "One of the judges, the Australian Sir Percy Spender, wrote a scathing dissent for the minority.",
+      "source_id": "wiki-preah-vihear",
+      "source_url": "https://en.wikipedia.org/wiki/Preah_Vihear_Temple"
+    },
+    {
+      "claim_id": "P12",
+      "claim": "On the eighth of July 2008, the temple was added to the World Heritage list despite several protests from Thailand, because the map implied Cambodian ownership of disputed land next to it.",
+      "source_id": "wiki-preah-vihear",
+      "source_url": "https://en.wikipedia.org/wiki/Preah_Vihear_Temple"
+    },
+    {
+      "claim_id": "P13",
+      "claim": "A military clash followed in October 2008, and in February 2011, while Thai officials were in Cambodia negotiating the dispute, the two armies clashed again, with injuries and deaths on both sides.",
+      "source_id": "wiki-preah-vihear",
+      "source_url": "https://en.wikipedia.org/wiki/Preah_Vihear_Temple"
+    },
+    {
+      "claim_id": "P14",
+      "claim": "In November 2013 the court ruled again, this time that the land next to the temple on its east and west sides also belongs to Cambodia, and that any Thai security forces there should leave.",
+      "source_id": "wiki-preah-vihear",
+      "source_url": "https://en.wikipedia.org/wiki/Preah_Vihear_Temple"
+    },
+    {
+      "claim_id": "P15",
+      "claim": "Then, during the 2025 border conflict, Cambodia's Ministry of Culture said Thai attacks had damaged five hundred and sixty-two sections of the temple complex, while the Thai government said it was targeting Cambodian military assets inside it.",
+      "source_id": "wiki-preah-vihear",
+      "source_url": "https://en.wikipedia.org/wiki/Preah_Vihear_Temple"
+    }
+  ],
+  "quality_report": {
+    "approved_by": "not reviewed by the engine critic",
+    "written_by": "written directly on the owner's instruction from fetched sources",
+    "independent_provider": false
+  }
+}
