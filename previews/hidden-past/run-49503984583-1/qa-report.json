@@ -1,0 +1,70 @@
+{
+  "pass": true,
+  "failures": [],
+  "duration_s": 30.485,
+  "width": 1080,
+  "height": 1920,
+  "frame_rate": "30/1",
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "mean_volume_db": -20.9,
+  "max_volume_db": -3.7,
+  "black_segments": 0,
+  "frozen_segments": 0,
+  "narration": {
+    "engine": "gemini:Rasalgethi",
+    "seconds": 29.96,
+    "wpm": 164.2,
+    "playback_speed": 1
+  },
+  "fps": 30,
+  "script": {
+    "approved_by": "not reviewed by the engine critic",
+    "written_by": "written directly on the owner's instruction from fetched sources",
+    "independent_provider": false
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "start_s": 0,
+      "end_s": 9.966666666666667
+    },
+    {
+      "id": "s2",
+      "kind": "route",
+      "start_s": 9.966666666666667,
+      "end_s": 13.633333333333333
+    },
+    {
+      "id": "s3",
+      "kind": "payoff",
+      "start_s": 13.633333333333333,
+      "end_s": 19.566666666666666
+    },
+    {
+      "id": "s4",
+      "kind": "quad",
+      "start_s": 19.566666666666666,
+      "end_s": 22.166666666666668
+    },
+    {
+      "id": "s5",
+      "kind": "mark",
+      "start_s": 22.166666666666668,
+      "end_s": 25.6
+    },
+    {
+      "id": "s6",
+      "kind": "banks",
+      "start_s": 25.6,
+      "end_s": 28.666666666666668
+    },
+    {
+      "id": "s7",
+      "kind": "close",
+      "start_s": 28.666666666666668,
+      "end_s": 30.433333333333334
+    }
+  ]
+}
