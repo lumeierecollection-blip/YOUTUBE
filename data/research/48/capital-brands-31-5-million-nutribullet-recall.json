@@ -1,0 +1,85 @@
+{
+  "topic_slug": "capital-brands-31-5-million-nutribullet-recall",
+  "strongest_angle": "Examine the massive CPSC and Health Canada recall data covering 31.5 million Nutribullet 600 and 900 series personal blenders, detailing the retail sales history from March 2012 to November 2026 across major retailers like Walmart and Amazon, and the 782,914 units affected in Canada.",
+  "key_facts": [
+    {
+      "fact": "Capital Brands recalled approximately 31.5 million Nutribullet 600 and 900 series personal blenders due to laceration and burn hazards after being sold nationwide between March 2012 and November 2026.",
+      "source_url": "https://www.cbsnews.com/news/nutribullet-blender-recall-amazon-walmart",
+      "source_name": "CBS News",
+      "confidence": "high"
+    },
+    {
+      "fact": "Health Canada reported that 782,914 units of the recalled Nutribullet 600 and 900 Series personal blending cups were distributed and sold within Canada.",
+      "source_url": "https://apnews.com/article/nutribullet-recall-blender-0e4f9894ee30b9090dadee549128e7f5",
+      "source_name": "Associated Press",
+      "confidence": "high"
+    },
+    {
+      "fact": "The recalled Nutribullet personal blenders were sold at major retailers including Walmart, Amazon, The Home Depot, Target, Best Buy, Macy’s, QVC, Sam’s Club, and BJ’s Wholesale Club for prices ranging from $65 to $120.",
+      "source_url": "https://www.cbsnews.com/news/nutribullet-blender-recall-amazon-walmart",
+      "source_name": "CBS News",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Recalled Nutribullet blenders total",
+      "value": 31500000,
+      "unit": "blenders",
+      "source_url": "https://www.cbsnews.com/news/nutribullet-blender-recall-amazon-walmart"
+    },
+    {
+      "label": "Units affected in Canada",
+      "value": 782914,
+      "unit": "units",
+      "source_url": "https://apnews.com/article/nutribullet-recall-blender-0e4f9894ee30b9090dadee549128e7f5"
+    },
+    {
+      "label": "Lower bound retail price",
+      "value": 65,
+      "unit": "USD",
+      "source_url": "https://www.cbsnews.com/news/nutribullet-blender-recall-amazon-walmart"
+    },
+    {
+      "label": "Upper bound retail price",
+      "value": 120,
+      "unit": "USD",
+      "source_url": "https://www.cbsnews.com/news/nutribullet-blender-recall-amazon-walmart"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Capital Brands",
+      "kind": "organization"
+    },
+    {
+      "name": "Nutribullet 600",
+      "kind": "object"
+    },
+    {
+      "name": "Nutribullet Pro 900",
+      "kind": "object"
+    },
+    {
+      "name": "Walmart",
+      "kind": "organization"
+    },
+    {
+      "name": "Amazon",
+      "kind": "organization"
+    },
+    {
+      "name": "Canada",
+      "kind": "place"
+    },
+    {
+      "name": "Consumer Product Safety Commission",
+      "kind": "organization"
+    },
+    {
+      "name": "Health Canada",
+      "kind": "organization"
+    }
+  ]
+}
