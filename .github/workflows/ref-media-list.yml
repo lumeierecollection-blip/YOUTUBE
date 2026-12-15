@@ -2,6 +2,7 @@ name: ref-media-list
 
 # Read-only: list every release (drafts included, which this session's API token cannot see) and its assets,
 # to find which reference videos are already staged for analysis (YouTube blocks runner downloads).
+# Re-run 2026-12-15: check for the ref-media draft release (reference videos for ref-reanimate).
 on:
   push:
     branches: ["claude/determined-knuth-b7kvr6"]
