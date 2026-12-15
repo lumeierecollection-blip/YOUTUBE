@@ -18,7 +18,7 @@ permissions:
 jobs:
   preview:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -250,7 +250,7 @@ jobs:
           CHANNEL_60_REFRESH_TOKEN: ${{ secrets.CHANNEL_60_REFRESH_TOKEN }}
         run: node platform/production/eligibility.mjs --require "${{ steps.channel.outputs.key }}"
       - name: Build the preview
-        timeout-minutes: 55
+        timeout-minutes: 200
         env:
           CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
           REMOTION_CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
