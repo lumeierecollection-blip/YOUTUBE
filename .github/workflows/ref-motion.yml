@@ -1,0 +1,103 @@
+name: ref-motion
+
+# Motion study of the reference videos with two open-source tools, run in full on GitHub:
+#   HyperFrames CLI (github.com/heygen-com/hyperframes, Apache-2.0): measure probe / cuts / events --map / frames / look.
+#     Only the local measuring commands are used; nothing here calls HeyGen (no reverse, cloud or templates, which are paid).
+#   reanimate (github.com/NiazMorshed2007/reanimate, MIT): frames.ts + sheet.ts filmstrips of consecutive frames.
+# Media come from the DRAFT release ref-motion-media (not public; YouTube blocks runner downloads) and are never committed.
+# Each video's JSON, overview sheets and the first strips are committed under reverse-engineering/ref-motion/<id>/; every strip
+# is in the run artifact. Triggers on claude/** when reverse-engineering/ref-motion/request.json changes.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["reverse-engineering/ref-motion/request.json"]
+permissions:
+  contents: write
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        vid: [muoxrPZzgcA, kCfEvDWkA-Q, YN31DA3o2Qs, dF_f92aW2TI, OSa4wP0hJRI, eAR4yrcLxbE]
+    env: { GH_TOKEN: "${{ github.token }}", VID: "${{ matrix.vid }}", HF: "npx -y hyperframes@0.10.45" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: for t in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && break; sleep 15; done
+      - name: Tools
+        run: |
+          git clone -q --depth 1 https://github.com/NiazMorshed2007/reanimate /tmp/reanimate
+          cd /tmp/reanimate/skills/reanimate/scripts && bun install --silent
+          $HF --version
+      - name: Fetch the video from the draft release
+        run: gh release download ref-motion-media -p "$VID.mp4" -D /tmp/v -R "$GITHUB_REPOSITORY"
+      - name: HyperFrames measure
+        run: |
+          D=reverse-engineering/ref-motion/$VID; mkdir -p $D/hf; F=/tmp/v/$VID.mp4
+          $HF measure probe $F > $D/probe.json || true
+          $HF measure cuts $F > $D/cuts.json || echo '{"error":"cuts failed"}' > $D/cuts.json
+          $HF measure events $F --map -o /tmp/hf-events > $D/events.json || echo '{"error":"events failed"}' > $D/events.json
+          $HF measure frames $F --events --max 12 -o /tmp/hf-strips > $D/strips.json || true
+          $HF measure frames $F --every 4 -o /tmp/hf-every > $D/overview.json || true
+          $HF measure look $F --fps 1 > $D/look.json || true
+          cp /tmp/hf-every/*.* $D/hf/ 2>/dev/null || true
+          ls /tmp/hf-strips | head -40 | while read f; do cp "/tmp/hf-strips/$f" $D/hf/; done || true
+      - name: reanimate filmstrips (consecutive frames of the opening and two middle windows)
+        run: |
+          D=reverse-engineering/ref-motion/$VID; F=/tmp/v/$VID.mp4; S=/tmp/reanimate/skills/reanimate/scripts
+          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $F)
+          python - "$DUR" > /tmp/windows.txt <<'PY'
+          import sys; d=float(sys.argv[1]); w=6
+          for a in [0, d*0.35, d*0.7]: print(f"{a:.2f} {min(d, a+w):.2f}")
+          PY
+          i=0; while read a b; do
+            bun $S/frames.ts --in $F --out /tmp/ra/w$i --fps 10 --start $a --end $b || true
+            bun $S/sheet.ts filmstrip --frames /tmp/ra/w$i --out $D/reanimate-w$i || true
+            i=$((i+1)); done < /tmp/windows.txt
+      - name: Digest
+        run: |
+          D=reverse-engineering/ref-motion/$VID
+          python - "$D" <<'PY'
+          import json, sys, statistics as st, os
+          d = sys.argv[1]; L = lambda n: (json.load(open(f"{d}/{n}")) if os.path.exists(f"{d}/{n}") else {})
+          def safe(f):
+              try: return f()
+              except Exception as e: return f"n/a ({e.__class__.__name__})"
+          cuts, ev, pr = L("cuts.json"), L("events.json"), L("probe.json")
+          rep = [f"# {d.split('/')[-1]}", "", "HyperFrames measure + reanimate filmstrips, whole video.", ""]
+          rep.append("## Probe"); rep.append("```"); rep.append(json.dumps(pr, indent=1)[:1500]); rep.append("```")
+          shots = cuts.get("shots") or []
+          durs = [s.get("duration") or (s.get("end", 0) - s.get("start", 0)) for s in shots if isinstance(s, dict)]
+          rep += ["", "## Cuts", f"- shots: {len(shots)}", f"- median shot: {safe(lambda: round(st.median(durs), 2))} s", f"- not_cuts (flashes, whips, fast moves): {len(cuts.get('not_cuts') or [])}"]
+          evs = ev.get("events") or []
+          kinds = {}
+          for e in evs: kinds[e.get("kind") or e.get("type")] = kinds.get(e.get("kind") or e.get("type"), 0) + 1
+          rep += ["", "## Events", f"- by kind: {kinds}", f"- windows to look at: {len(ev.get('windows') or [])}", "", "Raw: cuts.json, events.json, strips.json, overview.json, look.json; pictures in hf/ and reanimate-w*/."]
+          open(f"{d}/REPORT.md", "w").write("\n".join(rep))
+          PY
+          du -sh $D
+      - uses: actions/upload-artifact@v4
+        with: { name: "motion-${{ matrix.vid }}", path: "reverse-engineering/ref-motion/${{ matrix.vid }}" }
+      - uses: actions/upload-artifact@v4
+        with: { name: "strips-${{ matrix.vid }}", path: "/tmp/hf-strips", if-no-files-found: ignore }
+  commit:
+    needs: measure
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: /tmp/w, pattern: "motion-*" }
+      - run: |
+          for d in /tmp/w/motion-*; do v=${d##*/motion-}; mkdir -p reverse-engineering/ref-motion/$v; cp -r $d/* reverse-engineering/ref-motion/$v/; done
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reverse-engineering/ref-motion; git diff --cached --quiet && exit 0
+          git commit -m "ref-motion: HyperFrames measure and reanimate reports (run ${GITHUB_RUN_ID})"
+          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break || sleep 5; done
