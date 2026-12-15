@@ -1,0 +1,22 @@
+name: Delete one private Rival Lines video
+# One-off, owner-approved 2026-12-15: removes the private Wirtz upload 0Lw9iGyvvoE. The id and every guard live in
+# channels/rival-lines/scripts/delete-private.mjs. Runs only when that script changes on render/realm-wirtz.
+on:
+  push:
+    branches: [render/realm-wirtz]
+    paths: ["channels/rival-lines/scripts/delete-private.mjs"]
+permissions:
+  contents: read
+jobs:
+  delete:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - env:
+          YT_CLIENT_ID: ${{ secrets.CHANNEL_04_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.CHANNEL_04_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.CHANNEL_04_REFRESH_TOKEN }}
+        run: node channels/rival-lines/scripts/delete-private.mjs
