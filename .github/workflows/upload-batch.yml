@@ -28,6 +28,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - run: pip install -q pillow
       - name: Item
         id: it
         run: |
@@ -45,7 +46,7 @@ jobs:
           else jq '.meta' $I > /tmp/d/episode-meta.json; fi
           jq -r .title /tmp/d/episode-meta.json
           T=$(jq -r '.thumb // empty' $I); TA=$(jq -r '.thumb_in_artifact // empty' $I)
-          if [ -n "$TA" ]; then P=$(find /tmp/a -name "$TA" | head -1); [ -n "$P" ] && ffmpeg -v error -y -i "$P" -q:v 2 /tmp/d/thumb.jpg; fi
+          if [ -n "$TA" ]; then P=$(find /tmp/a -name "$TA" | head -1); [ -n "$P" ] && python3 -c "import sys; from PIL import Image; Image.open(sys.argv[1]).convert('RGB').save('/tmp/d/thumb.jpg', quality=92)" "$P"; fi
           if [ -n "$T" ]; then cp "$T" /tmp/d/thumb.jpg; fi
           ls -la /tmp/d
       - name: Upload as PRIVATE
