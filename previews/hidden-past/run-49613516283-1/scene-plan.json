@@ -1,0 +1,659 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-49613516283-1",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "Here are six places in Europe you can only reach by road through another country. Number one: Jungholz, in Austria.",
+      "main_point": "Europe from above; the six places marked as the camera settles",
+      "visual_objective": "Europe from above; the six places marked as the camera settles",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [],
+      "start_s": 0,
+      "end_s": 6.1
+    },
+    {
+      "scene_id": "s2",
+      "narration": "You would think every part of Austria is connected to the rest of Austria, but this village only touches it at one single point, the top of this mountain.",
+      "main_point": "Close on the Sorgschrofen summit: Jungholz (red) and the rest of Austria (blue) touching at one point",
+      "visual_objective": "Close on the Sorgschrofen summit: Jungholz (red) and the rest of Austria (blue) touching at one point",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "jungholz-J1",
+        "jungholz-J2"
+      ],
+      "start_s": 6.1,
+      "end_s": 13.033333333333333
+    },
+    {
+      "scene_id": "s3",
+      "narration": "So to drive anywhere else in Austria, you have to leave the country and go through Germany first.",
+      "main_point": "Pull out; the computed road from Jungholz to Schattwald drawn through Germany",
+      "visual_objective": "Pull out; the computed road from Jungholz to Schattwald drawn through Germany",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "jungholz-J1"
+      ],
+      "start_s": 13.033333333333333,
+      "end_s": 17.233333333333334
+    },
+    {
+      "scene_id": "s4",
+      "narration": "It ended up Austrian because in 1342, a farmer from Wertach in Germany sold this land to an Austrian taxman from nearby Tannheim.",
+      "main_point": "Jungholz filled, the 1342 sale as a figure",
+      "visual_objective": "Jungholz filled, the 1342 sale as a figure",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "jungholz-J3"
+      ],
+      "start_s": 17.233333333333334,
+      "end_s": 24.6
+    },
+    {
+      "scene_id": "s5",
+      "narration": "And right here on the summit, four borders meet, two Austrian villages and two German ones.",
+      "main_point": "The summit again: four municipalities around one point",
+      "visual_objective": "The summit again: four municipalities around one point",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "jungholz-J4"
+      ],
+      "start_s": 24.6,
+      "end_s": 28.533333333333335
+    },
+    {
+      "scene_id": "s6",
+      "narration": "Until 2002 the village even used the German mark instead of the Austrian schilling.",
+      "main_point": "Jungholz with the currency label",
+      "visual_objective": "Jungholz with the currency label",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "jungholz-J5"
+      ],
+      "start_s": 28.533333333333335,
+      "end_s": 33.3
+    },
+    {
+      "scene_id": "s7",
+      "narration": "And with fewer than three hundred people, it had three Austrian bank branches until 2015, the highest bank density in all of Austria.",
+      "main_point": "The village close up with the bank figure",
+      "visual_objective": "The village close up with the bank figure",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "jungholz-J6"
+      ],
+      "start_s": 33.3,
+      "end_s": 39.93333333333333
+    },
+    {
+      "scene_id": "s8",
+      "narration": "Letters can carry either a German or an Austrian postcode.",
+      "main_point": "Jungholz with the two postcode label",
+      "visual_objective": "Jungholz with the two postcode label",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "jungholz-J7"
+      ],
+      "start_s": 39.93333333333333,
+      "end_s": 42.86666666666667
+    },
+    {
+      "scene_id": "s9",
+      "narration": "Number two: the Kleinwalsertal, also in Austria.",
+      "main_point": "Fly out over Europe and in toward kleinwalsertal",
+      "visual_objective": "Fly out over Europe and in toward kleinwalsertal",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [],
+      "start_s": 42.86666666666667,
+      "end_s": 45.8
+    },
+    {
+      "scene_id": "s10",
+      "narration": "You would think you could drive to every part of Austria from Austria, but this valley has no road to the rest of the country at all.",
+      "main_point": "Kleinwalsertal filled red in its ring of mountains, Oberstdorf and the route out drawn to the north",
+      "visual_objective": "Kleinwalsertal filled red in its ring of mountains, Oberstdorf and the route out drawn to the north",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "kleinwalsertal-K1"
+      ],
+      "start_s": 45.8,
+      "end_s": 50.86666666666667
+    },
+    {
+      "scene_id": "s11",
+      "narration": "Its one public road runs north, here, into the German town of Oberstdorf, with no link to Austria's own roads.",
+      "main_point": "Pull out along the full computed road to Oberstdorf",
+      "visual_objective": "Pull out along the full computed road to Oberstdorf",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "kleinwalsertal-K2"
+      ],
+      "start_s": 50.86666666666667,
+      "end_s": 57
+    },
+    {
+      "scene_id": "s12",
+      "narration": "So from 1891 until 1995 it was in a customs union with Germany and used the German Mark as its money.",
+      "main_point": "The valley with the 1891-1995 customs union as a figure; terrain and the valley's edge still visible",
+      "visual_objective": "The valley with the 1891-1995 customs union as a figure; terrain and the valley's edge still visible",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "kleinwalsertal-K3"
+      ],
+      "start_s": 57,
+      "end_s": 63.333333333333336
+    },
+    {
+      "scene_id": "s13",
+      "narration": "It still has a German postcode too, although its German phone code was dropped in 2003.",
+      "main_point": "Panned north towards Riezlern, with the postcode and phone-code label",
+      "visual_objective": "Panned north towards Riezlern, with the postcode and phone-code label",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "kleinwalsertal-K4"
+      ],
+      "start_s": 63.333333333333336,
+      "end_s": 67.53333333333333
+    },
+    {
+      "scene_id": "s14",
+      "narration": "Its sales tax matches Germany's rate, not Austria's, and an estimated six billion euros of German money has been hidden here.",
+      "main_point": "The whole valley from its centre, with the VAT and hidden-money figure",
+      "visual_objective": "The whole valley from its centre, with the VAT and hidden-money figure",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "kleinwalsertal-K5"
+      ],
+      "start_s": 67.53333333333333,
+      "end_s": 73.73333333333333
+    },
+    {
+      "scene_id": "s15",
+      "narration": "And Austrian police can't drive an arrested German out through Germany, so they fly them out by helicopter instead.",
+      "main_point": "Panned south over Mittelberg, with the police-helicopter label",
+      "visual_objective": "Panned south over Mittelberg, with the police-helicopter label",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "kleinwalsertal-K6"
+      ],
+      "start_s": 73.73333333333333,
+      "end_s": 79
+    },
+    {
+      "scene_id": "s16",
+      "narration": "Even the ambulances here are German, run by the Bavarian Red Cross.",
+      "main_point": "The valley from Riezlern's side, with the ambulance-service label",
+      "visual_objective": "The valley from Riezlern's side, with the ambulance-service label",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "kleinwalsertal-K7"
+      ],
+      "start_s": 79,
+      "end_s": 82.13333333333334
+    },
+    {
+      "scene_id": "s17",
+      "narration": "Number three: Büsingen, in Germany.",
+      "main_point": "Fly out over Europe and in toward busingen",
+      "visual_objective": "Fly out over Europe and in toward busingen",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [],
+      "start_s": 82.13333333333334,
+      "end_s": 84.1
+    },
+    {
+      "scene_id": "s18",
+      "narration": "In 1918, ninety-six percent of voters in this German village voted to join Switzerland.",
+      "main_point": "Open on Büsingen filled red inside Switzerland",
+      "visual_objective": "Open on Büsingen filled red inside Switzerland",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "busingen-B3"
+      ],
+      "start_s": 84.1,
+      "end_s": 88.76666666666667
+    },
+    {
+      "scene_id": "s19",
+      "narration": "Today it is still German, surrounded by the Swiss cantons of Schaffhausen, Zürich and Thurgau.",
+      "main_point": "Büsingen stays filled while the surrounding Swiss land is labelled",
+      "visual_objective": "Büsingen stays filled while the surrounding Swiss land is labelled",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "busingen-B1",
+        "busingen-B5"
+      ],
+      "start_s": 88.76666666666667,
+      "end_s": 95.13333333333334
+    },
+    {
+      "scene_id": "s20",
+      "narration": "No land moved, because Switzerland could not offer anything suitable in exchange.",
+      "main_point": "The 1918 vote as a figure over Büsingen",
+      "visual_objective": "The 1918 vote as a figure over Büsingen",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "busingen-B4"
+      ],
+      "start_s": 95.13333333333334,
+      "end_s": 99.76666666666667
+    },
+    {
+      "scene_id": "s21",
+      "narration": "A Swiss strip, at its narrowest about 680 meters wide, separates it from the rest of Germany.",
+      "main_point": "The road from Büsingen to Gailingen through the Swiss strip containing Dörflingen",
+      "visual_objective": "The road from Büsingen to Gailingen through the Swiss strip containing Dörflingen",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "busingen-B2"
+      ],
+      "start_s": 99.76666666666667,
+      "end_s": 105.86666666666666
+    },
+    {
+      "scene_id": "s22",
+      "narration": "People there pay mostly in Swiss francs, although the euro is legal tender.",
+      "main_point": "Büsingen with the currency label",
+      "visual_objective": "Büsingen with the currency label",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "busingen-B6"
+      ],
+      "start_s": 105.86666666666666,
+      "end_s": 109.96666666666667
+    },
+    {
+      "scene_id": "s23",
+      "narration": "Police from the Swiss canton of Schaffhausen may arrest people there and bring them into Switzerland.",
+      "main_point": "A line from Schaffhausen to Büsingen with the police tag",
+      "visual_objective": "A line from Schaffhausen to Büsingen with the police tag",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "busingen-B7"
+      ],
+      "start_s": 109.96666666666667,
+      "end_s": 114.73333333333333
+    },
+    {
+      "scene_id": "s24",
+      "narration": "Its border with Switzerland is seventeen kilometers long and marked by one hundred twenty-three stones.",
+      "main_point": "The whole municipal boundary drawn as a dashed line",
+      "visual_objective": "The whole municipal boundary drawn as a dashed line",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "busingen-B8"
+      ],
+      "start_s": 114.73333333333333,
+      "end_s": 120.16666666666667
+    },
+    {
+      "scene_id": "s25",
+      "narration": "About one thousand five hundred forty-eight people live there.",
+      "main_point": "Population figure over Büsingen",
+      "visual_objective": "Population figure over Büsingen",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "busingen-B9"
+      ],
+      "start_s": 120.16666666666667,
+      "end_s": 123.26666666666667
+    },
+    {
+      "scene_id": "s26",
+      "narration": "Number four: Campione d'Italia, in Italy.",
+      "main_point": "Fly out over Europe and in toward campione",
+      "visual_objective": "Fly out over Europe and in toward campione",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [],
+      "start_s": 123.26666666666667,
+      "end_s": 126.26666666666667
+    },
+    {
+      "scene_id": "s27",
+      "narration": "This town is in Italy, and it is less than a kilometre from the rest of Italy, but the road there runs more than fourteen kilometres through Switzerland.",
+      "main_point": "Campione filled red on the lake shore; the computed road out drawn through Bissone towards Lanzo",
+      "visual_objective": "Campione filled red on the lake shore; the computed road out drawn through Bissone towards Lanzo",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "campione-C2"
+      ],
+      "start_s": 126.26666666666667,
+      "end_s": 133.46666666666667
+    },
+    {
+      "scene_id": "s28",
+      "narration": "That is because Campione d'Italia is completely surrounded by the Swiss canton of Ticino.",
+      "main_point": "Close on Campione, Switzerland labelled around it",
+      "visual_objective": "Close on Campione, Switzerland labelled around it",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "campione-C1"
+      ],
+      "start_s": 133.46666666666667,
+      "end_s": 138.06666666666666
+    },
+    {
+      "scene_id": "s29",
+      "narration": "Back in 1848 it actually asked to join Switzerland, but the Swiss said no, because they wanted to stay neutral.",
+      "main_point": "Campione with the 1848 petition as a figure",
+      "visual_objective": "Campione with the 1848 petition as a figure",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "campione-C3"
+      ],
+      "start_s": 138.06666666666666,
+      "end_s": 144.63333333333333
+    },
+    {
+      "scene_id": "s30",
+      "narration": "Then in the 1930s, Mussolini's regime added the words d'Italia to its name, to assert its Italian character.",
+      "main_point": "The town with its name label",
+      "visual_objective": "The town with its name label",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "campione-C4"
+      ],
+      "start_s": 144.63333333333333,
+      "end_s": 151.23333333333332
+    },
+    {
+      "scene_id": "s31",
+      "narration": "Even so, salaries here are paid in Swiss francs.",
+      "main_point": "The town with the currency label",
+      "visual_objective": "The town with the currency label",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "campione-C5"
+      ],
+      "start_s": 151.23333333333332,
+      "end_s": 154.03333333333333
+    },
+    {
+      "scene_id": "s32",
+      "narration": "And to phone it, you dial Switzerland's plus forty-one, except for the town hall, which uses Italy's plus thirty-nine.",
+      "main_point": "The town with the two dialling codes",
+      "visual_objective": "The town with the two dialling codes",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "campione-C6"
+      ],
+      "start_s": 154.03333333333333,
+      "end_s": 159.3
+    },
+    {
+      "scene_id": "s33",
+      "narration": "Its firefighters and ambulances are Swiss, but its police are the Italian Carabinieri.",
+      "main_point": "Campione with the services label",
+      "visual_objective": "Campione with the services label",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "campione-C7"
+      ],
+      "start_s": 159.3,
+      "end_s": 165.36666666666667
+    },
+    {
+      "scene_id": "s34",
+      "narration": "Number five: Llívia, in Spain.",
+      "main_point": "Fly out over Europe and in toward llivia",
+      "visual_objective": "Fly out over Europe and in toward llivia",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [],
+      "start_s": 165.36666666666667,
+      "end_s": 167.83333333333334
+    },
+    {
+      "scene_id": "s35",
+      "narration": "This Spanish town is surrounded by France, and a technicality in a treaty is why.",
+      "main_point": "Open on Llívia filled red inside the French communes around it",
+      "visual_objective": "Open on Llívia filled red inside the French communes around it",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "llivia-L1",
+        "llivia-L2"
+      ],
+      "start_s": 167.83333333333334,
+      "end_s": 172.96666666666667
+    },
+    {
+      "scene_id": "s36",
+      "narration": "To reach the rest of Spain, you drive through a French corridor about a mile wide.",
+      "main_point": "The road from Llívia to Puigcerdà drawn through the French communes of Ur and Bourg-Madame",
+      "visual_objective": "The road from Llívia to Puigcerdà drawn through the French communes of Ur and Bourg-Madame",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "llivia-L3"
+      ],
+      "start_s": 172.96666666666667,
+      "end_s": 177.06666666666666
+    },
+    {
+      "scene_id": "s37",
+      "narration": "In 1659 the Treaty of the Pyrenees gave France only villages, and Llívia was a town.",
+      "main_point": "Camera closes on Llívia and the word 'town, not a village'",
+      "visual_objective": "Camera closes on Llívia and the word 'town, not a village'",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "llivia-L4"
+      ],
+      "start_s": 177.06666666666666,
+      "end_s": 182.66666666666666
+    },
+    {
+      "scene_id": "s38",
+      "narration": "At first, it was not obvious that Llívia would be an enclave.",
+      "main_point": "Pull out to the whole enclave, with the maps tag",
+      "visual_objective": "Pull out to the whole enclave, with the maps tag",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "llivia-L5"
+      ],
+      "start_s": 182.66666666666666,
+      "end_s": 185.83333333333334
+    },
+    {
+      "scene_id": "s39",
+      "narration": "Under Franco, residents needed special passes to cross France.",
+      "main_point": "The road drawn again with the pass requirement",
+      "visual_objective": "The road drawn again with the pass requirement",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "llivia-L6"
+      ],
+      "start_s": 185.83333333333334,
+      "end_s": 189.33333333333334
+    },
+    {
+      "scene_id": "s40",
+      "narration": "In the 1980s, protesters kept removing French stop signs from the road overnight.",
+      "main_point": "The same road, highlighted, with the stop-signs tag",
+      "visual_objective": "The same road, highlighted, with the stop-signs tag",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "llivia-L7"
+      ],
+      "start_s": 189.33333333333334,
+      "end_s": 193.93333333333334
+    },
+    {
+      "scene_id": "s41",
+      "narration": "Since 1995, that road has had no formal borders.",
+      "main_point": "The road in the route colour again with no formal borders",
+      "visual_objective": "The road in the route colour again with no formal borders",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "llivia-L8"
+      ],
+      "start_s": 193.93333333333334,
+      "end_s": 197.46666666666667
+    },
+    {
+      "scene_id": "s42",
+      "narration": "Today 1,562 people live there.",
+      "main_point": "Population figure over the enclave",
+      "visual_objective": "Population figure over the enclave",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "llivia-L9"
+      ],
+      "start_s": 197.46666666666667,
+      "end_s": 200.66666666666666
+    },
+    {
+      "scene_id": "s43",
+      "narration": "Number six: Baarle, on the border of Belgium and the Netherlands.",
+      "main_point": "Fly out over Europe and in toward baarle",
+      "visual_objective": "Fly out over Europe and in toward baarle",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [],
+      "start_s": 200.66666666666666,
+      "end_s": 204.03333333333333
+    },
+    {
+      "scene_id": "s44",
+      "narration": "You would think a border is one line, but this red patch is Belgium, sitting completely inside the Netherlands, and it is one of twenty-two.",
+      "main_point": "Close on the largest Belgian exclave: red Belgium with blue Dutch holes inside it",
+      "visual_objective": "Close on the largest Belgian exclave: red Belgium with blue Dutch holes inside it",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "baarle-A1"
+      ],
+      "start_s": 204.03333333333333,
+      "end_s": 213.6
+    },
+    {
+      "scene_id": "s45",
+      "narration": "And those little blue holes inside it are the Netherlands again, seven Dutch enclaves inside the Belgian ones.",
+      "main_point": "Pull out to all 22 Belgian exclaves around Baarle",
+      "visual_objective": "Pull out to all 22 Belgian exclaves around Baarle",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "baarle-A2"
+      ],
+      "start_s": 213.6,
+      "end_s": 220.16666666666666
+    },
+    {
+      "scene_id": "s46",
+      "narration": "It goes back to medieval land deals between the Lords of Breda and the Dukes of Brabant, which a treaty finally fixed in 1843.",
+      "main_point": "The town centre with the treaty year",
+      "visual_objective": "The town centre with the treaty year",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "baarle-A3"
+      ],
+      "start_s": 220.16666666666666,
+      "end_s": 227.93333333333334
+    },
+    {
+      "scene_id": "s47",
+      "narration": "In the First World War, the German army could not reach these pieces of Belgium without crossing the Netherlands, so refugees sheltered right here.",
+      "main_point": "Wide view of the exclaves with the First World War tag",
+      "visual_objective": "Wide view of the exclaves with the First World War tag",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "baarle-A4"
+      ],
+      "start_s": 227.93333333333334,
+      "end_s": 235.66666666666666
+    },
+    {
+      "scene_id": "s48",
+      "narration": "Today the border even runs through some houses in the town.",
+      "main_point": "Tight on the town centre where the border crosses buildings",
+      "visual_objective": "Tight on the town centre where the border crosses buildings",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "baarle-A5"
+      ],
+      "start_s": 235.66666666666666,
+      "end_s": 238.9
+    },
+    {
+      "scene_id": "s49",
+      "narration": "When Dutch restaurants had to close earlier, diners simply moved to a table on the Belgian side.",
+      "main_point": "Town centre with the restaurant label",
+      "visual_objective": "Town centre with the restaurant label",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "baarle-A6"
+      ],
+      "start_s": 238.9,
+      "end_s": 244.03333333333333
+    },
+    {
+      "scene_id": "s50",
+      "narration": "Dutch tourists still come here to buy Belgian fireworks for New Year.",
+      "main_point": "The exclaves again with the fireworks tag",
+      "visual_objective": "The exclaves again with the fireworks tag",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "baarle-A7"
+      ],
+      "start_s": 244.03333333333333,
+      "end_s": 247.6
+    },
+    {
+      "scene_id": "s51",
+      "narration": "So which of these six would you visit first? Tell me in the comments.",
+      "main_point": "Pull back over Europe for the question",
+      "visual_objective": "Pull back over Europe for the question",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [],
+      "start_s": 247.6,
+      "end_s": 252.2
+    }
+  ]
+}
