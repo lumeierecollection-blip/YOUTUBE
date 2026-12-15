@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-15T17:12:29.083Z",
+  "rebuilt_at": "2026-12-15T17:20:29.325Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -118,21 +118,21 @@
     {
       "key": "hidden-past",
       "agent": "agent-hidden-past",
-      "stage": "visual_complete",
+      "stage": "voice_complete",
       "status": "ok",
-      "at": "2026-12-15T17:12:28.710Z",
-      "branch": "preview/hidden-past-six-places",
+      "at": "2026-12-15T17:20:28.317Z",
+      "branch": "preview/hidden-past-preah-vihear",
       "commit": "d8cc6916",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/49598411643#artifacts)",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/49598422328#artifacts)",
       "sheet": "",
       "scenes": "",
       "voice": "",
       "script": "",
-      "plan": "[scene-plan.json](hidden-past/run-49598411643-1/scene-plan.json)",
+      "plan": "",
       "qa": "",
       "blocker": "",
-      "lastOk": "2026-12-15T17:12:28.710Z",
-      "run": "run-49598411643-1"
+      "lastOk": "2026-12-15T17:20:28.317Z",
+      "run": "run-49598422328-1"
     },
     {
       "key": "red-space-facts",
