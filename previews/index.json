@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-15T16:56:04.138Z",
+  "rebuilt_at": "2026-12-15T16:56:06.380Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -118,21 +118,21 @@
     {
       "key": "hidden-past",
       "agent": "agent-hidden-past",
-      "stage": "failed",
-      "status": "failed",
-      "at": "2026-12-15T16:56:00.718Z",
-      "branch": "preview/hidden-past-six-places",
+      "stage": "research_complete",
+      "status": "ok",
+      "at": "2026-12-15T16:56:05.921Z",
+      "branch": "preview/hidden-past-preah-vihear",
       "commit": "51c7d487",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/49593833438#artifacts)",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/49593843911#artifacts)",
       "sheet": "",
       "scenes": "",
       "voice": "",
       "script": "",
-      "plan": "[scene-plan.json](hidden-past/run-49593833438-1/scene-plan.json)",
+      "plan": "",
       "qa": "",
-      "blocker": "node render-channel-composition.mjs /home/runner/work/YOUTUBE/YOUTUBE/output/previews/hidden-past/run-49593833438-1/preview.mp4.job.json failed (exit 1)",
-      "lastOk": "2026-12-15T16:47:00.744Z",
-      "run": "run-49593833438-1"
+      "blocker": "",
+      "lastOk": "2026-12-15T16:56:05.921Z",
+      "run": "run-49593843911-1"
     },
     {
       "key": "red-space-facts",
