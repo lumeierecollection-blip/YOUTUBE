@@ -1,0 +1,156 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-49492375820-1",
+  "topic": "Jungholz: the Austrian village that touches Austria at one point",
+  "format": "short",
+  "sentences": [
+    {
+      "text": "This Austrian village only touches the rest of Austria at one single point, the top of this mountain.",
+      "scene": 0,
+      "claim_ids": [
+        "J1",
+        "J2"
+      ]
+    },
+    {
+      "text": "So to drive anywhere else in Austria, you have to leave the country and go through Germany first.",
+      "scene": 1,
+      "claim_ids": [
+        "J1"
+      ]
+    },
+    {
+      "text": "In 1342, a farmer from Wertach in Germany sold it to an Austrian taxman.",
+      "scene": 2,
+      "claim_ids": [
+        "J3"
+      ]
+    },
+    {
+      "text": "And right here on the summit, four borders meet, two Austrian villages and two German ones.",
+      "scene": 3,
+      "claim_ids": [
+        "J4"
+      ]
+    },
+    {
+      "text": "It even used the German mark until 2002.",
+      "scene": 4,
+      "claim_ids": [
+        "J5"
+      ]
+    },
+    {
+      "text": "Fewer than three hundred people, three bank branches.",
+      "scene": 5,
+      "claim_ids": [
+        "J6"
+      ]
+    },
+    {
+      "text": "Would you bank here?",
+      "scene": 6,
+      "claim_ids": [],
+      "allow_no_claim": true,
+      "editorial": "question to the viewer, not a factual claim"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "wiki-jungholz",
+      "url": "https://en.wikipedia.org/wiki/Jungholz",
+      "published": "2026-12-04"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "J1",
+      "claim": "Jungholz is a pene-exclave of Austria, connected to the rest of Austria by a single point, so access is only possible via Germany.",
+      "source_id": "wiki-jungholz",
+      "source_url": "https://en.wikipedia.org/wiki/Jungholz",
+      "published": "2026-12-04",
+      "excerpt": "connected to the rest of Austria by a single point, access is only possible via Germany",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "J2",
+      "claim": "Jungholz forms a pene-exclave at the summit of the mountain Sorgschrofen (1,636 m).",
+      "source_id": "wiki-jungholz",
+      "source_url": "https://en.wikipedia.org/wiki/Jungholz",
+      "published": "2026-12-04",
+      "excerpt": "Jungholz forms a pene-exclave at the summit of the mountain Sorgschrofen (1,636 m, 5,367 ft)",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "J3",
+      "claim": "On 24 June 1342, Hermann Häselin, a farmer from Wertach in Germany, sold the area to Heinz Lochpyler, an Austrian taxman from nearby Tannheim.",
+      "source_id": "wiki-jungholz",
+      "source_url": "https://en.wikipedia.org/wiki/Jungholz",
+      "published": "2026-12-04",
+      "excerpt": "On 24 June 1342, Hermann Häselin, a farmer from Wertach in Germany, sold the area to Heinz Lochpyler, an Austrian taxman from nearby Tannheim / The buyer had the area incorporated with his other possession of Tyrol",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "J4",
+      "claim": "Borders extend in four directions from the summit, a quadripoint where two Austrian and two German municipalities meet.",
+      "source_id": "wiki-jungholz",
+      "source_url": "https://en.wikipedia.org/wiki/Jungholz",
+      "published": "2026-12-04",
+      "excerpt": "There are thus borders extending in four directions from the summit, called a quadripoint / Two Austrian (Tyrolean, Reutte) and two German (Bavarian, Oberallgäu) municipalities meet at that point",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "J5",
+      "claim": "Jungholz used the Deutsche Mark instead of the Austrian schilling until the euro in 2002.",
+      "source_id": "wiki-jungholz",
+      "source_url": "https://en.wikipedia.org/wiki/Jungholz",
+      "published": "2026-12-04",
+      "excerpt": "It also used the Deutsche Mark instead of the Austrian schilling as currency until being superseded by the Euro in 2002",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "J6",
+      "claim": "With fewer than 300 inhabitants, the village had three branches of Austrian banks until 2015, the highest bank density in Austria.",
+      "source_id": "wiki-jungholz",
+      "source_url": "https://en.wikipedia.org/wiki/Jungholz",
+      "published": "2026-12-04",
+      "excerpt": "Despite having fewer than 300 inhabitants, the village had three branches of Austrian banks until 2015, making Jungholz the municipality with the highest bank density in Austria",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "J7",
+      "claim": "Letters to Jungholz can be addressed with either a German or an Austrian postal code.",
+      "source_id": "wiki-jungholz",
+      "source_url": "https://en.wikipedia.org/wiki/Jungholz",
+      "published": "2026-12-04",
+      "excerpt": "Letters to Jungholz can be addressed with either a German or an Austrian postal code",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    }
+  ],
+  "quality_report": {
+    "approved_by": "not reviewed by the engine critic",
+    "written_by": "written directly on the owner's instruction from fetched sources",
+    "independent_provider": false
+  }
+}
