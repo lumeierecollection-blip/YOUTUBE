@@ -1,0 +1,68 @@
+{
+  "measured_wpm": 181,
+  "voice": "gemini:Rasalgethi",
+  "sentences": [
+    {
+      "text": "You would think every part of Austria is connected to the rest of Austria, but this village only touches it at one single point, the top of this mountain.",
+      "scene": 0,
+      "claim_ids": [
+        "J1",
+        "J2"
+      ]
+    },
+    {
+      "text": "So every road to the rest of Austria goes through Germany.",
+      "scene": 1,
+      "claim_ids": [
+        "J1"
+      ]
+    },
+    {
+      "text": "In 1342, a farmer from Wertach in Germany sold it to an Austrian taxman.",
+      "scene": 2,
+      "claim_ids": [
+        "J3"
+      ]
+    },
+    {
+      "text": "Four borders meet right here on the summit.",
+      "scene": 3,
+      "claim_ids": [
+        "J4"
+      ]
+    },
+    {
+      "text": "It even used the German mark until 2002.",
+      "scene": 4,
+      "claim_ids": [
+        "J5"
+      ]
+    },
+    {
+      "text": "Fewer than three hundred people, three bank branches.",
+      "scene": 5,
+      "claim_ids": [
+        "J6"
+      ]
+    },
+    {
+      "text": "Would you bank here?",
+      "scene": 7,
+      "claim_ids": [],
+      "allow_no_claim": true,
+      "editorial": "question to the viewer, not a factual claim"
+    }
+  ],
+  "words": 82,
+  "estimated_seconds": 31.3,
+  "inside_window": true,
+  "kept": [
+    "hook",
+    "route",
+    "payoff",
+    "quad",
+    "mark",
+    "banks",
+    "cta"
+  ]
+}
