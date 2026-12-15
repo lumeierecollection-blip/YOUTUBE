@@ -49,7 +49,8 @@ export default async function satLong({ key, runId, tools }) {
     }
   });
   scenes.push(wide([9.2, 47.6], 5.0, "Pull back over Europe for the question", "Which one?"));
-  sentences.push({ text: "So which of these six would you visit first? Tell me in the comments.", scene: scenes.length - 1, claim_ids: [], ...ED("question to the viewer, not a factual claim") });
+  sentences.push({ text: "So which of these six would you visit first?", scene: scenes.length - 1, claim_ids: [], ...ED("question to the viewer, not a factual claim") });
+  sentences.push({ text: "Tell me in the comments.", scene: scenes.length - 1, claim_ids: [], ...ED("call to comment, not a factual claim") });
   // drop scenes no sentence points at, renumber
   const used = [...new Set(sentences.map((s) => s.scene))].sort((a, b) => a - b), map = new Map(used.map((o, i) => [o, i]));
   const finalScenes = used.map((o) => scenes[o]), finalSentences = sentences.map((s) => ({ ...s, scene: map.get(s.scene) }));
