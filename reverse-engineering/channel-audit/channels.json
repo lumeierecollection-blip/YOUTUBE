@@ -1,0 +1,21 @@
+{
+ "note": "The channel audit system's input. For each channel and format: several winning reference videos (top views on the reference channels the owner chose) and our own latest videos. Long-form and Short references are kept apart: a long-form is only ever compared with long-form references (2026-12-15: the AI Tested long-form had been modelled on InsiderForce Shorts, a mistake).",
+ "channels": {
+  "rival-lines": {
+   "long":  {"refs": ["YN31DA3o2Qs", "kCfEvDWkA-Q", "muoxrPZzgcA"], "ref_channel": "The Football Realm", "ours": ["2fpY-wOByro", "XNVln9_QXZA"]},
+   "short": {"refs": ["PgZST_vBMMc", "OLmkMYXMWHY"], "ref_channel": "Football Made Simple", "ours": []}
+  },
+  "hidden-past": {
+   "long":  {"refs": ["NQSndaDIvcs", "WiRLNEl-4bk", "T8y7ZIq4jXY"], "ref_channel": "RealLifeLore", "ours": ["pSwCdO8ob7A", "5Lq95IVXXnQ"]},
+   "short": {"refs": ["dF_f92aW2TI", "OSa4wP0hJRI", "eAR4yrcLxbE"], "ref_channel": "RealLifeLore", "ours": ["qD5PvhwNtmo", "1by9irvCdu0"]}
+  },
+  "ai-tested": {
+   "long":  {"refs": ["Ji4amrxrzVM", "h5zkzon0gM4", "gX0L0aFA2xg"], "ref_channel": "AI Search", "ours": ["5oKmxqxRu6Y", "5d5Lse831ro"]},
+   "short": {"refs": ["jCPqOB9sZuE", "HMYQqZfFsBQ", "zHXjQbSvxXA"], "ref_channel": "InsiderForce", "ours": ["LmhKZzLkahU", "Pul7bMS2zpY"]}
+  },
+  "last-clause": {
+   "long":  {"refs": ["Bp2ai2MD4Mk", "KFjJC8DuJ3Y", "daQAhruFG40"], "ref_channel": "Moon", "ours": ["d1Mob4gi-eg", "6neqnw7rPjI"]},
+   "short": {"refs": ["mZV10CtBKGM", "xdvMK9gGI5E", "kOfOmUIZgaQ"], "ref_channel": "Moon", "ours": []}
+  }
+ }
+}
