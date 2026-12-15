@@ -1,0 +1,907 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "objective": "Close on the Sorgschrofen summit: Jungholz (red) and the rest of Austria (blue) touching at one point",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          10.45416667,
+          47.55583333
+        ],
+        "z": 13.6
+      },
+      "tag": "Touches Austria at one point",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "jungholz",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.5,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "schattwald",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.3,
+          "keep": true,
+          "t": 0.2
+        },
+        {
+          "k": "point",
+          "at": [
+            10.45416667,
+            47.55583333
+          ],
+          "color": "#FFD23F",
+          "pulse": true,
+          "t": 0.6
+        },
+        {
+          "k": "label",
+          "at": [
+            10.45416667,
+            47.55583333
+          ],
+          "text": "Sorgschrofen summit",
+          "kind": "place",
+          "dy": 40,
+          "t": 0.9
+        }
+      ],
+      "from": 0,
+      "to": 196,
+      "start_s": 0,
+      "end_s": 6.533333333333333
+    },
+    {
+      "id": "s2",
+      "kind": "route",
+      "objective": "Pull out; the computed road from Jungholz to Schattwald drawn through Germany",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          10.454027775,
+          47.55747222
+        ],
+        "z": 11.9
+      },
+      "tag": "The road out runs through Germany",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "jungholz",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "schattwald",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.24,
+          "keep": true,
+          "t": 0.2
+        },
+        {
+          "k": "line",
+          "geo": "jungholzRoute",
+          "color": "#FFD23F",
+          "width": 7,
+          "d": 2.4,
+          "t": 0.3,
+          "arrow": true
+        },
+        {
+          "k": "label",
+          "at": [
+            10.44722222,
+            47.57361111
+          ],
+          "text": "Jungholz",
+          "kind": "zone",
+          "dy": 44,
+          "t": 0.3
+        },
+        {
+          "k": "label",
+          "at": [
+            10.46083333,
+            47.51333333
+          ],
+          "text": "Schattwald (Austria)",
+          "kind": "place",
+          "dy": 40,
+          "t": 1.2
+        },
+        {
+          "k": "label",
+          "at": [
+            10.384303000000001,
+            47.532157
+          ],
+          "text": "Germany",
+          "kind": "country",
+          "t": 0.8
+        }
+      ],
+      "from": 196,
+      "to": 367,
+      "start_s": 6.533333333333333,
+      "end_s": 12.233333333333333
+    },
+    {
+      "id": "s3",
+      "kind": "payoff",
+      "objective": "Jungholz filled, the 1342 sale as a figure",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          10.44722222,
+          47.57361111
+        ],
+        "z": 13
+      },
+      "tag": "1342: sold by a farmer from Wertach",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "jungholz",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.45,
+          "keep": true,
+          "t": 0.1
+        }
+      ],
+      "stat": {
+        "color": "#E5484D",
+        "t": 0.5,
+        "rows": [
+          {
+            "value": "1342",
+            "label": "sold to an Austrian taxman"
+          }
+        ],
+        "source": "Source: Wikipedia, Jungholz"
+      },
+      "from": 367,
+      "to": 535,
+      "start_s": 12.233333333333333,
+      "end_s": 17.833333333333332
+    },
+    {
+      "id": "s4",
+      "kind": "quad",
+      "objective": "The summit again: four municipalities around one point",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          10.45416667,
+          47.55583333
+        ],
+        "z": 14.2
+      },
+      "tag": "Four borders meet on the summit",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "jungholz",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.45,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "schattwald",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.27,
+          "keep": true,
+          "t": 0.2
+        },
+        {
+          "k": "point",
+          "at": [
+            10.45416667,
+            47.55583333
+          ],
+          "color": "#FFD23F",
+          "pulse": true,
+          "t": 0.3
+        },
+        {
+          "k": "label",
+          "at": [
+            10.45416667,
+            47.56183333
+          ],
+          "text": "Jungholz (AT)",
+          "kind": "zone",
+          "t": 0.5
+        },
+        {
+          "k": "label",
+          "at": [
+            10.45416667,
+            47.54983333
+          ],
+          "text": "Schattwald (AT)",
+          "kind": "place",
+          "t": 0.8
+        },
+        {
+          "k": "label",
+          "at": [
+            10.46616667,
+            47.55583333
+          ],
+          "text": "Pfronten (DE)",
+          "kind": "place",
+          "t": 1.1
+        },
+        {
+          "k": "label",
+          "at": [
+            10.442166669999999,
+            47.55583333
+          ],
+          "text": "Bad Hindelang (DE)",
+          "kind": "place",
+          "t": 1.4
+        }
+      ],
+      "from": 535,
+      "to": 703,
+      "start_s": 17.833333333333332,
+      "end_s": 23.433333333333334
+    },
+    {
+      "id": "s5",
+      "kind": "mark",
+      "objective": "Jungholz with the currency label",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          10.44722222,
+          47.57361111
+        ],
+        "z": 13.2
+      },
+      "tag": "German mark, not Austrian schilling",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "jungholz",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            10.44722222,
+            47.57361111
+          ],
+          "text": "Deutsche Mark until 2002",
+          "kind": "zone",
+          "dy": -6,
+          "t": 0.5
+        }
+      ],
+      "from": 703,
+      "to": 797,
+      "start_s": 23.433333333333334,
+      "end_s": 26.566666666666666
+    },
+    {
+      "id": "s6",
+      "kind": "banks",
+      "objective": "The village close up with the bank figure",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          10.44722222,
+          47.57361111
+        ],
+        "z": 14
+      },
+      "tag": "Austria's highest bank density",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "jungholz",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.35,
+          "keep": true,
+          "t": 0.1
+        }
+      ],
+      "stat": {
+        "color": "#E5484D",
+        "t": 0.4,
+        "rows": [
+          {
+            "value": "3",
+            "label": "Austrian bank branches until 2015"
+          },
+          {
+            "value": "<300",
+            "label": "inhabitants"
+          }
+        ],
+        "source": "Source: Wikipedia, Jungholz"
+      },
+      "from": 797,
+      "to": 871,
+      "start_s": 26.566666666666666,
+      "end_s": 29.033333333333335
+    },
+    {
+      "id": "s7",
+      "kind": "close",
+      "objective": "Pull back to Jungholz between Germany and Austria, then the question",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          10.454027775,
+          47.54347222
+        ],
+        "z": 11.6
+      },
+      "tag": "Would you keep your money here?",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "jungholz",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "schattwald",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.24,
+          "keep": true,
+          "t": 0.2
+        },
+        {
+          "k": "label",
+          "at": [
+            10.507222220000001,
+            47.60861111
+          ],
+          "text": "Germany",
+          "kind": "country",
+          "t": 0.6
+        },
+        {
+          "k": "label",
+          "at": [
+            10.49083333,
+            47.48333333
+          ],
+          "text": "Austria",
+          "kind": "country",
+          "t": 0.8
+        }
+      ],
+      "from": 871,
+      "to": 937,
+      "start_s": 29.033333333333335,
+      "end_s": 31.233333333333334
+    }
+  ],
+  "captions": [
+    {
+      "text": "This Austrian village only touches",
+      "from": 0,
+      "to": 68,
+      "words": [
+        {
+          "text": "This",
+          "from": 0
+        },
+        {
+          "text": "Austrian",
+          "from": 15
+        },
+        {
+          "text": "village",
+          "from": 25
+        },
+        {
+          "text": "only",
+          "from": 40
+        },
+        {
+          "text": "touches",
+          "from": 57
+        }
+      ]
+    },
+    {
+      "text": "the rest of Austria at",
+      "from": 68,
+      "to": 110,
+      "words": [
+        {
+          "text": "the",
+          "from": 68
+        },
+        {
+          "text": "rest",
+          "from": 76
+        },
+        {
+          "text": "of",
+          "from": 84
+        },
+        {
+          "text": "Austria",
+          "from": 89
+        },
+        {
+          "text": "at",
+          "from": 100
+        }
+      ]
+    },
+    {
+      "text": "one single point the top",
+      "from": 110,
+      "to": 166,
+      "words": [
+        {
+          "text": "one",
+          "from": 110
+        },
+        {
+          "text": "single",
+          "from": 120
+        },
+        {
+          "text": "point",
+          "from": 134
+        },
+        {
+          "text": "the",
+          "from": 154
+        },
+        {
+          "text": "top",
+          "from": 158
+        }
+      ]
+    },
+    {
+      "text": "of this mountain",
+      "from": 166,
+      "to": 186,
+      "words": [
+        {
+          "text": "of",
+          "from": 166
+        },
+        {
+          "text": "this",
+          "from": 170
+        },
+        {
+          "text": "mountain",
+          "from": 173
+        }
+      ]
+    },
+    {
+      "text": "So to drive anywhere else",
+      "from": 196,
+      "to": 236,
+      "words": [
+        {
+          "text": "So",
+          "from": 196
+        },
+        {
+          "text": "to",
+          "from": 200
+        },
+        {
+          "text": "drive",
+          "from": 203
+        },
+        {
+          "text": "anywhere",
+          "from": 211
+        },
+        {
+          "text": "else",
+          "from": 224
+        }
+      ]
+    },
+    {
+      "text": "in Austria you have to",
+      "from": 236,
+      "to": 274,
+      "words": [
+        {
+          "text": "in",
+          "from": 236
+        },
+        {
+          "text": "Austria",
+          "from": 242
+        },
+        {
+          "text": "you",
+          "from": 252
+        },
+        {
+          "text": "have",
+          "from": 263
+        },
+        {
+          "text": "to",
+          "from": 269
+        }
+      ]
+    },
+    {
+      "text": "leave the country and go",
+      "from": 274,
+      "to": 316,
+      "words": [
+        {
+          "text": "leave",
+          "from": 274
+        },
+        {
+          "text": "the",
+          "from": 285
+        },
+        {
+          "text": "country",
+          "from": 292
+        },
+        {
+          "text": "and",
+          "from": 302
+        },
+        {
+          "text": "go",
+          "from": 310
+        }
+      ]
+    },
+    {
+      "text": "through Germany first",
+      "from": 316,
+      "to": 352,
+      "words": [
+        {
+          "text": "through",
+          "from": 316
+        },
+        {
+          "text": "Germany",
+          "from": 321
+        },
+        {
+          "text": "first",
+          "from": 335
+        }
+      ]
+    },
+    {
+      "text": "In 1342",
+      "from": 367,
+      "to": 400,
+      "words": [
+        {
+          "text": "In",
+          "from": 367
+        },
+        {
+          "text": "1342",
+          "from": 371
+        }
+      ]
+    },
+    {
+      "text": "a farmer from Wertach in",
+      "from": 410,
+      "to": 454,
+      "words": [
+        {
+          "text": "a",
+          "from": 410
+        },
+        {
+          "text": "farmer",
+          "from": 415
+        },
+        {
+          "text": "from",
+          "from": 424
+        },
+        {
+          "text": "Wertach",
+          "from": 434
+        },
+        {
+          "text": "in",
+          "from": 449
+        }
+      ]
+    },
+    {
+      "text": "Germany sold it to an",
+      "from": 454,
+      "to": 491,
+      "words": [
+        {
+          "text": "Germany",
+          "from": 454
+        },
+        {
+          "text": "sold",
+          "from": 463
+        },
+        {
+          "text": "it",
+          "from": 478
+        },
+        {
+          "text": "to",
+          "from": 484
+        },
+        {
+          "text": "an",
+          "from": 488
+        }
+      ]
+    },
+    {
+      "text": "Austrian taxman",
+      "from": 491,
+      "to": 529,
+      "words": [
+        {
+          "text": "Austrian",
+          "from": 491
+        },
+        {
+          "text": "taxman",
+          "from": 506
+        }
+      ]
+    },
+    {
+      "text": "And right here on the",
+      "from": 535,
+      "to": 566,
+      "words": [
+        {
+          "text": "And",
+          "from": 535
+        },
+        {
+          "text": "right",
+          "from": 539
+        },
+        {
+          "text": "here",
+          "from": 548
+        },
+        {
+          "text": "on",
+          "from": 556
+        },
+        {
+          "text": "the",
+          "from": 563
+        }
+      ]
+    },
+    {
+      "text": "summit four borders meet two",
+      "from": 566,
+      "to": 628,
+      "words": [
+        {
+          "text": "summit",
+          "from": 566
+        },
+        {
+          "text": "four",
+          "from": 576
+        },
+        {
+          "text": "borders",
+          "from": 591
+        },
+        {
+          "text": "meet",
+          "from": 605
+        },
+        {
+          "text": "two",
+          "from": 622
+        }
+      ]
+    },
+    {
+      "text": "Austrian villages and two German",
+      "from": 628,
+      "to": 682,
+      "words": [
+        {
+          "text": "Austrian",
+          "from": 628
+        },
+        {
+          "text": "villages",
+          "from": 642
+        },
+        {
+          "text": "and",
+          "from": 650
+        },
+        {
+          "text": "two",
+          "from": 662
+        },
+        {
+          "text": "German",
+          "from": 671
+        }
+      ]
+    },
+    {
+      "text": "ones",
+      "from": 682,
+      "to": 694,
+      "words": [
+        {
+          "text": "ones",
+          "from": 682
+        }
+      ]
+    },
+    {
+      "text": "It even used the German",
+      "from": 703,
+      "to": 734,
+      "words": [
+        {
+          "text": "It",
+          "from": 703
+        },
+        {
+          "text": "even",
+          "from": 709
+        },
+        {
+          "text": "used",
+          "from": 712
+        },
+        {
+          "text": "the",
+          "from": 719
+        },
+        {
+          "text": "German",
+          "from": 724
+        }
+      ]
+    },
+    {
+      "text": "mark until 2002",
+      "from": 734,
+      "to": 774,
+      "words": [
+        {
+          "text": "mark",
+          "from": 734
+        },
+        {
+          "text": "until",
+          "from": 743
+        },
+        {
+          "text": "2002",
+          "from": 752
+        }
+      ]
+    },
+    {
+      "text": "Fewer than three hundred people",
+      "from": 797,
+      "to": 840,
+      "words": [
+        {
+          "text": "Fewer",
+          "from": 797
+        },
+        {
+          "text": "than",
+          "from": 807
+        },
+        {
+          "text": "three",
+          "from": 810
+        },
+        {
+          "text": "hundred",
+          "from": 815
+        },
+        {
+          "text": "people",
+          "from": 820
+        }
+      ]
+    },
+    {
+      "text": "three bank branches",
+      "from": 846,
+      "to": 871,
+      "words": [
+        {
+          "text": "three",
+          "from": 846
+        },
+        {
+          "text": "bank",
+          "from": 852
+        },
+        {
+          "text": "branches",
+          "from": 863
+        }
+      ]
+    },
+    {
+      "text": "Would you bank here",
+      "from": 871,
+      "to": 913,
+      "words": [
+        {
+          "text": "Would",
+          "from": 871
+        },
+        {
+          "text": "you",
+          "from": 892
+        },
+        {
+          "text": "bank",
+          "from": 897
+        },
+        {
+          "text": "here",
+          "from": 903
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 937,
+  "duration_s": 31.233333333333334
+}
