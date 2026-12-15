@@ -34,9 +34,12 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: reverse-engineering/channel-audit/channels.json }
       - run: for t in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && break; sleep 15; done
-      - run: pip install -q faster-whisper "av<14" pillow "earshot[listen] @ git+https://github.com/Leonxlnx/earshot"
+      # CPU-only torch first: the default wheel pulls the CUDA build (gigabytes) and eight parallel jobs stalled for 25+ minutes on it
+      - run: |
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q faster-whisper "av<14" pillow "earshot[listen] @ git+https://github.com/Leonxlnx/earshot"
       - run: gh release download audit-media -p "${{ matrix.item.v }}.mp4" -D /tmp/v -R "$GITHUB_REPOSITORY"
       - run: python reverse-engineering/channel-audit/measure.py /tmp/v/${{ matrix.item.v }}.mp4 /tmp/m/${{ matrix.item.v }} ${{ matrix.item.f }}
       - uses: actions/upload-artifact@v4
