@@ -1,0 +1,162 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-49483730083-1",
+  "topic": "Kleinwalsertal: the Austrian valley with no road to the rest of Austria",
+  "format": "short",
+  "sentences": [
+    {
+      "text": "This Austrian valley has no road to the rest of Austria at all.",
+      "scene": 0,
+      "claim_ids": [
+        "K1"
+      ]
+    },
+    {
+      "text": "Its only road runs north into Germany.",
+      "scene": 1,
+      "claim_ids": [
+        "K2"
+      ]
+    },
+    {
+      "text": "Until 1995 it even used the German Mark.",
+      "scene": 2,
+      "claim_ids": [
+        "K3"
+      ]
+    },
+    {
+      "text": "It still has a German postcode.",
+      "scene": 3,
+      "claim_ids": [
+        "K4"
+      ]
+    },
+    {
+      "text": "Its sales tax matches Germany's rate, not Austria's, and an estimated six billion euros of German money has been hidden here.",
+      "scene": 4,
+      "claim_ids": [
+        "K5"
+      ]
+    },
+    {
+      "text": "Police fly arrested Germans out by helicopter instead.",
+      "scene": 5,
+      "claim_ids": [
+        "K6"
+      ]
+    },
+    {
+      "text": "Even the ambulances here are German, run by the Bavarian Red Cross.",
+      "scene": 6,
+      "claim_ids": [
+        "K7"
+      ]
+    },
+    {
+      "text": "So which country is this valley really in?",
+      "scene": 7,
+      "claim_ids": [],
+      "allow_no_claim": true,
+      "editorial": "question to the viewer, not a factual claim"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "wiki-kleinwalsertal",
+      "url": "https://en.wikipedia.org/wiki/Kleinwalsertal",
+      "published": "2026-12-04"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "K1",
+      "claim": "Kleinwalsertal has no direct traffic connection to the rest of Vorarlberg and is accessible only via Oberstdorf, Germany, making it an Austrian \"practical exclave\" or \"pene-exclave\".",
+      "source_id": "wiki-kleinwalsertal",
+      "source_url": "https://en.wikipedia.org/wiki/Kleinwalsertal",
+      "published": "2026-12-04",
+      "excerpt": "the Kleinwalsertal has no direct traffic connection to the rest of Vorarlberg / It is accessible only via Oberstdorf, Germany, to the north / is an Austrian \"practical exclave\" or \"pene-exclave\"",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "K2",
+      "claim": "It can only be reached via one public road, from the German town of Oberstdorf, and has no connection to the rest of the Austrian road network, making it a functional enclave.",
+      "source_id": "wiki-kleinwalsertal",
+      "source_url": "https://en.wikipedia.org/wiki/Kleinwalsertal",
+      "published": "2026-12-04",
+      "excerpt": "Kleinwalsertal can only be reached via one public road, the Kleinwalsertalstraße (L201), from the German-Bavarian Oberstdorf / has no connection to the rest of the Austrian road network, making Kleinwalsertal a functional enclave",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "K3",
+      "claim": "From 1891 until 1995, Kleinwalsertal had a customs union with Germany, a free border, and used the German Mark as its currency.",
+      "source_id": "wiki-kleinwalsertal",
+      "source_url": "https://en.wikipedia.org/wiki/Kleinwalsertal",
+      "published": "2026-12-04",
+      "excerpt": "From 1891 until 1995, the Kleinwalsertal enjoyed a customs union with Germany, a free border, and used the German Mark as currency",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "K4",
+      "claim": "It still uses German postal codes alongside its Austrian ones, but the German telephone area code was discontinued in 2003, leaving only the Austrian one.",
+      "source_id": "wiki-kleinwalsertal",
+      "source_url": "https://en.wikipedia.org/wiki/Kleinwalsertal",
+      "published": "2026-12-04",
+      "excerpt": "The German postal codes (87567 Riezlern, 87568 Hirschegg, 87569 Mittelberg) were actually supposed to be abolished on December 31, 2006, but were retained after protests / The German telephone area code 08329, on the other hand, was discontinued on July 1, 2003 / only the Austrian area code 05517",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "K5",
+      "claim": "Its VAT rate is based on Germany's, not the rest of Austria's, and an estimated six billion euros of German black money has been hidden there.",
+      "source_id": "wiki-kleinwalsertal",
+      "source_url": "https://en.wikipedia.org/wiki/Kleinwalsertal",
+      "published": "2026-12-04",
+      "excerpt": "the applicable rate for full VAT is 19% (rest of Austria 20%) and is therefore based on the rate applicable in Germany / It is estimated that six billion euros of German black money was hidden in Kleinwalsertal",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "K6",
+      "claim": "Austrian police still cannot drive a German national arrested here out through Germany to face court; they are flown out by police helicopter instead.",
+      "source_id": "wiki-kleinwalsertal",
+      "source_url": "https://en.wikipedia.org/wiki/Kleinwalsertal",
+      "published": "2026-12-04",
+      "excerpt": "police in Austria are not allowed to bring German nationals arrested in Vorarlberg to court via Germany / They are flown out with the police helicopter Libelle of the Ministry of the Interior (BMI)",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "K7",
+      "claim": "Its rescue service is operated by the Bavarian Red Cross, a German organisation.",
+      "source_id": "wiki-kleinwalsertal",
+      "source_url": "https://en.wikipedia.org/wiki/Kleinwalsertal",
+      "published": "2026-12-04",
+      "excerpt": "The rescue service is operated by the Bavarian Red Cross, Oberallgäu district association",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    }
+  ],
+  "quality_report": {
+    "approved_by": "not reviewed by the engine critic",
+    "written_by": "written directly on the owner's instruction from fetched sources",
+    "independent_provider": false
+  }
+}
