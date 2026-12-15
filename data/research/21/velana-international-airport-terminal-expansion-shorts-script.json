@@ -1,0 +1,54 @@
+{
+  "channel_id": "21",
+  "topic_slug": "velana-international-airport-terminal-expansion",
+  "format": "shorts",
+  "hook": "A $1 billion project is transforming how 8 million passengers arrive at the Maldives every single year.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "A $1 billion project is transforming how 8 million passengers arrive at the Maldives every single year.",
+      "visual_cue": "Wide aerial shot of the airport construction on Hulhulé island.",
+      "text_overlay": {
+        "text": "$1 Billion Expansion"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "On Hulhulé island, Saudi Binladin Group and China Harbour Engineering Co. Ltd. manage this massive construction?",
+      "visual_cue": "Time-lapse footage of the construction site showing the main terminal structure rising.",
+      "b_roll": [
+        "Construction site of Velana International Airport",
+        "Aerial view of Hulhulé island"
+      ]
+    },
+    {
+      "id": "rehook",
+      "voiceover": "But this 78,000 square meter terminal handles over 90% of all international passenger traffic arriving.",
+      "visual_cue": "Close-up of the terminal exterior glass facade reflecting the ocean.",
+      "text_overlay": {
+        "text": "90% International Traffic"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "The terminal and its energy center earned LEED Gold Certification, the prestigious green building Oscar. Saudi Binladin Group built this $1 billion centerpiece to accommodate 8 million passengers every year.",
+      "visual_cue": "Interior shot showing the architectural detail of the terminal roof and natural lighting.",
+      "b_roll": [
+        "LEED Gold Certification plaque",
+        "Interior of the new Velana International Airport terminal"
+      ]
+    },
+    {
+      "id": "close",
+      "voiceover": "Velana International Airport now serves as the primary gateway for the entire island nation.",
+      "visual_cue": "Sunset shot of the completed terminal building from the runway.",
+      "text_overlay": {
+        "text": "$1 Billion Investment"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://fr.ccccltd.cn/xwzx/ywfb/202610/t20261027_228984.html",
+    "https://www.enr.com/articles/60860-1b-airport-expansion-centerpiece-of-maldives-infrastructure-buildout"
+  ]
+}
