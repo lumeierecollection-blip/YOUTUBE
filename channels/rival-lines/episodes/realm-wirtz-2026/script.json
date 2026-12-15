@@ -14,115 +14,608 @@
     "https://www.youtube.com/watch?v=VLT9l-6sF6w"
   ],
   "beats": [
-    { "id": "b00", "accent": [], "visual": { "type": "quote", "clip": "q_open" } },
     {
-      "id": "b01", "accent": ["team", "Player of the Month"],
+      "id": "b00",
+      "accent": [],
+      "visual": {
+        "type": "quote",
+        "clip": "q_open"
+      }
+    },
+    {
+      "id": "b01",
+      "accent": [
+        "team",
+        "Player of the Month"
+      ],
       "text": "In September, Jamie Carragher said Florian Wirtz could not be in the Liverpool team. On 11 December, Wirtz was named the Premier League Player of the Month.",
-      "visual": { "type": "seq", "parts": [
-        { "type": "circle", "img": "carragher2", "side": "left", "bigcap": { "text": "Can't be *in the team*", "pos": "right", "cue": "team" } },
-        { "type": "clip", "shots": ["mu_goal"], "from": "December", "tag": { "right": 120, "top": 90, "value": "POTM", "label": "November 2026", "cue": "Player" } }
-      ] }
+      "visual": {
+        "type": "seq",
+        "parts": [
+          {
+            "type": "circle",
+            "img": "carragher2",
+            "side": "left",
+            "bigcap": {
+              "text": "Can't be *in the team*",
+              "pos": "right",
+              "cue": "team"
+            }
+          },
+          {
+            "type": "clip",
+            "shots": [
+              "mu_goal",
+              "pal_cel",
+              "mu_cel3"
+            ],
+            "from": "December",
+            "tag": {
+              "right": 120,
+              "top": 90,
+              "value": "POTM",
+              "label": "November 2026",
+              "cue": "Player"
+            }
+          }
+        ]
+      }
     },
     {
-      "id": "b02", "accent": ["pundit", "managers"],
+      "id": "b02",
+      "accent": [
+        "pundit",
+        "managers"
+      ],
       "text": "So who was right? The pundit who wanted him dropped, or the two managers who kept telling everyone to judge him differently? You're watching Rival Lines, and let's get right into it.",
-      "visual": { "type": "trio", "sting": true, "cues": ["pundit", "managers", "judge"], "items": [
-        { "kicker": "CARRAGHER", "img": "carragher2", "value": "DROP HIM", "label": "Sky Sports" },
-        { "kicker": "KLOPP", "img": "klopp2", "value": "THE TEAM", "label": "Germany coach" },
-        { "kicker": "IRAOLA", "img": "iraola2", "value": "THE TEAM", "label": "Liverpool coach", "hot": true }
-      ] }
+      "visual": {
+        "type": "seq",
+        "parts": [
+          {
+            "type": "clip",
+            "shots": [
+              "carra_b",
+              "mu_iraola"
+            ]
+          },
+          {
+            "type": "trio",
+            "sting": true,
+            "from": "pundit",
+            "cues": [
+              "pundit",
+              "managers",
+              "judge"
+            ],
+            "items": [
+              {
+                "kicker": "CARRAGHER",
+                "img": "carragher2",
+                "value": "DROP HIM",
+                "label": "Sky Sports"
+              },
+              {
+                "kicker": "KLOPP",
+                "img": "klopp2",
+                "value": "THE TEAM",
+                "label": "Germany coach"
+              },
+              {
+                "kicker": "IRAOLA",
+                "img": "iraola2",
+                "value": "THE TEAM",
+                "label": "Liverpool coach",
+                "hot": true
+              }
+            ]
+          },
+          {
+            "type": "clip",
+            "shots": [
+              "mu_open",
+              "pal_open"
+            ],
+            "from": "watching"
+          }
+        ]
+      }
     },
     {
-      "id": "b03", "accent": ["116", "Leverkusen"],
+      "id": "b03",
+      "accent": [
+        "116",
+        "Leverkusen"
+      ],
       "text": "To understand how we got here, you need to understand the price. In 2025, Liverpool paid Bayer Leverkusen 116 million pounds for Florian Wirtz.",
-      "visual": { "type": "strip", "img": "wirtz3", "side": "right", "lines": ["£116M", "FROM LEVERKUSEN"], "cues": ["116", "Leverkusen"] }
+      "visual": {
+        "type": "seq",
+        "parts": [
+          {
+            "type": "clip",
+            "shots": [
+              "eve_mid",
+              "mu_run"
+            ]
+          },
+          {
+            "type": "strip",
+            "img": "wirtz3",
+            "side": "right",
+            "lines": [
+              "£116M",
+              "FROM LEVERKUSEN"
+            ],
+            "cues": [
+              "116",
+              "Leverkusen"
+            ],
+            "from": "2025"
+          }
+        ]
+      }
     },
     {
-      "id": "b04", "accent": ["55", "shoulders"],
+      "id": "b04",
+      "accent": [
+        "55",
+        "shoulders"
+      ],
       "text": "And for a long time, it did not work. In his first 55 matches for Liverpool, he scored 7 goals and made 9 assists. Steven Gerrard said that when he arrived, you could see the heavy transfer fee on his shoulders.",
-      "visual": { "type": "seq", "parts": [
-        { "type": "circle", "img": "wirtz2", "side": "left", "tag": { "value": "7 + 9", "label": "goals + assists, first 55 games", "cue": "55", "right": 150, "top": 150, "size": 100 } },
-        { "type": "clip", "shots": ["pc_a"], "from": "Gerrard", "bigcap": { "top": 590, "text": "“You could see the heavy transfer fee on his shoulders.”", "size": 52, "src": "Steven Gerrard, via BBC Sport", "cue": "heavy" } }
-      ] }
+      "visual": {
+        "type": "seq",
+        "parts": [
+          {
+            "type": "circle",
+            "img": "wirtz2",
+            "side": "left",
+            "tag": {
+              "value": "7 + 9",
+              "label": "goals + assists, first 55 games",
+              "cue": "55",
+              "right": 150,
+              "top": 150,
+              "size": 100
+            }
+          },
+          {
+            "type": "clip",
+            "shots": [
+              "city_play",
+              "pc_a"
+            ],
+            "from": "Gerrard",
+            "bigcap": {
+              "top": 590,
+              "text": "“You could see the heavy transfer fee on his shoulders.”",
+              "size": 52,
+              "src": "Steven Gerrard, via BBC Sport",
+              "cue": "heavy"
+            }
+          }
+        ]
+      }
     },
     {
-      "id": "b05", "accent": ["30 May", "4 June"],
+      "id": "b05",
+      "accent": [
+        "30 May",
+        "4 June"
+      ],
       "text": "Arne Slot was dismissed on 30 May 2026. On 4 June, Andoni Iraola signed a two-year contract as head coach.",
-      "visual": { "type": "seq", "parts": [
-        { "type": "circle", "img": "slot1", "side": "right", "tag": { "value": "30 MAY", "label": "Slot dismissed", "cue": "30", "left": 140, "top": 140, "size": 100 } },
-        { "type": "strip", "img": "iraola2", "side": "left", "lines": ["4 JUNE 2026", "TWO-YEAR CONTRACT"], "cues": ["June", "contract"], "from": "Andoni" }
-      ] }
+      "visual": {
+        "type": "seq",
+        "parts": [
+          {
+            "type": "circle",
+            "img": "slot1",
+            "side": "right",
+            "tag": {
+              "value": "30 MAY",
+              "label": "Slot dismissed",
+              "cue": "30",
+              "left": 140,
+              "top": 140,
+              "size": 100
+            }
+          },
+          {
+            "type": "clip",
+            "shots": [
+              "mu_iraola"
+            ],
+            "from": "Andoni",
+            "tag": {
+              "right": 120,
+              "top": 90,
+              "value": "4 JUNE",
+              "label": "Iraola, two-year contract",
+              "cue": "June"
+            }
+          }
+        ]
+      }
     },
     {
-      "id": "b06", "accent": ["judged", "team"],
+      "id": "b06",
+      "accent": [
+        "judged",
+        "team"
+      ],
       "text": "But the new season started the same way. In September, Iraola was asked about Wirtz. His answer: he should be judged like everybody. How does the team play when you are on the pitch?",
-      "visual": { "type": "circle", "img": "iraola2", "side": "left", "bigcap": { "text": "“How does the *team* play|when you are on the pitch?”", "pos": "right", "top": 470, "src": "Andoni Iraola, September 2026, via Yahoo Sports", "cue": "How" } }
+      "visual": {
+        "type": "seq",
+        "parts": [
+          {
+            "type": "clip",
+            "shots": [
+              "pal_corner",
+              "eve_play",
+              "mu_iraola@2"
+            ]
+          },
+          {
+            "type": "circle",
+            "img": "iraola2",
+            "side": "left",
+            "from": "How",
+            "bigcap": {
+              "text": "“How does the *team* play|when you are on the pitch?”",
+              "pos": "right",
+              "top": 470,
+              "src": "Andoni Iraola, September 2026, via Yahoo Sports",
+              "cue": "How"
+            }
+          }
+        ]
+      }
     },
     {
-      "id": "b07", "accent": ["special moments", "shines"],
+      "id": "b07",
+      "accent": [
+        "special moments",
+        "shines"
+      ],
       "text": "Jürgen Klopp, now the Germany coach, said the same thing. We have to move away from the idea that we need to see special moments from him. When the team works, then every player shines.",
-      "visual": { "type": "strip", "img": "klopp2", "side": "right", "lines": ["NO SPECIAL MOMENTS", "THE TEAM FIRST"], "cues": ["special", "works"] }
+      "visual": {
+        "type": "seq",
+        "parts": [
+          {
+            "type": "clip",
+            "shots": [
+              "pal_open@2",
+              "mu_open@2"
+            ]
+          },
+          {
+            "type": "strip",
+            "img": "klopp2",
+            "side": "right",
+            "lines": [
+              "NO SPECIAL MOMENTS",
+              "THE TEAM FIRST"
+            ],
+            "cues": [
+              "special",
+              "works"
+            ],
+            "from": "move"
+          }
+        ]
+      }
     },
     {
-      "id": "b08", "accent": ["nowhere near", "can't"],
+      "id": "b08",
+      "accent": [
+        "nowhere near",
+        "can't"
+      ],
       "text": "Carragher was not convinced. On Sky Sports, he said it was nowhere near enough. And if you were asking him, Wirtz could not be in the team.",
-      "visual": { "type": "clip", "shots": ["carra_a"], "bigcap": { "top": 590, "text": "“For me, he *can't be in the team*.”", "size": 56, "src": "Jamie Carragher, Sky Sports, 20 Sep 2026", "cue": "nowhere" } }
+      "visual": {
+        "type": "clip",
+        "shots": [
+          "carra_a",
+          "carra_b@2",
+          "carra_a@4"
+        ],
+        "bigcap": {
+          "top": 590,
+          "text": "“For me, he *can't be in the team*.”",
+          "size": 56,
+          "src": "Jamie Carragher, Sky Sports, 20 Sep 2026",
+          "cue": "nowhere"
+        }
+      }
     },
     {
-      "id": "b09", "accent": ["3-0", "defensively"],
+      "id": "b09",
+      "accent": [
+        "3-0",
+        "defensively"
+      ],
       "text": "Then came the 11th of October. Liverpool lost 3-0 at home to Manchester City. Afterwards, Carragher told Sky Sports: he's not giving you anything defensively.",
-      "visual": { "type": "clip", "shots": ["city_red", "city_cel"], "tag": { "right": 120, "top": 90, "value": "0-3", "label": "Man City, Anfield, 11 Oct", "cue": "lost" }, "bigcap": { "top": 620, "text": "“Not giving you *anything* defensively”", "cue": "defensively" } }
+      "visual": {
+        "type": "clip",
+        "shots": [
+          "city_play@2",
+          "city_mac",
+          "city_red",
+          "city_goal",
+          "city_cel"
+        ],
+        "tag": {
+          "right": 120,
+          "top": 90,
+          "value": "0-3",
+          "label": "Man City, Anfield, 11 Oct",
+          "cue": "lost"
+        },
+        "bigcap": {
+          "top": 620,
+          "text": "“Not giving you *anything* defensively”",
+          "cue": "defensively"
+        }
+      }
     },
     {
-      "id": "b10", "accent": ["October", "last 7"],
+      "id": "b10",
+      "accent": [
+        "October",
+        "last 7"
+      ],
       "text": "And this is where it turns. From the start of October, Wirtz scored 6 goals and made 5 assists in 15 games. In the 35 matches before his latest run, he had scored 4. Now it is 5 goals in his last 7.",
-      "visual": { "type": "seq", "parts": [
-        { "type": "clip", "shots": ["pal_play"], "tag": { "right": 120, "top": 90, "value": "6 + 5", "label": "since October, 15 games", "cue": "6" } },
-        { "type": "clip", "shots": ["pal_end"], "from": "Now", "bigcap": { "top": 620, "text": "*5* goals in his last *7*", "cue": "last" } }
-      ] }
+      "visual": {
+        "type": "seq",
+        "parts": [
+          {
+            "type": "clip",
+            "shots": [
+              "pal_play",
+              "pal_cel@2",
+              "pal_corner@2"
+            ],
+            "tag": {
+              "right": 120,
+              "top": 90,
+              "value": "6 + 5",
+              "label": "since October, 15 games",
+              "cue": "6"
+            }
+          },
+          {
+            "type": "clip",
+            "shots": [
+              "pal_isak",
+              "pal_end"
+            ],
+            "from": "Now",
+            "bigcap": {
+              "top": 620,
+              "text": "*5* goals in his last *7*",
+              "cue": "last"
+            }
+          }
+        ]
+      }
     },
     {
-      "id": "b11", "accent": ["10", "2015"],
+      "id": "b11",
+      "accent": [
+        "10",
+        "2015"
+      ],
       "text": "November was the month it came together. A goal and an assist at Crystal Palace. A goal and an assist against Manchester United, with 10 chances created in open play, the most by anyone in the Premier League since David Silva in 2015. And an assist in the Merseyside derby.",
-      "visual": { "type": "seq", "parts": [
-        { "type": "clip", "shots": ["mu_goal@1", "mu_end"], "from": "United", "tag": { "right": 120, "top": 90, "value": "10", "label": "chances created, open play", "cue": "10" } },
-        { "type": "clip", "shots": ["eve_goal"], "from": "Merseyside" }
-      ] }
+      "visual": {
+        "type": "seq",
+        "parts": [
+          {
+            "type": "clip",
+            "shots": [
+              "pal_isak@2",
+              "pal_end@3"
+            ]
+          },
+          {
+            "type": "clip",
+            "shots": [
+              "mu_free",
+              "mu_goal@1",
+              "mu_cel3@2",
+              "mu_run@1"
+            ],
+            "from": "United",
+            "tag": {
+              "right": 120,
+              "top": 90,
+              "value": "10",
+              "label": "chances created, open play",
+              "cue": "10"
+            }
+          },
+          {
+            "type": "clip",
+            "shots": [
+              "eve_goal",
+              "eve_play@2"
+            ],
+            "from": "Merseyside"
+          }
+        ]
+      }
     },
     {
-      "id": "b12", "accent": ["2 goals", "first"],
+      "id": "b12",
+      "accent": [
+        "2 goals",
+        "first"
+      ],
       "text": "2 goals and 3 assists in 4 league games, more goal involvements than anyone else in the league. And his first Premier League Player of the Month award.",
-      "visual": { "type": "trio", "cues": ["goals", "assists", "first"], "items": [
-        { "kicker": "GOALS", "img": "wirtz3", "value": "2", "label": "November" },
-        { "kicker": "ASSISTS", "img": "wirtz2", "value": "3", "label": "4 league games" },
-        { "kicker": "AWARD", "img": "wirtz3", "value": "POTM", "label": "his first", "hot": true }
-      ] }
+      "visual": {
+        "type": "seq",
+        "parts": [
+          {
+            "type": "trio",
+            "cues": [
+              "goals",
+              "assists",
+              "first"
+            ],
+            "items": [
+              {
+                "kicker": "GOALS",
+                "img": "wirtz3",
+                "value": "2",
+                "label": "November"
+              },
+              {
+                "kicker": "ASSISTS",
+                "img": "wirtz2",
+                "value": "3",
+                "label": "4 league games"
+              },
+              {
+                "kicker": "AWARD",
+                "img": "wirtz3",
+                "value": "POTM",
+                "label": "his first",
+                "hot": true
+              }
+            ]
+          },
+          {
+            "type": "clip",
+            "shots": [
+              "mu_end",
+              "eve_wirtz@2"
+            ],
+            "from": "Player"
+          }
+        ]
+      }
     },
     {
-      "id": "b13", "accent": ["own head", "two years"],
+      "id": "b13",
+      "accent": [
+        "own head",
+        "two years"
+      ],
       "text": "So what changed? Here is Wirtz himself, on 24 November. It's mainly a thing that goes on in my own head. It's not about the people who talk about me. And on Iraola: he is bringing me back to the place where I was maybe two years ago.",
-      "visual": { "type": "clip", "shots": ["pc_a@2", "pc_b"], "bigcap": { "top": 590, "text": "“It's not about the people|who *talk about me*.”", "size": 56, "src": "Florian Wirtz, press conference, 24 Nov 2026", "cue": "mainly" } }
+      "visual": {
+        "type": "clip",
+        "shots": [
+          "pc_a@2",
+          "pc_c",
+          "pc_b",
+          "pc_d",
+          "pc_b@3"
+        ],
+        "bigcap": {
+          "top": 590,
+          "text": "“It's not about the people|who *talk about me*.”",
+          "size": 56,
+          "src": "Florian Wirtz, press conference, 24 Nov 2026",
+          "cue": "mainly"
+        }
+      }
     },
     {
-      "id": "b14", "accent": ["Chelsea", "55"],
+      "id": "b14",
+      "accent": [
+        "Chelsea",
+        "55"
+      ],
       "text": "But one month is not a career. On 5 December, Liverpool lost 3-0 at Chelsea. And 7 goals and 9 assists from his first 55 games is still the number that follows him.",
-      "visual": { "type": "clip", "shots": ["che_play", "che_cel"], "tag": { "right": 120, "top": 90, "value": "0-3", "label": "Chelsea, 5 Dec", "cue": "lost" } }
+      "visual": {
+        "type": "clip",
+        "shots": [
+          "che_corner",
+          "che_card",
+          "che_play",
+          "che_cel"
+        ],
+        "tag": {
+          "right": 120,
+          "top": 90,
+          "value": "0-3",
+          "label": "Chelsea, 5 Dec",
+          "cue": "lost"
+        }
+      }
     },
     {
-      "id": "b15", "accent": ["player", "team"],
+      "id": "b15",
+      "accent": [
+        "player",
+        "team"
+      ],
       "text": "Carragher judged the player. Klopp and Iraola asked everyone to judge the team. In November, the player came good as well.",
-      "visual": { "type": "seq", "parts": [
-        { "type": "circle", "imgs": ["carragher2", "klopp2"], "bigcap": { "text": "The *player*|or the *team*?", "pos": "center", "top": 820, "size": 80, "cue": "judged" } },
-        { "type": "clip", "shots": ["eve_wirtz"], "from": "November" }
-      ] }
+      "visual": {
+        "type": "seq",
+        "parts": [
+          {
+            "type": "circle",
+            "imgs": [
+              "carragher2",
+              "klopp2"
+            ],
+            "bigcap": {
+              "text": "The *player*|or the *team*?",
+              "pos": "center",
+              "top": 820,
+              "size": 80,
+              "cue": "judged"
+            }
+          },
+          {
+            "type": "clip",
+            "shots": [
+              "eve_wirtz",
+              "mu_end@2"
+            ],
+            "from": "November"
+          }
+        ]
+      }
     },
     {
-      "id": "b16", "accent": ["Carragher", "Klopp"],
+      "id": "b16",
+      "accent": [
+        "Carragher",
+        "Klopp"
+      ],
       "text": "So who was right about Florian Wirtz? Carragher, or Klopp? Let me know in the comments, and subscribe to Rival Lines.",
-      "visual": { "type": "seq", "parts": [
-        { "type": "clip", "shots": ["eve_head"], "bigcap": { "top": 620, "text": "Who was *right*?", "size": 80, "cue": "right" } },
-        { "type": "circle", "imgs": ["carragher2", "klopp2"], "from": "Carragher", "bigcap": { "text": "Carragher *or* Klopp?", "pos": "center", "top": 820, "size": 90, "cue": "Klopp" } }
-      ] }
+      "visual": {
+        "type": "seq",
+        "parts": [
+          {
+            "type": "clip",
+            "shots": [
+              "eve_head",
+              "eve_mid@2"
+            ],
+            "bigcap": {
+              "top": 620,
+              "text": "Who was *right*?",
+              "size": 80,
+              "cue": "right"
+            }
+          },
+          {
+            "type": "circle",
+            "imgs": [
+              "carragher2",
+              "klopp2"
+            ],
+            "from": "Carragher",
+            "bigcap": {
+              "text": "Carragher *or* Klopp?",
+              "pos": "center",
+              "top": 820,
+              "size": 90,
+              "cue": "Klopp"
+            }
+          }
+        ]
+      }
     }
   ]
 }
