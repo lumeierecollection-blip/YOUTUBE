@@ -382,26 +382,30 @@ const collectImgs = (v: any, out = new Set<string>()): Set<string> => {
   return out;
 };
 
+// Captions as in The Football Realm's most-watched video (muoxrPZzgcA, frames 1264-1307 read with HyperFrames measure frames):
+// mixed-case white bold, centred low, built up word by word within a phrase ("a" -> "a really," -> "a really, really great place"),
+// cleared at the next phrase. A phrase ends at . ? ! or after about 8 words (two lines at this size).
 const Captions: React.FC<{ scene: any }> = ({ scene }) => {
   const { theme } = useCtx(); const t = useT();
   const words: any[] = scene.words || [];
-  const acc = new Set((scene.accent || []).map((a: string) => norm(a)));
   if (!words.length) return null;
   const chunks: any[][] = [];
   let cur: any[] = [];
   for (const w of words) {
     cur.push(w);
-    if (cur.length >= 5 || /[.?!]$/.test(w.w)) { chunks.push(cur); cur = []; }
-    else if (/[,;:]$/.test(w.w) && cur.length >= 3) { chunks.push(cur); cur = []; }
+    if (cur.length >= 8 || /[.?!]$/.test(w.w)) { chunks.push(cur); cur = []; }
+    else if (/[,;:]$/.test(w.w) && cur.length >= 5) { chunks.push(cur); cur = []; }
   }
   if (cur.length) chunks.push(cur);
   const tt = t - (scene.speechStart - scene.t0);
-  if (tt < -0.2) return null;
+  if (tt < -0.05) return null;
   let active = chunks[0];
-  for (const ch of chunks) if (tt >= ch[0].t0 - 0.05) active = ch;
+  for (const ch of chunks) if (tt >= ch[0].t0 - 0.03) active = ch;
+  const shown = active.filter((w: any) => tt >= w.t0 - 0.03);
+  if (!shown.length) return null;
   return (
-    <div style={{ position: "absolute", left: 200, right: 200, bottom: 48, textAlign: "center", fontFamily: sans, fontWeight: 900, fontSize: 36, letterSpacing: 1.5, textTransform: "uppercase", color: theme.white, textShadow: `0 2px 0 ${shade(theme.black, 80)}, 0 0 14px ${shade(theme.black, 70)}` }}>
-      {active.map((w: any, i: number) => <span key={i} style={{ color: acc.has(norm(w.w)) ? theme.circle : theme.white }}>{w.w}{i < active.length - 1 ? " " : ""}</span>)}
+    <div style={{ position: "absolute", left: 260, right: 260, bottom: 96, textAlign: "center", fontFamily: sans, fontWeight: 800, fontSize: 54, lineHeight: 1.12, color: theme.white, textShadow: `0 2px 2px ${shade(theme.black, 85)}, 0 0 16px ${shade(theme.black, 75)}` }}>
+      {shown.map((w: any) => w.w).join(" ")}
     </div>
   );
 };
