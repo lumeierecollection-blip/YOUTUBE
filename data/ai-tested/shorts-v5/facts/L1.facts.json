@@ -1,0 +1,81 @@
+{
+ "id": "L1",
+ "note": "Long-form in the InsiderForce lane ('5 Free GitHub Tools That Replace Expensive Paid Software'; REFERENCE-TOPICS-2026-12-14.md). Every fact is from each project's own README and GitHub API record, fetched 2026-12-14/15 and stored in this repo. We installed and used reanimate, earshot, lumina-sfx and HyperFrames' measuring tools while making our own videos; the video still says only what each project says it does.",
+ "sources": [
+  {
+   "url": "https://github.com/LuminaBench/lumina-sfx",
+   "fetched": true,
+   "note": "data/ai-tested/tests/raw/lumina-sfx-README.md, lumina-sfx-repo.json"
+  },
+  {
+   "url": "https://github.com/NiazMorshed2007/reanimate",
+   "fetched": true,
+   "note": "data/ai-tested/tests/raw/reanimate-README.md, reanimate-repo.json"
+  },
+  {
+   "url": "https://github.com/Leonxlnx/earshot",
+   "fetched": true,
+   "note": "data/ai-tested/tests/raw/earshot-README.md, earshot-repo.json"
+  },
+  {
+   "url": "https://github.com/yetone/magpie",
+   "fetched": true,
+   "note": "data/ai-tested/tests/raw/magpie-README-2026-12-14.md, magpie-repo-2026-12-14.json"
+  },
+  {
+   "url": "https://github.com/heygen-com/hyperframes",
+   "fetched": true,
+   "note": "data/ai-tested/tests/raw/hyperframes-README.md, hyperframes-repo.json"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "claim": "lumina-sfx is an offline sound studio for coding agents; an agent can shape and layer 2,882 sound effects and export a WAV.",
+   "verbatim_support": "An offline sound studio for coding agents ... Your agent can shape and layer 2,882 editable effects, export a WAV",
+   "url": "data/ai-tested/tests/raw/lumina-sfx-README.md"
+  },
+  {
+   "id": "f2",
+   "claim": "lumina-sfx sounds can be shipped in videos and games royalty-free with no credit required.",
+   "verbatim_support": "Render, modify and ship the sounds in personal and commercial games, apps, videos and demos, royalty-free, with no audio credit required.",
+   "url": "data/ai-tested/tests/raw/lumina-sfx-README.md"
+  },
+  {
+   "id": "f3",
+   "claim": "reanimate works from a live site, a screen recording or a gif; records the original, rebuilds it in your code, records the copy and compares until the numbers match.",
+   "verbatim_support": "works from a live site, a screen recording, an mp4, a gif or a Lottie file ... reanimate records the original, rebuilds it in your code, then records the copy the same way and compares the two ... keeps going until the numbers match.",
+   "url": "data/ai-tested/tests/raw/reanimate-README.md"
+  },
+  {
+   "id": "f4",
+   "claim": "reanimate is MIT licensed with nearly four thousand stars.",
+   "verbatim_support": "license MIT; stargazers_count 3930",
+   "url": "data/ai-tested/tests/raw/reanimate-repo.json"
+  },
+  {
+   "id": "f5",
+   "claim": "earshot: ask in plain words and it renders the sound in code, CPU only; it also listens to any sound file and describes it in words.",
+   "verbatim_support": "ask in plain words and earshot renders the sound in code. CPU-only ... earshot also listens to any sound file and describes it in words and numbers.",
+   "url": "data/ai-tested/tests/raw/earshot-README.md"
+  },
+  {
+   "id": "f6",
+   "claim": "earshot has over seven thousand stars.",
+   "verbatim_support": "stargazers_count 7221",
+   "url": "data/ai-tested/tests/raw/earshot-repo.json"
+  },
+  {
+   "id": "f7",
+   "claim": "magpie pools AI plans so Claude Code runs on a ChatGPT plan and Codex on a Claude plan; when one runs out the next takes over; about 48 thousand stars.",
+   "verbatim_support": "Claude Code on your ChatGPT Pro. Codex on your Claude Max. ... when one runs out, the next takes over. stargazers_count 48546",
+   "url": "data/ai-tested/tests/raw/magpie-README-2026-12-14.md"
+  },
+  {
+   "id": "f8",
+   "claim": "HyperFrames from HeyGen renders HTML to MP4 deterministically; captions, charts, map animations; one command installs the skills; works with Codex and Cursor; over 100 thousand stars.",
+   "verbatim_support": "Write HTML. Render video. ... deterministic MP4 videos ... kinetic captions ... chart races, and map animations ... npx skills add heygen-com/hyperframes ... stargazers_count 105395",
+   "url": "data/ai-tested/tests/raw/hyperframes-README.md"
+  }
+ ]
+}

@@ -4,7 +4,7 @@ name: IF-style Short (single video)
 # feature branch, so a push to this branch touching the IF files runs it.
 on:
   push:
-    branches: [render/short-26-rewrite, claude/ait-pushback-shorts, claude/ait-magpie, claude/ait-hyperframes]
+    branches: [render/short-26-rewrite, claude/ait-pushback-shorts, claude/ait-magpie, claude/ait-hyperframes, claude/ait-long-tools]
     paths:
       - '.github/workflows/if-short.yml'
       - 'data/ai-tested/shorts-v5/if/**'
@@ -28,7 +28,7 @@ jobs:
         shell: bash
     env:
       V5: data/ai-tested/shorts-v5
-      IF_IDS: ${{ github.ref_name == 'claude/ait-hyperframes' && '53' || github.ref_name == 'claude/ait-magpie' && '52' || (github.ref_name == 'claude/ait-pushback-shorts' && '50 51' || '43') }}
+      IF_IDS: ${{ github.ref_name == 'claude/ait-long-tools' && 'L1' || github.ref_name == 'claude/ait-hyperframes' && '53' || github.ref_name == 'claude/ait-magpie' && '52' || (github.ref_name == 'claude/ait-pushback-shorts' && '50 51' || '43') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -47,6 +47,18 @@ jobs:
           set -euo pipefail
           npm install
           npx remotion browser ensure
+
+      - name: Narration when it is not committed (edge-tts, en-US-AndrewNeural; long-forms L* at +6 %, Shorts at the locked +12 %)
+        working-directory: ${{ env.V5 }}
+        run: |
+          set -euo pipefail
+          for id in $IF_IDS; do
+            if [ ! -f if/audio/$id.mp3 ]; then
+              pip install -q edge-tts
+              case $id in L*) R="+6%";; *) R="+12%";; esac
+              TTS_RATE="$R" python tts-words.py en-US-AndrewNeural if/$id.txt if/audio/$id.mp3 if/audio/$id.vtt
+            fi
+          done
 
       - name: Render
         working-directory: ${{ env.V5 }}

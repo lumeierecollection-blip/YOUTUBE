@@ -64,5 +64,5 @@ planScenes.forEach((sc, k) => {
   const t = Math.min(dur - 0.1, Math.min(sc.t1, dur) - 0.25);
   execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-ss", t.toFixed(2), "-i", outFile, "-frames:v", "1", path.join(stillDir, `s${String(k + 1).padStart(2, "0")}_${t.toFixed(1)}s.png`)]);
 });
-execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-framerate", "1", "-pattern_type", "glob", "-i", path.join(stillDir, "s*.png"), "-vf", "scale=270:480,tile=8x2:padding=6:color=white", "-frames:v", "1", path.join(outDir, `contact${ID0}.png`)]);
+execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-framerate", "1", "-pattern_type", "glob", "-i", path.join(stillDir, "s*.png"), "-vf", ID0.startsWith("L") ? "scale=480:270,tile=6x3:padding=6:color=white" : "scale=270:480,tile=8x2:padding=6:color=white", "-frames:v", "1", path.join(outDir, `contact${ID0}.png`)]);
 console.log("done", outFile);

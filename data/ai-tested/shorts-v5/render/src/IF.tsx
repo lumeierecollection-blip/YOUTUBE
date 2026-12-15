@@ -250,12 +250,14 @@ const SceneView: React.FC<{ scene: Scene; time: number }> = ({ scene, time }) =>
 
 export const IFShort: React.FC<IFProps> = ({ plan, audioSrc }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
   const time = frame / fps;
   const scene = plan.scenes.find((s) => time >= s.t0 && time < s.t1) ?? plan.scenes[plan.scenes.length - 1];
+  // portrait (Shorts): the 608x1080 canvas scaled to fill 1080x1920; landscape (long-forms): scaled to the frame height, centred
+  const sc = height > width ? width / W : height / H, left = (width - W * sc) / 2;
   return (
     <AbsoluteFill style={{ background: BG, fontFamily }}>
-      <div style={{ width: W, height: H, transform: `scale(${1080 / W})`, transformOrigin: "0 0", position: "relative", overflow: "hidden" }}>
+      <div style={{ position: "absolute", left, width: W, height: H, transform: `scale(${sc})`, transformOrigin: "0 0", overflow: "hidden" }}>
         <div style={{ position: "absolute", left: 0, width: W, top: 927 - 24, textAlign: "center", fontSize: 40, fontWeight: 800, letterSpacing: "-0.03em", color: "#cacaca", textShadow: "0 1px 0 rgba(255,255,255,0.9)" }}>{plan.watermark}</div>
         <SceneView scene={scene} time={time} />
       </div>
