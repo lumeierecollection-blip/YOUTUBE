@@ -62,11 +62,11 @@ function Tag({ text, from, to }) {
 function Stat({ stat, from, to, pop }) {
   const f = useCurrentFrame(), a = pop ? Math.min(interpolate(f, [from, from + 1], [0, 1], clampOpt), interpolate(f, [to - 6, to], [1, 0], clampOpt)) : Math.min(interpolate(f, [from, from + 10], [0, 1], clampOpt), interpolate(f, [to - 8, to], [1, 0], clampOpt));
   if (a <= 0) return null;
-  // pop: the RealLifeLore entrance (scale from nothing over 3 frames, small overshoot, settled by frame 5)
+  // pop: the RealLifeLore entrance (scale from nothing over 3 frames, small overshoot, settled by frame 5); placed under the top band so it never covers the caption
   const sc = pop ? interpolate(f, [from, from + 3, from + 5], [0, 1.06, 1], clampOpt) : 1;
   const grow = interpolate(f, [from + 6, from + 40], [0, 1], clampOpt);
   return (
-    <div style={{ position: "absolute", left: 60, top: 1010, width: 960, opacity: a, transform: `scale(${sc})`, background: "rgba(10,12,16,0.9)", borderRadius: 4, padding: "22px 30px 20px", fontFamily: COND, color: "#fff" }}>
+    <div style={{ position: "absolute", left: 60, top: pop ? 230 : 1010, width: 960, opacity: a, transform: `scale(${sc})`, background: "rgba(10,12,16,0.9)", borderRadius: 4, padding: "22px 30px 20px", fontFamily: COND, color: "#fff" }}>
       {stat.rows.map((r, i) => (
         <div key={i} style={{ marginBottom: i < stat.rows.length - 1 ? 18 : 0 }}>
           <div style={{ display: "flex", alignItems: "baseline", gap: 18 }}>
