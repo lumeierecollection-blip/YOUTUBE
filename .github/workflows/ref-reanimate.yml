@@ -1,0 +1,103 @@
+name: ref-reanimate
+
+# Reference motion study with reanimate (github.com/NiazMorshed2007/reanimate, MIT; installed in .claude/skills/reanimate).
+# Owner 2026-12-15: look back at Moon (The Last Clause) and RealLifeLore (Hidden Past) before redoing both channels.
+#
+# Per video in reverse-engineering/reanimate/request.json: the cold open (0-8 s) and N 3-second windows centred on hard
+# cuts spread through the runtime, extracted at 25 fps with reanimate's frames.ts, laid out with sheet.ts filmstrip, and
+# an activity curve per window (compare.ts run reference-against-itself: it prints how much changes frame to frame, which
+# shows entrance timing and easing shape; the mismatch numbers of that self-compare are meaningless and are not kept).
+#
+# Media: YouTube blocks runner downloads (run 47919823080). A video comes from the draft release "ref-media"
+# (asset <id>.mp4) or, failing that, yt-dlp with the YT_COOKIES secret. With neither it is reported MISSING.
+# The video itself is never committed. Filmstrips (downscaled JPEG) and numbers are committed, as rl-ref-watch does,
+# because this cloud session cannot download workflow artifacts; they are study material, never footage for our videos.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["reverse-engineering/reanimate/request.json"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { ids: "${{ steps.p.outputs.ids }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: echo "ids=$(jq -c '[.videos[].id]' reverse-engineering/reanimate/request.json)" >> "$GITHUB_OUTPUT"
+  study:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix: { id: "${{ fromJson(needs.plan.outputs.ids) }}" }
+    env: { GH_TOKEN: "${{ github.token }}", VID: "${{ matrix.id }}", YT_COOKIES: "${{ secrets.YT_COOKIES }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: for t in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg jq && break; sleep 15; done
+      - name: reanimate setup
+        run: |
+          cd .claude/skills/reanimate/scripts && bun install --silent
+          bunx playwright install --with-deps chromium chromium-headless-shell >/dev/null
+          bash setup.sh
+      - name: Get the video
+        id: get
+        run: |
+          mkdir -p /tmp/v
+          if gh release download ref-media -p "$VID.mp4" -D /tmp/v -R "$GITHUB_REPOSITORY" 2>/dev/null; then echo "src=release" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ -n "$YT_COOKIES" ]; then
+            pip install -q yt-dlp; printf '%s' "$YT_COOKIES" > /tmp/cookies.txt
+            yt-dlp -q --no-warnings --cookies /tmp/cookies.txt -f "bv*[height<=720]+ba/b[height<=720]" --merge-output-format mp4 -o "/tmp/v/$VID.mp4" "https://www.youtube.com/watch?v=$VID" && { rm -f /tmp/cookies.txt; echo "src=yt-dlp" >> "$GITHUB_OUTPUT"; exit 0; }
+            rm -f /tmp/cookies.txt
+          fi
+          echo "MISSING $VID: not in draft release ref-media and no working YT_COOKIES"; echo "src=missing" >> "$GITHUB_OUTPUT"
+      - name: Study it with reanimate
+        if: steps.get.outputs.src != 'missing'
+        run: |
+          R=.claude/skills/reanimate/scripts; F=/tmp/v/$VID.mp4; D=reverse-engineering/reanimate/$VID; W=/tmp/w; mkdir -p $D $W
+          N=$(jq -r .windows_per_video reverse-engineering/reanimate/request.json)
+          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $F)
+          ffmpeg -hide_banner -i $F -vf "select='gt(scene,0.30)',showinfo" -an -f null - 2>&1 | grep -o 'pts_time:[0-9.]*' | cut -d: -f2 > $D/cuts.txt || true
+          # windows: cold open, then N cuts chosen evenly across the runtime (skip the first 8 s)
+          echo "open 0 8" > /tmp/win.txt
+          awk -v n=$N -v dur=$DUR '$1>10 {c[++k]=$1} END {for(i=1;i<=n && k>0;i++){t=c[int((i-0.5)*k/n)+1]; if(t!=""&&t!=last){printf "w%02d %.2f %.2f\n",i,(t-1.5<0?0:t-1.5),(t+1.5>dur?dur:t+1.5); last=t}}}' $D/cuts.txt >> /tmp/win.txt
+          cp /tmp/win.txt $D/windows.txt
+          while read name s e; do
+            bun $R/frames.ts --in $F --out $W/$name --fps 25 --start $s --end $e --width 480 >/dev/null
+            bun $R/sheet.ts filmstrip --frames $W/$name --out $W/$name-sheets --cols 8 --per-sheet 48 --width 220 --every 2 >/dev/null
+            i=0; for p in $W/$name-sheets/*.png; do ffmpeg -v error -y -i $p -q:v 5 $D/$name-$i.jpg; i=$((i+1)); done
+            bun $R/compare.ts --ref $W/$name --clone $W/$name --out $W/$name-act --no-diffs --fps 25 >/dev/null || true
+            { echo "# $VID $name ($s-$e s): activity curve (reference against itself; only the curve is meaningful)"; sed -n '/^```/,/^```/p' $W/$name-act/report.md; } > $D/$name-activity.md
+          done < /tmp/win.txt
+          python3 - "$D" "$DUR" "${{ steps.get.outputs.src }}" <<'PY'
+          import sys, statistics as st
+          d, dur, src = sys.argv[1], float(sys.argv[2]), sys.argv[3]
+          c = [float(x) for x in open(f"{d}/cuts.txt") if x.strip()]; b = [0.0] + c + [dur]; s = [b[i+1]-b[i] for i in range(len(b)-1)]
+          w = [l.split() for l in open(f"{d}/windows.txt")]
+          open(f"{d}/SUMMARY.md", "w").write("\n".join([f"# {d.split('/')[-1]}", "", f"Source: {src}. Duration {dur/60:.1f} min.",
+            f"Hard cuts (ffmpeg scene > 0.30; dissolves are missed): {len(c)} ({len(c)/(dur/60):.1f}/min), median shot {st.median(s):.1f} s, longest hold {max(s):.1f} s.",
+            "", "Windows studied at 25 fps (filmstrips show every 2nd frame, so 0.08 s apart):", ""] + [f"- {n}: {a}-{e} s -> {n}-*.jpg, {n}-activity.md" for n, a, e in w]
+            + ["", "Not watched or listened to by a person. The motion spec is written from these filmstrips by the agent, with the frames named."]) + "\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: steps.get.outputs.src != 'missing'
+        with: { name: "reanimate-${{ matrix.id }}", path: "reverse-engineering/reanimate/${{ matrix.id }}" }
+  commit:
+    needs: study
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: /tmp/r }
+      - run: |
+          for d in /tmp/r/reanimate-*; do [ -d "$d" ] || continue; v=${d##*/reanimate-}; mkdir -p reverse-engineering/reanimate/$v; cp -r $d/* reverse-engineering/reanimate/$v/; done
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reverse-engineering/reanimate; git diff --cached --quiet && { echo "nothing studied (all videos missing?)"; exit 0; }
+          git commit -m "ref-reanimate: reference motion study (run ${GITHUB_RUN_ID})"
+          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break || sleep 5; done

@@ -1,0 +1,18 @@
+{
+  "_why": "Owner 2026-12-15: look back at the reference channels with reanimate before redoing The Last Clause (Moon) and Hidden Past (RealLifeLore). Video IDs from docs/moon-study/REFERENCE-VIDEO-INDEX.md and docs/channel-studies/dossiers/hidden-past.md.",
+  "_media": "YouTube blocks GitHub runner downloads. Each video is taken from the draft release 'ref-media' (asset <id>.mp4) if present, else downloaded with yt-dlp using the YT_COOKIES secret if that is set. A video with neither is reported as missing, not skipped silently.",
+  "_windows": "Per video: the cold open 0-8 s at 25 fps, plus N 3-second windows at 25 fps centred on hard cuts spread evenly through the runtime (where the motion of entrances, exits and transitions lives).",
+  "windows_per_video": 12,
+  "videos": [
+    { "channel": "the-last-clause", "ref": "Moon", "id": "GAIcet1mQwg", "title": "BlackRock: The Most Evil Business In The World" },
+    { "channel": "the-last-clause", "ref": "Moon", "id": "uvNkdAggUGU", "title": "Discord: The Most Evil Business In The World" },
+    { "channel": "the-last-clause", "ref": "Moon", "id": "qJqqw1S8nHI", "title": "Dubai Is Everything Wrong With Society" },
+    { "channel": "the-last-clause", "ref": "Moon", "id": "YKGGUexEhUw", "title": "South Africa Is a Warning To The World" },
+    { "channel": "the-last-clause", "ref": "Moon", "id": "1exiUZncNnA", "title": "How Instagram Changed Society Forever" },
+    { "channel": "hidden-past", "ref": "RealLifeLore", "id": "WiRLNEl-4bk", "title": "Nepal flood" },
+    { "channel": "hidden-past", "ref": "RealLifeLore", "id": "U_UoAZrOTNU", "title": "Saudi Arabia" },
+    { "channel": "hidden-past", "ref": "RealLifeLore", "id": "FA-oEtccS_k", "title": "Russia / Europe" },
+    { "channel": "hidden-past", "ref": "RealLifeLore", "id": "R60ZGwd3n9E", "title": "US / Canada" },
+    { "channel": "hidden-past", "ref": "RealLifeLore", "id": "3IVbe0xrRt8", "title": "Pacific NW coast" }
+  ]
+}
