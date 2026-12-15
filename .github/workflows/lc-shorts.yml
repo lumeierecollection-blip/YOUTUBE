@@ -1,6 +1,6 @@
 name: lc-shorts
 
-# Last Clause Shorts cut from the finished Ticketmaster long-form (render run in request.json, artifact "episode"), so every line
+# Shorts cut from a finished long-form (render run and artifact pattern in request.json; Last Clause and Rival Lines), so every line
 # is a line the long-form already passed its fact gates with. For each Short: the cut points are found by speech recognition on
 # the long-form's own soundtrack (faster-whisper word times, matched to the first and last words of the chosen script lines),
 # the picture is reframed to 9:16 (the long-form sharp in the middle over a blurred, darkened fill of itself), the title sits on
@@ -26,7 +26,8 @@ jobs:
       - name: Fetch the long-form
         run: |
           RUN=$(python -c "import json;print(json.load(open('reverse-engineering/lc-shorts/request.json'))['run'])")
-          gh run download $RUN -n episode -D /tmp/ep -R "$GITHUB_REPOSITORY"
+          ART=$(python -c "import json;print(json.load(open('reverse-engineering/lc-shorts/request.json')).get('artifact','episode'))")
+          gh run download $RUN -p "$ART" -D /tmp/ep -R "$GITHUB_REPOSITORY"
           F=$(find /tmp/ep -name "*.mp4" -size +5M | head -1); echo "LF=$F" >> $GITHUB_ENV; ffprobe -v error -show_entries format=duration:stream=width,height -of compact "$F"
       - name: Cut, reframe, caption
         run: |
