@@ -1,0 +1,162 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-49477991315-1",
+  "topic": "Campione d'Italia: the Italian town surrounded by Switzerland",
+  "format": "short",
+  "sentences": [
+    {
+      "text": "This town is in Italy, and it is less than a kilometre from the rest of Italy, but the road there runs more than fourteen kilometres through Switzerland.",
+      "scene": 0,
+      "claim_ids": [
+        "C2"
+      ]
+    },
+    {
+      "text": "It is completely surrounded by Switzerland.",
+      "scene": 1,
+      "claim_ids": [
+        "C1"
+      ]
+    },
+    {
+      "text": "In 1848 it asked to join Switzerland, and was refused.",
+      "scene": 2,
+      "claim_ids": [
+        "C3"
+      ]
+    },
+    {
+      "text": "Mussolini added d'Italia to its name.",
+      "scene": 3,
+      "claim_ids": [
+        "C4"
+      ]
+    },
+    {
+      "text": "Even so, salaries here are paid in Swiss francs.",
+      "scene": 4,
+      "claim_ids": [
+        "C5"
+      ]
+    },
+    {
+      "text": "Its phones use Switzerland's code, except the town hall.",
+      "scene": 5,
+      "claim_ids": [
+        "C6"
+      ]
+    },
+    {
+      "text": "Its firefighters and ambulances are Swiss, but its police are the Italian Carabinieri.",
+      "scene": 6,
+      "claim_ids": [
+        "C7"
+      ]
+    },
+    {
+      "text": "So which country is it really in?",
+      "scene": 7,
+      "claim_ids": [],
+      "allow_no_claim": true,
+      "editorial": "question to the viewer, not a factual claim"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "wiki-campione",
+      "url": "https://en.wikipedia.org/wiki/Campione_d%27Italia",
+      "published": "2026-12-04"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "C1",
+      "claim": "Campione d'Italia is an Italian enclave surrounded by the Swiss canton of Ticino.",
+      "source_id": "wiki-campione",
+      "source_url": "https://en.wikipedia.org/wiki/Campione_d%27Italia",
+      "published": "2026-12-04",
+      "excerpt": "it is an enclave surrounded by the Swiss canton of Ticino",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "C2",
+      "claim": "At its closest it is less than one kilometre from the rest of Italy, but the road to the nearest Italian town, Lanzo d'Intelvi, runs through the Swiss village of Bissone for over 14 km.",
+      "source_id": "wiki-campione",
+      "source_url": "https://en.wikipedia.org/wiki/Campione_d%27Italia",
+      "published": "2026-12-04",
+      "excerpt": "At its closest, the enclave is less than one kilometre (0.6 mi) from the rest of Italy / requires a journey by road through the Swiss village of Bissone of over 14 km (9 mi) to reach the nearest Italian town, Lanzo d'Intelvi",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "C3",
+      "claim": "In 1848 Campione petitioned Switzerland for annexation but was rejected due to the Swiss desire for neutrality.",
+      "source_id": "wiki-campione",
+      "source_url": "https://en.wikipedia.org/wiki/Campione_d%27Italia",
+      "published": "2026-12-04",
+      "excerpt": "In 1848, during the First Italian War of Independence, Campione petitioned Switzerland for annexation, but was rejected due to the Swiss desire for neutrality",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "C4",
+      "claim": "'d'Italia' was added to the name in the 1930s by Mussolini's regime.",
+      "source_id": "wiki-campione",
+      "source_url": "https://en.wikipedia.org/wiki/Campione_d%27Italia",
+      "published": "2026-12-04",
+      "excerpt": "The d'Italia was added to the name of Campione in the 1930s by the regime of Italian dictator Benito Mussolini / This was to assert the enclave's Italian character",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "C5",
+      "claim": "In practice the main currency has been the Swiss franc, and salaries are paid in Swiss francs.",
+      "source_id": "wiki-campione",
+      "source_url": "https://en.wikipedia.org/wiki/Campione_d%27Italia",
+      "published": "2026-12-04",
+      "excerpt": "in practice the main operating currency in the commune has been the Swiss franc / Salaries are paid in Swiss francs",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "C6",
+      "claim": "Calls from outside Switzerland need the Swiss code +41, except the town hall, which uses Italy's +39.",
+      "source_id": "wiki-campione",
+      "source_url": "https://en.wikipedia.org/wiki/Campione_d%27Italia",
+      "published": "2026-12-04",
+      "excerpt": "require the international dialling code for Switzerland, +41, with the exception of the town hall, which can be reached using the code for Italy, +39",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "C7",
+      "claim": "Firefighters and ambulances are Swiss; security is provided by the Carabinieri.",
+      "source_id": "wiki-campione",
+      "source_url": "https://en.wikipedia.org/wiki/Campione_d%27Italia",
+      "published": "2026-12-04",
+      "excerpt": "Firefighters and ambulances are provided by the Swiss authorities / security is provided by the Carabinieri",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    }
+  ],
+  "quality_report": {
+    "approved_by": "not reviewed by the engine critic",
+    "written_by": "written directly on the owner's instruction from fetched sources",
+    "independent_provider": false
+  }
+}
