@@ -1,0 +1,87 @@
+{
+  "topic_slug": "nasa-roman-space-telescope-first-images-scale",
+  "strongest_angle": "Explore the first seven images and 13.2-billion-light-year cosmic scale achieved by NASA's Nancy Grace Roman Space Telescope after its launch to Lagrange point 2.",
+  "key_facts": [
+    {
+      "fact": "NASA launched the 40-foot-long Nancy Grace Roman Space Telescope on August 30 to Lagrange point 2, located one million miles from Earth.",
+      "source_url": "https://time.com/article/2026/12/08/nasa-nancy-grace-roman-space-telescope-images",
+      "source_name": "Time",
+      "confidence": "high"
+    },
+    {
+      "fact": "NASA released seven initial images from the Nancy Grace Roman Space Telescope, featuring a largest image containing 10 gigapixels.",
+      "source_url": "https://science.nasa.gov/mission/roman-space-telescope/first-images",
+      "source_name": "NASA Science",
+      "confidence": "high"
+    },
+    {
+      "fact": "The Nancy Grace Roman Space Telescope operates at temperatures reaching -298 degrees Fahrenheit to maintain sharp infrared observations.",
+      "source_url": "https://meridian.news/p/5167218158276379784",
+      "source_name": "Meridian News",
+      "confidence": "medium"
+    },
+    {
+      "fact": "NASA's Nancy Grace Roman Space Telescope reached Lagrange Point 2 after a 3-month journey covering 1.2 million kilometers from Earth.",
+      "source_url": "https://www.science.org/content/article/nasa-s-roman-telescope-reveals-its-first-sweeping-views",
+      "source_name": "Science",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Telescope length",
+      "value": 40,
+      "unit": "feet",
+      "source_url": "https://time.com/article/2026/12/08/nasa-nancy-grace-roman-space-telescope-images"
+    },
+    {
+      "label": "Distance to Lagrange point 2 from Earth",
+      "value": 1,
+      "unit": "million miles",
+      "source_url": "https://time.com/article/2026/12/08/nasa-nancy-grace-roman-space-telescope-images"
+    },
+    {
+      "label": "Number of released images",
+      "value": 7,
+      "unit": "images",
+      "source_url": "https://science.nasa.gov/mission/roman-space-telescope/first-images"
+    },
+    {
+      "label": "Largest image resolution",
+      "value": 10,
+      "unit": "gigapixels",
+      "source_url": "https://science.nasa.gov/mission/roman-space-telescope/first-images"
+    },
+    {
+      "label": "Operating temperature",
+      "value": -298,
+      "unit": "degrees Fahrenheit",
+      "source_url": "https://meridian.news/p/5167218158276379784"
+    },
+    {
+      "label": "Journey distance in kilometers",
+      "value": 1.2,
+      "unit": "million kilometers",
+      "source_url": "https://www.science.org/content/article/nasa-s-roman-telescope-reveals-its-first-sweeping-views"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "NASA",
+      "kind": "organization"
+    },
+    {
+      "name": "Nancy Grace Roman Space Telescope",
+      "kind": "object"
+    },
+    {
+      "name": "Lagrange point 2",
+      "kind": "place"
+    },
+    {
+      "name": "Earth",
+      "kind": "place"
+    }
+  ]
+}

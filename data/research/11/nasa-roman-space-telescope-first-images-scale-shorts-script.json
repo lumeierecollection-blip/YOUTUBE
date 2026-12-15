@@ -1,0 +1,94 @@
+{
+  "channel_id": "11",
+  "topic_slug": "nasa-roman-space-telescope-first-images-scale",
+  "format": "shorts",
+  "hook": "NASA parked a 40 foot telescope 1 million miles from Earth.",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "0:00 - 0:05",
+      "voiceover": "NASA parked a 40 foot telescope 1 million miles from Earth.",
+      "visual_cue": "Cinematic wide 3D render of the Nancy Grace Roman Space Telescope drifting silently in deep space 1 million miles from Earth.",
+      "sfx_cue": "Deep space sub-bass rumble swell",
+      "b_roll": [
+        "Nancy Grace Roman Space Telescope 3D render in space",
+        "Earth receding in distant space background"
+      ],
+      "animation_cue": "Slow push-in on telescope hardware against background stars",
+      "transition_out": "Fast cross dissolve",
+      "text_overlay": {
+        "text": "1 MILLION MILES FROM EARTH"
+      }
+    },
+    {
+      "id": "setup",
+      "timing": "0:05 - 0:18",
+      "voiceover": "On August 30, NASA launched the Nancy Grace Roman Space Telescope to Lagrange point 2. The 3-month journey covered 1.2 million kilometers. What will scientists discover at Lagrange point 2?",
+      "visual_cue": "Archival launch trajectory diagram showing the 3-month path from Earth to Lagrange point 2 spanning 1.2 million kilometers.",
+      "sfx_cue": "Rocket telemetry radio chatter and high-tech UI beep",
+      "b_roll": [
+        "NASA launch pad footage August 30 rocket ascension",
+        "Diagram of Earth to Lagrange point 2 orbit path"
+      ],
+      "animation_cue": "Animated flight trajectory arc illuminating across solar system map",
+      "transition_out": "Wipe left",
+      "text_overlay": {
+        "text": "1.2 MILLION KM JOURNEY"
+      }
+    },
+    {
+      "id": "rehook",
+      "timing": "0:18 - 0:24",
+      "voiceover": "But NASA's already released 7 initial images from the Nancy Grace Roman Space Telescope.",
+      "visual_cue": "Montage of early raw exposure frames flashing across dark monitor screen.",
+      "sfx_cue": "Camera shutter click with metallic echo",
+      "b_roll": [
+        "Control room screens displaying astronomical image telemetry",
+        "Deep field starry galaxy canvas"
+      ],
+      "animation_cue": "Rapid flash frame transition between cosmic light captures",
+      "transition_out": "Quick cut",
+      "text_overlay": {
+        "text": "7 FIRST IMAGES RELEASED"
+      }
+    },
+    {
+      "id": "payoff",
+      "timing": "0:24 - 0:38",
+      "voiceover": "The largest single image contains 10 gigapixels of data. It's a 40-foot-long telescope that traveled 1.2 million kilometers to reach Lagrange point 2.",
+      "visual_cue": "Ultra-high resolution zoom into a 10 gigapixel cosmic infrared image grid revealing distant galaxies.",
+      "sfx_cue": "Ambient futuristic chime with soft digital processing sweeps",
+      "b_roll": [
+        "High resolution infrared deep sky survey slice",
+        "Detailed schematic of 40-foot telescope craft structure"
+      ],
+      "animation_cue": "Continuous smooth zoom into dense gigapixel galaxy field",
+      "transition_out": "Fade to dark blue",
+      "text_overlay": {
+        "text": "10 GIGAPIXELS · -298°F"
+      }
+    },
+    {
+      "id": "close",
+      "timing": "0:38 - 0:44",
+      "voiceover": "7 images now mark NASA's view from Lagrange point 2.",
+      "visual_cue": "Slow pull-back shot showing the 40-foot telescope against the infinite cosmic horizon at Lagrange point 2.",
+      "sfx_cue": "Sustained atmospheric bass pad decaying to silence",
+      "b_roll": [
+        "Lagrange point 2 vantage point artistic cosmic visual",
+        "Nancy Grace Roman Space Telescope final floating silhouette"
+      ],
+      "animation_cue": "Gentle fade of onscreen graphic text into starfield background",
+      "transition_out": "Fade out",
+      "text_overlay": {
+        "text": "LAGRANGE POINT 2"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://time.com/article/2026/12/08/nasa-nancy-grace-roman-space-telescope-images",
+    "https://science.nasa.gov/mission/roman-space-telescope/first-images",
+    "https://meridian.news/p/5167218158276379784",
+    "https://www.science.org/content/article/nasa-s-roman-telescope-reveals-its-first-sweeping-views"
+  ]
+}
