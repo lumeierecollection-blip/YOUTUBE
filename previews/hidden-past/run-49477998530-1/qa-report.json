@@ -1,0 +1,70 @@
+{
+  "pass": true,
+  "failures": [],
+  "duration_s": 28.842,
+  "width": 1080,
+  "height": 1920,
+  "frame_rate": "30/1",
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "mean_volume_db": -22.8,
+  "max_volume_db": -6.1,
+  "black_segments": 0,
+  "frozen_segments": 0,
+  "narration": {
+    "engine": "gemini:Rasalgethi",
+    "seconds": 28.319958,
+    "wpm": 175.8,
+    "playback_speed": 1
+  },
+  "fps": 30,
+  "script": {
+    "approved_by": "not reviewed by the engine critic",
+    "written_by": "written directly on the owner's instruction from fetched sources",
+    "independent_provider": false
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "start_s": 0,
+      "end_s": 6.266666666666667
+    },
+    {
+      "id": "s2",
+      "kind": "all",
+      "start_s": 6.266666666666667,
+      "end_s": 10.366666666666667
+    },
+    {
+      "id": "s3",
+      "kind": "why",
+      "start_s": 10.366666666666667,
+      "end_s": 14.666666666666666
+    },
+    {
+      "id": "s4",
+      "kind": "war",
+      "start_s": 14.666666666666666,
+      "end_s": 18.6
+    },
+    {
+      "id": "s5",
+      "kind": "houses",
+      "start_s": 18.6,
+      "end_s": 22.333333333333332
+    },
+    {
+      "id": "s6",
+      "kind": "fireworks",
+      "start_s": 22.333333333333332,
+      "end_s": 25.9
+    },
+    {
+      "id": "s7",
+      "kind": "close",
+      "start_s": 25.9,
+      "end_s": 28.8
+    }
+  ]
+}
