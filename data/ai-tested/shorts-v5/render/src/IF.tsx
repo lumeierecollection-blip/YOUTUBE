@@ -5,7 +5,9 @@ import { loadFont } from "@remotion/google-fonts/InterTight";
 const { fontFamily } = loadFont("normal", { weights: ["500", "700", "800"], subsets: ["latin"] });
 
 // Design canvas is 608x1080 (the reference's native size); the whole thing is scaled to 1080x1920.
-const W = 608, H = 1080;
+// Design canvas: 608x1080 for Shorts (the reference's native size, scaled to 1080x1920); 1080x608 for landscape long-forms (scaled to 1920x1080),
+// set per render in IFShort from the composition size. Every element reads W and H from here.
+let W = 608, H = 1080;
 const INK = "#111111", GREY = "#8d8d8d", BG = "#f2f2f2";
 const asset = (p: string) => staticFile(p);
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -66,7 +68,7 @@ const Card: React.FC<{ el: Extract<El, { k: "card" }>; time: number }> = ({ el, 
   const a = clamp((time - el.t) / 0.55);
   const e = easeOut(a);
   return (
-    <div style={{ position: "absolute", left: (W - el.w) / 2, top: el.y - el.h / 2 + (1 - e) * 70, width: el.w, height: el.h, opacity: clamp(a / 0.35), borderRadius: 15, background: "#faf8f6", padding: 4, boxSizing: "border-box", boxShadow: "0 26px 34px -6px rgba(0,0,0,0.30), 0 3px 6px rgba(0,0,0,0.16), inset 0 0 0 1px rgba(0,0,0,0.05)" }}>
+    <div style={{ position: "absolute", left: el.x ?? (W - el.w) / 2, top: el.y - el.h / 2 + (1 - e) * 70, width: el.w, height: el.h, opacity: clamp(a / 0.35), borderRadius: 15, background: "#faf8f6", padding: 4, boxSizing: "border-box", boxShadow: "0 26px 34px -6px rgba(0,0,0,0.30), 0 3px 6px rgba(0,0,0,0.16), inset 0 0 0 1px rgba(0,0,0,0.05)" }}>
       <div style={{ width: "100%", height: "100%", borderRadius: 11, overflow: "hidden", position: "relative", background: "#fff" }}>
         <Img src={asset(el.img)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: el.pos ?? "50% 0%" }} />
       </div>
@@ -254,11 +256,12 @@ export const IFShort: React.FC<IFProps> = ({ plan, audioSrc }) => {
   const time = frame / fps;
   const scene = plan.scenes.find((s) => time >= s.t0 && time < s.t1) ?? plan.scenes[plan.scenes.length - 1];
   // portrait (Shorts): the 608x1080 canvas scaled to fill 1080x1920; landscape (long-forms): scaled to the frame height, centred
-  const sc = height > width ? width / W : height / H, left = (width - W * sc) / 2;
+  if (width > height) { W = 1080; H = 608; } else { W = 608; H = 1080; }
+  const sc = width / W, left = 0;
   return (
     <AbsoluteFill style={{ background: BG, fontFamily }}>
       <div style={{ position: "absolute", left, width: W, height: H, transform: `scale(${sc})`, transformOrigin: "0 0", overflow: "hidden" }}>
-        <div style={{ position: "absolute", left: 0, width: W, top: 927 - 24, textAlign: "center", fontSize: 40, fontWeight: 800, letterSpacing: "-0.03em", color: "#cacaca", textShadow: "0 1px 0 rgba(255,255,255,0.9)" }}>{plan.watermark}</div>
+        <div style={{ position: "absolute", left: 0, width: W, top: H - 177, textAlign: "center", fontSize: 40, fontWeight: 800, letterSpacing: "-0.03em", color: "#cacaca", textShadow: "0 1px 0 rgba(255,255,255,0.9)" }}>{plan.watermark}</div>
         <SceneView scene={scene} time={time} />
       </div>
       <Audio src={asset(audioSrc)} volume={1} />

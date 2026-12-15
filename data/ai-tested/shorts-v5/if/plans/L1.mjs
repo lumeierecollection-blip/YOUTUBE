@@ -42,15 +42,15 @@ export default function build(T) {
   const N = { sz: 42, wt: 500 }, BO = { sz: 54, wt: 700 };
   const starts = BEATS.map(([p]) => at(p)).concat([TOK.length]);
   const scenes = [];
+  // Landscape canvas 1080x608: text left-aligned in the left column (3 words a row, up to 4 rows), the card fitted into the right half.
   BEATS.forEach(([, img, cw, ch], b) => {
     const i0 = starts[b], i1 = starts[b + 1];
-    // a beat longer than 12 words is shown as several screens of at most 12 words (3 rows of 4), the card kept
     for (let s = i0; s < i1; s += 12) {
       const e = Math.min(i1, s + 12), rows = [];
-      for (let r = s; r < e; r += 4) rows.push({ y: 80 + rows.length * 74, ...(rows.length === 0 ? BO : N), words: run(r, TOK.slice(r, Math.min(e, r + 4)), rows.length === 0 ? BO : N) });
+      for (let r = s; r < e; r += 3) { const st = rows.length === 0 ? BO : N; rows.push({ y: 150 + rows.length * 76, align: "left", x: 56, ...st, words: run(r, TOK.slice(r, Math.min(e, r + 3)), st) }); }
       const els = [{ k: "lines", lines: rows }];
-      if (img) els.push({ k: "card", img, y: 330 + 74 * rows.length + ch / 2, w: cw, h: ch, t: T[s] });
-      else els.push({ k: "mark", y: 520, t: T[s] });
+      if (img) { const k = Math.min(470 / cw, 420 / ch), w2 = Math.round(cw * k), h2 = Math.round(ch * k); els.push({ k: "card", img, x: 560 + (470 - w2) / 2, y: 300, w: w2, h: h2, t: T[s] }); }
+      else els.push({ k: "mark", x: 790, y: 300, t: T[s] });
       scenes.push({ i: s, grid: b % 2 === 0, els });
     }
   });
