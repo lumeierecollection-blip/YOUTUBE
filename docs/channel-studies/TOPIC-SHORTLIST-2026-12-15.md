@@ -16,3 +16,11 @@ facts are fetched and stored; this is the candidate list only.
 
 Sources for the candidates: llmgateway.io/timeline; Yahoo Finance and Businessday on the Nvidia and World Liberty Financial stories;
 squawka.com sack-race odds (12-13 Dec); the Japan Times (15 Dec) on Thailand-Cambodia; geopolitical briefs of 1-14 Dec.
+
+## Lead candidate, The Last Clause long-form: Nvidia's governance crisis
+
+Reported (Businessday, "Corporate Governance Lessons from the NVIDIA Debacle", read 2026-12-15): about $5.7T on 2 Oct 2026 to about
+$3.16T on 7 Dec; in eleven days in November the board accepted Jensen Huang's resignation, said it had no plans to bring him back,
+then unanimously reinstated him; on 4 Dec Nvidia missed its quarterly SEC filing deadline for the first time since 2006, admitting
+"material weaknesses" in internal controls. Before scripting: fetch Nvidia's own 8-K and NT 10-Q from sec.gov and use only what
+they and two independent outlets agree on; name no private person beyond what the filings name.
