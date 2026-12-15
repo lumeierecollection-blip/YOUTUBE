@@ -1,0 +1,66 @@
+{
+ "id": "L2",
+ "note": "Long-form in AI Search's lane (one new model; 'Claude Opus 5.5 is ridiculous', 'GPT 6 Astra is a freak'). Every benchmark number is from DeepSeek's own model card (Hugging Face, fetched 2026-12-15, stored); the Huawei point is attributed to Tom's Hardware's headline, read 2026-12-15. We did not run the model.",
+ "sources": [
+  {
+   "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+   "fetched": true,
+   "note": "data/ai-tested/tests/raw/ds-README.md"
+  },
+  {
+   "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/deepseek-trained-its-newest-v4-1-flash-on-huaweis-ascend-950dt-alongside-nvidia-gpus-in-its-own-tests-the-model-now-writes-ascend-kernels-that-run-about-3-57x-faster-than-its-predecessor",
+   "fetched": true,
+   "note": "headline only (article body did not load)"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "claim": "MIT licensed open weights",
+   "verbatim_support": "This repository and the model weights are licensed under the [MIT License]",
+   "url": "data/ai-tested/tests/raw/ds-README.md"
+  },
+  {
+   "id": "f2",
+   "claim": "OSWorld 83.3 vs previous 74.9; Opus 5.5 87.2",
+   "verbatim_support": "| OSWorld V2.1 | 83.3* | 74.9* | 80.0 | 79.6 | 75.5* | 87.2* |",
+   "url": "data/ai-tested/tests/raw/ds-README.md"
+  },
+  {
+   "id": "f3",
+   "claim": "Terminal-Bench 61.1 vs 39.2",
+   "verbatim_support": "| Terminal-Bench 4.1 | 61.1 | 39.2 |",
+   "url": "data/ai-tested/tests/raw/ds-README.md"
+  },
+  {
+   "id": "f4",
+   "claim": "THU-ResearchMath 65.7 vs 42.7; GPT 6.2 Sol 86.2",
+   "verbatim_support": "| THU-ResearchMath | 65.7 | 42.7 | 44.3 | 53.9 | 86.2 | 81.3 |",
+   "url": "data/ai-tested/tests/raw/ds-README.md"
+  },
+  {
+   "id": "f5",
+   "claim": "parallel tool calls keep output comparable while dramatically shortening completion time",
+   "verbatim_support": "keeps total output length comparable while using parallel tool calling ... dramatically shortening end-to-end task completion time",
+   "url": "data/ai-tested/tests/raw/ds-README.md"
+  },
+  {
+   "id": "f6",
+   "claim": "1M token context",
+   "verbatim_support": "| `context_window` | 1M tokens |",
+   "url": "data/ai-tested/tests/raw/ds-README.md"
+  },
+  {
+   "id": "f7",
+   "claim": "Claude Code harness; OSWorld offline subset of 82 tasks",
+   "verbatim_support": "evaluated using the Claude Code harness ... official offline subset (82 tasks without internet access)",
+   "url": "data/ai-tested/tests/raw/ds-README.md"
+  },
+  {
+   "id": "f8",
+   "claim": "Tom's Hardware reports training on Huawei Ascend alongside Nvidia GPUs; claimed Ascend kernels about 3.57x faster than predecessor",
+   "verbatim_support": "China's DeepSeek trained its newest AI on Huawei's Ascend 950DT alongside Nvidia GPUs — claims the V4.1 Flash model now writes Ascend kernels that run about 3.57x faster than its predecessor (headline)",
+   "url": "tomshardware.com"
+  }
+ ]
+}

@@ -4,7 +4,7 @@ name: IF-style Short (single video)
 # feature branch, so a push to this branch touching the IF files runs it.
 on:
   push:
-    branches: [render/short-26-rewrite, claude/ait-pushback-shorts, claude/ait-magpie, claude/ait-hyperframes, claude/ait-long-tools]
+    branches: [render/short-26-rewrite, claude/ait-pushback-shorts, claude/ait-magpie, claude/ait-hyperframes, claude/ait-long-tools, claude/ait-deepseek]
     paths:
       - '.github/workflows/if-short.yml'
       - 'data/ai-tested/shorts-v5/if/**'
@@ -28,7 +28,7 @@ jobs:
         shell: bash
     env:
       V5: data/ai-tested/shorts-v5
-      IF_IDS: ${{ github.ref_name == 'claude/ait-long-tools' && 'L1' || github.ref_name == 'claude/ait-hyperframes' && '53' || github.ref_name == 'claude/ait-magpie' && '52' || (github.ref_name == 'claude/ait-pushback-shorts' && '50 51' || '43') }}
+      IF_IDS: ${{ github.ref_name == 'claude/ait-deepseek' && 'L2' || github.ref_name == 'claude/ait-long-tools' && 'L1' || github.ref_name == 'claude/ait-hyperframes' && '53' || github.ref_name == 'claude/ait-magpie' && '52' || (github.ref_name == 'claude/ait-pushback-shorts' && '50 51' || '43') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -55,7 +55,7 @@ jobs:
           for id in $IF_IDS; do
             if [ ! -f if/audio/$id.mp3 ]; then
               pip install -q edge-tts
-              case $id in L*) R="+6%";; *) R="+12%";; esac
+              case $id in L1) R="+6%";; L*) R="+16%";; *) R="+12%";; esac
               TTS_RATE="$R" python tts-words.py en-US-AndrewNeural if/$id.txt if/audio/$id.mp3 if/audio/$id.vtt
             fi
           done

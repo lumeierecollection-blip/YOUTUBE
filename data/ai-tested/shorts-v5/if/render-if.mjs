@@ -51,10 +51,12 @@ if (fs.existsSync(song) && process.env.NO_MUSIC !== "1") {
   execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-i", raw, "-ss", String(start), "-t", total.toFixed(2), "-i", song, "-filter_complex", fc, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", base], { stdio: "inherit" });
   console.log(`music: bgsong.mp3 from ${start}s, vol ${vol}`);
 }
-const r1 = spawnSync("ffmpeg", ["-hide_banner", "-nostats", "-i", base, "-vn", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"], { encoding: "utf8" });
+// long-forms master at -18 LUFS (channel audit 2026-12-15: AI Search measures -17.8 to -18.8); Shorts stay at -14
+const LI = ID0.startsWith("L") && ID0 !== "L1" ? -18 : -14;
+const r1 = spawnSync("ffmpeg", ["-hide_banner", "-nostats", "-i", base, "-vn", "-af", `loudnorm=I=${LI}:`+"TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"], { encoding: "utf8" });
 const m = (r1.stderr || "").match(/\{[\s\S]*?"target_offset"[\s\S]*?\}/);
 const s = JSON.parse(m[0]);
-const af = `loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=${s.input_i}:measured_TP=${s.input_tp}:measured_LRA=${s.input_lra}:measured_thresh=${s.input_thresh}:offset=${s.target_offset}:linear=true,alimiter=limit=0.78:attack=3:release=40:level=false`;
+const af = `loudnorm=I=${LI}:TP=-1.5:LRA=11:measured_I=${s.input_i}:measured_TP=${s.input_tp}:measured_LRA=${s.input_lra}:measured_thresh=${s.input_thresh}:offset=${s.target_offset}:linear=true,alimiter=limit=0.78:attack=3:release=40:level=false`;
 execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-i", base, "-c:v", "copy", "-af", af, "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", outFile], { stdio: "inherit" });
 fs.unlinkSync(raw);
 if (base !== raw) fs.unlinkSync(base);

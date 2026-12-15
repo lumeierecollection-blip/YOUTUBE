@@ -5,7 +5,7 @@ import { IFShort } from "./IF";
 const calcIF: CalculateMetadataFunction<any> = async ({ props }) => ({ durationInFrames: Math.max(30, Math.ceil(((props.audioDurationSec || 30) + (props.plan?.loop ? 0 : 0.5)) * 30)), props });
 
 // landscape long-forms: the same design canvas, drawn at its native size in the middle of a 1920x1080 frame
-const LONG_IDS = ["L1"];
+const LONG_IDS = ["L1", "L2"];
 const IDS = ["25", "22", "24", "31", "32", "33", "40", "41", "42", "43", "50", "51", "52", "53"];
 
 export const RemotionRoot: React.FC = () => (
