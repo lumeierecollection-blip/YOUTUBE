@@ -167,7 +167,7 @@ export function HiddenPastSatShort({ durationInFrames, scenes, captions, geo, cr
       <style>{FONT_FACES}</style>
       {rll ? (
         <>
-          <GeoMap views={views} base="s2" terrain={0} hillshade={false} grade={{ saturation: 0.25, contrast: 0.22, brightnessMax: 1, brightnessMin: 0.06 }} fills={fills} lines={lines} points={points} labels={labels} credit={credit} vignette={0.2}
+          <GeoMap views={views} base="s2" terrain={0} hillshade={false} grade={{ saturation: 0.05, contrast: 0.28, brightnessMax: 1, brightnessMin: 0.2 }} fills={fills} lines={lines} points={points} labels={labels} credit={credit} vignette={0.2}
             theme={{ rll: true, label: rll.chipText, labelBg: rll.chipBg, zone: palette.overlay.zone, font: COND, flagRim: rll.flagRim, flagSize: 96, rllKinds: { country: { fontSize: 40, letterSpacing: "0.1em", padding: "9px 18px 8px" }, place: { fontSize: 32, letterSpacing: "0.08em", padding: "7px 14px 6px" }, zone: { fontSize: 32, letterSpacing: "0.08em", padding: "7px 14px 6px" } } }} />
           {scenes.map((s, i) => s.stat && <Stat key={i} stat={s.stat} from={s.from + Math.round((s.stat.t ?? 0.4) * FPS)} to={s.to} pop />)}
           <RllFrame pal={rll} sourceTag={sourceTag} />
