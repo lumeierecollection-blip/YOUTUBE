@@ -1,0 +1,58 @@
+name: upload-batch
+# Owner-requested PRIVATE uploads of finished videos straight from their render runs (data/uploads/batch/request.json).
+# Each item: download the run's artifact, pick the named mp4, write episode-meta.json, upload with scripts/clone/upload-longform.mjs,
+# which hard-codes privacy "private" and refuses unless the token's channel title contains the item's "expect". One upload at a time.
+on:
+  push:
+    branches: ["upload/batch-**"]
+    paths: ["data/uploads/batch/request.json"]
+permissions:
+  contents: read
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs: { names: "${{ steps.l.outputs.names }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: echo "names=$(jq -c '[.items[].name]' data/uploads/batch/request.json)" >> "$GITHUB_OUTPUT"
+  upload:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix: { name: "${{ fromJson(needs.list.outputs.names) }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Item
+        id: it
+        run: |
+          jq -c --arg n "${{ matrix.name }}" '.items[] | select(.name == $n)' data/uploads/batch/request.json > /tmp/item.json
+          echo "slot=$(jq -r .slot /tmp/item.json)" >> "$GITHUB_OUTPUT"
+      - name: Fetch the video from its render run
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          I=/tmp/item.json; mkdir -p /tmp/a /tmp/d
+          gh run download $(jq -r .run $I) -p "$(jq -r .artifact $I)" -D /tmp/a -R "$GITHUB_REPOSITORY"
+          F=$(find /tmp/a -name "$(jq -r .file $I)" ! -path "*/.*" | head -1); [ -n "$F" ] || { echo "file not found"; exit 1; }
+          cp "$F" /tmp/d/episode.mp4; ls -la /tmp/d
+          MJ=$(jq -r '.meta_json // empty' $I)
+          if [ -n "$MJ" ]; then P=$(find /tmp/a -name "$MJ" | head -1); jq '{title: (.titles.a // .title), description, tags}' "$P" > /tmp/d/episode-meta.json
+          else jq '.meta' $I > /tmp/d/episode-meta.json; fi
+          jq -r .title /tmp/d/episode-meta.json
+          T=$(jq -r '.thumb // empty' $I); TA=$(jq -r '.thumb_in_artifact // empty' $I)
+          if [ -n "$TA" ]; then P=$(find /tmp/a -name "$TA" | head -1); [ -n "$P" ] && ffmpeg -v error -y -i "$P" -q:v 2 /tmp/d/thumb.jpg; fi
+          if [ -n "$T" ]; then cp "$T" /tmp/d/thumb.jpg; fi
+          ls -la /tmp/d
+      - name: Upload as PRIVATE
+        env:
+          CH_CLIENT_ID: ${{ secrets[format('CHANNEL_{0}_CLIENT_ID', steps.it.outputs.slot)] }}
+          CH_CLIENT_SECRET: ${{ secrets[format('CHANNEL_{0}_CLIENT_SECRET', steps.it.outputs.slot)] }}
+          CH_REFRESH_TOKEN: ${{ secrets[format('CHANNEL_{0}_REFRESH_TOKEN', steps.it.outputs.slot)] }}
+        run: |
+          I=/tmp/item.json
+          node scripts/clone/upload-longform.mjs /tmp/d "$(jq -r .slot $I)" "$(jq -r .expect $I)" "$(jq -r .category $I)" "$( [ -f /tmp/d/thumb.jpg ] && echo /tmp/d/thumb.jpg )"

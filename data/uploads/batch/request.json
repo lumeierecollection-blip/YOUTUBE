@@ -1,0 +1,260 @@
+{
+ "note": "Private uploads requested by the owner 2026-12-15 ('send everything to private'). Privacy is hard-coded private in scripts/clone/upload-longform.mjs; each upload aborts unless the token's channel title contains 'expect'.",
+ "items": [
+  {
+   "name": "rl-long-wirtz",
+   "slot": "04",
+   "expect": "Rival",
+   "category": "17",
+   "run": 49483876678,
+   "artifact": "realm-video-realm-wirtz-2026-*",
+   "file": "realm-wirtz-2026.mp4",
+   "meta_json": "publish.json",
+   "thumb_in_artifact": "thumb-a.png"
+  },
+  {
+   "name": "rl-short-wirtz",
+   "slot": "04",
+   "expect": "Rival",
+   "category": "17",
+   "run": 49508997543,
+   "artifact": "lc-shorts",
+   "file": "rl-short-wirtz.mp4",
+   "meta": {
+    "title": "Carragher Said Drop Him. Then This Happened. #Shorts",
+    "description": "In September Jamie Carragher said Florian Wirtz could not be in the Liverpool team. In November Wirtz was the Premier League Player of the Month.\n\nClips: Sky Sports (20 Sep 2026), Liverpool FC press conference (24 Nov 2026) and highlights; sources: BBC Sport, premierleague.com.\n\nMusic: \"Trance Etude 2\" by Zeropage, CC BY 3.0.\n\n#Shorts #Wirtz #Liverpool",
+    "tags": [
+     "florian wirtz",
+     "wirtz",
+     "liverpool",
+     "jamie carragher",
+     "premier league",
+     "player of the month",
+     "shorts"
+    ]
+   }
+  },
+  {
+   "name": "lc-long-ticketmaster",
+   "slot": "03",
+   "expect": "Last Clause",
+   "category": "25",
+   "run": 49384192757,
+   "artifact": "episode",
+   "file": "episode.mp4",
+   "thumb": "data/uploads/batch/thumbs/lc-ticketmaster.jpg",
+   "meta": {
+    "title": "Why The Government Didn't Break Up Ticketmaster",
+    "description": "In April 2026 a federal jury found that Ticketmaster unlawfully maintains a monopoly over ticketing at major concert venues. But a week into that trial, the United States had already signed a deal with the company, and the divestiture in that deal was not Ticketmaster: it was thirteen concert venues and a settlement fund. This video goes through what the government signed, what the jury found, and what the company says now, from the documents themselves.\n\nSources: the Department of Justice's settlement term sheet filed with the court (March 2026); the New York Attorney General's release of 15 April 2026; Live Nation Entertainment's SEC filings. Footage: U.S. Department of Justice (public domain).\n\nMusic: \"Status Quo\" by recyclesound, CC BY 3.0.",
+    "tags": [
+     "ticketmaster",
+     "live nation",
+     "ticketmaster lawsuit",
+     "ticketmaster monopoly",
+     "doj",
+     "antitrust",
+     "ticketmaster verdict",
+     "concert tickets",
+     "the last clause"
+    ]
+   }
+  },
+  {
+   "name": "lc-short-a-deal",
+   "slot": "03",
+   "expect": "Last Clause",
+   "category": "25",
+   "run": 49491870053,
+   "artifact": "lc-shorts",
+   "file": "lc-short-a-deal.mp4",
+   "meta": {
+    "title": "The Government Didn't Break Up Ticketmaster #Shorts",
+    "description": "From the full video on Ticketmaster and Live Nation. Sources: the DOJ settlement term sheet, the New York Attorney General's release of 15 April 2026, Live Nation's SEC filings.\n\nMusic: \"Status Quo\" by recyclesound, CC BY 3.0.\n\n#Shorts #Ticketmaster",
+    "tags": [
+     "ticketmaster",
+     "live nation",
+     "antitrust",
+     "shorts"
+    ]
+   }
+  },
+  {
+   "name": "lc-short-b-states",
+   "slot": "03",
+   "expect": "Last Clause",
+   "category": "25",
+   "run": 49491870053,
+   "artifact": "lc-shorts",
+   "file": "lc-short-b-states.mp4",
+   "meta": {
+    "title": "34 States Rejected The Ticketmaster Deal #Shorts",
+    "description": "From the full video on Ticketmaster and Live Nation. Sources: the DOJ settlement term sheet, the New York Attorney General's release of 15 April 2026, Live Nation's SEC filings.\n\nMusic: \"Status Quo\" by recyclesound, CC BY 3.0.\n\n#Shorts #Ticketmaster",
+    "tags": [
+     "ticketmaster",
+     "live nation",
+     "antitrust",
+     "shorts"
+    ]
+   }
+  },
+  {
+   "name": "lc-short-c-overcharge",
+   "slot": "03",
+   "expect": "Last Clause",
+   "category": "25",
+   "run": 49491870053,
+   "artifact": "lc-shorts",
+   "file": "lc-short-c-overcharge.mp4",
+   "meta": {
+    "title": "The $1.72 Ticketmaster Overcharge #Shorts",
+    "description": "From the full video on Ticketmaster and Live Nation. Sources: the DOJ settlement term sheet, the New York Attorney General's release of 15 April 2026, Live Nation's SEC filings.\n\nMusic: \"Status Quo\" by recyclesound, CC BY 3.0.\n\n#Shorts #Ticketmaster",
+    "tags": [
+     "ticketmaster",
+     "live nation",
+     "antitrust",
+     "shorts"
+    ]
+   }
+  },
+  {
+   "name": "hp-short-campione",
+   "slot": "01",
+   "expect": "Hidden Past",
+   "category": "27",
+   "run": 49503964615,
+   "artifact": "preview-hidden-past-49503964615-1",
+   "file": "preview.mp4",
+   "meta": {
+    "title": "This Italian Town Is Surrounded by Switzerland #Shorts",
+    "description": "Campione d'Italia, on Lake Lugano, is an Italian enclave surrounded by the Swiss canton of Ticino. At its closest it is less than one kilometre from the rest of Italy, but the road to the nearest Italian town runs through the Swiss village of Bissone for over 14 km. In 1848 it asked to join Switzerland and was refused; salaries are paid in Swiss francs, and its phones use Switzerland's +41, except the town hall.\n\nSource: https://en.wikipedia.org/wiki/Campione_d%27Italia (secondary summary).\nImagery: Sentinel-2 cloudless by EOX (CC BY 4.0). Boundaries and route: Â© OpenStreetMap contributors (ODbL); the road shown is a computed route from Campione d'Italia to Lanzo d'Intelvi through Bissone. Locator outlines: Natural Earth (public domain); flags: Wikimedia Commons.\n\nMusic: \"Carefree\" by Kevin MacLeod (incompetech.com), CC BY 4.0.\n\n#Shorts #geography #maps #HiddenPast",
+    "tags": [
+     "Campione d'Italia",
+     "enclave",
+     "Italy",
+     "Switzerland",
+     "Ticino",
+     "Lake Lugano",
+     "border",
+     "Hidden Past"
+    ]
+   }
+  },
+  {
+   "name": "hp-short-baarle",
+   "slot": "01",
+   "expect": "Hidden Past",
+   "category": "27",
+   "run": 49503974589,
+   "artifact": "preview-hidden-past-49503974589-1",
+   "file": "preview.mp4",
+   "meta": {
+    "title": "22 Pieces of Belgium Are Stuck Inside the Netherlands #Shorts",
+    "description": "Baarle-Hertog in Belgium is made up largely of small exclaves surrounded by the Netherlands: 22 Belgian exclaves lie fully within the Netherlands, and seven Dutch enclaves sit inside those Belgian exclaves. The border comes from medieval deals between the Lords of Breda and the Dukes of Brabant, clarified by the Treaty of Maastricht in 1843.\n\nSource: https://en.wikipedia.org/wiki/Baarle-Hertog (secondary summary).\nImagery: Sentinel-2 cloudless by EOX (CC BY 4.0). Boundaries: Â© OpenStreetMap contributors (ODbL); exclaves computed from the Baarle-Hertog and Baarle-Nassau municipal boundaries. Locator outlines: Natural Earth (public domain); flags: Wikimedia Commons.\n\nMusic: \"Carefree\" by Kevin MacLeod (incompetech.com), CC BY 4.0.\n\n#Shorts #geography #maps #HiddenPast",
+    "tags": [
+     "Baarle-Hertog",
+     "Baarle-Nassau",
+     "enclave",
+     "exclave",
+     "Belgium",
+     "Netherlands",
+     "border",
+     "Hidden Past"
+    ]
+   }
+  },
+  {
+   "name": "hp-short-jungholz",
+   "slot": "01",
+   "expect": "Hidden Past",
+   "category": "27",
+   "run": 49503984583,
+   "artifact": "preview-hidden-past-49503984583-1",
+   "file": "preview.mp4",
+   "meta": {
+    "title": "This Austrian Village Touches Austria at Just One Point #Shorts",
+    "description": "Jungholz in Tyrol is a pene-exclave of Austria: it is connected to the rest of Austria by a single point, the summit of the Sorgschrofen, so access is only possible via Germany. In 1342 a farmer from Wertach sold the area to an Austrian taxman from Tannheim. It used the Deutsche Mark until the euro, and with fewer than 300 inhabitants it had three Austrian bank branches until 2015.\n\nSource: https://en.wikipedia.org/wiki/Jungholz (secondary summary).\nImagery: Sentinel-2 cloudless by EOX (CC BY 4.0). Boundaries and route: Â© OpenStreetMap contributors (ODbL); the road shown is a computed route from Jungholz to Schattwald, about 14 km, through Wertach and Bad Hindelang in Germany. Locator outlines: Natural Earth (public domain); flags: Wikimedia Commons.\n\nMusic: \"Carefree\" by Kevin MacLeod (incompetech.com), CC BY 4.0.\n\n#Shorts #geography #maps #HiddenPast",
+    "tags": [
+     "Jungholz",
+     "pene-exclave",
+     "Austria",
+     "Germany",
+     "Tyrol",
+     "Sorgschrofen",
+     "quadripoint",
+     "border",
+     "Hidden Past"
+    ]
+   }
+  },
+  {
+   "name": "hp-short-kleinwalsertal",
+   "slot": "01",
+   "expect": "Hidden Past",
+   "category": "27",
+   "run": 49503995357,
+   "artifact": "preview-hidden-past-49503995357-1",
+   "file": "preview.mp4",
+   "meta": {
+    "title": "This Austrian Valley Has No Road to the Rest of Austria #Shorts",
+    "description": "Kleinwalsertal, in Vorarlberg, has no direct traffic connection to the rest of Austria: it is accessible only via Oberstdorf in Germany, making it an Austrian \"practical exclave\" or \"pene-exclave\". From 1891 to 1995 it had a customs union with Germany and used the German Mark; it still carries a German postcode, its VAT rate matches Germany's, and an estimated six billion euros of German black money has been hidden there. Austrian police still cannot drive a German national arrested here out through Germany to face court - they are flown out by police helicopter.\n\nSource: https://en.wikipedia.org/wiki/Kleinwalsertal (secondary summary).\nImagery: Sentinel-2 cloudless by EOX (CC BY 4.0). Boundaries and route: Â© OpenStreetMap contributors (ODbL); the road shown is a computed route from Mittelberg to Oberstdorf, about 17 km. Locator outlines: Natural Earth (public domain); flags: Wikimedia ",
+    "tags": [
+     "Kleinwalsertal",
+     "exclave",
+     "pene-exclave",
+     "Austria",
+     "Germany",
+     "Vorarlberg",
+     "Oberstdorf",
+     "border",
+     "Hidden Past"
+    ]
+   }
+  },
+  {
+   "name": "ait-short-53",
+   "slot": "02",
+   "expect": "AI Tested",
+   "category": "28",
+   "run": 49508964716,
+   "artifact": "if-shorts-*",
+   "file": "if53.mp4",
+   "meta": {
+    "title": "Claude Code Can Now Edit Your Videos for Free #Shorts",
+    "description": "HyperFrames is HeyGen's free, open-source (Apache 2.0) framework that turns HTML, CSS and JavaScript into MP4 videos, the same every time. One command (npx skills add heygen-com/hyperframes) gives Claude Code, Codex or Cursor the skills.\nSource: github.com/heygen-com/hyperframes (README and GitHub API, 15 Dec 2026).\n\n#Shorts #ClaudeCode #AItools",
+    "tags": [
+     "claude code",
+     "hyperframes",
+     "heygen",
+     "ai video",
+     "open source",
+     "shorts"
+    ]
+   }
+  },
+  {
+   "name": "ait-long-L1",
+   "slot": "02",
+   "expect": "AI Tested",
+   "category": "28",
+   "run": 49532608618,
+   "artifact": "if-shorts-*",
+   "file": "ifL1.mp4",
+   "thumb": "data/uploads/batch/thumbs/ait-L1.jpg",
+   "meta": {
+    "title": "5 Free Tools That Give Claude Code New Skills",
+    "description": "Five free, open-source tools for Claude Code (and Codex, Cursor):\n5. lumina-sfx (github.com/LuminaBench/lumina-sfx)\n4. reanimate (github.com/NiazMorshed2007/reanimate)\n3. earshot (github.com/Leonxlnx/earshot)\n2. magpie (github.com/yetone/magpie)\n1. HyperFrames (github.com/heygen-com/hyperframes)\n\nStars and licences from the GitHub API on 15 Dec 2026; every claim from each project's own README.\n\n#ClaudeCode #AItools #opensource",
+    "tags": [
+     "claude code",
+     "ai tools",
+     "open source",
+     "github",
+     "hyperframes",
+     "earshot",
+     "reanimate",
+     "magpie",
+     "lumina sfx"
+    ]
+   }
+  }
+ ]
+}
