@@ -2,11 +2,11 @@
   "channel": "hidden-past",
   "production_run": "run-49613526481-2",
   "agent": "agent-hidden-past",
-  "stage": "blocked",
+  "stage": "failed",
   "status": "failed",
-  "timestamp": "2026-12-15T20:30:05.936Z",
+  "timestamp": "2026-12-15T20:30:09.153Z",
   "branch": "preview/hidden-past-preah-vihear",
   "commit": "09c549ddcdc812649d4bd8673d1b0ad3b8aeb786",
   "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/49613526481#artifacts",
-  "issues": "resolution 1440x810"
+  "error": "QA failed: resolution 1440x810"
 }
