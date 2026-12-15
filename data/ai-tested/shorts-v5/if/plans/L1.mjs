@@ -39,7 +39,7 @@ const BEATS = [
 
 export default function build(T) {
   const { w, run, sfxAt, whoosh, click, finish } = helpers(T);
-  const N = { sz: 42, wt: 500 }, BO = { sz: 54, wt: 700 };
+  const N = { sz: 40, wt: 500 }, BO = { sz: 46, wt: 700 };
   const starts = BEATS.map(([p]) => at(p)).concat([TOK.length]);
   const scenes = [];
   // Landscape canvas 1080x608: text left-aligned in the left column (3 words a row, up to 4 rows), the card fitted into the right half.

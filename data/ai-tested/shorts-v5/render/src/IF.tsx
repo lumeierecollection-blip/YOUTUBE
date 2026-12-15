@@ -261,7 +261,7 @@ export const IFShort: React.FC<IFProps> = ({ plan, audioSrc }) => {
   return (
     <AbsoluteFill style={{ background: BG, fontFamily }}>
       <div style={{ position: "absolute", left, width: W, height: H, transform: `scale(${sc})`, transformOrigin: "0 0", overflow: "hidden" }}>
-        <div style={{ position: "absolute", left: 0, width: W, top: H - 177, textAlign: "center", fontSize: 40, fontWeight: 800, letterSpacing: "-0.03em", color: "#cacaca", textShadow: "0 1px 0 rgba(255,255,255,0.9)" }}>{plan.watermark}</div>
+        <div style={{ position: "absolute", left: 0, width: W, top: W > H ? H - 62 : H - 177, textAlign: "center", fontSize: 40, fontWeight: 800, letterSpacing: "-0.03em", color: "#cacaca", textShadow: "0 1px 0 rgba(255,255,255,0.9)" }}>{plan.watermark}</div>
         <SceneView scene={scene} time={time} />
       </div>
       <Audio src={asset(audioSrc)} volume={1} />
