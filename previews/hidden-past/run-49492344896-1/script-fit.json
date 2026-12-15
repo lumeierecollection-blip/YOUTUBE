@@ -1,0 +1,67 @@
+{
+  "measured_wpm": 224.1,
+  "voice": "gemini:Rasalgethi",
+  "sentences": [
+    {
+      "text": "This town is in Italy, and it is less than a kilometre from the rest of Italy, but the road there runs more than fourteen kilometres through Switzerland.",
+      "scene": 0,
+      "claim_ids": [
+        "C2"
+      ]
+    },
+    {
+      "text": "That is because Campione d'Italia is completely surrounded by the Swiss canton of Ticino.",
+      "scene": 1,
+      "claim_ids": [
+        "C1"
+      ]
+    },
+    {
+      "text": "Back in 1848 it actually asked to join Switzerland, but the Swiss said no, because they wanted to stay neutral.",
+      "scene": 2,
+      "claim_ids": [
+        "C3"
+      ]
+    },
+    {
+      "text": "Mussolini added d'Italia to its name.",
+      "scene": 3,
+      "claim_ids": [
+        "C4"
+      ]
+    },
+    {
+      "text": "Even so, salaries here are paid in Swiss francs.",
+      "scene": 4,
+      "claim_ids": [
+        "C5"
+      ]
+    },
+    {
+      "text": "And to phone it, you dial Switzerland's plus forty-one, except for the town hall, which uses Italy's plus thirty-nine.",
+      "scene": 5,
+      "claim_ids": [
+        "C6"
+      ]
+    },
+    {
+      "text": "So which country is it really in?",
+      "scene": 7,
+      "claim_ids": [],
+      "allow_no_claim": true,
+      "editorial": "question to the viewer, not a factual claim"
+    }
+  ],
+  "words": 103,
+  "estimated_seconds": 31.8,
+  "inside_window": true,
+  "kept": [
+    "hook",
+    "around",
+    "payoff",
+    "name",
+    "francs",
+    "phone",
+    "cta"
+  ]
+}
