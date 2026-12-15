@@ -1,0 +1,76 @@
+{
+  "measured_wpm": 197.5,
+  "voice": "gemini:Rasalgethi",
+  "sentences": [
+    {
+      "text": "This Austrian village only touches the rest of Austria at one single point, the top of this mountain.",
+      "scene": 0,
+      "claim_ids": [
+        "J1",
+        "J2"
+      ]
+    },
+    {
+      "text": "So to drive anywhere else in Austria, you have to leave the country and go through Germany first.",
+      "scene": 1,
+      "claim_ids": [
+        "J1"
+      ]
+    },
+    {
+      "text": "In 1342, a farmer from Wertach in Germany sold it to an Austrian taxman.",
+      "scene": 2,
+      "claim_ids": [
+        "J3"
+      ]
+    },
+    {
+      "text": "Four borders meet right here on the summit.",
+      "scene": 3,
+      "claim_ids": [
+        "J4"
+      ]
+    },
+    {
+      "text": "It even used the German mark until 2002.",
+      "scene": 4,
+      "claim_ids": [
+        "J5"
+      ]
+    },
+    {
+      "text": "Fewer than three hundred people, three bank branches.",
+      "scene": 5,
+      "claim_ids": [
+        "J6"
+      ]
+    },
+    {
+      "text": "Letters can carry either a German or an Austrian postcode.",
+      "scene": 6,
+      "claim_ids": [
+        "J7"
+      ]
+    },
+    {
+      "text": "Would you keep your money here?",
+      "scene": 7,
+      "claim_ids": [],
+      "allow_no_claim": true,
+      "editorial": "question to the viewer, not a factual claim"
+    }
+  ],
+  "words": 90,
+  "estimated_seconds": 31.5,
+  "inside_window": true,
+  "kept": [
+    "post",
+    "hook",
+    "route",
+    "payoff",
+    "quad",
+    "mark",
+    "banks",
+    "cta"
+  ]
+}
