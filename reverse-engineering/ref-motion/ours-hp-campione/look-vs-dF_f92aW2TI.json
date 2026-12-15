@@ -1,0 +1,16 @@
+{
+ "ok": true,
+ "video": "/tmp/v/dF_f92aW2TI.mp4",
+ "compare": "/tmp/o-hp-campione/preview-hidden-past-49477991315-1/hidden-past/run-49477991315-1/preview.mp4",
+ "start": 0,
+ "end": 30,
+ "reference": { "frames": 60, "luma": 81.5, "contrast": 72.2, "saturation": 0.364, "bw_share": 0, "warmth": 25.5 },
+ "other": { "frames": 60, "luma": 29.6, "contrast": 34.9, "saturation": 0.573, "bw_share": 0, "warmth": -10.2 },
+ "luma_ratio": 0.36,
+ "contrast_ratio": 0.48,
+ "saturation_ratio": 1.57,
+ "bw_share_diff": 0,
+ "warmth_diff": -35.7,
+ "same_look": false,
+ "_meta": { "version": "0.10.45", "updateAvailable": false }
+}

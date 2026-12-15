@@ -1,0 +1,16 @@
+{
+ "ok": true,
+ "video": "/tmp/v/OSa4wP0hJRI.mp4",
+ "compare": "/tmp/o-hp-kleinwalsertal/preview-hidden-past-49478022315-1/hidden-past/run-49478022315-1/preview.mp4",
+ "start": 0,
+ "end": 30,
+ "reference": { "frames": 60, "luma": 81, "contrast": 72.2, "saturation": 0.381, "bw_share": 0, "warmth": 32.3 },
+ "other": { "frames": 60, "luma": 49.8, "contrast": 50.9, "saturation": 0.471, "bw_share": 0, "warmth": 29.3 },
+ "luma_ratio": 0.61,
+ "contrast_ratio": 0.7,
+ "saturation_ratio": 1.24,
+ "bw_share_diff": 0,
+ "warmth_diff": -3,
+ "same_look": false,
+ "_meta": { "version": "0.10.45", "updateAvailable": false }
+}
