@@ -1,0 +1,72 @@
+{
+  "topic_slug": "uk-foreign-office-adopts-equal-earth-map-2026",
+  "strongest_angle": "Examine how the UK Foreign, Commonwealth & Development Office announced in December 2026 its official shift from the 1569 Mercator map to the Equal Earth map, addressing historical land distortions such as Africa's true scale relative to Greenland and Britain.",
+  "key_facts": [
+    {
+      "fact": "In December 2026, the Foreign, Commonwealth & Development Office officially announced it was replacing the historic Mercator map with the Equal Earth projection map.",
+      "source_url": "https://www.independent.co.uk/news/uk/home-news/uk-foreign-office-mercator-map-changes-britain-africa-b3099336.html",
+      "source_name": "The Independent",
+      "confidence": "high"
+    },
+    {
+      "fact": "The Mercator map was originally established in 1569 by the Flemish cartographer Gerardus Mercator to help sailors navigate.",
+      "source_url": "https://www.telegraph.co.uk/news/2026/12/06/foreign-office-adopts-new-map-that-shrinks-britain1",
+      "source_name": "The Telegraph",
+      "confidence": "high"
+    },
+    {
+      "fact": "Foreign Office minister Kirsty McNeill MP championed the international shift during December 2026 to abandon the Mercator map in favor of one that enlarges Africa relative to Britain and the Western world.",
+      "source_url": "https://www.telegraph.co.uk/news/2026/12/06/ed-miliband-foreign-office-equal-earth-map",
+      "source_name": "The Telegraph",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Year of Mercator map establishment",
+      "value": 1569,
+      "unit": "year",
+      "source_url": "https://www.telegraph.co.uk/news/2026/12/06/foreign-office-adopts-new-map-that-shrinks-britain1"
+    },
+    {
+      "label": "Month and year of Foreign Office map change",
+      "value": 2026,
+      "unit": "year",
+      "source_url": "https://www.independent.co.uk/news/uk/home-news/uk-foreign-office-mercator-map-changes-britain-africa-b3099336.html"
+    }
+  ],
+  "quotes": [
+    {
+      "text": "Maps really matter, because they inform our understanding of the world around us",
+      "speaker": "Kirsty McNeill",
+      "source_name": "The Telegraph",
+      "source_url": "https://www.telegraph.co.uk/news/2026/12/06/ed-miliband-foreign-office-equal-earth-map"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "Foreign, Commonwealth & Development Office",
+      "kind": "organization"
+    },
+    {
+      "name": "Gerardus Mercator",
+      "kind": "person"
+    },
+    {
+      "name": "Kirsty McNeill",
+      "kind": "person"
+    },
+    {
+      "name": "Africa",
+      "kind": "place"
+    },
+    {
+      "name": "Greenland",
+      "kind": "place"
+    },
+    {
+      "name": "Britain",
+      "kind": "place"
+    }
+  ]
+}

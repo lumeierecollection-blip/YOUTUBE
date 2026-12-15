@@ -1,0 +1,66 @@
+{
+  "channel_id": "9",
+  "topic_slug": "uk-foreign-office-adopts-equal-earth-map-2026",
+  "format": "shorts",
+  "hook": "The 1569 Mercator map distorts land sizes, making Africa appear much smaller than it truly is.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "The 1569 Mercator map distorts land sizes, making Africa appear much smaller than it truly is.",
+      "b_roll": [
+        "Mercator map projection distortion visual"
+      ],
+      "text_overlay": {
+        "text": "The Map Lie"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "In December 2026, the Foreign, Commonwealth & Development Office announced a shift to the Equal Earth map. Why is the Foreign, Commonwealth & Development Office correcting how we view Africa and Britain?",
+      "b_roll": [
+        "Foreign, Commonwealth & Development Office logo",
+        "Mercator map graphic",
+        "Map of Africa and Britain side by side"
+      ],
+      "text_overlay": {
+        "text": "December 2026: Map Shift"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "But Flemish cartographer Gerardus Mercator established his map in 1569 specifically to help sailors navigate.",
+      "b_roll": [
+        "Historical compass and ship navigation chart"
+      ],
+      "text_overlay": {
+        "text": "1569: Sailor's Tool"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "The Equal Earth projection corrects Mercator's 1569 distortions, showing Africa's true scale against Greenland and Britain.",
+      "b_roll": [
+        "Kirsty McNeill photo",
+        "Equal Earth projection map",
+        "Africa vs Greenland size comparison"
+      ],
+      "text_overlay": {
+        "text": "Equal Earth Projection"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "In December 2026, the Foreign, Commonwealth & Development Office officially replaced the Mercator map with Equal Earth.",
+      "b_roll": [
+        "Global map view"
+      ],
+      "text_overlay": {
+        "text": "2026: Updated Worldview"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.independent.co.uk/news/uk/home-news/uk-foreign-office-mercator-map-changes-britain-africa-b3099336.html",
+    "https://www.telegraph.co.uk/news/2026/12/06/foreign-office-adopts-new-map-that-shrinks-britain1"
+  ]
+}
