@@ -1,0 +1,110 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-49483568584-1",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "This Austrian village only touches the rest of Austria at one single point, the top of this mountain.",
+      "main_point": "Close on the Sorgschrofen summit: Jungholz (red) and the rest of Austria (blue) touching at one point",
+      "visual_objective": "Close on the Sorgschrofen summit: Jungholz (red) and the rest of Austria (blue) touching at one point",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "J1",
+        "J2"
+      ],
+      "start_s": 0,
+      "end_s": 7.166666666666667
+    },
+    {
+      "scene_id": "s2",
+      "narration": "So to drive anywhere else in Austria, you have to leave the country and go through Germany first.",
+      "main_point": "Pull out; the computed road from Jungholz to Schattwald drawn through Germany",
+      "visual_objective": "Pull out; the computed road from Jungholz to Schattwald drawn through Germany",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "J1"
+      ],
+      "start_s": 7.166666666666667,
+      "end_s": 12.633333333333333
+    },
+    {
+      "scene_id": "s3",
+      "narration": "In 1342, a farmer from Wertach in Germany sold it to an Austrian taxman.",
+      "main_point": "Jungholz filled, the 1342 sale as a figure",
+      "visual_objective": "Jungholz filled, the 1342 sale as a figure",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "J3"
+      ],
+      "start_s": 12.633333333333333,
+      "end_s": 18.266666666666666
+    },
+    {
+      "scene_id": "s4",
+      "narration": "Four borders meet right here on the summit.",
+      "main_point": "The summit again: four municipalities around one point",
+      "visual_objective": "The summit again: four municipalities around one point",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "J4"
+      ],
+      "start_s": 18.266666666666666,
+      "end_s": 21.133333333333333
+    },
+    {
+      "scene_id": "s5",
+      "narration": "It even used the German mark until 2002.",
+      "main_point": "Jungholz with the currency label",
+      "visual_objective": "Jungholz with the currency label",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "J5"
+      ],
+      "start_s": 21.133333333333333,
+      "end_s": 24.333333333333332
+    },
+    {
+      "scene_id": "s6",
+      "narration": "Fewer than three hundred people, three bank branches.",
+      "main_point": "The village close up with the bank figure",
+      "visual_objective": "The village close up with the bank figure",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "J6"
+      ],
+      "start_s": 24.333333333333332,
+      "end_s": 26.833333333333332
+    },
+    {
+      "scene_id": "s7",
+      "narration": "Letters can carry either a German or an Austrian postcode.",
+      "main_point": "Jungholz with the two postcode label",
+      "visual_objective": "Jungholz with the two postcode label",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "J7"
+      ],
+      "start_s": 26.833333333333332,
+      "end_s": 30.866666666666667
+    },
+    {
+      "scene_id": "s8",
+      "narration": "Would you keep your money here?",
+      "main_point": "Pull back to Jungholz between Germany and Austria, then the question",
+      "visual_objective": "Pull back to Jungholz between Germany and Austria, then the question",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [],
+      "start_s": 30.866666666666667,
+      "end_s": 32.766666666666666
+    }
+  ]
+}
