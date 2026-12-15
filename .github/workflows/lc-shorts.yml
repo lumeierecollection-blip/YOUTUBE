@@ -1,0 +1,112 @@
+name: lc-shorts
+
+# Last Clause Shorts cut from the finished Ticketmaster long-form (render run in request.json, artifact "episode"), so every line
+# is a line the long-form already passed its fact gates with. For each Short: the cut points are found by speech recognition on
+# the long-form's own soundtrack (faster-whisper word times, matched to the first and last words of the chosen script lines),
+# the picture is reframed to 9:16 (the long-form sharp in the middle over a blurred, darkened fill of itself), the title sits on
+# top, captions are built from the same word times. Fails if a Short is over 35 s. Videos are a run artifact only (no upload);
+# contact sheets are committed under reverse-engineering/lc-shorts/. Triggers on claude/** when its request.json changes.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["reverse-engineering/lc-shorts/request.json"]
+permissions:
+  contents: write
+jobs:
+  cut:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: for t in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-roboto imagemagick && break; sleep 15; done
+      - run: pip install -q faster-whisper "av<14"
+      - name: Fetch the long-form
+        run: |
+          RUN=$(python -c "import json;print(json.load(open('reverse-engineering/lc-shorts/request.json'))['run'])")
+          gh run download $RUN -n episode -D /tmp/ep -R "$GITHUB_REPOSITORY"
+          F=$(find /tmp/ep -name "*.mp4" -size +5M | head -1); echo "LF=$F" >> $GITHUB_ENV; ffprobe -v error -show_entries format=duration:stream=width,height -of compact "$F"
+      - name: Cut, reframe, caption
+        run: |
+          mkdir -p /tmp/out reverse-engineering/lc-shorts
+          python - <<'PY'
+          import json, os, re, subprocess, sys
+          from faster_whisper import WhisperModel
+          req = json.load(open("reverse-engineering/lc-shorts/request.json")); LF = os.environ["LF"]
+          subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", LF, "-ac", "1", "-ar", "16000", "/tmp/lf.wav"], check=True)
+          segs, _ = WhisperModel("small.en", device="cpu", compute_type="int8").transcribe("/tmp/lf.wav", language="en", word_timestamps=True, beam_size=1, vad_filter=True)
+          W = [(w.start, w.end, w.word.strip()) for s in segs for w in s.words]
+          json.dump(W, open("reverse-engineering/lc-shorts/words.json", "w"))
+          norm = lambda x: re.sub(r"[^a-z0-9]", "", x.lower())
+          # An anchor is a number-free phrase (the recogniser writes numbers as digits); the cut snaps to the start (or end) of the
+          # sentence that contains it, so a Short always starts and ends on a whole sentence of the long-form's narration.
+          stop = lambda w: re.search(r"[.?!]$", w)
+          def find(phrase, after=0.0, end=False):
+              p = [norm(t) for t in phrase.split()]; p = [t for t in p if t]
+              for i in range(len(W) - len(p) + 1):
+                  if W[i][0] < after: continue
+                  if all(norm(W[i + k][2]) == p[k] for k in range(len(p))):
+                      if end:
+                          j = i + len(p) - 1
+                          while j < len(W) - 1 and not stop(W[j][2]): j += 1
+                          return W[j][1]
+                      j = i
+                      while j > 0 and not stop(W[j - 1][2]): j -= 1
+                      return W[j][0]
+              sys.exit(f"phrase not found in the soundtrack: {phrase!r}")
+          def ts(t): h = int(t // 3600); m = int(t % 3600 // 60); s = t % 60; return f"{h}:{m:02d}:{s:05.2f}"
+          report = []
+          for sh in req["shorts"]:
+              parts = []
+              for a, b in sh["spans"]:
+                  t0 = find(a); t1 = find(b, after=t0, end=True); parts.append((max(0, t0 - 0.12), t1 + 0.25))
+              dur = sum(b - a for a, b in parts)
+              if dur > 35: sys.exit(f"{sh['name']} is {dur:.1f} s; the Shorts limit here is 35 s")
+              # captions: word times re-based onto the Short's own clock, two or three words at a time
+              ev, clock = [], 0.0
+              for a, b in parts:
+                  ws = [w for w in W if w[0] >= a - 0.02 and w[1] <= b + 0.02]
+                  chunk = []
+                  for w in ws:
+                      chunk.append(w)
+                      if len(chunk) == 3 or re.search(r"[.,?!]$", w[2]):
+                          ev.append((chunk[0][0] - a + clock, chunk[-1][1] - a + clock, " ".join(x[2] for x in chunk))); chunk = []
+                  if chunk: ev.append((chunk[0][0] - a + clock, chunk[-1][1] - a + clock, " ".join(x[2] for x in chunk)))
+                  clock += b - a
+              ev = [(s, (ev[i + 1][0] if i + 1 < len(ev) else e), t) for i, (s, e, t) in enumerate(ev)]
+              ass = ["[Script Info]", "PlayResX: 1080", "PlayResY: 1920", "", "[V4+ Styles]",
+                     "Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, Outline, Shadow, Alignment, MarginL, MarginR, MarginV",
+                     "Style: Cap,Roboto,92,&H00FFFFFF,&H00000000,&H64000000,-1,7,3,2,60,60,430",
+                     "Style: Title,Roboto,76,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,8,70,70,250", "", "[Events]",
+                     "Format: Layer, Start, End, Style, Text",
+                     f"Dialogue: 1,{ts(0)},{ts(dur)},Title,{sh['title'].upper()}"]
+              ass += [f"Dialogue: 0,{ts(s)},{ts(e)},Cap,{t}" for s, e, t in ev]
+              open(f"/tmp/{sh['name']}.ass", "w").write("\n".join(ass))
+              # picture: concatenate the spans, then 9:16 = blurred, darkened fill + the long-form sharp at 1080 wide, 70 px above centre
+              inputs, fc = [], []
+              for i, (a, b) in enumerate(parts):
+                  inputs += ["-ss", f"{a:.3f}", "-t", f"{b - a:.3f}", "-i", LF]
+                  fc.append(f"[{i}:v]setpts=PTS-STARTPTS,fps=30[v{i}];[{i}:a]asetpts=PTS-STARTPTS,afade=t=in:d=0.08,afade=t=out:st={b - a - 0.12:.3f}:d=0.12[a{i}]")
+              n = len(parts)
+              fc.append("".join(f"[v{i}][a{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=1[cv][ca]")
+              fc.append("[cv]split[c1][c2];[c1]scale=-2:1920,crop=1080:1920,gblur=sigma=40,eq=brightness=-0.22[bg];[c2]scale=1080:-2[fg];[bg][fg]overlay=0:(H-h)/2-70[pic]")
+              fc.append(f"[pic]subtitles=/tmp/{sh['name']}.ass[v]")
+              out = f"/tmp/out/{sh['name']}.mp4"
+              subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[ca]", "-c:v", "libx264", "-crf", "20", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True)
+              real = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", out], capture_output=True, text=True).stdout)
+              subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", out, "-vf", "fps=1/3,scale=270:-1", f"/tmp/{sh['name']}-%02d.png"], check=True)
+              subprocess.run(f"montage /tmp/{sh['name']}-*.png -tile 6x -geometry +3+3 -background '#111' reverse-engineering/lc-shorts/{sh['name']}-sheet.jpg", shell=True, check=True)
+              report.append(f"- {sh['name']}: {real:.1f} s, title \"{sh['title']}\", spans {[(round(a, 2), round(b, 2)) for a, b in parts]}")
+          open("reverse-engineering/lc-shorts/REPORT.md", "w").write("# Last Clause Shorts\n\nCut from render run %s (artifact episode).\n\n" % req["run"] + "\n".join(report) + "\n")
+          print("\n".join(report))
+          PY
+      - uses: actions/upload-artifact@v4
+        with: { name: lc-shorts, path: /tmp/out }
+      - name: Commit sheets and report
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reverse-engineering/lc-shorts; git diff --cached --quiet && exit 0
+          git commit -m "lc-shorts: contact sheets and report (run ${GITHUB_RUN_ID})"
+          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break || sleep 5; done
