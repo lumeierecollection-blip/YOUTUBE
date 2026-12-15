@@ -1,0 +1,30 @@
+name: lowq
+# Low-quality review copies (480p, small) of finished videos named in reverse-engineering/lowq/request.json, as one artifact "lowq".
+# Every mp4 over 1 MB in each named artifact is transcoded (several Shorts can share one artifact). Nothing is committed or uploaded.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["reverse-engineering/lowq/request.json"]
+permissions:
+  contents: read
+jobs:
+  lowq:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: for t in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && break; sleep 15; done
+      - run: |
+          mkdir -p /tmp/out
+          python3 -c "import json; [print(i['name'], i['run'], i['artifact']) for i in json.load(open('reverse-engineering/lowq/request.json'))['items']]" > /tmp/items.txt
+          while read name run art; do
+            gh run download $run -p "$art" -D /tmp/in-$name -R "$GITHUB_REPOSITORY" || { echo "MISSING $name"; continue; }
+            find /tmp/in-$name -name "*.mp4" -size +1M ! -name ".*" | while read f; do
+              b=$(basename "$f" .mp4); o="/tmp/out/${name}--${b}.mp4"
+              ffmpeg -nostdin -v error -y -i "$f" -vf "scale='if(gt(iw,ih),854,480)':-2" -c:v libx264 -crf 31 -preset veryfast -c:a aac -b:a 64k -movflags +faststart "$o" && ls -la "$o"
+            done
+          done < /tmp/items.txt
+          du -sh /tmp/out
+      - uses: actions/upload-artifact@v4
+        with: { name: lowq, path: /tmp/out }
