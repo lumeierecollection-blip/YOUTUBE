@@ -1,0 +1,75 @@
+{
+  "measured_wpm": 180.5,
+  "voice": "gemini:Rasalgethi",
+  "sentences": [
+    {
+      "text": "This Austrian valley has no road to the rest of Austria at all.",
+      "scene": 0,
+      "claim_ids": [
+        "K1"
+      ]
+    },
+    {
+      "text": "Its only road runs north into Germany.",
+      "scene": 1,
+      "claim_ids": [
+        "K2"
+      ]
+    },
+    {
+      "text": "Until 1995 it even used the German Mark.",
+      "scene": 2,
+      "claim_ids": [
+        "K3"
+      ]
+    },
+    {
+      "text": "It still has a German postcode.",
+      "scene": 3,
+      "claim_ids": [
+        "K4"
+      ]
+    },
+    {
+      "text": "Its sales tax matches Germany's, and billions in German money has been hidden here.",
+      "scene": 4,
+      "claim_ids": [
+        "K5"
+      ]
+    },
+    {
+      "text": "And Austrian police can't drive an arrested German out through Germany, so they fly them out by helicopter instead.",
+      "scene": 5,
+      "claim_ids": [
+        "K6"
+      ]
+    },
+    {
+      "text": "Even the ambulances here are German, run by the Bavarian Red Cross.",
+      "scene": 6,
+      "claim_ids": [
+        "K7"
+      ]
+    },
+    {
+      "text": "Austria, or Germany?",
+      "scene": 7,
+      "claim_ids": [],
+      "allow_no_claim": true,
+      "editorial": "question to the viewer, not a factual claim"
+    }
+  ],
+  "words": 82,
+  "estimated_seconds": 31.4,
+  "inside_window": true,
+  "kept": [
+    "post",
+    "services",
+    "hook",
+    "route",
+    "history",
+    "tax",
+    "police",
+    "cta"
+  ]
+}
