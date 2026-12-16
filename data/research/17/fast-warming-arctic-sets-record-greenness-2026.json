@@ -1,0 +1,123 @@
+{
+  "topic_slug": "fast-warming-arctic-sets-record-greenness-2026",
+  "strongest_angle": "In 2026, satellite measurements from MODIS revealed that Arctic tundra poleward of 60 degrees North reached its highest greenness level in recorded satellite history, driven by rapid Arctic warming occurring 3 times faster than the global average.",
+  "key_facts": [
+    {
+      "fact": "According to the Arctic Report Card, MODIS satellite data recorded Arctic tundra greenness reaching a record peak during the 2026 growing season across a 27-year satellite dataset.",
+      "source_url": "https://arcticreportcard.org/-/media/ARC/Files/ARC_2026-Tundra-Greenness.pdf",
+      "source_name": "Arctic Report Card 2026",
+      "confidence": "high"
+    },
+    {
+      "fact": "The AGU Newsroom reported that 2026 ranked as the 6th warmest year in the Arctic region since instrumental tracking began in 1900.",
+      "source_url": "https://news.agu.org/press-release/the-arctic-is-becoming-greener-and-more-fire-prone-while-its-ocean-waters-are-increasingly-acidic",
+      "source_name": "AGU Newsroom",
+      "confidence": "high"
+    },
+    {
+      "fact": "The AGU Newsroom documented that all 10 of the warmest years recorded in the Arctic region since 1900 occurred after the year 2016.",
+      "source_url": "https://news.agu.org/press-release/the-arctic-is-becoming-greener-and-more-fire-prone-while-its-ocean-waters-are-increasingly-acidic",
+      "source_name": "AGU Newsroom",
+      "confidence": "high"
+    },
+    {
+      "fact": "The Arctic Report Card standard definition covers land and oceans poleward of 60 degrees North, where regional temperatures rose 3 times faster than the global average over 50 years.",
+      "source_url": "https://arcticreportcard.org/executive-summary",
+      "source_name": "Arctic Report Card 2026",
+      "confidence": "high"
+    },
+    {
+      "fact": "James Dinneen reported in Nature that unusual warmth and snowmelt drove Arctic tundra vegetation to record satellite greenness in 2026.",
+      "source_url": "https://www.nature.com/articles/d41586-026-04018-7",
+      "source_name": "Nature",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Record greenness year",
+      "value": 2026,
+      "unit": "year",
+      "source_url": "https://arcticreportcard.org/-/media/ARC/Files/ARC_2026-Tundra-Greenness.pdf"
+    },
+    {
+      "label": "MODIS satellite dataset duration",
+      "value": 27,
+      "unit": "years",
+      "source_url": "https://arcticreportcard.org/-/media/ARC/Files/ARC_2026-Tundra-Greenness.pdf"
+    },
+    {
+      "label": "2026 Arctic temperature rank since 1900",
+      "value": 6,
+      "unit": "rank",
+      "source_url": "https://news.agu.org/press-release/the-arctic-is-becoming-greener-and-more-fire-prone-while-its-ocean-waters-are-increasingly-acidic"
+    },
+    {
+      "label": "Temperature tracking start year",
+      "value": 1900,
+      "unit": "year",
+      "source_url": "https://news.agu.org/press-release/the-arctic-is-becoming-greener-and-more-fire-prone-while-its-ocean-waters-are-increasingly-acidic"
+    },
+    {
+      "label": "Warmest Arctic years occurring post-2016",
+      "value": 10,
+      "unit": "years",
+      "source_url": "https://news.agu.org/press-release/the-arctic-is-becoming-greener-and-more-fire-prone-while-its-ocean-waters-are-increasingly-acidic"
+    },
+    {
+      "label": "Modern warm period start year",
+      "value": 2016,
+      "unit": "year",
+      "source_url": "https://news.agu.org/press-release/the-arctic-is-becoming-greener-and-more-fire-prone-while-its-ocean-waters-are-increasingly-acidic"
+    },
+    {
+      "label": "Arctic boundary latitude",
+      "value": 60,
+      "unit": "degrees North",
+      "source_url": "https://arcticreportcard.org/executive-summary"
+    },
+    {
+      "label": "Arctic warming rate multiplier vs global average",
+      "value": 3,
+      "unit": "multiplier",
+      "source_url": "https://arcticreportcard.org/executive-summary"
+    },
+    {
+      "label": "Arctic warming evaluation timeframe",
+      "value": 50,
+      "unit": "years",
+      "source_url": "https://arcticreportcard.org/executive-summary"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "James Dinneen",
+      "kind": "person"
+    },
+    {
+      "name": "Nature",
+      "kind": "organization"
+    },
+    {
+      "name": "Arctic Report Card",
+      "kind": "organization"
+    },
+    {
+      "name": "AGU Newsroom",
+      "kind": "organization"
+    },
+    {
+      "name": "MODIS",
+      "kind": "object"
+    },
+    {
+      "name": "Arctic tundra",
+      "kind": "place"
+    },
+    {
+      "name": "60 degrees North",
+      "kind": "place"
+    }
+  ]
+}

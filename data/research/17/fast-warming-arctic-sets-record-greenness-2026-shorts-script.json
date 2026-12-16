@@ -1,0 +1,88 @@
+{
+  "channel_id": "17",
+  "topic_slug": "fast-warming-arctic-sets-record-greenness-2026",
+  "format": "shorts",
+  "hook": "In 2026, satellites tracked peak Arctic greenness across a 27-year dataset.",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "0:00-0:05",
+      "voiceover": "In 2026, satellites tracked peak Arctic greenness across a 27-year dataset.",
+      "visual_cue": "High-altitude orbital view of the Arctic tundra turning green over spectral layers.",
+      "sfx_cue": "Low wind rumble transitioning into soft digital shimmer",
+      "b_roll": [
+        "MODIS satellite view of Arctic circle ice and tundra",
+        "Orbital composite of northern high latitudes"
+      ],
+      "text_overlay": {
+        "text": "2026: Record Arctic Greenness"
+      },
+      "transition_out": "Quick whip pan to climate map"
+    },
+    {
+      "id": "setup",
+      "timing": "0:05-0:18",
+      "voiceover": "Poleward of 60 degrees North, temperatures rose 3 times faster over 50 years. The AGU Newsroom ranked 2026 as 6th warmest since 1900. Where did the Arctic heat go?",
+      "visual_cue": "Animated map highlighting land poleward of 60 degrees North with regional temperature trend lines.",
+      "sfx_cue": "Subtle pulse clock ticking with wind swoosh",
+      "b_roll": [
+        "60 degrees North latitude map highlight",
+        "Historical temperature bar chart starting from 1900"
+      ],
+      "text_overlay": {
+        "text": "3x Faster Warming Since 1900"
+      },
+      "transition_out": "Dissolve into snowmelt footage"
+    },
+    {
+      "id": "rehook",
+      "timing": "0:18-0:23",
+      "voiceover": "But that warmth didn't disappear; it drove Arctic tundra vegetation to record greenness in 2026.",
+      "visual_cue": "Time-lapse of Arctic snow melting rapidly to reveal vibrant tundra moss and shrubs.",
+      "sfx_cue": "Ice cracking followed by ambient tundra breeze",
+      "b_roll": [
+        "Time-lapse tundra snowmelt revealing green vegetation",
+        "Macro shot of Arctic shrub growth"
+      ],
+      "text_overlay": {
+        "text": "Accelerated Snowmelt"
+      },
+      "transition_out": "Fast slide right"
+    },
+    {
+      "id": "payoff",
+      "timing": "0:23-0:38",
+      "voiceover": "MODIS satellite data recorded Arctic tundra greenness hitting a peak in 2026. James Dinneen reported in Nature that snowmelt drove this plant expansion. All 10 warmest Arctic years since 1900 occurred after 2016.",
+      "visual_cue": "MODIS satellite sensor graphics overlaying vegetation index data over Arctic landscape.",
+      "sfx_cue": "Digital chime confirming dataset peak match",
+      "b_roll": [
+        "MODIS satellite sensor rendering in orbit",
+        "Nature journal digital article header",
+        "Timeline highlighting 10 warmest years post-2016"
+      ],
+      "text_overlay": {
+        "text": "All 10 Warmest Years Post-2016"
+      },
+      "transition_out": "Slow dissolve to satellite view"
+    },
+    {
+      "id": "close",
+      "timing": "0:38-0:43",
+      "voiceover": "The 27-year satellite dataset recorded an unprecedented greening event.",
+      "visual_cue": "Cinematic wide satellite view of greening tundra poleward of 60 degrees North.",
+      "sfx_cue": "Deep resonant bass boom fading out",
+      "b_roll": [
+        "Orbital view of Arctic tundra greenness distribution"
+      ],
+      "text_overlay": {
+        "text": "27-Year Record Peak"
+      },
+      "transition_out": "Fade to black"
+    }
+  ],
+  "sources_used": [
+    "https://arcticreportcard.org/-/media/ARC/Files/ARC_2026-Tundra-Greenness.pdf",
+    "https://news.agu.org/press-release/the-arctic-is-becoming-greener-and-more-fire-prone-while-its-ocean-waters-are-increasingly-acidic",
+    "https://www.nature.com/articles/d41586-026-04018-7"
+  ]
+}
