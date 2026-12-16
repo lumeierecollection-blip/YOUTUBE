@@ -1,0 +1,81 @@
+{
+  "topic_slug": "world-building-lived-in-universe-design",
+  "strongest_angle": "Analyzing architectural worldbuilding layers and historical forces like occupation and urban repurposing in fictional universes.",
+  "key_facts": [
+    {
+      "fact": "Mythcreants published an analysis by Oren Ashkenazi in May 2016 detailing five ways to make fictional worlds feel lived-in by avoiding homogenous character groups.",
+      "source_url": "https://mythcreants.com/blog/five-ways-to-make-your-world-feel-lived-in",
+      "source_name": "Mythcreants",
+      "confidence": "high"
+    },
+    {
+      "fact": "Jeff VanderMeer's Wonderbook web extras outline operational realities such as urban re-construction and repurposing spaces to favor an occupier.",
+      "source_url": "https://wonderbooknow.com/web-extras/operational-realities",
+      "source_name": "Wonderbook",
+      "confidence": "high"
+    },
+    {
+      "fact": "Signum University published Mythmoot III research on worldbuilding design patterns analyzing J.R.R. Tolkien's concept of inner consistency.",
+      "source_url": "https://signumuniversity.org/wp-content/uploads/2016/09/Mythmoot-III-Brierly-N-Trevor-Worldbuilding-Design-Patterns-in-Tolkien.pdf",
+      "source_name": "Signum University",
+      "confidence": "high"
+    },
+    {
+      "fact": "The TEXT journal published an article by Nicola Alter in April 2011 examining the creation of a sense of place and credible false realities in fantasy fiction.",
+      "source_url": "https://textjournal.scholasticahq.com/article/31313-creating-a-sense-of-place-in-fantasy-fiction",
+      "source_name": "TEXT Journal",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Publication Year",
+      "value": 2016,
+      "unit": "year",
+      "source_url": "https://mythcreants.com/blog/five-ways-to-make-your-world-feel-lived-in"
+    },
+    {
+      "label": "Mythmoot Edition",
+      "value": 3,
+      "unit": "edition",
+      "source_url": "https://signumuniversity.org/wp-content/uploads/2016/09/Mythmoot-III-Brierly-N-Trevor-Worldbuilding-Design-Patterns-in-Tolkien.pdf"
+    },
+    {
+      "label": "Publication Year",
+      "value": 2011,
+      "unit": "year",
+      "source_url": "https://textjournal.scholasticahq.com/article/31313-creating-a-sense-of-place-in-fantasy-fiction"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Oren Ashkenazi",
+      "kind": "person"
+    },
+    {
+      "name": "Mythcreants",
+      "kind": "organization"
+    },
+    {
+      "name": "Jeff VanderMeer",
+      "kind": "person"
+    },
+    {
+      "name": "Wonderbook",
+      "kind": "object"
+    },
+    {
+      "name": "Signum University",
+      "kind": "organization"
+    },
+    {
+      "name": "J.R.R. Tolkien",
+      "kind": "person"
+    },
+    {
+      "name": "Nicola Alter",
+      "kind": "person"
+    }
+  ]
+}

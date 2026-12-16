@@ -1,0 +1,93 @@
+{
+  "channel_id": "7",
+  "topic_slug": "world-building-lived-in-universe-design",
+  "format": "shorts",
+  "hook": "In May 2016, Mythcreants showed how five rules help fantasy worlds feel like they're lived-in.",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "0:00-0:05",
+      "voiceover": "In May 2016, Mythcreants showed how five rules help fantasy worlds feel like they're lived-in.",
+      "visual_cue": "Architectural blueprints fading into a stylized fantasy map with parchment texture",
+      "sfx_cue": "Parchment paper sliding open",
+      "b_roll": [
+        "Parchment map texture",
+        "Architectural line drawing"
+      ],
+      "animation_cue": "Slow slow zoom into central map icon",
+      "transition_out": "Cut",
+      "text_overlay": {
+        "text": "5 Worldbuilding Rules"
+      }
+    },
+    {
+      "id": "setup",
+      "timing": "0:05-0:18",
+      "voiceover": "TEXT journal's April 2011 article by Nicola Alter shows how fantasy doesn't fail at creating credible false realities. What builds that credible false reality?",
+      "visual_cue": "Historical manuscripts overlaying academic journal pages of TEXT journal and Signum University emblem",
+      "sfx_cue": "Soft page turn",
+      "b_roll": [
+        "Ancient library bookshelves",
+        "Academic manuscript pages"
+      ],
+      "animation_cue": "Pan left across historical document layout",
+      "transition_out": "Dissolve",
+      "text_overlay": {
+        "text": "Credible False Realities"
+      }
+    },
+    {
+      "id": "rehook",
+      "timing": "0:18-0:24",
+      "voiceover": "However, Wonderbook's web extras explain how occupiers don't hesitate to reconstruct urban spaces to favor themselves.",
+      "visual_cue": "Drafting compass sketching urban city walls over occupied fortress schematic",
+      "sfx_cue": "Low bass drone rumble",
+      "b_roll": [
+        "Medieval fortress ruins",
+        "City grid mapping visual"
+      ],
+      "animation_cue": "Quick push in on city fortress wall",
+      "transition_out": "Cut",
+      "text_overlay": {
+        "text": "Operational Realities"
+      }
+    },
+    {
+      "id": "payoff",
+      "timing": "0:24-0:40",
+      "voiceover": "Ashkenazi published 5 methods in Mythcreants to stop character groups from feeling homogenous. Tolkien's core concept of inner consistency.",
+      "visual_cue": "Split diagram showing city reconstruction layers alongside Tolkien manuscript design notes",
+      "sfx_cue": "Subtle cinematic riser",
+      "b_roll": [
+        "Fantasy city architecture sketch",
+        "Manuscript analysis diagrams"
+      ],
+      "animation_cue": "Vertical slide up across architectural layers",
+      "transition_out": "Fade to black",
+      "text_overlay": {
+        "text": "Inner Consistency"
+      }
+    },
+    {
+      "id": "close",
+      "timing": "0:40-0:45",
+      "voiceover": "Mythmoot 3 proved that design patterns sustain every lived-in universe.",
+      "visual_cue": "Final macro shot of fantasy world map illuminated by soft focal light",
+      "sfx_cue": "Deep resonant tone fade",
+      "b_roll": [
+        "Macro illuminated fantasy map"
+      ],
+      "animation_cue": "Slow pull back to frame center",
+      "transition_out": "None",
+      "text_overlay": {
+        "text": "Lived-In Universes"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://mythcreants.com/blog/five-ways-to-make-your-world-feel-lived-in",
+    "https://wonderbooknow.com/web-extras/operational-realities",
+    "https://signumuniversity.org/wp-content/uploads/2016/09/Mythmoot-III-Brierly-N-Trevor-Worldbuilding-Design-Patterns-in-Tolkien.pdf",
+    "https://textjournal.scholasticahq.com/article/31313-creating-a-sense-of-place-in-fantasy-fiction"
+  ]
+}
