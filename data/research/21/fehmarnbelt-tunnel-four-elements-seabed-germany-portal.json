@@ -1,0 +1,75 @@
+{
+  "topic_slug": "fehmarnbelt-tunnel-four-elements-seabed-germany-portal",
+  "strongest_angle": "Examine the Fehmarnbelt Tunnel construction milestones, including four elements placed on the seabed, the completion of structural works at the German tunnel portal in October 2026 after three years, and the postponement of special element immersion due to rubber gasket repairs.",
+  "key_facts": [
+    {
+      "fact": "With the immersion of the fourth tunnel element, the Fehmarnbelt project is approaching the first kilometre of completed tunnel between Denmark and Germany.",
+      "source_url": "https://femern.com/press/news/the-fehmarnbelt-tunnel-is-approaching-its-first-kilometre",
+      "source_name": "Femern A/S",
+      "confidence": "high"
+    },
+    {
+      "fact": "On October 30, 2026, structural works on the tunnel portal on the German side were completed after around three years of construction.",
+      "source_url": "https://femern.com/press/news/german-tunnel-portal-structural-works-completed",
+      "source_name": "Femern A/S",
+      "confidence": "high"
+    },
+    {
+      "fact": "The project's next milestone, immersing the first of ten special elements, has been postponed while damage to the rubber gasket is being repaired.",
+      "source_url": "https://cewmagazine.com/fehmarnbelt-tunnel-update",
+      "source_name": "CEW Magazine",
+      "confidence": "high"
+    },
+    {
+      "fact": "The Danish tunnel portal has been completed and covered with soil, including a railway ramp more than 800 metres long.",
+      "source_url": "https://femern.com/the-tunnel/project-status",
+      "source_name": "Femern A/S",
+      "confidence": "medium"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Tunnel elements immersed",
+      "value": 4,
+      "unit": "elements",
+      "source_url": "https://femern.com/press/news/the-fehmarnbelt-tunnel-is-approaching-its-first-kilometre"
+    },
+    {
+      "label": "German portal construction duration",
+      "value": 3,
+      "unit": "years",
+      "source_url": "https://femern.com/press/news/german-tunnel-portal-structural-works-completed"
+    },
+    {
+      "label": "Special elements total",
+      "value": 10,
+      "unit": "elements",
+      "source_url": "https://cewmagazine.com/fehmarnbelt-tunnel-update"
+    },
+    {
+      "label": "Danish railway ramp length",
+      "value": 800,
+      "unit": "metres",
+      "source_url": "https://femern.com/the-tunnel/project-status"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Fehmarnbelt Tunnel",
+      "kind": "object"
+    },
+    {
+      "name": "Denmark",
+      "kind": "place"
+    },
+    {
+      "name": "Germany",
+      "kind": "place"
+    },
+    {
+      "name": "Lolland",
+      "kind": "place"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "channel_id": "21",
+  "topic_slug": "fehmarnbelt-tunnel-four-elements-seabed-germany-portal",
+  "format": "shorts",
+  "hook": "Immersing 4 tunnel elements hasn't finished Denmark's Fehmarnbelt project, but it's approaching its first kilometre.",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "00:00-00:06",
+      "voiceover": "Immersing 4 tunnel elements hasn't finished Denmark's Fehmarnbelt project, but it's approaching its first kilometre.",
+      "visual_cue": "Underwater view of concrete tunnel element settling onto seabed between Denmark and Germany",
+      "sfx_cue": "deep low sub rumble",
+      "b_roll": [
+        "Fehmarnbelt tunnel element immersion operation footage"
+      ],
+      "transition_out": "cut",
+      "text_overlay": {
+        "text": "4 ELEMENTS IMMERSED"
+      }
+    },
+    {
+      "id": "setup",
+      "timing": "00:06-00:20",
+      "voiceover": "On October 30, 2026, German portal structural works finished after 3 years. The Danish portal includes an 800 metre railway ramp. What delayed the immersion of 10 special elements?",
+      "visual_cue": "Time-lapse of heavy machinery completing the portal structure on the German coastline",
+      "sfx_cue": "industrial construction hum",
+      "b_roll": [
+        "German tunnel portal structural works construction",
+        "Danish tunnel portal covered with soil and railway ramp"
+      ],
+      "transition_out": "fade",
+      "text_overlay": {
+        "text": "GERMAN PORTAL COMPLETED"
+      }
+    },
+    {
+      "id": "rehook",
+      "timing": "00:20-00:26",
+      "voiceover": "But damage to a rubber gasket postponed placing the first of 10 special elements.",
+      "visual_cue": "Macro shot of industrial rubber seal gasket undergoing repair inspection",
+      "sfx_cue": "metallic tension hit",
+      "b_roll": [
+        "Tunnel element rubber gasket seal inspection"
+      ],
+      "transition_out": "cut",
+      "text_overlay": {
+        "text": "GASKET REPAIR DELAY"
+      }
+    },
+    {
+      "id": "payoff",
+      "timing": "00:26-00:42",
+      "voiceover": "Workers are repairing the damaged rubber gasket before placing the first of 10 elements. The work secures the seabed connection between Denmark and Germany.",
+      "visual_cue": "Animation showing rubber gasket sealing mechanism between submerged tunnel sections",
+      "sfx_cue": "mechanical lock click",
+      "b_roll": [
+        "Special element immersion preparation in trench",
+        "Subsea seabed tunnel alignment graphics"
+      ],
+      "transition_out": "cut",
+      "text_overlay": {
+        "text": "CONNECTING DENMARK & GERMANY"
+      }
+    },
+    {
+      "id": "close",
+      "timing": "00:42-00:47",
+      "voiceover": "Crews are now working to complete the first 1 kilometre link between Denmark and Germany.",
+      "visual_cue": "Wide aerial shot of the marine construction site stretching across the Fehmarnbelt strait",
+      "sfx_cue": "resolving atmospheric swell",
+      "b_roll": [
+        "Fehmarnbelt tunnel marine construction site aerial view"
+      ],
+      "transition_out": "fade_to_black",
+      "text_overlay": {
+        "text": "FEHMARNBELT TUNNEL"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://femern.com/press/news/the-fehmarnbelt-tunnel-is-approaching-its-first-kilometre",
+    "https://femern.com/press/news/german-tunnel-portal-structural-works-completed",
+    "https://cewmagazine.com/fehmarnbelt-tunnel-update",
+    "https://femern.com/the-tunnel/project-status"
+  ]
+}
