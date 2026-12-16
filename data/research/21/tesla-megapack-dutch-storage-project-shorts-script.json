@@ -1,0 +1,92 @@
+{
+  "channel_id": "21",
+  "topic_slug": "tesla-megapack-dutch-storage-project",
+  "format": "shorts",
+  "hook": "Tesla's building a massive installation in Vlissingen delivering 350 megawatts of power to the grid.",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "0:00-0:05",
+      "voiceover": "Tesla's building a massive installation in Vlissingen delivering 350 megawatts of power to the grid.",
+      "visual_cue": "Wide aerial pan across industrial port terrain in Vlissingen showing foundation pads prepared for energy infrastructure.",
+      "sfx_cue": "Deep sub-bass drone rumble",
+      "b_roll": [
+        "Vlissingen industrial port aerial overview",
+        "Utility grid sub-station transformers"
+      ],
+      "animation_cue": "Fade in title card with port coordinates",
+      "transition_out": "Hard cut on beat",
+      "text_overlay": {
+        "text": "372 BATTERY SYSTEMS"
+      }
+    },
+    {
+      "id": "setup",
+      "timing": "0:05-0:20",
+      "voiceover": "Does this Tesla facility in Vlissingen provide 350 megawatts of power for the Dutch grid?",
+      "visual_cue": "3D diagram showing industrial container-sized Megapack units aligned in dense rows alongside power inverters.",
+      "sfx_cue": "Electrical hum accenting line transmission",
+      "b_roll": [
+        "Tesla Megapack battery storage installation exterior",
+        "High voltage power lines and electrical grid tower"
+      ],
+      "animation_cue": "Highlight 350 MW readout on technical schematic",
+      "transition_out": "Wipe right",
+      "text_overlay": {
+        "text": "PROJECT MUFASA: 350 MW"
+      }
+    },
+    {
+      "id": "rehook",
+      "timing": "0:20-0:25",
+      "voiceover": "However, Tesla won't bring this 1.4 gigawatt-hour Vlissingen facility online until the year 2027.",
+      "visual_cue": "Timeline graphic advancing from present construction phase to target completion year.",
+      "sfx_cue": "Metallic mechanical click",
+      "b_roll": [
+        "Construction crane lowering heavy electrical enclosure",
+        "Digital calendar interface counting to 2027"
+      ],
+      "animation_cue": "Pulse effect on year 2027 indicator",
+      "transition_out": "Quick cross-dissolve",
+      "text_overlay": {
+        "text": "ONLINE IN 2027"
+      }
+    },
+    {
+      "id": "payoff",
+      "timing": "0:25-0:40",
+      "voiceover": "Project Mufasa reaches a total energy storage capacity of 1.4 gigawatt-hours across the Vlissingen site. The Mufasa facility provides 350 megawatts of power to the Dutch port of Vlissingen.",
+      "visual_cue": "Dynamic energy flow graphic mapping 1.4 GWh capacity discharging into regional power grid nodes.",
+      "sfx_cue": "Rising synth sweep reaching climax",
+      "b_roll": [
+        "Substation control room digital monitor displays",
+        "Aerial view of battery storage containers at dusk"
+      ],
+      "animation_cue": "Glow animation on European grid distribution lines",
+      "transition_out": "Fade to black transition",
+      "text_overlay": {
+        "text": "1.4 GWh STORAGE CAPACITY"
+      }
+    },
+    {
+      "id": "close",
+      "timing": "0:40-0:45",
+      "voiceover": "Vlissingen integrates these 372 Megapack systems for Project Mufasa by the year 2027.",
+      "visual_cue": "High altitude shot of Vlissingen coastline fading out into end graphic with technical specifications summary.",
+      "sfx_cue": "Low tone fade out",
+      "b_roll": [
+        "Vlissingen port shipping channel sunset view",
+        "Completed battery storage park architectural render"
+      ],
+      "animation_cue": "Final logo freeze and slow zoom",
+      "transition_out": "None",
+      "text_overlay": {
+        "text": "VLISSINGEN PROJECT MUFASA"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://electrek.co/2026/12/09/tesla-megapack-netherlands-mufasa-1-4-gwh-battery",
+    "https://interestingengineering.com/energy/tesla-372-megapacks-dutch-battery-storage-project"
+  ]
+}

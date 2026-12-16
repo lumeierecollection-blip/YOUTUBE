@@ -1,0 +1,77 @@
+{
+  "topic_slug": "tesla-megapack-dutch-storage-project",
+  "strongest_angle": "Analysis of the engineering and scale of Tesla's massive battery installation at Vlissingen in the Netherlands, providing 350 megawatts of power and 1.4 gigawatt-hours of energy storage capacity across 372 Megapack systems.",
+  "key_facts": [
+    {
+      "fact": "Tesla is delivering and installing 372 Megapack battery systems for Project Mufasa in the Dutch port of Vlissingen.",
+      "source_url": "https://interestingengineering.com/energy/tesla-372-megapacks-dutch-battery-storage-project",
+      "source_name": "Interesting Engineering",
+      "confidence": "high"
+    },
+    {
+      "fact": "The Mufasa battery energy storage facility in Vlissingen is rated at 350 megawatts of power and 1.4 gigawatt-hours of energy storage capacity.",
+      "source_url": "https://electrek.co/2026/12/09/tesla-megapack-netherlands-mufasa-1-4-gwh-battery",
+      "source_name": "Electrek",
+      "confidence": "high"
+    },
+    {
+      "fact": "Project Mufasa in Vlissingen is scheduled to come online in the year 2027.",
+      "source_url": "https://ioplus.nl/en/posts/tesla-installs-372-megapacks-at-vlissingen-battery-park",
+      "source_name": "IO+",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Megapack units",
+      "value": 372,
+      "unit": "systems",
+      "source_url": "https://electrek.co/2026/12/09/tesla-megapack-netherlands-mufasa-1-4-gwh-battery"
+    },
+    {
+      "label": "Power rating",
+      "value": 350,
+      "unit": "megawatts",
+      "source_url": "https://electrek.co/2026/12/09/tesla-megapack-netherlands-mufasa-1-4-gwh-battery"
+    },
+    {
+      "label": "Energy storage capacity",
+      "value": 1.4,
+      "unit": "gigawatt-hours",
+      "source_url": "https://electrek.co/2026/12/09/tesla-megapack-netherlands-mufasa-1-4-gwh-battery"
+    },
+    {
+      "label": "Target operation year",
+      "value": 2027,
+      "unit": "year",
+      "source_url": "https://electrek.co/2026/12/09/tesla-megapack-netherlands-mufasa-1-4-gwh-battery"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Tesla",
+      "kind": "organization"
+    },
+    {
+      "name": "Vlissingen",
+      "kind": "place"
+    },
+    {
+      "name": "Netherlands",
+      "kind": "place"
+    },
+    {
+      "name": "Mufasa",
+      "kind": "organization"
+    },
+    {
+      "name": "Return",
+      "kind": "organization"
+    },
+    {
+      "name": "SPIE Nederland",
+      "kind": "organization"
+    }
+  ]
+}
