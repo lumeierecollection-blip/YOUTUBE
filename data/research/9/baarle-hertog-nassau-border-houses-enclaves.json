@@ -1,0 +1,85 @@
+{
+  "topic_slug": "baarle-hertog-nassau-border-houses-enclaves",
+  "strongest_angle": "Explore the complex cartographic anomaly of Baarle, where international borders run directly through homes like the house at Loveren 2 and Loveren 19, dividing properties between Baarle-Hertog in Belgium and Baarle-Nassau in the Netherlands.",
+  "key_facts": [
+    {
+      "fact": "In Baarle, a house at Loveren 2 in Baarle-Hertog and Loveren 19 in Baarle-Nassau has the international border running straight through its front door.",
+      "source_url": "https://www.brusselstimes.com/1987760/hidden-belgium-the-house-with-a-border-running-through-the-front-door",
+      "source_name": "The Brussels Times",
+      "confidence": "high"
+    },
+    {
+      "fact": "The village of Baarle includes 16 Belgian exclaves within Dutch territory, which in turn surround seven Dutch areas, alongside an eighth Dutch area near Ginhoven.",
+      "source_url": "https://en.wikipedia.org/wiki/Baarle",
+      "source_name": "Wikipedia",
+      "confidence": "high"
+    },
+    {
+      "fact": "At the De Biergrens beer shop in Baarle, visitors can enter from the Netherlands through one door and exit into Belgium through another, utilizing two different telephone systems and two separate cash registers.",
+      "source_url": "https://www.nytimes.com/2016/08/09/world/what-in-the-world/put-one-foot-wrong-in-this-town-and-youve-left-the-country.html",
+      "source_name": "The New York Times",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Belgian house number",
+      "value": 2,
+      "unit": "house number",
+      "source_url": "https://www.brusselstimes.com/1987760/hidden-belgium-the-house-with-a-border-running-through-the-front-door"
+    },
+    {
+      "label": "Dutch house number",
+      "value": 19,
+      "unit": "house number",
+      "source_url": "https://www.brusselstimes.com/1987760/hidden-belgium-the-house-with-a-border-running-through-the-front-door"
+    },
+    {
+      "label": "Number of Belgian exclaves",
+      "value": 16,
+      "unit": "exclaves",
+      "source_url": "https://en.wikipedia.org/wiki/Baarle"
+    },
+    {
+      "label": "Number of Dutch areas surrounded",
+      "value": 7,
+      "unit": "areas",
+      "source_url": "https://en.wikipedia.org/wiki/Baarle"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "Baarle",
+      "kind": "place"
+    },
+    {
+      "name": "Baarle-Hertog",
+      "kind": "place"
+    },
+    {
+      "name": "Baarle-Nassau",
+      "kind": "place"
+    },
+    {
+      "name": "Loveren",
+      "kind": "place"
+    },
+    {
+      "name": "Ginhoven",
+      "kind": "place"
+    },
+    {
+      "name": "De Biergrens",
+      "kind": "organization"
+    },
+    {
+      "name": "Belgium",
+      "kind": "place"
+    },
+    {
+      "name": "Netherlands",
+      "kind": "place"
+    }
+  ],
+  "quotes": []
+}

@@ -1,0 +1,65 @@
+{
+  "channel_id": "9",
+  "topic_slug": "baarle-hertog-nassau-border-houses-enclaves",
+  "format": "shorts",
+  "hook": "What if an international border ran directly through your front door?",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "What if an international border ran directly through your front door?",
+      "b_roll": [
+        "animated map showing an international border splitting a front door in half"
+      ],
+      "text_overlay": {
+        "text": "Border Through Front Door"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "In the village of Baarle, 16 Belgian exclaves sit inside Dutch territory. These exclaves surround 7 separate Dutch areas. Where does the international border divide house number 2 from 19?",
+      "b_roll": [
+        "map graphic of Baarle highlighting Belgian exclaves inside Netherlands territory",
+        "diagram of house dividing house number 2 and house number 19"
+      ],
+      "text_overlay": {
+        "text": "16 Exclaves Inside Dutch Territory"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "But at Loveren 2 and 19, it's running straight through the front door.",
+      "b_roll": [
+        "close-up line diagram of Loveren 2 and Loveren 19 front entrance"
+      ],
+      "text_overlay": {
+        "text": "Loveren 2 & 19"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "You'll enter De Biergrens in the Netherlands and step right out into Belgium. The shop operates with 2 separate telephone systems. Transactions complete using 2 separate cash registers.",
+      "b_roll": [
+        "interior map showing entrance in Netherlands and exit in Belgium",
+        "graphic icons showing 2 telephone systems and 2 cash registers"
+      ],
+      "text_overlay": {
+        "text": "De Biergrens: 2 Systems"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Baarle splits one village across 16 Belgian exclaves.",
+      "b_roll": [
+        "overview territorial map of Baarle border network"
+      ],
+      "text_overlay": {
+        "text": "16 Exclaves in One Village"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.brusselstimes.com/1987760/hidden-belgium-the-house-with-a-border-running-through-the-front-door",
+    "https://en.wikipedia.org/wiki/Baarle",
+    "https://www.nytimes.com/2016/08/09/world/what-in-the-world/put-one-foot-wrong-in-this-town-and-youve-left-the-country.html"
+  ]
+}
