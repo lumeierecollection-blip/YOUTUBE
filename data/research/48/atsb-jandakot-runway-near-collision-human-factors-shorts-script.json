@@ -1,0 +1,65 @@
+{
+  "channel_id": "48",
+  "topic_slug": "atsb-jandakot-runway-near-collision-human-factors",
+  "format": "shorts",
+  "hook": "On March 3, 2026, a Cessna 402 took off over safety vehicle Car 8 at Jandakot Airport.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "On March 3, 2026, a Cessna 402 took off over safety vehicle Car 8 at Jandakot Airport.",
+      "b_roll": [
+        "Airstrip runway 12/30 at Jandakot Airport"
+      ],
+      "text_overlay": {
+        "text": "Runway Near-Collision"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "Why did the tower fail to see Car 8 on runway 12/30 that day?",
+      "b_roll": [
+        "Cessna 402 on runway",
+        "Car 8 on runway 12/30",
+        "Jandakot Airport tower view"
+      ],
+      "text_overlay": {
+        "text": "March 3, 2026"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "But from the tower, Car 8 spanned only 4 to 5 millimeters of visual arc.",
+      "b_roll": [
+        "Visual arc diagram from tower"
+      ],
+      "text_overlay": {
+        "text": "4-5mm Visual Arc"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "It's confirmed that 6 passengers and a pilot were on board the Cessna 402. Airservices Australia updated Jandakot Airport local instructions to improve runway 12/30 safety tracking procedures.",
+      "b_roll": [
+        "Airservices Australia directive document",
+        "Jandakot Airport runway safety map"
+      ],
+      "text_overlay": {
+        "text": "New Safety Directive"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Controllers now use updated procedures for tracking runway 12/30.",
+      "b_roll": [
+        "Runway 12/30 marker"
+      ],
+      "text_overlay": {
+        "text": "Runway 12/30"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.atsb.gov.au/investigations/ao-2026-064",
+    "https://aerocorner.com/news/jandakot-vh-hmg-cessna-402c-runway-vehicle-near-collision-atsb"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "topic_slug": "atsb-jandakot-runway-near-collision-human-factors",
+  "strongest_angle": "Examining the human factors and conflicting mental models behind the March 3, 2026 runway near collision at Jandakot Airport, where a Cessna 402 took off over a safety vehicle on runway 12/30.",
+  "key_facts": [
+    {
+      "fact": "On March 3, 2026, at Jandakot Airport in Western Australia, a Cessna 402 took off over a safety vehicle (Car 8) while six passengers and a pilot were on board.",
+      "source_url": "https://www.atsb.gov.au/investigations/ao-2026-064",
+      "source_name": "Australian Transport Safety Bureau (ATSB)",
+      "confidence": "high"
+    },
+    {
+      "fact": "The Australian Transport Safety Bureau calculated that, from the tower at Jandakot Airport, Car 8 at the far threshold spanned only 4 to 5 millimeters of visual arc.",
+      "source_url": "https://aerocorner.com/news/jandakot-vh-hmg-cessna-402c-runway-vehicle-near-collision-atsb",
+      "source_name": "AeroCorner",
+      "confidence": "medium"
+    },
+    {
+      "fact": "Following the near collision on runway 12/30, Airservices Australia issued a directive to controllers for tracking runway occupation and plans to update Jandakot local instructions.",
+      "source_url": "https://www.atsb.gov.au/news/2026/conflicting-mental-models-prior-jandakot-runway-near-collision",
+      "source_name": "Australian Transport Safety Bureau (ATSB)",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Passengers on board Cessna 402",
+      "value": 6,
+      "unit": "passengers",
+      "source_url": "https://www.beloud.com/news/152455240/Western-Australia/Broome/ATSB-hands-down-findings-into-why-a-plane-nearly-crashed-into-a-car-during-take-off-at-Jandakot-Airport"
+    },
+    {
+      "label": "Visual span from tower",
+      "value": 4,
+      "unit": "millimeters",
+      "source_url": "https://aerocorner.com/news/jandakot-vh-hmg-cessna-402c-runway-vehicle-near-collision-atsb"
+    },
+    {
+      "label": "Visual span upper bound from tower",
+      "value": 5,
+      "unit": "millimeters",
+      "source_url": "https://aerocorner.com/news/jandakot-vh-hmg-cessna-402c-runway-vehicle-near-collision-atsb"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Jandakot Airport",
+      "kind": "place"
+    },
+    {
+      "name": "Cessna 402",
+      "kind": "object"
+    },
+    {
+      "name": "Car 8",
+      "kind": "object"
+    },
+    {
+      "name": "Australian Transport Safety Bureau",
+      "kind": "organization"
+    },
+    {
+      "name": "Airservices Australia",
+      "kind": "organization"
+    }
+  ]
+}
