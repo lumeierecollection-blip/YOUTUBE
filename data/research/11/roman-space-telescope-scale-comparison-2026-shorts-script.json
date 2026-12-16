@@ -1,0 +1,53 @@
+{
+  "channel_id": "11",
+  "topic_slug": "roman-space-telescope-scale-comparison-2026",
+  "format": "shorts",
+  "hook": "The Nancy Grace Roman Space Telescope costs 4.3 billion dollars, but does its size match its massive price tag?",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "The Nancy Grace Roman Space Telescope costs 4.3 billion dollars, but does its size match its massive price tag?",
+      "visual_cue": "Close up of the Nancy Grace Roman Space Telescope model against a starfield background.",
+      "text_overlay": {
+        "text": "4.3 Billion Dollar Telescope"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "On its upcoming mission, this NASA observatory features a 7.9-foot primary mirror. How does it compare to the massive James Webb Space Telescope?",
+      "visual_cue": "Side-by-side comparison graphic showing the circular primary mirror profiles of Hubble and the Roman Space Telescope.",
+      "b_roll": [
+        "Digital rendering of Hubble Space Telescope mirror surface",
+        "Technical diagram of Nancy Grace Roman Space Telescope primary mirror"
+      ]
+    },
+    {
+      "id": "rehook",
+      "voiceover": "Except the James Webb Space Telescope boasts a primary mirror measuring 21.3 feet wide.",
+      "visual_cue": "Scale comparison graphic placing the 21.3-foot James Webb Space Telescope mirror next to the 7.9-foot Roman mirror.",
+      "text_overlay": {
+        "text": "Webb: 21.3 feet vs Roman: 7.9 feet"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "This 4.3 billion dollar mission matches Hubble's 7.9-foot mirror to capture massive cosmic images.",
+      "visual_cue": "Animation showing the Nancy Grace Roman Space Telescope moving to its orbital position 930,000 miles from Earth.",
+      "b_roll": [
+        "NASA animation of telescope orbital path",
+        "Conceptual view of Earth from deep space"
+      ]
+    },
+    {
+      "id": "close",
+      "voiceover": "NASA will launch the Nancy Grace Roman Space Telescope to 1.5 million kilometers from Earth.",
+      "visual_cue": "Wide cinematic shot of the galaxy slowly rotating in deep space.",
+      "transition_out": "Fade to black"
+    }
+  ],
+  "sources_used": [
+    "https://petapixel.com/2026/12/09/see-how-nasas-roman-space-telescope-stacks-up-against-hubble-webb-and-euclid",
+    "https://science.nasa.gov/wp-content/uploads/2024/08/telescope-comparison-infographic.pdf",
+    "https://oig.nasa.gov/wp-content/uploads/2024/07/ig-24-014.pdf"
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "topic_slug": "roman-space-telescope-scale-comparison-2026",
+  "strongest_angle": "Examine how the 4.3 billion dollar Nancy Grace Roman Space Telescope compares directly to Hubble and the James Webb Space Telescope in primary mirror size, wavelength range, and total mission scale.",
+  "key_facts": [
+    {
+      "fact": "The Nancy Grace Roman Space Telescope carries a 4.3 billion dollar price tag and features a primary mirror size of 7.9 feet or 2.4 meters, identical in diameter to the Hubble Space Telescope.",
+      "source_url": "https://petapixel.com/2026/12/09/see-how-nasas-roman-space-telescope-stacks-up-against-hubble-webb-and-euclid",
+      "source_name": "PetaPixel",
+      "confidence": "high"
+    },
+    {
+      "fact": "The James Webb Space Telescope features a much larger primary mirror size of 21.3 feet or 6.5 meters, compared to the 7.9-foot mirrors of Hubble and the Roman Space Telescope.",
+      "source_url": "https://science.nasa.gov/wp-content/uploads/2024/08/telescope-comparison-infographic.pdf",
+      "source_name": "NASA Science Infographic",
+      "confidence": "high"
+    },
+    {
+      "fact": "The Nancy Grace Roman Space Telescope will operate approximately 930,000 miles or 1.5 million kilometers away from Earth.",
+      "source_url": "https://oig.nasa.gov/wp-content/uploads/2024/07/ig-24-014.pdf",
+      "source_name": "NASA Office of Inspector General",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Nancy Grace Roman Space Telescope Project Cost",
+      "value": 4.3,
+      "unit": "billion dollars",
+      "source_url": "https://petapixel.com/2026/12/09/see-how-nasas-roman-space-telescope-stacks-up-against-hubble-webb-and-euclid"
+    },
+    {
+      "label": "Roman and Hubble Primary Mirror Diameter",
+      "value": 7.9,
+      "unit": "feet",
+      "source_url": "https://science.nasa.gov/wp-content/uploads/2024/08/telescope-comparison-infographic.pdf"
+    },
+    {
+      "label": "Roman and Hubble Primary Mirror Diameter Metric",
+      "value": 2.4,
+      "unit": "meters",
+      "source_url": "https://science.nasa.gov/wp-content/uploads/2024/08/telescope-comparison-infographic.pdf"
+    },
+    {
+      "label": "James Webb Space Telescope Primary Mirror Diameter",
+      "value": 21.3,
+      "unit": "feet",
+      "source_url": "https://science.nasa.gov/wp-content/uploads/2024/08/telescope-comparison-infographic.pdf"
+    },
+    {
+      "label": "James Webb Space Telescope Primary Mirror Diameter Metric",
+      "value": 6.5,
+      "unit": "meters",
+      "source_url": "https://science.nasa.gov/wp-content/uploads/2024/08/telescope-comparison-infographic.pdf"
+    },
+    {
+      "label": "Roman Space Telescope Operating Distance from Earth",
+      "value": 930000,
+      "unit": "miles",
+      "source_url": "https://oig.nasa.gov/wp-content/uploads/2024/07/ig-24-014.pdf"
+    },
+    {
+      "label": "Roman Space Telescope Operating Distance from Earth Metric",
+      "value": 1.5,
+      "unit": "million kilometers",
+      "source_url": "https://oig.nasa.gov/wp-content/uploads/2024/07/ig-24-014.pdf"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Nancy Grace Roman Space Telescope",
+      "kind": "object"
+    },
+    {
+      "name": "Hubble Space Telescope",
+      "kind": "object"
+    },
+    {
+      "name": "James Webb Space Telescope",
+      "kind": "object"
+    },
+    {
+      "name": "NASA",
+      "kind": "organization"
+    },
+    {
+      "name": "Earth",
+      "kind": "place"
+    }
+  ]
+}
