@@ -1,0 +1,87 @@
+{
+  "channel_id": "17",
+  "topic_slug": "porcupinefish-fibre-inflation-mechanism",
+  "format": "shorts",
+  "hook": "Why can't you tear the armored skin of Diodon holocanthus when it inflates?",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "0:00-0:05",
+      "voiceover": "Why can't you tear the armored skin of Diodon holocanthus when it inflates?",
+      "visual_cue": "Close-up cinematic macro footage of a porcupinefish expanding its body in underwater lighting.",
+      "sfx_cue": "Low underwater rumble with sharp water swelling sound",
+      "b_roll": [
+        "Underwater macro shot of Diodon holocanthus expanding spines",
+        "High resolution ocean predator footage"
+      ],
+      "transition_out": "Fast cut",
+      "text_overlay": {
+        "text": "PORCUPINEFISH INFLATION MECHANISM"
+      }
+    },
+    {
+      "id": "setup",
+      "timing": "0:05-0:18",
+      "voiceover": "On December 5, 2026, SDU Soft Robotics and the European Synchrotron Radiation Facility published findings. How do the mineralized spines of the Diodon holocanthus stretch without causing any structural damage?",
+      "visual_cue": "Detailed 3D laboratory scan displaying mineralized spine structures connected to biological tissue layers.",
+      "sfx_cue": "Subtle laboratory hum and metallic chime",
+      "b_roll": [
+        "3D CT scan visualization of fish spine anatomy",
+        "Laboratory microscope examination of marine tissue"
+      ],
+      "transition_out": "Cross dissolve",
+      "text_overlay": {
+        "text": "SDU SOFT ROBOTICS STUDY"
+      }
+    },
+    {
+      "id": "rehook",
+      "timing": "0:18-0:24",
+      "voiceover": "However, the European Synchrotron Radiation Facility discovered a hidden mechanism within the mineralized spines.",
+      "visual_cue": "Synchrotron x-ray imaging beam focused on microscopic collagen fibers inside the spine base.",
+      "sfx_cue": "High-tech pulse sound",
+      "b_roll": [
+        "European Synchrotron Radiation Facility experimental hall",
+        "X-ray diffraction visual of biological fibers"
+      ],
+      "transition_out": "Wipe left",
+      "text_overlay": {
+        "text": "EUROPEAN SYNCHROTRON FINDING"
+      }
+    },
+    {
+      "id": "payoff",
+      "timing": "0:24-0:38",
+      "voiceover": "This hard-to-soft interface prevents mechanical tearing as the Advanced Functional Materials study clearly details.",
+      "visual_cue": "Animated microscopic diagram showing collagen fibers shifting and stretching around hard spine roots.",
+      "sfx_cue": "Soft organic stretching audio effect",
+      "b_roll": [
+        "Microscopic collagen fiber network stretching animation",
+        "Biomimetic soft robotics material flexing under load"
+      ],
+      "transition_out": "Smooth fade",
+      "text_overlay": {
+        "text": "COLLAGEN FIBER REORGANIZATION"
+      }
+    },
+    {
+      "id": "close",
+      "timing": "0:38-0:42",
+      "voiceover": "Collagen fiber reorganization doesn't let Diodon holocanthus skin tear when the fish inflates.",
+      "visual_cue": "Wide cinematic tracking shot of an inflated Diodon holocanthus swimming safely past coral reefs.",
+      "sfx_cue": "Deep ocean ambience tailing off",
+      "b_roll": [
+        "Diodon holocanthus swimming over coral reef in tropical water"
+      ],
+      "transition_out": "Fade to black",
+      "text_overlay": {
+        "text": "DIODON HOLOCANTHUS"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.esrf.fr/home/news/general/content-news/general/the-porcupinefish-secret-inflating-without-tearing.html",
+    "https://www.softrobotics.dk/2026/12/05/multifunctional-hard-soft-interfaces-in-porcupinefish",
+    "https://doi.org/10.1002/adfm.80025"
+  ]
+}
