@@ -1,0 +1,90 @@
+{
+  "channel_id": "11",
+  "topic_slug": "nasa-roman-space-telescope-first-images-300-million-stars",
+  "format": "shorts",
+  "hook": "NASA's new space mosaic captures 300 million stars at once.",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "0:00-0:05",
+      "voiceover": "NASA's new space mosaic captures 300 million stars at once.",
+      "visual_cue": "Wide astronomical display showing a dense stellar mosaic of the galactic core.",
+      "sfx_cue": "Low ambient deep-space hum",
+      "b_roll": [
+        "Nancy Grace Roman Space Telescope mosaic visualization"
+      ],
+      "animation_cue": "Slow zoom into dense stellar field",
+      "transition_out": "Fast crossfade",
+      "text_overlay": {
+        "text": "300 MILLION STARS"
+      }
+    },
+    {
+      "id": "setup",
+      "timing": "0:05-0:18",
+      "voiceover": "On December 7, 2026, NASA released 7 telescope images. The Nancy Grace Roman Space Telescope cost $4.3 billion. How did 28 fields of view form one mosaic?",
+      "visual_cue": "High-resolution rendering of the space telescope orbiting Earth, followed by a grid layout showing individual camera frames.",
+      "sfx_cue": "Subtle electronic chime with rising atmospheric tone",
+      "b_roll": [
+        "Nancy Grace Roman Space Telescope spacecraft render",
+        "NASA mission control display"
+      ],
+      "animation_cue": "Pan across orbital trajectory to multi-frame grid reveal",
+      "transition_out": "Wipe transition",
+      "text_overlay": {
+        "text": "$4.3 BILLION OBSERVATORY"
+      }
+    },
+    {
+      "id": "rehook",
+      "timing": "0:18-0:23",
+      "voiceover": "But the largest image from NASA isn't simple, containing 10 gigapixels of resolution.",
+      "visual_cue": "Extreme close-up zoom revealing ultra-fine detail in a stellar cloud structure.",
+      "sfx_cue": "Deep impact riser",
+      "b_roll": [
+        "Gigapixel mosaic detail zoom"
+      ],
+      "animation_cue": "Rapid resolution enhancement effect",
+      "transition_out": "Flash dissolve",
+      "text_overlay": {
+        "text": "10 GIGAPIXELS"
+      }
+    },
+    {
+      "id": "payoff",
+      "timing": "0:23-0:36",
+      "voiceover": "PetaPixel reported on December 9, 2026, the project's technical scope. Engineers stitched 28 Roman fields across the Milky Way core. The final mosaic uncovered 300 million stars.",
+      "visual_cue": "Stitching graphic merging 28 individual field tiles into a seamlessly integrated galactic core view.",
+      "sfx_cue": "Sweeping orchestral swell",
+      "b_roll": [
+        "Milky Way galactic center star field",
+        "Stitched telescope image overlay"
+      ],
+      "animation_cue": "Tile alignment animation zooming out to complete galactic core",
+      "transition_out": "Slow fade to black",
+      "text_overlay": {
+        "text": "28 FIELDS OF VIEW"
+      }
+    },
+    {
+      "id": "close",
+      "timing": "0:36-0:41",
+      "voiceover": "Seven initial images revealed 300 million stars.",
+      "visual_cue": "Panoramic expanse of the final 300 million star panorama fading into black.",
+      "sfx_cue": "Soft reverberating ambient pulse",
+      "b_roll": [
+        "Deep space astronomical mosaic view"
+      ],
+      "animation_cue": "Slow backward camera pull",
+      "transition_out": "Fade out",
+      "text_overlay": {
+        "text": "300,000,000 STARS"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://science.nasa.gov/asset/roman/galactic-center",
+    "https://petapixel.com/2026/12/09/see-how-nasas-roman-space-telescope-stacks-up-against-hubble-webb-and-euclid",
+    "https://science.nasa.gov/mission/roman-space-telescope/first-images"
+  ]
+}

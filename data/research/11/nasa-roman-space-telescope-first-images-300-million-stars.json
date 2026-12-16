@@ -1,0 +1,85 @@
+{
+  "topic_slug": "nasa-roman-space-telescope-first-images-300-million-stars",
+  "strongest_angle": "NASA debuted seven views from the $4.3 billion Nancy Grace Roman Space Telescope, featuring a 300 million star mosaic of the Milky Way core.",
+  "key_facts": [
+    {
+      "fact": "NASA released seven initial images from the Nancy Grace Roman Space Telescope on December 7, 2026, featuring a mosaic of 300 million stars.",
+      "source_url": "https://science.nasa.gov/asset/roman/galactic-center",
+      "source_name": "NASA Science",
+      "confidence": "high"
+    },
+    {
+      "fact": "The $4.3 billion Nancy Grace Roman Space Telescope features a galactic center mosaic that stitches together 28 Roman fields of view.",
+      "source_url": "https://science.nasa.gov/asset/roman/galactic-center",
+      "source_name": "NASA Science",
+      "confidence": "high"
+    },
+    {
+      "fact": "PetaPixel reported on December 9, 2026, that NASA's Nancy Grace Roman Space Telescope cost $4.3 billion for its cutting-edge development.",
+      "source_url": "https://petapixel.com/2026/12/09/see-how-nasas-roman-space-telescope-stacks-up-against-hubble-webb-and-euclid",
+      "source_name": "PetaPixel",
+      "confidence": "high"
+    },
+    {
+      "fact": "The largest of the initial images released from the Nancy Grace Roman Space Telescope contains 10 gigapixels of resolution.",
+      "source_url": "https://science.nasa.gov/mission/roman-space-telescope/first-images",
+      "source_name": "NASA Science",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Telescope Cost",
+      "value": 4.3,
+      "unit": "billion dollars",
+      "source_url": "https://petapixel.com/2026/12/09/see-how-nasas-roman-space-telescope-stacks-up-against-hubble-webb-and-euclid"
+    },
+    {
+      "label": "Mosaic Stars Count",
+      "value": 300000000,
+      "unit": "stars",
+      "source_url": "https://science.nasa.gov/asset/roman/galactic-center"
+    },
+    {
+      "label": "Fields Stitched",
+      "value": 28,
+      "unit": "fields of view",
+      "source_url": "https://science.nasa.gov/asset/roman/galactic-center"
+    },
+    {
+      "label": "Largest Image Resolution",
+      "value": 10,
+      "unit": "gigapixels",
+      "source_url": "https://science.nasa.gov/mission/roman-space-telescope/first-images"
+    },
+    {
+      "label": "Initial Images Count",
+      "value": 7,
+      "unit": "images",
+      "source_url": "https://science.nasa.gov/mission/roman-space-telescope/first-images"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Nancy Grace Roman Space Telescope",
+      "kind": "object"
+    },
+    {
+      "name": "NASA",
+      "kind": "organization"
+    },
+    {
+      "name": "Milky Way",
+      "kind": "place"
+    },
+    {
+      "name": "Hubble Space Telescope",
+      "kind": "object"
+    },
+    {
+      "name": "PetaPixel",
+      "kind": "organization"
+    }
+  ]
+}
