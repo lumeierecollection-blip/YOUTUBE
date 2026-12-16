@@ -1,50 +1,58 @@
 {
   "topic_slug": "chris-brown-housekeeper-dog-attack-settlement",
-  "strongest_angle": "Chris Brown and former housekeeper Maria Avila reached a confidential post-trial settlement after a long legal battle over a $9.5 million judgment stemming from a 200-pound guard dog attack.",
+  "strongest_angle": "Break down the December 8, 2026 confidential settlement between Chris Brown and former housekeeper Maria Avila after a 200-pound dog attack, a $12.9 million jury award, and a judge's reduction to $9.5 million.",
   "key_facts": [
     {
-      "fact": "Maria Avila and her family members previously won a $9.5 million court judgment against Chris Brown after being mauled by a 200-pound Caucasian shepherd guard dog named Hades in Tarzana, California.",
+      "fact": "On December 8, 2026, Chris Brown and former housekeeper Maria Avila reached a post-trial confidential settlement regarding a vicious 200-pound security dog attack.",
       "source_url": "https://www.billboard.com/pro/chris-brown-settles-housekeeper-lawsuit-dog-attack",
       "source_name": "Billboard",
       "confidence": "high"
     },
     {
-      "fact": "A jury initially awarded Maria Avila $12.9 million for her injuries following a two-week trial in June, which a judge later reduced to $9.5 million.",
+      "fact": "A judge previously slashed an initial jury award of $12.9 million down to $9.5 million for Maria Avila's injuries inflicted by Chris Brown's dog.",
       "source_url": "https://www.rollingstone.com/music/music-news/chris-brown-housekeeper-dog-attack-settlement-1235672637",
       "source_name": "Rolling Stone",
       "confidence": "high"
     },
     {
-      "fact": "Maria Avila spent months attempting to enforce the legal award, including seeking income from Chris Brown's stadium tour, before both parties reached a confidential settlement in December 2026.",
+      "fact": "In September 2026, Los Angeles Superior Court Judge Huey P. Cotton agreed that the jury's award to Maria Avila was excessive following a motion for a new trial.",
+      "source_url": "https://theshaderoom.com/chris-brown-reportedly-settles-multi-million-dollar-dog-attack-lawsuit-housekeeper",
+      "source_name": "The Shade Room",
+      "confidence": "medium"
+    },
+    {
+      "fact": "Maria Avila previously fought to collect her court award by seeking income and earnings from Chris Brown's stadium tour.",
       "source_url": "https://allhiphop.com/news/chris-brown-reaches-deal-with-housekeeper-who-sought-his-tour-earnings-after-dog-attack",
       "source_name": "AllHipHop",
-      "confidence": "high"
+      "confidence": "medium"
     }
   ],
   "numbers": [
     {
-      "label": "Final Judgment Amount",
-      "value": 9.5,
-      "unit": "million dollars",
-      "source_url": "https://www.billboard.com/pro/chris-brown-settles-housekeeper-lawsuit-dog-attack"
-    },
-    {
-      "label": "Dog Weight",
-      "value": 200,
-      "unit": "pounds",
-      "source_url": "https://www.billboard.com/pro/chris-brown-settles-housekeeper-lawsuit-dog-attack"
-    },
-    {
-      "label": "Initial Jury Award",
+      "label": "Initial jury award",
       "value": 12.9,
       "unit": "million dollars",
       "source_url": "https://www.rollingstone.com/music/music-news/chris-brown-housekeeper-dog-attack-settlement-1235672637"
     },
     {
-      "label": "Trial Duration",
-      "value": 2,
-      "unit": "weeks",
-      "source_url": "https://www.rollingstone.com/music/music-news/chris-brown-housekeeper-dog-attack-settlement-1235672637"
+      "label": "Reduced court judgment",
+      "value": 9.5,
+      "unit": "million dollars",
+      "source_url": "https://www.billboard.com/pro/chris-brown-settles-housekeeper-lawsuit-dog-attack"
+    },
+    {
+      "label": "Dog weight",
+      "value": 200,
+      "unit": "pounds",
+      "source_url": "https://www.billboard.com/pro/chris-brown-settles-housekeeper-lawsuit-dog-attack"
+    }
+  ],
+  "quotes": [
+    {
+      "text": "The jury’s award to Maria Avila is excessive",
+      "speaker": "Huey P. Cotton",
+      "source_name": "The Shade Room",
+      "source_url": "https://theshaderoom.com/chris-brown-reportedly-settles-multi-million-dollar-dog-attack-lawsuit-housekeeper"
     }
   ],
   "named_entities": [
@@ -57,23 +65,11 @@
       "kind": "person"
     },
     {
-      "name": "Hades",
-      "kind": "object"
+      "name": "Huey P. Cotton",
+      "kind": "person"
     },
     {
-      "name": "Tarzana",
-      "kind": "place"
-    },
-    {
-      "name": "Billboard",
-      "kind": "organization"
-    },
-    {
-      "name": "Rolling Stone",
-      "kind": "organization"
-    },
-    {
-      "name": "AllHipHop",
+      "name": "Los Angeles Superior Court",
       "kind": "organization"
     }
   ]
