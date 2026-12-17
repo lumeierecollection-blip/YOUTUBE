@@ -43,9 +43,10 @@ Rules that hold for every cell:
 
 ## AI Tested (AI tools and tech)
 
-### Shorts (2 to 3 clips, Fireship)
+### Shorts (3 clips, Fireship)
 
 - OBSERVED (contact sheet, ATS_Z8omJ59hNfY): a cut roughly every 1.6 to 1.9 s. Each beat is one large caption word or phrase on a dark background, with one illustrative graphic or meme image. Shots 1 to 27 in 43 s.
+- OBSERVED: average shot length 1.6 to 1.9 s on all three clips. The detectors disagree on the third (28 vs 15 cuts); the contact-sheet check was done on the second clip only.
 - OBSERVED: speech starts at the first frame. Rate about 230 to 270 words per minute by ASR.
 - INFERRED: the pattern is one claim per beat, a visual joke or proof image for each, and a callback at the end.
 - Caveat: these are 2022 to 2024 tech-humour Shorts. They match the AI Tested pace but not its "tested results" premise. A better-matched reference set (Shorts showing a real test and a measured result) is still needed.
