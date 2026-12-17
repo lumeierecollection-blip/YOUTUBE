@@ -1,0 +1,192 @@
+{
+ "evidence": {
+  "reference_id": "AEL_Spuza-KwTJ4",
+  "channel": "ai-explained",
+  "format": "long",
+  "source_url": "https://www.youtube.com/watch?v=Spuza-KwTJ4",
+  "inspected": [
+   "Viewed one contact sheet at one frame per 18.17 s covering 0-1726 s of 1745 s."
+  ],
+  "not_inspected": [
+   "Frames between the sampled frames were not seen, so shorter inserts may be missing.",
+   "Narration alignment is by ASR time against the sampled frame time stamp; it was not checked frame by frame.",
+   "Audio was not reviewed."
+  ],
+  "tools": [
+   "ffmpeg contact sheet (one frame every 18.2 s)"
+  ]
+ },
+ "coverage": {
+  "shots_total": 15,
+  "shots_inspected_by_frame": 15,
+  "share_of_runtime_inspected": 0.98,
+  "note": "Viewed one contact sheet at one frame per 18.17 s covering 0-1726 s of 1745 s. Rows group consecutive sampled frames that show the same kind of picture; they are not individual cuts."
+ },
+ "shots": [
+  {
+   "id": "r1",
+   "start_s": 0,
+   "end_s": 18,
+   "duration_s": 18,
+   "type": "title_card",
+   "shows": "Recurring green news-style card.",
+   "purpose": "Open with the headline.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r2",
+   "start_s": 18,
+   "end_s": 91,
+   "duration_s": 73,
+   "type": "screenshot",
+   "shows": "X posts with bar charts.",
+   "purpose": "Release claims.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r3",
+   "start_s": 109,
+   "end_s": 254,
+   "duration_s": 145,
+   "type": "ui_demo",
+   "shows": "Dark-green benchmark task UIs: a star-with-a-planet question, an ankle X-ray question, a metal-block CAD task, an old-game rebuild task.",
+   "purpose": "Show what each test item asks.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r4",
+   "start_s": 254,
+   "end_s": 310,
+   "duration_s": 56,
+   "type": "document",
+   "shows": "A DAW screenshot as a paper figure, then paper pages.",
+   "purpose": "One-off figure.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r5",
+   "start_s": 310,
+   "end_s": 526,
+   "duration_s": 216,
+   "type": "screenshot",
+   "shows": "Highlighted X posts and paper pages.",
+   "purpose": "Claims and sources.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r6",
+   "start_s": 526,
+   "end_s": 560,
+   "duration_s": 34,
+   "type": "ui_demo",
+   "shows": "Generated demos: a car in a city, room renders.",
+   "purpose": "Demonstrate creation ability.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r7",
+   "start_s": 560,
+   "end_s": 690,
+   "duration_s": 130,
+   "type": "screenshot",
+   "shows": "Highlighted X posts and paper pages.",
+   "purpose": "Maths and benchmark claims.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r8",
+   "start_s": 690,
+   "end_s": 700,
+   "duration_s": 10,
+   "type": "screenshot",
+   "shows": "Thumbnail of the channel's own Patreon video.",
+   "purpose": "Cross-promo.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r9",
+   "start_s": 700,
+   "end_s": 872,
+   "duration_s": 172,
+   "type": "diagram",
+   "shows": "Benchmark charts and the green card (about 745 and 763 s).",
+   "purpose": "ARC-AGI and other results.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r10",
+   "start_s": 872,
+   "end_s": 944,
+   "duration_s": 72,
+   "type": "diagram",
+   "shows": "Artificial Analysis Intelligence Index bar chart held about 90 s.",
+   "purpose": "Hold for a long numeric comparison.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r11",
+   "start_s": 944,
+   "end_s": 1010,
+   "duration_s": 66,
+   "type": "ui_demo",
+   "shows": "Generated demos: a weather-forecast app and a game called Tidal Rush.",
+   "purpose": "Capability proof.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r12",
+   "start_s": 1010,
+   "end_s": 1210,
+   "duration_s": 200,
+   "type": "document",
+   "shows": "Highlighted X posts and paper pages on monitoring.",
+   "purpose": "Safety evidence.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r13",
+   "start_s": 1210,
+   "end_s": 1230,
+   "duration_s": 20,
+   "type": "ui_demo",
+   "shows": "Protein-shape demo.",
+   "purpose": "Capability proof.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r14",
+   "start_s": 1230,
+   "end_s": 1660,
+   "duration_s": 430,
+   "type": "document",
+   "shows": "Highlighted posts and paper pages on monitoring and evasion.",
+   "purpose": "Safety evidence.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r15",
+   "start_s": 1660,
+   "end_s": 1726,
+   "duration_s": 66,
+   "type": "title_card",
+   "shows": "The green news-style card again, then a galaxy image.",
+   "purpose": "Bookend.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  }
+ ]
+}

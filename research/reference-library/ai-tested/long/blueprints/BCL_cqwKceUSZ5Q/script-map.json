@@ -1,0 +1,310 @@
+{
+ "evidence": {
+  "reference_id": "BCL_cqwKceUSZ5Q",
+  "channel": "bycloud",
+  "format": "long",
+  "source_url": "https://www.youtube.com/watch?v=cqwKceUSZ5Q",
+  "inspected": [
+   "ASR transcript, all lines (SenseVoice small int8)",
+   "measure.py numbers",
+   "contact sheet"
+  ],
+  "not_inspected": [
+   "Names of people, models and companies in the ASR text are partly garbled; only the sentence meaning was used.",
+   "Tone, emphasis, music and sound effects under the voice were not heard.",
+   "Beat boundaries are placed at the nearest ASR line break, so they can be off by a few seconds."
+  ],
+  "tools": [
+   "sensevoice-small-int8 via sherpa-onnx",
+   "tools/blueprint/measure.py"
+  ]
+ },
+ "measured": {
+  "duration_s": 940.23,
+  "words": 2909,
+  "words_per_minute": 191.5,
+  "sentences": 41,
+  "sentence_len_words": {
+   "mean": 70.95,
+   "median": 52,
+   "p90": 138.0,
+   "max": 230
+  },
+  "first_speech_s": 0.1,
+  "questions": 1,
+  "question_times_s": [
+   325.5,
+   838.41
+  ],
+  "numbers_spoken": 40,
+  "quotes_marked": 0,
+  "pause_gaps_over_0_6s": 7,
+  "words_in_first_30s": 96,
+  "hook_text_first_sentence": "One of the biggest milestones for foundation language models was possibly simply that they became better at chatting or capable of solving high school level math problems it was that after enough pretraining, they started become capable of generalizing to entirely new tasks from context alone.",
+  "asr_line_len_s": {
+   "mean": 8.76,
+   "max": 72.23
+  },
+  "sentence_stats_reliable": false,
+  "note": "Sentence-length statistics are unreliable on this video: SenseVoice ASR emits few punctuation marks on long lines, so sentences were merged. Use words, wpm and ASR line breaks."
+ },
+ "formula": {
+  "hook_type": {
+   "value": "Delayed-news hook: a 111 s historical frame (language models got in-context learning; robotics was supposed to be harder) before the event is named.",
+   "tag": "observed"
+  },
+  "opening_structure": {
+   "value": "0-111 s concept frame, 111-125 s dated event, 125-195 s own-product plug, then the explanation. First speech at 0.1 s; about 96 words in the first 30 s.",
+   "tag": "observed"
+  },
+  "reveal_order": [
+   {
+    "value": "What the system is and how a demo prompt works",
+    "tag": "observed"
+   },
+   {
+    "value": "Never-trained tasks",
+    "tag": "observed"
+   },
+   {
+    "value": "Simulator demo, then bare-hand demo as the peak",
+    "tag": "observed"
+   },
+   {
+    "value": "Caveat on success rate",
+    "tag": "observed"
+   },
+   {
+    "value": "Fine-tuning efficiency",
+    "tag": "observed"
+   },
+   {
+    "value": "Emergent behaviour and an off-blog wallet example",
+    "tag": "observed"
+   }
+  ],
+  "curiosity_gaps": [
+   {
+    "opened_at_s": 320,
+    "closed_at_s": 326,
+    "question": "Spoken question 'what do you think would happen' during the marker example, answered within seconds.",
+    "tag": "observed"
+   },
+   {
+    "opened_at_s": 838,
+    "closed_at_s": 886,
+    "question": "'What would happen if you don't prompt the model anything?' answered by the wallet clip.",
+    "tag": "observed"
+   }
+  ],
+  "evidence_presentation": {
+   "value": "Lab blog text with green highlighter, paper bar chart with hand-drawn arrows, robot demo clips with sensor-panel overlays, tweet screenshots, a text card 'These actions were never explicitly trained for', and the narrator's own animated slides. Memes between blocks.",
+   "tag": "observed"
+  },
+  "transition_devices": [
+   {
+    "value": "A short spoken question or 'so' sentence opens each new idea, and the screen cuts to a new diagram, paper figure or demo clip at the same moment. The mascot or a meme still is used as a breather between idea blocks.",
+    "tag": "inferred",
+    "reason": "Judged from sampled frames against ASR line starts."
+   }
+  ],
+  "tension_pattern": {
+   "value": "Peak-then-caveat: the strongest result (bare hands) is placed at 415-473 s, the weakness (59 percent) at 508 s, then a recovery with fine-tuning and a second wave of emergent behaviours.",
+   "tag": "inferred"
+  },
+  "ending": {
+   "value": "Milestone claim and a joke about the channel becoming a robotics channel, newsletter plug, supporter roll, sign-off.",
+   "tag": "observed"
+  },
+  "cta_integration": {
+   "value": "Two plugs, both for the narrator's own products: course platform at about 125-195 s (right after the hook) and newsletter at about 900-925 s, plus a supporter roll. No external sponsor.",
+   "tag": "observed"
+  },
+  "narration_voice": {
+   "value": "Single narrator in first person ('I think', 'I just love'), enthusiastic and plain, about 190 words per minute. Jokes and emotion are explicit ('I am in tears'). A cartoon cloud-head mascot stands in for the narrator on screen.",
+   "tag": "observed"
+  }
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "start_s": 0,
+   "end_s": 111,
+   "function": "hook",
+   "summary": "Context first: language models gained in-context learning after enough pretraining. Robotics is a much harder problem because the physical world is not tokenised, so most people expected the same step to take far longer.",
+   "devices": [
+    "historical framing",
+    "contrast"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b2",
+   "start_s": 111,
+   "end_s": 125,
+   "function": "hook",
+   "summary": "On a Wednesday in August 2026 a robotics company released a model with the best generalisation results the narrator has seen.",
+   "devices": [
+    "dated event"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b3",
+   "start_s": 125,
+   "end_s": 195,
+   "function": "cta",
+   "summary": "Own-product plug: the narrator's LLM course platform, with a link in the description. It is placed straight after the hook, before the explanation.",
+   "devices": [
+    "own product",
+    "link in description"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b4",
+   "start_s": 195,
+   "end_s": 299,
+   "function": "context",
+   "summary": "How the model works: language, vision and body-sense inputs; a 3-12 second demonstration placed in the context window; a list of tasks it copies.",
+   "devices": [
+    "definition card",
+    "demo clips"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b5",
+   "start_s": 299,
+   "end_s": 360,
+   "function": "claim",
+   "summary": "The tasks were never in the training data. A marker-in-cup example shows recovery after the cup is knocked over.",
+   "devices": [
+    "worked example",
+    "text card"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b6",
+   "start_s": 360,
+   "end_s": 415,
+   "function": "evidence",
+   "summary": "A simulator demo used as the prompt, with no simulation in pretraining. This is not the usual sim-to-real transfer.",
+   "devices": [
+    "diagram",
+    "contrast"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b7",
+   "start_s": 415,
+   "end_s": 473,
+   "function": "reveal",
+   "summary": "Bare-hand human demonstration reproduced by the robot's different hands. Called the most impressive result. Described as next-action prediction.",
+   "devices": [
+    "hand-versus-gripper graphic",
+    "demo clips"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b8",
+   "start_s": 473,
+   "end_s": 508,
+   "function": "evidence",
+   "summary": "Two separate demonstrations placed together and chained: unzip a pouch, retrieve money.",
+   "devices": [
+    "demo clips"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b9",
+   "start_s": 508,
+   "end_s": 533,
+   "function": "turn",
+   "summary": "Caveat: average success is only about 59 percent across ten tasks without fine-tuning.",
+   "devices": [
+    "number",
+    "bar chart"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b10",
+   "start_s": 533,
+   "end_s": 631,
+   "function": "evidence",
+   "summary": "Fine-tuning for ten gradient steps on five minutes of data lifts success from 59 to 83 percent; per-task numbers; weights change under 0.15 percent; adaptation steps fall to zero over pretraining.",
+   "devices": [
+    "bar chart",
+    "highlighted paper text",
+    "numbers"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b11",
+   "start_s": 631,
+   "end_s": 753,
+   "function": "escalation",
+   "summary": "Physical generalisation: new objects, hands and tools. A banana used as a brush, a dustpan used by scooping, with a changed strategy.",
+   "devices": [
+    "demo clips",
+    "bullet card",
+    "memes"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b12",
+   "start_s": 753,
+   "end_s": 838,
+   "function": "escalation",
+   "summary": "Emergent behaviours: sorting blocks by colour, freeing a stuck Lego piece with the other hand, putting a paper back on a bowl.",
+   "devices": [
+    "demo clips",
+    "meme still"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b13",
+   "start_s": 838,
+   "end_s": 886,
+   "function": "reveal",
+   "summary": "A researcher's post on X, not in the blog: hand the robot a wallet with no prompt and it fidgets, then takes the money out on request.",
+   "devices": [
+    "tweet screenshot",
+    "demo clip"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b14",
+   "start_s": 886,
+   "end_s": 925,
+   "function": "resolution",
+   "summary": "Robotics may be moving faster than thought; this may be the first milestone for in-context learning in robots. Own newsletter plug.",
+   "devices": [
+    "milestone claim",
+    "newsletter plug"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b15",
+   "start_s": 925,
+   "end_s": 940,
+   "function": "cta",
+   "summary": "Thanks to named supporters, follow on Twitter, sign-off.",
+   "devices": [
+    "supporter roll",
+    "sign-off"
+   ],
+   "tag": "observed"
+  }
+ ]
+}

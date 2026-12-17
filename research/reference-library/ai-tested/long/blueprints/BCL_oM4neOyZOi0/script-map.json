@@ -1,0 +1,337 @@
+{
+ "evidence": {
+  "reference_id": "BCL_oM4neOyZOi0",
+  "channel": "bycloud",
+  "format": "long",
+  "source_url": "https://www.youtube.com/watch?v=oM4neOyZOi0",
+  "inspected": [
+   "ASR transcript, all lines (SenseVoice small int8)",
+   "measure.py numbers",
+   "contact sheet"
+  ],
+  "not_inspected": [
+   "Names of people, models and companies in the ASR text are partly garbled; only the sentence meaning was used.",
+   "Tone, emphasis, music and sound effects under the voice were not heard.",
+   "Beat boundaries are placed at the nearest ASR line break, so they can be off by a few seconds."
+  ],
+  "tools": [
+   "sensevoice-small-int8 via sherpa-onnx",
+   "tools/blueprint/measure.py"
+  ]
+ },
+ "measured": {
+  "duration_s": 1190.07,
+  "words": 3694,
+  "words_per_minute": 187.0,
+  "sentences": 31,
+  "sentence_len_words": {
+   "mean": 119.16,
+   "median": 101,
+   "p90": 187.0,
+   "max": 436
+  },
+  "first_speech_s": 0.07,
+  "questions": 0,
+  "question_times_s": [],
+  "numbers_spoken": 8,
+  "quotes_marked": 0,
+  "pause_gaps_over_0_6s": 0,
+  "words_in_first_30s": 97,
+  "hook_text_first_sentence": "Jepah has been one of the most audascious AI concepts that you either first heard about it through how Yan Lacoon said that LMs are doomed or through him fllaming people online about JeP, but if you don't really understand it, I don't really blame you, I think it is one of the most convoluted research topics that just, Poss to follow like for LMs we predict tokens for image generation, we predict a less noisy image but Jeah we are literally predicting a high dimensional representation in a learned latent space and just trying to explain its goal is already too abstract in itself to top that off just imagine someone trying to explain the progress of JeO so Jepot kind of went from using exponential moving average network as networkscing.",
+  "asr_line_len_s": {
+   "mean": 11.18,
+   "max": 117.8
+  },
+  "sentence_stats_reliable": false,
+  "note": "Sentence-length statistics are unreliable on this video: SenseVoice ASR emits few punctuation marks on long lines, so sentences were merged. Use words, wpm and ASR line breaks."
+ },
+ "formula": {
+  "hook_type": {
+   "value": "Jargon-demystifier hook: a method is said to be abstract and confusing, a high-profile quote about language models gives stakes, and the narrator promises the essence.",
+   "tag": "observed"
+  },
+  "opening_structure": {
+   "value": "0-58 s: tweet-screenshot opening, the quote, the promise. First speech at 0.07 s; about 97 words in the first 30 s. A sponsor read follows at 58 s, before any explanation.",
+   "tag": "observed"
+  },
+  "reveal_order": [
+   {
+    "value": "Shared representation and views",
+    "tag": "observed"
+   },
+   {
+    "value": "Benefits against pixel prediction",
+    "tag": "observed"
+   },
+   {
+    "value": "Three components",
+    "tag": "observed"
+   },
+   {
+    "value": "Three uses",
+    "tag": "observed"
+   },
+   {
+    "value": "Difficulties and representation collapse",
+    "tag": "observed"
+   },
+   {
+    "value": "Heuristic fix then principled methods",
+    "tag": "observed"
+   },
+   {
+    "value": "Newest method",
+    "tag": "observed"
+   },
+   {
+    "value": "Application in a medical field and the language contrast",
+    "tag": "observed"
+   }
+  ],
+  "curiosity_gaps": [
+   {
+    "opened_at_s": 5,
+    "closed_at_s": 1120,
+    "question": "Is the 'language models are doomed' claim justified? Raised in the hook, resolved by taking it out of context at the end.",
+    "tag": "inferred"
+   }
+  ],
+  "evidence_presentation": {
+   "value": "Original dark animated diagrams (encoders, latent blobs, scatter plots, a collapse animation), paper figures and abstracts with yellow highlighter, a PubMed page, result tables, meme stills and the cartoon mascot as breathers, ultrasound images for the application.",
+   "tag": "observed"
+  },
+  "transition_devices": [
+   {
+    "value": "A short spoken question or 'so' sentence opens each new idea, and the screen cuts to a new diagram, paper figure or demo clip at the same moment. The mascot or a meme still is used as a breather between idea blocks.",
+    "tag": "inferred",
+    "reason": "Judged from sampled frames against ASR line starts."
+   }
+  ],
+  "tension_pattern": {
+   "value": "Problem ladder: each solution exposes a difficulty (collapse, then the heuristic fix, then principled methods) until a recent method resolves it.",
+   "tag": "inferred"
+  },
+  "ending": {
+   "value": "Out-of-context clarification, own-platform plug with a discount code, supporter roll, sign-off.",
+   "tag": "observed"
+  },
+  "cta_integration": {
+   "value": "External sponsor at about 58-136 s (78 s, about 7 percent of runtime) and own-platform plug at 1120-1175 s, then supporter roll. Same pattern as the other two bycloud videos.",
+   "tag": "observed"
+  },
+  "narration_voice": {
+   "value": "Single narrator in first person ('I think', 'I just love'), enthusiastic and plain, about 190 words per minute. Jokes and emotion are explicit ('I am in tears'). A cartoon cloud-head mascot stands in for the narrator on screen.",
+   "tag": "observed"
+  }
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "start_s": 0,
+   "end_s": 58,
+   "function": "hook",
+   "summary": "JEPA is described as abstract and confusing; a famous researcher's claim that language models are doomed is quoted. Promise: break down the essence of the idea.",
+   "devices": [
+    "tweet screenshot",
+    "promise"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b2",
+   "start_s": 58,
+   "end_s": 136,
+   "function": "cta",
+   "summary": "External sponsor read for a command-line coding-agent product: works with several agents, about 700,000 developers, link in the description.",
+   "devices": [
+    "sponsor read",
+    "code screens",
+    "logo wall"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b3",
+   "start_s": 136,
+   "end_s": 204,
+   "function": "context",
+   "summary": "Views and shared representation: two views of the same cat photo should map to the same representation.",
+   "devices": [
+    "meme still",
+    "photo grid",
+    "animated diagram"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b4",
+   "start_s": 204,
+   "end_s": 288,
+   "function": "claim",
+   "summary": "Benefits of predicting in representation space rather than pixels: unpredictable detail is dropped, which is cheaper.",
+   "devices": [
+    "animated diagram",
+    "entropy illustration"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b5",
+   "start_s": 288,
+   "end_s": 341,
+   "function": "context",
+   "summary": "The three components: context encoder, target encoder, predictor.",
+   "devices": [
+    "step-by-step animated diagram"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b6",
+   "start_s": 342,
+   "end_s": 380,
+   "function": "evidence",
+   "summary": "Use one: a representation model for downstream tasks.",
+   "devices": [
+    "animated diagram",
+    "photo examples"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b7",
+   "start_s": 380,
+   "end_s": 424,
+   "function": "evidence",
+   "summary": "Use two: latent forecasting for world models.",
+   "devices": [
+    "paper figure with highlighter",
+    "animated diagram"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b8",
+   "start_s": 424,
+   "end_s": 473,
+   "function": "evidence",
+   "summary": "Use three: planning in latent space.",
+   "devices": [
+    "paper figure",
+    "meme still"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b9",
+   "start_s": 473,
+   "end_s": 537,
+   "function": "turn",
+   "summary": "If it works, difficulties remain: a latent space that is consistent, and a geometry suited to planning.",
+   "devices": [
+    "animated latent-space blob",
+    "driving clip"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b10",
+   "start_s": 537,
+   "end_s": 637,
+   "function": "escalation",
+   "summary": "Representation collapse (the model outputs the same vector) and the moving-average fix.",
+   "devices": [
+    "collapse animation",
+    "axis plots",
+    "paper page"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b11",
+   "start_s": 637,
+   "end_s": 698,
+   "function": "turn",
+   "summary": "The moving-average fix is a heuristic trick, not a principled solution.",
+   "devices": [
+    "PubMed page",
+    "paper text"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b12",
+   "start_s": 698,
+   "end_s": 860,
+   "function": "evidence",
+   "summary": "Information-maximisation methods: Barlow Twins, VICReg and related ideas, explained with embeddings and a cross-correlation matrix.",
+   "devices": [
+    "scatter animations",
+    "matrix animation",
+    "paper figures"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b13",
+   "start_s": 860,
+   "end_s": 962,
+   "function": "reveal",
+   "summary": "A recent method (November 2025) that pushes embeddings toward an isotropic Gaussian, with a theoretical argument.",
+   "devices": [
+    "paper abstract highlight",
+    "result tables",
+    "collapse versus healthy animation"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b14",
+   "start_s": 962,
+   "end_s": 1105,
+   "function": "payoff",
+   "summary": "Why language differs from images, and an ultrasound heart-imaging application as a sign of potential in the medical field.",
+   "devices": [
+    "paper pages",
+    "ultrasound images",
+    "meme still"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b15",
+   "start_s": 1105,
+   "end_s": 1120,
+   "function": "resolution",
+   "summary": "The 'doomed' quote is taken out of context.",
+   "devices": [
+    "spoken claim"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b16",
+   "start_s": 1120,
+   "end_s": 1175,
+   "function": "cta",
+   "summary": "Own-platform plug for the narrator's course platform, with a yearly-plan discount code.",
+   "devices": [
+    "own product",
+    "promo code card"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b17",
+   "start_s": 1175,
+   "end_s": 1190,
+   "function": "cta",
+   "summary": "Supporter roll and sign-off.",
+   "devices": [
+    "supporter roll",
+    "end card"
+   ],
+   "tag": "observed"
+  }
+ ]
+}

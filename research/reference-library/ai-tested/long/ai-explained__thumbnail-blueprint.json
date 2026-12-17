@@ -1,0 +1,112 @@
+{
+ "evidence": {
+  "reference_id": "AEL_long",
+  "channel": "ai-explained",
+  "format": "long",
+  "inspected": [
+   "Thumbnails were fetched with yt-dlp --skip-download --write-thumbnail into the scratchpad (outside Git) and viewed as a 3x3 contact sheet; box coordinates are eyeballed fractions and approximate."
+  ],
+  "not_inspected": [
+   "Colour values were not sampled, only described.",
+   "Only the sample listed here was viewed; other thumbnails of the channel were not.",
+   "No click-through data exists, so which thumbnail style performs better is unknown."
+  ],
+  "tools": [
+   "yt-dlp",
+   "visual review of contact sheet"
+  ]
+ },
+ "sample": [
+  "AEL_583ThJIqQ7k",
+  "AEL_J3ljHm57yU0",
+  "AEL_Spuza-KwTJ4",
+  "AEL_wzY2fV4Mp3U"
+ ],
+ "canvas": {
+  "width": 1280,
+  "height": 720
+ },
+ "layout": {
+  "subject": {
+   "kind": "one or two real-person photos (lab leaders or researchers), or no person at all",
+   "box": [
+    0.0,
+    0.35,
+    0.4,
+    0.65
+   ],
+   "crop": "head and shoulders at a side edge",
+   "scale_share_of_frame": 0.3
+  },
+  "background": "plain white",
+  "elements": [
+   {
+    "kind": "text",
+    "box": [
+     0.15,
+     0.2,
+     0.65,
+     0.55
+    ],
+    "note": "model name or short phrase in black condensed capitals between two thick black horizontal bars"
+   },
+   {
+    "kind": "subject",
+    "box": [
+     0.0,
+     0.4,
+     0.3,
+     0.6
+    ],
+    "note": "person photo, left edge"
+   },
+   {
+    "kind": "secondary_subject",
+    "box": [
+     0.69,
+     0.4,
+     0.31,
+     0.6
+    ],
+    "note": "second person photo, right edge, in two of four thumbnails"
+   }
+  ],
+  "element_count": 3,
+  "negative_space_share": 0.35,
+  "tag": "observed"
+ },
+ "text": {
+  "word_count_range": [
+   1,
+   3
+  ],
+  "placement": "centre, bracketed by thick black bars above and below",
+  "typeface_style": "tall condensed sans serif, heavy",
+  "case": "uppercase",
+  "outline_or_shadow": "none seen",
+  "hierarchy": "single level; no secondary line, except one thumbnail with a second smaller line (GOES ROGUE?)",
+  "tag": "observed"
+ },
+ "colour": {
+  "palette_hex": [
+   "#FFFFFF",
+   "#000000"
+  ],
+  "contrast": "black on white, maximum",
+  "lighting": "photos are ordinary stills, not graded",
+  "tag": "observed"
+ },
+ "mobile_readability": "One to three words at very large size; readable as a small thumbnail.",
+ "asset_plan": [
+  {
+   "element": "person photos",
+   "source": "licensed",
+   "provenance_record": "needed; do not reuse the reference photos"
+  },
+  {
+   "element": "model-name text",
+   "source": "original_render",
+   "provenance_record": "new typesetting"
+  }
+ ]
+}

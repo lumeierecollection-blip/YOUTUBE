@@ -1,0 +1,219 @@
+{
+ "evidence": {
+  "reference_id": "BCL_mTd3tBpfYmw",
+  "channel": "bycloud",
+  "format": "long",
+  "source_url": "https://www.youtube.com/watch?v=mTd3tBpfYmw",
+  "inspected": [
+   "Lite hard-cut list (83 cuts) and one contact sheet at one frame per 12.4 s (96 frames)."
+  ],
+  "not_inspected": [
+   "Audio: music, SFX and loudness were not listened to or measured.",
+   "Frames between the sampled frames (one per 12 s) were not seen, so short meme or text inserts may be missing.",
+   "The lite detector sees hard cuts only; animated diagram motion was judged from sampled frames."
+  ],
+  "tools": [
+   "ffmpeg scene filter (lite pass)",
+   "tools/blueprint/measure.py",
+   "visual review of contact sheet"
+  ]
+ },
+ "detector": "ffmpeg scene>0.30 on 320 px frames (light pass; misses gradual changes and page scrolls)",
+ "duration_s": 1191.21,
+ "cut_times_s": [
+  7.567,
+  13.0,
+  16.6,
+  21.2,
+  22.3,
+  26.133,
+  30.933,
+  33.5,
+  34.6,
+  38.733,
+  42.9,
+  50.633,
+  54.867,
+  58.967,
+  62.6,
+  66.9,
+  73.4,
+  75.367,
+  77.567,
+  82.633,
+  86.6,
+  88.8,
+  90.633,
+  93.333,
+  95.7,
+  100.3,
+  111.067,
+  117.1,
+  125.933,
+  131.667,
+  139.767,
+  230.9,
+  239.1,
+  273.767,
+  281.0,
+  301.5,
+  309.8,
+  323.9,
+  328.9,
+  456.9,
+  464.867,
+  470.633,
+  489.9,
+  493.3,
+  742.267,
+  744.433,
+  753.067,
+  776.467,
+  789.1,
+  802.2,
+  815.267,
+  818.767,
+  827.8,
+  842.967,
+  897.133,
+  901.0,
+  908.1,
+  909.7,
+  946.0,
+  967.367,
+  982.667,
+  988.933,
+  994.233,
+  1024.967,
+  1026.867,
+  1031.6,
+  1034.7,
+  1038.133,
+  1046.167,
+  1050.633,
+  1057.067,
+  1060.433,
+  1063.567,
+  1084.4,
+  1091.067,
+  1107.0,
+  1117.567,
+  1121.567,
+  1125.633,
+  1128.467,
+  1130.2,
+  1157.1,
+  1174.533
+ ],
+ "shot_length_s": {
+  "mean": 14.181,
+  "median": 5.75,
+  "p10": 2.2,
+  "p90": 22.79,
+  "min": 1.1,
+  "max": 248.967
+ },
+ "cuts_per_minute": 4.18,
+ "first_cut_s": 7.567,
+ "narration_visual_sync": {
+  "cut_near_speech_boundary_share": 0.084,
+  "tag": "observed"
+ },
+ "sections": [
+  {
+   "start_s": 0.0,
+   "end_s": 148.9,
+   "mean_shot_s": 7.22,
+   "label": "slow"
+  },
+  {
+   "start_s": 148.9,
+   "end_s": 297.8,
+   "mean_shot_s": 17.65,
+   "label": "slow"
+  },
+  {
+   "start_s": 297.8,
+   "end_s": 446.7,
+   "mean_shot_s": 38.85,
+   "label": "slow"
+  },
+  {
+   "start_s": 446.7,
+   "end_s": 595.6,
+   "mean_shot_s": 57.07,
+   "label": "slow"
+  },
+  {
+   "start_s": 595.6,
+   "end_s": 744.5,
+   "mean_shot_s": 5.4,
+   "label": "slow"
+  },
+  {
+   "start_s": 744.5,
+   "end_s": 893.4,
+   "mean_shot_s": 18.01,
+   "label": "slow"
+  },
+  {
+   "start_s": 893.4,
+   "end_s": 1042.3,
+   "mean_shot_s": 10.65,
+   "label": "slow"
+  },
+  {
+   "start_s": 1042.3,
+   "end_s": 1191.2,
+   "mean_shot_s": 9.67,
+   "label": "slow"
+  }
+ ],
+ "audio": {
+  "voice_ratio": 0.994,
+  "music_present": false,
+  "music_notes": {
+   "value": "NOT MEASURED. Audio was not listened to; only the voice-to-runtime ratio from ASR is given.",
+   "tag": "inferred"
+  }
+ },
+ "shot_length_reliability": {
+  "value": "ffmpeg scene>0.30 on 320 px frames. It reports hard cuts only. It misses the gradual changes inside animated diagrams, so long gaps between hard cuts in this video are animation runs, not single static shots.",
+  "tag": "observed"
+ },
+ "holds": [
+  {
+   "start_s": 493,
+   "end_s": 742,
+   "reason": "No hard cut for about 249 s: continuous animated diagrams for the training recipe.",
+   "tag": "observed"
+  },
+  {
+   "start_s": 329,
+   "end_s": 457,
+   "reason": "No hard cut for 128 s: block-scaling animation run.",
+   "tag": "observed"
+  },
+  {
+   "start_s": 140,
+   "end_s": 231,
+   "reason": "No hard cut for 91 s: format anatomy and worked example animation.",
+   "tag": "observed"
+  }
+ ],
+ "transitions": {
+  "dominant": "animated continuation inside diagrams; hard cut between idea blocks",
+  "notes": "83 hard cuts in 1191 s; the gaps are long because the diagrams animate rather than cut.",
+  "tag": "observed"
+ },
+ "motion_graphics": {
+  "value": "Original dark-background animated diagrams (chips, bit layouts, number lines, block scales, matrices, rounding), classroom blackboard mascot cutaways, green highlighter and red or green boxes on paper tables, big title cards.",
+  "tag": "observed"
+ },
+ "text_animation": {
+  "value": "Small captions that sit top right over diagrams; highlighted phrases in green on paper text.",
+  "tag": "observed"
+ },
+ "pacing_note": "Hard-cut mean gap 14.2 s, but the animated runs hide many on-screen changes. Do not read this as slow pacing.",
+ "evidence_change_rate": "an animation step or new diagram about every 5-12 s inside runs (from frame samples)"
+}

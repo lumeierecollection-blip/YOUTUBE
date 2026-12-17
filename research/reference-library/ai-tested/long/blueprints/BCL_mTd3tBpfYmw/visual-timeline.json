@@ -1,0 +1,225 @@
+{
+ "evidence": {
+  "reference_id": "BCL_mTd3tBpfYmw",
+  "channel": "bycloud",
+  "format": "long",
+  "source_url": "https://www.youtube.com/watch?v=mTd3tBpfYmw",
+  "inspected": [
+   "Viewed one contact sheet at one frame per 12.4 s covering 0-1190 s of 1191 s."
+  ],
+  "not_inspected": [
+   "Frames between the sampled frames were not seen, so shorter inserts may be missing.",
+   "Narration alignment is by ASR time against the sampled frame time stamp; it was not checked frame by frame.",
+   "Audio was not reviewed."
+  ],
+  "tools": [
+   "ffmpeg contact sheet (one frame every 12.4 s)"
+  ]
+ },
+ "coverage": {
+  "shots_total": 18,
+  "shots_inspected_by_frame": 18,
+  "share_of_runtime_inspected": 1.0,
+  "note": "Viewed one contact sheet at one frame per 12.4 s covering 0-1190 s of 1191 s. Rows group consecutive sampled frames that show the same kind of picture; they are not individual cuts."
+ },
+ "shots": [
+  {
+   "id": "r1",
+   "start_s": 0,
+   "end_s": 12,
+   "duration_s": 12,
+   "type": "title_card",
+   "shows": "'NVFP4' title card.",
+   "purpose": "Name the topic.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r2",
+   "start_s": 12,
+   "end_s": 37,
+   "duration_s": 25,
+   "type": "photo",
+   "shows": "Man reading a paper (meme-style photo) and a red 'NOT SPONSORED BY NVIDIA' card.",
+   "purpose": "Joke and disclaimer.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r3",
+   "start_s": 37,
+   "end_s": 99,
+   "duration_s": 62,
+   "type": "title_card",
+   "shows": "Sponsor logo, a server-room photo with product text, a model-lab logo file icon.",
+   "purpose": "Sponsor read.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r4",
+   "start_s": 99,
+   "end_s": 124,
+   "duration_s": 25,
+   "type": "screenshot",
+   "shows": "Sponsor website banner about free credits, then the mascot.",
+   "purpose": "Sponsor call to action.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r5",
+   "start_s": 124,
+   "end_s": 148,
+   "duration_s": 24,
+   "type": "animation",
+   "shows": "Colourful chip icons FP32 / BF16 / FP8 / FP4, a green FP4 chip captioned 'Cheap'.",
+   "purpose": "Introduce formats.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r6",
+   "start_s": 148,
+   "end_s": 310,
+   "duration_s": 162,
+   "type": "animation",
+   "shows": "Blackboard with mascot ('smaller precision, more complex design'), then dark animated diagrams of bit layouts, 'floating point number has three jobs', worked example 6250.",
+   "purpose": "Teach format anatomy.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r7",
+   "start_s": 310,
+   "end_s": 340,
+   "duration_s": 30,
+   "type": "animation",
+   "shows": "Number-line comparison of formats, neural-network node graphic, format chips again.",
+   "purpose": "Compare formats.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r8",
+   "start_s": 340,
+   "end_s": 345,
+   "duration_s": 5,
+   "type": "animation",
+   "shows": "Mascot blackboard 'High precision / High memory demand' and layer diagrams for training and inference.",
+   "purpose": "Why training needs precision.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r9",
+   "start_s": 345,
+   "end_s": 372,
+   "duration_s": 27,
+   "type": "photo",
+   "shows": "Patrick 'I have $3' meme, then 'MXFP4 (Microscaling FP4)' title.",
+   "purpose": "Joke and topic title.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r10",
+   "start_s": 372,
+   "end_s": 459,
+   "duration_s": 87,
+   "type": "animation",
+   "shows": "Block-scaling diagrams on number lines; outlier example; shared-scale hierarchy.",
+   "purpose": "Explain block scaling.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r11",
+   "start_s": 459,
+   "end_s": 495,
+   "duration_s": 36,
+   "type": "photo",
+   "shows": "Meme of confused women over maths symbols, a diagram, a chef-cat holding a company logo.",
+   "purpose": "Breather meme.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r12",
+   "start_s": 495,
+   "end_s": 745,
+   "duration_s": 250,
+   "type": "animation",
+   "shows": "Training-recipe animations: layer stack loss curve, weight matrix forward and backward, 2D block grouping, outlier bar, Hadamard bars, stochastic rounding number lines. About 250 s without a hard cut.",
+   "purpose": "Teach the four recipe parts.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r13",
+   "start_s": 745,
+   "end_s": 830,
+   "duration_s": 85,
+   "type": "document",
+   "shows": "Paper pages and loss charts with highlighter; three model-size cards.",
+   "purpose": "Training results.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r14",
+   "start_s": 830,
+   "end_s": 900,
+   "duration_s": 70,
+   "type": "document",
+   "shows": "Highlighted text, relative-loss charts with red boxes.",
+   "purpose": "Loss gap evidence.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r15",
+   "start_s": 900,
+   "end_s": 990,
+   "duration_s": 90,
+   "type": "document",
+   "shows": "Keynote photo of a GPU rack, table 'Speedup vs. BF16' with red and green boxes.",
+   "purpose": "Throughput evidence.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r16",
+   "start_s": 990,
+   "end_s": 1070,
+   "duration_s": 80,
+   "type": "diagram",
+   "shows": "Charts and highlighted text on dense versus conditional throughput, bar chart with green boxed bars, mascot, blackboard calculation '85% + 14 + 15% + 16'.",
+   "purpose": "Napkin math.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r17",
+   "start_s": 1070,
+   "end_s": 1107,
+   "duration_s": 37,
+   "type": "title_card",
+   "shows": "'NVFP4' title again, a tweet with a bar chart.",
+   "purpose": "Recap and ablation.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r18",
+   "start_s": 1107,
+   "end_s": 1191,
+   "duration_s": 84,
+   "type": "screenshot",
+   "shows": "Paper text, a sheep jumping a fence image, course-platform screens, 'BACK2SCHOOL 50% OFF ON YEARLY PLAN' card, end card with the channel handle and a supporter's name.",
+   "purpose": "Own-product plug and end card.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  }
+ ]
+}

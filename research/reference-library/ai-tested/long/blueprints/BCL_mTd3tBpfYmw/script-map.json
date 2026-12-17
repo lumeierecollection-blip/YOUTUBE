@@ -1,0 +1,266 @@
+{
+ "evidence": {
+  "reference_id": "BCL_mTd3tBpfYmw",
+  "channel": "bycloud",
+  "format": "long",
+  "source_url": "https://www.youtube.com/watch?v=mTd3tBpfYmw",
+  "inspected": [
+   "ASR transcript, all lines (SenseVoice small int8)",
+   "measure.py numbers",
+   "contact sheet"
+  ],
+  "not_inspected": [
+   "Names of people, models and companies in the ASR text are partly garbled; only the sentence meaning was used.",
+   "Tone, emphasis, music and sound effects under the voice were not heard.",
+   "Beat boundaries are placed at the nearest ASR line break, so they can be off by a few seconds."
+  ],
+  "tools": [
+   "sensevoice-small-int8 via sherpa-onnx",
+   "tools/blueprint/measure.py"
+  ]
+ },
+ "measured": {
+  "duration_s": 1191.21,
+  "words": 3747,
+  "words_per_minute": 189.8,
+  "sentences": 38,
+  "sentence_len_words": {
+   "mean": 98.61,
+   "median": 78.5,
+   "p90": 193.1,
+   "max": 279
+  },
+  "first_speech_s": 0.17,
+  "questions": 0,
+  "question_times_s": [],
+  "numbers_spoken": 113,
+  "quotes_marked": 0,
+  "pause_gaps_over_0_6s": 1,
+  "words_in_first_30s": 98,
+  "hook_text_first_sentence": "The anticipated NviIdia GPU architecture Verra Ruin, I think many of us have seen the term MVFP4 being tossed around a lot more, something like oh it is able to achieve 50 pitoff flops of compute at MVFP4 precision very cool a lot of numbers with a lot of fancy terms but probably 90% of the NviIdia stockholders don't even know what the sentence means so in today's video let us dive into how.",
+  "asr_line_len_s": {
+   "mean": 13.16,
+   "max": 70.52
+  },
+  "sentence_stats_reliable": false,
+  "note": "Sentence-length statistics are unreliable on this video: SenseVoice ASR emits few punctuation marks on long lines, so sentences were merged. Use words, wpm and ASR line breaks."
+ },
+ "formula": {
+  "hook_type": {
+   "value": "Jargon-demystifier hook: quotes a headline specification, says most stakeholders cannot explain it, and promises plain explanation.",
+   "tag": "observed"
+  },
+  "opening_structure": {
+   "value": "0-37 s: product name, jargon line, promise, 'not sponsored by' disclaimer. First speech at 0.17 s; about 98 words in the first 30 s. The sponsor read follows at 37 s, before any explanation.",
+   "tag": "observed"
+  },
+  "reveal_order": [
+   {
+    "value": "Number-format basics",
+    "tag": "observed"
+   },
+   {
+    "value": "Why four bits is hard",
+    "tag": "observed"
+   },
+   {
+    "value": "Block scaling and its failure case",
+    "tag": "observed"
+   },
+   {
+    "value": "The four-part training recipe",
+    "tag": "observed"
+   },
+   {
+    "value": "Results against the baseline",
+    "tag": "observed"
+   },
+   {
+    "value": "Hardware throughput numbers last",
+    "tag": "observed"
+   }
+  ],
+  "curiosity_gaps": [
+   {
+    "opened_at_s": 3,
+    "closed_at_s": 894,
+    "question": "Why is the company so determined to push this format? Raised in the hook, answered at the hardware section.",
+    "tag": "inferred"
+   }
+  ],
+  "evidence_presentation": {
+   "value": "Original animated diagrams in a dark Manim-like style (format chips, number lines, block-scaling, weight matrices), paper charts with green highlighter and red boxes, a table with red and green boxes, keynote photo, tweets, meme stills.",
+   "tag": "observed"
+  },
+  "transition_devices": [
+   {
+    "value": "A short spoken question or 'so' sentence opens each new idea, and the screen cuts to a new diagram, paper figure or demo clip at the same moment. The mascot or a meme still is used as a breather between idea blocks.",
+    "tag": "inferred",
+    "reason": "Judged from sampled frames against ASR line starts."
+   }
+  ],
+  "tension_pattern": {
+   "value": "Concept ladder: each idea sets up the failure that the next idea fixes (shared scale, outliers, Hadamard transform). Payoff is the hardware math at the end.",
+   "tag": "inferred"
+  },
+  "ending": {
+   "value": "Mixed-precision napkin math, future outlook, own-product plug with a discount code, supporter roll, sign-off.",
+   "tag": "observed"
+  },
+  "cta_integration": {
+   "value": "External sponsor at 37-121 s (84 s, about 7 percent of runtime) and own-platform plug with promo code at about 1107-1177 s, then supporter roll.",
+   "tag": "observed"
+  },
+  "narration_voice": {
+   "value": "Single narrator in first person ('I think', 'I just love'), enthusiastic and plain, about 190 words per minute. Jokes and emotion are explicit ('I am in tears'). A cartoon cloud-head mascot stands in for the narrator on screen.",
+   "tag": "observed"
+  }
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "start_s": 0,
+   "end_s": 37,
+   "function": "hook",
+   "summary": "A new GPU architecture's headline number is quoted at four-bit precision; most investors do not know what that means. Promise: explain number precision in the age of AI and why the company pushes it. States the video is not sponsored by that company.",
+   "devices": [
+    "stakeholder jab",
+    "promise",
+    "non-sponsorship disclaimer"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b2",
+   "start_s": 37,
+   "end_s": 121,
+   "function": "cta",
+   "summary": "External sponsor read for a cloud inference platform: serverless inference and fine-tuning, free credits for new accounts, link in the description, thanks.",
+   "devices": [
+    "sponsor read",
+    "logo card",
+    "website screen"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b3",
+   "start_s": 121,
+   "end_s": 239,
+   "function": "context",
+   "summary": "Number formats: why smaller formats carry less information, brain floating point, sign / exponent / mantissa, a worked example with 6250.",
+   "devices": [
+    "animated chips",
+    "worked example",
+    "mascot"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b4",
+   "start_s": 239,
+   "end_s": 308,
+   "function": "claim",
+   "summary": "Trade-offs between formats; at four bits rounding errors compound over billions of operations, so training normally needs higher precision.",
+   "devices": [
+    "animated bars"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b5",
+   "start_s": 308,
+   "end_s": 372,
+   "function": "evidence",
+   "summary": "Inference tolerates error; block scaling with a shared scale factor.",
+   "devices": [
+    "number-line animation",
+    "example numbers"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b6",
+   "start_s": 372,
+   "end_s": 483,
+   "function": "turn",
+   "summary": "Outliers break a shared scale; the format's three changes (smaller blocks, finer scale, a second-level scale).",
+   "devices": [
+    "animated blocks",
+    "meme"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b7",
+   "start_s": 483,
+   "end_s": 745,
+   "function": "escalation",
+   "summary": "Four-part training recipe: sensitive layers kept high precision; 2D block scaling for weights; random Hadamard transforms; stochastic rounding of gradients.",
+   "devices": [
+    "animated diagrams",
+    "worked numbers"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b8",
+   "start_s": 745,
+   "end_s": 894,
+   "function": "evidence",
+   "summary": "Results: loss gap under 1 percent against BF16 on a 12-billion model over 10 trillion tokens; a 550-billion model; gap after BF16 continuation about 0.3 percent.",
+   "devices": [
+    "paper charts",
+    "highlighted text"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b9",
+   "start_s": 894,
+   "end_s": 1003,
+   "function": "reveal",
+   "summary": "Why the hardware advertises FP4: throughput is six times BF16, not four times; next-generation GPU comparison; the headline number is conditional.",
+   "devices": [
+    "table with red and green boxes",
+    "keynote photo",
+    "bar chart"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b10",
+   "start_s": 1003,
+   "end_s": 1107,
+   "function": "evidence",
+   "summary": "Napkin math: 85 percent FP4 plus 15 percent BF16 mixed workload gives about 2.3 times speed-up; model ablations.",
+   "devices": [
+    "calculation on blackboard"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b11",
+   "start_s": 1107,
+   "end_s": 1177,
+   "function": "cta",
+   "summary": "Closing remarks about future use, then the narrator's own course platform with a seasonal 50 percent discount code, link in the description.",
+   "devices": [
+    "own product",
+    "promo code"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b12",
+   "start_s": 1177,
+   "end_s": 1191,
+   "function": "cta",
+   "summary": "Thanks to supporters, sign-off.",
+   "devices": [
+    "supporter roll"
+   ],
+   "tag": "observed"
+  }
+ ]
+}

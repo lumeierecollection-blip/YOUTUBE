@@ -1,0 +1,183 @@
+{
+ "evidence": {
+  "reference_id": "AEL_Spuza-KwTJ4",
+  "channel": "ai-explained",
+  "format": "long",
+  "source_url": "https://www.youtube.com/watch?v=Spuza-KwTJ4",
+  "inspected": [
+   "Lite hard-cut list (58 cuts) and one contact sheet at one frame per 18.17 s."
+  ],
+  "not_inspected": [
+   "Audio: music, SFX and loudness were not listened to or measured.",
+   "True shot pacing: the lite detector sees hard cuts only, and this video changes picture mostly by page scroll, highlight sweep and zoom.",
+   "Transition types were judged from sampled frames, not frame by frame."
+  ],
+  "tools": [
+   "ffmpeg scene filter (lite pass)",
+   "tools/blueprint/measure.py",
+   "visual review of contact sheet"
+  ]
+ },
+ "detector": "ffmpeg scene>0.30 on 320 px frames (light pass; misses gradual changes and page scrolls)",
+ "duration_s": 1744.51,
+ "cut_times_s": [
+  3.033,
+  10.0,
+  27.233,
+  42.967,
+  51.067,
+  78.833,
+  104.333,
+  136.7,
+  154.367,
+  164.033,
+  174.667,
+  202.333,
+  222.5,
+  254.233,
+  259.0,
+  268.033,
+  286.433,
+  297.2,
+  321.633,
+  333.833,
+  381.533,
+  491.367,
+  525.567,
+  529.6,
+  531.833,
+  536.833,
+  543.1,
+  543.167,
+  550.767,
+  566.8,
+  682.167,
+  699.9,
+  744.367,
+  777.867,
+  813.533,
+  954.533,
+  971.433,
+  991.533,
+  1014.2,
+  1030.333,
+  1052.033,
+  1059.1,
+  1120.167,
+  1153.7,
+  1174.333,
+  1208.8,
+  1219.567,
+  1227.333,
+  1243.1,
+  1281.133,
+  1309.933,
+  1319.9,
+  1402.267,
+  1426.033,
+  1429.567,
+  1626.8,
+  1675.167,
+  1694.833
+ ],
+ "shot_length_s": {
+  "mean": 29.568,
+  "median": 19.667,
+  "p10": 4.953,
+  "p90": 51.958,
+  "min": 0.067,
+  "max": 197.233
+ },
+ "cuts_per_minute": 1.99,
+ "first_cut_s": 3.033,
+ "narration_visual_sync": {
+  "cut_near_speech_boundary_share": 0.276,
+  "tag": "observed"
+ },
+ "sections": [
+  {
+   "start_s": 0.0,
+   "end_s": 218.1,
+   "mean_shot_s": 17.12,
+   "label": "slow"
+  },
+  {
+   "start_s": 218.1,
+   "end_s": 436.1,
+   "mean_shot_s": 29.87,
+   "label": "slow"
+  },
+  {
+   "start_s": 436.1,
+   "end_s": 654.2,
+   "mean_shot_s": 21.2,
+   "label": "slow"
+  },
+  {
+   "start_s": 654.2,
+   "end_s": 872.3,
+   "mean_shot_s": 54.47,
+   "label": "slow"
+  },
+  {
+   "start_s": 872.3,
+   "end_s": 1090.3,
+   "mean_shot_s": 23.66,
+   "label": "slow"
+  },
+  {
+   "start_s": 1090.3,
+   "end_s": 1308.4,
+   "mean_shot_s": 23.72,
+   "label": "slow"
+  },
+  {
+   "start_s": 1308.4,
+   "end_s": 1526.4,
+   "mean_shot_s": 63.37,
+   "label": "slow"
+  },
+  {
+   "start_s": 1526.4,
+   "end_s": 1744.5,
+   "mean_shot_s": 39.24,
+   "label": "slow"
+  }
+ ],
+ "audio": {
+  "voice_ratio": 0.975,
+  "music_present": false,
+  "music_notes": {
+   "value": "NOT MEASURED. Audio was not listened to; only the voice-to-runtime ratio from ASR is given.",
+   "tag": "inferred"
+  }
+ },
+ "shot_length_reliability": {
+  "value": "ffmpeg scene>0.30 on 320 px frames. It reports hard cuts only. It misses page scrolls, zooms, highlight sweeps and gradual changes, which are the main way the picture changes in this video, so the shot-length numbers describe the gaps between hard cuts and are NOT real pacing.",
+  "tag": "observed"
+ },
+ "holds": [
+  {
+   "start_s": 872,
+   "end_s": 944,
+   "reason": "Artificial Analysis index chart held about 90 s by sampled frames (14:32 to 15:44 on the original timeline).",
+   "tag": "inferred"
+  }
+ ],
+ "transitions": {
+  "dominant": "hard cut between pages and demos",
+  "notes": "58 hard cuts in 1745 s. Generated demos play as short clips between pages.",
+  "tag": "observed"
+ },
+ "motion_graphics": {
+  "value": "Highlighter sweeps, zooms into numbers, short screen-recorded demos of generated apps and games.",
+  "tag": "observed"
+ },
+ "text_animation": {
+  "value": "None seen.",
+  "tag": "inferred",
+  "reason": "Sampled frames only."
+ },
+ "pacing_note": "Lite stats: 58 hard cuts, mean gap 29.6 s. Not real shot length.",
+ "evidence_change_rate": "about one new page or demo per 15-20 s"
+}

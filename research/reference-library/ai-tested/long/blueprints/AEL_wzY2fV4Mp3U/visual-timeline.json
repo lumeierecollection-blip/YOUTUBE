@@ -1,0 +1,203 @@
+{
+ "evidence": {
+  "reference_id": "AEL_wzY2fV4Mp3U",
+  "channel": "ai-explained",
+  "format": "long",
+  "source_url": "https://www.youtube.com/watch?v=wzY2fV4Mp3U",
+  "inspected": [
+   "Viewed one contact sheet at one frame per 12 s covering 0-864 s of 875 s."
+  ],
+  "not_inspected": [
+   "Frames between the sampled frames were not seen, so shorter inserts may be missing.",
+   "Narration alignment is by ASR time against the sampled frame time stamp; it was not checked frame by frame.",
+   "Audio was not reviewed."
+  ],
+  "tools": [
+   "ffmpeg contact sheet (one frame every 12.0 s)"
+  ]
+ },
+ "coverage": {
+  "shots_total": 16,
+  "shots_inspected_by_frame": 16,
+  "share_of_runtime_inspected": 0.99,
+  "note": "Viewed one contact sheet at one frame per 12 s covering 0-864 s of 875 s. Rows group consecutive sampled frames that show the same kind of picture; they are not individual cuts."
+ },
+ "shots": [
+  {
+   "id": "r1",
+   "start_s": 0,
+   "end_s": 24,
+   "duration_s": 24,
+   "type": "screenshot",
+   "shows": "Guardian article on the model going rogue.",
+   "purpose": "Show the headline.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r2",
+   "start_s": 24,
+   "end_s": 48,
+   "duration_s": 24,
+   "type": "document",
+   "shows": "The two labs' joint post.",
+   "purpose": "Primary source.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r3",
+   "start_s": 48,
+   "end_s": 60,
+   "duration_s": 12,
+   "type": "screenshot",
+   "shows": "Futurism article on another lab's sandbox escape.",
+   "purpose": "Precedent.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r4",
+   "start_s": 60,
+   "end_s": 168,
+   "duration_s": 108,
+   "type": "document",
+   "shows": "Hosting company's incident disclosure post, dark page with highlight.",
+   "purpose": "Primary source.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r5",
+   "start_s": 168,
+   "end_s": 228,
+   "duration_s": 60,
+   "type": "document",
+   "shows": "White paper pages and tables.",
+   "purpose": "Technical background.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r6",
+   "start_s": 228,
+   "end_s": 336,
+   "duration_s": 108,
+   "type": "document",
+   "shows": "Dark 'what happened during this incident' page, near-static, moving highlight and cursor.",
+   "purpose": "Walk through the timeline.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r7",
+   "start_s": 336,
+   "end_s": 348,
+   "duration_s": 12,
+   "type": "screenshot",
+   "shows": "X post.",
+   "purpose": "Reaction.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r8",
+   "start_s": 348,
+   "end_s": 468,
+   "duration_s": 120,
+   "type": "document",
+   "shows": "The same incident page continues, near-static.",
+   "purpose": "Walk through the timeline.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r9",
+   "start_s": 468,
+   "end_s": 492,
+   "duration_s": 24,
+   "type": "screenshot",
+   "shows": "X post, then the Futurism article again.",
+   "purpose": "Reaction and precedent.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r10",
+   "start_s": 492,
+   "end_s": 564,
+   "duration_s": 72,
+   "type": "document",
+   "shows": "'Model persistence can expose security vulnerabilities' text.",
+   "purpose": "Technical detail.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r11",
+   "start_s": 564,
+   "end_s": 612,
+   "duration_s": 48,
+   "type": "document",
+   "shows": "Paper pages with highlight.",
+   "purpose": "Evidence.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r12",
+   "start_s": 612,
+   "end_s": 648,
+   "duration_s": 36,
+   "type": "diagram",
+   "shows": "'Replay of misaligned samples' bar chart.",
+   "purpose": "Misalignment rate.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r13",
+   "start_s": 648,
+   "end_s": 720,
+   "duration_s": 72,
+   "type": "screenshot",
+   "shows": "X posts, an article, and Qwen release posts.",
+   "purpose": "Open-weight models.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r14",
+   "start_s": 720,
+   "end_s": 732,
+   "duration_s": 12,
+   "type": "screenshot",
+   "shows": "Thumbnail of the channel's own earlier video.",
+   "purpose": "Cross-promo.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r15",
+   "start_s": 732,
+   "end_s": 804,
+   "duration_s": 72,
+   "type": "screenshot",
+   "shows": "Axios article, a chart, a quote card, a news article.",
+   "purpose": "Policy context.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r16",
+   "start_s": 804,
+   "end_s": 864,
+   "duration_s": 60,
+   "type": "document",
+   "shows": "Leaderboard chart and long white blog text.",
+   "purpose": "Closing evidence.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  }
+ ]
+}
