@@ -1,0 +1,63 @@
+{
+ "video_id": "HP-S1",
+ "reference_id": "HPS_3wFAMwKi3O0",
+ "revision": 2,
+ "weighted_score": 81.3,
+ "verdict": "park",
+ "reviewer_verdict_claimed": "park",
+ "reasons": [
+  "score 81.3 below 85"
+ ],
+ "corrections_by_route": {
+  "audio": [
+   {
+    "severity": "major",
+    "new_t_s": null,
+    "correction": "Owner decides the LUFS target (gate versus reference). A human must listen to the voice, SFX and bed before any publish."
+   }
+  ],
+  "assembly": [
+   {
+    "severity": "minor",
+    "new_t_s": 24.4,
+    "correction": "Raise the note and pill text sizes a notch; show the river above the caption band at 8 s."
+   },
+   {
+    "severity": "minor",
+    "new_t_s": null,
+    "correction": "None possible from stills. A human viewing is needed."
+   }
+  ],
+  "visual_plan": [
+   {
+    "severity": "minor",
+    "new_t_s": 29.0,
+    "correction": "Optional: one more camera move in the last 2 s, a less alarming wash colour, feather the detail edge further."
+   },
+   {
+    "severity": "minor",
+    "new_t_s": 21.0,
+    "correction": "Optional only."
+   }
+  ],
+  "script": [
+   {
+    "severity": "minor",
+    "new_t_s": 0.0,
+    "correction": "None required."
+   },
+   {
+    "severity": "minor",
+    "new_t_s": null,
+    "correction": "None."
+   }
+  ],
+  "thumbnail": [
+   {
+    "severity": "minor",
+    "new_t_s": null,
+    "correction": "Optional: a caption such as Cut off, or a frame showing the Canada route."
+   }
+  ]
+ }
+}

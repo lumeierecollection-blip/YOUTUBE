@@ -1,0 +1,115 @@
+{
+ "video_id": "HP-S1",
+ "reference_id": "HPS_3wFAMwKi3O0",
+ "format": "shorts",
+ "reviewer": "independent-reviewer-3",
+ "producer": "producer-HP-S1 fork",
+ "revision": 2,
+ "evidence_viewed": [
+  "Video: the CI run 50168046981 artifact (hp-s1-50168046981.zip) as downloaded earlier by the producer into ../bench/HP-S1/run2/film/film.mp4; video stream 32.70 s, 1080x1920, h264, 30 fps, audio 32.8 s. The run's artifact list was already empty when I tried (gh run download: no valid artifacts found; API total_count 0), so there was nothing for me to delete. I could not hash-compare the file with the CI original; its duration, ASR text, word count (113) and layout match assemble-report.json (32.706 s, 113 words) and the r2 plan.",
+  "33 frames at 1 s cadence as two timestamped contact sheets (viewed), 8 full-width frames at 0.3/3.6/9.5/13.5/21/24.4/30/32.4 s (viewed), plus the producer plan-events.json (22 events, r1 had 44) for the event list",
+  "Caption and pill extents measured at 5 fps on 1080x1920 frames: caption text at least 118 px from the left edge and at 63-72 % of frame height; widest pill (149 RESIDENTS at 25.8 s) 74 px from both edges; bug and scale bar about 56-60 px from the left. The 54 px safe margin holds. White map lines that touch the edges are map linework, not text",
+  "Thumbnail production/HP-S1/packaging/thumbnail.jpg (1280x720) and packaging.json viewed; compared with thumbnail-blueprint.json",
+  "Own ASR (faster-whisper base.en int8 on the final audio) and tools/blueprint/measure.py: 113 words, 207.2 wpm, 3.46 words/s, first speech 0.0 s, mean sentence 11.3 words, 2 spoken numbers by the tool (1818 and 149; the 49th is also named, so 3 at most; 2020 and 125 are no longer spoken). PySceneDetect detect-content: 1 scene, 0 cuts (same as the reference). ebur128: -14.0 LUFS, LRA 1.9, true peak -1.5 dBFS. Audio NOT listened to",
+  "Provenance: GIBS GetCapabilities (fetched today) lists Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual with time 1998-12-01/2000-12-01 (so TIME=2000-12-01 in basemap-record.json is valid), AccessConstraints none, Fees none; a live GetMap for the detail bbox returned a 200 JPEG. The imagery is a circa-2000 Landsat composite, not current. NASA reuse policy page not re-read (r1 reviewer recorded the NASA brand-centre statement and a 403 on earthdata.nasa.gov). provenance.json has 15 records; the last two (narration, thumbnail) are consistent with the files",
+  "Fact checks (Wikipedia API text): Northwest Angle 149 at the 2020 census, land area 123.09 sq mi (video says about 125), northernmost place in the contiguous US, reached by MN Hwy 313 to Sprague, Manitoba, then Manitoba roads; Treaty of Paris text puts the line from the northwesternmost point of Lake of the Woods due west to the Mississippi, which does not extend that far north; 1818 convention line to the 49th parallel. All hold. The 1.9 degree gap and 47.5 N river end come from Natural Earth via the producer and I did not re-derive them (the Mississippi turns east near Bemidji at about 47.5 N, so the figure is plausible)",
+  "r0 and r1 REVIEW.json, r1 REVISION-REQUEST.md, FORMULA.md, reference blueprint script-map and visual-timeline for HPS_3wFAMwKi3O0, producer script.json and provenance.json. The reference video itself was not re-watched; I used the stored blueprint"
+ ],
+ "scores": {
+  "script_structure": 86,
+  "hook": 84,
+  "storytelling": 80,
+  "visual_sequence": 81,
+  "clip_relevance": 88,
+  "editing_rhythm": 80,
+  "motion": 72,
+  "audio": 55,
+  "thumbnail": 82,
+  "overall_similarity": 80
+ },
+ "differences": [
+  {
+   "area": "audio",
+   "severity": "major",
+   "reference_t_s": null,
+   "new_t_s": null,
+   "reference": "References: -17.3 to -19.6 LUFS, 198-234 wpm, one natural male voice; music and SFX not measured.",
+   "new": "-14.0 LUFS (LRA 1.9) so it passes the repo gate; the FORMULA.md owner decision on LUFS is still open. Pace is now 207 wpm / 3.46 words per s, inside the reference range (the r1 fix worked). Voice is synthetic en-US-AndrewNeural, and the generated SFX and bed were not listened to by anyone (producer, r0, r1, me). Naturalness, SFX taste and balance are unjudged.",
+   "correction": "Owner decides the LUFS target (gate versus reference). A human must listen to the voice, SFX and bed before any publish.",
+   "route_to": "audio"
+  },
+  {
+   "area": "visual_sequence",
+   "severity": "minor",
+   "reference_t_s": 11.0,
+   "new_t_s": 24.4,
+   "reference": "Sparse black tags and fills on a dark satellite map; text is large and few.",
+   "new": "Overlay density is still higher than the reference: a scale bar on every frame, small pills and a CANADA / ANGLE / MANITOBA label set. The 1 DOT = 1 RESIDENT (ILLUSTRATIVE) note at 24-25.5 s is only about 16-18 px tall on the 1080 frame and would be hard to read on a phone. The pill at 8 s says MISSISSIPPI RIVER but the river sits mostly under the caption band at the lower right until about 9 s.",
+   "correction": "Raise the note and pill text sizes a notch; show the river above the caption band at 8 s.",
+   "route_to": "assembly"
+  },
+  {
+   "area": "visual_sequence",
+   "severity": "minor",
+   "reference_t_s": 46.5,
+   "new_t_s": 29.0,
+   "reference": "Flat-colour panel for the punchline in the reference.",
+   "new": "Punchline is now a dolly to the route with a thick yellow line, arrow and a red wash over Manitoba (29-32.7 s). It reads and is legible, but the red wash is an arbitrary colour and the last 2.7 s are nearly static. A tonal seam where the sharp Landsat detail meets the wide basemap shows as a teal band at the bottom of frame at 24-28 s. Imagery is a circa-2000 composite and is still slightly soft at the 10 mi zoom (17-23 s), much better than the r1 MODIS.",
+   "correction": "Optional: one more camera move in the last 2 s, a less alarming wash colour, feather the detail edge further.",
+   "route_to": "visual_plan"
+  },
+  {
+   "area": "editing_rhythm",
+   "severity": "minor",
+   "reference_t_s": null,
+   "new_t_s": 21.0,
+   "reference": "A new state about every 2 s: camera move, banner or fill.",
+   "new": "22 events (r1 had 44), a new element about every 1.5 s, one pill at a time as asked. Dead spots remain at about 20.5-22 s and 30-32.7 s where nothing new arrives. Rhythm is now close to the reference rather than busier than it.",
+   "correction": "Optional only.",
+   "route_to": "visual_plan"
+  },
+  {
+   "area": "motion",
+   "severity": "minor",
+   "reference_t_s": null,
+   "new_t_s": null,
+   "reference": "Slow camera drift, fills growing as names are spoken.",
+   "new": "Dollies at about 2, 3, 4, 8, 16, 22 and 28-29 s are visible in frames. Wipe-fills, scale-pops and easing cannot be judged from 1 s stills, and I did not watch the video as motion.",
+   "correction": "None possible from stills. A human viewing is needed.",
+   "route_to": "assembly"
+  },
+  {
+   "area": "hook",
+   "severity": "minor",
+   "reference_t_s": 0.4,
+   "new_t_s": 0.0,
+   "reference": "Reference hook is a misconception contradicted (most people think Canada is fully north of the US).",
+   "new": "Hook is a concrete oddity (a piece of Minnesota you can only drive to through Canada; a bad map is why) with speech at 0.0 s, amber Angle at 0 s, pin and NORTHWEST ANGLE pill at about 1 s, route hint at 2 s. It is a disclosed departure from the reference hook type, strong and visual, and no longer a straw man.",
+   "correction": "None required.",
+   "route_to": "script"
+  },
+  {
+   "area": "script_structure",
+   "severity": "minor",
+   "reference_t_s": null,
+   "new_t_s": null,
+   "reference": "3 spoken numbers at most (reference max 3).",
+   "new": "Spoken figures are 1818, 49th and 149: at the reference maximum, not above it (2020 and 125 sq mi are in the pill only). Sign-off is 5 spoken words after the punchline, shorter than the reference sign-off.",
+   "correction": "None.",
+   "route_to": "script"
+  },
+  {
+   "area": "thumbnail",
+   "severity": "minor",
+   "reference_t_s": null,
+   "new_t_s": null,
+   "reference": "Picked mid-video map frame, centred 9:16 over a blurred copy, 1-2 word white caption.",
+   "new": "Built from a frame of the final mp4 (25.28 s), matches the blueprint layout, Only 149 is large and legible, the Angle is large. The caption sits over the bottom of the map and covers the 49th-parallel line; it does not state the hook (Minnesota behind Canada).",
+   "correction": "Optional: a caption such as Cut off, or a frame showing the Canada route.",
+   "route_to": "thumbnail"
+  }
+ ],
+ "critical_failures": [],
+ "technical_gates_passed": true,
+ "verdict": "park"
+}
