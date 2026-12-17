@@ -115,7 +115,7 @@
       g.globalAlpha = clamp((t - a) / 0.3) * clamp((b + 0.3 - t) / 0.3);
       const s = fit(l.text, size, W - 2 * SAFE - 70);
       g.font = `800 ${s}px ${FONT}`; const half = g.measureText(l.text).width / 2;
-      text(l.text, clamp(x + (l.dx || 0), SAFE + half + 6, W - SAFE - half - 6), clamp(y + (l.dy || 0), 250, 1300), s, { color: l.color || "#fff" });
+      text(l.text, clamp(x + (l.dx || 0), SAFE + half + 26, W - SAFE - half - 26), clamp(y + (l.dy || 0), 250, 1300), s, { color: l.color || "#fff" });
       g.globalAlpha = 1;
     }
     const pills = (SP.pills || []).filter(p => t >= T(p.at) && t <= T(p.until));
