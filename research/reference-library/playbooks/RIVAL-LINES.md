@@ -37,4 +37,10 @@ Evidence gaps: one 120 s window. More references needed.
 - Players are drawn only where the 360 data places them in camera view. The frame says so.
 - First spec: `data/rival-lines/RL-S1/spec.json`, Japan 2-1 Spain, FIFA World Cup 2022, the winning goal in the 51st minute.
 - Facts outside the data (for example that VAR checked the ball on the line) need a cited public source before they are used in a script.
-- StatsBomb asks for credit with its logo. The licence file has not been read yet, so the logo and terms are an open item.
+- StatsBomb Public Data User Agreement (LICENSE.pdf, 8 Sept 2023, read 2026-12-17):
+  - 1.2.1: the user may not edit, distort, distribute, reproduce, sell or provide the data to any external or third party.
+  - 1.2.2: the user may not commercially exploit the data or any analysis derived from it.
+  - 1.4: any publication of analysis formed from the data must carry the StatsBomb logo.
+  - 2.2: registration with name and email is requested.
+  - Analysis may be shared publicly.
+  - Consequence: private benchmarking is fine. Public or monetised publication conflicts with 1.2.2 and needs the logo (1.4). OWNER DECISION: get written consent from StatsBomb, or switch to a source whose licence allows monetised use. Until then no Rival Lines board video is published, and the logo asset is not copied into the repo.
