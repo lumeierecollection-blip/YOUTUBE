@@ -1,0 +1,79 @@
+{
+  "topic_slug": "baarle-hertog-nassau-border-houses-enclaves-2026",
+  "strongest_angle": "Explore how the complex international boundary between Belgium and the Netherlands splits 30 total enclaves across Baarle-Hertog and Baarle-Nassau, intersecting private homes, shops, and municipal buildings.",
+  "key_facts": [
+    {
+      "fact": "The twin town of Baarle consists of 22 Belgian enclaves and 8 Dutch counter-enclaves divided across Baarle-Hertog and Baarle-Nassau.",
+      "source_url": "https://en.visitbaarle.com/locaties/enclaves-5e43f39e38374665355357fe",
+      "source_name": "Visit Baarle",
+      "confidence": "high"
+    },
+    {
+      "fact": "At De Biergrens beer shop in Baarle, customers can walk in from the Netherlands through one door and walk out into Belgium through another.",
+      "source_url": "https://www.nytimes.com/2016/08/09/world/what-in-the-world/put-one-foot-wrong-in-this-town-and-youve-left-the-country.html",
+      "source_name": "The New York Times",
+      "confidence": "high"
+    },
+    {
+      "fact": "The municipal meetings in Baarle take place in a jointly owned town hall featuring council chambers divided by an international boundary.",
+      "source_url": "https://ec.europa.eu/newsroom/regio/items/768646/en",
+      "source_name": "European Commission",
+      "confidence": "high"
+    },
+    {
+      "fact": "In 1995, the international border between Baarle-Hertog and Baarle-Nassau was officially finalized to include 30 distinct enclaves.",
+      "source_url": "https://en.wikipedia.org/wiki/Baarle",
+      "source_name": "Wikipedia",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Total Belgian enclaves",
+      "value": 22,
+      "unit": "enclaves",
+      "source_url": "https://en.visitbaarle.com/locaties/enclaves-5e43f39e38374665355357fe"
+    },
+    {
+      "label": "Total Dutch enclaves",
+      "value": 8,
+      "unit": "enclaves",
+      "source_url": "https://en.visitbaarle.com/locaties/enclaves-5e43f39e38374665355357fe"
+    },
+    {
+      "label": "Total combined enclaves",
+      "value": 30,
+      "unit": "enclaves",
+      "source_url": "https://en.visitbaarle.com/locaties/enclaves-5e43f39e38374665355357fe"
+    },
+    {
+      "label": "Finalization year of the border",
+      "value": 1995,
+      "unit": "year",
+      "source_url": "https://en.wikipedia.org/wiki/Baarle"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Baarle-Hertog",
+      "kind": "place"
+    },
+    {
+      "name": "Baarle-Nassau",
+      "kind": "place"
+    },
+    {
+      "name": "De Biergrens",
+      "kind": "place"
+    },
+    {
+      "name": "Belgium",
+      "kind": "place"
+    },
+    {
+      "name": "Netherlands",
+      "kind": "place"
+    }
+  ]
+}
