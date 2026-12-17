@@ -1,0 +1,29 @@
+{
+ "video": "work/film/film.mp4",
+ "frames_sampled": 33,
+ "size": [
+  1080,
+  1920
+ ],
+ "tools": [
+  "opencv 5.1.0",
+  "rapidocr",
+  "ffmpeg blackdetect"
+ ],
+ "pass": true,
+ "checks": {
+  "persistent_hard_edges": {
+   "pass": true,
+   "rows": []
+  },
+  "text_safe_area": {
+   "pass": true,
+   "margin_px": 54,
+   "outside": []
+  },
+  "black_segments": {
+   "pass": true,
+   "durations": []
+  }
+ }
+}
