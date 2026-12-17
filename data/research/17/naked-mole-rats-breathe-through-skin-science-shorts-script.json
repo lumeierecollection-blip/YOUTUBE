@@ -1,0 +1,87 @@
+{
+  "channel_id": "17",
+  "topic_slug": "naked-mole-rats-breathe-through-skin-science",
+  "format": "shorts",
+  "hook": "72 naked mole rats tested in split chambers revealed mammalian skin breathing.",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "0:00-0:06",
+      "voiceover": "72 naked mole rats tested in split chambers revealed mammalian skin breathing.",
+      "visual_cue": "Macro cinematic shot of a hairless naked mole rat in a laboratory habitat.",
+      "sfx_cue": "Low atmospheric drone with subtle heartbeat pulse",
+      "b_roll": [
+        "Naked mole rat underground burrow laboratory setting",
+        "Close up on naked mole rat skin texture"
+      ],
+      "text_overlay": {
+        "text": "72 NAKED MOLE RATS TESTED"
+      },
+      "transition_out": "Quick flash cut to laboratory equipment"
+    },
+    {
+      "id": "setup",
+      "timing": "0:06-0:21",
+      "voiceover": "Where'd these 72 rodents pull oxygen when placed inside that split silicone chamber?",
+      "visual_cue": "Split-screen diagram showing specialized chamber divided by a silicone barrier with a tight hole.",
+      "sfx_cue": "Precision mechanical click followed by low hum",
+      "b_roll": [
+        "University of Ottawa science laboratory interior",
+        "Silicone barrier apparatus demonstration diagram"
+      ],
+      "text_overlay": {
+        "text": "UNIVERSITY OF OTTAWA STUDY"
+      },
+      "transition_out": "Smooth whip pan to expert statement graphic"
+    },
+    {
+      "id": "rehook",
+      "timing": "0:21-0:27",
+      "voiceover": "But physiological ecologist Eric Riddell at University of North Carolina at Chapel Hill noted skin breathing isn't normal.",
+      "visual_cue": "High-contrast text graphic featuring quotes on physiological rarity across mammals.",
+      "sfx_cue": "Deep tension swell",
+      "b_roll": [
+        "University of North Carolina Chapel Hill campus exterior",
+        "Microscopic skin tissue examination view"
+      ],
+      "text_overlay": {
+        "text": "UNUSUAL MAMMALIAN TRAIT"
+      },
+      "transition_out": "Hard cut to experimental findings"
+    },
+    {
+      "id": "payoff",
+      "timing": "0:27-0:42",
+      "voiceover": "The 72 tested rodents absorbed oxygen directly through their skin. Scientists at the University of British Columbia confirmed cutaneous respiration.",
+      "visual_cue": "Animated respiration flow illustrating gas exchange across skin layers of newborn and adult mole rats.",
+      "sfx_cue": "Rising chime of scientific discovery",
+      "b_roll": [
+        "University of British Columbia research facility exterior",
+        "Cutaneous respiration oxygen pathway graphic"
+      ],
+      "text_overlay": {
+        "text": "CUTANEOUS RESPIRATION DISCOVERED"
+      },
+      "transition_out": "Dissolve to final statement"
+    },
+    {
+      "id": "close",
+      "timing": "0:42-0:47",
+      "voiceover": "These 72 naked mole rats prove that mammals use cutaneous respiration to survive in nature.",
+      "visual_cue": "Cinematic slow motion shot of a naked mole rat moving through burrow tube.",
+      "sfx_cue": "Resonating low bass note fading out",
+      "b_roll": [
+        "Naked mole rat colony burrow footage"
+      ],
+      "text_overlay": {
+        "text": "OXYGEN ABSORPTION THROUGH SKIN"
+      },
+      "transition_out": "Fade to black"
+    }
+  ],
+  "sources_used": [
+    "https://www.science.org/content/article/naked-mole-rats-can-breathe-through-their-skin",
+    "https://www.uottawa.ca/faculty-science/news-all/naked-mole-rats-breathe-through-their-skin-study-finds",
+    "https://college.unc.edu/inthemedia/naked-mole-rats-can-breathe-through-their-skin"
+  ]
+}
