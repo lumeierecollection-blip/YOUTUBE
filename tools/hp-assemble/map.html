@@ -78,14 +78,14 @@
   const labels = {};
   const label = (id, o) => {
     const g = el("g", { opacity: 0 }, over);
-    const size = o.size || 40, w = o.text.length * size * 0.66 + 44, h = size + 30;
+    const size = o.size || 40, w = o.text.length * size * 0.74 + 44, h = size + 30;
     const rect = el("rect", { x: -w / 2, y: -h / 2, width: w, height: h, rx: 14, fill: o.fill || "#0a1626", "fill-opacity": 0.88, stroke: o.accent || "#ffffff", "stroke-width": 4 }, g);
     const tx = el("text", { x: 0, y: size * 0.36, "text-anchor": "middle", "font-size": size, fill: o.color || "#ffffff" }, g);
     tx.textContent = o.text;
     labels[id] = Object.assign({ g, w, h }, o);
   };
   const bigtxt = (id, text, size, color) => {
-    const t = el("text", { "text-anchor": "middle", "font-size": size, fill: color, "fill-opacity": 0 }, over);
+    const t = el("text", { "text-anchor": "middle", "font-size": size, fill: color, opacity: 0 }, over);
     t.textContent = text; t.setAttribute("class", "halo"); return t;
   };
   const tCAN = bigtxt("can", "CANADA", 96, "#cfe0f2");
@@ -93,6 +93,8 @@
   const tMN = bigtxt("mn", "MINNESOTA", 62, "#fff1cf");
   const tManitoba = bigtxt("mb", "MANITOBA", 44, "#cfe0f2");
   const tOntario = bigtxt("on", "ONTARIO", 44, "#cfe0f2");
+  const cap = el("text", { x: 540, y: 1385, "text-anchor": "middle", "font-size": 84, "font-weight": 800, fill: "#ffffff", opacity: 0 }, over);
+  cap.setAttribute("class", "halo"); cap.setAttribute("stroke-width", "10");
   const bug = el("text", { x: 48, y: 96, "font-size": 40, fill: "#ffffff", "fill-opacity": 0.8, "letter-spacing": 6 }, over);
   bug.textContent = "HIDDEN PAST"; bug.setAttribute("class", "halo");
 
@@ -114,7 +116,7 @@
   slot("route", "ROAD ROUTE (SCHEMATIC)", "B", () => E("road") - 0.2, 2.0, "#7dff9a", 34);
 
   const endcard = el("g", { opacity: 0 }, svg);
-  el("rect", { x: 0, y: 0, width: 1080, height: 1920, fill: "#06121f" }, endcard);
+  el("rect", { x: 0, y: 0, width: 1080, height: 1920, fill: "#1b3a5c" }, endcard);
   const et = el("text", { x: 540, y: 900, "text-anchor": "middle", "font-size": 96, fill: "#ffffff", "letter-spacing": 10 }, endcard);
   et.textContent = "HIDDEN PAST";
   const et2 = el("text", { x: 540, y: 1000, "text-anchor": "middle", "font-size": 46, fill: "#ffe14d" }, endcard);
@@ -158,7 +160,7 @@
     }
     return out;
   }
-  const scr = pts => "M" + pts.map(p => sx(p[0]).toFixed(1) + " " + sy(p[1]).toFixed(1)).join("L");
+  const scr = pts => !pts.length ? "M0 0" : "M" + pts.map(p => sx(p[0]).toFixed(1) + " " + sy(p[1]).toFixed(1)).join("L");
 
   const L1818 = K.line1818, j = L1818.findIndex(p => p[1] < 49.0);
   const SOUTH = L1818.slice(0, j + 1), WEST = L1818.slice(j);
@@ -177,7 +179,7 @@
     const mv = fade(t, E("misshl"), undefined, 0.5);
     miss.forEach(p => { p.setAttribute("stroke-opacity", (0.35 + 0.65 * mv).toFixed(3)); p.setAttribute("stroke-width", (3 + 4 * mv).toFixed(2)); });
 
-    const place = (txt, lon, lat, a) => { const cl = (v, lo, hi) => Math.min(hi, Math.max(lo, v)); txt.setAttribute("x", cl(sx(lon), 300, 780).toFixed(1)); txt.setAttribute("y", cl(sy(lat), 190, 1500).toFixed(1)); txt.setAttribute("fill-opacity", a.toFixed(3)); };
+    const place = (txt, lon, lat, a) => { const cl = (v, lo, hi) => Math.min(hi, Math.max(lo, v)); txt.setAttribute("x", cl(sx(lon), 300, 780).toFixed(1)); const yy = sy(lat); txt.setAttribute("y", yy.toFixed(1)); txt.setAttribute("opacity", (yy < 170 || yy > 1250 ? 0 : a).toFixed(3)); };
     place(tCAN, -96.5, 51.6, 0.55 * fade(t, 0.0, B.b2.start - 0.2, 0.4));
     place(tUSA, -96.5, 44.6, 0.55 * fade(t, 0.0, B.b2.start - 0.2, 0.4));
     place(tMN, -94.3, 46.0, fade(t, E("mn"), B.b2.start - 0.2, 0.4));
@@ -220,6 +222,8 @@
       l.g.setAttribute("transform", `translate(${cxx.toFixed(1)} ${y.toFixed(1)})`);
       l.g.setAttribute("opacity", a.toFixed(3));
     }
+    const cue = (TM.cues || []).find(c => t >= c.s && t < c.e);
+    cap.textContent = cue ? cue.text : ""; cap.setAttribute("opacity", cue ? "1" : "0");
     endcard.setAttribute("opacity", fade(t, E("endcard"), undefined, 0.4).toFixed(3));
   }
 

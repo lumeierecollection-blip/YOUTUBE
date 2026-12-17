@@ -103,11 +103,14 @@ def main():
     if cur:
         cues.append(cur)
     out = ["WEBVTT", ""]
+    cue_list = []
     for i, c in enumerate(cues):
         end = c[-1]["end"] + 0.06
         if i + 1 < len(cues):
             end = min(end, cues[i + 1][0]["start"])
-        out += [f"{ts(c[0]['start'])} --> {ts(end)}", " ".join(x["text"] for x in c), ""]
+        txt = " ".join(x["text"] for x in c)
+        cue_list.append({"s": round(c[0]["start"], 3), "e": round(end, 3), "text": txt})
+        out += [f"{ts(c[0]['start'])} --> {ts(end)}", txt, ""]
     (fd / "assets" / "voice.vtt").write_text("\n".join(out), encoding="utf-8")
 
     events = {}
@@ -120,7 +123,7 @@ def main():
             raise SystemExit(f"event {ev['name']}: word '{ev['word']}' not found in {ev['beat']}")
         events[ev["name"]] = round(cand[ev.get("nth", 1) - 1]["start"] + ev.get("offset", 0.0), 3)
 
-    (fd / "data.js").write_text("window.TIMING=" + json.dumps({"duration": duration, "beats": beats, "events": events}) + ";\n", encoding="utf-8")
+    (fd / "data.js").write_text("window.TIMING=" + json.dumps({"duration": duration, "beats": beats, "events": events, "cues": cue_list}) + ";\n", encoding="utf-8")
     shutil.copy(HERE / "map.html", fd / "map.html")
     html = (f'<!doctype html>\n<html>\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=1080, height=1920">\n</head>\n<body>\n'
             f'<section>\n  <iframe src="map.html#t=0,{duration}" at="0"></iframe>\n</section>\n'
