@@ -1,0 +1,60 @@
+{
+  "topic_slug": "nasa-imap-mission-structures-solar-system-edge",
+  "strongest_angle": "NASA's IMAP mission has utilized six months of data to map the heliosphere, revealing that the previously observed Ribbon is significantly narrower than prior IBEX data suggested while identifying new central tail structures.",
+  "key_facts": [
+    {
+      "fact": "NASA's IMAP mission completed six months of observations to map the heliosphere, the protective magnetic bubble surrounding the solar system.",
+      "source_url": "https://science.nasa.gov/science-research/heliophysics/nasas-imap-reveals-new-structures-at-solar-systems-edge",
+      "source_name": "NASA Science",
+      "confidence": "high"
+    },
+    {
+      "fact": "The Ribbon, a belt of energetic neutral atoms, is observed by IMAP to be much narrower than the broad band previously identified by the IBEX mission.",
+      "source_url": "https://orbital-wire.com/astronomy-astrophysics/nasa-imap-reveals-heliosphere-edge-structures",
+      "source_name": "Orbital Wire",
+      "confidence": "high"
+    },
+    {
+      "fact": "New IMAP data identified a previously unknown structure located in the central region of the heliosphere's tail, situated between four distinct lobes of energetic neutral atoms.",
+      "source_url": "https://www.smithsonianmag.com/smart-news/nasa-probe-detects-a-never-before-seen-structure-at-the-edge-of-the-suns-protective-bubble-along-with-other-odd-features-180990057",
+      "source_name": "Smithsonian Magazine",
+      "confidence": "medium"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Duration of initial IMAP mission data collection",
+      "value": 6,
+      "unit": "months",
+      "source_url": "https://science.nasa.gov/science-research/heliophysics/nasas-imap-reveals-new-structures-at-solar-systems-edge"
+    },
+    {
+      "label": "Number of lobes previously identified by IBEX",
+      "value": 4,
+      "unit": "lobes",
+      "source_url": "https://www.smithsonianmag.com/smart-news/nasa-probe-detects-a-never-before-seen-structure-at-the-edge-of-the-suns-protective-bubble-along-with-other-odd-features-180990057"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "NASA",
+      "kind": "organization"
+    },
+    {
+      "name": "IMAP",
+      "kind": "object"
+    },
+    {
+      "name": "IBEX",
+      "kind": "object"
+    },
+    {
+      "name": "Sun",
+      "kind": "object"
+    },
+    {
+      "name": "heliosphere",
+      "kind": "object"
+    }
+  ]
+}

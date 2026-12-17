@@ -1,0 +1,72 @@
+{
+  "channel_id": "11",
+  "topic_slug": "nasa-imap-mission-structures-solar-system-edge",
+  "format": "shorts",
+  "hook": "NASA's IMAP mission just redefined the heliosphere, the magnetic bubble protecting our entire solar system.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "NASA's IMAP mission just redefined the heliosphere, the magnetic bubble protecting our entire solar system.",
+      "visual_cue": "Wide shot of the Sun with the heliosphere bubble glowing in space.",
+      "sfx_cue": "Deep, resonant bass swell.",
+      "b_roll": [
+        "NASA public domain animation of the Sun's magnetic heliosphere"
+      ],
+      "text_overlay": {
+        "text": "Solar System's Edge Redefined"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "The IMAP mission spent 6 months mapping the heliosphere, our protective magnetic bubble. This probe captured data revealing the structure of the Sun's reach. What lies in the hidden tail?",
+      "visual_cue": "Close-up of the IMAP probe diagram spinning in space.",
+      "sfx_cue": "Soft digital pinging sounds.",
+      "b_roll": [
+        "NASA artist's concept of the IMAP probe"
+      ],
+      "text_overlay": {
+        "text": "6 Months of Mapping"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "However, the Ribbon of energetic neutral atoms is much narrower than IBEX data previously suggested.",
+      "visual_cue": "Split screen comparing wide IBEX band to thin IMAP ribbon.",
+      "sfx_cue": "Sharp, clean transition sound.",
+      "b_roll": [
+        "NASA visualization showing the Ribbon"
+      ],
+      "text_overlay": {
+        "text": "Ribbon Narrower Than Expected"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "IMAP identified a new structure in the heliosphere's tail, situated between 4 distinct atomic lobes. This discovery fundamentally changes our understanding of the Sun's magnetic boundaries and the heliosphere.",
+      "visual_cue": "Animation highlighting the new central structure within the four lobes.",
+      "sfx_cue": "Low hum intensifying.",
+      "b_roll": [
+        "NASA scientific visualization of heliosphere tail"
+      ],
+      "text_overlay": {
+        "text": "New Structure Discovered"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "IMAP data maps the heliosphere, revealing new structures after 6 months of mission observation time.",
+      "visual_cue": "Slow zoom out into the deep, dark expanse of the galaxy.",
+      "sfx_cue": "Fading ambient space echo.",
+      "b_roll": [
+        "NASA public domain image of deep space"
+      ],
+      "text_overlay": {
+        "text": "A Vast Cosmic Frontier"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://science.nasa.gov/science-research/heliophysics/nasas-imap-reveals-new-structures-at-solar-systems-edge",
+    "https://www.smithsonianmag.com/smart-news/nasa-probe-detects-a-never-before-seen-structure-at-the-edge-of-the-suns-protective-bubble-along-with-other-odd-features-180990057"
+  ]
+}
