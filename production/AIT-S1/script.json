@@ -1,0 +1,26 @@
+{
+ "video_id": "AIT-S1",
+ "channel": "ai-tested",
+ "format": "shorts",
+ "reference_id": "AI Tested faceless formula B (paper explainer, bycloud faceless parts), research/reference-library/ai-tested/shorts/FORMULA-FACELESS.md",
+ "reference_role": "structure only: counter-intuitive claim hook, 'this paper' reveal, method, quantified result with number pops, catch, implication. No reference wording, frames, memes or faces.",
+ "subject": "Chain-of-thought prompting (Wei et al., arXiv 2201.11903, CC BY 4.0)",
+ "title_draft": "Google Tripled an AI's Math Score With One Prompt Trick",
+ "voice": {"engine": "edge-tts (unofficial Microsoft endpoint, no key, disclosed)", "name": "en-US-BrianNeural", "rate": "+22%"},
+ "music": {"chord": [[98.0, 1.0], [146.83, 0.6], [196.0, 0.45], [246.94, 0.25]], "note": "original generated G drone, far under the voice"},
+ "timing": {"within_beat_gap_s": 0.1, "between_beat_gap_s": 0.16, "tail_s": 0.7, "max_total_s": 35.0},
+ "architecture": {
+  "hook_type": "counter-intuitive claim (formula B)",
+  "beat_functions_in_order": ["hook", "claim", "evidence", "escalation", "turn", "resolution"],
+  "ending_pattern": "implication from the paper's own conclusion; no CTA",
+  "evidence_presentation": "the paper's own pages and figures, number pops on the source chart"
+ },
+ "beats": [
+  {"id": "b1", "function": "hook", "sentences": ["Google more than tripled an AI's math score without retraining it.", "They only changed the examples in the prompt."], "facts": ["F1", "F2"]},
+  {"id": "b2", "function": "claim", "sentences": ["This paper is called chain-of-thought prompting.", "Instead of questions with bare answers, they showed eight examples that write out every step."], "facts": ["F3", "F4"]},
+  {"id": "b3", "function": "evidence", "sentences": ["On grade-school math word problems, PaLM, a 540 billion parameter model, went from 18 percent to 57 percent."], "facts": ["F5"]},
+  {"id": "b4", "function": "escalation", "sentences": ["That beat the previous best, a fine-tuned GPT-3 with a verifier."], "facts": ["F6"]},
+  {"id": "b5", "function": "turn", "sentences": ["But it did not help small models.", "The gains only showed up around 100 billion parameters."], "facts": ["F7", "F8"]},
+  {"id": "b6", "function": "resolution", "sentences": ["The paper's conclusion: step-by-step reasoning emerges with scale."], "facts": ["F9"]}
+ ]
+}
