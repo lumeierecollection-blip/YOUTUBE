@@ -1,75 +1,218 @@
 {
-  "video_id": "HP-S1",
-  "channel": "hidden-past",
-  "format": "shorts",
-  "reference_id": "HPS_3wFAMwKi3O0",
-  "reference_role": "structure only: beat functions and order, hook type, pace, ending pattern. No wording, footage, map frame or caption cue is reused.",
-  "subject": "The Northwest Angle of Minnesota",
-  "title_draft": "Why is part of Minnesota only reachable through Canada?",
-  "voice": {"engine": "edge-tts (unofficial Microsoft endpoint, no key, disclosed)", "name": "en-US-GuyNeural", "rate": "+38%"},
-  "timing": {"within_beat_gap_s": 0.12, "between_beat_gap_s": 0.2, "tail_s": 0.9, "max_total_s": 35.0},
-  "architecture": {
-    "hook_type": "Misconception stated, then contradicted (same type as the reference 3wFAM hook: belief sentence, then 'But...' contradiction sentence).",
-    "opening": "Two sentences, speech at the first frame, no greeting or intro.",
-    "beat_functions_in_order": ["hook", "context", "escalation", "reveal", "evidence", "turn", "cta"],
-    "reference_beat_functions_in_order": ["hook", "context", "escalation", "reveal", "evidence", "turn", "cta"],
-    "curiosity_gap": "Why can one part of Minnesota only be reached through Canada? Opened in b1, closed in b4 and b5.",
-    "ending_pattern": "Place punchline (northernmost point, road crosses Manitoba), then a spoken sign-off of 5 words. Reference: Detroit punchline then a 12-word sign-off.",
-    "evidence_presentation": "Each figure is drawn on a map as it is spoken: highlighted state, treaty line, oval and river, 1818 line, filled region, route."
-  },
-  "beats": [
-    {
-      "id": "b1", "function": "hook",
-      "sentences": [
-        "Most people think Minnesota is one connected state.",
-        "But one part is reachable by road only through Canada."
-      ],
-      "facts": ["F6"], "devices": ["common belief then rebuttal"]
-    },
-    {
-      "id": "b2", "function": "context",
-      "sentences": [
-        "The 1783 treaty ran the border to Lake of the Woods' northwest point, then due west to the Mississippi."
-      ],
-      "facts": ["F1"], "devices": ["definition of the line"]
-    },
-    {
-      "id": "b3", "function": "escalation",
-      "sentences": [
-        "Negotiators trusted a 1755 map that drew the lake as an oval.",
-        "The real Mississippi never reaches that far north."
-      ],
-      "facts": ["F3", "F8"], "devices": ["two nested errors", "numbers on map"]
-    },
-    {
-      "id": "b4", "function": "reveal",
-      "sentences": [
-        "So in 1818, the line moved: from the lake's northwest point due south to the 49th parallel, then west."
-      ],
-      "facts": ["F2"], "devices": ["named line", "the fix that creates the oddity"]
-    },
-    {
-      "id": "b5", "function": "evidence",
-      "sentences": [
-        "That left the Angle in the US: about 125 square miles of land, and 149 residents in 2020."
-      ],
-      "facts": ["F2", "F5"], "devices": ["two figures"]
-    },
-    {
-      "id": "b6", "function": "turn",
-      "sentences": [
-        "It is the northernmost point of the contiguous United States.",
-        "By road, you must cross Manitoba."
-      ],
-      "facts": ["F7", "F6"], "devices": ["punchline fact"]
-    },
-    {
-      "id": "b7", "function": "cta",
-      "sentences": [
-        "Subscribe for more hidden geography."
-      ],
-      "facts": [], "devices": ["spoken subscribe request"]
-    }
+ "video_id": "HP-S1",
+ "channel": "hidden-past",
+ "format": "shorts",
+ "reference_id": "HPS_3wFAMwKi3O0",
+ "reference_role": "structure only: beat functions and order, hook type, pace, ending pattern. No wording, footage, map frame or caption cue is reused.",
+ "subject": "The Northwest Angle of Minnesota",
+ "title_draft": "Why is part of Minnesota only reachable through Canada?",
+ "voice": {
+  "engine": "edge-tts (unofficial Microsoft endpoint, no key, disclosed)",
+  "name": "en-US-GuyNeural",
+  "rate": "+38%"
+ },
+ "timing": {
+  "within_beat_gap_s": 0.12,
+  "between_beat_gap_s": 0.2,
+  "tail_s": 0.9,
+  "max_total_s": 35.0
+ },
+ "architecture": {
+  "hook_type": "Misconception stated, then contradicted (same type as the reference 3wFAM hook: belief sentence, then 'But...' contradiction sentence).",
+  "opening": "Two sentences, speech at the first frame, no greeting or intro.",
+  "beat_functions_in_order": [
+   "hook",
+   "context",
+   "escalation",
+   "reveal",
+   "evidence",
+   "turn",
+   "cta"
   ],
-  "new_script_check": {}
+  "reference_beat_functions_in_order": [
+   "hook",
+   "context",
+   "escalation",
+   "reveal",
+   "evidence",
+   "turn",
+   "cta"
+  ],
+  "curiosity_gap": "Why can one part of Minnesota only be reached through Canada? Opened in b1, closed in b4 and b5.",
+  "ending_pattern": "Place punchline (northernmost point, road crosses Manitoba), then a spoken sign-off of 5 words. Reference: Detroit punchline then a 12-word sign-off.",
+  "evidence_presentation": "Each figure is drawn on a map as it is spoken: highlighted state, treaty line, oval and river, 1818 line, filled region, route."
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "function": "hook",
+   "sentences": [
+    "Most people think Minnesota is one connected state.",
+    "But one part is reachable by road only through Canada."
+   ],
+   "facts": [
+    "F6"
+   ],
+   "devices": [
+    "common belief then rebuttal"
+   ]
+  },
+  {
+   "id": "b2",
+   "function": "context",
+   "sentences": [
+    "The 1783 treaty ran the border to Lake of the Woods' northwest point, then due west to the Mississippi."
+   ],
+   "facts": [
+    "F1"
+   ],
+   "devices": [
+    "definition of the line"
+   ]
+  },
+  {
+   "id": "b3",
+   "function": "escalation",
+   "sentences": [
+    "Negotiators trusted a 1755 map that drew the lake as an oval.",
+    "The real Mississippi never reaches that far north."
+   ],
+   "facts": [
+    "F3",
+    "F8"
+   ],
+   "devices": [
+    "two nested errors",
+    "numbers on map"
+   ]
+  },
+  {
+   "id": "b4",
+   "function": "reveal",
+   "sentences": [
+    "So in 1818, the line moved: from the lake's northwest point due south to the 49th parallel, then west."
+   ],
+   "facts": [
+    "F2"
+   ],
+   "devices": [
+    "named line",
+    "the fix that creates the oddity"
+   ]
+  },
+  {
+   "id": "b5",
+   "function": "evidence",
+   "sentences": [
+    "That left the Angle in the US: about 125 square miles of land, and 149 residents in 2020."
+   ],
+   "facts": [
+    "F2",
+    "F5"
+   ],
+   "devices": [
+    "two figures"
+   ]
+  },
+  {
+   "id": "b6",
+   "function": "turn",
+   "sentences": [
+    "It is the northernmost point of the contiguous United States.",
+    "By road, you must cross Manitoba."
+   ],
+   "facts": [
+    "F7",
+    "F6"
+   ],
+   "devices": [
+    "punchline fact"
+   ]
+  },
+  {
+   "id": "b7",
+   "function": "cta",
+   "sentences": [
+    "Subscribe for more hidden geography."
+   ],
+   "facts": [],
+   "devices": [
+    "spoken subscribe request"
+   ]
+  }
+ ],
+ "new_script_check": {
+  "tool": "tools/blueprint/measure.py on ASR of the final mastered audio (faster-whisper base.en int8), run 50128508710; first-word time from assemble-report.json (word timing from the TTS engine)",
+  "reference_aggregate": "research/reference-library/hidden-past/shorts/FORMULA.md (4 references; 3wFAM is the structure reference)",
+  "checks": [
+   {
+    "measure": "beats",
+    "reference": "7 (hook, context, escalation, reveal, evidence, turn, cta)",
+    "new": "7, same function order",
+    "match": true
+   },
+   {
+    "measure": "hook type",
+    "reference": "belief then contradiction",
+    "new": "belief then contradiction (b1: 'Most people think ... But one part ...')",
+    "match": true
+   },
+   {
+    "measure": "words per second of runtime",
+    "reference": "3.07-3.83 (median 3.39)",
+    "new": "3.63 (115 words / 31.69 s)",
+    "match": true
+   },
+   {
+    "measure": "words per minute of speech",
+    "reference": "198-234 (median 214)",
+    "new": "219.5",
+    "match": true
+   },
+   {
+    "measure": "first speech, s",
+    "reference": "0.10-0.42",
+    "new": "0.03",
+    "match": true
+   },
+   {
+    "measure": "last beat starts at share of runtime",
+    "reference": "80-95 %",
+    "new": "92 % (29.19 / 31.69)",
+    "match": true
+   },
+   {
+    "measure": "duration, s",
+    "reference": "42.8-59.9 (all over the 35 s cap)",
+    "new": "31.8",
+    "match": "intended departure: policy cap"
+   },
+   {
+    "measure": "mean sentence length, words",
+    "reference": "22.6 for 3wFAM (ASR-based, flagged unreliable in the formula)",
+    "new": "12.8 (reliable: our script is known text)",
+    "match": false
+   },
+   {
+    "measure": "spoken numbers",
+    "reference": "0-3",
+    "new": "6 by measure.py (years 1783, 1755, 1818, 2020; the figures 125 and 149; plus '49th')",
+    "match": false
+   },
+   {
+    "measure": "closing sign-off words",
+    "reference": "12 (3wFAM)",
+    "new": "5",
+    "match": false
+   },
+   {
+    "measure": "questions asked aloud",
+    "reference": "0-1",
+    "new": "0",
+    "match": true
+   }
+  ],
+  "differences": "Shorter sentences, more spoken numbers and a shorter sign-off than the reference. Sentence length and sign-off follow the 35 s cap; numbers are the evidence the topic needs.",
+  "not_an_acceptance_score": true
+ }
 }
