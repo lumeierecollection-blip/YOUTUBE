@@ -1,0 +1,27 @@
+name: runner-yt-probe
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: YouTube video id to probe (metadata only, no download)
+        default: 0fC1uf1vYuA
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Runner resources
+        run: |
+          nproc; free -m; df -h / | tail -1
+      - name: Install yt-dlp
+        run: python3 -m pip install -q -U yt-dlp
+      - name: Probe formats with several player clients
+        run: |
+          set +e
+          for pc in default "tv" "android" "web_safari" "mweb"; do
+            echo "=== player_client=$pc"
+            if [ "$pc" = default ]; then A=""; else A="--extractor-args youtube:player_client=$pc"; fi
+            timeout 120 yt-dlp $A --no-warnings -F "https://www.youtube.com/watch?v=${{ inputs.video_id }}" 2>&1 | tail -6
+          done
