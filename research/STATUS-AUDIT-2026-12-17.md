@@ -1,46 +1,45 @@
-# Status audit: rebuild/reference-first, 2026-12-17
+# Status audit: rebuild/reference-first, 2026-12-17 (updated end of day)
 
-This is a status report, not a completion claim. The Definition of Done is NOT met. The 5 Shorts and 5 long-form benchmark videos were not produced.
+This is a status report, not a completion claim. The Definition of Done is NOT met. No benchmark video has been accepted.
 
 ## Phase status
 
 | Phase | Status | Evidence |
 |---|---|---|
-| 1 Repository audit | First pass done. Branch triage (408 branches), full dependency map and per-workflow history are not done. | `research/repository-audit/PHASE-1-AUDIT.md` |
+| 1 Repository audit | First pass done. Branch triage (408 branches) and per-workflow history not done. | `research/repository-audit/PHASE-1-AUDIT.md` |
 | 2 Existing systems research | Done for rea-video, OpenFilm, OpenMontage, VideoHighlighter. | `research/tool-benchmarks/` |
-| 3 Reverse-engineering benchmark | Partial. rea-video, PySceneDetect and ASR run on 13 real references. No ground truth, so cut accuracy is unmeasured. | `research/reference-library/` |
-| 4 Reference reconstruction | Partial. 13 real references analysed (10 Shorts: 3 RL, 4 HP, 3 AT; 3 long-form, first 120 s each). Contact sheets checked on 3 Shorts, one per channel. | `research/reference-library/PROVISIONAL-PLAYBOOKS.md` |
-| 5 Historical audit | Done. 10 batch videos with rejection reports. | `research/historical-audit/BATCH-2026-12-REJECTION-REPORTS.md` |
-| 6 Infrastructure replacement | Replacement toolchain built and proven on a runner. Old system not yet removed because the renderer reads `config/clone-grammar.json`. | `tools/reference-analysis/`, `.github/workflows/reference-analysis.yml`, `RE-SYSTEM-RETIREMENT-PLAN.md`, `RUNNER-TEST.md` |
-| 7 Editorial and sourcing | Sourcing tool ported and runs. Provenance schema written. Topic opportunity system NOT built. Commons search returned 0 for two test queries; the API reported "search too busy" on a direct check, so the tool's real hit rate is unmeasured. | `scripts/footage/`, `schemas/shot-provenance.schema.json` |
-| 8 Production reconstruction | Candidate evaluation only. OpenFilm not tested on a runner. No new production route is built. | `research/tool-benchmarks/PRODUCTION-CANDIDATES.md` |
-| 9 Independent QC | Built: technical gates (self-tested 4 of 4) and a creative scorer (7 tests pass). Not yet used on a real new video. | `qc/` |
-| 10 Benchmark: 5 Shorts + 5 long-form | NOT DONE. No videos produced. | none |
-| 11 Automation | Reference-analysis workflow runs green. No end-to-end production workflow. | run 50002027258 |
-| 12 Final audit | This interim report. | this file |
+| 3 Reverse-engineering benchmark | Partial. No ground truth, so cut accuracy is unmeasured. Moon video MNL_0fC1uf1vYuA reviewed visually (provisional, 720 of 1108 s). Light pass on 15 long-form videos. | `research/reference-library/` |
+| 4 Reference reconstruction | Partial. Playbooks rewritten with separate Shorts and long-form identities and recorded evidence gaps. 7 Moon and several AI Explained and bycloud videos still need contact-sheet review. | `research/reference-library/playbooks/` |
+| 5 Historical audit | Done. | `research/historical-audit/` |
+| 6 Infrastructure replacement | Replacement toolchain proven on a runner, including a windowed resumable job. Old system not removed (renderer reads `config/clone-grammar.json`). | `research/tool-benchmarks/RUNNER-TEST.md` |
+| 7 Editorial and sourcing | Provenance schema and sourcing tool exist. Topic opportunity system is a first script, not proven. | `schemas/`, `tools/topic-opportunity/` |
+| 8 Production reconstruction | One new route exists end to end: Rival Lines tactical Short (StatsBomb data -> board.py -> edge-tts -> OpenFilm -> loudnorm). Not yet accepted. No route yet for AI Tested, The Last Clause, Hidden Past. | `tools/rl-assemble/`, `.github/workflows/rl-tactical-short.yml` |
+| 9 Independent QC | Used on a real video: RL-S1 revisions 0, 1, 2 reviewed and rejected (60, 69 with critical failure, 71). Parked after 2 revisions. | `production/reviews/RL-S1-r*` |
+| 10 Benchmark: Shorts and long-form | NOT DONE. 0 accepted. | none |
+| 11 Automation | Reference-analysis, windowed-analysis and RL Short workflows run green. | runs 50002027258, 50097659247, 50102767285 |
+| 12 Final audit | This report. | this file |
 
 ## Findings that need the owner
 
-1. Rights: the public repository tracks 160 video files (401.7 MB), including 98 clips ripped from club YouTube channels. See `research/repository-audit/RIGHTS-RISK-REGISTER.md`. Decide: make the repo private, and approve removal of the media on a branch.
-2. Vision model: without a vision-language model key, rea-video cannot say how a video was made. Its pixel guess was wrong on a satellite-map animation. Say whether to approve a key.
-3. Footage licensing: Rival Lines match footage is not available as cleared Class A for recent matches. Choose between licensed footage, tactic-board graphics with no match footage, or archive-era matches that are in the public domain or on Commons.
-4. OpenMontage and VideoHighlighter are AGPL-3.0. Confirm whether AGPL code may be used. The current recommendation uses neither.
-5. The brief says "eight videos" while the batch has ten. Confirm which set was meant.
-6. AI Tested references are tech-humour Shorts (Fireship, 2022 to 2024). Give a better-matched channel if one exists.
-7. Two test folders, `C:\om` and `C:\omv`, are left on the PC. A safety check blocked their deletion. Delete them yourself if you do not need them.
+1. Rights: the public repository tracks 160 video files, including 98 clips from club YouTube channels. Cleanup branch `cleanup/remove-unlicensed-media` is ready; main is untouched. Decide: merge it, restrict repo access, authorise a history rewrite.
+2. StatsBomb open data terms (read 2026-12-17): 1.2.2 forbids commercial exploitation of analysis from the data, 1.4 requires the StatsBomb logo on published analysis. Private benchmarking is fine. Public or monetised Rival Lines boards need written consent from StatsBomb or another data source.
+3. Real media on a runner: YouTube blocks every yt-dlp client on a runner and uploading ripped media to a public repo is not acceptable. Choose a private repo, a self-hosted runner, a direct `media_url`, or one-video-at-a-time PC runs.
+4. Voice: edge-tts uses an unofficial Microsoft endpoint. It worked from a runner. Approve it or name a paid or local TTS. Also, someone must listen to the voice; the reviewer could not.
+5. OpenMontage and VideoHighlighter are AGPL-3.0. Current plan uses neither.
+6. Eight videos versus ten: audit all ten, recreate the eight. Confirm the inference.
+7. Delete `C:\om` and `C:\omv` yourself if unneeded.
+8. Whether any of the 98 clips has a licence.
 
-## Known weaknesses of this work
+## Known weaknesses
 
-- Sample sizes are 1 to 4 per playbook cell. The playbooks are observations, not rules.
-- The two shot detectors disagree on most clips. Neither is verified.
-- ASR names and proper nouns are unreliable ("Cruyff" came out as another word). Word counts are approximate.
-- Reference media is private and out of Git, so the contact-sheet evidence cannot be re-checked from the repository alone. The measured numbers and public source URLs are in the library JSON.
-- I did not read analytics or any private channel data. No performance claims are made.
+- Moon findings rest on 720 s of one video. Other channels' playbooks rest on 1 to 4 videos each.
+- Shot detectors disagree and none is verified.
+- RL-S1 shows the data-board idea works technically but is two stills per beat with a small pitch. It does not meet the 85 threshold.
+- No analytics read. No performance claims.
 
 ## Next steps, in order
 
-1. Owner decisions above (1, 2, 3 unblock the most).
-2. Build the topic opportunity system and pick the first 5 Shorts per channel, preferring routes that need no third-party footage (tactic board, map animation, tool screen captures).
-3. Test OpenFilm on a runner. If it fails, keep Remotion.
-4. Produce one Short per channel through the new route, run `qc/`, return rejections to the responsible stage, then scale to 5 and 5.
-5. Break the `clone-grammar.json` coupling and delete the old system (staged plan in `RE-SYSTEM-RETIREMENT-PLAN.md`).
+1. Owner decisions above (2 and 3 unblock the most).
+2. RL board: new layout that uses the full portrait frame and an animated arrow along the logged pass, rendered as an OpenFilm page.
+3. Build routes and produce one Short and one long-form each for AI Tested and The Last Clause; regenerate Hidden Past with an evidence list first.
+4. Break the `clone-grammar.json` coupling, then retire the old RE system (`RE-SYSTEM-RETIREMENT-PLAN.md`).
