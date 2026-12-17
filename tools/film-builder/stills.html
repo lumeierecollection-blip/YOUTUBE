@@ -54,11 +54,14 @@
     return w > maxw ? size * maxw / w : size;
   }
   // Draw image region box=[x,y,w,h] (fractions of the image) into the target rect so it covers it.
-  function drawRegion(im, box, rect, alpha) {
+  // fit "cover" crops the box to the rect's shape; "contain" grows the box (more context above/below or left/right) so the whole box shows.
+  function drawRegion(im, box, rect, alpha, fit) {
     const iw = im.naturalWidth, ih = im.naturalHeight;
     let [bx, by, bw, bh] = [box[0] * iw, box[1] * ih, box[2] * iw, box[3] * ih];
     const ra = rect[2] / rect[3];
-    if (bw / bh > ra) { const nw = bh * ra; bx += (bw - nw) / 2; bw = nw; } else { const nh = bw / ra; by += (bh - nh) / 2; bh = nh; }
+    if (fit === "contain") {
+      if (bw / bh > ra) { const nh = bw / ra; by -= (nh - bh) / 2; bh = nh; } else { const nw = bh * ra; bx -= (nw - bw) / 2; bw = nw; }
+    } else if (bw / bh > ra) { const nw = bh * ra; bx += (bw - nw) / 2; bw = nw; } else { const nh = bw / ra; by += (bh - nh) / 2; bh = nh; }
     g.globalAlpha = alpha === undefined ? 1 : alpha;
     g.drawImage(im, bx, by, bw, bh, rect[0], rect[1], rect[2], rect[3]);
     g.globalAlpha = 1;
@@ -79,8 +82,8 @@
       g.filter = "blur(28px) brightness(0.45)";
       drawRegion(im, [0, 0, 1, 1], [-60, -60, W + 120, H + 120]);
       g.filter = "none";
-      const top = s.cardTop || 300, hgt = s.cardH || 1060;
-      rect = [60, top, W - 120, hgt];
+      const top = s.cardTop || 300, hgt = s.cardH || 1060, cw = Math.round(W * (s.cardW || 0.78));
+      rect = [(W - cw) / 2, top, cw, hgt];
       const k = clamp((t - s.t0) / 0.35);
       const e = backOut(k);
       g.save();
@@ -88,7 +91,10 @@
       g.shadowColor = "rgba(0,0,0,0.6)"; g.shadowBlur = 40;
       g.fillStyle = "#fff"; g.fillRect(rect[0] - 6, rect[1] - 6, rect[2] + 12, rect[3] + 12);
       g.shadowBlur = 0;
-      const m = drawRegion(im, box, rect);
+      g.save(); g.beginPath(); g.rect(rect[0], rect[1], rect[2], rect[3]); g.clip();
+      g.fillStyle = "#fff"; g.fillRect(rect[0], rect[1], rect[2], rect[3]);
+      const m = drawRegion(im, box, rect, 1, s.fit || "contain");
+      g.restore();
       drawMarks(s, t, m, rect, im);
       g.restore();
       return;
