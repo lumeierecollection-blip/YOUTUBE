@@ -52,7 +52,7 @@ def last(n):
 EVT_LABEL = {"Ball Receipt*": "Receives the ball", "Pass": "Pass", "Shot": "Shot", "Carry": "Carry", "Pressure": "Pressure"}
 
 
-def draw_beat(beat, spec, by_idx, t360, out):
+def draw_beat(beat, spec, by_idx, t360, out, pre=False):
     fig = plt.figure(figsize=(10.8, 19.2), dpi=100, facecolor=BG)
     pitch = VerticalPitch(pitch_type="statsbomb", half=True, pitch_color=BG, line_color=LINE,
                           linewidth=2, goal_type="box", pad_bottom=2, pad_top=2, pad_left=2, pad_right=2)
@@ -91,8 +91,10 @@ def draw_beat(beat, spec, by_idx, t360, out):
     if hi - lo < 44: mid = (hi + lo) / 2; lo, hi = max(0.0, mid - 22), min(80.0, mid + 22)
     x0, x1 = ax.get_xlim()
     ax.set_xlim((hi, lo) if x0 > x1 else (lo, hi))
-    # current event mark
-    if me["type"]["name"] == "Pass":
+    # current event mark (the 'pre' frame leaves it out so the arrow appears mid-beat)
+    if pre:
+        pass
+    elif me["type"]["name"] == "Pass":
         s, t = me["location"], me["pass"]["end_location"]
         pitch.arrows(s[0], s[1], t[0], t[1], ax=ax, color=GOLD, width=5, headwidth=6, headlength=6, zorder=6)
     elif me["type"]["name"] == "Shot":
@@ -104,17 +106,17 @@ def draw_beat(beat, spec, by_idx, t360, out):
     fig.text(0.5, 0.855, f"{beat['label']}", ha="center", va="center", color=GOLD, fontsize=30, fontweight="bold")
     fig.text(0.5, 0.82, f"{me['period']}H {clock(me)}  ·  {EVT_LABEL.get(me['type']['name'], me['type']['name'])}  ·  {last(who) if who else ''}", ha="center", va="center", color=INK, fontsize=24)
     fig.text(0.12, 0.225, "●", ha="left", va="center", color=TEAM_COL["focus"], fontsize=26)
-    fig.text(0.16, 0.225, focus, ha="left", va="center", color=INK, fontsize=20)
+    fig.text(0.16, 0.225, focus, ha="left", va="center", color=INK, fontsize=24)
     fig.text(0.38, 0.225, "●", ha="left", va="center", color=TEAM_COL["other"], fontsize=26)
-    fig.text(0.42, 0.225, "Opponent", ha="left", va="center", color=INK, fontsize=20)
+    fig.text(0.42, 0.225, "Opponent", ha="left", va="center", color=INK, fontsize=24)
     fig.text(0.65, 0.225, "■", ha="left", va="center", color=TEAM_COL["other"], fontsize=24)
-    fig.text(0.69, 0.225, "Goalkeeper", ha="left", va="center", color=INK, fontsize=20)
+    fig.text(0.69, 0.225, "Goalkeeper", ha="left", va="center", color=INK, fontsize=24)
     fig.text(0.12, 0.185, "○", ha="left", va="center", color="white", fontsize=26)
-    fig.text(0.16, 0.185, "On the ball", ha="left", va="center", color=INK, fontsize=20)
-    fig.text(0.38, 0.185, "Gold arrow: this action", ha="left", va="center", color=GOLD, fontsize=20)
+    fig.text(0.16, 0.185, "On the ball", ha="left", va="center", color=INK, fontsize=24)
+    fig.text(0.38, 0.185, "Gold arrow: this action", ha="left", va="center", color=GOLD, fontsize=24)
     fig.text(0.5, 0.115, "Marks: StatsBomb event and 360 freeze-frame data. Only players in camera view are positioned.",
-             ha="center", va="center", color=DIM, fontsize=15)
-    fig.text(0.5, 0.093, "Data: StatsBomb open data", ha="center", va="center", color=DIM, fontsize=15)
+             ha="center", va="center", color=DIM, fontsize=19)
+    fig.text(0.5, 0.093, "Data: StatsBomb open data", ha="center", va="center", color=DIM, fontsize=19)
     fig.savefig(out, facecolor=BG)
     plt.close(fig)
 
@@ -128,6 +130,7 @@ def main():
     for b in spec["beats"]:
         png = os.path.join(out, f"{b['id']}.png")
         draw_beat(b, spec, by_idx, t360, png)
+        draw_beat(b, spec, by_idx, t360, os.path.join(out, f"{b['id']}_pre.png"), pre=True)
         text = resolve(b["text"], by_idx)
         ids = [b["event"]] + b.get("trail", [])
         narr.append({"id": b["id"], "text": text})

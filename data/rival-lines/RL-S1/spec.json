@@ -34,7 +34,7 @@
     2506
    ],
    "label": "3  THE LINE",
-   "text": "The data logs {2507.player}'s touch at x equals {2507.x}. That is the goal line."
+   "text": "The data puts {2507.player}'s touch right on the goal line."
   },
   {
    "id": "b5",
@@ -55,7 +55,7 @@
     2508
    ],
    "label": "5  THE FINISH",
-   "text": "{2510.player} finishes, expected goals {2510.xg}. Six seconds from first pass to goal."
+   "text": "{2510.player} finishes, expected goals {2510.xg}. Six seconds from first pass to goal. That goal won it for Japan."
   }
  ]
 }

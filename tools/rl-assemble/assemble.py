@@ -44,6 +44,7 @@ def main():
     for b in beats:
         bid = b["id"]
         shutil.copy(bo / f"{bid}.png", assets / f"{bid}.png")
+        shutil.copy(bo / f"{bid}_pre.png", assets / f"{bid}_pre.png")
         mp3, vtt = assets / f"{bid}.mp3", assets / f"{bid}.vtt"
         asyncio.run(tts(b["text"], voice, mp3, vtt))
         d = dur(mp3)
@@ -53,7 +54,10 @@ def main():
     img, aud = [], []
     for r in rows:
         k = "pushA" if len(img) % 2 == 0 else "pushB"
-        img.append(f'  <img src="assets/{r["id"]}.png#t=0,{r["len"]}" at="{r["start"]}" style="left:0px;top:0px;width:1080px;height:1920px;animation:{k} var(--clip-length) linear both">')
+        cut = round(r["len"] * 0.4, 3)
+        st = f'left:0px;top:0px;width:1080px;height:1920px;animation:{k} {r["len"]}s linear both'
+        img.append(f'  <img src="assets/{r["id"]}_pre.png#t=0,{cut}" at="{r["start"]}" style="{st}">')
+        img.append(f'  <img src="assets/{r["id"]}.png#t={cut},{r["len"]}" at="{round(r["start"] + cut, 3)}" style="{st};animation-delay:-{cut}s">')
         aud.append(f'  <audio src="assets/{r["id"]}.mp3" at="{r["start"]}"></audio>')
     html = ('<!doctype html>\n<html>\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=1080, height=1920">\n<style>@keyframes pushA{from{scale:1}to{scale:1.06}}@keyframes pushB{from{scale:1.06}to{scale:1}}</style>\n</head>\n<body>\n'
             '<section>\n' + "\n".join(img) + '\n</section>\n<section>\n' + "\n".join(aud) + '\n</section>\n</body>\n</html>\n')

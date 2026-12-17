@@ -55,7 +55,7 @@ jobs:
         env:
           OPENFILM_NO_BROWSER: "1"
         run: |
-          npx -y openfilm@0.5.7 film render 2>&1 | tee ../render.txt
+          npx -y openfilm@0.5.7 film render --subtitles 2>&1 | tee ../render.txt
           ls -la
       - name: Audio mastering (loudnorm, video copied)
         run: |
