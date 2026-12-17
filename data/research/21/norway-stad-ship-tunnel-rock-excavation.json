@@ -1,0 +1,109 @@
+{
+  "topic_slug": "norway-stad-ship-tunnel-rock-excavation",
+  "strongest_angle": "Exploring the structural engineering dimensions, 1.7-kilometer length, and massive rock excavation volume of Norway's upcoming Stad Ship Tunnel beneath the Stad peninsula as work moves ahead in early 2027.",
+  "key_facts": [
+    {
+      "fact": "The Norwegian Coastal Administration designed the Stad Ship Tunnel to be 1,700 metres long for the tunnel run, and approximately 2,200 metres including entrance structures.",
+      "source_url": "https://www.kystverket.no/en/development/stad-ship-tunnel",
+      "source_name": "Kystverket",
+      "confidence": "high"
+    },
+    {
+      "fact": "According to New Civil Engineer and Kystverket, the tunnel features a cross-sectional area of 1,661 square metres with a width of 36 metres and a height of 50 metres.",
+      "source_url": "https://www.newcivilengineer.com/in-depth/after-decades-of-discussions-norways-record-breaking-stad-ship-tunnel-scheme-is-moving-ahead-17-12-2026",
+      "source_name": "New Civil Engineer",
+      "confidence": "high"
+    },
+    {
+      "fact": "The excavation will remove approximately 3 million cubic metres of solid rock, which translates to roughly 5.4 million cubic metres of blasted rock and 750,000 lorry loads.",
+      "source_url": "https://www.kystverket.no/en/development/stad-ship-tunnel/for-contractors",
+      "source_name": "Kystverket",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Tunnel run length",
+      "value": 1700,
+      "unit": "metres",
+      "source_url": "https://www.kystverket.no/en/development/stad-ship-tunnel"
+    },
+    {
+      "label": "Total length including entrance structures",
+      "value": 2200,
+      "unit": "metres",
+      "source_url": "https://www.kystverket.no/en/development/stad-ship-tunnel"
+    },
+    {
+      "label": "Tunnel height",
+      "value": 50,
+      "unit": "metres",
+      "source_url": "https://www.kystverket.no/en/development/stad-ship-tunnel"
+    },
+    {
+      "label": "Tunnel width",
+      "value": 36,
+      "unit": "metres",
+      "source_url": "https://www.kystverket.no/en/development/stad-ship-tunnel"
+    },
+    {
+      "label": "Cross-sectional area",
+      "value": 1661,
+      "unit": "m²",
+      "source_url": "https://www.kystverket.no/en/development/stad-ship-tunnel/for-contractors"
+    },
+    {
+      "label": "Volume of rock to be removed",
+      "value": 3,
+      "unit": "million m³",
+      "source_url": "https://www.kystverket.no/en/development/stad-ship-tunnel/for-contractors"
+    },
+    {
+      "label": "Volume of blasted rock",
+      "value": 5.4,
+      "unit": "million m³",
+      "source_url": "https://www.kystverket.no/en/development/stad-ship-tunnel/for-contractors"
+    },
+    {
+      "label": "Lorry loads equivalent",
+      "value": 750000,
+      "unit": "lorry loads",
+      "source_url": "https://www.kystverket.no/en/development/stad-ship-tunnel/for-contractors"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Norwegian Coastal Administration",
+      "kind": "organization"
+    },
+    {
+      "name": "Stad peninsula",
+      "kind": "place"
+    },
+    {
+      "name": "Stadhavet Sea",
+      "kind": "place"
+    },
+    {
+      "name": "Stad",
+      "kind": "place"
+    },
+    {
+      "name": "Kinn",
+      "kind": "place"
+    },
+    {
+      "name": "Vanylven",
+      "kind": "place"
+    },
+    {
+      "name": "Hurtigruten",
+      "kind": "organization"
+    },
+    {
+      "name": "Kystruten",
+      "kind": "organization"
+    }
+  ]
+}

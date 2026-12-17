@@ -1,0 +1,76 @@
+{
+  "channel_id": "21",
+  "topic_slug": "norway-stad-ship-tunnel-rock-excavation",
+  "format": "shorts",
+  "hook": "Removing 3 million cubic metres of rock is the only way to build Norway's Stad Ship Tunnel.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "Removing 3 million cubic metres of rock is the only way to build Norway's Stad Ship Tunnel.",
+      "visual_cue": "Aerial shot of the rugged Stad peninsula coastline in winter.",
+      "sfx_cue": "Low wind sound transitioning into a heavy stone-crushing rumble.",
+      "b_roll": [
+        "Stad peninsula aerial view",
+        "Norwegian Coastal Administration tunnel diagram"
+      ],
+      "text_overlay": {
+        "text": "3 Million Cubic Metres of Rock"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "The Norwegian Coastal Administration designed this tunnel to span 1,700 metres long beneath the Stad peninsula. Engineers planned a massive cross-section 36 metres wide and 50 metres high. How will they haul away the debris?",
+      "visual_cue": "Technical cross-section animation showing the tunnel dimensions.",
+      "sfx_cue": "Mechanical hydraulic hum.",
+      "b_roll": [
+        "Tunnel technical blueprint",
+        "Scale comparison graphic"
+      ],
+      "text_overlay": {
+        "text": "1,700m Length | 36m Wide | 50m High"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "Except the blast volume reaches 5.4 million cubic metres of shattered rock.",
+      "visual_cue": "Close-up animation of rock fragmentation.",
+      "sfx_cue": "Sudden sharp crack of rock breaking.",
+      "b_roll": [
+        "Blasted rock simulation"
+      ],
+      "text_overlay": {
+        "text": "5.4 Million m³ Blasted Rock"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Contractors must manage the removal of 750,000 lorry loads of material. The project remains on track for work to move ahead in early 2027.",
+      "visual_cue": "Animated sequence of lorry trucks exiting the tunnel mouth.",
+      "sfx_cue": "Heavy truck engine rumble fade out.",
+      "b_roll": [
+        "Lorry animation sequence",
+        "Construction site rendering"
+      ],
+      "text_overlay": {
+        "text": "750,000 Lorry Loads"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "That is 750,000 lorry loads of rock leaving the peninsula.",
+      "visual_cue": "Wide shot of the peninsula with tunnel entry point marked.",
+      "sfx_cue": "Ambient coastal wind.",
+      "b_roll": [
+        "Stad peninsula sunset shot"
+      ],
+      "text_overlay": {
+        "text": "750,000 Lorry Loads Removed"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.kystverket.no/en/development/stad-ship-tunnel",
+    "https://www.newcivilengineer.com/in-depth/after-decades-of-discussions-norways-record-breaking-stad-ship-tunnel-scheme-is-moving-ahead-17-12-2026",
+    "https://www.kystverket.no/en/development/stad-ship-tunnel/for-contractors"
+  ]
+}
