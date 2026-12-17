@@ -1,0 +1,79 @@
+name: repo-verify
+# Cheap tool verification on synthetic fixtures only (exact ground truth). No YouTube media. Artifacts kept 1 day.
+on:
+  workflow_dispatch:
+  push:
+    branches: [rebuild/reference-first]
+    paths:
+      - .github/workflows/repo-verify.yml
+      - tools/repo-verify/**
+permissions:
+  contents: read
+jobs:
+  fixtures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/repo-verify
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng && python -m pip install -q "edge-tts>=7"
+      - run: bash tools/repo-verify/fixtures.sh fx
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fx
+          path: fx
+          retention-days: 1
+  tool:
+    needs: fixtures
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { tool: pyscenedetect, pip: "scenedetect[opencv-headless]" }
+          - { tool: opencv, pip: "opencv-python-headless" }
+          - { tool: video-sharingan, pip: "numpy opencv-python-headless" }
+          - { tool: video-teardown-romanslack, pip: "numpy pillow" }
+          - { tool: editast, pip: "editast" }
+          - { tool: faster-whisper, pip: "faster-whisper" }
+          - { tool: openai-whisper, pip: "openai-whisper --extra-index-url https://download.pytorch.org/whl/cpu" }
+          - { tool: whisperx, pip: "whisperx --extra-index-url https://download.pytorch.org/whl/cpu" }
+          - { tool: essentia, pip: "essentia" }
+          - { tool: ast, pip: "transformers soundfile numpy torch --extra-index-url https://download.pytorch.org/whl/cpu" }
+          - { tool: clap, pip: "transformers soundfile librosa torch --extra-index-url https://download.pytorch.org/whl/cpu" }
+          - { tool: panns, pip: "panns-inference librosa torch --extra-index-url https://download.pytorch.org/whl/cpu" }
+          - { tool: yamnet, pip: "tensorflow-cpu tensorflow-hub librosa" }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/repo-verify
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v4
+        with:
+          name: fx
+          path: fx
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libsndfile1
+      - name: install
+        run: python -m pip install -q ${{ matrix.pip }}
+        continue-on-error: true
+      - name: run
+        run: python tools/repo-verify/run.py ${{ matrix.tool }} fx out
+        continue-on-error: true
+      - name: failsafe result
+        if: always()
+        run: |
+          mkdir -p out
+          [ -f out/result-${{ matrix.tool }}.json ] || echo '{"tool":"${{ matrix.tool }}","ok":false,"error":"no result written (install or run step failed)"}' > out/result-${{ matrix.tool }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: result-${{ matrix.tool }}
+          path: out/result-*.json
+          retention-days: 1
