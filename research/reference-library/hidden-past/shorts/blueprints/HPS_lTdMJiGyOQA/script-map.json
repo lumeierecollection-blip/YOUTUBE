@@ -1,0 +1,201 @@
+{
+ "evidence": {
+  "reference_id": "HPS_lTdMJiGyOQA",
+  "channel": "hidden-past",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=lTdMJiGyOQA",
+  "inspected": [
+   "Full ASR transcript with line timings (11 lines, sensevoice-small-int8 (sherpa-onnx))",
+   "Frame contact sheet: 2 s cadence, 220 px wide, whole runtime; all frames viewed",
+   "Public title, description and tags via yt-dlp metadata on 2026-12-17"
+  ],
+  "not_inspected": [
+   "Audio was not listened to; script judgements come from ASR text (SenseVoice small) and frames.",
+   "sentence_count on each beat is the number of ASR lines that start in the beat, not grammatical sentences (ASR lines can run on).",
+   "ASR text can contain recognition errors (names and numbers especially); no human transcript was available.",
+   "Beat function labels, hook type, tension pattern and narration voice are analyst inference from the transcript, tagged per item."
+  ],
+  "tools": [
+   "sensevoice-small-int8 (sherpa-onnx)",
+   "frame contact sheets (ffmpeg)",
+   "yt-dlp metadata"
+  ]
+ },
+ "measured": {
+  "duration_s": 59.93,
+  "words": 184,
+  "words_per_minute": 198.1,
+  "sentences": 5,
+  "sentence_len_words": {
+   "mean": 36.8,
+   "median": 41,
+   "p90": 50.8,
+   "max": 56
+  },
+  "first_speech_s": 0.1,
+  "questions": 0,
+  "question_times_s": [],
+  "numbers_spoken": 1,
+  "quotes_marked": 0,
+  "pause_gaps_over_0_6s": 0,
+  "words_in_first_30s": 97,
+  "hook_text_first_sentence": "Here in the far southwest of Germany lies Lake Constance, a large Alpine Lake where the borders of Germany, Austria and Switzerland all converge at Now weirdly when you look at this lake and Google Maps, you'll notice that the borders of all three of these countries immediately end the moment they reach the lakes shoreline.",
+  "asr_line_len_s": {
+   "mean": 5.07,
+   "max": 12.14
+  },
+  "sentence_stats_reliable": false,
+  "beats_labelled": 6
+ },
+ "formula": {
+  "hook_type": {
+   "value": "Odd-fact hook placed after a 10 s location set-up: 'Now weirdly when you look at this lake in Google Maps, you'll notice the borders of all three countries immediately end the moment they reach the shoreline.' The title ('Biggest Border Dispute is Hilarious') carries the early promise.",
+   "tag": "observed"
+  },
+  "opening_structure": {
+   "value": "Location sentence first ('Here in the far southwest of Germany lies Lake Constance'), with no greeting and no question. Speech starts at 0.1 s. The first strong hook comes at about 10 s.",
+   "tag": "observed"
+  },
+  "reveal_order": [
+   {
+    "value": "Location",
+    "tag": "observed"
+   },
+   {
+    "value": "Borders end at the shore on Google Maps",
+    "tag": "observed"
+   },
+   {
+    "value": "Austria's claim: shared lake",
+    "tag": "observed"
+   },
+   {
+    "value": "Switzerland's counter-claim",
+    "tag": "observed"
+   },
+   {
+    "value": "Switzerland's proposed centre-line border",
+    "tag": "observed"
+   },
+   {
+    "value": "Germany's neutrality",
+    "tag": "observed"
+   }
+  ],
+  "curiosity_gaps": [
+   {
+    "opened_at_s": 10.4,
+    "closed_at_s": 56.9,
+    "question": "Why do the borders stop at the shoreline?",
+    "tag": "inferred"
+   }
+  ],
+  "evidence_presentation": {
+   "value": "A satellite map of the lake that fills with cyan as the claim about it is spoken, and a red 'SWISS BORDER CLAIM' line drawn across the middle for the centre-line argument. A real photograph of the misty lake is used for the last 4 s.",
+   "tag": "observed"
+  },
+  "transition_devices": [
+   {
+    "value": "'however', 'meanwhile' used to move between positions",
+    "tag": "observed"
+   }
+  ],
+  "tension_pattern": {
+   "value": "Three stakeholder positions told one after the other (Austria, Switzerland, Germany), an even-handed unresolved close.",
+   "tag": "inferred"
+  },
+  "ending": {
+   "value": "Last spoken line is Germany's neutral stance, then a cut to a photograph of the lake and, in the last 2 s, a 'WATCH THE FULL VIDEO' end card for a longer video on Europe's territorial disputes.",
+   "tag": "observed"
+  },
+  "cta_integration": {
+   "value": "Visual end card only, no spoken CTA: 'WATCH THE FULL VIDEO - ALL OF EUROPE'S TERRITORIAL DISPUTES' with a thumbnail of the long video.",
+   "tag": "observed"
+  },
+  "narration_voice": {
+   "value": "Single neutral male narrator, about 198 wpm, the slowest of the four Hidden Past Shorts. Voice character not confirmed by listening.",
+   "tag": "inferred"
+  }
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "start_s": 0.1,
+   "end_s": 10.4,
+   "function": "context",
+   "summary": "Locates Lake Constance in the far southwest of Germany where Germany, Austria and Switzerland meet.",
+   "words": 56,
+   "sentence_count": 3,
+   "devices": [
+    "geography set-up"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b2",
+   "start_s": 10.4,
+   "end_s": 16.6,
+   "function": "hook",
+   "summary": "Odd fact: on Google Maps the borders of all three countries stop at the shoreline.",
+   "words": 20,
+   "sentence_count": 1,
+   "devices": [
+    "odd-fact hook placed after set-up"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b3",
+   "start_s": 16.8,
+   "end_s": 28.9,
+   "function": "claim",
+   "summary": "Austria's position: the lake is jointly co-owned by all three countries.",
+   "words": 36,
+   "sentence_count": 1,
+   "devices": [
+    "first claim"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b4",
+   "start_s": 28.9,
+   "end_s": 34.8,
+   "function": "turn",
+   "summary": "Switzerland disagrees, because Austria controls the least shoreline.",
+   "words": 20,
+   "sentence_count": 2,
+   "devices": [
+    "rival claim"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b5",
+   "start_s": 35.1,
+   "end_s": 47.8,
+   "function": "evidence",
+   "summary": "Switzerland's alternative: borders run down the middle of the lake, with Switzerland and Germany controlling most and Austria only a sliver.",
+   "words": 43,
+   "sentence_count": 3,
+   "devices": [
+    "second claim shown as a drawn line"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b6",
+   "start_s": 48.1,
+   "end_s": 56.9,
+   "function": "resolution",
+   "summary": "Germany holds no official opinion and stays deliberately neutral. The narration ends there with no summary.",
+   "words": 29,
+   "sentence_count": 2,
+   "devices": [
+    "third position",
+    "unresolved ending"
+   ],
+   "tag": "inferred"
+  }
+ ]
+}

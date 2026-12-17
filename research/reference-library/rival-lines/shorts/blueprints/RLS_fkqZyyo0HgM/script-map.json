@@ -1,0 +1,168 @@
+{
+ "evidence": {
+  "reference_id": "RLS_fkqZyyo0HgM",
+  "channel": "rival-lines",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=fkqZyyo0HgM",
+  "inspected": [
+   "Full ASR transcript with line timings (3 lines, sensevoice-small-int8 (sherpa-onnx))",
+   "Frame contact sheet: 2 s cadence 220 px sheet plus one mid-shot frame per detected shot (8 frames, 200 px) and six frames around the last second; all frames viewed",
+   "Public title, description and tags via yt-dlp metadata on 2026-12-17"
+  ],
+  "not_inspected": [
+   "Audio was not listened to; script judgements come from ASR text (SenseVoice small) and frames.",
+   "sentence_count on each beat is the number of ASR lines that start in the beat, not grammatical sentences (ASR lines can run on).",
+   "ASR text can contain recognition errors (names and numbers especially); no human transcript was available.",
+   "Beat function labels, hook type, tension pattern and narration voice are analyst inference from the transcript, tagged per item.",
+   "ASR transcribed only 3 lines (33 words); roughly 11 s of archival speech (9.8 to 21.3 s) produced no ASR text. Words and wpm in measured are an under-count. Captions seen in frames add at least 25 words."
+  ],
+  "tools": [
+   "sensevoice-small-int8 (sherpa-onnx)",
+   "frame contact sheets (ffmpeg)",
+   "yt-dlp metadata"
+  ]
+ },
+ "measured": {
+  "duration_s": 27.16,
+  "words": 33,
+  "words_per_minute": 133.1,
+  "sentences": 2,
+  "sentence_len_words": {
+   "mean": 16.5,
+   "median": 16.5,
+   "p90": 19.3,
+   "max": 20
+  },
+  "first_speech_s": 0.13,
+  "questions": 0,
+  "question_times_s": [],
+  "numbers_spoken": 1,
+  "quotes_marked": 0,
+  "pause_gaps_over_0_6s": 1,
+  "words_in_first_30s": 33,
+  "hook_text_first_sentence": "The 4231 was one of the most popular formations of the 2010s, but Ciff had one big problem with it.",
+  "asr_line_len_s": {
+   "mean": 4.96,
+   "max": 5.99
+  },
+  "sentence_stats_reliable": true,
+  "beats_labelled": 3
+ },
+ "formula": {
+  "hook_type": {
+   "value": "Popularity-then-objection: 'The 4-2-3-1 was one of the most popular formations of the 2010s, but Cruyff had one big problem with it.' The title ('Why Cruyff Hated the 4-2-3-1') is repeated by a final title card.",
+   "tag": "observed"
+  },
+  "opening_structure": {
+   "value": "Two spoken sentences over a board with the formation drawn in red with rings. Speech starts at 0.1 s. Cruyff appears as a cut-out portrait with a red slash graphic at about 4 s.",
+   "tag": "observed"
+  },
+  "reveal_order": [
+   {
+    "value": "Formation is popular",
+    "tag": "observed"
+   },
+   {
+    "value": "Cruyff objects",
+    "tag": "observed"
+   },
+   {
+    "value": "Archival: Cruyff explains",
+    "tag": "observed"
+   },
+   {
+    "value": "Opponent side drawn in cyan: pairs play 1v1",
+    "tag": "observed"
+   },
+   {
+    "value": "Claim: Cruyff was more defensive than people think",
+    "tag": "observed"
+   },
+   {
+    "value": "Numerical superiority in the first midfield line",
+    "tag": "observed"
+   }
+  ],
+  "curiosity_gaps": [
+   {
+    "opened_at_s": 6.1,
+    "closed_at_s": 26.6,
+    "question": "What was the one big problem Cruyff had with the 4-2-3-1?",
+    "tag": "observed"
+   }
+  ],
+  "evidence_presentation": {
+   "value": "Red-and-cyan board with ringed positions and pair highlights, a yellow ball at the goal, and three short archival clips of Cruyff at a blackboard shown above the board. Captions repeat his words in animated text with a red keyword. No match footage.",
+   "tag": "observed"
+  },
+  "transition_devices": [
+   {
+    "value": "'but' pivot after the popularity line",
+    "tag": "observed"
+   },
+   {
+    "value": "Cut to the archival blackboard clip each time Cruyff is quoted",
+    "tag": "observed"
+   }
+  ],
+  "tension_pattern": {
+   "value": "Teaser, a quoted explanation, and a numeric principle (numerical superiority). Ends on the title card as a loop point.",
+   "tag": "inferred"
+  },
+  "ending": {
+   "value": "Last line is the principle (first midfield line), then a title card of Cruyff's portrait with the title text for the last 0.25 s. The card also works as a loop point for autoplay.",
+   "tag": "observed"
+  },
+  "cta_integration": {
+   "value": "None in the transcript or frames.",
+   "tag": "observed"
+  },
+  "narration_voice": {
+   "value": "Narrator for the first 9.8 s, then Cruyff's archival audio (captions only; ASR failed on it, so spoken words 33 understate the real content), then narrator again. The ASR shows 21.3-26.6 as narrator. Voice character not confirmed by listening.",
+   "tag": "inferred"
+  }
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "start_s": 0.1,
+   "end_s": 9.8,
+   "function": "hook",
+   "summary": "The 4-2-3-1 was one of the most popular formations of the 2010s, but Cruyff had one big problem with it.",
+   "words": 20,
+   "sentence_count": 2,
+   "devices": [
+    "popularity then objection"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b2",
+   "start_s": 9.8,
+   "end_s": 21.3,
+   "function": "evidence",
+   "summary": "Cruyff's own chalkboard explanation. ASR caught none of this audio; captions show: 'I'll explain', 'play like this', 'here two', 'they all play', 'two here play 1v1', 'I'm much more defensive than people think'.",
+   "words": 13,
+   "sentence_count": 1,
+   "devices": [
+    "archival lecture clip",
+    "captions carry the words"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b3",
+   "start_s": 21.3,
+   "end_s": 27.24,
+   "function": "payoff",
+   "summary": "Numerical superiority always mattered to Cruyff, including in the first midfield line. The Short ends on a title card.",
+   "words": 13,
+   "sentence_count": 1,
+   "devices": [
+    "principle stated",
+    "final title card"
+   ],
+   "tag": "inferred"
+  }
+ ]
+}

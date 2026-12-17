@@ -1,0 +1,102 @@
+{
+ "evidence": {
+  "reference_id": "HPS_lTdMJiGyOQA",
+  "channel": "hidden-past",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=lTdMJiGyOQA",
+  "inspected": [
+   "Hard cuts from PySceneDetect detect-content over the whole clip",
+   "Frame contact sheet: 2 s cadence, 220 px wide, whole runtime, for holds, text style, overlays and motion",
+   "Integrated loudness from ffmpeg ebur128 (-19.6 LUFS)"
+  ],
+  "not_inspected": [
+   "Dissolves, wipes and in-shot changes (detector blind spot) unless a frame showed them.",
+   "Music and sound effects were not listened to.",
+   "Motion and zoom inside shots at sub-2 s resolution.",
+   "Per-word text animation timing (needs frame stepping)."
+  ],
+  "tools": [
+   "PySceneDetect detect-content",
+   "ffmpeg ebur128",
+   "ffmpeg contact sheets"
+  ]
+ },
+ "detector": "PySceneDetect detect-content (default threshold)",
+ "duration_s": 59.93,
+ "cut_times_s": [],
+ "shot_length_s": {
+  "mean": 59.933,
+  "median": 59.933,
+  "p10": 59.933,
+  "p90": 59.933,
+  "min": 59.933,
+  "max": 59.933
+ },
+ "cuts_per_minute": 0.0,
+ "first_cut_s": null,
+ "narration_visual_sync": {
+  "cut_near_speech_boundary_share": 0.0,
+  "tag": "observed"
+ },
+ "sections": [
+  {
+   "start_s": 0.0,
+   "end_s": 10.0,
+   "mean_shot_s": 59.93,
+   "label": "slow"
+  }
+ ],
+ "audio": {
+  "voice_ratio": 0.93,
+  "music_present": false,
+  "music_notes": {
+   "value": "Music presence NOT MEASURED. Not confirmed by listening.",
+   "tag": "inferred"
+  },
+  "loudness_lufs": -19.6,
+  "mix": {
+   "value": "Voice only in the transcript. Music and sound effects NOT confirmed (audio not listened to).",
+   "tag": "observed"
+  }
+ },
+ "frame_reviewed_shots": {
+  "count": 8,
+  "shot_length_s": {
+   "mean": 7.456,
+   "median": 6.15,
+   "p10": 4.245,
+   "p90": 12.31,
+   "min": 2.95,
+   "max": 12.8
+  },
+  "cuts_per_minute": 7.01,
+  "note": "From the visual-timeline rows. Continuous map or board animation phases are counted as shots here. Use this, not the detector figures, when the detector note says it is invalid.",
+  "tag": "observed"
+ },
+ "shot_length_validity": {
+  "value": "detector figures are not valid for this video",
+  "reason": "PySceneDetect found 0 hard cuts in a video that frames show to be a continuous animation with many phases; its mean shot length is just the clip length.",
+  "tag": "observed"
+ },
+ "holds": [
+  {
+   "start_s": 16.8,
+   "end_s": 47.8,
+   "reason": "The whole claim section sits on one letterboxed map with fills and lines changing on it. No hard cut for 31 s.",
+   "tag": "observed"
+  }
+ ],
+ "transitions": {
+  "dominant": "continuous map camera move, no hard cuts; one cut to a photograph; dissolve into the end card",
+  "notes": "PySceneDetect found 0 cuts, but frames show a cut at about 48 s to a photograph and a soft change into the end card at about 57 s. The detector missed both because the first is within a fog-toned frame and the second is a dissolve. Boundaries are +/-1 s.",
+  "tag": "observed"
+ },
+ "text_animation": {
+  "value": "White bold sans-serif caption, sentence case, 1 to 3 words per cue, placed inside the lower black letterbox bar region. Place labels are black tags with white capitals; the claim line has a small red tag.",
+  "tag": "observed"
+ },
+ "motion_graphics": {
+  "value": "Region fills animate across the lake, a claim line with a badge, pan and zoom on a letterboxed map crop, and a stacked end card. Logo bug constant.",
+  "tag": "observed"
+ }
+}

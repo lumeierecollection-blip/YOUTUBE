@@ -1,0 +1,168 @@
+{
+ "evidence": {
+  "reference_id": "RLS_fkqZyyo0HgM",
+  "channel": "rival-lines",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=fkqZyyo0HgM",
+  "inspected": [
+   "Frame contact sheet: 2 s cadence 220 px sheet plus one mid-shot frame per detected shot (8 frames, 200 px) and six frames around the last second; shot rows written from these frames",
+   "Shot boundaries cross-checked against PySceneDetect detect-content cut times where it found any",
+   "ASR transcript for the narration fragment of each shot"
+  ],
+  "not_inspected": [
+   "Camera motion inside shots at sub-2 s resolution; the motion field records only what the sampled frames show.",
+   "Sound effects and music: audio was not listened to.",
+   "Shot purpose and narration fit are analyst inference even where shows is observed.",
+   "Frame width 200-220 px: small text, faces and labels could be misread. Times carry about +/-1 s uncertainty (+/-2 s where tag is inferred).",
+   "Boundaries the detector missed were placed from frames and tagged inferred."
+  ],
+  "tools": [
+   "ffmpeg contact sheets",
+   "PySceneDetect detect-content",
+   "ASR transcript"
+  ]
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "start_s": 0.0,
+   "end_s": 6.4,
+   "duration_s": 6.4,
+   "type": "diagram",
+   "shows": "Board with a red 4-2-3-1 (RB, CB, CB, LB, DM, DM, RW, AM, LW, CF) ringed and linked by lines; a colour Cruyff portrait cut-out with a red slash graphic enters at about 4 s.",
+   "purpose": "State the formation and name the critic.",
+   "narration": "The 4-2-3-1 was one of the most popular formations of the 2010s, but Cruyff had one big problem",
+   "transition_in": "none",
+   "tag": "observed",
+   "overlay_text": "Captions 'THE 4-2-3-1' 'OF THE 2010S' (red '2010S') 'HAD ONE BIG'.",
+   "motion": "rings and links draw on; portrait slides in",
+   "equivalent_needed": "Original formation board with position tags; faceless alternative to the portrait is a text label."
+  },
+  {
+   "id": "s2",
+   "start_s": 6.4,
+   "end_s": 7.6,
+   "duration_s": 1.2,
+   "type": "archival",
+   "shows": "Top: Cruyff in profile at a chalkboard (archival lecture); bottom: pitch board.",
+   "purpose": "Introduce his own explanation.",
+   "narration": "I'll explain",
+   "transition_in": "cut",
+   "tag": "inferred",
+   "overlay_text": "Caption \"I'LL EXPLAIN\"."
+  },
+  {
+   "id": "s3",
+   "start_s": 7.6,
+   "end_s": 12.3,
+   "duration_s": 4.7,
+   "type": "diagram",
+   "shows": "Full board: red formation, a yellow ball at the top goal; rings around RW and LW.",
+   "purpose": "Show the first pair.",
+   "narration": "play like this... and here two",
+   "transition_in": "none",
+   "tag": "inferred",
+   "overlay_text": "Captions 'PLAY LIKE THIS!' (red 'THIS!') 'AND HERE TWO'."
+  },
+  {
+   "id": "s4",
+   "start_s": 12.3,
+   "end_s": 14.3,
+   "duration_s": 2.0,
+   "type": "archival",
+   "shows": "Top: Cruyff rubbing the blackboard; bottom: board.",
+   "purpose": "Quoted line.",
+   "narration": "they all play",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Caption 'THEY ALL PLAY!'."
+  },
+  {
+   "id": "s5",
+   "start_s": 14.3,
+   "end_s": 16.9,
+   "duration_s": 2.6,
+   "type": "diagram",
+   "shows": "Cyan opposition players appear (CF, LW, RW, CM, CM, DM, LB, RB, CB, CB); white arcs around the pairs 'DM vs CM'.",
+   "purpose": "Show the 1v1 pairs.",
+   "narration": "the two here play one v one",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Captions 'THE TWO HERE PLAY 1V1' (shown) 'I DON'T LIKE THAT!' with a glitching red 'DON'T'.",
+   "motion": "arcs draw; glitch text"
+  },
+  {
+   "id": "s6",
+   "start_s": 16.9,
+   "end_s": 18.9,
+   "duration_s": 2.0,
+   "type": "archival",
+   "shows": "Top: Cruyff gesturing at the board; bottom: board with pair rings.",
+   "purpose": "Quoted claim.",
+   "narration": "I'm much more defensive than people think",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Captions \"I'M MUCH MORE\" 'DEFENSIVE THAN' 'THAN PEOPLE THINK'."
+  },
+  {
+   "id": "s7",
+   "start_s": 18.9,
+   "end_s": 21.4,
+   "duration_s": 2.5,
+   "type": "diagram",
+   "shows": "Board: cyan central trio highlighted against the red pair.",
+   "purpose": "Three against two in midfield.",
+   "narration": "with three men on midfield",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Caption 'WITH THREE MEN (ON MIDFIELD)'."
+  },
+  {
+   "id": "s8",
+   "start_s": 21.4,
+   "end_s": 24.3,
+   "duration_s": 2.9,
+   "type": "archival",
+   "shows": "Top: Cruyff writing on the blackboard; bottom: board.",
+   "purpose": "Principle line, spoken by the narrator.",
+   "narration": "numerical superiority was always important to Cruyff",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Caption 'IMPORTANT TO CRUYFF'."
+  },
+  {
+   "id": "s9",
+   "start_s": 24.3,
+   "end_s": 27.0,
+   "duration_s": 2.7,
+   "type": "diagram",
+   "shows": "Board with a large white ellipse around the first midfield line (red DM, AM, DM vs cyan CM, CM).",
+   "purpose": "Land the principle.",
+   "narration": "including in this first midfield line",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Captions 'INCLUDING IN THIS' 'FIRST MIDFIELD LINE!'",
+   "motion": "ellipse draws on"
+  },
+  {
+   "id": "s10",
+   "start_s": 27.0,
+   "end_s": 27.24,
+   "duration_s": 0.24,
+   "type": "title_card",
+   "shows": "Cruyff portrait (colour photo, suit and red tie) with the title 'WHY CRUYFF HATES THE 4-2-3-1', the word HATES in red.",
+   "purpose": "Closing title card / loop point.",
+   "narration": "(no narration)",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Text 'WHY CRUYFF HATES THE 4-2-3-1'.",
+   "equivalent_needed": "Title card rebuilt from original art, without a real photograph unless licensed."
+  }
+ ],
+ "coverage": {
+  "shots_total": 10,
+  "shots_inspected_by_frame": 10,
+  "share_of_runtime_inspected": 1.0,
+  "share_of_runtime_tagged_observed": 0.786
+ }
+}

@@ -1,0 +1,216 @@
+{
+ "evidence": {
+  "reference_id": "RLS_dJ6Zt8FaEPs",
+  "channel": "rival-lines",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=dJ6Zt8FaEPs",
+  "inspected": [
+   "Full ASR transcript with line timings (6 lines, sensevoice-small-int8 (sherpa-onnx))",
+   "Frame contact sheet: 2 s cadence, 220 px wide, whole runtime; all frames viewed",
+   "Public title, description and tags via yt-dlp metadata on 2026-12-17"
+  ],
+  "not_inspected": [
+   "Audio was not listened to; script judgements come from ASR text (SenseVoice small) and frames.",
+   "sentence_count on each beat is the number of ASR lines that start in the beat, not grammatical sentences (ASR lines can run on).",
+   "ASR text can contain recognition errors (names and numbers especially); no human transcript was available.",
+   "Beat function labels, hook type, tension pattern and narration voice are analyst inference from the transcript, tagged per item."
+  ],
+  "tools": [
+   "sensevoice-small-int8 (sherpa-onnx)",
+   "frame contact sheets (ffmpeg)",
+   "yt-dlp metadata"
+  ]
+ },
+ "measured": {
+  "duration_s": 59.99,
+  "words": 270,
+  "words_per_minute": 271.4,
+  "sentences": 4,
+  "sentence_len_words": {
+   "mean": 67.5,
+   "median": 83.5,
+   "p90": 90.8,
+   "max": 92
+  },
+  "first_speech_s": 0.1,
+  "questions": 0,
+  "question_times_s": [],
+  "numbers_spoken": 0,
+  "quotes_marked": 0,
+  "pause_gaps_over_0_6s": 0,
+  "words_in_first_30s": 171,
+  "hook_text_first_sentence": "Hep uses his forbacks in a lot of weird ways at Bassa he used them more traditionally, with Als in particular flying forwards to attack, in Germany he found a league where every team were a master of the counteratack, so to give his midfield a more cover, he began to invert both La and Aba who agreed great on the ball as Si he arrived to aging4backs who couldn't do the ups and downs required on the wings.",
+  "asr_line_len_s": {
+   "mean": 9.95,
+   "max": 20.79
+  },
+  "sentence_stats_reliable": false,
+  "beats_labelled": 6
+ },
+ "formula": {
+  "hook_type": {
+   "value": "Thesis statement about a named manager and role: 'Pep uses his fullbacks in a lot of weird ways.' The first line opens with a live clip of the manager gesturing.",
+   "tag": "observed"
+  },
+  "opening_structure": {
+   "value": "One thesis sentence, then immediately a chronological walk through his clubs. Speech starts at 0.1 s. No question.",
+   "tag": "observed"
+  },
+  "reveal_order": [
+   {
+    "value": "Barcelona: traditional fullbacks",
+    "tag": "observed"
+   },
+   {
+    "value": "Bayern: inverted Lahm and Alaba",
+    "tag": "observed"
+   },
+   {
+    "value": "City: inverted older fullbacks",
+    "tag": "observed"
+   },
+   {
+    "value": "Inverting fails (ball skill)",
+    "tag": "observed"
+   },
+   {
+    "value": "New fullbacks, 2-3 then 3-2",
+    "tag": "observed"
+   },
+   {
+    "value": "Zinchenko leaves, Ake inside",
+    "tag": "observed"
+   },
+   {
+    "value": "Teams defend the centre",
+    "tag": "observed"
+   },
+   {
+    "value": "Back to regular wide fullbacks",
+    "tag": "observed"
+   }
+  ],
+  "curiosity_gaps": [
+   {
+    "opened_at_s": 0.1,
+    "closed_at_s": 60.0,
+    "question": "How has Pep's use of fullbacks changed?",
+    "tag": "inferred"
+   }
+  ],
+  "evidence_presentation": {
+   "value": "One continuous tactics board. Dots are players (blue-purple Barcelona, red and yellow Bayern vs opponents, cyan City), tagged FB, named by small labels and arrows. Photo or head cutouts of named players appear on the board; one photo of four fullbacks in City kit. Almost no match footage.",
+   "tag": "observed"
+  },
+  "transition_devices": [
+   {
+    "value": "Chronological connectives ('at Barca', 'in Germany', 'then', 'but then')",
+    "tag": "observed"
+   },
+   {
+    "value": "Board colour changes with the club (purple, red/yellow, cyan)",
+    "tag": "observed"
+   }
+  ],
+  "tension_pattern": {
+   "value": "Steady chain of problem and fix with no rest beat; speed is high (271 wpm, the fastest Rival Lines or Hidden Past Short measured).",
+   "tag": "inferred"
+  },
+  "ending": {
+   "value": "Closes the loop: fullbacks go back to being fullbacks. No call to action. Final sentence runs to the last frame.",
+   "tag": "observed"
+  },
+  "cta_integration": {
+   "value": "None in the transcript or frames.",
+   "tag": "observed"
+  },
+  "narration_voice": {
+   "value": "Single narrator, very fast, about 271 wpm, with ASR errors on names (for example Lahm, Alaba, Zinchenko appear garbled). Voice character not confirmed by listening.",
+   "tag": "inferred"
+  }
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "start_s": 0.1,
+   "end_s": 5.7,
+   "function": "hook",
+   "summary": "Pep uses fullbacks in odd ways. At Barcelona they were traditional, with Alves flying forwards.",
+   "words": 48,
+   "sentence_count": 2,
+   "devices": [
+    "thesis sentence",
+    "named player"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b2",
+   "start_s": 5.7,
+   "end_s": 10.6,
+   "function": "context",
+   "summary": "In Germany he found a league of counter-attacking teams, so he gave midfield cover.",
+   "words": 54,
+   "sentence_count": 2,
+   "devices": [
+    "cause given"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b3",
+   "start_s": 10.6,
+   "end_s": 16.9,
+   "function": "claim",
+   "summary": "He inverted Lahm and Alaba, who were good on the ball; at City he inherited ageing fullbacks who could not do the wing running.",
+   "words": 31,
+   "sentence_count": 1,
+   "devices": [
+    "named players",
+    "contrast of two squads"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b4",
+   "start_s": 17.0,
+   "end_s": 37.8,
+   "function": "escalation",
+   "summary": "He inverted City's fullbacks too, but they were not as good on the ball; he bought new ones. Zinchenko was a midfielder, Walker good on the counter, so 2-3 then 3-2.",
+   "words": 180,
+   "sentence_count": 2,
+   "devices": [
+    "chain of tactical changes",
+    "on-board dots follow each name"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b5",
+   "start_s": 37.8,
+   "end_s": 56.8,
+   "function": "turn",
+   "summary": "Zinchenko left and Ake moved in but would not invert; both fullbacks tucked in as defenders. Teams then defended the centre, so he changed again.",
+   "words": 99,
+   "sentence_count": 2,
+   "devices": [
+    "named players",
+    "consequence chain"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b6",
+   "start_s": 56.8,
+   "end_s": 60.05,
+   "function": "resolution",
+   "summary": "He returned the centre-back to centre-back and the fullbacks to wide, pushing up like regular fullbacks.",
+   "words": 11,
+   "sentence_count": 1,
+   "devices": [
+    "full circle ending"
+   ],
+   "tag": "inferred"
+  }
+ ]
+}

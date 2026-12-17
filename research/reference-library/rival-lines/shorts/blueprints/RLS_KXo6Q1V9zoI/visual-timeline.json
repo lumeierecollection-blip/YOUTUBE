@@ -1,0 +1,143 @@
+{
+ "evidence": {
+  "reference_id": "RLS_KXo6Q1V9zoI",
+  "channel": "rival-lines",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=KXo6Q1V9zoI",
+  "inspected": [
+   "Frame contact sheet: 2 s cadence 220 px sheet plus one mid-shot frame per detected shot (7 frames, 200 px); shot rows written from these frames",
+   "Shot boundaries cross-checked against PySceneDetect detect-content cut times where it found any",
+   "ASR transcript for the narration fragment of each shot"
+  ],
+  "not_inspected": [
+   "Camera motion inside shots at sub-2 s resolution; the motion field records only what the sampled frames show.",
+   "Sound effects and music: audio was not listened to.",
+   "Shot purpose and narration fit are analyst inference even where shows is observed.",
+   "Frame width 200-220 px: small text, faces and labels could be misread. Times carry about +/-1 s uncertainty (+/-2 s where tag is inferred).",
+   "Boundaries the detector missed were placed from frames and tagged inferred."
+  ],
+  "tools": [
+   "ffmpeg contact sheets",
+   "PySceneDetect detect-content",
+   "ASR transcript"
+  ]
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "start_s": 0.0,
+   "end_s": 5.0,
+   "duration_s": 5.0,
+   "type": "archival",
+   "shows": "Vertical stack: top half Cruyff in a close-up at an interview mic against a blue stage; bottom half a still of Guardiola in a Barcelona shirt, a gold crown graphic dropping onto it.",
+   "purpose": "Name the two people and set the 'player vs coach' pairing.",
+   "narration": "Guardiola was a great player but he was in position",
+   "transition_in": "none",
+   "tag": "observed",
+   "overlay_text": "Caption 'GUARDIOLA WAS' 'BUT HE WAS IN POSITION' 'HE WAS PLAYING' (white bold all caps, outlined).",
+   "equivalent_needed": "Original board graphics for the named players; licensed or owner-supplied footage for any real people, or none (faceless)."
+  },
+  {
+   "id": "s2",
+   "start_s": 5.0,
+   "end_s": 8.3,
+   "duration_s": 3.3,
+   "type": "diagram",
+   "shows": "Full tactics board on a dark textured background: pitch lines, blue dots in a defensive shape, DM tag above the centre circle.",
+   "purpose": "Show the defensive structure being discussed.",
+   "narration": "of the defenders",
+   "transition_in": "cut",
+   "tag": "inferred",
+   "overlay_text": "Caption 'OF THE DEFENDERS.'",
+   "equivalent_needed": "Original tactics board animation drawn by the new pipeline."
+  },
+  {
+   "id": "s3",
+   "start_s": 8.3,
+   "end_s": 9.9,
+   "duration_s": 1.6,
+   "type": "archival",
+   "shows": "Split: top an archival still of Cruyff as coach with young Guardiola on a training pitch; bottom the board with a triangle of two blue dots and DM.",
+   "purpose": "Pair the two men with the 'can you defend' question.",
+   "narration": "can you defend",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Caption 'CAN YOU DEFEND'."
+  },
+  {
+   "id": "s4",
+   "start_s": 9.9,
+   "end_s": 22.3,
+   "duration_s": 12.4,
+   "type": "diagram",
+   "shows": "Full board. A ball and red dots (Romario label with arrow), white arrows left and right, red dots appear and fade, a white ellipse closes in on the DM and the red dot.",
+   "purpose": "Demonstrate big space vs small space with moving dots.",
+   "narration": "Romario ... I'm a very bad defender... when I've got to defend this table, I'm the best defender",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Captions 'THEY WERE' 'A DEFENDER TOO.' \"I'VE GOT TO DEFEND\" 'ALL THIS BLUE,' 'BUT WHEN I'VE GOT TO' \"I'M THE BEST DEFENDER,\". Label 'Romario'.",
+   "motion": "dots move and pulse; arrows draw on"
+  },
+  {
+   "id": "s5",
+   "start_s": 22.3,
+   "end_s": 24.9,
+   "duration_s": 2.6,
+   "type": "live",
+   "shows": "Split: top a wide shot of two men in white armchairs on a blue conference stage (Aspire Zone backdrop); bottom the board.",
+   "purpose": "Cutaway to the interview setting.",
+   "narration": "so another question of I'm a good or bad one",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Caption 'OF I'M' 'A GOOD OR BAD ONE.'",
+   "equivalent_needed": "Owner-supplied or licensed interview footage, or leave out and keep the board."
+  },
+  {
+   "id": "s6",
+   "start_s": 24.9,
+   "end_s": 30.7,
+   "duration_s": 5.8,
+   "type": "live",
+   "shows": "Split: top Cruyff close-up from a second angle; bottom the board with a red dot at the centre circle.",
+   "purpose": "Return to the speaker for the key line.",
+   "narration": "it's the size, it's the meters... what you've got to defend... so I said to Guardiola",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Captions \"IT'S THE SIZE.\" 'GOT TO DEFEND.' 'SO I SAID TO GUARDIOLA'."
+  },
+  {
+   "id": "s7",
+   "start_s": 30.7,
+   "end_s": 34.9,
+   "duration_s": 4.2,
+   "type": "archival",
+   "shows": "Split: top the wide stage shot again; bottom the Cruyff and Guardiola training photo, pushed in with a motion blur and a tiny handwritten caption 'you're the best'.",
+   "purpose": "Visual for 'you're better than anybody'.",
+   "narration": "football wise offensive life you're better than anybody. But sometimes we don't have the ball",
+   "transition_in": "zoom",
+   "tag": "observed",
+   "overlay_text": "Captions \"YOU'RE BETTER\" 'BUT SOMETIMES'. Handwritten 'you're the best'.",
+   "motion": "slow push in with blur"
+  },
+  {
+   "id": "s8",
+   "start_s": 34.9,
+   "end_s": 42.14,
+   "duration_s": 7.24,
+   "type": "diagram",
+   "shows": "Full board: DM marker, red ball dot, a handwritten 'come back' with a swirl arrow, then two red dots appear to the sides.",
+   "purpose": "The instruction: two midfielders positioned wide, one here, one there.",
+   "narration": "your only job is to get the two other midfielders, one here, one there... best defenders",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Captions \"YOU'VE GOT TO DEFEND.\" 'THE TWO OTHER' 'ONE HERE, ONE THERE.' 'BEST DEFENDERS.' Note 'come back'.",
+   "motion": "dots slide in; arrow draws"
+  }
+ ],
+ "coverage": {
+  "shots_total": 8,
+  "shots_inspected_by_frame": 8,
+  "share_of_runtime_inspected": 1.0,
+  "share_of_runtime_tagged_observed": 0.924
+ }
+}

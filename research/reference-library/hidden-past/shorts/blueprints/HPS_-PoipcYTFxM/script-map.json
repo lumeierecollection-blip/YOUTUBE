@@ -1,0 +1,230 @@
+{
+ "evidence": {
+  "reference_id": "HPS_-PoipcYTFxM",
+  "channel": "hidden-past",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=-PoipcYTFxM",
+  "inspected": [
+   "Full ASR transcript with line timings (14 lines, sensevoice-small-int8 (sherpa-onnx))",
+   "Frame contact sheet: 2 s cadence, 220 px wide, whole runtime; all frames viewed",
+   "Public title, description and tags via yt-dlp metadata on 2026-12-17"
+  ],
+  "not_inspected": [
+   "Audio was not listened to; script judgements come from ASR text (SenseVoice small) and frames.",
+   "sentence_count on each beat is the number of ASR lines that start in the beat, not grammatical sentences (ASR lines can run on).",
+   "ASR text can contain recognition errors (names and numbers especially); no human transcript was available.",
+   "Beat function labels, hook type, tension pattern and narration voice are analyst inference from the transcript, tagged per item."
+  ],
+  "tools": [
+   "sensevoice-small-int8 (sherpa-onnx)",
+   "frame contact sheets (ffmpeg)",
+   "yt-dlp metadata"
+  ]
+ },
+ "measured": {
+  "duration_s": 59.8,
+  "words": 198,
+  "words_per_minute": 204.9,
+  "sentences": 10,
+  "sentence_len_words": {
+   "mean": 19.8,
+   "median": 20.0,
+   "p90": 29.3,
+   "max": 32
+  },
+  "first_speech_s": 0.13,
+  "questions": 0,
+  "question_times_s": [],
+  "numbers_spoken": 3,
+  "quotes_marked": 0,
+  "pause_gaps_over_0_6s": 0,
+  "words_in_first_30s": 121,
+  "hook_text_first_sentence": "countrytry does France share its longest border with.",
+  "asr_line_len_s": {
+   "mean": 4.14,
+   "max": 6.28
+  },
+  "sentence_stats_reliable": true,
+  "beats_labelled": 7
+ },
+ "formula": {
+  "hook_type": {
+   "value": "Direct question about a map fact ('What country does France share its longest border with?'), followed at once by 'The answer will probably surprise you'. The first ASR words are cut ('countrytry'), so the opening words are inferred from the title and context.",
+   "tag": "inferred"
+  },
+  "opening_structure": {
+   "value": "Question, surprise promise, then eight neighbours read out while their labels pop onto the map. No greeting. Speech starts at 0.1 s.",
+   "tag": "observed"
+  },
+  "reveal_order": [
+   {
+    "value": "Question",
+    "tag": "observed"
+   },
+   {
+    "value": "Obvious answer (Spain, 646 km) offered as the common-sense guess",
+    "tag": "observed"
+   },
+   {
+    "value": "Correction: not the longest in the world",
+    "tag": "observed"
+   },
+   {
+    "value": "Location twist: French Guiana in South America",
+    "tag": "observed"
+   },
+   {
+    "value": "Size comparison to Hungary",
+    "tag": "observed"
+   },
+   {
+    "value": "Final answer: Brazil, 730 km",
+    "tag": "observed"
+   },
+   {
+    "value": "13% longer than Spain border",
+    "tag": "observed"
+   }
+  ],
+  "curiosity_gaps": [
+   {
+    "opened_at_s": 0.1,
+    "closed_at_s": 51.4,
+    "question": "Which country is the longest border with?",
+    "tag": "observed"
+   },
+   {
+    "opened_at_s": 18.3,
+    "closed_at_s": 27.0,
+    "question": "If Spain is not it, where is the longer border?",
+    "tag": "inferred"
+   }
+  ],
+  "evidence_presentation": {
+   "value": "Every claim is drawn on a satellite map: the subject polygon filled red, neighbours labelled, the border highlighted as a glowing yellow line with a green kilometre label. Size is shown by dropping a yellow outline of a known country (Hungary) next to the subject.",
+   "tag": "observed"
+  },
+  "transition_devices": [
+   {
+    "value": "Spoken pivot 'but isn't France's longest border in the world' then 'we have to travel over to an unexpected location'",
+    "tag": "observed"
+   },
+   {
+    "value": "Camera flies across a dark ocean frame between the two map areas",
+    "tag": "observed"
+   }
+  ],
+  "tension_pattern": {
+   "value": "One misdirection (the Spain answer), one correction, then a single reveal. No second twist. Plain-fact register.",
+   "tag": "inferred"
+  },
+  "ending": {
+   "value": "A comparison line (13% longer than Spain), then a spoken sign-off. The last 3.7 s are the sign-off over the held Brazil border frame.",
+   "tag": "observed"
+  },
+  "cta_integration": {
+   "value": "Spoken at the very end: 'Thanks for watching and don't forget to subscribe for more geography videos.' 12 words, 3.7 s.",
+   "tag": "observed"
+  },
+  "narration_voice": {
+   "value": "Single neutral male narrator, fast (about 205 wpm), no on-camera presenter, no music-led pacing audible in the transcript. ASR cannot tell; voice character not confirmed by listening.",
+   "tag": "inferred"
+  }
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "start_s": 0.1,
+   "end_s": 2.4,
+   "function": "hook",
+   "summary": "Direct question: which country does France share its longest border with.",
+   "words": 33,
+   "sentence_count": 2,
+   "devices": [
+    "question hook"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b2",
+   "start_s": 2.4,
+   "end_s": 12.7,
+   "function": "context",
+   "summary": "Promise that the answer will surprise, then the eight neighbours listed while labels pop onto the map.",
+   "words": 38,
+   "sentence_count": 2,
+   "devices": [
+    "surprise promise",
+    "list matched to on-screen labels"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b3",
+   "start_s": 12.9,
+   "end_s": 22.6,
+   "function": "claim",
+   "summary": "Common-sense answer: Spain at 646 km, the longest in Europe, but not the longest in the world.",
+   "words": 32,
+   "sentence_count": 2,
+   "devices": [
+    "misconception then correction",
+    "figure given"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b4",
+   "start_s": 22.9,
+   "end_s": 38.6,
+   "function": "reveal",
+   "summary": "Travel across the ocean to French Guiana: sovereign French territory cut off from the mainland, about as big as Hungary.",
+   "words": 56,
+   "sentence_count": 4,
+   "devices": [
+    "analogy to a known territory (Alaska)",
+    "size comparison to Hungary"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b5",
+   "start_s": 38.9,
+   "end_s": 51.4,
+   "function": "payoff",
+   "summary": "French Guiana gives France borders with Suriname and Brazil. The 730 km Brazil border is the longest anywhere.",
+   "words": 37,
+   "sentence_count": 3,
+   "devices": [
+    "number payoff"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b6",
+   "start_s": 51.7,
+   "end_s": 55.8,
+   "function": "evidence",
+   "summary": "Comparison: 13% longer than the Spain border.",
+   "words": 15,
+   "sentence_count": 1,
+   "devices": [
+    "relative figure"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b7",
+   "start_s": 56.1,
+   "end_s": 59.8,
+   "function": "cta",
+   "summary": "Spoken sign-off: thanks for watching, subscribe for more geography videos.",
+   "words": 12,
+   "sentence_count": 1,
+   "devices": [
+    "spoken subscribe request"
+   ],
+   "tag": "observed"
+  }
+ ]
+}

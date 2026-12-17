@@ -1,0 +1,109 @@
+{
+ "evidence": {
+  "reference_id": "RLS_shorts-thumbnail",
+  "channel": "rival-lines",
+  "format": "shorts",
+  "inspected": [
+   "Public i.ytimg.com thumbnails of all 3 reference Shorts, viewed as one contact montage (one 1280x720, one 640x480 and one 480x360, so the highest resolution was not available for two)",
+   "Compared with the frames of the videos already reviewed"
+  ],
+  "not_inspected": [
+   "Whether the owner chose a custom thumbnail: the public images are checked against each video frame, not confirmed from the channel side.",
+   "Click-through or impression data for any thumbnail (not available).",
+   "Thumbnail image files are kept out of Git; only measurements and descriptions are stored.",
+   "Three images is a very small sample. The two lower-resolution images are 4:3 crops, so their layout boxes are less exact."
+  ],
+  "tools": [
+   "yt-dlp metadata",
+   "curl of public i.ytimg.com images",
+   "ffmpeg montage"
+  ]
+ },
+ "sample": [
+  "RLS_KXo6Q1V9zoI",
+  "RLS_dJ6Zt8FaEPs",
+  "RLS_fkqZyyo0HgM"
+ ],
+ "canvas": {
+  "width": 1280,
+  "height": 720
+ },
+ "layout": {
+  "subject": {
+   "kind": "video frame with real faces",
+   "box": [
+    0.342,
+    0.0,
+    0.316,
+    1.0
+   ],
+   "crop": "Full vertical frame centred; the sides are a blurred, darkened copy of the same frame (4:3 images show the frame at about 29% to 35% of width).",
+   "scale_share_of_frame": 0.316
+  },
+  "background": "Blurred, darkened copy of the vertical frame (the dark tactics board shows through).",
+  "elements": [
+   {
+    "kind": "subject",
+    "box": [
+     0.342,
+     0.0,
+     0.316,
+     0.55
+    ],
+    "note": "Real face of the manager in a top panel: Cruyff close-up (KXo6), Guardiola (dJ6Z, full-frame, above four City fullbacks in sky-blue shirts), a Cruyff chalkboard clip (fkqZ)."
+   },
+   {
+    "kind": "secondary_subject",
+    "box": [
+     0.342,
+     0.5,
+     0.316,
+     0.4
+    ],
+    "note": "Lower panel: a photo of Cruyff and the young player (KXo6) or the four fullbacks (dJ6Z), or the tactics board with red dots (fkqZ)."
+   },
+   {
+    "kind": "text",
+    "box": [
+     0.35,
+     0.82,
+     0.3,
+     0.1
+    ],
+    "note": "Burned-in white outlined all-caps caption ('SO I SAID TO GUARDIOLA', 'HOW PEP USES HIS FULLBACKS', 'THEY ALL PLAY!')."
+   }
+  ],
+  "element_count": 3,
+  "tag": "observed"
+ },
+ "text": {
+  "word_count_range": [
+   3,
+   5
+  ],
+  "placement": "Lower third of the vertical frame",
+  "typeface_style": "Bold white sans-serif caption with dark outline, from the video. In the Pep image it reads as a thumbnail headline because the frame was chosen to carry the title words.",
+  "case": "ALL CAPS",
+  "hierarchy": "Caption is the only text; no separate thumbnail headline layer.",
+  "tag": "observed"
+ },
+ "colour": {
+  "palette_hex": [
+   "#101010",
+   "#3a4aa0",
+   "#6fc3e8",
+   "#c2282d"
+  ],
+  "contrast": "Dark charcoal board with blue and red dots; sky-blue City shirts on the Pep image; skin tones of real faces dominate.",
+  "lighting": "Studio or stage lighting from the source footage",
+  "tag": "inferred"
+ },
+ "mobile_readability": "Inferred: faces and the all-caps caption are the legible parts at feed size; the dots on the board are too small.",
+ "asset_plan": [
+  {
+   "element": "frame from the new video that carries a manager or player face, if licensed footage exists; otherwise a board frame with the caption",
+   "source": "original_render"
+  }
+ ],
+ "faceless_note": "All three reference thumbnails use real faces from third-party footage or press photos. A faceless Rival Lines thumbnail must use a board frame with a caption instead, and so departs from the reference."
+}

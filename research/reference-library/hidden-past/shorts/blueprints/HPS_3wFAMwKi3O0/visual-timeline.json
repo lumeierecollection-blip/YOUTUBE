@@ -1,0 +1,165 @@
+{
+ "evidence": {
+  "reference_id": "HPS_3wFAMwKi3O0",
+  "channel": "hidden-past",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=3wFAMwKi3O0",
+  "inspected": [
+   "Frame contact sheet: 2 s cadence, 220 px wide, whole runtime; shot rows written from these frames",
+   "Shot boundaries cross-checked against PySceneDetect detect-content cut times where it found any",
+   "ASR transcript for the narration fragment of each shot"
+  ],
+  "not_inspected": [
+   "Camera motion inside shots at sub-2 s resolution; the motion field records only what the sampled frames show.",
+   "Sound effects and music: audio was not listened to.",
+   "Shot purpose and narration fit are analyst inference even where shows is observed.",
+   "Frame width 200-220 px: small text, faces and labels could be misread. Times carry about +/-1 s uncertainty (+/-2 s where tag is inferred).",
+   "Shot rows in continuous animation are phases (a camera move or a state of one animation), not hard-cut shots."
+  ],
+  "tools": [
+   "ffmpeg contact sheets",
+   "PySceneDetect detect-content",
+   "ASR transcript"
+  ]
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "start_s": 0.0,
+   "end_s": 5.9,
+   "duration_s": 5.9,
+   "type": "map",
+   "shows": "Satellite view of North America. A thin yellow line draws along the US-Canada border; CANADA and USA labels appear.",
+   "purpose": "Set up the belief that Canada sits wholly north of the US.",
+   "narration": "Most Americans and Canadians think of Canada as being fully north of the United States",
+   "transition_in": "none",
+   "tag": "observed",
+   "overlay_text": "Captions 'Americans' 'fully north' 'totally'. 'REAL LIFE LORE' logo bug, top left, on every frame.",
+   "motion": "slow drift, border line draws on",
+   "equivalent_needed": "Rights-cleared satellite or terrain basemap (for example NASA Blue Marble or Natural Earth raster) with vector borders and labels drawn on it by the new video. Continent-scale view with the two country labels."
+  },
+  {
+   "id": "s2",
+   "start_s": 5.9,
+   "end_s": 11.0,
+   "duration_s": 5.1,
+   "type": "map",
+   "shows": "Red banner '49TH PARALLEL' lies along the straight part of the border.",
+   "purpose": "Define the line the whole video uses.",
+   "narration": "This is the 49th parallel",
+   "transition_in": "none",
+   "tag": "observed",
+   "overlay_text": "Captions 'the 49th' 'that forms' 'border.'",
+   "equivalent_needed": "Straight parallel line drawn as a labelled banner on the same basemap."
+  },
+  {
+   "id": "s3",
+   "start_s": 11.0,
+   "end_s": 17.3,
+   "duration_s": 6.3,
+   "type": "map",
+   "shows": "Camera tilts back; a red triangle-like region south of the line over the eastern provinces fills in.",
+   "purpose": "Show the first population share (70%).",
+   "narration": "about 70% of Canadians live south of this line",
+   "transition_in": "none",
+   "tag": "observed",
+   "overlay_text": "Captions 'live south' 'country,' 'further,'.",
+   "motion": "camera tilt",
+   "equivalent_needed": "Filled region drawn on the basemap that corresponds to the quoted figure."
+  },
+  {
+   "id": "s4",
+   "start_s": 17.3,
+   "end_s": 26.9,
+   "duration_s": 9.6,
+   "type": "map",
+   "shows": "A smaller red region south of a second dotted line; a blue box over the state of Washington appears near the end.",
+   "purpose": "Second, tighter share (50%) and the Washington reference.",
+   "narration": "about 50% almost live south of this line... south of the US state of Washington",
+   "transition_in": "none",
+   "tag": "observed",
+   "overlay_text": "Captions 'all' 'even tinier' 'which means' 'south of' \"Canada's\".",
+   "equivalent_needed": "Second, narrower filled region and an outlined reference state."
+  },
+  {
+   "id": "s5",
+   "start_s": 27.0,
+   "end_s": 31.5,
+   "duration_s": 4.5,
+   "type": "map",
+   "shows": "Zoom into Lake Erie; a red pin and label MIDDLE ISLAND LAKE ERIE mark Canada's southernmost point.",
+   "purpose": "Name the exact place.",
+   "narration": "Canada's southernmost geographic point on Middle Island in Lake Erie",
+   "transition_in": "zoom",
+   "tag": "observed",
+   "overlay_text": "Captions 'on Middle' 'far south'.",
+   "motion": "zoom in",
+   "equivalent_needed": "Zoom to a named place with a pin and a text label."
+  },
+  {
+   "id": "s6",
+   "start_s": 31.5,
+   "end_s": 36.0,
+   "duration_s": 4.5,
+   "type": "map",
+   "shows": "View shifts to the US west coast: a red parallel line cuts across, California is filled blue to show a sliver of it lies south of the line.",
+   "purpose": "Compare with California.",
+   "narration": "further north than a sliver of California",
+   "transition_in": "zoom",
+   "tag": "observed",
+   "overlay_text": "Captions 'sliver of' \"and it's\".",
+   "motion": "pan to west coast",
+   "equivalent_needed": "Reference region filled and overlaid with the same parallel line."
+  },
+  {
+   "id": "s7",
+   "start_s": 36.0,
+   "end_s": 45.0,
+   "duration_s": 9.0,
+   "type": "map",
+   "shows": "Green strip across the US marks the 16 states that lie mostly north of that latitude; the Canadian region sits above it.",
+   "purpose": "Scale of the comparison across 16 states.",
+   "narration": "further south than the majority of 16 entire US states, Massachusetts to Oregon... more Americans north of Canada's southernmost point",
+   "transition_in": "none",
+   "tag": "observed",
+   "overlay_text": "Captions 'of 16' 'Massachusetts' 'a result,' 'north of' 'Canadians'.",
+   "equivalent_needed": "Multiple regions shaded in one colour to show a set (here, 16 states)."
+  },
+  {
+   "id": "s8",
+   "start_s": 45.0,
+   "end_s": 46.5,
+   "duration_s": 1.5,
+   "type": "map",
+   "shows": "Dense satellite frame of Detroit and Windsor with a yellow border line.",
+   "purpose": "Jump to the local punchline.",
+   "narration": "the US city of Detroit",
+   "transition_in": "zoom",
+   "tag": "observed",
+   "overlay_text": "Caption 'noticed'.",
+   "motion": "fast zoom in",
+   "equivalent_needed": "Zoom to a local satellite crop with a border line."
+  },
+  {
+   "id": "s9",
+   "start_s": 46.5,
+   "end_s": 58.49,
+   "duration_s": 11.99,
+   "type": "map",
+   "shows": "Detroit shaped in gold with DETROIT label on a blue map; red area labelled CANADA to the south; a yellow arrow points south from Detroit into Canada. Held to the end.",
+   "purpose": "Make the paradox visible: south from the US is Canada.",
+   "narration": "the only American city where when you travel south you end up in Canada... subscribe for more geography videos",
+   "transition_in": "none",
+   "tag": "observed",
+   "overlay_text": "Captions 'which is' 'south,' 'the other' 'watching,' 'videos.'",
+   "motion": "arrow animates",
+   "equivalent_needed": "A flat-colour schematic of the local geography plus a single arrow, not a photograph."
+  }
+ ],
+ "coverage": {
+  "shots_total": 9,
+  "shots_inspected_by_frame": 9,
+  "share_of_runtime_inspected": 0.999,
+  "share_of_runtime_tagged_observed": 0.999
+ }
+}

@@ -1,0 +1,118 @@
+{
+ "evidence": {
+  "reference_id": "RLS_shorts-packaging",
+  "channel": "rival-lines",
+  "format": "shorts",
+  "inspected": [
+   "Public titles, descriptions, tags and categories of the 3 reference Shorts from yt-dlp metadata fetched 2026-12-17",
+   "Public view counts and like counts from the same fetch (stored on each title sample, dated)"
+  ],
+  "not_inspected": [
+   "Click-through, impressions and retention data are not available; view and like counts are one-time public snapshots, not analytics.",
+   "Titles of these channels' other videos were not sampled; a handful of titles cannot establish a channel-wide pattern, so all patterns are tagged inferred.",
+   "All three references are from Football Made Simple, another channel, used as structure references; they are not Rival Lines' own titles.",
+   "Three titles is a very small sample.",
+   "Pinned comments, end screens and playlists were not inspected."
+  ],
+  "tools": [
+   "yt-dlp metadata",
+   "curl of public i.ytimg.com images"
+  ]
+ },
+ "titles": {
+  "samples": [
+   {
+    "video_id": "RLS_KXo6Q1V9zoI",
+    "title": "🧠 How Cruyff Fixed Guardiola",
+    "chars": 28,
+    "words": 5,
+    "public_views_on_2026-12-17": 660393,
+    "public_likes_on_2026-12-17": 21457,
+    "upload_date": "20241001",
+    "channel_name": "Football Made Simple"
+   },
+   {
+    "video_id": "RLS_dJ6Zt8FaEPs",
+    "title": "🧠 Guardiola's Fullback Evolution",
+    "chars": 32,
+    "words": 4,
+    "public_views_on_2026-12-17": 1750586,
+    "public_likes_on_2026-12-17": 92042,
+    "upload_date": "20240813",
+    "channel_name": "Football Made Simple"
+   },
+   {
+    "video_id": "RLS_fkqZyyo0HgM",
+    "title": "😠Why Cruyff Hated the 4-2-3-1",
+    "chars": 29,
+    "words": 5,
+    "public_views_on_2026-12-17": 886216,
+    "public_likes_on_2026-12-17": 18360,
+    "upload_date": "20241026",
+    "channel_name": "Football Made Simple"
+   }
+  ],
+  "length_chars": {
+   "mean": 29.7,
+   "min": 28,
+   "max": 32
+  },
+  "formulas": [
+   {
+    "pattern": "{emoji} How {legendary figure} Fixed {named player}",
+    "example_ids": [
+     "RLS_KXo6Q1V9zoI"
+    ],
+    "tag": "inferred"
+   },
+   {
+    "pattern": "{emoji} {Manager}'s {role} Evolution",
+    "example_ids": [
+     "RLS_dJ6Zt8FaEPs"
+    ],
+    "tag": "inferred"
+   },
+   {
+    "pattern": "{emoji}Why {legend} Hated the {formation}",
+    "example_ids": [
+     "RLS_fkqZyyo0HgM"
+    ],
+    "tag": "inferred"
+   }
+  ],
+  "features": {
+   "uses_question": false,
+   "uses_number": true,
+   "capitalisation": "Title Case in all three. One title contains a formation number ('4-2-3-1'). Each title begins with an emoji, two with a space after it and one without.",
+   "emotional_register": "Curiosity with a tactical flavour: 'Fixed', 'Evolution', 'Hated'. A named football figure plus a tactical concept, with no hype words."
+  }
+ },
+ "description": {
+  "structure": "Two of three descriptions only repeat the title. The third ('Why Cruyff Hated the 4-2-3-1') carries a software affiliate link with a discount code and the channel's social links.",
+  "length_chars": 97,
+  "links": "One affiliate discount link for analysis software and two social profile links, all in one of three descriptions. They belong to the other channel; do not copy.",
+  "chapters": false,
+  "hashtags": [],
+  "tag": "observed",
+  "length_chars_note": "Mean of [28, 32, 232]; ranges from the shortest to the longest sampled description."
+ },
+ "tags_keywords": [
+  "tactical analysis",
+  "Tifo",
+  "tactical",
+  "analysis"
+ ],
+ "topic_selection": {
+  "framing": {
+   "value": "A famous manager and a single tactical idea: how one legend fixed one player, how a manager used one role over time, why a legend disliked a formation. Always a named person plus a position or formation.",
+   "tag": "inferred"
+  },
+  "recurring_subject_types": [
+   "legendary manager",
+   "tactical role or position",
+   "formation",
+   "named player"
+  ]
+ },
+ "tags_keywords_note": "Only one of three references carries tags, and the tag 'Tifo' names a different football-analysis channel; it is not a reliable pattern."
+}

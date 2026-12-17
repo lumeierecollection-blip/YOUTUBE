@@ -1,0 +1,148 @@
+{
+ "evidence": {
+  "reference_id": "HPS_lTdMJiGyOQA",
+  "channel": "hidden-past",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=lTdMJiGyOQA",
+  "inspected": [
+   "Frame contact sheet: 2 s cadence, 220 px wide, whole runtime; shot rows written from these frames",
+   "Shot boundaries cross-checked against PySceneDetect detect-content cut times where it found any",
+   "ASR transcript for the narration fragment of each shot"
+  ],
+  "not_inspected": [
+   "Camera motion inside shots at sub-2 s resolution; the motion field records only what the sampled frames show.",
+   "Sound effects and music: audio was not listened to.",
+   "Shot purpose and narration fit are analyst inference even where shows is observed.",
+   "Frame width 200-220 px: small text, faces and labels could be misread. Times carry about +/-1 s uncertainty (+/-2 s where tag is inferred).",
+   "Shot rows in continuous animation are phases (a camera move or a state of one animation), not hard-cut shots."
+  ],
+  "tools": [
+   "ffmpeg contact sheets",
+   "PySceneDetect detect-content",
+   "ASR transcript"
+  ]
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "start_s": 0.0,
+   "end_s": 5.6,
+   "duration_s": 5.6,
+   "type": "map",
+   "shows": "Letterboxed square map crop (black bars above and below with thin orange rules) of a satellite view of southwest Germany; the lake traced in cyan outline.",
+   "purpose": "Locate the subject.",
+   "narration": "Here in the far southwest of Germany lies Lake Constance",
+   "transition_in": "none",
+   "tag": "observed",
+   "overlay_text": "Captions 'southwest of' 'Lake Constance,'. 'REAL LIFE LORE' logo bug, top left, on every frame. Lake label LAKE CONSTANCE.",
+   "equivalent_needed": "Rights-cleared satellite or terrain basemap (for example NASA Blue Marble or Natural Earth raster) with vector borders and labels drawn on it by the new video. Same letterboxed treatment if the look is to be matched."
+  },
+  {
+   "id": "s2",
+   "start_s": 5.6,
+   "end_s": 10.4,
+   "duration_s": 4.8,
+   "type": "map",
+   "shows": "Same crop with GERMANY, SWITZERLAND and a partial AUSTRIA label appearing as the three countries are named; slow pan.",
+   "purpose": "Name the three countries.",
+   "narration": "the borders of Germany, Austria and Switzerland all converge",
+   "transition_in": "none",
+   "tag": "observed",
+   "overlay_text": "Captions 'the borders' 'and Switzerland' 'Now, weirdly,'.",
+   "motion": "slow pan right",
+   "equivalent_needed": "Country labels that pop in on the named countries."
+  },
+  {
+   "id": "s3",
+   "start_s": 10.4,
+   "end_s": 16.6,
+   "duration_s": 6.2,
+   "type": "map",
+   "shows": "Map pans so the white border lines run up to the shoreline and stop; labels SWITZERLAND and GERMANY.",
+   "purpose": "Visualise 'borders end at the lake'.",
+   "narration": "the borders of all three immediately end the moment they reach the lake's shoreline",
+   "transition_in": "none",
+   "tag": "observed",
+   "overlay_text": "Captions 'Maps,' 'of all three' 'the moment'.",
+   "motion": "pan",
+   "equivalent_needed": "Border polylines clipped at the water edge."
+  },
+  {
+   "id": "s4",
+   "start_s": 16.8,
+   "end_s": 28.9,
+   "duration_s": 12.1,
+   "type": "map",
+   "shows": "Whole lake region visible with GERMANY, AUSTRIA, SWITZERLAND labels; the lake is outlined, then fills cyan from left to right as 'jointly co-owned' is spoken.",
+   "purpose": "Show Austria's position as a filled lake.",
+   "narration": "Austria's legal position is that the entire lake is jointly co-owned by all three",
+   "transition_in": "none",
+   "tag": "observed",
+   "overlay_text": "Captions 'Because' 'is the subject' \"Austria's\" 'the entire lake' 'co-owned' 'by all three'.",
+   "motion": "fill animation across about 4 s",
+   "equivalent_needed": "Region fill animated across the water body."
+  },
+  {
+   "id": "s5",
+   "start_s": 28.9,
+   "end_s": 35.0,
+   "duration_s": 6.1,
+   "type": "map",
+   "shows": "Cyan lake held; a Swiss flag chip and a red 'SWISS BORDER CLAIM' line begin to appear.",
+   "purpose": "Switch to Switzerland's view.",
+   "narration": "Switzerland however doesn't agree... Austria controls the smallest amount of coastline",
+   "transition_in": "none",
+   "tag": "observed",
+   "overlay_text": "Captions 'Switzerland,' 'owing to' 'the smallest' 'on the lake,'.",
+   "equivalent_needed": "A second coloured line for each competing claim."
+  },
+  {
+   "id": "s6",
+   "start_s": 35.0,
+   "end_s": 47.8,
+   "duration_s": 12.8,
+   "type": "map",
+   "shows": "Red line with a white cross badge runs down the middle of the cyan lake; labels GERMANY, SWITZERLAND, AUSTRIA.",
+   "purpose": "Show the centre-line claim.",
+   "narration": "the international borders between all three countries run down the center line of the lake",
+   "transition_in": "none",
+   "tag": "observed",
+   "overlay_text": "Captions 'instead that' 'countries here' 'of the lake' 'controlling' 'limited to only' 'immediate'.",
+   "equivalent_needed": "Claim line labelled with the claimant."
+  },
+  {
+   "id": "s7",
+   "start_s": 47.8,
+   "end_s": 56.9,
+   "duration_s": 9.1,
+   "type": "photo",
+   "shows": "Real photograph of the misty lake with distant Alps, posts in the water. Logo bug stays.",
+   "purpose": "Cutaway while Germany's neutral stance is spoken.",
+   "narration": "Germany maintains no official legal opinion... takes a deliberately neutral stance",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Captions 'Germany' 'on the borders' 'a deliberately' 'differing'.",
+   "equivalent_needed": "A rights-cleared photograph of the place (for example Wikimedia Commons, with licence record)."
+  },
+  {
+   "id": "s8",
+   "start_s": 57.0,
+   "end_s": 59.95,
+   "duration_s": 2.95,
+   "type": "title_card",
+   "shows": "End card: 'WATCH THE FULL VIDEO' above a thumbnail of the long video 'ALL OF EUROPE'S TERRITORIAL DISPUTES' with the long video's title below, over a blurred fog background.",
+   "purpose": "Funnel to the long video.",
+   "narration": "(no narration)",
+   "transition_in": "dissolve",
+   "tag": "inferred",
+   "overlay_text": "Text 'WATCH THE FULL VIDEO' and 'REAL LIFE LORE - WHY ALL OF EUROPE'S 41 TERRITORIAL DISPUTES EXIST TODAY'.",
+   "equivalent_needed": "End card pointing at the channel own long video."
+  }
+ ],
+ "coverage": {
+  "shots_total": 8,
+  "shots_inspected_by_frame": 8,
+  "share_of_runtime_inspected": 0.995,
+  "share_of_runtime_tagged_observed": 0.946
+ }
+}

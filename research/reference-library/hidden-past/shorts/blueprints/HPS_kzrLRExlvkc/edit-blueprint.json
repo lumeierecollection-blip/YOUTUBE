@@ -1,0 +1,138 @@
+{
+ "evidence": {
+  "reference_id": "HPS_kzrLRExlvkc",
+  "channel": "hidden-past",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=kzrLRExlvkc",
+  "inspected": [
+   "Hard cuts from PySceneDetect detect-content over the whole clip",
+   "Frame contact sheet: 2 s cadence 220 px sheet plus one mid-shot frame per detected shot (19 frames, 200 px), for holds, text style, overlays and motion",
+   "Integrated loudness from ffmpeg ebur128 (-18.7 LUFS)"
+  ],
+  "not_inspected": [
+   "Dissolves, wipes and in-shot changes (detector blind spot) unless a frame showed them.",
+   "Music and sound effects were not listened to.",
+   "Motion and zoom inside shots at sub-2 s resolution.",
+   "Per-word text animation timing (needs frame stepping)."
+  ],
+  "tools": [
+   "PySceneDetect detect-content",
+   "ffmpeg ebur128",
+   "ffmpeg contact sheets"
+  ]
+ },
+ "detector": "PySceneDetect detect-content (default threshold)",
+ "duration_s": 42.77,
+ "cut_times_s": [
+  1.8,
+  4.7,
+  6.3,
+  7.633,
+  8.867,
+  11.167,
+  13.167,
+  15.767,
+  18.2,
+  23.067,
+  26.167,
+  30.133,
+  31.567,
+  34.1,
+  36.367,
+  37.0,
+  39.067,
+  40.533
+ ],
+ "shot_length_s": {
+  "mean": 2.251,
+  "median": 2.234,
+  "p10": 1.313,
+  "p90": 3.273,
+  "min": 0.633,
+  "max": 4.867
+ },
+ "cuts_per_minute": 25.25,
+ "first_cut_s": 1.8,
+ "narration_visual_sync": {
+  "cut_near_speech_boundary_share": 0.167,
+  "tag": "observed"
+ },
+ "sections": [
+  {
+   "start_s": 0.0,
+   "end_s": 10.0,
+   "mean_shot_s": 1.86,
+   "label": "fast"
+  },
+  {
+   "start_s": 10.0,
+   "end_s": 20.0,
+   "mean_shot_s": 2.98,
+   "label": "medium"
+  },
+  {
+   "start_s": 20.0,
+   "end_s": 30.0,
+   "mean_shot_s": 3.53,
+   "label": "medium"
+  },
+  {
+   "start_s": 30.0,
+   "end_s": 40.0,
+   "mean_shot_s": 1.73,
+   "label": "fast"
+  },
+  {
+   "start_s": 40.0,
+   "end_s": 42.8,
+   "mean_shot_s": 2.23,
+   "label": "medium"
+  }
+ ],
+ "audio": {
+  "voice_ratio": 0.983,
+  "music_present": false,
+  "music_notes": {
+   "value": "Music presence NOT MEASURED. Not confirmed by listening.",
+   "tag": "inferred"
+  },
+  "loudness_lufs": -18.7,
+  "mix": {
+   "value": "Voice only in the transcript. Music and sound effects NOT confirmed (audio not listened to).",
+   "tag": "observed"
+  }
+ },
+ "frame_reviewed_shots": {
+  "count": 19,
+  "shot_length_s": {
+   "mean": 2.251,
+   "median": 2.27,
+   "p10": 1.3,
+   "p90": 3.26,
+   "min": 0.6,
+   "max": 4.9
+  },
+  "cuts_per_minute": 25.25,
+  "note": "From the visual-timeline rows. Continuous map or board animation phases are counted as shots here. Use this, not the detector figures, when the detector note says it is invalid.",
+  "tag": "observed"
+ },
+ "shot_length_validity": {
+  "value": "detector figures are a lower bound on shot count",
+  "reason": "Cuts agree with frames.",
+  "tag": "observed"
+ },
+ "holds": [],
+ "transitions": {
+  "dominant": "hard cut",
+  "notes": "18 hard cuts from PySceneDetect. About 0.17 of cuts fall within 0.25 s of an ASR line boundary, so cuts follow the picture idea more than the sentence rhythm.",
+  "tag": "observed"
+ },
+ "text_animation": {
+  "value": "No burned-in subtitles in the frames sampled. Words appear only inside the cartoon world: handheld signs ('Love me', 'Loser', 'Enjoy'), chalkboards ('The reason why', 'Exile him', 'As such'), a street sign and big '???' on screen.",
+  "tag": "observed"
+ },
+ "motion_graphics": {
+  "value": "Flat vector characters and maps, hand-drawn arrows that draw on, flag shapes. No camera motion seen at 2 s sampling.",
+  "tag": "observed"
+ }
+}

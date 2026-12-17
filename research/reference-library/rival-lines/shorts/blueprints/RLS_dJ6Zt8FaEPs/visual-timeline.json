@@ -1,0 +1,171 @@
+{
+ "evidence": {
+  "reference_id": "RLS_dJ6Zt8FaEPs",
+  "channel": "rival-lines",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=dJ6Zt8FaEPs",
+  "inspected": [
+   "Frame contact sheet: 2 s cadence, 220 px wide, whole runtime; shot rows written from these frames",
+   "Shot boundaries cross-checked against PySceneDetect detect-content cut times where it found any",
+   "ASR transcript for the narration fragment of each shot"
+  ],
+  "not_inspected": [
+   "Camera motion inside shots at sub-2 s resolution; the motion field records only what the sampled frames show.",
+   "Sound effects and music: audio was not listened to.",
+   "Shot purpose and narration fit are analyst inference even where shows is observed.",
+   "Frame width 200-220 px: small text, faces and labels could be misread. Times carry about +/-1 s uncertainty (+/-2 s where tag is inferred).",
+   "Shot rows in continuous animation are phases (a camera move or a state of one animation), not hard-cut shots."
+  ],
+  "tools": [
+   "ffmpeg contact sheets",
+   "PySceneDetect detect-content",
+   "ASR transcript"
+  ]
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "start_s": 0.0,
+   "end_s": 1.8,
+   "duration_s": 1.8,
+   "type": "live",
+   "shows": "Full-frame live clip of Pep Guardiola on the touchline, arms wide and smiling.",
+   "purpose": "Face of the subject for the thesis line.",
+   "narration": "Pep uses his fullbacks in a lot of weird ways",
+   "transition_in": "none",
+   "tag": "inferred",
+   "overlay_text": "Caption 'HIS FULLBACKS IN A' (shown mid-sentence).",
+   "equivalent_needed": "A faceless equivalent is a board only; a real face needs licensed footage."
+  },
+  {
+   "id": "s2",
+   "start_s": 1.8,
+   "end_s": 6.0,
+   "duration_s": 4.2,
+   "type": "diagram",
+   "shows": "Dark board; purple-and-red Barcelona dots, FB markers, a ball on the left; label 'Alves' with an arrow as the player flies forward.",
+   "purpose": "Barcelona traditional fullbacks.",
+   "narration": "he used them more traditionally with Alves flying forwards",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Captions 'HE USED THEM' 'FLYING FORWARDS'. Label 'Alves'.",
+   "motion": "dots move; arrow"
+  },
+  {
+   "id": "s3",
+   "start_s": 6.0,
+   "end_s": 13.4,
+   "duration_s": 7.4,
+   "type": "diagram",
+   "shows": "Board with red and yellow dots (Bayern vs opponents), FB markers, then labels 'Lahm' and 'Alaba' with arrows as the fullbacks tuck inside.",
+   "purpose": "Bayern inversion.",
+   "narration": "In Germany he found a league... he began to invert both Lahm and Alaba",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Captions 'HE FOUND A LEAGUE' 'SO TO GIVE' 'HE BEGAN TO INVERT' 'ON THE BALL'. Labels 'Lahm', 'Alaba'.",
+   "motion": "dots slide inwards"
+  },
+  {
+   "id": "s4",
+   "start_s": 13.4,
+   "end_s": 19.5,
+   "duration_s": 6.1,
+   "type": "diagram",
+   "shows": "Board switches to cyan City dots; labels 'Zabaleta' and 'Clichy' with arrows to wide FBs; Lahm and Alaba shown again in red as the inverting example.",
+   "purpose": "Ageing City fullbacks who could not run the wings.",
+   "narration": "ageing fullbacks who couldn't do the ups and downs required on the wings",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Captions 'WHO COULDN'T DO' 'SO THEY ALSO' 'NOWHERE NEAR' 'A BUNCH OF'. Labels 'Zabaleta', 'Clichy', 'Lahm', 'Alaba'."
+  },
+  {
+   "id": "s5",
+   "start_s": 19.5,
+   "end_s": 22.0,
+   "duration_s": 2.5,
+   "type": "photo",
+   "shows": "Cut-out photo of four fullbacks in City shirts lower on the board.",
+   "purpose": "Show the new signings.",
+   "narration": "Pep bought a bunch of new fullbacks but Zinchenko was more of a midfielder",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Caption 'OF A MIDFIELDER'.",
+   "equivalent_needed": "Licensed player photos, or no photo (faceless board)."
+  },
+  {
+   "id": "s6",
+   "start_s": 22.0,
+   "end_s": 32.0,
+   "duration_s": 10.0,
+   "type": "diagram",
+   "shows": "Board with two head cut-outs (Walker, Zinchenko inferred from narration) and arrows dropping onto FB dots; a '2-3' build-up shape, then high-press, then counter-attack arrows and a 3-2 shape.",
+   "purpose": "Show the new shapes.",
+   "narration": "Walker and Zinchenko inverted in a 2-3... switched to a 3-2",
+   "transition_in": "none",
+   "tag": "observed",
+   "overlay_text": "Captions 'WIDE ANYWAY.' 'A 2-3' 'IN HIGH PRESSURE' 'COUNTER-ATTACKING' 'SWITCHED TO A 3-2' 'COUNTER-ATTACK'.",
+   "motion": "arrows draw; dots reshape"
+  },
+  {
+   "id": "s7",
+   "start_s": 32.0,
+   "end_s": 36.0,
+   "duration_s": 4.0,
+   "type": "diagram",
+   "shows": "Board with a motion-blurred person cut-out (Zinchenko leaving, inferred) sliding over the dots; ringed FB tag.",
+   "purpose": "Zinchenko's departure.",
+   "narration": "then Zinchenko left",
+   "transition_in": "cut",
+   "tag": "inferred",
+   "overlay_text": "Captions 'THEN, ALLOWING' 'TO SPEND MORE TIME' 'THEN ZINCHENKO LEFT'."
+  },
+  {
+   "id": "s8",
+   "start_s": 36.0,
+   "end_s": 46.0,
+   "duration_s": 10.0,
+   "type": "diagram",
+   "shows": "Cyan board with a label 'Ake' and an arrow to the left back; both FBs tuck in as additional defenders beside the pivot.",
+   "purpose": "Ake and the tucked-in fullbacks.",
+   "narration": "Ake moved into left back and he wasn't inverting... both his fullbacks tuck in",
+   "transition_in": "none",
+   "tag": "observed",
+   "overlay_text": "Captions 'AND HE WASN'T' \"PEP'S PROBLEMS\" 'BOTH OF'. Label 'Ake'.",
+   "motion": "dots shift inside"
+  },
+  {
+   "id": "s9",
+   "start_s": 46.0,
+   "end_s": 55.0,
+   "duration_s": 9.0,
+   "type": "diagram",
+   "shows": "Red opponent dots appear in a compact block through the centre; a white ellipse ringed around the centre pair; cyan centre-back moves wide.",
+   "purpose": "Teams defend the centre, so Pep reverses.",
+   "narration": "teams started to defend the center and Pep changed again",
+   "transition_in": "none",
+   "tag": "observed",
+   "overlay_text": "Captions 'TEAMS STARTED' 'CHANGED AGAIN.' 'A CENTER BACK'.",
+   "motion": "opponent dots arrive; ellipse"
+  },
+  {
+   "id": "s10",
+   "start_s": 55.0,
+   "end_s": 60.05,
+   "duration_s": 5.05,
+   "type": "diagram",
+   "shows": "Final board: fullbacks wide again, regular back four; opponents in red along the bottom.",
+   "purpose": "Full-circle ending.",
+   "narration": "back to being fullbacks and they started pushing up the pitch like regular fullbacks",
+   "transition_in": "none",
+   "tag": "observed",
+   "overlay_text": "Captions 'TO BEING FULL BACKS,' 'LIKE REGULAR'.",
+   "motion": "dots slide wide"
+  }
+ ],
+ "coverage": {
+  "shots_total": 10,
+  "shots_inspected_by_frame": 10,
+  "share_of_runtime_inspected": 1.0,
+  "share_of_runtime_tagged_observed": 0.904
+ }
+}

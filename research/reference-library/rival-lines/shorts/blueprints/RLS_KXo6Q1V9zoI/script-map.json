@@ -1,0 +1,193 @@
+{
+ "evidence": {
+  "reference_id": "RLS_KXo6Q1V9zoI",
+  "channel": "rival-lines",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=KXo6Q1V9zoI",
+  "inspected": [
+   "Full ASR transcript with line timings (13 lines, sensevoice-small-int8 (sherpa-onnx))",
+   "Frame contact sheet: 2 s cadence 220 px sheet plus one mid-shot frame per detected shot (7 frames, 200 px); all frames viewed",
+   "Public title, description and tags via yt-dlp metadata on 2026-12-17"
+  ],
+  "not_inspected": [
+   "Audio was not listened to; script judgements come from ASR text (SenseVoice small) and frames.",
+   "sentence_count on each beat is the number of ASR lines that start in the beat, not grammatical sentences (ASR lines can run on).",
+   "ASR text can contain recognition errors (names and numbers especially); no human transcript was available.",
+   "Beat function labels, hook type, tension pattern and narration voice are analyst inference from the transcript, tagged per item.",
+   "All speech is archival interview audio from the named subject in an accent; ASR names are garbled (for example Guardiola), so use the on-screen captions for exact wording."
+  ],
+  "tools": [
+   "sensevoice-small-int8 (sherpa-onnx)",
+   "frame contact sheets (ffmpeg)",
+   "yt-dlp metadata"
+  ]
+ },
+ "measured": {
+  "duration_s": 42.03,
+  "words": 143,
+  "words_per_minute": 225.7,
+  "sentences": 15,
+  "sentence_len_words": {
+   "mean": 9.53,
+   "median": 7,
+   "p90": 16.6,
+   "max": 18
+  },
+  "first_speech_s": 0.29,
+  "questions": 0,
+  "question_times_s": [],
+  "numbers_spoken": 0,
+  "quotes_marked": 0,
+  "pause_gaps_over_0_6s": 2,
+  "words_in_first_30s": 104,
+  "hook_text_first_sentence": "Theic technique was a great player, great physician, but he was his imposition that he had to defend.",
+  "asr_line_len_s": {
+   "mean": 2.92,
+   "max": 5.97
+  },
+  "sentence_stats_reliable": true,
+  "beats_labelled": 5
+ },
+ "formula": {
+  "hook_type": {
+   "value": "Authority voice-over: the Short opens straight into Cruyff's own interview audio about Guardiola, with the two names on screen in a split-screen. No narrator line frames it.",
+   "tag": "observed"
+  },
+  "opening_structure": {
+   "value": "Split-screen of the interview (top) and a crowned Guardiola photo (bottom) while the interview audio runs. The first ASR line runs on; opening is a quote, not a statement from the channel.",
+   "tag": "observed"
+  },
+  "reveal_order": [
+   {
+    "value": "Guardiola was great but out of position",
+    "tag": "observed"
+   },
+   {
+    "value": "Can you defend against Romario?",
+    "tag": "observed"
+   },
+   {
+    "value": "Defending the big space versus the small space",
+    "tag": "observed"
+   },
+   {
+    "value": "Size and metres decide",
+    "tag": "observed"
+   },
+   {
+    "value": "Offensive talent plus the duty to defend",
+    "tag": "observed"
+   },
+   {
+    "value": "Tell two midfielders where to stand",
+    "tag": "observed"
+   }
+  ],
+  "curiosity_gaps": [
+   {
+    "opened_at_s": 0.3,
+    "closed_at_s": 41.6,
+    "question": "What was Cruyff's fix for Guardiola?",
+    "tag": "inferred"
+   }
+  ],
+  "evidence_presentation": {
+   "value": "A dark tactics board with blue dots (opposition) and red dots (players discussed), a DM marker, arrows and one label (Romario). Archival stills and interview video of Cruyff and Guardiola appear in split-screen above the board. No match footage.",
+   "tag": "observed"
+  },
+  "transition_devices": [
+   {
+    "value": "Board animation is re-staged to the beat of each sentence (red dots appear, arrows, ellipse)",
+    "tag": "observed"
+   },
+   {
+    "value": "Hard cuts between full-board, split-screen and archival photo",
+    "tag": "observed"
+   }
+  ],
+  "tension_pattern": {
+   "value": "Question then demonstration then instruction. No rest beat. The tone is explanatory, not accusatory.",
+   "tag": "inferred"
+  },
+  "ending": {
+   "value": "The last line is Cruyff's instruction ('one here, one there ... best defenders') over the board with the 'come back' note. No sign-off.",
+   "tag": "observed"
+  },
+  "cta_integration": {
+   "value": "None in the transcript or frames.",
+   "tag": "observed"
+  },
+  "narration_voice": {
+   "value": "The only voice heard in the ASR is Cruyff's (archival interview, first person). There is no separate narrator. Accented speech lowers ASR accuracy ('Quariola', 'Theic technique'), so quoted words are unreliable.",
+   "tag": "observed"
+  }
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "start_s": 0.3,
+   "end_s": 6.3,
+   "function": "hook",
+   "summary": "Cruyff on Guardiola: a great player in the wrong position, who had to defend, playing in front of the defence.",
+   "words": 25,
+   "sentence_count": 1,
+   "devices": [
+    "archival interview voice",
+    "subject named in first line"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b2",
+   "start_s": 6.8,
+   "end_s": 13.0,
+   "function": "claim",
+   "summary": "Cruyff asks Guardiola if he can defend against the likes of Romario and says he is not a defender either.",
+   "words": 22,
+   "sentence_count": 2,
+   "devices": [
+    "reported dialogue"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b3",
+   "start_s": 13.6,
+   "end_s": 26.2,
+   "function": "evidence",
+   "summary": "Defending against all the blue players he is a very bad defender; defending this small space he is the best defender. It is about size and metres.",
+   "words": 43,
+   "sentence_count": 3,
+   "devices": [
+    "two-case contrast on the board"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b4",
+   "start_s": 26.5,
+   "end_s": 34.3,
+   "function": "turn",
+   "summary": "He tells Guardiola: offensively you are better than anybody, but without the ball you have to defend.",
+   "words": 29,
+   "sentence_count": 5,
+   "devices": [
+    "direct quote of his own words"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b5",
+   "start_s": 34.3,
+   "end_s": 42.0,
+   "function": "payoff",
+   "summary": "The job is to get the two other midfielders one here, one there, and defend the space.",
+   "words": 28,
+   "sentence_count": 3,
+   "devices": [
+    "instruction repeated"
+   ],
+   "tag": "inferred"
+  }
+ ]
+}

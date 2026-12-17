@@ -1,0 +1,118 @@
+{
+ "evidence": {
+  "reference_id": "RLS_dJ6Zt8FaEPs",
+  "channel": "rival-lines",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=dJ6Zt8FaEPs",
+  "inspected": [
+   "Hard cuts from PySceneDetect detect-content over the whole clip",
+   "Frame contact sheet: 2 s cadence, 220 px wide, whole runtime, for holds, text style, overlays and motion",
+   "Integrated loudness from ffmpeg ebur128 (-21.7 LUFS)"
+  ],
+  "not_inspected": [
+   "Dissolves, wipes and in-shot changes (detector blind spot) unless a frame showed them.",
+   "Music and sound effects were not listened to.",
+   "Motion and zoom inside shots at sub-2 s resolution.",
+   "Per-word text animation timing (needs frame stepping)."
+  ],
+  "tools": [
+   "PySceneDetect detect-content",
+   "ffmpeg ebur128",
+   "ffmpeg contact sheets"
+  ]
+ },
+ "detector": "PySceneDetect detect-content (default threshold)",
+ "duration_s": 59.99,
+ "cut_times_s": [
+  6.006,
+  13.38,
+  59.826
+ ],
+ "shot_length_s": {
+  "mean": 14.998,
+  "median": 6.69,
+  "p10": 1.919,
+  "p90": 34.724,
+  "min": 0.167,
+  "max": 46.446
+ },
+ "cuts_per_minute": 3.0,
+ "first_cut_s": 6.006,
+ "narration_visual_sync": {
+  "cut_near_speech_boundary_share": 0.333,
+  "tag": "observed"
+ },
+ "sections": [
+  {
+   "start_s": 0.0,
+   "end_s": 10.0,
+   "mean_shot_s": 6.69,
+   "label": "slow"
+  },
+  {
+   "start_s": 10.0,
+   "end_s": 20.0,
+   "mean_shot_s": 46.45,
+   "label": "slow"
+  },
+  {
+   "start_s": 50.0,
+   "end_s": 60.0,
+   "mean_shot_s": 0.17,
+   "label": "fast"
+  }
+ ],
+ "audio": {
+  "voice_ratio": 0.995,
+  "music_present": false,
+  "music_notes": {
+   "value": "Music presence NOT MEASURED. Not confirmed by listening.",
+   "tag": "inferred"
+  },
+  "loudness_lufs": -21.7,
+  "mix": {
+   "value": "Voice only in the transcript. Music and sound effects NOT confirmed (audio not listened to). Loudness -21.7 LUFS, low for a Short.",
+   "tag": "inferred"
+  }
+ },
+ "frame_reviewed_shots": {
+  "count": 10,
+  "shot_length_s": {
+   "mean": 6.005,
+   "median": 5.575,
+   "p10": 2.43,
+   "p90": 10.0,
+   "min": 1.8,
+   "max": 10.0
+  },
+  "cuts_per_minute": 9.0,
+  "note": "From the visual-timeline rows. Continuous map or board animation phases are counted as shots here. Use this, not the detector figures, when the detector note says it is invalid.",
+  "tag": "observed"
+ },
+ "shot_length_validity": {
+  "value": "detector figures are not valid for this video",
+  "reason": "PySceneDetect found 3 hard cuts in a video that frames show to be a continuous animation with many phases; its mean shot length is just the clip length.",
+  "tag": "observed"
+ },
+ "holds": [
+  {
+   "start_s": 22.0,
+   "end_s": 32.0,
+   "reason": "About 10 s on one board while shapes change by animation; the detector reports one shot from 13.4 s to 59.8 s.",
+   "tag": "observed"
+  }
+ ],
+ "transitions": {
+  "dominant": "continuous board animation with hard cuts only when the club or colour scheme changes",
+  "notes": "PySceneDetect found 3 cuts (6.0, 13.4, and an end artefact at 59.8 s). The detector missed the Pep clip to board change at about 1.8 s and the many in-board changes. Phase list is read from frames, so the shot statistics from the detector (mean 15.0 s) are not valid. Boundaries are +/-1.5 s.",
+  "tag": "observed"
+ },
+ "text_animation": {
+  "value": "Karaoke-style caption: bold white all-caps sans-serif with dark outline, 2 to 3 words per cue, about 68% of frame height. No keyword colour. Small white name labels with thin arrows on the board.",
+  "tag": "observed"
+ },
+ "motion_graphics": {
+  "value": "Tactics board with dots that move and reshape, arrows that draw on, player head and photo cutouts, FB tags, ringed highlights, name labels. Almost no live footage (one 1.8 s clip).",
+  "tag": "observed"
+ }
+}

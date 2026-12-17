@@ -1,0 +1,227 @@
+{
+ "evidence": {
+  "reference_id": "HPS_3wFAMwKi3O0",
+  "channel": "hidden-past",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=3wFAMwKi3O0",
+  "inspected": [
+   "Full ASR transcript with line timings (11 lines, sensevoice-small-int8 (sherpa-onnx))",
+   "Frame contact sheet: 2 s cadence, 220 px wide, whole runtime; all frames viewed",
+   "Public title, description and tags via yt-dlp metadata on 2026-12-17"
+  ],
+  "not_inspected": [
+   "Audio was not listened to; script judgements come from ASR text (SenseVoice small) and frames.",
+   "sentence_count on each beat is the number of ASR lines that start in the beat, not grammatical sentences (ASR lines can run on).",
+   "ASR text can contain recognition errors (names and numbers especially); no human transcript was available.",
+   "Beat function labels, hook type, tension pattern and narration voice are analyst inference from the transcript, tagged per item."
+  ],
+  "tools": [
+   "sensevoice-small-int8 (sherpa-onnx)",
+   "frame contact sheets (ffmpeg)",
+   "yt-dlp metadata"
+  ]
+ },
+ "measured": {
+  "duration_s": 58.47,
+  "words": 203,
+  "words_per_minute": 223.1,
+  "sentences": 9,
+  "sentence_len_words": {
+   "mean": 22.56,
+   "median": 17,
+   "p90": 39.0,
+   "max": 43
+  },
+  "first_speech_s": 0.42,
+  "questions": 0,
+  "question_times_s": [],
+  "numbers_spoken": 3,
+  "quotes_marked": 0,
+  "pause_gaps_over_0_6s": 0,
+  "words_in_first_30s": 139,
+  "hook_text_first_sentence": "Most Americans and cans think of Canada as being fully north of the United States.",
+  "asr_line_len_s": {
+   "mean": 4.96,
+   "max": 13.27
+  },
+  "sentence_stats_reliable": false,
+  "beats_labelled": 7
+ },
+ "formula": {
+  "hook_type": {
+   "value": "Misconception hook: 'Most Americans and Canadians think of Canada as being fully north of the United States. But this isn't really totally true.' First words in ASR are garbled ('Americans and cans').",
+   "tag": "observed"
+  },
+  "opening_structure": {
+   "value": "One belief sentence, one contradiction sentence, then straight to the definition of the line. No greeting. Speech starts at 0.4 s.",
+   "tag": "observed"
+  },
+  "reveal_order": [
+   {
+    "value": "Belief and contradiction",
+    "tag": "observed"
+   },
+   {
+    "value": "49th parallel defined",
+    "tag": "observed"
+   },
+   {
+    "value": "70% of Canadians south of it",
+    "tag": "observed"
+   },
+   {
+    "value": "50% of Canadians in a smaller area",
+    "tag": "observed"
+   },
+   {
+    "value": "Canada's southernmost point",
+    "tag": "observed"
+   },
+   {
+    "value": "Comparison with California and 16 US states",
+    "tag": "observed"
+   },
+   {
+    "value": "More Americans north than Canadians",
+    "tag": "observed"
+   },
+   {
+    "value": "Detroit punchline",
+    "tag": "observed"
+   }
+  ],
+  "curiosity_gaps": [
+   {
+    "opened_at_s": 0.4,
+    "closed_at_s": 53.9,
+    "question": "In what sense is Canada south of the US?",
+    "tag": "inferred"
+   }
+  ],
+  "evidence_presentation": {
+   "value": "Each figure is a shaded region on a satellite map of North America: red for the Canadian population area, blue for California, green for the 16 states. A zoom into Lake Erie marks the southernmost point.",
+   "tag": "observed"
+  },
+  "transition_devices": [
+   {
+    "value": "Statistic ladder: 70%, then 'Even further, about 50%'",
+    "tag": "observed"
+   },
+   {
+    "value": "Closing pivot into a local punchline ('this can be most weirdly noticed in Detroit')",
+    "tag": "observed"
+   }
+  ],
+  "tension_pattern": {
+   "value": "Steady build of surprising comparisons, each tighter than the last, ending in a one-sentence novelty fact. No rest beat.",
+   "tag": "inferred"
+  },
+  "ending": {
+   "value": "Detroit fact, then the spoken sign-off 3.3 s long. The final frame is a still map of Detroit with a yellow arrow into Canada.",
+   "tag": "observed"
+  },
+  "cta_integration": {
+   "value": "Spoken at the end: 'Thanks for watching and don't forget to subscribe for more geography videos.'",
+   "tag": "observed"
+  },
+  "narration_voice": {
+   "value": "Single neutral male narrator, fast (about 223 wpm). ASR garbles two words. Voice character not confirmed by listening.",
+   "tag": "inferred"
+  }
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "start_s": 0.4,
+   "end_s": 5.8,
+   "function": "hook",
+   "summary": "Misconception stated and denied: Canada is not entirely north of the United States.",
+   "words": 21,
+   "sentence_count": 1,
+   "devices": [
+    "common belief then rebuttal"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b2",
+   "start_s": 6.2,
+   "end_s": 11.0,
+   "function": "context",
+   "summary": "Defines the 49th parallel as the straight line that forms most of the US-Canada border.",
+   "words": 38,
+   "sentence_count": 2,
+   "devices": [
+    "definition"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b3",
+   "start_s": 11.0,
+   "end_s": 26.6,
+   "function": "escalation",
+   "summary": "About 70% of Canadians live south of the line, then about 50% in an even smaller region, so most live south of Washington state.",
+   "words": 56,
+   "sentence_count": 4,
+   "devices": [
+    "two nested percentages",
+    "shaded region on map"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b4",
+   "start_s": 27.1,
+   "end_s": 40.3,
+   "function": "reveal",
+   "summary": "Canada's southernmost point, Middle Island in Lake Erie, is further north than a sliver of California yet further south than 16 whole US states.",
+   "words": 43,
+   "sentence_count": 1,
+   "devices": [
+    "named place",
+    "overlay of states for comparison"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b5",
+   "start_s": 40.5,
+   "end_s": 45.3,
+   "function": "evidence",
+   "summary": "More Americans live north of that point than Canadians do.",
+   "words": 17,
+   "sentence_count": 1,
+   "devices": [
+    "population comparison"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b6",
+   "start_s": 45.7,
+   "end_s": 53.9,
+   "function": "turn",
+   "summary": "Detroit: the only US city where travelling south takes you into Canada.",
+   "words": 35,
+   "sentence_count": 2,
+   "devices": [
+    "punchline fact"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b7",
+   "start_s": 54.3,
+   "end_s": 57.6,
+   "function": "cta",
+   "summary": "Spoken sign-off: thanks for watching, subscribe for more geography videos.",
+   "words": 12,
+   "sentence_count": 1,
+   "devices": [
+    "spoken subscribe request"
+   ],
+   "tag": "observed"
+  }
+ ]
+}
