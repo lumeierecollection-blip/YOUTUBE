@@ -1,0 +1,38 @@
+{
+ "id": "SPS_Yx_gOlwET1c",
+ "channel": "ai-tested",
+ "format": "shorts",
+ "source": {
+  "url": "https://www.youtube.com/watch?v=Yx_gOlwET1c",
+  "title": "You have no idea how scared AI CEOs are of human extinction",
+  "channel": "AISpecies",
+  "views_at_fetch": null,
+  "upload_date": null
+ },
+ "analysed_clip_s": 47.6,
+ "analysed_scope": "full video",
+ "resolution": "240x426",
+ "measured": {
+  "shots_rea_video": 18,
+  "shots_pyscenedetect_whole_frame": 14,
+  "avg_shot_s": 2.65,
+  "first_cut_s": null,
+  "voice_ratio": 0.785,
+  "music_present": true,
+  "sfx_candidates_per_min": 1.3,
+  "rms_dbfs": -20.6,
+  "peak_dbfs": -1.6,
+  "asr_words": 122,
+  "asr_wpm": 154,
+  "first_speech_s": 0.1
+ },
+ "visual_review": {
+  "status": "reviewed contact sheet (18 shots, 48 s)",
+  "observed": "Vertical. Named lower-third labels on real interview footage of named people; one code-rendered quote card with a source name; archival and documentary b-roll; a presenter appears on camera in 3 shots. Word-group captions bottom-centre.",
+  "faceless": false,
+  "meme_or_comedy": false
+ },
+ "not_recorded": "rea-video production-method labels (AI video / 3D render / code render) are not stored: unverified pixel guesses.",
+ "tools": "rea-video decompose (no OCR, no VLM) + asr, PySceneDetect detect-content",
+ "evidence_location": "private, not in Git (media and frames stay on the analysis machine)"
+}

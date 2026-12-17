@@ -1,0 +1,39 @@
+{
+ "id": "ARS_D1IvmRjOTr8",
+ "channel": "ai-tested",
+ "format": "shorts",
+ "source": {
+  "url": "https://www.youtube.com/watch?v=D1IvmRjOTr8",
+  "title": "Meta and Ray-Ban Reveal AI Smart Glasses",
+  "channel": "AIRevolutionX",
+  "views_at_fetch": 19135,
+  "upload_date": null
+ },
+ "analysed_clip_s": 55.0,
+ "analysed_scope": "full video",
+ "resolution": "240x426",
+ "measured": {
+  "shots_rea_video": 24,
+  "shots_pyscenedetect_whole_frame": 17,
+  "avg_shot_s": 2.29,
+  "first_cut_s": null,
+  "voice_ratio": 0.735,
+  "music_present": false,
+  "sfx_candidates_per_min": 22.9,
+  "rms_dbfs": -20.5,
+  "peak_dbfs": -2.7,
+  "asr_words": 158,
+  "asr_wpm": 173,
+  "first_speech_s": 0.07
+ },
+ "visual_review": {
+  "status": "reviewed contact sheet (24 shots, 55 s)",
+  "observed": "Faceless voice-over. Fixed channel header at top, product and press footage in the middle band, one or two caption words per beat in the lower third, glitch transitions. Real product news (Meta and Ray-Ban glasses). Picture quality is soft and footage is third-party press material.",
+  "faceless": true,
+  "meme_or_comedy": false,
+  "fit": "best structural match so far; neon caption styling is not copied"
+ },
+ "not_recorded": "rea-video production-method labels (AI video / 3D render / code render) are not stored: unverified pixel guesses.",
+ "tools": "rea-video decompose (no OCR, no VLM) + asr, PySceneDetect detect-content",
+ "evidence_location": "private, not in Git (media and frames stay on the analysis machine)"
+}

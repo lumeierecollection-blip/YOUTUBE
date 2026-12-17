@@ -7,12 +7,11 @@
   "title": "Why Canada is WAY Further South Than You Think",
   "channel": "RealLifeLore",
   "views_at_fetch": 3762114,
-  "duration_s": 59,
   "upload_date": "20241102"
  },
  "analysed_clip_s": 58.467,
+ "analysed_scope": "full video",
  "resolution": "608x1080",
- "fps": 30.0,
  "measured": {
   "shots_rea_video": 2,
   "shots_pyscenedetect_whole_frame": 1,
@@ -20,31 +19,17 @@
   "first_cut_s": 47.2,
   "voice_ratio": 0.734,
   "music_present": false,
+  "sfx_candidates_per_min": null,
   "rms_dbfs": -20.7,
   "peak_dbfs": -2.2,
   "asr_words": 203,
   "asr_wpm": 213,
   "first_speech_s": 0.42
  },
- "unreliable": {
-  "note": "pixel-statistics guess, no VLM; contradicted by contact-sheet checks",
-  "production_mix": [
-   {
-    "label": "ai_video",
-    "label_zh": "AI-generated video",
-    "seconds": 47.2,
-    "ratio": 0.8073,
-    "unconfirmed": 0.8073
-   },
-   {
-    "label": "cg_3d",
-    "label_zh": "3D render",
-    "seconds": 11.27,
-    "ratio": 0.1927
-   }
-  ],
-  "caption_cue_count": 136
+ "visual_review": {
+  "status": "contact sheet not yet reviewed"
  },
- "tools": "rea-video decompose + asr, PySceneDetect detect-content",
+ "not_recorded": "rea-video production-method labels (AI video / 3D render / code render) are not stored: unverified pixel guesses.",
+ "tools": "rea-video decompose (no OCR, no VLM) + asr, PySceneDetect detect-content",
  "evidence_location": "private, not in Git (media and frames stay on the analysis machine)"
 }

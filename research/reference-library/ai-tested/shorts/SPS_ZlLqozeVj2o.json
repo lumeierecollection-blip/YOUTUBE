@@ -1,0 +1,35 @@
+{
+ "id": "SPS_ZlLqozeVj2o",
+ "channel": "ai-tested",
+ "format": "shorts",
+ "source": {
+  "url": "https://www.youtube.com/watch?v=ZlLqozeVj2o",
+  "title": "How could an AI, actually, take over the world? #agi #chatgpt",
+  "channel": "AISpecies",
+  "views_at_fetch": null,
+  "upload_date": null
+ },
+ "analysed_clip_s": 78.7,
+ "analysed_scope": "full video",
+ "resolution": "240x426",
+ "measured": {
+  "shots_rea_video": 43,
+  "shots_pyscenedetect_whole_frame": 35,
+  "avg_shot_s": 1.83,
+  "first_cut_s": null,
+  "voice_ratio": 0.691,
+  "music_present": true,
+  "sfx_candidates_per_min": 4.6,
+  "rms_dbfs": -19.4,
+  "peak_dbfs": -0.0,
+  "asr_words": 232,
+  "asr_wpm": 177,
+  "first_speech_s": 0.13
+ },
+ "visual_review": {
+  "status": "contact sheet not yet reviewed"
+ },
+ "not_recorded": "rea-video production-method labels (AI video / 3D render / code render) are not stored: unverified pixel guesses.",
+ "tools": "rea-video decompose (no OCR, no VLM) + asr, PySceneDetect detect-content",
+ "evidence_location": "private, not in Git (media and frames stay on the analysis machine)"
+}

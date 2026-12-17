@@ -1,0 +1,35 @@
+{
+ "id": "SPS_nG9djgxJ5rE",
+ "channel": "ai-tested",
+ "format": "shorts",
+ "source": {
+  "url": "https://www.youtube.com/watch?v=nG9djgxJ5rE",
+  "title": "OpenAI researcher: \"Enslaved god is the only good future\"",
+  "channel": "AISpecies",
+  "views_at_fetch": null,
+  "upload_date": null
+ },
+ "analysed_clip_s": 99.2,
+ "analysed_scope": "full video",
+ "resolution": "240x426",
+ "measured": {
+  "shots_rea_video": 56,
+  "shots_pyscenedetect_whole_frame": 47,
+  "avg_shot_s": 1.77,
+  "first_cut_s": null,
+  "voice_ratio": 0.483,
+  "music_present": true,
+  "sfx_candidates_per_min": 7.3,
+  "rms_dbfs": -21.3,
+  "peak_dbfs": -2.1,
+  "asr_words": 256,
+  "asr_wpm": 156,
+  "first_speech_s": 0.45
+ },
+ "visual_review": {
+  "status": "contact sheet not yet reviewed"
+ },
+ "not_recorded": "rea-video production-method labels (AI video / 3D render / code render) are not stored: unverified pixel guesses.",
+ "tools": "rea-video decompose (no OCR, no VLM) + asr, PySceneDetect detect-content",
+ "evidence_location": "private, not in Git (media and frames stay on the analysis machine)"
+}

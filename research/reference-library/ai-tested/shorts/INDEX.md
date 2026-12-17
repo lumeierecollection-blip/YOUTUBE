@@ -1,17 +1,26 @@
 # AI Tested / shorts: reference library
 
-n = 3 analysed clip(s). Provisional: too few for statistics, read as observations.
+n = 12 analysed video(s). Provisional: read as observations, not statistics.
 
-| id | source channel | views | clip s | shots (rea-video) | shots (PySceneDetect) | avg shot s |
-|---|---|---|---|---|---|---|
-| ATS_91IPJ6LFmto | Fireship | 3,069,534 | 27 | 14 | 11 | 1.9 |
-| ATS_Z8omJ59hNfY | Fireship | 3,039,907 | 43 | 27 | 23 | 1.59 |
-| ATS_8B20fRB78nA | Fireship | 3,389,680 | 47 | 28 | 15 | 1.69 |
+| id | source channel | views | analysed s | shots (rea-video) | shots (PySceneDetect) | avg shot s | contact sheet reviewed |
+|---|---|---|---|---|---|---|---|
+| ARS_D1IvmRjOTr8 | AIRevolutionX | 19,135 | 55 | 24 | 17 | 2.29 | yes |
+| ARS_URSKexs7KTs | AIRevolutionX | 15,344 | 57 | 21 | 16 | 2.69 | no |
+| ARS_cOLvyjZS_uY | AIRevolutionX | 20,895 | 42 | 18 | 13 | 2.31 | no |
+| SPS_D-GnqVOWDc4 | AISpecies | 0 | 93 | 37 | 34 | 2.51 | no |
+| SPS_P7irp22uy5M | AISpecies | 0 | 65 | 29 | 22 | 2.26 | no |
+| SPS_Yx_gOlwET1c | AISpecies | 0 | 48 | 18 | 14 | 2.65 | yes |
+| SPS_ZlLqozeVj2o | AISpecies | 0 | 79 | 43 | 35 | 1.83 | no |
+| SPS_nG9djgxJ5rE | AISpecies | 0 | 99 | 56 | 47 | 1.77 | no |
+| TMS_82m7YqosdgU | TwoMinutePapers | 21,658 | 18 | 5 | 5 | 3.7 | yes |
+| TMS_MOviZKtFeHM | TwoMinutePapers | 16,605 | 21 | 3 | 3 | 6.89 | no |
+| TMS_VQ2bV58QbH0 | TwoMinutePapers | 14,248 | 48 | 22 | 15 | 2.19 | yes |
+| TMS_iz7elwbqZVI | TwoMinutePapers | 12,137 | 26 | 7 | 6 | 3.65 | no |
 
 ## Medians (provisional)
 
-- Average shot length: 1.69 s (range 1.59 to 1.9)
-- Speech rate from ASR: 231 words per minute. ASR is imperfect, so treat as approximate.
-- First speech at: 0.07 s
+- Average shot length: 2.41 s (range 1.77 to 6.89)
+- Speech rate from ASR: 174.0 words per minute (approximate).
+- First speech at: 0.15 s
 
-Cut counts from the two detectors disagree on most clips. Neither has ground truth. Cuts were checked against a contact sheet on one clip per channel only.
+The two shot detectors disagree on most clips and neither has ground truth.

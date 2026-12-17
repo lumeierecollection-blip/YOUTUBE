@@ -7,12 +7,11 @@
   "title": "Why The Nepal Flood Was WAY Scarier Than You Think",
   "channel": "RealLifeLore",
   "views_at_fetch": 2407330,
-  "duration_s": 1810,
   "upload_date": "20260919"
  },
  "analysed_clip_s": 120.0,
+ "analysed_scope": "excerpt only (first round)",
  "resolution": "1280x720",
- "fps": 30.0,
  "measured": {
   "shots_rea_video": 17,
   "shots_pyscenedetect_whole_frame": 9,
@@ -20,44 +19,17 @@
   "first_cut_s": 20.27,
   "voice_ratio": 0.803,
   "music_present": false,
+  "sfx_candidates_per_min": null,
   "rms_dbfs": -20.0,
   "peak_dbfs": -1.8,
   "asr_words": 316,
   "asr_wpm": 159,
   "first_speech_s": 0.61
  },
- "unreliable": {
-  "note": "pixel-statistics guess, no VLM; contradicted by contact-sheet checks",
-  "production_mix": [
-   {
-    "label": "ai_video",
-    "label_zh": "AI-generated video",
-    "seconds": 71.93,
-    "ratio": 0.5994,
-    "unconfirmed": 0.5994
-   },
-   {
-    "label": "cg_3d",
-    "label_zh": "3D render",
-    "seconds": 35.84,
-    "ratio": 0.2986
-   },
-   {
-    "label": "still_motion",
-    "label_zh": "still image + pan/zoom",
-    "seconds": 7.7,
-    "ratio": 0.0642
-   },
-   {
-    "label": "live_action",
-    "label_zh": "live action",
-    "seconds": 4.53,
-    "ratio": 0.0378,
-    "unconfirmed": 0.0378
-   }
-  ],
-  "caption_cue_count": 139
+ "visual_review": {
+  "status": "contact sheet not yet reviewed"
  },
- "tools": "rea-video decompose + asr, PySceneDetect detect-content",
+ "not_recorded": "rea-video production-method labels (AI video / 3D render / code render) are not stored: unverified pixel guesses.",
+ "tools": "rea-video decompose (no OCR, no VLM) + asr, PySceneDetect detect-content",
  "evidence_location": "private, not in Git (media and frames stay on the analysis machine)"
 }

@@ -7,12 +7,11 @@
   "title": "Flick's Barcelona Tactics Are Crazy",
   "channel": "Football Made Simple",
   "views_at_fetch": 698989,
-  "duration_s": 683,
   "upload_date": "20260926"
  },
  "analysed_clip_s": 120.0,
+ "analysed_scope": "excerpt only (first round)",
  "resolution": "1280x720",
- "fps": 25.0,
  "measured": {
   "shots_rea_video": 38,
   "shots_pyscenedetect_whole_frame": 31,
@@ -20,50 +19,17 @@
   "first_cut_s": 2.0,
   "voice_ratio": 0.74,
   "music_present": true,
+  "sfx_candidates_per_min": null,
   "rms_dbfs": -26.5,
   "peak_dbfs": -2.5,
   "asr_words": 407,
   "asr_wpm": 204,
   "first_speech_s": 0.1
  },
- "unreliable": {
-  "note": "pixel-statistics guess, no VLM; contradicted by contact-sheet checks",
-  "production_mix": [
-   {
-    "label": "code_render",
-    "label_zh": "code / template render",
-    "seconds": 55.08,
-    "ratio": 0.459
-   },
-   {
-    "label": "cg_3d",
-    "label_zh": "3D render",
-    "seconds": 31.6,
-    "ratio": 0.2633
-   },
-   {
-    "label": "ai_video",
-    "label_zh": "AI-generated video",
-    "seconds": 23.64,
-    "ratio": 0.197,
-    "unconfirmed": 0.197
-   },
-   {
-    "label": "still_motion",
-    "label_zh": "still image + pan/zoom",
-    "seconds": 8.28,
-    "ratio": 0.069
-   },
-   {
-    "label": "live_action",
-    "label_zh": "live action",
-    "seconds": 1.4,
-    "ratio": 0.0117,
-    "unconfirmed": 0.0117
-   }
-  ],
-  "caption_cue_count": 206
+ "visual_review": {
+  "status": "contact sheet not yet reviewed"
  },
- "tools": "rea-video decompose + asr, PySceneDetect detect-content",
+ "not_recorded": "rea-video production-method labels (AI video / 3D render / code render) are not stored: unverified pixel guesses.",
+ "tools": "rea-video decompose (no OCR, no VLM) + asr, PySceneDetect detect-content",
  "evidence_location": "private, not in Git (media and frames stay on the analysis machine)"
 }

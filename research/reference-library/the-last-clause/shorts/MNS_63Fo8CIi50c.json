@@ -1,0 +1,35 @@
+{
+ "id": "MNS_63Fo8CIi50c",
+ "channel": "the-last-clause",
+ "format": "shorts",
+ "source": {
+  "url": "https://www.youtube.com/watch?v=63Fo8CIi50c",
+  "title": "OG investor v Fake Gurus",
+  "channel": "moon-real",
+  "views_at_fetch": null,
+  "upload_date": null
+ },
+ "analysed_clip_s": 56.9,
+ "analysed_scope": "full video",
+ "resolution": "240x426",
+ "measured": {
+  "shots_rea_video": 18,
+  "shots_pyscenedetect_whole_frame": 17,
+  "avg_shot_s": 3.16,
+  "first_cut_s": null,
+  "voice_ratio": 0.667,
+  "music_present": true,
+  "sfx_candidates_per_min": 5.3,
+  "rms_dbfs": -18.0,
+  "peak_dbfs": -1.0,
+  "asr_words": 183,
+  "asr_wpm": 193,
+  "first_speech_s": 0.1
+ },
+ "visual_review": {
+  "status": "contact sheet not yet reviewed"
+ },
+ "not_recorded": "rea-video production-method labels (AI video / 3D render / code render) are not stored: unverified pixel guesses.",
+ "tools": "rea-video decompose (no OCR, no VLM) + asr, PySceneDetect detect-content",
+ "evidence_location": "private, not in Git (media and frames stay on the analysis machine)"
+}

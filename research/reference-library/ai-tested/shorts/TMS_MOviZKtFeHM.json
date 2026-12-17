@@ -1,0 +1,35 @@
+{
+ "id": "TMS_MOviZKtFeHM",
+ "channel": "ai-tested",
+ "format": "shorts",
+ "source": {
+  "url": "https://www.youtube.com/watch?v=MOviZKtFeHM",
+  "title": "A Second Nobel Prize for AlphaFold?  #alphafold #deepmind #nobelprize #science #ai",
+  "channel": "TwoMinutePapers",
+  "views_at_fetch": 16605,
+  "upload_date": null
+ },
+ "analysed_clip_s": 20.7,
+ "analysed_scope": "full video",
+ "resolution": "240x426",
+ "measured": {
+  "shots_rea_video": 3,
+  "shots_pyscenedetect_whole_frame": 3,
+  "avg_shot_s": 6.89,
+  "first_cut_s": null,
+  "voice_ratio": 0.579,
+  "music_present": false,
+  "sfx_candidates_per_min": 11.6,
+  "rms_dbfs": -26.2,
+  "peak_dbfs": -2.9,
+  "asr_words": 62,
+  "asr_wpm": 185,
+  "first_speech_s": 0.52
+ },
+ "visual_review": {
+  "status": "contact sheet not yet reviewed"
+ },
+ "not_recorded": "rea-video production-method labels (AI video / 3D render / code render) are not stored: unverified pixel guesses.",
+ "tools": "rea-video decompose (no OCR, no VLM) + asr, PySceneDetect detect-content",
+ "evidence_location": "private, not in Git (media and frames stay on the analysis machine)"
+}

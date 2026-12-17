@@ -1,13 +1,20 @@
 """Build per-channel, per-format reference libraries from rea-video/PySceneDetect/ASR metrics.
 
-Usage: python build_library.py METRICS_JSON OUT_DIR
-Writes metrics and public source metadata only. No media, frames or transcripts.
+Usage: python build_library.py OUT_DIR METRICS_JSON [METRICS_JSON ...]
+Accepts the first-round metrics (rows with channel_key) and the second-round metrics
+(rows with tag/channel/format, produced by aggregate3.py). Writes measured metrics and
+public source metadata only. No media, frames or transcripts.
+
+rea-video's "production method" labels (AI video, 3D render, code render) are NOT read or stored:
+without a vision model they are pixel guesses and are not treated as facts.
 """
 import json, os, re, statistics, sys
 
-metrics_path, out = sys.argv[1], sys.argv[2]
-rows = json.load(open(metrics_path, encoding="utf-8"))
-CH = {"rival-lines": "Rival Lines", "hidden-past": "Hidden Past", "ai-tested": "AI Tested"}
+out = sys.argv[1]
+CH = {"rival-lines": "Rival Lines", "hidden-past": "Hidden Past", "ai-tested": "AI Tested", "the-last-clause": "The Last Clause"}
+PREFIX = {"MN": "the-last-clause", "SP": "ai-tested", "TM": "ai-tested", "AR": "ai-tested", "AE": "ai-tested", "BC": "ai-tested"}
+VISUAL = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "visual-review.json"), encoding="utf-8")) \
+    if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "visual-review.json")) else {}
 
 
 def clean(t):
@@ -19,40 +26,65 @@ def med(xs):
     return round(statistics.median(xs), 2) if xs else None
 
 
+def num(x):
+    return int(x) if isinstance(x, str) and x.isdigit() else (x if isinstance(x, (int, float)) else None)
+
+
+def norm(r):
+    if "tag" in r:
+        l = r["source_listing"]
+        title = l[-1] if l else ""
+        views = num(l[1]) if len(l) >= 4 else None
+        return dict(id=r["tag"], ch=PREFIX[r["tag"][:2]], fmt=r["format"], url=r["url"], title=title, src_channel=r["channel"],
+                    views=views, clip_s=r["duration_s"], res=r["resolution"], rea=r["shots_rea_video"], psd=r["shots_pyscenedetect"],
+                    asl=r["avg_shot_s"], first_cut=None, voice=r["voice_ratio"], music=r["music_present"], sfx=r["sfx_candidates_per_min"],
+                    rms=r["rms_dbfs"], peak=r["peak_dbfs"], words=r["asr_words"], wpm=r["asr_wpm"], first=r["first_speech_s"], date=None, whole=True)
+    return dict(id=r["local_id"], ch=r["channel_key"], fmt=r["format"], url=r["source_url"], title=r["source_title"], src_channel=r["source_channel"],
+                views=r["source_views"], clip_s=r["analysed_clip_s"], res=r["resolution"], rea=r["shots_rea_video"], psd=r["shots_pyscenedetect_whole_frame"],
+                asl=r["avg_shot_s"], first_cut=r["first_cut_s"], voice=r["voice_ratio"], music=r["music_present"], sfx=r["sfx_candidates_per_min"],
+                rms=r["rms_dbfs"], peak=r["peak_dbfs"], words=r["asr_words"], wpm=r["asr_wpm"], first=r["first_speech_s"], date=r["upload_date"],
+                whole=r["format"] == "shorts")
+
+
+rows = []
+for p in sys.argv[2:]:
+    for r in json.load(open(p, encoding="utf-8")):
+        n = norm(r)
+        n["fmt"] = "shorts" if n["fmt"] in ("short", "shorts") else "long"
+        rows.append(n)
+
 groups = {}
 for r in rows:
-    groups.setdefault((r["channel_key"], r["format"]), []).append(r)
+    groups.setdefault((r["ch"], r["fmt"]), []).append(r)
 
 for (ch, fmt), items in sorted(groups.items()):
     d = os.path.join(out, ch, fmt)
     os.makedirs(d, exist_ok=True)
     idx = [f"# {CH[ch]} / {fmt}: reference library\n",
-           f"n = {len(items)} analysed clip(s). Provisional: too few for statistics, read as observations.\n",
-           "| id | source channel | views | clip s | shots (rea-video) | shots (PySceneDetect) | avg shot s |",
-           "|---|---|---|---|---|---|---|"]
+           f"n = {len(items)} analysed video(s). Provisional: read as observations, not statistics.\n",
+           "| id | source channel | views | analysed s | shots (rea-video) | shots (PySceneDetect) | avg shot s | contact sheet reviewed |",
+           "|---|---|---|---|---|---|---|---|"]
     for r in items:
+        v = VISUAL.get(r["id"])
         rec = {
-            "id": r["local_id"], "channel": ch, "format": fmt,
-            "source": {"url": r["source_url"], "title": clean(r["source_title"]), "channel": r["source_channel"],
-                       "views_at_fetch": r["source_views"], "duration_s": r["source_duration_s"], "upload_date": r["upload_date"]},
-            "analysed_clip_s": r["analysed_clip_s"], "resolution": r["resolution"], "fps": r["fps"],
-            "measured": {k: r[k] for k in ("shots_rea_video", "shots_pyscenedetect_whole_frame", "avg_shot_s", "first_cut_s",
-                                           "voice_ratio", "music_present", "rms_dbfs", "peak_dbfs", "asr_words", "asr_wpm", "first_speech_s")},
-            "unreliable": {"note": "pixel-statistics guess, no VLM; contradicted by contact-sheet checks",
-                           "production_mix": r["made_mix_inferred_unreliable"], "caption_cue_count": r["subtitle_text_cues"]},
-            "tools": "rea-video decompose + asr, PySceneDetect detect-content",
+            "id": r["id"], "channel": ch, "format": fmt,
+            "source": {"url": r["url"], "title": clean(r["title"]), "channel": r["src_channel"], "views_at_fetch": r["views"], "upload_date": r["date"]},
+            "analysed_clip_s": r["clip_s"], "analysed_scope": "full video" if r["whole"] else "excerpt only (first round)", "resolution": r["res"],
+            "measured": {"shots_rea_video": r["rea"], "shots_pyscenedetect_whole_frame": r["psd"], "avg_shot_s": r["asl"], "first_cut_s": r["first_cut"],
+                         "voice_ratio": r["voice"], "music_present": r["music"], "sfx_candidates_per_min": r["sfx"], "rms_dbfs": r["rms"], "peak_dbfs": r["peak"],
+                         "asr_words": r["words"], "asr_wpm": r["wpm"], "first_speech_s": r["first"]},
+            "visual_review": v or {"status": "contact sheet not yet reviewed"},
+            "not_recorded": "rea-video production-method labels (AI video / 3D render / code render) are not stored: unverified pixel guesses.",
+            "tools": "rea-video decompose (no OCR, no VLM) + asr, PySceneDetect detect-content",
             "evidence_location": "private, not in Git (media and frames stay on the analysis machine)",
         }
-        json.dump(rec, open(os.path.join(d, r["local_id"] + ".json"), "w", encoding="utf-8"), indent=1)
-        idx.append(f"| {r['local_id']} | {r['source_channel']} | {r['source_views']:,} | {r['analysed_clip_s']:.0f} | "
-                   f"{r['shots_rea_video']} | {r['shots_pyscenedetect_whole_frame']} | {r['avg_shot_s']} |")
-    asl = [r["avg_shot_s"] for r in items]
-    wpm = [r["asr_wpm"] for r in items]
-    fs = [r["first_speech_s"] for r in items]
+        json.dump(rec, open(os.path.join(d, r["id"] + ".json"), "w", encoding="utf-8"), indent=1)
+        idx.append(f"| {r['id']} | {r['src_channel']} | {(r['views'] or 0):,} | {r['clip_s']:.0f} | {r['rea']} | {r['psd']} | {r['asl']} | {'yes' if v else 'no'} |")
+    asl = [r["asl"] for r in items]
     idx += ["", "## Medians (provisional)", "",
             f"- Average shot length: {med(asl)} s (range {min(asl)} to {max(asl)})",
-            f"- Speech rate from ASR: {med(wpm)} words per minute. ASR is imperfect, so treat as approximate.",
-            f"- First speech at: {med(fs)} s", "",
-            "Cut counts from the two detectors disagree on most clips. Neither has ground truth. Cuts were checked against a contact sheet on one clip per channel only.", ""]
+            f"- Speech rate from ASR: {med([r['wpm'] for r in items])} words per minute (approximate).",
+            f"- First speech at: {med([r['first'] for r in items])} s", "",
+            "The two shot detectors disagree on most clips and neither has ground truth.", ""]
     open(os.path.join(d, "INDEX.md"), "w", encoding="utf-8").write("\n".join(idx))
 print("ok", {f"{a}/{b}": len(v) for (a, b), v in groups.items()})

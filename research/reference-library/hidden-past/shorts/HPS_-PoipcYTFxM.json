@@ -7,12 +7,11 @@
   "title": "Frances Longest Border is With Brazil!?",
   "channel": "RealLifeLore",
   "views_at_fetch": 1526968,
-  "duration_s": 60,
   "upload_date": "20241107"
  },
  "analysed_clip_s": 59.8,
+ "analysed_scope": "full video",
  "resolution": "608x1080",
- "fps": 30.0,
  "measured": {
   "shots_rea_video": 1,
   "shots_pyscenedetect_whole_frame": 1,
@@ -20,24 +19,17 @@
   "first_cut_s": null,
   "voice_ratio": 0.635,
   "music_present": false,
+  "sfx_candidates_per_min": null,
   "rms_dbfs": -20.9,
   "peak_dbfs": -2.6,
   "asr_words": 198,
   "asr_wpm": 199,
   "first_speech_s": 0.13
  },
- "unreliable": {
-  "note": "pixel-statistics guess, no VLM; contradicted by contact-sheet checks",
-  "production_mix": [
-   {
-    "label": "cg_3d",
-    "label_zh": "3D render",
-    "seconds": 59.8,
-    "ratio": 1.0
-   }
-  ],
-  "caption_cue_count": 138
+ "visual_review": {
+  "status": "contact sheet not yet reviewed"
  },
- "tools": "rea-video decompose + asr, PySceneDetect detect-content",
+ "not_recorded": "rea-video production-method labels (AI video / 3D render / code render) are not stored: unverified pixel guesses.",
+ "tools": "rea-video decompose (no OCR, no VLM) + asr, PySceneDetect detect-content",
  "evidence_location": "private, not in Git (media and frames stay on the analysis machine)"
 }

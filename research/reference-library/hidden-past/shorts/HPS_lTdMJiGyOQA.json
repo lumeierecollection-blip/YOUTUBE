@@ -7,12 +7,11 @@
   "title": "Switzerlands Biggest Border Dispute is Hilarious",
   "channel": "RealLifeLore",
   "views_at_fetch": 1411861,
-  "duration_s": 60,
   "upload_date": "20241116"
  },
  "analysed_clip_s": 59.933,
+ "analysed_scope": "full video",
  "resolution": "608x1080",
- "fps": 30.0,
  "measured": {
   "shots_rea_video": 3,
   "shots_pyscenedetect_whole_frame": 1,
@@ -20,24 +19,17 @@
   "first_cut_s": 47.8,
   "voice_ratio": 0.775,
   "music_present": false,
+  "sfx_candidates_per_min": null,
   "rms_dbfs": -22.9,
   "peak_dbfs": -4.9,
   "asr_words": 184,
   "asr_wpm": 194,
   "first_speech_s": 0.1
  },
- "unreliable": {
-  "note": "pixel-statistics guess, no VLM; contradicted by contact-sheet checks",
-  "production_mix": [
-   {
-    "label": "cg_3d",
-    "label_zh": "3D render",
-    "seconds": 59.93,
-    "ratio": 1.0
-   }
-  ],
-  "caption_cue_count": 103
+ "visual_review": {
+  "status": "contact sheet not yet reviewed"
  },
- "tools": "rea-video decompose + asr, PySceneDetect detect-content",
+ "not_recorded": "rea-video production-method labels (AI video / 3D render / code render) are not stored: unverified pixel guesses.",
+ "tools": "rea-video decompose (no OCR, no VLM) + asr, PySceneDetect detect-content",
  "evidence_location": "private, not in Git (media and frames stay on the analysis machine)"
 }

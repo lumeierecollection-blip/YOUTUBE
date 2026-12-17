@@ -1,0 +1,48 @@
+{
+ "SPS_Yx_gOlwET1c": {
+  "status": "reviewed contact sheet (18 shots, 48 s)",
+  "observed": "Vertical. Named lower-third labels on real interview footage of named people; one code-rendered quote card with a source name; archival and documentary b-roll; a presenter appears on camera in 3 shots. Word-group captions bottom-centre.",
+  "faceless": false,
+  "meme_or_comedy": false
+ },
+ "TMS_82m7YqosdgU": {
+  "status": "reviewed contact sheet (5 shots, 18 s)",
+  "observed": "Excerpt from a two-person talk: speakers alternate, big keyword caption, a fixed 'WATCH THE FULL TALK' caption throughout.",
+  "faceless": false,
+  "meme_or_comedy": false,
+  "fit": "weak: interview excerpt, no tool, demo or result"
+ },
+ "TMS_VQ2bV58QbH0": {
+  "status": "reviewed contact sheet (22 shots, 48 s)",
+  "observed": "Mostly an interview excerpt with one researcher on camera; insert cards with protein structure imagery and lab b-roll; word captions.",
+  "faceless": false,
+  "meme_or_comedy": false,
+  "fit": "partial: topic is a real research result, format is an interview cut"
+ },
+ "ARS_D1IvmRjOTr8": {
+  "status": "reviewed contact sheet (24 shots, 55 s)",
+  "observed": "Faceless voice-over. Fixed channel header at top, product and press footage in the middle band, one or two caption words per beat in the lower third, glitch transitions. Real product news (Meta and Ray-Ban glasses). Picture quality is soft and footage is third-party press material.",
+  "faceless": true,
+  "meme_or_comedy": false,
+  "fit": "best structural match so far; neon caption styling is not copied"
+ },
+ "MNS_EIXzsd8-0Yw": {
+  "status": "reviewed contact sheet (20 shots, 39 s)",
+  "observed": "Full-frame vertical. One short phrase per cut as kinetic captions with a yellow emphasis word. Mix of stock-style scenes, crowd and street footage, text cards and a closing black card. Opens on a question word.",
+  "faceless": true,
+  "meme_or_comedy": false
+ },
+ "MNS_OZS6QmoBI-s": {
+  "status": "reviewed contact sheet (25 shots, 57 s)",
+  "observed": "Same caption system. Visuals are film and TV clips, news footage, a map, an agency crest and a book cover: footage tied to each spoken phrase. Heavy third-party clip use.",
+  "faceless": true,
+  "meme_or_comedy": false,
+  "rights_note": "reference only; our version must not reuse film clips"
+ },
+ "RLS_KXo6Q1V9zoI": {
+  "status": "reviewed contact sheet (first round)",
+  "observed": "Presenter or interview picture over a tactics board; not match footage. Layout changes were found by PySceneDetect, some missed by rea-video.",
+  "faceless": false,
+  "meme_or_comedy": false
+ }
+}
