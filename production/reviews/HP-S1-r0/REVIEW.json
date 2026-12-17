@@ -1,0 +1,133 @@
+{
+ "video_id": "HP-S1",
+ "reference_id": "HPS_3wFAMwKi3O0",
+ "format": "shorts",
+ "reviewer": "independent-reviewer-1",
+ "producer": "producer-HP-S1 fork",
+ "revision": 0,
+ "evidence_viewed": [
+  "HP-S1.mp4 (31.8 s, 1080x1920): 16 frames at 2 s cadence as two contact sheets, plus fine frames at 2.9/3.3/3.8/4.4/9.0/9.3/14.5/14.7/29.0/29.3 s, full-res caption frames at 6.9/25.8/26.0 s, end-card frames at 29.6/30.4/31.0/31.6 s, and a 5 fps caption-extent scan of every frame",
+  "Reference HPS_3wFAMwKi3O0 downloaded privately at 240x426 (lowest tier served), 2 s frames as a 32-frame contact sheet, viewed; media deleted after review, nothing committed",
+  "FORMULA.md; production/HP-S1/{evidence.md,script.json,visual-plan.json,self-check.md,gates.json}; bench ASR (asr.json)",
+  "tools/blueprint/measure.py re-run on the new ASR: 115 words, 219.5 wpm, mean sentence 12.78, 0 cuts. ffmpeg scene detection at 0.3/0.1/0.03 finds 0 cuts (PySceneDetect is not installed here, ffmpeg used instead); same 0 cuts as the three RealLifeLore references",
+  "ffmpeg ebur128: -14.0 LUFS, LRA 1.4 LU, true peak -1.4 dB; astats RMS -17.0 dB; silencedetect: only 0.3-0.4 s gaps between beats",
+  "Fact spot-checks by WebFetch: Wikipedia Northwest Angle (124.78 sq mi land, 476.12 water, 149 residents 2020, road via Highway 313 through Manitoba, 1818 convention); Convention of 1818 Art. II text at Yale Avalon; Lake Itasca 47.22 N (the river flows north to the Bemidji bend near 47.5 N, so the on-screen 47.5 N northernmost point is plausible). All three hold"
+ ],
+ "scores": {
+  "script_structure": 82,
+  "hook": 62,
+  "storytelling": 72,
+  "visual_sequence": 42,
+  "clip_relevance": 75,
+  "editing_rhythm": 52,
+  "motion": 48,
+  "audio": 45,
+  "thumbnail": 0,
+  "overall_similarity": 50
+ },
+ "differences": [
+  {
+   "area": "visual_sequence",
+   "severity": "major",
+   "reference_t_s": 0,
+   "new_t_s": 0,
+   "reference": "Photographic satellite raster (snow, forest, ocean texture) with saturated filled regions and black name tags; every frame is visually rich.",
+   "new": "Flat dark-navy vector map; large empty slate-blue areas; at 9-24 s the frame is mostly blank water and grey with one thin line. Reads as a diagram, not as the reference style. The producer disclosed this as a licence-driven choice.",
+   "correction": "Source a rights-cleared raster basemap (NASA Blue Marble / Landsat / Sentinel, public domain) with a recorded licence, or at minimum add hillshade or terrain texture and brighter regional fills so each frame carries visual weight.",
+   "route_to": "asset_sourcing"
+  },
+  {
+   "area": "editing_rhythm",
+   "severity": "major",
+   "reference_t_s": 6.0,
+   "new_t_s": 9.2,
+   "reference": "A new overlay or camera state about every 2 s: 49th parallel banner, red fill, California outline, 16-state strip, Detroit arrow (every 2 s reference frame differs).",
+   "new": "Seven phases of 4.4-5.5 s. Frames at 20 s and 22 s show the same pink polygon with only a pill added; frames at 26-28 s are nearly identical. Between 9.3 s and 14.5 s only pills change.",
+   "correction": "Add intermediate beats inside each phase: neighbouring labels (CANADA, UNITED STATES, MANITOBA), a 1783 vs 1818 comparison, a second line drawn on a spoken word, so that something new appears about every 2 s.",
+   "route_to": "visual_plan"
+  },
+  {
+   "area": "visual_sequence",
+   "severity": "major",
+   "reference_t_s": 46.5,
+   "new_t_s": 29.2,
+   "reference": "Ends on the punchline map (Detroit zoomed, yellow arrow into red Canada); the spoken sign-off runs over that picture.",
+   "new": "Dissolve at 29.2 s to a blank navy text card HIDDEN PAST / MORE HIDDEN GEOGRAPHY for 2.6 s while 'Subscribe for more hidden geography' is spoken. No caption on these frames. About 8 % of runtime is an empty card, and the map bleeds through under the title during the 29.2-29.6 s dissolve.",
+   "correction": "Keep the punchline map on screen under the sign-off with captions. If a card is wanted, make it 1 s or less and put the channel bug on the map instead. Make the dissolve clean.",
+   "route_to": "assembly"
+  },
+  {
+   "area": "hook",
+   "severity": "major",
+   "reference_t_s": 0,
+   "new_t_s": 0,
+   "reference": "Hook is a surprising map claim and the 49th parallel line draws within 2 s; the picture illustrates the paradox at once.",
+   "new": "Hook sentence 'Most people think Minnesota is one connected state' is a straw-man belief nobody holds. The first 2 s show a dim Minnesota with no oddity visible. The NORTHWEST ANGLE pin and pill arrive at 3.0 s, after the claim is spoken, and the pin sits on blank territory above the amber fill, so the Angle looks like Canada, not Minnesota.",
+   "correction": "Rewrite the hook as a concrete oddity, for example 'There is a piece of Minnesota you can only drive to through Canada.' Show the Angle polygon highlighted amber at 0 s with the pin landing on the word 'piece'. Drop the 'most people think' device.",
+   "route_to": "script"
+  },
+  {
+   "area": "visual_sequence",
+   "severity": "major",
+   "reference_t_s": null,
+   "new_t_s": 26.0,
+   "reference": "Captions are 1-3 short words at about 72 % height, well inside the frame.",
+   "new": "Caption 'northernmost point of' spans x 15-1058 of 1080 px at 25.8-26.4 s (the cue before it spans 22-1065 from 25.0 s); 'the Woods' northwest' spans 22-1057 at 6.8-7.2 s; 'Negotiators trusted' 36-1044 at 9.2-9.8 s. These sit inside the 54 px side safe area; on a phone the right-hand Shorts UI can cover the last letters. Not cut off, but nearly.",
+   "correction": "Reduce caption font size or cap each cue at 2 words / 18 characters so text stays at least 54 px from each edge; re-render.",
+   "route_to": "assembly"
+  },
+  {
+   "area": "clip_relevance",
+   "severity": "minor",
+   "reference_t_s": null,
+   "new_t_s": 15.0,
+   "reference": "Labels are on subject and each figure is drawn when spoken.",
+   "new": "Content is accurate and illustrative parts are labelled (oval, schematic road). But the dashed route at 24.6-29.2 s starts at the frame edge and does not touch the Minnesota mainland or any road; no MANITOBA label is on screen during 'you must cross Manitoba'; the 'TO THE MISSISSIPPI' pill (4.8-9.1 s) is shown with no Mississippi in view.",
+   "correction": "Label MANITOBA and the Minnesota mainland in the route shot, start the dashed route at Highway 313 on the border, and show the Mississippi in the 1783 shot (or pull back on the word 'Mississippi').",
+   "route_to": "visual_plan"
+  },
+  {
+   "area": "audio",
+   "severity": "major",
+   "reference_t_s": null,
+   "new_t_s": null,
+   "reference": "Reference loudness -17.3 to -19.6 LUFS (FORMULA.md) with a human narrator; the analyst did not listen to it.",
+   "new": "edge-tts GuyNeural at +38 % rate; integrated -14.0 LUFS, loudness range 1.4 LU, RMS -17.0 dB, so heavily levelled; no music or effects (the references are also not known to have any). Pace 219.5 wpm is in range. Whether the TTS voice sounds like a narrator cannot be judged without listening.",
+   "correction": "Use a natural narrator; if TTS stays, trial a slower rate (about +25 %) and a less flat voice, and resolve the owner's open -14 vs -17..-20 LUFS conflict explicitly in FORMULA.md.",
+   "route_to": "audio"
+  },
+  {
+   "area": "script_structure",
+   "severity": "minor",
+   "reference_t_s": null,
+   "new_t_s": null,
+   "reference": "Sentences average 22.6 words (flagged unreliable); 12-word sign-off; 0-3 spoken numbers; one conversational flow.",
+   "new": "Sentences average 12.8 words, six spoken numbers, 5-word sign-off. Seven beats in the same order and 3.63 words/s are within the formula and the script is accurate and sourced, but it is dense with dates (1783, 1755, 1818, 2020) for a 32 s Short and reads as a briefing more than a story.",
+   "correction": "Cut one year (drop 1755 or 2020) and spend the saved seconds on a spoken reaction beat before the reveal.",
+   "route_to": "script"
+  },
+  {
+   "area": "motion",
+   "severity": "minor",
+   "reference_t_s": null,
+   "new_t_s": null,
+   "reference": "Camera sweeps over a globe-like raster with tilt and strong zooms; regions grow and wipe in.",
+   "new": "Pure 2D pan and zoom with easing; lines draw on; pills fade in. No tilt, no wipe fills. Mean frame difference 2.3 vs 6.6 for the reference (texture inflates the reference, indicative only).",
+   "correction": "Add region wipe-fills, a dolly or tilt on the 14.6 s reveal and a scale-pop on each figure pill.",
+   "route_to": "assembly"
+  },
+  {
+   "area": "thumbnail",
+   "severity": "major",
+   "reference_t_s": null,
+   "new_t_s": null,
+   "reference": "Packaging: 32-49 character title, a mid-video map frame with one burned-in word (thumbnail-blueprint.json).",
+   "new": "No thumbnail, title, description or tags produced for HP-S1; a title draft exists only in script.json.",
+   "correction": "Produce a packaging record and a thumbnail from a map frame with one burned-in word, per thumbnail-blueprint.json.",
+   "route_to": "thumbnail"
+  }
+ ],
+ "critical_failures": [],
+ "technical_gates_passed": true,
+ "verdict": "revise"
+}

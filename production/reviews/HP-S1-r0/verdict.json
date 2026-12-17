@@ -1,0 +1,77 @@
+{
+ "video_id": "HP-S1",
+ "reference_id": "HPS_3wFAMwKi3O0",
+ "revision": 0,
+ "weighted_score": 58.7,
+ "verdict": "revise",
+ "reviewer_verdict_claimed": "revise",
+ "reasons": [
+  "hook 62 below floor 70",
+  "visual_sequence 42 below floor 70",
+  "score 58.7 below 85"
+ ],
+ "corrections_by_route": {
+  "asset_sourcing": [
+   {
+    "severity": "major",
+    "new_t_s": 0,
+    "correction": "Source a rights-cleared raster basemap (NASA Blue Marble / Landsat / Sentinel, public domain) with a recorded licence, or at minimum add hillshade or terrain texture and brighter regional fills so each frame carries visual weight."
+   }
+  ],
+  "visual_plan": [
+   {
+    "severity": "major",
+    "new_t_s": 9.2,
+    "correction": "Add intermediate beats inside each phase: neighbouring labels (CANADA, UNITED STATES, MANITOBA), a 1783 vs 1818 comparison, a second line drawn on a spoken word, so that something new appears about every 2 s."
+   },
+   {
+    "severity": "minor",
+    "new_t_s": 15.0,
+    "correction": "Label MANITOBA and the Minnesota mainland in the route shot, start the dashed route at Highway 313 on the border, and show the Mississippi in the 1783 shot (or pull back on the word 'Mississippi')."
+   }
+  ],
+  "assembly": [
+   {
+    "severity": "major",
+    "new_t_s": 29.2,
+    "correction": "Keep the punchline map on screen under the sign-off with captions. If a card is wanted, make it 1 s or less and put the channel bug on the map instead. Make the dissolve clean."
+   },
+   {
+    "severity": "major",
+    "new_t_s": 26.0,
+    "correction": "Reduce caption font size or cap each cue at 2 words / 18 characters so text stays at least 54 px from each edge; re-render."
+   },
+   {
+    "severity": "minor",
+    "new_t_s": null,
+    "correction": "Add region wipe-fills, a dolly or tilt on the 14.6 s reveal and a scale-pop on each figure pill."
+   }
+  ],
+  "script": [
+   {
+    "severity": "major",
+    "new_t_s": 0,
+    "correction": "Rewrite the hook as a concrete oddity, for example 'There is a piece of Minnesota you can only drive to through Canada.' Show the Angle polygon highlighted amber at 0 s with the pin landing on the word 'piece'. Drop the 'most people think' device."
+   },
+   {
+    "severity": "minor",
+    "new_t_s": null,
+    "correction": "Cut one year (drop 1755 or 2020) and spend the saved seconds on a spoken reaction beat before the reveal."
+   }
+  ],
+  "audio": [
+   {
+    "severity": "major",
+    "new_t_s": null,
+    "correction": "Use a natural narrator; if TTS stays, trial a slower rate (about +25 %) and a less flat voice, and resolve the owner's open -14 vs -17..-20 LUFS conflict explicitly in FORMULA.md."
+   }
+  ],
+  "thumbnail": [
+   {
+    "severity": "major",
+    "new_t_s": null,
+    "correction": "Produce a packaging record and a thumbnail from a map frame with one burned-in word, per thumbnail-blueprint.json."
+   }
+  ]
+ }
+}
