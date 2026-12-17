@@ -81,7 +81,7 @@ def t_sharingan():
     if a.exists():
         j = json.load(open(a))
         res["analysis_keys"] = list(j)[:25]
-        res["analysis_excerpt"] = {k: (v if len(json.dumps(v, default=str)) < 300 else "...") for k, v in j.items()}
+        res["edit_excerpt"] = json.dumps(j.get("edit"), default=str)[:1500]
     rc, o = sh(f"cd sh && python scripts/sharingan.py compare {out}/sh_ref/analysis.json {out}/sh_render/analysis.json")
     res["compare_rc"] = rc
     res["compare_tail"] = o[-1200:]
@@ -96,7 +96,8 @@ def t_videoteardown():
     if m.exists():
         j = json.load(open(m))
         res["manifest_keys"] = list(j)[:25]
-        res["manifest_excerpt"] = {k: (v if len(json.dumps(v, default=str)) < 300 else "...") for k, v in j.items()}
+        res["pacing"] = j.get("pacing")
+        res["scenes_excerpt"] = json.dumps(j.get("scenes"), default=str)[:1200]
     return res
 
 
@@ -114,9 +115,8 @@ def t_editast():
         res["compare_tail"] = o[-800:]
         j = json.load(open(fs["ref"][0]))
         res["ast_top_keys"] = list(j)[:20]
-        shots = j.get("shots") or j.get("timeline", {}).get("shots") or []
-        starts = [s.get("start", s.get("t0", 0)) for s in shots if isinstance(s, dict)]
-        res["shot_starts"] = starts[:20]
+        res["timeline_excerpt"] = json.dumps(j.get("timeline"), default=str)[:1800]
+        res["stats"] = json.dumps(j.get("stats"), default=str)[:600]
     return res
 
 
@@ -177,7 +177,7 @@ def t_clap():
     x, sr = sf.read(WAV)
     x = librosa.resample(x, orig_sr=sr, target_sr=48000)
     labs = ["a person speaking", "a metronome clicking", "orchestral music", "a dog barking", "silence"]
-    inp = pr(text=labs, audios=x, sampling_rate=48000, return_tensors="pt", padding=True)
+    inp = pr(text=labs, audio=x, sampling_rate=48000, return_tensors="pt", padding=True)
     with torch.no_grad():
         lg = m(**inp).logits_per_audio.softmax(-1)[0]
     return {"zero_shot": {l: round(float(p), 3) for l, p in zip(labs, lg)}}
