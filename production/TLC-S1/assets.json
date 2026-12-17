@@ -1,0 +1,17 @@
+{
+ "video_id": "TLC-S1",
+ "assets": [
+  {"id": "mugshot", "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/BernardMadoff.jpg", "kind": "image", "out": "mugshot.jpg",
+   "origin": "wikimedia_commons", "class": "A", "licence": "Public domain (US federal government work, 17 USC 105), per the Commons file page", "author": "U.S. Department of Justice",
+   "source_url": "https://commons.wikimedia.org/wiki/File:BernardMadoff.jpg", "shows": "Bernard Madoff mugshot, 16 March 2009", "story_beat": "named target under the hook, escalation and turn", "attribution_text": "Photo: U.S. Department of Justice (public domain)"},
+  {"id": "oig_p1", "url": "https://www.sec.gov/files/oig-509.pdf", "kind": "pdf_page", "page": 1, "zoom": 2.5, "out": "oig_p1.png",
+   "origin": "other", "class": "A", "licence": "Public domain (US federal government work)", "author": "U.S. SEC Office of Inspector General",
+   "source_url": "https://www.sec.gov/files/oig-509.pdf", "shows": "Cover of OIG-509: Investigation of Failure of the SEC to Uncover Bernard Madoff's Ponzi Scheme, 31 Aug 2009", "story_beat": "b1 'SEC', authority behind the claim"},
+  {"id": "oig_p41", "url": "https://www.sec.gov/files/oig-509.pdf", "kind": "pdf_page", "page": 41, "zoom": 2.5, "out": "oig_p41.png",
+   "origin": "other", "class": "A", "licence": "Public domain (US federal government work)", "author": "U.S. SEC Office of Inspector General",
+   "source_url": "https://www.sec.gov/files/oig-509.pdf", "shows": "OIG-509 page 41: six substantive complaints 1992-2008; 2005 complaint titled 'The World's Largest Hedge Fund is a Fraud', approximately 30 red flags", "story_beat": "b2, b3 first sentence"},
+  {"id": "oig_p59", "url": "https://www.sec.gov/files/oig-509.pdf", "kind": "pdf_page", "page": 59, "zoom": 2.5, "out": "oig_p59.png",
+   "origin": "other", "class": "A", "licence": "Public domain (US federal government work)", "author": "U.S. SEC Office of Inspector General",
+   "source_url": "https://www.sec.gov/files/oig-509.pdf", "shows": "OIG-509 page 59: 'Some people feel the market', DTC account number, 'I thought it was the end game', 'was astonished'", "story_beat": "b3, b4, b5"}
+ ]
+}

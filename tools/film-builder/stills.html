@@ -1,0 +1,175 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, height=1920">
+<style>html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; } canvas { position: absolute; left: 0; top: 0; }</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="data.js"></script>
+<script src="shots.js"></script>
+<script>
+// Stills / document explainer page for OpenFilm. Reads window.TIMING (narrator) and window.SHOTS (production/<ID>/shots.js).
+// Every image comes from assets/ with a provenance record. Shots change on narrated words (events), so cuts land on the words they illustrate.
+(function () {
+  const TM = window.TIMING, SH = window.SHOTS;
+  const W = 1080, H = 1920, SAFE = 54;
+  const cv = document.getElementById("c"), g = cv.getContext("2d");
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const ease = x => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
+  const backOut = x => { const c = 1.7; x = clamp(x); return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+  const lerp = (a, b, u) => a + (b - a) * u;
+  const FONT = '"DejaVu Sans", "Liberation Sans", Arial, sans-serif';
+  const T = ref => {
+    if (typeof ref === "number") return ref;
+    const [k, v] = ref.split(":");
+    if (k === "beat") return TM.beats[v].start;
+    if (k === "beatend") return TM.beats[v].end;
+    if (k === "event") { if (TM.events[v] === undefined) throw new Error("missing event " + v); return TM.events[v]; }
+    throw new Error("bad time ref " + ref);
+  };
+  const imgs = {}, ready = [];
+  for (const s of SH.shots) if (s.src && !imgs[s.src]) {
+    const im = new Image(); im.src = s.src; imgs[s.src] = im;
+    ready.push(new Promise((ok, bad) => { im.onload = ok; im.onerror = () => bad(new Error("image " + s.src)); }));
+  }
+  const shots = SH.shots.map((s, i) => Object.assign({}, s, { t0: T(s.start) }));
+  shots.forEach((s, i) => { s.t1 = i + 1 < shots.length ? shots[i + 1].t0 : TM.duration + 0.5; });
+
+  function text(str, x, y, size, opt) {
+    opt = opt || {};
+    g.font = `${opt.weight || 800} ${size}px ${FONT}`;
+    g.textAlign = opt.align || "center"; g.textBaseline = "middle";
+    g.lineJoin = "round";
+    g.shadowColor = "rgba(0,0,0,0.85)"; g.shadowBlur = opt.shadow === undefined ? 14 : opt.shadow; g.shadowOffsetY = 4;
+    g.lineWidth = opt.stroke === undefined ? size * 0.16 : opt.stroke; g.strokeStyle = opt.strokeColor || "#000";
+    if (g.lineWidth > 0) g.strokeText(str, x, y);
+    g.shadowBlur = 0; g.shadowOffsetY = 0;
+    g.fillStyle = opt.color || "#fff"; g.fillText(str, x, y);
+  }
+  function fitSize(str, size, maxw, weight) {
+    g.font = `${weight || 800} ${size}px ${FONT}`;
+    const w = g.measureText(str).width;
+    return w > maxw ? size * maxw / w : size;
+  }
+  // Draw image region box=[x,y,w,h] (fractions of the image) into the target rect so it covers it.
+  function drawRegion(im, box, rect, alpha) {
+    const iw = im.naturalWidth, ih = im.naturalHeight;
+    let [bx, by, bw, bh] = [box[0] * iw, box[1] * ih, box[2] * iw, box[3] * ih];
+    const ra = rect[2] / rect[3];
+    if (bw / bh > ra) { const nw = bh * ra; bx += (bw - nw) / 2; bw = nw; } else { const nh = bw / ra; by += (bh - nh) / 2; bh = nh; }
+    g.globalAlpha = alpha === undefined ? 1 : alpha;
+    g.drawImage(im, bx, by, bw, bh, rect[0], rect[1], rect[2], rect[3]);
+    g.globalAlpha = 1;
+    return { bx, by, bw, bh };
+  }
+  function toScreen(m, rect, im, fx, fy) {
+    return [rect[0] + (fx * im.naturalWidth - m.bx) / m.bw * rect[2], rect[1] + (fy * im.naturalHeight - m.by) / m.bh * rect[3]];
+  }
+
+  function drawShot(s, t) {
+    const im = imgs[s.src];
+    const u = ease(clamp((t - s.t0) / Math.max(0.1, s.t1 - s.t0)));
+    const b0 = s.box || [0, 0, 1, 1], b1 = s.box2 || b0;
+    const box = b0.map((v, i) => lerp(v, b1[i], u));
+    const layout = s.layout || "full";
+    let rect = [0, 0, W, H];
+    if (layout === "card") {
+      g.filter = "blur(28px) brightness(0.45)";
+      drawRegion(im, [0, 0, 1, 1], [-60, -60, W + 120, H + 120]);
+      g.filter = "none";
+      const top = s.cardTop || 300, hgt = s.cardH || 1060;
+      rect = [60, top, W - 120, hgt];
+      const k = clamp((t - s.t0) / 0.35);
+      const e = backOut(k);
+      g.save();
+      if (s.enter === "tilt") { g.translate(W / 2, top + hgt / 2); g.rotate((1 - e) * -0.08); g.translate(-W / 2, -(top + hgt / 2) + (1 - e) * 120); }
+      g.shadowColor = "rgba(0,0,0,0.6)"; g.shadowBlur = 40;
+      g.fillStyle = "#fff"; g.fillRect(rect[0] - 6, rect[1] - 6, rect[2] + 12, rect[3] + 12);
+      g.shadowBlur = 0;
+      const m = drawRegion(im, box, rect);
+      drawMarks(s, t, m, rect, im);
+      g.restore();
+      return;
+    }
+    const m = drawRegion(im, box, rect);
+    if (s.dim) { g.fillStyle = `rgba(0,0,0,${s.dim})`; g.fillRect(0, 0, W, H); }
+    drawMarks(s, t, m, rect, im);
+  }
+  function drawMarks(s, t, m, rect, im) {
+    for (const h of s.highlights || []) {
+      const a = T(h.at); if (t < a) continue;
+      const k = ease(clamp((t - a) / 0.45));
+      const [x0, y0] = toScreen(m, rect, im, h.box[0], h.box[1]);
+      const [x1, y1] = toScreen(m, rect, im, h.box[0] + h.box[2], h.box[1] + h.box[3]);
+      if (h.style === "box") {
+        g.strokeStyle = h.color || "#ffd400"; g.lineWidth = 8;
+        g.strokeRect(x0 - 8, y0 - 8, (x1 - x0 + 16) * k, y1 - y0 + 16);
+      } else {
+        g.fillStyle = h.color || "rgba(255,212,0,0.42)";
+        g.fillRect(x0 - 4, y0, (x1 - x0 + 8) * k, y1 - y0);
+      }
+    }
+  }
+  function drawOverlays(t) {
+    for (const o of SH.overlays || []) {
+      const a = T(o.at), b = o.until ? T(o.until) : a + (o.dur || 2.2);
+      if (t < a || t > b + 0.2) continue;
+      const k = backOut((t - a) / 0.35), out = clamp((b + 0.2 - t) / 0.2);
+      g.save(); g.globalAlpha = out;
+      const y = o.y || 420;
+      g.translate(W / 2, y); g.scale(Math.max(0.05, k), Math.max(0.05, k));
+      if (o.kind === "number") {
+        const size = fitSize(o.text, o.size || 220, W - 2 * SAFE - 40, 900);
+        text(o.text, 0, 0, size, { weight: 900, color: o.color || "#ffd400", stroke: size * 0.09 });
+        if (o.sub) text(o.sub, 0, size * 0.62, Math.min(54, fitSize(o.sub, 54, W - 2 * SAFE - 40)), { color: "#fff" });
+      } else {
+        const size = fitSize(o.text, o.size || 52, W - 2 * SAFE - 80, 800);
+        g.font = `800 ${size}px ${FONT}`;
+        const w = g.measureText(o.text).width + 56, h = size + 34;
+        g.fillStyle = o.fill || "#ffd400"; g.beginPath();
+        g.roundRect(-w / 2, -h / 2, w, h, 16); g.fill();
+        text(o.text, 0, 2, size, { color: o.color || "#111", stroke: 0, shadow: 0 });
+      }
+      g.restore();
+    }
+  }
+  function drawCaption(t) {
+    const cue = (TM.cues || []).find(c => t >= c.s && t < c.e);
+    if (!cue) return;
+    const C = SH.caption || {};
+    const y = C.y || 1478, base = C.size || 82, maxw = W - 2 * SAFE - 20;
+    const words = cue.text.split(" ");
+    const size = fitSize(cue.text, base, maxw, 900);
+    g.font = `900 ${size}px ${FONT}`;
+    const space = g.measureText(" ").width;
+    const widths = words.map(w => g.measureText(w).width);
+    let x = W / 2 - (widths.reduce((a, b) => a + b, 0) + space * (words.length - 1)) / 2;
+    const kw = (C.keywords || []).map(k => k.toLowerCase());
+    words.forEach((w, i) => {
+      const plain = w.toLowerCase().replace(/[^\w%$']/g, "");
+      const hot = kw.includes(plain);
+      text(w, x + widths[i] / 2, y, size, { weight: 900, color: hot ? (C.keyword_color || "#ffd400") : "#fff" });
+      x += widths[i] + space;
+    });
+  }
+  function frame(t) {
+    g.fillStyle = SH.bg || "#000"; g.fillRect(0, 0, W, H);
+    const s = shots.filter(x => t >= x.t0 && t < x.t1).pop() || shots[0];
+    drawShot(s, t);
+    drawOverlays(t);
+    if (SH.mark) text(SH.mark, W / 2, SAFE + 60, 40, { weight: 800, color: "rgba(255,255,255,0.92)", stroke: 6 });
+    if (SH.credit && t >= T(SH.credit.from || 0)) {
+      const size = fitSize(SH.credit.text, 24, W - 2 * SAFE, 700);
+      text(SH.credit.text, W / 2, H - SAFE - 40, size, { weight: 700, stroke: 4 });
+    }
+    drawCaption(t);
+  }
+  window.film = { frame, duration: TM.duration, width: W, height: H, ready: Promise.all(ready) };
+  const q = new URLSearchParams(location.search).get("t");
+  if (q !== null) Promise.all(ready).then(() => frame(parseFloat(q)));
+})();
+</script>
+</body>
+</html>

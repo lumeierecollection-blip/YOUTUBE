@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Assemble the HP-S1 Hidden Past Short: narration, captions, event times, film.html.
-Usage: assemble.py SCRIPT.json PLAN.json FILM_DIR
+Usage: assemble.py SCRIPT.json PLAN.json FILM_DIR [PAGE.html]
+PAGE defaults to map.html beside this file; the pipeline passes stills.html or pitch.html for other channels.
 Needs FILM_DIR/geo.js (from prep_geo.py) and FILM_DIR/assets/basemap.jpg + detail.png (from prep_basemap.py). Writes FILM_DIR/{film.html,map.html,data.js,assets/voice.wav,assets/voice.vtt,assemble-report.json}.
 assets/voice.wav is the narration plus original generated sound effects (synth_sfx) and a quiet generated bed, mixed far below the voice; the loudness master runs afterwards.
 Narration: edge-tts (unofficial Microsoft endpoint, no key). Every drawn number comes from geo.js or from evidence.md; nothing is typed in the page except labels listed in map.html.
@@ -87,11 +88,11 @@ def synth_sfx(n, events, sfx_marks, rng):
     return out
 
 
-def synth_bed(n):
-    """Very quiet generated drone (A2/E3/A3 with slow swell), original, no samples."""
+def synth_bed(n, chord=None):
+    """Very quiet generated drone (default A2/E3/A3/C#4 with slow swell), original, no samples."""
     tt = np.arange(n) / RATE_HZ
     y = np.zeros(n)
-    for f, a in ((110.0, 1.0), (164.81, 0.6), (220.0, 0.45), (277.18, 0.2)):
+    for f, a in (chord or ((110.0, 1.0), (164.81, 0.6), (220.0, 0.45), (277.18, 0.2))):
         y += a * np.sin(2 * np.pi * f * tt + 0.7 * np.sin(2 * np.pi * 0.11 * tt))
     y *= 0.75 + 0.25 * np.sin(2 * np.pi * 0.17 * tt)
     fade = np.minimum(1, np.minimum(tt / 1.5, (n / RATE_HZ - tt) / 1.5))
@@ -193,7 +194,7 @@ def main():
     voice = np.frombuffer(bytes(buf), dtype=np.int16).astype(np.float64) / 32768.0
     rng = np.random.default_rng(7)
     sfx = synth_sfx(len(voice), events, sfx_marks, rng)
-    bed = 0.012 * synth_bed(len(voice))
+    bed = 0.012 * synth_bed(len(voice), script.get("music", {}).get("chord"))
     for name, sig in (("stem_voice", voice), ("stem_sfx", sfx), ("stem_music", bed)):
         pk = max(np.abs(sig).max(), 1e-9)
         sig = sig * (0.98 / pk) if pk > 0.98 else sig
@@ -208,9 +209,10 @@ def main():
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE_HZ); w.writeframes((mixed * 32767).astype(np.int16).tobytes())
 
     (fd / "data.js").write_text("window.TIMING=" + json.dumps({"duration": duration, "beats": beats, "events": events, "cues": cue_list}) + ";\n", encoding="utf-8")
-    shutil.copy(HERE / "map.html", fd / "map.html")
+    page = pathlib.Path(sys.argv[4]) if len(sys.argv) > 4 else HERE / "map.html"
+    shutil.copy(page, fd / "page.html")
     html = (f'<!doctype html>\n<html>\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=1080, height=1920">\n</head>\n<body>\n'
-            f'<section>\n  <iframe src="map.html#t=0,{duration}" at="0"></iframe>\n</section>\n'
+            f'<section>\n  <iframe src="page.html#t=0,{duration}" at="0"></iframe>\n</section>\n'
             f'<section>\n  <audio src="assets/voice.wav" at="0"></audio>\n</section>\n</body>\n</html>\n')
     (fd / "film.html").write_text(html, encoding="utf-8")
 
