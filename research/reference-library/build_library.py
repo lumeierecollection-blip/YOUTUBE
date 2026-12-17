@@ -37,12 +37,12 @@ def norm(r):
         views = num(l[1]) if len(l) >= 4 else None
         return dict(id=r["tag"], ch=PREFIX[r["tag"][:2]], fmt=r["format"], url=r["url"], title=title, src_channel=r["channel"],
                     views=views, clip_s=r["duration_s"], res=r["resolution"], rea=r["shots_rea_video"], psd=r["shots_pyscenedetect"],
-                    asl=r["avg_shot_s"], first_cut=None, voice=r["voice_ratio"], music=r["music_present"], sfx=r["sfx_candidates_per_min"],
+                    asl=r["avg_shot_s"], first_cut=None, scope=r.get("scope"), full_dur=r.get("full_duration_s"), psd_asl=r.get("psd_avg_shot_s_full"), voice=r["voice_ratio"], music=r["music_present"], sfx=r["sfx_candidates_per_min"],
                     rms=r["rms_dbfs"], peak=r["peak_dbfs"], words=r["asr_words"], wpm=r["asr_wpm"], first=r["first_speech_s"], date=None, whole=True)
     return dict(id=r["local_id"], ch=r["channel_key"], fmt=r["format"], url=r["source_url"], title=r["source_title"], src_channel=r["source_channel"],
                 views=r["source_views"], clip_s=r["analysed_clip_s"], res=r["resolution"], rea=r["shots_rea_video"], psd=r["shots_pyscenedetect_whole_frame"],
                 asl=r["avg_shot_s"], first_cut=r["first_cut_s"], voice=r["voice_ratio"], music=r["music_present"], sfx=r["sfx_candidates_per_min"],
-                rms=r["rms_dbfs"], peak=r["peak_dbfs"], words=r["asr_words"], wpm=r["asr_wpm"], first=r["first_speech_s"], date=r["upload_date"],
+                rms=r["rms_dbfs"], peak=r["peak_dbfs"], words=r["asr_words"], wpm=r["asr_wpm"], first=r["first_speech_s"], date=r["upload_date"], scope=None, full_dur=None, psd_asl=None,
                 whole=r["format"] == "shorts")
 
 
@@ -69,7 +69,7 @@ for (ch, fmt), items in sorted(groups.items()):
         rec = {
             "id": r["id"], "channel": ch, "format": fmt,
             "source": {"url": r["url"], "title": clean(r["title"]), "channel": r["src_channel"], "views_at_fetch": r["views"], "upload_date": r["date"]},
-            "analysed_clip_s": r["clip_s"], "analysed_scope": "full video" if r["whole"] else "excerpt only (first round)", "resolution": r["res"],
+            "analysed_clip_s": r["clip_s"], "analysed_scope": r["scope"] or ("full video" if r["whole"] else "excerpt only (first round)"), "full_duration_s": r["full_dur"], "pyscenedetect_avg_shot_s_whole_video": r["psd_asl"], "resolution": r["res"],
             "measured": {"shots_rea_video": r["rea"], "shots_pyscenedetect_whole_frame": r["psd"], "avg_shot_s": r["asl"], "first_cut_s": r["first_cut"],
                          "voice_ratio": r["voice"], "music_present": r["music"], "sfx_candidates_per_min": r["sfx"], "rms_dbfs": r["rms"], "peak_dbfs": r["peak"],
                          "asr_words": r["words"], "asr_wpm": r["wpm"], "first_speech_s": r["first"]},
