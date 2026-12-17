@@ -1,0 +1,94 @@
+{
+ "voice": {
+  "engine": "edge-tts (unofficial Microsoft endpoint, no key, disclosed)",
+  "name": "en-US-AndrewNeural",
+  "rate": "+28%",
+  "r1_note": "r0 used en-US-GuyNeural at +38%. r1 trial: AndrewNeural at +28% (slower per reviewer; measured F0 spread over a test paragraph 4.35 vs 4.08 semitones at +30%, so slightly less flat by that crude measure; no listening was possible). Rate raised from the planned +24% to +28% because +24% ran 35.2 s, over the cap."
+ },
+ "tts": "edge-tts (unofficial Microsoft endpoint)",
+ "total_s": 33.831,
+ "within_35s": true,
+ "words": 120,
+ "words_per_s_of_runtime": 3.55,
+ "first_word_s": 0.03,
+ "last_word_end_s": 33.151,
+ "beats": {
+  "b1": {
+   "start": 0.03,
+   "end": 3.649
+  },
+  "b2": {
+   "start": 3.959,
+   "end": 8.754
+  },
+  "b3": {
+   "start": 9.063,
+   "end": 14.894
+  },
+  "b4": {
+   "start": 15.204,
+   "end": 20.654
+  },
+  "b5": {
+   "start": 20.964,
+   "end": 26.696
+  },
+  "b6": {
+   "start": 27.006,
+   "end": 31.386
+  },
+  "b7": {
+   "start": 31.696,
+   "end": 33.151
+  }
+ },
+ "events": {
+  "t0": 0.03,
+  "angle_pin": 0.372,
+  "mn": 0.704,
+  "drive": 1.553,
+  "canada": 1.931,
+  "cam1": 2.748,
+  "maperr": 3.063,
+  "y1783": 4.105,
+  "treaty": 5.052,
+  "border": 5.648,
+  "lotw": 6.048,
+  "nwpt": 6.576,
+  "line1783": 7.699,
+  "cam2": 8.136,
+  "tomiss": 8.286,
+  "mitchell": 9.708,
+  "oval": 10.653,
+  "oval_say": 11.104,
+  "cam3": 11.654,
+  "misshl": 11.959,
+  "misspt": 12.418,
+  "gap": 13.073,
+  "react": 14.371,
+  "cam4": 15.154,
+  "y1818": 15.873,
+  "moved": 16.767,
+  "south": 18.125,
+  "parallel": 19.003,
+  "cam5": 20.914,
+  "anglefill": 21.403,
+  "usside": 21.823,
+  "area": 22.553,
+  "land": 24.138,
+  "pop": 24.741,
+  "y2020": 26.374,
+  "cam6": 26.956,
+  "northmost": 27.299,
+  "contig": 28.168,
+  "cam7": 29.45,
+  "road": 29.814,
+  "cross": 30.605,
+  "manitoba": 30.888,
+  "cam8": 31.646,
+  "subscribe": 32.468
+ },
+ "cue_count": 65,
+ "sfx_marks": 38,
+ "max_cue_chars": 17
+}

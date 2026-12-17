@@ -1,0 +1,56 @@
+{
+  "revision": 1,
+  "note": "Each event fires at a spoken word (or a beat start). 'sfx' marks an original generated effect mixed far below the voice. Revision 1: denser schedule (a new visual state about every 2 s), hook oddity at t=0, no end card.",
+  "events": [
+    {"name": "t0", "at_beat_start": "b1", "offset": 0.0},
+    {"name": "angle_pin", "beat": "b1", "word": "piece", "sfx": "ping"},
+    {"name": "mn", "beat": "b1", "word": "Minnesota"},
+    {"name": "drive", "beat": "b1", "word": "drive", "sfx": "tick"},
+    {"name": "canada", "beat": "b1", "word": "Canada", "offset": -0.15, "sfx": "pop"},
+    {"name": "cam1", "beat": "b1", "word": "bad", "offset": -0.1, "sfx": "whoosh"},
+    {"name": "maperr", "beat": "b1", "word": "map", "sfx": "pop"},
+
+    {"name": "y1783", "beat": "b2", "word": "1783", "sfx": "pop"},
+    {"name": "treaty", "beat": "b2", "word": "treaty"},
+    {"name": "border", "beat": "b2", "word": "border", "sfx": "tick"},
+    {"name": "lotw", "beat": "b2", "word": "Lake", "sfx": "ping"},
+    {"name": "nwpt", "beat": "b2", "word": "northwest", "sfx": "ping"},
+    {"name": "line1783", "beat": "b2", "word": "due", "sfx": "whoosh"},
+    {"name": "cam2", "beat": "b2", "word": "Mississippi", "offset": -0.1, "sfx": "whoosh"},
+    {"name": "tomiss", "beat": "b2", "word": "Mississippi", "offset": 0.05},
+
+    {"name": "mitchell", "beat": "b3", "word": "trusted", "sfx": "pop"},
+    {"name": "oval", "beat": "b3", "word": "lake", "offset": -0.1, "sfx": "whoosh"},
+    {"name": "oval_say", "beat": "b3", "word": "oval", "sfx": "tick"},
+    {"name": "cam3", "beat": "b3", "word": "real", "offset": -0.1, "sfx": "whoosh"},
+    {"name": "misshl", "beat": "b3", "word": "Mississippi"},
+    {"name": "misspt", "beat": "b3", "word": "never", "sfx": "ping"},
+    {"name": "gap", "beat": "b3", "word": "far", "sfx": "tick"},
+    {"name": "react", "beat": "b3", "word": "nothing", "offset": -0.25, "sfx": "pop"},
+
+    {"name": "cam4", "at_beat_start": "b4", "offset": -0.05, "sfx": "whoosh"},
+    {"name": "y1818", "beat": "b4", "word": "1818", "sfx": "pop"},
+    {"name": "moved", "beat": "b4", "word": "moved", "sfx": "tick"},
+    {"name": "south", "beat": "b4", "word": "south", "offset": -0.4, "sfx": "whoosh"},
+    {"name": "parallel", "beat": "b4", "word": "49th", "sfx": "ping"},
+
+    {"name": "cam5", "at_beat_start": "b5", "offset": -0.05, "sfx": "whoosh"},
+    {"name": "anglefill", "beat": "b5", "word": "Angle", "sfx": "ping"},
+    {"name": "usside", "beat": "b5", "word": "us", "sfx": "tick"},
+    {"name": "area", "beat": "b5", "word": "125", "offset": -0.1, "sfx": "pop"},
+    {"name": "land", "beat": "b5", "word": "land", "sfx": "tick"},
+    {"name": "pop", "beat": "b5", "word": "149", "offset": -0.1, "sfx": "pop"},
+    {"name": "y2020", "beat": "b5", "word": "2020", "sfx": "ping"},
+
+    {"name": "cam6", "at_beat_start": "b6", "offset": -0.05, "sfx": "whoosh"},
+    {"name": "northmost", "beat": "b6", "word": "northernmost", "sfx": "ping"},
+    {"name": "contig", "beat": "b6", "word": "contiguous", "sfx": "tick"},
+    {"name": "cam7", "beat": "b6", "word": "By", "offset": -0.1, "sfx": "whoosh"},
+    {"name": "road", "beat": "b6", "word": "road", "sfx": "tick"},
+    {"name": "cross", "beat": "b6", "word": "cross"},
+    {"name": "manitoba", "beat": "b6", "word": "Manitoba", "sfx": "pop"},
+
+    {"name": "cam8", "at_beat_start": "b7", "offset": -0.05, "sfx": "whoosh"},
+    {"name": "subscribe", "beat": "b7", "word": "hidden", "sfx": "pop"}
+  ]
+}

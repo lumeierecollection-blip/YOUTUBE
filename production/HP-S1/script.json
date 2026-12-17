@@ -9,8 +9,9 @@
  "voice": {
   "engine": "edge-tts (unofficial Microsoft endpoint, no key, disclosed)",
   "name": "en-US-AndrewNeural",
-  "rate": "+28%",
-  "r1_note": "r0 used en-US-GuyNeural at +38%. r1 trial: AndrewNeural at +28% (slower per reviewer; measured F0 spread over a test paragraph 4.35 vs 4.08 semitones at +30%, so slightly less flat by that crude measure; no listening was possible). Rate raised from the planned +24% to +28% because +24% ran 35.2 s, over the cap."
+  "rate": "+18%",
+  "r1_note": "r0 used en-US-GuyNeural at +38%. r1 trial: AndrewNeural at +28% (slower per reviewer; measured F0 spread over a test paragraph 4.35 vs 4.08 semitones at +30%, so slightly less flat by that crude measure; no listening was possible). Rate raised from the planned +24% to +28% because +24% ran 35.2 s, over the cap.",
+  "r2_note": "r1 AndrewNeural +28% measured 240.6 wpm in review r1 (reference maximum 234). r2: +18% and 11 fewer words; no listening was possible, so naturalness is unjudged."
  },
  "timing": {
   "within_beat_gap_s": 0.12,
@@ -62,7 +63,7 @@
    "id": "b2",
    "function": "context",
    "sentences": [
-    "The 1783 treaty ran the border to Lake of the Woods' northwest point, then due west to the Mississippi."
+    "The peace treaty ran the border to Lake of the Woods' northwest point, then due west to the Mississippi."
    ],
    "facts": [
     "F1"
@@ -107,14 +108,14 @@
    "id": "b5",
    "function": "evidence",
    "sentences": [
-    "That left the Angle in the US: about 125 square miles of land, and 149 residents in 2020."
+    "That left the Angle in the US, with only 149 residents."
    ],
    "facts": [
     "F2",
     "F5"
    ],
    "devices": [
-    "two figures"
+    "one spoken figure (149); the area (about 125 square miles) is on screen only"
    ]
   },
   {
@@ -218,6 +219,6 @@
   "differences": "Hook type departs from the reference (disclosed). Sentences are shorter, more numbers are spoken and the sign-off is shorter than in the reference; the first two follow the topic and the 35 s cap. The cut count is about one new on-screen event every 0.7 s (median), faster than the reference's about every 2 s.",
   "not_an_acceptance_score": true
  },
- "revision": 1,
+ "revision": 2,
  "subject_note": "r1: spoken years cut from four to three (1783, 1818, 2020); the 1755 map year is shown on screen only."
 }

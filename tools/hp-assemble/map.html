@@ -41,12 +41,17 @@
   const NSS = { "vector-effect": "non-scaling-stroke" };
 
   el("rect", { x: 0, y: 0, width: 1080, height: 1920, fill: "#0b2239" });
+  const gdefs = el("defs", {});
+  const grad = el("linearGradient", { id: "capg", x1: 0, y1: 0, x2: 0, y2: 1 }, gdefs);
+  el("stop", { offset: 0, "stop-color": "#06121f", "stop-opacity": 0 }, grad);
+  el("stop", { offset: 0.35, "stop-color": "#06121f", "stop-opacity": 0.6 }, grad);
+  el("stop", { offset: 1, "stop-color": "#06121f", "stop-opacity": 0.78 }, grad);
   const world = el("g", {});
   const defs = el("defs", {}, world);
   const clip = el("clipPath", { id: "angleclip" }, defs);
   el("rect", { x: wx(K.nw[0]), y: wy(K.nw[1]) - 0.001, width: wx(-93) - wx(K.nw[0]), height: (K.nw[1] - K.line1818.filter(p => p[1] < 49.0)[0][1]) + 0.001 }, clip);
 
-  // NASA imagery: Blue Marble wide, MODIS detail on top (both from assets/, fetched at build time).
+  // NASA imagery: Landsat WELD true colour (GIBS), wide plus detail from one source (assets/, fetched at build time).
   const imgReady = [];
   const image = (href, w, s, e, n) => {
     const im = el("image", { x: wx(w), y: wy(n), width: wx(e) - wx(w), height: n - s, preserveAspectRatio: "none" }, world);
@@ -55,7 +60,7 @@
     return im;
   };
   image("assets/basemap.jpg", -101, 42, -86, 53);
-  image("assets/detail.png", -96.6, 48.6, -94.0, 49.8);
+  image("assets/detail.png", -97.0, 48.3, -93.6, 50.0);
 
   const tint = {};
   for (const c in G.countries) for (const r of G.countries[c]) (tint[c] = tint[c] || []).push(el("path", Object.assign({ d: pathOf(r), fill: c === "CAN" ? "#0a1f5c" : "#2a7bff", "fill-opacity": 0, stroke: "#ffffff", "stroke-width": 2.6, "stroke-opacity": 0.85 }, NSS), world));
@@ -75,8 +80,8 @@
   const oval = el("ellipse", { cx: 0, cy: 0, rx: 1, ry: 1, fill: "none", stroke: "#ffffff", "stroke-width": 6, "stroke-dasharray": "22 16", opacity: 0 }, over);
   const gap = line("#ffffff", 5);
   gap.setAttribute("stroke-dasharray", "4 14");
-  const route = line("#7dff9a", 10);
-  route.setAttribute("stroke-dasharray", "26 18");
+  const route = line("#ffe14d", 16);
+  const arrow = el("path", { d: "", fill: "#ffe14d", stroke: "#06121f", "stroke-width": 3, "stroke-linejoin": "round", opacity: 0 }, over);
   const hint = line("#7dff9a", 8);
   hint.setAttribute("stroke-dasharray", "20 16");
   const xmark = [line("#ff3b30", 14), line("#ff3b30", 14)];
@@ -130,18 +135,23 @@
   };
   gtxt("CANADA", -96.5, 51.6, 96, "#d6e6ff", () => 0.0, () => B.b2.start, 0.75);
   gtxt("UNITED STATES", -96.5, 44.6, 58, "#d6e6ff", () => 0.0, () => B.b2.start, 0.7);
-  gtxt("MINNESOTA", -94.3, 46.0, 62, "#fff1cf", () => E("mn"), () => E("cam1") + 0.3);
   gtxt("MANITOBA", -97.6, 50.4, 44, "#d6e6ff", () => 0.4, () => E("cam1") - 0.3, 0.8);
   gtxt("ONTARIO", -92.4, 50.2, 44, "#d6e6ff", () => 0.4, () => E("cam1") - 0.3, 0.8);
   gtxt("CANADA", -94.75, 49.43, 44, "#d6e6ff", () => E("cam5") + 0.3, () => E("cam7"), 0.85);
   gtxt("MINNESOTA (US)", -95.35, 48.8, 44, "#fff1cf", () => E("usside"), () => E("cam7"), 0.9);
   gtxt("CANADA", -95.1, 49.62, 56, "#d6e6ff", () => E("cam7") + 0.3, () => END + 1, 0.85);
-  gtxt("MANITOBA", -96.3, 49.35, 52, "#ffffff", () => E("cross") - 0.1, () => END + 1, 1);
+  gtxt("MANITOBA", -96.3, 49.35, 52, "#ffffff", () => E("cam8") - 0.1, () => END + 1, 1);
   gtxt("MINNESOTA MAINLAND", -95.3, 48.58, 38, "#fff1cf", () => E("cam7") + 0.2, () => END + 1, 0.95);
   gtxt("ANGLE", -94.9, 49.14, 34, "#fff1cf", () => E("cam5") + 0.4, () => E("cam7"), 0.95);
 
   const cap = el("text", { x: 540, y: 1385, "text-anchor": "middle", "font-size": 84, "font-weight": 800, fill: "#ffffff", opacity: 0 }, over);
   cap.setAttribute("class", "halo"); cap.setAttribute("stroke-width", "10");
+  const capBack = el("rect", { x: 0, y: 1240, width: 1080, height: 260, fill: "url(#capg)" }, over);
+  over.insertBefore(capBack, cap);
+  const dotsNote = el("text", { x: 540, y: 1490, "text-anchor": "middle", "font-size": 26, fill: "#ffffff", opacity: 0 }, over);
+  dotsNote.textContent = "1 DOT = 1 RESIDENT (ILLUSTRATIVE)"; dotsNote.setAttribute("class", "halo");
+  const credit = el("text", { x: 540, y: 1500, "text-anchor": "middle", "font-size": 22, fill: "#ffffff", "fill-opacity": 0.9, opacity: 0 }, over);
+  credit.textContent = "IMAGERY: NASA EOSDIS GIBS (LANDSAT) · MAP DATA: NATURAL EARTH"; credit.setAttribute("class", "halo");
   const bug = el("text", { x: 60, y: 110, "font-size": 40, fill: "#ffffff", "fill-opacity": 0.85, "letter-spacing": 6 }, over);
   bug.textContent = "HIDDEN PAST"; bug.setAttribute("class", "halo");
   const bar = el("g", { opacity: 0 }, over);
@@ -150,44 +160,38 @@
   barTxt.setAttribute("class", "halo");
 
   pins.angle.label = null;
-  label("angle", { text: "NORTHWEST ANGLE", lon: ANGLE[0], lat: ANGLE[1], dx: 0, dy: -120, t0: () => E("angle_pin"), t1: () => E("cam1") + 0.3, accent: "#ff4f9a", size: 36 });
-  slot("canada", "ONLY ROUTE: THROUGH CANADA", "A", () => E("canada"), () => E("cam1") + 0.2, "#d6e6ff", 34);
-  slot("maperr", "A MAP ERROR", "B", () => E("maperr"), () => E("y1783") - 0.05, "#ff5a4d", 40);
-  slot("y1783", "1783: TREATY OF PARIS", "A", () => E("y1783"), () => E("lotw") - 0.1, "#ff5a4d", 38);
-  slot("treaty", "ART. 2: THE NEW BORDER", "B", () => E("treaty"), () => E("lotw") + 0.1, "#ffffff", 34);
-  slot("lotw", "LAKE OF THE WOODS", "A", () => E("lotw"), () => E("nwpt") + 0.9, "#ffffff", 38);
-  slot("nw", "LAKE'S NW POINT", "B", () => E("nwpt"), () => E("nwpt") + 1.5, "#ffe14d", 36);
-  slot("l1783", "1783: DUE WEST", "A", () => E("line1783") + 0.1, () => E("line1783") + 1.4, "#ff5a4d", 40);
-  slot("tomiss", "TO THE MISSISSIPPI", "B", () => E("tomiss"), () => E("tomiss") + 1.2, "#38d6ff", 36);
-  slot("mitchell", "MITCHELL MAP, 1755", "A", () => E("mitchell"), () => E("oval_say") - 0.1, "#ffffff", 36);
-  slot("oval", "OVAL LAKE (ILLUSTRATION)", "B", () => E("oval"), () => E("misshl") - 0.1, "#ffffff", 30);
-  slot("misshl", "MISSISSIPPI RIVER", "A", () => E("misshl"), () => E("misshl") + 1.3, "#38d6ff", 36);
-  slot("misstop", "RIVER'S NORTH END: 47.5°N", "B", () => E("misspt"), () => E("gap") + 0.6, "#38d6ff", 34);
-  slot("gap", "LINE AT 49.4°N: 1.9° NORTH OF IT", "A", () => E("gap") + 0.1, () => E("react") + 0.3, "#ff5a4d", 32);
-  slot("react", "NO RIVER THERE", "B", () => E("react"), () => E("cam4") + 0.4, "#ff3b30", 42, "#5a0f0a");
-  slot("y1818", "CONVENTION OF 1818", "A", () => E("y1818"), () => E("south") + 0.1, "#ffe14d", 38);
-  slot("moved", "THE FIX: MOVE THE LINE", "B", () => E("moved"), () => E("south") + 0.2, "#ffe14d", 34);
-  slot("s1818", "1818: DUE SOUTH", "B", () => E("south") + 0.45, () => E("parallel") + 0.9, "#ffe14d", 38);
-  slot("par", "49TH PARALLEL", "A", () => E("parallel") + 0.2, () => E("cam5") - 0.1, "#ff5a4d", 40, "#b3261e");
-  slot("angle2", "THE ANGLE: US TERRITORY", "B", () => E("anglefill"), () => E("area") + 0.1, "#ffb020", 34);
-  slot("area", "ABOUT 125 SQ MI OF LAND", "A", () => E("area"), () => E("pop") + 0.4, "#ffb020", 36);
-  slot("pop", "149 RESIDENTS (2020)", "B", () => E("pop"), () => E("cam6") - 0.1, "#ffffff", 40);
-  slot("dots", "1 DOT = 1 RESIDENT (ILLUSTRATIVE)", "C", () => E("pop") + 0.2, () => E("cam6") - 0.1, "#ffffff", 30);
-  slot("north", "NORTHERNMOST POINT OF THE CONTIGUOUS US", "A", () => E("northmost"), () => E("cam7") + 0.1, "#ffe14d", 31);
-  slot("route", "ROUTE (SCHEMATIC)", "B", () => E("road") - 0.1, () => E("manitoba") + 1.6, "#7dff9a", 34);
-  slot("hwy", "MN HWY 313 TO THE BORDER", "A", () => E("road") + 0.1, () => E("manitoba") + 0.6, "#ffffff", 30);
+  label("angle", { text: "NORTHWEST ANGLE", lon: ANGLE[0], lat: ANGLE[1], dx: 0, dy: -120, t0: () => E("angle_pin"), t1: () => E("drive") - 0.05, accent: "#ff4f9a", size: 36 });
+  slot("canada", "ONLY ROUTE: THROUGH CANADA", "A", () => E("drive"), () => E("cam1") + 0.2, "#d6e6ff", 34);
+  slot("y1783", "1783: TREATY OF PARIS", "A", () => E("treaty"), () => E("lotw") - 0.05, "#ff5a4d", 38);
+  slot("lotw", "LAKE OF THE WOODS", "A", () => E("lotw"), () => E("cam2") - 0.05, "#ffffff", 38);
+  slot("misshl", "MISSISSIPPI RIVER", "A", () => E("cam2"), () => E("cam2") + 1.35, "#38d6ff", 36);
+  slot("l1783", "1783: LINE ENDS AT THE RIVER", "A", () => E("cam2") + 1.4, () => E("oval") - 0.05, "#ff5a4d", 36);
+  slot("oval", "1755 MITCHELL MAP: OVAL LAKE (ILLUSTRATION)", "A", () => E("oval"), () => E("cam3") + 0.5, "#ffffff", 30);
+  slot("misstop", "RIVER'S NORTH END: 47.5°N", "A", () => E("cam3") + 0.5, () => E("gap") - 0.05, "#38d6ff", 34);
+  slot("gap", "LINE AT 49.4°N: 1.9° NORTH OF IT", "A", () => E("gap"), () => E("react") - 0.05, "#ff5a4d", 32);
+  slot("react", "NO RIVER THERE", "A", () => E("react"), () => E("cam4") + 0.1, "#ff3b30", 42, "#5a0f0a");
+  slot("y1818", "CONVENTION OF 1818", "A", () => E("cam4") + 0.1, () => E("cam4") + 1.45, "#ffe14d", 38);
+  slot("moved", "THE FIX: MOVE THE LINE", "A", () => E("cam4") + 1.5, () => E("south") - 0.05, "#ffe14d", 36);
+  slot("s1818", "1818: DUE SOUTH", "A", () => E("south") + 0.3, () => E("parallel") - 0.05, "#ffe14d", 38);
+  slot("par", "49TH PARALLEL", "A", () => E("parallel"), () => E("cam5") - 0.1, "#ff5a4d", 40, "#b3261e");
+  slot("angle2", "THE ANGLE: US TERRITORY", "A", () => E("usside"), () => E("pop") - 0.05, "#ffb020", 36);
+  slot("pop", "149 RESIDENTS (2020) · ~125 SQ MI", "A", () => E("pop"), () => E("cam6") - 0.1, "#ffffff", 38);
+  slot("north", "NORTHERNMOST POINT OF THE CONTIGUOUS US", "A", () => E("cam6") + 0.25, () => E("cam6") + 1.75, "#ffe14d", 31);
+  slot("lat", "LATITUDE 49.4°N", "A", () => E("cam6") + 1.8, () => E("cam7") - 0.05, "#ffe14d", 40);
+  slot("hwy", "MN HWY 313 TO THE BORDER", "A", () => E("cam7"), () => E("cam8") - 0.05, "#ffffff", 32);
+  slot("route", "ROUTE: THROUGH MANITOBA", "A", () => E("cam8"), () => E("subscribe") - 0.05, "#ffe14d", 40, "#8a1c1c");
   slot("more", "MORE HIDDEN GEOGRAPHY", "A", () => E("subscribe"), () => END + 1, "#ffe14d", 38);
 
   const CAMK = [
     { at: () => 0, c0: [-94.6, 47.2, 215], c1: [-94.7, 47.8, 245], dur: 0 },
     { at: () => E("cam1"), c0: [-95.2, 49.05, 560], c1: [-95.2, 49.1, 600], dur: 1.3 },
     { at: () => E("cam2"), c0: [-96.0, 48.5, 330], c1: [-95.95, 48.45, 345], dur: 1.0 },
-    { at: () => E("cam3"), c0: [-95.5, 48.35, 430], c1: [-95.45, 48.4, 450], dur: 1.0 },
+    { at: () => E("cam3"), c0: [-95.5, 47.95, 400], c1: [-95.45, 48.0, 415], dur: 1.0 },
     { at: () => E("cam4"), c0: [-95.0, 49.1, 920], c1: [-95.1, 49.12, 1000], dur: 0.9 },
     { at: () => E("cam5"), c0: [-95.0, 49.2, 1650], c1: [-95.0, 49.18, 1800], dur: 1.1 },
     { at: () => E("cam6"), c0: [-95.2, 49.0, 800], c1: [-95.3, 48.95, 760], dur: 1.1 },
-    { at: () => E("cam7"), c0: [-95.6, 48.95, 520], c1: [-95.6, 48.9, 480], dur: 1.0 },
-    { at: () => E("cam8"), c0: [-95.4, 48.9, 450], c1: [-95.4, 48.9, 400], dur: 1.0 }
+    { at: () => E("cam7"), c0: [-95.3, 49.0, 560], c1: [-95.3, 49.0, 640], dur: 0.7 },
+    { at: () => E("cam8"), c0: [-95.3, 49.0, 760], c1: [-95.3, 49.0, 900], dur: 0.6 }
   ];
   const mix = (p, q, u) => [lerp(p[0], q[0], u), lerp(p[1], q[1], u), Math.exp(lerp(Math.log(p[2]), Math.log(q[2]), u))];
   function camera(t) {
@@ -233,12 +237,12 @@
     const Z = cam[2];
     world.setAttribute("transform", `translate(${540 - wx(cam[0]) * Z} ${960 - wy(cam[1]) * Z}) scale(${Z})`);
 
-    const canA = 0.16 + 0.2 * fade(t, E("canada"), E("cam1"), 0.4) + 0.1 * fade(t, E("cam5"), undefined, 0.5);
-    tint.CAN.forEach(p => p.setAttribute("fill-opacity", canA.toFixed(3)));
-    const usA = 0.2 * fade(t, E("usside"), undefined, 0.5) + 0.1 * fade(t, E("contig"), undefined, 0.5);
+    const payoff = fade(t, E("cam8"), undefined, 0.5);
+    const canA = 0.1 + 0.2 * fade(t, E("drive"), E("cam1"), 0.4) + 0.1 * fade(t, E("cam5"), E("cam8"), 0.5);
+    tint.CAN.forEach(p => { p.setAttribute("fill", payoff > 0 ? "#d62828" : "#0a1f5c"); p.setAttribute("fill-opacity", (payoff > 0 ? lerp(0.1, 0.5, payoff) : canA).toFixed(3)); });
+    const usA = 0.2 * fade(t, E("usside"), E("cam8"), 0.5);
     tint.USA.forEach(p => p.setAttribute("fill-opacity", usA.toFixed(3)));
-    const mn = fade(t, 0.0, E("cam1") + 0.3, 0.5) * (0.12 + 0.2 * fade(t, E("mn"), undefined, 0.5));
-    mnFill.forEach(p => { p.setAttribute("fill-opacity", mn.toFixed(3)); p.setAttribute("stroke-opacity", (fade(t, E("mn") - 0.3, E("cam1") + 0.3, 0.5)).toFixed(3)); });
+    mnFill.forEach(p => { p.setAttribute("fill-opacity", "0"); p.setAttribute("stroke-opacity", (0.8 * fade(t, 0.0, E("cam1") + 0.3, 0.5)).toFixed(3)); });
     const pulse = 0.5 + 0.5 * Math.sin(t * 5);
     const angA = t < E("cam1") ? 0.72 + 0.18 * pulse : (t < E("cam5") ? 0.42 : (t < E("cam7") ? 0.62 + 0.12 * pulse : 0.38));
     angleFill.setAttribute("fill-opacity", angA.toFixed(3));
@@ -277,27 +281,36 @@
     const bx = sx(-95.75) - 30, by0 = sy(K.miss_top[1]), by1 = sy(K.nw[1]);
     bracket.setAttribute("d", `M${bx + 16} ${by0}L${bx} ${by0}L${bx} ${by1}L${bx + 16} ${by1}`);
     bracket.setAttribute("opacity", (0.9 * fade(t, E("gap") + 0.5, E("cam4"), 0.3)).toFixed(3));
-    const xs = clamp((t - E("react")) / 0.35), xo = Math.min(1, fade(t, E("react"), E("cam4") + 0.3, 0.2));
+    const xs = clamp((t - E("react")) / 0.35), xo = Math.min(1, fade(t, E("react"), E("cam4") + 0.1, 0.2));
     const xr = 38 * backOut(xs), xcx = sx(XM[0]), xcy = sy(XM[1]);
     xmark[0].setAttribute("d", `M${xcx - xr} ${xcy - xr}L${xcx + xr} ${xcy + xr}`);
     xmark[1].setAttribute("d", `M${xcx - xr} ${xcy + xr}L${xcx + xr} ${xcy - xr}`);
     xmark.forEach(x => x.setAttribute("opacity", xo.toFixed(3)));
     hint.setAttribute("d", scr(partial(HINT, ease(clamp((t - E("drive")) / 1.3)))));
     hint.setAttribute("opacity", (0.9 * fade(t, E("drive"), E("cam1") + 0.2, 0.3)).toFixed(3));
-    route.setAttribute("d", scr(partial(ROUTE, ease(clamp((t - E("road")) / 2.2)))));
-    route.setAttribute("opacity", fade(t, E("road"), undefined, 0.3).toFixed(3));
+    const rf = ease(clamp((t - E("cam7") - 0.35) / 1.3)), rp = partial(ROUTE, rf);
+    route.setAttribute("d", scr(rp));
+    route.setAttribute("opacity", fade(t, E("cam7") + 0.35, undefined, 0.3).toFixed(3));
+    route.setAttribute("stroke-width", (14 + 6 * payoff).toFixed(1));
+    { const q = rp[rp.length - 1], r0 = rp[Math.max(0, rp.length - 2)];
+      const ax = sx(q[0]), ay = sy(q[1]), ang = Math.atan2(sy(q[1]) - sy(r0[1]), sx(q[0]) - sx(r0[0])), L = 34, W = 24;
+      const c = Math.cos(ang), n = Math.sin(ang);
+      arrow.setAttribute("d", `M${(ax + c * L).toFixed(1)} ${(ay + n * L).toFixed(1)}L${(ax - n * W).toFixed(1)} ${(ay + c * W).toFixed(1)}L${(ax + n * W).toFixed(1)} ${(ay - c * W).toFixed(1)}Z`);
+      arrow.setAttribute("opacity", (rf > 0.02 ? fade(t, E("cam7") + 0.35, undefined, 0.3) : 0).toFixed(3)); }
 
-    const nd = Math.floor(dots.length * ease(clamp((t - E("pop")) / 1.5)));
+    const nd = Math.floor(dots.length * ease(clamp((t - E("pop")) / 1.2)));
+    dotsNote.setAttribute("opacity", (0.95 * fade(t, E("pop") + 0.2, E("cam6") - 0.1, 0.3)).toFixed(3));
+    credit.setAttribute("opacity", fade(t, END - 1.8, undefined, 0.4).toFixed(3));
     const da = fade(t, E("pop"), E("cam6"), 0.3);
     dots.forEach((d, i) => { d.c.setAttribute("cx", sx(d.lo).toFixed(1)); d.c.setAttribute("cy", sy(d.la).toFixed(1)); d.c.setAttribute("opacity", (i < nd ? da : 0).toFixed(3)); });
 
     const pul = 1 + 0.22 * Math.sin(t * 6);
     const pinA = {
       angle: fade(t, E("angle_pin"), E("cam2"), 0.2) * (t >= E("cam1") ? 0.0 + fade(t, E("cam1"), E("cam1") + 0.3, 0.3) * 0 + 1 : 1) * (t < E("cam1") + 0.3 ? 1 : 0),
-      nw: fade(t, E("nwpt"), E("cam4") + 0.3, 0.2),
-      miss: fade(t, E("misspt"), E("cam4"), 0.2),
-      main: fade(t, E("road") - 0.1, undefined, 0.3),
-      hwy: fade(t, E("road") + 0.1, undefined, 0.3)
+      nw: Math.max(fade(t, E("lotw") + 0.5, E("cam3"), 0.2), fade(t, E("nwback"), E("cam5"), 0.2)),
+      miss: fade(t, E("cam3") + 0.5, E("cam4"), 0.2),
+      main: fade(t, E("cam7"), undefined, 0.3),
+      hwy: fade(t, E("cam7") + 0.1, undefined, 0.3)
     };
     for (const id in pins) {
       const p = pins[id];
@@ -341,7 +354,7 @@
     barLine.setAttribute("d", `M0 0L${px.toFixed(1)} 0M0 -12L0 12M${px.toFixed(1)} -12L${px.toFixed(1)} 12`);
     barTxt.textContent = best + " MI";
     bar.setAttribute("transform", "translate(60 1560)");
-    bar.setAttribute("opacity", (0.9 * fade(t, E("border"), undefined, 0.5)).toFixed(3));
+    bar.setAttribute("opacity", (0.9 * fade(t, E("treaty") + 0.6, undefined, 0.5)).toFixed(3));
   }
 
   window.film = { frame, duration: TM.duration, width: 1080, height: 1920, ready: Promise.all(imgReady) };
