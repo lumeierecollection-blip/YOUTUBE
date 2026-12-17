@@ -43,3 +43,10 @@ This is a status report, not a completion claim. The Definition of Done is NOT m
 2. RL board: new layout that uses the full portrait frame and an animated arrow along the logged pass, rendered as an OpenFilm page.
 3. Build routes and produce one Short and one long-form each for AI Tested and The Last Clause; regenerate Hidden Past with an evidence list first.
 4. Break the `clone-grammar.json` coupling, then retire the old RE system (`RE-SYSTEM-RETIREMENT-PLAN.md`).
+
+## Update 2026-12-18: reference-faithful replication directive
+
+- Repo verification: `research/tool-benchmarks/REPO-VERIFICATION-2026-12-17.md` (33 tools: 19 working-tested on synthetic fixtures only, 6 not installed, 3 not found, 5 rejected). No accuracy claim on real references.
+- Blueprint schemas, `tools/blueprint/measure.py`, `validate.py`, `qc/comparison_review.py` exist. Blueprints and per-format `FORMULA.md` exist for Moon, Species, AI Explained, bycloud, Hidden Past and Rival Lines (Shorts and long, where media was analysed). Audio, music and SFX are unmeasured in all of them.
+- Benchmark HP-S1 (Hidden Past Short): independent reviews r0 58.7, r1 76.6, r2 81.3 (needs 85). PARKED after 2 revisions. Floors pass, no critical failure. Weakest: audio 55 (never listened to; -14 LUFS gate vs references -17 to -20, an owner decision), motion 72. Evidence: `production/reviews/HP-S1-r*`.
+- Accepted benchmark videos: still 0.
