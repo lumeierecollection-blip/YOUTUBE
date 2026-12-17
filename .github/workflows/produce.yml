@@ -17,7 +17,9 @@ on:
 permissions:
   contents: read
 
-concurrency: { group: produce-${{ github.sha }}, cancel-in-progress: false }
+concurrency:
+  group: produce-${{ github.sha }}
+  cancel-in-progress: false
 
 jobs:
   build:
