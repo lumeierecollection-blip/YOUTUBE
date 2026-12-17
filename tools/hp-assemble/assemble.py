@@ -192,7 +192,14 @@ def main():
     sfx_marks = [(ev["name"], ev["sfx"]) for ev in plan["events"] if "sfx" in ev]
     voice = np.frombuffer(bytes(buf), dtype=np.int16).astype(np.float64) / 32768.0
     rng = np.random.default_rng(7)
-    mixed = voice + synth_sfx(len(voice), events, sfx_marks, rng) + 0.012 * synth_bed(len(voice))
+    sfx = synth_sfx(len(voice), events, sfx_marks, rng)
+    bed = 0.012 * synth_bed(len(voice))
+    for name, sig in (("stem_voice", voice), ("stem_sfx", sfx), ("stem_music", bed)):
+        pk = max(np.abs(sig).max(), 1e-9)
+        sig = sig * (0.98 / pk) if pk > 0.98 else sig
+        with wave.open(str(fd / "assets" / f"{name}.wav"), "wb") as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE_HZ); w.writeframes((sig * 32767).astype(np.int16).tobytes())
+    mixed = voice + sfx + bed
     peak = np.abs(mixed).max()
     if peak > 0.98:
         mixed *= 0.98 / peak

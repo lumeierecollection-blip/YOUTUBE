@@ -42,10 +42,8 @@
 
   el("rect", { x: 0, y: 0, width: 1080, height: 1920, fill: "#0b2239" });
   const gdefs = el("defs", {});
-  const grad = el("linearGradient", { id: "capg", x1: 0, y1: 0, x2: 0, y2: 1 }, gdefs);
-  el("stop", { offset: 0, "stop-color": "#06121f", "stop-opacity": 0 }, grad);
-  el("stop", { offset: 0.35, "stop-color": "#06121f", "stop-opacity": 0.6 }, grad);
-  el("stop", { offset: 1, "stop-color": "#06121f", "stop-opacity": 0.78 }, grad);
+  const shadow = el("filter", { id: "capshadow", x: "-10%", y: "-40%", width: "120%", height: "180%" }, gdefs);
+  el("feDropShadow", { dx: 0, dy: 4, stdDeviation: 6, "flood-color": "#000000", "flood-opacity": 0.85 }, shadow);
   const world = el("g", {});
   const defs = el("defs", {}, world);
   const clip = el("clipPath", { id: "angleclip" }, defs);
@@ -146,13 +144,12 @@
 
   const cap = el("text", { x: 540, y: 1385, "text-anchor": "middle", "font-size": 84, "font-weight": 800, fill: "#ffffff", opacity: 0 }, over);
   cap.setAttribute("class", "halo"); cap.setAttribute("stroke-width", "10");
-  const capBack = el("rect", { x: 0, y: 1240, width: 1080, height: 260, fill: "url(#capg)" }, over);
-  over.insertBefore(capBack, cap);
+  cap.setAttribute("filter", "url(#capshadow)");
   const dotsNote = el("text", { x: 540, y: 1490, "text-anchor": "middle", "font-size": 26, fill: "#ffffff", opacity: 0 }, over);
   dotsNote.textContent = "1 DOT = 1 RESIDENT (ILLUSTRATIVE)"; dotsNote.setAttribute("class", "halo");
   const credit = el("text", { x: 540, y: 1500, "text-anchor": "middle", "font-size": 22, fill: "#ffffff", "fill-opacity": 0.9, opacity: 0 }, over);
   credit.textContent = "IMAGERY: NASA EOSDIS GIBS (LANDSAT) · MAP DATA: NATURAL EARTH"; credit.setAttribute("class", "halo");
-  const bug = el("text", { x: 60, y: 110, "font-size": 40, fill: "#ffffff", "fill-opacity": 0.85, "letter-spacing": 6 }, over);
+  const bug = el("text", { x: 76, y: 116, "font-size": 40, fill: "#ffffff", "fill-opacity": 0.85, "letter-spacing": 6 }, over);
   bug.textContent = "HIDDEN PAST"; bug.setAttribute("class", "halo");
   const bar = el("g", { opacity: 0 }, over);
   const barLine = el("path", { d: "", fill: "none", stroke: "#ffffff", "stroke-width": 6 }, bar);
@@ -353,7 +350,7 @@
     const px = best * mi;
     barLine.setAttribute("d", `M0 0L${px.toFixed(1)} 0M0 -12L0 12M${px.toFixed(1)} -12L${px.toFixed(1)} 12`);
     barTxt.textContent = best + " MI";
-    bar.setAttribute("transform", "translate(60 1560)");
+    bar.setAttribute("transform", "translate(76 1560)");
     bar.setAttribute("opacity", (0.9 * fade(t, E("treaty") + 0.6, undefined, 0.5)).toFixed(3));
   }
 
