@@ -61,6 +61,7 @@ def main():
     ap.add_argument("--format", required=True, choices=["shorts", "long"])
     ap.add_argument("--asr", required=True)
     ap.add_argument("--psd")
+    ap.add_argument("--cuts-json", help="lite.json with duration_s and cut_times (ffmpeg scene 0.30, 320 px)")
     ap.add_argument("--duration", type=float)
     ap.add_argument("--source-url", default="")
     ap.add_argument("--out", required=True)
@@ -71,8 +72,13 @@ def main():
     asr = json.load(open(a.asr, encoding="utf-8"))
     lines = [l for l in asr["lines"] if l.get("text", "").strip()]
     cuts, psd_end = ([], 0.0)
+    detector = "PySceneDetect detect-content (default threshold)"
     if a.psd:
         cuts, psd_end = load_cuts(a.psd)
+    elif a.cuts_json:
+        lj = json.load(open(a.cuts_json, encoding="utf-8"))
+        cuts, psd_end = [0.0] + lj["cut_times"], float(lj["duration_s"])
+        detector = "ffmpeg scene>0.30 on 320 px frames (light pass; misses gradual changes and page scrolls)"
     dur = a.duration or psd_end or (lines[-1]["end"] if lines else 0.0)
 
     text = " ".join(l["text"].strip() for l in lines)
@@ -82,7 +88,7 @@ def main():
     first = lines[0]["start"] if lines else 0.0
     gaps = [lines[i + 1]["start"] - lines[i]["end"] for i in range(len(lines) - 1)]
     q_times = [round(l["start"], 2) for l in lines if "?" in l["text"]]
-    w30 = sum(len(l["text"].split()) for l in lines if l["start"] < 30)
+    w30 = round(sum(len(l["text"].split()) * min(1.0, (30 - l["start"]) / max(l["end"] - l["start"], 1e-6)) for l in lines if l["start"] < 30))
     speech_s = sum(l["end"] - l["start"] for l in lines)
 
     script = {
@@ -112,8 +118,8 @@ def main():
     }
     (out / "script-map.json").write_text(json.dumps(script, indent=1), encoding="utf-8")
 
-    edit = {"evidence": dict(script["evidence"], inspected=["shot cuts from PySceneDetect detect-content, whole clip"], not_inspected=["transitions type, text animation, motion graphics, SFX (need frame or audio review)"], tools=["PySceneDetect detect-content"]),
-            "detector": "PySceneDetect detect-content (default threshold)", "duration_s": round(dur, 2)}
+    edit = {"evidence": dict(script["evidence"], inspected=["shot cuts: " + detector], not_inspected=["transitions type, text animation, motion graphics, SFX (need frame or audio review)"], tools=[detector]),
+            "detector": detector, "duration_s": round(dur, 2)}
     if cuts:
         starts = cuts
         lens = [round(b - a_, 3) for a_, b in zip(starts, starts[1:] + [psd_end])]

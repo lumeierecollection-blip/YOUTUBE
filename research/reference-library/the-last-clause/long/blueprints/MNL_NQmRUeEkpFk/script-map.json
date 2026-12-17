@@ -1,0 +1,342 @@
+{
+ "evidence": {
+  "reference_id": "MNL_NQmRUeEkpFk",
+  "channel": "the-last-clause",
+  "format": "long",
+  "source_url": "https://www.youtube.com/watch?v=NQmRUeEkpFk",
+  "inspected": [
+   "Full ASR transcript 0-911 s read end to end (SenseVoice; some name errors)",
+   "rea-video storyboards for three 240 s windows: 0-240, 338-578, 677-917 s (720 s of 916 s, 79 percent). Window offsets for the middle and tail windows were checked against transcript lines (for example 'more problems mean more expenditure' at 333-339 s matches the first cell of the middle window)."
+  ],
+  "not_inspected": [
+   "Windows 240-338 s and 578-677 s were never viewed as frames (197 s)",
+   "Burned-in captions and exact clip sources",
+   "Clip licensing",
+   "Audio was never listened to: music, SFX and loudness are not measured.",
+   "Shot detector output is not ground truth; PySceneDetect and the rea-video shot list disagree (see edit-blueprint notes)."
+  ],
+  "tools": [
+   "rea-video asr (SenseVoice)",
+   "rea-video storyboard",
+   "tools/blueprint/measure.py"
+  ]
+ },
+ "measured": {
+  "duration_s": 916.25,
+  "words": 2560,
+  "words_per_minute": 177.1,
+  "sentences": 90,
+  "sentence_len_words": {
+   "mean": 28.44,
+   "median": 26.0,
+   "p90": 53.2,
+   "max": 86
+  },
+  "first_speech_s": 0.07,
+  "questions": 3,
+  "question_times_s": [
+   456.61,
+   462.21,
+   466.05
+  ],
+  "numbers_spoken": 36,
+  "quotes_marked": 0,
+  "pause_gaps_over_0_6s": 18,
+  "words_in_first_30s": 83,
+  "hook_text_first_sentence": "MackKinsey is one of the most influential companies in the world, and if you've barely heard the name, that's exactly what they want They've worked for 90 of the 100 biggest companies on earth.",
+  "asr_line_len_s": {
+   "mean": 4.87,
+   "max": 16.89
+  },
+  "sentence_stats_reliable": false,
+  "note": "Sentence-length statistics are unreliable on this video: SenseVoice ASR emits few punctuation marks on long lines (longest ASR line over 12 s), so sentences were merged. Use words, wpm and ASR line breaks instead."
+ },
+ "formula": {
+  "hook_type": {
+   "value": "Authority-and-scale cold open: names one organisation, says almost nobody has heard of it, and lists its reach in one run (90 of the 100 biggest companies, the White House, the Pentagon, several governments). It ends on a sting that the outcomes hardly benefit the viewer's life.",
+   "tag": "observed"
+  },
+  "opening_structure": {
+   "value": "0-12 s reach claim and 'barely heard the name, that is what they want'; 13-27 list of clients; 27-38 promise ('as you will see in this story') plus a counter-line about the outcomes; 39-55 the company's own pitch played back from interview clips; 55 'let's walk through the Hall of Fame'.",
+   "tag": "observed"
+  },
+  "reveal_order": [
+   {
+    "value": "Self-image: the firm's own pitch in clips (39-55 s).",
+    "tag": "observed"
+   },
+   {
+    "value": "Hall of Fame: a fast list of client disasters, each one sentence (55-122 s): bankruptcies, a fatal ride accident, a tobacco loyalty app, an airline.",
+    "tag": "observed"
+   },
+   {
+    "value": "The 'jewel of the crown': a pharmaceutical opioid case told as a step-by-step scene (122-220 s), ending on a 'banality of evil' line.",
+    "tag": "observed"
+   },
+   {
+    "value": "Accountability gap: small settlement, one conviction, no lessons, repeat case, still billions in revenue (220-276 s).",
+    "tag": "observed"
+   },
+   {
+    "value": "Government work: a Saudi mega-project and its absurdity, then dissidents and a murder (276-405 s).",
+    "tag": "observed"
+   },
+   {
+    "value": "Global spread: China, Russia, the US military, a Senate hearing exchange, South Africa denial then guilty plea (406-534 s).",
+    "tag": "observed"
+   },
+   {
+    "value": "Generalisation: failures that look like screw-ups make someone rich (548-571 s).",
+    "tag": "observed"
+   },
+   {
+    "value": "The hidden core: the alumni network, with a long names-and-companies roll-call (571-731 s).",
+    "tag": "observed"
+   },
+   {
+    "value": "Scariest part stated: they also manufacture the decision makers (731-757 s).",
+    "tag": "observed"
+   },
+   {
+    "value": "Behind-the-scenes documentary clips from 1999 (757-838 s).",
+    "tag": "observed"
+   },
+   {
+    "value": "Moral verdict as a run of 'it's the ...' lines, then a one-line coda (838-911 s).",
+    "tag": "observed"
+   }
+  ],
+  "curiosity_gaps": [
+   {
+    "opened_at_s": 27,
+    "closed_at_s": 911,
+    "question": "How do outcomes harm the viewer's life, and how is a firm this powerful so unknown?",
+    "tag": "observed"
+   },
+   {
+    "opened_at_s": 55,
+    "closed_at_s": 122,
+    "question": "What does the firm's Hall of Fame of client results look like?",
+    "tag": "observed"
+   },
+   {
+    "opened_at_s": 122,
+    "closed_at_s": 220,
+    "question": "What is the jewel of the crown?",
+    "tag": "observed"
+   },
+   {
+    "opened_at_s": 322,
+    "closed_at_s": 333,
+    "question": "What is almost too absurd to be true about the Saudi project?",
+    "tag": "observed"
+   },
+   {
+    "opened_at_s": 571,
+    "closed_at_s": 731,
+    "question": "What is the insane power of the innermost circle?",
+    "tag": "observed"
+   }
+  ],
+  "evidence_presentation": {
+   "value": "Third-party news and interview clips (hearing footage with a news-channel lower third, anchors, interviews), screenshots of news articles with highlighted lines, company-logo and name cards, satellite and map imagery, numbers read aloud with money figures, and a full-screen counter or headline. The longest evidence stretches are a Senate hearing exchange and a 1999 documentary.",
+   "tag": "observed"
+  },
+  "transition_devices": [
+   {
+    "value": "'Hall of Fame' list as a speed-run of short wins and losses.",
+    "tag": "observed"
+   },
+   {
+    "value": "'But' pivots and escalation phrases ('the jewel of their crown', 'almost too absurd to be true', 'and all that, while ...').",
+    "tag": "observed"
+   },
+   {
+    "value": "Name roll-calls as a visual device: every executive on a portrait card with company logo, cut to the voice.",
+    "tag": "observed"
+   },
+   {
+    "value": "A long documentary excerpt used as a late-video pause before the verdict.",
+    "tag": "observed"
+   }
+  ],
+  "tension_pattern": {
+   "value": "Authority claim, then a list of small outrages, then one big outrage (opioids) as an emotional anchor, then wider geography, then a reveal that the harm comes from who staffs the world's institutions, then a moral verdict. Peaks are the opioid scene, the Saudi absurdity, and the alumni roll-call.",
+   "tag": "inferred",
+   "reason": "Judged from transcript order; no audience data."
+  },
+  "ending": {
+   "value": "Verdict ending. A run of 'it's the ...' consequences, the line that the firm is the opioid of the corporate world and everyone is hooked, and a short shrug that it is inevitable because people crave money and power. No call to action.",
+   "tag": "observed"
+  },
+  "cta_integration": {
+   "value": "None found. The ASR contains no sponsor read and no ask to subscribe, like or comment in 0-911 s. The other long Moon reference has a mid-video sponsor, so a sponsor is optional, not invariant.",
+   "tag": "observed"
+  },
+  "narration_voice": {
+   "value": "Prosecutorial but dry; addresses the audience ('as we said', 'you'), sarcasm ('hope in a bottle', 'a light sum of $8.8 trillion'), short punch lines, money figures.",
+   "tag": "inferred",
+   "reason": "Judged from transcript wording; voice audio was not heard."
+  }
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "start_s": 0,
+   "end_s": 27,
+   "function": "hook",
+   "summary": "Names the firm, says few know it, lists the biggest companies and governments it has served, and warns that the outcomes do not benefit the viewer.",
+   "devices": [
+    "scale list"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b2",
+   "start_s": 27,
+   "end_s": 55,
+   "function": "context",
+   "summary": "Plays the firm's own self-description from interview clips and calls it the pitch; sets up a Hall of Fame walk.",
+   "devices": [
+    "interview clips"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b3",
+   "start_s": 55,
+   "end_s": 122,
+   "function": "evidence",
+   "summary": "Speed list of client collapses and harms: three bankrupt giants, a theme-park ride death, a tobacco loyalty app, a telecom and an airline decision, mass layoffs.",
+   "devices": [
+    "list",
+    "headline cards"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b4",
+   "start_s": 122,
+   "end_s": 220,
+   "function": "escalation",
+   "summary": "The 2004 opioid case told as a plan: find top prescribers, target them, raise doses, counter the press, market to children; results are an addiction and fentanyl wave; 'banality of evil'.",
+   "devices": [
+    "scene reconstruction",
+    "hearing clip",
+    "document highlights"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b5",
+   "start_s": 220,
+   "end_s": 276,
+   "function": "turn",
+   "summary": "Gap between harm and consequence: a settlement, one partner convicted for deleting files, a repeat case with drug price hikes, and still $16 billion a year.",
+   "devices": [
+    "numbers"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b6",
+   "start_s": 276,
+   "end_s": 405,
+   "function": "escalation",
+   "summary": "Saudi mega-project: fees, the government hiring the firm to audit the firm, costs rising to a multi-trillion figure; surveillance work and a murdered journalist's circle.",
+   "devices": [
+    "timeline cards",
+    "satellite imagery",
+    "news clip"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b7",
+   "start_s": 406,
+   "end_s": 475,
+   "function": "escalation",
+   "summary": "China, Russia and the US military served at once; a Senate hearing exchange where the witness dodges the amount.",
+   "devices": [
+    "hearing clip",
+    "maps"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b8",
+   "start_s": 475,
+   "end_s": 534,
+   "function": "evidence",
+   "summary": "South Africa: firm denies corruption, then four years later a partner pleads guilty and the firm repays fees plus a payment.",
+   "devices": [
+    "denial clip",
+    "article screenshot"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b9",
+   "start_s": 534,
+   "end_s": 571,
+   "function": "claim",
+   "summary": "Pattern: apparent screw-ups that benefit someone; clients are warned of the repercussions and proceed.",
+   "devices": [
+    "generalisation",
+    "interview"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b10",
+   "start_s": 571,
+   "end_s": 731,
+   "function": "reveal",
+   "summary": "Alumni network: a US presidential hopeful's earlier work, a layoff and premium case, then a long roll-call of executives, regulators and politicians.",
+   "devices": [
+    "roll-call cards"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b11",
+   "start_s": 731,
+   "end_s": 757,
+   "function": "turn",
+   "summary": "States the scariest part: the firm also trains the people who make society's decisions.",
+   "devices": [
+    "thesis line"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b12",
+   "start_s": 757,
+   "end_s": 838,
+   "function": "evidence",
+   "summary": "1999 documentary: recruits joke about layoffs in training; an internal promo about fear of failure.",
+   "devices": [
+    "documentary excerpt"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b13",
+   "start_s": 838,
+   "end_s": 911,
+   "function": "resolution",
+   "summary": "Verdict: this mentality is embedded in institutions and shows up as layoffs, wealth transfer, surveillance, higher prices; the firm is the opioid of the corporate world and inevitable in a money-craving economy.",
+   "devices": [
+    "anaphora",
+    "moral summary"
+   ],
+   "tag": "observed"
+  }
+ ],
+ "new_script_check": {
+  "invariants": [
+   "see research/reference-library/the-last-clause/long/FORMULA.md"
+  ],
+  "tag": "inferred"
+ }
+}

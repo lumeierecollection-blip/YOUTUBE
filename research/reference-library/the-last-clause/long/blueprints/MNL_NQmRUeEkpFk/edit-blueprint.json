@@ -1,0 +1,282 @@
+{
+ "evidence": {
+  "reference_id": "MNL_NQmRUeEkpFk",
+  "channel": "the-last-clause",
+  "format": "long",
+  "source_url": "https://www.youtube.com/watch?v=NQmRUeEkpFk",
+  "inspected": [
+   "Cut times from PySceneDetect detect-content over the whole file",
+   "rea-video storyboards for 0-240, 338-578, 677-917 s (720 of 916 s)"
+  ],
+  "not_inspected": [
+   "240-338 s and 578-677 s frames",
+   "Audio, music, SFX",
+   "Transition types outside viewed windows"
+  ],
+  "tools": [
+   "PySceneDetect detect-content",
+   "rea-video storyboard"
+  ]
+ },
+ "detector": "PySceneDetect detect-content (default threshold)",
+ "duration_s": 916.25,
+ "cut_times_s": [
+  5.5,
+  24.967,
+  25.967,
+  26.933,
+  27.9,
+  28.9,
+  34.0,
+  37.233,
+  38.433,
+  40.1,
+  43.7,
+  54.933,
+  64.633,
+  95.033,
+  125.433,
+  131.733,
+  145.2,
+  152.0,
+  159.333,
+  161.167,
+  169.0,
+  176.2,
+  177.033,
+  178.267,
+  179.7,
+  180.567,
+  199.1,
+  201.667,
+  241.6,
+  263.667,
+  282.333,
+  285.0,
+  289.733,
+  293.067,
+  322.233,
+  337.333,
+  339.467,
+  347.033,
+  357.867,
+  360.1,
+  363.867,
+  365.833,
+  369.967,
+  413.767,
+  416.8,
+  420.467,
+  423.4,
+  424.967,
+  425.633,
+  426.467,
+  428.833,
+  433.867,
+  436.2,
+  441.333,
+  457.0,
+  462.067,
+  464.733,
+  466.4,
+  468.067,
+  471.167,
+  473.767,
+  485.267,
+  487.633,
+  521.767,
+  542.333,
+  544.533,
+  560.667,
+  563.067,
+  564.3,
+  567.4,
+  568.9,
+  569.8,
+  571.0,
+  573.433,
+  584.567,
+  620.833,
+  633.833,
+  636.3,
+  649.0,
+  662.833,
+  664.033,
+  664.933,
+  666.4,
+  669.367,
+  678.167,
+  679.067,
+  679.667,
+  681.133,
+  682.833,
+  683.567,
+  684.633,
+  685.267,
+  686.233,
+  728.533,
+  729.533,
+  731.967,
+  738.267,
+  742.567,
+  757.967,
+  761.833,
+  773.833,
+  779.5,
+  783.1,
+  787.367,
+  789.033,
+  789.7,
+  794.3,
+  796.367,
+  816.633,
+  837.5,
+  839.767,
+  844.133,
+  852.067,
+  854.333,
+  856.1,
+  860.333,
+  862.033,
+  864.367,
+  868.433,
+  893.5,
+  901.9,
+  904.967,
+  907.7,
+  911.4
+ ],
+ "shot_length_s": {
+  "mean": 7.33,
+  "median": 3.233,
+  "p10": 0.966,
+  "p90": 19.946,
+  "min": 0.6,
+  "max": 43.8
+ },
+ "cuts_per_minute": 8.12,
+ "first_cut_s": 5.5,
+ "narration_visual_sync": {
+  "cut_near_speech_boundary_share": 0.25,
+  "tag": "observed"
+ },
+ "sections": [
+  {
+   "start_s": 0.0,
+   "end_s": 114.5,
+   "mean_shot_s": 8.36,
+   "label": "slow"
+  },
+  {
+   "start_s": 114.5,
+   "end_s": 229.1,
+   "mean_shot_s": 8.3,
+   "label": "slow"
+  },
+  {
+   "start_s": 229.1,
+   "end_s": 343.6,
+   "mean_shot_s": 11.71,
+   "label": "slow"
+  },
+  {
+   "start_s": 343.6,
+   "end_s": 458.1,
+   "mean_shot_s": 6.39,
+   "label": "slow"
+  },
+  {
+   "start_s": 458.1,
+   "end_s": 572.7,
+   "mean_shot_s": 6.19,
+   "label": "slow"
+  },
+  {
+   "start_s": 572.7,
+   "end_s": 687.2,
+   "mean_shot_s": 7.75,
+   "label": "slow"
+  },
+  {
+   "start_s": 687.2,
+   "end_s": 801.7,
+   "mean_shot_s": 5.87,
+   "label": "slow"
+  },
+  {
+   "start_s": 801.7,
+   "end_s": 916.3,
+   "mean_shot_s": 6.22,
+   "label": "slow"
+  }
+ ],
+ "audio": {
+  "voice_ratio": 0.946,
+  "music_present": false,
+  "music_notes": {
+   "value": "NOT MEASURED. Audio was not reviewed.",
+   "tag": "inferred"
+  },
+  "sfx_events": []
+ },
+ "holds": [
+  {
+   "start_s": 0,
+   "end_s": 9.2,
+   "reason": "Opening tower with the firm's name animating in, narration over a single visual.",
+   "tag": "observed"
+  },
+  {
+   "start_s": 84.2,
+   "end_s": 99,
+   "reason": "15 s infographic of client logos and a Disney headline with a question mark while the roller coaster case is told.",
+   "tag": "observed"
+  },
+  {
+   "start_s": 456,
+   "end_s": 486,
+   "reason": "Senate hearing footage (news lower third about consulting leaders testifying on foreign influence, 6 Feb 2024) used as an extended clip with brief cutaways; the shot list shows near-identical hearing frames repeating.",
+   "tag": "observed"
+  },
+  {
+   "start_s": 758,
+   "end_s": 838,
+   "reason": "1999 documentary excerpt: long stretches of recruitment and training footage and an internal promo.",
+   "tag": "observed"
+  }
+ ],
+ "transitions": {
+  "dominant": "cut with dissolves, red-circle or logo accents and one white flash",
+  "notes": "Storyboards show headline cards that appear over the previous clip, a bright flash at about 132-152 s, glitch blocks at about 178 s, and many cross-dissolves between documentary frames. Shares were not computed.",
+  "tag": "observed"
+ },
+ "motion_graphics": {
+  "value": "Animated name card on a skyscraper, logo nodes with connecting lines (GM, Enron, Disney), headline cards that pop in over video, a red counter number, a crown over the tower, timeline cards (2017 to 2080) over mega-project renderings, satellite imagery, maps with year labels, portrait name cards with company logo for the alumni roll-call, highlighted article text, a red-circle accent behind a plane and a tower.",
+  "tag": "observed"
+ },
+ "text_animation": {
+  "value": "Text zooms and blur-in lines from a report page ('sales slumped from ...', 'the banality of ...'), a 'More problems =' calculation card, lower-third name captions on interviewees and a news channel lower third on hearing footage, a small corner watermark on every frame.",
+  "tag": "observed"
+ },
+ "rea_shot_list_stats": {
+  "note": "rea-video's own shot lists in the three viewed windows are denser than PySceneDetect's whole-file figure.",
+  "window_0_240": {
+   "shots": 44,
+   "mean_s": 5.45
+  },
+  "window_338_578": {
+   "shots": 64,
+   "mean_s": 3.75
+  },
+  "window_677_917": {
+   "shots": 68,
+   "mean_s": 3.5
+  },
+  "tag": "observed"
+ },
+ "pacing_note": {
+  "value": "Cutting is slowest in the first 4 minutes and accelerates after the Saudi section; the fastest stretch is the alumni roll-call (about 677-750 s) where each executive card lasts 0.6 to 1 s. The 1999 documentary excerpt is a deliberate slow patch.",
+  "tag": "observed",
+  "reason": "Counts come from rea storyboards; detectors are unverified."
+ }
+}

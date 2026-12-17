@@ -1,0 +1,373 @@
+{
+ "evidence": {
+  "reference_id": "MNL_0fC1uf1vYuA",
+  "channel": "the-last-clause",
+  "format": "long",
+  "source_url": "https://www.youtube.com/watch?v=0fC1uf1vYuA",
+  "inspected": [
+   "Full ASR transcript 0-1108 s read end to end (SenseVoice; recognition errors on proper names)",
+   "rea-video storyboards for three 240 s windows: 0-240, 434-674, 868-1108 s (720 s of 1108 s, 65 percent)"
+  ],
+  "not_inspected": [
+   "Windows 240-434 s and 674-868 s were never viewed as frames (388 s)",
+   "The sponsor read at 251-342 s was read as text only; its on-screen visuals were not seen",
+   "Final 5 s after the last ASR line",
+   "Audio was never listened to: music, SFX and loudness are not measured.",
+   "Shot detector output is not ground truth; PySceneDetect and the rea-video shot list disagree (see edit-blueprint notes)."
+  ],
+  "tools": [
+   "rea-video asr (SenseVoice)",
+   "rea-video storyboard",
+   "tools/blueprint/measure.py"
+  ]
+ },
+ "measured": {
+  "duration_s": 1108.3,
+  "words": 3260,
+  "words_per_minute": 186.2,
+  "sentences": 111,
+  "sentence_len_words": {
+   "mean": 29.37,
+   "median": 27,
+   "p90": 56.0,
+   "max": 90
+  },
+  "first_speech_s": 0.07,
+  "questions": 3,
+  "question_times_s": [
+   57.77,
+   969.86,
+   999.91
+  ],
+  "numbers_spoken": 52,
+  "quotes_marked": 0,
+  "pause_gaps_over_0_6s": 13,
+  "words_in_first_30s": 75,
+  "hook_text_first_sentence": "Great societies always go through the same process before they implode celebrities and influencers dominating culture, performative wealth, manufactured outrage, endless spectacle, the gambling epidemic, the Gonem.",
+  "asr_line_len_s": {
+   "mean": 4.96,
+   "max": 17.08
+  },
+  "sentence_stats_reliable": false,
+  "note": "Sentence-length statistics are unreliable on this video: SenseVoice ASR emits few punctuation marks on long lines (longest ASR line over 12 s), so sentences were merged. Use words, wpm and ASR line breaks instead."
+ },
+ "formula": {
+  "hook_type": {
+   "value": "Thesis-as-list cold open. The first 18 s is a rapid list of symptoms of a collapsing society, then a claim that we are at the end of a 250-year cycle, then a series of shocking ancient-versus-modern comparisons.",
+   "tag": "observed"
+  },
+  "opening_structure": {
+   "value": "0-18 s symptom list in one breath, 19-33 s the cycle claim tied to a news event (a cage fight at the White House), 33-58 s three lurid Roman anecdotes plus a modern echo, 58-66 s the central question, 66-85 s a promise of what the video will trace and a teaser that the signals are not what you would think, then a 'but first' step back to the framework.",
+   "tag": "observed"
+  },
+  "reveal_order": [
+   {
+    "value": "Framework introduced: a historian's six stages of a dying civilisation, and the age of decadence is where we are (85-135 s).",
+    "tag": "observed"
+   },
+   {
+    "value": "Rome as the classic parallel, then 'when did our decadence begin' answered with the 1970s moon landing and a lost optimistic future (132-250 s).",
+    "tag": "observed"
+   },
+   {
+    "value": "Sponsor read mid-video (251-342 s).",
+    "tag": "observed"
+   },
+   {
+    "value": "1980s-1990s: shareholder primacy and the Cold War ending as the loss of a rival, matched with Rome destroying Carthage (343-450 s).",
+    "tag": "observed"
+   },
+   {
+    "value": "Late 90s and 2000s nostalgia, then three changes: offshoring, property as investment, the internet and tax avoidance (451-600 s).",
+    "tag": "observed"
+   },
+   {
+    "value": "2007 as the pivotal year: a dense list of launches and the start of the financial crisis, then Huxley versus Orwell (601-695 s).",
+    "tag": "observed"
+   },
+   {
+    "value": "Celebrity worship, social media engineering, big-tech dominance, subscriptions, 2020 betting and trading, each paired with an ancient parallel (696-965 s).",
+    "tag": "observed"
+   },
+   {
+    "value": "Where the model fails: decadence is not physical (947-966 s).",
+    "tag": "observed"
+   },
+   {
+    "value": "When is the end, using Sparta's collapsing birth rate as the lesson and falling birth rates today (967-1060 s).",
+    "tag": "observed"
+   },
+   {
+    "value": "Closing reflection: modern wealth can hide decline, so the ending may be medicated rather than dramatic; narrator does not know which is better (1060-1108 s).",
+    "tag": "observed"
+   }
+  ],
+  "curiosity_gaps": [
+   {
+    "opened_at_s": 58,
+    "closed_at_s": 1100,
+    "question": "Why do the richest civilisations keep ending up where we are?",
+    "tag": "observed"
+   },
+   {
+    "opened_at_s": 73,
+    "closed_at_s": 970,
+    "question": "What signals tell us when it is truly the end, and what are they if not the obvious ones?",
+    "tag": "observed"
+   },
+   {
+    "opened_at_s": 97,
+    "closed_at_s": 609,
+    "question": "When did our own age of decadence begin?",
+    "tag": "observed"
+   },
+   {
+    "opened_at_s": 970,
+    "closed_at_s": 1100,
+    "question": "When do we reach the end of the line and how?",
+    "tag": "observed"
+   }
+  ],
+  "evidence_presentation": {
+   "value": "Claims are carried by short historical analogies (one Rome or Greek or Baghdad or Sparta example per modern symptom), dated launches and events, a handful of statistics read aloud (buybacks, debt, trust in government, teen time with friends, birth rates), quotations from the framework book, and screenshots of articles and a forum post. The viewer sees stock-like archival and AI-animated clips, article and chart screenshots, and animated timelines.",
+   "tag": "observed"
+  },
+  "transition_devices": [
+   {
+    "value": "'First ... second ... third' enumeration (518-555 s) and 'but first' pivots.",
+    "tag": "observed"
+   },
+   {
+    "value": "Year-stamped timeline cards (1997, 2000-2002, 2004-2006, 2007, 2019-2020, 2022-2023) as chapter markers.",
+    "tag": "observed"
+   },
+   {
+    "value": "Ancient parallel dropped right after a modern fact ('Rome had the same moment in ...').",
+    "tag": "observed"
+   },
+   {
+    "value": "Sponsor read as a hard pause between the 1970s act and the 1980s act.",
+    "tag": "observed"
+   }
+  ],
+  "tension_pattern": {
+   "value": "Alarm up front, then a chronological march (1970s to 2020) where each decade adds a symptom, rising density of cuts and events toward 2007 and 2020, then a deliberate slow-down in the final two minutes for a reflective, unresolved ending.",
+   "tag": "inferred",
+   "reason": "Pattern drawn from transcript order and cut density; no viewer data."
+  },
+  "ending": {
+   "value": "Open and reflective. The narrator offers a counter-thesis (we may manage decline by hiding it, not by falling on our swords) and says he does not know which is better. No call to action, no summary list.",
+   "tag": "observed"
+  },
+  "cta_integration": {
+   "value": "One mid-video sponsor read (about 91 s, 251-342 s) placed after the first act. It is introduced by a one-line announcement, tells a first-person story about the narrator scanning his own data, lists features, and ends with a promo URL plus discount. It reconnects to the topic by referring to data scraped from forums and AI training. No end-of-video CTA is present in the ASR.",
+   "tag": "observed"
+  },
+  "narration_voice": {
+   "value": "First-person, informal, dry British-leaning humour with occasional crude slang (the ASR mangles it); confident explainer tone; direct address ('you'); concrete numbers; personal asides ('I truly don't know').",
+   "tag": "inferred",
+   "reason": "Judged from transcript wording only; voice audio was not listened to."
+  }
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "start_s": 0,
+   "end_s": 19,
+   "function": "hook",
+   "summary": "Rapid list of cultural symptoms of a collapsing society, ending on 'anything except hard work, homes and children'.",
+   "devices": [
+    "list",
+    "cold open"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b2",
+   "start_s": 19,
+   "end_s": 58,
+   "function": "claim",
+   "summary": "We are in the last of six ages of a roughly 250-year cycle; the US turned 250 and marked it with a cage fight at the White House, which is what Rome did; three lurid Roman anecdotes with a modern echo.",
+   "devices": [
+    "news hook",
+    "shock anecdotes"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b3",
+   "start_s": 58,
+   "end_s": 85,
+   "function": "hook",
+   "summary": "Asks why the richest civilisations end up here, promises to trace the final stages and the real end-signals, says they are not what you expect.",
+   "devices": [
+    "central question",
+    "promise"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b4",
+   "start_s": 85,
+   "end_s": 132,
+   "function": "context",
+   "summary": "Introduces the six-stage framework by a British general-turned-historian and defines the age of decadence and its ingredients (rich, no progress ahead, no belief in a better tomorrow).",
+   "devices": [
+    "framework"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b5",
+   "start_s": 132,
+   "end_s": 169,
+   "function": "evidence",
+   "summary": "Rome as the classic dying empire: blood sports, gorging elites, an ungovernable empire; people indulge more as the end nears.",
+   "devices": [
+    "ancient parallel"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b6",
+   "start_s": 169,
+   "end_s": 250,
+   "function": "claim",
+   "summary": "When did our decadence start? Parents say the 1970s after the moon landing; optimism and fear coexisted; flying-car future magazines; trust in government fell from 77 percent and birth rate dropped.",
+   "devices": [
+    "archival",
+    "statistics",
+    "magazine covers"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b7",
+   "start_s": 251,
+   "end_s": 342,
+   "function": "cta",
+   "summary": "Sponsor read for a personal-data removal service.",
+   "devices": [
+    "first-person demo story",
+    "promo code"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b8",
+   "start_s": 343,
+   "end_s": 450,
+   "function": "evidence",
+   "summary": "1980s: shareholder primacy and buybacks; the Cold War ends; the West loses its rival; Rome destroying Carthage as the same moment.",
+   "devices": [
+    "statistics",
+    "news footage",
+    "ancient parallel"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b9",
+   "start_s": 451,
+   "end_s": 518,
+   "function": "context",
+   "summary": "Nostalgic 1990s and 2000s as a good version of the digital world, with an explicit 'maybe I'm romanticising' hedge.",
+   "devices": [
+    "nostalgia",
+    "forum screenshot"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b10",
+   "start_s": 518,
+   "end_s": 600,
+   "function": "escalation",
+   "summary": "Three shifts: offshoring (China), property as investment, internet tax avoidance; Rome's grain import and tax parallel.",
+   "devices": [
+    "enumeration",
+    "ancient parallel",
+    "numbers"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b11",
+   "start_s": 601,
+   "end_s": 695,
+   "function": "reveal",
+   "summary": "2007 as the pivotal year: iPhone, Netflix streaming, Twitter, the crisis, Airbnb, Android, debt; Postman's Huxley versus Orwell passage.",
+   "devices": [
+    "rapid event list",
+    "quote"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b12",
+   "start_s": 696,
+   "end_s": 822,
+   "function": "escalation",
+   "summary": "Celebrity culture and heroes replaced, ancient singers' influence, YouTuber versus astronaut poll, social media engineered culture, bread and circuses.",
+   "devices": [
+    "poll statistic",
+    "ancient parallel"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b13",
+   "start_s": 823,
+   "end_s": 946,
+   "function": "escalation",
+   "summary": "Adult-content career path, big-tech dominance, subscriptions, a 2011 quote about ads, magazine futures versus today, 2020 apps and betting, Venice gambling parallel.",
+   "devices": [
+    "statistics",
+    "quotes",
+    "screenshots"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b14",
+   "start_s": 947,
+   "end_s": 966,
+   "function": "turn",
+   "summary": "Where the historian's model is wrong: decadence is not physical; modern warfare is drones.",
+   "devices": [
+    "concession"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b15",
+   "start_s": 967,
+   "end_s": 1060,
+   "function": "evidence",
+   "summary": "How does it end? Sparta's falling fertility and land concentration; record-low birth rates today in several countries; policy bonuses; slang that mirrors despair.",
+   "devices": [
+    "case study",
+    "statistics"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b16",
+   "start_s": 1060,
+   "end_s": 1108,
+   "function": "resolution",
+   "summary": "Doubts that foresight helps; modern wealth hides decline in spreadsheets, debt and subsidies; maybe symptoms stay medicated for decades; narrator does not know which fate is better.",
+   "devices": [
+    "counter-thesis",
+    "open ending"
+   ],
+   "tag": "observed"
+  }
+ ],
+ "new_script_check": {
+  "invariants": [
+   "see research/reference-library/the-last-clause/long/FORMULA.md"
+  ],
+  "tag": "inferred"
+ }
+}
