@@ -57,22 +57,24 @@ jobs:
         run: |
           npx -y openfilm@0.5.7 film render 2>&1 | tee ../render.txt
           ls -la
+      - name: Audio mastering (loudnorm, video copied)
+        run: |
+          mv work/film/film.mp4 work/film/film-raw.mp4
+          bash tools/rl-assemble/master.sh work/film/film-raw.mp4 work/film/film.mp4
       - name: Technical gates
         run: |
-          f=$(ls work/film/*.mp4 | head -1)
-          python qc/technical_gates.py "$f" --format shorts --report work/gates.json || echo "GATES FAILED (exit $?)"
+          python qc/technical_gates.py work/film/film.mp4 --format shorts --report work/gates.json || echo "GATES FAILED (exit $?)"
           cat work/gates.json
       - name: Contact sheet
         run: |
-          f=$(ls work/film/*.mp4 | head -1)
-          ffmpeg -v error -y -i "$f" -vf "fps=1/3,scale=270:-2,tile=6x2" -frames:v 1 work/sheet.jpg
+          ffmpeg -v error -y -i work/film/film.mp4 -vf "fps=1/3,scale=270:-2,tile=6x2" -frames:v 1 work/sheet.jpg
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: rl-tactical-${{ github.run_id }}
           retention-days: 1
           path: |
-            work/film/*.mp4
+            work/film/film.mp4
             work/film/film.html
             work/film/assemble-report.json
             work/board/script-map.json

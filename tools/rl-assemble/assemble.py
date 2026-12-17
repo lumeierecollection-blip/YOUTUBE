@@ -52,7 +52,8 @@ def main():
     total = round(t, 3)
     img, aud = [], []
     for r in rows:
-        img.append(f'  <img src="assets/{r["id"]}.png#t=0,{r["len"]}" at="{r["start"]}" style="left:0px;top:0px;width:1080px;height:1920px">')
+        k = "pushA" if len(img) % 2 == 0 else "pushB"
+        img.append(f'  <img src="assets/{r["id"]}.png#t=0,{r["len"]}" at="{r["start"]}" style="left:0px;top:0px;width:1080px;height:1920px;animation:{k} var(--clip-length) linear both">')
         aud.append(f'  <audio src="assets/{r["id"]}.mp3" at="{r["start"]}"></audio>')
     html = ('<!doctype html>\n<html>\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=1080, height=1920">\n</head>\n<body>\n'
             '<section>\n' + "\n".join(img) + '\n</section>\n<section>\n' + "\n".join(aud) + '\n</section>\n</body>\n</html>\n')
