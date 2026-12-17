@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Timestamped visual and clip blueprint",
+  "description": "One row per significant shot of the reference. Production builds the new video row by row, replacing each reference shot with an original or cleared equivalent that shows the same kind of thing for the new subject.",
+  "type": "object",
+  "required": ["evidence", "shots"],
+  "properties": {
+    "evidence": {"$ref": "common.schema.json#/$defs/evidence"},
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "start_s", "end_s", "type", "shows", "purpose", "tag"],
+        "properties": {
+          "id": {"type": "string"},
+          "start_s": {"type": "number"},
+          "end_s": {"type": "number"},
+          "duration_s": {"type": "number"},
+          "type": {"enum": ["live", "archival", "animation", "diagram", "photo", "screenshot", "reconstruction", "map", "document", "ui_demo", "title_card", "talking_head", "other"]},
+          "shows": {"type": "string", "description": "What is seen, from frame inspection."},
+          "purpose": {"type": "string", "description": "Why it appears at this point in the narration."},
+          "narration": {"type": "string", "description": "Short fragment or paraphrase of the line under it."},
+          "framing": {"type": "string", "description": "Shot size and composition."},
+          "crop_position": {"type": "string"},
+          "motion": {"type": "string", "description": "Camera or element motion: push in, pan, static, parallax, cursor movement."},
+          "transition_in": {"enum": ["cut", "dissolve", "wipe", "zoom", "swipe", "flash", "none", "unknown"]},
+          "overlay_text": {"type": "string"},
+          "overlay_text_timing": {"type": "string"},
+          "sfx": {"type": "array", "items": {"type": "string"}},
+          "music": {"type": "string"},
+          "equivalent_needed": {"type": "string", "description": "The kind of asset the new video needs here, in terms of the new subject. Filled when the new video is planned."},
+          "tag": {"$ref": "common.schema.json#/$defs/tag"}
+        }
+      }
+    },
+    "coverage": {"type": "object", "properties": {"shots_total": {"type": "integer"}, "shots_inspected_by_frame": {"type": "integer"}, "share_of_runtime_inspected": {"type": "number"}}}
+  }
+}

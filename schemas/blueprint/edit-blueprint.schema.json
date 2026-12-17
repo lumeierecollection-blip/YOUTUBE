@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Editing and pacing blueprint",
+  "type": "object",
+  "required": ["evidence", "shot_length_s", "cut_times_s"],
+  "properties": {
+    "evidence": {"$ref": "common.schema.json#/$defs/evidence"},
+    "detector": {"type": "string", "description": "Which detector produced cut_times_s, with threshold. Detectors disagree; record which."},
+    "duration_s": {"type": "number"},
+    "cut_times_s": {"type": "array", "items": {"type": "number"}},
+    "shot_length_s": {"type": "object", "required": ["mean", "median", "p10", "p90", "min", "max"], "properties": {"mean": {"type": "number"}, "median": {"type": "number"}, "p10": {"type": "number"}, "p90": {"type": "number"}, "min": {"type": "number"}, "max": {"type": "number"}}},
+    "cuts_per_minute": {"type": "number"},
+    "first_cut_s": {"type": ["number", "null"]},
+    "sections": {"type": "array", "description": "Fast and slow stretches.", "items": {"type": "object", "required": ["start_s", "end_s", "mean_shot_s", "label"], "properties": {"start_s": {"type": "number"}, "end_s": {"type": "number"}, "mean_shot_s": {"type": "number"}, "label": {"enum": ["fast", "medium", "slow", "hold"]}}}},
+    "holds": {"type": "array", "items": {"type": "object", "properties": {"start_s": {"type": "number"}, "end_s": {"type": "number"}, "reason": {"type": "string"}, "tag": {"$ref": "common.schema.json#/$defs/tag"}}}},
+    "transitions": {"type": "object", "properties": {"dominant": {"type": "string"}, "share_hard_cut": {"type": "number"}, "notes": {"type": "string"}, "tag": {"$ref": "common.schema.json#/$defs/tag"}}},
+    "text_animation": {"$ref": "common.schema.json#/$defs/tagged_text"},
+    "motion_graphics": {"$ref": "common.schema.json#/$defs/tagged_text"},
+    "narration_visual_sync": {"type": "object", "properties": {"cut_near_speech_boundary_share": {"type": "number", "description": "Share of cuts within 0.25 s of an ASR line boundary."}, "tag": {"$ref": "common.schema.json#/$defs/tag"}}},
+    "audio": {
+      "type": "object",
+      "properties": {
+        "voice_ratio": {"type": "number"},
+        "music_present": {"type": "boolean"},
+        "music_notes": {"$ref": "common.schema.json#/$defs/tagged_text"},
+        "sfx_events": {"type": "array", "items": {"type": "object", "properties": {"t_s": {"type": "number"}, "kind": {"type": "string"}, "tag": {"$ref": "common.schema.json#/$defs/tag"}}}},
+        "loudness_lufs": {"type": "number"},
+        "mix": {"$ref": "common.schema.json#/$defs/tagged_text"}
+      }
+    }
+  }
+}

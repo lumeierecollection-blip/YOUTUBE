@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Side-by-side comparison review",
+  "description": "Independent reviewer compares the new video with the reference blueprints and the reference itself. Passing technical gates does not count as replication.",
+  "type": "object",
+  "required": ["video_id", "reference_id", "format", "reviewer", "producer", "revision", "scores", "differences", "verdict"],
+  "properties": {
+    "video_id": {"type": "string"},
+    "reference_id": {"type": "string"},
+    "format": {"enum": ["shorts", "long"]},
+    "reviewer": {"type": "string"},
+    "producer": {"type": "string"},
+    "revision": {"type": "integer", "minimum": 0, "maximum": 2},
+    "evidence_viewed": {"type": "array", "items": {"type": "string"}},
+    "scores": {
+      "type": "object",
+      "required": ["script_structure", "hook", "storytelling", "visual_sequence", "clip_relevance", "editing_rhythm", "motion", "audio", "thumbnail", "overall_similarity"],
+      "additionalProperties": {"type": "number", "minimum": 0, "maximum": 100}
+    },
+    "differences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["area", "severity", "reference_t_s", "new_t_s", "reference", "new", "correction", "route_to"],
+        "properties": {
+          "area": {"enum": ["script_structure", "hook", "storytelling", "visual_sequence", "clip_relevance", "editing_rhythm", "motion", "audio", "thumbnail", "packaging"]},
+          "severity": {"enum": ["critical", "major", "minor"]},
+          "reference_t_s": {"type": ["number", "null"]},
+          "new_t_s": {"type": ["number", "null"]},
+          "reference": {"type": "string"},
+          "new": {"type": "string"},
+          "correction": {"type": "string"},
+          "route_to": {"enum": ["script", "asset_sourcing", "visual_plan", "assembly", "audio", "thumbnail", "packaging"]}
+        }
+      }
+    },
+    "critical_failures": {"type": "array", "items": {"enum": ["unrelated_or_stock_footage", "copied_reference", "uncleared_third_party_media", "text_unreadable_or_clipped", "fabricated_claim", "generic_template_output", "structure_not_followed"]}},
+    "technical_gates_passed": {"type": "boolean"},
+    "verdict": {"enum": ["accept", "revise", "park"]}
+  }
+}
