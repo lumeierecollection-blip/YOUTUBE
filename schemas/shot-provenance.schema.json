@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Shot provenance record",
+  "description": "One record per shot or asset in a produced video. A video with any shot missing a record, or with class other than A or original, fails QC (critical: uncleared_third_party_media).",
+  "type": "object",
+  "required": ["video_id", "shot_id", "story_beat", "origin", "class", "shows"],
+  "properties": {
+    "video_id": {"type": "string"},
+    "shot_id": {"type": "string"},
+    "story_beat": {"type": "string", "description": "The sentence or beat in the script this shot supports."},
+    "origin": {"enum": ["original_render", "owner_supplied", "wikimedia_commons", "internet_archive", "licensed", "other"]},
+    "class": {"enum": ["original", "A", "B", "C"], "description": "original = rendered by us; A = cleared (public domain, CC0, CC BY, CC BY-SA); B = internal reference only; C = unavailable or restricted."},
+    "source_url": {"type": "string"},
+    "licence": {"type": "string"},
+    "author": {"type": "string"},
+    "attribution_text": {"type": "string"},
+    "retrieved_at": {"type": "string", "format": "date-time"},
+    "shows": {"type": "string", "description": "What the footage actually shows, from inspection of a frame, not from the file title."},
+    "matches_story": {"type": "boolean", "description": "True only if the footage shows the event, person or place the narration names."},
+    "modifications": {"type": "string"}
+  },
+  "if": {"properties": {"origin": {"not": {"const": "original_render"}}}},
+  "then": {"required": ["source_url", "licence", "retrieved_at", "matches_story"]}
+}
