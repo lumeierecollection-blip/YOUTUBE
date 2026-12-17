@@ -1,0 +1,44 @@
+{
+  "channel_id": "3",
+  "topic_slug": "floyd-mayweather-sues-50-cent-passport-lawsuit",
+  "format": "shorts",
+  "hook": "A single Instagram post by 50 Cent has triggered a massive federal lawsuit.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "A single Instagram post by 50 Cent has triggered a massive federal lawsuit."
+    },
+    {
+      "id": "setup",
+      "voiceover": "On December 16, 2026, Floyd Mayweather Jr. sued the rapper in Los Angeles. How did a post to 38.7 million followers cross these serious legal boundaries?",
+      "text_overlay": {
+        "text": "Lawsuit: Mayweather vs. 50 Cent"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "But the trap is that 50 Cent also leaked confidential IRS correspondence to everyone.",
+      "text_overlay": {
+        "text": "38.7 million followers reached"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Court documents describe 50 Cent as an internet troll. This bitter feud has now escalated into a formal lawsuit in federal court.",
+      "text_overlay": {
+        "text": "Ongoing federal court dispute"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "The federal court in Los Angeles now handles this lawsuit involving the exposed IRS documents.",
+      "text_overlay": {
+        "text": "Case currently unresolved"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.rollingstone.com/music/music-news/50-cent-floyd-mayweather-jr-passport-irs-trolling-lawsuit-1235677573",
+    "https://www.complex.com/sports/a/alex-ocho/floyd-mayweather-sues-50-cent-passport-irs-letter"
+  ]
+}
