@@ -1,0 +1,195 @@
+{
+ "evidence": {
+  "reference_id": "MNS_T3J9q-T03BA",
+  "channel": "the-last-clause",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=T3J9q-T03BA",
+  "inspected": [
+   "Full ASR transcript with line timings (6 lines, sensevoice-small-int8 (sherpa-onnx))",
+   "Frame contact sheets of the whole runtime, one frame every 2.5 s at 200 px width (including the tail)",
+   "Public title, upload date and counts via yt-dlp metadata on 2026-12-17"
+  ],
+  "not_inspected": [
+   "Audio was not listened to; all script judgements come from the ASR text (SenseVoice small) and frame sheets.",
+   "sentence_count on each beat is the number of ASR lines that start in the beat, not grammatical sentences (ASR lines can run on).",
+   "ASR text can contain recognition errors; no human transcript was available.",
+   "Beat function labels, hook type, tension pattern and narration voice are analyst inference from the transcript, tagged per item."
+  ],
+  "tools": [
+   "sensevoice-small-int8 (sherpa-onnx)",
+   "frame contact sheets (ffmpeg)",
+   "yt-dlp metadata"
+  ]
+ },
+ "measured": {
+  "duration_s": 45.45,
+  "words": 151,
+  "words_per_minute": 201.5,
+  "sentences": 3,
+  "sentence_len_words": {
+   "mean": 50.33,
+   "median": 44,
+   "p90": 87.2,
+   "max": 98
+  },
+  "first_speech_s": 0.07,
+  "questions": 0,
+  "question_times_s": [],
+  "numbers_spoken": 0,
+  "quotes_marked": 0,
+  "pause_gaps_over_0_6s": 0,
+  "words_in_first_30s": 142,
+  "hook_text_first_sentence": "Joah Hill spent years building himself as Hollywood's mental health advocate, even made a whole documentary with his own therapist, he then publicly quit doing press for his anxiety he told the world her people her people then his ex girlfriendlfriend posted the screenshot.",
+  "asr_line_len_s": {
+   "mean": 7.49,
+   "max": 15.7
+  },
+  "sentence_stats_reliable": false
+ },
+ "formula": {
+  "hook_type": {
+   "value": "Hypocrisy claim. Names a celebrity's public image in one clause, then states the contradiction ('then his ex-girlfriend posted the screenshots').",
+   "tag": "observed"
+  },
+  "opening_structure": {
+   "value": "Image-building sentence, documentary detail, public statement, then the contradiction within 14 s.",
+   "tag": "observed"
+  },
+  "reveal_order": [
+   {
+    "value": "Public persona (advocate)",
+    "tag": "observed"
+   },
+   {
+    "value": "Documentary and press claims",
+    "tag": "observed"
+   },
+   {
+    "value": "Counter-evidence: leaked messages",
+    "tag": "observed"
+   },
+   {
+    "value": "Specific controlling demands",
+    "tag": "observed"
+   },
+   {
+    "value": "Irony statement",
+    "tag": "observed"
+   },
+   {
+    "value": "Widened pattern (other celebrities)",
+    "tag": "observed"
+   },
+   {
+    "value": "Address-the-group conclusion",
+    "tag": "observed"
+   }
+  ],
+  "evidence_presentation": {
+   "value": "Screenshots and headline captures are shown on screen with a yellow highlighter on the key phrase (article headline, message text). Text stickers ('Mental Health advocate', 'Hurt People Hurt People', 'Therapy Language') mark the thesis words.",
+   "tag": "observed"
+  },
+  "transition_devices": [
+   {
+    "value": "Hard cuts",
+    "tag": "observed"
+   },
+   {
+    "value": "Words from the narration appear as large sticker text over footage",
+    "tag": "observed"
+   }
+  ],
+  "tension_pattern": {
+   "value": "Single deep case, then a fast list of two more cases, then a direct accusation to the group. Escalation by widening scope.",
+   "tag": "inferred"
+  },
+  "ending": {
+   "value": "Direct-address insult to the whole group ('nobody cares what you have to say / nobody takes you seriously'). No call to action.",
+   "tag": "observed"
+  },
+  "cta_integration": {
+   "value": "None.",
+   "tag": "observed"
+  },
+  "narration_voice": {
+   "value": "Prosecutorial, short clauses, opinionated closing. Some claims are framed as fact from a screenshot not verified by the viewer.",
+   "tag": "inferred"
+  },
+  "curiosity_gaps": [
+   {
+    "opened_at_s": 3.9,
+    "closed_at_s": 26.9,
+    "question": "What did the ex-girlfriend's screenshot show?",
+    "tag": "inferred"
+   }
+  ]
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "start_s": 0.1,
+   "end_s": 6.6,
+   "function": "hook",
+   "summary": "Public persona as a mental-health advocate with a documentary.",
+   "words": 20,
+   "sentence_count": 2,
+   "devices": [
+    "persona set-up"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b2",
+   "start_s": 6.6,
+   "end_s": 13.9,
+   "function": "turn",
+   "summary": "Press step-back claim, then the ex posts screenshots.",
+   "words": 71,
+   "sentence_count": 2,
+   "devices": [
+    "reversal"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b3",
+   "start_s": 13.9,
+   "end_s": 27.0,
+   "function": "evidence",
+   "summary": "Itemised controlling demands from the messages; the irony of therapy language used to control.",
+   "words": 51,
+   "sentence_count": 1,
+   "devices": [
+    "list of specifics",
+    "irony line"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b4",
+   "start_s": 27.0,
+   "end_s": 42.9,
+   "function": "escalation",
+   "summary": "Two more celebrities with the same gap between brand and behaviour.",
+   "words": 0,
+   "sentence_count": 0,
+   "devices": [
+    "pattern widening"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b5",
+   "start_s": 42.9,
+   "end_s": 45.4,
+   "function": "payoff",
+   "summary": "Direct address: nobody cares and nobody takes you seriously.",
+   "words": 9,
+   "sentence_count": 1,
+   "devices": [
+    "address to group"
+   ],
+   "tag": "inferred"
+  }
+ ]
+}

@@ -1,0 +1,210 @@
+{
+ "evidence": {
+  "reference_id": "SPS_Yx_gOlwET1c",
+  "channel": "ai-tested",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=Yx_gOlwET1c",
+  "inspected": [
+   "Full ASR transcript with line timings (15 lines, sensevoice-small-int8 (sherpa-onnx))",
+   "Frame contact sheets of the whole runtime, one frame every 2.5 s at 200 px width (including the tail)",
+   "Public title, upload date and counts via yt-dlp metadata on 2026-12-17"
+  ],
+  "not_inspected": [
+   "Audio was not listened to; all script judgements come from the ASR text (SenseVoice small) and frame sheets.",
+   "sentence_count on each beat is the number of ASR lines that start in the beat, not grammatical sentences (ASR lines can run on).",
+   "ASR text can contain recognition errors; no human transcript was available.",
+   "Beat function labels, hook type, tension pattern and narration voice are analyst inference from the transcript, tagged per item."
+  ],
+  "tools": [
+   "sensevoice-small-int8 (sherpa-onnx)",
+   "frame contact sheets (ffmpeg)",
+   "yt-dlp metadata"
+  ]
+ },
+ "measured": {
+  "duration_s": 47.67,
+  "words": 122,
+  "words_per_minute": 169.9,
+  "sentences": 11,
+  "sentence_len_words": {
+   "mean": 11.09,
+   "median": 7,
+   "p90": 23.0,
+   "max": 30
+  },
+  "first_speech_s": 0.1,
+  "questions": 0,
+  "question_times_s": [],
+  "numbers_spoken": 2,
+  "quotes_marked": 0,
+  "pause_gaps_over_0_6s": 1,
+  "words_in_first_30s": 88,
+  "hook_text_first_sentence": "Jerey Hinton Nobel Laureate and Godfather VI I actually think the risk is more than 50% of the existial threat Daru Aude, the CEO of Anthropic, recently moved his PD.",
+  "asr_line_len_s": {
+   "mean": 2.87,
+   "max": 8.23
+  },
+  "sentence_stats_reliable": true
+ },
+ "formula": {
+  "hook_type": {
+   "value": "Authority-quote shock. A named, credentialled speaker's risk figure opens the video before any framing, then a second leader's number rises.",
+   "tag": "observed"
+  },
+  "opening_structure": {
+   "value": "Credentials on a label, quote, then 'recently moved his estimate from 15% to 25%' with a chart. Three sources in the first 20 s.",
+   "tag": "observed"
+  },
+  "reveal_order": [
+   {
+    "value": "First leader's risk figure (more than 50%)",
+    "tag": "observed"
+   },
+   {
+    "value": "Second leader's estimate rises (15% to 25%)",
+    "tag": "observed"
+   },
+   {
+    "value": "Third leader says the risk is high",
+    "tag": "observed"
+   },
+   {
+    "value": "Same leader's optimism quoted",
+    "tag": "observed"
+   },
+   {
+    "value": "Sarcastic paraphrase",
+    "tag": "observed"
+   },
+   {
+    "value": "Company lobbying for a 10-year ban on regulation",
+    "tag": "observed"
+   },
+   {
+    "value": "Punchline",
+    "tag": "observed"
+   }
+  ],
+  "evidence_presentation": {
+   "value": "Interview footage with name callouts and curved arrows, a chart of the quoted probability (bars from 15% to 25%), a serif quote card revealed word by word, and a legislative headline with a blurred background and the key word highlighted.",
+   "tag": "observed"
+  },
+  "transition_devices": [
+   {
+    "value": "Presenter shot after each leader quote, as a reaction",
+    "tag": "observed"
+   },
+   {
+    "value": "'But don't worry' and 'In other words' as irony markers",
+    "tag": "observed"
+   }
+  ],
+  "tension_pattern": {
+   "value": "Escalating alarm from three sources, followed by an ironic reframe, then a punch of hypocrisy and a one-line sign-off.",
+   "tag": "inferred"
+  },
+  "ending": {
+   "value": "'Can't make this stuff up', said by the presenter to camera. No call to action.",
+   "tag": "observed"
+  },
+  "cta_integration": {
+   "value": "None.",
+   "tag": "observed"
+  },
+  "narration_voice": {
+   "value": "Sardonic, quote-then-paraphrase. The paraphrase ('humanity will rally to stop him from killing everyone') is the editorial voice.",
+   "tag": "inferred"
+  },
+  "curiosity_gaps": [
+   {
+    "opened_at_s": 8.3,
+    "closed_at_s": 46.5,
+    "question": "What are the people building AI saying about their own risk?",
+    "tag": "inferred"
+   }
+  ]
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "start_s": 0.1,
+   "end_s": 8.3,
+   "function": "hook",
+   "summary": "A prominent scientist gives a majority-risk figure.",
+   "words": 22,
+   "sentence_count": 1,
+   "devices": [
+    "authority quote"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b2",
+   "start_s": 8.3,
+   "end_s": 15.0,
+   "function": "evidence",
+   "summary": "Lab CEO raised his own risk estimate from 15% to 25%.",
+   "words": 23,
+   "sentence_count": 4,
+   "devices": [
+    "number rise",
+    "chart"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b3",
+   "start_s": 15.0,
+   "end_s": 29.8,
+   "function": "escalation",
+   "summary": "Search-company CEO says the risk is high but he is an optimist.",
+   "words": 30,
+   "sentence_count": 3,
+   "devices": [
+    "quote",
+    "irony marker"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b4",
+   "start_s": 29.8,
+   "end_s": 37.8,
+   "function": "turn",
+   "summary": "Paraphrase: humanity will rally to stop him from killing everyone.",
+   "words": 30,
+   "sentence_count": 3,
+   "devices": [
+    "sarcastic paraphrase"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b5",
+   "start_s": 37.8,
+   "end_s": 46.5,
+   "function": "payoff",
+   "summary": "His company is lobbying for a 10-year ban on state regulation.",
+   "words": 12,
+   "sentence_count": 3,
+   "devices": [
+    "hypocrisy reveal",
+    "headline"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b6",
+   "start_s": 46.5,
+   "end_s": 48.0,
+   "function": "resolution",
+   "summary": "One-line sign-off.",
+   "words": 5,
+   "sentence_count": 1,
+   "devices": [
+    "punchline"
+   ],
+   "tag": "inferred"
+  }
+ ]
+}

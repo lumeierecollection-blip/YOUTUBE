@@ -1,0 +1,197 @@
+{
+ "evidence": {
+  "reference_id": "MNS_EIXzsd8-0Yw",
+  "channel": "the-last-clause",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=EIXzsd8-0Yw",
+  "inspected": [
+   "Full ASR transcript with line timings (6 lines, sensevoice-small-int8 (sherpa-onnx))",
+   "Frame contact sheets of the whole runtime, one frame every 2.5 s at 200 px width (including the tail)",
+   "Public title, upload date and counts via yt-dlp metadata on 2026-12-17"
+  ],
+  "not_inspected": [
+   "Audio was not listened to; all script judgements come from the ASR text (SenseVoice small) and frame sheets.",
+   "sentence_count on each beat is the number of ASR lines that start in the beat, not grammatical sentences (ASR lines can run on).",
+   "ASR text can contain recognition errors; no human transcript was available.",
+   "Beat function labels, hook type, tension pattern and narration voice are analyst inference from the transcript, tagged per item."
+  ],
+  "tools": [
+   "sensevoice-small-int8 (sherpa-onnx)",
+   "frame contact sheets (ffmpeg)",
+   "yt-dlp metadata"
+  ]
+ },
+ "measured": {
+  "duration_s": 38.81,
+  "words": 126,
+  "words_per_minute": 204.2,
+  "sentences": 2,
+  "sentence_len_words": {
+   "mean": 63.0,
+   "median": 63.0,
+   "p90": 76.6,
+   "max": 80
+  },
+  "first_speech_s": 0.1,
+  "questions": 0,
+  "question_times_s": [],
+  "numbers_spoken": 2,
+  "quotes_marked": 0,
+  "pause_gaps_over_0_6s": 0,
+  "words_in_first_30s": 126,
+  "hook_text_first_sentence": "When was the last time you met someone new naturally, not online not through an app a real interaction if you're in Gen Z it probably hasn't even happened and that's by design we live in a touch to society so check out delivered groceries work.",
+  "asr_line_len_s": {
+   "mean": 6.17,
+   "max": 9.95
+  },
+  "sentence_stats_reliable": true
+ },
+ "formula": {
+  "hook_type": {
+   "value": "Direct-address question ('When was the last time you met someone new naturally') in the first 3 s, followed at once by a stakes claim aimed at an age group.",
+   "tag": "observed"
+  },
+  "opening_structure": {
+   "value": "Question first, then constraints that rule out the easy answer (not online, not an app), then the age-group claim and 'that is by design'.",
+   "tag": "observed"
+  },
+  "reveal_order": [
+   {
+    "value": "Question",
+    "tag": "observed"
+   },
+   {
+    "value": "Age-group claim and 'by design' thesis",
+    "tag": "observed"
+   },
+   {
+    "value": "Isolation symptom (groceries delivered)",
+    "tag": "observed"
+   },
+   {
+    "value": "A new coined word as evidence of rarity",
+    "tag": "observed"
+   },
+   {
+    "value": "A statistic on never approaching",
+    "tag": "observed"
+   },
+   {
+    "value": "Vanishing third spaces",
+    "tag": "observed"
+   },
+   {
+    "value": "Thesis restated as a world that blocks dating",
+    "tag": "observed"
+   }
+  ],
+  "evidence_presentation": {
+   "value": "Icons and designed graphics carry the claim: a dating-app card, big 'GEN-Z' text, a silhouette infographic with '18 - 24', a polaroid collage labelled 'THIRD SPACES'. Stock couples cover the emotional beats. No source names are given in speech or on screen.",
+   "tag": "observed"
+  },
+  "transition_devices": [
+   {
+    "value": "Hard cuts between graphic cards and stock clips",
+    "tag": "observed"
+   },
+   {
+    "value": "A glitch effect on the 'GEN-Z' card",
+    "tag": "observed"
+   }
+  ],
+  "tension_pattern": {
+   "value": "Question, escalating stats, a short list of lost places, then a thesis line. Smooth build with no hedge.",
+   "tag": "inferred"
+  },
+  "ending": {
+   "value": "Ends on a thesis sentence ('we built a world where dating can't happen') over a dark-bedroom shot. No call to action.",
+   "tag": "observed"
+  },
+  "cta_integration": {
+   "value": "None.",
+   "tag": "observed"
+  },
+  "narration_voice": {
+   "value": "Synthetic-sounding, even, second-person opening then impersonal. Statements are presented as fact; the 50% statistic has no spoken source.",
+   "tag": "inferred"
+  },
+  "curiosity_gaps": [
+   {
+    "opened_at_s": 0.1,
+    "closed_at_s": 37.3,
+    "question": "Why has natural meeting disappeared for Gen Z?",
+    "tag": "inferred"
+   }
+  ]
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "start_s": 0.1,
+   "end_s": 2.9,
+   "function": "hook",
+   "summary": "Question about the last time the viewer met someone naturally.",
+   "words": 46,
+   "sentence_count": 2,
+   "devices": [
+    "direct question"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b2",
+   "start_s": 2.9,
+   "end_s": 12.9,
+   "function": "claim",
+   "summary": "Ruling out apps, naming the age group, claiming isolation is by design with a delivery example.",
+   "words": 0,
+   "sentence_count": 0,
+   "devices": [
+    "negation",
+    "thesis"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b3",
+   "start_s": 12.9,
+   "end_s": 25.7,
+   "function": "evidence",
+   "summary": "Days without human contact, a coined word, and a stat on never approaching.",
+   "words": 42,
+   "sentence_count": 2,
+   "devices": [
+    "coined word",
+    "statistic"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b4",
+   "start_s": 25.7,
+   "end_s": 28.5,
+   "function": "escalation",
+   "summary": "Third places have vanished.",
+   "words": 38,
+   "sentence_count": 2,
+   "devices": [
+    "list"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b5",
+   "start_s": 28.5,
+   "end_s": 39.0,
+   "function": "resolution",
+   "summary": "Small talk feels wrong now; the real problem is the world, not skill.",
+   "words": 0,
+   "sentence_count": 0,
+   "devices": [
+    "reframe",
+    "thesis restated"
+   ],
+   "tag": "inferred"
+  }
+ ]
+}

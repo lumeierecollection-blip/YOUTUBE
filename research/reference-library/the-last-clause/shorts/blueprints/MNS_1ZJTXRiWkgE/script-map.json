@@ -1,0 +1,211 @@
+{
+ "evidence": {
+  "reference_id": "MNS_1ZJTXRiWkgE",
+  "channel": "the-last-clause",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=1ZJTXRiWkgE",
+  "inspected": [
+   "Full ASR transcript with line timings (13 lines, sensevoice-small-int8 (sherpa-onnx))",
+   "Frame contact sheets of the whole runtime, one frame every 2.5 s at 200 px width (including the tail)",
+   "Public title, upload date and counts via yt-dlp metadata on 2026-12-17"
+  ],
+  "not_inspected": [
+   "Audio was not listened to; all script judgements come from the ASR text (SenseVoice small) and frame sheets.",
+   "sentence_count on each beat is the number of ASR lines that start in the beat, not grammatical sentences (ASR lines can run on).",
+   "ASR text can contain recognition errors; no human transcript was available.",
+   "Beat function labels, hook type, tension pattern and narration voice are analyst inference from the transcript, tagged per item."
+  ],
+  "tools": [
+   "sensevoice-small-int8 (sherpa-onnx)",
+   "frame contact sheets (ffmpeg)",
+   "yt-dlp metadata"
+  ]
+ },
+ "measured": {
+  "duration_s": 67.41,
+  "words": 223,
+  "words_per_minute": 201.2,
+  "sentences": 5,
+  "sentence_len_words": {
+   "mean": 44.6,
+   "median": 49,
+   "p90": 63.4,
+   "max": 69
+  },
+  "first_speech_s": 0.13,
+  "questions": 0,
+  "question_times_s": [],
+  "numbers_spoken": 2,
+  "quotes_marked": 1,
+  "pause_gaps_over_0_6s": 0,
+  "words_in_first_30s": 113,
+  "hook_text_first_sentence": "On screen Fallon is the polar opposite of the off screen On screen Jimmy is known for his explosive burst of fake laughter Off screen Jimmy is known for his explosive burst of real anger the employees according to the Rolling Stone piece were subjected to verbal abuse with numerous individuals stating that the tonightn show was the most toxic work environment they had ever experienced in their careers.",
+  "asr_line_len_s": {
+   "mean": 5.11,
+   "max": 19.55
+  },
+  "sentence_stats_reliable": false
+ },
+ "formula": {
+  "hook_type": {
+   "value": "Contrast claim. The first sentence sets 'on screen' persona against 'off screen' behaviour and lands on an accusation about a toxic workplace within 20 s.",
+   "tag": "observed"
+  },
+  "opening_structure": {
+   "value": "One 19.6 s ASR line (run-on) that goes persona contrast, then press-source attribution, then the toxic-workplace claim, with no greeting or topic announcement.",
+   "tag": "observed"
+  },
+  "reveal_order": [
+   {
+    "value": "Persona contrast",
+    "tag": "observed"
+   },
+   {
+    "value": "Source-attributed workplace allegation",
+    "tag": "observed"
+   },
+   {
+    "value": "Quoted apology",
+    "tag": "observed"
+   },
+   {
+    "value": "Drinking reputation and a bar incident",
+    "tag": "observed"
+   },
+   {
+    "value": "Colleague allegations and 'enabling'",
+    "tag": "observed"
+   },
+   {
+    "value": "Hedge 'just allegations'",
+    "tag": "observed"
+   },
+   {
+    "value": "Older resurfaced sketch and trending hashtag",
+    "tag": "observed"
+   }
+  ],
+  "evidence_presentation": {
+   "value": "Every claim sits on footage of the named person or a press-style close-up. The tabloid-style sources are named in speech, not shown as screenshots in the frames sampled. One clip carries a third-party news watermark.",
+   "tag": "observed"
+  },
+  "transition_devices": [
+   {
+    "value": "Narration moves by chronological connectives ('In May 2020', 'although')",
+    "tag": "inferred"
+   },
+   {
+    "value": "A spoken legal hedge ('just allegations') before the last claim",
+    "tag": "observed"
+   }
+  ],
+  "tension_pattern": {
+   "value": "Steady escalation of accusations with one brief hedge, then a late callback to an older controversy for a closing sting. No rest beat.",
+   "tag": "inferred"
+  },
+  "ending": {
+   "value": "Ends on a trending-hashtag fact, with no closing question, summary or call to action.",
+   "tag": "observed"
+  },
+  "cta_integration": {
+   "value": "None. No follow, subscribe or link request in the transcript.",
+   "tag": "observed"
+  },
+  "narration_voice": {
+   "value": "Flat, fast, third-person documentary voice. Opinion words ('virtue signaling', 'plastic', 'empty') are voiced inside the narration without attribution in the ASR text.",
+   "tag": "inferred"
+  },
+  "curiosity_gaps": [
+   {
+    "opened_at_s": 0.1,
+    "closed_at_s": 64.1,
+    "question": "How bad was the off-screen behaviour, and what follows from it?",
+    "tag": "inferred"
+   }
+  ]
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "start_s": 0.1,
+   "end_s": 19.8,
+   "function": "hook",
+   "summary": "Persona contrast, then the toxic-workplace allegation attributed to a magazine.",
+   "words": 83,
+   "sentence_count": 2,
+   "devices": [
+    "contrast hook",
+    "source attribution"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b2",
+   "start_s": 19.8,
+   "end_s": 26.1,
+   "function": "evidence",
+   "summary": "A quoted apology line, read as a quote, reacting to staff complaints.",
+   "words": 8,
+   "sentence_count": 1,
+   "devices": [
+    "quote marker",
+    "pause between ASR lines"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b3",
+   "start_s": 26.1,
+   "end_s": 34.0,
+   "function": "escalation",
+   "summary": "Heavy-drinking reputation and a bar incident with a date.",
+   "words": 48,
+   "sentence_count": 3,
+   "devices": [
+    "date as proof"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b4",
+   "start_s": 34.0,
+   "end_s": 47.8,
+   "function": "escalation",
+   "summary": "A former colleague's remark, a friend's later assault accusation, and the claim that the host enabled it by staying silent.",
+   "words": 29,
+   "sentence_count": 2,
+   "devices": [
+    "third-party testimony",
+    "link between two people"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b5",
+   "start_s": 47.8,
+   "end_s": 50.2,
+   "function": "turn",
+   "summary": "Short legal hedge that the above are allegations.",
+   "words": 21,
+   "sentence_count": 2,
+   "devices": [
+    "hedge"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b6",
+   "start_s": 50.2,
+   "end_s": 67.4,
+   "function": "payoff",
+   "summary": "An older sketch resurfaces, apology came, a hashtag trends. Ends on the trend.",
+   "words": 34,
+   "sentence_count": 3,
+   "devices": [
+    "callback to older event",
+    "social-proof stat"
+   ],
+   "tag": "inferred"
+  }
+ ]
+}

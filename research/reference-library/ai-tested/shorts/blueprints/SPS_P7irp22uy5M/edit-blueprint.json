@@ -1,0 +1,157 @@
+{
+ "evidence": {
+  "reference_id": "SPS_P7irp22uy5M",
+  "channel": "ai-tested",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=P7irp22uy5M",
+  "inspected": [
+   "Shot cuts from PySceneDetect detect-content over the whole clip",
+   "Frame contact sheets of the whole runtime (2.5 s sampling) for text style, overlays and holds",
+   "Integrated loudness from the rea audio pass (-17.7 LUFS)"
+  ],
+  "not_inspected": [
+   "Dissolves and in-shot colour changes (detector blind spot)",
+   "Music and sound effects were not listened to",
+   "Motion and zoom inside shots at sub-2.5 s resolution",
+   "Per-letter or per-word text animation timing (needs frame stepping)"
+  ],
+  "tools": [
+   "PySceneDetect detect-content"
+  ]
+ },
+ "detector": "PySceneDetect detect-content (default threshold)",
+ "duration_s": 65.41,
+ "cut_times_s": [
+  2.502,
+  5.038,
+  7.007,
+  8.108,
+  9.443,
+  10.544,
+  12.279,
+  16.416,
+  18.452,
+  25.926,
+  27.561,
+  29.496,
+  32.299,
+  34.635,
+  40.874,
+  42.175,
+  50.617,
+  51.652,
+  56.456,
+  64.064,
+  64.798
+ ],
+ "shot_length_s": {
+  "mean": 2.973,
+  "median": 2.002,
+  "p10": 1.042,
+  "p90": 7.351,
+  "min": 0.601,
+  "max": 8.442
+ },
+ "cuts_per_minute": 19.26,
+ "first_cut_s": 2.502,
+ "narration_visual_sync": {
+  "cut_near_speech_boundary_share": 0.143,
+  "tag": "observed"
+ },
+ "sections": [
+  {
+   "start_s": 0.0,
+   "end_s": 10.0,
+   "mean_shot_s": 1.76,
+   "label": "fast"
+  },
+  {
+   "start_s": 10.0,
+   "end_s": 20.0,
+   "mean_shot_s": 3.85,
+   "label": "medium"
+  },
+  {
+   "start_s": 20.0,
+   "end_s": 30.0,
+   "mean_shot_s": 2.12,
+   "label": "medium"
+  },
+  {
+   "start_s": 30.0,
+   "end_s": 40.0,
+   "mean_shot_s": 4.29,
+   "label": "medium"
+  },
+  {
+   "start_s": 40.0,
+   "end_s": 50.0,
+   "mean_shot_s": 4.87,
+   "label": "medium"
+  },
+  {
+   "start_s": 50.0,
+   "end_s": 60.0,
+   "mean_shot_s": 4.48,
+   "label": "medium"
+  },
+  {
+   "start_s": 60.0,
+   "end_s": 65.4,
+   "mean_shot_s": 0.67,
+   "label": "fast"
+  }
+ ],
+ "audio": {
+  "voice_ratio": 0.958,
+  "music_present": false,
+  "music_notes": {
+   "value": "Not detected by the rea heuristic. Not confirmed by listening. Music presence is NOT MEASURED.",
+   "tag": "inferred"
+  },
+  "loudness_lufs": -17.7,
+  "mix": {
+   "value": "Voice-over with 3 candidate SFX files from the rea pass. Not confirmed by listening, so SFX presence is unconfirmed. 3 rea SFX candidate files. Not confirmed by listening.",
+   "tag": "inferred"
+  }
+ },
+ "holds": [
+  {
+   "start_s": 18.45,
+   "end_s": 25.93,
+   "reason": "No cut detected for 7.5 s. Frames show: World map with national flags dropping one by one, then greyed flags.",
+   "tag": "observed"
+  },
+  {
+   "start_s": 34.63,
+   "end_s": 40.87,
+   "reason": "No cut detected for 6.2 s. Frames show: Presenter, then an exponential-curve chart, then a box-plot chart.",
+   "tag": "observed"
+  },
+  {
+   "start_s": 42.17,
+   "end_s": 50.62,
+   "reason": "No cut detected for 8.4 s. Frames show: Three real news-site screenshots: a myth-checking site, a tech-news site, a business paper. The word 'lying' is highlighted yellow in each.",
+   "tag": "observed"
+  },
+  {
+   "start_s": 56.46,
+   "end_s": 64.06,
+   "reason": "No cut detected for 7.6 s. Frames show: A book cover, white vignette, centred, shown twice with a slow zoom.",
+   "tag": "observed"
+  }
+ ],
+ "transitions": {
+  "dominant": "hard cut",
+  "notes": "The detector finds hard cuts only. Fades and dissolves were not detected and were not confirmed by frames, so the share of hard cuts is not measured.",
+  "tag": "inferred"
+ },
+ "text_animation": {
+  "value": "Small white sans caption centred, 2-4 words. A faint second line sometimes appears above the caption. Highlighted keyword on screenshots, yellow.",
+  "tag": "observed"
+ },
+ "motion_graphics": {
+  "value": "Flags drop onto the map one at a time; the book cover appears to zoom slowly (two frames, different scale). Other motion not inspectable.",
+  "tag": "observed"
+ }
+}

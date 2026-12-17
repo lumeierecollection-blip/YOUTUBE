@@ -1,0 +1,189 @@
+{
+ "evidence": {
+  "reference_id": "SPS_Yx_gOlwET1c",
+  "channel": "ai-tested",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=Yx_gOlwET1c",
+  "inspected": [
+   "Frame contact sheets of the whole runtime, one frame every 2.5 s at 200 px width; shot rows were written from these frames",
+   "Shot boundaries cross-checked against PySceneDetect detect-content cut times",
+   "ASR transcript for the narration fragment of each shot"
+  ],
+  "not_inspected": [
+   "Motion inside shots (zoom, pan, parallax): 2.5 s sampling cannot show it",
+   "Dissolves and colour-grade changes inside a shot: the cut detector misses them and frames were sparse",
+   "Shots shorter than 2.5 s may fall between sampled frames. Such rows are tagged inferred",
+   "Sound effects and music: audio was not listened to",
+   "Shot purpose and narration fit are analyst inference even where 'shows' is observed",
+   "Frame resolution was 200 px wide, so small text and faces could be misread; times carry about +/-1.25 s uncertainty"
+  ],
+  "tools": [
+   "ffmpeg contact sheets",
+   "PySceneDetect detect-content",
+   "ASR transcript"
+  ]
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "start_s": 0.0,
+   "end_s": 1.1,
+   "duration_s": 1.1,
+   "type": "live",
+   "shows": "Older man in a dark jumper in front of a warm wall, interview framing; label 'Nobel' next to him.",
+   "purpose": "Credential shown by label.",
+   "narration": "Nobel laureate and godfather of AI",
+   "transition_in": "none",
+   "tag": "observed",
+   "overlay_text": "Caption 'Nobel laureate and godfather of AI.'"
+  },
+  {
+   "id": "s2",
+   "start_s": 1.1,
+   "end_s": 4.1,
+   "duration_s": 3.0,
+   "type": "diagram",
+   "shows": "Vitruvian-man style drawing of a robot with a label 'Godfather of AI'.",
+   "purpose": "Illustrates the nickname.",
+   "narration": "I actually think the risk...",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Label in serif, caption 'I actually think the risk'."
+  },
+  {
+   "id": "s3",
+   "start_s": 4.1,
+   "end_s": 7.3,
+   "duration_s": 3.2,
+   "type": "archival",
+   "shows": "Black-and-white archive photo of workers in protective gear beside a long trench of bodies.",
+   "purpose": "Visual for existential threat. Heavy; relationship to the claim is symbolic.",
+   "narration": "of the existential threat",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Caption 'of the existential threat.'"
+  },
+  {
+   "id": "s4",
+   "start_s": 7.3,
+   "end_s": 9.6,
+   "duration_s": 2.3,
+   "type": "live",
+   "shows": "Man in a dark jacket on a chair at a panel, name label 'Dario Amodei' with an arrow.",
+   "purpose": "Second leader.",
+   "narration": "the CEO of Anthropic",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Caption 'the CEO of Anthropic'."
+  },
+  {
+   "id": "s5",
+   "start_s": 9.6,
+   "end_s": 14.9,
+   "duration_s": 5.3,
+   "type": "diagram",
+   "shows": "Dark teal card 'AXIOS' with quote and two bars (15%, then a growing red bar 25%).",
+   "purpose": "The number rise.",
+   "narration": "recently moved his p(doom) up from 15% to 25%",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Captions 'recently moved his p(doom)', 'up from 15% to 25%.'"
+  },
+  {
+   "id": "s6",
+   "start_s": 14.9,
+   "end_s": 20.7,
+   "duration_s": 5.8,
+   "type": "live",
+   "shows": "Man with glasses and a goatee in a dark jumper, red-wall room, name label 'Sundar Pichai' with an arrow; then a headline strip 'Google CEO says the risk of AI causing human extinction'.",
+   "purpose": "Third leader, headline text pushed on.",
+   "narration": "Google CEO says the risk of AI causing human extinction",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Highlighted-text overlay."
+  },
+  {
+   "id": "s7",
+   "start_s": 20.7,
+   "end_s": 24.6,
+   "duration_s": 3.9,
+   "type": "talking_head",
+   "shows": "Young presenter in black jumper, hands raised in a 'calm down' gesture, then eyes closed.",
+   "purpose": "Irony beat.",
+   "narration": "but don't worry, he's an optimist",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Captions 'But don't worry, he's an optimist', 'because he thinks.'"
+  },
+  {
+   "id": "s8",
+   "start_s": 24.6,
+   "end_s": 32.8,
+   "duration_s": 8.2,
+   "type": "live",
+   "shows": "Pichai at a podcast microphone, in close-up.",
+   "purpose": "Plays the quote.",
+   "narration": "the underlying risk is actually pretty high ... I have a lot of faith",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Captions 'is actually pretty high,', 'you know, I have a lot of faith', 'in humanity kind of rising up'."
+  },
+  {
+   "id": "s9",
+   "start_s": 32.8,
+   "end_s": 33.8,
+   "duration_s": 1.0,
+   "type": "talking_head",
+   "shows": "Presenter, mid-sentence.",
+   "purpose": "Cue for the paraphrase.",
+   "narration": "In other words",
+   "transition_in": "cut",
+   "tag": "inferred",
+   "overlay_text": "Caption 'In other words,'."
+  },
+  {
+   "id": "s10",
+   "start_s": 33.8,
+   "end_s": 37.8,
+   "duration_s": 4.0,
+   "type": "title_card",
+   "shows": "Pichai in the frame at lower right and a serif quote 'Humanity will rally to stop him from killing everyone.' revealed gradually, with a curved arrow to his face.",
+   "purpose": "Sarcastic paraphrase as text.",
+   "narration": "humanity will rally to stop him from killing everyone",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Serif quote card with 'him' bold."
+  },
+  {
+   "id": "s11",
+   "start_s": 37.8,
+   "end_s": 46.2,
+   "duration_s": 8.4,
+   "type": "screenshot",
+   "shows": "Dark blurred page with a headline about a 10-year ban on state AI regulation in a spending bill; the word 'ban' highlighted pink in the last frame.",
+   "purpose": "Evidence for the lobbying claim.",
+   "narration": "lobbying to ban all AI regulation for 10 years",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Captions 'his company is trying to make sure', 'we can't stop him.', 'By lobbying to ban all regulation'."
+  },
+  {
+   "id": "s12",
+   "start_s": 46.2,
+   "end_s": 48.0,
+   "duration_s": 1.8,
+   "type": "talking_head",
+   "shows": "Presenter hands held apart, eyes closed.",
+   "purpose": "Sign-off.",
+   "narration": "Can't make this stuff up.",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Caption 'You can't make this stuff up.'"
+  }
+ ],
+ "coverage": {
+  "shots_total": 12,
+  "shots_inspected_by_frame": 11,
+  "share_of_runtime_inspected": 0.986
+ }
+}

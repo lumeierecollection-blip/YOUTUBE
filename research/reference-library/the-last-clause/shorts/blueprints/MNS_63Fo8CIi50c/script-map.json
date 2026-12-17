@@ -1,0 +1,187 @@
+{
+ "evidence": {
+  "reference_id": "MNS_63Fo8CIi50c",
+  "channel": "the-last-clause",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=63Fo8CIi50c",
+  "inspected": [
+   "Full ASR transcript with line timings (9 lines, sensevoice-small-int8 (sherpa-onnx))",
+   "Frame contact sheets of the whole runtime, one frame every 2.5 s at 200 px width (including the tail)",
+   "Public title, upload date and counts via yt-dlp metadata on 2026-12-17"
+  ],
+  "not_inspected": [
+   "Audio was not listened to; all script judgements come from the ASR text (SenseVoice small) and frame sheets.",
+   "sentence_count on each beat is the number of ASR lines that start in the beat, not grammatical sentences (ASR lines can run on).",
+   "ASR text can contain recognition errors; no human transcript was available.",
+   "Beat function labels, hook type, tension pattern and narration voice are analyst inference from the transcript, tagged per item."
+  ],
+  "tools": [
+   "sensevoice-small-int8 (sherpa-onnx)",
+   "frame contact sheets (ffmpeg)",
+   "yt-dlp metadata"
+  ]
+ },
+ "measured": {
+  "duration_s": 56.91,
+  "words": 183,
+  "words_per_minute": 226.9,
+  "sentences": 8,
+  "sentence_len_words": {
+   "mean": 22.88,
+   "median": 19.0,
+   "p90": 48.1,
+   "max": 60
+  },
+  "first_speech_s": 0.1,
+  "questions": 1,
+  "question_times_s": [
+   34.92
+  ],
+  "numbers_spoken": 1,
+  "quotes_marked": 0,
+  "pause_gaps_over_0_6s": 2,
+  "words_in_first_30s": 126,
+  "hook_text_first_sentence": "If you take the modern world where people are trying to teach you how to come in and trade actively in stocks.",
+  "asr_line_len_s": {
+   "mean": 5.38,
+   "max": 13.04
+  },
+  "sentence_stats_reliable": false
+ },
+ "formula": {
+  "hook_type": {
+   "value": "Authority quote. An elderly investor's on-camera line on teaching strangers to trade is the first thing heard, in the speaker's own voice, not a narrator.",
+   "tag": "observed"
+  },
+  "opening_structure": {
+   "value": "No narrator at the start: the investor's clip plays for the first line, then the clip of the target persona (a young mentor on a desert hillside) cuts in on the 'millionaire mentor' line.",
+   "tag": "observed"
+  },
+  "reveal_order": [
+   {
+    "value": "The authority's verdict (comparison to heroin)",
+    "tag": "observed"
+   },
+   {
+    "value": "Mentors' own pitch footage with a jet",
+    "tag": "observed"
+   },
+   {
+    "value": "Rhetorical question why would a rich person sell a course",
+    "tag": "observed"
+   },
+   {
+    "value": "The infomercial book scam with fees",
+    "tag": "observed"
+   }
+  ],
+  "evidence_presentation": {
+   "value": "Alternation of two sources. The authority interview is a recurring anchor on a black backdrop and the targets' own promotional footage fills the cutaways. Claims are made by the footage, not by on-screen citations.",
+   "tag": "observed"
+  },
+  "transition_devices": [
+   {
+    "value": "Hard cut between the authority and each target clip",
+    "tag": "observed"
+   },
+   {
+    "value": "Cutaways land on the words they illustrate (jet, TV, 'eight steps')",
+    "tag": "inferred"
+   }
+  ],
+  "tension_pattern": {
+   "value": "Setup by the authority, a burst of target hype, then the authority's rebuttal question, then a second target example. Two-wave structure.",
+   "tag": "inferred"
+  },
+  "ending": {
+   "value": "Ends mid-pitch on the fee trick; the last frame is the authority smiling. No moral stated aloud.",
+   "tag": "observed"
+  },
+  "cta_integration": {
+   "value": "None.",
+   "tag": "observed"
+  },
+  "narration_voice": {
+   "value": "The spoken track is the interview audio of the speakers themselves; no separate narrator heard in the ASR. Judgement stays implicit in the edit.",
+   "tag": "observed"
+  },
+  "curiosity_gaps": [
+   {
+    "opened_at_s": 34.9,
+    "closed_at_s": 45.1,
+    "question": "Why would a millionaire sell a course?",
+    "tag": "inferred"
+   }
+  ]
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "start_s": 0.1,
+   "end_s": 7.0,
+   "function": "hook",
+   "summary": "Authority introduces the subject of teaching people to trade stocks.",
+   "words": 22,
+   "sentence_count": 1,
+   "devices": [
+    "authority quote"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b2",
+   "start_s": 7.0,
+   "end_s": 20.3,
+   "function": "evidence",
+   "summary": "Mentor-style hype lines intercut with the authority's comparison to getting young people hooked on a drug.",
+   "words": 79,
+   "sentence_count": 2,
+   "devices": [
+    "intercut",
+    "juxtaposition"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b3",
+   "start_s": 20.3,
+   "end_s": 34.9,
+   "function": "escalation",
+   "summary": "Hype lines continue, the authority calls it stupid for the already-rich to seek money this way.",
+   "words": 25,
+   "sentence_count": 3,
+   "devices": [
+    "intercut"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b4",
+   "start_s": 34.9,
+   "end_s": 42.3,
+   "function": "turn",
+   "summary": "Direct question on motive, then a held beat of silence on the authority.",
+   "words": 4,
+   "sentence_count": 1,
+   "devices": [
+    "rhetorical question",
+    "silence"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b5",
+   "start_s": 42.3,
+   "end_s": 57.0,
+   "function": "payoff",
+   "summary": "Infomercial pitch of a book with a return claim and shipping fees, closing on the authority.",
+   "words": 53,
+   "sentence_count": 2,
+   "devices": [
+    "example",
+    "reaction shot"
+   ],
+   "tag": "inferred"
+  }
+ ]
+}

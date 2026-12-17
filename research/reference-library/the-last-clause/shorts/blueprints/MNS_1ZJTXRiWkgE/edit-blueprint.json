@@ -1,0 +1,148 @@
+{
+ "evidence": {
+  "reference_id": "MNS_1ZJTXRiWkgE",
+  "channel": "the-last-clause",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=1ZJTXRiWkgE",
+  "inspected": [
+   "Shot cuts from PySceneDetect detect-content over the whole clip",
+   "Frame contact sheets of the whole runtime (2.5 s sampling) for text style, overlays and holds",
+   "Integrated loudness from the rea audio pass (-14.9 LUFS)"
+  ],
+  "not_inspected": [
+   "Dissolves and in-shot colour changes (detector blind spot)",
+   "Music and sound effects were not listened to",
+   "Motion and zoom inside shots at sub-2.5 s resolution",
+   "Per-letter or per-word text animation timing (needs frame stepping)"
+  ],
+  "tools": [
+   "PySceneDetect detect-content"
+  ]
+ },
+ "detector": "PySceneDetect detect-content (default threshold)",
+ "duration_s": 67.41,
+ "cut_times_s": [
+  1.667,
+  3.1,
+  10.0,
+  13.367,
+  14.833,
+  19.767,
+  23.067,
+  27.233,
+  29.967,
+  34.167,
+  37.367,
+  38.5,
+  40.367,
+  42.7,
+  50.367,
+  52.5,
+  61.567,
+  63.467
+ ],
+ "shot_length_s": {
+  "mean": 3.546,
+  "median": 3.2,
+  "p10": 1.459,
+  "p90": 7.053,
+  "min": 1.133,
+  "max": 9.067
+ },
+ "cuts_per_minute": 16.02,
+ "first_cut_s": 1.667,
+ "narration_visual_sync": {
+  "cut_near_speech_boundary_share": 0.167,
+  "tag": "observed"
+ },
+ "sections": [
+  {
+   "start_s": 0.0,
+   "end_s": 10.0,
+   "mean_shot_s": 3.33,
+   "label": "medium"
+  },
+  {
+   "start_s": 10.0,
+   "end_s": 20.0,
+   "mean_shot_s": 3.27,
+   "label": "medium"
+  },
+  {
+   "start_s": 20.0,
+   "end_s": 30.0,
+   "mean_shot_s": 3.7,
+   "label": "medium"
+  },
+  {
+   "start_s": 30.0,
+   "end_s": 40.0,
+   "mean_shot_s": 2.07,
+   "label": "medium"
+  },
+  {
+   "start_s": 40.0,
+   "end_s": 50.0,
+   "mean_shot_s": 5.0,
+   "label": "slow"
+  },
+  {
+   "start_s": 50.0,
+   "end_s": 60.0,
+   "mean_shot_s": 5.6,
+   "label": "slow"
+  },
+  {
+   "start_s": 60.0,
+   "end_s": 67.4,
+   "mean_shot_s": 2.9,
+   "label": "medium"
+  }
+ ],
+ "audio": {
+  "voice_ratio": 0.986,
+  "music_present": false,
+  "music_notes": {
+   "value": "Not detected by the rea heuristic. Not confirmed by listening. Music presence is NOT MEASURED.",
+   "tag": "inferred"
+  },
+  "loudness_lufs": -14.9,
+  "mix": {
+   "value": "Voice-over with 9 candidate SFX files from the rea pass. Not confirmed by listening, so SFX presence is unconfirmed. 9 rea SFX candidate files. Not confirmed by listening.",
+   "tag": "inferred"
+  }
+ },
+ "holds": [
+  {
+   "start_s": 3.1,
+   "end_s": 10.0,
+   "reason": "No cut detected for 6.9 s. Frames show: Vertical stack: laughing face on top, tight black-and-white eye crop below; later in the shot the face is tinted red.",
+   "tag": "observed"
+  },
+  {
+   "start_s": 42.7,
+   "end_s": 50.37,
+   "reason": "No cut detected for 7.7 s. Frames show: Fallon at the desk in three near-identical frames, hands moving, skyline behind.",
+   "tag": "observed"
+  },
+  {
+   "start_s": 52.5,
+   "end_s": 61.57,
+   "reason": "No cut detected for 9.1 s. Frames show: A person at the desk with head down on a book, then Fallon at the desk blurred mid-gesture and again facing camera.",
+   "tag": "observed"
+  }
+ ],
+ "transitions": {
+  "dominant": "hard cut",
+  "notes": "The detector finds hard cuts only. Fades and dissolves were not detected and were not confirmed by frames, so the share of hard cuts is not measured.",
+  "tag": "inferred"
+ },
+ "text_animation": {
+  "value": "Karaoke-style bold white caption, 2-3 words per cue at about 77% of frame height, one keyword in yellow. Words appear as a block cue, no per-letter animation seen at 2.5 s sampling.",
+  "tag": "observed"
+ },
+ "motion_graphics": {
+  "value": "Vertical stack and a red colour-grade shift in the first 10 s; otherwise footage is shown at normal scale. No animated infographics or maps in the frames sampled.",
+  "tag": "observed"
+ }
+}

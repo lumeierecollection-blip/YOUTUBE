@@ -1,0 +1,205 @@
+{
+ "evidence": {
+  "reference_id": "MNS_OZS6QmoBI-s",
+  "channel": "the-last-clause",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=OZS6QmoBI-s",
+  "inspected": [
+   "Full ASR transcript with line timings (9 lines, sensevoice-small-int8 (sherpa-onnx))",
+   "Frame contact sheets of the whole runtime, one frame every 2.5 s at 200 px width (including the tail)",
+   "Public title, upload date and counts via yt-dlp metadata on 2026-12-17"
+  ],
+  "not_inspected": [
+   "Audio was not listened to; all script judgements come from the ASR text (SenseVoice small) and frame sheets.",
+   "sentence_count on each beat is the number of ASR lines that start in the beat, not grammatical sentences (ASR lines can run on).",
+   "ASR text can contain recognition errors; no human transcript was available.",
+   "Beat function labels, hook type, tension pattern and narration voice are analyst inference from the transcript, tagged per item."
+  ],
+  "tools": [
+   "sensevoice-small-int8 (sherpa-onnx)",
+   "frame contact sheets (ffmpeg)",
+   "yt-dlp metadata"
+  ]
+ },
+ "measured": {
+  "duration_s": 56.77,
+  "words": 167,
+  "words_per_minute": 179.2,
+  "sentences": 3,
+  "sentence_len_words": {
+   "mean": 55.67,
+   "median": 40,
+   "p90": 80.0,
+   "max": 90
+  },
+  "first_speech_s": 0.1,
+  "questions": 0,
+  "question_times_s": [],
+  "numbers_spoken": 4,
+  "quotes_marked": 0,
+  "pause_gaps_over_0_6s": 0,
+  "words_in_first_30s": 112,
+  "hook_text_first_sentence": "As a version of your favorite films that you weren't allowed to see, the original hog script referenced a real US military program that sprayed 20 million gallons of chemical herbicides over Southeast Asia, poisoning4 million people.",
+  "asr_line_len_s": {
+   "mean": 6.21,
+   "max": 12.76
+  },
+  "sentence_stats_reliable": false
+ },
+ "formula": {
+  "hook_type": {
+   "value": "Forbidden-knowledge claim ('a version of your favorite films you weren't allowed to see') with a concrete number (20 million gallons, 4 million people) inside 12 s.",
+   "tag": "observed"
+  },
+  "opening_structure": {
+   "value": "Open on a mainstream film poster, one line promising a hidden version, then a grim fact tied to the first named film.",
+   "tag": "observed"
+  },
+  "reveal_order": [
+   {
+    "value": "Hidden-version promise",
+    "tag": "observed"
+   },
+   {
+    "value": "First film: removed material about a real chemical program",
+    "tag": "observed"
+   },
+   {
+    "value": "Second film: rights quietly bought and ending changed",
+    "tag": "observed"
+   },
+   {
+    "value": "Scale: 60,000 declassified pages, 2,500 productions",
+    "tag": "observed"
+   },
+   {
+    "value": "Method: script review and veto",
+    "tag": "observed"
+   },
+   {
+    "value": "Conclusion: it looks like entertainment, never ideology",
+    "tag": "observed"
+   }
+  ],
+  "evidence_presentation": {
+   "value": "Numbers appear as large on-screen text ('60000 pages'). Source named is 'declassified documents' in speech; no document is shown. Each case gets a distinct visual style: film stills, official seals, icons, illustrated or AI-style renders.",
+   "tag": "observed"
+  },
+  "transition_devices": [
+   {
+    "value": "Hard cuts on each new fact",
+    "tag": "observed"
+   },
+   {
+    "value": "A repeated organisation seal returns as the anchor between cases",
+    "tag": "inferred"
+   }
+  ],
+  "tension_pattern": {
+   "value": "Specific case, second case with higher stakes, then scale, then method, then a summarising line. Facts get bigger.",
+   "tag": "inferred"
+  },
+  "ending": {
+   "value": "Ends on a moral/thesis line over a menacing character close-up. No call to action.",
+   "tag": "observed"
+  },
+  "cta_integration": {
+   "value": "None.",
+   "tag": "observed"
+  },
+  "narration_voice": {
+   "value": "Even, authoritative, third-person. Absolute phrases ('complete veto power', 'always') are voiced without hedging.",
+   "tag": "inferred"
+  },
+  "curiosity_gaps": [
+   {
+    "opened_at_s": 0.1,
+    "closed_at_s": 51.1,
+    "question": "What else is hidden in films we think are pure entertainment?",
+    "tag": "inferred"
+   }
+  ]
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "start_s": 0.1,
+   "end_s": 12.7,
+   "function": "hook",
+   "summary": "Promise of a hidden film version, first case: a deleted reference to a real chemical program with large figures.",
+   "words": 75,
+   "sentence_count": 4,
+   "devices": [
+    "forbidden knowledge",
+    "big number"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b2",
+   "start_s": 12.7,
+   "end_s": 25.8,
+   "function": "evidence",
+   "summary": "Agency removed a scene; same agency bought the rights to a book adaptation.",
+   "words": 37,
+   "sentence_count": 1,
+   "devices": [
+    "named case"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b3",
+   "start_s": 25.8,
+   "end_s": 38.3,
+   "function": "escalation",
+   "summary": "Animated film funded and its ending changed; generations watched it as faithful.",
+   "words": 0,
+   "sentence_count": 0,
+   "devices": [
+    "moral stakes"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b4",
+   "start_s": 38.3,
+   "end_s": 44.0,
+   "function": "evidence",
+   "summary": "Scale: tens of thousands of pages and over 2,500 productions.",
+   "words": 15,
+   "sentence_count": 1,
+   "devices": [
+    "big number"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b5",
+   "start_s": 44.0,
+   "end_s": 51.1,
+   "function": "escalation",
+   "summary": "Method: scripts read before shooting, directors threatened.",
+   "words": 24,
+   "sentence_count": 2,
+   "devices": [
+    "mechanism",
+    "claim of violence phrased loosely"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b6",
+   "start_s": 51.1,
+   "end_s": 57.0,
+   "function": "payoff",
+   "summary": "Veto power, and the result looks like entertainment, never ideology.",
+   "words": 16,
+   "sentence_count": 1,
+   "devices": [
+    "thesis line"
+   ],
+   "tag": "inferred"
+  }
+ ]
+}

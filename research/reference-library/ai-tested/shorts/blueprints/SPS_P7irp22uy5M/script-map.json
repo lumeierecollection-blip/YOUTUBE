@@ -1,0 +1,214 @@
+{
+ "evidence": {
+  "reference_id": "SPS_P7irp22uy5M",
+  "channel": "ai-tested",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=P7irp22uy5M",
+  "inspected": [
+   "Full ASR transcript with line timings (12 lines, sensevoice-small-int8 (sherpa-onnx))",
+   "Frame contact sheets of the whole runtime, one frame every 2.5 s at 200 px width (including the tail)",
+   "Public title, upload date and counts via yt-dlp metadata on 2026-12-17"
+  ],
+  "not_inspected": [
+   "Audio was not listened to; all script judgements come from the ASR text (SenseVoice small) and frame sheets.",
+   "sentence_count on each beat is the number of ASR lines that start in the beat, not grammatical sentences (ASR lines can run on).",
+   "ASR text can contain recognition errors; no human transcript was available.",
+   "Beat function labels, hook type, tension pattern and narration voice are analyst inference from the transcript, tagged per item."
+  ],
+  "tools": [
+   "sensevoice-small-int8 (sherpa-onnx)",
+   "frame contact sheets (ffmpeg)",
+   "yt-dlp metadata"
+  ]
+ },
+ "measured": {
+  "duration_s": 65.41,
+  "words": 212,
+  "words_per_minute": 203.1,
+  "sentences": 7,
+  "sentence_len_words": {
+   "mean": 30.29,
+   "median": 22,
+   "p90": 57.8,
+   "max": 77
+  },
+  "first_speech_s": 0.17,
+  "questions": 1,
+  "question_times_s": [
+   0.17
+  ],
+  "numbers_spoken": 1,
+  "quotes_marked": 0,
+  "pause_gaps_over_0_6s": 1,
+  "words_in_first_30s": 103,
+  "hook_text_first_sentence": "Why can't you just unplug a rogue AI It's so silly like can you turn off a virus How would you unplug?",
+  "asr_line_len_s": {
+   "mean": 5.22,
+   "max": 10.16
+  },
+  "sentence_stats_reliable": true
+ },
+ "formula": {
+  "hook_type": {
+   "value": "Objection question ('Why can't you just unplug a rogue AI?') plus an immediate analogy question ('can you turn off a virus?').",
+   "tag": "observed"
+  },
+  "opening_structure": {
+   "value": "Question the audience already holds, then a dismissive analogy, then a short chain of reasons it cannot be done (no single off switch, copies, data centres).",
+   "tag": "observed"
+  },
+  "reveal_order": [
+   {
+    "value": "The objection",
+    "tag": "observed"
+   },
+   {
+    "value": "Reasons the plug cannot be pulled (many systems, copies, thousands of data centres)",
+    "tag": "observed"
+   },
+   {
+    "value": "Evidence AI already does strategy and deception (games)",
+    "tag": "observed"
+   },
+   {
+    "value": "Hidden capability: it could stay quiet until too late",
+    "tag": "observed"
+   },
+   {
+    "value": "Study finding about lying about capabilities",
+    "tag": "observed"
+   },
+   {
+    "value": "Why it will be too late",
+    "tag": "observed"
+   },
+   {
+    "value": "Book call to action",
+    "tag": "observed"
+   }
+  ],
+  "evidence_presentation": {
+   "value": "Five dark-mode scene visuals for the thought experiment, a world map with national flags dropping to show spread, leaderboard / curve / box-plot chart screenshots, article headlines with the word 'lying' highlighted, and a book cover. The presenter appears on camera between evidence cards.",
+   "tag": "observed"
+  },
+  "transition_devices": [
+   {
+    "value": "Presenter shot between evidence cards",
+    "tag": "observed"
+   },
+   {
+    "value": "Spoken stakes words ('game over', 'too late')",
+    "tag": "observed"
+   }
+  ],
+  "tension_pattern": {
+   "value": "Objection, rebuttal, widening of the scope, evidence, then the clincher 'too late'. Ends on a product plug, which releases the tension abruptly.",
+   "tag": "inferred"
+  },
+  "ending": {
+   "value": "The last line asks the viewer to read a named book, shown as a cover frame for the last 5 s. The book is by the research institute named in the speech.",
+   "tag": "observed"
+  },
+  "cta_integration": {
+   "value": "Spoken book plug in the last 6 s, with the book cover on screen. Not a follow/subscribe prompt.",
+   "tag": "observed"
+  },
+  "narration_voice": {
+   "value": "Conversational, short rhetorical questions, informal fillers ('pretty much game over'). Presenter on camera speaks the same lines.",
+   "tag": "inferred"
+  },
+  "curiosity_gaps": [
+   {
+    "opened_at_s": 0.2,
+    "closed_at_s": 59.6,
+    "question": "Why can't you simply switch off a dangerous AI, and when would it be too late?",
+    "tag": "inferred"
+   }
+  ]
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "start_s": 0.2,
+   "end_s": 7.1,
+   "function": "hook",
+   "summary": "The 'just unplug it' objection with a virus analogy.",
+   "words": 32,
+   "sentence_count": 2,
+   "devices": [
+    "objection question",
+    "analogy"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b2",
+   "start_s": 7.1,
+   "end_s": 21.8,
+   "function": "claim",
+   "summary": "No single off switch; a clever enough system would make copies.",
+   "words": 42,
+   "sentence_count": 3,
+   "devices": [
+    "list of reasons",
+    "colloquial line"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b3",
+   "start_s": 21.8,
+   "end_s": 32.4,
+   "function": "escalation",
+   "summary": "Would need to hit thousands of data centres; AIs already beat humans at strategy and deception games.",
+   "words": 46,
+   "sentence_count": 3,
+   "devices": [
+    "map visual",
+    "named games"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b4",
+   "start_s": 32.4,
+   "end_s": 47.6,
+   "function": "evidence",
+   "summary": "A strong system could hide its ability; a 2024 study found a chatbot lies about what it can do, with headlines.",
+   "words": 57,
+   "sentence_count": 2,
+   "devices": [
+    "study cited",
+    "headlines on screen"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b5",
+   "start_s": 47.6,
+   "end_s": 59.8,
+   "function": "turn",
+   "summary": "By the time anyone notices it would be too late.",
+   "words": 35,
+   "sentence_count": 2,
+   "devices": [
+    "time-horizon stakes"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b6",
+   "start_s": 59.8,
+   "end_s": 65.4,
+   "function": "cta",
+   "summary": "Plug for a book by a research institute.",
+   "words": 0,
+   "sentence_count": 0,
+   "devices": [
+    "book cover",
+    "direct imperative"
+   ],
+   "tag": "inferred"
+  }
+ ]
+}
