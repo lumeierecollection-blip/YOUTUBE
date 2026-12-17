@@ -1,0 +1,43 @@
+# Video files allowed in Git. One path per line. Each needs a provenance record before it is added.
+# Seeded with the video files that remained on main after the unlicensed media was removed (risk class R5: owner's own or generated media).
+# Status of each entry: unverified-own. Review and replace with a provenance record.
+.agents/skills/article-highlights/assets/examples/article-highlight.mp4
+.agents/skills/motion-graphics/assets/references/kickbacks-same-run-editor.mp4
+.agents/skills/motion-graphics/assets/references/openmontage-claude-pipeline.mp4
+.agents/skills/motion-graphics/assets/references/openmontage-hook.mp4
+.agents/skills/motion-graphics/assets/references/smartlead-prewarmed-burn.mp4
+.agents/skills/motion-graphics/assets/references/tsenta-apply-faster.mp4
+.agents/skills/motion-graphics/assets/references/tsenta-one-click-wall.mp4
+.agents/skills/terminal-inserts/assets/examples/outreach-sequence-generator.mp4
+.agents/skills/terminal-inserts/assets/examples/terminal-install.mp4
+ci-artifacts/debt-snowball-shorts-final.mp4
+data/ai-tested/uploads/short-22.mp4
+data/ai-tested/uploads/short-24.mp4
+data/ai-tested/uploads/short-31.mp4
+data/ai-tested/uploads/short-32.mp4
+data/ai-tested/uploads/short-33.mp4
+data/ai-tested/uploads/short-40.mp4
+data/ai-tested/uploads/short-41.mp4
+data/audit/a1-discrimination/work-multibeat/clip-designed.mp4
+data/audit/a1-discrimination/work-multibeat/clip-fallback.mp4
+data/audit/a1-discrimination/work-test-detector/composed.mp4
+data/audit/a1-discrimination/work-test-detector/fallback.mp4
+data/audit/a1-discrimination/work/frame-A.mp4
+data/audit/a1-discrimination/work/frame-B.mp4
+data/audit/a1-discrimination/work/frame-Bprime.mp4
+data/failing-videos/aberfan-qa/approved/aberfan-60-years-books-of-remembrance-shorts-shorts-2026-10-24.mp4
+data/failing-videos/egypt-qa/approved-review/ancient-egypts-first-female-king-royal-seals-shorts-shorts-2026-10-23.mp4
+data/reference/style.mp4
+output/final-pipeline-repair/ai-tested/final.mp4
+qa-queues-48/approved-review/trunk-head-contribution-angular-momentum-perturbed-condition-shorts-shorts-2026-10-31.mp4
+src/skills/remotion-render/public/lf2/ai-tested/gemini-models.webm
+src/skills/remotion-render/public/lf2/hidden-past/clips/hz-fire.mp4
+src/skills/remotion-render/public/lf2/hidden-past/clips/hz-map.mp4
+src/skills/remotion-render/public/lf2/hidden-past/clips/hz-platform.mp4
+src/skills/remotion-render/public/lf2/hidden-past/clips/hz-ship-a.mp4
+src/skills/remotion-render/public/lf2/hidden-past/clips/hz-ship-b.mp4
+src/skills/remotion-render/public/lf2/hidden-past/clips/msh-aerial-column.mp4
+src/skills/remotion-render/public/lf2/hidden-past/clips/msh-bridge-flood.mp4
+src/skills/remotion-render/public/lf2/hidden-past/clips/msh-crater.mp4
+src/skills/remotion-render/public/lf2/hidden-past/clips/msh-eruption-seq.mp4
+src/skills/remotion-render/public/lf2/hidden-past/clips/msh-plume-far.mp4

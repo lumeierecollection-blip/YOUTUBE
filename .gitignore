@@ -146,3 +146,8 @@ data/ai-tested/shorts-v2/render/public/
 data/ai-tested/shorts-v5/render/public/
 reverse-engineering/benchmark/*.mp4
 reverse-engineering/benchmark/*.wav
+
+# Third-party media must not be committed (see research/repository-audit/RIGHTS-CLEANUP-PLAN.md)
+channels/rival-lines/episodes/*/footage/*.mp4
+data/rival-lines/penalties-ruining-football/*.mp4
+research/**/*.mp4
