@@ -1,5 +1,9 @@
 name: runner-yt-probe
 on:
+  push:
+    branches: [rebuild/reference-first]
+    paths:
+      - ".github/workflows/runner-yt-probe.yml"
   workflow_dispatch:
     inputs:
       video_id:
@@ -23,5 +27,5 @@ jobs:
           for pc in default "tv" "android" "web_safari" "mweb"; do
             echo "=== player_client=$pc"
             if [ "$pc" = default ]; then A=""; else A="--extractor-args youtube:player_client=$pc"; fi
-            timeout 120 yt-dlp $A --no-warnings -F "https://www.youtube.com/watch?v=${{ inputs.video_id }}" 2>&1 | tail -6
+            timeout 120 yt-dlp $A --no-warnings -F "https://www.youtube.com/watch?v=${{ inputs.video_id || '0fC1uf1vYuA' }}" 2>&1 | tail -6
           done
