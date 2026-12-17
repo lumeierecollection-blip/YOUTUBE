@@ -1,0 +1,137 @@
+{
+ "evidence": {
+  "reference_id": "MNS_shorts-packaging",
+  "channel": "the-last-clause",
+  "format": "shorts",
+  "inspected": [
+   "Public titles of the 5 reference Shorts from yt-dlp metadata fetched 2026-12-17",
+   "Public view counts, like counts, upload dates and keyword tags from the same fetch (stored on each title sample, dated)"
+  ],
+  "not_inspected": [
+   "Video descriptions were not fetched or read, so description structure, links, hashtags and chapters are not described",
+   "Five titles per channel is a small sample; patterns are tagged inferred",
+   "View counts are one-time public snapshots and are not analytics; no impressions, click-through or retention data was available",
+   "Titles of the same channels' other videos were not sampled"
+  ],
+  "tools": [
+   "yt-dlp metadata",
+   "curl of public i.ytimg.com images",
+   "ffmpeg montage"
+  ]
+ },
+ "titles": {
+  "samples": [
+   {
+    "video_id": "MNS_1ZJTXRiWkgE",
+    "title": "When Jimmy Fallon Was Exposed as a Monster",
+    "chars": 42,
+    "words": 8,
+    "public_views_on_2026-12-17": 33696,
+    "public_likes_on_2026-12-17": 716,
+    "upload_date": "20260403"
+   },
+   {
+    "video_id": "MNS_63Fo8CIi50c",
+    "title": "OG investor v Fake Gurus",
+    "chars": 24,
+    "words": 5,
+    "public_views_on_2026-12-17": 21216,
+    "public_likes_on_2026-12-17": 551,
+    "upload_date": "20260405"
+   },
+   {
+    "video_id": "MNS_EIXzsd8-0Yw",
+    "title": "The Incelification of Gen-Z",
+    "chars": 27,
+    "words": 4,
+    "public_views_on_2026-12-17": 65421,
+    "public_likes_on_2026-12-17": 2037,
+    "upload_date": "20260414"
+   },
+   {
+    "video_id": "MNS_OZS6QmoBI-s",
+    "title": "Your favourite movies are CIA Propaganda",
+    "chars": 40,
+    "words": 6,
+    "public_views_on_2026-12-17": 25382,
+    "public_likes_on_2026-12-17": 787,
+    "upload_date": "20260417"
+   },
+   {
+    "video_id": "MNS_T3J9q-T03BA",
+    "title": "Dear Celebrities, Everyone Hates You",
+    "chars": 36,
+    "words": 5,
+    "public_views_on_2026-12-17": 33221,
+    "public_likes_on_2026-12-17": 773,
+    "upload_date": "20260422"
+   }
+  ],
+  "length_chars": {
+   "mean": 33.8,
+   "min": 24,
+   "max": 42
+  },
+  "formulas": [
+   {
+    "pattern": "When {named public figure} Was Exposed as a {charged label}",
+    "example_ids": [
+     "MNS_1ZJTXRiWkgE"
+    ],
+    "tag": "inferred"
+   },
+   {
+    "pattern": "{Figure or group A} v {Figure or group B}",
+    "example_ids": [
+     "MNS_63Fo8CIi50c"
+    ],
+    "tag": "inferred"
+   },
+   {
+    "pattern": "The {trend}-ification of {generation}",
+    "example_ids": [
+     "MNS_EIXzsd8-0Yw"
+    ],
+    "tag": "inferred"
+   },
+   {
+    "pattern": "Your favourite {thing} are {charged claim}",
+    "example_ids": [
+     "MNS_OZS6QmoBI-s"
+    ],
+    "tag": "inferred"
+   },
+   {
+    "pattern": "Dear {group}, {blunt accusation addressed to them}",
+    "example_ids": [
+     "MNS_T3J9q-T03BA"
+    ],
+    "tag": "inferred"
+   }
+  ],
+  "features": {
+   "uses_question": false,
+   "uses_number": false,
+   "capitalisation": "Title Case in 3 of 5; the other two ('OG investor v Fake Gurus', 'Your favourite movies are CIA Propaganda') are mixed case; no hashtags in titles",
+   "emotional_register": "Accusatory and provocative; the title names a target and a judgement, with no hedge."
+  }
+ },
+ "tags_keywords": [],
+ "topic_selection": {
+  "framing": {
+   "value": "Culture-war and celebrity-accountability topics with a named target (a TV host, a trading influencer group, a generation, a film industry, celebrities as a class). Topic frames the subject as wrongdoing.",
+   "tag": "inferred"
+  },
+  "recurring_subject_types": [
+   "named celebrity",
+   "online influencer group",
+   "generation",
+   "industry",
+   "celebrity class"
+  ]
+ },
+ "description": {
+  "structure": "Not inspected",
+  "tag": "inferred"
+ }
+}

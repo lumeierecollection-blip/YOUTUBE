@@ -1,0 +1,91 @@
+{
+ "evidence": {
+  "reference_id": "MNS_shorts-thumbnail",
+  "channel": "the-last-clause",
+  "format": "shorts",
+  "inspected": [
+   "Public 1280x720 maxresdefault images of all 5 reference Shorts, viewed as a contact montage",
+   "Public 1080x1920 'oar2' vertical images, dimensions of all 5 read, and one image viewed in full"
+  ],
+  "not_inspected": [
+   "Whether the owner chose a custom thumbnail: the public images are all consistent with an automatically picked video frame, but this was not confirmed from the channel side",
+   "Click-through or impression data for any thumbnail (not available)",
+   "Thumbnail image files are kept out of Git; only measurements and descriptions are stored"
+  ],
+  "tools": [
+   "yt-dlp metadata",
+   "curl of public i.ytimg.com images",
+   "ffmpeg montage"
+  ]
+ },
+ "sample": [
+  "MNS_1ZJTXRiWkgE",
+  "MNS_63Fo8CIi50c",
+  "MNS_EIXzsd8-0Yw",
+  "MNS_OZS6QmoBI-s",
+  "MNS_T3J9q-T03BA"
+ ],
+ "canvas": {
+  "width": 1280,
+  "height": 720
+ },
+ "layout": {
+  "subject": {
+   "kind": "video frame",
+   "box": [
+    0.342,
+    0.0,
+    0.316,
+    1.0
+   ],
+   "crop": "Full vertical frame centred; sides filled by a blurred enlarged copy",
+   "scale_share_of_frame": 0.316
+  },
+  "background": "16:9 maxres image (1280x720) is the vertical video centred over a blurred, enlarged copy of itself; 9:16 'oar2' image (1080x1920) is a full-bleed video frame.",
+  "elements": [
+   {
+    "kind": "subject",
+    "box": [
+     0.342,
+     0.0,
+     0.316,
+     1.0
+    ],
+    "note": "Vertical video frame, picked from mid-video, not the opening shot"
+   },
+   {
+    "kind": "text",
+    "box": [
+     0.36,
+     0.7,
+     0.28,
+     0.08
+    ],
+    "note": "Burned-in video caption, lower third of the vertical frame, not a designed thumbnail headline"
+   }
+  ],
+  "element_count": 2,
+  "tag": "observed"
+ },
+ "text": {
+  "word_count_range": [
+   1,
+   6
+  ],
+  "placement": "Lower third of the vertical frame (caption from the video)",
+  "typeface_style": "Burned-in karaoke caption from the video appears on the frame (2-3 bold white words, one yellow). No separate title text was added.",
+  "hierarchy": "No headline layer; the caption is whatever words were on screen at the picked frame",
+  "tag": "observed"
+ },
+ "colour": {
+  "contrast": "Colour comes from the footage. The caption is white with one yellow keyword.",
+  "tag": "observed"
+ },
+ "mobile_readability": "Inferred: the vertical frame occupies about a third of the 16:9 image, so small caption text is weak at feed size; the 9:16 version is full-bleed and caption words are large.",
+ "asset_plan": [
+  {
+   "element": "frame from the new video",
+   "source": "original_render"
+  }
+ ]
+}

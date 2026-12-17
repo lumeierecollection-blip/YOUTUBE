@@ -1,0 +1,138 @@
+{
+ "evidence": {
+  "reference_id": "SPS_shorts-packaging",
+  "channel": "ai-tested",
+  "format": "shorts",
+  "inspected": [
+   "Public titles of the 5 reference Shorts from yt-dlp metadata fetched 2026-12-17",
+   "Public view counts, like counts, upload dates and keyword tags from the same fetch (stored on each title sample, dated)"
+  ],
+  "not_inspected": [
+   "Video descriptions were not fetched or read, so description structure, links, hashtags and chapters are not described",
+   "Five titles per channel is a small sample; patterns are tagged inferred",
+   "View counts are one-time public snapshots and are not analytics; no impressions, click-through or retention data was available",
+   "Titles of the same channels' other videos were not sampled"
+  ],
+  "tools": [
+   "yt-dlp metadata",
+   "curl of public i.ytimg.com images",
+   "ffmpeg montage"
+  ]
+ },
+ "titles": {
+  "samples": [
+   {
+    "video_id": "SPS_D-GnqVOWDc4",
+    "title": "1,000 AIs were left alone in Minecraft and built a civilization",
+    "chars": 63,
+    "words": 11,
+    "public_views_on_2026-12-17": 22272,
+    "public_likes_on_2026-12-17": 693,
+    "upload_date": "20260929"
+   },
+   {
+    "video_id": "SPS_P7irp22uy5M",
+    "title": "Why not just unplug a rogue AI?",
+    "chars": 31,
+    "words": 7,
+    "public_views_on_2026-12-17": 49945,
+    "public_likes_on_2026-12-17": 2131,
+    "upload_date": "20251024"
+   },
+   {
+    "video_id": "SPS_Yx_gOlwET1c",
+    "title": "You have no idea how scared AI CEOs are of human extinction",
+    "chars": 59,
+    "words": 12,
+    "public_views_on_2026-12-17": 23559,
+    "public_likes_on_2026-12-17": 932,
+    "upload_date": "20260919"
+   },
+   {
+    "video_id": "SPS_ZlLqozeVj2o",
+    "title": "How could an AI, actually, take over the world? #agi #chatgpt",
+    "chars": 61,
+    "words": 11,
+    "public_views_on_2026-12-17": 71755,
+    "public_likes_on_2026-12-17": 2475,
+    "upload_date": "20251030"
+   },
+   {
+    "video_id": "SPS_nG9djgxJ5rE",
+    "title": "OpenAI researcher: \"Enslaved god is the only good future\"",
+    "chars": 57,
+    "words": 9,
+    "public_views_on_2026-12-17": 296653,
+    "public_likes_on_2026-12-17": 5967,
+    "upload_date": "20261002"
+   }
+  ],
+  "length_chars": {
+   "mean": 54.2,
+   "min": 31,
+   "max": 63
+  },
+  "formulas": [
+   {
+    "pattern": "{Number} AIs were left alone in {game} and {surprising outcome}",
+    "example_ids": [
+     "SPS_D-GnqVOWDc4"
+    ],
+    "tag": "inferred"
+   },
+   {
+    "pattern": "Why not just {obvious objection}?",
+    "example_ids": [
+     "SPS_P7irp22uy5M"
+    ],
+    "tag": "inferred"
+   },
+   {
+    "pattern": "You have no idea how {emotion} {powerful group} are of {fear}",
+    "example_ids": [
+     "SPS_Yx_gOlwET1c"
+    ],
+    "tag": "inferred"
+   },
+   {
+    "pattern": "How could an AI, actually, {extreme action}? {hashtags}",
+    "example_ids": [
+     "SPS_ZlLqozeVj2o"
+    ],
+    "tag": "inferred"
+   },
+   {
+    "pattern": "{Credentialled source}: \"{shock quote}\"",
+    "example_ids": [
+     "SPS_nG9djgxJ5rE"
+    ],
+    "tag": "inferred"
+   }
+  ],
+  "features": {
+   "uses_question": true,
+   "uses_number": true,
+   "capitalisation": "Sentence case in all 5; one title carries two hashtags (#agi #chatgpt); one quotes a speaker in straight quotes",
+   "emotional_register": "Alarm and curiosity about AI risk; titles pose a naive question, a surprising experiment or a shocking quote."
+  }
+ },
+ "tags_keywords": [
+  "Documenting AGI"
+ ],
+ "topic_selection": {
+  "framing": {
+   "value": "AI risk and AGI: a surprising experiment, a naive objection answered, a quoted claim from a named insider, or a hypothetical takeover. The channel positions itself as 'Documenting AGI'.",
+   "tag": "inferred"
+  },
+  "recurring_subject_types": [
+   "AI experiment",
+   "common objection",
+   "insider quote",
+   "hypothetical scenario"
+  ]
+ },
+ "description": {
+  "structure": "Not inspected",
+  "tag": "inferred"
+ }
+}
