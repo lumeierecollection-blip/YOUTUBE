@@ -1,0 +1,20 @@
+{
+ "video_id": "RL-S1-r2",
+ "format": "shorts",
+ "reviewer": "claude-supervisor-qc",
+ "producer": "rl-tactical-short pipeline, run 50102767285, commit c8987c30",
+ "technical_gates_passed": true,
+ "criteria": {
+  "hook": {"score": 9, "evidence": "Frames 1-3 (0-8 s): board of the byline touch, subtitle 'Japan's winner against Spain'. Arrow appears after the first 40 percent of the beat.", "deduction_reason": "Hook is a small static diagram."},
+  "story_structure": {"score": 12, "evidence": "Frames 1-11: claim, start, ball wide, line, cutback, finish, closing line.", "deduction_reason": "Beat 4 reuses the beat-1 picture. No loop back."},
+  "originality_of_treatment": {"score": 8, "evidence": "Original boards from StatsBomb data. No third-party footage.", "deduction_reason": "Plain style, no channel identity."},
+  "visual_relevance_to_story": {"score": 12, "evidence": "Boards show the real move with trail then action arrow (frames 4-5, 7-8). The crop cap did not enlarge the pitch: it still fills about a third of the frame height with empty bands above and below.", "deduction_reason": "Low use of frame. Shot end of the final shot not visible."},
+  "pacing_vs_playbook": {"score": 6, "evidence": "Two pictures per beat plus a 6 percent push; no frozen segment (gates).", "deduction_reason": "No animated player or ball movement, so each beat is still two stills."},
+  "audio_voice_and_mix": {"score": 6, "evidence": "-14.0 LUFS (gates.json). Voice not auditioned.", "deduction_reason": "Reviewer cannot listen. Synthetic voice, no sound design."},
+  "captions_legibility": {"score": 4, "evidence": "Cues now follow punctuation and are not clipped. Some cues are one word ('Mitoma,' in frame 2, 'Doan.' in frame 4) and small, sitting between pitch and legend.", "deduction_reason": "Small text, mid-frame placement among legend text."},
+  "factual_accuracy_and_sourcing": {"score": 8, "evidence": "All stated facts come from the event data placeholders. Footer attribution is complete and readable (frame 1).", "deduction_reason": "Not checked against match video."},
+  "channel_fit_and_brand": {"score": 3, "evidence": "Serious tone fits.", "deduction_reason": "No identity."},
+  "ending_and_loop": {"score": 3, "evidence": "Closing line 'That goal won it for Japan'.", "deduction_reason": "No loop."}
+ },
+ "critical_failures": []
+}
