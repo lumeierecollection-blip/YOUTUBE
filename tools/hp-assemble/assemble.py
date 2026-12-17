@@ -6,7 +6,7 @@ assets/voice.wav is the narration plus original generated sound effects (synth_s
 Narration: edge-tts (unofficial Microsoft endpoint, no key). Every drawn number comes from geo.js or from evidence.md; nothing is typed in the page except labels listed in map.html.
 Exit 2 when the total is over 35 s.
 """
-import asyncio, json, pathlib, re, shutil, subprocess, sys, wave
+import asyncio, json, pathlib, re, shutil, subprocess, sys, time, wave
 import numpy as np
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -117,7 +117,15 @@ def main():
         for si, sent in enumerate(b["sentences"]):
             mp3 = tmp / f"s{sent_i}.mp3"
             sent_i += 1
-            wb = asyncio.run(synth(sent, v["name"], v["rate"], mp3))
+            for attempt in range(5):
+                try:
+                    wb = asyncio.run(synth(sent, v["name"], v["rate"], mp3))
+                    break
+                except Exception as e:
+                    print(f"tts attempt {attempt + 1} failed: {type(e).__name__}", file=sys.stderr)
+                    if attempt == 4:
+                        raise
+                    time.sleep(4 * (attempt + 1))
             toks = sent.split()
             aligned, k = [], 0
             for text_b, a_, e_ in wb:
