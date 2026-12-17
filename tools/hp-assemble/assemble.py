@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Assemble the HP-S1 Hidden Past Short: narration, captions, event times, film.html.
 Usage: assemble.py SCRIPT.json PLAN.json FILM_DIR
-Needs FILM_DIR/geo.js (from prep_geo.py). Writes FILM_DIR/{film.html,map.html,data.js,assets/voice.wav,assets/voice.vtt,assemble-report.json}.
+Needs FILM_DIR/geo.js (from prep_geo.py) and FILM_DIR/assets/basemap.jpg + detail.png (from prep_basemap.py). Writes FILM_DIR/{film.html,map.html,data.js,assets/voice.wav,assets/voice.vtt,assemble-report.json}.
+assets/voice.wav is the narration plus original generated sound effects (synth_sfx) and a quiet generated bed, mixed far below the voice; the loudness master runs afterwards.
 Narration: edge-tts (unofficial Microsoft endpoint, no key). Every drawn number comes from geo.js or from evidence.md; nothing is typed in the page except labels listed in map.html.
 Exit 2 when the total is over 35 s.
 """
 import asyncio, json, pathlib, re, shutil, subprocess, sys, wave
+import numpy as np
 
 HERE = pathlib.Path(__file__).resolve().parent
 RATE_HZ = 24000
@@ -35,6 +37,65 @@ def pcm(mp3):
 def ts(x):
     h, r = divmod(x, 3600); m, s = divmod(r, 60)
     return f"{int(h):02d}:{int(m):02d}:{s:06.3f}"
+
+
+def synth_sfx(n, events, sfx_marks, rng):
+    """Original generated effects, no samples. Returns float array of length n at RATE_HZ."""
+    out = np.zeros(n)
+    sr = RATE_HZ
+
+    def put(t0, y, gain):
+        i = int(t0 * sr)
+        if i < 0 or i >= n:
+            return
+        y = y[: n - i]
+        out[i:i + len(y)] += y * gain
+
+    def env(m, a, r):
+        e = np.ones(m)
+        na, nr = max(1, int(a * sr)), max(1, int(r * sr))
+        e[:na] = np.linspace(0, 1, na)
+        e[-nr:] *= np.linspace(1, 0, nr)
+        return e
+
+    def whoosh(d=0.55):
+        m = int(d * sr)
+        x = rng.standard_normal(m)
+        k = np.ones(18) / 18
+        y = np.convolve(x, k, mode="same")
+        y = y - np.convolve(y, np.ones(240) / 240, mode="same")
+        return y / (np.abs(y).max() + 1e-9) * np.sin(np.linspace(0, np.pi, m)) ** 2
+
+    def ping(f=988.0, d=0.28):
+        tt = np.arange(int(d * sr)) / sr
+        return (np.sin(2 * np.pi * f * tt) + 0.35 * np.sin(2 * np.pi * f * 2 * tt)) * np.exp(-tt * 14) * env(len(tt), 0.004, 0.02)
+
+    def pop(d=0.12):
+        tt = np.arange(int(d * sr)) / sr
+        f = 420 * np.exp(-tt * 18) + 160
+        return np.sin(2 * np.pi * np.cumsum(f) / sr) * np.exp(-tt * 28) * env(len(tt), 0.002, 0.02)
+
+    def tick(d=0.05):
+        tt = np.arange(int(d * sr)) / sr
+        return rng.standard_normal(len(tt)) * np.exp(-tt * 90)
+
+    kinds = {"whoosh": (whoosh, 0.10, -0.12), "ping": (ping, 0.07, 0.0), "pop": (pop, 0.09, 0.0), "tick": (tick, 0.05, 0.0)}
+    for name, kind in sfx_marks:
+        if name in events and kind in kinds:
+            fn, g, lead = kinds[kind]
+            put(events[name] + lead, fn(), g)
+    return out
+
+
+def synth_bed(n):
+    """Very quiet generated drone (A2/E3/A3 with slow swell), original, no samples."""
+    tt = np.arange(n) / RATE_HZ
+    y = np.zeros(n)
+    for f, a in ((110.0, 1.0), (164.81, 0.6), (220.0, 0.45), (277.18, 0.2)):
+        y += a * np.sin(2 * np.pi * f * tt + 0.7 * np.sin(2 * np.pi * 0.11 * tt))
+    y *= 0.75 + 0.25 * np.sin(2 * np.pi * 0.17 * tt)
+    fade = np.minimum(1, np.minimum(tt / 1.5, (n / RATE_HZ - tt) / 1.5))
+    return y / np.abs(y).max() * fade
 
 
 def main():
@@ -89,16 +150,13 @@ def main():
     buf += b"\x00\x00" * int(tail * RATE_HZ)
     duration = round(t + tail, 3)
 
-    wav = fd / "assets" / "voice.wav"
-    with wave.open(str(wav), "wb") as w:
-        w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE_HZ); w.writeframes(bytes(buf))
-
     cues, cur = [], []
     for w_ in words_abs:
-        if cur and (len(cur) >= 3 or w_["beat"] != cur[0]["beat"] or w_["si"] != cur[0]["si"]):
+        if cur and (w_["beat"] != cur[0]["beat"] or w_["si"] != cur[0]["si"] or len(cur) >= 2
+                    or len(" ".join(x["text"] for x in cur + [w_])) > 18):
             cues.append(cur); cur = []
         cur.append(w_)
-        if cur[-1]["text"][-1:] in ".,:;!?" or len(cur) >= 3:
+        if cur[-1]["text"][-1:] in ".,:;!?":
             cues.append(cur); cur = []
     if cur:
         cues.append(cur)
@@ -123,6 +181,17 @@ def main():
             raise SystemExit(f"event {ev['name']}: word '{ev['word']}' not found in {ev['beat']}")
         events[ev["name"]] = round(cand[ev.get("nth", 1) - 1]["start"] + ev.get("offset", 0.0), 3)
 
+    sfx_marks = [(ev["name"], ev["sfx"]) for ev in plan["events"] if "sfx" in ev]
+    voice = np.frombuffer(bytes(buf), dtype=np.int16).astype(np.float64) / 32768.0
+    rng = np.random.default_rng(7)
+    mixed = voice + synth_sfx(len(voice), events, sfx_marks, rng) + 0.012 * synth_bed(len(voice))
+    peak = np.abs(mixed).max()
+    if peak > 0.98:
+        mixed *= 0.98 / peak
+    wav = fd / "assets" / "voice.wav"
+    with wave.open(str(wav), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE_HZ); w.writeframes((mixed * 32767).astype(np.int16).tobytes())
+
     (fd / "data.js").write_text("window.TIMING=" + json.dumps({"duration": duration, "beats": beats, "events": events, "cues": cue_list}) + ";\n", encoding="utf-8")
     shutil.copy(HERE / "map.html", fd / "map.html")
     html = (f'<!doctype html>\n<html>\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=1080, height=1920">\n</head>\n<body>\n'
@@ -134,7 +203,7 @@ def main():
     speech_s = sum(w_["end"] - w_["start"] for w_ in words_abs)
     rep = {"voice": v, "tts": "edge-tts (unofficial Microsoft endpoint)", "total_s": duration, "within_35s": duration <= tm["max_total_s"],
            "words": n_words, "words_per_s_of_runtime": round(n_words / duration, 2), "first_word_s": words_abs[0]["start"],
-           "last_word_end_s": speech_end, "beats": beats, "events": events, "cue_count": len(cues)}
+           "last_word_end_s": speech_end, "beats": beats, "events": events, "cue_count": len(cues), "sfx_marks": len(sfx_marks), "max_cue_chars": max(len(" ".join(x["text"] for x in c)) for c in cues)}
     (fd / "assemble-report.json").write_text(json.dumps(rep, indent=1), encoding="utf-8")
     (fd / "words.json").write_text(json.dumps(words_abs, indent=1), encoding="utf-8")
     shutil.rmtree(tmp, ignore_errors=True)

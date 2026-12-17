@@ -1,7 +1,7 @@
 name: hp-s1
 
 # Hidden Past benchmark Short HP-S1 (Northwest Angle), built by scripts only:
-# Natural Earth (public domain) -> prep_geo.py -> assemble.py (edge-tts + map page + film.html) -> OpenFilm render -> master -> technical gates.
+# Natural Earth (public domain) -> prep_geo.py + NASA GIBS imagery -> prep_basemap.py -> assemble.py (edge-tts + map page + film.html) -> OpenFilm render -> master -> technical gates.
 # Private benchmark. Artifact kept 1 day; download then delete. Nothing is published.
 
 on:
@@ -36,7 +36,7 @@ jobs:
       - name: Install
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install -q "edge-tts>=7" jsonschema
+          pip install -q "edge-tts>=7" jsonschema numpy pillow
       - name: Fetch Natural Earth 1:10m (public domain, not committed)
         run: |
           mkdir -p work/ne
@@ -49,6 +49,8 @@ jobs:
         run: |
           mkdir -p work/film
           python tools/hp-assemble/prep_geo.py work/ne work/film/geo.js
+      - name: NASA GIBS satellite basemap (free to use, not committed)
+        run: python tools/hp-assemble/prep_basemap.py work/film
       - name: Narration, timing, film.html
         run: python tools/hp-assemble/assemble.py production/HP-S1/script.json production/HP-S1/plan-events.json work/film
       - name: Render with OpenFilm
@@ -79,6 +81,7 @@ jobs:
             work/film/film.html
             work/film/data.js
             work/film/assets/voice.vtt
+            work/film/assets/basemap-record.json
             work/film/assemble-report.json
             work/film/words.json
             work/gates.json
