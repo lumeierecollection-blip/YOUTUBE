@@ -1,0 +1,45 @@
+{
+  "channel_id": "48",
+  "topic_slug": "hse-2025-26-work-related-ill-health-statistics",
+  "format": "shorts",
+  "hook": "1.8 million UK workers are suffering from work-related ill health today.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "1.8 million UK workers are suffering from work-related ill health today."
+    },
+    {
+      "id": "setup",
+      "voiceover": "How many workers across Great Britain suffer from work-related musculoskeletal disorders in 2025/26?",
+      "text_overlay": {
+        "text": "1.8M Workers Impacted"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "But the impact is worse, with 18.2 million working days lost to mental health issues.",
+      "text_overlay": {
+        "text": "18.2M Days Lost"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "The Health and Safety Executive reports 477,000 workers currently suffer from musculoskeletal disorders. Stress, depression, and anxiety caused 18.2 million lost working days in 2025/26 alone.",
+      "text_overlay": {
+        "text": "477,000 Musculoskeletal Cases"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "1.8 million total workers face these documented health struggles daily.",
+      "text_overlay": {
+        "text": "1.8M Total Cases"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://content.govdelivery.com/accounts/UKHSE/bulletins/4335a8d",
+    "https://www.hse.gov.uk/statistics/overview.htm",
+    "https://www.hse.gov.uk/statistics/assets/docs/stress.pdf?v=hrbrief"
+  ]
+}
