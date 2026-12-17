@@ -17,14 +17,33 @@ async def tts(text, voice, mp3, vtt):
     import edge_tts
     com = edge_tts.Communicate(text, voice, boundary="WordBoundary")
     sub = edge_tts.SubMaker()
+    words = []
     with open(mp3, "wb") as f:
         async for ch in com.stream():
             if ch["type"] == "audio":
                 f.write(ch["data"])
             elif ch["type"] in ("WordBoundary", "SentenceBoundary"):
                 sub.feed(ch)
-    with open(vtt, "w", encoding="utf-8") as f:
-        f.write(to_vtt(sub.get_srt()))
+                words.append((ch["offset"] / 1e7, (ch["offset"] + ch["duration"]) / 1e7))
+    toks = text.split()
+    if len(toks) == len(words):
+        cues, cur = [], []
+        for tk, (a, b) in zip(toks, words):
+            cur.append((tk, a, b))
+            if len(cur) >= 4 or tk[-1] in ".,!?":
+                cues.append(cur); cur = []
+        if cur: cues.append(cur)
+        out = ["WEBVTT", ""]
+        for c in cues:
+            out += [f"{ts(c[0][1])} --> {ts(c[-1][2] + 0.15)}", " ".join(x[0] for x in c), ""]
+        open(vtt, "w", encoding="utf-8").write("\n".join(out))
+    else:
+        sub.merge_cues(4)
+        open(vtt, "w", encoding="utf-8").write(to_vtt(sub.get_srt()))
+
+def ts(x):
+    h, r = divmod(x, 3600); m, s = divmod(r, 60)
+    return f"{int(h):02d}:{int(m):02d}:{s:06.3f}"
 
 def to_vtt(srt):
     out = ["WEBVTT", ""]

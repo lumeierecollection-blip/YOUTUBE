@@ -89,6 +89,9 @@ def draw_beat(beat, spec, by_idx, t360, out, pre=False):
     ax.set_ylim(max(60.0, min(xs) - 7), 121.5)
     lo, hi = max(0.0, min(ys) - 8), min(80.0, max(ys) + 8)
     if hi - lo < 44: mid = (hi + lo) / 2; lo, hi = max(0.0, mid - 22), min(80.0, mid + 22)
+    if hi - lo > 60:
+        ay = me['location'][1]; lo, hi = max(0.0, ay - 30), min(80.0, ay + 30)
+        if hi - lo < 60: lo, hi = (0.0, 60.0) if lo == 0.0 else (20.0, 80.0)
     x0, x1 = ax.get_xlim()
     ax.set_xlim((hi, lo) if x0 > x1 else (lo, hi))
     # current event mark (the 'pre' frame leaves it out so the arrow appears mid-beat)
@@ -114,7 +117,7 @@ def draw_beat(beat, spec, by_idx, t360, out, pre=False):
     fig.text(0.12, 0.185, "○", ha="left", va="center", color="white", fontsize=26)
     fig.text(0.16, 0.185, "On the ball", ha="left", va="center", color=INK, fontsize=24)
     fig.text(0.38, 0.185, "Gold arrow: this action", ha="left", va="center", color=GOLD, fontsize=24)
-    fig.text(0.5, 0.115, "Marks: StatsBomb event and 360 freeze-frame data. Only players in camera view are positioned.",
+    fig.text(0.5, 0.115, "StatsBomb event and 360 data. Only players in camera view are shown.",
              ha="center", va="center", color=DIM, fontsize=19)
     fig.text(0.5, 0.093, "Data: StatsBomb open data", ha="center", va="center", color=DIM, fontsize=19)
     fig.savefig(out, facecolor=BG)
