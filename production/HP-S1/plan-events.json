@@ -1,0 +1,22 @@
+{
+  "events": [
+    {"name": "mn", "beat": "b1", "word": "Minnesota"},
+    {"name": "angle_pin", "beat": "b1", "word": "reachable"},
+    {"name": "lotw", "beat": "b2", "word": "Lake"},
+    {"name": "nwpt", "beat": "b2", "word": "northwest"},
+    {"name": "line1783", "beat": "b2", "word": "due"},
+    {"name": "tomiss", "beat": "b2", "word": "Mississippi"},
+    {"name": "oval", "beat": "b3", "word": "oval", "offset": -0.5},
+    {"name": "misshl", "beat": "b3", "word": "Mississippi"},
+    {"name": "misspt", "beat": "b3", "word": "never"},
+    {"name": "gap", "beat": "b3", "word": "far"},
+    {"name": "south", "beat": "b4", "word": "south", "offset": -0.4},
+    {"name": "parallel", "beat": "b4", "word": "49th"},
+    {"name": "anglefill", "beat": "b5", "word": "Angle"},
+    {"name": "area", "beat": "b5", "word": "125"},
+    {"name": "pop", "beat": "b5", "word": "149"},
+    {"name": "northmost", "beat": "b6", "word": "northernmost"},
+    {"name": "road", "beat": "b6", "word": "road"},
+    {"name": "endcard", "beat": "b7", "word": "Subscribe", "offset": -0.1}
+  ]
+}
