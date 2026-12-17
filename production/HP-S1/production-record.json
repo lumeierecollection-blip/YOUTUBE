@@ -18,7 +18,7 @@
   },
   {
    "stage": "backdrop",
-   "tool": "tools/hp-assemble/prep_basemap.py (NASA GIBS Blue Marble and MODIS Terra, fetched on the runner)",
+   "tool": "tools/hp-assemble/prep_basemap.py (NASA GIBS Landsat WELD true colour, fetched on the runner)",
    "output": "production/HP-S1/basemap-record.json"
   },
   {
@@ -53,24 +53,24 @@
   "edge-tts (unofficial endpoint, disclosed)",
   "ffmpeg",
   "Natural Earth 1:10m (public domain)",
-  "NASA EOSDIS GIBS WMS (Blue Marble Shaded Relief, MODIS Terra true colour; credit required)",
+  "NASA EOSDIS GIBS WMS (Landsat WELD annual true colour, 2000 composite; credit required)",
   "numpy and Pillow (imagery and thumbnail composition)",
   "faster-whisper base.en (measurement only)",
   "tools/thumbnail/make_thumbnail.py"
  ],
  "workflow_run": {
-  "id": 50160883615,
+  "id": 50168046981,
   "workflow": ".github/workflows/hp-s1.yml",
   "conclusion": "success",
-  "earlier_failed_run_r1": 50160439029,
-  "earlier_failed_run_r1_cause": "edge-tts ConnectionClosedBeforeAudio (transient); retry loop added in assemble.py",
+  "revision": 2,
+  "r1_run": 50160883615,
   "r0_run": 50128508710
  },
  "provenance_records": "production/HP-S1/provenance.json",
  "published": false,
  "local_copy": "scratchpad bench/HP-S1/HP-S1.mp4 (not in Git)",
- "acceptance": "not reviewed after revision 1; independent review r1 pending (producer self-check is not a score)",
- "revision": 1,
+ "acceptance": "not reviewed after revision 2; independent review r2 pending (producer self-check is not a score)",
+ "revision": 2,
  "revision_history": [
   {
    "revision": 0,
@@ -88,6 +88,22 @@
     "assembly": "no end card, captions inside the safe margin, caption cues of at most 2 words",
     "audio": "AndrewNeural at +28%, generated sound effects and a quiet bed, loudness kept at -14 LUFS",
     "packaging": "title, description, tags and a 1280x720 thumbnail"
+   },
+   "review": "production/reviews/HP-S1-r1/",
+   "verdict": "REVISE 76.6/100 (floors pass, no critical failures)",
+   "kept_in": "production/HP-S1/r1/"
+  },
+  {
+   "revision": 2,
+   "run": 50168046981,
+   "changes_by_route": {
+    "editing_rhythm": "events cut from 44 to 23, one pill at a time, a timed pill change inside every stretch over 2 s",
+    "visual_quality": "one 30 m Landsat WELD source (GIBS) for the wide and the close layers, darker and higher contrast, olive Minnesota fill removed",
+    "audio": "AndrewNeural at +18% (r1 +28%), 113 words (r1 120), measured 207 wpm; loudness still -14 LUFS as the gate requires",
+    "script": "spoken numbers cut from 5 to 3 (1818, 49th, 149); 1783, 125 sq mi and 2020 stay on screen only",
+    "ending": "payoff visual at the punchline: Canada tinted flat red, a yellow route with an arrow through Manitoba, camera push",
+    "assembly": "caption no longer overlaps the river line (camera framing moved), dark gradient behind the caption band, imagery credit on screen in the last second",
+    "packaging": "thumbnail rebuilt from a frame of the CI mp4, tight on the Angle, caption 'Only 149'"
    }
   }
  ]

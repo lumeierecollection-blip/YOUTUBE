@@ -1,32 +1,33 @@
-# HP-S1 producer self-check, revision 1
+# HP-S1 revision 2: producer self-check
 
-Producer self-check against the Hidden Past Shorts blueprint (reference `HPS_3wFAMwKi3O0`, structure only). **This is not an acceptance score.** The producer does not score its own video. An independent reviewer, who is not the producer, scores revision 1 with `qc/comparison_review.py`. The r0 self-check is kept in `r0/self-check.md`.
+This is a producer self-check. It is not a score and not an acceptance decision. The independent reviewer scores the video. Nothing is published.
 
-Run: GitHub Actions 50160883615 (success). Video: 1080x1920, 30 fps, 33.9 s, h264, yuv420p, -14.0 LUFS, true peak -1.5 dBTP. All technical gates pass (`gates.json`). Passing them says nothing about replication. The comparison below is what matters.
+Run: 50168046981 (workflow hp-s1.yml, code commit 9eaa7868). Review r1 (REVISE, 76.6/100) and its history are kept in `production/reviews/HP-S1-r1/` and `production/HP-S1/r1/`.
 
-## What changed against the r0 review (by route)
-- **Script (hook).** The r0 hook ("Most people think ...") was called a straw man. The hook is now a concrete oddity in the first sentence ("There is a piece of Minnesota you can only drive to through Canada.") with the cause teased in the second ("A bad map is why."). A short reaction beat, "So the line pointed at nothing.", now ends beat 3. This is a departure from the reference's belief-then-contradiction hook; it is recorded as such in `script.json`.
-- **Visual plan and asset sourcing (visual_sequence).** The flat vector map is replaced by NASA satellite imagery (Blue Marble wide basemap and a MODIS Terra true-colour detail crop around Lake of the Woods, date 2022-08-30), fetched on the runner and recorded in `basemap-record.json` and `provenance.json`. The Angle is amber from t=0 and a pin lands on it at 0.37 s, on the word "piece". There are 44 on-screen events and 8 camera moves; the median gap between events is 0.7 s and the largest is 1.9 s (`visual-plan.json`).
-- **Assembly.** There is no end card: the video ends on the punchline map with the sign-off caption. Captions are one or two words and fit inside a 54 px margin on each side.
-- **Audio.** Voice en-US-AndrewNeural at +28% (the r0 voice was GuyNeural at +38%). Generated sound effects at the event times and a quiet generated bed. The voice stays dominant.
-- **Packaging.** Title, description, tags and a thumbnail now exist (`packaging/`). Nothing is uploaded.
+## What changed, by review route
 
-## Matches (measured, see `script.json` new_script_check)
-- 7 beats in the same function order as the reference.
-- 3.55 words per second of runtime (reference 3.07-3.83), 214.3 wpm (198-234). First speech at 0.03 s. The last beat starts at 93.7 % of runtime (80-95 %).
-- Original picture only: NASA imagery with credit, Natural Earth geometry and our own overlays. No stock footage and no AI images.
-- The ASR transcript of the final audio equals the script; the sync was checked on the mastered file.
+- Editing rhythm: events cut from 44 to 23, one pill on screen at a time (no stacked pills), and a timed pill change inside every stretch longer than 2 s. The plan events have a median gap of 1.28 s and a longest gap of 2.88 s; the 5.5-8 s and 13-17 s stretches now carry a new thing about every 1.5-2.5 s.
+- Visual quality: one 30 m Landsat WELD source from NASA GIBS for both the wide and the close layers, so there is no colour seam between them. It is graded darker and higher contrast. The olive Minnesota fill is removed (outline only).
+- Audio: voice rate +18% (r1 +28%), 113 words (r1 120). Measured 207.2 wpm by ASR on the final audio, inside the reference range 198-234. Duration 32.7 s.
+- Script: spoken numbers are 1818, 49th and 149 (r1 had 5). measure.py counts 2 because its regex does not match "49th". 1783, 125 sq mi, 2020 and 1755 are on screen only.
+- Ending: the punchline at about 29.1 s now has a payoff visual: Canada tinted flat red, a yellow route with an arrow through Manitoba, and a camera push. The last beat starts at about 93 % of runtime.
+- Caption: the overlap of the word "far north" with the river line is gone in the final mp4 (checked at about 13 s).
+- Thumbnail: rebuilt from a frame of the CI mp4 at 25.28 s, tight on the Angle with the 149 dots, caption "Only 149" at about 0.665 of the height.
 
-## Differences from the formula and the reference (honest list)
-1. **Hook type.** Concrete oddity instead of belief-then-contradiction. Chosen to fix the review finding; it moves away from the reference pattern.
-2. **Visual cadence.** The formula row says a new move or overlay every 5-9 s, the review says the reference shows something new about every 2 s, and this video shows something new about every 0.7 s (median). This may now be busier than the reference. The reviewer should judge if it is too busy.
-3. **Sentences.** Mean 12.0 words against about 22.6 for 3wFAM (that figure is itself flagged unreliable). The sign-off is 5 words against 12.
-4. **Numbers.** 5 spoken numbers against 0-3 in the references.
-5. **Illustrative geometry.** The 1755 oval, the 149 resident dots and the road route are illustrations, not traces; all are labelled on screen. The dots do not show where people live.
-6. **Figures.** Population and area come from Wikipedia (a 2020 Census summary), a secondary source. The 1.9 degree gap is computed from Natural Earth data.
-7. **Audio.** The voice is synthetic (edge-tts, an unofficial Microsoft endpoint; its terms are not a licence grant, so this is a standing risk). The sound effects and the bed are generated and I have not listened to them: no listening was possible in this environment. Their levels are set by numbers and gate results only.
-8. **Loudness.** Mastered to -14 LUFS to pass the repo gate. The references measure -17.3 to -19.6 LUFS. The conflict is recorded in `research/reference-library/hidden-past/shorts/FORMULA.md` and is an open owner decision.
-9. **Imagery.** The satellite backdrop is a brightened and colour-matched composite of two NASA products at different dates. The detail crop is feathered into the wide basemap. Whether the result looks like the reference's satellite look is for the reviewer to judge from the frames.
-10. **Render console.** OpenFilm logged SVG path warnings (`attribute d`) during render. The cause was not tracked down.
-11. **Thumbnail.** Built from a local render of the same page and inputs, not from a frame of the runner mp4. The caption is "Via Canada".
-12. **Not done by me:** an independent review of revision 1, any listening check, and any publishing.
+## Gates
+
+All technical gates pass on run 50168046981 (see `gates.json`). A pass on gates is not replication acceptance.
+
+## Remaining differences and open items (not hidden)
+
+- Hook: the opening is a concrete oddity with a teased cause. The reference opens on belief then contradiction. This departure was disclosed after r0 and is unchanged.
+- Sentences are shorter than the reference, and the sign-off is 5 words against 12.
+- Voice is synthetic (edge-tts, en-US-AndrewNeural) from an unofficial Microsoft endpoint. Its terms are not a licence grant. This is an open risk for the owner.
+- Audio quality is NOT tested. The voice, the 23 synthesised effects and the bed were not listened to by the producer. A human must listen.
+- Loudness is mastered to -14 LUFS because the gate requires it. The references measure -17 to -20 LUFS. This conflict is an open owner decision recorded in FORMULA.md. It is not decided here.
+- Imagery is an annual Landsat WELD composite dated 2000 (the layer covers only 1983-85, 1988-90 and 1998-2000). It can show composite seams and does not show the present day. Credit is on screen in the last second and in the description.
+- The 1755 oval, the resident dots and the road route are illustrative and labelled as such on screen.
+- OpenFilm printed SVG path warnings during render (one line in render.txt). They were not root-caused.
+- Cut detection is not applicable: the camera is continuous on one map, so no cuts are detected.
+- The plan still has three event gaps between 2.7 and 2.9 s. Each is covered by a pill change, but the reviewer may judge them too long.
+- The reference punchline is flat-colour contrast. The payoff here is similar in kind (flat red Canada, yellow arrow) but is an interpretation, not a copy.

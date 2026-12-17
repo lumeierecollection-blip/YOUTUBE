@@ -146,7 +146,7 @@
   }
  ],
  "new_script_check": {
-  "tool": "tools/blueprint/measure.py on ASR of the final mastered audio (faster-whisper base.en int8), run 50160883615; first-word time from assemble-report.json (word timing from the TTS engine)",
+  "tool": "tools/blueprint/measure.py on ASR of the final mastered audio (faster-whisper base.en int8), run 50168046981; first-word time from assemble-report.json (word timing from the TTS engine)",
   "reference_aggregate": "research/reference-library/hidden-past/shorts/FORMULA.md (4 references; 3wFAM is the structure reference)",
   "checks": [
    {
@@ -164,44 +164,44 @@
    {
     "measure": "words per second of runtime",
     "reference": "3.07-3.83 (median 3.39)",
-    "new": "3.55 (120 words / 33.83 s)",
+    "new": "3.45 (113 words / 32.8 s)",
     "match": true
    },
    {
     "measure": "words per minute of speech",
     "reference": "198-234 (median 214)",
-    "new": "214.3",
+    "new": "207.2 (measure.py on ASR)",
     "match": true
    },
    {
     "measure": "first speech, s",
     "reference": "0.10-0.42",
-    "new": "0.03",
+    "new": "0.03 (assemble-report.json)",
     "match": true
    },
    {
     "measure": "last beat starts at share of runtime",
     "reference": "80-95 %",
-    "new": "93.7 % (31.70 / 33.83)",
+    "new": "93.1 % (30.45 / 32.7)",
     "match": true
    },
    {
     "measure": "duration, s",
     "reference": "42.8-59.9 (all over the 35 s cap)",
-    "new": "33.9",
+    "new": "32.8",
     "match": "intended departure: policy cap"
    },
    {
     "measure": "mean sentence length, words",
     "reference": "22.6 for 3wFAM (ASR-based, flagged unreliable in the formula)",
-    "new": "12.0 (ASR measure.py; our script is known text)",
+    "new": "11.3 (ASR measure.py; our script is known text)",
     "match": false
    },
    {
     "measure": "spoken numbers",
     "reference": "0-3",
-    "new": "5 by measure.py (1783, 1818, 2020, 125, 149; the 1755 year is on screen only)",
-    "match": false
+    "new": "2 by measure.py (1818, 149); '49th' is spoken as well and is not matched by the regex, so 3 in total. 1783, 125 sq mi, 2020 and 1755 are on screen only.",
+    "match": true
    },
    {
     "measure": "closing sign-off words",
@@ -216,7 +216,7 @@
     "match": true
    }
   ],
-  "differences": "Hook type departs from the reference (disclosed). Sentences are shorter, more numbers are spoken and the sign-off is shorter than in the reference; the first two follow the topic and the 35 s cap. The cut count is about one new on-screen event every 0.7 s (median), faster than the reference's about every 2 s.",
+  "differences": "Hook type departs from the reference (disclosed). Sentences are shorter and the sign-off is shorter than in the reference; the second follows the 35 s cap. The plan has 23 events, a median gap of about 1.3 s and a longest gap of about 2.9 s, with a timed pill change inside every stretch over 2 s and one pill at a time; the reference changes about every 2 s.",
   "not_an_acceptance_score": true
  },
  "revision": 2,

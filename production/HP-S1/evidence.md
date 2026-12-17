@@ -17,23 +17,23 @@ Rule used: every spoken sentence in `script.json` maps to one or more facts belo
 | F7 | The Angle is "the northernmost part of the contiguous United States". | Explore Minnesota (same page) | secondary (tourism board) |
 | F8 | In Natural Earth 1:10m, the Mississippi's northernmost vertex is at 47.50 degrees N. The US/Canada boundary in the same data runs due south at 95.16 degrees W from 49.37 degrees N (the lake's northwest corner) to the 49th parallel, then west. So a line due west from the lake's northwest point passes about 1.9 degrees of latitude north of the Mississippi's northernmost point. | Natural Earth `ne_10m_rivers_lake_centerlines`, `ne_10m_admin_0_countries`, public domain, https://www.naturalearthdata.com/ ; computed in `tools/hp-assemble/prep_geo.py` (data downloaded on the runner, not committed) | computed |
 
-## Sentence to fact map (revision 1)
+## Sentence to fact map (revision 2)
 
 | Beat | Sentence | Facts |
 |---|---|---|
 | b1 | There is a piece of Minnesota you can only drive to through Canada. | F6 |
 | b1 | A bad map is why. | F3, F1, F2 (the map is the cause named by F3; the borders are F1 and F2) |
-| b2 | The 1783 treaty ran the border to Lake of the Woods' northwest point, then due west to the Mississippi. | F1 |
+| b2 | The peace treaty ran the border to Lake of the Woods' northwest point, then due west to the Mississippi. | F1 (the 1783 date is on screen only) |
 | b3 | Negotiators trusted a map that drew the lake as an oval. | F3 |
 | b3 | The real Mississippi never reaches that far north. | F8 |
 | b3 | So the line pointed at nothing. | F8 (computed: the due-west line passes about 1.9 degrees north of the river's northern end) |
 | b4 | So in 1818, the line moved: from the lake's northwest point due south to the 49th parallel, then west. | F2 |
-| b5 | That left the Angle in the US: about 125 square miles of land, and 149 residents in 2020. | F2, F5 (124.78 square miles stated as "about 125") |
+| b5 | That left the Angle in the US, with only 149 residents. | F2, F5 (149 residents in 2020; the area of about 125 square miles, 124.78 in F5, is on screen only) |
 | b6 | It is the northernmost point of the contiguous United States. | F7 |
 | b6 | By road, you must cross Manitoba. | F6 |
 | b7 | Subscribe for more hidden geography. | none (call to action, no claim) |
 
-The year 1755 appears on screen only (the Mitchell map pill); the year 1783 is spoken. Backdrop imagery (NASA Blue Marble and MODIS) is decorative context: no claim in the script depends on it. Its source and credit are in `provenance.json` and `basemap-record.json`.
+The years 1783 and 1755, the year 2020 and the area of about 125 square miles appear on screen only (pills); the spoken numbers are 1818, 49th and 149. Backdrop imagery (NASA Landsat WELD via GIBS) is decorative context: no claim in the script depends on it. Its source and credit are in `provenance.json` and `basemap-record.json`.
 
 ## Neutrality and limits
 

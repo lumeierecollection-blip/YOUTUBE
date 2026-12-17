@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build a 1280x720 Hidden Past Shorts thumbnail per research/reference-library/hidden-past/shorts/thumbnail-blueprint.json.
 Usage: make_thumbnail.py FRAME.png WORDS OUT.jpg
-FRAME.png is a 1080x1920 frame rendered from our own map page (caption layer hidden). Layout: the 9:16 frame centred (box x .342, w .316),
+FRAME.png is a 1080x1920 frame taken from the rendered video file during a gap between caption cues (so no burned-in caption is in it; revision 2 used t=25.28 s of the CI mp4). Layout: the 9:16 frame centred (box x .342, w .316),
 a blurred and darkened copy of the same frame filling the sides, a 1-2 word white bold caption at about 70 % height. The channel bug is part of the frame.
 """
 import sys
@@ -20,11 +20,11 @@ d = ImageDraw.Draw(bg)
 font = None
 for f in ("arialbd.ttf", "DejaVuSans-Bold.ttf", "LiberationSans-Bold.ttf"):
     try:
-        font = ImageFont.truetype(f, 64)
+        font = ImageFont.truetype(f, 58)
         break
     except OSError:
         pass
 tw = d.textlength(words, font=font)
-d.text((W / 2 - tw / 2, 0.68 * H), words, font=font, fill="white", stroke_width=6, stroke_fill="#06121f")
+d.text((W / 2 - tw / 2, 0.665 * H), words, font=font, fill="white", stroke_width=6, stroke_fill="#06121f")
 bg.save(sys.argv[3], quality=88)
 print(sys.argv[3], bg.size)
