@@ -5,7 +5,7 @@ Usage: comparison_review.py REVIEW.json [--report verdict.json]
 
 Accept needs all of: technical gates passed, no critical failure, no critical difference,
 weighted score >= 85, hook / visual_sequence / clip_relevance each >= 70,
-reviewer different from producer. Revision 2 that fails is parked.
+reviewer different from producer, reviewer_independent not false, human_audio_approved true. Revision 2 that fails is parked.
 Technical gates alone never accept a video.
 """
 import json, sys
@@ -22,6 +22,10 @@ def judge(r):
     score = round(sum(r["scores"][k] * w for k, w in WEIGHTS.items()) / total, 1)
     if r["reviewer"].strip().lower() == r["producer"].strip().lower():
         reasons.append("reviewer is the producer")
+    if r.get("reviewer_independent") is False:
+        reasons.append("reviewer not independent of the producer (same agent)")
+    if r.get("human_audio_approved") is not True:
+        reasons.append("no human audio approval")
     if not r.get("technical_gates_passed"):
         reasons.append("technical gates not passed")
     if r.get("critical_failures"):

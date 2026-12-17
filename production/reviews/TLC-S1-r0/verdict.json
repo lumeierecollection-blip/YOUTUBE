@@ -1,0 +1,48 @@
+{
+ "video_id": "TLC-S1",
+ "reference_id": "the-last-clause Shorts formula (MNS_1ZJTXRiWkgE, MNS_63Fo8CIi50c, MNS_EIXzsd8-0Yw, MNS_OZS6QmoBI-s, MNS_T3J9q-T03BA)",
+ "revision": 0,
+ "weighted_score": 74.5,
+ "verdict": "revise",
+ "reviewer_verdict_claimed": "revise",
+ "reasons": [
+  "reviewer not independent of the producer (same agent)",
+  "no human audio approval",
+  "score 74.5 below 85"
+ ],
+ "corrections_by_route": {
+  "asset_sourcing": [
+   {
+    "severity": "major",
+    "new_t_s": 0.0,
+    "correction": "add 2-3 more cleared, story-specific visuals (DOJ press release on the plea and sentence, a US government work; other OIG-509 pages such as the chronology) so no picture repeats more than twice"
+   }
+  ],
+  "assembly": [
+   {
+    "severity": "major",
+    "new_t_s": 3.0,
+    "correction": "add a quick punch-in on each highlight and a tilt-in on each new document"
+   },
+   {
+    "severity": "minor",
+    "new_t_s": 1.6,
+    "correction": "move the number pop above the card"
+   }
+  ],
+  "thumbnail": [
+   {
+    "severity": "major",
+    "new_t_s": null,
+    "correction": "make the blueprint thumbnail from the frame where 'six substantive' is on screen"
+   }
+  ],
+  "audio": [
+   {
+    "severity": "major",
+    "new_t_s": null,
+    "correction": "owner listening review of mix.mp3 required"
+   }
+  ]
+ }
+}

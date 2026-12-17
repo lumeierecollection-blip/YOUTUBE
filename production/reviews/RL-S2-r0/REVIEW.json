@@ -1,0 +1,85 @@
+{
+ "video_id": "RL-S2",
+ "reference_id": "rival-lines Shorts formula (RLS_KXo6Q1V9zoI, RLS_dJ6Zt8FaEPs, RLS_fkqZyyo0HgM) and FULLFRAME-PLAN.md",
+ "format": "shorts",
+ "reviewer": "claude-session-review-pass (same agent as producer)",
+ "producer": "claude-session-production-pass",
+ "revision": 0,
+ "evidence_viewed": [
+  "contact sheet of build run 50184789255 (2 s cadence)",
+  "assemble-report.json, measure/*.json, gates.json, visual-clean.json",
+  "production evidence.md and script.json",
+  "reference FORMULA.md measurements"
+ ],
+ "reviewer_separation": "Reviewer separation NOT achieved: the owner required one agent for the whole run, so the same agent (Claude, this session) produced and reviewed this video. The review pass was done after production, against the reference formula, measurements and frames, but it is not independent. This review therefore cannot accept the video, whatever the score.",
+ "audio_note": "Audio not listened to by a human or by the reviewer. Audio is UNVERIFIED; score capped at 50 per owner rule (no passing subjective audio score from measurements alone).",
+ "scores": {
+  "script_structure": 82,
+  "hook": 78,
+  "storytelling": 80,
+  "visual_sequence": 72,
+  "clip_relevance": 90,
+  "editing_rhythm": 78,
+  "motion": 78,
+  "audio": 50,
+  "thumbnail": 0,
+  "overall_similarity": 74
+ },
+ "differences": [
+  {
+   "area": "visual_sequence",
+   "severity": "major",
+   "reference_t_s": null,
+   "new_t_s": 2.0,
+   "reference": "the board subject sits in the middle of the frame",
+   "new": "the camera anchors the goal near the top; the action fills the top third and the lower half is empty midfield in most frames",
+   "correction": "centre the camera window on the action, keep the goal line at least 300 px below the top strip, stay inside the pitch",
+   "route_to": "assembly"
+  },
+  {
+   "area": "visual_sequence",
+   "severity": "minor",
+   "reference_t_s": null,
+   "new_t_s": 9.0,
+   "reference": "labels never overlap",
+   "new": "TANAKA and DOAN labels overlap at about 9 s",
+   "correction": "offset the recipient label when it is near the actor label",
+   "route_to": "assembly"
+  },
+  {
+   "area": "hook",
+   "severity": "minor",
+   "reference_t_s": 0.0,
+   "new_t_s": 0.0,
+   "reference": "claim hook with the key visual at once",
+   "new": "nothing marks 'almost went out'",
+   "correction": "pulse the goal line and ring the receipt at x=120 under the word 'out'",
+   "route_to": "visual_plan"
+  },
+  {
+   "area": "thumbnail",
+   "severity": "major",
+   "reference_t_s": null,
+   "new_t_s": null,
+   "reference": "1280x720 centred 9:16 frame over a blurred copy, ALL CAPS caption",
+   "new": "no thumbnail produced",
+   "correction": "make the blueprint thumbnail from the frame of the receipt on the line",
+   "route_to": "thumbnail"
+  },
+  {
+   "area": "audio",
+   "severity": "major",
+   "reference_t_s": null,
+   "new_t_s": null,
+   "reference": "references -20.9 to -21.8 LUFS",
+   "new": "-17.9 LUFS, TP -1.8; not listened to",
+   "correction": "owner listening review required",
+   "route_to": "audio"
+  }
+ ],
+ "critical_failures": [],
+ "technical_gates_passed": true,
+ "verdict": "revise",
+ "reviewer_independent": false,
+ "human_audio_approved": false
+}
