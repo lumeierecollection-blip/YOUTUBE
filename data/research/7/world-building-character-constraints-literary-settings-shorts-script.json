@@ -1,0 +1,93 @@
+{
+  "channel_id": "7",
+  "topic_slug": "world-building-character-constraints-literary-settings",
+  "format": "shorts",
+  "hook": "In 2020, Donald Maass identified place as the least utilized influence in any manuscript.",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "0:00-0:05",
+      "voiceover": "In 2020, Donald Maass identified place as the least utilized influence in any manuscript.",
+      "visual_cue": "Historical manuscript pages layered over an open writer's notebook with literary notes.",
+      "sfx_cue": "Paper rustle with subtle low drone",
+      "b_roll": [
+        "Vintage manuscript pages",
+        "Writer desk with vintage pen"
+      ],
+      "animation_cue": "Slow slow zoom into manuscript text",
+      "transition_out": "Quick fade",
+      "text_overlay": {
+        "text": "MANUSCRIPT INFLUENCE"
+      }
+    },
+    {
+      "id": "setup",
+      "timing": "0:05-0:20",
+      "voiceover": "Writing on Gorgon's Grimoire in 2026, Richard Littles defined history as a restrictive pressure system. Hayley Milliman wrote in ProWritingAid in 2022 that authors must focus on infrastructure and political structures. Jemisin's 2018 story collection?",
+      "visual_cue": "Diagram mapping historical pressure and political infrastructure onto manuscript maps.",
+      "sfx_cue": "Soft clock tick building subtle tension",
+      "b_roll": [
+        "Architectural floor plans",
+        "Antique maps of cities"
+      ],
+      "animation_cue": "Pan across historical diagram nodes",
+      "transition_out": "Wipe left",
+      "text_overlay": {
+        "text": "PRESSURE SYSTEMS & STRUCTURES"
+      }
+    },
+    {
+      "id": "rehook",
+      "timing": "0:20-0:26",
+      "voiceover": "Does New Orleans beset by climate chaos serve as a backdrop for N. K. Jemisin?",
+      "visual_cue": "Archival footage of flooded urban streets in New Orleans under heavy storm clouds.",
+      "sfx_cue": "Rumbling thunder sound effect",
+      "b_roll": [
+        "New Orleans flooded street historical archive",
+        "Storm clouds over river"
+      ],
+      "animation_cue": "Dramatic slow push into flooded avenue",
+      "transition_out": "Cut",
+      "text_overlay": {
+        "text": "CLIMATE CHAOS IN NEW ORLEANS"
+      }
+    },
+    {
+      "id": "payoff",
+      "timing": "0:26-0:40",
+      "voiceover": "WIRED reported in 2019 that Jemisin used New Orleans as a backdrop for her 2018 stories.",
+      "visual_cue": "Archive photos of damaged urban infrastructure alongside 2018 literary publication covers.",
+      "sfx_cue": "Low bass strike resolving into ambient pad",
+      "b_roll": [
+        "Damaged bridge structural archival footage",
+        "Overhead city grid view"
+      ],
+      "animation_cue": "Highlight key text excerpts on screen",
+      "transition_out": "Dissolve",
+      "text_overlay": {
+        "text": "SETTING DETERMINES SURVIVAL"
+      }
+    },
+    {
+      "id": "close",
+      "timing": "0:40-0:45",
+      "voiceover": "Writers follow 2022 ProWritingAid guidelines to focus on infrastructure, sensory experience, and complex political structures.",
+      "visual_cue": "Cinematic slow-motion shot of a writer closing a heavy leather-bound ledger.",
+      "sfx_cue": "Deep book closure thud",
+      "b_roll": [
+        "Leather ledger closing on wooden desk"
+      ],
+      "animation_cue": "Fade to black",
+      "transition_out": "Fade out",
+      "text_overlay": {
+        "text": "THE LAWS OF WORLD-BUILDING"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://writerunboxed.com/2020/02/05/un-con-redux-part-iii-world-building-for-non-sff-writers",
+    "https://gorgonsgrimoire.substack.com/p/worldbuilding-as-historical-constraint",
+    "https://www.wired.com/story/nk-jemisin-how-to-write-science-fiction-wired25",
+    "https://prowritingaid.com/worldbuilding-and-historical-fiction"
+  ]
+}

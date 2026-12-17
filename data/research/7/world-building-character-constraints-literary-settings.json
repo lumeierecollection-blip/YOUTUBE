@@ -1,0 +1,89 @@
+{
+  "topic_slug": "world-building-character-constraints-literary-settings",
+  "strongest_angle": "Master storytellers construct lived-in fictional universes by treating history as a pressure system that constrains character choices and daily behavior, as outlined by literary sources such as Writer Unboxed and Gorgon's Grimoire.",
+  "key_facts": [
+    {
+      "fact": "Author Donald Maass noted on Writer Unboxed in February 2020 that place is the least understood and least utilized shaping influence in manuscripts.",
+      "source_url": "https://writerunboxed.com/2020/02/05/un-con-redux-part-iii-world-building-for-non-sff-writers",
+      "source_name": "Writer Unboxed",
+      "confidence": "high"
+    },
+    {
+      "fact": "Writer Richard Littles described history on Gorgon's Grimoire in May 2026 not as a timeline, but as a pressure system that constrains the present and limits viable solutions.",
+      "source_url": "https://gorgonsgrimoire.substack.com/p/worldbuilding-as-historical-constraint",
+      "source_name": "Gorgon's Grimoire",
+      "confidence": "medium"
+    },
+    {
+      "fact": "Author N. K. Jemisin utilized New Orleans beset by climate chaos as a backdrop in her 2018 story collection How Long 'Til Black Future Month?, as reported by WIRED in November 2019.",
+      "source_url": "https://www.wired.com/story/nk-jemisin-how-to-write-science-fiction-wired25",
+      "source_name": "WIRED",
+      "confidence": "high"
+    },
+    {
+      "fact": "Hayley Milliman outlined in ProWritingAid in September 2022 that historical fiction writers must focus on infrastructure, sensory experience, and political structures.",
+      "source_url": "https://prowritingaid.com/worldbuilding-and-historical-fiction",
+      "source_name": "ProWritingAid",
+      "confidence": "medium"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Publication Year for Littles Article",
+      "value": 2026,
+      "unit": "year",
+      "source_url": "https://gorgonsgrimoire.substack.com/p/worldbuilding-as-historical-constraint"
+    },
+    {
+      "label": "Publication Year for Jemisin Collection",
+      "value": 2018,
+      "unit": "year",
+      "source_url": "https://www.wired.com/story/nk-jemisin-how-to-write-science-fiction-wired25"
+    },
+    {
+      "label": "Publication Year for Milliman Article",
+      "value": 2022,
+      "unit": "year",
+      "source_url": "https://prowritingaid.com/worldbuilding-and-historical-fiction"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Donald Maass",
+      "kind": "person"
+    },
+    {
+      "name": "Writer Unboxed",
+      "kind": "organization"
+    },
+    {
+      "name": "Richard Littles",
+      "kind": "person"
+    },
+    {
+      "name": "Gorgon's Grimoire",
+      "kind": "organization"
+    },
+    {
+      "name": "N. K. Jemisin",
+      "kind": "person"
+    },
+    {
+      "name": "New Orleans",
+      "kind": "place"
+    },
+    {
+      "name": "WIRED",
+      "kind": "organization"
+    },
+    {
+      "name": "Hayley Milliman",
+      "kind": "person"
+    },
+    {
+      "name": "ProWritingAid",
+      "kind": "organization"
+    }
+  ]
+}
