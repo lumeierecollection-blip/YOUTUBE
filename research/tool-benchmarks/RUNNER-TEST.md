@@ -34,7 +34,7 @@ OBSERVED, windowed pipeline (run 50097659247, `reference-analysis-windowed`, com
 - Pass 2 resumed: it skipped windows 0 and 240 and finished windows 480 to 1440. 4 min 59 s wall, peak RSS 1.85 GB.
 - All windows returned rc 0/0/0. Memory is flat across windows, so it is bounded by window size, not video length.
 - Speed: about 96 s of compute per 240 s window. A 1108 s Moon video is 5 windows, roughly 8 min.
-- Local PC check on one 60 s real window of MNL_2WmI_bYr40U: rc 0/0/0. Peak RSS on the PC is about the same, 1.8 GB, which is why the PC (2.1 GB free) is at its limit.
+- Local PC check on one 60 s real window of MNL_2WmI_bYr40U: rc 0/0/0. PC peak memory was not measured. The runner figure (1.84 GB) is close to the 2.1 GB the PC has free, which is why the PC is at its limit.
 
 CONSTRAINT (exact): the runner can do the analysis, but it cannot get the media.
 - OBSERVED (run 50096099596): `yt-dlp -F` for YouTube id 0fC1uf1vYuA failed on every player client tried (default, tv, android, web_safari). YouTube blocks the runner's datacentre address.
