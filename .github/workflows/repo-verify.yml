@@ -46,7 +46,7 @@ jobs:
           - { tool: essentia, pip: "essentia" }
           - { tool: ast, pip: "transformers soundfile numpy torch --extra-index-url https://download.pytorch.org/whl/cpu" }
           - { tool: clap, pip: "transformers soundfile librosa torch --extra-index-url https://download.pytorch.org/whl/cpu" }
-          - { tool: panns, pip: "panns-inference librosa torch==2.5.1 numpy<2 --extra-index-url https://download.pytorch.org/whl/cpu" }
+          - { tool: panns, pip: "panns-inference librosa torch==2.5.1 'numpy<2' --extra-index-url https://download.pytorch.org/whl/cpu" }
           - { tool: yamnet, pip: "tensorflow-cpu tensorflow-hub librosa" }
     steps:
       - uses: actions/checkout@v4
