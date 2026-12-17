@@ -32,6 +32,10 @@ def main():
         e = by[i]
         kind = e["type"]["name"]
         sub = e.get("pass") or e.get("carry") or e.get("shot") or {}
+        f = t360.get(e["id"])
+        if f:
+            frames[i] = [{"x": round(p["location"][0], 2), "y": round(p["location"][1], 2), "mate": p["teammate"], "actor": p["actor"], "keeper": p["keeper"]}
+                         for p in f["freeze_frame"]]
         if kind not in ("Pass", "Carry", "Shot") or "end_location" not in sub:
             continue
         path.append({"ev": i, "type": kind, "t": e["timestamp"], "dur": e.get("duration", 0.0),
@@ -40,10 +44,6 @@ def main():
                      "recipient": sub.get("recipient", {}).get("name", ""),
                      "xg": round(sub.get("statsbomb_xg", 0), 2) if kind == "Shot" else None,
                      "outcome": sub.get("outcome", {}).get("name", "") if kind == "Shot" else ""})
-        f = t360.get(e["id"])
-        if f:
-            frames[i] = [{"x": round(p["location"][0], 2), "y": round(p["location"][1], 2), "mate": p["teammate"], "actor": p["actor"], "keeper": p["keeper"]}
-                         for p in f["freeze_frame"]]
     used = {x["ev"] for x in spec["actions"]}
     missing = used - {p["ev"] for p in path}
     if missing:

@@ -94,8 +94,8 @@
       g.save(); g.beginPath(); g.rect(rect[0], rect[1], rect[2], rect[3]); g.clip();
       g.fillStyle = "#fff"; g.fillRect(rect[0], rect[1], rect[2], rect[3]);
       const m = drawRegion(im, box, rect, 1, s.fit || "contain");
-      g.restore();
       drawMarks(s, t, m, rect, im);
+      g.restore();
       g.restore();
       return;
     }
@@ -145,7 +145,7 @@
     const cue = (TM.cues || []).find(c => t >= c.s && t < c.e);
     if (!cue) return;
     const C = SH.caption || {};
-    const y = C.y || 1478, base = C.size || 82, maxw = W - 2 * SAFE - 20;
+    const y = C.y || 1478, base = C.size || 82, maxw = W - 2 * SAFE - 90;
     const words = cue.text.split(" ");
     const size = fitSize(cue.text, base, maxw, 900);
     g.font = `900 ${size}px ${FONT}`;
@@ -167,7 +167,7 @@
     drawOverlays(t);
     if (SH.mark) text(SH.mark, W / 2, SAFE + 60, 40, { weight: 800, color: "rgba(255,255,255,0.92)", stroke: 6 });
     if (SH.credit && t >= T(SH.credit.from || 0)) {
-      const size = fitSize(SH.credit.text, 24, W - 2 * SAFE, 700);
+      const size = fitSize(SH.credit.text, 24, W - 2 * SAFE - 70, 700);
       text(SH.credit.text, W / 2, H - SAFE - 40, size, { weight: 700, stroke: 4 });
     }
     drawCaption(t);

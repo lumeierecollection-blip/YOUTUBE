@@ -113,7 +113,7 @@
       const a = T(l.at), b = T(l.until); if (t < a || t > b + 0.3) continue;
       const [x, y] = P(l.lon, l.lat), size = l.size || 40;
       g.globalAlpha = clamp((t - a) / 0.3) * clamp((b + 0.3 - t) / 0.3);
-      const s = fit(l.text, size, W - 2 * SAFE - 20);
+      const s = fit(l.text, size, W - 2 * SAFE - 70);
       g.font = `800 ${s}px ${FONT}`; const half = g.measureText(l.text).width / 2;
       text(l.text, clamp(x + (l.dx || 0), SAFE + half + 6, W - SAFE - half - 6), clamp(y + (l.dy || 0), 250, 1300), s, { color: l.color || "#fff" });
       g.globalAlpha = 1;
@@ -135,9 +135,9 @@
       text(best + " MI", 80 + px / 2, 1566, 30, { color: "#fff" });
     }
     text("HIDDEN PAST", W / 2, SAFE + 56, 40, { color: "rgba(255,255,255,0.92)", stroke: 6 });
-    if (SP.credit && t >= T(SP.credit.from)) { const s = fit(SP.credit.text, 24, W - 2 * SAFE, 700); text(SP.credit.text, W / 2, H - SAFE - 30, s, { weight: 700, stroke: 4 }); }
+    if (SP.credit && t >= T(SP.credit.from)) { const s = fit(SP.credit.text, 24, W - 2 * SAFE - 70, 700); text(SP.credit.text, W / 2, H - SAFE - 30, s, { weight: 700, stroke: 4 }); }
     const cue = (TM.cues || []).find(c => t >= c.s && t < c.e);
-    if (cue) text(cue.text, W / 2, SP.caption_y || 1400, fit(cue.text, 84, W - 2 * SAFE - 20, 900), { weight: 900, stroke: 13 });
+    if (cue) text(cue.text, W / 2, SP.caption_y || 1400, fit(cue.text, 84, W - 2 * SAFE - 90, 900), { weight: 900, stroke: 13 });
   }
   window.film = { frame, duration: TM.duration, width: W, height: H, ready: Promise.all(ready) };
   const q = new URLSearchParams(location.search).get("t");

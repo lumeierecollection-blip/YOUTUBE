@@ -27,6 +27,7 @@
   const cams = P.cams.map(c => {
     const pts = [];
     for (const i of c.events) { const m = pathBy[i]; if (m) { pts.push([m.x, m.y], [m.ex, m.ey]); } (P.frames[i] || []).forEach(p => pts.push([p.x, p.y])); }
+    if (!pts.length) throw new Error("camera at " + c.at + " has no logged positions");
     const pad = c.pad === undefined ? 6 : c.pad;
     let x0 = Math.min(...pts.map(p => p[0])) - pad, x1 = Math.max(...pts.map(p => p[0])) + pad;
     let y0 = Math.min(...pts.map(p => p[1])) - pad, y1 = Math.max(...pts.map(p => p[1])) + pad;
@@ -34,7 +35,7 @@
     if (xs < x1 - x0) { xs = x1 - x0; ys = xs / AR; }
     ys = Math.min(ys, 80); xs = ys * AR;
     const cy = clamp((y0 + y1) / 2, ys / 2, 80 - ys / 2);
-    const top = Math.min(121.0, Math.max(x1 + (c.headroom || 4), xs));
+    const top = Math.min(132.0, Math.max(x1 + (c.headroom || 11), xs));
     return { t: E(c.at), vx1: top, vx0: top - xs, vy0: cy - ys / 2, vy1: cy + ys / 2 };
   });
   function cam(t) {
@@ -135,16 +136,16 @@
       const size = fit(l.text, 46, W - 2 * SAFE - 80, 800);
       g.font = `800 ${size}px ${FONT}`; const w = g.measureText(l.text).width + 56, h = size + 32;
       g.globalAlpha = k; g.fillStyle = "rgba(6,20,14,0.92)"; g.strokeStyle = COL.gold; g.lineWidth = 4;
-      g.beginPath(); g.roundRect(W / 2 - w / 2, (l.y || 270) - h / 2, w, h, 14); g.fill(); g.stroke();
-      text(l.text, W / 2, (l.y || 270) + 2, size, { stroke: 0, shadow: 0 }); g.globalAlpha = 1;
+      g.beginPath(); g.roundRect(W / 2 - w / 2, (l.y || 1400) - h / 2, w, h, 14); g.fill(); g.stroke();
+      text(l.text, W / 2, (l.y || 1400) + 2, size, { stroke: 0, shadow: 0 }); g.globalAlpha = 1;
     }
     text("RIVAL LINES", W / 2, SAFE + 50, 38, { color: "rgba(255,255,255,0.92)", stroke: 6 });
     const M = P.match, ml = `${M.home.toUpperCase()} ${M.home_score}-${M.away_score} ${M.away.toUpperCase()} · ${M.competition.toUpperCase()} ${M.date.slice(0, 4)}`;
-    text(ml, W / 2, SAFE + 104, fit(ml, 28, W - 2 * SAFE, 700), { weight: 700, stroke: 5 });
+    text(ml, W / 2, SAFE + 104, fit(ml, 28, W - 2 * SAFE - 70, 700), { weight: 700, stroke: 5 });
     const note = "POSITIONS: STATSBOMB EVENT + 360 DATA · ONLY PLAYERS IN CAMERA VIEW SHOWN";
-    text(note, W / 2, H - SAFE - 24, fit(note, 22, W - 2 * SAFE, 700), { weight: 700, stroke: 4 });
+    text(note, W / 2, H - SAFE - 30, fit(note, 22, W - 2 * SAFE - 70, 700), { weight: 700, stroke: 4 });
     const cue = (TM.cues || []).find(c => t >= c.s && t < c.e);
-    if (cue) text(cue.text, W / 2, 1560, fit(cue.text, 84, W - 2 * SAFE - 20, 900), { weight: 900, stroke: 13 });
+    if (cue) text(cue.text, W / 2, 1560, fit(cue.text, 84, W - 2 * SAFE - 90, 900), { weight: 900, stroke: 13 });
   }
   window.film = { frame, duration: TM.duration, width: W, height: H, ready: Promise.resolve() };
   const q = new URLSearchParams(location.search).get("t");
