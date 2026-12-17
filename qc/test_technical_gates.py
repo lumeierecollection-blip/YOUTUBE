@@ -5,7 +5,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 GATES = os.path.join(HERE, "technical_gates.py")
 
 
-def make(path, seconds, black_at=None, gain_db=-15.0):
+def make(path, seconds, black_at=None, gain_db=-18.0):
     vf = "format=yuv420p"
     if black_at is not None:
         vf = f"drawbox=x=0:y=0:w=iw:h=ih:color=black:t=fill:enable='between(t,{black_at},{black_at + 1})',format=yuv420p"
@@ -35,4 +35,8 @@ with tempfile.TemporaryDirectory() as d:
     quiet = os.path.join(d, "quiet.mp4"); make(quiet, 30, gain_db=-30.0)
     rc, rep = verdict(quiet, "shorts")
     assert rc == 1 and "loudness" in rep["critical_failures"]
-print("technical_gates self-test: 4/4 passed")
+    loud = os.path.join(d, "loud.mp4"); make(loud, 30, gain_db=-12.0)
+    rc, rep = verdict(loud, "shorts")
+    assert rc == 1 and "loudness" in rep["critical_failures"]
+    assert rep["audio_subjective"] == "UNVERIFIED"
+print("technical_gates self-test: 5/5 passed")

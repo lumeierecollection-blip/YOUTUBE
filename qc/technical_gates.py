@@ -7,14 +7,14 @@ its measured value, so a rejection can be sent back to the responsible stage.
 
 Usage: technical_gates.py VIDEO --format shorts|long [--report out.json]
 """
-import argparse, json, re, subprocess, sys
+import argparse, os, json, re, subprocess, sys
 
 LIMITS = {
     "shorts": {"max_s": 35.0, "min_s": 15.0, "aspect": (9, 16), "min_h": 1920},
     "long": {"max_s": 3600.0, "min_s": 180.0, "aspect": (16, 9), "min_h": 1080},
 }
-LUFS_TARGET = -14.0
-LUFS_TOL = 2.0
+LUFS_TARGET = -18.0
+LUFS_MIN, LUFS_MAX = -20.0, -17.0
 TRUE_PEAK_MAX = -1.0
 MAX_FREEZE_S = 2.5
 MAX_BLACK_S = 0.5
@@ -72,7 +72,7 @@ def main():
         gate("video_stream", False, None, "one video stream required")
     if au:
         lufs, tp = loudness(a.video)
-        gate("loudness", lufs is not None and abs(lufs - LUFS_TARGET) <= LUFS_TOL, lufs, f"{LUFS_TARGET} LUFS +/- {LUFS_TOL}")
+        gate("loudness", lufs is not None and LUFS_MIN <= lufs <= LUFS_MAX, lufs, f"target {LUFS_TARGET} LUFS, pass {LUFS_MIN}..{LUFS_MAX}")
         gate("true_peak", tp is not None and tp <= TRUE_PEAK_MAX, tp, f"<= {TRUE_PEAK_MAX} dBFS")
         r = run(["ffmpeg", "-nostats", "-i", a.video, "-vn", "-af", "silencedetect=n=-45dB:d=2", "-f", "null", "-"])
         longest = max([float(x) for x in re.findall(r"silence_duration: ([\d.]+)", r.stderr)] or [0.0])
@@ -87,8 +87,10 @@ def main():
     gate("frozen_frames", not frozen, frozen, f"no frozen segment >= {MAX_FREEZE_S} s")
 
     failed = [g for g in gates if not g["pass"] and g["critical"]]
+    human = os.path.join(os.path.dirname(os.path.abspath(a.video)), "human-audio-review.json")
     report = {"video": a.video, "format": a.format, "pass": not failed, "critical_failures": [g["gate"] for g in failed], "gates": gates,
-              "note": "Technical gates only. They do not judge story, accuracy, rights or creative quality."}
+              "audio_subjective": "HUMAN_REVIEW_FILE_PRESENT" if os.path.exists(human) else "UNVERIFIED",
+              "note": "Technical gates only. Loudness here is a number, not audio quality. Subjective audio needs a human listening review."}
     out = json.dumps(report, indent=1)
     if a.report:
         open(a.report, "w", encoding="utf-8").write(out)

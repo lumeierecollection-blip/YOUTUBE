@@ -9,3 +9,11 @@
 7. Accepted videos stay private. Nothing is uploaded without the owner's explicit authorisation.
 
 Independence rule: the reviewer name must differ from the producer name in the review file, and the scorer rejects a self-review.
+
+## Audio (owner decision, 2026-12-18)
+
+- Loudness gate: target -18 LUFS integrated, pass range -17 to -20 LUFS, true peak <= -1 dBTP. This replaces the earlier -14 LUFS gate.
+- Reach the target by rebalancing voice, music and SFX stems separately. Turning the master down is not enough.
+- The loudness gate is a number. It says nothing about how the audio sounds. Every gate report carries `audio_subjective: UNVERIFIED` until a `human-audio-review.json` sits next to the video.
+- Each benchmark ships an audio review package: final mix, voice-only, music-only, SFX-only, reference excerpts, a loudness and true-peak table, and timestamped notes for the human listener.
+- A benchmark is accepted only with independent visual approval AND a human listening approval. No reviewer may give a passing audio score from waveforms or measurements alone.
