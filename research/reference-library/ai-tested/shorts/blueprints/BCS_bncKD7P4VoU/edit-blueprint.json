@@ -1,0 +1,94 @@
+{
+ "evidence": {
+  "reference_id": "BCS_bncKD7P4VoU",
+  "channel": "bycloud",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/shorts/bncKD7P4VoU",
+  "inspected": [
+   "shot cuts: PySceneDetect detect-content (default threshold)"
+  ],
+  "not_inspected": [
+   "transitions type, text animation, motion graphics, SFX (need frame or audio review)"
+  ],
+  "tools": [
+   "PySceneDetect detect-content (default threshold)"
+  ]
+ },
+ "detector": "PySceneDetect detect-content (default threshold)",
+ "duration_s": 55.4,
+ "cut_times_s": [
+  5.233,
+  11.2,
+  16.667,
+  18.233,
+  19.233,
+  23.6,
+  25.0,
+  27.733,
+  31.7,
+  36.633,
+  43.067,
+  45.1,
+  47.167,
+  48.367,
+  49.6
+ ],
+ "shot_length_s": {
+  "mean": 3.462,
+  "median": 3.35,
+  "p10": 1.216,
+  "p90": 5.883,
+  "min": 1.0,
+  "max": 6.434
+ },
+ "cuts_per_minute": 16.25,
+ "first_cut_s": 5.233,
+ "narration_visual_sync": {
+  "cut_near_speech_boundary_share": 0.2,
+  "tag": "observed"
+ },
+ "sections": [
+  {
+   "start_s": 0.0,
+   "end_s": 10.0,
+   "mean_shot_s": 5.6,
+   "label": "slow"
+  },
+  {
+   "start_s": 10.0,
+   "end_s": 20.0,
+   "mean_shot_s": 3.1,
+   "label": "medium"
+  },
+  {
+   "start_s": 20.0,
+   "end_s": 30.0,
+   "mean_shot_s": 2.7,
+   "label": "medium"
+  },
+  {
+   "start_s": 30.0,
+   "end_s": 40.0,
+   "mean_shot_s": 5.68,
+   "label": "slow"
+  },
+  {
+   "start_s": 40.0,
+   "end_s": 50.0,
+   "mean_shot_s": 2.47,
+   "label": "medium"
+  }
+ ],
+ "audio": {
+  "voice_ratio": 0.986,
+  "music_present": false,
+  "music_notes": {
+   "value": "one speech gap at -28 dB RMS: likely a bed; sample peak 0.0 dBFS means the master clips or sits at full scale. Measured on a 240p YouTube re-encode with ffmpeg ebur128 and astats; music presence not confirmed by listening.",
+   "tag": "inferred",
+   "reason": "RMS in ASR pauses only; continuous narration leaves few pauses"
+  },
+  "loudness_lufs": -20.5,
+  "sample_peak_dbfs": 0.0,
+  "lra_lu": 3.4
+ }
+}

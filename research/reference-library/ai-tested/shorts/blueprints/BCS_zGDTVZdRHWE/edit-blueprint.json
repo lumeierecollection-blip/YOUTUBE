@@ -1,0 +1,117 @@
+{
+ "evidence": {
+  "reference_id": "BCS_zGDTVZdRHWE",
+  "channel": "bycloud",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/shorts/zGDTVZdRHWE",
+  "inspected": [
+   "shot cuts: PySceneDetect detect-content (default threshold)"
+  ],
+  "not_inspected": [
+   "transitions type, text animation, motion graphics, SFX (need frame or audio review)"
+  ],
+  "tools": [
+   "PySceneDetect detect-content (default threshold)"
+  ]
+ },
+ "detector": "PySceneDetect detect-content (default threshold)",
+ "duration_s": 59.96,
+ "cut_times_s": [
+  2.202,
+  3.003,
+  4.071,
+  5.005,
+  6.006,
+  8.609,
+  10.978,
+  13.547,
+  15.215,
+  17.784,
+  18.619,
+  20.12,
+  21.788,
+  23.19,
+  25.325,
+  26.86,
+  29.429,
+  30.33,
+  31.098,
+  32.499,
+  36.036,
+  37.804,
+  39.139,
+  40.207,
+  43.41,
+  45.379,
+  46.713,
+  50.183,
+  53.287,
+  55.188,
+  59.159,
+  59.927
+ ],
+ "shot_length_s": {
+  "mean": 1.817,
+  "median": 1.668,
+  "p10": 0.808,
+  "p90": 3.183,
+  "min": 0.033,
+  "max": 3.971
+ },
+ "cuts_per_minute": 32.02,
+ "first_cut_s": 2.202,
+ "narration_visual_sync": {
+  "cut_near_speech_boundary_share": 0.094,
+  "tag": "observed"
+ },
+ "sections": [
+  {
+   "start_s": 0.0,
+   "end_s": 10.0,
+   "mean_shot_s": 1.57,
+   "label": "fast"
+  },
+  {
+   "start_s": 10.0,
+   "end_s": 20.0,
+   "mean_shot_s": 1.83,
+   "label": "fast"
+  },
+  {
+   "start_s": 20.0,
+   "end_s": 30.0,
+   "mean_shot_s": 1.7,
+   "label": "fast"
+  },
+  {
+   "start_s": 30.0,
+   "end_s": 40.0,
+   "mean_shot_s": 1.65,
+   "label": "fast"
+  },
+  {
+   "start_s": 40.0,
+   "end_s": 50.0,
+   "mean_shot_s": 2.49,
+   "label": "medium"
+  },
+  {
+   "start_s": 50.0,
+   "end_s": 60.0,
+   "mean_shot_s": 1.96,
+   "label": "fast"
+  }
+ ],
+ "audio": {
+  "voice_ratio": 0.989,
+  "music_present": false,
+  "music_notes": {
+   "value": "one speech gap at -23 dB RMS: something under the voice, likely a bed or meme audio; not confirmed by ear. Measured on a 240p YouTube re-encode with ffmpeg ebur128 and astats; music presence not confirmed by listening.",
+   "tag": "inferred",
+   "reason": "RMS in ASR pauses only; continuous narration leaves few pauses"
+  },
+  "loudness_lufs": -19.7,
+  "sample_peak_dbfs": -5.6,
+  "lra_lu": 2.5
+ }
+}

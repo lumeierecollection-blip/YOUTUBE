@@ -1,0 +1,91 @@
+{
+ "evidence": {
+  "reference_id": "ARS_D1IvmRjOTr8",
+  "channel": "AIRevolutionX",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=D1IvmRjOTr8",
+  "inspected": [
+   "shot cuts: PySceneDetect detect-content (default threshold)"
+  ],
+  "not_inspected": [
+   "transitions type, text animation, motion graphics, SFX (need frame or audio review)"
+  ],
+  "tools": [
+   "PySceneDetect detect-content (default threshold)"
+  ]
+ },
+ "detector": "PySceneDetect detect-content (default threshold)",
+ "duration_s": 54.95,
+ "cut_times_s": [
+  5.505,
+  6.74,
+  8.675,
+  11.144,
+  14.882,
+  17.718,
+  20.954,
+  21.688,
+  26.627,
+  28.495,
+  30.163,
+  36.837,
+  39.406,
+  41.541,
+  45.012,
+  49.383
+ ],
+ "shot_length_s": {
+  "mean": 3.233,
+  "median": 2.836,
+  "p10": 1.495,
+  "p90": 5.532,
+  "min": 0.734,
+  "max": 6.674
+ },
+ "cuts_per_minute": 17.47,
+ "first_cut_s": 5.505,
+ "narration_visual_sync": {
+  "cut_near_speech_boundary_share": 0.438,
+  "tag": "observed"
+ },
+ "sections": [
+  {
+   "start_s": 0.0,
+   "end_s": 10.0,
+   "mean_shot_s": 2.79,
+   "label": "medium"
+  },
+  {
+   "start_s": 10.0,
+   "end_s": 20.0,
+   "mean_shot_s": 3.27,
+   "label": "medium"
+  },
+  {
+   "start_s": 20.0,
+   "end_s": 30.0,
+   "mean_shot_s": 2.3,
+   "label": "medium"
+  },
+  {
+   "start_s": 30.0,
+   "end_s": 40.0,
+   "mean_shot_s": 3.79,
+   "label": "medium"
+  },
+  {
+   "start_s": 40.0,
+   "end_s": 50.0,
+   "mean_shot_s": 4.47,
+   "label": "medium"
+  }
+ ],
+ "audio": {
+  "voice_ratio": 0.925,
+  "music_present": false,
+  "music_notes": {
+   "value": "NOT MEASURED. Needs audio analysis.",
+   "tag": "inferred"
+  }
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "evidence": {
+  "reference_id": "AIS_oknDXKfSYJQ",
+  "channel": "theAIsearch",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/shorts/oknDXKfSYJQ",
+  "inspected": [
+   "ASR transcript lines 0-59.7 s (sensevoice-small-int8 (sherpa-onnx))",
+   "contact sheet at 2 s cadence, 240p (viewed 2026-12-18)"
+  ],
+  "not_inspected": [
+   "frames between samples",
+   "audio by ear",
+   "small caption text"
+  ],
+  "tools": [
+   "ffmpeg contact sheet",
+   "PySceneDetect"
+  ]
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "start_s": 0,
+   "end_s": 60,
+   "duration_s": 60,
+   "type": "ui_demo",
+   "shows": "full-frame screen recording of RVC WebUI; word captions mid-frame in bold white with dark outline; fixed banner at bottom",
+   "purpose": "proof by doing",
+   "tag": "observed"
+  },
+  {
+   "id": "s2",
+   "start_s": 4,
+   "end_s": 10,
+   "duration_s": 6,
+   "type": "photo",
+   "shows": "example target images (streamer, YouTuber, anime character) over the UI",
+   "purpose": "illustrate the promise",
+   "tag": "observed",
+   "equivalent_needed": "replace with original or licensed illustration; never real people without rights"
+  }
+ ],
+ "coverage": {
+  "shots_inspected_by_frame": 2
+ }
+}

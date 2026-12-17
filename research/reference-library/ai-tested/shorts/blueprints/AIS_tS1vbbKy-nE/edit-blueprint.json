@@ -1,0 +1,93 @@
+{
+ "evidence": {
+  "reference_id": "AIS_tS1vbbKy-nE",
+  "channel": "theAIsearch",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/shorts/tS1vbbKy-nE",
+  "inspected": [
+   "shot cuts: PySceneDetect detect-content (default threshold)"
+  ],
+  "not_inspected": [
+   "transitions type, text animation, motion graphics, SFX (need frame or audio review)"
+  ],
+  "tools": [
+   "PySceneDetect detect-content (default threshold)"
+  ]
+ },
+ "detector": "PySceneDetect detect-content (default threshold)",
+ "duration_s": 59.72,
+ "cut_times_s": [
+  2.2,
+  6.16,
+  14.44,
+  23.48,
+  33.04,
+  39.84,
+  47.12,
+  54.56
+ ],
+ "shot_length_s": {
+  "mean": 6.636,
+  "median": 7.28,
+  "p10": 3.608,
+  "p90": 9.144,
+  "min": 2.2,
+  "max": 9.56
+ },
+ "cuts_per_minute": 8.04,
+ "first_cut_s": 2.2,
+ "narration_visual_sync": {
+  "cut_near_speech_boundary_share": 0.125,
+  "tag": "observed"
+ },
+ "sections": [
+  {
+   "start_s": 0.0,
+   "end_s": 10.0,
+   "mean_shot_s": 4.81,
+   "label": "medium"
+  },
+  {
+   "start_s": 10.0,
+   "end_s": 20.0,
+   "mean_shot_s": 9.04,
+   "label": "slow"
+  },
+  {
+   "start_s": 20.0,
+   "end_s": 30.0,
+   "mean_shot_s": 9.56,
+   "label": "slow"
+  },
+  {
+   "start_s": 30.0,
+   "end_s": 40.0,
+   "mean_shot_s": 7.04,
+   "label": "slow"
+  },
+  {
+   "start_s": 40.0,
+   "end_s": 50.0,
+   "mean_shot_s": 7.44,
+   "label": "slow"
+  },
+  {
+   "start_s": 50.0,
+   "end_s": 59.7,
+   "mean_shot_s": 5.16,
+   "label": "slow"
+  }
+ ],
+ "audio": {
+  "voice_ratio": 0.673,
+  "music_present": false,
+  "music_notes": {
+   "value": "gaps at about -22 dB are demo-clip audio from the project page, not a music bed. Measured on a 240p YouTube re-encode with ffmpeg ebur128 and astats; music presence not confirmed by listening.",
+   "tag": "inferred",
+   "reason": "RMS in ASR pauses only; continuous narration leaves few pauses"
+  },
+  "loudness_lufs": -21.3,
+  "sample_peak_dbfs": -4.6,
+  "lra_lu": 7.1
+ }
+}

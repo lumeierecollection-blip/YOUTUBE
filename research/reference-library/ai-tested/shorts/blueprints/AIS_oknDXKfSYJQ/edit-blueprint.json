@@ -1,0 +1,62 @@
+{
+ "evidence": {
+  "reference_id": "AIS_oknDXKfSYJQ",
+  "channel": "theAIsearch",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/shorts/oknDXKfSYJQ",
+  "inspected": [
+   "shot cuts: PySceneDetect detect-content (default threshold)"
+  ],
+  "not_inspected": [
+   "transitions type, text animation, motion graphics, SFX (need frame or audio review)"
+  ],
+  "tools": [
+   "PySceneDetect detect-content (default threshold)"
+  ]
+ },
+ "detector": "PySceneDetect detect-content (default threshold)",
+ "duration_s": 59.73,
+ "cut_times_s": [
+  44.633
+ ],
+ "shot_length_s": {
+  "mean": 29.867,
+  "median": 29.867,
+  "p10": 18.053,
+  "p90": 41.68,
+  "min": 15.1,
+  "max": 44.633
+ },
+ "cuts_per_minute": 1.0,
+ "first_cut_s": 44.633,
+ "narration_visual_sync": {
+  "cut_near_speech_boundary_share": 1.0,
+  "tag": "observed"
+ },
+ "sections": [
+  {
+   "start_s": 0.0,
+   "end_s": 10.0,
+   "mean_shot_s": 44.63,
+   "label": "slow"
+  },
+  {
+   "start_s": 40.0,
+   "end_s": 50.0,
+   "mean_shot_s": 15.1,
+   "label": "slow"
+  }
+ ],
+ "audio": {
+  "voice_ratio": 0.973,
+  "music_present": false,
+  "music_notes": {
+   "value": "one gap at -31 dB RMS; tool demo audio (voice conversion) is part of the content. Measured on a 240p YouTube re-encode with ffmpeg ebur128 and astats; music presence not confirmed by listening.",
+   "tag": "inferred",
+   "reason": "RMS in ASR pauses only; continuous narration leaves few pauses"
+  },
+  "loudness_lufs": -20.6,
+  "sample_peak_dbfs": -2.0,
+  "lra_lu": 5.9
+ }
+}

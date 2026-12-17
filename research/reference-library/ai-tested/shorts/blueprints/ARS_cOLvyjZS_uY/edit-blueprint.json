@@ -1,0 +1,81 @@
+{
+ "evidence": {
+  "reference_id": "ARS_cOLvyjZS_uY",
+  "channel": "AIRevolutionX",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=cOLvyjZS_uY",
+  "inspected": [
+   "shot cuts: PySceneDetect detect-content (default threshold)"
+  ],
+  "not_inspected": [
+   "transitions type, text animation, motion graphics, SFX (need frame or audio review)"
+  ],
+  "tools": [
+   "PySceneDetect detect-content (default threshold)"
+  ]
+ },
+ "detector": "PySceneDetect detect-content (default threshold)",
+ "duration_s": 41.5,
+ "cut_times_s": [
+  4.567,
+  8.367,
+  11.033,
+  13.0,
+  13.633,
+  15.1,
+  27.0,
+  27.633,
+  30.333,
+  32.9,
+  34.8,
+  36.233
+ ],
+ "shot_length_s": {
+  "mean": 3.192,
+  "median": 2.567,
+  "p10": 0.793,
+  "p90": 5.127,
+  "min": 0.633,
+  "max": 11.9
+ },
+ "cuts_per_minute": 17.35,
+ "first_cut_s": 4.567,
+ "narration_visual_sync": {
+  "cut_near_speech_boundary_share": 0.5,
+  "tag": "observed"
+ },
+ "sections": [
+  {
+   "start_s": 0.0,
+   "end_s": 10.0,
+   "mean_shot_s": 3.68,
+   "label": "medium"
+  },
+  {
+   "start_s": 10.0,
+   "end_s": 20.0,
+   "mean_shot_s": 3.99,
+   "label": "medium"
+  },
+  {
+   "start_s": 20.0,
+   "end_s": 30.0,
+   "mean_shot_s": 1.67,
+   "label": "fast"
+  },
+  {
+   "start_s": 30.0,
+   "end_s": 40.0,
+   "mean_shot_s": 2.79,
+   "label": "medium"
+  }
+ ],
+ "audio": {
+  "voice_ratio": 0.947,
+  "music_present": false,
+  "music_notes": {
+   "value": "NOT MEASURED. Needs audio analysis.",
+   "tag": "inferred"
+  }
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "evidence": {
+  "reference_id": "ARS_D1IvmRjOTr8",
+  "channel": "AIRevolutionX",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=D1IvmRjOTr8",
+  "inspected": [
+   "ASR transcript lines 0-54.9 s (sensevoice-small-int8 (sherpa-onnx))",
+   "rea-video storyboard (viewed 2026-12-18)"
+  ],
+  "not_inspected": [
+   "frames between samples",
+   "audio by ear",
+   "small caption text"
+  ],
+  "tools": [
+   "ffmpeg contact sheet",
+   "PySceneDetect"
+  ]
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "start_s": 0,
+   "end_s": 55,
+   "duration_s": 55,
+   "type": "live",
+   "shows": "template: logo top, dark starfield background, footage window in middle third, cyan uppercase word caption under the window",
+   "purpose": "fixed branded frame",
+   "tag": "observed",
+   "equivalent_needed": "footage must be the maker press kit with licence, or our own screen recording"
+  }
+ ],
+ "coverage": {
+  "shots_inspected_by_frame": 1
+ }
+}
