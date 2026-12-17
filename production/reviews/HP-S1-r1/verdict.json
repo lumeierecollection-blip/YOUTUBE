@@ -1,0 +1,67 @@
+{
+ "video_id": "HP-S1",
+ "reference_id": "HPS_3wFAMwKi3O0",
+ "revision": 1,
+ "weighted_score": 76.6,
+ "verdict": "revise",
+ "reviewer_verdict_claimed": "revise",
+ "reasons": [
+  "score 76.6 below 85"
+ ],
+ "corrections_by_route": {
+  "visual_plan": [
+   {
+    "severity": "major",
+    "new_t_s": 5.5,
+    "correction": "Merge or drop about a third of the events so each frame carries one new thing about every 1.5-2 s. Keep at most one pill on screen except where two figures are compared."
+   },
+   {
+    "severity": "minor",
+    "new_t_s": 29.7,
+    "correction": "At 'cross Manitoba' dolly to the route with a thick bright line; consider a flat-colour punchline panel like the reference."
+   }
+  ],
+  "asset_sourcing": [
+   {
+    "severity": "major",
+    "new_t_s": 17.0,
+    "correction": "Lower the brightness boosts (1.9 and 2.4) and restore contrast with a darker grade. Cap the zoom where MODIS goes soft, or use a sharper source for the Angle close-up. Make the Minnesota fill a cleaner saturated colour or drop it."
+   }
+  ],
+  "audio": [
+   {
+    "severity": "major",
+    "new_t_s": null,
+    "correction": "Owner to decide the LUFS target. Trim narration to about 215-225 wpm (merge two clauses or allow 35 s). A human must listen before accept."
+   }
+  ],
+  "script": [
+   {
+    "severity": "minor",
+    "new_t_s": null,
+    "correction": "Cut 2020 from the speech (keep it in the pill) or drop 125 square miles, so the figures fit the 0-3 range."
+   }
+  ],
+  "assembly": [
+   {
+    "severity": "minor",
+    "new_t_s": 13.0,
+    "correction": "Move the river or bracket out of the caption band, or nudge the caption at that moment."
+   }
+  ],
+  "packaging": [
+   {
+    "severity": "minor",
+    "new_t_s": null,
+    "correction": "Optional small on-screen credit in the last second. Rebuild the thumbnail from a frame of the final mp4."
+   }
+  ],
+  "thumbnail": [
+   {
+    "severity": "minor",
+    "new_t_s": null,
+    "correction": "Use the 3.5 s zoom (Angle large, one pill) with the caption over clean terrain."
+   }
+  ]
+ }
+}
