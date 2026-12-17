@@ -1,0 +1,11 @@
+# HP-S2 evidence list
+
+| # | Claim | Source | Status |
+|---|---|---|---|
+| F1 | Point Roberts is reached from the rest of the US by land only through Canada, about 25 miles (40 km). Otherwise it is reached by boat or private plane. | Wikipedia, "Point Roberts, Washington", lead section (retrieved 2026-12-18): "reached from the rest of the United States by traveling 25 mi (40 km) through Canada, or without passing through Canada by boat or private airplane". | Secondary source. Geography is checkable on the map. |
+| F2 | It is a US town (Washington State) on the southernmost tip of the Tsawwassen peninsula, whose rest is Canadian. | Same article: "a pene-exclave of the US state of Washington on the southernmost tip of the Tsawwassen peninsula, south of Vancouver, British Columbia". Natural Earth admin-0 polygons show a separate USA polygon at the peninsula tip. | Secondary source plus map data. |
+| F3 | Water on three sides, Canada on the fourth. | Natural Earth admin-0 polygons: the USA polygon's only land boundary is the 49th parallel to the north. West is the Strait of Georgia, south is open water, east is Boundary Bay. | Map data (Natural Earth, public domain). |
+| F4 | In 1846 Britain and the US agreed to run the border along the 49th parallel to the sea. | Oregon Treaty (Treaty with Great Britain, in Regard to Limits Westward of the Rocky Mountains), 15 June 1846, Article I: "continued westward along the said forty-ninth parallel of north latitude to the middle of the channel which separates the continent from Vancouver's Island". Text: Avalon Project, Yale Law School, https://avalon.law.yale.edu/19th_century/br-1846.asp (retrieved 2026-12-18). | Primary text. |
+| F5 | The treaty made no exception for the peninsula; the line cut across it and left the tip American. | Article I has no exception for the Tsawwassen peninsula. The 49th parallel crosses the peninsula, and the part south of it is US territory (Natural Earth polygons). | Primary text plus map data. |
+
+Visuals: original map animation. Imagery is NASA EOSDIS GIBS, Landsat WELD true colour (NASA Earth science data, free to use with credit). Vectors are Natural Earth (public domain). The route line is illustrative and labelled as such. No people are shown.

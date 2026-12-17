@@ -1,0 +1,68 @@
+{
+ "proj_lat": 49.0,
+ "data_bbox": [-140, 40, -90, 60],
+ "countries": ["USA", "CAN"],
+ "highlights": {"pr": {"country": "USA", "within": [-123.2, 48.93, -122.96, 49.01]}},
+ "imagery": [
+  {"id": "continent", "bbox": [-134, 42, -96, 56], "w": 4200, "h": 1600},
+  {"id": "region", "bbox": [-126.5, 46.5, -119.5, 51.5], "w": 3600, "h": 2600, "feather": 80},
+  {"id": "detail", "bbox": [-123.35, 48.88, -122.6, 49.2], "w": 3200, "h": 1400, "feather": 110}
+ ],
+ "dim": 0.16,
+ "caption_y": 1400,
+ "scale_from": "zoom1",
+ "credit": {"from": "outro", "text": "IMAGERY: NASA EOSDIS GIBS (LANDSAT WELD) · MAP DATA: NATURAL EARTH · ROUTE ILLUSTRATIVE"},
+ "cams": [
+  {"at": "t0", "bbox": [-124.3, 48.55, -122.2, 49.45]},
+  {"at": "canada1", "bbox": [-124.6, 48.3, -121.8, 49.7]},
+  {"at": "zoom1", "bbox": [-123.17, 48.93, -122.95, 49.07]},
+  {"at": "fourth", "bbox": [-123.12, 48.96, -123.0, 49.03]},
+  {"at": "y1846", "bbox": [-127, 44.5, -104, 53.5]},
+  {"at": "sea", "bbox": [-124.4, 48.4, -122.0, 49.6]},
+  {"at": "back", "bbox": [-123.16, 48.94, -122.96, 49.06]},
+  {"at": "route", "bbox": [-123.16, 48.93, -122.68, 49.15]},
+  {"at": "outro", "bbox": [-125.5, 47.8, -121.0, 50.3]}
+ ],
+ "fills": [
+  {"id": "pr", "color": "#ffb020", "at": "town", "until": "end", "pulse": ["american", "route"]}
+ ],
+ "markers": [
+  {"lon": -123.06, "lat": 48.975, "at": "town", "until": "zoom1"},
+  {"lon": -123.07, "lat": 49.0025, "at": "drive", "until": "end", "kind": "x", "color": "#ff4d4d"},
+  {"lon": -122.756, "lat": 49.0025, "at": "twenty", "until": "end", "kind": "x", "color": "#ff4d4d"}
+ ],
+ "lines": [
+  {"id": "landborder", "parallel": {"lat": 49.0, "from": -123.095, "to": -123.035}, "color": "#ff4d4d", "width": 10, "at": "fourth", "until": "y1846", "dur": 0.7},
+  {"id": "p49", "parallel": {"lat": 49.0, "from": -104.0, "to": -123.25}, "color": "#ffd23f", "width": 9, "at": "par", "until": "back", "dur": 2.0, "label": "49° NORTH", "labelAt": 0.45, "ldy": -46},
+  {"id": "cutline", "parallel": {"lat": 49.0, "from": -123.13, "to": -122.99}, "color": "#ffd23f", "width": 10, "at": "cut", "until": "route", "dur": 0.6},
+  {"id": "route", "pts": [[-123.063, 48.99], [-123.068, 49.0025], [-123.066, 49.035], [-123.03, 49.06], [-122.94, 49.088], [-122.85, 49.1], [-122.79, 49.065], [-122.757, 49.0025], [-122.75, 48.99]],
+   "color": "#7fd6ff", "width": 9, "at": "drive", "until": "end", "dur": 2.6, "mover": true, "dash": true, "label": "ROUTE (ILLUSTRATIVE)", "labelAt": 0.6, "ldy": -48}
+ ],
+ "labels": [
+  {"text": "US TOWN", "lon": -123.06, "lat": 48.975, "dy": 70, "size": 40, "color": "#ffd9a0", "at": "town", "until": "zoom1"},
+  {"text": "PENINSULA", "lon": -123.07, "lat": 49.04, "dy": -40, "size": 36, "at": "peninsula1", "until": "zoom1"},
+  {"text": "CANADA", "lon": -122.75, "lat": 49.32, "size": 76, "color": "#d6e6ff", "at": "canada1", "until": "zoom1"},
+  {"text": "UNITED STATES", "lon": -122.4, "lat": 48.6, "size": 52, "color": "#d6e6ff", "at": "canada1", "until": "zoom1"},
+  {"text": "POINT ROBERTS, WA (US)", "lon": -123.06, "lat": 48.975, "size": 42, "color": "#ffd9a0", "at": "point", "until": "water"},
+  {"text": "TSAWWASSEN PENINSULA (CANADA)", "lon": -123.06, "lat": 49.045, "size": 36, "color": "#d6e6ff", "at": "tip", "until": "water"},
+  {"text": "STRAIT OF GEORGIA", "lon": -123.135, "lat": 48.99, "size": 34, "color": "#bfe6ff", "at": "water", "until": "fourth"},
+  {"text": "OPEN WATER", "lon": -123.06, "lat": 48.955, "size": 34, "color": "#bfe6ff", "at": "three", "until": "fourth"},
+  {"text": "BOUNDARY BAY", "lon": -122.985, "lat": 48.995, "size": 34, "color": "#bfe6ff", "at": "sides", "until": "fourth"},
+  {"text": "CANADA", "lon": -123.065, "lat": 49.018, "size": 44, "color": "#d6e6ff", "at": "fourth", "until": "y1846"},
+  {"text": "CANADA", "lon": -115, "lat": 51.5, "size": 64, "color": "#d6e6ff", "at": "y1846", "until": "sea"},
+  {"text": "UNITED STATES", "lon": -115, "lat": 46.5, "size": 52, "color": "#d6e6ff", "at": "y1846", "until": "sea"},
+  {"text": "VANCOUVER ISLAND", "lon": -124.6, "lat": 49.55, "size": 34, "color": "#d6e6ff", "at": "sea", "until": "back"},
+  {"text": "US", "lon": -123.06, "lat": 48.975, "size": 64, "color": "#ffd9a0", "at": "american", "until": "route"},
+  {"text": "CANADA", "lon": -123.065, "lat": 49.03, "size": 48, "color": "#d6e6ff", "at": "american", "until": "route"},
+  {"text": "BLAINE, WA (US MAINLAND)", "lon": -122.75, "lat": 48.99, "dy": 46, "size": 32, "color": "#ffd9a0", "at": "twenty", "until": "outro"},
+  {"text": "POINT ROBERTS", "lon": -123.06, "lat": 48.975, "dy": 60, "size": 40, "color": "#ffd9a0", "at": "outro", "until": "end"},
+  {"text": "VANCOUVER", "lon": -123.12, "lat": 49.28, "dy": -36, "size": 34, "color": "#ffffff", "at": "borders", "until": "end"},
+  {"text": "SEATTLE", "lon": -122.33, "lat": 47.61, "size": 34, "color": "#ffffff", "at": "borders", "until": "end"}
+ ],
+ "pills": [
+  {"text": "LAND BORDER", "at": "fourth", "until": "y1846"},
+  {"text": "OREGON TREATY, 1846", "at": "y1846", "until": "back"},
+  {"text": "NO EXCEPTION", "at": "exception", "until": "route"},
+  {"text": "~25 MILES THROUGH CANADA", "at": "twenty", "until": "outro"}
+ ]
+}

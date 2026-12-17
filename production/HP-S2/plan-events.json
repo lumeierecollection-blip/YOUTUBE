@@ -1,0 +1,28 @@
+{
+ "note": "A new visual about every 1.5-2.5 s, fired on spoken words.",
+ "events": [
+  {"name": "t0", "at_beat_start": "b1", "offset": 0.0},
+  {"name": "town", "beat": "b1", "word": "town", "sfx": "ping"},
+  {"name": "peninsula1", "beat": "b1", "word": "peninsula", "sfx": "tick"},
+  {"name": "canada1", "beat": "b1", "word": "Canada", "sfx": "whoosh"},
+  {"name": "zoom1", "at_beat_start": "b2", "offset": -0.1, "sfx": "whoosh"},
+  {"name": "point", "beat": "b2", "word": "Point", "sfx": "pop"},
+  {"name": "tip", "beat": "b2", "word": "tip", "sfx": "tick"},
+  {"name": "water", "at_beat_start": "b3", "offset": -0.05, "sfx": "tick"},
+  {"name": "three", "beat": "b3", "word": "three", "sfx": "tick"},
+  {"name": "sides", "beat": "b3", "word": "sides", "sfx": "tick"},
+  {"name": "fourth", "beat": "b3", "word": "fourth", "sfx": "pop"},
+  {"name": "y1846", "at_beat_start": "b4", "offset": -0.05, "sfx": "whoosh"},
+  {"name": "par", "beat": "b4", "word": "49th", "sfx": "whoosh"},
+  {"name": "sea", "beat": "b4", "word": "sea", "sfx": "ping"},
+  {"name": "back", "at_beat_start": "b5", "offset": -0.05, "sfx": "whoosh"},
+  {"name": "exception", "beat": "b5", "word": "exception", "sfx": "tick"},
+  {"name": "cut", "beat": "b5", "word": "cut", "sfx": "whoosh"},
+  {"name": "american", "beat": "b5", "word": "American", "sfx": "pop"},
+  {"name": "route", "at_beat_start": "b6", "offset": -0.05, "sfx": "whoosh"},
+  {"name": "drive", "beat": "b6", "word": "drive", "sfx": "tick"},
+  {"name": "twenty", "beat": "b6", "word": "twenty", "sfx": "pop"},
+  {"name": "outro", "at_beat_start": "b7", "offset": -0.05, "sfx": "whoosh"},
+  {"name": "borders", "beat": "b7", "word": "borders", "sfx": "ping"}
+ ]
+}
