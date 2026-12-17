@@ -11,6 +11,8 @@
  },
  "analysed_clip_s": 56.8,
  "analysed_scope": "full video",
+ "full_duration_s": 56,
+ "pyscenedetect_avg_shot_s_whole_video": 2.15,
  "resolution": "240x426",
  "measured": {
   "shots_rea_video": 25,
@@ -21,7 +23,7 @@
   "music_present": false,
   "sfx_candidates_per_min": 5.3,
   "rms_dbfs": -20.7,
-  "peak_dbfs": -0.0,
+  "peak_dbfs": 0.0,
   "asr_words": 167,
   "asr_wpm": 177,
   "first_speech_s": 0.1
