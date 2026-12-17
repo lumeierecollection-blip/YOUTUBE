@@ -26,9 +26,17 @@ Every shot in a Rival Lines video must be about the specific match or event the 
 
 ## Level 4 data: StatsBomb open data and 360 frames
 
-- StatsBomb open data includes event data for many competitions and 360 freeze-frame data for some, including the 2022 World Cup (all four of the 2022 matches in the batch: Argentina v Saudi Arabia, Germany v Japan, Japan v Spain, Netherlands v Argentina). I have not yet pulled the files in this session to confirm the match ids and the 360 coverage. That check is the first task of the build.
-- The tactic board for a given moment uses the freeze frame at the event (shot, goal, pass) so positions are real, not invented. Movement between events is interpolated and labelled as such.
-- Licence: the open data has a user agreement that requires attribution to StatsBomb. Read the current agreement before publishing and add the credit to each board. I did not verify the agreement text in this session.
+- Verified 2026-12-17 against `statsbomb/open-data` on GitHub: competition 43, season 106 (2022 World Cup) lists 64 matches. Event files and 360 files both return HTTP 200 for all four batch matches:
+
+| Match | StatsBomb match id |
+|---|---|
+| Argentina 1-2 Saudi Arabia (2022-11-22) | 3857300 |
+| Germany 1-2 Japan (2022-11-23) | 3857284 |
+| Japan 2-1 Spain (2022-12-01) | 3857255 |
+| Netherlands 2-2 Argentina (2022-12-09, quarter-final) | 3869321 |
+
+- The tactic board for a moment uses the 360 freeze frame at the event (shot, goal, pass), so positions are real, not invented. Movement between events is interpolated and labelled as such.
+- Licence: the README asks that anything published from the data states StatsBomb as the source and uses their logo from their media pack. The board carries that credit. The full user agreement (`LICENSE.pdf`) was not read in this session; read it before publishing.
 
 ## Provenance record per asset
 
