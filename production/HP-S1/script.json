@@ -5,7 +5,7 @@
  "reference_id": "HPS_3wFAMwKi3O0",
  "reference_role": "structure only: beat functions and order, hook type, pace, ending pattern. No wording, footage, map frame or caption cue is reused.",
  "subject": "The Northwest Angle of Minnesota",
- "title_draft": "Why is part of Minnesota only reachable through Canada?",
+ "title_draft": "Why Part of Minnesota Is Stuck Behind Canada",
  "voice": {
   "engine": "edge-tts (unofficial Microsoft endpoint, no key, disclosed)",
   "name": "en-US-AndrewNeural",
@@ -145,7 +145,7 @@
   }
  ],
  "new_script_check": {
-  "tool": "tools/blueprint/measure.py on ASR of the final mastered audio (faster-whisper base.en int8), run 50128508710; first-word time from assemble-report.json (word timing from the TTS engine)",
+  "tool": "tools/blueprint/measure.py on ASR of the final mastered audio (faster-whisper base.en int8), run 50160883615; first-word time from assemble-report.json (word timing from the TTS engine)",
   "reference_aggregate": "research/reference-library/hidden-past/shorts/FORMULA.md (4 references; 3wFAM is the structure reference)",
   "checks": [
    {
@@ -157,19 +157,19 @@
    {
     "measure": "hook type",
     "reference": "belief then contradiction",
-    "new": "belief then contradiction (b1: 'Most people think ... But one part ...')",
-    "match": true
+    "new": "concrete oddity then teased cause (b1: 'There is a piece of Minnesota you can only drive to through Canada. A bad map is why.'). Disclosed departure after review r0.",
+    "match": false
    },
    {
     "measure": "words per second of runtime",
     "reference": "3.07-3.83 (median 3.39)",
-    "new": "3.63 (115 words / 31.69 s)",
+    "new": "3.55 (120 words / 33.83 s)",
     "match": true
    },
    {
     "measure": "words per minute of speech",
     "reference": "198-234 (median 214)",
-    "new": "219.5",
+    "new": "214.3",
     "match": true
    },
    {
@@ -181,25 +181,25 @@
    {
     "measure": "last beat starts at share of runtime",
     "reference": "80-95 %",
-    "new": "92 % (29.19 / 31.69)",
+    "new": "93.7 % (31.70 / 33.83)",
     "match": true
    },
    {
     "measure": "duration, s",
     "reference": "42.8-59.9 (all over the 35 s cap)",
-    "new": "31.8",
+    "new": "33.9",
     "match": "intended departure: policy cap"
    },
    {
     "measure": "mean sentence length, words",
     "reference": "22.6 for 3wFAM (ASR-based, flagged unreliable in the formula)",
-    "new": "12.8 (reliable: our script is known text)",
+    "new": "12.0 (ASR measure.py; our script is known text)",
     "match": false
    },
    {
     "measure": "spoken numbers",
     "reference": "0-3",
-    "new": "6 by measure.py (years 1783, 1755, 1818, 2020; the figures 125 and 149; plus '49th')",
+    "new": "5 by measure.py (1783, 1818, 2020, 125, 149; the 1755 year is on screen only)",
     "match": false
    },
    {
@@ -215,7 +215,7 @@
     "match": true
    }
   ],
-  "differences": "Shorter sentences, more spoken numbers and a shorter sign-off than the reference. Sentence length and sign-off follow the 35 s cap; numbers are the evidence the topic needs.",
+  "differences": "Hook type departs from the reference (disclosed). Sentences are shorter, more numbers are spoken and the sign-off is shorter than in the reference; the first two follow the topic and the 35 s cap. The cut count is about one new on-screen event every 0.7 s (median), faster than the reference's about every 2 s.",
   "not_an_acceptance_score": true
  },
  "revision": 1,

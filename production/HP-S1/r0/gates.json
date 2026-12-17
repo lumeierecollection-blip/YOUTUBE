@@ -1,0 +1,79 @@
+{
+ "video": "work/film/film.mp4",
+ "format": "shorts",
+ "pass": true,
+ "critical_failures": [],
+ "gates": [
+  {
+   "gate": "duration",
+   "pass": true,
+   "value": 31.8,
+   "rule": "15.0..35.0 s",
+   "critical": true
+  },
+  {
+   "gate": "resolution",
+   "pass": true,
+   "value": "1080x1920",
+   "rule": "9:16, height >= 1920",
+   "critical": true
+  },
+  {
+   "gate": "frame_rate",
+   "pass": true,
+   "value": 30.0,
+   "rule": "24..60 fps",
+   "critical": true
+  },
+  {
+   "gate": "video_codec",
+   "pass": true,
+   "value": "h264",
+   "rule": "h264 or hevc",
+   "critical": true
+  },
+  {
+   "gate": "pixel_format",
+   "pass": true,
+   "value": "yuv420p",
+   "rule": "yuv420p (platform-safe)",
+   "critical": false
+  },
+  {
+   "gate": "loudness",
+   "pass": true,
+   "value": -14.0,
+   "rule": "-14.0 LUFS +/- 2.0",
+   "critical": true
+  },
+  {
+   "gate": "true_peak",
+   "pass": true,
+   "value": -1.4,
+   "rule": "<= -1.0 dBFS",
+   "critical": true
+  },
+  {
+   "gate": "silence_gap",
+   "pass": true,
+   "value": 0.0,
+   "rule": "no silent gap over 2 s",
+   "critical": false
+  },
+  {
+   "gate": "black_frames",
+   "pass": true,
+   "value": [],
+   "rule": "no black segment >= 0.5 s",
+   "critical": true
+  },
+  {
+   "gate": "frozen_frames",
+   "pass": true,
+   "value": [],
+   "rule": "no frozen segment >= 2.5 s",
+   "critical": true
+  }
+ ],
+ "note": "Technical gates only. They do not judge story, accuracy, rights or creative quality."
+}

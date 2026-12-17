@@ -106,3 +106,7 @@ See `packaging.json` and `thumbnail-blueprint.json`. In short: titles are 32 to 
 ## Not inspected
 
 Music and sound effects (audio not listened to); dissolves and in-shot changes beyond what 2 s frames show; camera speed and easing; per-word caption animation timing; click-through, retention and impression data (none available); the long video `HPL_WiRLNEl-4bk` (only a JSON record exists; it was not analysed in this pass).
+
+## Open owner decision: loudness (recorded 2026-12-17, not decided)
+
+Row 12 asks for one value to be picked and recorded. The four references measure -17.3 to -19.6 LUFS. The repo technical gate (`qc/technical_gates.py`, Shorts) requires -14 +/- 2 LUFS, so a video made at the reference level fails the gate. HP-S1 revision 1 is mastered at -14.0 LUFS so that it passes the gate, and this is a departure from the reference level. This is an owner decision: either the gate for this channel is changed to the reference range, or the departure is accepted. Until the owner decides, the producer does not choose a value here.

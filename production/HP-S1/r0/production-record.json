@@ -1,0 +1,57 @@
+{
+ "video_id": "HP-S1",
+ "channel": "hidden-past",
+ "format": "shorts",
+ "reference_id": "HPS_3wFAMwKi3O0",
+ "stages": [
+  {
+   "stage": "evidence",
+   "output": "production/HP-S1/evidence.md"
+  },
+  {
+   "stage": "script",
+   "output": "production/HP-S1/script.json"
+  },
+  {
+   "stage": "visual plan",
+   "output": "production/HP-S1/visual-plan.json"
+  },
+  {
+   "stage": "provenance",
+   "output": "production/HP-S1/provenance.json"
+  },
+  {
+   "stage": "assembly",
+   "tool": "tools/hp-assemble/assemble.py (glue: edge-tts timing, map page, film.html)"
+  },
+  {
+   "stage": "render",
+   "tool": "OpenFilm 0.5.7 film render on a GitHub runner"
+  },
+  {
+   "stage": "master",
+   "tool": "tools/rl-assemble/master.sh (loudnorm -14 LUFS)"
+  },
+  {
+   "stage": "technical gates",
+   "tool": "qc/technical_gates.py",
+   "output": "production/HP-S1/gates.json"
+  }
+ ],
+ "tools": [
+  "OpenFilm 0.5.7",
+  "edge-tts (unofficial endpoint, disclosed)",
+  "ffmpeg",
+  "Natural Earth 1:10m (public domain)",
+  "faster-whisper base.en (measurement only)"
+ ],
+ "workflow_run": {
+  "id": 50128508710,
+  "workflow": ".github/workflows/hp-s1.yml",
+  "earlier_failed_run": 50126675826
+ },
+ "provenance_records": "production/HP-S1/provenance.json",
+ "published": false,
+ "local_copy": "scratchpad bench/HP-S1/HP-S1.mp4 (not in Git)",
+ "acceptance": "not reviewed; independent review pending"
+}

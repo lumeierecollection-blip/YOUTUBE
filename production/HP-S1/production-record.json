@@ -17,6 +17,11 @@
    "output": "production/HP-S1/visual-plan.json"
   },
   {
+   "stage": "backdrop",
+   "tool": "tools/hp-assemble/prep_basemap.py (NASA GIBS Blue Marble and MODIS Terra, fetched on the runner)",
+   "output": "production/HP-S1/basemap-record.json"
+  },
+  {
    "stage": "provenance",
    "output": "production/HP-S1/provenance.json"
   },
@@ -36,6 +41,11 @@
    "stage": "technical gates",
    "tool": "qc/technical_gates.py",
    "output": "production/HP-S1/gates.json"
+  },
+  {
+   "stage": "packaging",
+   "tool": "tools/thumbnail/make_thumbnail.py",
+   "output": "production/HP-S1/packaging/"
   }
  ],
  "tools": [
@@ -43,15 +53,42 @@
   "edge-tts (unofficial endpoint, disclosed)",
   "ffmpeg",
   "Natural Earth 1:10m (public domain)",
-  "faster-whisper base.en (measurement only)"
+  "NASA EOSDIS GIBS WMS (Blue Marble Shaded Relief, MODIS Terra true colour; credit required)",
+  "numpy and Pillow (imagery and thumbnail composition)",
+  "faster-whisper base.en (measurement only)",
+  "tools/thumbnail/make_thumbnail.py"
  ],
  "workflow_run": {
-  "id": 50128508710,
+  "id": 50160883615,
   "workflow": ".github/workflows/hp-s1.yml",
-  "earlier_failed_run": 50126675826
+  "conclusion": "success",
+  "earlier_failed_run_r1": 50160439029,
+  "earlier_failed_run_r1_cause": "edge-tts ConnectionClosedBeforeAudio (transient); retry loop added in assemble.py",
+  "r0_run": 50128508710
  },
  "provenance_records": "production/HP-S1/provenance.json",
  "published": false,
  "local_copy": "scratchpad bench/HP-S1/HP-S1.mp4 (not in Git)",
- "acceptance": "not reviewed; independent review pending"
+ "acceptance": "not reviewed after revision 1; independent review r1 pending (producer self-check is not a score)",
+ "revision": 1,
+ "revision_history": [
+  {
+   "revision": 0,
+   "run": 50128508710,
+   "review": "production/reviews/HP-S1-r0/",
+   "verdict": "REVISE 58.7/100 (floors failed: hook 62, visual_sequence 42)",
+   "kept_in": "production/HP-S1/r0/"
+  },
+  {
+   "revision": 1,
+   "run": 50160883615,
+   "changes_by_route": {
+    "script": "concrete-oddity hook, reaction beat, 120 words",
+    "visual_plan/asset_sourcing": "NASA satellite imagery backdrop, 44 on-screen events, camera move on every beat",
+    "assembly": "no end card, captions inside the safe margin, caption cues of at most 2 words",
+    "audio": "AndrewNeural at +28%, generated sound effects and a quiet bed, loudness kept at -14 LUFS",
+    "packaging": "title, description, tags and a 1280x720 thumbnail"
+   }
+  }
+ ]
 }

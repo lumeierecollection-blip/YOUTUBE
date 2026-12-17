@@ -1,0 +1,53 @@
+{
+ "evidence": {
+  "reference_id": "HP-S1",
+  "channel": "hidden-past",
+  "format": "shorts",
+  "source_url": "",
+  "inspected": [
+   "ASR transcript lines 0-31.4 s (faster-whisper base.en int8 (on the final mastered audio))"
+  ],
+  "not_inspected": [
+   "Beat functions, formula and devices are not yet labelled. Fill after reading the transcript."
+  ],
+  "tools": [
+   "faster-whisper base.en int8 (on the final mastered audio)"
+  ]
+ },
+ "measured": {
+  "duration_s": 31.8,
+  "words": 115,
+  "words_per_minute": 219.5,
+  "sentences": 9,
+  "sentence_len_words": {
+   "mean": 12.78,
+   "median": 12,
+   "p90": 19.0,
+   "max": 19
+  },
+  "first_speech_s": 0.0,
+  "questions": 0,
+  "question_times_s": [],
+  "numbers_spoken": 6,
+  "quotes_marked": 0,
+  "pause_gaps_over_0_6s": 0,
+  "words_in_first_30s": 111,
+  "hook_text_first_sentence": "Most people think Minnesota is one connected state, but one part is reachable by road only through Canada.",
+  "asr_line_len_s": {
+   "mean": 3.93,
+   "max": 6.08
+  },
+  "sentence_stats_reliable": true
+ },
+ "formula": {},
+ "beats": [
+  {
+   "id": "b0",
+   "start_s": 0,
+   "end_s": 31.8,
+   "function": "other",
+   "summary": "UNLABELLED",
+   "tag": "inferred"
+  }
+ ]
+}

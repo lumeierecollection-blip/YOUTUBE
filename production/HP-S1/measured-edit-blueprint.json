@@ -15,15 +15,15 @@
   ]
  },
  "detector": "ffmpeg scene>0.30 on 320 px frames (light pass; misses gradual changes and page scrolls)",
- "duration_s": 31.8,
+ "duration_s": 33.9,
  "cut_times_s": [],
  "shot_length_s": {
-  "mean": 31.8,
-  "median": 31.8,
-  "p10": 31.8,
-  "p90": 31.8,
-  "min": 31.8,
-  "max": 31.8
+  "mean": 33.9,
+  "median": 33.9,
+  "p10": 33.9,
+  "p90": 33.9,
+  "min": 33.9,
+  "max": 33.9
  },
  "cuts_per_minute": 0.0,
  "first_cut_s": null,
@@ -35,12 +35,12 @@
   {
    "start_s": 0.0,
    "end_s": 10.0,
-   "mean_shot_s": 31.8,
+   "mean_shot_s": 33.9,
    "label": "slow"
   }
  ],
  "audio": {
-  "voice_ratio": 0.989,
+  "voice_ratio": 0.991,
   "music_present": false,
   "music_notes": {
    "value": "NOT MEASURED. Needs audio analysis.",

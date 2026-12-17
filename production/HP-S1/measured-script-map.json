@@ -5,37 +5,37 @@
   "format": "shorts",
   "source_url": "",
   "inspected": [
-   "ASR transcript lines 0-31.4 s (faster-whisper base.en int8 (on the final mastered audio))"
+   "ASR transcript lines 0-33.7 s (faster-whisper base.en int8 (on the final mastered audio, r1 run 50160883615))"
   ],
   "not_inspected": [
    "Beat functions, formula and devices are not yet labelled. Fill after reading the transcript."
   ],
   "tools": [
-   "faster-whisper base.en int8 (on the final mastered audio)"
+   "faster-whisper base.en int8 (on the final mastered audio, r1 run 50160883615)"
   ]
  },
  "measured": {
-  "duration_s": 31.8,
-  "words": 115,
-  "words_per_minute": 219.5,
-  "sentences": 9,
+  "duration_s": 33.9,
+  "words": 120,
+  "words_per_minute": 214.3,
+  "sentences": 10,
   "sentence_len_words": {
-   "mean": 12.78,
-   "median": 12,
+   "mean": 12.0,
+   "median": 12.0,
    "p90": 19.0,
    "max": 19
   },
   "first_speech_s": 0.0,
   "questions": 0,
   "question_times_s": [],
-  "numbers_spoken": 6,
+  "numbers_spoken": 5,
   "quotes_marked": 0,
   "pause_gaps_over_0_6s": 0,
-  "words_in_first_30s": 111,
-  "hook_text_first_sentence": "Most people think Minnesota is one connected state, but one part is reachable by road only through Canada.",
+  "words_in_first_30s": 110,
+  "hook_text_first_sentence": "There is a piece of Minnesota you can only drive to through Canada.",
   "asr_line_len_s": {
-   "mean": 3.93,
-   "max": 6.08
+   "mean": 4.2,
+   "max": 6.8
   },
   "sentence_stats_reliable": true
  },
@@ -44,7 +44,7 @@
   {
    "id": "b0",
    "start_s": 0,
-   "end_s": 31.8,
+   "end_s": 33.9,
    "function": "other",
    "summary": "UNLABELLED",
    "tag": "inferred"
