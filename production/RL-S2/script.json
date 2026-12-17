@@ -1,0 +1,26 @@
+{
+ "video_id": "RL-S2",
+ "channel": "rival-lines",
+ "format": "shorts",
+ "reference_id": "Rival Lines Shorts formula (3 Football Made Simple Shorts), research/reference-library/rival-lines/shorts/FORMULA.md; layout per FULLFRAME-PLAN.md",
+ "reference_role": "structure only: claim hook, board as the whole picture, phase change every 2.7-6 s, 3-6 beats, no question, 0-1 spoken numbers. Faces and third-party clips in the references are not reproduced.",
+ "subject": "Japan's winning goal against Spain, FIFA World Cup 2022 (StatsBomb open data match 3857255)",
+ "title_draft": "Japan's Winner Almost Went Out",
+ "voice": {"engine": "edge-tts (unofficial Microsoft endpoint, no key, disclosed)", "name": "en-GB-RyanNeural", "rate": "+24%"},
+ "music": {"chord": [[87.31, 1.0], [130.81, 0.6], [174.61, 0.45], [220.0, 0.25]], "note": "original generated F drone, far under the voice"},
+ "timing": {"within_beat_gap_s": 0.1, "between_beat_gap_s": 0.16, "tail_s": 0.8, "max_total_s": 35.0},
+ "architecture": {
+  "hook_type": "claim (formula: claim hook, no question)",
+  "beat_functions_in_order": ["hook", "context", "evidence", "reveal", "escalation", "payoff"],
+  "ending_pattern": "result line, no CTA",
+  "evidence_presentation": "every movement drawn from logged StatsBomb event coordinates; players from 360 freeze frames only"
+ },
+ "beats": [
+  {"id": "b1", "function": "hook", "sentences": ["Japan's winner against Spain came from a ball that almost went out."], "facts": ["F1", "F5"]},
+  {"id": "b2", "function": "context", "sentences": ["Spain led through Morata.", "Doan equalised early in the second half."], "facts": ["F2"]},
+  {"id": "b3", "function": "evidence", "sentences": ["Minutes later, Tanaka plays it to Doan, who carries it and slides it wide to Mitoma at the byline."], "facts": ["F3"]},
+  {"id": "b4", "function": "reveal", "sentences": ["The data puts his touch at the very end of the pitch, on the line itself."], "facts": ["F4"]},
+  {"id": "b5", "function": "escalation", "sentences": ["Spain had at least ten players in their own box.", "Mitoma cuts it back anyway, and Tanaka scores from about a yard out."], "facts": ["F6", "F7"]},
+  {"id": "b6", "function": "payoff", "sentences": ["No Spain player touched the ball.", "That goal won it for Japan."], "facts": ["F8", "F1"]}
+ ]
+}

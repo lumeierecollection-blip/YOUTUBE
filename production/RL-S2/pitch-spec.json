@@ -1,0 +1,35 @@
+{
+ "match_id": 3857255,
+ "competition_id": 43,
+ "season_id": 106,
+ "focus_team": "Japan",
+ "events": [2503, 2510],
+ "actions": [
+  {"at": "t0", "ev": 2506, "until": "almost"},
+  {"at": "tanaka", "ev": 2503, "until": "doan2"},
+  {"at": "carries", "ev": 2505, "until": "slides"},
+  {"at": "slides", "ev": 2506, "until": "byline"},
+  {"at": "cuts", "ev": 2508, "until": "tanaka2"},
+  {"at": "scores", "ev": 2510, "until": "yard"}
+ ],
+ "cams": [
+  {"at": "t0", "events": [2506], "pad": 5},
+  {"at": "ctx", "events": [2503, 2506, 2508], "pad": 8},
+  {"at": "tanaka", "events": [2503, 2505], "pad": 6},
+  {"at": "slides", "events": [2506], "pad": 5},
+  {"at": "line", "events": [2507], "pad": 3, "minWidth": 24},
+  {"at": "ten", "events": [2508], "pad": 4},
+  {"at": "scores", "events": [2510], "pad": 4, "minWidth": 26},
+  {"at": "nospain", "events": [2503, 2505, 2506, 2508, 2510], "pad": 6}
+ ],
+ "labels": {
+  "pills": [
+   {"text": "SPAIN 1-0 · MORATA 12'", "at": "ctx", "until": "doan1", "y": 270},
+   {"text": "1-1 · DOAN 48'", "at": "doan1", "until": "tanaka", "y": 270},
+   {"text": "LOGGED ON THE LINE: X = 120.0", "at": "itself", "until": "ten", "y": 270},
+   {"text": "10+ SPAIN PLAYERS IN THE BOX (IN VIEW)", "at": "ten", "until": "cuts", "y": 270},
+   {"text": "ALL JAPAN TOUCHES", "at": "nospain", "until": "won", "y": 270},
+   {"text": "JAPAN 2-1 SPAIN", "at": "won", "y": 270}
+  ]
+ }
+}
