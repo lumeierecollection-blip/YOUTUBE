@@ -1,0 +1,22 @@
+{
+ "video_id": "RL-S1-r1",
+ "format": "shorts",
+ "reviewer": "claude-supervisor-qc",
+ "producer": "rl-tactical-short pipeline, run 50101232069, commit d021c353",
+ "technical_gates_passed": true,
+ "criteria": {
+  "hook": {"score": 9, "evidence": "0-3 s: pitch with Mitoma on the byline, subtitle 'Japan's winner against Spain came down' appears. Arrow absent for the first 40 percent of the beat.", "deduction_reason": "Still a diagram with little motion in the first seconds."},
+  "story_structure": {"score": 12, "evidence": "Contact sheet frames 1-11: claim, start, ball wide, line, cutback, finish, now with a closing line.", "deduction_reason": "Beat 4 still reuses the beat-1 picture."},
+  "originality_of_treatment": {"score": 8, "evidence": "Original boards from StatsBomb data, no third-party footage.", "deduction_reason": "No distinctive channel treatment."},
+  "visual_relevance_to_story": {"score": 12, "evidence": "Frames show the actual move. Pre-action frames now show the trail before the arrow (frames 4-5).", "deduction_reason": "Pitch still fills about a third of the frame height, mostly empty space."},
+  "pacing_vs_playbook": {"score": 6, "evidence": "Each beat now has two pictures, with arrow reveal at 40 percent plus push (frames 1-3 vs 4-5). Run gates: no frozen segment.", "deduction_reason": "Motion is a cut and a slow push, not animated movement of players."},
+  "audio_voice_and_mix": {"score": 6, "evidence": "-14.0 LUFS (gates.json). Voice not auditioned.", "deduction_reason": "Reviewer cannot listen."},
+  "captions_legibility": {"score": 2, "evidence": "Burned subtitles now appear under the pitch (frames 1-9). Text is split mid-sentence without punctuation: 'Tanaka finishes expected goals 0.87 Six', 'seconds from first pass to goal That'.", "deduction_reason": "Cue grouping breaks sentences. Footer text clipped on both edges."},
+  "factual_accuracy_and_sourcing": {"score": 8, "evidence": "Facts from event data; the uncited VAR claim and the jargon x-coordinate line are gone.", "deduction_reason": "Not checked against match video."},
+  "channel_fit_and_brand": {"score": 3, "evidence": "Serious tone. No brand identity.", "deduction_reason": "No identity."},
+  "ending_and_loop": {"score": 3, "evidence": "Closing line 'That goal won it for Japan' added.", "deduction_reason": "No loop back to the opening."}
+ },
+ "critical_failures": [
+  {"id": "text_unreadable_or_clipped", "evidence": "Footer line 'StatsBomb event and 360 freeze-frame data. Only players in camera view are po...' is cut at both frame edges in every frame of the sheet (e.g. frames 1, 2, 5, 11). It carries the data attribution and the camera-view caveat."}
+ ]
+}
