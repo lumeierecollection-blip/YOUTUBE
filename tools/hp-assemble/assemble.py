@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""Assemble the HP-S1 Hidden Past Short: narration, captions, event times, film.html.
+Usage: assemble.py SCRIPT.json PLAN.json FILM_DIR
+Needs FILM_DIR/geo.js (from prep_geo.py). Writes FILM_DIR/{film.html,map.html,data.js,assets/voice.wav,assets/voice.vtt,assemble-report.json}.
+Narration: edge-tts (unofficial Microsoft endpoint, no key). Every drawn number comes from geo.js or from evidence.md; nothing is typed in the page except labels listed in map.html.
+Exit 2 when the total is over 35 s.
+"""
+import asyncio, json, pathlib, re, shutil, subprocess, sys, wave
+
+HERE = pathlib.Path(__file__).resolve().parent
+RATE_HZ = 24000
+
+
+def clean(w):
+    return re.sub(r"[^\w']", "", w).lower()
+
+
+async def synth(text, voice, rate, mp3):
+    import edge_tts
+    com = edge_tts.Communicate(text, voice, rate=rate, boundary="WordBoundary")
+    words = []
+    with open(mp3, "wb") as f:
+        async for ch in com.stream():
+            if ch["type"] == "audio":
+                f.write(ch["data"])
+            elif ch["type"] == "WordBoundary":
+                words.append((ch["text"], ch["offset"] / 1e7, (ch["offset"] + ch["duration"]) / 1e7))
+    return words
+
+
+def pcm(mp3):
+    return subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(mp3), "-f", "s16le", "-ac", "1", "-ar", str(RATE_HZ), "-"])
+
+
+def ts(x):
+    h, r = divmod(x, 3600); m, s = divmod(r, 60)
+    return f"{int(h):02d}:{int(m):02d}:{s:06.3f}"
+
+
+def main():
+    script = json.load(open(sys.argv[1], encoding="utf-8"))
+    plan = json.load(open(sys.argv[2], encoding="utf-8"))
+    fd = pathlib.Path(sys.argv[3])
+    (fd / "assets").mkdir(parents=True, exist_ok=True)
+    tmp = fd / "tts"
+    tmp.mkdir(exist_ok=True)
+    v = script["voice"]
+    tm = script["timing"]
+    PRE, POST = 0.03, 0.08
+    buf = bytearray()
+    t = 0.0
+    beats, words_abs = {}, []
+    sent_i = 0
+    for bi, b in enumerate(script["beats"]):
+        b_start = None
+        for si, sent in enumerate(b["sentences"]):
+            mp3 = tmp / f"s{sent_i}.mp3"
+            sent_i += 1
+            wb = asyncio.run(synth(sent, v["name"], v["rate"], mp3))
+            toks = sent.split()
+            aligned, k = [], 0
+            for text_b, a_, e_ in wb:
+                n = len(text_b.split())
+                for i in range(n):
+                    if k < len(toks):
+                        aligned.append((toks[k], a_ + (e_ - a_) * i / n, a_ + (e_ - a_) * (i + 1) / n))
+                        k += 1
+            if k != len(toks):
+                raise SystemExit(f"{b['id']}: {len(toks)} script tokens but boundaries cover {k}")
+            wb = aligned
+            raw = pcm(mp3)
+            a0 = max(0.0, wb[0][1] - PRE)
+            a1 = wb[-1][2] + POST
+            seg = raw[int(a0 * RATE_HZ) * 2:int(a1 * RATE_HZ) * 2]
+            lead = wb[0][1] - a0
+            buf += seg
+            if b_start is None:
+                b_start = t + lead
+            for tk, a, e in wb:
+                words_abs.append({"beat": b["id"], "si": si, "text": tk, "start": round(t + (a - a0), 3), "end": round(t + (e - a0), 3)})
+            t += len(seg) / 2 / RATE_HZ
+            last_end = words_abs[-1]["end"]
+            gap = tm["within_beat_gap_s"] if si + 1 < len(b["sentences"]) else (tm["between_beat_gap_s"] if bi + 1 < len(script["beats"]) else 0.0)
+            buf += b"\x00\x00" * int(gap * RATE_HZ)
+            t += gap
+        beats[b["id"]] = {"start": round(b_start, 3), "end": round(last_end, 3)}
+    speech_end = words_abs[-1]["end"]
+    tail = tm["tail_s"]
+    buf += b"\x00\x00" * int(tail * RATE_HZ)
+    duration = round(t + tail, 3)
+
+    wav = fd / "assets" / "voice.wav"
+    with wave.open(str(wav), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE_HZ); w.writeframes(bytes(buf))
+
+    cues, cur = [], []
+    for w_ in words_abs:
+        if cur and (len(cur) >= 3 or w_["beat"] != cur[0]["beat"] or w_["si"] != cur[0]["si"]):
+            cues.append(cur); cur = []
+        cur.append(w_)
+        if cur[-1]["text"][-1:] in ".,:;!?" or len(cur) >= 3:
+            cues.append(cur); cur = []
+    if cur:
+        cues.append(cur)
+    out = ["WEBVTT", ""]
+    for i, c in enumerate(cues):
+        end = c[-1]["end"] + 0.06
+        if i + 1 < len(cues):
+            end = min(end, cues[i + 1][0]["start"])
+        out += [f"{ts(c[0]['start'])} --> {ts(end)}", " ".join(x["text"] for x in c), ""]
+    (fd / "assets" / "voice.vtt").write_text("\n".join(out), encoding="utf-8")
+
+    events = {}
+    for ev in plan["events"]:
+        if "at_beat_start" in ev:
+            events[ev["name"]] = round(beats[ev["at_beat_start"]]["start"] + ev.get("offset", 0.0), 3)
+            continue
+        cand = [w_ for w_ in words_abs if w_["beat"] == ev["beat"] and clean(w_["text"]) == ev["word"].lower()]
+        if len(cand) < ev.get("nth", 1):
+            raise SystemExit(f"event {ev['name']}: word '{ev['word']}' not found in {ev['beat']}")
+        events[ev["name"]] = round(cand[ev.get("nth", 1) - 1]["start"] + ev.get("offset", 0.0), 3)
+
+    (fd / "data.js").write_text("window.TIMING=" + json.dumps({"duration": duration, "beats": beats, "events": events}) + ";\n", encoding="utf-8")
+    shutil.copy(HERE / "map.html", fd / "map.html")
+    html = (f'<!doctype html>\n<html>\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=1080, height=1920">\n</head>\n<body>\n'
+            f'<section>\n  <iframe src="map.html#t=0,{duration}" at="0"></iframe>\n</section>\n'
+            f'<section>\n  <audio src="assets/voice.wav" at="0"></audio>\n</section>\n</body>\n</html>\n')
+    (fd / "film.html").write_text(html, encoding="utf-8")
+
+    n_words = len(words_abs)
+    speech_s = sum(w_["end"] - w_["start"] for w_ in words_abs)
+    rep = {"voice": v, "tts": "edge-tts (unofficial Microsoft endpoint)", "total_s": duration, "within_35s": duration <= tm["max_total_s"],
+           "words": n_words, "words_per_s_of_runtime": round(n_words / duration, 2), "first_word_s": words_abs[0]["start"],
+           "last_word_end_s": speech_end, "beats": beats, "events": events, "cue_count": len(cues)}
+    (fd / "assemble-report.json").write_text(json.dumps(rep, indent=1), encoding="utf-8")
+    (fd / "words.json").write_text(json.dumps(words_abs, indent=1), encoding="utf-8")
+    shutil.rmtree(tmp, ignore_errors=True)
+    print(json.dumps({k: rep[k] for k in ("total_s", "within_35s", "words", "words_per_s_of_runtime", "first_word_s", "last_word_end_s")}))
+    if duration > tm["max_total_s"]:
+        sys.exit(2)
+
+
+if __name__ == "__main__":
+    main()
