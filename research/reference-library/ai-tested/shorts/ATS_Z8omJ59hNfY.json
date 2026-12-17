@@ -1,0 +1,68 @@
+{
+ "id": "ATS_Z8omJ59hNfY",
+ "channel": "ai-tested",
+ "format": "shorts",
+ "source": {
+  "url": "https://www.youtube.com/watch?v=Z8omJ59hNfY",
+  "title": "real eyes realize AI lies",
+  "channel": "Fireship",
+  "views_at_fetch": 3039907,
+  "duration_s": 43,
+  "upload_date": "20230123"
+ },
+ "analysed_clip_s": 43.009,
+ "resolution": "608x1080",
+ "fps": 29.97,
+ "measured": {
+  "shots_rea_video": 27,
+  "shots_pyscenedetect_whole_frame": 23,
+  "avg_shot_s": 1.59,
+  "first_cut_s": 4.07,
+  "voice_ratio": 0.835,
+  "music_present": false,
+  "rms_dbfs": -19.4,
+  "peak_dbfs": -1.4,
+  "asr_words": 165,
+  "asr_wpm": 231,
+  "first_speech_s": 0.07
+ },
+ "unreliable": {
+  "note": "pixel-statistics guess, no VLM; contradicted by contact-sheet checks",
+  "production_mix": [
+   {
+    "label": "code_render",
+    "label_zh": "code / template render",
+    "seconds": 15.95,
+    "ratio": 0.3708
+   },
+   {
+    "label": "ai_video",
+    "label_zh": "AI-generated video",
+    "seconds": 11.95,
+    "ratio": 0.2777,
+    "unconfirmed": 0.2777
+   },
+   {
+    "label": "static_hold",
+    "label_zh": "static hold",
+    "seconds": 8.38,
+    "ratio": 0.1947
+   },
+   {
+    "label": "cg_3d",
+    "label_zh": "3D render",
+    "seconds": 3.94,
+    "ratio": 0.0915
+   },
+   {
+    "label": "screen_capture",
+    "label_zh": "screen recording / screenshot",
+    "seconds": 2.8,
+    "ratio": 0.0652
+   }
+  ],
+  "caption_cue_count": 52
+ },
+ "tools": "rea-video decompose + asr, PySceneDetect detect-content",
+ "evidence_location": "private, not in Git (media and frames stay on the analysis machine)"
+}

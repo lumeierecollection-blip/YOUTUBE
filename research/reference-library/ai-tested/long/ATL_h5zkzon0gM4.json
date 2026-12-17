@@ -1,0 +1,69 @@
+{
+ "id": "ATL_h5zkzon0gM4",
+ "channel": "ai-tested",
+ "format": "long",
+ "source": {
+  "url": "https://www.youtube.com/watch?v=h5zkzon0gM4",
+  "title": "AI is reverse engineering everything",
+  "channel": "AI Search",
+  "views_at_fetch": 1110796,
+  "duration_s": 869,
+  "upload_date": "20261006"
+ },
+ "analysed_clip_s": 120.0,
+ "resolution": "1280x720",
+ "fps": 30.0,
+ "measured": {
+  "shots_rea_video": 36,
+  "shots_pyscenedetect_whole_frame": 29,
+  "avg_shot_s": 3.33,
+  "first_cut_s": 4.17,
+  "voice_ratio": 0.849,
+  "music_present": false,
+  "rms_dbfs": -20.6,
+  "peak_dbfs": -1.0,
+  "asr_words": 352,
+  "asr_wpm": 176,
+  "first_speech_s": 0.17
+ },
+ "unreliable": {
+  "note": "pixel-statistics guess, no VLM; contradicted by contact-sheet checks",
+  "production_mix": [
+   {
+    "label": "code_render",
+    "label_zh": "code / template render",
+    "seconds": 66.9,
+    "ratio": 0.5575
+   },
+   {
+    "label": "ai_video",
+    "label_zh": "AI-generated video",
+    "seconds": 25.76,
+    "ratio": 0.2147,
+    "unconfirmed": 0.2147
+   },
+   {
+    "label": "cg_3d",
+    "label_zh": "3D render",
+    "seconds": 16.1,
+    "ratio": 0.1342
+   },
+   {
+    "label": "live_action",
+    "label_zh": "live action",
+    "seconds": 10.97,
+    "ratio": 0.0914,
+    "unconfirmed": 0.0914
+   },
+   {
+    "label": "static_hold",
+    "label_zh": "static hold",
+    "seconds": 0.27,
+    "ratio": 0.0022
+   }
+  ],
+  "caption_cue_count": 428
+ },
+ "tools": "rea-video decompose + asr, PySceneDetect detect-content",
+ "evidence_location": "private, not in Git (media and frames stay on the analysis machine)"
+}

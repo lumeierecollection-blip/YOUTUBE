@@ -1,0 +1,55 @@
+{
+ "id": "RLS_fkqZyyo0HgM",
+ "channel": "rival-lines",
+ "format": "shorts",
+ "source": {
+  "url": "https://www.youtube.com/watch?v=fkqZyyo0HgM",
+  "title": "Why Cruyff Hated the 4-2-3-1",
+  "channel": "Football Made Simple",
+  "views_at_fetch": 885817,
+  "duration_s": 27,
+  "upload_date": "20241026"
+ },
+ "analysed_clip_s": 27.16,
+ "resolution": "360x640",
+ "fps": 29.97,
+ "measured": {
+  "shots_rea_video": 5,
+  "shots_pyscenedetect_whole_frame": 8,
+  "avg_shot_s": 5.43,
+  "first_cut_s": 6.51,
+  "voice_ratio": 0.678,
+  "music_present": false,
+  "rms_dbfs": -23.9,
+  "peak_dbfs": -3.6,
+  "asr_words": 33,
+  "asr_wpm": 75,
+  "first_speech_s": 0.13
+ },
+ "unreliable": {
+  "note": "pixel-statistics guess, no VLM; contradicted by contact-sheet checks",
+  "production_mix": [
+   {
+    "label": "code_render",
+    "label_zh": "code / template render",
+    "seconds": 20.25,
+    "ratio": 0.7457
+   },
+   {
+    "label": "still_motion",
+    "label_zh": "still image + pan/zoom",
+    "seconds": 6.51,
+    "ratio": 0.2395
+   },
+   {
+    "label": "static_hold",
+    "label_zh": "static hold",
+    "seconds": 0.4,
+    "ratio": 0.0147
+   }
+  ],
+  "caption_cue_count": 159
+ },
+ "tools": "rea-video decompose + asr, PySceneDetect detect-content",
+ "evidence_location": "private, not in Git (media and frames stay on the analysis machine)"
+}

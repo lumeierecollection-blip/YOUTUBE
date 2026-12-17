@@ -1,0 +1,56 @@
+{
+ "id": "RLS_KXo6Q1V9zoI",
+ "channel": "rival-lines",
+ "format": "shorts",
+ "source": {
+  "url": "https://www.youtube.com/watch?v=KXo6Q1V9zoI",
+  "title": "How Cruyff Fixed Guardiola",
+  "channel": "Football Made Simple",
+  "views_at_fetch": 660360,
+  "duration_s": 42,
+  "upload_date": "20241001"
+ },
+ "analysed_clip_s": 42.033,
+ "resolution": "360x640",
+ "fps": 30.0,
+ "measured": {
+  "shots_rea_video": 5,
+  "shots_pyscenedetect_whole_frame": 7,
+  "avg_shot_s": 8.41,
+  "first_cut_s": 9.83,
+  "voice_ratio": 0.308,
+  "music_present": false,
+  "rms_dbfs": -26.0,
+  "peak_dbfs": -3.3,
+  "asr_words": 143,
+  "asr_wpm": 208,
+  "first_speech_s": 0.29
+ },
+ "unreliable": {
+  "note": "pixel-statistics guess, no VLM; contradicted by contact-sheet checks",
+  "production_mix": [
+   {
+    "label": "code_render",
+    "label_zh": "code / template render",
+    "seconds": 26.0,
+    "ratio": 0.6186
+   },
+   {
+    "label": "ai_video",
+    "label_zh": "AI-generated video",
+    "seconds": 15.63,
+    "ratio": 0.3719,
+    "unconfirmed": 0.3719
+   },
+   {
+    "label": "static_hold",
+    "label_zh": "static hold",
+    "seconds": 0.4,
+    "ratio": 0.0095
+   }
+  ],
+  "caption_cue_count": 121
+ },
+ "tools": "rea-video decompose + asr, PySceneDetect detect-content",
+ "evidence_location": "private, not in Git (media and frames stay on the analysis machine)"
+}

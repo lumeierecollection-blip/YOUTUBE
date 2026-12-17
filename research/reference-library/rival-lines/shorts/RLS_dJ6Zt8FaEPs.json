@@ -1,0 +1,50 @@
+{
+ "id": "RLS_dJ6Zt8FaEPs",
+ "channel": "rival-lines",
+ "format": "shorts",
+ "source": {
+  "url": "https://www.youtube.com/watch?v=dJ6Zt8FaEPs",
+  "title": "Guardiola's Fullback Evolution",
+  "channel": "Football Made Simple",
+  "views_at_fetch": 1750552,
+  "duration_s": 60,
+  "upload_date": "20240813"
+ },
+ "analysed_clip_s": 59.993,
+ "resolution": "360x640",
+ "fps": 29.97,
+ "measured": {
+  "shots_rea_video": 6,
+  "shots_pyscenedetect_whole_frame": 4,
+  "avg_shot_s": 10.0,
+  "first_cut_s": 2.37,
+  "voice_ratio": 0.707,
+  "music_present": false,
+  "rms_dbfs": -24.6,
+  "peak_dbfs": -5.7,
+  "asr_words": 270,
+  "asr_wpm": 270,
+  "first_speech_s": 0.1
+ },
+ "unreliable": {
+  "note": "pixel-statistics guess, no VLM; contradicted by contact-sheet checks",
+  "production_mix": [
+   {
+    "label": "code_render",
+    "label_zh": "code / template render",
+    "seconds": 57.46,
+    "ratio": 0.9577
+   },
+   {
+    "label": "ai_video",
+    "label_zh": "AI-generated video",
+    "seconds": 2.54,
+    "ratio": 0.0423,
+    "unconfirmed": 0.0423
+   }
+  ],
+  "caption_cue_count": 147
+ },
+ "tools": "rea-video decompose + asr, PySceneDetect detect-content",
+ "evidence_location": "private, not in Git (media and frames stay on the analysis machine)"
+}
