@@ -1,0 +1,75 @@
+name: reference-analysis-windowed
+
+# Resumable, windowed analysis of ONE long video on a runner (tools/reference-analysis/windowed.sh).
+# YouTube blocks downloads from runners (see runner-yt-probe), so real references need a direct media_url the owner
+# is entitled to supply. With no media_url this runs a 25-minute synthetic clip to measure memory, time and resume.
+# It uploads analysis files only, never media.
+
+on:
+  workflow_dispatch:
+    inputs:
+      media_url:
+        description: "Direct URL to one media file you have the right to analyse. Empty runs the synthetic clip."
+        required: false
+        default: ""
+      window_s:
+        description: "Window length in seconds"
+        required: false
+        default: "240"
+  push:
+    branches: [rebuild/reference-first]
+    paths:
+      - ".github/workflows/reference-analysis-windowed.yml"
+      - "tools/reference-analysis/windowed.sh"
+
+permissions:
+  contents: read
+
+jobs:
+  windowed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/reference-analysis
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install toolchain
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install "git+https://github.com/JuneYaooo/rea-video@5a36ddadd7e6eb91f6031775dc02a00ab88f5500" sherpa-onnx "scenedetect[opencv-headless]"
+          nproc; free -m; df -h / | tail -1
+      - name: Get media
+        env:
+          MEDIA_URL: ${{ inputs.media_url }}
+        run: |
+          mkdir -p work
+          if [ -n "$MEDIA_URL" ]; then
+            curl -fL --max-time 1800 -o work/input.mp4 "$MEDIA_URL"
+          else
+            ffmpeg -loglevel error -f lavfi -i "testsrc2=size=854x480:rate=24:duration=1500" \
+              -f lavfi -i "sine=frequency=220:duration=1500" -c:v libx264 -preset veryfast -pix_fmt yuv420p -c:a aac -shortest work/input.mp4
+          fi
+          ls -l work/input.mp4
+      - name: Pass 1, stop after 2 windows (simulates a killed run)
+        run: |
+          /usr/bin/time -v tools/reference-analysis/windowed.sh work/input.mp4 work/out "${{ inputs.window_s || '240' }}" 2 2> work/time1.txt | tail -5
+          grep -E "Maximum resident|Elapsed" work/time1.txt
+      - name: Pass 2, resume and finish
+        run: |
+          /usr/bin/time -v tools/reference-analysis/windowed.sh work/input.mp4 work/out "${{ inputs.window_s || '240' }}" 2> work/time2.txt | tail -8
+          grep -E "Maximum resident|Elapsed" work/time2.txt
+          free -m; ls work/out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windowed-analysis
+          path: |
+            work/out/**/*.json
+            work/out/**/*.md
+            work/out/**/*.csv
+            work/out/**/*.log
+            work/out/sheet.jpg
+            work/time*.txt
+          retention-days: 14
