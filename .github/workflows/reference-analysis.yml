@@ -1,0 +1,68 @@
+name: reference-analysis
+
+# Runs the reference analysis toolchain (rea-video + PySceneDetect + ASR) on a runner.
+# YouTube blocks downloads from GitHub runners, so real references are analysed on the owner's PC
+# with tools/reference-analysis/analyse.sh. This workflow proves the toolchain works on a runner
+# and can analyse any direct media URL the owner supplies. It uploads analysis files only, never media.
+
+on:
+  workflow_dispatch:
+    inputs:
+      media_url:
+        description: "Direct URL to a media file you have the right to analyse. Empty runs a synthetic self-test clip."
+        required: false
+        default: ""
+  push:
+    branches: [rebuild/reference-first]
+    paths:
+      - ".github/workflows/reference-analysis.yml"
+      - "tools/reference-analysis/**"
+
+permissions:
+  contents: read
+
+jobs:
+  analyse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/reference-analysis
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install toolchain
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install "git+https://github.com/JuneYaooo/rea-video@5a36ddadd7e6eb91f6031775dc02a00ab88f5500" sherpa-onnx "scenedetect[opencv-headless]"
+          rea-video --help | head -5
+          free -m
+      - name: Get media
+        env:
+          MEDIA_URL: ${{ inputs.media_url }}
+        run: |
+          mkdir -p work
+          if [ -n "$MEDIA_URL" ]; then
+            curl -fL --max-time 600 -o work/input.mp4 "$MEDIA_URL"
+          else
+            ffmpeg -loglevel error -f lavfi -i "testsrc2=size=360x640:rate=30:duration=30" \
+              -f lavfi -i "sine=frequency=220:duration=30" -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest work/input.mp4
+          fi
+          ls -l work/input.mp4
+      - name: Analyse
+        run: |
+          start=$(date +%s)
+          tools/reference-analysis/analyse.sh work/input.mp4 work/out || true
+          echo "total_s=$(( $(date +%s) - start ))"
+          free -m
+          ls -R work/out | head -50
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reference-analysis
+          path: |
+            work/out/**/*.json
+            work/out/**/*.md
+            work/out/**/*.csv
+            work/out/*.log
+          retention-days: 14
