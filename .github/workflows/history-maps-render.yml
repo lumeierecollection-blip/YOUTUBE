@@ -14,7 +14,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        style: [geohistory-map-chronicle, eastory-frontline-map, rise-fall-map-essay, battle-map-tactics, ancient-civ-mapboard, empire-territory-timelapse, spotlight-map-flyover, empire-rank-timeline]
+        include:
+          - { style: geohistory-map-chronicle, palette: "1" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,11 +23,11 @@ jobs:
       - run: for t in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && break; sleep 15; done
       - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
       - name: render ${{ matrix.style }}
-        env: { STYLE: "${{ matrix.style }}" }
+        env: { STYLE: "${{ matrix.style }}", PALETTE: "${{ matrix.palette }}" }
         run: |
           mkdir -p /tmp/out
           bash reverse-engineering/history-maps/render-style.sh > /tmp/out/log.txt 2>&1 || echo "SCRIPT EXIT $?" >> /tmp/out/log.txt
           tail -60 /tmp/out/log.txt
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "hm-${{ matrix.style }}", path: /tmp/out }
+        with: { name: "hm-${{ matrix.style }}${{ matrix.palette && '-realmap' || '' }}", path: /tmp/out }
