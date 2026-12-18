@@ -133,7 +133,7 @@ const shots = [
   (s) => {
     text("WESLEY SNIPES", W() / 2, st.safe.top + 70, 84, { family: SERIF, weight: 700, letterSpacing: 5, alpha: ease(s, 0.1, 0.9) });
     text("SENTENCED  ·  APRIL 2008", W() / 2, st.safe.top + 150, 26, { family: MONO, color: PAL.dim, letterSpacing: 4, alpha: ease(s, 0.5, 1.2) });
-    portrait(W() / 2 + 150, 1000, 800, ease(s, 0.1, 1.0), 0.015);
+    portrait(W() / 2 + 150, 1010, 690, ease(s, 0.1, 1.0), 0.015);
     doc(W() / 2, PHOTO ? 800 : 420, 980, { head: "EXCERPT · US DEPT OF JUSTICE RELEASE, REPUBLISHED BY BLAST MAGAZINE", body: "U.S. District Judge Wm. Terrell Hodges sentenced Wesley Trent Snipes to [[three years imprisonment]] Thursday for charges of [[failing to file income tax returns.]]", size: PHOTO ? 44 : 52, p: ease(s, 0.5, 1.2), hp: ease(s, 1.8, 3.4), rot: -0.012 });
     stamp("CONFIRMED", W() - 300, PHOTO ? 1150 : 1140, ease(s, 3.4, 3.9), PAL.green, 56);
     foot("Source: US Department of Justice release, republished (blastmagazine.com)", s, 0.5, 5); creditLine(s, 0.5, 5);
@@ -153,8 +153,8 @@ const shots = [
     };
     node(y1, ease(s, 0.2, 0.7), "1 FEBRUARY 2008", "JURY VERDICT: GUILTY", "failure-to-file charges", PAL.red);
     node(y2, ease(s, 2.0, 2.6), "APRIL 2008", "SENTENCED: THREE YEARS", "US District Judge Wm. Terrell Hodges", PAL.paper);
-    portrait(870, 650, 380, ease(s, 0.2, 0.8), 0.03);
-    stamp("CONVICTED", W() - 250, 600, ease(s, 1.0, 1.5), PAL.red, 52);
+    portrait(880, 745, 280, ease(s, 0.2, 0.8), 0.03);
+    stamp("CONVICTED", 470, 590, ease(s, 1.0, 1.5), PAL.red, 52);
     doc(W() / 2, 960, 980, { head: "EXCERPT · US DEPT OF JUSTICE RELEASE, REPUBLISHED", body: "Snipes was [[found guilty by a jury]] on February 1.", size: 52, p: ease(s, 2.4, 3.1), hp: ease(s, 3.1, 4.0), rot: 0.01 });
     foot("Year taken from the release date, 25 Apr 2008", s, 0.5, 4.5); creditLine(s, 0.5, 4.5);
   },
@@ -179,7 +179,7 @@ const shots = [
   (s) => {
     text("ALLEGED, NOT FOUND BY THE JURY", W() / 2, st.safe.top + 40, 28, { family: MONO, color: PAL.amber, letterSpacing: 4, weight: 700, alpha: ease(s, 0, 0.7) });
     const big = (v, sub, y, p) => { g.save(); g.globalAlpha = p; text(v, W() / 2, y, 112, { family: SERIF, weight: 700, color: "#F0C060", letterSpacing: 1 }); text(sub, W() / 2, y + 78, 30, { color: PAL.dim, letterSpacing: 2, family: MONO, size: 26 }); g.restore(); };
-    big("AT LEAST $13.8M", "EARNED IN THE YEARS IN QUESTION", 400, ease(s, 0.15, 0.8));
+    big("AT LEAST $13.8M", "EARNED IN THE YEARS IN QUESTION", 400, ease(s, 0, 0.4));
     big("$2.7M", "BACK TAXES OWED, AS ALLEGED", 680, ease(s, 1.8, 2.5));
     doc(W() / 2, 860, 980, { head: "EXCERPT  ·  CBS NEWS  ·  25 APR 2008", body: "The government [[alleged]] Snipes made [[at least $13.8 million]] for the years in question and owed [[$2.7 million in back taxes.]]", size: 42, p: ease(s, 2.8, 3.5), hp: ease(s, 3.5, 4.6), rot: 0.01, edge: "dashed", edgeColor: PAL.amber });
     stamp("ALLEGATION", 760, 830, ease(s, 4.2, 4.7), PAL.amber, 48, 0.12);
@@ -193,7 +193,7 @@ const shots = [
     g.save(); g.globalAlpha = p;
     g.fillStyle = withAlpha(PAL.paper, 0.1); g.beginPath(); g.roundRect(50, y, 980, 400, 8); g.fill(); g.fillStyle = PAL.green; g.fillRect(50, y, 10, 400);
     text("COURT ORDERED", 100, y + 52, 28, { align: "left", family: MONO, color: PAL.dim, letterSpacing: 4 });
-    text("THREE YEARS", 100, y + 150, 100, { align: "left", family: SERIF, weight: 700, maxWidth: 800 });
+    text("THREE YEARS", 100, y + 150, 84, { align: "left", family: SERIF, weight: 700, maxWidth: 800 });
     for (let i = 0; i < 3; i++) {
       const bp = ease(s, 3.0 + i * 0.5, 3.5 + i * 0.5);
       g.fillStyle = withAlpha(PAL.paper, 0.12); g.fillRect(100 + i * 300, y + 250, 280, 30);
@@ -201,7 +201,7 @@ const shots = [
       text("YEAR " + (i + 1), 100 + i * 300, y + 320, 26, { align: "left", family: MONO, color: PAL.dim, maxWidth: 240 });
     }
     g.restore();
-    portrait(890, y + 236, 210, ease(s, 2.2, 2.8), -0.03);
+    portrait(925, y + 236, 200, ease(s, 2.2, 2.8), -0.03);
     stamp("CONFIRMED", 850, y + 205, ease(s, 3.9, 4.4), PAL.green, 38);
     foot("Sentence: US Department of Justice release. Sought: CBS News.", s, 0.5, 5.5); creditLine(s, 0.5, 5.5);
   },
