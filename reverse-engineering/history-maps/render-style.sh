@@ -9,7 +9,7 @@ s="$STYLE"
 cp styles/$s/STYLE.md $O/STYLE.md; cp styles/$s/style.json $O/style.json
 if [ -n "$PALETTE" ]; then
   mkdir -p /tmp/repo-cfg; cp -r "$GITHUB_WORKSPACE/config" /tmp/repo-cfg/ 2>/dev/null
-  node "$GITHUB_WORKSPACE/reverse-engineering/history-maps/patch-palette.mjs" $s styles/$s/demo/index.html 2>&1 | tee $O/palette.txt
+  node "$GITHUB_WORKSPACE/reverse-engineering/history-maps/patch-palette.mjs" $s styles/$s/demo/index.html > $O/palette.txt 2>&1 || { echo "PALETTE PATCH FAILED"; cat $O/palette.txt; exit 3; }
   OUTSUF="-realmap"
 fi
 for a in 16:9 9:16; do

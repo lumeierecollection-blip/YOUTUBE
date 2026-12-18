@@ -8,7 +8,7 @@ const m = s.match(/const C = \{[\s\S]*?\};/);
 if (!m) { console.error("const C block not found"); process.exit(1); }
 let block = m[0];
 for (const [k, v] of Object.entries(pal.const_C)) {
-  const re = new RegExp(`(\b${k}:\s*")#[0-9A-Fa-f]{6}(")`);
+  const re = new RegExp("(\\b" + k + ':\\s*")#[0-9A-Fa-f]{6}(")');
   if (!re.test(block)) { console.error("key not in C: " + k); process.exit(1); }
   block = block.replace(re, `$1${v}$2`); n++;
 }
