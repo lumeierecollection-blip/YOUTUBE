@@ -52,3 +52,16 @@ A search hit with the same name is **not** proof it is the project you discussed
 - 27 video-scanner: no video-analysis repo found. UNVERIFIED.
 - 28 claude-skill-video-breakdown: no result. UNVERIFIED.
 - 39 inaVAMOS: `ina-foss/inaVAMOS` (licence "other"): voice and music segmenter. Exact name; licence not read.
+
+## Status update 2026-12-18 (after the first real tests)
+
+Only the last label counts. Nothing below is INTEGRATED AND VERIFIED yet.
+
+| Repo | Label | Evidence | Gap |
+|---|---|---|---|
+| JuneYaooo/rea-video (Apache-2.0, commit f3069512, 2026-12-17) | INSTALLED, TESTED ON A REAL VIDEO, NOT INTEGRATED | pip install -e in a venv; `rea-video decompose` on the posted Hidden Past Short 5ygk42Oso1U.mp4 with `--no-vlm --no-asr --no-stems --no-speakers --no-ocr` finished in 52 s and wrote report.html, VIDEO.md, breakdown.json, a storyboard, 13 SFX candidate clips and motion events. It found 1 shot (a continuous camera), which matches the baseline measurement. | No paid API is needed for this mode. The VLM mode (shot-type judgement) needs a video-capable model endpoint and key; not tested. No workflow calls it. It analyses references; it does not render. |
+| mrdoob/three.js 0.185.1 via @remotion/three 4.0.507 | INTEGRATED, NOT YET VERIFIED IN THIS MISSION | Already a dependency of `src/skills/remotion-render` and imported by `channels/lf2/rival.jsx`, `space.jsx`, `fx-toon3d.jsx`, `red-space-facts/three-kit.jsx`. | No frame rendered from it during this mission. The software-GL cost on CI is known from explainer-video (10 min for 24 s). |
+| maplibre-gl 5.x, @turf/turf, d3-geo, topojson-client | INTEGRATED, VERIFIED ONLY BY THE ACCEPTED Hidden Past RENDERS | They drive `lf2/geomap.jsx`, which produced the accepted baseline renders (see baselines/HIDDEN-PAST-BASELINE.md). | These are not the repos on the mandate list; they are what the baseline already uses. |
+| GSAP | RESEARCHED, NOT INSTALLED | Not in `package.json`. Licence terms not yet read. | Needs a test of frame-driven timelines inside Remotion. |
+
+Last Clause round 3 (run 50290464374) timed out: it rendered 840 of 1039 frames, then made no progress until the 55-minute step limit. Cause not found. The clips run 50292774480 was still running when this was written.
