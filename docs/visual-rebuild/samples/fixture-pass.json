@@ -1,0 +1,21 @@
+{
+  "channel": "hidden-past",
+  "_note": "TEST FIXTURE for gate-scene-spec.mjs. Narration and URLs are placeholders, not research. Never render or publish.",
+  "scenes": [
+    { "id": "s1", "narration": "FIXTURE line one.", "duration_s": 4, "objective": "Show where the place is on a map", "mechanism": "locate",
+      "assets": [{ "id": "map1", "kind": "map", "source": "generated:remotion-map", "rights": "generated" }],
+      "camera": { "move": "zoom-to-region", "target": "map1", "scale_delta": 2.4 },
+      "motion": [{ "target": "map1", "action": "route-draw", "start_s": 0.5, "end_s": 3 }],
+      "transition": "push", "sfx": [{ "file": "whoosh.wav", "at_s": 0.1, "reason": "camera move" }], "render": { "width": 1920, "height": 1080, "fps": 30 } },
+    { "id": "s2", "narration": "FIXTURE line two.", "duration_s": 4, "objective": "Show the document line that proves the claim", "mechanism": "evidence",
+      "assets": [{ "id": "doc1", "kind": "document", "source": "https://example.org/fixture-doc.pdf", "rights": "public-domain" }],
+      "camera": { "move": "push-in", "target": "doc1", "scale_delta": 1.3 },
+      "motion": [{ "target": "doc1", "action": "highlight-sweep", "start_s": 1, "end_s": 2.5 }],
+      "transition": "cut", "sfx": [{ "file": "marker.wav", "at_s": 1, "reason": "highlight starts" }], "render": { "width": 1920, "height": 1080, "fps": 30 } },
+    { "id": "s3", "narration": "FIXTURE line three.", "duration_s": 3, "objective": "Show the archival photo of the subject still", "mechanism": "witness",
+      "assets": [{ "id": "ph1", "kind": "photo", "subject": "Fixture Person", "source": "https://example.org/fixture-photo.jpg", "rights": "public-domain", "verified": true }],
+      "camera": { "move": "none" },
+      "motion": [{ "target": "ph1", "action": "reveal", "start_s": 0, "end_s": 1 }],
+      "transition": "dissolve", "sfx": [], "render": { "width": 1920, "height": 1080, "fps": 30 } }
+  ]
+}

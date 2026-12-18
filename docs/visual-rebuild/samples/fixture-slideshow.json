@@ -1,0 +1,15 @@
+{
+  "channel": "hidden-past",
+  "_note": "TEST FIXTURE: a deliberate slideshow. The gate must reject it.",
+  "scenes": [
+    { "id": "a1", "narration": "FIXTURE.", "duration_s": 6, "objective": "Show a title only", "mechanism": "statement",
+      "assets": [{ "id": "t", "kind": "text", "source": "generated:text", "rights": "generated" }],
+      "camera": { "move": "none" }, "motion": [], "transition": "cut", "sfx": [], "render": { "width": 1920, "height": 1080, "fps": 30 } },
+    { "id": "a2", "narration": "FIXTURE.", "duration_s": 6, "objective": "Show a named person photo", "mechanism": "witness",
+      "assets": [{ "id": "p", "kind": "photo", "subject": "Fixture Person", "source": "https://example.org/p.jpg", "rights": "public-domain" }],
+      "camera": { "move": "push-in", "target": "p" }, "motion": [], "transition": "cut", "sfx": [{ "file": "x.wav", "at_s": 9, "reason": "late" }], "render": { "width": 1920, "height": 1080, "fps": 30 } },
+    { "id": "a3", "narration": "FIXTURE.", "duration_s": 6, "objective": "Show a stock image of nothing", "mechanism": "witness",
+      "assets": [{ "id": "q", "kind": "photo", "source": "pixabay", "rights": "public-domain" }],
+      "camera": { "move": "none" }, "motion": [], "transition": "cut", "sfx": [], "render": { "width": 1920, "height": 1080, "fps": 30 } }
+  ]
+}
