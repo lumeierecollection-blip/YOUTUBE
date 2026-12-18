@@ -1,0 +1,87 @@
+{
+  "channel_id": "7",
+  "topic_slug": "sherlock-holmes-study-in-scarlet-timeline-origins",
+  "format": "shorts",
+  "hook": "The published debut of Sherlock Holmes was actually his third adventure.",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "00:00-00:05",
+      "voiceover": "The published debut of Sherlock Holmes was actually his third adventure.",
+      "visual_cue": "Close-up of vintage Victorian manuscript title page displaying A Study in Scarlet text",
+      "sfx_cue": "dramatic clock chime",
+      "b_roll": [
+        "Victorian manuscript illustration",
+        "Vintage magnifying glass on antique paper"
+      ],
+      "transition_out": "quick whip pan left",
+      "text_overlay": {
+        "text": "The Third Case"
+      }
+    },
+    {
+      "id": "setup",
+      "timing": "00:05-00:20",
+      "voiceover": "In December 1887, Beeton's Christmas Annual printed A Study in Scarlet. Before returning to London, Dr. John Watson was wounded in July 1880. Where do earlier cases fit into this timeline?",
+      "visual_cue": "Archival cover of Beeton's Christmas Annual 1887 panning to a map of 1880s London",
+      "sfx_cue": "page turn and soft cello hum",
+      "b_roll": [
+        "Beeton's Christmas Annual 1887 cover",
+        "Historical map of 19th century London"
+      ],
+      "transition_out": "fade to dark",
+      "text_overlay": {
+        "text": "December 1887"
+      }
+    },
+    {
+      "id": "rehook",
+      "timing": "00:20-00:26",
+      "voiceover": "Except canon proves two major cases happened before they met.",
+      "visual_cue": "Macro camera sweep across two original book titles rendered on aged parchment",
+      "sfx_cue": "low mystery drone",
+      "b_roll": [
+        "Victorian bookshelf macro shot",
+        "Aged parchment paper texture"
+      ],
+      "transition_out": "fast zoom cut",
+      "text_overlay": {
+        "text": "Canon Chronology"
+      }
+    },
+    {
+      "id": "payoff",
+      "timing": "00:26-00:41",
+      "voiceover": "Holmes later recounted The Gloria Scott and The Musgrave Ritual. These early investigations occurred before Watson joined him in London. For just £25, rights to that famous debut were relinquished.",
+      "visual_cue": "Split visual comparing original story titles alongside a historical £25 purchase record document",
+      "sfx_cue": "subtle paper rustle",
+      "b_roll": [
+        "Historical 19th-century publishing ledger",
+        "Pudding Lane historical illustration"
+      ],
+      "transition_out": "smooth crossfade",
+      "text_overlay": {
+        "text": "Sold for £25"
+      }
+    },
+    {
+      "id": "close",
+      "timing": "00:41-00:46",
+      "voiceover": "In December 1887, Arthur Conan Doyle agreed to relinquish all rights to A Study in Scarlet.",
+      "visual_cue": "Final shot of Victorian London silhouette under dim streetlights fading to black",
+      "sfx_cue": "deep bass drop fade",
+      "b_roll": [
+        "Victorian London gaslight alley illustration"
+      ],
+      "transition_out": "fade out",
+      "text_overlay": {
+        "text": "A Study in Scarlet"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://doi.org/10.17615/vds4-7x66",
+    "https://gazetteer.sherlock-holmes.org.uk/places/a-study-in-scarlet",
+    "https://www.taylorfrancis.com/chapters/mono/10.4324/9781003324089-6/early-eighties-gavin-brend"
+  ]
+}

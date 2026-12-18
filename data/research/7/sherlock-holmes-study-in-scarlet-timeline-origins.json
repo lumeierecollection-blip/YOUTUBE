@@ -1,0 +1,89 @@
+{
+  "topic_slug": "sherlock-holmes-study-in-scarlet-timeline-origins",
+  "strongest_angle": "Examining the internal chronological placement of Arthur Conan Doyle's 1887 foundational mystery A Study in Scarlet reveals it is actually the third case in chronological order despite being published first.",
+  "key_facts": [
+    {
+      "fact": "Sir Arthur Conan Doyle agreed to relinquish all rights to the story A Study in Scarlet in exchange for the sum of £25 when it was published in December 1887.",
+      "source_url": "https://doi.org/10.17615/vds4-7x66",
+      "source_name": "Carolina Digital Repository",
+      "confidence": "high"
+    },
+    {
+      "fact": "Within the internal chronology of the canon, A Study in Scarlet is preceded by The Gloria Scott and The Musgrave Ritual, which Holmes recounts to Dr. John Watson at a later date.",
+      "source_url": "https://gazetteer.sherlock-holmes.org.uk/places/a-study-in-scarlet",
+      "source_name": "Sherlock Holmes Gazetteer",
+      "confidence": "high"
+    },
+    {
+      "fact": "Dr. John Watson was wounded in the Battle of Maiwand, which took place in July 1880, before returning to London and meeting Sherlock Holmes.",
+      "source_url": "https://www.taylorfrancis.com/chapters/mono/10.4324/9781003324089-6/early-eighties-gavin-brend",
+      "source_name": "Taylor & Francis",
+      "confidence": "high"
+    },
+    {
+      "fact": "A complete date including day, month, and year is given in roughly one-half of the Sherlock Holmes stories by Arthur Conan Doyle.",
+      "source_url": "https://sherlockian.net/investigating/sherlockian-problems-in-chronology",
+      "source_name": "Sherlockian.net",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Payment for rights to A Study in Scarlet",
+      "value": 25,
+      "unit": "pounds",
+      "source_url": "https://doi.org/10.17615/vds4-7x66"
+    },
+    {
+      "label": "Publication year of Beeton's Christmas Annual containing the story",
+      "value": 1887,
+      "unit": "year",
+      "source_url": "https://gazetteer.sherlock-holmes.org.uk/places/a-study-in-scarlet"
+    },
+    {
+      "label": "Month of the Battle of Maiwand",
+      "value": 1880,
+      "unit": "year",
+      "source_url": "https://www.taylorfrancis.com/chapters/mono/10.4324/9781003324089-6/early-eighties-gavin-brend"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "Arthur Conan Doyle",
+      "kind": "person"
+    },
+    {
+      "name": "Sherlock Holmes",
+      "kind": "person"
+    },
+    {
+      "name": "Dr. John Watson",
+      "kind": "person"
+    },
+    {
+      "name": "A Study in Scarlet",
+      "kind": "object"
+    },
+    {
+      "name": "Beeton's Christmas Annual",
+      "kind": "organization"
+    },
+    {
+      "name": "London",
+      "kind": "place"
+    },
+    {
+      "name": "Afghanistan",
+      "kind": "place"
+    },
+    {
+      "name": "The Gloria Scott",
+      "kind": "object"
+    },
+    {
+      "name": "The Musgrave Ritual",
+      "kind": "object"
+    }
+  ],
+  "quotes": []
+}
