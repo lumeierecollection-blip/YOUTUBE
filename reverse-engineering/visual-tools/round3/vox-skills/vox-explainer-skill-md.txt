@@ -1,0 +1,81 @@
+### ./SKILL.md
+---
+name: vox-explainer
+description: End-to-end pipeline for producing Vox-style explainer videos from a single topic prompt. One topic in, finished film out — script, keyframes (Seedream 5.0 Pro), animation (Gemini Omni Flash), voiceover (xAI TTS), music (MiniMax Music 2.6), all assembled locally with ffmpeg via the Atlas Cloud API. Use this skill whenever the user asks for an explainer video, a Vox-style video, a documentary short, an educational video essay, a "one prompt to video" pipeline, or wants to turn a topic/article/report into a narrated video with subtitles and music. Also trigger when the user mentions Atlas Cloud video pipelines, keyframe-to-animation workflows, or automated video essays — even if they don't say "Vox."
+---
+
+# Vox-Style Explainer Video Pipeline
+
+Produce a complete, narrated, subtitled, scored explainer video from a single topic. The pipeline runs in six stages, each producing artifacts the next stage consumes. Voiceover is generated BEFORE animation because VO duration drives all timing decisions.
+
+```
+TOPIC → 1.Script → 2.Voiceover → 3.Keyframes → 4.Animation → 5.Music → 6.Assembly
+         (Claude)   (xAI TTS)    (Seedream)    (Omni Flash)  (MiniMax)  (ffmpeg)
+```
+
+## Prerequisites
+
+- `ATLASCLOUD_API_KEY` environment variable set (get one at atlascloud.ai — free credits on signup)
+- `ffmpeg` and `ffprobe` installed (with libass for subtitle burning)
+- Python 3.10+ with `requests`
+- ~$3–8 in API credit per 60-second film (see cost table in `references/atlas-cloud-api.md`)
+
+Before making any API calls, verify current endpoint paths and model IDs against https://www.atlascloud.ai/docs — media model APIs evolve quickly. The patterns in `references/atlas-cloud-api.md` were verified July 2026.
+
+## Project structure
+
+Create this layout for every film and keep it — every stage reads from and writes to it:
+
+```
+project/
+├── brief.md            # topic, angle, target length, audience
+├── script.json         # beats with narration, shot descriptions, captions
+├── audio/
+│   ├── vo/             # beat_01.mp3 ... beat_NN.mp3
+│   ├── vo_durations.json
+│   └── music.mp3
+├── frames/             # keyframe_01.png ... style_anchor.png
+├── clips/              # clip_01.mp4 ... (silent animated clips)
+├── subs/               # captions.ass
+└── final/              # film.mp4
+```
+
+## Stage 1 — Script
+
+You write this yourself. No API call. This is the stage that most determines quality — a great script with average visuals beats the reverse.
+
+Read `references/vox-style-guide.md` (Writing section) before drafting. Core rules:
+
+1. **Structure as beats.** A beat = one narration paragraph (1–3 sentences, 8–14 seconds spoken) + one visual. A 60-second film is 6–8 beats; 3 minutes is 16–22 beats.
+2. **Vox narrative arc:** cold-open hook (a surprising concrete fact or question) → context ("to understand X, you have to go back to...") → escalating explanation with one clear throughline → complication or twist → resolution that reframes the hook.
+3. **Voice:** second person welcome ("you've probably seen..."), present tense for historical narrative, concrete numbers over abstractions, short declarative sentences. No throat-clearing, no "in this video we will."
+4. **One idea per beat.** If a sentence introduces a second concept, split the beat.
+
+Write `script.json`:
+
+```json
+{
+  "title": "Tang Golden Age",
+  "topic": "How Tang Dynasty China built the world's largest city",
+  "style_seed": "mixed-media paper collage, ink-wash Chinese mountains, vermillion red and aged cream palette",
+  "accent_color": "#C0392B",
+  "beats": [
+    {
+      "id": 1,
+      "narration": "In the seventh century, Tang China built Chang'an — the largest, richest city on Earth. The whole world came to its gates.",
+      "visual": "Emperor Taizong enthroned at center as paper cutout, court figures flanking, pagodas and ink-wash mountains behind, red seal stamp upper right reading 盛唐",
+      "caption_text": null,
+      "motion": "slow push-in on emperor, clouds drift left, subtle parallax between cutout layers"
+    }
+  ]
+}
+```
+
+`caption_text` is for on-screen kinetic typography moments (a key stat or term) — most beats leave it null; narration subtitles are handled at assembly. `motion` becomes the animation prompt in Stage 4.
+
+## Stage 2 — Voiceover (xAI TTS v1)
+
+Generate one audio file per beat, then measure durations. These durations are the master clock for the whole film.
+
+Call the Atlas Cloud audio endpoint per beat (model: xAI TTS v1 — see `references/atlas-cloud-api.md` for the exact request shape and voice selection guidance). Pick ONE voice for the whole film. Vox register: measured, warm, slightly wry — avoid "movie trailer" voices.
+

@@ -1,0 +1,58 @@
+8e9d16f5df0a9dbeb9bc0a6c5710c2915eff303c
+files: 25
+.gitignore
+AGENTS.md
+README.md
+README.zh.md
+SKILL.md
+assets/demo.mp4
+assets/youtube-thumbnail.jpg
+examples/sample-beats.json
+package.json
+references/beat-layer.md
+references/prompt-guide.md
+references/voices.md
+scripts/aroll_assemble.py
+scripts/aroll_clips.py
+scripts/asr_beats.py
+scripts/assemble.py
+scripts/audio.py
+scripts/clips.py
+scripts/croll_keyframes.py
+scripts/keyframes.py
+scripts/muapi_client.py
+scripts/provider.py
+scripts/style_bakeoff.py
+scripts/styles.py
+scripts/text_overlay.py
+ls: cannot access 'LICENSE*': No such file or directory
+--- package/requirements
+{
+  "name": "muapi-director",
+  "version": "1.0.0",
+  "description": "Muapi Director — an open-source Agent Skill that turns one topic into a finished Vox-style paper-collage explainer/ad video: script, collage keyframes, motion, voice-over, music and captions, automated end to end on the Muapi API + local ffmpeg. Works with Claude Code, Codex, and any SKILL.md agent.",
+  "keywords": [
+    "vox",
+    "muapi-director",
+    "ai-video",
+    "video-generation",
+    "text-to-video",
+    "paper-collage",
+    "collage-video",
+    "motion-graphics",
+    "explainer-video",
+    "ai-ads",
+    "agent-skill",
+    "claude-skill",
+    "claude-code",
+    "codex",
+    "ffmpeg",
+    "tts",
+    "muapi",
+    "muapiapp",
+    "generative-ai"
+  ],
+  "homepage": "https://github.com/muapiapp/muapi-director",
+  "license": "MIT"
+}
+14M	vox-ai-motion-graphics-generator

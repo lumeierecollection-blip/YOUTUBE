@@ -1,0 +1,40 @@
+a83c0e5931e1cb02ef22bc78c744865074c92fbd
+files: 25
+.claude/skills/vox-style-video/SKILL.md
+.env.example
+.gitignore
+AGENTS.md
+CLAUDE.md
+README.md
+VOX-SEQUENTIAL-SCENE-WORKFLOW.md
+VOX-STYLE.md
+assets/audio/.gitkeep
+package.json
+prompts/frida-kahlo/scene-01-end-image.txt
+prompts/frida-kahlo/scene-01-image.txt
+prompts/frida-kahlo/scene-01-video.txt
+prompts/frida-kahlo/scene-02-end-image.txt
+prompts/frida-kahlo/scene-02-video.txt
+prompts/frida-kahlo/scene-03-end-image.txt
+prompts/frida-kahlo/scene-03-mid-image.txt
+prompts/frida-kahlo/scene-03-video.txt
+prompts/frida-kahlo/scene-03a-video.txt
+prompts/frida-kahlo/scene-03b-video.txt
+scripts/kie-sequential-video.mjs
+storyboard/STORYBOARD-FRIDA-KAHLO.md
+storyboard/STORYBOARD-TEMPLATE.md
+storyboard/frida-kahlo-sections.json
+storyboard/frida-kahlo.config.json
+ls: cannot access 'LICENSE*': No such file or directory
+--- package/requirements
+{
+  "name": "frida-kahlo-vox-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "kie:check": "node scripts/kie-sequential-video.mjs check",
+    "kie:prompts": "node scripts/kie-sequential-video.mjs write-prompts",
+    "kie:run": "node scripts/kie-sequential-video.mjs run"
+  }
+}
+412K	vox-style-animation

@@ -1,0 +1,109 @@
+Cloning into 'of'...
+packages/openfilm prepare: Done
+Done in 57.4s using pnpm v9.15.9
+OpenFilm doctor
+
+✓ OpenFilm    0.5.7 (a source checkout; run as openfilm)
+✓ System      #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026 7.0.0-1020-azure (linux, x64)
+✓ Node        v22.23.5 (/opt/hostedtoolcache/node/22.23.5/x64/bin/node)
+✓ Run by      no agent's variables
+✓ Studio      not running (`openfilm open` starts it)
+✓ ffmpeg      8.0.1-3ubuntu2
+✓ ffprobe     8.0.1-3ubuntu2
+✓ Hardware    ffmpeg encodes on the processor; decodes on the processor
+✗ Browser     not downloaded yet
+✓ Data        ~/.openfilm (not made yet)
+✓ Projects    ~/Videos/OpenFilm/Projects (not made yet), 88 GB free
+✓ Film files  0 kB in 0 projects' .openfilm folders (cache, history and logs)
+✓ Network     npm reachable
+
+To fix:
+  Browser: `openfilm open` downloads it (about 100 MB, once)
+  openfilm film look           Look at the film  [read]
+  openfilm film render         Render the film  [write]
+  openfilm cut add             Put into the film  [write]
+  openfilm media get           Get media  [write]
+  openfilm canvas read         Read the canvas  [read]
+  openfilm canvas apply        Change the canvas  [write]
+  openfilm canvas add          Put on the canvas  [write]
+Skills given here. `openfilm skill <name>…` prints them: read one whole before you follow it.
+
+  openfilm/film    OpenFilm's, with its plugin
+                   How an OpenFilm film is made, and how to see it. Read it whole before you make or change a film, its film.html or its pages, and before you look at one.
+  openfilm/media   OpenFilm's, with its plugin
+                   Media for an OpenFilm film. Read it before you add music, a sound effect or a sticker, and before you make voice-over, pictures, video or transcripts, or search the web.
+  openfilm/cut     OpenFilm's, with its plugin
+                   Cut, the timeline beside the chat. Read it before you put the project's files into the film.
+  openfilm/canvas  OpenFilm's, with its plugin
+                   The project's canvas in OpenFilm, the board beside the edit. Read it when the person asks for the canvas or points at a canvas node, asks for a storyboard, shots, a character, or to lay out ideas, references and shots before they go into the film.
+openfilm film <action> …
+
+  look         Look at the film
+  render       Render the film
+
+  `openfilm film <action> --help` says what one does and takes.
+openfilm open [folder | url]
+
+  folder   a new project: a folder named after it (made if missing); or an existing project
+           A folder that is not a project yet becomes one (Studio keeps its id in .openfilm/); nothing of the work is
+           written: what it holds is written by its plugins and agents as the work starts. Not a
+           code project (package.json, Cargo.toml, go.mod, pyproject.toml…): the project gets a folder of its own
+           inside it.
+  url      a film on GitHub or GitLab: a repository (https://github.com/owner/repo) or a folder in one
+           (…/tree/main/<folder>), copied into the projects library without its git history, then opened
+  without  the project around the current folder, else the one opened last, else Studio's projects (where the
+           person can start one). The current folder is never made a project: name it (.) for that.
+
+  Starts OpenFilm Studio if it is not running and prints its address. A Studio page already open, in any browser,
+  switches to the project, and nothing more opens; otherwise open the address in your built-in browser, and if no
+  page connects within 15 s, Studio opens the person's browser (OPENFILM_NO_BROWSER=1: never).
+openfilm: first run on this machine, downloading the browser films are drawn in (about 100 MB, once)
+Downloading Chrome Headless Shell 156.0.8078.4 (playwright chromium-headless-shell v1248) from https://cdn.playwright.dev/builds/cft/156.0.8078.4/linux64/chrome-headless-shell-linux64.zip
+|                                                                                |   0% of 120 MiB
+|■■■■■■■■                                                                        |  10% of 120 MiB
+|■■■■■■■■■■■■■■■■                                                                |  20% of 120 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 120 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 120 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 120 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 120 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 120 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 120 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 120 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 120 MiB
+Chrome Headless Shell 156.0.8078.4 (playwright chromium-headless-shell v1248) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1248
+Downloading FFmpeg (playwright ffmpeg v1013) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1013/ffmpeg-linux.zip
+|                                                                                |   0% of 2.2 MiB
+|■■■■■■■■                                                                        |  10% of 2.2 MiB
+|■■■■■■■■■■■■■■■■                                                                |  20% of 2.2 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.2 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.2 MiB
+total 8
+drwxr-xr-x  2 runner runner 4096 Dec 18 09:40 .
+drwxrwxrwt 25 root   root   4096 Dec 18 09:40 ..
+openfilm film render [target]
+
+  Render the project's film to video. The whole film goes to <project>/<folder name>.mp4, beside film.html; a stretch (a-b) goes to .openfilm/cache/render/. A project Studio has not shown yet is shown first. Says where the file is.
+
+  It changes the project: the version history takes it back.
+
+  <target>         A stretch to render (3-6); the whole film without one.
+  --out            Another path for it; .webm or .mov with alpha.
+  --fps            Frame rate, decimals too (29.97); 30 without it.
+  --4k             3840 px wide.
+  --scale          Any device pixel ratio.
+  --blur           Motion blur (8 samples).
+  --samples        Motion blur samples.
+  --shutter        Motion blur shutter, 0 to 1.
+  --alpha          A transparent background.
+  --workers        Browsers drawing at once.
+  --subtitles      Burn in a project's subtitles from before caption tracks.
+  --loudness       The sound at this many LUFS (-14 for online video), true peaks under -1 dBTP; the picture is not
+                   touched. Without it, the sound as mixed, its peaks caught so it never clips.
+
+  --json '{…}'     the input whole, as JSON (film.render)
+openfilm film render: /tmp/proj is not in a project; `openfilm open` makes one and shows it in Studio
+total 24
+drwxr-xr-x  2 runner runner 4096 Dec 18 09:39 .
+drwxrwxrwt 25 root   root   4096 Dec 18 09:40 ..
+-rw-r--r--  1 runner runner   41 Dec 18 09:39 commit.txt
+-rw-r--r--  1 runner runner 8280 Dec 18 09:40 log.txt
