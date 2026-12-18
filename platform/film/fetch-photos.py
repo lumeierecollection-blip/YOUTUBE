@@ -8,7 +8,13 @@ ALLOW = re.compile(r"^(CC BY(-SA)? [0-9.]+|CC0.*|Public domain|PD.*)$", re.I)
 UA = {"User-Agent": "yt-pipeline-film/1.0 (research; contact via repo)"}
 
 def get(url):
-    return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60).read()
+    import time
+    for i in range(6):
+        try:
+            return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60).read()
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or i == 5: raise
+            time.sleep(8 * (i + 1))
 
 def main():
     spec, outdir = json.load(open(sys.argv[1])), sys.argv[2]
@@ -17,6 +23,7 @@ def main():
     sess = None
     credits = {}
     for p in spec:
+        import time; time.sleep(2)
         q = urllib.parse.urlencode({"action": "query", "titles": p["title"], "prop": "imageinfo", "iiprop": "url|extmetadata|size",
                                     "iiurlwidth": 1500, "iiextmetadatafilter": "LicenseShortName|Artist|Credit|LicenseUrl|DateTimeOriginal", "format": "json"})
         d = json.loads(get("https://commons.wikimedia.org/w/api.php?" + q))
