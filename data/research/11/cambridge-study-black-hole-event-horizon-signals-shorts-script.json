@@ -1,0 +1,74 @@
+{
+  "channel_id": "11",
+  "topic_slug": "cambridge-study-black-hole-event-horizon-signals",
+  "format": "shorts",
+  "hook": "University of Cambridge astronomers confirmed signal GW250114, but it can't probe event horizons.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "University of Cambridge astronomers confirmed signal GW250114, but it can't probe event horizons.",
+      "visual_cue": "CGI animation of two black holes spiraling toward each other in deep space.",
+      "sfx_cue": "Low frequency gravitational wave hum.",
+      "b_roll": [
+        "NASA artist rendition of colliding black holes"
+      ],
+      "text_overlay": {
+        "text": "Signal GW250114"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "Did University of Cambridge astronomers actually probe black hole event horizons with signal GW250114?",
+      "visual_cue": "Map showing the locations of LIGO, Virgo, and KAGRA detector sites.",
+      "sfx_cue": "Subtle data blips matching the detector names.",
+      "b_roll": [
+        "LIGO facility exterior shot",
+        "diagram of black hole event horizon"
+      ],
+      "text_overlay": {
+        "text": "Signal GW250114 detected"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "Except the study published in Physical Review Letters proves we cannot probe that boundary.",
+      "visual_cue": "Close up shot of the Physical Review Letters journal cover.",
+      "sfx_cue": "Sharp, resonant sound effect.",
+      "b_roll": [
+        "Physical Review Letters journal graphic"
+      ],
+      "text_overlay": {
+        "text": "Physical Review Letters study"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Richard Dyer and his team demonstrated that merger-ringdowns fail to expose secrets inside the horizon. Moore proved merger-ringdowns can't expose event horizons from signal 250114.",
+      "visual_cue": "Portrait animation of researcher Richard Dyer next to a black hole rendering.",
+      "sfx_cue": "Fading ripple sound.",
+      "b_roll": [
+        "Richard Dyer headshot from University of Cambridge website",
+        "CGI of silent black hole"
+      ],
+      "text_overlay": {
+        "text": "Observed limit confirmed"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Check Physical Review Letters to read the University of Cambridge team's findings.",
+      "visual_cue": "Wide shot of a distant, dark starfield slowly fading to black.",
+      "sfx_cue": "Deep, echoing ambient space sound.",
+      "b_roll": [
+        "Hubble deep field space footage"
+      ],
+      "text_overlay": {
+        "text": "Beyond the event horizon"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.cam.ac.uk/research/news/black-hole-signal-is-real-but-not-from-the-point-of-no-return-study-suggests",
+    "https://www.space.com/astronomy/black-holes/ripples-in-spacetime-from-black-hole-collisions-fail-to-reveal-the-secrets-of-event-horizons"
+  ]
+}
