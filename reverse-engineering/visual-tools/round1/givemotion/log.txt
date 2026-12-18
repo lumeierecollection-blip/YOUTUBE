@@ -1,0 +1,188 @@
+Cloning into 'gm-src'...
+MIT License
+
+Copyright (c) 2026 Leonardo Grigorio and givemotion contributors
+AGENTS.md
+CITATION.cff
+CLAUDE.md
+CONTRIBUTING.md
+LICENSE
+README.md
+SECURITY.md
+THIRD_PARTY_NOTICES.md
+bench
+benchmarks
+blocks
+docs
+examples
+llms.txt
+package-lock.json
+package.json
+skills
+src
+templates
+test
+tsconfig.json
+typings
+website
+bench:
+analyze
+duel
+speed
+styles
+
+examples:
+bench
+data-story
+generative
+made-by-agents
+personalized
+{
+  "name": "givemotion",
+  "version": "0.1.9",
+  "description": "givemotion is a free, open-source (MIT) video engine that lets AI agents like Claude Code, Codex and Cursor make motion graphics and render them to MP4. The agent builds the video, checks its own frames and renders the file. Same input, same video; a change touches only what you asked for.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Leonardo Grigorio (https://github.com/leonardogrig)",
+  "homepage": "https://givemotion.org",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/givemotion/givemotion.git"
+  },
+  "bugs": "https://github.com/givemotion/givemotion/issues",
+  "bin": {
+    "givemotion": "src/cli.js"
+  },
+  "main": "src/api.js",
+  "types": "./src/types/api.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/types/api.d.ts",
+      "default": "./src/api.js"
+    },
+    "./runtime": "./src/runtime/runtime.js",
+    "./preset.css": "./src/runtime/preset.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "blocks",
+    "templates",
+    "skills",
+    "examples",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "SECURITY.md",
+    "llms.txt",
+    "AGENTS.md"
+  ],
+
+added 1 package, and audited 2 packages in 386ms
+
+found 0 vulnerabilities
+0.1.9
+Downloading chrome-headless-shell for linux64…
+Extracting Chrome 159.0.8154.112…
+Chrome ready: /home/runner/.cache/givemotion/chrome-headless-shell/linux64-159.0.8154.112/chrome-headless-shell-linux64/chrome-headless-shell
+node        v22.24.0
+chrome      /home/runner/.cache/givemotion/chrome-headless-shell/linux64-159.0.8154.112/chrome-headless-shell-linux64/chrome-headless-shell (headless shell: fast frame capture) Google Chrome for Testing 159.0.8154.112
+ffmpeg      8.0.1-3ubuntu2  encoders: libx264, libx265, h264_nvenc, libvpx_vp9, prores_ks, libopus, aac, libsvtav1
+encoder     software (x264); --hardware uses NVENC/VideoToolbox when available
+cache       /home/runner/.cache/givemotion
+skill       not installed here → `npx givemotion skill` (this project) or `npx givemotion skill --global` (every project)
+docs        https://givemotion.org  ·  https://github.com/givemotion/givemotion
+Created demo/
+  index.html                     your video (edit me)
+  .claude/skills/givemotion/     how AI agents use givemotion (SKILL.md + references/), for Claude Code
+  .agents/skills/givemotion/     the same pack for Codex
+  AGENTS.md                      the loop and what to read, for other agents
+
+Next:
+  npx givemotion dev demo/index.html      # preview
+  npx givemotion check demo/index.html    # find problems
+  npx givemotion render demo/index.html -o out/video.mp4
+demo:
+AGENTS.md
+index.html
+<!doctype html>
+<!--
+  A givemotion composition. Edit freely.
+  Preview:  npx givemotion dev index.html
+  Check:    npx givemotion check index.html
+  Look:     npx givemotion snapshot index.html   (open snapshots/sheet.png)
+  Render:   npx givemotion render index.html -o out/video.mp4
+-->
+<html data-width="1920" data-height="1080" data-fps="30">
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --accent: #8ea2ff; --accent-2: #5eead4; }
+  body {
+    background: radial-gradient(120% 120% at 20% 0%, #1a1f35 0%, #0a0b10 55%);
+    color: #f4f6fb;
+    font-family: Inter, "SF Pro Display", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .scene { display: grid; place-items: center; padding: 0 160px; }
+  .stack { display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; }
+  .kicker { font-size: 30px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+  h1 { margin: 0; font-size: 140px; line-height: 1; letter-spacing: -.04em; font-weight: 800; }
+  h2 { margin: 0; font-size: 96px; line-height: 1.05; letter-spacing: -.03em; font-weight: 800; max-width: 16ch; }
+  p  { margin: 0; font-size: 44px; color: #b7bfd3; max-width: 30ch; }
+  .grad { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* Scene 2: three cards that pop in one after another */
+  .cards { display: flex; gap: 40px; }
+  .card { width: 470px; padding: 48px; border-radius: 28px; background: #141826; border: 1px solid #ffffff14;
+          box-shadow: 0 30px 80px #0007; text-align: left; }
+  .card b { display: block; font-size: 50px; margin: 26px 0 12px; letter-spacing: -.01em; }
+  .card span { font-size: 34px; color: #9aa3b8; line-height: 1.35; }
+  .icon { width: 84px; height: 84px; border-radius: 22px; display: grid; place-items: center; font-size: 44px; }
+
+  /* Scene 3: a number that counts up (this video is 10 s at 30 fps: 300 frames) */
+  .big { font-size: 220px; font-weight: 800; letter-spacing: -.05em; line-height: .9; font-variant-numeric: tabular-nums; }
+  .orb { position: absolute; width: 900px; height: 900px; border-radius: 50%;
+         background: radial-gradient(closest-side, #8ea2ff40, transparent); animation: pulse 4s ease-in-out infinite; }
+</style>
+</head>
+<body>
+  <main data-sequence data-transition="push-up 0.7">
+
+    <section class="scene" data-duration="4" data-camera="push 1.04">
+      <div class="stack">
+        <div class="kicker" data-enter="fade-up 0.6">Made with givemotion</div>
+        <h1 data-split="words" data-enter="rise 0.9 0.15" data-stagger="0.08">HTML in, <span class="grad">video out</span></h1>
+        <p data-enter="fade-up 0.7 0.7">Write a web page. Get an MP4.</p>
+      </div>
+    </section>
+
+    <section class="scene" data-duration="4.4" data-camera="pull 1.08">
+      <div class="cards" data-enter="pop 0.7 0.1" data-stagger="0.5">
+        <div class="card"><div class="icon" style="background:#8ea2ff22">✍️</div><b>Write HTML</b><span>Layout with CSS you already know.</span></div>
+        <div class="card"><div class="icon" style="background:#5eead422">🎬</div><b>Animate</b><span>CSS animations, or one attribute.</span></div>
+        <div class="card"><div class="icon" style="background:#fbbf2422">🚀</div><b>Render</b><span>Frame-exact MP4, in parallel.</span></div>
+      </div>
+    </section>
+
+    <section class="scene" data-duration="3" data-camera="push 1.1">
+      <div class="orb"></div>
+      <div class="stack">
+        <div class="big grad" data-count="0 300" data-count-suffix=" frames" data-count-delay="0.5" data-count-duration="1.8"></div>
+        <p data-enter="fade-up 0.6 0.4">The same 300 frames, every time.</p>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
+✖ Chrome exited (SIGTRAP). [1218/091345.533184:FATAL:content/browser/zygote_host/zygote_host_impl_linux.cc:145] No usable sandbox! If you are running on Ubuntu 23.10+ or another Linux distro that has disabled unprivileged user namespaces with AppArmor, see https://chromium.googlesource.com/chromium/src/+/main/docs/security/apparmor-userns-restrictions.md. Otherwise see https://chromium.googlesource.com/chromium/src/+/main/docs/linux/suid_sandbox_development.md for more information on developing with the (older) SUID sandbox. If you want to live dangerously and need an immediate workaround, you can try using --no-sandbox.
+
+real	0m0.689s
+user	0m0.302s
+sys	0m0.172s
+EXAMPLE /tmp/gm-src/bench/duel/compare/index.html
+✖ Chrome exited (SIGTRAP). [1218/091346.214425:FATAL:content/browser/zygote_host/zygote_host_impl_linux.cc:145] No usable sandbox! If you are running on Ubuntu 23.10+ or another Linux distro that has disabled unprivileged user namespaces with AppArmor, see https://chromium.googlesource.com/chromium/src/+/main/docs/security/apparmor-userns-restrictions.md. Otherwise see https://chromium.googlesource.com/chromium/src/+/main/docs/linux/suid_sandbox_development.md for more information on developing with the (older) SUID sandbox. If you want to live dangerously and need an immediate workaround, you can try using --no-sandbox.
+EXAMPLE /tmp/gm-src/bench/analyze/cases/busy-bg.html
+✖ Chrome exited (SIGTRAP). [1218/091346.870973:FATAL:content/browser/zygote_host/zygote_host_impl_linux.cc:145] No usable sandbox! If you are running on Ubuntu 23.10+ or another Linux distro that has disabled unprivileged user namespaces with AppArmor, see https://chromium.googlesource.com/chromium/src/+/main/docs/security/apparmor-userns-restrictions.md. Otherwise see https://chromium.googlesource.com/chromium/src/+/main/docs/linux/suid_sandbox_development.md for more information on developing with the (older) SUID sandbox. If you want to live dangerously and need an immediate workaround, you can try using --no-sandbox.
+EXAMPLE /tmp/gm-src/bench/analyze/cases/held-other.html
+✖ Chrome exited (SIGTRAP). [1218/091347.528258:FATAL:content/browser/zygote_host/zygote_host_impl_linux.cc:145] No usable sandbox! If you are running on Ubuntu 23.10+ or another Linux distro that has disabled unprivileged user namespaces with AppArmor, see https://chromium.googlesource.com/chromium/src/+/main/docs/security/apparmor-userns-restrictions.md. Otherwise see https://chromium.googlesource.com/chromium/src/+/main/docs/linux/suid_sandbox_development.md for more information on developing with the (older) SUID sandbox. If you want to live dangerously and need an immediate workaround, you can try using --no-sandbox.

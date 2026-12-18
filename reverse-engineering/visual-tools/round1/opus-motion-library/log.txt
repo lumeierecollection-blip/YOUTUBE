@@ -1,0 +1,166 @@
+Cloning into 'oml'...
+MIT License
+
+Copyright (c) 2026 Govindu Sasanka
+# Third-party notices
+
+Parts of this library adapt code and techniques from the following MIT-licensed projects. Files that adapt code say so in a header comment. Prompts, styles and films of these projects belong to their authors.
+
+## lemo-opuscar — https://github.com/lemomo-ai/lemo-opuscar
+
+```
+MIT License
+
+Copyright (c) 2026 LemoLab
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+Compose.tsx
+Layers.tsx
+Root.tsx
+core
+index.ts
+lib-web.ts
+lib.ts
+meta.ts
+motions
+recipes.ts
+registry.ts
+styles
+transitions
+transitions.tsx
+web
+examples:
+html
+react-vite
+remotion-project
+screenshot.mjs
+serve.mjs
+timeline-editor
+
+recipes:
+3d-flythrough-20s.json
+app-store-preview.json
+data-story-60s.json
+end-card.json
+error-glitch.json
+event-countdown.json
+explainer-5-scene.json
+game-trailer-20s.json
+generative-loop.json
+hero-aurora-night.json
+hero-blueprint-logo.json
+hero-paper-sketch.json
+history-film-90s.json
+history-timeline.json
+kinetic-type-film.json
+loading-loop.json
+lyric-video-vertical.json
+music-neon-promo.json
+ocean-explainer.json
+onboarding-steps.json
+pixel-short-loop.json
+previews
+product-launch.json
+saas-launch-30s.json
+section-divider.json
+showreel-15s.json
+social-short-captions.json
+stats-reveal.json
+story-short-30s.json
+success-celebration.json
+take-apart-explainer.json
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+accum-render-3d                  3d           Film-quality three.js frames by brute force: every frame is rendered N times with sub-pixel camera jitter (anti-aliasing), a jittered sun (soft area shadows) and sub-frame time offsets (true motion blur), then averaged in a float buffer — shown on a candy studio scene with a fast-spinning torus knot and an orbiting chrome ball, optionally split against the raw 1-sample render.
+book-open-3d                     3d           A closed cloth hardback on a felt desk mat swings its cover open round the spine, two leaves turn over with a bend, and the camera pushes in and levels out onto a lesson spread whose figure then draws itself in ink.
+brick-collapse-physics           3d           A built brick tower creaks, tips about its base edge and breaks into independent bricks that bounce with restitution 0.3 and settle flat; the camera shakes on impact and tilts down to the rubble. Deterministic pre-simulated rigid bodies, bricks stepped at 12 fps.
+brick-fx-fire-smoke              3d           Stop-motion brick VFX on a toy rocket launch: the flame is 8–20 translucent orange round plates re-seeded every drawing at 12 fps, the smoke is white round bricks that grow and roll outward — no particles, no gradients — as the rocket shivers and lifts off.
+brick-rebuild-morph              3d           The same set of glossy toy bricks lifts off one word and reassembles into a different one: bricks matched by size and colour arc across on staggered 8ths and snap on landing, with spare bricks flying in from bins behind the baseplate.
+brick-snap-build                 3d           Stop-motion macro toy bricks fly in on arcs, one per beat, and click into place with a tiny overshoot, stacking into a word (or custom voxel list) on a studded baseplate; bricks step at 12 fps while the camera glides on ones.
+chart-to-installation            3d           Two series of physical plate stacks spiral around a walnut dial; the camera tracks the spiral while they assemble, then cranes back and up to a ~70° top view where the stacks read as one data sculpture and the inlaid tick ring and years become the typography, with an end card beside it.
+cloner-bed-ripple                3d           A dense pin-art bed of glossy two-tone candy capsules in soft pastel studio light; effector bands roll across it raising and tilting the pills along the height gradient, and timed impacts send damped ripple rings racing outward — a satisfying C4D-cloner ASMR field.
+colour-ignition-wave             3d           A matte white clay isometric city waits; the exposure dips, the hero tower flashes and a cyan pulse ring races out across the ground — as it reaches each object, colour climbs its facade from the ground behind a thin bright scan line, empty tiles hop and flip to their coloured undersides, windows light and the camera kicks.
+exploded-stack                   3d           A stack of five flat layers (base, battery, board with chips, keyboard with keycaps, glass top) sits on a dark seamless; they lift apart top-first with a stagger while the keys and chips ripple up, the camera orbits and a leader-line label column cascades in; hold with a gentle float, then it closes bottom-first with each part landing with a tiny mechanical dip.
+exploded-view-3d                 3d           A real three.js assembly (end cap, battery, circuit board with chips, motor, shaft, spinning gear, front plate inside a hollow housing sleeve) lit by a studio environment separates part by part along its axis with a 3-frame stagger while the camera orbits and numbered leader-line labels project from the 3D parts, then reassembles; the cutaway variant stays closed and a clip plane slices the shell open.
+faceted-sea                      3d           An endless low-poly ocean in orthographic view: every triangle glints on its own, a turquoise shallow rim and foam ring wrap a tiny hex islet that rises from the water, a boat bobs on the wave function, and the far water dissolves into a horizonless pastel sky while the light drifts from day to dusk.
+floating-devices-stack           3d           A real-3D laptop, tablet and phone rise into a layered, slightly rotated stack and float with a gentle sway, lit by a soft studio. Each screen shows your image (cover-fitted) or a generated app UI in your colours; an optional headline sits beside or above.
+glass-strip-sweep                3d           A dark glass product in black space: a tall strip light passes behind the camera and its reflection slides across the object, drawing a thin white contour with rainbow fringing at the edges; between sweeps only side-strip silhouettes remain.
+globe-3d                         3d           A shaded three.js Earth (procedural land and ocean, soft day/night terminator with warm city lights, atmosphere rim) turns slowly; glowing arcs lift off the surface and fly between cities along great circles with pulsing markers and name labels, then the camera swings to a focus lat/lon and zooms in with a coordinates caption.
+hex-island-grow                  3d           A flat-shaded low-poly hex island builds itself in an orthographic turntable: tiles rise from a faceted sea with a splash ring and damped overshoot, houses stack floor by floor with bounce and squash and get prism roofs, trees pop, a windmill turns, lamps and windows light as the day drifts to dusk.
+holo-globe                       3d           A wireframe Earth in cyan: coastlines draw on, a 10 degree graticule, fibonacci-dotted land, fresnel atmosphere, tilted orbit rings and a scan band; it turns onto a target, a beam and surface rings mark it, then the camera dives to a regional map with city dots and moving sea tracks.
+holo-solid-ignite                3d           A cyan hologram wireframe builds up through a scan plane, then ignites into a translucent solid: faces fill with edge-bright Fresnel and scrolling interlace lines, a light wave climbs the model, lines thicken then settle, and a projector beam with rays and dust motes rises from the pad while it turntables.
+iso-blocks-3d                    3d           Soft clay isometric 3D bar chart: a white ball with eyes hops down the bars painting each top orange, slams onto the tiled floor with a ripple, rolls back and rides a rising pillar while the caps un-paint — a seamless loop with a follow camera.
+iso-city-build                   3d           A pastel isometric island builds itself in true orthographic 3D: floor tiles fall in rings from the centre with spin, squash and a cyan rim flash, the soil slab slides under, buildings, houses, trees, solar fields and wind turbines grow along a sweep front with overshoot and lagged roofs, a navy hero tower stacks in segments and lights up, windows glow, cars loop the ring road, drones ferry packets, and the camera pulls back to float the island top-right.
+isometric-room-build             3d           A cut-away isometric room builds itself: the plank floor grows, two walls rise with a window and framed art, then rug, sofa, table, shelf, desk, plant and lamp drop in one after another with a squash-and-settle while the camera drifts a few degrees.
+jelly-type-drop                  3d           Inflated glossy candy letters fall one per beat into a soft bed of two-tone capsules, sink past the surface, wobble back up with jelly squash-and-stretch and fire a damped ripple ring through the pill field on every landing; a late wave can hop the whole word again in reading order.
+last-object-drop                 3d           A single brass puck engraved with the final number falls with gravity into the centre of a walnut dial ringed by plate stacks, unwinds its yaw, lands with one tiny damped bounce while its shadow tightens; the room dims for a breath before the hit and an accent verdict settles.
+lidar-canopy-peel                3d           A dense teal-to-pale point-cloud forest. A horizontal cut plane steps down on the beat; returns above it lift, glow white and vanish, a bright rim marks where the plane meets the crowns, and a height ruler with a canopy-height histogram tracks the cut. Bare-earth scan stripes remain at the end. Procedural seeded forest, slow orbit camera.
+light-beam-ribbon                3d           A soft volumetric beam sweeps like a clock hand from a lighthouse lamp over a night sea: a camera-facing additive ribbon with a Gaussian profile, a root-bright core and a wide halo, tilted 7 degrees down, while the faceted water under it lights in a band with per-facet sparkles. An overlay mode draws only the beam.
+liminal-corridor-3d              3d           A handheld camcorder walks an endless, empty office of mustard wallpaper partitions on a 2.4 m grid under a drop ceiling of fluorescent troffers (a few dead, a few flickering), the far corridors fading into dark fog, one red EXIT sign far ahead and a REC / clock OSD.
+low-poly-terrain-flyover         3d           A seeded, flat-shaded low-poly island (mountains with snow caps, grass, sand, pine forests, a faceted sea and drifting clouds) under a gradient sky and fog, with the camera flying low across it (or circling it).
+ocean-surface-3d                 3d           A perspective sea built from Gerstner waves with analytic normals, fresnel sky reflection, sparkling sun glitter, crest foam and horizon fog under a gradient sky and sun glow; low-skim, high or drifting camera.
+orbiting-icons-sphere            3d           Icon (or logo) badges with labels cover a slowly rotating, tilted sphere: they pop out of a glossy core with a stagger, near-side badges are large and highlighted while far-side ones shrink, dim and pass behind the core. Latitude rings and a dotted shell give the globe form; a title sits on the core.
+particle-shape-morph             3d           A title glyph dissolves into ≈ 5 k sand-like particles that sweep (left first) into a rotating Fibonacci sphere around a red core, open into a tilted spinning torus, then collapse into a tiny glowing core with an orange bloom, while a mono caption tracks N and the stage.
+plan-tilt                        3d           An ink floor plan draws on top-down, then the camera tilts to eye level as the walls extrude into a 3D line drawing, dollies through the front door, and cranes back up until it reads as the plan again.
+plinth-progress-ring             3d           A round matte studio plinth whose ~120-notch ring lights orange clockwise as a clay-voxel model is placed, stays lit while the model exists and drains grey while it lifts away: a progress / loading indicator that lives in the scene.
+pointcloud-orbit                 3d           An image (default: a procedural swordswoman) becomes a 3D cloud of coloured beads pushed forward by brightness; the camera orbits, beads extrude into voxel columns, then the figure disintegrates into white particles blown sideways.
+popup-spread                     3d           An open pop-up book on a walnut desk: flat cut-paper cards with die-cut borders flip up around their bottom edges with a springy overshoot — back row first, then forward — sway gently with soft contact shadows, and fold back down in the same order at the end. CSS-3D (no WebGL), so it is light enough for web heroes.
+product-turntable-3d             3d           A procedural can, bottle, box or phone (with your label image or a generated label) rises onto a seamless peach sweep lit by an image-based studio, orbits slowly 40 degrees while a key-light streak crosses its glossy surface, a soft contact shadow and floor reflection ground it, and a hero headline fades in beside it.
+section-build-3d                 3d           A side cut-away of the ground under a backyard (house, trees, fence behind) where a build happens step by step in one continuous shot: a hole is dug with a dirt pile, walls rise, beams drop, ladders and pipes grow, air arrows flow, shelves fill with produce, a little person walks and climbs, a clock spins for time passing. One storyboard scene per step with the same steps and an increasing stage.
+shockwave-flip-field             3d           A heavy chrome ball glides in, hangs for a beat, then slams into a bed of two-tone candy capsules: a shock front races outward and every pill it reaches leaps, tumbles half a turn and lands showing its other colour — the whole field recolours as the ring passes, nearby pills fly off frame, the camera kicks and the moment plays in brief slow motion.
+stack-plates-3d                  3d           Data series as stacks of real thin plates — brushed aluminium and milky acrylic with a brass ruler plate every 10th — assembling piece by piece on a walnut base in a warm studio, then the newest increase feeds in plate by plate while pinned readings roll with the landings.
+studio-plinth-stage              3d           Seamless warm studio backdrop with a soft vignette and a round matte plinth with a bevelled top and notch ring, lit by one soft key from the upper left so shadows fall right/back; an original subject turns on it like a product turntable.
+sun-shadow-measure               3d           A low winter sun swings across a white massing model while a clock readout runs; shadow sides go deep projected blue. Then one tower's shadow is traced as a cool fill with a bright edge while a range line with 100 m ticks grows from its base to the tip and a counter lands; the roofs inside the shadow ping on one by one.
+terrain-build-3d                 3d           A procedural mountain heightmap rebuilds itself in labelled stages — flat, noise, fractal, erosion, materials, sun, atmosphere, clouds, lens — with a typing code panel, then a cinematic eased fly-by past the peak.
+3d-text-extrude-spin             3d           Your words as real extruded, bevelled 3D letters: they scale in spinning on the vertical (or horizontal) axis, ease out of the spin with a damped wobble, then a light streak sweeps across the glossy faces. Spin the whole word or each letter in a stagger.
+voxel-burst-swirl                3d           Clay-studio three.js scene: an original voxel creature on a round plinth shatters into ~1.1 k tumbling cubes that fly into a thick ring, orbit the plinth with the black eye voxels still readable, then fly back and reassemble into the creature so the clip ends on a finished, loopable frame (exit=lift sends the cloud up and out leaving the empty stage; also fall / scatter).
+voxel-diorama                    3d           A voxel island with beach, grass, rock, block trees and a little hut builds itself as cubes drop in waves (low and central first, decorations last) in a sea of bobbing water cubes on a slab, under drifting cube clouds, with a slow orbiting camera, soft shadows and a cube-count caption.
+voxel-rain-build                 3d           Clay-studio three.js scene: ~1.1 k rounded orange cubes rain from above the frame and stack bottom-up into an original voxel creature on a round white plinth, while the plinth notch ring fills and a mono HUD counts the voxels; the creature then blinks and looks around.
+white-model-projection           3d           A white massing model of a city on a dark plinth in a dark room. House lights snap off, a projector strikes with a flicker and a warm wash spreads from its axis lighting one set of buildings amber; a second layer pops buildings on one by one with a white flash, a rising level of light colours every facade by height, and a final pick-out lights one tower alone. The model never changes, only the light.
+wireframe-build                  3d           A glowing amber wireframe galleon lifts out of a parchment blueprint part by part with sparks, then hull strips flash white-hot and cool into dark wood and sails fill with canvas, under a slow orbiting camera.
+auto-frame-camera                camera       Self-framing camera for build-up diagrams: as blocks are added the isometric scene pans and zooms (0.7 s easeInOutCubic) so the current assembly always fills the viewport with a constant margin, while the header and readouts never move. Dashed guides show the margin box and the content bounds.
+board-camera                     camera       A very large board holds every idea in its own region; the camera dollies between regions with log-zoom weighting and small rolls, pushes into one symbol, then pulls back past the board edge to show the whole lesson hanging on a wall in an aluminium frame with a pen tray. Directional motion blur appears when the camera moves fast.
+canvas-flythrough                camera       One tall layout holding every section; a virtual camera flies between stations with a van Wijk smooth zoom (zooming out slightly while travelling, settling on a long ease, speed-proportional camera blur) and at the end pulls all the way out to reveal the whole canvas was a phone screen.
+crash-zoom                       camera       Snap punch-in on a point of interest: expo-out zoom, ghosted zoom blur, decaying shake, radial speed lines and a flash.
+dolly-zoom                       camera       Vertigo effect: the subject holds its size while the background stretches behind it, with a tightening vignette.
+orbit-parallax                   camera       2.5D camera orbit around a cut-out subject: depth layers slide against each other while the subject turns slightly.
+rack-focus                       camera       Focus pulls between a foreground, a subject and a background layer: blur follows depth, bokeh blooms, lens breathes.
+time-remap-clock                 camera       Explains and demonstrates the punctuation-hold clock: two balls on a track, one on the constant timeline, one on the remapped clock that eases to a full stop on each hold, then runs up to ~2x to catch back up; a live speed graph shows the dip, the stop and the sin² catch-up. The same pure remap (buildTimeRemap in src/core/r2-mg1b-kit.tsx) can drive any motion for musical breaths.
+whip-pan                         camera       The camera whips sideways to the next picture: expo-fast slide, directional motion blur, speed streaks, a settle.
+blob-mascot                      character    White eyed sphere hops down an isometric bar staircase with squash/stretch, painting each cap, lands with a tile ripple, then rolls back with its eyes coming round, leaving a fading peach trail.
+body-vessel-glow                 character    A friendly flat-vector kid in a hoodie in a night landscape: the camera eases in, the hoodie turns see-through and a glowing pink vessel network draws on from the heart through head, arms and legs with light pulses, then a small element chip ("Fe") pops out of the chest.
+box-bot                          character    Orange cube mascot with dark rectangular eyes, little arms and four stubby legs acting out a script: walk on twos, look around, emote, hop with squash and landing, wave, run off.
+character-rig-2d                 character    A flat-vector humanoid presenter on a jointed rig: walks in, idles with a 1.5 s breathing bob, blinks every 2-5 s, lip-flaps through four mouth shapes from text or an amplitude array, and plays cue actions (wave, point, nod, shrug, cheer, walk, talk). Body parts can be swapped for your own images.
+bundling… ok
+Downloading Chrome Headless Shell https://www.remotion.dev/chrome-headless-shell
+Customize this behavior by adding a onBrowserDownload function to openBrowser().
+Downloading from: https://remotion.media/chromium-headless-shell-linux-x64-149.0.7790.0.zip?clear
+Downloading Chrome Headless Shell - 9.5 Mb/91.9 Mb
+Downloading Chrome Headless Shell - 19.1 Mb/91.9 Mb
+Downloading Chrome Headless Shell - 28.6 Mb/91.9 Mb
+Downloading Chrome Headless Shell - 38.2 Mb/91.9 Mb
+Downloading Chrome Headless Shell - 47.7 Mb/91.9 Mb
+Downloading Chrome Headless Shell - 57.3 Mb/91.9 Mb
+Downloading Chrome Headless Shell - 66.8 Mb/91.9 Mb
+Downloading Chrome Headless Shell - 76.4 Mb/91.9 Mb
+Downloading Chrome Headless Shell - 85.9 Mb/91.9 Mb
+Downloading Chrome Headless Shell - 91.9 Mb/91.9 Mb
+Error: Maximum for --concurrency is 4 (number of cores on this system)
+    at resolveConcurrency (file:///tmp/oml/node_modules/@remotion/renderer/dist/esm/index.mjs:19090:11)
+    at internalRenderMediaRaw (file:///tmp/oml/node_modules/@remotion/renderer/dist/esm/index.mjs:24274:31)
+    at file:///tmp/oml/node_modules/@remotion/renderer/dist/esm/index.mjs:18807:20
+    at renderMedia (file:///tmp/oml/node_modules/@remotion/renderer/dist/esm/index.mjs:24745:10)
+    at renderOne (file:///tmp/oml/cli/mgl.mjs:80:9)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async main (file:///tmp/oml/cli/mgl.mjs:297:5)

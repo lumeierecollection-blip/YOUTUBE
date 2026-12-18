@@ -1,0 +1,159 @@
+Cloning into 'of'...
+MIT License
+
+Copyright (c) 2026 OpenFilm contributors
+apps:
+desktop
+
+packages:
+openfilm
+shared
+
+plugins:
+README.md
+adobe
+airtable
+atlassian
+azure
+beehiiv
+blender
+brave
+browser
+buffer
+canva
+canvas
+cartesia
+clickup
+cloudinary
+cut
+dashscope
+davinci-resolve
+doubao
+dropbox
+egnyte
+elevenlabs
+epidemic-sound
+fal
+figma
+film
+fireflies
+frameio
+gamma
+github
+google
+granola
+groq
+inworld
+keenable
+linear
+make
+media
+mimo
+miro
+monday
+mux
+notion
+openai
+openrouter
+pexels
+pixabay
+tavily
+todoist
+tsconfig.json
+vimeo
+volcengine
+webflow
+wix
+wordpress
+zapier
+
+skills:
+openfilm
+# Third-party notices
+
+Studio's editor (`studio/ui/dist`) bundles:
+
+- **Inter** by Rasmus Andersson, via `@fontsource-variable/inter`: SIL Open Font License 1.1
+  (https://openfontlicense.org).
+- **React** and **React DOM**: MIT License, © Meta Platforms, Inc. and affiliates.
+- **Lucide** icons (`lucide-react`): ISC License, © Lucide Contributors.
+
+The CLI depends on **playwright-core** (Apache License 2.0), which downloads a headless Chromium on first use.
+! Corepack is about to download https://registry.npmjs.org/pnpm/-/pnpm-9.15.9.tgz
+9.15.9
+packages/openfilm prepare: [2mdist/[22m[2massets/[22m[36mcpp-D-pAY43u.js                                [39m[1m[33m1,045.42 kB[39m[22m[2m │ gzip:  74.78 kB[22m
+packages/openfilm prepare: [2mdist/[22m[2massets/[22m[36mbase-DGHesW5M.js                               [39m[1m[33m1,263.26 kB[39m[22m[2m │ gzip: 418.87 kB[22m
+packages/openfilm prepare: [2mdist/[22m[2massets/[22m[36melk-O5DQBFGD-C51nYxgh.js                       [39m[1m[33m1,517.88 kB[39m[22m[2m │ gzip: 465.41 kB[22m
+packages/openfilm prepare: [2mdist/[22m[2massets/[22m[36mworkbench-cut-Ch8fa3_j.js                      [39m[1m[33m1,624.63 kB[39m[22m[2m │ gzip: 540.12 kB[22m
+packages/openfilm prepare: [2mdist/[22m[2massets/[22m[36mSettingsModal-DdwX6Azj.js                      [39m[1m[33m2,065.03 kB[39m[22m[2m │ gzip: 637.30 kB[22m
+packages/openfilm prepare: [32m✓ built in 43.14s[39m
+packages/openfilm prepare: Done
+Done in 56.5s using pnpm v9.15.9
+CHANGELOG.md
+LICENSE
+README.md
+SYSTEM_PROMPT.md
+THIRD_PARTY_NOTICES.md
+TRADEMARK.md
+bin
+library
+models
+node_modules
+openfilm.schema.json
+package.json
+product.json
+product.official.json
+scripts
+src
+studio
+{
+  "name": "openfilm",
+  "version": "0.5.7",
+  "description": "The open source AI video agent: films as web pages, the skills that teach your coding agent to make them, the `openfilm` command, and Studio, the editor to change anything in them.",
+  "license": "MIT",
+  "homepage": "https://openfilm.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/openfilm/openfilm.git",
+    "directory": "packages/openfilm"
+  },
+  "bugs": {
+    "url": "https://github.com/openfilm/openfilm/issues"
+  },
+  "keywords": [
+    "video",
+    "motion-graphics",
+    "agents",
+    "claude-code",
+    "codex",
+    "animation",
+    "render"
+  ],
+  "type": "module",
+  "bin": {
+    "openfilm": "bin/openfilm.mjs"
+  },
+  "exports": {
+    "./browser": "./src/browser.mjs",
+    "./engine": "./src/engine.mjs",
+    "./problems": "./src/problems.mjs",
+    "./node-program": "./src/node-program.mjs",
+    "./plugins": "./src/plugins.mjs",
+    "./connectors": "./src/connector-list.mjs",
+    "./user-config": "./src/user-config.mjs",
+    "./skills": "./src/skills.mjs",
+    "./skills-cli": "./src/skills-cli.mjs",
+    "./system-prompt": "./src/system-prompt.mjs",
+    "./studio": "./studio/ui/src/studio/model.ts",
+    "./server": "./studio/server/server.mjs",
+    "./service": "./studio/server/providers/service.mjs",
+    "./plugin-server": "./studio/server/plugin-server.mjs",
+    "./plugin-command": "./studio/plugin-command.mjs",
+    "./page-module": "./src/page-module.mjs",
+    "./desktop-account": "./studio/server/account.mjs",
+    "./color": "./src/color/index.mjs",
+    "./color/transforms/*": "./src/color/transforms/*",
+    "./make": "./studio/ui/src/lib/make.ts",
+    "./studio-ui/*": "./studio/ui/src/*",
+    "./kernel/browser-memory": "./src/browser-memory.mjs",
+SKILL.md
