@@ -7,6 +7,7 @@
 import { assertHashtags } from "./hashtags.mjs";
 import { buildTimeline, FPS, narrate, publishFrames, technicalQa } from "./index.mjs";
 import { mixMusic } from "./mix.mjs";
+import { baselineGate } from "./baseline-gate.mjs";
 
 export async function runFixedShort({ key, runId, tools, spec }) {
   const { topic, claims, sources = [], compositionId, makeProps, edgeVoice, style, metadata, minSeconds = 20, maxSeconds = 30, writtenBy = "written directly on the owner's instruction from fetched sources" } = spec;
@@ -54,6 +55,7 @@ export async function runFixedShort({ key, runId, tools, spec }) {
   const mixed = spec.music ? mixMusic({ narration, timeline, outDir: tools.outDir, mood: spec.music.mood, level: spec.music.level }) : null;
   const video = tools.renderComposition({ id: compositionId, props: { durationInFrames: timeline.durationInFrames, scenes: timeline.scenes, captions: timeline.captions, ...extra }, audio: mixed ? mixed.file : narration.mp3, durationInFrames: timeline.durationInFrames });
   tools.stage("render_complete", "ok");
+  baselineGate({ key, compositionId, video, outDir: tools.outDir });
   await publishFrames({ tools, video, timeline, objectiveOf: (s) => s.objective });
 
   const qa = technicalQa({ video, narration, timeline, size: spec.size, minSeconds: Math.min(minSeconds, 20), maxSeconds });
