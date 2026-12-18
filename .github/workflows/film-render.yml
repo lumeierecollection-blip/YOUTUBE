@@ -1,0 +1,33 @@
+name: film-render
+# Renders channel films authored on the explainer-video engine (9:16 Short), keeps mp4 + frames + readcheck.
+# Review artifacts only; receives no secrets and cannot upload. Trigger: edit platform/film/request.json on claude/**.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["platform/film/request.json"]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { style: rsf-saturn, film: red-space-facts/saturn, channel: red-space-facts }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: for t in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && break; sleep 15; done
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+      - name: render ${{ matrix.style }}
+        env: { STYLE: "${{ matrix.style }}", FILM: "${{ matrix.film }}", FILM_CHANNEL: "${{ matrix.channel }}" }
+        run: |
+          mkdir -p /tmp/out
+          bash reverse-engineering/history-maps/render-style.sh > /tmp/out/log.txt 2>&1 || echo "SCRIPT EXIT $?" >> /tmp/out/log.txt
+          tail -60 /tmp/out/log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "film-${{ matrix.style }}", path: /tmp/out }

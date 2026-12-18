@@ -1,0 +1,26 @@
+{
+  "voice": "bm_george",
+  "bgm": "editorial_pulse",
+  "sentences": [
+    { "shot": 0, "text": "Saturn is raining its rings away.", "claim": "Saturn is losing ring material to the planet (model, inferred from infrared emission)", "source": "https://science.nasa.gov/solar-system/nasa-research-reveals-saturn-is-losing-its-rings-at-worst-case-scenario-rate/" },
+    { "shot": 1, "text": "From nearly ten times farther out than Earth, we can still see it happening.", "claim": "Saturn 1432.0 vs Earth 149.6 million km from the Sun, ratio 9.57", "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" },
+    { "shot": 2, "text": "Dark bands in its glow suggest charged ice falling along magnetic field lines.", "claim": "bands at 25-55 degrees latitude seen at Keck in April 2011; ice along field lines is the model", "source": "https://www.jpl.nasa.gov/news/blame-it-on-the-rain-from-saturns-rings/" },
+    { "shot": 3, "text": "One estimate says it could fill an Olympic pool every half hour.", "claim": "researchers estimate an Olympic-sized pool in half an hour", "source": "https://science.nasa.gov/solar-system/nasa-research-reveals-saturn-is-losing-its-rings-at-worst-case-scenario-rate/" },
+    { "shot": 4, "text": "So one model gives the rings under a hundred million years, yet a 2024 simulation says they may be billions of years old.", "claim": "<100 million years with Cassini inflow; 2024 simulation could be about 4.5 billion years", "source": "https://www.ipgp.fr/en/news-and-agenda/news/a-new-perspective-on-the-age-of-saturns-rings" },
+    { "shot": 5, "text": "So a ringless Saturn is hypothetical.", "claim": "closing; ringless Saturn is hypothetical, never observed", "source": "https://science.nasa.gov/solar-system/nasa-research-reveals-saturn-is-losing-its-rings-at-worst-case-scenario-rate/" }
+  ],
+  "events": [
+    { "t": 0.3, "sfx": "whoosh", "gain": 0.4 }, { "t": 1.4, "sfx": "pop", "gain": 0.4 },
+    { "t": 3.6, "sfx": "whoosh", "gain": 0.4 }, { "t": 5.8, "sfx": "radar_ping", "gain": 0.4 },
+    { "t": 7.2, "sfx": "whoosh", "gain": 0.4 }, { "t": 9.1, "sfx": "chime", "gain": 0.4 },
+    { "t": 12, "sfx": "whoosh", "gain": 0.4 }, { "t": 14.6, "sfx": "pop", "gain": 0.4 },
+    { "t": 16.8, "sfx": "whoosh", "gain": 0.4 }, { "t": 18.9, "sfx": "stamp", "gain": 0.5 },
+    { "t": 21, "sfx": "sub_drop", "gain": 0.45 }, { "t": 21.6, "sfx": "stamp", "gain": 0.5 }
+  ],
+  "events_source": "hand placed at shot starts and reveals; no source for these, they are sound design only",
+  "script_basis": "platform/channels/red-space-facts/sample.json scenes[].narration; claims c01-c11 with sources in that file",
+  "engine": "kokoro", "speed": 1.05, "gap_s": 0.3, "lead_s": 0.15, "tail_s": 1.2,
+  "model": "/tmp/kk/kokoro-v1.0.onnx", "voices": "/tmp/kk/voices-v1.0.bin",
+  "demo_duration_s": 24,
+  "shot_starts_demo": [0, 3.6, 7.2, 12, 16.8, 21]
+}

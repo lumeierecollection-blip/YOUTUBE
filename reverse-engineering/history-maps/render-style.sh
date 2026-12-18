@@ -6,6 +6,13 @@ git clone --depth 1 https://github.com/doorlessai/explainer-video ev; cd ev; git
 npm ci 2>&1 | tail -2
 npx playwright-core install chromium --with-deps 2>&1 | tail -2
 s="$STYLE"
+if [ -n "$FILM" ]; then
+  mkdir -p styles/$s/demo
+  cp "$GITHUB_WORKSPACE/platform/film/$FILM/index.html" styles/$s/demo/index.html
+  node "$GITHUB_WORKSPACE/platform/film/inject-palette.mjs" "$FILM_CHANNEL" styles/$s/demo/index.html || { echo "FILM PALETTE FAILED"; exit 3; }
+  sed "s/kurzgesagt-cosmos/$s/g" styles/kurzgesagt-cosmos/style.json > styles/$s/style.json
+  echo "# $s (custom film from platform/film/$FILM)" > styles/$s/STYLE.md
+fi
 cp styles/$s/STYLE.md $O/STYLE.md; cp styles/$s/style.json $O/style.json
 if [ -n "$PALETTE" ]; then
   mkdir -p /tmp/repo-cfg; cp -r "$GITHUB_WORKSPACE/config" /tmp/repo-cfg/ 2>/dev/null
@@ -24,6 +31,7 @@ if [ -f "$NARR" ]; then
   python3 "$HM/narrate.py" inject styles/$s/demo/index.html /tmp/nw/timeline.json 2>&1 | tee -a $O/voice.txt
   cp /tmp/nw/timeline.json $O/timeline.json
 fi
+node core/render/readcheck.mjs $s --aspect 9:16 > $O/readcheck.txt 2>&1
 for a in 9:16; do
   n=$(echo $a | tr ':' 'x')
   echo "RENDER $s $a"; ( time node core/render/render-video.mjs $s --aspect $a --out $O/$s$OUTSUF-$n.mp4 ) 2>&1 | tail -6
