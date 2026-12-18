@@ -11,6 +11,8 @@ per group listed in `reference-topics-2026-12-14.json` (Paper Pitch 5, FMS Short
 | RealLifeLore Shorts (Hidden Past ref) | 3.00 | 26.8 | 1.9 | 0.9 | 0.0 |
 | Moon (Last Clause ref, long) | 3.08 | 15.1 | 2.6 | 1.7 | 1.7 |
 | Football Realm (Rival Lines ref, long) | 3.65 | 16.7 | 3.3 | 2.9 | 1.0 |
+| Kurzgesagt Shorts (Red Space Facts / Gray Matter ref, 5 Shorts, 71 s) | 3.13 | 16.7 | 2.4 | 2.2 | 5.7 |
+| Psych2Go Shorts (Dopamine Loop ref, LOW CONFIDENCE, 7 Shorts, 84 s) | 2.56 | 12.2 | 3.3 | 1.5 | 6.7 |
 | **Ours: ai-tested fixed script** | n/a | 5.6 | 0.0 | 17.8 | 0.0 |
 | **Ours: rival-lines Messi (before)** | n/a | 11.4 | 1.9 | 11.7 | 1.0 |
 | **Ours: hidden-past geohistory (round 12)** | 2.2-2.9 | 15.2 | 0.0 | 8.2 | 0.0 |
@@ -32,5 +34,10 @@ per group listed in `reference-topics-2026-12-14.json` (Paper Pitch 5, FMS Short
 - Reference groups for Football Realm, Moon and AI Search are long-form. Our Rival Lines and Last Clause Shorts are 35-40 s by channel rule, so the
   35-38.5 s fitting window in `platform/production/fitscript.mjs` limits how connected a Rival Lines Short can be. The connected variants added to
   `messi-story.mjs` were tried through `fitScript`: at the voice's pace only some are picked, the rest are dropped to fit. Not rendered.
-- Red Space Facts, Dopamine Loop and Gray Matter have no reference group yet; discovery in progress.
+- Red Space Facts: SolarBalls (median Short 1.1M views, the strongest planet-Shorts channel found) is NOT a script reference: its Shorts carry 1 to 4 spoken
+  words in 5 to 19 s (visual and music only). It is a visual reference only. Kurzgesagt is the script reference and is a science channel, not a space-only one.
+- Dopamine Loop: no emotion-explainer channel with strong Shorts views was found by keyless search (Psych2Go median Short about 53k). Treat its numbers as low-confidence.
+- Reference Shorts run 70-85 s and about 210 words. Our three samples are 48-66 words (20-28 s). Closing that gap needs more sourced claims, not padding;
+  that is a research task per episode, not a wording change.
+- Gray Matter reference search (brain niche) had not finished when this was written.
 - Nothing here has been listened to or watched by a human.
