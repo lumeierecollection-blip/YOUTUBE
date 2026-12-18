@@ -15,9 +15,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { style: rsf-saturn, film: red-space-facts/saturn, channel: red-space-facts }
-          - { style: dl-left-out, film: dopamine-loop/left-out, channel: dopamine-loop }
-          - { style: cs-snipes-photo, film: court-and-spotlight/snipes-photo, channel: court-and-spotlight }
+          - { style: cs-snipes-vox, film: court-and-spotlight/snipes-vox, channel: court-and-spotlight-vox }
+          - { style: cs-snipes-mograph, film: court-and-spotlight/snipes-mograph, channel: court-and-spotlight-mograph }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

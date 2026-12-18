@@ -46,7 +46,7 @@ def main():
             cut = im.convert("RGB")
             cut.save(os.path.join(outdir, p["out"] + ".jpg"), quality=92)
         taken = m.get("DateTimeOriginal", {}).get("value", "")[:10]
-        credits[p["out"]] = {"title": p["title"], "page": info["descriptionurl"], "license": lic, "author": artist, "taken": taken, "size": cut.size}
+        credits[p["out"]] = {"title": p["title"], "page": info["descriptionurl"], "license": lic, "author": artist, "taken": taken, "size": cut.size, "file": p["out"] + (".png" if p.get("cut", True) else ".jpg")}
         print("OK", p["title"], lic, artist, taken, cut.size)
     json.dump(credits, open(os.path.join(outdir, "credits.json"), "w"), indent=2)
 
