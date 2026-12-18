@@ -1,5 +1,5 @@
 name: history-maps-render
-# Renders explainer-video history-map styles on a clean runner (both aspects), keeps mp4 + contact sheets + measurements.
+# Renders explainer-video history-map styles on a clean runner (9:16 Shorts only), keeps mp4 + contact sheets + measurements.
 # Review artifacts only. Nothing is uploaded to YouTube. Trigger: edit reverse-engineering/history-maps/request.json.
 on:
   push:
@@ -16,6 +16,13 @@ jobs:
       matrix:
         include:
           - { style: geohistory-map-chronicle, palette: "1" }
+          - { style: eastory-frontline-map }
+          - { style: rise-fall-map-essay }
+          - { style: battle-map-tactics }
+          - { style: ancient-civ-mapboard }
+          - { style: empire-territory-timelapse }
+          - { style: spotlight-map-flyover }
+          - { style: empire-rank-timeline }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

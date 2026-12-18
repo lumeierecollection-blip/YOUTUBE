@@ -12,7 +12,7 @@ if [ -n "$PALETTE" ]; then
   node "$GITHUB_WORKSPACE/reverse-engineering/history-maps/patch-palette.mjs" $s styles/$s/demo/index.html > $O/palette.txt 2>&1 || { echo "PALETTE PATCH FAILED"; cat $O/palette.txt; exit 3; }
   OUTSUF="-realmap"
 fi
-for a in 16:9 9:16; do
+for a in 9:16; do
   n=$(echo $a | tr ':' 'x')
   echo "RENDER $s $a"; ( time node core/render/render-video.mjs $s --aspect $a --out $O/$s$OUTSUF-$n.mp4 ) 2>&1 | tail -6
   m=$O/$s$OUTSUF-$n.mp4; [ -f "$m" ] || continue
