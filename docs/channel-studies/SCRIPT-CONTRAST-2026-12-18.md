@@ -12,6 +12,8 @@ per group listed in `reference-topics-2026-12-14.json` (Paper Pitch 5, FMS Short
 | Moon (Last Clause ref, long) | 3.08 | 15.1 | 2.6 | 1.7 | 1.7 |
 | Football Realm (Rival Lines ref, long) | 3.65 | 16.7 | 3.3 | 2.9 | 1.0 |
 | Kurzgesagt Shorts (Red Space Facts / Gray Matter ref, 5 Shorts, 71 s) | 3.13 | 16.7 | 2.4 | 2.2 | 5.7 |
+| AsapSCIENCE Shorts (Gray Matter ref, 4 Shorts, 68 s) | 2.81 | 16.5 | 3.9 | 0.6 | 7.6 |
+| Neuroscientifically Challenged Shorts (Gray Matter topic fit, 4 Shorts, 44 s) | 3.50 | NOT RELIABLE (captions have no punctuation) | 2.9 | 1.3 | 0.0 |
 | Psych2Go Shorts (Dopamine Loop ref, LOW CONFIDENCE, 7 Shorts, 84 s) | 2.56 | 12.2 | 3.3 | 1.5 | 6.7 |
 | **Ours: ai-tested fixed script** | n/a | 5.6 | 0.0 | 17.8 | 0.0 |
 | **Ours: rival-lines Messi (before)** | n/a | 11.4 | 1.9 | 11.7 | 1.0 |
@@ -39,5 +41,7 @@ per group listed in `reference-topics-2026-12-14.json` (Paper Pitch 5, FMS Short
 - Dopamine Loop: no emotion-explainer channel with strong Shorts views was found by keyless search (Psych2Go median Short about 53k). Treat its numbers as low-confidence.
 - Reference Shorts run 70-85 s and about 210 words. Our three samples are 48-66 words (20-28 s). Closing that gap needs more sourced claims, not padding;
   that is a research task per episode, not a wording change.
-- Gray Matter reference search (brain niche) had not finished when this was written.
+- Gray Matter references: AsapSCIENCE (median Short 77k views) and Neuroscientifically Challenged (31k, closest topic) from the brain search; both small audiences.
+  Sentence length for Neuroscientifically Challenged reads as 140 words because its captions carry no sentence punctuation; ignore that cell.
+  Each group was only 4 videos with usable captions; treat all medians as indicative.
 - Nothing here has been listened to or watched by a human.
