@@ -1,0 +1,77 @@
+{
+  "topic_slug": "death-valley-lake-manly-return-december-2026",
+  "strongest_angle": "Examine how 1.73 inches of rainfall from a December storm across Death Valley's salt flats resurrected the ephemeral Lake Manly for the third time since 2023.",
+  "key_facts": [
+    {
+      "fact": "A storm dropping 1.73 inches of rain at Furnace Creek in Death Valley National Park caused the ephemeral Lake Manly to re-emerge for the third time since 2023.",
+      "source_url": "https://earthsky.org/earth/death-valley-lake-manly-dec-2026",
+      "source_name": "EarthSky",
+      "confidence": "high"
+    },
+    {
+      "fact": "Vast low-lying salt flats stretching across roughly 200 square miles in Death Valley National Park were transformed by the December storm.",
+      "source_url": "https://www.theguardian.com/environment/2026/dec/12/death-valley-lake-manly",
+      "source_name": "The Guardian",
+      "confidence": "high"
+    },
+    {
+      "fact": "The 1.73 inches of rain delivered by the December 1-2 storm accounted for roughly 80% of Death Valley's typical annual rainfall.",
+      "source_url": "https://www.accuweather.com/en/leisure-recreation/death-valley-lake-returns-after-december-rain/1971995",
+      "source_name": "AccuWeather",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Rainfall amount",
+      "value": 1.73,
+      "unit": "inches",
+      "source_url": "https://www.accuweather.com/en/leisure-recreation/death-valley-lake-returns-after-december-rain/1971995"
+    },
+    {
+      "label": "Salt flats area",
+      "value": 200,
+      "unit": "square miles",
+      "source_url": "https://www.theguardian.com/environment/2026/dec/12/death-valley-lake-manly"
+    },
+    {
+      "label": "Return frequency count",
+      "value": 3,
+      "unit": "times since 2023",
+      "source_url": "https://earthsky.org/earth/death-valley-lake-manly-dec-2026"
+    },
+    {
+      "label": "Typical annual rainfall percentage",
+      "value": 80,
+      "unit": "percent",
+      "source_url": "https://www.accuweather.com/en/leisure-recreation/death-valley-lake-returns-after-december-rain/1971995"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Death Valley National Park",
+      "kind": "place"
+    },
+    {
+      "name": "Lake Manly",
+      "kind": "place"
+    },
+    {
+      "name": "Furnace Creek",
+      "kind": "place"
+    },
+    {
+      "name": "EarthSky",
+      "kind": "organization"
+    },
+    {
+      "name": "The Guardian",
+      "kind": "organization"
+    },
+    {
+      "name": "AccuWeather",
+      "kind": "organization"
+    }
+  ]
+}
