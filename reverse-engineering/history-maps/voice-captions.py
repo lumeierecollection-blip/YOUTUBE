@@ -11,7 +11,7 @@ tmp = tempfile.mkdtemp()
 S = spec["sentences"]; words = []; wavs = []
 for i, s in enumerate(S):
     wav = os.path.join(tmp, f"s{i}.wav")
-    r = tts_align.generate_voiceover(s["text"], wav, voice=spec["voice"])
+    r = tts_align.generate_voiceover(s["text"], wav, voice=spec["voice"], rate=spec.get("rate", "+0%"))
     if r["engine"] != "edge-tts" and "edge" not in str(r["engine"]).lower():
         print("WARNING: TTS engine was", r["engine"], "not edge-tts"); sys.exit(1)
     end = s["start_s"] + r["duration"]
