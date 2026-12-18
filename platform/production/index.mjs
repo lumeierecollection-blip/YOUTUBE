@@ -30,7 +30,13 @@ export async function narrate({ text, edgeVoice, outDir, name = "voice-track", g
   const hasGemini = ["GEMINI_API_KEY_1", "GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3", "GEMINI_API_KEY_4"].some((k) => process.env[k]);
   let engine = null;
   const notes = [];
-  if (hasGemini && process.env.TTS_PROVIDER !== "edge") {
+  if (process.env.TTS_PROVIDER === "kokoro") {
+    const kv = process.env.KOKORO_VOICE || "bm_george";
+    const r = spawnSync(process.platform === "win32" ? "python" : "python3", [join(ROOT, "platform/production/tts_kokoro.py"), "--voice", kv, "--speed", process.env.KOKORO_SPEED || "1.0", "--file", input, "--mp3", mp3, "--srt", srt, "--words", wordsFile], { encoding: "utf8", timeout: 900000, cwd: ROOT });
+    if (r.status === 0 && existsSync(wordsFile)) engine = `kokoro:${kv}`;
+    else throw new Error(`TTS_PROVIDER=kokoro was requested and failed; no fallback voice is used: ${String(r.stderr || r.stdout).trim().split("
+").slice(-3).join(" | ").slice(0, 400)}`);
+  } else if (hasGemini && process.env.TTS_PROVIDER !== "edge") {
     const g = await geminiVoice(edgeVoice, gravity, voice);
     const r = spawnSync("python3", [join(ROOT, "src/utils/tts_gemini.py"), "--voice", g.voice, "--style", style || g.style, "--file", input, "--mp3", mp3, "--srt", srt, "--words", wordsFile], { encoding: "utf8", timeout: 600000, cwd: ROOT });
     if (r.status === 0 && existsSync(wordsFile)) engine = `gemini:${g.voice}`;
