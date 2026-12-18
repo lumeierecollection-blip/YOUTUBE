@@ -1,0 +1,71 @@
+{
+  "topic_slug": "noaa-experimental-northeast-pacific-ocean-forecast",
+  "strongest_angle": "NOAA launched its first seasonal high-resolution regional ocean forecast system for the Northeast Pacific to track unprecedented warm waters and marine heat waves during the strongest El Niño on record, providing crucial data through spring 2027.",
+  "key_facts": [
+    {
+      "fact": "On December 3, 2026, NOAA Research announced the launch of its first-ever experimental seasonal high-resolution ocean forecasts for the Northeast Pacific, covering the entire west coast of North America.",
+      "source_url": "https://research.noaa.gov/as-el-nino-looms-noaa-debuts-experimental-northeast-pacific-regional-ocean-forecast",
+      "source_name": "NOAA Research",
+      "confidence": "high"
+    },
+    {
+      "fact": "The portal provides reforecasts spanning the years 1993 to 2024 to support seasonal forecasts for the Northeast Pacific and the U.S. West Coast.",
+      "source_url": "https://www.integratedecosystemassessment.noaa.gov/news/new-seasonal-forecast-products-available-northeast-pacific",
+      "source_name": "Integrated Ecosystem Assessment",
+      "confidence": "high"
+    },
+    {
+      "fact": "The new forecasting model predicts much warmer West Coast and Gulf of Alaska waters through at least the spring of 2027.",
+      "source_url": "https://www.ecoticias.com/en/noaa-experimental-ocean-forecast-northeast-pacific-el-nino-west-coast/54810",
+      "source_name": "Ecoticias",
+      "confidence": "medium"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Start year for portal reforecasts",
+      "value": 1993,
+      "unit": "year",
+      "source_url": "https://www.integratedecosystemassessment.noaa.gov/news/new-seasonal-forecast-products-available-northeast-pacific"
+    },
+    {
+      "label": "End year for portal reforecasts",
+      "value": 2024,
+      "unit": "year",
+      "source_url": "https://www.integratedecosystemassessment.noaa.gov/news/new-seasonal-forecast-products-available-northeast-pacific"
+    },
+    {
+      "label": "Forecast projected through spring",
+      "value": 2027,
+      "unit": "year",
+      "source_url": "https://www.ecoticias.com/en/noaa-experimental-ocean-forecast-northeast-pacific-el-nino-west-coast/54810"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "NOAA",
+      "kind": "organization"
+    },
+    {
+      "name": "Northeast Pacific",
+      "kind": "place"
+    },
+    {
+      "name": "North America",
+      "kind": "place"
+    },
+    {
+      "name": "Gulf of Alaska",
+      "kind": "place"
+    },
+    {
+      "name": "Emily Ashe",
+      "kind": "person"
+    },
+    {
+      "name": "Geophysical Fluid Dynamics Laboratory",
+      "kind": "organization"
+    }
+  ]
+}

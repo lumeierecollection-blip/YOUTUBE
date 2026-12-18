@@ -1,0 +1,92 @@
+{
+  "channel_id": "17",
+  "topic_slug": "noaa-experimental-northeast-pacific-ocean-forecast",
+  "format": "shorts",
+  "hook": "Unprecedented warm waters off North America are now forecasted through 2027.",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "0:00-0:05",
+      "voiceover": "Unprecedented warm waters off North America are now forecasted through 2027.",
+      "visual_cue": "Satellite thermal map displaying rising ocean surface temperatures along the North American coastline.",
+      "sfx_cue": "Low atmospheric rumble with sub-bass swell",
+      "b_roll": [
+        "Pacific Ocean satellite thermal animation",
+        "Ocean surface aerial drone footage"
+      ],
+      "animation_cue": "Slow zoom into North American Pacific coastline",
+      "transition_out": "Quick whip pan right",
+      "text_overlay": {
+        "text": "PACIFIC OCEAN FORECAST THROUGH 2027"
+      }
+    },
+    {
+      "id": "setup",
+      "timing": "0:05-0:20",
+      "voiceover": "On December 3, 2026, NOAA launched ocean forecasts for the Northeast Pacific. The portal analyzes historical reforecasts spanning 1993 to 2024. Will the new forecasting model predict warmer waters for the Gulf of Alaska through 2027?",
+      "visual_cue": "Data visualization showing regional ocean mapping from 1993 to 2024 extending into the Gulf of Alaska.",
+      "sfx_cue": "Subtle digital data telemetry chimes",
+      "b_roll": [
+        "NOAA research ship in open ocean",
+        "Gulf of Alaska shoreline aerial shot"
+      ],
+      "animation_cue": "Timeline slider scanning across 1993 to 2024 dataset",
+      "transition_out": "Dissolve",
+      "text_overlay": {
+        "text": "NOAA REGIONAL REFORECAST SYSTEM (1993-2024)"
+      }
+    },
+    {
+      "id": "rehook",
+      "timing": "0:20-0:26",
+      "voiceover": "Except models predict warmer West Coast waters lasting through spring 2027.",
+      "visual_cue": "Graphic model depicting persistent heat anomaly expanding along the West Coast towards 2027.",
+      "sfx_cue": "Deep bass drop pulse",
+      "b_roll": [
+        "Waves crashing on North American Pacific coast",
+        "Oceanographic sonar display screen"
+      ],
+      "animation_cue": "Thermal gradient pulse sliding into 2027 marker",
+      "transition_out": "Fast crossfade",
+      "text_overlay": {
+        "text": "WARMING PROJECTED THROUGH SPRING 2027"
+      }
+    },
+    {
+      "id": "payoff",
+      "timing": "0:26-0:40",
+      "voiceover": "The experimental forecast tracks marine heat waves during record El Niño conditions. NOAA provides crucial regional ocean data for the Northeast Pacific through the spring of 2027.",
+      "visual_cue": "High-resolution model render mapping sea surface temperature anomalies during El Niño conditions.",
+      "sfx_cue": "Rising synthetic tone resolving into calm ambient pad",
+      "b_roll": [
+        "Marine research buoy afloat in Pacific waters",
+        "NOAA laboratory supercomputer screen visual"
+      ],
+      "animation_cue": "Split frame highlighting El Niño thermal belt",
+      "transition_out": "Fade to black",
+      "text_overlay": {
+        "text": "EXPERIMENTAL EL NIÑO TRACKING SYSTEM"
+      }
+    },
+    {
+      "id": "close",
+      "timing": "0:40-0:45",
+      "voiceover": "Ocean tracking continues across the Northeast Pacific through spring 2027.",
+      "visual_cue": "Wide wide-angle shot of the Pacific ocean horizon under sunset.",
+      "sfx_cue": "Sustained low oceanic ambient chime",
+      "b_roll": [
+        "Pacific Ocean horizon sunset wide shot"
+      ],
+      "animation_cue": "Slow outward camera pull",
+      "transition_out": "Fade out",
+      "text_overlay": {
+        "text": "NORTHEAST PACIFIC OCEAN TRACKING"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://research.noaa.gov/as-el-nino-looms-noaa-debuts-experimental-northeast-pacific-regional-ocean-forecast",
+    "https://www.integratedecosystemassessment.noaa.gov/news/new-seasonal-forecast-products-available-northeast-pacific",
+    "https://www.ecoticias.com/en/noaa-experimental-ocean-forecast-northeast-pacific-el-nino-west-coast/54810"
+  ]
+}
