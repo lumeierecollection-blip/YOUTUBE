@@ -53,3 +53,6 @@ for a in 9:16; do
   fi
 done
 ls -la $O
+if [ -n "$FILM" ]; then
+  ls $O/*.mp4 >/dev/null 2>&1 || { echo "FILM RENDER PRODUCED NO MP4"; tail -20 $O/readcheck.txt; exit 5; }
+fi

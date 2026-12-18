@@ -21,6 +21,6 @@
   "script_basis": "platform/channels/red-space-facts/sample.json scenes[].narration; claims c01-c11 with sources in that file",
   "engine": "kokoro", "speed": 1.05, "gap_s": 0.3, "lead_s": 0.15, "tail_s": 1.2,
   "model": "/tmp/kk/kokoro-v1.0.onnx", "voices": "/tmp/kk/voices-v1.0.bin",
-  "demo_duration_s": 24,
-  "shot_starts_demo": [0, 3.6, 7.2, 12, 16.8, 21]
+  "demo_duration_s": 27,
+  "shot_starts_demo": [0, 3.6, 7.2, 12, 16.8, 24]
 }

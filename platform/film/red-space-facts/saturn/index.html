@@ -20,12 +20,12 @@
     [3.6, 7.2, "Distance", "Nearly ten times farther out than Earth."],
     [7.2, 12, "Mechanism", "Dark bands suggest ice falling along field lines."],
     [12, 16.8, "Scale", "One estimate: an Olympic pool every half hour."],
-    [16.8, 21, "Disputed age", "Under 100 million years, or billions."],
-    [21, 24, "Hypothetical", "A ringless Saturn is hypothetical."],
+    [16.8, 24, "Disputed age", "Under 100 million years, or billions."],
+    [24, 27, "Hypothetical", "A ringless Saturn is hypothetical."],
   ].map(([start, end, title, text]) => ({ start, end, title, text }));
 
   const st = new ExplainerStage({
-    id: "rsf-saturn", title: "Saturn Ring Rain", fps: 30, duration: 24, bg: PAL.bg, chapters, captions: [],
+    id: "rsf-saturn", title: "Saturn Ring Rain", fps: 30, duration: 27, bg: PAL.bg, chapters, captions: [],
     events: [],
   });
   st.meta.bgm = "editorial_pulse";
@@ -112,7 +112,7 @@
   function grainPos(gr, t, cx, cy, R, tilt, speedK = 1) {
     const u = ((t * gr.spd * speedK + gr.off) % 1 + 1) % 1;
     const lamEnd = Math.acos(1 / Math.sqrt(gr.L));
-    const lam = lamEnd * Easing.easeInQuad(u) * gr.hemi;
+    const lam = lamEnd * Easing.easeInCubic(u) * gr.hemi;
     const r = gr.L * cos(lam) ** 2;
     const rho = r * cos(lam), z = r * sin(lam);
     const X = rho * cos(gr.phi), D = rho * sin(gr.phi);
@@ -200,7 +200,7 @@
         const gr = grains[i % grains.length];
         for (const side of [-1, 1]) {
           const u = ((t * gr.spd * 1.1 + gr.off + (side > 0 ? 0.31 : 0)) % 1 + 1) % 1;
-          const lamEnd = Math.acos(1 / Math.sqrt(gr.L)), lam = lamEnd * Easing.easeInQuad(u) * gr.hemi, r = gr.L * cos(lam) ** 2;
+          const lamEnd = Math.acos(1 / Math.sqrt(gr.L)), lam = lamEnd * Easing.easeInCubic(u) * gr.hemi, r = gr.L * cos(lam) ** 2;
           g.globalAlpha = smoothstep(0, 0.1, u) * (1 - smoothstep(0.92, 1, u)) * smoothstep(1.2, 2.2, t);
           disc(cx + side * R * r * cos(lam), cy - R * r * sin(lam), 6, PAL.ice);
         }
@@ -224,7 +224,7 @@
     const sx = port ? W * 0.5 : W * 0.22, sy = port ? H * 0.2 : H * 0.28;
     saturn(sx, sy, port ? 74 : 70, 0.34);
     for (let i = 0; i < 18; i++) {
-      const u = (t * 0.7 + i / 18) % 1, x = sx + sin(i * 2.1) * 60 * (1 - u) + (px - sx) * Easing.easeInQuad(u), y =lerp(sy + 70, py - 20, Easing.easeInQuad(u));
+      const u = (t * 0.7 + i / 18) % 1, x = sx + sin(i * 2.1) * 60 * (1 - u) + (px - sx) * Easing.easeInCubic(u), y =lerp(sy + 70, py - 20, Easing.easeInCubic(u));
       g.globalAlpha = smoothstep(0, 0.1, u) * (1 - smoothstep(0.9, 1, u)); disc(x, y, 7, PAL.ice);
     }
     g.globalAlpha = 1;
@@ -253,15 +253,15 @@
   }
   function s4(t, p) {
     const W = st.W, H = st.H, port = P();
-    const thin = lerp(1, 0.18, ease(t, 0.5, 3.6));
+    const thin = lerp(1, 0.18, ease(t, 0.5, 6.5));
     const sx = port ? W / 2 : W * 0.24, sy = port ? H * 0.2 : H * 0.5, R = port ? 105 : 160;
     saturn(sx, sy, R, 0.34, { ringK: thin });
     const cw = port ? W - 2 * st.safe.x : 520, ch = port ? 250 : 270;
     const ax = port ? W / 2 : W * 0.66, ay = port ? H * 0.43 : H * 0.34, by = port ? H * 0.43 + ch + 70 : H * 0.34 + ch + 50;
-    card(ax, ay, cw, ch, "< 100 million years", "ring rain + inflow Cassini measured", "model · NASA, Dec 2018", PAL.warn, smoothstep(1.0, 1.6, t));
-    card(ax, by, cw, ch, "~4.5 billion years", "\"could be as old as the Solar System\"", "2024 simulation · IPGP, Jan 2025", PAL.good, smoothstep(2.1, 2.7, t));
-    chip("DISPUTED", ax, (ay + by) / 2, PAL.planet, 30, smoothstep(2.9, 3.4, t));
-    source("NASA, 17 Dec 2018 · IPGP, 23 Jan 2025", t, 0, 4.2);
+    card(ax, ay, cw, ch, "< 100 million years", "ring rain + inflow Cassini measured", "model · NASA, Dec 2018", PAL.warn, smoothstep(0.9, 1.5, t));
+    card(ax, by, cw, ch, "~4.5 billion years", "\"could be as old as the Solar System\"", "2024 simulation · IPGP, Jan 2025", PAL.good, smoothstep(3.3, 3.9, t));
+    chip("DISPUTED", ax, (ay + by) / 2, PAL.planet, 30, smoothstep(4.6, 5.1, t));
+    source("NASA, 17 Dec 2018 · IPGP, 23 Jan 2025", t, 0, 7.2);
   }
 
   // 5 · the planet alone; hypothetical status owns the top of the frame.
