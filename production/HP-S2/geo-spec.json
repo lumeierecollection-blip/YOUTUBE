@@ -171,7 +171,7 @@
    "lon": -123.07,
    "lat": 49.0025,
    "at": "drive",
-   "until": "end",
+   "until": "outro",
    "kind": "x",
    "color": "#ff4d4d"
   },
@@ -179,7 +179,7 @@
    "lon": -122.756,
    "lat": 49.0025,
    "at": "twenty",
-   "until": "end",
+   "until": "outro",
    "kind": "x",
    "color": "#ff4d4d"
   }
@@ -206,13 +206,14 @@
     "to": -123.25
    },
    "color": "#ffd23f",
-   "width": 9,
+   "width": 14,
    "at": "par",
    "until": "back",
    "dur": 2.0,
    "label": "49° NORTH",
    "labelAt": 0.45,
-   "ldy": -46
+   "ldy": -46,
+   "labelSize": 40
   },
   {
    "id": "cutline",
@@ -270,7 +271,7 @@
    "color": "#7fd6ff",
    "width": 9,
    "at": "drive",
-   "until": "end",
+   "until": "outro",
    "dur": 2.6,
    "mover": true,
    "dash": true,

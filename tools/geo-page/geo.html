@@ -93,7 +93,7 @@
       const [qx, qy] = P(ex, ey); g.lineTo(qx, qy); g.stroke(); g.setLineDash([]);
       if (l.mover && u < 1) { g.fillStyle = "#fff"; g.beginPath(); g.arc(qx, qy, 14, 0, Math.PI * 2); g.fill(); g.strokeStyle = "#111"; g.lineWidth = 4; g.stroke(); }
       if (l.label && u > 0.5) { const p = L.pts[Math.floor(L.pts.length * (l.labelAt || 0.5))], [lx, ly] = P(p[0], p[1]);
-        text(l.label, clamp(lx + (l.ldx || 0), SAFE + 200, W - SAFE - 200), ly + (l.ldy || -40), 30, { color: l.color || "#ffd23f" }); }
+        text(l.label, clamp(lx + (l.ldx || 0), SAFE + 200, W - SAFE - 200), ly + (l.ldy || -40), l.labelSize || 30, { color: l.color || "#ffd23f" }); }
       g.globalAlpha = 1;
     }
     for (const m of SP.markers || []) {
