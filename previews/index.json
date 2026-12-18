@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-18T11:48:55.771Z",
+  "rebuilt_at": "2026-12-18T12:02:45.302Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -61,21 +61,21 @@
     {
       "key": "court-and-spotlight",
       "agent": "agent-court-and-spotlight",
-      "stage": "finished",
-      "status": "ok",
-      "at": "2026-12-18T11:48:55.395Z",
+      "stage": "started",
+      "status": "running",
+      "at": "2026-12-18T12:01:09.501Z",
       "branch": "claude/preview-court-and-spotlight-lastclause-motion-proof",
-      "commit": "79658780",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/50282996935#artifacts)",
-      "sheet": "[contact-sheet.jpg](court-and-spotlight/run-50282996935-1/contact-sheet.jpg)",
-      "scenes": "[scene-s1.jpg](court-and-spotlight/run-50282996935-1/scene-s1.jpg) [scene-s2.jpg](court-and-spotlight/run-50282996935-1/scene-s2.jpg) [scene-s3.jpg](court-and-spotlight/run-50282996935-1/scene-s3.jpg) [scene-s4.jpg](court-and-spotlight/run-50282996935-1/scene-s4.jpg)",
+      "commit": "fad8bc5c",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/50290464374#artifacts)",
+      "sheet": "",
+      "scenes": "",
       "voice": "",
       "script": "",
-      "plan": "[scene-plan.json](court-and-spotlight/run-50282996935-1/scene-plan.json)",
-      "qa": "[qa-report.json](court-and-spotlight/run-50282996935-1/qa-report.json)",
+      "plan": "",
+      "qa": "",
       "blocker": "",
       "lastOk": "2026-12-18T11:48:55.395Z",
-      "run": "run-50282996935-1"
+      "run": "run-50290464374-1"
     },
     {
       "key": "dopamine-loop",
