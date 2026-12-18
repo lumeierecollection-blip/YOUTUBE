@@ -1,0 +1,37 @@
+{
+  "_readme": "Per-channel approved visual baseline. scripts/gate-visual-baseline.mjs reads this. A channel with status != approved has NO approved composition: the gate returns BLOCKED, it never falls back to an old template. Measured thresholds come from real renders (see docs/visual-rebuild/baselines/HIDDEN-PAST-BASELINE.md), not from guesses.",
+  "global": {
+    "forbidden_fallbacks": ["static-slideshow", "zoomed-screenshot", "generic-stock-footage", "caption-only-animation", "repetitive-template-transitions", "old-rejected-shorts-template"],
+    "on_engine_failure": "report the failure, try a documented fallback engine from the channel's fallback_engines, keep the required characteristics; if that is impossible stop with BLOCKED"
+  },
+  "channels": {
+    "hidden-past": {
+      "status": "approved",
+      "approved_by": "owner, 2026-12-18 (corrective mission): happy with the most recent History Shorts",
+      "format": "short",
+      "approved_compositions": ["HiddenPastSatShort"],
+      "forbidden_compositions": ["HiddenPastVoxBeats", "HiddenPastVoxCapone", "HiddenPastVoxCrime", "HiddenPastVoxHans", "HiddenPastVoxZim", "HiddenPastDocShort"],
+      "baseline_commit": "597b9dd7109eef00627e231aee7ac9d3f8e29dc3",
+      "baseline_files": [
+        "platform/channels/hidden-past/sat-short-preview.mjs",
+        "platform/channels/hidden-past/sat-stories.mjs",
+        "src/skills/remotion-render/channels/hidden-past/sat-short.jsx",
+        "src/skills/remotion-render/channels/lf2/geomap.jsx"
+      ],
+      "identity": "one continuous satellite-map camera (Sentinel-2 imagery via GeoMap), overlays drawn on the imagery as the sentence is spoken, word-timed heavy captions, locator inset, computed routes and boundaries",
+      "measured": {
+        "duration_s": [25, 36],
+        "hard_cuts_max": 3,
+        "longest_freeze_s_max": 1.5,
+        "mean_ydif_min": 0.6
+      },
+      "fallback_engines": [],
+      "improvements_allowed": "animated map transitions, timelines, document reveals, camera moves, layered compositions, as long as the satellite-map identity and the measured traits above hold",
+      "open_owner_decision": "channel.json forbids moving archival photographs; the camera mandate asks for movement through documents. Undecided."
+    },
+    "court-and-spotlight": { "status": "playbook-pending", "format": "long", "approved_compositions": [], "note": "The Last Clause: previous slideshow output is a failed benchmark. Needs new Moon research and an approved benchmark before any composition is approved." },
+    "ai-tested": { "status": "playbook-pending", "format": "long", "approved_compositions": [], "note": "Needs new faceless tech-documentary reference research and an approved benchmark." },
+    "rival-lines": { "status": "playbook-pending", "format": "long", "approved_compositions": [], "note": "Needs football tactical reference research and an approved benchmark with accurate tactical animation." }
+  },
+  "default_for_unlisted_channels": { "status": "playbook-pending", "approved_compositions": [] }
+}
