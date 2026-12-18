@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Court and Spotlight: Snipes polymatter</title>
+</head>
+<body>
+<script type="module">
+import { ExplainerStage } from "/core/runtime/stage.js";
+import { TAU, lerp, clamp, smoothstep } from "/core/runtime/motion.js";
+
+// Colours come from config/film-palette.json["court-and-spotlight-polymatter"], injected by platform/film/inject-palette.mjs.
+const PAL = /*PAL*/{"relief":"#191F18","ice":"#F0F7EF","blue":"#13359D","cream":"#F9F4E8","clay":"#D56242","teal":"#64AEA5","ink":"#192D49","green":"#64C66A","gold":"#FFCB49","dim":"#8FA08C"}/*PAL*/;
+const SANS = '"DM Sans", "Helvetica Neue", Arial, sans-serif';
+const GEO = 'Georgia, "Times New Roman", serif';
+const MONO = '"JetBrains Mono", "Courier New", monospace';
+
+const chapters = [
+  { start: 0, end: 5, title: "Sentence", text: "Wesley Snipes got three years in prison, over tax returns he never filed." },
+  { start: 5, end: 9.5, title: "Verdict", text: "A jury found him guilty in February, on failure-to-file charges." },
+  { start: 9.5, end: 14.5, title: "Acquitted", text: "It acquitted him of five other charges, including felony tax fraud." },
+  { start: 14.5, end: 20, title: "Allegation", text: "Prosecutors alleged he earned at least thirteen point eight million dollars in those years." },
+  { start: 20, end: 25.5, title: "Sentence", text: "They sought the maximum, and the judge gave him three years." },
+];
+const st = new ExplainerStage({ id: "cs-polymatter", title: "cs-polymatter", bg: "#191F18", duration: 25.5, fps: 30, chapters, captions: [], events: [] });
+st.meta.bgm = "editorial_pulse";
+st.meta.narration = chapters.map((c) => c.text).join(" ");
+const g = st.ctx, W = () => st.W, H = () => st.H, LM = 72;
+const ease = (s, a, b) => smoothstep(a, b, s);
+const outQ = (x) => 1 - Math.pow(1 - clamp(x, 0, 1), 4);
+const backQ = (x) => { x = clamp(x, 0, 1); const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+
+// Every image is a real photo fetched in CI from Wikimedia Commons with its licence checked. A missing one stops the render on purpose.
+const CR = await (await fetch("./credits.json")).json();
+const IMG = {};
+for (const k of Object.keys(CR)) { const im = new Image(); im.src = "./" + CR[k].file; await im.decode(); IMG[k] = im; }
+const credit = (k, extra) => `Photo: ${CR[k].author.slice(0, 34)}${CR[k].taken ? ", " + CR[k].taken.slice(0, 4) : ""}, ${CR[k].license}${extra || ""}`;
+
+// Own text drawing so measure and draw always agree. o: fill, stroke, lw, align, alpha, rot, ls (letter spacing), family, weight
+function txt(str, x, y, size, o = {}) {
+  g.save(); g.font = `${o.weight || 900} ${size}px ${o.family || SANS}`; g.textAlign = o.align || "left"; g.textBaseline = "middle";
+  g.globalAlpha = o.alpha == null ? 1 : o.alpha;
+  if (o.ls != null) g.letterSpacing = o.ls + "px";
+  if (o.rot) { g.translate(x, y); g.rotate(o.rot); x = 0; y = 0; }
+  if (o.shadow) { g.shadowColor = "rgba(0,0,0,.45)"; g.shadowBlur = o.shadow; g.shadowOffsetY = 4; }
+  if (o.stroke) { g.lineWidth = o.lw || 6; g.strokeStyle = o.stroke; g.lineJoin = "round"; g.strokeText(str, x, y); }
+  if (o.fill) { g.fillStyle = o.fill; g.fillText(str, x, y); }
+  g.restore();
+}
+function tw(str, size, o = {}) { g.save(); g.font = `${o.weight || 900} ${size}px ${o.family || SANS}`; if (o.ls != null) g.letterSpacing = o.ls + "px"; const w = g.measureText(str).width; g.restore(); return w; }
+// Font size that makes `str` exactly `width` wide.
+function fitSize(str, width, o = {}) { return 100 * width / tw(str, 100, o); }
+
+// Cover-fit a photo into a rect, focus fx, fy (0..1), zoom >= 1.
+function fit(k, x, y, w, h, o = {}) {
+  const im = IMG[k], z = o.zoom || 1, sc = Math.max(w / im.naturalWidth, h / im.naturalHeight) * z, dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
+  const fx = o.fx == null ? 0.5 : o.fx, fy = o.fy == null ? 0.4 : o.fy;
+  const ox = clamp(w / 2 - fx * dw, w - dw, 0), oy = clamp(h / 2 - fy * dh, h - dh, 0);
+  g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.globalAlpha = o.alpha == null ? 1 : o.alpha;
+  if (o.filter) g.filter = o.filter;
+  g.drawImage(im, x + ox, y + oy, dw, dh); g.restore();
+}
+function circlePhoto(k, cx, cy, r, o = {}) {
+  const im = IMG[k], z = o.zoom || 1, sc = Math.max(2 * r / im.naturalWidth, 2 * r / im.naturalHeight) * z, dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
+  const fx = o.fx == null ? 0.5 : o.fx, fy = o.fy == null ? 0.4 : o.fy;
+  const ox = clamp(r - fx * dw, 2 * r - dw, 0), oy = clamp(r - fy * dh, 2 * r - dh, 0);
+  g.save(); g.globalAlpha = o.alpha == null ? 1 : o.alpha; g.beginPath(); g.arc(cx, cy, r, 0, TAU); g.clip();
+  if (o.filter) g.filter = o.filter;
+  g.drawImage(im, cx - r + ox, cy - r + oy, dw, dh); g.restore();
+}
+// Cutout PNG, bottom-anchored, scaled to height h.
+function cutout(k, cx, bottom, h, s, a, o = {}) {
+  const p = outQ((s - a) / 0.7); if (p <= 0) return;
+  const im = IMG[k], sc = h / im.naturalHeight, w = im.naturalWidth * sc;
+  g.save(); g.globalAlpha = Math.min(1, p * 1.6); g.shadowColor = "rgba(0,0,0,.55)"; g.shadowBlur = 40; g.shadowOffsetY = 12;
+  g.drawImage(im, cx - w / 2 + (1 - p) * 160 * (o.dir || 0), bottom - h + (1 - p) * 120, w, h); g.restore();
+}
+function chip(str, x, y, s, a, o = {}) {
+  const p = outQ((s - a) / 0.4); if (p <= 0) return 0;
+  const size = o.size || 28, w = tw(str, size, { family: MONO, weight: 800, ls: 1 }) + 48;
+  g.save(); g.globalAlpha = p; g.fillStyle = o.fill; if (o.round) { g.beginPath(); g.roundRect(x, y - 32, w, 64, 32); g.fill(); } else g.fillRect(x, y - 32, w, 64); g.restore();
+  txt(str, x + 24, y + 1, size, { family: MONO, weight: 800, fill: o.color, ls: 1, alpha: p });
+  return w;
+}
+function source(str, cr, s, ink, dim) {
+  const p = ease(s, 0.6, 1.1);
+  g.save(); g.globalAlpha = p * 0.45; g.fillStyle = ink; g.fillRect(LM, st.safe.bottom - 112, W() - 2 * LM, 2); g.restore();
+  txt(str, LM, st.safe.bottom - 80, 24, { family: MONO, weight: 600, fill: ink, alpha: p });
+  txt(cr, LM, st.safe.bottom - 40, 20, { family: MONO, weight: 400, fill: dim, alpha: p });
+}
+function progress(s, dur, color) { g.fillStyle = color; g.fillRect(0, 0, W() * clamp(s / dur, 0, 1), 8); }
+function leader(x1, y1, x2, y2, s, a, line, dotFill, dotRing) {
+  const p = ease(s, a, a + 0.5); if (p <= 0) return;
+  g.save(); g.strokeStyle = line; g.lineWidth = 4; g.beginPath(); g.moveTo(x1, y1); g.lineTo(lerp(x1, x2, p), lerp(y1, y2, p)); g.stroke();
+  g.fillStyle = dotFill; g.strokeStyle = dotRing; g.lineWidth = 5; g.beginPath(); g.arc(x2, y2, 17 * p, 0, TAU); g.fill(); g.stroke(); g.restore();
+}
+function magnifier(k, sx, sy, sw, cx, cy, r, s, a, ring, filter) {
+  const p = outQ((s - a) / 0.5); if (p <= 0) return;
+  const im = IMG[k], z = (2 * r) / sw;
+  g.save(); g.translate(cx, cy); g.scale(0.5 + 0.5 * p, 0.5 + 0.5 * p); g.globalAlpha = p;
+  g.shadowColor = "rgba(0,0,0,.5)"; g.shadowBlur = 30; g.beginPath(); g.arc(0, 0, r + 12, 0, TAU); g.fillStyle = ring; g.fill(); g.shadowColor = "transparent";
+  g.beginPath(); g.arc(0, 0, r, 0, TAU); g.clip(); if (filter) g.filter = filter; g.drawImage(im, -sx * z - r, -sy * z - r, im.naturalWidth * z, im.naturalHeight * z); g.restore();
+}
+// Halftone dot version of a photo, cached. Dark areas get big dots.
+const HT = {};
+function halftone(k, w, h, cell, color, fy) {
+  const key = [k, w, h, cell, color].join("|"); if (HT[key]) return HT[key];
+  const cols = Math.ceil(w / cell), rows = Math.ceil(h / cell), sm = document.createElement("canvas"); sm.width = cols; sm.height = rows;
+  const sg = sm.getContext("2d"), im = IMG[k], sc = Math.max(cols / im.naturalWidth, rows / im.naturalHeight), dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
+  sg.drawImage(im, (cols - dw) / 2, clamp(rows / 2 - (fy == null ? 0.4 : fy) * dh, rows - dh, 0), dw, dh);
+  const d = sg.getImageData(0, 0, cols, rows).data, c = document.createElement("canvas"); c.width = w; c.height = h;
+  const cg = c.getContext("2d"); cg.fillStyle = color;
+  for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) { const i = (y * cols + x) * 4, l = (0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2]) / 255, r = cell * 0.66 * Math.sqrt(1 - l); if (r > 0.6) { cg.beginPath(); cg.arc(x * cell + cell / 2, y * cell + cell / 2, r, 0, TAU); cg.fill(); } }
+  return (HT[key] = c);
+}
+
+
+// PolyMatter-style pastel vector economics: relief-green blacks, warm white figures, white-edged stickers, a luminous seam, flat cobalt wash, a gold coin.
+const P = PAL;
+const HEAVY = '"DM Sans", "Arial Black", "Helvetica Neue", Arial, sans-serif';
+const RELIEF = (() => {
+  const c = document.createElement("canvas"); c.width = 1080; c.height = 1920; const x = c.getContext("2d");
+  x.fillStyle = P.relief; x.fillRect(0, 0, 1080, 1920);
+  for (const [bx, by, r0] of [[240, 420, 60], [860, 900, 50], [500, 1500, 70], [900, 300, 40], [120, 1150, 50]]) {
+    for (let k = 0; k < 16; k++) {
+      const r = r0 + k * 34; x.beginPath();
+      for (let a = 0; a <= 64; a++) { const th = (a / 64) * TAU, rr = r * (1 + 0.14 * Math.sin(3 * th + bx) + 0.07 * Math.sin(5 * th + by * 0.01)), px = bx + Math.cos(th) * rr, py = by + Math.sin(th) * rr * 0.8; if (a) x.lineTo(px, py); else x.moveTo(px, py); }
+      x.closePath(); x.strokeStyle = `rgba(100,198,106,${0.16 - k * 0.0065})`; x.lineWidth = 2; x.stroke();
+    }
+  }
+  return c;
+})();
+const bgRelief = () => g.drawImage(RELIEF, 0, 0);
+function wash(s, a) {
+  const p = outQ((s - a) / 0.9), gr = g.createLinearGradient(0, 0, W(), 0);
+  gr.addColorStop(0, "rgba(19,53,157,0)"); gr.addColorStop(1, "rgba(19,53,157,.8)");
+  g.save(); g.globalAlpha = p; g.fillStyle = gr; g.fillRect(0, 0, W(), 1340); g.restore();
+}
+function seam(y, s, a) {
+  const p = ease(s, a, a + 0.6); g.save(); g.shadowColor = P.green; g.shadowBlur = 24; g.fillStyle = P.green; g.fillRect(0, y - 3, W() * p, 6); g.restore();
+}
+function legend(str, x, y, s, a, color, size = 26, align) { txt(str, x, y, size, { family: MONO, weight: 700, fill: color || P.green, ls: size * 0.18, alpha: ease(s, a, a + 0.4), align }); }
+function heavy(str, x, y, maxW, max, s, a, fill, o = {}) {
+  const size = Math.min(max, fitSize(str, maxW, { ls: -4, family: HEAVY })), p = outQ((s - a) / 0.5);
+  if (p <= 0) return size; txt(str, x, y + (1 - p) * 60, size, { family: HEAVY, fill, ls: -4, alpha: p, align: o.align, shadow: o.shadow }); return size;
+}
+const STK = {};
+function stickerCanvas(k, h) {
+  const key = k + "|" + h; if (STK[key]) return STK[key];
+  const im = IMG[k], sc = h / im.naturalHeight, w = Math.round(im.naturalWidth * sc), pad = 16;
+  const c = document.createElement("canvas"); c.width = w + 2 * pad; c.height = h + 2 * pad; const t = document.createElement("canvas"); t.width = c.width; t.height = c.height;
+  const tx = t.getContext("2d"); for (let i = 0; i < 24; i++) { const a = (i / 24) * TAU; tx.drawImage(im, pad + Math.cos(a) * 11, pad + Math.sin(a) * 11, w, h); }
+  tx.globalCompositeOperation = "source-in"; tx.fillStyle = "#fff"; tx.fillRect(0, 0, t.width, t.height);
+  const x = c.getContext("2d"); x.drawImage(t, 0, 0); x.drawImage(im, pad, pad, w, h); return (STK[key] = c);
+}
+function sticker(k, cx, bottom, h, s, a, o = {}) {
+  const p = outQ((s - a) / 0.7); if (p <= 0) return; const c = stickerCanvas(k, h);
+  g.save(); g.globalAlpha = Math.min(1, p * 1.6); g.fillStyle = "rgba(5,12,28,.45)"; g.beginPath(); g.ellipse(cx, bottom + 8, c.width * 0.36, 18, 0, 0, TAU); g.fill();
+  g.drawImage(c, cx - c.width / 2 + (1 - p) * 120 * (o.dir || 0), bottom - c.height + 16 + (1 - p) * 100); g.restore();
+}
+function photoCard(k, x, y, w, h, s, a, o = {}) {
+  const p = outQ((s - a) / 0.7); if (p <= 0) return;
+  g.save(); g.globalAlpha = Math.min(1, p * 1.5); g.translate(x + w / 2, y + h / 2 + (1 - p) * 80); g.rotate((o.tilt || 0) * p); g.translate(-w / 2, -h / 2);
+  g.shadowColor = "rgba(5,12,28,.5)"; g.shadowBlur = 36; g.shadowOffsetY = 20; g.fillStyle = P.ice; g.beginPath(); g.roundRect(-14, -14, w + 28, h + 28, 30); g.fill(); g.shadowColor = "transparent";
+  g.beginPath(); g.roundRect(0, 0, w, h, 20); g.clip(); g.translate(0, 0); g.restore();
+  g.save(); g.globalAlpha = Math.min(1, p * 1.5); g.translate(x + w / 2, y + h / 2 + (1 - p) * 80); g.rotate((o.tilt || 0) * p); g.translate(-w / 2, -h / 2);
+  g.beginPath(); g.roundRect(0, 0, w, h, 20); g.clip(); fitLocal(k, w, h, o); g.restore();
+}
+function fitLocal(k, w, h, o) {
+  const im = IMG[k], sc = Math.max(w / im.naturalWidth, h / im.naturalHeight) * (o.zoom || 1), dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
+  const fx = o.fx == null ? 0.5 : o.fx, fy = o.fy == null ? 0.4 : o.fy, ox = clamp(w / 2 - fx * dw, w - dw, 0), oy = clamp(h / 2 - fy * dh, h - dh, 0);
+  if (o.filter) g.filter = o.filter; g.drawImage(im, ox, oy, dw, dh);
+}
+function arrow(x1, y1, x2, y2, s, a, color = P.ice) {
+  const p = ease(s, a, a + 0.5); if (p <= 0) return; const x = lerp(x1, x2, p), y = lerp(y1, y2, p), ang = Math.atan2(y2 - y1, x2 - x1);
+  g.save(); g.strokeStyle = color; g.fillStyle = color; g.lineWidth = 9; g.lineCap = "round"; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x, y); g.stroke();
+  g.translate(x, y); g.rotate(ang); g.beginPath(); g.moveTo(0, 0); g.lineTo(-34, -20); g.lineTo(-34, 20); g.closePath(); g.fill(); g.restore();
+}
+function coin(cx, cy, r, s, a, top, bottom) {
+  const p = backQ((s - a) / 0.6); if (p <= 0) return;
+  g.save(); g.translate(cx, cy); g.scale(p, p); g.shadowColor = "rgba(5,12,28,.5)"; g.shadowBlur = 30; g.shadowOffsetY = 14;
+  g.beginPath(); g.arc(0, 0, r, 0, TAU); g.fillStyle = P.gold; g.fill(); g.shadowColor = "transparent"; g.lineWidth = 12; g.strokeStyle = "#E6A817"; g.stroke();
+  g.beginPath(); g.arc(0, 0, r * 0.78, 0, TAU); g.lineWidth = 4; g.strokeStyle = "rgba(25,45,73,.45)"; g.stroke(); g.restore();
+  txt(top, cx, cy - r * 0.08, r * 1.05, { family: HEAVY, fill: P.ink, align: "center", alpha: Math.min(1, p), ls: -3 }); txt(bottom, cx, cy + r * 0.52, r * 0.30, { family: MONO, weight: 800, fill: P.ink, align: "center", ls: r * 0.04, alpha: Math.min(1, p) });
+}
+const chipP = (str, x, y, s, a, fill, color, size) => chip(str, x, y, s, a, { fill, color, size, round: true });
+const SRC = (a, b, s) => source(a, b, s, P.ice, P.dim);
+
+const shots = [
+  (s) => {
+    bgRelief(); wash(s, 0.1);
+    sticker("c0", 360, 1010, 980, s, 0.3);
+    legend("SENTENCED  |  APRIL 2008", LM, 150, s, 0.5, P.green, 26);
+    heavy("3", 700, 420, 400, 460, s, 0.8, P.ice, { shadow: 24 });
+    heavy("YEARS", 700, 620, 330, 110, s, 1.1, P.gold);
+    seam(1075, s, 0.8);
+    legend("36 MONTHS IN PRISON", LM, 1130, s, 1.2, P.ice, 28);
+    const n = Math.round(36 * ease(s, 1.2, 3.4));
+    for (let i = 0; i < 36; i++) { g.beginPath(); g.arc(LM + 13 + i * 26, 1195, 9, 0, TAU); g.fillStyle = i < n ? P.gold : "rgba(240,247,239,.22)"; g.fill(); }
+    txt("TAX RETURNS NEVER FILED", LM, 1275, 34, { family: MONO, weight: 800, fill: P.cream, ls: 2, alpha: ease(s, 2.0, 2.5) });
+    chipP("CONFIRMED", LM, 1520, s, 3.0, P.green, P.ink, 24);
+    SRC("Source: US Department of Justice release, republished by Blast Magazine", credit("c0", ", Wikimedia Commons, cut out"), s);
+  },
+  (s) => {
+    bgRelief(); wash(s, 0.1);
+    photoCard("p1", LM, 160, W() - 2 * LM, 640, s, 0.3, { tilt: -0.012, fx: 0.5, fy: 0.5, filter: "saturate(0.8) contrast(1.05)" });
+    arrow(900, 880, 800, 820, s, 1.0);
+    legend("1 FEBRUARY 2008  |  JURY VERDICT", LM, 920, s, 0.8, P.green, 26);
+    heavy("GUILTY", LM, 1070, W() - 2 * LM, 340, s, 1.0, P.ice, { shadow: 24 });
+    seam(1190, s, 1.6);
+    txt("COUNT: FAILURE TO FILE", LM, 1260, 38, { family: MONO, weight: 800, fill: P.gold, ls: 2, alpha: ease(s, 2.0, 2.4) });
+    chipP("ILLUSTRATION: IRS BUILDING, NOT THE COURT", LM, 1520, s, 0.5, P.ink, P.dim, 22);
+    SRC("Source: US Department of Justice release, republished by Blast Magazine", credit("p1", ", Library of Congress, Wikimedia Commons"), s);
+  },
+  (s) => {
+    bgRelief(); wash(s, 0.1);
+    txt("5", LM - 20, 640, 920, { family: HEAVY, fill: P.teal, ls: -20, alpha: 0.95 * ease(s, 0.2, 0.8) });
+    sticker("c2", 720, 1010, 1000, s, 0.5, { dir: 1 });
+    for (let i = 0; i < 5; i++) { const p = backQ((s - (1.0 + i * 0.28)) / 0.5); if (p <= 0) continue; const cx = LM + 34 + i * 84, cy = 190; g.save(); g.translate(cx, cy); g.scale(p, p); g.beginPath(); g.arc(0, 0, 34, 0, TAU); g.fillStyle = P.ice; g.fill(); g.strokeStyle = P.ink; g.lineWidth = 9; g.lineCap = "round"; g.lineJoin = "round"; g.beginPath(); g.moveTo(-14, 0); g.lineTo(-4, 11); g.lineTo(16, -12); g.stroke(); g.restore(); }
+    legend("FEBRUARY 2008  |  SAME JURY", LM, 120, s, 0.4, P.green, 24);
+    seam(1075, s, 0.9);
+    heavy("CHARGES ACQUITTED", LM, 1150, W() - 2 * LM, 100, s, 1.3, P.ice);
+    txt("INCLUDING FELONY TAX FRAUD", LM, 1235, 32, { family: MONO, weight: 800, fill: P.gold, ls: 2, alpha: ease(s, 2.4, 2.9) });
+    chipP("CONFIRMED", LM, 1520, s, 3.4, P.green, P.ink, 24);
+    SRC("Source: CBS News, 25 April 2008", credit("c2", ", Wikimedia Commons, cut out"), s);
+  },
+  (s) => {
+    bgRelief(); wash(s, 0.1);
+    legend("THE GOVERNMENT'S CLAIM  |  25 APRIL 2008", LM, 110, s, 0.3, P.gold, 24);
+    const pa = outQ((s - 0.4) / 0.6), pb = outQ((s - 1.2) / 0.6);
+    g.save(); g.globalAlpha = pa; g.fillStyle = P.cream; g.beginPath(); g.roundRect(LM, 160 + (1 - pa) * 40, W() - 2 * LM, 440, 40); g.fill(); g.restore();
+    legend("ALLEGED INCOME, AT LEAST", LM + 40, 235, s, 0.7, P.ink, 26);
+    heavy("$" + (13.8 * ease(s, 0.9, 3.0)).toFixed(1) + "M", LM + 40, 410, W() - 2 * LM - 80, 250, s, 0.7, P.clay);
+    g.save(); g.globalAlpha = pb; g.fillStyle = P.ice; g.beginPath(); g.roundRect(LM, 650 + (1 - pb) * 40, 520, 300, 40); g.fill(); g.restore();
+    legend("BACK TAXES OWED", LM + 36, 720, s, 1.4, P.ink, 22);
+    heavy("$" + (2.7 * ease(s, 1.6, 3.2)).toFixed(1) + "M", LM + 36, 850, 450, 150, s, 1.4, P.teal);
+    photoCard("p3", 640, 650, 368, 300, s, 1.6, { tilt: 0.02, fx: 0.55, fy: 0.5 });
+    arrow(830, 1010, 830, 960, s, 2.0);
+    seam(1075, s, 1.0);
+    { const p = backQ((s - 2.6) / 0.5); if (p > 0) { g.save(); g.translate(W() / 2, 1190); g.scale(p, p); g.fillStyle = P.clay; g.beginPath(); g.roundRect(-440, -52, 880, 104, 24); g.fill(); g.restore(); txt("NOT A JURY FINDING", W() / 2, 1192, 54, { family: HEAVY, fill: P.cream, align: "center", ls: -1, alpha: Math.min(1, p) }); } }
+    chipP("ALLEGED", LM, 1520, s, 2.8, P.gold, P.ink, 24); chipP("ILLUSTRATION: IRS SIGN", LM + 220, 1520, s, 0.5, P.ink, P.dim, 22);
+    SRC("Source: CBS News, 25 April 2008. The government's claim, not the verdict.", credit("p3", ", Wikimedia Commons"), s);
+  },
+  (s) => {
+    bgRelief(); wash(s, 0.1);
+    sticker("c4", 400, 1060, 980, s, 0.3);
+    legend("SOUGHT THE MAXIMUM  |  24 APRIL 2008", LM, 120, s, 0.5, P.green, 24);
+    coin(790, 620, 190, s, 1.2, "3", "YEARS");
+    arrow(560, 760, 640, 700, s, 1.8);
+    { const mp = backQ((s - 3.0) / 0.6); if (mp > 0) { circlePhoto("mug", 880, 960, 110 * mp, { fy: 0.35 }); g.save(); g.beginPath(); g.arc(880, 960, 110 * mp + 8, 0, TAU); g.lineWidth = 12; g.strokeStyle = P.ice; g.stroke(); g.restore(); txt("BOOKING PHOTO | US MARSHALS", 880, 1100, 17, { family: MONO, weight: 800, fill: P.ice, align: "center", alpha: mp }); } }
+    seam(1190, s, 0.9);
+    txt("SENTENCE: 36 MONTHS", LM, 1255, 38, { family: MONO, weight: 800, fill: P.gold, ls: 2, alpha: ease(s, 1.8, 2.3) });
+    chipP("CONFIRMED", LM, 1520, s, 3.8, P.green, P.ink, 24);
+    SRC("Source: CBS News, 25 April 2008", credit("c4", ", cut out") + "  |  Booking photo: " + CR.mug.author.slice(0, 22) + ", " + CR.mug.license, s);
+  },
+];
+st.start((t) => {
+  const id = chapters.findIndex((ch, i) => t < ch.end || i === chapters.length - 1), ch = chapters[id], s = t - ch.start;
+  shots[id](s); progress(s, ch.end - ch.start, P.gold);
+});
+
+</script>
+</body>
+</html>
