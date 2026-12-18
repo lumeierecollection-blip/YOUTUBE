@@ -33,6 +33,40 @@ st.meta.bgm = "docu_drone";
 st.meta.narration = chapters.map((c) => c.text).join(" ");
 const g = st.ctx;
 let CLOCK = 0;
+
+// Real photo of the named subject, fetched from Wikimedia Commons in CI (licence and author recorded in credits.json).
+// If it is missing the film shows the typographic nameplate only; that fallback is deliberate and logged.
+let PHOTO = null, CREDIT = "";
+const stickers = {};
+try {
+  const cr = (await (await fetch("./credits.json")).json()).subject;
+  const img = new Image(); img.src = "./subject.png"; await img.decode();
+  PHOTO = img; CREDIT = `Photo: ${cr.author.slice(0, 40)}, ${cr.license}, Wikimedia Commons`;
+} catch (e) { console.warn("[cs-snipes] no subject photo, nameplate only", e); }
+function sticker(h) {
+  if (stickers[h]) return stickers[h];
+  const w = Math.round(PHOTO.width * h / PHOTO.height), pad = 16;
+  const sil = document.createElement("canvas"); sil.width = w; sil.height = h;
+  const sg = sil.getContext("2d"); sg.drawImage(PHOTO, 0, 0, w, h); sg.globalCompositeOperation = "source-in"; sg.fillStyle = PAL.paper; sg.fillRect(0, 0, w, h);
+  const c = document.createElement("canvas"); c.width = w + pad * 2; c.height = h + pad * 2;
+  const cg = c.getContext("2d");
+  for (let i = 0; i < 28; i++) { const a = i / 28 * TAU; cg.drawImage(sil, pad + Math.cos(a) * 9, pad + Math.sin(a) * 9); }
+  cg.drawImage(PHOTO, pad, pad, w, h);
+  return (stickers[h] = c);
+}
+// Cut-out of the subject standing on baseline y; p is entrance 0..1.
+function portrait(cx, baseY, h, p, rot = 0) {
+  if (!PHOTO || p <= 0) return;
+  const c = sticker(h);
+  g.save(); g.globalAlpha *= p; g.translate(cx, baseY + (1 - p) * 50); g.rotate(rot);
+  g.shadowColor = "rgba(0,0,0,.6)"; g.shadowBlur = 40; g.shadowOffsetY = 18;
+  g.drawImage(c, -c.width / 2, -c.height); g.restore();
+}
+function creditLine(t, a, b) {
+  if (!CREDIT) return;
+  const al = smoothstep(a + 0.3, a + 0.8, t) * (1 - smoothstep(b - 0.4, b, t));
+  text(CREDIT, W() / 2, st.safe.bottom - 90, 22, { color: PAL.dim, alpha: al, letterSpacing: 0.3, family: MONO, size: 22 });
+}
 const ease = (t, a, b) => { const x = clamp((t - a) / (b - a)); return x * x * (3 - 2 * x); };
 const W = () => st.W;
 
@@ -99,9 +133,10 @@ const shots = [
   (s) => {
     text("WESLEY SNIPES", W() / 2, st.safe.top + 70, 84, { family: SERIF, weight: 700, letterSpacing: 5, alpha: ease(s, 0.1, 0.9) });
     text("SENTENCED  ·  APRIL 2008", W() / 2, st.safe.top + 150, 26, { family: MONO, color: PAL.dim, letterSpacing: 4, alpha: ease(s, 0.5, 1.2) });
-    doc(W() / 2, 420, 980, { head: "EXCERPT · US DEPT OF JUSTICE RELEASE, REPUBLISHED BY BLAST MAGAZINE", body: "U.S. District Judge Wm. Terrell Hodges sentenced Wesley Trent Snipes to [[three years imprisonment]] Thursday for charges of [[failing to file income tax returns.]]", size: 52, p: ease(s, 0.3, 1.0), hp: ease(s, 1.8, 3.4), rot: -0.012 });
-    stamp("CONFIRMED", W() - 300, 1140, ease(s, 3.4, 3.9), PAL.green, 56);
-    foot("Source: US Department of Justice release, republished (blastmagazine.com)", s, 0.5, 5);
+    portrait(W() / 2 + 150, 1000, 800, ease(s, 0.1, 1.0), 0.015);
+    doc(W() / 2, PHOTO ? 800 : 420, 980, { head: "EXCERPT · US DEPT OF JUSTICE RELEASE, REPUBLISHED BY BLAST MAGAZINE", body: "U.S. District Judge Wm. Terrell Hodges sentenced Wesley Trent Snipes to [[three years imprisonment]] Thursday for charges of [[failing to file income tax returns.]]", size: PHOTO ? 44 : 52, p: ease(s, 0.5, 1.2), hp: ease(s, 1.8, 3.4), rot: -0.012 });
+    stamp("CONFIRMED", W() - 300, PHOTO ? 1150 : 1140, ease(s, 3.4, 3.9), PAL.green, 56);
+    foot("Source: US Department of Justice release, republished (blastmagazine.com)", s, 0.5, 5); creditLine(s, 0.5, 5);
   },
   // 1: timeline, verdict
   (s) => {
@@ -118,9 +153,10 @@ const shots = [
     };
     node(y1, ease(s, 0.2, 0.7), "1 FEBRUARY 2008", "JURY VERDICT: GUILTY", "failure-to-file charges", PAL.red);
     node(y2, ease(s, 2.0, 2.6), "APRIL 2008", "SENTENCED: THREE YEARS", "US District Judge Wm. Terrell Hodges", PAL.paper);
-    stamp("CONVICTED", W() - 250, 540, ease(s, 1.0, 1.5), PAL.red, 52);
+    portrait(870, 650, 380, ease(s, 0.2, 0.8), 0.03);
+    stamp("CONVICTED", W() - 250, 600, ease(s, 1.0, 1.5), PAL.red, 52);
     doc(W() / 2, 960, 980, { head: "EXCERPT · US DEPT OF JUSTICE RELEASE, REPUBLISHED", body: "Snipes was [[found guilty by a jury]] on February 1.", size: 52, p: ease(s, 2.4, 3.1), hp: ease(s, 3.1, 4.0), rot: 0.01 });
-    foot("Year taken from the release date, 25 Apr 2008", s, 0.5, 4.5);
+    foot("Year taken from the release date, 25 Apr 2008", s, 0.5, 4.5); creditLine(s, 0.5, 4.5);
   },
   // 2: acquittal, five charges
   (s) => {
@@ -157,7 +193,7 @@ const shots = [
     g.save(); g.globalAlpha = p;
     g.fillStyle = withAlpha(PAL.paper, 0.1); g.beginPath(); g.roundRect(50, y, 980, 400, 8); g.fill(); g.fillStyle = PAL.green; g.fillRect(50, y, 10, 400);
     text("COURT ORDERED", 100, y + 52, 28, { align: "left", family: MONO, color: PAL.dim, letterSpacing: 4 });
-    text("THREE YEARS", 100, y + 150, 124, { align: "left", family: SERIF, weight: 700, maxWidth: 800 });
+    text("THREE YEARS", 100, y + 150, 100, { align: "left", family: SERIF, weight: 700, maxWidth: 800 });
     for (let i = 0; i < 3; i++) {
       const bp = ease(s, 3.0 + i * 0.5, 3.5 + i * 0.5);
       g.fillStyle = withAlpha(PAL.paper, 0.12); g.fillRect(100 + i * 300, y + 250, 280, 30);
@@ -165,8 +201,9 @@ const shots = [
       text("YEAR " + (i + 1), 100 + i * 300, y + 320, 26, { align: "left", family: MONO, color: PAL.dim, maxWidth: 240 });
     }
     g.restore();
-    stamp("CONFIRMED", 800, y + 60, ease(s, 3.9, 4.4), PAL.green, 46);
-    foot("Sentence: US Department of Justice release. Sought: CBS News.", s, 0.5, 5.5);
+    portrait(890, y + 236, 210, ease(s, 2.2, 2.8), -0.03);
+    stamp("CONFIRMED", 850, y + 205, ease(s, 3.9, 4.4), PAL.green, 38);
+    foot("Sentence: US Department of Justice release. Sought: CBS News.", s, 0.5, 5.5); creditLine(s, 0.5, 5.5);
   },
 ];
 

@@ -10,6 +10,12 @@ if [ -n "$FILM" ]; then
   mkdir -p styles/$s/demo
   cp "$GITHUB_WORKSPACE/platform/film/$FILM/index.html" styles/$s/demo/index.html
   node "$GITHUB_WORKSPACE/platform/film/inject-palette.mjs" "$FILM_CHANNEL" styles/$s/demo/index.html || { echo "FILM PALETTE FAILED"; exit 3; }
+  if [ -f "$GITHUB_WORKSPACE/platform/film/$FILM/photos.json" ]; then
+    pip install -q rembg onnxruntime pillow 2>&1 | tail -1
+    python3 "$GITHUB_WORKSPACE/platform/film/fetch-photos.py" "$GITHUB_WORKSPACE/platform/film/$FILM/photos.json" styles/$s/demo > $O/photos.txt 2>&1; cat $O/photos.txt
+    grep -q REFUSED $O/photos.txt && { echo "PHOTO LICENCE REFUSED"; exit 7; }
+    [ -f styles/$s/demo/credits.json ] && cp styles/$s/demo/credits.json styles/$s/demo/subject.png $O/ 2>/dev/null
+  fi
   sed "s/kurzgesagt-cosmos/$s/g" styles/kurzgesagt-cosmos/style.json > styles/$s/style.json
   echo "# $s (custom film from platform/film/$FILM)" > styles/$s/STYLE.md
 fi
