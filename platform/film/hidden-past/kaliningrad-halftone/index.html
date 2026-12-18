@@ -281,8 +281,8 @@ function captured(t) {
   }
   const [kx, ky] = S(KGD);
   pointer("Königsberg", KGD, kx + 215, ky - 190, .3);
-  pointer("Baltiysk", BALT, S(BALT)[0] - 150, S(BALT)[1] + 230, 1.1);
-  const seaP = S(geo(20.0, 55.25)), litP = S(geo(21.45, 55.5)), polP = S(geo(20.9, 53.85));
+  pointer("Baltiysk", BALT, S(BALT)[0] + 190, S(BALT)[1] + 230, 1.1);
+  const seaP = S(geo(20.0, 55.25)), litP = S(geo(21.45, 55.5)), polP = S(geo(20.9, 54.3));
   italic("Baltic Sea", seaP[0], seaP[1], 46, 300, { color: PAL.label, shadowBlur: 0, alpha: .9 });
   italic("Lithuania", litP[0], litP[1], 46, 300, { color: PAL.label, shadowBlur: 0, alpha: .75 });
   italic("Poland", polP[0], polP[1], 46, 300, { color: PAL.label, shadowBlur: 0, alpha: .75 });
