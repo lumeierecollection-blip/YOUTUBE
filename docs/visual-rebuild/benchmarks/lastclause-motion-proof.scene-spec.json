@@ -1,0 +1,527 @@
+{
+  "channel": "court-and-spotlight",
+  "_note": "Derived from the render of run 50277791931 (branch claude/preview-court-and-spotlight-lastclause-motion-proof), not hand-invented: times from timeline.json cues, sfx from sfxFor. 'transition' is the one that brings the scene IN (A is the first scene). Photo 'verified' is false: the Commons title names the courthouse, nobody checked the picture against the place before this run.",
+  "scenes": [
+    {
+      "id": "s1",
+      "narration": "A federal appeals court says a sports bet is not a swap.",
+      "duration_s": 4.167,
+      "objective": "State the holding on frame one: a sports bet is not a swap",
+      "mechanism": "claim-type-strike",
+      "assets": [
+        {
+          "id": "claim-type",
+          "kind": "text",
+          "source": "generated:remotion-kinetic-type",
+          "rights": "generated"
+        }
+      ],
+      "composition": "LastClauseMotion",
+      "camera": {
+        "move": "push-in",
+        "target": "claim-type",
+        "scale_delta": 0.16,
+        "from": {
+          "z": 1
+        },
+        "to": {
+          "z": 1.16
+        },
+        "easing": "hold, then punch to 1.07 on the spoken NOT, then ease out"
+      },
+      "motion": [
+        {
+          "target": "claim-type",
+          "action": "reveal",
+          "start_s": 2.033,
+          "end_s": 3.233
+        },
+        {
+          "target": "claim-type",
+          "action": "slam-in",
+          "start_s": 3.2,
+          "end_s": 3.5
+        },
+        {
+          "target": "claim-type",
+          "action": "reveal",
+          "start_s": 3.733,
+          "end_s": 4
+        },
+        {
+          "target": "claim-type",
+          "action": "draw-on",
+          "start_s": 3.867,
+          "end_s": 4.267
+        }
+      ],
+      "transition": "cut",
+      "sfx": [
+        {
+          "file": "pop.mp3",
+          "at_s": 2.167,
+          "reason": "A: 'SPORTS BET' rises",
+          "source": "CC0 1.0; public/sfx/CREDITS.md"
+        },
+        {
+          "file": "impact.mp3",
+          "at_s": 3.2,
+          "reason": "A: 'NOT' slams in on the spoken word",
+          "source": "CC0 1.0; public/sfx/CREDITS.md"
+        },
+        {
+          "file": "whoosh.mp3",
+          "at_s": 3.867,
+          "reason": "A: red strike drawn through SWAP",
+          "source": "CC0 1.0; public/sfx/CREDITS.md"
+        },
+        {
+          "file": "whoosh.mp3",
+          "at_s": 3.767,
+          "reason": "A to B: whip transition",
+          "source": "CC0 1.0; public/sfx/CREDITS.md"
+        }
+      ],
+      "music": "original synthesised bed (platform/production/music.py), ducked under narration, hit at each scene start",
+      "render": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 30
+      }
+    },
+    {
+      "id": "s2",
+      "narration": "Kalshi had marketed itself as the first nationwide legal sports betting platform.",
+      "duration_s": 6.033,
+      "objective": "Show the opinion's own words about Kalshi's marketing",
+      "mechanism": "evidence-page-highlight",
+      "assets": [
+        {
+          "id": "p8",
+          "kind": "document",
+          "subject": "Sixth Circuit opinion, KalshiEX v. Schuler, page 8",
+          "source": "https://www.opn.ca6.uscourts.gov/opinions.pdf/26a0272p-06.pdf",
+          "rights": "public-domain"
+        }
+      ],
+      "composition": "LastClauseMotion",
+      "camera": {
+        "move": "push-in",
+        "target": "p8",
+        "scale_delta": 0.1,
+        "from": {
+          "z": 1
+        },
+        "to": {
+          "z": 1.1
+        },
+        "easing": "soft; layers move at 0.4 / 1 / 1.3 (parallax)"
+      },
+      "motion": [
+        {
+          "target": "p8",
+          "action": "spotlight",
+          "start_s": 2.3,
+          "end_s": 2.7
+        },
+        {
+          "target": "p8",
+          "action": "highlight-sweep",
+          "start_s": 2.5,
+          "end_s": 5.633
+        },
+        {
+          "target": "quote",
+          "action": "reveal",
+          "start_s": 2.3,
+          "end_s": 5.267
+        },
+        {
+          "target": "p8",
+          "action": "reveal",
+          "start_s": 5.2,
+          "end_s": 5.533
+        }
+      ],
+      "transition": "whip",
+      "sfx": [
+        {
+          "file": "interface-kenney/select_001.wav",
+          "at_s": 2.3,
+          "reason": "B: spotlight and highlight begin on the page",
+          "source": "CC0 1.0; public/sfx/CREDITS.md"
+        },
+        {
+          "file": "reveal.mp3",
+          "at_s": 5.633,
+          "reason": "B: quote complete",
+          "source": "CC0 1.0; public/sfx/CREDITS.md"
+        },
+        {
+          "file": "interface-kenney/maximize_006.wav",
+          "at_s": 5.533,
+          "reason": "B to C: iris opens from the marker dot",
+          "source": "CC0 1.0; public/sfx/CREDITS.md"
+        }
+      ],
+      "music": "original synthesised bed (platform/production/music.py), ducked under narration, hit at each scene start",
+      "render": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 30
+      }
+    },
+    {
+      "id": "s3",
+      "narration": "On the twenty-fifth of September 2026, the Sixth Circuit held that Kalshi has not shown its sports contracts are swaps.",
+      "duration_s": 7.967,
+      "objective": "Place the holding in time and show its sentence",
+      "mechanism": "date-and-holding",
+      "assets": [
+        {
+          "id": "courthouse-photo",
+          "kind": "photo",
+          "subject": "Potter Stewart U.S. Courthouse, Cincinnati",
+          "source": "https://commons.wikimedia.org/wiki/File:Potter_Stewart_US_Federal_Courthouse,_Cincinnati,_OH_(32278864737).jpg",
+          "rights": "public-domain",
+          "credit": "Illustrative image, not of the case · Potter Stewart U.S. Courthouse, Cincinnati · Warren LeMay from Cincinnati, OH, United States, CC0, via Wikimedia Commons",
+          "verified": false
+        },
+        {
+          "id": "p3",
+          "kind": "document",
+          "subject": "Sixth Circuit opinion, KalshiEX v. Schuler, page 3",
+          "source": "https://www.opn.ca6.uscourts.gov/opinions.pdf/26a0272p-06.pdf",
+          "rights": "public-domain"
+        }
+      ],
+      "composition": "LastClauseMotion",
+      "camera": {
+        "move": "parallax-layers",
+        "target": "courthouse-photo",
+        "scale_delta": 0.12,
+        "from": {
+          "z": 1
+        },
+        "to": {
+          "z": 1.12
+        },
+        "easing": "soft; photo layer 0.35, date 0.85, page 1; photo also scaled 1.0 to 1.1"
+      },
+      "motion": [
+        {
+          "target": "date",
+          "action": "reveal",
+          "start_s": 1.167,
+          "end_s": 2.367
+        },
+        {
+          "target": "date",
+          "action": "draw-on",
+          "start_s": 1.367,
+          "end_s": 1.833
+        },
+        {
+          "target": "p3",
+          "action": "slide-in",
+          "start_s": 3.2,
+          "end_s": 3.867
+        },
+        {
+          "target": "p3",
+          "action": "spotlight",
+          "start_s": 3.8,
+          "end_s": 4.2
+        },
+        {
+          "target": "p3",
+          "action": "highlight-sweep",
+          "start_s": 3.467,
+          "end_s": 7.233
+        }
+      ],
+      "transition": "wipe",
+      "sfx": [
+        {
+          "file": "number-count.mp3",
+          "at_s": 1.167,
+          "reason": "C: date digit 2",
+          "source": "CC0 1.0; public/sfx/CREDITS.md"
+        },
+        {
+          "file": "number-count.mp3",
+          "at_s": 1.3,
+          "reason": "C: date digit 5",
+          "source": "CC0 1.0; public/sfx/CREDITS.md"
+        },
+        {
+          "file": "whoosh.mp3",
+          "at_s": 3.2,
+          "reason": "C: holding page rises",
+          "source": "CC0 1.0; public/sfx/CREDITS.md"
+        },
+        {
+          "file": "interface-kenney/select_001.wav",
+          "at_s": 3.467,
+          "reason": "C: highlight begins on the holding",
+          "source": "CC0 1.0; public/sfx/CREDITS.md"
+        }
+      ],
+      "music": "original synthesised bed (platform/production/music.py), ducked under narration, hit at each scene start",
+      "render": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 30
+      }
+    },
+    {
+      "id": "s4",
+      "narration": "A swap needs an event intrinsically tied to a financial consequence. The court says sports contracts have only downstream economic ones.",
+      "duration_s": 7.767,
+      "objective": "Show the test and where the court says the contracts fall",
+      "mechanism": "test-diagram",
+      "assets": [
+        {
+          "id": "chain-1",
+          "kind": "graphic",
+          "source": "generated:remotion-diagram",
+          "rights": "generated"
+        },
+        {
+          "id": "chain-2",
+          "kind": "graphic",
+          "source": "generated:remotion-diagram",
+          "rights": "generated"
+        }
+      ],
+      "composition": "LastClauseMotion",
+      "camera": {
+        "move": "pan",
+        "target": "chain-2",
+        "scale_delta": 0.2,
+        "from": {
+          "z": 1.2,
+          "y": "chain-1"
+        },
+        "to": {
+          "z": 1.2,
+          "y": "chain-2"
+        },
+        "easing": "in-out, 24 frames, starts 8 frames before the spoken word 'sports'"
+      },
+      "motion": [
+        {
+          "target": "chain-1",
+          "action": "reveal",
+          "start_s": 0.867,
+          "end_s": 1.267
+        },
+        {
+          "target": "chain-1",
+          "action": "draw-on",
+          "start_s": 1.1,
+          "end_s": 2.8
+        },
+        {
+          "target": "chain-1",
+          "action": "reveal",
+          "start_s": 2.6,
+          "end_s": 3.3
+        },
+        {
+          "target": "chain-2",
+          "action": "reveal",
+          "start_s": 4.8,
+          "end_s": 5.2
+        },
+        {
+          "target": "chain-2",
+          "action": "draw-on",
+          "start_s": 6,
+          "end_s": 6.767
+        },
+        {
+          "target": "chain-2",
+          "action": "reveal",
+          "start_s": 6.233,
+          "end_s": 7.633
+        }
+      ],
+      "transition": "cut",
+      "sfx": [
+        {
+          "file": "pop.mp3",
+          "at_s": 0.867,
+          "reason": "D: first node appears",
+          "source": "CC0 1.0; public/sfx/CREDITS.md"
+        },
+        {
+          "file": "whoosh.mp3",
+          "at_s": 1.1,
+          "reason": "D: link drawn",
+          "source": "CC0 1.0; public/sfx/CREDITS.md"
+        },
+        {
+          "file": "interface-kenney/confirmation_002.wav",
+          "at_s": 2.967,
+          "reason": "D: financial consequence lights",
+          "source": "CC0 1.0; public/sfx/CREDITS.md"
+        },
+        {
+          "file": "whoosh.mp3",
+          "at_s": 4.533,
+          "reason": "D: camera pans to the second chain",
+          "source": "CC0 1.0; public/sfx/CREDITS.md"
+        },
+        {
+          "file": "pop.mp3",
+          "at_s": 4.8,
+          "reason": "D: sports contract node appears",
+          "source": "CC0 1.0; public/sfx/CREDITS.md"
+        },
+        {
+          "file": "whoosh.mp3",
+          "at_s": 6,
+          "reason": "D: detour drawn",
+          "source": "CC0 1.0; public/sfx/CREDITS.md"
+        },
+        {
+          "file": "interface-kenney/drop_003.wav",
+          "at_s": 7.3,
+          "reason": "D: downstream node lights in the warning colour",
+          "source": "CC0 1.0; public/sfx/CREDITS.md"
+        }
+      ],
+      "music": "original synthesised bed (platform/production/music.py), ducked under narration, hit at each scene start",
+      "render": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 30
+      }
+    },
+    {
+      "id": "s5",
+      "narration": "It is a ruling on preliminary injunctions, not a final judgment. A footnote says the Third Circuit ruled for Kalshi.",
+      "duration_s": 7.9,
+      "objective": "State the limits: posture, and the Third Circuit",
+      "mechanism": "posture-morph",
+      "assets": [
+        {
+          "id": "p9",
+          "kind": "document",
+          "subject": "Sixth Circuit opinion, KalshiEX v. Schuler, page 9, footnote 3",
+          "source": "https://www.opn.ca6.uscourts.gov/opinions.pdf/26a0272p-06.pdf",
+          "rights": "public-domain"
+        },
+        {
+          "id": "morph-box",
+          "kind": "graphic",
+          "source": "generated:remotion-diagram",
+          "rights": "generated"
+        }
+      ],
+      "composition": "LastClauseMotion",
+      "camera": {
+        "move": "push-in",
+        "target": "morph-box",
+        "scale_delta": 0.04,
+        "from": {
+          "z": 1
+        },
+        "to": {
+          "z": 1.03
+        },
+        "easing": "1.0 to 1.04 to 1.0 to 1.03 (small)"
+      },
+      "motion": [
+        {
+          "target": "morph-box",
+          "action": "slam-in",
+          "start_s": 1.433,
+          "end_s": 1.733
+        },
+        {
+          "target": "morph-box",
+          "action": "morph",
+          "start_s": 4.3,
+          "end_s": 5.033
+        },
+        {
+          "target": "ghost-box",
+          "action": "reveal",
+          "start_s": 3.1,
+          "end_s": 3.5
+        },
+        {
+          "target": "ghost-box",
+          "action": "draw-on",
+          "start_s": 3.233,
+          "end_s": 3.633
+        },
+        {
+          "target": "p9",
+          "action": "slide-in",
+          "start_s": 4.567,
+          "end_s": 5.233
+        },
+        {
+          "target": "p9",
+          "action": "highlight-sweep",
+          "start_s": 5.433,
+          "end_s": 6.1
+        },
+        {
+          "target": "morph-box",
+          "action": "reveal",
+          "start_s": 5.367,
+          "end_s": 5.967
+        }
+      ],
+      "transition": "cut",
+      "sfx": [
+        {
+          "file": "impact.mp3",
+          "at_s": 1.433,
+          "reason": "E: PRELIMINARY INJUNCTIONS box slams in",
+          "source": "CC0 1.0; public/sfx/CREDITS.md"
+        },
+        {
+          "file": "pop.mp3",
+          "at_s": 3.1,
+          "reason": "E: the ghost FINAL JUDGMENT box appears",
+          "source": "CC0 1.0; public/sfx/CREDITS.md"
+        },
+        {
+          "file": "whoosh.mp3",
+          "at_s": 3.233,
+          "reason": "E: strike drawn",
+          "source": "CC0 1.0; public/sfx/CREDITS.md"
+        },
+        {
+          "file": "whoosh.mp3",
+          "at_s": 4.433,
+          "reason": "E: the box morphs into SIXTH CIRCUIT",
+          "source": "CC0 1.0; public/sfx/CREDITS.md"
+        },
+        {
+          "file": "pop.mp3",
+          "at_s": 5.433,
+          "reason": "E: THIRD CIRCUIT splits out",
+          "source": "CC0 1.0; public/sfx/CREDITS.md"
+        },
+        {
+          "file": "interface-kenney/confirmation_002.wav",
+          "at_s": 6.667,
+          "reason": "E: THIRD CIRCUIT lights",
+          "source": "CC0 1.0; public/sfx/CREDITS.md"
+        }
+      ],
+      "music": "original synthesised bed (platform/production/music.py), ducked under narration, hit at each scene start",
+      "render": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 30
+      }
+    }
+  ]
+}
