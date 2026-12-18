@@ -13,8 +13,13 @@ const CENTRE = { x: 0, y: 0, z: 1 };
 const still = (z = 1) => ({ x: 0, y: 0, z });
 
 const Mono = ({ x, y, w = 900, size = 22, color, children, style }) => <div style={abs(x, y, w, size * 1.5, { fontFamily: MONO, fontWeight: 700, fontSize: size, letterSpacing: "0.12em", textTransform: "uppercase", color, ...style })}>{children}</div>;
-const Source = ({ t, children, show = 0 }) => { const f = useCurrentFrame(); return <Mono x={96} y={1018} w={1500} size={19} color={t.dim} style={{ opacity: prog(f, show, show + 12, E.out) }}>Source: {children}</Mono>; };
+const Source = ({ t, children, show = 0 }) => { const f = useCurrentFrame(); return <Mono x={96} y={1018} w={1600} size={24} color={t.dim} style={{ opacity: prog(f, show, show + 12, E.out) }}>Source: {children}</Mono>; };
 const Chip = ({ t, x, y, label, color, at = 0 }) => { const f = useCurrentFrame(), p = prog(f, at, at + 10, E.out); return <div style={abs(x, y, 380, 44, { opacity: p, transform: `translateX(${(1 - p) * -30}px)`, display: "flex", alignItems: "center", gap: 12, fontFamily: MONO, fontWeight: 700, fontSize: 20, letterSpacing: "0.12em", textTransform: "uppercase", color })}><span style={{ width: 14, height: 14, borderRadius: 7, background: color, boxShadow: `0 0 14px ${color}` }} />{label}</div>; };
+
+/** A real page of the opinion, blurred and dimmed, behind the foreground. Visible from the first frame. */
+function PageBack({ img, o = 0.3, rot = 5, x = -160, y = -120, p = 0.4 }) {
+  return <Layer p={p}><div style={abs(x, y, 1500, 1552, { transform: `rotate(${rot}deg)`, opacity: o, filter: "blur(5px)" })}><Img src={img.src} style={{ width: "100%", height: "100%", objectFit: "cover" }} /></div></Layer>;
+}
 
 /** Backdrop shared by the scenes: a slow-moving lamp, kept dark so the foreground carries the frame. */
 function Lamp({ t, x = 0.5, y = 0.35, size = 1500, o = 0.2, hue }) {
@@ -22,24 +27,26 @@ function Lamp({ t, x = 0.5, y = 0.35, size = 1500, o = 0.2, hue }) {
 }
 
 /* ---------------------------------------------------------------- A: the claim, as kinetic type with a strike */
-function SceneA({ t, g0, cue, dur }) {
+function SceneA({ t, g0, cue, dur, d, images }) {
   const f = useCurrentFrame(), T = (g) => g - g0, cs = cue.A;
   const not = T(cs.not), sw = T(cs.swap), swE = T(cs.swapEnd), sp = T(cs.sports);
   const cam = camAt(f, [[0, still(1.0)], [not - 3, still(1.0), E.soft], [not + 3, still(1.07), E.out], [dur, still(1.16), E.soft]], W, H);
   const lit = prog(f, sw - 2, sw + 6, E.out), flash = f >= not ? Math.max(0, 1 - (f - not) / 6) * 0.38 : 0;
   return (<>
     <Stage cam={cam}>
+      <PageBack img={images[d.page]} o={0.34} rot={-3} x={-60} y={-80} p={0.5} />
       <Lamp t={t} y={0.6} o={0.26} />
       <Layer p={0.6}><div style={abs(0, 0, W, H, { backgroundImage: "linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px)", backgroundSize: "100% 72px" })} /></Layer>
       <Layer p={1}>
         <KineticWord text="A SPORTS BET" x={0} y={96} w={W} size={140} start={sp - 4} stagger={2} color={t.ink} />
         <Slam x={0} y={262} w={W} h={160} start={not} from={2.1}><div style={{ textAlign: "center", fontFamily: COND, fontWeight: 700, fontSize: 150, lineHeight: 1.05, letterSpacing: "0.12em", color: t.accent, textShadow: `0 0 40px ${t.accent}aa` }}>NOT</div></Slam>
         <div style={abs(0, 440, W, 520, { textAlign: "center", fontFamily: COND, fontWeight: 700, fontSize: 500, lineHeight: 1.04, letterSpacing: "0.02em", color: t.ink, opacity: mix(0.2, 1, lit), textShadow: lit > 0 ? `0 0 ${70 * lit}px rgba(255,255,255,${0.35 * lit})` : "none" })}>SWAP</div>
-        <DrawPath d="M 380 770 L 1540 650" from={sw + 2} to={sw + 14} color={t.accent} width={28} glow={26} ease={E.out} />
+        <DrawPath d="M 380 770 L 1540 650" from={Math.min(sw + 2, dur - L - 12)} to={Math.min(sw + 2, dur - L - 12) + 12} color={t.accent} width={28} glow={26} ease={E.out} />
       </Layer>
     </Stage>
     <div style={abs(0, 0, W, H, { background: "#fff", opacity: flash, mixBlendMode: "overlay" })} />
     <Mono x={96} y={70} w={1000} size={22} color={t.dim} style={{ opacity: prog(f, 4, 18, E.out) }}>Sixth Circuit · 25 September 2026</Mono>
+    <Source t={t} show={14}>{d.source}</Source>
   </>);
 }
 
@@ -47,7 +54,8 @@ function SceneA({ t, g0, cue, dur }) {
 function SceneB({ t, g0, cue, dur, d, images }) {
   const f = useCurrentFrame(), T = (g) => g - g0, cs = cue.B, img = images[d.page];
   const a = T(cs.first), b = T(cs.platformEnd), s = 1040 / d.crop.w, cardH = Math.round(d.crop.h * s), cy = Math.round((H - cardH) / 2) + 10;
-  const cam = camAt(f, [[0, still(1.0)], [dur, still(1.1), E.soft]], W, H);
+  const onCard = aim({ x: 650, y: 540 }, 1.3, W, H), onQuote = aim({ x: 1535, y: 540 }, 1.18, W, H);
+  const cam = camAt(f, [[0, still(1.0)], [a - 1, still(1.0)], [a, onCard], [T(cs.words[4]) - 1, onCard, E.soft], [T(cs.words[4]), onQuote], [dur, aim({ x: 1480, y: 540 }, 1.24, W, H), E.soft]], W, H);
   const dotP = prog(f, dur - L - 10, dur - L, E.out);
   return (<>
     <Stage cam={cam}>
@@ -72,7 +80,8 @@ function SceneB({ t, g0, cue, dur, d, images }) {
 function SceneC({ t, g0, cue, dur, d, images, photo }) {
   const f = useCurrentFrame(), T = (g) => g - g0, cs = cue.C, img = images[d.page];
   const held = T(cs.held), swE = T(cs.swapsEnd), sept = T(cs.september);
-  const cam = camAt(f, [[0, still(1.0)], [dur, still(1.12), E.soft]], W, H);
+  const onDate = aim({ x: 420, y: 420 }, 1.3, W, H), onPage = aim({ x: 1380, y: 520 }, 1.22, W, H);
+  const cam = camAt(f, [[0, still(1.0)], [sept - 1, still(1.0)], [sept, onDate], [held - 1, onDate, E.soft], [held, onPage], [dur, aim({ x: 1350, y: 520 }, 1.28, W, H), E.soft]], W, H);
   const push = kf(f, [[0, 1.0], [dur, 1.1, E.soft]]);
   const s = 900 / d.crop.w;
   return (<>
@@ -90,19 +99,21 @@ function SceneC({ t, g0, cue, dur, d, images, photo }) {
     </Stage>
     <Chip t={t} x={96} y={64} label="Court finding · the holding" color={t.finding} at={4} />
     <Mono x={930} y={290 + Math.round(d.crop.h * s) + 30} w={900} size={19} color={t.dim} style={{ opacity: prog(f, held + 4, held + 18, E.out) }}>Opinion, page 3 · the holding</Mono>
-    <Mono x={1180} y={948} w={660} size={15} color={t.dim} style={{ textAlign: "right", letterSpacing: "0.06em", opacity: 0.85 }}>{photo.credit}</Mono>
+    <Mono x={1040} y={940} w={800} size={20} color={t.dim} style={{ textAlign: "right", letterSpacing: "0.06em", opacity: 0.85 }}>{photo.credit}</Mono>
     <Source t={t} show={10}>{d.source}</Source>
   </>);
 }
 
 /* ---------------------------------------------------------------- D: the test as a diagram; one chain lights up, the other takes a detour and stays dark */
-function SceneD({ t, g0, cue, dur }) {
+function SceneD({ t, g0, cue, dur, images }) {
   const f = useCurrentFrame(), T = (g) => g - g0, cs = cue.D, r1 = 300, r2 = 760;
   const pan = prog(f, T(cs.sports) - 8, T(cs.sports) + 16, E.inOut);
-  const cam = camAt(f, [[0, aim({ x: 960, y: r1 + 40 }, 1.2, W, H)], [dur, aim({ x: 960, y: r1 + 40 }, 1.2, W, H)]], W, H);
-  const y = mix(0, (r2 - r1) * 1.2, pan), c2 = { ...cam, y: cam.y + y };
+  const left = aim({ x: 960, y: r1 + 40 }, 1.2, W, H), right = aim({ x: 1400, y: r1 + 40 }, 1.5, W, H);
+  const cam = camAt(f, [[0, left], [T(cs.consequence) - 1, left], [T(cs.consequence), right], [T(cs.sports) - 10, right], [T(cs.sports) - 9, left], [dur, left]], W, H);
+  const y = mix(0, (r2 - r1) * cam.z, pan), c2 = { ...cam, y: cam.y + y };
   return (<>
     <Stage cam={c2}>
+      <PageBack img={images.p16} o={0.3} rot={3} x={-100} y={-60} p={0.45} />
       <Lamp t={t} x={0.7} y={0.3} o={0.14} hue={t.mark} />
       <Layer p={0.5}><div style={abs(-200, -200, W + 400, H + 800, { backgroundImage: "radial-gradient(rgba(255,255,255,0.10) 2px, transparent 2px)", backgroundSize: "56px 56px" })} /></Layer>
       <Layer p={1}>
@@ -131,9 +142,10 @@ function SceneE({ t, g0, cue, dur, d, images }) {
   const A = { cx: 960, cy: 400, w: 1240, h: 300, r: 18, bw: 0, border: t.mark, fill: t.mark, textColor: t.bg, size: 118 };
   const B = { cx: 560, cy: 290, w: 500, h: 200, r: 22, bw: 5, border: t.mark, fill: t.bg2, textColor: t.ink, size: 62 };
   const split = prog(f, third - 2, third + 16, E.out), litP = prog(f, kal, kal + 10, E.out);
-  const cam = camAt(f, [[0, still(1.0)], [m0, still(1.04), E.soft], [m1 + 10, still(1.0), E.inOut], [dur, still(1.03), E.soft]], W, H);
+  const cam = camAt(f, [[0, still(1.0)], [m0, still(1.04), E.soft], [m1 + 10, still(1.0), E.inOut], [third - 1, still(1.0)], [third, aim({ x: 1360, y: 330 }, 1.3, W, H)], [kal + 12, aim({ x: 1360, y: 330 }, 1.34, W, H), E.soft], [kal + 13, still(1.0)], [dur, still(1.03), E.soft]], W, H);
   return (<>
     <Stage cam={cam}>
+      <PageBack img={img} o={0.3} rot={-4} x={-120} y={-100} p={0.45} />
       <Lamp t={t} x={0.5} y={0.5} o={0.16} hue={t.mark} />
       <Layer p={0.5}><div style={abs(-200, -200, W + 400, H + 400, { backgroundImage: "linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)", backgroundSize: "96px 100%" })} /></Layer>
       <Layer p={1}>

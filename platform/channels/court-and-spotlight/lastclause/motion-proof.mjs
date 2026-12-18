@@ -53,14 +53,14 @@ export function sfxFor(tl) {
 export function build(h) {
   const k = kalshi(h), p9 = h.rects("kalshi", "The Third Circuit affirmed"), r = p9[0];
   const scenes = [
-    { kind: "motion", treatment: "kinetic type, strike-through, camera punch", objective: "State the holding on frame one: a sports bet is not a swap", d: {} },
+    { kind: "motion", treatment: "kinetic type, strike-through, camera punch, over a dimmed real page of the opinion", objective: "State the holding on frame one: a sports bet is not a swap", d: { page: "p3", source: "Sixth Circuit opinion, KalshiEX LLC v. Schuler, Nos. 26-3196/5235, page 3" } },
     { kind: "motion", treatment: "layered page with depth copy, spotlight, narration-paced highlight, quote lifted out word by word", objective: "Show the opinion's own words about Kalshi's marketing", d: { page: "p8", crop: h.cropOf("kalshi", "8", ["the first nationwide legal sports betting platform,", "sports betting [is] legal in all 50 states on Kalshi."]), rects: h.rects("kalshi", "the first nationwide legal sports betting platform,"), quote: ["the", "first", "nationwide", "legal", "sports", "betting", "platform,"], source: "Sixth Circuit opinion, KalshiEX LLC v. Schuler, Nos. 26-3196/5235, page 8" } },
     { kind: "motion", treatment: "graded photograph with parallax, date lockup, page rising over it", objective: "Place the holding in time and show its sentence", d: { page: "p3", crop: h.cropOf("kalshi", "3", ["We hold that Kalshi has not shown that its sports-event contracts satisfy the statutory"], 150), rects: h.rects("kalshi", "We hold that Kalshi has not shown that its sports-event contracts satisfy the statutory"), source: "Sixth Circuit opinion, KalshiEX LLC v. Schuler, Nos. 26-3196/5235, page 3" } },
     { kind: "motion", treatment: "animated diagram, two chains, one lights and one takes a detour", objective: "Show the test and where the court says the contracts fall", d: {} },
     { kind: "motion", treatment: "shape morph, box to circuit node, node split, footnote page rising", objective: "State the limits: posture, and the Third Circuit", d: { page: "p9", crop: { x: 100, y: r.y - 60, w: 720, h: 190 }, rects: p9, source: "Sixth Circuit opinion, KalshiEX LLC v. Schuler, Nos. 26-3196/5235, page 9, footnote 3" } },
   ];
   return {
-    ...k, scenes, motion: { compositionId: "LastClauseMotion", size: [1920, 1080], minSeconds: 28, maxSeconds: 46, commonsTitle: COMMONS_TITLE, cuesOf, sfxFor,
+    ...k, scenes, motion: { compositionId: "LastClauseMotion", size: [1920, 1080], minSeconds: 28, maxSeconds: 46, commonsTitle: COMMONS_TITLE, cuesOf, sfxFor, sfxLimit: 0.84,
       verbatim: ["the first nationwide legal sports betting platform,", "a change in interest rates", "a financial consequence", "intrinsically associated", "Kalshi's sports-event contracts", "downstream economic consequences", "opposite results", "order granting Kalshi's motion"] },
   };
 }
