@@ -121,12 +121,6 @@
     "y": 1400
    },
    {
-    "text": "LOGGED ON THE LINE: X = 120.0",
-    "at": "itself",
-    "until": "ten",
-    "y": 1400
-   },
-   {
     "text": "10+ SPAIN PLAYERS IN THE BOX (IN VIEW)",
     "at": "ten",
     "until": "cuts",
@@ -142,6 +136,22 @@
     "text": "JAPAN 2-1 SPAIN",
     "at": "won",
     "y": 1400
+   }
+  ],
+  "rings": [
+   {
+    "at": "almost",
+    "until": "ctx",
+    "x": 120.0,
+    "y": 32.4,
+    "text": "ON THE LINE"
+   },
+   {
+    "at": "itself",
+    "until": "ten",
+    "x": 120.0,
+    "y": 32.4,
+    "text": "X = 120.0"
    }
   ]
  }
