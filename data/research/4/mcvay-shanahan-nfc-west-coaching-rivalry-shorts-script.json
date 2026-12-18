@@ -1,0 +1,62 @@
+{
+  "channel_id": "4",
+  "topic_slug": "mcvay-shanahan-nfc-west-coaching-rivalry",
+  "format": "shorts",
+  "hook": "Twenty head-to-head games define the intense coaching rivalry between Sean McVay and Kyle Shanahan today.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "Twenty head-to-head games define the intense coaching rivalry between Sean McVay and Kyle Shanahan today.",
+      "b_roll": [
+        "head_to_head_coaching_record_graphic"
+      ],
+      "text_overlay": {
+        "text": "12 WINS IN 20 GAMES"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "San Francisco leads the series with 80 wins in 155 meetings. Who won the single playoff matchup between San Francisco and Los Angeles?",
+      "b_roll": [
+        "all_time_series_record_timeline_diagram"
+      ],
+      "text_overlay": {
+        "text": "155 MEETINGS SINCE 1950"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "However, McVay won their only playoff matchup and secured a Super Bowl ring that season.",
+      "b_roll": [
+        "postseason_matchup_outcome_chart"
+      ],
+      "text_overlay": {
+        "text": "POSTSEASON PLAYOFF WIN"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "FOX Sports logged Kyle Shanahan reaching 12 head-to-head victories over McVay. Across 20 coaching meetings, McVay holds 8 wins. The 49ers preserved an 80-72-3 all-time record against the Rams.",
+      "b_roll": [
+        "fox_sports_head_to_head_bar_chart"
+      ],
+      "text_overlay": {
+        "text": "12-8 HEAD TO HEAD"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Overall, the 12 to 8 record spans 20 head-to-head games.",
+      "b_roll": [
+        "final_coaching_rivalry_summary_graphic"
+      ],
+      "text_overlay": {
+        "text": "20 MATCHUPS TOTAL"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.foxsports.com/stories/nfl/best-matchups-kyle-shanahan-sean-mcvay-49ers-rams",
+    "https://www.49ers.com/news/between-the-teams-notable-coaches-and-moments-from-49ers-rams-history"
+  ]
+}
