@@ -1,37 +1,53 @@
 {
-  "voice": "en-GB-RyanNeural",
-  "voice_source": "config/channel-registry.json hidden-past tts_voice",
+  "voice": "bm_george",
   "bgm": "docu_drone",
-  "duration_s": 24,
   "sentences": [
     {
-      "start_s": 0.1,
-      "text": "In October 1989, seventy thousand people demonstrate in Leipzig.",
+      "shot": 0,
+      "text": "By September 1989, more than thirty thousand East Germans have escaped to the West.",
+      "claim": "more than 30,000 East German citizens had escaped to the West by end of September 1989 (verified in Wikipedia German_reunification text 2026-12-18)",
+      "source": "https://en.wikipedia.org/wiki/German_reunification"
+    },
+    {
+      "shot": 0,
+      "text": "At home, seventy thousand people demonstrate in Leipzig.",
       "claim": "70,000 demonstrators, Leipzig, 9 October 1989",
       "source": "https://english.leipzig.de/services-and-administration/autumn-89/the-9th-october-1989"
     },
     {
-      "start_s": 4.9,
-      "text": "On the ninth of November, the Berlin Wall falls.",
-      "claim": "fall of the Berlin Wall on 9 November 1989",
+      "shot": 1,
+      "text": "On the ninth of November, the party spokesman Günter Schabowski announces new travel rules, effective immediately.",
+      "claim": "Schabowski press conference 9 Nov 1989, travel rules effective immediately",
+      "source": "https://en.wikipedia.org/wiki/Fall_of_the_Berlin_Wall"
+    },
+    {
+      "shot": 1,
+      "text": "Thousands gather at the checkpoints, and that night the guards at Bornholmer Strasse open the gates.",
+      "claim": "crowds at crossings; Bornholmer Strasse opened the night of 9 Nov 1989",
+      "source": "https://en.wikipedia.org/wiki/Fall_of_the_Berlin_Wall"
+    },
+    {
+      "shot": 2,
+      "text": "On the first of July 1990, the West German Deutsche Mark replaces the East German mark.",
+      "claim": "monetary union in force 1 July 1990",
       "source": "https://en.wikipedia.org/wiki/German_reunification"
     },
     {
-      "start_s": 9.7,
-      "text": "In July 1990, the Deutsche Mark replaces the East German mark.",
-      "claim": "monetary union in force 1 July 1990, Deutsche Mark replaced the East German mark",
-      "source": "https://en.wikipedia.org/wiki/German_reunification"
-    },
-    {
-      "start_s": 14.5,
-      "text": "In September, the Two Plus Four Treaty restores full German sovereignty.",
-      "claim": "signed 12 September 1990; Germany regained its full sovereignty (Wikipedia dates the treaty's entry into force as 15 March 1991)",
+      "shot": 3,
+      "text": "In September, the two Germanies and the four occupying powers sign the Two Plus Four Treaty, and Germany regains full sovereignty.",
+      "claim": "Two Plus Four Treaty signed 12 Sept 1990; full sovereignty",
       "source": "https://www.deutschland.de/en/topic/politics/germany-and-europe/the-path-to-unity"
     },
     {
-      "start_s": 19.3,
-      "text": "On the third of October 1990, East Germany joins West Germany.",
-      "claim": "GDR accession to the Federal Republic effective 3 October 1990",
+      "shot": 4,
+      "text": "On the third of October, under Article 23 of the West German constitution, East Germany joins the Federal Republic.",
+      "claim": "accession under Article 23 Basic Law, effective 3 Oct 1990",
+      "source": "https://en.wikipedia.org/wiki/German_reunification"
+    },
+    {
+      "shot": 4,
+      "text": "The border that divided the country disappears from the map.",
+      "claim": "closing line; no new factual claim beyond the accession above",
       "source": "https://en.wikipedia.org/wiki/German_reunification"
     }
   ],
@@ -88,6 +104,20 @@
     }
   ],
   "events_source": "copied from the events:[] list in explainer-video styles/geohistory-map-chronicle/demo/index.html",
-  "rate": "+18%",
-  "script_basis": "Geo History Shorts (cWu1NsgO2nI Iron Curtain 22.5k views, jzOT8okf5TA Leopold II, oVYD5U5jPSE Yalta): narration starts at 0.0-0.2 s, historical present tense, ~2.1-2.6 words/s continuous, dated event then concrete consequence, ends on the outcome."
+  "script_basis": "Geo History Shorts grammar measured from 7 Shorts: cause then actor/motive then mechanism with numbers then outcome; 14-30 word sentences chained by connectives; historical present; 3-8 numbers. Sentences 1, 3, 4, 7 checked against the fetched Wikipedia wikitext on 2026-12-18.",
+  "engine": "kokoro",
+  "speed": 1.12,
+  "gap_s": 0.3,
+  "lead_s": 0.15,
+  "tail_s": 1.4,
+  "model": "/tmp/kk/kokoro-v1.0.onnx",
+  "voices": "/tmp/kk/voices-v1.0.bin",
+  "demo_duration_s": 24,
+  "shot_starts_demo": [
+    0,
+    4.8,
+    9.6,
+    14.4,
+    19.2
+  ]
 }

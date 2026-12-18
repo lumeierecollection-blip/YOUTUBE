@@ -12,6 +12,18 @@ if [ -n "$PALETTE" ]; then
   node "$GITHUB_WORKSPACE/reverse-engineering/history-maps/patch-palette.mjs" $s styles/$s/demo/index.html > $O/palette.txt 2>&1 || { echo "PALETTE PATCH FAILED"; cat $O/palette.txt; exit 3; }
   OUTSUF="-realmap"
 fi
+HM="$GITHUB_WORKSPACE/reverse-engineering/history-maps"
+NARR="$HM/narration/$s.json"
+if [ -f "$NARR" ]; then
+  pip install -q kokoro-onnx soundfile numpy scipy 2>&1 | tail -1
+  mkdir -p /tmp/kk; B=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+  curl -sL -o /tmp/kk/kokoro-v1.0.onnx $B/kokoro-v1.0.onnx; curl -sL -o /tmp/kk/voices-v1.0.bin $B/voices-v1.0.bin
+  ls -la /tmp/kk > $O/kokoro-files.txt
+  python3 "$HM/narrate.py" plan "$NARR" /tmp/nw 2>&1 | tee $O/voice.txt
+  [ -f /tmp/nw/timeline.json ] || { echo "NARRATION PLAN FAILED"; exit 4; }
+  python3 "$HM/narrate.py" inject styles/$s/demo/index.html /tmp/nw/timeline.json 2>&1 | tee -a $O/voice.txt
+  cp /tmp/nw/timeline.json $O/timeline.json
+fi
 for a in 9:16; do
   n=$(echo $a | tr ':' 'x')
   echo "RENDER $s $a"; ( time node core/render/render-video.mjs $s --aspect $a --out $O/$s$OUTSUF-$n.mp4 ) 2>&1 | tail -6
@@ -22,15 +34,13 @@ for a in 9:16; do
   { echo "freeze $s $a"; ffmpeg -nostdin -hide_banner -i "$m" -vf "freezedetect=n=0.003:d=0.5" -an -f null - 2>&1 | grep -E "freeze_(start|duration)"; } >> $O/measure.txt
   { echo "ydif $s $a"; ffmpeg -nostdin -hide_banner -i "$m" -vf "scale=96:-1,signalstats,metadata=print:key=lavfi.signalstats.YDIF:file=-" -an -f null - 2>/dev/null | grep YDIF | awk -F= '{s+=$2;n++} END{if(n)print s/n}'; } >> $O/measure.txt
   ffmpeg -nostdin -v error -i "$m" -af ebur128=peak=true -f null - 2>&1 | grep -E "I:|Peak" | tail -2 >> $O/measure.txt
-  NARR="$GITHUB_WORKSPACE/reverse-engineering/history-maps/narration/$s.json"
   if [ -f "$NARR" ] && [ "$a" = "9:16" ]; then
-    pip install -q edge-tts numpy scipy 2>&1 | tail -1
     f=$O/$s$OUTSUF-9x16-short.mp4
-    python3 "$GITHUB_WORKSPACE/reverse-engineering/history-maps/voice-captions.py" "$NARR" "$m" "$f" /tmp/ev 2>&1 | tee $O/voice.txt
+    python3 "$HM/narrate.py" mix "$NARR" /tmp/nw "$m" "$f" /tmp/ev 2>&1 | tee -a $O/voice.txt
     if [ -f "$f" ]; then
       node "$GITHUB_WORKSPACE/scripts/gate-audio.mjs" "$f" --json $O/audio-gate.json > $O/audio-gate.txt 2>&1; cat $O/audio-gate.txt | tail -12
       ffmpeg -nostdin -v error -y -i "$f" -vf "fps=1/2,scale=270:-2,tile=6x2" -frames:v 1 "$O/$s$OUTSUF-9x16-short-sheet.jpg"
-      for t in 1.2 7 12 16.5 21.5; do ffmpeg -nostdin -v error -y -ss $t -i "$f" -frames:v 1 "$O/frame-$t.png"; done
+      for t in 1.5 8 15 22 30 38 46 52; do ffmpeg -nostdin -v error -y -ss $t -i "$f" -frames:v 1 "$O/frame-$t.png"; done
     fi
   fi
 done
