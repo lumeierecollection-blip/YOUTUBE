@@ -1,0 +1,64 @@
+{
+ "video_id": "TLC-S1",
+ "reference_id": "the-last-clause Shorts formula (MNS_1ZJTXRiWkgE, MNS_63Fo8CIi50c, MNS_EIXzsd8-0Yw, MNS_OZS6QmoBI-s, MNS_T3J9q-T03BA)",
+ "format": "shorts",
+ "reviewer": "claude-session-review-pass (same agent as producer)",
+ "producer": "claude-session-production-pass",
+ "revision": 1,
+ "evidence_viewed": [
+  "contact sheet of build run 50243438819 (2 s cadence)",
+  "gates.json, visual-clean.json, measure/*.json",
+  "r0 review corrections"
+ ],
+ "reviewer_separation": "Not independent. The owner required one agent for the whole run, so the same session produced and reviewed this video. This review cannot accept the video, whatever the score.",
+ "audio_note": "Not listened to by a human. Audio is UNVERIFIED; score capped at 50 per owner rule.",
+ "scores": {
+  "script_structure": 84,
+  "hook": 82,
+  "storytelling": 80,
+  "visual_sequence": 74,
+  "clip_relevance": 86,
+  "editing_rhythm": 84,
+  "motion": 72,
+  "audio": 50,
+  "thumbnail": 78,
+  "overall_similarity": 77
+ },
+ "differences": [
+  {
+   "area": "visual_sequence",
+   "severity": "major",
+   "reference_t_s": null,
+   "new_t_s": 8.0,
+   "reference": "Moon varies footage and stills of the named target under each claim",
+   "new": "mugshot now appears once (0 s), but 10 of 13 sampled frames are text pages of one OIG report; little visual variety",
+   "correction": "add cleared non-document visuals for the target (DOJ/SEC press images, courthouse, public-domain photographs) and use the chronology table as a graphic",
+   "route_to": "asset_sourcing"
+  },
+  {
+   "area": "motion",
+   "severity": "minor",
+   "reference_t_s": null,
+   "new_t_s": 10.0,
+   "reference": "something moves inside most Moon shots",
+   "new": "tilt-in and punch-in added; document holds still read as static in the middle",
+   "correction": "faster highlight punch-ins on the report pages",
+   "route_to": "assembly"
+  },
+  {
+   "area": "audio",
+   "severity": "major",
+   "reference_t_s": null,
+   "new_t_s": null,
+   "reference": "voice share >= 0.85, loudness -14.5 to -21.6 LUFS",
+   "new": "-18 LUFS by gate; no human has listened",
+   "correction": "owner listening review of the mix required",
+   "route_to": "audio"
+  }
+ ],
+ "critical_failures": [],
+ "technical_gates_passed": true,
+ "verdict": "revise",
+ "reviewer_independent": false,
+ "human_audio_approved": false
+}

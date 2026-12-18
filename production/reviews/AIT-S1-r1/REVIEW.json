@@ -1,0 +1,64 @@
+{
+ "video_id": "AIT-S1",
+ "reference_id": "ai-tested faceless Shorts formula B (FORMULA-FACELESS.md)",
+ "format": "shorts",
+ "reviewer": "claude-session-review-pass (same agent as producer)",
+ "producer": "claude-session-production-pass",
+ "revision": 1,
+ "evidence_viewed": [
+  "contact sheet of build run 50243478818 (2 s cadence)",
+  "gates.json, visual-clean.json, measure/*.json",
+  "r0 review corrections"
+ ],
+ "reviewer_separation": "Not independent. The owner required one agent for the whole run, so the same session produced and reviewed this video. This review cannot accept the video, whatever the score.",
+ "audio_note": "Not listened to by a human. Audio is UNVERIFIED; score capped at 50 per owner rule.",
+ "scores": {
+  "script_structure": 82,
+  "hook": 76,
+  "storytelling": 78,
+  "visual_sequence": 76,
+  "clip_relevance": 88,
+  "editing_rhythm": 80,
+  "motion": 70,
+  "audio": 50,
+  "thumbnail": 74,
+  "overall_similarity": 75
+ },
+ "differences": [
+  {
+   "area": "visual_sequence",
+   "severity": "major",
+   "reference_t_s": null,
+   "new_t_s": 1.0,
+   "reference": "number overlays sit beside the evidence they point at",
+   "new": "the large 'x3', '57%' and 'MATH SCORE' pops cover chart bars and the x-axis label at 0-2 s and 17-18 s",
+   "correction": "move number pops above or below the figure crop, never over bars or axis labels",
+   "route_to": "assembly"
+  },
+  {
+   "area": "visual_sequence",
+   "severity": "major",
+   "reference_t_s": null,
+   "new_t_s": 7.0,
+   "reference": "faceless AI Shorts show real tools, interfaces and demos",
+   "new": "all visuals are figures and pages from one paper; no demo or interface footage",
+   "correction": "add a real model-output demo (the paper's worked examples as an animated step-through) between figures",
+   "route_to": "visual_plan"
+  },
+  {
+   "area": "audio",
+   "severity": "major",
+   "reference_t_s": null,
+   "new_t_s": null,
+   "reference": "voice-led mix",
+   "new": "-18 LUFS by gate; no human has listened",
+   "correction": "owner listening review of the mix required",
+   "route_to": "audio"
+  }
+ ],
+ "critical_failures": [],
+ "technical_gates_passed": true,
+ "verdict": "revise",
+ "reviewer_independent": false,
+ "human_audio_approved": false
+}
