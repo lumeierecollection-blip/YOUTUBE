@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Court and Spotlight: Snipes photo documentary</title>
+</head>
+<body>
+<script type="module">
+import { ExplainerStage } from "/core/runtime/stage.js";
+import { TAU, lerp, clamp, smoothstep, withAlpha } from "/core/runtime/motion.js";
+import { drawVignette } from "/core/runtime/primitives.js";
+
+// Colours come from config/film-palette.json["court-and-spotlight"], injected by platform/film/inject-palette.mjs.
+const PAL = /*PAL*/{"desk":"#121212","paper":"#F1EAD8","ink":"#1C1B18","red":"#C62828","amber":"#D68A00","green":"#2E7D32","highlight":"#F2D64B","dim":"#8C8678"}/*PAL*/;
+const SANS = '"DM Sans", "Avenir Next", Arial, sans-serif';
+const MONO = '"JetBrains Mono", "Courier New", monospace';
+
+const chapters = [
+  { start: 0, end: 5, title: "Sentence", text: "Wesley Snipes got three years in prison, over tax returns he never filed." },
+  { start: 5, end: 9.5, title: "Verdict", text: "A jury found him guilty in February, on failure-to-file charges." },
+  { start: 9.5, end: 14.5, title: "Acquitted", text: "It acquitted him of five other charges, including felony tax fraud." },
+  { start: 14.5, end: 20, title: "Allegation", text: "Prosecutors alleged he earned at least thirteen point eight million dollars in those years." },
+  { start: 20, end: 25.5, title: "Sentence", text: "They sought the maximum, and the judge gave him three years." },
+];
+const st = new ExplainerStage({
+  id: "cs-snipes-photo", title: "Wesley Snipes photo documentary",
+  bg: "#000000", duration: 25.5, fps: 30, chapters, captions: [], events: [],
+});
+st.meta.bgm = "docu_drone";
+st.meta.narration = chapters.map((c) => c.text).join(" ");
+const g = st.ctx;
+const W = () => st.W;
+const H = () => st.H;
+
+// Every image is a real photo fetched in CI from Wikimedia Commons with its licence checked. A missing one stops the render on purpose.
+const CR = await (await fetch("./credits.json")).json();
+const IMG = {};
+for (const k of Object.keys(CR)) { const im = new Image(); im.src = "./" + k + ".jpg"; await im.decode(); IMG[k] = im; }
+const credit = (k, extra) => `Photo: ${CR[k].author.slice(0, 34)}${CR[k].taken ? ", " + CR[k].taken.slice(0, 4) : ""}, ${CR[k].license}${extra || ""}`;
+
+const ease = (s, a, b) => smoothstep(clamp((s - a) / (b - a), 0, 1));
+const wlog = (...a) => console.warn("[cs-photo]", ...a);
+
+// Cover-fit a photo to the whole frame with a slow push and a graded look. fx, fy: focus point 0..1 of the photo.
+function plate(k, s, dur, o = {}) {
+  const im = IMG[k], iw = im.naturalWidth, ih = im.naturalHeight;
+  const base = Math.max(W() / iw, H() / ih);
+  const push = (o.z0 || 1.04) + ((o.z1 || 1.14) - (o.z0 || 1.04)) * clamp(s / dur, 0, 1);
+  const sc = base * push, dw = iw * sc, dh = ih * sc;
+  const fx = o.fx == null ? 0.5 : o.fx, fy = o.fy == null ? 0.4 : o.fy;
+  let x = W() / 2 - fx * dw + (o.pan || 0) * (s - dur / 2), y = H() * 0.42 - fy * dh;
+  x = clamp(x, W() - dw, 0); y = clamp(y, H() - dh, 0);
+  g.save();
+  g.filter = o.filter || "grayscale(0.6) contrast(1.12) brightness(0.82)";
+  g.drawImage(im, x, y, dw, dh);
+  g.restore();
+  if (o.tint) { g.save(); g.globalCompositeOperation = "multiply"; g.fillStyle = o.tint; g.fillRect(0, 0, W(), H()); g.restore(); }
+  const bot = g.createLinearGradient(0, H() * 0.34, 0, H()); bot.addColorStop(0, "rgba(0,0,0,0)"); bot.addColorStop(0.55, "rgba(0,0,0,0.78)"); bot.addColorStop(1, "rgba(0,0,0,0.96)");
+  g.fillStyle = bot; g.fillRect(0, 0, W(), H());
+  const top = g.createLinearGradient(0, 0, 0, 380); top.addColorStop(0, "rgba(0,0,0,0.7)"); top.addColorStop(1, "rgba(0,0,0,0)");
+  g.fillStyle = top; g.fillRect(0, 0, W(), 380);
+}
+
+function text(s, x, y, size, o = {}) {
+  return st.drawText(s, x, y, { size, weight: 800, family: SANS, color: PAL.paper, align: "left", baseline: "middle", letterSpacing: -1, maxWidth: W() - 2 * LM, shadowColor: "rgba(0,0,0,.55)", shadowBlur: 10, ...o });
+}
+const LM = 70;
+
+// One headline line slides up and fades in.
+function slam(s, a, str, y, size, o = {}) {
+  const p = ease(s, a, a + 0.45);
+  if (p <= 0) return;
+  text(str, LM, y + (1 - p) * 60, size, { alpha: p, ...o });
+}
+function kicker(s, a, str, y, color) {
+  const p = ease(s, a, a + 0.5);
+  if (p <= 0) return;
+  g.save(); g.globalAlpha = p; g.fillStyle = color || PAL.red; g.fillRect(LM, y - 22, 8 + 70 * p, 6); g.restore();
+  text(str, LM, y + 10, 30, { family: MONO, weight: 700, letterSpacing: 3, color: color ? withAlpha(color, 1) : PAL.paper, alpha: p });
+}
+function chip(str, x, y, o = {}) {
+  const sz = o.size || 24;
+  g.save(); g.font = `700 ${sz}px ${MONO}`;
+  const w = g.measureText(str).width + str.length * 2 + 36; g.restore();
+  g.save(); g.globalAlpha = o.alpha == null ? 1 : o.alpha;
+  g.fillStyle = o.fill || "rgba(0,0,0,0.6)"; g.fillRect(x, y - sz, w, sz * 2);
+  if (o.edge) { g.strokeStyle = o.edge; g.lineWidth = 3; g.strokeRect(x, y - sz, w, sz * 2); }
+  g.restore();
+  text(str, x + 18, y, sz, { family: MONO, weight: 700, letterSpacing: 2, color: o.color || PAL.paper, alpha: o.alpha == null ? 1 : o.alpha });
+  return w;
+}
+function progress(id, s, dur) {
+  const n = chapters.length, gap = 10, w = (W() - 2 * LM - gap * (n - 1)) / n, y = st.safe.top + 14;
+  for (let i = 0; i < n; i++) {
+    const x = LM + i * (w + gap);
+    g.fillStyle = "rgba(255,255,255,0.28)"; g.fillRect(x, y, w, 6);
+    const f = i < id ? 1 : i === id ? clamp(s / dur, 0, 1) : 0;
+    g.fillStyle = PAL.paper; g.fillRect(x, y, w * f, 6);
+  }
+}
+function source(str, s, a, extraCredit) {
+  const p = ease(s, a, a + 0.5);
+  g.save(); g.globalAlpha = p; g.fillStyle = "rgba(255,255,255,0.35)"; g.fillRect(LM, st.safe.bottom - 112, W() - 2 * LM, 2); g.restore();
+  text(str, LM, st.safe.bottom - 80, 24, { family: MONO, weight: 600, letterSpacing: 0.6, color: PAL.paper, alpha: p, maxWidth: W() - 2 * LM });
+  text(extraCredit, LM, st.safe.bottom - 40, 20, { family: MONO, weight: 400, letterSpacing: 0.3, color: PAL.dim, alpha: p, maxWidth: W() - 2 * LM });
+}
+
+const shots = [
+  // 0: sentence. Real photo of the subject, confirmed outcome.
+  (s) => {
+    plate("p0", s, 5, { fx: 0.5, fy: 0.36, z0: 1.02, z1: 1.12 });
+    kicker(s, 0.3, "WESLEY SNIPES  ·  APRIL 2008", 1090);
+    slam(s, 0.7, "THREE", 1270, 270);
+    slam(s, 1.1, "YEARS.", 1500, 270, { color: PAL.paper });
+    slam(s, 2.3, "in prison, for tax returns he never filed", 1670, 44, { weight: 500, letterSpacing: 0 });
+    chip("CONFIRMED  ·  SENTENCE IMPOSED", LM, 1760, { alpha: ease(s, 3.4, 3.9), color: "#9BE0A0", edge: PAL.green, size: 24 });
+    source("Source: US Department of Justice release, republished by Blast Magazine", s, 0.6, credit("p0", ", Wikimedia Commons"));
+  },
+  // 1: verdict. Illustration only: the IRS building, labelled as such.
+  (s) => {
+    plate("p1", s, 4.5, { fx: 0.5, fy: 0.45, z0: 1.05, z1: 1.16, filter: "grayscale(0.85) contrast(1.15) brightness(0.78)" });
+    chip("ILLUSTRATION  ·  IRS BUILDING, WASHINGTON DC  ·  NOT THE COURTROOM", LM, st.safe.top + 90, { size: 20, alpha: ease(s, 0.2, 0.7) });
+    kicker(s, 0.3, "1 FEBRUARY 2008  ·  JURY VERDICT", 1090, PAL.red);
+    const p = ease(s, 0.7, 1.15);
+    g.save(); g.globalAlpha = p; g.fillStyle = PAL.red; g.fillRect(LM - 18, 1190 + (1 - p) * 40, 760 * p, 250); g.restore();
+    slam(s, 0.8, "GUILTY", 1315, 230);
+    slam(s, 1.9, "failure to file income tax returns", 1530, 46, { weight: 500, letterSpacing: 0 });
+    slam(s, 2.5, "Convicted by a jury, on the failure-to-file counts", 1600, 32, { weight: 400, letterSpacing: 0, color: "#CFC9BA" });
+    source("Source: US Department of Justice release, republished by Blast Magazine", s, 0.6, credit("p1", ", Library of Congress, Wikimedia Commons"));
+  },
+  // 2: acquitted. Tally of five, then the named charge.
+  (s) => {
+    plate("p2", s, 5, { fx: 0.5, fy: 0.34, z0: 1.03, z1: 1.13 });
+    kicker(s, 0.3, "FEBRUARY 2008  ·  ACQUITTED", 1020, "#7FD08A");
+    const x0 = LM + 6, y0 = 1090;
+    for (let i = 0; i < 5; i++) {
+      const p = ease(s, 0.6 + i * 0.32, 0.6 + i * 0.32 + 0.3);
+      g.save(); g.globalAlpha = p; g.fillStyle = PAL.paper; g.fillRect(x0 + i * 78, y0 + (1 - p) * 30, 22, 190); g.restore();
+    }
+    const sl = ease(s, 2.3, 2.9);
+    if (sl > 0) { g.save(); g.strokeStyle = "#7FD08A"; g.lineWidth = 14; g.lineCap = "round"; g.beginPath(); g.moveTo(x0 - 20, y0 + 175); g.lineTo(lerp(x0 - 20, x0 + 400, sl), lerp(y0 + 175, y0 + 10, sl)); g.stroke(); g.restore(); }
+    slam(s, 2.6, "CHARGES", 1400, 150);
+    slam(s, 2.9, "ACQUITTED", 1545, 150, { color: "#9BE0A0" });
+    slam(s, 3.5, "including felony tax fraud", 1670, 44, { weight: 500, letterSpacing: 0 });
+    source("Source: CBS News, 25 April 2008", s, 0.6, credit("p2", ", Wikimedia Commons"));
+  },
+  // 3: allegation. Amber, framed apart from the findings.
+  (s) => {
+    plate("p3", s, 5.5, { fx: 0.55, fy: 0.5, z0: 1.06, z1: 1.16, filter: "grayscale(0.8) sepia(0.45) contrast(1.1) brightness(0.8)" });
+    chip("ILLUSTRATION  ·  IRS BUILDING SIGN", LM, st.safe.top + 90, { size: 20, alpha: ease(s, 0.2, 0.7) });
+    g.save(); g.strokeStyle = PAL.amber; g.lineWidth = 6; g.setLineDash([26, 16]); g.globalAlpha = ease(s, 0.2, 0.9); g.strokeRect(LM - 30, 1000, W() - 2 * LM + 60, 760); g.restore();
+    const cp = ease(s, 1.1, 3.0);
+    chip("ALLEGATION  ·  NOT A JURY FINDING", LM, 1070, { fill: PAL.amber, color: "#1A1200", size: 26, alpha: ease(s, 0.4, 0.9) });
+    slam(s, 0.9, "prosecutors alleged at least", 1160, 40, { weight: 500, letterSpacing: 0, color: "#F5D9A0" });
+    text("$" + (13.8 * cp).toFixed(1) + "M", LM, 1340, 260, { color: "#F0C060", alpha: ease(s, 1.0, 1.4) });
+    slam(s, 3.4, "and $2.7M in back taxes owed", 1520, 56, { weight: 600, letterSpacing: 0, color: "#F5D9A0" });
+    slam(s, 4.0, "The government's claim, not the verdict", 1620, 34, { weight: 400, letterSpacing: 0, color: "#CFC9BA" });
+    source("Source: CBS News, 25 April 2008", s, 0.6, credit("p3", ", Wikimedia Commons"));
+  },
+  // 4: sought the maximum, court ordered three years.
+  (s) => {
+    plate("p4", s, 5.5, { fx: 0.5, fy: 0.3, z0: 1.02, z1: 1.1 });
+    const mp = ease(s, 0.5, 1.1);
+    if (mp > 0) {
+      const mw = 250, mh = Math.round(mw * IMG.mug.naturalHeight / IMG.mug.naturalWidth), mx = W() - LM - mw, my = st.safe.top + 70 + (1 - mp) * -50;
+      g.save(); g.globalAlpha = mp; g.fillStyle = PAL.paper; g.fillRect(mx - 8, my - 8, mw + 16, mh + 52);
+      g.drawImage(IMG.mug, mx, my, mw, mh);
+      g.restore();
+      text("US MARSHALS SERVICE", mx, my + mh + 20, 15, { family: MONO, weight: 700, letterSpacing: 1, color: PAL.ink, alpha: mp });
+    }
+    kicker(s, 0.3, "24 APRIL 2008  ·  SENTENCING", 960);
+    slam(s, 0.7, "Prosecutors sought", 1040, 46, { weight: 500, letterSpacing: 0, color: "#CFC9BA" });
+    slam(s, 1.0, "THE MAXIMUM", 1140, 120, { color: "#CFC9BA" });
+    const sk = ease(s, 1.8, 2.3);
+    if (sk > 0) { g.save(); g.strokeStyle = PAL.red; g.lineWidth = 10; g.beginPath(); g.moveTo(LM - 6, 1140); g.lineTo(LM - 6 + sk * 800, 1140); g.stroke(); g.restore(); }
+    slam(s, 2.6, "The court ordered", 1290, 46, { weight: 500, letterSpacing: 0 });
+    slam(s, 2.9, "3 YEARS", 1470, 230);
+    const bw = (W() - 2 * LM - 20) / 3;
+    for (let i = 0; i < 3; i++) {
+      g.fillStyle = "rgba(255,255,255,0.18)"; g.fillRect(LM + i * (bw + 10), 1620, bw, 26);
+      g.fillStyle = PAL.paper; g.fillRect(LM + i * (bw + 10), 1620, bw * ease(s, 3.4 + i * 0.35, 3.8 + i * 0.35), 26);
+    }
+    chip("CONFIRMED", LM, 1710, { alpha: ease(s, 4.2, 4.7), color: "#9BE0A0", edge: PAL.green, size: 24 });
+    source("Source: CBS News, 25 April 2008", s, 0.6, credit("p4", "") + "  |  Booking photo: " + CR.mug.author.slice(0, 30) + ", " + CR.mug.license);
+  },
+];
+
+st.start((t) => {
+  const id = chapters.findIndex((ch, i) => t < ch.end || i === chapters.length - 1);
+  const ch = chapters[id], s = t - ch.start, dur = ch.end - ch.start;
+  g.fillStyle = "#000"; g.fillRect(0, 0, W(), H());
+  shots[id](s);
+  progress(id, s, dur);
+  drawVignette(g, W(), H(), 0.45);
+  const fl = 1 - clamp(s / 0.25, 0, 1);
+  if (fl > 0 && id > 0) { g.fillStyle = `rgba(255,255,255,${0.35 * fl})`; g.fillRect(0, 0, W(), H()); }
+});
+</script>
+</body>
+</html>

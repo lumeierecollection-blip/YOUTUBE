@@ -17,7 +17,7 @@ jobs:
         include:
           - { style: rsf-saturn, film: red-space-facts/saturn, channel: red-space-facts }
           - { style: dl-left-out, film: dopamine-loop/left-out, channel: dopamine-loop }
-          - { style: cs-snipes, film: court-and-spotlight/snipes, channel: court-and-spotlight }
+          - { style: cs-snipes-photo, film: court-and-spotlight/snipes-photo, channel: court-and-spotlight }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
