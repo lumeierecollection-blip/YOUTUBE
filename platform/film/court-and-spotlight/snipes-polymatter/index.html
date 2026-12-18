@@ -257,7 +257,8 @@ const shots = [
 ];
 st.start((t) => {
   const id = chapters.findIndex((ch, i) => t < ch.end || i === chapters.length - 1), ch = chapters[id], s = t - ch.start;
-  shots[id](s); progress(s, ch.end - ch.start, P.gold);
+  const skip = id ? 0.45 : 0;
+  shots[id](s + skip); progress(s, ch.end - ch.start, P.gold);
 });
 
 </script>

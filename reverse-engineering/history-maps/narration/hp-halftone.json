@@ -1,0 +1,59 @@
+{
+  "voice": "bm_george",
+  "bgm": "editorial_pulse",
+  "sentences": [
+    {
+      "shot": 0,
+      "text": "Koenigsberg was founded in twelve fifty-five, by the Teutonic Knights, as a Baltic port city.",
+      "claim": "founded in 1255 by the Teutonic Knights during the Northern Crusades; a Baltic port city",
+      "source": "https://en.wikipedia.org/wiki/Kaliningrad"
+    },
+    {
+      "shot": 1,
+      "text": "Soviet forces captured the ruined city on the ninth of April, nineteen forty-five.",
+      "claim": "heavily damaged in 1944 and 1945; captured by the Soviet Union on 9 April 1945",
+      "source": "https://en.wikipedia.org/wiki/Kaliningrad"
+    },
+    {
+      "shot": 2,
+      "text": "That August, the Potsdam Agreement placed it under Soviet administration.",
+      "claim": "Under the Potsdam Agreement of 1 August 1945 Koenigsberg became part of the Soviet Union pending final determination of borders",
+      "source": "https://en.wikipedia.org/wiki/Kaliningrad"
+    },
+    {
+      "shot": 3,
+      "text": "In nineteen forty-six it was renamed Kaliningrad, after Mikhail Kalinin, who was unrelated to the city.",
+      "claim": "renamed Kaliningrad in July 1946 in honour of Mikhail Kalinin; Kalinin was unrelated to the city",
+      "source": "https://en.wikipedia.org/wiki/Kaliningrad"
+    },
+    {
+      "shot": 4,
+      "text": "Its final status was settled on the twelfth of September, nineteen ninety.",
+      "claim": "final determination took place on 12 September 1990 when the Treaty on the Final Settlement with Respect to Germany was signed",
+      "source": "https://en.wikipedia.org/wiki/Kaliningrad"
+    }
+  ],
+  "events": [
+    {"t": 0.4, "sfx": "pop", "gain": 0.35},
+    {"t": 2.0, "sfx": "marker", "gain": 0.35},
+    {"t": 6.6, "sfx": "paper_flip", "gain": 0.35},
+    {"t": 8.7, "sfx": "marker", "gain": 0.35},
+    {"t": 13.4, "sfx": "whoosh", "gain": 0.3},
+    {"t": 15.3, "sfx": "marker", "gain": 0.35},
+    {"t": 19.8, "sfx": "paper_flip", "gain": 0.35},
+    {"t": 22.7, "sfx": "stamp", "gain": 0.4},
+    {"t": 26.3, "sfx": "whoosh", "gain": 0.3},
+    {"t": 28.0, "sfx": "marker", "gain": 0.35}
+  ],
+  "events_source": "hand placed at shot starts and reveals; sound design only, no factual content",
+  "script_basis": "Wikipedia, Kaliningrad, fetched 2026-12-19. Each sentence's claim is quoted or paraphrased from that text.",
+  "engine": "kokoro",
+  "speed": 1.05,
+  "gap_s": 0.35,
+  "lead_s": 0.15,
+  "tail_s": 1.2,
+  "model": "/tmp/kk/kokoro-v1.0.onnx",
+  "voices": "/tmp/kk/voices-v1.0.bin",
+  "demo_duration_s": 33,
+  "shot_starts_demo": [0, 6.8, 13.6, 20, 26.5]
+}
