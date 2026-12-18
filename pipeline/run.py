@@ -146,7 +146,7 @@ def upload(pid):
     run_id = art.rsplit("-", 1)[1]
     req = ROOT / "production" / "uploads" / f"{pid}.json"
     req.write_text(json.dumps({"run_id": int(run_id), "artifact": art, "video": "film/film.mp4", "meta": f"production/{pid}/packaging.json",
-                               "slot": c["slot"], "expect_channel": c["expect"], "category": "27"}) + "\n", encoding="utf-8")
+                               "thumb": "artifact", "slot": c["slot"], "expect_channel": c["expect"], "category": "27"}) + "\n", encoding="utf-8")
     print(f"wrote {req}; commit and push it to start upload-private.yml (privacy is hard-coded private)")
 
 
