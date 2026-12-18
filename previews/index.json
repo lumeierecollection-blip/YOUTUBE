@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-18T12:24:11.117Z",
+  "rebuilt_at": "2026-12-18T12:24:18.858Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -156,20 +156,20 @@
     {
       "key": "rival-lines",
       "agent": "agent-rival-lines",
-      "stage": "render_complete",
+      "stage": "qa_passed",
       "status": "ok",
-      "at": "2026-12-18T12:24:10.676Z",
+      "at": "2026-12-18T12:24:18.530Z",
       "branch": "preview/rival-lines-final-1218",
       "commit": "ae8a06c3",
       "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/50292897152#artifacts)",
-      "sheet": "",
-      "scenes": "",
+      "sheet": "[contact-sheet.jpg](rival-lines/run-50292897152-1/contact-sheet.jpg)",
+      "scenes": "[scene-s1.jpg](rival-lines/run-50292897152-1/scene-s1.jpg) [scene-s2.jpg](rival-lines/run-50292897152-1/scene-s2.jpg) [scene-s3.jpg](rival-lines/run-50292897152-1/scene-s3.jpg) [scene-s4.jpg](rival-lines/run-50292897152-1/scene-s4.jpg)",
       "voice": "",
       "script": "",
       "plan": "[scene-plan.json](rival-lines/run-50292897152-1/scene-plan.json)",
-      "qa": "",
+      "qa": "[qa-report.json](rival-lines/run-50292897152-1/qa-report.json)",
       "blocker": "",
-      "lastOk": "2026-12-18T12:24:10.676Z",
+      "lastOk": "2026-12-18T12:24:18.530Z",
       "run": "run-50292897152-1"
     }
   ]
