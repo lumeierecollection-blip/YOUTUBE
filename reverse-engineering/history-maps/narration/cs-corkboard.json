@@ -1,0 +1,130 @@
+{
+  "voice": "bm_george",
+  "bgm": "docu_drone",
+  "sentences": [
+    {
+      "shot": 0,
+      "text": "Wesley Snipes got three years in prison, over tax returns he never filed.",
+      "claim": "sentenced to three years imprisonment for failing to file income tax returns",
+      "source": "https://www.blastmagazine.com/?p=1227"
+    },
+    {
+      "shot": 1,
+      "text": "A jury found him guilty in February, on failure-to-file charges.",
+      "claim": "found guilty by a jury on February 1",
+      "source": "https://www.blastmagazine.com/?p=1227"
+    },
+    {
+      "shot": 2,
+      "text": "It acquitted him of five other charges, including felony tax fraud.",
+      "claim": "acquitted in February of five additional charges, including felony tax fraud and conspiracy",
+      "source": "https://www.cbsnews.com/news/wesley-snipes-gets-3-years-in-prison"
+    },
+    {
+      "shot": 3,
+      "text": "Prosecutors alleged he earned at least thirteen point eight million dollars in those years.",
+      "claim": "government alleged at least $13.8 million for the years in question; allegation, not a finding",
+      "source": "https://www.cbsnews.com/news/wesley-snipes-gets-3-years-in-prison"
+    },
+    {
+      "shot": 4,
+      "text": "They sought the maximum, and the judge gave him three years.",
+      "claim": "prosecutors aggressively pursued the maximum penalty; three years imposed",
+      "source": "https://www.cbsnews.com/news/wesley-snipes-gets-3-years-in-prison"
+    }
+  ],
+  "events": [
+    {
+      "t": 0.3,
+      "sfx": "click",
+      "gain": 0.6
+    },
+    {
+      "t": 3.45,
+      "sfx": "stamp",
+      "gain": 0.7
+    },
+    {
+      "t": 4.9,
+      "sfx": "whoosh",
+      "gain": 0.5
+    },
+    {
+      "t": 5.9,
+      "sfx": "paper_flip",
+      "gain": 0.55
+    },
+    {
+      "t": 7.05,
+      "sfx": "stamp",
+      "gain": 0.75
+    },
+    {
+      "t": 9.1,
+      "sfx": "whoosh",
+      "gain": 0.5
+    },
+    {
+      "t": 10.4,
+      "sfx": "shutter",
+      "gain": 0.5
+    },
+    {
+      "t": 12.25,
+      "sfx": "stamp",
+      "gain": 0.75
+    },
+    {
+      "t": 14,
+      "sfx": "whoosh",
+      "gain": 0.5
+    },
+    {
+      "t": 15.3,
+      "sfx": "marker",
+      "gain": 0.45
+    },
+    {
+      "t": 17.05,
+      "sfx": "stamp",
+      "gain": 0.7
+    },
+    {
+      "t": 19.5,
+      "sfx": "whoosh",
+      "gain": 0.5
+    },
+    {
+      "t": 20.8,
+      "sfx": "riser",
+      "gain": 0.5
+    },
+    {
+      "t": 22.55,
+      "sfx": "stamp",
+      "gain": 0.8
+    },
+    {
+      "t": 23,
+      "sfx": "sub_drop",
+      "gain": 0.7
+    }
+  ],
+  "events_source": "hand placed at shot starts and reveals; sound design only, no factual content",
+  "script_basis": "platform/channels/court-and-spotlight/sample-investigation.mjs K1-K5. Sentence and sentence-sentencing text read from a republished DOJ release (Blast Magazine), not justice.gov; the verdict year 2008 is derived from the release date.",
+  "engine": "kokoro",
+  "speed": 1.05,
+  "gap_s": 0.35,
+  "lead_s": 0.15,
+  "tail_s": 1.2,
+  "model": "/tmp/kk/kokoro-v1.0.onnx",
+  "voices": "/tmp/kk/voices-v1.0.bin",
+  "demo_duration_s": 25.5,
+  "shot_starts_demo": [
+    0,
+    5,
+    9.5,
+    14.5,
+    20
+  ]
+}

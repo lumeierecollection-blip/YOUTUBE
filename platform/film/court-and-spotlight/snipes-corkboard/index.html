@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Court and Spotlight: Snipes corkboard</title>
+  <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from "three";
+import { ExplainerStage } from "/core/runtime/stage.js";
+import { createPhysicalWorld, PhysicalMaterials } from "/core/runtime/physical-world.js";
+import { TAU, clamp, lerp, smoothstep, smootherstep, createRng, noise2D, formatNumber } from "/core/runtime/motion.js";
+
+const PAL = /*PAL*/{"bg":"#171213","ink":"#201f1e","oxblood":"#a51522","ivory":"#fff4dc","scarlet":"#f32238","dim":"#b9a98c"}/*PAL*/;
+const CR = await (await fetch("./credits.json")).json();
+const IMG = {};
+for (const k of Object.keys(CR)) { const im = new Image(); im.src = "./" + CR[k].file; await im.decode(); IMG[k] = im; }
+const credit = (k, extra) => `Photo: ${CR[k].author.slice(0, 34)}${CR[k].taken ? ", " + CR[k].taken.slice(0, 4) : ""}, ${CR[k].license}${extra || ""}`;
+
+const acts = [
+  { title: "3 YEARS", text: "Wesley Snipes got three years in prison, over tax returns he never filed.", tag: "CONFIRMED", tagColor: "ok", start: 0, end: 5 },
+  { title: "GUILTY", text: "A jury found him guilty in February, on failure-to-file charges.", tag: "CONVICTED", tagColor: "ok", start: 5, end: 9.5 },
+  { title: "5 ACQUITTED", text: "It acquitted him of five other charges, including felony tax fraud.", tag: "ACQUITTED", tagColor: "ok", start: 9.5, end: 14.5 },
+  { title: "ALLEGED", text: "Prosecutors alleged he earned at least thirteen point eight million dollars in those years.", tag: "ALLEGED", tagColor: "warn", start: 14.5, end: 20 },
+  { title: "THE SENTENCE", text: "They sought the maximum, and the judge gave him three years.", tag: "CONFIRMED", tagColor: "ok", start: 20, end: 25.5 },
+];
+const T = acts.map(a => a.start);
+const END = 25.5;
+const captions = acts.map(({ text, start, end }) => ({ start, end, text }));
+const stage = new ExplainerStage({
+  id: "cs-corkboard",
+  title: "cs-corkboard",
+  bg: PAL.bg,
+  duration: END,
+  fps: 30,
+  chapters: acts.map(({ title, start, end }) => ({ title, start, end })),
+  captions: [],
+  events: [],
+});
+const st0 = stage;
+stage.meta.narration = captions.map(cue => cue.text).join(" ");
+stage.meta.bgm = "docu_drone";
+const world = createPhysicalWorld("noir-maquette", { floor: false, fogDensity: 0, exposure: 1.04 });
+const { scene, camera, renderer, sun, hemi, rim } = world;
+const V = THREE.Vector3;
+const serif = 'Georgia, "Times New Roman", serif';
+const sans = '"Helvetica Neue", Arial, sans-serif';
+const mono = '"Courier New", Courier, monospace';
+const ink = PAL.ink, oxblood = PAL.oxblood, ivory = PAL.ivory;
+const pitch = 7.6;
+const centers = [0.08, 0.24, 0.03, 0.16, 0.1].map((y, i) => new V(pitch * i, y, 0.18));
+
+// The desk is horizontal. The front of the cork is z = 0, with the lens on +Z.
+scene.background = new THREE.Color("#171213");
+scene.environmentIntensity = 0.24;
+hemi.intensity = 0.44;
+hemi.color.set("#a9cbff");
+hemi.groundColor.set("#66504d");
+sun.castShadow = false;
+sun.position.set(4, 3, 7);
+sun.color.set("#ffe7c5");
+sun.intensity = 0.19;
+rim.position.set(7, 2, 0.9);
+rim.color.set("#9ecaff");
+rim.intensity = 1.08;
+const key = new THREE.SpotLight(0xffdfb8, 178, 18, 0.69, 0.79, 2);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+key.shadow.camera.near = 1;
+key.shadow.camera.far = 16;
+key.shadow.bias = -0.00011;
+key.shadow.normalBias = 0.005;
+key.shadow.intensity = 0.86;
+scene.add(key, key.target);
+
+
+// All plates are exposed once on local canvases. Only the ink reveals change in time.
+function surface(w, h) {
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  return canvas.getContext("2d");
+}
+function texture(g, repeatX = 1, repeatY = 1) {
+  const map = new THREE.CanvasTexture(g.canvas);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.anisotropy = 4;
+  map.wrapS = map.wrapT = THREE.RepeatWrapping;
+  map.repeat.set(repeatX, repeatY);
+  return map;
+}
+function rect(g, x, y, w, h, color) {
+  g.fillStyle = color;
+  g.fillRect(x, y, w, h);
+}
+function rule(g, x, y, x2, y2, color = ink, weight = 2) {
+  g.strokeStyle = color;
+  g.lineWidth = weight;
+  g.beginPath();
+  g.moveTo(x, y);
+  g.lineTo(x2, y2);
+  g.stroke();
+}
+function type(g, str, x, y, size, face = mono, color = ink, align = "left", weight = 700, limit = 0) {
+  g.font = weight + " " + size + "px " + face;
+  if (limit) {
+    const width = g.measureText(str).width;
+    if (width > limit) g.font = weight + " " + size * limit / width + "px " + face;
+  }
+  g.textBaseline = "alphabetic";
+  g.textAlign = align;
+  g.fillStyle = color;
+  g.fillText(str, x, y);
+}
+function grain(g, seed, strength) {
+  const { width, height } = g.canvas;
+  const img = g.getImageData(0, 0, width, height);
+  const data = img.data, rng = createRng(seed);
+  for (let i = 0; i < data.length; i += 4) {
+    const n = (rng() + rng() - 1) * strength;
+    data[i] += n;
+    data[i + 1] += n;
+    data[i + 2] += n;
+  }
+  g.putImageData(img, 0, 0);
+}
+function stock(w, h, seed, paper = "#eddfc1") {
+  const g = surface(w, h), rand = createRng(seed);
+  rect(g, 0, 0, w, h, paper);
+  const patina = g.createLinearGradient(0, 0, w, h);
+  for (const [p, c] of [[0, "#76361c30"], [0.24, "#ffffff18"], [0.55, "#884c2109"], [1, "#64351038"]])
+    patina.addColorStop(p, c);
+  rect(g, 0, 0, w, h, patina);
+  for (let i = 0; i < 2200; i++) {
+    const x = w * rand(), y = h * rand();
+    rect(g, x, y, rand() * 9, 0.5 + rand(), rand() < 0.6 ? "#50250018" : "#fffbdf4a");
+  }
+  // Darken the cut edge and leave the inside of the paper white.
+  for (let inset = 0; inset < 7; inset++) {
+    g.strokeStyle = inset === 0 ? "#6c46299b" : inset === 1 ? "#fffce4d4" : "#6a3e1811";
+    g.strokeRect(inset + 0.5, inset + 0.5, w - 2 * inset - 1, h - 2 * inset - 1);
+  }
+  return g;
+}
+
+function imprint(g, text, x, y, w, h, angle, opacity = 1) {
+  g.save();
+  g.translate(x, y);
+  g.rotate(angle);
+  g.globalAlpha = opacity;
+  g.strokeStyle = oxblood;
+  g.lineWidth = h * 0.065;
+  g.strokeRect(-w / 2, -h / 2, w, h);
+  g.lineWidth = 2;
+  g.strokeRect(-w / 2 + 8, -h / 2 + 8, w - 16, h - 16);
+  type(g, text, 0, h * 0.23, Math.min(h * 0.67, 1.27 * w / text.length), sans, oxblood, "center", 900);
+  const rng = createRng(text);
+  for (let i = 0; i < 550; i++)
+    rect(g, (rng() - 0.5) * w, (rng() - 0.5) * h, rng() * 8, 1 + rng() * 3, "#f5e7c378");
+  g.restore();
+}
+function circleMark(g, x, y, rx, ry, p) {
+  if (p <= 0) return;
+  g.save();
+  g.translate(x, y);
+  g.rotate(-0.056);
+  g.lineCap = "round";
+  const rand = createRng(879);
+  for (let i = 0; i < 7; i++) {
+    g.beginPath();
+    g.ellipse(rand() * 14, rand() * 8, rx + rand() * 7, ry + rand() * 6,
+      rand() * 0.033, -1.09, -1.09 + TAU * p * 1.12);
+    g.strokeStyle = "#b20b1b98";
+    g.lineWidth = 1 + rand() * 5;
+    g.stroke();
+  }
+  g.restore();
+}
+
+// Unvarnished cork chips and long, ebonized oak pores. Repeat in physical units.
+function corkSurface() {
+  const g = surface(768, 768), rng = createRng(376);
+  rect(g, 0, 0, 768, 768, "#855736");
+  const chips = ["#63361d", "#b98859", "#563118", "#c79160", "#371c0f", "#d59e69", "#9e6039"];
+  for (let i = 0; i < 32000; i++) {
+    const x = rng() * 768, y = rng() * 768, r = 1 + 8 * rng() ** 2;
+    g.globalAlpha = 0.14 + rng() * 0.46;
+    g.fillStyle = chips[Math.floor(rng() * chips.length)];
+    g.beginPath();
+    for (let j = 0; j < 6; j++) {
+      const a = TAU * j / 6, d = r * (0.4 + rng());
+      g.lineTo(x + Math.cos(a) * d, y + Math.sin(a) * d * 0.74);
+    }
+    g.fill();
+  }
+  g.globalAlpha = 1;
+  grain(g, 43, 45);
+  return texture(g, 8, 2);
+}
+function oakSurface() {
+  const g = surface(1024, 512);
+  const rand = createRng(335);
+  rect(g, 0, 0, 1024, 512, "#271d1a");
+  for (let i = 0; i < 3100; i++) {
+    const y = rand() * 535 - 10;
+    g.strokeStyle = rand() < 0.47 ? "#95634029" : "#0c090a69";
+    g.lineWidth = 0.2 + rand() * 1.5;
+    g.beginPath();
+    for (let x = 0; x <= 1024; x += 8)
+      g.lineTo(x, y + 6 * noise2D(x / 260, y / 58, 33) + 3 * Math.sin(x / 87 + y / 49) + rand());
+    g.stroke();
+  }
+  grain(g, 165, 13);
+  return texture(g, 4, 1);
+}
+const unit = new THREE.BoxGeometry();
+function mesh(geo, material, x, y, z, cast = true) {
+  const m = new THREE.Mesh(geo, material);
+  m.position.set(x, y, z);
+  m.castShadow = cast;
+  m.receiveShadow = true;
+  scene.add(m);
+  return m;
+}
+function block(mat, x, y, z, w, h, d, angle = 0) {
+  const m = mesh(unit, mat, x, y, z);
+  m.scale.set(w, h, d);
+  m.rotation.z = angle;
+  return m;
+}
+const cork = corkSurface(), oak = oakSurface();
+const wood = new THREE.MeshStandardMaterial({ map: oak, bumpMap: oak, bumpScale: 0.012, roughness: 0.42 });
+const brass = PhysicalMaterials.brushedMetal("#e7ac51", 0.82, 0.24);
+const darkMetal = PhysicalMaterials.brushedMetal("#473323", 0.76, 0.32);
+const edge = PhysicalMaterials.paper("#b19a74");
+const kraft = PhysicalMaterials.paper("#bd945c");
+const cotton = PhysicalMaterials.paper("#8a0417");
+const wallCenter = 2 * pitch, deskY = -2.24;
+// Soft occlusion under the lifts and the pen. The spot casts the longer shadow.
+const falloff = surface(192,192);
+falloff.shadowColor = "#000";
+falloff.shadowBlur = 9;
+rect(falloff, 13, 13, 166, 166, "#000");
+const shade = new THREE.MeshBasicMaterial({
+  map: texture(falloff), opacity: 0.41, transparent: true, depthWrite: false,
+});
+const plane = new THREE.PlaneGeometry();
+function contact(x,y,z,w,h,angle,flat = false) {
+  const m = mesh(plane, shade, x, y, z, false);
+  m.rotation.set(flat ? -Math.PI/2 : 0, 0, angle);
+  m.scale.set(w*1.17,h*1.17,1);
+  m.receiveShadow = false;
+}
+mesh(new THREE.PlaneGeometry(50, 10), new THREE.MeshStandardMaterial({
+  map: cork, bumpMap: cork, bumpScale: 0.007, roughness: 0.96,
+}), wallCenter, deskY + 5, 0, false);
+block(wood, wallCenter, deskY - 0.22, 5.88, 50, 0.44, 12);
+block(wood, wallCenter, deskY + 0.14, 0.08, 50, 0.28, 0.29);
+block(brass, wallCenter, deskY + 0.25, 0.232, 50, 0.018, 0.014);
+block(wood, wallCenter, deskY + 0.28, 0.102, 50, 0.046, 0.206);
+block(darkMetal, wallCenter, deskY + 0.217, 0.232, 50, 0.018, 0.025);
+block(darkMetal, wallCenter, deskY + 0.04, 0.24, 50, 0.047, 0.028);
+
+function turned(profile, segments = 32) {
+  return new THREE.LatheGeometry(profile.map(([r, h]) => new THREE.Vector2(r, h)), segments);
+}
+const spool = turned([[0.08,0],[0.29,0],[0.31,0.018],[0.31,0.064],[0.28,0.081],
+  [0.13,0.081],[0.13,0.63],[0.3,0.63],[0.31,0.65],[0.31,0.7],[0.3,0.71],[0.08,0.71],[0.08,0]]);
+const windings = turned(Array.from({ length: 73 }, (_, i) => [0.271 + 0.009 * (i % 2), 0.08 + 0.55 * i / 72]));
+const graphite = new THREE.MeshStandardMaterial({ color: "#15171a", roughness: 0.26, metalness: 0.35 });
+const pen = turned([[0.014,-0.93],[0.04,-0.8],[0.058,-0.79],[0.071,-0.72],[0.063,-0.61],
+  [0.074,-0.48],[0.074,0.36],[0.086,0.37],[0.086,0.81],[0.078,0.9],[0.045,0.93],[0,0.94]]);
+const deskPaper = new THREE.MeshStandardMaterial({ map: texture(ledger(0)), roughness: 0.86 });
+for (const [i, pos] of centers.entries()) {
+  const x = pos.x + (i % 2 ? 1 : -1) * 2.47;
+  if (i === 0 || i === 3) {
+    mesh(spool, brass, x, deskY, 0.76);
+    mesh(windings, cotton, x, deskY, 0.76);
+    contact(x,deskY+0.003,0.76,0.6,0.6,0,true);
+  }
+  const pile = pos.x + (i % 2 ? -1.6 : 1.6);
+  const skew = [0.06,-0.14,0.19,-0.045,0.1][i];
+  contact(pile,deskY+0.003,1.35,3.46,2.2,skew,true);
+  for (let j = 0; j < 4; j++) {
+    const folder = block(j % 2 ? edge : kraft, pile, deskY + 0.025 + 0.05 * j, 1.35, 3.4, 0.046, 2.1);
+    folder.rotation.y = skew - 0.12 + j * 0.076;
+  }
+  const sheet = mesh(new THREE.PlaneGeometry(1.52, 2.1), deskPaper, pile, deskY + 0.205, 1.35);
+  sheet.rotation.set(-Math.PI / 2, 0, -1.35 + skew);
+  if (i === 0 || i === 2) {
+    const barrel = mesh(pen, graphite, pile - 0.22, deskY + 0.293, 1.51);
+    const angle = i ? 1.84 : 1.13;
+    barrel.rotation.set(Math.PI / 2, 0, angle);
+    contact(barrel.position.x,deskY+0.21,barrel.position.z,0.17,1.92,-angle,true);
+    for (const [k,r,len] of [[-0.939,0.015,0.045],[-0.79,0.061,0.025],[0.38,0.089,0.04],
+      [0.43,0.088,0.012],[0.82,0.086,0.026]]) {
+      const ring = mesh(new THREE.CylinderGeometry(r,r,len,24),brass,0,0,0);
+      barrel.add(ring);
+      ring.position.y = k;
+    }
+    barrel.add(block(brass,0,0.62,-0.092,0.046,0.4,0.019));
+  }
+}
+
+// Each mount has a cut edge and a slightly curled print above it. Lift the
+// bottom corners away from the board to catch a thin crescent of shadow.
+const paperGeo = new THREE.PlaneGeometry(1, 1, 24, 12);
+const pos = paperGeo.attributes.position;
+for (let i = 0; i < pos.count; i++) {
+  const u = 2 * pos.getX(i), v = 0.5 - pos.getY(i);
+  pos.setZ(i, 0.003 + 0.046 * u ** 4 * (0.26 + v ** 2) + 0.018 * v ** 3);
+}
+paperGeo.computeVertexNormals();
+const mounts = [];
+function plate(g, gloss = false) {
+  grain(g, 483, 16);
+  const mat = PhysicalMaterials.paper("#ffffff");
+  mat.map = texture(g);
+  mat.roughness = gloss ? 0.42 : 0.84;
+  mat.bumpScale = 0.006;
+  return mat;
+}
+function mount(material, x, y, z, w, h, angle) {
+  contact(x+0.016,y-0.028,z-0.026,w,h,angle);
+  const m = mesh(paperGeo, material, x, y, z);
+  m.rotation.z = angle;
+  m.scale.set(w, h, 1);
+  block(edge, x, y, z - 0.011, w * 0.998, h * 0.998, 0.022, angle);
+  return m;
+}
+function pin(x, y, size = 1) {
+  mounts.push([x, y, size]);
+  return new V(x, y, 0.317);
+}
+function tack(m, offset = 0, size = 1, inset = 0.082) {
+  const p = m.localToWorld(new V(offset, 0.5 - inset / m.scale.y, 0));
+  return pin(p.x, p.y, size);
+}
+function installPins() {
+  // Lathed brass heads, collars and steel shafts share one draw call per finish.
+  const profile = [[0,0.19],[0.063,0.19],[0.069,0.2],[0.069,0.22],[0.042,0.236],
+    [0.033,0.27],[0.033,0.339],[0.092,0.351],[0.106,0.36],[0.106,0.374],
+    [0.101,0.38],[0.105,0.385],[0.098,0.395],[0.088,0.4],[0.081,0.396],
+    [0.076,0.387],[0.071,0.396],[0.042,0.408],[0,0.412]];
+  const pinBrass = PhysicalMaterials.brushedMetal("#ffbf55", 0.79, 0.19);
+  pinBrass.envMap = scene.environment;
+  pinBrass.envMapIntensity = 1.48;
+  pinBrass.bumpScale = 0.001;
+  const shaft = turned([[0.014,0],[0.014,0.225]], 10);
+  const temp = new THREE.Object3D();
+  for (const [geo, mat] of [[turned(profile), pinBrass], [shaft, darkMetal]]) {
+    const batch = new THREE.InstancedMesh(geo, mat, mounts.length);
+    mounts.forEach(([x, y, size], i) => {
+      temp.rotation.x = Math.PI / 2;
+      temp.position.set(x, y, 0);
+      temp.scale.set(size, 1, size);
+      temp.updateMatrix();
+      batch.setMatrixAt(i, temp.matrix);
+    });
+    batch.castShadow = batch.receiveShadow = true;
+    scene.add(batch);
+  }
+}
+
+// Repaint from an immutable master. Rewinding before an annotation removes it.
+const inkTracks = [];
+function annotated(g, progress, draw) {
+  const mat = plate(g);
+  const master = surface(g.canvas.width, g.canvas.height);
+  master.drawImage(g.canvas, 0, 0);
+  let previous;
+  inkTracks.push(t => {
+    const p = progress(t);
+    if (p === previous) return;
+    g.drawImage(master.canvas, 0, 0);
+    g.save();
+    draw(g, p);
+    g.restore();
+    mat.map.needsUpdate = true;
+    previous = p;
+  });
+  return mat;
+}
+
+const reveal = (start, end) => t => smoothstep(start, end, t);
+// Backing papers are blank ruled stock. They carry no text and no figures.
+function ledger(kind = 0) {
+  const g = stock(630, 840, 33 + kind, ["#c1ac88", "#acb4aa", "#ccaf8d", "#c6bea9", "#d0c2a2"][kind % 5]);
+  for (let i = 0; i < 20; i++) rule(g, 40, 120 + i * 32, 588, 120 + i * 32, "#604832a0");
+  rule(g, 377, 100, 377, 802);
+  return g;
+}
+// A real photograph in the print window, cover-fitted. The margin carries our label.
+function instant(key, title, code, fy = 0.4) {
+  const g = stock(1040, 956, key + title, "#fff8e5");
+  const im = IMG[key], sc = Math.max(960 / im.naturalWidth, 700 / im.naturalHeight);
+  const dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
+  g.save();
+  g.beginPath(); g.rect(40, 49, 960, 700); g.clip();
+  g.drawImage(im, 40 + (960 - dw) / 2, 49 + clamp((700 - dh) * fy, 700 - dh, 0), dw, dh);
+  g.restore();
+  g.strokeStyle = "#4c3828";
+  g.lineWidth = 4;
+  g.strokeRect(39, 48, 962, 702);
+  rule(g, 40, 752, 1000, 752, "#fffef3", 4);
+  type(g, title, 49, 850, 56, mono, ink, "left", 700, 640);
+  type(g, code, 987, 850, 42, mono, oxblood, "right", 700, 300);
+  g.font = "400 24px " + mono;
+  g.fillStyle = "#5b4a3a";
+  g.textAlign = "left";
+  g.fillText(credit(key).slice(0, 62), 49, 912);
+  return g;
+}
+// Index cards hold our own summaries of facts from the cited reports, nothing else.
+function note(head, body, kind) {
+  const g = stock(576, 316, head + body.join(), ["#dfc79a", "#d5ceac", "#ced4c9", "#efdfbc"][kind % 4]);
+  rule(g, 28, 74, 548, 74, ink, 3);
+  rule(g, 28, 83, 548, 83, "#43382f93", 2);
+  type(g, head, 31, 60, 34, mono, oxblood, "left", 800, 515);
+  type(g, body[0], 31, 150, 52, mono, ink, "left", 700, 515);
+  if (body[1]) type(g, body[1], 31, 215, 40, mono, ink, "left", 700, 515);
+  if (body[2]) type(g, body[2], 31, 270, 28, mono, "#5b4a3a", "left", 600, 515);
+  return g;
+}
+const NOTES = [
+  ["SENTENCED", ["3 YEARS", "PRISON", "APRIL 2008"]],
+  ["CHARGE", ["FAILURE", "TO FILE", "TAX RETURNS"]],
+  ["JURY VERDICT", ["1 FEBRUARY", "2008", "GUILTY"]],
+  ["ACQUITTED", ["5 OTHER", "CHARGES", "SAME JURY"]],
+  ["INCL.", ["FELONY", "TAX FRAUD", "ACQUITTED"]],
+  ["ALLEGED", ["AT LEAST", "$13.8M", "NOT A FINDING"]],
+  ["PER CBS NEWS", ["$2.7M", "BACK TAXES", "OWED"]],
+  ["PROSECUTORS", ["SOUGHT THE", "MAXIMUM", "24 APRIL 2008"]],
+  ["JUDGE GAVE", ["3 YEARS", "IN PRISON", "CONFIRMED"]],
+  ["SOURCE", ["US DOJ", "RELEASE", "VIA BLAST MAG."]],
+  ["SOURCE", ["CBS NEWS", "25 APR 2008", "SENTENCING"]],
+];
+const ledgers = Array.from({ length: 5 }, (_, i) => plate(ledger(i)));
+const indexCards = NOTES.map(([h, b], i) => plate(note(h, b, i)));
+
+// Rubber stamp, repainted from the master canvas as it is revealed.
+function stampDraw(text, x, y, w, h, angle, sub) {
+  return (g, p) => {
+    if (p <= 0) return;
+    imprint(g, text, x, y, w, h, angle, Math.min(1, p * 1.6) * 0.94);
+    if (sub && p > 0.55) imprint(g, sub, x - 20, y + h * 0.9, w * 0.86, h * 0.42, angle * 0.6, Math.min(1, (p - 0.55) * 3) * 0.94);
+  };
+}
+const STAMP = { s0: 3.4, s1: 7.0, s2: 12.2, s3: 17.0, s4: 22.5 };
+const yr = k => String(CR[k].taken || "").slice(0, 4) || "PORTRAIT";
+const leads = [
+  [annotated(instant("p0", "WESLEY SNIPES", "SENTENCED", 0.3), reveal(STAMP.s0, STAMP.s0 + 0.3), stampDraw("3 YEARS", 600, 560, 520, 190, -0.09)), 3.65, 3.35, 0.083],
+  [annotated(instant("p1", "IRS BUILDING (ILLUSTRATION)", "NOT THE COURT", 0.5), reveal(STAMP.s1, STAMP.s1 + 0.3), stampDraw("GUILTY", 560, 540, 520, 190, -0.1, "FAILURE TO FILE")), 3.62, 3.37, -0.055],
+  [annotated(instant("p2", "WESLEY SNIPES", "ACQUITTED", 0.12), reveal(STAMP.s2, STAMP.s2 + 0.3), stampDraw("ACQUITTED", 560, 560, 640, 190, 0.07, "5 OTHER CHARGES")), 3.65, 3.35, 0.046],
+  [annotated(instant("p3", "IRS SIGN (ILLUSTRATION)", "NOT A VERDICT", 0.5), reveal(STAMP.s3, STAMP.s3 + 0.3), stampDraw("ALLEGED", 540, 520, 520, 190, -0.08, "NOT A JURY FINDING")), 3.61, 3.4, -0.078],
+  [annotated(instant("p4", "WESLEY SNIPES", "SENTENCED", 0.3), reveal(STAMP.s4, STAMP.s4 + 0.3), stampDraw("3 YEARS", 600, 560, 520, 190, -0.07)), 3.65, 3.35, 0.07],
+];
+const primary = leads.map(([mat, w, h, angle], i) => {
+  const { x, y } = centers[i];
+  const sign = Math.sign(angle);
+  block(kraft, x - 0.19 * sign, y + 0.02, 0.045, w * 1.052, h * 1.036, 0.048, -angle * 0.76);
+  mount(ledgers[i], x + 0.27 * sign, y + 0.01, 0.098, w * 0.94, h * 1.01, -angle * 1.34);
+  const hero = mount(mat, x, y, 0.185, w, h, angle);
+  return tack(hero, [-0.22, -0.035, -0.14, -0.035, -0.2][i], 1.08);
+});
+const sidePrints = [
+  plate(instant("p2", "WESLEY SNIPES", yr("p2"), 0.12), true),
+  plate(instant("p0", "WESLEY SNIPES", yr("p0"), 0.3), true),
+  plate(instant("p4", "WESLEY SNIPES", yr("p4"), 0.3), true),
+  plate(instant("p1", "IRS BUILDING", "ILLUSTRATION", 0.5), true),
+  plate(instant("mug", "BOOKING PHOTO", "US MARSHALS", 0.35), true),
+  plate(instant("p2", "WESLEY SNIPES", yr("p2"), 0.12), true),
+];
+const sides = sidePrints.map((mat, i) => {
+  const x = (i - 0.5) * pitch + [0.18, -0.08, -0.22, 0.16, -0.18, 0.1][i];
+  const y = [0.31, 0.18, 0.37, 0.19, 0.25, 0.22][i], sign = i % 2 ? 1 : -1;
+  const w = 2.31, h = 2.12;
+  mount(ledgers[(i + 1) % 5], x + sign * 0.22, y, 0.04, 2.34, 3.15, sign * 0.09);
+  const print = mount(mat, x, y, 0.129, w, h, sign * 0.117);
+  const top = tack(print, -0.13 * sign, 0.87, 0.047);
+  const corner = (side, v) => {
+    const p = print.localToWorld(new V(side * 0.526, v, 0));
+    return pin(p.x, p.y, 0.76);
+  };
+  const west = corner(-1, -0.32 + sign * 0.11);
+  const east = corner(1, -0.25 - sign * 0.15);
+  const card = mount(indexCards[i], x - 0.13 * sign, [-1.245, -1.38, -1.22, -1.23, -1.32, -1.28][i],
+    0.153, 1.78, 0.85, -sign * 0.068);
+  const low = tack(card, 0, 0.76, 0.042);
+  const high = tack(mount(indexCards[5 + i], x + 0.44 * sign, 2.72, 0.095, 2.54, 1.34, -sign * 0.109), 0, 0.93);
+  return { top, low, high, west, east, print };
+});
+const upper = centers.map(({ x }, i) => {
+  const lean = i % 2 ? 1 : -1;
+  mount(ledgers[(i + 3) % 5], x - lean * 0.8, 3.6, 0.043, 2.13, 2.54, 0.19 * lean);
+  return tack(mount(indexCards[9 - i], x + lean * 0.66, 3.14, 0.134, 2.57, 1.31, -lean * 0.064));
+});
+
+// The string hangs between nail collars. UV ridges follow the twist of the yarn.
+// Use indexed draw ranges on the tube and its soft sheath so a seek can unwind it.
+const twist = surface(512, 32);
+rect(twist, 0, 0, 512, 32, "#ee102e");
+for (let i = -32; i <= 512; i += 16) {
+  rule(twist, i, 0, i + 32, 32, "#6c001c", 4);
+  rule(twist, i + 5, 0, i + 37, 32, "#ff5460", 2);
+}
+grain(twist, 197, 36);
+const yarn = new THREE.MeshStandardMaterial({
+  map: texture(twist, 2, 1), roughness: 0.69, emissive: "#df001c", emissiveIntensity: 0.32,
+});
+const backing = yarn.clone();
+backing.color.set("#cb9291");
+backing.emissiveIntensity = 0.105;
+const glow = new THREE.MeshBasicMaterial({
+  color: "#ff0026", transparent: true, opacity: 0.095, blending: THREE.AdditiveBlending, depthWrite: false,
+});
+const routes = [];
+const slices = 144, radial = 8;
+function thread(a, b, start = -2, length = 0.72, lead = false) {
+  const mid = a.clone().lerp(b, 0.5);
+  mid.y -= Math.min(0.16, a.distanceTo(b) * 0.035);
+  mid.z += 0.07 + routes.length % 4 * 0.039;
+  const curve = new THREE.QuadraticBezierCurve3(a, mid, b);
+  const cord = mesh(new THREE.TubeGeometry(curve, slices, lead ? 0.023 : 0.016, radial), lead ? yarn : backing, 0, 0, 0);
+  const halo = lead ? mesh(new THREE.TubeGeometry(curve, slices, 0.048, radial), glow, 0, 0, 0, false) : null;
+  routes.push({ start, length, curve, cord, halo });
+}
+
+centers.forEach(({ x }, i) => {
+  const reach = leads[i][1] / 2 + 0.34;
+  const left = pin(x - reach, 2.02 + 0.16 * (i % 2), 0.81);
+  const right = pin(x + reach, 1.99 - 0.18 * (i % 2), 0.84);
+  const lower = pin(x + reach - 0.025, sides[i + 1].low.y - 0.035, 0.8);
+  const other = pin(x - reach + 0.02, sides[i].low.y + 0.07, 0.8);
+  const t = T[i], k = ((i < 4 ? T[i + 1] : END) - t) / 6;
+  thread(sides[i].top, left, i ? t - 0.08 : 0.08, i ? 0.53 : 0.56, true);
+  thread(left, primary[i], i ? t + 0.45 : 0.64, i ? 0.64 : 0.81, true);
+  thread(primary[i], right, t + 2.54 * k, 0.86 * k + 0.2, true);
+  thread(right, sides[i + 1].top, t + 3.4 * k, 1.5 * k, true);
+  thread(upper[i], right);
+  thread(upper[i], sides[i].high);
+  thread(sides[i].east, left);
+  thread(sides[i].east, other);
+  thread(sides[i + 1].west, right, t + 1.56 * k, 0.89);
+  thread(sides[i + 1].west, lower);
+  thread(lower, sides[i + 1].low, t + 3.44 * k, 0.78);
+  thread(other, sides[i].low);
+});
+thread(pin(-7.3, 2.66), sides[0].top);
+thread(pin(-6.95, -1.29), sides[0].west);
+thread(sides[5].east, pin(38.3, -0.83));
+installPins();
+
+
+const tip = mesh(new THREE.SphereGeometry(0.041, 12, 8),
+  new THREE.MeshBasicMaterial({ color: new THREE.Color(3.5, 0.42, 0.09) }), 0, 0, 0, false);
+const spill = new THREE.PointLight(0xff0826, 0, 0.78);
+scene.add(spill);
+function trace(t) {
+  tip.visible = false;
+  tip.position.set(0, 0, 0);
+  spill.position.set(0, 0, 0);
+  spill.intensity = 0;
+  for (const { start, length, curve, cord, halo } of routes) {
+    const p = smoothstep(start, start + length, t);
+    const n = Math.round(slices * p);
+    cord.visible = n > 0;
+    cord.geometry.setDrawRange(0, n * radial * 6);
+    if (!halo) continue;
+    halo.visible = n > 0;
+    halo.geometry.setDrawRange(0, n * radial * 6);
+    if (p <= 0 || p >= 1) continue;
+    tip.visible = true;
+    curve.getPointAt(n / slices, tip.position);
+    spill.position.copy(tip.position);
+    spill.intensity = 0.26 * Math.sin(p * Math.PI);
+  }
+}
+
+
+// World-space particles scatter most strongly within the moving cone. The seeds
+// stay on the GPU, so neither scrubbing nor a different render rate changes them.
+const dust = new THREE.BufferGeometry();
+const motes = [], phases = [], rand = createRng("tungsten");
+for (let i = 0; i < 1800; i++) {
+  motes.push(rand() * 48 - 9, rand() * 8 - 2.2, 0.53 + 6.25 * rand());
+  phases.push(rand() * TAU, rand());
+}
+dust.setAttribute("position", new THREE.Float32BufferAttribute(motes, 3));
+dust.setAttribute("seed", new THREE.Float32BufferAttribute(phases, 2));
+const air = new THREE.ShaderMaterial({
+  uniforms: { time: { value: 0 }, bulb: { value: key.position }, aim: { value: key.target.position } },
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  vertexShader: `
+    uniform float time;
+    uniform vec3 bulb, aim;
+    attribute vec2 seed;
+    varying float intensity;
+    void main(){
+      float s = time * (0.23 + 0.17 * seed.y) + seed.x;
+      vec3 p = position + vec3(0.19*sin(s),0.17*cos(1.37*s),0.09*sin(2.0*s));
+      p.x += 0.035*time;
+      vec3 ray = normalize(p - bulb);
+      float power = smoothstep(0.67,0.97,dot(ray,normalize(aim - bulb)));
+      intensity = (0.02 + power) * (0.1 + 0.49*seed.y) * (0.67 + 0.33*cos(s*3.0));
+      vec4 view = modelViewMatrix * vec4(p,1.0);
+      gl_Position = projectionMatrix * view;
+      gl_PointSize = clamp((13.0 + 45.0*pow(seed.y,4.0)) / max(0.5,-view.z), 1.3, 19.0);
+    }`,
+  fragmentShader: `
+    varying float intensity;
+    void main(){
+      float d = length(gl_PointCoord - 0.5);
+      gl_FragColor = vec4(1.0,0.68,0.33,intensity*(1.0-smoothstep(0.03,0.5,d)));
+    }`,
+});
+scene.add(new THREE.Points(dust, air));
+
+// Keep the lamp and brass in linear light until after the depth-of-field pass.
+// Use real view depth, including the desk and the yarn in front of the paper.
+camera.near = 0.32;
+camera.far = 55;
+const frame = new THREE.WebGLRenderTarget(1, 1, {
+  type: renderer.extensions.has("EXT_color_buffer_float") ? THREE.HalfFloatType : THREE.UnsignedByteType,
+  depthTexture: new THREE.DepthTexture(1, 1, THREE.UnsignedIntType),
+});
+const optics = {
+  plateColor: { value: frame.texture }, plateDepth: { value: frame.depthTexture },
+  texel: { value: new THREE.Vector2() }, clipRange: { value: new THREE.Vector2(camera.near, camera.far) },
+  focus: { value: 10 }, frameNumber: { value: 0 }, sweep: { value: 0 }, pull: { value: 0 },
+};
+const resolve = new THREE.ShaderMaterial({
+  uniforms: optics,
+  depthTest: false, depthWrite: false,
+  vertexShader: `
+    varying vec2 coord;
+    void main(){
+      coord = uv;
+      gl_Position = vec4(position.xy, 0.0, 1.0);
+    }`,
+  fragmentShader: `
+    varying vec2 coord;
+    uniform sampler2D plateColor;
+    uniform sampler2D plateDepth;
+    uniform vec2 texel, clipRange;
+    uniform float focus, frameNumber, sweep, pull;
+    void main(){
+      float d = texture2D(plateDepth,coord).x;
+      float z = clipRange.x * clipRange.y / (clipRange.y - d * (clipRange.y - clipRange.x));
+      vec2 field = coord - vec2(0.5,0.605);
+      float tall = step(texel.y,texel.x);
+      vec2 lens = field*mix(vec2(1.19,0.94),vec2(0.68,1.28),tall);
+      lens.x *= 1.0 - 0.36*pull;
+      float edge = smoothstep(0.27,0.62,length(lens));
+      float header = smoothstep(0.82,0.928,coord.y);
+      float footer = 1.0-smoothstep(0.22,0.338,coord.y);
+      float coc = min(7.8,5.4*smoothstep(0.35,1.94,abs(z-focus)) + 2.55*edge + 4.5*(header+footer));
+      vec3 color = texture2D(plateColor,coord).rgb;
+      if(coc > 0.35){
+        vec2 stepDir = vec2(1.0,0.0);
+        float sum = 1.0;
+        for(int i=0; i<14; ++i){
+          stepDir = mat2(-0.73737,0.67549,-0.67549,-0.73737)*stepDir;
+          vec2 uv = coord + stepDir * texel * coc * sqrt((float(i)+1.0)/14.0);
+          vec3 sampleColor = texture2D(plateColor,uv).rgb;
+          float w = 1.0 + min(2.0,max(sampleColor.r,sampleColor.g))*0.43;
+          color += sampleColor*w;
+          sum += w;
+        }
+        color /= sum;
+      }
+      float beam = (coord.x - 0.72*(1.0-coord.y) - sweep) / (0.13 + 0.28*(1.0-coord.y));
+      float shafts = 0.85 + 0.105*sin(beam*7.5) + 0.045*sin(beam*17.0);
+      color += vec3(0.064,0.037,0.016)*exp(-beam*beam)*shafts*pow(coord.y,2.4);
+      float pool = smoothstep(0.15,0.64,length(lens));
+      color *= mix(vec3(1.0),vec3(0.34,0.41,0.54),pool);
+      float dark = 1.0 - smoothstep(0.0,0.115,dot(color,vec3(0.21,0.72,0.07)));
+      color += vec3(0.0014,0.0035,0.0068)*dark;
+      gl_FragColor = vec4(color,1.0);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+      float noise = fract(52.982*fract(dot(gl_FragCoord.xy+frameNumber,vec2(0.06711056,0.00583715))));
+      gl_FragColor.rgb += vec3((noise-0.5)*0.024);
+    }`,
+});
+const screen = new THREE.Scene(), ortho = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 2);
+const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), resolve);
+quad.frustumCulled = false;
+screen.add(quad);
+function expose(t, st) {
+  const { W, H } = st;
+  if (frame.width !== W || frame.height !== H) {
+    renderer.setSize(W, H, false);
+    frame.setSize(W, H);
+    optics.texel.value.set(1 / W, 1 / H);
+  }
+  air.uniforms.time.value = t;
+  optics.frameNumber.value = Math.floor(t * 30);
+  renderer.setRenderTarget(frame);
+  renderer.render(scene, camera);
+  renderer.setRenderTarget(null);
+  renderer.render(screen, ortho);
+  st.ctx.drawImage(renderer.domElement, 0, 0, W, H);
+}
+
+
+
+// Portrait path only: this film renders 9:16. Keys: [time, aimX, aimY, width in world units, yaw, elevation, roll].
+function dolly() {
+  const keys = [[0, centers[0].x - 0.3, 0.2, 5.6, -0.2, 0.15, 0.03]];
+  centers.forEach(({ x }, i) => {
+    const next = i < 4 ? T[i + 1] : END;
+    keys.push([T[i] + 1.0, x - 0.12, 0.13, 4.9, -0.1 + 0.02 * (i % 2), 0.1, 0.013 * (i % 2 ? -1 : 1)]);
+    keys.push([next - (i < 4 ? 0.8 : 1.8), x + 0.09, 0.07, 4.65, 0.06, 0.08, -0.012 * (i % 2 ? -1 : 1)]);
+  });
+  keys.push([END, centers[4].x + 0.02, 0.14, 6.0, 0.0, 0.14, 0.0]);
+  return keys;
+}
+const dollyPath = dolly();
+function shot(t) {
+  const path = dollyPath;
+  let i = 0;
+  while (i < path.length - 2 && t > path[i + 1][0]) i++;
+  const a = path[i], b = path[i + 1], dt = b[0] - a[0];
+  const u = clamp((t - a[0]) / dt);
+  function sample(k) {
+    const slope = (p, q) => (q[k] - p[k]) / (q[0] - p[0]);
+    const d = slope(a, b);
+    const tangent = s => d * s > 0 ? 2 * d * s / (d + s) : 0;
+    const m0 = i ? tangent(slope(path[i - 1], a)) : d;
+    const m1 = i + 2 < path.length ? tangent(slope(b, path[i + 2])) : d;
+    return lerp(a[k], b[k], u * u * (3 - 2 * u)) + dt * u * (1 - u) * ((1 - u) * m0 - u * m1);
+  }
+  return { x: sample(1), y: sample(2), span: sample(3), yaw: sample(4) * 0.7, tilt: sample(5), bank: sample(6) };
+}
+function impact(t, hit) {
+  const dt = t - hit;
+  return dt <= 0 ? 0 : Math.exp(-11 * dt) * Math.sin(41 * dt);
+}
+function direct(t, st) {
+  const { x, y, span, yaw, tilt, bank } = shot(t);
+  const hit = Object.values(STAMP).reduce((s, h) => s + impact(t, h + 0.1), 0);
+  const target = new V(x, y + 0.034 * hit, 0.2);
+  camera.aspect = st.W / st.H;
+  camera.fov = 49;
+  const distance = span / (camera.aspect * 2 * Math.tan(camera.fov * Math.PI / 360));
+  camera.position.set(Math.sin(yaw) * Math.cos(tilt), Math.sin(tilt), Math.cos(yaw) * Math.cos(tilt))
+    .multiplyScalar(distance).add(target);
+  camera.lookAt(target);
+  camera.rotateZ(bank + 0.005 * hit);
+  camera.setViewOffset(st.W, st.H, 0, st.H * 0.099, st.W, st.H);
+
+  const ahead = shot(Math.min(END, t + 0.19)).x - x;
+  const pan = Math.sin(t * 1.07 - 1.21);
+  const travel = Math.cos(t * 0.68 + 0.3);
+  const pull = smootherstep(END - 2, END, t);
+  key.position.set(x - 3.18 + 1.1 * pan + ahead, y + 4.35, 5.68);
+  key.target.position.set(x + 0.69 * pan + ahead, y + 0.38 * travel - 0.4, 0);
+  key.angle = 0.635 + 0.05 * pull;
+  key.intensity = (179 + 5 * travel) * (1 + 0.13 * pull) * (1 - 0.112 * pan);
+  optics.focus.value = distance - 0.035;
+  optics.sweep.value = 0.1 + pan * 0.13 + ahead * 0.084;
+  optics.pull.value = 0;
+}
+
+// Overlay. Headline sits above the burned-in caption band (about y 1340 to 1470).
+// Tag chips sit at 1500 and the source rule at 1588, as in the other films.
+function overlay(t, st) {
+  const g = st.ctx, W = st.W, H = st.H, LM = 72, R = W - 72;
+  const i = acts.findIndex((a, k) => t < a.end || k === acts.length - 1), act = acts[i], age = t - act.start;
+  const veil = g.createLinearGradient(0, 0, 0, H);
+  for (const [stop, alpha] of [[0, 0.84], [0.097, 0.6], [0.21, 0], [0.5, 0], [0.62, 0.72], [0.72, 0.92], [1, 0.98]])
+    veil.addColorStop(stop, "rgba(7,8,13," + alpha + ")");
+  rect(g, 0, 0, W, H, veil);
+  const label = (str, x, y, size, limit, opts = {}) => st.drawText(str, x, y, {
+    size, family: sans, weight: 700, color: ivory, maxWidth: limit, shadowColor: "#000a", shadowBlur: 8, ...opts,
+  });
+  const top = 150, scarlet = PAL.scarlet;
+  for (let j = 0; j < 3; j++) rect(g, LM, top - 22 + j * 9, [34, 24, 30][j], 6, scarlet);
+  label("THE SNIPES TAX CASE", LM + 51, top, 29, 640, { letterSpacing: 4, role: "masthead" });
+  label("0" + (i + 1) + "  /  05", R, top, 28, 260, { align: "right", family: mono, role: "chapter" });
+  const inBeat = i ? smootherstep(0, 0.35, age) : 1;
+  const outBeat = i < 4 ? smootherstep(act.end - act.start - 0.3, act.end - act.start, age) : 0;
+  const rise = 7 * (1 - inBeat) - 6 * outBeat;
+  g.save();
+  g.globalAlpha = 1 - 0.13 * outBeat;
+  rect(g, LM, 1180 - 78 + rise, 8, 82, scarlet);
+  label(act.title, LM + 31, 1180 + rise, 108, W - 2 * LM - 40, { family: serif, letterSpacing: -1.6, role: "headline", shadowBlur: 18 });
+  g.restore();
+  const ok = act.tagColor === "ok";
+  const chipAlpha = smootherstep(0.6, 1.0, age);
+  g.save();
+  g.globalAlpha = chipAlpha;
+  const tagW = 30 + act.tag.length * 19;
+  g.fillStyle = ok ? "#4fa36a" : "#f4a300";
+  g.beginPath(); g.roundRect(LM, 1500 - 32, tagW, 64, 32); g.fill();
+  label(act.tag, LM + 26, 1501, 28, tagW, { family: mono, weight: 800, color: "#101417", shadowBlur: 0 });
+  if (i === 1 || i === 3) {
+    const ill = i === 1 ? "ILLUSTRATION: IRS BUILDING, NOT THE COURT" : "ILLUSTRATION: IRS SIGN";
+    const w = 40 + ill.length * 15;
+    g.fillStyle = "#2a2c33";
+    g.beginPath(); g.roundRect(LM + tagW + 16, 1500 - 32, w, 64, 32); g.fill();
+    label(ill, LM + tagW + 40, 1501, 22, w, { family: mono, weight: 800, color: "#c9bda3", shadowBlur: 0 });
+  }
+  g.restore();
+  const sources = [
+    ["Source: US Department of Justice release, republished by Blast Magazine", credit("p0")],
+    ["Source: US Department of Justice release, republished by Blast Magazine", credit("p1", ", Library of Congress")],
+    ["Source: CBS News, 25 April 2008", credit("p2")],
+    ["Source: CBS News, 25 April 2008. The government's claim, not the verdict.", credit("p3")],
+    ["Source: CBS News, 25 April 2008", credit("p4") + "  |  Booking photo: " + CR.mug.author.slice(0, 22) + ", " + CR.mug.license],
+  ][i];
+  const sp = smootherstep(0.6, 1.1, age);
+  g.save();
+  g.globalAlpha = sp * 0.45; g.fillStyle = ivory; g.fillRect(LM, 1588, W - 2 * LM, 2);
+  g.globalAlpha = sp;
+  label(sources[0], LM, 1632, 24, W - 2 * LM, { family: mono, weight: 600, shadowBlur: 0 });
+  label(sources[1], LM, 1672, 20, W - 2 * LM, { family: mono, weight: 400, color: PAL.dim, shadowBlur: 0 });
+  g.restore();
+  g.fillStyle = ivory;
+  g.fillRect(0, 0, W * clamp(age / (act.end - act.start), 0, 1), 8);
+}
+
+stage.start((t, st) => {
+  direct(t, st);
+  for (const update of inkTracks) update(t);
+  trace(t);
+  expose(t, st);
+  overlay(t, st);
+});
+
+</script>
+</body>
+</html>

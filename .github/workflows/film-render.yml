@@ -16,6 +16,7 @@ jobs:
       matrix:
         include:
           - { style: cs-polymatter, film: court-and-spotlight/snipes-polymatter, channel: court-and-spotlight-polymatter }
+          - { style: cs-corkboard, film: court-and-spotlight/snipes-corkboard, channel: court-and-spotlight-corkboard }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
