@@ -442,7 +442,7 @@ function card(x, y, w, h, big, mid, small, color, a) {
 // Each shot: geo(s, f) places the shader planet (null = no planet); draw(s, f, geo) paints the 2D layer above it.
 const shots = [
   { // 0 hook
-    geo: (s, f) => ({ cx: st.W / 2, cy: P() ? 720 : st.H * 0.52, R: (P() ? 250 : 300) * (1 + 0.1 * f), ringK: 1 }),
+    geo: (s, f) => ({ cx: st.W / 2, cy: P() ? 720 : st.H * 0.52, R: (P() ? 205 : 300) * (1 + 0.1 * f), ringK: 1 }),
     draw: (s, f, geo) => {
       iceRain(geo, s + 3, 0.8 * ease(s, 0.4, 1.2), 34);
       text("SATURN IS LOSING ITS RINGS", st.W / 2, st.safe.top + 40, 40, { weight: 500, letterSpacing: 4, role: "title", alpha: ease(s, 0.1, 0.8) });
@@ -473,7 +473,7 @@ const shots = [
     },
   },
   { // 2 mechanism
-    geo: (s, f) => ({ cx: st.W / 2, cy: P() ? 800 : st.H * 0.52, R: (P() ? 270 : 300) * (1 + 0.06 * f), ringK: 1 }),
+    geo: (s, f) => ({ cx: st.W / 2, cy: P() ? 800 : st.H * 0.52, R: (P() ? 208 : 300) * (1 + 0.04 * f), ringK: 1 }),
     draw: (s, f, geo) => {
       latBand(geo, ease(s, 0.2, 1));
       fieldLines(geo, 0.3 * ease(s, 1.4, 2.4), PAL.field);
@@ -516,7 +516,7 @@ const shots = [
     },
   },
   { // 5 hypothetical ringless planet
-    geo: (s, f) => ({ cx: st.W / 2, cy: P() ? 900 : st.H * 0.56, R: (P() ? 290 : 280) * (1 + 0.04 * f), ringK: 0 }),
+    geo: (s, f) => ({ cx: st.W / 2, cy: P() ? 900 : st.H * 0.56, R: (P() ? 225 : 280) * (1 + 0.04 * f), ringK: 0 }),
     draw: (s, f, geo) => {
       g.save(); g.setLineDash([12, 16]); g.lineDashOffset = -s * 16; g.lineWidth = 1.6;
       g.strokeStyle = withAlpha(PAL.ring, 0.45 * ease(s, 0.3, 1.2));
