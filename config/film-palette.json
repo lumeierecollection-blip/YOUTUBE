@@ -1,7 +1,18 @@
 {
   "red-space-facts": {
-    "bg": "#1B1245", "bg2": "#3A1C71", "planet": "#F4B860", "planet2": "#E07A5F", "band": "#C8553D",
-    "ring": "#F6E7C1", "ringDark": "#B79B6B", "ice": "#7EF3FF", "field": "#ED278F", "sun": "#FFD349",
-    "earth": "#3FA7FF", "ink": "#FFFFFF", "dim": "#B9B0E0", "warn": "#FF5770", "good": "#71FC87"
+    "bg": "#04060A",
+    "ink": "#F5FCFD",
+    "dim": "#8F9AA6",
+    "ochre": "#C9B27C",
+    "ice": "#BFD9E6",
+    "ring": "#D8CDB0",
+    "planetDot": "#C9B27C",
+    "earth": "#6FA8DC",
+    "sun": "#F2D98C",
+    "model": "#7FB6D9",
+    "field": "#B58CD9",
+    "water": "#5C7C8F",
+    "warn": "#C4624F",
+    "good": "#7FB09A"
   }
 }

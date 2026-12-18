@@ -3,290 +3,545 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Saturn Ring Rain</title>
+  <title>Saturn Ring Rain · Red Space Facts</title>
   <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
 </head>
 <body>
 <script type="module">
-  import { ExplainerStage } from "/core/runtime/stage.js";
-  import { resolveScene } from "/core/runtime/cinema.js";
-  import { TAU, lerp, clamp, smoothstep, Easing, createRng, withAlpha, spring } from "/core/runtime/motion.js";
+import * as THREE from "three";
+import { ExplainerStage } from "/core/runtime/stage.js";
+import { TAU, lerp, clamp, smoothstep, createRng, withAlpha } from "/core/runtime/motion.js";
 
-  // Palette is injected from config/film-palette.json by the build step; no colour is chosen in this file.
-  const PAL = /*PAL*/{"bg":"#1B1245","bg2":"#3A1C71","planet":"#F4B860","planet2":"#E07A5F","band":"#C8553D","ring":"#F6E7C1","ringDark":"#B79B6B","ice":"#7EF3FF","field":"#ED278F","sun":"#FFD349","earth":"#3FA7FF","ink":"#FFFFFF","dim":"#B9B0E0","warn":"#FF5770","good":"#71FC87"}/*PAL*/;
+const PAL = /*PAL*/{"bg":"#04060A","ink":"#F5FCFD","dim":"#8F9AA6","ochre":"#C9B27C","ice":"#BFD9E6","ring":"#D8CDB0","planetDot":"#C9B27C","earth":"#6FA8DC","sun":"#F2D98C","model":"#7FB6D9","field":"#B58CD9","water":"#5C7C8F","warn":"#C4624F","good":"#7FB09A"}/*PAL*/;
+// Shot starts/ends in film seconds; the narration time map stretches these to the voice.
+const chapters = [
+  { start: 0, end: 3.6, title: "Ring rain", text: "Saturn is raining its rings away." },
+  { start: 3.6, end: 7.2, title: "Distance", text: "Nearly ten times farther out than Earth." },
+  { start: 7.2, end: 12, title: "Mechanism", text: "Dark bands suggest ice falling along field lines." },
+  { start: 12, end: 16.8, title: "Scale", text: "One estimate: an Olympic pool every half hour." },
+  { start: 16.8, end: 24, title: "Disputed age", text: "Under 100 million years, or billions." },
+  { start: 24, end: 27, title: "Hypothetical", text: "A ringless Saturn is hypothetical." },
+];
+const st = new ExplainerStage({
+  id: "rsf-saturn", title: "Saturn Ring Rain",
+  bg: PAL.bg, duration: 27, fps: 30, chapters, captions: [], events: [],
+});
+st.meta.bgm = "docu_drone";
+st.meta.narration = chapters.map((c) => c.text).join(" ");
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 200);
+function resize(w, h) {
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+resize(st.W, st.H);
+st.onResize(resize);
 
-  const chapters = [
-    [0, 3.6, "Ring rain", "Saturn is raining its rings away."],
-    [3.6, 7.2, "Distance", "Nearly ten times farther out than Earth."],
-    [7.2, 12, "Mechanism", "Dark bands suggest ice falling along field lines."],
-    [12, 16.8, "Scale", "One estimate: an Olympic pool every half hour."],
-    [16.8, 24, "Disputed age", "Under 100 million years, or billions."],
-    [24, 27, "Hypothetical", "A ringless Saturn is hypothetical."],
-  ].map(([start, end, title, text]) => ({ start, end, title, text }));
-
-  const st = new ExplainerStage({
-    id: "rsf-saturn", title: "Saturn Ring Rain", fps: 30, duration: 27, bg: PAL.bg, chapters, captions: [],
-    events: [],
-  });
-  st.meta.bgm = "editorial_pulse";
-  st.meta.narration = chapters.map((c) => c.text).join(" ");
-
-  const g = st.ctx;
-  const { sin, cos, PI, exp, pow, abs } = Math;
-  const SANS = '"Avenir Next", Futura, "Trebuchet MS", "DejaVu Sans", Arial, sans-serif';
-  const rng = createRng("saturn-ring-rain");
-  const stars = Array.from({ length: 140 }, () => [rng(), rng(), rng(), rng()]);
-  const grains = Array.from({ length: 70 }, () => ({ L: 1.3 + rng() * 1.6, phi: rng() * PI, hemi: rng() < 0.5 ? -1 : 1, off: rng(), spd: 0.13 + rng() * 0.1 }));
-
-  // Ring edges in planetary radii, from the sourced km values (Saturn equatorial radius 60,268 km): C 74,658-91,975; B 91,975-117,507; A 122,340-136,780.
-  const RINGS = [[74658, 91975, 0.38], [91975, 117507, 1.0], [122340, 136780, 0.72]];
-  const R0 = 60268;
-
-  const ease = (t, a, b) => Easing.easeInOutCubic(clamp((t - a) / (b - a)));
-  const P = () => st.isPortrait;
-
-  function disc(x, y, r, c) { g.beginPath(); g.arc(x, y, r, 0, TAU); g.fillStyle = c; g.fill(); }
-  function glow(x, y, r, c, k = 0.5) {
-    const gr = g.createRadialGradient(x, y, 0, x, y, r);
-    gr.addColorStop(0, withAlpha(c, k)); gr.addColorStop(1, withAlpha(c, 0));
-    g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
-  }
-  function backdrop(t) {
-    const gr = g.createLinearGradient(0, 0, 0, st.H);
-    gr.addColorStop(0, PAL.bg2); gr.addColorStop(1, PAL.bg);
-    g.fillStyle = gr; g.fillRect(-400, -400, st.W + 800, st.H + 800);
-    for (const [a, b, c, d] of stars) {
-      const tw = 0.5 + 0.5 * sin(t * (1 + 2 * d) + c * TAU);
-      g.globalAlpha = 0.25 + 0.55 * tw * c; disc(a * st.W, b * st.H, 1.2 + 2.6 * d * d, "#FFFFFF");
-    }
-    g.globalAlpha = 1;
-  }
-  function text(s, x, y, size, o = {}) {
-    return st.drawText(s, x, y, { size, weight: 800, family: SANS, color: PAL.ink, align: "center", baseline: "middle", ...o });
-  }
-  function chip(s, x, y, color, size = 30, alpha = 1) {
-    st.drawChip(s, x, y, { size, weight: 800, bg: withAlpha(color, 0.2), border: color, color: PAL.ink, align: "center", family: SANS, alpha });
-  }
-  function source(s, t, a, b) {
-    const al = smoothstep(a + 0.3, a + 0.8, t) * (1 - smoothstep(b - 0.4, b, t));
-    text(s, st.W / 2, st.safe.bottom - 40, P() ? 27 : 24, { weight: 600, color: PAL.dim, alpha: al, maxWidth: st.safe.w });
-  }
-
-  // Planet seen with ring plane tilted by `tilt` (radians). ringK scales ring opacity/width (1 = full). Draws back ring, planet, front ring.
-  function ringHalf(cx, cy, R, tilt, front, ringK) {
-    for (const [a, b, op] of RINGS) {
-      const ro = (b / R0) * R, ri = (a / R0) * R, s = sin(tilt);
-      const c0 = front ? 0 : PI, c1 = front ? PI : TAU;
-      const thin = ringK; // ring material remaining: shrink the band thickness toward its inner edge
-      const roEff = ri + (ro - ri) * thin;
-      g.beginPath();
-      g.ellipse(cx, cy, roEff, roEff * s, 0, c0, c1);
-      g.ellipse(cx, cy, ri, ri * s, 0, c1, c0, true);
-      g.closePath();
-      g.fillStyle = withAlpha(front ? PAL.ring : PAL.ringDark, op * (0.35 + 0.65 * thin));
-      g.fill();
-    }
-  }
-  function planetBody(cx, cy, R) {
-    g.save();
-    g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.clip();
-    const gr = g.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
-    gr.addColorStop(0, PAL.planet); gr.addColorStop(1, PAL.planet2);
-    g.fillStyle = gr; g.fillRect(cx - R, cy - R, 2 * R, 2 * R);
-    const stripes = [[-0.78, 0.1], [-0.5, 0.14], [-0.2, 0.08], [0.06, 0.16], [0.4, 0.1], [0.68, 0.12]];
-    for (const [y, h] of stripes) { g.fillStyle = withAlpha(PAL.band, 0.28); g.fillRect(cx - R, cy + y * R - h * R / 2, 2 * R, h * R); }
-    const sh = g.createRadialGradient(cx - R * 0.45, cy - R * 0.5, R * 0.1, cx, cy, R * 1.15);
-    sh.addColorStop(0, withAlpha("#FFFFFF", 0.16)); sh.addColorStop(0.55, withAlpha("#000000", 0)); sh.addColorStop(1, withAlpha("#1B0A3A", 0.55));
-    g.fillStyle = sh; g.fillRect(cx - R, cy - R, 2 * R, 2 * R);
-    g.restore();
-  }
-  function saturn(cx, cy, R, tilt, o = {}) {
-    const rk = o.ringK ?? 1;
-    glow(cx, cy, R * 3.2, PAL.planet, 0.12);
-    if (rk > 0) ringHalf(cx, cy, R, tilt, false, rk);
-    planetBody(cx, cy, R);
-    if (rk > 0) ringHalf(cx, cy, R, tilt, true, rk);
-  }
-
-  // Ice grains slide along a centred-dipole field line: r = L cos^2(lambda). Ends where r = R (latitude acos(1/sqrt(L))). Render choice, not data.
-  function grainPos(gr, t, cx, cy, R, tilt, speedK = 1) {
-    const u = ((t * gr.spd * speedK + gr.off) % 1 + 1) % 1;
-    const lamEnd = Math.acos(1 / Math.sqrt(gr.L));
-    const lam = lamEnd * Easing.easeInCubic(u) * gr.hemi;
-    const r = gr.L * cos(lam) ** 2;
-    const rho = r * cos(lam), z = r * sin(lam);
-    const X = rho * cos(gr.phi), D = rho * sin(gr.phi);
-    return { x: cx + R * X, y: cy + R * (D * sin(tilt) - z * cos(tilt)), u, behind: D < 0 };
-  }
-  function rain(t, cx, cy, R, tilt, n, k = 1, speedK = 1) {
-    for (let i = 0; i < n; i++) {
-      const gr = grains[i % grains.length];
-      for (let tr = 0; tr < 5; tr++) {
-        const p = grainPos(gr, t - tr * 0.045, cx, cy, R, tilt, speedK);
-        if (p.behind && Math.hypot(p.x - cx, p.y - cy) < R) continue;
-        const fade = smoothstep(0, 0.12, p.u) * (1 - smoothstep(0.9, 1, p.u));
-        g.globalAlpha = fade * k * (1 - tr * 0.2);
-        disc(p.x, p.y, (tr === 0 ? 5.5 : 3.6 - tr * 0.5) * (R / 230), PAL.ice);
+// Fixed sky plates. Each star has a subpixel core and a much fainter seeing disk.
+function plate(size, data) {
+  const tex = new THREE.DataTexture(data, size, size);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.magFilter = THREE.LinearFilter;
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.generateMipmaps = true;
+  tex.needsUpdate = true;
+  return tex;
+}
+function stars() {
+  const rng = createRng("carina");
+  const size = 2048;
+  const data = new Uint8Array(size * size * 4);
+  for (let i = 0; i < 22000; i++) {
+    const x = rng() * size, y = rng() * size;
+    const power = rng() ** 9;
+    const r = 0.44 + 0.56 * rng() + power ** 9 * 1.35;
+    const reach = Math.ceil(r * (power > 0.72 ? 9 : 2));
+    const tone = rng();
+    const red = 0.6 + 0.63 * tone, blue = 1.55 - 0.86 * tone;
+    for (let j = -reach; j <= reach; j++) {
+      for (let k = -reach; k <= reach; k++) {
+        const a = Math.floor(x) + k, b = Math.floor(y) + j;
+        const d = ((a - x) ** 2 + (b - y) ** 2) / (r * r);
+        const flux = (43 + 385 * power) * Math.exp(-d) + 29 * power ** 5 * Math.exp(-d * 0.064);
+        const l = 4 * ((a & 2047) + size * (b & 2047));
+        data[l] = Math.min(255, data[l] + red * flux);
+        data[l+1] = Math.min(255, data[l+1] + flux);
+        data[l+2] = Math.min(255, data[l+2] + blue * flux);
+        data[l+3] = 255;
       }
     }
-    g.globalAlpha = 1;
   }
+  return plate(size, data);
+}
+const rng = createRng(731);
+const grain = plate(256, Uint8Array.from({ length: 256 * 256 * 4 }, () => rng() * 256));
+const uniforms = {
+  res: { value: new THREE.Vector2() }, center: { value: new THREE.Vector2() },
+  drift: { value: new THREE.Vector2() }, radius: { value: 1 }, roll: { value: 0 },
+  moon: { value: new THREE.Vector2() },
+  shot: { value: 1 }, phase: { value: 0 }, ringK: { value: 1 },
+  field: { value: stars() }, grain: { value: grain },
+  baking: { value: false }, atlas: { value: null },
+};
 
-  // 0 · hook: ring plane, ice raining off into the planet.
-  function s0(t, p) {
-    const W = st.W, H = st.H, port = P();
-    const cx = W / 2, cy = port ? H * 0.40 : H * 0.5, R = (port ? 215 : 235) * (1 + 0.04 * p);
-    st.useCamera({ zoom: 1.12 - 0.07 * p, y: -10 * p, t }, () => {
-      saturn(cx, cy, R, 0.34);
-      rain(t, cx, cy, R, 0.34, 52, 0.95, 1.0);
-    });
-    text("SATURN IS LOSING ITS RINGS", W / 2, st.safe.top + (port ? 40 : 30), port ? 62 : 56, { maxWidth: st.safe.w, alpha: smoothstep(0.1, 0.6, t), role: "title" });
-    chip("MODEL: inferred from infrared glow, not seen shrinking", W / 2, cy + R * 2.15 + (port ? 20 : 0), PAL.warn, port ? 28 : 26, smoothstep(0.9, 1.5, t));
-    source("Source: NASA, 17 Dec 2018", t, 0, 3.6);
+// Parallel rays for the very distant planets. Intersect both a spheroid and
+// the equatorial plane, sorting along the sightline before compositing.
+const backdrop = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+  uniforms, depthWrite: false, depthTest: false,
+  vertexShader: `void main() { gl_Position = vec4(position.xy, 0., 1.); }`,
+  fragmentShader: `
+  uniform vec2 res, center, drift, moon;
+  uniform float radius, roll, phase, ringK;
+  uniform int shot;
+  uniform sampler2D field, grain, atlas;
+  uniform bool baking;
+  const mat2 turn = mat2(0.8, 0.6, -0.6, 0.8);
+
+  mat2 rot(float a) {
+    float c = cos(a), s = sin(a);
+    return mat2(c,s,-s,c);
   }
-
-  // 1 · true-ratio orbit pull-out, Earth to Saturn.
-  function s1(t, p) {
-    const W = st.W, H = st.H, port = P(), cx = W / 2, cy = port ? H * 0.40 : H * 0.5;
-    const ratio = 1432.0 / 149.6;
-    const m = Math.min(W, H * (port ? 0.62 : 0.9));
-    const kA = 0.36 * m, kB = 0.46 * m / ratio;
-    const e = ease(t, 0.35, 3.0), k = exp(lerp(Math.log(kA), Math.log(kB), e));
-    disc(cx, cy, 14 + 40 * (1 - e), PAL.sun); glow(cx, cy, 90, PAL.sun, 0.5);
-    for (const [r, c] of [[1, PAL.earth], [ratio, PAL.planet]]) {
-      g.beginPath(); g.arc(cx, cy, r * k, 0, TAU); g.strokeStyle = withAlpha(c, 0.85); g.lineWidth = 4; g.stroke();
+  vec2 noisePair(vec2 p) {
+    vec2 f = fract(p);
+    return texture2D(grain, (floor(p) + f*f*(3.-2.*f) + .5) / 256., -8.).rg - .5;
+  }
+  float n(vec2 p) { return noisePair(p).x; }
+  float fbm(vec2 p) {
+    float v = 0., gain = .97;
+    for (int i=0; i<7; ++i) {
+      v += gain * n(p);
+      p = turn * p * 2.07 + 13.7;
+      gain *= .56;
     }
-    const ae = t * 0.9, as = t * 0.25 + 0.6;
-    const ex = cx + cos(ae) * k, ey = cy + sin(ae) * k;
-    const sx = cx + cos(as) * ratio * k, sy = cy + sin(as) * ratio * k;
-    disc(ex, ey, 11, PAL.earth);
-    saturn(sx, sy, 20, 0.34);
-    g.save(); g.setLineDash([10, 14]); g.lineDashOffset = -t * 40; g.strokeStyle = withAlpha(PAL.ice, 0.7); g.lineWidth = 3;
-    g.beginPath(); g.moveTo(ex, ey); g.lineTo(sx, sy); g.stroke(); g.restore();
-    const q = ((t * 0.5) % 1), px = lerp(sx, ex, q), py = lerp(sy, ey, q);
-    glow(px, py, 26, PAL.ice, 0.9);
-    const n = lerp(1, ratio, ease(t, 0.35, 3.0));
-    text(n.toFixed(1) + "×", W / 2, st.safe.top + (port ? 70 : 60), port ? 150 : 130, { color: PAL.planet, role: "number" });
-    text("Saturn's distance from the Sun, compared with Earth's", W / 2, st.safe.top + (port ? 175 : 150), port ? 34 : 30, { weight: 600, color: PAL.dim, maxWidth: st.safe.w });
-    text("Earth", ex, ey - 28, 26, { color: PAL.earth, weight: 700 });
-    text("Saturn (enlarged)", Math.min(sx, st.W - st.safe.x - 150), sy - 40, 26, { color: PAL.planet, weight: 700, maxWidth: 260 });
-    source("1,432.0 vs 149.6 million km · NASA planetary fact sheet", t, 0, 3.6);
+    return v;
+  }
+  float bell(float x) { return exp(-x*x); }
+
+  // The plate stores the scattered light, not the point sources. Backlit
+  // filaments can be nearly white while intervening dust stays opaque.
+  vec3 nebula(vec2 p) {
+    vec2 q = p*2.9 + vec2(shot == 4 ? 4.4 : -1.2, .35);
+    vec2 w = vec2(fbm(q), fbm(q+15.3));
+    float strands = fbm(q*1.95 + 1.3*w);
+    float dust = fbm(4.7*q + w + 1.5*strands);
+    float grit = fbm(18.*q + 1.8*strands);
+    if (shot == 2) {
+      float cloud = .96 + .38*w.x + .34*strands + .23*dust + .11*grit + .17*p.y;
+      return vec3(.25,.294,.344)*cloud + vec3(.034,.009,-.012)*w.y;
+    }
+    float opacity = smoothstep(-.56,.42,dust + .34*strands + .09*grit);
+    vec2 v = p + .16*w + .065*strands;
+    if (shot == 3) {
+      // A broken blue shell around the dark central star cluster.
+      float arc = length((v-vec2(-.14,.05))*vec2(1.,.74));
+      float shell = bell((arc-.43)*6.) + .53*bell((arc-.72)*7.);
+      float gas = max(0.,shell*(.85+.72*strands+.48*w.x+.26*grit));
+      return vec3(.036,.056,.096)*(.82+w.y) +
+        (vec3(.191,.287,.476)*gas + vec3(.52,.58,.67)*gas*gas*.30)*(.28+.72*opacity);
+    }
+    // Warm emission front curling around a cavity. A cooler knot of
+    // reflected starlight cuts across the inner edge.
+    vec2 d = v-vec2(.185,.09);
+    float arc = length(d*vec2(1.,.77));
+    float ridge = bell((arc-.246)*7.7) * (1.-smoothstep(-.03,.26,d.x));
+    float filigree = max(0.,.66+.5*w.y+.57*strands+.44*dust+.31*grit);
+    float outer = (.26+.72*bell((arc-.38)*3.2))*filigree;
+    float inner = ridge*(.39+filigree);
+    float hot = inner*bell((d.y+.075)*4.2);
+    vec3 gas = mix(vec3(.42,.144,.091),vec3(.49,.34,.14),opacity);
+    vec3 core = mix(vec3(.70,.205,.12),vec3(.37,.283,.78),smoothstep(-.31,.04,d.y+w.x*.29));
+    return (.28+.72*opacity)*(gas*outer + inner*core + hot*hot*vec3(.28,.47,.68));
+  }
+  vec3 sky(vec2 pos) {
+    vec2 p = pos + drift;
+    vec3 lights = texture2D(field, p * .527 + .5).rgb;
+    if (shot == 0) {
+      float wash = .58 - .44*p.x - .43*p.y + .13*fbm(p*3.);
+      vec3 blue = mix(vec3(.029,.055,.156),vec3(.113,.324,.541),clamp(wash,0.,1.));
+      return blue + .75*lights;
+    }
+    if (shot == 1) return vec3(.059,.056,.06) + .16*lights;
+    vec3 gas = 2.*texture2D(atlas,p/2.25+.5).rgb;
+    if (shot == 2) return gas + .135*lights;
+
+    vec2 focus = shot == 3 ? vec2(-.152,.085) : vec2(.196,.092);
+    vec2 delta = p-focus;
+    float cluster = bell(3.95*length(delta)) + 1.3*bell(17.*length(delta+vec2(.02,.012)));
+    vec3 dust = texture2D(field,turn*p*1.29+.17).rgb;
+    vec3 knots = texture2D(field,.275*p+.754).rgb;
+    vec3 spark = vec3(1.23,1.06,1.64)*(lights+1.35*dust) + 1.16*knots;
+    if (shot == 3) {
+      vec3 bright = texture2D(field,p*.129+.056).rgb;
+      spark += 2.8*cluster*bright*vec3(1.21,1.18,1.);
+    }
+    vec3 c = vec3(.009,.008,.017) + gas + (.48+.93*cluster)*spark;
+    c += cluster*vec3(.044,.032,.121);
+    if (shot == 4) {
+      // Dissolve into the quiet, fine-grained star plate behind the name.
+      float cloud = n(5.*p)+.48*n(21.*p)+.33*n(61.*p);
+      vec3 slate = vec3(.085,.114,.145)*(.99+.52*cloud);
+      slate += .44*dust + .33*lights + .21*texture2D(field,p*.941-.48).rgb;
+      c = mix(c,slate,smoothstep(.085,.355,phase));
+    }
+    return c;
   }
 
-  // 2 · side-on Saturn, observed bands vs modelled grains along field lines.
-  function s2(t, p) {
-    const W = st.W, H = st.H, port = P(), cx = W / 2, cy = port ? H * 0.40 : H * 0.52, R = port ? 235 : 250, tilt = 0.12;
-    const fade = smoothstep(0, 0.5, t);
-    st.useCamera({ zoom: 1.0 + 0.04 * p, t }, () => {
-      for (const L of [1.35, 1.7, 2.2, 2.9]) for (const hs of [-1, 1]) for (const side of [-1, 1]) {
-        const lamEnd = Math.acos(1 / Math.sqrt(L));
-        g.beginPath();
-        for (let i = 0; i <= 48; i++) {
-          const lam = lamEnd * i / 48 * hs, r = L * cos(lam) ** 2;
-          const x = cx + side * R * r * cos(lam), y = cy - R * r * sin(lam);
-          i ? g.lineTo(x, y) : g.moveTo(x, y);
-        }
-        g.strokeStyle = withAlpha(PAL.field, 0.55 * fade); g.lineWidth = 3; g.stroke();
+  vec3 jupiter(vec2 uv) {
+    // Jet streams are sheared around an oval anticyclone in the southern belt.
+    vec2 eye = (uv - vec2(-.28,-.356))*vec2(4.55,9.9);
+    float d = length(eye);
+    vec2 curl = rot(2.8*exp(-.71*d*d))*eye;
+    vec2 flow = curl/vec2(4.55,9.9) + vec2(-.28,-.356);
+    float broad = fbm(flow*vec2(3.,12.));
+    vec2 shear = flow*vec2(8.,39.) + broad*1.5;
+    float detail = fbm(shear + noisePair(shear*1.6));
+    float wisps = fbm(shear*4. + detail);
+    float y = flow.y + .034*broad + .019*detail + .004*wisps;
+    float belt = .92*bell((y-.205)/.060) + bell((y+.215)/.079)
+               + .62*bell((y-.434)/.044) + .54*bell((y+.51)/.042);
+    float stripe = .044*sin(82.*y+3.*broad) + .022*sin(256.*y) + .015*sin(635.*y);
+    vec3 cream = mix(vec3(1.06,.944,.693),vec3(.625,.594,.56),smoothstep(.31,1.,abs(y)));
+    vec3 ochre = vec3(.75,.305,.083) + vec3(.13,.19,.2)*detail;
+    // Broad painted contours give way to fine turbulence on the approach.
+    float bands = clamp(belt*(1.+broad*.5)+stripe,0.,1.);
+    float contours = .45*smoothstep(.19,.26,bands) + .55*smoothstep(.52,.63,bands);
+    vec3 c = mix(cream,ochre,mix(bands,contours,.55));
+    float r = d + detail*.1 + .045*wisps;
+    c = mix(c, vec3(.98,.855,.674), .76*bell((r-1.)/.17));
+    vec3 vortex = mix(vec3(.73,.25,.101),vec3(.989,.58,.305),.42+.31*sin(r*18.+detail*4.));
+    c = mix(c,vortex,1.-smoothstep(.68,1.,r));
+    return c + .092*broad + .077*detail + .043*wisps + .74*stripe;
+  }
+
+  vec3 saturn(vec2 uv) {
+    float y = uv.y + .009*fbm(uv*vec2(8.,32.));
+    float f = fbm(vec2(1.2*uv.x, 21.*y));
+    float bands = .043*f + .011*sin(y*82.) + .006*sin(y*417.+2.*f);
+    vec3 c = mix(vec3(.705,.663,.508), vec3(.352,.404,.393),smoothstep(.07,1.13,abs(y)));
+    c -= vec3(.048,.065,.082)*bell((abs(y)-.34)/.083);
+    return c + bands;
+  }
+
+  // Optical depths of the C, B and A rings, including two narrow divisions.
+  float rings(float r) {
+    float a = .31*smoothstep(1.19,1.42,r) + .66*smoothstep(1.51,1.54,r);
+    a *= 1.-smoothstep(1.93,1.95,r);
+    a += .76*smoothstep(2.01,2.035,r)*(1.-smoothstep(2.258,2.27,r));
+    a *= 1.-.8*bell((r-2.216)/.008);
+    return ringK * a * (.94 + .05*sin(141.*r) + .026*sin(370.*r) + .092*n(vec2(r*430.,.7)));
+  }
+
+  vec3 planet(vec3 bg, vec2 pixel) {
+    bool sat = shot == 1;
+    vec2 p = rot(roll)*(pixel-center)/radius;
+    float tilt = sat ? .576-.060*phase : .068;
+    vec3 axis = vec3(0.,sqrt(1.-tilt*tilt),tilt);
+    vec3 sun = sat ? normalize(vec3(.91,.31,.39)) :
+      normalize(vec3(-.49,res.y>res.x ? -.37 : .27,.86));
+    float k = sat ? .20 : .133;
+    float a = 1.+k*tilt*tilt, b = k*axis.y*tilt*p.y;
+    float disc = b*b - a*(dot(p,p)+k*axis.y*axis.y*p.y*p.y-1.);
+    float z = (-b + sqrt(max(disc,0.)))/a;
+    vec3 hit = vec3(p,z);
+    vec3 normal = normalize(hit+k*axis*dot(axis,hit));
+    float mu = dot(normal,sun);
+    float edge = abs(disc);
+    vec3 haze = sat ? vec3(.89,.83,.653) : vec3(.58,.781,1.);
+    vec3 glow = haze * smoothstep(-.14,.94,mu) * (sat ? .41 : 1.);
+    bg += glow*(.30*exp(-edge*118.)+.076*exp(-edge*18.));
+    if (disc > 0.) {
+      float lat = dot(axis,hit);
+      float lon = atan(hit.x, dot(hit,vec3(0.,-tilt,axis.y))) - .34*(phase-.5);
+      // Collapse longitude into a continuous Cartesian coordinate at the
+      // visible pole, where the two sides of atan meet.
+      float polarX = sin(lon)*sqrt(max(0.,1.-lat*lat));
+      vec2 uv = vec2(mix(lon,polarX,smoothstep(.60,.815,abs(lat))),lat);
+      vec3 albedo = 1.25*texture2D(atlas,uv/vec2(4.,2.)+.5).rgb;
+      float light = pow(max(0.,mu+.036),.49);
+      if (sat) {
+        float distanceToPlane = -lat/dot(axis,sun);
+        if (distanceToPlane>0.) light *= 1.-.72*rings(length(hit+distanceToPlane*sun));
+      } else {
+        vec2 shadow = p - rot(roll)*moon.xy + sun.xy*(1.96-.92*phase);
+        float umbra = length(shadow*vec2(1.12,1.));
+        light *= .99-.91*(1.-smoothstep(.101,.135,umbra));
       }
-      saturn(cx, cy, R, tilt);
-      // observed dark bands, 25-55 deg latitude each hemisphere (drawn in visible colour; the observation is infrared)
-      g.save(); g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.clip();
-      for (const hs of [-1, 1]) {
-        const y1 = cy - hs * R * sin(25 * PI / 180), y2 = cy - hs * R * sin(55 * PI / 180);
-        g.fillStyle = withAlpha("#0E0630", 0.55 * smoothstep(0.6, 1.4, t)); g.fillRect(cx - R, Math.min(y1, y2), 2 * R, Math.abs(y2 - y1));
+      vec3 surface = sat ? albedo*(vec3(.163,.187,.199) + light*.784)
+                         : albedo*(vec3(.18,.18,.221) + light*.845);
+      if (!sat) surface += vec3(.041,.092,.18)*(1.-light);
+      surface += glow*(.445*exp(-edge*111.)+.155*exp(-edge*11.));
+      bg = mix(bg,surface,smoothstep(0.,3./radius,disc));
+    }
+    if (sat) {
+      vec3 ringHit = vec3(p,-p.y*axis.y/tilt);
+      float r = length(ringHit);
+      if (r>1.19 && r<2.28 && (disc<0. || ringHit.z>z)) {
+        float along = dot(sun,ringHit);
+        float lit = along<0. ? smoothstep(.91,1.04,r*r-along*along) : 1.;
+        // Integrate across the projected pixel where the rings turn edge-on.
+        float footprint = length(vec2(p.x,p.y/(tilt*tilt))) / (r*radius);
+        float depth = (rings(r-.34*footprint)+rings(r)+rings(r+.34*footprint))/3.;
+        float fine = 1.-smoothstep(.001,.004,footprint);
+        float striae = .046*sin(88.*r)+fine*(.087*n(vec2(980.*r,1.))+.036*sin(856.*r));
+        vec3 dust = mix(vec3(.393,.405,.398),vec3(.797,.758,.685),depth);
+        bg = mix(bg,(dust+striae)*(.112+.66*lit),clamp(depth*1.32,0.,1.));
       }
+    } else {
+      vec2 m = (p-rot(roll)*moon)/.162;
+      float h = 1.-dot(m,m);
+      if (h>0.) {
+        vec3 v = vec3(m,sqrt(h));
+        float rock = fbm(v.xy*3.4+v.z)+.26*fbm(m*14.);
+        vec3 sulphur = mix(vec3(.47,.233,.146),vec3(1.08,.899,.457),smoothstep(-.45,.06,rock));
+        sulphur = mix(sulphur,vec3(1.,.961,.798),smoothstep(.12,.23,rock));
+        vec3 io = sulphur*(.235+.81*sqrt(max(0.,dot(sun,v)))) + vec3(.16,.22,.28)*exp(-h*8.);
+        bg = mix(bg,io,smoothstep(0.,.035,h));
+      }
+    }
+    return bg;
+  }
+
+  void main() {
+    vec2 pixel = gl_FragCoord.xy;
+    if (baking) {
+      vec2 uv = pixel/res-.5;
+      if (shot < 2) {
+        uv *= vec2(4.,2.);
+        gl_FragColor = vec4((shot == 0 ? jupiter(uv) : saturn(uv))/1.25,1.);
+      } else {
+        gl_FragColor = vec4(nebula(uv*2.25)*.5,1.);
+      }
+      return;
+    }
+    vec2 pos = (pixel-.5*res)/1080.;
+    vec3 color = sky(pos);
+    if (shot<2) color = planet(color,pixel);
+    color *= 1.-(shot==0 ? .12 : .236)*dot(pos,pos);
+    color += .032*(texture2D(grain,pixel/256.).b-.5);
+    gl_FragColor = vec4(color,1.);
+  }`,
+}));
+backdrop.frustumCulled = false;
+backdrop.renderOrder = -100;
+scene.add(backdrop);
+
+// A single reusable texture, keyed only by shot. No frame history enters
+// the bake, so a seek across a cut rebuilds exactly the same map.
+const cache = new THREE.WebGLRenderTarget(2048, 1024, { depthBuffer: false });
+let baked = false;
+function prepareAtlas() {
+  if (baked) return;
+  uniforms.shot.value = 1;
+  uniforms.res.value.set(cache.width, cache.height);
+  uniforms.atlas.value = null;
+  uniforms.baking.value = true;
+  renderer.setRenderTarget(cache);
+  renderer.render(scene, camera);
+  renderer.setRenderTarget(null);
+  uniforms.baking.value = false;
+  uniforms.atlas.value = cache.texture;
+  baked = true;
+}
+
+const g = st.ctx;
+const { sin, cos, PI, sqrt, acos, pow } = Math;
+const SANS = '"Avenir Next", Avenir, "Helvetica Neue", Arial, sans-serif';
+const TILT = 0.576; // the shader's ring-plane tilt at phase 0 (sine of the angle)
+const CA = sqrt(1 - TILT * TILT);
+const ease = (t, a, b) => { const x = clamp((t - a) / (b - a)); return x * x * (3 - 2 * x); };
+const P = () => st.isPortrait;
+const rg = createRng("saturn-ring-rain");
+const grains = Array.from({ length: 46 }, () => ({ phi: rg() * TAU, L: 1.3 + rg() * 0.95, hemi: rg() < 0.5 ? -1 : 1, off: rg(), spd: 0.11 + rg() * 0.08 }));
+
+function text(s, x, y, size, o = {}) {
+  return st.drawText(s, x, y, { size, weight: 400, family: SANS, color: PAL.ink, align: "center", baseline: "middle", letterSpacing: 1.2, maxWidth: st.safe.w, shadowColor: "rgba(0,0,0,.8)", shadowBlur: 6, ...o });
+}
+function tag(s, x, y, color, size = 22, alpha = 1) {
+  st.drawChip(s, x, y, { size, weight: 600, bg: withAlpha("#000000", 0.45), border: color, color: PAL.ink, align: "center", family: SANS, alpha, radius: 4, padX: 14, padY: 8 });
+}
+function source(s, t, a, b) {
+  const al = smoothstep(a + 0.3, a + 0.8, t) * (1 - smoothstep(b - 0.4, b, t));
+  text(s, st.W / 2, st.safe.bottom - 40, P() ? 24 : 22, { color: PAL.dim, alpha: al, letterSpacing: 0.6 });
+}
+function place(geo) {
+  const u = uniforms;
+  u.res.value.set(st.W, st.H);
+  u.shot.value = 1; u.phase.value = 0; u.roll.value = 0;
+  if (!geo) { u.center.value.set(-9000, -9000); u.radius.value = 1; u.ringK.value = 1; return; }
+  u.ringK.value = geo.ringK;
+  u.center.value.set(geo.cx, st.H - geo.cy); u.radius.value = geo.R;
+}
+
+// Planet-frame point (equatorial radius rho, angle phi, height b) -> canvas, using the shader's tilt.
+function proj(geo, rho, phi, b) {
+  const a = rho * cos(phi), c = rho * sin(phi);
+  const X = a, Y = b * CA - c * TILT, Z = b * TILT + c * CA;
+  return { x: geo.cx + X * geo.R, y: geo.cy - Y * geo.R, hidden: Z < 0 && X * X + Y * Y < 1 };
+}
+function fieldPoint(geo, L, lam, phi) {
+  const r = L * cos(lam) * cos(lam);
+  return proj(geo, r * cos(lam), phi, r * sin(lam));
+}
+function fieldLines(geo, alpha, color) {
+  g.save(); g.lineWidth = 1.4; g.strokeStyle = withAlpha(color, alpha);
+  for (let k = 0; k < 10; k++) for (const L of [1.45, 1.9, 2.3]) {
+    const phi = (k / 10) * TAU, le = acos(1 / sqrt(L));
+    g.beginPath(); let pen = false;
+    for (let i = 0; i <= 36; i++) {
+      const p = fieldPoint(geo, L, -le + (2 * le * i) / 36, phi);
+      if (p.hidden) { pen = false; continue; }
+      pen ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y); pen = true;
+    }
+    g.stroke();
+  }
+  g.restore();
+}
+function iceRain(geo, t, alpha, count) {
+  g.save();
+  for (let i = 0; i < count; i++) {
+    const q = grains[i], le = acos(1 / sqrt(q.L));
+    const u = (t * q.spd + q.off) % 1;
+    for (let tr = 0; tr < 4; tr++) {
+      const uu = Math.max(0, u - tr * 0.025);
+      const p = fieldPoint(geo, q.L, q.hemi * le * pow(uu, 1.5), q.phi);
+      if (p.hidden) continue;
+      const fade = smoothstep(0, 0.1, u) * (1 - smoothstep(0.88, 1, u)) * (1 - tr * 0.28);
+      g.beginPath(); g.arc(p.x, p.y, (2.6 - tr * 0.45) * (geo.R / 260 + 0.55), 0, TAU);
+      g.fillStyle = withAlpha(PAL.ice, alpha * fade); g.fill();
+    }
+  }
+  g.restore();
+}
+function latBand(geo, alpha) {
+  g.save();
+  const lo = 25 * PI / 180, hi = 55 * PI / 180;
+  for (const hemi of [1, -1]) {
+    g.beginPath();
+    for (let i = 0; i <= 40; i++) { const p = proj(geo, cos(lo), -0.02 * PI + (i / 40) * 1.04 * PI, hemi * sin(lo)); i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y); }
+    for (let i = 40; i >= 0; i--) { const p = proj(geo, cos(hi), -0.02 * PI + (i / 40) * 1.04 * PI, hemi * sin(hi)); g.lineTo(p.x, p.y); }
+    g.closePath(); g.fillStyle = withAlpha("#000000", 0.32 * alpha); g.fill();
+    g.strokeStyle = withAlpha(PAL.ochre, 0.8 * alpha); g.lineWidth = 1.6; g.stroke();
+  }
+  g.restore();
+}
+function card(x, y, w, h, big, mid, small, color, a) {
+  g.save(); g.globalAlpha = a;
+  g.fillStyle = withAlpha("#000000", 0.5); g.fillRect(x - w / 2, y, w, h);
+  g.strokeStyle = withAlpha(color, 0.9); g.lineWidth = 2; g.strokeRect(x - w / 2, y, w, h);
+  g.fillStyle = color; g.fillRect(x - w / 2, y, 6, h);
+  g.restore();
+  text(big, x, y + h * 0.34, h * 0.2, { alpha: a, maxWidth: w - 40, letterSpacing: 1.5 });
+  text(mid, x, y + h * 0.62, h * 0.09, { alpha: a, maxWidth: w - 40, letterSpacing: 0.4 });
+  text(small, x, y + h * 0.82, h * 0.08, { color: PAL.dim, alpha: a, maxWidth: w - 40, letterSpacing: 0.4 });
+}
+
+// Each shot: geo(s, f) places the shader planet (null = no planet); draw(s, f, geo) paints the 2D layer above it.
+const shots = [
+  { // 0 hook
+    geo: (s, f) => ({ cx: st.W / 2, cy: P() ? 720 : st.H * 0.52, R: (P() ? 250 : 300) * (1 + 0.1 * f), ringK: 1 }),
+    draw: (s, f, geo) => {
+      iceRain(geo, s + 3, 0.8 * ease(s, 0.4, 1.2), 34);
+      text("SATURN IS LOSING ITS RINGS", st.W / 2, st.safe.top + 40, 40, { weight: 500, letterSpacing: 4, role: "title", alpha: ease(s, 0.1, 0.8) });
+      tag("MODEL: inferred from infrared glow, not seen shrinking", st.W / 2, geo.cy + geo.R * 1.5 + 20, PAL.model, 21, ease(s, 1.4, 2.1));
+      source("Source: NASA, 17 Dec 2018", s, 0, 3.6);
+    },
+  },
+  { // 1 distance, true ratio 1,432.0 / 149.6 = 9.57
+    geo: () => null,
+    draw: (s) => {
+      const port = P(), cx = st.W / 2, cy = port ? 800 : st.H * 0.52, RATIO = 1432.0 / 149.6;
+      const m = lerp(1, RATIO, ease(s, 0.2, 3.2)), k = (port ? 400 : 330) / m;
+      g.save(); g.lineWidth = 1.6;
+      g.strokeStyle = withAlpha(PAL.earth, 0.85); g.beginPath(); g.arc(cx, cy, k, 0, TAU); g.stroke();
+      g.strokeStyle = withAlpha(PAL.ochre, 0.85); g.beginPath(); g.arc(cx, cy, k * RATIO, 0, TAU); g.stroke();
+      g.beginPath(); g.arc(cx, cy, 11, 0, TAU); g.fillStyle = PAL.sun; g.fill();
+      const ea = -0.28 * PI, sa = 0.62 * PI;
+      const ex = cx + k * cos(ea), ey = cy + k * sin(ea), sx = cx + k * RATIO * cos(sa), sy = cy + k * RATIO * sin(sa);
+      g.beginPath(); g.arc(ex, ey, 6, 0, TAU); g.fillStyle = PAL.earth; g.fill();
+      g.setLineDash([8, 10]); g.lineDashOffset = -s * 30; g.strokeStyle = withAlpha(PAL.ice, 0.8 * ease(s, 2.2, 3)); g.beginPath(); g.moveTo(ex, ey); g.lineTo(sx, sy); g.stroke(); g.setLineDash([]);
+      if (k * RATIO < st.H) { g.beginPath(); g.arc(sx, sy, 9, 0, TAU); g.fillStyle = PAL.planetDot; g.fill(); g.beginPath(); g.ellipse(sx, sy, 17, 17 * TILT, 0, 0, TAU); g.strokeStyle = PAL.ring; g.lineWidth = 1.6; g.stroke(); }
       g.restore();
-      for (let i = 0; i < 60; i++) {
-        const gr = grains[i % grains.length];
-        for (const side of [-1, 1]) {
-          const u = ((t * gr.spd * 1.1 + gr.off + (side > 0 ? 0.31 : 0)) % 1 + 1) % 1;
-          const lamEnd = Math.acos(1 / Math.sqrt(gr.L)), lam = lamEnd * Easing.easeInCubic(u) * gr.hemi, r = gr.L * cos(lam) ** 2;
-          g.globalAlpha = smoothstep(0, 0.1, u) * (1 - smoothstep(0.92, 1, u)) * smoothstep(1.2, 2.2, t);
-          disc(cx + side * R * r * cos(lam), cy - R * r * sin(lam), 6, PAL.ice);
-        }
-      }
-      g.globalAlpha = 1;
-    });
-    const top = st.safe.top + 10;
-    chip("OBSERVED  dark bands, 25°–55° latitude", W / 2, top + (port ? 20 : 10), PAL.good, port ? 28 : 26, smoothstep(0.7, 1.3, t));
-    chip("MODEL  charged ice falling along field lines", W / 2, top + (port ? 100 : 80), PAL.warn, port ? 28 : 26, smoothstep(1.9, 2.5, t));
-    text("Keck Observatory, Hawaii · April 2011", W / 2, cy + R * 1.5 + (port ? 30 : 10), port ? 30 : 26, { weight: 700, color: PAL.dim, alpha: smoothstep(1.0, 1.6, t), maxWidth: st.safe.w });
-    text("Field lines: simplified centred dipole (render choice)", W / 2, cy + R * 1.5 + (port ? 78 : 50), port ? 24 : 22, { weight: 600, color: PAL.dim, alpha: smoothstep(2.4, 3, t), maxWidth: st.safe.w });
-    source("NASA JPL, 10 Apr 2013 · NASA, 17 Dec 2018", t, 0, 4.8);
-  }
+      text("Earth", ex + 14, ey - 16, 20, { align: "left", color: PAL.earth, maxWidth: 160 });
+      text("Saturn (enlarged)", Math.min(sx, st.W - st.safe.x - 150), sy - 36, 20, { color: PAL.ochre, maxWidth: 260, alpha: ease(m, 6, 8) });
+      text(m.toFixed(1) + "×", st.W / 2, st.safe.top + 30, port ? 96 : 84, { weight: 300, role: "number", letterSpacing: 2 });
+      text("Saturn's distance from the Sun, compared with Earth's", st.W / 2, st.safe.top + 100, 22, { color: PAL.dim, letterSpacing: 0.6 });
+      source("1,432.0 vs 149.6 million km · NASA planetary fact sheet", s, 0, 3.6);
+    },
+  },
+  { // 2 mechanism
+    geo: (s, f) => ({ cx: st.W / 2, cy: P() ? 800 : st.H * 0.52, R: (P() ? 270 : 300) * (1 + 0.06 * f), ringK: 1 }),
+    draw: (s, f, geo) => {
+      latBand(geo, ease(s, 0.2, 1));
+      fieldLines(geo, 0.3 * ease(s, 1.4, 2.4), PAL.field);
+      iceRain(geo, s + 1, 0.9 * ease(s, 1.6, 2.4), 46);
+      tag("OBSERVED  dark bands, 25°–55° latitude", st.W / 2, st.safe.top + 40, PAL.ochre, 22, ease(s, 0.3, 1));
+      tag("MODEL  charged ice falling along field lines", st.W / 2, st.safe.top + 92, PAL.field, 22, ease(s, 1.6, 2.4));
+      text("Keck Observatory, Hawaii · April 2011", st.W / 2, geo.cy + geo.R * 1.45 + 30, 22, { color: PAL.dim, letterSpacing: 0.6 });
+      text("Field lines: simplified centred dipole (render choice)", st.W / 2, geo.cy + geo.R * 1.45 + 66, 20, { color: PAL.dim, alpha: ease(s, 2.4, 3), letterSpacing: 0.4 });
+      source("NASA JPL, 10 Apr 2013 · NASA, 17 Dec 2018", s, 0, 4.8);
+    },
+  },
+  { // 3 scale: pool filling against a 30-minute clock
+    geo: () => ({ cx: st.W / 2, cy: P() ? 360 : 330, R: 115, ringK: 1 }),
+    draw: (s) => {
+      const port = P(), px = st.W / 2, py = port ? 960 : st.H * 0.66, pw = port ? 720 : 860, ph = port ? 280 : 260;
+      const fill = ease(s, 0.5, 4.2), mins = 30 * fill, mm = Math.floor(mins), ss = Math.floor((mins - mm) * 60);
+      text(String(mm).padStart(2, "0") + ":" + String(ss).padStart(2, "0"), px, py - ph / 2 - 70, port ? 110 : 96, { weight: 300, role: "number", letterSpacing: 3 });
+      text("minutes", px, py - ph / 2 - 14, 20, { color: PAL.dim });
+      g.save();
+      g.strokeStyle = withAlpha(PAL.ink, 0.7); g.lineWidth = 2; g.strokeRect(px - pw / 2, py - ph / 2, pw, ph);
+      g.beginPath(); g.rect(px - pw / 2 + 1, py - ph / 2 + 1, pw - 2, ph - 2); g.clip();
+      const wy = py + ph / 2 - ph * fill;
+      g.fillStyle = withAlpha(PAL.water, 0.55); g.fillRect(px - pw / 2, wy, pw, ph);
+      g.strokeStyle = withAlpha(PAL.ice, 0.9); g.lineWidth = 2; g.beginPath(); g.moveTo(px - pw / 2, wy); g.lineTo(px + pw / 2, wy); g.stroke();
+      g.restore();
+      text("1 Olympic-sized swimming pool", px, py + ph / 2 + 44, 26, { alpha: ease(s, 0.5, 1.1) });
+      tag("RESEARCHERS' ESTIMATE", px, py + ph / 2 + 100, PAL.warn, 20, ease(s, 1.2, 1.8));
+      source("NASA, 17 Dec 2018", s, 0, 4.8);
+    },
+  },
+  { // 4 two competing estimates
+    geo: (s) => ({ cx: P() ? st.W / 2 : st.W * 0.26, cy: P() ? 420 : st.H * 0.5, R: P() ? 150 : 190, ringK: lerp(1, 0.15, ease(s, 0.5, 6.5)) }),
+    draw: (s) => {
+      const port = P(), cw = port ? st.W - 2 * st.safe.x : 560, ch = 220;
+      const ax = port ? st.W / 2 : st.W * 0.68, ay = port ? 700 : st.H * 0.28, by = ay + ch + 90;
+      card(ax, ay, cw, ch, "< 100 million years", "ring rain + inflow Cassini measured", "model · NASA, Dec 2018", PAL.warn, smoothstep(0.9, 1.5, s));
+      card(ax, by, cw, ch, "~4.5 billion years", "\"could be as old as the Solar System\"", "2024 simulation · IPGP, Jan 2025", PAL.good, smoothstep(3.3, 3.9, s));
+      tag("DISPUTED", ax, ay + ch + 45, PAL.ochre, 24, smoothstep(4.6, 5.1, s));
+      source("NASA, 17 Dec 2018 · IPGP, 23 Jan 2025", s, 0, 7.2);
+    },
+  },
+  { // 5 hypothetical ringless planet
+    geo: (s, f) => ({ cx: st.W / 2, cy: P() ? 900 : st.H * 0.56, R: (P() ? 290 : 280) * (1 + 0.04 * f), ringK: 0 }),
+    draw: (s, f, geo) => {
+      g.save(); g.setLineDash([12, 16]); g.lineDashOffset = -s * 16; g.lineWidth = 1.6;
+      g.strokeStyle = withAlpha(PAL.ring, 0.45 * ease(s, 0.3, 1.2));
+      for (const km of [74658, 136780]) { const r = (km / 60268) * geo.R; g.beginPath(); g.ellipse(geo.cx, geo.cy, r, r * TILT, 0, 0, TAU); g.stroke(); }
+      g.restore();
+      const al = ease(s, 0, 0.6);
+      g.fillStyle = withAlpha(PAL.warn, 0.14 * al); g.fillRect(0, 0, st.W, st.safe.top + 220);
+      text("HYPOTHETICAL", st.W / 2, st.safe.top + 90, P() ? 110 : 100, { weight: 300, letterSpacing: 10, role: "title", alpha: al, color: PAL.warn });
+      text("a ringless Saturn has never been observed", st.W / 2, st.safe.top + 190, P() ? 30 : 28, { alpha: al, letterSpacing: 1.2 });
+      source("Dashed outline marks where the rings are today", s, 0, 3);
+    },
+  },
+];
 
-  // 3 · pool fill against a 30-minute clock.
-  function s3(t, p) {
-    const W = st.W, H = st.H, port = P(), cx = W / 2;
-    const fill = ease(t, 0.5, 4.2);
-    const px = cx, py = port ? H * 0.45 : H * 0.62, pw = port ? 760 : 900, ph = port ? 360 : 300;
-    // small Saturn dripping onto the pool
-    const sx = port ? W * 0.5 : W * 0.22, sy = port ? H * 0.2 : H * 0.28;
-    saturn(sx, sy, port ? 74 : 70, 0.34);
-    for (let i = 0; i < 18; i++) {
-      const u = (t * 0.7 + i / 18) % 1, x = sx + sin(i * 2.1) * 60 * (1 - u) + (px - sx) * Easing.easeInCubic(u), y =lerp(sy + 70, py - 20, Easing.easeInCubic(u));
-      g.globalAlpha = smoothstep(0, 0.1, u) * (1 - smoothstep(0.9, 1, u)); disc(x, y, 7, PAL.ice);
-    }
-    g.globalAlpha = 1;
-    g.fillStyle = withAlpha("#FFFFFF", 0.1); g.beginPath(); g.roundRect(px - pw / 2, py - ph / 2, pw, ph, 28); g.fill();
-    g.save(); g.beginPath(); g.roundRect(px - pw / 2 + 12, py - ph / 2 + 12, pw - 24, ph - 24, 20); g.clip();
-    const wy = py + ph / 2 - 12 - (ph - 24) * fill;
-    g.fillStyle = withAlpha(PAL.earth, 0.85); g.fillRect(px - pw, wy, pw * 2, ph);
-    g.beginPath(); for (let x = -pw / 2; x <= pw / 2; x += 12) { const y = wy + 6 * sin(x * 0.03 + t * 3); x === -pw / 2 ? g.moveTo(px + x, y) : g.lineTo(px + x, y); }
-    g.strokeStyle = PAL.ice; g.lineWidth = 4; g.stroke(); g.restore();
-    const mins = 30 * fill, mm = Math.floor(mins), ss = Math.floor((mins - mm) * 60);
-    text(String(mm).padStart(2, "0") + ":" + String(ss).padStart(2, "0"), px, py - ph / 2 - (port ? 70 : 60), port ? 120 : 100, { color: PAL.planet, role: "number" });
-    text("minutes", px, py - ph / 2 - (port ? 8 : 6), 28, { weight: 600, color: PAL.dim });
-    text("1 Olympic-sized swimming pool", px, py + ph / 2 + (port ? 60 : 50), port ? 40 : 36, { maxWidth: st.safe.w, alpha: smoothstep(0.5, 1.1, t) });
-    chip("RESEARCHERS' ESTIMATE", px, py + ph / 2 + (port ? 130 : 110), PAL.warn, 28, smoothstep(1.2, 1.8, t));
-    source("NASA, 17 Dec 2018", t, 0, 4.8);
-  }
-
-  // 4 · rings thin while two model cards sit side by side as competing claims.
-  function card(x, y, w, h, big, mid, small, color, a) {
-    g.save(); g.globalAlpha = a;
-    g.fillStyle = withAlpha(color, 0.18); g.strokeStyle = color; g.lineWidth = 4;
-    g.beginPath(); g.roundRect(x - w / 2, y - h / 2, w, h, 26); g.fill(); g.stroke(); g.restore();
-    text(big, x, y - h * 0.22, h * 0.26, { color, alpha: a, maxWidth: w - 40, role: "number" });
-    text(mid, x, y + h * 0.1, h * 0.12, { weight: 700, alpha: a, maxWidth: w - 40 });
-    text(small, x, y + h * 0.32, h * 0.085, { weight: 600, color: PAL.dim, alpha: a, maxWidth: w - 40 });
-  }
-  function s4(t, p) {
-    const W = st.W, H = st.H, port = P();
-    const thin = lerp(1, 0.18, ease(t, 0.5, 6.5));
-    const sx = port ? W / 2 : W * 0.24, sy = port ? H * 0.2 : H * 0.5, R = port ? 105 : 160;
-    saturn(sx, sy, R, 0.34, { ringK: thin });
-    const cw = port ? W - 2 * st.safe.x : 520, ch = port ? 250 : 270;
-    const ax = port ? W / 2 : W * 0.66, ay = port ? H * 0.43 : H * 0.34, by = port ? H * 0.43 + ch + 70 : H * 0.34 + ch + 50;
-    card(ax, ay, cw, ch, "< 100 million years", "ring rain + inflow Cassini measured", "model · NASA, Dec 2018", PAL.warn, smoothstep(0.9, 1.5, t));
-    card(ax, by, cw, ch, "~4.5 billion years", "\"could be as old as the Solar System\"", "2024 simulation · IPGP, Jan 2025", PAL.good, smoothstep(3.3, 3.9, t));
-    chip("DISPUTED", ax, (ay + by) / 2, PAL.planet, 30, smoothstep(4.6, 5.1, t));
-    source("NASA, 17 Dec 2018 · IPGP, 23 Jan 2025", t, 0, 7.2);
-  }
-
-  // 5 · the planet alone; hypothetical status owns the top of the frame.
-  function s5(t, p) {
-    const W = st.W, H = st.H, port = P(), cx = W / 2, cy = port ? H * 0.46 : H * 0.55, R = port ? 260 : 270;
-    planetBody(cx, cy, R);
-    glow(cx, cy, R * 2.4, PAL.planet, 0.1);
-    g.save(); g.setLineDash([14, 18]); g.lineDashOffset = -t * 20;
-    for (const [a, b] of [RINGS[1], RINGS[2]]) { g.strokeStyle = withAlpha(PAL.ring, 0.3 * smoothstep(0.3, 1.2, t)); g.lineWidth = 3; g.beginPath(); g.ellipse(cx, cy, (b / R0) * R, (b / R0) * R * sin(0.34), 0, 0, TAU); g.stroke(); }
-    g.restore();
-    const al = smoothstep(0, 0.6, t);
-    g.fillStyle = withAlpha(PAL.warn, 0.18 * al); g.fillRect(0, 0, W, st.safe.top + (port ? 250 : 190));
-    text("HYPOTHETICAL", cx, st.safe.top + (port ? 100 : 80), port ? 130 : 120, { color: PAL.warn, alpha: al, maxWidth: st.safe.w, role: "title" });
-    text("a ringless Saturn has never been observed", cx, st.safe.top + (port ? 210 : 170), port ? 36 : 32, { weight: 700, alpha: al, maxWidth: st.safe.w });
-    source("Dashed outline marks where the rings are today", t, 0, 3);
-  }
-
-  const shots = [s0, s1, s2, s3, s4, s5];
-  st.start((t) => {
-    const { index, localT, progress } = resolveScene(t, chapters);
-    g.save(); g.lineCap = "round"; g.lineJoin = "round";
-    backdrop(t);
-    if (index >= 4) st.useCamera({ zoom: 1 + 0.018 * localT, y: -6 * localT, t: localT }, () => shots[index](localT, progress)); else shots[index](localT, progress);
-    g.restore();
-  });
+st.start((t) => {
+  const id = chapters.findIndex((ch, i) => t < ch.end || i === chapters.length - 1);
+  const ch = chapters[id], s = t - ch.start, f = clamp(s / (ch.end - ch.start));
+  prepareAtlas();
+  uniforms.drift.value.set(0.05 + 0.012 * t, 0.004 * t);
+  const shot = shots[id], geo = shot.geo(s, f);
+  place(geo);
+  renderer.render(scene, camera);
+  g.drawImage(renderer.domElement, 0, 0);
+  shot.draw(s, f, geo);
+});
 </script>
 </body>
 </html>
