@@ -1,0 +1,623 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "motion",
+      "treatment": "kinetic type, strike-through, camera punch, over a dimmed real page of the opinion",
+      "objective": "State the holding on frame one: a sports bet is not a swap",
+      "d": {
+        "page": "p3",
+        "source": "Sixth Circuit opinion, KalshiEX LLC v. Schuler, Nos. 26-3196/5235, page 3"
+      },
+      "from": 0,
+      "to": 124,
+      "start_s": 0,
+      "end_s": 4.133333333333334
+    },
+    {
+      "id": "s2",
+      "kind": "motion",
+      "treatment": "layered page with depth copy, spotlight, narration-paced highlight, quote lifted out word by word",
+      "objective": "Show the opinion's own words about Kalshi's marketing",
+      "d": {
+        "page": "p8",
+        "crop": {
+          "x": 40,
+          "y": 613,
+          "w": 900,
+          "h": 440
+        },
+        "rects": [
+          {
+            "page": 8,
+            "x": 614,
+            "y": 807,
+            "w": 254,
+            "h": 18
+          },
+          {
+            "page": 8,
+            "x": 115,
+            "y": 841,
+            "w": 129,
+            "h": 18
+          }
+        ],
+        "quote": [
+          "the",
+          "first",
+          "nationwide",
+          "legal",
+          "sports",
+          "betting",
+          "platform,"
+        ],
+        "source": "Sixth Circuit opinion, KalshiEX LLC v. Schuler, Nos. 26-3196/5235, page 8"
+      },
+      "from": 124,
+      "to": 311,
+      "start_s": 4.133333333333334,
+      "end_s": 10.366666666666667
+    },
+    {
+      "id": "s3",
+      "kind": "motion",
+      "treatment": "graded photograph with parallax, date lockup, page rising over it",
+      "objective": "Place the holding in time and show its sentence",
+      "d": {
+        "page": "p3",
+        "crop": {
+          "x": 40,
+          "y": 725,
+          "w": 900,
+          "h": 440
+        },
+        "rects": [
+          {
+            "page": 3,
+            "x": 173,
+            "y": 936,
+            "w": 690,
+            "h": 17
+          }
+        ],
+        "source": "Sixth Circuit opinion, KalshiEX LLC v. Schuler, Nos. 26-3196/5235, page 3"
+      },
+      "from": 311,
+      "to": 544,
+      "start_s": 10.366666666666667,
+      "end_s": 18.133333333333333
+    },
+    {
+      "id": "s4",
+      "kind": "motion",
+      "treatment": "animated diagram, two chains, one lights and one takes a detour",
+      "objective": "Show the test and where the court says the contracts fall",
+      "d": {},
+      "from": 544,
+      "to": 791,
+      "start_s": 18.133333333333333,
+      "end_s": 26.366666666666667
+    },
+    {
+      "id": "s5",
+      "kind": "motion",
+      "treatment": "shape morph, box to circuit node, node split, footnote page rising",
+      "objective": "State the limits: posture, and the Third Circuit",
+      "d": {
+        "page": "p9",
+        "crop": {
+          "x": 100,
+          "y": 976,
+          "w": 720,
+          "h": 190
+        },
+        "rects": [
+          {
+            "page": 9,
+            "x": 172,
+            "y": 1036,
+            "w": 176,
+            "h": 11
+          }
+        ],
+        "source": "Sixth Circuit opinion, KalshiEX LLC v. Schuler, Nos. 26-3196/5235, page 9, footnote 3"
+      },
+      "from": 791,
+      "to": 1047,
+      "start_s": 26.366666666666667,
+      "end_s": 34.9
+    }
+  ],
+  "captions": [
+    {
+      "text": "A federal appeals court says",
+      "from": 0,
+      "to": 58,
+      "words": [
+        {
+          "text": "A",
+          "from": 0
+        },
+        {
+          "text": "federal",
+          "from": 12
+        },
+        {
+          "text": "appeals",
+          "from": 20
+        },
+        {
+          "text": "court",
+          "from": 31
+        },
+        {
+          "text": "says",
+          "from": 46
+        }
+      ]
+    },
+    {
+      "text": "a sports bet is not",
+      "from": 58,
+      "to": 107,
+      "words": [
+        {
+          "text": "a",
+          "from": 58
+        },
+        {
+          "text": "sports",
+          "from": 65
+        },
+        {
+          "text": "bet",
+          "from": 74
+        },
+        {
+          "text": "is",
+          "from": 85
+        },
+        {
+          "text": "not",
+          "from": 94
+        }
+      ]
+    },
+    {
+      "text": "a swap Kalshi",
+      "from": 107,
+      "to": 144,
+      "words": [
+        {
+          "text": "a",
+          "from": 107
+        },
+        {
+          "text": "swap",
+          "from": 116
+        },
+        {
+          "text": "Kalshi",
+          "from": 124
+        }
+      ]
+    },
+    {
+      "text": "had marketed itself as the",
+      "from": 157,
+      "to": 200,
+      "words": [
+        {
+          "text": "had",
+          "from": 157
+        },
+        {
+          "text": "marketed",
+          "from": 164
+        },
+        {
+          "text": "itself",
+          "from": 175
+        },
+        {
+          "text": "as",
+          "from": 187
+        },
+        {
+          "text": "the",
+          "from": 196
+        }
+      ]
+    },
+    {
+      "text": "first nationwide legal sports betting",
+      "from": 200,
+      "to": 274,
+      "words": [
+        {
+          "text": "first",
+          "from": 200
+        },
+        {
+          "text": "nationwide",
+          "from": 209
+        },
+        {
+          "text": "legal",
+          "from": 233
+        },
+        {
+          "text": "sports",
+          "from": 248
+        },
+        {
+          "text": "betting",
+          "from": 262
+        }
+      ]
+    },
+    {
+      "text": "platform",
+      "from": 274,
+      "to": 293,
+      "words": [
+        {
+          "text": "platform",
+          "from": 274
+        }
+      ]
+    },
+    {
+      "text": "On the twenty-fifth",
+      "from": 311,
+      "to": 332,
+      "words": [
+        {
+          "text": "On",
+          "from": 311
+        },
+        {
+          "text": "the",
+          "from": 316
+        },
+        {
+          "text": "twenty-fifth",
+          "from": 319
+        }
+      ]
+    },
+    {
+      "text": "of September 2026",
+      "from": 351,
+      "to": 379,
+      "words": [
+        {
+          "text": "of",
+          "from": 351
+        },
+        {
+          "text": "September",
+          "from": 351
+        },
+        {
+          "text": "2026",
+          "from": 357
+        }
+      ]
+    },
+    {
+      "text": "the Sixth Circuit held that",
+      "from": 394,
+      "to": 428,
+      "words": [
+        {
+          "text": "the",
+          "from": 394
+        },
+        {
+          "text": "Sixth",
+          "from": 394
+        },
+        {
+          "text": "Circuit",
+          "from": 401
+        },
+        {
+          "text": "held",
+          "from": 411
+        },
+        {
+          "text": "that",
+          "from": 422
+        }
+      ]
+    },
+    {
+      "text": "Kalshi has not shown its",
+      "from": 428,
+      "to": 475,
+      "words": [
+        {
+          "text": "Kalshi",
+          "from": 428
+        },
+        {
+          "text": "has",
+          "from": 440
+        },
+        {
+          "text": "not",
+          "from": 448
+        },
+        {
+          "text": "shown",
+          "from": 458
+        },
+        {
+          "text": "its",
+          "from": 469
+        }
+      ]
+    },
+    {
+      "text": "sports contracts are swaps",
+      "from": 475,
+      "to": 520,
+      "words": [
+        {
+          "text": "sports",
+          "from": 475
+        },
+        {
+          "text": "contracts",
+          "from": 483
+        },
+        {
+          "text": "are",
+          "from": 497
+        },
+        {
+          "text": "swaps",
+          "from": 509
+        }
+      ]
+    },
+    {
+      "text": "A swap needs an event",
+      "from": 544,
+      "to": 578,
+      "words": [
+        {
+          "text": "A",
+          "from": 544
+        },
+        {
+          "text": "swap",
+          "from": 548
+        },
+        {
+          "text": "needs",
+          "from": 555
+        },
+        {
+          "text": "an",
+          "from": 565
+        },
+        {
+          "text": "event",
+          "from": 571
+        }
+      ]
+    },
+    {
+      "text": "intrinsically tied to a financial",
+      "from": 578,
+      "to": 640,
+      "words": [
+        {
+          "text": "intrinsically",
+          "from": 578
+        },
+        {
+          "text": "tied",
+          "from": 598
+        },
+        {
+          "text": "to",
+          "from": 618
+        },
+        {
+          "text": "a",
+          "from": 627
+        },
+        {
+          "text": "financial",
+          "from": 629
+        }
+      ]
+    },
+    {
+      "text": "consequence",
+      "from": 640,
+      "to": 662,
+      "words": [
+        {
+          "text": "consequence",
+          "from": 640
+        }
+      ]
+    },
+    {
+      "text": "The court says sports contracts",
+      "from": 683,
+      "to": 724,
+      "words": [
+        {
+          "text": "The",
+          "from": 683
+        },
+        {
+          "text": "court",
+          "from": 686
+        },
+        {
+          "text": "says",
+          "from": 691
+        },
+        {
+          "text": "sports",
+          "from": 700
+        },
+        {
+          "text": "contracts",
+          "from": 708
+        }
+      ]
+    },
+    {
+      "text": "have only downstream economic ones",
+      "from": 724,
+      "to": 791,
+      "words": [
+        {
+          "text": "have",
+          "from": 724
+        },
+        {
+          "text": "only",
+          "from": 734
+        },
+        {
+          "text": "downstream",
+          "from": 743
+        },
+        {
+          "text": "economic",
+          "from": 758
+        },
+        {
+          "text": "ones",
+          "from": 776
+        }
+      ]
+    },
+    {
+      "text": "It is a ruling on",
+      "from": 791,
+      "to": 836,
+      "words": [
+        {
+          "text": "It",
+          "from": 791
+        },
+        {
+          "text": "is",
+          "from": 815
+        },
+        {
+          "text": "a",
+          "from": 818
+        },
+        {
+          "text": "ruling",
+          "from": 822
+        },
+        {
+          "text": "on",
+          "from": 829
+        }
+      ]
+    },
+    {
+      "text": "preliminary injunctions",
+      "from": 836,
+      "to": 875,
+      "words": [
+        {
+          "text": "preliminary",
+          "from": 836
+        },
+        {
+          "text": "injunctions",
+          "from": 848
+        }
+      ]
+    },
+    {
+      "text": "not a final judgment",
+      "from": 886,
+      "to": 915,
+      "words": [
+        {
+          "text": "not",
+          "from": 886
+        },
+        {
+          "text": "a",
+          "from": 889
+        },
+        {
+          "text": "final",
+          "from": 892
+        },
+        {
+          "text": "judgment",
+          "from": 901
+        }
+      ]
+    },
+    {
+      "text": "A footnote says the Third",
+      "from": 937,
+      "to": 970,
+      "words": [
+        {
+          "text": "A",
+          "from": 937
+        },
+        {
+          "text": "footnote",
+          "from": 937
+        },
+        {
+          "text": "says",
+          "from": 944
+        },
+        {
+          "text": "the",
+          "from": 956
+        },
+        {
+          "text": "Third",
+          "from": 962
+        }
+      ]
+    },
+    {
+      "text": "Circuit ruled for Kalshi",
+      "from": 970,
+      "to": 1010,
+      "words": [
+        {
+          "text": "Circuit",
+          "from": 970
+        },
+        {
+          "text": "ruled",
+          "from": 981
+        },
+        {
+          "text": "for",
+          "from": 991
+        },
+        {
+          "text": "Kalshi",
+          "from": 1003
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 1047,
+  "duration_s": 34.9
+}
