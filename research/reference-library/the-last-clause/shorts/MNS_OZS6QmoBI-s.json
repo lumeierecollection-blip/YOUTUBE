@@ -1,0 +1,41 @@
+{
+ "id": "MNS_OZS6QmoBI-s",
+ "channel": "the-last-clause",
+ "format": "shorts",
+ "source": {
+  "url": "https://www.youtube.com/watch?v=OZS6QmoBI-s",
+  "title": "Your favourite movies are CIA Propaganda",
+  "channel": "moon-real",
+  "views_at_fetch": null,
+  "upload_date": null
+ },
+ "analysed_clip_s": 56.8,
+ "analysed_scope": "full video",
+ "full_duration_s": 56,
+ "pyscenedetect_avg_shot_s_whole_video": 2.15,
+ "resolution": "240x426",
+ "measured": {
+  "shots_rea_video": 25,
+  "shots_pyscenedetect_whole_frame": 26,
+  "avg_shot_s": 2.27,
+  "first_cut_s": null,
+  "voice_ratio": 0.65,
+  "music_present": false,
+  "sfx_candidates_per_min": 5.3,
+  "rms_dbfs": -20.7,
+  "peak_dbfs": 0.0,
+  "asr_words": 167,
+  "asr_wpm": 177,
+  "first_speech_s": 0.1
+ },
+ "visual_review": {
+  "status": "reviewed contact sheet (25 shots, 57 s)",
+  "observed": "Same caption system. Visuals are film and TV clips, news footage, a map, an agency crest and a book cover: footage tied to each spoken phrase. Heavy third-party clip use.",
+  "faceless": true,
+  "meme_or_comedy": false,
+  "rights_note": "reference only; our version must not reuse film clips"
+ },
+ "not_recorded": "rea-video production-method labels (AI video / 3D render / code render) are not stored: unverified pixel guesses.",
+ "tools": "rea-video decompose (no OCR, no VLM) + asr, PySceneDetect detect-content",
+ "evidence_location": "private, not in Git (media and frames stay on the analysis machine)"
+}

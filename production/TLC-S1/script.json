@@ -1,0 +1,129 @@
+{
+ "video_id": "TLC-S1",
+ "channel": "the-last-clause",
+ "format": "shorts",
+ "reference_id": "MNS (5 Moon Shorts), research/reference-library/the-last-clause/shorts/FORMULA.md",
+ "reference_role": "structure only: claim hook naming the target, escalating evidence chain, sting ending, no CTA, captions with one yellow keyword in the lower third, hard cuts every 2.1-3.6 s. No wording, footage or caption text is reused.",
+ "subject": "Bernard Madoff and the SEC's missed warnings (SEC OIG report OIG-509)",
+ "title_draft": "Madoff Was Reported Six Times",
+ "voice": {
+  "engine": "edge-tts (unofficial Microsoft endpoint, no key, disclosed)",
+  "name": "en-US-AndrewNeural",
+  "rate": "+20%"
+ },
+ "music": {
+  "chord": [
+   [
+    73.42,
+    1.0
+   ],
+   [
+    110.0,
+    0.6
+   ],
+   [
+    146.83,
+    0.45
+   ],
+   [
+    174.61,
+    0.25
+   ]
+  ],
+  "note": "original generated low D-minor drone, far under the voice"
+ },
+ "timing": {
+  "within_beat_gap_s": 0.1,
+  "between_beat_gap_s": 0.18,
+  "tail_s": 0.7,
+  "max_total_s": 35.0
+ },
+ "architecture": {
+  "hook_type": "authority-verdict claim naming the target (Moon sub-type: verdict quoted from an authority); not a question",
+  "beat_functions_in_order": [
+   "hook",
+   "evidence",
+   "escalation",
+   "turn",
+   "payoff",
+   "sting"
+  ],
+  "ending_pattern": "sting: the target's own ironic words from the record; no recap, no CTA",
+  "evidence_presentation": "report pages on screen with the spoken line highlighted as it is said; number pops for counts"
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "function": "hook",
+   "sentences": [
+    "Bernie Madoff's Ponzi scheme was reported to the SEC six times before he confessed."
+   ],
+   "facts": [
+    "F1"
+   ]
+  },
+  {
+   "id": "b2",
+   "function": "evidence",
+   "sentences": [
+    "The regulator's own inspector general counted six substantive complaints between 1992 and 2008.",
+    "One was titled, The World's Largest Hedge Fund Is a Fraud."
+   ],
+   "facts": [
+    "F2",
+    "F3"
+   ]
+  },
+  {
+   "id": "b3",
+   "function": "escalation",
+   "sentences": [
+    "It listed about thirty red flags.",
+    "Asked how his returns stayed so steady, Madoff said some people feel the market.",
+    "They accepted it."
+   ],
+   "facts": [
+    "F4",
+    "F5",
+    "F6"
+   ]
+  },
+  {
+   "id": "b4",
+   "function": "turn",
+   "sentences": [
+    "Then he gave them his account number at the clearing house.",
+    "Madoff later told the watchdog, I thought it was the end game.",
+    "No one ever called."
+   ],
+   "facts": [
+    "F7",
+    "F8",
+    "F9"
+   ]
+  },
+  {
+   "id": "b5",
+   "function": "payoff",
+   "sentences": [
+    "He confessed years later and was sentenced to 150 years."
+   ],
+   "facts": [
+    "F11",
+    "F12"
+   ]
+  },
+  {
+   "id": "b6",
+   "function": "sting",
+   "sentences": [
+    "He said he was astonished."
+   ],
+   "facts": [
+    "F10"
+   ]
+  }
+ ],
+ "revision": 1,
+ "r1_note": "Review r0: more visual variety without repeating the mugshot more than twice (DOJ sentencing release page added as a new cleared source), tilt-in and punch-in motion, number pop moved off the report title, thumbnail."
+}

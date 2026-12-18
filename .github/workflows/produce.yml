@@ -1,0 +1,125 @@
+name: produce
+
+# One build route for every channel and format. Trigger: commit production/builds/<ID>.json
+#   {"id": "<ID>", "page": "stills" | "pitch" | "geo", "format": "shorts" | "long"}
+# Reads production/<ID>/{script.json, plan-events.json, assets.json?, shots.js | pitch-spec.json | geo-spec.json}.
+# Steps (all existing tools): fetch cleared assets with provenance -> page data -> narrator (edge-tts, word timing, stems)
+#   -> OpenFilm render -> stem mix to -18 LUFS -> visual cleanliness (OpenCV, RapidOCR, blackdetect)
+#   -> technical gates (incl. freezedetect) -> PySceneDetect + measure.py -> contact sheet -> 1-day artifact.
+# Nothing is published. Media never enters Git.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [rebuild/reference-first, main]
+    paths: ["production/builds/*.json"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: produce-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          sparse-checkout: |
+            tools
+            production
+            qc
+            schemas
+            data/rival-lines
+      - name: Pick the build request changed in this push
+        id: req
+        run: |
+          f=$(git diff --name-only HEAD~1 HEAD -- 'production/builds/*.json' | head -1)
+          [ -n "$f" ] || { echo "no build request changed"; exit 1; }
+          id=$(jq -r .id "$f"); echo "id=$id" >> "$GITHUB_OUTPUT"
+          echo "page=$(jq -r .page "$f")" >> "$GITHUB_OUTPUT"
+          echo "format=$(jq -r '.format // "shorts"' "$f")" >> "$GITHUB_OUTPUT"
+          echo "dir=production/$id" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -q "edge-tts>=7" jsonschema numpy pillow pymupdf opencv-python-headless rapidocr onnxruntime "scenedetect[opencv-headless]"
+      - name: Assets with provenance
+        run: |
+          mkdir -p work/film/assets
+          D=${{ steps.req.outputs.dir }}
+          if [ -f "$D/assets.json" ]; then python tools/assets/fetch.py "$D/assets.json" work/film/assets; fi
+      - name: Page data
+        run: |
+          D=${{ steps.req.outputs.dir }}; P=${{ steps.req.outputs.page }}
+          case "$P" in
+            stills) cp "$D/shots.js" work/film/shots.js ;;
+            pitch)  pip install -q mplsoccer >/dev/null 2>&1 || true
+                    python tools/rl-fullframe/prep.py "$D/pitch-spec.json" work/film/pitch.js ;;
+            geo)    mkdir -p work/ne; base=https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson
+                    for n in ne_10m_admin_0_countries ne_10m_admin_1_states_provinces ne_10m_lakes ne_10m_rivers_lake_centerlines ne_10m_coastline; do curl -fsSL "$base/$n.geojson" -o "work/ne/$n.geojson"; done
+                    python tools/geo-page/prep.py "$D/geo-spec.json" work/ne work/film ;;
+            *) echo "unknown page $P"; exit 1 ;;
+          esac
+      - name: Narration, timing, stems, film.html
+        run: |
+          D=${{ steps.req.outputs.dir }}; P=${{ steps.req.outputs.page }}
+          case "$P" in stills) PG=tools/film-builder/stills.html ;; pitch) PG=tools/rl-fullframe/pitch.html ;; geo) PG=tools/geo-page/geo.html ;; esac
+          python tools/hp-assemble/assemble.py "$D/script.json" "$D/plan-events.json" work/film "$PG"
+      - name: Render with OpenFilm
+        working-directory: work/film
+        env: { OPENFILM_NO_BROWSER: "1" }
+        run: npx -y openfilm@0.5.7 film render 2>&1 | tee ../render.txt
+      - name: Stem mix (-18 LUFS, voice, music and SFX levelled separately)
+        run: |
+          mv work/film/film.mp4 work/film/film-raw.mp4
+          bash tools/audio-mix/mix_stems.sh work/film/film-raw.mp4 work/film/assets/stem_voice.wav work/film/assets/stem_music.wav work/film/assets/stem_sfx.wav work/mix
+          mv work/mix/film.mp4 work/film/film.mp4
+      - name: Visual cleanliness (OpenCV edges and bands, RapidOCR safe area, blackdetect)
+        run: python tools/visual-qc/visual_clean.py work/film/film.mp4 --report work/visual-clean.json > /dev/null || echo "VISUAL CHECK FAILED"
+      - name: Extra page checks
+        if: steps.req.outputs.page == 'pitch'
+        run: python tools/visual-qc/pitch_fill.py work/film/film.mp4 --report work/pitch-fill.json || echo "PITCH FILL FAILED"
+      - name: Technical gates (incl. freezedetect, loudness -18)
+        run: python qc/technical_gates.py work/film/film.mp4 --format ${{ steps.req.outputs.format }} --report work/gates.json > /dev/null || echo "GATES FAILED"
+      - name: Cuts and measurements (PySceneDetect + measure.py)
+        run: |
+          mkdir -p work/psd work/measure
+          scenedetect -q -i work/film/film.mp4 -o work/psd detect-content list-scenes || true
+          python tools/blueprint/words_to_asr.py work/film/words.json work/asr.json
+          python tools/blueprint/measure.py --id ${{ steps.req.outputs.id }} --format ${{ steps.req.outputs.format }} --asr work/asr.json $(ls work/psd/*.csv 2>/dev/null | head -1 | sed 's/^/--psd /') --out work/measure || true
+      - name: Contact sheet
+        run: ffmpeg -v error -y -i work/film/film.mp4 -vf "fps=1/2,scale=216:-2,tile=9x2" -frames:v 1 work/sheet.jpg
+      - name: "Thumbnail (blueprint 9x16 frame centred over a blurred copy, 1280x720)"
+        run: |
+          D=${{ steps.req.outputs.dir }}
+          if [ -f "$D/packaging.json" ]; then python tools/thumbnail/make_thumb.py "$D" work/film work/thumb.jpg || echo "THUMBNAIL FAILED"; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: build-${{ steps.req.outputs.id }}-${{ github.run_id }}
+          retention-days: 1
+          path: |
+            work/film/film.mp4
+            work/film/assemble-report.json
+            work/film/words.json
+            work/film/assets/voice.vtt
+            work/film/assets/provenance.json
+            work/mix/*.mp3
+            work/mix/levels.json
+            work/visual-clean.json
+            work/pitch-fill.json
+            work/gates.json
+            work/measure/*.json
+            work/psd/*.csv
+            work/sheet.jpg
+            work/thumb.jpg
+            work/render.txt

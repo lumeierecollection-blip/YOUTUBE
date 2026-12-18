@@ -1,0 +1,187 @@
+{
+ "evidence": {
+  "reference_id": "SPS_D-GnqVOWDc4",
+  "channel": "ai-tested",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=D-GnqVOWDc4",
+  "inspected": [
+   "Shot cuts from PySceneDetect detect-content over the whole clip",
+   "Frame contact sheets of the whole runtime (2.5 s sampling) for text style, overlays and holds",
+   "Integrated loudness from the rea audio pass (-16.7 LUFS)"
+  ],
+  "not_inspected": [
+   "Dissolves and in-shot colour changes (detector blind spot)",
+   "Music and sound effects were not listened to",
+   "Motion and zoom inside shots at sub-2.5 s resolution",
+   "Per-letter or per-word text animation timing (needs frame stepping)"
+  ],
+  "tools": [
+   "PySceneDetect detect-content"
+  ]
+ },
+ "detector": "PySceneDetect detect-content (default threshold)",
+ "duration_s": 92.91,
+ "cut_times_s": [
+  0.601,
+  1.235,
+  3.237,
+  4.972,
+  7.007,
+  7.941,
+  13.213,
+  20.52,
+  27.895,
+  30.397,
+  32.132,
+  33.133,
+  34.434,
+  35.402,
+  37.671,
+  39.206,
+  41.975,
+  43.577,
+  46.346,
+  47.18,
+  51.485,
+  54.454,
+  60.26,
+  61.995,
+  63.53,
+  65.599,
+  72.839,
+  74.808,
+  75.442,
+  84.785,
+  87.955,
+  90.557,
+  91.391
+ ],
+ "shot_length_s": {
+  "mean": 2.732,
+  "median": 1.986,
+  "p10": 0.834,
+  "p90": 6.81,
+  "min": 0.601,
+  "max": 9.343
+ },
+ "cuts_per_minute": 21.31,
+ "first_cut_s": 0.601,
+ "narration_visual_sync": {
+  "cut_near_speech_boundary_share": 0.273,
+  "tag": "observed"
+ },
+ "sections": [
+  {
+   "start_s": 0.0,
+   "end_s": 11.6,
+   "mean_shot_s": 1.89,
+   "label": "fast"
+  },
+  {
+   "start_s": 11.6,
+   "end_s": 23.2,
+   "mean_shot_s": 7.34,
+   "label": "slow"
+  },
+  {
+   "start_s": 23.2,
+   "end_s": 34.8,
+   "mean_shot_s": 1.5,
+   "label": "fast"
+  },
+  {
+   "start_s": 34.8,
+   "end_s": 46.5,
+   "mean_shot_s": 1.96,
+   "label": "fast"
+  },
+  {
+   "start_s": 46.5,
+   "end_s": 58.1,
+   "mean_shot_s": 4.36,
+   "label": "medium"
+  },
+  {
+   "start_s": 58.1,
+   "end_s": 69.7,
+   "mean_shot_s": 3.14,
+   "label": "medium"
+  },
+  {
+   "start_s": 69.7,
+   "end_s": 81.3,
+   "mean_shot_s": 3.98,
+   "label": "medium"
+  },
+  {
+   "start_s": 81.3,
+   "end_s": 92.9,
+   "mean_shot_s": 2.03,
+   "label": "medium"
+  }
+ ],
+ "audio": {
+  "voice_ratio": 0.896,
+  "music_present": false,
+  "music_notes": {
+   "value": "Not detected by the rea heuristic. Not confirmed by listening. Music presence is NOT MEASURED.",
+   "tag": "inferred"
+  },
+  "loudness_lufs": -16.7,
+  "mix": {
+   "value": "Voice-over with 7 candidate SFX files from the rea pass. Not confirmed by listening, so SFX presence is unconfirmed. 7 rea SFX candidate files. Not confirmed by listening.",
+   "tag": "inferred"
+  }
+ },
+ "holds": [
+  {
+   "start_s": 7.94,
+   "end_s": 13.21,
+   "reason": "No cut detected for 5.3 s. Frames show: Research-lab title card 'Project Sid: Many-agent simulations toward AI civilization' on dark teal, then an isometric scene card; serif text 'New species begin... to think for itself' fading in.",
+   "tag": "observed"
+  },
+  {
+   "start_s": 13.21,
+   "end_s": 20.52,
+   "reason": "No cut detected for 7.3 s. Frames show: A language-model logo above three Minecraft skins joined by lines on a pale background.",
+   "tag": "observed"
+  },
+  {
+   "start_s": 20.52,
+   "end_s": 27.89,
+   "reason": "No cut detected for 7.4 s. Frames show: Dark teal panel with a JSON-style character description. Faded then sharp, a curved arrow pointing to the phrase 'Short, one paragraph description'.",
+   "tag": "observed"
+  },
+  {
+   "start_s": 54.45,
+   "end_s": 60.26,
+   "reason": "No cut detected for 5.8 s. Frames show: Pale chart 'With Social Awareness': agent roles over time as horizontal bars, then serif text 'based on what they think society needed'.",
+   "tag": "observed"
+  },
+  {
+   "start_s": 65.6,
+   "end_s": 72.84,
+   "reason": "No cut detected for 7.2 s. Frames show: Blocky agent painting at an easel in front of a barn landscape, an onlooker on the right.",
+   "tag": "observed"
+  },
+  {
+   "start_s": 75.44,
+   "end_s": 84.78,
+   "reason": "No cut detected for 9.3 s. Frames show: Chart pair, 'With social awareness' then 'Without social awareness' in red text, the second chart visibly noisier. Final frame shows both stacked.",
+   "tag": "observed"
+  }
+ ],
+ "transitions": {
+  "dominant": "hard cut",
+  "notes": "The detector finds hard cuts only. Fades and dissolves were not detected and were not confirmed by frames, so the share of hard cuts is not measured.",
+  "tag": "inferred"
+ },
+ "text_animation": {
+  "value": "Small white sans caption (Poppins-like) centred at about 80% of frame height, 3-6 words. A serif display text layer fades in for thesis words and a red handwritten-style underline marks a label.",
+  "tag": "observed"
+ },
+ "motion_graphics": {
+  "value": "Prompt panels move from faded to sharp and carry a curved arrow; text fades in progressively. Render shots have shader-style lighting. Camera moves not inspectable at 2.5 s sampling.",
+  "tag": "observed"
+ }
+}

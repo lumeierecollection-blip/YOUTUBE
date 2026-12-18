@@ -1,0 +1,21 @@
+{
+ "note": "Picture changes on spoken words, every 1.8-3.5 s (formula B). Number pops on the spoken figures.",
+ "events": [
+  {"name": "t0", "at_beat_start": "b1", "offset": 0.0},
+  {"name": "tripled", "beat": "b1", "word": "tripled", "sfx": "pop"},
+  {"name": "examples1", "beat": "b1", "word": "examples", "sfx": "whoosh"},
+  {"name": "paper", "at_beat_start": "b2", "offset": -0.05, "sfx": "whoosh"},
+  {"name": "instead", "beat": "b2", "word": "Instead", "sfx": "whoosh"},
+  {"name": "bare", "beat": "b2", "word": "bare", "sfx": "tick"},
+  {"name": "eight", "beat": "b2", "word": "eight", "sfx": "whoosh"},
+  {"name": "step", "beat": "b2", "word": "step", "sfx": "tick"},
+  {"name": "math", "at_beat_start": "b3", "offset": -0.05, "sfx": "whoosh"},
+  {"name": "p18", "beat": "b3", "word": "18", "sfx": "pop"},
+  {"name": "p57", "beat": "b3", "word": "57", "sfx": "pop"},
+  {"name": "beat", "at_beat_start": "b4", "offset": -0.05, "sfx": "whoosh"},
+  {"name": "small", "at_beat_start": "b5", "offset": -0.05, "sfx": "whoosh"},
+  {"name": "b100", "beat": "b5", "word": "100", "sfx": "pop"},
+  {"name": "concl", "at_beat_start": "b6", "offset": -0.05, "sfx": "whoosh"},
+  {"name": "emerges", "beat": "b6", "word": "emerges", "sfx": "ping"}
+ ]
+}

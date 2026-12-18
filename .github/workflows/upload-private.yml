@@ -1,0 +1,73 @@
+name: upload-private
+
+# Owner-authorised PRIVATE YouTube upload (2026-12-18). Never public.
+# Trigger: commit production/uploads/<name>.json = { run_id, artifact, video, meta, thumb, slot, expect_channel, category }.
+#   video = path of the mp4 inside the artifact; meta = repo path of packaging JSON (title, description, tags); thumb = repo path (optional).
+# The mp4 comes from a build run's artifact, so no media is ever committed to this public repo.
+# tools/youtube-upload/upload_private.mjs hard-codes privacy "private", refuses unless the token's channel title matches
+# expect_channel, verifies privacy after upload, and keeps the video id out of the log. The record goes to a 1-day artifact.
+
+on:
+  push:
+    branches: [rebuild/reference-first, main]
+    paths: ["production/uploads/*.json"]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency: { group: upload-private, cancel-in-progress: false }
+
+jobs:
+  up:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          sparse-checkout: |
+            tools/youtube-upload
+            production
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Pick the request file changed in this push
+        id: req
+        run: |
+          f=$(git diff --name-only HEAD~1 HEAD -- 'production/uploads/*.json' | head -1)
+          [ -n "$f" ] || { echo "no request file changed"; exit 1; }
+          echo "file=$f" >> "$GITHUB_OUTPUT"
+          echo "run_id=$(jq -r .run_id "$f")" >> "$GITHUB_OUTPUT"
+          echo "artifact=$(jq -r .artifact "$f")" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ steps.req.outputs.artifact }}
+          run-id: ${{ steps.req.outputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: art
+      - name: Upload private
+        env:
+          CH01_ID: ${{ secrets.CHANNEL_01_CLIENT_ID }}
+          CH01_SECRET: ${{ secrets.CHANNEL_01_CLIENT_SECRET }}
+          CH01_TOKEN: ${{ secrets.CHANNEL_01_REFRESH_TOKEN }}
+          CH02_ID: ${{ secrets.CHANNEL_02_CLIENT_ID }}
+          CH02_SECRET: ${{ secrets.CHANNEL_02_CLIENT_SECRET }}
+          CH02_TOKEN: ${{ secrets.CHANNEL_02_REFRESH_TOKEN }}
+          CH03_ID: ${{ secrets.CHANNEL_03_CLIENT_ID }}
+          CH03_SECRET: ${{ secrets.CHANNEL_03_CLIENT_SECRET }}
+          CH03_TOKEN: ${{ secrets.CHANNEL_03_REFRESH_TOKEN }}
+          CH04_ID: ${{ secrets.CHANNEL_04_CLIENT_ID }}
+          CH04_SECRET: ${{ secrets.CHANNEL_04_CLIENT_SECRET }}
+          CH04_TOKEN: ${{ secrets.CHANNEL_04_REFRESH_TOKEN }}
+        run: |
+          R="${{ steps.req.outputs.file }}"
+          S=$(jq -r .slot "$R"); S=$(printf '%02d' "$S")
+          mkdir -p up
+          cp "art/$(jq -r .video "$R")" up/episode.mp4
+          jq '{title, description, tags}' "$(jq -r .meta "$R")" > up/episode-meta.json
+          TH=$(jq -r '.thumb // empty' "$R"); [ "$TH" = "artifact" ] && TH=art/thumb.jpg
+          v=CH${S}_ID; export CH_CLIENT_ID=${!v}; v=CH${S}_SECRET; export CH_CLIENT_SECRET=${!v}; v=CH${S}_TOKEN; export CH_REFRESH_TOKEN=${!v}
+          node tools/youtube-upload/upload_private.mjs up "$S" "$(jq -r .expect_channel "$R")" "$(jq -r '.category // "27"' "$R")" "$TH"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: upload-record, path: up/upload-record.json, retention-days: 1, if-no-files-found: ignore }

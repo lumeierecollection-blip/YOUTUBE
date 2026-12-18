@@ -1,0 +1,29 @@
+{
+ "video_id": "HP-S2",
+ "reference_id": "hidden-past Shorts formula (FORMULA.md); HP-S1 findings carried forward",
+ "revision": 1,
+ "weighted_score": 80.4,
+ "verdict": "revise",
+ "reviewer_verdict_claimed": "revise",
+ "reasons": [
+  "reviewer not independent of the producer (same agent)",
+  "no human audio approval",
+  "score 80.4 below 85"
+ ],
+ "corrections_by_route": {
+  "asset_sourcing": [
+   {
+    "severity": "minor",
+    "new_t_s": 14.0,
+    "correction": "add the treaty text page (Avalon Project) as a cleared still in the 1846 beat"
+   }
+  ],
+  "audio": [
+   {
+    "severity": "major",
+    "new_t_s": null,
+    "correction": "owner listening review of the mix required"
+   }
+  ]
+ }
+}

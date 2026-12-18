@@ -1,0 +1,114 @@
+{
+ "evidence": {
+  "reference_id": "AIS_tS1vbbKy-nE",
+  "channel": "theAIsearch",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/shorts/tS1vbbKy-nE",
+  "inspected": [
+   "ASR transcript lines 0-59.7 s (sensevoice-small-int8 (sherpa-onnx))",
+   "contact sheet at 2 s cadence, 240p (viewed 2026-12-18)"
+  ],
+  "not_inspected": [
+   "frames between samples",
+   "audio by ear",
+   "small caption text"
+  ],
+  "tools": [
+   "sensevoice-small-int8 (sherpa-onnx)"
+  ]
+ },
+ "measured": {
+  "duration_s": 59.72,
+  "words": 70,
+  "words_per_minute": 104.5,
+  "sentences": 5,
+  "sentence_len_words": {
+   "mean": 14.0,
+   "median": 17,
+   "p90": 24.4,
+   "max": 26
+  },
+  "first_speech_s": 0.42,
+  "questions": 0,
+  "question_times_s": [],
+  "numbers_spoken": 0,
+  "quotes_marked": 0,
+  "pause_gaps_over_0_6s": 3,
+  "words_in_first_30s": 28,
+  "hook_text_first_sentence": "Is a complete game changer instead of me just talking, let me show you a few of their demo videos on this.",
+  "asr_line_len_s": {
+   "mean": 4.46,
+   "max": 13.65
+  },
+  "sentence_stats_reliable": false
+ },
+ "formula": {
+  "hook_type": {
+   "value": "verdict claim: a complete game changer, then let me show you",
+   "tag": "observed"
+  },
+  "opening_structure": {
+   "value": "claim, paper title page, demo videos",
+   "tag": "observed"
+  },
+  "reveal_order": [
+   {
+    "value": "verdict",
+    "tag": "observed"
+   },
+   {
+    "value": "paper/project page",
+    "tag": "observed"
+   },
+   {
+    "value": "sequence of demo outputs",
+    "tag": "observed"
+   }
+  ],
+  "evidence_presentation": {
+   "value": "paper title page and project-page demo videos playing in a window",
+   "tag": "observed"
+  },
+  "transition_devices": [
+   {
+    "value": "cuts between demo clips; narration stops and demo audio carries",
+    "tag": "observed"
+   }
+  ],
+  "tension_pattern": {
+   "value": "show, do not tell",
+   "tag": "inferred",
+   "reason": "only 70 words spoken"
+  },
+  "ending": {
+   "value": "ends on a demo clip",
+   "tag": "observed"
+  },
+  "cta_integration": {
+   "value": "none observed",
+   "tag": "observed"
+  },
+  "narration_voice": {
+   "value": "short intro then demo audio, about 105 wpm overall",
+   "tag": "observed"
+  }
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "start_s": 0,
+   "end_s": 6.8,
+   "function": "hook",
+   "summary": "verdict and promise to show demos",
+   "tag": "observed"
+  },
+  {
+   "id": "b2",
+   "start_s": 6.8,
+   "end_s": 60,
+   "function": "evidence",
+   "summary": "demo outputs from the project page",
+   "tag": "observed"
+  }
+ ]
+}

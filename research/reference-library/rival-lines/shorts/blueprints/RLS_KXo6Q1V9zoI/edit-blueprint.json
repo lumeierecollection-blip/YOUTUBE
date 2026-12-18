@@ -1,0 +1,127 @@
+{
+ "evidence": {
+  "reference_id": "RLS_KXo6Q1V9zoI",
+  "channel": "rival-lines",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=KXo6Q1V9zoI",
+  "inspected": [
+   "Hard cuts from PySceneDetect detect-content over the whole clip",
+   "Frame contact sheet: 2 s cadence 220 px sheet plus one mid-shot frame per detected shot (7 frames, 200 px), for holds, text style, overlays and motion",
+   "Integrated loudness from ffmpeg ebur128 (-21.8 LUFS)"
+  ],
+  "not_inspected": [
+   "Dissolves, wipes and in-shot changes (detector blind spot) unless a frame showed them.",
+   "Music and sound effects were not listened to.",
+   "Motion and zoom inside shots at sub-2 s resolution.",
+   "Per-word text animation timing (needs frame stepping)."
+  ],
+  "tools": [
+   "PySceneDetect detect-content",
+   "ffmpeg ebur128",
+   "ffmpeg contact sheets"
+  ]
+ },
+ "detector": "PySceneDetect detect-content (default threshold)",
+ "duration_s": 42.03,
+ "cut_times_s": [
+  8.3,
+  9.867,
+  22.3,
+  24.9,
+  30.7,
+  34.867
+ ],
+ "shot_length_s": {
+  "mean": 6.005,
+  "median": 5.8,
+  "p10": 2.187,
+  "p90": 9.953,
+  "min": 1.567,
+  "max": 12.433
+ },
+ "cuts_per_minute": 8.56,
+ "first_cut_s": 8.3,
+ "narration_visual_sync": {
+  "cut_near_speech_boundary_share": 0.333,
+  "tag": "observed"
+ },
+ "sections": [
+  {
+   "start_s": 0.0,
+   "end_s": 10.0,
+   "mean_shot_s": 7.43,
+   "label": "slow"
+  },
+  {
+   "start_s": 20.0,
+   "end_s": 30.0,
+   "mean_shot_s": 4.2,
+   "label": "medium"
+  },
+  {
+   "start_s": 30.0,
+   "end_s": 40.0,
+   "mean_shot_s": 5.67,
+   "label": "slow"
+  }
+ ],
+ "audio": {
+  "voice_ratio": 0.904,
+  "music_present": false,
+  "music_notes": {
+   "value": "Music presence NOT MEASURED. Not confirmed by listening.",
+   "tag": "inferred"
+  },
+  "loudness_lufs": -21.8,
+  "mix": {
+   "value": "Archival interview audio, loud enough to be the main sound; the loudness of -21.8 LUFS is low for a Short. Music and sound effects NOT confirmed (audio not listened to). Inference: the audio is the original interview, not a narrator.",
+   "tag": "inferred"
+  }
+ },
+ "frame_reviewed_shots": {
+  "count": 8,
+  "shot_length_s": {
+   "mean": 5.268,
+   "median": 4.6,
+   "p10": 2.3,
+   "p90": 8.788,
+   "min": 1.6,
+   "max": 12.4
+  },
+  "cuts_per_minute": 9.99,
+  "note": "From the visual-timeline rows. Continuous map or board animation phases are counted as shots here. Use this, not the detector figures, when the detector note says it is invalid.",
+  "tag": "observed"
+ },
+ "shot_length_validity": {
+  "value": "detector figures are a lower bound on shot count",
+  "reason": "Frames show boundaries the detector missed (see transitions.notes).",
+  "tag": "observed"
+ },
+ "holds": [
+  {
+   "start_s": 9.9,
+   "end_s": 22.3,
+   "reason": "About 12.4 s on one tactics board with dots and arrows animating inside; no cut.",
+   "tag": "observed"
+  },
+  {
+   "start_s": 34.9,
+   "end_s": 42.14,
+   "reason": "About 7 s on the closing board.",
+   "tag": "observed"
+  }
+ ],
+ "transitions": {
+  "dominant": "hard cut, plus one blurred push-in",
+  "notes": "PySceneDetect found 6 cuts. Frames show two more boundaries it missed (about 5 s, board starts; and the board-to-split change) because the stage is dark, so the true shot count is at least 8, not 7. Counts are therefore a lower bound.",
+  "tag": "observed"
+ },
+ "text_animation": {
+  "value": "Karaoke-style caption: bold white all-caps sans-serif with dark outline, 2 to 4 words per cue, about 75% of frame height. No keyword colour. Handwritten-style small notes ('you're the best', 'come back') sit on the board, separate from the caption.",
+  "tag": "observed"
+ },
+ "motion_graphics": {
+  "value": "Tactics board (black textured pitch, white lines, blue and red dots, DM tag), arrows, ellipse highlight, crown graphic on a photo, blurred push-in on a photo. Split-screen layout: interview or photo on top, board below, for about 45% of the runtime.",
+  "tag": "observed"
+ }
+}

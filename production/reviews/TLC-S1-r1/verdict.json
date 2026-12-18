@@ -1,0 +1,36 @@
+{
+ "video_id": "TLC-S1",
+ "reference_id": "the-last-clause Shorts formula (MNS_1ZJTXRiWkgE, MNS_63Fo8CIi50c, MNS_EIXzsd8-0Yw, MNS_OZS6QmoBI-s, MNS_T3J9q-T03BA)",
+ "revision": 1,
+ "weighted_score": 79.2,
+ "verdict": "revise",
+ "reviewer_verdict_claimed": "revise",
+ "reasons": [
+  "reviewer not independent of the producer (same agent)",
+  "no human audio approval",
+  "score 79.2 below 85"
+ ],
+ "corrections_by_route": {
+  "asset_sourcing": [
+   {
+    "severity": "major",
+    "new_t_s": 8.0,
+    "correction": "add cleared non-document visuals for the target (DOJ/SEC press images, courthouse, public-domain photographs) and use the chronology table as a graphic"
+   }
+  ],
+  "assembly": [
+   {
+    "severity": "minor",
+    "new_t_s": 10.0,
+    "correction": "faster highlight punch-ins on the report pages"
+   }
+  ],
+  "audio": [
+   {
+    "severity": "major",
+    "new_t_s": null,
+    "correction": "owner listening review of the mix required"
+   }
+  ]
+ }
+}

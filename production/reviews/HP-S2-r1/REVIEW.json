@@ -1,0 +1,54 @@
+{
+ "video_id": "HP-S2",
+ "reference_id": "hidden-past Shorts formula (FORMULA.md); HP-S1 findings carried forward",
+ "format": "shorts",
+ "reviewer": "claude-session-review-pass (same agent as producer)",
+ "producer": "claude-session-production-pass",
+ "revision": 1,
+ "evidence_viewed": [
+  "contact sheet of build run 50245364920 (2 s cadence)",
+  "gates.json, visual-clean.json, measure/*.json",
+  "r0 review corrections"
+ ],
+ "reviewer_separation": "Not independent. The owner required one agent for the whole run, so the same session produced and reviewed this video. This review cannot accept the video, whatever the score.",
+ "audio_note": "Not listened to by a human. Audio is UNVERIFIED; score capped at 50 per owner rule.",
+ "scores": {
+  "script_structure": 84,
+  "hook": 80,
+  "storytelling": 82,
+  "visual_sequence": 80,
+  "clip_relevance": 88,
+  "editing_rhythm": 82,
+  "motion": 76,
+  "audio": 50,
+  "thumbnail": 78,
+  "overall_similarity": 80
+ },
+ "differences": [
+  {
+   "area": "visual_sequence",
+   "severity": "minor",
+   "reference_t_s": null,
+   "new_t_s": 14.0,
+   "reference": "Hidden Past uses period or evidence imagery to prove the claim",
+   "new": "all imagery is satellite and map data; no document or period image for the 1846 treaty beat",
+   "correction": "add the treaty text page (Avalon Project) as a cleared still in the 1846 beat",
+   "route_to": "asset_sourcing"
+  },
+  {
+   "area": "audio",
+   "severity": "major",
+   "reference_t_s": null,
+   "new_t_s": null,
+   "reference": "voice-led mix",
+   "new": "-18 LUFS by gate; no human has listened",
+   "correction": "owner listening review of the mix required",
+   "route_to": "audio"
+  }
+ ],
+ "critical_failures": [],
+ "technical_gates_passed": true,
+ "verdict": "revise",
+ "reviewer_independent": false,
+ "human_audio_approved": false
+}

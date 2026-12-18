@@ -1,0 +1,65 @@
+{
+ "SPS_Yx_gOlwET1c": {
+  "status": "reviewed contact sheet (18 shots, 48 s)",
+  "observed": "Vertical. Named lower-third labels on real interview footage of named people; one code-rendered quote card with a source name; archival and documentary b-roll; a presenter appears on camera in 3 shots. Word-group captions bottom-centre.",
+  "faceless": false,
+  "meme_or_comedy": false
+ },
+ "TMS_82m7YqosdgU": {
+  "status": "reviewed contact sheet (5 shots, 18 s)",
+  "observed": "Excerpt from a two-person talk: speakers alternate, big keyword caption, a fixed 'WATCH THE FULL TALK' caption throughout.",
+  "faceless": false,
+  "meme_or_comedy": false,
+  "fit": "weak: interview excerpt, no tool, demo or result"
+ },
+ "TMS_VQ2bV58QbH0": {
+  "status": "reviewed contact sheet (22 shots, 48 s)",
+  "observed": "Mostly an interview excerpt with one researcher on camera; insert cards with protein structure imagery and lab b-roll; word captions.",
+  "faceless": false,
+  "meme_or_comedy": false,
+  "fit": "partial: topic is a real research result, format is an interview cut"
+ },
+ "ARS_D1IvmRjOTr8": {
+  "status": "reviewed contact sheet (24 shots, 55 s)",
+  "observed": "Faceless voice-over. Fixed channel header at top, product and press footage in the middle band, one or two caption words per beat in the lower third, glitch transitions. Real product news (Meta and Ray-Ban glasses). Picture quality is soft and footage is third-party press material.",
+  "faceless": true,
+  "meme_or_comedy": false,
+  "fit": "best structural match so far; neon caption styling is not copied"
+ },
+ "MNS_EIXzsd8-0Yw": {
+  "status": "reviewed contact sheet (20 shots, 39 s)",
+  "observed": "Full-frame vertical. One short phrase per cut as kinetic captions with a yellow emphasis word. Mix of stock-style scenes, crowd and street footage, text cards and a closing black card. Opens on a question word.",
+  "faceless": true,
+  "meme_or_comedy": false
+ },
+ "MNS_OZS6QmoBI-s": {
+  "status": "reviewed contact sheet (25 shots, 57 s)",
+  "observed": "Same caption system. Visuals are film and TV clips, news footage, a map, an agency crest and a book cover: footage tied to each spoken phrase. Heavy third-party clip use.",
+  "faceless": true,
+  "meme_or_comedy": false,
+  "rights_note": "reference only; our version must not reuse film clips"
+ },
+ "RLS_KXo6Q1V9zoI": {
+  "status": "reviewed contact sheet (first round)",
+  "observed": "Presenter or interview picture over a tactics board; not match footage. Layout changes were found by PySceneDetect, some missed by rea-video.",
+  "faceless": false,
+  "meme_or_comedy": false
+ },
+ "MNL_0fC1uf1vYuA": {
+  "status": "reviewed 3 contact sheets (windows 0-240 s, 434-674 s, 868-1108 s of a 1108 s video; 388 s never inspected) and the transcript at 5 moments. PROVISIONAL: one video only.",
+  "observed": "Landscape. Faceless voice-over. Small channel mark top-right on every frame. Picture types seen: (1) short clips of the thing being named (slot-machine game, influencers, MMA cage fight, nightlife, trading screens, news clips, product launches); (2) public-domain historical paintings and engravings moved with slow pan/zoom, often with a small place-name label (ROMAN EMPIRE, OTTOMAN EMPIRE); (3) screenshots shown while their text is read aloud (a highlighted Reddit comment, a Wikipedia-style article page, a quote card with a named source); (4) code-rendered graphics: a recurring 'cycle of civilization' curve chart with stage ticks, dated timeline cards (1997 1998, 2004 2005 2006 2007), logo cards (Polymarket, Kalshi, Netflix), line and bar charts, maps; (5) fast collage flashes of many tiles at about 0.5 s per frame; (6) one talking-head interview and one named-person archive clip. No burned-in word-by-word captions were seen in the sampled frames; on-screen text is labels, dates, quotes and logos. Cold open: a 14 s black grid chart card while narration begins at 0.07 s with a list of symptoms, then each noun gets a matching clip within about a second.",
+  "pacing_observed": "Shots per 240 s window by rea-video: 64 (head), 80 (mid), 95 (tail), i.e. average shot length 3.75 s, 3.0 s, 2.5 s. PySceneDetect on the full file: 198 shots, 5.6 s average. The two detectors disagree; only the within-video trend (cutting speeds up towards the end) is shown by both windows and sheets.",
+  "narration_footage_link_observed": "Literal and near-simultaneous. 'celebrities and influencers' shows influencer clips; 'the gambling epidemic' shows slot-machine footage; 'a full blown cage fight' shows MMA footage; the Reddit comment is on screen while read; 'Polymarket and Kalshi' shows both logos at 924-928 s; 'ancient civilizations' shows painted Roman scenes with an empire label.",
+  "ending_observed": "Last 15 s of narration: ancient empires 'fell on their swords'; modern societies 'keep the symptoms medicated'; the narrator says they do not know which is better. The video closes on an open question, not a resolved moral. Final frames not inspected frame by frame.",
+  "rea_video_labels": "NOT TRUSTED. 'AI video 46%' appears on documentary footage, paintings and stock; 'Code render' appears on screenshots and archive photos. 'Pan/zoom' matched the painted stills I checked, but it describes camera motion, not how the image was made.",
+  "unverified": [
+   "rights status of every clip (many are film, TV, news and social posts: reference only, never reusable)",
+   "whether the painted images are public-domain scans or AI-generated",
+   "sound design and music: ASR and audio flags only, nothing listened to",
+   "title, thumbnail and description: not yet looked at",
+   "the other 388 s"
+  ],
+  "faceless": true,
+  "meme_or_comedy": false
+ }
+}

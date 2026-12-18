@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Script beat map",
+  "type": "object",
+  "required": ["evidence", "measured", "beats"],
+  "properties": {
+    "evidence": {"$ref": "common.schema.json#/$defs/evidence"},
+    "measured": {
+      "type": "object",
+      "required": ["duration_s", "words", "words_per_minute", "sentence_len_words", "first_speech_s"],
+      "properties": {
+        "duration_s": {"type": "number"},
+        "words": {"type": "integer"},
+        "words_per_minute": {"type": "number"},
+        "sentences": {"type": "integer"},
+        "sentence_len_words": {"type": "object", "required": ["mean", "median", "p90", "max"], "properties": {"mean": {"type": "number"}, "median": {"type": "number"}, "p90": {"type": "number"}, "max": {"type": "number"}}},
+        "first_speech_s": {"type": "number"},
+        "questions": {"type": "integer"},
+        "question_times_s": {"type": "array", "items": {"type": "number"}},
+        "numbers_spoken": {"type": "integer"},
+        "quotes_marked": {"type": "integer"},
+        "pause_gaps_over_0_6s": {"type": "integer"},
+        "words_in_first_30s": {"type": "integer"},
+        "hook_text_first_sentence": {"type": "string"}
+      }
+    },
+    "formula": {
+      "type": "object",
+      "description": "The reusable architecture, in terms a writer can follow on another subject.",
+      "properties": {
+        "hook_type": {"$ref": "common.schema.json#/$defs/tagged_text"},
+        "opening_structure": {"$ref": "common.schema.json#/$defs/tagged_text"},
+        "reveal_order": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/tagged_text"}},
+        "curiosity_gaps": {"type": "array", "items": {"type": "object", "required": ["opened_at_s", "tag"], "properties": {"opened_at_s": {"type": "number"}, "closed_at_s": {"type": ["number", "null"]}, "question": {"type": "string"}, "tag": {"$ref": "common.schema.json#/$defs/tag"}}}},
+        "evidence_presentation": {"$ref": "common.schema.json#/$defs/tagged_text"},
+        "transition_devices": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/tagged_text"}},
+        "tension_pattern": {"$ref": "common.schema.json#/$defs/tagged_text"},
+        "ending": {"$ref": "common.schema.json#/$defs/tagged_text"},
+        "cta_integration": {"$ref": "common.schema.json#/$defs/tagged_text"},
+        "narration_voice": {"$ref": "common.schema.json#/$defs/tagged_text"}
+      }
+    },
+    "beats": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "start_s", "end_s", "function", "tag"],
+        "properties": {
+          "id": {"type": "string"},
+          "start_s": {"type": "number"},
+          "end_s": {"type": "number"},
+          "function": {"enum": ["hook", "context", "claim", "evidence", "escalation", "reveal", "turn", "payoff", "resolution", "cta", "other"]},
+          "summary": {"type": "string", "description": "Own words, no copied script."},
+          "words": {"type": "integer"},
+          "sentence_count": {"type": "integer"},
+          "devices": {"type": "array", "items": {"type": "string"}},
+          "tag": {"$ref": "common.schema.json#/$defs/tag"}
+        }
+      }
+    },
+    "new_script_check": {
+      "type": "object",
+      "description": "Filled when a new script is compared against this map.",
+      "properties": {"beat_count_ref": {"type": "integer"}, "beat_count_new": {"type": "integer"}, "mean_sentence_len_ref": {"type": "number"}, "mean_sentence_len_new": {"type": "number"}, "first_speech_delta_s": {"type": "number"}, "hook_type_match": {"type": "boolean"}, "function_order_match": {"type": "boolean"}, "differences": {"type": "array", "items": {"type": "string"}}}
+    }
+  }
+}

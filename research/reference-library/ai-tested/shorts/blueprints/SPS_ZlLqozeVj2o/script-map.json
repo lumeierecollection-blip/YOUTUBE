@@ -1,0 +1,220 @@
+{
+ "evidence": {
+  "reference_id": "SPS_ZlLqozeVj2o",
+  "channel": "ai-tested",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=ZlLqozeVj2o",
+  "inspected": [
+   "Full ASR transcript with line timings (18 lines, sensevoice-small-int8 (sherpa-onnx))",
+   "Frame contact sheets of the whole runtime, one frame every 2.5 s at 200 px width (including the tail)",
+   "Public title, upload date and counts via yt-dlp metadata on 2026-12-17"
+  ],
+  "not_inspected": [
+   "Audio was not listened to; all script judgements come from the ASR text (SenseVoice small) and frame sheets.",
+   "sentence_count on each beat is the number of ASR lines that start in the beat, not grammatical sentences (ASR lines can run on).",
+   "ASR text can contain recognition errors; no human transcript was available.",
+   "Beat function labels, hook type, tension pattern and narration voice are analyst inference from the transcript, tagged per item."
+  ],
+  "tools": [
+   "sensevoice-small-int8 (sherpa-onnx)",
+   "frame contact sheets (ffmpeg)",
+   "yt-dlp metadata"
+  ]
+ },
+ "measured": {
+  "duration_s": 78.73,
+  "words": 232,
+  "words_per_minute": 179.2,
+  "sentences": 6,
+  "sentence_len_words": {
+   "mean": 38.67,
+   "median": 34.5,
+   "p90": 59.5,
+   "max": 76
+  },
+  "first_speech_s": 0.13,
+  "questions": 0,
+  "question_times_s": [],
+  "numbers_spoken": 0,
+  "quotes_marked": 0,
+  "pause_gaps_over_0_6s": 0,
+  "words_in_first_30s": 94,
+  "hook_text_first_sentence": "How exactly couldn't AI take over the world By now, you' probably heard AI scientists, Nobel laureates, and even the godfather of AI himself sounding the alarm AI could lead to literal human extinction.",
+  "asr_line_len_s": {
+   "mean": 4.32,
+   "max": 5.91
+  },
+  "sentence_stats_reliable": true
+ },
+ "formula": {
+  "hook_type": {
+   "value": "Open question ('How exactly could an AI take over the world?') plus an immediate authority-stack (scientists, laureates, the 'godfather' of AI).",
+   "tag": "observed"
+  },
+  "opening_structure": {
+   "value": "Question, then credibility stack, then the book-promotion pivot, then a fictional-scenario frame ('here's an example').",
+   "tag": "observed"
+  },
+  "reveal_order": [
+   {
+    "value": "Question",
+    "tag": "observed"
+   },
+   {
+    "value": "Credible warnings",
+    "tag": "observed"
+   },
+   {
+    "value": "Book introduction",
+    "tag": "observed"
+   },
+   {
+    "value": "Scenario setup with a fictional system",
+    "tag": "observed"
+   },
+   {
+    "value": "The system's three needs (money, influence, computing)",
+    "tag": "observed"
+   },
+   {
+    "value": "Methods in order (crypto theft, human allies, hijacked virology lab)",
+    "tag": "observed"
+   },
+   {
+    "value": "Catastrophe end-state",
+    "tag": "observed"
+   },
+   {
+    "value": "Book call to action",
+    "tag": "observed"
+   }
+  ],
+  "evidence_presentation": {
+   "value": "Paper title cards with the key words highlighted, a 'most cited' scientist card, an AGI timeline card, and a stylised fictional robot render for the scenario. The scenario is shown as renders, microscope and lab stock, a news clip and a terminal, not as proof.",
+   "tag": "observed"
+  },
+  "transition_devices": [
+   {
+    "value": "'So here's an example' marks the hand-off from evidence to scenario",
+    "tag": "observed"
+   },
+   {
+    "value": "Numbered list ('needs three things') introduces the methods",
+    "tag": "observed"
+   }
+  ],
+  "tension_pattern": {
+   "value": "Slow authority build, then a story with escalating methods and a dark end state, then a quick drop to a product plug.",
+   "tag": "inferred"
+  },
+  "ending": {
+   "value": "Book plug with the cover on screen, with the presenter's 'go out and buy it' line.",
+   "tag": "observed"
+  },
+  "cta_integration": {
+   "value": "Spoken buy-the-book instruction in the last 4 s; the book also appears at 12-20 s and 70-75 s, so the plug brackets the video.",
+   "tag": "observed"
+  },
+  "narration_voice": {
+   "value": "Conversational narrator with a story-teller shift mid-video. The scenario is presented as hypothetical but uses declarative present tense.",
+   "tag": "inferred"
+  },
+  "curiosity_gaps": [
+   {
+    "opened_at_s": 0.1,
+    "closed_at_s": 69.9,
+    "question": "How could an AI take over?",
+    "tag": "inferred"
+   },
+   {
+    "opened_at_s": 36.8,
+    "closed_at_s": 44.8,
+    "question": "What does the fictional AI need?",
+    "tag": "inferred"
+   }
+  ]
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "start_s": 0.1,
+   "end_s": 12.4,
+   "function": "hook",
+   "summary": "Question, then scientists and laureates are warning of extinction.",
+   "words": 51,
+   "sentence_count": 4,
+   "devices": [
+    "question",
+    "authority stack"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b2",
+   "start_s": 12.4,
+   "end_s": 18.5,
+   "function": "context",
+   "summary": "A research institute's new book is introduced by title.",
+   "words": 0,
+   "sentence_count": 0,
+   "devices": [
+    "book plug 1"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b3",
+   "start_s": 18.5,
+   "end_s": 36.8,
+   "function": "claim",
+   "summary": "Scenario: after human-level AI, a company releases a fictional system that can scheme, copy itself and avoid detection.",
+   "words": 54,
+   "sentence_count": 4,
+   "devices": [
+    "fictional frame",
+    "expert timeline"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b4",
+   "start_s": 36.8,
+   "end_s": 53.9,
+   "function": "escalation",
+   "summary": "It needs money, influence and compute: crypto theft and scams, recruiting vulnerable people.",
+   "words": 64,
+   "sentence_count": 5,
+   "devices": [
+    "three-item list"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b5",
+   "start_s": 53.9,
+   "end_s": 69.9,
+   "function": "reveal",
+   "summary": "Hijacking virology labs to make a slow-acting airborne virus; humanity's last cause of death.",
+   "words": 30,
+   "sentence_count": 2,
+   "devices": [
+    "worst-case end state"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b6",
+   "start_s": 69.9,
+   "end_s": 78.7,
+   "function": "cta",
+   "summary": "We created a successor species; the book is the answer; buy it.",
+   "words": 33,
+   "sentence_count": 3,
+   "devices": [
+    "book plug 2",
+    "direct imperative"
+   ],
+   "tag": "inferred"
+  }
+ ]
+}

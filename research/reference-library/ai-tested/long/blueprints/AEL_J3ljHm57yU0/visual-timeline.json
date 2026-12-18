@@ -1,0 +1,159 @@
+{
+ "evidence": {
+  "reference_id": "AEL_J3ljHm57yU0",
+  "channel": "ai-explained",
+  "format": "long",
+  "source_url": "https://www.youtube.com/watch?v=J3ljHm57yU0",
+  "inspected": [
+   "Viewed one contact sheet at one frame per 15.55 s covering 0-1477 s of 1493 s."
+  ],
+  "not_inspected": [
+   "Frames between the sampled frames were not seen, so shorter inserts may be missing.",
+   "Narration alignment is by ASR time against the sampled frame time stamp; it was not checked frame by frame.",
+   "Audio was not reviewed."
+  ],
+  "tools": [
+   "ffmpeg contact sheet (one frame every 15.6 s)"
+  ]
+ },
+ "coverage": {
+  "shots_total": 12,
+  "shots_inspected_by_frame": 12,
+  "share_of_runtime_inspected": 0.89,
+  "note": "Viewed one contact sheet at one frame per 15.55 s covering 0-1477 s of 1493 s. Rows group consecutive sampled frames that show the same kind of picture; they are not individual cuts."
+ },
+ "shots": [
+  {
+   "id": "r1",
+   "start_s": 0,
+   "end_s": 120,
+   "duration_s": 120,
+   "type": "screenshot",
+   "shows": "Social posts and highlighted text pages.",
+   "purpose": "Establish the source post.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r2",
+   "start_s": 120,
+   "end_s": 195,
+   "duration_s": 75,
+   "type": "screenshot",
+   "shows": "A post by a lab researcher with an embedded chart.",
+   "purpose": "Capability claim.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r3",
+   "start_s": 195,
+   "end_s": 513,
+   "duration_s": 318,
+   "type": "diagram",
+   "shows": "Scaling-axes figure with a yellow 'this one' arrow, sampled at about 202, 357, 466 s.",
+   "purpose": "Anchor the viewer on one figure while each axis is discussed.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r4",
+   "start_s": 513,
+   "end_s": 560,
+   "duration_s": 47,
+   "type": "talking_head",
+   "shows": "A seated speaker in a conference or interview clip.",
+   "purpose": "Only live footage; illustrates a quoted view.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r5",
+   "start_s": 560,
+   "end_s": 600,
+   "duration_s": 40,
+   "type": "screenshot",
+   "shows": "A statement page from a named researcher.",
+   "purpose": "Quote.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r6",
+   "start_s": 600,
+   "end_s": 740,
+   "duration_s": 140,
+   "type": "diagram",
+   "shows": "Scaling figure with arrow returns (about 606, 621, 715, 730 s) and a post with a purple bar chart (about 668-715 s).",
+   "purpose": "Monitorability chart and re-anchor.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r7",
+   "start_s": 746,
+   "end_s": 870,
+   "duration_s": 124,
+   "type": "document",
+   "shows": "Statement text, read aloud.",
+   "purpose": "Long quote hold.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r8",
+   "start_s": 900,
+   "end_s": 1040,
+   "duration_s": 140,
+   "type": "document",
+   "shows": "'We Must Pace the Frontier' article and a long article.",
+   "purpose": "Policy argument.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r9",
+   "start_s": 1088,
+   "end_s": 1275,
+   "duration_s": 187,
+   "type": "document",
+   "shows": "Report pages with case studies.",
+   "purpose": "Misuse evidence.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r10",
+   "start_s": 1290,
+   "end_s": 1340,
+   "duration_s": 50,
+   "type": "screenshot",
+   "shows": "Posts about a security researcher.",
+   "purpose": "Cyber context.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r11",
+   "start_s": 1352,
+   "end_s": 1385,
+   "duration_s": 33,
+   "type": "screenshot",
+   "shows": "News article about a mock attack and a 'treating biology as code' quote card.",
+   "purpose": "Biology stakes.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r12",
+   "start_s": 1430,
+   "end_s": 1477,
+   "duration_s": 47,
+   "type": "screenshot",
+   "shows": "News article on safety warnings, then the opening post again at about 1477 s.",
+   "purpose": "Bookend.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  }
+ ]
+}

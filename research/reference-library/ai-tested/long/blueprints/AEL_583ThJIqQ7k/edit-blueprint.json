@@ -1,0 +1,163 @@
+{
+ "evidence": {
+  "reference_id": "AEL_583ThJIqQ7k",
+  "channel": "ai-explained",
+  "format": "long",
+  "source_url": "https://www.youtube.com/watch?v=583ThJIqQ7k",
+  "inspected": [
+   "Lite hard-cut list (28 to 58 cuts per video) and one contact sheet, about 96 frames at one per 19.8 s."
+  ],
+  "not_inspected": [
+   "Audio: music, SFX and loudness were not listened to or measured.",
+   "True shot pacing: the lite detector sees hard cuts only, and this video changes picture mostly by page scroll, highlight sweep and zoom.",
+   "Transition types were judged from sampled frames, not frame by frame."
+  ],
+  "tools": [
+   "ffmpeg scene filter (lite pass)",
+   "tools/blueprint/measure.py",
+   "visual review of contact sheet"
+  ]
+ },
+ "detector": "ffmpeg scene>0.30 on 320 px frames (light pass; misses gradual changes and page scrolls)",
+ "duration_s": 1900.59,
+ "cut_times_s": [
+  15.0,
+  21.267,
+  60.067,
+  167.167,
+  174.8,
+  198.6,
+  217.467,
+  285.367,
+  293.933,
+  336.7,
+  351.2,
+  380.067,
+  421.267,
+  424.367,
+  461.367,
+  556.167,
+  914.467,
+  984.333,
+  1020.133,
+  1087.467,
+  1144.233,
+  1241.867,
+  1431.8,
+  1458.3,
+  1529.367,
+  1532.767,
+  1556.033,
+  1594.0,
+  1801.733,
+  1830.933,
+  1855.6,
+  1866.633
+ ],
+ "shot_length_s": {
+  "mean": 57.594,
+  "median": 35.8,
+  "p10": 7.82,
+  "p90": 105.207,
+  "min": 3.1,
+  "max": 358.3
+ },
+ "cuts_per_minute": 1.01,
+ "first_cut_s": 15.0,
+ "narration_visual_sync": {
+  "cut_near_speech_boundary_share": 0.375,
+  "tag": "observed"
+ },
+ "sections": [
+  {
+   "start_s": 0.0,
+   "end_s": 237.6,
+   "mean_shot_s": 35.67,
+   "label": "slow"
+  },
+  {
+   "start_s": 237.6,
+   "end_s": 475.1,
+   "mean_shot_s": 33.85,
+   "label": "slow"
+  },
+  {
+   "start_s": 475.1,
+   "end_s": 712.7,
+   "mean_shot_s": 358.3,
+   "label": "slow"
+  },
+  {
+   "start_s": 712.7,
+   "end_s": 950.3,
+   "mean_shot_s": 69.87,
+   "label": "slow"
+  },
+  {
+   "start_s": 950.3,
+   "end_s": 1187.9,
+   "mean_shot_s": 64.38,
+   "label": "slow"
+  },
+  {
+   "start_s": 1187.9,
+   "end_s": 1425.4,
+   "mean_shot_s": 189.93,
+   "label": "slow"
+  },
+  {
+   "start_s": 1425.4,
+   "end_s": 1663.0,
+   "mean_shot_s": 61.66,
+   "label": "slow"
+  },
+  {
+   "start_s": 1663.0,
+   "end_s": 1900.6,
+   "mean_shot_s": 24.72,
+   "label": "slow"
+  }
+ ],
+ "audio": {
+  "voice_ratio": 0.977,
+  "music_present": false,
+  "music_notes": {
+   "value": "NOT MEASURED. Audio was not listened to; only the voice-to-runtime ratio from ASR is given.",
+   "tag": "inferred"
+  }
+ },
+ "shot_length_reliability": {
+  "value": "ffmpeg scene>0.30 on 320 px frames. It reports hard cuts only. It misses page scrolls, zooms, highlight sweeps and gradual changes, which are the main way the picture changes in this video, so the shot-length numbers describe the gaps between hard cuts and are NOT real pacing.",
+  "tag": "observed"
+ },
+ "holds": [
+  {
+   "start_s": 1560,
+   "end_s": 1592,
+   "reason": "Sponsor block held on a single page while the read runs.",
+   "tag": "inferred"
+  },
+  {
+   "start_s": 960,
+   "end_s": 1270,
+   "reason": "Deep-dive section: page scrolls and highlights over about five minutes with few hard cuts.",
+   "tag": "inferred"
+  }
+ ],
+ "transitions": {
+  "dominant": "hard cut between pages; scroll and highlight inside a page",
+  "notes": "Lite pass found 32 hard cuts in 1901 s. Real change rate was one new page every 15 to 30 s.",
+  "tag": "observed"
+ },
+ "motion_graphics": {
+  "value": "Yellow or green highlighter sweep over document text, zoom into a number or table row, simple cursor movement. No custom animated diagrams were seen.",
+  "tag": "observed"
+ },
+ "text_animation": {
+  "value": "None seen beyond highlight and zoom on the source text.",
+  "tag": "inferred",
+  "reason": "Sampled frames only."
+ },
+ "pacing_note": "Lite stats: 32 hard cuts, mean gap 57.6 s. This is not shot length. Pages are held 15 to 30 s with in-page motion.",
+ "evidence_change_rate": "about one new page or chart per 15-30 s (from frame samples)"
+}

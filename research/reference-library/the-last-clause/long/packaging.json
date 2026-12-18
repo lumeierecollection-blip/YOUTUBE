@@ -1,0 +1,363 @@
+{
+ "evidence": {
+  "reference_id": "MNL_long",
+  "channel": "the-last-clause",
+  "format": "long",
+  "inspected": [
+   "40 real titles with view counts and durations from yt-dlp --flat-playlist metadata (no video download); views are as at fetch time in this session.",
+   "Share of titles with a question mark 1 of 40, with a digit 0 of 40; mean share of capitalised words 0.93.",
+   "Highest-viewed titles in the list: Why Dying Civilisations Always Turn To Degeneracy (3600000 views); When 'Crazy' Conspiracy Theorists Turned Out to Be Right (2400000 views); Miami Is Everything Wrong With Society (2200000 views).",
+   "Channel sampled here is the library's Moon reference (moon-real). Of the 40 listed videos, only MNL_0fC1uf1vYuA and MNL_NQmRUeEkpFk have blueprints."
+  ],
+  "not_inspected": [
+   "Descriptions, tags and chapters were not fetched, so no description blueprint is given.",
+   "4 of 40 raw titles carried a replacement character where an apostrophe or quote mark should be; the cleaned wording of those marks is an assumption and unverified.",
+   "No A/B title data, impressions or click-through rate exist in this data; nothing about title performance is inferred beyond view counts of already published videos."
+  ],
+  "tools": [
+   "yt-dlp --flat-playlist"
+  ]
+ },
+ "titles": {
+  "samples": [
+   {
+    "video_id": "Xt3l3GanLms",
+    "title": "Pokemon Scalpers Lives Are Falling Apart... And I Couldn't Be Happier",
+    "chars": 69,
+    "words": 11
+   },
+   {
+    "video_id": "zl-gLnqRsrA",
+    "title": "There Is No Good Ending For A.I",
+    "chars": 31,
+    "words": 7
+   },
+   {
+    "video_id": "xtBtTDcPuRk",
+    "title": "When Joe Rogans Craziest Guest Turned Out To Be Right All Along",
+    "chars": 63,
+    "words": 12
+   },
+   {
+    "video_id": "v231U-YxDG8",
+    "title": "Why 'Crazy' Conspiracy Theorists Are Suddenly Dying",
+    "chars": 51,
+    "words": 7
+   },
+   {
+    "video_id": "-GwkheSQaik",
+    "title": "The Mel Gibson Warnings We Should've Taken Seriously",
+    "chars": 52,
+    "words": 8
+   },
+   {
+    "video_id": "0fC1uf1vYuA",
+    "title": "Why Dying Civilisations Always Turn To Degeneracy",
+    "chars": 49,
+    "words": 7
+   },
+   {
+    "video_id": "aenqzaPu7OA",
+    "title": "How To Sell Your Soul",
+    "chars": 21,
+    "words": 5
+   },
+   {
+    "video_id": "j5fvwRWsTJo",
+    "title": "Biocomputing Is The Most Disgusting Thing Ever Created",
+    "chars": 54,
+    "words": 8
+   },
+   {
+    "video_id": "rWgWd-4L9uY",
+    "title": "The Incredibly Satisfying Collapse of Dubai",
+    "chars": 43,
+    "words": 6
+   },
+   {
+    "video_id": "jnQBhiipsQM",
+    "title": "Why Nobody Cares About The iPhone Duo",
+    "chars": 37,
+    "words": 7
+   },
+   {
+    "video_id": "Osh3VUC6wFc",
+    "title": "The 'Crazy' Conspiracy Theories That Turned Out To Be True",
+    "chars": 58,
+    "words": 10
+   },
+   {
+    "video_id": "G1K_p6vYNVE",
+    "title": "When Shawn Ryan Realizes His Podcast is Compromised",
+    "chars": 51,
+    "words": 8
+   },
+   {
+    "video_id": "NQmRUeEkpFk",
+    "title": "The Satisfying Collapse of Bullsh*t Consulting",
+    "chars": 46,
+    "words": 6
+   },
+   {
+    "video_id": "YKGGUexEhUw",
+    "title": "South Africa Is a Warning To The World",
+    "chars": 38,
+    "words": 8
+   },
+   {
+    "video_id": "dRM1RAld3YY",
+    "title": "The Perv Economy",
+    "chars": 16,
+    "words": 3
+   },
+   {
+    "video_id": "f74awabxBXc",
+    "title": "How America Became a Surveillance State",
+    "chars": 39,
+    "words": 6
+   },
+   {
+    "video_id": "daQAhruFG40",
+    "title": "George Orwell Tried To Warn You",
+    "chars": 31,
+    "words": 6
+   },
+   {
+    "video_id": "3NCYcrnNkmE",
+    "title": "The Failing CIA Propaganda Machine",
+    "chars": 34,
+    "words": 5
+   },
+   {
+    "video_id": "9TkcbSCTzhA",
+    "title": "The Larper Economy",
+    "chars": 18,
+    "words": 3
+   },
+   {
+    "video_id": "DX365DdWvbU",
+    "title": "Reddit Is Destroying The Internet. Here's Why.",
+    "chars": 46,
+    "words": 7
+   },
+   {
+    "video_id": "ejENM86i9Qs",
+    "title": "San Francisco Is Everything Wrong With Society",
+    "chars": 46,
+    "words": 7
+   },
+   {
+    "video_id": "EltOViLTeH4",
+    "title": "When Conan Exposes Bill Burr Is a Fraud",
+    "chars": 39,
+    "words": 8
+   },
+   {
+    "video_id": "OMxesWuyo4s",
+    "title": "The Day Dave Chappelle Sold His Soul",
+    "chars": 36,
+    "words": 7
+   },
+   {
+    "video_id": "-ujJNlvFCxM",
+    "title": "Hinge is Completely F*cked",
+    "chars": 26,
+    "words": 4
+   },
+   {
+    "video_id": "duc7koUFJb0",
+    "title": "When Tim Dillon Realizes Joe Rogan is a Fraud",
+    "chars": 45,
+    "words": 9
+   },
+   {
+    "video_id": "OFy7DJmruI8",
+    "title": "If Everyone is Hiring, Why Can Nobody Get an Entry-Level Job?",
+    "chars": 61,
+    "words": 11
+   },
+   {
+    "video_id": "623zHGpRBW4",
+    "title": "WTF Is Happening To Ariana Grande",
+    "chars": 33,
+    "words": 6
+   },
+   {
+    "video_id": "NA8Zf7NSHF0",
+    "title": "The Moment Steven Bartlett Realizes His Podcast is Compromised",
+    "chars": 62,
+    "words": 9
+   },
+   {
+    "video_id": "2WmI_bYr40U",
+    "title": "The Odyssey Is Everything Wrong With Hollywood",
+    "chars": 46,
+    "words": 7
+   },
+   {
+    "video_id": "Bp2ai2MD4Mk",
+    "title": "Adobe Is Completely F*cked.",
+    "chars": 27,
+    "words": 4
+   },
+   {
+    "video_id": "KFjJC8DuJ3Y",
+    "title": "Miami Is Everything Wrong With Society",
+    "chars": 38,
+    "words": 6
+   },
+   {
+    "video_id": "ucD-1ZQo-pY",
+    "title": "How The JRE Podcast Destroyed Joe Rogan",
+    "chars": 39,
+    "words": 7
+   },
+   {
+    "video_id": "XeVh4ljmFzs",
+    "title": "Anthropic Is Worse Than You Thought",
+    "chars": 35,
+    "words": 6
+   },
+   {
+    "video_id": "PAAZMg3NcCI",
+    "title": "Every Insane Lie The Media Told About Michael Jackson",
+    "chars": 53,
+    "words": 9
+   },
+   {
+    "video_id": "QVwRp33M-GQ",
+    "title": "The Absolute Lunatics of LinkedIn",
+    "chars": 33,
+    "words": 5
+   },
+   {
+    "video_id": "jqUzxxjq58k",
+    "title": "Katt Williams Knew Everything (And Nobody Listened)",
+    "chars": 51,
+    "words": 7
+   },
+   {
+    "video_id": "_QN6vWZnkrM",
+    "title": "How Disney Brainwashes Disney Adults To Go Bankrupt",
+    "chars": 51,
+    "words": 8
+   },
+   {
+    "video_id": "jOFL0Ix67n8",
+    "title": "Germany Is Collapsing And No One Is Allowed To Say It",
+    "chars": 53,
+    "words": 11
+   },
+   {
+    "video_id": "5mB8rhLL-8w",
+    "title": "When 'Crazy' Conspiracy Theorists Turned Out to Be Right",
+    "chars": 56,
+    "words": 9
+   },
+   {
+    "video_id": "_qxt0gm7tOo",
+    "title": "Why South Korea Is a Warning to the World",
+    "chars": 41,
+    "words": 9
+   }
+  ],
+  "formulas": [
+   {
+    "pattern": "{Place or institution} Is Everything Wrong With {Society|Hollywood} (3 of 40 listed titles match)",
+    "example_ids": [
+     "ejENM86i9Qs",
+     "2WmI_bYr40U",
+     "KFjJC8DuJ3Y"
+    ],
+    "tag": "observed"
+   },
+   {
+    "pattern": "{Place} Is a Warning To The World (2 of 40 listed titles match)",
+    "example_ids": [
+     "YKGGUexEhUw",
+     "_qxt0gm7tOo"
+    ],
+    "tag": "observed"
+   },
+   {
+    "pattern": "{Person} Realizes / Exposes {Other Person} Is a Fraud (4 of 40 listed titles match)",
+    "example_ids": [
+     "G1K_p6vYNVE",
+     "EltOViLTeH4",
+     "duc7koUFJb0",
+     "NA8Zf7NSHF0"
+    ],
+    "tag": "observed"
+   },
+   {
+    "pattern": "Why {group} Always / Suddenly {verb} {outcome} (4 of 40 listed titles match)",
+    "example_ids": [
+     "v231U-YxDG8",
+     "0fC1uf1vYuA",
+     "jnQBhiipsQM",
+     "_qxt0gm7tOo"
+    ],
+    "tag": "observed"
+   },
+   {
+    "pattern": "The (Incredibly) Satisfying Collapse of {subject} (2 of 40 listed titles match)",
+    "example_ids": [
+     "rWgWd-4L9uY",
+     "NQmRUeEkpFk"
+    ],
+    "tag": "observed"
+   },
+   {
+    "pattern": "{Brand} Is Completely F*cked (2 of 40 listed titles match)",
+    "example_ids": [
+     "-ujJNlvFCxM",
+     "Bp2ai2MD4Mk"
+    ],
+    "tag": "observed"
+   },
+   {
+    "pattern": "The {Noun} Economy (2 of 40 listed titles match)",
+    "example_ids": [
+     "dRM1RAld3YY",
+     "9TkcbSCTzhA"
+    ],
+    "tag": "observed"
+   },
+   {
+    "pattern": "How {institution} {dramatic verb} {object} (4 of 40 listed titles match)",
+    "example_ids": [
+     "aenqzaPu7OA",
+     "f74awabxBXc",
+     "ucD-1ZQo-pY",
+     "_QN6vWZnkrM"
+    ],
+    "tag": "observed"
+   }
+  ],
+  "length_chars": {
+   "mean": 43.0,
+   "min": 16,
+   "max": 69
+  },
+  "features": {
+   "uses_question": false,
+   "uses_number": false,
+   "capitalisation": "title case",
+   "emotional_register": "accusatory and alarmed, with strong verbs (collapse, destroyed, brainwashes, fraud, compromised)"
+  }
+ },
+ "topic_selection": {
+  "framing": {
+   "value": "Each title names a culture, institution or public figure and promises an exposure or an explanation of a decline.",
+   "tag": "inferred",
+   "reason": "Read from the titles alone; the videos behind most titles were not watched."
+  },
+  "recurring_subject_types": [
+   "cultural and civilisational decline",
+   "institutions exposed (consulting, CIA, media, Disney, podcasts)",
+   "public figures called out as frauds",
+   "technology and AI critique",
+   "countries and cities presented as warnings"
+  ]
+ }
+}

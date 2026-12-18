@@ -1,0 +1,202 @@
+{
+ "evidence": {
+  "reference_id": "MNS_EIXzsd8-0Yw",
+  "channel": "the-last-clause",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=EIXzsd8-0Yw",
+  "inspected": [
+   "Frame contact sheets of the whole runtime, one frame every 2.5 s at 200 px width; shot rows were written from these frames",
+   "Shot boundaries cross-checked against PySceneDetect detect-content cut times",
+   "ASR transcript for the narration fragment of each shot"
+  ],
+  "not_inspected": [
+   "Motion inside shots (zoom, pan, parallax): 2.5 s sampling cannot show it",
+   "Dissolves and colour-grade changes inside a shot: the cut detector misses them and frames were sparse",
+   "Shots shorter than 2.5 s may fall between sampled frames. Such rows are tagged inferred",
+   "Sound effects and music: audio was not listened to",
+   "Shot purpose and narration fit are analyst inference even where 'shows' is observed",
+   "Frame resolution was 200 px wide, so small text and faces could be misread; times carry about +/-1.25 s uncertainty"
+  ],
+  "tools": [
+   "ffmpeg contact sheets",
+   "PySceneDetect detect-content",
+   "ASR transcript"
+  ]
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "start_s": 0.0,
+   "end_s": 2.9,
+   "duration_s": 2.9,
+   "type": "other",
+   "shows": "Silhouette against pink and dark red, blurred, probably an abstract crowd or figure.",
+   "purpose": "Cold open mood.",
+   "narration": "When was the last time you met someone",
+   "transition_in": "none",
+   "tag": "observed",
+   "overlay_text": "Caption 'last time you' yellow on 'you'."
+  },
+  {
+   "id": "s2",
+   "start_s": 2.9,
+   "end_s": 5.6,
+   "duration_s": 2.7,
+   "type": "ui_demo",
+   "shows": "Dating-app card view: a profile photo of a red-haired woman with name label, X and heart buttons.",
+   "purpose": "Shows what the question rules out (an app).",
+   "narration": "not online, not through an app",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Caption 'not online not' overlaps the UI."
+  },
+  {
+   "id": "s3",
+   "start_s": 5.6,
+   "end_s": 9.1,
+   "duration_s": 3.5,
+   "type": "title_card",
+   "shows": "Large 'GEN-Z' text over a dark red crowd of silhouettes, with a glitch effect in the first frames.",
+   "purpose": "Names the group.",
+   "narration": "if you're in Gen Z",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Caption 'Gen Z' yellow."
+  },
+  {
+   "id": "s4",
+   "start_s": 9.1,
+   "end_s": 10.9,
+   "duration_s": 1.8,
+   "type": "title_card",
+   "shows": "'GEN-Z' continues, smaller, red silhouettes below.",
+   "purpose": "Thesis 'that is by design'.",
+   "narration": "design we live in",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Caption 'design we live' yellow."
+  },
+  {
+   "id": "s5",
+   "start_s": 10.9,
+   "end_s": 13.4,
+   "duration_s": 2.5,
+   "type": "photo",
+   "shows": "Dark frame with two small stock clips of delivered goods in a row.",
+   "purpose": "Illustrates the touch-free society.",
+   "narration": "delivered groceries",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Caption 'self checkout delivered' two lines."
+  },
+  {
+   "id": "s6",
+   "start_s": 13.4,
+   "end_s": 16.3,
+   "duration_s": 2.9,
+   "type": "live",
+   "shows": "A man in a dark jacket standing still in a blurred walking crowd, with then a blurred torso crop.",
+   "purpose": "Visual for 'days without a meaningful interaction'.",
+   "narration": "you go days without a single meaningful interaction",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Captions 'you go days', 'it's why they' yellow on 'days'."
+  },
+  {
+   "id": "s7",
+   "start_s": 16.3,
+   "end_s": 19.1,
+   "duration_s": 2.8,
+   "type": "live",
+   "shows": "Stock shot of a red-haired woman at a window with warm lights, then a couple meeting on a street.",
+   "purpose": "Stands in for 'real life' meeting.",
+   "narration": "meeting someone in real life became rare",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Captions 'in real life', 'language for it'."
+  },
+  {
+   "id": "s8",
+   "start_s": 19.1,
+   "end_s": 21.8,
+   "duration_s": 2.7,
+   "type": "diagram",
+   "shows": "Grey gradient with '18 - 24' and four black human silhouettes.",
+   "purpose": "Age-group statistic.",
+   "narration": "50% of men aged 18 to 24",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Caption 'to 24' yellow."
+  },
+  {
+   "id": "s9",
+   "start_s": 21.8,
+   "end_s": 26.7,
+   "duration_s": 4.9,
+   "type": "photo",
+   "shows": "Studio-style photo of a blonde woman in a pink dress against a red-carpet wall.",
+   "purpose": "Stands for 'a woman' in 'never approached a woman'. Not a named subject on screen.",
+   "narration": "have never approached a woman",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Caption 'person ever' with yellow."
+  },
+  {
+   "id": "s10",
+   "start_s": 26.7,
+   "end_s": 30.1,
+   "duration_s": 3.4,
+   "type": "title_card",
+   "shows": "Black card with a collage of polaroid-style town photos and 'THIRD SPACES' with a red underline.",
+   "purpose": "Names the lost-places concept.",
+   "narration": "third spaces have vanished",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Caption 'no village markets'."
+  },
+  {
+   "id": "s11",
+   "start_s": 30.1,
+   "end_s": 34.9,
+   "duration_s": 4.8,
+   "type": "live",
+   "shows": "A young man leaning on a bus-stop pole, hand to head, in a green setting.",
+   "purpose": "Shows modern isolation at a bus stop.",
+   "narration": "small talk at a bus stop now feels wrong",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Caption 'at a bus' yellow on 'bus'."
+  },
+  {
+   "id": "s12",
+   "start_s": 34.9,
+   "end_s": 38.0,
+   "duration_s": 3.1,
+   "type": "live",
+   "shows": "Couple at a park table with parasols in soft light.",
+   "purpose": "Wistful stock of what we lost.",
+   "narration": "we forgot how to date",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Caption 'that we forgot' yellow on 'forgot'."
+  },
+  {
+   "id": "s13",
+   "start_s": 38.0,
+   "end_s": 39.0,
+   "duration_s": 1.0,
+   "type": "live",
+   "shows": "Dark bedroom, a person lying under a blanket.",
+   "purpose": "Closing mood image for isolation.",
+   "narration": "dating can't happen",
+   "transition_in": "cut",
+   "tag": "inferred",
+   "overlay_text": "Caption 'where dating can't' yellow on 'dating'."
+  }
+ ],
+ "coverage": {
+  "shots_total": 13,
+  "shots_inspected_by_frame": 12,
+  "share_of_runtime_inspected": 0.979
+ }
+}

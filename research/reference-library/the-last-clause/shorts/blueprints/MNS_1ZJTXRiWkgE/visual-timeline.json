@@ -1,0 +1,228 @@
+{
+ "evidence": {
+  "reference_id": "MNS_1ZJTXRiWkgE",
+  "channel": "the-last-clause",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=1ZJTXRiWkgE",
+  "inspected": [
+   "Frame contact sheets of the whole runtime, one frame every 2.5 s at 200 px width; shot rows were written from these frames",
+   "Shot boundaries cross-checked against PySceneDetect detect-content cut times",
+   "ASR transcript for the narration fragment of each shot"
+  ],
+  "not_inspected": [
+   "Motion inside shots (zoom, pan, parallax): 2.5 s sampling cannot show it",
+   "Dissolves and colour-grade changes inside a shot: the cut detector misses them and frames were sparse",
+   "Shots shorter than 2.5 s may fall between sampled frames. Such rows are tagged inferred",
+   "Sound effects and music: audio was not listened to",
+   "Shot purpose and narration fit are analyst inference even where 'shows' is observed",
+   "Frame resolution was 200 px wide, so small text and faces could be misread; times carry about +/-1.25 s uncertainty"
+  ],
+  "tools": [
+   "ffmpeg contact sheets",
+   "PySceneDetect detect-content",
+   "ASR transcript"
+  ]
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "start_s": 0.0,
+   "end_s": 1.7,
+   "duration_s": 1.7,
+   "type": "live",
+   "shows": "Fallon at talk-show desk in a white NY cap with a wig attached, mid-laugh.",
+   "purpose": "Cold open on the subject's face in a funny costume against the 'fake laughter' line.",
+   "narration": "On screen Fallon is the...",
+   "transition_in": "none",
+   "tag": "observed",
+   "overlay_text": "Caption 'Fallon is the' with yellow on the keyword. 'MOON' watermark at top."
+  },
+  {
+   "id": "s2",
+   "start_s": 1.7,
+   "end_s": 3.1,
+   "duration_s": 1.4,
+   "type": "live",
+   "shows": "Fallon laughing and clapping at the desk, studio skyline behind.",
+   "purpose": "Shows the 'on screen' persona.",
+   "narration": "known for explosive fake laughter",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Caption 'Jimmy is known' yellow on the first word."
+  },
+  {
+   "id": "s3",
+   "start_s": 3.1,
+   "end_s": 10.0,
+   "duration_s": 6.9,
+   "type": "live",
+   "shows": "Vertical stack: laughing face on top, tight black-and-white eye crop below; later in the shot the face is tinted red.",
+   "purpose": "Visual contrast of laughter against 'real anger'. Colour grade changes inside one detected shot.",
+   "narration": "off screen burst of real anger",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Caption 'laughter', then 'burst of real' with yellow on 'real'."
+  },
+  {
+   "id": "s4",
+   "start_s": 10.0,
+   "end_s": 14.8,
+   "duration_s": 4.8,
+   "type": "live",
+   "shows": "Fallon at the desk, hand to chin, mug on the desk. Then Fallon in a sweater talking off-set.",
+   "purpose": "Neutral cutaway while the magazine source is named.",
+   "narration": "according to the Rolling Stone piece",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Caption 'Stone piece' with yellow on 'piece'. 'MOON' watermark and a partial show title at the top edge."
+  },
+  {
+   "id": "s5",
+   "start_s": 14.8,
+   "end_s": 19.8,
+   "duration_s": 5.0,
+   "type": "live",
+   "shows": "A grey-suited late-night host on a starry set, smiling, two near-identical frames. Appears to be a different host (identification unconfirmed).",
+   "purpose": "Filler footage under the 'most toxic work environment' line. Likely mismatched or generic late-night footage.",
+   "narration": "most toxic work environment they had ever experienced",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Caption 'the most toxic', 'experienced in their' with yellow on 'Most'."
+  },
+  {
+   "id": "s6",
+   "start_s": 19.8,
+   "end_s": 23.1,
+   "duration_s": 3.3,
+   "type": "photo",
+   "shows": "Tight close-up of the subject's face from below, looking off camera.",
+   "purpose": "Accusation beat, a close face adds weight.",
+   "narration": "responded to the accusations",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Caption 'the accusations in' with yellow on 'accusations'."
+  },
+  {
+   "id": "s7",
+   "start_s": 23.1,
+   "end_s": 27.2,
+   "duration_s": 4.1,
+   "type": "live",
+   "shows": "Fallon in a plaid shirt in an interview chair, clapping hands and looking down.",
+   "purpose": "Illustrates the apology quote.",
+   "narration": "Sorry if I embarrassed you",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Captions 'sorry if I', 'bad I can't'."
+  },
+  {
+   "id": "s8",
+   "start_s": 27.2,
+   "end_s": 30.0,
+   "duration_s": 2.8,
+   "type": "live",
+   "shows": "Fallon holding a pint of dark beer, mouth open.",
+   "purpose": "Literal illustration of 'heavy drinker'.",
+   "narration": "heavy drinker among bars",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Caption 'heavy drinker' with yellow on 'drinker'."
+  },
+  {
+   "id": "s9",
+   "start_s": 30.0,
+   "end_s": 34.2,
+   "duration_s": 4.2,
+   "type": "live",
+   "shows": "A scuffle between two men in dark clothes, second clip a man shoving past a desk.",
+   "purpose": "Stands in for the bar incident. Relationship to the real incident is unverified.",
+   "narration": "involved in a bar fight in April 2014",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Captions 'himself involved in', 'in April 2014' yellow on the date."
+  },
+  {
+   "id": "s10",
+   "start_s": 34.2,
+   "end_s": 40.4,
+   "duration_s": 6.2,
+   "type": "photo",
+   "shows": "Photo of a man in rose-tinted glasses and an open shirt, shown twice, with a blurred clip of a person drinking between. The clip has a news-outlet watermark.",
+   "purpose": "Puts a face to the named colleague. The watermark shows third-party clip use.",
+   "narration": "former SNL castmate ... functioning alcoholics ... accused of",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Captions 'former SNL castmates', 'functioning alcoholics', 'be accused of'. Yellow on keywords."
+  },
+  {
+   "id": "s11",
+   "start_s": 40.4,
+   "end_s": 50.4,
+   "duration_s": 10.0,
+   "type": "live",
+   "shows": "Fallon at the desk in three near-identical frames, hands moving, skyline behind.",
+   "purpose": "Holds the face on screen while the enabling claim and the hedge are spoken.",
+   "narration": "close friend ... enable the abuse ... just allegations",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Captions 'close friend', 'by acknowledging it', 'although these are'."
+  },
+  {
+   "id": "s12",
+   "start_s": 50.4,
+   "end_s": 52.5,
+   "duration_s": 2.1,
+   "type": "archival",
+   "shows": "A sketch clip with a partial title card reading '...NIGHT SHOW STARRING JIMMY' and a person in a hat.",
+   "purpose": "Introduces the resurfaced 2020 sketch.",
+   "narration": "In May 2020 a video resurfaced",
+   "transition_in": "cut",
+   "tag": "inferred",
+   "overlay_text": "Caption 'May 2020 a video'."
+  },
+  {
+   "id": "s13",
+   "start_s": 52.5,
+   "end_s": 61.6,
+   "duration_s": 9.1,
+   "type": "live",
+   "shows": "A person at the desk with head down on a book, then Fallon at the desk blurred mid-gesture and again facing camera.",
+   "purpose": "Illustrates the sketch description and 'virtue signaling'.",
+   "narration": "sketch where Fallon impersonated ... plastic empty",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Captions 'where Fallon impersonated', 'sketch Fallon', 'plastic empty' with partial overlap of caption words."
+  },
+  {
+   "id": "s14",
+   "start_s": 61.6,
+   "end_s": 63.5,
+   "duration_s": 1.9,
+   "type": "live",
+   "shows": "Bearded Fallon smiling at camera, wide.",
+   "purpose": "Apology line.",
+   "narration": "quick to apologize",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Caption 'apologize' yellow."
+  },
+  {
+   "id": "s15",
+   "start_s": 63.5,
+   "end_s": 67.4,
+   "duration_s": 3.9,
+   "type": "live",
+   "shows": "Bearded Fallon smiling, tighter framing.",
+   "purpose": "Closing beat on the hashtag; the smile ends the video as an ironic contrast.",
+   "narration": "hashtag began trending on Twitter",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Caption 'trending on Twitter' yellow on 'trending'."
+  }
+ ],
+ "coverage": {
+  "shots_total": 15,
+  "shots_inspected_by_frame": 14,
+  "share_of_runtime_inspected": 0.969
+ }
+}

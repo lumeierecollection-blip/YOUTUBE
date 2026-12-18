@@ -1,0 +1,124 @@
+{
+ "note": "Cuts and marks fire on spoken words so each shot lands on the words it illustrates (Moon formula item 6).",
+ "events": [
+  {
+   "name": "t0",
+   "at_beat_start": "b1",
+   "offset": 0.0
+  },
+  {
+   "name": "sec",
+   "beat": "b1",
+   "word": "SEC",
+   "sfx": "whoosh"
+  },
+  {
+   "name": "six1",
+   "beat": "b1",
+   "word": "six",
+   "sfx": "pop"
+  },
+  {
+   "name": "ig",
+   "beat": "b2",
+   "word": "inspector",
+   "sfx": "whoosh"
+  },
+  {
+   "name": "six2",
+   "beat": "b2",
+   "word": "six",
+   "sfx": "tick"
+  },
+  {
+   "name": "y1992",
+   "beat": "b2",
+   "word": "1992"
+  },
+  {
+   "name": "titled",
+   "beat": "b2",
+   "word": "One",
+   "sfx": "whoosh"
+  },
+  {
+   "name": "worlds",
+   "beat": "b2",
+   "word": "World's",
+   "sfx": "tick"
+  },
+  {
+   "name": "thirty",
+   "beat": "b3",
+   "word": "thirty",
+   "sfx": "pop"
+  },
+  {
+   "name": "asked",
+   "beat": "b3",
+   "word": "Asked",
+   "sfx": "whoosh"
+  },
+  {
+   "name": "feel",
+   "beat": "b3",
+   "word": "feel",
+   "sfx": "tick"
+  },
+  {
+   "name": "accepted",
+   "beat": "b3",
+   "word": "accepted",
+   "sfx": "whoosh"
+  },
+  {
+   "name": "account",
+   "beat": "b4",
+   "word": "account",
+   "sfx": "whoosh"
+  },
+  {
+   "name": "watchdog",
+   "beat": "b4",
+   "word": "watchdog",
+   "sfx": "whoosh"
+  },
+  {
+   "name": "endgame",
+   "beat": "b4",
+   "word": "end",
+   "sfx": "tick"
+  },
+  {
+   "name": "noone",
+   "beat": "b4",
+   "word": "No",
+   "sfx": "whoosh"
+  },
+  {
+   "name": "confessed",
+   "at_beat_start": "b5",
+   "offset": -0.05,
+   "sfx": "whoosh"
+  },
+  {
+   "name": "years150",
+   "beat": "b5",
+   "word": "150",
+   "sfx": "pop"
+  },
+  {
+   "name": "astonished_s",
+   "at_beat_start": "b6",
+   "offset": -0.05,
+   "sfx": "whoosh"
+  },
+  {
+   "name": "astonished",
+   "beat": "b6",
+   "word": "astonished",
+   "sfx": "ping"
+  }
+ ],
+ "revision": 1
+}

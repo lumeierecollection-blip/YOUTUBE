@@ -1,0 +1,96 @@
+{
+ "evidence": {
+  "reference_id": "ARS_URSKexs7KTs",
+  "channel": "AIRevolutionX",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=URSKexs7KTs",
+  "inspected": [
+   "shot cuts: PySceneDetect detect-content (default threshold)"
+  ],
+  "not_inspected": [
+   "transitions type, text animation, motion graphics, SFX (need frame or audio review)"
+  ],
+  "tools": [
+   "PySceneDetect detect-content (default threshold)"
+  ]
+ },
+ "detector": "PySceneDetect detect-content (default threshold)",
+ "duration_s": 56.56,
+ "cut_times_s": [
+  2.636,
+  6.907,
+  10.01,
+  12.846,
+  15.749,
+  20.821,
+  29.263,
+  30.931,
+  39.239,
+  42.542,
+  44.678,
+  46.413,
+  50.284,
+  53.654,
+  55.055
+ ],
+ "shot_length_s": {
+  "mean": 3.535,
+  "median": 3.003,
+  "p10": 1.584,
+  "p90": 6.69,
+  "min": 1.401,
+  "max": 8.442
+ },
+ "cuts_per_minute": 15.91,
+ "first_cut_s": 2.636,
+ "narration_visual_sync": {
+  "cut_near_speech_boundary_share": 0.267,
+  "tag": "observed"
+ },
+ "sections": [
+  {
+   "start_s": 0.0,
+   "end_s": 10.0,
+   "mean_shot_s": 3.34,
+   "label": "medium"
+  },
+  {
+   "start_s": 10.0,
+   "end_s": 20.0,
+   "mean_shot_s": 3.6,
+   "label": "medium"
+  },
+  {
+   "start_s": 20.0,
+   "end_s": 30.0,
+   "mean_shot_s": 5.05,
+   "label": "slow"
+  },
+  {
+   "start_s": 30.0,
+   "end_s": 40.0,
+   "mean_shot_s": 5.81,
+   "label": "slow"
+  },
+  {
+   "start_s": 40.0,
+   "end_s": 50.0,
+   "mean_shot_s": 2.58,
+   "label": "medium"
+  },
+  {
+   "start_s": 50.0,
+   "end_s": 56.6,
+   "mean_shot_s": 2.09,
+   "label": "medium"
+  }
+ ],
+ "audio": {
+  "voice_ratio": 0.989,
+  "music_present": false,
+  "music_notes": {
+   "value": "NOT MEASURED. Needs audio analysis.",
+   "tag": "inferred"
+  }
+ }
+}

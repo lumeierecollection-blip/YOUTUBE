@@ -1,0 +1,159 @@
+{
+ "evidence": {
+  "reference_id": "AEL_wzY2fV4Mp3U",
+  "channel": "ai-explained",
+  "format": "long",
+  "source_url": "https://www.youtube.com/watch?v=wzY2fV4Mp3U",
+  "inspected": [
+   "Lite hard-cut list (28 cuts) and one contact sheet at one frame per 12 s."
+  ],
+  "not_inspected": [
+   "Audio: music, SFX and loudness were not listened to or measured.",
+   "True shot pacing: the lite detector sees hard cuts only, and this video changes picture mostly by page scroll, highlight sweep and zoom.",
+   "Transition types were judged from sampled frames, not frame by frame."
+  ],
+  "tools": [
+   "ffmpeg scene filter (lite pass)",
+   "tools/blueprint/measure.py",
+   "visual review of contact sheet"
+  ]
+ },
+ "detector": "ffmpeg scene>0.30 on 320 px frames (light pass; misses gradual changes and page scrolls)",
+ "duration_s": 875.31,
+ "cut_times_s": [
+  24.333,
+  52.0,
+  61.767,
+  171.1,
+  197.233,
+  226.667,
+  427.967,
+  435.333,
+  469.3,
+  475.8,
+  492.933,
+  559.4,
+  567.033,
+  593.567,
+  616.733,
+  651.5,
+  679.9,
+  701.0,
+  720.533,
+  727.633,
+  757.2,
+  766.133,
+  790.333,
+  800.867,
+  827.333,
+  830.267,
+  835.133,
+  841.133
+ ],
+ "shot_length_s": {
+  "mean": 30.183,
+  "median": 24.2,
+  "p10": 6.4,
+  "p90": 41.107,
+  "min": 2.933,
+  "max": 201.3
+ },
+ "cuts_per_minute": 1.92,
+ "first_cut_s": 24.333,
+ "narration_visual_sync": {
+  "cut_near_speech_boundary_share": 0.5,
+  "tag": "observed"
+ },
+ "sections": [
+  {
+   "start_s": 0.0,
+   "end_s": 109.4,
+   "mean_shot_s": 42.77,
+   "label": "slow"
+  },
+  {
+   "start_s": 109.4,
+   "end_s": 218.8,
+   "mean_shot_s": 27.78,
+   "label": "slow"
+  },
+  {
+   "start_s": 218.8,
+   "end_s": 328.2,
+   "mean_shot_s": 201.3,
+   "label": "slow"
+  },
+  {
+   "start_s": 328.2,
+   "end_s": 437.7,
+   "mean_shot_s": 20.67,
+   "label": "slow"
+  },
+  {
+   "start_s": 437.7,
+   "end_s": 547.1,
+   "mean_shot_s": 30.03,
+   "label": "slow"
+  },
+  {
+   "start_s": 547.1,
+   "end_s": 656.5,
+   "mean_shot_s": 24.1,
+   "label": "slow"
+  },
+  {
+   "start_s": 656.5,
+   "end_s": 765.9,
+   "mean_shot_s": 17.25,
+   "label": "slow"
+  },
+  {
+   "start_s": 765.9,
+   "end_s": 875.3,
+   "mean_shot_s": 15.6,
+   "label": "slow"
+  }
+ ],
+ "audio": {
+  "voice_ratio": 0.968,
+  "music_present": false,
+  "music_notes": {
+   "value": "NOT MEASURED. Audio was not listened to; only the voice-to-runtime ratio from ASR is given.",
+   "tag": "inferred"
+  }
+ },
+ "shot_length_reliability": {
+  "value": "ffmpeg scene>0.30 on 320 px frames. It reports hard cuts only. It misses page scrolls, zooms, highlight sweeps and gradual changes, which are the main way the picture changes in this video, so the shot-length numbers describe the gaps between hard cuts and are NOT real pacing.",
+  "tag": "observed"
+ },
+ "holds": [
+  {
+   "start_s": 228,
+   "end_s": 336,
+   "reason": "Single dark incident page held near-static about 108 s while narration walks through it; highlight and cursor only.",
+   "tag": "inferred"
+  },
+  {
+   "start_s": 348,
+   "end_s": 468,
+   "reason": "Same page held again about 120 s after one X-post frame.",
+   "tag": "inferred"
+  }
+ ],
+ "transitions": {
+  "dominant": "hard cut between pages",
+  "notes": "28 hard cuts in 875 s.",
+  "tag": "observed"
+ },
+ "motion_graphics": {
+  "value": "Highlighter sweep and cursor movement over a long text page; one chart.",
+  "tag": "observed"
+ },
+ "text_animation": {
+  "value": "None seen.",
+  "tag": "inferred",
+  "reason": "Sampled frames only."
+ },
+ "pacing_note": "Lite stats: 28 hard cuts, mean gap 30.2 s. Not real shot length.",
+ "evidence_change_rate": "about one new page per 12-24 s"
+}

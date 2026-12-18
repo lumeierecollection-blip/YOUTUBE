@@ -1,0 +1,97 @@
+name: hp-s1
+
+# Hidden Past benchmark Short HP-S1 (Northwest Angle), built by scripts only:
+# Natural Earth (public domain) -> prep_geo.py + NASA GIBS imagery -> prep_basemap.py -> assemble.py (edge-tts + map page + film.html) -> OpenFilm render -> stem mix (-18 LUFS) -> visual cleanliness check -> technical gates.
+# Private benchmark. Artifact kept 1 day; download then delete. Nothing is published.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [rebuild/reference-first]
+    paths:
+      - ".github/workflows/hp-s1.yml"
+      - "tools/hp-assemble/**"
+      - "production/HP-S1/script.json"
+      - "production/HP-S1/plan-events.json"
+      - "tools/audio-mix/**"
+      - "tools/visual-qc/**"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools
+            production/HP-S1
+            qc
+            schemas
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q "edge-tts>=7" jsonschema numpy pillow opencv-python-headless rapidocr onnxruntime
+      - name: Fetch Natural Earth 1:10m (public domain, not committed)
+        run: |
+          mkdir -p work/ne
+          base=https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson
+          for n in ne_10m_admin_0_countries ne_10m_admin_1_states_provinces ne_10m_lakes ne_10m_rivers_lake_centerlines; do
+            curl -fsSL "$base/$n.geojson" -o "work/ne/$n.geojson"
+          done
+          ls -la work/ne
+      - name: Map data
+        run: |
+          mkdir -p work/film
+          python tools/hp-assemble/prep_geo.py work/ne work/film/geo.js
+      - name: NASA GIBS satellite basemap (free to use, not committed)
+        run: python tools/hp-assemble/prep_basemap.py work/film
+      - name: Narration, timing, film.html
+        run: python tools/hp-assemble/assemble.py production/HP-S1/script.json production/HP-S1/plan-events.json work/film
+      - name: Render with OpenFilm
+        working-directory: work/film
+        env:
+          OPENFILM_NO_BROWSER: "1"
+        run: |
+          npx -y openfilm@0.5.7 film render 2>&1 | tee ../render.txt
+          ls -la
+      - name: Stem-balanced mix (-18 LUFS, voice/music/SFX levelled separately)
+        run: |
+          mv work/film/film.mp4 work/film/film-raw.mp4
+          bash tools/audio-mix/mix_stems.sh work/film/film-raw.mp4 work/film/assets/stem_voice.wav work/film/assets/stem_music.wav work/film/assets/stem_sfx.wav work/mix
+          mv work/mix/film.mp4 work/film/film.mp4
+      - name: Visual cleanliness (OpenCV + RapidOCR + blackdetect)
+        run: python tools/visual-qc/visual_clean.py work/film/film.mp4 --report work/visual-clean.json > /dev/null || echo "VISUAL CHECK FAILED"
+      - name: Technical gates
+        run: |
+          python qc/technical_gates.py work/film/film.mp4 --format shorts --report work/gates.json || echo "GATES FAILED (exit $?)"
+          cat work/gates.json
+      - name: Contact sheet
+        run: |
+          ffmpeg -v error -y -i work/film/film.mp4 -vf "fps=1/2.5,scale=270:-2,tile=7x2" -frames:v 1 work/sheet.jpg
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hp-s1-${{ github.run_id }}
+          retention-days: 1
+          path: |
+            work/film/film.mp4
+            work/film/film.html
+            work/film/data.js
+            work/film/assets/voice.vtt
+            work/film/assets/basemap-record.json
+            work/film/assemble-report.json
+            work/film/words.json
+            work/gates.json
+            work/visual-clean.json
+            work/mix/*.mp3
+            work/mix/levels.json
+            work/sheet.jpg
+            work/render.txt

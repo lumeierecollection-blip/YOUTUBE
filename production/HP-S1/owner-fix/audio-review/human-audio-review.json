@@ -1,0 +1,12 @@
+{
+  "video_id": "HP-S1",
+  "version": "owner-fix (build run 50177351745)",
+  "listener": "owner",
+  "listened_on": "2026-12-18",
+  "audio_subjective": "HUMAN_APPROVED",
+  "verdict": "approve",
+  "quote": "It's good. I'm fine with it.",
+  "measured": {"integrated_lufs": -18.0, "true_peak_dbtp": -1.6, "lra_lu": 1.9},
+  "baseline": "Approved audio baseline for the pipeline: tools/audio-mix/mix_stems.sh (voice -18.5, music -40, SFX -30 LUFS, final -18 LUFS, TP -1.5)",
+  "video_status": "PARKED (independent review 81.3 < 85); audio approval does not change it"
+}

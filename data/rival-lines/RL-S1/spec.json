@@ -1,0 +1,61 @@
+{
+ "id": "RL-S1",
+ "match_id": 3857255,
+ "focus_team": "Japan",
+ "title": "Japan 2-1 Spain",
+ "subtitle": "FIFA World Cup 2022",
+ "beats": [
+  {
+   "id": "b1",
+   "event": 2507,
+   "label": "THE TOUCH THAT DECIDED IT",
+   "text": "Japan's winner against Spain came down to one touch. {2507.player}, on the byline, in the {2507.ord} minute."
+  },
+  {
+   "id": "b2",
+   "event": 2503,
+   "label": "1  START",
+   "text": "It starts with {2503.player}, who plays it to {2503.recipient}."
+  },
+  {
+   "id": "b3",
+   "event": 2506,
+   "trail": [
+    2503
+   ],
+   "label": "2  THE BALL TO THE BYLINE",
+   "text": "{2506.player} slides it wide to {2506.recipient}."
+  },
+  {
+   "id": "b4",
+   "event": 2507,
+   "trail": [
+    2503,
+    2506
+   ],
+   "label": "3  THE LINE",
+   "text": "The data puts {2507.player}'s touch right on the goal line."
+  },
+  {
+   "id": "b5",
+   "event": 2508,
+   "trail": [
+    2503,
+    2506
+   ],
+   "label": "4  THE CUTBACK",
+   "text": "{2508.player} cuts it back for {2508.recipient}."
+  },
+  {
+   "id": "b6",
+   "event": 2510,
+   "trail": [
+    2503,
+    2506,
+    2508
+   ],
+   "label": "5  THE FINISH",
+   "text": "{2510.player} finishes, expected goals {2510.xg}. Six seconds from first pass to goal. That goal won it for Japan."
+  }
+ ]
+}

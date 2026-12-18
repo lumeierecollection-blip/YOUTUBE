@@ -1,0 +1,25 @@
+name: block-unreviewed-media
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fail on video files not in the allow-list
+        run: |
+          set -e
+          base="${{ github.event.pull_request.base.sha || github.event.before }}"
+          if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ]; then base=$(git rev-list --max-parents=0 HEAD | tail -1); fi
+          bad=0
+          for f in $(git diff --name-only --diff-filter=AM "$base" HEAD | grep -iE '\.(mp4|mov|webm|mkv|m4v)$' || true); do
+            if ! grep -qxF "$f" data/provenance/media-allowlist.txt; then
+              echo "::error file=$f::video file not in data/provenance/media-allowlist.txt (needs a provenance record)"
+              bad=1
+            fi
+          done
+          exit $bad

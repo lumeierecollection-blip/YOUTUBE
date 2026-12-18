@@ -1,0 +1,318 @@
+{
+ "evidence": {
+  "reference_id": "MNL_NQmRUeEkpFk",
+  "channel": "the-last-clause",
+  "format": "long",
+  "source_url": "https://www.youtube.com/watch?v=NQmRUeEkpFk",
+  "inspected": [
+   "rea-video storyboards, three windows: 0-240 s, 338-578 s, 677-917 s. Shots are grouped runs of consecutive storyboard cells that I viewed; middle and tail window times are the cell times plus the window offset."
+  ],
+  "not_inspected": [
+   "240-338 s and 578-677 s (197 s of 916 s) never viewed",
+   "Rea-video production-method labels (AI video, 3D render, Code render) are ignored",
+   "Whether footage is licensed news, archive or generated cannot be told from storyboards"
+  ],
+  "tools": [
+   "rea-video storyboard"
+  ]
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "start_s": 0,
+   "end_s": 25,
+   "duration_s": 25,
+   "type": "title_card",
+   "shows": "Tall glass tower with the firm's name animating in letter by letter.",
+   "purpose": "Names the subject over a single holding image while the reach claim is read.",
+   "transition_in": "none",
+   "tag": "observed",
+   "narration": "one of the most influential companies in the world",
+   "motion": "text reveal",
+   "overlay_text": "McKinsey"
+  },
+  {
+   "id": "s2",
+   "start_s": 25,
+   "end_s": 34,
+   "duration_s": 9,
+   "type": "talking_head",
+   "shows": "Series of interview close-ups of managers and consultants, one with a lower-third caption.",
+   "purpose": "Plays the firm's own pitch.",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Harry Moulson, Managing Director"
+  },
+  {
+   "id": "s3",
+   "start_s": 34,
+   "end_s": 55,
+   "duration_s": 21,
+   "type": "live",
+   "shows": "Office interiors, a glass tower, empty chairs, a man looking down.",
+   "purpose": "B-roll for the 'swat team of analysts' line.",
+   "transition_in": "cut",
+   "tag": "observed"
+  },
+  {
+   "id": "s4",
+   "start_s": 55,
+   "end_s": 64.4,
+   "duration_s": 9.4,
+   "type": "title_card",
+   "shows": "Firm logo with client logos (Apple, Shell, Coca-Cola, Kodak).",
+   "purpose": "Hall of Fame intro.",
+   "transition_in": "dissolve",
+   "tag": "observed",
+   "overlay_text": "McKinsey"
+  },
+  {
+   "id": "s5",
+   "start_s": 64.4,
+   "end_s": 76,
+   "duration_s": 11.6,
+   "type": "document",
+   "shows": "Overlaid headline cards: 'Kmart files for bankruptcy', 'GM files for bankruptcy', 'Enron files for bankruptcy'; a red counter '16,797'; officers in uniform.",
+   "purpose": "Three bankrupt clients, harm counter.",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Kmart files for bankruptcy; Enron files for bankruptcy; 16,797"
+  },
+  {
+   "id": "s6",
+   "start_s": 76,
+   "end_s": 99,
+   "duration_s": 23,
+   "type": "diagram",
+   "shows": "Logo nodes (GM, Enron, Disney) joined by lines; Disney headline with a question mark.",
+   "purpose": "Links clients and the ride-accident case.",
+   "transition_in": "dissolve",
+   "tag": "observed"
+  },
+  {
+   "id": "s7",
+   "start_s": 99,
+   "end_s": 123,
+   "duration_s": 24,
+   "type": "screenshot",
+   "shows": "Red-frame collage of tobacco-loyalty items, a newspaper article 'AT&T plans to ...', a plane over a red circle.",
+   "purpose": "Tobacco app, telecom and airline decisions.",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "AT&T plans to ..."
+  },
+  {
+   "id": "s8",
+   "start_s": 123,
+   "end_s": 132,
+   "duration_s": 9,
+   "type": "title_card",
+   "shows": "Tower with a red circle then a crown over the tower.",
+   "purpose": "'The jewel of their crown'.",
+   "transition_in": "cut",
+   "tag": "observed"
+  },
+  {
+   "id": "s9",
+   "start_s": 132,
+   "end_s": 159,
+   "duration_s": 27,
+   "type": "other",
+   "shows": "White-yellow flash frames and a blurred bright landscape (stock-wallpaper style).",
+   "purpose": "Advertising-campaign 'hope in a bottle' section.",
+   "transition_in": "flash",
+   "tag": "observed",
+   "motion": "bright blur"
+  },
+  {
+   "id": "s10",
+   "start_s": 159,
+   "end_s": 177,
+   "duration_s": 18,
+   "type": "live",
+   "shows": "Senate hearing footage with a news lower third about consulting leaders testifying on foreign influence.",
+   "purpose": "Clip used while the opioid marketing plan is voiced.",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "MAJOR CONSULTING COMPANY LEADERS TESTIFY BEFORE HOMELAND SECURITY CMTE ABOUT FOREIGN INFLUENCE"
+  },
+  {
+   "id": "s11",
+   "start_s": 177,
+   "end_s": 201,
+   "duration_s": 24,
+   "type": "document",
+   "shows": "Zooming report text ('sales slumped from', 'OxyContin', 'the banality of'), a person bending on a street, a pill-bottle article page.",
+   "purpose": "Opioid harm and 'banality of evil'.",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "the banality of evil"
+  },
+  {
+   "id": "s12",
+   "start_s": 201,
+   "end_s": 240,
+   "duration_s": 39,
+   "type": "document",
+   "shows": "Pale highlighted article pages and a woman with a yellow overlay.",
+   "purpose": "Documentary evidence for the settlement.",
+   "transition_in": "dissolve",
+   "tag": "observed"
+  },
+  {
+   "id": "s13",
+   "start_s": 338,
+   "end_s": 347,
+   "duration_s": 9,
+   "type": "title_card",
+   "shows": "'More problems =' black card, then a newspaper background and timeline cards 2017 to 2080 over mega-project images.",
+   "purpose": "'More problems mean more expenditure': cost line.",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "More problems =; 2017 2080"
+  },
+  {
+   "id": "s14",
+   "start_s": 347,
+   "end_s": 380,
+   "duration_s": 33,
+   "type": "document",
+   "shows": "Article 'Saudi Arabia approves 2026 budget with $350bn in spending', satellite and aerial construction imagery, a woman in a head-covering, fellowship and financial-review pages.",
+   "purpose": "Mega-project scale and surveillance work.",
+   "transition_in": "cut",
+   "tag": "observed"
+  },
+  {
+   "id": "s15",
+   "start_s": 380,
+   "end_s": 405,
+   "duration_s": 25,
+   "type": "photo",
+   "shows": "A person icon and a named dissident, a news anchor, a social-media post, map of the kingdom.",
+   "purpose": "Dissident list and the murder.",
+   "transition_in": "cut",
+   "tag": "observed"
+  },
+  {
+   "id": "s16",
+   "start_s": 406,
+   "end_s": 456,
+   "duration_s": 50,
+   "type": "map",
+   "shows": "A map with a '33 Years' label, an urban-initiative logo, traffic and dance performance footage, a Russia-China map highlighted red, a ship, article pages, soldiers under a flag.",
+   "purpose": "China, Russia and the US military.",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "UCI; 33 Years"
+  },
+  {
+   "id": "s17",
+   "start_s": 456,
+   "end_s": 486,
+   "duration_s": 30,
+   "type": "live",
+   "shows": "Senate hearing footage repeated, then protest placards in South Africa.",
+   "purpose": "Senate exchange and denial, then the corruption story.",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "MAJOR CONSULTING COMPANY LEADERS TESTIFY BEFORE HOMELAND SECURITY CMTE ABOUT FOREIGN INFLUENCE"
+  },
+  {
+   "id": "s18",
+   "start_s": 486,
+   "end_s": 534,
+   "duration_s": 48,
+   "type": "screenshot",
+   "shows": "A power-plant crew, a financial-news article 'McKinsey unit will pay $123 million to settle claims it bribed South African officials', the firm logo with article text.",
+   "purpose": "Denial then guilty plea.",
+   "transition_in": "dissolve",
+   "tag": "observed",
+   "overlay_text": "McKinsey unit will pay $123 million"
+  },
+  {
+   "id": "s19",
+   "start_s": 534,
+   "end_s": 571,
+   "duration_s": 37,
+   "type": "other",
+   "shows": "Storm clouds and a ruined city, dark silhouettes, the logo in clouds, an oil pump, then two interview shots of a man in a suit.",
+   "purpose": "War-zone, pattern, interview comment.",
+   "transition_in": "dissolve",
+   "tag": "observed"
+  },
+  {
+   "id": "s20",
+   "start_s": 571,
+   "end_s": 578,
+   "duration_s": 7,
+   "type": "title_card",
+   "shows": "Illuminated firm sign with bank-notes.",
+   "purpose": "Moves into the alumni network.",
+   "transition_in": "cut",
+   "tag": "observed"
+  },
+  {
+   "id": "s21",
+   "start_s": 677,
+   "end_s": 733,
+   "duration_s": 56,
+   "type": "talking_head",
+   "shows": "Roll-call of portraits with company logos and name captions: Rolls-Royce, DoorDash, Uber, Ford, Lego, FIFA, Ticketmaster, Microsoft, Yahoo, TalkTalk, Vodafone, OpenAI, Tinder, Google, then a longer list of politicians.",
+   "purpose": "Names the alumni network.",
+   "transition_in": "cut",
+   "tag": "observed",
+   "motion": "each card 0.6-1.5 s",
+   "overlay_text": "company and executive names"
+  },
+  {
+   "id": "s22",
+   "start_s": 733,
+   "end_s": 758,
+   "duration_s": 25,
+   "type": "document",
+   "shows": "Red-dark text of names, firm logo scribbled over, article with faces.",
+   "purpose": "Scariest-part reveal.",
+   "transition_in": "dissolve",
+   "tag": "observed"
+  },
+  {
+   "id": "s23",
+   "start_s": 758,
+   "end_s": 838,
+   "duration_s": 80,
+   "type": "archival",
+   "shows": "Static-TV noise then 1999 documentary footage: recruits in meeting rooms, role-play, an interview with a woman, an actor in a promo, a painting of Machiavelli.",
+   "purpose": "Behind-the-scenes culture.",
+   "transition_in": "dissolve",
+   "tag": "observed"
+  },
+  {
+   "id": "s24",
+   "start_s": 838,
+   "end_s": 880,
+   "duration_s": 42,
+   "type": "other",
+   "shows": "Meeting-room slide, a rubber stamp, a box, a gold-reserve article, a former prime minister speaking, a counter of numbers over red lips.",
+   "purpose": "'It's the ...' consequences of the mindset.",
+   "transition_in": "cut",
+   "tag": "observed"
+  },
+  {
+   "id": "s25",
+   "start_s": 880,
+   "end_s": 917,
+   "duration_s": 37,
+   "type": "title_card",
+   "shows": "Firm sign and logo, hands with money, a document, a skull-like profile, then black.",
+   "purpose": "Closing verdict.",
+   "transition_in": "dissolve",
+   "tag": "observed"
+  }
+ ],
+ "coverage": {
+  "shots_total": 176,
+  "shots_inspected_by_frame": 176,
+  "share_of_runtime_inspected": 0.79,
+  "note": "Viewed 3 windows of 916 s (720 s). The rows group about 176 rea shots (44 + 64 + 68), so runs are listed, not every cut."
+ }
+}

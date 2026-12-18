@@ -1,0 +1,36 @@
+{
+ "video_id": "AIT-S1",
+ "reference_id": "ai-tested faceless Shorts formula B (FORMULA-FACELESS.md)",
+ "revision": 1,
+ "weighted_score": 77.5,
+ "verdict": "revise",
+ "reviewer_verdict_claimed": "revise",
+ "reasons": [
+  "reviewer not independent of the producer (same agent)",
+  "no human audio approval",
+  "score 77.5 below 85"
+ ],
+ "corrections_by_route": {
+  "assembly": [
+   {
+    "severity": "major",
+    "new_t_s": 1.0,
+    "correction": "move number pops above or below the figure crop, never over bars or axis labels"
+   }
+  ],
+  "visual_plan": [
+   {
+    "severity": "major",
+    "new_t_s": 7.0,
+    "correction": "add a real model-output demo (the paper's worked examples as an animated step-through) between figures"
+   }
+  ],
+  "audio": [
+   {
+    "severity": "major",
+    "new_t_s": null,
+    "correction": "owner listening review of the mix required"
+   }
+  ]
+ }
+}

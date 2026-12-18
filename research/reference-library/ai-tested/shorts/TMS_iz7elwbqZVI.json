@@ -1,0 +1,37 @@
+{
+ "id": "TMS_iz7elwbqZVI",
+ "channel": "ai-tested",
+ "format": "shorts",
+ "source": {
+  "url": "https://www.youtube.com/watch?v=iz7elwbqZVI",
+  "title": "Meet the AI \"Co-Scientist\" Changing Everything  #ai",
+  "channel": "TwoMinutePapers",
+  "views_at_fetch": 12137,
+  "upload_date": null
+ },
+ "analysed_clip_s": 25.6,
+ "analysed_scope": "full video",
+ "full_duration_s": 25,
+ "pyscenedetect_avg_shot_s_whole_video": 4.17,
+ "resolution": "240x426",
+ "measured": {
+  "shots_rea_video": 7,
+  "shots_pyscenedetect_whole_frame": 6,
+  "avg_shot_s": 3.65,
+  "first_cut_s": null,
+  "voice_ratio": 0.643,
+  "music_present": false,
+  "sfx_candidates_per_min": 4.7,
+  "rms_dbfs": -27.5,
+  "peak_dbfs": -0.6,
+  "asr_words": 62,
+  "asr_wpm": 147,
+  "first_speech_s": 0.29
+ },
+ "visual_review": {
+  "status": "contact sheet not yet reviewed"
+ },
+ "not_recorded": "rea-video production-method labels (AI video / 3D render / code render) are not stored: unverified pixel guesses.",
+ "tools": "rea-video decompose (no OCR, no VLM) + asr, PySceneDetect detect-content",
+ "evidence_location": "private, not in Git (media and frames stay on the analysis machine)"
+}

@@ -1,0 +1,64 @@
+{
+ "video_id": "RL-S2",
+ "reference_id": "rival-lines Shorts formula (FORMULA.md)",
+ "format": "shorts",
+ "reviewer": "claude-session-review-pass (same agent as producer)",
+ "producer": "claude-session-production-pass",
+ "revision": 1,
+ "evidence_viewed": [
+  "contact sheet of build run 50243510499 (2 s cadence)",
+  "gates.json, visual-clean.json, pitch-fill.json, measure/*.json",
+  "r0 review corrections"
+ ],
+ "reviewer_separation": "Not independent. The owner required one agent for the whole run, so the same session produced and reviewed this video. This review cannot accept the video, whatever the score.",
+ "audio_note": "Not listened to by a human. Audio is UNVERIFIED; score capped at 50 per owner rule.",
+ "scores": {
+  "script_structure": 80,
+  "hook": 74,
+  "storytelling": 78,
+  "visual_sequence": 72,
+  "clip_relevance": 86,
+  "editing_rhythm": 78,
+  "motion": 74,
+  "audio": 50,
+  "thumbnail": 72,
+  "overall_similarity": 74
+ },
+ "differences": [
+  {
+   "area": "visual_sequence",
+   "severity": "major",
+   "reference_t_s": null,
+   "new_t_s": 8.0,
+   "reference": "full-frame tactical animation",
+   "new": "the action fills the top 55 % of the frame; the lower 40 % is empty pitch with a centre circle and captions",
+   "correction": "rotate the pitch to portrait and scale the attacking third to fill the frame",
+   "route_to": "visual_plan"
+  },
+  {
+   "area": "clip_relevance",
+   "severity": "major",
+   "reference_t_s": null,
+   "new_t_s": null,
+   "reference": "owner rule: resolve commercial data rights before monetised publication",
+   "new": "StatsBomb open data terms block monetised or public use; the video is private only",
+   "correction": "owner decision on licence terms before any public release",
+   "route_to": "packaging"
+  },
+  {
+   "area": "audio",
+   "severity": "major",
+   "reference_t_s": null,
+   "new_t_s": null,
+   "reference": "voice-led mix",
+   "new": "-18 LUFS by gate; no human has listened",
+   "correction": "owner listening review of the mix required",
+   "route_to": "audio"
+  }
+ ],
+ "critical_failures": [],
+ "technical_gates_passed": true,
+ "verdict": "revise",
+ "reviewer_independent": false,
+ "human_audio_approved": false
+}

@@ -1,0 +1,225 @@
+{
+ "evidence": {
+  "reference_id": "BCL_cqwKceUSZ5Q",
+  "channel": "bycloud",
+  "format": "long",
+  "source_url": "https://www.youtube.com/watch?v=cqwKceUSZ5Q",
+  "inspected": [
+   "Viewed one contact sheet at one frame per 12 s covering 0-936 s of 940 s."
+  ],
+  "not_inspected": [
+   "Frames between the sampled frames were not seen, so shorter inserts may be missing.",
+   "Narration alignment is by ASR time against the sampled frame time stamp; it was not checked frame by frame.",
+   "Audio was not reviewed."
+  ],
+  "tools": [
+   "ffmpeg contact sheet (one frame every 12.0 s)"
+  ]
+ },
+ "coverage": {
+  "shots_total": 18,
+  "shots_inspected_by_frame": 18,
+  "share_of_runtime_inspected": 1.0,
+  "note": "Viewed one contact sheet at one frame per 12 s covering 0-936 s of 940 s. Rows group consecutive sampled frames that show the same kind of picture; they are not individual cuts."
+ },
+ "shots": [
+  {
+   "id": "r1",
+   "start_s": 0,
+   "end_s": 48,
+   "duration_s": 48,
+   "type": "animation",
+   "shows": "Blackboard with the cloud-head mascot, prompt-text slides, mascot with a Shiba Inu thought bubble, chat mock-up.",
+   "purpose": "Explain in-context learning with the narrator's own animation.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r2",
+   "start_s": 48,
+   "end_s": 60,
+   "duration_s": 12,
+   "type": "document",
+   "shows": "Paper figure line chart with green highlighter.",
+   "purpose": "Source for the language-model claim.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r3",
+   "start_s": 60,
+   "end_s": 108,
+   "duration_s": 48,
+   "type": "live",
+   "shows": "Robot-arm clips (Lego, Shiba dog overlays with sensor panels), text chips, calendar page for August 2026.",
+   "purpose": "Show robotics and date the event.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r4",
+   "start_s": 108,
+   "end_s": 132,
+   "duration_s": 24,
+   "type": "live",
+   "shows": "Robot clip with a banana.",
+   "purpose": "Demo.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r5",
+   "start_s": 132,
+   "end_s": 192,
+   "duration_s": 60,
+   "type": "screenshot",
+   "shows": "Course-platform website screens, 'LINK IN DESCRIPTION' card with the mascot, context-window code card.",
+   "purpose": "Own-product plug.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r6",
+   "start_s": 192,
+   "end_s": 240,
+   "duration_s": 48,
+   "type": "document",
+   "shows": "Pretraining-data icon, mascot, blog text on GEN-1.5, dictionary definition of 'proprioceptive'.",
+   "purpose": "Define the inputs.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r7",
+   "start_s": 240,
+   "end_s": 300,
+   "duration_s": 60,
+   "type": "live",
+   "shows": "Lab blog banner, side-by-side physical-prompt and model-rollout clips.",
+   "purpose": "Show prompt and result together.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r8",
+   "start_s": 300,
+   "end_s": 360,
+   "duration_s": 60,
+   "type": "title_card",
+   "shows": "'These actions were never explicitly trained for' card, dice and cup clips, video thumbnail, hands.",
+   "purpose": "Mark the claim.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r9",
+   "start_s": 360,
+   "end_s": 420,
+   "duration_s": 60,
+   "type": "diagram",
+   "shows": "Blog text on simulation, robot point-of-view on a green mat, simulation-as-prompt flow diagram.",
+   "purpose": "Explain the simulator demo.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r10",
+   "start_s": 420,
+   "end_s": 480,
+   "duration_s": 60,
+   "type": "live",
+   "shows": "Human-demonstration clips, a hand-not-equal-gripper graphic, text card, A+B composition frame.",
+   "purpose": "Bare-hand and composition examples.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r11",
+   "start_s": 480,
+   "end_s": 516,
+   "duration_s": 36,
+   "type": "animation",
+   "shows": "Context-window diagram, mascot shrugging.",
+   "purpose": "Breather.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r12",
+   "start_s": 516,
+   "end_s": 576,
+   "duration_s": 60,
+   "type": "diagram",
+   "shows": "Green bar chart with hand-drawn arrows, green check graphic, highlighted results text.",
+   "purpose": "Success rates.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r13",
+   "start_s": 576,
+   "end_s": 636,
+   "duration_s": 60,
+   "type": "document",
+   "shows": "Highlighted hyperparameter paragraphs, 'Physical Generalization' card.",
+   "purpose": "Fine-tuning details.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r14",
+   "start_s": 636,
+   "end_s": 720,
+   "duration_s": 84,
+   "type": "live",
+   "shows": "Bullet card, jar and bottle clips, mascot with a '10' sign, Mario-shell meme, banana clip, Roll Safe meme.",
+   "purpose": "Generalisation examples and jokes.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r15",
+   "start_s": 720,
+   "end_s": 780,
+   "duration_s": 60,
+   "type": "live",
+   "shows": "Blog text, mascot, coloured blocks and bowls, blog page with sketch, Lego clips.",
+   "purpose": "Tool-use and sorting examples.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r16",
+   "start_s": 780,
+   "end_s": 840,
+   "duration_s": 60,
+   "type": "live",
+   "shows": "'NO supervision' card, robot clips, paper over a bowl.",
+   "purpose": "Emergent behaviour.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r17",
+   "start_s": 840,
+   "end_s": 888,
+   "duration_s": 48,
+   "type": "screenshot",
+   "shows": "X post screenshots with embedded video, a robot clip, a sports clip.",
+   "purpose": "Off-blog wallet example.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r18",
+   "start_s": 888,
+   "end_s": 940,
+   "duration_s": 52,
+   "type": "screenshot",
+   "shows": "Squidward 'FUTURE!' meme, newsletter page with sign-up address, end card with the channel handle and a supporter's name.",
+   "purpose": "Close and plug.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "evidence": {
+  "reference_id": "TMS_VQ2bV58QbH0",
+  "channel": "TwoMinutePapers",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=VQ2bV58QbH0",
+  "inspected": [
+   "shot cuts: PySceneDetect detect-content (default threshold)"
+  ],
+  "not_inspected": [
+   "transitions type, text animation, motion graphics, SFX (need frame or audio review)"
+  ],
+  "tools": [
+   "PySceneDetect detect-content (default threshold)"
+  ]
+ },
+ "detector": "PySceneDetect detect-content (default threshold)",
+ "duration_s": 48.2,
+ "cut_times_s": [
+  2.8,
+  4.433,
+  9.067,
+  11.967,
+  13.967,
+  16.2,
+  24.3,
+  27.6,
+  30.167,
+  36.067,
+  41.4,
+  42.933,
+  45.6,
+  47.8
+ ],
+ "shot_length_s": {
+  "mean": 3.213,
+  "median": 2.667,
+  "p10": 1.573,
+  "p90": 5.673,
+  "min": 0.4,
+  "max": 8.1
+ },
+ "cuts_per_minute": 17.43,
+ "first_cut_s": 2.8,
+ "narration_visual_sync": {
+  "cut_near_speech_boundary_share": 0.286,
+  "tag": "observed"
+ },
+ "sections": [
+  {
+   "start_s": 0.0,
+   "end_s": 10.0,
+   "mean_shot_s": 2.99,
+   "label": "medium"
+  },
+  {
+   "start_s": 10.0,
+   "end_s": 20.0,
+   "mean_shot_s": 4.11,
+   "label": "medium"
+  },
+  {
+   "start_s": 20.0,
+   "end_s": 30.0,
+   "mean_shot_s": 2.93,
+   "label": "medium"
+  },
+  {
+   "start_s": 30.0,
+   "end_s": 40.0,
+   "mean_shot_s": 5.62,
+   "label": "slow"
+  },
+  {
+   "start_s": 40.0,
+   "end_s": 48.2,
+   "mean_shot_s": 1.7,
+   "label": "fast"
+  }
+ ],
+ "audio": {
+  "voice_ratio": 0.989,
+  "music_present": false,
+  "music_notes": {
+   "value": "NOT MEASURED. Needs audio analysis.",
+   "tag": "inferred"
+  }
+ }
+}

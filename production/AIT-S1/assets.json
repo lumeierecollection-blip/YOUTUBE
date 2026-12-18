@@ -1,0 +1,17 @@
+{
+ "video_id": "AIT-S1",
+ "assets": [
+  {"id": "title", "url": "https://arxiv.org/pdf/2201.11903v6", "kind": "pdf_page", "page": 1, "zoom": 4, "clip": [90, 60, 522, 360], "out": "title.png",
+   "origin": "licensed", "class": "A", "licence": "CC BY 4.0 (arXiv abstract page)", "author": "Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Brian Ichter, Fei Xia, Ed H. Chi, Quoc V. Le, Denny Zhou (Google Research)",
+   "source_url": "https://arxiv.org/abs/2201.11903", "shows": "Title, authors and abstract of the chain-of-thought paper", "story_beat": "b2 'This paper', b6 conclusion", "attribution_text": "Wei et al. 2022, arXiv:2201.11903, CC BY 4.0"},
+  {"id": "fig1", "url": "https://arxiv.org/pdf/2201.11903v6", "kind": "pdf_page", "page": 1, "zoom": 4, "clip": [100, 440, 512, 650], "out": "fig1.png",
+   "origin": "licensed", "class": "A", "licence": "CC BY 4.0 (arXiv abstract page)", "author": "Wei et al. (Google Research)",
+   "source_url": "https://arxiv.org/abs/2201.11903", "shows": "Figure 1: standard prompting vs chain-of-thought prompting exemplars", "story_beat": "b1 'examples', b2 method", "attribution_text": "Wei et al. 2022, CC BY 4.0"},
+  {"id": "fig2", "url": "https://arxiv.org/pdf/2201.11903v6", "kind": "pdf_page", "page": 2, "zoom": 6, "clip": [340, 52, 510, 268], "out": "fig2.png",
+   "origin": "licensed", "class": "A", "licence": "CC BY 4.0 (arXiv abstract page)", "author": "Wei et al. (Google Research)",
+   "source_url": "https://arxiv.org/abs/2201.11903", "shows": "Figure 2: GSM8K solve rate, finetuned GPT-3 33, prior best 55, PaLM standard 18, PaLM chain-of-thought 57", "story_beat": "b1 hook, b3, b4", "attribution_text": "Wei et al. 2022, CC BY 4.0"},
+  {"id": "fig4", "url": "https://arxiv.org/pdf/2201.11903v6", "kind": "pdf_page", "page": 5, "zoom": 5, "clip": [300, 52, 518, 400], "out": "fig4.png",
+   "origin": "licensed", "class": "A", "licence": "CC BY 4.0 (arXiv abstract page)", "author": "Wei et al. (Google Research)",
+   "source_url": "https://arxiv.org/abs/2201.11903", "shows": "Figure 4: solve rate vs model scale for LaMDA, GPT and PaLM on GSM8K, SVAMP, MAWPS", "story_beat": "b5 scale", "attribution_text": "Wei et al. 2022, CC BY 4.0"}
+ ]
+}

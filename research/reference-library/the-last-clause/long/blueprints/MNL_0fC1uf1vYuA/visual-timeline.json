@@ -1,0 +1,354 @@
+{
+ "evidence": {
+  "reference_id": "MNL_0fC1uf1vYuA",
+  "channel": "the-last-clause",
+  "format": "long",
+  "source_url": "https://www.youtube.com/watch?v=0fC1uf1vYuA",
+  "inspected": [
+   "rea-video storyboards, three windows: 0-240 s, 434-674 s, 868-1108 s. Shots below are grouped runs of consecutive storyboard cells that I viewed; times are cell times mapped to the video clock."
+  ],
+  "not_inspected": [
+   "240-434 s and 674-868 s (388 s of 1108 s) never viewed",
+   "Rea-video production-method labels (AI video, 3D render, Code render) are not trusted and were ignored",
+   "Whether footage is licensed archival, AI-generated or stock cannot be told from storyboards"
+  ],
+  "tools": [
+   "rea-video storyboard"
+  ]
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "start_s": 0,
+   "end_s": 14.1,
+   "duration_s": 14.1,
+   "type": "diagram",
+   "shows": "Dark grid card with a small cursor marker; symptom list narrated over it.",
+   "purpose": "Holds the viewer on voice while the thesis list is delivered.",
+   "transition_in": "none",
+   "tag": "observed",
+   "narration": "great societies go through the same process before they implode",
+   "motion": "static"
+  },
+  {
+   "id": "s2",
+   "start_s": 14.1,
+   "end_s": 19.3,
+   "duration_s": 5.2,
+   "type": "other",
+   "shows": "Rapid run of glitchy, saturated AI-style clips: a couple in a club, slot-machine and gambling screens, influencers, a livestreamer.",
+   "purpose": "Illustrates celebrity, gambling and spectacle named in the list.",
+   "transition_in": "flash",
+   "tag": "observed",
+   "narration": "celebrities, wealth, outrage, gambling, gooning",
+   "motion": "smeared, shaky"
+  },
+  {
+   "id": "s3",
+   "start_s": 19.3,
+   "end_s": 24.4,
+   "duration_s": 5.1,
+   "type": "diagram",
+   "shows": "Cycle-of-civilisation bell curve with six stage labels.",
+   "purpose": "Anchors the 250-year cycle claim.",
+   "transition_in": "dissolve",
+   "tag": "observed",
+   "narration": "the last of six ages in a cycle of about 250 years"
+  },
+  {
+   "id": "s4",
+   "start_s": 24.4,
+   "end_s": 30.6,
+   "duration_s": 6.2,
+   "type": "other",
+   "shows": "Dark montage of a stadium cage fight, a political figure in a cap, a crowd at a lit white building.",
+   "purpose": "Visualises the cage fight at the White House claim.",
+   "transition_in": "cut",
+   "tag": "observed",
+   "motion": "dark, slow push"
+  },
+  {
+   "id": "s5",
+   "start_s": 30.6,
+   "end_s": 63,
+   "duration_s": 32.4,
+   "type": "other",
+   "shows": "Roman painting and ancient scenes, a restaurant interview of a blonde woman, then period photos of a ruined Reichstag and a colonial gate, a woman with red cloth over her face.",
+   "purpose": "Illustrates the lurid Roman anecdotes with period art and a modern interviewee.",
+   "transition_in": "cut",
+   "tag": "observed"
+  },
+  {
+   "id": "s6",
+   "start_s": 63,
+   "end_s": 85,
+   "duration_s": 22,
+   "type": "other",
+   "shows": "Painted empire panoramas with labels (Roman, Ottoman, British, Persian), cycle curve again at 64 s, dark pages.",
+   "purpose": "Names the empires the video will compare.",
+   "transition_in": "dissolve",
+   "tag": "observed",
+   "overlay_text": "ROMAN EMPIRE, OTTOMAN EMPIRE, BRITISH EMPIRE, PERSIAN EMPIRE"
+  },
+  {
+   "id": "s7",
+   "start_s": 101.5,
+   "end_s": 125.9,
+   "duration_s": 24.4,
+   "type": "document",
+   "shows": "Page of book text (framework passage), then a brief slot-machine interface screenshot.",
+   "purpose": "Quotes the framework definition of decadence.",
+   "transition_in": "cut",
+   "tag": "observed"
+  },
+  {
+   "id": "s8",
+   "start_s": 126.6,
+   "end_s": 143.7,
+   "duration_s": 17.1,
+   "type": "other",
+   "shows": "Sleeping figure, a man eating snacks, a roulette interface, a 'Roman Empire' game title, a spinning card on dark.",
+   "purpose": "Ties gambling and gooning to the ancient decline.",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Roman Empire"
+  },
+  {
+   "id": "s9",
+   "start_s": 143.7,
+   "end_s": 165,
+   "duration_s": 21.3,
+   "type": "map",
+   "shows": "Yellow and red maps of the Roman empire's extent, paintings of feasts, a senate scene and a stabbing painting.",
+   "purpose": "Rome as the classic example: size, elites, violence.",
+   "transition_in": "cut",
+   "tag": "observed",
+   "motion": "slow zoom on paintings"
+  },
+  {
+   "id": "s10",
+   "start_s": 165,
+   "end_s": 211,
+   "duration_s": 46,
+   "type": "archival",
+   "shows": "Montage of Roman paintings blended with a gladiator-fight still, a white flash, a city view, then astronaut on the moon, rocket launch, a car and TV, a 'Future' magazine cover.",
+   "purpose": "Moves from Rome to the 1970s moon-landing optimism.",
+   "transition_in": "flash",
+   "tag": "observed",
+   "narration": "one small step for man"
+  },
+  {
+   "id": "s11",
+   "start_s": 211,
+   "end_s": 233.5,
+   "duration_s": 22.5,
+   "type": "photo",
+   "shows": "Cold-war-era city and rocket-launch close-ups, a car and TV, a Future magazine cover.",
+   "purpose": "Fear and optimism of the 1970s.",
+   "transition_in": "dissolve",
+   "tag": "observed"
+  },
+  {
+   "id": "s11b",
+   "start_s": 233.5,
+   "end_s": 240,
+   "duration_s": 6.5,
+   "type": "diagram",
+   "shows": "Line chart with grey bars on a dark card (trust in government over time).",
+   "purpose": "Shows the trust drop from 77 percent to about a quarter.",
+   "transition_in": "dissolve",
+   "tag": "observed"
+  },
+  {
+   "id": "s12",
+   "start_s": 434,
+   "end_s": 464,
+   "duration_s": 30,
+   "type": "other",
+   "shows": "Timeline-style card, black-and-white portrait of an elderly man, white text page, dark room with screens, a retro PC room and street, a Matrix poster.",
+   "purpose": "Carthage and the lost-rival moment, then the late-90s mood.",
+   "transition_in": "cut",
+   "tag": "observed"
+  },
+  {
+   "id": "s13",
+   "start_s": 464,
+   "end_s": 470,
+   "duration_s": 6,
+   "type": "other",
+   "shows": "Flickering collage of early-2000s poster and cover art, about 11 cells in 6 s.",
+   "purpose": "Aesthetic experimentation of the 2000s named in the narration.",
+   "transition_in": "cut",
+   "tag": "observed",
+   "motion": "rapid flicker"
+  },
+  {
+   "id": "s14",
+   "start_s": 470,
+   "end_s": 494,
+   "duration_s": 24,
+   "type": "screenshot",
+   "shows": "Forum post with a highlighted yellow sentence ('The world peaked in 2007') on a white page.",
+   "purpose": "Nostalgia evidence quoted from a comment.",
+   "transition_in": "dissolve",
+   "tag": "observed",
+   "overlay_text": "The world peaked in 2007"
+  },
+  {
+   "id": "s15",
+   "start_s": 494,
+   "end_s": 560,
+   "duration_s": 66,
+   "type": "title_card",
+   "shows": "Year cards (1997, 1998; 2000, 2001, 2002), a 'Playing PS2 in the 2000s' title, a headline about a worlds fair and the telephone, factory workers, a container-ship and a YouTube homepage screenshot.",
+   "purpose": "First/second/third shifts: offshoring, property, internet.",
+   "transition_in": "dissolve",
+   "tag": "observed",
+   "overlay_text": "Playing PS2 in the 2000s"
+  },
+  {
+   "id": "s16",
+   "start_s": 560,
+   "end_s": 603,
+   "duration_s": 43,
+   "type": "map",
+   "shows": "Map of Europe with highlights, article text on tax avoidance, a Roman painting and a harbour.",
+   "purpose": "Tax avoidance and Rome's grain parallel.",
+   "transition_in": "cut",
+   "tag": "observed"
+  },
+  {
+   "id": "s17",
+   "start_s": 603,
+   "end_s": 640,
+   "duration_s": 37,
+   "type": "title_card",
+   "shows": "Year cards 2004, 2005, 2006 then 2007, a phone in hand, a presenter on stage with an 'iPhone' title, Netflix logo, a store front, Twitter logo.",
+   "purpose": "2007 pivot: iPhone, Netflix, Twitter.",
+   "transition_in": "dissolve",
+   "tag": "observed",
+   "overlay_text": "2007; iPhone; Netflix"
+  },
+  {
+   "id": "s18",
+   "start_s": 640,
+   "end_s": 672,
+   "duration_s": 32,
+   "type": "archival",
+   "shows": "News-style bank-run footage (Northern Rock), a reality-show cast, Airbnb logo, phones with app icons, a debt chart.",
+   "purpose": "Financial crisis, apps, debt.",
+   "transition_in": "cut",
+   "tag": "observed"
+  },
+  {
+   "id": "s19",
+   "start_s": 672.5,
+   "end_s": 674,
+   "duration_s": 1.5,
+   "type": "photo",
+   "shows": "Black-and-white portrait of a man in a suit (last cell of the window).",
+   "purpose": "Huxley and Orwell passage begins.",
+   "transition_in": "cut",
+   "tag": "observed"
+  },
+  {
+   "id": "s20",
+   "start_s": 868,
+   "end_s": 903,
+   "duration_s": 35,
+   "type": "title_card",
+   "shows": "Subscribe and calendar icon cards, a luxury car interior with on-screen text, a man in a sweater, a quote card (a former Facebook data head), then 'Future' magazine covers in rapid sequence.",
+   "purpose": "Subscription economy and the flying-cars quote.",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "The best minds of my generation are thinking about how to make people click ads"
+  },
+  {
+   "id": "s21",
+   "start_s": 904,
+   "end_s": 924,
+   "duration_s": 20,
+   "type": "screenshot",
+   "shows": "Year cards 2019 and 2020, a laptop, a creator-platform logo, a phone, a meme-stock update screenshot, sports-betting adverts.",
+   "purpose": "2020: stimulus, apps, stocks, betting.",
+   "transition_in": "cut",
+   "tag": "observed"
+  },
+  {
+   "id": "s22",
+   "start_s": 924,
+   "end_s": 947,
+   "duration_s": 23,
+   "type": "title_card",
+   "shows": "Prediction-market logos (Polymarket, Kalshi) on solid-colour cards, stacks of cash, an explosion, a Roman painting, poker hands, Venice-era paintings, a book page.",
+   "purpose": "Betting revolution and the Venice gambling parallel.",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "Polymarket; Kalshi"
+  },
+  {
+   "id": "s23",
+   "start_s": 947,
+   "end_s": 966,
+   "duration_s": 19,
+   "type": "document",
+   "shows": "Year cards 2022 and 2023 and a book page with a highlighted sentence ('Neither is decadence physical').",
+   "purpose": "Where the model fails.",
+   "transition_in": "dissolve",
+   "tag": "observed"
+  },
+  {
+   "id": "s24",
+   "start_s": 966,
+   "end_s": 1038,
+   "duration_s": 72,
+   "type": "other",
+   "shows": "Gaming-store front, Roman paintings, aerial city views, apartment blocks, an elderly couple, a sad person, praying hands, a house, cash; a news report on record-low fertility, nappy aisle, anchors on TV.",
+   "purpose": "Sparta's fertility collapse and today's birth-rate statistics.",
+   "transition_in": "cut",
+   "tag": "observed"
+  },
+  {
+   "id": "s25",
+   "start_s": 1038,
+   "end_s": 1066,
+   "duration_s": 28,
+   "type": "document",
+   "shows": "Book page of the 'citizens will no longer make an effort' passage, a crowd, a soldier with 'We are cooked' text, a 'goat washed' slang graphic.",
+   "purpose": "Bleakest quote and the slang that mirrors it.",
+   "transition_in": "cut",
+   "tag": "observed",
+   "overlay_text": "We are cooked; When you find out your goat washed"
+  },
+  {
+   "id": "s26",
+   "start_s": 1066,
+   "end_s": 1099,
+   "duration_s": 33,
+   "type": "other",
+   "shows": "Book-page quote, a hand with a TV remote, painted ancient scenes, bank-note and document stack, a bright GDP news banner '+3.4%', two robots shaking hands, a stock chart.",
+   "purpose": "Modern wealth hides decline.",
+   "transition_in": "dissolve",
+   "tag": "observed",
+   "narration": "GDP growth, AI growth, stock growth"
+  },
+  {
+   "id": "s27",
+   "start_s": 1100,
+   "end_s": 1108,
+   "duration_s": 8,
+   "type": "other",
+   "shows": "Fast final montage of paintings, crowds, riot, escalators, casino footage, a stock candle chart, a news wall.",
+   "purpose": "Visual summary before the unresolved ending.",
+   "transition_in": "cut",
+   "tag": "observed",
+   "motion": "about 0.3 s per shot"
+  }
+ ],
+ "coverage": {
+  "shots_total": 240,
+  "shots_inspected_by_frame": 240,
+  "share_of_runtime_inspected": 0.65,
+  "note": "Viewed 3 windows of 1108 s (720 s). The 27 rows above group about 240 rea shots, so within the viewed windows only the dominant runs are listed; fast montages are summarised as one row. Window shot counts are the sum of the 64, 80 and 96 rea shots in the three storyboards."
+ }
+}

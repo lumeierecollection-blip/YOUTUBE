@@ -1,0 +1,85 @@
+{
+ "video_id": "AIT-S1",
+ "reference_id": "ai-tested faceless Shorts formula B (AIS_tS1vbbKy-nE, BCS_zGDTVZdRHWE, BCS_bncKD7P4VoU faceless parts)",
+ "format": "shorts",
+ "reviewer": "claude-session-review-pass (same agent as producer)",
+ "producer": "claude-session-production-pass",
+ "revision": 0,
+ "evidence_viewed": [
+  "contact sheet of build run 50184754951 (2 s cadence)",
+  "assemble-report.json, measure/*.json, gates.json, visual-clean.json",
+  "production evidence.md and script.json",
+  "reference FORMULA.md measurements"
+ ],
+ "reviewer_separation": "Reviewer separation NOT achieved: the owner required one agent for the whole run, so the same agent (Claude, this session) produced and reviewed this video. The review pass was done after production, against the reference formula, measurements and frames, but it is not independent. This review therefore cannot accept the video, whatever the score.",
+ "audio_note": "Audio not listened to by a human or by the reviewer. Audio is UNVERIFIED; score capped at 50 per owner rule (no passing subjective audio score from measurements alone).",
+ "scores": {
+  "script_structure": 85,
+  "hook": 80,
+  "storytelling": 80,
+  "visual_sequence": 74,
+  "clip_relevance": 90,
+  "editing_rhythm": 80,
+  "motion": 66,
+  "audio": 50,
+  "thumbnail": 0,
+  "overall_similarity": 75
+ },
+ "differences": [
+  {
+   "area": "visual_sequence",
+   "severity": "major",
+   "reference_t_s": null,
+   "new_t_s": 4.0,
+   "reference": "bycloud zooms into one paper element at a readable size",
+   "new": "Figure 1 (4.0-7.4 s) and the abstract (26-29.7 s) are shown whole, so text is too small to read on a phone",
+   "correction": "show only the relevant boxes of Figure 1 and only the two abstract lines, with cover fit",
+   "route_to": "visual_plan"
+  },
+  {
+   "area": "motion",
+   "severity": "major",
+   "reference_t_s": null,
+   "new_t_s": null,
+   "reference": "paper explainers tilt in each new page and zoom to each figure",
+   "new": "most shots are slow pushes; only one tilt-in",
+   "correction": "tilt in every new page or figure, and add a quick zoom to each highlight",
+   "route_to": "assembly"
+  },
+  {
+   "area": "hook",
+   "severity": "minor",
+   "reference_t_s": 0.0,
+   "new_t_s": 0.0,
+   "reference": "the hook claim is repeated as a yellow title card at the top",
+   "new": "the claim is only spoken and captioned",
+   "correction": "add a yellow title card at the top for the first 2 s",
+   "route_to": "visual_plan"
+  },
+  {
+   "area": "thumbnail",
+   "severity": "major",
+   "reference_t_s": null,
+   "new_t_s": null,
+   "reference": "1280x720 centred 9:16 frame over a blurred copy",
+   "new": "no thumbnail produced",
+   "correction": "make the blueprint thumbnail from the '57%' frame",
+   "route_to": "thumbnail"
+  },
+  {
+   "area": "audio",
+   "severity": "major",
+   "reference_t_s": null,
+   "new_t_s": null,
+   "reference": "faceless references -19.7 to -21.3 LUFS",
+   "new": "-17.9 LUFS, TP -2.3; not listened to",
+   "correction": "owner listening review required",
+   "route_to": "audio"
+  }
+ ],
+ "critical_failures": [],
+ "technical_gates_passed": true,
+ "verdict": "revise",
+ "reviewer_independent": false,
+ "human_audio_approved": false
+}

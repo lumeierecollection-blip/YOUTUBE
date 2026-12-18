@@ -1,0 +1,29 @@
+{
+ "targets": {
+  "voice_I": -18.5,
+  "music_I": -40,
+  "sfx_I": -30,
+  "final_I": -18,
+  "final_TP": -1.5
+ },
+ "final_mix": {
+  "lufs": -18.0,
+  "true_peak_dbtp": -1.5,
+  "lra": 1.8
+ },
+ "voice": {
+  "lufs": -18.5,
+  "true_peak_dbtp": -3.0,
+  "lra": 2.0
+ },
+ "music": {
+  "lufs": -39.8,
+  "true_peak_dbtp": -27.3,
+  "lra": 3.6
+ },
+ "sfx": {
+  "lufs": -30.1,
+  "true_peak_dbtp": -10.1,
+  "lra": 6.9
+ }
+}

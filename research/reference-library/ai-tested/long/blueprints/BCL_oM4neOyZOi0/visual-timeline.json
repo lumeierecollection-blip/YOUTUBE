@@ -1,0 +1,181 @@
+{
+ "evidence": {
+  "reference_id": "BCL_oM4neOyZOi0",
+  "channel": "bycloud",
+  "format": "long",
+  "source_url": "https://www.youtube.com/watch?v=oM4neOyZOi0",
+  "inspected": [
+   "Viewed one contact sheet at one frame per 12.4 s covering 0-1190 s of 1190 s."
+  ],
+  "not_inspected": [
+   "Frames between the sampled frames were not seen, so shorter inserts may be missing.",
+   "Narration alignment is by ASR time against the sampled frame time stamp; it was not checked frame by frame.",
+   "Audio was not reviewed."
+  ],
+  "tools": [
+   "ffmpeg contact sheet (one frame every 12.4 s)"
+  ]
+ },
+ "coverage": {
+  "shots_total": 14,
+  "shots_inspected_by_frame": 14,
+  "share_of_runtime_inspected": 1.0,
+  "note": "Viewed one contact sheet at one frame per 12.4 s covering 0-1190 s of 1190 s. Rows group consecutive sampled frames that show the same kind of picture; they are not individual cuts."
+ },
+ "shots": [
+  {
+   "id": "r1",
+   "start_s": 0,
+   "end_s": 37,
+   "duration_s": 37,
+   "type": "screenshot",
+   "shows": "Tweet screenshot with the mascot, an LLM diagram, a paper diagram, the mascot with glasses.",
+   "purpose": "Open with the quote and the confusion.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r2",
+   "start_s": 37,
+   "end_s": 62,
+   "duration_s": 25,
+   "type": "photo",
+   "shows": "Mascot in a grey panel with an exclamation mark, a desktop-wallpaper image.",
+   "purpose": "Joke breather before the sponsor.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r3",
+   "start_s": 62,
+   "end_s": 136,
+   "duration_s": 74,
+   "type": "ui_demo",
+   "shows": "Keyboard keys, a bold 'UNIVERSAL AGENT SUPPORT' text card, terminal and code-editor screens.",
+   "purpose": "Sponsor read.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r4",
+   "start_s": 136,
+   "end_s": 215,
+   "duration_s": 79,
+   "type": "photo",
+   "shows": "Logo wall of customers, a vertical line with the title 'JEPA', an 'A view' card, a meme cat photo, a photo grid.",
+   "purpose": "Introduce views.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r5",
+   "start_s": 215,
+   "end_s": 345,
+   "duration_s": 130,
+   "type": "animation",
+   "shows": "Photo grid, pink blob around a cat, context-encoder and target-encoder diagram with a diffusion strip, glowing treasure chest, a 'The Entropy Problem' card, sky photos labelled entropy.",
+   "purpose": "Explain the benefit over pixel prediction.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r6",
+   "start_s": 345,
+   "end_s": 440,
+   "duration_s": 95,
+   "type": "animation",
+   "shows": "Computing-trend chart, a man with a magnifier, step cards for context encoder, target encoder and predictor, cats with a red cross over generated images.",
+   "purpose": "Show the three components and uses.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r7",
+   "start_s": 440,
+   "end_s": 535,
+   "duration_s": 95,
+   "type": "diagram",
+   "shows": "Representation-extraction diagram, a 'Latent prediction for world modeling' card, highlighted paper figures, then a result diagram.",
+   "purpose": "Uses two and three.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r8",
+   "start_s": 535,
+   "end_s": 645,
+   "duration_s": 110,
+   "type": "animation",
+   "shows": "AI-economy video thumbnail, a dachshund image, noise and de-noise diagrams, mascot overlay, blob and 'Bad embedding' diagrams.",
+   "purpose": "Planning and why the latent space matters.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r9",
+   "start_s": 645,
+   "end_s": 780,
+   "duration_s": 135,
+   "type": "animation",
+   "shows": "Latent-space blob animations, a day-night cycle card, mascot, driving clip, 'The Shortcut' diagram and scatter plots.",
+   "purpose": "Explain the collapse.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r10",
+   "start_s": 780,
+   "end_s": 880,
+   "duration_s": 100,
+   "type": "diagram",
+   "shows": "Collapse diagram, 'Using a Slowly Moving Target' axis plots, paper pages, mixing-desk photo.",
+   "purpose": "Moving-average fix.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r11",
+   "start_s": 880,
+   "end_s": 960,
+   "duration_s": 80,
+   "type": "document",
+   "shows": "Maths page, a mascot with an old machine drawing, an 'Exponential Moving Average / Regularization Terms' text card, a PubMed page.",
+   "purpose": "Principled approaches.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r12",
+   "start_s": 960,
+   "end_s": 1060,
+   "duration_s": 100,
+   "type": "animation",
+   "shows": "Contrastive-learning figure, scatter plots, cross-correlation matrix animation, server-room photo, a cliff illustration.",
+   "purpose": "Information-maximisation methods.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r13",
+   "start_s": 1060,
+   "end_s": 1120,
+   "duration_s": 60,
+   "type": "document",
+   "shows": "Highlighted abstract of the November 2025 paper, result tables, dimensional-collapse and healthy-embedding animations.",
+   "purpose": "Newest method.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r14",
+   "start_s": 1120,
+   "end_s": 1190,
+   "duration_s": 70,
+   "type": "screenshot",
+   "shows": "Course-platform screens, a 'Frontier LLM knowledge' Bugs Bunny meme, a '40% OFF YEARLY PLAN CODE: EARLY' card, end card.",
+   "purpose": "Own-product plug and end card.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  }
+ ]
+}

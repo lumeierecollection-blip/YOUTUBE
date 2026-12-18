@@ -1,0 +1,224 @@
+{
+ "video_id": "HP-S1",
+ "channel": "hidden-past",
+ "format": "shorts",
+ "reference_id": "HPS_3wFAMwKi3O0",
+ "reference_role": "structure only: beat functions and order, hook type, pace, ending pattern. No wording, footage, map frame or caption cue is reused.",
+ "subject": "The Northwest Angle of Minnesota",
+ "title_draft": "Why Part of Minnesota Is Stuck Behind Canada",
+ "voice": {
+  "engine": "edge-tts (unofficial Microsoft endpoint, no key, disclosed)",
+  "name": "en-US-AndrewNeural",
+  "rate": "+18%",
+  "r1_note": "r0 used en-US-GuyNeural at +38%. r1 trial: AndrewNeural at +28% (slower per reviewer; measured F0 spread over a test paragraph 4.35 vs 4.08 semitones at +30%, so slightly less flat by that crude measure; no listening was possible). Rate raised from the planned +24% to +28% because +24% ran 35.2 s, over the cap.",
+  "r2_note": "r1 AndrewNeural +28% measured 240.6 wpm in review r1 (reference maximum 234). r2: +18% and 11 fewer words; no listening was possible, so naturalness is unjudged."
+ },
+ "timing": {
+  "within_beat_gap_s": 0.12,
+  "between_beat_gap_s": 0.2,
+  "tail_s": 0.6,
+  "max_total_s": 35.0
+ },
+ "architecture": {
+  "hook_type": "Concrete oddity stated in the first sentence ('a piece of Minnesota you can only drive to through Canada'), cause teased in the second ('a bad map is the reason'). Changed in r1 from the r0 belief-then-contradiction hook after the independent review called it a straw man; the reference 3wFAM hook is belief-then-contradiction, so this is a disclosed departure.",
+  "opening": "Two sentences, speech at the first frame, no greeting. The Angle polygon is highlighted amber from t=0 and the pin lands on the word 'piece'.",
+  "beat_functions_in_order": [
+   "hook",
+   "context",
+   "escalation",
+   "reveal",
+   "evidence",
+   "turn",
+   "cta"
+  ],
+  "reference_beat_functions_in_order": [
+   "hook",
+   "context",
+   "escalation",
+   "reveal",
+   "evidence",
+   "turn",
+   "cta"
+  ],
+  "curiosity_gap": "Why is part of Minnesota only reachable through Canada, and what bad map caused it? Opened in b1, a reaction beat at the end of b3 ('the line pointed at nothing') delays the answer, closed in b4 and b5.",
+  "ending_pattern": "Place punchline (northernmost point, road crosses Manitoba), then a spoken sign-off of 5 words. Reference: Detroit punchline then a 12-word sign-off.",
+  "evidence_presentation": "Each figure is drawn on a map as it is spoken: highlighted state, treaty line, oval and river, 1818 line, filled region, route."
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "function": "hook",
+   "sentences": [
+    "There is a piece of Minnesota you can only drive to through Canada.",
+    "A bad map is why."
+   ],
+   "facts": [
+    "F6"
+   ],
+   "devices": [
+    "concrete oddity, then cause teased"
+   ]
+  },
+  {
+   "id": "b2",
+   "function": "context",
+   "sentences": [
+    "The peace treaty ran the border to Lake of the Woods' northwest point, then due west to the Mississippi."
+   ],
+   "facts": [
+    "F1"
+   ],
+   "devices": [
+    "definition of the line"
+   ]
+  },
+  {
+   "id": "b3",
+   "function": "escalation",
+   "sentences": [
+    "Negotiators trusted a map that drew the lake as an oval.",
+    "The real Mississippi never reaches that far north.",
+    "So the line pointed at nothing."
+   ],
+   "facts": [
+    "F3",
+    "F8"
+   ],
+   "devices": [
+    "two nested errors",
+    "numbers on map",
+    "reaction beat before the reveal"
+   ]
+  },
+  {
+   "id": "b4",
+   "function": "reveal",
+   "sentences": [
+    "So in 1818, the line moved: from the lake's northwest point due south to the 49th parallel, then west."
+   ],
+   "facts": [
+    "F2"
+   ],
+   "devices": [
+    "named line",
+    "the fix that creates the oddity"
+   ]
+  },
+  {
+   "id": "b5",
+   "function": "evidence",
+   "sentences": [
+    "That left the Angle in the US, with only 149 residents."
+   ],
+   "facts": [
+    "F2",
+    "F5"
+   ],
+   "devices": [
+    "one spoken figure (149); the area (about 125 square miles) is on screen only"
+   ]
+  },
+  {
+   "id": "b6",
+   "function": "turn",
+   "sentences": [
+    "It is the northernmost point of the contiguous United States.",
+    "By road, you must cross Manitoba."
+   ],
+   "facts": [
+    "F7",
+    "F6"
+   ],
+   "devices": [
+    "punchline fact"
+   ]
+  },
+  {
+   "id": "b7",
+   "function": "cta",
+   "sentences": [
+    "Subscribe for more hidden geography."
+   ],
+   "facts": [],
+   "devices": [
+    "spoken subscribe request"
+   ]
+  }
+ ],
+ "new_script_check": {
+  "tool": "tools/blueprint/measure.py on ASR of the final mastered audio (faster-whisper base.en int8), run 50168046981; first-word time from assemble-report.json (word timing from the TTS engine)",
+  "reference_aggregate": "research/reference-library/hidden-past/shorts/FORMULA.md (4 references; 3wFAM is the structure reference)",
+  "checks": [
+   {
+    "measure": "beats",
+    "reference": "7 (hook, context, escalation, reveal, evidence, turn, cta)",
+    "new": "7, same function order",
+    "match": true
+   },
+   {
+    "measure": "hook type",
+    "reference": "belief then contradiction",
+    "new": "concrete oddity then teased cause (b1: 'There is a piece of Minnesota you can only drive to through Canada. A bad map is why.'). Disclosed departure after review r0.",
+    "match": false
+   },
+   {
+    "measure": "words per second of runtime",
+    "reference": "3.07-3.83 (median 3.39)",
+    "new": "3.45 (113 words / 32.8 s)",
+    "match": true
+   },
+   {
+    "measure": "words per minute of speech",
+    "reference": "198-234 (median 214)",
+    "new": "207.2 (measure.py on ASR)",
+    "match": true
+   },
+   {
+    "measure": "first speech, s",
+    "reference": "0.10-0.42",
+    "new": "0.03 (assemble-report.json)",
+    "match": true
+   },
+   {
+    "measure": "last beat starts at share of runtime",
+    "reference": "80-95 %",
+    "new": "93.1 % (30.45 / 32.7)",
+    "match": true
+   },
+   {
+    "measure": "duration, s",
+    "reference": "42.8-59.9 (all over the 35 s cap)",
+    "new": "32.8",
+    "match": "intended departure: policy cap"
+   },
+   {
+    "measure": "mean sentence length, words",
+    "reference": "22.6 for 3wFAM (ASR-based, flagged unreliable in the formula)",
+    "new": "11.3 (ASR measure.py; our script is known text)",
+    "match": false
+   },
+   {
+    "measure": "spoken numbers",
+    "reference": "0-3",
+    "new": "2 by measure.py (1818, 149); '49th' is spoken as well and is not matched by the regex, so 3 in total. 1783, 125 sq mi, 2020 and 1755 are on screen only.",
+    "match": true
+   },
+   {
+    "measure": "closing sign-off words",
+    "reference": "12 (3wFAM)",
+    "new": "5",
+    "match": false
+   },
+   {
+    "measure": "questions asked aloud",
+    "reference": "0-1",
+    "new": "0",
+    "match": true
+   }
+  ],
+  "differences": "Hook type departs from the reference (disclosed). Sentences are shorter and the sign-off is shorter than in the reference; the second follows the 35 s cap. The plan has 23 events, a median gap of about 1.3 s and a longest gap of about 2.9 s, with a timed pill change inside every stretch over 2 s and one pill at a time; the reference changes about every 2 s.",
+  "not_an_acceptance_score": true
+ },
+ "revision": 2,
+ "subject_note": "r1: spoken years cut from four to three (1783, 1818, 2020); the 1755 map year is shown on screen only."
+}

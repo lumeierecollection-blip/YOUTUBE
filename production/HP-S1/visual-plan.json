@@ -1,0 +1,202 @@
+{
+ "revision": 2,
+ "evidence": {
+  "reference_id": "HPS_3wFAMwKi3O0",
+  "channel": "hidden-past",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=3wFAMwKi3O0",
+  "inspected": [
+   "Plan written from the reference visual timeline (structure only), the r0 and r1 REVISION-REQUEST.md files and the event times of run 50168046981"
+  ],
+  "not_inspected": [
+   "The producer does not review the final render; see self-check.md"
+  ],
+  "tools": [
+   "tools/hp-assemble/assemble.py",
+   "tools/hp-assemble/map.html",
+   "tools/hp-assemble/prep_basemap.py"
+  ]
+ },
+ "video_id": "HP-S1",
+ "shots": [
+  {
+   "id": "s1",
+   "start_s": 0.0,
+   "end_s": 2.967,
+   "duration_s": 2.967,
+   "type": "map",
+   "shows": "Landsat satellite map of Minnesota and southern Canada. The Angle is amber and pulsing from t=0 inside a thin Minnesota outline; a pink pin and NORTHWEST ANGLE pill land at 'piece' (0.40 s); the pill is replaced by ONLY ROUTE: THROUGH CANADA with a dashed green hint route at 'drive'.",
+   "narration": "There is a piece of Minnesota you can only drive to through Canada.",
+   "motion": "Slow push north from the whole state to the Angle.",
+   "beat": "b1",
+   "tag": "inferred",
+   "status": "rendered; times from assemble-report.json"
+  },
+  {
+   "id": "s2",
+   "start_s": 2.967,
+   "end_s": 7.906,
+   "duration_s": 4.939,
+   "type": "map",
+   "shows": "Zoom onto the Angle at 'bad'; one pill at a time: 1783: TREATY OF PARIS at 'treaty', LAKE OF THE WOODS (cyan outline, yellow pin on its northwest point) at 'Lake', a red line drawing due west at 'due'.",
+   "narration": "A bad map is why. The peace treaty ran the border to Lake of the Woods' northwest point, then due west to the Mississippi.",
+   "motion": "1.3 s eased dolly to zoom 560, then slow drift; red line draws over 1.6 s.",
+   "beat": "b1-b2",
+   "tag": "inferred",
+   "status": "rendered; times from assemble-report.json"
+  },
+  {
+   "id": "s3",
+   "start_s": 7.906,
+   "end_s": 11.698,
+   "duration_s": 3.792,
+   "type": "map",
+   "shows": "Camera pulls back; the Mississippi is highlighted (MISSISSIPPI RIVER, then 1783: LINE ENDS AT THE RIVER); at 'lake' a dashed white oval grows around the real lake with the pill 1755 MITCHELL MAP: OVAL LAKE (ILLUSTRATION).",
+   "narration": "...to the Mississippi. Negotiators trusted a map that drew the lake as an oval.",
+   "motion": "1.0 s eased pull back, zoom 330.",
+   "beat": "b2-b3",
+   "tag": "inferred",
+   "status": "rendered; times from assemble-report.json"
+  },
+  {
+   "id": "s4",
+   "start_s": 11.698,
+   "end_s": 15.445,
+   "duration_s": 3.747,
+   "type": "map",
+   "shows": "Camera moves south so the river's north end and the lake sit above the caption band; cyan pin and RIVER'S NORTH END: 47.5N pill; bracket and LINE AT 49.4N: 1.9 DEG NORTH OF IT pill at 'far'; red X and NO RIVER THERE pill at 'nothing'.",
+   "narration": "The real Mississippi never reaches that far north. So the line pointed at nothing.",
+   "motion": "1.0 s move, zoom 400 to 415.",
+   "beat": "b3",
+   "tag": "inferred",
+   "status": "rendered; times from assemble-report.json"
+  },
+  {
+   "id": "s5",
+   "start_s": 15.445,
+   "end_s": 21.666,
+   "duration_s": 6.221,
+   "type": "map",
+   "shows": "Dolly in on the Angle; CONVENTION OF 1818, then THE FIX: MOVE THE LINE; yellow pin returns at 'northwest', a yellow line draws due south at 'south' (pill 1818: DUE SOUTH) and the 49th parallel draws west at '49th' (pill 49TH PARALLEL).",
+   "narration": "So in 1818, the line moved: from the lake's northwest point due south to the 49th parallel, then west.",
+   "motion": "0.9 s dolly, zoom 920 to 1000.",
+   "beat": "b4",
+   "tag": "inferred",
+   "status": "rendered; times from assemble-report.json"
+  },
+  {
+   "id": "s6",
+   "start_s": 21.666,
+   "end_s": 25.355,
+   "duration_s": 3.689,
+   "type": "map",
+   "shows": "Close on the Angle (zoom 1650 to 1800). THE ANGLE: US TERRITORY at 'US'; 149 white dots (one per resident, placement illustrative and labelled in a small note) appear at '149' with the pill 149 RESIDENTS (2020) and about 125 SQ MI.",
+   "narration": "That left the Angle in the US, with only 149 residents.",
+   "motion": "1.1 s dolly in, slow drift.",
+   "beat": "b5",
+   "tag": "inferred",
+   "status": "rendered; times from assemble-report.json"
+  },
+  {
+   "id": "s7",
+   "start_s": 25.355,
+   "end_s": 28.232,
+   "duration_s": 2.877,
+   "type": "map",
+   "shows": "Pull back to zoom 800; NORTHERNMOST POINT OF THE CONTIGUOUS US, then LATITUDE 49.4N.",
+   "narration": "It is the northernmost point of the contiguous United States.",
+   "motion": "1.1 s pull back.",
+   "beat": "b6",
+   "tag": "inferred",
+   "status": "rendered; times from assemble-report.json"
+  },
+  {
+   "id": "s8",
+   "start_s": 28.232,
+   "end_s": 29.14,
+   "duration_s": 0.908,
+   "type": "map",
+   "shows": "Wider view; a solid yellow route (schematic, labelled) starts at the mainland near MN Hwy 313 (pill MN HWY 313 TO THE BORDER) and an arrow heads north.",
+   "narration": "By road, you must cross...",
+   "motion": "0.7 s move to zoom 560, then push in.",
+   "beat": "b6",
+   "tag": "inferred",
+   "status": "rendered; times from assemble-report.json"
+  },
+  {
+   "id": "s9",
+   "start_s": 29.14,
+   "end_s": 32.706,
+   "duration_s": 3.566,
+   "type": "map",
+   "shows": "Payoff: Canada tints flat red, the yellow route with an arrow runs through MANITOBA into the Angle; pill ROUTE: THROUGH MANITOBA, then MORE HIDDEN GEOGRAPHY; a small credit line for the imagery and map data in the last second. No end card.",
+   "narration": "...Manitoba. Subscribe for more hidden geography.",
+   "motion": "0.6 s dolly to zoom 760 then push in to 900.",
+   "beat": "b6-b7",
+   "tag": "inferred",
+   "status": "rendered; times from assemble-report.json"
+  }
+ ],
+ "coverage": {
+  "shots_total": 9,
+  "events_total": 23,
+  "note": "Times are from assemble-report.json of run 50168046981. The pills between events are timed from these events in map.html."
+ },
+ "cut_rhythm": {
+  "reference_new_visual_about_every_s": 2,
+  "new_event_count": 23,
+  "new_event_gaps_s": [
+   0.37,
+   1.28,
+   1.28,
+   1.66,
+   1.0,
+   1.8,
+   0.48,
+   2.73,
+   1.07,
+   1.53,
+   1.41,
+   0.81,
+   2.75,
+   0.5,
+   0.92,
+   2.05,
+   0.96,
+   0.96,
+   1.77,
+   2.88,
+   0.91,
+   1.31
+  ],
+  "max_event_gap_s": 2.88,
+  "median_event_gap_s": 1.28,
+  "note": "Event gaps count the plan events only. Each stretch longer than 2 s also has a timed pill change or pin (map.html), at most one pill on screen at a time."
+ },
+ "event_times_s": {
+  "t0": 0.03,
+  "angle_pin": 0.401,
+  "drive": 1.683,
+  "cam1": 2.967,
+  "treaty": 4.627,
+  "lotw": 5.623,
+  "line1783": 7.424,
+  "cam2": 7.906,
+  "oval": 10.632,
+  "cam3": 11.698,
+  "gap": 13.229,
+  "react": 14.639,
+  "cam4": 15.445,
+  "nwback": 18.196,
+  "south": 18.697,
+  "parallel": 19.616,
+  "cam5": 21.666,
+  "usside": 22.627,
+  "pop": 23.584,
+  "cam6": 25.355,
+  "cam7": 28.232,
+  "cam8": 29.14,
+  "subscribe": 30.447
+ },
+ "event_triggers": "production/HP-S1/plan-events.json (each event fires at a spoken word)"
+}

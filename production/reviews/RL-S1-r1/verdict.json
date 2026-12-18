@@ -1,0 +1,17 @@
+{
+ "video_id": "RL-S1-r1",
+ "format": "shorts",
+ "score": 69,
+ "critical_failures": [
+  {
+   "id": "text_unreadable_or_clipped",
+   "evidence": "Footer line 'StatsBomb event and 360 freeze-frame data. Only players in camera view are po...' is cut at both frame edges in every frame of the sheet (e.g. frames 1, 2, 5, 11). It carries the data attribution and the camera-view caveat."
+  }
+ ],
+ "technical_gates_passed": true,
+ "accepted": false,
+ "reject_reasons": [
+  "score 69 below 85",
+  "critical failure: text_unreadable_or_clipped"
+ ]
+}

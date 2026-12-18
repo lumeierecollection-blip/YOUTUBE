@@ -1,0 +1,77 @@
+{
+ "evidence": {
+  "reference_id": "BCS_bncKD7P4VoU",
+  "channel": "bycloud",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/shorts/bncKD7P4VoU",
+  "inspected": [
+   "ASR transcript lines 0-55.4 s (sensevoice-small-int8 (sherpa-onnx))",
+   "contact sheet at 2 s cadence, 240p (viewed 2026-12-18)"
+  ],
+  "not_inspected": [
+   "frames between samples",
+   "audio by ear",
+   "small caption text"
+  ],
+  "tools": [
+   "ffmpeg contact sheet",
+   "PySceneDetect"
+  ]
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "start_s": 0,
+   "end_s": 5,
+   "duration_s": 5,
+   "type": "talking_head",
+   "shows": "presenter on camera over paper page with yellow title card",
+   "purpose": "opens with a face: not faceless",
+   "tag": "observed",
+   "equivalent_needed": "replace with the paper page plus title card only"
+  },
+  {
+   "id": "s2",
+   "start_s": 5,
+   "end_s": 12,
+   "duration_s": 7,
+   "type": "document",
+   "shows": "paper first page tilting on orange background, word captions",
+   "purpose": "establish the source",
+   "tag": "observed"
+  },
+  {
+   "id": "s3",
+   "start_s": 12,
+   "end_s": 20,
+   "duration_s": 8,
+   "type": "diagram",
+   "shows": "paper figure: complexity band, NCA grids",
+   "purpose": "explain the method",
+   "tag": "observed"
+  },
+  {
+   "id": "s4",
+   "start_s": 31,
+   "end_s": 40,
+   "duration_s": 9,
+   "type": "diagram",
+   "shows": "loss-curve chart from the paper with a big 1.6 number pop",
+   "purpose": "quantified proof",
+   "tag": "observed"
+  },
+  {
+   "id": "s5",
+   "start_s": 52,
+   "end_s": 55.4,
+   "duration_s": 3.4,
+   "type": "title_card",
+   "shows": "course logo",
+   "purpose": "CTA",
+   "tag": "observed"
+  }
+ ],
+ "coverage": {
+  "shots_inspected_by_frame": 5
+ }
+}

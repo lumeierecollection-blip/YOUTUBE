@@ -1,0 +1,137 @@
+{
+ "evidence": {
+  "reference_id": "SPS_Yx_gOlwET1c",
+  "channel": "ai-tested",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=Yx_gOlwET1c",
+  "inspected": [
+   "Shot cuts from PySceneDetect detect-content over the whole clip",
+   "Frame contact sheets of the whole runtime (2.5 s sampling) for text style, overlays and holds",
+   "Integrated loudness from the rea audio pass (-18.4 LUFS)"
+  ],
+  "not_inspected": [
+   "Dissolves and in-shot colour changes (detector blind spot)",
+   "Music and sound effects were not listened to",
+   "Motion and zoom inside shots at sub-2.5 s resolution",
+   "Per-letter or per-word text animation timing (needs frame stepping)"
+  ],
+  "tools": [
+   "PySceneDetect detect-content"
+  ]
+ },
+ "detector": "PySceneDetect detect-content (default threshold)",
+ "duration_s": 47.67,
+ "cut_times_s": [
+  1.134,
+  2.202,
+  4.104,
+  5.939,
+  7.341,
+  9.643,
+  14.915,
+  20.654,
+  24.591,
+  32.799,
+  33.834,
+  37.804,
+  46.213
+ ],
+ "shot_length_s": {
+  "mean": 3.403,
+  "median": 2.102,
+  "p10": 1.088,
+  "p90": 7.467,
+  "min": 1.035,
+  "max": 8.409
+ },
+ "cuts_per_minute": 16.36,
+ "first_cut_s": 1.134,
+ "narration_visual_sync": {
+  "cut_near_speech_boundary_share": 0.231,
+  "tag": "observed"
+ },
+ "sections": [
+  {
+   "start_s": 0.0,
+   "end_s": 10.0,
+   "mean_shot_s": 2.13,
+   "label": "medium"
+  },
+  {
+   "start_s": 10.0,
+   "end_s": 20.0,
+   "mean_shot_s": 5.74,
+   "label": "slow"
+  },
+  {
+   "start_s": 20.0,
+   "end_s": 30.0,
+   "mean_shot_s": 6.07,
+   "label": "slow"
+  },
+  {
+   "start_s": 30.0,
+   "end_s": 40.0,
+   "mean_shot_s": 4.47,
+   "label": "medium"
+  },
+  {
+   "start_s": 40.0,
+   "end_s": 47.7,
+   "mean_shot_s": 1.44,
+   "label": "fast"
+  }
+ ],
+ "audio": {
+  "voice_ratio": 0.904,
+  "music_present": false,
+  "music_notes": {
+   "value": "Not detected by the rea heuristic. Not confirmed by listening. Music presence is NOT MEASURED.",
+   "tag": "inferred"
+  },
+  "loudness_lufs": -18.4,
+  "mix": {
+   "value": "Voice-over with 1 candidate SFX files from the rea pass. Not confirmed by listening, so SFX presence is unconfirmed. 1 rea SFX candidate file. Not confirmed by listening.",
+   "tag": "inferred"
+  }
+ },
+ "holds": [
+  {
+   "start_s": 9.64,
+   "end_s": 14.91,
+   "reason": "No cut detected for 5.3 s. Frames show: Dark teal card 'AXIOS' with quote and two bars (15%, then a growing red bar 25%).",
+   "tag": "observed"
+  },
+  {
+   "start_s": 14.91,
+   "end_s": 20.65,
+   "reason": "No cut detected for 5.7 s. Frames show: Man with glasses and a goatee in a dark jumper, red-wall room, name label 'Sundar Pichai' with an arrow; then a headline strip 'Google CEO says the risk of AI causing human extinction'.",
+   "tag": "observed"
+  },
+  {
+   "start_s": 24.59,
+   "end_s": 32.8,
+   "reason": "No cut detected for 8.2 s. Frames show: Pichai at a podcast microphone, in close-up.",
+   "tag": "observed"
+  },
+  {
+   "start_s": 37.8,
+   "end_s": 46.21,
+   "reason": "No cut detected for 8.4 s. Frames show: Dark blurred page with a headline about a 10-year ban on state AI regulation in a spending bill; the word 'ban' highlighted pink in the last frame.",
+   "tag": "observed"
+  }
+ ],
+ "transitions": {
+  "dominant": "hard cut",
+  "notes": "The detector finds hard cuts only. Fades and dissolves were not detected and were not confirmed by frames, so the share of hard cuts is not measured.",
+  "tag": "inferred"
+ },
+ "text_animation": {
+  "value": "Same small white caption centred, plus labelled name callouts in serif with curved arrows and a gradually revealed serif quote card; one headline word highlighted in pink.",
+  "tag": "observed"
+ },
+ "motion_graphics": {
+  "value": "Bars animate from 15% to 25%; quote card text reveals progressively; arrows are drawn. Other motion not inspectable.",
+  "tag": "observed"
+ }
+}

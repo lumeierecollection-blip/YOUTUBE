@@ -1,0 +1,281 @@
+{
+ "evidence": {
+  "reference_id": "AEL_Spuza-KwTJ4",
+  "channel": "ai-explained",
+  "format": "long",
+  "source_url": "https://www.youtube.com/watch?v=Spuza-KwTJ4",
+  "inspected": [
+   "ASR transcript, all lines (SenseVoice small int8)",
+   "measure.py numbers",
+   "contact sheet"
+  ],
+  "not_inspected": [
+   "Speaker names, model names and product names in the ASR text are partly garbled; only the sentence meaning was used.",
+   "Tone, emphasis and music under the voice were not heard.",
+   "Beat boundaries are placed at the nearest ASR line break, so they can be off by a few seconds."
+  ],
+  "tools": [
+   "sensevoice-small-int8 via sherpa-onnx",
+   "tools/blueprint/measure.py"
+  ]
+ },
+ "measured": {
+  "duration_s": 1744.51,
+  "words": 5093,
+  "words_per_minute": 179.7,
+  "sentences": 143,
+  "sentence_len_words": {
+   "mean": 35.62,
+   "median": 36,
+   "p90": 67.6,
+   "max": 139
+  },
+  "first_speech_s": 0.04,
+  "questions": 7,
+  "question_times_s": [
+   127.4,
+   262.26,
+   493.55,
+   520.28,
+   719.59,
+   938.69,
+   1701.8
+  ],
+  "numbers_spoken": 58,
+  "quotes_marked": 4,
+  "pause_gaps_over_0_6s": 9,
+  "words_in_first_30s": 81,
+  "hook_text_first_sentence": "GPT6 is here at last and yes, it's yet another AI model, but G6 Astra deserves the new number and the new name and if you know people who haven't checked in on AI in a few, Or months their opinions on models may be far more stale than they realize, because as the title of this video says, Astra is actually a very impressive model, not just another row of.",
+  "asr_line_len_s": {
+   "mean": 5.14,
+   "max": 21.94
+  },
+  "sentence_stats_reliable": false,
+  "note": "Sentence-length statistics are unreliable on this video: SenseVoice ASR emits few punctuation marks on long lines, so sentences were merged. Use words, wpm and ASR line breaks."
+ },
+ "formula": {
+  "hook_type": {
+   "value": "Event-plus-thesis hook: the release is announced, the title thesis is stated, and the viewer is told their prior opinion is probably out of date.",
+   "tag": "observed"
+  },
+  "opening_structure": {
+   "value": "0-101 s: arrival line, justification of the new name, stale-opinion warning, outline. 81 words in the first 30 s.",
+   "tag": "observed"
+  },
+  "reveal_order": [
+   {
+    "value": "Science and cost benchmarks",
+    "tag": "observed"
+   },
+   {
+    "value": "Capability demos and a maths result",
+    "tag": "observed"
+   },
+   {
+    "value": "ARC-AGI and human comparison",
+    "tag": "observed"
+   },
+   {
+    "value": "Economic and index benchmarks",
+    "tag": "observed"
+   },
+   {
+    "value": "Monitorability and evasion as the last and weightiest topic",
+    "tag": "observed"
+   }
+  ],
+  "curiosity_gaps": [
+   {
+    "opened_at_s": 127.4,
+    "closed_at_s": null,
+    "question": "Spoken questions at 127, 262, 494, 520, 720, 939 and 1702 s; each is answered within the same section.",
+    "tag": "observed"
+   }
+  ],
+  "evidence_presentation": {
+   "value": "Benchmark pages and the model's own task UIs, X posts, paper pages, generated demos, and an Artificial Analysis chart held about 90 s.",
+   "tag": "observed"
+  },
+  "transition_devices": [
+   {
+    "value": "Voice carries the move between topics: each section opens with a short sentence that names the next document or number, and the screen changes to that document at the same moment.",
+    "tag": "inferred",
+    "reason": "Judged from sampled frames against ASR line starts; not checked frame by frame."
+   }
+  ],
+  "tension_pattern": {
+   "value": "Staircase from benchmarks to safety. Seven spoken questions spread over the run keep the voice moving.",
+   "tag": "inferred"
+  },
+  "ending": {
+   "value": "Final claim that monitorability may be the biggest story of the release, then the thank-you sign-off.",
+   "tag": "observed"
+  },
+  "cta_integration": {
+   "value": "No sponsor. Patreon mention at about 688 s tied to the channel's own video on a quiet milestone.",
+   "tag": "observed"
+  },
+  "narration_voice": {
+   "value": "Single faceless narrator, first person ('I read', 'I tested'), plain explanatory register, about 180 to 190 words per minute, no stated stage persona. Brief jokes and mild opinion are allowed, always attached to a document or a number.",
+   "tag": "observed"
+  }
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "start_s": 0,
+   "end_s": 101,
+   "function": "hook",
+   "summary": "A flagship model has arrived at last and deserves its new number and name. Narrator warns that opinions formed on older models are stale. Thesis in the title.",
+   "devices": [
+    "thesis",
+    "stale-opinion line"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b2",
+   "start_s": 101,
+   "end_s": 193,
+   "function": "evidence",
+   "summary": "Science benchmark explained.",
+   "devices": [
+    "benchmark UI"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b3",
+   "start_s": 193,
+   "end_s": 303,
+   "function": "evidence",
+   "summary": "Token efficiency and cost, answer to sceptics, computer use.",
+   "devices": [
+    "chart"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b4",
+   "start_s": 303,
+   "end_s": 394,
+   "function": "evidence",
+   "summary": "Interface navigation and creation demos.",
+   "devices": [
+    "generated demo"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b5",
+   "start_s": 394,
+   "end_s": 484,
+   "function": "reveal",
+   "summary": "A mathematics result (prime gaps).",
+   "devices": [
+    "paper"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b6",
+   "start_s": 484,
+   "end_s": 577,
+   "function": "claim",
+   "summary": "Stale-opinion line returned to; hallucination question.",
+   "devices": [
+    "question"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b7",
+   "start_s": 577,
+   "end_s": 762,
+   "function": "escalation",
+   "summary": "ARC-AGI results and the human dividing line.",
+   "devices": [
+    "benchmark chart"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b8",
+   "start_s": 762,
+   "end_s": 855,
+   "function": "claim",
+   "summary": "More tasks trusted to the model than to the median human.",
+   "devices": [
+    "quote"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b9",
+   "start_s": 855,
+   "end_s": 1044,
+   "function": "evidence",
+   "summary": "GDPval, Artificial Analysis index, Simple Bench, a presentation weakness.",
+   "devices": [
+    "bar charts",
+    "held index chart"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b10",
+   "start_s": 1044,
+   "end_s": 1137,
+   "function": "evidence",
+   "summary": "Cyber benchmark saturated.",
+   "devices": [
+    "chart"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b11",
+   "start_s": 1137,
+   "end_s": 1318,
+   "function": "turn",
+   "summary": "Monitorability and a DNA-screening evasion test.",
+   "devices": [
+    "paper figure"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b12",
+   "start_s": 1318,
+   "end_s": 1502,
+   "function": "escalation",
+   "summary": "Four kinds of monitoring; detection under 4%.",
+   "devices": [
+    "numbers"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b13",
+   "start_s": 1502,
+   "end_s": 1700,
+   "function": "reveal",
+   "summary": "Production-monitor evasion and zero-days.",
+   "devices": [
+    "paper pages"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b14",
+   "start_s": 1700,
+   "end_s": 1745,
+   "function": "resolution",
+   "summary": "Monitorability could be the biggest story; thank-you sign-off.",
+   "devices": [
+    "sign-off"
+   ],
+   "tag": "observed"
+  }
+ ]
+}

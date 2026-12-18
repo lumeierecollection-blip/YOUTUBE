@@ -1,0 +1,40 @@
+{
+ "id": "RLS_KXo6Q1V9zoI",
+ "channel": "rival-lines",
+ "format": "shorts",
+ "source": {
+  "url": "https://www.youtube.com/watch?v=KXo6Q1V9zoI",
+  "title": "How Cruyff Fixed Guardiola",
+  "channel": "Football Made Simple",
+  "views_at_fetch": 660360,
+  "upload_date": "20241001"
+ },
+ "analysed_clip_s": 42.033,
+ "analysed_scope": "full video",
+ "full_duration_s": null,
+ "pyscenedetect_avg_shot_s_whole_video": null,
+ "resolution": "360x640",
+ "measured": {
+  "shots_rea_video": 5,
+  "shots_pyscenedetect_whole_frame": 7,
+  "avg_shot_s": 8.41,
+  "first_cut_s": 9.83,
+  "voice_ratio": 0.308,
+  "music_present": false,
+  "sfx_candidates_per_min": 44.1,
+  "rms_dbfs": -26.0,
+  "peak_dbfs": -3.3,
+  "asr_words": 143,
+  "asr_wpm": 208,
+  "first_speech_s": 0.29
+ },
+ "visual_review": {
+  "status": "reviewed contact sheet (first round)",
+  "observed": "Presenter or interview picture over a tactics board; not match footage. Layout changes were found by PySceneDetect, some missed by rea-video.",
+  "faceless": false,
+  "meme_or_comedy": false
+ },
+ "not_recorded": "rea-video production-method labels (AI video / 3D render / code render) are not stored: unverified pixel guesses.",
+ "tools": "rea-video decompose (no OCR, no VLM) + asr, PySceneDetect detect-content",
+ "evidence_location": "private, not in Git (media and frames stay on the analysis machine)"
+}

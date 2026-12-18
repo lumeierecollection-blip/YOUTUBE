@@ -1,0 +1,142 @@
+{
+ "evidence": {
+  "reference_id": "BCS_zGDTVZdRHWE",
+  "channel": "bycloud",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/shorts/zGDTVZdRHWE",
+  "inspected": [
+   "ASR transcript lines 0-60.0 s (sensevoice-small-int8 (sherpa-onnx))",
+   "contact sheet at 2 s cadence, 240p (viewed 2026-12-18)"
+  ],
+  "not_inspected": [
+   "frames between samples",
+   "audio by ear",
+   "small caption text"
+  ],
+  "tools": [
+   "sensevoice-small-int8 (sherpa-onnx)"
+  ]
+ },
+ "measured": {
+  "duration_s": 59.96,
+  "words": 198,
+  "words_per_minute": 200.4,
+  "sentences": 2,
+  "sentence_len_words": {
+   "mean": 99.0,
+   "median": 99.0,
+   "p90": 120.6,
+   "max": 126
+  },
+  "first_speech_s": 0.07,
+  "questions": 0,
+  "question_times_s": [],
+  "numbers_spoken": 1,
+  "quotes_marked": 0,
+  "pause_gaps_over_0_6s": 0,
+  "words_in_first_30s": 97,
+  "hook_text_first_sentence": "Why is AI so bad at maths If you remember using AI chatbots earlier last year, you would have seen that it was terrible at doing basic calculations I'm talking about great school level by the way, it was only until companies started adding calculators natively for AI to use and then it got way better at doing maths and this inability to make calculations natively is all thanks to a mechanism.",
+  "asr_line_len_s": {
+   "mean": 9.88,
+   "max": 22.35
+  },
+  "sentence_stats_reliable": false
+ },
+ "formula": {
+  "hook_type": {
+   "value": "question title spoken as first line: why is AI so bad at maths",
+   "tag": "observed"
+  },
+  "opening_structure": {
+   "value": "question, then recalled common experience (chatbots failed basic sums last year), then partial fix (calculators)",
+   "tag": "observed"
+  },
+  "reveal_order": [
+   {
+    "value": "symptom: bad at maths",
+    "tag": "observed"
+   },
+   {
+    "value": "workaround: built-in calculators",
+    "tag": "observed"
+   },
+   {
+    "value": "root cause named: tokenization",
+    "tag": "observed"
+   },
+   {
+    "value": "why tokenization exists: word too long, character too short",
+    "tag": "observed"
+   },
+   {
+    "value": "consequences: numbers split, letters hard to locate",
+    "tag": "observed"
+   }
+  ],
+  "evidence_presentation": {
+   "value": "real ChatGPT screenshots, OpenAI tokenizer UI, paper text pages; plus reaction memes",
+   "tag": "observed"
+  },
+  "transition_devices": [
+   {
+    "value": "hard cuts on nearly every phrase",
+    "tag": "observed"
+   },
+   {
+    "value": "word-level captions",
+    "tag": "observed"
+   }
+  ],
+  "tension_pattern": {
+   "value": "problem, cause, consequence; no open loop beyond the title question",
+   "tag": "inferred",
+   "reason": "from transcript order"
+  },
+  "ending": {
+   "value": "ends on another consequence, no summary line",
+   "tag": "observed"
+  },
+  "cta_integration": {
+   "value": "none spoken",
+   "tag": "observed"
+  },
+  "narration_voice": {
+   "value": "fast, casual, first person, about 200 wpm",
+   "tag": "observed"
+  }
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "start_s": 0,
+   "end_s": 4.4,
+   "function": "hook",
+   "summary": "asks why AI is bad at maths",
+   "tag": "observed"
+  },
+  {
+   "id": "b2",
+   "start_s": 4.4,
+   "end_s": 22.2,
+   "function": "context",
+   "summary": "recalls failures and the calculator workaround",
+   "tag": "observed"
+  },
+  {
+   "id": "b3",
+   "start_s": 22.2,
+   "end_s": 44.8,
+   "function": "reveal",
+   "summary": "names tokenization and explains why it exists",
+   "tag": "observed"
+  },
+  {
+   "id": "b4",
+   "start_s": 44.8,
+   "end_s": 60,
+   "function": "payoff",
+   "summary": "shows how tokenization breaks numbers and letter lookup",
+   "tag": "observed"
+  }
+ ]
+}

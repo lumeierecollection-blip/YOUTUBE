@@ -1,0 +1,142 @@
+{
+ "evidence": {
+  "reference_id": "MNL_long",
+  "channel": "the-last-clause",
+  "format": "long",
+  "inspected": [
+   "Thumbnails were fetched with yt-dlp --skip-download --write-thumbnail into the scratchpad (outside Git) and viewed as a 3x3 contact sheet; box coordinates are eyeballed fractions and approximate."
+  ],
+  "not_inspected": [
+   "Colour values were not sampled, only described.",
+   "Only the sample listed here was viewed; other thumbnails of the channel were not.",
+   "No click-through data exists, so which thumbnail style performs better is unknown."
+  ],
+  "tools": [
+   "yt-dlp",
+   "visual review of contact sheet"
+  ]
+ },
+ "sample": [
+  "MNL_0fC1uf1vYuA",
+  "MNL_NQmRUeEkpFk"
+ ],
+ "canvas": {
+  "width": 1280,
+  "height": 720
+ },
+ "layout": {
+  "subject": {
+   "kind": "one strong symbolic image made of two contrasting halves or a single central metaphor",
+   "box": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "crop": "full bleed",
+   "scale_share_of_frame": 1.0
+  },
+  "background": "the image itself fills the frame; no flat background colour (one thumbnail has a light grid wall behind a tower)",
+  "elements": [
+   {
+    "kind": "subject",
+    "box": [
+     0.0,
+     0.0,
+     0.35,
+     1.0
+    ],
+    "note": "0fC1: left third is a classical painting of a reclining crowd (the past)"
+   },
+   {
+    "kind": "subject",
+    "box": [
+     0.3,
+     0.0,
+     0.5,
+     1.0
+    ],
+    "note": "0fC1: close face of a modern woman, tongue out, direct gaze"
+   },
+   {
+    "kind": "secondary_subject",
+    "box": [
+     0.72,
+     0.0,
+     0.28,
+     1.0
+    ],
+    "note": "0fC1: group of women in red dresses (the present)"
+   },
+   {
+    "kind": "subject",
+    "box": [
+     0.3,
+     0.1,
+     0.4,
+     0.9
+    ],
+    "note": "NQm: central glass tower labelled with the firm name, lit red"
+   },
+   {
+    "kind": "other",
+    "box": [
+     0.2,
+     0.0,
+     0.6,
+     0.25
+    ],
+    "note": "NQm: puppeteer hands pulling strings"
+   },
+   {
+    "kind": "secondary_subject",
+    "box": [
+     0.03,
+     0.45,
+     0.24,
+     0.55
+    ],
+    "note": "NQm: smaller tower labelled with an agency name, hanging on strings"
+   },
+   {
+    "kind": "secondary_subject",
+    "box": [
+     0.73,
+     0.45,
+     0.24,
+     0.55
+    ],
+    "note": "NQm: smaller tower labelled with an asset manager name, hanging on strings"
+   }
+  ],
+  "element_count": 3,
+  "negative_space_share": 0.05,
+  "tag": "observed"
+ },
+ "text": {
+  "word_count_range": [
+   0,
+   1
+  ],
+  "placement": "no headline text; at most a name printed on the object itself (a tower sign)",
+  "typeface_style": "none added",
+  "case": "n/a",
+  "outline_or_shadow": "n/a",
+  "hierarchy": "the picture carries the whole claim",
+  "tag": "observed"
+ },
+ "colour": {
+  "palette_hex": [],
+  "contrast": "saturated; warm red against cool or neutral",
+  "lighting": "dramatic, high contrast",
+  "tag": "observed"
+ },
+ "mobile_readability": "Large simple shapes read at phone size; no small text is needed to understand the idea.",
+ "asset_plan": [
+  {
+   "element": "all pictures must be newly made or licensed; do not reuse the reference images",
+   "source": "original_render",
+   "provenance_record": "required per asset before use"
+  }
+ ]
+}

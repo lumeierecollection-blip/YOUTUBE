@@ -1,0 +1,113 @@
+{
+ "evidence": {
+  "reference_id": "HPS_shorts-thumbnail",
+  "channel": "hidden-past",
+  "format": "shorts",
+  "inspected": [
+   "Public i.ytimg.com thumbnails of all 4 reference Shorts, viewed as one contact montage (1280x720 for all four)",
+   "Compared with the frames of the videos already reviewed to tell auto-picked frames from designed art"
+  ],
+  "not_inspected": [
+   "Whether the owner chose a custom thumbnail: the public images are checked against each video frame, not confirmed from the channel side.",
+   "Click-through or impression data for any thumbnail (not available).",
+   "Thumbnail image files are kept out of Git; only measurements and descriptions are stored.",
+   "Three RealLifeLore thumbnails look like picked mid-video frames; the History Matters one looks designed. Four images is a small sample."
+  ],
+  "tools": [
+   "yt-dlp metadata",
+   "curl of public i.ytimg.com images",
+   "ffmpeg montage"
+  ]
+ },
+ "sample": [
+  "HPS_-PoipcYTFxM",
+  "HPS_3wFAMwKi3O0",
+  "HPS_kzrLRExlvkc",
+  "HPS_lTdMJiGyOQA"
+ ],
+ "canvas": {
+  "width": 1280,
+  "height": 720
+ },
+ "layout": {
+  "subject": {
+   "kind": "map frame or illustration",
+   "box": [
+    0.342,
+    0.0,
+    0.316,
+    1.0
+   ],
+   "crop": "Full 9:16 video frame centred in the 16:9 image; the sides are a blurred, enlarged copy of the same frame.",
+   "scale_share_of_frame": 0.316
+  },
+  "background": "Blurred, darkened copy of the vertical frame filling the sides.",
+  "elements": [
+   {
+    "kind": "subject",
+    "box": [
+     0.342,
+     0.0,
+     0.316,
+     1.0
+    ],
+    "note": "Vertical video frame. For RealLifeLore it is a mid-video map frame (French Guiana in red, California in blue under the 49th parallel banner, Lake Constance in a letterboxed crop); the 'REAL LIFE LORE' logo bug sits top left."
+   },
+   {
+    "kind": "text",
+    "box": [
+     0.36,
+     0.68,
+     0.28,
+     0.07
+    ],
+    "note": "Burned-in video caption of 1 to 2 words (for example \"here in\", \"majority\", \"viewpoint,\") in white bold; it is whatever word was on screen at the picked frame, not a headline."
+   },
+   {
+    "kind": "logo",
+    "box": [
+     0.36,
+     0.03,
+     0.12,
+     0.04
+    ],
+    "note": "'REAL LIFE LORE' bug, top left of the vertical frame"
+   }
+  ],
+  "element_count": 3,
+  "tag": "observed"
+ },
+ "text": {
+  "word_count_range": [
+   1,
+   4
+  ],
+  "placement": "Caption at about 70% of the vertical frame height",
+  "typeface_style": "Burned-in white bold sans-serif caption from the video",
+  "case": "Sentence case",
+  "hierarchy": "No designed headline in the three RealLifeLore images; the History Matters image has a designed two-word headline 'WHY ELBA?' in white outlined caps, tilted, above a flag-coloured map shape and a cartoon Napoleon on a pale-green background.",
+  "tag": "observed"
+ },
+ "colour": {
+  "palette_hex": [
+   "#0b1a12",
+   "#8a0c14",
+   "#2b6fa8",
+   "#9db28a"
+  ],
+  "contrast": "RealLifeLore: dark satellite imagery with one saturated filled shape (red, blue or cyan) that stands out. History Matters: flat pale green with white text and tricolour red, white, blue.",
+  "lighting": "None (flat map imagery and flat illustration)",
+  "tag": "inferred"
+ },
+ "mobile_readability": "Inferred: at feed size the vertical frame occupies about a third of the 16:9 image, so the map labels and caption words are small; the red or blue filled shape carries the subject. The History Matters headline is the only large readable text.",
+ "asset_plan": [
+  {
+   "element": "map frame from the new video with a saturated filled subject shape",
+   "source": "original_render"
+  },
+  {
+   "element": "optional two-word designed headline",
+   "source": "original_render"
+  }
+ ]
+}

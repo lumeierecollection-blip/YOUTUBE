@@ -1,0 +1,77 @@
+{
+ "evidence": {
+  "reference_id": "BCS_zGDTVZdRHWE",
+  "channel": "bycloud",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/shorts/zGDTVZdRHWE",
+  "inspected": [
+   "ASR transcript lines 0-60.0 s (sensevoice-small-int8 (sherpa-onnx))",
+   "contact sheet at 2 s cadence, 240p (viewed 2026-12-18)"
+  ],
+  "not_inspected": [
+   "frames between samples",
+   "audio by ear",
+   "small caption text"
+  ],
+  "tools": [
+   "ffmpeg contact sheet",
+   "PySceneDetect"
+  ]
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "start_s": 0,
+   "end_s": 2,
+   "duration_s": 2,
+   "type": "other",
+   "shows": "reaction meme still (film/TV frame) with word caption",
+   "purpose": "emotional punctuation of the claim",
+   "tag": "observed",
+   "equivalent_needed": "cannot be reproduced: uncleared film stills; replace with original motion graphic"
+  },
+  {
+   "id": "s2",
+   "start_s": 8,
+   "end_s": 10,
+   "duration_s": 2,
+   "type": "screenshot",
+   "shows": "ChatGPT conversation with a maths prompt",
+   "purpose": "proof of the failure",
+   "tag": "observed"
+  },
+  {
+   "id": "s3",
+   "start_s": 30,
+   "end_s": 34,
+   "duration_s": 4,
+   "type": "diagram",
+   "shows": "word vs w with TOO LONG / TOO SHORT arrows on dark grid",
+   "purpose": "explains token size trade-off",
+   "tag": "observed"
+  },
+  {
+   "id": "s4",
+   "start_s": 36,
+   "end_s": 40,
+   "duration_s": 4,
+   "type": "screenshot",
+   "shows": "OpenAI tokenizer page with coloured token ids and a 1 TOKEN: 0.75 WORDS caption",
+   "purpose": "shows the real tool output",
+   "tag": "observed"
+  },
+  {
+   "id": "s5",
+   "start_s": 52,
+   "end_s": 60,
+   "duration_s": 8,
+   "type": "document",
+   "shows": "paper text with highlighted tokens",
+   "purpose": "evidence from research text",
+   "tag": "observed"
+  }
+ ],
+ "coverage": {
+  "shots_inspected_by_frame": 5
+ }
+}

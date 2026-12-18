@@ -1,0 +1,37 @@
+{
+ "id": "HPS_kzrLRExlvkc",
+ "channel": "hidden-past",
+ "format": "shorts",
+ "source": {
+  "url": "https://www.youtube.com/watch?v=kzrLRExlvkc",
+  "title": "Why was Napoleon exiled to Elba?",
+  "channel": "History Matters",
+  "views_at_fetch": 2371071,
+  "upload_date": "20230704"
+ },
+ "analysed_clip_s": 42.767,
+ "analysed_scope": "full video",
+ "full_duration_s": null,
+ "pyscenedetect_avg_shot_s_whole_video": null,
+ "resolution": "608x1080",
+ "measured": {
+  "shots_rea_video": 19,
+  "shots_pyscenedetect_whole_frame": 19,
+  "avg_shot_s": 2.25,
+  "first_cut_s": 1.8,
+  "voice_ratio": 0.747,
+  "music_present": false,
+  "sfx_candidates_per_min": null,
+  "rms_dbfs": -21.6,
+  "peak_dbfs": -2.3,
+  "asr_words": 164,
+  "asr_wpm": 232,
+  "first_speech_s": 0.1
+ },
+ "visual_review": {
+  "status": "contact sheet not yet reviewed"
+ },
+ "not_recorded": "rea-video production-method labels (AI video / 3D render / code render) are not stored: unverified pixel guesses.",
+ "tools": "rea-video decompose (no OCR, no VLM) + asr, PySceneDetect detect-content",
+ "evidence_location": "private, not in Git (media and frames stay on the analysis machine)"
+}

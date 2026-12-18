@@ -1,0 +1,37 @@
+{
+ "id": "HPL_WiRLNEl-4bk",
+ "channel": "hidden-past",
+ "format": "long",
+ "source": {
+  "url": "https://www.youtube.com/watch?v=WiRLNEl-4bk",
+  "title": "Why The Nepal Flood Was WAY Scarier Than You Think",
+  "channel": "RealLifeLore",
+  "views_at_fetch": 2407330,
+  "upload_date": "20260919"
+ },
+ "analysed_clip_s": 120.0,
+ "analysed_scope": "excerpt only (first round)",
+ "full_duration_s": null,
+ "pyscenedetect_avg_shot_s_whole_video": null,
+ "resolution": "1280x720",
+ "measured": {
+  "shots_rea_video": 17,
+  "shots_pyscenedetect_whole_frame": 9,
+  "avg_shot_s": 7.06,
+  "first_cut_s": 20.27,
+  "voice_ratio": 0.803,
+  "music_present": false,
+  "sfx_candidates_per_min": null,
+  "rms_dbfs": -20.0,
+  "peak_dbfs": -1.8,
+  "asr_words": 316,
+  "asr_wpm": 159,
+  "first_speech_s": 0.61
+ },
+ "visual_review": {
+  "status": "contact sheet not yet reviewed"
+ },
+ "not_recorded": "rea-video production-method labels (AI video / 3D render / code render) are not stored: unverified pixel guesses.",
+ "tools": "rea-video decompose (no OCR, no VLM) + asr, PySceneDetect detect-content",
+ "evidence_location": "private, not in Git (media and frames stay on the analysis machine)"
+}

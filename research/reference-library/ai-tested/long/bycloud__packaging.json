@@ -1,0 +1,350 @@
+{
+ "evidence": {
+  "reference_id": "BCL_long",
+  "channel": "bycloud",
+  "format": "long",
+  "inspected": [
+   "40 real titles with view counts and durations from yt-dlp --flat-playlist metadata (no video download); views are as at fetch time in this session.",
+   "Share of titles with a question mark 13 of 40, with a digit 14 of 40; mean share of capitalised words 0.86.",
+   "Highest-viewed titles in the list: Robots Just Had Their GPT-3 Moment (748000 views); How Did DeepSeek Make V4 So Cheap? (337000 views); NVIDIA Made 4-Bit AI Work. It's a Nightmare. (317000 views).",
+   "Channel sampled here is bycloudAI. Three videos were analysed (BCL_cqwKceUSZ5Q, BCL_mTd3tBpfYmw, BCL_oM4neOyZOi0)."
+  ],
+  "not_inspected": [
+   "Descriptions, tags and chapters were not fetched, so no description blueprint is given.",
+   "4 of 40 raw titles carried a replacement character where an apostrophe or quote mark should be; the cleaned wording of those marks is an assumption and unverified.",
+   "No A/B title data, impressions or click-through rate exist in this data; nothing about title performance is inferred beyond view counts of already published videos."
+  ],
+  "tools": [
+   "yt-dlp --flat-playlist"
+  ]
+ },
+ "titles": {
+  "samples": [
+   {
+    "video_id": "BZaovfFnIqk",
+    "title": "The Frontier LLMs Are Starting to Loop Themselves",
+    "chars": 49,
+    "words": 8
+   },
+   {
+    "video_id": "9f252QTA8XE",
+    "title": "How Frontier LLMs Actually Run on Thousands of GPUs",
+    "chars": 51,
+    "words": 9
+   },
+   {
+    "video_id": "q-bsIdmYrnM",
+    "title": "The Most Important LLM Optimization Nobody Talks About",
+    "chars": 54,
+    "words": 8
+   },
+   {
+    "video_id": "Mcet7uKf_c0",
+    "title": "Microsoft's New MAI 2 Just Challenged the King of Efficiency",
+    "chars": 60,
+    "words": 10
+   },
+   {
+    "video_id": "6RYD6yZVcUY",
+    "title": "The Beginning of the End for AI Tokenization?",
+    "chars": 45,
+    "words": 8
+   },
+   {
+    "video_id": "w-VsGPEivyU",
+    "title": "On-Policy Distillation: LLM's Post-Training Meta of 2026",
+    "chars": 56,
+    "words": 7
+   },
+   {
+    "video_id": "rAxTxqIHh9E",
+    "title": "The Next Scaling Axis of LLM Is' Sleeping?",
+    "chars": 42,
+    "words": 8
+   },
+   {
+    "video_id": "2K_Rm8cho1I",
+    "title": "DeepSeek's New LLM Engine Just Made GPUs 3x More Valuable",
+    "chars": 57,
+    "words": 10
+   },
+   {
+    "video_id": "ubpXEv4lF0k",
+    "title": "The Most Creative AI Sandbox Escape Yet",
+    "chars": 39,
+    "words": 7
+   },
+   {
+    "video_id": "VAQHsKS9fxY",
+    "title": "Muon: The Most Underrated Breakthrough in LLMs",
+    "chars": 46,
+    "words": 7
+   },
+   {
+    "video_id": "1BZB4c792-0",
+    "title": "Xiaomi Just Showed Us What Million-Dollar RL Training Looks Like",
+    "chars": 64,
+    "words": 10
+   },
+   {
+    "video_id": "CsSnSBCVoDU",
+    "title": "DeepSeek-V4.1 Flash: The Most Insane Optimization So Far",
+    "chars": 56,
+    "words": 8
+   },
+   {
+    "video_id": "OxD4MtEmP-k",
+    "title": "Decision Models: How Can A Model Be Better Without Generating Words?",
+    "chars": 68,
+    "words": 11
+   },
+   {
+    "video_id": "xP1kjDOisVw",
+    "title": "The Strange Economics of LLM Inference-as-a-Service",
+    "chars": 51,
+    "words": 6
+   },
+   {
+    "video_id": "mTd3tBpfYmw",
+    "title": "NVIDIA Made 4-Bit AI Work. It's a Nightmare.",
+    "chars": 44,
+    "words": 8
+   },
+   {
+    "video_id": "UzJ4wndMTjU",
+    "title": "Are Neoclouds the Next Dot-Com Bubble? Neocloud Economics Explained",
+    "chars": 67,
+    "words": 9
+   },
+   {
+    "video_id": "cqwKceUSZ5Q",
+    "title": "Robots Just Had Their GPT-3 Moment",
+    "chars": 34,
+    "words": 6
+   },
+   {
+    "video_id": "rtYTguPItDE",
+    "title": "They Found a Way to Steal Frontier LLM's Reasoning",
+    "chars": 50,
+    "words": 9
+   },
+   {
+    "video_id": "T_GhB7lK2YE",
+    "title": "The Most Absurd Way To Train LLMs... With 3x Less Memory!?",
+    "chars": 58,
+    "words": 11
+   },
+   {
+    "video_id": "GyyXaCcCxPs",
+    "title": "LongCat 2.0: The Beginning of the End of NVIDIA MOAT?",
+    "chars": 53,
+    "words": 10
+   },
+   {
+    "video_id": "g683I1-4MKE",
+    "title": "A Closer Look At Kimi K3's INSANE Architecture Breakthrough",
+    "chars": 59,
+    "words": 9
+   },
+   {
+    "video_id": "3KwpmSpEplY",
+    "title": "GLM-5.2: DeepSeek Was Wrong About RL?",
+    "chars": 37,
+    "words": 6
+   },
+   {
+    "video_id": "Sl0XXm35JMo",
+    "title": "DSpark: DeepSeek-V4's Insane Compute Optimization Explained",
+    "chars": 59,
+    "words": 6
+   },
+   {
+    "video_id": "aD93kfArOik",
+    "title": "Microsoft Just Dropped LLM's Frontier Data Engineering Secrets",
+    "chars": 62,
+    "words": 8
+   },
+   {
+    "video_id": "DjGCcL9J8uA",
+    "title": "DeepSeek's Deleted Vision Paper Is Nuts...",
+    "chars": 42,
+    "words": 6
+   },
+   {
+    "video_id": "nYwid6Q5HXk",
+    "title": "Looped LLM? Recurrent Depth Transformer Explained",
+    "chars": 49,
+    "words": 6
+   },
+   {
+    "video_id": "HAyp4uRnzDk",
+    "title": "How Did A Chinese Phone Company Topped Open Source LLM?",
+    "chars": 55,
+    "words": 10
+   },
+   {
+    "video_id": "AIRfT41A89s",
+    "title": "The Insane Infrastructure Design of DeepSeek V4",
+    "chars": 47,
+    "words": 7
+   },
+   {
+    "video_id": "gC76aeibdFA",
+    "title": "How Did DeepSeek Make V4 So Cheap?",
+    "chars": 34,
+    "words": 7
+   },
+   {
+    "video_id": "iw1VF8HOCrk",
+    "title": "Attention Residuals: Kimi AI's Elegant LLM Architecture Breakthrough",
+    "chars": 68,
+    "words": 8
+   },
+   {
+    "video_id": "1PvcLTuY-P4",
+    "title": "AI Simulated OS Is Absurd",
+    "chars": 25,
+    "words": 5
+   },
+   {
+    "video_id": "lLkE9w1NJs0",
+    "title": "A new way to fine-tune LLMs just dropped",
+    "chars": 40,
+    "words": 8
+   },
+   {
+    "video_id": "oM4neOyZOi0",
+    "title": "What Is Yann LeCun Cooking? JEPA Explained Simply",
+    "chars": 49,
+    "words": 8
+   },
+   {
+    "video_id": "1poMUPoIMB0",
+    "title": "\"Claude Mythos Found Thousands of Zero-days...\"",
+    "chars": 47,
+    "words": 6
+   },
+   {
+    "video_id": "haoAI2lIZ74",
+    "title": "Google's TurboQuant Memory Reduction Claim vs Reality",
+    "chars": 53,
+    "words": 7
+   },
+   {
+    "video_id": "4Ij9YOyrNdM",
+    "title": "This Simple Trick Made ALL LLMs 2x Faster",
+    "chars": 41,
+    "words": 8
+   },
+   {
+    "video_id": "P9uNy71YukQ",
+    "title": "Why can't LLMs just LEARN the context window?",
+    "chars": 45,
+    "words": 8
+   },
+   {
+    "video_id": "xUlX6jvwVfM",
+    "title": "DeepSeek's Insane Architecture Breakthrough [Engram Explained]",
+    "chars": 62,
+    "words": 6
+   },
+   {
+    "video_id": "qznFV59f3Uk",
+    "title": "The Death of RAG? Recursive LM Explained",
+    "chars": 40,
+    "words": 7
+   },
+   {
+    "video_id": "aQr_FWJETOk",
+    "title": "The Implosion of the Top Open Source Lab Qwen",
+    "chars": 45,
+    "words": 9
+   }
+  ],
+  "formulas": [
+   {
+    "pattern": "{Concept} Explained (Simply) (6 of 40 listed titles match)",
+    "example_ids": [
+     "UzJ4wndMTjU",
+     "Sl0XXm35JMo",
+     "nYwid6Q5HXk",
+     "oM4neOyZOi0",
+     "xUlX6jvwVfM",
+     "qznFV59f3Uk"
+    ],
+    "tag": "observed"
+   },
+   {
+    "pattern": "{Actor} Just {did something surprising} (5 of 40 listed titles match)",
+    "example_ids": [
+     "Mcet7uKf_c0",
+     "2K_Rm8cho1I",
+     "1BZB4c792-0",
+     "cqwKceUSZ5Q",
+     "aD93kfArOik"
+    ],
+    "tag": "observed"
+   },
+   {
+    "pattern": "The Most {superlative} {thing} {qualifier} (10 of 40 listed titles match)",
+    "example_ids": [
+     "q-bsIdmYrnM",
+     "ubpXEv4lF0k",
+     "VAQHsKS9fxY",
+     "CsSnSBCVoDU",
+     "T_GhB7lK2YE",
+     "g683I1-4MKE"
+    ],
+    "tag": "observed"
+   },
+   {
+    "pattern": "{Question about how or why a model works}? (14 of 40 listed titles match)",
+    "example_ids": [
+     "9f252QTA8XE",
+     "6RYD6yZVcUY",
+     "rAxTxqIHh9E",
+     "OxD4MtEmP-k",
+     "UzJ4wndMTjU",
+     "T_GhB7lK2YE"
+    ],
+    "tag": "observed"
+   },
+   {
+    "pattern": "{Name}: {Claim about an architecture or training result} (8 of 40 listed titles match)",
+    "example_ids": [
+     "w-VsGPEivyU",
+     "VAQHsKS9fxY",
+     "CsSnSBCVoDU",
+     "OxD4MtEmP-k",
+     "GyyXaCcCxPs",
+     "3KwpmSpEplY"
+    ],
+    "tag": "observed"
+   }
+  ],
+  "length_chars": {
+   "mean": 50.1,
+   "min": 25,
+   "max": 68
+  },
+  "features": {
+   "uses_question": false,
+   "uses_number": false,
+   "capitalisation": "title case",
+   "emotional_register": "excited and plain-spoken, with intensifiers (INSANE, absurd, nightmare, beginning of the end)"
+  }
+ },
+ "topic_selection": {
+  "framing": {
+   "value": "Each title promises that a research or engineering idea will be explained and gives it a stakes word.",
+   "tag": "inferred",
+   "reason": "Read from the titles alone; the videos behind most titles were not watched."
+  },
+  "recurring_subject_types": [
+   "LLM architecture and efficiency papers",
+   "training and inference optimisation",
+   "DeepSeek, Kimi, Qwen and other open model reports",
+   "robotics and world-model research"
+  ]
+ }
+}

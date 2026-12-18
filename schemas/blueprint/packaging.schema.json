@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Title, description and metadata formula",
+  "type": "object",
+  "required": ["evidence", "titles"],
+  "properties": {
+    "evidence": {"$ref": "common.schema.json#/$defs/evidence"},
+    "titles": {
+      "type": "object",
+      "required": ["samples", "formulas"],
+      "properties": {
+        "samples": {"type": "array", "items": {"type": "object", "required": ["video_id", "title"], "properties": {"video_id": {"type": "string"}, "title": {"type": "string"}, "chars": {"type": "integer"}, "words": {"type": "integer"}}}},
+        "length_chars": {"type": "object", "properties": {"mean": {"type": "number"}, "min": {"type": "integer"}, "max": {"type": "integer"}}},
+        "formulas": {"type": "array", "items": {"type": "object", "required": ["pattern", "tag"], "properties": {"pattern": {"type": "string", "description": "Abstract slot pattern with {slots}."}, "example_ids": {"type": "array", "items": {"type": "string"}}, "tag": {"$ref": "common.schema.json#/$defs/tag"}}}},
+        "features": {"type": "object", "properties": {"uses_question": {"type": "boolean"}, "uses_number": {"type": "boolean"}, "capitalisation": {"type": "string"}, "emotional_register": {"type": "string"}}}
+      }
+    },
+    "description": {"type": "object", "properties": {"structure": {"type": "string"}, "length_chars": {"type": "integer"}, "links": {"type": "string"}, "chapters": {"type": "boolean"}, "hashtags": {"type": "array", "items": {"type": "string"}}, "tag": {"$ref": "common.schema.json#/$defs/tag"}}},
+    "tags_keywords": {"type": "array", "items": {"type": "string"}},
+    "topic_selection": {"type": "object", "properties": {"framing": {"$ref": "common.schema.json#/$defs/tagged_text"}, "recurring_subject_types": {"type": "array", "items": {"type": "string"}}}}
+  }
+}

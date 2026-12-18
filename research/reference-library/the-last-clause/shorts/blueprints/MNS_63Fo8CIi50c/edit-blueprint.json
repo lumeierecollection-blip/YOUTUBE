@@ -1,0 +1,152 @@
+{
+ "evidence": {
+  "reference_id": "MNS_63Fo8CIi50c",
+  "channel": "the-last-clause",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=63Fo8CIi50c",
+  "inspected": [
+   "Shot cuts from PySceneDetect detect-content over the whole clip",
+   "Frame contact sheets of the whole runtime (2.5 s sampling) for text style, overlays and holds",
+   "Integrated loudness from the rea audio pass (-14.5 LUFS)"
+  ],
+  "not_inspected": [
+   "Dissolves and in-shot colour changes (detector blind spot)",
+   "Music and sound effects were not listened to",
+   "Motion and zoom inside shots at sub-2.5 s resolution",
+   "Per-letter or per-word text animation timing (needs frame stepping)"
+  ],
+  "tools": [
+   "PySceneDetect detect-content"
+  ]
+ },
+ "detector": "PySceneDetect detect-content (default threshold)",
+ "duration_s": 56.91,
+ "cut_times_s": [
+  6.633,
+  8.867,
+  10.7,
+  16.0,
+  17.133,
+  20.767,
+  22.1,
+  25.6,
+  33.1,
+  35.833,
+  42.067,
+  48.867,
+  52.033,
+  53.967,
+  55.433,
+  56.833
+ ],
+ "shot_length_s": {
+  "mean": 3.345,
+  "median": 2.733,
+  "p10": 1.253,
+  "p90": 6.7,
+  "min": 0.034,
+  "max": 7.5
+ },
+ "cuts_per_minute": 16.87,
+ "first_cut_s": 6.633,
+ "narration_visual_sync": {
+  "cut_near_speech_boundary_share": 0.125,
+  "tag": "observed"
+ },
+ "sections": [
+  {
+   "start_s": 0.0,
+   "end_s": 10.0,
+   "mean_shot_s": 3.57,
+   "label": "medium"
+  },
+  {
+   "start_s": 10.0,
+   "end_s": 20.0,
+   "mean_shot_s": 3.36,
+   "label": "medium"
+  },
+  {
+   "start_s": 20.0,
+   "end_s": 30.0,
+   "mean_shot_s": 4.11,
+   "label": "medium"
+  },
+  {
+   "start_s": 30.0,
+   "end_s": 40.0,
+   "mean_shot_s": 4.48,
+   "label": "medium"
+  },
+  {
+   "start_s": 40.0,
+   "end_s": 50.0,
+   "mean_shot_s": 4.98,
+   "label": "medium"
+  },
+  {
+   "start_s": 50.0,
+   "end_s": 56.9,
+   "mean_shot_s": 1.21,
+   "label": "fast"
+  }
+ ],
+ "audio": {
+  "voice_ratio": 0.85,
+  "music_present": false,
+  "music_notes": {
+   "value": "Not detected by the rea heuristic. Not confirmed by listening. Music presence is NOT MEASURED.",
+   "tag": "inferred"
+  },
+  "loudness_lufs": -14.5,
+  "mix": {
+   "value": "Voice-over with 5 candidate SFX files from the rea pass. Not confirmed by listening, so SFX presence is unconfirmed. 5 rea SFX candidate files. Not confirmed by listening.",
+   "tag": "inferred"
+  }
+ },
+ "holds": [
+  {
+   "start_s": 0.0,
+   "end_s": 6.63,
+   "reason": "No cut detected for 6.6 s. Frames show: Elderly man in dark suit, blue shirt and red tie on a black background, speaking.",
+   "tag": "observed"
+  },
+  {
+   "start_s": 10.7,
+   "end_s": 16.0,
+   "reason": "No cut detected for 5.3 s. Frames show: Two bearded men talking at an airstrip with a small plane behind, then a plane stair.",
+   "tag": "observed"
+  },
+  {
+   "start_s": 25.6,
+   "end_s": 33.1,
+   "reason": "No cut detected for 7.5 s. Frames show: The authority with hand gesture while the question is asked.",
+   "tag": "observed"
+  },
+  {
+   "start_s": 35.83,
+   "end_s": 42.07,
+   "reason": "No cut detected for 6.2 s. Frames show: Held shot of the authority, listening.",
+   "tag": "observed"
+  },
+  {
+   "start_s": 42.07,
+   "end_s": 48.87,
+   "reason": "No cut detected for 6.8 s. Frames show: The authority with hand raised, then a second frame of him speaking.",
+   "tag": "observed"
+  }
+ ],
+ "transitions": {
+  "dominant": "hard cut",
+  "notes": "The detector finds hard cuts only. Fades and dissolves were not detected and were not confirmed by frames, so the share of hard cuts is not measured.",
+  "tag": "inferred"
+ },
+ "text_animation": {
+  "value": "Same karaoke caption as the other Moon Shorts: bold white sans, 2-3 words, yellow keyword, mid-lower frame. The authority's face is large in frame so captions sit on his chest.",
+  "tag": "observed"
+ },
+ "motion_graphics": {
+  "value": "No infographics in the frames sampled. Edit relies on footage alternation only.",
+  "tag": "observed"
+ }
+}

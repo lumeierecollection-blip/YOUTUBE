@@ -1,0 +1,130 @@
+{
+ "evidence": {
+  "reference_id": "HPS_shorts-packaging",
+  "channel": "hidden-past",
+  "format": "shorts",
+  "inspected": [
+   "Public titles, descriptions, tags and categories of the 4 reference Shorts from yt-dlp metadata fetched 2026-12-17",
+   "Public view counts and like counts from the same fetch (stored on each title sample, dated)"
+  ],
+  "not_inspected": [
+   "Click-through, impressions and retention data are not available; view and like counts are one-time public snapshots, not analytics.",
+   "Titles of these channels' other videos were not sampled; a handful of titles cannot establish a channel-wide pattern, so all patterns are tagged inferred.",
+   "Three of the four references are from RealLifeLore and one from History Matters. They are other channels' videos used as structure references, not Hidden Past's own titles.",
+   "Pinned comments, end screens and playlists were not inspected."
+  ],
+  "tools": [
+   "yt-dlp metadata",
+   "curl of public i.ytimg.com images"
+  ]
+ },
+ "titles": {
+  "samples": [
+   {
+    "video_id": "HPS_-PoipcYTFxM",
+    "title": "France’s Longest Border is With… Brazil!?",
+    "chars": 41,
+    "words": 6,
+    "public_views_on_2026-12-17": 1526970,
+    "public_likes_on_2026-12-17": null,
+    "upload_date": "20241107",
+    "channel_name": "RealLifeLore"
+   },
+   {
+    "video_id": "HPS_3wFAMwKi3O0",
+    "title": "Why Canada is WAY Further South Than You Think",
+    "chars": 46,
+    "words": 9,
+    "public_views_on_2026-12-17": 3762125,
+    "public_likes_on_2026-12-17": null,
+    "upload_date": "20241102",
+    "channel_name": "RealLifeLore"
+   },
+   {
+    "video_id": "HPS_kzrLRExlvkc",
+    "title": "Why was Napoleon exiled to Elba?",
+    "chars": 32,
+    "words": 6,
+    "public_views_on_2026-12-17": 2371171,
+    "public_likes_on_2026-12-17": 110954,
+    "upload_date": "20230704",
+    "channel_name": "History Matters"
+   },
+   {
+    "video_id": "HPS_lTdMJiGyOQA",
+    "title": "Switzerland’s Biggest Border Dispute is Hilarious",
+    "chars": 49,
+    "words": 6,
+    "public_views_on_2026-12-17": 1411868,
+    "public_likes_on_2026-12-17": null,
+    "upload_date": "20241116",
+    "channel_name": "RealLifeLore"
+   }
+  ],
+  "length_chars": {
+   "mean": 42.0,
+   "min": 32,
+   "max": 49
+  },
+  "formulas": [
+   {
+    "pattern": "{Place}'s {superlative} {feature} is {surprising answer}!?  (the answer is hidden behind an ellipsis, with a trailing '!?')",
+    "example_ids": [
+     "HPS_-PoipcYTFxM"
+    ],
+    "tag": "inferred"
+   },
+   {
+    "pattern": "Why {place/country} is {intensifier} {comparative} than You Think",
+    "example_ids": [
+     "HPS_3wFAMwKi3O0"
+    ],
+    "tag": "inferred"
+   },
+   {
+    "pattern": "Why was {historical figure} {past event} to {place}?",
+    "example_ids": [
+     "HPS_kzrLRExlvkc"
+    ],
+    "tag": "inferred"
+   },
+   {
+    "pattern": "{Place}'s Biggest {dispute type} is {evaluative adjective}",
+    "example_ids": [
+     "HPS_lTdMJiGyOQA"
+    ],
+    "tag": "inferred"
+   }
+  ],
+  "features": {
+   "uses_question": true,
+   "uses_number": false,
+   "capitalisation": "Title Case in 3 of 4 ('Why Canada is WAY Further South Than You Think' has one all-caps emphasis word, WAY); one sentence-case question ('Why was Napoleon exiled to Elba?'). No hashtags in titles. The first uses a curly apostrophe and an ellipsis.",
+   "emotional_register": "Curiosity and mild surprise ('than You Think', 'is With... Brazil!?', 'Hilarious'). Never accusatory. Titles state the subject and a twist, without naming the answer in the question forms."
+  }
+ },
+ "description": {
+  "structure": "Mostly empty. Of the 4: two are empty, one is a single line 'Don't forget to subscribe for more!', and one (History Matters) is a two-sentence restatement of the title question ending 'To find out watch this youtube #shorts'.",
+  "length_chars": 64,
+  "links": "None in any of the 4 descriptions",
+  "chapters": false,
+  "hashtags": [
+   "#shorts"
+  ],
+  "tag": "observed",
+  "length_chars_note": "Mean of [0, 35, 221, 0]; ranges from the shortest to the longest sampled description."
+ },
+ "tags_keywords": [],
+ "topic_selection": {
+  "framing": {
+   "value": "A geographic or historical oddity stated as a counter-intuitive question or claim: a border longer than the obvious one, a country further south than assumed, a lake with no agreed border, an island chosen for an exile. The subject is a map fact or decision rather than a person.",
+   "tag": "inferred"
+  },
+  "recurring_subject_types": [
+   "country borders",
+   "map misconceptions",
+   "territorial disputes",
+   "historical decisions explained on a map"
+  ]
+ }
+}

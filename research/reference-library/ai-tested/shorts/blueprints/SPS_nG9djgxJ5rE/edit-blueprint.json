@@ -1,0 +1,194 @@
+{
+ "evidence": {
+  "reference_id": "SPS_nG9djgxJ5rE",
+  "channel": "ai-tested",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=nG9djgxJ5rE",
+  "inspected": [
+   "Shot cuts from PySceneDetect detect-content over the whole clip",
+   "Frame contact sheets of the whole runtime (2.5 s sampling) for text style, overlays and holds",
+   "Integrated loudness from the rea audio pass (-19.1 LUFS)"
+  ],
+  "not_inspected": [
+   "Dissolves and in-shot colour changes (detector blind spot)",
+   "Music and sound effects were not listened to",
+   "Motion and zoom inside shots at sub-2.5 s resolution",
+   "Per-letter or per-word text animation timing (needs frame stepping)"
+  ],
+  "tools": [
+   "PySceneDetect detect-content"
+  ]
+ },
+ "detector": "PySceneDetect detect-content (default threshold)",
+ "duration_s": 99.19,
+ "cut_times_s": [
+  2.302,
+  3.67,
+  5.672,
+  7.207,
+  8.308,
+  10.077,
+  10.744,
+  12.246,
+  13.28,
+  18.886,
+  21.355,
+  22.689,
+  24.691,
+  25.759,
+  26.86,
+  27.828,
+  28.829,
+  29.863,
+  30.998,
+  32.232,
+  33.367,
+  35.602,
+  37.905,
+  38.739,
+  44.144,
+  45.746,
+  47.014,
+  48.382,
+  51.318,
+  56.456,
+  58.158,
+  59.626,
+  61.895,
+  63.597,
+  64.398,
+  66.099,
+  74.708,
+  75.943,
+  76.677,
+  77.511,
+  78.345,
+  88.121,
+  92.059,
+  93.093,
+  94.127,
+  97.564
+ ],
+ "shot_length_s": {
+  "mean": 2.11,
+  "median": 1.468,
+  "p10": 0.834,
+  "p90": 4.418,
+  "min": 0.667,
+  "max": 9.776
+ },
+ "cuts_per_minute": 27.82,
+ "first_cut_s": 2.302,
+ "narration_visual_sync": {
+  "cut_near_speech_boundary_share": 0.348,
+  "tag": "observed"
+ },
+ "sections": [
+  {
+   "start_s": 0.0,
+   "end_s": 12.4,
+   "mean_shot_s": 1.48,
+   "label": "fast"
+  },
+  {
+   "start_s": 12.4,
+   "end_s": 24.8,
+   "mean_shot_s": 2.5,
+   "label": "medium"
+  },
+  {
+   "start_s": 24.8,
+   "end_s": 37.2,
+   "mean_shot_s": 1.35,
+   "label": "fast"
+  },
+  {
+   "start_s": 37.2,
+   "end_s": 49.6,
+   "mean_shot_s": 2.24,
+   "label": "medium"
+  },
+  {
+   "start_s": 49.6,
+   "end_s": 62.0,
+   "mean_shot_s": 2.46,
+   "label": "medium"
+  },
+  {
+   "start_s": 62.0,
+   "end_s": 74.4,
+   "mean_shot_s": 3.7,
+   "label": "medium"
+  },
+  {
+   "start_s": 74.4,
+   "end_s": 86.8,
+   "mean_shot_s": 2.68,
+   "label": "medium"
+  },
+  {
+   "start_s": 86.8,
+   "end_s": 99.2,
+   "mean_shot_s": 2.21,
+   "label": "medium"
+  }
+ ],
+ "audio": {
+  "voice_ratio": 0.902,
+  "music_present": false,
+  "music_notes": {
+   "value": "Not detected by the rea heuristic. Not confirmed by listening. Music presence is NOT MEASURED.",
+   "tag": "inferred"
+  },
+  "loudness_lufs": -19.1,
+  "mix": {
+   "value": "Voice-over with 12 candidate SFX files from the rea pass. Not confirmed by listening, so SFX presence is unconfirmed. 12 rea SFX candidate files, the highest of the five. Not confirmed by listening.",
+   "tag": "inferred"
+  }
+ },
+ "holds": [
+  {
+   "start_s": 13.28,
+   "end_s": 18.89,
+   "reason": "No cut detected for 5.6 s. Frames show: Dark social-post card with name, handle, and large 'Enslaved god is the only good future'.",
+   "tag": "observed"
+  },
+  {
+   "start_s": 38.74,
+   "end_s": 44.14,
+   "reason": "No cut detected for 5.4 s. Frames show: Green star-shaped radar on dark teal 'Tasks AI can do'.",
+   "tag": "observed"
+  },
+  {
+   "start_s": 51.32,
+   "end_s": 56.46,
+   "reason": "No cut detected for 5.1 s. Frames show: Bearded man in a floral shirt with label 'Turing Award Winner Richard Sutton' and an arrow; then laughing in a red-check shirt.",
+   "tag": "observed"
+  },
+  {
+   "start_s": 66.1,
+   "end_s": 74.71,
+   "reason": "No cut detected for 8.6 s. Frames show: Earth, then a grid-lined Earth with city lights.",
+   "tag": "observed"
+  },
+  {
+   "start_s": 78.34,
+   "end_s": 88.12,
+   "reason": "No cut detected for 9.8 s. Frames show: Quote card 'Hans Moravec (1998) On the ascent from man to AI' with a circular portrait; text lines highlight 'displace us' then 'bow out'.",
+   "tag": "observed"
+  }
+ ],
+ "transitions": {
+  "dominant": "hard cut",
+  "notes": "The detector finds hard cuts only. Fades and dissolves were not detected and were not confirmed by frames, so the share of hard cuts is not measured.",
+  "tag": "inferred"
+ },
+ "text_animation": {
+  "value": "Same small white caption, plus large serif titles ('they will surely', 'applause?') and callout labels in a serif font with a curved arrow. Bottom-of-frame subtitles for the experts' own audio are in the same caption style.",
+  "tag": "observed"
+ },
+ "motion_graphics": {
+  "value": "Moravec card reveals highlights progressively across four sampled frames. Chart dots appear along the curve. Others not inspectable.",
+  "tag": "observed"
+ }
+}

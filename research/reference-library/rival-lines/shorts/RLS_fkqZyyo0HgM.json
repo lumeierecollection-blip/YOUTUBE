@@ -1,0 +1,37 @@
+{
+ "id": "RLS_fkqZyyo0HgM",
+ "channel": "rival-lines",
+ "format": "shorts",
+ "source": {
+  "url": "https://www.youtube.com/watch?v=fkqZyyo0HgM",
+  "title": "Why Cruyff Hated the 4-2-3-1",
+  "channel": "Football Made Simple",
+  "views_at_fetch": 885817,
+  "upload_date": "20241026"
+ },
+ "analysed_clip_s": 27.16,
+ "analysed_scope": "full video",
+ "full_duration_s": null,
+ "pyscenedetect_avg_shot_s_whole_video": null,
+ "resolution": "360x640",
+ "measured": {
+  "shots_rea_video": 5,
+  "shots_pyscenedetect_whole_frame": 8,
+  "avg_shot_s": 5.43,
+  "first_cut_s": 6.51,
+  "voice_ratio": 0.678,
+  "music_present": false,
+  "sfx_candidates_per_min": null,
+  "rms_dbfs": -23.9,
+  "peak_dbfs": -3.6,
+  "asr_words": 33,
+  "asr_wpm": 75,
+  "first_speech_s": 0.13
+ },
+ "visual_review": {
+  "status": "contact sheet not yet reviewed"
+ },
+ "not_recorded": "rea-video production-method labels (AI video / 3D render / code render) are not stored: unverified pixel guesses.",
+ "tools": "rea-video decompose (no OCR, no VLM) + asr, PySceneDetect detect-content",
+ "evidence_location": "private, not in Git (media and frames stay on the analysis machine)"
+}

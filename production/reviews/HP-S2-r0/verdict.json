@@ -1,0 +1,41 @@
+{
+ "video_id": "HP-S2",
+ "reference_id": "hidden-past Shorts formula (HPS_-PoipcYTFxM, HPS_3wFAMwKi3O0, HPS_kzrLRExlvkc, HPS_lTdMJiGyOQA); HP-S1 review findings",
+ "revision": 0,
+ "weighted_score": 77.1,
+ "verdict": "revise",
+ "reviewer_verdict_claimed": "revise",
+ "reasons": [
+  "reviewer not independent of the producer (same agent)",
+  "no human audio approval",
+  "score 77.1 below 85"
+ ],
+ "corrections_by_route": {
+  "visual_plan": [
+   {
+    "severity": "major",
+    "new_t_s": 29.0,
+    "correction": "end the route line, its label and the crossing markers at the outro; keep only the highlighted exclave, POINT ROBERTS, VANCOUVER and SEATTLE"
+   },
+   {
+    "severity": "minor",
+    "new_t_s": 17.5,
+    "correction": "thicken the parallel to 12 px at that zoom and enlarge its label to 40 px"
+   }
+  ],
+  "thumbnail": [
+   {
+    "severity": "major",
+    "new_t_s": null,
+    "correction": "rebuild with packaging.json so the thumbnail step runs (frame at 'Point Roberts')"
+   }
+  ],
+  "audio": [
+   {
+    "severity": "major",
+    "new_t_s": null,
+    "correction": "owner listening review required"
+   }
+  ]
+ }
+}

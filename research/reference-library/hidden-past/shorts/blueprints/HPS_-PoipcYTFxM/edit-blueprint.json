@@ -1,0 +1,102 @@
+{
+ "evidence": {
+  "reference_id": "HPS_-PoipcYTFxM",
+  "channel": "hidden-past",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=-PoipcYTFxM",
+  "inspected": [
+   "Hard cuts from PySceneDetect detect-content over the whole clip",
+   "Frame contact sheet: 2 s cadence, 220 px wide, whole runtime, for holds, text style, overlays and motion",
+   "Integrated loudness from ffmpeg ebur128 (-17.7 LUFS)"
+  ],
+  "not_inspected": [
+   "Dissolves, wipes and in-shot changes (detector blind spot) unless a frame showed them.",
+   "Music and sound effects were not listened to.",
+   "Motion and zoom inside shots at sub-2 s resolution.",
+   "Per-word text animation timing (needs frame stepping)."
+  ],
+  "tools": [
+   "PySceneDetect detect-content",
+   "ffmpeg ebur128",
+   "ffmpeg contact sheets"
+  ]
+ },
+ "detector": "PySceneDetect detect-content (default threshold)",
+ "duration_s": 59.8,
+ "cut_times_s": [],
+ "shot_length_s": {
+  "mean": 59.8,
+  "median": 59.8,
+  "p10": 59.8,
+  "p90": 59.8,
+  "min": 59.8,
+  "max": 59.8
+ },
+ "cuts_per_minute": 0.0,
+ "first_cut_s": null,
+ "narration_visual_sync": {
+  "cut_near_speech_boundary_share": 0.0,
+  "tag": "observed"
+ },
+ "sections": [
+  {
+   "start_s": 0.0,
+   "end_s": 10.0,
+   "mean_shot_s": 59.8,
+   "label": "slow"
+  }
+ ],
+ "audio": {
+  "voice_ratio": 0.97,
+  "music_present": false,
+  "music_notes": {
+   "value": "Music presence NOT MEASURED. Not confirmed by listening.",
+   "tag": "inferred"
+  },
+  "loudness_lufs": -17.7,
+  "mix": {
+   "value": "Voice only in the transcript. Music and sound effects NOT confirmed (audio not listened to).",
+   "tag": "observed"
+  }
+ },
+ "frame_reviewed_shots": {
+  "count": 8,
+  "shot_length_s": {
+   "mean": 7.479,
+   "median": 8.25,
+   "p10": 3.7,
+   "p90": 10.389,
+   "min": 3.7,
+   "max": 12.93
+  },
+  "cuts_per_minute": 7.02,
+  "note": "From the visual-timeline rows. Continuous map or board animation phases are counted as shots here. Use this, not the detector figures, when the detector note says it is invalid.",
+  "tag": "observed"
+ },
+ "shot_length_validity": {
+  "value": "detector figures are not valid for this video",
+  "reason": "PySceneDetect found 0 hard cuts in a video that frames show to be a continuous animation with many phases; its mean shot length is just the clip length.",
+  "tag": "observed"
+ },
+ "holds": [
+  {
+   "start_s": 46.9,
+   "end_s": 59.83,
+   "reason": "About 13 s on one framed map while three sentences are spoken. The detector sees no cut anywhere.",
+   "tag": "observed"
+  }
+ ],
+ "transitions": {
+  "dominant": "continuous map camera move, no hard cuts",
+  "notes": "The whole Short is one continuous map animation: zooms and pans, labels popping in. PySceneDetect found 0 cuts, which is correct for hard cuts but means it carries no information about pacing. Phases were read from frames.",
+  "tag": "observed"
+ },
+ "text_animation": {
+  "value": "White bold sans-serif caption, sentence case, 1 to 3 words per cue, centred at about 73% of frame height, no outline colour change and no keyword highlight. Place labels are a different style: black rounded tags with white capitals on the map. Border length labels are green tags with capitals.",
+  "tag": "observed"
+ },
+ "motion_graphics": {
+  "value": "Map labels pop in on cue; glowing yellow border line draws on; subject polygons filled red; Hungary outline overlay for scale. 'REAL LIFE LORE' logo bug is constant.",
+  "tag": "observed"
+ }
+}

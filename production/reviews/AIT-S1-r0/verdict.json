@@ -1,0 +1,48 @@
+{
+ "video_id": "AIT-S1",
+ "reference_id": "ai-tested faceless Shorts formula B (AIS_tS1vbbKy-nE, BCS_zGDTVZdRHWE, BCS_bncKD7P4VoU faceless parts)",
+ "revision": 0,
+ "weighted_score": 74.9,
+ "verdict": "revise",
+ "reviewer_verdict_claimed": "revise",
+ "reasons": [
+  "reviewer not independent of the producer (same agent)",
+  "no human audio approval",
+  "score 74.9 below 85"
+ ],
+ "corrections_by_route": {
+  "visual_plan": [
+   {
+    "severity": "major",
+    "new_t_s": 4.0,
+    "correction": "show only the relevant boxes of Figure 1 and only the two abstract lines, with cover fit"
+   },
+   {
+    "severity": "minor",
+    "new_t_s": 0.0,
+    "correction": "add a yellow title card at the top for the first 2 s"
+   }
+  ],
+  "assembly": [
+   {
+    "severity": "major",
+    "new_t_s": null,
+    "correction": "tilt in every new page or figure, and add a quick zoom to each highlight"
+   }
+  ],
+  "thumbnail": [
+   {
+    "severity": "major",
+    "new_t_s": null,
+    "correction": "make the blueprint thumbnail from the '57%' frame"
+   }
+  ],
+  "audio": [
+   {
+    "severity": "major",
+    "new_t_s": null,
+    "correction": "owner listening review required"
+   }
+  ]
+ }
+}

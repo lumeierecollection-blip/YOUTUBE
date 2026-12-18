@@ -1,0 +1,205 @@
+{
+ "evidence": {
+  "reference_id": "HPS_kzrLRExlvkc",
+  "channel": "hidden-past",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=kzrLRExlvkc",
+  "inspected": [
+   "Full ASR transcript with line timings (9 lines, sensevoice-small-int8 (sherpa-onnx))",
+   "Frame contact sheet: 2 s cadence 220 px sheet plus one mid-shot frame per detected shot (19 frames, 200 px); all frames viewed",
+   "Public title, description and tags via yt-dlp metadata on 2026-12-17"
+  ],
+  "not_inspected": [
+   "Audio was not listened to; script judgements come from ASR text (SenseVoice small) and frames.",
+   "sentence_count on each beat is the number of ASR lines that start in the beat, not grammatical sentences (ASR lines can run on).",
+   "ASR text can contain recognition errors (names and numbers especially); no human transcript was available.",
+   "Beat function labels, hook type, tension pattern and narration voice are analyst inference from the transcript, tagged per item."
+  ],
+  "tools": [
+   "sensevoice-small-int8 (sherpa-onnx)",
+   "frame contact sheets (ffmpeg)",
+   "yt-dlp metadata"
+  ]
+ },
+ "measured": {
+  "duration_s": 42.77,
+  "words": 164,
+  "words_per_minute": 234.0,
+  "sentences": 3,
+  "sentence_len_words": {
+   "mean": 54.67,
+   "median": 56,
+   "p90": 63.2,
+   "max": 65
+  },
+  "first_speech_s": 0.1,
+  "questions": 1,
+  "question_times_s": [
+   7.18
+  ],
+  "numbers_spoken": 0,
+  "quotes_marked": 0,
+  "pause_gaps_over_0_6s": 0,
+  "words_in_first_30s": 127,
+  "hook_text_first_sentence": "After his defeat, Napoleon was exiled to the small island of Elba here, but why there instead of literally anywhere else on earth, wrote the reason why was mostly the Russian Emperor Alexander I whose army was one of the first into Paris?",
+  "asr_line_len_s": {
+   "mean": 4.67,
+   "max": 5.87
+  },
+  "sentence_stats_reliable": true,
+  "beats_labelled": 5
+ },
+ "formula": {
+  "hook_type": {
+   "value": "Why-question, with the unusual twist 'instead of literally anywhere else on earth'. First sentence states the fact (exiled to Elba) and the second asks why.",
+   "tag": "observed"
+  },
+  "opening_structure": {
+   "value": "Fact, then question, then answer starts in the next sentence. No greeting. Speech starts at 0.1 s. The title is itself the question.",
+   "tag": "observed"
+  },
+  "reveal_order": [
+   {
+    "value": "Fact of exile",
+    "tag": "observed"
+   },
+   {
+    "value": "Why-question",
+    "tag": "observed"
+   },
+   {
+    "value": "Answer in one name: Alexander I",
+    "tag": "observed"
+   },
+   {
+    "value": "Motive: wanted to look generous",
+    "tag": "observed"
+   },
+   {
+    "value": "Why Elba: close but small, alternatives too large",
+    "tag": "observed"
+   },
+   {
+    "value": "Other Allies agreed or complained",
+    "tag": "observed"
+   },
+   {
+    "value": "Shrug and resolution",
+    "tag": "observed"
+   }
+  ],
+  "curiosity_gaps": [
+   {
+    "opened_at_s": 4.0,
+    "closed_at_s": 13.1,
+    "question": "Why Elba and not anywhere else?",
+    "tag": "observed"
+   },
+   {
+    "opened_at_s": 23.5,
+    "closed_at_s": 29.3,
+    "question": "Why that island among the Mediterranean choices?",
+    "tag": "inferred"
+   }
+  ],
+  "evidence_presentation": {
+   "value": "No documents, portraits or photographs. Every claim is shown by a flat vector cartoon: Napoleon and others as blocky characters, simple maps with arrows, flags, and signs or chalkboards carrying a few words of text that echo the narration.",
+   "tag": "observed"
+  },
+  "transition_devices": [
+   {
+    "value": "Narration connectives ('Since', 'and so', 'as such')",
+    "tag": "observed"
+   },
+   {
+    "value": "Hard cut to a new picture roughly every 2.2 s",
+    "tag": "observed"
+   }
+  ],
+  "tension_pattern": {
+   "value": "Single question, one answer, short complication (Britain disagrees), quick shrug. Light comedic register throughout.",
+   "tag": "inferred"
+  },
+  "ending": {
+   "value": "Flat dismissal line ('simpler just to agree with Russia than to rock the boat over a defeated enemy') then the island with Napoleon on it.",
+   "tag": "observed"
+  },
+  "cta_integration": {
+   "value": "None in the transcript. The description carries a #shorts tag.",
+   "tag": "observed"
+  },
+  "narration_voice": {
+   "value": "Single male narrator, fast (about 234 wpm), dry comic tone. Voice character not confirmed by listening.",
+   "tag": "inferred"
+  }
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "start_s": 0.1,
+   "end_s": 7.2,
+   "function": "hook",
+   "summary": "Napoleon was exiled to Elba after his defeat, but why there and not anywhere else on earth.",
+   "words": 43,
+   "sentence_count": 3,
+   "devices": [
+    "why-question hook"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b2",
+   "start_s": 7.2,
+   "end_s": 18.4,
+   "function": "claim",
+   "summary": "The main reason was Russian Emperor Alexander I, whose army was among the first into Paris and who wanted to be seen as a decent man.",
+   "words": 60,
+   "sentence_count": 3,
+   "devices": [
+    "named decision-maker",
+    "personality jab"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b3",
+   "start_s": 18.4,
+   "end_s": 29.3,
+   "function": "reveal",
+   "summary": "Alexander wanted somewhere close enough to watch him. Corsica, Sardinia and Sicily were too big, so tiny Elba, then ruled by Austria, was picked.",
+   "words": 45,
+   "sentence_count": 2,
+   "devices": [
+    "elimination of alternatives"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b4",
+   "start_s": 29.5,
+   "end_s": 36.8,
+   "function": "turn",
+   "summary": "Russia, Prussia and Austria agreed before the other Allies arrived, which annoyed Britain, who wanted him sent to India.",
+   "words": 56,
+   "sentence_count": 3,
+   "devices": [
+    "rival position"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b5",
+   "start_s": 36.8,
+   "end_s": 42.77,
+   "function": "resolution",
+   "summary": "Going along with Russia was simpler than disputing it over a defeated enemy, so Napoleon went to Elba.",
+   "words": 26,
+   "sentence_count": 1,
+   "devices": [
+    "dismissive tag line",
+    "landing image of the island"
+   ],
+   "tag": "inferred"
+  }
+ ]
+}

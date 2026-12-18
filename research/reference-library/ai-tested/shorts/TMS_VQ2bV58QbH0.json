@@ -1,0 +1,41 @@
+{
+ "id": "TMS_VQ2bV58QbH0",
+ "channel": "ai-tested",
+ "format": "shorts",
+ "source": {
+  "url": "https://www.youtube.com/watch?v=VQ2bV58QbH0",
+  "title": "AlphaFold - The Most Important AI Breakthrough Ever Made",
+  "channel": "TwoMinutePapers",
+  "views_at_fetch": 14248,
+  "upload_date": null
+ },
+ "analysed_clip_s": 48.2,
+ "analysed_scope": "full video",
+ "full_duration_s": 48,
+ "pyscenedetect_avg_shot_s_whole_video": 3.2,
+ "resolution": "240x426",
+ "measured": {
+  "shots_rea_video": 22,
+  "shots_pyscenedetect_whole_frame": 15,
+  "avg_shot_s": 2.19,
+  "first_cut_s": null,
+  "voice_ratio": 0.818,
+  "music_present": true,
+  "sfx_candidates_per_min": 5.0,
+  "rms_dbfs": -17.7,
+  "peak_dbfs": -1.4,
+  "asr_words": 162,
+  "asr_wpm": 202,
+  "first_speech_s": 0.04
+ },
+ "visual_review": {
+  "status": "reviewed contact sheet (22 shots, 48 s)",
+  "observed": "Mostly an interview excerpt with one researcher on camera; insert cards with protein structure imagery and lab b-roll; word captions.",
+  "faceless": false,
+  "meme_or_comedy": false,
+  "fit": "partial: topic is a real research result, format is an interview cut"
+ },
+ "not_recorded": "rea-video production-method labels (AI video / 3D render / code render) are not stored: unverified pixel guesses.",
+ "tools": "rea-video decompose (no OCR, no VLM) + asr, PySceneDetect detect-content",
+ "evidence_location": "private, not in Git (media and frames stay on the analysis machine)"
+}

@@ -1,0 +1,110 @@
+{
+ "video_id": "HP-S1",
+ "channel": "hidden-past",
+ "format": "shorts",
+ "reference_id": "HPS_3wFAMwKi3O0",
+ "stages": [
+  {
+   "stage": "evidence",
+   "output": "production/HP-S1/evidence.md"
+  },
+  {
+   "stage": "script",
+   "output": "production/HP-S1/script.json"
+  },
+  {
+   "stage": "visual plan",
+   "output": "production/HP-S1/visual-plan.json"
+  },
+  {
+   "stage": "backdrop",
+   "tool": "tools/hp-assemble/prep_basemap.py (NASA GIBS Landsat WELD true colour, fetched on the runner)",
+   "output": "production/HP-S1/basemap-record.json"
+  },
+  {
+   "stage": "provenance",
+   "output": "production/HP-S1/provenance.json"
+  },
+  {
+   "stage": "assembly",
+   "tool": "tools/hp-assemble/assemble.py (glue: edge-tts timing, map page, film.html)"
+  },
+  {
+   "stage": "render",
+   "tool": "OpenFilm 0.5.7 film render on a GitHub runner"
+  },
+  {
+   "stage": "master",
+   "tool": "tools/rl-assemble/master.sh (loudnorm -14 LUFS)"
+  },
+  {
+   "stage": "technical gates",
+   "tool": "qc/technical_gates.py",
+   "output": "production/HP-S1/gates.json"
+  },
+  {
+   "stage": "packaging",
+   "tool": "tools/thumbnail/make_thumbnail.py",
+   "output": "production/HP-S1/packaging/"
+  }
+ ],
+ "tools": [
+  "OpenFilm 0.5.7",
+  "edge-tts (unofficial endpoint, disclosed)",
+  "ffmpeg",
+  "Natural Earth 1:10m (public domain)",
+  "NASA EOSDIS GIBS WMS (Landsat WELD annual true colour, 2000 composite; credit required)",
+  "numpy and Pillow (imagery and thumbnail composition)",
+  "faster-whisper base.en (measurement only)",
+  "tools/thumbnail/make_thumbnail.py"
+ ],
+ "workflow_run": {
+  "id": 50168046981,
+  "workflow": ".github/workflows/hp-s1.yml",
+  "conclusion": "success",
+  "revision": 2,
+  "r1_run": 50160883615,
+  "r0_run": 50128508710
+ },
+ "provenance_records": "production/HP-S1/provenance.json",
+ "published": false,
+ "local_copy": "scratchpad bench/HP-S1/HP-S1.mp4 (not in Git)",
+ "acceptance": "not reviewed after revision 2; independent review r2 pending (producer self-check is not a score)",
+ "revision": 2,
+ "revision_history": [
+  {
+   "revision": 0,
+   "run": 50128508710,
+   "review": "production/reviews/HP-S1-r0/",
+   "verdict": "REVISE 58.7/100 (floors failed: hook 62, visual_sequence 42)",
+   "kept_in": "production/HP-S1/r0/"
+  },
+  {
+   "revision": 1,
+   "run": 50160883615,
+   "changes_by_route": {
+    "script": "concrete-oddity hook, reaction beat, 120 words",
+    "visual_plan/asset_sourcing": "NASA satellite imagery backdrop, 44 on-screen events, camera move on every beat",
+    "assembly": "no end card, captions inside the safe margin, caption cues of at most 2 words",
+    "audio": "AndrewNeural at +28%, generated sound effects and a quiet bed, loudness kept at -14 LUFS",
+    "packaging": "title, description, tags and a 1280x720 thumbnail"
+   },
+   "review": "production/reviews/HP-S1-r1/",
+   "verdict": "REVISE 76.6/100 (floors pass, no critical failures)",
+   "kept_in": "production/HP-S1/r1/"
+  },
+  {
+   "revision": 2,
+   "run": 50168046981,
+   "changes_by_route": {
+    "editing_rhythm": "events cut from 44 to 23, one pill at a time, a timed pill change inside every stretch over 2 s",
+    "visual_quality": "one 30 m Landsat WELD source (GIBS) for the wide and the close layers, darker and higher contrast, olive Minnesota fill removed",
+    "audio": "AndrewNeural at +18% (r1 +28%), 113 words (r1 120), measured 207 wpm; loudness still -14 LUFS as the gate requires",
+    "script": "spoken numbers cut from 5 to 3 (1818, 49th, 149); 1783, 125 sq mi and 2020 stay on screen only",
+    "ending": "payoff visual at the punchline: Canada tinted flat red, a yellow route with an arrow through Manitoba, camera push",
+    "assembly": "caption no longer overlaps the river line (camera framing moved), dark gradient behind the caption band, imagery credit on screen in the last second",
+    "packaging": "thumbnail rebuilt from a frame of the CI mp4, tight on the Angle, caption 'Only 149'"
+   }
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "evidence": {
+  "reference_id": "MNS_EIXzsd8-0Yw",
+  "channel": "the-last-clause",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=EIXzsd8-0Yw",
+  "inspected": [
+   "Shot cuts from PySceneDetect detect-content over the whole clip",
+   "Frame contact sheets of the whole runtime (2.5 s sampling) for text style, overlays and holds",
+   "Integrated loudness from the rea audio pass (-19.9 LUFS)"
+  ],
+  "not_inspected": [
+   "Dissolves and in-shot colour changes (detector blind spot)",
+   "Music and sound effects were not listened to",
+   "Motion and zoom inside shots at sub-2.5 s resolution",
+   "Per-letter or per-word text animation timing (needs frame stepping)"
+  ],
+  "tools": [
+   "PySceneDetect detect-content"
+  ]
+ },
+ "detector": "PySceneDetect detect-content (default threshold)",
+ "duration_s": 38.81,
+ "cut_times_s": [
+  2.867,
+  5.567,
+  9.133,
+  10.9,
+  13.367,
+  14.6,
+  16.267,
+  17.133,
+  19.133,
+  21.8,
+  26.733,
+  30.1,
+  32.5,
+  34.867,
+  38.0
+ ],
+ "shot_length_s": {
+  "mean": 2.425,
+  "median": 2.433,
+  "p10": 1.05,
+  "p90": 3.466,
+  "min": 0.8,
+  "max": 4.933
+ },
+ "cuts_per_minute": 23.19,
+ "first_cut_s": 2.867,
+ "narration_visual_sync": {
+  "cut_near_speech_boundary_share": 0.133,
+  "tag": "observed"
+ },
+ "sections": [
+  {
+   "start_s": 0.0,
+   "end_s": 10.0,
+   "mean_shot_s": 2.73,
+   "label": "medium"
+  },
+  {
+   "start_s": 10.0,
+   "end_s": 20.0,
+   "mean_shot_s": 1.82,
+   "label": "fast"
+  },
+  {
+   "start_s": 20.0,
+   "end_s": 30.0,
+   "mean_shot_s": 4.15,
+   "label": "medium"
+  },
+  {
+   "start_s": 30.0,
+   "end_s": 38.8,
+   "mean_shot_s": 2.17,
+   "label": "medium"
+  }
+ ],
+ "audio": {
+  "voice_ratio": 0.954,
+  "music_present": false,
+  "music_notes": {
+   "value": "Not detected by the rea heuristic. Not confirmed by listening. Music presence is NOT MEASURED.",
+   "tag": "inferred"
+  },
+  "loudness_lufs": -19.9,
+  "mix": {
+   "value": "Voice-over with 6 candidate SFX files from the rea pass. Not confirmed by listening, so SFX presence is unconfirmed. 6 rea SFX candidate files. Not confirmed by listening.",
+   "tag": "inferred"
+  }
+ },
+ "holds": [],
+ "transitions": {
+  "dominant": "hard cut",
+  "notes": "The detector finds hard cuts only. Fades and dissolves were not detected and were not confirmed by frames, so the share of hard cuts is not measured.",
+  "tag": "inferred"
+ },
+ "text_animation": {
+  "value": "Same Moon caption style. Large display text ('GEN-Z', '18 - 24', 'THIRD SPACES') is a second text layer, centre or upper frame.",
+  "tag": "observed"
+ },
+ "motion_graphics": {
+  "value": "A glitch on 'GEN-Z'; app card shows overlapping cards. Other motion not inspectable at 2.5 s sampling.",
+  "tag": "observed"
+ }
+}

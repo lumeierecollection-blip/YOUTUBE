@@ -1,0 +1,41 @@
+{
+ "id": "TMS_82m7YqosdgU",
+ "channel": "ai-tested",
+ "format": "shorts",
+ "source": {
+  "url": "https://www.youtube.com/watch?v=82m7YqosdgU",
+  "title": "AI Agents as \"Games Masters\"?",
+  "channel": "TwoMinutePapers",
+  "views_at_fetch": 21658,
+  "upload_date": null
+ },
+ "analysed_clip_s": 18.5,
+ "analysed_scope": "full video",
+ "full_duration_s": 18,
+ "pyscenedetect_avg_shot_s_whole_video": 3.6,
+ "resolution": "240x426",
+ "measured": {
+  "shots_rea_video": 5,
+  "shots_pyscenedetect_whole_frame": 5,
+  "avg_shot_s": 3.7,
+  "first_cut_s": null,
+  "voice_ratio": 0.619,
+  "music_present": false,
+  "sfx_candidates_per_min": 0.0,
+  "rms_dbfs": -25.5,
+  "peak_dbfs": -0.3,
+  "asr_words": 53,
+  "asr_wpm": 173,
+  "first_speech_s": 0.17
+ },
+ "visual_review": {
+  "status": "reviewed contact sheet (5 shots, 18 s)",
+  "observed": "Excerpt from a two-person talk: speakers alternate, big keyword caption, a fixed 'WATCH THE FULL TALK' caption throughout.",
+  "faceless": false,
+  "meme_or_comedy": false,
+  "fit": "weak: interview excerpt, no tool, demo or result"
+ },
+ "not_recorded": "rea-video production-method labels (AI video / 3D render / code render) are not stored: unverified pixel guesses.",
+ "tools": "rea-video decompose (no OCR, no VLM) + asr, PySceneDetect detect-content",
+ "evidence_location": "private, not in Git (media and frames stay on the analysis machine)"
+}

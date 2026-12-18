@@ -1,0 +1,150 @@
+{
+ "evidence": {
+  "reference_id": "AIS_oknDXKfSYJQ",
+  "channel": "theAIsearch",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/shorts/oknDXKfSYJQ",
+  "inspected": [
+   "ASR transcript lines 0-59.7 s (sensevoice-small-int8 (sherpa-onnx))",
+   "contact sheet at 2 s cadence, 240p (viewed 2026-12-18)"
+  ],
+  "not_inspected": [
+   "frames between samples",
+   "audio by ear",
+   "small caption text"
+  ],
+  "tools": [
+   "sensevoice-small-int8 (sherpa-onnx)"
+  ]
+ },
+ "measured": {
+  "duration_s": 59.73,
+  "words": 206,
+  "words_per_minute": 212.7,
+  "sentences": 4,
+  "sentence_len_words": {
+   "mean": 51.5,
+   "median": 52.0,
+   "p90": 85.7,
+   "max": 98
+  },
+  "first_speech_s": 0.1,
+  "questions": 0,
+  "question_times_s": [],
+  "numbers_spoken": 3,
+  "quotes_marked": 0,
+  "pause_gaps_over_0_6s": 1,
+  "words_in_first_30s": 110,
+  "hook_text_first_sentence": "Today I'm going to show you a new tool that will allow you to sound just like your favorite streamer or maybe your favorite YouTube or even your favorite anime character of the season Now you're going to want to hit select the dot file and then just select the one that you want to use so I'm going to try with Ga first so if you're going from a deep voice to a high pitched voice as in the model that you're loading is a high pitched voice you're going to want to put this about 12.",
+  "asr_line_len_s": {
+   "mean": 8.3,
+   "max": 25.85
+  },
+  "sentence_stats_reliable": false
+ },
+ "formula": {
+  "hook_type": {
+   "value": "promise of a capability: a new tool that lets you sound like your favourite streamer",
+   "tag": "observed"
+  },
+  "opening_structure": {
+   "value": "promise, then straight inside the tool UI",
+   "tag": "observed"
+  },
+  "reveal_order": [
+   {
+    "value": "promise",
+    "tag": "observed"
+   },
+   {
+    "value": "load a voice model (.pth)",
+    "tag": "observed"
+   },
+   {
+    "value": "pitch setting for high/low voices",
+    "tag": "observed"
+   },
+   {
+    "value": "live demo result",
+    "tag": "observed"
+   },
+   {
+    "value": "hardware caveat",
+    "tag": "observed"
+   },
+   {
+    "value": "defaults work",
+    "tag": "observed"
+   }
+  ],
+  "evidence_presentation": {
+   "value": "continuous real screen recording of the tool; brief example images of voice targets",
+   "tag": "observed"
+  },
+  "transition_devices": [
+   {
+    "value": "almost no cuts; motion comes from cursor, windows and word captions",
+    "tag": "observed"
+   }
+  ],
+  "tension_pattern": {
+   "value": "tutorial steps toward the audible result",
+   "tag": "inferred",
+   "reason": "transcript"
+  },
+  "ending": {
+   "value": "practical verdict: works pretty good for me",
+   "tag": "observed"
+  },
+  "cta_integration": {
+   "value": "persistent bottom banner advertising own AI tool directory",
+   "tag": "observed"
+  },
+  "narration_voice": {
+   "value": "first person tutorial, about 213 wpm",
+   "tag": "observed"
+  }
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "start_s": 0,
+   "end_s": 8,
+   "function": "hook",
+   "summary": "promise of sounding like a streamer",
+   "tag": "observed"
+  },
+  {
+   "id": "b2",
+   "start_s": 8,
+   "end_s": 26,
+   "function": "context",
+   "summary": "load model in the tool",
+   "tag": "observed"
+  },
+  {
+   "id": "b3",
+   "start_s": 26,
+   "end_s": 41,
+   "function": "evidence",
+   "summary": "set pitch and run conversion",
+   "tag": "observed"
+  },
+  {
+   "id": "b4",
+   "start_s": 41,
+   "end_s": 45,
+   "function": "payoff",
+   "summary": "result sounds better",
+   "tag": "observed"
+  },
+  {
+   "id": "b5",
+   "start_s": 45,
+   "end_s": 60,
+   "function": "resolution",
+   "summary": "hardware caveat and verdict",
+   "tag": "observed"
+  }
+ ]
+}

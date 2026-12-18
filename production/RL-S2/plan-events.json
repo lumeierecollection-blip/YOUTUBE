@@ -1,0 +1,23 @@
+{
+ "note": "Board phase changes on spoken words; each action animates one logged event.",
+ "events": [
+  {"name": "t0", "at_beat_start": "b1", "offset": 0.0},
+  {"name": "almost", "beat": "b1", "word": "almost", "sfx": "whoosh"},
+  {"name": "ctx", "at_beat_start": "b2", "offset": -0.05, "sfx": "whoosh"},
+  {"name": "doan1", "beat": "b2", "word": "Doan", "sfx": "tick"},
+  {"name": "tanaka", "beat": "b3", "word": "Tanaka", "sfx": "whoosh"},
+  {"name": "doan2", "beat": "b3", "word": "Doan"},
+  {"name": "carries", "beat": "b3", "word": "carries"},
+  {"name": "slides", "beat": "b3", "word": "slides", "sfx": "whoosh"},
+  {"name": "byline", "beat": "b3", "word": "byline"},
+  {"name": "line", "at_beat_start": "b4", "offset": -0.05, "sfx": "whoosh"},
+  {"name": "itself", "beat": "b4", "word": "line", "sfx": "ping"},
+  {"name": "ten", "at_beat_start": "b5", "offset": -0.05, "sfx": "pop"},
+  {"name": "cuts", "beat": "b5", "word": "cuts", "sfx": "whoosh"},
+  {"name": "tanaka2", "beat": "b5", "word": "Tanaka"},
+  {"name": "scores", "beat": "b5", "word": "scores", "sfx": "pop"},
+  {"name": "yard", "beat": "b5", "word": "out"},
+  {"name": "nospain", "at_beat_start": "b6", "offset": -0.05, "sfx": "whoosh"},
+  {"name": "won", "beat": "b6", "word": "won", "sfx": "ping"}
+ ]
+}

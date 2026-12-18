@@ -1,0 +1,32 @@
+{
+ "video_id": "HP-S1",
+ "revision": 2,
+ "published": false,
+ "title": "Why Part of Minnesota Is Stuck Behind Canada",
+ "title_chars": 44,
+ "title_basis": "Reference title formulas in research/reference-library/hidden-past/shorts/packaging.json (32-49 characters, a 'why' or place-fact frame). Pattern only; no reference title text reused.",
+ "description": "Subscribe for more hidden geography.\nImagery: NASA EOSDIS GIBS / Worldview (Landsat WELD true colour, NASA/USGS). Map data: Natural Earth.",
+ "description_note": "Reference descriptions are empty or one line. The second line is the credit required by the NASA imagery use and is a deliberate addition; the same credit is on screen in the last second of the video.",
+ "tags": [
+  "northwest angle",
+  "minnesota",
+  "lake of the woods",
+  "border map",
+  "hidden geography",
+  "map history",
+  "canada us border",
+  "treaty of 1783",
+  "shorts"
+ ],
+ "tags_tag": "inferred: the reference tag lists were not observable from the downloaded files, tags follow the topic",
+ "thumbnail": {
+  "file": "production/HP-S1/packaging/thumbnail.jpg",
+  "size": "1280x720",
+  "caption": "Only 149",
+  "blueprint": "research/reference-library/hidden-past/shorts/thumbnail-blueprint.json: centred 9:16 frame at x 0.342 w 0.316 over a blurred, darkened copy, 1-2 word white bold caption at about 68-75 % height",
+  "frame_source": "frame of the CI-rendered mp4 of run 50168046981 at t=25.28 s (a gap between caption cues), tight on the Angle with the 149 dots",
+  "tool": "tools/thumbnail/make_thumbnail.py"
+ },
+ "ai_disclosure": "Synthetic voice (edge-tts). Map is a rendered illustration. Set the altered or synthetic content flag per YouTube policy at upload time; this decision is the owner's.",
+ "upload": "NOT uploaded. Publishing needs explicit owner authorisation."
+}

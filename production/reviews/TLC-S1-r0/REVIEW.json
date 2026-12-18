@@ -1,0 +1,85 @@
+{
+ "video_id": "TLC-S1",
+ "reference_id": "the-last-clause Shorts formula (MNS_1ZJTXRiWkgE, MNS_63Fo8CIi50c, MNS_EIXzsd8-0Yw, MNS_OZS6QmoBI-s, MNS_T3J9q-T03BA)",
+ "format": "shorts",
+ "reviewer": "claude-session-review-pass (same agent as producer)",
+ "producer": "claude-session-production-pass",
+ "revision": 0,
+ "evidence_viewed": [
+  "contact sheet of build run 50184704432 (2 s cadence)",
+  "assemble-report.json, measure/*.json, gates.json, visual-clean.json",
+  "production evidence.md and script.json",
+  "reference FORMULA.md measurements"
+ ],
+ "reviewer_separation": "Reviewer separation NOT achieved: the owner required one agent for the whole run, so the same agent (Claude, this session) produced and reviewed this video. The review pass was done after production, against the reference formula, measurements and frames, but it is not independent. This review therefore cannot accept the video, whatever the score.",
+ "audio_note": "Audio not listened to by a human or by the reviewer. Audio is UNVERIFIED; score capped at 50 per owner rule (no passing subjective audio score from measurements alone).",
+ "scores": {
+  "script_structure": 84,
+  "hook": 82,
+  "storytelling": 80,
+  "visual_sequence": 70,
+  "clip_relevance": 88,
+  "editing_rhythm": 84,
+  "motion": 66,
+  "audio": 50,
+  "thumbnail": 0,
+  "overall_similarity": 74
+ },
+ "differences": [
+  {
+   "area": "visual_sequence",
+   "severity": "major",
+   "reference_t_s": null,
+   "new_t_s": 0.0,
+   "reference": "Moon puts varied footage and stills of the named target under each claim",
+   "new": "the same DOJ mugshot appears 4 times (0, 9.6, 14.6, 20.4 s); every other shot is a page of one report",
+   "correction": "add 2-3 more cleared, story-specific visuals (DOJ press release on the plea and sentence, a US government work; other OIG-509 pages such as the chronology) so no picture repeats more than twice",
+   "route_to": "asset_sourcing"
+  },
+  {
+   "area": "motion",
+   "severity": "major",
+   "reference_t_s": null,
+   "new_t_s": 3.0,
+   "reference": "Moon changes something inside most shots (zooms, overlays)",
+   "new": "motion is a slow 6-10 % push plus highlight wipes; document holds feel static",
+   "correction": "add a quick punch-in on each highlight and a tilt-in on each new document",
+   "route_to": "assembly"
+  },
+  {
+   "area": "visual_sequence",
+   "severity": "minor",
+   "reference_t_s": null,
+   "new_t_s": 1.6,
+   "reference": "overlays never hide the evidence they point at",
+   "new": "the '6 COMPLAINTS' number pop covers the report title on the cover page",
+   "correction": "move the number pop above the card",
+   "route_to": "assembly"
+  },
+  {
+   "area": "thumbnail",
+   "severity": "major",
+   "reference_t_s": null,
+   "new_t_s": null,
+   "reference": "1280x720: centred 9:16 frame over a blurred copy, burned caption with one yellow keyword",
+   "new": "no thumbnail produced",
+   "correction": "make the blueprint thumbnail from the frame where 'six substantive' is on screen",
+   "route_to": "thumbnail"
+  },
+  {
+   "area": "audio",
+   "severity": "major",
+   "reference_t_s": null,
+   "new_t_s": null,
+   "reference": "reference loudness -14.5 to -21.6 LUFS, voice share >= 0.85",
+   "new": "-18.0 LUFS, TP -1.5; not listened to",
+   "correction": "owner listening review of mix.mp3 required",
+   "route_to": "audio"
+  }
+ ],
+ "critical_failures": [],
+ "technical_gates_passed": true,
+ "verdict": "revise",
+ "reviewer_independent": false,
+ "human_audio_approved": false
+}

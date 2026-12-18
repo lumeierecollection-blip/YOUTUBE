@@ -1,0 +1,55 @@
+name: openfilm-runner-test
+
+# Smoke test: can OpenFilm (MIT, npm package "openfilm") install and render a film headless on a Linux runner?
+# The film is a 3 s synthetic page. A pass proves the install and render path only. It is not a production video.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [rebuild/reference-first]
+    paths:
+      - ".github/workflows/openfilm-runner-test.yml"
+      - "tools/openfilm-test/**"
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/openfilm-test
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Doctor
+        continue-on-error: true
+        run: npx -y openfilm@latest doctor 2>&1 | tee doctor.txt
+      - name: Render
+        id: render
+        continue-on-error: true
+        working-directory: tools/openfilm-test
+        env:
+          OPENFILM_NO_BROWSER: "1"
+        run: |
+          free -m
+          time npx -y openfilm@latest film render 2>&1 | tee ../../render.txt
+          ls -la
+      - name: Probe output
+        if: always()
+        run: |
+          f=$(ls tools/openfilm-test/*.mp4 2>/dev/null | head -1)
+          if [ -n "$f" ]; then ffprobe -v error -show_entries stream=codec_name,width,height,duration -of default=nw=1 "$f"; else echo "NO MP4 PRODUCED"; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: openfilm-test
+          path: |
+            doctor.txt
+            render.txt
+            tools/openfilm-test/*.mp4

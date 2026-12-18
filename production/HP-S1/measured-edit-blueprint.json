@@ -1,0 +1,50 @@
+{
+ "evidence": {
+  "reference_id": "HP-S1",
+  "channel": "hidden-past",
+  "format": "shorts",
+  "source_url": "",
+  "inspected": [
+   "shot cuts: ffmpeg scene>0.30 on 320 px frames (light pass; misses gradual changes and page scrolls)"
+  ],
+  "not_inspected": [
+   "transitions type, text animation, motion graphics, SFX (need frame or audio review)"
+  ],
+  "tools": [
+   "ffmpeg scene>0.30 on 320 px frames (light pass; misses gradual changes and page scrolls)"
+  ]
+ },
+ "detector": "ffmpeg scene>0.30 on 320 px frames (light pass; misses gradual changes and page scrolls)",
+ "duration_s": 32.8,
+ "cut_times_s": [],
+ "shot_length_s": {
+  "mean": 32.8,
+  "median": 32.8,
+  "p10": 32.8,
+  "p90": 32.8,
+  "min": 32.8,
+  "max": 32.8
+ },
+ "cuts_per_minute": 0.0,
+ "first_cut_s": null,
+ "narration_visual_sync": {
+  "cut_near_speech_boundary_share": 0.0,
+  "tag": "observed"
+ },
+ "sections": [
+  {
+   "start_s": 0.0,
+   "end_s": 10.0,
+   "mean_shot_s": 32.8,
+   "label": "slow"
+  }
+ ],
+ "audio": {
+  "voice_ratio": 0.998,
+  "music_present": false,
+  "music_notes": {
+   "value": "NOT MEASURED. Needs audio analysis.",
+   "tag": "inferred"
+  }
+ }
+}

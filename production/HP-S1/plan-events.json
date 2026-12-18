@@ -1,0 +1,152 @@
+{
+ "revision": 2,
+ "note": "Each event fires at a spoken word (or a beat start). 'sfx' marks an original generated effect mixed far below the voice. Revision 2: 22 events (r1 had 44) so something salient changes about every 1.5 s; at most one pill at a time except where two figures are compared; the punchline gets a payoff dolly (cam8). Passive items (pins, outlines, labels) are timed from these events in map.html.",
+ "events": [
+  {
+   "name": "t0",
+   "at_beat_start": "b1",
+   "offset": 0.0
+  },
+  {
+   "name": "angle_pin",
+   "beat": "b1",
+   "word": "piece",
+   "sfx": "ping"
+  },
+  {
+   "name": "drive",
+   "beat": "b1",
+   "word": "drive",
+   "sfx": "tick"
+  },
+  {
+   "name": "cam1",
+   "beat": "b1",
+   "word": "bad",
+   "offset": -0.1,
+   "sfx": "whoosh"
+  },
+  {
+   "name": "treaty",
+   "beat": "b2",
+   "word": "treaty",
+   "sfx": "pop"
+  },
+  {
+   "name": "lotw",
+   "beat": "b2",
+   "word": "Lake",
+   "sfx": "ping"
+  },
+  {
+   "name": "line1783",
+   "beat": "b2",
+   "word": "due",
+   "sfx": "whoosh"
+  },
+  {
+   "name": "cam2",
+   "beat": "b2",
+   "word": "Mississippi",
+   "offset": -0.1,
+   "sfx": "whoosh"
+  },
+  {
+   "name": "oval",
+   "beat": "b3",
+   "word": "lake",
+   "offset": -0.1,
+   "sfx": "pop"
+  },
+  {
+   "name": "cam3",
+   "beat": "b3",
+   "word": "real",
+   "offset": -0.1,
+   "sfx": "whoosh"
+  },
+  {
+   "name": "gap",
+   "beat": "b3",
+   "word": "far",
+   "sfx": "tick"
+  },
+  {
+   "name": "react",
+   "beat": "b3",
+   "word": "nothing",
+   "offset": -0.25,
+   "sfx": "pop"
+  },
+  {
+   "name": "cam4",
+   "at_beat_start": "b4",
+   "offset": -0.05,
+   "sfx": "whoosh"
+  },
+  {
+   "name": "nwback",
+   "beat": "b4",
+   "word": "northwest",
+   "sfx": "tick"
+  },
+  {
+   "name": "south",
+   "beat": "b4",
+   "word": "south",
+   "offset": -0.4,
+   "sfx": "tick"
+  },
+  {
+   "name": "parallel",
+   "beat": "b4",
+   "word": "49th",
+   "sfx": "ping"
+  },
+  {
+   "name": "cam5",
+   "at_beat_start": "b5",
+   "offset": -0.05,
+   "sfx": "whoosh"
+  },
+  {
+   "name": "usside",
+   "beat": "b5",
+   "word": "US",
+   "sfx": "pop"
+  },
+  {
+   "name": "pop",
+   "beat": "b5",
+   "word": "149",
+   "offset": -0.05,
+   "sfx": "ping"
+  },
+  {
+   "name": "cam6",
+   "at_beat_start": "b6",
+   "offset": -0.05,
+   "sfx": "whoosh"
+  },
+  {
+   "name": "cam7",
+   "beat": "b6",
+   "word": "road",
+   "offset": -0.2,
+   "sfx": "whoosh"
+  },
+  {
+   "name": "cam8",
+   "beat": "b6",
+   "word": "cross",
+   "offset": -0.15,
+   "sfx": "whoosh"
+  },
+  {
+   "name": "subscribe",
+   "beat": "b7",
+   "word": "Subscribe",
+   "sfx": "pop"
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "evidence": {
+  "reference_id": "BCL_long",
+  "channel": "bycloud",
+  "format": "long",
+  "inspected": [
+   "Thumbnails were fetched with yt-dlp --skip-download --write-thumbnail into the scratchpad (outside Git) and viewed as a 3x3 contact sheet; box coordinates are eyeballed fractions and approximate."
+  ],
+  "not_inspected": [
+   "Colour values were not sampled, only described.",
+   "Only the sample listed here was viewed; other thumbnails of the channel were not.",
+   "No click-through data exists, so which thumbnail style performs better is unknown."
+  ],
+  "tools": [
+   "yt-dlp",
+   "visual review of contact sheet"
+  ]
+ },
+ "sample": [
+  "BCL_cqwKceUSZ5Q",
+  "BCL_mTd3tBpfYmw",
+  "BCL_oM4neOyZOi0"
+ ],
+ "canvas": {
+  "width": 1280,
+  "height": 720
+ },
+ "layout": {
+  "subject": {
+   "kind": "one large concept image: robot hardware, a reaction-meme cat, or a researcher's photo",
+   "box": [
+    0.0,
+    0.1,
+    0.5,
+    0.9
+   ],
+   "crop": "fills the left half and bleeds off the frame",
+   "scale_share_of_frame": 0.45
+  },
+  "background": "near-black",
+  "elements": [
+   {
+    "kind": "subject",
+    "box": [
+     0.0,
+     0.1,
+     0.5,
+     0.9
+    ],
+    "note": "large image on the left half"
+   },
+   {
+    "kind": "text",
+    "box": [
+     0.45,
+     0.2,
+     0.5,
+     0.55
+    ],
+    "note": "two or three lines of bold text, highlight words in green or red"
+   },
+   {
+    "kind": "logo",
+    "box": [
+     0.9,
+     0.03,
+     0.07,
+     0.1
+    ],
+    "note": "small outline cloud icon in the top right, on all three"
+   },
+   {
+    "kind": "other",
+    "box": [
+     0.0,
+     0.0,
+     0.7,
+     0.25
+    ],
+    "note": "NVFP4: hand-drawn equation strip at the top; JEPA: pointer label naming the person; both give a quote caption near the bottom"
+   }
+  ],
+  "element_count": 4,
+  "negative_space_share": 0.15,
+  "tag": "observed"
+ },
+ "text": {
+  "word_count_range": [
+   3,
+   6
+  ],
+  "placement": "right half, stacked lines",
+  "typeface_style": "heavy sans serif, one line italic",
+  "case": "uppercase",
+  "outline_or_shadow": "none seen",
+  "hierarchy": "key word in saturated green or red, rest white",
+  "tag": "observed"
+ },
+ "colour": {
+  "palette_hex": [
+   "#000000",
+   "#FFFFFF",
+   "#3DDC84",
+   "#FF4A4A"
+  ],
+  "contrast": "bright text on black",
+  "lighting": "flat",
+  "tag": "inferred"
+ },
+ "mobile_readability": "Large subject plus a short headline; the hand-drawn captions are small and may not read on a phone.",
+ "asset_plan": [
+  {
+   "element": "large concept image",
+   "source": "screenshot_of_real_tool",
+   "provenance_record": "needed; do not reuse the reference images or memes"
+  },
+  {
+   "element": "cloud icon",
+   "source": "original_render",
+   "provenance_record": "new drawing"
+  }
+ ]
+}

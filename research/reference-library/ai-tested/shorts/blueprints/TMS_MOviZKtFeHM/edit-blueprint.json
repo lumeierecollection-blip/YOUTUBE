@@ -1,0 +1,59 @@
+{
+ "evidence": {
+  "reference_id": "TMS_MOviZKtFeHM",
+  "channel": "TwoMinutePapers",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=MOviZKtFeHM",
+  "inspected": [
+   "shot cuts: PySceneDetect detect-content (default threshold)"
+  ],
+  "not_inspected": [
+   "transitions type, text animation, motion graphics, SFX (need frame or audio review)"
+  ],
+  "tools": [
+   "PySceneDetect detect-content (default threshold)"
+  ]
+ },
+ "detector": "PySceneDetect detect-content (default threshold)",
+ "duration_s": 20.67,
+ "cut_times_s": [
+  10.867,
+  13.133
+ ],
+ "shot_length_s": {
+  "mean": 6.889,
+  "median": 7.534,
+  "p10": 3.32,
+  "p90": 10.2,
+  "min": 2.266,
+  "max": 10.867
+ },
+ "cuts_per_minute": 5.81,
+ "first_cut_s": 10.867,
+ "narration_visual_sync": {
+  "cut_near_speech_boundary_share": 0.0,
+  "tag": "observed"
+ },
+ "sections": [
+  {
+   "start_s": 0.0,
+   "end_s": 10.0,
+   "mean_shot_s": 10.87,
+   "label": "slow"
+  },
+  {
+   "start_s": 10.0,
+   "end_s": 20.0,
+   "mean_shot_s": 4.9,
+   "label": "medium"
+  }
+ ],
+ "audio": {
+  "voice_ratio": 0.947,
+  "music_present": false,
+  "music_notes": {
+   "value": "NOT MEASURED. Needs audio analysis.",
+   "tag": "inferred"
+  }
+ }
+}

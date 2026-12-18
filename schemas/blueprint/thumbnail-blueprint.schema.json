@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Thumbnail blueprint",
+  "description": "Built from several real thumbnails of the reference channel. Boxes are x, y, w, h as fractions of the frame, origin top-left.",
+  "type": "object",
+  "required": ["evidence", "sample", "layout"],
+  "properties": {
+    "evidence": {"$ref": "common.schema.json#/$defs/evidence"},
+    "sample": {"type": "array", "items": {"type": "string"}},
+    "canvas": {"type": "object", "properties": {"width": {"type": "integer"}, "height": {"type": "integer"}}},
+    "layout": {
+      "type": "object",
+      "required": ["subject", "elements", "tag"],
+      "properties": {
+        "subject": {"type": "object", "properties": {"kind": {"type": "string"}, "box": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4}, "crop": {"type": "string"}, "scale_share_of_frame": {"type": "number"}}},
+        "background": {"type": "string"},
+        "elements": {"type": "array", "items": {"type": "object", "required": ["kind", "box"], "properties": {"kind": {"enum": ["subject", "secondary_subject", "text", "logo", "arrow", "circle", "symbol", "ui_screenshot", "number", "badge", "other"]}, "box": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4}, "note": {"type": "string"}}}},
+        "element_count": {"type": "integer"},
+        "negative_space_share": {"type": "number"},
+        "tag": {"$ref": "common.schema.json#/$defs/tag"}
+      }
+    },
+    "text": {"type": "object", "properties": {"word_count_range": {"type": "array", "items": {"type": "integer"}, "minItems": 2, "maxItems": 2}, "placement": {"type": "string"}, "typeface_style": {"type": "string"}, "case": {"type": "string"}, "outline_or_shadow": {"type": "string"}, "hierarchy": {"type": "string"}, "tag": {"$ref": "common.schema.json#/$defs/tag"}}},
+    "colour": {"type": "object", "properties": {"palette_hex": {"type": "array", "items": {"type": "string"}}, "contrast": {"type": "string"}, "lighting": {"type": "string"}, "tag": {"$ref": "common.schema.json#/$defs/tag"}}},
+    "mobile_readability": {"type": "string"},
+    "asset_plan": {"type": "array", "items": {"type": "object", "properties": {"element": {"type": "string"}, "source": {"enum": ["original_render", "owner_supplied", "wikimedia_commons", "licensed", "screenshot_of_real_tool", "other"]}, "provenance_record": {"type": "string"}}}}
+  }
+}

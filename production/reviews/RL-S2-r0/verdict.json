@@ -1,0 +1,48 @@
+{
+ "video_id": "RL-S2",
+ "reference_id": "rival-lines Shorts formula (RLS_KXo6Q1V9zoI, RLS_dJ6Zt8FaEPs, RLS_fkqZyyo0HgM) and FULLFRAME-PLAN.md",
+ "revision": 0,
+ "weighted_score": 74.2,
+ "verdict": "revise",
+ "reviewer_verdict_claimed": "revise",
+ "reasons": [
+  "reviewer not independent of the producer (same agent)",
+  "no human audio approval",
+  "score 74.2 below 85"
+ ],
+ "corrections_by_route": {
+  "assembly": [
+   {
+    "severity": "major",
+    "new_t_s": 2.0,
+    "correction": "centre the camera window on the action, keep the goal line at least 300 px below the top strip, stay inside the pitch"
+   },
+   {
+    "severity": "minor",
+    "new_t_s": 9.0,
+    "correction": "offset the recipient label when it is near the actor label"
+   }
+  ],
+  "visual_plan": [
+   {
+    "severity": "minor",
+    "new_t_s": 0.0,
+    "correction": "pulse the goal line and ring the receipt at x=120 under the word 'out'"
+   }
+  ],
+  "thumbnail": [
+   {
+    "severity": "major",
+    "new_t_s": null,
+    "correction": "make the blueprint thumbnail from the frame of the receipt on the line"
+   }
+  ],
+  "audio": [
+   {
+    "severity": "major",
+    "new_t_s": null,
+    "correction": "owner listening review required"
+   }
+  ]
+ }
+}

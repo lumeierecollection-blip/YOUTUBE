@@ -1,0 +1,83 @@
+{
+ "video_id": "HP-S2",
+ "reference_id": "hidden-past Shorts formula (HPS_-PoipcYTFxM, HPS_3wFAMwKi3O0, HPS_kzrLRExlvkc, HPS_lTdMJiGyOQA); HP-S1 review findings",
+ "format": "shorts",
+ "reviewer": "claude-session-review-pass (same agent as producer)",
+ "producer": "claude-session-production-pass",
+ "revision": 0,
+ "evidence_viewed": [
+  "contact sheet of build run 50185609923 (2 s cadence)",
+  "assemble-report.json, measure/*.json, gates.json, visual-clean.json",
+  "production evidence.md, script.json, packaging.json",
+  "reference FORMULA.md measurements"
+ ],
+ "reviewer_separation": "Reviewer separation NOT achieved: the owner required one agent for the whole run, so the same agent (Claude, this session) produced and reviewed this video. The review pass was done after production, against the reference formula, measurements and frames, but it is not independent. This review therefore cannot accept the video, whatever the score.",
+ "audio_note": "Audio not listened to by a human or by the reviewer. Audio is UNVERIFIED; score capped at 50 per owner rule (no passing subjective audio score from measurements alone).",
+ "reviewer_independent": false,
+ "human_audio_approved": false,
+ "scores": {
+  "script_structure": 84,
+  "hook": 82,
+  "storytelling": 82,
+  "visual_sequence": 82,
+  "clip_relevance": 88,
+  "editing_rhythm": 80,
+  "motion": 80,
+  "audio": 50,
+  "thumbnail": 0,
+  "overall_similarity": 80
+ },
+ "differences": [
+  {
+   "area": "visual_sequence",
+   "severity": "major",
+   "reference_t_s": null,
+   "new_t_s": 29.0,
+   "reference": "the reference ends on one clear punchline map",
+   "new": "the closing pull-out (29-31 s) keeps the route label and both crossing markers, which pile up on VANCOUVER and POINT ROBERTS at that scale",
+   "correction": "end the route line, its label and the crossing markers at the outro; keep only the highlighted exclave, POINT ROBERTS, VANCOUVER and SEATTLE",
+   "route_to": "visual_plan"
+  },
+  {
+   "area": "visual_sequence",
+   "severity": "minor",
+   "reference_t_s": null,
+   "new_t_s": 17.5,
+   "reference": "new elements are legible at the zoom where they appear",
+   "new": "at the continental 1846 zoom the 49th-parallel line is thin and its label small",
+   "correction": "thicken the parallel to 12 px at that zoom and enlarge its label to 40 px",
+   "route_to": "visual_plan"
+  },
+  {
+   "area": "thumbnail",
+   "severity": "major",
+   "reference_t_s": null,
+   "new_t_s": null,
+   "reference": "1280x720: centred 9:16 map frame over a blurred copy, burned caption at about 70 % height",
+   "new": "no thumbnail produced (packaging was added after this build)",
+   "correction": "rebuild with packaging.json so the thumbnail step runs (frame at 'Point Roberts')",
+   "route_to": "thumbnail"
+  },
+  {
+   "area": "audio",
+   "severity": "major",
+   "reference_t_s": null,
+   "new_t_s": null,
+   "reference": "references -17.3 to -19.6 LUFS",
+   "new": "-18.0 LUFS, TP -1.8; not listened to",
+   "correction": "owner listening review required",
+   "route_to": "audio"
+  }
+ ],
+ "fixed_from_previous": [
+  "HP-S1 caption band: none (visual_clean finds no persistent edge)",
+  "one pill at a time",
+  "new visual about every 1.5-2.5 s",
+  "labels >= 30 px",
+  "colour-matched imagery tiles, no seam seen in the sheet",
+  "ending has its own camera move"
+ ],
+ "critical_failures": [],
+ "technical_gates_passed": true,
+ "verdict": "revise"
+}

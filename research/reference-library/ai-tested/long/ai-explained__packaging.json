@@ -1,0 +1,351 @@
+{
+ "evidence": {
+  "reference_id": "AEL_long",
+  "channel": "ai-explained",
+  "format": "long",
+  "inspected": [
+   "40 real titles with view counts and durations from yt-dlp --flat-playlist metadata (no video download); views are as at fetch time in this session.",
+   "Share of titles with a question mark 6 of 40, with a digit 26 of 40; mean share of capitalised words 0.66.",
+   "Highest-viewed titles in the list: GPT 6 Astra, so good even OpenAI are worried (860000 views); Opus 5.5: How Close Are We to Automated AI Research? (313000 views); OpenAI Security: Controlling Models is Now 'Hell' (302000 views).",
+   "Channel sampled here is aiexplained-official. Four videos were analysed (AEL_583ThJIqQ7k, AEL_J3ljHm57yU0, AEL_Spuza-KwTJ4, AEL_wzY2fV4Mp3U)."
+  ],
+  "not_inspected": [
+   "Descriptions, tags and chapters were not fetched, so no description blueprint is given.",
+   "14 of 40 raw titles carried a replacement character where an apostrophe or quote mark should be; the cleaned wording of those marks is an assumption and unverified.",
+   "No A/B title data, impressions or click-through rate exist in this data; nothing about title performance is inferred beyond view counts of already published videos."
+  ],
+  "tools": [
+   "yt-dlp --flat-playlist"
+  ]
+ },
+ "titles": {
+  "samples": [
+   {
+    "video_id": "S402tNrNeg4",
+    "title": "The NSA Steps In, as US Govt Grasps Seriousness of AI",
+    "chars": 53,
+    "words": 11
+   },
+   {
+    "video_id": "KGA7B_c_S4s",
+    "title": "Anthropic IPOs, GPT 6.2 Astra Arrives, But There's a Bigger Story",
+    "chars": 65,
+    "words": 11
+   },
+   {
+    "video_id": "583ThJIqQ7k",
+    "title": "Fable 5.2: The Self-Improvement Loop Keeps Loopin' - (plus Gemini Carbon)",
+    "chars": 73,
+    "words": 11
+   },
+   {
+    "video_id": "0Kw6_DTZPrY",
+    "title": "'We may release models we can't control': Amodei, Altman - and Gemini Carbon",
+    "chars": 76,
+    "words": 13
+   },
+   {
+    "video_id": "C4Sq3Rot8FU",
+    "title": "AI Labs Warn Race Makes Breach 'Inevitable'",
+    "chars": 43,
+    "words": 7
+   },
+   {
+    "video_id": "_rtp1XzaP6Q",
+    "title": "OpenAI Security: Controlling Models is Now 'Hell'",
+    "chars": 49,
+    "words": 7
+   },
+   {
+    "video_id": "R9momwXV9w4",
+    "title": "Opus 5.5: How Close Are We to Automated AI Research?",
+    "chars": 52,
+    "words": 10
+   },
+   {
+    "video_id": "J3ljHm57yU0",
+    "title": "What AI Researchers Saw, Before Their Demand to 'Pace' AI",
+    "chars": 57,
+    "words": 10
+   },
+   {
+    "video_id": "Spuza-KwTJ4",
+    "title": "GPT 6 Astra, so good even OpenAI are worried",
+    "chars": 44,
+    "words": 9
+   },
+   {
+    "video_id": "KL9_1GbmCic",
+    "title": "Sam Altman :-AGI in 2026', just as Models Start to [Mis]Train Themselves",
+    "chars": 72,
+    "words": 12
+   },
+   {
+    "video_id": "xGzseSSStnw",
+    "title": "AI is getting a little out of control",
+    "chars": 37,
+    "words": 8
+   },
+   {
+    "video_id": "wzY2fV4Mp3U",
+    "title": "GPT-6 Goes Rogue? The HuggingFace Incident, Sans Hype",
+    "chars": 53,
+    "words": 8
+   },
+   {
+    "video_id": "mWlCituW7wo",
+    "title": "A Model Explosion: GPT 5.6 Sol, Grok 4.5 and Meta Muse Rewrite the Rules",
+    "chars": 72,
+    "words": 14
+   },
+   {
+    "video_id": "y24lF1q4SFY",
+    "title": "Fable 5 vs GPT 5.6 Sol: The Early Results",
+    "chars": 41,
+    "words": 9
+   },
+   {
+    "video_id": "Qj71N0tBzRo",
+    "title": "Claude Fable Blocked - 11 Quiet Details on What's Next",
+    "chars": 54,
+    "words": 10
+   },
+   {
+    "video_id": "haK1KoQWm18",
+    "title": "Claude Fable 5 - Full 319 page Breakdown",
+    "chars": 40,
+    "words": 8
+   },
+   {
+    "video_id": "aJvP3nXWkwM",
+    "title": "New Claude Opus 4.8: 15 Things You May've Missed",
+    "chars": 48,
+    "words": 9
+   },
+   {
+    "video_id": "o_av1b9rs2g",
+    "title": "Two Rival Bets on AGI: Google I/O Highlights",
+    "chars": 44,
+    "words": 8
+   },
+   {
+    "video_id": "jz0rNhfAKo8",
+    "title": "GPT 5.5 Arrives, DeepSeek V4 Drops, and the Compute War Intensifies",
+    "chars": 67,
+    "words": 11
+   },
+   {
+    "video_id": "QVJcdfkRpH8",
+    "title": "Claude Opus 4.7 - A New Frontier, in Performance - and Drama",
+    "chars": 60,
+    "words": 12
+   },
+   {
+    "video_id": "txx6ec6MLNY",
+    "title": "Claude Mythos: Highlights from 244-page Release",
+    "chars": 47,
+    "words": 6
+   },
+   {
+    "video_id": "s4tptozUJ8Y",
+    "title": "Two AI Models Set to 'stir government urgency', But Will This Challenge Undo Them?",
+    "chars": 82,
+    "words": 14
+   },
+   {
+    "video_id": "zizoDORjmlQ",
+    "title": "What the New ChatGPT 5.4 Means for the World",
+    "chars": 44,
+    "words": 9
+   },
+   {
+    "video_id": "Cru804JMjPI",
+    "title": "Deadline Day for Autonomous AI Weapons & Mass Surveillance",
+    "chars": 58,
+    "words": 9
+   },
+   {
+    "video_id": "2_DPnzoiHaY",
+    "title": "Gemini 3.1 Pro and the Downfall of Benchmarks: Welcome to the Vibe Era of AI",
+    "chars": 76,
+    "words": 15
+   },
+   {
+    "video_id": "1PxEziv5XIU",
+    "title": "The Two Best AI Models/Enemies Just Got Released Simultaneously",
+    "chars": 63,
+    "words": 9
+   },
+   {
+    "video_id": "Iar4yweKGoI",
+    "title": "Claude AI Co-founder Publishes 4 Big Claims about Near Future: Breakdown",
+    "chars": 72,
+    "words": 11
+   },
+   {
+    "video_id": "wYs6HWZ2FdM",
+    "title": "Anthropic: Our AI just created a tool that can 'automate all white collar work', Me:",
+    "chars": 84,
+    "words": 15
+   },
+   {
+    "video_id": "FMMpUO1uAYk",
+    "title": "What the Freakiness of 2025 in AI Tells Us About 2026",
+    "chars": 53,
+    "words": 11
+   },
+   {
+    "video_id": "WHqaF4jbUYU",
+    "title": "Gemini Exponential, Demis Hassabis' 'Proto-AGI' coming, but -",
+    "chars": 61,
+    "words": 8
+   },
+   {
+    "video_id": "4p73Uu_jZ10",
+    "title": "GPT 5.2: OpenAI Strikes Back",
+    "chars": 28,
+    "words": 5
+   },
+   {
+    "video_id": "iO844izo9kw",
+    "title": "You Are Being Told Contradictory Things About AI",
+    "chars": 48,
+    "words": 8
+   },
+   {
+    "video_id": "9hv4nr_46Ao",
+    "title": "Nano Banana Pro: But Did You Catch These 10 Details?",
+    "chars": 52,
+    "words": 10
+   },
+   {
+    "video_id": "chr2I7CZTfk",
+    "title": "Gemini 3 Pro: Breakdown",
+    "chars": 23,
+    "words": 4
+   },
+   {
+    "video_id": "8eqdMpCz9tc",
+    "title": "Is GPT-5.1 Really an Upgrade? But Models Can Auto-Hack Govts, so - there's that",
+    "chars": 79,
+    "words": 14
+   },
+   {
+    "video_id": "Dl3Olh29_nY",
+    "title": "Bubble or No Bubble, AI Keeps Progressing (ft. Relentless Learning + Introspection)",
+    "chars": 83,
+    "words": 12
+   },
+   {
+    "video_id": "TK3r4XbhtMY",
+    "title": "Did you miss these 2 AI stories? A *Real* LLM-crafted Breakthrough + Continual Learning Blocked?",
+    "chars": 96,
+    "words": 15
+   },
+   {
+    "video_id": "rWppu2KhWIc",
+    "title": "Sora 2 - It will only get more realistic from here",
+    "chars": 50,
+    "words": 11
+   },
+   {
+    "video_id": "oK5LxMaROSA",
+    "title": "OpenAI Tests if GPT-5 Can Automate Your Job - 4 Unexpected Findings",
+    "chars": 67,
+    "words": 12
+   },
+   {
+    "video_id": "H4Qog494fl4",
+    "title": "ChatGPT Can Now Call the Cops, but 'Wait till 2100 for Full Job Impact' - Altman",
+    "chars": 80,
+    "words": 16
+   }
+  ],
+  "formulas": [
+   {
+    "pattern": "{Model name and version}: {what the release or document shows} (10 of 40 listed titles match)",
+    "example_ids": [
+     "583ThJIqQ7k",
+     "R9momwXV9w4",
+     "y24lF1q4SFY",
+     "aJvP3nXWkwM",
+     "txx6ec6MLNY",
+     "2_DPnzoiHaY"
+    ],
+    "tag": "observed"
+   },
+   {
+    "pattern": "{N} {details/things} {viewer} may have missed (4 of 40 listed titles match)",
+    "example_ids": [
+     "Qj71N0tBzRo",
+     "aJvP3nXWkwM",
+     "9hv4nr_46Ao",
+     "oK5LxMaROSA"
+    ],
+    "tag": "observed"
+   },
+   {
+    "pattern": "{Lab or leader} says {quoted claim in quote marks} (7 of 40 listed titles match)",
+    "example_ids": [
+     "C4Sq3Rot8FU",
+     "_rtp1XzaP6Q",
+     "J3ljHm57yU0",
+     "s4tptozUJ8Y",
+     "wYs6HWZ2FdM",
+     "WHqaF4jbUYU"
+    ],
+    "tag": "observed"
+   },
+   {
+    "pattern": "{Model} - Full {N}-page Breakdown / Highlights from {N}-page release (2 of 40 listed titles match)",
+    "example_ids": [
+     "haK1KoQWm18",
+     "txx6ec6MLNY"
+    ],
+    "tag": "observed"
+   },
+   {
+    "pattern": "{Event verb} ... and the {larger story} (4 of 40 listed titles match)",
+    "example_ids": [
+     "KGA7B_c_S4s",
+     "jz0rNhfAKo8",
+     "1PxEziv5XIU",
+     "4p73Uu_jZ10"
+    ],
+    "tag": "observed"
+   },
+   {
+    "pattern": "{Model} vs {Model}: The Early Results (2 of 40 listed titles match)",
+    "example_ids": [
+     "y24lF1q4SFY",
+     "o_av1b9rs2g"
+    ],
+    "tag": "observed"
+   }
+  ],
+  "length_chars": {
+   "mean": 58.6,
+   "min": 23,
+   "max": 96
+  },
+  "features": {
+   "uses_question": false,
+   "uses_number": true,
+   "capitalisation": "title case",
+   "emotional_register": "measured and newsy; the alarm sits in quoted lab statements rather than in the narrator's adjectives"
+  }
+ },
+ "topic_selection": {
+  "framing": {
+   "value": "Each title names the model or document under review and adds one tension: a quoted warning, a hidden detail count, or a contrast.",
+   "tag": "inferred",
+   "reason": "Read from the titles alone; the videos behind most titles were not watched."
+  },
+  "recurring_subject_types": [
+   "frontier model releases (GPT, Claude, Gemini)",
+   "long system cards and lab documents read in full",
+   "safety, monitorability and security incidents",
+   "AI acceleration and self-improvement claims"
+  ]
+ }
+}

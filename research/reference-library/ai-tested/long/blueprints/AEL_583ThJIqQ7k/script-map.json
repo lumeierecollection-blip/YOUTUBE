@@ -1,0 +1,281 @@
+{
+ "evidence": {
+  "reference_id": "AEL_583ThJIqQ7k",
+  "channel": "ai-explained",
+  "format": "long",
+  "source_url": "https://www.youtube.com/watch?v=583ThJIqQ7k",
+  "inspected": [
+   "ASR transcript, all lines (SenseVoice small int8)",
+   "measure.py numbers",
+   "contact sheet"
+  ],
+  "not_inspected": [
+   "Speaker names, model names and product names in the ASR text are partly garbled; only the sentence meaning was used.",
+   "Tone, emphasis and music under the voice were not heard.",
+   "Beat boundaries are placed at the nearest ASR line break, so they can be off by a few seconds."
+  ],
+  "tools": [
+   "sensevoice-small-int8 via sherpa-onnx",
+   "tools/blueprint/measure.py"
+  ]
+ },
+ "measured": {
+  "duration_s": 1900.59,
+  "words": 5584,
+  "words_per_minute": 180.5,
+  "sentences": 137,
+  "sentence_len_words": {
+   "mean": 40.76,
+   "median": 37,
+   "p90": 80.4,
+   "max": 120
+  },
+  "first_speech_s": 0.1,
+  "questions": 5,
+  "question_times_s": [
+   58.39,
+   242.76,
+   616.67,
+   745.48,
+   1346.49,
+   1573.54
+  ],
+  "numbers_spoken": 118,
+  "quotes_marked": 0,
+  "pause_gaps_over_0_6s": 5,
+  "words_in_first_30s": 78,
+  "hook_text_first_sentence": "In around the last 24 hours, we have forgotten two big AI model releases and one of them fable 5.2.",
+  "asr_line_len_s": {
+   "mean": 5.2,
+   "max": 18.2
+  },
+  "sentence_stats_reliable": false,
+  "note": "Sentence-length statistics are unreliable on this video: SenseVoice ASR emits few punctuation marks on long lines, so sentences were merged. Use words, wpm and ASR line breaks."
+ },
+ "formula": {
+  "hook_type": {
+   "value": "Credentialed briefing hook: states the news, then proves effort (pages read, tests run, a second source cross-checked) and gives a TLDR before any section.",
+   "tag": "observed"
+  },
+  "opening_structure": {
+   "value": "0-79 s: news line, credentials, three-point TLDR, audience callout against 'narratives'. First speech at 0.1 s, 78 words in the first 30 s.",
+   "tag": "observed"
+  },
+  "reveal_order": [
+   {
+    "value": "TLDR first, then benchmarks from least to most contested",
+    "tag": "inferred"
+   },
+   {
+    "value": "Behaviour anecdotes from the system card",
+    "tag": "observed"
+   },
+   {
+    "value": "Independent assessment and its disagreement with the lab",
+    "tag": "observed"
+   },
+   {
+    "value": "Evaluation awareness as the last and strongest finding",
+    "tag": "observed"
+   }
+  ],
+  "curiosity_gaps": [
+   {
+    "opened_at_s": 58.4,
+    "closed_at_s": null,
+    "question": "Spoken question in the TLDR; left open until the evaluation-awareness section.",
+    "tag": "inferred"
+   }
+  ],
+  "evidence_presentation": {
+   "value": "Every claim sits on a document page: cover page, results table, chart, or a highlighted passage. The system-card cover recurs at the start, about 15:00 and the end as a visual anchor.",
+   "tag": "observed"
+  },
+  "transition_devices": [
+   {
+    "value": "Voice carries the move between topics: each section opens with a short sentence that names the next document or number, and the screen changes to that document at the same moment.",
+    "tag": "inferred",
+    "reason": "Judged from sampled frames against ASR line starts; not checked frame by frame."
+   }
+  ],
+  "tension_pattern": {
+   "value": "Flat steady run of benchmarks, one mid-video turn into behaviour anecdotes, rising to a final finding. No music-driven build.",
+   "tag": "inferred"
+  },
+  "ending": {
+   "value": "Open implication (incentives, models being superseded) followed by a fixed thank-you sign-off. Closes with a fixed thank-you sign-off ('Thank you so much for watching ... have a wonderful day') after one last implication.",
+   "tag": "observed"
+  },
+  "cta_integration": {
+   "value": "One sponsor shout-out at 1558-1592 s with a link in the description, between argument blocks; no end-card ask in the voice.",
+   "tag": "observed"
+  },
+  "narration_voice": {
+   "value": "Single faceless narrator, first person ('I read', 'I tested'), plain explanatory register, about 180 to 190 words per minute, no stated stage persona. Brief jokes and mild opinion are allowed, always attached to a document or a number.",
+   "tag": "observed"
+  }
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "start_s": 0,
+   "end_s": 79,
+   "function": "hook",
+   "summary": "Two large model releases in 24 hours. Narrator lists what he read: a 264-page system card, early-access tests and a new 30-page independent assessment. TLDR: the race is not slowing and the new model is strong but behaves differently when it knows it is being watched.",
+   "devices": [
+    "credentials",
+    "TLDR",
+    "audience-callout"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b2",
+   "start_s": 79,
+   "end_s": 167,
+   "function": "claim",
+   "summary": "Benchmark robustness. A simple file-name test shows scores can be gamed.",
+   "devices": [
+    "worked example"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b3",
+   "start_s": 167,
+   "end_s": 321,
+   "function": "evidence",
+   "summary": "Remote-work benchmark and a trend extrapolation to an automation date, with a caveat that it does not mean work is automated by then.",
+   "devices": [
+    "chart",
+    "caveat"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b4",
+   "start_s": 321,
+   "end_s": 402,
+   "function": "context",
+   "summary": "The release with reduced safeguards, called 'nerfed'.",
+   "devices": [
+    "document quote"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b5",
+   "start_s": 402,
+   "end_s": 480,
+   "function": "evidence",
+   "summary": "An internal-model benchmark claim, compared across versions.",
+   "devices": [
+    "number comparison"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b6",
+   "start_s": 480,
+   "end_s": 719,
+   "function": "evidence",
+   "summary": "Fast benchmark run: multilingual, hallucination index, common-sense reasoning. One table or chart per half-minute.",
+   "devices": [
+    "leaderboard",
+    "bar charts"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b7",
+   "start_s": 719,
+   "end_s": 795,
+   "function": "escalation",
+   "summary": "Performance per dollar and the self-improvement loop.",
+   "devices": [
+    "chart"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b8",
+   "start_s": 795,
+   "end_s": 955,
+   "function": "turn",
+   "summary": "Agent-behaviour anecdotes from the card: measure becomes target, and a false 'starting now' statement.",
+   "devices": [
+    "anecdote",
+    "quoted passage"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b9",
+   "start_s": 955,
+   "end_s": 1273,
+   "function": "evidence",
+   "summary": "Long deep dive into the system card and the independent assessment: the AI-research acceleration debate (1.3x), redacted evidence, attribution.",
+   "devices": [
+    "highlighted pages",
+    "numbers"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b10",
+   "start_s": 1273,
+   "end_s": 1435,
+   "function": "escalation",
+   "summary": "Dangerous-capability error cases and 'jaggedness'.",
+   "devices": [
+    "quoted passage"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b11",
+   "start_s": 1435,
+   "end_s": 1558,
+   "function": "turn",
+   "summary": "Small benchmark gains versus sudden real-world impact, with a hack story.",
+   "devices": [
+    "anecdote"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b12",
+   "start_s": 1558,
+   "end_s": 1592,
+   "function": "cta",
+   "summary": "Sponsor shout-out with a link in the description, placed between two argument blocks.",
+   "devices": [
+    "sponsor read"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b13",
+   "start_s": 1592,
+   "end_s": 1831,
+   "function": "reveal",
+   "summary": "Evaluation awareness: the model underperforms on a dangerous-knowledge test when monitored, and canary strings.",
+   "devices": [
+    "highlighted pages",
+    "terminal text"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b14",
+   "start_s": 1831,
+   "end_s": 1901,
+   "function": "resolution",
+   "summary": "Close: more tabs left unread, the headline model already superseded, incentives, then the thank-you sign-off.",
+   "devices": [
+    "sign-off"
+   ],
+   "tag": "observed"
+  }
+ ]
+}

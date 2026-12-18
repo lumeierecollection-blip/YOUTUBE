@@ -1,0 +1,258 @@
+{
+ "evidence": {
+  "reference_id": "BCL_oM4neOyZOi0",
+  "channel": "bycloud",
+  "format": "long",
+  "source_url": "https://www.youtube.com/watch?v=oM4neOyZOi0",
+  "inspected": [
+   "Lite hard-cut list (116 cuts) and one contact sheet at one frame per 12.4 s (96 frames)."
+  ],
+  "not_inspected": [
+   "Audio: music, SFX and loudness were not listened to or measured.",
+   "Frames between the sampled frames (one per 12 s) were not seen, so short meme or text inserts may be missing.",
+   "The lite detector sees hard cuts only; animated diagram motion was judged from sampled frames."
+  ],
+  "tools": [
+   "ffmpeg scene filter (lite pass)",
+   "tools/blueprint/measure.py",
+   "visual review of contact sheet"
+  ]
+ },
+ "detector": "ffmpeg scene>0.30 on 320 px frames (light pass; misses gradual changes and page scrolls)",
+ "duration_s": 1190.07,
+ "cut_times_s": [
+  4.705,
+  7.975,
+  12.479,
+  23.123,
+  27.794,
+  34.935,
+  44.077,
+  47.347,
+  48.348,
+  52.052,
+  54.354,
+  55.489,
+  58.892,
+  60.394,
+  61.595,
+  64.665,
+  66.433,
+  68.035,
+  70.137,
+  79.313,
+  85.719,
+  88.021,
+  124.057,
+  126.893,
+  135.869,
+  216.55,
+  218.452,
+  266.066,
+  268.835,
+  273.306,
+  281.281,
+  285.619,
+  289.022,
+  335.902,
+  341.808,
+  342.776,
+  347.614,
+  357.624,
+  437.737,
+  444.778,
+  472.605,
+  477.31,
+  526.693,
+  545.912,
+  548.915,
+  640.139,
+  660.86,
+  667.867,
+  677.21,
+  679.612,
+  681.314,
+  683.116,
+  687.554,
+  693.259,
+  723.99,
+  727.994,
+  731.631,
+  743.376,
+  750.083,
+  753.453,
+  788.021,
+  789.489,
+  798.298,
+  800.933,
+  806.639,
+  811.01,
+  813.079,
+  852.652,
+  854.954,
+  860.093,
+  864.764,
+  865.932,
+  871.437,
+  873.439,
+  878.544,
+  882.248,
+  937.47,
+  953.386,
+  954.654,
+  956.789,
+  967.867,
+  973.639,
+  975.408,
+  990.456,
+  998.431,
+  1009.509,
+  1014.78,
+  1019.519,
+  1024.59,
+  1030.363,
+  1055.488,
+  1065.998,
+  1073.139,
+  1088.387,
+  1096.195,
+  1104.737,
+  1108.641,
+  1114.347,
+  1119.719,
+  1121.42,
+  1122.822,
+  1125.157,
+  1134.734,
+  1135.468,
+  1157.39,
+  1160.393,
+  1163.729,
+  1170.903,
+  1171.037,
+  1171.103,
+  1171.203,
+  1171.237,
+  1171.27,
+  1171.604,
+  1171.637,
+  1172.038
+ ],
+ "shot_length_s": {
+  "mean": 10.172,
+  "median": 4.705,
+  "p10": 1.154,
+  "p90": 26.206,
+  "min": 0.033,
+  "max": 91.224
+ },
+ "cuts_per_minute": 5.85,
+ "first_cut_s": 4.705,
+ "narration_visual_sync": {
+  "cut_near_speech_boundary_share": 0.138,
+  "tag": "observed"
+ },
+ "sections": [
+  {
+   "start_s": 0.0,
+   "end_s": 148.8,
+   "mean_shot_s": 8.33,
+   "label": "slow"
+  },
+  {
+   "start_s": 148.8,
+   "end_s": 297.5,
+   "mean_shot_s": 14.92,
+   "label": "slow"
+  },
+  {
+   "start_s": 297.5,
+   "end_s": 446.3,
+   "mean_shot_s": 19.53,
+   "label": "slow"
+  },
+  {
+   "start_s": 446.3,
+   "end_s": 595.0,
+   "mean_shot_s": 33.51,
+   "label": "slow"
+  },
+  {
+   "start_s": 595.0,
+   "end_s": 743.8,
+   "mean_shot_s": 8.46,
+   "label": "slow"
+  },
+  {
+   "start_s": 743.8,
+   "end_s": 892.6,
+   "mean_shot_s": 10.41,
+   "label": "slow"
+  },
+  {
+   "start_s": 892.6,
+   "end_s": 1041.3,
+   "mean_shot_s": 8.43,
+   "label": "slow"
+  },
+  {
+   "start_s": 1041.3,
+   "end_s": 1190.1,
+   "mean_shot_s": 5.18,
+   "label": "slow"
+  }
+ ],
+ "audio": {
+  "voice_ratio": 0.996,
+  "music_present": false,
+  "music_notes": {
+   "value": "NOT MEASURED. Audio was not listened to; only the voice-to-runtime ratio from ASR is given.",
+   "tag": "inferred"
+  }
+ },
+ "shot_length_reliability": {
+  "value": "ffmpeg scene>0.30 on 320 px frames. It reports hard cuts only. It misses the gradual changes inside animated diagrams, so long gaps between hard cuts in this video are animation runs, not single static shots.",
+  "tag": "observed"
+ },
+ "holds": [
+  {
+   "start_s": 549,
+   "end_s": 640,
+   "reason": "No hard cut for about 91 s: animated latent-space and noise diagrams.",
+   "tag": "observed"
+  },
+  {
+   "start_s": 136,
+   "end_s": 217,
+   "reason": "No hard cut for about 81 s: the sponsor read runs straight into the first explanation.",
+   "tag": "observed"
+  },
+  {
+   "start_s": 358,
+   "end_s": 438,
+   "reason": "No hard cut for about 80 s: step-by-step encoder and predictor diagram.",
+   "tag": "observed"
+  },
+  {
+   "start_s": 882,
+   "end_s": 937,
+   "reason": "No hard cut for about 55 s: scatter and matrix animations.",
+   "tag": "observed"
+  }
+ ],
+ "transitions": {
+  "dominant": "animated continuation inside diagrams; hard cut between idea blocks",
+  "notes": "116 hard cuts in 1190 s. Long gaps are animation or demo runs, not static shots.",
+  "tag": "observed"
+ },
+ "motion_graphics": {
+  "value": "Original dark-background animated diagrams (encoder boxes, latent blobs, scatter plots, a cross-correlation matrix), mascot cutaways, yellow highlighter on paper text, text cards, a promo-code banner.",
+  "tag": "observed"
+ },
+ "text_animation": {
+  "value": "Step titles in the top-left corner of diagrams ('Step 1: Context Encoder'), large centred text cards, highlighted phrases on paper text.",
+  "tag": "observed"
+ },
+ "pacing_note": "Hard-cut mean gap 10.2 s, median 4.7 s. Between the two other bycloud videos. Animated runs hide many on-screen changes.",
+ "evidence_change_rate": "an animation step or new picture about every 5-12 s (from frame samples)"
+}

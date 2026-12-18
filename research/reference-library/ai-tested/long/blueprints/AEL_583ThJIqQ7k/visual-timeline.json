@@ -1,0 +1,192 @@
+{
+ "evidence": {
+  "reference_id": "AEL_583ThJIqQ7k",
+  "channel": "ai-explained",
+  "format": "long",
+  "source_url": "https://www.youtube.com/watch?v=583ThJIqQ7k",
+  "inspected": [
+   "Viewed one contact sheet of about 96 frames (one per 19.8 s) covering 0-1880 s of 1901 s."
+  ],
+  "not_inspected": [
+   "Frames between the sampled frames were not seen, so shorter inserts may be missing.",
+   "Narration alignment is by ASR time against the sampled frame time stamp; it was not checked frame by frame.",
+   "Audio was not reviewed."
+  ],
+  "tools": [
+   "ffmpeg contact sheet (one frame every 19.8 s)"
+  ]
+ },
+ "coverage": {
+  "shots_total": 15,
+  "shots_inspected_by_frame": 15,
+  "share_of_runtime_inspected": 0.86,
+  "note": "Viewed one contact sheet of about 96 frames (one per 19.8 s) covering 0-1880 s of 1901 s. Rows group consecutive sampled frames that show the same kind of picture; they are not individual cuts."
+ },
+ "shots": [
+  {
+   "id": "r1",
+   "start_s": 0,
+   "end_s": 60,
+   "duration_s": 60,
+   "type": "document",
+   "shows": "System-card cover, independent-assessment first page, green results table.",
+   "purpose": "Prove the documents were read.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r2",
+   "start_s": 60,
+   "end_s": 118,
+   "duration_s": 58,
+   "type": "screenshot",
+   "shows": "Benchmark bar charts and an archival illustration.",
+   "purpose": "Show the benchmark and a cutaway metaphor.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r3",
+   "start_s": 118,
+   "end_s": 336,
+   "duration_s": 218,
+   "type": "screenshot",
+   "shows": "Remote-work benchmark page, example projects, scatter charts with trend lines, dark bar charts, a highlighted document.",
+   "purpose": "Support the trend and extrapolation claim.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r4",
+   "start_s": 336,
+   "end_s": 600,
+   "duration_s": 264,
+   "type": "diagram",
+   "shows": "Capability pyramid, progress chart, multilingual bars, omniscience and integrity charts.",
+   "purpose": "One chart per half-minute while the benchmark list runs.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r5",
+   "start_s": 630,
+   "end_s": 752,
+   "duration_s": 122,
+   "type": "screenshot",
+   "shows": "Leaderboard pages and multiple-choice question screenshots.",
+   "purpose": "Show what the test items look like.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r6",
+   "start_s": 791,
+   "end_s": 811,
+   "duration_s": 20,
+   "type": "ui_demo",
+   "shows": "Dark agent workflow UI mockup.",
+   "purpose": "Illustrate the agent anecdote.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r7",
+   "start_s": 831,
+   "end_s": 890,
+   "duration_s": 59,
+   "type": "document",
+   "shows": "Numbered question pages with a popover.",
+   "purpose": "Quote the card while reading it.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r8",
+   "start_s": 910,
+   "end_s": 1029,
+   "duration_s": 119,
+   "type": "document",
+   "shows": "System-card cover again, then highlighted card pages (black-background text at about 989-1009 s).",
+   "purpose": "Anchor the deep dive.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r9",
+   "start_s": 1029,
+   "end_s": 1080,
+   "duration_s": 51,
+   "type": "document",
+   "shows": "Independent-assessment title page and text.",
+   "purpose": "Introduce the second source.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r10",
+   "start_s": 1099,
+   "end_s": 1128,
+   "duration_s": 29,
+   "type": "diagram",
+   "shows": "Line charts from the independent assessment.",
+   "purpose": "Show time trend.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r11",
+   "start_s": 1148,
+   "end_s": 1465,
+   "duration_s": 317,
+   "type": "document",
+   "shows": "Highlighted report text and tables, then a 'models on exploitation over time' chart at about 1445-1465 s.",
+   "purpose": "Walk through the acceleration debate.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r12",
+   "start_s": 1484,
+   "end_s": 1583,
+   "duration_s": 99,
+   "type": "screenshot",
+   "shows": "News article, capability-index table, 'ranked first by independent benchmarks' card.",
+   "purpose": "Context around the sponsor read.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r13",
+   "start_s": 1623,
+   "end_s": 1702,
+   "duration_s": 79,
+   "type": "document",
+   "shows": "Highlighted pages and a bar chart of monitor recall.",
+   "purpose": "Evaluation awareness evidence.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r14",
+   "start_s": 1722,
+   "end_s": 1841,
+   "duration_s": 119,
+   "type": "ui_demo",
+   "shows": "Canary-string pages and dark terminal text.",
+   "purpose": "Show the canary-string artefact.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  },
+  {
+   "id": "r15",
+   "start_s": 1861,
+   "end_s": 1880,
+   "duration_s": 19,
+   "type": "screenshot",
+   "shows": "Article with an executive's remarks.",
+   "purpose": "Closing quote.",
+   "transition_in": "unknown",
+   "tag": "observed"
+  }
+ ]
+}

@@ -1,0 +1,269 @@
+{
+ "evidence": {
+  "reference_id": "AEL_J3ljHm57yU0",
+  "channel": "ai-explained",
+  "format": "long",
+  "source_url": "https://www.youtube.com/watch?v=J3ljHm57yU0",
+  "inspected": [
+   "ASR transcript, all lines (SenseVoice small int8)",
+   "measure.py numbers",
+   "contact sheet"
+  ],
+  "not_inspected": [
+   "Speaker names, model names and product names in the ASR text are partly garbled; only the sentence meaning was used.",
+   "Tone, emphasis and music under the voice were not heard.",
+   "Beat boundaries are placed at the nearest ASR line break, so they can be off by a few seconds."
+  ],
+  "tools": [
+   "sensevoice-small-int8 via sherpa-onnx",
+   "tools/blueprint/measure.py"
+  ]
+ },
+ "measured": {
+  "duration_s": 1492.59,
+  "words": 4680,
+  "words_per_minute": 190.6,
+  "sentences": 74,
+  "sentence_len_words": {
+   "mean": 63.24,
+   "median": 53.5,
+   "p90": 104.8,
+   "max": 244
+  },
+  "first_speech_s": 0.07,
+  "questions": 1,
+  "question_times_s": [
+   1358.05
+  ],
+  "numbers_spoken": 16,
+  "quotes_marked": 2,
+  "pause_gaps_over_0_6s": 1,
+  "words_in_first_30s": 75,
+  "hook_text_first_sentence": "A significant percentage of the human race has now seen or heard quoted the Jacob Coxson Tweet with his words on AI Las gambling with our Live echoed by many AI researchers, but this video is about the reasons that researchers have given for why you are hearing so much in the last few days about the need, IIn short these researchers saw the scaling axes, they saw the current capabilities and propensities of models and they did some extrapolation inevitably then this video involved simplifying an incredible amount of detail, I hope it serves as somewhat of an overview of what you could say AI researchers saw we begin of course, with the Coxen T, which I am sure you have heard about and read about how neither open AI and Anthropic are behaving responsibly.",
+  "asr_line_len_s": {
+   "mean": 6.46,
+   "max": 33.18
+  },
+  "sentence_stats_reliable": false,
+  "note": "Sentence-length statistics are unreliable on this video: SenseVoice ASR emits few punctuation marks on long lines, so sentences were merged. Use words, wpm and ASR line breaks."
+ },
+ "formula": {
+  "hook_type": {
+   "value": "Quote-first hook: opens on one widely seen post and promises to explain the reasoning behind it in simplified form.",
+   "tag": "observed"
+  },
+  "opening_structure": {
+   "value": "0-92 s: show the post, state that it was seen widely, state the video's job, 'we begin with the tweet'. 75 words in the first 30 s.",
+   "tag": "observed"
+  },
+  "reveal_order": [
+   {
+    "value": "The post, then context of the race",
+    "tag": "observed"
+   },
+   {
+    "value": "Capability and scaling background",
+    "tag": "observed"
+   },
+   {
+    "value": "Researchers' stated concerns in their own words",
+    "tag": "observed"
+   },
+   {
+    "value": "Evaluation awareness and misuse cases",
+    "tag": "observed"
+   },
+   {
+    "value": "Biology as the closing stakes",
+    "tag": "observed"
+   }
+  ],
+  "curiosity_gaps": [
+   {
+    "opened_at_s": 1358,
+    "closed_at_s": null,
+    "question": "One spoken question late in the video; the script runs on statements and quotes, not on questions.",
+    "tag": "observed"
+   }
+  ],
+  "evidence_presentation": {
+   "value": "Social posts and statement pages, highlighted as they are read aloud; one figure with a yellow 'this one' arrow; the only footage is a seated speaker clip at about 8:33-9:19.",
+   "tag": "observed"
+  },
+  "transition_devices": [
+   {
+    "value": "Voice carries the move between topics: each section opens with a short sentence that names the next document or number, and the screen changes to that document at the same moment.",
+    "tag": "inferred",
+    "reason": "Judged from sampled frames against ASR line starts; not checked frame by frame."
+   },
+   {
+    "value": "Pointer to another video on the channel 'in the description' at about 259 s and 437 s.",
+    "tag": "observed"
+   }
+  ],
+  "tension_pattern": {
+   "value": "Quote after quote, increasing in stakes, with a mid-video detour. Tension comes from reading statements, not from reveals.",
+   "tag": "inferred"
+  },
+  "ending": {
+   "value": "Biology and misuse stakes, apology for length, thanks.",
+   "tag": "observed"
+  },
+  "cta_integration": {
+   "value": "No sponsor. Cross-reference to another channel video in the description, twice.",
+   "tag": "observed"
+  },
+  "narration_voice": {
+   "value": "Single faceless narrator, first person ('I read', 'I tested'), plain explanatory register, about 180 to 190 words per minute, no stated stage persona. Brief jokes and mild opinion are allowed, always attached to a document or a number.",
+   "tag": "observed"
+  }
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "start_s": 0,
+   "end_s": 92,
+   "function": "hook",
+   "summary": "A widely seen social post about the lab's research direction. The video promises the reasons researchers gave, as a simplified overview, and starts from the post.",
+   "devices": [
+    "quoted post",
+    "promise"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b2",
+   "start_s": 92,
+   "end_s": 183,
+   "function": "context",
+   "summary": "The race toward systems that improve themselves and the lab's reaction.",
+   "devices": [
+    "quote"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b3",
+   "start_s": 183,
+   "end_s": 280,
+   "function": "claim",
+   "summary": "New model capabilities and the monitorability trend.",
+   "devices": [
+    "chart"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b4",
+   "start_s": 280,
+   "end_s": 476,
+   "function": "evidence",
+   "summary": "Scaling axes: pretraining era, test-time compute, continual learning, agents. A diagram with a hand-drawn arrow marks the axis in question.",
+   "devices": [
+    "diagram",
+    "arrow annotation",
+    "pointer to other video"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b5",
+   "start_s": 476,
+   "end_s": 573,
+   "function": "context",
+   "summary": "Self-improvement is not here yet.",
+   "devices": [
+    "quote"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b6",
+   "start_s": 573,
+   "end_s": 665,
+   "function": "turn",
+   "summary": "Why researchers are concerned; a statement from a board-level figure.",
+   "devices": [
+    "quoted statement"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b7",
+   "start_s": 665,
+   "end_s": 759,
+   "function": "evidence",
+   "summary": "Chain-of-thought monitorability: why reading the model's reasoning helps and why it may stop.",
+   "devices": [
+    "figure"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b8",
+   "start_s": 759,
+   "end_s": 946,
+   "function": "escalation",
+   "summary": "Evaluation awareness, with a long personal statement by a researcher read aloud.",
+   "devices": [
+    "statement text"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b9",
+   "start_s": 946,
+   "end_s": 1131,
+   "function": "other",
+   "summary": "Detour: a quote about a rival lab.",
+   "devices": [
+    "quote"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b10",
+   "start_s": 1131,
+   "end_s": 1229,
+   "function": "resolution",
+   "summary": "Synthesis of the researchers' arguments.",
+   "devices": [
+    "recap"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b11",
+   "start_s": 1229,
+   "end_s": 1321,
+   "function": "evidence",
+   "summary": "Misuse case studies from a threat report.",
+   "devices": [
+    "report pages"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b12",
+   "start_s": 1321,
+   "end_s": 1413,
+   "function": "evidence",
+   "summary": "Cybersecurity as testing ground.",
+   "devices": [
+    "article"
+   ],
+   "tag": "observed"
+  },
+  {
+   "id": "b13",
+   "start_s": 1413,
+   "end_s": 1493,
+   "function": "resolution",
+   "summary": "Biology and antibiotics, apology for the length, thanks.",
+   "devices": [
+    "sign-off"
+   ],
+   "tag": "observed"
+  }
+ ]
+}

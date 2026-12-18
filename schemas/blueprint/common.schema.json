@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "common.schema.json",
+  "title": "Shared blueprint definitions",
+  "$defs": {
+    "tag": {"enum": ["observed", "inferred"]},
+    "evidence": {
+      "type": "object",
+      "required": ["reference_id", "format", "inspected", "not_inspected"],
+      "properties": {
+        "reference_id": {"type": "string"},
+        "channel": {"type": "string"},
+        "format": {"enum": ["shorts", "long"]},
+        "source_url": {"type": "string"},
+        "inspected": {"type": "array", "items": {"type": "string"}},
+        "not_inspected": {"type": "array", "items": {"type": "string"}},
+        "tools": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "tagged_text": {
+      "type": "object",
+      "required": ["value", "tag"],
+      "properties": {"value": {"type": "string"}, "tag": {"$ref": "#/$defs/tag"}, "reason": {"type": "string"}}
+    }
+  }
+}

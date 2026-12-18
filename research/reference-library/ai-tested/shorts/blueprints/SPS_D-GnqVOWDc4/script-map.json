@@ -1,0 +1,208 @@
+{
+ "evidence": {
+  "reference_id": "SPS_D-GnqVOWDc4",
+  "channel": "ai-tested",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=D-GnqVOWDc4",
+  "inspected": [
+   "Full ASR transcript with line timings (22 lines, sensevoice-small-int8 (sherpa-onnx))",
+   "Frame contact sheets of the whole runtime, one frame every 2.5 s at 200 px width (including the tail)",
+   "Public title, upload date and counts via yt-dlp metadata on 2026-12-17"
+  ],
+  "not_inspected": [
+   "Audio was not listened to; all script judgements come from the ASR text (SenseVoice small) and frame sheets.",
+   "sentence_count on each beat is the number of ASR lines that start in the beat, not grammatical sentences (ASR lines can run on).",
+   "ASR text can contain recognition errors; no human transcript was available.",
+   "Beat function labels, hook type, tension pattern and narration voice are analyst inference from the transcript, tagged per item."
+  ],
+  "tools": [
+   "sensevoice-small-int8 (sherpa-onnx)",
+   "frame contact sheets (ffmpeg)",
+   "yt-dlp metadata"
+  ]
+ },
+ "measured": {
+  "duration_s": 92.91,
+  "words": 230,
+  "words_per_minute": 165.8,
+  "sentences": 15,
+  "sentence_len_words": {
+   "mean": 15.33,
+   "median": 11,
+   "p90": 31.4,
+   "max": 41
+  },
+  "first_speech_s": 0.07,
+  "questions": 1,
+  "question_times_s": [
+   51.56
+  ],
+  "numbers_spoken": 1,
+  "quotes_marked": 0,
+  "pause_gaps_over_0_6s": 4,
+  "words_in_first_30s": 82,
+  "hook_text_first_sentence": "As you watch this, a thousand AI agents in Minecraft are hard at work.",
+  "asr_line_len_s": {
+   "mean": 3.78,
+   "max": 9.09
+  },
+  "sentence_stats_reliable": true
+ },
+ "formula": {
+  "hook_type": {
+   "value": "Present-tense spectacle plus scale claim ('As you watch this, a thousand AI agents ... are building a civilization') followed by a species-framing thesis in the third sentence.",
+   "tag": "observed"
+  },
+  "opening_structure": {
+   "value": "Scene statement, scale number, then the thesis 'our first glimpse of a new species' by 8 s. The question is implicit: can AI agents form a society?",
+   "tag": "observed"
+  },
+  "reveal_order": [
+   {
+    "value": "Scale and thesis",
+    "tag": "observed"
+   },
+   {
+    "value": "How the agents are built (language model plus a one-paragraph character)",
+    "tag": "observed"
+   },
+   {
+    "value": "Behaviour example (an artist places flowers)",
+    "tag": "observed"
+   },
+   {
+    "value": "Cause of the behaviour (a village goal)",
+    "tag": "observed"
+   },
+   {
+    "value": "Roles invented without being assigned",
+    "tag": "observed"
+   },
+   {
+    "value": "Control experiment: remove one module and roles become random",
+    "tag": "observed"
+   },
+   {
+    "value": "Conclusion about coordinating a civilization",
+    "tag": "observed"
+   }
+  ],
+  "evidence_presentation": {
+   "value": "A named research project is shown as a title card, then charts with and without the tested module are shown on screen, labelled. The visual body is rendered Minecraft scenes with a thought bubble, a prompt panel and a world map.",
+   "tag": "observed"
+  },
+  "transition_devices": [
+   {
+    "value": "Prompt-panel cards between render scenes",
+    "tag": "observed"
+   },
+   {
+    "value": "Spoken question 'Why wouldn't AI agents bother...' before the roles section",
+    "tag": "observed"
+   }
+  ],
+  "tension_pattern": {
+   "value": "Awe at scale, calm explanation, a small charming example, then a rigour beat (control experiment) and a large-claim conclusion. Low menace compared with the other Species Shorts.",
+   "tag": "inferred"
+  },
+  "ending": {
+   "value": "Closes on a one-sentence conclusion over an aerial render of an ancient city; no question or call to action.",
+   "tag": "observed"
+  },
+  "cta_integration": {
+   "value": "None in the transcript.",
+   "tag": "observed"
+  },
+  "narration_voice": {
+   "value": "Explanatory, calm, first-person-plural and second-person ('you see an agent'). The same young presenter seen on camera once is likely the voice.",
+   "tag": "inferred"
+  },
+  "curiosity_gaps": [
+   {
+    "opened_at_s": 0.1,
+    "closed_at_s": 92.2,
+    "question": "Can many AI agents form a society?",
+    "tag": "inferred"
+   },
+   {
+    "opened_at_s": 51.6,
+    "closed_at_s": 88.0,
+    "question": "Are the agents really deciding, or just random?",
+    "tag": "inferred"
+   }
+  ]
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "start_s": 0.1,
+   "end_s": 11.1,
+   "function": "hook",
+   "summary": "Scale claim and the new-species thesis.",
+   "words": 29,
+   "sentence_count": 3,
+   "devices": [
+    "present-tense spectacle",
+    "thesis early"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b2",
+   "start_s": 11.1,
+   "end_s": 30.4,
+   "function": "context",
+   "summary": "Agents run on a language model, each with a short character description; the rest is up to them.",
+   "words": 53,
+   "sentence_count": 4,
+   "devices": [
+    "panel card",
+    "logo plus avatars"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b3",
+   "start_s": 30.4,
+   "end_s": 51.6,
+   "function": "evidence",
+   "summary": "One artist agent spends 15 minutes arranging flowers; the village's goal is artistic.",
+   "words": 48,
+   "sentence_count": 6,
+   "devices": [
+    "worked example",
+    "thought bubble"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b4",
+   "start_s": 51.6,
+   "end_s": 75.8,
+   "function": "escalation",
+   "summary": "Agents choose roles by societal need, including a farming engineer and an abstract-role artist.",
+   "words": 72,
+   "sentence_count": 6,
+   "devices": [
+    "rhetorical question",
+    "chart"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b5",
+   "start_s": 75.8,
+   "end_s": 92.2,
+   "function": "payoff",
+   "summary": "Control experiment: remove social awareness and roles become random, so the original choices were decisions; closing claim.",
+   "words": 28,
+   "sentence_count": 3,
+   "devices": [
+    "control experiment",
+    "chart pair",
+    "closing claim"
+   ],
+   "tag": "inferred"
+  }
+ ]
+}

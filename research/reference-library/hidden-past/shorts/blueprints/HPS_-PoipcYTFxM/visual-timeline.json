@@ -1,0 +1,150 @@
+{
+ "evidence": {
+  "reference_id": "HPS_-PoipcYTFxM",
+  "channel": "hidden-past",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=-PoipcYTFxM",
+  "inspected": [
+   "Frame contact sheet: 2 s cadence, 220 px wide, whole runtime; shot rows written from these frames",
+   "Shot boundaries cross-checked against PySceneDetect detect-content cut times where it found any",
+   "ASR transcript for the narration fragment of each shot"
+  ],
+  "not_inspected": [
+   "Camera motion inside shots at sub-2 s resolution; the motion field records only what the sampled frames show.",
+   "Sound effects and music: audio was not listened to.",
+   "Shot purpose and narration fit are analyst inference even where shows is observed.",
+   "Frame width 200-220 px: small text, faces and labels could be misread. Times carry about +/-1 s uncertainty (+/-2 s where tag is inferred).",
+   "Shot rows in continuous animation are phases (a camera move or a state of one animation), not hard-cut shots."
+  ],
+  "tools": [
+   "ffmpeg contact sheets",
+   "PySceneDetect detect-content",
+   "ASR transcript"
+  ]
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "start_s": 0.0,
+   "end_s": 8.5,
+   "duration_s": 8.5,
+   "type": "map",
+   "shows": "Satellite map of western Europe with France filled red and labelled FRANCE. Static framing, very slow drift.",
+   "purpose": "Establish the subject of the question.",
+   "narration": "What country does France share its longest border with... eight other countries",
+   "transition_in": "none",
+   "tag": "observed",
+   "overlay_text": "Caption 'share its', 'will probably', 'of France,' (white bold, sentence case, no keyword colour). 'REAL LIFE LORE' logo bug, top left, on every frame.",
+   "equivalent_needed": "Rights-cleared satellite or terrain basemap (for example NASA Blue Marble or Natural Earth raster) with vector borders and labels drawn on it by the new video. Subject country filled in one saturated colour."
+  },
+  {
+   "id": "s2",
+   "start_s": 8.5,
+   "end_s": 13.5,
+   "duration_s": 5.0,
+   "type": "map",
+   "shows": "Map zooms out one step; neighbour labels (BELGIUM, LUXEMBOURG, GERMANY, SWITZERLAND, ITALY, MONACO, ANDORRA, SPAIN) pop on one by one as they are spoken; white circles mark the micro-states.",
+   "purpose": "Make the list of eight neighbours visible.",
+   "narration": "Belgium, Luxembourg, Germany, Switzerland, Italy, Monaco, Andorra and Spain",
+   "transition_in": "zoom",
+   "tag": "observed",
+   "overlay_text": "Captions 'Luxembourg,' 'of Monaco' 'Common sense'.",
+   "motion": "slow zoom out, labels pop in on the beat of each name",
+   "equivalent_needed": "Label set for every country named, appearing in sync with the spoken names."
+  },
+  {
+   "id": "s3",
+   "start_s": 13.5,
+   "end_s": 22.8,
+   "duration_s": 9.3,
+   "type": "map",
+   "shows": "Camera zooms to the Franco-Spanish border. Border drawn as a glowing yellow line with a green label '646 KILOMETERS'. Spain labelled on the left side.",
+   "purpose": "Show the common-sense answer with its number.",
+   "narration": "longest border is with Spain... 646 kilometers",
+   "transition_in": "zoom",
+   "tag": "observed",
+   "overlay_text": "Captions 'longest', '646km,', 'longest', 'France's', 'For that,'.",
+   "motion": "camera zoom in, border line draws on",
+   "equivalent_needed": "Highlighted border polyline (from a public-domain border dataset) with a measured-length label."
+  },
+  {
+   "id": "s4",
+   "start_s": 22.8,
+   "end_s": 26.5,
+   "duration_s": 3.7,
+   "type": "map",
+   "shows": "Camera flies over a dark ocean towards South America. Mostly empty dark frame for about 2 s.",
+   "purpose": "Travel transition that sells 'across the ocean'.",
+   "narration": "we have to travel over to an unexpected location",
+   "transition_in": "zoom",
+   "tag": "observed",
+   "overlay_text": "Caption 'location'.",
+   "motion": "fast pan across empty ocean",
+   "equivalent_needed": "Camera move on the new map from one region to the other, using the same basemap."
+  },
+  {
+   "id": "s5",
+   "start_s": 26.5,
+   "end_s": 35.2,
+   "duration_s": 8.7,
+   "type": "map",
+   "shows": "French Guiana filled red on a green satellite basemap, labelled FRENCH GUIANA.",
+   "purpose": "Show where the surprise border comes from.",
+   "narration": "another part of France called French Guiana... sovereign French territory disconnected from the mainland",
+   "transition_in": "none",
+   "tag": "observed",
+   "overlay_text": "Captions 'America,' 'Guiana.' 'sovereign' 'mainland,' 'And it's'.",
+   "equivalent_needed": "Rights-cleared satellite or terrain basemap (for example NASA Blue Marble or Natural Earth raster) with vector borders and labels drawn on it by the new video."
+  },
+  {
+   "id": "s6",
+   "start_s": 35.2,
+   "end_s": 38.9,
+   "duration_s": 3.7,
+   "type": "map",
+   "shows": "Hungary appears as a yellow outline floating above French Guiana, with a HUNGARY label, to show size.",
+   "purpose": "Size comparison to a familiar country.",
+   "narration": "nearly the same size as Hungary",
+   "transition_in": "none",
+   "tag": "observed",
+   "overlay_text": "Captions 'at nearly' 'As a result,'.",
+   "equivalent_needed": "Outline of a familiar reference country at true scale next to the subject."
+  },
+  {
+   "id": "s7",
+   "start_s": 38.9,
+   "end_s": 46.9,
+   "duration_s": 8.0,
+   "type": "map",
+   "shows": "Camera pulls out; white border lines and labels SURINAME and BRAZIL appear around French Guiana.",
+   "purpose": "Name the two neighbours that give France its extra borders.",
+   "narration": "borders with both Suriname and Brazil",
+   "transition_in": "zoom",
+   "tag": "observed",
+   "overlay_text": "Captions \"France's\" 'Suriname' 'and' 'of 730km,'.",
+   "motion": "slow pull out",
+   "equivalent_needed": "Neighbour borders and labels drawn in on the same basemap."
+  },
+  {
+   "id": "s8",
+   "start_s": 46.9,
+   "end_s": 59.83,
+   "duration_s": 12.93,
+   "type": "map",
+   "shows": "Brazil border glows yellow with a green '730 KILOMETERS' label; BRAZIL label below; held to the end under the Spain comparison and the sign-off.",
+   "purpose": "Pay off the answer with the figure.",
+   "narration": "France's border with Brazil is actually its longest... 13% longer... subscribe for more geography videos",
+   "transition_in": "none",
+   "tag": "observed",
+   "overlay_text": "Captions 'with Brazil' 'in the world,' '13% longer' 'is back' \"and don't\" 'geography'.",
+   "motion": "static hold about 12 s",
+   "equivalent_needed": "Same highlighted-border treatment as the first border so the two figures are visually comparable."
+  }
+ ],
+ "coverage": {
+  "shots_total": 8,
+  "shots_inspected_by_frame": 8,
+  "share_of_runtime_inspected": 1.0,
+  "share_of_runtime_tagged_observed": 1.0
+ }
+}

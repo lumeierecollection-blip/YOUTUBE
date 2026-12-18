@@ -1,0 +1,40 @@
+{
+ "id": "MNS_EIXzsd8-0Yw",
+ "channel": "the-last-clause",
+ "format": "shorts",
+ "source": {
+  "url": "https://www.youtube.com/watch?v=EIXzsd8-0Yw",
+  "title": "The Incelification of Gen-Z",
+  "channel": "moon-real",
+  "views_at_fetch": null,
+  "upload_date": null
+ },
+ "analysed_clip_s": 38.8,
+ "analysed_scope": "full video",
+ "full_duration_s": 38,
+ "pyscenedetect_avg_shot_s_whole_video": 2.38,
+ "resolution": "240x426",
+ "measured": {
+  "shots_rea_video": 20,
+  "shots_pyscenedetect_whole_frame": 16,
+  "avg_shot_s": 1.94,
+  "first_cut_s": null,
+  "voice_ratio": 0.721,
+  "music_present": false,
+  "sfx_candidates_per_min": 9.3,
+  "rms_dbfs": -22.3,
+  "peak_dbfs": -1.4,
+  "asr_words": 126,
+  "asr_wpm": 203,
+  "first_speech_s": 0.1
+ },
+ "visual_review": {
+  "status": "reviewed contact sheet (20 shots, 39 s)",
+  "observed": "Full-frame vertical. One short phrase per cut as kinetic captions with a yellow emphasis word. Mix of stock-style scenes, crowd and street footage, text cards and a closing black card. Opens on a question word.",
+  "faceless": true,
+  "meme_or_comedy": false
+ },
+ "not_recorded": "rea-video production-method labels (AI video / 3D render / code render) are not stored: unverified pixel guesses.",
+ "tools": "rea-video decompose (no OCR, no VLM) + asr, PySceneDetect detect-content",
+ "evidence_location": "private, not in Git (media and frames stay on the analysis machine)"
+}

@@ -1,0 +1,140 @@
+{
+ "video_id": "HP-S2",
+ "channel": "hidden-past",
+ "format": "shorts",
+ "reference_id": "Hidden Past Shorts formula (4 references), research/reference-library/hidden-past/shorts/FORMULA.md; structure reference HPS_3wFAMwKi3O0",
+ "reference_role": "structure only: concrete oddity hook, context, escalation, reveal, evidence, turn, short sign-off; satellite map animation with a new visual about every 2 s; captions on every speech frame at about 73 % height. No reference wording, map frames or caption text reused.",
+ "hp_s1_findings_applied": [
+  "No caption band; captions are outlined text with a shadow (owner finding).",
+  "One pill at a time, never stacked (r1).",
+  "A new visual about every 1.5-2.5 s; no phase where only a pill changes (r0, r1).",
+  "Labels at least 30 px; no 16-18 px legend text (r2).",
+  "Pills sit at the top (y 330), never over the subject or under the captions (r2).",
+  "Imagery tiles colour-matched to one reference tile to avoid a tonal seam (r2).",
+  "The ending gets its own camera move and new labels; no arbitrary colour wash and no static last seconds (r2).",
+  "Spoken numbers kept to 3 (r1)."
+ ],
+ "subject": "Point Roberts, Washington",
+ "title_draft": "The US Town You Can Only Drive To Through Canada",
+ "voice": {
+  "engine": "edge-tts (unofficial Microsoft endpoint, no key, disclosed)",
+  "name": "en-US-AndrewNeural",
+  "rate": "+12%"
+ },
+ "music": {
+  "chord": [
+   [
+    110.0,
+    1.0
+   ],
+   [
+    164.81,
+    0.6
+   ],
+   [
+    220.0,
+    0.45
+   ],
+   [
+    261.63,
+    0.22
+   ]
+  ],
+  "note": "original generated A drone, far under the voice"
+ },
+ "timing": {
+  "within_beat_gap_s": 0.1,
+  "between_beat_gap_s": 0.16,
+  "tail_s": 0.9,
+  "max_total_s": 35.0
+ },
+ "architecture": {
+  "hook_type": "concrete oddity stated in the first sentence (HP-S1 r2 hook type, which scored 84)",
+  "beat_functions_in_order": [
+   "hook",
+   "context",
+   "escalation",
+   "reveal",
+   "evidence",
+   "turn",
+   "cta"
+  ],
+  "ending_pattern": "turn punchline, then an 8-word sign-off over a closing camera pull-out"
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "function": "hook",
+   "sentences": [
+    "A small American town sits on a peninsula you can only drive out of through Canada."
+   ],
+   "facts": [
+    "F1",
+    "F2"
+   ]
+  },
+  {
+   "id": "b2",
+   "function": "context",
+   "sentences": [
+    "This is Point Roberts, Washington, on the southern tip of a Canadian peninsula."
+   ],
+   "facts": [
+    "F2"
+   ]
+  },
+  {
+   "id": "b3",
+   "function": "escalation",
+   "sentences": [
+    "Water surrounds it on three sides.",
+    "The fourth side is Canada."
+   ],
+   "facts": [
+    "F3"
+   ]
+  },
+  {
+   "id": "b4",
+   "function": "reveal",
+   "sentences": [
+    "In 1846, Britain and the United States agreed to run the border along the 49th parallel, all the way to the sea."
+   ],
+   "facts": [
+    "F4"
+   ]
+  },
+  {
+   "id": "b5",
+   "function": "evidence",
+   "sentences": [
+    "The treaty made no exception for this peninsula.",
+    "The line cut straight across it and left the tip American."
+   ],
+   "facts": [
+    "F4",
+    "F5"
+   ]
+  },
+  {
+   "id": "b6",
+   "function": "turn",
+   "sentences": [
+    "So to drive to the rest of the country, residents cross about twenty five miles of Canada."
+   ],
+   "facts": [
+    "F1"
+   ]
+  },
+  {
+   "id": "b7",
+   "function": "cta",
+   "sentences": [
+    "Follow for more borders that make no sense."
+   ],
+   "facts": []
+  }
+ ],
+ "revision": 1,
+ "r1_note": "Review r0: clean ending (route and markers end at the outro), thicker 49th parallel at the continental zoom, thumbnail."
+}

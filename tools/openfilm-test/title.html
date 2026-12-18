@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><style>
+html,body{margin:0;background:#101418;color:#f4f4f0;font:700 96px sans-serif}
+#t{position:absolute;left:80px;top:760px;width:920px}
+#bar{position:absolute;left:80px;top:1000px;height:12px;background:#e8c547}
+</style></head>
+<body>
+<div id="t">Runner smoke test</div><div id="bar"></div>
+<script type="module">
+const t=document.getElementById('t'), bar=document.getElementById('bar');
+window.film={
+  duration:3,
+  frame(time){
+    t.style.opacity=Math.min(1,time/0.5);
+    bar.style.width=(920*Math.min(1,time/3))+'px';
+  }
+};
+</script>
+</body>
+</html>

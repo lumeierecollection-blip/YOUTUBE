@@ -1,0 +1,221 @@
+{
+ "evidence": {
+  "reference_id": "SPS_nG9djgxJ5rE",
+  "channel": "ai-tested",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=nG9djgxJ5rE",
+  "inspected": [
+   "Full ASR transcript with line timings (25 lines, sensevoice-small-int8 (sherpa-onnx))",
+   "Frame contact sheets of the whole runtime, one frame every 2.5 s at 200 px width (including the tail)",
+   "Public title, upload date and counts via yt-dlp metadata on 2026-12-17"
+  ],
+  "not_inspected": [
+   "Audio was not listened to; all script judgements come from the ASR text (SenseVoice small) and frame sheets.",
+   "sentence_count on each beat is the number of ASR lines that start in the beat, not grammatical sentences (ASR lines can run on).",
+   "ASR text can contain recognition errors; no human transcript was available.",
+   "Beat function labels, hook type, tension pattern and narration voice are analyst inference from the transcript, tagged per item."
+  ],
+  "tools": [
+   "sensevoice-small-int8 (sherpa-onnx)",
+   "frame contact sheets (ffmpeg)",
+   "yt-dlp metadata"
+  ]
+ },
+ "measured": {
+  "duration_s": 99.19,
+  "words": 257,
+  "words_per_minute": 172.3,
+  "sentences": 17,
+  "sentence_len_words": {
+   "mean": 15.12,
+   "median": 13,
+   "p90": 29.4,
+   "max": 50
+  },
+  "first_speech_s": 0.45,
+  "questions": 1,
+  "question_times_s": [
+   56.58
+  ],
+  "numbers_spoken": 1,
+  "quotes_marked": 0,
+  "pause_gaps_over_0_6s": 6,
+  "words_in_first_30s": 99,
+  "hook_text_first_sentence": "Machines are our slaves AI professor Tom Ditrich put it like this People ask what is the relationship between humans and machines and my answer is that it's very obvious.",
+  "asr_line_len_s": {
+   "mean": 3.58,
+   "max": 10.36
+  },
+  "sentence_stats_reliable": true
+ },
+ "formula": {
+  "hook_type": {
+   "value": "Shock quote. The first words are the provocative thesis ('Machines are our slaves') attributed to a named professor.",
+   "tag": "observed"
+  },
+  "opening_structure": {
+   "value": "Quote, credential label, longer quote, then a second named researcher and a third; each quote reinforces the same position within 35 s.",
+   "tag": "observed"
+  },
+  "reveal_order": [
+   {
+    "value": "Quote chain from three named experts",
+    "tag": "observed"
+   },
+   {
+    "value": "Irony pivot ('but don't worry')",
+    "tag": "observed"
+   },
+   {
+    "value": "The scenario they ignore: AI surpasses us in every domain",
+    "tag": "observed"
+   },
+   {
+    "value": "A fourth speaker openly wants it",
+    "tag": "observed"
+   },
+   {
+    "value": "The speaker's reasoning, quoted from an older writer",
+    "tag": "observed"
+   },
+   {
+    "value": "The audience reaction",
+    "tag": "observed"
+   },
+   {
+    "value": "Survey-style stat ('10%')",
+    "tag": "observed"
+   }
+  ],
+  "evidence_presentation": {
+   "value": "Interview footage with name and role callouts, a tweet screenshot with the key phrase large, robot b-roll, a chart (a radar shape of tasks AI can do, then an exponential curve), a quote card with highlights on key words, and a final bar chart (10% versus 90%).",
+   "tag": "observed"
+  },
+  "transition_devices": [
+   {
+    "value": "Spoken 'but don't worry' irony pivot",
+    "tag": "observed"
+   },
+   {
+    "value": "'But he gets... applause?' text card as a beat on the crowd",
+    "tag": "observed"
+   }
+  ],
+  "tension_pattern": {
+   "value": "Quotes build the 'subservient' framing, the irony pivot flips it to extinction, then a longer expert segment on 'succession', ending with the stat. Longer sentences in the final third.",
+   "tag": "inferred"
+  },
+  "ending": {
+   "value": "A survey-style number ('roughly 10%') followed by 'It is not a fringe view.' from the presenter on camera in the last 1.5 s.",
+   "tag": "observed"
+  },
+  "cta_integration": {
+   "value": "None.",
+   "tag": "observed"
+  },
+  "narration_voice": {
+   "value": "Presenter quotes sources in sequence then adds a short sardonic tag. Long stretches are the experts' own voices with subtitles.",
+   "tag": "inferred"
+  },
+  "curiosity_gaps": [
+   {
+    "opened_at_s": 0.5,
+    "closed_at_s": 34.5,
+    "question": "Do the experts really think AI will stay subservient?",
+    "tag": "inferred"
+   },
+   {
+    "opened_at_s": 39.0,
+    "closed_at_s": 98.9,
+    "question": "How many researchers want AI to replace humanity?",
+    "tag": "inferred"
+   }
+  ]
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "start_s": 0.5,
+   "end_s": 12.9,
+   "function": "hook",
+   "summary": "Shock quote that machines are slaves, by a named AI professor.",
+   "words": 34,
+   "sentence_count": 2,
+   "devices": [
+    "quote hook",
+    "label callout"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b2",
+   "start_s": 12.9,
+   "end_s": 24.9,
+   "function": "evidence",
+   "summary": "Second and third experts echo it: subservient, enslaved.",
+   "words": 65,
+   "sentence_count": 3,
+   "devices": [
+    "quote chain",
+    "tweet screenshot"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b3",
+   "start_s": 24.9,
+   "end_s": 38.0,
+   "function": "escalation",
+   "summary": "Quoted line about a smart non-dominating staff member and sharing the planet with a smarter species; 'don't worry' irony.",
+   "words": 16,
+   "sentence_count": 3,
+   "devices": [
+    "irony pivot"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b4",
+   "start_s": 39.0,
+   "end_s": 51.0,
+   "function": "turn",
+   "summary": "AI surpasses us in every domain and becomes the new apex species; many developers advocate for this.",
+   "words": 34,
+   "sentence_count": 4,
+   "devices": [
+    "chart",
+    "reframe"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b5",
+   "start_s": 51.4,
+   "end_s": 88.0,
+   "function": "reveal",
+   "summary": "A prize-winning expert says human extinction by AI is a good thing, citing an older essay on succession.",
+   "words": 77,
+   "sentence_count": 10,
+   "devices": [
+    "named authority",
+    "quote card"
+   ],
+   "tag": "inferred"
+  },
+  {
+   "id": "b6",
+   "start_s": 88.2,
+   "end_s": 99.0,
+   "function": "payoff",
+   "summary": "He would not be booed; he gets applause. About 10% of researchers share the view.",
+   "words": 31,
+   "sentence_count": 3,
+   "devices": [
+    "crowd image",
+    "stat bar",
+    "closing line"
+   ],
+   "tag": "inferred"
+  }
+ ]
+}

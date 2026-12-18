@@ -1,0 +1,36 @@
+{
+ "video_id": "RL-S2",
+ "reference_id": "rival-lines Shorts formula (FORMULA.md)",
+ "revision": 1,
+ "weighted_score": 75.9,
+ "verdict": "revise",
+ "reviewer_verdict_claimed": "revise",
+ "reasons": [
+  "reviewer not independent of the producer (same agent)",
+  "no human audio approval",
+  "score 75.9 below 85"
+ ],
+ "corrections_by_route": {
+  "visual_plan": [
+   {
+    "severity": "major",
+    "new_t_s": 8.0,
+    "correction": "rotate the pitch to portrait and scale the attacking third to fill the frame"
+   }
+  ],
+  "packaging": [
+   {
+    "severity": "major",
+    "new_t_s": null,
+    "correction": "owner decision on licence terms before any public release"
+   }
+  ],
+  "audio": [
+   {
+    "severity": "major",
+    "new_t_s": null,
+    "correction": "owner listening review of the mix required"
+   }
+  ]
+ }
+}

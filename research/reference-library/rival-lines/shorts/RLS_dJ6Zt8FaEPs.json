@@ -1,0 +1,37 @@
+{
+ "id": "RLS_dJ6Zt8FaEPs",
+ "channel": "rival-lines",
+ "format": "shorts",
+ "source": {
+  "url": "https://www.youtube.com/watch?v=dJ6Zt8FaEPs",
+  "title": "Guardiola's Fullback Evolution",
+  "channel": "Football Made Simple",
+  "views_at_fetch": 1750552,
+  "upload_date": "20240813"
+ },
+ "analysed_clip_s": 59.993,
+ "analysed_scope": "full video",
+ "full_duration_s": null,
+ "pyscenedetect_avg_shot_s_whole_video": null,
+ "resolution": "360x640",
+ "measured": {
+  "shots_rea_video": 6,
+  "shots_pyscenedetect_whole_frame": 4,
+  "avg_shot_s": 10.0,
+  "first_cut_s": 2.37,
+  "voice_ratio": 0.707,
+  "music_present": false,
+  "sfx_candidates_per_min": null,
+  "rms_dbfs": -24.6,
+  "peak_dbfs": -5.7,
+  "asr_words": 270,
+  "asr_wpm": 270,
+  "first_speech_s": 0.1
+ },
+ "visual_review": {
+  "status": "contact sheet not yet reviewed"
+ },
+ "not_recorded": "rea-video production-method labels (AI video / 3D render / code render) are not stored: unverified pixel guesses.",
+ "tools": "rea-video decompose (no OCR, no VLM) + asr, PySceneDetect detect-content",
+ "evidence_location": "private, not in Git (media and frames stay on the analysis machine)"
+}

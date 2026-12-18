@@ -1,0 +1,37 @@
+{
+ "id": "MNS_1ZJTXRiWkgE",
+ "channel": "the-last-clause",
+ "format": "shorts",
+ "source": {
+  "url": "https://www.youtube.com/watch?v=1ZJTXRiWkgE",
+  "title": "When Jimmy Fallon Was Exposed as a Monster",
+  "channel": "moon-real",
+  "views_at_fetch": null,
+  "upload_date": null
+ },
+ "analysed_clip_s": 67.4,
+ "analysed_scope": "full video",
+ "full_duration_s": 67,
+ "pyscenedetect_avg_shot_s_whole_video": 3.53,
+ "resolution": "240x426",
+ "measured": {
+  "shots_rea_video": 20,
+  "shots_pyscenedetect_whole_frame": 19,
+  "avg_shot_s": 3.37,
+  "first_cut_s": null,
+  "voice_ratio": 0.77,
+  "music_present": false,
+  "sfx_candidates_per_min": 8.0,
+  "rms_dbfs": -17.5,
+  "peak_dbfs": -1.6,
+  "asr_words": 223,
+  "asr_wpm": 199,
+  "first_speech_s": 0.13
+ },
+ "visual_review": {
+  "status": "contact sheet not yet reviewed"
+ },
+ "not_recorded": "rea-video production-method labels (AI video / 3D render / code render) are not stored: unverified pixel guesses.",
+ "tools": "rea-video decompose (no OCR, no VLM) + asr, PySceneDetect detect-content",
+ "evidence_location": "private, not in Git (media and frames stay on the analysis machine)"
+}

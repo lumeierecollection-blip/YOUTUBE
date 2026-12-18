@@ -1,0 +1,84 @@
+name: rl-tactical-short
+
+# Rival Lines tactical Short, built by scripts only: StatsBomb event data -> board.py frames -> assemble.py (edge-tts + film.html) -> OpenFilm render -> technical gates.
+# Private benchmark. StatsBomb terms (1.2.1, 1.2.2, 1.4) forbid public or monetised use without consent: the artifact is kept 1 day and must be downloaded then deleted.
+
+on:
+  workflow_dispatch:
+    inputs:
+      spec: { description: "spec dir under data/rival-lines", default: "RL-S1" }
+  push:
+    branches: [rebuild/reference-first]
+    paths:
+      - ".github/workflows/rl-tactical-short.yml"
+      - "tools/rl-assemble/**"
+      - "tools/tactical-board/**"
+      - "data/rival-lines/**"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SPEC: ${{ github.event.inputs.spec || 'RL-S1' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools
+            data/rival-lines
+            qc
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q mplsoccer matplotlib numpy "edge-tts>=7"
+      - name: Fetch StatsBomb open data (not committed, not redistributed)
+        run: |
+          mid=$(python -c "import json;print(json.load(open('data/rival-lines/$SPEC/spec.json'))['match_id'])")
+          mkdir -p work
+          base=https://raw.githubusercontent.com/statsbomb/open-data/master/data
+          curl -fsSL "$base/events/$mid.json" -o work/ev.json
+          curl -fsSL "$base/three-sixty/$mid.json" -o work/360.json
+      - name: Board frames
+        run: python tools/tactical-board/board.py data/rival-lines/$SPEC/spec.json work/ev.json work/360.json work/board
+      - name: Narration and film.html
+        run: python tools/rl-assemble/assemble.py work/board work/film
+      - name: Render with OpenFilm
+        working-directory: work/film
+        env:
+          OPENFILM_NO_BROWSER: "1"
+        run: |
+          npx -y openfilm@0.5.7 film render --subtitles 2>&1 | tee ../render.txt
+          ls -la
+      - name: Audio mastering (loudnorm, video copied)
+        run: |
+          mv work/film/film.mp4 work/film/film-raw.mp4
+          bash tools/rl-assemble/master.sh work/film/film-raw.mp4 work/film/film.mp4
+      - name: Technical gates
+        run: |
+          python qc/technical_gates.py work/film/film.mp4 --format shorts --report work/gates.json || echo "GATES FAILED (exit $?)"
+          cat work/gates.json
+      - name: Contact sheet
+        run: |
+          ffmpeg -v error -y -i work/film/film.mp4 -vf "fps=1/3,scale=270:-2,tile=6x2" -frames:v 1 work/sheet.jpg
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rl-tactical-${{ github.run_id }}
+          retention-days: 1
+          path: |
+            work/film/film.mp4
+            work/film/film.html
+            work/film/assemble-report.json
+            work/board/script-map.json
+            work/board/narration.json
+            work/gates.json
+            work/sheet.jpg
+            work/render.txt

@@ -1,0 +1,56 @@
+{
+ "evidence": {
+  "reference_id": "TMS_VQ2bV58QbH0",
+  "channel": "TwoMinutePapers",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/watch?v=VQ2bV58QbH0",
+  "inspected": [
+   "ASR transcript lines 0-48.2 s (sensevoice-small-int8 (sherpa-onnx))"
+  ],
+  "not_inspected": [
+   "Beat functions, formula and devices are not yet labelled. Fill after reading the transcript."
+  ],
+  "tools": [
+   "sensevoice-small-int8 (sherpa-onnx)"
+  ]
+ },
+ "measured": {
+  "duration_s": 48.2,
+  "words": 161,
+  "words_per_minute": 202.7,
+  "sentences": 4,
+  "sentence_len_words": {
+   "mean": 40.25,
+   "median": 44.5,
+   "p90": 51.5,
+   "max": 53
+  },
+  "first_speech_s": 0.04,
+  "questions": 2,
+  "question_times_s": [
+   9.09,
+   46.31
+  ],
+  "numbers_spoken": 5,
+  "quotes_marked": 0,
+  "pause_gaps_over_0_6s": 0,
+  "words_in_first_30s": 103,
+  "hook_text_first_sentence": "It almost felt too easy, it felt like too many of ideas were working, it felt it was going up and I remember talking to Tim the engineering league going, this is really feeling too easy, we're having too much success this problem can't be this easy Are we leaking the test set?",
+  "asr_line_len_s": {
+   "mean": 4.33,
+   "max": 5.71
+  },
+  "sentence_stats_reliable": true
+ },
+ "formula": {},
+ "beats": [
+  {
+   "id": "b0",
+   "start_s": 0,
+   "end_s": 48.2,
+   "function": "other",
+   "summary": "UNLABELLED",
+   "tag": "inferred"
+  }
+ ]
+}

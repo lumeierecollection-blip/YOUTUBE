@@ -1,0 +1,168 @@
+{
+ "evidence": {
+  "reference_id": "BCS_bncKD7P4VoU",
+  "channel": "bycloud",
+  "format": "shorts",
+  "source_url": "https://www.youtube.com/shorts/bncKD7P4VoU",
+  "inspected": [
+   "ASR transcript lines 0-55.4 s (sensevoice-small-int8 (sherpa-onnx))",
+   "contact sheet at 2 s cadence, 240p (viewed 2026-12-18)"
+  ],
+  "not_inspected": [
+   "frames between samples",
+   "audio by ear",
+   "small caption text"
+  ],
+  "tools": [
+   "sensevoice-small-int8 (sherpa-onnx)"
+  ]
+ },
+ "measured": {
+  "duration_s": 55.4,
+  "words": 178,
+  "words_per_minute": 195.6,
+  "sentences": 3,
+  "sentence_len_words": {
+   "mean": 59.33,
+   "median": 43,
+   "p90": 99.0,
+   "max": 113
+  },
+  "first_speech_s": 0.1,
+  "questions": 1,
+  "question_times_s": [
+   0.1
+  ],
+  "numbers_spoken": 3,
+  "quotes_marked": 0,
+  "pause_gaps_over_0_6s": 0,
+  "words_in_first_30s": 97,
+  "hook_text_first_sentence": "What if I told you that the best way to train a language model is not by training it on language first?",
+  "asr_line_len_s": {
+   "mean": 5.46,
+   "max": 15.89
+  },
+  "sentence_stats_reliable": false
+ },
+ "formula": {
+  "hook_type": {
+   "value": "counter-intuitive what-if-I-told-you claim, repeated on a yellow title card at top",
+   "tag": "observed"
+  },
+  "opening_structure": {
+   "value": "claim, then this new AI paper with the paper first page on screen",
+   "tag": "observed"
+  },
+  "reveal_order": [
+   {
+    "value": "claim",
+    "tag": "observed"
+   },
+   {
+    "value": "paper and method (cellular automata data)",
+    "tag": "observed"
+   },
+   {
+    "value": "what the model learns instead of words",
+    "tag": "observed"
+   },
+   {
+    "value": "result numbers: 164M tokens, 6% better, 1.6x faster",
+    "tag": "observed"
+   },
+   {
+    "value": "implication",
+    "tag": "observed"
+   },
+   {
+    "value": "plug for own course",
+    "tag": "observed"
+   }
+  ],
+  "evidence_presentation": {
+   "value": "paper title page, paper figures, loss-curve chart with a big number pop 1.6",
+   "tag": "observed"
+  },
+  "transition_devices": [
+   {
+    "value": "hard cuts",
+    "tag": "observed"
+   },
+   {
+    "value": "paper pages tilt in",
+    "tag": "observed"
+   },
+   {
+    "value": "number pops",
+    "tag": "observed"
+   }
+  ],
+  "tension_pattern": {
+   "value": "claim, mechanism, quantified payoff",
+   "tag": "inferred",
+   "reason": "transcript order"
+  },
+  "ending": {
+   "value": "one-line implication then CTA",
+   "tag": "observed"
+  },
+  "cta_integration": {
+   "value": "own product plug in last 10 s",
+   "tag": "observed"
+  },
+  "narration_voice": {
+   "value": "fast, explanatory, about 196 wpm",
+   "tag": "observed"
+  }
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "start_s": 0,
+   "end_s": 5.5,
+   "function": "hook",
+   "summary": "counter-intuitive training claim",
+   "tag": "observed"
+  },
+  {
+   "id": "b2",
+   "start_s": 5.5,
+   "end_s": 21.4,
+   "function": "context",
+   "summary": "introduces the paper and the synthetic data",
+   "tag": "observed"
+  },
+  {
+   "id": "b3",
+   "start_s": 21.4,
+   "end_s": 31.3,
+   "function": "evidence",
+   "summary": "what the model learns",
+   "tag": "observed"
+  },
+  {
+   "id": "b4",
+   "start_s": 31.3,
+   "end_s": 43,
+   "function": "payoff",
+   "summary": "quantified results from the paper",
+   "tag": "observed"
+  },
+  {
+   "id": "b5",
+   "start_s": 43,
+   "end_s": 53.6,
+   "function": "resolution",
+   "summary": "implication",
+   "tag": "observed"
+  },
+  {
+   "id": "b6",
+   "start_s": 53.6,
+   "end_s": 55.4,
+   "function": "cta",
+   "summary": "course plug",
+   "tag": "observed"
+  }
+ ]
+}

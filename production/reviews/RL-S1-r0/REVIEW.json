@@ -1,0 +1,20 @@
+{
+ "video_id": "RL-S1-r0",
+ "format": "shorts",
+ "reviewer": "claude-supervisor-qc",
+ "producer": "rl-tactical-short pipeline (board.py, assemble.py, OpenFilm render), run 50100016532, commit ce54be63",
+ "technical_gates_passed": true,
+ "criteria": {
+  "hook": {"score": 8, "evidence": "0-8 s: first frame is the board of beat 1 with a title and a small pitch; the line 'came down to one touch' is spoken at 0.1 s. No motion event in the first seconds, and the same image is held for 8.2 s.", "deduction_reason": "Claim is interesting but picture is a static diagram for the whole hook."},
+  "story_structure": {"score": 11, "evidence": "Six beats in order: claim, start, ball wide, touch on line, cutback, finish (contact sheet, frames 1-11).", "deduction_reason": "Beat 4 repeats the beat-1 image and the closing has no payoff line or loop."},
+  "originality_of_treatment": {"score": 8, "evidence": "All visuals are original boards drawn from StatsBomb event and 360 data (script-map.json links each frame to event uuids). No third-party footage.", "deduction_reason": "Plain board style, no distinctive channel treatment yet."},
+  "visual_relevance_to_story": {"score": 11, "evidence": "Every frame shows the actual winning move at the right players' positions. Frames 4-5 on the sheet show the pass arrows very small.", "deduction_reason": "Beats 1 and 4 use the same freeze frame. Pitch fills about a third of the vertical frame, most of the frame is empty."},
+  "pacing_vs_playbook": {"score": 4, "evidence": "Six images held 3.2 to 8.2 s each, only a 6 percent slow push inside each. Playbook reference shots are 5.4 to 10 s but carry a presenter and live board.", "deduction_reason": "Almost no motion inside a beat. The action arrow is already on screen when the beat starts."},
+  "audio_voice_and_mix": {"score": 6, "evidence": "Loudness -14.0 LUFS, true peak under limit (gates.json). Synthetic en-GB-RyanNeural voice. The reviewer cannot listen, so voice quality and intelligibility are not verified.", "deduction_reason": "Voice not auditioned. No music or sound design."},
+  "captions_legibility": {"score": 0, "evidence": "No captions appear in any sampled frame of the contact sheet. The .vtt files exist but the headless render did not burn them in.", "deduction_reason": "Captions missing. Legend and footer text are small at phone width."},
+  "factual_accuracy_and_sourcing": {"score": 7, "evidence": "Names, minute, expected goals 0.87 and the 6 s duration come from the event data through placeholders. Beat 4 said 'x equals 120.0', which is the data coordinate, not a viewer fact.", "deduction_reason": "Not checked against match video. 360 data shows only players in camera view, which the footer says. Beat 4 wording is jargon."},
+  "channel_fit_and_brand": {"score": 3, "evidence": "Serious tactical tone fits. No brand mark or consistent identity.", "deduction_reason": "No channel identity yet."},
+  "ending_and_loop": {"score": 2, "evidence": "Ends at 33.7 s on the finish board with a statistic and no closing line.", "deduction_reason": "No payoff and no loop back to the opening claim."}
+ },
+ "critical_failures": []
+}
