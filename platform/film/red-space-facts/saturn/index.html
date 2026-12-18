@@ -169,7 +169,7 @@
     text(n.toFixed(1) + "×", W / 2, st.safe.top + (port ? 70 : 60), port ? 150 : 130, { color: PAL.planet, role: "number" });
     text("Saturn's distance from the Sun, compared with Earth's", W / 2, st.safe.top + (port ? 175 : 150), port ? 34 : 30, { weight: 600, color: PAL.dim, maxWidth: st.safe.w });
     text("Earth", ex, ey - 28, 26, { color: PAL.earth, weight: 700 });
-    text("Saturn (enlarged)", sx, sy - 40, 26, { color: PAL.planet, weight: 700, maxWidth: 260 });
+    text("Saturn (enlarged)", Math.min(sx, st.W - st.safe.x - 150), sy - 40, 26, { color: PAL.planet, weight: 700, maxWidth: 260 });
     source("1,432.0 vs 149.6 million km · NASA planetary fact sheet", t, 0, 3.6);
   }
 
@@ -219,7 +219,7 @@
   function s3(t, p) {
     const W = st.W, H = st.H, port = P(), cx = W / 2;
     const fill = ease(t, 0.5, 4.2);
-    const px = cx, py = port ? H * 0.52 : H * 0.62, pw = port ? 760 : 900, ph = port ? 360 : 300;
+    const px = cx, py = port ? H * 0.45 : H * 0.62, pw = port ? 760 : 900, ph = port ? 360 : 300;
     // small Saturn dripping onto the pool
     const sx = port ? W * 0.5 : W * 0.22, sy = port ? H * 0.2 : H * 0.28;
     saturn(sx, sy, port ? 74 : 70, 0.34);
@@ -284,7 +284,7 @@
     const { index, localT, progress } = resolveScene(t, chapters);
     g.save(); g.lineCap = "round"; g.lineJoin = "round";
     backdrop(t);
-    shots[index](localT, progress);
+    if (index >= 4) st.useCamera({ zoom: 1 + 0.018 * localT, y: -6 * localT, t: localT }, () => shots[index](localT, progress)); else shots[index](localT, progress);
     g.restore();
   });
 </script>

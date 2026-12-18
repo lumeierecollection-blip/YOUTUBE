@@ -31,6 +31,7 @@ if [ -f "$NARR" ]; then
   python3 "$HM/narrate.py" inject styles/$s/demo/index.html /tmp/nw/timeline.json 2>&1 | tee -a $O/voice.txt
   cp /tmp/nw/timeline.json $O/timeline.json
 fi
+pip install -q pillow numpy 2>&1 | tail -1
 node core/render/readcheck.mjs $s --aspect 9:16 > $O/readcheck.txt 2>&1
 for a in 9:16; do
   n=$(echo $a | tr ':' 'x')
