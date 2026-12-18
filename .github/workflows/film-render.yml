@@ -15,8 +15,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { style: cs-snipes-vox, film: court-and-spotlight/snipes-vox, channel: court-and-spotlight-vox }
-          - { style: cs-snipes-mograph, film: court-and-spotlight/snipes-mograph, channel: court-and-spotlight-mograph }
+          - { style: cs-vox-a, film: court-and-spotlight/snipes-vox-a, channel: court-and-spotlight-vox }
+          - { style: cs-vox-b, film: court-and-spotlight/snipes-vox-b, channel: court-and-spotlight-vox }
+          - { style: cs-vox-c, film: court-and-spotlight/snipes-vox-c, channel: court-and-spotlight-vox }
+          - { style: cs-mg-a, film: court-and-spotlight/snipes-mg-a, channel: court-and-spotlight-mograph }
+          - { style: cs-mg-b, film: court-and-spotlight/snipes-mg-b, channel: court-and-spotlight-mograph }
+          - { style: cs-mg-c, film: court-and-spotlight/snipes-mg-c, channel: court-and-spotlight-mograph }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
