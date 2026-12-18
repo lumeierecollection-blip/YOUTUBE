@@ -4,7 +4,7 @@ Rendered in GitHub Actions (workflow `history-maps-render`, runs 50302122315 ori
 
 | Style | Reference channel | Status |
 |---|---|---|
-| geohistory-map-chronicle | Geo History | RENDERED, real-atlas palette applied (`config/map-palette.json`), 16:9 and 9:16. 1-2 hard cuts, no frozen stretch, mean YDIF 0.90 / 1.07 |
+| geohistory-map-chronicle | Geo History | RENDERED, real-atlas palette applied (`config/map-palette.json`), 16:9 and 9:16. real-atlas version: 0 hard cuts, no frozen stretch, mean YDIF 0.54 (16:9) / 0.64 (9:16); original palette was 0.90 / 1.07. Lower number is mostly lower colour contrast, not less movement, but the metric is not corrected for it |
 | eastory-frontline-map | Eastory | RENDERED original palette only; repo's own demo says its front lines are simplified illustration, not sourced data |
 | rise-fall-map-essay | History Scope | RENDERED original palette only; about two thirds of it is cartoon scenes, only the last third is a map |
 | empire-rank-timeline | Cottereau | RENDERED original palette only |
