@@ -40,9 +40,10 @@ groups = []
 for si in range(len(S)):
     sw = [x for x in words if x[3] == si]
     groups += [sw[k:k+2] for k in range(0, len(sw), 2)]
-for g in groups:
+for gi, g in enumerate(groups):
+    gnext = groups[gi + 1][0][0] if gi + 1 < len(groups) else spec["duration_s"]
     for j, (ws, we, wt, _si) in enumerate(g):
-        end = g[j+1][0] if j + 1 < len(g) else we + 0.25
+        end = g[j+1][0] if j + 1 < len(g) else min(we + 0.25, gnext)
         txt = " ".join((r"{\c&H0066D9FF&}" + x[2] + r"{\c&H00FFFFFF&}") if m == j else x[2] for m, x in enumerate(g))
         ass.append(f"Dialogue: 0,{t(ws)},{t(end)},Cap,,0,0,0,,{txt}")
 assf = os.path.join(tmp, "caps.ass"); open(assf, "w", encoding="utf-8").write("\n".join(ass))
