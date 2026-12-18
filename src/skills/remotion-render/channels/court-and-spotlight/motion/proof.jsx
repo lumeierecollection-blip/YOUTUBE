@@ -17,8 +17,8 @@ const Source = ({ t, children, show = 0 }) => { const f = useCurrentFrame(); ret
 const Chip = ({ t, x, y, label, color, at = 0 }) => { const f = useCurrentFrame(), p = prog(f, at, at + 10, E.out); return <div style={abs(x, y, 380, 44, { opacity: p, transform: `translateX(${(1 - p) * -30}px)`, display: "flex", alignItems: "center", gap: 12, fontFamily: MONO, fontWeight: 700, fontSize: 20, letterSpacing: "0.12em", textTransform: "uppercase", color })}><span style={{ width: 14, height: 14, borderRadius: 7, background: color, boxShadow: `0 0 14px ${color}` }} />{label}</div>; };
 
 /** A real page of the opinion, blurred and dimmed, behind the foreground. Visible from the first frame. */
-function PageBack({ img, o = 0.3, rot = 5, x = -160, y = -120, p = 0.4 }) {
-  return <Layer p={p}><div style={abs(x, y, 1500, 1552, { transform: `rotate(${rot}deg)`, opacity: o, filter: "blur(5px)" })}><Img src={img.src} style={{ width: "100%", height: "100%", objectFit: "cover" }} /></div></Layer>;
+function PageBack({ img, o = 0.3, rot = 5, x = -160, y = -120, p = 0.4, clear = 0 }) {
+  return <Layer p={p}><div style={abs(x, y, 1500, 1552, { transform: `rotate(${rot}deg)`, opacity: o + (0.7 - o) * clear, filter: `blur(${5 * (1 - clear)}px)` })}><Img src={img.src} style={{ width: "100%", height: "100%", objectFit: "cover" }} /></div></Layer>;
 }
 
 /** Backdrop shared by the scenes: a slow-moving lamp, kept dark so the foreground carries the frame. */
@@ -81,13 +81,13 @@ function SceneC({ t, g0, cue, dur, d, images, photo }) {
   const f = useCurrentFrame(), T = (g) => g - g0, cs = cue.C, img = images[d.page];
   const held = T(cs.held), swE = T(cs.swapsEnd), sept = T(cs.september);
   const onDate = aim({ x: 420, y: 420 }, 1.3, W, H), onPage = aim({ x: 1380, y: 520 }, 1.22, W, H);
-  const cam = camAt(f, [[0, still(1.0)], [sept - 1, still(1.0)], [sept, onDate], [held - 1, onDate, E.soft], [held, onPage], [dur, aim({ x: 1350, y: 520 }, 1.28, W, H), E.soft]], W, H);
+  const cam = camAt(f, [[0, still(1.0)], [sept - 1, still(1.0)], [sept, onDate], [held - 1, onDate, E.soft], [held, onPage], [swE, aim({ x: 1350, y: 520 }, 1.25, W, H), E.soft], [swE + 1, still(1.05)], [dur, still(1.12), E.soft]], W, H);
   const push = kf(f, [[0, 1.0], [dur, 1.1, E.soft]]);
   const s = 900 / d.crop.w;
   return (<>
     <Stage cam={cam}>
       <Layer p={0.35}><div style={abs(-90, -50, W + 180, H + 100, { transform: `scale(${push})` })}><Img src={photo.src} style={{ width: "100%", height: "100%", objectFit: "cover" }} /></div></Layer>
-      <Layer p={0.35}><div style={abs(-90, -50, W + 180, H + 100, { background: `linear-gradient(90deg, ${t.bg}f2 0%, ${t.bg}c0 38%, ${t.bg}55 100%)` })} /></Layer>
+      <Layer p={0.35}><div style={abs(-90, -50, W + 180, H + 100, { opacity: mix(0.3, 1, prog(f, sept - 8, sept + 6, E.out)), background: `linear-gradient(90deg, ${t.bg}f2 0%, ${t.bg}c0 38%, ${t.bg}55 100%)` })} /></Layer>
       <Lamp t={t} x={0.15} y={0.9} o={0.3} />
       <Layer p={0.85}>
         <KineticWord text="25" x={96} y={150} w={460} size={360} start={sept - 6} stagger={4} color={t.ink} />
@@ -113,7 +113,7 @@ function SceneD({ t, g0, cue, dur, images }) {
   const y = mix(0, (r2 - r1) * cam.z, pan), c2 = { ...cam, y: cam.y + y };
   return (<>
     <Stage cam={c2}>
-      <PageBack img={images.p16} o={0.3} rot={3} x={-100} y={-60} p={0.45} />
+      <PageBack img={images.p16} o={0.3} rot={3} x={-100} y={-60} p={0.45} clear={1 - prog(f, T(cs.event) - 6, T(cs.event) + 6, E.out)} />
       <Lamp t={t} x={0.7} y={0.3} o={0.14} hue={t.mark} />
       <Layer p={0.5}><div style={abs(-200, -200, W + 400, H + 800, { backgroundImage: "radial-gradient(rgba(255,255,255,0.10) 2px, transparent 2px)", backgroundSize: "56px 56px" })} /></Layer>
       <Layer p={1}>
@@ -145,7 +145,7 @@ function SceneE({ t, g0, cue, dur, d, images }) {
   const cam = camAt(f, [[0, still(1.0)], [m0, still(1.04), E.soft], [m1 + 10, still(1.0), E.inOut], [third - 1, still(1.0)], [third, aim({ x: 1360, y: 330 }, 1.3, W, H)], [kal + 12, aim({ x: 1360, y: 330 }, 1.34, W, H), E.soft], [kal + 13, still(1.0)], [dur, still(1.03), E.soft]], W, H);
   return (<>
     <Stage cam={cam}>
-      <PageBack img={img} o={0.3} rot={-4} x={-120} y={-100} p={0.45} />
+      <PageBack img={img} o={0.3} rot={-4} x={-120} y={-100} p={0.45} clear={1 - prog(f, inj - 6, inj + 4, E.out)} />
       <Lamp t={t} x={0.5} y={0.5} o={0.16} hue={t.mark} />
       <Layer p={0.5}><div style={abs(-200, -200, W + 400, H + 400, { backgroundImage: "linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)", backgroundSize: "96px 100%" })} /></Layer>
       <Layer p={1}>

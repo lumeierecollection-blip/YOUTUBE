@@ -21,7 +21,7 @@ const SFX_LICENCE = {
 };
 
 /** events: [{ t_s, file, gain, why }]. Returns { file, manifest }. */
-export function mixSfx({ base, events, outDir, total, limit = 0.95 }) {
+export function mixSfx({ base, events, outDir, total, limit }) {
   for (const e of events) {
     if (!SFX_LICENCE[e.file]) throw new Error(`sound effect "${e.file}" has no recorded licence`);
     if (!existsSync(join(SFX_DIR, e.file))) throw new Error(`sound effect file missing: ${e.file}`);
@@ -31,7 +31,7 @@ export function mixSfx({ base, events, outDir, total, limit = 0.95 }) {
   const inputs = ["-i", base, ...events.flatMap((e) => ["-i", join(SFX_DIR, e.file)])];
   const parts = events.map((e, i) => `[${i + 1}:a]aresample=44100,aformat=channel_layouts=stereo,volume=${e.gain ?? 1},adelay=${Math.round(e.t_s * 1000)}|${Math.round(e.t_s * 1000)}[x${i}]`);
   const mixIn = ["[0:a]", ...events.map((_, i) => `[x${i}]`)].join("");
-  const graph = `${parts.join(";")};${mixIn}amix=inputs=${events.length + 1}:duration=first:normalize=0,alimiter=limit=${limit}[out]`;
+  const graph = `${parts.join(";")};${mixIn}amix=inputs=${events.length + 1}:duration=first:normalize=0,${limit == null ? "alimiter=limit=0.95" : `alimiter=limit=${limit}:level=false`}[out]`;
   const r = spawnSync("ffmpeg", ["-y", "-v", "error", ...inputs, "-filter_complex", graph, "-map", "[out]", "-t", total.toFixed(3), "-ar", "44100", "-b:a", "192k", out], { encoding: "utf8" });
   if (r.status !== 0) throw new Error(`sfx mix failed: ${String(r.stderr).split("\n").slice(-4).join(" ").slice(0, 400)}`);
   const manifest = { file: "voice-music-sfx.mp3", base: "voice-and-music.mp3", count: events.length, events: events.map((e) => ({ ...e, t_s: Number(e.t_s.toFixed(3)), ...SFX_LICENCE[e.file] })) };
