@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-18T12:03:18.172Z",
+  "rebuilt_at": "2026-12-18T12:16:01.689Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -156,21 +156,21 @@
     {
       "key": "rival-lines",
       "agent": "agent-rival-lines",
-      "stage": "failed",
-      "status": "failed",
-      "at": "2026-12-04T13:31:52.112Z",
-      "branch": "preview/rival-lines-netherlands-argentina--half",
-      "commit": "523e438b",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/47343667229#artifacts)",
-      "sheet": "[contact-sheet.jpg](rival-lines/run-47343667229-1/contact-sheet.jpg)",
-      "scenes": "[scene-s1.jpg](rival-lines/run-47343667229-1/scene-s1.jpg) [scene-s2.jpg](rival-lines/run-47343667229-1/scene-s2.jpg) [scene-s3.jpg](rival-lines/run-47343667229-1/scene-s3.jpg) [scene-s4.jpg](rival-lines/run-47343667229-1/scene-s4.jpg)",
+      "stage": "started",
+      "status": "running",
+      "at": "2026-12-18T12:15:11.323Z",
+      "branch": "preview/rival-lines-final-1218",
+      "commit": "ae8a06c3",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/50292897152#artifacts)",
+      "sheet": "",
+      "scenes": "",
       "voice": "",
       "script": "",
-      "plan": "[scene-plan.json](rival-lines/run-47343667229-1/scene-plan.json)",
-      "qa": "[qa-report.json](rival-lines/run-47343667229-1/qa-report.json)",
-      "blocker": "QA failed: resolution 540x960",
+      "plan": "",
+      "qa": "",
+      "blocker": "",
       "lastOk": "2026-12-04T11:49:08.375Z",
-      "run": "run-47343667229-1"
+      "run": "run-50292897152-1"
     }
   ]
 }
