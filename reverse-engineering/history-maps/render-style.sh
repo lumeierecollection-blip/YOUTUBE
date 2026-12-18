@@ -22,5 +22,16 @@ for a in 9:16; do
   { echo "freeze $s $a"; ffmpeg -nostdin -hide_banner -i "$m" -vf "freezedetect=n=0.003:d=0.5" -an -f null - 2>&1 | grep -E "freeze_(start|duration)"; } >> $O/measure.txt
   { echo "ydif $s $a"; ffmpeg -nostdin -hide_banner -i "$m" -vf "scale=96:-1,signalstats,metadata=print:key=lavfi.signalstats.YDIF:file=-" -an -f null - 2>/dev/null | grep YDIF | awk -F= '{s+=$2;n++} END{if(n)print s/n}'; } >> $O/measure.txt
   ffmpeg -nostdin -v error -i "$m" -af ebur128=peak=true -f null - 2>&1 | grep -E "I:|Peak" | tail -2 >> $O/measure.txt
+  NARR="$GITHUB_WORKSPACE/reverse-engineering/history-maps/narration/$s.json"
+  if [ -f "$NARR" ] && [ "$a" = "9:16" ]; then
+    pip install -q edge-tts numpy scipy 2>&1 | tail -1
+    f=$O/$s$OUTSUF-9x16-short.mp4
+    python3 "$GITHUB_WORKSPACE/reverse-engineering/history-maps/voice-captions.py" "$NARR" "$m" "$f" /tmp/ev 2>&1 | tee $O/voice.txt
+    if [ -f "$f" ]; then
+      node "$GITHUB_WORKSPACE/scripts/gate-audio.mjs" "$f" --json $O/audio-gate.json > $O/audio-gate.txt 2>&1; cat $O/audio-gate.txt | tail -12
+      ffmpeg -nostdin -v error -y -i "$f" -vf "fps=1/2,scale=270:-2,tile=6x2" -frames:v 1 "$O/$s$OUTSUF-9x16-short-sheet.jpg"
+      for t in 1.2 7 12 16.5 21.5; do ffmpeg -nostdin -v error -y -ss $t -i "$f" -frames:v 1 "$O/frame-$t.png"; done
+    fi
+  fi
 done
 ls -la $O

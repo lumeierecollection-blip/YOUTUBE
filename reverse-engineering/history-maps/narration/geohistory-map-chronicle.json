@@ -1,0 +1,21 @@
+{
+  "voice": "en-GB-RyanNeural",
+  "voice_source": "config/channel-registry.json hidden-past tts_voice",
+  "bgm": "docu_drone",
+  "duration_s": 24,
+  "sentences": [
+    { "start_s": 0.3,  "text": "In October 1989, seventy thousand people demonstrated in Leipzig.", "claim": "70,000 demonstrators, Leipzig, 9 October 1989", "source": "https://english.leipzig.de/services-and-administration/autumn-89/the-9th-october-1989" },
+    { "start_s": 5.1,  "text": "On the ninth of November, the Berlin Wall fell.", "claim": "fall of the Berlin Wall on 9 November 1989", "source": "https://en.wikipedia.org/wiki/German_reunification" },
+    { "start_s": 9.9,  "text": "In July 1990, the Deutsche Mark replaced the East German mark.", "claim": "monetary union in force 1 July 1990, Deutsche Mark replaced the East German mark", "source": "https://en.wikipedia.org/wiki/German_reunification" },
+    { "start_s": 14.7, "text": "The Two Plus Four Treaty, signed in September, restored German sovereignty.", "claim": "signed 12 September 1990; Germany regained its full sovereignty (Wikipedia dates the treaty's entry into force as 15 March 1991)", "source": "https://www.deutschland.de/en/topic/politics/germany-and-europe/the-path-to-unity" },
+    { "start_s": 19.5, "text": "On the third of October 1990, East Germany joined West Germany.", "claim": "GDR accession to the Federal Republic effective 3 October 1990", "source": "https://en.wikipedia.org/wiki/German_reunification" }
+  ],
+  "events": [
+    {"t":0.52,"sfx":"pop","gain":0.48}, {"t":0.92,"sfx":"pop","gain":0.48},
+    {"t":4.8,"sfx":"whoosh","gain":0.40}, {"t":6.7,"sfx":"stamp","gain":0.60},
+    {"t":10.23,"sfx":"chime","gain":0.45}, {"t":12.45,"sfx":"data_tick","gain":0.53},
+    {"t":14.4,"sfx":"whoosh","gain":0.43}, {"t":16.52,"sfx":"stamp","gain":0.55},
+    {"t":19.2,"sfx":"marker","gain":0.51}, {"t":21.45,"sfx":"chime","gain":0.54}
+  ],
+  "events_source": "copied from the events:[] list in explainer-video styles/geohistory-map-chronicle/demo/index.html"
+}
