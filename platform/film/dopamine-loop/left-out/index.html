@@ -31,6 +31,7 @@ const st = new ExplainerStage({
 st.meta.bgm = "minimal_pad";
 st.meta.narration = chapters.map((c) => c.text).join(" ");
 const g = st.ctx;
+let CLOCK = 0;
 const P = () => st.isPortrait;
 const ease = (t, a, b) => { const x = clamp((t - a) / (b - a)); return x * x * (3 - 2 * x); };
 const W = () => st.W;
@@ -67,7 +68,8 @@ function crescent(cx, cy, r, open) {
 function figure(x, base, s, o = {}) {
   const lean = (o.lean || 0) * s, tilt = o.tilt || 0;
   const hipY = base - 150 * s, neckY = base - 270 * s, shY = base - 250 * s;
-  const hx = x + lean, hy = base - 345 * s, hr = 68 * s;
+  const breathe = Math.sin(CLOCK * 2.1 + x * 0.01) * 3 * s;
+  const hx = x + lean, hy = base - 345 * s + breathe, hr = 68 * s;
   if (!o.bust) {
     limb(x - 24 * s, hipY, x - 32 * s, base, 26 * s); limb(x + 24 * s, hipY, x + 32 * s, base, 26 * s);
   }
@@ -85,7 +87,8 @@ function figure(x, base, s, o = {}) {
   }
   // heart (inside the chest, glow on top of the dark body)
   const hv = o.heart == null ? 0.7 : o.heart;
-  const hcx = x + lean * 0.3, hcy = shY + 62 * s, hrr = 22 * s * (0.8 + 0.3 * hv);
+  const pulse = 1 + 0.06 * Math.sin(CLOCK * 3.2);
+  const hcx = x + lean * 0.3, hcy = shY + 62 * s, hrr = 22 * s * (0.8 + 0.3 * hv) * pulse;
   drawRadialGlow(g, hcx, hcy, 110 * s * (0.4 + hv), PAL.heart, 0.5 * hv);
   heartPath(hcx, hcy, hrr); g.fillStyle = withAlpha(PAL.heart, 0.35 + 0.65 * hv); g.fill();
   if (o.heartHurt) { g.strokeStyle = PAL.ink; g.lineWidth = 3 * s; g.beginPath(); g.moveTo(hcx + 2 * s, hcy - hrr * 0.7); g.lineTo(hcx - 5 * s, hcy - 2 * s); g.lineTo(hcx + 5 * s, hcy + 5 * s); g.lineTo(hcx - 1 * s, hcy + hrr * 0.8); g.stroke(); }
@@ -94,8 +97,11 @@ function figure(x, base, s, o = {}) {
   g.beginPath(); g.arc(0, 0, hr, 0, TAU); g.fillStyle = PAL.ink; g.fill();
   g.lineWidth = 3.5; g.strokeStyle = withAlpha(PAL.rim, 0.85); g.beginPath(); g.arc(0, 0, hr, -2.5, -0.2); g.stroke();
   const dn = o.eyes == null ? 0 : o.eyes;
-  crescent(-hr * 0.34, hr * (0.02 + 0.12 * dn), hr * 0.2, dn < 0.5);
-  crescent(hr * 0.34, hr * (0.02 + 0.12 * dn), hr * 0.2, dn < 0.5);
+  const bl = (CLOCK + x * 0.003) % 3.4 < 0.14 ? 0.15 : 1;
+  g.save(); g.scale(1, bl);
+  crescent(-hr * 0.34, hr * (0.02 + 0.12 * dn) / bl, hr * 0.2, dn < 0.5);
+  crescent(hr * 0.34, hr * (0.02 + 0.12 * dn) / bl, hr * 0.2, dn < 0.5);
+  g.restore();
   g.restore();
   return { hx, hy, hr };
 }
@@ -112,9 +118,11 @@ function scribble(cx, cy, r, amt, prog, seed, col = PAL.dim) {
 function dots(x, y, t, col, a = 1) {
   for (let i = 0; i < 3; i++) { const k = 0.5 + 0.5 * Math.sin(t * 5 - i * 0.9); g.beginPath(); g.arc(x + i * 22, y - k * 5, 6, 0, TAU); g.fillStyle = withAlpha(col, a * (0.35 + 0.65 * k)); g.fill(); }
 }
+const dust = Array.from({ length: 46 }, (_, i) => { const r = createRng('dust' + i); return { x: r(), y: r(), z: 0.3 + r() * 0.7, p: r() * TAU }; });
 function room(warm, t) {
   const cx = W() / 2;
   drawRadialGlow(g, cx, st.H * 0.52, 900, warm > 0.01 ? PAL.warm : PAL.cool, 0.10 + 0.10 * warm);
+  for (const d of dust) { const px = (d.x * W() + Math.sin(CLOCK * 0.35 + d.p) * 30 * d.z) % W(), py = ((d.y * st.H - CLOCK * 14 * d.z) % st.H + st.H) % st.H; g.beginPath(); g.arc(px, py, 1.6 * d.z + 0.6, 0, TAU); g.fillStyle = withAlpha(PAL.text, 0.10 + 0.12 * d.z); g.fill(); }
   // floor line
   const fy = 1150;
   const gr = g.createLinearGradient(0, fy, 0, fy + 220); gr.addColorStop(0, withAlpha("#ffffff", 0.05)); gr.addColorStop(1, withAlpha("#ffffff", 0));
@@ -122,28 +130,28 @@ function room(warm, t) {
   g.strokeStyle = withAlpha(PAL.rim, 0.18); g.lineWidth = 1.5; g.beginPath(); g.moveTo(80, fy); g.lineTo(W() - 80, fy); g.stroke();
 }
 
-const FLOOR = 1150;
+const FLOOR = 1250;
 const shots = [
   // 0 left out: figure apart, two others talking, hand lifts then lowers, scribble grows
   (s, f) => {
     room(0, s);
     text("BEING LEFT OUT", W() / 2, st.safe.top + 40, 30, { letterSpacing: 5, alpha: ease(s, 0.2, 1) });
     const tl = ease(s, 1.1, 2.1) * (1 - ease(s, 3.0, 4.0));
-    figure(300, FLOOR, 1.0, { lean: -10 * ease(s, 2.8, 4.2), tilt: -0.08 * ease(s, 2.8, 4.2), eyes: ease(s, 2.8, 4.0), heart: 0.75 - 0.5 * ease(s, 2.6, 4.2), heartHurt: ease(s, 3.2, 3.6) > 0.5, armR: { a: lerp(0.12, 2.5, tl), ext: 1 } });
+    figure(270, FLOOR, 1.5, { lean: -10 * ease(s, 2.8, 4.2), tilt: -0.08 * ease(s, 2.8, 4.2), eyes: ease(s, 2.8, 4.0), heart: 0.75 - 0.5 * ease(s, 2.6, 4.2), heartHurt: ease(s, 3.2, 3.6) > 0.5, armR: { a: lerp(0.12, 2.5, tl), ext: 1 } });
     const talk = Math.floor(s * 2.2) % 2;
-    figure(720, FLOOR, 0.9, { lean: 14, tilt: 0.05, heart: 0.7, armR: { a: 0.6 + 0.2 * talk, ext: 0.8 } });
-    figure(880, FLOOR, 0.9, { lean: -14, tilt: -0.05, heart: 0.7, armL: { a: 0.5 + 0.2 * (1 - talk), ext: 0.8 } });
-    dots(745, FLOOR - 450, s, PAL.dim, 0.9 * (talk ? 1 : 0.4)); dots(800, FLOOR - 500, s + 0.6, PAL.dim, 0.9 * (talk ? 0.4 : 1));
-    scribble(300, FLOOR - 560, 70, 1, ease(s, 2.4, 4.6), 3);
+    figure(700, FLOOR, 1.35, { lean: 20, tilt: 0.05, heart: 0.7, armR: { a: 0.6 + 0.2 * talk, ext: 0.8 } });
+    figure(900, FLOOR, 1.35, { lean: -20, tilt: -0.05, heart: 0.7, armL: { a: 0.5 + 0.2 * (1 - talk), ext: 0.8 } });
+    dots(735, FLOOR - 600, s, PAL.dim, 0.9 * (talk ? 1 : 0.4)); dots(840, FLOOR - 650, s + 0.6, PAL.dim, 0.9 * (talk ? 0.4 : 1));
+    scribble(270, FLOOR - 800, 100, 1, ease(s, 2.4, 4.6), 3);
     foot("Eisenberger, Lieberman & Williams, Science, 2003", s, 0.5, 5);
   },
   // 1 quiet chat: close bust looking at a phone, bubbles stop, screen goes still
   (s, f) => {
     room(0, s);
-    const cx = W() / 2 - 60, cy = FLOOR + 150;
-    figure(cx, cy, 1.5, { bust: true, lean: 30 * ease(s, 0, 1.2), tilt: 0.06, eyes: ease(s, 0.5, 1.5), heart: 0.6 - 0.25 * ease(s, 2.5, 4), armR: { a: -0.9, ext: 0.7 } });
+    const cx = 380, cy = FLOOR + 250;
+    figure(cx, cy, 2.0, { bust: true, lean: 22 * ease(s, 0, 1.2), tilt: 0.06, eyes: ease(s, 0.5, 1.5), heart: 0.6 - 0.25 * ease(s, 2.5, 4), armR: { a: 1.3, ext: 1.0 } });
     // phone
-    const px = cx + 250, py = 700, pw = 270, ph = 470;
+    const px = cx + 345, py = 880, pw = 300, ph = 520;
     g.save(); g.translate(px, py); g.rotate(-0.08);
     drawRadialGlow(g, 0, 0, 420, PAL.cool, 0.16 * (1 - 0.7 * ease(s, 3.4, 4.6)));
     g.beginPath(); g.roundRect(-pw / 2, -ph / 2, pw, ph, 34); g.fillStyle = "#0E1114"; g.fill(); g.lineWidth = 3; g.strokeStyle = withAlpha(PAL.rim, 0.8); g.stroke();
@@ -161,7 +169,7 @@ const shots = [
   // 2 the game: screen with passing avatars, viewer silhouette, distress bar rising
   (s, f) => {
     room(0, s);
-    const sx = 150, sy = st.safe.top + 120, sw = W() - 300, sh = 430;
+    const sx = 130, sy = st.safe.top + 100, sw = W() - 260, sh = 500;
     g.beginPath(); g.roundRect(sx, sy, sw, sh, 20); g.fillStyle = "#0D1014"; g.fill(); g.lineWidth = 3; g.strokeStyle = withAlpha(PAL.rim, 0.8); g.stroke();
     const A = [sx + 120, sy + sh * 0.55], B = [sx + sw - 120, sy + sh * 0.55], C = [sx + sw / 2, sy + sh - 70];
     const av = (p, col, a = 1) => { g.beginPath(); g.arc(p[0], p[1], 38, 0, TAU); g.fillStyle = PAL.ink; g.fill(); g.lineWidth = 3; g.strokeStyle = withAlpha(col, a); g.stroke(); };
@@ -173,32 +181,32 @@ const shots = [
     g.beginPath(); g.arc(bx, by, 14, 0, TAU); g.fillStyle = PAL.heartSoft; g.fill();
     text("you", C[0], C[1] + 62, 20, { color: PAL.dim, alpha: ease(s, 0.5, 1.2) });
     // viewer
-    figure(W() / 2, FLOOR + 190, 1.25, { bust: true, lean: 0, eyes: 0.2, heart: 0.5, tilt: 0 });
+    figure(W() / 2, 1500, 1.25, { bust: true, lean: 0, eyes: 0.2, heart: 0.5, tilt: 0 });
     // distress bar
     const bx0 = 200, by0 = sy + sh + 60, bw = W() - 400, val = ease(s, 1.2, 5.2);
     g.fillStyle = withAlpha(PAL.rim, 0.18); g.beginPath(); g.roundRect(bx0, by0, bw, 16, 8); g.fill();
     g.fillStyle = PAL.heart; g.beginPath(); g.roundRect(bx0, by0, Math.max(16, bw * (0.08 + 0.8 * val)), 16, 8); g.fill();
     text("SELF-REPORTED DISTRESS", bx0, by0 - 24, 20, { align: "left", color: PAL.dim, letterSpacing: 2, maxWidth: bw });
-    tag("OBSERVED  anterior cingulate more active when excluded; tracked distress", W() / 2, by0 + 68, PAL.cool, 20, ease(s, 2.6, 3.4));
-    tag("one virtual ball game, 2003: correlation, not proof", W() / 2, by0 + 118, PAL.dim, 19, ease(s, 3.6, 4.4));
+    tag("OBSERVED  anterior cingulate more active when excluded; tracked distress", W() / 2, by0 + 58, PAL.cool, 20, ease(s, 2.6, 3.4));
+    tag("one virtual ball game, 2003: correlation, not proof", W() / 2, by0 + 104, PAL.dim, 19, ease(s, 3.6, 4.4));
     foot("Eisenberger, Lieberman & Williams, Science, 2003 (PubMed 14551436)", s, 0.3, 6);
   },
   // 3 second region: big head, scribble loosens, soft ring forms
   (s, f) => {
     room(0, s);
-    const cx = W() / 2, cy = 700;
+    const cx = W() / 2, cy = 740;
     drawRadialGlow(g, cx, cy, 520, PAL.cool, 0.10 * ease(s, 1.5, 3));
-    g.beginPath(); g.arc(cx, cy, 190, 0, TAU); g.fillStyle = PAL.ink; g.fill();
-    g.lineWidth = 6; g.strokeStyle = withAlpha(PAL.rim, 0.85); g.beginPath(); g.arc(cx, cy, 190, -2.5, -0.2); g.stroke();
+    g.beginPath(); g.arc(cx, cy, 230, 0, TAU); g.fillStyle = PAL.ink; g.fill();
+    g.lineWidth = 6; g.strokeStyle = withAlpha(PAL.rim, 0.85); g.beginPath(); g.arc(cx, cy, 230, -2.5, -0.2); g.stroke();
     const dn = 0.6 * (1 - ease(s, 2, 3.5)) + 0.0;
-    crescent(cx - 66, cy + 20 + 20 * dn, 40, dn < 0.5); crescent(cx + 66, cy + 20 + 20 * dn, 40, dn < 0.5);
+    crescent(cx - 80, cy + 24 + 24 * dn, 48, dn < 0.5); crescent(cx + 80, cy + 24 + 24 * dn, 48, dn < 0.5);
     const loose = ease(s, 0.6, 3.2);
-    scribble(cx, cy - 20, 280, 1 - loose, 1, 11, withAlpha(PAL.dim, 1 - 0.7 * loose));
+    scribble(cx, cy - 20, 330, 1 - loose, 1, 11, withAlpha(PAL.dim, 1 - 0.7 * loose));
     // ring forms around the head
     const rp = ease(s, 1.8, 3.8);
-    if (rp > 0.01) { g.save(); g.strokeStyle = withAlpha(PAL.heartSoft, 0.75 * rp); g.lineWidth = 5; g.shadowColor = PAL.heartSoft; g.shadowBlur = 24 * rp; g.beginPath(); g.arc(cx, cy, 250, -Math.PI / 2, -Math.PI / 2 + TAU * rp); g.stroke(); g.restore(); }
-    tag("OBSERVED  right ventral prefrontal cortex active; tracked LESS distress", W() / 2, cy + 330, PAL.heartSoft, 20, ease(s, 1.6, 2.4));
-    tag("a correlation in one study; the abstract does not say it causes relief", W() / 2, cy + 382, PAL.dim, 19, ease(s, 2.6, 3.4));
+    if (rp > 0.01) { g.save(); g.strokeStyle = withAlpha(PAL.heartSoft, 0.75 * rp); g.lineWidth = 5; g.shadowColor = PAL.heartSoft; g.shadowBlur = 24 * rp; g.beginPath(); g.arc(cx, cy, 300, -Math.PI / 2, -Math.PI / 2 + TAU * rp); g.stroke(); g.restore(); }
+    tag("OBSERVED  right ventral prefrontal cortex active; tracked LESS distress", W() / 2, cy + 370, PAL.heartSoft, 20, ease(s, 1.6, 2.4));
+    tag("a correlation in one study; the abstract does not say it causes relief", W() / 2, cy + 420, PAL.dim, 19, ease(s, 2.6, 3.4));
     foot("Eisenberger, Lieberman & Williams, Science, 2003 (PubMed 14551436)", s, 0.2, 4.5);
   },
   // 4 comfort: second figure sits beside, hand on shoulder, room warms, heart mends
@@ -206,13 +214,13 @@ const shots = [
     const warm = ease(s, 0.8, 3.2);
     room(warm, s);
     const slide = 1 - ease(s, 0, 1.6);
-    const x1 = 430, x2 = lerp(1250, 640, 1 - slide);
-    figure(x1, FLOOR, 1.05, { lean: 10 * warm, tilt: 0.05 * warm, eyes: 0.4 * (1 - warm), heart: 0.3 + 0.7 * ease(s, 1.6, 3.6) });
-    figure(x2, FLOOR, 1.05, { lean: -18 * (1 - slide), tilt: -0.05, heart: 0.8, armL: { a: lerp(0.12, 1.55, ease(s, 1.4, 2.4)), ext: 1 }, armR: { a: 0.12, ext: 1 } });
+    const K = 1.6, x1 = 360, x2 = lerp(1300, 640, 1 - slide);
+    figure(x1, FLOOR, K, { lean: 10 * warm, tilt: 0.05 * warm, eyes: 0.4 * (1 - warm), heart: 0.3 + 0.7 * ease(s, 1.6, 3.6) });
+    figure(x2, FLOOR, K, { lean: -18 * (1 - slide), tilt: -0.05, heart: 0.8, armL: { a: lerp(0.12, 1.55, ease(s, 1.4, 2.4)), ext: 1 }, armR: { a: 0.12, ext: 1 } });
     // hand-on-shoulder arm drawn over ours
     if (s > 1.4) {
       const k = ease(s, 1.4, 2.4);
-      limb(x2 - 44 * 1.05, FLOOR - 250 * 1.05 + 8, lerp(x2 - 44, x1 + 40, k), lerp(FLOOR - 242, FLOOR - 258 * 1.05, k), 21);
+      limb(x2 - 44 * K, FLOOR - 250 * K + 8 * K, lerp(x2 - 44 * K, x1 + 40 * K, k), lerp(FLOOR - 242 * K, FLOOR - 255 * K, k), 21 * K);
     }
     text("EDITORIAL, NOT A RESEARCH FINDING", W() / 2, st.safe.top + 40, 20, { color: PAL.dim, letterSpacing: 3, alpha: ease(s, 0.4, 1) });
     text("If you are struggling, talk to someone you trust or a qualified professional.", W() / 2, st.safe.bottom - 40, 21, { color: PAL.dim, alpha: ease(s, 3, 3.8), maxWidth: st.safe.w });
@@ -222,8 +230,11 @@ const shots = [
 st.start((t) => {
   const id = chapters.findIndex((ch, i) => t < ch.end || i === chapters.length - 1);
   const ch = chapters[id], s = t - ch.start, f = clamp(s / (ch.end - ch.start));
+  CLOCK = t;
   g.fillStyle = PAL.bg; g.fillRect(0, 0, st.W, st.H);
+  g.save(); const z = 1 + 0.018 * s; g.translate(st.W / 2, st.H * 0.45); g.scale(z, z); g.translate(-st.W / 2, -st.H * 0.45);
   shots[id](s, f);
+  g.restore();
   drawVignette(g, st.W, st.H, 0.5);
 });
 </script>
