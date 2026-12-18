@@ -41,7 +41,7 @@ function text(s, x, y, size, o = {}) {
 }
 function foot(s, t, a, b) {
   const al = smoothstep(a + 0.3, a + 0.8, t) * (1 - smoothstep(b - 0.4, b, t));
-  text(s, W() / 2, st.safe.bottom - 40, 22, { color: PAL.dim, alpha: al, letterSpacing: 0.4, family: MONO, size: 20 });
+  text(s, W() / 2, st.safe.bottom - 40, 22, { color: PAL.dim, alpha: al, letterSpacing: 0.4, family: MONO, size: 26 });
 }
 
 // Wrap a body with [[highlight]] marks into lines of word objects.
@@ -79,12 +79,12 @@ function doc(cx, top, w, o) {
   st.drawText(o.head, cx - w / 2 + padX, y0 + padT, { size: 20, weight: 600, family: MONO, color: o.edgeColor && o.edge === "dashed" ? PAL.amber : PAL.dim, align: "left", baseline: "middle", letterSpacing: 1.2, maxWidth: w - padX * 2 });
   let ly = y0 + padT + 46;
   lines.forEach((ln) => {
-    ln.forEach((wd) => { if (wd.hl) drawHighlighter(g, cx - w / 2 + padX + wd.x - 4, ly + lh * 0.06, wd.ww + 8, lh * 0.76, o.hp == null ? 1 : o.hp, PAL.highlight, 0.7); });
+    for (let k = 0; k < ln.length; k++) { if (!ln[k].hl) continue; let e = k; while (e + 1 < ln.length && ln[e + 1].hl) e++; drawHighlighter(g, cx - w / 2 + padX + ln[k].x - 4, ly + lh * 0.06, ln[e].x + ln[e].ww - ln[k].x + 8, lh * 0.76, o.hp == null ? 1 : o.hp, PAL.highlight, 0.7); k = e; }
     st.drawText(ln.map((x) => x.w).join(" "), cx - w / 2 + padX, ly + lh * 0.45, { size, weight: 400, family: SERIF, color: PAL.ink, align: "left", baseline: "middle", maxWidth: w - padX * 2 });
     ly += lh;
   });
   g.restore();
-  return { x: cx - w / 2, y: y0, w, h };
+  return { x: cx - w / 2, y: top, w, h };
 }
 function stamp(label, x, y, p, color, size = 40, angle = -0.14) { if (p > 0) drawStamp(g, st, x, y, label, p, { color, size, angle }); }
 const dust = Array.from({ length: 34 }, (_, i) => { const r = createRng("cd" + i); return { x: r(), y: r(), z: 0.3 + r() * 0.7, p: r() * TAU }; });
@@ -99,14 +99,14 @@ const shots = [
   (s) => {
     text("WESLEY SNIPES", W() / 2, st.safe.top + 70, 84, { family: SERIF, weight: 700, letterSpacing: 5, alpha: ease(s, 0.1, 0.9) });
     text("SENTENCED  ·  APRIL 2008", W() / 2, st.safe.top + 150, 26, { family: MONO, color: PAL.dim, letterSpacing: 4, alpha: ease(s, 0.5, 1.2) });
-    doc(W() / 2, 470, 900, { head: "EXCERPT  ·  US DEPT OF JUSTICE RELEASE, REPUBLISHED BY BLAST MAGAZINE  ·  25 APR 2008", body: "U.S. District Judge Wm. Terrell Hodges sentenced Wesley Trent Snipes to [[three years imprisonment]] Thursday for charges of [[failing to file income tax returns.]]", size: 40, p: ease(s, 0.6, 1.6), hp: ease(s, 1.8, 3.4), rot: -0.012 });
-    stamp("CONFIRMED", W() - 270, 1000, ease(s, 3.4, 3.9), PAL.green, 44);
+    doc(W() / 2, 420, 980, { head: "EXCERPT · US DEPT OF JUSTICE RELEASE, REPUBLISHED BY BLAST MAGAZINE", body: "U.S. District Judge Wm. Terrell Hodges sentenced Wesley Trent Snipes to [[three years imprisonment]] Thursday for charges of [[failing to file income tax returns.]]", size: 52, p: ease(s, 0.3, 1.0), hp: ease(s, 1.8, 3.4), rot: -0.012 });
+    stamp("CONFIRMED", W() - 300, 1140, ease(s, 3.4, 3.9), PAL.green, 56);
     foot("Source: US Department of Justice release, republished (blastmagazine.com)", s, 0.5, 5);
   },
   // 1: timeline, verdict
   (s) => {
     text("THE CASE, IN ORDER", W() / 2, st.safe.top + 40, 26, { family: MONO, color: PAL.dim, letterSpacing: 5, alpha: ease(s, 0, 0.6) });
-    const lx = 190, y1 = 400, y2 = 840, lp = ease(s, 0.2, 2.2);
+    const lx = 170, y1 = 380, y2 = 800, lp = ease(s, 0.1, 1.8);
     g.strokeStyle = withAlpha(PAL.paper, 0.5); g.lineWidth = 4; g.beginPath(); g.moveTo(lx, y1); g.lineTo(lx, lerp(y1, y2, lp)); g.stroke();
     const node = (y, p, date, label, sub, col) => {
       if (p <= 0) return; g.globalAlpha = p;
@@ -116,26 +116,26 @@ const shots = [
       text(sub, lx + 60, y + 56, 28, { align: "left", color: PAL.dim, maxWidth: 740 });
       g.globalAlpha = 1;
     };
-    node(y1, ease(s, 0.6, 1.2), "1 FEBRUARY 2008", "JURY VERDICT: GUILTY", "failure-to-file charges", PAL.red);
-    node(y2, ease(s, 2.4, 3.0), "APRIL 2008", "SENTENCED: THREE YEARS", "US District Judge Wm. Terrell Hodges", PAL.paper);
-    stamp("CONVICTED", W() - 250, 560, ease(s, 1.4, 1.9), PAL.red, 40);
-    doc(W() / 2, 1000, 900, { head: "EXCERPT  ·  US DEPT OF JUSTICE RELEASE, REPUBLISHED", body: "Snipes was [[found guilty by a jury]] on February 1.", size: 38, p: ease(s, 2.8, 3.6), hp: ease(s, 3.6, 4.3), rot: 0.01 });
+    node(y1, ease(s, 0.2, 0.7), "1 FEBRUARY 2008", "JURY VERDICT: GUILTY", "failure-to-file charges", PAL.red);
+    node(y2, ease(s, 2.0, 2.6), "APRIL 2008", "SENTENCED: THREE YEARS", "US District Judge Wm. Terrell Hodges", PAL.paper);
+    stamp("CONVICTED", W() - 250, 540, ease(s, 1.0, 1.5), PAL.red, 52);
+    doc(W() / 2, 960, 980, { head: "EXCERPT · US DEPT OF JUSTICE RELEASE, REPUBLISHED", body: "Snipes was [[found guilty by a jury]] on February 1.", size: 52, p: ease(s, 2.4, 3.1), hp: ease(s, 3.1, 4.0), rot: 0.01 });
     foot("Year taken from the release date, 25 Apr 2008", s, 0.5, 4.5);
   },
   // 2: acquittal, five charges
   (s) => {
-    doc(W() / 2, st.safe.top + 20, 900, { head: "EXCERPT  ·  CBS NEWS  ·  25 APR 2008", body: "Snipes was acquitted in February of [[five additional charges,]] including [[felony tax fraud]] and [[conspiracy.]]", size: 38, p: ease(s, 0.1, 0.9), hp: ease(s, 1.0, 2.6), rot: -0.008 });
+    const dr = doc(W() / 2, st.safe.top + 10, 980, { head: "EXCERPT · CBS NEWS · 25 APR 2008", body: "Snipes was acquitted in February of [[five additional charges,]] including [[felony tax fraud]] and [[conspiracy.]]", size: 48, p: ease(s, 0.05, 0.6), hp: ease(s, 0.8, 2.2), rot: -0.008 });
     const labels = ["FELONY TAX FRAUD", "CONSPIRACY", "OTHER CHARGE", "OTHER CHARGE", "OTHER CHARGE"];
     const subs = ["named in the report", "named in the report", "not itemised in this source", "not itemised in this source", "not itemised in this source"];
     labels.forEach((lb, i) => {
-      const y = 720 + i * 120, p = ease(s, 1.4 + i * 0.35, 2.0 + i * 0.35), ap = ease(s, 2.3 + i * 0.35, 2.8 + i * 0.35);
+      const y = dr.y + dr.h + 50 + i * 128, p = ease(s, 1.0 + i * 0.3, 1.5 + i * 0.3), ap = ease(s, 1.9 + i * 0.3, 2.4 + i * 0.3);
       g.save(); g.globalAlpha = p; g.translate((1 - p) * 60, 0);
-      g.fillStyle = withAlpha(PAL.paper, 0.1); g.beginPath(); g.roundRect(140, y, 800, 98, 8); g.fill();
-      g.fillStyle = PAL.green; g.fillRect(140, y, 8, 98);
-      text(lb, 176, y + 36, 32, { align: "left", family: SANS, weight: 700, letterSpacing: 2, maxWidth: 520 });
-      text(subs[i], 176, y + 72, 22, { align: "left", color: PAL.dim, maxWidth: 520 });
+      g.fillStyle = withAlpha(PAL.paper, 0.1); g.beginPath(); g.roundRect(100, y, 880, 108, 8); g.fill();
+      g.fillStyle = PAL.green; g.fillRect(100, y, 8, 108);
+      text(lb, 140, y + 40, 38, { align: "left", family: SANS, weight: 700, letterSpacing: 2, maxWidth: 520 });
+      text(subs[i], 140, y + 80, 25, { align: "left", color: PAL.dim, maxWidth: 520 });
       g.restore();
-      if (ap > 0) { g.save(); g.globalAlpha = ap; text("ACQUITTED", 900, y + 49, 28, { align: "right", family: MONO, weight: 700, color: "#7FC79A", letterSpacing: 2, maxWidth: 260 }); g.restore(); }
+      if (ap > 0) { g.save(); g.globalAlpha = ap; text("ACQUITTED", 950, y + 54, 32, { align: "right", family: MONO, weight: 700, color: "#7FC79A", letterSpacing: 2, maxWidth: 260 }); g.restore(); }
     });
     foot("Source: CBS News, 25 Apr 2008", s, 0.4, 5);
   },
@@ -143,29 +143,29 @@ const shots = [
   (s) => {
     text("ALLEGED, NOT FOUND BY THE JURY", W() / 2, st.safe.top + 40, 28, { family: MONO, color: PAL.amber, letterSpacing: 4, weight: 700, alpha: ease(s, 0, 0.7) });
     const big = (v, sub, y, p) => { g.save(); g.globalAlpha = p; text(v, W() / 2, y, 112, { family: SERIF, weight: 700, color: "#F0C060", letterSpacing: 1 }); text(sub, W() / 2, y + 78, 30, { color: PAL.dim, letterSpacing: 2, family: MONO, size: 26 }); g.restore(); };
-    big("AT LEAST $13.8M", "EARNED IN THE YEARS IN QUESTION", 430, ease(s, 0.6, 1.4));
-    big("$2.7M", "BACK TAXES OWED, AS ALLEGED", 700, ease(s, 2.2, 3.0));
-    doc(W() / 2, 880, 900, { head: "EXCERPT  ·  CBS NEWS  ·  25 APR 2008", body: "The government [[alleged]] Snipes made [[at least $13.8 million]] for the years in question and owed [[$2.7 million in back taxes.]]", size: 34, p: ease(s, 3.2, 4.0), hp: ease(s, 4.0, 5.0), rot: 0.01, edge: "dashed", edgeColor: PAL.amber });
-    stamp("ALLEGATION", 780, 830, ease(s, 4.2, 4.7), PAL.amber, 40, 0.12);
+    big("AT LEAST $13.8M", "EARNED IN THE YEARS IN QUESTION", 400, ease(s, 0.15, 0.8));
+    big("$2.7M", "BACK TAXES OWED, AS ALLEGED", 680, ease(s, 1.8, 2.5));
+    doc(W() / 2, 860, 980, { head: "EXCERPT  ·  CBS NEWS  ·  25 APR 2008", body: "The government [[alleged]] Snipes made [[at least $13.8 million]] for the years in question and owed [[$2.7 million in back taxes.]]", size: 42, p: ease(s, 2.8, 3.5), hp: ease(s, 3.5, 4.6), rot: 0.01, edge: "dashed", edgeColor: PAL.amber });
+    stamp("ALLEGATION", 760, 830, ease(s, 4.2, 4.7), PAL.amber, 48, 0.12);
     foot("Source: CBS News, 25 Apr 2008. An allegation, not a finding.", s, 0.5, 5.5);
   },
   // 4: sought vs ordered
   (s) => {
-    doc(W() / 2, st.safe.top + 10, 900, { head: "REPORTED  ·  CBS NEWS  ·  25 APR 2008", body: "...prosecutors who sought to make an example of the action star by [[aggressively pursuing the maximum penalty.]]", size: 36, p: ease(s, 0.1, 0.9), hp: ease(s, 1.0, 2.4), rot: -0.01, edgeColor: PAL.amber });
+    const dr4 = doc(W() / 2, st.safe.top + 10, 980, { head: "REPORTED  ·  CBS NEWS  ·  25 APR 2008", body: "...prosecutors who sought to make an example of the action star by [[aggressively pursuing the maximum penalty.]]", size: 46, p: ease(s, 0.05, 0.6), hp: ease(s, 0.8, 2.0), rot: -0.01, edgeColor: PAL.amber });
     // the court order
-    const y = 780, p = ease(s, 2.0, 2.8);
+    const y = dr4.y + dr4.h + 70, p = ease(s, 1.8, 2.4);
     g.save(); g.globalAlpha = p;
-    g.fillStyle = withAlpha(PAL.paper, 0.1); g.beginPath(); g.roundRect(90, y, 900, 330, 8); g.fill(); g.fillStyle = PAL.green; g.fillRect(90, y, 10, 330);
-    text("COURT ORDERED", 140, y + 48, 24, { align: "left", family: MONO, color: PAL.dim, letterSpacing: 4 });
-    text("THREE YEARS", 140, y + 126, 100, { align: "left", family: SERIF, weight: 700, maxWidth: 800 });
+    g.fillStyle = withAlpha(PAL.paper, 0.1); g.beginPath(); g.roundRect(50, y, 980, 400, 8); g.fill(); g.fillStyle = PAL.green; g.fillRect(50, y, 10, 400);
+    text("COURT ORDERED", 100, y + 52, 28, { align: "left", family: MONO, color: PAL.dim, letterSpacing: 4 });
+    text("THREE YEARS", 100, y + 150, 124, { align: "left", family: SERIF, weight: 700, maxWidth: 800 });
     for (let i = 0; i < 3; i++) {
       const bp = ease(s, 3.0 + i * 0.5, 3.5 + i * 0.5);
-      g.fillStyle = withAlpha(PAL.paper, 0.12); g.fillRect(140 + i * 270, y + 220, 250, 26);
-      g.fillStyle = PAL.paper; g.fillRect(140 + i * 270, y + 220, 250 * bp, 26);
-      text("YEAR " + (i + 1), 140 + i * 270, y + 275, 22, { align: "left", family: MONO, color: PAL.dim, maxWidth: 240 });
+      g.fillStyle = withAlpha(PAL.paper, 0.12); g.fillRect(100 + i * 300, y + 250, 280, 30);
+      g.fillStyle = PAL.paper; g.fillRect(100 + i * 300, y + 250, 280 * bp, 30);
+      text("YEAR " + (i + 1), 100 + i * 300, y + 320, 26, { align: "left", family: MONO, color: PAL.dim, maxWidth: 240 });
     }
     g.restore();
-    stamp("CONFIRMED", 810, y + 100, ease(s, 4.0, 4.5), PAL.green, 40);
+    stamp("CONFIRMED", 800, y + 60, ease(s, 3.9, 4.4), PAL.green, 46);
     foot("Sentence: US Department of Justice release. Sought: CBS News.", s, 0.5, 5.5);
   },
 ];
