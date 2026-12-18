@@ -1,7 +1,7 @@
 // Gate D proof of capability: one researched topic (the Sixth Circuit's Kalshi opinion) told as five motion scenes, each built from a different mechanism.
 // Every motion is tied to a narration word through `cue` (global frames, computed from the measured voice by the spec). Colours arrive in `c`; text comes from the spec's claims.
 import React from "react";
-import { AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { FONT_FACES } from "../../../fonts-loader.js";
 import { E, Layer, Stage, Trans, aim, camAt, kf, mix, prog } from "./kit.jsx";
 import { COND, DrawPath, Grain, KineticWord, MONO, MorphBox, Node, PageCard, Ripple, SANS, Slam } from "./parts.jsx";
@@ -13,6 +13,15 @@ const CENTRE = { x: 0, y: 0, z: 1 };
 const still = (z = 1) => ({ x: 0, y: 0, z });
 
 const Mono = ({ x, y, w = 900, size = 22, color, children, style }) => <div style={abs(x, y, w, size * 1.5, { fontFamily: MONO, fontWeight: 700, fontSize: size, letterSpacing: "0.12em", textTransform: "uppercase", color, ...style })}>{children}</div>;
+const CLIPS = "lf2/court-and-spotlight/tlc/clips/";
+// A real clip from a named outlet, muted, sitting in the shared world as a parallax layer; the credit names what the clip is and who made it.
+function Footage({ t, file, credit, o = 0.5, p = 0.3, creditAt = 10 }) {
+  const f = useCurrentFrame();
+  return (<>
+    <Layer p={p}><div style={abs(-90, -50, W + 180, H + 100, { opacity: o * prog(f, 0, 6, E.out), overflow: "hidden" })}><OffthreadVideo src={staticFile(CLIPS + file)} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} /></div></Layer>
+    <Mono x={96} y={972} w={1700} size={20} color={t.dim} style={{ opacity: prog(f, creditAt, creditAt + 12, E.out) }}>Footage: {credit}</Mono>
+  </>);
+}
 const Source = ({ t, children, show = 0 }) => { const f = useCurrentFrame(); return <Mono x={96} y={1018} w={1600} size={24} color={t.dim} style={{ opacity: prog(f, show, show + 12, E.out) }}>Source: {children}</Mono>; };
 const Chip = ({ t, x, y, label, color, at = 0 }) => { const f = useCurrentFrame(), p = prog(f, at, at + 10, E.out); return <div style={abs(x, y, 380, 44, { opacity: p, transform: `translateX(${(1 - p) * -30}px)`, display: "flex", alignItems: "center", gap: 12, fontFamily: MONO, fontWeight: 700, fontSize: 20, letterSpacing: "0.12em", textTransform: "uppercase", color })}><span style={{ width: 14, height: 14, borderRadius: 7, background: color, boxShadow: `0 0 14px ${color}` }} />{label}</div>; };
 
@@ -34,7 +43,8 @@ function SceneA({ t, g0, cue, dur, d, images }) {
   const lit = prog(f, sw - 2, sw + 6, E.out), flash = f >= not ? Math.max(0, 1 - (f - not) / 6) * 0.38 : 0;
   return (<>
     <Stage cam={cam}>
-      <PageBack img={images[d.page]} o={0.34} rot={-3} x={-60} y={-80} p={0.5} />
+      <Footage t={t} file="wjz-kalshi-app.mp4" credit="CBS News Baltimore (WJZ), b-roll of a sportsbook kiosk and a prediction-market app" o={0.6} />
+      <PageBack img={images[d.page]} o={0.26} rot={-3} x={-60} y={-80} p={0.5} />
       <Lamp t={t} y={0.6} o={0.26} />
       <Layer p={0.6}><div style={abs(0, 0, W, H, { backgroundImage: "linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px)", backgroundSize: "100% 72px" })} /></Layer>
       <Layer p={1}>
@@ -59,6 +69,7 @@ function SceneB({ t, g0, cue, dur, d, images }) {
   const dotP = prog(f, dur - L - 10, dur - L, E.out);
   return (<>
     <Stage cam={cam}>
+      <Footage t={t} file="kalshi-ad-mourinho.mp4" credit="Kalshi's own advertisement (Kalshi, YouTube), the marketing the opinion describes" o={0.5} />
       <Lamp t={t} x={0.3} y={0.5} o={0.18} />
       <Layer p={0.4}><div style={abs(-160, -120, 1500, 1940 * 0.8, { transform: "rotate(5deg)", opacity: 0.3, filter: "blur(7px)" })}><Img src={img.src} style={{ width: "100%", height: "100%", objectFit: "cover" }} /></div></Layer>
       <Layer p={1}><PageCard t={t} img={img} crop={d.crop} x={130} y={cy} w={1040} rot={-2} spot={{ rects: d.rects, a: a - 6 }} marks={[{ rects: d.rects, a, b }]} edge={t.accent} /></Layer>
@@ -145,6 +156,7 @@ function SceneE({ t, g0, cue, dur, d, images }) {
   const cam = camAt(f, [[0, still(1.0)], [m0, still(1.04), E.soft], [m1 + 10, still(1.0), E.inOut], [third - 1, still(1.0)], [third, aim({ x: 1360, y: 330 }, 1.3, W, H)], [kal + 12, aim({ x: 1360, y: 330 }, 1.34, W, H), E.soft], [kal + 13, still(1.0)], [dur, still(1.03), E.soft]], W, H);
   return (<>
     <Stage cam={cam}>
+      <Footage t={t} file="quartz-third-circuit.mp4" credit="Quartz, report on the Third Circuit's ruling for Kalshi (stock images are Quartz's)" o={0.5} creditAt={m0} />
       <PageBack img={img} o={0.3} rot={-4} x={-120} y={-100} p={0.45} clear={1 - prog(f, inj - 6, inj + 4, E.out)} />
       <Lamp t={t} x={0.5} y={0.5} o={0.16} hue={t.mark} />
       <Layer p={0.5}><div style={abs(-200, -200, W + 400, H + 400, { backgroundImage: "linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)", backgroundSize: "96px 100%" })} /></Layer>
