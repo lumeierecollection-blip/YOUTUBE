@@ -16,6 +16,7 @@ jobs:
       matrix:
         include:
           - { style: rsf-saturn, film: red-space-facts/saturn, channel: red-space-facts }
+          - { style: dl-left-out, film: dopamine-loop/left-out, channel: dopamine-loop }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

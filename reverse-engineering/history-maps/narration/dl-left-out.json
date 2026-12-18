@@ -1,0 +1,24 @@
+{
+  "voice": "bm_george",
+  "bgm": "minimal_pad",
+  "sentences": [
+    { "shot": 0, "text": "Being left out may feel, to your brain, a lot like physical pain.", "claim": "study tested whether brain bases of social pain are similar to physical pain; results paralleled physical-pain studies (hedged: 'may')", "source": "https://pubmed.ncbi.nlm.nih.gov/14551436/" },
+    { "shot": 1, "text": "So that sting when the group goes quiet is not you being dramatic.", "claim": "editorial validation, no research claim (allow_no_claim in platform/channels/dopamine-loop/sample.mjs)", "source": "editorial" },
+    { "shot": 2, "text": "In one study, people left out of a game showed brain activity that rose with their distress.", "claim": "scanned during virtual ball-tossing game, ultimately excluded; ACC more active in exclusion and correlated positively with self-reported distress", "source": "https://pubmed.ncbi.nlm.nih.gov/14551436/" },
+    { "shot": 3, "text": "Another region was active too, and linked to less distress.", "claim": "right ventral prefrontal cortex active during exclusion, correlated negatively with distress", "source": "https://pubmed.ncbi.nlm.nih.gov/14551436/" },
+    { "shot": 4, "text": "Feeling it doesn't mean something is wrong, it means people matter to you.", "claim": "editorial validation, no research claim (allow_no_claim)", "source": "editorial" }
+  ],
+  "events": [
+    { "t": 0.4, "sfx": "pop", "gain": 0.35 }, { "t": 3.0, "sfx": "chime", "gain": 0.3 },
+    { "t": 5.2, "sfx": "pop", "gain": 0.35 }, { "t": 6.2, "sfx": "pop", "gain": 0.3 }, { "t": 8.6, "sfx": "data_tick", "gain": 0.3 },
+    { "t": 10.2, "sfx": "whoosh", "gain": 0.35 }, { "t": 13.5, "sfx": "marker", "gain": 0.4 },
+    { "t": 16.2, "sfx": "whoosh", "gain": 0.35 }, { "t": 18.2, "sfx": "chime", "gain": 0.4 },
+    { "t": 20.6, "sfx": "whoosh", "gain": 0.3 }, { "t": 22.5, "sfx": "chime", "gain": 0.4 }
+  ],
+  "events_source": "hand placed at shot starts and reveals; sound design only, no factual content",
+  "script_basis": "platform/channels/dopamine-loop/sample.mjs sentences and claims E1-E4 (Eisenberger, Lieberman & Williams, Science 2003, abstract fetched from PubMed). Single study; script does not generalise beyond a virtual game.",
+  "engine": "kokoro", "speed": 1.0, "gap_s": 0.35, "lead_s": 0.15, "tail_s": 1.2,
+  "model": "/tmp/kk/kokoro-v1.0.onnx", "voices": "/tmp/kk/voices-v1.0.bin",
+  "demo_duration_s": 26,
+  "shot_starts_demo": [0, 5, 10, 16, 20.5]
+}
