@@ -1,0 +1,30 @@
+name: visual-tools-test
+# Phase 3 of the visual rebuild: install each candidate animation/editing repo on a clean runner,
+# render a real sample, keep logs + frames. Nothing is uploaded to YouTube. Trigger: edit request.json.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["reverse-engineering/visual-tools/request.json"]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        tool: [givemotion, explainer-video, openfilm, opus-motion-library, moviepy]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: for t in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && break; sleep 15; done
+      - name: run ${{ matrix.tool }}
+        run: |
+          mkdir -p /tmp/out
+          bash reverse-engineering/visual-tools/${{ matrix.tool }}.sh > /tmp/out/log.txt 2>&1 || echo "SCRIPT EXIT $?" >> /tmp/out/log.txt
+          tail -80 /tmp/out/log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "tool-${{ matrix.tool }}", path: /tmp/out }
