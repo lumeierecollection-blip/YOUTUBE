@@ -1,0 +1,47 @@
+{
+ "ai-tested (fixed-script.mjs)": {
+  "sentences": 8,
+  "words": 45,
+  "sent_len_mean": 5.6,
+  "est_dur_s@2.4wps": 19,
+  "connectives_per_100w": 0.0,
+  "numbers": 8,
+  "you_per_100w": 0.0
+ },
+ "gray-matter (sample.mjs)": {
+  "sentences": 6,
+  "words": 48,
+  "sent_len_mean": 8.0,
+  "est_dur_s@2.4wps": 20,
+  "connectives_per_100w": 4.2,
+  "numbers": 2,
+  "you_per_100w": 0.0
+ },
+ "dopamine-loop (sample.mjs)": {
+  "sentences": 5,
+  "words": 66,
+  "sent_len_mean": 13.2,
+  "est_dur_s@2.4wps": 28,
+  "connectives_per_100w": 3.0,
+  "numbers": 1,
+  "you_per_100w": 4.5
+ },
+ "rival-lines (messi-story.mjs, first variants)": {
+  "sentences": 9,
+  "words": 103,
+  "sent_len_mean": 11.4,
+  "est_dur_s@2.4wps": 43,
+  "connectives_per_100w": 1.9,
+  "numbers": 12,
+  "you_per_100w": 1.0
+ },
+ "hidden-past geohistory Short (round 12, ours)": {
+  "sentences": 8,
+  "words": 122,
+  "sent_len_mean": 15.2,
+  "est_dur_s@2.4wps": 51,
+  "connectives_per_100w": 0.0,
+  "numbers": 10,
+  "you_per_100w": 0.0
+ }
+}
