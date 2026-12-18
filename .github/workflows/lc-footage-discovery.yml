@@ -1,0 +1,57 @@
+name: LC Footage Discovery
+
+# Search-only. Looks for real clips for the five Last Clause scenes about the Sixth Circuit Kalshi ruling and uploads the
+# register as an artifact. No secrets, no YouTube credentials, no upload step, nothing third-party is committed.
+on:
+  push:
+    branches:
+      - "footage-lc/**"
+
+permissions:
+  contents: read
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install yt-dlp and ffmpeg
+        run: |
+          pip install --quiet yt-dlp
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Search every source for each scene
+        run: |
+          s() { node scripts/footage/footage.mjs search --id "$1" --match "Sixth Circuit, KalshiEX v. Schuler, 25 Sep 2026" --subject "$2" --scene "$3" --beat "$4" --q "$5" || echo "search failed: $1"; }
+          s LC-K-A "Kalshi and sports betting" LC-K:A "A federal appeals court says a sports bet is not a swap." "Kalshi sports betting court ruling"
+          s LC-K-B "Kalshi marketing" LC-K:B "Kalshi had marketed itself as the first nationwide legal sports betting platform." "Kalshi first nationwide legal sports betting platform"
+          s LC-K-C "Sixth Circuit courthouse" LC-K:C "On the twenty-fifth of September 2026, the Sixth Circuit held that Kalshi has not shown its sports contracts are swaps." "Potter Stewart United States Courthouse Cincinnati"
+          s LC-K-D "CFTC and swaps" LC-K:D "A swap needs an event intrinsically tied to a financial consequence." "CFTC swaps event contracts Kalshi"
+          s LC-K-E "Third Circuit ruling" LC-K:E "A footnote says the Third Circuit ruled for Kalshi." "Kalshi Third Circuit ruling"
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "## LC footage search"
+            node -e "
+              const r=require('./data/rival-lines/footage-register.json');
+              for(const e of r.entries){const n=c=>(e.candidates||[]).filter(x=>x.class===c).length;
+                console.log('### '+e.id+' - '+e.subject+' | A '+n('A')+' B '+n('B')+' C '+n('C'));
+                for(const c of (e.candidates||[]).slice(0,8)) console.log('- ['+c.class+'] '+(c.source||'')+' | '+(c.title||c.id)+' | '+(c.licence||c.license||'')+' | '+(c.url||''));
+                for(const l of (e.limitations||[])) console.log('- limitation: '+l);}"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lc-footage-register
+          path: data/rival-lines/footage-register.json
+          retention-days: 7
