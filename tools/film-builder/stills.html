@@ -23,6 +23,7 @@
   const FONT = '"DejaVu Sans", "Liberation Sans", Arial, sans-serif';
   const T = ref => {
     if (typeof ref === "number") return ref;
+    if (ref === "end") return TM.duration + 0.5;
     const [k, v] = ref.split(":");
     if (k === "beat") return TM.beats[v].start;
     if (k === "beatend") return TM.beats[v].end;
@@ -87,7 +88,11 @@
       const k = clamp((t - s.t0) / 0.35);
       const e = backOut(k);
       g.save();
-      if (s.enter === "tilt") { g.translate(W / 2, top + hgt / 2); g.rotate((1 - e) * -0.08); g.translate(-W / 2, -(top + hgt / 2) + (1 - e) * 120); }
+      if ((s.enter || SH.cardEnter) === "tilt") { g.translate(W / 2, top + hgt / 2); g.rotate((1 - e) * -0.08); g.translate(-W / 2, -(top + hgt / 2) + (1 - e) * 120); }
+      // punch-in: a quick 5 % zoom that lands on each highlight as it is spoken
+      let punch = 0;
+      for (const h of s.highlights || []) { const dt = t - T(h.at); if (dt >= 0 && dt < 0.6) punch = Math.max(punch, Math.sin(Math.PI * dt / 0.6) * 0.05); }
+      if (punch) { g.translate(W / 2, top + hgt / 2); g.scale(1 + punch, 1 + punch); g.translate(-W / 2, -(top + hgt / 2)); }
       g.shadowColor = "rgba(0,0,0,0.6)"; g.shadowBlur = 40;
       g.fillStyle = "#fff"; g.fillRect(rect[0] - 6, rect[1] - 6, rect[2] + 12, rect[3] + 12);
       g.shadowBlur = 0;

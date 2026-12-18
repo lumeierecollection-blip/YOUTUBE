@@ -98,6 +98,10 @@ jobs:
           python tools/blueprint/measure.py --id ${{ steps.req.outputs.id }} --format ${{ steps.req.outputs.format }} --asr work/asr.json $(ls work/psd/*.csv 2>/dev/null | head -1 | sed 's/^/--psd /') --out work/measure || true
       - name: Contact sheet
         run: ffmpeg -v error -y -i work/film/film.mp4 -vf "fps=1/2,scale=216:-2,tile=9x2" -frames:v 1 work/sheet.jpg
+      - name: "Thumbnail (blueprint 9x16 frame centred over a blurred copy, 1280x720)"
+        run: |
+          D=${{ steps.req.outputs.dir }}
+          if [ -f "$D/packaging.json" ]; then python tools/thumbnail/make_thumb.py "$D" work/film work/thumb.jpg || echo "THUMBNAIL FAILED"; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -117,4 +121,5 @@ jobs:
             work/measure/*.json
             work/psd/*.csv
             work/sheet.jpg
+            work/thumb.jpg
             work/render.txt

@@ -16,3 +16,5 @@ Every narrated sentence maps to a row. Primary source: US SEC Office of Inspecto
 | F10 | He said he was astonished. | "Madoff further said that when Enforcement did not follow up with DTC, he 'was astonished.'" | OIG-509 p.59 |
 
 Living people: no SEC staff member is named or shown. The only person shown is Madoff (deceased 2021), via the US DOJ mugshot (public domain).
+| F11 | He confessed years later | "between June 1992 and December 2008 when Madoff confessed" (the 2006 testimony was two years before) | OIG-509 p.41 |
+| F12 | and was sentenced to 150 years. | "BERNARD MADOFF SENTENCED TO 150 YEARS IN PRISON" ... "was sentenced today in Manhattan federal court to 150 years in prison" | US Attorney SDNY press release, 29 June 2009, https://www.justice.gov/archive/usao/nys/pressreleases/June09/madoffbernardsentencingpr.pdf (US government work) |
