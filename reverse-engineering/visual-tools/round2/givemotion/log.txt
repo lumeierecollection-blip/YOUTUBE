@@ -1,0 +1,143 @@
+Cloning into 'gm-src'...
+added 1 package, and audited 2 packages in 448ms
+
+found 0 vulnerabilities
+Extracting Chrome 159.0.8154.112…
+Chrome ready: /home/runner/.cache/givemotion/chrome-headless-shell/linux64-159.0.8154.112/chrome-headless-shell-linux64/chrome-headless-shell
+
+Agent sessions pick up skills when they start; to use it in the current one, open .claude/skills/givemotion/SKILL.md.
+Docs: https://givemotion.org  ·  Source: https://github.com/givemotion/givemotion
+  npx givemotion dev demo/index.html      # preview
+  npx givemotion check demo/index.html    # find problems
+  npx givemotion render demo/index.html -o out/video.mp4
+   36%  108/300 frames  52.5 fps  eta 4s
+   42%  127/300 frames  41.5 fps  eta 4s
+   56%  167/300 frames  40.9 fps  eta 3s
+   74%  223/300 frames  43.8 fps  eta 2s
+   84%  253/300 frames  41.2 fps  eta 1s
+   96%  287/300 frames  40.1 fps  eta 0s
+  100%  300/300 frames  39.1 fps  eta 0s
+done in 8.9s (33.7 fps, 0 static frames reused) → /tmp/out/starter.mp4
+
+real	0m10.989s
+user	0m14.386s
+sys	0m2.946s
+== camera/enter/transition vocabulary from skill pack
+.claude/skills/givemotion:
+SKILL.md
+references
+
+.claude/skills/givemotion/references:
+api.md
+camera.md
+charts.md
+check-codes.md
+data-templates.md
+diagrams.md
+direction.md
+genres
+javascript.md
+media-audio.md
+motion-design.md
+output.md
+review.md
+styles.md
+techniques
+timeline.md
+
+.claude/skills/givemotion/references/genres:
+code-explainer.md
+data-story.md
+explainer.md
+hand-drawn.md
+logo-sting.md
+promo.md
+ui-demo.md
+vertical.md
+year-recap.md
+
+.claude/skills/givemotion/references/techniques:
+backgrounds-and-ambient.md
+camera-moves.md
+captions-vertical.md
+code-on-screen.md
+hand-drawn.md
+impacts-and-energy.md
+kinetic-type.md
+light-and-depth.md
+logo-reveal.md
+numbers-and-charts.md
+paths-and-maps.md
+scene-transitions.md
+shapes-and-motion-graphics.md
+text-reveals.md
+ui-demo.md
+      4 data-camera="push 1.05"
+      4 data-camera="push 1.04"
+      3 data-camera="push 1.08"
+      2 data-camera="shake 14 2.1-2.5"
+      1 data-camera="shake 12 4.6-4.9"
+      1 data-camera="push 1.1"
+      1 data-camera="push 1.08, shake 20 2.0-2.45"
+      1 data-camera="push 1.06, shake 12 1.05-1.45"
+      1 data-camera="push 1.06, rotate -1"
+      1 data-camera="push 1.06, float"
+      1 data-camera="push 1.04–1.1"
+      1 data-camera="push 1.04, float 10"
+      1 data-camera="handheld"
+      1 data-camera="handheld 6"
+      1 data-camera="handheld 4"
+      3 data-transition="morph"
+      2 data-transition="<name> <seconds> [easing]"
+      1 data-transition="whip-left 0.4"
+      1 data-transition="push-left 0.7"
+      1 data-transition="push-left 0.6"
+      1 data-transition="push-left 0.5"
+      1 data-transition="morph 0.8"
+      1 data-transition="fade"
+      1 data-transition="band-right 0.4 #ff5a36 30% 20deg"
+      4 data-enter="mask-up 0.35"
+      4 data-enter="draw"
+      2 data-enter="write"
+      2 data-enter="write 0.8 11.9"
+      2 data-enter="mask-up"
+      2 data-enter="draw 1.2 3"
+      1 data-enter="… @word"
+      1 data-enter="write 1 2.5"
+      1 data-enter="rise 0.5 @thirsty"
+      1 data-enter="mask-up 0.6 0.55"
+      1 data-enter="mask-up 0.6 0.4"
+      1 data-enter="mask-up 0.6 0.35"
+      1 data-enter="fade-up 0.6 1.4"
+      1 data-enter="draw 1.2 0.5"
+      1 data-enter="draw 1 1.5"
+      1 data-enter="band-right 0.6 #fff"
+      1 data-enter="<preset> [dur] [delay] [easing]"
+== check/inspect tools
+index.html: 1920x1080 30fps 10.00s, 3 timed elements
+motion  |▁▂▁▁▁▁▂▃▂▂▁▁▁▁▅▃▁▁▁|  (one mark = 0.5 s, taller = more of the picture changing)
+         0   2   4   6   8   s
+ℹ [fast-no-blur] at 3.52–3.78s, 7.22–7.48s  main > section.scene:nth-of-type(3)
+    Moves 208 px per frame (at 1080p) with no motion blur: it strobes.
+    fix: slow the move or shorten its distance (a fast move reads better as a short, eased one), or render with --motion-blur auto for a smear and check the motion strips in review.
+0 errors, 0 warnings, 1 style note (ℹ: look at the frames; ignore it if the move is what you meant)
+EXAMPLE /tmp/gm-src/examples/bench/index.html
+  100%  300/300 frames  39.0 fps  eta 0s
+done in 8.8s (34.2 fps, 91 static frames reused) → /tmp/out/ex-bench.mp4
+tip: the givemotion skill is not installed here. It covers the composition format, motion craft and what check looks for,
+  and videos made with it come out much better. `npx givemotion skill` installs it (`--global` for every project);
+  the copy in this package is at node_modules/givemotion/skills/givemotion/SKILL.md.
+  Docs: https://givemotion.org  ·  Source: https://github.com/givemotion/givemotion  ·  hide this tip: GIVEMOTION_NO_SKILL_NOTE=1
+EXAMPLE /tmp/gm-src/examples/data-story/index.html
+  100%  474/474 frames  25.6 fps  eta 0s
+done in 20.3s (23.4 fps, 0 static frames reused) → /tmp/out/ex-data-story.mp4
+tip: the givemotion skill is not installed here. It covers the composition format, motion craft and what check looks for,
+  and videos made with it come out much better. `npx givemotion skill` installs it (`--global` for every project);
+  the copy in this package is at node_modules/givemotion/skills/givemotion/SKILL.md.
+  Docs: https://givemotion.org  ·  Source: https://github.com/givemotion/givemotion  ·  hide this tip: GIVEMOTION_NO_SKILL_NOTE=1
+stream|width=1920|height=1080|r_frame_rate=30/1
+format|duration=10.000000
+stream|width=1920|height=1080|r_frame_rate=30/1
+format|duration=15.800000
+stream|width=1920|height=1080|r_frame_rate=30/1
+format|duration=10.000000

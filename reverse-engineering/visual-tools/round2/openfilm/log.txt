@@ -1,0 +1,88 @@
+Cloning into 'of'...
+packages/openfilm prepare: [32m✓ built in 37.45s[39m
+packages/openfilm prepare: Done
+Done in 46.8s using pnpm v9.15.9
+openfilm — a film is a function of time: given t, it draws that moment
+
+  openfilm open    [folder | url]      start or open a project; Studio shows it to the person
+  openfilm film <action> …             look, render
+  openfilm cut <action> …              add
+  openfilm media <action> …            get
+  openfilm canvas <action> …           read, apply, add
+  openfilm <plugin> <action> --help    what an action does and takes; `openfilm actions` lists them all
+  openfilm skills                      the skills installed for this film; `openfilm skill <name>` prints one
+  openfilm publish [folder]            check a skill or a workbench as the community's review will, before you publish it in OpenFilm
+  openfilm <name> [command] …          a command a plugin or a skill brings; its skill or its --help says what it does
+  openfilm update                      the newest OpenFilm; Studio starts again on it
+  openfilm doctor                      what this computer has for OpenFilm, to paste into an issue
+
+  Run with no arguments for how to work here and the skills that say how; `openfilm <command> --help` for one command's options;
+  --version for the version.
+  A plugin's actions work on the project around the current folder; `openfilm <plugin> <action> --help` says what one takes.
+  Exit status: 0 done, 1 the film or the command failed (the output says why), 2 not a project or a wrong command.
+action-cli.mjs
+action-run.mjs
+actions.mjs
+browser-memory.mjs
+browser.mjs
+cache-sweep.mjs
+color
+community-scan.mjs
+connector-cli.mjs
+connector-cli.test.mjs
+connector-list.mjs
+connector-list.test.mjs
+css-declarations.mjs
+doctor.mjs
+encoders.mjs
+encoders.test.mjs
+engine.mjs
+folder-server.mjs
+heic-picture.jxa
+heic-picture.mjs
+heic-picture.test.mjs
+json-schema.mjs
+kernel-names.mjs
+library-search.mjs
+library-semantic.mjs
+library-semantic.test.mjs
+library-words.mjs
+library-words.test.mjs
+listen-local.mjs
+local-asr.mjs
+local-asr.test.mjs
+local-connector.mjs
+local-cutout.mjs
+local-models.mjs
+local-run.mjs
+locations.mjs
+macos-camera.mjs
+macos-camera.swift
+macos-helpers.mjs
+macos-helpers.test.mjs
+macos-metal.mjs
+mcp-server.mjs
+media-fingerprint.mjs
+media-fingerprint.test.mjs
+media-kind.mjs
+media-links.mjs
+media-links.test.mjs
+media-tools-audio.test.mjs
+media-tools.d.mts
+media-tools.mjs
+metal-reader.swift
+metal-render.swift
+node-program.mjs
+node-program.test.mjs
+page-module.mjs
+plugin-blocks.mjs
+plugin-check.mjs
+plugin-check.test.mjs
+plugin-commands.mjs
+plugin-library.mjs
+SKILL.md
+skills:
+openfilm
+
+skills/openfilm:
+SKILL.md

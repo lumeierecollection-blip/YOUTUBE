@@ -1,0 +1,222 @@
+Cloning into 'oml'...
+  npm audit fix --force
+
+Run `npm audit` for details.
+     84 text
+     74 data
+     65 ui
+     49 fx
+     47 environment
+     47 3d
+     42 shape
+     35 hud
+     34 image
+     29 game
+     23 music
+     18 product
+     17 character
+     16 document
+     11 mascot
+     11 map
+      9 camera
+      4 texture
+      2 transition
+      1 motions
+      1 
+api-request-flow                 data         A request / response round trip: client, server and database nodes in a row; labelled request packets travel between them, responses come back in a second
+atom-electron-cloud              data         Dark blue space: a nucleus of protons and neutrons grows one proton per beat with a counter and an element symbol/name card updating (H, He, Li ...) while
+axis-ratchet-rescale             data         A pencil chart draws calmly until one value pierces the top frame line — torn red scar, 2-frame punch-in, decaying shake — holds the break for a beat, the
+bar-race                         data         Ranked horizontal bars that grow, then re-order smoothly over time as the data steps through keyframes: bars overtake each other, values roll, the leader 
+beat-montage                     data         Hard-cut image montage whose cuts accelerate 12 f -> 6 f -> 3 f, a persistent centre dot, breathing sonar rings on the beat, per-shot micro push and beat-
+bubble-scatter-grow              data         A bubble chart: axes and grid fade in, then bubbles grow in from left to right at their x / y position with area proportional to size, coloured per group,
+budget-envelope-split            data         An income bar at the top splits into coins that travel down dashed lines to a grid of paper envelopes; each envelope pops in, opens its flap and lifts a s
+cause-effect-chain               data         Step boxes linked by dashed arrows; each arrow fills with a travelling pulse and the next box lights up, the colour sliding from the cause colour to the e
+chip-stack-bars                  data         Horizontal bars built from labelled unit chips, one chip per item: each row has a tiny tracked label above and a rolling count at the end, rows grow left 
+clock-time-teach                 data         A friendly analogue clock for learning to tell the time: the short hour hand and long minute hand sweep forward to each target time, a coloured minute wed
+comparison-dumbbell              data         A dumbbell (before / after) chart: for each category a "before" dot appears on a shared axis, then the "after" dot slides away from it, stretching a conne
+crowd-tracks                     data         A locked-off concourse plate darkens and desaturates while every walker becomes a glowing sodium-orange dot trailing a decaying polyline of where it just 
+deploy-pipeline-stages           data         A CI/CD pipeline of stage cards (build, test, scan, deploy): each runs in turn with a spinner that becomes a check or a red cross, sub-steps tick off, a t
+dna-helix-unzip                  data         A rotating DNA double helix draws on, coloured A-T / G-C base-pair rungs fill in, then a zipper point runs along the axis and the two strands peel apart i
+donut-breakdown                  data         A donut chart that sweeps round clockwise segment by segment with percentage labels, a count-up total in the centre and a legend whose values count up as 
+dot-tally                        data         One dot per person in labelled groups; selected dots turn one by one from filled cream discs into open red rings while a huge counter runs; the total and 
+dot-to-stripes-morph             data         A hand-drawn pencil dot chart on cream paper sweeps mark by mark into a full-height warming-stripes band: each dot falls to the band centre, stretches int
+element-columns-3d               data         A periodic table of 3D tiles on a wooden bench in a dark lab: the columns rise from the floor to heights set by a property (melting point), the camera dri
+emission-spectrum-lines          data         A glowing gas-discharge tube sends light through a slit and a prism; a dark spectrum panel with an nm axis draws bright emission lines at element-specific
+empty-next-cell                  data         After a short run of pencil data marks, a dashed red rectangle draws itself around the next empty slot with a handwritten "?", holds, then widens into a f
+energy-jar-fill                  data         Ink-line glass jars on a clay shelf rack light up one by one: saturated self-lit liquid rises with a meniscus, its glow spills onto the shelf, panels and 
+fitness-activity-rings           data         A fitness-app daily summary: three thick concentric activity rings close clockwise (a ring above its goal laps a second, lighter turn) while a count-up li
+flame-test-colors                data         A Bunsen-style burner on a lab bench: a wire loop dips into the flame, which turns crimson, yellow, lilac, green, red and orange for Li, Na, K, Cu, Sr and
+floorplan-draw                   data         A top-down floor plan draws itself room by room: walls trace on, each room tints and gets its name and a counting area figure, door swings appear, dimensi
+flow-diagram                     data         Rounded boxes with icons joined by arrows that draw on in sequence (14 f each, 5 f stagger); glowing packets or labelled chips travel the edges, each rece
+function-plot                    data         Maths-explainer plot on dark slate: axes draw on, a curve from a safe expression string traces left to right with a glowing head, a tangent (or a secant t
+funnel-conversion                data         A conversion funnel: stage bars narrow in proportion to their value and grow in one after another from the top, labels with colour keys on the left, count
+gantt-timeline                   data         A project Gantt chart: a time axis with grid, task rows whose bars grow from their start to their end with a progress fill and duration, diamond milestone
+gauge-kpi-dial                   data         A 240-degree dial gauge: coloured zone bands sweep on, tick labels appear, the needle swings to the value with a small overshoot and wobble while a big KP
+git-branch-graph                 data         A git history graph from commit data: dots appear in order along a time axis, branches take coloured lanes, edges draw on, a merge commit joins two lanes,
+grid-exception                   data         Swiss grid poster where everything moves in exact eased snaps and one red circle hesitates, then breaks out in the only linear move, growing and pausing m
+grid-score                       data         A Swiss poster whose modular grid draws on column by column, black note bars step down a diagonal over lighter second-voice bars; the whole sheet rotates 
+ground-plane-ruler               data         A measuring tape is laid on the ground of a photograph in true one-point perspective, its ticks crowding toward the horizon, while a big mono counter runs
+heart-rate-monitor               data         A glowing ECG trace sweeps across a gridded monitor with the classic P-QRS-T beat while a large BPM number and a pulsing heart follow the rate as it climb
+heatmap-calendar                 data         A GitHub-style contribution calendar: one rounded square per day, shaded in levels of the accent colour, popping in left to right with month and weekday l
+iso-bar-chart                    data         Data-driven clay-isometric bar chart on a tiled floor; a white eyed blob hops down it on the beat painting each cap orange (squash, confetti), the paint c
+isotype-count                    data         Isotype statistic: identical flat icons pop in with a back-ease overshoot into a grid, bar, row or heart silhouette, accelerating from quarter notes to 16
+json-tree-expand                 data         A JSON viewer built from a data prop: objects and arrays expand node by node with a rotating caret and child-count badge, indent guides, syntax-coloured k
+live-chart                       data         Line charts that draw live with a glowing head dot: growth curve + synapse curve + scrolling ECG ('trace'), two heartbeats drifting into sync ('sync'), or
+map-route                        data         Top-down illustrated paper map (fields, river, trees, blossoms) with a marker flying a curved dotted route, a red bearing vector with angle arc and distan
+math-equation-solve              data         A worked algebra solution on a chalkboard: each step is a new line, surviving terms fly down (across the equals sign when they swap sides), cancelled term
+microscope-dive                  data         One continuous powers-of-ten zoom from a glass slide on a graphite bench through a procedural stained tissue section and cell field to a single nucleus; f
+network-graph                    data         A labelled node-link diagram built from your own nodes and edges: a seeded force layout (computed once, fully deterministic) is revealed outward from the 
+neural-net-layers                data         Columns of neuron circles joined by weighted connections: an activation wave flows layer by layer as glowing pulses (blue to yellow), line widths show the
+node-network                     data         A force-laid community graph grows: nodes pop in and glow, links draw between them, clusters take their colours, and counters tick as connections outgrow 
+orbit-system                     data         A glowing star and five bodies (one ringed, one with a moon) on dashed elliptical orbits moving at Kepler-ish speeds with name labels and orbit counters a
+order-book-depth                 data         Stepped cumulative bid (left) and ask (right) depth curves grow out from a dashed mid line, then breathe as levels refill; a ticking mid price, spread rea
+org-chart-tree                   data         A hierarchy diagram from one nested tree prop: the root card pops in, then elbow connectors draw down (or across, in vertical frames) and each level of ca
+overhead-trail-mandala           data         Top-down 8-panel umbrellas dance in counter-rotating rings on grey cobbles, swelling on every downbeat of a waltz, while each drips its colour as dashed d
+panel-triptych                   data         Navy grid backdrop; three coloured panel outlines draw on clockwise, pictures slide into them with numbered labels, the panels slam together with doubled 
+periodic-table-lightup           data         The 118-element periodic table as rounded tiles; the chosen elements light up one per frame in ink with a pop, a second group lights in the accent colour,
+perspective-grid                 data         Pen strokes draw a perspective trapezoid board, coloured-pencil hatch fills squares, doodle pieces pop in (outline -> blob -> sprite) during a pull-back t
+progress-rings-stats             data         Activity-style progress rings with round caps that sweep clockwise to their value one after another while the numbers count up; either a row / grid of sep
+pros-cons-columns                data         Two cards (PROS in green, CONS in red) with coloured headers; items slide in alternately, each marked by a drawn tick or cross, and a verdict pill pops at
+pythagoras-rearrange             data         A square of side a+b draws on; four right triangles pop in around a tilted c-square, then three of them slide into two rectangles, uncovering the a-square
+radar-compare                    data         A radar (spider) chart: concentric rings and spokes fade in with axis labels, then each series polygon grows out from the centre in turn with vertex dots 
+ride-dimension-line              data         Quantities drawn as real lengths to one scale on a whiteboard: blue dimension arrows shoot from a shared start line while the camera rides their tips, arr
+sankey-flow                      data         A Sankey diagram built from a list of weighted links: node bars grow column by column and curved ribbons, sized by value and coloured source-to-target, sw
+savings-goal-jar                 data         A glass savings jar fills with a wavy liquid as coins drop in, a big saved-amount counter runs up beside it, tick marks on the glass and a milestone check
+science-reticle                  data         Instrument overlay (rings, spokes, tick ring, axis, scale bar) builds around a procedural cell or planet that is drawn by a clockwise comet sweep; typed m
+section-profile-chart            data         A vertical plane slices one feature of a raking-lit survey surface; its profile glows on the ground while a dimensioned 2D chart of the real returns (scat
+server-rack-status               data         A server rack cabinet: units slide in, status LEDs blink, drive bays flicker and each load meter wobbles while summary tiles update; at a set moment one u
+stacked-area-flow                data         A smooth stacked area chart (or centred streamgraph) revealed left to right by a wipe: layers swell over the timeline, a dashed scrubber follows the revea
+star-chart-reward                data         A kids' reward chart: gold stars slam into a tasks-by-days grid one after another (squash, ring and sparks) while a progress bar and counter climb and a l
+star-fusion-shells               data         A glowing orange star grows on a purple starfield, a pie wedge opens onto labelled concentric fusion shells (H to Fe), the iron core swells, the star coll
+step-process-numbered            data         A winding path draws through numbered icon nodes; each node pops as the path reaches it, with a number badge and a title + description that fade in beside
+thumbnail-mosaic                 data         Dozens of thumbnails as a tilted glowing disc of rings, a gapless wall you zoom out into, or a recap grid springing onto a monitor; all end in a staggered
+timeline-ruler                   data         A ruler of years glides under a fixed playhead dot; every event pins a card (date, image or gradient, title, one line) with a spring pop while the camera 
+token-pipeline                   data         A glass-lab pipeline: glowing cubes swirl in a source bulb, stream one by one through an arched tube, spiral down a gold-ringed glass coil and reach a dro
+transfer-arc                     data         A thick gradient tube arches out of one glowing ink-line jar and draws itself into the next; the target fills as the arc lands, the source drops a little,
+treemap-split                    data         A squarified treemap: one block fills the chart area, splits into strips and then into value-sized rectangles, each labelled with its name, a count-up val
+venn-diagram-overlap             data         Two or three translucent circles pop in one by one with labels and example words, then the overlap region lights up and its label lands in the middle.
+waterfall-bridge                 data         A waterfall / bridge chart: an opening total, then floating increase and decrease bars that grow one after another from the running level, joined by dashe
+weather-forecast-strip           data         A week-ahead forecast: a row of cards (a stacked list in 1:1 and 9:16) rises in one after another, each with the day, a live animated weather icon (spinni
+archive-photo-ken-burns-caption  document     An archive photograph with a slow Ken Burns move (push, pull, pan or tilt) and a dated caption - full-bleed with a lower-left caption block (kicker, date,
+certificate-seal                 document     A certificate: double border draws on, title / recipient name / description settle in, the name and a signature write on left-to-right, then a gold wax-st
+doc-highlight-evidence           document     A document page lies tilted on a dark desk and pushes in; a yellow highlighter sweeps the key sentence (multiply), then the figure it states slams beside 
+document-marker-highlight        document     A tilted typed document slams onto an ink ground; a red highlighter bar sweeps across one exact sentence (multiply, rough edges), a hand-drawn red ellipse
+document-zoom-highlight          document     A document page sits on a dark desk (procedural page, or your own page image); the camera zooms in on one paragraph while the rest of the page dims, a hig
+evidence-board                   document     Five evidence tiles cut in one by one with a flash — a document strip with a highlighted line, a freeze frame with corner brackets, ring and loupe, a phot
+cut: Broken pipe (os error 32)
+cut: write error: Broken pipe
+grep: write error: Broken pipe
+#!/usr/bin/env node
+/**
+ * mgl — Opus Motion Library command line.
+ *
+ *   node cli/mgl.mjs list [--category text]            list motions
+ *   node cli/mgl.mjs info <motion-id>                  props, defaults, source
+ *   node cli/mgl.mjs render <motion-id> [options]      render one motion to mp4
+ *        --props '{"title":"Hello"}' | --props-file p.json
+ *        --format landscape|square|portrait | --size 1920x1080
+ *        --frames 150   --fps 30   --out out/x.mp4
+ *   node cli/mgl.mjs still <motion-id> [--frame 60 | --at 10,40,80] [options]   one PNG, or a contact sheet
+ *   node cli/mgl.mjs compose <spec.json> [--out out/x.mp4]      render a multi-scene video
+ *   node cli/mgl.mjs gallery [--only a,b] [--force] [--dir d]        gallery/<id>.jpg preview strip for every motion
+ *
+ * Choosing and mixing
+ *   node cli/mgl.mjs suggest "<brief>" [--overlay] [--image] [--text] [--loop] [--light] [--category data] [--limit 8] [--json]
+ *        rank motions + recipes for a need, with why and a ready props snippet
+ *   node cli/mgl.mjs recipes [--json]                                list ready-made mixes (recipes/*.json)
+ *   node cli/mgl.mjs recipe <id> [--format …] [--overrides '{"blur-in-title":{"title":"ACME"}}'] [--out out/x.mp4]
+ *   node cli/mgl.mjs recipe <id> --preview                           recipes/previews/<id>.jpg (3-frame strip)
+ *
+ * Using motions in other projects
+ *   node cli/mgl.mjs add <motion|recipe ...> --to <host-dir> [--player] [--dir opus-motion] [--public public] [--dry]
+ *        copy only the needed source (shadcn-style) + local registry + assets; prints the npm install line
+ *   node cli/mgl.mjs export <motion|recipe> --as mp4|webm|webm-alpha|prores-alpha|gif|png|poster [--format …] [--props …] [--frame N] [--out …]
+ *        files for non-JS hosts (iOS, Android, Flutter, React Native, video editors, Keynote); alpha exports
+ *        render the motion on a transparent background (its overlayProps)
+ *
+ * For websites, editors and other programs
+ *   node cli/mgl.mjs serve [--port 4321] [--host 127.0.0.1] [--token T] [--concurrency N]     HTTP catalog + render API (docs/HTTP_API.md)
+ *   node cli/mgl.mjs schema <motion-id> | --all                      props JSON Schema (also props-schema.json, GET /api/motions/:id/schema)
+ */
+import {bundle} from '@remotion/bundler';
+import {renderMedia, renderStill, selectComposition, openBrowser} from '@remotion/renderer';
+import {execFileSync} from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const p = (...x) => path.join(root, ...x);
+const [cmd, ...rest] = process.argv.slice(2);
+
+const opts = {};
+const pos = [];
+for (let i = 0; i < rest.length; i++) {
+  if (rest[i].startsWith('--')) {
+    const k = rest[i].slice(2);
+    const v = rest[i + 1] && !rest[i + 1].startsWith('--') ? rest[++i] : true;
+    opts[k] = v;
+bundling… ok
+Downloading Chrome Headless Shell https://www.remotion.dev/chrome-headless-shell
+Customize this behavior by adding a onBrowserDownload function to openBrowser().
+Downloading from: https://remotion.media/chromium-headless-shell-linux-x64-149.0.7790.0.zip?clear
+Downloading Chrome Headless Shell - 9.5 Mb/91.9 Mb
+Downloading Chrome Headless Shell - 19.1 Mb/91.9 Mb
+Downloading Chrome Headless Shell - 28.6 Mb/91.9 Mb
+Downloading Chrome Headless Shell - 38.2 Mb/91.9 Mb
+Downloading Chrome Headless Shell - 47.7 Mb/91.9 Mb
+Downloading Chrome Headless Shell - 57.3 Mb/91.9 Mb
+Downloading Chrome Headless Shell - 66.8 Mb/91.9 Mb
+Downloading Chrome Headless Shell - 76.4 Mb/91.9 Mb
+Downloading Chrome Headless Shell - 85.9 Mb/91.9 Mb
+Downloading Chrome Headless Shell - 91.9 Mb/91.9 Mb
+Error: Maximum for --concurrency is 4 (number of cores on this system)
+    at resolveConcurrency (file:///tmp/oml/node_modules/@remotion/renderer/dist/esm/index.mjs:19090:11)
+    at internalRenderMediaRaw (file:///tmp/oml/node_modules/@remotion/renderer/dist/esm/index.mjs:24274:31)
+    at file:///tmp/oml/node_modules/@remotion/renderer/dist/esm/index.mjs:18807:20
+    at renderMedia (file:///tmp/oml/node_modules/@remotion/renderer/dist/esm/index.mjs:24745:10)
+    at renderOne (file:///tmp/oml/cli/mgl.mjs:80:9)
+RENDER orbit-parallax
+  Motion 0%     Motion 5%     Motion 10%     Motion 15%     Motion 20%     Motion 25%     Motion 30%     Motion 35%     Motion 40%     Motion 45%     Motion 50%     Motion 55%     Motion 60%     Motion 66%     Motion 70%     Motion 75%     Motion 80%     Motion 85%     Motion 91%     Motion 100%   
+  -> ../out/orbit-parallax.mp4
+
+real	0m18.352s
+user	0m33.232s
+sys	0m4.058s
+RENDER whip-pan
+  Motion 0%     Motion 5%     Motion 10%     Motion 15%     Motion 20%     Motion 25%     Motion 30%     Motion 35%     Motion 40%     Motion 47%     Motion 51%     Motion 55%     Motion 60%     Motion 65%     Motion 70%     Motion 75%     Motion 80%     Motion 85%     Motion 91%     Motion 100%   
+  -> ../out/whip-pan.mp4
+
+real	0m17.646s
+user	0m28.074s
+sys	0m4.233s
+RENDER rack-focus
+  Motion 0%     Motion 5%     Motion 10%     Motion 15%     Motion 20%     Motion 25%     Motion 30%     Motion 35%     Motion 42%     Motion 45%     Motion 50%     Motion 55%     Motion 60%     Motion 65%     Motion 70%     Motion 75%     Motion 80%     Motion 85%     Motion 94%     Motion 100%   
+  -> ../out/rack-focus.mp4
+
+real	0m39.048s
+user	1m33.582s
+sys	0m26.465s
+RENDER canvas-flythrough
+  Motion 0%     Motion 5%     Motion 10%     Motion 15%     Motion 20%     Motion 25%     Motion 30%     Motion 35%     Motion 40%     Motion 45%     Motion 50%     Motion 55%     Motion 60%     Motion 65%     Motion 70%     Motion 75%     Motion 80%     Motion 85%     Motion 94%     Motion 100%   
+  -> ../out/canvas-flythrough.mp4
+
+real	1m14.406s
+user	2m45.059s
+sys	1m18.137s
+canvas-flythrough.mp4
+catalog.tsv
+categories.txt
+commit.txt
+log.txt
+orbit-parallax.mp4
+rack-focus.mp4
+whip-pan.mp4
+stream|width=1920|height=1080|r_frame_rate=30/1|
+format|duration=9.000000
+stream|width=1920|height=1080|r_frame_rate=30/1|
+format|duration=5.000000
+stream|width=1920|height=1080|r_frame_rate=30/1|
+format|duration=5.000000
+stream|width=1920|height=1080|r_frame_rate=30/1|
+format|duration=5.000000
