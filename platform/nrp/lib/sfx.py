@@ -167,6 +167,7 @@ def net(rng, P):
 PALETTES = {
     "rival-lines": dict(riser_f0=110, riser_f1=520, impact_f=55, whoosh_f0=400, whoosh_f1=3200, tick_f=1900, orbit_f=440.0, spin_f=330.0, sun_f0=196.0, kick_f=95, crowd_f=1700),
     "space": dict(riser_f0=70, riser_f1=420, impact_f=62, whoosh_f0=180, whoosh_f1=4200, tick_f=2100, orbit_f=523.25, spin_f=392.0, sun_f0=196.0),
+    "world-view": dict(riser_f0=60, riser_f1=240, impact_f=48, whoosh_f0=260, whoosh_f1=2200, tick_f=2600, orbit_f=349.23, spin_f=261.63, sun_f0=174.6),
     "hidden-past": dict(riser_f0=90, riser_f1=300, impact_f=78, whoosh_f0=320, whoosh_f1=2600, tick_f=1400, orbit_f=392.0, spin_f=293.66, sun_f0=196.0),
 }
 

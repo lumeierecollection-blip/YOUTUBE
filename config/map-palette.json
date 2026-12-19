@@ -31,5 +31,20 @@
     "dissent": "#7A4A2B",
     "land_nature": "#E3E1C8",
     "boundary": "#9A968A"
+  },
+  "nrp-world-view": {
+    "_note": "New reference production, World View Hans Island Short. Dark geopolitical atlas: deep navy sea, slate land, ochre and steel-blue for the two sides, pale gold for the line, amber for warnings. Applied by platform/nrp/channels/world-view/build-project.mjs. No red or pink.",
+    "sea": "#0E1B29",
+    "land": "#2A3743",
+    "panel": "#0B1620",
+    "canada": "#C9985A",
+    "greenland": "#6C9AB5",
+    "line": "#E8D9A0",
+    "warn": "#E0A93E",
+    "ink": "#F2EEE3",
+    "muted": "#97A7B4",
+    "paper": "#2A3743",
+    "outline": "#97A7B4",
+    "boundary": "#5E6F7D"
   }
 }
