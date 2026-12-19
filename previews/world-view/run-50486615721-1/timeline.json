@@ -1,0 +1,929 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "objective": "The whole archipelago filled, named",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          19.4,
+          78.5
+        ],
+        "z": 5.1
+      },
+      "tag": "Svalbard: Norwegian, and visa-free",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "spitsbergen",
+          "color": "#D98B5F",
+          "outline": "#FFFFFF",
+          "opacity": 0.45,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "nordaustlandet",
+          "color": "#D98B5F",
+          "outline": "#FFFFFF",
+          "opacity": 0.45,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "edgeoya",
+          "color": "#D98B5F",
+          "outline": "#FFFFFF",
+          "opacity": 0.45,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "barentsoya",
+          "color": "#D98B5F",
+          "outline": "#FFFFFF",
+          "opacity": 0.45,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            14.3,
+            79.2
+          ],
+          "text": "Svalbard",
+          "kind": "zone",
+          "t": 0.6,
+          "keep": false
+        }
+      ],
+      "from": 0,
+      "to": 139,
+      "start_s": 0,
+      "end_s": 4.633333333333334
+    },
+    {
+      "id": "s2",
+      "kind": "treaty",
+      "objective": "Same view, the 1920 figure and Norway named",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          19.4,
+          78.5
+        ],
+        "z": 5.3
+      },
+      "tag": "Treaty of 1920: Norwegian sovereignty",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "spitsbergen",
+          "color": "#D98B5F",
+          "outline": "#FFFFFF",
+          "opacity": 0.45,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "nordaustlandet",
+          "color": "#D98B5F",
+          "outline": "#FFFFFF",
+          "opacity": 0.45,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "edgeoya",
+          "color": "#D98B5F",
+          "outline": "#FFFFFF",
+          "opacity": 0.45,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "barentsoya",
+          "color": "#D98B5F",
+          "outline": "#FFFFFF",
+          "opacity": 0.45,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            15.65,
+            78.22
+          ],
+          "text": "Norway",
+          "kind": "country",
+          "dy": -6,
+          "t": 0.5
+        }
+      ],
+      "stat": {
+        "color": "#D98B5F",
+        "t": 0.5,
+        "rows": [
+          {
+            "value": "1920",
+            "label": "treaty signed, 9 February"
+          }
+        ],
+        "source": "Source: Wikipedia, Svalbard Treaty"
+      },
+      "from": 139,
+      "to": 325,
+      "start_s": 4.633333333333334,
+      "end_s": 10.833333333333334
+    },
+    {
+      "id": "s3",
+      "kind": "rights",
+      "objective": "Closer on Longyearbyen, the 49 parties figure",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          15.65,
+          78.22
+        ],
+        "z": 8.4
+      },
+      "tag": "Residents of every treaty nation",
+      "overlays": [
+        {
+          "k": "point",
+          "at": [
+            15.65,
+            78.22
+          ],
+          "color": "#F2C14E",
+          "r": 12,
+          "pulse": true,
+          "t": 0.3
+        },
+        {
+          "k": "label",
+          "at": [
+            15.65,
+            78.22
+          ],
+          "text": "Longyearbyen",
+          "kind": "place",
+          "dy": -8,
+          "t": 0.4
+        }
+      ],
+      "stat": {
+        "color": "#D98B5F",
+        "t": 0.6,
+        "rows": [
+          {
+            "value": "49",
+            "label": "parties to the treaty, 2026"
+          }
+        ],
+        "source": "Source: Wikipedia, Svalbard Treaty"
+      },
+      "from": 325,
+      "to": 514,
+      "start_s": 10.833333333333334,
+      "end_s": 17.133333333333333
+    },
+    {
+      "id": "s4",
+      "kind": "russia",
+      "objective": "Barentsburg and Pyramiden marked beside Longyearbyen",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          15.3,
+          78.38
+        ],
+        "z": 7.5
+      },
+      "tag": "Russian presence: Barentsburg, Pyramiden",
+      "overlays": [
+        {
+          "k": "point",
+          "at": [
+            14.21666667,
+            78.06666667
+          ],
+          "color": "#F2C14E",
+          "r": 11,
+          "pulse": true,
+          "t": 0.3
+        },
+        {
+          "k": "point",
+          "at": [
+            16.325,
+            78.65611111
+          ],
+          "color": "#F2C14E",
+          "r": 11,
+          "pulse": true,
+          "t": 0.7
+        },
+        {
+          "k": "point",
+          "at": [
+            15.65,
+            78.22
+          ],
+          "color": "#FFFFFF",
+          "r": 9,
+          "t": 0.2
+        },
+        {
+          "k": "label",
+          "at": [
+            14.21666667,
+            78.06666667
+          ],
+          "text": "Barentsburg",
+          "kind": "place",
+          "dy": -8,
+          "t": 0.4
+        },
+        {
+          "k": "label",
+          "at": [
+            16.325,
+            78.65611111
+          ],
+          "text": "Pyramiden",
+          "kind": "place",
+          "dy": -8,
+          "t": 0.8
+        },
+        {
+          "k": "label",
+          "at": [
+            15.65,
+            78.22
+          ],
+          "text": "Longyearbyen",
+          "kind": "place",
+          "dy": 30,
+          "t": 0.2
+        }
+      ],
+      "from": 514,
+      "to": 622,
+      "start_s": 17.133333333333333,
+      "end_s": 20.733333333333334
+    },
+    {
+      "id": "s5",
+      "kind": "article9",
+      "objective": "Back to the whole archipelago, the two readings of Article 9 side by side",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          19.4,
+          78.5
+        ],
+        "z": 5.2
+      },
+      "tag": "Article 9: two readings",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "spitsbergen",
+          "color": "#D98B5F",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "nordaustlandet",
+          "color": "#D98B5F",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "edgeoya",
+          "color": "#D98B5F",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "barentsoya",
+          "color": "#D98B5F",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.1
+        }
+      ],
+      "stat": {
+        "color": "#D98B5F",
+        "t": 0.9,
+        "rows": [
+          {
+            "value": "Norway",
+            "label": "reads it as allowing its own forces"
+          },
+          {
+            "value": "Russia",
+            "label": "disputes that reading"
+          }
+        ],
+        "source": "Source: Wikipedia, Svalbard Treaty"
+      },
+      "from": 622,
+      "to": 821,
+      "start_s": 20.733333333333334,
+      "end_s": 27.366666666666667
+    },
+    {
+      "id": "s6",
+      "kind": "zone",
+      "objective": "Wide view, the 200 nautical mile ring drawn around the islands",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          19.5,
+          79.6
+        ],
+        "z": 3.9
+      },
+      "tag": "The waters: also contested",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "spitsbergen",
+          "color": "#D98B5F",
+          "outline": "#FFFFFF",
+          "opacity": 0.55,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "nordaustlandet",
+          "color": "#D98B5F",
+          "outline": "#FFFFFF",
+          "opacity": 0.55,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "edgeoya",
+          "color": "#D98B5F",
+          "outline": "#FFFFFF",
+          "opacity": 0.55,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "barentsoya",
+          "color": "#D98B5F",
+          "outline": "#FFFFFF",
+          "opacity": 0.55,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "line",
+          "geo": "zoneRing",
+          "color": "#FFFFFF",
+          "width": 5,
+          "dash": [
+            3,
+            2
+          ],
+          "d": 2.2,
+          "t": 0.3,
+          "casing": false
+        },
+        {
+          "k": "label",
+          "at": [
+            19,
+            83.15
+          ],
+          "text": "200 nautical miles",
+          "kind": "water",
+          "t": 1
+        }
+      ],
+      "stat": {
+        "color": "#D98B5F",
+        "t": 1.4,
+        "rows": [
+          {
+            "value": "Norway",
+            "label": "treaty covers the islands and their territorial waters"
+          },
+          {
+            "value": "Russia",
+            "label": "treaty applies to the whole zone"
+          }
+        ],
+        "source": "Source: Wikipedia, Svalbard Treaty"
+      },
+      "from": 821,
+      "to": 920,
+      "start_s": 27.366666666666667,
+      "end_s": 30.666666666666668
+    },
+    {
+      "id": "s7",
+      "kind": "close",
+      "objective": "Close on the archipelago and the question",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          19.4,
+          78.5
+        ],
+        "z": 5
+      },
+      "tag": "Should the treaty change?",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "spitsbergen",
+          "color": "#D98B5F",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "nordaustlandet",
+          "color": "#D98B5F",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "edgeoya",
+          "color": "#D98B5F",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "barentsoya",
+          "color": "#D98B5F",
+          "outline": "#FFFFFF",
+          "opacity": 0.4,
+          "keep": true,
+          "t": 0.1
+        }
+      ],
+      "from": 920,
+      "to": 959,
+      "start_s": 30.666666666666668,
+      "end_s": 31.966666666666665
+    }
+  ],
+  "captions": [
+    {
+      "text": "Norway governs this Arctic archipelago,",
+      "from": 0,
+      "to": 62,
+      "words": [
+        {
+          "text": "Norway",
+          "from": 0
+        },
+        {
+          "text": "governs",
+          "from": 4
+        },
+        {
+          "text": "this",
+          "from": 14
+        },
+        {
+          "text": "Arctic",
+          "from": 24
+        },
+        {
+          "text": "archipelago,",
+          "from": 37
+        }
+      ]
+    },
+    {
+      "text": "yet it is a visa-free",
+      "from": 70,
+      "to": 107,
+      "words": [
+        {
+          "text": "yet",
+          "from": 70
+        },
+        {
+          "text": "it",
+          "from": 77
+        },
+        {
+          "text": "is",
+          "from": 82
+        },
+        {
+          "text": "a",
+          "from": 86
+        },
+        {
+          "text": "visa-free",
+          "from": 89
+        }
+      ]
+    },
+    {
+      "text": "zone.",
+      "from": 107,
+      "to": 120,
+      "words": [
+        {
+          "text": "zone.",
+          "from": 107
+        }
+      ]
+    },
+    {
+      "text": "The Svalbard Treaty,",
+      "from": 139,
+      "to": 167,
+      "words": [
+        {
+          "text": "The",
+          "from": 139
+        },
+        {
+          "text": "Svalbard",
+          "from": 142
+        },
+        {
+          "text": "Treaty,",
+          "from": 154
+        }
+      ]
+    },
+    {
+      "text": "signed in nineteen twenty,",
+      "from": 178,
+      "to": 227,
+      "words": [
+        {
+          "text": "signed",
+          "from": 178
+        },
+        {
+          "text": "in",
+          "from": 188
+        },
+        {
+          "text": "nineteen",
+          "from": 196
+        },
+        {
+          "text": "twenty,",
+          "from": 214
+        }
+      ]
+    },
+    {
+      "text": "recognises Norwegian sovereignty here.",
+      "from": 227,
+      "to": 301,
+      "words": [
+        {
+          "text": "recognises",
+          "from": 227
+        },
+        {
+          "text": "Norwegian",
+          "from": 250
+        },
+        {
+          "text": "sovereignty",
+          "from": 265
+        },
+        {
+          "text": "here.",
+          "from": 280
+        }
+      ]
+    },
+    {
+      "text": "Citizens and companies of every",
+      "from": 325,
+      "to": 371,
+      "words": [
+        {
+          "text": "Citizens",
+          "from": 325
+        },
+        {
+          "text": "and",
+          "from": 325
+        },
+        {
+          "text": "companies",
+          "from": 340
+        },
+        {
+          "text": "of",
+          "from": 349
+        },
+        {
+          "text": "every",
+          "from": 361
+        }
+      ]
+    },
+    {
+      "text": "treaty nation may live and",
+      "from": 371,
+      "to": 418,
+      "words": [
+        {
+          "text": "treaty",
+          "from": 371
+        },
+        {
+          "text": "nation",
+          "from": 377
+        },
+        {
+          "text": "may",
+          "from": 388
+        },
+        {
+          "text": "live",
+          "from": 401
+        },
+        {
+          "text": "and",
+          "from": 410
+        }
+      ]
+    },
+    {
+      "text": "work here,",
+      "from": 418,
+      "to": 435,
+      "words": [
+        {
+          "text": "work",
+          "from": 418
+        },
+        {
+          "text": "here,",
+          "from": 424
+        }
+      ]
+    },
+    {
+      "text": "and there are forty-nine parties.",
+      "from": 444,
+      "to": 494,
+      "words": [
+        {
+          "text": "and",
+          "from": 444
+        },
+        {
+          "text": "there",
+          "from": 450
+        },
+        {
+          "text": "are",
+          "from": 454
+        },
+        {
+          "text": "forty-nine",
+          "from": 458
+        },
+        {
+          "text": "parties.",
+          "from": 470
+        }
+      ]
+    },
+    {
+      "text": "Russia uses that right at",
+      "from": 514,
+      "to": 553,
+      "words": [
+        {
+          "text": "Russia",
+          "from": 514
+        },
+        {
+          "text": "uses",
+          "from": 518
+        },
+        {
+          "text": "that",
+          "from": 531
+        },
+        {
+          "text": "right",
+          "from": 542
+        },
+        {
+          "text": "at",
+          "from": 547
+        }
+      ]
+    },
+    {
+      "text": "Barentsburg and Pyramiden.",
+      "from": 553,
+      "to": 605,
+      "words": [
+        {
+          "text": "Barentsburg",
+          "from": 553
+        },
+        {
+          "text": "and",
+          "from": 571
+        },
+        {
+          "text": "Pyramiden.",
+          "from": 585
+        }
+      ]
+    },
+    {
+      "text": "Article nine bans naval bases",
+      "from": 622,
+      "to": 682,
+      "words": [
+        {
+          "text": "Article",
+          "from": 622
+        },
+        {
+          "text": "nine",
+          "from": 631
+        },
+        {
+          "text": "bans",
+          "from": 642
+        },
+        {
+          "text": "naval",
+          "from": 656
+        },
+        {
+          "text": "bases",
+          "from": 667
+        }
+      ]
+    },
+    {
+      "text": "and fortifications.",
+      "from": 682,
+      "to": 718,
+      "words": [
+        {
+          "text": "and",
+          "from": 682
+        },
+        {
+          "text": "fortifications.",
+          "from": 695
+        }
+      ]
+    },
+    {
+      "text": "Norway and Russia read that",
+      "from": 740,
+      "to": 785,
+      "words": [
+        {
+          "text": "Norway",
+          "from": 740
+        },
+        {
+          "text": "and",
+          "from": 746
+        },
+        {
+          "text": "Russia",
+          "from": 757
+        },
+        {
+          "text": "read",
+          "from": 763
+        },
+        {
+          "text": "that",
+          "from": 777
+        }
+      ]
+    },
+    {
+      "text": "article differently.",
+      "from": 785,
+      "to": 813,
+      "words": [
+        {
+          "text": "article",
+          "from": 785
+        },
+        {
+          "text": "differently.",
+          "from": 793
+        }
+      ]
+    },
+    {
+      "text": "They also disagree about the",
+      "from": 821,
+      "to": 874,
+      "words": [
+        {
+          "text": "They",
+          "from": 821
+        },
+        {
+          "text": "also",
+          "from": 833
+        },
+        {
+          "text": "disagree",
+          "from": 840
+        },
+        {
+          "text": "about",
+          "from": 856
+        },
+        {
+          "text": "the",
+          "from": 869
+        }
+      ]
+    },
+    {
+      "text": "surrounding waters.",
+      "from": 874,
+      "to": 902,
+      "words": [
+        {
+          "text": "surrounding",
+          "from": 874
+        },
+        {
+          "text": "waters.",
+          "from": 887
+        }
+      ]
+    },
+    {
+      "text": "Should it change?",
+      "from": 920,
+      "to": 934,
+      "words": [
+        {
+          "text": "Should",
+          "from": 920
+        },
+        {
+          "text": "it",
+          "from": 920
+        },
+        {
+          "text": "change?",
+          "from": 923
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 959,
+  "duration_s": 31.966666666666665
+}
