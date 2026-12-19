@@ -1,0 +1,96 @@
+{
+  "engine": "Cele-san/vox-style-animation",
+  "runner": "hyperframes@0.10.52 (npm, Apache-2.0), npx hyperframes render",
+  "what_ran": "A HyperFrames project (index.html root plus one <template> sub-composition per scene with a paused GSAP timeline, as in the vox-style-animation starter) was rendered by `npx hyperframes render` in headless Chrome. Palette read from the engine's brand-tokens.css.",
+  "tokens": {
+    "paper": "#f2ecdf",
+    "paperDeep": "#e9e1cf",
+    "ink": "#161513",
+    "yellow": "#ffd200",
+    "red": "#e5483f",
+    "cobalt": "#2f5fe8"
+  },
+  "scenes": [
+    {
+      "id": "s1-hook",
+      "start": 0,
+      "slot": 5.84
+    },
+    {
+      "id": "s2-district",
+      "start": 5.84,
+      "slot": 3.86
+    },
+    {
+      "id": "s3-circuit",
+      "start": 9.7,
+      "slot": 2
+    },
+    {
+      "id": "s4-supreme",
+      "start": 11.7,
+      "slot": 4.24
+    },
+    {
+      "id": "s5-dissent",
+      "start": 15.94,
+      "slot": 5.96
+    },
+    {
+      "id": "s6-aftermath",
+      "start": 21.9,
+      "slot": 5.45
+    }
+  ],
+  "sceneTimes": [
+    {
+      "scene": "hook",
+      "hero": 0.12
+    },
+    {
+      "scene": "district",
+      "hero": 0.3
+    },
+    {
+      "scene": "circuit",
+      "hero": 0.12
+    },
+    {
+      "scene": "supreme",
+      "hero": 0.12
+    },
+    {
+      "scene": "dissent",
+      "hero": 0.12
+    },
+    {
+      "scene": "aftermath",
+      "hero": 0.12
+    }
+  ],
+  "hyperframes_render": {
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "30/1",
+    "nb_frames": "821",
+    "duration_s": 27.366667,
+    "wall_clock_s": 92
+  },
+  "project_dir": "reports/hyperframes-project",
+  "compositions": [
+    "s1-hook.html",
+    "s2-district.html",
+    "s3-circuit.html",
+    "s4-supreme.html",
+    "s5-dissent.html",
+    "s6-aftermath.html"
+  ],
+  "logs": [
+    "reports/hyperframes-version.txt",
+    "reports/hyperframes-lint.log",
+    "reports/hyperframes-render.log"
+  ],
+  "limits": "Every illustration is drawn in HTML and CSS; no photographs, footage or logos are used, and the on-screen footer says so. The bars in the last scene show 'about the same' and carry no data.",
+  "console": []
+}

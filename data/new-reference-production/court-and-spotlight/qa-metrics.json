@@ -1,0 +1,33 @@
+{
+  "channel": "court-and-spotlight",
+  "size": "1080x1920",
+  "codec": "h264",
+  "fps": "30/1",
+  "duration_s": 27.37,
+  "within_30s": true,
+  "vertical_1080x1920": true,
+  "loudness": {
+    "integrated_lufs": -18,
+    "true_peak_dbtp": -4.59,
+    "lra": 6.5,
+    "pass": true
+  },
+  "motion": {
+    "samples_4fps": 108,
+    "mean_frame_difference": 4.176,
+    "near_static_samples": 0,
+    "near_static_share": 0
+  },
+  "narration_variant": 0,
+  "narration_s": 26.15,
+  "sound_events": 44,
+  "engines": [
+    {
+      "repo": "Cele-san/vox-style-animation",
+      "sha": "598760469edb55686208310652767a61d09f9793",
+      "license": "MIT"
+    }
+  ],
+  "claim_gate": "passed",
+  "uploaded": false
+}
