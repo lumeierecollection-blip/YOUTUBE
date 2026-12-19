@@ -1,0 +1,44 @@
+{
+  "channel_id": "48",
+  "topic_slug": "cpsc-december-2026-recalls-32-4-million-units",
+  "format": "shorts",
+  "hook": "The Consumer Product Safety Commission recalled 32.4 million units in December 2026.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "The Consumer Product Safety Commission recalled 32.4 million units in December 2026."
+    },
+    {
+      "id": "setup",
+      "voiceover": "On December 3 and December 10, the commission announced 21 total product recalls. Did these Nutribullet 600 and 900 series blenders also present burn hazards?",
+      "text_overlay": {
+        "text": "21 Recalls in December"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "Except these 20 other recalls totaled only 935,794 units, showing an extreme imbalance.",
+      "text_overlay": {
+        "text": "935,794 Units in 20 Recalls"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "The Consumer Product Safety Commission announced these 21 recalls on December 3 and December 10.",
+      "text_overlay": {
+        "text": "97% of Recalls were Nutribullet"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Capital Brands recalled 31.5 million Nutribullet units in December 2026.",
+      "text_overlay": {
+        "text": "31.5 Million Nutribullets Recalled"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://referencesource.org/news/cpsc-recalls-december-2026",
+    "https://www.prnewswire.com/news-releases/cpsc-posts-new-product-recalls-and-product-safety-warnings-to-its-web-site-302963574.html"
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "topic_slug": "cpsc-december-2026-recalls-32-4-million-units",
+  "strongest_angle": "The CPSC issued 21 recalls in December 2026 totaling 32.4 million units, with the Nutribullet recall accounting for 97% of the total volume.",
+  "key_facts": [
+    {
+      "fact": "The Consumer Product Safety Commission announced 21 product recalls in December 2026 across two specific dates, December 3 and December 10.",
+      "source_url": "https://referencesource.org/news/cpsc-recalls-december-2026",
+      "source_name": "Reference Source",
+      "confidence": "high"
+    },
+    {
+      "fact": "Capital Brands recalled approximately 31.5 million Nutribullet 600 and 900 series blenders due to identified laceration and burn hazards.",
+      "source_url": "https://www.prnewswire.com/news-releases/cpsc-posts-new-product-recalls-and-product-safety-warnings-to-its-web-site-302963574.html",
+      "source_name": "PR Newswire",
+      "confidence": "high"
+    },
+    {
+      "fact": "The remaining 20 consumer product recalls announced in December 2026 account for a combined total of approximately 935,794 units.",
+      "source_url": "https://referencesource.org/news/cpsc-recalls-december-2026",
+      "source_name": "Reference Source",
+      "confidence": "medium"
+    },
+    {
+      "fact": "Eleven of the 21 total recalls issued by the CPSC in December 2026 involved products sold on the Amazon marketplace.",
+      "source_url": "https://referencesource.org/news/cpsc-recalls-december-2026",
+      "source_name": "Reference Source",
+      "confidence": "medium"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Total December 2026 recalls",
+      "value": 21,
+      "unit": "recalls",
+      "source_url": "https://referencesource.org/news/cpsc-recalls-december-2026"
+    },
+    {
+      "label": "Total units recalled",
+      "value": 32.4,
+      "unit": "million units",
+      "source_url": "https://referencesource.org/news/cpsc-recalls-december-2026"
+    },
+    {
+      "label": "Nutribullet units recalled",
+      "value": 31.5,
+      "unit": "million units",
+      "source_url": "https://www.prnewswire.com/news-releases/cpsc-posts-new-product-recalls-and-product-safety-warnings-to-its-web-site-302963574.html"
+    },
+    {
+      "label": "Units from remaining 20 recalls",
+      "value": 935794,
+      "unit": "units",
+      "source_url": "https://referencesource.org/news/cpsc-recalls-december-2026"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "Consumer Product Safety Commission",
+      "kind": "organization"
+    },
+    {
+      "name": "Capital Brands",
+      "kind": "organization"
+    },
+    {
+      "name": "Nutribullet",
+      "kind": "object"
+    },
+    {
+      "name": "Amazon",
+      "kind": "organization"
+    },
+    {
+      "name": "Washington",
+      "kind": "place"
+    }
+  ]
+}
