@@ -2,11 +2,12 @@
   "channel": "dopamine-loop",
   "production_run": "run-50483504770-1",
   "agent": "agent-dopamine-loop",
-  "stage": "script_approved",
-  "status": "pending",
-  "timestamp": "2026-12-19T11:49:38.403Z",
+  "stage": "voice_complete",
+  "status": "ok",
+  "timestamp": "2026-12-19T11:49:54.157Z",
   "branch": "claude/preview-dopamine-loop-prod1",
   "commit": "1efacc3cc94994601cb04d5c12da9794c1e90899",
   "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/50483504770#artifacts",
-  "note": "not reviewed by the engine critic"
+  "engine": "gemini:Sulafat",
+  "wpm": 152.1
 }
