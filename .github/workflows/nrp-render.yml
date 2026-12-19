@@ -25,6 +25,7 @@ jobs:
             platform/nrp
             platform/production
             config/map-palette.json
+            config/nrp-palettes.json
             src/utils/tts_words.py
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4

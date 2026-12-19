@@ -63,6 +63,12 @@ for (const r of cfg.engines || []) extra[r] = cloneEngine(r, join(ENG, r.split("
 log("claim gate");
 const gate = await verifyClaims({ sources: story.SOURCES || { nasa: story.SRC.nasa, wp: story.SRC.wp }, claims: story.CLAIMS, outFile: join(OUT, "reports/claim-gate.json") });
 log("claim gate passed", gate.rows ? gate.rows.length : "");
+// a channel built on structured data (not prose) recomputes its numbers from the fetched data and fails the run if the story disagrees
+let facts = null;
+if (story.verify) {
+  facts = await story.verify({ fetchJson: async (u) => { const r = await fetch(u, { headers: { "User-Agent": "NewReferenceProduction/1.0" } }); if (!r.ok) throw new Error(u + " -> " + r.status); return r.json(); } });
+  J(join(OUT, "reports/data-verify.json"), facts); log("data verify passed");
+}
 
 // 3. narration: first variant whose audio fits the limit
 const env = { ...process.env, TTS_PROVIDER: "kokoro", KOKORO_VOICE: "bm_george", KOKORO_MODEL: process.env.KOKORO_MODEL || "/tmp/kk/kokoro-v1.0.onnx", KOKORO_VOICES: process.env.KOKORO_VOICES || "/tmp/kk/voices-v1.0.bin" };
@@ -87,7 +93,7 @@ writeFileSync(join(OUT, "script.md"), `# ${story.META.title}\n\n${chosen.sents.m
 const silent = join(OUT, "silent.mp4");
 let hooked = null;
 if (cfg.render) {
-  hooked = await cfg.render({ extra, timing, D, silent, sh, OUT, ENG, log });
+  hooked = await cfg.render({ extra, timing, D, silent, sh, OUT, ENG, log, facts, story });
   writeFileSync(join(OUT, "reports/render.log"), "rendered by the channel render hook (reference engine); see reports/openamm-*.log\n" + JSON.stringify(hooked.evidence, null, 2));
   log("rendered", silent, dur(silent).toFixed(2), "s");
 }

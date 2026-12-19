@@ -1,0 +1,19 @@
+{
+  "_note": "Colours for the new-reference-production channels that are not maps (map colours live in map-palette.json). Scripts read these; they do not hard-code colour.",
+  "rival-lines": {
+    "bg": "#070B10",
+    "panel": "#0C131B",
+    "pitch": "#0F2420",
+    "pitch_stripe": "#123029",
+    "line": "#6FA597",
+    "belgium": "#D8382F",
+    "belgium_glow": "#FF6A5C",
+    "japan": "#3E6FD0",
+    "ball": "#F4F1E8",
+    "trail": "#F2B84B",
+    "text": "#F4F1E8",
+    "muted": "#8DA39C",
+    "model": "#7EE0C8",
+    "warn": "#F2B84B"
+  }
+}

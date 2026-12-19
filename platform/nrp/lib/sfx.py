@@ -8,7 +8,8 @@ only exists where something happens on screen.
 
 Palettes are per channel, so the channels do not share one sound. Kinds this palette knows:
   riser, impact, whoosh, tick, chime_orbit, chime_spin, sunrise, hiss
-  and, for the map channels, ink (a pen stroke that lasts as long as the line takes to draw), stamp, paper
+  for the map channels, ink (a pen stroke that lasts as long as the line takes to draw), stamp, paper
+  and, for the pitch channel, kick, crowd (swell, dur), net
 """
 import argparse, json, wave
 import numpy as np
@@ -137,12 +138,39 @@ def paper(rng, P):
     return (s * 0.7 + crack) * env
 
 
+def kick(rng, P):
+    # a ball struck or passed: a short low thump, a leather slap and a little air; P["kick_f"] sets the body
+    n = int(0.42 * SR); t = t_of(n)
+    body = np.sin(2 * np.pi * np.cumsum(P["kick_f"] * (0.6 + 0.4 * np.exp(-t * 40))) / SR) * np.exp(-t * 22)
+    slap = hp(lp(noise(n, rng), 4200), 900) * np.exp(-t * 60) * 0.9
+    air = lp(noise(n, rng), 1500) * np.exp(-t * 14) * 0.2
+    return body + slap + air
+
+
+def crowd(dur, rng, P):
+    # a stadium murmur that swells: low band-limited noise with slow irregular modulation, then a short fall
+    n = int(dur * SR); t = t_of(n)
+    base = lp(hp(noise(n, rng), 250), P["crowd_f"])
+    mod = 0.7 + 0.3 * lp(noise(n, rng), 3.0) / (np.max(np.abs(lp(noise(n, rng), 3.0))) + 1e-9)
+    env = np.minimum(1, t / (dur * 0.8)) ** 1.6 * np.minimum(1, (dur - t) / 0.5)
+    return base * mod * env * 2.2
+
+
+def net(rng, P):
+    # ball into the net: a soft slap, a rattle of fine noise and a short low thump
+    n = int(0.9 * SR); t = t_of(n)
+    rattle = hp(noise(n, rng), 3500) * np.exp(-t * 7) * (0.5 + 0.5 * np.abs(np.sin(2 * np.pi * 27 * t)))
+    thump = np.sin(2 * np.pi * 70 * t) * np.exp(-t * 18)
+    return rattle * 0.8 + thump * 0.8
+
+
 PALETTES = {
+    "rival-lines": dict(riser_f0=110, riser_f1=520, impact_f=55, whoosh_f0=400, whoosh_f1=3200, tick_f=1900, orbit_f=440.0, spin_f=330.0, sun_f0=196.0, kick_f=95, crowd_f=1700),
     "space": dict(riser_f0=70, riser_f1=420, impact_f=62, whoosh_f0=180, whoosh_f1=4200, tick_f=2100, orbit_f=523.25, spin_f=392.0, sun_f0=196.0),
     "hidden-past": dict(riser_f0=90, riser_f1=300, impact_f=78, whoosh_f0=320, whoosh_f1=2600, tick_f=1400, orbit_f=392.0, spin_f=293.66, sun_f0=196.0),
 }
 
-GAIN = dict(riser=0.55, impact=0.9, whoosh=0.5, tick=0.32, chime_orbit=0.42, chime_spin=0.42, sunrise=0.5, hiss=0.5, ink=0.5, stamp=0.9, paper=0.45)
+GAIN = dict(riser=0.55, impact=0.9, whoosh=0.5, tick=0.32, chime_orbit=0.42, chime_spin=0.42, sunrise=0.5, hiss=0.5, ink=0.5, stamp=0.9, paper=0.45, kick=0.8, crowd=0.55, net=0.7)
 
 
 def main():
@@ -165,6 +193,9 @@ def main():
         elif k == "ink": s = ink(max(0.3, float(e.get("dur", 1.0))), rng, P)
         elif k == "stamp": s = stamp(rng, P)
         elif k == "paper": s = paper(rng, P)
+        elif k == "kick": s = kick(rng, P)
+        elif k == "crowd": s = crowd(max(1.0, float(e.get("dur", 3.0))), rng, P)
+        elif k == "net": s = net(rng, P)
         elif k == "hiss": s = hiss(max(0.6, float(e.get("dur", 2.0))), rng, P)
         else: continue
         # a riser or hiss is placed so it ENDS at its event time plus its length; others start at the event

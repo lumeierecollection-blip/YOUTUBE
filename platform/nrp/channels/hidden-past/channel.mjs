@@ -130,13 +130,17 @@ export default {
     let prev = "b", n = 0;
     const draw = (label, textfile, opts) => { const o = `d${++n}`; fc.push(`[${prev}]drawtext=fontfile=${FONT}:textfile=${textfile}:${opts}[${o}]`); prev = o; };
     const wr = (name, s) => { const f = join(rep, name); writeFileSync(f, s); return f; };
-    draw("chip", wr("t-chip.txt", "MAP: OPENANIMATEMYMAPS  ·  MODERN COASTLINES AND BORDERS SHOWN"), "fontsize=26:fontcolor=0xEFE9D8:x=40:y=70:box=1:boxcolor=0x2A2723@0.8:boxborderw=14");
-    draw("foot", wr("t-foot.txt", "SOURCE: WIKIPEDIA, TREATY OF TORDESILLAS  ·  MAP DATA: OSM, NATURAL EARTH"), "fontsize=22:fontcolor=0xEFE9D8:x=40:y=h-58:box=1:boxcolor=0x2A2723@0.8:boxborderw=10");
+    draw("chip", wr("t-chip.txt", "MAP: OPENANIMATEMYMAPS  ·  MODERN COASTLINES AND BORDERS SHOWN"), "fontsize=21:fontcolor=0xEFE9D8:x=40:y=70:box=1:boxcolor=0x2A2723@0.8:boxborderw=14");
+    draw("foot", wr("t-foot.txt", "SOURCE: WIKIPEDIA, TREATY OF TORDESILLAS  ·  MAP DATA: OSM, NATURAL EARTH"), "fontsize=17:fontcolor=0xEFE9D8:x=40:y=h-58:box=1:boxcolor=0x2A2723@0.8:boxborderw=10");
     timing.sentences.forEach((s, i) => {
       const t0s = i === 0 ? 0.15 : s.start, t1s = i === timing.sentences.length - 1 ? D : timing.sentences[i + 1].start - 0.05;
-      const f = wr(`t-cap${i}.txt`, wrap(s.text, 30));
+      const lines = wrap(s.text, 30).split("\n");
       cap.push({ scene: s.scene, from: +t0s.toFixed(2), to: +t1s.toFixed(2) });
-      draw(`cap${i}`, f, `fontsize=50:fontcolor=0xFFFFFF:x=(w-text_w)/2:y=1470:line_spacing=12:box=1:boxcolor=0x2A2723@0.82:boxborderw=22:enable='between(t,${t0s.toFixed(2)},${t1s.toFixed(2)})'`);
+      const en = `enable='between(t,${t0s.toFixed(2)},${t1s.toFixed(2)})'`;
+      // one drawtext per line: a newline inside drawtext renders as a missing-glyph box on this ffmpeg build
+      const ph = lines.length * 62 + 32;
+      fc.push(`[${prev}]drawbox=x=40:y=1448:w=1000:h=${ph}:color=0x2A2723@0.82:t=fill:${en}[d${++n}]`); prev = `d${n}`;
+      lines.forEach((ln, j) => draw(`cap${i}_${j}`, wr(`t-cap${i}-${j}.txt`, ln), `fontsize=50:fontcolor=0xFFFFFF:x=(w-text_w)/2:y=${1448 + 16 + j * 62}:${en}`));
     });
     sh("ffmpeg", ["-y", "-v", "error", "-i", raw, "-filter_complex", fc.join(";"), "-map", `[${prev}]`, "-an", "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-r", "30", "-t", String(D), silent]);
 
