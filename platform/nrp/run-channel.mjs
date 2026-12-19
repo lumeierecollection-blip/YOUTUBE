@@ -146,6 +146,17 @@ J(join(OUT, "reports/loudness.json"), loud); log("loudness", loud);
 
 const mp4 = join(OUT, `${channel}-short.mp4`);
 sh("ffmpeg", ["-y", "-v", "error", "-i", silent, "-i", final, "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", String(D), mp4]);
+// Optional Remotion pass (cfg.compose): integrates picture, mix and subtitles. The plain ffmpeg mux above stays as the fallback.
+if (cfg.compose) {
+  try {
+    const comp = await cfg.compose({ silent, final, mp4, timing, D, sh, OUT, log });
+    log("compose hook:", JSON.stringify({ ok: comp.ok, replaced: !!comp.replaced_plain_mux }));
+  } catch (e) {
+    log("compose hook failed, plain ffmpeg mux kept:", String(e.message).slice(0, 400));
+    mkdirSync(join(OUT, "reports/remotion"), { recursive: true });
+    writeFileSync(join(OUT, "reports/remotion/compose.json"), JSON.stringify({ ok: false, error: String(e.message).slice(0, 2000), note: "plain ffmpeg mux used" }, null, 2));
+  }
+}
 rmSync(silent, { force: true });
 
 // 7. QA: real frames, motion, contact sheet

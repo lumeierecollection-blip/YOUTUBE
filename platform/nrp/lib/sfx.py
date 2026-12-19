@@ -170,6 +170,7 @@ PALETTES = {
     "world-view": dict(riser_f0=60, riser_f1=240, impact_f=48, whoosh_f0=260, whoosh_f1=2200, tick_f=2600, orbit_f=349.23, spin_f=261.63, sun_f0=174.6),
     "court-and-spotlight": dict(riser_f0=100, riser_f1=380, impact_f=66, whoosh_f0=300, whoosh_f1=2800, tick_f=1700, orbit_f=392.0, spin_f=329.63, sun_f0=196.0),
     "hidden-past": dict(riser_f0=90, riser_f1=300, impact_f=78, whoosh_f0=320, whoosh_f1=2600, tick_f=1400, orbit_f=392.0, spin_f=293.66, sun_f0=196.0),
+    "court-and-spotlight-photo": dict(riser_f0=70, riser_f1=300, impact_f=58, whoosh_f0=240, whoosh_f1=2200, tick_f=1500, orbit_f=392.0, spin_f=293.66, sun_f0=174.6),
     "dopamine-loop": dict(riser_f0=80, riser_f1=260, impact_f=52, whoosh_f0=220, whoosh_f1=1800, tick_f=2300, orbit_f=329.63, spin_f=246.94, sun_f0=174.6),
 }
 
