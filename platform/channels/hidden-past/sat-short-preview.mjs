@@ -77,14 +77,14 @@ export default async function satShortPreview({ key, runId, tools, story }) {
   const spec = { topic: S.topic, claims, sources, sentences: first.sentences, scenes: first.scenes, compositionId: "HiddenPastSatShort", music: SOUND.music, sfxFor: SOUND.sfxFor, edgeVoice: S.edgeVoice || channel.voice.tts, style, metadata: { ...S.meta, description: S.meta.description.replace(/#Shorts/, () => "Music: " + SOUND.music.credit + ".\n\n#Shorts") }, minSeconds: 25, maxSeconds: 35, refit: (wpm) => { const x = fitFor(wpm * 0.98); return { sentences: x.sentences, scenes: x.scenes }; }, makeProps };
   const result = await runFixedShort({ key, runId, tools, spec });
 
-  // The voice track is about -19 LUFS; a Short should sit near -14. Two-pass loudnorm on the audio only, video stream copied.
+  // The voice track is about -19 LUFS; the master brief wants Shorts near -18 LUFS (-17 to -20 accepted). Two-pass loudnorm on the audio only, video stream copied.
   const ff = (args) => spawnSync("ffmpeg", args, { encoding: "utf8", maxBuffer: 1 << 26 });
-  const m = JSON.parse(ff(["-hide_banner", "-nostats", "-i", result.video, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"]).stderr.match(/\{[^{}]*"input_i"[^{}]*\}/)[0]);
+  const m = JSON.parse(ff(["-hide_banner", "-nostats", "-i", result.video, "-af", "loudnorm=I=-18:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"]).stderr.match(/\{[^{}]*"input_i"[^{}]*\}/)[0]);
   const tmp = result.video.replace(/\.mp4$/, ".norm.mp4");
-  const n = ff(["-y", "-i", result.video, "-c:v", "copy", "-af", `loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}`, "-ar", "48000", "-c:a", "aac", "-b:a", "192k", tmp]);
+  const n = ff(["-y", "-i", result.video, "-c:v", "copy", "-af", `loudnorm=I=-18:TP=-1.5:LRA=11:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}`, "-ar", "48000", "-c:a", "aac", "-b:a", "192k", tmp]);
   if (n.status !== 0) throw new Error(`loudnorm failed: ${String(n.stderr).slice(-300)}`);
   renameSync(tmp, result.video);
-  tools.write("loudness.json", { before: m, target: "I=-14 TP=-1.5" });
+  tools.write("loudness.json", { before: m, target: "I=-18 TP=-1.5" });
   tools.write("quality-report.json", { format: `${S.formatPrefix || "hidden_past_satellite_short"}_${storyName}`, technical: result.qa });
 }
 
