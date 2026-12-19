@@ -84,7 +84,7 @@ const S = (scene, text, claims = [], extra = {}) => ({ scene, text, claims, ...e
 export const VARIANTS = [
   [
     S("hook", "Twelve seconds after Courtois caught a Japan corner, Belgium scored the winner.", ["D1", "D3", "W3"]),
-    S("level", "Ninety-three minutes in, it was level. Japan had led by two.", ["W1", "W2"]),
+    S("level", "Ninety-three minutes in, it was level, after Japan had led by two.", ["W1", "W2"]),
     S("keeper", "Courtois, inside his own six-yard box, found Kevin De Bruyne.", ["D1", "D2", "W3"]),
     S("carry", "De Bruyne drove up the middle, then slid it wide to Thomas Meunier.", ["D2", "W3"]),
     S("finish", "Meunier squared it, Lukaku dummied, and Chadli finished.", ["D2", "D4", "W3"]),
@@ -92,7 +92,7 @@ export const VARIANTS = [
   ],
   [
     S("hook", "Twelve seconds after Courtois caught a Japan corner, Belgium scored the winner.", ["D1", "D3", "W3"]),
-    S("level", "It was level at ninety-three minutes. Japan had led by two.", ["W1", "W2"]),
+    S("level", "It was level at ninety-three minutes, after Japan had led by two.", ["W1", "W2"]),
     S("keeper", "Courtois found Kevin De Bruyne.", ["D2", "W3"]),
     S("carry", "De Bruyne drove forward, then slid it wide to Thomas Meunier.", ["D2", "W3"]),
     S("finish", "Meunier squared it, Lukaku dummied, and Chadli finished.", ["D2", "D4", "W3"]),
