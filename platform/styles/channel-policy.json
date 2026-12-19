@@ -1,0 +1,13 @@
+{
+  "_note": "Style-vs-channel rules. 'prefer' families are the natural fit, 'warn' families conflict with the channel's editorial line in config/channel-registry.json (a warning is raised and recorded, the render is not silently changed), 'block' is refused outright. Rules come from the registry's editorial/visual text; they are not taste.",
+  "channels": {
+    "ai-tested": { "prefer": ["Popular Explainer Looks", "Data & Information", "Print"], "warn": ["Cosmic & Psychedelic", "Retro UI & Neon", "Art & Design Movements", "Painterly"], "warn_reason": "registry: clean tech journalism on white, restrained colour, purple must not dominate", "block": [] },
+    "hidden-past": { "prefer": ["Print", "Paper & Craft", "Popular Explainer Looks"], "warn": ["Retro UI & Neon", "Cosmic & Psychedelic", "Retro Digital", "Light & Imaging"], "warn_reason": "registry: evidence-led history on white or warm archival paper; archival photos never move (no zoom, no Ken Burns)", "photo_motion_forbidden": true, "block": [] },
+    "rival-lines": { "prefer": ["Data & Information", "Popular Explainer Looks"], "warn": ["Cosmic & Psychedelic", "Painterly", "Hand-Drawn"], "warn_reason": "registry: measured football analysis; no invented events, positions or stats", "block": [] },
+    "court-and-spotlight": { "prefer": ["Popular Explainer Looks", "Print", "Paper & Craft", "Data & Information"], "warn": ["Cosmic & Psychedelic", "Retro UI & Neon"], "warn_reason": "registry: allegations are labelled as allegations; tone must not read as entertainment for serious cases", "block": [] },
+    "red-space-facts": { "prefer": ["Dimensional", "Light & Imaging", "Data & Information"], "warn": ["Hand-Drawn", "Paper & Craft", "Popular Explainer Looks"], "warn_reason": "owner feedback: flat cute explainer looks read as kids content for the space channel", "block": [] },
+    "gray-matter": { "prefer": ["Data & Information", "Illustration"], "warn": ["Cosmic & Psychedelic", "Retro UI & Neon"], "warn_reason": "registry: the existing approved Gray Matter output is the only baseline; every structure labelled accurately", "block": [] },
+    "dopamine-loop": { "prefer": ["Illustration", "Data & Information"], "warn": ["Hand-Drawn", "Popular Explainer Looks"], "warn_reason": "registry: not cartoon psychology; never diagnoses the viewer", "block": [] },
+    "world-view": { "prefer": ["Data & Information", "Print"], "warn": ["Cosmic & Psychedelic", "Retro UI & Neon", "Painterly"], "warn_reason": "registry: neutral geopolitics with realistic maps", "block": [] }
+  }
+}

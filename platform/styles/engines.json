@@ -1,0 +1,44 @@
+{
+  "_note": "One record per candidate repo. status is what was actually tested, not what the README promises. sha is the commit that was cloned.",
+  "engines": [
+    {
+      "id": "faceless-canvas",
+      "repo": "https://github.com/kevinbadi/claude-motion-faceless-skills",
+      "sha": "ca04944b268c38d0c7218069f312b425781ce834",
+      "licence": "MIT",
+      "render_method": "canvas scene drawn per frame in headless Chrome (puppeteer-core), synthesized Web Audio sound, ffmpeg encode",
+      "entry": "skills/motion-styles/engine/render.mjs",
+      "deps": [
+        "node >= 20",
+        "puppeteer-core",
+        "google-chrome (CHROME_PATH)",
+        "ffmpeg"
+      ],
+      "inputs": "style id + optional scene.js defining window.SCENE {duration, draw, score}",
+      "outputs": "mp4 (h264 + aac) or jpg stills; 16:9 or 9:16",
+      "paid_api": false,
+      "actions_compatible": true,
+      "tested": "74 of 86 indexed styles render stills in GitHub Actions (run 50425710858); 12 indexed styles fail and are excluded; one 9:16 mp4 with sound rendered",
+      "decision": "adopt"
+    },
+    {
+      "id": "opus-motion-library",
+      "repo": "https://github.com/GovinduSasanka/opus-motion-library",
+      "sha": "not pinned yet: the clone script records it to commit.txt in the CI artifact",
+      "licence": "MIT (library); Remotion carries its own company licence",
+      "render_method": "node cli/mgl.mjs gallery|render|still; 3D needs gl swangle on GPU-less runners",
+      "paid_api": false,
+      "actions_compatible": true,
+      "tested": "149 styles examined in earlier rounds; not yet folded into this catalogue",
+      "decision": "defer: add in the next increment from its own index"
+    },
+    {
+      "id": "explainer-video",
+      "repo": "https://github.com/doorlessai/explainer-video",
+      "licence": "MIT",
+      "tested": "132-133 styles listed; one style (3d-globe-network) rendered in 10 min 20 s for 24 s on a free runner; 3D styles are too slow without scene splitting",
+      "decision": "defer: add in the next increment from its own index",
+      "sha": "not pinned yet"
+    }
+  ]
+}
