@@ -111,7 +111,7 @@
       c.beginPath(); c.ellipse(x, y, r * 0.8, r * 1.08, -0.25 + 0.03 * Math.sin(t * 2 + k), 0, Math.PI * 2); c.stroke();
     }
     c.setLineDash([]);
-    if (since < 1.2) {
+    if (since >= 0 && since < 1.2) {
       const q = since / 1.2;
       c.strokeStyle = `rgba(255,205,140,${0.7 * (1 - q)})`; c.lineWidth = 4; c.beginPath(); c.arc(x, y, 60 + 380 * E.out(q), 0, Math.PI * 2); c.stroke();
       c.strokeStyle = `rgba(255,205,140,${0.45 * (1 - q)})`; c.beginPath(); c.arc(x, y, 30 + 250 * E.out(q), 0, Math.PI * 2); c.stroke();
