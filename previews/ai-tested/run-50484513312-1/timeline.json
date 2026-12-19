@@ -1,0 +1,372 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "treatment": "kinetic-question",
+      "sentenceIds": [
+        "f1"
+      ],
+      "from": 0,
+      "to": 95,
+      "start_s": 0,
+      "end_s": 3.1666666666666665
+    },
+    {
+      "id": "s2",
+      "kind": "setup",
+      "treatment": "process-diagram",
+      "sentenceIds": [
+        "f2"
+      ],
+      "from": 95,
+      "to": 198,
+      "start_s": 3.1666666666666665,
+      "end_s": 6.6
+    },
+    {
+      "id": "s3",
+      "kind": "terminal",
+      "treatment": "terminal-demo",
+      "sentenceIds": [
+        "f3"
+      ],
+      "from": 198,
+      "to": 276,
+      "start_s": 6.6,
+      "end_s": 9.2
+    },
+    {
+      "id": "s4",
+      "kind": "score",
+      "treatment": "bar-chart",
+      "sentenceIds": [
+        "f4",
+        "f5"
+      ],
+      "from": 276,
+      "to": 483,
+      "start_s": 9.2,
+      "end_s": 16.1
+    },
+    {
+      "id": "s5",
+      "kind": "split",
+      "treatment": "split-comparison",
+      "sentenceIds": [
+        "f6"
+      ],
+      "from": 483,
+      "to": 592,
+      "start_s": 16.1,
+      "end_s": 19.733333333333334
+    },
+    {
+      "id": "s6",
+      "kind": "miss",
+      "treatment": "before-after-numbers",
+      "sentenceIds": [
+        "f7"
+      ],
+      "from": 592,
+      "to": 726,
+      "start_s": 19.733333333333334,
+      "end_s": 24.2
+    },
+    {
+      "id": "s7",
+      "kind": "close",
+      "treatment": "verdict-panel",
+      "sentenceIds": [
+        "f8"
+      ],
+      "headline": "AI can count. Just not every model.",
+      "from": 726,
+      "to": 849,
+      "start_s": 24.2,
+      "end_s": 28.3
+    }
+  ],
+  "captions": [
+    {
+      "text": "Can AI count letters",
+      "from": 0,
+      "to": 73,
+      "words": [
+        {
+          "text": "Can",
+          "from": 0
+        },
+        {
+          "text": "AI",
+          "from": 14
+        },
+        {
+          "text": "count",
+          "from": 26
+        },
+        {
+          "text": "letters",
+          "from": 55
+        }
+      ]
+    },
+    {
+      "text": "We gave two models twenty",
+      "from": 95,
+      "to": 146,
+      "words": [
+        {
+          "text": "We",
+          "from": 95
+        },
+        {
+          "text": "gave",
+          "from": 103
+        },
+        {
+          "text": "two",
+          "from": 108
+        },
+        {
+          "text": "models",
+          "from": 119
+        },
+        {
+          "text": "twenty",
+          "from": 134
+        }
+      ]
+    },
+    {
+      "text": "questions",
+      "from": 151,
+      "to": 173,
+      "words": [
+        {
+          "text": "questions",
+          "from": 151
+        }
+      ]
+    },
+    {
+      "text": "Both got strawberry right",
+      "from": 198,
+      "to": 249,
+      "words": [
+        {
+          "text": "Both",
+          "from": 198
+        },
+        {
+          "text": "got",
+          "from": 198
+        },
+        {
+          "text": "strawberry",
+          "from": 208
+        },
+        {
+          "text": "right",
+          "from": 224
+        }
+      ]
+    },
+    {
+      "text": "OpenAI's GPT-OSS",
+      "from": 276,
+      "to": 314,
+      "words": [
+        {
+          "text": "OpenAI's",
+          "from": 276
+        },
+        {
+          "text": "GPT-OSS",
+          "from": 292
+        }
+      ]
+    },
+    {
+      "text": "got all twenty",
+      "from": 329,
+      "to": 386,
+      "words": [
+        {
+          "text": "got",
+          "from": 329
+        },
+        {
+          "text": "all",
+          "from": 343
+        },
+        {
+          "text": "twenty",
+          "from": 360
+        }
+      ]
+    },
+    {
+      "text": "Google's Flash-Lite got eleven",
+      "from": 406,
+      "to": 469,
+      "words": [
+        {
+          "text": "Google's",
+          "from": 406
+        },
+        {
+          "text": "Flash-Lite",
+          "from": 413
+        },
+        {
+          "text": "got",
+          "from": 426
+        },
+        {
+          "text": "eleven",
+          "from": 449
+        }
+      ]
+    },
+    {
+      "text": "On random letters",
+      "from": 483,
+      "to": 514,
+      "words": [
+        {
+          "text": "On",
+          "from": 483
+        },
+        {
+          "text": "random",
+          "from": 488
+        },
+        {
+          "text": "letters",
+          "from": 498
+        }
+      ]
+    },
+    {
+      "text": "just three of ten",
+      "from": 527,
+      "to": 578,
+      "words": [
+        {
+          "text": "just",
+          "from": 527
+        },
+        {
+          "text": "three",
+          "from": 531
+        },
+        {
+          "text": "of",
+          "from": 549
+        },
+        {
+          "text": "ten",
+          "from": 559
+        }
+      ]
+    },
+    {
+      "text": "It found five Os in",
+      "from": 592,
+      "to": 647,
+      "words": [
+        {
+          "text": "It",
+          "from": 592
+        },
+        {
+          "text": "found",
+          "from": 598
+        },
+        {
+          "text": "five",
+          "from": 603
+        },
+        {
+          "text": "Os",
+          "from": 620
+        },
+        {
+          "text": "in",
+          "from": 638
+        }
+      ]
+    },
+    {
+      "text": "onomatopoeia",
+      "from": 647,
+      "to": 671,
+      "words": [
+        {
+          "text": "onomatopoeia",
+          "from": 647
+        }
+      ]
+    },
+    {
+      "text": "not four",
+      "from": 683,
+      "to": 695,
+      "words": [
+        {
+          "text": "not",
+          "from": 683
+        },
+        {
+          "text": "four",
+          "from": 683
+        }
+      ]
+    },
+    {
+      "text": "AI can count",
+      "from": 726,
+      "to": 767,
+      "words": [
+        {
+          "text": "AI",
+          "from": 726
+        },
+        {
+          "text": "can",
+          "from": 727
+        },
+        {
+          "text": "count",
+          "from": 748
+        }
+      ]
+    },
+    {
+      "text": "just not every model",
+      "from": 776,
+      "to": 822,
+      "words": [
+        {
+          "text": "just",
+          "from": 776
+        },
+        {
+          "text": "not",
+          "from": 784
+        },
+        {
+          "text": "every",
+          "from": 796
+        },
+        {
+          "text": "model",
+          "from": 811
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 849,
+  "duration_s": 28.3
+}
