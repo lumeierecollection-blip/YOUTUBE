@@ -1,0 +1,32 @@
+{
+  "engine": "axisrow/open-solar-system",
+  "planets_created": 8,
+  "venus": {
+    "nameEn": "Venus",
+    "radius": 4.5,
+    "distance": 120,
+    "hasAtmosphere": true,
+    "texture_px": [
+      1024,
+      512
+    ]
+  },
+  "earth": {
+    "nameEn": "Earth",
+    "radius": 5
+  },
+  "stage": "doorlessai/explainer-video ExplainerStage",
+  "model": {
+    "ORBIT_D": 224.701,
+    "SPIN_D": 243.025,
+    "SOLAR_D": 116.75203115713045,
+    "sunrises": [
+      300,
+      416.75203115713043
+    ],
+    "yearEnd": 514.701
+  },
+  "console": [
+    "warning: [.WebGL-0x1984003aba00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+  ]
+}

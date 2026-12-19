@@ -1,0 +1,38 @@
+{
+  "channel": "red-space-facts",
+  "size": "1080x1920",
+  "codec": "h264",
+  "fps": "30/1",
+  "duration_s": 25.14,
+  "within_30s": true,
+  "vertical_1080x1920": true,
+  "loudness": {
+    "integrated_lufs": -18.16,
+    "true_peak_dbtp": -3.73,
+    "lra": 4.8,
+    "pass": true
+  },
+  "motion": {
+    "samples_4fps": 100,
+    "mean_frame_difference": 8.611,
+    "near_static_samples": 0,
+    "near_static_share": 0
+  },
+  "narration_variant": 0,
+  "narration_s": 23.94,
+  "sound_events": 33,
+  "engines": [
+    {
+      "repo": "doorlessai/explainer-video",
+      "sha": "47369c4ae24036b039a5edf14ee260b03a516355",
+      "license": "MIT"
+    },
+    {
+      "repo": "axisrow/open-solar-system",
+      "sha": "4ecd83fe0240eb08a56444bc338a767c3500203f",
+      "license": "MIT"
+    }
+  ],
+  "claim_gate": "passed",
+  "uploaded": false
+}

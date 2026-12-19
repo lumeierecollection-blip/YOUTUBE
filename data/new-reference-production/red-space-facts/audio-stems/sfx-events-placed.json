@@ -1,0 +1,200 @@
+[
+ {
+  "kind": "riser",
+  "t": 0.0,
+  "len_s": 1.43,
+  "what": "camera dolly toward Venus"
+ },
+ {
+  "kind": "impact",
+  "t": 0.78,
+  "len_s": 1.9,
+  "what": "headline A DAY LASTS LONGER THAN A YEAR builds"
+ },
+ {
+  "kind": "whoosh",
+  "t": 2.6,
+  "len_s": 0.9,
+  "what": "camera flight into the numbers scene"
+ },
+ {
+  "kind": "tick",
+  "t": 3.028,
+  "len_s": 0.09,
+  "what": "simulated clock passes 12.5 days"
+ },
+ {
+  "kind": "tick",
+  "t": 3.396,
+  "len_s": 0.09,
+  "what": "simulated clock passes 25.0 days"
+ },
+ {
+  "kind": "tick",
+  "t": 3.728,
+  "len_s": 0.09,
+  "what": "simulated clock passes 37.5 days"
+ },
+ {
+  "kind": "tick",
+  "t": 4.038,
+  "len_s": 0.09,
+  "what": "simulated clock passes 50.0 days"
+ },
+ {
+  "kind": "tick",
+  "t": 4.331,
+  "len_s": 0.09,
+  "what": "simulated clock passes 62.5 days"
+ },
+ {
+  "kind": "tick",
+  "t": 4.612,
+  "len_s": 0.09,
+  "what": "simulated clock passes 75.0 days"
+ },
+ {
+  "kind": "tick",
+  "t": 4.886,
+  "len_s": 0.09,
+  "what": "simulated clock passes 87.5 days"
+ },
+ {
+  "kind": "tick",
+  "t": 5.153,
+  "len_s": 0.09,
+  "what": "simulated clock passes 100.0 days"
+ },
+ {
+  "kind": "tick",
+  "t": 5.418,
+  "len_s": 0.09,
+  "what": "simulated clock passes 112.5 days"
+ },
+ {
+  "kind": "tick",
+  "t": 5.68,
+  "len_s": 0.09,
+  "what": "simulated clock passes 125.0 days"
+ },
+ {
+  "kind": "tick",
+  "t": 5.942,
+  "len_s": 0.09,
+  "what": "simulated clock passes 137.5 days"
+ },
+ {
+  "kind": "tick",
+  "t": 6.207,
+  "len_s": 0.09,
+  "what": "simulated clock passes 150.0 days"
+ },
+ {
+  "kind": "tick",
+  "t": 6.474,
+  "len_s": 0.09,
+  "what": "simulated clock passes 162.5 days"
+ },
+ {
+  "kind": "tick",
+  "t": 6.748,
+  "len_s": 0.09,
+  "what": "simulated clock passes 175.0 days"
+ },
+ {
+  "kind": "tick",
+  "t": 7.029,
+  "len_s": 0.09,
+  "what": "simulated clock passes 187.5 days"
+ },
+ {
+  "kind": "tick",
+  "t": 7.322,
+  "len_s": 0.09,
+  "what": "simulated clock passes 200.0 days"
+ },
+ {
+  "kind": "tick",
+  "t": 7.632,
+  "len_s": 0.09,
+  "what": "simulated clock passes 212.5 days"
+ },
+ {
+  "kind": "chime_orbit",
+  "t": 7.956,
+  "len_s": 2.4,
+  "what": "orbit dial closes at 224.7 days"
+ },
+ {
+  "kind": "tick",
+  "t": 7.964,
+  "len_s": 0.09,
+  "what": "simulated clock passes 225.0 days"
+ },
+ {
+  "kind": "tick",
+  "t": 8.332,
+  "len_s": 0.09,
+  "what": "simulated clock passes 237.5 days"
+ },
+ {
+  "kind": "chime_spin",
+  "t": 8.511,
+  "len_s": 2.4,
+  "what": "spin dial closes at 243.0 days"
+ },
+ {
+  "kind": "whoosh",
+  "t": 8.76,
+  "len_s": 0.9,
+  "what": "camera flight into the backwards scene"
+ },
+ {
+  "kind": "whoosh",
+  "t": 11.78,
+  "len_s": 0.9,
+  "what": "camera flight into the solarday scene"
+ },
+ {
+  "kind": "sunrise",
+  "t": 12.013,
+  "len_s": 2.2,
+  "what": "pinned point on Venus crosses into sunlight (sunrise 1)"
+ },
+ {
+  "kind": "sunrise",
+  "t": 14.727,
+  "len_s": 2.2,
+  "what": "pinned point on Venus crosses into sunlight (sunrise 2)"
+ },
+ {
+  "kind": "whoosh",
+  "t": 17.36,
+  "len_s": 0.9,
+  "what": "camera flight into the clouds scene"
+ },
+ {
+  "kind": "hiss",
+  "t": 20.01,
+  "len_s": 2.65,
+  "what": "camera enters the cloud deck"
+ },
+ {
+  "kind": "impact",
+  "t": 22.501,
+  "len_s": 1.9,
+  "what": "whiteout, surface temperature 464 C shown"
+ },
+ {
+  "kind": "whoosh",
+  "t": 22.66,
+  "len_s": 0.9,
+  "what": "camera flight into the cta scene"
+ },
+ {
+  "kind": "impact",
+  "t": 23.404,
+  "len_s": 1.9,
+  "what": "closing question appears"
+ }
+]

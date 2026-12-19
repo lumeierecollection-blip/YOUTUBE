@@ -3,6 +3,7 @@ name: nrp-render
 on:
   push:
     branches: ["nrp/**"]
+    paths-ignore: ["data/**"]
   workflow_dispatch:
     inputs:
       channel:

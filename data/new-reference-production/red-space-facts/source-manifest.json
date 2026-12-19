@@ -1,0 +1,114 @@
+{
+  "checked_at": "2026-12-19T13:46:05.561Z",
+  "sources": {
+    "nasa": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+      "chars": 3491
+    },
+    "wp": {
+      "url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&format=json&redirects=1&titles=Venus",
+      "chars": 67047
+    }
+  },
+  "rows": [
+    {
+      "claim_id": "V1",
+      "source": "wp",
+      "phrase": "Venusian sidereal day, 243 Earth days, lasts longer than a Venusian year, 224.7 Earth days",
+      "found": true,
+      "context": "te to its anticlockwise rotation around the Sun. Therefore, Venusian sidereal day, 243 Earth days, lasts longer than a Venusian year, 224.7 Earth days. If Venus were tidally locked to the Sun, it would always h"
+    },
+    {
+      "claim_id": "V1n",
+      "source": "nasa",
+      "phrase": "Sidereal orbit period (days)",
+      "found": true,
+      "context": "Venus/Earth) Semimajor axis (10 6 km) 108.210 149.598 0.723 Sidereal orbit period (days) 224.701 365.256 0.615 Tropical orbit period (days) 224.695 "
+    },
+    {
+      "claim_id": "V1n",
+      "source": "nasa",
+      "phrase": "224.701",
+      "found": true,
+      "context": "10 6 km) 108.210 149.598 0.723 Sidereal orbit period (days) 224.701 365.256 0.615 Tropical orbit period (days) 224.695 365.242 "
+    },
+    {
+      "claim_id": "V1n",
+      "source": "nasa",
+      "phrase": "Sidereal rotation period (hrs)",
+      "found": true,
+      "context": " (deg) 3.395 0.000 - Orbit eccentricity 0.0068 0.0167 0.407 Sidereal rotation period (hrs) -5832.6 23.9345 243.690 Length of day (hrs) 2802.0 24.0000 "
+    },
+    {
+      "claim_id": "V1n",
+      "source": "nasa",
+      "phrase": "-5832.6",
+      "found": true,
+      "context": "ntricity 0.0068 0.0167 0.407 Sidereal rotation period (hrs) -5832.6 23.9345 243.690 Length of day (hrs) 2802.0 24.0000 116.750 "
+    },
+    {
+      "claim_id": "V2",
+      "source": "wp",
+      "phrase": "a very slow retrograde rotation about its axis",
+      "found": true,
+      "context": "te allowing spacecraft to save fuel. Venus has no moons and a very slow retrograde rotation about its axis, a result of competing forces of solar tidal locking and di"
+    },
+    {
+      "claim_id": "V2",
+      "source": "wp",
+      "phrase": "it rotates clockwise around its own axis, opposite to its anticlockwise rotation around the Sun",
+      "found": true,
+      "context": "otation, meaning that unlike most planets, including Earth, it rotates clockwise around its own axis, opposite to its anticlockwise rotation around the Sun. Therefore, Venusian sidereal day, 243 Earth days, lasts lo"
+    },
+    {
+      "claim_id": "V3",
+      "source": "wp",
+      "phrase": "a solar day on Venus is significantly shorter than the sidereal day, at 116.75 Earth days",
+      "found": true,
+      "context": " minutes. Because of the retrograde rotation, the length of a solar day on Venus is significantly shorter than the sidereal day, at 116.75 Earth days. One Venusian year is about 1.92 Venusian solar days. To an"
+    },
+    {
+      "claim_id": "V3",
+      "source": "wp",
+      "phrase": "One Venusian year is about 1.92 Venusian solar days",
+      "found": true,
+      "context": "cantly shorter than the sidereal day, at 116.75 Earth days. One Venusian year is about 1.92 Venusian solar days. To an observer on the surface of Venus, the Sun would rise"
+    },
+    {
+      "claim_id": "V3n",
+      "source": "nasa",
+      "phrase": "Length of day (hrs)",
+      "found": true,
+      "context": ".407 Sidereal rotation period (hrs) -5832.6 23.9345 243.690 Length of day (hrs) 2802.0 24.0000 116.750 Obliquity to orbit (deg) 177.36 23.4"
+    },
+    {
+      "claim_id": "V3n",
+      "source": "nasa",
+      "phrase": "2802.0",
+      "found": true,
+      "context": "on period (hrs) -5832.6 23.9345 243.690 Length of day (hrs) 2802.0 24.0000 116.750 Obliquity to orbit (deg) 177.36 23.44 - Inc"
+    },
+    {
+      "claim_id": "V4",
+      "source": "wp",
+      "phrase": "the Sun would rise in the west and set in the east",
+      "found": true,
+      "context": "enusian solar days. To an observer on the surface of Venus, the Sun would rise in the west and set in the east, although Venus's opaque clouds prevent observing the Sun f"
+    },
+    {
+      "claim_id": "V4",
+      "source": "wp",
+      "phrase": "Venus's opaque clouds prevent observing the Sun from the planet's surface",
+      "found": true,
+      "context": "he Sun would rise in the west and set in the east, although Venus's opaque clouds prevent observing the Sun from the planet's surface. Venus may have formed from the solar nebula with a differe"
+    },
+    {
+      "claim_id": "V5",
+      "source": "nasa",
+      "phrase": "Average temperature: 737 K (464 C)",
+      "found": true,
+      "context": "e height: 15.9 km Total mass of atmosphere: ~4.8 x 10 20 kg Average temperature: 737 K (464 C) Diurnal temperature range: ~0 Wind speeds: 0.3 to 1.0 m/s ("
+    }
+  ],
+  "missing": 0
+}
