@@ -1,6 +1,6 @@
 # Production preview index
 
-Rebuilt 2026-12-19T12:11:17.940Z. Updated when a stage finishes; this is not a live stream. MP4s are in each run's GitHub Actions artifact.
+Rebuilt 2026-12-19T12:11:20.277Z. Updated when a stage finishes; this is not a live stream. MP4s are in each run's GitHub Actions artifact.
 
 | Channel | Agent | Stage | Status | Updated | Branch @ commit | MP4 | Contact sheet | Scenes | Voice | Script | Scene plan | QA | Last success | Outstanding |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -13,4 +13,4 @@ Rebuilt 2026-12-19T12:11:17.940Z. Updated when a stage finishes; this is not a l
 | hidden-past | agent-hidden-past | visual_complete | ok | 2026-12-19T12:00:39.112Z | preview/hidden-past-baarle-kokoro @ bf7db30c | [run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/50484397696#artifacts) |  |  |  |  | [scene-plan.json](hidden-past/run-50484397696-1/scene-plan.json) |  | 2026-12-19T12:00:39.112Z |  |
 | red-space-facts | agent-red-space-facts | finished | ok | 2026-12-19T11:52:38.682Z | claude/preview-red-space-facts-prod1 @ 1efacc3c | [run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/50483497043#artifacts) | [contact-sheet.jpg](red-space-facts/run-50483497043-1/contact-sheet.jpg) | [scene-s1.jpg](red-space-facts/run-50483497043-1/scene-s1.jpg) [scene-s2.jpg](red-space-facts/run-50483497043-1/scene-s2.jpg) [scene-s3.jpg](red-space-facts/run-50483497043-1/scene-s3.jpg) [scene-s4.jpg](red-space-facts/run-50483497043-1/scene-s4.jpg) | [voice-preview.mp3](red-space-facts/run-50483497043-1/voice-preview.mp3) | [script-draft.md](red-space-facts/run-50483497043-1/script-draft.md) | [scene-plan.json](red-space-facts/run-50483497043-1/scene-plan.json) | [qa-report.json](red-space-facts/run-50483497043-1/qa-report.json) | 2026-12-19T11:52:38.682Z |  |
 | rival-lines | agent-rival-lines | visual_complete | ok | 2026-12-19T12:03:31.959Z | claude/preview-rival-lines-serious-prod1 @ 337fa8e5 | [run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/50484637303#artifacts) |  |  |  |  | [scene-plan.json](rival-lines/run-50484637303-1/scene-plan.json) |  | 2026-12-19T12:03:31.959Z |  |
-| world-view | agent-world-view | started | running | 2026-12-19T12:10:20.148Z | preview/world-view-svalbard-kokoro @ 2ad1d0be | [run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/50485502975#artifacts) |  |  |  |  |  |  | none |  |
+| world-view | agent-world-view | research_complete | ok | 2026-12-19T12:11:19.694Z | preview/world-view-svalbard-kokoro @ 2ad1d0be | [run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/50485502975#artifacts) |  |  |  |  |  |  | 2026-12-19T12:11:19.694Z |  |
