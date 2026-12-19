@@ -1,0 +1,35 @@
+{
+  "note": "Colours for the World View satellite Shorts. Same structure as hp-geo-palette.json; the overlay zone is a muted atlas terracotta instead of Hidden Past red, the locator roles use atlas tints. Colour lives here, not in code or prompts (CHECK-REGISTER SCR-13).",
+  "overlay": {
+    "zone": "#D98B5F",
+    "water": "#4F86C6",
+    "guide": "#FFFFFF",
+    "route": "#F2C14E"
+  },
+  "locator": {
+    "panel": "rgba(8,11,16,0.88)",
+    "sea": "#0d1b2a",
+    "canada": "#566b80",
+    "usa": "#8aa3bd",
+    "mexico": "#3a4756",
+    "home": "#D98B5F",
+    "neighbor": "#9DB4C8",
+    "other": "#3a4756",
+    "edge": "rgba(255,255,255,0.7)",
+    "view": "#FFD23F",
+    "marker": "#F2C14E",
+    "text": "#FFFFFF",
+    "scale": "#FFFFFF"
+  },
+  "rll": {
+    "note": "RealLifeLore Shorts frame grammar (reverse-engineering/ref-motion on claude/remaster-2026-12): black band with the channel mark on top, black fades top and bottom, white heavy captions with a dark outline, dark label chips, white-rimmed hexagon flags.",
+    "band": "#000000",
+    "mark": "#D98B5F",
+    "markText": "#FFFFFF",
+    "caption": "#FFFFFF",
+    "captionStroke": "#0b0d10",
+    "chipBg": "rgba(18,20,24,0.94)",
+    "chipText": "#FFFFFF",
+    "flagRim": "#FFFFFF"
+  }
+}

@@ -51,8 +51,9 @@ const SOUND = {
 };
 
 export default async function satShortPreview({ key, runId, tools, story }) {
-  const S = STORIES[story];
-  if (!S) throw new Error(`unknown satellite story: ${story}`);
+  const S = typeof story === "object" ? story : STORIES[story];   // an object is a story module from another channel (World View)
+  const storyName = typeof story === "object" ? S.name : story;
+  if (!S) throw new Error(`unknown satellite story: ${storyName}`);
   // 1. Every claim's text must be found in its fetched page, or nothing renders.
   const pages = {};
   for (const [k, s] of Object.entries(S.sources)) pages[k] = await pageText(s);
@@ -66,14 +67,14 @@ export default async function satShortPreview({ key, runId, tools, story }) {
 
   // 2. Script: wording and optional lines that land inside 25 to 40 seconds at this voice's measured pace.
   const style = S.voiceStyle || STYLE;   // per-story voice (RealLifeLore-paced stories set their own; see sat-stories.mjs)
-  const cal = await narrate({ text: CALIBRATION, edgeVoice: channel.voice.tts, outDir: tools.outDir, name: "calibration", style });
+  const cal = await narrate({ text: CALIBRATION, edgeVoice: S.edgeVoice || channel.voice.tts, outDir: tools.outDir, name: "calibration", style });
   const fitFor = (wpm) => { const fit = fitScript({ slots: S.slots, wpm, targetSeconds: 31.5, minSeconds: 27, maxSeconds: 34 }); return { fit, ...compactScenes({ scenes: S.scenes, sentences: fit.sentences }) }; };
   const first = fitFor(cal.wpm * 0.88);
   tools.write("script-fit.json", { measured_wpm: cal.wpm, voice: cal.engine, ...first.fit });
   console.log(`script fit: ${cal.wpm} wpm -> ${first.fit.words} words, about ${first.fit.estimated_seconds}s, ${first.sentences.length} beats`);
 
-  const makeProps = async () => ({ geo: GEO_PROPS, credit: CREDIT, sourceTag: S.sourceTag, locator: S.locator, palette: PALETTE });
-  const spec = { topic: S.topic, claims, sources, sentences: first.sentences, scenes: first.scenes, compositionId: "HiddenPastSatShort", music: SOUND.music, sfxFor: SOUND.sfxFor, edgeVoice: channel.voice.tts, style, metadata: { ...S.meta, description: S.meta.description.replace("#Shorts #geography", "Music: " + SOUND.music.credit + ".\n\n#Shorts #geography") }, minSeconds: 25, maxSeconds: 35, refit: (wpm) => { const x = fitFor(wpm * 0.98); return { sentences: x.sentences, scenes: x.scenes }; }, makeProps };
+  const makeProps = async () => ({ geo: S.geo ? { ...GEO_PROPS, ...S.geo } : GEO_PROPS, credit: CREDIT, sourceTag: S.sourceTag, locator: S.locator, palette: S.palette || PALETTE });
+  const spec = { topic: S.topic, claims, sources, sentences: first.sentences, scenes: first.scenes, compositionId: "HiddenPastSatShort", music: SOUND.music, sfxFor: SOUND.sfxFor, edgeVoice: S.edgeVoice || channel.voice.tts, style, metadata: { ...S.meta, description: S.meta.description.replace(/#Shorts/, () => "Music: " + SOUND.music.credit + ".\n\n#Shorts") }, minSeconds: 25, maxSeconds: 35, refit: (wpm) => { const x = fitFor(wpm * 0.98); return { sentences: x.sentences, scenes: x.scenes }; }, makeProps };
   const result = await runFixedShort({ key, runId, tools, spec });
 
   // The voice track is about -19 LUFS; a Short should sit near -14. Two-pass loudnorm on the audio only, video stream copied.
@@ -84,7 +85,7 @@ export default async function satShortPreview({ key, runId, tools, story }) {
   if (n.status !== 0) throw new Error(`loudnorm failed: ${String(n.stderr).slice(-300)}`);
   renameSync(tmp, result.video);
   tools.write("loudness.json", { before: m, target: "I=-14 TP=-1.5" });
-  tools.write("quality-report.json", { format: `hidden_past_satellite_short_${story}`, technical: result.qa });
+  tools.write("quality-report.json", { format: `${S.formatPrefix || "hidden_past_satellite_short"}_${storyName}`, technical: result.qa });
 }
 
 // shared with the landscape long-form (sat-long.mjs)
