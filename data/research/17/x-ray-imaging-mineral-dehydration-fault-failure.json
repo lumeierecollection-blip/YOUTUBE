@@ -1,0 +1,91 @@
+{
+  "topic_slug": "x-ray-imaging-mineral-dehydration-fault-failure",
+  "strongest_angle": "Using time-resolved X-ray microtomography at the European Synchrotron Radiation Facility beamline ID19, researchers demonstrated how mineral dehydration in a gypsum gouge reorganizes fault architecture and drives brittle failure.",
+  "key_facts": [
+    {
+      "fact": "At beamline ID19 of the European Synchrotron Radiation Facility in Grenoble, France, researchers used time-resolved X-ray microtomography to track the microstructural evolution of a gypsum gouge.",
+      "source_url": "https://www.esrf.fr/home/news/spotlight/content-news/spotlight/x-ray-imaging-reveals-how-mineral-dehydration-can-trigger-geological-fault-failure.html",
+      "source_name": "European Synchrotron Radiation Facility",
+      "confidence": "high"
+    },
+    {
+      "fact": "Scans during the direct shear deformation experiment at the European Synchrotron Radiation Facility were acquired approximately every 2-3 minutes.",
+      "source_url": "https://www.esrf.fr/home/news/spotlight/content-news/spotlight/x-ray-imaging-reveals-how-mineral-dehydration-can-trigger-geological-fault-failure.html",
+      "source_name": "European Synchrotron Radiation Facility",
+      "confidence": "high"
+    },
+    {
+      "fact": "Researchers including Nick Harpers, David Storz, Leander Fox, Arthur Ng, and James Gilgannon published findings on framework-driven dehydration embrittlement in gypsum fault gouge in Nature Communications.",
+      "source_url": "https://www.nature.com/articles/s41467-026-79093-5",
+      "source_name": "Nature Communications",
+      "confidence": "high"
+    },
+    {
+      "fact": "Scientists utilized a deformation apparatus called the Heitt Mjolnir Cell developed at RWTH Aachen University and tested at the European Synchrotron Radiation Facility.",
+      "source_url": "https://www.rwth-aachen.de/cms/root/wir/aktuell/pressemitteilungen/dossiers/dossiers-erdbeben/~bstqhg/mit-roentgenstrahlen-den-ursachen-von-er/?lidx=1",
+      "source_name": "RWTH Aachen University",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Scan interval minimum",
+      "value": 2,
+      "unit": "minutes",
+      "source_url": "https://www.esrf.fr/home/news/spotlight/content-news/spotlight/x-ray-imaging-reveals-how-mineral-dehydration-can-trigger-geological-fault-failure.html"
+    },
+    {
+      "label": "Scan interval maximum",
+      "value": 3,
+      "unit": "minutes",
+      "source_url": "https://www.esrf.fr/home/news/spotlight/content-news/spotlight/x-ray-imaging-reveals-how-mineral-dehydration-can-trigger-geological-fault-failure.html"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "European Synchrotron Radiation Facility",
+      "kind": "organization"
+    },
+    {
+      "name": "ID19",
+      "kind": "object"
+    },
+    {
+      "name": "Grenoble",
+      "kind": "place"
+    },
+    {
+      "name": "France",
+      "kind": "place"
+    },
+    {
+      "name": "Nick Harpers",
+      "kind": "person"
+    },
+    {
+      "name": "David Storz",
+      "kind": "person"
+    },
+    {
+      "name": "Leander Fox",
+      "kind": "person"
+    },
+    {
+      "name": "Arthur Ng",
+      "kind": "person"
+    },
+    {
+      "name": "James Gilgannon",
+      "kind": "person"
+    },
+    {
+      "name": "RWTH Aachen University",
+      "kind": "organization"
+    },
+    {
+      "name": "Heitt Mjolnir Cell",
+      "kind": "object"
+    }
+  ]
+}

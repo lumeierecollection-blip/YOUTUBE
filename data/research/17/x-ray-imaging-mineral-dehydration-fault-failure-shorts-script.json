@@ -1,0 +1,74 @@
+{
+  "channel_id": "17",
+  "topic_slug": "x-ray-imaging-mineral-dehydration-fault-failure",
+  "format": "shorts",
+  "hook": "At the European Synchrotron Radiation Facility, researchers proved gypsum dehydration triggers sudden, violent fault failure.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "At the European Synchrotron Radiation Facility, researchers proved gypsum dehydration triggers sudden, violent fault failure.",
+      "visual_cue": "Macro shot of shifting geological fault layers.",
+      "sfx_cue": "Low sub-bass rumble that cuts out abruptly.",
+      "b_roll": [
+        "Geological fault line cross-section illustration"
+      ],
+      "text_overlay": {
+        "text": "Fault failure triggered by dehydration"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "In Grenoble, France, the team tracked mineral changes in gypsum gouge using beamline ID19. Does mineral dehydration inside the Heitt Mjolnir Cell, a specialized deformation apparatus, drive catastrophic fault failure?",
+      "visual_cue": "Laboratory interior at the European Synchrotron Radiation Facility in Grenoble.",
+      "sfx_cue": "Mechanical whirring of scientific equipment.",
+      "b_roll": [
+        "European Synchrotron Radiation Facility exterior in France",
+        "Heitt Mjolnir Cell laboratory apparatus close-up"
+      ],
+      "text_overlay": {
+        "text": "Simulating fault stress at ID19"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "However, the team tracked this structural breakdown by scanning the gypsum gouge every 2 to 3 minutes.",
+      "visual_cue": "Time-lapse visualization of mineral particle shifts.",
+      "sfx_cue": "High-pitched digital shutter click repeated.",
+      "b_roll": [
+        "Time-resolved X-ray microtomography scan output"
+      ],
+      "text_overlay": {
+        "text": "Scans acquired every 2-3 minutes"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Researchers at the European Synchrotron Radiation Facility tracked this microstructural evolution every 2 to 3 minutes.",
+      "visual_cue": "Digital 3D model of gypsum gouge structure.",
+      "sfx_cue": "Sharp cracking sound effect synced to structural collapse.",
+      "b_roll": [
+        "Nature Communications journal logo",
+        "3D reconstruction of gypsum fault gouge"
+      ],
+      "text_overlay": {
+        "text": "Mineral dehydration forces structural collapse"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Nick Harpers and his team published these findings on gypsum fault gouge in Nature Communications.",
+      "visual_cue": "Wide shot of a mountain range fault line.",
+      "sfx_cue": "Wind blowing over a rocky landscape.",
+      "b_roll": [
+        "Geological fault line in nature"
+      ],
+      "text_overlay": {
+        "text": "Dehydration embrittlement"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.esrf.fr/home/news/spotlight/content-news/spotlight/x-ray-imaging-reveals-how-mineral-dehydration-can-trigger-geological-fault-failure.html",
+    "https://www.nature.com/articles/s41467-026-79093-5"
+  ]
+}
