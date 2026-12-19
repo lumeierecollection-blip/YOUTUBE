@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Venus: a day longer than a year</title>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+// Red Space Facts, new reference production. Engines (both unmodified, pinned in platform/nrp/ref-engines.json):
+//   doorlessai/explainer-video: ExplainerStage (deterministic seek, 9:16 stage, text registry), Three.js renderer, headless capture.
+//   axisrow/open-solar-system: createPlanets() builds the Venus and Earth meshes, atmospheres and procedural surface textures.
+// Everything here is a pure function of t. Planet sizes and the 120-unit orbit radius are the engine's artistic scale, not physical scale.
+import * as THREE from "three";
+import { ExplainerStage } from "/core/runtime/stage.js";
+import { clamp, lerp, smoothstep } from "/core/runtime/motion.js";
+import { createPlanets } from "/vendor/open-solar-system/js/planets.js";
+
+let seed = 0x5eed;
+const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+Math.random = rnd; // the engine seeds its textures and start angles from Math.random; make them repeatable
+
+const TAU = Math.PI * 2;
+const ORBIT_D = 224.701, SPIN_D = 5832.6 / 24, SOLAR_D = 1 / (1 / SPIN_D + 1 / ORBIT_D); // NASA fact sheet figures; SOLAR_D comes out as 116.75
+const timing = await (await fetch("/nrp/red-space-facts/timing.json")).json();
+const KEYS = ["hook", "numbers", "backwards", "solarday", "clouds", "cta"];
+const sent = Object.fromEntries(timing.sentences.map((s) => [s.scene, s]));
+const win = {};
+KEYS.forEach((k, i) => { win[k] = { a: i === 0 ? 0 : sent[k].start, b: i === KEYS.length - 1 ? timing.duration : sent[KEYS[i + 1]].start }; });
+
+const st = new ExplainerStage({ id: "red-space-venus", title: "Venus: a day longer than a year", bg: "#03050A", duration: timing.duration, fps: 30 });
+const W = st.W, H = st.H;
+const C = { bg: "#03050A", red: "#FF4B3A", cream: "#F2E9DC", amber: "#FFB23E", dim: "#9A8F86" };
+const SANS = '"Helvetica Neue", Arial, "Liberation Sans", "DejaVu Sans", sans-serif';
+const MONO = '"DejaVu Sans Mono", "Liberation Mono", Menlo, monospace';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false);
+renderer.setClearColor(0x03050a, 1);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(32, W / H, 0.1, 3000);
+const inCam = new THREE.PerspectiveCamera(30, 1, 0.1, 3000);
+
+// ---- engine planets -------------------------------------------------------
+const planets = createPlanets();
+const byName = (n) => planets.find((p) => p.data.nameEn === n);
+const venus = byName("Venus"), earth = byName("Earth");
+for (const p of planets) p.group.visible = false;
+for (const p of [venus, earth]) {
+  p.group.visible = true; p.orbitLine.visible = false;
+  p.orbitContainer.rotation.x = 0; p.mesh.rotation.z = 0;
+  const m = p.mesh.material; m.emissiveIntensity = 0.05; // the engine self-lights its planets; lower it so the terminator and sunrise read
+  for (const tex of [m.map, m.emissiveMap]) if (tex) tex.colorSpace = THREE.SRGBColorSpace;
+  m.needsUpdate = true;
+  p.pivot.children.forEach((c) => { if (c !== p.mesh) c.rotation.y = 0; });
+}
+scene.add(venus.group, earth.group);
+const R = venus.data.radius, DIST = venus.data.distance, RE = earth.data.radius;
+
+// the Sun: real light source at the origin plus a glow sprite
+const sunLight = new THREE.PointLight(0xfff2dd, 2.6e4, 0, 2); scene.add(sunLight);
+scene.add(new THREE.AmbientLight(0x1a1a24, 0.35));
+function glowTexture(inner, outer) {
+  const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d");
+  const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, inner); gr.addColorStop(0.18, outer); gr.addColorStop(1, "rgba(0,0,0,0)");
+  g.fillStyle = gr; g.fillRect(0, 0, 256, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const sunSprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture("rgba(255,250,235,1)", "rgba(255,170,90,0.55)"), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
+sunSprite.scale.set(95, 95, 1); scene.add(sunSprite);
+
+// stars
+const starGroup = new THREE.Group();
+{
+  const n = 4200, pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) {
+    const u = rnd() * 2 - 1, a = rnd() * TAU, s = Math.sqrt(1 - u * u), r = 900 + rnd() * 80;
+    pos.set([r * s * Math.cos(a), r * u, r * s * Math.sin(a)], i * 3);
+    const k = rnd(), b = 0.35 + 0.65 * rnd() ** 3; col.set([b * (0.8 + 0.2 * k), b * 0.9, b * (1 - 0.25 * k)], i * 3);
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  starGroup.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 2.2, sizeAttenuation: false, vertexColors: true, transparent: true, opacity: 0.9, depthWrite: false })));
+}
+scene.add(starGroup);
+
+// orbit ring + trail, drawn from the same orbital model that moves the planet
+const ringPts = Array.from({ length: 361 }, (_, i) => new THREE.Vector3(DIST * Math.cos(i / 360 * TAU), 0, -DIST * Math.sin(i / 360 * TAU)));
+const orbitRing = new THREE.Line(new THREE.BufferGeometry().setFromPoints(ringPts), new THREE.LineBasicMaterial({ color: 0xff4b3a, transparent: true, opacity: 0.35 }));
+scene.add(orbitRing);
+const trailN = 140, trailGeo = new THREE.BufferGeometry();
+trailGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(trailN * 3), 3));
+const trail = new THREE.Line(trailGeo, new THREE.LineBasicMaterial({ color: 0xffb23e, transparent: true, opacity: 0.95 }));
+trail.frustumCulled = false; scene.add(trail);
+
+// a pinned observer on Venus's equator (a point that stays at one longitude) so a sunrise is something you can watch
+const pin = new THREE.Group(); venus.mesh.add(pin);
+const pinDot = new THREE.Mesh(new THREE.SphereGeometry(0.34, 16, 16), new THREE.MeshBasicMaterial({ color: 0xff4b3a }));
+pinDot.position.set(R * 1.01, 0, 0); pin.add(pinDot);
+const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 6, 8), new THREE.MeshBasicMaterial({ color: 0xff4b3a, transparent: true, opacity: 0.85 }));
+beam.position.set(R + 3, 0, 0); beam.rotation.z = Math.PI / 2; pin.add(beam);
+
+// spin arrows: rings of cones that circulate in the true spin sense (Venus clockwise seen from above, Earth counter-clockwise)
+function arrowRing(radius, colour) {
+  const g = new THREE.Group(), n = 10;
+  for (let i = 0; i < n; i++) {
+    const a = i / n * TAU, cone = new THREE.Mesh(new THREE.ConeGeometry(0.55, 1.7, 14), new THREE.MeshBasicMaterial({ color: colour }));
+    cone.position.set(radius * Math.cos(a), 0, -radius * Math.sin(a));
+    cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(-Math.sin(a), 0, -Math.cos(a)));
+    g.add(cone);
+  }
+  const ring = new THREE.Line(new THREE.BufferGeometry().setFromPoints(Array.from({ length: 97 }, (_, i) => new THREE.Vector3(radius * Math.cos(i / 96 * TAU), 0, -radius * Math.sin(i / 96 * TAU)))), new THREE.LineBasicMaterial({ color: colour, transparent: true, opacity: 0.55 }));
+  g.add(ring); return g;
+}
+const vArrows = arrowRing(R * 1.6, 0xff4b3a), eArrows = arrowRing(RE * 1.6, 0xe9f3ff);
+venus.mesh.parent.add(vArrows); earth.mesh.parent.add(eArrows);
+
+// ---- the orbital model ------------------------------------------------------
+const T_AT = { hook: [0, 10], numbers: [10, 260], backwards: [260, 290], solarday: [290, 530], clouds: [530, 540], cta: [540, 550] };
+const ease = (x) => x * x * (3 - 2 * x);
+function simT(t) {
+  for (const k of KEYS) { const w = win[k]; if (t < w.b || k === "cta") { const p = clamp((t - w.a) / (w.b - w.a), 0, 1); const [t0, t1] = T_AT[k]; return lerp(t0, t1, k === "solarday" ? p : ease(p) * 0.35 + p * 0.65); } }
+}
+const omega = TAU * (1 / SPIN_D + 1 / ORBIT_D);
+const FIRST_SUNRISE_T = T_AT.solarday[0] + 10;
+const delta0 = (3 * Math.PI) / 2 + FIRST_SUNRISE_T * omega; // pin phase chosen so the first sunrise lands 10 days into the sunrise scene
+const theta = (T) => TAU * T / ORBIT_D;              // orbital angle, counter-clockwise seen from above
+const psi = (T) => delta0 + theta(T) - omega * T;     // spin angle, decreasing = retrograde
+const sunrises = []; for (let k = 0; ; k++) { const T = FIRST_SUNRISE_T + k * SOLAR_D; if (T > T_AT.solarday[1] + 1e-6) break; sunrises.push(T); }
+window.NRP_MODEL = { ORBIT_D, SPIN_D, SOLAR_D, sunrises, yearEnd: T_AT.solarday[0] + ORBIT_D };
+
+const vP = (T) => new THREE.Vector3(DIST * Math.cos(theta(T)), 0, -DIST * Math.sin(theta(T)));
+const earthPos = (f) => add(f.P, sc(f.r, -24));
+const frame = (T) => { const th = theta(T), r = new THREE.Vector3(Math.cos(th), 0, -Math.sin(th)), tn = new THREE.Vector3(-Math.sin(th), 0, -Math.cos(th)); return { P: vP(T), r, tn, up: new THREE.Vector3(0, 1, 0) }; };
+
+// ---- camera poses per scene (pos, look, fov) --------------------------------
+const add = (...v) => v.reduce((a, b) => a.clone().add(b));
+const sc = (v, s) => v.clone().multiplyScalar(s);
+function pose(k, p, T) {
+  const { P, r, tn, up } = frame(T);
+  switch (k) {
+    case "hook": { const d = lerp(150, 48, ease(clamp(p / 0.92, 0, 1))); const dir = add(sc(r, -0.55), sc(tn, 0.85), sc(up, 0.2)).normalize(); return { pos: add(P, sc(dir, d)), look: add(P, sc(up, lerp(1.2, 3.2, p))), fov: 30 }; }
+    case "numbers": { const az = lerp(-0.18, 0.1, p); return { pos: new THREE.Vector3(780 * Math.sin(az), 560, 700 * Math.cos(az)), look: new THREE.Vector3(0, 0, 175), fov: 32 }; }
+    case "backwards": {
+      const E = earthPos(frame(T)), mid = add(P, E).multiplyScalar(0.5); const az = lerp(0, 0.5, p);
+      const off = add(sc(r, 30), sc(tn, 26 * Math.sin(az)), sc(up, lerp(80, 70, p))); return { pos: add(mid, off), look: mid, fov: 30 };
+    }
+    case "solarday": { const d = lerp(48, 44, p); return { pos: add(P, sc(tn, d), sc(r, -4), sc(up, lerp(5, 11, p))), look: P.clone(), fov: 30 }; }
+    case "clouds": { const d = lerp(60, 6.4, ease(p)); return { pos: add(P, sc(r, -d), sc(up, lerp(8, 0.6, p))), look: P.clone(), fov: 30 }; }
+    default: { const d = lerp(8, 72, ease(p)); return { pos: add(P, sc(r, -d), sc(tn, lerp(0, 26, p)), sc(up, lerp(0.8, 22, p))), look: P.clone(), fov: 30 }; }
+  }
+}
+function sceneAt(t) { for (const k of KEYS) if (t < win[k].b || k === "cta") return k; }
+const BLEND = 0.8;
+
+// ---- HUD --------------------------------------------------------------------
+const ctx = st.ctx;
+const proj = (v) => { const q = v.clone().project(camera); return { x: (q.x * 0.5 + 0.5) * W, y: (-q.y * 0.5 + 0.5) * H, z: q.z }; };
+function chip(label, cls, x, y, alpha = 1, align = "left") {
+  const col = cls === "OBS" ? C.cream : cls === "MODEL" ? C.amber : C.red;
+  const tag = cls === "OBS" ? "OBSERVATION" : cls === "MODEL" ? "MODEL" : "ARTISTIC";
+  ctx.save(); ctx.globalAlpha = alpha; ctx.font = `700 30px ${MONO}`;
+  const w = ctx.measureText(tag).width + 36, w2 = ctx.measureText(label).width + 36, hgt = 54;
+  const x0 = align === "center" ? x - (w + w2) / 2 : x;
+  ctx.fillStyle = col; ctx.beginPath(); ctx.roundRect(x0, y, w, hgt, 8); ctx.fill();
+  ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.fillStyle = "rgba(3,5,10,0.78)"; ctx.beginPath(); ctx.roundRect(x0 + w - 4, y, w2 + 4, hgt, 8); ctx.fill(); ctx.stroke();
+  ctx.restore();
+  st.drawText(tag, x0 + 18, y + hgt / 2, { size: 30, weight: 700, family: MONO, color: C.bg, baseline: "middle", alpha, role: "chip" });
+  st.drawText(label, x0 + w + 14, y + hgt / 2, { size: 30, weight: 700, family: MONO, color: col, baseline: "middle", alpha, role: "chip" });
+}
+function ring(cx, cy, r, w, frac, col, ccw = false) {
+  ctx.save(); ctx.lineWidth = w; ctx.lineCap = "round";
+  ctx.strokeStyle = "rgba(242,233,220,0.16)"; ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU); ctx.stroke();
+  ctx.strokeStyle = col; ctx.beginPath(); ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + (ccw ? -1 : 1) * TAU * clamp(frac, 0, 1), ccw); ctx.stroke(); ctx.restore();
+}
+function head(text, y, size, color, alpha, align = "center", x = W / 2, ls = 3) { st.drawText(text, x, y, { size, weight: 800, family: SANS, color, align, baseline: "middle", alpha, letterSpacing: ls, maxWidth: W - 120, shadowColor: "rgba(0,0,0,0.9)", shadowBlur: 14, role: "title" }); }
+
+// word-synced caption chunks of up to five words
+const chunks = []; { let cur = []; const flush = () => { if (cur.length) { chunks.push({ start: cur[0].start, end: cur[cur.length - 1].end, text: cur.map((w) => w.text).join(" ") }); cur = []; } };
+  for (const w of timing.words) { cur.push(w); if (cur.length >= 5 || /[.,?!]$/.test(w.text)) flush(); } flush(); }
+chunks.forEach((c, i) => { c.end = Math.min(chunks[i + 1] ? chunks[i + 1].start : timing.duration, c.end + 0.35); });
+function captions(t) {
+  const c = chunks.find((x) => t >= x.start && t < x.end); if (!c) return;
+  const a = Math.min(clamp((t - c.start) / 0.12, 0, 1), clamp((c.end - t) / 0.1, 0, 1));
+  const y = st.safe.bottom - 82;
+  ctx.save(); ctx.globalAlpha = a * 0.72; ctx.font = `800 54px ${SANS}`; const tw = Math.min(W - 100, ctx.measureText(c.text.toUpperCase()).width + 70);
+  ctx.fillStyle = "#03050A"; ctx.beginPath(); ctx.roundRect(W / 2 - tw / 2, y - 52, tw, 104, 14); ctx.fill(); ctx.restore();
+  st.drawText(c.text.toUpperCase(), W / 2, y, { size: 54, weight: 800, family: SANS, color: C.cream, align: "center", baseline: "middle", alpha: a, maxWidth: W - 160, letterSpacing: 1.5, role: "caption" });
+}
+
+function hudHook(t, p) {
+  const a = smoothstep(0.1, 0.5, p) * (1 - smoothstep(0.92, 1, p));
+  head("A DAY", 560, 150, C.cream, a); head("LASTS LONGER", 700, 100, C.cream, a * smoothstep(0.25, 0.6, p)); head("THAN A YEAR", 830, 100, C.red, a * smoothstep(0.4, 0.8, p));
+  head("VENUS", 330, 70, C.dim, a, "center", W / 2, 22);
+  chip("NOT TO SCALE", "ART", 72, st.safe.top, 0.95);
+}
+function hudNumbers(t, p, T) {
+  const t0 = T_AT.numbers[0], e = T - t0, o = e / ORBIT_D, s = e / SPIN_D;
+  const cx = 770, cy = 1260;
+  ring(cx, cy, 150, 22, o, C.red); ring(cx, cy, 108, 22, s, C.cream);
+  st.drawText("ORBIT", cx, cy - 18, { size: 34, weight: 800, family: SANS, color: C.red, align: "center", baseline: "middle", role: "label" });
+  st.drawText(`${Math.min(e, ORBIT_D).toFixed(0)} d`, cx, cy + 22, { size: 40, weight: 800, family: MONO, color: C.cream, align: "center", baseline: "middle", role: "label" });
+  st.drawText("ORBIT  224.7 d", 770, 1450, { size: 44, weight: 800, family: MONO, color: C.red, align: "center", baseline: "middle", role: "stat" });
+  st.drawText("SPIN  243.0 d", 770, 1500, { size: 44, weight: 800, family: MONO, color: C.cream, align: "center", baseline: "middle", role: "stat" });
+  st.drawText("FIXED CAMERA ANGLE", 260, 1490, { size: 30, weight: 700, family: MONO, color: C.dim, align: "center", baseline: "middle", role: "label" });
+  const done = smoothstep(ORBIT_D, ORBIT_D + 2, e) * (1 - smoothstep(ORBIT_D + 14, ORBIT_D + 20, e));
+  if (done > 0) head("YEAR OVER. SPIN NOT YET.", 1005, 52, C.amber, done, "center", W / 2, 2);
+  chip("NASA FACT SHEET", "OBS", 72, st.safe.top, 1); chip("PLANET SIZE NOT TO SCALE", "ART", 72, st.safe.top + 70, 0.9);
+}
+function hudBackwards(t, p, T) {
+  const f = frame(T), E = earthPos(f);
+  const pv = proj(f.P), pe = proj(E);
+  const a = smoothstep(0.12, 0.35, p);
+  st.drawText("VENUS", pv.x, pv.y - 24, { size: 46, weight: 800, family: SANS, color: C.red, align: "center", baseline: "middle", alpha: a, letterSpacing: 4, role: "label" });
+  st.drawText("CLOCKWISE", pv.x, pv.y + 26, { size: 34, weight: 700, family: MONO, color: C.red, align: "center", baseline: "middle", alpha: a, role: "label" });
+  st.drawText("EARTH", pe.x, pe.y - 24, { size: 46, weight: 800, family: SANS, color: "#E9F3FF", align: "center", baseline: "middle", alpha: a, letterSpacing: 4, role: "label" });
+  st.drawText("COUNTER-CLOCKWISE", pe.x, pe.y + 26, { size: 34, weight: 700, family: MONO, color: "#E9F3FF", align: "center", baseline: "middle", alpha: a, role: "label" });
+  head("SEEN FROM ABOVE THE NORTH POLE", 330, 36, C.dim, a, "center", W / 2, 3);
+  const b = smoothstep(0.5, 0.8, p);
+  head("SUN WOULD RISE IN THE WEST", 1040, 56, C.amber, b, "center", W / 2, 2);
+  chip("DIRECTION ONLY · SPEED NOT TO SCALE", "ART", 72, st.safe.top, 0.95);
+  chip("SURFACE SUNRISE IS A MODEL", "MODEL", 72, st.safe.top + 70, b);
+}
+function hudSolar(t, p, T) {
+  const t0 = T_AT.solarday[0], e = T - t0, barX = 90, barW = W - 180, barY = 330;
+  const f = (d) => barX + barW * d / ORBIT_D;
+  ctx.save(); ctx.globalAlpha = 0.95; ctx.fillStyle = "rgba(242,233,220,0.14)"; ctx.fillRect(barX, barY, barW, 26);
+  ctx.fillStyle = C.red; ctx.fillRect(barX, barY, f(Math.min(e, ORBIT_D)) - barX, 26);
+  ctx.strokeStyle = C.cream; ctx.lineWidth = 3; ctx.strokeRect(barX, barY, barW, 26);
+  sunrises.forEach((s, i) => { const d = s - t0; if (d < 0 || d > ORBIT_D) return; const x = f(d), on = e >= d; ctx.fillStyle = on ? C.amber : "rgba(255,178,62,0.35)"; ctx.beginPath(); ctx.moveTo(x, barY - 8); ctx.lineTo(x - 15, barY - 40); ctx.lineTo(x + 15, barY - 40); ctx.closePath(); ctx.fill();
+    const since = e - d; if (since >= 0 && since < 30) { ctx.globalAlpha = 1 - since / 30; ctx.strokeStyle = C.amber; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(x, barY - 22, 20 + since * 2, 0, TAU); ctx.stroke(); ctx.globalAlpha = 0.95; } });
+  ctx.restore();
+  st.drawText("ONE YEAR = 224.7 d", W / 2, barY + 74, { size: 38, weight: 800, family: MONO, color: C.cream, align: "center", baseline: "middle", role: "stat" });
+  const n = sunrises.filter((s) => T >= s && s - t0 <= ORBIT_D).length;
+  st.drawText(`SUNRISES THIS YEAR: ${n}`, W / 2, 470, { size: 50, weight: 800, family: SANS, color: C.amber, align: "center", baseline: "middle", letterSpacing: 2, role: "title" });
+  const gap = smoothstep(0.55, 0.8, p);
+  if (n >= 2) head("SUNRISE TO SUNRISE: 116.75 d", 1060, 54, C.cream, gap, "center", W / 2, 2);
+  chip("1.92 SOLAR DAYS PER YEAR", "MODEL", 72, st.safe.top, 1); chip("CAMERA CO-ROTATES WITH THE ORBIT", "ART", 72, st.safe.top + 70, 0.9);
+}
+function hudClouds(t, p, T) {
+  const w = smoothstep(0.5, 0.97, p); if (w > 0) { const g = ctx.createRadialGradient(W / 2, H * 0.45, 40, W / 2, H * 0.45, H * 0.8); g.addColorStop(0, `rgba(255,214,150,${0.88 * w})`); g.addColorStop(1, `rgba(214,120,40,${0.82 * w})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+  head("OPAQUE CLOUDS", 520, 96, w > 0.6 ? "#2A1206" : C.cream, smoothstep(0.1, 0.35, p), "center", W / 2, 4);
+  const b = smoothstep(0.45, 0.75, p);
+  head("SURFACE: 464 °C", 700, 100, w > 0.6 ? "#7A1608" : C.red, b, "center", W / 2, 2);
+  head("THE SUN CANNOT BE SEEN FROM THE GROUND", 1010, 40, w > 0.6 ? "#2A1206" : C.dim, b, "center", W / 2, 1);
+  chip("NASA FACT SHEET", "OBS", 72, st.safe.top, b); chip("OPAQUE CLOUDS", "OBS", 72, st.safe.top + 70, smoothstep(0.1, 0.3, p));
+}
+function hudCta(t, p) {
+  const a = smoothstep(0.15, 0.55, p);
+  head("WHICH CLOCK", 640, 120, C.cream, a); head("WOULD YOU KEEP?", 780, 100, C.red, a * smoothstep(0.3, 0.7, p));
+  st.drawText("DAY 243.0 d  ·  YEAR 224.7 d", W / 2, 940, { size: 40, weight: 800, family: MONO, color: C.dim, align: "center", baseline: "middle", alpha: a, role: "stat" });
+  st.drawText("SOURCES: NASA VENUS FACT SHEET · WIKIPEDIA", W / 2, st.safe.bottom - 130, { size: 28, weight: 600, family: MONO, color: C.dim, align: "center", baseline: "middle", alpha: a, role: "label" });
+}
+
+// ---- frame ------------------------------------------------------------------
+function place(T, k, p, t) {
+  const th = theta(T), ps = psi(T);
+  venus.pivot.rotation.y = th; venus.mesh.rotation.y = ps - th; // world spin angle ps = theta + (mesh angle inside the rotated pivot)
+  const f = frame(T);
+  vArrows.position.copy(venus.mesh.position).setY(R * 1.35); eArrows.position.copy(earth.mesh.position).setY(RE * 1.35);
+  const spinA = t * 0.9;
+  vArrows.visible = eArrows.visible = earth.group.visible = (k === "backwards");
+  earth.pivot.rotation.y = 0; earth.mesh.rotation.y = t * 0.9;
+  const E = earthPos(f);
+  earth.group.position.set(E.x - earth.mesh.position.x, 0, E.z - earth.mesh.position.z);
+  vArrows.rotation.y = -th - spinA; eArrows.rotation.y = spinA; // Venus arrows sit in the rotated pivot frame, so cancel theta to keep them clockwise in the world
+  // trail of recent orbit positions
+  const arr = trail.geometry.attributes.position.array, span = k === "numbers" ? clamp((T - T_AT.numbers[0]) / ORBIT_D, 0, 1) * ORBIT_D : 90;
+  for (let i = 0; i < trailN; i++) { const v = vP(T - span * (1 - i / (trailN - 1))); arr[i * 3] = v.x; arr[i * 3 + 1] = v.y; arr[i * 3 + 2] = v.z; }
+  trail.geometry.attributes.position.needsUpdate = true;
+  trail.visible = orbitRing.visible = (k === "numbers" || k === "hook");
+  // sunrise pulse on the pin
+  const nearest = Math.min(...sunrises.map((s) => Math.abs(T - s)));
+  const lit = k === "solarday" ? 1 : 0.35, pulse = k === "solarday" ? 1 + 1.2 * Math.max(0, 1 - nearest / 20) : 1;
+  pin.visible = k === "solarday" || k === "numbers" || k === "hook";
+  pinDot.scale.setScalar(pulse * (k === "numbers" ? 3 : 1)); beam.material.opacity = 0.85 * lit; beam.scale.set(k === "numbers" ? 3 : 1, 1, k === "numbers" ? 3 : 1);
+  starGroup.rotation.y = theta(clamp(T, T_AT.solarday[0], T_AT.solarday[1]));
+  sunSprite.visible = true;
+}
+
+function flash(t) {
+  let a = 0; for (const k of KEYS.slice(1)) { const d = t - win[k].a; if (d >= 0 && d < 0.22) a = Math.max(a, 0.5 * (1 - d / 0.22)); }
+  if (a > 0) { ctx.save(); ctx.fillStyle = `rgba(255,75,58,${a})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+}
+
+// visual events that the sound design follows, derived from the same model that drives the picture
+const tOfT = (Tt) => { let lo = 0, hi = timing.duration; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (simT(m) < Tt) lo = m; else hi = m; } return +hi.toFixed(3); };
+const atP = (k, p) => +(win[k].a + p * (win[k].b - win[k].a)).toFixed(3);
+const EVENTS = [{ t: 0, dur: atP("hook", 0.55), kind: "riser", what: "camera dolly toward Venus" }, { t: atP("hook", 0.3), kind: "impact", what: "headline A DAY LASTS LONGER THAN A YEAR builds" }];
+for (const k of KEYS.slice(1)) EVENTS.push({ t: win[k].a, kind: "whoosh", what: "camera flight into the " + k + " scene" });
+for (let T = T_AT.numbers[0] + 12.5; T < T_AT.numbers[1]; T += 12.5) EVENTS.push({ t: tOfT(T), kind: "tick", what: "simulated clock passes " + (T - T_AT.numbers[0]).toFixed(1) + " days", n: Math.round((T - T_AT.numbers[0]) / 12.5) });
+EVENTS.push({ t: tOfT(T_AT.numbers[0] + ORBIT_D), kind: "chime_orbit", what: "orbit dial closes at 224.7 days" }, { t: tOfT(T_AT.numbers[0] + SPIN_D), kind: "chime_spin", what: "spin dial closes at 243.0 days" });
+sunrises.forEach((T, i) => EVENTS.push({ t: tOfT(T), kind: "sunrise", n: i, what: "pinned point on Venus crosses into sunlight (sunrise " + (i + 1) + ")" }));
+EVENTS.push({ t: atP("clouds", 0.5), dur: win.clouds.b - atP("clouds", 0.5), kind: "hiss", what: "camera enters the cloud deck" }, { t: atP("clouds", 0.97), kind: "impact", what: "whiteout, surface temperature 464 C shown" }, { t: atP("cta", 0.3), kind: "impact", what: "closing question appears" });
+EVENTS.sort((x, y) => x.t - y.t);
+window.NRP_EVENTS = EVENTS;
+window.NRP_EVIDENCE = { engine: "axisrow/open-solar-system", planets_created: planets.length, venus: { nameEn: venus.data.nameEn, radius: venus.data.radius, distance: venus.data.distance, hasAtmosphere: !!venus.data.hasAtmosphere, texture_px: venus.mesh.material.map && venus.mesh.material.map.image ? [venus.mesh.material.map.image.width, venus.mesh.material.map.image.height] : null }, earth: { nameEn: earth.data.nameEn, radius: earth.data.radius }, stage: "doorlessai/explainer-video ExplainerStage", model: window.NRP_MODEL };
+
+st.start((t) => {
+  const k = sceneAt(t), w = win[k], p = clamp((t - w.a) / (w.b - w.a), 0, 1), T = simT(t);
+  place(T, k, p, t);
+  // blend from the previous scene's end pose, so the camera flies between scenes instead of cutting
+  const idx = KEYS.indexOf(k); let cp = pose(k, p, T);
+  if (idx > 0) { const e = ease(clamp((t - w.a) / BLEND, 0, 1)); if (e < 1) { const pp = pose(KEYS[idx - 1], 1, T); cp = { pos: pp.pos.clone().lerp(cp.pos, e), look: pp.look.clone().lerp(cp.look, e), fov: lerp(pp.fov, cp.fov, e) }; } }
+  camera.position.copy(cp.pos); camera.fov = cp.fov; camera.updateProjectionMatrix(); camera.lookAt(cp.look); camera.updateMatrixWorld(true);
+  renderer.setScissorTest(false); renderer.setViewport(0, 0, W, H);
+  renderer.render(scene, camera);
+  ctx.drawImage(renderer.domElement, 0, 0);
+
+  // numbers scene: a close-up inset of the planet from a fixed world direction, so spin and orbital phase both read
+  if (k === "numbers") {
+    const { P } = frame(T), s = 400, ix = 60, iy = 1060, ca = clamp((t - w.a) / 0.5, 0, 1);
+    inCam.position.copy(P).add(new THREE.Vector3(0, 6, 25)); inCam.lookAt(P); inCam.updateMatrixWorld(true);
+    renderer.setViewport(0, 0, s, s); renderer.setScissor(0, 0, s, s); renderer.setScissorTest(true); renderer.setClearColor(0x03050a, 1); renderer.clear(); renderer.render(scene, inCam);
+    ctx.save(); ctx.globalAlpha = ca; ctx.beginPath(); ctx.arc(ix + s / 2, iy + s / 2, s / 2, 0, TAU); ctx.clip(); ctx.drawImage(renderer.domElement, 0, H - s, s, s, ix, iy, s, s); ctx.restore();
+    ctx.save(); ctx.globalAlpha = ca; ctx.strokeStyle = C.cream; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(ix + s / 2, iy + s / 2, s / 2, 0, TAU); ctx.stroke(); ctx.restore();
+    renderer.setScissorTest(false); renderer.setViewport(0, 0, W, H);
+    const pv = proj(P); const on = ca; ctx.save(); ctx.globalAlpha = on; ctx.strokeStyle = C.amber; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(pv.x, pv.y, 30, 0, TAU); ctx.stroke(); ctx.restore();
+    st.drawText("VENUS", pv.x, pv.y - 54, { size: 40, weight: 800, family: SANS, color: C.amber, align: "center", baseline: "middle", alpha: on, letterSpacing: 4, role: "label" });
+    const sp = proj(new THREE.Vector3(0, 0, 0)); st.drawText("SUN", sp.x, sp.y + 62, { size: 38, weight: 800, family: SANS, color: C.cream, align: "center", baseline: "middle", alpha: on, letterSpacing: 4, role: "label" });
+  }
+
+  if (k === "hook") hudHook(t, p); else if (k === "numbers") hudNumbers(t, p, T); else if (k === "backwards") hudBackwards(t, p, T);
+  else if (k === "solarday") hudSolar(t, p, T); else if (k === "clouds") hudClouds(t, p, T); else hudCta(t, p);
+  captions(t); flash(t);
+  st.drawText("RED SPACE FACTS", W - 72, st.safe.top + 26, { size: 28, weight: 800, family: MONO, color: C.red, align: "right", baseline: "middle", letterSpacing: 4, role: "label", alpha: 0.9 });
+});
+</script>
+</body>
+</html>
