@@ -2,12 +2,10 @@
   "channel": "hidden-past",
   "production_run": "run-50484397696-1",
   "agent": "agent-hidden-past",
-  "stage": "voice_complete",
+  "stage": "visual_complete",
   "status": "ok",
-  "timestamp": "2026-12-19T12:00:37.228Z",
+  "timestamp": "2026-12-19T12:00:39.112Z",
   "branch": "preview/hidden-past-baarle-kokoro",
   "commit": "bf7db30cfc3c9680c8d1dfe436c9fe9b90df94e5",
-  "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/50484397696#artifacts",
-  "engine": "kokoro:bm_george",
-  "wpm": 187.4
+  "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/50484397696#artifacts"
 }

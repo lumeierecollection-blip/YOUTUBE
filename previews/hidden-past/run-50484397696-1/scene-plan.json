@@ -1,0 +1,83 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-50484397696-1",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "This red patch is Belgium, completely inside the Netherlands, and it is one of twenty-two.",
+      "main_point": "Close on the largest Belgian exclave: red Belgium with blue Dutch holes inside it",
+      "visual_objective": "Close on the largest Belgian exclave: red Belgium with blue Dutch holes inside it",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "A1"
+      ],
+      "start_s": 0,
+      "end_s": 4.966666666666667
+    },
+    {
+      "scene_id": "s2",
+      "narration": "And the blue holes inside them are Dutch again, seven of them.",
+      "main_point": "Pull out to all 22 Belgian exclaves around Baarle",
+      "visual_objective": "Pull out to all 22 Belgian exclaves around Baarle",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "A2"
+      ],
+      "start_s": 4.966666666666667,
+      "end_s": 8.133333333333333
+    },
+    {
+      "scene_id": "s3",
+      "narration": "It goes back to medieval land deals, fixed by a treaty in 1843.",
+      "main_point": "The town centre with the treaty year",
+      "visual_objective": "The town centre with the treaty year",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "A3"
+      ],
+      "start_s": 8.133333333333333,
+      "end_s": 12.9
+    },
+    {
+      "scene_id": "s4",
+      "narration": "In the First World War, the German army could not reach these pieces of Belgium without crossing the Netherlands, so refugees sheltered right here.",
+      "main_point": "Wide view of the exclaves with the First World War tag",
+      "visual_objective": "Wide view of the exclaves with the First World War tag",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "A4"
+      ],
+      "start_s": 12.9,
+      "end_s": 20.933333333333334
+    },
+    {
+      "scene_id": "s5",
+      "narration": "Today the border even runs through some houses in the town.",
+      "main_point": "Tight on the town centre where the border crosses buildings",
+      "visual_objective": "Tight on the town centre where the border crosses buildings",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "A5"
+      ],
+      "start_s": 20.933333333333334,
+      "end_s": 23.866666666666667
+    },
+    {
+      "scene_id": "s6",
+      "narration": "Which side would you pick?",
+      "main_point": "Pull back to the whole patchwork, then the question",
+      "visual_objective": "Pull back to the whole patchwork, then the question",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [],
+      "start_s": 23.866666666666667,
+      "end_s": 26.1
+    }
+  ]
+}
