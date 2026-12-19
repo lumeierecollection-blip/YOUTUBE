@@ -248,7 +248,11 @@ jobs:
           CHANNEL_60_CLIENT_ID: ${{ secrets.CHANNEL_60_CLIENT_ID }}
           CHANNEL_60_CLIENT_SECRET: ${{ secrets.CHANNEL_60_CLIENT_SECRET }}
           CHANNEL_60_REFRESH_TOKEN: ${{ secrets.CHANNEL_60_REFRESH_TOKEN }}
-        run: node platform/production/eligibility.mjs --require "${{ steps.channel.outputs.key }}"
+        run: |
+          # Render-only channels (registry upload.status != configured) have no YouTube credentials by design: they may render, never upload.
+          status=$(node -p "(require('./config/channel-registry.json').channels.find((c) => c.key === '${{ steps.channel.outputs.key }}') || {upload:{status:'internal'}}).upload.status")
+          if [ "$status" = "configured" ]; then node platform/production/eligibility.mjs --require "${{ steps.channel.outputs.key }}"
+          else echo "channel ${{ steps.channel.outputs.key }} upload status is $status: render allowed, upload impossible"; node platform/production/eligibility.mjs || true; fi
       - name: Build the preview
         timeout-minutes: 55
         env:
