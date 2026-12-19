@@ -68,7 +68,7 @@ function sceneHtml({ id, slot, css, body, js, words, T, last }) {
         tl.to(sel('.dots-tl'), { backgroundPosition: '22px 22px', duration: SLOT, ease: 'steps(' + Math.round(SLOT * 12) + ')' }, 0);
         tl.to(sel('.dots-br'), { backgroundPosition: '-22px -22px', duration: SLOT, ease: 'steps(' + Math.round(SLOT * 12) + ')' }, 0);
         tl.fromTo(sel('.lead'), { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'expo.out' }, 0.1);
-        tl.fromTo(sel('.cap'), { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: 'power3.out' }, 0.2);
+        tl.fromTo(sel('.cap'), { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: 'power3.out' }, Math.max(0.1, WT[0] - 0.15));
         document.querySelectorAll('${S} .cap .w').forEach((el, i) => {
           tl.fromTo(el, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.16, ease: 'power2.out' }, Math.max(0.2, WT[i]));
         });
@@ -142,8 +142,8 @@ export function buildProject({ timing, D, T }) {
       body = `<div class="art">
         <div class="lead">DISTRICT COURT</div>
         <div class="hero" style="top:240px;font-size:200px;line-height:1.02">FOR <span class="hl">SONY<span class="hl-block"></span></span></div>
-        <div style="position:absolute;left:70px;top:500px;width:210px;height:210px;border-radius:50%;background:${T.paperDeep};border:8px solid ${T.yellow};box-shadow:10px 12px 0 rgba(22,21,19,0.16);text-align:center;font-family:'Archivo Black',sans-serif;color:${T.ink};opacity:0" class="badge"><div style="font-size:84px;line-height:1;margin-top:34px">+2</div><div style="font-size:34px">YEARS</div></div>
-        <div class="card cobalt rule" style="left:210px;top:690px;width:700px;padding:44px 34px 40px;transform:rotate(-1.2deg)">
+        <div style="position:absolute;right:70px;top:480px;width:190px;height:190px;border-radius:50%;background:${T.paperDeep};border:8px solid ${T.yellow};box-shadow:10px 12px 0 rgba(22,21,19,0.16);text-align:center;font-family:'Archivo Black',sans-serif;color:${T.ink};opacity:0" class="badge"><div style="font-size:76px;line-height:1;margin-top:28px">+2</div><div style="font-size:34px">YEARS</div></div>
+        <div class="card cobalt rule" style="left:190px;top:760px;width:700px;padding:44px 34px 40px;transform:rotate(-1.2deg)">
           <div style="font-family:'Inter',sans-serif;font-weight:800;font-size:30px;letter-spacing:0.18em;color:${T.cobalt}">THE RULING</div>
           <div style="font-size:70px;line-height:1.05;margin-top:18px">HOME RECORDING</div>
           <div style="font-size:70px;line-height:1.05;margin-top:6px">= FAIR USE</div>
@@ -173,7 +173,7 @@ export function buildProject({ timing, D, T }) {
       const tHero = E("impact", W(/ninth|circuit/i, 0.4), "NINTH CIRCUIT"), tOld = 0.2, tStrike = E("stamp", W(/reversed/i, 1.1), "reversal strike"), tNew = E("paper", W(/held|liable/i, 2.2), "liable card"), tSt = E("stamp", tNew + 0.35, "REVERSED IN PART"), tHl = E("ink", tHero + 0.5, "marker on REVERSED");
       body = `<div class="art">
         <div class="lead">NINTH CIRCUIT</div>
-        <div class="hero" style="top:240px;font-size:196px"><span class="hl">REVERSED<span class="hl-block"></span></span></div>
+        <div class="hero" style="top:260px;font-size:150px"><span class="hl">REVERSED<span class="hl-block"></span></span></div>
         <div class="card cobalt old" style="left:140px;top:560px;width:800px;padding:44px 34px;transform:rotate(-1.4deg);opacity:1">
           <div style="font-family:'Inter',sans-serif;font-weight:800;font-size:30px;letter-spacing:0.18em;color:${T.cobalt}">DISTRICT COURT</div>
           <div style="font-size:64px;line-height:1.05;margin-top:16px">HOME RECORDING = FAIR USE</div>
@@ -248,16 +248,16 @@ export function buildProject({ timing, D, T }) {
       body = `<div class="art">
         <div class="lead">BY THEN</div>
         <div class="hero" style="top:250px;font-size:330px"><span class="hl">1985<span class="hl-block"></span></span></div>
-        <div style="position:absolute;left:150px;top:620px;width:330px;height:600px">
-          <div class="bar b1" style="position:absolute;left:0;bottom:0;width:330px;height:560px;background:${T.cobalt};border:7px solid ${T.ink};box-shadow:10px 12px 0 rgba(22,21,19,0.16);transform-origin:50% 100%;transform:scaleY(0)"></div>
+        <div style="position:absolute;left:110px;top:700px;width:320px;height:560px">
+          <div class="bar b1" style="position:absolute;left:0;bottom:0;width:320px;height:520px;background:${T.cobalt};border:7px solid ${T.ink};box-shadow:10px 12px 0 rgba(22,21,19,0.16);transform-origin:50% 100%;transform:scaleY(0)"></div>
         </div>
-        <div style="position:absolute;right:150px;top:620px;width:330px;height:600px">
-          <div class="bar b2" style="position:absolute;left:0;bottom:0;width:330px;height:560px;background:${T.paperDeep};border:7px solid ${T.ink};box-shadow:10px 12px 0 rgba(22,21,19,0.16);transform-origin:50% 100%;transform:scaleY(0)"></div>
+        <div style="position:absolute;right:110px;top:700px;width:320px;height:560px">
+          <div class="bar b2" style="position:absolute;left:0;bottom:0;width:320px;height:520px;background:${T.paperDeep};border:7px solid ${T.ink};box-shadow:10px 12px 0 rgba(22,21,19,0.16);transform-origin:50% 100%;transform:scaleY(0)"></div>
         </div>
-        <div class="lab l1" style="position:absolute;left:100px;top:1250px;width:430px;text-align:center;font-family:'Archivo Black',sans-serif;font-size:40px;color:${T.cobalt};opacity:0">HOME VIDEO SALES</div>
-        <div class="lab l2" style="position:absolute;right:100px;top:1250px;width:430px;text-align:center;font-family:'Archivo Black',sans-serif;font-size:40px;color:${T.ink};opacity:0">BOX OFFICE</div>
-        <div class="eq" style="position:absolute;left:0;right:0;top:760px;text-align:center;font-family:'Archivo Black',sans-serif;font-size:200px;line-height:1;color:${T.ink};transform:scale(0)">≈</div>
-        <div class="stamp st" style="left:300px;top:1340px;width:480px;text-align:center;font-size:30px;transform:scale(0) rotate(-3deg)">BAR HEIGHTS ARE ILLUSTRATIVE</div>
+        <div class="lab l1" style="position:absolute;left:70px;top:1285px;width:440px;text-align:center;font-family:'Archivo Black',sans-serif;font-size:40px;color:${T.cobalt};opacity:0">HOME VIDEO SALES</div>
+        <div class="lab l2" style="position:absolute;right:70px;top:1285px;width:440px;text-align:center;font-family:'Archivo Black',sans-serif;font-size:40px;color:${T.ink};opacity:0">BOX OFFICE</div>
+        <div class="eq" style="position:absolute;left:0;right:0;top:850px;text-align:center;font-family:'Archivo Black',sans-serif;font-size:150px;line-height:1;color:${T.ink};transform:scale(0)">≈</div>
+        <div class="stamp st" style="left:230px;top:618px;width:620px;text-align:center;white-space:nowrap;font-size:28px;transform:scale(0) rotate(-2deg)">BAR HEIGHTS ARE ILLUSTRATIVE</div>
       </div>`;
       js = `
         tl.fromTo(sel('.hero'), { scale: 1.2, opacity: 0, rotation: 1.3, filter: 'blur(14px)' }, { scale: 1, opacity: 1, rotation: 0, filter: 'blur(0px)', duration: 0.55, ease: 'power3.out' }, ${tHero});

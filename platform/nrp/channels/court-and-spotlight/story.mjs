@@ -43,12 +43,12 @@ const S = (scene, text, claims = [], extra = {}) => ({ scene, text, claims, ...e
 // One sentence per scene (the runner matches sentences to scenes by count). Numbers are written the way they are spoken.
 export const VARIANTS = [
   [
-    S("hook", "In nineteen seventy-six, Universal and Disney sued Sony, claiming its video recorder made Sony liable for copying.", ["B1"]),
-    S("district", "Two years later, a district court ruled for Sony: home recording was fair use.", ["B2"]),
-    S("circuit", "But the Ninth Circuit reversed in part and held Sony liable.", ["B3"]),
-    S("supreme", "In nineteen eighty-four, the Supreme Court ruled five to four for Sony: recording a show to watch later is fair use.", ["B4"]),
-    S("dissent", "Four justices dissented, and Blackmun wrote that even a single unauthorized copy is prohibited.", ["B5"]),
-    S("aftermath", "By nineteen eighty-five, home video sales were about the same as box office revenue.", ["B6"]),
+    S("hook", "In nineteen seventy-six, Universal and Disney sued Sony, claiming its recorder made it liable.", ["B1"]),
+    S("district", "A district court ruled for Sony: home recording was fair use.", ["B2"]),
+    S("circuit", "The Ninth Circuit reversed in part.", ["B3"]),
+    S("supreme", "In nineteen eighty-four, the Supreme Court ruled five to four for Sony.", ["B4"]),
+    S("dissent", "Four justices dissented, Blackmun writing that a single unauthorized copy is prohibited.", ["B5"]),
+    S("aftermath", "By nineteen eighty-five, home video sales were about equal to box office.", ["B6"]),
   ],
   [
     S("hook", "In nineteen seventy-six, studios sued Sony over its video recorder.", ["B1"]),
