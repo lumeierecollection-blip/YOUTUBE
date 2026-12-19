@@ -1,7 +1,35 @@
 {
   "_note": "Real-atlas colours for history-map videos (owner rule 2026-12-18: must look like an actual map). Applied to explainer-video demos at render time by reverse-engineering/history-maps/patch-palette.mjs. Colour lives here, never in a prompt or script.",
   "geohistory-map-chronicle": {
-    "const_C": { "sea": "#A9CBE0", "paper": "#EFE9D8", "east": "#D3A06E", "west": "#8DAF9C", "united": "#C9B98C", "gold": "#E2C566", "ink": "#2A2723", "outline": "#6E5B42" },
-    "replace_hex": { "#347F97": "#86A9BE", "#717075": "#8C877B", "#AB3151": "#7A4A2B", "#9C9B9C": "#9A968A" }
+    "const_C": {
+      "sea": "#A9CBE0",
+      "paper": "#EFE9D8",
+      "east": "#D3A06E",
+      "west": "#8DAF9C",
+      "united": "#C9B98C",
+      "gold": "#E2C566",
+      "ink": "#2A2723",
+      "outline": "#6E5B42"
+    },
+    "replace_hex": {
+      "#347F97": "#86A9BE",
+      "#717075": "#8C877B",
+      "#AB3151": "#7A4A2B",
+      "#9C9B9C": "#9A968A"
+    }
+  },
+  "nrp-tordesillas": {
+    "_note": "New reference production, Hidden Past Tordesillas Short. Same atlas set as geohistory-map-chronicle (sea, paper, east, west, gold, ink, outline) plus two extra inks: line (cartographic red for the line of demarcation) and dissent (non-signatory countries). Applied by platform/nrp/channels/hidden-past/build-project.mjs.",
+    "sea": "#A9CBE0",
+    "paper": "#EFE9D8",
+    "east": "#D3A06E",
+    "west": "#8DAF9C",
+    "gold": "#E2C566",
+    "ink": "#2A2723",
+    "outline": "#6E5B42",
+    "line": "#A3332B",
+    "dissent": "#7A4A2B",
+    "land_nature": "#E3E1C8",
+    "boundary": "#9A968A"
   }
 }

@@ -48,10 +48,14 @@ function cloneEngine(repo, dest) {
   log("engine", repo, head.slice(0, 10), p.license);
   return dest;
 }
-const EXP = cloneEngine("doorlessai/explainer-video", join(ENG, "explainer-video"));
-log("npm ci in explainer-video");
-const npmci = sh("npm", ["ci", "--no-audit", "--no-fund"], { cwd: EXP, shell: process.platform === "win32" });
-writeFileSync(join(OUT, "reports/engine-install.log"), (npmci.stdout + npmci.stderr).slice(-6000));
+// A channel with its own render hook (cfg.render) is rendered by its reference engine, so explainer-video is not cloned for it.
+let EXP = null;
+if (!cfg.render) {
+  EXP = cloneEngine("doorlessai/explainer-video", join(ENG, "explainer-video"));
+  log("npm ci in explainer-video");
+  const npmci = sh("npm", ["ci", "--no-audit", "--no-fund"], { cwd: EXP, shell: process.platform === "win32" });
+  writeFileSync(join(OUT, "reports/engine-install.log"), (npmci.stdout + npmci.stderr).slice(-6000));
+}
 const extra = {};
 for (const r of cfg.engines || []) extra[r] = cloneEngine(r, join(ENG, r.split("/")[1]));
 
@@ -80,18 +84,29 @@ cpSync(join(chosen.d, "voice.mp3"), join(OUT, "audio/voice.mp3")); cpSync(join(c
 writeFileSync(join(OUT, "script.md"), `# ${story.META.title}\n\n${chosen.sents.map((s) => `- [${s.scene}] ${s.text}  (claims: ${(s.claims || []).join(", ") || "editorial question"})`).join("\n")}\n`);
 
 // 4. place the scene and its engine files inside the explainer-video clone, then render with the engine's own renderer
-const sceneDir = join(EXP, "nrp", channel); mkdirSync(sceneDir, { recursive: true });
-cpSync(join(chDir, "scene.html"), join(sceneDir, "scene.html")); J(join(sceneDir, "timing.json"), timing);
-cfg.stage && (await cfg.stage({ EXP, extra, sceneDir, sh }));
 const silent = join(OUT, "silent.mp4");
-const rv = spawnSync("node", ["core/render/render-video.mjs", `nrp/${channel}/scene.html`, "--aspect", "9:16", "--fps", "30", "--duration", String(D), "--out", silent], { cwd: EXP, encoding: "utf8", maxBuffer: 1 << 28, env: { ...process.env, CHROME_PATH: process.env.CHROME_PATH || process.env.CHROME_BIN || "" } });
-writeFileSync(join(OUT, "reports/render.log"), (rv.stdout || "") + (rv.stderr || ""));
-if (rv.status !== 0) throw new Error("render failed: " + String(rv.stderr || rv.stdout).slice(-1200));
-log("rendered", silent, dur(silent).toFixed(2), "s");
+let hooked = null;
+if (cfg.render) {
+  hooked = await cfg.render({ extra, timing, D, silent, sh, OUT, ENG, log });
+  writeFileSync(join(OUT, "reports/render.log"), "rendered by the channel render hook (reference engine); see reports/openamm-*.log\n" + JSON.stringify(hooked.evidence, null, 2));
+  log("rendered", silent, dur(silent).toFixed(2), "s");
+}
+const sceneDir = EXP && join(EXP, "nrp", channel);
+if (!hooked) {
+  mkdirSync(sceneDir, { recursive: true });
+  cpSync(join(chDir, "scene.html"), join(sceneDir, "scene.html")); J(join(sceneDir, "timing.json"), timing);
+  cfg.stage && (await cfg.stage({ EXP, extra, sceneDir, sh }));
+}
+const rv = hooked ? { status: 0 } : spawnSync("node", ["core/render/render-video.mjs", `nrp/${channel}/scene.html`, "--aspect", "9:16", "--fps", "30", "--duration", String(D), "--out", silent], { cwd: EXP, encoding: "utf8", maxBuffer: 1 << 28, env: { ...process.env, CHROME_PATH: process.env.CHROME_PATH || process.env.CHROME_BIN || "" } });
+if (!hooked) {
+  writeFileSync(join(OUT, "reports/render.log"), (rv.stdout || "") + (rv.stderr || ""));
+  if (rv.status !== 0) throw new Error("render failed: " + String(rv.stderr || rv.stdout).slice(-1200));
+  log("rendered", silent, dur(silent).toFixed(2), "s");
+}
 
 // 5. what the scene itself reported: sound events and engine evidence
 const probe = join(OUT, "reports/probe.mjs");
-writeFileSync(probe, `import { startStaticServer, REPO_ROOT } from "${pathToFileURL(join(EXP, "core/render/server.mjs")).href}";
+if (!hooked) writeFileSync(probe, `import { startStaticServer, REPO_ROOT } from "${pathToFileURL(join(EXP, "core/render/server.mjs")).href}";
 import { launchHeadlessBrowser } from "${pathToFileURL(join(EXP, "core/render/browser.mjs")).href}";
 const srv = await startStaticServer({ rootDir: REPO_ROOT }); const b = await launchHeadlessBrowser(); const pg = await (await b.newContext({ viewport: { width: 1080, height: 1920 } })).newPage();
 const msgs = []; pg.on("console", (m) => msgs.push(m.type() + ": " + m.text())); pg.on("pageerror", (e) => msgs.push("pageerror: " + e.message));
@@ -99,8 +114,9 @@ await pg.goto(srv.baseUrl + "/nrp/${channel}/scene.html?aspect=9:16&capture=1", 
 await pg.waitForFunction(() => window.READY === true, null, { timeout: 20000 });
 const r = await pg.evaluate(() => ({ events: window.NRP_EVENTS, evidence: window.NRP_EVIDENCE, model: window.NRP_MODEL }));
 r.console = msgs; console.log(JSON.stringify(r)); await b.close(); await srv.close?.(); process.exit(0);`);
-const pr = sh("node", [probe], { cwd: EXP, env: { ...process.env, CHROME_PATH: process.env.CHROME_PATH || process.env.CHROME_BIN || "" } });
-const probed = JSON.parse(pr.stdout.trim().split("\n").pop());
+let probed;
+if (hooked) probed = { events: hooked.events, evidence: hooked.evidence, console: [] };
+else { const pr = sh("node", [probe], { cwd: EXP, env: { ...process.env, CHROME_PATH: process.env.CHROME_PATH || process.env.CHROME_BIN || "" } }); probed = JSON.parse(pr.stdout.trim().split("\n").pop()); }
 J(join(OUT, "reports/scene-events.json"), probed.events); J(join(OUT, "reports/engine-evidence.json"), { ...probed.evidence, console: probed.console });
 
 // 6. sound: stems, then the mix

@@ -17,13 +17,14 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
             platform/nrp
             platform/production
+            config/map-palette.json
             src/utils/tts_words.py
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
@@ -34,7 +35,7 @@ jobs:
           python-version: "3.12"
       - name: Install tools
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg bc jq
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg bc jq fonts-dejavu-core
           pip3 install --quiet faster-whisper "av==15.1.0" kokoro-onnx soundfile numpy scipy
           mkdir -p /tmp/kk; B=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
           curl -fsSL -o /tmp/kk/kokoro-v1.0.onnx $B/kokoro-v1.0.onnx

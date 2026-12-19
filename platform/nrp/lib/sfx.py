@@ -8,6 +8,7 @@ only exists where something happens on screen.
 
 Palettes are per channel, so the channels do not share one sound. Kinds this palette knows:
   riser, impact, whoosh, tick, chime_orbit, chime_spin, sunrise, hiss
+  and, for the map channels, ink (a pen stroke that lasts as long as the line takes to draw), stamp, paper
 """
 import argparse, json, wave
 import numpy as np
@@ -109,11 +110,39 @@ def hiss(dur, rng, P):
     return y * (0.6 + 0.4 * cut) + lp(noise(n, rng), 160) * 0.5 * (t / dur)
 
 
+def ink(dur, rng, P):
+    # a nib dragged over rag paper: band-passed noise, grain-modulated,
+    n = int(dur * SR); t = t_of(n)
+    x = hp(lp(noise(n, rng), 5200), 1400)
+    grain = 0.55 + 0.45 * np.abs(np.sin(2 * np.pi * (38 + 14 * np.sin(2 * np.pi * 1.7 * t)) * t))
+    env = np.minimum(1, t / 0.05) * np.minimum(1, (dur - t) / 0.08)
+    return x * grain * env * 0.9
+
+
+def stamp(rng, P):
+    # a rubber stamp on a desk: short low thud, paper tap, short room tail
+    n = int(0.9 * SR); t = t_of(n)
+    thud = np.sin(2 * np.pi * np.cumsum(P["impact_f"] * 1.5 * (0.5 + 0.5 * np.exp(-t * 22))) / SR) * np.exp(-t * 14)
+    tap = hp(noise(n, rng), 1800) * np.exp(-t * 90) * 0.6
+    tail = lp(noise(n, rng), 600) * np.exp(-t * 9) * 0.25
+    return thud + tap + tail
+
+
+def paper(rng, P):
+    # a sheet of map paper pulled across a table: short air sweep with a dry crackle
+    n = int(0.7 * SR); t = t_of(n)
+    s = swept_noise(n, rng, 900, 3800, 0.4)
+    crack = hp(noise(n, rng), 6000) * (rng.random(n) > 0.985) * 1.4
+    env = np.sin(np.pi * np.clip(t / 0.7, 0, 1)) ** 1.2
+    return (s * 0.7 + crack) * env
+
+
 PALETTES = {
     "space": dict(riser_f0=70, riser_f1=420, impact_f=62, whoosh_f0=180, whoosh_f1=4200, tick_f=2100, orbit_f=523.25, spin_f=392.0, sun_f0=196.0),
+    "hidden-past": dict(riser_f0=90, riser_f1=300, impact_f=78, whoosh_f0=320, whoosh_f1=2600, tick_f=1400, orbit_f=392.0, spin_f=293.66, sun_f0=196.0),
 }
 
-GAIN = dict(riser=0.55, impact=0.9, whoosh=0.5, tick=0.32, chime_orbit=0.42, chime_spin=0.42, sunrise=0.5, hiss=0.5)
+GAIN = dict(riser=0.55, impact=0.9, whoosh=0.5, tick=0.32, chime_orbit=0.42, chime_spin=0.42, sunrise=0.5, hiss=0.5, ink=0.5, stamp=0.9, paper=0.45)
 
 
 def main():
@@ -133,6 +162,9 @@ def main():
         elif k == "chime_orbit": s = bell(P["orbit_f"], rng)
         elif k == "chime_spin": s = bell(P["spin_f"], rng)
         elif k == "sunrise": s = sunrise(rng, P)
+        elif k == "ink": s = ink(max(0.3, float(e.get("dur", 1.0))), rng, P)
+        elif k == "stamp": s = stamp(rng, P)
+        elif k == "paper": s = paper(rng, P)
         elif k == "hiss": s = hiss(max(0.6, float(e.get("dur", 2.0))), rng, P)
         else: continue
         # a riser or hiss is placed so it ENDS at its event time plus its length; others start at the event
