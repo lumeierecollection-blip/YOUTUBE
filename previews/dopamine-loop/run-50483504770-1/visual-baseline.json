@@ -1,0 +1,13 @@
+{
+  "channel": "dopamine-loop",
+  "composition": "DopamineLoopShort",
+  "video": "/home/runner/work/YOUTUBE/YOUTUBE/output/previews/dopamine-loop/run-50483504770-1/preview.mp4",
+  "status": "playbook-pending",
+  "findings": [
+    "RBL-2 BLOCKED: dopamine-loop has no approved visual baseline (status playbook-pending); no composition may be used until a benchmark is approved. No fallback to an old template."
+  ],
+  "measured": {},
+  "pass": false,
+  "blocked": true,
+  "human_look": "NOT DONE"
+}
