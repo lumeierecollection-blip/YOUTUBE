@@ -263,6 +263,7 @@ function puck(n, pt, scale, focus) {
   bevel(.22, 2.2, .044, "#000B2655", .852, .811);
   bevel(3.55, 4.76, .046, "#FFFFFF63", .805, .76);
   if (focus > 0) bevel(2.1, 5.64, .077, withAlpha(team ? lime : "#FF8975", focus), .962, .92);
+  if (u - r < 0 || u + r > st.W) return;
   st.drawText(n, u, v + r * .038, { family: "Arial, sans-serif", size: r * (n === "10" ? 1 : 1.12), weight: 900,
     align: "center", baseline: "middle", color: chalk, role: "jersey", strokeColor: base, strokeWidth: r * .044 });
 }
@@ -373,7 +374,7 @@ function underScene(i, t, P) {
     sweep(BALL_X, step(t, 4.7, 5.5), "#FFFEF2");
     sweep(LINE_X, step(t, 5.9, 6.7), red);
     zone(LINE_X, step(t, 6.9, 7.6));
-    ring(P[9], 2.4, step(t, 2.4, 3.1));
+    ring(P[9], 2.4, step(t, 3.4, 4.0));
     ring(BALL0, .9, step(t, 4.6, 5.0), chalk);
     ring(P[4], 2.4, step(t, 5.8, 6.3), red);
     pool(P[9], step(t, 7.0, 7.8) * .8, lime);
@@ -404,7 +405,7 @@ function overScene(i, t, P) {
   const pt = n => { const [x, z] = P[n]; const [u, v] = project(x, z, .84); return [u, v, puckRadius(x, z)]; };
   if (i === 0) {
     const [u9, v9, r9] = pt(9), [u4, v4, r4] = pt(4), [u1, v1, r1] = pt(1);
-    tag("PLAYER", u9, v9 + r9 * 1.9, { fill: lime, alpha: step(t, 2.4, 2.9) * (1 - step(t, 4.0, 4.4)) });
+    tag("PLAYER", u9, v9 + r9 * 1.9, { fill: lime, alpha: step(t, 3.5, 3.9) * (1 - step(t, 4.3, 4.6)) });
     const [bu, bv] = project(BALL0[0], BALL0[1], .5);
     tag("BALL", bu + 120, bv - 6, { size: 32, fill: chalk, alpha: step(t, 4.6, 5.0) });
     tag("2ND LAST", u4 + r4 * 1.2 + 110, v4, { size: 32, fill: red, color: chalk, alpha: step(t, 6.0, 6.5) });
@@ -498,7 +499,7 @@ function board(t) {
   if (a1 > 0) {
     const hl = { head: step(t, 8.6, 9.0), body: step(t, 9.1, 9.5), feet: step(t, 9.6, 10.0), arm: 0 };
     c.save(); c.globalAlpha *= a1; c.translate(0, 36 * (1 - a1));
-    const f = figure(LX + 110, 780 - 46, 300, false, hl);
+    const f = figure(LX + 110, 780 - 46, 260, false, hl);
     const row = (name, p, at) => {
       const a = step(t, at, at + .3);
       if (a <= 0) return;
@@ -515,7 +516,7 @@ function board(t) {
   if (a2 > 0) {
     const hl = { head: 0, body: 0, feet: 0, arm: step(t, 10.9, 11.3) };
     c.save(); c.globalAlpha *= a2; c.translate(0, 36 * (1 - a2));
-    const f = figure(LX - 125, 1260 - 46, 300, true, hl);
+    const f = figure(LX - 125, 1260 - 46, 260, true, hl);
     const a = step(t, 10.9, 11.3);
     if (a > 0) {
       c.save(); c.globalAlpha *= a;
@@ -572,7 +573,7 @@ st.start(t => {
     underScene(i, t, P);
     const order = Object.keys(P).sort((a, b) => project(...P[a])[1] - project(...P[b])[1]);
     for (const n of order) { const [x, z] = P[n]; shadow(x, z, puckRadius(x, z), 1.7); }
-    for (const n of order) puck(n, P[n], i === 0 ? appear(t, .25 + .07 * (+n), .4) : 1, 0);
+    for (const n of order) puck(n, P[n], i === 0 ? appear(t, 2.75 + .05 * (+n), .35) : 1, 0);
     const ball = ballAt(i, t);
     const flying = (i === 2 && t > 13 && t < 14.5) || (i === 3 && t > 17.4 && t < 19.1);
     football(ball, t, flying, tt => ballAt(i, tt));
