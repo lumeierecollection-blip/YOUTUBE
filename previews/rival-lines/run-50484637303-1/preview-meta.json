@@ -2,11 +2,12 @@
   "channel": "rival-lines",
   "production_run": "run-50484637303-1",
   "agent": "agent-rival-lines",
-  "stage": "script_approved",
-  "status": "pending",
-  "timestamp": "2026-12-19T12:02:59.255Z",
+  "stage": "voice_complete",
+  "status": "ok",
+  "timestamp": "2026-12-19T12:03:29.700Z",
   "branch": "claude/preview-rival-lines-serious-prod1",
   "commit": "337fa8e5aacdf9de7e8d4069fba71cd386920131",
   "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/50484637303#artifacts",
-  "note": "not reviewed by the engine critic"
+  "engine": "gemini:Rasalgethi",
+  "wpm": 143.9
 }
