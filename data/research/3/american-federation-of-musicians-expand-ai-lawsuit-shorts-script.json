@@ -1,0 +1,48 @@
+{
+  "channel_id": "3",
+  "topic_slug": "american-feder-of-musicians-expand-ai-lawsuit",
+  "format": "shorts",
+  "hook": "The American Federation of Musicians is challenging Universal Music Group and Warner Music Group over AI.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "The American Federation of Musicians is challenging Universal Music Group and Warner Music Group over AI.",
+      "text_overlay": {
+        "text": "Musicians vs AI Lawsuit"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "Will the court allow this second amended complaint?",
+      "text_overlay": {
+        "text": "Case 1:26-cv-04760"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "Except the union already filed its opposition to those dismissal motions on September 10, 2026.",
+      "text_overlay": {
+        "text": "Opposition Filed: Sept 10, 2026"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Digital Music News reported the union is now seeking leave to expand their legal challenge. This update targets the initial dismissal motions from August 2026.",
+      "text_overlay": {
+        "text": "Legal Challenge Expands"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "The court in case 1:26-cv-04760 has yet to rule.",
+      "text_overlay": {
+        "text": "Case 1:26-cv-04760 Pending"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.digitalmusicnews.com/2026/12/18/afm-warner-music-lawsuit-leave-to-amend",
+    "https://ailawsuittracker.com/cases/american-federation-of-musicians-v-warner-music-group-corp-1-26-cv-04760",
+    "https://www.musicbusinessworldwide.com/us-musicians-union-files-opposition-to-universal-and-warner-motions-to-dismiss-saying-members-recordings-were-fed-into-ai-systems-for-commercial-exploitation"
+  ]
+}

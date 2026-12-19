@@ -1,0 +1,55 @@
+{
+  "topic_slug": "american-feder-of-musicians-expand-ai-lawsuit",
+  "strongest_angle": "Detail the December 18, 2026 motion by the American Federation of Musicians requesting leave to file a second amended complaint in their ongoing AI and labor lawsuit against Universal Music Group and Warner Music Group.",
+  "key_facts": [
+    {
+      "fact": "On December 18, 2026, Digital Music News reported that the American Federation of Musicians moved to update its AI-focused labor lawsuit against Universal Music Group and Warner Music Group.",
+      "source_url": "https://www.digitalmusicnews.com/2026/12/18/afm-warner-music-lawsuit-leave-to-amend",
+      "source_name": "Digital Music News",
+      "confidence": "high"
+    },
+    {
+      "fact": "Case number 1:26-cv-04760 for American Federation of Musicians v. Warner Music Group Corp lists active motions to dismiss filed by Universal on August 5, 2026, and by Warner Records and Atlantic on August 14, 2026.",
+      "source_url": "https://ailawsuittracker.com/cases/american-federation-of-musicians-v-warner-music-group-corp-1-26-cv-04760",
+      "source_name": "AI Lawsuit Tracker",
+      "confidence": "high"
+    },
+    {
+      "fact": "On September 10, 2026, Music Business Worldwide reported that the American Federation of Musicians filed its opposition to the motions to dismiss brought by Universal and Warner.",
+      "source_url": "https://www.musicbusinessworldwide.com/us-musicians-union-files-opposition-to-universal-and-warner-motions-to-dismiss-saying-members-recordings-were-fed-into-ai-systems-for-commercial-exploitation",
+      "source_name": "Music Business Worldwide",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Case Number Year",
+      "value": 26,
+      "unit": "year",
+      "source_url": "https://ailawsuittracker.com/cases/american-federation-of-musicians-v-warner-music-group-corp-1-26-cv-04760"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "American Federation of Musicians",
+      "kind": "organization"
+    },
+    {
+      "name": "Universal Music Group",
+      "kind": "organization"
+    },
+    {
+      "name": "Warner Music Group",
+      "kind": "organization"
+    },
+    {
+      "name": "Warner Records",
+      "kind": "organization"
+    },
+    {
+      "name": "Atlantic",
+      "kind": "organization"
+    }
+  ],
+  "quotes": []
+}
