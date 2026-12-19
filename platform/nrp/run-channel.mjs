@@ -116,20 +116,20 @@ sh("ffmpeg", ["-y", "-v", "error", "-i", join(A, "stem-voice.wav"), "-i", join(A
 const measure = sh("ffmpeg", ["-hide_banner", "-nostats", "-i", pre, "-af", "loudnorm=I=-18:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"]).stderr;
 const m = JSON.parse(measure.slice(measure.lastIndexOf("{"), measure.lastIndexOf("}") + 1));
 const final = join(A, "mix-18lufs.wav");
-sh("ffmpeg", ["-y", "-v", "error", "-i", pre, "-af", `loudnorm=I=-18:TP=-1.5:LRA=11:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true`, "-ar", "44100", final]);
+sh("ffmpeg", ["-y", "-v", "error", "-i", pre, "-af", `loudnorm=I=-18:TP=-1.5:LRA=11:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true,apad=whole_dur=${D}`, "-t", String(D), "-ar", "44100", final]);
 const chk = sh("ffmpeg", ["-hide_banner", "-nostats", "-i", final, "-af", "loudnorm=I=-18:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"]).stderr;
 const fm = JSON.parse(chk.slice(chk.lastIndexOf("{"), chk.lastIndexOf("}") + 1));
 const loud = { integrated_lufs: +fm.input_i, true_peak_dbtp: +fm.input_tp, lra: +fm.input_lra, pass: +fm.input_i >= -20 && +fm.input_i <= -17 && +fm.input_tp <= -1 };
 J(join(OUT, "reports/loudness.json"), loud); log("loudness", loud);
 
 const mp4 = join(OUT, `${channel}-short.mp4`);
-sh("ffmpeg", ["-y", "-v", "error", "-i", silent, "-i", final, "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", mp4]);
+sh("ffmpeg", ["-y", "-v", "error", "-i", silent, "-i", final, "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", String(D), mp4]);
 rmSync(silent, { force: true });
 
 // 7. QA: real frames, motion, contact sheet
-const fps = 30, N = 12;
-for (let i = 0; i < N; i++) { const t = ((i + 0.5) / N) * D; sh("ffmpeg", ["-y", "-v", "error", "-ss", t.toFixed(2), "-i", mp4, "-frames:v", "1", "-vf", "scale=360:-1", join(OUT, "frames", `f${String(i).padStart(2, "0")}.png`)]); }
-sh("ffmpeg", ["-y", "-v", "error", "-framerate", "1", "-i", join(OUT, "frames/f%02d.png"), "-vf", "tile=6x2:padding=6:color=0x03050a", "-frames:v", "1", join(OUT, "contact-sheet.png")]);
+const fps = 30, N = 18;
+for (let i = 0; i < N; i++) { const t = ((i + 0.5) / N) * (dur(mp4) - 0.05); sh("ffmpeg", ["-y", "-v", "error", "-ss", t.toFixed(2), "-i", mp4, "-frames:v", "1", "-vf", "scale=360:-1", join(OUT, "frames", `f${String(i).padStart(2, "0")}.png`)]); }
+sh("ffmpeg", ["-y", "-v", "error", "-framerate", "1", "-i", join(OUT, "frames/f%02d.png"), "-vf", "tile=6x3:padding=6:color=0x03050a", "-frames:v", "1", join(OUT, "contact-sheet.png")]);
 const probeV = JSON.parse(sh("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height,r_frame_rate,codec_name,nb_frames", "-of", "json", mp4]).stdout).streams[0];
 // motion: frame-to-frame luma difference sampled at 4 fps; a static slide scores ~0
 const motion = sh("ffmpeg", ["-hide_banner", "-nostats", "-i", mp4, "-vf", "fps=4,scale=108:-1,format=gray,tblend=all_mode=difference,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-", "-an", "-f", "null", "-"]).stdout;

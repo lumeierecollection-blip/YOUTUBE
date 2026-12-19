@@ -145,7 +145,7 @@ function pose(k, p, T) {
     case "numbers": { const az = lerp(-0.18, 0.1, p); return { pos: new THREE.Vector3(780 * Math.sin(az), 560, 700 * Math.cos(az)), look: new THREE.Vector3(0, 0, 175), fov: 32 }; }
     case "backwards": {
       const E = earthPos(frame(T)), mid = add(P, E).multiplyScalar(0.5); const az = lerp(0, 0.5, p);
-      const off = add(sc(r, 30), sc(tn, 26 * Math.sin(az)), sc(up, lerp(80, 70, p))); return { pos: add(mid, off), look: mid, fov: 30 };
+      const off = add(sc(r, 10), sc(tn, 12 * Math.sin(az)), sc(up, lerp(135, 125, p))); return { pos: add(mid, off), look: mid, fov: 30 };
     }
     case "solarday": { const d = lerp(48, 44, p); return { pos: add(P, sc(tn, d), sc(r, -4), sc(up, lerp(5, 11, p))), look: P.clone(), fov: 30 }; }
     case "clouds": { const d = lerp(60, 6.4, ease(p)); return { pos: add(P, sc(r, -d), sc(up, lerp(8, 0.6, p))), look: P.clone(), fov: 30 }; }
@@ -178,8 +178,14 @@ function ring(cx, cy, r, w, frac, col, ccw = false) {
 function head(text, y, size, color, alpha, align = "center", x = W / 2, ls = 3) { st.drawText(text, x, y, { size, weight: 800, family: SANS, color, align, baseline: "middle", alpha, letterSpacing: ls, maxWidth: W - 120, shadowColor: "rgba(0,0,0,0.9)", shadowBlur: 14, role: "title" }); }
 
 // word-synced caption chunks of up to five words
-const chunks = []; { let cur = []; const flush = () => { if (cur.length) { chunks.push({ start: cur[0].start, end: cur[cur.length - 1].end, text: cur.map((w) => w.text).join(" ") }); cur = []; } };
-  for (const w of timing.words) { cur.push(w); if (cur.length >= 5 || /[.,?!]$/.test(w.text)) flush(); } flush(); }
+const chunks = [];
+{ // a spoken number and its unit are one token, so a caption never shows "sixty-four degrees" for "four hundred sixty-four degrees"
+  const NUM = /^(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred)(-[a-z]+)?[.,?!]?$/i, UNIT = /^(earth|days?|degrees?)[.,?!]?$/i;
+  const toks = []; const ws = timing.words;
+  for (let i = 0; i < ws.length;) { let j = i + 1; if (NUM.test(ws[i].text)) { while (j < ws.length && NUM.test(ws[j].text) && !/[.,?!]$/.test(ws[j - 1].text)) j++; while (j < ws.length && UNIT.test(ws[j].text) && !/[.,?!]$/.test(ws[j - 1].text)) j++; } toks.push(ws.slice(i, j)); i = j; }
+  let cur = []; const flush = () => { if (cur.length) { chunks.push({ start: cur[0].start, end: cur[cur.length - 1].end, text: cur.map((w) => w.text).join(" ") }); cur = []; } };
+  for (const tk of toks) { if (cur.length && cur.length + tk.length > 6) flush(); cur.push(...tk); if (cur.length >= 5 || /[.,?!]$/.test(tk[tk.length - 1].text)) flush(); } flush();
+}
 chunks.forEach((c, i) => { c.end = Math.min(chunks[i + 1] ? chunks[i + 1].start : timing.duration, c.end + 0.35); });
 function captions(t) {
   const c = chunks.find((x) => t >= x.start && t < x.end); if (!c) return;
@@ -213,14 +219,15 @@ function hudBackwards(t, p, T) {
   const f = frame(T), E = earthPos(f);
   const pv = proj(f.P), pe = proj(E);
   const a = smoothstep(0.12, 0.35, p);
-  st.drawText("VENUS", pv.x, pv.y - 24, { size: 46, weight: 800, family: SANS, color: C.red, align: "center", baseline: "middle", alpha: a, letterSpacing: 4, role: "label" });
-  st.drawText("CLOCKWISE", pv.x, pv.y + 26, { size: 34, weight: 700, family: MONO, color: C.red, align: "center", baseline: "middle", alpha: a, role: "label" });
-  st.drawText("EARTH", pe.x, pe.y - 24, { size: 46, weight: 800, family: SANS, color: "#E9F3FF", align: "center", baseline: "middle", alpha: a, letterSpacing: 4, role: "label" });
-  st.drawText("COUNTER-CLOCKWISE", pe.x, pe.y + 26, { size: 34, weight: 700, family: MONO, color: "#E9F3FF", align: "center", baseline: "middle", alpha: a, role: "label" });
-  head("SEEN FROM ABOVE THE NORTH POLE", 330, 36, C.dim, a, "center", W / 2, 3);
+  const RP = 200;
+  st.drawText("EARTH", pe.x, pe.y - RP - 62, { size: 46, weight: 800, family: SANS, color: "#E9F3FF", align: "center", baseline: "middle", alpha: a, letterSpacing: 4, role: "label" });
+  st.drawText("COUNTER-CLOCKWISE", pe.x, pe.y - RP - 20, { size: 34, weight: 700, family: MONO, color: "#E9F3FF", align: "center", baseline: "middle", alpha: a, role: "label" });
+  st.drawText("VENUS", pv.x, pv.y + RP + 20, { size: 46, weight: 800, family: SANS, color: C.red, align: "center", baseline: "middle", alpha: a, letterSpacing: 4, role: "label" });
+  st.drawText("CLOCKWISE", pv.x, pv.y + RP + 62, { size: 34, weight: 700, family: MONO, color: C.red, align: "center", baseline: "middle", alpha: a, role: "label" });
+  head("SEEN FROM ABOVE THE NORTH POLE", 300, 34, C.dim, a, "center", W / 2, 3);
   const b = smoothstep(0.5, 0.8, p);
   head("SUN WOULD RISE IN THE WEST", 1040, 56, C.amber, b, "center", W / 2, 2);
-  chip("DIRECTION ONLY · SPEED NOT TO SCALE", "ART", 72, st.safe.top, 0.95);
+  chip("DIRECTION ONLY, NOT TO SCALE", "ART", 72, st.safe.top, 0.95);
   chip("SURFACE SUNRISE IS A MODEL", "MODEL", 72, st.safe.top + 70, b);
 }
 function hudSolar(t, p, T) {
@@ -236,12 +243,13 @@ function hudSolar(t, p, T) {
   const n = sunrises.filter((s) => T >= s && s - t0 <= ORBIT_D).length;
   st.drawText(`SUNRISES THIS YEAR: ${n}`, W / 2, 470, { size: 50, weight: 800, family: SANS, color: C.amber, align: "center", baseline: "middle", letterSpacing: 2, role: "title" });
   const gap = smoothstep(0.55, 0.8, p);
-  if (n >= 2) head("SUNRISE TO SUNRISE: 116.75 d", 1060, 54, C.cream, gap, "center", W / 2, 2);
+  if (n >= 2) head("SUNRISE TO SUNRISE: 116.75 d", 1410, 54, C.cream, gap, "center", W / 2, 2);
   chip("1.92 SOLAR DAYS PER YEAR", "MODEL", 72, st.safe.top, 1); chip("CAMERA CO-ROTATES WITH THE ORBIT", "ART", 72, st.safe.top + 70, 0.9);
 }
 function hudClouds(t, p, T) {
   const w = smoothstep(0.5, 0.97, p); if (w > 0) { const g = ctx.createRadialGradient(W / 2, H * 0.45, 40, W / 2, H * 0.45, H * 0.8); g.addColorStop(0, `rgba(255,214,150,${0.88 * w})`); g.addColorStop(1, `rgba(214,120,40,${0.82 * w})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
-  head("OPAQUE CLOUDS", 520, 96, w > 0.6 ? "#2A1206" : C.cream, smoothstep(0.1, 0.35, p), "center", W / 2, 4);
+  if (w > 0) { ctx.save(); for (let i = 0; i < 14; i++) { const x = ((i * 233 + t * (50 + 30 * (i % 3))) % (W + 600)) - 300, y = (i * 311) % H, r = 280 + (i % 4) * 70; const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(255,238,200,${0.30 * w})`); g.addColorStop(1, "rgba(255,238,200,0)"); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, 2 * r, 2 * r); } ctx.restore(); }
+  head("OPAQUE CLOUDS", 390, 96, w > 0.6 ? "#2A1206" : C.cream, smoothstep(0.1, 0.35, p), "center", W / 2, 4);
   const b = smoothstep(0.45, 0.75, p);
   head("SURFACE: 464 °C", 700, 100, w > 0.6 ? "#7A1608" : C.red, b, "center", W / 2, 2);
   head("THE SUN CANNOT BE SEEN FROM THE GROUND", 1010, 40, w > 0.6 ? "#2A1206" : C.dim, b, "center", W / 2, 1);
@@ -318,14 +326,14 @@ st.start((t) => {
     ctx.save(); ctx.globalAlpha = ca; ctx.strokeStyle = C.cream; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(ix + s / 2, iy + s / 2, s / 2, 0, TAU); ctx.stroke(); ctx.restore();
     renderer.setScissorTest(false); renderer.setViewport(0, 0, W, H);
     const pv = proj(P); const on = ca; ctx.save(); ctx.globalAlpha = on; ctx.strokeStyle = C.amber; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(pv.x, pv.y, 30, 0, TAU); ctx.stroke(); ctx.restore();
-    st.drawText("VENUS", pv.x, pv.y - 54, { size: 40, weight: 800, family: SANS, color: C.amber, align: "center", baseline: "middle", alpha: on, letterSpacing: 4, role: "label" });
+    st.drawText("VENUS", clamp(pv.x, 150, W - 150), Math.max(pv.y - 54, st.safe.top + 190), { size: 40, weight: 800, family: SANS, color: C.amber, align: "center", baseline: "middle", alpha: on, letterSpacing: 4, role: "label" });
     const sp = proj(new THREE.Vector3(0, 0, 0)); st.drawText("SUN", sp.x, sp.y + 62, { size: 38, weight: 800, family: SANS, color: C.cream, align: "center", baseline: "middle", alpha: on, letterSpacing: 4, role: "label" });
   }
 
   if (k === "hook") hudHook(t, p); else if (k === "numbers") hudNumbers(t, p, T); else if (k === "backwards") hudBackwards(t, p, T);
   else if (k === "solarday") hudSolar(t, p, T); else if (k === "clouds") hudClouds(t, p, T); else hudCta(t, p);
   captions(t); flash(t);
-  st.drawText("RED SPACE FACTS", W - 72, st.safe.top + 26, { size: 28, weight: 800, family: MONO, color: C.red, align: "right", baseline: "middle", letterSpacing: 4, role: "label", alpha: 0.9 });
+  st.drawText("RED SPACE FACTS", W / 2, st.safe.bottom - 14, { size: 24, weight: 800, family: MONO, color: C.red, align: "center", baseline: "middle", letterSpacing: 6, role: "label", alpha: 0.9 });
 });
 </script>
 </body>
