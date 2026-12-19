@@ -1,0 +1,525 @@
+{
+ "version": 1,
+ "source": "kokoro whole-script + faster-whisper alignment (78/81 words matched)",
+ "voice": "bm_george",
+ "words": [
+  {
+   "text": "This",
+   "start": 0.0,
+   "end": 0.08,
+   "sentence": 0
+  },
+  {
+   "text": "red",
+   "start": 0.08,
+   "end": 0.24,
+   "sentence": 0
+  },
+  {
+   "text": "patch",
+   "start": 0.24,
+   "end": 0.5,
+   "sentence": 0
+  },
+  {
+   "text": "is",
+   "start": 0.5,
+   "end": 0.72,
+   "sentence": 0
+  },
+  {
+   "text": "Belgium,",
+   "start": 0.72,
+   "end": 0.96,
+   "sentence": 0
+  },
+  {
+   "text": "completely",
+   "start": 1.46,
+   "end": 1.82,
+   "sentence": 0
+  },
+  {
+   "text": "inside",
+   "start": 1.82,
+   "end": 2.3,
+   "sentence": 0
+  },
+  {
+   "text": "the",
+   "start": 2.3,
+   "end": 2.54,
+   "sentence": 0
+  },
+  {
+   "text": "Netherlands,",
+   "start": 2.54,
+   "end": 2.82,
+   "sentence": 0
+  },
+  {
+   "text": "and",
+   "start": 3.44,
+   "end": 3.6,
+   "sentence": 0
+  },
+  {
+   "text": "it",
+   "start": 3.6,
+   "end": 3.68,
+   "sentence": 0
+  },
+  {
+   "text": "is",
+   "start": 3.68,
+   "end": 3.78,
+   "sentence": 0
+  },
+  {
+   "text": "one",
+   "start": 3.78,
+   "end": 3.92,
+   "sentence": 0
+  },
+  {
+   "text": "of",
+   "start": 3.92,
+   "end": 4.0,
+   "sentence": 0
+  },
+  {
+   "text": "twenty-two.",
+   "start": 4.0,
+   "end": 4.96,
+   "sentence": 0
+  },
+  {
+   "text": "And",
+   "start": 4.96,
+   "end": 5.18,
+   "sentence": 1
+  },
+  {
+   "text": "the",
+   "start": 5.18,
+   "end": 5.26,
+   "sentence": 1
+  },
+  {
+   "text": "blue",
+   "start": 5.26,
+   "end": 5.42,
+   "sentence": 1
+  },
+  {
+   "text": "holes",
+   "start": 5.42,
+   "end": 5.62,
+   "sentence": 1
+  },
+  {
+   "text": "inside",
+   "start": 5.62,
+   "end": 6.1,
+   "sentence": 1
+  },
+  {
+   "text": "them",
+   "start": 6.1,
+   "end": 6.4,
+   "sentence": 1
+  },
+  {
+   "text": "are",
+   "start": 6.4,
+   "end": 6.5,
+   "sentence": 1
+  },
+  {
+   "text": "Dutch",
+   "start": 6.5,
+   "end": 6.64,
+   "sentence": 1
+  },
+  {
+   "text": "again,",
+   "start": 6.64,
+   "end": 6.94,
+   "sentence": 1
+  },
+  {
+   "text": "seven",
+   "start": 7.16,
+   "end": 7.4,
+   "sentence": 1
+  },
+  {
+   "text": "of",
+   "start": 7.4,
+   "end": 7.58,
+   "sentence": 1
+  },
+  {
+   "text": "them.",
+   "start": 7.58,
+   "end": 7.7,
+   "sentence": 1
+  },
+  {
+   "text": "It",
+   "start": 8.14,
+   "end": 8.28,
+   "sentence": 2
+  },
+  {
+   "text": "goes",
+   "start": 8.28,
+   "end": 8.44,
+   "sentence": 2
+  },
+  {
+   "text": "back",
+   "start": 8.44,
+   "end": 8.7,
+   "sentence": 2
+  },
+  {
+   "text": "to",
+   "start": 8.7,
+   "end": 8.92,
+   "sentence": 2
+  },
+  {
+   "text": "medieval",
+   "start": 8.92,
+   "end": 9.24,
+   "sentence": 2
+  },
+  {
+   "text": "land",
+   "start": 9.24,
+   "end": 9.68,
+   "sentence": 2
+  },
+  {
+   "text": "deals,",
+   "start": 9.68,
+   "end": 9.96,
+   "sentence": 2
+  },
+  {
+   "text": "fixed",
+   "start": 10.34,
+   "end": 10.58,
+   "sentence": 2
+  },
+  {
+   "text": "by",
+   "start": 10.58,
+   "end": 10.88,
+   "sentence": 2
+  },
+  {
+   "text": "a",
+   "start": 10.88,
+   "end": 10.96,
+   "sentence": 2
+  },
+  {
+   "text": "treaty",
+   "start": 10.96,
+   "end": 11.14,
+   "sentence": 2
+  },
+  {
+   "text": "in",
+   "start": 11.14,
+   "end": 11.46,
+   "sentence": 2
+  },
+  {
+   "text": "eighteen",
+   "start": 11.46,
+   "end": 12.1,
+   "sentence": 2
+  },
+  {
+   "text": "forty-three.",
+   "start": 12.1,
+   "end": 12.9,
+   "sentence": 2
+  },
+  {
+   "text": "In",
+   "start": 12.9,
+   "end": 12.98,
+   "sentence": 3
+  },
+  {
+   "text": "the",
+   "start": 12.98,
+   "end": 13.06,
+   "sentence": 3
+  },
+  {
+   "text": "First",
+   "start": 13.06,
+   "end": 13.3,
+   "sentence": 3
+  },
+  {
+   "text": "World",
+   "start": 13.3,
+   "end": 13.56,
+   "sentence": 3
+  },
+  {
+   "text": "War,",
+   "start": 13.56,
+   "end": 13.92,
+   "sentence": 3
+  },
+  {
+   "text": "the",
+   "start": 14.26,
+   "end": 14.36,
+   "sentence": 3
+  },
+  {
+   "text": "German",
+   "start": 14.36,
+   "end": 14.56,
+   "sentence": 3
+  },
+  {
+   "text": "army",
+   "start": 14.56,
+   "end": 14.98,
+   "sentence": 3
+  },
+  {
+   "text": "could",
+   "start": 14.98,
+   "end": 15.22,
+   "sentence": 3
+  },
+  {
+   "text": "not",
+   "start": 15.22,
+   "end": 15.34,
+   "sentence": 3
+  },
+  {
+   "text": "reach",
+   "start": 15.34,
+   "end": 15.58,
+   "sentence": 3
+  },
+  {
+   "text": "these",
+   "start": 15.58,
+   "end": 15.84,
+   "sentence": 3
+  },
+  {
+   "text": "pieces",
+   "start": 15.84,
+   "end": 16.18,
+   "sentence": 3
+  },
+  {
+   "text": "of",
+   "start": 16.18,
+   "end": 16.4,
+   "sentence": 3
+  },
+  {
+   "text": "Belgium",
+   "start": 16.4,
+   "end": 16.78,
+   "sentence": 3
+  },
+  {
+   "text": "without",
+   "start": 16.78,
+   "end": 17.08,
+   "sentence": 3
+  },
+  {
+   "text": "crossing",
+   "start": 17.08,
+   "end": 17.46,
+   "sentence": 3
+  },
+  {
+   "text": "the",
+   "start": 17.46,
+   "end": 17.68,
+   "sentence": 3
+  },
+  {
+   "text": "Netherlands,",
+   "start": 17.68,
+   "end": 18.0,
+   "sentence": 3
+  },
+  {
+   "text": "so",
+   "start": 18.54,
+   "end": 18.74,
+   "sentence": 3
+  },
+  {
+   "text": "refugees",
+   "start": 18.74,
+   "end": 19.18,
+   "sentence": 3
+  },
+  {
+   "text": "sheltered",
+   "start": 19.18,
+   "end": 19.68,
+   "sentence": 3
+  },
+  {
+   "text": "right",
+   "start": 19.68,
+   "end": 20.12,
+   "sentence": 3
+  },
+  {
+   "text": "here.",
+   "start": 20.12,
+   "end": 20.42,
+   "sentence": 3
+  },
+  {
+   "text": "Today",
+   "start": 20.92,
+   "end": 21.1,
+   "sentence": 4
+  },
+  {
+   "text": "the",
+   "start": 21.12,
+   "end": 21.34,
+   "sentence": 4
+  },
+  {
+   "text": "border",
+   "start": 21.34,
+   "end": 21.58,
+   "sentence": 4
+  },
+  {
+   "text": "even",
+   "start": 21.58,
+   "end": 21.94,
+   "sentence": 4
+  },
+  {
+   "text": "runs",
+   "start": 21.94,
+   "end": 22.3,
+   "sentence": 4
+  },
+  {
+   "text": "through",
+   "start": 22.3,
+   "end": 22.62,
+   "sentence": 4
+  },
+  {
+   "text": "some",
+   "start": 22.62,
+   "end": 22.86,
+   "sentence": 4
+  },
+  {
+   "text": "houses",
+   "start": 22.86,
+   "end": 23.14,
+   "sentence": 4
+  },
+  {
+   "text": "in",
+   "start": 23.14,
+   "end": 23.52,
+   "sentence": 4
+  },
+  {
+   "text": "the",
+   "start": 23.52,
+   "end": 23.62,
+   "sentence": 4
+  },
+  {
+   "text": "town.",
+   "start": 23.62,
+   "end": 23.86,
+   "sentence": 4
+  },
+  {
+   "text": "Which",
+   "start": 23.86,
+   "end": 24.64,
+   "sentence": 5
+  },
+  {
+   "text": "side",
+   "start": 24.64,
+   "end": 24.92,
+   "sentence": 5
+  },
+  {
+   "text": "would",
+   "start": 24.92,
+   "end": 25.2,
+   "sentence": 5
+  },
+  {
+   "text": "you",
+   "start": 25.2,
+   "end": 25.34,
+   "sentence": 5
+  },
+  {
+   "text": "pick?",
+   "start": 25.34,
+   "end": 25.5,
+   "sentence": 5
+  }
+ ],
+ "sentences": [
+  {
+   "text": "This red patch is Belgium, completely inside the Netherlands, and it is one of twenty-two.",
+   "start": 0.0,
+   "end": 4.96
+  },
+  {
+   "text": "And the blue holes inside them are Dutch again, seven of them.",
+   "start": 4.96,
+   "end": 7.7
+  },
+  {
+   "text": "It goes back to medieval land deals, fixed by a treaty in eighteen forty-three.",
+   "start": 8.14,
+   "end": 12.9
+  },
+  {
+   "text": "In the First World War, the German army could not reach these pieces of Belgium without crossing the Netherlands, so refugees sheltered right here.",
+   "start": 12.9,
+   "end": 20.42
+  },
+  {
+   "text": "Today the border even runs through some houses in the town.",
+   "start": 20.92,
+   "end": 23.86
+  },
+  {
+   "text": "Which side would you pick?",
+   "start": 23.86,
+   "end": 25.5
+  }
+ ]
+}
