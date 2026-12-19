@@ -1,0 +1,74 @@
+{
+  "topic_slug": "esa-bepicolombo-sunshield-release-failure-december-2026",
+  "strongest_angle": "Analyze the December 16, 2026 failure of the MOSIF sunshield to detach from the Mercury Planetary Orbiter during the BepiColombo mission, as assessed and corrected by the European Space Agency.",
+  "key_facts": [
+    {
+      "fact": "On December 16, 2026, the MOSIF sunshield failed to separate from the Mercury Planetary Orbiter during the BepiColombo mission.",
+      "source_url": "https://grom.press/en/read/esa-reverses-assessment-bepicolombo-sunshield-failed-to-detach-from-mercury-orbiter-e995507d2967",
+      "source_name": "GROM.PRESS",
+      "confidence": "high"
+    },
+    {
+      "fact": "During the separation sequence, the Mission Control Team initially received telemetry readings confirming successful separation of the MOSIF sunshield.",
+      "source_url": "https://bsky.app/profile/operations.esa.int/post/3n4wmzgfcxc2q",
+      "source_name": "Bluesky",
+      "confidence": "high"
+    },
+    {
+      "fact": "Following the December 16 release attempt, processing of additional indirect observables led the European Space Agency to conclude that the MOSIF sunshield is still attached.",
+      "source_url": "https://bsky.app/profile/operations.esa.int/post/3n4wmzgfcxc2q",
+      "source_name": "Bluesky",
+      "confidence": "high"
+    },
+    {
+      "fact": "The European Space Agency communicated on December 18, 2026, correcting its earlier confirmation and confirming that the MOSIF sunshield remains attached to the Mercury Planetary Orbiter.",
+      "source_url": "https://www.astrospace.it/2026/12/18/lo-scudo-solare-mosif-e-ancora-attaccato-allorbiter-europeo-di-bepicolombo",
+      "source_name": "AstroSpace.it",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Release attempt day",
+      "value": 16,
+      "unit": "December",
+      "source_url": "https://grom.press/en/read/esa-reverses-assessment-bepicolombo-sunshield-failed-to-detach-from-mercury-orbiter-e995507d2967"
+    },
+    {
+      "label": "Assessment correction day",
+      "value": 18,
+      "unit": "December",
+      "source_url": "https://www.astrospace.it/2026/12/18/lo-scudo-solare-mosif-e-ancora-attaccato-allorbiter-europeo-di-bepicolombo"
+    }
+  ],
+  "quotes": [
+    {
+      "text": "During the sunshield separation sequence, the Mission Control Team received telemetry readings confirming successful sunshield (MOSIF) separation. However, in the following hours, the processing of additional indirect observables led the team to conclude that the sunshield is still attached.",
+      "speaker": "ESA Operations",
+      "source_name": "Bluesky",
+      "source_url": "https://bsky.app/profile/operations.esa.int/post/3n4wmzgfcxc2q"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "BepiColombo",
+      "kind": "object"
+    },
+    {
+      "name": "MOSIF",
+      "kind": "object"
+    },
+    {
+      "name": "Mercury Planetary Orbiter",
+      "kind": "object"
+    },
+    {
+      "name": "European Space Agency",
+      "kind": "organization"
+    },
+    {
+      "name": "ESA Operations",
+      "kind": "organization"
+    }
+  ]
+}

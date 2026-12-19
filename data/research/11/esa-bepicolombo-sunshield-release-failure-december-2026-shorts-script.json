@@ -1,0 +1,37 @@
+{
+  "channel_id": "11",
+  "topic_slug": "esa-bepicolombo-sunshield-release-failure-december-2026",
+  "format": "shorts",
+  "hook": "Telemetry initially confirmed the MOSIF sunshield, a protective cover, successfully separated from the BepiColombo orbiter.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "Telemetry initially confirmed the MOSIF sunshield, a protective cover, successfully separated from the BepiColombo orbiter.",
+      "visual_cue": "Close up of the BepiColombo spacecraft model orbiting in deep space."
+    },
+    {
+      "id": "setup",
+      "voiceover": "Why did the European Space Agency receive false telemetry regarding the MOSIF sunshield separation sequence?",
+      "visual_cue": "Animated timeline showing the December 16 date and the MOSIF component attached to the Mercury Planetary Orbiter."
+    },
+    {
+      "id": "rehook",
+      "voiceover": "However, processing indirect observables proved the MOSIF sunshield remained attached to the Mercury Planetary Orbiter.",
+      "visual_cue": "Diagram highlighting the connection point between the MOSIF sunshield and the Mercury Planetary Orbiter."
+    },
+    {
+      "id": "payoff",
+      "voiceover": "The European Space Agency corrected its December 16, 2026 report on December 18, 2026. BepiColombo remains in orbit with the MOSIF sunshield still blocking its path.",
+      "visual_cue": "Graphic showing the December 18 correction date alongside a technical diagram of the Mercury Planetary Orbiter."
+    },
+    {
+      "id": "close",
+      "voiceover": "The European Space Agency continues the BepiColombo mission with the MOSIF sunshield still attached.",
+      "visual_cue": "Wide shot of the BepiColombo spacecraft silhouetted against the bright surface of Mercury."
+    }
+  ],
+  "sources_used": [
+    "https://grom.press/en/read/esa-reverses-assessment-bepicolombo-sunshield-failed-to-detach-from-mercury-orbiter-e995507d2967",
+    "https://www.astrospace.it/2026/12/18/lo-scudo-solare-mosif-e-ancora-attaccato-allorbiter-europeo-di-bepicolombo"
+  ]
+}
