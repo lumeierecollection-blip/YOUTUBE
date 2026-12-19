@@ -1,0 +1,118 @@
+{
+  "engine": "bouclem/OpenAnimateMyMaps",
+  "what_ran": "OpenAnimateMyMaps Next.js static build served locally, /studio opened in headless Chrome, project loaded from localStorage, File > Export Video… used (its own exporter: MapLibre camera per frame, canvas overlay, WebCodecs H.264 via mediabunny)",
+  "openamm_export": {
+    "codec_name": "h264",
+    "width": 810,
+    "height": 1440,
+    "r_frame_rate": "30/1",
+    "nb_frames": "822",
+    "duration_s": 27.4,
+    "wall_clock_s": 878
+  },
+  "project": {
+    "island_centre_lonlat": [
+      -66.45729,
+      80.82638
+    ],
+    "treaty_points": {
+      "P122": [
+        -66.48333333333333,
+        80.82
+      ],
+      "P123": [
+        -66.43833333333333,
+        80.83
+      ],
+      "T1": [
+        -66.45066666666666,
+        80.82144444444444
+      ],
+      "T2": [
+        -66.46452777777777,
+        80.82586111111111
+      ],
+      "T3": [
+        -66.45666666666666,
+        80.83183333333334
+      ]
+    },
+    "island_view_deg_lon": 0.16,
+    "timelineTotalS": 27.4,
+    "narrationD": 27.4,
+    "groups": 6,
+    "exportSize": [
+      810,
+      1440
+    ],
+    "sceneStarts": [
+      {
+        "scene": "hook",
+        "start": 0,
+        "arrive": 1.2
+      },
+      {
+        "scene": "treaty",
+        "start": 3.32,
+        "arrive": 5.12
+      },
+      {
+        "scene": "flags",
+        "start": 8.14,
+        "arrive": 9.74
+      },
+      {
+        "scene": "satellite",
+        "start": 13.24,
+        "arrive": 14.84
+      },
+      {
+        "scene": "split",
+        "start": 17.82,
+        "arrive": 19.62
+      },
+      {
+        "scene": "cta",
+        "start": 21.86,
+        "arrive": 23.66
+      }
+    ]
+  },
+  "captions": [
+    {
+      "scene": "hook",
+      "from": 0.15,
+      "to": 3.27
+    },
+    {
+      "scene": "treaty",
+      "from": 3.32,
+      "to": 8.09
+    },
+    {
+      "scene": "flags",
+      "from": 8.14,
+      "to": 13.19
+    },
+    {
+      "scene": "satellite",
+      "from": 13.24,
+      "to": 17.77
+    },
+    {
+      "scene": "split",
+      "from": 17.82,
+      "to": 21.81
+    },
+    {
+      "scene": "cta",
+      "from": 21.86,
+      "to": 27.4
+    }
+  ],
+  "build_log": "reports/openamm-build.log",
+  "export_console": "reports/openamm-console.log",
+  "project_json": "reports/openamm-project.json",
+  "limits": "Basemap is modern OpenStreetMap data via OpenFreeMap, so coastlines and borders are today's. Captions, provenance chip and footer are drawn by ffmpeg over the exported picture.",
+  "console": []
+}

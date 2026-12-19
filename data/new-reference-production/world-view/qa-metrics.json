@@ -1,0 +1,33 @@
+{
+  "channel": "world-view",
+  "size": "1080x1920",
+  "codec": "h264",
+  "fps": "30/1",
+  "duration_s": 27.4,
+  "within_30s": true,
+  "vertical_1080x1920": true,
+  "loudness": {
+    "integrated_lufs": -18.09,
+    "true_peak_dbtp": -3.5,
+    "lra": 4.6,
+    "pass": true
+  },
+  "motion": {
+    "samples_4fps": 109,
+    "mean_frame_difference": 3.351,
+    "near_static_samples": 32,
+    "near_static_share": 0.294
+  },
+  "narration_variant": 1,
+  "narration_s": 26.2,
+  "sound_events": 39,
+  "engines": [
+    {
+      "repo": "bouclem/OpenAnimateMyMaps",
+      "sha": "a7e1c670d77733f183f72804f373674ee018952f",
+      "license": "MIT"
+    }
+  ],
+  "claim_gate": "passed",
+  "uploaded": false
+}
