@@ -170,6 +170,7 @@ PALETTES = {
     "world-view": dict(riser_f0=60, riser_f1=240, impact_f=48, whoosh_f0=260, whoosh_f1=2200, tick_f=2600, orbit_f=349.23, spin_f=261.63, sun_f0=174.6),
     "court-and-spotlight": dict(riser_f0=100, riser_f1=380, impact_f=66, whoosh_f0=300, whoosh_f1=2800, tick_f=1700, orbit_f=392.0, spin_f=329.63, sun_f0=196.0),
     "hidden-past": dict(riser_f0=90, riser_f1=300, impact_f=78, whoosh_f0=320, whoosh_f1=2600, tick_f=1400, orbit_f=392.0, spin_f=293.66, sun_f0=196.0),
+    "dopamine-loop": dict(riser_f0=80, riser_f1=260, impact_f=52, whoosh_f0=220, whoosh_f1=1800, tick_f=2300, orbit_f=329.63, spin_f=246.94, sun_f0=174.6),
 }
 
 GAIN = dict(riser=0.55, impact=0.9, whoosh=0.5, tick=0.32, chime_orbit=0.42, chime_spin=0.42, sunrise=0.5, hiss=0.5, ink=0.5, stamp=0.9, paper=0.45, kick=0.8, crowd=0.55, net=0.7)

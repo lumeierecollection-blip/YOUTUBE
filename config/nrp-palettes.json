@@ -15,5 +15,56 @@
     "muted": "#8DA39C",
     "model": "#7EE0C8",
     "warn": "#F2B84B"
+  },
+  "dopamine-loop": {
+    "night": "#07061C",
+    "night2": "#0F0A30",
+    "ice": "#E9EFFF",
+    "amber": "#FFBD5C",
+    "ember": "#FF7A2E",
+    "sun": "#FFF3CF",
+    "lever": "#8A6A48",
+    "knob_hi": "#FFD8A0",
+    "knob_lo": "#D05A20",
+    "cold": [
+      "#2442C4",
+      "#4A78FF",
+      "#7FB0FF",
+      "#1A2A80",
+      "#9FD4FF",
+      "#3A5AD8"
+    ],
+    "violet": [
+      "#5A2A9A",
+      "#8A4AD0",
+      "#3A1A6A",
+      "#6A58D8"
+    ],
+    "hot": [
+      "#FF8A3A",
+      "#FFC15A",
+      "#FFD98A",
+      "#E0562A",
+      "#FF9A4A",
+      "#F4B24A"
+    ],
+    "sky_warm": [
+      "#F4C03A",
+      "#F08A24",
+      "#E2541C",
+      "#C8301E",
+      "#E8743A",
+      "#F6A63A",
+      "#B82A1E"
+    ],
+    "sky_dusk": [
+      "#2A1A5A",
+      "#3A2478",
+      "#1E1650",
+      "#4A2A88",
+      "#241A60",
+      "#32206E",
+      "#150E3C"
+    ]
   }
 }
