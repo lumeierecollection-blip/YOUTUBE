@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-19T12:37:18.985Z",
+  "rebuilt_at": "2026-12-19T12:37:21.048Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -175,9 +175,9 @@
     {
       "key": "world-view",
       "agent": "agent-world-view",
-      "stage": "qa_passed",
+      "stage": "preview_ready",
       "status": "ok",
-      "at": "2026-12-19T12:37:18.561Z",
+      "at": "2026-12-19T12:37:20.735Z",
       "branch": "preview/world-view-svalbard-kokoro",
       "commit": "2ad1d0be",
       "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/50485502975#artifacts)",
@@ -188,7 +188,7 @@
       "plan": "[scene-plan.json](world-view/run-50485502975-1/scene-plan.json)",
       "qa": "[qa-report.json](world-view/run-50485502975-1/qa-report.json)",
       "blocker": "",
-      "lastOk": "2026-12-19T12:37:18.561Z",
+      "lastOk": "2026-12-19T12:37:20.735Z",
       "run": "run-50485502975-1"
     }
   ]
