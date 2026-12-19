@@ -1,0 +1,71 @@
+{
+  "topic_slug": "common-lifecycle-blueprint-leads-to-dynasty-collapse",
+  "strongest_angle": "Comparing dynastic endings side by side reveals a repeating trajectory across historical empires like the Han, Qin, Sui, and Yuan, characterized by energetic founding, institutional consolidation, and ultimate collapse.",
+  "key_facts": [
+    {
+      "fact": "The Han Dynasty lasted over 400 years between 206 BC and 220 AD, serving as a template for successful dynastic lifecycles in China.",
+      "source_url": "https://historycollection.com/chinese-dynasties",
+      "source_name": "History Collection",
+      "confidence": "high"
+    },
+    {
+      "fact": "Ibn Khaldun developed a comprehensive theoretical framework in the fourteenth century in North Africa explaining the cyclical rise and fall of sovereign powers.",
+      "source_url": "https://link.springer.com/chapter/10.1007/978-3-030-16870-4_2?code=e09c2855-257f-45a4-bcc8-b8f6c1986bea&error=cookies_not_supported",
+      "source_name": "Springer Link",
+      "confidence": "high"
+    },
+    {
+      "fact": "Short-lived unifications such as the Qin, Sui, and Yuan dynasties experienced rapid collapse under different structural pressures compared to long-lived dynasties.",
+      "source_url": "https://empire.cngov.org/en/dynasty-lifecycle",
+      "source_name": "Empire CNGov",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Han Dynasty Duration Minimum",
+      "value": 400,
+      "unit": "years",
+      "source_url": "https://historycollection.com/chinese-dynasties"
+    },
+    {
+      "label": "Han Dynasty Start Year",
+      "value": 206,
+      "unit": "BC",
+      "source_url": "https://historycollection.com/chinese-dynasties"
+    },
+    {
+      "label": "Han Dynasty End Year",
+      "value": 220,
+      "unit": "AD",
+      "source_url": "https://historycollection.com/chinese-dynasties"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Han Dynasty",
+      "kind": "organization"
+    },
+    {
+      "name": "Qin",
+      "kind": "organization"
+    },
+    {
+      "name": "Sui",
+      "kind": "organization"
+    },
+    {
+      "name": "Yuan",
+      "kind": "organization"
+    },
+    {
+      "name": "Ibn Khaldun",
+      "kind": "person"
+    },
+    {
+      "name": "North Africa",
+      "kind": "place"
+    }
+  ]
+}

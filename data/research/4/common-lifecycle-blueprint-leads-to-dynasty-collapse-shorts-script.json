@@ -1,0 +1,48 @@
+{
+  "channel_id": "4",
+  "topic_slug": "common-lifecycle-blueprint-leads-to-dynasty-collapse",
+  "format": "shorts",
+  "hook": "The Han Dynasty lasted over 400 years from 206 BC, creating a template for imperial success.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "The Han Dynasty lasted over 400 years from 206 BC, creating a template for imperial success.",
+      "text_overlay": {
+        "text": "Dynasty Lifecycles"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "Why did short-lived unifications like the Qin, Sui, and Yuan collapse under different structural pressures?",
+      "text_overlay": {
+        "text": "Han: 400+ Years"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "Yet, in North Africa, Ibn Khaldun discovered that every sovereign power follows a predictable cycle.",
+      "text_overlay": {
+        "text": "Ibn Khaldun's Theory"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Ibn Khaldun analyzed how sovereign powers rise and fall, contrasting with the 400 years of the Han Dynasty. The Qin, Sui, and Yuan dynasties mirrored this trajectory, collapsing rapidly despite their energetic founding.",
+      "text_overlay": {
+        "text": "Collapse Trajectory"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "This framework explains the rise and fall of sovereign powers across the Han Dynasty and beyond.",
+      "text_overlay": {
+        "text": "Cycles of Power"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://historycollection.com/chinese-dynasties",
+    "https://link.springer.com/chapter/10.1007/978-3-030-16870-4_2?code=e09c2855-257f-45a4-bcc8-b8f6c1986bea&error=cookies_not_supported",
+    "https://empire.cngov.org/en/dynasty-lifecycle"
+  ]
+}
