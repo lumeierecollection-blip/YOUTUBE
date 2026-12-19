@@ -51,7 +51,7 @@ export const VARIANTS = [
     S("verdict", "In December twenty twenty-three, Majors was found guilty of assault and harassment, and Marvel parted ways.", ["K3", "K4"]),
     S("doom", "In July twenty twenty-four, it announced Robert Downey Junior as Doom.", ["K5"]),
     S("twist", "In November, Kevin Feige said the Doom plan was already well underway.", ["K6", "K7"]),
-    S("payoff", "The exit accelerated the change. It did not create the idea.", ["K6"]),
+    S("payoff", "The exit accelerated the change, but it did not create the idea.", ["K6"]),
   ],
   [
     S("hook", "Marvel's next villain was supposed to be Kang, not Doom.", ["K1"]),
@@ -60,7 +60,7 @@ export const VARIANTS = [
     S("verdict", "In December twenty twenty-three, Majors was convicted, and Marvel parted ways.", ["K3", "K4"]),
     S("doom", "In July twenty twenty-four, Downey was announced as Doom.", ["K5"]),
     S("twist", "Feige now says Doom was already well underway.", ["K6", "K7"]),
-    S("payoff", "The exit accelerated the change. It did not create the idea.", ["K6"]),
+    S("payoff", "The exit accelerated the change, but it did not create the idea.", ["K6"]),
   ],
 ];
 
