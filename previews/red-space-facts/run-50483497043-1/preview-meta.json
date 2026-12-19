@@ -2,10 +2,11 @@
   "channel": "red-space-facts",
   "production_run": "run-50483497043-1",
   "agent": "agent-red-space-facts",
-  "stage": "script_complete",
-  "status": "ok",
-  "timestamp": "2026-12-19T11:49:52.523Z",
+  "stage": "script_approved",
+  "status": "pending",
+  "timestamp": "2026-12-19T11:49:54.640Z",
   "branch": "claude/preview-red-space-facts-prod1",
   "commit": "1efacc3cc94994601cb04d5c12da9794c1e90899",
-  "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/50483497043#artifacts"
+  "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/50483497043#artifacts",
+  "note": "provisional narration awaiting the script engine"
 }
