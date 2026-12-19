@@ -1,0 +1,86 @@
+{
+  "checked_at": "2026-12-19T14:50:16.070Z",
+  "sources": {
+    "wp": {
+      "url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&format=json&redirects=1&titles=2018_FIFA_World_Cup_knockout_stage",
+      "chars": 28393
+    },
+    "sb": {
+      "url": "https://raw.githubusercontent.com/statsbomb/open-data/b0bc9f22dd77c206ddedc1d742893b3bbe64baec/data/events/7584.json",
+      "chars": 2669430
+    }
+  },
+  "rows": [
+    {
+      "claim_id": "W1",
+      "source": "wp",
+      "phrase": "Japan scored a second",
+      "found": true,
+      "context": "hich went into the left corner of the net. After 4 minutes, Japan scored a second, Shinji Kagawa collecting a loose ball and feeding Takashi "
+    },
+    {
+      "claim_id": "W1",
+      "source": "wp",
+      "phrase": "Belgium became the first team to come from two or more goals down to win a World Cup knockout stage match within 90 minutes since Portugal beat North Korea in the 1966 quarter-final",
+      "found": true,
+      "context": "and to complete the comeback for Belgium with a low finish. Belgium became the first team to come from two or more goals down to win a World Cup knockout stage match within 90 minutes since Portugal beat North Korea in the 1966 quarter-final (3–0 down, 5–3 win). Japan scored six goals at Russia 2018,"
+    },
+    {
+      "claim_id": "W2",
+      "source": "wp",
+      "phrase": "Jan Vertonghen's looping header",
+      "found": true,
+      "context": "home from 25-yards into the bottom right corner of the net. Jan Vertonghen's looping header from the left eluded goalkeeper Eiji Kawashima and landed i"
+    },
+    {
+      "claim_id": "W2",
+      "source": "wp",
+      "phrase": "they were back on level terms",
+      "found": true,
+      "context": "ed chaos in the Japan penalty area – and five minutes later they were back on level terms. Eden Hazard twisted and turned to create space on the left"
+    },
+    {
+      "claim_id": "W2",
+      "source": "wp",
+      "phrase": "Marouane Fellaini to climb above his marker",
+      "found": true,
+      "context": "d to create space on the left wing, his cross delivered for Marouane Fellaini to climb above his marker and crash in a downward header. In the last minute of stopp"
+    },
+    {
+      "claim_id": "W3",
+      "source": "wp",
+      "phrase": "In the last minute of stoppage time, Courtois found Kevin De Bruyne",
+      "found": true,
+      "context": "i to climb above his marker and crash in a downward header. In the last minute of stoppage time, Courtois found Kevin De Bruyne with a long throw, who freed Thomas Meunier with a pass, Me"
+    },
+    {
+      "claim_id": "W3",
+      "source": "wp",
+      "phrase": "who freed Thomas Meunier with a pass",
+      "found": true,
+      "context": "age time, Courtois found Kevin De Bruyne with a long throw, who freed Thomas Meunier with a pass, Meunier squared a low cross from the right and, when Romel"
+    },
+    {
+      "claim_id": "W3",
+      "source": "wp",
+      "phrase": "Meunier squared a low cross from the right",
+      "found": true,
+      "context": "ne with a long throw, who freed Thomas Meunier with a pass, Meunier squared a low cross from the right and, when Romelu Lukaku dummied the ball, substitute Nacer "
+    },
+    {
+      "claim_id": "W3",
+      "source": "wp",
+      "phrase": "Romelu Lukaku dummied the ball",
+      "found": true,
+      "context": " pass, Meunier squared a low cross from the right and, when Romelu Lukaku dummied the ball, substitute Nacer Chadli was on hand to complete the comeba"
+    },
+    {
+      "claim_id": "W3",
+      "source": "wp",
+      "phrase": "substitute Nacer Chadli was on hand to complete the comeback for Belgium with a low finish",
+      "found": true,
+      "context": "ss from the right and, when Romelu Lukaku dummied the ball, substitute Nacer Chadli was on hand to complete the comeback for Belgium with a low finish. Belgium became the first team to come from two or more goa"
+    }
+  ],
+  "missing": 0
+}

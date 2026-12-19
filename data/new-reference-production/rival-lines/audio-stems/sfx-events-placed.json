@@ -1,0 +1,182 @@
+[
+ {
+  "kind": "kick",
+  "t": 0.3,
+  "len_s": 0.42,
+  "what": "Honda's corner leaves the flag"
+ },
+ {
+  "kind": "crowd",
+  "t": 0.35,
+  "len_s": 3.2,
+  "what": "stadium murmur under the corner"
+ },
+ {
+  "kind": "kick",
+  "t": 2.4,
+  "len_s": 0.42,
+  "what": "Courtois collects the corner"
+ },
+ {
+  "kind": "kick",
+  "t": 9.988,
+  "len_s": 0.42,
+  "what": "pass: Courtois to De Bruyne"
+ },
+ {
+  "kind": "kick",
+  "t": 13.91,
+  "len_s": 0.42,
+  "what": "pass: De Bruyne to Meunier"
+ },
+ {
+  "kind": "kick",
+  "t": 15.589,
+  "len_s": 0.42,
+  "what": "pass: Meunier to Chadli"
+ },
+ {
+  "kind": "riser",
+  "t": 15.813,
+  "len_s": 1.6,
+  "what": "run-up to the shot"
+ },
+ {
+  "kind": "crowd",
+  "t": 15.913,
+  "len_s": 3.4,
+  "what": "crowd swell into the shot"
+ },
+ {
+  "kind": "kick",
+  "t": 17.413,
+  "len_s": 0.42,
+  "what": "Chadli strikes"
+ },
+ {
+  "kind": "net",
+  "t": 18.77,
+  "len_s": 0.9,
+  "what": "ball reaches the net"
+ },
+ {
+  "kind": "impact",
+  "t": 18.79,
+  "len_s": 1.9,
+  "what": "goal"
+ },
+ {
+  "kind": "tick",
+  "t": 8.572,
+  "len_s": 0.09,
+  "what": "stopwatch 1 s"
+ },
+ {
+  "kind": "tick",
+  "t": 9.645,
+  "len_s": 0.09,
+  "what": "stopwatch 2 s"
+ },
+ {
+  "kind": "tick",
+  "t": 10.717,
+  "len_s": 0.09,
+  "what": "stopwatch 3 s"
+ },
+ {
+  "kind": "tick",
+  "t": 11.79,
+  "len_s": 0.09,
+  "what": "stopwatch 4 s"
+ },
+ {
+  "kind": "tick",
+  "t": 12.406,
+  "len_s": 0.09,
+  "what": "stopwatch 5 s"
+ },
+ {
+  "kind": "tick",
+  "t": 13.023,
+  "len_s": 0.09,
+  "what": "stopwatch 6 s"
+ },
+ {
+  "kind": "tick",
+  "t": 13.639,
+  "len_s": 0.09,
+  "what": "stopwatch 7 s"
+ },
+ {
+  "kind": "tick",
+  "t": 14.256,
+  "len_s": 0.09,
+  "what": "stopwatch 8 s"
+ },
+ {
+  "kind": "tick",
+  "t": 14.872,
+  "len_s": 0.09,
+  "what": "stopwatch 9 s"
+ },
+ {
+  "kind": "tick",
+  "t": 15.503,
+  "len_s": 0.09,
+  "what": "stopwatch 10 s"
+ },
+ {
+  "kind": "tick",
+  "t": 16.588,
+  "len_s": 0.09,
+  "what": "stopwatch 11 s"
+ },
+ {
+  "kind": "whoosh",
+  "t": 7.45,
+  "len_s": 0.9,
+  "what": "camera move into keeper"
+ },
+ {
+  "kind": "whoosh",
+  "t": 11.74,
+  "len_s": 0.9,
+  "what": "camera move into carry"
+ },
+ {
+  "kind": "whoosh",
+  "t": 15.42,
+  "len_s": 0.9,
+  "what": "camera move into finish"
+ },
+ {
+  "kind": "whoosh",
+  "t": 19.67,
+  "len_s": 0.9,
+  "what": "camera move into cta"
+ },
+ {
+  "kind": "tick",
+  "t": 6.3,
+  "len_s": 0.09,
+  "what": "goal marker 1 appears"
+ },
+ {
+  "kind": "tick",
+  "t": 6.55,
+  "len_s": 0.09,
+  "what": "goal marker 2 appears"
+ },
+ {
+  "kind": "tick",
+  "t": 5.72,
+  "len_s": 0.09,
+  "what": "goal marker 3 appears"
+ },
+ {
+  "kind": "tick",
+  "t": 5.97,
+  "len_s": 0.09,
+  "what": "goal marker 4 appears"
+ }
+]

@@ -1,0 +1,33 @@
+{
+  "channel": "rival-lines",
+  "size": "1080x1920",
+  "codec": "h264",
+  "fps": "30/1",
+  "duration_s": 26.47,
+  "within_30s": true,
+  "vertical_1080x1920": true,
+  "loudness": {
+    "integrated_lufs": -18.2,
+    "true_peak_dbtp": -1.55,
+    "lra": 7.6,
+    "pass": true
+  },
+  "motion": {
+    "samples_4fps": 105,
+    "mean_frame_difference": 3.719,
+    "near_static_samples": 13,
+    "near_static_share": 0.124
+  },
+  "narration_variant": 0,
+  "narration_s": 25.25,
+  "sound_events": 30,
+  "engines": [
+    {
+      "repo": "andrewRowlinson/mplsoccer",
+      "sha": "ad30923b326a2bcf45726f750f104dd044d3d5e9",
+      "license": "MIT"
+    }
+  ],
+  "claim_gate": "passed",
+  "uploaded": false
+}

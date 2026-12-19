@@ -1,0 +1,78 @@
+{
+  "engine": "andrewRowlinson/mplsoccer",
+  "mplsoccer_version": "1.8.2 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/mplsoccer/__init__.py",
+  "mplsoccer": "1.8.2",
+  "pitch_class": "VerticalPitch(pitch_type='statsbomb')",
+  "frames": 794,
+  "fps": 30,
+  "axis_orientation": {
+    "horizontal": 1,
+    "vertical": 1,
+    "probe_offsets": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        120
+      ],
+      [
+        80,
+        0
+      ]
+    ],
+    "horizontal_is_pitch_y": true
+  },
+  "mplsoccer_calls": {
+    "scatter": 5528,
+    "comet": 3588,
+    "comet_fallback": 0
+  },
+  "speed_range": [
+    0,
+    0.324
+  ],
+  "anchors": [
+    {
+      "video_s": 0,
+      "data_s": -1.52
+    },
+    {
+      "video_s": 0.3,
+      "data_s": -1.52
+    },
+    {
+      "video_s": 2.4,
+      "data_s": 0
+    },
+    {
+      "video_s": 7.5,
+      "data_s": 0
+    },
+    {
+      "video_s": 11.79,
+      "data_s": 4
+    },
+    {
+      "video_s": 15.47,
+      "data_s": 9.97
+    },
+    {
+      "video_s": 17.41,
+      "data_s": 11.76
+    },
+    {
+      "video_s": 18.77,
+      "data_s": 12.16
+    },
+    {
+      "video_s": 27.45,
+      "data_s": 12.16
+    }
+  ],
+  "wall_clock_s": 152,
+  "data_verify": "reports/data-verify.json",
+  "limits": "Positions between logged events are straight-line interpolation. Only the shot freeze-frame places Japan's players.",
+  "console": []
+}
