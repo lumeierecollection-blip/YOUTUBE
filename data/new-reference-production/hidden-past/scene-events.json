@@ -1,0 +1,189 @@
+[
+  {
+    "kind": "stamp",
+    "t": 1.2
+  },
+  {
+    "kind": "tick",
+    "t": 1.4
+  },
+  {
+    "kind": "tick",
+    "t": 1.65
+  },
+  {
+    "kind": "riser",
+    "t": 3.1,
+    "dur": 0.7,
+    "what": "camera into line"
+  },
+  {
+    "kind": "whoosh",
+    "t": 3.85,
+    "what": "camera into line"
+  },
+  {
+    "kind": "ink",
+    "t": 5.6,
+    "dur": 1.2800000000000002
+  },
+  {
+    "kind": "tick",
+    "t": 5.6
+  },
+  {
+    "kind": "ink",
+    "t": 5.6,
+    "dur": 1.5
+  },
+  {
+    "kind": "tick",
+    "t": 5.86
+  },
+  {
+    "kind": "stamp",
+    "t": 6.74
+  },
+  {
+    "kind": "paper",
+    "t": 6.84
+  },
+  {
+    "kind": "paper",
+    "t": 7.58
+  },
+  {
+    "kind": "riser",
+    "t": 8.32,
+    "dur": 0.7,
+    "what": "camera into brazil"
+  },
+  {
+    "kind": "whoosh",
+    "t": 9.07,
+    "what": "camera into brazil"
+  },
+  {
+    "kind": "ink",
+    "t": 10.82,
+    "dur": 1.1
+  },
+  {
+    "kind": "paper",
+    "t": 10.82
+  },
+  {
+    "kind": "tick",
+    "t": 10.82
+  },
+  {
+    "kind": "tick",
+    "t": 11.44
+  },
+  {
+    "kind": "riser",
+    "t": 11.6,
+    "dur": 0.7,
+    "what": "camera into dispute"
+  },
+  {
+    "kind": "whoosh",
+    "t": 12.35,
+    "what": "camera into dispute"
+  },
+  {
+    "kind": "tick",
+    "t": 14.1
+  },
+  {
+    "kind": "ink",
+    "t": 14.1,
+    "dur": 1
+  },
+  {
+    "kind": "paper",
+    "t": 14.1
+  },
+  {
+    "kind": "ink",
+    "t": 14.56,
+    "dur": 1
+  },
+  {
+    "kind": "stamp",
+    "t": 15.14
+  },
+  {
+    "kind": "riser",
+    "t": 15.82,
+    "dur": 0.7,
+    "what": "camera into others"
+  },
+  {
+    "kind": "whoosh",
+    "t": 16.57,
+    "what": "camera into others"
+  },
+  {
+    "kind": "ink",
+    "t": 18.32,
+    "dur": 0.6
+  },
+  {
+    "kind": "paper",
+    "t": 18.32
+  },
+  {
+    "kind": "ink",
+    "t": 18.32,
+    "dur": 0.6
+  },
+  {
+    "kind": "paper",
+    "t": 18.32
+  },
+  {
+    "kind": "ink",
+    "t": 18.32,
+    "dur": 0.6
+  },
+  {
+    "kind": "paper",
+    "t": 18.32
+  },
+  {
+    "kind": "tick",
+    "t": 18.5
+  },
+  {
+    "kind": "tick",
+    "t": 20.1
+  },
+  {
+    "kind": "stamp",
+    "t": 20.4
+  },
+  {
+    "kind": "riser",
+    "t": 21.86,
+    "dur": 0.7,
+    "what": "camera into cta"
+  },
+  {
+    "kind": "whoosh",
+    "t": 22.61,
+    "what": "camera into cta"
+  },
+  {
+    "kind": "tick",
+    "t": 24.36
+  },
+  {
+    "kind": "tick",
+    "t": 24.36
+  },
+  {
+    "kind": "chime_orbit",
+    "t": 24.76
+  }
+]

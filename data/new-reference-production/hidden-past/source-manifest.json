@@ -1,0 +1,89 @@
+{
+  "checked_at": "2026-12-19T14:42:22.114Z",
+  "sources": {
+    "wp": {
+      "url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&format=json&redirects=1&titles=Treaty_of_Tordesillas",
+      "chars": 22248
+    }
+  },
+  "rows": [
+    {
+      "claim_id": "T1",
+      "source": "wp",
+      "phrase": "signed in Tordesillas, Spain, on 7 June 1494",
+      "found": true,
+      "context": "The Treaty of Tordesillas, signed in Tordesillas, Spain, on 7 June 1494, and ratified in Setúbal, Portugal, divided the newly disco"
+    },
+    {
+      "claim_id": "T1",
+      "source": "wp",
+      "phrase": "divided the newly discovered lands outside Europe between the Kingdom of Portugal and the Crown of Castile",
+      "found": true,
+      "context": ", Spain, on 7 June 1494, and ratified in Setúbal, Portugal, divided the newly discovered lands outside Europe between the Kingdom of Portugal and the Crown of Castile, along a meridian 370 leagues (c. 2,100 km or 1,300 mi) wes"
+    },
+    {
+      "claim_id": "T1",
+      "source": "wp",
+      "phrase": "along a meridian 370 leagues (c. 2,100 km or 1,300 mi) west of the Cape Verde islands",
+      "found": true,
+      "context": "e between the Kingdom of Portugal and the Crown of Castile, along a meridian 370 leagues (c. 2,100 km or 1,300 mi) west of the Cape Verde islands, off the west coast of Africa. That line of demarcation was"
+    },
+    {
+      "claim_id": "T2",
+      "source": "wp",
+      "phrase": "The lands to the east would belong to Portugal and the lands to the west to Castile",
+      "found": true,
+      "context": "a; the treaty itself does not mention Cipangu nor Antillia. The lands to the east would belong to Portugal and the lands to the west to Castile, modifying an earlier bull by Pope Alexander VI. The treaty"
+    },
+    {
+      "claim_id": "T3",
+      "source": "wp",
+      "phrase": "giving the Portuguese rights to lands that now constitute the eastern quarter of Brazil",
+      "found": true,
+      "context": "o protect the Portuguese route down the coast of Africa and giving the Portuguese rights to lands that now constitute the eastern quarter of Brazil. As one scholar assessed the results, \"both sides must have"
+    },
+    {
+      "claim_id": "T4",
+      "source": "wp",
+      "phrase": "It did not specify the length of the league",
+      "found": true,
+      "context": "line of demarcation in leagues from the Cape Verde Islands. It did not specify the length of the league, its equivalent in equatorial degrees, or which of the Cape"
+    },
+    {
+      "claim_id": "T4a",
+      "source": "wp",
+      "phrase": "placing the line between 43°56′ and 46°18′ W. depending on the island chosen",
+      "found": true,
+      "context": "phical league equivalent to 4/70th of an equatorial degree, placing the line between 43°56′ and 46°18′ W. depending on the island chosen. Note, however, that the 1529 Diogo Ribeiro map—generally c"
+    },
+    {
+      "claim_id": "T4a",
+      "source": "wp",
+      "phrase": "or 46°36′W on the actual globe",
+      "found": true,
+      "context": "intended 47°17′ W. on their sphere (3.1% smaller than ours) or 46°36′W on the actual globe. At the same conference, the Portuguese presented a globe o"
+    },
+    {
+      "claim_id": "T4a",
+      "source": "wp",
+      "phrase": "placed its own delineation of the Tordesillas agreement much further west, around 49°45′ W",
+      "found": true,
+      "context": "ish standard map used to finalize the agreement at Zaragoza—placed its own delineation of the Tordesillas agreement much further west, around 49°45′ W. The Treaty of Tordesillas was invoked by Chile in the 20th"
+    },
+    {
+      "claim_id": "T5",
+      "source": "wp",
+      "phrase": "England and The Netherlands, and other third parties such as Catholic France, did not recognize the division of the world",
+      "found": true,
+      "context": "f Madrid. Emerging Protestant maritime powers, particularly England and The Netherlands, and other third parties such as Catholic France, did not recognize the division of the world between only two Catholic nations brokered by the pope. == "
+    },
+    {
+      "claim_id": "T5",
+      "source": "wp",
+      "phrase": "the Indigenous peoples of the Americas did not acknowledge them",
+      "found": true,
+      "context": "s. Portugal and Spain largely respected the treaties, while the Indigenous peoples of the Americas did not acknowledge them. The Treaty of Tordesillas was added by UNESCO to its Memor"
+    }
+  ],
+  "missing": 0
+}

@@ -1,0 +1,93 @@
+{
+  "engine": "bouclem/OpenAnimateMyMaps",
+  "what_ran": "OpenAnimateMyMaps Next.js static build served locally, /studio opened in headless Chrome, project loaded from localStorage, File > Export Video… used (its own exporter: MapLibre camera per frame, canvas overlay, WebCodecs H.264 via mediabunny)",
+  "openamm_export": {
+    "codec_name": "h264",
+    "width": 810,
+    "height": 1440,
+    "r_frame_rate": "30/1",
+    "nb_frames": "793",
+    "duration_s": 26.433333,
+    "wall_clock_s": 824
+  },
+  "project": {
+    "leagueLonComputed": -43.17,
+    "braEastShareOfBrazilArea": 0.249,
+    "timelineTotalS": 26.42,
+    "narrationD": 26.42,
+    "groups": 6,
+    "exportSize": [
+      810,
+      1440
+    ],
+    "sceneStarts": [
+      {
+        "scene": "hook",
+        "start": 0,
+        "arrive": 1.2
+      },
+      {
+        "scene": "line",
+        "start": 3.8,
+        "arrive": 5.6
+      },
+      {
+        "scene": "brazil",
+        "start": 9.02,
+        "arrive": 10.82
+      },
+      {
+        "scene": "dispute",
+        "start": 12.3,
+        "arrive": 14.1
+      },
+      {
+        "scene": "others",
+        "start": 16.52,
+        "arrive": 18.32
+      },
+      {
+        "scene": "cta",
+        "start": 22.56,
+        "arrive": 24.36
+      }
+    ]
+  },
+  "captions": [
+    {
+      "scene": "hook",
+      "from": 0.15,
+      "to": 3.75
+    },
+    {
+      "scene": "line",
+      "from": 3.8,
+      "to": 8.97
+    },
+    {
+      "scene": "brazil",
+      "from": 9.02,
+      "to": 12.25
+    },
+    {
+      "scene": "dispute",
+      "from": 12.3,
+      "to": 16.47
+    },
+    {
+      "scene": "others",
+      "from": 16.52,
+      "to": 22.51
+    },
+    {
+      "scene": "cta",
+      "from": 22.56,
+      "to": 26.42
+    }
+  ],
+  "build_log": "reports/openamm-build.log",
+  "export_console": "reports/openamm-console.log",
+  "project_json": "reports/openamm-project.json",
+  "limits": "Basemap is modern OpenStreetMap data via OpenFreeMap, so coastlines and borders are today's. Captions, provenance chip and footer are drawn by ffmpeg over the exported picture.",
+  "console": []
+}

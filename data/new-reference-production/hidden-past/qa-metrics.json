@@ -1,0 +1,33 @@
+{
+  "channel": "hidden-past",
+  "size": "1080x1920",
+  "codec": "h264",
+  "fps": "30/1",
+  "duration_s": 26.43,
+  "within_30s": true,
+  "vertical_1080x1920": true,
+  "loudness": {
+    "integrated_lufs": -17.98,
+    "true_peak_dbtp": -3.35,
+    "lra": 6.5,
+    "pass": true
+  },
+  "motion": {
+    "samples_4fps": 105,
+    "mean_frame_difference": 2.608,
+    "near_static_samples": 23,
+    "near_static_share": 0.219
+  },
+  "narration_variant": 0,
+  "narration_s": 25.22,
+  "sound_events": 41,
+  "engines": [
+    {
+      "repo": "bouclem/OpenAnimateMyMaps",
+      "sha": "a7e1c670d77733f183f72804f373674ee018952f",
+      "license": "MIT"
+    }
+  ],
+  "claim_gate": "passed",
+  "uploaded": false
+}
