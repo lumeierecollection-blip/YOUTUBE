@@ -1,0 +1,103 @@
+{
+  "topic_slug": "riken-supramolecular-co2-plastic-breakthrough",
+  "strongest_angle": "Explore the chemical engineering behind Takuzo Aida's RIKEN research group developing a new supramolecular plastic built from carbon dioxide using reversible salt bridges instead of covalent bonds.",
+  "key_facts": [
+    {
+      "fact": "Published on December 17, 2026, in Science Volume 394, Issue 6830, researchers detailed supramolecular plastics using carbon dioxide as a building block.",
+      "source_url": "https://www.science.org/doi/10.1126/science.aeg3072",
+      "source_name": "Science",
+      "confidence": "high"
+    },
+    {
+      "fact": "Takuzo Aida led a research study at the RIKEN Center for Emergent Matter Science in Japan detailing supramolecular plastics that capture carbon and impact harden.",
+      "source_url": "https://www.riken.jp/en/news_pubs/research_news/pr/2026/20261218_1/index.html",
+      "source_name": "RIKEN",
+      "confidence": "high"
+    },
+    {
+      "fact": "The finished plastic holds its carbon dioxide until it is heated to around 110 degrees Celsius.",
+      "source_url": "https://arstechnica.com/science/2026/12/chemists-turn-carbon-dioxide-from-the-air-into-recyclable-plastic",
+      "source_name": "Ars Technica",
+      "confidence": "medium"
+    },
+    {
+      "fact": "In ordinary air where carbon dioxide makes up about 0.04 percent of the gas, forming the plastic took hours.",
+      "source_url": "https://arstechnica.com/science/2026/12/chemists-turn-carbon-dioxide-from-the-air-into-recyclable-plastic",
+      "source_name": "Ars Technica",
+      "confidence": "medium"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Publication Volume",
+      "value": 394,
+      "unit": "volume",
+      "source_url": "https://www.science.org/doi/10.1126/science.aeg3072"
+    },
+    {
+      "label": "Publication Issue",
+      "value": 6830,
+      "unit": "issue",
+      "source_url": "https://www.science.org/doi/10.1126/science.aeg3072"
+    },
+    {
+      "label": "Start Page",
+      "value": 1330,
+      "unit": "page",
+      "source_url": "https://www.science.org/doi/10.1126/science.aeg3072"
+    },
+    {
+      "label": "End Page",
+      "value": 1336,
+      "unit": "page",
+      "source_url": "https://www.science.org/doi/10.1126/science.aeg3072"
+    },
+    {
+      "label": "Heating Temperature",
+      "value": 110,
+      "unit": "degrees Celsius",
+      "source_url": "https://arstechnica.com/science/2026/12/chemists-turn-carbon-dioxide-from-the-air-into-recyclable-plastic"
+    },
+    {
+      "label": "Carbon Dioxide Concentration in Air",
+      "value": 0.04,
+      "unit": "percent",
+      "source_url": "https://arstechnica.com/science/2026/12/chemists-turn-carbon-dioxide-from-the-air-into-recyclable-plastic"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Takuzo Aida",
+      "kind": "person"
+    },
+    {
+      "name": "RIKEN Center for Emergent Matter Science",
+      "kind": "organization"
+    },
+    {
+      "name": "Japan",
+      "kind": "place"
+    },
+    {
+      "name": "Yang Hong",
+      "kind": "person"
+    },
+    {
+      "name": "Ying Feng",
+      "kind": "person"
+    },
+    {
+      "name": "Zhenghong Chen",
+      "kind": "person"
+    },
+    {
+      "name": "Kiyoshi Morishita",
+      "kind": "person"
+    },
+    {
+      "name": "Yunlei Zhang",
+      "kind": "person"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "channel_id": "21",
+  "topic_slug": "riken-supramolecular-co2-plastic-breakthrough",
+  "format": "shorts",
+  "hook": "You can now turn 0.04 percent of the air into durable, recyclable plastic, scientists found.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "You can now turn 0.04 percent of the air into durable, recyclable plastic, scientists found.",
+      "visual_cue": "Macro shot of clear plastic material shifting under light.",
+      "text_overlay": {
+        "text": "CO2 to Plastic"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "On December 17, 2026, the RIKEN Center for Emergent Matter Science in Japan published a breakthrough. How does the RIKEN Center for Emergent Matter Science trap carbon dioxide within this plastic?",
+      "visual_cue": "RIKEN laboratory interior with researchers working at benches.",
+      "b_roll": [
+        "Scientific journal Science Volume 394 cover graphic"
+      ]
+    },
+    {
+      "id": "rehook",
+      "voiceover": "Takuzo Aida's team replaced standard covalent bonds with reversible salt bridges to trap the gas.",
+      "visual_cue": "Animated diagram showing salt bridges connecting molecular chains.",
+      "b_roll": [
+        "Molecular structure animation"
+      ]
+    },
+    {
+      "id": "payoff",
+      "voiceover": "The team captured carbon dioxide present at a 0.04 percent concentration in ordinary air. Takuzo Aida’s team created this supramolecular plastic that captures carbon and hardens upon physical impact.",
+      "visual_cue": "Thermometer rising to 110 degrees Celsius over a plastic sample.",
+      "b_roll": [
+        "Close up of plastic hardening"
+      ]
+    },
+    {
+      "id": "close",
+      "voiceover": "It keeps that carbon dioxide locked inside until you heat it to 110 degrees Celsius.",
+      "visual_cue": "Laboratory equipment showing the plastic material.",
+      "text_overlay": {
+        "text": "110°C Reversible"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.science.org/doi/10.1126/science.aeg3072",
+    "https://arstechnica.com/science/2026/12/chemists-turn-carbon-dioxide-from-the-air-into-recyclable-plastic"
+  ]
+}
