@@ -1,0 +1,78 @@
+{
+  "measured_wpm": 175.2,
+  "voice": "kokoro:bm_george",
+  "sentences": [
+    {
+      "text": "Norway governs this Arctic archipelago, yet it is a visa-free zone.",
+      "scene": 0,
+      "claim_ids": [
+        "W1",
+        "W4"
+      ]
+    },
+    {
+      "text": "The Svalbard Treaty, signed in 1920, recognises Norwegian sovereignty here.",
+      "scene": 1,
+      "claim_ids": [
+        "W1",
+        "W2"
+      ]
+    },
+    {
+      "text": "Citizens and companies of every treaty nation may live and work here, and there are forty-nine parties.",
+      "scene": 2,
+      "claim_ids": [
+        "W3",
+        "W5"
+      ]
+    },
+    {
+      "text": "Russia uses that right, with a presence at Barentsburg and Pyramiden.",
+      "scene": 3,
+      "claim_ids": [
+        "W6"
+      ]
+    },
+    {
+      "text": "Article nine bans naval bases and fortifications.",
+      "scene": 4,
+      "claim_ids": [
+        "W7"
+      ]
+    },
+    {
+      "text": "Norway reads that as still allowing its own forces, but Russia disputes that reading.",
+      "scene": 4,
+      "claim_ids": [
+        "W8"
+      ]
+    },
+    {
+      "text": "They also disagree about the surrounding waters.",
+      "scene": 5,
+      "claim_ids": [
+        "W10"
+      ]
+    },
+    {
+      "text": "Should it change?",
+      "scene": 6,
+      "claim_ids": [],
+      "allow_no_claim": true,
+      "editorial": "question to the viewer, not a factual claim"
+    }
+  ],
+  "words": 80,
+  "estimated_seconds": 31.6,
+  "inside_window": true,
+  "kept": [
+    "rights",
+    "russia",
+    "navy",
+    "hook",
+    "treaty",
+    "readings",
+    "waters",
+    "cta"
+  ]
+}
