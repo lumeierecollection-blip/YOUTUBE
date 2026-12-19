@@ -43,8 +43,8 @@ function seriousMatch(md) {
 export default async function preview({ key, runId, tools }) {
   const branch = process.env.GITHUB_REF_NAME || "";
   const mode = /messi|player/.test(branch) ? "player" : "match";
-  // Serious cut (branch preview/rival-lines-serious): the dark tactics board, about 30 seconds, every graphic drawn from match-data.json.
-  const SERIOUS = mode === "match" && /serious/.test(branch), FIT = SERIOUS ? { targetSeconds: 29.7, minSeconds: 28.8, maxSeconds: 31 } : { targetSeconds: 36.5, minSeconds: 35, maxSeconds: 38.5 };
+  // Serious cut (branch name contains "serious"): the dark tactics board, at most 30 seconds (registry Shorts cap), every graphic drawn from match-data.json.
+  const SERIOUS = mode === "match" && /serious/.test(branch), FIT = SERIOUS ? { targetSeconds: 28.6, minSeconds: 27.4, maxSeconds: 29.6 } : { targetSeconds: 36.5, minSeconds: 35, maxSeconds: 38.5 };
   const story = await import(mode === "player" ? "./messi-story.mjs" : "./final-story.mjs");
   const adir = join(tools.outDir, "analysis"), cache = join(ROOT, "output/sb-cache");
 
@@ -88,6 +88,6 @@ export default async function preview({ key, runId, tools }) {
     tools.write("script-fit.json", { measured_wpm: cal.wpm, calibration_seconds: cal.seconds, voice: cal.engine, ...fit });
     console.log(`script fit: ${cal.wpm} wpm -> ${fit.words} words, about ${fit.estimated_seconds}s, kept ${fit.kept.join(",")}`);
   }
-  const result = await runFixedShort({ key, runId, tools, spec: { topic: story.topic, claims: story.claims.map(({ must, ...c }) => c), sources: story.sources, sentences, scenes, compositionId: SERIOUS ? (LONG ? "RivalSeriousWide" : "RivalSerious") : mode === "player" ? "RivalPlayerShort" : "RivalMatchShort", edgeVoice: channel.voice.tts, style: channel.voice.style, metadata: story.metadata, size: LONG ? [1920, 1080] : undefined, minSeconds: SERIOUS ? 28 : 34, maxSeconds: SERIOUS ? 32 : 40, refit: story.slots ? (wpm) => compactScenes({ scenes: story.scenes, sentences: fitScript({ slots: story.slots, wpm: wpm * 0.98, ...FIT }).sentences }) : undefined, makeProps: () => (SERIOUS ? { logo: images.sbLogo, m: seriousMatch(data) } : { images, credits, data }) } });
+  const result = await runFixedShort({ key, runId, tools, spec: { topic: story.topic, claims: story.claims.map(({ must, ...c }) => c), sources: story.sources, sentences, scenes, compositionId: SERIOUS ? (LONG ? "RivalSeriousWide" : "RivalSerious") : mode === "player" ? "RivalPlayerShort" : "RivalMatchShort", edgeVoice: channel.voice.tts, style: channel.voice.style, metadata: story.metadata, size: LONG ? [1920, 1080] : undefined, minSeconds: SERIOUS ? 27 : 34, maxSeconds: SERIOUS ? 30 : 40, refit: story.slots ? (wpm) => compactScenes({ scenes: story.scenes, sentences: fitScript({ slots: story.slots, wpm: wpm * 0.98, ...FIT }).sentences }) : undefined, makeProps: () => (SERIOUS ? { logo: images.sbLogo, m: seriousMatch(data) } : { images, credits, data }) } });
   tools.write("quality-report.json", { format: mode === "player" ? "player_documentary" : "match_analysis", technical: result.qa, data_note: "event data only; locations are where events were recorded" });
 }
