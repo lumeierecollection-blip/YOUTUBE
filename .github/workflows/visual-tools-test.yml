@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        tool: [opus-gallery-4]
+        tool: [repos5]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
