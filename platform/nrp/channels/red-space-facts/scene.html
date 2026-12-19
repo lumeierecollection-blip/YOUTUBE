@@ -145,7 +145,7 @@ function pose(k, p, T) {
     case "numbers": { const az = lerp(-0.18, 0.1, p); return { pos: new THREE.Vector3(780 * Math.sin(az), 560, 700 * Math.cos(az)), look: new THREE.Vector3(0, 0, 175), fov: 32 }; }
     case "backwards": {
       const E = earthPos(frame(T)), mid = add(P, E).multiplyScalar(0.5); const az = lerp(0, 0.5, p);
-      const off = add(sc(r, 10), sc(tn, 12 * Math.sin(az)), sc(up, lerp(135, 125, p))); return { pos: add(mid, off), look: mid, fov: 30 };
+      const off = add(sc(r, 10), sc(tn, 12 * Math.sin(az)), sc(up, lerp(155, 145, p))); return { pos: add(mid, off), look: mid, fov: 30 };
     }
     case "solarday": { const d = lerp(48, 44, p); return { pos: add(P, sc(tn, d), sc(r, -4), sc(up, lerp(5, 11, p))), look: P.clone(), fov: 30 }; }
     case "clouds": { const d = lerp(60, 6.4, ease(p)); return { pos: add(P, sc(r, -d), sc(up, lerp(8, 0.6, p))), look: P.clone(), fov: 30 }; }
@@ -219,14 +219,14 @@ function hudBackwards(t, p, T) {
   const f = frame(T), E = earthPos(f);
   const pv = proj(f.P), pe = proj(E);
   const a = smoothstep(0.12, 0.35, p);
-  const RP = 200;
+  const RP = 232;
   st.drawText("EARTH", pe.x, pe.y - RP - 62, { size: 46, weight: 800, family: SANS, color: "#E9F3FF", align: "center", baseline: "middle", alpha: a, letterSpacing: 4, role: "label" });
   st.drawText("COUNTER-CLOCKWISE", pe.x, pe.y - RP - 20, { size: 34, weight: 700, family: MONO, color: "#E9F3FF", align: "center", baseline: "middle", alpha: a, role: "label" });
   st.drawText("VENUS", pv.x, pv.y + RP + 20, { size: 46, weight: 800, family: SANS, color: C.red, align: "center", baseline: "middle", alpha: a, letterSpacing: 4, role: "label" });
   st.drawText("CLOCKWISE", pv.x, pv.y + RP + 62, { size: 34, weight: 700, family: MONO, color: C.red, align: "center", baseline: "middle", alpha: a, role: "label" });
   head("SEEN FROM ABOVE THE NORTH POLE", 300, 34, C.dim, a, "center", W / 2, 3);
   const b = smoothstep(0.5, 0.8, p);
-  head("SUN WOULD RISE IN THE WEST", 1040, 56, C.amber, b, "center", W / 2, 2);
+  head("SUN WOULD RISE IN THE WEST", 960, 54, C.amber, b, "center", W / 2, 2);
   chip("DIRECTION ONLY, NOT TO SCALE", "ART", 72, st.safe.top, 0.95);
   chip("SURFACE SUNRISE IS A MODEL", "MODEL", 72, st.safe.top + 70, b);
 }
@@ -257,8 +257,8 @@ function hudClouds(t, p, T) {
 }
 function hudCta(t, p) {
   const a = smoothstep(0.15, 0.55, p);
-  head("WHICH CLOCK", 640, 120, C.cream, a); head("WOULD YOU KEEP?", 780, 100, C.red, a * smoothstep(0.3, 0.7, p));
-  st.drawText("DAY 243.0 d  ·  YEAR 224.7 d", W / 2, 940, { size: 40, weight: 800, family: MONO, color: C.dim, align: "center", baseline: "middle", alpha: a, role: "stat" });
+  head("WHICH CLOCK", 330, 120, C.cream, a); head("WOULD YOU KEEP?", 470, 100, C.red, a * smoothstep(0.3, 0.7, p));
+  st.drawText("DAY 243.0 d  ·  YEAR 224.7 d", W / 2, 1320, { size: 40, weight: 800, family: MONO, color: C.dim, align: "center", baseline: "middle", alpha: a, role: "stat" });
   st.drawText("SOURCES: NASA VENUS FACT SHEET · WIKIPEDIA", W / 2, st.safe.bottom - 130, { size: 28, weight: 600, family: MONO, color: C.dim, align: "center", baseline: "middle", alpha: a, role: "label" });
 }
 
@@ -289,7 +289,7 @@ function place(T, k, p, t) {
 }
 
 function flash(t) {
-  let a = 0; for (const k of KEYS.slice(1)) { const d = t - win[k].a; if (d >= 0 && d < 0.22) a = Math.max(a, 0.5 * (1 - d / 0.22)); }
+  let a = 0; for (const k of KEYS.slice(1)) { const d = t - win[k].a; if (d >= 0 && d < 0.22) a = Math.max(a, 0.32 * (1 - d / 0.22)); }
   if (a > 0) { ctx.save(); ctx.fillStyle = `rgba(255,75,58,${a})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
 }
 
