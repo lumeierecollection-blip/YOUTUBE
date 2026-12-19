@@ -16,6 +16,20 @@ export const NATURAL_WPM_MAX = 200; // measured across the whole narration; fast
 const probe = (file, entries, stream = "") => execFileSync("ffprobe", ["-v", "error", ...(stream ? ["-select_streams", stream] : []), "-show_entries", entries, "-of", "csv=p=0", file]).toString().trim();
 export const durationOf = (f) => Number(probe(f, "format=duration"));
 
+
+const ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+const TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+const below100 = (n) => (n < 20 ? ONES[n] : TENS[Math.floor(n / 10)] + (n % 10 ? "-" + ONES[n % 10] : ""));
+/** A four-digit year spoken the way people say it ("1914" is "nineteen fourteen", "2008" is "two thousand eight"); Kokoro reads digits as a plain number otherwise. */
+export function yearToWords(y) {
+  const hi = Math.floor(y / 100), lo = y % 100;
+  if (y >= 2000 && y <= 2009) return lo === 0 ? "two thousand" : "two thousand " + ONES[lo];
+  if (lo === 0) return below100(hi) + " hundred";
+  if (lo < 10) return below100(hi) + " oh " + ONES[lo];
+  return below100(hi) + " " + below100(lo);
+}
+export const yearsAsWords = (text) => text.replace(/(?<![\d,.$£€-])\b(1[0-9]{3}|20[0-9]{2})\b(?!\d|,\d|\.\d|%)/g, (m) => yearToWords(Number(m)));
+
 function geminiVoice(edgeVoice, gravity, voice = null) {
   return import(pathToFileURL(join(ROOT, "src/utils/gemini-voice.js")).href).then((m) => m.geminiVoiceFor(edgeVoice, voice, gravity));
 }
@@ -26,11 +40,16 @@ function geminiVoice(edgeVoice, gravity, voice = null) {
  */
 export async function narrate({ text, edgeVoice, outDir, name = "voice-track", gravity = null, style = null, voice = null }) {
   const input = join(outDir, `.${name}.txt`), mp3 = join(outDir, `${name}.mp3`), srt = join(outDir, `.${name}.srt`), wordsFile = join(outDir, `${name}-words.json`);
-  writeFileSync(input, text);
+  writeFileSync(input, process.env.TTS_PROVIDER === "kokoro" ? yearsAsWords(text) : text);
   const hasGemini = ["GEMINI_API_KEY_1", "GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3", "GEMINI_API_KEY_4"].some((k) => process.env[k]);
   let engine = null;
   const notes = [];
-  if (hasGemini && process.env.TTS_PROVIDER !== "edge") {
+  if (process.env.TTS_PROVIDER === "kokoro") {
+    const kv = process.env.KOKORO_VOICE || "bm_george";
+    const r = spawnSync(process.platform === "win32" ? "python" : "python3", [join(ROOT, "platform/production/tts_kokoro.py"), "--voice", kv, "--speed", process.env.KOKORO_SPEED || "1.0", "--file", input, "--mp3", mp3, "--srt", srt, "--words", wordsFile], { encoding: "utf8", timeout: 900000, cwd: ROOT });
+    if (r.status === 0 && existsSync(wordsFile)) engine = `kokoro:${kv}`;
+    else throw new Error(`TTS_PROVIDER=kokoro was requested and failed; no fallback voice is used: ${String(r.stderr || r.stdout).trim().split("\n").slice(-3).join(" | ").slice(0, 400)}`);
+  } else if (hasGemini && process.env.TTS_PROVIDER !== "edge") {
     const g = await geminiVoice(edgeVoice, gravity, voice);
     const r = spawnSync("python3", [join(ROOT, "src/utils/tts_gemini.py"), "--voice", g.voice, "--style", style || g.style, "--file", input, "--mp3", mp3, "--srt", srt, "--words", wordsFile], { encoding: "utf8", timeout: 600000, cwd: ROOT });
     if (r.status === 0 && existsSync(wordsFile)) engine = `gemini:${g.voice}`;
