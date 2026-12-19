@@ -145,7 +145,7 @@ export default {
     const bgp = (id, key, pos, bw) => `<div class="bgp"><img id="${id}" src="assets/${bw ? "bgbw-" : "bg-"}${key}.jpg" style="object-position:${pos};" alt="" /></div>`;
     const tg = (id, text, x, y, kind = "", extraStyle = "") => `<div class="tag ${kind}" id="${id}" style="left:${x}px; top:${y}px; ${extraStyle}">${text}</div>`;
     const lab = (id, text, x, y, w, size = 40) => `<div class="lab" id="${id}" style="left:${x}px; top:${y}px; width:${w}px; font-size:${size}px;">${text}</div>`;
-    const credit = (id, text, y = 1535) => `<div class="cr" id="${id}" style="top:${y}px;">${text}</div>`;
+    const credit = (id, text, y = 1625) => `<div class="cr" id="${id}" style="top:${y}px;">${text}</div>`;
     const hl = (id, text, x, y, size, color = "") => `<div class="hl" id="${id}" style="left:${x}px; top:${y}px; font-size:${size}px; ${color ? "color:" + color + ";" : ""}">${text}</div>`;
     const scene = (id, sides, inner, bg = P.charcoal) => `<div class="scw" id="${id}w"><div class="scn" id="${id}" style="background:${bg};${sides ? " clip-path:" + torn(1080, 1920, sides, 18, 26) + ";" : ""}">${inner}</div></div>`;
 
@@ -198,8 +198,8 @@ export default {
         ${scene("sc1", "", `
           <div class="full" id="s1full"><img id="s1ph" src="assets/bw-rdj.jpg" style="object-position:50% 16%;" alt="" /></div>
           <div class="shade" style="background:linear-gradient(180deg, rgba(21,22,26,0.55) 0%, rgba(21,22,26,0) 24%, rgba(21,22,26,0) 38%, rgba(21,22,26,0.94) 74%);"></div>
-          ${hl("s1h1", "NOT ALWAYS", 0, 1120, 124)}
-          ${hl("s1h4", "DOOM.", 0, 1262, 200, P.red)}
+          ${hl("s1h1", "NOT ALWAYS", 60, 1120, 124)}
+          ${hl("s1h4", "DOOM.", 60, 1262, 200, P.red)}
           ${credit("s1c", cr("rdj", "PORTRAIT, NOT A FRAME FROM THE ANNOUNCEMENT"))}
         `)}
 
@@ -210,7 +210,7 @@ export default {
           ${kit.title3d("s2t1", "KANG", 60, 1190, 150)}
           ${kit.title3d("s2t2", "DYNASTY", 60, 1330, 118)}
           ${tg("s2g", "JULY 2022", 640, 250, "r")}
-          ${credit("s2c", cr("maj2") + " / " + cr("maj3").replace("PHOTO: ", "") + " · PLAN: WIKIPEDIA", 1550)}
+          ${credit("s2c", cr("maj2") + " / " + cr("maj3").replace("PHOTO: ", "") + " · PLAN: WIKIPEDIA", 1625)}
         `)}
 
         ${scene("sc3", "t", `
@@ -218,7 +218,7 @@ export default {
           ${panel("s3a", "maj1", 50, 240, 980, 1130, 0, "50% 36%", true)}
           ${tg("s3g", "QUANTUMANIA", 90, 1130, "r", "font-size:64px;")}
           ${tg("s3g2", "FEBRUARY 2023", 90, 1235, "y")}
-          ${credit("s3c", cr("maj1", "FEIGE ON THE RECEPTION: VARIETY, 18 NOV 2026"), 1545)}
+          ${credit("s3c", cr("maj1", "FEIGE ON THE RECEPTION: VARIETY, 18 NOV 2026"), 1625)}
         `)}
 
         ${scene("sc4", "r", `
@@ -228,7 +228,7 @@ export default {
           ${tg("s4p0", "DECEMBER 2023", 160, 1010, "r")}
           ${lab("s4p1", "FOUND GUILTY", 160, 1095, 560, 52)}
           ${lab("s4p3", "PARTED WAYS", 160, 1250, 520, 56).replace('class="lab"', 'class="lab r"')}
-          ${credit("s4c", "VERDICT 18 DEC 2023: GUILTY OF RECKLESS ASSAULT (3RD DEGREE) AND HARASSMENT (VIOLATION); ACQUITTED ON TWO CHARGES · WIKIPEDIA · " + cr("maj2").replace("PHOTO: ", "PHOTO "), 1505)}
+          ${credit("s4c", "VERDICT 18 DEC 2023: GUILTY OF RECKLESS ASSAULT (3RD DEGREE) AND HARASSMENT (VIOLATION); ACQUITTED ON TWO CHARGES · WIKIPEDIA · " + cr("maj2").replace("PHOTO: ", "PHOTO "), 1600)}
         `)}
 
         <div class="scw" id="sc5w" style="opacity:0;"><div class="scn" id="sc5" style="background:${P.charcoal};">
@@ -237,7 +237,7 @@ export default {
           ${rdjFg}
           ${kit.title3d("s5d", "DOOM", 70, 1210, 230)}
           ${tg("s5g", "JULY 2024", 640, 250, "r")}
-          ${credit("s5c", cr("rdj", "PORTRAIT, NOT A FRAME FROM THE ANNOUNCEMENT"), 1545)}
+          ${credit("s5c", cr("rdj", "PORTRAIT, NOT A FRAME FROM THE ANNOUNCEMENT"), 1625)}
         </div></div>
 
         ${scene("sc6", "l", `
@@ -246,15 +246,15 @@ export default {
           ${clipcard("s6q", 300, 1020, 740, 400, `<div class="qt" style="position:absolute; left:32px; top:24px; right:32px; font-size:92px;">&ldquo;<span id="s6em" style="color:${P.red};">WELL UNDERWAY</span>&rdquo;</div><div class="src" style="position:absolute; left:32px; bottom:18px; font-size:30px;">FEIGE · VARIETY, 18 NOV 2026</div>`)}
           <svg id="s6svg" width="1080" height="1920" style="position:absolute; left:0; top:0;"><path id="s6u" class="mk" d="M 340 1250 Q 600 1272 1010 1240"/></svg>
           ${tg("s6g", "NOVEMBER 2026", 60, 250, "r")}
-          ${credit("s6c", cr("feige", "PORTRAIT, NOT FROM THE INTERVIEW"), 1545)}
+          ${credit("s6c", cr("feige", "PORTRAIT, NOT FROM THE INTERVIEW"), 1625)}
         `)}
 
         ${scene("sc7", "t", `
           <div class="full" id="s7full"><img id="s7ph" src="assets/rdj.jpg" style="object-position:50% 14%;" alt="" /></div>
           <div class="shade" style="background:linear-gradient(180deg, rgba(21,22,26,0.35) 0%, rgba(21,22,26,0) 26%, rgba(21,22,26,0.15) 44%, rgba(21,22,26,0.94) 76%);"></div>
-          ${hl("s7c", "IT DIDN'T CREATE", 0, 1160, 104, P.red)}
-          ${hl("s7d", "THE IDEA.", 0, 1280, 140, P.red)}
-          ${credit("s7c2", cr("rdj", "PORTRAIT, NOT A FRAME FROM THE ANNOUNCEMENT"), 1545)}
+          ${hl("s7c", "IT DIDN'T CREATE", 60, 1170, 84, P.red)}
+          ${hl("s7d", "THE IDEA.", 60, 1270, 120, P.red)}
+          ${credit("s7c2", cr("rdj", "PORTRAIT, NOT A FRAME FROM THE ANNOUNCEMENT"), 1625)}
         `)}
 
       </div>
