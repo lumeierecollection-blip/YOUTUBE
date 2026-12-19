@@ -61,6 +61,9 @@ async function fetchPhotos(dir, sh, log) {
     const out = join(dir, key + ".jpg");
     sh("ffmpeg", ["-y", "-v", "error", "-i", raw, "-vf", "scale='min(1400,iw)':-2", "-q:v", "3", out]);
     rmSync(raw, { force: true });
+    sh("ffmpeg", ["-y", "-v", "error", "-i", out, "-vf", "hue=s=0,eq=contrast=1.18:brightness=-0.04", "-q:v", "3", join(dir, "bw-" + key + ".jpg")]);
+    sh("ffmpeg", ["-y", "-v", "error", "-i", out, "-vf", "scale=300:-2,gblur=sigma=2,eq=brightness=-0.3:saturation=0.9", "-q:v", "4", join(dir, "bg-" + key + ".jpg")]);
+    sh("ffmpeg", ["-y", "-v", "error", "-i", out, "-vf", "scale=300:-2,hue=s=0,gblur=sigma=2,eq=brightness=-0.3", "-q:v", "4", join(dir, "bgbw-" + key + ".jpg")]);
     const artist = clean(md.Artist && md.Artist.value);
     manifest.push({
       key, subject: p.subject, source: "Wikimedia Commons", title: page.title, original_url: ii.descriptionurl, file_url: ii.url, fetched_url: ii.thumburl || ii.url,
@@ -113,9 +116,9 @@ export default {
       }
     }
     if (cutRdj) {
-      const pf = sh("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=pix_fmt,width,height", "-of", "csv=p=0", join(assets, "rdj-cut.png")]).stdout.trim();
+      const pf = sh("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=pix_fmt", "-of", "csv=p=0", join(assets, "rdj-cut.png")]).stdout.trim();
       cutLog.push("cutout probe: " + pf);
-      if (!/a/.test(pf.split(",")[0] || "") ) { cutRdj = false; cutLog.push("output has no alpha channel, discarded"); }
+      if (!/rgba|argb|bgra|ya8|yuva|gbrap|pal8/.test(pf)) { cutRdj = false; cutLog.push("output has no alpha channel, discarded"); }
     }
     writeFileSync(join(rep, "remove-background.log"), cutLog.join("\n"));
     log("cutout of Downey:", cutRdj ? "made" : "not made, torn panel used");
@@ -137,9 +140,9 @@ export default {
     const cr = (k, extraTxt = "") => `PHOTO: ${M[k].photographer.slice(0, 38).toUpperCase()} · ${M[k].licence.toUpperCase()}${extraTxt ? " · " + extraTxt : ""}`;
 
     // building blocks
-    const panel = (id, key, x, y, w, h, rot, pos, bw) => `<div class="pn" id="${id}" style="left:${x}px; top:${y}px; width:${w}px; height:${h}px;"><div class="pnf"><div class="pnp" style="clip-path:${torn(w, h, "ltrb", 16, 22)};"></div><div class="pni ${bw ? "bw" : ""}" style="left:14px; top:14px; width:${w - 28}px; height:${h - 28}px; clip-path:${torn(w - 28, h - 28, "ltrb", 10, 18)};"><img id="${id}i" src="assets/${key}.jpg" style="object-position:${pos};" alt="" /></div></div></div>`;
+    const panel = (id, key, x, y, w, h, rot, pos, bw) => `<div class="pn" id="${id}" style="left:${x}px; top:${y}px; width:${w}px; height:${h}px;"><div class="pnf"><div class="pns" style="clip-path:${torn(w, h, "ltrb", 16, 22)};"></div><div class="pnp" style="clip-path:${torn(w, h, "ltrb", 16, 22)};"></div><div class="pni" style="left:14px; top:14px; width:${w - 28}px; height:${h - 28}px; clip-path:${torn(w - 28, h - 28, "ltrb", 10, 18)};"><img id="${id}i" src="assets/${bw ? "bw-" : ""}${key}.jpg" style="object-position:${pos};" alt="" /></div></div></div>`;
     const clipcard = (id, x, y, w, h, inner) => `<div class="pn" id="${id}" style="left:${x}px; top:${y}px; width:${w}px; height:${h}px;"><div class="pnf"><div class="ccd" style="clip-path:${torn(w, h, "ltrb", 9, 16)};">${inner}</div></div></div>`;
-    const bgp = (id, key, pos, bw) => `<div class="bgp ${bw ? "bw" : ""}"><img id="${id}" src="assets/${key}.jpg" style="object-position:${pos};" alt="" /></div>`;
+    const bgp = (id, key, pos, bw) => `<div class="bgp"><img id="${id}" src="assets/${bw ? "bgbw-" : "bg-"}${key}.jpg" style="object-position:${pos};" alt="" /></div>`;
     const tg = (id, text, x, y, kind = "", extraStyle = "") => `<div class="tag ${kind}" id="${id}" style="left:${x}px; top:${y}px; ${extraStyle}">${text}</div>`;
     const lab = (id, text, x, y, w, size = 40) => `<div class="lab" id="${id}" style="left:${x}px; top:${y}px; width:${w}px; font-size:${size}px;">${text}</div>`;
     const credit = (id, text, y = 1535) => `<div class="cr" id="${id}" style="top:${y}px;">${text}</div>`;
@@ -157,23 +160,23 @@ export default {
   ${recolorFonts(kit.FONTS)}
   <style>${recolor(kit.CSS)}
     html, body { width: 1080px; height: 1920px; overflow: hidden; background: ${P.ink}; }
-    .scw { position: absolute; inset: 0; filter: drop-shadow(0 0 34px rgba(0,0,0,0.6)); }
+    .scw { position: absolute; inset: 0; }
     .scn { position: absolute; inset: 0; overflow: hidden; }
     .bgp { position: absolute; inset: -60px; overflow: hidden; }
-    .bgp img { width: 100%; height: 100%; object-fit: cover; filter: blur(16px) brightness(0.42) saturate(0.9); transform: scale(1.12); }
-    .bgp.bw img { filter: blur(16px) brightness(0.42) grayscale(1); }
+    .bgp img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); }
     .full { position: absolute; inset: 0; overflow: hidden; }
     .full img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .full.bw img { filter: grayscale(1) contrast(1.18) brightness(0.92); }
+    
     .shade { position: absolute; inset: 0; }
     .pn { position: absolute; opacity: 0; }
-    .pnf { position: absolute; inset: 0; filter: drop-shadow(0 22px 28px rgba(0,0,0,0.55)); }
+    .pnf { position: absolute; inset: 0; }
+    .pns { position: absolute; left: 14px; top: 22px; width: 100%; height: 100%; background: rgba(0,0,0,0.5); }
     .pnp { position: absolute; inset: 0; background: ${P.paper}; }
     .pni { position: absolute; overflow: hidden; background: #000; }
     .pni img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .pni.bw img { filter: grayscale(1) contrast(1.18) brightness(0.95); }
+    
     .ccd { position: absolute; inset: 0; background: ${P.paper}; color: ${P.ink}; }
-    .it img.cutc { display: block; width: 100%; filter: url(#cutc); }
+    .it img.cutc { display: block; width: 100%; filter: none; }
     .tag { font-size: 36px; letter-spacing: 0.02em; } .tag.sm { font-size: 30px; }
     .tag.y { background: ${P.paper}; color: ${P.ink}; }
     .lab { position: absolute; padding: 10px 18px 8px; background: ${P.paper}; color: ${P.ink}; font-family: "Archivo Narrow", sans-serif; font-weight: 700; text-transform: uppercase; line-height: 1.12; opacity: 0; }
@@ -183,23 +186,20 @@ export default {
     .qt { font-family: "Playfair Display", serif; font-weight: 900; line-height: 1.12; color: ${P.ink}; }
     .src { font-family: "Archivo Narrow", sans-serif; font-weight: 700; text-transform: uppercase; color: ${P.red}; letter-spacing: 0.04em; }
     #vig { background: radial-gradient(120% 90% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.38) 100%); z-index: 50; }
-    #grain { z-index: 49; opacity: 0.32; }
+    #grain { display: none; }
   </style>
 </head>
 <body>
-  ${DEFSC}${DEFSX}
+  
   <div id="root" data-composition-id="main" data-start="0" data-duration="${D.toFixed(3)}" data-width="1080" data-height="1920">
     <div id="stage" class="clip" data-start="0" data-duration="${D.toFixed(3)}" data-track-index="0" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>
       <div id="cam" style="position:absolute; inset:0;">
 
         ${scene("sc1", "", `
-          <div class="full bw" id="s1full"><img id="s1ph" src="assets/rdj.jpg" style="object-position:50% 16%;" alt="" /></div>
+          <div class="full" id="s1full"><img id="s1ph" src="assets/bw-rdj.jpg" style="object-position:50% 16%;" alt="" /></div>
           <div class="shade" style="background:linear-gradient(180deg, rgba(21,22,26,0.55) 0%, rgba(21,22,26,0) 24%, rgba(21,22,26,0) 38%, rgba(21,22,26,0.94) 74%);"></div>
-          ${tg("s1t", "MARVEL'S VILLAIN PLAN", 60, 250, "r")}
-          ${hl("s1h1", "MARVEL'S NEXT", 0, 1010, 112).replace("left: 0px", "left: 0px")}
-          ${hl("s1h2", "VILLAIN WASN'T", 0, 1130, 112)}
-          ${hl("s1h3", "ALWAYS", 0, 1250, 112)}
-          ${hl("s1h4", "DOOM.", 0, 1360, 150, P.red)}
+          ${hl("s1h1", "NOT ALWAYS", 0, 1120, 124)}
+          ${hl("s1h4", "DOOM.", 0, 1262, 200, P.red)}
           ${credit("s1c", cr("rdj", "PORTRAIT, NOT A FRAME FROM THE ANNOUNCEMENT"))}
         `)}
 
@@ -210,15 +210,15 @@ export default {
           ${kit.title3d("s2t1", "KANG", 60, 1190, 150)}
           ${kit.title3d("s2t2", "DYNASTY", 60, 1330, 118)}
           ${tg("s2g", "JULY 2022", 640, 250, "r")}
-          ${clipcard("s2cl", 560, 1350, 470, 130, `<div class="qt" style="position:absolute; left:22px; top:16px; right:22px; font-size:34px;">TWO NEW AVENGERS FILMS</div><div class="src" style="position:absolute; left:22px; bottom:12px; font-size:22px;">ANNOUNCED · WIKIPEDIA</div>`)}
-          ${credit("s2c", cr("maj2") + " / " + cr("maj3").replace("PHOTO: ", ""), 1550)}
+          ${credit("s2c", cr("maj2") + " / " + cr("maj3").replace("PHOTO: ", "") + " · PLAN: WIKIPEDIA", 1550)}
         `)}
 
         ${scene("sc3", "t", `
           ${bgp("s3bg", "maj1", "50% 30%", true)}
           ${panel("s3a", "maj1", 50, 240, 980, 1130, 0, "50% 36%", true)}
-          ${clipcard("s3q", 110, 1090, 860, 330, `<div class="qt" style="position:absolute; left:34px; top:26px; right:34px; font-size:56px;">&ldquo;&hellip;NOT RECEIVED THE WAY WE WOULD HAVE LIKED&rdquo;</div><div class="src" style="position:absolute; left:34px; bottom:20px; font-size:28px;">KEVIN FEIGE ON QUANTUMANIA · VARIETY, NOV 2026</div>`)}
-          ${credit("s3c", cr("maj1", "QUANTUMANIA EVENT, FEB 2023"), 1545)}
+          ${tg("s3g", "QUANTUMANIA", 90, 1130, "r", "font-size:64px;")}
+          ${tg("s3g2", "FEBRUARY 2023", 90, 1235, "y")}
+          ${credit("s3c", cr("maj1", "FEIGE ON THE RECEPTION: VARIETY, 18 NOV 2026"), 1545)}
         `)}
 
         ${scene("sc4", "r", `
@@ -226,10 +226,9 @@ export default {
           ${panel("s4a", "maj2", 80, 250, 920, 740, 0, "50% 22%", true)}
           <svg id="s4svg" width="1080" height="1920" style="position:absolute; left:0; top:0;">${kit.route("s4r", "M 110 1040 L 110 1440").replace(/#D9352B/g, P.red)}</svg>
           ${tg("s4p0", "DECEMBER 2023", 160, 1010, "r")}
-          ${lab("s4p1", "FOUND GUILTY: RECKLESS ASSAULT, HARASSMENT", 160, 1085, 800, 38)}
-          ${lab("s4p2", "ACQUITTED ON TWO CHARGES", 160, 1215, 760, 38)}
-          ${lab("s4p3", "MARVEL PARTS WAYS", 160, 1300, 640, 44).replace('class="lab"', 'class="lab r"')}
-          ${credit("s4c", cr("maj2"), 1535)}
+          ${lab("s4p1", "FOUND GUILTY", 160, 1095, 560, 52)}
+          ${lab("s4p3", "PARTED WAYS", 160, 1250, 520, 56).replace('class="lab"', 'class="lab r"')}
+          ${credit("s4c", "VERDICT 18 DEC 2023: GUILTY OF RECKLESS ASSAULT (3RD DEGREE) AND HARASSMENT (VIOLATION); ACQUITTED ON TWO CHARGES · WIKIPEDIA · " + cr("maj2").replace("PHOTO: ", "PHOTO "), 1505)}
         `)}
 
         <div class="scw" id="sc5w" style="opacity:0;"><div class="scn" id="sc5" style="background:${P.charcoal};">
@@ -244,8 +243,8 @@ export default {
         ${scene("sc6", "l", `
           ${bgp("s6bg", "feige", "50% 20%", false)}
           ${panel("s6a", "feige", 36, 330, 800, 960, 0, "50% 16%", false)}
-          ${clipcard("s6q", 300, 1020, 740, 400, `<div class="qt" style="position:absolute; left:32px; top:24px; right:32px; font-size:58px;">&ldquo;THE DOOM OF IT ALL WAS <span id="s6em" style="color:${P.red};">WELL UNDERWAY</span>&rdquo;</div><div class="src" style="position:absolute; left:32px; bottom:18px; font-size:28px;">KEVIN FEIGE · VARIETY, 18 NOV 2026</div>`)}
-          <svg id="s6svg" width="1080" height="1920" style="position:absolute; left:0; top:0;"><path id="s6u" class="mk" d="M 420 1208 Q 600 1228 1000 1204"/></svg>
+          ${clipcard("s6q", 300, 1020, 740, 400, `<div class="qt" style="position:absolute; left:32px; top:24px; right:32px; font-size:92px;">&ldquo;<span id="s6em" style="color:${P.red};">WELL UNDERWAY</span>&rdquo;</div><div class="src" style="position:absolute; left:32px; bottom:18px; font-size:30px;">FEIGE · VARIETY, 18 NOV 2026</div>`)}
+          <svg id="s6svg" width="1080" height="1920" style="position:absolute; left:0; top:0;"><path id="s6u" class="mk" d="M 340 1250 Q 600 1272 1010 1240"/></svg>
           ${tg("s6g", "NOVEMBER 2026", 60, 250, "r")}
           ${credit("s6c", cr("feige", "PORTRAIT, NOT FROM THE INTERVIEW"), 1545)}
         `)}
@@ -253,8 +252,6 @@ export default {
         ${scene("sc7", "t", `
           <div class="full" id="s7full"><img id="s7ph" src="assets/rdj.jpg" style="object-position:50% 14%;" alt="" /></div>
           <div class="shade" style="background:linear-gradient(180deg, rgba(21,22,26,0.35) 0%, rgba(21,22,26,0) 26%, rgba(21,22,26,0.15) 44%, rgba(21,22,26,0.94) 76%);"></div>
-          ${hl("s7a", "MAJORS' EXIT", 0, 900, 96)}
-          ${hl("s7b", "ACCELERATED THE CHANGE.", 0, 1000, 78)}
           ${hl("s7c", "IT DIDN'T CREATE", 0, 1160, 104, P.red)}
           ${hl("s7d", "THE IDEA.", 0, 1280, 140, P.red)}
           ${credit("s7c2", cr("rdj", "PORTRAIT, NOT A FRAME FROM THE ANNOUNCEMENT"), 1545)}
@@ -272,7 +269,7 @@ export default {
     const DUR = ${D.toFixed(3)};
     const Ts = ${JSON.stringify(Ts.map((x) => +x.toFixed(3)))};
     const Te = ${JSON.stringify(Te.map((x) => +x.toFixed(3)))};
-    const slap = (sel, at, rot, from, d) => tl.fromTo(sel, Object.assign({ opacity: 0, scale: 1.18, rotation: rot - 1.2, filter: "blur(14px)" }, from || {}), { opacity: 1, scale: 1, rotation: rot, x: 0, y: 0, filter: "blur(0px)", duration: d || 0.55, ease: "power3.out", immediateRender: false }, at);
+    const slap = (sel, at, rot, from, d) => tl.fromTo(sel, Object.assign({ opacity: 0, scale: 1.18, rotation: rot - 1.2, filter: "blur(8px)" }, from || {}), { opacity: 1, scale: 1, rotation: rot, x: 0, y: 0, filter: "blur(0px)", duration: d || 0.55, ease: "power3.out", immediateRender: false }, at);
     const tagIn = (sel, at, rot) => tl.fromTo(sel, { opacity: 0, y: 26, scale: 0.9, rotation: (rot || 0) - 3 }, { opacity: 1, y: 0, scale: 1, rotation: rot || 0, duration: 0.3, ease: sm("back.out(1.6)", 0.3), immediateRender: false }, at);
     const hold = (sel, at, d, from, to) => tl.fromTo(sel, from, Object.assign({ duration: d, ease: "none", immediateRender: false }, to), at);
     const lineIn = (sel, at) => tl.fromTo(sel, { opacity: 0, scale: 1.5, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "power4.in", immediateRender: false }, at);
@@ -281,9 +278,8 @@ export default {
     // S1 ---------------------------------------------------------------
     tl.fromTo("#s1ph", { scale: 1.0, transformOrigin: "50% 20%" }, { scale: 1.46, duration: 0.95, ease: "power4.out", immediateRender: true }, 0);
     hold("#s1ph", 0.95, Te[0] - 0.95, { scale: 1.46 }, { scale: 1.56 });
-    tagIn("#s1t", 0.35, -1.5);
-    lineIn("#s1h1", 0.62); lineIn("#s1h2", 0.92); lineIn("#s1h3", 1.22);
-    tl.fromTo("#s1h4", { opacity: 0, scale: 2.0, rotation: 5 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.22, ease: "power4.in", immediateRender: false }, 1.62);
+    lineIn("#s1h1", 0.7);
+    tl.fromTo("#s1h4", { opacity: 0, scale: 2.0, rotation: 5 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.22, ease: "power4.in", immediateRender: false }, 1.4);
     tl.fromTo("#s1c", { opacity: 0 }, { opacity: 0.85, duration: 0.4, immediateRender: false }, 0.6);
 
     // S2 ---------------------------------------------------------------
@@ -296,7 +292,6 @@ export default {
     tl.fromTo("#s2t1", { opacity: 0, scale: 1.9, rotation: -9 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.22, ease: "power4.in", immediateRender: false }, Ts[1] + 0.95);
     tl.fromTo("#s2t2", { opacity: 0, scale: 1.9, rotation: 7 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.22, ease: "power4.in", immediateRender: false }, Ts[1] + 1.2);
     tagIn("#s2g", Ts[1] + 1.55, 3);
-    slap("#s2cl", Math.min(Ts[1] + 1.9, Te[1] - 0.7), 2, { x: 300 });
     tl.fromTo("#s2c", { opacity: 0 }, { opacity: 0.85, duration: 0.4, immediateRender: false }, Ts[1] + 0.5);
 
     // S3 ---------------------------------------------------------------
@@ -304,7 +299,8 @@ export default {
     hold("#s3bg", Ts[2], Te[2] - Ts[2], { scale: 1.12 }, { scale: 1.22 });
     slap("#s3a", Ts[2] + 0.1, 1.2, { y: 220 });
     tl.fromTo("#s3ai", { scale: 1.0, transformOrigin: "50% 30%" }, { scale: 1.34, duration: Te[2] - Ts[2] - 0.2, ease: "power2.inOut", immediateRender: false }, Ts[2] + 0.1);
-    slap("#s3q", Math.min(Ts[2] + 1.5, Te[2] - 0.8), -1.8, { x: -260, y: 60 });
+    tl.fromTo("#s3g", { opacity: 0, scale: 1.7, rotation: 5 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.22, ease: "power4.in", immediateRender: false }, Ts[2] + 0.7);
+    tagIn("#s3g2", Ts[2] + 1.2, 1.5);
     tl.fromTo("#s3c", { opacity: 0 }, { opacity: 0.85, duration: 0.4, immediateRender: false }, Ts[2] + 0.6);
 
     // S4 ---------------------------------------------------------------
@@ -315,7 +311,6 @@ export default {
     tagIn("#s4p0", Ts[3] + 0.55, -2);
     drawRoute("s4r", Ts[3] + 0.6, Math.max(1.4, Te[3] - Ts[3] - 1.4));
     tagIn("#s4p1", Ts[3] + 1.0, 0.8);
-    tagIn("#s4p2", Ts[3] + 1.9, -0.8);
     tl.fromTo("#s4p3", { opacity: 0, scale: 1.7, rotation: 5 }, { opacity: 1, scale: 1, rotation: -1.5, duration: 0.2, ease: "power4.in", immediateRender: false }, Math.min(Ts[3] + 2.6, Te[3] - 0.9));
     tl.fromTo("#s4c", { opacity: 0 }, { opacity: 0.85, duration: 0.4, immediateRender: false }, Ts[3] + 0.5);
     // era change: dive into Majors' portrait, cut out of it into the Doom scene
@@ -327,7 +322,7 @@ export default {
     tl.fromTo("#s5rdj", { opacity: 0, scale: 1.7, y: 160, transformOrigin: "50% 30%" }, { opacity: 1, scale: 1, y: 0, duration: 0.75, ease: "power3.out", immediateRender: false }, Ts[4]);
     hold("#s5rdj", Ts[4] + 0.75, Te[4] - Ts[4] - 0.75, { scale: 1, y: 0 }, { scale: 1.06, y: -14 });
     tl.fromTo("#s5k", { opacity: 0, scale: 1.0, x: 0 }, { opacity: 1, scale: 1.0, duration: 0.01, immediateRender: false }, Ts[4]);
-    tl.to("#s5k", { scale: 0.55, x: -230, y: 60, opacity: 0.0, filter: "grayscale(1) blur(3px)", duration: Te[4] - Ts[4] - 0.3, ease: "power2.inOut" }, Ts[4] + 0.2);
+    tl.to("#s5k", { scale: 0.55, x: -230, y: 60, opacity: 0.0, duration: Te[4] - Ts[4] - 0.3, ease: "power2.inOut" }, Ts[4] + 0.2);
     tl.fromTo("#s5d", { opacity: 0, scale: 2.1, rotation: -10 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.24, ease: "power4.in", immediateRender: false }, Ts[4] + 1.1);
     tagIn("#s5g", Ts[4] + 0.5, 3);
     tl.fromTo("#s5c", { opacity: 0 }, { opacity: 0.85, duration: 0.4, immediateRender: false }, Ts[4] + 0.6);
@@ -348,7 +343,6 @@ export default {
     const T7b = Tit === null ? T7 + (Te[6] - T7) * 0.52 : Tit - 0.1;
     sheetOut("sc7", 1980, T7 - 0.15, "y");
     tl.fromTo("#s7ph", { scale: 1.2, transformOrigin: "50% 22%" }, { scale: 1.02, duration: Te[6] - T7, ease: "power1.out", immediateRender: false }, T7);
-    lineIn("#s7a", T7 + 0.35); lineIn("#s7b", T7 + 0.6);
     lineIn("#s7c", T7b); tl.fromTo("#s7d", { opacity: 0, scale: 1.8, rotation: 4 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.24, ease: "power4.in", immediateRender: false }, T7b + 0.3);
     tl.fromTo("#s7c2", { opacity: 0 }, { opacity: 0.85, duration: 0.4, immediateRender: false }, T7 + 0.8);
 
@@ -363,13 +357,13 @@ export default {
     E("riser", 0, { dur: 0.7 }); E("impact", 0.62); E("tick", 0.92); E("tick", 1.22); E("impact", 1.64);
     for (const i of [1, 2, 3, 5]) E("paper", Ts[i] - 0.12);
     E("paper", Ts[1] + 0.2); E("tick", Ts[1] + 0.98); E("impact", Ts[1] + 1.22);
-    E("paper", Math.min(Ts[1] + 1.9, Te[1] - 0.7));
-    E("paper", Ts[2] + 0.12); E("paper", Math.min(Ts[2] + 1.5, Te[2] - 0.8));
-    E("paper", Ts[3] + 0.12); E("ink", Ts[3] + 0.6, { dur: 1.4 }); E("tick", Ts[3] + 1.0); E("tick", Ts[3] + 1.9); E("stamp", Math.min(Ts[3] + 2.6, Te[3] - 0.9) + 0.18);
+    
+    E("paper", Ts[2] + 0.12); E("stamp", Ts[2] + 0.92); E("tick", Ts[2] + 1.2);
+    E("paper", Ts[3] + 0.12); E("ink", Ts[3] + 0.6, { dur: 1.4 }); E("tick", Ts[3] + 1.0); E("stamp", Math.min(Ts[3] + 2.6, Te[3] - 0.9) + 0.18);
     E("whoosh", Ts[4] - 0.5); E("impact", Ts[4] + 0.02); E("paper", Ts[4] + 0.5); E("stamp", Ts[4] + 1.34);
     E("paper", Ts[5] + 0.12); E("paper", Math.min(Ts[5] + 1.0, Te[5] - 1.0)); E("ink", Math.min(Ts[5] + 1.7, Te[5] - 0.45), { dur: 0.35 });
     const t7b = (wordAt(6, /^it$/i) ?? (Ts[6] + (Te[6] - Ts[6]) * 0.52)) - 0.1;
-    E("paper", Ts[6] - 0.12); E("tick", Ts[6] + 0.38);
+    E("paper", Ts[6] - 0.12);
     E("impact", t7b + 0.02); E("stamp", t7b + 0.5);
 
     // 4. project files: starter config from the vox-style-animation engine, HyperFrames meta
@@ -381,13 +375,13 @@ export default {
     // 5. shot list for the huashu-art-motion storyboard linter, from the real scene times
     const r1 = (x) => +x.toFixed(1);
     const rows = [
-      [0, 1, "Downey's portrait filling the frame", "the camera dives toward his face as the headline lands line by line", "fast push", "MARVEL'S NEXT VILLAIN WASN'T ALWAYS DOOM", "footage Commons photo full-frame, collage kit", "red tag"],
-      [1, 2, "Majors' two portraits on torn paper", "the portraits slap onto the sheet one after the other", "slow push", "KANG DYNASTY, JULY 2022", "footage Commons photos, vox slap-in", "newsprint clipping"],
-      [2, 3, "Majors at the Quantumania backdrop", "the photograph is dived into while a quote clipping slides across it", "slow push", "NOT RECEIVED THE WAY WE WOULD HAVE LIKED", "footage Commons photo, collage kit", "quote clipping"],
-      [3, 4, "Majors' portrait on a dark sheet", "a dotted red route draws itself down the sheet and stops at each dated label", "pan", "DECEMBER 2023, FOUND GUILTY, MARVEL PARTS WAYS", "footage Commons photo, collage kit route", "date tag, verdict label"],
-      [4, 5, "Downey's cutout or portrait", "the portrait rises into the foreground while the Majors portrait shrinks away", "pull out", "JULY 2024, DOOM", "footage Commons photo, dive transition", "date tag"],
-      [5, 6, "Feige's portrait on torn paper", "a quote clipping slaps over the portrait and a red marker underlines two words", "slam in", "THE DOOM OF IT ALL WAS WELL UNDERWAY", "footage Commons photo, vox slap-in", "quote clipping"],
-      [6, 7, "Downey's portrait in colour", "the camera pulls back from his face while the closing lines land one at a time", "pull out", "MAJORS' EXIT ACCELERATED THE CHANGE. IT DIDN'T CREATE THE IDEA.", "footage Commons photo full-frame", "red line"],
+      [0, 1, "Downey's portrait filling the frame", "the camera dives toward his face and two words land under it", "fast push", "NOT ALWAYS DOOM", "footage Commons photo full-frame, collage kit", "photo credit line"],
+      [1, 2, "Majors' two portraits on torn paper", "the portraits slap onto the sheet one after the other", "pan", "KANG DYNASTY JULY 2022", "footage Commons photos, vox slap-in", "date tag"],
+      [2, 3, "Majors at the Quantumania backdrop", "the photograph is dived into while a stamp hits its corner", "slow push", "QUANTUMANIA FEBRUARY 2023", "footage Commons photo, collage kit", "stamp, date tag"],
+      [3, 4, "Majors' portrait on a dark sheet", "a dotted red route draws itself down the sheet and stops at each dated label", "slow push", "DECEMBER 2023 FOUND GUILTY PARTED WAYS", "footage Commons photo, collage kit route", "date tag, two labels, verdict source line"],
+      [4, 5, "Downey's cutout in front of the shrinking Majors photograph", "the cutout rises into the foreground while the Majors photograph shrinks away", "pull out", "JULY 2024 DOOM", "footage Commons photo, remove-background cutout, dive transition", "date tag"],
+      [5, 6, "Feige's portrait on torn paper", "a clipping slaps over the portrait and a red marker underlines two words", "slam in", "WELL UNDERWAY FEIGE VARIETY", "footage Commons photo, vox slap-in", "clipping, marker"],
+      [6, 7, "Downey's portrait in colour", "the camera pulls back from his face and the closing line lands", "pull out", "IT DIDN'T CREATE THE IDEA", "footage Commons photo full-frame", "red line"],
     ].map(([i, , obj, act, cam, txt, meth, tags]) => `| ${r1(Ts[i])}–${r1(Te[i])} | ${obj} | ${act} | ${cam} | ${txt} | ${meth} | ${tags} |`);
     const shotList = `Style: photojournalistic paper collage, real photographs on torn sheets over charcoal, black and white for the Kang years and natural colour for the Doom years\nPalette: ${P.charcoal}, ${P.paper}, ${P.red}, ${P.grey}\nCharacter: none, real photographs of public figures only\n\n| Time | Object in frame | Action | Camera | On-screen text | Method | Tags |\n|---|---|---|---|---|---|---|\n${rows.join("\n")}\n`;
     writeFileSync(join(rep, "shot-list.md"), shotList);
@@ -406,9 +400,18 @@ export default {
     const lintHf = hf(["lint"], 300000);
     writeFileSync(join(rep, "hyperframes-lint.log"), `${lintHf.stdout}\n${lintHf.stderr}\nstatus ${lintHf.status}\n`);
     log("hyperframes lint status", lintHf.status);
+    {
+      const snapT = [0.9, Ts[1] + 1.8, Ts[2] + 1.5, Ts[3] + 2.8, Ts[4] + 1.6, Ts[5] + 2.2, D - 0.3].map((x) => x.toFixed(2)).join(",");
+      const sn = hf(["snapshot", "--at", snapT], 600000);
+      writeFileSync(join(rep, "hyperframes-snapshot.log"), `${sn.stdout}
+${sn.stderr}
+status ${sn.status}
+`);
+      log("hyperframes snapshot status", sn.status);
+    }
     const raw = join(rep, "hyperframes-render.mp4");
     const t0 = Date.now();
-    const r = hf(["render", "--output", raw, "--fps", "30", "--quality", "high"], 55 * 60 * 1000);
+    const r = hf(["render", "--output", raw, "--fps", "24", "--quality", "high"], 55 * 60 * 1000);
     writeFileSync(join(rep, "hyperframes-render.log"), `${r.stdout}\n${r.stderr}\nstatus ${r.status}\n`);
     if (r.status !== 0 || !existsSync(raw)) throw new Error("hyperframes render failed (" + r.status + "): " + String((r.stderr || "") + (r.stdout || "")).slice(-1500));
     const renderS = Math.round((Date.now() - t0) / 1000);
