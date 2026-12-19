@@ -1,0 +1,115 @@
+{
+  "voice": "bm_george",
+  "bgm": "editorial_pulse",
+  "sentences": [
+    {
+      "shot": 0,
+      "text": "A player is in an offside position if they are nearer the opponents' goal line than both the ball and the second-last opponent.",
+      "claim": "in the opponents' half and nearer to the opponents' goal line than both the ball and the second-last opponent",
+      "source": "https://en.wikipedia.org/wiki/Offside_(association_football)"
+    },
+    {
+      "shot": 1,
+      "text": "Head, body or feet count. Hands and arms do not.",
+      "claim": "any part of their head, body or feet; the hands and arms of all players are not considered",
+      "source": "https://en.wikipedia.org/wiki/Offside_(association_football)"
+    },
+    {
+      "shot": 2,
+      "text": "Being in an offside position is not an offence in itself.",
+      "claim": "Being in an offside position is not an offence in itself",
+      "source": "https://en.wikipedia.org/wiki/Offside_(association_football)"
+    },
+    {
+      "shot": 3,
+      "text": "There is no offside offence if a player receives the ball directly from a goal kick, a corner kick, or a throw-in.",
+      "claim": "There is no offside offence if a player receives the ball directly from a goal kick, a corner kick, or a throw-in",
+      "source": "https://en.wikipedia.org/wiki/Offside_(association_football)"
+    },
+    {
+      "shot": 4,
+      "text": "Until nineteen twenty-five, the rule needed three opponents. That year, the two-player rule became part of the Laws of the Game.",
+      "claim": "three-player rule from 1866; the two-player rule was approved by the FA and at IFAB's meeting in June 1925 became part of the Laws of the Game",
+      "source": "https://en.wikipedia.org/wiki/Offside_(association_football)"
+    }
+  ],
+  "events": [
+    {
+      "t": 0.4,
+      "sfx": "pop",
+      "gain": 0.35
+    },
+    {
+      "t": 2.4,
+      "sfx": "marker",
+      "gain": 0.35
+    },
+    {
+      "t": 5.9,
+      "sfx": "marker",
+      "gain": 0.35
+    },
+    {
+      "t": 8.1,
+      "sfx": "whoosh",
+      "gain": 0.3
+    },
+    {
+      "t": 9.2,
+      "sfx": "marker",
+      "gain": 0.35
+    },
+    {
+      "t": 12.1,
+      "sfx": "whoosh",
+      "gain": 0.3
+    },
+    {
+      "t": 13.1,
+      "sfx": "pop",
+      "gain": 0.35
+    },
+    {
+      "t": 16.1,
+      "sfx": "whoosh",
+      "gain": 0.3
+    },
+    {
+      "t": 17.4,
+      "sfx": "pop",
+      "gain": 0.35
+    },
+    {
+      "t": 23.3,
+      "sfx": "stamp",
+      "gain": 0.4
+    },
+    {
+      "t": 25.1,
+      "sfx": "whoosh",
+      "gain": 0.3
+    },
+    {
+      "t": 29.3,
+      "sfx": "marker",
+      "gain": 0.35
+    }
+  ],
+  "events_source": "hand placed at shot starts and reveals; sound design only, no factual content",
+  "script_basis": "Wikipedia, Offside (association football), fetched 2026-12-19. Each sentence's claim is quoted or paraphrased from that text. Player positions on screen are invented.",
+  "engine": "kokoro",
+  "speed": 1.05,
+  "gap_s": 0.35,
+  "lead_s": 0.15,
+  "tail_s": 1.2,
+  "model": "/tmp/kk/kokoro-v1.0.onnx",
+  "voices": "/tmp/kk/voices-v1.0.bin",
+  "demo_duration_s": 34,
+  "shot_starts_demo": [
+    0,
+    8,
+    12,
+    16,
+    25
+  ]
+}

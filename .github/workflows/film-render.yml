@@ -15,9 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { style: cs-polymatter, film: court-and-spotlight/snipes-polymatter, channel: court-and-spotlight-polymatter }
-          - { style: cs-corkboard, film: court-and-spotlight/snipes-corkboard, channel: court-and-spotlight-corkboard }
-          - { style: hp-halftone, film: hidden-past/kaliningrad-halftone, channel: hidden-past-halftone }
+          - { style: rl-telestrator, film: rival-lines/offside-telestrator, channel: rival-lines-telestrator }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

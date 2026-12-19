@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rival Lines: Offside, telestrator</title>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from "three";
+import { ExplainerStage } from "/core/runtime/stage.js";
+import { TAU, clamp, lerp, smoothstep, createRng, noise2D, Easing, withAlpha } from "/core/runtime/motion.js";
+import { resolveScene } from "/core/runtime/cinema.js";
+
+// Colours come from config/film-palette.json["rival-lines-telestrator"], injected by platform/film/inject-palette.mjs.
+const PAL = /*PAL*/{"pitch":"#2BCE7D","pitchDeep":"#149C68","pitchMid":"#16AE6F","ink":"#101827","black":"#090A11","yellow":"#FFDA59","lime":"#F5FF40","red":"#ED3651","chalk":"#FFFEF2","board":"#0E3B33","navyBase":"#081D3A","navyTop":"#1C3865","navyRim":"#4C74A9","redBase":"#931334","redTop":"#DF2148","redRim":"#FF7666"}/*PAL*/;
+
+// Layout of this 9:16 film: headline strip and visuals sit between y 120 and 1300.
+// The burned caption band is about y 1340 to 1470. Source rule 1588, source text 1632, credit 1672.
+// Original diagram on invented positions. It is not a recorded match.
+const shots = [
+  { start: 0,  end: 8,  title: "OFFSIDE" },
+  { start: 8,  end: 12, title: "WHAT COUNTS" },
+  { start: 12, end: 16, title: "NOT AN OFFENCE" },
+  { start: 16, end: 25, title: "THROW IN" },
+  { start: 25, end: 34, title: "TWO NOT THREE" },
+];
+const DUR = 34;
+const st = new ExplainerStage({
+  id: "rl-telestrator", title: "Rival Lines: Offside", duration: DUR, fps: 30, bg: PAL.pitch,
+  chapters: shots, events: [],
+});
+st.meta.bgm = "minimal_pad";
+st.meta.narration = "Offside position, what counts, not an offence, throw-in, two not three";
+
+const c = st.ctx;
+const { ink, black, yellow, lime, red, chalk } = PAL;
+const sans = 'Arial, "Helvetica Neue", sans-serif', mono = '"JetBrains Mono", "Courier New", monospace';
+const LM = 72;
+const rect = (x, y, w, h, color) => { c.fillStyle = color; c.fillRect(x, y, w, h); };
+function paint(fill, stroke, width = 1, path) {
+  if (fill) { c.fillStyle = fill; path ? c.fill(path) : c.fill(); }
+  if (stroke) { c.lineWidth = width; c.strokeStyle = stroke; path ? c.stroke(path) : c.stroke(); }
+}
+function oval(x, y, rx, ry, fill, stroke, width) { c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, TAU); paint(fill, stroke, width); }
+function form(points, fill, stroke, width) {
+  c.beginPath();
+  for (const [x, y] of points) c.lineTo(x, y);
+  if (fill) c.closePath();
+  paint(fill, stroke, width);
+}
+const line = (points, color, width) => form(points, null, color, width);
+function gradient(x, y, X, Y, ...colors) {
+  const g = c.createLinearGradient(x, y, X, Y);
+  colors.forEach((v, i) => g.addColorStop(i / (colors.length - 1), v));
+  return g;
+}
+const appear = (t, t0, d = .45) => Easing.easeOutCubic(clamp((t - t0) / d));
+const step = (t, a, b) => smoothstep(a, b, t);
+const mix = (a, b, u) => a.map((v, k) => lerp(v, b[k], u));
+const curve = ([a, b, d], u) => mix(mix(a, b, u), mix(b, d, u), u);
+
+// Condensed printed type, same vector letterforms as the explainer-video sports-telestrator demo.
+const letters = {
+  A:[60,"M0 100L15 0H45L60 100H38L36 80H23L21 100ZM23 62H36L29 18Z"],
+  C:[56,"M55 38H34Q36 18 28 18Q21 18 22 51Q21 83 28 82Q35 82 34 59H56Q58 101 28 100Q0 100 0 51Q0 0 28 0Q56 0 55 38Z"],
+  D:[56,"M0 0H24Q56 0 56 48Q56 100 25 100H0ZM22 18V82Q35 84 34 49Q35 17 22 18Z"],
+  E:[48,"M0 0H47V19H22V39H44V58H22V81H48V100H0Z"],
+  F:[47,"M0 0H47V20H22V41H42V61H22V100H0Z"],
+  H:[55,"M0 0H22V38H33V0H55V100H33V58H22V100H0Z"],
+  I:[22,"M0 0H22V100H0Z"],
+  N:[57,"M0 100V0H21L38 52L36 0H57V100H36L19 46L21 100Z"],
+  O:[58,"M29 0C50 0 58 16 58 50S50 100 29 100S0 85 0 50S9 0 29 0ZM29 17C16 17 17 83 29 83S42 17 29 17Z"],
+  R:[57,"M0 0H26Q54 0 54 30Q54 49 43 56L57 100H33L23 63H22V100H0ZM22 17V46Q33 46 33 31Q33 16 22 17Z"],
+  S:[54,"M53 30H32Q33 16 26 17Q21 17 21 24C21 39 54 45 54 70Q54 100 27 100Q-1 100 0 66H21Q20 83 27 83Q33 83 32 74C32 60 0 53 0 28Q0 0 27 0Q54 0 53 30Z"],
+  T:[54,"M0 0H54V21H38V100H16V21H0Z"],
+  U:[56,"M0 0H22V73Q22 82 28 82Q34 82 34 73V0H56V72Q56 100 28 100Q0 100 0 72Z"],
+  W:[79,"M0 0H20L25 61L32 0H48L54 61L59 0H79L67 100H44L39 53L34 100H12Z"],
+};
+const press = new Map();
+function printBlock(text) {
+  if (press.has(text)) return press.get(text);
+  const rng = createRng(text);
+  const canvas = document.createElement("canvas");
+  const w = [...text].reduce((n, k) => n + (k === " " ? 26 : letters[k][0] + 5), 0);
+  canvas.width = 2 * w; canvas.height = 208;
+  const g = canvas.getContext("2d");
+  g.scale(2, 2); g.translate(2, 2);
+  g.fillStyle = "#090A15";
+  for (const k of text) {
+    if (k === " ") { g.translate(26, 0); continue; }
+    const [advance, d] = letters[k];
+    g.save(); g.translate(0, rng() * 2 - 1); g.rotate((rng() - .5) * .026);
+    g.fill(new Path2D(d), "evenodd");
+    g.restore(); g.translate(advance + 5, 0);
+  }
+  g.setTransform(2, 0, 0, 2, 0, 0);
+  g.globalCompositeOperation = "destination-out";
+  for (let i = 0; i < w * 1.7; i++) {
+    const x = rng() * w, y = rng() * 104, size = .26 + Math.pow(rng(), 11) * 2.8;
+    g.globalAlpha = .18 + rng() * .6;
+    g.beginPath(); g.ellipse(x, y, size, size * (.14 + rng() * .62), rng() * TAU, 0, TAU); g.fill();
+    if (i % 49 === 0) {
+      const a = TAU * rng(), r = 6 + rng() * 14;
+      g.globalAlpha = .36 + .5 * rng(); g.lineWidth = 1.5 + rng() * 2;
+      g.beginPath(); g.arc(x, y, r, a, a + 1.1 + rng() * 3.8); g.stroke();
+    }
+    if (i % 31 === 0) {
+      const edge = rng() < .5 ? 1 : 103, sign = edge === 1 ? 1 : -1;
+      g.beginPath(); g.moveTo(x - 4, edge); g.lineTo(x + 2, edge + sign * (2 + rng() * 5));
+      g.lineTo(x + 6, edge); g.fill();
+    }
+  }
+  press.set(text, canvas);
+  return canvas;
+}
+function headline(text, cx, cy, height, maxWidth) {
+  const block = printBlock(text);
+  const width = Math.min(maxWidth, height * block.width / block.height);
+  const x = cx - width / 2, y = cy - height / 2;
+  c.drawImage(block, x, y, width, height);
+  st.frameTexts.push({ text, role: "headline", x0: x, y0: y, x1: x + width, y1: y + height, alpha: 1 });
+  return width;
+}
+// k = 0: the opening strip across the middle of the pitch. k = 1: the headline strip at the top.
+function banner(title, k, pop = 1) {
+  const { safe, W, H } = st;
+  const e = Easing.easeOutCubic(clamp(k));
+  const hBig = 190, hTop = 104 * pop;
+  const h = lerp(hBig, hTop, e);
+  const yTop = safe.top + 12 + 52, yBig = H * .40;
+  const cy = lerp(yBig, yTop, e);
+  const block = printBlock(title);
+  const w = Math.min(h * block.width / block.height, safe.w - 28);
+  rect(0, cy - h / 2 - 32, W, h + 70, black);
+  rect(0, cy - h / 2 - 25, W, h + 50, yellow);
+  headline(title, W / 2, cy, h, w);
+}
+
+// World axes in metres: +X attacks (up the screen), +Y is height, +Z runs to screen right.
+const camera = new THREE.PerspectiveCamera(30, 16 / 9, .1, 500);
+const vertex = new THREE.Vector3();
+function project(x, z, h = 0) {
+  vertex.set(x, h, z).project(camera);
+  return [(1 + vertex.x) * st.W / 2, (1 - vertex.y) * st.H / 2];
+}
+function rig(x, z, span, elevation, yaw, centerY) {
+  const a = elevation * TAU / 360, b = yaw * TAU / 360;
+  const d = span / (2 * Math.tan(camera.fov * TAU / 720));
+  camera.aspect = st.W / st.H;
+  camera.position.set(x - d * Math.cos(a) * Math.sin(b), d * Math.sin(a), z + d * Math.cos(a) * Math.cos(b));
+  camera.lookAt(x, 0, z);
+  camera.updateMatrixWorld();
+  camera.updateProjectionMatrix();
+  camera.projectionMatrix.elements[9] = centerY * 2 - 1;
+}
+function frameShot(i, p) {
+  if (i === 3) { rig(40, 25 - .8 * p, 50, 66, 90, .47); return; }
+  rig(38.5 + .6 * p, .5, 56 - 1.5 * p, 68, 90, .47);
+}
+const plane = points => points.map(([x, z, h]) => project(x, z, h));
+function arc(x, z, r, start = 0, end = TAU, n = 72, h = 0) {
+  return Array.from({ length: n + 1 }, (_, i) => {
+    const a = lerp(start, end, i / n);
+    return project(x + r * Math.cos(a), z + r * Math.sin(a), h);
+  });
+}
+function scaleAt(x, z, h) {
+  return camera.projectionMatrix.elements[5] * st.H / (-2 * vertex.set(x, h, z).applyMatrix4(camera.matrixWorldInverse).z);
+}
+
+function turf() {
+  const { W, H } = st;
+  rect(0, 0, W, H, gradient(0, 0, W, H, PAL.pitchDeep, PAL.pitch, PAL.pitchMid));
+  for (let k = -6; k < 11; k += 2) {
+    const x = k * 5.25;
+    form(plane([[x, -55], [x + 5.25, -55], [x + 5.25, 55], [x, 55]]), "#005A4025");
+    form(plane([[x, -55], [x + .21, -55], [x + .21, 55], [x, 55]]), "#034C3110");
+  }
+  for (const s of [-1, 1]) {
+    form(plane([[-48, s * 34], [52.5, s * 34], [52.5, s * 65], [-48, s * 65]]), "#06493A4A");
+    form(plane([[-48, s * 35.5], [54, s * 35.5], [54, s * 35.8], [-48, s * 35.8]]), "#9DE99B38");
+  }
+  form(plane([[52.5, -65], [87, -65], [87, 65], [52.5, 65]]), "#053D354F");
+  const w = 5;
+  const field = points => { const stroke = plane(points); line(stroke, "#0762394A", w + 2.6); line(stroke, "#FFFFF1E6", w); };
+  field([[-40, -34], [52.5, -34], [52.5, 34], [-40, 34]]);
+  field([[52.5, -20.16], [36, -20.16], [36, 20.16], [52.5, 20.16]]);
+  field([[52.5, -9.16], [47, -9.16], [47, 9.16], [52.5, 9.16]]);
+  const bend = Math.acos(-5.5 / 9.15);
+  line(arc(41.5, 0, 9.15, bend, TAU - bend), "#FFFFF1DC", w);
+  form(arc(41.5, 0, .29), chalk);
+  for (const s of [-1, 1]) {
+    line(arc(52.5, 34 * s, 1, Math.PI, Math.PI + s * Math.PI / 2), "#FFFFF1DC", w);
+    const pole = plane([[52.5, 34 * s], [52.5, 34 * s, 1.72]]);
+    line(pole, ink, 5.2); line(pole, chalk, 3);
+    form([pole[1], project(53.5, 34 * s + .06, 1.48), project(52.5, 34 * s, 1.15)], yellow, ink, 1.6);
+  }
+  const shade = c.createRadialGradient(W * .53, H * .5, 130, W * .53, H * .5, 1240);
+  shade.addColorStop(0, "#FFF9BA04"); shade.addColorStop(.62, "#01342818"); shade.addColorStop(1, "#002B2A67");
+  rect(0, 0, W, H, shade);
+}
+function goal() {
+  const post = 5, mesh = 1.3, rows = 6, cols = 18;
+  const knot = (z, y, f = 1) => project(52.5 + f * (2.6 - .42 * y), z, y);
+  const grid = Array.from({ length: rows + 1 }, (_, r) =>
+    Array.from({ length: cols + 1 }, (_, k) => knot(lerp(-3.66, 3.66, k / cols), 2.44 * r / rows)));
+  const frame = [knot(-3.66, 0, 0), knot(-3.66, 2.44, 0), knot(3.66, 2.44, 0), knot(3.66, 0, 0)];
+  form(plane([[52.5, -3.66], [55.1, -3.66], [56.78, -2.54], [56.78, 4.78], [54.91, 4.78], [52.5, 3.66]]), "#002D325F");
+  form([grid[0][0], grid[rows][0], grid[rows][cols], grid[0][cols]], "#062E3B70");
+  for (let k = 0; k <= cols; k++) line([...grid.map(row => row[k]), knot(lerp(-3.66, 3.66, k / cols), 2.44, 0)], "#EAFFF5B3", mesh);
+  for (let r = 0; r <= rows; r++) line([knot(-3.66, 2.44 * r / rows, 0), ...grid[r], knot(3.66, 2.44 * r / rows, 0)], "#F6FFF2BA", mesh);
+  line(frame, ink, post * 1.5); line(frame, "#A9CBC3", post);
+  line(frame.map(([x, y]) => [x - post * .1, y - post * .12]), chalk, post * .74);
+}
+
+// Formations. Invented positions, chosen to show the rule.
+const FORM = {
+  main: { 1: [51.8, 0], 2: [39.6, -10.5], 3: [39.2, -3.4], 4: [41, 4], 5: [40.2, 11.5],
+          6: [31, -2], 7: [37.4, 8], 8: [35, -10.5], 9: [43.4, -6.2], 10: [32.2, 6.5] },
+  throwIn: { 1: [51.8, 3], 2: [39.6, 9], 3: [39.2, 28], 4: [41, 20], 5: [40.2, 14.5],
+             6: [31, 2], 7: [34.5, 27], 8: [36, 21.5], 9: [45.4, 23.5], 10: [37, 33.9] },
+  era: { 1: [51.8, 0], 2: [40, -6], 3: [38.6, -12.5], 4: [44.6, 3.5], 5: [38.8, 10.5],
+         6: [31, -2], 7: [36, 9], 8: [34.5, -11.5], 9: [42.3, -2.5], 10: [32, 6.5] },
+};
+const BALL0 = [33.3, -2, .52];
+const PASS = [BALL0, [33.5, 2.2, 1.6], [33.8, 6.5, .52]];
+const THROW = [[37, 33.2, 1.9], [41.5, 28, 5], [47.4, 23.5, .52]];
+function ballAt(i, t) {
+  if (i === 2) return curve(PASS, clamp((t - 13.0) / 1.5));
+  if (i === 3) return t < 17.4 ? THROW[0] : curve(THROW, Easing.easeInOutQuad(clamp((t - 17.4) / 1.7)));
+  return BALL0;
+}
+const formOf = i => i === 3 ? FORM.throwIn : i === 4 ? FORM.era : FORM.main;
+
+function shadow(x, z, r, h) {
+  const [u, v] = project(x, z);
+  const [dx, dy] = project(x + .73 * h, z + .36 * h);
+  const g = c.createRadialGradient(dx, dy, 0, dx, dy, r * 1.45);
+  g.addColorStop(0, "#00231CAA"); g.addColorStop(1, "#00312700");
+  oval(dx, dy, r * 1.45, r * 1.45, g);
+  oval(lerp(u, dx, .72), lerp(v, dy, .72), r * 1.04, r * .78, "#062D304D");
+  oval(u, v + r * .09, r * .93, r * .65, "#082C2D48");
+}
+const puckRadius = (x, z) => scaleAt(x, z, .84) * 1.56;
+function puck(n, pt, scale, focus) {
+  const [x, z] = pt, [u, v] = project(x, z, .84);
+  const r = puckRadius(x, z) * scale;
+  if (r < 1) return;
+  const team = +n >= 6;
+  const base = team ? PAL.navyBase : PAL.redBase, top = team ? PAL.navyTop : PAL.redTop, rim = team ? PAL.navyRim : PAL.redRim;
+  const low = v + r * .17;
+  const bevel = (start, end, width, color, rx, ry, cy = v) => {
+    c.beginPath(); c.ellipse(u, cy, r * rx, r * ry, 0, start, end);
+    paint(null, color, r * width);
+  };
+  oval(u, low, r, r * .95, gradient(u - r, v, u + r, v, base, top, base, black), black, r * .081);
+  bevel(1.35, 2.57, .034, "#FFFFFF45", .945, .9, low);
+  oval(u, v, r, r * .96, gradient(u - r * .45, v - r, u + r * .4, v + r, chalk, chalk, "#C7DFD6"), black, r * .067);
+  oval(u, v, r * .879, r * .837, gradient(u - r * .48, v - r, u + r * .4, v + r, rim, top, base));
+  bevel(.22, 2.2, .044, "#000B2655", .852, .811);
+  bevel(3.55, 4.76, .046, "#FFFFFF63", .805, .76);
+  if (focus > 0) bevel(2.1, 5.64, .077, withAlpha(team ? lime : "#FF8975", focus), .962, .92);
+  st.drawText(n, u, v + r * .038, { family: "Arial, sans-serif", size: r * (n === "10" ? 1 : 1.12), weight: 900,
+    align: "center", baseline: "middle", color: chalk, role: "jersey", strokeColor: base, strokeWidth: r * .044 });
+}
+function football(pos, t, flying, prior) {
+  const [x, z, h] = pos, [u, v] = project(x, z, h);
+  const r = .52 * scaleAt(x, z, h);
+  shadow(x, z, r, h);
+  if (flying) {
+    const tail = Array.from({ length: 12 }, (_, k) => project(...prior(t - .22 * (1 - k / 11))));
+    line(tail, gradient(...tail[0], u, v, "#F5FF4000", lime), r * .92);
+  }
+  c.save(); c.translate(u, v); c.rotate(flying ? t * 7 : 0);
+  oval(0, 0, r, r, chalk, black, r * .12);
+  c.clip();
+  for (let j = -1; j < 5; j++) {
+    const a = j * TAU / 5, d = j === -1 ? 0 : r * .98;
+    const X = d * Math.cos(a), Y = d * Math.sin(a);
+    if (j >= 0) line([[0, 0], [X, Y]], ink, r * .055);
+    form(Array.from({ length: 5 }, (_, q) => [X + r * .4 * Math.cos(q * TAU / 5 + a), Y + r * .4 * Math.sin(q * TAU / 5 + a)]), ink);
+  }
+  c.restore();
+  const g = c.createRadialGradient(u - r * .4, v - r * .48, 0, u, v, r);
+  g.addColorStop(0, "#FFFFFF70"); g.addColorStop(.55, "#FFFFFF00"); g.addColorStop(.92, "#00122580"); g.addColorStop(1, "#142C3B44");
+  oval(u, v, r, r, g);
+}
+function ring(pt, r, progress, color = lime) {
+  if (progress <= 0) return;
+  const pts = arc(...pt, r, -.82, -.82 + progress * TAU * 1.026, 72, .46);
+  line(pts, "#102A2CC9", 12); line(pts, color, 7.5);
+}
+function arrow(route, progress, color, dashed = false) {
+  if (progress <= .02) return;
+  const pts = Array.from({ length: 41 }, (_, i) => {
+    const [x, y] = project(...curve(route, i / 40 * progress));
+    return [x + 1.35 * noise2D(i * .19, 7), y + 1.35 * noise2D(i * .19, 3)];
+  });
+  c.save();
+  if (dashed) c.setLineDash([21, 16]);
+  line(pts, "#0C2526C2", 18); line(pts, color, 10.5);
+  c.restore();
+  const [x, y] = pts.at(-1), [a, b] = pts.at(-4);
+  c.save(); c.translate(x, y); c.rotate(Math.atan2(y - b, x - a));
+  c.scale(clamp(Math.hypot(x - pts[0][0], y - pts[0][1]) / 48), 1);
+  form([[9, 0], [-27, -18], [-20, 0], [-27, 18]], color, "#112128", 3);
+  c.restore();
+}
+function pool(pt, intensity, color) {
+  if (intensity <= 0) return;
+  const [x, y] = project(...pt), r = scaleAt(...pt, 0) * 2.46;
+  const g = c.createRadialGradient(x, y, 0, x, y, r * 1.6);
+  g.addColorStop(0, withAlpha(color, intensity * .52)); g.addColorStop(.62, withAlpha(color, intensity * .29)); g.addColorStop(1, withAlpha(color, 0));
+  oval(x, y, r * 1.6, r * 1.6, g);
+}
+// A dashed pen line across the pitch at world x, drawn from the left touchline side as it progresses.
+function sweep(x, progress, color, z0 = -17, z1 = 17) {
+  if (progress <= .02) return;
+  const pts = plane([[x, z0], [x, lerp(z0, z1, progress)]]);
+  c.save(); c.setLineDash([30, 20]);
+  line(pts, "#0C2526C2", 17); line(pts, color, 10);
+  c.restore();
+}
+function zone(x, a, color = lime, x1 = 52.5, z0 = -17, z1 = 17) {
+  if (a <= 0) return;
+  const lane = plane([[x, z0], [x, z1], [x1, z1], [x1, z0]]);
+  form(lane, withAlpha(color, .2 * a));
+}
+// Label tag in screen space. Anchored by its centre, kept inside the frame.
+function tag(text, u, v, o = {}) {
+  const { size = 34, fill = yellow, color = ink, alpha = 1, border = black } = o;
+  if (alpha <= 0) return [u, u];
+  c.save(); c.globalAlpha *= clamp(alpha);
+  c.font = `900 ${size}px ${sans}`;
+  const w = c.measureText(text).width + size * .9, h = size * 1.55;
+  const cx = clamp(u, w / 2 + 24, st.W - w / 2 - 24);
+  c.beginPath(); c.roundRect(cx - w / 2, v - h / 2, w, h, h * .22);
+  paint(fill, border, 5);
+  st.drawText(text, cx, v + size * .04, { family: sans, size, weight: 900, color, align: "center", baseline: "middle", role: "label", letterSpacing: .6 });
+  c.restore();
+  return [cx - w / 2, cx + w / 2];
+}
+function tick(x, y, s, color, a = 1) {
+  if (a <= 0) return;
+  c.save(); c.globalAlpha *= clamp(a);
+  const pts = [[x - s * .5, y], [x - s * .12, y + s * .42], [x + s * .55, y - s * .45]];
+  line(pts, ink, s * .3); line(pts, color, s * .18);
+  c.restore();
+}
+function cross(x, y, s, color, a = 1) {
+  if (a <= 0) return;
+  c.save(); c.globalAlpha *= clamp(a);
+  for (const pts of [[[x - s * .45, y - s * .45], [x + s * .45, y + s * .45]], [[x + s * .45, y - s * .45], [x - s * .45, y + s * .45]]]) { line(pts, ink, s * .3); line(pts, color, s * .18); }
+  c.restore();
+}
+function badge(n, pt, a) {
+  if (a <= 0) return;
+  const [x, z] = pt, [u, v] = project(x, z, .84), r = puckRadius(x, z);
+  const bx = u + r * .95, by = v - r * 1.05;
+  c.save(); c.globalAlpha *= clamp(a);
+  oval(bx, by, 27, 27, yellow, black, 5);
+  st.drawText(String(n), bx, by + 1, { family: sans, size: 34, weight: 900, color: ink, align: "center", baseline: "middle", role: "label" });
+  c.restore();
+}
+
+// Scene logic. Second-last opponent is defender 4 (x 41) in the main formation.
+const LINE_X = 41, BALL_X = BALL0[0];
+function underScene(i, t, P) {
+  if (i === 0) {
+    sweep(BALL_X, step(t, 4.7, 5.5), "#FFFEF2");
+    sweep(LINE_X, step(t, 5.9, 6.7), red);
+    zone(LINE_X, step(t, 6.9, 7.6));
+    ring(P[9], 2.4, step(t, 2.4, 3.1));
+    ring(BALL0, .9, step(t, 4.6, 5.0), chalk);
+    ring(P[4], 2.4, step(t, 5.8, 6.3), red);
+    pool(P[9], step(t, 7.0, 7.8) * .8, lime);
+  }
+  if (i === 2) {
+    sweep(LINE_X, 1, red);
+    zone(LINE_X, 1);
+    ring(P[9], 2.4, step(t, 12.2, 12.8));
+    arrow(PASS, step(t, 13.0, 14.1), lime);
+  }
+  if (i === 3) {
+    sweep(LINE_X, 1, red, 8, 36);
+    zone(LINE_X, 1, lime, 52.5, 8, 36);
+    ring(P[9], 2.4, step(t, 16.6, 17.2));
+    arrow(THROW, step(t, 17.2, 18.5), lime, true);
+  }
+  if (i === 4) {
+    const slide = Easing.easeInOutQuad(clamp((t - 29.3) / .9));
+    const lx = lerp(P[2][0], P[4][0], slide);
+    sweep(lx, 1, red);
+    zone(lx, 1);
+    ring(P[2], 2.4, step(t, 26.4, 27.0) * (1 - slide), red);
+    ring(P[4], 2.4, step(t, 29.3, 29.8), red);
+    pool(P[9], .8, slide > .95 ? lime : red);
+  }
+}
+function overScene(i, t, P) {
+  const pt = n => { const [x, z] = P[n]; const [u, v] = project(x, z, .84); return [u, v, puckRadius(x, z)]; };
+  if (i === 0) {
+    const [u9, v9, r9] = pt(9), [u4, v4, r4] = pt(4), [u1, v1, r1] = pt(1);
+    tag("PLAYER", u9, v9 + r9 * 1.9, { fill: lime, alpha: step(t, 2.4, 2.9) * (1 - step(t, 4.0, 4.4)) });
+    const [bu, bv] = project(BALL0[0], BALL0[1], .5);
+    tag("BALL", bu + 120, bv - 6, { size: 32, fill: chalk, alpha: step(t, 4.6, 5.0) });
+    tag("2ND LAST", u4 + r4 * 1.2 + 110, v4, { size: 32, fill: red, color: chalk, alpha: step(t, 6.0, 6.5) });
+    tag("LAST", u1 + r1 * 1.2 + 62, v1, { size: 30, fill: chalk, alpha: step(t, 6.2, 6.7) });
+    tag("OFFSIDE POSITION", u9, v9 - r9 * 2.1, { fill: lime, alpha: step(t, 7.0, 7.5) });
+  }
+  if (i === 2) {
+    const [u9, v9, r9] = pt(9);
+    tag("IN POSITION", u9, v9 - r9 * 2.1, { fill: lime, alpha: step(t, 12.3, 12.8) });
+    const a = step(t, 14.3, 14.7);
+    if (a > 0) {
+      const y = 1215 - 16 * (1 - a);
+      tag("NOT AN OFFENCE", st.W / 2, y, { size: 52, fill: yellow, alpha: a });
+    }
+  }
+  if (i === 3) {
+    const [u9, v9, r9] = pt(9);
+    tag("OFFSIDE POSITION", u9 - 20, v9 - r9 * 2.1, { fill: lime, alpha: step(t, 16.7, 17.2) });
+    const [u10, v10] = pt(10);
+    tag("THROW-IN", u10 - 150, v10 + 6, { size: 30, fill: chalk, alpha: step(t, 16.5, 17.0) });
+    const row = 1225, gap = 18;
+    const items = [["GOAL KICK", 20.4], ["CORNER KICK", 21.7], ["THROW-IN", 22.9]];
+    c.font = `900 34px ${sans}`;
+    const widths = items.map(([s]) => c.measureText(s).width + 34 * .9);
+    const total = widths.reduce((a, b) => a + b, 0) + gap * 2;
+    let x = (st.W - total) / 2;
+    items.forEach(([s, at], k) => {
+      const a = step(t, at, at + .35), hot = k === 2 && t > 23.3;
+      tag(s, x + widths[k] / 2, row - 14 * (1 - a), { size: 34, fill: hot ? lime : chalk, alpha: a });
+      x += widths[k] + gap;
+    });
+    const ok = step(t, 23.3, 23.8);
+    if (ok > 0) {
+      const [, hi] = tag("NO OFFENCE", st.W / 2, 1140, { size: 46, fill: yellow, alpha: ok });
+      tick(hi + 44, 1138, 46, lime, ok);
+    }
+  }
+  if (i === 4) {
+    const slide = Easing.easeInOutQuad(clamp((t - 29.3) / .9));
+    const [u9, v9, r9] = pt(9);
+    const offside = slide < .95;
+    tag(offside ? "OFFSIDE" : "ONSIDE", u9, v9 + r9 * 1.9, { fill: offside ? red : lime, color: offside ? chalk : ink, alpha: step(t, 27.0, 27.5) });
+    badge(1, P[1], step(t, 26.6, 26.9)); badge(2, P[4], step(t, 26.9, 27.2));
+    badge(3, P[2], step(t, 27.2, 27.5) * (1 - slide));
+    const a1 = step(t, 25.3, 25.7) * (1 - step(t, 29.0, 29.3));
+    const a2 = step(t, 29.6, 30.0);
+    tag("BEFORE 1925  /  3 OPPONENTS", st.W / 2, 1215, { size: 38, fill: yellow, alpha: a1 });
+    tag("SINCE 1925  /  2 OPPONENTS", st.W / 2, 1215, { size: 38, fill: lime, alpha: a2 });
+  }
+}
+
+// Figures for the "what counts" diagrams, drawn in side view facing the goal on the right.
+function figure(cx, by, h, armOut, hl) {
+  const P = (dx, dy) => [cx + dx * h, by - dy * h];
+  const hip = P(0, .5), neck = P(.06, .8), head = P(.09, .89), sh = P(.05, .76);
+  const kneeF = P(.1, .26), footF = P(.17, .02), toeF = P(.27, .02);
+  const kneeB = P(-.07, .27), footB = P(-.14, .03), toeB = P(-.05, .02);
+  const arm = armOut ? [sh, P(.28, .73), P(.5, .74)] : [sh, P(.0, .6), P(-.07, .47)];
+  const halo = (pts, w, a, col = lime) => { if (a > 0) line(pts, withAlpha(col, a), w + 20); };
+  halo([footB, toeB], .075 * h, hl.feet); halo([footF, toeF], .075 * h, hl.feet);
+  halo([hip, neck], .17 * h, hl.body);
+  halo(arm.slice(1), .06 * h, hl.arm, red);
+  const limb = (pts, w, fill) => { line(pts, ink, w + 7); line(pts, fill, w); };
+  limb([hip, kneeB, footB, toeB], .075 * h, PAL.navyBase);
+  if (!armOut) limb(arm, .06 * h, PAL.navyRim);
+  limb([hip, kneeF, footF, toeF], .075 * h, PAL.navyBase);
+  limb([hip, neck], .17 * h, PAL.navyTop);
+  if (armOut) limb(arm, .06 * h, PAL.navyRim);
+  if (hl.head > 0) oval(head[0], head[1], .075 * h + 11, .075 * h + 11, withAlpha(lime, hl.head));
+  oval(head[0], head[1], .075 * h, .075 * h, chalk, ink, 6);
+  return { head, torso: P(.03, .65), foot: toeF, hand: arm[2] };
+}
+function board(t) {
+  const { W } = st, L = LM, R = W - LM, LX = 470;
+  const slide = t0 => 1 - appear(t, t0, .5);
+  const panels = [[350, 780, 8.1, "COUNTS", lime], [830, 1260, 10.2, "DOES NOT COUNT", red]];
+  for (const [y0, y1, t0, head, hc] of panels) {
+    const a = appear(t, t0, .5);
+    if (a <= 0) continue;
+    c.save(); c.globalAlpha *= a; c.translate(0, 36 * slide(t0));
+    c.beginPath(); c.roundRect(L, y0, R - L, y1 - y0, 28);
+    paint(withAlpha(PAL.board, .96), black, 6);
+    st.drawText(head, L + 34, y0 + 58, { family: sans, size: 44, weight: 900, color: hc, role: "label", letterSpacing: 1 });
+    const by = y1 - 46;
+    line([[L + 24, by + 10], [R - 24, by + 10]], "#FFFEF288", 5);
+    c.save(); c.setLineDash([22, 14]); line([[LX, y0 + 110], [LX, y1 - 20]], red, 9); c.restore();
+    tag("OFFSIDE LINE", LX, y0 + 94, { size: 28, fill: red, color: chalk, alpha: 1 });
+    c.restore();
+  }
+  const a1 = appear(t, 8.1, .5);
+  if (a1 > 0) {
+    const hl = { head: step(t, 8.6, 9.0), body: step(t, 9.1, 9.5), feet: step(t, 9.6, 10.0), arm: 0 };
+    c.save(); c.globalAlpha *= a1; c.translate(0, 36 * (1 - a1));
+    const f = figure(LX + 110, 780 - 46, 300, false, hl);
+    const row = (name, p, at) => {
+      const a = step(t, at, at + .3);
+      if (a <= 0) return;
+      c.save(); c.globalAlpha *= a;
+      line([[p[0] + 40, p[1]], [820, p[1]]], withAlpha(chalk, .7), 4);
+      tag(name, 880, p[1], { size: 36, fill: lime });
+      tick(985, p[1], 34, lime);
+      c.restore();
+    };
+    row("HEAD", f.head, 8.6); row("BODY", f.torso, 9.1); row("FEET", f.foot, 9.6);
+    c.restore();
+  }
+  const a2 = appear(t, 10.2, .5);
+  if (a2 > 0) {
+    const hl = { head: 0, body: 0, feet: 0, arm: step(t, 10.9, 11.3) };
+    c.save(); c.globalAlpha *= a2; c.translate(0, 36 * (1 - a2));
+    const f = figure(LX - 125, 1260 - 46, 300, true, hl);
+    const a = step(t, 10.9, 11.3);
+    if (a > 0) {
+      c.save(); c.globalAlpha *= a;
+      line([[f.hand[0] + 30, f.hand[1]], [820, f.hand[1]]], withAlpha(chalk, .7), 4);
+      tag("ARM", 880, f.hand[1], { size: 36, fill: red, color: chalk });
+      cross(985, f.hand[1], 34, red);
+      c.restore();
+    }
+    c.restore();
+  }
+}
+
+const SRC = "Source: Wikipedia, Offside (association football)";
+const CREDITS = [
+  "Original diagram on invented positions. Not a real match.",
+  "Original diagram. Body shapes are schematic, not a real player.",
+  "Original diagram on invented positions. Not a real match.",
+  "Original diagram on invented positions. Not a real match.",
+  "Original diagram. The 1925 positions are illustrative, not a recorded match.",
+];
+const NOTES = ["", ": the offside position", ": not an offence in itself", ": goal kick, corner kick, throw-in", ": three opponents to two, 1925"];
+function footer(i, t) {
+  const { W, H } = st;
+  const veil = c.createLinearGradient(0, 1300, 0, H);
+  veil.addColorStop(0, "rgba(6,22,20,0)"); veil.addColorStop(.28, "rgba(6,22,20,.62)"); veil.addColorStop(1, "rgba(6,22,20,.94)");
+  rect(0, 1300, W, H - 1300, veil);
+  c.save(); c.globalAlpha *= .45; rect(LM, 1588, W - 2 * LM, 2, chalk); c.restore();
+  st.drawText(SRC + NOTES[i], LM, 1632, { size: 24, family: mono, weight: 600, color: chalk, maxWidth: W - 2 * LM, role: "source" });
+  st.drawText(CREDITS[i], LM, 1672, { size: 20, family: mono, weight: 400, color: "#B9D6CC", maxWidth: W - 2 * LM, role: "source" });
+  const { start, end } = shots[i];
+  rect(0, 0, W * clamp((t - start) / (end - start), 0, 1), 8, chalk);
+}
+
+const grain = document.createElement("canvas");
+grain.width = grain.height = 256;
+const g2 = grain.getContext("2d"), grng = createRng(211);
+const dots = g2.createImageData(256, 256);
+for (let k = 0; k < dots.data.length; k += 4) { dots.data[k] = dots.data[k + 1] = dots.data[k + 2] = grng() < .5 ? 255 : 0; dots.data[k + 3] = grng() * 7.5; }
+g2.putImageData(dots, 0, 0);
+const stock = c.createPattern(grain, "repeat");
+
+st.start(t => {
+  const { index: i, scene, progress } = resolveScene(t, shots);
+  c.save(); c.lineJoin = "round"; c.lineCap = "round";
+  frameShot(i, progress);
+  turf();
+  if (i !== 3) goal();
+  if (i === 1) {
+    rect(0, 0, st.W, st.H, "#001F26D8");
+    board(t);
+  } else {
+    const F = formOf(i), P = {};
+    for (const n of Object.keys(F)) P[n] = F[n];
+    underScene(i, t, P);
+    const order = Object.keys(P).sort((a, b) => project(...P[a])[1] - project(...P[b])[1]);
+    for (const n of order) { const [x, z] = P[n]; shadow(x, z, puckRadius(x, z), 1.7); }
+    for (const n of order) puck(n, P[n], i === 0 ? appear(t, .25 + .07 * (+n), .4) : 1, 0);
+    const ball = ballAt(i, t);
+    const flying = (i === 2 && t > 13 && t < 14.5) || (i === 3 && t > 17.4 && t < 19.1);
+    football(ball, t, flying, tt => ballAt(i, tt));
+    overScene(i, t, P);
+  }
+  if (i === 0) banner(scene.title, step(t, 1.9, 2.7));
+  else banner(scene.title, 1, 1 - .09 * (1 - Easing.easeOutCubic(progress * 14)));
+  footer(i, t);
+  rect(0, 0, st.W, st.H, stock);
+  c.restore();
+});
+</script>
+</body>
+</html>
