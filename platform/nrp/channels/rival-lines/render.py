@@ -142,7 +142,7 @@ def px(x, y):
     h, v = M(x, y); X, Yb = ax.transData.transform((h, v)); return X, H - Yb
 
 
-def txt(x, y, s, size, color=None, weight="bold", family=SANS, ha="center", va="center", alpha=1.0, z=5, stroke=False, rot=0):
+def txt(x, y, s, size, color=None, weight="bold", family=SANS, ha="center", va="center", alpha=1.0, z=12, stroke=False, rot=0):
     t = ov.text(x, y, s, fontsize=size * 0.72, color=color or C["text"], fontweight=weight, family=family, ha=ha, va=va, alpha=alpha, zorder=z, rotation=rot)
     if stroke: t.set_path_effects(OUTLINE)
     return keep(t)
@@ -206,7 +206,7 @@ frame_note = {}
 
 enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", "-r", str(FPS), a.out], stdin=subprocess.PIPE)
 
-cap_lines = [(s["start"] if i else 0.15, (T["sentences"][i + 1]["start"] - 0.05) if i + 1 < len(T["sentences"]) else D, s["text"]) for i, s in enumerate(T["sentences"])]
+cap_lines = [(s["start"] if i else 0.15, T["sentences"][i + 1]["start"] if i + 1 < len(T["sentences"]) else D, s["text"]) for i, s in enumerate(T["sentences"])]
 t_twelve = word_at("hook", r"twelve", 0.1); t_caught = word_at("hook", r"caught", 2.0)
 t_dummy = word_at("finish", r"lukaku")
 GOAL_FLASH = video_t(shot_end)
@@ -263,13 +263,13 @@ for f in range(N):
     # the dummy the event data does not hold, shown as a labelled note and nothing else
     if vt >= t_dummy:
         mx, my = lerp(K["meunier_pass"]["from"], K["meunier_pass"]["to"], 0.5)
-        X, Y = px(mx, my)
+        X, Y = px(mx, my); XL = cl(X, 300, 780)
         if 40 < X < 1040 and 300 < Y < 1630:
             a1 = ease((vt - t_dummy) / 0.3)
             keep(ov.add_patch(Circle((X, Y), 42, fc="none", ec=C["warn"], lw=3, ls=(0, (3, 3)), alpha=a1, zorder=6)))
             txt(X, Y, "?", 40, C["warn"], alpha=a1)
-            plate(X - 250, Y - 128, X + 250, Y - 62, C["panel"], 0.9 * a1, C["warn"])
-            txt(X, Y - 104, "LUKAKU DUMMY: WIKIPEDIA, NOT IN EVENT DATA", 22, C["warn"], alpha=a1)
+            plate(XL - 250, Y - 128, XL + 250, Y - 62, C["panel"], 0.9 * a1, C["warn"])
+            txt(XL, Y - 95, "LUKAKU DUMMY: WIKIPEDIA, NOT IN EVENT DATA", 22, C["warn"], alpha=a1)
     # Japan's defenders exist in the data only at the instant of the shot
     if dt >= shot_t:
         fa = ease((dt - shot_t) / 0.25)
@@ -294,7 +294,7 @@ for f in range(N):
     if gf > 0: keep(ov.add_patch(Rectangle((0, 0), W, H, fc="#FFFFFF", alpha=0.35 * gf, zorder=9)))
     scored = vt >= GOAL_FLASH
     if scored:
-        pa = ease((vt - GOAL_FLASH) / 0.35)
+        pa = ease((vt - GOAL_FLASH) / 0.35) * cl(1 - (vt - ct[0]) / 0.5)
         plate(120, 700 - 10, 960, 860, C["panel"], 0.86 * pa, C["belgium"], 8, 20)
         txt(540, 760, "GOAL  93:44", 78, C["text"], alpha=pa); txt(540, 828, "CHADLI  ·  xG 0.26  ·  STATSBOMB MODEL", 29, C["model"], alpha=pa)
 
@@ -308,11 +308,11 @@ for f in range(N):
     clock = clock0 + dt
     txt(540, 152, f"2018 WORLD CUP  ·  KNOCKOUT STAGE  ·  {int(clock // 60):02d}:{int(clock % 60):02d}", 25, C["muted"])
     run = cl(dt, 0, shot_t)
-    plate(300, 186, 780, 282, C["panel"], 0.9, C["trail"] if 0 < dt < shot_t else None, 3, 16)
-    txt(540, 236, f"{run:05.2f}", 74, C["text"], family=MONO)
-    txt(318, 205, "SINCE THE CATCH", 17, C["muted"], ha="left"); txt(762, 205, "SECONDS", 17, C["muted"], ha="right")
+    plate(300, 176, 780, 292, C["panel"], 0.9, C["trail"] if 0 < dt < shot_t else None, 3, 16)
+    txt(540, 248, f"{run:05.2f}", 74, C["text"], family=MONO)
+    txt(318, 194, "SINCE THE CATCH", 16, C["muted"], ha="left"); txt(762, 194, "SECONDS", 16, C["muted"], ha="right")
     spd = np.mean(slopes[-4:]) if slopes else 1.0
-    txt(762, 266, (f"PLAYBACK {abs(spd):.2f}x" if abs(spd) > 0.02 else "PAUSED ON THE DATA"), 17, C["trail"], ha="right")
+    txt(762, 282, (f"PLAYBACK {abs(spd):.2f}x" if abs(spd) > 0.02 else "PAUSED ON THE DATA"), 16, C["trail"], ha="right")
 
     # hook number
     if scene == "hook" and vt >= t_twelve:
@@ -338,18 +338,18 @@ for f in range(N):
                 up = (i % 2 == 0); Yp = yb - 150 if up else yb + 150
                 ov.plot([X, X], [yb, Yp], color=col, lw=4, alpha=p * pin, zorder=8); dyn.append(ov.lines[-1])
                 keep(ov.add_patch(Circle((X, yb), 15 * (0.4 + 0.6 * p), fc=col, ec=C["text"], lw=3, alpha=pin, zorder=9)))
-                nm = g["player"].split(" ")[-1].replace("-Bakkioui", "").upper()
-                plate(X - 90, Yp - (66 if up else 0), X + 90, Yp - (0 if up else -66), C["panel"], 0.95 * p * pin, col, 9, 10)
-                txt(X, Yp - (33 if up else -33), nm, 23, C["text"], alpha=p * pin)
-                txt(X, Yp - (50 if up else -50) + (0), "", 10)
-                txt(X, Yp + (18 if up else 18) * (1 if up else 1) - (0), f"{g['minute']:02d}:{g['second']:02d}", 18, C["muted"], alpha=p * pin) if False else None
+                nm = g["player"].split(" ")[-1].upper()
+                y0p, y1p = (Yp - 80, Yp) if up else (Yp, Yp + 80)
+                plate(X - 80, y0p, X + 80, y1p, C["panel"], 0.95 * p * pin, col, 9, 10)
+                txt(X, y0p + 28, nm, 21, C["text"], alpha=p * pin)
+                txt(X, y0p + 56, f"{g['minute']}'", 20, C["muted"], alpha=p * pin)
             pm = ease((vt - t_pan) / 0.4)
             if pm > 0:
                 X = x0 + (x1 - x0) * clock0 / 60.0 / 95
                 beat = 0.5 + 0.5 * math.sin(vt * 7)
                 keep(ov.add_patch(Circle((X, yb), 22 + 8 * beat, fc="none", ec=C["trail"], lw=4, alpha=pm * pin, zorder=9)))
-                ov.plot([X, X], [yb, yb - 270], color=C["trail"], lw=3, alpha=pm * pin, zorder=8); dyn.append(ov.lines[-1])
-                txt(X - 20, yb - 300, "93:32  COURTOIS HOLDS A JAPAN CORNER", 25, C["trail"], alpha=pm * pin, ha="right")
+                ov.plot([X, X], [yb, yb - 200], color=C["trail"], lw=3, alpha=pm * pin, zorder=8); dyn.append(ov.lines[-1])
+                txt(X - 24, yb - 225, "93:32  COURTOIS HOLDS A JAPAN CORNER", 25, C["trail"], alpha=pm * pin, ha="right")
 
     # final scene: what the chain looked like, and the claim from the source
     if scene == "cta":
