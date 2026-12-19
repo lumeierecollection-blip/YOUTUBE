@@ -1,0 +1,59 @@
+{
+  "measured_wpm": 175.2,
+  "voice": "kokoro:bm_george",
+  "sentences": [
+    {
+      "text": "This red patch is Belgium, completely inside the Netherlands, and it is one of twenty-two.",
+      "scene": 0,
+      "claim_ids": [
+        "A1"
+      ]
+    },
+    {
+      "text": "And the blue holes inside them are Dutch again, seven of them.",
+      "scene": 1,
+      "claim_ids": [
+        "A2"
+      ]
+    },
+    {
+      "text": "It goes back to medieval land deals, fixed by a treaty in 1843.",
+      "scene": 2,
+      "claim_ids": [
+        "A3"
+      ]
+    },
+    {
+      "text": "In the First World War, the German army could not reach these pieces of Belgium without crossing the Netherlands, so refugees sheltered right here.",
+      "scene": 3,
+      "claim_ids": [
+        "A4"
+      ]
+    },
+    {
+      "text": "Today the border even runs through some houses in the town.",
+      "scene": 4,
+      "claim_ids": [
+        "A5"
+      ]
+    },
+    {
+      "text": "Which side would you pick?",
+      "scene": 7,
+      "claim_ids": [],
+      "allow_no_claim": true,
+      "editorial": "question to the viewer, not a factual claim"
+    }
+  ],
+  "words": 80,
+  "estimated_seconds": 31.6,
+  "inside_window": true,
+  "kept": [
+    "hook",
+    "all",
+    "why",
+    "war",
+    "houses",
+    "cta"
+  ]
+}
