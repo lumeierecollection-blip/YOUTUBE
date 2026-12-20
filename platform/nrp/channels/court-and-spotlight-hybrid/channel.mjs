@@ -85,6 +85,7 @@ async function fetchPhotos(dir, sh, log) {
 const hfRun = (proj, env, win) => (args, timeout) => spawnSync("npx", ["--yes", `hyperframes@${HF_VERSION}`, ...args], { cwd: proj, env, encoding: "utf8", shell: win, maxBuffer: 1 << 28, timeout });
 
 // Which photograph carries each scene (checked below: no two consecutive scenes share one).
+const sceneKeys = (hasCourt) => ["maj3", "maj2", "maj1", hasCourt ? "court" : "maj3", "maj2", "rdj", "feige", "rdj"];
 ;
 
 export default {
