@@ -1,0 +1,67 @@
+{
+  "channel_id": "4",
+  "topic_slug": "sale-sharks-break-leinster-champions-cup-record",
+  "format": "shorts",
+  "hook": "Bookmakers listed Sale Sharks at 22 to 1 odds against unbeaten Leinster.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "Bookmakers listed Sale Sharks at 22 to 1 odds against unbeaten Leinster.",
+      "b_roll": [
+        "Graphic displaying 22 to 1 odds for Sale Sharks against Leinster"
+      ],
+      "text_overlay": {
+        "text": "22/1 ODDS UPSET"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "On December 12, 2026, Sale Sharks defeated Leinster at the Laya Arena. Leinster held an 11-year home pool undefeated record in the Champions Cup. How did Alex Sanderson beat a 29 points handicap?",
+      "b_roll": [
+        "Map highlighting Dublin and Laya Arena",
+        "Timeline graphic illustrating Leinster's 11-year home pool unbeaten streak",
+        "Diagram detailing the 29 points pre-match handicap"
+      ],
+      "text_overlay": {
+        "text": "11-YEAR UNBEATEN STREAK"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "However, winger Arron Reed attacked the tail of Leinster's lineout for Sale Sharks.",
+      "b_roll": [
+        "Tactical diagram showing lineout formation and blindside attack path"
+      ],
+      "text_overlay": {
+        "text": "TAIL LINEOUT RAID"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Reed scored a pre-planned try by exploiting blindside space. Leinster answered with tries from Gibson-Park, Keenan, Kelleher, McCarthy, and Deegan. Sale Sharks held on for 34 points to seal victory.",
+      "b_roll": [
+        "Tactical diagram detailing blindside movement into the try zone",
+        "List graphic showing try scorers Gibson-Park, Keenan, Kelleher, McCarthy, and Deegan",
+        "Scoreline graphic showing Sale Sharks reaching 34 points"
+      ],
+      "text_overlay": {
+        "text": "SALE SHARKS 34-31 LEINSTER"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Sale Sharks shattered Leinster's 11-year home record 34 to 31.",
+      "b_roll": [
+        "Final score banner displaying 34 to 31 victory"
+      ],
+      "text_overlay": {
+        "text": "HISTORIC WIN AT LAYA ARENA"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.salesharks.com/2026/12/12/match-report-sharks-make-history-in-dublin",
+    "https://www.bbc.co.uk/sport/rugby-union/articles/cr9304v4vqzjo",
+    "https://www.irishtimes.com/sport/rugby/2026/12/15/leinster-loss-to-sale-strips-sheen-of-impregnability"
+  ]
+}

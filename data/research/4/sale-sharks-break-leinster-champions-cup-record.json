@@ -1,0 +1,110 @@
+{
+  "topic_slug": "sale-sharks-break-leinster-champions-cup-record",
+  "strongest_angle": "Examine how Alex Sanderson and Sale Sharks overcame 22/1 odds to defeat Leinster 34-31 at the Laya Arena, ending an 11-year home pool undefeated record in the Champions Cup.",
+  "key_facts": [
+    {
+      "fact": "Sale Sharks defeated Leinster 34-31 at the Laya Arena on December 12, 2026, ending an 11-year home pool unbeaten record.",
+      "source_url": "https://www.salesharks.com/2026/12/12/match-report-sharks-make-history-in-dublin",
+      "source_name": "Sale Sharks Official Website",
+      "confidence": "high"
+    },
+    {
+      "fact": "Leinster scored 31 points through tries from Gibson-Park, Keenan, Kelleher, McCarthy, and Deegan in the Champions Cup pool one match.",
+      "source_url": "https://www.bbc.co.uk/sport/rugby-union/articles/cr9304v4vqzjo",
+      "source_name": "BBC Sport",
+      "confidence": "high"
+    },
+    {
+      "fact": "Sale Sharks winger Arron Reed scored a pre-planned try by attacking the tail of Leinster's lineout and exploiting blindside space.",
+      "source_url": "https://www.irishtimes.com/sport/rugby/2026/12/18/matt-williams-leinster-could-be-in-big-trouble-after-sale-exposed-alarming-weaknesses",
+      "source_name": "The Irish Times",
+      "confidence": "medium"
+    },
+    {
+      "fact": "Bookmakers listed Sale Sharks at 22/1 odds and with a plus 29 points handicap prior to kickoff against Leinster.",
+      "source_url": "https://www.irishtimes.com/sport/rugby/2026/12/15/leinster-loss-to-sale-strips-sheen-of-impregnability",
+      "source_name": "The Irish Times",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Sale Sharks Points",
+      "value": 34,
+      "unit": "points",
+      "source_url": "https://www.bbc.co.uk/sport/rugby-union/articles/cr9304v4vqzjo"
+    },
+    {
+      "label": "Leinster Points",
+      "value": 31,
+      "unit": "points",
+      "source_url": "https://www.bbc.co.uk/sport/rugby-union/articles/cr9304v4vqzjo"
+    },
+    {
+      "label": "Home Unbeaten Streak Years",
+      "value": 11,
+      "unit": "years",
+      "source_url": "https://www.salesharks.com/2026/12/12/match-report-sharks-make-history-in-dublin"
+    },
+    {
+      "label": "Match Odds",
+      "value": 22,
+      "unit": "to 1 odds",
+      "source_url": "https://www.irishtimes.com/sport/rugby/2026/12/15/leinster-loss-to-sale-strips-sheen-of-impregnability"
+    },
+    {
+      "label": "Points Handicap",
+      "value": 29,
+      "unit": "points",
+      "source_url": "https://www.irishtimes.com/sport/rugby/2026/12/15/leinster-loss-to-sale-strips-sheen-of-impregnability"
+    }
+  ],
+  "quotes": [
+    {
+      "text": "Your Sharks created history against all the odds at the Laya Arena as they became the first team to beat Leinster at home in a Champions Cup pool stage game for 11 years.",
+      "speaker": "Steve Bland",
+      "source_name": "Sale Sharks Official Website",
+      "source_url": "https://www.salesharks.com/2026/12/12/match-report-sharks-make-history-in-dublin"
+    },
+    {
+      "text": "Sale’s right winger Arron Reed scored a superb pre-planned try after a raid that attacked the tail of Leinster’s lineout and manipulated the defenders to the openside",
+      "speaker": "Matt Williams",
+      "source_name": "The Irish Times",
+      "source_url": "https://www.irishtimes.com/sport/rugby/2026/12/18/matt-williams-leinster-could-be-in-big-trouble-after-sale-exposed-alarming-weaknesses"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "Sale Sharks",
+      "kind": "organization"
+    },
+    {
+      "name": "Leinster",
+      "kind": "organization"
+    },
+    {
+      "name": "Laya Arena",
+      "kind": "place"
+    },
+    {
+      "name": "Alex Sanderson",
+      "kind": "person"
+    },
+    {
+      "name": "Arron Reed",
+      "kind": "person"
+    },
+    {
+      "name": "Joe Marchant",
+      "kind": "person"
+    },
+    {
+      "name": "JJ Scheepers",
+      "kind": "person"
+    },
+    {
+      "name": "Matt Williams",
+      "kind": "person"
+    }
+  ]
+}
