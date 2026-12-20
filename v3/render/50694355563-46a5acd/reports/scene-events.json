@@ -1,0 +1,82 @@
+[
+  {
+    "kind": "paper",
+    "t": 1.66,
+    "label": "Doom print laid on the board",
+    "visual": "Doom photo settles onto the paper",
+    "why": "a print touching paper",
+    "level": 0.55
+  },
+  {
+    "kind": "paper",
+    "t": 2.54,
+    "label": "Kang print laid beside it",
+    "visual": "Kang photo settles onto the paper",
+    "why": "a print touching paper",
+    "level": 0.55
+  },
+  {
+    "kind": "paper",
+    "t": 3.5,
+    "label": "Comic-Con 2022 print",
+    "visual": "Kang Dynasty photo settles",
+    "why": "a print touching paper",
+    "level": 0.45
+  },
+  {
+    "kind": "paper",
+    "t": 6.54,
+    "label": "Quantumania print",
+    "visual": "Majors Quantumania photo settles",
+    "why": "a print touching paper",
+    "level": 0.45
+  },
+  {
+    "kind": "paper",
+    "t": 10.78,
+    "label": "Majors print over the courthouse",
+    "visual": "Majors photo settles",
+    "why": "a print touching paper",
+    "level": 0.5
+  },
+  {
+    "kind": "snap",
+    "t": 13.96,
+    "label": "red thread snaps",
+    "visual": "the thread from Majors to the Marvel Studios mark breaks on 'dropped'",
+    "why": "the one physical break in the story",
+    "level": 0.8
+  },
+  {
+    "kind": "paper",
+    "t": 17.14,
+    "label": "Downey print",
+    "visual": "Downey photo settles",
+    "why": "a print touching paper",
+    "level": 0.5
+  },
+  {
+    "kind": "paper",
+    "t": 18.2,
+    "label": "Doom print",
+    "visual": "Doom photo settles beside Downey",
+    "why": "a print touching paper",
+    "level": 0.5
+  },
+  {
+    "kind": "ink",
+    "t": 21.22,
+    "label": "Doom line drawn back past the break",
+    "visual": "a line draws upward past the snapped thread",
+    "why": "follows the line as it is drawn",
+    "dur": 0.7
+  },
+  {
+    "kind": "paper",
+    "t": 25.04,
+    "label": "last Doom print",
+    "visual": "Doom photo settles above the break",
+    "why": "a print touching paper",
+    "level": 0.45
+  }
+]
