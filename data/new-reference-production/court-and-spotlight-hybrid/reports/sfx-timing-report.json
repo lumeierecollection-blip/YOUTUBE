@@ -1,0 +1,124 @@
+{
+  "method": "onset of the written SFX stem (3 ms RMS, first window above 25% of the local peak) compared to the cue time; level is the SFX RMS over the 250 ms after the cue against the music and voice stems before loudness normalisation",
+  "cues": 15,
+  "within_40ms": 13,
+  "checks": [
+    {
+      "t": 0.1,
+      "kind": "paper",
+      "onset_error_ms": 2.9,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -21.3
+    },
+    {
+      "t": 2.24,
+      "kind": "stamp",
+      "onset_error_ms": -0.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -3.6
+    },
+    {
+      "t": 2.93,
+      "kind": "paper",
+      "onset_error_ms": -9.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -1.4
+    },
+    {
+      "t": 3.43,
+      "kind": "tick",
+      "onset_error_ms": -0.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -15.2
+    },
+    {
+      "t": 4.692,
+      "kind": "ink",
+      "onset_error_ms": -3.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -14.2
+    },
+    {
+      "t": 6.45,
+      "kind": "tick",
+      "onset_error_ms": -0.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -14.0
+    },
+    {
+      "t": 7.04,
+      "kind": "impact",
+      "onset_error_ms": -0.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": 1.7
+    },
+    {
+      "t": 10.33,
+      "kind": "tick",
+      "onset_error_ms": -0.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -11.4
+    },
+    {
+      "t": 12.48,
+      "kind": "stamp",
+      "onset_error_ms": -0.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -1.8
+    },
+    {
+      "t": 13.1,
+      "kind": "paper",
+      "onset_error_ms": -0.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -6.8
+    },
+    {
+      "t": 15.36,
+      "kind": "lowhit",
+      "onset_error_ms": 23.8,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -2.5
+    },
+    {
+      "t": 16.99,
+      "kind": "tick",
+      "onset_error_ms": -57.0,
+      "within_40ms": false,
+      "db_over_bed_pre_normalisation": -4.2
+    },
+    {
+      "t": 19.03,
+      "kind": "impact",
+      "onset_error_ms": 2.9,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": 4.4
+    },
+    {
+      "t": 19.73,
+      "kind": "paper",
+      "onset_error_ms": -60.0,
+      "within_40ms": false,
+      "db_over_bed_pre_normalisation": 9.4
+    },
+    {
+      "t": 23.28,
+      "kind": "stamp",
+      "onset_error_ms": -0.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -1.7
+    }
+  ],
+  "synthesised_cues": 7,
+  "log": [
+    "kind impact: 3 usable recordings",
+    "kind ink: 3 usable recordings",
+    "kind lowhit: 3 usable recordings",
+    "kind paper: 3 usable recordings",
+    "search stamp/rubber stamp: failed HTTP Error 429: Too Many Requests",
+    "search stamp/stamp thud: failed HTTP Error 429: Too Many Requests",
+    "kind stamp: 0 usable recordings",
+    "search tick/clock tick: skipped, API rate limit persists",
+    "kind tick: 0 usable recordings"
+  ]
+}

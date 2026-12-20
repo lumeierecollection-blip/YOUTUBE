@@ -1,0 +1,121 @@
+[
+  {
+    "kind": "paper",
+    "t": 0.1,
+    "label": "Majors cut-out slaps onto the red field",
+    "visual": "scene 1, photo print enters",
+    "why": "a paper print landing is the only real paper contact in the hook",
+    "level": 0.9
+  },
+  {
+    "kind": "stamp",
+    "t": 2.24,
+    "label": "NOT DOOM. strip",
+    "visual": "scene 1 headline strip lands on the word Doom",
+    "why": "the one hard accent of the hook"
+  },
+  {
+    "kind": "paper",
+    "t": 2.93,
+    "label": "evidence sheet slides in",
+    "visual": "scene 2 paper sheet enters from the side",
+    "why": "the transition is a paper sheet, so it sounds like paper",
+    "level": 0.8
+  },
+  {
+    "kind": "tick",
+    "t": 3.43,
+    "label": "timeline node 1 appears: July 2022",
+    "visual": "evidence rail node pops",
+    "why": "marks the first dated point on the timeline",
+    "level": 0.9
+  },
+  {
+    "kind": "ink",
+    "t": 4.692,
+    "label": "pen line to Majors",
+    "visual": "ink arrow draws from the title to the portrait",
+    "why": "follows the stroke as it is drawn",
+    "dur": 0.7
+  },
+  {
+    "kind": "tick",
+    "t": 6.45,
+    "label": "timeline node 2: February 2023",
+    "visual": "evidence rail node pops",
+    "why": "second dated point",
+    "level": 0.9
+  },
+  {
+    "kind": "impact",
+    "t": 7.04,
+    "label": "MIXED REVIEWS strip",
+    "visual": "torn strip with highlight wipe",
+    "why": "light impact where the film's reception is stated",
+    "level": 0.7
+  },
+  {
+    "kind": "tick",
+    "t": 10.33,
+    "label": "timeline node 3: December 2023",
+    "visual": "evidence rail node pops",
+    "why": "third dated point",
+    "level": 0.9
+  },
+  {
+    "kind": "stamp",
+    "t": 12.48,
+    "label": "GUILTY card",
+    "visual": "verdict card slides in",
+    "why": "verdict as a stamped record",
+    "level": 0.85
+  },
+  {
+    "kind": "paper",
+    "t": 13.1,
+    "label": "ACQUITTED card",
+    "visual": "second card slides in",
+    "why": "second sheet of paper",
+    "level": 0.7
+  },
+  {
+    "kind": "lowhit",
+    "t": 15.36,
+    "label": "Parted ways: link severed",
+    "visual": "photo and logo strips slide apart",
+    "why": "the turning point of the story; low texture under the cut",
+    "level": 0.9
+  },
+  {
+    "kind": "tick",
+    "t": 16.99,
+    "label": "timeline node 4: July 2024",
+    "visual": "evidence rail node pops",
+    "why": "fourth dated point",
+    "level": 0.9
+  },
+  {
+    "kind": "impact",
+    "t": 19.03,
+    "label": "DOOM lettering",
+    "visual": "giant DOOM word resolves",
+    "why": "name reveal",
+    "level": 0.8
+  },
+  {
+    "kind": "paper",
+    "t": 19.73,
+    "label": "quote sheet",
+    "visual": "torn quote strip appears",
+    "why": "paper for a paper reveal",
+    "level": 0.8
+  },
+  {
+    "kind": "stamp",
+    "t": 23.28,
+    "label": "Accelerated label",
+    "visual": "label lands",
+    "why": "closing point; then silence under the last line",
+    "level": 0.7
+  }
+]

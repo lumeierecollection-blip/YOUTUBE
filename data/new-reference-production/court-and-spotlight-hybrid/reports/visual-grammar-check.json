@@ -1,0 +1,76 @@
+{
+  "scene_photos": [
+    "maj3",
+    "maj2",
+    "maj1",
+    "court",
+    "maj2",
+    "rdj",
+    "feige",
+    "rdj"
+  ],
+  "consecutive_scenes_share_a_photo": false,
+  "blurred_duplicate_background_used": false,
+  "cutouts_made": [
+    "maj3",
+    "maj2",
+    "rdj",
+    "feige"
+  ],
+  "photos_shown_as_prints_instead": [
+    "maj1",
+    "court"
+  ],
+  "camera_moves_per_scene": [
+    {
+      "scene": "hook",
+      "camera_keys": 3
+    },
+    {
+      "scene": "plan",
+      "camera_keys": 2
+    },
+    {
+      "scene": "quantumania",
+      "camera_keys": 3
+    },
+    {
+      "scene": "verdict",
+      "camera_keys": 3
+    },
+    {
+      "scene": "parted",
+      "camera_keys": 2
+    },
+    {
+      "scene": "doom",
+      "camera_keys": 3
+    },
+    {
+      "scene": "twist",
+      "camera_keys": 2
+    },
+    {
+      "scene": "payoff",
+      "camera_keys": 2
+    }
+  ],
+  "motion_graphic_layers": [
+    "evidence timeline rail that assembles over four dated nodes",
+    "verdict comparison cards (guilty / acquitted)",
+    "severed-link diagram (photo and studio strips slide apart)",
+    "animated quote reveal with highlight wipe",
+    "pen-drawn arrow tied to the portrait",
+    "word-synced captions from Kokoro word times"
+  ],
+  "scene_types": [
+    "collage over colour field",
+    "layered photo + diagram",
+    "full-bleed photo with typographic strip",
+    "full-bleed photo + comparison cards",
+    "diagram only (no photo behind)",
+    "giant typography + cut-out",
+    "quote reveal + cut-out",
+    "full-bleed photo + labels"
+  ]
+}
