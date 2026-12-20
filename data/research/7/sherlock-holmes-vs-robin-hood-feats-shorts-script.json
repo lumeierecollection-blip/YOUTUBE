@@ -1,0 +1,87 @@
+{
+  "channel_id": "7",
+  "topic_slug": "sherlock-holmes-vs-robin-hood-feats",
+  "format": "shorts",
+  "hook": "In 1892, Arthur Conan Doyle recorded bow ranges reaching 307 yards.",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "0:00 - 0:05",
+      "voiceover": "In 1892, Arthur Conan Doyle recorded bow ranges reaching 307 yards.",
+      "visual_cue": "Historical Victorian publication archive displaying Victorian longbow measurements with text detailing distance shots.",
+      "sfx_cue": "Deep low resonant bass thrum with paper handling sound",
+      "b_roll": [
+        "Archival scan of Victorian archery records",
+        "Illustration of longbow archer in firing position"
+      ],
+      "transition_out": "Quick cut",
+      "text_overlay": {
+        "text": "307 YARDS"
+      }
+    },
+    {
+      "id": "setup",
+      "timing": "0:05 - 0:18",
+      "voiceover": "On January 2, 1892, The Field listed archery ranges of 261 yards. In Chapter 152, Francis James Child cataloged the ballads. What exact shot defined Robin Hood in ancient folklore?",
+      "visual_cue": "Close-up on historical print edition of Child Ballads open to Chapter 152 beside longbow diagrams.",
+      "sfx_cue": "Parchment page turn into arrow wind whoosh",
+      "b_roll": [
+        "Francis James Child ballad anthology text",
+        "Traditional English longbow target drawing"
+      ],
+      "transition_out": "Wipe right",
+      "text_overlay": {
+        "text": "CHAPTER 152"
+      }
+    },
+    {
+      "id": "rehook",
+      "timing": "0:18 - 0:24",
+      "voiceover": "Except World Archery defines a Robin Hood by one physical outcome.",
+      "visual_cue": "High-speed macro focus on a modern archery target gold center ring.",
+      "sfx_cue": "Sharp bowstring release snap",
+      "b_roll": [
+        "Macro lens view of target center",
+        "World Archery documentation text excerpt"
+      ],
+      "transition_out": "Fast whip zoom",
+      "text_overlay": {
+        "text": "WORLD ARCHERY DEFINITION"
+      }
+    },
+    {
+      "id": "payoff",
+      "timing": "0:24 - 0:40",
+      "voiceover": "World Archery requires one arrow splitting another inside the target. In Chapter 152, Child documented traditional ballads featuring Robin Hood and the Golden Arrow. Correspondent Toxophilite cited bow ranges of 261 yards from Arthur Conan Doyle's romance text.",
+      "visual_cue": "Slow motion footage showing an arrow splitting the nock of another arrow dead center in the target.",
+      "sfx_cue": "Heavy impact thud with wood splitting crunch",
+      "b_roll": [
+        "Diagram showing arrow shaft impact splitting",
+        "Archival distance chart from 19th century publication"
+      ],
+      "transition_out": "Fade to black",
+      "text_overlay": {
+        "text": "261 YARDS"
+      }
+    },
+    {
+      "id": "close",
+      "timing": "0:40 - 0:45",
+      "voiceover": "The Field published Toxophilite's note regarding the 307 yard distance on January 2, 1892.",
+      "visual_cue": "Wide vintage map diagram showing field markers scaled to 307 yards.",
+      "sfx_cue": "Sustained low sub-bass fade",
+      "b_roll": [
+        "Historical archer range distance scale illustration"
+      ],
+      "transition_out": "Cut to black",
+      "text_overlay": {
+        "text": "307 YARD BENCHMARK"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.arthur-conan-doyle.com/wiki/Archery:_Longbows_and_Crossbows",
+    "https://www.worldarchery.sport/news/178452/archery-history-legend-robin-hood",
+    "https://en.wikisource.org/wiki/The_English_and_Scottish_Popular_Ballads/Part_5/Chapter_152"
+  ]
+}

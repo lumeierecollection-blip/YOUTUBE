@@ -1,0 +1,71 @@
+{
+  "topic_slug": "sherlock-holmes-vs-robin-hood-feats",
+  "strongest_angle": "Comparing Arthur Conan Doyle's 1892 romance text featuring 261 and 307 yard bow ranges with traditional English folklore ballads and modern archery definitions.",
+  "key_facts": [
+    {
+      "fact": "In the January 2 1892 issue of The Field, bow ranges of 261 and 307 yards were mentioned by correspondent Toxophilite in reference to Arthur Conan Doyle's romance The White Company.",
+      "source_url": "https://www.arthur-conan-doyle.com/wiki/Archery:_Longbows_and_Crossbows",
+      "source_name": "The Arthur Conan Doyle Encyclopedia",
+      "confidence": "high"
+    },
+    {
+      "fact": "World Archery defines a Robin Hood as an instance where an archer splits an arrow already in the target with another arrow shot from the same spot.",
+      "source_url": "https://www.worldarchery.sport/news/178452/archery-history-legend-robin-hood",
+      "source_name": "World Archery",
+      "confidence": "high"
+    },
+    {
+      "fact": "Francis James Child documented the traditional English and Scottish Popular Ballads, including Chapter 152 regarding Robin Hood and the Golden Arrow.",
+      "source_url": "https://en.wikisource.org/wiki/The_English_and_Scottish_Popular_Ballads/Part_5/Chapter_152",
+      "source_name": "Wikisource",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "First bow range in yards",
+      "value": 261,
+      "unit": "yards",
+      "source_url": "https://www.arthur-conan-doyle.com/wiki/Archery:_Longbows_and_Crossbows"
+    },
+    {
+      "label": "Second bow range in yards",
+      "value": 307,
+      "unit": "yards",
+      "source_url": "https://www.arthur-conan-doyle.com/wiki/Archery:_Longbows_and_Crossbows"
+    },
+    {
+      "label": "Child Ballad chapter number",
+      "value": 152,
+      "unit": "chapter",
+      "source_url": "https://en.wikisource.org/wiki/The_English_and_Scottish_Popular_Ballads/Part_5/Chapter_152"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "Arthur Conan Doyle",
+      "kind": "person"
+    },
+    {
+      "name": "Robin Hood",
+      "kind": "person"
+    },
+    {
+      "name": "Sherlock Holmes",
+      "kind": "person"
+    },
+    {
+      "name": "The Field",
+      "kind": "organization"
+    },
+    {
+      "name": "World Archery",
+      "kind": "organization"
+    },
+    {
+      "name": "Francis James Child",
+      "kind": "person"
+    }
+  ],
+  "quotes": []
+}
