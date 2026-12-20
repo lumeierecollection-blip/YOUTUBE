@@ -1,0 +1,87 @@
+{
+  "method": "onset of the written SFX stem (3 ms RMS, first window above 25% of the local peak) compared to the cue time; level is the SFX RMS over the 250 ms after the cue against the music and voice stems before loudness normalisation",
+  "cues": 10,
+  "within_40ms": 1,
+  "checks": [
+    {
+      "t": 1.66,
+      "kind": "paper",
+      "onset_error_ms": 104.6,
+      "within_40ms": false,
+      "db_over_bed_pre_normalisation": -15.0
+    },
+    {
+      "t": 2.54,
+      "kind": "paper",
+      "onset_error_ms": 89.7,
+      "within_40ms": false,
+      "db_over_bed_pre_normalisation": -8.5
+    },
+    {
+      "t": 3.5,
+      "kind": "paper",
+      "onset_error_ms": 101.6,
+      "within_40ms": false,
+      "db_over_bed_pre_normalisation": -13.4
+    },
+    {
+      "t": 6.54,
+      "kind": "paper",
+      "onset_error_ms": 95.6,
+      "within_40ms": false,
+      "db_over_bed_pre_normalisation": -15.3
+    },
+    {
+      "t": 10.78,
+      "kind": "paper",
+      "onset_error_ms": 89.6,
+      "within_40ms": false,
+      "db_over_bed_pre_normalisation": -12.5
+    },
+    {
+      "t": 13.96,
+      "kind": "snap",
+      "onset_error_ms": null,
+      "note": "no energy in window"
+    },
+    {
+      "t": 17.14,
+      "kind": "paper",
+      "onset_error_ms": 131.6,
+      "within_40ms": false,
+      "db_over_bed_pre_normalisation": -13.5
+    },
+    {
+      "t": 18.2,
+      "kind": "paper",
+      "onset_error_ms": 71.7,
+      "within_40ms": false,
+      "db_over_bed_pre_normalisation": -13.0
+    },
+    {
+      "t": 21.22,
+      "kind": "ink",
+      "onset_error_ms": 17.8,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -1.4
+    },
+    {
+      "t": 25.04,
+      "kind": "paper",
+      "onset_error_ms": 101.6,
+      "within_40ms": false,
+      "db_over_bed_pre_normalisation": -13.9
+    }
+  ],
+  "synthesised_cues": 10,
+  "log": [
+    "search ink/pen scratch: failed HTTP Error 429: Too Many Requests",
+    "search ink/marker writing: failed HTTP Error 429: Too Many Requests",
+    "search ink/pencil drawing: skipped, API rate limit persists",
+    "kind ink: 0 usable recordings",
+    "search paper/paper slide: skipped, API rate limit persists",
+    "kind paper: 0 usable recordings",
+    "search snap/string snap: skipped, API rate limit persists",
+    "kind snap: 0 usable recordings"
+  ]
+}
