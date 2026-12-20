@@ -1,6 +1,7 @@
 name: doom-short-v2
 # Doom Short v2 (channel court-and-spotlight-hybrid-v2). The v1 render and its nrp-render workflow are left as they were.
-# MODE file in the channel folder picks the job: "scout" lists licensed Commons candidates with thumbnails; "render" renders the Short.
+# MODE file in the channel folder picks the job: "scout" lists licensed Commons candidates with thumbnails; "prep" runs the
+# claim gate, narration, pictures and cut-outs and stops before the video render (for still checks); "render" renders the Short.
 # Either way the result is committed to the branch claude/doom-short-v2-renders (never main), so it can be reviewed
 # without downloading an artifact. No secrets are used and nothing is uploaded or published anywhere.
 on:
@@ -33,7 +34,6 @@ jobs:
         id: m
         run: echo "mode=$(tr -d '[:space:]' < platform/nrp/channels/court-and-spotlight-hybrid-v2/MODE)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
-        if: steps.m.outputs.mode == 'render'
         with:
           node-version: "24"
       - uses: actions/setup-python@v5
@@ -41,9 +41,11 @@ jobs:
           python-version: "3.12"
       - name: Scout Commons
         if: steps.m.outputs.mode == 'scout'
-        run: python3 platform/nrp/channels/court-and-spotlight-hybrid-v2/scout.py "$RUNNER_TEMP/out"
+        run: |
+          node platform/nrp/channels/court-and-spotlight-hybrid-v2/claimcheck.mjs "$RUNNER_TEMP/out/claims"
+          python3 platform/nrp/channels/court-and-spotlight-hybrid-v2/scout.py "$RUNNER_TEMP/out"
       - name: Install tools
-        if: steps.m.outputs.mode == 'render'
+        if: steps.m.outputs.mode != 'scout'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg bc jq fonts-dejavu-core rsync
           pip3 install --quiet faster-whisper "av==15.1.0" kokoro-onnx soundfile numpy scipy
@@ -51,18 +53,19 @@ jobs:
           curl -fsSL -o /tmp/kk/kokoro-v1.0.onnx $B/kokoro-v1.0.onnx
           curl -fsSL -o /tmp/kk/voices-v1.0.bin $B/voices-v1.0.bin
       - uses: browser-actions/setup-chrome@v1
-        if: steps.m.outputs.mode == 'render'
+        if: steps.m.outputs.mode != 'scout'
         id: chrome
         with:
           chrome-version: stable
       - name: Render
-        if: steps.m.outputs.mode == 'render'
+        if: steps.m.outputs.mode != 'scout'
         env:
           CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
           KOKORO_MODEL: /tmp/kk/kokoro-v1.0.onnx
           KOKORO_VOICES: /tmp/kk/voices-v1.0.bin
           TTS_PROVIDER: kokoro
           KOKORO_VOICE: bm_george
+          NRP_PREP: ${{ steps.m.outputs.mode == 'prep' && '1' || '' }}
         run: node platform/nrp/run-channel.mjs court-and-spotlight-hybrid-v2 --out "$RUNNER_TEMP/out"
       - name: Commit the result to claude/doom-short-v2-renders
         if: always()
