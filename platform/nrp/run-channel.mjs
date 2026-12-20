@@ -131,7 +131,8 @@ sh("ffmpeg", ["-y", "-v", "error", "-i", join(A, "voice.mp3"), "-af", `aresample
 const hits = timing.sentences.slice(1).map((s) => s.start.toFixed(2)).join(",");
 sh(PY, [join(REPO, "platform/production/music.py"), join(A, "stem-music.wav"), "--mood", cfg.mood, "--seconds", String(D), "--hits", hits, "--seed", "11"]);
 J(join(A, "scene-events.json"), probed.events);
-sh(PY, [join(HERE, "lib/sfx.py"), join(A, "scene-events.json"), join(A, "stem-sfx.wav"), "--seconds", String(D), "--palette", cfg.palette]);
+if (cfg.sfx) await cfg.sfx({ timing, D, A, OUT, events: probed.events, sh, log, REPO, PY });
+else sh(PY, [join(HERE, "lib/sfx.py"), join(A, "scene-events.json"), join(A, "stem-sfx.wav"), "--seconds", String(D), "--palette", cfg.palette]);
 const pre = join(A, "premix.wav");
 sh("ffmpeg", ["-y", "-v", "error", "-i", join(A, "stem-voice.wav"), "-i", join(A, "stem-music.wav"), "-i", join(A, "stem-sfx.wav"), "-filter_complex",
   `[1:a]volume=0.42[m];[0:a]asplit=2[v1][v2];[m][v1]sidechaincompress=threshold=0.03:ratio=10:attack=15:release=400[md];[2:a]volume=0.8[s];[md][v2][s]amix=inputs=3:duration=first:normalize=0[o]`, "-map", "[o]", "-t", String(D), "-ar", "44100", pre]);
