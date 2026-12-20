@@ -1,0 +1,68 @@
+{
+  "topic_slug": "shiziyang-bridge-2000m-span-milestone",
+  "strongest_angle": "The Shiziyang Bridge represents a landmark engineering achievement in the Pearl River estuary, utilizing a double-deck truss girder design to reach a record-breaking 2,180-meter main span.",
+  "key_facts": [
+    {
+      "fact": "The Shiziyang Bridge features a main span of 2,180 meters, making it the largest span double-deck truss girder suspension bridge in the world.",
+      "source_url": "https://doi.org/10.2749/istanbul.2023.0984",
+      "source_name": "Design innovation of Shiziyang Bridge (doi.org/10.2749/istanbul.2023.0984)",
+      "confidence": "high"
+    },
+    {
+      "fact": "The Shiziyang Link project involves a total investment of approximately 40 billion RMB to connect infrastructure in the Guangdong-Hong Kong-Macao Greater Bay Area.",
+      "source_url": "https://doi.org/10.2749/istanbul.2023.0984",
+      "source_name": "Design innovation of Shiziyang Bridge (doi.org/10.2749/istanbul.2023.0984)",
+      "confidence": "high"
+    },
+    {
+      "fact": "Construction crews completed the installation of the catwalk for the Shiziyang grand bridge on December 13, 2026.",
+      "source_url": "https://www.sz.gov.cn/en_szgov/news/latest/content/post_13110607.html",
+      "source_name": "Shenzhen Government Online",
+      "confidence": "high"
+    },
+    {
+      "fact": "The bridge design incorporates a double-deck structure carrying 16 total lanes of traffic, with 8 lanes on each level.",
+      "source_url": "https://www.bridgeengineer.org/wp-content/uploads/2025/03/113_JBMarcussen.pdf",
+      "source_name": "General scheme design of ShiZiYang Suspension Bridge",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Main span length",
+      "value": 2180,
+      "unit": "meters",
+      "source_url": "https://doi.org/10.2749/istanbul.2023.0984"
+    },
+    {
+      "label": "Total project investment",
+      "value": 40,
+      "unit": "billion RMB",
+      "source_url": "https://doi.org/10.2749/istanbul.2023.0984"
+    },
+    {
+      "label": "Total traffic lanes",
+      "value": 16,
+      "unit": "lanes",
+      "source_url": "https://www.bridgeengineer.org/wp-content/uploads/2025/03/113_JBMarcussen.pdf"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "Shiziyang Bridge",
+      "kind": "object"
+    },
+    {
+      "name": "Guangdong province",
+      "kind": "place"
+    },
+    {
+      "name": "Pearl River",
+      "kind": "place"
+    },
+    {
+      "name": "Guangdong-Hong Kong-Macao Greater Bay Area",
+      "kind": "place"
+    }
+  ]
+}

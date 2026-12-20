@@ -1,0 +1,41 @@
+{
+  "channel_id": "21",
+  "topic_slug": "shiziyang-bridge-2000m-span-milestone",
+  "format": "shorts",
+  "hook": "Engineers just built the world's longest double-deck truss girder bridge span.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "Engineers just built the world's longest double-deck truss girder bridge span.",
+      "visual_cue": "Wide aerial drone shot of the Shiziyang Bridge construction site over the Pearl River."
+    },
+    {
+      "id": "setup",
+      "voiceover": "On December 13, 2026, crews finished the massive catwalk for the Shiziyang Bridge in the Guangdong province. This giant structure spans 2,180 meters across the Pearl River. How do they support 16 total lanes of traffic?",
+      "visual_cue": "Close-up of bridge catwalk installation with construction workers visible.",
+      "text_overlay": {
+        "text": "2,180 meter span"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "The Shiziyang Link project requires a massive 40 billion RMB investment to connect the region.",
+      "visual_cue": "Graphic showing the total project investment of 40 billion RMB."
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Engineers use a double-deck truss girder, a steel framework design, to support the record-breaking span. It connects vital infrastructure across the Guangdong-Hong Kong-Macao Greater Bay Area.",
+      "visual_cue": "Technical 3D render showing the double-deck traffic lane configuration."
+    },
+    {
+      "id": "close",
+      "voiceover": "Crews built 8 lanes on each level to carry traffic across the Pearl River.",
+      "visual_cue": "Slow cinematic pull-back shot showing the completed bridge span over the water."
+    }
+  ],
+  "sources_used": [
+    "https://doi.org/10.2749/istanbul.2023.0984",
+    "https://www.sz.gov.cn/en_szgov/news/latest/content/post_13110607.html",
+    "https://www.bridgeengineer.org/wp-content/uploads/2025/03/113_JBMarcussen.pdf"
+  ]
+}
