@@ -1,0 +1,46 @@
+name: brand-concepts
+on:
+  push:
+    branches: ["brand/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  board:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-liberation fonts-dejavu-core librsvg2-bin >/dev/null
+      - run: pip install cairosvg pillow
+      - name: Clone logo-design-skill at the pinned commit
+        run: |
+          git clone -q https://github.com/kaankiziltug/logo-design-skill "$RUNNER_TEMP/lds"
+          git -C "$RUNNER_TEMP/lds" checkout -q 9e92d677c1c4b971c13f492d62d81a3de7d27442
+          echo "SK=$RUNNER_TEMP/lds/skills/logo-design/scripts" >> "$GITHUB_ENV"
+      - name: Run the skill tools and build the board
+        run: |
+          D=brand/court-and-spotlight; O=$RUNNER_TEMP/out; mkdir -p $O/pixel $O/renders
+          cd $D/concepts
+          python3 $SK/svg_audit.py a-symbol.svg b-symbol.svg c-symbol.svg > $O/svg-audit.txt 2>&1 || true
+          python3 $SK/concept_sheet.py a-symbol.svg b-symbol.svg c-symbol.svg --lockups a-lockup.svg b-lockup.svg c-lockup.svg \
+            --names "A Lit Column" "B Marked Line" "C Two Quotes" \
+            --notes "A disc of light with a courthouse column cut out; half the shaft in shadow." "A page with one line struck in red that runs off the edge." "A round quote and a square quote: spotlight and court." \
+            --title "Court and Spotlight: logo concepts" --greyscale -o $O/concepts-greyscale.png > $O/concept-sheet.log 2>&1 || true
+          python3 $SK/concept_sheet.py a-symbol.svg b-symbol.svg c-symbol.svg --lockups a-lockup.svg b-lockup.svg c-lockup.svg \
+            --names "A Lit Column" "B Marked Line" "C Two Quotes" \
+            --notes "A disc of light with a courthouse column cut out; half the shaft in shadow." "A page with one line struck in red that runs off the edge." "A round quote and a square quote: spotlight and court." \
+            --title "Court and Spotlight: logo concepts (colour)" -o $O/concepts-colour.png >> $O/concept-sheet.log 2>&1 || true
+          for s in 16 32 64 256; do python3 $SK/render_png.py a-symbol.svg b-symbol.svg c-symbol.svg --out-dir $O/pixel/$s --size $s --bg "#ffffff" >> $O/render.log 2>&1 || true; done
+          python3 $SK/preview_sheet.py a-symbol.svg b-symbol.svg c-symbol.svg -o $O/preview.html > $O/preview.log 2>&1 || true
+          python3 $SK/render_png.py $O/preview.html -o $O/preview.png --width 1400 --height 3200 >> $O/render.log 2>&1 || true
+          cd ../../..
+          python3 $D/build-board.py
+          python3 $SK/render_png.py $D/board.html -o $O/concept-board.png --width 1760 --height 3000 >> $O/render.log 2>&1 || true
+          cp $D/board.html $O/; cp $D/concepts/*.svg $O/renders/
+          ls -R $O | head -60
+      - uses: actions/upload-artifact@v4
+        with:
+          name: brand-concepts
+          path: ${{ runner.temp }}/out
+          retention-days: 14
