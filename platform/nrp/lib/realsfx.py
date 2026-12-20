@@ -132,6 +132,7 @@ def main():
     ap.add_argument("--report", required=True); ap.add_argument("--cache", required=True)
     ap.add_argument("--bed-dir", default=None); ap.add_argument("--fallback-palette", default="court-and-spotlight-photo")
     ap.add_argument("--no-network", action="store_true")
+    ap.add_argument("--pinned", default=None, help="JSON {files:[{kind, title, creator, license, url, page, provider, ...}]} of recordings found by an earlier search; tried before a new search")
     a = ap.parse_args()
     os.makedirs(a.report, exist_ok=True); os.makedirs(a.cache, exist_ok=True)
     ev = sorted(json.load(open(a.events, encoding="utf-8")), key=lambda e: e["t"])
@@ -142,8 +143,17 @@ def main():
             pool[kind] = []
             continue
         got = []
+        pinned = [c for c in (json.load(open(a.pinned))["files"] if a.pinned else []) if c.get("kind") == kind]
+        for c in pinned:
+            if SPEECH.search(c.get("title") or "") or c.get("provider") == "wikimedia_audio":
+                log.append(f"pinned {kind}: refused spoken-word file {c.get('title')!r}"); continue
+            try:
+                got.append((c, fetch(c, a.cache, KINDS[kind]["maxd"], log)))
+                log.append(f"pinned {kind}: {c.get('title')!r} fetched")
+            except Exception as e:  # noqa
+                log.append(f"pinned {kind} {c.get('id')}: {e}")
         try:
-            for c in search(kind, a.cache, log):
+            for c in ([] if got else search(kind, a.cache, log)):
                 try:
                     got.append((c, fetch(c, a.cache, KINDS[kind]["maxd"], log)))
                 except Exception as e:  # noqa

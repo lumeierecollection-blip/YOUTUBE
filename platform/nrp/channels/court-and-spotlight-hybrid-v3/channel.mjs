@@ -286,7 +286,7 @@ export default {
   async sfx({ D, A, OUT, events, sh, log, REPO, PY }) {
     const rep = join(OUT, "reports");
     const cache = join(tmpdir(), "nrp-sfx-cache");
-    const r = spawnSync(PY, [join(NRP, "lib/realsfx.py"), join(A, "scene-events.json"), join(A, "stem-sfx.wav"), "--seconds", String(D), "--report", rep, "--cache", cache, "--bed-dir", A, "--fallback-palette", "court-and-spotlight-photo"], { encoding: "utf8", maxBuffer: 1 << 26 });
+    const r = spawnSync(PY, [join(NRP, "lib/realsfx.py"), join(A, "scene-events.json"), join(A, "stem-sfx.wav"), "--seconds", String(D), "--report", rep, "--cache", cache, "--bed-dir", A, "--fallback-palette", "court-and-spotlight-photo", "--pinned", join(HERE, "sfx-pinned.json")], { encoding: "utf8", maxBuffer: 1 << 26 });
     writeFileSync(join(rep, "realsfx.log"), (r.stdout || "") + (r.stderr || ""));
     if (r.status !== 0) {
       log("realsfx failed, synthesised cues used:", String(r.stderr).slice(-300));

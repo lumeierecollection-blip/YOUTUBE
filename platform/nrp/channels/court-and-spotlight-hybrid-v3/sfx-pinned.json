@@ -1,0 +1,9 @@
+{
+  "note": "Recordings found by an earlier real Openverse audio search (Doom Short v2 render 50684315233, reports/sfx-sources.json), checked by ear-free rules: CC0 or CC BY, freesound provider, not spoken word. Fetched fresh from the file URL on every run; used before a new API search so a rate-limited search (HTTP 429) no longer falls back to synthesised sound.",
+  "files": [
+    {"kind": "paper", "id": "7092906e-188e-4593-88b8-882b7e1fd4a1", "title": "Paper slide", "creator": "Kingofgamers_cz", "license": "cc0", "provider": "freesound", "url": "https://cdn.freesound.org/previews/352/352914_1766783-hq.mp3", "page": "https://freesound.org/people/Kingofgamers_cz/sounds/352914", "duration_s": 1.181, "query": "paper slide"},
+    {"kind": "paper", "id": "d4891cd1-1823-4cec-a5f6-cd5a30ca4d68", "title": "paper sliding and falling gently", "creator": "pauliperez1999", "license": "by", "provider": "freesound", "url": "https://cdn.freesound.org/previews/428/428798_8328806-hq.mp3", "page": "https://freesound.org/people/pauliperez1999/sounds/428798", "duration_s": 2.774, "query": "paper slide"},
+    {"kind": "ink", "id": "97e433f8-cdc7-4968-b348-3a68add7e3af", "title": "PEN SIGNATURE SIGNING 2.wav", "creator": "ListenTonyBoy", "license": "cc0", "provider": "freesound", "url": "https://cdn.freesound.org/previews/326/326961_5600514-hq.mp3", "page": "https://freesound.org/people/ListenTonyBoy/sounds/326961", "duration_s": 2.54, "query": "pen scratch"},
+    {"kind": "snap", "id": "f65de1b6-13d5-4a1e-a99a-6f00ce0be2c7", "title": "Thump.mp3", "creator": "mpuffenbarger", "license": "cc0", "provider": "freesound", "url": "https://cdn.freesound.org/previews/683/683031_4257513-hq.mp3", "page": "https://freesound.org/people/mpuffenbarger/sounds/683031", "duration_s": 0.708, "query": "rubber stamp"}
+  ]
+}
