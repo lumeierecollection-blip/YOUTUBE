@@ -1,0 +1,68 @@
+{
+  "topic_slug": "toyota-indiana-29000-sq-ft-engineering-office",
+  "strongest_angle": "Toyota Indiana is transitioning its production engineering team from temporary factory-floor trailers to a dedicated 29,000-square-foot facility to centralize operations.",
+  "key_facts": [
+    {
+      "fact": "Toyota Indiana has broken ground on a new 29,000 square foot office building specifically designed for its Production Engineering team.",
+      "source_url": "https://www.automotiveworld.com/news/toyota-indiana-breaks-ground-on-new-engineering-office",
+      "source_name": "Automotive World",
+      "confidence": "high"
+    },
+    {
+      "fact": "The new facility will provide a permanent base for nearly 200 production engineers who previously worked from trailers and offline factory floor areas.",
+      "source_url": "https://autoplantbrief.com/articles/toyota-indiana-gets-29-000-sq-ft-home-for-200-production-engineers",
+      "source_name": "Autoplant Brief",
+      "confidence": "high"
+    },
+    {
+      "fact": "Construction of the facility began with a groundbreaking ceremony in October 2026, with completion expected by the autumn of 2027.",
+      "source_url": "https://pressroom.toyota.com/building-for-the-long-term-production-engineerings-new-home-in-indiana",
+      "source_name": "Toyota USA Newsroom",
+      "confidence": "high"
+    },
+    {
+      "fact": "The new engineering office at the Toyota Indiana plant covers a total area of 2,700 square meters.",
+      "source_url": "https://www.automotiveworld.com/news/toyota-indiana-breaks-ground-on-new-engineering-office",
+      "source_name": "Automotive World",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Office square footage",
+      "value": 29000,
+      "unit": "sq ft",
+      "source_url": "https://www.automotiveworld.com/news/toyota-indiana-breaks-ground-on-new-engineering-office"
+    },
+    {
+      "label": "Number of engineers",
+      "value": 200,
+      "unit": "engineers",
+      "source_url": "https://autoplantbrief.com/articles/toyota-indiana-gets-29-000-sq-ft-home-for-200-production-engineers"
+    },
+    {
+      "label": "Office area in square meters",
+      "value": 2700,
+      "unit": "sq m",
+      "source_url": "https://www.automotiveworld.com/news/toyota-indiana-breaks-ground-on-new-engineering-office"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "Toyota Indiana",
+      "kind": "place"
+    },
+    {
+      "name": "Toyota",
+      "kind": "organization"
+    },
+    {
+      "name": "Production Engineering",
+      "kind": "organization"
+    },
+    {
+      "name": "Princeton",
+      "kind": "place"
+    }
+  ]
+}
