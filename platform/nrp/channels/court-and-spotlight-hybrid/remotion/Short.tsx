@@ -36,13 +36,13 @@ const Person: React.FC<{k: string; frame: number; at: number; x: number; y: numb
   return <ArchivalPrint src={photo(k)} frame={frame - f(at)} dur={90} width={w} rot={rot} origin={pos} style={{left: `${x}%`, top: `${y}%`}} imgStyle={{filter: 'grayscale(1) contrast(1.15)'}} />;
 };
 
-const Field: React.FC<{color: string; seed: number}> = ({color, seed}) => <FlatPaper color={color} mottle={0.5} seed={seed} />;
+const Field: React.FC<{color: string; seed: number}> = ({color, seed}) => <FlatPaper color={color} mottle={0.16} seed={seed} />;
 
 const Label: React.FC<{frame: number; at: number; text: string; x: number; y: number; w: number; size: number; bg: string; fg: string; rot?: number; font?: string}> = ({frame, at, text, x, y, w, size, bg, fg, rot = 0, font = AN}) => {
   const p = ramp(frame, at, 0.25);
   return (
-    <div style={{position: 'absolute', left: x, top: y, width: w, transform: `rotate(${rot}deg) scale(${0.86 + 0.14 * p})`, transformOrigin: '0 50%', opacity: p}}>
-      <div style={{background: bg, color: fg, fontFamily: font, fontWeight: font === PF ? 900 : 700, fontSize: size, lineHeight: 1.08, padding: `${size * 0.22}px ${size * 0.4}px`, textTransform: 'uppercase', letterSpacing: '0.02em', clipPath: 'polygon(0.4% 4%, 99.4% 0%, 100% 95%, 0.8% 100%)'}}>{text}</div>
+    <div style={{position: 'absolute', left: x, top: y, maxWidth: w, whiteSpace: 'nowrap', transform: `rotate(${rot}deg) scale(${0.86 + 0.14 * p})`, transformOrigin: '0 50%', opacity: p}}>
+      <div style={{display: 'inline-block', background: bg, color: fg, fontFamily: font, fontWeight: font === PF ? 900 : 700, fontSize: size, lineHeight: 1.08, padding: `${size * 0.22}px ${size * 0.4}px`, textTransform: 'uppercase', letterSpacing: '0.02em', clipPath: 'polygon(0.4% 4%, 99.4% 0%, 100% 95%, 0.8% 100%)'}}>{text}</div>
     </div>
   );
 };
@@ -57,10 +57,10 @@ const S1: React.FC<{lf: number}> = ({lf}) => {
   return (
     <>
       <Field color={P.red} seed={1} />
-      <Cam lf={lf} keys={[{at: 0, cx: 50, cy: 52, scale: 1.0}, {at: f(1.3), cx: 50, cy: 40, scale: 1.2}, {at: f(SC[0].end - SC[0].start), cx: 50, cy: 38, scale: 1.28}]}>
+      <Cam lf={lf} keys={[{at: 0, cx: 50, cy: 52, scale: 1.0}, {at: f(1.3), cx: 50, cy: 40, scale: 1.2}, {at: f(SC[0].end - SC[0].start), cx: 50, cy: 38, scale: 1.1}]}>
         <div style={{position: 'absolute', left: 0, right: 0, top: '7%', textAlign: 'center', fontFamily: PF, fontWeight: 900, fontSize: 360, lineHeight: 1, color: P.ink, opacity: 0.9, letterSpacing: '-0.02em', transform: `translateY(${(1 - ramp(lf, b.a, 0.5)) * -60}px)`}}>KANG</div>
         <Person k="maj3" frame={lf} at={b.a} x={9} y={13} w={900} rot={-2} />
-        {lf >= f(b.b) ? <HeadlineStrip text="NOT DOOM." step={stepOf(lf, b.b)} sizePctH={7.2} x={8} y={66} bg={P.ink} fg={P.paper} rot={-3} font={PF} /> : null}
+        {lf >= f(b.b) ? <HeadlineStrip text="NOT DOOM." step={stepOf(lf, b.b)} sizePctH={6.2} x={6} y={66} bg={P.ink} fg={P.paper} rot={-3} font={PF} /> : null}
       </Cam>
     </>
   );
@@ -148,8 +148,8 @@ const S5: React.FC<{lf: number}> = ({lf}) => {
           <Person k="maj2" frame={lf} at={b.a} x={3} y={22} w={560} rot={-2} />
         </div>
         <div style={{transform: `translateX(${sev * 140}px)`, position: 'absolute', inset: 0}}>
-          {lf >= f(b.b) ? <HeadlineStrip text="MARVEL" step={stepOf(lf, b.b)} sizePctH={6.2} x={56} y={30} bg={P.ink} fg={P.paper} rot={2} font={PF} /> : null}
-          {lf >= f(b.b + 0.12) ? <HeadlineStrip text="STUDIOS" step={stepOf(lf, b.b + 0.12)} sizePctH={4.6} x={58} y={37} bg={P.red} fg={P.paper} rot={-1} font={PF} /> : null}
+          {lf >= f(b.b) ? <HeadlineStrip text="MARVEL" step={stepOf(lf, b.b)} sizePctH={5.2} x={50} y={30} bg={P.ink} fg={P.paper} rot={2} font={PF} /> : null}
+          {lf >= f(b.b + 0.12) ? <HeadlineStrip text="STUDIOS" step={stepOf(lf, b.b + 0.12)} sizePctH={4.2} x={52} y={37} bg={P.red} fg={P.paper} rot={-1} font={PF} /> : null}
         </div>
         <div style={{opacity: 1 - sev}}>
           <InkLine points={[[44, 40], [50, 36], [58, 41]]} progress={draw} color={P.ink} widthPctH={0.45} dashed />
@@ -189,7 +189,7 @@ const S7: React.FC<{lf: number}> = ({lf}) => {
             </div>
           </div>
         </TornStrip>
-        <LowerThird frame={lf} at={f(b.d)} name="KEVIN FEIGE" title="TOLD VARIETY · 18 NOV 2026" nameFont={AN} titleFont={AN} />
+        <div style={{position: 'absolute', inset: 0, transform: 'translateY(-165px)'}}><LowerThird frame={lf} at={f(b.d)} name="KEVIN FEIGE" title="TOLD VARIETY · 18 NOV 2026" nameFont={AN} titleFont={AN} /></div>
       </Cam>
     </>
   );
@@ -200,13 +200,13 @@ const S8: React.FC<{lf: number}> = ({lf}) => {
   const dur = f(SC[7].end - SC[7].start);
   return (
     <>
-      <Field color={P.charcoal} seed={8} />
-      <Cam lf={lf} keys={[{at: 0, cx: 50, cy: 30, scale: 1.55}, {at: dur, cx: 50, cy: 46, scale: 1.0}]}>
-        <div style={{position: 'absolute', left: -40, top: 60, width: 1160, height: 1300, overflow: 'hidden'}}>
-          <Img src={photo('rdj')} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 12%', filter: 'contrast(1.05) saturate(1.05)'}} />
-        </div>
-        <Label frame={lf} at={b.b} text="Accelerated" x={50} y={1090} w={640} size={96} bg={P.paper} fg={P.ink} rot={-3} font={PF} />
-        <Label frame={lf} at={b.c} text="not created the idea" x={110} y={1260} w={860} size={72} bg={P.red} fg={P.paper} rot={2} font={PF} />
+      <Field color={P.paper_deep} seed={8} />
+      <Cam lf={lf} keys={[{at: 0, cx: 40, cy: 34, scale: 1.5}, {at: dur, cx: 50, cy: 46, scale: 1.0}]}>
+        <Person k="maj3" frame={lf} at={-0.3} x={-4} y={22} w={560} rot={-3} />
+        <Person k="feige" frame={lf} at={-0.15} x={62} y={25} w={500} rot={3} />
+        <Person k="rdj" frame={lf} at={0} x={20} y={14} w={720} rot={1} pos="50% 15%" />
+        <Label frame={lf} at={b.b} text="Accelerated" x={50} y={1120} w={900} size={96} bg={P.ink} fg={P.paper} rot={-3} font={PF} />
+        <Label frame={lf} at={b.c} text="not created the idea" x={90} y={1280} w={900} size={64} bg={P.red} fg={P.paper} rot={2} font={PF} />
       </Cam>
     </>
   );
@@ -241,8 +241,8 @@ const Rail: React.FC<{frame: number}> = ({frame}) => {
         return (
           <div key={i} style={{position: 'absolute', left: xs[i] - 120, width: 240, top: 28, textAlign: 'center', opacity: show ? 1 : 0.0, fontFamily: AN, fontWeight: 700, color: P.paper}}>
             <div style={{margin: '0 auto', width: 52 * pop, height: 52 * pop, borderRadius: '50%', background: active ? P.red : P.paper, border: `5px solid ${P.paper}`, transform: 'translateY(-4px)'}} />
-            <div style={{fontSize: 28, marginTop: 10, letterSpacing: '0.04em'}}>{n.d}</div>
-            <div style={{fontSize: 21, opacity: 0.8, letterSpacing: '0.03em'}}>{n.t}</div>
+            <div style={{fontSize: 32, marginTop: 10, letterSpacing: '0.04em'}}>{n.d}</div>
+            <div style={{fontSize: 24, opacity: 0.85, letterSpacing: '0.03em'}}>{n.t}</div>
           </div>
         );
       })}

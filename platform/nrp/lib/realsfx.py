@@ -11,7 +11,7 @@ A cue whose kind cannot be fetched is synthesised by sfx.py and is marked "synth
 Writes REPORT_DIR/sfx-cue-sheet.json, sfx-sources.json (per file: title, creator, licence, URL) and sfx-timing-report.json.
 The Openverse User-Agent is generic; no personal data is sent.
 """
-import argparse, json, os, subprocess, sys, time, urllib.parse, urllib.request, hashlib, tempfile
+import argparse, json, os, subprocess, sys, time, urllib.parse, urllib.request, urllib.error, hashlib, tempfile
 import numpy as np
 
 SR = 44100
@@ -30,14 +30,32 @@ KINDS = {
 OK_LIC = {"cc0", "by", "pdm"}
 
 
-def http(url, binary=False, tries=3):
+DEADLINE = time.time() + 240
+BLOCKED = {"n": 0}
+
+
+def http(url, binary=False, tries=4):
     last = None
     for i in range(tries):
+        if time.time() > DEADLINE:
+            break
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA})
             with urllib.request.urlopen(req, timeout=40) as r:
                 b = r.read()
+            BLOCKED["n"] = 0
             return b if binary else json.loads(b.decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            last = e
+            wait = 6 * (i + 1)
+            if e.code == 429:
+                BLOCKED["n"] += 1
+                try:
+                    wait = min(45, max(wait, int(e.headers.get("Retry-After", "0"))))
+                except Exception:  # noqa
+                    pass
+                wait = max(wait, 15 * (i + 1))
+            time.sleep(wait)
         except Exception as e:  # noqa
             last = e
             time.sleep(4 * (i + 1))
@@ -68,6 +86,9 @@ def search(kind, cache, log):
     spec = KINDS[kind]
     cands = []
     for q in spec["q"]:
+        if BLOCKED["n"] >= 6 or time.time() > DEADLINE:
+            log.append(f"search {kind}/{q}: skipped, API rate limit persists")
+            break
         params = urllib.parse.urlencode({"q": q, "license_type": "commercial", "page_size": 12, "category": "sound_effect"})
         try:
             j = http("https://api.openverse.org/v1/audio/?" + params)

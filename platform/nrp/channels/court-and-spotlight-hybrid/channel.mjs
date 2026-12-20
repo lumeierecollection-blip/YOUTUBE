@@ -85,7 +85,7 @@ async function fetchPhotos(dir, sh, log) {
 const hfRun = (proj, env, win) => (args, timeout) => spawnSync("npx", ["--yes", `hyperframes@${HF_VERSION}`, ...args], { cwd: proj, env, encoding: "utf8", shell: win, maxBuffer: 1 << 28, timeout });
 
 // Which photograph carries each scene (checked below: no two consecutive scenes share one).
-const sceneKeys = (hasCourt) => ["maj3", "maj2", "maj1", hasCourt ? "court" : "maj3", "maj2", "rdj", "feige", "rdj"];
+;
 
 export default {
   engines: [VOX, MG, FOLEY, EARSHOT, RSKILLS, GOD, LOGO],
@@ -151,13 +151,13 @@ export default {
     const len = (i) => Te[i] - Ts[i];
     const B = [
       { a: 0.1, b: rel(0, /doom/i, 2.2) },
-      { a: 0.05, b: rel(1, /kang/i, 0.4), c: rel(1, /announced/i, 1.3), d: rel(1, /twenty|thousand/i, 2.0) },
-      { a: 0.0, b: rel(2, /mixed|disappointed/i, 0.9), c: rel(2, /box|disappointed/i, 2.0) },
-      { a: 0.05, b: rel(3, /december/i, 0.4), c: rel(3, /guilty/i, 2.3), d: rel(3, /harassment|assault/i, 3.1) },
-      { a: 0.0, b: rel(4, /marvel/i, 0.05), c: 0.3, d: rel(4, /ways/i, 0.7) },
-      { a: 0.05, b: rel(5, /doom/i, 2.0), c: rel(5, /downey/i, 1.4) },
-      { a: 0.05, b: 0.35, c: rel(6, /underway/i, 2.0), d: 0.7 },
-      { a: 0.0, b: rel(7, /sped/i, 0.8), c: rel(7, /not|create/i, 2.0) },
+      { a: -0.3, b: rel(1, /kang/i, 0.4), c: rel(1, /announced/i, 1.3), d: rel(1, /twenty|thousand/i, 2.0) },
+      { a: -0.3, b: rel(2, /mixed|disappointed/i, 0.9), c: rel(2, /box|disappointed/i, 2.0) },
+      { a: -0.3, b: rel(3, /december/i, 0.4), c: rel(3, /guilty/i, 2.3), d: rel(3, /harassment|assault/i, 3.1) },
+      { a: -0.3, b: rel(4, /marvel/i, 0.05), c: 0.3, d: rel(4, /ways/i, 0.7) },
+      { a: -0.3, b: rel(5, /doom/i, 2.0), c: rel(5, /downey/i, 1.4) },
+      { a: -0.3, b: 0.35, c: rel(6, /underway/i, 2.0), d: 0.7 },
+      { a: -0.3, b: rel(7, /sped/i, 0.8), c: rel(7, /not|create/i, 2.0) },
     ];
     const hasCourt = !!M.court;
     const keys = sceneKeys(hasCourt);
