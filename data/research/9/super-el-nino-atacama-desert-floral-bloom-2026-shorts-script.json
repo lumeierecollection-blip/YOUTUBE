@@ -1,0 +1,47 @@
+{
+  "channel_id": "9",
+  "topic_slug": "super-el-nino-atacama-desert-floral-bloom-2026",
+  "format": "shorts",
+  "hook": "You won't believe how 2026 El Niño rains transformed Chile's dry Atacama Desert.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "You won't believe how 2026 El Niño rains transformed Chile's dry Atacama Desert.",
+      "text_overlay": {
+        "text": "Atacama Desert Bloom"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "In 2026, the Atacama Desert in Chile transformed into a massive garden. Winter rains near Copiapó broke records dating back to 1950. How did this barren landscape change so drastically?",
+      "text_overlay": {
+        "text": "Copiapó, Chile: 2026"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "El Niño's warm Pacific Ocean waters weakened high pressure systems that normally keep northern Chile dry.",
+      "text_overlay": {
+        "text": "Pacific Ocean Influence"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "AP News reported that heavy El Niño rains allowed dormant seeds in the Atacama Desert to sprout.",
+      "text_overlay": {
+        "text": "El Niño Impact"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "This 2026 event was the largest bloom of the satellite era.",
+      "text_overlay": {
+        "text": "Largest Satellite-Era Bloom"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.npr.org/2026/11/08/nx-s1-6023812/chile-desert-el-nino",
+    "https://science.nasa.gov/earth/earth-observatory/el-nino-rains-paint-the-atacama"
+  ]
+}
