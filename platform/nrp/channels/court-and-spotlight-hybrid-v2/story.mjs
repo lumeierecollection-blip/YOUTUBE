@@ -56,6 +56,7 @@ const S = (scene, text, claims = [], extra = {}) => ({ scene, text, claims, ...e
 // The hook follows the user's own example wording. The last two lines keep Feige's two points apart and attributed:
 // Doom was already underway before Majors was fired (K6, K7), and the firing accelerated things (K6).
 export const VARIANTS = [
+  // longest first; the runner takes the first whose narration fits MAX_NARRATION_SECONDS
   [
     S("hook", "Marvel's next villain wasn't supposed to be Doctor Doom, but Kang.", ["K1"]),
     S("plan", "The Kang Dynasty was announced in July twenty twenty-two.", ["K1", "K1b"]),
@@ -69,10 +70,30 @@ export const VARIANTS = [
   [
     S("hook", "Marvel's next villain wasn't supposed to be Doctor Doom, but Kang.", ["K1"]),
     S("plan", "The Kang Dynasty was announced in July twenty twenty-two.", ["K1", "K1b"]),
+    S("quantumania", "Then Quantumania got mixed reviews and disappointed at the box office.", ["K8"]),
+    S("verdict", "In December twenty twenty-three, Majors was found guilty of assault and harassment.", ["K3", "K3b"]),
+    S("parted", "Marvel dropped him that same day.", ["K4"]),
+    S("doom", "In July twenty twenty-four, Downey was revealed as Doom.", ["K5"]),
+    S("twist", "But Feige says Doom was well underway before Majors was fired.", ["K6", "K7"]),
+    S("payoff", "The firing sped things up, he says, but Doom came first.", ["K6"]),
+  ],
+  [
+    S("hook", "Marvel's next villain wasn't supposed to be Doctor Doom, but Kang.", ["K1"]),
+    S("plan", "The Kang Dynasty was announced in July twenty twenty-two.", ["K1", "K1b"]),
     S("quantumania", "Then Quantumania disappointed at the box office.", ["K8"]),
     S("verdict", "In December twenty twenty-three, Majors was found guilty of assault and harassment.", ["K3", "K3b"]),
     S("parted", "Marvel dropped him that same day.", ["K4"]),
-    S("doom", "In July twenty twenty-four, Downey was revealed as Doctor Doom.", ["K5"]),
+    S("doom", "In July twenty twenty-four, Downey was revealed as Doom.", ["K5"]),
+    S("twist", "But Feige says Doom was well underway before Majors was fired.", ["K6", "K7"]),
+    S("payoff", "The firing sped things up, he says, but Doom came first.", ["K6"]),
+  ],
+  [
+    S("hook", "Marvel's next villain wasn't supposed to be Doctor Doom, but Kang.", ["K1"]),
+    S("plan", "The Kang Dynasty was announced in July twenty twenty-two.", ["K1", "K1b"]),
+    S("quantumania", "Then Quantumania got mixed reviews and disappointed at the box office.", ["K8"]),
+    S("verdict", "In December twenty twenty-three, Majors was found guilty of assault.", ["K3", "K3b"]),
+    S("parted", "Marvel dropped him that same day.", ["K4"]),
+    S("doom", "In July twenty twenty-four, Downey was revealed as Doom.", ["K5"]),
     S("twist", "But Feige says Doom was well underway before Majors was fired.", ["K6", "K7"]),
     S("payoff", "The firing sped things up, he says, but Doom came first.", ["K6"]),
   ],
@@ -84,16 +105,6 @@ export const VARIANTS = [
     S("parted", "Marvel dropped him that same day.", ["K4"]),
     S("doom", "In July twenty twenty-four, Downey was revealed as Doom.", ["K5"]),
     S("twist", "But Feige says Doom was well underway before Majors was fired.", ["K6", "K7"]),
-    S("payoff", "The firing sped things up, he says, but Doom came first.", ["K6"]),
-  ],
-  [
-    S("hook", "Marvel's next villain wasn't supposed to be Doom, but Kang.", ["K1"]),
-    S("plan", "The Kang Dynasty was announced in July twenty twenty-two.", ["K1", "K1b"]),
-    S("quantumania", "Then Quantumania disappointed at the box office.", ["K8"]),
-    S("verdict", "In December twenty twenty-three, Majors was found guilty of assault.", ["K3", "K3b"]),
-    S("parted", "Marvel dropped him that same day.", ["K4"]),
-    S("doom", "In July twenty twenty-four, Downey was revealed as Doom.", ["K5"]),
-    S("twist", "But Feige says Doom was underway before Majors was fired.", ["K6", "K7"]),
     S("payoff", "The firing sped things up, he says, but Doom came first.", ["K6"]),
   ],
 ];

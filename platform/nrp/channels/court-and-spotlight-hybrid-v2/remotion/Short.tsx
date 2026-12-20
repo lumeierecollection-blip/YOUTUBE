@@ -15,7 +15,6 @@ import {PrintCutout} from '../collage/collagekit';
 import {TornStrip, InkLine} from '../collage/shapes';
 import {Mark} from '../collage/editorial';
 import {FlatPaper} from '../collage/materials';
-import {InkBlackout} from '../collage/transitions';
 import {VoxCamera} from '../collage/camera';
 import data from './data.json';
 
@@ -158,7 +157,7 @@ const S1: React.FC<{lf: number}> = ({lf}) => {
   return (
     <>
       <Field color={P.charcoal} seed={1} />
-      <Cam lf={lf} keys={[{at: 0, cx: 50, cy: 46, scale: 1.05}, {at: f(b.vi), cx: 50, cy: 46, scale: 1.0}, {at: dur(0), cx: 50, cy: 48, scale: 1.03}]}>
+      <Cam lf={lf} keys={[{at: 0, cx: 50, cy: 50, scale: 1.04}, {at: f(b.vi), cx: 50, cy: 50, scale: 1.0}, {at: f(b.kg), cx: 50, cy: 50, scale: 1.0}, {at: dur(0), cx: 50, cy: 50, scale: 1.03}]}>
         <Logo k="marvel" frame={lf} t={b.mv} cx={540} cy={cy} w={lw} fallback="MARVEL STUDIOS" />
         <Tag frame={lf} t={b.vi} text="Next villain" x={540} y={315} w={520} size={58} bg={P.paper} fg={P.ink} anchor="center" />
         <Slot frame={lf} t={b.vi + 0.05} x={40} y={420} w={490} h={880} filled={kangIn} />
@@ -171,7 +170,7 @@ const S1: React.FC<{lf: number}> = ({lf}) => {
         <Tag frame={lf} t={b.kg} text="Kang" x={285} y={1105} w={420} size={110} bg={P.red} fg={P.paper} rot={-3} font={PF} anchor="center" />
         <Tag frame={lf} t={b.kg + 0.1} text="Jonathan Majors, cast as Kang" x={285} y={1245} w={460} size={30} bg={P.paper} fg={P.ink} anchor="center" />
         {contrast > 0 ? <Stamp frame={lf} t={b.kg + 0.12} text="Not the plan" x={795} y={760} size={58} color={P.paper} rot={-12} /> : null}
-        {contrast > 0 ? <Stamp frame={lf} t={b.kg + 0.2} text="The plan" x={285} y={470} size={56} color={P.red} rot={6} /> : null}
+        <Tag frame={lf} t={b.kg + 0.15} text="The plan" x={60} y={440} w={250} size={48} bg={P.red} fg={P.paper} rot={-4} />
       </Cam>
     </>
   );
@@ -183,9 +182,9 @@ const S2: React.FC<{lf: number}> = ({lf}) => {
   return (
     <>
       <Field color={P.paper_deep} seed={2} />
-      <Cam lf={lf} keys={[{at: 0, cx: 46, cy: 44, scale: 1.08}, {at: dur(1), cx: 54, cy: 46, scale: 1.04}]}>
+      <Cam lf={lf} keys={[{at: 0, cx: 48.5, cy: 50, scale: 1.03}, {at: dur(1), cx: 51.5, cy: 50, scale: 1.03}]}>
         <Person k="majP" frame={lf} t={-0.2} x={20} y={470} w={540} rot={-2} enter="slide" />
-        <Tag frame={lf} t={0.05} text="Jonathan Majors as Kang" x={40} y={1205} w={520} size={44} bg={P.ink} fg={P.paper} rot={-2} />
+        <Tag frame={lf} t={0.05} text="Jonathan Majors as Kang" x={40} y={1150} w={520} size={44} bg={P.red} fg={P.paper} rot={-2} />
         <Logo k="kdlogo" frame={lf} t={b.kd} cx={540} cy={270} w={820} card rot={-1.5} fallback="THE KANG DYNASTY" />
         <Stamp frame={lf} t={b.an} text="Announced" x={810} y={640} size={64} color={P.red} rot={-8} />
         <Tag frame={lf} t={b.an + 0.12} text="at Comic-Con" x={810} y={740} w={380} size={40} bg={P.ink} fg={P.paper} anchor="center" />
@@ -203,10 +202,10 @@ const S3: React.FC<{lf: number}> = ({lf}) => {
   return (
     <>
       <Field color={P.charcoal} seed={3} />
-      <Cam lf={lf} keys={[{at: 0, cx: 52, cy: 40, scale: 1.12}, {at: f(b.mx), cx: 50, cy: 46, scale: 1.0}, {at: dur(2), cx: 50, cy: 47, scale: 1.04}]}>
+      <Cam lf={lf} keys={[{at: 0, cx: 50, cy: 48, scale: 1.08}, {at: f(b.q), cx: 50, cy: 50, scale: 1.0}, {at: dur(2), cx: 50, cy: 50, scale: 1.03}]}>
         <PrintBox src={photo('majQ')} frame={lf} t={-0.3} x={-20} y={110} w={1120} h={1180} pos="45% 30%" border={0} grade="grayscale(1) contrast(1.15) brightness(0.8)" push={[1.02, 1.1]} />
         <Logo k="qlogo" frame={lf} t={b.q} cx={540} cy={250} w={900} card rot={-1} fallback="QUANTUMANIA" />
-        <Tag frame={lf} t={b.q + 0.15} text="In cinemas · Feb 17, 2023" x={540} y={400} w={620} size={40} bg={P.ink} fg={P.gold} anchor="center" rot={1} />
+        <Tag frame={lf} t={b.q + 0.15} text="In cinemas · Feb 17, 2023" x={540} y={450} w={620} size={40} bg={P.ink} fg={P.gold} anchor="center" rot={1} />
         <Tag frame={lf} t={b.q + 0.15} text="Jonathan Majors as Kang, Quantumania event, Feb 2023" x={540} y={1210} w={900} size={26} bg="rgba(14,15,18,.8)" fg={P.paper} anchor="center" />
         {said(2, 'mixed') && lf >= f(b.mx) ? (
           <TornStrip box={{x: 5, y: 44, w: 90, h: 8.4}} rot={-2} color={P.paper} seed={3} jag={5}>
@@ -229,10 +228,10 @@ const Card: React.FC<{frame: number; t: number; head: string; headBg: string; li
   const p = ramp(frame, t, 0.3);
   return (
     <div style={{position: 'absolute', left: x, top: y, width: w, transform: `translateX(${(1 - p) * 460}px) rotate(${rot}deg)`, opacity: p, filter: 'drop-shadow(0 10px 14px rgba(0,0,0,.45))'}}>
-      <div style={{background: headBg, color: P.paper, fontFamily: AN, fontWeight: 700, fontSize: 60, letterSpacing: '0.05em', padding: '10px 24px'}}>{head}</div>
+      <div style={{background: headBg, color: P.paper, fontFamily: AN, fontWeight: 700, fontSize: 54, letterSpacing: '0.05em', padding: '8px 22px'}}>{head}</div>
       <div style={{background: P.paper, color: P.ink, padding: '16px 22px 20px'}}>
         {lines.map((l, i) => (
-          <div key={i} style={{fontFamily: AN, fontWeight: 700, fontSize: 42, lineHeight: 1.1, textTransform: 'uppercase', marginTop: i ? 10 : 0, opacity: ramp(frame, t + 0.15 + i * 0.2, 0.2)}}>{l}</div>
+          <div key={i} style={{fontFamily: AN, fontWeight: 700, fontSize: 36, lineHeight: 1.08, textTransform: 'uppercase', marginTop: i ? 8 : 0, opacity: ramp(frame, t + 0.15 + i * 0.2, 0.2)}}>{l}</div>
         ))}
       </div>
     </div>
@@ -270,14 +269,14 @@ const S4: React.FC<{lf: number}> = ({lf}) => {
   return (
     <>
       <Field color={P.ink} seed={4} />
-      <Cam lf={lf} keys={[{at: 0, cx: 52, cy: 36, scale: 1.1}, {at: f(b.jm), cx: 50, cy: 44, scale: 1.0}, {at: dur(3), cx: 50, cy: 46, scale: 1.03}]}>
+      <Cam lf={lf} keys={[{at: 0, cx: 50, cy: 48.5, scale: 1.05}, {at: f(b.jm), cx: 50, cy: 50, scale: 1.0}, {at: dur(3), cx: 50, cy: 50, scale: 1.02}]}>
         <PrintBox src={photo(k)} frame={lf} t={-0.3} x={40} y={110} w={1000} h={450} rot={1} pos="50% 40%" />
         <Tag frame={lf} t={0} text="Manhattan Criminal Court" x={70} y={480} w={520} size={32} bg={P.ink} fg={P.paper} rot={-1} />
         <CaseLine frame={lf} t={b.dec} dropT={9999} />
-        <Person k="majV" frame={lf} t={b.jm} x={20} y={770} w={430} rot={-2} />
-        <Tag frame={lf} t={b.jm + 0.05} text="Jonathan Majors" x={30} y={1225} w={430} size={46} bg={P.paper} fg={P.ink} rot={-2} />
-        <Card frame={lf} t={b.gu} head="GUILTY" headBg={P.red} lines={['Reckless assault, 3rd degree', 'Harassment (a violation)']} x={480} y={780} w={570} rot={-1.2} />
-        <Card frame={lf} t={said(3, 'harassment') ? b.ha : b.as + 0.45} head="ACQUITTED" headBg={P.grey} lines={['Another assault charge', 'Aggravated harassment']} x={480} y={1040} w={570} rot={1.2} />
+        <Person k="majV" frame={lf} t={b.jm} x={30} y={760} w={400} rot={-2} />
+        <Tag frame={lf} t={b.jm + 0.05} text="Jonathan Majors" x={30} y={1190} w={420} size={46} bg={P.paper} fg={P.ink} rot={-2} />
+        <Card frame={lf} t={b.gu} head="GUILTY" headBg={P.red} lines={['Reckless assault, 3rd degree', 'Harassment (a violation)']} x={470} y={760} w={580} rot={-1.2} />
+        <Card frame={lf} t={b.gu + 0.7} head="ACQUITTED" headBg={P.grey} lines={['Another assault charge', 'Aggravated harassment']} x={470} y={1040} w={580} rot={1.2} />
       </Cam>
     </>
   );
@@ -288,22 +287,30 @@ const S5: React.FC<{lf: number}> = ({lf}) => {
   const b = SC[4].b;
   const link = interpolate(lf, [f(b.mv + 0.05), f(b.mv + 0.3)], [0, 1], clamp);
   const sev = ramp(lf, b.dp, 0.35);
+  const y = 560;
+  const half = (x1: number, x2: number, sign: number) => (
+    <svg width={W} height={1920} style={{position: 'absolute', inset: 0}}>
+      <g transform={`rotate(${sign * 22 * sev} ${sign < 0 ? x1 : x2} ${y})`}>
+        <line x1={x1} y1={y} x2={x1 + (x2 - x1) * link} y2={y} stroke={P.ink} strokeWidth={16} strokeLinecap="round" />
+      </g>
+    </svg>
+  );
   return (
     <>
       <Field color={P.paper} seed={5} />
-      <Cam lf={lf} keys={[{at: 0, cx: 50, cy: 40, scale: 1.04}, {at: dur(4), cx: 50, cy: 42, scale: 1.0}]}>
-        <div style={{position: 'absolute', inset: 0, transform: `translateX(${-sev * 90}px) rotate(${-sev * 2}deg)`}}>
-          <Person k="majX" frame={lf} t={-0.2} x={40} y={300} w={430} rot={-2} dim={sev * 0.8} />
-          <Tag frame={lf} t={0} text="Majors" x={70} y={800} w={300} size={52} bg={P.ink} fg={P.paper} rot={-2} />
-          {/* left half of the link */}
-          <svg width={W} height={1920} style={{position: 'absolute', inset: 0}}><line x1={470} y1={560} x2={470 + 70 * link} y2={560} stroke={P.ink} strokeWidth={14} strokeLinecap="round" /></svg>
+      <Cam lf={lf} keys={[{at: 0, cx: 50, cy: 50, scale: 1.0}, {at: dur(4), cx: 50, cy: 50, scale: 1.04}]}>
+        <div style={{position: 'absolute', inset: 0, transform: `translateX(${-sev * 70}px)`}}>
+          <Person k="majX" frame={lf} t={-0.2} x={60} y={330} w={390} rot={-2} dim={sev * 0.8} />
+          <Tag frame={lf} t={0} text="Majors" x={80} y={790} w={300} size={52} bg={P.ink} fg={P.paper} rot={-2} />
+          {half(460, 535, -1)}
         </div>
-        <div style={{position: 'absolute', inset: 0, transform: `translateX(${sev * 90}px) rotate(${sev * 2}deg)`}}>
-          <Logo k="marvelw" frame={lf} t={b.mv} cx={800} cy={560} w={420} card fallback="MARVEL STUDIOS" />
-          <svg width={W} height={1920} style={{position: 'absolute', inset: 0}}><line x1={610 - 70 * link} y1={560} x2={610} y2={560} stroke={P.ink} strokeWidth={14} strokeLinecap="round" /></svg>
+        <div style={{position: 'absolute', inset: 0, transform: `translateX(${sev * 70}px)`}}>
+          <Logo k="marvelw" frame={lf} t={b.mv} cx={790} cy={y} w={300} card fallback="MARVEL STUDIOS" />
+          {half(535, 606, 1)}
         </div>
-        <Stamp frame={lf} t={b.dp} text="Dropped" x={540} y={1000} size={120} color={P.red} rot={-6} />
-        <Tag frame={lf} t={b.sd} text="Dec 18, 2023 · the day of the verdict" x={540} y={1150} w={900} size={44} bg={P.ink} fg={P.gold} anchor="center" rot={1} />
+        {sev > 0 && sev < 1 ? <div style={{position: 'absolute', left: 535 - 60, top: y - 60, width: 120, height: 120, borderRadius: '50%', background: `radial-gradient(circle, ${P.red} 0%, rgba(200,50,43,0) 70%)`, opacity: 1 - sev}} /> : null}
+        <Stamp frame={lf} t={b.dp} text="Dropped" x={540} y={980} size={130} color={P.red} rot={-6} />
+        <Tag frame={lf} t={b.sd} text="Dec 18, 2023 · the day of the verdict" x={540} y={1140} w={900} size={44} bg={P.ink} fg={P.paper} anchor="center" rot={1} />
       </Cam>
     </>
   );
@@ -312,23 +319,21 @@ const S5: React.FC<{lf: number}> = ({lf}) => {
 // ---- scene 6: "In July twenty twenty-four, Robert Downey Junior was revealed as Doctor Doom." -------------------------
 const S6: React.FC<{lf: number}> = ({lf}) => {
   const b = SC[5].b;
-  const eq = ramp(lf, b.rv, 0.25);
-  const big = ramp(lf, b.dr, 0.3);
   return (
     <>
       <Field color={P.ink} seed={6} />
-      <Cam lf={lf} keys={[{at: 0, cx: 50, cy: 34, scale: 1.12}, {at: f(b.rd), cx: 50, cy: 44, scale: 1.0}, {at: dur(5), cx: 50, cy: 46, scale: 1.04}]}>
+      <Cam lf={lf} keys={[{at: 0, cx: 50, cy: 47, scale: 1.06}, {at: f(b.rd), cx: 50, cy: 50, scale: 1.0}, {at: dur(5), cx: 50, cy: 50, scale: 1.03}]}>
         {has('hallh') ? <PrintBox src={photo('hallh')} frame={lf} t={-0.3} x={-10} y={110} w={1100} h={620} pos="50% 50%" border={0} grade="grayscale(1) contrast(1.1) brightness(0.62)" /> : null}
         <Tag frame={lf} t={0} text="Comic-Con, Hall H" x={60} y={150} w={420} size={36} bg={P.paper} fg={P.ink} rot={-1} />
-        <DateDrop frame={lf} t={b.jl} text="JULY 2024" x={60} y={230} size={150} color={P.gold} />
-        <div style={{position: 'absolute', left: 0, right: 0, top: 640, textAlign: 'center', fontFamily: PF, fontWeight: 900, fontSize: 330, lineHeight: 1, color: P.red, opacity: 0.9 * big, transform: `scale(${1.3 - 0.3 * big})`, letterSpacing: '-0.02em'}}>DOOM</div>
-        <Person k="rdj" frame={lf} t={b.rd} x={30} y={600} w={460} rot={-1} />
-        <Tag frame={lf} t={b.rd + 0.05} text="Robert Downey Jr." x={40} y={1215} w={430} size={46} bg={P.paper} fg={P.ink} rot={-2} />
-        <div style={{position: 'absolute', left: 495, top: 830, fontFamily: PF, fontWeight: 900, fontSize: 150, color: P.paper, opacity: eq, transform: `scale(${0.6 + 0.4 * eq})`}}>=</div>
-        <Person k="doom2" frame={lf} t={b.dr} x={590} y={600} w={460} rot={1.5} />
-        <Tag frame={lf} t={b.dr + 0.05} text="Doctor Doom" x={600} y={1190} w={440} size={58} bg={P.red} fg={P.paper} rot={2} font={PF} />
-        <Tag frame={lf} t={b.dr + 0.15} text="Fan in costume at Comic-Con 2024" x={600} y={1272} w={440} size={22} bg={P.paper} fg={P.ink} rot={2} />
-        <Logo k="dslogo" frame={lf} t={b.dr + 0.25} cx={760} cy={520} w={480} card rot={2} fallback="AVENGERS: DOOMSDAY" />
+        <DateDrop frame={lf} t={b.jl} text="JULY 2024" x={60} y={210} size={130} color={P.gold} />
+        <Person k="rdj" frame={lf} t={b.rd} x={20} y={560} w={420} rot={-1} />
+        <Tag frame={lf} t={b.rd + 0.05} text="Robert Downey Jr." x={30} y={1180} w={420} size={46} bg={P.paper} fg={P.ink} rot={-2} />
+        <Stamp frame={lf} t={b.rv} text="as" x={470} y={860} size={70} color={P.paper} rot={-4} />
+        <Person k="doom2" frame={lf} t={b.dr} x={470} y={700} w={600} rot={1.5} />
+        <Tag frame={lf} t={b.dr + 0.05} text="Doctor Doom" x={560} y={1150} w={440} size={58} bg={P.red} fg={P.paper} rot={2} font={PF} />
+        <Tag frame={lf} t={b.dr + 0.15} text="Fan in costume at Comic-Con, July 2024" x={560} y={1236} w={470} size={22} bg={P.paper} fg={P.ink} rot={2} />
+        <Logo k="dslogo" frame={lf} t={b.jl + 0.45} cx={800} cy={470} w={380} card rot={2} fallback="AVENGERS: DOOMSDAY" />
+        <Tag frame={lf} t={b.jl + 0.6} text="Title announced July 2024" x={800} y={600} w={380} size={28} bg={P.ink} fg={P.gold} anchor="center" rot={2} />
       </Cam>
     </>
   );
@@ -341,7 +346,7 @@ const S7: React.FC<{lf: number}> = ({lf}) => {
   return (
     <>
       <Field color={P.paper_deep} seed={7} />
-      <Cam lf={lf} keys={[{at: 0, cx: 48, cy: 40, scale: 1.06}, {at: f(b.mj), cx: 50, cy: 44, scale: 1.0}, {at: dur(6), cx: 50, cy: 45, scale: 1.02}]}>
+      <Cam lf={lf} keys={[{at: 0, cx: 49, cy: 50, scale: 1.03}, {at: f(b.mj), cx: 50, cy: 50, scale: 1.0}, {at: dur(6), cx: 50, cy: 50, scale: 1.02}]}>
         <Person k="feige" frame={lf} t={b.kf} x={10} y={140} w={470} rot={-2} />
         <Tag frame={lf} t={b.kf + 0.05} text="Kevin Feige" x={20} y={700} w={430} size={62} bg={P.ink} fg={P.paper} rot={-2} font={PF} />
         <Tag frame={lf} t={b.kf + 0.15} text="President, Marvel Studios" x={20} y={800} w={430} size={32} bg={P.paper} fg={P.ink} rot={-2} />
@@ -357,7 +362,7 @@ const S7: React.FC<{lf: number}> = ({lf}) => {
         ) : null}
         <Person k="doom3" frame={lf} t={b.dm} x={830} y={680} w={220} rot={6} />
         <Tag frame={lf} t={b.mj} text="Before Majors was fired" x={540} y={1000} w={720} size={58} bg={P.red} fg={P.paper} anchor="center" rot={-1} />
-        <InkLine points={[[50, 56.5], [52, 62], [56, 67.5]]} progress={arrow} color={P.ink} widthPctH={0.45} arrow />
+        <InkLine points={[[52, 56.8], [56, 60.5], [60, 63.8]]} progress={arrow} color={P.ink} widthPctH={0.45} arrow />
       </Cam>
     </>
   );
@@ -370,7 +375,7 @@ const S8: React.FC<{lf: number}> = ({lf}) => {
   return (
     <>
       <Field color={P.charcoal} seed={8} />
-      <Cam lf={lf} keys={[{at: 0, cx: 50, cy: 44, scale: 1.06}, {at: end, cx: 50, cy: 46, scale: 1.0}]}>
+      <Cam lf={lf} keys={[{at: 0, cx: 50, cy: 50, scale: 1.04}, {at: end, cx: 50, cy: 50, scale: 1.0}]}>
         <Tag frame={lf} t={b.fi} text="The firing" x={60} y={150} w={460} size={70} bg={P.paper} fg={P.ink} rot={-2} font={PF} />
         <Tag frame={lf} t={b.sp} text="Sped things up" x={60} y={260} w={540} size={70} bg={P.red} fg={P.paper} rot={1.5} font={PF} />
         <Person k="feige2" frame={lf} t={b.hs} x={40} y={420} w={330} rot={-3} />
@@ -380,11 +385,10 @@ const S8: React.FC<{lf: number}> = ({lf}) => {
             <div style={{fontFamily: AN, fontWeight: 700, fontSize: 22, letterSpacing: '0.04em', color: 'rgba(14,15,18,.75)', marginTop: 10}}>FEIGE TO VARIETY</div>
           </div>
         ) : null}
-        <Person k="doom4" frame={lf} t={b.dm} x={540} y={330} w={470} rot={2} />
-        <Tag frame={lf} t={b.dm} text="Doom" x={780} y={1060} w={420} size={120} bg={P.red} fg={P.paper} rot={-3} font={PF} anchor="center" />
-        <Tag frame={lf} t={b.cf} text="came first" x={780} y={1200} w={420} size={56} bg={P.paper} fg={P.ink} rot={2} anchor="center" />
+        <Person k="doom4" frame={lf} t={b.dm} x={640} y={250} w={370} rot={2} />
+        <Tag frame={lf} t={b.dm} text="Doom" x={800} y={930} w={420} size={120} bg={P.red} fg={P.paper} rot={-3} font={PF} anchor="center" />
+        <Tag frame={lf} t={b.cf} text="came first" x={800} y={1075} w={420} size={60} bg={P.paper} fg={P.ink} rot={2} anchor="center" />
       </Cam>
-      <InkBlackout frame={lf} start={end - f(0.3)} dur={9} color={P.ink} />
     </>
   );
 };
@@ -397,7 +401,7 @@ const Rail: React.FC<{frame: number}> = ({frame}) => {
   const o = interpolate(frame, [f(first), f(first + 0.25)], [0, 1], clamp);
   if (o <= 0) return null;
   const nodes = [
-    {d: 'JUL 2022', t: 'KANG DYNASTY ANNOUNCED', at: at(1, 'jl')},
+    {d: 'JUL 2022', t: 'KANG DYNASTY', at: at(1, 'jl')},
     {d: 'FEB 2023', t: 'QUANTUMANIA', at: at(2, 'q')},
     {d: 'DEC 2023', t: frame >= f(at(4, 'dp')) ? 'VERDICT · DROPPED' : 'VERDICT', at: at(3, 'dec')},
     {d: 'JUL 2024', t: 'DOOM REVEALED', at: at(5, 'jl')},
@@ -423,7 +427,7 @@ const Rail: React.FC<{frame: number}> = ({frame}) => {
       {bar > 0 ? (
         <>
           <div style={{position: 'absolute', left: barL, top: -36, width: XS[3] - barL, height: 26, background: `linear-gradient(90deg, rgba(200,50,43,0) 0%, ${P.red} 34%)`}} />
-          <div style={{position: 'absolute', left: XS[3] - 520, width: 520, top: -74, textAlign: 'right', fontFamily: AN, fontWeight: 700, fontSize: 28, color: P.paper, opacity: bar, letterSpacing: '0.03em', textShadow: '0 2px 6px rgba(0,0,0,.7)'}}>DOOM UNDERWAY · START DATE NOT GIVEN</div>
+          <div style={{position: 'absolute', left: XS[3] - 600, width: 600, top: -84, textAlign: 'right', opacity: bar * (1 - fastO)}}><span style={{background: P.ink, color: P.paper, fontFamily: AN, fontWeight: 700, fontSize: 28, letterSpacing: '0.03em', padding: '4px 12px'}}>DOOM UNDERWAY · START DATE NOT GIVEN</span></div>
         </>
       ) : null}
       {fastO > 0 ? (
@@ -433,7 +437,7 @@ const Rail: React.FC<{frame: number}> = ({frame}) => {
           ))}
         </div>
       ) : null}
-      {fastO > 0 ? <div style={{position: 'absolute', left: XS[2], width: XS[3] - XS[2], top: -40, textAlign: 'center', fontFamily: AN, fontWeight: 700, fontSize: 28, color: P.red, opacity: fastO, letterSpacing: '0.04em', textShadow: '0 2px 6px rgba(0,0,0,.5)'}}>ACCELERATED</div> : null}
+      {fastO > 0 ? <div style={{position: 'absolute', left: XS[2] - 60, width: XS[3] - XS[2] + 120, top: -84, textAlign: 'center', opacity: fastO}}><span style={{background: P.paper, color: P.red, fontFamily: AN, fontWeight: 700, fontSize: 30, letterSpacing: '0.04em', padding: '4px 14px'}}>ACCELERATED</span></div> : null}
       {nodes.map((n, i) => {
         if (i > cur) return null;
         const active = i === cur;
@@ -491,8 +495,10 @@ export const Short: React.FC = () => {
       <CollageFilters />
       {SCENES.map((Sx, i) => {
         const s = f(SC[i].start), e = f(SC[i].end);
-        if (frame < s - 7 || frame > e + 1) return null;
-        const p = i === 0 ? 1 : interpolate(frame, [s - 7, s], [0, 1], {...clamp, easing: Easing.out(Easing.quad)});
+        // the next scene slides in over its own first 7 frames, so the last word of a scene (often the name it reveals)
+        // stays on screen until the next sentence starts
+        if (frame < s || frame > e + 8) return null;
+        const p = i === 0 ? 1 : interpolate(frame, [s, s + 7], [0, 1], {...clamp, easing: Easing.out(Easing.quad)});
         const tr = i === 0 ? 'none' : i % 2 === 1 ? `translateX(${(1 - p) * 1080}px)` : `translateY(${(1 - p) * 1920}px)`;
         return (
           <AbsoluteFill key={i} style={{transform: tr, overflow: 'hidden', boxShadow: '0 0 40px rgba(0,0,0,.5)'}}>
