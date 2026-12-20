@@ -34,6 +34,7 @@ const PHOTOS = {
   doom1: { t: ["File:Cosplay of Doctor Doom at GalaxyCon Richmond 2020 (49667247426).jpg", "File:Cosplay of Doctor Doom at Florida Supercon 2013 (9359723545).jpg"], subject: "Doctor Doom cosplayer, GalaxyCon Richmond 2020 (a fan in costume, not a film still)", note: "COSPLAY PHOTO", cut: true },
   doom2: { t: ["File:Doctor Doom Cosplayer at the 2024 Comic-Con International.jpg", "File:Doctor Doom Cosplayer at the 2023 Comic-Con International.jpg"], subject: "Doctor Doom cosplayer at San Diego Comic-Con 2024 (a fan in costume, not Downey)", note: "COSPLAY PHOTO", cut: true },
   doom3: { t: ["File:LBCC 2013 - Doctor Doom (11027746756) (cropped).jpg", "File:LBCC 2013 - Doctor Doom (11027746756).jpg"], subject: "Doctor Doom cosplayer, Long Beach Comic Con 2013", note: "COSPLAY PHOTO", cut: true },
+  doom4: { t: ["File:Cosplay of Doctor Doom at Florida Supercon 2013 (9359723545).jpg", "File:Cosplay of Doctor Doom at Florida Supercon 2013 (9362501728).jpg"], subject: "Doctor Doom cosplayer, Florida Supercon 2013", note: "COSPLAY PHOTO", cut: true },
   majK: { t: ["File:JonathanMajors-byPhilipRomano.jpg"], subject: "Jonathan Majors, the actor cast as Kang (portrait, not from any event in this story)", note: "FILE PHOTO", cut: true },
   majP: { t: ["File:Jonathan Majors.jpg"], subject: "Jonathan Majors (portrait, 2026)", note: "FILE PHOTO", cut: true },
   majQ: { t: ["File:Jonathan Majors (52665026913).jpg"], subject: "Jonathan Majors at a Quantumania event, February 2023", note: "QUANTUMANIA EVENT, FEB 2023" },
@@ -115,7 +116,7 @@ const hfRun = (proj, env, win) => (args, timeout) => spawnSync("npx", ["--yes", 
 
 // Pictures on screen per scene, in order of appearance (checked below: no photograph is reused anywhere in the film;
 // the two Marvel Studios marks are the company named twice).
-const SCENE_PICS = [["marvel", "doom1", "majK"], ["kdlogo", "majP"], ["qlogo", "majQ"], ["court", "majV"], ["marvelw", "majX"], ["hallh", "rdj", "doom2", "dslogo"], ["feige", "doom3"], ["feige2"]];
+const SCENE_PICS = [["marvel", "doom1", "majK"], ["kdlogo", "majP"], ["qlogo", "majQ"], ["court", "majV"], ["marvelw", "majX"], ["hallh", "rdj", "doom2", "dslogo"], ["feige", "doom3"], ["feige2", "doom4"]];
 
 export default {
   engines: [VOX, MG, FOLEY, EARSHOT, RSKILLS, GOD, LOGO],
@@ -161,7 +162,12 @@ export default {
         const pf = sh("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=pix_fmt,width,height", "-of", "csv=p=0", outp]).stdout.trim();
         cutLog.push(`${k}: probe ${pf}`);
         const [w, h, fmt] = pf.split(",");
-        if (/rgba|argb|bgra|ya8|yuva|gbrap|pal8/.test(fmt || pf)) PH[k] = { ...PH[k], cut: true, cutAspect: +(w / h).toFixed(4) };
+        if (/rgba|argb|bgra|ya8|yuva|gbrap|pal8/.test(fmt || pf)) {
+          const cr = spawnSync(PYBIN, [join(HERE, "crop.py"), outp], { encoding: "utf8" });
+          const [cw, ch] = String(cr.stdout || "").trim().split(",").map(Number);
+          cutLog.push(`${k}: cropped to visible pixels -> ${cr.status === 0 ? `${cw}x${ch}` : "crop failed, full canvas kept: " + String(cr.stderr).slice(-200)}`);
+          PH[k] = { ...PH[k], cut: true, cutAspect: cr.status === 0 && cw && ch ? +(cw / ch).toFixed(4) : +(w / h).toFixed(4) };
+        }
         else cutLog.push(`${k}: no alpha channel, discarded`);
       }
       log("cutout", k, PH[k].cut ? "made" : "not made, photo print used");
