@@ -1,0 +1,87 @@
+{
+  "topic_slug": "california-coastal-waters-record-heat-nasa-2026",
+  "strongest_angle": "NASA Earth Observatory and Live Science reported in December 2026 that California coastal waters experienced surface temperatures more than 9 degrees Fahrenheit above average, driven by El Niño and a prolonged marine heat wave.",
+  "key_facts": [
+    {
+      "fact": "On December 14, 2026, NASA Earth Observatory published a heat map revealing California coastal waters were more than 9 degrees Fahrenheit (5 degrees Celsius) warmer than average.",
+      "source_url": "https://www.livescience.com/planet-earth/climate-change/nasa-map-shows-unprecedented-el-nino-fueling-californias-record-marine-heat-wave",
+      "source_name": "Live Science",
+      "confidence": "high"
+    },
+    {
+      "fact": "Scientific American reported on December 16, 2026, that sea surface temperatures off California were hovering above 70 degrees Fahrenheit south of Santa Barbara and in the 60s to the north.",
+      "source_url": "https://www.scientificamerican.com/article/californias-ocean-is-turning-tropical-amid-a-devastating-heat-wave",
+      "source_name": "Scientific American",
+      "confidence": "high"
+    },
+    {
+      "fact": "Earth.com reported on December 14, 2026, that instruments at a buoy in Monterey Bay recorded water anomalies about 200 feet below the surface.",
+      "source_url": "https://www.earth.com/climate/californias-ocean-heat-wave-runs-deeper-than-the-surface",
+      "source_name": "Earth.com",
+      "confidence": "high"
+    },
+    {
+      "fact": "Live Science noted on December 16, 2026, that researchers had been monitoring the marine heat wave since before the official onset of El Niño on June 11.",
+      "source_url": "https://www.livescience.com/planet-earth/climate-change/nasa-map-shows-unprecedented-el-nino-fueling-californias-record-marine-heat-wave",
+      "source_name": "Live Science",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Temperature anomaly above average",
+      "value": 9,
+      "unit": "degrees Fahrenheit",
+      "source_url": "https://www.livescience.com/planet-earth/climate-change/nasa-map-shows-unprecedented-el-nino-fueling-californias-record-marine-heat-wave"
+    },
+    {
+      "label": "Temperature anomaly above average in Celsius",
+      "value": 5,
+      "unit": "degrees Celsius",
+      "source_url": "https://www.livescience.com/planet-earth/climate-change/nasa-map-shows-unprecedented-el-nino-fueling-californias-record-marine-heat-wave"
+    },
+    {
+      "label": "Sea surface temperature south of Santa Barbara",
+      "value": 70,
+      "unit": "degrees Fahrenheit",
+      "source_url": "https://www.scientificamerican.com/article/californias-ocean-is-turning-tropical-amid-a-devastating-heat-wave"
+    },
+    {
+      "label": "Depth of instruments below the Monterey Bay buoy",
+      "value": 200,
+      "unit": "feet",
+      "source_url": "https://www.earth.com/climate/californias-ocean-heat-wave-runs-deeper-than-the-surface"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "NASA Earth Observatory",
+      "kind": "organization"
+    },
+    {
+      "name": "California",
+      "kind": "place"
+    },
+    {
+      "name": "Santa Barbara",
+      "kind": "place"
+    },
+    {
+      "name": "Monterey Bay",
+      "kind": "place"
+    },
+    {
+      "name": "Live Science",
+      "kind": "organization"
+    },
+    {
+      "name": "Scientific American",
+      "kind": "organization"
+    },
+    {
+      "name": "Earth.com",
+      "kind": "organization"
+    }
+  ]
+}
