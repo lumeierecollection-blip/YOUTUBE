@@ -100,7 +100,7 @@ const S3: React.FC<{lf: number}> = ({lf}) => {
             <Mark frame={lf} start={f(b.b + 0.05)} dur={14} color={P.gold} cjk={false}>MIXED REVIEWS</Mark>
           </div>
         </TornStrip>
-        <Label frame={lf} at={b.c} text="Box-office disappointment" x={70} y={1330} w={940} size={58} bg={P.red} fg={P.paper} rot={1.5} />
+        <Label frame={lf} at={b.c} text="Box-office disappointment" x={70} y={1010} w={940} size={58} bg={P.red} fg={P.paper} rot={1.5} />
         <Label frame={lf} at={b.b - 0.1} text="Quantumania · Feb 2023" x={80} y={150} w={700} size={44} bg={P.ink} fg={P.paper} rot={-2} />
       </Cam>
     </>
