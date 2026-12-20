@@ -181,10 +181,10 @@ export default {
     if (sc.length !== 8) throw new Error("expected 8 sentences, got " + sc.length);
     const Ts = sc.map((s, i) => (i === 0 ? 0 : Math.max(0, s.start - 0.02)));
     const Te = sc.map((s, i) => (i < 7 ? Ts[i + 1] : D));
-    const missed = [];
+    const missed = [], said = sc.map(() => []);
     const rel = (i, re, dflt, name) => {
       const w = timing.words.find((x) => x.start >= Ts[i] - 0.05 && x.start < Te[i] && re.test(x.text.replace(/[^A-Za-z'-]/g, "")));
-      if (!w) missed.push(`${sc[i].scene}.${name}`);
+      if (!w) missed.push(`${sc[i].scene}.${name}`); else said[i].push(name);
       const v = w ? w.start - Ts[i] : dflt;
       return +Math.min(Math.max(v, 0.02), Math.max(0.1, Te[i] - Ts[i] - 0.3)).toFixed(3);
     };
@@ -203,7 +203,7 @@ export default {
 
     const short = (a) => clean(a).replace(/\s+from\s.*$/i, "").replace(/^Photo by\s+/i, "").slice(0, 22).toUpperCase();
     const credit = (i) => SCENE_PICS[i].filter((k) => M[k]).map((k) => (M[k].kind === "logo" ? `LOGO: COMMONS (${M[k].licence.toUpperCase()})` : `${short(M[k].photographer)} (${M[k].licence.toUpperCase()})${/COSPLAY/.test(PHOTOS[k].note) ? " · COSPLAY" : ""}`)).join("  ·  ");
-    const scenes = sc.map((s, i) => ({ id: s.scene, start: +Ts[i].toFixed(3), end: +Te[i].toFixed(3), b: B[i], credit: credit(i), pics: SCENE_PICS[i].filter((k) => M[k]) }));
+    const scenes = sc.map((s, i) => ({ id: s.scene, start: +Ts[i].toFixed(3), end: +Te[i].toFixed(3), b: B[i], credit: credit(i), pics: SCENE_PICS[i].filter((k) => M[k]), said: said[i] }));
     const data = { pal: PAL, scenes, photos: PH, words: timing.words, fps: 30, duration: D };
 
     if (process.env.NRP_PREP === "1") {
