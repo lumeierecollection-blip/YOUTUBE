@@ -1,0 +1,61 @@
+{
+  "topic_slug": "nasa-imap-maps-heliosphere-edge-dec-2026",
+  "strongest_angle": "Examine how NASA's Interstellar Mapping and Acceleration Probe reveals wispy filaments, narrow ribbons, and lobes at the 2026 solar system edge.",
+  "key_facts": [
+    {
+      "fact": "Results from the first six months of NASA’s IMAP mission reveal new structures and details about the shape of the heliosphere published on December 8, 2026.",
+      "source_url": "https://science.nasa.gov/science-research/heliophysics/nasas-imap-reveals-new-structures-at-solar-systems-edge",
+      "source_name": "NASA Science",
+      "confidence": "high"
+    },
+    {
+      "fact": "IMAP's high resolution reveals the Ribbon discovered by IBEX to be far narrower than expected according to findings reported in December 2026.",
+      "source_url": "https://www.space.com/astronomy/solar-system/nasa-maps-previously-unknown-structures-at-the-most-distant-edges-of-our-solar-system",
+      "source_name": "Space.com",
+      "confidence": "high"
+    },
+    {
+      "fact": "Researchers interpret the new Filament structure as possible evidence of a large vortex, with investigations published on December 14, 2026.",
+      "source_url": "https://orbital-wire.com/astronomy-astrophysics/nasa-imap-reveals-heliosphere-edge-structures",
+      "source_name": "Orbital Wire",
+      "confidence": "medium"
+    },
+    {
+      "fact": "The IMAP mission data shows a new structure in the central region of the heliotail created by fast and slow solar wind streams in December 2026.",
+      "source_url": "https://science.nasa.gov/svs/multimedia-nasa-finds-new-structures-at-solar-systems-edge",
+      "source_name": "NASA Science",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Mission months of initial results",
+      "value": 6,
+      "unit": "months",
+      "source_url": "https://science.nasa.gov/science-research/heliophysics/nasas-imap-reveals-new-structures-at-solar-systems-edge"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "NASA",
+      "kind": "organization"
+    },
+    {
+      "name": "IMAP",
+      "kind": "object"
+    },
+    {
+      "name": "IBEX",
+      "kind": "object"
+    },
+    {
+      "name": "Mara Johnson-Groh",
+      "kind": "person"
+    },
+    {
+      "name": "Keith Cooper",
+      "kind": "person"
+    }
+  ],
+  "quotes": []
+}

@@ -1,0 +1,57 @@
+{
+  "channel_id": "11",
+  "topic_slug": "nasa-imap-maps-heliosphere-edge-dec-2026",
+  "format": "shorts",
+  "hook": "NASA’s IMAP mission just revealed hidden structures at the edge of our solar system.",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "00:00-00:04",
+      "voiceover": "NASA’s IMAP mission just revealed hidden structures at the edge of our solar system.",
+      "visual_cue": "CGI animation of the sun and the heliosphere boundary.",
+      "text_overlay": {
+        "text": "Hidden Solar Edge"
+      }
+    },
+    {
+      "id": "setup",
+      "timing": "00:04-00:18",
+      "voiceover": "On December 8, 2026, NASA published results from the first 6 months of the IMAP mission. These findings show a new structure in the central region of the heliotail. What else did IMAP find?",
+      "visual_cue": "NASA graphic showing the heliotail and heliosphere structure.",
+      "text_overlay": {
+        "text": "IMAP Findings"
+      }
+    },
+    {
+      "id": "rehook",
+      "timing": "00:18-00:26",
+      "voiceover": "Except the data shows the Ribbon discovered by IBEX is far narrower than we expected.",
+      "visual_cue": "Comparison graphic showing wide versus narrow Ribbon structures.",
+      "text_overlay": {
+        "text": "Ribbon Revealed"
+      }
+    },
+    {
+      "id": "payoff",
+      "timing": "00:26-00:40",
+      "voiceover": "Researchers now interpret a new Filament structure as possible evidence of a large vortex in space. This reveals the true, shifting shape of the heliosphere.",
+      "visual_cue": "Scientific data visualization of heliospheric filaments and lobes.",
+      "text_overlay": {
+        "text": "Vortex Evidence"
+      }
+    },
+    {
+      "id": "close",
+      "timing": "00:40-00:48",
+      "voiceover": "Our solar system is far more complex than we ever imagined.",
+      "visual_cue": "Slow zoom out from the sun toward the interstellar medium.",
+      "text_overlay": {
+        "text": "Complex Frontiers"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://science.nasa.gov/science-research/heliophysics/nasas-imap-reveals-new-structures-at-solar-systems-edge",
+    "https://www.space.com/astronomy/solar-system/nasa-maps-previously-unknown-structures-at-the-most-distant-edges-of-our-solar-system"
+  ]
+}
