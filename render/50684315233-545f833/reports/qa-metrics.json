@@ -1,0 +1,63 @@
+{
+  "channel": "court-and-spotlight-hybrid-v2",
+  "size": "1080x1920",
+  "codec": "h264",
+  "fps": "30/1",
+  "duration_s": 27.47,
+  "within_30s": true,
+  "vertical_1080x1920": true,
+  "loudness": {
+    "integrated_lufs": -17.98,
+    "true_peak_dbtp": -3.88,
+    "lra": 2.8,
+    "pass": true
+  },
+  "motion": {
+    "samples_4fps": 109,
+    "mean_frame_difference": 14.286,
+    "near_static_samples": 0,
+    "near_static_share": 0
+  },
+  "narration_variant": 2,
+  "narration_s": 26.27,
+  "sound_events": 21,
+  "engines": [
+    {
+      "repo": "SousekiL/vox-style-video",
+      "sha": "302bc8dae33069b8fad80c6bbee23978db8f8e01",
+      "license": "MIT"
+    },
+    {
+      "repo": "Liamrjohnston/remotion-motion-graphics-skill",
+      "sha": "b860c7921f2220b9e2a84e815ba0ae7b10858f08",
+      "license": "MIT"
+    },
+    {
+      "repo": "ekcheungAI/foley-skill",
+      "sha": "63afb7e889cc40dab5cba4cbf2c01493048e1453",
+      "license": "MIT"
+    },
+    {
+      "repo": "Leonxlnx/earshot",
+      "sha": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+      "license": "MIT"
+    },
+    {
+      "repo": "remotion-dev/skills",
+      "sha": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
+      "license": "NO-LICENSE"
+    },
+    {
+      "repo": "F0rger123/claude-video-editing-god-mode",
+      "sha": "45b6518b1a221e3564787304555c15adcf602f48",
+      "license": "NOASSERTION"
+    },
+    {
+      "repo": "kaankiziltug/logo-design-skill",
+      "sha": "9e92d677c1c4b971c13f492d62d81a3de7d27442",
+      "license": "MIT"
+    }
+  ],
+  "claim_gate": "passed",
+  "uploaded": false
+}

@@ -1,0 +1,52 @@
+[nrp] engine SousekiL/vox-style-video 302bc8dae3 MIT
+[nrp] engine Liamrjohnston/remotion-motion-graphics-skill b860c7921f MIT
+[nrp] engine ekcheungAI/foley-skill 63afb7e889 MIT
+[nrp] engine Leonxlnx/earshot 7a7f7c5c70 MIT
+[nrp] engine remotion-dev/skills 5aa7ec5dea NO-LICENSE
+[nrp] engine F0rger123/claude-video-editing-god-mode 45b6518b1a NOASSERTION
+[nrp] engine kaankiziltug/logo-design-skill 9e92d677c1 MIT
+[nrp] claim gate
+[nrp] claim gate passed 16
+[nrp] variant 0: narration 32.48 s, 8 sentences (script has 8)
+[nrp] variant 1: narration 32.00 s, 8 sentences (script has 8)
+[nrp] variant 2: narration 26.27 s, 8 sentences (script has 8)
+[nrp] picture marvel Marvel Studios logo.svg Public domain The Walt Disney Company
+[nrp] picture marvelw Marvel Studios 2016 logo.svg Public domain Marvel
+[nrp] picture kdlogo Avengers The Kang Dynasty Logo.svg CC BY-SA 4.0 Josephzbazin
+[nrp] picture qlogo Ant Man And The Wasp Quantumania Logo.svg Public domain Josephzbazin
+[nrp] picture dslogo Avengers Doomsday logo.png Public domain Marvel
+[nrp] picture doom1 Cosplay of Doctor Doom at GalaxyCon Richmond 2020 (4966 CC BY 2.0 Super Festivals from Ft. Lauderdale, USA
+[nrp] picture doom2 Doctor Doom Cosplayer at the 2024 Comic-Con Internation CC BY-SA 2.0 William Tung
+[nrp] picture doom3 LBCC 2013 - Doctor Doom (11027746756) (cropped).jpg CC BY 2.0 Pat Loika
+[nrp] picture doom4 Cosplay of Doctor Doom at Florida Supercon 2013 (935972 CC BY 2.0 Super Festivals from Ft. Lauderdale, USA
+[nrp] picture majK JonathanMajors-byPhilipRomano.jpg CC BY-SA 4.0 PhilipRomano
+[nrp] picture majP Jonathan Majors.jpg CC BY 4.0 Mohamed Finando
+[nrp] picture majQ Jonathan Majors (52665026913).jpg CC BY-SA 2.0 Eva Rinaldi from Abbotsford, Australia
+[nrp] picture majV Jonathan Majors (52664029642) (cropped).png CC BY-SA 2.0 Eva Rinaldi from Abbotsford, Australia
+[nrp] picture majX Jonathan Majors on ColliderVideo, September 2018.png CC BY 3.0 ColliderVideo
+[nrp] picture court 100 Centre Street 015.jpg CC BY 4.0 Kidfly182
+[nrp] picture hallh Hall H (54305394703).jpg CC BY-SA 2.0 Matt Boulton
+[nrp] picture rdj RobertDowneyJr-byPhilipRomano.jpg CC BY-SA 4.0 PhilipRomano
+[nrp] picture feige Kevin Feige by Gage Skidmore.jpg CC BY-SA 3.0 Gage Skidmore
+[nrp] picture feige2 Kevin Feige (48462887397) (cropped).jpg CC BY-SA 2.0 Gage Skidmore from Peoria, AZ, United St
+[nrp] cutout doom1 made
+[nrp] cutout doom2 made
+[nrp] cutout doom3 made
+[nrp] cutout doom4 made
+[nrp] cutout majK made
+[nrp] cutout majP made
+[nrp] cutout majV made
+[nrp] cutout majX made
+[nrp] cutout rdj made
+[nrp] cutout feige made
+[nrp] cutout feige2 made
+[nrp] WARNING beat words not found: quantumania.mixed
+[nrp] rendered /home/runner/work/_temp/out/silent.mp4 27.47 s
+[nrp] sfx: 21 cues, 21 from licensed recordings, 0 synthesised, 14/21 onsets within 40 ms
+[nrp] loudness {
+  integrated_lufs: -17.98,
+  true_peak_dbtp: -3.88,
+  lra: 2.8,
+  pass: true
+}
+[nrp] done /home/runner/work/_temp/out/court-and-spotlight-hybrid-v2-short.mp4 {"samples_4fps":109,"mean_frame_difference":14.286,"near_static_samples":0,"near_static_share":0}

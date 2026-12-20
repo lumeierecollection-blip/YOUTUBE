@@ -1,0 +1,78 @@
+doom1: try /home/runner/work/_temp/nrp-engines/vox-style-video/public/nrp/doom1.jpg -o /home/runner/work/_temp/nrp-engines/vox-style-video/public/nrp/doom1-cut.png -> status 0
+
+Preparing background-removal pipeline...
+installing onnxruntime-node for background removal, once
+Removed background from 1 frames in 1.3s (0.7 fps, CPU) → /home/runner/work/_temp/nrp-engines/vox-style-video/public/nrp/doom1-cut.png
+
+doom1: probe 1400,2104,rgba
+doom1: cropped to visible pixels -> 1078x1899
+doom2: try /home/runner/work/_temp/nrp-engines/vox-style-video/public/nrp/doom2.jpg -o /home/runner/work/_temp/nrp-engines/vox-style-video/public/nrp/doom2-cut.png -> status 0
+
+Preparing background-removal pipeline...
+Removed background from 1 frames in 1.1s (0.9 fps, CPU) → /home/runner/work/_temp/nrp-engines/vox-style-video/public/nrp/doom2-cut.png
+
+doom2: probe 1400,934,rgba
+doom2: cropped to visible pixels -> 1323x934
+doom3: try /home/runner/work/_temp/nrp-engines/vox-style-video/public/nrp/doom3.jpg -o /home/runner/work/_temp/nrp-engines/vox-style-video/public/nrp/doom3-cut.png -> status 0
+
+Preparing background-removal pipeline...
+Removed background from 1 frames in 1.7s (0.6 fps, CPU) → /home/runner/work/_temp/nrp-engines/vox-style-video/public/nrp/doom3-cut.png
+
+doom3: probe 1400,2350,rgba
+doom3: cropped to visible pixels -> 1400x2322
+doom4: try /home/runner/work/_temp/nrp-engines/vox-style-video/public/nrp/doom4.jpg -o /home/runner/work/_temp/nrp-engines/vox-style-video/public/nrp/doom4-cut.png -> status 0
+
+Preparing background-removal pipeline...
+Removed background from 1 frames in 1.1s (0.9 fps, CPU) → /home/runner/work/_temp/nrp-engines/vox-style-video/public/nrp/doom4-cut.png
+
+doom4: probe 1400,2114,rgba
+doom4: cropped to visible pixels -> 745x1631
+majK: try /home/runner/work/_temp/nrp-engines/vox-style-video/public/nrp/majK.jpg -o /home/runner/work/_temp/nrp-engines/vox-style-video/public/nrp/majK-cut.png -> status 0
+
+Preparing background-removal pipeline...
+Removed background from 1 frames in 1.4s (0.7 fps, CPU) → /home/runner/work/_temp/nrp-engines/vox-style-video/public/nrp/majK-cut.png
+
+majK: probe 1400,2104,rgba
+majK: cropped to visible pixels -> 1400x2104
+majP: try /home/runner/work/_temp/nrp-engines/vox-style-video/public/nrp/majP.jpg -o /home/runner/work/_temp/nrp-engines/vox-style-video/public/nrp/majP-cut.png -> status 0
+
+Preparing background-removal pipeline...
+Removed background from 1 frames in 1.3s (0.8 fps, CPU) → /home/runner/work/_temp/nrp-engines/vox-style-video/public/nrp/majP-cut.png
+
+majP: probe 1400,1960,rgba
+majP: cropped to visible pixels -> 1097x1894
+majV: try /home/runner/work/_temp/nrp-engines/vox-style-video/public/nrp/majV.jpg -o /home/runner/work/_temp/nrp-engines/vox-style-video/public/nrp/majV-cut.png -> status 0
+
+Preparing background-removal pipeline...
+Removed background from 1 frames in 0.9s (1.1 fps, CPU) → /home/runner/work/_temp/nrp-engines/vox-style-video/public/nrp/majV-cut.png
+
+majV: probe 598,778,rgba
+majV: cropped to visible pixels -> 598x778
+majX: try /home/runner/work/_temp/nrp-engines/vox-style-video/public/nrp/majX.jpg -o /home/runner/work/_temp/nrp-engines/vox-style-video/public/nrp/majX-cut.png -> status 0
+
+Preparing background-removal pipeline...
+Removed background from 1 frames in 0.9s (1.1 fps, CPU) → /home/runner/work/_temp/nrp-engines/vox-style-video/public/nrp/majX-cut.png
+
+majX: probe 490,570,rgba
+majX: cropped to visible pixels -> 490x559
+rdj: try /home/runner/work/_temp/nrp-engines/vox-style-video/public/nrp/rdj.jpg -o /home/runner/work/_temp/nrp-engines/vox-style-video/public/nrp/rdj-cut.png -> status 0
+
+Preparing background-removal pipeline...
+Removed background from 1 frames in 1.5s (0.7 fps, CPU) → /home/runner/work/_temp/nrp-engines/vox-style-video/public/nrp/rdj-cut.png
+
+rdj: probe 1400,2104,rgba
+rdj: cropped to visible pixels -> 1400x2057
+feige: try /home/runner/work/_temp/nrp-engines/vox-style-video/public/nrp/feige.jpg -o /home/runner/work/_temp/nrp-engines/vox-style-video/public/nrp/feige-cut.png -> status 0
+
+Preparing background-removal pipeline...
+Removed background from 1 frames in 1.3s (0.8 fps, CPU) → /home/runner/work/_temp/nrp-engines/vox-style-video/public/nrp/feige-cut.png
+
+feige: probe 1400,1754,rgba
+feige: cropped to visible pixels -> 1400x1676
+feige2: try /home/runner/work/_temp/nrp-engines/vox-style-video/public/nrp/feige2.jpg -o /home/runner/work/_temp/nrp-engines/vox-style-video/public/nrp/feige2-cut.png -> status 0
+
+Preparing background-removal pipeline...
+Removed background from 1 frames in 1.3s (0.8 fps, CPU) → /home/runner/work/_temp/nrp-engines/vox-style-video/public/nrp/feige2-cut.png
+
+feige2: probe 1400,1548,rgba
+feige2: cropped to visible pixels -> 1400x1461

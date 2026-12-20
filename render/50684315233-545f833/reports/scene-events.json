@@ -1,0 +1,170 @@
+[
+  {
+    "kind": "stamp",
+    "t": 0.02,
+    "label": "Marvel Studios logo slams in",
+    "visual": "scene 1 logo lands on the word Marvel",
+    "why": "the first named company lands hard",
+    "level": 0.85
+  },
+  {
+    "kind": "paper",
+    "t": 2.24,
+    "label": "Doom cut-out slaps into the right frame",
+    "visual": "scene 1 Doom print lands on the word Doom",
+    "why": "paper contact",
+    "level": 0.85
+  },
+  {
+    "kind": "impact",
+    "t": 2.62,
+    "label": "Kang lands, THE PLAN tag",
+    "visual": "scene 1 Majors-as-Kang print lands on the word Kang",
+    "why": "the hook's turn",
+    "level": 0.75
+  },
+  {
+    "kind": "paper",
+    "t": 3.58,
+    "label": "Kang Dynasty logo card",
+    "visual": "scene 2 logo card slides in",
+    "why": "paper card",
+    "level": 0.8
+  },
+  {
+    "kind": "tick",
+    "t": 4.9,
+    "label": "timeline node: July 2022",
+    "visual": "rail node pops on the word July",
+    "why": "first dated point",
+    "level": 0.9
+  },
+  {
+    "kind": "impact",
+    "t": 6.62,
+    "label": "Quantumania logo",
+    "visual": "scene 3 logo lands on the word Quantumania",
+    "why": "film named",
+    "level": 0.7
+  },
+  {
+    "kind": "paper",
+    "t": 7.48,
+    "label": "MIXED REVIEWS strip",
+    "visual": "torn strip tears in",
+    "why": "paper strip",
+    "level": 0.75
+  },
+  {
+    "kind": "ink",
+    "t": 8.16,
+    "label": "box-office arrow draws down",
+    "visual": "ink arrow",
+    "why": "follows the stroke",
+    "dur": 0.6
+  },
+  {
+    "kind": "tick",
+    "t": 9.34,
+    "label": "timeline node: December 2023",
+    "visual": "rail node and Majors mini timeline",
+    "why": "dated point",
+    "level": 0.9
+  },
+  {
+    "kind": "paper",
+    "t": 10.9,
+    "label": "Majors print lands",
+    "visual": "scene 4 cut-out on the word Majors",
+    "why": "paper contact",
+    "level": 0.75
+  },
+  {
+    "kind": "stamp",
+    "t": 11.68,
+    "label": "GUILTY card",
+    "visual": "verdict card slides in",
+    "why": "verdict as a stamped record",
+    "level": 0.85
+  },
+  {
+    "kind": "paper",
+    "t": 12.76,
+    "label": "ACQUITTED card",
+    "visual": "second card",
+    "why": "second sheet",
+    "level": 0.65
+  },
+  {
+    "kind": "lowhit",
+    "t": 13.94,
+    "label": "link between Majors and Marvel snaps",
+    "visual": "severed link on the word dropped",
+    "why": "the turning point",
+    "level": 0.9
+  },
+  {
+    "kind": "stamp",
+    "t": 14.62,
+    "label": "SAME DAY stamp",
+    "visual": "date stamp lands",
+    "why": "hard accent on the date",
+    "level": 0.7
+  },
+  {
+    "kind": "tick",
+    "t": 15.76,
+    "label": "timeline node: July 2024",
+    "visual": "rail node pops on the word July",
+    "why": "dated point",
+    "level": 0.9
+  },
+  {
+    "kind": "paper",
+    "t": 17.28,
+    "label": "Downey cut-out",
+    "visual": "scene 6 print lands on Downey",
+    "why": "paper contact",
+    "level": 0.8
+  },
+  {
+    "kind": "impact",
+    "t": 18.28,
+    "label": "Doom cut-out and DOOM lettering",
+    "visual": "Doom lands on the word Doom",
+    "why": "the reveal",
+    "level": 0.85
+  },
+  {
+    "kind": "paper",
+    "t": 19.12,
+    "label": "Feige cut-out",
+    "visual": "scene 7 print lands on Feige",
+    "why": "paper contact",
+    "level": 0.75
+  },
+  {
+    "kind": "ink",
+    "t": 21.22,
+    "label": "Doom-underway bar draws back past the firing",
+    "visual": "timeline bracket draws",
+    "why": "follows the stroke",
+    "dur": 0.7
+  },
+  {
+    "kind": "swish",
+    "t": 23.18,
+    "label": "fast-forward chevrons",
+    "visual": "chevrons run along the timeline",
+    "why": "speed",
+    "level": 0.6
+  },
+  {
+    "kind": "stamp",
+    "t": 25.12,
+    "label": "Doom came first",
+    "visual": "Doom cut-out lands",
+    "why": "closing accent",
+    "level": 0.7
+  }
+]

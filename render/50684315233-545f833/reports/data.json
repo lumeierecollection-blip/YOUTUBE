@@ -1,0 +1,686 @@
+{
+  "pal": {
+    "charcoal": "#15161A",
+    "ink": "#0E0F12",
+    "paper": "#EDE9E0",
+    "paper_deep": "#D9D4C7",
+    "red": "#C8322B",
+    "grey": "#8A8D94",
+    "gold": "#B89B5E",
+    "_note": "hybrid photo collage and motion graphics: deep charcoal, off-white editorial paper, one restrained red, a muted brass used only for dates; no neon, no yellow"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 3.5,
+      "b": {
+        "mv": 0.02,
+        "vi": 0.5,
+        "dr": 1.74,
+        "dm": 2.24,
+        "kg": 2.62
+      },
+      "credit": "LOGO: COMMONS (PUBLIC DOMAIN)  ·  SUPER FESTIVALS (CC BY 2.0) · COSPLAY  ·  PHILIPROMANO (CC BY-SA 4.0)",
+      "pics": [
+        "marvel",
+        "doom1",
+        "majK"
+      ],
+      "said": [
+        "Marvel",
+        "villain",
+        "Doctor",
+        "Doom",
+        "Kang"
+      ]
+    },
+    {
+      "id": "plan",
+      "start": 3.5,
+      "end": 6.48,
+      "b": {
+        "kd": 0.08,
+        "an": 0.84,
+        "jl": 1.4
+      },
+      "credit": "LOGO: COMMONS (CC BY-SA 4.0)  ·  MOHAMED FINANDO (CC BY 4.0)",
+      "pics": [
+        "kdlogo",
+        "majP"
+      ],
+      "said": [
+        "Kang Dynasty",
+        "announced",
+        "July"
+      ]
+    },
+    {
+      "id": "quantumania",
+      "start": 6.48,
+      "end": 9.3,
+      "b": {
+        "q": 0.14,
+        "mx": 1,
+        "bx": 1.68
+      },
+      "credit": "LOGO: COMMONS (PUBLIC DOMAIN)  ·  EVA RINALDI (CC BY-SA 2.0)",
+      "pics": [
+        "qlogo",
+        "majQ"
+      ],
+      "said": [
+        "Quantumania",
+        "box"
+      ]
+    },
+    {
+      "id": "verdict",
+      "start": 9.3,
+      "end": 13.92,
+      "b": {
+        "dec": 0.04,
+        "jm": 1.6,
+        "gu": 2.38,
+        "as": 3,
+        "ha": 3.46
+      },
+      "credit": "KIDFLY182 (CC BY 4.0)  ·  EVA RINALDI (CC BY-SA 2.0)",
+      "pics": [
+        "court",
+        "majV"
+      ],
+      "said": [
+        "December",
+        "Majors",
+        "guilty",
+        "assault",
+        "harassment"
+      ]
+    },
+    {
+      "id": "parted",
+      "start": 13.92,
+      "end": 15.72,
+      "b": {
+        "mv": 0.02,
+        "dp": 0.02,
+        "sd": 0.7
+      },
+      "credit": "LOGO: COMMONS (PUBLIC DOMAIN)  ·  COLLIDERVIDEO (CC BY 3.0)",
+      "pics": [
+        "marvelw",
+        "majX"
+      ],
+      "said": [
+        "Marvel",
+        "dropped",
+        "same day"
+      ]
+    },
+    {
+      "id": "doom",
+      "start": 15.72,
+      "end": 18.94,
+      "b": {
+        "jl": 0.04,
+        "rd": 1.56,
+        "rv": 1.92,
+        "dr": 2.56
+      },
+      "credit": "MATT BOULTON (CC BY-SA 2.0)  ·  PHILIPROMANO (CC BY-SA 4.0)  ·  WILLIAM TUNG (CC BY-SA 2.0) · COSPLAY  ·  LOGO: COMMONS (PUBLIC DOMAIN)",
+      "pics": [
+        "hallh",
+        "rdj",
+        "doom2",
+        "dslogo"
+      ],
+      "said": [
+        "July",
+        "Downey",
+        "revealed",
+        "Doctor Doom"
+      ]
+    },
+    {
+      "id": "twist",
+      "start": 18.94,
+      "end": 22.82,
+      "b": {
+        "kf": 0.18,
+        "dm": 0.74,
+        "wu": 1.28,
+        "mj": 2.28,
+        "fi": 2.9
+      },
+      "credit": "GAGE SKIDMORE (CC BY-SA 3.0)  ·  PAT LOIKA (CC BY 2.0) · COSPLAY",
+      "pics": [
+        "feige",
+        "doom3"
+      ],
+      "said": [
+        "Feige",
+        "Doom",
+        "well underway",
+        "Majors",
+        "fired"
+      ]
+    },
+    {
+      "id": "payoff",
+      "start": 22.82,
+      "end": 27.47,
+      "b": {
+        "fi": 0.04,
+        "sp": 0.36,
+        "hs": 1.48,
+        "dm": 2.3,
+        "cf": 2.78
+      },
+      "credit": "GAGE SKIDMORE (CC BY-SA 2.0)  ·  SUPER FESTIVALS (CC BY 2.0) · COSPLAY",
+      "pics": [
+        "feige2",
+        "doom4"
+      ],
+      "said": [
+        "firing",
+        "sped",
+        "he says",
+        "Doom",
+        "first"
+      ]
+    }
+  ],
+  "photos": {
+    "marvel": {
+      "cut": false,
+      "aspect": 2.0958,
+      "kind": "logo"
+    },
+    "marvelw": {
+      "cut": false,
+      "aspect": 4.4586,
+      "kind": "logo"
+    },
+    "kdlogo": {
+      "cut": false,
+      "aspect": 2.518,
+      "kind": "logo"
+    },
+    "qlogo": {
+      "cut": false,
+      "aspect": 2.8571,
+      "kind": "logo"
+    },
+    "dslogo": {
+      "cut": false,
+      "aspect": 2.5253,
+      "kind": "logo"
+    },
+    "doom1": {
+      "cut": true,
+      "aspect": 0.6654,
+      "kind": "photo",
+      "cutAspect": 0.5677
+    },
+    "doom2": {
+      "cut": true,
+      "aspect": 1.4989,
+      "kind": "photo",
+      "cutAspect": 1.4165
+    },
+    "doom3": {
+      "cut": true,
+      "aspect": 0.5957,
+      "kind": "photo",
+      "cutAspect": 0.6029
+    },
+    "doom4": {
+      "cut": true,
+      "aspect": 0.6623,
+      "kind": "photo",
+      "cutAspect": 0.4568
+    },
+    "majK": {
+      "cut": true,
+      "aspect": 0.6654,
+      "kind": "photo",
+      "cutAspect": 0.6654
+    },
+    "majP": {
+      "cut": true,
+      "aspect": 0.7143,
+      "kind": "photo",
+      "cutAspect": 0.5792
+    },
+    "majQ": {
+      "cut": false,
+      "aspect": 0.7494,
+      "kind": "photo"
+    },
+    "majV": {
+      "cut": true,
+      "aspect": 0.7686,
+      "kind": "photo",
+      "cutAspect": 0.7686
+    },
+    "majX": {
+      "cut": true,
+      "aspect": 0.8596,
+      "kind": "photo",
+      "cutAspect": 0.8766
+    },
+    "court": {
+      "cut": false,
+      "aspect": 2.2222,
+      "kind": "photo"
+    },
+    "hallh": {
+      "cut": false,
+      "aspect": 2.2222,
+      "kind": "photo"
+    },
+    "rdj": {
+      "cut": true,
+      "aspect": 0.6654,
+      "kind": "photo",
+      "cutAspect": 0.6806
+    },
+    "feige": {
+      "cut": true,
+      "aspect": 0.7982,
+      "kind": "photo",
+      "cutAspect": 0.8353
+    },
+    "feige2": {
+      "cut": true,
+      "aspect": 0.9044,
+      "kind": "photo",
+      "cutAspect": 0.9582
+    }
+  },
+  "words": [
+    {
+      "text": "Marvel's",
+      "start": 0,
+      "end": 0.36
+    },
+    {
+      "text": "next",
+      "start": 0.36,
+      "end": 0.5
+    },
+    {
+      "text": "villain",
+      "start": 0.5,
+      "end": 0.8
+    },
+    {
+      "text": "wasn't",
+      "start": 0.8,
+      "end": 1.16
+    },
+    {
+      "text": "supposed",
+      "start": 1.16,
+      "end": 1.4
+    },
+    {
+      "text": "to",
+      "start": 1.4,
+      "end": 1.64
+    },
+    {
+      "text": "be",
+      "start": 1.64,
+      "end": 1.74
+    },
+    {
+      "text": "Doctor",
+      "start": 1.74,
+      "end": 2.24
+    },
+    {
+      "text": "Doom,",
+      "start": 2.24,
+      "end": 2.24
+    },
+    {
+      "text": "but",
+      "start": 2.24,
+      "end": 2.62
+    },
+    {
+      "text": "Kang.",
+      "start": 2.62,
+      "end": 2.82
+    },
+    {
+      "text": "The",
+      "start": 3.52,
+      "end": 3.58
+    },
+    {
+      "text": "Kang",
+      "start": 3.58,
+      "end": 3.74
+    },
+    {
+      "text": "Dynasty",
+      "start": 3.74,
+      "end": 4.02
+    },
+    {
+      "text": "was",
+      "start": 4.02,
+      "end": 4.34
+    },
+    {
+      "text": "announced",
+      "start": 4.34,
+      "end": 4.64
+    },
+    {
+      "text": "in",
+      "start": 4.64,
+      "end": 4.9
+    },
+    {
+      "text": "July",
+      "start": 4.9,
+      "end": 5.04
+    },
+    {
+      "text": "twenty",
+      "start": 5.04,
+      "end": 5.624
+    },
+    {
+      "text": "twenty-two.",
+      "start": 5.624,
+      "end": 6.5
+    },
+    {
+      "text": "Then",
+      "start": 6.5,
+      "end": 6.62
+    },
+    {
+      "text": "Quantumania",
+      "start": 6.62,
+      "end": 7.14
+    },
+    {
+      "text": "disappointed",
+      "start": 7.14,
+      "end": 7.64
+    },
+    {
+      "text": "at",
+      "start": 7.64,
+      "end": 8.08
+    },
+    {
+      "text": "the",
+      "start": 8.08,
+      "end": 8.16
+    },
+    {
+      "text": "box",
+      "start": 8.16,
+      "end": 8.3
+    },
+    {
+      "text": "office.",
+      "start": 8.3,
+      "end": 8.58
+    },
+    {
+      "text": "In",
+      "start": 9.32,
+      "end": 9.34
+    },
+    {
+      "text": "December",
+      "start": 9.34,
+      "end": 9.54
+    },
+    {
+      "text": "twenty",
+      "start": 9.54,
+      "end": 10.02
+    },
+    {
+      "text": "twenty-three,",
+      "start": 10.02,
+      "end": 10.9
+    },
+    {
+      "text": "Majors",
+      "start": 10.9,
+      "end": 11.26
+    },
+    {
+      "text": "was",
+      "start": 11.26,
+      "end": 11.42
+    },
+    {
+      "text": "found",
+      "start": 11.42,
+      "end": 11.68
+    },
+    {
+      "text": "guilty",
+      "start": 11.68,
+      "end": 11.98
+    },
+    {
+      "text": "of",
+      "start": 11.98,
+      "end": 12.3
+    },
+    {
+      "text": "assault",
+      "start": 12.3,
+      "end": 12.5
+    },
+    {
+      "text": "and",
+      "start": 12.5,
+      "end": 12.76
+    },
+    {
+      "text": "harassment.",
+      "start": 12.76,
+      "end": 13.06
+    },
+    {
+      "text": "Marvel",
+      "start": 13.94,
+      "end": 13.94
+    },
+    {
+      "text": "dropped",
+      "start": 13.94,
+      "end": 14.22
+    },
+    {
+      "text": "him",
+      "start": 14.22,
+      "end": 14.48
+    },
+    {
+      "text": "that",
+      "start": 14.48,
+      "end": 14.62
+    },
+    {
+      "text": "same",
+      "start": 14.62,
+      "end": 14.86
+    },
+    {
+      "text": "day.",
+      "start": 14.86,
+      "end": 15.2
+    },
+    {
+      "text": "In",
+      "start": 15.74,
+      "end": 15.76
+    },
+    {
+      "text": "July",
+      "start": 15.76,
+      "end": 15.9
+    },
+    {
+      "text": "twenty",
+      "start": 15.9,
+      "end": 16.418
+    },
+    {
+      "text": "twenty-four,",
+      "start": 16.418,
+      "end": 17.28
+    },
+    {
+      "text": "Downey",
+      "start": 17.28,
+      "end": 17.52
+    },
+    {
+      "text": "was",
+      "start": 17.52,
+      "end": 17.64
+    },
+    {
+      "text": "revealed",
+      "start": 17.64,
+      "end": 17.92
+    },
+    {
+      "text": "as",
+      "start": 17.92,
+      "end": 18.28
+    },
+    {
+      "text": "Doom.",
+      "start": 18.28,
+      "end": 18.5
+    },
+    {
+      "text": "But",
+      "start": 18.96,
+      "end": 19.12
+    },
+    {
+      "text": "Feige",
+      "start": 19.12,
+      "end": 19.36
+    },
+    {
+      "text": "says",
+      "start": 19.36,
+      "end": 19.68
+    },
+    {
+      "text": "Doom",
+      "start": 19.68,
+      "end": 19.96
+    },
+    {
+      "text": "was",
+      "start": 19.96,
+      "end": 20.22
+    },
+    {
+      "text": "well",
+      "start": 20.22,
+      "end": 20.44
+    },
+    {
+      "text": "underway",
+      "start": 20.44,
+      "end": 20.74
+    },
+    {
+      "text": "before",
+      "start": 20.74,
+      "end": 21.22
+    },
+    {
+      "text": "Majors",
+      "start": 21.22,
+      "end": 21.68
+    },
+    {
+      "text": "was",
+      "start": 21.68,
+      "end": 21.84
+    },
+    {
+      "text": "fired.",
+      "start": 21.84,
+      "end": 22.14
+    },
+    {
+      "text": "The",
+      "start": 22.84,
+      "end": 22.86
+    },
+    {
+      "text": "firing",
+      "start": 22.86,
+      "end": 23.18
+    },
+    {
+      "text": "sped",
+      "start": 23.18,
+      "end": 23.54
+    },
+    {
+      "text": "things",
+      "start": 23.54,
+      "end": 23.84
+    },
+    {
+      "text": "up,",
+      "start": 23.84,
+      "end": 24.14
+    },
+    {
+      "text": "he",
+      "start": 24.14,
+      "end": 24.3
+    },
+    {
+      "text": "says,",
+      "start": 24.3,
+      "end": 24.56
+    },
+    {
+      "text": "but",
+      "start": 25.08,
+      "end": 25.12
+    },
+    {
+      "text": "Doom",
+      "start": 25.12,
+      "end": 25.32
+    },
+    {
+      "text": "came",
+      "start": 25.32,
+      "end": 25.6
+    },
+    {
+      "text": "first.",
+      "start": 25.6,
+      "end": 25.94
+    }
+  ],
+  "fps": 30,
+  "duration": 27.47
+}

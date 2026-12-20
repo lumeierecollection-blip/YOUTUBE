@@ -1,0 +1,288 @@
+{
+  "engine": "SousekiL/vox-style-video (Remotion 4.0.537): every collage, paper, cut-out, camera and transition primitive on screen is imported from its src/collage modules at the pinned commit; the project is built in its own clone with its own installed dependencies",
+  "vox_modules_imported_by_the_render": [
+    {
+      "module": "src/collage/filters.tsx",
+      "components": [
+        "CollageFilters"
+      ]
+    },
+    {
+      "module": "src/collage/collagekit.tsx",
+      "components": [
+        "PrintCutout"
+      ]
+    },
+    {
+      "module": "src/collage/shapes.tsx",
+      "components": [
+        "TornStrip",
+        "InkLine"
+      ]
+    },
+    {
+      "module": "src/collage/editorial.tsx",
+      "components": [
+        "Mark"
+      ]
+    },
+    {
+      "module": "src/collage/materials.tsx",
+      "components": [
+        "FlatPaper"
+      ]
+    },
+    {
+      "module": "src/collage/camera.tsx",
+      "components": [
+        "VoxCamera"
+      ]
+    }
+  ],
+  "components_used": [
+    "CollageFilters",
+    "PrintCutout",
+    "TornStrip",
+    "InkLine",
+    "Mark",
+    "FlatPaper",
+    "VoxCamera"
+  ],
+  "remotion_command": "remotion render src/nrp/index.ts NrpShort /home/runner/work/_temp/out/reports/remotion-raw.mp4 --concurrency=2 --timeout=180000 --pixel-format=yuv420p --log=info",
+  "frames": 824,
+  "fps": 30,
+  "remotion_log": "reports/remotion-render.log",
+  "hyperframes": {
+    "version": "0.10.52",
+    "use": "remove-background (real alpha cut-outs)",
+    "cutouts": [
+      "doom1",
+      "doom2",
+      "doom3",
+      "doom4",
+      "majK",
+      "majP",
+      "majV",
+      "majX",
+      "rdj",
+      "feige",
+      "feige2"
+    ]
+  },
+  "reference_repos_cloned_at_pinned_commits": {
+    "SousekiL/vox-style-video": {
+      "dir_files": 226,
+      "skill_md": [
+        "skill/SKILL.md"
+      ],
+      "licence_file": [
+        "LICENSE"
+      ]
+    },
+    "Liamrjohnston/remotion-motion-graphics-skill": {
+      "dir_files": 60,
+      "skill_md": [
+        "skills/article-highlights/SKILL.md",
+        "skills/cinematic-camera/SKILL.md",
+        "skills/motion-graphics/SKILL.md",
+        "skills/terminal-inserts/SKILL.md"
+      ],
+      "licence_file": [
+        "LICENSE"
+      ]
+    },
+    "ekcheungAI/foley-skill": {
+      "dir_files": 7,
+      "skill_md": [
+        "foley/SKILL.md"
+      ],
+      "licence_file": [
+        "LICENSE"
+      ]
+    },
+    "Leonxlnx/earshot": {
+      "dir_files": 1485,
+      "skill_md": [
+        "skills/earshot/SKILL.md",
+        "skills/real-sound/SKILL.md"
+      ],
+      "licence_file": [
+        "LICENSE"
+      ]
+    },
+    "remotion-dev/skills": {
+      "dir_files": 264,
+      "skill_md": [
+        "skills/remotion-best-practices/SKILL.md",
+        "skills/remotion-captions/SKILL.md",
+        "skills/remotion-create/SKILL.md",
+        "skills/remotion-docs/SKILL.md",
+        "skills/remotion-elements/SKILL.md",
+        "skills/remotion-interactivity/SKILL.md"
+      ],
+      "licence_file": []
+    },
+    "F0rger123/claude-video-editing-god-mode": {
+      "dir_files": 1952,
+      "skill_md": [
+        ".agents/skills/add-zooms/SKILL.md",
+        ".agents/skills/business-makeover/SKILL.md",
+        ".agents/skills/business-motion-film/SKILL.md",
+        ".agents/skills/collage/SKILL.md",
+        ".agents/skills/contractor-styles/SKILL.md",
+        ".agents/skills/cut-mistakes/SKILL.md"
+      ],
+      "licence_file": [
+        "LICENSE",
+        "licenses/HYPERFRAMES-LICENSE",
+        "licenses/PIPELINE-USE-PERMISSION.txt"
+      ]
+    },
+    "kaankiziltug/logo-design-skill": {
+      "dir_files": 1565,
+      "skill_md": [
+        "skills/logo-design/SKILL.md"
+      ],
+      "licence_file": [
+        "LICENSE"
+      ]
+    }
+  },
+  "how_each_reference_was_used": {
+    "SousekiL/vox-style-video": "executed: its components render every frame",
+    "Liamrjohnston/remotion-motion-graphics-skill": "design rules applied (one connected world with a shared camera per scene, flat accents, motion that explains evidence, no redundant text); no code from it runs in the render",
+    "ekcheungAI/foley-skill": "workflow followed in platform/nrp/lib/realsfx.py (cue sheet, Openverse CC0/BY search, onset alignment, timing and level check); the skill's own code is not executed",
+    "Leonxlnx/earshot": "not installed in this run (model download and torch exceed the cached-environment condition); see reports/earshot-status.json",
+    "remotion-dev/skills": "Remotion API reference only (no licence file in that repository, so no code is copied)",
+    "F0rger123/claude-video-editing-god-mode": "cloned and inspected; licence is NOASSERTION so nothing is copied from it",
+    "kaankiziltug/logo-design-skill": "cloned for the logo concept step (separate from this render)"
+  },
+  "visual_grammar_check": {
+    "scene_pictures": [
+      [
+        "marvel",
+        "doom1",
+        "majK"
+      ],
+      [
+        "kdlogo",
+        "majP"
+      ],
+      [
+        "qlogo",
+        "majQ"
+      ],
+      [
+        "court",
+        "majV"
+      ],
+      [
+        "marvelw",
+        "majX"
+      ],
+      [
+        "hallh",
+        "rdj",
+        "doom2",
+        "dslogo"
+      ],
+      [
+        "feige",
+        "doom3"
+      ],
+      [
+        "feige2",
+        "doom4"
+      ]
+    ],
+    "a_photo_is_reused": false,
+    "word_beats": "reports/word-beats.json",
+    "blurred_duplicate_background_used": false,
+    "cutouts_made": [
+      "doom1",
+      "doom2",
+      "doom3",
+      "doom4",
+      "majK",
+      "majP",
+      "majV",
+      "majX",
+      "rdj",
+      "feige",
+      "feige2"
+    ],
+    "photos_shown_as_prints_instead": [
+      "majQ",
+      "court",
+      "hallh"
+    ],
+    "logos": [
+      "marvel",
+      "marvelw",
+      "kdlogo",
+      "qlogo",
+      "dslogo"
+    ],
+    "camera_moves_per_scene": [
+      {
+        "scene": "hook",
+        "camera_keys": 4
+      },
+      {
+        "scene": "plan",
+        "camera_keys": 2
+      },
+      {
+        "scene": "quantumania",
+        "camera_keys": 3
+      },
+      {
+        "scene": "verdict",
+        "camera_keys": 3
+      },
+      {
+        "scene": "parted",
+        "camera_keys": 2
+      },
+      {
+        "scene": "doom",
+        "camera_keys": 3
+      },
+      {
+        "scene": "twist",
+        "camera_keys": 3
+      },
+      {
+        "scene": "payoff",
+        "camera_keys": 2
+      }
+    ],
+    "motion_graphic_layers": [
+      "Kang-versus-Doom split with THE PLAN / NOT THE PLAN tags",
+      "evidence timeline rail whose nodes pop on the spoken date",
+      "Majors mini timeline (arrest, verdict, dropped the same day)",
+      "verdict comparison cards (guilty / acquitted)",
+      "severed-link diagram between Majors and the Marvel Studios mark",
+      "Downey = Doom equation",
+      "Feige quote reveal with highlight wipe",
+      "Doom-underway bar drawn back past the firing on the timeline",
+      "fast-forward chevrons on the accelerated stretch",
+      "word-synced captions from Kokoro word times"
+    ],
+    "scene_types": [
+      "logo slam then split-screen contrast",
+      "film logo card + cut-out + timeline",
+      "full-bleed event photo + film logo + typographic strips",
+      "courthouse print + mini timeline + verdict cards",
+      "link diagram",
+      "venue photo + equation of two cut-outs + film logo",
+      "quote reveal + timeline diagram",
+      "timeline diagram + cut-outs"
+    ]
+  },
+  "source_copies": [
+    "reports/Short.tsx",
+    "reports/data.json"
+  ],
+  "console": []
+}

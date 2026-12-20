@@ -1,0 +1,164 @@
+{
+  "method": "onset of the written SFX stem (3 ms RMS, first window above 25% of the local peak) compared to the cue time; level is the SFX RMS over the 250 ms after the cue against the music and voice stems before loudness normalisation",
+  "cues": 21,
+  "within_40ms": 14,
+  "checks": [
+    {
+      "t": 0.02,
+      "kind": "stamp",
+      "onset_error_ms": 1.0,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -2.6
+    },
+    {
+      "t": 2.24,
+      "kind": "paper",
+      "onset_error_ms": 380.0,
+      "within_40ms": false,
+      "db_over_bed_pre_normalisation": -19.0
+    },
+    {
+      "t": 2.62,
+      "kind": "impact",
+      "onset_error_ms": -0.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": 1.0
+    },
+    {
+      "t": 3.58,
+      "kind": "paper",
+      "onset_error_ms": -60.0,
+      "within_40ms": false,
+      "db_over_bed_pre_normalisation": -4.0
+    },
+    {
+      "t": 4.9,
+      "kind": "tick",
+      "onset_error_ms": 2.9,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -17.5
+    },
+    {
+      "t": 6.62,
+      "kind": "impact",
+      "onset_error_ms": 2.9,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": 0.0
+    },
+    {
+      "t": 7.48,
+      "kind": "paper",
+      "onset_error_ms": -60.0,
+      "within_40ms": false,
+      "db_over_bed_pre_normalisation": -1.4
+    },
+    {
+      "t": 8.16,
+      "kind": "ink",
+      "onset_error_ms": -60.0,
+      "within_40ms": false,
+      "db_over_bed_pre_normalisation": -10.0
+    },
+    {
+      "t": 9.34,
+      "kind": "tick",
+      "onset_error_ms": 2.9,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -19.9
+    },
+    {
+      "t": 10.9,
+      "kind": "paper",
+      "onset_error_ms": 2.9,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -24.7
+    },
+    {
+      "t": 11.68,
+      "kind": "stamp",
+      "onset_error_ms": 2.8,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -7.7
+    },
+    {
+      "t": 12.76,
+      "kind": "paper",
+      "onset_error_ms": -9.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -10.0
+    },
+    {
+      "t": 13.94,
+      "kind": "lowhit",
+      "onset_error_ms": 23.8,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -2.0
+    },
+    {
+      "t": 14.62,
+      "kind": "stamp",
+      "onset_error_ms": -48.0,
+      "within_40ms": false,
+      "db_over_bed_pre_normalisation": 4.7
+    },
+    {
+      "t": 15.76,
+      "kind": "tick",
+      "onset_error_ms": -51.0,
+      "within_40ms": false,
+      "db_over_bed_pre_normalisation": -10.4
+    },
+    {
+      "t": 17.28,
+      "kind": "paper",
+      "onset_error_ms": -0.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -9.6
+    },
+    {
+      "t": 18.28,
+      "kind": "impact",
+      "onset_error_ms": -0.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": 0.0
+    },
+    {
+      "t": 19.12,
+      "kind": "paper",
+      "onset_error_ms": -60.0,
+      "within_40ms": false,
+      "db_over_bed_pre_normalisation": -11.9
+    },
+    {
+      "t": 21.22,
+      "kind": "ink",
+      "onset_error_ms": -0.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -10.2
+    },
+    {
+      "t": 23.18,
+      "kind": "swish",
+      "onset_error_ms": -0.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -7.2
+    },
+    {
+      "t": 25.12,
+      "kind": "stamp",
+      "onset_error_ms": -0.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -4.8
+    }
+  ],
+  "synthesised_cues": 0,
+  "log": [
+    "kind impact: 3 usable recordings",
+    "kind ink: 3 usable recordings",
+    "kind lowhit: 3 usable recordings",
+    "kind paper: 3 usable recordings",
+    "kind stamp: 3 usable recordings",
+    "kind swish: 3 usable recordings",
+    "kind tick: 3 usable recordings"
+  ]
+}
