@@ -29,7 +29,7 @@ const PHOTOS = {
   kang1: { t: ["File:Kang Cosplayer at the 2022 Comic-Con International - 02.jpg", "File:Kang Cosplayer at the 2023 Comic-Con International.jpg"], subject: "Kang the Conqueror cosplayer, San Diego Comic-Con 2022 (a fan in costume)", note: "COSPLAY" },
   doom1: { t: ["File:NYCC 2018 Cosplay of Doctor Doom.jpg", "File:New York Comic Con 2012 - Doctor Doom cosplay.jpg"], subject: "Doctor Doom cosplayer, New York Comic Con 2018 (a fan in costume)", note: "COSPLAY" },
   kdlogo: { kind: "logo", t: ["File:Avengers The Kang Dynasty Logo.svg"], subject: "Avengers: The Kang Dynasty logo (Commons copy)", note: "LOGO", optional: true },
-  kang2: { t: ["File:Kang Cosplayer at the 2022 Comic-Con International - 01.jpg", "File:Kang Cosplayer at the 2024 Comic-Con International.jpg"], subject: "Kang cosplayer at San Diego Comic-Con 2022, the convention where The Kang Dynasty was announced", note: "COSPLAY" },
+  kang2: { t: ["File:Kang Cosplayer at the 2023 Comic-Con International.jpg", "File:Kang Cosplayer at the 2024 Comic-Con International.jpg"], subject: "Kang cosplayer in the film-era costume, San Diego Comic-Con 2023 (a fan in costume)", note: "COSPLAY" },
   qlogo: { kind: "logo", t: ["File:Ant Man And The Wasp Quantumania Logo.svg"], subject: "Ant-Man and the Wasp: Quantumania logo", note: "LOGO", optional: true },
   majQ: { t: ["File:Jonathan Majors (52664029642).png", "File:Jonathan Majors (52665026913).jpg"], subject: "Jonathan Majors at a Quantumania event, February 2023", note: "QUANTUMANIA EVENT" },
   court: { t: ["File:100 Centre Street 007.jpg", "File:100 Centre Street 015.jpg"], subject: "100 Centre Street, Manhattan's criminal court building (file photo; not claimed to show the trial)", note: "FILE PHOTO", optional: true },
@@ -111,7 +111,7 @@ async function fetchPhotos(dir, sh, log) {
 const hfRun = (proj, env, win) => (args, timeout) => spawnSync("npx", ["--yes", `hyperframes@${HF_VERSION}`, ...args], { cwd: proj, env, encoding: "utf8", shell: win, maxBuffer: 1 << 28, timeout });
 
 // Pictures that are on screen during each sentence (for the credit line and the reuse check).
-const SCENE_PICS = [["d23", "kang1", "doom1"], ["kang1", "kdlogo", "kang2"], ["qlogo", "majQ"], ["court", "majR"], ["majR", "mslogo"], ["hallh", "dslogo", "rdj", "doom2"], ["feige", "mslogo"], ["feige", "doom3"]];
+const SCENE_PICS = [["d23", "doom1", "kang1"], ["kdlogo", "kang2"], ["qlogo", "majQ"], ["court", "majR"], ["majR", "mslogo"], ["hallh", "dslogo", "rdj", "doom2"], ["feige", "doom2"], ["feige", "doom3"]];
 
 export default {
   engines: [VOX, MG, FOLEY, RSKILLS],
