@@ -79,7 +79,7 @@ const S2: React.FC<{lf: number}> = ({lf}) => {
         <Label frame={lf} at={b.b} text="The Kang Dynasty" x={150} y={880} w={800} size={92} bg={P.ink} fg={P.paper} rot={-3} font={PF} />
         <Label frame={lf} at={b.c} text="Announced July 2022" x={300} y={1080} w={640} size={50} bg={P.red} fg={P.paper} rot={2} />
         <InkLine points={[[50, 70], [38, 77], [26, 66]]} progress={line} color={P.ink} widthPctH={0.34} arrow />
-        <Label frame={lf} at={b.d + 0.5} text="Starring Jonathan Majors as Kang" x={90} y={1220} w={900} size={44} bg={P.paper} fg={P.ink} rot={-1} />
+        <Label frame={lf} at={b.d + 0.5} text="Starring Jonathan Majors as Kang" x={120} y={1220} w={840} size={44} bg={P.paper} fg={P.ink} rot={-1} />
       </Cam>
     </>
   );
@@ -100,7 +100,7 @@ const S3: React.FC<{lf: number}> = ({lf}) => {
             <Mark frame={lf} start={f(b.b + 0.05)} dur={14} color={P.gold} cjk={false}>MIXED REVIEWS</Mark>
           </div>
         </TornStrip>
-        <Label frame={lf} at={b.c} text="Box-office disappointment" x={70} y={1190} w={940} size={58} bg={P.red} fg={P.paper} rot={1.5} />
+        <Label frame={lf} at={b.c} text="Box-office disappointment" x={70} y={1330} w={940} size={58} bg={P.red} fg={P.paper} rot={1.5} />
         <Label frame={lf} at={b.b - 0.1} text="Quantumania · Feb 2023" x={80} y={150} w={700} size={44} bg={P.ink} fg={P.paper} rot={-2} />
       </Cam>
     </>
@@ -182,7 +182,7 @@ const S7: React.FC<{lf: number}> = ({lf}) => {
   return (
     <>
       <Field color={P.paper_deep} seed={7} />
-      <Cam lf={lf} keys={[{at: 0, cx: 40, cy: 46, scale: 1.1}, {at: f(SC[6].end - SC[6].start), cx: 58, cy: 46, scale: 1.1}]}>
+      <Cam lf={lf} keys={[{at: 0, cx: 46, cy: 46, scale: 1.06}, {at: f(SC[6].end - SC[6].start), cx: 54, cy: 46, scale: 1.06}]}>
         <Person k="feige" frame={lf} at={b.a} x={-2} y={18} w={640} rot={-2} pos="50% 18%" />
         <TornStrip box={{x: 36, y: 30, w: 58, h: 36}} rot={2} color={P.paper} seed={7} jag={4}>
           <div style={{padding: '0 36px', textAlign: 'left', width: '100%', opacity: ramp(lf, b.b, 0.25)}}>
