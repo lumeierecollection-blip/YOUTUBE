@@ -1,5 +1,5 @@
 /**
- * Court & Spotlight, hybrid Short v2 (photo collage + motion graphics): how Marvel's plan moved from Kang to Doctor Doom.
+ * Court & Spotlight Short v3, rebuilt from zero: how Marvel's plan moved from Kang to Doctor Doom. Same verified script as v2;
  * v2 rule: every person, character, company, film and event is on screen at the moment the narration names it.
  * v1 (channels/court-and-spotlight-hybrid) is left as it was.
  * Sources, re-fetched on every run. Each claim carries exact phrases that must be found in the fetched text before anything renders.

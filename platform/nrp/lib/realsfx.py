@@ -26,8 +26,11 @@ KINDS = {
     "tick":    dict(q=["clock tick", "click", "tick"], maxd=0.25, gain=-12, fallback="tick"),
     "ink":     dict(q=["pen scratch", "marker writing", "pencil drawing"], maxd=2.0, gain=-12, fallback="ink"),
     "swish":   dict(q=["swoosh", "whoosh", "swish"], maxd=0.7, gain=-10, fallback="whoosh"),
+    "snap":    dict(q=["string snap", "rope snap", "thread snap", "rubber band snap"], maxd=0.6, gain=-8, fallback="tick"),
 }
 OK_LIC = {"cc0", "by", "pdm"}
+SPEECH = __import__("re").compile(r"(^LL-Q\d)|pronunciation|\bspeech\b|\bspoken\b|\bvoice\b|\bsaying\b|\bnarrat|\bwords?\b", __import__("re").I)
+SPEECH_CATS = {"pronunciation", "podcast", "audiobook", "news", "music"}
 
 
 DEADLINE = time.time() + 240
@@ -101,6 +104,11 @@ def search(kind, cache, log):
             lic = (r.get("license") or "").lower()
             dur = (r.get("duration") or 0) / 1000.0
             if lic not in OK_LIC or not r.get("url") or dur <= 0 or dur > 8:
+                continue
+            # never a recording of someone speaking: Lingua Libre pronunciation files ("LL-Q...") once put a voice saying
+            # "rubber stamp" into a Short, so spoken-word sources and categories are refused outright
+            if SPEECH.search(r.get("title") or "") or (r.get("category") or "").lower() in SPEECH_CATS or (r.get("provider") or "") == "wikimedia_audio":
+                log.append(f"search {kind}/{q}: refused spoken-word result {r.get('title')!r} ({r.get('provider')}, {r.get('category')})")
                 continue
             cands.append(dict(id=r["id"], title=r.get("title"), creator=r.get("creator"), license=lic, license_version=r.get("license_version"),
                               license_url=r.get("license_url"), page=r.get("foreign_landing_url"), url=r["url"], duration_s=dur, provider=r.get("provider"), query=q))

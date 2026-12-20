@@ -19,34 +19,30 @@ const UA = { "User-Agent": "NewReferenceProduction/1.0 (https://github.com/lumei
 const PAL = JSON.parse(readFileSync(join(HERE, "../../../../config/nrp-palettes.json"), "utf8"))["court-and-spotlight-hybrid"];
 const PYBIN = process.env.PYTHON || "python3";
 
-// Every picture is a Wikimedia Commons file; licence, author and hash are read from the API at run time. Each slot lists
-// candidate files in order; the first one whose licence is accepted is used. A slot marked optional is skipped (never
-// substituted by something else) when no candidate passes. Logos are kept as PNG with transparency.
-// v2 rule: whatever the narration names (Marvel, Doom, Kang, The Kang Dynasty, Quantumania, Majors, Downey, Feige) is on
-// screen at that word. No licensed photograph of the Kang character exists on Commons, so Kang is shown as Jonathan
-// Majors, labelled as the actor cast as Kang. Doom photos are cosplayers, labelled as cosplay.
+// v3: every picture is a Wikimedia Commons file, found by a wider search than v2 (Openverse and Commons full text with
+// several wordings per subject; see the scout output). Licence, author and hash are read from the API at run time.
+// The first candidate whose licence is accepted is used; an optional slot is skipped, never substituted.
+// Photos are shown whole, in colour, as prints on one paper world: no cut-outs, no halftone, no filters over faces.
+// Kang and Doom are photographed fans in costume (labelled as such): no licensed film still of either exists on Commons.
 const PHOTOS = {
-  marvel: { kind: "logo", t: ["File:Marvel Studios logo.svg", "File:Marvel Studios 2016 logo.svg"], subject: "Marvel Studios logo", note: "LOGO" },
-  marvelw: { kind: "logo", t: ["File:Marvel Studios 2016 logo.svg", "File:Marvel Studios logo.svg"], subject: "Marvel Studios wordmark", note: "LOGO" },
+  d23: { t: ["File:D23 Expo 2011 - Marvel panel - Marvel Studios (6080862191).jpg", "File:D23 Expo 2011 - Marvel panel - Marvel Studios (6080862191) (cropped).jpg"], subject: "Marvel Studios logo on the screen at a Marvel panel, D23 Expo 2011", note: "D23 EXPO 2011" },
+  kang1: { t: ["File:Kang Cosplayer at the 2022 Comic-Con International - 02.jpg", "File:Kang Cosplayer at the 2023 Comic-Con International.jpg"], subject: "Kang the Conqueror cosplayer, San Diego Comic-Con 2022 (a fan in costume)", note: "COSPLAY" },
+  doom1: { t: ["File:NYCC 2018 Cosplay of Doctor Doom.jpg", "File:New York Comic Con 2012 - Doctor Doom cosplay.jpg"], subject: "Doctor Doom cosplayer, New York Comic Con 2018 (a fan in costume)", note: "COSPLAY" },
   kdlogo: { kind: "logo", t: ["File:Avengers The Kang Dynasty Logo.svg"], subject: "Avengers: The Kang Dynasty logo (Commons copy)", note: "LOGO", optional: true },
+  kang2: { t: ["File:Kang Cosplayer at the 2022 Comic-Con International - 01.jpg", "File:Kang Cosplayer at the 2024 Comic-Con International.jpg"], subject: "Kang cosplayer at San Diego Comic-Con 2022, the convention where The Kang Dynasty was announced", note: "COSPLAY" },
   qlogo: { kind: "logo", t: ["File:Ant Man And The Wasp Quantumania Logo.svg"], subject: "Ant-Man and the Wasp: Quantumania logo", note: "LOGO", optional: true },
-  dslogo: { kind: "logo", t: ["File:Avengers Doomsday logo.png", "File:Avengers- Doomsday Logoart.webp"], subject: "Avengers: Doomsday logo", note: "LOGO", optional: true },
-  doom1: { t: ["File:Cosplay of Doctor Doom at GalaxyCon Richmond 2020 (49667247426).jpg", "File:Cosplay of Doctor Doom at Florida Supercon 2013 (9359723545).jpg"], subject: "Doctor Doom cosplayer, GalaxyCon Richmond 2020 (a fan in costume, not a film still)", note: "COSPLAY PHOTO", cut: true },
-  doom2: { t: ["File:Doctor Doom Cosplayer at the 2024 Comic-Con International.jpg", "File:Doctor Doom Cosplayer at the 2023 Comic-Con International.jpg"], subject: "Doctor Doom cosplayer at San Diego Comic-Con 2024 (a fan in costume, not Downey)", note: "COSPLAY PHOTO", cut: true },
-  doom3: { t: ["File:LBCC 2013 - Doctor Doom (11027746756) (cropped).jpg", "File:LBCC 2013 - Doctor Doom (11027746756).jpg"], subject: "Doctor Doom cosplayer, Long Beach Comic Con 2013", note: "COSPLAY PHOTO", cut: true },
-  doom4: { t: ["File:Cosplay of Doctor Doom at Florida Supercon 2013 (9359723545).jpg", "File:Cosplay of Doctor Doom at Florida Supercon 2013 (9362501728).jpg"], subject: "Doctor Doom cosplayer, Florida Supercon 2013", note: "COSPLAY PHOTO", cut: true },
-  majK: { t: ["File:JonathanMajors-byPhilipRomano.jpg"], subject: "Jonathan Majors, the actor cast as Kang (portrait, not from any event in this story)", note: "FILE PHOTO", cut: true },
-  majP: { t: ["File:Jonathan Majors.jpg"], subject: "Jonathan Majors (portrait, 2026)", note: "FILE PHOTO", cut: true },
-  majQ: { t: ["File:Jonathan Majors (52665026913).jpg"], subject: "Jonathan Majors at a Quantumania event, February 2023", note: "QUANTUMANIA EVENT, FEB 2023" },
-  majV: { t: ["File:Jonathan Majors (52664029642) (cropped).png", "File:Jonathan Majors (52664029642).png"], subject: "Jonathan Majors, February 2023 (not from the trial)", note: "FILE PHOTO", cut: true },
-  majX: { t: ["File:Jonathan Majors on ColliderVideo, September 2018.png", "File:Jonathan Majors (cropped).jpg"], subject: "Jonathan Majors (file photo)", note: "FILE PHOTO", cut: true },
-  court: { t: ["File:100 Centre Street 015.jpg"], subject: "100 Centre Street, the Manhattan criminal court building (file photo; not claimed to show the trial)", note: "FILE PHOTO", optional: true },
+  majQ: { t: ["File:Jonathan Majors (52664029642).png", "File:Jonathan Majors (52665026913).jpg"], subject: "Jonathan Majors at a Quantumania event, February 2023", note: "QUANTUMANIA EVENT" },
+  court: { t: ["File:100 Centre Street 007.jpg", "File:100 Centre Street 015.jpg"], subject: "100 Centre Street, Manhattan's criminal court building (file photo; not claimed to show the trial)", note: "FILE PHOTO", optional: true },
+  majR: { t: ["File:JonathanMajors-byPhilipRomano.jpg"], subject: "Jonathan Majors (2026 portrait, not from the trial)", note: "FILE PHOTO" },
+  mslogo: { kind: "logo", t: ["File:Marvel Studios 2025.svg", "File:Marvel Studios 2016 logo.svg"], subject: "Marvel Studios logo", note: "LOGO" },
   hallh: { t: ["File:Hall H (54305394703).jpg"], subject: "Hall H at San Diego Comic-Con 2024 (photo from 25 July 2024, not the Marvel panel)", note: "COMIC-CON 2024", optional: true },
-  rdj: { t: ["File:RobertDowneyJr-byPhilipRomano.jpg"], subject: "Robert Downey Jr. (portrait, not from the July 2024 announcement)", note: "FILE PHOTO", cut: true },
-  feige: { t: ["File:Kevin Feige by Gage Skidmore.jpg"], subject: "Kevin Feige (2024 convention portrait, not from the November 2026 interview)", note: "FILE PHOTO", cut: true },
-  feige2: { t: ["File:Kevin Feige (48462887397) (cropped).jpg", "File:Kevin Feige SDCC 2013 1.jpg"], subject: "Kevin Feige (2019 convention photo)", note: "FILE PHOTO", cut: true },
+  dslogo: { kind: "logo", t: ["File:Avengers Doomsday logo.png", "File:Avengers- Doomsday Logoart.webp"], subject: "Avengers: Doomsday logo", note: "LOGO", optional: true },
+  rdj: { t: ["File:Robert Downey, Jr. SDCC 2014 (cropped).jpg", "File:Robert Downey Jr. 2014 Comic-Con.jpg"], subject: "Robert Downey Jr. at San Diego Comic-Con 2014 (file photo, not the 2024 announcement)", note: "FILE PHOTO" },
+  doom2: { t: ["File:New York Comic Con 2012 - Doctor Doom cosplay.jpg", "File:NYCC 2018 Cosplay of Doctor Doom.jpg"], subject: "Doctor Doom cosplayer, New York Comic Con 2012 (a fan in costume, not Downey)", note: "COSPLAY" },
+  feige: { t: ["File:Kevin Feige - Guardians of the Galaxy premiere - July 2014 (cropped).jpg", "File:Kevin Feige SDCC 2013 1.jpg"], subject: "Kevin Feige (2014 file photo, not from the 2026 interview)", note: "FILE PHOTO" },
+  doom3: { t: ["File:New York Comic Con 2022 - Doctor Doom cosplay.jpg", "File:WonderCon 2019 - Doctor Doom cosplay.jpg"], subject: "Doctor Doom cosplayer, New York Comic Con 2022 (a fan in costume)", note: "COSPLAY" },
 };
-const CUTS = Object.keys(PHOTOS).filter((k) => PHOTOS[k].cut);
+const CUTS = []; // v3 shows every person as a whole photograph; no cut-outs are made
 const LIC_OK = /^(CC BY(-SA)? [0-9.]+|CC0|Public domain)/i;
 const clean = (s) => String(s || "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/\s+/g, " ").trim();
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -114,12 +110,12 @@ async function fetchPhotos(dir, sh, log) {
 
 const hfRun = (proj, env, win) => (args, timeout) => spawnSync("npx", ["--yes", `hyperframes@${HF_VERSION}`, ...args], { cwd: proj, env, encoding: "utf8", shell: win, maxBuffer: 1 << 28, timeout });
 
-// Pictures on screen per scene, in order of appearance (checked below: no photograph is reused anywhere in the film;
-// the two Marvel Studios marks are the company named twice).
-const SCENE_PICS = [["marvel", "doom1", "majK"], ["kdlogo", "majP"], ["qlogo", "majQ"], ["court", "majV"], ["marvelw", "majX"], ["hallh", "rdj", "doom2", "dslogo"], ["feige", "doom3"], ["feige2", "doom4"]];
+// Pictures that are on screen during each sentence (for the credit line and the reuse check).
+const SCENE_PICS = [["d23", "kang1", "doom1"], ["kang1", "kdlogo", "kang2"], ["qlogo", "majQ"], ["court", "majR"], ["majR", "mslogo"], ["hallh", "dslogo", "rdj", "doom2"], ["feige", "mslogo"], ["feige", "doom3"]];
 
 export default {
-  engines: [VOX, MG, FOLEY, EARSHOT, RSKILLS, GOD, LOGO],
+  engines: [VOX, MG, FOLEY, RSKILLS],
+  music: false, // v3: no background music at all (run-channel writes a silent music stem)
   mood: "editorial",
   palette: "court-and-spotlight-photo",
 
@@ -214,27 +210,17 @@ export default {
     // 5. cue table: every cue is tied to a visible event in Short.tsx at the same beat time
     const ev = [];
     const E = (kind, i, off, extra2) => ev.push({ kind, t: +Math.max(0.02, Ts[i] + off).toFixed(3), ...extra2 });
-    E("stamp", 0, B[0].mv, { label: "Marvel Studios logo slams in", visual: "scene 1 logo lands on the word Marvel", why: "the first named company lands hard", level: 0.85 });
-    E("paper", 0, B[0].dm, { label: "Doom cut-out slaps into the right frame", visual: "scene 1 Doom print lands on the word Doom", why: "paper contact", level: 0.85 });
-    E("impact", 0, B[0].kg, { label: "Kang lands, THE PLAN tag", visual: "scene 1 Majors-as-Kang print lands on the word Kang", why: "the hook's turn", level: 0.75 });
-    E("paper", 1, B[1].kd, { label: "Kang Dynasty logo card", visual: "scene 2 logo card slides in", why: "paper card", level: 0.8 });
-    E("tick", 1, B[1].jl, { label: "timeline node: July 2022", visual: "rail node pops on the word July", why: "first dated point", level: 0.9 });
-    E("impact", 2, B[2].q, { label: "Quantumania logo", visual: "scene 3 logo lands on the word Quantumania", why: "film named", level: 0.7 });
-    E("paper", 2, B[2].mx, { label: "MIXED REVIEWS strip", visual: "torn strip tears in", why: "paper strip", level: 0.75 });
-    E("ink", 2, B[2].bx, { label: "box-office arrow draws down", visual: "ink arrow", why: "follows the stroke", dur: 0.6 });
-    E("tick", 3, B[3].dec, { label: "timeline node: December 2023", visual: "rail node and Majors mini timeline", why: "dated point", level: 0.9 });
-    E("paper", 3, B[3].jm, { label: "Majors print lands", visual: "scene 4 cut-out on the word Majors", why: "paper contact", level: 0.75 });
-    E("stamp", 3, B[3].gu, { label: "GUILTY card", visual: "verdict card slides in", why: "verdict as a stamped record", level: 0.85 });
-    E("paper", 3, B[3].ha, { label: "ACQUITTED card", visual: "second card", why: "second sheet", level: 0.65 });
-    E("lowhit", 4, B[4].dp, { label: "link between Majors and Marvel snaps", visual: "severed link on the word dropped", why: "the turning point", level: 0.9 });
-    E("stamp", 4, B[4].sd, { label: "SAME DAY stamp", visual: "date stamp lands", why: "hard accent on the date", level: 0.7 });
-    E("tick", 5, B[5].jl, { label: "timeline node: July 2024", visual: "rail node pops on the word July", why: "dated point", level: 0.9 });
-    E("paper", 5, B[5].rd, { label: "Downey cut-out", visual: "scene 6 print lands on Downey", why: "paper contact", level: 0.8 });
-    E("impact", 5, B[5].dr, { label: "Doom cut-out and DOOM lettering", visual: "Doom lands on the word Doom", why: "the reveal", level: 0.85 });
-    E("paper", 6, B[6].kf, { label: "Feige cut-out", visual: "scene 7 print lands on Feige", why: "paper contact", level: 0.75 });
-    E("ink", 6, B[6].mj, { label: "Doom-underway bar draws back past the firing", visual: "timeline bracket draws", why: "follows the stroke", dur: 0.7 });
-    E("swish", 7, B[7].sp, { label: "fast-forward chevrons", visual: "chevrons run along the timeline", why: "speed", level: 0.6 });
-    E("stamp", 7, B[7].dm, { label: "Doom came first", visual: "Doom cut-out lands", why: "closing accent", level: 0.7 });
+    // v3: few, quiet cues, each on a real physical action; no whooshes on camera moves, no stamps, no music
+    E("paper", 0, B[0].dr - 0.08, { label: "Doom print laid on the board", visual: "Doom photo settles onto the paper", why: "a print touching paper", level: 0.55 });
+    E("paper", 0, B[0].kg - 0.08, { label: "Kang print laid beside it", visual: "Kang photo settles onto the paper", why: "a print touching paper", level: 0.55 });
+    E("paper", 1, B[1].kd - 0.08, { label: "Comic-Con 2022 print", visual: "Kang Dynasty photo settles", why: "a print touching paper", level: 0.45 });
+    E("paper", 2, B[2].q - 0.08, { label: "Quantumania print", visual: "Majors Quantumania photo settles", why: "a print touching paper", level: 0.45 });
+    E("paper", 3, B[3].jm - 0.08, { label: "Majors print over the courthouse", visual: "Majors photo settles", why: "a print touching paper", level: 0.5 });
+    E("snap", 4, B[4].dp, { label: "red thread snaps", visual: "the thread from Majors to the Marvel Studios mark breaks on 'dropped'", why: "the one physical break in the story", level: 0.8 });
+    E("paper", 5, B[5].rd - 0.08, { label: "Downey print", visual: "Downey photo settles", why: "a print touching paper", level: 0.5 });
+    E("paper", 5, B[5].dr - 0.08, { label: "Doom print", visual: "Doom photo settles beside Downey", why: "a print touching paper", level: 0.5 });
+    E("ink", 6, B[6].mj, { label: "Doom line drawn back past the break", visual: "a line draws upward past the snapped thread", why: "follows the line as it is drawn", dur: 0.7 });
+    E("paper", 7, B[7].dm - 0.08, { label: "last Doom print", visual: "Doom photo settles above the break", why: "a print touching paper", level: 0.45 });
 
     // 6. Remotion project inside the vox-style-video clone (real components from src/collage)
     const nrpDir = join(vox, "src/nrp"); mkdirSync(nrpDir, { recursive: true });
@@ -262,17 +248,17 @@ export default {
     const shortSrc = readFileSync(join(HERE, "remotion/Short.tsx"), "utf8");
     const imports = [...shortSrc.matchAll(/import \{([^}]+)\} from '\.\.\/collage\/(\w+)'/g)].map((m) => ({ module: `src/collage/${m[2]}.tsx`, components: m[1].split(",").map((s) => s.trim()) }));
     const bgBlur = /blur\(|bg-|bgbw-/.test(shortSrc);
-    const allPics = SCENE_PICS.flat().filter((k) => M[k] && M[k].kind !== "logo");
-    const consecutive = allPics.length !== new Set(allPics).size;
-    const camMoves = scenes.map((s, i) => ({ scene: s.id, camera_keys: (shortSrc.split(`const S${i + 1}:`)[1] || "").split("</Cam>")[0].match(/\{at:/g)?.length || 0 }));
+    const usedTitles = Object.keys(M).filter((k) => M[k].kind !== "logo").map((k) => M[k].title);
+    const consecutive = usedTitles.length !== new Set(usedTitles).size; // true only if one photo file fills two slots
+    
     const grammar = {
-      scene_pictures: SCENE_PICS.map((p) => p.filter((k) => M[k])), a_photo_is_reused: consecutive, word_beats: "reports/word-beats.json", blurred_duplicate_background_used: bgBlur,
+      scene_pictures: SCENE_PICS.map((p) => p.filter((k) => M[k])), one_file_in_two_slots: consecutive, world: "one continuous paper world; the camera travels between stations, so a photo stays in place while the narration moves on", word_beats: "reports/word-beats.json", blurred_duplicate_background_used: bgBlur,
       cutouts_made: Object.entries(PH).filter(([, v]) => v.cut).map(([k]) => k), photos_shown_as_prints_instead: Object.entries(PH).filter(([, v]) => !v.cut && v.kind !== "logo").map(([k]) => k), logos: Object.entries(PH).filter(([, v]) => v.kind === "logo").map(([k]) => k),
-      camera_moves_per_scene: camMoves, motion_graphic_layers: ["Kang-versus-Doom split with THE PLAN / NOT THE PLAN tags", "evidence timeline rail whose nodes pop on the spoken date", "Majors mini timeline (arrest, verdict, dropped the same day)", "verdict comparison cards (guilty / acquitted)", "severed-link diagram between Majors and the Marvel Studios mark", "Downey = Doom equation", "Feige quote reveal with highlight wipe", "Doom-underway bar drawn back past the firing on the timeline", "fast-forward chevrons on the accelerated stretch", "word-synced captions from Kokoro word times"],
-      scene_types: ["logo slam then split-screen contrast", "film logo card + cut-out + timeline", "full-bleed event photo + film logo + typographic strips", "courthouse print + mini timeline + verdict cards", "link diagram", "venue photo + equation of two cut-outs + film logo", "quote reveal + timeline diagram", "timeline diagram + cut-outs"],
+      camera_moves_per_scene: "one camera keyframe table for the whole film (see reports/camera-path.json)", motion_graphic_layers: ["one red thread the camera follows from print to print", "Kang-versus-Doom contrast: the thread goes to Kang, a grey stub to Doom", "the thread snaps on \"dropped\"", "a second line for Doom drawn back past the break (start date not given)", "Feige's quote with a highlight on \"well underway\"", "word-synced captions"],
+      scene_types: "no scenes: stations in one paper world, joined by camera travel",
     };
     const refs = {};
-    for (const r of [VOX, MG, FOLEY, EARSHOT, RSKILLS, GOD, LOGO]) {
+    for (const r of [VOX, MG, FOLEY, RSKILLS]) {
       const d = extra[r]; const files = spawnSync("git", ["ls-files"], { cwd: d, encoding: "utf8" }).stdout.split("\n").filter(Boolean);
       refs[r] = { dir_files: files.length, skill_md: files.filter((f) => /SKILL\.md$/i.test(f)).slice(0, 6), licence_file: files.filter((f) => /^licen[sc]e/i.test(f)) };
     }
@@ -285,12 +271,9 @@ export default {
       reference_repos_cloned_at_pinned_commits: refs,
       how_each_reference_was_used: {
         [VOX]: "executed: its components render every frame",
-        [MG]: "design rules applied (one connected world with a shared camera per scene, flat accents, motion that explains evidence, no redundant text); no code from it runs in the render",
+        [MG]: "skills/cinematic-camera and skills/motion-graphics followed: one world larger than the viewport, one shared camera keyframe table, hold-travel-hold, real assets, warm-light surface, rejected-pattern list (no stamps, cards in a void, glow). Its promptible-gate caps a candidate at 15 s, so the gate cannot authorise a 27 s Short; its independent-critic rubric is applied instead. No code from it runs in the render",
         [FOLEY]: "workflow followed in platform/nrp/lib/realsfx.py (cue sheet, Openverse CC0/BY search, onset alignment, timing and level check); the skill's own code is not executed",
-        [EARSHOT]: "not installed in this run (model download and torch exceed the cached-environment condition); see reports/earshot-status.json",
         [RSKILLS]: "Remotion API reference only (no licence file in that repository, so no code is copied)",
-        [GOD]: "cloned and inspected; licence is NOASSERTION so nothing is copied from it",
-        [LOGO]: "cloned for the logo concept step (separate from this render)",
       },
       visual_grammar_check: grammar,
       source_copies: ["reports/Short.tsx", "reports/data.json"],
@@ -307,7 +290,7 @@ export default {
     writeFileSync(join(rep, "realsfx.log"), (r.stdout || "") + (r.stderr || ""));
     if (r.status !== 0) {
       log("realsfx failed, synthesised cues used:", String(r.stderr).slice(-300));
-      const remap = { lowhit: "impact", shutter: "tick", swish: "whoosh" };
+      const remap = { lowhit: "impact", shutter: "tick", swish: "whoosh", snap: "tick" };
       writeFileSync(join(A, "scene-events-synth.json"), JSON.stringify(events.map((e) => ({ ...e, kind: remap[e.kind] || e.kind }))));
       sh(PY, [join(NRP, "lib/sfx.py"), join(A, "scene-events-synth.json"), join(A, "stem-sfx.wav"), "--seconds", String(D), "--palette", "court-and-spotlight-photo"]);
       writeFileSync(join(rep, "sfx-timing-report.json"), JSON.stringify({ note: "realsfx.py failed; every cue is synthesised", error: String(r.stderr).slice(-400) }, null, 2));

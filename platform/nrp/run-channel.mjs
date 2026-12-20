@@ -129,7 +129,9 @@ J(join(OUT, "reports/scene-events.json"), probed.events); J(join(OUT, "reports/e
 const A = join(OUT, "audio");
 sh("ffmpeg", ["-y", "-v", "error", "-i", join(A, "voice.mp3"), "-af", `aresample=44100,apad=whole_dur=${D}`, "-ac", "2", "-t", String(D), join(A, "stem-voice.wav")]);
 const hits = timing.sentences.slice(1).map((s) => s.start.toFixed(2)).join(",");
-sh(PY, [join(REPO, "platform/production/music.py"), join(A, "stem-music.wav"), "--mood", cfg.mood, "--seconds", String(D), "--hits", hits, "--seed", "11"]);
+// a channel can switch the music bed off (cfg.music === false): the stem is then digital silence, so the mix below is unchanged
+if (cfg.music === false) { sh("ffmpeg", ["-y", "-v", "error", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-t", String(D), join(A, "stem-music.wav")]); log("music bed off for this channel (silent stem)"); }
+else sh(PY, [join(REPO, "platform/production/music.py"), join(A, "stem-music.wav"), "--mood", cfg.mood, "--seconds", String(D), "--hits", hits, "--seed", "11"]);
 J(join(A, "scene-events.json"), probed.events);
 if (cfg.sfx) await cfg.sfx({ timing, D, A, OUT, events: probed.events, sh, log, REPO, PY });
 else sh(PY, [join(HERE, "lib/sfx.py"), join(A, "scene-events.json"), join(A, "stem-sfx.wav"), "--seconds", String(D), "--palette", cfg.palette]);
