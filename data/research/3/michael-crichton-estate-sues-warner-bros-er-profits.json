@@ -1,0 +1,68 @@
+{
+  "topic_slug": "michael-crichton-estate-sues-warner-bros-er-profits",
+  "strongest_angle": "The estate of Michael Crichton has filed a new breach of contract lawsuit in Los Angeles Superior Court, alleging that Warner Bros. Entertainment engaged in self-dealing by licensing the series ER to HBO Max at artificially low rates.",
+  "key_facts": [
+    {
+      "fact": "The estate of Michael Crichton filed a 17-page breach of contract complaint against Warner Bros. Entertainment in the Los Angeles Superior Court.",
+      "source_url": "https://www.rollingstone.com/tv-movies/tv-movie-news/michael-crichton-estate-er-warner-bros-the-pitt-1235677676",
+      "source_name": "Rolling Stone",
+      "confidence": "high"
+    },
+    {
+      "fact": "The lawsuit alleges that Warner Bros. kept 80% of the profits generated from digital downloads of the medical drama ER.",
+      "source_url": "https://variety.com/2026/tv/news/crichton-estate-er-profits-lawsuit-1236977164",
+      "source_name": "Variety",
+      "confidence": "medium"
+    },
+    {
+      "fact": "The legal complaint claims Warner Bros. licensed ER to its own streaming platform, HBO Max, at rates significantly lower than fair-market value.",
+      "source_url": "https://variety.com/2026/tv/news/crichton-estate-er-profits-lawsuit-1236977164",
+      "source_name": "Variety",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Percentage of digital download profits allegedly kept by Warner Bros.",
+      "value": 80,
+      "unit": "percent",
+      "source_url": "https://variety.com/2026/tv/news/crichton-estate-er-profits-lawsuit-1236977164"
+    },
+    {
+      "label": "Length of the legal complaint in pages",
+      "value": 17,
+      "unit": "pages",
+      "source_url": "https://www.rollingstone.com/tv-movies/tv-movie-news/michael-crichton-estate-er-warner-bros-the-pitt-1235677676"
+    }
+  ],
+  "quotes": [
+    {
+      "text": "This lawsuit takes aim at various ways Warner Bros. lines its own pockets at the expense of the creators whose works built its library",
+      "speaker": "The estate of Michael Crichton",
+      "source_name": "Deadline",
+      "source_url": "https://deadline.com/2026/12/warner-bros-sued-er-critchton-estate-1237252587"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "Michael Crichton",
+      "kind": "person"
+    },
+    {
+      "name": "Warner Bros. Entertainment",
+      "kind": "organization"
+    },
+    {
+      "name": "Los Angeles Superior Court",
+      "kind": "place"
+    },
+    {
+      "name": "ER",
+      "kind": "object"
+    },
+    {
+      "name": "HBO Max",
+      "kind": "organization"
+    }
+  ]
+}
