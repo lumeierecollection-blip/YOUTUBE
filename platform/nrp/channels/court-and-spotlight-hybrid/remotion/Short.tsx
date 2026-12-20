@@ -36,10 +36,12 @@ const Person: React.FC<{k: string; frame: number; at: number; x: number; y: numb
   return <ArchivalPrint src={photo(k)} frame={frame - f(at)} dur={90} width={w} rot={rot} origin={pos} style={{left: `${x}%`, top: `${y}%`}} imgStyle={{filter: 'grayscale(1) contrast(1.15)'}} />;
 };
 
-const Field: React.FC<{color: string; seed: number}> = ({color, seed}) => <FlatPaper color={color} mottle={0.16} seed={seed} />;
+const Field: React.FC<{color: string; seed: number}> = ({color, seed}) => <FlatPaper color={color} mottle={0.06} seed={seed} />;
 
 const Label: React.FC<{frame: number; at: number; text: string; x: number; y: number; w: number; size: number; bg: string; fg: string; rot?: number; font?: string}> = ({frame, at, text, x, y, w, size, bg, fg, rot = 0, font = AN}) => {
   const p = ramp(frame, at, 0.25);
+  const k = font === PF ? 0.64 : 0.52;
+  size = Math.min(size, w / (text.length * k + 0.8));
   return (
     <div style={{position: 'absolute', left: x, top: y, maxWidth: w, whiteSpace: 'nowrap', transform: `rotate(${rot}deg) scale(${0.86 + 0.14 * p})`, transformOrigin: '0 50%', opacity: p}}>
       <div style={{display: 'inline-block', background: bg, color: fg, fontFamily: font, fontWeight: font === PF ? 900 : 700, fontSize: size, lineHeight: 1.08, padding: `${size * 0.22}px ${size * 0.4}px`, textTransform: 'uppercase', letterSpacing: '0.02em', clipPath: 'polygon(0.4% 4%, 99.4% 0%, 100% 95%, 0.8% 100%)'}}>{text}</div>
@@ -57,10 +59,10 @@ const S1: React.FC<{lf: number}> = ({lf}) => {
   return (
     <>
       <Field color={P.red} seed={1} />
-      <Cam lf={lf} keys={[{at: 0, cx: 50, cy: 52, scale: 1.0}, {at: f(1.3), cx: 50, cy: 40, scale: 1.2}, {at: f(SC[0].end - SC[0].start), cx: 50, cy: 38, scale: 1.1}]}>
-        <div style={{position: 'absolute', left: 0, right: 0, top: '7%', textAlign: 'center', fontFamily: PF, fontWeight: 900, fontSize: 360, lineHeight: 1, color: P.ink, opacity: 0.9, letterSpacing: '-0.02em', transform: `translateY(${(1 - ramp(lf, b.a, 0.5)) * -60}px)`}}>KANG</div>
+      <Cam lf={lf} keys={[{at: 0, cx: 50, cy: 52, scale: 1.0}, {at: f(1.3), cx: 50, cy: 44, scale: 1.08}, {at: f(SC[0].end - SC[0].start), cx: 50, cy: 42, scale: 1.04}]}>
+        <div style={{position: 'absolute', left: 0, right: 0, top: '7%', textAlign: 'center', fontFamily: PF, fontWeight: 900, fontSize: 280, lineHeight: 1, color: P.ink, opacity: 0.9, letterSpacing: '-0.02em', transform: `translateY(${(1 - ramp(lf, b.a, 0.5)) * -60}px)`}}>KANG</div>
         <Person k="maj3" frame={lf} at={b.a} x={9} y={13} w={900} rot={-2} />
-        {lf >= f(b.b) ? <HeadlineStrip text="NOT DOOM." step={stepOf(lf, b.b)} sizePctH={6.2} x={6} y={66} bg={P.ink} fg={P.paper} rot={-3} font={PF} /> : null}
+        {lf >= f(b.b) ? <HeadlineStrip text="NOT DOOM." step={stepOf(lf, b.b)} sizePctH={4.6} x={7} y={66} bg={P.ink} fg={P.paper} rot={-3} font={PF} /> : null}
       </Cam>
     </>
   );
@@ -72,12 +74,12 @@ const S2: React.FC<{lf: number}> = ({lf}) => {
   return (
     <>
       <Field color={P.paper_deep} seed={2} />
-      <Cam lf={lf} keys={[{at: 0, cx: 32, cy: 46, scale: 1.3}, {at: f(SC[1].end - SC[1].start), cx: 66, cy: 44, scale: 1.3}]}>
+      <Cam lf={lf} keys={[{at: 0, cx: 44, cy: 46, scale: 1.12}, {at: f(SC[1].end - SC[1].start), cx: 56, cy: 45, scale: 1.12}]}>
         {lf >= f(b.a) ? <ArchivalPrint src={photo('maj2')} frame={lf - f(b.a)} dur={110} width={640} rot={-3} kenBurns={[1, 1.1]} origin="50% 22%" style={{left: '5%', top: '11%'}} imgStyle={{filter: 'grayscale(1) contrast(1.15)'}} /> : null}
-        <Label frame={lf} at={b.b} text="The Kang Dynasty" x={300} y={880} w={700} size={92} bg={P.ink} fg={P.paper} rot={-3} font={PF} />
-        <Label frame={lf} at={b.c} text="Announced July 2022" x={360} y={1090} w={640} size={50} bg={P.red} fg={P.paper} rot={2} />
+        <Label frame={lf} at={b.b} text="The Kang Dynasty" x={150} y={880} w={800} size={92} bg={P.ink} fg={P.paper} rot={-3} font={PF} />
+        <Label frame={lf} at={b.c} text="Announced July 2022" x={300} y={1080} w={640} size={50} bg={P.red} fg={P.paper} rot={2} />
         <InkLine points={[[50, 70], [38, 77], [26, 66]]} progress={line} color={P.ink} widthPctH={0.34} arrow />
-        <Label frame={lf} at={b.d + 0.5} text="Starring Jonathan Majors as Kang" x={90} y={1240} w={900} size={44} bg={P.paper} fg={P.ink} rot={-1} />
+        <Label frame={lf} at={b.d + 0.5} text="Starring Jonathan Majors as Kang" x={90} y={1220} w={900} size={44} bg={P.paper} fg={P.ink} rot={-1} />
       </Cam>
     </>
   );
@@ -89,7 +91,7 @@ const S3: React.FC<{lf: number}> = ({lf}) => {
   return (
     <>
       <Field color={P.charcoal} seed={3} />
-      <Cam lf={lf} keys={[{at: 0, cx: 55, cy: 28, scale: 1.6}, {at: f(0.9), cx: 50, cy: 38, scale: 1.0}, {at: f(SC[2].end - SC[2].start), cx: 50, cy: 40, scale: 1.1}]}>
+      <Cam lf={lf} keys={[{at: 0, cx: 54, cy: 32, scale: 1.3}, {at: f(0.9), cx: 50, cy: 40, scale: 1.0}, {at: f(SC[2].end - SC[2].start), cx: 50, cy: 42, scale: 1.06}]}>
         <div style={{position: 'absolute', left: -60, top: 90, width: 1200, height: 1350, overflow: 'hidden'}}>
           <Img src={photo('maj1')} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 30%', filter: 'grayscale(1) contrast(1.15) brightness(0.92)', transform: `translateX(${par}px) scale(1.12)`}} />
         </div>
@@ -98,8 +100,8 @@ const S3: React.FC<{lf: number}> = ({lf}) => {
             <Mark frame={lf} start={f(b.b + 0.05)} dur={14} color={P.gold} cjk={false}>MIXED REVIEWS</Mark>
           </div>
         </TornStrip>
-        <Label frame={lf} at={b.c} text="Box-office disappointment" x={70} y={1300} w={940} size={58} bg={P.red} fg={P.paper} rot={1.5} />
-        <Label frame={lf} at={b.b - 0.1} text="Quantumania · Feb 2023" x={70} y={150} w={620} size={44} bg={P.ink} fg={P.paper} rot={-2} />
+        <Label frame={lf} at={b.c} text="Box-office disappointment" x={70} y={1190} w={940} size={58} bg={P.red} fg={P.paper} rot={1.5} />
+        <Label frame={lf} at={b.b - 0.1} text="Quantumania · Feb 2023" x={80} y={150} w={700} size={44} bg={P.ink} fg={P.paper} rot={-2} />
       </Cam>
     </>
   );
@@ -109,10 +111,10 @@ const Card: React.FC<{frame: number; at: number; head: string; headBg: string; l
   const p = ramp(frame, at, 0.35);
   return (
     <div style={{position: 'absolute', left: x, top: y, width: w, transform: `translateX(${(1 - p) * (x < 500 ? -420 : 420)}px) rotate(${rot}deg)`, opacity: p, filter: 'drop-shadow(0 10px 14px rgba(0,0,0,.45))'}}>
-      <div style={{background: headBg, color: P.paper, fontFamily: AN, fontWeight: 700, fontSize: 54, letterSpacing: '0.05em', padding: '14px 22px'}}>{head}</div>
+      <div style={{background: headBg, color: P.paper, fontFamily: AN, fontWeight: 700, fontSize: 62, letterSpacing: '0.05em', padding: '14px 24px'}}>{head}</div>
       <div style={{background: P.paper, color: P.ink, padding: '20px 22px 24px'}}>
         {lines.map((l, i) => (
-          <div key={i} style={{fontFamily: AN, fontWeight: 700, fontSize: 40, lineHeight: 1.12, textTransform: 'uppercase', marginTop: i ? 14 : 0, opacity: ramp(frame, at + 0.2 + i * 0.25, 0.25)}}>{l}</div>
+          <div key={i} style={{fontFamily: AN, fontWeight: 700, fontSize: 46, lineHeight: 1.12, textTransform: 'uppercase', marginTop: i ? 14 : 0, opacity: ramp(frame, at + 0.2 + i * 0.25, 0.25)}}>{l}</div>
         ))}
       </div>
     </div>
@@ -125,11 +127,11 @@ const S4: React.FC<{lf: number}> = ({lf}) => {
   return (
     <>
       <Field color={P.ink} seed={4} />
-      <Cam lf={lf} keys={[{at: 0, cx: 60, cy: 38, scale: 1.25}, {at: f(1.2), cx: 50, cy: 46, scale: 1.0}, {at: f(SC[3].end - SC[3].start), cx: 44, cy: 50, scale: 1.1}]}>
-        {lf >= f(b.a) ? <ArchivalPrint src={photo(k)} frame={lf - f(b.a)} dur={130} width={860} rot={1.5} kenBurns={[1.0, 1.12]} origin="50% 40%" style={{left: '8%', top: '5%'}} imgStyle={{filter: 'grayscale(1) contrast(1.1)'}} /> : null}
-        <Label frame={lf} at={b.b} text="Dec 18, 2023 · Verdict" x={50} y={700} w={640} size={48} bg={P.red} fg={P.paper} rot={-2} />
-        <Card frame={lf} at={b.c} head="GUILTY" headBg={P.red} lines={['Reckless assault, third degree', 'Harassment (a violation)']} x={36} y={820} w={480} rot={-1.5} />
-        <Card frame={lf} at={b.d} head="ACQUITTED" headBg={P.grey} lines={['Another assault charge', 'Aggravated harassment']} x={552} y={880} w={490} rot={1.5} />
+      <Cam lf={lf} keys={[{at: 0, cx: 56, cy: 40, scale: 1.12}, {at: f(1.2), cx: 50, cy: 46, scale: 1.0}, {at: f(SC[3].end - SC[3].start), cx: 47, cy: 49, scale: 1.05}]}>
+        {lf >= f(b.a) ? <ArchivalPrint src={photo(k)} frame={lf - f(b.a)} dur={130} width={980} rot={1.5} kenBurns={[1.0, 1.12]} origin="50% 40%" style={{left: '4%', top: '4%'}} imgStyle={{filter: 'grayscale(1) contrast(1.1)'}} /> : null}
+        <Label frame={lf} at={b.b} text="Dec 18, 2023 · Verdict" x={50} y={760} w={700} size={48} bg={P.red} fg={P.paper} rot={-2} />
+        <Card frame={lf} at={b.c} head="GUILTY" headBg={P.red} lines={['Reckless assault, third degree', 'Harassment (a violation)']} x={30} y={900} w={500} rot={-1.5} />
+        <Card frame={lf} at={b.d} head="ACQUITTED" headBg={P.grey} lines={['Another assault charge', 'Aggravated harassment']} x={550} y={980} w={490} rot={1.5} />
       </Cam>
     </>
   );
@@ -143,18 +145,18 @@ const S5: React.FC<{lf: number}> = ({lf}) => {
   return (
     <>
       <Field color={P.paper} seed={5} />
-      <Cam lf={lf} keys={[{at: 0, cx: 50, cy: 46, scale: 1.0}, {at: dur, cx: 50, cy: 44, scale: 1.14}]}>
+      <Cam lf={lf} keys={[{at: 0, cx: 50, cy: 46, scale: 1.0}, {at: dur, cx: 50, cy: 45, scale: 1.06}]}>
         <div style={{transform: `translateX(${-sev * 120}px)`, position: 'absolute', inset: 0}}>
-          <Person k="maj2" frame={lf} at={b.a} x={3} y={22} w={560} rot={-2} />
+          <Person k="maj2" frame={lf} at={b.a} x={2} y={16} w={640} rot={-2} />
         </div>
         <div style={{transform: `translateX(${sev * 140}px)`, position: 'absolute', inset: 0}}>
-          {lf >= f(b.b) ? <HeadlineStrip text="MARVEL" step={stepOf(lf, b.b)} sizePctH={5.2} x={50} y={30} bg={P.ink} fg={P.paper} rot={2} font={PF} /> : null}
-          {lf >= f(b.b + 0.12) ? <HeadlineStrip text="STUDIOS" step={stepOf(lf, b.b + 0.12)} sizePctH={4.2} x={52} y={37} bg={P.red} fg={P.paper} rot={-1} font={PF} /> : null}
+          {lf >= f(b.b) ? <HeadlineStrip text="MARVEL" step={stepOf(lf, b.b)} sizePctH={4.4} x={46} y={30} bg={P.ink} fg={P.paper} rot={2} font={PF} /> : null}
+          {lf >= f(b.b + 0.12) ? <HeadlineStrip text="STUDIOS" step={stepOf(lf, b.b + 0.12)} sizePctH={3.6} x={48} y={37} bg={P.red} fg={P.paper} rot={-1} font={PF} /> : null}
         </div>
         <div style={{opacity: 1 - sev}}>
           <InkLine points={[[44, 40], [50, 36], [58, 41]]} progress={draw} color={P.ink} widthPctH={0.45} dashed />
         </div>
-        <Label frame={lf} at={b.d} text="Parted ways" x={250} y={1100} w={600} size={78} bg={P.red} fg={P.paper} rot={-3} font={PF} />
+        <Label frame={lf} at={b.d} text="Parted ways" x={200} y={1100} w={680} size={78} bg={P.red} fg={P.paper} rot={-3} font={PF} />
       </Cam>
       <InkBlackout frame={lf} start={dur - f(0.32)} dur={9} color={P.ink} />
     </>
@@ -166,10 +168,10 @@ const S6: React.FC<{lf: number}> = ({lf}) => {
   return (
     <>
       <Field color={P.ink} seed={6} />
-      <Cam lf={lf} keys={[{at: 0, cx: 50, cy: 38, scale: 1.4}, {at: f(1.3), cx: 50, cy: 50, scale: 1.0}, {at: f(SC[5].end - SC[5].start), cx: 50, cy: 49, scale: 1.05}]}>
-        <div style={{position: 'absolute', left: 0, right: 0, top: '4%', textAlign: 'center', fontFamily: PF, fontWeight: 900, fontSize: 380, lineHeight: 1, color: P.red, opacity: 0.95 * ramp(lf, b.b, 0.3), transform: `scale(${1.25 - 0.25 * ramp(lf, b.b, 0.3)})`, letterSpacing: '-0.02em'}}>DOOM</div>
+      <Cam lf={lf} keys={[{at: 0, cx: 50, cy: 42, scale: 1.2}, {at: f(1.3), cx: 50, cy: 50, scale: 1.0}, {at: f(SC[5].end - SC[5].start), cx: 50, cy: 49, scale: 1.05}]}>
+        <div style={{position: 'absolute', left: 0, right: 0, top: '4%', textAlign: 'center', fontFamily: PF, fontWeight: 900, fontSize: 290, lineHeight: 1, color: P.red, opacity: 0.95 * ramp(lf, b.b, 0.3), transform: `scale(${1.25 - 0.25 * ramp(lf, b.b, 0.3)})`, letterSpacing: '-0.02em'}}>DOOM</div>
         <Person k="rdj" frame={lf} at={b.a} x={4} y={19} w={1000} rot={1} pos="50% 15%" />
-        <Label frame={lf} at={b.c} text="Downey announced · July 2024" x={90} y={1290} w={900} size={52} bg={P.paper} fg={P.ink} rot={-2} />
+        <Label frame={lf} at={b.c} text="Downey announced · July 2024" x={90} y={1200} w={900} size={52} bg={P.paper} fg={P.ink} rot={-2} />
       </Cam>
     </>
   );
@@ -180,16 +182,16 @@ const S7: React.FC<{lf: number}> = ({lf}) => {
   return (
     <>
       <Field color={P.paper_deep} seed={7} />
-      <Cam lf={lf} keys={[{at: 0, cx: 28, cy: 46, scale: 1.25}, {at: f(SC[6].end - SC[6].start), cx: 66, cy: 46, scale: 1.25}]}>
+      <Cam lf={lf} keys={[{at: 0, cx: 40, cy: 46, scale: 1.1}, {at: f(SC[6].end - SC[6].start), cx: 58, cy: 46, scale: 1.1}]}>
         <Person k="feige" frame={lf} at={b.a} x={-2} y={18} w={640} rot={-2} pos="50% 18%" />
-        <TornStrip box={{x: 34, y: 33, w: 63, h: 36}} rot={2} color={P.paper} seed={7} jag={4}>
+        <TornStrip box={{x: 36, y: 30, w: 58, h: 36}} rot={2} color={P.paper} seed={7} jag={4}>
           <div style={{padding: '0 36px', textAlign: 'left', width: '100%', opacity: ramp(lf, b.b, 0.25)}}>
             <div style={{fontFamily: PF, fontWeight: 900, fontSize: 66, lineHeight: 1.12, color: P.ink}}>
               &ldquo;The Doom of it all was <Mark frame={lf} start={f(b.c)} dur={16} color={P.gold} cjk={false}>well underway</Mark> before that.&rdquo;
             </div>
           </div>
         </TornStrip>
-        <div style={{position: 'absolute', inset: 0, transform: 'translateY(-165px)'}}><LowerThird frame={lf} at={f(b.d)} name="KEVIN FEIGE" title="TOLD VARIETY · 18 NOV 2026" nameFont={AN} titleFont={AN} /></div>
+        <div style={{position: 'absolute', inset: 0, transform: 'translateY(-400px)'}}><LowerThird frame={lf} at={f(b.d)} name="KEVIN FEIGE" title="TOLD VARIETY · 18 NOV 2026" nameFont={AN} titleFont={AN} /></div>
       </Cam>
     </>
   );
@@ -201,12 +203,12 @@ const S8: React.FC<{lf: number}> = ({lf}) => {
   return (
     <>
       <Field color={P.paper_deep} seed={8} />
-      <Cam lf={lf} keys={[{at: 0, cx: 40, cy: 34, scale: 1.5}, {at: dur, cx: 50, cy: 46, scale: 1.0}]}>
+      <Cam lf={lf} keys={[{at: 0, cx: 46, cy: 40, scale: 1.2}, {at: dur, cx: 50, cy: 46, scale: 1.0}]}>
         <Person k="maj3" frame={lf} at={-0.3} x={-4} y={22} w={560} rot={-3} />
         <Person k="feige" frame={lf} at={-0.15} x={62} y={25} w={500} rot={3} />
         <Person k="rdj" frame={lf} at={0} x={20} y={14} w={720} rot={1} pos="50% 15%" />
-        <Label frame={lf} at={b.b} text="Accelerated" x={50} y={1120} w={900} size={96} bg={P.ink} fg={P.paper} rot={-3} font={PF} />
-        <Label frame={lf} at={b.c} text="not created the idea" x={90} y={1280} w={900} size={64} bg={P.red} fg={P.paper} rot={2} font={PF} />
+        <Label frame={lf} at={b.b} text="Accelerated" x={70} y={1020} w={880} size={96} bg={P.ink} fg={P.paper} rot={-3} font={PF} />
+        <Label frame={lf} at={b.c} text="not created the idea" x={110} y={1170} w={860} size={64} bg={P.red} fg={P.paper} rot={2} font={PF} />
       </Cam>
     </>
   );

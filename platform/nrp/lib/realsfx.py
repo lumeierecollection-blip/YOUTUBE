@@ -89,7 +89,7 @@ def search(kind, cache, log):
         if BLOCKED["n"] >= 6 or time.time() > DEADLINE:
             log.append(f"search {kind}/{q}: skipped, API rate limit persists")
             break
-        params = urllib.parse.urlencode({"q": q, "license_type": "commercial", "page_size": 12, "category": "sound_effect"})
+        params = urllib.parse.urlencode({"q": q, "license_type": "commercial", "page_size": 12})
         try:
             j = http("https://api.openverse.org/v1/audio/?" + params)
         except Exception as e:  # noqa
