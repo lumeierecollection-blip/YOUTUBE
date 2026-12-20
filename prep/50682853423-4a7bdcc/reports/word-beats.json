@@ -1,0 +1,75 @@
+{
+  "note": "seconds from scene start of each word the visuals key on; missing = word not found, default used",
+  "missing": [
+    "hook.Doctor",
+    "quantumania.mixed",
+    "verdict.harassment"
+  ],
+  "beats": [
+    {
+      "scene": "hook",
+      "start": 0,
+      "mv": 0.02,
+      "vi": 0.5,
+      "dr": 1.5,
+      "dm": 1.76,
+      "kg": 2.42
+    },
+    {
+      "scene": "plan",
+      "start": 3.28,
+      "kd": 0.08,
+      "an": 0.86,
+      "jl": 1.42
+    },
+    {
+      "scene": "quantumania",
+      "start": 6.300000000000001,
+      "q": 0.2,
+      "mx": 1,
+      "bx": 1.76
+    },
+    {
+      "scene": "verdict",
+      "start": 9.24,
+      "dec": 0.06,
+      "jm": 1.74,
+      "gu": 2.48,
+      "as": 3.12,
+      "ha": 3.3
+    },
+    {
+      "scene": "parted",
+      "start": 13.38,
+      "mv": 0.02,
+      "dp": 0.02,
+      "sd": 0.72
+    },
+    {
+      "scene": "doom",
+      "start": 15.18,
+      "jl": 0.06,
+      "rd": 1.52,
+      "rv": 2,
+      "dr": 2.66
+    },
+    {
+      "scene": "twist",
+      "start": 18.54,
+      "kf": 0.16,
+      "dm": 0.72,
+      "wu": 1.24,
+      "mj": 2.08,
+      "fi": 2.7
+    },
+    {
+      "scene": "payoff",
+      "start": 22.22,
+      "fi": 0.04,
+      "sp": 0.34,
+      "hs": 1.54,
+      "dm": 2.36,
+      "cf": 2.86
+    }
+  ]
+}
