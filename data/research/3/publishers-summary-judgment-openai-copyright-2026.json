@@ -1,0 +1,61 @@
+{
+  "topic_slug": "publishers-summary-judgment-openai-copyright-2026",
+  "strongest_angle": "Break down the November and December 2026 court filings where news publishers and authors filed motions for summary judgment against OpenAI in a New York federal court, challenging fair use defenses regarding retrieval augmented generation and content inputs.",
+  "key_facts": [
+    {
+      "fact": "Four publishing organizations filed a motion asking a federal judge in New York to reject OpenAI's fair use defense in a consolidated copyright case.",
+      "source_url": "https://www.booksnreview.com/articles/60347/20261104/publishers-openai-ai-training-fair-use-brief.htm",
+      "source_name": "BNR",
+      "confidence": "medium"
+    },
+    {
+      "fact": "News plaintiffs filed a memorandum of law for summary judgment on November 25, 2026, regarding OpenAI's infringement through retrieval augmented generation in case number 25-md-3143.",
+      "source_url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.640396/gov.uscourts.nysd.640396.2612.0.pdf",
+      "source_name": "CourtListener",
+      "confidence": "high"
+    },
+    {
+      "fact": "OpenAI filed an opposition on December 14, 2026, in a Manhattan federal court defending ChatGPT's methods of online content retrieval and responses against news organizations.",
+      "source_url": "https://www.law360.com/media/articles/2566949",
+      "source_name": "Law360",
+      "confidence": "high"
+    },
+    {
+      "fact": "The Authors Guild and co-plaintiff authors filed cross-motions for summary judgment against OpenAI and Microsoft in September 2026 in New York.",
+      "source_url": "https://www.publishersweekly.com/pw/by-topic/industry-news/publisher-news/article/101196-authors-guild-co-plaintiffs-seek-summary-judgment-in-openai-case.html",
+      "source_name": "Publishers Weekly",
+      "confidence": "medium"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Case MDL number",
+      "value": 3143,
+      "unit": "docket",
+      "source_url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.640396/gov.uscourts.nysd.640396.2612.0.pdf"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "OpenAI",
+      "kind": "organization"
+    },
+    {
+      "name": "Microsoft",
+      "kind": "organization"
+    },
+    {
+      "name": "Authors Guild",
+      "kind": "organization"
+    },
+    {
+      "name": "New York",
+      "kind": "place"
+    },
+    {
+      "name": "ChatGPT",
+      "kind": "object"
+    }
+  ]
+}

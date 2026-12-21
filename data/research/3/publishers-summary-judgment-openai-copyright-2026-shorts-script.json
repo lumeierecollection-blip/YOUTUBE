@@ -1,0 +1,47 @@
+{
+  "channel_id": "3",
+  "topic_slug": "publishers-summary-judgment-openai-copyright-2026",
+  "format": "shorts",
+  "hook": "Your intellectual property could be the next casualty in federal court.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "Your intellectual property could be the next casualty in federal court.",
+      "text_overlay": {
+        "text": "Copyright Case 3143"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "In New York, four publishing organizations filed a motion to reject OpenAI's fair use defense. What happens to case 3143?",
+      "text_overlay": {
+        "text": "New York Federal Court"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "Except OpenAI filed an opposition on December 14, 2026, defending ChatGPT against these claims.",
+      "text_overlay": {
+        "text": "December 14 Opposition"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "The Authors Guild and co-plaintiffs previously filed cross-motions for summary judgment against OpenAI and Microsoft in September 2026. These filings challenge how AI uses content via retrieval augmented generation. Publishers now await a ruling.",
+      "text_overlay": {
+        "text": "Authors Guild vs. OpenAI"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Legal resolution remains pending in federal docket 3143.",
+      "text_overlay": {
+        "text": "Docket 3143 Pending"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://storage.courtlistener.com/recap/gov.uscourts.nysd.640396/gov.uscourts.nysd.640396.2612.0.pdf",
+    "https://www.law360.com/media/articles/2566949"
+  ]
+}
