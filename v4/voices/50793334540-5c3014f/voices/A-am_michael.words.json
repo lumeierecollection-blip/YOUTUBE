@@ -1,0 +1,633 @@
+{
+ "version": 1,
+ "source": "kokoro directed chunks + faster-whisper alignment (73/81 words matched)",
+ "voice": "am_michael",
+ "words": [
+  {
+   "text": "Marvel's",
+   "start": 0.0,
+   "end": 0.7,
+   "sentence": 0
+  },
+  {
+   "text": "next",
+   "start": 0.7,
+   "end": 0.88,
+   "sentence": 0
+  },
+  {
+   "text": "villain",
+   "start": 0.88,
+   "end": 1.24,
+   "sentence": 0
+  },
+  {
+   "text": "wasn't",
+   "start": 1.24,
+   "end": 2.0,
+   "sentence": 0
+  },
+  {
+   "text": "supposed",
+   "start": 2.0,
+   "end": 2.28,
+   "sentence": 0
+  },
+  {
+   "text": "to",
+   "start": 2.28,
+   "end": 2.56,
+   "sentence": 0
+  },
+  {
+   "text": "be",
+   "start": 2.56,
+   "end": 2.66,
+   "sentence": 0
+  },
+  {
+   "text": "Doctor",
+   "start": 2.66,
+   "end": 3.2,
+   "sentence": 0
+  },
+  {
+   "text": "Doom,",
+   "start": 3.2,
+   "end": 3.24,
+   "sentence": 0
+  },
+  {
+   "text": "but",
+   "start": 3.74,
+   "end": 4.02,
+   "sentence": 0
+  },
+  {
+   "text": "Kang.",
+   "start": 4.02,
+   "end": 4.28,
+   "sentence": 0
+  },
+  {
+   "text": "The",
+   "start": 5.36,
+   "end": 5.48,
+   "sentence": 1
+  },
+  {
+   "text": "Kang",
+   "start": 5.48,
+   "end": 5.68,
+   "sentence": 1
+  },
+  {
+   "text": "Dynasty",
+   "start": 5.68,
+   "end": 6.16,
+   "sentence": 1
+  },
+  {
+   "text": "was",
+   "start": 6.16,
+   "end": 6.86,
+   "sentence": 1
+  },
+  {
+   "text": "announced",
+   "start": 6.86,
+   "end": 7.16,
+   "sentence": 1
+  },
+  {
+   "text": "in",
+   "start": 7.16,
+   "end": 7.64,
+   "sentence": 1
+  },
+  {
+   "text": "July",
+   "start": 7.64,
+   "end": 7.8,
+   "sentence": 1
+  },
+  {
+   "text": "twenty",
+   "start": 7.8,
+   "end": 8.568,
+   "sentence": 1
+  },
+  {
+   "text": "twenty-two.",
+   "start": 8.568,
+   "end": 9.72,
+   "sentence": 1
+  },
+  {
+   "text": "Then",
+   "start": 9.72,
+   "end": 9.86,
+   "sentence": 2
+  },
+  {
+   "text": "Quantumania",
+   "start": 9.86,
+   "end": 10.54,
+   "sentence": 2
+  },
+  {
+   "text": "got",
+   "start": 10.54,
+   "end": 11.02,
+   "sentence": 2
+  },
+  {
+   "text": "mixed",
+   "start": 11.02,
+   "end": 11.28,
+   "sentence": 2
+  },
+  {
+   "text": "reviews",
+   "start": 11.28,
+   "end": 11.82,
+   "sentence": 2
+  },
+  {
+   "text": "and",
+   "start": 11.82,
+   "end": 12.5,
+   "sentence": 2
+  },
+  {
+   "text": "disappointed",
+   "start": 12.5,
+   "end": 12.9,
+   "sentence": 2
+  },
+  {
+   "text": "at",
+   "start": 12.9,
+   "end": 13.32,
+   "sentence": 2
+  },
+  {
+   "text": "the",
+   "start": 13.32,
+   "end": 13.42,
+   "sentence": 2
+  },
+  {
+   "text": "box",
+   "start": 13.42,
+   "end": 13.54,
+   "sentence": 2
+  },
+  {
+   "text": "office.",
+   "start": 13.54,
+   "end": 14.1,
+   "sentence": 2
+  },
+  {
+   "text": "In",
+   "start": 14.96,
+   "end": 15.04,
+   "sentence": 3
+  },
+  {
+   "text": "December",
+   "start": 15.04,
+   "end": 15.26,
+   "sentence": 3
+  },
+  {
+   "text": "twenty",
+   "start": 15.26,
+   "end": 15.846,
+   "sentence": 3
+  },
+  {
+   "text": "twenty-three,",
+   "start": 15.846,
+   "end": 16.92,
+   "sentence": 3
+  },
+  {
+   "text": "Majors",
+   "start": 16.92,
+   "end": 17.5,
+   "sentence": 3
+  },
+  {
+   "text": "was",
+   "start": 17.5,
+   "end": 17.68,
+   "sentence": 3
+  },
+  {
+   "text": "found",
+   "start": 17.68,
+   "end": 17.98,
+   "sentence": 3
+  },
+  {
+   "text": "guilty",
+   "start": 17.98,
+   "end": 18.34,
+   "sentence": 3
+  },
+  {
+   "text": "of",
+   "start": 18.34,
+   "end": 18.94,
+   "sentence": 3
+  },
+  {
+   "text": "assault",
+   "start": 18.94,
+   "end": 19.24,
+   "sentence": 3
+  },
+  {
+   "text": "and",
+   "start": 19.24,
+   "end": 19.72,
+   "sentence": 3
+  },
+  {
+   "text": "harassment.",
+   "start": 19.72,
+   "end": 20.12,
+   "sentence": 3
+  },
+  {
+   "text": "Marvel",
+   "start": 21.12,
+   "end": 21.36,
+   "sentence": 4
+  },
+  {
+   "text": "dropped",
+   "start": 21.36,
+   "end": 21.7,
+   "sentence": 4
+  },
+  {
+   "text": "him",
+   "start": 21.7,
+   "end": 22.04,
+   "sentence": 4
+  },
+  {
+   "text": "that",
+   "start": 22.04,
+   "end": 22.26,
+   "sentence": 4
+  },
+  {
+   "text": "same",
+   "start": 22.26,
+   "end": 22.5,
+   "sentence": 4
+  },
+  {
+   "text": "day.",
+   "start": 22.5,
+   "end": 22.88,
+   "sentence": 4
+  },
+  {
+   "text": "In",
+   "start": 23.66,
+   "end": 23.92,
+   "sentence": 5
+  },
+  {
+   "text": "July",
+   "start": 23.92,
+   "end": 24.14,
+   "sentence": 5
+  },
+  {
+   "text": "twenty",
+   "start": 24.14,
+   "end": 24.71,
+   "sentence": 5
+  },
+  {
+   "text": "twenty-four,",
+   "start": 24.71,
+   "end": 25.66,
+   "sentence": 5
+  },
+  {
+   "text": "Downey",
+   "start": 25.66,
+   "end": 26.18,
+   "sentence": 5
+  },
+  {
+   "text": "was",
+   "start": 26.18,
+   "end": 26.32,
+   "sentence": 5
+  },
+  {
+   "text": "revealed",
+   "start": 26.32,
+   "end": 26.64,
+   "sentence": 5
+  },
+  {
+   "text": "as",
+   "start": 26.64,
+   "end": 27.14,
+   "sentence": 5
+  },
+  {
+   "text": "Doctor",
+   "start": 27.14,
+   "end": 27.82,
+   "sentence": 5
+  },
+  {
+   "text": "Doom.",
+   "start": 27.82,
+   "end": 27.84,
+   "sentence": 5
+  },
+  {
+   "text": "But",
+   "start": 27.84,
+   "end": 28.58,
+   "sentence": 6
+  },
+  {
+   "text": "Feige",
+   "start": 28.58,
+   "end": 28.94,
+   "sentence": 6
+  },
+  {
+   "text": "says",
+   "start": 28.94,
+   "end": 29.24,
+   "sentence": 6
+  },
+  {
+   "text": "Doom",
+   "start": 29.24,
+   "end": 29.52,
+   "sentence": 6
+  },
+  {
+   "text": "was",
+   "start": 29.52,
+   "end": 29.94,
+   "sentence": 6
+  },
+  {
+   "text": "well",
+   "start": 29.94,
+   "end": 30.24,
+   "sentence": 6
+  },
+  {
+   "text": "underway",
+   "start": 30.24,
+   "end": 30.56,
+   "sentence": 6
+  },
+  {
+   "text": "before",
+   "start": 30.56,
+   "end": 31.36,
+   "sentence": 6
+  },
+  {
+   "text": "Majors",
+   "start": 31.36,
+   "end": 31.88,
+   "sentence": 6
+  },
+  {
+   "text": "was",
+   "start": 31.88,
+   "end": 32.08,
+   "sentence": 6
+  },
+  {
+   "text": "fired.",
+   "start": 32.08,
+   "end": 32.4,
+   "sentence": 6
+  },
+  {
+   "text": "The",
+   "start": 33.3,
+   "end": 33.38,
+   "sentence": 7
+  },
+  {
+   "text": "firing",
+   "start": 33.38,
+   "end": 33.7,
+   "sentence": 7
+  },
+  {
+   "text": "sped",
+   "start": 33.7,
+   "end": 34.04,
+   "sentence": 7
+  },
+  {
+   "text": "things",
+   "start": 34.04,
+   "end": 34.36,
+   "sentence": 7
+  },
+  {
+   "text": "up,",
+   "start": 34.36,
+   "end": 34.64,
+   "sentence": 7
+  },
+  {
+   "text": "he",
+   "start": 34.76,
+   "end": 34.86,
+   "sentence": 7
+  },
+  {
+   "text": "says,",
+   "start": 34.86,
+   "end": 35.1,
+   "sentence": 7
+  },
+  {
+   "text": "but",
+   "start": 35.9,
+   "end": 35.94,
+   "sentence": 7
+  },
+  {
+   "text": "Doom",
+   "start": 35.94,
+   "end": 36.2,
+   "sentence": 7
+  },
+  {
+   "text": "came",
+   "start": 36.2,
+   "end": 36.48,
+   "sentence": 7
+  },
+  {
+   "text": "first.",
+   "start": 36.48,
+   "end": 36.92,
+   "sentence": 7
+  }
+ ],
+ "sentences": [
+  {
+   "text": "Marvel's next villain wasn't supposed to be Doctor Doom, but Kang.",
+   "start": 0.0,
+   "end": 4.28
+  },
+  {
+   "text": "The Kang Dynasty was announced in July twenty twenty-two.",
+   "start": 5.36,
+   "end": 9.72
+  },
+  {
+   "text": "Then Quantumania got mixed reviews and disappointed at the box office.",
+   "start": 9.72,
+   "end": 14.1
+  },
+  {
+   "text": "In December twenty twenty-three, Majors was found guilty of assault and harassment.",
+   "start": 14.96,
+   "end": 20.12
+  },
+  {
+   "text": "Marvel dropped him that same day.",
+   "start": 21.12,
+   "end": 22.88
+  },
+  {
+   "text": "In July twenty twenty-four, Downey was revealed as Doctor Doom.",
+   "start": 23.66,
+   "end": 27.84
+  },
+  {
+   "text": "But Feige says Doom was well underway before Majors was fired.",
+   "start": 27.84,
+   "end": 32.4
+  },
+  {
+   "text": "The firing sped things up, he says, but Doom came first.",
+   "start": 33.3,
+   "end": 36.92
+  }
+ ],
+ "direction": [
+  {
+   "chunk": "Marvel's next villain wasn't supposed to be Doctor Doom,",
+   "speed": 1.0,
+   "pause_after": 0.24,
+   "phonemes": "m\u02c8\u0251\u02d0\u0279v\u0259lz n\u02c8\u025bkst v\u02c8\u026al\u0259n w\u02c8\u028cznt s\u0259p\u02c8o\u028azd t\u0259bi d\u02c8\u0251\u02d0kt\u025a d\u02c8u\u02d0m,",
+   "names": {
+    "Doom": "same"
+   }
+  },
+  {
+   "chunk": "but Kang.",
+   "speed": 0.9,
+   "pause_after": 0.55,
+   "phonemes": "b\u02cc\u028ct k\u02c8\u00e6\u014b.",
+   "names": {
+    "Kang": "same"
+   }
+  },
+  {
+   "chunk": "The Kang Dynasty was announced in July twenty twenty-two.",
+   "speed": 1.04,
+   "pause_after": 0.42,
+   "phonemes": "\u00f0\u0259 k\u02c8\u00e6\u014b d\u02c8a\u026an\u0250sti w\u028cz \u0250n\u02c8a\u028anst \u026an d\u0292u\u02d0l\u02c8a\u026a tw\u02c8\u025bnti tw\u02c8\u025bntit\u02c8u\u02d0.",
+   "names": {
+    "Kang": "same"
+   }
+  },
+  {
+   "chunk": "Then Quantumania got mixed reviews and disappointed at the box office.",
+   "speed": 1.04,
+   "pause_after": 0.5,
+   "phonemes": "\u00f0\u02c8\u025bn kw\u02cc\u0251\u02d0ntu\u02d0m\u02c8e\u026ani\u0259 \u0261\u0251\u02d0t m\u02c8\u026akst \u0279\u1d7bvj\u02c8u\u02d0z \u00e6nd d\u02cc\u026as\u0250p\u02c8\u0254\u026ant\u1d7bd \u00e6t \u00f0\u0259 b\u02c8\u0251\u02d0ks \u02c8\u0251\u02d0f\u026as.",
+   "names": {
+    "Quantumania": "replaced kw\u02cc\u0254ntu\u02d0m\u02c8e\u026ani\u0259 -> kw\u02cc\u0251\u02d0ntu\u02d0m\u02c8e\u026ani\u0259"
+   }
+  },
+  {
+   "chunk": "In December twenty twenty-three,",
+   "speed": 1.02,
+   "pause_after": 0.16,
+   "phonemes": "\u026an d\u1d7bs\u02c8\u025bmb\u025a tw\u02c8\u025bnti tw\u02c8\u025bnti\u03b8\u0279\u02c8i\u02d0,",
+   "names": {}
+  },
+  {
+   "chunk": "Majors was found guilty of assault and harassment.",
+   "speed": 0.95,
+   "pause_after": 0.42,
+   "phonemes": "m\u02c8e\u026ad\u0292\u025az w\u028cz f\u02c8a\u028and \u0261\u02c8\u026alti \u028cv \u0250s\u02c8\u0254lt \u00e6nd h\u025a\u0279\u02c8\u00e6sm\u0259nt.",
+   "names": {
+    "Majors": "same"
+   }
+  },
+  {
+   "chunk": "Marvel dropped him that same day.",
+   "speed": 0.94,
+   "pause_after": 0.7,
+   "phonemes": "m\u02c8\u0251\u02d0\u0279v\u0259l d\u0279\u02c8\u0251\u02d0pt h\u02cc\u026am \u00f0\u00e6t s\u02c8e\u026am d\u02c8e\u026a.",
+   "names": {}
+  },
+  {
+   "chunk": "In July twenty twenty-four, Downey was revealed as Doctor Doom.",
+   "speed": 1.0,
+   "pause_after": 0.4,
+   "phonemes": "\u026an d\u0292u\u02d0l\u02c8a\u026a tw\u02c8\u025bnti tw\u02c8\u025bntif\u02c8\u0254\u02d0\u0279, d\u02c8a\u028ani w\u028cz \u0279\u1d7bv\u02c8i\u02d0ld \u00e6z d\u02c8\u0251\u02d0kt\u025a d\u02c8u\u02d0m.",
+   "names": {
+    "Doom": "same",
+    "Downey": "same"
+   }
+  },
+  {
+   "chunk": "But Feige says Doom was well underway before Majors was fired.",
+   "speed": 0.96,
+   "pause_after": 0.5,
+   "phonemes": "b\u02cc\u028ct f\u02c8a\u026a\u0261i s\u02c8\u025bz d\u02c8u\u02d0m w\u028cz w\u02c8\u025bl \u02cc\u028cnd\u025aw\u02c8e\u026a b\u1d7bf\u02cc\u0254\u02d0\u0279 m\u02c8e\u026ad\u0292\u025az w\u028cz f\u02c8a\u026a\u025ad.",
+   "names": {
+    "Feige": "replaced f\u02c8e\u026ad\u0292 -> f\u02c8a\u026a\u0261i",
+    "Majors": "same",
+    "Doom": "same"
+   }
+  },
+  {
+   "chunk": "The firing sped things up, he says,",
+   "speed": 1.0,
+   "pause_after": 0.3,
+   "phonemes": "\u00f0\u0259 f\u02c8a\u026a\u025a\u0279\u026a\u014b sp\u02c8\u025bd \u03b8\u02c8\u026a\u014bz \u02c8\u028cp, hi\u02d0 s\u02c8\u025bz,",
+   "names": {}
+  },
+  {
+   "chunk": "but Doom came first.",
+   "speed": 0.88,
+   "pause_after": 0.0,
+   "phonemes": "b\u02cc\u028ct d\u02c8u\u02d0m k\u02c8e\u026am f\u02c8\u025c\u02d0st.",
+   "names": {
+    "Doom": "same"
+   }
+  }
+ ]
+}

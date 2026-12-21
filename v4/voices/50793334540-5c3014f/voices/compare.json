@@ -1,0 +1,74 @@
+{
+ "A-am_michael": {
+  "seconds": 37.6,
+  "pitch_spread_semitones": 3.31,
+  "pitch_range_semitones": 10.5,
+  "pauses": 20,
+  "longest_pause": 0.85,
+  "words_per_second": 2.15,
+  "recogniser_heard": "Marvel's next villain wasn't supposed to be Dr. Doom, but Kang. The Kang Dynasty was announced in July 2022. Then Quantumania got mixed reviews and disappointed at the box office. In December 2023, Majors was found guilty of assault and harassment. Marvel dropped him that same day. In July 2024, Downey was revealed as Dr. Doom, but Feige says Doom was well underway before Majors was fired. The firing sped things up, he says, but Doom came first.",
+  "recogniser_confidence": -0.163,
+  "names_heard": {
+   "Kang": true,
+   "Majors": true,
+   "Doom": true,
+   "Feige": true,
+   "Downey": true,
+   "Quantumania": true
+  }
+ },
+ "B-am_fenrir": {
+  "seconds": 32.64,
+  "pitch_spread_semitones": 4.61,
+  "pitch_range_semitones": 15.12,
+  "pauses": 13,
+  "longest_pause": 0.82,
+  "words_per_second": 2.48,
+  "recogniser_heard": "Marvel's next villain wasn't supposed to be Dr. Doom, but Kang. The Kang Dynasty was announced in July 2022. Then Quantumania got mixed reviews and disappointed at the box office. In December 2023, Majors was found guilty of assault and harassment. Marvel dropped him that same day. In July 2024, Downey was revealed as Dr. Doom. But Feige says Doom was well underway before Majors was fired. The firing sped things up, he says. But Doom came first.",
+  "recogniser_confidence": -0.124,
+  "names_heard": {
+   "Kang": true,
+   "Majors": true,
+   "Doom": true,
+   "Feige": true,
+   "Downey": true,
+   "Quantumania": true
+  }
+ },
+ "C-am_michael+fenrir": {
+  "seconds": 35.09,
+  "pitch_spread_semitones": 3.7,
+  "pitch_range_semitones": 11.7,
+  "pauses": 16,
+  "longest_pause": 0.82,
+  "words_per_second": 2.31,
+  "recogniser_heard": "Marvel's next villain wasn't supposed to be Dr. Doom, but Kang. The Kang Dynasty was announced in July 2022. Then Quantumania got mixed reviews and disappointed at the box office. In December 2023, Majors was found guilty of assault and harassment. Marvel dropped him that same day. In July 2024, Downey was revealed as Dr. Doom. But Feige says Doom was well underway before Majors was fired. The firing sped things up, he says. But Doom came first.",
+  "recogniser_confidence": -0.148,
+  "names_heard": {
+   "Kang": true,
+   "Majors": true,
+   "Doom": true,
+   "Feige": true,
+   "Downey": true,
+   "Quantumania": true
+  }
+ },
+ "ref-v3-bm_george": {
+  "seconds": 32.51,
+  "pitch_spread_semitones": 3.32,
+  "pitch_range_semitones": 11.62,
+  "pauses": 14,
+  "longest_pause": 0.5,
+  "words_per_second": 2.49,
+  "recogniser_heard": "Marvel's next villain wasn't supposed to be Dr. Doom, but Kang. The Kang dynasty was announced in July, 2022. Then Quantumania got mixed reviews and disappointed at the box office. In December, 2023, Majors was found guilty of assault and harassment. Marvel dropped him that same day. In July, 2024, Downey was revealed as Dr. Doom, but Fage says Doom was well underway before Majors was fired. The firing sped things up, he says, but Doom came first.",
+  "recogniser_confidence": -0.122,
+  "names_heard": {
+   "Kang": true,
+   "Majors": true,
+   "Doom": true,
+   "Feige": false,
+   "Downey": true,
+   "Quantumania": true
+  }
+ }
+}
