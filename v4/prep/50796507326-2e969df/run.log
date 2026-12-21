@@ -1,0 +1,32 @@
+[nrp] engine SousekiL/vox-style-video 302bc8dae3 MIT
+[nrp] engine Liamrjohnston/remotion-motion-graphics-skill b860c7921f MIT
+[nrp] engine ekcheungAI/foley-skill 63afb7e889 MIT
+[nrp] engine remotion-dev/skills 5aa7ec5dea NO-LICENSE
+[nrp] claim gate
+[nrp] claim gate passed 16
+[nrp] variant 0: narration 32.62 s, 8 sentences (script has 8)
+[nrp] picture kdlogo Avengers The Kang Dynasty Logo.svg CC BY-SA 4.0 Josephzbazin
+[nrp] picture qlogo Ant Man And The Wasp Quantumania Logo.svg Public domain Josephzbazin
+[nrp] picture mslogo Marvel Studios 2025.svg Public domain Marvel Studios
+[nrp] picture dslogo Avengers Doomsday logo.png Public domain Marvel
+[nrp] picture feige Kevin Feige by Gage Skidmore.jpg CC BY-SA 3.0 Gage Skidmore
+[nrp] still doomV source 494x562
+[nrp] still kangV source 494x562
+[nrp] still sdcc22 source 1400x990
+[nrp] still kangQ source 920x466
+[nrp] still verdict source 1100x796
+[nrp] still rdjDoom source 1400x788
+[nrp] still doomEnd source 610x858
+[nrp] clip mlogoC source 26+4s
+[nrp] clip doomC source 18.5+6s
+[nrp] clip hallC source 24+6s
+file:///home/runner/work/YOUTUBE/YOUTUBE/platform/nrp/channels/court-and-spotlight-hybrid-v4/channel.mjs:243
+      throw new Error("NRP_PREP=1: pictures, cut-outs, timing and beats are in reports/; stopped before the video render on purpose");
+            ^
+
+Error: NRP_PREP=1: pictures, cut-outs, timing and beats are in reports/; stopped before the video render on purpose
+    at Object.render (file:///home/runner/work/YOUTUBE/YOUTUBE/platform/nrp/channels/court-and-spotlight-hybrid-v4/channel.mjs:243:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///home/runner/work/YOUTUBE/YOUTUBE/platform/nrp/run-channel.mjs:100:12
+
+Node.js v24.24.0
