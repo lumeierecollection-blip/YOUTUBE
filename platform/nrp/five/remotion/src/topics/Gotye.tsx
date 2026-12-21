@@ -36,7 +36,7 @@ export const Gotye: React.FC<Props> = (p) => {
   const c = captionAt(w, t, 4);
   const m = p.media;
 
-  const ZOOM = [1, 1.12, 1.22, 1.18, 1];
+  const ZOOM = [1, 1, 1.1, 1, 1];
   const page = (i: number, node: React.ReactNode) => (
     <div style={{position: 'absolute', left: 0, top: i * PAGE, width: W, height: PAGE, padding: '230px 70px 0'}}>
       <div style={{position: 'absolute', left: 70, top: 120, fontFamily: MONO, fontSize: 24, color: '#8a7f68', letterSpacing: 3}}>LINE {String(i + 1).padStart(2, '0')}</div>
@@ -131,6 +131,7 @@ export const Gotye: React.FC<Props> = (p) => {
         <span style={{fontFamily: SG, fontWeight: 700, fontSize: 40, color: PAPER}}>GOTYE v. DOECHII</span>
         <span style={{fontFamily: MONO, fontSize: 26, color: '#b8ad94', letterSpacing: 3}}>COURT &amp; SPOTLIGHT</span>
       </div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1560, bottom: 0, background: `linear-gradient(rgba(239,232,218,0), ${PAPER} 50px)`}} />
       {/* captions: ink on a sliding blue marker */}
       <div style={{position: 'absolute', left: 50, right: 50, top: 1610, height: 230, display: 'flex', flexWrap: 'wrap', alignContent: 'center', justifyContent: 'center', gap: '4px 16px', opacity: c.visible ? 1 : 0}}>
         {c.group.map((x, i) => (

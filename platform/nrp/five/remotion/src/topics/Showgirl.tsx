@@ -94,14 +94,14 @@ export const Showgirl: React.FC<Props> = (p) => {
               const nomusic = i % 30 < 14;
               const hl = ramp(t, half, half + 0.5);
               return (
-                <div key={i} style={{height: 182, borderRadius: 18, border: `3px solid ${nomusic && hl > 0 ? GOLD : '#6b5040'}`, background: nomusic ? mix(0, 1, hl) > 0.5 ? '#3d2a10' : '#24121a' : '#24121a',
+                <div key={i} style={{height: 160, borderRadius: 18, border: `3px solid ${nomusic && hl > 0 ? GOLD : '#6b5040'}`, background: nomusic ? mix(0, 1, hl) > 0.5 ? '#3d2a10' : '#24121a' : '#24121a',
                   transform: `rotateY(${mix(90, 0, k)}deg)`, opacity: k, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
                   <div style={{width: 0, height: 0, borderTop: '22px solid transparent', borderBottom: '22px solid transparent', borderLeft: `36px solid ${nomusic && hl > 0.5 ? GOLD : '#8a7060'}`}} />
                 </div>
               );
             })}
           </div>
-          <div style={{marginTop: 28, fontFamily: LM, fontSize: 62, color: GOLD, opacity: ramp(t, half, half + 0.4)}}>Nearly half: no Swift music</div>
+          <div style={{marginTop: 22, fontFamily: LM, fontSize: 60, color: GOLD, opacity: ramp(t, half, half + 0.4)}}>Nearly half: no Swift music</div>
         </div>
       ) : null}
 
