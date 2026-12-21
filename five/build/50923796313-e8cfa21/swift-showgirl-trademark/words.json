@@ -1,0 +1,614 @@
+{
+ "version": 1,
+ "source": "kokoro directed chunks + faster-whisper alignment (81/85 words matched)",
+ "voice": "am_fenrir",
+ "words": [
+  {
+   "text": "A",
+   "start": 0.0,
+   "end": 0.22,
+   "sentence": 0
+  },
+  {
+   "text": "Las",
+   "start": 0.22,
+   "end": 0.46,
+   "sentence": 0
+  },
+  {
+   "text": "Vegas",
+   "start": 0.46,
+   "end": 0.72,
+   "sentence": 0
+  },
+  {
+   "text": "performer",
+   "start": 0.72,
+   "end": 1.32,
+   "sentence": 0
+  },
+  {
+   "text": "has",
+   "start": 1.32,
+   "end": 1.68,
+   "sentence": 0
+  },
+  {
+   "text": "used",
+   "start": 1.68,
+   "end": 1.96,
+   "sentence": 0
+  },
+  {
+   "text": "the",
+   "start": 1.96,
+   "end": 2.22,
+   "sentence": 0
+  },
+  {
+   "text": "name",
+   "start": 2.22,
+   "end": 2.4,
+   "sentence": 0
+  },
+  {
+   "text": "Confessions",
+   "start": 2.4,
+   "end": 2.78,
+   "sentence": 0
+  },
+  {
+   "text": "of",
+   "start": 2.78,
+   "end": 3.28,
+   "sentence": 0
+  },
+  {
+   "text": "a",
+   "start": 3.28,
+   "end": 3.36,
+   "sentence": 0
+  },
+  {
+   "text": "Showgirl",
+   "start": 3.36,
+   "end": 3.82,
+   "sentence": 0
+  },
+  {
+   "text": "since",
+   "start": 3.82,
+   "end": 4.12,
+   "sentence": 0
+  },
+  {
+   "text": "twenty",
+   "start": 4.12,
+   "end": 4.754,
+   "sentence": 0
+  },
+  {
+   "text": "fourteen.",
+   "start": 4.754,
+   "end": 5.6,
+   "sentence": 0
+  },
+  {
+   "text": "Then",
+   "start": 5.6,
+   "end": 5.7,
+   "sentence": 1
+  },
+  {
+   "text": "Taylor",
+   "start": 5.7,
+   "end": 5.9,
+   "sentence": 1
+  },
+  {
+   "text": "Swift",
+   "start": 5.9,
+   "end": 6.26,
+   "sentence": 1
+  },
+  {
+   "text": "released",
+   "start": 6.26,
+   "end": 6.66,
+   "sentence": 1
+  },
+  {
+   "text": "The",
+   "start": 6.66,
+   "end": 7.0,
+   "sentence": 1
+  },
+  {
+   "text": "Life",
+   "start": 7.0,
+   "end": 7.18,
+   "sentence": 1
+  },
+  {
+   "text": "of",
+   "start": 7.18,
+   "end": 7.34,
+   "sentence": 1
+  },
+  {
+   "text": "a",
+   "start": 7.34,
+   "end": 7.42,
+   "sentence": 1
+  },
+  {
+   "text": "Showgirl,",
+   "start": 7.42,
+   "end": 7.86,
+   "sentence": 1
+  },
+  {
+   "text": "and",
+   "start": 8.28,
+   "end": 8.34,
+   "sentence": 1
+  },
+  {
+   "text": "Maren",
+   "start": 8.34,
+   "end": 8.58,
+   "sentence": 1
+  },
+  {
+   "text": "Wade",
+   "start": 8.58,
+   "end": 8.82,
+   "sentence": 1
+  },
+  {
+   "text": "sued",
+   "start": 8.82,
+   "end": 9.18,
+   "sentence": 1
+  },
+  {
+   "text": "over",
+   "start": 9.18,
+   "end": 9.46,
+   "sentence": 1
+  },
+  {
+   "text": "the",
+   "start": 9.46,
+   "end": 9.56,
+   "sentence": 1
+  },
+  {
+   "text": "trademark.",
+   "start": 9.56,
+   "end": 9.78,
+   "sentence": 1
+  },
+  {
+   "text": "Swift's",
+   "start": 10.76,
+   "end": 11.14,
+   "sentence": 2
+  },
+  {
+   "text": "lawyers",
+   "start": 11.14,
+   "end": 11.34,
+   "sentence": 2
+  },
+  {
+   "text": "say",
+   "start": 11.34,
+   "end": 11.72,
+   "sentence": 2
+  },
+  {
+   "text": "consumers",
+   "start": 11.72,
+   "end": 12.02,
+   "sentence": 2
+  },
+  {
+   "text": "are",
+   "start": 12.02,
+   "end": 12.58,
+   "sentence": 2
+  },
+  {
+   "text": "unlikely",
+   "start": 12.58,
+   "end": 12.98,
+   "sentence": 2
+  },
+  {
+   "text": "to",
+   "start": 12.98,
+   "end": 13.36,
+   "sentence": 2
+  },
+  {
+   "text": "confuse",
+   "start": 13.36,
+   "end": 13.66,
+   "sentence": 2
+  },
+  {
+   "text": "the",
+   "start": 13.66,
+   "end": 14.0,
+   "sentence": 2
+  },
+  {
+   "text": "two,",
+   "start": 14.0,
+   "end": 14.18,
+   "sentence": 2
+  },
+  {
+   "text": "and",
+   "start": 14.6,
+   "end": 14.68,
+   "sentence": 2
+  },
+  {
+   "text": "the",
+   "start": 14.68,
+   "end": 14.76,
+   "sentence": 2
+  },
+  {
+   "text": "title",
+   "start": 14.76,
+   "end": 15.04,
+   "sentence": 2
+  },
+  {
+   "text": "is",
+   "start": 15.04,
+   "end": 15.34,
+   "sentence": 2
+  },
+  {
+   "text": "protected",
+   "start": 15.34,
+   "end": 15.64,
+   "sentence": 2
+  },
+  {
+   "text": "expression.",
+   "start": 15.64,
+   "end": 16.08,
+   "sentence": 2
+  },
+  {
+   "text": "Now",
+   "start": 17.28,
+   "end": 17.3,
+   "sentence": 3
+  },
+  {
+   "text": "Wade",
+   "start": 17.3,
+   "end": 17.52,
+   "sentence": 3
+  },
+  {
+   "text": "has",
+   "start": 17.52,
+   "end": 17.72,
+   "sentence": 3
+  },
+  {
+   "text": "filed",
+   "start": 17.72,
+   "end": 17.94,
+   "sentence": 3
+  },
+  {
+   "text": "a",
+   "start": 17.94,
+   "end": 18.14,
+   "sentence": 3
+  },
+  {
+   "text": "second",
+   "start": 18.14,
+   "end": 18.36,
+   "sentence": 3
+  },
+  {
+   "text": "suit,",
+   "start": 18.36,
+   "end": 18.66,
+   "sentence": 3
+  },
+  {
+   "text": "asking",
+   "start": 18.98,
+   "end": 19.32,
+   "sentence": 3
+  },
+  {
+   "text": "a",
+   "start": 19.32,
+   "end": 19.52,
+   "sentence": 3
+  },
+  {
+   "text": "court",
+   "start": 19.52,
+   "end": 19.76,
+   "sentence": 3
+  },
+  {
+   "text": "to",
+   "start": 19.76,
+   "end": 20.02,
+   "sentence": 3
+  },
+  {
+   "text": "declare",
+   "start": 20.02,
+   "end": 20.34,
+   "sentence": 3
+  },
+  {
+   "text": "that",
+   "start": 20.34,
+   "end": 20.62,
+   "sentence": 3
+  },
+  {
+   "text": "thirty",
+   "start": 20.62,
+   "end": 20.9,
+   "sentence": 3
+  },
+  {
+   "text": "of",
+   "start": 20.9,
+   "end": 21.14,
+   "sentence": 3
+  },
+  {
+   "text": "her",
+   "start": 21.14,
+   "end": 21.24,
+   "sentence": 3
+  },
+  {
+   "text": "TikTok",
+   "start": 21.24,
+   "end": 21.78,
+   "sentence": 3
+  },
+  {
+   "text": "and",
+   "start": 21.78,
+   "end": 22.06,
+   "sentence": 3
+  },
+  {
+   "text": "Instagram",
+   "start": 22.06,
+   "end": 22.46,
+   "sentence": 3
+  },
+  {
+   "text": "posts",
+   "start": 22.46,
+   "end": 23.04,
+   "sentence": 3
+  },
+  {
+   "text": "don't",
+   "start": 23.04,
+   "end": 23.62,
+   "sentence": 3
+  },
+  {
+   "text": "infringe",
+   "start": 23.62,
+   "end": 24.3,
+   "sentence": 3
+  },
+  {
+   "text": "Swift's",
+   "start": 24.3,
+   "end": 24.68,
+   "sentence": 3
+  },
+  {
+   "text": "copyrights.",
+   "start": 24.68,
+   "end": 25.12,
+   "sentence": 3
+  },
+  {
+   "text": "Nearly",
+   "start": 25.82,
+   "end": 25.96,
+   "sentence": 4
+  },
+  {
+   "text": "half",
+   "start": 25.96,
+   "end": 26.28,
+   "sentence": 4
+  },
+  {
+   "text": "have",
+   "start": 26.28,
+   "end": 26.5,
+   "sentence": 4
+  },
+  {
+   "text": "no",
+   "start": 26.5,
+   "end": 26.72,
+   "sentence": 4
+  },
+  {
+   "text": "Swift",
+   "start": 26.72,
+   "end": 27.04,
+   "sentence": 4
+  },
+  {
+   "text": "music",
+   "start": 27.04,
+   "end": 27.32,
+   "sentence": 4
+  },
+  {
+   "text": "at",
+   "start": 27.32,
+   "end": 27.66,
+   "sentence": 4
+  },
+  {
+   "text": "all.",
+   "start": 27.66,
+   "end": 27.82,
+   "sentence": 4
+  },
+  {
+   "text": "A",
+   "start": 27.82,
+   "end": 28.62,
+   "sentence": 5
+  },
+  {
+   "text": "hearing",
+   "start": 28.62,
+   "end": 28.82,
+   "sentence": 5
+  },
+  {
+   "text": "is",
+   "start": 28.82,
+   "end": 29.08,
+   "sentence": 5
+  },
+  {
+   "text": "set",
+   "start": 29.08,
+   "end": 29.24,
+   "sentence": 5
+  },
+  {
+   "text": "for",
+   "start": 29.24,
+   "end": 29.4,
+   "sentence": 5
+  },
+  {
+   "text": "February.",
+   "start": 29.4,
+   "end": 29.78,
+   "sentence": 5
+  }
+ ],
+ "sentences": [
+  {
+   "text": "A Las Vegas performer has used the name Confessions of a Showgirl since twenty fourteen.",
+   "start": 0.0,
+   "end": 5.6
+  },
+  {
+   "text": "Then Taylor Swift released The Life of a Showgirl, and Maren Wade sued over the trademark.",
+   "start": 5.6,
+   "end": 9.78
+  },
+  {
+   "text": "Swift's lawyers say consumers are unlikely to confuse the two, and the title is protected expression.",
+   "start": 10.76,
+   "end": 16.08
+  },
+  {
+   "text": "Now Wade has filed a second suit, asking a court to declare that thirty of her TikTok and Instagram posts don't infringe Swift's copyrights.",
+   "start": 17.28,
+   "end": 25.12
+  },
+  {
+   "text": "Nearly half have no Swift music at all.",
+   "start": 25.82,
+   "end": 27.82
+  },
+  {
+   "text": "A hearing is set for February.",
+   "start": 27.82,
+   "end": 29.78
+  }
+ ],
+ "direction": [
+  {
+   "chunk": "A Las Vegas performer has used the name Confessions of a Showgirl since twenty fourteen.",
+   "speed": 1.04,
+   "pause_after": 0.4,
+   "phonemes": "\u0250 l\u02cc\u0251\u02d0s v\u02c8e\u026a\u0261\u0259s p\u025af\u02c8\u0254\u02d0\u0279m\u025a h\u0250z j\u02c8u\u02d0zd \u00f0\u0259 n\u02c8e\u026am k\u0259nf\u02c8\u025b\u0283\u0259nz \u0259v\u0259 \u0283\u02c8o\u028a\u0261\u025c\u02d0l s\u02c8\u026ans tw\u02c8\u025bnti f\u02c8\u0254\u02d0\u0279ti\u02d0n.",
+   "names": {}
+  },
+  {
+   "chunk": "Then Taylor Swift released The Life of a Showgirl,",
+   "speed": 1.0,
+   "pause_after": 0.18,
+   "phonemes": "\u00f0\u02c8\u025bn t\u02c8e\u026al\u025a sw\u02c8\u026aft \u0279\u1d7bl\u02c8i\u02d0st \u00f0\u0259 l\u02c8a\u026af \u0259v\u0259 \u0283\u02c8o\u028a\u0261\u025c\u02d0l,",
+   "names": {}
+  },
+  {
+   "chunk": "and Maren Wade sued over the trademark.",
+   "speed": 0.98,
+   "pause_after": 0.45,
+   "phonemes": "\u00e6nd m\u02c8\u00e6\u0279\u0259n w\u02c8e\u026ad s\u02c8u\u02d0d \u02cco\u028av\u025a \u00f0\u0259 t\u0279\u02c8e\u026adm\u0251\u02d0\u0279k.",
+   "names": {}
+  },
+  {
+   "chunk": "Swift's lawyers say consumers are unlikely to confuse the two,",
+   "speed": 1.02,
+   "pause_after": 0.15,
+   "phonemes": "sw\u02c8\u026afts l\u02c8\u0254\u026a\u025az s\u02c8e\u026a k\u0259ns\u02c8u\u02d0m\u025az \u0251\u02d0\u0279 \u028cnl\u02c8a\u026akli t\u0259 k\u0259nfj\u02c8u\u02d0z \u00f0\u0259 t\u02c8u\u02d0,",
+   "names": {}
+  },
+  {
+   "chunk": "and the title is protected expression.",
+   "speed": 0.98,
+   "pause_after": 0.45,
+   "phonemes": "\u00e6nd \u00f0\u0259 t\u02c8a\u026a\u027e\u0259l \u026az p\u0279\u0259t\u02c8\u025bkt\u1d7bd \u025bksp\u0279\u02c8\u025b\u0283\u0259n.",
+   "names": {}
+  },
+  {
+   "chunk": "Now Wade has filed a second suit,",
+   "speed": 1.0,
+   "pause_after": 0.15,
+   "phonemes": "n\u02c8a\u028a w\u02c8e\u026ad h\u0250z f\u02c8a\u026ald \u0250 s\u02c8\u025bk\u0259nd s\u02c8u\u02d0t,",
+   "names": {}
+  },
+  {
+   "chunk": "asking a court to declare that thirty of her TikTok and Instagram posts don't infringe Swift's copyrights.",
+   "speed": 1.04,
+   "pause_after": 0.3,
+   "phonemes": "\u02c8\u00e6sk\u026a\u014b \u0250 k\u02c8\u0254\u02d0\u0279t t\u0259 d\u1d7bkl\u02c8\u025b\u0279 \u00f0\u00e6t \u03b8\u02c8\u025c\u02d0\u027ei \u028cv h\u025c\u02d0 t\u02c8\u026ak t\u02c8\u0251\u02d0k \u00e6nd \u02c8\u026anst\u0250\u0261\u0279\u02cc\u00e6m p\u02c8o\u028asts d\u02c8o\u028ant \u026anf\u0279\u02c8\u026and\u0292 sw\u02c8\u026afts k\u02c8\u0251\u02d0p\u026a\u0279\u02cca\u026ats.",
+   "names": {}
+  },
+  {
+   "chunk": "Nearly half have no Swift music at all.",
+   "speed": 0.96,
+   "pause_after": 0.5,
+   "phonemes": "n\u02cc\u026a\u0279li h\u02c8\u00e6f h\u00e6v n\u02c8o\u028a sw\u02c8\u026aft mj\u02c8u\u02d0z\u026ak \u00e6\u027e \u02c8\u0254\u02d0l.",
+   "names": {}
+  },
+  {
+   "chunk": "A hearing is set for February.",
+   "speed": 0.98,
+   "pause_after": 0.6,
+   "phonemes": "\u0250 h\u02c8\u026a\u0279\u026a\u014b \u026az s\u02c8\u025bt f\u0254\u02d0\u0279 f\u02c8\u025bb\u0279u\u02d0\u02cc\u025b\u0279i.",
+   "names": {}
+  }
+ ]
+}
