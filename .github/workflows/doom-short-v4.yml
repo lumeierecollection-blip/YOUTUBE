@@ -28,6 +28,7 @@ jobs:
             platform/production
             config/map-palette.json
             config/nrp-palettes.json
+            config/longform-audio-library.json
             src/utils/tts_words.py
           sparse-checkout-cone-mode: false
       - name: Mode
