@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/runner/work/YOUTUBE/YOUTUBE/platform/nrp/channels/court-and-spotlight-hybrid-v4/finish.py", line 18, in <module>
+    LIB = json.load(open(os.path.join(HERE, "../../../../config/longform-audio-library.json")))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/YOUTUBE/YOUTUBE/platform/nrp/channels/court-and-spotlight-hybrid-v4/../../../../config/longform-audio-library.json'
