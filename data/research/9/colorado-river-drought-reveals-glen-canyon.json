@@ -1,0 +1,95 @@
+{
+  "topic_slug": "colorado-river-drought-reveals-glen-canyon",
+  "strongest_angle": "Decades of severe drought and climate change lowering Lake Powell have re-exposed over 100,000 acres of previously flooded landscapes in Glen Canyon, bringing back hidden waterfalls, arches, and recovering ecosystems.",
+  "key_facts": [
+    {
+      "fact": "Decades of drought and climate change have lowered Lake Powell, revealing Glen Canyon's waterfalls, arches and recovering habitats across Utah.",
+      "source_url": "https://www.latimes.com/environment/story/2026-12-03/lake-powell-glen-canyon-reemerging",
+      "source_name": "Los Angeles Times",
+      "confidence": "high"
+    },
+    {
+      "fact": "At the 2023 low elevation of Lake Powell, over 100,000 acres of previously flooded landscapes were exposed along approximately 100 tributary canyons.",
+      "source_url": "https://glencanyon.org/rivers-of-change",
+      "source_name": "Glen Canyon Institute",
+      "confidence": "high"
+    },
+    {
+      "fact": "In Cataract Canyon, the river has washed out vast sediments and restored 14 large rapids once drowned under Lake Powell.",
+      "source_url": "https://glencanyon.org/wp-content/uploads/2020/02/Hidden-Passage-25.pdf",
+      "source_name": "Hidden Passage",
+      "confidence": "medium"
+    },
+    {
+      "fact": "Lake Powell's levels have steadily declined since 1999, which was the last year the reservoir was full.",
+      "source_url": "https://gazette.com/2026/06/06/behind-lake-powells-low-water-levels-a-canyon-is-coming-back-to-life",
+      "source_name": "The Gazette",
+      "confidence": "medium"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Exposed flooded landscapes acreage",
+      "value": 100000,
+      "unit": "acres",
+      "source_url": "https://glencanyon.org/rivers-of-change"
+    },
+    {
+      "label": "Tributary canyons exposed",
+      "value": 100,
+      "unit": "canyons",
+      "source_url": "https://glencanyon.org/rivers-of-change"
+    },
+    {
+      "label": "Restored large rapids in Cataract Canyon",
+      "value": 14,
+      "unit": "rapids",
+      "source_url": "https://glencanyon.org/wp-content/uploads/2020/02/Hidden-Passage-25.pdf"
+    },
+    {
+      "label": "Last year reservoir was full",
+      "value": 1999,
+      "unit": "year",
+      "source_url": "https://gazette.com/2026/06/06/behind-lake-powells-low-water-levels-a-canyon-is-coming-back-to-life"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Lake Powell",
+      "kind": "place"
+    },
+    {
+      "name": "Glen Canyon",
+      "kind": "place"
+    },
+    {
+      "name": "Colorado River",
+      "kind": "place"
+    },
+    {
+      "name": "Cataract Canyon",
+      "kind": "place"
+    },
+    {
+      "name": "Escalante River",
+      "kind": "place"
+    },
+    {
+      "name": "Glen Canyon National Recreation Area",
+      "kind": "place"
+    },
+    {
+      "name": "Glen Canyon Institute",
+      "kind": "organization"
+    },
+    {
+      "name": "Los Angeles Times",
+      "kind": "organization"
+    },
+    {
+      "name": "The Guardian",
+      "kind": "organization"
+    }
+  ]
+}

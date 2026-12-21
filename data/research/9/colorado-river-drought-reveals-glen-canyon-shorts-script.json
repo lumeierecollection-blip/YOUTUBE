@@ -1,0 +1,66 @@
+{
+  "channel_id": "9",
+  "topic_slug": "colorado-river-drought-reveals-glen-canyon",
+  "format": "shorts",
+  "hook": "What if dropping water levels exposed 100,000 acres of drowned canyons?",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "What if dropping water levels exposed 100,000 acres of drowned canyons?",
+      "b_roll": [
+        "Aerial view of Lake Powell canyon walls showing high water marks"
+      ],
+      "text_overlay": {
+        "text": "100,000 Acres Exposed"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "In 1999, Lake Powell recorded its last year at full reservoir capacity. Decades of severe drought lowered the water across Utah. This receding water has now exposed 100 tributary canyons throughout the Glen Canyon region.",
+      "b_roll": [
+        "Timeline graphic showing reservoir decline since 1999",
+        "Map highlighting Utah tributary canyon locations"
+      ],
+      "text_overlay": {
+        "text": "100 Tributary Canyons"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "But decades of climate change haven't just drained Lake Powell, they've exposed Glen Canyon across Utah.",
+      "b_roll": [
+        "Split screen showing submerged canyon versus re-emerged desert riverbed"
+      ],
+      "text_overlay": {
+        "text": "Ecosystem Recovering"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "The receding water uncovered hidden waterfalls and ancient arches in Glen Canyon. Glen Canyon Institute documented over 100,000 acres of recovering habitats.",
+      "b_roll": [
+        "Footage of re-exposed waterfalls in Glen Canyon",
+        "Whitewater rapid in Cataract Canyon with sediment deposits",
+        "Data overlay showing 14 restored rapids"
+      ],
+      "text_overlay": {
+        "text": "14 Rapids Restored"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "The Colorado River now restores 14 large rapids by washing out sediments in Cataract Canyon.",
+      "b_roll": [
+        "Wide shot of Glen Canyon landscape re-emerging along Colorado River"
+      ],
+      "text_overlay": {
+        "text": "Glen Canyon Uncovered"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://glencanyon.org/rivers-of-change",
+    "https://glencanyon.org/wp-content/uploads/2020/02/Hidden-Passage-25.pdf",
+    "https://gazette.com/2026/06/06/behind-lake-powells-low-water-levels-a-canyon-is-coming-back-to-life"
+  ]
+}
