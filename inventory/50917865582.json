@@ -1,0 +1,177 @@
+{
+  "checked_at": "2026-12-21T22:46:49.084Z",
+  "slots": [
+    {
+      "slot": "01",
+      "registry_key": "hidden-past",
+      "config_names": [
+        "Hidden Past"
+      ],
+      "autopilot_name": "Hidden Past",
+      "configured": true,
+      "channel_id": "UCTUvox63wWPYClFTtq0gUkw",
+      "title": "Hidden Past",
+      "custom_url": "@hiddenpast-b1t",
+      "description_chars": 124,
+      "public_videos": 12,
+      "subscribers": 12,
+      "privacy": "public",
+      "created": "2026-08-01T11:27:10.733182Z",
+      "all_uploads": 13,
+      "uploads_by_privacy": {
+        "public": 12,
+        "private": 1
+      },
+      "reason": "ok"
+    },
+    {
+      "slot": "02",
+      "registry_key": "ai-tested",
+      "config_names": [
+        "AI Tested"
+      ],
+      "autopilot_name": "AI Tested",
+      "configured": true,
+      "channel_id": "UCZY_vlCgnK839ZJjhCCWuyg",
+      "title": "AI Tested",
+      "custom_url": "@aitested-g2o",
+      "description_chars": 103,
+      "public_videos": 19,
+      "subscribers": 11,
+      "privacy": "public",
+      "created": "2026-08-01T11:26:24.12452Z",
+      "all_uploads": 22,
+      "uploads_by_privacy": {
+        "private": 3,
+        "public": 19
+      },
+      "reason": "ok"
+    },
+    {
+      "slot": "03",
+      "registry_key": "court-and-spotlight",
+      "config_names": [
+        "Court & Spotlight"
+      ],
+      "autopilot_name": null,
+      "configured": true,
+      "channel_id": "UCUVHRlp26j2gN_W9wgoQAxw",
+      "title": "The Last Clause",
+      "custom_url": "@thelastclause-n6f",
+      "description_chars": 362,
+      "public_videos": 6,
+      "subscribers": 4,
+      "privacy": "public",
+      "created": "2026-07-28T07:40:33.154501Z",
+      "all_uploads": 7,
+      "uploads_by_privacy": {
+        "public": 6,
+        "private": 1
+      },
+      "reason": "ok"
+    },
+    {
+      "slot": "04",
+      "registry_key": "rival-lines",
+      "config_names": [
+        "Rival Lines"
+      ],
+      "autopilot_name": null,
+      "configured": true,
+      "channel_id": "UC7uEcy1so9PR5VfgV8VNgEQ",
+      "title": "Rival lines",
+      "custom_url": "@rivallines-i2v",
+      "description_chars": 372,
+      "public_videos": 2,
+      "subscribers": 2,
+      "privacy": "public",
+      "created": "2026-11-04T13:30:46.606565Z",
+      "all_uploads": 4,
+      "uploads_by_privacy": {
+        "private": 2,
+        "public": 2
+      },
+      "reason": "ok"
+    },
+    {
+      "slot": "07",
+      "registry_key": null,
+      "config_names": [
+        "Lore Ledger"
+      ],
+      "autopilot_name": null,
+      "configured": true,
+      "reason": "failed: token refresh failed for channel 07: invalid_grant"
+    },
+    {
+      "slot": "09",
+      "registry_key": null,
+      "config_names": [
+        "Border Lines"
+      ],
+      "autopilot_name": null,
+      "configured": true,
+      "reason": "failed: token refresh failed for channel 09: invalid_client"
+    },
+    {
+      "slot": "26",
+      "registry_key": null,
+      "config_names": [
+        "Fraud Files"
+      ],
+      "autopilot_name": null,
+      "configured": true,
+      "reason": "failed: token refresh failed for channel 26: invalid_client"
+    },
+    {
+      "slot": "44",
+      "registry_key": null,
+      "config_names": [
+        "Skill Stack"
+      ],
+      "autopilot_name": null,
+      "configured": true,
+      "reason": "failed: token refresh failed for channel 44: invalid_grant"
+    },
+    {
+      "slot": "48",
+      "registry_key": null,
+      "config_names": [
+        "Chileleko"
+      ],
+      "autopilot_name": null,
+      "configured": true,
+      "channel_id": "UCHU7TgrQH22EXxJWaynHYig",
+      "title": "Chile C Sijabala",
+      "custom_url": "@chilesijabala",
+      "description_chars": 0,
+      "public_videos": 0,
+      "subscribers": 0,
+      "privacy": "public",
+      "created": "2024-07-20T21:02:00.730947Z",
+      "all_uploads": 6,
+      "uploads_by_privacy": {
+        "private": 6
+      },
+      "reason": "ok"
+    },
+    {
+      "slot": "54",
+      "registry_key": null,
+      "config_names": [],
+      "autopilot_name": null,
+      "configured": true,
+      "channel_id": "UCBdsNgcXAUYPI1nBg-4nt4g",
+      "title": "betrayed",
+      "custom_url": "@betrayed-y6w",
+      "description_chars": 0,
+      "public_videos": 0,
+      "subscribers": 0,
+      "privacy": "public",
+      "created": "2026-07-28T07:43:04.850375Z",
+      "all_uploads": 0,
+      "uploads_by_privacy": {},
+      "reason": "ok"
+    }
+  ]
+}
