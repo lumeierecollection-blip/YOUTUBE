@@ -1,0 +1,28 @@
+[build] narration 32.75 s; kokoro directed chunks + faster-whisper alignment (83/90 words matched)
+[build] media 5 items
+[build] render 230 s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-21 23:08:41.100994042 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+{
+ "picture_identical_to_render": true,
+ "resolution": "1080x1920",
+ "duration_s": 34.3,
+ "narration_s": 32.75,
+ "loudness_lufs": -16.07,
+ "true_peak_dbtp": -3.39,
+ "music_below_voice_db": 26.3,
+ "black_stretches": [],
+ "final_transcript": "Can you own the sound of a voice? In August 2025, a Coca-Cola football ad used a singer that Cash's estate says was picked to sound as close as possible to Johnny Cash. It wasn't Cash. It was a tribute singer. Cash's estate sued under Tennessee's Elvis Act, a 2024 law that protects a voice, and even a recognizable imitation of it. Coca-Cola denied infringing. This month, both sides agreed to drop the case for good, so no court has ruled whether that law covers a human sound alike.",
+ "words_not_in_script": [],
+ "other_voice_or_extra_words": false,
+ "music": {
+  "slot": "MUSIC_ATMOS_DARK",
+  "title": "KREATEN -09- Dark atmospheric and bored piano",
+  "creator": "Kreaten",
+  "licence": "CC BY 3.0",
+  "page": "https://www.jamendo.com/track/466945",
+  "openverse_id": "fd271c2a-04f8-411e-abf8-a08fe35b4f28",
+  "licence_checked_at_openverse": true
+ },
+ "passed": true
+}
