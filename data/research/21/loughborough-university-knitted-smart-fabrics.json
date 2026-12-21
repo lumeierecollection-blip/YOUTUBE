@@ -1,0 +1,59 @@
+{
+  "topic_slug": "loughborough-university-knitted-smart-fabrics",
+  "strongest_angle": "Loughborough University researchers developed ID-Yarns with integrated RFID chips and antennas approximately half a millimeter thick, published in NPJ Flexible Electronics in December 2026.",
+  "key_facts": [
+    {
+      "fact": "Researchers at Loughborough University developed special ID-Yarns around half a millimetre wide that embed small RFID chips and antennas directly inside the textile yarns.",
+      "source_url": "https://www.lboro.ac.uk/news-events/news/2026/december/knitted-smart-fabrics",
+      "source_name": "Loughborough University News",
+      "confidence": "high"
+    },
+    {
+      "fact": "The research on passive chips-in-yarn integration for batteryless identification and sensing was published in NPJ Flexible Electronics on July 22, 2026.",
+      "source_url": "https://repository.lboro.ac.uk/articles/journal_contribution/Knitting_RFID_yarns_towards_smart_fabrics_for_motion_sensing_and_identification/33341889",
+      "source_name": "Loughborough University Research Repository",
+      "confidence": "high"
+    },
+    {
+      "fact": "Haydn Davis reported in the Knitting Trade Journal on December 17, 2026, that Loughborough University created a way to build electronics directly into fabric yarns rather than attaching bulky components.",
+      "source_url": "https://www.knittingtradejournal.com/2026/12/17/electronics-knitted-directly-into-smart-fabric-yarns",
+      "source_name": "Knitting Trade Journal",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Yarn width",
+      "value": 0.5,
+      "unit": "millimetres",
+      "source_url": "https://www.lboro.ac.uk/news-events/news/2026/december/knitted-smart-fabrics"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Loughborough University",
+      "kind": "organization"
+    },
+    {
+      "name": "NPJ Flexible Electronics",
+      "kind": "organization"
+    },
+    {
+      "name": "Knitting Trade Journal",
+      "kind": "organization"
+    },
+    {
+      "name": "Weiwei Li",
+      "kind": "person"
+    },
+    {
+      "name": "Terry Tao Ye",
+      "kind": "person"
+    },
+    {
+      "name": "Haydn Davis",
+      "kind": "person"
+    }
+  ]
+}
