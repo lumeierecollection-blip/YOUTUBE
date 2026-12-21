@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="profile" href="https://gmpg.org/xfn/11">
+    
+    
+    <style type="text/css">@font-face {font-family:'DM Mono';font-style:normal;font-weight:300;src:url(/cf-fonts/s/dm-mono/5.2.7/latin/300/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'DM Mono';font-style:normal;font-weight:300;src:url(/cf-fonts/s/dm-mono/5.2.7/latin-ext/300/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'DM Mono';font-style:normal;font-weight:400;src:url(/cf-fonts/s/dm-mono/5.2.7/latin/400/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'DM Mono';font-style:normal;font-weight:400;src:url(/cf-fonts/s/dm-mono/5.2.7/latin-ext/400/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'DM Mono';font-style:normal;font-weight:500;src:url(/cf-fonts/s/dm-mono/5.2.7/latin/500/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'DM Mono';font-style:normal;font-weight:500;src:url(/cf-fonts/s/dm-mono/5.2.7/latin-ext/500/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'DM Mono';font-style:italic;font-weight:300;src:url(/cf-fonts/s/dm-mono/5.2.7/latin/300/italic.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'DM Mono';font-style:italic;font-weight:300;src:url(/cf-fonts/s/dm-mono/5.2.7/latin-ext/300/italic.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'DM Mono';font-style:italic;font-weight:400;src:url(/cf-fonts/s/dm-mono/5.2.7/latin/400/italic.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'DM Mono';font-style:italic;font-weight:400;src:url(/cf-fonts/s/dm-mono/5.2.7/latin-ext/400/italic.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'DM Mono';font-style:italic;font-weight:500;src:url(/cf-fonts/s/dm-mono/5.2.7/latin/500/italic.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'DM Mono';font-style:italic;font-weight:500;src:url(/cf-fonts/s/dm-mono/5.2.7/latin-ext/500/italic.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'DM Sans';font-style:normal;font-weight:100 1000;src:url(/cf-fonts/v/dm-sans/5.2.8/latin/opsz/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'DM Sans';font-style:normal;font-weight:100 1000;src:url(/cf-fonts/v/dm-sans/5.2.8/latin-ext/opsz/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'DM Sans';font-style:italic;font-weight:100 1000;src:url(/cf-fonts/v/dm-sans/5.2.8/latin/opsz/italic.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'DM Sans';font-style:italic;font-weight:100 1000;src:url(/cf-fonts/v/dm-sans/5.2.8/latin-ext/opsz/italic.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Instrument Serif';font-style:normal;font-weight:400;src:url(/cf-fonts/s/instrument-serif/5.2.8/latin/400/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Instrument Serif';font-style:normal;font-weight:400;src:url(/cf-fonts/s/instrument-serif/5.2.8/latin-ext/400/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Instrument Serif';font-style:italic;font-weight:400;src:url(/cf-fonts/s/instrument-serif/5.2.8/latin/400/italic.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Instrument Serif';font-style:italic;font-weight:400;src:url(/cf-fonts/s/instrument-serif/5.2.8/latin-ext/400/italic.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}</style>
+    <meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+<script type="text/javascript" data-description="dbx-gas runtime configuration">window.DBX_GAS_CONFIG = {"mode":"consent_or_pay","ad_provider":"mediavine","mediavine_script_url":"https:\/\/scripts.mediavine.com\/tags\/6d51a1bd-cd4e-4898-a059-dc880ad33044.js","runtime_enabled":true,"ads_enabled":true,"ad_stack_enabled":true,"analytics_stack_enabled":true,"gas_js_url":"https:\/\/gas2.digitalbox.workers.dev\/gas.js","stack_js_url":"","has_gas_stack":false,"is_content_page":true,"enable_gas_debug_mode":false,"gtm_id":"GTM-PVMF2J78","sp_property_href":"https:\/\/thetab.com","sourcepoint_campaign_env":"","sourcepoint_geo_override":"","sourcepoint_cmp_id":"759181","contentpass_script_domain":"cp.thetab.com","contentpass_property_id":"8c490219","ad_telemetry_enabled":false,"social_consent":{"enabled":true,"is_preview":false,"required_purposes":[1,3,4,5]},"slots":[],"dbx_site_data":{"q":[],"post":{"id":12868,"author":"Kieran Galpin","slug":"did-thor-die-in-avengers-doomsday-explaining-that-fight-and-what-happens-in-the-comics","tags":["Avengers","Avengers: Doomsday","Disney","Film","Marvel"],"categories":["Explained"]}},"gtm_data_layer":{"author":"Kieran Galpin","category":"Explained","slug":"did-thor-die-in-avengers-doomsday-explaining-that-fight-and-what-happens-in-the-comics","published_at":"202612171121","page_type":"post"}};</script><script src="https://thetab.com/filmshrine/wp-content/plugins/digitalbox-gas-plugin/dist/js/dbx-gas-runtime.min.js?v=1796758795"></script><script type="text/javascript" data-description="dbx-gas runtime init">window.IS_MOBILE_LAYOUT = window.innerWidth < 920;
+var IS_MOBILE_LAYOUT = window.IS_MOBILE_LAYOUT;
+
+(() => {
+    const runtimeConfig = window.DBX_GAS_CONFIG || {"mode":"consent_or_pay","ad_provider":"mediavine","mediavine_script_url":"https:\/\/scripts.mediavine.com\/tags\/6d51a1bd-cd4e-4898-a059-dc880ad33044.js","runtime_enabled":true,"ads_enabled":true,"ad_stack_enabled":true,"analytics_stack_enabled":true,"gas_js_url":"https:\/\/gas2.digitalbox.workers.dev\/gas.js","stack_js_url":"","has_gas_stack":false,"is_content_page":true,"enable_gas_debug_mode":false,"gtm_id":"GTM-PVMF2J78","sp_property_href":"https:\/\/thetab.com","sourcepoint_campaign_env":"","sourcepoint_geo_override":"","sourcepoint_cmp_id":"759181","contentpass_script_domain":"cp.thetab.com","contentpass_property_id":"8c490219","ad_telemetry_enabled":false,"social_consent":{"enabled":true,"is_preview":false,"required_purposes":[1,3,4,5]},"slots":[],"dbx_site_data":{"q":[],"post":{"id":12868,"author":"Kieran Galpin","slug":"did-thor-die-in-avengers-doomsday-explaining-that-fight-and-what-happens-in-the-comics","tags":["Avengers","Avengers: Doomsday","Disney","Film","Marvel"],"categories":["Explained"]}},"gtm_data_layer":{"author":"Kieran Galpin","category":"Explained","slug":"did-thor-die-in-avengers-doomsday-explaining-that-fight-and-what-happens-in-the-comics","published_at":"202612171121","page_type":"post"}};
+    runtimeConfig.gas_stack = false;
+
+    if (typeof window.initDbxGasRuntime === 'function') {
+        window.initDbxGasRuntime(runtimeConfig);
+    } else if (typeof window.initConsentOrPay === 'function') {
+        window.initConsentOrPay(runtimeConfig);
+    } else {
+        console.error('[DBX] DBX GAS runtime init function not found');
+    }
+})();</script><script src="https://cdn.privacy-mgmt.com/unified/wrapperMessagingWithoutDetection.js" async></script><script src="https://cp.thetab.com/now.js" async fetchpriority="high" onerror="cp('fatal', arguments)"></script>
+	<!-- This site is optimized with the Yoast SEO Premium plugin v24.4 (Yoast SEO v25.9) - https://yoast.com/wordpress/plugins/seo/ -->
+	<title>Did Thor die in Avengers: Doomsday? What the film left out</title>
+	<meta name="description" content="Thor has been in the MCU for 15 years, but following the release of Avengers: Doomsday, I have one question: Does he die?" />
+	<link rel="canonical" href="https://thetab.com/filmshrine/2026/12/17/did-thor-die-in-avengers-doomsday-explaining-that-fight-and-what-happens-in-the-comics/" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="Did Thor die in Avengers: Doomsday? Explaining that fight and what happens in the comics" />
+	<meta property="og:description" content="He finally embraced the Odinforce" />
+	<meta property="og:url" content="https://thetab.com/filmshrine/2026/12/17/did-thor-die-in-avengers-doomsday-explaining-that-fight-and-what-happens-in-the-comics/" />
+	<meta property="og:site_name" content="Film Shrine" />
+	<meta property="article:published_time" content="2026-12-17T10:21:51+00:00" />
+	<meta property="og:image" content="https://cdn.filmshrine.com/uploads/2026/12/Kierans-Picasso-level-featured-images-2.png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:type" content="image/png" />
+	<meta name="author" content="Kieran Galpin" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:label1" content="Written by" />
+	<meta name="twitter:data1" content="Kieran Galpin" />
+	<meta name="twitter:label2" content="Est. reading time" />
+	<meta name="twitter:data2" content="3 minutes" />
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://thetab.com/filmshrine/2026/12/17/did-thor-die-in-avengers-doomsday-explaining-that-fight-and-what-happens-in-the-comics/","url":"https://thetab.com/filmshrine/2026/12/17/did-thor-die-in-avengers-doomsday-explaining-that-fight-and-what-happens-in-the-comics/","name":"Did Thor die in Avengers: Doomsday? What the film left out","isPartOf":{"@id":"https://thetab.com/filmshrine/#website"},"primaryImageOfPage":{"@id":"https://thetab.com/filmshrine/2026/12/17/did-thor-die-in-avengers-doomsday-explaining-that-fight-and-what-happens-in-the-comics/#primaryimage"},"image":{"@id":"https://thetab.com/filmshrine/2026/12/17/did-thor-die-in-avengers-doomsday-explaining-that-fight-and-what-happens-in-the-comics/#primaryimage"},"thumbnailUrl":"https://cdn.filmshrine.com/uploads/2026/12/Kierans-Picasso-level-featured-images-2.png","datePublished":"2026-12-17T10:21:51+00:00","author":{"@id":"https://thetab.com/filmshrine/#/schema/person/841b0ac44e69411601dbcc7a4490c54a"},"description":"Thor has been in the MCU for 15 years, but following the release of Avengers: Doomsday, I have one question: Does he die?","breadcrumb":{"@id":"https://thetab.com/filmshrine/2026/12/17/did-thor-die-in-avengers-doomsday-explaining-that-fight-and-what-happens-in-the-comics/#breadcrumb"},"inLanguage":"en-US","potentialAction":[{"@type":"ReadAction","target":["https://thetab.com/filmshrine/2026/12/17/did-thor-die-in-avengers-doomsday-explaining-that-fight-and-what-happens-in-the-comics/"]}]},{"@type":"ImageObject","inLanguage":"en-US","@id":"https://thetab.com/filmshrine/2026/12/17/did-thor-die-in-avengers-doomsday-explaining-that-fight-and-what-happens-in-the-comics/#primaryimage","url":"https://cdn.filmshrine.com/uploads/2026/12/Kierans-Picasso-level-featured-images-2.png","contentUrl":"https://cdn.filmshrine.com/uploads/2026/12/Kierans-Picasso-level-featured-images-2.png","width":1200,"height":630},{"@type":"BreadcrumbList","@id":"https://thetab.com/filmshrine/2026/12/17/did-thor-die-in-avengers-doomsday-explaining-that-fight-and-what-happens-in-the-comics/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://thetab.com/filmshrine/"},{"@type":"ListItem","position":2,"name":"Did Thor die in Avengers: Doomsday? Explaining that fight and what happens in the comics"}]},{"@type":"WebSite","@id":"https://thetab.com/filmshrine/#website","url":"https://thetab.com/filmshrine/","name":"Film Shrine","description":"","potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://thetab.com/filmshrine/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"en-US"},{"@type":"Person","@id":"https://thetab.com/filmshrine/#/schema/person/841b0ac44e69411601dbcc7a4490c54a","name":"Kieran Galpin","image":{"@type":"ImageObject","inLanguage":"en-US","@id":"https://thetab.com/filmshrine/#/schema/person/image/5e45a0604170102ebfe8a6e167ea18d5","url":"https://cdn.filmshrine.com/uploads/2026/04/cropped-Screenshot-2026-04-22-at-12.49.10-pm-96x96.png","contentUrl":"https://cdn.filmshrine.com/uploads/2026/04/cropped-Screenshot-2026-04-22-at-12.49.10-pm-96x96.png","caption":"Kieran Galpin"},"description":"Kieran is a Staff Writer for The Tab. He specialises in covering relationship and dating stories, celebrity gossip, and a wide range of shows like The Pitt and The Boys. He's also passionate about trends that are taking over the world of TikTok and other social media.","jobTitle":"Writer","url":"https://thetab.com/filmshrine/author/kieran-galpindigitalbox-com/"}]}</script>
+	<!-- / Yoast SEO Premium plugin. -->
+
+
+<link rel='dns-prefetch' href='//thetab.com' />
+<link rel='dns-prefetch' href='//www.instagram.com' />
+
+<link rel='dns-prefetch' href='//cdn.filmshrine.com' />
+<link rel="alternate" type="application/rss+xml" title="Film Shrine &raquo; Feed" href="https://thetab.com/filmshrine/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Film Shrine &raquo; Comments Feed" href="https://thetab.com/filmshrine/comments/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Film Shrine &raquo; Did Thor die in Avengers: Doomsday? Explaining that fight and what happens in the comics Comments Feed" href="https://thetab.com/filmshrine/2026/12/17/did-thor-die-in-avengers-doomsday-explaining-that-fight-and-what-happens-in-the-comics/feed/" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://thetab.com/filmshrine/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fthetab.com%2Ffilmshrine%2F2026%2F12%2F17%2Fdid-thor-die-in-avengers-doomsday-explaining-that-fight-and-what-happens-in-the-comics%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://thetab.com/filmshrine/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fthetab.com%2Ffilmshrine%2F2026%2F12%2F17%2Fdid-thor-die-in-avengers-doomsday-explaining-that-fight-and-what-happens-in-the-comics%2F&#038;format=xml" />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{word-wrap:normal!important;border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}
+
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="wp-block-heading-inline-css">
+h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-background,h3:where(.wp-block-heading).has-background,h4:where(.wp-block-heading).has-background,h5:where(.wp-block-heading).has-background,h6:where(.wp-block-heading).has-background{padding:1.25em 2.375em}h1.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h1.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h2.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h2.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h3.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h3.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h4.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h4.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h5.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h5.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h6.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h6.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]){rotate:180deg}
+/*# sourceURL=https://thetab.com/filmshrine/wp-includes/blocks/heading/style.min.css */
+</style>
+<style id="wp-block-latest-comments-inline-css">
+:where(.wp-block-latest-comments){padding-left:0}ol.wp-block-latest-comments{box-sizing:border-box;margin-left:0}:where(.wp-block-latest-comments:not([style*=line-height] .wp-block-latest-comments__comment)){line-height:1.1}:where(.wp-block-latest-comments:not([style*=line-height] .wp-block-latest-comments__comment-excerpt p)){line-height:1.8}.has-dates :where(.wp-block-latest-comments:not([style*=line-height])),.has-excerpts :where(.wp-block-latest-comments:not([style*=line-height])){line-height:1.5}.wp-block-latest-comments__comment{list-style:none;margin-bottom:1em}.has-avatars .wp-block-latest-comments__comment{list-style:none;min-height:2.25em}.has-avatars .wp-block-latest-comments__comment .wp-block-latest-comments__comment-excerpt,.has-avatars .wp-block-latest-comments__comment .wp-block-latest-comments__comment-meta{margin-left:3.25em}.wp-block-latest-comments__comment-excerpt p{font-size:.875em;margin:.36em 0 1.4em}.wp-block-latest-comments__comment-date{display:block;font-size:.75em}.wp-block-latest-comments .avatar,.wp-block-latest-comments__comment-avatar{border-radius:1.5em;display:block;float:left;height:2.5em;margin-right:.75em;width:2.5em}.wp-block-latest-comments[class*=-font-size] a,.wp-block-latest-comments[style*=font-size] a{font-size:inherit}
+/*# sourceURL=https://thetab.com/filmshrine/wp-includes/blocks/latest-comments/style.min.css */
+</style>
+<style id="wp-block-latest-posts-inline-css">
+.wp-block-latest-posts{box-sizing:border-box}.wp-block-latest-posts.alignleft{margin-right:2em}.wp-block-latest-posts.alignright{margin-left:2em}.wp-block-latest-posts.wp-block-latest-posts__list{list-style:none}.wp-block-latest-posts.wp-block-latest-posts__list li{clear:both;overflow-wrap:break-word}.wp-block-latest-posts.is-grid:not(.is-layout-grid){display:flex;flex-wrap:wrap}.wp-block-latest-posts.is-grid:not(.is-layout-grid) li{margin:0 1.25em 1.25em 0;width:100%}@media (min-width:600px){.wp-block-latest-posts.columns-2:not(.is-layout-grid) li{width:calc(50% - .625em)}.wp-block-latest-posts.columns-2:not(.is-layout-grid) li:nth-child(2n){margin-right:0}.wp-block-latest-posts.columns-3:not(.is-layout-grid) li{width:calc(33.33333% - .83333em)}.wp-block-latest-posts.columns-3:not(.is-layout-grid) li:nth-child(3n){margin-right:0}.wp-block-latest-posts.columns-4:not(.is-layout-grid) li{width:calc(25% - .9375em)}.wp-block-latest-posts.columns-4:not(.is-layout-grid) li:nth-child(4n){margin-right:0}.wp-block-latest-posts.columns-5:not(.is-layout-grid) li{width:calc(20% - 1em)}.wp-block-latest-posts.columns-5:not(.is-layout-grid) li:nth-child(5n){margin-right:0}.wp-block-latest-posts.columns-6:not(.is-layout-grid) li{width:calc(16.66667% - 1.04167em)}.wp-block-latest-posts.columns-6:not(.is-layout-grid) li:nth-child(6n){margin-right:0}}@media (max-width:600px){.wp-block-latest-posts-is-layout-grid[class*=columns-]:not(.has-native-responsive-grid){grid-template-columns:1fr}}:root :where(.wp-block-latest-posts.is-grid){padding:0}:root :where(.wp-block-latest-posts.wp-block-latest-posts__list){padding-left:0}.wp-block-latest-posts__post-author,.wp-block-latest-posts__post-date{display:block;font-size:.8125em}.wp-block-latest-posts__post-excerpt,.wp-block-latest-posts__post-full-content{margin-bottom:1em;margin-top:.5em}.wp-block-latest-posts__featured-image a{display:inline-block}.wp-block-latest-posts__featured-image img{height:auto;max-width:100%;width:auto}.wp-block-latest-posts__featured-image.alignleft{float:left;margin-right:1em}.wp-block-latest-posts__featured-image.alignright{float:right;margin-left:1em}.wp-block-latest-posts__featured-image.aligncenter{margin-bottom:1em;text-align:center}
+/*# sourceURL=https://thetab.com/filmshrine/wp-includes/blocks/latest-posts/style.min.css */
+</style>
+<style id="wp-block-search-inline-css">
+.wp-block-search__button{margin-left:10px;word-break:normal}.wp-block-search__button.has-icon{line-height:0}.wp-block-search__button svg{fill:currentColor;height:1.25em;min-height:24px;min-width:24px;vertical-align:text-bottom;width:1.25em}:where(.wp-block-search__button){border:1px solid #ccc;padding:6px 10px}.wp-block-search__inside-wrapper{display:flex;flex:auto;flex-wrap:nowrap;max-width:100%}.wp-block-search__label{width:100%}.wp-block-search.wp-block-search__button-only .wp-block-search__button{box-sizing:border-box;display:flex;flex-shrink:0;justify-content:center;margin-left:0;max-width:100%}.wp-block-search.wp-block-search__button-only .wp-block-search__inside-wrapper{min-width:0!important;transition-property:width}.wp-block-search.wp-block-search__button-only .wp-block-search__input{flex-basis:100%;transition-duration:.3s}.wp-block-search.wp-block-search__button-only.wp-block-search__searchfield-hidden,.wp-block-search.wp-block-search__button-only.wp-block-search__searchfield-hidden .wp-block-search__inside-wrapper{overflow:hidden}.wp-block-search.wp-block-search__button-only.wp-block-search__searchfield-hidden .wp-block-search__input{border-left-width:0!important;border-right-width:0!important;flex-basis:0;flex-grow:0;margin:0;min-width:0!important;padding-left:0!important;padding-right:0!important;width:0!important}:where(.wp-block-search__input){-webkit-appearance:initial;-moz-appearance:initial;appearance:none;border:1px solid #949494;flex-grow:1;font-family:inherit;font-size:inherit;font-style:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin-left:0;margin-right:0;min-width:3rem;padding:8px;text-decoration:unset!important;text-transform:inherit}:where(.wp-block-search__button-inside .wp-block-search__inside-wrapper){background-color:#fff;border:1px solid #949494;box-sizing:border-box;padding:4px}:where(.wp-block-search__button-inside .wp-block-search__inside-wrapper) .wp-block-search__input{border:none;border-radius:0;padding:0 4px}:where(.wp-block-search__button-inside .wp-block-search__inside-wrapper) .wp-block-search__input:focus{outline:none}:where(.wp-block-search__button-inside .wp-block-search__inside-wrapper) :where(.wp-block-search__button){padding:4px 8px}.wp-block-search.aligncenter .wp-block-search__inside-wrapper{margin:auto}.wp-block[data-align=right] .wp-block-search.wp-block-search__button-only .wp-block-search__inside-wrapper{float:right}
+/*# sourceURL=https://thetab.com/filmshrine/wp-includes/blocks/search/style.min.css */
+</style>
+<style id="wp-block-group-inline-css">
+.wp-block-group{box-sizing:border-box}:where(.wp-block-group.wp-block-group-is-layout-constrained){position:relative}
+/*# sourceURL=https://thetab.com/filmshrine/wp-includes/blocks/group/style.min.css */
+</style>
+
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+:where(.wp-block-latest-posts.is-layout-flex){gap: 1.25em;}:where(.wp-block-latest-posts.is-layout-grid){gap: 1.25em;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<style type="text/css" id="newsup-fonts-css" media="all">@font-face {font-family:'Montserrat';font-style:normal;font-weight:400;src:url(/cf-fonts/s/montserrat/5.2.8/latin-ext/400/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Montserrat';font-style:normal;font-weight:400;src:url(/cf-fonts/s/montserrat/5.2.8/vietnamese/400/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Montserrat';font-style:normal;font-weight:400;src:url(/cf-fonts/s/montserrat/5.2.8/cyrillic-ext/400/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Montserrat';font-style:normal;font-weight:400;src:url(/cf-fonts/s/montserrat/5.2.8/cyrillic/400/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Montserrat';font-style:normal;font-weight:400;src:url(/cf-fonts/s/montserrat/5.2.8/latin/400/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Montserrat';font-style:normal;font-weight:500;src:url(/cf-fonts/s/montserrat/5.2.8/cyrillic/500/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Montserrat';font-style:normal;font-weight:500;src:url(/cf-fonts/s/montserrat/5.2.8/latin/500/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Montserrat';font-style:normal;font-weight:500;src:url(/cf-fonts/s/montserrat/5.2.8/vietnamese/500/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Montserrat';font-style:normal;font-weight:500;src:url(/cf-fonts/s/montserrat/5.2.8/cyrillic-ext/500/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Montserrat';font-style:normal;font-weight:500;src:url(/cf-fonts/s/montserrat/5.2.8/latin-ext/500/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Montserrat';font-style:normal;font-weight:700;src:url(/cf-fonts/s/montserrat/5.2.8/latin/700/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Montserrat';font-style:normal;font-weight:700;src:url(/cf-fonts/s/montserrat/5.2.8/cyrillic/700/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Montserrat';font-style:normal;font-weight:700;src:url(/cf-fonts/s/montserrat/5.2.8/latin-ext/700/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Montserrat';font-style:normal;font-weight:700;src:url(/cf-fonts/s/montserrat/5.2.8/vietnamese/700/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Montserrat';font-style:normal;font-weight:700;src:url(/cf-fonts/s/montserrat/5.2.8/cyrillic-ext/700/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Montserrat';font-style:normal;font-weight:800;src:url(/cf-fonts/s/montserrat/5.2.8/cyrillic/800/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Montserrat';font-style:normal;font-weight:800;src:url(/cf-fonts/s/montserrat/5.2.8/cyrillic-ext/800/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Montserrat';font-style:normal;font-weight:800;src:url(/cf-fonts/s/montserrat/5.2.8/latin-ext/800/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Montserrat';font-style:normal;font-weight:800;src:url(/cf-fonts/s/montserrat/5.2.8/latin/800/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Montserrat';font-style:normal;font-weight:800;src:url(/cf-fonts/s/montserrat/5.2.8/vietnamese/800/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Work Sans';font-style:normal;font-weight:300;src:url(/cf-fonts/s/work-sans/5.2.8/latin-ext/300/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Work Sans';font-style:normal;font-weight:300;src:url(/cf-fonts/s/work-sans/5.2.8/latin/300/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Work Sans';font-style:normal;font-weight:300;src:url(/cf-fonts/s/work-sans/5.2.8/vietnamese/300/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Work Sans';font-style:normal;font-weight:400;src:url(/cf-fonts/s/work-sans/5.2.8/latin/400/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Work Sans';font-style:normal;font-weight:400;src:url(/cf-fonts/s/work-sans/5.2.8/vietnamese/400/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Work Sans';font-style:normal;font-weight:400;src:url(/cf-fonts/s/work-sans/5.2.8/latin-ext/400/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Work Sans';font-style:normal;font-weight:500;src:url(/cf-fonts/s/work-sans/5.2.8/latin-ext/500/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Work Sans';font-style:normal;font-weight:500;src:url(/cf-fonts/s/work-sans/5.2.8/vietnamese/500/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Work Sans';font-style:normal;font-weight:500;src:url(/cf-fonts/s/work-sans/5.2.8/latin/500/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Work Sans';font-style:normal;font-weight:600;src:url(/cf-fonts/s/work-sans/5.2.8/vietnamese/600/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Work Sans';font-style:normal;font-weight:600;src:url(/cf-fonts/s/work-sans/5.2.8/latin/600/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Work Sans';font-style:normal;font-weight:600;src:url(/cf-fonts/s/work-sans/5.2.8/latin-ext/600/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Work Sans';font-style:normal;font-weight:700;src:url(/cf-fonts/s/work-sans/5.2.8/latin/700/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Work Sans';font-style:normal;font-weight:700;src:url(/cf-fonts/s/work-sans/5.2.8/vietnamese/700/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Work Sans';font-style:normal;font-weight:700;src:url(/cf-fonts/s/work-sans/5.2.8/latin-ext/700/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Work Sans';font-style:normal;font-weight:800;src:url(/cf-fonts/s/work-sans/5.2.8/vietnamese/800/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Work Sans';font-style:normal;font-weight:800;src:url(/cf-fonts/s/work-sans/5.2.8/latin/800/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Work Sans';font-style:normal;font-weight:800;src:url(/cf-fonts/s/work-sans/5.2.8/latin-ext/800/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Work Sans';font-style:normal;font-weight:900;src:url(/cf-fonts/s/work-sans/5.2.8/vietnamese/900/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Work Sans';font-style:normal;font-weight:900;src:url(/cf-fonts/s/work-sans/5.2.8/latin/900/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Work Sans';font-style:normal;font-weight:900;src:url(/cf-fonts/s/work-sans/5.2.8/latin-ext/900/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}</style>
+<link rel='stylesheet' id='bootstrap-css' href='https://thetab.com/filmshrine/wp-content/themes/newsup/css/bootstrap.css?ver=7.1.5' media='all' />
+<link rel='stylesheet' id='newsup-style-css' href='https://thetab.com/filmshrine/wp-content/themes/newspaperex/style.css?ver=7.1.5' media='all' />
+<link rel='stylesheet' id='font-awesome-5-all-css' href='https://thetab.com/filmshrine/wp-content/themes/newsup/css/font-awesome/css/all.min.css?ver=7.1.5' media='all' />
+<link rel='stylesheet' id='font-awesome-4-shim-css' href='https://thetab.com/filmshrine/wp-content/themes/newsup/css/font-awesome/css/v4-shims.min.css?ver=7.1.5' media='all' />
+<link rel='stylesheet' id='owl-carousel-css' href='https://thetab.com/filmshrine/wp-content/themes/newsup/css/owl.carousel.css?ver=7.1.5' media='all' />
+<link rel='stylesheet' id='smartmenus-css' href='https://thetab.com/filmshrine/wp-content/themes/newsup/css/jquery.smartmenus.bootstrap.css?ver=7.1.5' media='all' />
+<link rel='stylesheet' id='newsup-custom-css-css' href='https://thetab.com/filmshrine/wp-content/themes/newsup/inc/ansar/customize/css/customizer.css?ver=1.0' media='all' />
+<link rel='stylesheet' id='taxopress-frontend-css-css' href='https://thetab.com/filmshrine/wp-content/plugins/simple-tags/assets/frontend/css/frontend.css?ver=3.54.0' media='all' />
+<link rel='stylesheet' id='newsup-style-parent-css' href='https://thetab.com/filmshrine/wp-content/themes/newsup/style.css?ver=7.1.5' media='all' />
+<link rel='stylesheet' id='newspaperex-style-css' href='https://thetab.com/filmshrine/wp-content/themes/newspaperex/style.css?ver=1.0' media='all' />
+<link rel='stylesheet' id='newspaperex-default-css-css' href='https://thetab.com/filmshrine/wp-content/themes/newspaperex/css/colors/default.css?ver=7.1.5' media='all' />
+<script id="jquery-core-js" src="https://thetab.com/filmshrine/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script id="jquery-migrate-js" src="https://thetab.com/filmshrine/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"></script>
+<script id="newsup-navigation-js" src="https://thetab.com/filmshrine/wp-content/themes/newsup/js/navigation.js?ver=7.1.5"></script>
+<script id="bootstrap-js" src="https://thetab.com/filmshrine/wp-content/themes/newsup/js/bootstrap.js?ver=7.1.5"></script>
+<script id="owl-carousel-min-js" src="https://thetab.com/filmshrine/wp-content/themes/newsup/js/owl.carousel.min.js?ver=7.1.5"></script>
+<script id="smartmenus-js-js" src="https://thetab.com/filmshrine/wp-content/themes/newsup/js/jquery.smartmenus.js?ver=7.1.5"></script>
+<script id="bootstrap-smartmenus-js-js" src="https://thetab.com/filmshrine/wp-content/themes/newsup/js/jquery.smartmenus.bootstrap.js?ver=7.1.5"></script>
+<script id="newsup-marquee-js-js" src="https://thetab.com/filmshrine/wp-content/themes/newsup/js/jquery.marquee.js?ver=7.1.5"></script>
+<script id="newsup-main-js-js" src="https://thetab.com/filmshrine/wp-content/themes/newsup/js/main.js?ver=7.1.5"></script>
+<script id="taxopress-frontend-js-js" src="https://thetab.com/filmshrine/wp-content/plugins/simple-tags/assets/frontend/js/frontend.js?ver=3.54.0"></script>
+<link rel="https://api.w.org/" href="https://thetab.com/filmshrine/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://thetab.com/filmshrine/wp-json/wp/v2/posts/12868" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://thetab.com/filmshrine/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.1.5" />
+<link rel='shortlink' href='https://thetab.com/filmshrine/?p=12868' />
+<script type="application/ld+json" class="wp-parsely-metadata">{"@context":"https:\/\/schema.org","@type":"NewsArticle","headline":"Did Thor die in Avengers: Doomsday? Explaining that fight and what happens in the comics","url":"http:\/\/thetab.com\/filmshrine\/2026\/12\/17\/did-thor-die-in-avengers-doomsday-explaining-that-fight-and-what-happens-in-the-comics\/","mainEntityOfPage":{"@type":"WebPage","@id":"http:\/\/thetab.com\/filmshrine\/2026\/12\/17\/did-thor-die-in-avengers-doomsday-explaining-that-fight-and-what-happens-in-the-comics\/"},"thumbnailUrl":"https:\/\/cdn.filmshrine.com\/uploads\/2026\/12\/Kierans-Picasso-level-featured-images-2-150x150.png","image":{"@type":"ImageObject","url":"https:\/\/cdn.filmshrine.com\/uploads\/2026\/12\/Kierans-Picasso-level-featured-images-2.png"},"articleSection":"Explained","author":[{"@type":"Person","name":"Kieran Galpin"}],"creator":["Kieran Galpin"],"publisher":{"@type":"Organization","name":"Film Shrine","logo":"https:\/\/cdn.filmshrine.com\/uploads\/2026\/04\/cropped-The-Tab_Film-Shrine_Favicon.png"},"keywords":["avengers","avengers: doomsday","disney","film","marvel"],"dateCreated":"2026-12-17T10:21:51Z","datePublished":"2026-12-17T10:21:51Z","dateModified":"2026-12-17T10:21:51Z"}</script><link rel="pingback" href="https://thetab.com/filmshrine/xmlrpc.php"><style type="text/css" id="custom-background-css">
+    .wrapper { background-color: #eee; }
+</style>
+    <style type="text/css">
+            body .site-title a,
+        body .site-description {
+            color: #143745;
+        }
+
+        .site-branding-text .site-title a {
+                font-size: px;
+            }
+
+            @media only screen and (max-width: 640px) {
+                .site-branding-text .site-title a {
+                    font-size: 40px;
+
+                }
+            }
+
+            @media only screen and (max-width: 375px) {
+                .site-branding-text .site-title a {
+                    font-size: 32px;
+
+                }
+            }
+
+        </style>
+    <link rel="icon" href="https://cdn.filmshrine.com/uploads/2026/04/cropped-The-Tab_Film-Shrine_Favicon-32x32.png" sizes="32x32" />
+<link rel="icon" href="https://cdn.filmshrine.com/uploads/2026/04/cropped-The-Tab_Film-Shrine_Favicon-192x192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://cdn.filmshrine.com/uploads/2026/04/cropped-The-Tab_Film-Shrine_Favicon-180x180.png" />
+<meta name="msapplication-TileImage" content="https://cdn.filmshrine.com/uploads/2026/04/cropped-The-Tab_Film-Shrine_Favicon-270x270.png" />
+
+        <script>Filmshrine = {q:[]}</script>
+
+
+            <script>
+                        Filmshrine.post = {"id":12868,"author":"Kieran Galpin","slug":"did-thor-die-in-avengers-doomsday-explaining-that-fight-and-what-happens-in-the-comics","tags":["Avengers","Avengers: Doomsday","Disney","Film","Marvel"],"categories":["Explained"]};
+        </script>
+        
+</head>
+<body class="wp-singular post-template-default single single-post postid-12868 single-format-standard wp-embed-responsive wp-theme-newsup wp-child-theme-newspaperex ta-hide-date-author-in-list" >
+<div id="page" class="site ad-premium">
+<a class="skip-link screen-reader-text" href="#content">
+Skip to content</a>
+    <div class="wrapper" id="custom-background-css">
+         <header class="mg-headwidget">
+            <!--==================== TOP BAR ====================-->
+            <div class="mg-head-detail hidden-xs">
+    <div class="container-fluid">
+        <div class="row">
+                        <div class="col-md-6 col-xs-12">
+                <ul class="info-left">
+                                    </ul>
+
+                           </div>
+
+
+                    </div>
+    </div>
+</div>
+            <div class="clearfix"></div>
+                        <div class="mg-nav-widget-area-back">
+                        <div class="overlay">
+              <div class="inner"  style="background-color:;" > 
+                <div class="container-fluid">
+                    <div class="mg-nav-widget-area">
+                        <div class="row align-items-center">
+                                                            <div class="col-12 text-center mx-auto mt-3">
+                               <div class="navbar-header">                                <div class="site-branding-text ">
+                                                                <p class="site-title"> <a href="https://thetab.com/filmshrine/" rel="home"><img class="header-image" src="https://cdn.filmshrine.com/uploads/2026/03/The-Tab_Film-Shrine_Logo_Green-scaled-1.png"></a></p>
+                                                                <p class="site-description"></p>
+                                </div>
+                                                              </div>
+                            </div>
+                                                   </div>
+                    </div>
+                </div>
+              </div>
+              </div>
+          </div>
+
+    <div class="mg-menu-full">
+      <nav class="navbar navbar-expand-lg navbar-wp">
+        <div class="container-fluid flex-row">
+          <!-- Right nav -->
+              <div class="m-header pl-3 ml-auto my-2 my-lg-0 position-relative align-items-center">
+                                    <!--<a class="mobilehomebtn" href="https://thetab.com/filmshrine"><span class="fa fa-home"></span></a>-->
+                                    <!-- Search -->
+                  <div class="dropdown ml-auto show mg-search-box pr-3">
+                      <a class="dropdown-toggle msearch ml-auto" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                          <i class="fa fa-search"></i>
+                      </a>
+                      <div class="dropdown-menu searchinner" aria-labelledby="dropdownMenuLink">
+                        <form role="search" method="get" id="searchform" action="https://thetab.com/filmshrine/">
+  <div class="input-group">
+    <input type="search" class="form-control" placeholder="Search" value="" name="s" />
+    <span class="input-group-btn btn-default">
+    <button type="submit" class="btn"> <i class="fas fa-search"></i> </button>
+    </span> </div>
+</form>                      </div>
+                  </div>
+                    <!-- /Search -->
+                                      <!-- navbar-toggle -->
+                  <div class="emilogo-mobile"> <p class="site-title"><a href="https://thetab.com/filmshrine/" rel="home"><img class="header-image" src="https://cdn.filmshrine.com/uploads/2026/03/The-Tab_Film-Shrine_Logo_Green-scaled-1.png" ></a></p></div>
+
+                  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar-wp" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="fa burger fa-bars"></i>
+                  </button>
+                  <!-- /navbar-toggle -->
+              </div>
+              <!-- /Right nav --> 
+    
+            <div class="collapse navbar-collapse" id="navbar-wp">
+
+            <ul id="menu-main" class="nav navbar-nav mr-auto"><li id="menu-item-45" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-45"><a class="nav-link" title="News" href="https://thetab.com/filmshrine/category/news/">News</a></li>
+<li id="menu-item-40" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-40"><a class="nav-link" title="Takes" href="https://thetab.com/filmshrine/category/takes/">Takes</a></li>
+<li id="menu-item-44" class="menu-item menu-item-type-taxonomy menu-item-object-category current-post-ancestor current-menu-parent current-post-parent menu-item-44"><a class="nav-link" title="Explained" href="https://thetab.com/filmshrine/category/explained/">Explained</a></li>
+<li id="menu-item-41" class="menu-item menu-item-type-taxonomy menu-item-object-post_tag menu-item-41"><a class="nav-link" title="Film" href="https://thetab.com/filmshrine/tag/film/">Film</a></li>
+<li id="menu-item-43" class="menu-item menu-item-type-taxonomy menu-item-object-post_tag menu-item-43"><a class="nav-link" title="TV" href="https://thetab.com/filmshrine/tag/tv/">TV</a></li>
+<li id="menu-item-47" class="menu-item menu-item-type-taxonomy menu-item-object-post_tag menu-item-47"><a class="nav-link" title="Now Showing" href="https://thetab.com/filmshrine/tag/now-showing/">Now Showing</a></li>
+<li id="menu-item-42" class="menu-item menu-item-type-taxonomy menu-item-object-post_tag menu-item-42"><a class="nav-link" title="Netflix" href="https://thetab.com/filmshrine/tag/netflix/">Netflix</a></li>
+</ul>
+            </div>
+
+          <!-- Right nav -->
+              <div class="d-none d-lg-block pl-3 ml-auto my-2 my-lg-0 pt-2 position-relative align-items-center">
+                                  <!-- Search
+                  <div class="dropdown show mg-search-box pr-2">
+                      <a class="dropdown-toggle msearch ml-auto" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                          <i class="fa fa-search"></i>
+                      </a>
+                      <div class="dropdown-menu searchinner" aria-labelledby="dropdownMenuLink">
+                        <form role="search" method="get" id="searchform" action="https://thetab.com/filmshrine/">
+  <div class="input-group">
+    <input type="search" class="form-control" placeholder="Search" value="" name="s" />
+    <span class="input-group-btn btn-default">
+    <button type="submit" class="btn"> <i class="fas fa-search"></i> </button>
+    </span> </div>
+</form>                      </div>
+                  </div>
+              </div>
+              /Search -->
+                            <!-- /Right nav -->  
+          </div>
+      </nav> <!-- /Navigation -->
+    </div>
+
+</header>
+<div class="clearfix"></div>
+ 
+<!-- =========================
+     Page Content Section      
+============================== -->
+<main id="content" class="single-class content">
+    <!--container-->
+    <div class="container-fluid mg-posts-sec-post ">
+      <!--row-->
+        <div class="article-row ">
+      <div class="row">
+        <!--col-md-->
+
+                                                <div class="col-lg-8 ">
+                    		                  <div class="mg-blog-post-content ">
+                <div class="featured-image-article  position-relative"> <img width="1200" height="630" src="https://cdn.filmshrine.com/uploads/2026/12/Kierans-Picasso-level-featured-images-2.png" class="img-fluid wp-post-image" alt="" decoding="async" fetchpriority="high" srcset="https://cdn.filmshrine.com/uploads/2026/12/Kierans-Picasso-level-featured-images-2.png 1200w, https://cdn.filmshrine.com/uploads/2026/12/Kierans-Picasso-level-featured-images-2-1024x538.png 1024w, https://cdn.filmshrine.com/uploads/2026/12/Kierans-Picasso-level-featured-images-2-768x403.png 768w" sizes="(max-width: 1200px) 100vw, 1200px" /></div>
+              <div class="mg-header">
+                                <div class="mg-blog-category"> 
+                      <a class="newsup-categories category-color-1" href="https://thetab.com/filmshrine/category/explained/" alt="View all posts in Explained"> 
+                                 Explained
+                             </a>                                                                                <a href="/filmshrine/tag/avengers/">Avengers</a>                                                             <a href="/filmshrine/tag/avengers-doomsday/">Avengers: Doomsday</a>                                                             <a href="/filmshrine/tag/disney/">Disney</a>                                                             <a href="/filmshrine/tag/film/">Film</a>                                                             <a href="/filmshrine/tag/marvel/">Marvel</a>                                                                </div>
+                                <h1 class="title single"> <a title="Permalink to: Did Thor die in Avengers: Doomsday? Explaining that fight and what happens in the comics">
+                  Did Thor die in Avengers: Doomsday? Explaining that fight and what happens in the comics</a>
+                </h1>
+                  <p class="blog-excerpt">He finally embraced the Odinforce </p>
+                                <div class="media mg-info-author-block mg-post-no-border ">
+                                    <a class="mg-author-pic" href="https://thetab.com/filmshrine/author/kieran-galpindigitalbox-com/"> <img alt='Avatar photo' src='https://cdn.filmshrine.com/uploads/2026/04/cropped-Screenshot-2026-04-22-at-12.49.10-pm-150x150.png' srcset='https://cdn.filmshrine.com/uploads/2026/04/cropped-Screenshot-2026-04-22-at-12.49.10-pm-300x300.png 2x' class='avatar avatar-150 photo' height='150' width='150' decoding='async'/> </a>
+                                    <div class="media-body article-author">
+                                          <span class="mg-blog-date"><i class="fas fa-user-circle"></i> <a href="https://thetab.com/filmshrine/author/kieran-galpindigitalbox-com/">Kieran Galpin</a><br>
+                                       <i class="fas fa-clock"></i>
+                      17th December 2026, 11:21
+                                            </span>
+                                                        </div>
+                    <div class="custom-box custom-box-desktop" style="margin-bottom: 10px;">
+                        <a href="https://www.google.com/preferences/source?q=thetab.com" target="_blank" data-track="preferred-source" data-placement="top">
+                            <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="24" height="24" viewBox="0 4 40 40" style="overflow: visible;">
+                                <path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"></path><path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"></path><path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"></path><path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"></path>
+                            </svg>
+                            <span>Add as preferred source on Google</span>
+                        </a>
+                    </div>
+                </div>
+                    <div class="custom-box custom-box-mobile" style="margin-bottom: 10px;">
+                        <a href="https://www.google.com/preferences/source?q=thetab.com" target="_blank" data-track="preferred-source" data-placement="top">
+                            <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="24" height="24" viewBox="0 4 40 40" style="overflow: visible;">
+                                <path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"></path><path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"></path><path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"></path><path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"></path>
+                            </svg>
+                            <span>Add as preferred source on Google</span>
+                        </a>
+                    </div>
+
+                            </div>
+
+              <article class="page-content-single single single-link">
+                <p>Chris Hemsworth&#8217;s Thor has been a staple of the MCU for over a decade, and the trauma, loss, and love seemed to culminate in <a href="https://thetab.com/filmshrine/tag/avengers/">Avengers: Doomsday</a>.&nbsp;</p>
+<p><strong><em>Huge spoilers from here &#8211; you have been warned.&nbsp;</em></strong></p>
+<figure id="attachment_12874" aria-describedby="caption-attachment-12874" style="width: 640px" class="wp-caption alignnone"><img decoding="async" class="size-large wp-image-12874" src="https://cdn.filmshrine.com/uploads/2026/12/thor-looking-surprised-in-avengers-doomsday-1024x691.avif" alt="" width="640" height="432" srcset="https://cdn.filmshrine.com/uploads/2026/12/thor-looking-surprised-in-avengers-doomsday-1024x691.avif 1024w, https://cdn.filmshrine.com/uploads/2026/12/thor-looking-surprised-in-avengers-doomsday-768x518.avif 768w, https://cdn.filmshrine.com/uploads/2026/12/thor-looking-surprised-in-avengers-doomsday-1536x1037.avif 1536w, https://cdn.filmshrine.com/uploads/2026/12/thor-looking-surprised-in-avengers-doomsday.avif 1600w" sizes="(max-width: 640px) 100vw, 640px" /><figcaption id="caption-attachment-12874" class="wp-caption-text">Credit: Disney</figcaption></figure>
+<h2>So, did Thor actually die in Avengers: Doomsday?&nbsp;</h2>
+<p>Thor was front and centre throughout much of <a href="https://thetab.com/filmshrine/tag/avengers-doomsday/">Doomsday</a>, leading the heroes and giving Captain America-style speeches to the team. As we now know, those speeches did little to combat Doctor Doom&#8217;s mastery of science, dark magic, and manipulation. Most of us knew the film was going to end with Doom winning, but it still stung.&nbsp;</p>
+<p>In the final act of the film, Thor begs his dead dad for the Odinforce, a source of immense power for the rulers of Asgard. He then challenges Doom alongside a Mjölnir-wielding Steve, but they lose in dramatic fashion.</p>
+<p>While Thor is able to gain the upper hand during the fight, removing Doom&#8217;s mask &#8211; revealing his identity as a variant of Tony Stark &#8211; allows Doom to literally punch a hole through Thor with his magic. Thor then disintegrates into gold dust, the same thing that happened to Odin when he died in Thor: Ragnarok.&nbsp;</p>
+<p>Thor&#8217;s death looked pretty convincing, and <a href="https://thetab.com/filmshrine/tag/celebrity">Chris Hemsworth</a> issued a statement thanking fans for their support over the past 15 years. It looks pretty set in stone, but this is Marvel we&#8217;re talking about &#8211; no one is ever really dead.&nbsp;</p>
+<blockquote class="twitter-tweet" data-width="550" data-dnt="true">
+<p lang="en" dir="ltr">Can someone explain why Thor, a god who can&#39;t die, got killed by Doom? His hammer can resurrect him, so why didn&#39;t it do it now? <a href="https://t.co/dp8h85mdN1">https://t.co/dp8h85mdN1</a></p>
+<p>&mdash; Emd (@EmdBrn) <a href="https://x.com/EmdBrn/status/2133438970029646310?ref_src=twsrc%5Etfw">December 17, 2026</a></p></blockquote>
+<p>Secret Wars, which is based on the comic run of the same name, is due to come out in 2027. In the original comic run, Thor is a member of the Thor Corps, Doom&#8217;s police department made up of Thor variants. There&#8217;s Jane Foster, Storm as a Thor, and even a frog who wields Mjölnir.&nbsp;</p>
+<p>While the MCU will adapt the parts of Secret Wars it wants, the Thor Corps is a huge part of the storyline. It would be almost criminal to omit them, and you can&#8217;t have the Thor Corps without the original Thor.</p>
+<p>But he&#8217;s dead, I hear you say, and you&#8217;re not totally wrong. Though he might be dead in the standard multiverse, all cards are off the table in Secret Wars: There&#8217;s literally nothing stopping Doom from bringing him back.&nbsp;</p>
+<p>Yes, I might be living in pure delusion at this point, but didn&#8217;t we all think Endgame was Robert Downey Jr&#8217;s last film?</p>
+<p><i>For all the latest film and TV updates and hot takes,&nbsp;</i><a href="https://www.facebook.com/SocialJunkieFilm/"><span class="s2"><b><i>like our Facebook page</i></b></span></a><i>.</i></p>
+<p>Featured image credit: Disney</p>
+<script type="application/json" class="digitalbox-blocked-scripts">[{"src":"https:\/\/platform.x.com\/widgets.js"}]</script>                                                <div class="clearfix mb-3"></div>
+                
+	<nav class="navigation post-navigation" aria-label="Posts">
+		<h2 class="screen-reader-text">Post navigation</h2>
+		<div class="nav-links"><div class="nav-previous"><a href="https://thetab.com/filmshrine/2026/12/16/the-murder-of-jonbenet-ramsey-why-john-patsy-didnt-go-to-trial-where-parents-are-now/" rel="prev"> <span>Next story</span><div class="fa fa-angle-double-right"></div></a></div><div class="nav-next"><a href="https://thetab.com/filmshrine/2026/12/17/explaining-avengers-doomsdays-post-credits-scene-involving-tony-stark-because-im-in-disbelief/" rel="next"><div class="fa fa-angle-double-left"></div><span>Previous story</span></a></div></div>
+	</nav>                          </article>
+            </div>
+		      
+      </div>
+             <!--sidebar-->
+          <!--col-md-3-->
+            <aside class="col-lg-4 col-md-5">
+                  
+<aside id="secondary" class="widget-area" role="complementary">
+    <div class="sidebar-display">
+	    <div id="sidebar-right" class="mg-sidebar mg-widget">
+
+        
+        <div class="mg-posts-sec-post mg-post-no-border sidebar-innerb sidebar-card">
+            <div class="wp-block-group">
+                                                <a href="/filmshrine/category/TAKES"><h2 class="sidebar-badge">TAKES</a> <img class="shrineicons" src="https://cdn.filmshrine.com/uploads/2026/03/The-Tab_Film-Shrine_Takes_Black-scaled.png" /></h2>
+                </div>
+        
+                                        <div class="sidebar-top">
+                <div>
+                                                <a href="https://thetab.com/filmshrine/2026/12/18/avengers-doomsday-did-deadpool-and-wolverine-really-die-ending-marvel/" tabindex="-1">
+                                <img width="1200" height="630" src="https://cdn.filmshrine.com/uploads/2026/12/14-16.jpg" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" alt="Deadpool and Wolverine and Doctor Doom" decoding="async" loading="lazy" srcset="https://cdn.filmshrine.com/uploads/2026/12/14-16.jpg 1200w, https://cdn.filmshrine.com/uploads/2026/12/14-16-1024x538.jpg 1024w, https://cdn.filmshrine.com/uploads/2026/12/14-16-768x403.jpg 768w" sizes="auto, (max-width: 1200px) 100vw, 1200px" />                            </a>
+                                        <div class="sidebar-headlines">
+                            <a href="https://thetab.com/filmshrine/2026/12/18/avengers-doomsday-did-deadpool-and-wolverine-really-die-ending-marvel/">
+                                Did Deadpool and Wolverine really die in Avengers: Doomsday? That ending changed everything                            </a>
+                    </div>
+                                            <div class="sidebar-line"></div>
+                                    </div>
+            </div>
+                                <div class="sidebar-top">
+                <div>
+                                                <a href="https://thetab.com/filmshrine/2026/12/18/did-paul-atreides-die-at-the-end-of-dune-part-3-books-twist-explained/" tabindex="-1">
+                                <img width="1200" height="630" src="https://cdn.filmshrine.com/uploads/2026/12/2-12.jpg" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" alt="Paul in Dune: Part Three" decoding="async" loading="lazy" srcset="https://cdn.filmshrine.com/uploads/2026/12/2-12.jpg 1200w, https://cdn.filmshrine.com/uploads/2026/12/2-12-1024x538.jpg 1024w, https://cdn.filmshrine.com/uploads/2026/12/2-12-768x403.jpg 768w" sizes="auto, (max-width: 1200px) 100vw, 1200px" />                            </a>
+                                        <div class="sidebar-headlines">
+                            <a href="https://thetab.com/filmshrine/2026/12/18/did-paul-atreides-die-at-the-end-of-dune-part-3-books-twist-explained/">
+                                Did Paul Atreides die at the end of Dune: Part Three? There&#8217;s a huge twist in the books                            </a>
+                    </div>
+                                            <div class="sidebar-line"></div>
+                                    </div>
+            </div>
+                                <div class="sidebar-top">
+                <div>
+                                                <a href="https://thetab.com/filmshrine/2026/12/18/did-yelena-sentry-bob-die-avengers-doomsday-ending-explained-secret-wars-marvel/" tabindex="-1">
+                                <img width="1200" height="630" src="https://cdn.filmshrine.com/uploads/2026/12/15-4.jpg" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" alt="Sentry in Thunderbolts and Yelena in Avengers: Doomsday" decoding="async" loading="lazy" srcset="https://cdn.filmshrine.com/uploads/2026/12/15-4.jpg 1200w, https://cdn.filmshrine.com/uploads/2026/12/15-4-1024x538.jpg 1024w, https://cdn.filmshrine.com/uploads/2026/12/15-4-768x403.jpg 768w" sizes="auto, (max-width: 1200px) 100vw, 1200px" />                            </a>
+                                        <div class="sidebar-headlines">
+                            <a href="https://thetab.com/filmshrine/2026/12/18/did-yelena-sentry-bob-die-avengers-doomsday-ending-explained-secret-wars-marvel/">
+                                Did Yelena and Sentry die in Avengers: Doomsday? Something doesn&#8217;t add up                            </a>
+                    </div>
+                                    </div>
+            </div>
+        
+        </div>
+        <!--<div id="block-2" class="mg-widget widget_block widget_search"><form role="search" method="get" action="https://thetab.com/filmshrine/" class="wp-block-search__button-outside wp-block-search__text-button wp-block-search" ><label class="wp-block-search__label" for="wp-block-search__input-1" >Search</label><div class="wp-block-search__inside-wrapper" ><input class="wp-block-search__input" id="wp-block-search__input-1" placeholder="" value="" type="search" name="s" required /><button aria-label="Search" class="wp-block-search__button wp-element-button" type="submit" >Search</button></div></form></div><div id="block-3" class="mg-widget widget_block"><div class="wp-block-group"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow"><h2 class="wp-block-heading">Recent Posts</h2><ul class="wp-block-latest-posts__list wp-block-latest-posts is-layout-flow wp-block-latest-posts-is-layout-flow"><li><a class="wp-block-latest-posts__post-title" href="https://thetab.com/filmshrine/2026/12/18/avengers-doomsday-did-deadpool-and-wolverine-really-die-ending-marvel/">Did Deadpool and Wolverine really die in Avengers: Doomsday? That ending changed everything</a></li>
+<li><a class="wp-block-latest-posts__post-title" href="https://thetab.com/filmshrine/2026/12/18/avengers-doomsday-hidden-reference-jonathan-majors-what-happened-to-kang-shady/">Avengers: Doomsday has a hidden reference to Jonathan Majors&#8217; Kang and it&#8217;s shady AF</a></li>
+<li><a class="wp-block-latest-posts__post-title" href="https://thetab.com/filmshrine/2026/12/18/did-paul-atreides-die-at-the-end-of-dune-part-3-books-twist-explained/">Did Paul Atreides die at the end of Dune: Part Three? There&#8217;s a huge twist in the books</a></li>
+<li><a class="wp-block-latest-posts__post-title" href="https://thetab.com/filmshrine/2026/12/18/did-yelena-sentry-bob-die-avengers-doomsday-ending-explained-secret-wars-marvel/">Did Yelena and Sentry die in Avengers: Doomsday? Something doesn&#8217;t add up</a></li>
+<li><a class="wp-block-latest-posts__post-title" href="https://thetab.com/filmshrine/2026/12/18/did-loki-really-die-in-avengers-doomsday-secret-wars-marvel/">Wait, did Loki really die in Avengers: Doomsday? It&#8217;s more complicated than you might think</a></li>
+</ul></div></div></div><div id="block-4" class="mg-widget widget_block"><div class="wp-block-group"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow"><h2 class="wp-block-heading">Recent Comments</h2><div class="no-comments wp-block-latest-comments">No comments to show.</div></div></div></div>-->
+
+
+        
+</aside><!-- #secondary -->
+
+            </aside>
+          <!--/col-md-3-->
+      <!--/sidebar-->
+      
+    </div>
+                    </div>
+  </div>
+</main>
+<!--==================== FOOTER AREA ====================-->
+        <footer> 
+            <div class="overlay" style="background-color: ;">
+                <!--Start mg-footer-widget-area-->
+                                 <!--End mg-footer-widget-area-->
+                <!--Start mg-footer-widget-area-->
+                <div class="mg-footer-bottom-area">
+                    <div class="container-fluid">
+                        <div class="main-footer">
+                            <!--col-md-4-->
+                            <div class="col-md-6">
+                                                             <div class="site-branding-text">
+                                  <div class="footer-menu">
+                              <div class="site-title"> <a href="https://thetab.com/filmshrine/" rel="home"><img src="https://cdn.filmshrine.com/uploads/2026/03/The-Tab_Film-Shrine_Logo_Green-scaled-1.png" style="max-height: 50px" ></div>
+                                      <br>Film Shrine is owned and published by Digitalbox Publishing Limited, Co Reg No 09909897. All rights reserved.
+                                  </div>
+                                  <p class="site-description"></p>
+                                  <div class="sharing-footer"> <a href="https://www.facebook.com/realityshrineofficial" ><img class="sharing-icon" src="https://cdn.realitytvshrine.com/fb.png" ></a><a href="https://www.instagram.com/realityshrine/" ><img class="sharing-icon" src="https://cdn.realitytvshrine.com/ig.png" ></a></a><a href="https://x.com/realityshrine" ><img class="sharing-icon" src="https://cdn.realitytvshrine.com/x.png" ></a></a><a href="https://www.tiktok.com/@realityshrine?is_from_webapp=1&sender_device=pc" ><img class="sharing-icon" src="https://cdn.realitytvshrine.com/tiktok.png" ></a></div>
+                              </div>
+
+                                                          </div>
+
+                             
+
+                            <!--/col-md-4-->  
+                                                        <div class="footer-menu main-footer">
+                                <div>
+                                                                        <div>
+                                        
+                                        </div>
+
+
+                                                                                    <div>
+                                                <ul id="menu-footer" class="menu"><li id="menu-item-96" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-96"><a class="nav-link" title="About Us" href="https://thetab.com/filmshrine/about-us/">About Us</a></li>
+<li id="menu-item-95" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-95"><a class="nav-link" title="Meet The Team" href="https://thetab.com/filmshrine/meet-the-team/">Meet The Team</a></li>
+<li id="menu-item-94" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-94"><a class="nav-link" title="Editorial Policies &#038; How to Contact Us" href="https://thetab.com/filmshrine/editorial-policies-how-to-contact-us/">Editorial Policies &#038; How to Contact Us</a></li>
+<li id="menu-item-93" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-93"><a class="nav-link" title="Privacy policy &#038; GDPR compliance" href="https://thetab.com/filmshrine/privacy-policy-gdpr-compliance/">Privacy policy &#038; GDPR compliance</a></li>
+<li id="menu-item-98" class="js-show-cmp menu-item menu-item-type-custom menu-item-object-custom menu-item-98"><a class="nav-link" title="Consent Settings" href="#">Consent Settings</a></li>
+<li id="menu-item-92" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-92"><a class="nav-link" title="Copyright Notice" href="https://thetab.com/filmshrine/copyright-notice/">Copyright Notice</a></li>
+</ul>                                            </div>
+                                                                            </div>
+                                </div>
+                            <div class="footer-menu sub-footer">
+                                <div>
+                                    <ul id="menu-main-1" class="menu"><li class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-45"><a href="https://thetab.com/filmshrine/category/news/">News</a></li>
+<li class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-40"><a href="https://thetab.com/filmshrine/category/takes/">Takes</a></li>
+<li class="menu-item menu-item-type-taxonomy menu-item-object-category current-post-ancestor current-menu-parent current-post-parent menu-item-44"><a href="https://thetab.com/filmshrine/category/explained/">Explained</a></li>
+<li class="menu-item menu-item-type-taxonomy menu-item-object-post_tag menu-item-41"><a href="https://thetab.com/filmshrine/tag/film/">Film</a></li>
+<li class="menu-item menu-item-type-taxonomy menu-item-object-post_tag menu-item-43"><a href="https://thetab.com/filmshrine/tag/tv/">TV</a></li>
+<li class="menu-item menu-item-type-taxonomy menu-item-object-post_tag menu-item-47"><a href="https://thetab.com/filmshrine/tag/now-showing/">Now Showing</a></li>
+<li class="menu-item menu-item-type-taxonomy menu-item-object-post_tag menu-item-42"><a href="https://thetab.com/filmshrine/tag/netflix/">Netflix</a></li>
+</ul>                                </div>
+                            </div>
+                        </div>
+                        <!--/row-->
+
+
+                    </div>
+                    <!--/container-->
+                </div>
+                <!--End mg-footer-widget-area-->
+
+                <div class="mg-footer-copyright">
+                    <div class="container-fluid">
+
+                    </div>
+                </div>
+            </div>
+            <!--/overlay-->
+        </footer>
+        <!--/footer-->
+    </div>
+    <!--/wrapper-->
+    <!--Scroll To Top-->
+    <a href="#" class="ta_upscr bounceInup animated"><i class="fa fa-angle-up"></i></a>
+    <!--/Scroll To Top-->
+<!-- /Scroll To Top -->
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/filmshrine/*"},{"not":{"href_matches":["/filmshrine/wp-*.php","/filmshrine/wp-admin/*","/uploads/*","/filmshrine/wp-content/*","/filmshrine/wp-content/plugins/*","/filmshrine/wp-content/themes/newspaperex/*","/filmshrine/wp-content/themes/newsup/*","/filmshrine/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script type="application/json" class="digitalbox-blocked-scripts" id="digitalbox-blocked-scripts">[{"src":"https:\/\/platform.x.com\/widgets.js"}]</script><script>
+jQuery('a,input').bind('focus', function() {
+    if(!jQuery(this).closest(".menu-item").length && ( jQuery(window).width() <= 992) ) {
+    jQuery('.navbar-collapse').removeClass('show');
+}})
+</script>
+	<script>
+	/(trident|msie)/i.test(navigator.userAgent)&&document.getElementById&&window.addEventListener&&window.addEventListener("hashchange",function(){var t,e=location.hash.substring(1);/^[A-z0-9_-]+$/.test(e)&&(t=document.getElementById(e))&&(/^(?:a|select|input|button|textarea)$/i.test(t.tagName)||(t.tabIndex=-1),t.focus())},!1);
+	</script>
+	<script id="dbx-gas-social-consent-js" src="https://thetab.com/filmshrine/wp-content/plugins/digitalbox-gas-plugin/dist/js/dbx-gas-social-consent.min.js?ver=1796758795"></script>
+<script data-consent-required="true" async src-consent="https://www.instagram.com/embed.js"></script><script async data-wp-strategy="async" fetchpriority="low" id="comment-reply-js" src="https://thetab.com/filmshrine/wp-includes/js/comment-reply.min.js?ver=7.1.5"></script>
+<script id="newsup-custom-js" src="https://thetab.com/filmshrine/wp-content/themes/newsup/js/custom.js?ver=7.1.5"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://thetab.com/filmshrine/wp-includes/js/wp-emoji-release.min.js?ver=7.1.5"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const r=JSON.parse(t.text),s=(window._wpemojiSettings=r,"wpEmojiSettingsSupports"),o=["flag","emoji"];function i(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function c(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function p(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\u1fac8")}return!1}function f(e,t,n,r){let a;const s=(a="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0}),o=(s.textBaseline="top",s.font="600 32px Arial",{});return e.forEach(e=>{o[e]=t(s,e,n,r)}),o}function a(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}r.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{let n=function(){try{var e=JSON.parse(sessionStorage.getItem(s));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+f.toString()+"("+[JSON.stringify(o),u.toString(),c.toString(),p.toString()].join(",")+"));",r=new Blob([e],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{i(n=e.data),a.terminate(),t(n)})}catch(e){}i(n=f(o,u,c,p))}t(n)}).then(e=>{for(const n in e)r.supports[n]=e[n],r.supports.everything=r.supports.everything&&r.supports[n],"flag"!==n&&(r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&r.supports[n]);var t;r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&!r.supports.flag,r.supports.everything||((t=r.source||{}).concatemoji?a(t.concatemoji):t.wpemoji&&t.twemoji&&(a(t.twemoji),a(t.wpemoji)))});
+//# sourceURL=https://thetab.com/filmshrine/wp-includes/js/wp-emoji-loader.min.js
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"e167d5ed2f954c919681fc4ff5a1c928","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
