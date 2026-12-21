@@ -1,0 +1,33 @@
+[0;93m2026-12-21 23:47:39.421254276 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+{
+ "music_candidates": [
+  {
+   "slot": "MUSIC_SUSPENSE_STEM",
+   "title": "Suspense and Tension-stem-10-30sec",
+   "creator": "3minutetunes",
+   "library_licence": "by 3.0",
+   "openverse_licence": "by 3.0",
+   "page": "https://www.jamendo.com/track/1172858",
+   "licence_checked_at_openverse": true
+  }
+ ],
+ "picture_identical_to_render": true,
+ "loudness": {
+  "integrated_lufs": -16.21,
+  "true_peak_dbtp": -3.04
+ },
+ "voice_mean_db_in_sentence_4": -20.4,
+ "music_mean_db_in_sentence_4": -44.0,
+ "music_below_voice_db": 23.6,
+ "final_transcript": "Dr. Doom's accent came from a man working at Robert Downey Jr.'s hotel. Downey told Empire that part of him didn't want to go Eastern European. He wrote Doom's manifesto speech himself and started finding the voice in a voice note. Then, about halfway through the shoot in England, he heard a hotel worker from Latvia. On Kimmel, Downey said he completely copped the man's dialect. Then he re-recorded everything he'd shot before. The worker gets no credit, but Downey says he gets bragging rights.",
+ "words_not_in_script": [
+  "jr"
+ ],
+ "music": {
+  "title": "Suspense and Tension-stem-10-30sec",
+  "creator": "3minutetunes",
+  "licence": "CC BY 3.0",
+  "source_page": "https://www.jamendo.com/track/1172858",
+  "openverse_id": "cd3d51e0-7e5a-4f72-ad17-aa1b3f52dd29"
+ }
+}
