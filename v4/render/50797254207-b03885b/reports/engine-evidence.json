@@ -1,0 +1,166 @@
+{
+  "engine": "SousekiL/vox-style-video (Remotion 4.0.537): every collage, paper, cut-out, camera and transition primitive on screen is imported from its src/collage modules at the pinned commit; the project is built in its own clone with its own installed dependencies",
+  "vox_modules_imported_by_the_render": [
+    {
+      "module": "src/collage/filters.tsx",
+      "components": [
+        "CollageFilters"
+      ]
+    },
+    {
+      "module": "src/collage/materials.tsx",
+      "components": [
+        "FlatPaper",
+        "Grain"
+      ]
+    },
+    {
+      "module": "src/collage/editorial.tsx",
+      "components": [
+        "Mark"
+      ]
+    }
+  ],
+  "components_used": [
+    "CollageFilters",
+    "FlatPaper",
+    "Grain",
+    "Mark"
+  ],
+  "remotion_command": "remotion render src/nrp/index.ts NrpShort /home/runner/work/_temp/out/reports/remotion-raw.mp4 --concurrency=2 --timeout=180000 --pixel-format=yuv420p --log=info",
+  "frames": 1015,
+  "fps": 30,
+  "remotion_log": "reports/remotion-render.log",
+  "hyperframes": {
+    "version": "0.10.52",
+    "use": "remove-background (real alpha cut-outs)",
+    "cutouts": []
+  },
+  "reference_repos_cloned_at_pinned_commits": {
+    "SousekiL/vox-style-video": {
+      "dir_files": 226,
+      "skill_md": [
+        "skill/SKILL.md"
+      ],
+      "licence_file": [
+        "LICENSE"
+      ]
+    },
+    "Liamrjohnston/remotion-motion-graphics-skill": {
+      "dir_files": 60,
+      "skill_md": [
+        "skills/article-highlights/SKILL.md",
+        "skills/cinematic-camera/SKILL.md",
+        "skills/motion-graphics/SKILL.md",
+        "skills/terminal-inserts/SKILL.md"
+      ],
+      "licence_file": [
+        "LICENSE"
+      ]
+    },
+    "ekcheungAI/foley-skill": {
+      "dir_files": 7,
+      "skill_md": [
+        "foley/SKILL.md"
+      ],
+      "licence_file": [
+        "LICENSE"
+      ]
+    },
+    "remotion-dev/skills": {
+      "dir_files": 264,
+      "skill_md": [
+        "skills/remotion-best-practices/SKILL.md",
+        "skills/remotion-captions/SKILL.md",
+        "skills/remotion-create/SKILL.md",
+        "skills/remotion-docs/SKILL.md",
+        "skills/remotion-elements/SKILL.md",
+        "skills/remotion-interactivity/SKILL.md"
+      ],
+      "licence_file": []
+    }
+  },
+  "how_each_reference_was_used": {
+    "SousekiL/vox-style-video": "executed: its components render every frame",
+    "Liamrjohnston/remotion-motion-graphics-skill": "skills/cinematic-camera and skills/motion-graphics followed: one world larger than the viewport, one shared camera keyframe table, hold-travel-hold, real assets, warm-light surface, rejected-pattern list (no stamps, cards in a void, glow). Its promptible-gate caps a candidate at 15 s, so the gate cannot authorise a 27 s Short; its independent-critic rubric is applied instead. No code from it runs in the render",
+    "ekcheungAI/foley-skill": "workflow followed in platform/nrp/lib/realsfx.py (cue sheet, Openverse CC0/BY search, onset alignment, timing and level check); the skill's own code is not executed",
+    "remotion-dev/skills": "Remotion API reference only (no licence file in that repository, so no code is copied)"
+  },
+  "visual_grammar_check": {
+    "scene_pictures": [
+      [
+        "mlogoC",
+        "doomV",
+        "kangV"
+      ],
+      [
+        "kdlogo",
+        "sdcc22"
+      ],
+      [
+        "qlogo",
+        "kangQ"
+      ],
+      [
+        "verdict"
+      ],
+      [
+        "verdict",
+        "mslogo"
+      ],
+      [
+        "hallC",
+        "rdjDoom",
+        "dslogo",
+        "doomC"
+      ],
+      [
+        "feige",
+        "doomC"
+      ],
+      [
+        "feige",
+        "doomEnd"
+      ]
+    ],
+    "one_file_in_two_slots": false,
+    "world": "one continuous paper world; the camera travels between stations, so a photo stays in place while the narration moves on",
+    "word_beats": "reports/word-beats.json",
+    "blurred_duplicate_background_used": false,
+    "cutouts_made": [],
+    "photos_shown_as_prints_instead": [
+      "feige",
+      "doomV",
+      "kangV",
+      "sdcc22",
+      "kangQ",
+      "verdict",
+      "rdjDoom",
+      "doomEnd",
+      "mlogoC",
+      "doomC",
+      "hallC"
+    ],
+    "logos": [
+      "kdlogo",
+      "qlogo",
+      "mslogo",
+      "dslogo"
+    ],
+    "camera_moves_per_scene": "one camera keyframe table for the whole film (see reports/camera-path.json)",
+    "motion_graphic_layers": [
+      "one red thread the camera follows from print to print",
+      "Kang-versus-Doom contrast: the thread goes to Kang, a grey stub to Doom",
+      "the thread snaps on \"dropped\"",
+      "a second line for Doom drawn back past the break (start date not given)",
+      "Feige's quote with a highlight on \"well underway\"",
+      "word-synced captions"
+    ],
+    "scene_types": "no scenes: stations in one paper world, joined by camera travel"
+  },
+  "source_copies": [
+    "reports/Short.tsx",
+    "reports/data.json"
+  ],
+  "console": []
+}

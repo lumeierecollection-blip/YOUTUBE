@@ -1,0 +1,141 @@
+{
+  "checked_at": "2026-12-21T12:09:56.850Z",
+  "sources": {
+    "wpD": {
+      "url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&format=json&redirects=1&titles=Avengers:_Doomsday",
+      "chars": 42969,
+      "unreachable": null
+    },
+    "wpM": {
+      "url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&format=json&redirects=1&titles=Jonathan_Majors",
+      "chars": 14177,
+      "unreachable": null
+    },
+    "wpQ": {
+      "url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&format=json&redirects=1&titles=Ant-Man_and_the_Wasp:_Quantumania",
+      "chars": 39084,
+      "unreachable": null
+    },
+    "var26": {
+      "url": "https://au.variety.com/2026/film/news/doctor-doom-avengers-kang-dynasty-jonathan-majors-fired-42701/",
+      "chars": 7284,
+      "unreachable": null
+    }
+  },
+  "rows": [
+    {
+      "claim_id": "K1",
+      "source": "wpD",
+      "phrase": "Two new Avengers films, The Kang Dynasty and Secret Wars, were announced in July 2022",
+      "found": true,
+      "context": "ite in an attempt to save their three respective universes. Two new Avengers films, The Kang Dynasty and Secret Wars, were announced in July 2022 as the conclusion of the MCU's Phase Six and \"The Multivers"
+    },
+    {
+      "claim_id": "K1",
+      "source": "wpD",
+      "phrase": "The Kang Dynasty was set to star Jonathan Majors in his MCU role as the villain Kang the Conqueror",
+      "found": true,
+      "context": "onclusion of the MCU's Phase Six and \"The Multiverse Saga\". The Kang Dynasty was set to star Jonathan Majors in his MCU role as the villain Kang the Conqueror, with Destin Daniel Cretton directing and Jeff Loveness wri"
+    },
+    {
+      "claim_id": "K1b",
+      "source": "wpD",
+      "phrase": "At San Diego Comic-Con (SDCC) in July 2022",
+      "found": true,
+      "context": " write such a film if the Russo brothers were directing it. At San Diego Comic-Con (SDCC) in July 2022, Marvel Studios president Kevin Feige announced the films A"
+    },
+    {
+      "claim_id": "K1b",
+      "source": "wpD",
+      "phrase": "Marvel Studios president Kevin Feige",
+      "found": true,
+      "context": "e directing it. At San Diego Comic-Con (SDCC) in July 2022, Marvel Studios president Kevin Feige announced the films Avengers: The Kang Dynasty and Avengers"
+    },
+    {
+      "claim_id": "K3",
+      "source": "wpM",
+      "phrase": "On December 18, 2023, Majors was found guilty of one count of reckless assault in the third degree and a charge of harassment as a violation",
+      "found": true,
+      "context": "s in New York City. Closing arguments began on December 14. On December 18, 2023, Majors was found guilty of one count of reckless assault in the third degree and a charge of harassment as a violation. He was acquitted on another charge of assault and one of a"
+    },
+    {
+      "claim_id": "K3",
+      "source": "wpM",
+      "phrase": "He was acquitted on another charge of assault and one of aggravated harassment",
+      "found": true,
+      "context": "the third degree and a charge of harassment as a violation. He was acquitted on another charge of assault and one of aggravated harassment. His sentencing was set for February 6, 2024. Sentencing wa"
+    },
+    {
+      "claim_id": "K3b",
+      "source": "wpM",
+      "phrase": "In March 2023, Majors was arrested",
+      "found": true,
+      "context": "ts of the character in the Disney+ series Loki (2021–2023). In March 2023, Majors was arrested for physically assaulting his ex-girlfriend Grace Jabbari. "
+    },
+    {
+      "claim_id": "K4",
+      "source": "wpM",
+      "phrase": "Marvel Studios announced that they would be parting ways with Majors",
+      "found": true,
+      "context": " 18, 2023, following his harassment and assault conviction, Marvel Studios announced that they would be parting ways with Majors. He was originally set to appear in Avengers: The Kang Dyna"
+    },
+    {
+      "claim_id": "K4",
+      "source": "wpM",
+      "phrase": "following his harassment and assault conviction, Marvel Studios announced",
+      "found": true,
+      "context": "ult conviction, hiatus and return === On December 18, 2023, following his harassment and assault conviction, Marvel Studios announced that they would be parting ways with Majors. He was origina"
+    },
+    {
+      "claim_id": "K5",
+      "source": "wpD",
+      "phrase": "the casting of Downey as Doom, and the new subtitle Doomsday were all announced in July 2024",
+      "found": true,
+      "context": "f the Russo brothers as directors and McFeely as co-writer, the casting of Downey as Doom, and the new subtitle Doomsday were all announced in July 2024. The large cast brings together actors from previous MCU me"
+    },
+    {
+      "claim_id": "K5",
+      "source": "wpD",
+      "phrase": "at SDCC in July 2024",
+      "found": true,
+      "context": " announcement of Downey's casting as Doom and other details at SDCC in July 2024, several unique marketing stunts were used for Doomsday. Ma"
+    },
+    {
+      "claim_id": "K6",
+      "source": "var26",
+      "phrase": "that certainly accelerated some things",
+      "found": true,
+      "context": "nk there was a cause-and-effect with Jonathan's issues, and that certainly accelerated some things. But the Doom of it all was well underway before that… 'Qua"
+    },
+    {
+      "claim_id": "K6",
+      "source": "var26",
+      "phrase": "the Doom of it all was well underway before that",
+      "found": true,
+      "context": "n's issues, and that certainly accelerated some things. But the Doom of it all was well underway before that… 'Quantumania' was not received the way we would have liked"
+    },
+    {
+      "claim_id": "K7",
+      "source": "var26",
+      "phrase": "Marvel Started Planning for Robert Downey Jr.'s Doctor Doom Before Jonathan Majors Was Fired",
+      "found": true,
+      "context": "Marvel Started Planning for Robert Downey Jr.'s Doctor Doom Before Jonathan Majors Was Fired and 'Avengers: The Kang Dynasty' Fell Apart, Says Kevin Fei"
+    },
+    {
+      "claim_id": "K8",
+      "source": "wpQ",
+      "phrase": "The film received mixed reviews from critics and was a box-office disappointment",
+      "found": true,
+      "context": "is the first film, and beginning, of Phase Five of the MCU. The film received mixed reviews from critics and was a box-office disappointment, grossing $476.1 million worldwide and becoming one of the "
+    },
+    {
+      "claim_id": "K8",
+      "source": "wpQ",
+      "phrase": "February 17, 2023",
+      "found": true,
+      "context": "Marvel Studios announced that the film would be released on February 17, 2023. In mid-June, Rudd and Douglas headed to England to prepare"
+    }
+  ],
+  "missing": 0,
+  "unverified": 0
+}

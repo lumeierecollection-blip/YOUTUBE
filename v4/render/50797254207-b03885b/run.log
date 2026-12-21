@@ -1,0 +1,30 @@
+[nrp] engine SousekiL/vox-style-video 302bc8dae3 MIT
+[nrp] engine Liamrjohnston/remotion-motion-graphics-skill b860c7921f MIT
+[nrp] engine ekcheungAI/foley-skill 63afb7e889 MIT
+[nrp] engine remotion-dev/skills 5aa7ec5dea NO-LICENSE
+[nrp] claim gate
+[nrp] claim gate passed 16
+[nrp] variant 0: narration 32.62 s, 8 sentences (script has 8)
+[nrp] picture kdlogo Avengers The Kang Dynasty Logo.svg CC BY-SA 4.0 Josephzbazin
+[nrp] picture qlogo Ant Man And The Wasp Quantumania Logo.svg Public domain Josephzbazin
+[nrp] picture mslogo Marvel Studios 2025.svg Public domain Marvel Studios
+[nrp] picture dslogo Avengers Doomsday logo.png Public domain Marvel
+[nrp] picture feige Kevin Feige by Gage Skidmore.jpg CC BY-SA 3.0 Gage Skidmore
+[nrp] still doomV source 494x562
+[nrp] still kangV source 494x562
+[nrp] still sdcc22 source 1400x990
+[nrp] still kangQ source 920x466
+[nrp] still verdict source 1100x796
+[nrp] still rdjDoom source 1400x788
+[nrp] still doomEnd source 610x858
+[nrp] clip mlogoC source 26+4s
+[nrp] clip doomC source 21+3.5s
+[nrp] clip hallC source 24+6s
+[nrp] rendered /home/runner/work/_temp/out/silent.mp4 33.83 s
+[nrp] music bed off for this channel (silent stem)
+[nrp] sfx: 10 cues, 10 from licensed recordings, 0 synthesised, 10/10 onsets within 40 ms
+[nrp] loudness { integrated_lufs: -17.94, true_peak_dbtp: -4.72, lra: 2, pass: true }
+[nrp] done /home/runner/work/_temp/out/court-and-spotlight-hybrid-v4-short.mp4 {"samples_4fps":134,"mean_frame_difference":17.343,"near_static_samples":0,"near_static_share":0}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-21 12:14:50.973131893 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+{"no_other_voice": true, "sfx_has_no_speech": true, "no_music": true} | outside: [] | sfx words: [] | music max -91.0
