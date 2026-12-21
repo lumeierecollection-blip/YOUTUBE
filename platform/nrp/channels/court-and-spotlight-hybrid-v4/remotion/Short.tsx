@@ -1,4 +1,6 @@
-// Court & Spotlight Short v3, rebuilt from zero (no v1/v2 scene code). One documentary world, no scene cuts.
+// Court & Spotlight Short v4: the v3 world and camera, with official Marvel stills, Disney press photos, a credited AP
+// court photo and muted news/trailer footage in place of every cosplay photo, plus date nodes on the thread (a timeline
+// that reads in the overview) and highlighted source excerpts. One documentary world, no scene cuts.
 // The film is one large sheet of warm paper (cinematic-camera: one world larger than the viewport) on which real
 // photographs lie as whole colour prints. A red thread, the plan for Kang, runs from the Marvel Studios photo through each
 // print and snaps on "dropped". A dark line for Doom then rises beside it when Feige says Doom was underway before Majors
@@ -7,7 +9,7 @@
 // word timings in data.json). No cut-outs, no halftone, no stamps, no filters over faces.
 // Paper and grain come from vox-style-video (../collage); motion is Remotion interpolate and Easing only.
 import React from 'react';
-import {AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Easing, Img, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {loadFont as loadPlayfair} from '@remotion/google-fonts/PlayfairDisplay';
 import {loadFont as loadArchivo} from '@remotion/google-fonts/ArchivoNarrow';
 import {CollageFilters} from '../collage/filters';
@@ -41,22 +43,21 @@ const SOFT = 'rgba(14,15,18,.62)';
 // and the last Doom print sit to its right.
 type Box = {x: number; y: number; w: number; h: number};
 const B: Record<string, Box> = {
-  d23: {x: 90, y: 500, w: 900, h: 675},
-  kang1: {x: 50, y: 1560, w: 480, h: 720},
-  doom1: {x: 550, y: 1560, w: 480, h: 720},
+  mlogoC: {x: 90, y: 600, w: 900, h: 506},
+  kangV: {x: 50, y: 1560, w: 480, h: 546},
+  doomV: {x: 550, y: 1560, w: 480, h: 546},
   kdlogo: {x: 190, y: 2470, w: 700, h: 0},
-  kang2: {x: 300, y: 2830, w: 480, h: 720},
+  sdcc22: {x: 50, y: 2800, w: 980, h: 693},
   qlogo: {x: 140, y: 3790, w: 800, h: 0},
-  majQ: {x: 250, y: 4130, w: 580, h: 860},
-  court: {x: 50, y: 5200, w: 980, h: 600},
-  majR: {x: 60, y: 5760, w: 460, h: 690},
+  kangQ: {x: 50, y: 4130, w: 980, h: 495},
+  verdict: {x: 50, y: 5200, w: 980, h: 710},
   mslogo: {x: 250, y: 6720, w: 580, h: 0},
-  dslogo: {x: 640, y: 6990, w: 400, h: 0},
-  hallh: {x: 40, y: 7170, w: 1000, h: 450},
-  rdj: {x: 40, y: 7780, w: 480, h: 690},
-  doom2: {x: 560, y: 7780, w: 480, h: 690},
-  feige: {x: 1110, y: 7780, w: 480, h: 690},
-  doom3: {x: 1150, y: 5560, w: 540, h: 760},
+  dslogo: {x: 640, y: 7190, w: 400, h: 0},
+  hallC: {x: 40, y: 7370, w: 1000, h: 563},
+  rdjDoom: {x: 40, y: 8030, w: 1000, h: 562},
+  doomC: {x: 1110, y: 8030, w: 1000, h: 563},
+  feige: {x: 1110, y: 8700, w: 480, h: 690},
+  doomEnd: {x: 1150, y: 5560, w: 540, h: 760},
 };
 const logoH = (k: string) => B[k].w / ((PH[k] && PH[k]!.aspect) || 2.6);
 
@@ -64,24 +65,24 @@ const logoH = (k: string) => B[k].w / ((PH[k] && PH[k]!.aspect) || 2.6);
 // Each shot arrives at (fx, fy, z) on its word, then holds with a slow push until the next one sets off.
 type Shot = {at: number; fx: number; fy: number; z: number; travel: number};
 const SHOTS: Shot[] = [
-  {at: 0, fx: 540, fy: 830, z: 1.3, travel: 0},
-  {at: T(0, 'vi'), fx: 540, fy: 900, z: 1.12, travel: 0.45},
-  {at: T(0, 'dr'), fx: 790, fy: 1915, z: 1.55, travel: 0.6},
-  {at: T(0, 'kg'), fx: 540, fy: 1960, z: 1.0, travel: 0.4},
-  {at: T(1, 'kd'), fx: 540, fy: 3040, z: 1.0, travel: 0.6},
-  {at: T(1, 'jl'), fx: 540, fy: 3150, z: 1.05, travel: 0.5},
-  {at: T(2, 'q'), fx: 540, fy: 4380, z: 1.0, travel: 0.6},
-  {at: T(2, 'bx'), fx: 560, fy: 4480, z: 1.06, travel: 0.5},
+  {at: 0, fx: 540, fy: 853, z: 1.18, travel: 0},
+  {at: T(0, 'vi'), fx: 540, fy: 900, z: 1.08, travel: 0.45},
+  {at: T(0, 'dr'), fx: 790, fy: 1850, z: 1.6, travel: 0.6},
+  {at: T(0, 'kg'), fx: 540, fy: 1880, z: 1.0, travel: 0.4},
+  {at: T(1, 'kd'), fx: 540, fy: 3000, z: 1.0, travel: 0.6},
+  {at: T(1, 'jl'), fx: 560, fy: 3150, z: 1.05, travel: 0.5},
+  {at: T(2, 'q'), fx: 540, fy: 4300, z: 1.0, travel: 0.6},
+  {at: T(2, 'bx'), fx: 560, fy: 4520, z: 1.06, travel: 0.5},
   {at: T(3, 'dec'), fx: 540, fy: 5560, z: 1.0, travel: 0.6},
-  {at: T(3, 'jm'), fx: 540, fy: 6100, z: 1.0, travel: 0.45},
-  {at: T(4, 'mv'), fx: 540, fy: 6480, z: 1.1, travel: 0.4},
-  {at: T(5, 'jl'), fx: 540, fy: 7350, z: 1.0, travel: 0.6},
-  {at: T(5, 'rd'), fx: 290, fy: 8120, z: 1.4, travel: 0.5},
-  {at: T(5, 'dr'), fx: 560, fy: 8130, z: 1.0, travel: 0.35},
-  {at: T(6, 'kf'), fx: 1075, fy: 8230, z: 0.95, travel: 0.45},
-  {at: T(6, 'mj'), fx: 845, fy: 7150, z: 0.52, travel: 0.6},
+  {at: T(3, 'gu'), fx: 560, fy: 5900, z: 1.0, travel: 0.45},
+  {at: T(4, 'mv'), fx: 540, fy: 6560, z: 1.1, travel: 0.4},
+  {at: T(5, 'jl'), fx: 540, fy: 7600, z: 1.0, travel: 0.6},
+  {at: T(5, 'rd'), fx: 470, fy: 8200, z: 1.45, travel: 0.5},
+  {at: T(5, 'dr'), fx: 1610, fy: 8320, z: 1.0, travel: 0.45},
+  {at: T(6, 'kf'), fx: 1675, fy: 8980, z: 0.95, travel: 0.45},
+  {at: T(6, 'mj'), fx: 1120, fy: 7300, z: 0.47, travel: 0.6},
   {at: T(7, 'fi'), fx: 930, fy: 6800, z: 0.88, travel: 0.5},
-  {at: T(7, 'hs'), fx: 1100, fy: 8150, z: 0.85, travel: 0.45},
+  {at: T(7, 'hs'), fx: 1350, fy: 9000, z: 0.85, travel: 0.45},
   {at: T(7, 'dm'), fx: 1420, fy: 6040, z: 1.2, travel: 0.5},
 ];
 const camAt = (t: number) => {
@@ -129,6 +130,55 @@ const Logo: React.FC<{k: string; t: number; t0: number; fallback: string}> = ({k
   );
 };
 
+// Muted footage in a print frame: the first frame while it settles, the clip from its word, its last frame after.
+const Clip: React.FC<{k: string; t: number; t0: number; len: number; rot?: number}> = ({k, t, t0, len, rot = 0}) => {
+  if (!has(k)) return null;
+  const b = B[k];
+  const p = interpolate(t, [t0 - 0.14, t0 + 0.16], [0, 1], {...clamp, easing: out3});
+  if (p <= 0) return null;
+  const local = t - t0;
+  const still = local < 0 ? `nrp/${k}-first.jpg` : local >= len - 0.05 ? `nrp/${k}-last.jpg` : null;
+  return (
+    <div style={{position: 'absolute', left: b.x, top: b.y, width: b.w, height: b.h, padding: 12, boxSizing: 'border-box', background: '#FBF9F4', boxShadow: `0 ${10 + 10 * (1 - p)}px ${22 + 14 * (1 - p)}px rgba(40,32,20,${0.28 * p})`, transform: `translateY(${(1 - p) * -24}px) rotate(${rot}deg) scale(${1.03 - 0.03 * p})`, opacity: p}}>
+      <div style={{position: 'relative', width: '100%', height: '100%', overflow: 'hidden', background: '#111'}}>
+        {still ? (
+          <Img src={staticFile(still)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+        ) : (
+          <Sequence from={f(t0)} durationInFrames={Math.round(len * FPS)} layout="none">
+            <OffthreadVideo src={staticFile(`nrp/${k}.mp4`)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+          </Sequence>
+        )}
+      </div>
+    </div>
+  );
+};
+
+// A clipped line from a source, with the words the narration leans on highlighted as they are said.
+const Evidence: React.FC<{t: number; t0: number; x: number; y: number; w: number; src: string; parts: [string, number | null][]; size?: number}> = ({t, t0, x, y, w, src, parts, size = 38}) => {
+  const p = interpolate(t, [t0, t0 + 0.25], [0, 1], {...clamp, easing: out3});
+  if (p <= 0) return null;
+  return (
+    <div style={{position: 'absolute', left: x, top: y, width: w, padding: '18px 22px', background: '#FBF9F4', boxShadow: '0 6px 16px rgba(40,32,20,.18)', opacity: p, transform: `translateY(${(1 - p) * 8}px) rotate(-0.4deg)`}}>
+      <div style={{fontFamily: PF, fontWeight: 900, fontSize: size, lineHeight: 1.2, color: INK}}>
+        &ldquo;{parts.map(([txt, at], i) => (at === null ? <span key={i}>{txt}</span> : <Mark key={i} frame={f(t)} start={f(at)} dur={12} color="#E2C46A" cjk={false}>{txt}</Mark>))}&rdquo;
+      </div>
+      <div style={{fontFamily: AN, fontWeight: 700, fontSize: 24, letterSpacing: '0.04em', color: SOFT, marginTop: 10}}>{src}</div>
+    </div>
+  );
+};
+
+// A dated point on a line: the timeline the thread draws, readable on its own in the overview.
+const DateNode: React.FC<{t: number; t0: number; x: number; y: number; label: string; side?: 'left' | 'right'; color?: string}> = ({t, t0, x, y, label, side = 'left', color = RED}) => {
+  const p = interpolate(t, [t0, t0 + 0.25], [0, 1], {...clamp, easing: Easing.out(Easing.back(2))});
+  if (p <= 0) return null;
+  return (
+    <>
+      <div style={{position: 'absolute', left: x - 13, top: y - 13, width: 26, height: 26, borderRadius: 13, background: color, border: '5px solid #F1ECE1', transform: `scale(${p})`}} />
+      <div style={{position: 'absolute', top: y - 40, left: side === 'left' ? x - 222 : x + 22, width: 200, textAlign: side === 'left' ? 'right' : 'left', fontFamily: AN, fontWeight: 700, fontSize: 30, lineHeight: 1.05, letterSpacing: '0.04em', color, opacity: Math.min(1, p), whiteSpace: 'pre-line'}}>{label}</div>
+    </>
+  );
+};
+
 // A small museum-style caption.
 const Caption: React.FC<{t: number; t0: number; x: number; y: number; w: number; title: string; sub?: string; color?: string; size?: number; align?: 'left' | 'center' | 'right'}> = ({t, t0, x, y, w, title, sub, color = INK, size = 40, align = 'left'}) => {
   const p = interpolate(t, [t0, t0 + 0.25], [0, 1], {...clamp, easing: out3});
@@ -168,8 +218,8 @@ const Svg: React.FC<{children: React.ReactNode}> = ({children}) => (
 // then the break and Marvel Studios. It runs under the prints, as if pinned beneath them.
 const BRK: Pt = [415, 6610];
 const RedThread: React.FC<{t: number}> = ({t}) => {
-  const pre: Pt[] = [[540, 1175], [540, 1420], [290, 1560], [290, 2280], [100, 2420], [100, 3600], [100, 4500], [100, 5200], [290, 5760], [290, 6300], [520, 6420], BRK];
-  const ts = [T(0, 'vi') - 0.45, T(0, 'vi'), T(0, 'kg'), T(0, 'kg') + 0.01, T(1, 'kd') - 0.3, T(1, 'jl'), T(2, 'q') + 0.3, T(3, 'dec'), T(3, 'jm'), T(3, 'jm') + 0.01, T(3, 'jm') + 0.02, T(4, 'mv') - 0.3];
+  const pre: Pt[] = [[540, 1106], [540, 1420], [290, 1560], [290, 2106], [100, 2300], [100, 3600], [100, 4500], [100, 5200], [100, 5910], [100, 6450], BRK];
+  const ts = [T(0, 'vi') - 0.45, T(0, 'vi'), T(0, 'kg'), T(0, 'kg') + 0.01, T(1, 'kd') - 0.3, T(1, 'jl'), T(2, 'q') + 0.3, T(3, 'dec'), T(3, 'dec') + 0.01, T(3, 'gu'), T(4, 'mv') - 0.3];
   const post: Pt[] = [BRK, [540, 6720]];
   const line = grow(pre, ts, t);
   const tail = grow(post, [T(4, 'mv') - 0.3, T(4, 'mv')], t);
@@ -196,7 +246,7 @@ const DoomLine: React.FC<{t: number}> = ({t}) => {
   const t0 = T(6, 'mj');
   const g = interpolate(t, [t0, t0 + 0.75], [0, 1], {...clamp, easing: io});
   if (g <= 0) return null;
-  const yBottom = 7820;
+  const yBottom = 8030;
   const yTop = 5600;
   const yNow = yBottom - (yBottom - yTop) * g;
   const sp = interpolate(t, [T(7, 'sp'), T(7, 'sp') + 0.3], [0, 1], {...clamp, easing: out3});
@@ -210,10 +260,10 @@ const DoomLine: React.FC<{t: number}> = ({t}) => {
           <stop offset="1" stopColor={INK} stopOpacity={1} />
         </linearGradient>
       </defs>
-      <path d={`M1000,7800 L${LX},${yBottom} L${LX},${yNow}`} fill="none" stroke="url(#doomFade)" strokeWidth={10 + 8 * sp} strokeLinecap="round" />
+      <path d={`M1110,8070 L${LX},${yBottom} L${LX},${yNow}`} fill="none" stroke="url(#doomFade)" strokeWidth={10 + 8 * sp} strokeLinecap="round" />
       {sp > 0
         ? [0, 1, 2, 3].map((i) => {
-            const y = 7700 - (((i / 4 + flow) % 1) * 1000);
+            const y = 7900 - (((i / 4 + flow) % 1) * 1150);
             return <path key={i} d={`M${LX - 22},${y + 14} L${LX},${y - 8} L${LX + 22},${y + 14}`} fill="none" stroke={RED} strokeWidth={8} strokeLinecap="round" opacity={sp} />;
           })
         : null}
@@ -229,62 +279,71 @@ const World: React.FC<{t: number}> = ({t}) => {
   const acq = interpolate(t, [T(3, 'ha') + 0.1, T(3, 'ha') + 0.4], [0, 1], clamp);
   const back = interpolate(t, [T(6, 'mj'), T(6, 'mj') + 0.5], [1, 0.28], clamp);
   const july = interpolate(t, [T(5, 'jl') - 0.12, T(5, 'jl') + 0.2], [0, 1], {...clamp, easing: out3});
+  const dim = {position: 'absolute', left: 0, top: 0, width: 2400, height: 9600, opacity: back} as const;
+  const mx = SC[2].b.mx !== undefined ? T(2, 'mx') : T(2, 'bx');
   return (
     <>
       <RedThread t={t} />
-      <div style={{position: 'absolute', left: 0, top: 0, width: 2400, height: 9200, opacity: back}}>
-      {/* "Marvel's": a real photo of the Marvel Studios logo on stage */}
-      <Print k="d23" t={t} t0={-1} pos="50% 45%" />
-      <Caption t={t} t0={0.25} x={100} y={1190} w={880} title="Marvel Studios" sub="On stage at D23 Expo, 2011" size={34} />
-      <Caption t={t} t0={T(0, 'vi')} x={600} y={1300} w={440} title="Next villain?" size={46} color={RED} />
-      {/* "Doctor Doom", then "Kang" beside him; the thread goes to Kang */}
-      <Print k="doom1" t={t} t0={T(0, 'dr')} rot={1.2} pos="50% 18%" />
-      <Caption t={t} t0={T(0, 'dm')} x={560} y={2300} w={470} title="Doctor Doom" sub="Fan in costume, New York Comic Con 2018" size={40} />
-      <Print k="kang1" t={t} t0={T(0, 'kg')} rot={-1.2} pos="50% 18%" />
-      <Caption t={t} t0={T(0, 'kg')} x={60} y={2300} w={470} title="Kang the Conqueror" sub="Fan in costume, San Diego Comic-Con 2022" size={40} color={RED} />
-      <Caption t={t} t0={T(0, 'kg') + 0.3} x={150} y={1430} w={200} title="The plan" size={34} color={RED} align="right" />
-      {/* "The Kang Dynasty ... July 2022" */}
-      <Logo k="kdlogo" t={t} t0={T(1, 'kd')} fallback="THE KANG DYNASTY" />
-      <Print k="kang2" t={t} t0={T(1, 'kd') + 0.1} rot={0.7} pos="50% 15%" />
-      <Caption t={t} t0={T(1, 'jl')} x={160} y={3580} w={900} title="July 2022 · announced at San Diego Comic-Con" sub="Photo: a fan in Kang's film costume, Comic-Con 2023" size={38} color={RED} />
-      {/* "Quantumania ... box office" */}
-      <Logo k="qlogo" t={t} t0={T(2, 'q')} fallback="QUANTUMANIA" />
-      <Print k="majQ" t={t} t0={T(2, 'q') + 0.1} rot={-0.8} pos="50% 14%" />
-      <Caption t={t} t0={T(2, 'q') + 0.3} x={250} y={5000} w={580} title="Jonathan Majors played Kang" sub="At a Quantumania event, February 2023" size={34} align="center" />
-      <Caption t={t} t0={T(2, 'bx')} x={850} y={4380} w={220} title="Box-office disappointment" sub="Wikipedia" size={34} color={RED} />
-      {/* "December 2023, Majors ... guilty of assault and harassment" */}
-      <Print k="court" t={t} t0={T(3, 'dec') - 0.1} rot={0.5} pos="50% 40%" />
-      <Caption t={t} t0={T(3, 'dec')} x={560} y={5830} w={470} title="Dec 18, 2023" sub="Manhattan criminal court building (file photo)" size={50} color={RED} />
+      <div style={dim}>
+        {/* "Marvel's": the Marvel Studios logo as it plays in the Avengers: Doomsday trailer */}
+        <Clip k="mlogoC" t={t} t0={0} len={4} />
+        <Caption t={t} t0={0.25} x={100} y={1122} w={880} title="Marvel Studios" sub="Logo from the Avengers: Doomsday trailer" size={34} />
+        <Caption t={t} t0={T(0, 'vi')} x={600} y={1250} w={440} title="Next villain?" size={46} color={RED} />
+        {/* "Doctor Doom", then "Kang" beside him: the two villains side by side, the thread goes to Kang */}
+        <Print k="doomV" t={t} t0={T(0, 'dr')} rot={1.2} pos="50% 30%" />
+        <Caption t={t} t0={T(0, 'dm')} x={560} y={2120} w={470} title="Doctor Doom" sub="Avengers: Doomsday · Marvel Studios" size={40} />
+        <Print k="kangV" t={t} t0={T(0, 'kg')} rot={-1.2} pos="50% 30%" />
+        <Caption t={t} t0={T(0, 'kg')} x={60} y={2120} w={470} title="Kang the Conqueror" sub="Jonathan Majors · Marvel Studios" size={40} color={RED} />
+        <Caption t={t} t0={T(0, 'kg') + 0.3} x={150} y={1430} w={200} title="The plan" size={34} color={RED} align="right" />
+        <Caption t={t} t0={T(0, 'kg') + 0.3} x={820} y={1440} w={220} title="Not the plan" size={30} color={SOFT} />
       </div>
-      <Print k="majR" t={t} t0={T(3, 'jm')} rot={-1.5} pos="50% 20%" />
-      <div style={{position: 'absolute', left: 0, top: 0, width: 2400, height: 9200, opacity: back}}>
-      <Caption t={t} t0={T(3, 'jm')} x={70} y={6470} w={400} title="Jonathan Majors" sub="2026 photo" size={40} />
-      <div style={{position: 'absolute', left: 570, top: 5990, width: 470}}>
-        <div style={{opacity: verdict, fontFamily: AN, fontWeight: 700, fontSize: 44, color: INK, lineHeight: 1.1}}>GUILTY</div>
-        <div style={{opacity: verdict, fontFamily: AN, fontWeight: 700, fontSize: 31, color: 'rgba(14,15,18,.8)', lineHeight: 1.2}}>Reckless assault, third degree; harassment (a violation)</div>
-        <div style={{opacity: acq, fontFamily: AN, fontWeight: 700, fontSize: 36, color: SOFT, lineHeight: 1.1, marginTop: 14}}>ACQUITTED</div>
-        <div style={{opacity: acq, fontFamily: AN, fontWeight: 700, fontSize: 28, color: SOFT, lineHeight: 1.2}}>Another assault charge; aggravated harassment</div>
+      {/* the timeline: dated points on the thread */}
+      <DateNode t={t} t0={T(1, 'jl')} x={100} y={2440} label={'JUL\n2022'} side="right" />
+      <DateNode t={t} t0={T(2, 'q')} x={100} y={3760} label={'FEB\n2023'} side="right" />
+      <DateNode t={t} t0={T(3, 'dec')} x={100} y={5180} label={'DEC 18\n2023'} side="right" />
+      <div style={dim}>
+        {/* "The Kang Dynasty was announced in July 2022" */}
+        <Logo k="kdlogo" t={t} t0={T(1, 'kd')} fallback="THE KANG DYNASTY" />
+        <Print k="sdcc22" t={t} t0={T(1, 'kd') + 0.1} rot={0.5} pos="50% 30%" />
+        <Caption t={t} t0={T(1, 'jl')} x={160} y={3510} w={880} title="July 2022 · announced at San Diego Comic-Con" sub="Majors (second from right) with the Quantumania team there · Disney press photo" size={36} color={RED} />
+        {/* "Quantumania got mixed reviews and disappointed at the box office" */}
+        <Logo k="qlogo" t={t} t0={T(2, 'q')} fallback="QUANTUMANIA" />
+        <Print k="kangQ" t={t} t0={T(2, 'q') + 0.1} rot={-0.6} pos="50% 30%" />
+        <Caption t={t} t0={T(2, 'q') + 0.3} x={160} y={4640} w={880} title="Majors as Kang in Quantumania" sub="February 2023 · Marvel Studios still" size={34} />
+        <Evidence t={t} t0={mx - 0.2} x={160} y={4760} w={860} src="WIKIPEDIA · ANT-MAN AND THE WASP: QUANTUMANIA" parts={[['The film received ', null], ['mixed reviews', mx], [' from critics and was a ', null], ['box-office disappointment', T(2, 'bx')]]} size={36} />
+        {/* "In December 2023, Majors was found guilty of assault and harassment" */}
+        <Print k="verdict" t={t} t0={T(3, 'dec') - 0.1} rot={0.4} pos="50% 30%" />
+        <Caption t={t} t0={T(3, 'jm')} x={160} y={5925} w={420} title="Jonathan Majors" sub="Entering court, Dec 18, 2023 · AP photo" size={40} />
+        <Caption t={t} t0={T(3, 'dec')} x={600} y={5925} w={430} title="Dec 18, 2023" sub="Manhattan criminal court" size={44} color={RED} />
+        <div style={{position: 'absolute', left: 160, top: 6060, width: 420, opacity: verdict}}>
+          <div style={{fontFamily: AN, fontWeight: 700, fontSize: 44, color: INK, lineHeight: 1.1}}>GUILTY</div>
+          <div style={{fontFamily: AN, fontWeight: 700, fontSize: 30, color: 'rgba(14,15,18,.8)', lineHeight: 1.2}}>Reckless assault, third degree; harassment (a violation)</div>
+        </div>
+        <div style={{position: 'absolute', left: 600, top: 6060, width: 430, opacity: acq}}>
+          <div style={{fontFamily: AN, fontWeight: 700, fontSize: 44, color: SOFT, lineHeight: 1.1}}>ACQUITTED</div>
+          <div style={{fontFamily: AN, fontWeight: 700, fontSize: 30, color: SOFT, lineHeight: 1.2}}>Another assault charge; aggravated harassment</div>
+        </div>
       </div>
       {/* "Marvel dropped him that same day": the thread snaps */}
-      </div>
       <Logo k="mslogo" t={t} t0={T(4, 'mv')} fallback="MARVEL STUDIOS" />
-      <Caption t={t} t0={T(4, 'sd')} x={250} y={6866} w={580} title="The same day" sub="Marvel Studios parts ways with Majors" size={38} color={RED} align="center" />
-      <div style={{position: 'absolute', left: 0, top: 0, width: 2400, height: 9200, opacity: back}}>
-      {/* "July 2024, Downey was revealed as Doom" */}
-      <div style={{position: 'absolute', left: 50, top: 6985, fontFamily: PF, fontWeight: 900, fontSize: 112, lineHeight: 1, color: INK, opacity: july, transform: `translateY(${(1 - july) * -10}px)`}}>July 2024</div>
-      <Logo k="dslogo" t={t} t0={T(5, 'jl') + 0.3} fallback="AVENGERS: DOOMSDAY" />
-      <Print k="hallh" t={t} t0={T(5, 'jl') - 0.05} rot={-0.4} pos="50% 50%" />
-      <Caption t={t} t0={T(5, 'jl') + 0.1} x={50} y={7630} w={980} title="Hall H, San Diego Comic-Con, July 2024" sub="Photo of the hall that week, not of the Marvel panel" size={30} />
-      <Print k="rdj" t={t} t0={T(5, 'rd')} rot={-1} pos="50% 20%" />
-      <Caption t={t} t0={T(5, 'rd')} x={50} y={8480} w={470} title="Robert Downey Jr." sub="File photo, Comic-Con 2014" size={40} />
+      <Caption t={t} t0={T(4, 'sd')} x={250} y={6866} w={580} title="The same day" size={38} color={RED} align="center" />
+      <div style={dim}>
+        <Evidence t={t} t0={T(4, 'dp')} x={160} y={6935} w={860} src="WIKIPEDIA · JONATHAN MAJORS" parts={[['Marvel Studios announced that they would be ', null], ['parting ways with Majors', T(4, 'sd')]]} size={34} />
+        {/* "In July 2024, Downey was revealed as Doom" */}
+        <div style={{position: 'absolute', left: 50, top: 7185, fontFamily: PF, fontWeight: 900, fontSize: 112, lineHeight: 1, color: INK, opacity: july, transform: `translateY(${(1 - july) * -10}px)`}}>July 2024</div>
+        <Logo k="dslogo" t={t} t0={T(5, 'jl') + 0.3} fallback="AVENGERS: DOOMSDAY" />
+        <Clip k="hallC" t={t} t0={T(5, 'jl') - 0.05} len={6} rot={-0.4} />
+        <Caption t={t} t0={T(5, 'jl') + 0.1} x={50} y={7945} w={980} title="Hall H, San Diego Comic-Con, July 2024" sub="ABC7 Los Angeles report" size={30} />
+        <Print k="rdjDoom" t={t} t0={T(5, 'rd')} rot={-0.6} pos="50% 30%" />
+        <Caption t={t} t0={T(5, 'rd')} x={50} y={8605} w={980} title="Robert Downey Jr. unmasks as Doctor Doom" sub="Hall H, July 2024 · Disney press photo" size={36} />
       </div>
-      <Print k="doom2" t={t} t0={T(5, 'dr')} rot={1} pos="50% 16%" />
-      <Caption t={t} t0={T(5, 'dr')} x={570} y={8480} w={470} title="Doctor Doom" sub="Fan in costume, not Downey" size={40} color={RED} />
+      <Clip k="doomC" t={t} t0={T(5, 'dr')} len={6} rot={0.8} />
+      <Caption t={t} t0={T(5, 'dr')} x={1120} y={8605} w={980} title="Doctor Doom" sub="Avengers: Doomsday trailer · Marvel Studios" size={40} color={RED} />
       {/* "But Feige says Doom was well underway" */}
       <Print k="feige" t={t} t0={T(6, 'kf')} rot={-0.8} pos="50% 22%" />
-      <Caption t={t} t0={T(6, 'kf')} x={1120} y={8480} w={480} title="Kevin Feige" sub="Marvel Studios president · 2014 photo" size={40} />
-      <div style={{position: 'absolute', left: 560, top: 8640, width: 1040, opacity: quote, transform: `translateY(${(1 - quote) * 10}px)`}}>
-        <div style={{fontFamily: PF, fontWeight: 900, fontSize: 56, lineHeight: 1.14, color: INK}}>
+      <Caption t={t} t0={T(6, 'kf')} x={1120} y={9400} w={480} title="Kevin Feige" sub="Marvel Studios president · Comic-Con 2024 photo" size={38} />
+      <div style={{position: 'absolute', left: 1650, top: 8720, width: 560, opacity: quote, transform: `translateY(${(1 - quote) * 10}px)`}}>
+        <div style={{fontFamily: PF, fontWeight: 900, fontSize: 58, lineHeight: 1.14, color: INK}}>
           &ldquo;The Doom of it all was{' '}
           <Mark frame={f(t)} start={f(T(6, 'wu'))} dur={12} color="#E2C46A" cjk={false}>
             well underway
@@ -293,14 +352,16 @@ const World: React.FC<{t: number}> = ({t}) => {
         </div>
         <div style={{fontFamily: AN, fontWeight: 700, fontSize: 28, letterSpacing: '0.04em', color: SOFT, marginTop: 14}}>FEIGE TO VARIETY · NOV 18, 2026</div>
       </div>
-      {/* "before Majors was fired": the overview, and Doom's line passing the break */}
+      {/* "before Majors was fired": the overview, Doom's line passing the break */}
       <DoomLine t={t} />
+      <DateNode t={t} t0={T(6, 'mj')} x={LX} y={8030} label={'JUL 2024\nREVEAL'} side="left" color={INK} />
+      <DateNode t={t} t0={T(6, 'mj') + 0.2} x={BRK[0]} y={BRK[1] + 20} label={'DEC 18\n2023'} side="left" />
       <Caption t={t} t0={T(6, 'mj') + 0.1} x={1150} y={5330} w={700} title="Doom: already underway" sub="Start date not given" size={60} />
       <Caption t={t} t0={T(6, 'fi')} x={560} y={6555} w={420} title="Majors fired" size={50} color={RED} />
       <Caption t={t} t0={T(7, 'sp')} x={1125} y={6960} w={320} title="Accelerated" sub="“certainly accelerated some things”" size={56} color={RED} />
       {/* "Doom came first" */}
-      <Print k="doom3" t={t} t0={T(7, 'dm')} rot={1.5} pos="50% 18%" />
-      <Caption t={t} t0={T(7, 'cf')} x={1150} y={6330} w={540} title="Doom came first" sub="Fan in costume, New York Comic Con 2022" size={50} align="center" />
+      <Print k="doomEnd" t={t} t0={T(7, 'dm')} rot={1.5} pos="50% 25%" />
+      <Caption t={t} t0={T(7, 'cf')} x={1150} y={6330} w={540} title="Doom came first" sub="Avengers: Doomsday trailer still" size={50} align="center" />
     </>
   );
 };

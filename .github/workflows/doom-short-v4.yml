@@ -67,6 +67,13 @@ jobs:
         id: chrome
         with:
           chrome-version: stable
+      - name: Scout copies (fallback for official stills and clips)
+        if: steps.m.outputs.mode != 'scout' && steps.m.outputs.mode != 'voices'
+        run: |
+          git fetch -q --depth 1 origin claude/doom-short-v2-renders
+          mkdir -p /tmp/scout
+          git archive FETCH_HEAD v4/scout/50793786252-5aa77cc/articles v4/scout/50795295907-dc460f8/footage | tar -x -C /tmp/scout
+          mv /tmp/scout/v4/scout/50793786252-5aa77cc/articles /tmp/scout/articles; mv /tmp/scout/v4/scout/50795295907-dc460f8/footage /tmp/scout/footage; ls /tmp/scout
       - name: Render
         if: steps.m.outputs.mode != 'scout' && steps.m.outputs.mode != 'voices'
         env:

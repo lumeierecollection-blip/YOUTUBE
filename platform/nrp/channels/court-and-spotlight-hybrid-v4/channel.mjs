@@ -19,28 +19,31 @@ const UA = { "User-Agent": "NewReferenceProduction/1.0 (https://github.com/lumei
 const PAL = JSON.parse(readFileSync(join(HERE, "../../../../config/nrp-palettes.json"), "utf8"))["court-and-spotlight-hybrid"];
 const PYBIN = process.env.PYTHON || "python3";
 
-// v3: every picture is a Wikimedia Commons file, found by a wider search than v2 (Openverse and Commons full text with
-// several wordings per subject; see the scout output). Licence, author and hash are read from the API at run time.
-// The first candidate whose licence is accepted is used; an optional slot is skipped, never substituted.
-// Photos are shown whole, in colour, as prints on one paper world: no cut-outs, no halftone, no filters over faces.
-// Kang and Doom are photographed fans in costume (labelled as such): no licensed film still of either exists on Commons.
+// v4: the user chose official studio stills and footage (copyrighted; used as commentary, credited on screen) over
+// openly licensed pictures, and no cosplay at all. Logos and the Feige photo stay Commons files (PHOTOS); everything
+// else is a Marvel/Disney still, a Disney press photo, a credited news-agency photo or a short muted clip from a news
+// report (MEDIA). Each MEDIA entry records the page it was found on, who the image is credited to, and what it shows;
+// the scout output (v4/scout/... on the renders branch) is the fallback copy if a source no longer serves the file.
 const PHOTOS = {
-  d23: { t: ["File:D23 Expo 2011 - Marvel panel - Marvel Studios (6080862191).jpg", "File:D23 Expo 2011 - Marvel panel - Marvel Studios (6080862191) (cropped).jpg"], subject: "Marvel Studios logo on the screen at a Marvel panel, D23 Expo 2011", note: "D23 EXPO 2011" },
-  kang1: { t: ["File:Kang Cosplayer at the 2022 Comic-Con International - 02.jpg", "File:Kang Cosplayer at the 2023 Comic-Con International.jpg"], subject: "Kang the Conqueror cosplayer, San Diego Comic-Con 2022 (a fan in costume)", note: "COSPLAY" },
-  doom1: { t: ["File:NYCC 2018 Cosplay of Doctor Doom.jpg", "File:New York Comic Con 2012 - Doctor Doom cosplay.jpg"], subject: "Doctor Doom cosplayer, New York Comic Con 2018 (a fan in costume)", note: "COSPLAY" },
   kdlogo: { kind: "logo", t: ["File:Avengers The Kang Dynasty Logo.svg"], subject: "Avengers: The Kang Dynasty logo (Commons copy)", note: "LOGO", optional: true },
-  kang2: { t: ["File:Kang Cosplayer at the 2023 Comic-Con International.jpg", "File:Kang Cosplayer at the 2024 Comic-Con International.jpg"], subject: "Kang cosplayer in the film-era costume, San Diego Comic-Con 2023 (a fan in costume)", note: "COSPLAY" },
   qlogo: { kind: "logo", t: ["File:Ant Man And The Wasp Quantumania Logo.svg"], subject: "Ant-Man and the Wasp: Quantumania logo", note: "LOGO", optional: true },
-  majQ: { t: ["File:Jonathan Majors (52664029642).png", "File:Jonathan Majors (52665026913).jpg"], subject: "Jonathan Majors at a Quantumania event, February 2023", note: "QUANTUMANIA EVENT" },
-  court: { t: ["File:100 Centre Street 007.jpg", "File:100 Centre Street 015.jpg"], subject: "100 Centre Street, Manhattan's criminal court building (file photo; not claimed to show the trial)", note: "FILE PHOTO", optional: true },
-  majR: { t: ["File:JonathanMajors-byPhilipRomano.jpg"], subject: "Jonathan Majors (2026 portrait, not from the trial)", note: "FILE PHOTO" },
   mslogo: { kind: "logo", t: ["File:Marvel Studios 2025.svg", "File:Marvel Studios 2016 logo.svg"], subject: "Marvel Studios logo", note: "LOGO" },
-  hallh: { t: ["File:Hall H (54305394703).jpg"], subject: "Hall H at San Diego Comic-Con 2024 (photo from 25 July 2024, not the Marvel panel)", note: "COMIC-CON 2024", optional: true },
   dslogo: { kind: "logo", t: ["File:Avengers Doomsday logo.png", "File:Avengers- Doomsday Logoart.webp"], subject: "Avengers: Doomsday logo", note: "LOGO", optional: true },
-  rdj: { t: ["File:Robert Downey, Jr. SDCC 2014 (cropped).jpg", "File:Robert Downey Jr. 2014 Comic-Con.jpg"], subject: "Robert Downey Jr. at San Diego Comic-Con 2014 (file photo, not the 2024 announcement)", note: "FILE PHOTO" },
-  doom2: { t: ["File:New York Comic Con 2012 - Doctor Doom cosplay.jpg", "File:NYCC 2018 Cosplay of Doctor Doom.jpg"], subject: "Doctor Doom cosplayer, New York Comic Con 2012 (a fan in costume, not Downey)", note: "COSPLAY" },
-  feige: { t: ["File:Kevin Feige - Guardians of the Galaxy premiere - July 2014 (cropped).jpg", "File:Kevin Feige SDCC 2013 1.jpg"], subject: "Kevin Feige (2014 file photo, not from the 2026 interview)", note: "FILE PHOTO" },
-  doom3: { t: ["File:New York Comic Con 2022 - Doctor Doom cosplay.jpg", "File:WonderCon 2019 - Doctor Doom cosplay.jpg"], subject: "Doctor Doom cosplayer, New York Comic Con 2022 (a fan in costume)", note: "COSPLAY" },
+  feige: { t: ["File:Kevin Feige by Gage Skidmore.jpg", "File:Kevin Feige (48462887397) (cropped).jpg"], subject: "Kevin Feige speaking at San Diego Comic-Con 2024 (Gage Skidmore)", note: "COMIC-CON 2024" },
+};
+const VAR = "https://images-r2-1.thebrag.com/var/uploads/2026/11/MCDAVDO-WD017-MCDANMA-WD029-1000.jpg";
+const VARPG = "https://au.variety.com/2026/film/news/doctor-doom-avengers-kang-dynasty-jonathan-majors-fired-42701/";
+const MEDIA = {
+  doomV: { url: VAR, page: VARPG, fallback: "articles/variety-feige-2026-00.jpg", width: 1000, crop: "495:563:0:0", credit: "MARVEL STUDIOS VIA VARIETY", rights: "©Walt Disney Co. / Courtesy Everett Collection (Variety's credit)", subject: "Doctor Doom's mask, Avengers: Doomsday (Marvel Studios image)" },
+  kangV: { url: VAR, page: VARPG, fallback: "articles/variety-feige-2026-00.jpg", width: 1000, crop: "495:563:505:0", credit: "MARVEL STUDIOS VIA VARIETY", rights: "©Walt Disney Co. / Courtesy Everett Collection (Variety's credit)", subject: "Jonathan Majors as Kang (Marvel Studios image)" },
+  sdcc22: { url: "https://thewaltdisneycompany.com/app/uploads/2022/07/1920_AR1_8596_2022072370954827.jpg", page: "https://thewaltdisneycompany.com/news/marvel-studios-debuts-trailers-for-black-panther-wakanda-forever-and-she-hulk-attorney-at-law-alongside-major-announcements-at-san-diego-comic-con-2022/", fallback: "articles/disney-pr-2022-01.jpg", credit: "THE WALT DISNEY COMPANY", rights: "Disney press photo (Comic-Con 2022 press release)", subject: "Peyton Reed, Paul Rudd, Kathryn Newton, Jonathan Majors and Evangeline Lilly at San Diego Comic-Con, July 2022" },
+  kangQ: { url: "https://comicbookmovie.com/cdn-cgi/image/fit=cover,width=920,quality=85/images/articles/banners/ant-man-the-wasp-quantumania-image-gives-us-a-new-look-at-jonathan-majors-as-kang-ab197936.jpg", page: "https://comicbookmovie.com/ant-man/ant-man_3_quantumania/ant-man-the-wasp-quantumania-image-gives-us-a-new-look-at-jonathan-majors-as-kang-a197936", fallback: "articles/cbm-kang-look-01.jpg", credit: "MARVEL STUDIOS VIA COMICBOOKMOVIE", rights: "Marvel Studios still, as published by ComicBookMovie.com", subject: "Jonathan Majors as Kang in Ant-Man and the Wasp: Quantumania (Marvel Studios still)" },
+  verdict: { url: "https://media.npr.org/assets/img/2023/12/18/ap23352654457699_custom-57f80f3d10cda762888687144c2b3c225f17d2d5.jpg?s=1100&c=50&f=jpeg", page: "https://www.npr.org/2023/12/18/1220040473/jonathan-majors-verdict-guilty", fallback: "articles/npr-verdict-01.jpg", credit: "SETH WENIG / AP VIA NPR", rights: "AP photo (Seth Wenig), as published by NPR", subject: "Jonathan Majors enters a courtroom at the Manhattan criminal courts on Dec. 18, 2023 (NPR caption)" },
+  rdjDoom: { url: "https://lumiere-a.akamaihd.net/v1/images/doctor_doom_announcement_r_6b7d801e.jpeg?region=0,172,2880,1620", page: "https://press.disney.co.uk/news/marvel-studios-hall-h-comic-con-panel-features-exclusive-footage-surprise-appearances-and-major-news", fallback: "articles/disneyuk-hallh-2024-01.jpg", width: 1600, credit: "DISNEY PRESS", rights: "Disney press photo (Marvel Studios Hall H release)", subject: "Robert Downey Jr. unmasks as Doctor Doom in Hall H, San Diego Comic-Con, July 2024 (Disney caption: Robert Downey Jr at Comic Con Hall H)" },
+  doomEnd: { url: "https://thewaltdisneycompany.com/app/uploads/2026/09/Avengers_TrailerPull-2048x859.jpg", page: "https://thewaltdisneycompany.com/news/marvel-studios-announces-robert-downey-jr-and-the-russo-brothers-to-return-for-avengers-doomsday/", fallback: "articles/disney-pr-2024-06.jpg", width: 2048, crop: "610:859:755:0", credit: "MARVEL STUDIOS / DISNEY", rights: "Avengers: Doomsday trailer still from Disney's press page", subject: "Doctor Doom in the Avengers: Doomsday trailer (Disney trailer still)" },
+  mlogoC: { clip: true, url: "https://cmp-abcotv.media.dssott.com/opp/hls/abcotv/cmp/shortform/ccg/2026/07/20/vert-072026-otrc-avengersdoomsday-trailer-vid/playlist.m3u8", page: "https://abc7.com/post/avengers-doomsday-official-trailer-offers-sneak-peek-robert-downey-jrs-take-doctor-doom/19544753/", fallback: "footage/abc7-doomsday-trailer-1.mp4", ss: 26.0, t: 4.0, credit: "MARVEL STUDIOS TRAILER VIA ABC7", rights: "Avengers: Doomsday trailer footage inside an ABC7 report; muted", subject: "Marvel Studios logo from the Avengers: Doomsday trailer" },
+  doomC: { clip: true, url: "https://cmp-abcotv.media.dssott.com/opp/hls/abcotv/cmp/shortform/ccg/2026/07/20/vert-072026-otrc-avengersdoomsday-trailer-vid/playlist.m3u8", page: "https://abc7.com/post/avengers-doomsday-official-trailer-offers-sneak-peek-robert-downey-jrs-take-doctor-doom/19544753/", fallback: "footage/abc7-doomsday-trailer-1.mp4", ss: 18.5, t: 6.0, credit: "MARVEL STUDIOS TRAILER VIA ABC7", rights: "Avengers: Doomsday trailer footage inside an ABC7 report; muted", subject: "Doctor Doom close-up from the Avengers: Doomsday trailer" },
+  hallC: { clip: true, url: "https://cmp-abcotv.media.dssott.com/opp/hls/abcotv/shortform/kabc/2024/07/28/072824-otrc-avengerspanel-vid/playlist.m3u8", page: "https://abc7.com/15111140", fallback: "footage/abc7-rdj-1.mp4", ss: 24.0, t: 6.0, credit: "ABC7 LOS ANGELES", rights: "ABC7 news report footage of the Hall H panel; muted", subject: "The Russo brothers on the Hall H stage with performers dressed as Doombots, San Diego Comic-Con, July 2024 (ABC7 report)" },
 };
 const CUTS = []; // v3 shows every person as a whole photograph; no cut-outs are made
 const LIC_OK = /^(CC BY(-SA)? [0-9.]+|CC0|Public domain)/i;
@@ -108,10 +111,41 @@ async function fetchPhotos(dir, sh, log) {
   return manifest;
 }
 
+// Official stills, press photos and clips (v4). Fetched from the recorded source; the scout copy is used if that fails.
+async function fetchMedia(dir, sh, log) {
+  const SCOUT = process.env.NRP_SCOUT_DIR || "/tmp/scout";
+  const out = [];
+  for (const [key, m] of Object.entries(MEDIA)) {
+    let from = m.url, used = "source";
+    if (m.clip) {
+      const dst = join(dir, key + ".mp4");
+      const args = (src, ss) => ["-y", "-v", "error", "-ss", String(ss), "-t", String(m.t), "-i", src, "-vf", "scale=-2:720,fps=30", "-an", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", dst];
+      let r = spawnSync("ffmpeg", args(m.url, m.ss), { encoding: "utf8", timeout: 240000 });
+      if (r.status !== 0 || !existsSync(dst) || statSync(dst).size < 20000) { from = join(SCOUT, m.fallback); used = "scout copy"; r = spawnSync("ffmpeg", args(from, m.ss), { encoding: "utf8" }); }
+      if (r.status !== 0) throw new Error(`clip ${key} could not be fetched from source or scout copy: ` + String(r.stderr).slice(-300));
+      sh("ffmpeg", ["-y", "-v", "error", "-i", dst, "-frames:v", "1", "-q:v", "2", join(dir, key + "-first.jpg")]);
+      sh("ffmpeg", ["-y", "-v", "error", "-sseof", "-0.1", "-i", dst, "-frames:v", "1", "-q:v", "2", join(dir, key + "-last.jpg")]);
+      const [w, h] = sh("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", dst]).stdout.trim().split(",").map(Number);
+      out.push({ key, kind: "clip", subject: m.subject, source: m.page, file_url: m.url, fetched_from: used, segment: `${m.ss}s + ${m.t}s, muted`, credit_line: m.credit, rights: m.rights, photographer: m.credit, licence: "commentary use", aspect: +(w / h).toFixed(4), used_file_sha256: createHash("sha256").update(readFileSync(dst)).digest("hex") });
+      log("clip", key, used, `${m.ss}+${m.t}s`);
+      continue;
+    }
+    const raw = join(dir, key + ".raw");
+    try { writeFileSync(raw, await getBuf(m.url)); } catch (e) { from = join(SCOUT, m.fallback); used = "scout copy"; cpSync(from, raw); }
+    const dst = join(dir, key + ".jpg");
+    const vf = [`scale=${m.width || "iw"}:-2`, m.crop ? `crop=${m.crop}` : null, "scale='min(1400,iw)':-2"].filter(Boolean).join(",");
+    sh("ffmpeg", ["-y", "-v", "error", "-i", raw, "-vf", vf, "-q:v", "2", dst]); rmSync(raw, { force: true });
+    const [w, h] = sh("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", dst]).stdout.trim().split(",").map(Number);
+    out.push({ key, kind: "photo", subject: m.subject, source: m.page, file_url: m.url, fetched_from: used, crop: m.crop || null, credit_line: m.credit, rights: m.rights, photographer: m.credit, licence: "commentary use", used_size: `${w}x${h}`, aspect: +(w / h).toFixed(4), used_file_sha256: createHash("sha256").update(readFileSync(dst)).digest("hex") });
+    log("still", key, used, `${w}x${h}`);
+  }
+  return out;
+}
+
 const hfRun = (proj, env, win) => (args, timeout) => spawnSync("npx", ["--yes", `hyperframes@${HF_VERSION}`, ...args], { cwd: proj, env, encoding: "utf8", shell: win, maxBuffer: 1 << 28, timeout });
 
 // Pictures that are on screen during each sentence (for the credit line and the reuse check).
-const SCENE_PICS = [["d23", "doom1", "kang1"], ["kdlogo", "kang2"], ["qlogo", "majQ"], ["court", "majR"], ["majR", "mslogo"], ["hallh", "dslogo", "rdj", "doom2"], ["feige", "doom2"], ["feige", "doom3"]];
+const SCENE_PICS = [["mlogoC", "doomV", "kangV"], ["kdlogo", "sdcc22"], ["qlogo", "kangQ"], ["verdict"], ["verdict", "mslogo"], ["hallC", "rdjDoom", "dslogo", "doomC"], ["feige", "doomC"], ["feige", "doomEnd"]];
 
 export default {
   engines: [VOX, MG, FOLEY, RSKILLS],
@@ -139,6 +173,7 @@ export default {
     // 2. photographs
     const pub = join(vox, "public/nrp"); mkdirSync(pub, { recursive: true });
     const manifest = await fetchPhotos(pub, sh, log);
+    manifest.push(...(await fetchMedia(pub, sh, log)));
     const M = Object.fromEntries(manifest.map((m) => [m.key, m]));
     writeFileSync(join(rep, "photo-manifest.json"), JSON.stringify(manifest, null, 2));
     writeFileSync(join(OUT, "photo-manifest.json"), JSON.stringify(manifest, null, 2));
@@ -199,7 +234,7 @@ export default {
     if (missed.length) log("WARNING beat words not found:", missed.join(", "));
 
     const short = (a) => clean(a).replace(/\s+from\s.*$/i, "").replace(/^Photo by\s+/i, "").slice(0, 22).toUpperCase();
-    const credit = (i) => SCENE_PICS[i].filter((k) => M[k]).map((k) => (M[k].kind === "logo" ? `LOGO: COMMONS (${M[k].licence.toUpperCase()})` : `${short(M[k].photographer)} (${M[k].licence.toUpperCase()})${/COSPLAY/.test(PHOTOS[k].note) ? " · COSPLAY" : ""}`)).join("  ·  ");
+    const credit = (i) => [...new Set(SCENE_PICS[i].filter((k) => M[k]).map((k) => (M[k].credit_line ? M[k].credit_line : M[k].kind === "logo" ? `LOGO: COMMONS (${M[k].licence.toUpperCase()})` : `${short(M[k].photographer)} (${M[k].licence.toUpperCase()})`)))].join("  ·  ");
     const scenes = sc.map((s, i) => ({ id: s.scene, start: +Ts[i].toFixed(3), end: +Te[i].toFixed(3), b: B[i], credit: credit(i), pics: SCENE_PICS[i].filter((k) => M[k]), said: said[i] }));
     const data = { pal: PAL, scenes, photos: PH, words: timing.words, fps: 30, duration: D };
 
@@ -212,16 +247,16 @@ export default {
     const ev = [];
     const E = (kind, i, off, extra2) => ev.push({ kind, t: +Math.max(0.02, Ts[i] + off).toFixed(3), ...extra2 });
     // v3: few, quiet cues, each on a real physical action; no whooshes on camera moves, no stamps, no music
-    E("paper", 0, B[0].dr - 0.08, { label: "Doom print laid on the board", visual: "Doom photo settles onto the paper", why: "a print touching paper", level: 0.55 });
-    E("paper", 0, B[0].kg - 0.08, { label: "Kang print laid beside it", visual: "Kang photo settles onto the paper", why: "a print touching paper", level: 0.55 });
-    E("paper", 1, B[1].kd - 0.08, { label: "Comic-Con 2022 print", visual: "Kang Dynasty photo settles", why: "a print touching paper", level: 0.45 });
-    E("paper", 2, B[2].q - 0.08, { label: "Quantumania print", visual: "Majors Quantumania photo settles", why: "a print touching paper", level: 0.45 });
-    E("paper", 3, B[3].jm - 0.08, { label: "Majors print over the courthouse", visual: "Majors photo settles", why: "a print touching paper", level: 0.5 });
+    E("paper", 0, B[0].dr - 0.08, { label: "Doom still laid on the board", visual: "Doom still settles onto the paper", why: "a print touching paper", level: 0.55 });
+    E("paper", 0, B[0].kg - 0.08, { label: "Kang still laid beside it", visual: "Kang still settles onto the paper", why: "a print touching paper", level: 0.55 });
+    E("paper", 1, B[1].kd - 0.08, { label: "Comic-Con 2022 press photo", visual: "Disney Comic-Con 2022 photo settles", why: "a print touching paper", level: 0.45 });
+    E("paper", 2, B[2].q - 0.08, { label: "Quantumania still", visual: "Majors-as-Kang still settles", why: "a print touching paper", level: 0.45 });
+    E("paper", 3, B[3].jm - 0.08, { label: "court photo", visual: "AP photo of Majors entering court settles", why: "a print touching paper", level: 0.5 });
     E("snap", 4, B[4].dp, { label: "red thread snaps", visual: "the thread from Majors to the Marvel Studios mark breaks on 'dropped'", why: "the one physical break in the story", level: 0.8 });
-    E("paper", 5, B[5].rd - 0.08, { label: "Downey print", visual: "Downey photo settles", why: "a print touching paper", level: 0.5 });
-    E("paper", 5, B[5].dr - 0.08, { label: "Doom print", visual: "Doom photo settles beside Downey", why: "a print touching paper", level: 0.5 });
+    E("paper", 5, B[5].rd - 0.08, { label: "Hall H reveal photo", visual: "Disney photo of Downey unmasking settles", why: "a print touching paper", level: 0.5 });
+    E("paper", 5, B[5].dr - 0.08, { label: "Doom trailer clip", visual: "Doom trailer clip lands below", why: "a print touching paper", level: 0.5 });
     E("ink", 6, B[6].mj, { label: "Doom line drawn back past the break", visual: "a line draws upward past the snapped thread", why: "follows the line as it is drawn", dur: 0.7 });
-    E("paper", 7, B[7].dm - 0.08, { label: "last Doom print", visual: "Doom photo settles above the break", why: "a print touching paper", level: 0.45 });
+    E("paper", 7, B[7].dm - 0.08, { label: "last Doom still", visual: "Doom trailer still settles above the break", why: "a print touching paper", level: 0.45 });
 
     // 6. Remotion project inside the vox-style-video clone (real components from src/collage)
     const nrpDir = join(vox, "src/nrp"); mkdirSync(nrpDir, { recursive: true });
@@ -249,7 +284,7 @@ export default {
     const shortSrc = readFileSync(join(HERE, "remotion/Short.tsx"), "utf8");
     const imports = [...shortSrc.matchAll(/import \{([^}]+)\} from '\.\.\/collage\/(\w+)'/g)].map((m) => ({ module: `src/collage/${m[2]}.tsx`, components: m[1].split(",").map((s) => s.trim()) }));
     const bgBlur = /blur\(|bg-|bgbw-/.test(shortSrc);
-    const usedTitles = Object.keys(M).filter((k) => M[k].kind !== "logo").map((k) => M[k].title);
+    const usedTitles = Object.keys(M).filter((k) => M[k].kind !== "logo").map((k) => M[k].title || `${M[k].file_url}|${M[k].crop || ""}|${M[k].segment || ""}`);
     const consecutive = usedTitles.length !== new Set(usedTitles).size; // true only if one photo file fills two slots
     
     const grammar = {
