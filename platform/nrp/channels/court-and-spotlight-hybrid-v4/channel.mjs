@@ -116,6 +116,7 @@ const SCENE_PICS = [["d23", "doom1", "kang1"], ["kdlogo", "kang2"], ["qlogo", "m
 export default {
   engines: [VOX, MG, FOLEY, RSKILLS],
   music: false, // v3: no background music at all (run-channel writes a silent music stem)
+  tts: { script: join(HERE, "narrate.py"), voice: "default" }, // v4: directed Kokoro narrator (narration.json: voice am_fenrir, chunk speeds, pauses, name phonemes)
   mood: "editorial",
   palette: "court-and-spotlight-photo",
 

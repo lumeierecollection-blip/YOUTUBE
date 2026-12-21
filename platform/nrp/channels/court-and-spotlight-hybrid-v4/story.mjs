@@ -50,7 +50,8 @@ export const CLAIMS = [
     "The film received mixed reviews from critics and was a box-office disappointment", "February 17, 2023"),
 ];
 
-export const MAX_NARRATION_SECONDS = 28.6;
+export const MAX_NARRATION_SECONDS = 34; // v4: directed delivery with real pauses runs longer; a Short may run past 30 s
+export const MAX_VIDEO_SECONDS = 36;
 const S = (scene, text, claims = [], extra = {}) => ({ scene, text, claims, ...extra });
 // One sentence per scene (the runner matches sentences to scenes by count). Numbers are written the way they are spoken.
 // The hook follows the user's own example wording. The last two lines keep Feige's two points apart and attributed:

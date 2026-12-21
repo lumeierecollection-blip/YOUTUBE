@@ -76,14 +76,18 @@ let chosen = null;
 for (let v = 0; v < story.VARIANTS.length; v++) {
   const sents = story.VARIANTS[v], d = join(OUT, "audio", `variant-${v}`); mkdirSync(d, { recursive: true });
   writeFileSync(join(d, "script.txt"), sents.map((s) => s.text).join(" ") + "\n");
-  sh(PY, [join(REPO, "platform/production/tts_kokoro.py"), "--voice", "bm_george", "--speed", "1.0", "--file", join(d, "script.txt"), "--mp3", join(d, "voice.mp3"), "--srt", join(d, "voice.srt"), "--words", join(d, "words.json")], { env, cwd: REPO });
+  if (cfg.tts) {
+    // a channel may bring its own narrator (same outputs as tts_kokoro.py, plus the scene of each sentence)
+    writeFileSync(join(d, "sentences.json"), JSON.stringify(sents.map((s) => ({ scene: s.scene, text: s.text }))));
+    sh(PY, [cfg.tts.script, "--voice", cfg.tts.voice || "default", ...(cfg.tts.args || []), "--file", join(d, "script.txt"), "--sentences", join(d, "sentences.json"), "--mp3", join(d, "voice.mp3"), "--srt", join(d, "voice.srt"), "--words", join(d, "words.json")], { env, cwd: REPO });
+  } else sh(PY, [join(REPO, "platform/production/tts_kokoro.py"), "--voice", "bm_george", "--speed", "1.0", "--file", join(d, "script.txt"), "--mp3", join(d, "voice.mp3"), "--srt", join(d, "voice.srt"), "--words", join(d, "words.json")], { env, cwd: REPO });
   const words = JSON.parse(readFileSync(join(d, "words.json"), "utf8")), len = dur(join(d, "voice.mp3"));
   log(`variant ${v}: narration ${len.toFixed(2)} s, ${words.sentences.length} sentences (script has ${sents.length})`);
   if (words.sentences.length !== sents.length) { log("sentence count mismatch, trying next variant"); continue; }
   if (len <= story.MAX_NARRATION_SECONDS) { chosen = { v, d, sents, words, len }; break; }
 }
 if (!chosen) throw new Error("no script variant fits the narration limit, nothing rendered");
-const D = Math.min(30, +(chosen.len + 1.2).toFixed(2));
+const D = Math.min(story.MAX_VIDEO_SECONDS || 30, +(chosen.len + 1.2).toFixed(2));
 const timing = { duration: D, sentences: chosen.sents.map((s, i) => ({ scene: s.scene, text: s.text, start: i === 0 ? 0 : +chosen.words.sentences[i].start.toFixed(3), end: +chosen.words.sentences[i].end.toFixed(3) })), words: chosen.words.words.map((w) => ({ text: w.text, start: w.start, end: w.end })) };
 J(join(OUT, "reports/timing.json"), timing);
 cpSync(join(chosen.d, "voice.mp3"), join(OUT, "audio/voice.mp3")); cpSync(join(chosen.d, "voice.srt"), join(OUT, "audio/voice.srt"));
