@@ -1,0 +1,137 @@
+{
+ "slug": "gotye-doechii-anxiety",
+ "checks": {
+  "picture_identical_to_render": true,
+  "resolution": "1080x1920",
+  "duration_s": 28.8,
+  "narration_s": 28.2,
+  "loudness_lufs": -16.17,
+  "true_peak_dbtp": -3.48,
+  "music_below_voice_db": 24.6,
+  "black_stretches": [],
+  "final_transcript": "When Dochi won a Grammy for anxiety, she thanked Gautier for clearing the sample. Now, Gautier says he was never paid a single dollar, and he is suing for at least $10 million. The complaint says talks started two days before release. His side asked for an 80% share. Hers offered $50. The song came out with no final deal. Top Dog says Capital was responsible for paying. Capital says it wants an amicable resolution. No court has ruled yet.",
+  "words_not_in_script": [
+   "dochi",
+   "gautier",
+   "gautier",
+   "dog",
+   "capital",
+   "capital"
+  ],
+  "other_voice_or_extra_words": true,
+  "music": {
+   "slot": "MUSIC_PIANO_1",
+   "title": "Ghost",
+   "creator": "madelyn munsell",
+   "licence": "CC BY 3.0",
+   "page": "https://www.jamendo.com/track/1174818",
+   "openverse_id": "f901142d-d93d-49b8-ba88-31a3af735642",
+   "licence_checked_at_openverse": true
+  },
+  "passed": false
+ },
+ "music_candidates": [
+  {
+   "slot": "MUSIC_PIANO_1",
+   "title": "Ghost",
+   "creator": "madelyn munsell",
+   "library_licence": "by 3.0",
+   "openverse_licence": "by 3.0",
+   "page": "https://www.jamendo.com/track/1174818"
+  }
+ ],
+ "seo": {
+  "title": "Doechii Thanked Gotye. Now He's Suing for $10 Million",
+  "summary": "Doechii thanked Gotye for clearing the sample in Anxiety when she won a Grammy. Gotye's December 2026 lawsuit says he was never paid and asks for at least $10 million. Every negotiating figure here is the complaint's account; no court has ruled.",
+  "hashtags": [
+   "#Shorts",
+   "#Doechii",
+   "#Gotye",
+   "#Anxiety",
+   "#MusicLaw"
+  ],
+  "tags": [
+   "Doechii",
+   "Gotye",
+   "Anxiety",
+   "Somebody That I Used to Know",
+   "sample lawsuit",
+   "Capitol Records",
+   "Top Dawg Entertainment",
+   "copyright",
+   "music law",
+   "Court and Spotlight"
+  ],
+  "sources": [
+   "TheWrap, Dec 11 2026: https://www.thewrap.com/creative-content/music/gotye-sues-doechii-somebody-that-i-used-to-know-sample-in-anxiety/",
+   "Law Commentary, Dec 16 2026: https://www.lawcommentary.com/articles/doechii-capitol-records-gotye-anxiety-lawsuit-response"
+  ],
+  "thumb": {
+   "img": "gotye",
+   "fy": 0.2,
+   "img2": "doechii",
+   "l1": "$0",
+   "l2": "FOR THE SAMPLE?",
+   "tag": "GOTYE v. DOECHII",
+   "font": "space-grotesk/files/space-grotesk-latin-700-normal.woff2",
+   "tagfont": "ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2",
+   "ink": [
+    21,
+    21,
+    21
+   ],
+   "accent": [
+    215,
+    55,
+    42
+   ],
+   "band": [
+    239,
+    232,
+    218
+   ],
+   "style": "ledger"
+  }
+ },
+ "assets": {
+  "doechii": {
+   "subject": "Doechii performing at the Grammy Museum, December 2024",
+   "credit": "DOECHII, GRAMMY MUSEUM, DEC 2024 \u00b7 THE CWE (CC BY 3.0)",
+   "rights": null,
+   "page": null,
+   "file": "File:Doechii performs at the Grammy Museum (Dec 2024; 3) (cropped).png",
+   "file_page": "https://commons.wikimedia.org/wiki/File:Doechii_performs_at_the_Grammy_Museum_(Dec_2024;_3)_(cropped).png",
+   "licence": "CC BY 3.0",
+   "artist": "the CwE",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/63/Doechii_performs_at_the_Grammy_Museum_%28Dec_2024%3B_3%29_%28cropped%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "sha256": "7531d29c7371d7a0def42e9fbb335513acbf64cbe1353fc4cad1defa926b3d45",
+   "saved": "doechii.jpg"
+  },
+  "gotye": {
+   "subject": "Gotye (Wouter De Backer) holding an award, 2012",
+   "credit": "GOTYE \u00b7 EVA RINALDI (CC BY-SA 2.0)",
+   "rights": null,
+   "page": null,
+   "file": "File:Gotye (7752085946).jpg",
+   "file_page": "https://commons.wikimedia.org/wiki/File:Gotye_(7752085946).jpg",
+   "licence": "CC BY-SA 2.0",
+   "artist": "Eva Rinaldi",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Gotye_%287752085946%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "sha256": "a98c314098e03888930cbf538c3a23601034434bc74ea251f83d8a2976049d0b",
+   "saved": "gotye.jpg"
+  },
+  "capitolrec": {
+   "subject": "The Capitol Records Tower in Hollywood",
+   "credit": "CAPITOL RECORDS TOWER, HOLLYWOOD \u00b7 ALEXIS DOINE (CC0)",
+   "rights": null,
+   "page": null,
+   "file": "File:Capitol Records Tower (Hollywood) in 2026.jpg",
+   "file_page": "https://commons.wikimedia.org/wiki/File:Capitol_Records_Tower_(Hollywood)_in_2026.jpg",
+   "licence": "CC0",
+   "artist": "Alexis Doine",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Capitol_Records_Tower_%28Hollywood%29_in_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "sha256": "9972d55fc529838d699e9225593a6d42db9077db1a0d04b5cc595bbf048fc30e",
+   "saved": "capitolrec.jpg"
+  }
+ }
+}
