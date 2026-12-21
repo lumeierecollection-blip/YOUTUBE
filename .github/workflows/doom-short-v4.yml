@@ -63,19 +63,19 @@ jobs:
           node -e "import('./platform/nrp/channels/court-and-spotlight-hybrid-v4/story.mjs').then(m=>require('fs').writeFileSync('/tmp/variants.json',JSON.stringify(m.VARIANTS)))"
           python3 platform/nrp/channels/court-and-spotlight-hybrid-v4/voicecheck.py "$RUNNER_TEMP/out" /tmp/variants.json 2>&1 | tee "$RUNNER_TEMP/out/run.log"
       - uses: browser-actions/setup-chrome@v1
-        if: steps.m.outputs.mode != 'scout' && steps.m.outputs.mode != 'voices'
+        if: steps.m.outputs.mode == 'prep' || steps.m.outputs.mode == 'render'
         id: chrome
         with:
           chrome-version: stable
       - name: Scout copies (fallback for official stills and clips)
-        if: steps.m.outputs.mode != 'scout' && steps.m.outputs.mode != 'voices'
+        if: steps.m.outputs.mode == 'prep' || steps.m.outputs.mode == 'render'
         run: |
           git fetch -q --depth 1 origin claude/doom-short-v2-renders
           mkdir -p /tmp/scout
           git archive FETCH_HEAD v4/scout/50793786252-5aa77cc/articles v4/scout/50795295907-dc460f8/footage | tar -x -C /tmp/scout
           mv /tmp/scout/v4/scout/50793786252-5aa77cc/articles /tmp/scout/articles; mv /tmp/scout/v4/scout/50795295907-dc460f8/footage /tmp/scout/footage; ls /tmp/scout
       - name: Render
-        if: steps.m.outputs.mode != 'scout' && steps.m.outputs.mode != 'voices'
+        if: steps.m.outputs.mode == 'prep' || steps.m.outputs.mode == 'render'
         env:
           CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
           KOKORO_MODEL: /tmp/kk/kokoro-v1.0.onnx
@@ -87,6 +87,26 @@ jobs:
           set -o pipefail
           mkdir -p "$RUNNER_TEMP/out"
           node platform/nrp/run-channel.mjs court-and-spotlight-hybrid-v4 --out "$RUNNER_TEMP/out" 2>&1 | tee "$RUNNER_TEMP/out/run.log"
+      - name: Finish the approved render (music bed, audio check, thumbnail); the picture is copied unchanged
+        if: steps.m.outputs.mode == 'finish'
+        run: |
+          set -o pipefail
+          git fetch -q --depth 1 origin claude/doom-short-v2-renders
+          mkdir -p /tmp/rd "$RUNNER_TEMP/out"
+          git archive FETCH_HEAD v4/render/50797254207-b03885b | tar -x -C /tmp/rd
+          R=/tmp/rd/v4/render/50797254207-b03885b
+          python3 platform/nrp/channels/court-and-spotlight-hybrid-v4/finish.py "$R" "$RUNNER_TEMP/out" 2>&1 | tee "$RUNNER_TEMP/out/run.log"
+          python3 platform/nrp/channels/court-and-spotlight-hybrid-v4/thumb.py "$R/reports/assets" "$RUNNER_TEMP/out/thumbnail.jpg"
+          sha256sum "$RUNNER_TEMP/out/episode.mp4" | tee "$RUNNER_TEMP/out/episode.sha256"
+      - uses: actions/upload-artifact@v4
+        if: steps.m.outputs.mode == 'finish'
+        with:
+          name: preview-court-and-spotlight-doom-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/out/episode.mp4
+            ${{ runner.temp }}/out/thumbnail.jpg
+            ${{ runner.temp }}/out/finish-report.json
+          retention-days: 30
       - name: Audio checks (other voices, speech in the SFX stem, music stem silent)
         if: steps.m.outputs.mode == 'render'
         run: python3 platform/nrp/channels/court-and-spotlight-hybrid-v4/speechcheck.py "$RUNNER_TEMP/out" 2>&1 | tee -a "$RUNNER_TEMP/out/run.log"; exit ${PIPESTATUS[0]}
