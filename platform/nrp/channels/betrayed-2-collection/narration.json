@@ -1,0 +1,105 @@
+{
+ "note": "Delivery for this Short's narrator (same format as Doom Short v4's narration.json). Chunk texts joined with spaces must equal the sentence text, or the sentence is spoken whole at speed 1.0.",
+ "voice": "am_fenrir",
+ "lang": "en-us",
+ "lead_in": 0.12,
+ "lexicon": {
+  "Doom": "dˈuːm",
+  "Downey": "dˈaʊni",
+  "Kang": "kˈæŋ",
+  "Rama-Tut's": "rˈɑːmə tˈuːts",
+  "Latvia": "lˈætviə",
+  "Odin": "ˈoʊdɪn",
+  "Odin's": "ˈoʊdɪnz",
+  "Madvillain": "mˈædvɪlən",
+  "ACDC": "ˌeɪsiːdˈiːsiː",
+  "Wong": "wˈɔŋ",
+  "Kimmel": "kˈɪməl"
+ },
+ "scenes": {
+  "hook": [
+   [
+    "Tom Holland isn't in Avengers: Doomsday,",
+    1,
+    0.22
+   ],
+   [
+    "but his Spider-Man is.",
+    0.95,
+    0.5
+   ],
+   [
+    "but his Spider-Man is.",
+    0.95,
+    0.5
+   ]
+  ],
+  "castle": [
+   [
+    "He's in Doom's castle, trapped with other heroes Doom has collected.",
+    1.03,
+    0.4
+   ]
+  ],
+  "frozen": [
+   [
+    "Frozen in green magic, and masked, so Holland isn't even credited.",
+    1.03,
+    0.4
+   ],
+   [
+    "Frozen in green magic, and masked, so Holland isn't credited.",
+    1.03,
+    0.4
+   ]
+  ],
+  "wall": [
+   [
+    "Around him are Wanda, Captain Marvel, Doctor Strange, Wong, Deadpool and Wolverine.",
+    1.03,
+    0.4
+   ],
+   [
+    "Around him are Wanda, Captain Marvel, Doctor Strange, Deadpool and Wolverine.",
+    1.03,
+    0.4
+   ]
+  ],
+  "alive": [
+   [
+    "Looper says Deadpool and Wolverine made it out alive, but it's unclear how safe they are.",
+    1.03,
+    0.4
+   ],
+   [
+    "Looper says it's unclear how safe they are.",
+    1.03,
+    0.4
+   ]
+  ],
+  "why": [
+   [
+    "Why Doom took Spider-Man, the film never says.",
+    1.03,
+    0.4
+   ]
+  ],
+  "close": [
+   [
+    "So they're all in the movie,",
+    1,
+    0.2
+   ],
+   [
+    "as preserved, mind-wiped trophies.",
+    0.94,
+    0.5
+   ],
+   [
+    "as preserved, mind-wiped trophies.",
+    0.94,
+    0.5
+   ]
+  ]
+ }
+}

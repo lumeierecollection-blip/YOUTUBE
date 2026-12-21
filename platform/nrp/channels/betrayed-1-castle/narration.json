@@ -1,0 +1,105 @@
+{
+ "note": "Delivery for this Short's narrator (same format as Doom Short v4's narration.json). Chunk texts joined with spaces must equal the sentence text, or the sentence is spoken whole at speed 1.0.",
+ "voice": "am_fenrir",
+ "lang": "en-us",
+ "lead_in": 0.12,
+ "lexicon": {
+  "Doom": "dˈuːm",
+  "Downey": "dˈaʊni",
+  "Kang": "kˈæŋ",
+  "Rama-Tut's": "rˈɑːmə tˈuːts",
+  "Latvia": "lˈætviə",
+  "Odin": "ˈoʊdɪn",
+  "Odin's": "ˈoʊdɪnz",
+  "Madvillain": "mˈædvɪlən",
+  "ACDC": "ˌeɪsiːdˈiːsiː",
+  "Wong": "wˈɔŋ",
+  "Kimmel": "kˈɪməl"
+ },
+ "scenes": {
+  "hook": [
+   [
+    "Doctor Doom's castle hides three things",
+    1,
+    0.18
+   ],
+   [
+    "most people walked right past.",
+    0.97,
+    0.5
+   ],
+   [
+    "most people missed.",
+    0.97,
+    0.5
+   ]
+  ],
+  "enter": [
+   [
+    "As the heroes walk in, the camera pans over Doom's artifacts.",
+    1.03,
+    0.4
+   ]
+  ],
+  "globe": [
+   [
+    "First, a globe that seems to show the planet Doom builds at the end.",
+    1.03,
+    0.4
+   ],
+   [
+    "First, a globe that seems to show the planet Doom builds.",
+    1.03,
+    0.4
+   ]
+  ],
+  "staff": [
+   [
+    "Second, Rama-Tut's staff, which belongs to a Kang variant.",
+    1.03,
+    0.4
+   ]
+  ],
+  "helmet": [
+   [
+    "Third,",
+    1,
+    0.25
+   ],
+   [
+    "a burned miniature of Kang's helmet.",
+    0.92,
+    0.45
+   ],
+   [
+    "a burned miniature of Kang's helmet.",
+    0.92,
+    0.45
+   ]
+  ],
+  "kang": [
+   [
+    "Kang was supposed to be the MCU's big bad.",
+    1.03,
+    0.4
+   ]
+  ],
+  "touch": [
+   [
+    "And Doom touches",
+    1,
+    0.12
+   ],
+   [
+    "that helmet as he says not every person deserves to live.",
+    0.94,
+    0.5
+   ],
+   [
+    "it as he says not every person deserves to live.",
+    0.94,
+    0.5
+   ]
+  ]
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "note": "Delivery for this Short's narrator (same format as Doom Short v4's narration.json). Chunk texts joined with spaces must equal the sentence text, or the sentence is spoken whole at speed 1.0.",
+ "voice": "am_fenrir",
+ "lang": "en-us",
+ "lead_in": 0.12,
+ "lexicon": {
+  "Doom": "dˈuːm",
+  "Downey": "dˈaʊni",
+  "Kang": "kˈæŋ",
+  "Rama-Tut's": "rˈɑːmə tˈuːts",
+  "Latvia": "lˈætviə",
+  "Odin": "ˈoʊdɪn",
+  "Odin's": "ˈoʊdɪnz",
+  "Madvillain": "mˈædvɪlən",
+  "ACDC": "ˌeɪsiːdˈiːsiː",
+  "Wong": "wˈɔŋ",
+  "Kimmel": "kˈɪməl"
+ },
+ "scenes": {
+  "hook": [
+   [
+    "Thor had Doctor Doom beaten,",
+    0.98,
+    0.25
+   ],
+   [
+    "so why did he stop?",
+    0.95,
+    0.55
+   ]
+  ],
+  "power": [
+   [
+    "With all of Odin's power, he could have killed him.",
+    1.03,
+    0.4
+   ]
+  ],
+  "mask": [
+   [
+    "Then he pulled off Doom's mask.",
+    1.03,
+    0.4
+   ]
+  ],
+  "face": [
+   [
+    "Under it was",
+    0.98,
+    0.18
+   ],
+   [
+    "Tony Stark's face.",
+    0.88,
+    0.55
+   ]
+  ],
+  "blast": [
+   [
+    "Thor hesitated,",
+    0.92,
+    0.3
+   ],
+   [
+    "and Doom blasted him through the chest.",
+    1,
+    0.45
+   ]
+  ],
+  "blood": [
+   [
+    "It's the only death in the film with visible blood.",
+    1.03,
+    0.4
+   ]
+  ],
+  "love": [
+   [
+    "And Thor had promised his daughter, Love, he'd come home.",
+    1.03,
+    0.4
+   ]
+  ]
+ }
+}

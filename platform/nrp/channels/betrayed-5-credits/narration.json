@@ -1,0 +1,110 @@
+{
+ "note": "Delivery for this Short's narrator (same format as Doom Short v4's narration.json). Chunk texts joined with spaces must equal the sentence text, or the sentence is spoken whole at speed 1.0.",
+ "voice": "am_fenrir",
+ "lang": "en-us",
+ "lead_in": 0.12,
+ "lexicon": {
+  "Doom": "dˈuːm",
+  "Downey": "dˈaʊni",
+  "Kang": "kˈæŋ",
+  "Rama-Tut's": "rˈɑːmə tˈuːts",
+  "Latvia": "lˈætviə",
+  "Odin": "ˈoʊdɪn",
+  "Odin's": "ˈoʊdɪnz",
+  "Madvillain": "mˈædvɪlən",
+  "ACDC": "ˌeɪsiːdˈiːsiː",
+  "Wong": "wˈɔŋ",
+  "Kimmel": "kˈɪməl"
+ },
+ "scenes": {
+  "hook": [
+   [
+    "If you left Avengers: Doomsday",
+    1.03,
+    0.1
+   ],
+   [
+    "when the credits started, you missed three things.",
+    1,
+    0.45
+   ],
+   [
+    "at the credits, you missed three things.",
+    1,
+    0.45
+   ]
+  ],
+  "acdc": [
+   [
+    "First, Back in Black by ACDC plays over the opening credits.",
+    1.03,
+    0.4
+   ],
+   [
+    "First, ACDC's Back in Black plays over the opening credits.",
+    1.03,
+    0.4
+   ]
+  ],
+  "doom": [
+   [
+    "Then it switches to All Caps, by Madvillain, the duo with MF DOOM.",
+    1.03,
+    0.4
+   ],
+   [
+    "Then it switches to All Caps, by MF DOOM's duo Madvillain.",
+    1.03,
+    0.4
+   ]
+  ],
+  "persona": [
+   [
+    "The rapper based his whole stage persona on Doctor Doom.",
+    1.03,
+    0.4
+   ],
+   [
+    "The rapper built his stage persona on Doctor Doom.",
+    1.03,
+    0.4
+   ]
+  ],
+  "stewart": [
+   [
+    "Midway through, the film salutes Patrick Stewart: our Professor, our Captain.",
+    1.03,
+    0.4
+   ],
+   [
+    "Mid-credits, the film salutes Patrick Stewart: our Professor, our Captain.",
+    1.03,
+    0.4
+   ]
+  ],
+  "hulk": [
+   [
+    "And at the very end,",
+    1.02,
+    0.15
+   ],
+   [
+    "a red Hulk rides a red dinosaur across a green field.",
+    0.96,
+    0.45
+   ],
+   [
+    "At the very end, a red Hulk rides a red dinosaur across a green field.",
+    1.03,
+    0.4
+   ]
+  ],
+  "battle": [
+   [
+    "Den of Geek links it to Battleworld, the planet Doom rules in Secret Wars.",
+    1.03,
+    0.4
+   ]
+  ]
+ }
+}

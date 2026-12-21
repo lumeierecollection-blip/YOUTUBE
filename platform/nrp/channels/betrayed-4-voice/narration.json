@@ -1,0 +1,105 @@
+{
+ "note": "Delivery for this Short's narrator (same format as Doom Short v4's narration.json). Chunk texts joined with spaces must equal the sentence text, or the sentence is spoken whole at speed 1.0.",
+ "voice": "am_fenrir",
+ "lang": "en-us",
+ "lead_in": 0.12,
+ "lexicon": {
+  "Doom": "dˈuːm",
+  "Downey": "dˈaʊni",
+  "Kang": "kˈæŋ",
+  "Rama-Tut's": "rˈɑːmə tˈuːts",
+  "Latvia": "lˈætviə",
+  "Odin": "ˈoʊdɪn",
+  "Odin's": "ˈoʊdɪnz",
+  "Madvillain": "mˈædvɪlən",
+  "ACDC": "ˌeɪsiːdˈiːsiː",
+  "Wong": "wˈɔŋ",
+  "Kimmel": "kˈɪməl"
+ },
+ "scenes": {
+  "hook": [
+   [
+    "Doctor Doom's accent came from",
+    1,
+    0.12
+   ],
+   [
+    "a man working at Robert Downey Junior's hotel.",
+    0.98,
+    0.5
+   ],
+   [
+    "a worker at Robert Downey Junior's hotel.",
+    0.98,
+    0.5
+   ]
+  ],
+  "empire": [
+   [
+    "Downey told Empire that part of him didn't want to go Eastern European.",
+    1.03,
+    0.4
+   ],
+   [
+    "Downey told Empire part of him didn't want to go Eastern European.",
+    1.03,
+    0.4
+   ]
+  ],
+  "note": [
+   [
+    "He wrote Doom's manifesto speech himself, and started finding the voice in a voice note.",
+    1.03,
+    0.4
+   ],
+   [
+    "He started finding the voice in a voice note of Doom's manifesto.",
+    1.03,
+    0.4
+   ]
+  ],
+  "hotel": [
+   [
+    "Then, about halfway through the shoot in England, he heard a hotel worker from Latvia.",
+    1.03,
+    0.4
+   ],
+   [
+    "Then, halfway through the shoot in England, he heard a hotel worker from Latvia.",
+    1.03,
+    0.4
+   ]
+  ],
+  "copped": [
+   [
+    "On Kimmel, Downey said he completely copped the man's dialect.",
+    1.03,
+    0.4
+   ]
+  ],
+  "rerecord": [
+   [
+    "Then he re-recorded everything he'd shot before.",
+    1.03,
+    0.4
+   ]
+  ],
+  "credit": [
+   [
+    "The worker gets no credit,",
+    1.02,
+    0.22
+   ],
+   [
+    "but, Downey says, he gets bragging rights.",
+    0.98,
+    0.5
+   ],
+   [
+    "but, Downey says, he gets bragging rights.",
+    0.98,
+    0.5
+   ]
+  ]
+ }
+}
