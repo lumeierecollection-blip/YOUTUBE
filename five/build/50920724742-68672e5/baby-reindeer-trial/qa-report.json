@@ -1,0 +1,113 @@
+{
+ "slug": "baby-reindeer-trial",
+ "checks": {
+  "picture_identical_to_render": true,
+  "resolution": "1080x1920",
+  "duration_s": 32.8,
+  "narration_s": 32.24,
+  "loudness_lufs": -16.07,
+  "true_peak_dbtp": -3.57,
+  "music_below_voice_db": 24.0,
+  "black_stretches": [],
+  "final_transcript": "Baby Reindeer opens with five words. This is a true story. Fiona Harvey says she is the real woman behind Martha, and she is suing Netflix for at least $170 million. The show portrays Martha as a convicted stalker. Harvey was never convicted. The judge wrote, there is a major difference between stalking and being convicted of stalking in a court of law. Netflix says the show is substantially true. In December, the judge kept her defamation claim alive. A jury is set to hear it in May.",
+  "words_not_in_script": [],
+  "other_voice_or_extra_words": false,
+  "music": {
+   "slot": "MUSIC_SUSPENSE_STEM",
+   "title": "Suspense and Tension-stem-10-30sec",
+   "creator": "3minutetunes",
+   "licence": "CC BY 3.0",
+   "page": "https://www.jamendo.com/track/1172858",
+   "openverse_id": "cd3d51e0-7e5a-4f72-ad17-aa1b3f52dd29",
+   "licence_checked_at_openverse": true
+  },
+  "passed": true
+ },
+ "music_candidates": [
+  {
+   "slot": "MUSIC_SUSPENSE_STEM",
+   "title": "Suspense and Tension-stem-10-30sec",
+   "creator": "3minutetunes",
+   "library_licence": "by 3.0",
+   "openverse_licence": "by 3.0",
+   "page": "https://www.jamendo.com/track/1172858"
+  }
+ ],
+ "seo": {
+  "title": "Baby Reindeer Said 'This Is a True Story.' A Jury Will Decide",
+  "summary": "Baby Reindeer opens with 'This is a true story.' Fiona Harvey, who says she is the real Martha, is suing Netflix for at least $170 million; Netflix says the show is substantially true. In December 2026 the judge kept her defamation claim, and a jury trial is set for May 18, 2027.",
+  "hashtags": [
+   "#Shorts",
+   "#BabyReindeer",
+   "#Netflix",
+   "#Defamation",
+   "#TrueStory"
+  ],
+  "tags": [
+   "Baby Reindeer",
+   "Netflix",
+   "Fiona Harvey",
+   "defamation",
+   "true story",
+   "Martha",
+   "jury trial",
+   "court case",
+   "Court and Spotlight",
+   "Netflix lawsuit"
+  ],
+  "sources": [
+   "Law Commentary, Dec 16 2026: https://www.lawcommentary.com/articles/netflix-baby-reindeer-170-million-lawsuit-ruling",
+   "The Irish Times, Sept 30 2024: https://www.irishtimes.com/culture/tv-radio/2024/09/30/baby-reindeer-was-wrongly-billed-by-netflix-as-a-true-story-judge-finds",
+   "Yahoo News UK, Nov 14 2026: https://uk.news.yahoo.com/baby-reindeer-netflix-lawsuit-heads-145506449.html"
+  ],
+  "thumb": {
+   "img": "still",
+   "fy": 0.4,
+   "l1": "\"A TRUE STORY\"?",
+   "l2": "A JURY DECIDES",
+   "tag": "MAY 18, 2027",
+   "font": "courier-prime/files/courier-prime-latin-700-normal.woff2",
+   "tagfont": "inter/files/inter-latin-800-normal.woff2",
+   "ink": [
+    22,
+    22,
+    22
+   ],
+   "accent": [
+    193,
+    18,
+    31
+   ],
+   "band": [
+    246,
+    243,
+    236
+   ],
+   "style": "paper"
+  }
+ },
+ "assets": {
+  "netflix": {
+   "subject": "Netflix logo",
+   "credit": "",
+   "rights": null,
+   "page": null,
+   "file": "File:Netflix 2015 logo.svg",
+   "file_page": "https://commons.wikimedia.org/wiki/File:Netflix_2015_logo.svg",
+   "licence": "Public domain",
+   "artist": "TM/\u00aeNetflix Inc.",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Netflix_2015_logo.svg/960px-Netflix_2015_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "sha256": "8611206053bb5c5aa6d07e131d4a50add68a85f057ac99450e273dbde0f1f526",
+   "saved": "netflix.png"
+  },
+  "still": {
+   "subject": "A bar scene from Baby Reindeer (Netflix still)",
+   "credit": "BABY REINDEER \u00b7 NETFLIX, VIA THE IRISH TIMES",
+   "rights": "Netflix still as published by The Irish Times (photo credit: Netflix); used as commentary",
+   "page": "https://www.irishtimes.com/culture/tv-radio/2024/09/30/baby-reindeer-was-wrongly-billed-by-netflix-as-a-true-story-judge-finds",
+   "url": "https://www.irishtimes.com/resizer/v2/ICHVZA3BQRFORO45FOS2JTAB6Y.jpg?smart=true&auth=33b6110106d0d5a53337205f42584cfe667d18d36bbdaaabcb5f6de1e137010b&width=1200&height=630",
+   "sha256": "0e91c37ccc99ff3660024fe00d1448273f0213453051d8d425bfa9ec475138fc",
+   "saved": "still.jpg"
+  }
+ }
+}
