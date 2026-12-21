@@ -1,0 +1,57 @@
+{
+  "topic_slug": "hummingbird-bobtail-squid-brain-growth-organ",
+  "strongest_angle": "Hummingbird bobtail squids achieve an explosive brain volume increase of more than 200-fold after hatching by generating new nerve cells in a separate neurogenic organ outside the central nervous system.",
+  "key_facts": [
+    {
+      "fact": "After hatching, the hummingbird bobtail squid possesses approximately 200,000 neurons according to the Marine Biological Laboratory.",
+      "source_url": "https://www.mbl.edu/news/mbl-scientists-discover-squid-brain-development-driven-organ-outside-central-nervous-system",
+      "source_name": "Marine Biological Laboratory",
+      "confidence": "high"
+    },
+    {
+      "fact": "During the first few months of life, the hummingbird bobtail squid brain expands more than 200-fold in volume as reported by Scientific American and Science.",
+      "source_url": "https://www.scientificamerican.com/article/these-tiny-bobtail-squid-have-a-bizarre-method-for-growing-their-brains",
+      "source_name": "Scientific American",
+      "confidence": "high"
+    },
+    {
+      "fact": "Scientists at the Marine Biological Laboratory including Carrie Albertin, Jessica Stock, and Loyal Goff discovered that squid brain development is driven by an organ outside the central nervous system.",
+      "source_url": "https://www.mbl.edu/news/mbl-scientists-discover-squid-brain-development-driven-organ-outside-central-nervous-system",
+      "source_name": "Marine Biological Laboratory",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Neurons at hatching",
+      "value": 200000,
+      "unit": "neurons",
+      "source_url": "https://www.mbl.edu/news/mbl-scientists-discover-squid-brain-development-driven-organ-outside-central-nervous-system"
+    },
+    {
+      "label": "Brain volume expansion factor",
+      "value": 200,
+      "unit": "fold",
+      "source_url": "https://www.scientificamerican.com/article/these-tiny-bobtail-squid-have-a-bizarre-method-for-growing-their-brains"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Carrie Albertin",
+      "kind": "person"
+    },
+    {
+      "name": "Jessica Stock",
+      "kind": "person"
+    },
+    {
+      "name": "Loyal Goff",
+      "kind": "person"
+    },
+    {
+      "name": "Marine Biological Laboratory",
+      "kind": "organization"
+    }
+  ]
+}

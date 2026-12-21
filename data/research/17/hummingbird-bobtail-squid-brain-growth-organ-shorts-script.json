@@ -1,0 +1,75 @@
+{
+  "channel_id": "17",
+  "topic_slug": "hummingbird-bobtail-squid-brain-growth-organ",
+  "format": "shorts",
+  "hook": "The Marine Biological Laboratory reports the hummingbird bobtail squid increases its brain volume 200-fold after hatching.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "The Marine Biological Laboratory reports the hummingbird bobtail squid increases its brain volume 200-fold after hatching.",
+      "visual_cue": "Macro footage of a small hummingbird bobtail squid swimming in water.",
+      "sfx_cue": "Subtle underwater ambient sounds.",
+      "b_roll": [
+        "Close-up of a live hummingbird bobtail squid"
+      ],
+      "text_overlay": {
+        "text": "Brain growth beyond the brain"
+      },
+      "transition_out": "fade-to-black"
+    },
+    {
+      "id": "setup",
+      "voiceover": "After hatching, this cephalopod possesses just 200,000 neurons. But how does this Marine Biological Laboratory subject achieve such a massive 200-fold volume increase?",
+      "visual_cue": "Microscopic view of squid larvae nervous system.",
+      "sfx_cue": "Soft, rhythmic pulsing sound.",
+      "b_roll": [
+        "Marine Biological Laboratory research microscopy footage"
+      ],
+      "text_overlay": {
+        "text": "200,000 neurons at birth"
+      },
+      "transition_out": "fade-to-black"
+    },
+    {
+      "id": "rehook",
+      "voiceover": "However, the catch is that this growth happens outside the central nervous system, not within.",
+      "visual_cue": "Diagram highlighting a specific organ location outside the main brain area.",
+      "sfx_cue": "High-pitched digital chime.",
+      "b_roll": [
+        "Scientific diagram of squid neurogenic organ"
+      ],
+      "text_overlay": {
+        "text": "Outside the central nervous system"
+      },
+      "transition_out": "fade-to-black"
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Jessica Stock and Loyal Goff confirmed this organ builds the brain by creating new neurons.",
+      "visual_cue": "Animation showing nerve cells proliferating in a separate organ structure.",
+      "sfx_cue": "Soft bubbling sound.",
+      "b_roll": [
+        "Scientific animation of neurogenesis"
+      ],
+      "text_overlay": {
+        "text": "200-fold volume increase"
+      },
+      "transition_out": "fade-to-black"
+    },
+    {
+      "id": "close",
+      "voiceover": "Marine Biological Laboratory scientists now study how this organ expands the brain beyond 200,000 neurons.",
+      "visual_cue": "Wide shot of the squid moving gracefully through the water.",
+      "sfx_cue": "Fading ambient underwater sounds.",
+      "b_roll": [
+        "Hummingbird bobtail squid in its natural habitat"
+      ],
+      "text_overlay": null,
+      "transition_out": "fade-to-black"
+    }
+  ],
+  "sources_used": [
+    "https://www.mbl.edu/news/mbl-scientists-discover-squid-brain-development-driven-organ-outside-central-nervous-system",
+    "https://www.scientificamerican.com/article/these-tiny-bobtail-squid-have-a-bizarre-method-for-growing-their-brains"
+  ]
+}
