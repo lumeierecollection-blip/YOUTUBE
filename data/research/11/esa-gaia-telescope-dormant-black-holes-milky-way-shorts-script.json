@@ -1,0 +1,87 @@
+{
+  "channel_id": "11",
+  "topic_slug": "esa-gaia-telescope-dormant-black-holes-milky-way",
+  "format": "shorts",
+  "hook": "The European Space Agency's Gaia telescope caught 26 hidden black holes.",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "0:00-0:05",
+      "voiceover": "The European Space Agency's Gaia telescope caught 26 hidden black holes.",
+      "visual_cue": "Cinematic rendering of Gaia space telescope orbiting against stellar backdrop",
+      "sfx_cue": "Deep bass drop swell",
+      "b_roll": [
+        "Gaia telescope animation ESA public domain",
+        "Milky Way star field survey photo"
+      ],
+      "text_overlay": {
+        "text": "26 Hidden Black Holes Found"
+      },
+      "transition_out": "Hard cut to star grid"
+    },
+    {
+      "id": "setup",
+      "timing": "0:05-0:20",
+      "voiceover": "Gaia spent an 11-year lifetime scanning the Milky Way to map these hidden stellar remnants. Where was the nearest black hole hiding inside the Milky Way?",
+      "visual_cue": "Star map animation highlighting stellar orbital motions tracked over 11 years",
+      "sfx_cue": "Subtle radar pulse scan",
+      "b_roll": [
+        "Milky Way 3D stellar motion map ESA",
+        "Astronomical star survey visualization"
+      ],
+      "text_overlay": {
+        "text": "11-Year Survey"
+      },
+      "transition_out": "Wipe transition"
+    },
+    {
+      "id": "rehook",
+      "timing": "0:20-0:25",
+      "voiceover": "But the Gaia Collaboration found Gaia BH21, a new black hole lurking closer to Earth.",
+      "visual_cue": "Zoom-in visual locating Gaia BH21 relative to Earth's position",
+      "sfx_cue": "Tension rise tone",
+      "b_roll": [
+        "Gaia BH21 star orbit diagram ESA",
+        "Solar system galactic neighborhood graphic"
+      ],
+      "text_overlay": {
+        "text": "Gaia BH21 Revealed"
+      },
+      "transition_out": "Quick flash cut"
+    },
+    {
+      "id": "payoff",
+      "timing": "0:25-0:42",
+      "voiceover": "Data from the fourth release confirms Gaia BH21 is our closest dormant black hole neighbor. The European Space Agency proved 26 silent remnants lie concealed in space.",
+      "visual_cue": "3D diagram of Gaia BH21 binary orbit showing unseen companion black hole",
+      "sfx_cue": "Low mechanical chime",
+      "b_roll": [
+        "Dormant black hole binary system animation",
+        "ESA Gaia fourth data release visualization"
+      ],
+      "text_overlay": {
+        "text": "Earth's Closest Black Hole"
+      },
+      "transition_out": "Dissolve fade"
+    },
+    {
+      "id": "close",
+      "timing": "0:42-0:48",
+      "voiceover": "Gaia BH21 is just one of 26 black holes the Gaia telescope tracked across the galaxy.",
+      "visual_cue": "Wide cosmic shot of the Milky Way galaxy with 26 pinpoint markers fading in",
+      "sfx_cue": "Ethereal ambient fade out",
+      "b_roll": [
+        "Full view of Milky Way galaxy ESA photo"
+      ],
+      "text_overlay": {
+        "text": "26 Dark Remnants"
+      },
+      "transition_out": "Fade to black"
+    }
+  ],
+  "sources_used": [
+    "https://www.sciencenews.org/article/gaia-spotted-26-hidden-black-holes-star",
+    "https://www.esa.int/media/about-us/directorates/science/gaia/gaia-s-new-data-release-reveals-23-dormant-black-holes",
+    "https://www.cosmos.esa.int/web/gaia/dr4-black-holes"
+  ]
+}

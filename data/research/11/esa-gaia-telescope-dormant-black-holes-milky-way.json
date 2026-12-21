@@ -1,0 +1,61 @@
+{
+  "topic_slug": "esa-gaia-telescope-dormant-black-holes-milky-way",
+  "strongest_angle": "The European Space Agency's Gaia space telescope successfully tracked 26 dormant black holes across the Milky Way by observing star motions during its fourth data release.",
+  "key_facts": [
+    {
+      "fact": "The European Space Agency's Gaia space telescope released data revealing a total of 26 dormant black holes across the Milky Way.",
+      "source_url": "https://www.sciencenews.org/article/gaia-spotted-26-hidden-black-holes-star",
+      "source_name": "Science News",
+      "confidence": "medium"
+    },
+    {
+      "fact": "The European Space Agency's Gaia mission gathered observations over an 11-year lifetime to create an extensive survey of the Milky Way.",
+      "source_url": "https://www.esa.int/media/about-us/directorates/science/gaia/gaia-s-new-data-release-reveals-23-dormant-black-holes",
+      "source_name": "European Space Agency",
+      "confidence": "medium"
+    },
+    {
+      "fact": "The Gaia Collaboration found a new closest black hole to Earth named Gaia BH21 during its fourth data release.",
+      "source_url": "https://www.cosmos.esa.int/web/gaia/dr4-black-holes",
+      "source_name": "ESA Cosmos",
+      "confidence": "medium"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Number of spotted hidden black holes",
+      "value": 26,
+      "unit": "black holes",
+      "source_url": "https://www.sciencenews.org/article/gaia-spotted-26-hidden-black-holes-star"
+    },
+    {
+      "label": "Mission lifetime in years",
+      "value": 11,
+      "unit": "years",
+      "source_url": "https://www.esa.int/media/about-us/directorates/science/gaia/gaia-s-new-data-release-reveals-23-dormant-black-holes"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Gaia",
+      "kind": "object"
+    },
+    {
+      "name": "Milky Way",
+      "kind": "place"
+    },
+    {
+      "name": "European Space Agency",
+      "kind": "organization"
+    },
+    {
+      "name": "Gaia BH21",
+      "kind": "object"
+    },
+    {
+      "name": "Gaia BH1",
+      "kind": "object"
+    }
+  ]
+}
