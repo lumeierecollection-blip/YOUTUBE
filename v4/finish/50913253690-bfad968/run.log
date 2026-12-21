@@ -1,0 +1,32 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-21 22:22:38.977294448 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+{
+ "music_candidates": [
+  {
+   "slot": "MUSIC_SUSPENSE_STEM",
+   "title": "Suspense and Tension-stem-10-30sec",
+   "creator": "3minutetunes",
+   "library_licence": "by 3.0",
+   "openverse_licence": "by 3.0",
+   "page": "https://www.jamendo.com/track/1172858",
+   "licence_checked_at_openverse": true
+  }
+ ],
+ "picture_identical_to_render": true,
+ "loudness": {
+  "integrated_lufs": -16.13,
+  "true_peak_dbtp": -3.04
+ },
+ "voice_mean_db_in_sentence_4": -20.7,
+ "music_mean_db_in_sentence_4": -45.1,
+ "music_below_voice_db": 24.4,
+ "final_transcript": "Marvel's next villain wasn't supposed to be Dr. Doom, but Kang. The Kang Dynasty was announced in July 2022. Then Quantumania got mixed reviews and disappointed at the box office. In December 2023, Majors was found guilty of assault and harassment. Marvel dropped him that same day. In July 2024, Downey was revealed as Dr. Doom. But Feige says Doom was well underway before Majors was fired. The firing sped things up, he says, but Doom came first.",
+ "words_not_in_script": [],
+ "music": {
+  "title": "Suspense and Tension-stem-10-30sec",
+  "creator": "3minutetunes",
+  "licence": "CC BY 3.0",
+  "source_page": "https://www.jamendo.com/track/1172858",
+  "openverse_id": "cd3d51e0-7e5a-4f72-ad17-aa1b3f52dd29"
+ }
+}
