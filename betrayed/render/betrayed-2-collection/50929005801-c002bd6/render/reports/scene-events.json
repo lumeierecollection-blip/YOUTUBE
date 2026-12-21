@@ -1,0 +1,53 @@
+[
+  {
+    "kind": "lowhit",
+    "t": 2.99,
+    "label": "Spider-Man pod lights",
+    "visual": "the Spider-Man still lights in its pod",
+    "why": "tied to the visual event named",
+    "level": 0.5
+  },
+  {
+    "kind": "shutter",
+    "t": 11.94,
+    "label": "NOT CREDITED tag",
+    "visual": "the credit tag stamps under the pod",
+    "why": "tied to the visual event named"
+  },
+  {
+    "kind": "tick",
+    "t": 13.66,
+    "label": "pod lights",
+    "visual": "Wanda pod lights",
+    "why": "tied to the visual event named"
+  },
+  {
+    "kind": "tick",
+    "t": 14.32,
+    "label": "pod lights",
+    "visual": "Captain Marvel pod lights",
+    "why": "tied to the visual event named"
+  },
+  {
+    "kind": "tick",
+    "t": 14.8,
+    "label": "pod lights",
+    "visual": "Doctor Strange pod lights",
+    "why": "tied to the visual event named"
+  },
+  {
+    "kind": "tick",
+    "t": 16.82,
+    "label": "pod lights",
+    "visual": "Deadpool and Wolverine pod lights",
+    "why": "tied to the visual event named"
+  },
+  {
+    "kind": "lowhit",
+    "t": 28.35,
+    "label": "pull-back over the wall",
+    "visual": "camera pulls back over the full wall",
+    "why": "tied to the visual event named",
+    "level": 0.5
+  }
+]
