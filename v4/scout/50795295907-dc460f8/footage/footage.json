@@ -1,0 +1,114 @@
+[
+ {
+  "key": "Marvel_Studios_logo_animation_and_f",
+  "url": "https://upload.wikimedia.org/wikipedia/en/3/3f/Marvel_Studios_logo_animation_and_fanfare_%28since_2016%29.webm?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://en.wikipedia.org/wiki/File:Marvel_Studios_logo_animation_and_fanfare_(since_2016).webm",
+  "note": "Marvel Studios logo animation, non-free file on English Wikipedia; source https://vimeo.com/181083534",
+  "ok": true,
+  "err": ""
+ },
+ {
+  "key": "Marvel_Studios_logo_animation_and_f",
+  "url": "https://upload.wikimedia.org/wikipedia/en/a/ab/Marvel_Studios_logo_animation_and_fanfare_%282013%E2%80%932016%29.ogv?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://en.wikipedia.org/wiki/File:Marvel_Studios_logo_animation_and_fanfare_(2013%E2%80%932016).ogv",
+  "note": "Marvel Studios logo animation, non-free file on English Wikipedia; source [1]",
+  "ok": true,
+  "err": ""
+ },
+ {
+  "key": "abc7-rdj-0",
+  "url": "https://cmp-abcotv.media.dssott.com/opp/cmaf/abcotv/shortform/kabc/2024/07/28/072824-otrc-avengerspanel-vid/playlist.m3u8",
+  "page": "https://abc7.com/15111140",
+  "note": "video file referenced by the ABC7 article page",
+  "ok": true,
+  "err": "[NULL @ 0x5579dc9f7480] missing picture in access unit with size 46\n[NULL @ 0x5579dbd0ae80] Invalid NAL unit size (12209 > 3662).\n[NULL @ 0x5579dbd0ae80] missing picture in access unit with size 3687\n"
+ },
+ {
+  "key": "abc7-rdj-1",
+  "url": "https://cmp-abcotv.media.dssott.com/opp/hls/abcotv/shortform/kabc/2024/07/28/072824-otrc-avengerspanel-vid/playlist.m3u8",
+  "page": "https://abc7.com/15111140",
+  "note": "video file referenced by the ABC7 article page",
+  "ok": true,
+  "err": ""
+ },
+ {
+  "key": "abc7-rdj-2",
+  "url": "https://content.uplynk.com/channel/ext/2118d9222a87420ab69223af9cfa0a0f/kabc_24x7_news.m3u8?ad._v=2&ad.preroll=0&ad.fill_slate=1&ad.ametr=1&ad.vid=otv-11316941",
+  "page": "https://abc7.com/15111140",
+  "note": "video file referenced by the ABC7 article page",
+  "ok": false,
+  "err": "lynk.com/channel/ext/2118d9222a87420ab69223af9cfa0a0f/kabc_24x7_news.m3u8?ad._v=2&ad.preroll=0&ad.fill_slate=1&ad.ametr=1&ad.vid=otv-11316941.\nError opening input files: Server returned 404 Not Found\n"
+ },
+ {
+  "key": "abc7-rdj-3",
+  "url": "https://content.uplynk.com/ext/2118d9222a87420ab69223af9cfa0a0f/072824-otrc-avengerspanel-vid.m3u8?ad._v=2&ad.preroll=1&ad.fill_slate=1&ad.ametr=1&ad.vid=otv-15111115",
+  "page": "https://abc7.com/15111140",
+  "note": "video file referenced by the ABC7 article page",
+  "ok": false,
+  "err": "m/ext/2118d9222a87420ab69223af9cfa0a0f/072824-otrc-avengerspanel-vid.m3u8?ad._v=2&ad.preroll=1&ad.fill_slate=1&ad.ametr=1&ad.vid=otv-15111115.\nError opening input files: Server returned 404 Not Found\n"
+ },
+ {
+  "key": "abc7-verdict-0",
+  "url": "https://content.uplynk.com/channel/ext/2118d9222a87420ab69223af9cfa0a0f/kabc_24x7_news.m3u8?ad._v=2&ad.preroll=0&ad.fill_slate=1&ad.ametr=1&ad.vid=otv-11316941",
+  "page": "https://abc7.com/post/actor-dropped-by-marvel-after-domestic-violence-trial-verdict/14202285/",
+  "note": "video file referenced by the ABC7 article page",
+  "ok": false,
+  "err": "lynk.com/channel/ext/2118d9222a87420ab69223af9cfa0a0f/kabc_24x7_news.m3u8?ad._v=2&ad.preroll=0&ad.fill_slate=1&ad.ametr=1&ad.vid=otv-11316941.\nError opening input files: Server returned 404 Not Found\n"
+ },
+ {
+  "key": "abc7-verdict-1",
+  "url": "https://vcl.abcotv.net/video/kabc/121826-kabc-11pm-weho-man-attacked-vid.mp4",
+  "page": "https://abc7.com/post/actor-dropped-by-marvel-after-domestic-violence-trial-verdict/14202285/",
+  "note": "video file referenced by the ABC7 article page",
+  "ok": true,
+  "err": ""
+ },
+ {
+  "key": "abc7-verdict-2",
+  "url": "https://vcl.abcotv.net/video/kabc/121926-kabc-6pm-car-fire-fatal-jump-vid.mp4",
+  "page": "https://abc7.com/post/actor-dropped-by-marvel-after-domestic-violence-trial-verdict/14202285/",
+  "note": "video file referenced by the ABC7 article page",
+  "ok": true,
+  "err": ""
+ },
+ {
+  "key": "abc7-verdict-3",
+  "url": "https://vcl.abcotv.net/video/kabc/121926-kabc-8am-mlb-pride-night-gear-vid.mp4",
+  "page": "https://abc7.com/post/actor-dropped-by-marvel-after-domestic-violence-trial-verdict/14202285/",
+  "note": "video file referenced by the ABC7 article page",
+  "ok": true,
+  "err": ""
+ },
+ {
+  "key": "abc7-doomsday-trailer-0",
+  "url": "https://cmp-abcotv.media.dssott.com/opp/cmaf/abcotv/cmp/shortform/ccg/2026/07/20/vert-072026-otrc-avengersdoomsday-trailer-vid/playlist.m3u8",
+  "page": "https://abc7.com/post/avengers-doomsday-official-trailer-offers-sneak-peek-robert-downey-jrs-take-doctor-doom/19544753/",
+  "note": "video file referenced by the ABC7 article page",
+  "ok": true,
+  "err": "NULL @ 0x55fd3e069480] missing picture in access unit with size 462\n[NULL @ 0x55fd3e35b980] Invalid NAL unit size (10135 > 6954).\n[NULL @ 0x55fd3e35b980] missing picture in access unit with size 6979\n"
+ },
+ {
+  "key": "abc7-doomsday-trailer-1",
+  "url": "https://cmp-abcotv.media.dssott.com/opp/hls/abcotv/cmp/shortform/ccg/2026/07/20/vert-072026-otrc-avengersdoomsday-trailer-vid/playlist.m3u8",
+  "page": "https://abc7.com/post/avengers-doomsday-official-trailer-offers-sneak-peek-robert-downey-jrs-take-doctor-doom/19544753/",
+  "note": "video file referenced by the ABC7 article page",
+  "ok": true,
+  "err": ""
+ },
+ {
+  "key": "abc7-doomsday-trailer-2",
+  "url": "https://content.uplynk.com/channel/ext/2118d9222a87420ab69223af9cfa0a0f/kabc_24x7_news.m3u8?ad._v=2&ad.preroll=0&ad.fill_slate=1&ad.ametr=1&ad.vid=otv-11316941",
+  "page": "https://abc7.com/post/avengers-doomsday-official-trailer-offers-sneak-peek-robert-downey-jrs-take-doctor-doom/19544753/",
+  "note": "video file referenced by the ABC7 article page",
+  "ok": false,
+  "err": "lynk.com/channel/ext/2118d9222a87420ab69223af9cfa0a0f/kabc_24x7_news.m3u8?ad._v=2&ad.preroll=0&ad.fill_slate=1&ad.ametr=1&ad.vid=otv-11316941.\nError opening input files: Server returned 404 Not Found\n"
+ },
+ {
+  "key": "abc7-doomsday-trailer-3",
+  "url": "https://content.uplynk.com/ext/86878e7b71a34599b6cfa3d4a5bb31cf/vert-072026-otrc-avengersdoomsday-trailer-vid.m3u8?ad._v=2&ad.preroll=1&ad.fill_slate=1&ad.ametr=1&ad.vid=otv-19544761",
+  "page": "https://abc7.com/post/avengers-doomsday-official-trailer-offers-sneak-peek-robert-downey-jrs-take-doctor-doom/19544753/",
+  "note": "video file referenced by the ABC7 article page",
+  "ok": false,
+  "err": "a34599b6cfa3d4a5bb31cf/vert-072026-otrc-avengersdoomsday-trailer-vid.m3u8?ad._v=2&ad.preroll=1&ad.fill_slate=1&ad.ametr=1&ad.vid=otv-19544761.\nError opening input files: Server returned 404 Not Found\n"
+ }
+]
