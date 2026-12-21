@@ -3299,6 +3299,17 @@
       "built": false,
       "style_spec_path": "channels/ch-10/style-spec.json",
       "editing_style_name": "editorial-serif-light"
+    },
+    {
+      "id": 54,
+      "niche": "Marvel and Avengers: Doomsday commentary",
+      "channel_name": "betrayed",
+      "youtube_channel_id": "UCBdsNgcXAUYPI1nBg-4nt4g",
+      "channel_id": "ch-54",
+      "youtube_credentials_path": "config/creds/ch-54.json",
+      "creds_secret_prefix": "CHANNEL_54",
+      "stay_private": true,
+      "note": "Added on the upload/betrayed-* branches only, for the owner's request of 21 Dec 2026 to upload five Marvel Shorts as private. Not on main and not scheduled."
     }
   ]
 }
