@@ -71,14 +71,14 @@ const SHOTS: Shot[] = [
   {at: T(0, 'kg'), fx: 540, fy: 1880, z: 1.0, travel: 0.4},
   {at: T(1, 'kd'), fx: 540, fy: 3000, z: 1.0, travel: 0.6},
   {at: T(1, 'jl'), fx: 560, fy: 3150, z: 1.05, travel: 0.5},
-  {at: T(2, 'q'), fx: 540, fy: 4300, z: 1.0, travel: 0.6},
+  {at: T(2, 'q'), fx: 540, fy: 4420, z: 1.0, travel: 0.6},
   {at: T(2, 'bx'), fx: 560, fy: 4520, z: 1.06, travel: 0.5},
   {at: T(3, 'dec'), fx: 540, fy: 5560, z: 1.0, travel: 0.6},
   {at: T(3, 'gu'), fx: 560, fy: 5900, z: 1.0, travel: 0.45},
-  {at: T(4, 'mv'), fx: 540, fy: 6560, z: 1.1, travel: 0.4},
+  {at: T(4, 'mv'), fx: 540, fy: 6620, z: 1.1, travel: 0.4},
   {at: T(5, 'jl'), fx: 540, fy: 7600, z: 1.0, travel: 0.6},
-  {at: T(5, 'rd'), fx: 470, fy: 8200, z: 1.45, travel: 0.5},
-  {at: T(5, 'dr'), fx: 1610, fy: 8320, z: 1.0, travel: 0.45},
+  {at: T(5, 'rd'), fx: 470, fy: 8260, z: 1.35, travel: 0.5},
+  {at: T(5, 'dr'), fx: 1610, fy: 8360, z: 1.07, travel: 0.45},
   {at: T(6, 'kf'), fx: 1675, fy: 8980, z: 0.95, travel: 0.45},
   {at: T(6, 'mj'), fx: 1120, fy: 7300, z: 0.47, travel: 0.6},
   {at: T(7, 'fi'), fx: 930, fy: 6800, z: 0.88, travel: 0.5},
@@ -337,7 +337,7 @@ const World: React.FC<{t: number}> = ({t}) => {
         <Print k="rdjDoom" t={t} t0={T(5, 'rd')} rot={-0.6} pos="50% 30%" />
         <Caption t={t} t0={T(5, 'rd')} x={50} y={8605} w={980} title="Robert Downey Jr. unmasks as Doctor Doom" sub="Hall H, July 2024 · Disney press photo" size={36} />
       </div>
-      <Clip k="doomC" t={t} t0={T(5, 'dr')} len={6} rot={0.8} />
+      <Clip k="doomC" t={t} t0={T(5, 'dr')} len={3.5} rot={0.8} />
       <Caption t={t} t0={T(5, 'dr')} x={1120} y={8605} w={980} title="Doctor Doom" sub="Avengers: Doomsday trailer · Marvel Studios" size={40} color={RED} />
       {/* "But Feige says Doom was well underway" */}
       <Print k="feige" t={t} t0={T(6, 'kf')} rot={-0.8} pos="50% 22%" />
