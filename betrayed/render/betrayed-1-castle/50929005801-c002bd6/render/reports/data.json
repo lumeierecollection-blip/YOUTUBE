@@ -1,0 +1,559 @@
+{
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "Doctor Doom's castle hides three things most people walked right past.",
+      "start": 0,
+      "end": 4.46,
+      "b": {
+        "cs": 0.7,
+        "th": 1.22,
+        "wk": 2.86
+      },
+      "credit": "MARVEL STUDIOS TRAILER VIA DISNEY",
+      "pics": [
+        "castleC"
+      ],
+      "said": [
+        "cs",
+        "th",
+        "wk"
+      ]
+    },
+    {
+      "id": "enter",
+      "text": "As the heroes walk in, the camera pans over Doom's artifacts.",
+      "start": 4.46,
+      "end": 8.58,
+      "b": {
+        "he": 0.32,
+        "cam": 1.56,
+        "art": 2.9
+      },
+      "credit": "MARVEL STUDIOS VIA DISNEY  ·  MARVEL STUDIOS VIA LOOPER",
+      "pics": [
+        "witches",
+        "stairs"
+      ],
+      "said": [
+        "he",
+        "cam",
+        "art"
+      ]
+    },
+    {
+      "id": "globe",
+      "text": "First, a globe that seems to show the planet Doom builds at the end.",
+      "start": 8.58,
+      "end": 12.98,
+      "b": {
+        "fi": 0.02,
+        "gl": 0.52,
+        "pl": 1.98,
+        "en": 3.26
+      },
+      "credit": "",
+      "pics": [],
+      "said": [
+        "fi",
+        "gl",
+        "pl",
+        "en"
+      ]
+    },
+    {
+      "id": "staff",
+      "text": "Second, Rama-Tut's staff, which belongs to a Kang variant.",
+      "start": 12.98,
+      "end": 16.42,
+      "b": {
+        "se": 0.02,
+        "st": 0.76,
+        "kv": 2.22
+      },
+      "credit": "MARVEL STUDIOS VIA COMICBOOKMOVIE",
+      "pics": [
+        "kangQ"
+      ],
+      "said": [
+        "se",
+        "st",
+        "kv"
+      ]
+    },
+    {
+      "id": "helmet",
+      "text": "Third, a burned miniature of Kang's helmet.",
+      "start": 16.42,
+      "end": 19.4,
+      "b": {
+        "th": 0.02,
+        "bu": 0.86,
+        "hm": 1.96
+      },
+      "credit": "MARVEL STUDIOS VIA VARIETY",
+      "pics": [
+        "kangV"
+      ],
+      "said": [
+        "th",
+        "bu",
+        "hm"
+      ]
+    },
+    {
+      "id": "kang",
+      "text": "Kang was supposed to be the MCU's big bad.",
+      "start": 19.4,
+      "end": 22.26,
+      "b": {
+        "kg": 0.02,
+        "bb": 1.72
+      },
+      "credit": "LOGO: COMMONS (CC BY-SA 4.0)  ·  MARVEL STUDIOS VIA COMICBOOKMOVIE  ·  MARVEL STUDIOS VIA VARIETY",
+      "pics": [
+        "kdlogo",
+        "kangQ",
+        "kangV"
+      ],
+      "said": [
+        "kg",
+        "bb"
+      ]
+    },
+    {
+      "id": "touch",
+      "text": "And Doom touches that helmet as he says not every person deserves to live.",
+      "start": 22.26,
+      "end": 28.22,
+      "b": {
+        "to": 0.2,
+        "hm": 0.8,
+        "li": 3.66
+      },
+      "credit": "MARVEL STUDIOS VIA LOOPER  ·  MARVEL STUDIOS FOOTAGE VIA DISNEY",
+      "pics": [
+        "doomMask",
+        "doomC"
+      ],
+      "said": [
+        "to",
+        "hm",
+        "li"
+      ]
+    }
+  ],
+  "photos": {
+    "kdlogo": {
+      "aspect": 2.518,
+      "kind": "logo"
+    },
+    "castleC": {
+      "aspect": 2.4056,
+      "kind": "clip"
+    },
+    "witches": {
+      "aspect": 1.7808,
+      "kind": "photo"
+    },
+    "stairs": {
+      "aspect": 1.7808,
+      "kind": "photo"
+    },
+    "kangQ": {
+      "aspect": 1.9742,
+      "kind": "photo"
+    },
+    "kangV": {
+      "aspect": 0.879,
+      "kind": "photo"
+    },
+    "doomMask": {
+      "aspect": 1.7808,
+      "kind": "photo"
+    },
+    "doomC": {
+      "aspect": 2.4056,
+      "kind": "clip"
+    }
+  },
+  "words": [
+    {
+      "text": "Doctor",
+      "start": 0,
+      "end": 0.54
+    },
+    {
+      "text": "Doom's",
+      "start": 0.54,
+      "end": 0.7
+    },
+    {
+      "text": "castle",
+      "start": 0.7,
+      "end": 1
+    },
+    {
+      "text": "hides",
+      "start": 1,
+      "end": 1.22
+    },
+    {
+      "text": "three",
+      "start": 1.22,
+      "end": 1.54
+    },
+    {
+      "text": "things",
+      "start": 1.54,
+      "end": 1.88
+    },
+    {
+      "text": "most",
+      "start": 2.46,
+      "end": 2.5
+    },
+    {
+      "text": "people",
+      "start": 2.5,
+      "end": 2.86
+    },
+    {
+      "text": "walked",
+      "start": 2.86,
+      "end": 3.08
+    },
+    {
+      "text": "right",
+      "start": 3.08,
+      "end": 3.36
+    },
+    {
+      "text": "past.",
+      "start": 3.36,
+      "end": 3.62
+    },
+    {
+      "text": "As",
+      "start": 4.48,
+      "end": 4.64
+    },
+    {
+      "text": "the",
+      "start": 4.64,
+      "end": 4.78
+    },
+    {
+      "text": "heroes",
+      "start": 4.78,
+      "end": 5.02
+    },
+    {
+      "text": "walk",
+      "start": 5.02,
+      "end": 5.36
+    },
+    {
+      "text": "in,",
+      "start": 5.36,
+      "end": 5.7
+    },
+    {
+      "text": "the",
+      "start": 5.94,
+      "end": 6.02
+    },
+    {
+      "text": "camera",
+      "start": 6.02,
+      "end": 6.32
+    },
+    {
+      "text": "pans",
+      "start": 6.32,
+      "end": 6.58
+    },
+    {
+      "text": "over",
+      "start": 6.58,
+      "end": 6.94
+    },
+    {
+      "text": "Doom's",
+      "start": 6.94,
+      "end": 7.36
+    },
+    {
+      "text": "artifacts.",
+      "start": 7.36,
+      "end": 7.56
+    },
+    {
+      "text": "First,",
+      "start": 8.6,
+      "end": 8.78
+    },
+    {
+      "text": "a",
+      "start": 8.94,
+      "end": 9.1
+    },
+    {
+      "text": "globe",
+      "start": 9.1,
+      "end": 9.34
+    },
+    {
+      "text": "that",
+      "start": 9.34,
+      "end": 9.68
+    },
+    {
+      "text": "seems",
+      "start": 9.68,
+      "end": 9.9
+    },
+    {
+      "text": "to",
+      "start": 9.9,
+      "end": 10.18
+    },
+    {
+      "text": "show",
+      "start": 10.18,
+      "end": 10.4
+    },
+    {
+      "text": "the",
+      "start": 10.4,
+      "end": 10.56
+    },
+    {
+      "text": "planet",
+      "start": 10.56,
+      "end": 10.8
+    },
+    {
+      "text": "Doom",
+      "start": 10.8,
+      "end": 11.1
+    },
+    {
+      "text": "builds",
+      "start": 11.1,
+      "end": 11.5
+    },
+    {
+      "text": "at",
+      "start": 11.5,
+      "end": 11.72
+    },
+    {
+      "text": "the",
+      "start": 11.72,
+      "end": 11.84
+    },
+    {
+      "text": "end.",
+      "start": 11.84,
+      "end": 12.06
+    },
+    {
+      "text": "Second,",
+      "start": 13,
+      "end": 13
+    },
+    {
+      "text": "Rama-Tut's",
+      "start": 13.22,
+      "end": 13.74
+    },
+    {
+      "text": "staff,",
+      "start": 13.74,
+      "end": 14
+    },
+    {
+      "text": "which",
+      "start": 14.22,
+      "end": 14.34
+    },
+    {
+      "text": "belongs",
+      "start": 14.34,
+      "end": 14.62
+    },
+    {
+      "text": "to",
+      "start": 14.62,
+      "end": 14.92
+    },
+    {
+      "text": "a",
+      "start": 14.92,
+      "end": 15.04
+    },
+    {
+      "text": "Kang",
+      "start": 15.04,
+      "end": 15.2
+    },
+    {
+      "text": "variant.",
+      "start": 15.2,
+      "end": 15.48
+    },
+    {
+      "text": "Third,",
+      "start": 16.44,
+      "end": 16.56
+    },
+    {
+      "text": "a",
+      "start": 17.12,
+      "end": 17.28
+    },
+    {
+      "text": "burned",
+      "start": 17.28,
+      "end": 17.46
+    },
+    {
+      "text": "miniature",
+      "start": 17.46,
+      "end": 17.74
+    },
+    {
+      "text": "of",
+      "start": 17.74,
+      "end": 18.02
+    },
+    {
+      "text": "Kang's",
+      "start": 18.02,
+      "end": 18.38
+    },
+    {
+      "text": "helmet.",
+      "start": 18.38,
+      "end": 18.52
+    },
+    {
+      "text": "Kang",
+      "start": 19.42,
+      "end": 19.52
+    },
+    {
+      "text": "was",
+      "start": 19.52,
+      "end": 19.7
+    },
+    {
+      "text": "supposed",
+      "start": 19.7,
+      "end": 19.9
+    },
+    {
+      "text": "to",
+      "start": 19.9,
+      "end": 20.22
+    },
+    {
+      "text": "be",
+      "start": 20.22,
+      "end": 20.32
+    },
+    {
+      "text": "the",
+      "start": 20.32,
+      "end": 20.44
+    },
+    {
+      "text": "MCU's",
+      "start": 20.44,
+      "end": 21.12
+    },
+    {
+      "text": "big",
+      "start": 21.12,
+      "end": 21.3
+    },
+    {
+      "text": "bad.",
+      "start": 21.3,
+      "end": 21.54
+    },
+    {
+      "text": "And",
+      "start": 22.28,
+      "end": 22.3
+    },
+    {
+      "text": "Doom",
+      "start": 22.3,
+      "end": 22.46
+    },
+    {
+      "text": "touches",
+      "start": 22.46,
+      "end": 22.76
+    },
+    {
+      "text": "that",
+      "start": 22.76,
+      "end": 23.06
+    },
+    {
+      "text": "helmet",
+      "start": 23.06,
+      "end": 23.28
+    },
+    {
+      "text": "as",
+      "start": 23.78,
+      "end": 23.94
+    },
+    {
+      "text": "he",
+      "start": 23.94,
+      "end": 24.06
+    },
+    {
+      "text": "says",
+      "start": 24.06,
+      "end": 24.22
+    },
+    {
+      "text": "not",
+      "start": 24.22,
+      "end": 24.46
+    },
+    {
+      "text": "every",
+      "start": 24.46,
+      "end": 24.78
+    },
+    {
+      "text": "person",
+      "start": 24.78,
+      "end": 25.26
+    },
+    {
+      "text": "deserves",
+      "start": 25.26,
+      "end": 25.52
+    },
+    {
+      "text": "to",
+      "start": 25.52,
+      "end": 25.92
+    },
+    {
+      "text": "live.",
+      "start": 25.92,
+      "end": 26.14
+    }
+  ],
+  "fps": 30,
+  "duration": 28.22
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "kind": "lowhit",
+    "t": 1.17,
+    "label": "number 3 lands",
+    "visual": "the big 3 settles over the hall",
+    "why": "tied to the visual event named",
+    "level": 0.5
+  },
+  {
+    "kind": "tick",
+    "t": 8.6,
+    "label": "case 01 lights",
+    "visual": "spotlight on case 01 switches on",
+    "why": "tied to the visual event named"
+  },
+  {
+    "kind": "tick",
+    "t": 13,
+    "label": "case 02 lights",
+    "visual": "spotlight on case 02 switches on",
+    "why": "tied to the visual event named"
+  },
+  {
+    "kind": "tick",
+    "t": 16.44,
+    "label": "case 03 lights",
+    "visual": "spotlight on case 03 switches on",
+    "why": "tied to the visual event named"
+  },
+  {
+    "kind": "paper",
+    "t": 19.42,
+    "label": "logo card",
+    "visual": "Kang Dynasty card drops in front of the cases",
+    "why": "tied to the visual event named",
+    "level": 0.45
+  },
+  {
+    "kind": "lowhit",
+    "t": 22.41,
+    "label": "Doom close-up",
+    "visual": "camera arrives on Doom's mask",
+    "why": "tied to the visual event named",
+    "level": 0.55
+  }
+]
