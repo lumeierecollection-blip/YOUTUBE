@@ -49,17 +49,26 @@ jobs:
         if: steps.m.outputs.mode != 'scout'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg bc jq fonts-dejavu-core rsync
-          pip3 install --quiet faster-whisper "av==15.1.0" kokoro-onnx soundfile numpy scipy pillow
+          pip3 install --quiet faster-whisper "av==15.1.0" kokoro-onnx soundfile numpy scipy pillow praat-parselmouth
           mkdir -p /tmp/kk; B=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
           curl -fsSL -o /tmp/kk/kokoro-v1.0.onnx $B/kokoro-v1.0.onnx
           curl -fsSL -o /tmp/kk/voices-v1.0.bin $B/voices-v1.0.bin
+      - name: Voice samples
+        if: steps.m.outputs.mode == 'voices'
+        env:
+          KOKORO_MODEL: /tmp/kk/kokoro-v1.0.onnx
+          KOKORO_VOICES: /tmp/kk/voices-v1.0.bin
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          node -e "import('./platform/nrp/channels/court-and-spotlight-hybrid-v4/story.mjs').then(m=>require('fs').writeFileSync('/tmp/variants.json',JSON.stringify(m.VARIANTS)))"
+          python3 platform/nrp/channels/court-and-spotlight-hybrid-v4/voicecheck.py "$RUNNER_TEMP/out" /tmp/variants.json 2>&1 | tee "$RUNNER_TEMP/out/run.log"
       - uses: browser-actions/setup-chrome@v1
-        if: steps.m.outputs.mode != 'scout'
+        if: steps.m.outputs.mode != 'scout' && steps.m.outputs.mode != 'voices'
         id: chrome
         with:
           chrome-version: stable
       - name: Render
-        if: steps.m.outputs.mode != 'scout'
+        if: steps.m.outputs.mode != 'scout' && steps.m.outputs.mode != 'voices'
         env:
           CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
           KOKORO_MODEL: /tmp/kk/kokoro-v1.0.onnx

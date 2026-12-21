@@ -1,0 +1,102 @@
+{
+ "note": "Delivery for the v4 narrator. Each sentence is spoken in chunks; a chunk carries its own speed and the pause after it, so reveals land slower with a breath before them, and set-up lines move. Chunk texts joined with spaces must equal the sentence text exactly, or the sentence is spoken whole. lexicon maps a word to the phonemes Kokoro should say (espeak-style IPA, as kokoro-onnx phonemizes; each override is logged with whether it was applied).",
+ "voice": "am_michael",
+ "lang": "en-us",
+ "lead_in": 0.15,
+ "lexicon": {
+  "Feige": "fˈaɪɡi",
+  "Kang": "kˈæŋ",
+  "Majors": "mˈeɪdʒɚz",
+  "Doom": "dˈuːm",
+  "Downey": "dˈaʊni",
+  "Quantumania": "kwˌɑːntuːmˈeɪniə"
+ },
+ "scenes": {
+  "hook": [
+   [
+    "Marvel's next villain wasn't supposed to be Doctor Doom,",
+    1.0,
+    0.24
+   ],
+   [
+    "but Kang.",
+    0.9,
+    0.55
+   ]
+  ],
+  "plan": [
+   [
+    "The Kang Dynasty was announced in July twenty twenty-two.",
+    1.04,
+    0.42
+   ]
+  ],
+  "quantumania": [
+   [
+    "Then Quantumania disappointed at the box office.",
+    1.02,
+    0.5
+   ],
+   [
+    "Then Quantumania got mixed reviews and disappointed at the box office.",
+    1.04,
+    0.5
+   ]
+  ],
+  "verdict": [
+   [
+    "In December twenty twenty-three,",
+    1.02,
+    0.16
+   ],
+   [
+    "Majors was found guilty of assault and harassment.",
+    0.95,
+    0.42
+   ]
+  ],
+  "parted": [
+   [
+    "Marvel dropped him that same day.",
+    0.94,
+    0.7
+   ]
+  ],
+  "doom": [
+   [
+    "In July twenty twenty-four,",
+    1.03,
+    0.16
+   ],
+   [
+    "Downey was revealed as Doom.",
+    0.93,
+    0.6
+   ],
+   [
+    "Downey was revealed as Doctor Doom.",
+    0.93,
+    0.6
+   ]
+  ],
+  "twist": [
+   [
+    "But Feige says Doom was well underway before Majors was fired.",
+    0.96,
+    0.5
+   ]
+  ],
+  "payoff": [
+   [
+    "The firing sped things up, he says,",
+    1.0,
+    0.3
+   ],
+   [
+    "but Doom came first.",
+    0.88,
+    0.0
+   ]
+  ]
+ }
+}
