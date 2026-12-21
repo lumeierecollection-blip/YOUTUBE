@@ -1,0 +1,155 @@
+{
+ "slug": "johnny-cash-coca-cola",
+ "checks": {
+  "picture_identical_to_render": true,
+  "resolution": "1080x1920",
+  "duration_s": 34.3,
+  "narration_s": 32.75,
+  "loudness_lufs": -16.07,
+  "true_peak_dbtp": -3.39,
+  "music_below_voice_db": 26.3,
+  "black_stretches": [],
+  "final_transcript": "Can you own the sound of a voice? In August 2025, a Coca-Cola football ad used a singer that Cash's estate says was picked to sound as close as possible to Johnny Cash. It wasn't Cash. It was a tribute singer. Cash's estate sued under Tennessee's Elvis Act, a 2024 law that protects a voice, and even a recognizable imitation of it. Coca-Cola denied infringing. This month, both sides agreed to drop the case for good, so no court has ruled whether that law covers a human sound alike.",
+  "words_not_in_script": [],
+  "other_voice_or_extra_words": false,
+  "music": {
+   "slot": "MUSIC_ATMOS_DARK",
+   "title": "KREATEN -09- Dark atmospheric and bored piano",
+   "creator": "Kreaten",
+   "licence": "CC BY 3.0",
+   "page": "https://www.jamendo.com/track/466945",
+   "openverse_id": "fd271c2a-04f8-411e-abf8-a08fe35b4f28",
+   "licence_checked_at_openverse": true
+  },
+  "passed": true
+ },
+ "music_candidates": [
+  {
+   "slot": "MUSIC_ATMOS_DARK",
+   "title": "KREATEN -09- Dark atmospheric and bored piano",
+   "creator": "Kreaten",
+   "library_licence": "by 3.0",
+   "openverse_licence": "by 3.0",
+   "page": "https://www.jamendo.com/track/466945"
+  }
+ ],
+ "seo": {
+  "title": "Coca-Cola Used a Johnny Cash Sound-Alike. Is That Legal?",
+  "summary": "A 2025 Coca-Cola ad used a tribute singer; Johnny Cash's estate sued under Tennessee's ELVIS Act, which protects a voice and recognizable imitations of it. Coca-Cola denied infringing, and in December 2026 the case was dismissed with prejudice, so no court ruled on sound-alikes.",
+  "hashtags": [
+   "#Shorts",
+   "#JohnnyCash",
+   "#CocaCola",
+   "#ELVISAct",
+   "#MusicLaw"
+  ],
+  "tags": [
+   "Johnny Cash",
+   "Coca-Cola",
+   "ELVIS Act",
+   "sound-alike",
+   "voice rights",
+   "right of publicity",
+   "Tennessee",
+   "tribute singer",
+   "court case",
+   "Court and Spotlight"
+  ],
+  "sources": [
+   "Music Business Worldwide: https://www.musicbusinessworldwide.com/one-year-on-johnny-cash-estate-and-coca-cola-end-elvis-act-lawsuit-over-sound-alike-singer-in-ad/",
+   "Law Commentary, Dec 2026: https://www.lawcommentary.com/articles/coca-cola-johnny-cash-voice-imitation-lawsuit-settlement"
+  ],
+  "thumb": {
+   "img": "cash",
+   "fy": 0.2,
+   "l1": "CAN YOU OWN",
+   "l2": "A VOICE?",
+   "tag": "CASH v. COCA-COLA",
+   "font": "abril-fatface/files/abril-fatface-latin-400-normal.woff2",
+   "tagfont": "courier-prime/files/courier-prime-latin-700-normal.woff2",
+   "ink": [
+    242,
+    234,
+    216
+   ],
+   "accent": [
+    157,
+    255,
+    184
+   ],
+   "band": [
+    10,
+    11,
+    9
+   ],
+   "style": "scope"
+  }
+ },
+ "assets": {
+  "coke": {
+   "subject": "Coca-Cola bottles (not the advertisement)",
+   "credit": "COCA-COLA BOTTLES \u00b7 ROWANSWIKI (CC0)",
+   "rights": null,
+   "page": null,
+   "file": "File:Coca-Cola Bottles Alaska 2010.jpg",
+   "file_page": "https://commons.wikimedia.org/wiki/File:Coca-Cola_Bottles_Alaska_2010.jpg",
+   "licence": "CC0",
+   "artist": "Rowanswiki",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Coca-Cola_Bottles_Alaska_2010.jpg/1920px-Coca-Cola_Bottles_Alaska_2010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "sha256": "35ba25366a0be740e211eaec5901f0b604badbc8f7d0bd333b3924c38c5f4308",
+   "saved": "coke.jpg"
+  },
+  "cash": {
+   "subject": "Johnny Cash, 1977 publicity photo",
+   "credit": "JOHNNY CASH, 1977 \u00b7 CBS TELEVISION (PUBLIC DOMAIN)",
+   "rights": null,
+   "page": null,
+   "file": "File:Johnny Cash 1977.jpg",
+   "file_page": "https://commons.wikimedia.org/wiki/File:Johnny_Cash_1977.jpg",
+   "licence": "Public domain",
+   "artist": "CBS Television",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Johnny_Cash_1977.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "sha256": "2de5912470b86e65d443cc72dc920892ccc3a0fb863d65112b4a4b9172b1ed24",
+   "saved": "cash.jpg"
+  },
+  "cash2": {
+   "subject": "Johnny Cash performing, 1964 Columbia Records photo",
+   "credit": "JOHNNY CASH, 1964 \u00b7 COLUMBIA RECORDS (PUBLIC DOMAIN)",
+   "rights": null,
+   "page": null,
+   "file": "File:Johnny Cash (1964).png",
+   "file_page": "https://commons.wikimedia.org/wiki/File:Johnny_Cash_(1964).png",
+   "licence": "Public domain",
+   "artist": "Columbia Records",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Johnny_Cash_%281964%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "sha256": "75a2697dafba5942e4ac5ffbaf2ab9f169b2c3ec6db60f4173c28112dd972e16",
+   "saved": "cash2.jpg"
+  },
+  "capitol": {
+   "subject": "Tennessee State Capitol, Nashville",
+   "credit": "TENNESSEE STATE CAPITOL \u00b7 COMMONS (PUBLIC DOMAIN)",
+   "rights": null,
+   "page": null,
+   "file": "File:Tennessee State Capitol 2009.jpg",
+   "file_page": "https://commons.wikimedia.org/wiki/File:Tennessee_State_Capitol_2009.jpg",
+   "licence": "Public domain",
+   "artist": "Kaldari",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Tennessee_State_Capitol_2009.jpg/1920px-Tennessee_State_Capitol_2009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "sha256": "f7f7dff3d53075a6299f4e3d118f41eeb40668b358d8beec245eff97106ea8fc",
+   "saved": "capitol.jpg"
+  },
+  "elvis": {
+   "subject": "Tennessee Governor Bill Lee and Gebre Waddell after the passage of the ELVIS Act",
+   "credit": "GOV. BILL LEE AFTER THE ELVIS ACT PASSED \u00b7 COMMONS (CC0)",
+   "rights": null,
+   "page": null,
+   "file": "File:Tennessee Governor Bill Lee and Gebre Waddell after the passage of the ELVIS Act.jpg",
+   "file_page": "https://commons.wikimedia.org/wiki/File:Tennessee_Governor_Bill_Lee_and_Gebre_Waddell_after_the_passage_of_the_ELVIS_Act.jpg",
+   "licence": "CC0",
+   "artist": "DMWare",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Tennessee_Governor_Bill_Lee_and_Gebre_Waddell_after_the_passage_of_the_ELVIS_Act.jpg/1920px-Tennessee_Governor_Bill_Lee_and_Gebre_Waddell_after_the_passage_of_the_ELVIS_Act.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "sha256": "3dc52c35792fffd7400481df867f97e0ddd861ea50c4883518c29c15b8dac265",
+   "saved": "elvis.jpg"
+  }
+ }
+}

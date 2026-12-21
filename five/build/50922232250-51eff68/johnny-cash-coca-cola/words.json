@@ -1,0 +1,663 @@
+{
+ "version": 1,
+ "source": "kokoro directed chunks + faster-whisper alignment (80/90 words matched)",
+ "voice": "am_fenrir",
+ "words": [
+  {
+   "text": "Can",
+   "start": 0.0,
+   "end": 0.24,
+   "sentence": 0
+  },
+  {
+   "text": "you",
+   "start": 0.24,
+   "end": 0.34,
+   "sentence": 0
+  },
+  {
+   "text": "own",
+   "start": 0.34,
+   "end": 0.52,
+   "sentence": 0
+  },
+  {
+   "text": "the",
+   "start": 0.52,
+   "end": 0.64,
+   "sentence": 0
+  },
+  {
+   "text": "sound",
+   "start": 0.64,
+   "end": 0.86,
+   "sentence": 0
+  },
+  {
+   "text": "of",
+   "start": 0.86,
+   "end": 1.02,
+   "sentence": 0
+  },
+  {
+   "text": "a",
+   "start": 1.02,
+   "end": 1.04,
+   "sentence": 0
+  },
+  {
+   "text": "voice?",
+   "start": 1.04,
+   "end": 1.34,
+   "sentence": 0
+  },
+  {
+   "text": "In",
+   "start": 2.18,
+   "end": 2.26,
+   "sentence": 1
+  },
+  {
+   "text": "August",
+   "start": 2.26,
+   "end": 2.48,
+   "sentence": 1
+  },
+  {
+   "text": "twenty",
+   "start": 2.48,
+   "end": 3.005,
+   "sentence": 1
+  },
+  {
+   "text": "twenty-five,",
+   "start": 3.005,
+   "end": 3.88,
+   "sentence": 1
+  },
+  {
+   "text": "a",
+   "start": 3.88,
+   "end": 3.96,
+   "sentence": 1
+  },
+  {
+   "text": "Coca-Cola",
+   "start": 3.96,
+   "end": 4.66,
+   "sentence": 1
+  },
+  {
+   "text": "football",
+   "start": 4.66,
+   "end": 4.88,
+   "sentence": 1
+  },
+  {
+   "text": "ad",
+   "start": 4.88,
+   "end": 5.36,
+   "sentence": 1
+  },
+  {
+   "text": "used",
+   "start": 5.36,
+   "end": 5.74,
+   "sentence": 1
+  },
+  {
+   "text": "a",
+   "start": 5.74,
+   "end": 5.94,
+   "sentence": 1
+  },
+  {
+   "text": "singer",
+   "start": 5.94,
+   "end": 6.2,
+   "sentence": 1
+  },
+  {
+   "text": "that",
+   "start": 6.2,
+   "end": 6.5,
+   "sentence": 1
+  },
+  {
+   "text": "Cash's",
+   "start": 6.5,
+   "end": 6.82,
+   "sentence": 1
+  },
+  {
+   "text": "estate",
+   "start": 6.82,
+   "end": 7.36,
+   "sentence": 1
+  },
+  {
+   "text": "says",
+   "start": 7.36,
+   "end": 7.78,
+   "sentence": 1
+  },
+  {
+   "text": "was",
+   "start": 7.78,
+   "end": 8.12,
+   "sentence": 1
+  },
+  {
+   "text": "picked",
+   "start": 8.12,
+   "end": 8.36,
+   "sentence": 1
+  },
+  {
+   "text": "to",
+   "start": 8.36,
+   "end": 8.62,
+   "sentence": 1
+  },
+  {
+   "text": "sound",
+   "start": 8.62,
+   "end": 8.9,
+   "sentence": 1
+  },
+  {
+   "text": "as",
+   "start": 8.9,
+   "end": 9.2,
+   "sentence": 1
+  },
+  {
+   "text": "close",
+   "start": 9.2,
+   "end": 9.46,
+   "sentence": 1
+  },
+  {
+   "text": "as",
+   "start": 9.46,
+   "end": 9.78,
+   "sentence": 1
+  },
+  {
+   "text": "possible",
+   "start": 9.78,
+   "end": 10.26,
+   "sentence": 1
+  },
+  {
+   "text": "to",
+   "start": 10.26,
+   "end": 10.5,
+   "sentence": 1
+  },
+  {
+   "text": "Johnny",
+   "start": 10.5,
+   "end": 10.74,
+   "sentence": 1
+  },
+  {
+   "text": "Cash.",
+   "start": 10.74,
+   "end": 11.04,
+   "sentence": 1
+  },
+  {
+   "text": "It",
+   "start": 11.66,
+   "end": 11.92,
+   "sentence": 2
+  },
+  {
+   "text": "wasn't",
+   "start": 11.92,
+   "end": 12.26,
+   "sentence": 2
+  },
+  {
+   "text": "Cash.",
+   "start": 12.26,
+   "end": 12.46,
+   "sentence": 2
+  },
+  {
+   "text": "It",
+   "start": 12.96,
+   "end": 13.12,
+   "sentence": 3
+  },
+  {
+   "text": "was",
+   "start": 13.12,
+   "end": 13.24,
+   "sentence": 3
+  },
+  {
+   "text": "a",
+   "start": 13.24,
+   "end": 13.34,
+   "sentence": 3
+  },
+  {
+   "text": "tribute",
+   "start": 13.34,
+   "end": 13.6,
+   "sentence": 3
+  },
+  {
+   "text": "singer.",
+   "start": 13.6,
+   "end": 13.96,
+   "sentence": 3
+  },
+  {
+   "text": "Cash's",
+   "start": 13.96,
+   "end": 14.633,
+   "sentence": 4
+  },
+  {
+   "text": "estate",
+   "start": 14.633,
+   "end": 15.44,
+   "sentence": 4
+  },
+  {
+   "text": "sued",
+   "start": 15.44,
+   "end": 15.74,
+   "sentence": 4
+  },
+  {
+   "text": "under",
+   "start": 15.74,
+   "end": 15.98,
+   "sentence": 4
+  },
+  {
+   "text": "Tennessee's",
+   "start": 15.98,
+   "end": 16.62,
+   "sentence": 4
+  },
+  {
+   "text": "ELVIS",
+   "start": 16.62,
+   "end": 16.8,
+   "sentence": 4
+  },
+  {
+   "text": "Act,",
+   "start": 16.8,
+   "end": 17.18,
+   "sentence": 4
+  },
+  {
+   "text": "a",
+   "start": 17.6,
+   "end": 17.66,
+   "sentence": 4
+  },
+  {
+   "text": "twenty",
+   "start": 17.66,
+   "end": 17.81,
+   "sentence": 4
+  },
+  {
+   "text": "twenty-four",
+   "start": 17.81,
+   "end": 18.06,
+   "sentence": 4
+  },
+  {
+   "text": "law",
+   "start": 18.06,
+   "end": 18.7,
+   "sentence": 4
+  },
+  {
+   "text": "that",
+   "start": 18.7,
+   "end": 18.96,
+   "sentence": 4
+  },
+  {
+   "text": "protects",
+   "start": 18.96,
+   "end": 19.24,
+   "sentence": 4
+  },
+  {
+   "text": "a",
+   "start": 19.24,
+   "end": 19.46,
+   "sentence": 4
+  },
+  {
+   "text": "voice,",
+   "start": 19.46,
+   "end": 19.68,
+   "sentence": 4
+  },
+  {
+   "text": "and",
+   "start": 20.16,
+   "end": 20.2,
+   "sentence": 4
+  },
+  {
+   "text": "even",
+   "start": 20.2,
+   "end": 20.46,
+   "sentence": 4
+  },
+  {
+   "text": "a",
+   "start": 20.46,
+   "end": 20.6,
+   "sentence": 4
+  },
+  {
+   "text": "recognizable",
+   "start": 20.6,
+   "end": 21.26,
+   "sentence": 4
+  },
+  {
+   "text": "imitation",
+   "start": 21.26,
+   "end": 21.66,
+   "sentence": 4
+  },
+  {
+   "text": "of",
+   "start": 21.66,
+   "end": 22.32,
+   "sentence": 4
+  },
+  {
+   "text": "it.",
+   "start": 22.32,
+   "end": 22.44,
+   "sentence": 4
+  },
+  {
+   "text": "Coca-Cola",
+   "start": 22.44,
+   "end": 23.66,
+   "sentence": 5
+  },
+  {
+   "text": "denied",
+   "start": 23.66,
+   "end": 23.84,
+   "sentence": 5
+  },
+  {
+   "text": "infringing.",
+   "start": 23.84,
+   "end": 24.28,
+   "sentence": 5
+  },
+  {
+   "text": "This",
+   "start": 24.78,
+   "end": 25.26,
+   "sentence": 6
+  },
+  {
+   "text": "month,",
+   "start": 25.26,
+   "end": 25.5,
+   "sentence": 6
+  },
+  {
+   "text": "both",
+   "start": 25.66,
+   "end": 25.86,
+   "sentence": 6
+  },
+  {
+   "text": "sides",
+   "start": 25.86,
+   "end": 26.26,
+   "sentence": 6
+  },
+  {
+   "text": "agreed",
+   "start": 26.26,
+   "end": 26.62,
+   "sentence": 6
+  },
+  {
+   "text": "to",
+   "start": 26.62,
+   "end": 26.8,
+   "sentence": 6
+  },
+  {
+   "text": "drop",
+   "start": 26.8,
+   "end": 27.0,
+   "sentence": 6
+  },
+  {
+   "text": "the",
+   "start": 27.0,
+   "end": 27.14,
+   "sentence": 6
+  },
+  {
+   "text": "case",
+   "start": 27.14,
+   "end": 27.34,
+   "sentence": 6
+  },
+  {
+   "text": "for",
+   "start": 27.34,
+   "end": 27.56,
+   "sentence": 6
+  },
+  {
+   "text": "good,",
+   "start": 27.56,
+   "end": 27.8,
+   "sentence": 6
+  },
+  {
+   "text": "so",
+   "start": 28.26,
+   "end": 28.36,
+   "sentence": 6
+  },
+  {
+   "text": "no",
+   "start": 28.36,
+   "end": 28.52,
+   "sentence": 6
+  },
+  {
+   "text": "court",
+   "start": 28.52,
+   "end": 28.76,
+   "sentence": 6
+  },
+  {
+   "text": "has",
+   "start": 28.76,
+   "end": 29.04,
+   "sentence": 6
+  },
+  {
+   "text": "ruled",
+   "start": 29.04,
+   "end": 29.28,
+   "sentence": 6
+  },
+  {
+   "text": "whether",
+   "start": 29.28,
+   "end": 29.7,
+   "sentence": 6
+  },
+  {
+   "text": "that",
+   "start": 29.7,
+   "end": 30.0,
+   "sentence": 6
+  },
+  {
+   "text": "law",
+   "start": 30.0,
+   "end": 30.22,
+   "sentence": 6
+  },
+  {
+   "text": "covers",
+   "start": 30.22,
+   "end": 30.64,
+   "sentence": 6
+  },
+  {
+   "text": "a",
+   "start": 30.64,
+   "end": 30.86,
+   "sentence": 6
+  },
+  {
+   "text": "human",
+   "start": 30.86,
+   "end": 31.16,
+   "sentence": 6
+  },
+  {
+   "text": "sound-alike.",
+   "start": 31.16,
+   "end": 32.751,
+   "sentence": 6
+  }
+ ],
+ "sentences": [
+  {
+   "text": "Can you own the sound of a voice?",
+   "start": 0.0,
+   "end": 1.34
+  },
+  {
+   "text": "In August twenty twenty-five, a Coca-Cola football ad used a singer that Cash's estate says was picked to sound as close as possible to Johnny Cash.",
+   "start": 2.18,
+   "end": 11.04
+  },
+  {
+   "text": "It wasn't Cash.",
+   "start": 11.66,
+   "end": 12.46
+  },
+  {
+   "text": "It was a tribute singer.",
+   "start": 12.96,
+   "end": 13.96
+  },
+  {
+   "text": "Cash's estate sued under Tennessee's ELVIS Act, a twenty twenty-four law that protects a voice, and even a recognizable imitation of it.",
+   "start": 13.96,
+   "end": 22.44
+  },
+  {
+   "text": "Coca-Cola denied infringing.",
+   "start": 22.44,
+   "end": 24.28
+  },
+  {
+   "text": "This month, both sides agreed to drop the case for good, so no court has ruled whether that law covers a human sound-alike.",
+   "start": 24.78,
+   "end": 32.751
+  }
+ ],
+ "direction": [
+  {
+   "chunk": "Can you own the sound of a voice?",
+   "speed": 0.95,
+   "pause_after": 0.5,
+   "phonemes": "k\u00e6n ju\u02d0 \u02c8o\u028an \u00f0\u0259 s\u02c8a\u028and \u0259v\u0259 v\u02c8\u0254\u026as?",
+   "names": {}
+  },
+  {
+   "chunk": "In August twenty twenty-five,",
+   "speed": 1.0,
+   "pause_after": 0.1,
+   "phonemes": "\u026an \u02c8\u0254\u02d0\u0261\u0259st tw\u02c8\u025bnti tw\u02c8\u025bntif\u02c8a\u026av,",
+   "names": {}
+  },
+  {
+   "chunk": "a Coca-Cola football ad used a singer that Cash's estate says was picked to sound as close as possible to Johnny Cash.",
+   "speed": 1.02,
+   "pause_after": 0.35,
+   "phonemes": "\u0250 k\u02c8o\u028ak\u0259k\u02c8o\u028al\u0259 f\u02c8\u028atb\u0254\u02d0l \u02c8\u00e6d j\u02c8u\u02d0zd \u0250 s\u02c8\u026a\u014b\u025a \u00f0\u00e6t k\u02c8\u00e6\u0283\u1d7bz \u1d7bst\u02c8e\u026at s\u02c8\u025bz w\u028cz p\u02c8\u026akt t\u0259 s\u02c8a\u028and \u00e6z kl\u02c8o\u028as \u00e6z p\u02c8\u0251\u02d0s\u1d7bb\u0259l t\u0259 d\u0292\u02c8\u0251\u02d0ni k\u02c8\u00e6\u0283.",
+   "names": {}
+  },
+  {
+   "chunk": "It wasn't Cash.",
+   "speed": 0.9,
+   "pause_after": 0.2,
+   "phonemes": "\u026at w\u02c8\u028cznt k\u02c8\u00e6\u0283.",
+   "names": {}
+  },
+  {
+   "chunk": "It was a tribute singer.",
+   "speed": 0.95,
+   "pause_after": 0.5,
+   "phonemes": "\u026at w\u028cz\u0250 t\u0279\u02c8\u026abju\u02d0t s\u02c8\u026a\u014b\u025a.",
+   "names": {}
+  },
+  {
+   "chunk": "Cash's estate sued under Tennessee's ELVIS Act,",
+   "speed": 1.0,
+   "pause_after": 0.15,
+   "phonemes": "k\u02c8\u00e6\u0283\u1d7bz \u1d7bst\u02c8e\u026at s\u02c8u\u02d0d \u02cc\u028cnd\u025a t\u02cc\u025bn\u0259s\u02c8i\u02d0z \u02c8\u025blv\u026as \u02c8\u00e6kt,",
+   "names": {}
+  },
+  {
+   "chunk": "a twenty twenty-four law that protects a voice,",
+   "speed": 1.0,
+   "pause_after": 0.1,
+   "phonemes": "\u0250 tw\u02c8\u025bnti tw\u02c8\u025bntif\u02c8\u0254\u02d0\u0279 l\u02c8\u0254\u02d0 \u00f0\u00e6t p\u0279\u0259t\u02c8\u025bkts \u0250 v\u02c8\u0254\u026as,",
+   "names": {}
+  },
+  {
+   "chunk": "and even a recognizable imitation of it.",
+   "speed": 0.96,
+   "pause_after": 0.45,
+   "phonemes": "\u00e6nd \u02c8i\u02d0v\u0259n \u0250 \u0279\u02c8\u025bk\u0259\u0261n\u02cca\u026az\u0259b\u0259l \u02cc\u026am\u026at\u02c8e\u026a\u0283\u0259n \u028cv \u026at.",
+   "names": {}
+  },
+  {
+   "chunk": "Coca-Cola denied infringing.",
+   "speed": 0.98,
+   "pause_after": 0.4,
+   "phonemes": "k\u02c8o\u028ak\u0259k\u02c8o\u028al\u0259 d\u1d7bn\u02c8a\u026ad \u026anf\u0279\u02c8\u026and\u0292\u026a\u014b.",
+   "names": {}
+  },
+  {
+   "chunk": "This month, both sides agreed to drop the case for good,",
+   "speed": 1.0,
+   "pause_after": 0.18,
+   "phonemes": "\u00f0\u026as m\u02c8\u028cn\u03b8, b\u02c8o\u028a\u03b8 s\u02c8a\u026adz \u0250\u0261\u0279\u02c8i\u02d0d t\u0259 d\u0279\u02c8\u0251\u02d0p \u00f0\u0259 k\u02c8e\u026as f\u0254\u02d0\u0279 \u0261\u02c8\u028ad,",
+   "names": {}
+  },
+  {
+   "chunk": "so no court has ruled whether that law covers a human sound-alike.",
+   "speed": 0.98,
+   "pause_after": 0.6,
+   "phonemes": "s\u02cco\u028a n\u02c8o\u028a k\u02c8\u0254\u02d0\u0279t h\u0250z \u0279\u02c8u\u02d0ld w\u02c8\u025b\u00f0\u025a \u00f0\u00e6t l\u02c8\u0254\u02d0 k\u02c8\u028cv\u025az \u0250 hj\u02c8u\u02d0m\u0259n s\u02c8a\u028and\u0250l\u02c8a\u026ak.",
+   "names": {}
+  }
+ ]
+}
