@@ -1,0 +1,29 @@
+rendered by the channel render hook (reference engine); see reports/openamm-*.log
+{
+  "engine": "SousekiL/vox-style-video (Remotion 4.0.537), paper/grain/mark primitives from its src/collage modules",
+  "look": "end-credit crawl on black: credit-style blocks for the Short's own three items rolling upward, a spinning record, inset stills; constant crawl, no camera cuts",
+  "scene_pictures": [
+    [
+      "keyart"
+    ],
+    [],
+    [],
+    [
+      "doomCastle"
+    ],
+    [
+      "xavier"
+    ],
+    [
+      "redHulk",
+      "savage"
+    ],
+    [
+      "worldC"
+    ]
+  ],
+  "one_file_in_two_slots": false,
+  "remotion_command": "remotion render src/nrp/index.ts NrpShort /home/runner/work/_temp/out/render/reports/remotion-raw.mp4 --concurrency=2 --timeout=180000 --pixel-format=yuv420p --log=info",
+  "frames": 966,
+  "fps": 30
+}
