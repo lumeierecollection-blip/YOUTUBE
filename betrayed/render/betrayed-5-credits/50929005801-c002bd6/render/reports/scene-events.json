@@ -1,0 +1,39 @@
+[
+  {
+    "kind": "tick",
+    "t": 5.08,
+    "label": "01",
+    "visual": "credit block 01 rises in",
+    "why": "tied to the visual event named"
+  },
+  {
+    "kind": "swish",
+    "t": 9.24,
+    "label": "record change",
+    "visual": "the record label flips to the second song",
+    "why": "tied to the visual event named",
+    "level": 0.35
+  },
+  {
+    "kind": "tick",
+    "t": 16.84,
+    "label": "02",
+    "visual": "credit block 02 rises in",
+    "why": "tied to the visual event named"
+  },
+  {
+    "kind": "tick",
+    "t": 21.62,
+    "label": "03",
+    "visual": "credit block 03 rises in",
+    "why": "tied to the visual event named"
+  },
+  {
+    "kind": "lowhit",
+    "t": 27.19,
+    "label": "BATTLEWORLD",
+    "visual": "BATTLEWORLD title lands",
+    "why": "tied to the visual event named",
+    "level": 0.5
+  }
+]
