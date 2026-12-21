@@ -1,0 +1,193 @@
+{
+ "slug": "top-gun-copyright",
+ "checks": {
+  "picture_identical_to_render": true,
+  "resolution": "1080x1920",
+  "duration_s": 33.23,
+  "narration_s": 32.76,
+  "loudness_lufs": -15.98,
+  "true_peak_dbtp": -3.6,
+  "music_below_voice_db": 23.3,
+  "black_stretches": [],
+  "final_transcript": "In 1983, a magazine story called Top Guns followed pilots at the Navy's fighter weapons school. Paramount licensed it, and three years later, Tom Cruise was flying in Top Gun. Ehud Yonez's family says the rights came back to them in 2020, before Maverick earned about one and a half billion dollars. A judge rejected their suit. The appeals court put it this way, what is protected is not similar, and what is similar is not protected. On December 7, the Supreme Court declined to hear it, so those rulings stand.",
+  "words_not_in_script": [
+   "yonez",
+   "7"
+  ],
+  "other_voice_or_extra_words": false,
+  "music": {
+   "slot": "MUSIC_HISTORY_DOC",
+   "title": "Documentary Background",
+   "creator": "Soundrider/Dope",
+   "licence": "CC BY 3.0",
+   "page": "https://www.jamendo.com/track/1670561",
+   "openverse_id": "1ec7ba83-38b0-43ed-83bf-f165c08846b3",
+   "licence_checked_at_openverse": true
+  },
+  "passed": true
+ },
+ "music_candidates": [
+  {
+   "slot": "MUSIC_HISTORY_DOC",
+   "title": "Documentary Background",
+   "creator": "Soundrider/Dope",
+   "library_licence": "by 3.0",
+   "openverse_licence": "by 3.0",
+   "page": "https://www.jamendo.com/track/1670561"
+  }
+ ],
+ "seo": {
+  "title": "Who Owns Top Gun? The Supreme Court Just Answered",
+  "summary": "A 1983 magazine story inspired Top Gun. The writer's family said the rights came back to them in 2020, before Top Gun: Maverick earned about $1.5 billion. A judge and the Ninth Circuit rejected the claim, and on December 7, 2026 the Supreme Court declined to hear it.",
+  "hashtags": [
+   "#Shorts",
+   "#TopGun",
+   "#TopGunMaverick",
+   "#TomCruise",
+   "#SupremeCourt"
+  ],
+  "tags": [
+   "Top Gun",
+   "Top Gun Maverick",
+   "Tom Cruise",
+   "Paramount",
+   "Supreme Court",
+   "copyright",
+   "Ehud Yonay",
+   "Ninth Circuit",
+   "court case",
+   "Court and Spotlight"
+  ],
+  "sources": [
+   "Reuters via CP24, Dec 7 2026: https://www.cp24.com/news/entertainment/2026/12/07/us-supreme-court-turns-away-top-gun-maverick-copyright-dispute/",
+   "Law Commentary, Dec 9 2026: https://www.lawcommentary.com/articles/top-gun-maverick-copyright-supreme-court"
+  ],
+  "thumb": {
+   "img": "maverick",
+   "fy": 0.35,
+   "l1": "WHO OWNS",
+   "l2": "TOP GUN?",
+   "tag": "SUPREME COURT \u00b7 DEC 2026",
+   "font": "oswald/files/oswald-latin-700-normal.woff2",
+   "tagfont": "share-tech-mono/files/share-tech-mono-latin-400-normal.woff2",
+   "ink": [
+    234,
+    252,
+    255
+   ],
+   "accent": [
+    255,
+    180,
+    58
+   ],
+   "band": [
+    4,
+    16,
+    28
+   ],
+   "style": "hud"
+  }
+ },
+ "assets": {
+  "launch": {
+   "subject": "An F/A-18F Super Hornet launches from USS Carl Vinson (U.S. Navy photo, 2010); illustration of Navy fighter flying, not a still from the films",
+   "credit": "PHOTOS: U.S. NAVY (PUBLIC DOMAIN) \u00b7 CRUISE PICTURED IN 2022",
+   "rights": null,
+   "page": null,
+   "file": "File:US Navy 101202-N-2055M-383 An F-A-18F Super Hornet assigned to Strike Fighter Squadron (VFA) 22 launches from the aircraft carrier USS Carl Vinson.jpg",
+   "file_page": "https://commons.wikimedia.org/wiki/File:US_Navy_101202-N-2055M-383_An_F-A-18F_Super_Hornet_assigned_to_Strike_Fighter_Squadron_(VFA)_22_launches_from_the_aircraft_carrier_USS_Carl_Vinson.jpg",
+   "licence": "Public domain",
+   "artist": "U.S. Navy photo by Mass Communication Specialist 3rd Class Travis K. Mendoza",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/US_Navy_101202-N-2055M-383_An_F-A-18F_Super_Hornet_assigned_to_Strike_Fighter_Squadron_%28VFA%29_22_launches_from_the_aircraft_carrier_USS_Carl_Vinson.jpg/1920px-US_Navy_101202-N-2055M-383_An_F-A-18F_Super_Hornet_assigned_to_Strike_Fighter_Squadron_%28VFA%29_22_launches_from_the_aircraft_carrier_USS_Carl_Vinson.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "sha256": "079b41cf73bc333100fbbb1a4937fe1a8c99906469517462a09df49d5046f9f1",
+   "saved": "launch.jpg"
+  },
+  "paramount": {
+   "subject": "Paramount Pictures logo (Commons, public domain as a simple trademark)",
+   "credit": "",
+   "rights": null,
+   "page": null,
+   "file": "File:Paramount Pictures Corporation logo.svg",
+   "file_page": "https://commons.wikimedia.org/wiki/File:Paramount_Pictures_Corporation_logo.svg",
+   "licence": "Public domain",
+   "artist": "\u2122/\u00aeParamount Global",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Paramount_Pictures_Corporation_logo.svg/960px-Paramount_Pictures_Corporation_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "sha256": "fc5b5c6107ae0a3cec6afcfbcae76721c99469e48663ed08329f3a7fabf0f414",
+   "saved": "paramount.png"
+  },
+  "cruise": {
+   "subject": "Tom Cruise, May 2022 (U.S. Navy photo)",
+   "credit": "U.S. NAVY PHOTO \u00b7 PUBLIC DOMAIN",
+   "rights": null,
+   "page": null,
+   "file": "File:Tom Cruise Maverick 2022.jpg",
+   "file_page": "https://commons.wikimedia.org/wiki/File:Tom_Cruise_Maverick_2022.jpg",
+   "licence": "Public domain",
+   "artist": "U.S. Navy photo by Mass Communication Specialist 2nd Class Keenan Daniels",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Tom_Cruise_Maverick_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "sha256": "4e9af11048622d1a891163ce5df96c0e65743e97e3235bcc49783900b2402a03",
+   "saved": "cruise.jpg"
+  },
+  "maverick": {
+   "subject": "Tom Cruise in the cockpit in Top Gun: Maverick (Paramount still)",
+   "credit": "TOP GUN: MAVERICK \u00b7 PARAMOUNT PICTURES, VIA THEWRAP",
+   "rights": "Paramount Pictures film still as published by TheWrap; used as commentary",
+   "page": "https://www.thewrap.com/industry-news/public-policy-legal/top-gun-magazine-article-heirs-appeal-paramount-lawsuit/",
+   "url": "https://www.thewrap.com/wp-content/uploads/2025/11/Top-Gun-Maverick.jpg",
+   "sha256": "1ee9d60d55f6eb71bfdd5d7bbd15f9766bbb2d5ce4037d1b51252508147dd270",
+   "saved": "maverick.jpg"
+  },
+  "court9": {
+   "subject": "Ninth Circuit judges hearing an unrelated 2010 case; archive footage of the court only",
+   "credit": "NINTH CIRCUIT COURTROOM, 2010 ARCHIVE \u00b7 U.S. COURTS (PUBLIC DOMAIN)",
+   "rights": null,
+   "page": null,
+   "file": "File:10-16696, 10-16751 - Perry v. Schwarzenegger - Part 2 - Merits.webm",
+   "file_page": "https://commons.wikimedia.org/wiki/File:10-16696,_10-16751_-_Perry_v._Schwarzenegger_-_Part_2_-_Merits.webm",
+   "licence": "Public domain",
+   "artist": "United States Court of Appeals for the Ninth Circuit",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/10-16696%2C_10-16751_-_Perry_v._Schwarzenegger_-_Part_2_-_Merits.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "sha256": "15a64f2a0507757f4867680e7b28b26377c0a88679ec4a1f143190197d0920f0",
+   "saved": "court9.mp4"
+  },
+  "scotus": {
+   "subject": "The U.S. Supreme Court building",
+   "credit": "U.S. SUPREME COURT BUILDING \u00b7 WIKIMEDIA COMMONS (CC0)",
+   "rights": null,
+   "page": null,
+   "file": "File:Supreme Court Building, Washington (Unsplash).jpg",
+   "file_page": "https://commons.wikimedia.org/wiki/File:Supreme_Court_Building,_Washington_(Unsplash).jpg",
+   "licence": "CC0",
+   "artist": "Claire Anderson claireandy",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Supreme_Court_Building%2C_Washington_%28Unsplash%29.jpg/1920px-Supreme_Court_Building%2C_Washington_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "sha256": "db4e61256bb3e546cdc24bb371b14099afa57931556fb32311e7387c67894f14",
+   "saved": "scotus.jpg"
+  },
+  "launchC": {
+   "subject": "F/A-18F Super Hornets launch from USS Abraham Lincoln (U.S. Navy video); illustration, not film footage",
+   "credit": "FOOTAGE: U.S. NAVY (PUBLIC DOMAIN) \u00b7 CRUISE PICTURED IN 2022",
+   "rights": null,
+   "page": null,
+   "file": "File:F-A-18F Super Hornets launch from USS Abraham Lincoln (999721).webm",
+   "file_page": "https://commons.wikimedia.org/wiki/File:F-A-18F_Super_Hornets_launch_from_USS_Abraham_Lincoln_(999721).webm",
+   "licence": "Public domain",
+   "artist": "[null Courtesy]",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/F-A-18F_Super_Hornets_launch_from_USS_Abraham_Lincoln_%28999721%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "sha256": "9440c4690363c10a49083dcb47e1174b618a0cf500a2bbc6a9aa4d64ce52d1ee",
+   "saved": "launchC.mp4"
+  },
+  "tomcat": {
+   "subject": "A Navy F-14A Tomcat in flight, about 1978: the era of the 1983 article",
+   "credit": "NAVY F-14A TOMCAT, ABOUT 1978 \u00b7 U.S. NAVY (PUBLIC DOMAIN)",
+   "rights": null,
+   "page": null,
+   "file": "File:Grumman F-14A Tomcat of VF-84 in flight, circa in 1978.jpg",
+   "file_page": "https://commons.wikimedia.org/wiki/File:Grumman_F-14A_Tomcat_of_VF-84_in_flight,_circa_in_1978.jpg",
+   "licence": "Public domain",
+   "artist": "U.S. Navy",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Grumman_F-14A_Tomcat_of_VF-84_in_flight%2C_circa_in_1978.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "sha256": "377380aef1ce6243c2dc451b9a881e67096144015004b3ad8588d871d92b645d",
+   "saved": "tomcat.jpg"
+  }
+ }
+}
