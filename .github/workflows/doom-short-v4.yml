@@ -1,0 +1,96 @@
+name: doom-short-v4
+# Doom Short v4 (channel court-and-spotlight-hybrid-v4). v1, v2 and their workflows are left as they were.
+# MODE file in the channel folder picks the job: "scout" lists licensed Commons candidates with thumbnails; "prep" runs the
+# claim gate, narration, pictures and cut-outs and stops before the video render (for still checks); "render" renders the Short.
+# Either way the result is committed to the branch claude/doom-short-v2-renders (never main), so it can be reviewed
+# without downloading an artifact. No secrets are used and nothing is uploaded or published anywhere.
+on:
+  push:
+    branches: ["claude/doom-short-v4"]
+    paths:
+      - "platform/nrp/channels/court-and-spotlight-hybrid-v4/**"
+      - ".github/workflows/doom-short-v4.yml"
+  workflow_dispatch:
+concurrency:
+  group: doom-short-v4
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            platform/nrp
+            platform/production
+            config/map-palette.json
+            config/nrp-palettes.json
+            src/utils/tts_words.py
+          sparse-checkout-cone-mode: false
+      - name: Mode
+        id: m
+        run: echo "mode=$(tr -d '[:space:]' < platform/nrp/channels/court-and-spotlight-hybrid-v4/MODE)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Scout Commons
+        if: steps.m.outputs.mode == 'scout'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip3 install --quiet yt-dlp pillow
+          python3 platform/nrp/channels/court-and-spotlight-hybrid-v4/scout.py "$RUNNER_TEMP/out"
+      - name: Install tools
+        if: steps.m.outputs.mode != 'scout'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg bc jq fonts-dejavu-core rsync
+          pip3 install --quiet faster-whisper "av==15.1.0" kokoro-onnx soundfile numpy scipy pillow
+          mkdir -p /tmp/kk; B=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          curl -fsSL -o /tmp/kk/kokoro-v1.0.onnx $B/kokoro-v1.0.onnx
+          curl -fsSL -o /tmp/kk/voices-v1.0.bin $B/voices-v1.0.bin
+      - uses: browser-actions/setup-chrome@v1
+        if: steps.m.outputs.mode != 'scout'
+        id: chrome
+        with:
+          chrome-version: stable
+      - name: Render
+        if: steps.m.outputs.mode != 'scout'
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+          KOKORO_MODEL: /tmp/kk/kokoro-v1.0.onnx
+          KOKORO_VOICES: /tmp/kk/voices-v1.0.bin
+          TTS_PROVIDER: kokoro
+          KOKORO_VOICE: bm_george
+          NRP_PREP: ${{ steps.m.outputs.mode == 'prep' && '1' || '' }}
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/out"
+          node platform/nrp/run-channel.mjs court-and-spotlight-hybrid-v4 --out "$RUNNER_TEMP/out" 2>&1 | tee "$RUNNER_TEMP/out/run.log"
+      - name: Audio checks (other voices, speech in the SFX stem, music stem silent)
+        if: steps.m.outputs.mode == 'render'
+        run: python3 platform/nrp/channels/court-and-spotlight-hybrid-v4/speechcheck.py "$RUNNER_TEMP/out" 2>&1 | tee -a "$RUNNER_TEMP/out/run.log"; exit ${PIPESTATUS[0]}
+      - name: Commit the result to claude/doom-short-v2-renders
+        if: always()
+        env:
+          TOKEN: ${{ github.token }}
+          MODE: ${{ steps.m.outputs.mode }}
+        run: |
+          set -e
+          [ -d "$RUNNER_TEMP/out" ] || { echo "no output"; exit 0; }
+          OUTB=claude/doom-short-v2-renders
+          DEST="v4/$MODE/${GITHUB_RUN_ID}-${GITHUB_SHA::7}"
+          P=$RUNNER_TEMP/pub; mkdir -p "$P"; cd "$P"
+          git init -q; git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git fetch -q --depth 1 origin "$OUTB"; then git checkout -q -b "$OUTB" FETCH_HEAD; else git checkout -q --orphan "$OUTB"; fi
+          mkdir -p "$DEST"
+          rsync -a --exclude 'audio/variant-*' --exclude 'reports/hyperframes-project' --exclude '*.wav' --exclude 'frames' "$RUNNER_TEMP/out/" "$DEST/" || cp -r "$RUNNER_TEMP/out/." "$DEST/"
+          find "$DEST" -type f -size +90M -print -delete
+          echo "run ${GITHUB_RUN_ID}, source commit ${GITHUB_SHA}, mode ${MODE}, job status ${{ job.status }}" > "$DEST/RUN.txt"
+          git add -A; git commit -q -m "doom-short-v4 ${MODE} output, run ${GITHUB_RUN_ID} (source ${GITHUB_SHA::7})"
+          for i in 1 2 3; do git push -q origin "HEAD:$OUTB" && break; git fetch -q --depth 1 origin "$OUTB" && git rebase -q FETCH_HEAD || true; sleep 5; done
