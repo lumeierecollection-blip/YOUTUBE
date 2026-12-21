@@ -26,13 +26,13 @@ for i in range(300): d.line([(0, H - 300 + i), (W, H - 300 + i)], fill=int(215 *
 c = Image.composite(Image.new("RGB", (W, H), (10, 10, 12)), c, shade)
 d = ImageDraw.Draw(c)
 d.polygon([(632, 0), (652, 0), (648, H), (628, H)], fill=(200, 50, 43))
-f1 = ImageFont.truetype(io.BytesIO(FONT), 132); f2 = ImageFont.truetype(io.BytesIO(FONT), 70)
+f1 = ImageFont.truetype(io.BytesIO(FONT), 118); f2 = ImageFont.truetype(io.BytesIO(FONT), 70)
 def text(xy, s, f, fill):
     x, y = xy
     for dx, dy in [(-4, 0), (4, 0), (0, -4), (0, 4), (3, 3), (-3, 3)]: d.text((x + dx, y + dy), s, font=f, fill=(0, 0, 0))
     d.text((x, y), s, font=f, fill=fill)
-text((40, H - 262), "KANG WAS", f1, (245, 240, 230))
-text((40, H - 132), "THE PLAN", f1, (226, 70, 58))
+text((40, H - 330), "KANG WAS", f1, (245, 240, 230))
+text((40, H - 190), "THE PLAN", f1, (226, 70, 58))
 text((760, 40), "SO WHY DOOM?", f2, (245, 240, 230))
 c.save(OUT, quality=92)
 print("thumbnail", OUT, os.path.getsize(OUT))
