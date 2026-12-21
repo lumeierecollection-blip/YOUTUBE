@@ -1,0 +1,57 @@
+{
+  "method": "onset of the written SFX stem (3 ms RMS, first window above 25% of the local peak) compared to the cue time; level is the SFX RMS over the 250 ms after the cue against the music and voice stems before loudness normalisation",
+  "cues": 6,
+  "within_40ms": 5,
+  "checks": [
+    {
+      "t": 0.02,
+      "kind": "shutter",
+      "onset_error_ms": 3.9,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -18.0
+    },
+    {
+      "t": 7.26,
+      "kind": "ink",
+      "onset_error_ms": -3.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -11.9
+    },
+    {
+      "t": 9.8,
+      "kind": "lowhit",
+      "onset_error_ms": 23.8,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -3.6
+    },
+    {
+      "t": 11.14,
+      "kind": "ink",
+      "onset_error_ms": -57.0,
+      "within_40ms": false,
+      "db_over_bed_pre_normalisation": -10.1
+    },
+    {
+      "t": 12.58,
+      "kind": "impact",
+      "onset_error_ms": -0.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -3.3
+    },
+    {
+      "t": 17.86,
+      "kind": "shutter",
+      "onset_error_ms": 2.9,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -17.2
+    }
+  ],
+  "synthesised_cues": 0,
+  "log": [
+    "kind impact: 3 usable recordings",
+    "pinned ink: 'PEN SIGNATURE SIGNING 2.wav' fetched",
+    "kind ink: 1 usable recordings",
+    "kind lowhit: 3 usable recordings",
+    "kind shutter: 3 usable recordings"
+  ]
+}

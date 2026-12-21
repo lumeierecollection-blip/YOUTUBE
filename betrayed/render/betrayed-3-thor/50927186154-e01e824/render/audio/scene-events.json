@@ -1,0 +1,50 @@
+[
+  {
+    "kind": "shutter",
+    "t": 0.02,
+    "label": "projector gate",
+    "visual": "frame 1 drops into the gate",
+    "why": "tied to the visual event named",
+    "level": 0.4
+  },
+  {
+    "kind": "ink",
+    "t": 7.26,
+    "label": "grease pencil circle",
+    "visual": "red circle drawn round the mask",
+    "why": "tied to the visual event named",
+    "dur": 0.6
+  },
+  {
+    "kind": "lowhit",
+    "t": 9.8,
+    "label": "Tony frame",
+    "visual": "Tony Stark's face lands in frame 4",
+    "why": "tied to the visual event named",
+    "level": 0.5
+  },
+  {
+    "kind": "ink",
+    "t": 11.14,
+    "label": "HOLD mark",
+    "visual": "HOLD written beside frame 5",
+    "why": "tied to the visual event named",
+    "dur": 0.5
+  },
+  {
+    "kind": "impact",
+    "t": 12.58,
+    "label": "blast",
+    "visual": "frame 5 flashes white on 'blasted'",
+    "why": "tied to the visual event named",
+    "level": 0.55
+  },
+  {
+    "kind": "shutter",
+    "t": 17.86,
+    "label": "last frame",
+    "visual": "frame 7 drops into the gate",
+    "why": "tied to the visual event named",
+    "level": 0.35
+  }
+]

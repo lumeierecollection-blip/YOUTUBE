@@ -1,0 +1,31 @@
+{
+  "engine": "SousekiL/vox-style-video (Remotion 4.0.537), paper/grain/mark primitives from its src/collage modules",
+  "look": "35mm film strip on a light table: one frame per sentence, grease-pencil marks, a downward scan, then a pull-back over the whole strip",
+  "scene_pictures": [
+    [
+      "thorStorm"
+    ],
+    [
+      "odin"
+    ],
+    [
+      "doomMask"
+    ],
+    [
+      "tonyC"
+    ],
+    [
+      "doomHand"
+    ],
+    [
+      "thorClose"
+    ],
+    [
+      "thorLast"
+    ]
+  ],
+  "one_file_in_two_slots": false,
+  "remotion_command": "remotion render src/nrp/index.ts NrpShort /home/runner/work/_temp/out/render/reports/remotion-raw.mp4 --concurrency=2 --timeout=180000 --pixel-format=yuv420p --log=info",
+  "frames": 658,
+  "fps": 30
+}
