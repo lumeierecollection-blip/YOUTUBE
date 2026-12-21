@@ -43,8 +43,8 @@ export const TopGun: React.FC<Props> = (p) => {
   const LABEL = ['1983', '1986', '2020', '2022', '2024', 'JAN 2026', 'DEC 7, 2026'];
   const lift = cue(w, 'Tom Cruise');
   // jet position: glides to each waypoint just after its cue, eased; holds between
-  let jx = -300;
-  for (let i = 0; i < T.length; i++) jx = mix(jx, 300 + i * GAP, ramp(t, T[i] - 0.35, T[i] + 0.55, Easing.inOut(Easing.cubic)));
+  let jx = 300;
+  for (let i = 1; i < T.length; i++) jx = mix(jx, 300 + i * GAP, ramp(t, T[i] - 0.35, T[i] + 0.55, Easing.inOut(Easing.cubic)));
   const jy = PATH_Y(jx);
   const angle = (Math.atan2(PATH_Y(jx + 8) - jy, 8) * 180) / Math.PI;
   const camX = jx - W * 0.3;
@@ -119,7 +119,7 @@ export const TopGun: React.FC<Props> = (p) => {
           <Media p={p} k="maverick" style={{position: 'absolute', inset: 0}} scale={1.05 + ramp(t, T[3], T[4]) * 0.06} />
           <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, padding: '70px 36px 30px', background: 'linear-gradient(transparent, rgba(2,10,18,0.92))'}}>
             <div style={{fontFamily: MONO, fontSize: 30, color: AMB, letterSpacing: 4}}>TOP GUN: MAVERICK · 2022 · ABOUT</div>
-            <div style={{fontFamily: OS, fontWeight: 700, fontSize: 120, color: '#fff', lineHeight: 1}}>${(bo * 1.5).toFixed(1)} BILLION</div>
+            <div style={{fontFamily: OS, fontWeight: 700, fontSize: 120, color: '#fff', lineHeight: 1, opacity: bo > 0.02 ? 1 : 0}}>${(Math.max(0.1, bo * 1.5)).toFixed(1)} BILLION</div>
           </div>
         </>, m.maverick?.credit)}
         {panel(4, readout([['U.S. DISTRICT COURT · 2024'], ['SUIT', '', 150], ['REJECTED', '', 150], ['Shared elements were facts or stock plot devices, Reuters reports', '', 40]]), undefined, 860, 760)}

@@ -23,7 +23,7 @@ const Marquee: React.FC<{t: number; on: number; title: string; sub: string; w: n
     <div style={{position: 'relative', width: w, height: h, background: '#1b0b10', border: `6px solid ${hue}`, boxShadow: `0 0 ${40 * on}px ${hue}55`}}>
       {bulbs}
       <div style={{position: 'absolute', inset: 30, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center'}}>
-        <div style={{fontFamily: LM, fontSize: 74, lineHeight: 1.05, color: hue, opacity: interpolate(on, [0, 0.6, 1], [0.15, 0.6, 1]), textShadow: `0 0 18px ${hue}88`}}>{title}</div>
+        <div style={{fontFamily: LM, fontSize: 88, lineHeight: 1.05, color: hue, opacity: interpolate(on, [0, 0.6, 1], [0.15, 0.6, 1]), textShadow: `0 0 18px ${hue}88`}}>{title}</div>
         <div style={{fontFamily: MS, fontWeight: 800, fontSize: 30, letterSpacing: 5, color: '#f7efe0', marginTop: 16, opacity: on}}>{sub}</div>
       </div>
     </div>
@@ -52,16 +52,16 @@ export const Showgirl: React.FC<Props> = (p) => {
     <AbsoluteFill style={{background: DEEP, overflow: 'hidden'}}>
       <Audio src={staticFile(`${p.slug}/${p.voice}`)} />
       {/* backdrop: the Strip, dimmed, behind the stage */}
-      <AbsoluteFill style={{opacity: 0.32}}><Media p={p} k="strip" style={{position: 'absolute', inset: 0}} scale={1.1 + t * 0.004} /></AbsoluteFill>
+      <AbsoluteFill style={{opacity: 0.45}}><Media p={p} k="strip" style={{position: 'absolute', inset: 0}} scale={1.1 + t * 0.004} /></AbsoluteFill>
       <AbsoluteFill style={{background: `radial-gradient(ellipse 520px 900px at ${spotX}px 700px, rgba(255,240,200,0.22), rgba(20,4,10,0.92) 70%)`}} />
 
       {set <= 1 ? (
-        <div style={{position: 'absolute', left: 90, top: 440}}>
-          <Marquee t={t} on={signA} title={'CONFESSIONS OF A SHOWGIRL'} sub={'MAREN WADE · SINCE 2014'} w={900} h={360} />
+        <div style={{position: 'absolute', left: 90, top: 360}}>
+          <Marquee t={t} on={signA} title={'CONFESSIONS OF A SHOWGIRL'} sub={'MAREN WADE · SINCE 2014'} w={900} h={440} />
           <div style={{marginTop: 70, opacity: set === 1 ? 1 : 0, transform: `translateY(${mix(-200, 0, Easing.out(Easing.back(1.4))(ramp(t, S[1], S[1] + 0.6)))}px)`}}>
-            <Marquee t={t} on={signB} title={'THE LIFE OF A SHOWGIRL'} sub={'TAYLOR SWIFT · OCT 2025'} w={900} h={360} hue="#ff9ec7" />
+            <Marquee t={t} on={signB} title={'THE LIFE OF A SHOWGIRL'} sub={'TAYLOR SWIFT · OCT 2025'} w={900} h={440} hue="#ff9ec7" />
           </div>
-          <div style={{position: 'absolute', left: 300, top: 320, width: 300, textAlign: 'center', fontFamily: MS, fontWeight: 800, fontSize: 28, letterSpacing: 4, color: DEEP, background: GOLD, padding: '10px 0',
+          <div style={{position: 'absolute', left: 300, top: 400, width: 300, textAlign: 'center', fontFamily: MS, fontWeight: 800, fontSize: 28, letterSpacing: 4, color: DEEP, background: GOLD, padding: '10px 0',
             opacity: ramp(t, sued, sued + 0.3), transform: `rotate(-4deg) scale(${mix(1.5, 1, ramp(t, sued, sued + 0.3))})`}}>TRADEMARK SUIT<br />MAR 30, 2026</div>
         </div>
       ) : null}
@@ -94,7 +94,7 @@ export const Showgirl: React.FC<Props> = (p) => {
               const nomusic = i % 30 < 14;
               const hl = ramp(t, half, half + 0.5);
               return (
-                <div key={i} style={{height: 150, borderRadius: 18, border: `3px solid ${nomusic && hl > 0 ? GOLD : '#6b5040'}`, background: nomusic ? mix(0, 1, hl) > 0.5 ? '#3d2a10' : '#24121a' : '#24121a',
+                <div key={i} style={{height: 182, borderRadius: 18, border: `3px solid ${nomusic && hl > 0 ? GOLD : '#6b5040'}`, background: nomusic ? mix(0, 1, hl) > 0.5 ? '#3d2a10' : '#24121a' : '#24121a',
                   transform: `rotateY(${mix(90, 0, k)}deg)`, opacity: k, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
                   <div style={{width: 0, height: 0, borderTop: '22px solid transparent', borderBottom: '22px solid transparent', borderLeft: `36px solid ${nomusic && hl > 0.5 ? GOLD : '#8a7060'}`}} />
                 </div>

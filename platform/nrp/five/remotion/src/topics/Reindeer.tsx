@@ -26,7 +26,7 @@ export const Reindeer: React.FC<Props> = (p) => {
   const fiveWords = Math.min(5, Math.floor(ramp(t, S[0], cueEnd(w, 'five words.'), Easing.linear) * 5.99));
   // camera: start pressed into the typed line, pull back to the whole file, then push to each entry in turn
   const shots = [
-    {at: 0, s: 2.2, y: 520}, {at: S[1] - 0.2, s: 1, y: 60}, {at: S[1] + 0.6, s: 1.08, y: -470}, {at: S[2], s: 1.08, y: -1000},
+    {at: 0, s: 1.5, y: 430}, {at: S[1] - 0.2, s: 1, y: 60}, {at: S[1] + 0.6, s: 1.08, y: -470}, {at: S[2], s: 1.08, y: -1000},
     {at: judge, s: 1.08, y: -1220}, {at: S[3], s: 1.08, y: -1540}, {at: S[4], s: 1.06, y: -1930},
   ];
   let sc = shots[0].s, cy = shots[0].y;
@@ -49,9 +49,9 @@ export const Reindeer: React.FC<Props> = (p) => {
   );
 
   return (
-    <AbsoluteFill style={{background: '#e9e5dc', overflow: 'hidden'}}>
+    <AbsoluteFill style={{background: PAPER, overflow: 'hidden'}}>
       <Audio src={staticFile(`${p.slug}/${p.voice}`)} />
-      <div style={{position: 'absolute', left: 60, top: 160, width: 960, minHeight: 2600, background: PAPER, boxShadow: '0 20px 60px rgba(0,0,0,0.25)', padding: '90px 70px',
+      <div style={{position: 'absolute', left: 60, top: 160, width: 960, minHeight: 2600, background: PAPER, boxShadow: `0 20px 60px rgba(0,0,0,${mix(0, 0.25, ramp(t, S[1] - 0.4, S[1]))})`, padding: '90px 70px',
         transform: `translateY(${cy}px) scale(${sc})`, transformOrigin: '50% 260px'}}>
         <div style={{fontFamily: IN, fontWeight: 800, fontSize: 26, letterSpacing: 5, color: GREY, opacity: ramp(t, S[1] - 0.4, S[1])}}>CASE FILE · HARVEY v. NETFLIX</div>
         <div style={{height: 260, display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative'}}>

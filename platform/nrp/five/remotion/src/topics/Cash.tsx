@@ -47,8 +47,8 @@ export const Cash: React.FC<Props> = (p) => {
   const pic = t < S[1] ? null : t < estate ? 'coke' : t < S[2] ? 'cash' : t < S[3] ? (t < imitation ? (p.media.elvis ? 'elvis' : 'cash2') : (p.media.capitol ? 'capitol' : 'cash2')) : t < S[4] ? 'coke' : 'cash2';
   const amp = voiceAt(w, t);
   const c = captionAt(w, t, 6);
-  const typed = c.group.map((x) => x.text).join(' ');
-  const shown = c.visible ? typed.slice(0, Math.round(typed.length * ramp(t, c.group[0]?.start - 0.1, (c.group[c.group.length - 1]?.end ?? 0) + 0.1, Easing.linear))) : '';
+  // typed in step with the voice: every word already spoken, plus the letters of the word being spoken
+  const shown = c.visible ? c.group.map((x) => (t >= x.end ? x.text : t >= x.start ? x.text.slice(0, Math.max(1, Math.ceil(x.text.length * (t - x.start) / Math.max(0.05, x.end - x.start)))) : '')).filter(Boolean).join(' ') : '';
   const m = p.media;
   const credit = pic ? m[pic]?.credit : '';
   const grey = pic === 'cash' ? ramp(t, notCash, notCash + 0.5) : 0;

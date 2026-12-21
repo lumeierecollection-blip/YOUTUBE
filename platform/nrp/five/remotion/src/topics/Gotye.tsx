@@ -36,10 +36,11 @@ export const Gotye: React.FC<Props> = (p) => {
   const c = captionAt(w, t, 4);
   const m = p.media;
 
+  const ZOOM = [1, 1.12, 1.22, 1.18, 1];
   const page = (i: number, node: React.ReactNode) => (
     <div style={{position: 'absolute', left: 0, top: i * PAGE, width: W, height: PAGE, padding: '230px 70px 0'}}>
       <div style={{position: 'absolute', left: 70, top: 120, fontFamily: MONO, fontSize: 24, color: '#8a7f68', letterSpacing: 3}}>LINE {String(i + 1).padStart(2, '0')}</div>
-      {node}
+      <div style={{zoom: ZOOM[i]}}>{node}</div>
     </div>
   );
 

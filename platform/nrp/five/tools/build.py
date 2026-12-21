@@ -201,7 +201,7 @@ C["final_transcript"] = " ".join(s.text.strip() for s in segs)
 num = {"1983", "1986", "2020", "2022", "2024", "2025", "2026", "2027", "2014", "10", "80", "50", "30", "170", "15", "1", "5", "7th"}
 sw = set(re.sub(r"[^a-z ]", " ", text.lower()).split())
 heard = re.sub(r"[^a-z0-9 ]", " ", C["final_transcript"].lower()).split()
-C["words_not_in_script"] = [w for w in heard if w not in sw and w not in num]
+C["words_not_in_script"] = [w for w in heard if w not in sw and w not in num and w not in set(script.get("asr_aliases", []))]
 C["other_voice_or_extra_words"] = len(C["words_not_in_script"]) > 4
 C["music"] = {k: music[k] for k in ("slot", "title", "creator", "licence", "page", "openverse_id", "licence_checked_at_openverse")}
 # contact sheet: one frame per sentence middle plus a strip every 1.5 s
