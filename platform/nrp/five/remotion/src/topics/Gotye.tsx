@@ -73,7 +73,7 @@ export const Gotye: React.FC<Props> = (p) => {
           <div style={{fontFamily: MONO, fontSize: 20, color: '#6b624f', marginTop: 10}}>{m.gotye?.credit}</div>
           <div style={{marginTop: 90, borderTop: `4px solid ${INK}`, paddingTop: 40, opacity: ramp(t, cue(w, 'and he is suing') - 0.1, cue(w, 'and he is suing') + 0.3)}}>
             <Label color={BLUE}>Damages sought · filed Dec 11, 2026</Label>
-            <div style={{fontFamily: SG, fontWeight: 700, fontSize: 150, color: BLUE, lineHeight: 1.05, opacity: ten > 0 ? 1 : 0, transform: `scale(${mix(1.25, 1, ten)})`, transformOrigin: 'left center'}}>$10,000,000<span style={{fontSize: 90}}>+</span></div>
+            <div style={{fontFamily: SG, fontWeight: 700, fontSize: 132, color: BLUE, lineHeight: 1.05, opacity: ten > 0 ? 1 : 0, transform: `scale(${mix(1.25, 1, ten)})`, transformOrigin: 'left center'}}>$10,000,000<span style={{fontSize: 90}}>+</span></div>
           </div>
         </>)}
         {page(2, <>
