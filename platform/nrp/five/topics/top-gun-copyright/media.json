@@ -1,0 +1,80 @@
+{
+ "note": "Media for this Short. commons: Commons file titles, first cleared one wins (licence re-read at build). url: press or studio image with its page. clip: muted excerpt (ss, t seconds).",
+ "items": {
+  "launch": {
+   "commons": [
+    "File:US Navy 101202-N-2055M-383 An F-A-18F Super Hornet assigned to Strike Fighter Squadron (VFA) 22 launches from the aircraft carrier USS Carl Vinson.jpg",
+    "File:US Navy 021004-N-7265L-015 A 'Shooter' signals for launch of an F-A-18E \"Super Hornet\".jpg"
+   ],
+   "credit": "PHOTOS: U.S. NAVY (PUBLIC DOMAIN) · CRUISE PICTURED IN 2022",
+   "subject": "An F/A-18F Super Hornet launches from USS Carl Vinson (U.S. Navy photo, 2010); illustration of Navy fighter flying, not a still from the films"
+  },
+  "paramount": {
+   "commons": [
+    "File:Paramount Pictures Corporation logo.svg",
+    "File:Paramount Pictures 2026.svg"
+   ],
+   "png": true,
+   "width": 800,
+   "credit": "",
+   "subject": "Paramount Pictures logo (Commons, public domain as a simple trademark)"
+  },
+  "cruise": {
+   "commons": [
+    "File:Tom Cruise Maverick 2022.jpg",
+    "File:Tom Cruise May 2022 (cropped).jpg"
+   ],
+   "credit": "U.S. NAVY PHOTO · PUBLIC DOMAIN",
+   "subject": "Tom Cruise, May 2022 (U.S. Navy photo)"
+  },
+  "maverick": {
+   "url": "https://www.thewrap.com/wp-content/uploads/2025/11/Top-Gun-Maverick.jpg",
+   "page": "https://www.thewrap.com/industry-news/public-policy-legal/top-gun-magazine-article-heirs-appeal-paramount-lawsuit/",
+   "credit": "TOP GUN: MAVERICK · PARAMOUNT PICTURES, VIA THEWRAP",
+   "rights": "Paramount Pictures film still as published by TheWrap; used as commentary",
+   "fallback": "File:Top Gun Maverick Cannes 2022.jpg",
+   "fallback_credit": "TOP GUN: MAVERICK AT CANNES 2022 · CANAL22 (CC BY 3.0)",
+   "subject": "Tom Cruise in the cockpit in Top Gun: Maverick (Paramount still)"
+  },
+  "court9": {
+   "commons": [
+    "File:10-16696, 10-16751 - Perry v. Schwarzenegger - Part 2 - Merits.webm"
+   ],
+   "clip": {
+    "ss": 95,
+    "t": 5
+   },
+   "optional": true,
+   "credit": "NINTH CIRCUIT COURTROOM, 2010 ARCHIVE · U.S. COURTS (PUBLIC DOMAIN)",
+   "subject": "Ninth Circuit judges hearing an unrelated 2010 case; archive footage of the court only"
+  },
+  "scotus": {
+   "commons": [
+    "File:Supreme Court Building, Washington (Unsplash).jpg",
+    "File:Supreme Court from Library of Congress.jpg",
+    "File:Panorama of United States Supreme Court Building at Dusk.jpg"
+   ],
+   "credit": "U.S. SUPREME COURT BUILDING · WIKIMEDIA COMMONS (CC0)",
+   "subject": "The U.S. Supreme Court building"
+  },
+  "launchC": {
+   "commons": [
+    "File:F-A-18F Super Hornets launch from USS Abraham Lincoln (999721).webm"
+   ],
+   "clip": {
+    "ss": 2,
+    "t": 6
+   },
+   "optional": true,
+   "credit": "FOOTAGE: U.S. NAVY (PUBLIC DOMAIN) · CRUISE PICTURED IN 2022",
+   "subject": "F/A-18F Super Hornets launch from USS Abraham Lincoln (U.S. Navy video); illustration, not film footage"
+  },
+  "tomcat": {
+   "commons": [
+    "File:Grumman F-14A Tomcat of VF-84 in flight, circa in 1978.jpg"
+   ],
+   "credit": "NAVY F-14A TOMCAT, ABOUT 1978 · U.S. NAVY (PUBLIC DOMAIN)",
+   "subject": "A Navy F-14A Tomcat in flight, about 1978: the era of the 1983 article"
+  }
+ }
+}

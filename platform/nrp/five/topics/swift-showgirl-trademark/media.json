@@ -1,0 +1,42 @@
+{
+ "note": "Media for this Short. commons: Commons file titles, first cleared one wins (licence re-read at build). url: press or studio image with its page. clip: muted excerpt (ss, t seconds).",
+ "items": {
+  "strip": {
+   "commons": [
+    "File:Las Vegas Strip at night, 2012.jpg"
+   ],
+   "credit": "LAS VEGAS STRIP · CLÉMENT BARDOT (CC BY-SA 3.0)",
+   "subject": "The Las Vegas Strip at night"
+  },
+  "swift": {
+   "commons": [
+    "File:Taylor Swift performing Fearless during Reputation Stadium Tour - New Jersey, 2018.jpg",
+    "File:Taylor Swift Sydney.jpg"
+   ],
+   "credit": "TAYLOR SWIFT, 2018 · MELODIES1917 (CC BY-SA 4.0)",
+   "subject": "Taylor Swift performing on the Reputation Stadium Tour, 2018"
+  },
+  "tiktok": {
+   "commons": [
+    "File:Tiktok logo.png",
+    "File:TikTok Logo.svg"
+   ],
+   "png": true,
+   "width": 200,
+   "credit": "",
+   "subject": "TikTok logo",
+   "optional": true
+  },
+  "instagram": {
+   "commons": [
+    "File:Instagram logo 2016.svg",
+    "File:Instagram logo 2022.svg"
+   ],
+   "png": true,
+   "width": 200,
+   "credit": "",
+   "subject": "Instagram logo",
+   "optional": true
+  }
+ }
+}

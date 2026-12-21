@@ -58,12 +58,14 @@ export const src = (p: Props, key: string) => {
 };
 
 /** A picture or a muted clip filling its box. Clips play from `from` (s) for their own length, then hold. */
-export const Media: React.FC<{p: Props; k: string; from?: number; style?: React.CSSProperties; scale?: number; x?: number; y?: number; pos?: string}> = ({p, k, from = 0, style, scale = 1, x = 0, y = 0, pos = 'center'}) => {
+export const Media: React.FC<{p: Props; k: string; from?: number; style?: React.CSSProperties; scale?: number; x?: number; y?: number; pos?: string; fit?: 'cover' | 'contain'}> = ({p, k, from = 0, style, scale = 1, x = 0, y = 0, pos = 'center', fit = 'cover'}) => {
   const m = p.media[k];
   const {fps} = useVideoConfig();
-  const inner: React.CSSProperties = {width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos, transform: `translate(${x}px,${y}px) scale(${scale})`};
+  if (!m) return <div style={{overflow: 'hidden', position: 'relative', background: 'rgba(0,0,0,0.25)', ...style}} />;
+  const inner: React.CSSProperties = {width: '100%', height: '100%', objectFit: fit, objectPosition: pos, transform: `translate(${x}px,${y}px) scale(${scale})`};
   return (
     <div style={{overflow: 'hidden', position: 'relative', ...style}}>
+      {m.kind === 'video' ? <Img src={staticFile(`${p.slug}/${m.src.replace('.mp4', '-last.jpg')}`)} style={{...inner, position: 'absolute', inset: 0}} /> : null}
       {m.kind === 'video' ? (
         <Sequence from={Math.round(from * fps)} durationInFrames={Math.max(1, Math.round((m.dur || 4) * fps))} layout="none">
           <OffthreadVideo src={src(p, k)} muted style={inner} />
