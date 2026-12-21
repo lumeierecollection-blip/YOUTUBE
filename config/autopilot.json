@@ -271,6 +271,13 @@
         },
         "note": "Andrew neural voice measured about 156 words a minute."
       }
+    },
+    "3": {
+      "key": "court-and-spotlight",
+      "name": "Court & Spotlight",
+      "youtube_channel_id": "UCUVHRlp26j2gN_W9wgoQAxw",
+      "upload_only": true,
+      "note": "Added for owner-approved private uploads through upload-approved.yml (config/channel-registry.json lists this channel as configured with secret prefix CHANNEL_03). Not scheduled by autopilot."
     }
   },
   "score_weights": {
