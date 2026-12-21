@@ -36,6 +36,7 @@ def commons(query, n=12):
                                 "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 640})
     j = get("https://commons.wikimedia.org/w/api.php?" + q) or {}
     if not j: print("QUERY FAILED", query)
+    elif not j.get("query"): print("NO RESULTS", query, str(j)[:300])
     rows = []
     for pg in (j.get("query", {}).get("pages", {}) or {}).values():
         ii = (pg.get("imageinfo") or [{}])[0]; md = ii.get("extmetadata", {})
@@ -85,7 +86,7 @@ for slug, spec in TOPICS.items():
         for r in commons(q):
             if r["title"] in seen or not r["licence_ok"]: continue
             seen.add(r["title"]); rows.append(r)
-        time.sleep(2.5)
+        time.sleep(8)
     for p in spec.get("pages", []):
         r = og(p); rows.append(r); time.sleep(0.5)
     for i, r in enumerate(rows):
