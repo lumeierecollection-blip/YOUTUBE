@@ -21,7 +21,7 @@ export default makeChannel({
   SCENE_PICS: [["keyart"], [], [], ["doomCastle"], ["xavier"], ["redHulk", "savage"], ["worldC"]],
   BEATS: [
     { le: ["^left", 0.4], cr: ["^credits", 1.6], th: ["^three", 2.6] },
-    { bb: ["^back", 0.4], ac: ["^acdc", 1.4], op: ["^opening", 2.0] },
+    { bb: ["^back", 0.4], ac: ["^acdc", 1.4], op: ["^begin", 2.0] },
     { sw: ["^switches", 0.3], al: ["^all$", 0.8], mv: ["^madvillain", 1.6], mf: ["^mf", 2.5] },
     { ra: ["^rapper", 0.2], pe: ["^persona", 1.4], dd: ["^doom", 2.2] },
     { mi: ["^(midway|mid-credits)", 0.05], st: ["^stewart", 1.4], pr: ["^professor", 2.0], ca: ["^captain", 2.6] },

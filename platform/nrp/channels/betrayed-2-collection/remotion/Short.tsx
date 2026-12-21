@@ -48,7 +48,7 @@ const cam = camera([
   {at: T(3, 'wa') - 0.1, fx: 540, fy: 2390, z: 0.86, travel: 0.6},
   {at: T(4, 'lo'), fx: 385, fy: 3010, z: 1.5, travel: 0.6},
   {at: T(5, 'wh'), fx: 1680, fy: 2250, z: 1.0, travel: 0.7},
-  {at: T(6, 'pr') - 0.1, fx: 1100, fy: 2480, z: 0.43, travel: 0.9},
+  {at: T(6, 'pr') - 0.1, fx: 1100, fy: 2700, z: 0.43, travel: 0.9},
 ]);
 
 const PodView: React.FC<{t: number; i: number; dim: number}> = ({t, i, dim}) => {

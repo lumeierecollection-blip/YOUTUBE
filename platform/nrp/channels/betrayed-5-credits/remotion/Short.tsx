@@ -81,7 +81,7 @@ const World: React.FC<{t: number}> = ({t}) => {
       <div style={{position: 'absolute', left: 0, width: VW, top: Y.acdc - 110, textAlign: 'center', opacity: appear(t, T(1, 'bb'))}}>
         <div style={{fontFamily: SERIF, fontWeight: 900, fontSize: 74, color: '#fff'}}>&ldquo;Back in Black&rdquo;</div>
         <div style={{fontFamily: INTER, fontWeight: 800, fontSize: 40, letterSpacing: '0.2em', color: 'rgba(255,255,255,.7)', marginTop: 6}}>AC/DC</div>
-        <div style={{fontFamily: INTER, fontWeight: 600, fontSize: 28, color: 'rgba(255,255,255,.5)', marginTop: 6}}>over the opening credits</div>
+        <div style={{fontFamily: INTER, fontWeight: 600, fontSize: 28, color: 'rgba(255,255,255,.5)', marginTop: 6}}>as the end credits begin</div>
       </div>
       <div style={{position: 'absolute', left: 0, width: VW, top: Y.doom - 120, textAlign: 'center', opacity: appear(t, T(2, 'al') - 0.1)}}>
         <div style={{fontFamily: INTER, fontWeight: 800, fontSize: 26, letterSpacing: '0.3em', color: GREEN}}>THEN</div>
@@ -124,7 +124,7 @@ export const Short: React.FC = () => {
       <AbsoluteFill style={{transform: `translateY(${VH / 2 - y}px)`}}>
         <World t={t} />
       </AbsoluteFill>
-      <AbsoluteFill style={{background: 'linear-gradient(180deg, #000 0%, transparent 14%, transparent 80%, #000 100%)'}} />
+      <AbsoluteFill style={{background: 'linear-gradient(180deg, #000 0%, #000 6%, transparent 19%, transparent 80%, #000 100%)'}} />
       <Grain seed={Math.floor(frame / 2)} opacity={0.05} />
       <CreditLine t={t} />
       <Captions t={t} top={1600} bg="rgba(0,0,0,.85)" on="#fff" off="rgba(255,255,255,.38)" />

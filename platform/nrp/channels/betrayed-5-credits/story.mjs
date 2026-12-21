@@ -21,7 +21,7 @@ export const MAX_VIDEO_SECONDS = 36;
 export const VARIANTS = [
   [
     S("hook", "If you left Avengers: Doomsday when the credits started, you missed three things.", ["R1"]),
-    S("acdc", "First, Back in Black by ACDC plays over the opening credits.", ["R1"]),
+    S("acdc", "First, Back in Black by ACDC plays as the end credits begin.", ["R1"]),
     S("doom", "Then it switches to All Caps, by Madvillain, the duo with MF DOOM.", ["R2"]),
     S("persona", "The rapper based his whole stage persona on Doctor Doom.", ["R3"]),
     S("stewart", "Midway through, the film salutes Patrick Stewart: our Professor, our Captain.", ["R4"]),
@@ -30,7 +30,7 @@ export const VARIANTS = [
   ],
   [
     S("hook", "If you left Avengers: Doomsday at the credits, you missed three things.", ["R1"]),
-    S("acdc", "First, ACDC's Back in Black plays over the opening credits.", ["R1"]),
+    S("acdc", "First, ACDC's Back in Black plays as the end credits begin.", ["R1"]),
     S("doom", "Then it switches to All Caps, by MF DOOM's duo Madvillain.", ["R2"]),
     S("persona", "The rapper built his stage persona on Doctor Doom.", ["R3"]),
     S("stewart", "Mid-credits, the film salutes Patrick Stewart: our Professor, our Captain.", ["R4"]),
@@ -41,6 +41,6 @@ export const VARIANTS = [
 export const META = {
   title: "What You Missed in the Avengers: Doomsday Credits #Shorts",
   tags: ["Avengers Doomsday", "post credits scene", "MF DOOM", "All Caps", "Patrick Stewart", "Red Hulk", "Battleworld", "Secret Wars", "Marvel", "Shorts"],
-  description: "Spoilers for Avengers: Doomsday. Back in Black by AC/DC plays over the opening credits, then All Caps by Madvillain, the duo with MF DOOM, who based his stage persona on Doctor Doom. The mid-credits moment salutes Patrick Stewart: \"Our Professor. Our Captain.\" The post-credits scene shows a red Hulk riding a red dinosaur across a green field, which Den of Geek links to Battleworld, the patchwork planet Doom rules in the Secret Wars comics.",
+  description: "Spoilers for Avengers: Doomsday. Back in Black by AC/DC plays as the end credits begin, then All Caps by Madvillain, the duo with MF DOOM, who based his stage persona on Doctor Doom. The mid-credits moment salutes Patrick Stewart: \"Our Professor. Our Captain.\" The post-credits scene shows a red Hulk riding a red dinosaur across a green field, which Den of Geek links to Battleworld, the patchwork planet Doom rules in the Secret Wars comics.",
   sources: ["loopSmall", "dog"],
 };

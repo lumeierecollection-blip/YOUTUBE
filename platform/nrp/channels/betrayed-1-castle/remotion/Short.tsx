@@ -119,16 +119,16 @@ const World: React.FC<{t: number}> = ({t}) => {
       <Caption t={t} t0={T(1, 'art')} x={HX + 40} y={3300} w={1000} title="The camera pans over Doom's artifacts" sub="Looper's small-details breakdown, 18 Dec 2026" size={46} color={GREEN} />
       {/* the three cases */}
       <Case t={t} i={0} on={T(2, 'fi')}>
-        <WireGlobe t={t} cx={CASES[0].x + CW / 2} cy={CY + 410} r={300} on={appear(t, T(2, 'gl'), 0.5)} />
+        <WireGlobe t={t} cx={CASES[0].x + CW / 2} cy={CY + 410} r={300} on={appear(t, T(2, 'fi') + 0.3, 0.5)} />
         <div style={{position: 'absolute', left: CASES[0].x + 60, top: CY + 760, width: CW - 120, textAlign: 'center', fontFamily: INTER, fontWeight: 600, fontSize: 26, color: 'rgba(124,255,178,.75)', opacity: appear(t, T(2, 'pl'))}}>ILLUSTRATION · no still of the globe has been released</div>
         <Caption t={t} t0={T(2, 'en')} x={CASES[0].x + 60} y={CY + 820} w={CW - 120} title="The planet Doom builds at the end?" size={40} color="#fff" align="center" />
       </Case>
       <Case t={t} i={1} on={T(3, 'se')} pictured="Pictured: Kang in Quantumania (Marvel Studios still). No still of the staff has been released.">
-        <Still k="kangQ" b={B.kangQ} t={t} t0={T(3, 'st')} frame={{border: 10, bg: '#0E1411'}} pos="50% 25%" />
+        <Still k="kangQ" b={B.kangQ} t={t} t0={T(3, 'se') + 0.3} frame={{border: 10, bg: '#0E1411'}} pos="50% 25%" />
         <Caption t={t} t0={T(3, 'kv')} x={CASES[1].x + 60} y={CY + 770} w={CW - 120} title="Kang variant" size={56} color={GREEN} align="center" />
       </Case>
       <Case t={t} i={2} on={T(4, 'th')} pictured="Pictured: Majors as Kang (Marvel Studios image via Variety). The miniature itself is not in any released still.">
-        <Still k="kangV" b={B.kangV} t={t} t0={T(4, 'bu')} frame={{border: 10, bg: '#0E1411'}} pos="50% 20%" />
+        <Still k="kangV" b={B.kangV} t={t} t0={T(4, 'th') + 0.3} frame={{border: 10, bg: '#0E1411'}} pos="50% 20%" />
         <Caption t={t} t0={T(4, 'hm')} x={CASES[2].x + 60} y={CY + 790} w={CW - 120} title="Burned" size={64} color="#FF8A5C" align="center" />
       </Case>
       {/* "Kang was supposed to be the MCU's big bad": the pull-back over all three */}

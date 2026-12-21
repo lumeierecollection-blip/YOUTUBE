@@ -99,7 +99,7 @@ const World: React.FC<{t: number; head: number}> = ({t, head}) => {
       <Still k="doomPoster" b={card(6, 600)} t={t} t0={T(5, 'sh')} frame={{radius: 18}} pos="50% 35%" />
       <div style={{position: 'absolute', left: XS[6] - 470, top: 980, width: 940, textAlign: 'center'}}>
         <div style={{fontFamily: ANTON, fontSize: 130, lineHeight: 1, color: 'rgba(255,255,255,.55)', opacity: nocred, textDecoration: brag > 0.5 ? 'line-through' : 'none'}}>NO CREDIT</div>
-        <div style={{fontFamily: ANTON, fontSize: 150, lineHeight: 1.05, color: CYAN, opacity: brag, transform: `scale(${1.15 - 0.15 * brag})`}}>BRAGGING RIGHTS</div>
+        <div style={{fontFamily: ANTON, fontSize: 118, lineHeight: 1, color: CYAN, opacity: brag, transform: `scale(${1.15 - 0.15 * brag})`}}>BRAGGING RIGHTS</div>
       </div>
     </>
   );
