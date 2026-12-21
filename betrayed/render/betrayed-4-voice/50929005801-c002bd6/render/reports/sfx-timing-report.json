@@ -1,0 +1,48 @@
+{
+  "method": "onset of the written SFX stem (3 ms RMS, first window above 25% of the local peak) compared to the cue time; level is the SFX RMS over the 250 ms after the cue against the music and voice stems before loudness normalisation",
+  "cues": 5,
+  "within_40ms": 5,
+  "checks": [
+    {
+      "t": 5.36,
+      "kind": "tick",
+      "onset_error_ms": 2.9,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -14.2
+    },
+    {
+      "t": 13.24,
+      "kind": "tick",
+      "onset_error_ms": 2.9,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -15.0
+    },
+    {
+      "t": 15.42,
+      "kind": "tick",
+      "onset_error_ms": -0.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -12.7
+    },
+    {
+      "t": 24.14,
+      "kind": "swish",
+      "onset_error_ms": -0.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -12.3
+    },
+    {
+      "t": 29.51,
+      "kind": "lowhit",
+      "onset_error_ms": 23.8,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -1.1
+    }
+  ],
+  "synthesised_cues": 0,
+  "log": [
+    "kind lowhit: 3 usable recordings",
+    "kind swish: 3 usable recordings",
+    "kind tick: 3 usable recordings"
+  ]
+}

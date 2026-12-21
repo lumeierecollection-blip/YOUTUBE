@@ -1,0 +1,39 @@
+[
+  {
+    "kind": "tick",
+    "t": 5.36,
+    "label": "marker",
+    "visual": "Empire marker drops on the track",
+    "why": "tied to the visual event named"
+  },
+  {
+    "kind": "tick",
+    "t": 13.24,
+    "label": "marker",
+    "visual": "voice note marker drops",
+    "why": "tied to the visual event named"
+  },
+  {
+    "kind": "tick",
+    "t": 15.42,
+    "label": "marker",
+    "visual": "halfway marker drops on the shoot bar",
+    "why": "tied to the visual event named"
+  },
+  {
+    "kind": "swish",
+    "t": 24.14,
+    "label": "rewind",
+    "visual": "playhead rewinds along the track",
+    "why": "tied to the visual event named",
+    "level": 0.4
+  },
+  {
+    "kind": "lowhit",
+    "t": 29.51,
+    "label": "BRAGGING RIGHTS",
+    "visual": "the last words land",
+    "why": "tied to the visual event named",
+    "level": 0.5
+  }
+]
