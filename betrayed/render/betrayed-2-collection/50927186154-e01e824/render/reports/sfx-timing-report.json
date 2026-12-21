@@ -1,0 +1,62 @@
+{
+  "method": "onset of the written SFX stem (3 ms RMS, first window above 25% of the local peak) compared to the cue time; level is the SFX RMS over the 250 ms after the cue against the music and voice stems before loudness normalisation",
+  "cues": 7,
+  "within_40ms": 7,
+  "checks": [
+    {
+      "t": 2.99,
+      "kind": "lowhit",
+      "onset_error_ms": 23.8,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -5.4
+    },
+    {
+      "t": 11.94,
+      "kind": "shutter",
+      "onset_error_ms": 2.8,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -8.4
+    },
+    {
+      "t": 13.66,
+      "kind": "tick",
+      "onset_error_ms": 2.9,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -14.6
+    },
+    {
+      "t": 14.32,
+      "kind": "tick",
+      "onset_error_ms": 2.9,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -10.1
+    },
+    {
+      "t": 14.8,
+      "kind": "tick",
+      "onset_error_ms": -0.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -13.8
+    },
+    {
+      "t": 16.82,
+      "kind": "tick",
+      "onset_error_ms": 2.9,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -9.8
+    },
+    {
+      "t": 28.35,
+      "kind": "lowhit",
+      "onset_error_ms": 35.8,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": 0.3
+    }
+  ],
+  "synthesised_cues": 0,
+  "log": [
+    "kind lowhit: 3 usable recordings",
+    "kind shutter: 3 usable recordings",
+    "kind tick: 3 usable recordings"
+  ]
+}

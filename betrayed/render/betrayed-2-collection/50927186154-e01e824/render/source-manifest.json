@@ -1,0 +1,101 @@
+{
+  "checked_at": "2026-12-21T23:41:14.612Z",
+  "sources": {
+    "slash": {
+      "url": "https://www.slashfilm.com/2347774/avengers-doomsday-what-happened-tom-holland-spider-man/",
+      "chars": 4403,
+      "unreachable": null
+    },
+    "bsp": {
+      "url": "https://bamsmackpow.com/avengers-doomsday-tom-holland-spider-man-cameo-doom-collection-explained",
+      "chars": 10026,
+      "unreachable": null
+    },
+    "loopDeaths": {
+      "url": "https://www.looper.com/2349370/avengers-doomsday-deaths-explained/",
+      "chars": 12044,
+      "unreachable": null
+    }
+  },
+  "rows": [
+    {
+      "claim_id": "W1",
+      "source": "slash",
+      "phrase": "Holland himself doesn't show up at all",
+      "found": true,
+      "context": "ing to be part of the movie, which is technically the case. Holland himself doesn't show up at all. Rather, we see a CGI version of his Spider-Man trapped alo"
+    },
+    {
+      "claim_id": "W1",
+      "source": "slash",
+      "phrase": "trapped alongside several other Marvel heroes in Doctor Doom's castle",
+      "found": true,
+      "context": "w up at all. Rather, we see a CGI version of his Spider-Man trapped alongside several other Marvel heroes in Doctor Doom's castle. Yep, it seems Doom got to him after \"Brand New Day\" and is"
+    },
+    {
+      "claim_id": "W2",
+      "source": "bsp",
+      "phrase": "imprisoned in green magic and frozen like the rest of them",
+      "found": true,
+      "context": "op him. And there, right at the front, was Spidey himself - imprisoned in green magic and frozen like the rest of them. --> Sue Storm found herself in the lower reaches of Doom&#"
+    },
+    {
+      "claim_id": "W2",
+      "source": "bsp",
+      "phrase": "he is masked and therefore Tom Holland is not credited for playing the role here",
+      "found": true,
+      "context": "ures While Spider-Man does technically appear in the scene, he is masked and therefore Tom Holland is not credited for playing the role here (as it was likely a stand-in wearing the suit). Nevertheles"
+    },
+    {
+      "claim_id": "W3",
+      "source": "bsp",
+      "phrase": "frozen in time and motionless after being collected by Doom",
+      "found": true,
+      "context": "n Latveria, where she crossed paths with the Scarlet Witch, frozen in time and motionless after being collected by Doom. Around her was a bunch of other heroes, including Captain "
+    },
+    {
+      "claim_id": "W3",
+      "source": "bsp",
+      "phrase": "Captain Marvel, Monica Rambeau, Doctor Strange, Wong, Deadpool and Wolverine",
+      "found": true,
+      "context": " by Doom. Around her was a bunch of other heroes, including Captain Marvel, Monica Rambeau, Doctor Strange, Wong, Deadpool and Wolverine, Peggy Carter and her son James Rogers, the Fantastic Four,"
+    },
+    {
+      "claim_id": "W4",
+      "source": "loopDeaths",
+      "phrase": "are stuck in Doom's collection of frozen heroes",
+      "found": true,
+      "context": "ter see that Deadpool and Wolverine made it out \"alive\" and are stuck in Doom's collection of frozen heroes — though it's unclear exactly how safe they are at this poi"
+    },
+    {
+      "claim_id": "W4",
+      "source": "loopDeaths",
+      "phrase": "unclear exactly how safe they are at this point",
+      "found": true,
+      "context": "e stuck in Doom's collection of frozen heroes — though it's unclear exactly how safe they are at this point. The X-Men universe is destroyed with few survivors Marvel "
+    },
+    {
+      "claim_id": "W4",
+      "source": "loopDeaths",
+      "phrase": "preserved mind-wiped superheroes",
+      "found": true,
+      "context": "d involve resurrections beyond just his small collection of preserved mind-wiped superheroes. Knowing that, one wonders if any of these deaths are perma"
+    },
+    {
+      "claim_id": "W5",
+      "source": "slash",
+      "phrase": "holding him in stasis",
+      "found": true,
+      "context": " Yep, it seems Doom got to him after \"Brand New Day\" and is holding him in stasis. Why? That's not exactly clear. How? That's also not entire"
+    },
+    {
+      "claim_id": "W5",
+      "source": "slash",
+      "phrase": "That's not exactly clear",
+      "found": true,
+      "context": "im after \"Brand New Day\" and is holding him in stasis. Why? That's not exactly clear. How? That's also not entirely explained. But at least we k"
+    }
+  ],
+  "missing": 0,
+  "unverified": 0
+}

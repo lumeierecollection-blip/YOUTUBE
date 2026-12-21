@@ -1,0 +1,32 @@
+{
+  "engine": "SousekiL/vox-style-video (Remotion 4.0.537), paper/grain/mark primitives from its src/collage modules",
+  "look": "stasis wall: a 3x3 grid of lit pods with nameplates; green ring of magic around Spider-Man's pod; vertical camera with a final pull-back over the wall",
+  "scene_pictures": [
+    [
+      "spidey"
+    ],
+    [
+      "doomCastle"
+    ],
+    [
+      "spidey"
+    ],
+    [
+      "dpw"
+    ],
+    [
+      "dpw"
+    ],
+    [
+      "tracker"
+    ],
+    [
+      "doomC"
+    ]
+  ],
+  "one_file_in_two_slots": false,
+  "remotion_command": "remotion render src/nrp/index.ts NrpShort /home/runner/work/_temp/out/render/reports/remotion-raw.mp4 --concurrency=2 --timeout=180000 --pixel-format=yuv420p --log=info",
+  "frames": 962,
+  "fps": 30,
+  "console": []
+}

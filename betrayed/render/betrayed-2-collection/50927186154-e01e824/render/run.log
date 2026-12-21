@@ -1,0 +1,25 @@
+[nrp] engine SousekiL/vox-style-video 302bc8dae3 MIT
+[nrp] engine Liamrjohnston/remotion-motion-graphics-skill b860c7921f MIT
+[nrp] engine ekcheungAI/foley-skill 63afb7e889 MIT
+[nrp] engine remotion-dev/skills 5aa7ec5dea NO-LICENSE
+[nrp] claim gate
+[nrp] claim gate passed 11
+[nrp] variant 0: narration 30.86 s, 7 sentences (script has 7)
+[nrp] still spidey scout copy 1400x788
+[nrp] still doomCastle scout copy 780x438
+[nrp] still dpw scout copy 780x438
+[nrp] still tracker scout copy 780x438
+[nrp] clip doomC scout copy 75.6+2s
+[nrp] rendered /home/runner/work/_temp/out/render/silent.mp4 32.07 s
+[nrp] music bed off for this channel (silent stem)
+[nrp] sfx: 7 cues, 7 from licensed recordings, 0 synthesised, 7/7 onsets within 40 ms
+[nrp] loudness {
+  integrated_lufs: -18.08,
+  true_peak_dbtp: -4.71,
+  lra: 1.9,
+  pass: true
+}
+[nrp] done /home/runner/work/_temp/out/render/betrayed-2-collection-short.mp4 {"samples_4fps":127,"mean_frame_difference":6.852,"near_static_samples":1,"near_static_share":0.008}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-21 23:46:38.941990051 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+{"no_other_voice": true, "sfx_has_no_speech": true, "no_music": true} | outside: [] | sfx words: [] | music max -91.0
