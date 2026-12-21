@@ -1,0 +1,96 @@
+{
+ "voice": "am_fenrir",
+ "lang": "en-us",
+ "lead_in": 0.15,
+ "lexicon": {
+  "Yonay": "jˈoʊneɪ",
+  "Maverick": "mˈævɚɹɪk"
+ },
+ "scenes": {
+  "hook": [
+   [
+    "In nineteen eighty-three,",
+    1.0,
+    0.12
+   ],
+   [
+    "a magazine story called Top Guns",
+    1.0,
+    0.1
+   ],
+   [
+    "followed pilots at the Navy's fighter weapons school.",
+    1.02,
+    0.45
+   ]
+  ],
+  "film": [
+   [
+    "Paramount licensed it,",
+    1.0,
+    0.15
+   ],
+   [
+    "and three years later,",
+    1.04,
+    0.08
+   ],
+   [
+    "Tom Cruise was flying in Top Gun.",
+    0.98,
+    0.5
+   ]
+  ],
+  "claim": [
+   [
+    "Ehud Yonay's family says the rights came back to them in twenty twenty,",
+    1.04,
+    0.14
+   ],
+   [
+    "before Maverick earned about one and a half billion dollars.",
+    1.0,
+    0.5
+   ]
+  ],
+  "courts": [
+   [
+    "A judge rejected their suit.",
+    1.0,
+    0.25
+   ],
+   [
+    "The appeals court put it this way:",
+    1.02,
+    0.2
+   ],
+   [
+    "what is protected is not similar,",
+    0.92,
+    0.18
+   ],
+   [
+    "and what is similar is not protected.",
+    0.9,
+    0.55
+   ]
+  ],
+  "end": [
+   [
+    "On December seventh,",
+    1.0,
+    0.12
+   ],
+   [
+    "the Supreme Court declined to hear it,",
+    0.98,
+    0.2
+   ],
+   [
+    "so those rulings stand.",
+    0.95,
+    0.6
+   ]
+  ]
+ }
+}

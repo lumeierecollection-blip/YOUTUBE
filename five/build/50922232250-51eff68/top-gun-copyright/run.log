@@ -1,0 +1,27 @@
+[build] narration 32.76 s; kokoro directed chunks + faster-whisper alignment (87/93 words matched)
+[build] media 8 items
+[build] render 118 s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{
+ "picture_identical_to_render": true,
+ "resolution": "1080x1920",
+ "duration_s": 33.23,
+ "narration_s": 32.76,
+ "loudness_lufs": -15.98,
+ "true_peak_dbtp": -3.6,
+ "music_below_voice_db": 23.2,
+ "black_stretches": [],
+ "final_transcript": "In 1983, a magazine story called Top Guns followed pilots at the Navy's fighter weapons school. Paramount licensed it, and three years later, Tom Cruise was flying in Top Gun. Ehud Yonez's family says the rights came back to them in 2020, before Maverick earned about one and a half billion dollars. A judge rejected their suit. The appeals court put it this way, what is protected is not similar, and what is similar is not protected. On December 7, the Supreme Court declined to hear it, so those rulings stand.",
+ "words_not_in_script": [],
+ "other_voice_or_extra_words": false,
+ "music": {
+  "slot": "MUSIC_HISTORY_DOC",
+  "title": "Documentary Background",
+  "creator": "Soundrider/Dope",
+  "licence": "CC BY 3.0",
+  "page": "https://www.jamendo.com/track/1670561",
+  "openverse_id": "1ec7ba83-38b0-43ed-83bf-f165c08846b3",
+  "licence_checked_at_openverse": true
+ },
+ "passed": true
+}
