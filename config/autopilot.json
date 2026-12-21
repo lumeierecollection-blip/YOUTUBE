@@ -278,6 +278,13 @@
       "youtube_channel_id": "UCUVHRlp26j2gN_W9wgoQAxw",
       "upload_only": true,
       "note": "Added for owner-approved private uploads through upload-approved.yml (config/channel-registry.json lists this channel as configured with secret prefix CHANNEL_03). Not scheduled by autopilot."
+    },
+    "54": {
+      "key": "betrayed",
+      "name": "betrayed",
+      "youtube_channel_id": "UCBdsNgcXAUYPI1nBg-4nt4g",
+      "upload_only": true,
+      "note": "Marvel channel. Added for owner-approved private uploads through upload-approved.yml (owner request of 21 Dec 2026; secret prefix CHANNEL_54). Not scheduled by autopilot."
     }
   },
   "score_weights": {
