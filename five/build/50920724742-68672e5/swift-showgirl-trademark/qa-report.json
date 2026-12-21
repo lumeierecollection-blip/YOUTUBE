@@ -1,0 +1,144 @@
+{
+ "slug": "swift-showgirl-trademark",
+ "checks": {
+  "picture_identical_to_render": true,
+  "resolution": "1080x1920",
+  "duration_s": 31.3,
+  "narration_s": 30.82,
+  "loudness_lufs": -16.08,
+  "true_peak_dbtp": -3.39,
+  "music_below_voice_db": 26.7,
+  "black_stretches": [],
+  "final_transcript": "A Las Vegas performer has used the name Confessions of a Showgirl since 2014. Then Taylor Swift released The Life of a Showgirl, and Marin Wade sued over the trademark. Swift's lawyers say consumers are unlikely to confuse the two, and the title is protected expression. Now Wade has filed a second suit, asking a court to declare that 30 of her TikTok and Instagram posts don't infringe Swift's copyrights. Nearly half have no Swift music at all. A hearing is set for February.",
+  "words_not_in_script": [
+   "marin"
+  ],
+  "other_voice_or_extra_words": false,
+  "music": {
+   "slot": "MUSIC_MYSTERY",
+   "title": "The Mystery Of Haunted Avenue",
+   "creator": "Daniel Bautista",
+   "licence": "CC BY 3.0",
+   "page": "https://www.jamendo.com/track/2126284",
+   "openverse_id": "ac915628-fc57-47f8-9ac3-09fb83d5a44b",
+   "licence_checked_at_openverse": true
+  },
+  "passed": true
+ },
+ "music_candidates": [
+  {
+   "slot": "MUSIC_MYSTERY",
+   "title": "The Mystery Of Haunted Avenue",
+   "creator": "Daniel Bautista",
+   "library_licence": "by 3.0",
+   "openverse_licence": "by 3.0",
+   "page": "https://www.jamendo.com/track/2126284"
+  }
+ ],
+ "seo": {
+  "title": "Taylor Swift vs. the Other Showgirl: A Second Lawsuit",
+  "summary": "A Las Vegas performer has used Confessions of a Showgirl since 2014 and sued over Taylor Swift's The Life of a Showgirl. Swift's lawyers say consumers are unlikely to confuse the two and the title is protected expression. On December 15, 2026, Maren Wade filed a second suit over 30 of her posts. Both are claims; a hearing is set for February 3, 2027.",
+  "hashtags": [
+   "#Shorts",
+   "#TaylorSwift",
+   "#LifeOfAShowgirl",
+   "#Trademark",
+   "#Swifties"
+  ],
+  "tags": [
+   "Taylor Swift",
+   "The Life of a Showgirl",
+   "Maren Wade",
+   "Confessions of a Showgirl",
+   "trademark",
+   "copyright",
+   "TikTok",
+   "Las Vegas",
+   "court case",
+   "Court and Spotlight"
+  ],
+  "sources": [
+   "Music Business Worldwide: https://www.musicbusinessworldwide.com/taylor-swift-sued-for-second-time-as-las-vegas-performer-in-showgirl-trademark-fight-asks-court-to-rule-her-tiktok-and-instagram-posts-using-swifts-songs-dont-infringe-copyright/",
+   "Law Commentary, Dec 15 2026: https://www.lawcommentary.com/articles/taylor-swift-showgirl-second-lawsuit-copyright"
+  ],
+  "thumb": {
+   "img": "swift",
+   "fy": 0.2,
+   "l1": "TWO",
+   "l2": "SHOWGIRLS",
+   "tag": "ONE NAME \u00b7 TWO LAWSUITS",
+   "font": "limelight/files/limelight-latin-400-normal.woff2",
+   "tagfont": "montserrat/files/montserrat-latin-800-normal.woff2",
+   "ink": [
+    246,
+    196,
+    83
+   ],
+   "accent": [
+    255,
+    243,
+    196
+   ],
+   "band": [
+    20,
+    4,
+    10
+   ],
+   "style": "marquee"
+  }
+ },
+ "assets": {
+  "strip": {
+   "subject": "The Las Vegas Strip at night",
+   "credit": "LAS VEGAS STRIP \u00b7 CL\u00c9MENT BARDOT (CC BY-SA 3.0)",
+   "rights": null,
+   "page": null,
+   "file": "File:Las Vegas Strip at night, 2012.jpg",
+   "file_page": "https://commons.wikimedia.org/wiki/File:Las_Vegas_Strip_at_night,_2012.jpg",
+   "licence": "CC BY-SA 3.0",
+   "artist": "Cl\u00e9ment Bardot",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Las_Vegas_Strip_at_night%2C_2012.jpg/1920px-Las_Vegas_Strip_at_night%2C_2012.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "sha256": "6e3914f2f2b03f1863ce9f8988f7c1db9db58c4fd747a8d579c9894f5a26c734",
+   "saved": "strip.jpg"
+  },
+  "swift": {
+   "subject": "Taylor Swift performing on the Reputation Stadium Tour, 2018",
+   "credit": "TAYLOR SWIFT, 2018 \u00b7 MELODIES1917 (CC BY-SA 4.0)",
+   "rights": null,
+   "page": null,
+   "file": "File:Taylor Swift performing Fearless during Reputation Stadium Tour - New Jersey, 2018.jpg",
+   "file_page": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_performing_Fearless_during_Reputation_Stadium_Tour_-_New_Jersey,_2018.jpg",
+   "licence": "CC BY-SA 4.0",
+   "artist": "Melodies1917",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Taylor_Swift_performing_Fearless_during_Reputation_Stadium_Tour_-_New_Jersey%2C_2018.jpg/1920px-Taylor_Swift_performing_Fearless_during_Reputation_Stadium_Tour_-_New_Jersey%2C_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "sha256": "d9d079904e618980e6667183a607111c1d802d2df065145d82f368895bfaa95e",
+   "saved": "swift.jpg"
+  },
+  "tiktok": {
+   "subject": "TikTok logo",
+   "credit": "",
+   "rights": null,
+   "page": null,
+   "file": "File:Tiktok logo.png",
+   "file_page": "https://commons.wikimedia.org/wiki/File:Tiktok_logo.png",
+   "licence": "CC0",
+   "artist": "Zakiwarner",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Tiktok_logo.png/250px-Tiktok_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "sha256": "01329a49f74e2f8d513501caea59d394efe615bfac2628bc1023b37dd154ae5a",
+   "saved": "tiktok.png"
+  },
+  "instagram": {
+   "subject": "Instagram logo",
+   "credit": "",
+   "rights": null,
+   "page": null,
+   "file": "File:Instagram logo 2016.svg",
+   "file_page": "https://commons.wikimedia.org/wiki/File:Instagram_logo_2016.svg",
+   "licence": "Public domain",
+   "artist": "Instagram",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Instagram_logo_2016.svg/250px-Instagram_logo_2016.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "sha256": "9c7c2b8c43f506d8fa68c772f18808cce0101822bf9e756682d5538e6d9d9264",
+   "saved": "instagram.png"
+  }
+ }
+}

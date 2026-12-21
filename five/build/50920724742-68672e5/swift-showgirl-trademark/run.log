@@ -1,0 +1,30 @@
+[build] narration 30.82 s; kokoro directed chunks + faster-whisper alignment (81/85 words matched)
+[build] media 4 items
+[build] render 117 s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-21 23:06:20.567165647 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+{
+ "picture_identical_to_render": true,
+ "resolution": "1080x1920",
+ "duration_s": 31.3,
+ "narration_s": 30.82,
+ "loudness_lufs": -16.08,
+ "true_peak_dbtp": -3.39,
+ "music_below_voice_db": 26.7,
+ "black_stretches": [],
+ "final_transcript": "A Las Vegas performer has used the name Confessions of a Showgirl since 2014. Then Taylor Swift released The Life of a Showgirl, and Marin Wade sued over the trademark. Swift's lawyers say consumers are unlikely to confuse the two, and the title is protected expression. Now Wade has filed a second suit, asking a court to declare that 30 of her TikTok and Instagram posts don't infringe Swift's copyrights. Nearly half have no Swift music at all. A hearing is set for February.",
+ "words_not_in_script": [
+  "marin"
+ ],
+ "other_voice_or_extra_words": false,
+ "music": {
+  "slot": "MUSIC_MYSTERY",
+  "title": "The Mystery Of Haunted Avenue",
+  "creator": "Daniel Bautista",
+  "licence": "CC BY 3.0",
+  "page": "https://www.jamendo.com/track/2126284",
+  "openverse_id": "ac915628-fc57-47f8-9ac3-09fb83d5a44b",
+  "licence_checked_at_openverse": true
+ },
+ "passed": true
+}
