@@ -1,0 +1,111 @@
+{
+ "voice": "am_fenrir",
+ "lang": "en-us",
+ "lead_in": 0.15,
+ "lexicon": {
+  "Doechii": "dˈoʊtʃi",
+  "Gotye": "ɡˈɔːtieɪ"
+ },
+ "music_slots": [
+  "MUSIC_PIANO_1",
+  "MUSIC_ATMOS_DARK"
+ ],
+ "sentences": [
+  {
+   "scene": "thanks",
+   "chunks": [
+    [
+     "When Doechii won a Grammy for Anxiety,",
+     1.0,
+     0.15
+    ],
+    [
+     "she thanked Gotye for clearing the sample.",
+     0.98,
+     0.5
+    ]
+   ],
+   "sources": [
+    "wrap"
+   ]
+  },
+  {
+   "scene": "unpaid",
+   "chunks": [
+    [
+     "Now Gotye says he was never paid a single dollar,",
+     0.98,
+     0.18
+    ],
+    [
+     "and he is suing for at least ten million.",
+     0.96,
+     0.5
+    ]
+   ],
+   "sources": [
+    "wrap",
+    "lc"
+   ]
+  },
+  {
+   "scene": "talks",
+   "chunks": [
+    [
+     "The complaint says talks started two days before release.",
+     1.04,
+     0.25
+    ],
+    [
+     "His side asked for an eighty percent share.",
+     0.98,
+     0.2
+    ],
+    [
+     "Hers offered fifty.",
+     0.95,
+     0.3
+    ],
+    [
+     "The song came out with no final deal.",
+     0.98,
+     0.5
+    ]
+   ],
+   "sources": [
+    "lc",
+    "wrap"
+   ]
+  },
+  {
+   "scene": "blame",
+   "chunks": [
+    [
+     "Top Dawg says Capitol was responsible for paying.",
+     1.0,
+     0.22
+    ],
+    [
+     "Capitol says it wants an amicable resolution.",
+     1.0,
+     0.4
+    ]
+   ],
+   "sources": [
+    "lc"
+   ]
+  },
+  {
+   "scene": "end",
+   "chunks": [
+    [
+     "No court has ruled yet.",
+     0.95,
+     0.6
+    ]
+   ],
+   "sources": []
+  }
+ ],
+ "word_count": 81
+}

@@ -1,0 +1,109 @@
+{
+ "voice": "am_fenrir",
+ "lang": "en-us",
+ "lead_in": 0.15,
+ "lexicon": {},
+ "music_slots": [
+  "MUSIC_ATMOS_DARK",
+  "MUSIC_DOC_PASSING"
+ ],
+ "sentences": [
+  {
+   "scene": "hook",
+   "chunks": [
+    [
+     "Can you own the sound of a voice?",
+     0.95,
+     0.5
+    ]
+   ],
+   "sources": []
+  },
+  {
+   "scene": "ad",
+   "chunks": [
+    [
+     "In August twenty twenty-five,",
+     1.0,
+     0.1
+    ],
+    [
+     "a Coca-Cola football ad used a singer that Cash's estate says was picked to sound as close as possible to Johnny Cash.",
+     1.02,
+     0.35
+    ],
+    [
+     "It wasn't Cash.",
+     0.9,
+     0.2
+    ],
+    [
+     "It was a tribute singer.",
+     0.95,
+     0.5
+    ]
+   ],
+   "sources": [
+    "mbw",
+    "lc"
+   ]
+  },
+  {
+   "scene": "law",
+   "chunks": [
+    [
+     "Cash's estate sued under Tennessee's ELVIS Act,",
+     1.0,
+     0.15
+    ],
+    [
+     "a twenty twenty-four law that protects a voice,",
+     1.0,
+     0.1
+    ],
+    [
+     "and even a recognizable imitation of it.",
+     0.96,
+     0.45
+    ]
+   ],
+   "sources": [
+    "mbw",
+    "lc"
+   ]
+  },
+  {
+   "scene": "deny",
+   "chunks": [
+    [
+     "Coca-Cola denied infringing.",
+     0.98,
+     0.4
+    ]
+   ],
+   "sources": [
+    "mbw"
+   ]
+  },
+  {
+   "scene": "end",
+   "chunks": [
+    [
+     "This month, both sides agreed to drop the case for good,",
+     1.0,
+     0.18
+    ],
+    [
+     "so no court has ruled whether that law covers a human sound-alike.",
+     0.98,
+     0.6
+    ]
+   ],
+   "sources": [
+    "lc",
+    "mbw"
+   ]
+  }
+ ],
+ "word_count": 90
+}

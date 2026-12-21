@@ -23,7 +23,7 @@ def get(url, binary=False, tries=4):
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
                 b = r.read(); return b if binary else (json.loads(b) if url.find("api.php") > 0 else b.decode("utf-8", "replace"))
         except Exception as e:
-            print("retry", url[:100], e); time.sleep(3 * (i + 1))
+            print("retry", url[:100], e); time.sleep(6 * (i + 1))
     return None
 
 
@@ -35,6 +35,7 @@ def commons(query, n=12):
     q = urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search", "gsrnamespace": 6, "gsrlimit": n, "gsrsearch": query,
                                 "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 640})
     j = get("https://commons.wikimedia.org/w/api.php?" + q) or {}
+    if not j: print("QUERY FAILED", query)
     rows = []
     for pg in (j.get("query", {}).get("pages", {}) or {}).values():
         ii = (pg.get("imageinfo") or [{}])[0]; md = ii.get("extmetadata", {})
@@ -84,7 +85,7 @@ for slug, spec in TOPICS.items():
         for r in commons(q):
             if r["title"] in seen or not r["licence_ok"]: continue
             seen.add(r["title"]); rows.append(r)
-        time.sleep(0.5)
+        time.sleep(2.5)
     for p in spec.get("pages", []):
         r = og(p); rows.append(r); time.sleep(0.5)
     for i, r in enumerate(rows):

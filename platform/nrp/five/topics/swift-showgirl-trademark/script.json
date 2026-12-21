@@ -1,0 +1,100 @@
+{
+ "voice": "am_fenrir",
+ "lang": "en-us",
+ "lead_in": 0.15,
+ "lexicon": {},
+ "music_slots": [
+  "MUSIC_MYSTERY",
+  "MUSIC_SUSPENSE_STEM"
+ ],
+ "sentences": [
+  {
+   "scene": "hook",
+   "chunks": [
+    [
+     "A Las Vegas performer has used the name Confessions of a Showgirl since twenty fourteen.",
+     1.04,
+     0.4
+    ]
+   ],
+   "sources": [
+    "mbw"
+   ]
+  },
+  {
+   "scene": "album",
+   "chunks": [
+    [
+     "Then Taylor Swift released The Life of a Showgirl,",
+     1.0,
+     0.18
+    ],
+    [
+     "and Maren Wade sued over the trademark.",
+     0.98,
+     0.45
+    ]
+   ],
+   "sources": [
+    "lc",
+    "mbw"
+   ]
+  },
+  {
+   "scene": "defence",
+   "chunks": [
+    [
+     "Swift's lawyers say consumers are unlikely to confuse the two,",
+     1.02,
+     0.15
+    ],
+    [
+     "and the title is protected expression.",
+     0.98,
+     0.45
+    ]
+   ],
+   "sources": [
+    "lc"
+   ]
+  },
+  {
+   "scene": "second",
+   "chunks": [
+    [
+     "Now Wade has filed a second suit,",
+     1.0,
+     0.15
+    ],
+    [
+     "asking a court to declare that thirty of her TikTok and Instagram posts don't infringe Swift's copyrights.",
+     1.04,
+     0.3
+    ],
+    [
+     "Nearly half have no Swift music at all.",
+     0.96,
+     0.5
+    ]
+   ],
+   "sources": [
+    "mbw",
+    "lc"
+   ]
+  },
+  {
+   "scene": "end",
+   "chunks": [
+    [
+     "A hearing is set for February.",
+     0.98,
+     0.6
+    ]
+   ],
+   "sources": [
+    "mbw"
+   ]
+  }
+ ],
+ "word_count": 85
+}

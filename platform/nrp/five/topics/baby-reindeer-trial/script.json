@@ -1,0 +1,105 @@
+{
+ "voice": "am_fenrir",
+ "lang": "en-us",
+ "lead_in": 0.15,
+ "lexicon": {},
+ "music_slots": [
+  "MUSIC_DOC_HEART",
+  "MUSIC_SUSPENSE_STEM"
+ ],
+ "sentences": [
+  {
+   "scene": "hook",
+   "chunks": [
+    [
+     "Baby Reindeer opens with five words.",
+     0.98,
+     0.3
+    ],
+    [
+     "This is a true story.",
+     0.86,
+     0.6
+    ]
+   ],
+   "sources": [
+    "lc",
+    "irish"
+   ]
+  },
+  {
+   "scene": "suit",
+   "chunks": [
+    [
+     "Fiona Harvey says she is the real woman behind Martha,",
+     1.0,
+     0.15
+    ],
+    [
+     "and she is suing Netflix for at least one hundred and seventy million dollars.",
+     1.02,
+     0.45
+    ]
+   ],
+   "sources": [
+    "lc"
+   ]
+  },
+  {
+   "scene": "judge",
+   "chunks": [
+    [
+     "The show portrays Martha as a convicted stalker.",
+     0.98,
+     0.25
+    ],
+    [
+     "Harvey was never convicted.",
+     0.92,
+     0.25
+    ],
+    [
+     "The judge wrote: there is a major difference between stalking and being convicted of stalking in a court of law.",
+     1.0,
+     0.5
+    ]
+   ],
+   "sources": [
+    "irish"
+   ]
+  },
+  {
+   "scene": "netflix",
+   "chunks": [
+    [
+     "Netflix says the show is substantially true.",
+     0.98,
+     0.4
+    ]
+   ],
+   "sources": [
+    "yahoo"
+   ]
+  },
+  {
+   "scene": "end",
+   "chunks": [
+    [
+     "In December, the judge kept her defamation claim alive.",
+     1.0,
+     0.2
+    ],
+    [
+     "A jury is set to hear it in May.",
+     0.96,
+     0.6
+    ]
+   ],
+   "sources": [
+    "lc",
+    "yahoo"
+   ]
+  }
+ ],
+ "word_count": 92
+}
