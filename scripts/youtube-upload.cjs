@@ -234,8 +234,10 @@ async function main() {
   process.env.YT_CLIENT_SECRET = creds.client_secret;
   process.env.YT_REFRESH_TOKEN = creds.refresh_token;
 
-  // Only channels with working OAuth may upload (same allow-list as youtube-publish)
-  const PUBLISH_CHANNELS = [1, 2, 9, 26, 44, 48];
+  // Only channels with working OAuth may upload (same allow-list as youtube-publish).
+  // 3 (Court & Spotlight; YouTube title "The Last Clause"; config/channel-registry.json UCUVHRlp26j2gN_W9wgoQAxw) added on
+  // this upload branch only, with the channel owner's approval of 21 Dec 2026, for one private upload.
+  const PUBLISH_CHANNELS = [1, 2, 3, 9, 26, 44, 48];
   if (!PUBLISH_CHANNELS.includes(Number(channelId))) {
     console.error(`channel "${opts.channel}" is not a publish channel — uploads are allowed only to ${PUBLISH_CHANNELS.join(", ")}`);
     process.exit(1);
