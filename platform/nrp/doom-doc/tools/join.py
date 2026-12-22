@@ -110,8 +110,29 @@ def main(OUT):
     bed = gain_to(bed, tmp, aud["music"].get("lufs", -27))
     save(voices, os.path.join(OUT, "stem-voices.wav")); save(fx, os.path.join(OUT, "stem-fx.wav")); save(bed, os.path.join(OUT, "stem-music.wav"))
     duck = aud["music"].get("duck", {"threshold": 0.015, "ratio": 6, "attack": 40, "release": 600})
+    spans = [(x["start"], x["end"]) for x in T["sentences"]] + [(b["start"], b["end"]) for b in T["bites"]]
+
+    def margins():
+        """Voice level minus ducked-music level (mean RMS, dB) under every sentence and soundbite."""
+        B.sh("ffmpeg", "-y", "-v", "error", "-i", os.path.join(OUT, "stem-voices.wav"), "-i", os.path.join(OUT, "stem-music.wav"), "-filter_complex",
+             f"[0:a]asplit=2[x][k];[x]anullsink;[1:a][k]sidechaincompress=threshold={duck['threshold']}:ratio={duck['ratio']}:attack={duck['attack']}:release={duck['release']}:makeup=1[d]",
+             "-map", "[d]", os.path.join(OUT, "ducked.wav"))
+        d = load(os.path.join(OUT, "ducked.wav"))
+        rms = lambda a: 20 * np.log10(np.sqrt(np.mean(np.square(a, dtype=np.float64))) + 1e-9)
+        out = []
+        for t0, t1 in spans:
+            i, j = int(t0 * SR), int(t1 * SR)
+            if j - i > SR // 10 and j <= len(d): out.append(round(float(rms(voices[i:j]) - rms(d[i:j])), 1))
+        return out
+
+    diffs = margins()
+    trim = max(0.0, 21.0 - min(diffs))
+    if trim:
+        bed = bed * (10 ** (-trim / 20)); save(bed, os.path.join(OUT, "stem-music.wav")); diffs = margins()
+    C["music_trim_db"] = round(trim, 1)
+    C["music_below_voice_db_min"] = min(diffs); C["music_below_voice_db_median"] = float(np.median(diffs))
     fc = (f"[0:a]asplit=2[v][key];[2:a][key]sidechaincompress=threshold={duck['threshold']}:ratio={duck['ratio']}:attack={duck['attack']}:release={duck['release']}:makeup=1[m];"
-          "[v][1:a][m]amix=inputs=3:normalize=0,alimiter=limit=0.89:level=false,loudnorm=I=-16:TP=-1.5:LRA=11[a]")
+          "[v][1:a][m]amix=inputs=3:normalize=0,alimiter=limit=0.89:level=false,loudnorm=I=-16:TP=-2.0:LRA=11[a]")
     mixf = os.path.join(OUT, "mix.wav")
     B.sh("ffmpeg", "-y", "-v", "error", "-i", os.path.join(OUT, "stem-voices.wav"), "-i", os.path.join(OUT, "stem-fx.wav"), "-i", os.path.join(OUT, "stem-music.wav"),
          "-filter_complex", fc, "-map", "[a]", "-ar", str(SR), mixf)
@@ -123,20 +144,7 @@ def main(OUT):
     C["resolution"] = f"{v['width']}x{v['height']}"; C["fps"] = v["r_frame_rate"]; C["duration_s"] = round(float(pr["format"]["duration"]), 2)
     C["size_mb"] = round(int(pr["format"]["size"]) / 1e6, 1)
     C["loudness_lufs"], C["true_peak_dbtp"] = lufs(ep)
-    # music level against the voice, measured on the ducked bed alone during narration
-    B.sh("ffmpeg", "-y", "-v", "error", "-i", os.path.join(OUT, "stem-voices.wav"), "-i", os.path.join(OUT, "stem-music.wav"), "-filter_complex",
-         f"[0:a]asplit=2[x][k];[x]anullsink;[1:a][k]sidechaincompress=threshold={duck['threshold']}:ratio={duck['ratio']}:attack={duck['attack']}:release={duck['release']}:makeup=1[d]",
-         "-map", "[d]", os.path.join(OUT, "ducked.wav"))
-
-    def level(f, t0, t1):
-        o = subprocess.run(["ffmpeg", "-v", "info", "-ss", f"{t0:.2f}", "-t", f"{max(0.05, t1 - t0):.2f}", "-i", f, "-af", "volumedetect", "-f", "null", "-"], capture_output=True, text=True).stderr
-        m = re.search(r"mean_volume: (-?[0-9.]+)", o); return float(m.group(1)) if m else None
-    diffs = []
-    for s in T["sentences"][3::6]:
-        a_, b_ = level(os.path.join(OUT, "stem-voices.wav"), s["start"], s["end"]), level(os.path.join(OUT, "ducked.wav"), s["start"], s["end"])
-        if a_ is not None and b_ is not None: diffs.append(round(a_ - b_, 1))
-    C["music_below_voice_db"] = diffs; C["music_below_voice_db_min"] = min(diffs) if diffs else None
-    o = subprocess.run(["ffmpeg", "-v", "info", "-i", picture, "-vf", "blackdetect=d=0.25:pix_th=0.05,freezedetect=n=0.002:d=2.5", "-an", "-f", "null", "-"], capture_output=True, text=True).stderr
+    o = subprocess.run(["ffmpeg", "-v", "info", "-i", picture, "-vf", "blackdetect=d=0.25:pix_th=0.05,scale=160:90:flags=area,freezedetect=n=0.002:d=2", "-an", "-f", "null", "-"], capture_output=True, text=True).stderr
     C["black_stretches"] = re.findall(r"black_start:([0-9.]+) black_end:([0-9.]+)", o)
     C["frozen_stretches"] = re.findall(r"freeze_start: ([0-9.]+)", o)
     from faster_whisper import WhisperModel
@@ -148,24 +156,32 @@ def main(OUT):
     heard = re.sub(r"[^a-z0-9 ]", " ", " ".join(x["text"] for x in tr).lower()).split()
     extra = [w for w in heard if w not in script_words and not w.isdigit()]
     C["words_not_in_script"] = extra[:80]; C["extra_word_count"] = len(extra)
+    C["asr_issues"] = T.get("asr_issues", []); C["asr_spelling_variants"] = T.get("asr_spelling_variants", [])
     qa["placed_effects"] = placed; qa["bites"] = T["bites"]; qa["gaps"] = T["gaps"]
     # review copy, contact sheets, thumbnail
     B.sh("ffmpeg", "-y", "-v", "error", "-i", ep, "-vf", "scale=854:480", "-c:v", "libx264", "-preset", "veryfast", "-crf", "28", "-c:a", "aac", "-b:a", "96k", os.path.join(OUT, "review-480p.mp4"))
     from PIL import Image, ImageDraw
-    times = list(range(0, int(D), 6))
-    for part in range(0, len(times), 48):
-        tt = times[part:part + 48]; cols, tw, th = 6, 320, 180
+    cuts = [x["start"] for x in props["shots"] if x["kind"] == "title" or (x["kind"] == "chapter" and x["id"] != "ch1")]
+    bounds = [0.0] + sorted(cuts) + [D]
+    for part, (a0, a1) in enumerate(zip(bounds, bounds[1:])):
+        tt = [round(float(t), 1) for t in np.arange(a0 + 0.5, a1, 3.0)]
+        cols, tw, th = 5, 384, 216
         sheet = Image.new("RGB", (cols * tw, ((len(tt) + cols - 1) // cols) * (th + 20)), "white"); d = ImageDraw.Draw(sheet)
         for i, t in enumerate(tt):
             f = os.path.join(OUT, "cf.jpg")
-            subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(t), "-i", picture, "-frames:v", "1", "-vf", f"scale={tw}:{th}", f])
+            if os.path.exists(f): os.remove(f)
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(t), "-i", ep, "-frames:v", "1", "-vf", f"scale={tw}:{th}", f])
             if os.path.exists(f):
-                x, y = (i % cols) * tw, (i // cols) * (th + 20); sheet.paste(Image.open(f), (x, y)); d.text((x + 4, y + th + 3), f"{t // 60}:{t % 60:02d}", fill="black")
-        sheet.save(os.path.join(OUT, f"contact-{part // 48}.jpg"), quality=80)
+                x, y = (i % cols) * tw, (i // cols) * (th + 20); sheet.paste(Image.open(f), (x, y)); d.text((x + 4, y + th + 3), f"{int(t) // 60}:{int(t) % 60:02d}", fill="black")
+        sheet.save(os.path.join(OUT, f"contact-ch{part}.jpg"), quality=82)
     B.remotion("still", "src/index.ts", "Thumb", os.path.join(OUT, "thumbnail.jpg"), f"--props={os.path.join(P, 'props.json')}", "--image-format=jpeg", "--jpeg-quality=92")
     C["thumbnail_kb"] = round(os.path.getsize(os.path.join(OUT, "thumbnail.jpg")) / 1024)
-    C["passed"] = bool(C["resolution"] == "1920x1080" and -17.5 < C["loudness_lufs"] < -14.5 and C["true_peak_dbtp"] <= -1.0 and (C["music_below_voice_db_min"] or 0) >= 14
-                       and not C["black_stretches"] and C["extra_word_count"] <= 25 and C["thumbnail_kb"] < 2000)
+    fails = [name for name, ok in (
+        ("resolution", C["resolution"] == "1920x1080"), ("loudness", -17.0 <= C["loudness_lufs"] <= -15.0),
+        ("true_peak", C["true_peak_dbtp"] <= -1.5), ("music_level", C["music_below_voice_db_min"] >= 20),
+        ("black", not C["black_stretches"]), ("frozen", not C["frozen_stretches"]), ("asr", not C["asr_issues"]),
+        ("extra_words", C["extra_word_count"] <= 25), ("thumbnail", C["thumbnail_kb"] < 2000)) if not ok]
+    C["failed_checks"] = fails; C["passed"] = not fails
     # earshot listening pass (MIT): a written transcript of what the finished film sounds like, a picture of it, and
     # measured levels. It helps a person find problems; it does not replace a person listening.
     for name, args in (("earshot-timeline.txt", ["timeline", ep]), ("earshot-measure.txt", ["measure", ep]),

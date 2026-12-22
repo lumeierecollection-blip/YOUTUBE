@@ -22,7 +22,7 @@ Every line of narration, what kind of claim it is, and the sources behind it. Ta
 
 ### The Conqueror
 
-- `c1a` **confirmed** To understand the switch, you have to go back to July twenty twenty-one, and the finale of the first season of Loki. (S01)
+- `c1a` **confirmed** To understand the switch, you have to go back to July twenty twenty-one, and the finale of the first season of Loki. (S01, S20)
 - `c1b` **confirmed** At the end of time, Loki and Sylvie meet the man who built the Time Variance Authority. He calls himself He Who Remains. He is played by Jonathan Majors. (S01)
 - `c1c` **confirmed** He warns them that if he dies, his variants will return. Sylvie kills him anyway, and the multiverse breaks open. (S01)
 - `c1d` **statement** Loki's head writer, Michael Waldron, called Kang the next big cross-movie villain. (S02)
@@ -86,7 +86,7 @@ Every line of narration, what kind of claim it is, and the sources behind it. Ta
 - `c6d` **statement** Joe Russo said the story needed the greatest actor in the world, and called Downey the one person who could play Victor von Doom. (S12)
 - `c6e` **statement** Downey's own summary was four words long. (S12)
 - `c6f` **statement** Casting Marvel's most famous hero as its next great villain came with an obvious question: is this Tony Stark? Feige's answer has been no. Doom, he has said, is not a variant of Tony Stark. (S13)
-- `c6h` **statement** Two years later, sitting beside Downey, Feige remembered what came after the applause. (S13)
+- `c6h` **statement** Two years later, sitting beside Downey, Feige remembered what came after the applause. (S21)
 - `c6g` **confirmed** Filming began in April twenty twenty-five. A month later, Disney moved Doomsday from May twenty twenty-six to December eighteenth, twenty twenty-six, and Secret Wars to December twenty twenty-seven. (S05)
 - `c6i` **confirmed** In July twenty twenty-five, Doom made his first appearance, in a scene after the credits of The Fantastic Four: First Steps. (S17)
 
@@ -115,8 +115,8 @@ Every line of narration, what kind of claim it is, and the sources behind it. Ta
 - **S04** ComicBook.com: "Comic-Con: Kevin Feige praises Jonathan Majors' Kang for shouldering the Multiverse Saga", 2022-07-23. https://comicbook.com/marvel/news/comic-con-kevin-feige-praises-jonathan-majors-kang-for-shouldering-multiverse-saga/
 - **S05** Wikipedia (chronology; locates Deadline, Variety, THR, Puck and The Ringer reporting): "Production of Avengers: Doomsday and Avengers: Secret Wars". https://en.wikipedia.org/wiki/Production_of_Avengers:_Doomsday_and_Avengers:_Secret_Wars
 - **S06** Wikipedia (arrest, trial, verdict, sentence dates and charges): "Jonathan Majors". https://en.wikipedia.org/wiki/Jonathan_Majors
-- **S07** ABC News / Associated Press: "Marvel, Disney drop actor Jonathan Majors after he's convicted of assaulting his former girlfriend", 2023-12-18. https://abcnews.go.com/Entertainment/wireStory/actor-jonathan-majors-found-guilty-assaulting-former-girlfriend-105752841
-- **S08** ABC News / Associated Press: "Actor Jonathan Majors avoids jail time, sentenced to counseling for assaulting ex-girlfriend", 2024-04-08. https://abcnews.go.com/US/wireStory/jonathan-majors-faces-sentencing-assault-conviction-derailed-marvel-108988961
+- **S07** NewsChannel 10 / Associated Press: "Marvel, Disney drop actor Jonathan Majors after he's convicted of assaulting his former girlfriend", 2023-12-18. https://www.newschannel10.com/2023/12/18/actor-jonathan-majors-found-guilty-assaulting-his-former-girlfriend-car-new-york/
+- **S08** CNBC: "Actor Jonathan Majors avoids jail time, sentenced to counseling for assaulting ex-girlfriend", 2024-04-08. https://www.cnbc.com/2024/04/08/actor-jonathan-majors-sentenced-to-probation-avoiding-jail-time-for-assaulting-ex-girlfriend.html
 - **S09** GamesRadar+ (reporting Feige's remarks via The Hollywood Reporter): "Marvel Boss Kevin Feige Reveals Discussions Were Had With Robert Downey Jr. About Doctor Doom Even Before Ant-Man 3", 2025-07-21. https://www.gamesradar.com/entertainment/superhero-movies/marvel-boss-kevin-feige-reveals-discussions-were-had-with-robert-downey-jr-about-doctor-doom-even-before-ant-man-3-we-had-started-to-realize-that-kang-wasnt-big-enough
 - **S10** Variety (Zack Sharf), from Feige's Empire interview: "Marvel Started Planning for Robert Downey Jr.'s Doctor Doom Before Jonathan Majors Was Fired and 'Avengers: The Kang Dynasty' Fell Apart, Says Kevin Feige", 2026-11-17. https://variety.com/2026/film/news/doctor-doom-avengers-kang-dynasty-jonathan-majors-fired-1236950563/
 - **S11** SuperHeroHype, from Feige's Entertainment Weekly interview: "Kevin Feige Explains Why Doctor Doom Was Always Planned Before Jonathan Majors' Firing", 2026-11-25. https://www.superherohype.com/movies/708970-kevin-feige-doctor-doom-planned-jonathan-majors-firing
@@ -128,6 +128,8 @@ Every line of narration, what kind of claim it is, and the sources behind it. Ta
 - **S17** Wikipedia (first appearance Fantastic Four #5, 1962, Lee and Kirby; Latveria; Secret Wars 2015): "Doctor Doom". https://en.wikipedia.org/wiki/Doctor_Doom
 - **S18** Wikipedia (completed 20 March 2019): "Acquisition of 21st Century Fox by Disney". https://en.wikipedia.org/wiki/Acquisition_of_21st_Century_Fox_by_Disney
 - **S19** Wikipedia / Box Office Mojo figures ($519.3M and $622.7M): "Ant-Man (film) and Ant-Man and the Wasp, worldwide gross". https://en.wikipedia.org/wiki/Ant-Man_(film_series)
+- **S20** Wikipedia: "Loki season 1". https://en.wikipedia.org/wiki/Loki_season_1
+- **S21** ABC7 / Good Morning America video: "Robert Downey Jr., Kevin Feige talk 'Avengers: Doomsday'". https://abc7.com/videoClip/20161937/
 
 ## Verified quotations (exact wording, from the source pages)
 

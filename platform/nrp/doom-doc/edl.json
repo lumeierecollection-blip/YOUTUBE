@@ -107,6 +107,10 @@
     0.5,
     0.36,
     1.08
+   ],
+   "node": [
+    "JUL 2024",
+    "doom"
    ]
   },
   {
@@ -188,6 +192,10 @@
     0.5,
     0.45,
     1.1
+   ],
+   "node": [
+    "FEB 2023",
+    "kang"
    ]
   },
   {
@@ -243,6 +251,10 @@
      2024.3,
      0.285
     ]
+   ],
+   "prints": [
+    "kdStage",
+    "doomsdayLogo"
    ]
   },
   {
@@ -277,7 +289,9 @@
      "small": true,
      "at": 1.2
     }
-   ]
+   ],
+   "print": "drops23",
+   "in": 18
   },
   {
    "id": "c1b",
@@ -319,17 +333,16 @@
    "id": "c1d",
    "kind": "picture",
    "at": "c1d",
-   "media": "qpremiere",
-   "in": 39.5,
+   "media": "kangFace",
    "from": [
-    0.5,
-    0.5,
+    0.6,
+    0.45,
     1.0
    ],
    "to": [
-    0.5,
-    0.48,
-    1.05
+    0.7,
+    0.4,
+    1.1
    ]
   },
   {
@@ -348,7 +361,11 @@
     1.08
    ],
    "caption": "Kevin Feige",
-   "captionSub": "Hall H, 23 July 2022"
+   "captionSub": "Hall H, 23 July 2022",
+   "node": [
+    "JUL 2022",
+    "kang"
+   ]
   },
   {
    "id": "c1e2",
@@ -388,7 +405,8 @@
      "date": "NOV 2025"
     }
    ],
-   "source": "Source: Marvel.com, 23 Jul 2022"
+   "source": "Source: Marvel.com, 23 Jul 2022",
+   "print": "kdLogo"
   },
   {
    "id": "c1g",
@@ -427,7 +445,12 @@
    "beats": {
     "items.1.at": "c1h@In September"
    },
-   "source": "Reported by Deadline and others; via Wikipedia"
+   "source": "Reported by Deadline and others; via Wikipedia",
+   "print": "kdStage",
+   "node": [
+    "SEP 2022",
+    "kang"
+   ]
   },
   {
    "id": "c1i",
@@ -495,6 +518,10 @@
     {
      "text": "In theaters 17 Feb 2023"
     }
+   ],
+   "node": [
+    "FEB 2023",
+    "kang"
    ]
   },
   {
@@ -545,7 +572,8 @@
      "color": "#7B6CB4"
     }
    ],
-   "source": "Box Office Mojo figures, via Wikipedia"
+   "source": "Box Office Mojo figures, via Wikipedia",
+   "print": "kangFrame"
   },
   {
    "id": "c2c",
@@ -565,7 +593,8 @@
    "beats": {
     "dropAt": "c2c@seventy percent"
    },
-   "source": "Box Office Mojo figures, via Wikipedia"
+   "source": "Box Office Mojo figures, via Wikipedia",
+   "print": "kangFrame2"
   },
   {
    "id": "c2d",
@@ -588,7 +617,8 @@
      "color": "#B5473A"
     }
    ],
-   "source": "Box Office Mojo figures, via Wikipedia"
+   "source": "Box Office Mojo figures, via Wikipedia",
+   "print": "kangFace"
   },
   {
    "id": "c2e",
@@ -615,7 +645,8 @@
    "beats": {
     "lines.2.at": "c2e@audiences",
     "lines.3.at": "c2e@audiences+0.3"
-   }
+   },
+   "print": "kangFrame"
   },
   {
    "id": "c2f",
@@ -730,6 +761,10 @@
      2023.0,
      1.0
     ]
+   ],
+   "prints": [
+    "kdStage",
+    "quantD23"
    ]
   },
   {
@@ -756,6 +791,10 @@
     {
      "text": "Arrested in New York"
     }
+   ],
+   "node": [
+    "MAR 2023",
+    "loss"
    ]
   },
   {
@@ -814,7 +853,8 @@
     "items.3.at": "c3e",
     "items.4.at": "c3e@That same month"
    },
-   "source": "Variety, Deadline, The Hollywood Reporter; via Wikipedia"
+   "source": "Variety, Deadline, The Hollywood Reporter; via Wikipedia",
+   "print": "kdLogo"
   },
   {
    "id": "c3f",
@@ -850,7 +890,12 @@
     "items.2.at": "c3h",
     "items.3.at": "c3i"
    },
-   "source": "ABC News / Associated Press, 18 Dec 2023 and 8 Apr 2024"
+   "source": "ABC News / Associated Press, 18 Dec 2023 and 8 Apr 2024",
+   "print": "multiverseLogo",
+   "node": [
+    "DEC 2023",
+    "loss"
+   ]
   },
   {
    "id": "c3j",
@@ -895,7 +940,8 @@
    "beats": {
     "lines.0.at": "c4a@This is where",
     "lines.1.at": "c4a@and what is claimed"
-   }
+   },
+   "print": "feigeGS"
   },
   {
    "id": "c4b",
@@ -919,7 +965,12 @@
    "beats": {
     "lines.1.at": "c4b@to shrink",
     "lines.2.at": "c4b@or remove"
-   }
+   },
+   "print": "kdStage",
+   "node": [
+    "FEB 2024",
+    "neutral"
+   ]
   },
   {
    "id": "c4c",
@@ -932,7 +983,12 @@
     9,
     13
    ],
-   "highlightAt": 1.4
+   "highlightAt": 1.4,
+   "print": "doomStill2",
+   "node": [
+    "NOV 2026",
+    "neutral"
+   ]
   },
   {
    "id": "c4c2",
@@ -1070,7 +1126,11 @@
     "events.0.at": "c4f@Feige says",
     "events.1.at": "c4f@Feige says+0.4",
     "events.2.at": "c4f@What the public"
-   }
+   },
+   "prints": [
+    "feigeGS",
+    "doomMask"
+   ]
   },
   {
    "id": "c4g",
@@ -1114,6 +1174,11 @@
      "small": true,
      "at": 1.0
     }
+   ],
+   "print": "doomMask",
+   "node": [
+    "JUL 1962",
+    "doom"
    ]
   },
   {
@@ -1147,7 +1212,12 @@
      "text": "Doom rules what is left of the multiverse"
     }
    ],
-   "size": 84
+   "size": 84,
+   "print": "swLogo",
+   "node": [
+    "2015",
+    "doom"
+   ]
   },
   {
    "id": "c5d",
@@ -1170,7 +1240,12 @@
    "beats": {
     "items.1.at": "c5e"
    },
-   "source": "Wikipedia: Acquisition of 21st Century Fox by Disney"
+   "source": "Wikipedia: Acquisition of 21st Century Fox by Disney",
+   "print": "doomStill",
+   "node": [
+    "MAR 2019",
+    "doom"
+   ]
   },
   {
    "id": "c5f",
@@ -1216,15 +1291,15 @@
    "at": "c5g",
    "left": {
     "name": "KANG",
-    "media": "kangFrame",
+    "media": "kangFace",
     "from": [
-     0.24,
-     0.42,
+     0.82,
+     0.35,
      1.0
     ],
     "to": [
-     0.24,
-     0.42,
+     0.82,
+     0.35,
      1.05
     ],
     "rows": [
@@ -1336,7 +1411,12 @@
     "rows.0.strikeAt": "c6c@The Kang Dynasty was",
     "rows.0.newAt": "c6c@In its place"
    },
-   "source": "Source: The Walt Disney Company, 27 Jul 2024"
+   "source": "Source: The Walt Disney Company, 27 Jul 2024",
+   "print": "swLogoStage",
+   "node": [
+    "JUL 2024",
+    "doom"
+   ]
   },
   {
    "id": "c6d",
@@ -1421,7 +1501,11 @@
     20.7
    ],
    "caption": "Robert Downey Jr.",
-   "captionSub": "Good Morning America, December 2026"
+   "captionSub": "Good Morning America, December 2026",
+   "node": [
+    "DEC 2026",
+    "doom"
+   ]
   },
   {
    "id": "c6h",
@@ -1518,7 +1602,11 @@
     "events.4.at": "c6g@December eighteenth",
     "events.5.at": "c6g@and Secret Wars",
     "events.3.at": "c6i"
-   }
+   },
+   "prints": [
+    "rdjHallH",
+    "doomsdayLogo"
+   ]
   },
   {
    "id": "ch7",
@@ -1570,7 +1658,12 @@
      "valueText": "$640M"
     }
    ],
-   "source": "Murphy's Multiverse and Deadline, 21 Dec 2026; Box Office Mojo"
+   "source": "Murphy's Multiverse and Deadline, 21 Dec 2026; Box Office Mojo",
+   "print": "doomsdayLogo",
+   "node": [
+    "DEC 2026",
+    "doom"
+   ]
   },
   {
    "id": "c7c",
@@ -1600,7 +1693,8 @@
     "lines.1.at": "c7c@about forty",
     "lines.2.at": "c7c@And opening-night",
     "lines.3.at": "c7c@a B CinemaScore"
-   }
+   },
+   "print": "doomStill"
   },
   {
    "id": "c7d",
@@ -1688,7 +1782,8 @@
    "beats": {
     "lines.1.at": "c8c@Endgame was",
     "lines.2.at": "c8c@Secret Wars is about"
-   }
+   },
+   "print": "feigeGS"
   },
   {
    "id": "c8d",
@@ -1765,6 +1860,10 @@
      2024.35,
      0.275
     ]
+   ],
+   "prints": [
+    "kangFace",
+    "doomStill"
    ]
   },
   {
@@ -1796,7 +1895,8 @@
     "lines.1.at": "c8f@A disappointing",
     "lines.2.at": "c8f@A courtroom",
     "lines.3.at": "c8f@And a mask"
-   }
+   },
+   "print": "doomMask"
   },
   {
    "id": "c8g",
@@ -1822,10 +1922,10 @@
  "overlays": [],
  "thumb": {
   "kang": {
-   "media": "kangFrame",
-   "fx": 0.26,
-   "fy": 0.45,
-   "z": 1.15
+   "media": "kangFace",
+   "fx": 0.82,
+   "fy": 0.3,
+   "z": 1.7
   },
   "doom": {
    "media": "doomStill",
@@ -1833,5 +1933,70 @@
    "fy": 0.4,
    "z": 1.0
   }
+ },
+ "ribbon": {
+  "events": [
+   {
+    "date": "JUL 2021",
+    "label": "Loki finale",
+    "who": "kang"
+   },
+   {
+    "date": "JUL 2022",
+    "label": "Kang Dynasty announced",
+    "who": "kang"
+   },
+   {
+    "date": "FEB 2023",
+    "label": "Quantumania",
+    "who": "kang"
+   },
+   {
+    "date": "MAR 2023",
+    "label": "Majors arrested",
+    "who": "loss"
+   },
+   {
+    "date": "NOV 2023",
+    "label": "Variety: Doom option",
+    "who": "doom"
+   },
+   {
+    "date": "DEC 2023",
+    "label": "Verdict",
+    "who": "loss"
+   },
+   {
+    "date": "JUL 2024",
+    "label": "Doom revealed",
+    "who": "doom"
+   },
+   {
+    "date": "APR 2025",
+    "label": "Filming begins",
+    "who": "neutral"
+   },
+   {
+    "date": "DEC 2026",
+    "label": "Doomsday",
+    "who": "doom"
+   },
+   {
+    "date": "DEC 2027",
+    "label": "Secret Wars",
+    "who": "neutral"
+   }
+  ],
+  "upto": [
+   0,
+   2,
+   3,
+   6,
+   6,
+   6,
+   8,
+   9,
+   10
+  ]
  }
 }

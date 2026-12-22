@@ -206,6 +206,39 @@ def make_cue(T):
     return cue
 
 
+def bite_words(OUT, T):
+    """Word-synced captions for the real soundbites: faster-whisper times them, audio.json's caption gives the words."""
+    import difflib
+    from faster_whisper import WhisperModel
+    aud = J("audio.json")["bites"]
+    model, out = None, []
+    for b in T["bites"]:
+        cap = aud[b["id"]].get("caption", "")
+        if not cap: continue
+        model = model or WhisperModel("small.en", device="cpu", compute_type="int8")
+        segs, _ = model.transcribe(os.path.join(OUT, "audio", f"bite-{b['id']}.wav"), word_timestamps=True, language="en",
+                                   beam_size=5, vad_filter=False, condition_on_previous_text=False)
+        heard = [(norm(w.word), w.start, w.end) for s in segs for w in s.words if norm(w.word)]
+        toks = cap.split()
+        times = [None] * len(toks)
+        sm = difflib.SequenceMatcher(a=[norm(x) for x in toks], b=[h[0] for h in heard], autojunk=False)
+        for i, j, n in sm.get_matching_blocks():
+            for k in range(n): times[i + k] = (heard[j + k][1], heard[j + k][2])
+        matched = sum(1 for x in times if x)
+        log("bite caption", b["id"], f"{matched}/{len(toks)} words matched; heard:", " ".join(h[0] for h in heard))
+        if matched < 0.6 * len(toks): raise SystemExit(f"bite {b['id']}: caption does not match the recording")
+        i, prev, end = 0, heard[0][1], b["end"] - b["start"]
+        while i < len(toks):  # words the recogniser missed share the gap between their neighbours
+            if times[i]: prev = times[i][1]; i += 1; continue
+            j = i
+            while j < len(toks) and not times[j]: j += 1
+            step = max(0.05, ((times[j][0] if j < len(toks) else min(end, prev + 0.4 * (j - i))) - prev) / (j - i))
+            for k in range(i, j): times[k] = (prev + (k - i) * step, prev + (k - i + 1) * step)
+            i = j
+        out += [{"text": w, "start": round(b["start"] + a, 3), "end": round(b["start"] + min(z, end), 3), "bite": True} for w, (a, z) in zip(toks, times)]
+    return out
+
+
 def resolve_edl(T, pmedia):
     edl = J("edl.json")
     cue = make_cue(T)
@@ -218,8 +251,9 @@ def resolve_edl(T, pmedia):
         s["end"] = shots[i + 1]["start"] if i + 1 < len(shots) else round(T["duration"], 3)
         if s["end"] <= s["start"]: raise SystemExit(f"shot {s['id']} has no length ({s['start']} -> {s['end']})")
         # sync: [cue, source second] -> the clip's in-point is chosen so that source second plays exactly at the cue
-        if s.get("in") is not None and not s.get("sync") and pmedia.get(s.get("media"), {}).get("offset"):
-            s["in"] = round(s["in"] + pmedia[s["media"]]["offset"], 3)  # strip seconds -> the clip's own clock
+        clip = pmedia.get(s.get("media") or s.get("print"), {})
+        if s.get("in") is not None and not s.get("sync") and clip.get("offset"):
+            s["in"] = round(s["in"] + clip["offset"], 3)  # strip seconds -> the clip's own clock
         if s.get("sync"):
             c, src = s.pop("sync"); s["in"] = round(src - (cue(c) - s["start"]) * s.get("rate", 1), 3)
             if s["in"] < 0: log(f"WARNING shot {s['id']}: sync wants in={s['in']}, clamped to 0"); s["in"] = 0.0
@@ -231,8 +265,9 @@ def resolve_edl(T, pmedia):
             last = parts[-1]
             if last.isdigit(): tgt[int(last)] = v
             else: tgt[last] = v
-        for k in ("media",):
-            if s.get(k) and s[k] not in pmedia: raise SystemExit(f"shot {s['id']}: media {s[k]} not prepared")
+        keys = [s.get("media"), s.get("print"), *(s.get("prints") or []), (s.get("left") or {}).get("media"), (s.get("right") or {}).get("media")]
+        for k in keys:
+            if k and k not in pmedia: raise SystemExit(f"shot {s['id']}: media {k} not prepared")
         if s["kind"] == "picture" and pmedia.get(s["media"], {}).get("kind") == "video":
             m = pmedia[s["media"]]; need = (s["end"] - s["start"]) * (s.get("rate", 1)) + s.get("in", 0)
             if need > m["dur"] + 0.05: log(f"WARNING shot {s['id']}: clip {s['media']} is {m['dur']}s, shot needs {need:.2f}s (last frame holds)")
@@ -267,7 +302,8 @@ def cmd_prep(OUT):
     pmedia, rights = prep_media(P)
     arows = prep_audio_assets(P)
     shots, overlays = resolve_edl(T, pmedia)
-    props = {"duration": round(T["duration"], 3), "shots": shots, "overlays": overlays, "media": pmedia, "base": "doc", "thumb": J("edl.json").get("thumb")}
+    props = {"duration": round(T["duration"], 3), "shots": shots, "overlays": overlays, "media": pmedia, "base": "doc", "thumb": J("edl.json").get("thumb"),
+             "words": T["words"], "biteWords": bite_words(P, T), "ribbon": J("edl.json").get("ribbon")}
     json.dump(props, open(os.path.join(P, "props.json"), "w"), indent=1)
     json.dump({"visual": rights, "audio": arows}, open(os.path.join(P, "provenance.json"), "w"), indent=1)
     shutil.copytree(PUBLIC, os.path.join(P, "public-doc"), dirs_exist_ok=True)
@@ -295,10 +331,11 @@ def cmd_stills(OUT, times):
         for s in props["shots"]:
             times += [round(s["start"] + min(0.8, (s["end"] - s["start"]) / 3), 2), round((s["start"] + s["end"]) / 2, 2)]
     from PIL import Image, ImageDraw
+    sh("npx", "remotion", "bundle", "src/index.ts", "--out-dir=build", "--log=error", cwd=RM, timeout=1800)  # once, not per frame
     files = []
     for t in times:
         f = os.path.join(S, f"t{t:08.2f}.jpg")
-        remotion("still", "src/index.ts", "Doc", f, f"--props={os.path.join(P, 'props.json')}", f"--frame={int(round(t * FPS))}", "--image-format=jpeg", "--jpeg-quality=85")
+        remotion("still", "build", "Doc", f, f"--props={os.path.join(P, 'props.json')}", f"--frame={int(round(t * FPS))}", "--image-format=jpeg", "--jpeg-quality=85")
         files.append((t, f))
     cols, tw, th = 4, 480, 270
     for part in range(0, len(files), 40):

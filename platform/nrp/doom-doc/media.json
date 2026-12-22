@@ -29,20 +29,6 @@
    "subject": "Quantumania footage of Kang and Jonathan Majors' press interview",
    "use": "shows the character being discussed, under analysis of his introduction"
   },
-  "qpremiere": {
-   "kind": "video",
-   "page_video": true,
-   "page": "https://abc7.com/post/mcu-ant-man-and-the-wasp-quantumania-premiere-marvel/12779395/",
-   "match": "020623-kabc-11pm-GEO-ant-man-premiere",
-   "ss": 0,
-   "t": 100,
-   "crop": "iw*0.8:ih*0.76:iw*0.1:ih*0.1",
-   "credit": "Footage: ABC7 Los Angeles, Quantumania premiere, 6 Feb 2023",
-   "owner": "ABC7 Los Angeles (Disney)",
-   "rights": "copyrighted news footage",
-   "subject": "Quantumania world premiere and film footage",
-   "use": "the film's release, under the box office analysis"
-  },
   "drops23": {
    "kind": "video",
    "page_video": true,
@@ -224,13 +210,13 @@
   },
   "kangFrame": {
    "kind": "img",
-   "frame_of": "qpremiere",
-   "t": 40.0,
-   "credit": "Image: Marvel Studios (film frame, via ABC7 Los Angeles)",
+   "url": "https://lumiere-a.akamaihd.net/v1/images/g_antmanquantumania_2_1006_e23324b7.jpeg",
+   "page": "https://movies.disney.com/ant-man-and-the-wasp-quantumania",
+   "credit": "Image: Marvel Studios",
    "owner": "Marvel Studios",
-   "rights": "film frame from broadcast footage",
+   "rights": "official film still from movies.disney.com",
    "subject": "Kang, close-up, Ant-Man and the Wasp: Quantumania",
-   "use": "comparison of the two villains"
+   "use": "identifies Kang"
   },
   "multiverseLogo": {
    "kind": "img",
@@ -264,12 +250,12 @@
   },
   "kangFrame2": {
    "kind": "img",
-   "frame_of": "qpremiere",
-   "t": 55.0,
-   "credit": "Image: Marvel Studios (film frame, via ABC7 Los Angeles)",
+   "url": "https://lumiere-a.akamaihd.net/v1/images/6f21cf8e477ccc5df0413646cab4428e_4096x2717_f2c9ee64.jpeg",
+   "page": "https://movies.disney.com/ant-man-and-the-wasp-quantumania",
+   "credit": "Image: Marvel Studios",
    "owner": "Marvel Studios",
-   "rights": "film frame from broadcast footage",
-   "subject": "Kang, Ant-Man and the Wasp: Quantumania",
+   "rights": "official film still from movies.disney.com",
+   "subject": "Kang seated, Ant-Man and the Wasp: Quantumania",
    "use": "identifies Kang"
   },
   "kangVariants": {
@@ -281,6 +267,16 @@
    "rights": "film frame from broadcast footage",
    "subject": "The Council of Kangs, Ant-Man and the Wasp: Quantumania",
    "use": "identifies Kang and his variants"
+  },
+  "kangFace": {
+   "kind": "img",
+   "url": "https://lumiere-a.akamaihd.net/v1/images/ab49c3b7d0d451cfff2290bcb74aad17_4096x2730_1dd1e0a1.jpeg",
+   "page": "https://movies.disney.com/ant-man-and-the-wasp-quantumania",
+   "credit": "Image: Marvel Studios",
+   "owner": "Marvel Studios",
+   "rights": "official film still from movies.disney.com",
+   "subject": "Ant-Man faces Kang, Ant-Man and the Wasp: Quantumania",
+   "use": "comparison of the two villains"
   }
  }
 }

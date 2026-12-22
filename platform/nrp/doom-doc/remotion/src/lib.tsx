@@ -5,7 +5,9 @@ import {C, F, H, TAG, W} from './theme';
 
 export type MediaItem = {src: string; kind: 'img' | 'video'; w: number; h: number; dur?: number; credit: string};
 export type Shot = {id: string; kind: string; start: number; end: number; [k: string]: any};
-export type Props = {duration: number; shots: Shot[]; overlays: Shot[]; media: Record<string, MediaItem>; base: string};
+export type Word = {text: string; start: number; end: number; bite?: boolean};
+export type Props = {duration: number; shots: Shot[]; overlays: Shot[]; media: Record<string, MediaItem>; base: string;
+  words?: Word[]; biteWords?: Word[]; ribbon?: {events: {date: string; label: string; who: string}[]; upto?: number[]}};
 
 export const EASE = Easing.bezier(0.45, 0, 0.2, 1); // hold -> travel -> hold
 export const OUT = Easing.bezier(0.22, 1, 0.36, 1);
