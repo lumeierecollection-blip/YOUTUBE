@@ -1,0 +1,3 @@
+
+--- stderr ---
+earshot measure: error: earshot measure needs librosa, which the base install of earshot leaves out: pip install "librosa>=0.10" (the measure extra)

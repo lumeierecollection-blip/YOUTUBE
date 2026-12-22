@@ -1,0 +1,3 @@
+
+--- stderr ---
+earshot sheet: error: earshot sheet needs matplotlib, which the base install of earshot leaves out: pip install "matplotlib>=3.8" "pillow>=10" (the images extra)
