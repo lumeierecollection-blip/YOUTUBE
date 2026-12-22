@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
-"""v4 narrator: Kokoro-82M (kokoro-onnx), spoken chunk by chunk with directed speed and pauses, names forced to set
-phonemes, then a light voice chain and faster-whisper word alignment. Same CLI and words.json shape as
+"""betrayed narrator: Kokoro-82M (kokoro-onnx), spoken in a few long takes at one speed, names forced to set phonemes,
+then a light voice chain and faster-whisper word alignment. The earlier version spoke each half-sentence on its own with
+its own speed and a fixed silence after it, which the owner heard as sentences pasted together (22 Dec 2026). Now whole
+sentences are grouped into takes of up to TAKE_PHONEMES (two or three sentences each), so the voice runs on across
+sentences inside a take; only the two or three joins between takes get a pause. One take for the whole script is not
+used: Kokoro speeds up and slurs when a single input nears its 510-phoneme window (measured: 21 s for a script that
+reads in 28 s as two takes). Same CLI and words.json shape as
 platform/production/tts_kokoro.py, plus --sentences (the scene of each sentence) and --direction (narration.json).
 Where this stops: Kokoro has no emphasis control beyond speed, pauses and punctuation; pitch movement comes from the
 voice itself. Word times come from a recogniser run on the result, so a word time can be off by a tenth of a second."""
@@ -15,20 +20,30 @@ norm = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
 SR = 24000
 
 
-def plan(sentences, direction):
-    """[(chunk text, speed, pause after)] for the whole script, following narration.json where it matches."""
-    out = []
-    for s in sentences:
-        opts = direction.get("scenes", {}).get(s["scene"], [])
-        # a scene may list chunks for more than one wording; keep the run of chunks whose joined text is this sentence
-        chosen = None
-        for i in range(len(opts)):
-            for j in range(i + 1, len(opts) + 1):
-                if " ".join(c[0] for c in opts[i:j]) == s["text"]:
-                    chosen = opts[i:j]; break
-            if chosen: break
-        out.extend([(c[0], float(c[1]), float(c[2])) for c in chosen] if chosen else [(s["text"], 1.0, 0.4)])
-    return out
+TAKE_PHONEMES = 250
+
+
+def group_takes(k, text, lang, limit):
+    """Whole sentences, grouped in order into takes of at most `limit` phonemes (a longer sentence stands alone)."""
+    sents = [text[s0:s1].strip() for s0, s1 in sentence_spans(text) if text[s0:s1].strip()]
+    takes, cur = [], ""
+    for sent in sents:
+        joined = (cur + " " + sent).strip()
+        if cur and len(k.tokenizer.phonemize(joined, lang)) > limit: takes.append(cur); cur = sent
+        else: cur = joined
+    if cur: takes.append(cur)
+    return takes
+
+
+def phonemes_with_names(k, chunk, lang, lex):
+    ph = k.tokenizer.phonemize(chunk, lang); applied = {}
+    for w, (said, want) in lex.items():
+        if not re.search(r"\b" + re.escape(w) + r"\b", chunk, re.I): continue
+        if not said or said == want: applied[w] = "same"; continue
+        n0 = ph
+        ph = re.sub(r"(?<![^\s])" + re.escape(said) + r"(?=[\s,.!?;:]|$)", want, ph)
+        applied[w] = ("replaced " + said + " -> " + want) if ph != n0 else ("not found: " + said)
+    return ph, applied
 
 
 def main():
@@ -40,7 +55,6 @@ def main():
     import numpy as np, soundfile as sf
     from kokoro_onnx import Kokoro
     text = re.sub(r"\s+", " ", open(a.file, encoding="utf-8").read()).strip()
-    sentences = json.load(open(a.sentences, encoding="utf-8"))
     d = json.load(open(a.direction, encoding="utf-8"))
     lang = d.get("lang", "en-us")
     k = Kokoro(os.environ.get("KOKORO_MODEL", "/tmp/kk/kokoro-v1.0.onnx"), os.environ.get("KOKORO_VOICES", "/tmp/kk/voices-v1.0.bin"))
@@ -50,18 +64,15 @@ def main():
         other, wgt = a.blend.split(":"); wgt = float(wgt)
         style = (1 - wgt) * style + wgt * k.get_voice_style(other); voice_name += f"+{a.blend}"
     lex = {w: (k.tokenizer.phonemize(w, lang).strip(), ipa) for w, ipa in d.get("lexicon", {}).items()}
-    log = []
-    parts = [np.zeros(int(d.get("lead_in", 0.15) * SR), dtype=np.float32)]
-    for chunk, speed, pause in plan(sentences, d):
-        ph = k.tokenizer.phonemize(chunk, lang)
-        applied = {}
-        for w, (said, want) in lex.items():
-            if re.search(r"\b" + w + r"\b", chunk, re.I):
-                applied[w] = "same" if said == want else ("replaced " + said + " -> " + want if said and said in ph else "not found: " + said)
-                if said and said in ph: ph = ph.replace(said, want)
-        log.append({"chunk": chunk, "speed": speed, "pause_after": pause, "phonemes": ph, "names": applied})
-        audio, sr = k.create(ph, voice=style, speed=speed * float(a.speed), lang=lang, is_phonemes=True, trim=True)
-        parts.append(np.asarray(audio, dtype=np.float32)); parts.append(np.zeros(int(pause * SR), dtype=np.float32))
+    speed = float(d.get("speed", 1.0)) * float(a.speed)
+    takes = group_takes(k, text, lang, int(d.get("take_phonemes", TAKE_PHONEMES)))
+    log, parts = [], [np.zeros(int(d.get("lead_in", 0.15) * SR), dtype=np.float32)]
+    for n, t in enumerate(takes):
+        ph, applied = phonemes_with_names(k, t, lang, lex)
+        audio_t, _ = k.create(ph, voice=style, speed=speed, lang=lang, is_phonemes=True, trim=True)
+        parts.append(np.asarray(audio_t, dtype=np.float32))
+        if n < len(takes) - 1: parts.append(np.zeros(int(float(d.get("take_pause", 0.32)) * SR), dtype=np.float32))
+        log.append({"take": t, "speed": speed, "phoneme_count": len(ph), "phonemes": ph, "names": applied})
     audio = np.concatenate(parts + [np.zeros(int(0.1 * SR), dtype=np.float32)])
     tmp = tempfile.mkdtemp(); raw = os.path.join(tmp, "raw.wav"); sf.write(raw, audio, SR)
     chain = "highpass=f=75,equalizer=f=160:t=q:w=1.0:g=1.5,equalizer=f=3200:t=q:w=1.2:g=1.0,acompressor=threshold=-21dB:ratio=2.2:attack=8:release=120:makeup=1.5,loudnorm=I=-17:TP=-2:LRA=9"
@@ -97,7 +108,7 @@ def main():
         if ws: cues.append({"text": text[s0:s1].strip(), "start": ws[0]["start"], "end": ws[-1]["end"]})
     with open(a.srt, "w", encoding="utf-8") as f:
         for n, c in enumerate(cues): f.write(f"{n + 1}\n{ts(c['start'])} --> {ts(c['end'])}\n{c['text']}\n\n")
-    json.dump({"version": 1, "source": f"kokoro directed chunks + faster-whisper alignment ({n_matched}/{len(script)} words matched)", "voice": voice_name, "words": words, "sentences": cues, "direction": log}, open(a.words, "w", encoding="utf-8"), indent=1)
+    json.dump({"version": 1, "source": f"kokoro {len(takes)} takes + faster-whisper alignment ({n_matched}/{len(script)} words matched)", "voice": voice_name, "words": words, "sentences": cues, "direction": log}, open(a.words, "w", encoding="utf-8"), indent=1)
     print(f"narrate: {voice_name}, {len(words)} words ({n_matched} matched), {len(cues)} sentences, {dur:.2f}s")
     return 0
 
