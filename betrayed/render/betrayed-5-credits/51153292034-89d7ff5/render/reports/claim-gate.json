@@ -1,0 +1,82 @@
+{
+  "checked_at": "2026-12-22T19:49:13.262Z",
+  "sources": {
+    "loopSmall": {
+      "url": "https://www.looper.com/2349589/avengers-doomsday-small-details/",
+      "chars": 17664,
+      "unreachable": null
+    },
+    "dog": {
+      "url": "https://www.denofgeek.com/movies/avengers-doomsday-post-credits-scene-explained/",
+      "chars": 7360,
+      "unreachable": null
+    }
+  },
+  "rows": [
+    {
+      "claim_id": "R1",
+      "source": "loopSmall",
+      "phrase": "by AC/DC plays over the initial closing credits",
+      "found": true,
+      "context": "ast drop of nostalgia into the proceedings, \"Back in Black\" by AC/DC plays over the initial closing credits. However, once we get past that, the credits start to play "
+    },
+    {
+      "claim_id": "R2",
+      "source": "loopSmall",
+      "phrase": "the credits start to play",
+      "found": true,
+      "context": "he initial closing credits. However, once we get past that, the credits start to play \"All Caps\" by Madvillain, a hip-hop duo consisting of MF DO"
+    },
+    {
+      "claim_id": "R2",
+      "source": "loopSmall",
+      "phrase": "by Madvillain, a hip-hop duo consisting of MF DOOM",
+      "found": true,
+      "context": "once we get past that, the credits start to play \"All Caps\" by Madvillain, a hip-hop duo consisting of MF DOOM, who died on October 31, 2020, and Madlib. No doubt many hi"
+    },
+    {
+      "claim_id": "R3",
+      "source": "loopSmall",
+      "phrase": "the rapper based his entire stage persona on Doctor Doom",
+      "found": true,
+      "context": " for some kind of MF DOOM reference in the film. After all, the rapper based his entire stage persona on Doctor Doom, even wearing a metal mask in much of his promotional art. "
+    },
+    {
+      "claim_id": "R4",
+      "source": "dog",
+      "phrase": "The film salutes Patrick Stewart",
+      "found": true,
+      "context": "much a tease of a the future as it is a glance to the past. The film salutes Patrick Stewart “Our Professor. Our Captain.” A guiding light. Ad Ad &#8211"
+    },
+    {
+      "claim_id": "R4",
+      "source": "dog",
+      "phrase": "Our Professor. Our Captain.",
+      "found": true,
+      "context": " is a glance to the past. The film salutes Patrick Stewart “Our Professor. Our Captain.” A guiding light. Ad Ad &#8211; content continues below It'"
+    },
+    {
+      "claim_id": "R5",
+      "source": "dog",
+      "phrase": "a red, beefy and still-incredible Hulk riding a roaring red dino across a lush green field",
+      "found": true,
+      "context": "post-credit sequence in Avengers: Doomsday , which features a red, beefy and still-incredible Hulk riding a roaring red dino across a lush green field. At a glance, this looks to me like a cross between the Sav"
+    },
+    {
+      "claim_id": "R6",
+      "source": "dog",
+      "phrase": "That series is all about Battleworld",
+      "found": true,
+      "context": "ic book event conceived by Jonathan Hickman and Esad Ribić. That series is all about Battleworld, a kind of multiversal afterlife. After all of the previous"
+    },
+    {
+      "claim_id": "R6",
+      "source": "dog",
+      "phrase": "a dystopia ruled over by Doctor Doom",
+      "found": true,
+      "context": "er all of the previous timelines are destroyed, here exists a dystopia ruled over by Doctor Doom, with the supervillain combining remnants of the multiverse"
+    }
+  ],
+  "missing": 0,
+  "unverified": 0
+}
