@@ -1,0 +1,121 @@
+{
+  "topic_slug": "norway-stad-ship-tunnel-excavation-funding",
+  "strongest_angle": "Examine the record-breaking engineering design and rock excavation plans for the 1.7-kilometer Stad Ship Tunnel in Norway, following the final funding hurdle overcome in December 2026 and the contract awarded to AF Gruppen.",
+  "key_facts": [
+    {
+      "fact": "The Norwegian Coastal Administration and contractor AF Gruppen signed a contract for the Stad Ship Tunnel valued at approximately 5.6 billion Norwegian Krone excluding VAT.",
+      "source_url": "https://www.kystverket.no/en/news/contract-signed-for-construction-of-the-stad-ship-tunnel",
+      "source_name": "Kystverket",
+      "confidence": "high"
+    },
+    {
+      "fact": "The Stad Ship Tunnel will have a length of 1700 metres for the tunnel run, a height of 50 metres from base to ceiling, and a width of 36 metres between the walls.",
+      "source_url": "https://www.kystverket.no/en/development/stad-ship-tunnel",
+      "source_name": "Kystverket",
+      "confidence": "high"
+    },
+    {
+      "fact": "Norway is preparing to move ahead with the Stad Ship Tunnel project after center-left parties reached an agreement to include funding in the revised national budget.",
+      "source_url": "https://interestingengineering.com/transportation/norway-world-largest-ship-tunnel-route",
+      "source_name": "Interesting Engineering",
+      "confidence": "high"
+    },
+    {
+      "fact": "The excavation of the Stad Ship Tunnel will require removing approximately 3 million cubic metres of rock, which equates to roughly 5.4 million cubic metres of blasted rock or 750000 lorry loads.",
+      "source_url": "https://www.kystverket.no/en/development/stad-ship-tunnel/for-contractors",
+      "source_name": "Kystverket",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Tunnel length",
+      "value": 1700,
+      "unit": "metres",
+      "source_url": "https://www.kystverket.no/en/development/stad-ship-tunnel"
+    },
+    {
+      "label": "Total length including approaches",
+      "value": 2200,
+      "unit": "metres",
+      "source_url": "https://www.kystverket.no/en/development/stad-ship-tunnel"
+    },
+    {
+      "label": "Height from base to ceiling",
+      "value": 50,
+      "unit": "metres",
+      "source_url": "https://www.kystverket.no/en/development/stad-ship-tunnel"
+    },
+    {
+      "label": "Width between walls",
+      "value": 36,
+      "unit": "metres",
+      "source_url": "https://www.kystverket.no/en/development/stad-ship-tunnel"
+    },
+    {
+      "label": "Height from sea surface to ceiling",
+      "value": 33,
+      "unit": "metres",
+      "source_url": "https://www.kystverket.no/en/development/stad-ship-tunnel"
+    },
+    {
+      "label": "Cross-sectional area",
+      "value": 1661,
+      "unit": "square metres",
+      "source_url": "https://www.kystverket.no/en/development/stad-ship-tunnel"
+    },
+    {
+      "label": "Volume of rock to be removed",
+      "value": 3000000,
+      "unit": "cubic metres",
+      "source_url": "https://www.kystverket.no/en/development/stad-ship-tunnel/for-contractors"
+    },
+    {
+      "label": "Volume of blasted rock",
+      "value": 5400000,
+      "unit": "cubic metres",
+      "source_url": "https://www.kystverket.no/en/development/stad-ship-tunnel/for-contractors"
+    },
+    {
+      "label": "Lorry loads of blasted rock",
+      "value": 750000,
+      "unit": "lorry loads",
+      "source_url": "https://www.kystverket.no/en/development/stad-ship-tunnel/for-contractors"
+    },
+    {
+      "label": "Approved project budget including VAT",
+      "value": 8.588,
+      "unit": "billion NOK",
+      "source_url": "https://www.kystverket.no/en/development/stad-ship-tunnel/for-contractors"
+    },
+    {
+      "label": "Contract value excluding VAT",
+      "value": 5.6,
+      "unit": "billion NOK",
+      "source_url": "https://www.kystverket.no/en/news/contract-signed-for-construction-of-the-stad-ship-tunnel"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Norwegian Coastal Administration",
+      "kind": "organization"
+    },
+    {
+      "name": "AF Gruppen",
+      "kind": "organization"
+    },
+    {
+      "name": "Stad Ship Tunnel",
+      "kind": "object"
+    },
+    {
+      "name": "Stad peninsula",
+      "kind": "place"
+    },
+    {
+      "name": "Kjødepollen",
+      "kind": "place"
+    }
+  ]
+}

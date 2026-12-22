@@ -1,0 +1,37 @@
+{
+  "channel_id": "21",
+  "topic_slug": "norway-stad-ship-tunnel-excavation-funding",
+  "format": "shorts",
+  "hook": "Norway is blasting through a mountain to build the world's first full-scale ship tunnel.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "Norway is blasting through a mountain to build the world's first full-scale ship tunnel.",
+      "visual_cue": "Topographic map of the Stad peninsula showing the narrowest point of the tunnel route."
+    },
+    {
+      "id": "setup",
+      "voiceover": "In December 2026, the Norwegian Coastal Administration and AF Gruppen signed a 5.6 billion NOK contract for the Stad Ship Tunnel. How do you move 3 million cubic metres of solid rock?",
+      "visual_cue": "Close-up of the official contract document signed by Norwegian Coastal Administration and AF Gruppen representatives."
+    },
+    {
+      "id": "rehook",
+      "voiceover": "Except the total volume of blasted rock will actually reach 5.4 million cubic metres.",
+      "visual_cue": "Infographic showing the difference between 3 million cubic metres of solid rock and 5.4 million cubic metres of blasted debris."
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Excavation requires removing 750,000 lorry loads of stone to reach the 36-metre width. This design allows ships to bypass the treacherous seas near the Stad peninsula.",
+      "visual_cue": "3D cross-section diagram of the Stad Ship Tunnel highlighting the 50-metre height and 36-metre width."
+    },
+    {
+      "id": "close",
+      "voiceover": "Construction finally moves forward with the approved 8.588 billion NOK budget.",
+      "visual_cue": "Landscape shot of the fjord near the tunnel site with a large cargo ship anchored."
+    }
+  ],
+  "sources_used": [
+    "https://www.kystverket.no/en/news/contract-signed-for-construction-of-the-stad-ship-tunnel",
+    "https://www.kystverket.no/en/development/stad-ship-tunnel/for-contractors"
+  ]
+}
