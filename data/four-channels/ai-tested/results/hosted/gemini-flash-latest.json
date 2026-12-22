@@ -1,0 +1,61 @@
+{
+ "hardware": {
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "threads": 4,
+  "memory_gib": 15.6,
+  "graphics": "none listed",
+  "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "run": "51038125760",
+  "utc": "2026-12-22T11:09:55Z"
+ },
+ "label": "gemini-flash-latest",
+ "reported_version": "gemini-3.8-flash",
+ "asked": 4,
+ "correct": 4,
+ "complete": false,
+ "rows": [
+  {
+   "id": "read-total",
+   "group": "reading",
+   "answer": "ANSWER: 309.96",
+   "correct": true,
+   "seconds": 2.7
+  },
+  {
+   "id": "read-trap",
+   "group": "reading",
+   "answer": "ANSWER: 309.96",
+   "correct": true,
+   "seconds": 173.0
+  },
+  {
+   "id": "read-unit",
+   "group": "reading",
+   "answer": "ANSWER: 0.18",
+   "correct": true,
+   "seconds": 102.2
+  },
+  {
+   "id": "read-json",
+   "group": "reading",
+   "error": "The read operation timed out"
+  },
+  {
+   "id": "read-lanes",
+   "group": "reading",
+   "answer": "ANSWER: 4 lanes",
+   "correct": true,
+   "seconds": 154.7
+  },
+  {
+   "id": "read-family",
+   "group": "reading",
+   "error": "The read operation timed out"
+  },
+  {
+   "id": "gap-phone",
+   "group": "gaps",
+   "error": "The read operation timed out"
+  }
+ ]
+}

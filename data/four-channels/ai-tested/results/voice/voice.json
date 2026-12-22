@@ -1,0 +1,335 @@
+{
+ "hardware": {
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "threads": 4,
+  "memory_gib": 15.6,
+  "graphics": "none listed",
+  "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "run": "51042814395",
+  "utc": "2026-12-22T11:18:07Z"
+ },
+ "model": "Kokoro-82M (Apache-2.0) through kokoro-onnx",
+ "times_faster_than_speech": 2.4,
+ "lines": [
+  {
+   "file": "00-af_heart.mp3",
+   "kind": "plain",
+   "voice": "af_heart",
+   "script": "Most people pay for a voice tool because the free ones used to sound like a satnav.",
+   "heard": "Most people pay for a voice tool because the free ones used to sound like a sat-nav.",
+   "phonemes": "mˈoʊst pˈiːpəl pˈeɪ fɚɹə vˈɔɪs tˈuːl bɪkˈʌz ðə fɹˈiː wˈʌnz jˈuːzd tə sˈaʊnd lˈaɪk ɐ sˈætnæv.",
+   "audio_seconds": 4.5,
+   "seconds_taken": 1.89
+  },
+  {
+   "file": "00-am_michael.mp3",
+   "kind": "plain",
+   "voice": "am_michael",
+   "script": "Most people pay for a voice tool because the free ones used to sound like a satnav.",
+   "heard": "Most people pay for a voice tool because the free ones used to sound like a sat-nav.",
+   "phonemes": "mˈoʊst pˈiːpəl pˈeɪ fɚɹə vˈɔɪs tˈuːl bɪkˈʌz ðə fɹˈiː wˈʌnz jˈuːzd tə sˈaʊnd lˈaɪk ɐ sˈætnæv.",
+   "audio_seconds": 5.31,
+   "seconds_taken": 2.2
+  },
+  {
+   "file": "01-af_heart.mp3",
+   "kind": "plain",
+   "voice": "af_heart",
+   "script": "It was raining when the last train left, and nobody on the platform seemed surprised.",
+   "heard": "It was raining when the last train left, and nobody on the platform seemed surprised.",
+   "phonemes": "ɪt wʌz ɹˈeɪnɪŋ wɛn ðə lˈæst tɹˈeɪn lˈɛft, ænd nˈoʊbɑːdi ɔnðə plˈætfɔːɹm sˈiːmd sɚpɹˈaɪzd.",
+   "audio_seconds": 4.74,
+   "seconds_taken": 1.94
+  },
+  {
+   "file": "01-am_michael.mp3",
+   "kind": "plain",
+   "voice": "am_michael",
+   "script": "It was raining when the last train left, and nobody on the platform seemed surprised.",
+   "heard": "It was raining when the last train left, and nobody on the platform seemed surprised.",
+   "phonemes": "ɪt wʌz ɹˈeɪnɪŋ wɛn ðə lˈæst tɹˈeɪn lˈɛft, ænd nˈoʊbɑːdi ɔnðə plˈætfɔːɹm sˈiːmd sɚpɹˈaɪzd.",
+   "audio_seconds": 5.31,
+   "seconds_taken": 2.2
+  },
+  {
+   "file": "02-af_heart.mp3",
+   "kind": "question",
+   "voice": "af_heart",
+   "script": "You really read the whole contract before you signed it?",
+   "heard": "You really read the whole contract before you signed it.",
+   "phonemes": "juː ɹˈiəli ɹˈiːd ðə hˈoʊl kˈɑːntɹækt bᵻfˌɔːɹ juː sˈaɪnd ɪt?",
+   "audio_seconds": 2.54,
+   "seconds_taken": 1.18
+  },
+  {
+   "file": "02-am_michael.mp3",
+   "kind": "question",
+   "voice": "am_michael",
+   "script": "You really read the whole contract before you signed it?",
+   "heard": "You really read the whole contract before you signed it.",
+   "phonemes": "juː ɹˈiəli ɹˈiːd ðə hˈoʊl kˈɑːntɹækt bᵻfˌɔːɹ juː sˈaɪnd ɪt?",
+   "audio_seconds": 2.99,
+   "seconds_taken": 1.38
+  },
+  {
+   "file": "03-af_heart.mp3",
+   "kind": "money",
+   "voice": "af_heart",
+   "script": "The plan costs $16.99 a month, or $203.88 over a year.",
+   "heard": "The plan costs $16.99 a month or $203.88 over a year.",
+   "phonemes": "ðə plˈæn kˈɔsts dˈɑːlɚ sˈɪkstiːn pɔɪnt nˈaɪn nˈaɪn ɐ mˈʌnθ, ɔːɹ dˈɑːlɚ tˈuːhˈʌndɹɪd θɹˈiː pɔɪnt ˈeɪt ˈeɪt ˌoʊvɚɹ ɐ jˈɪɹ.",
+   "audio_seconds": 6.1,
+   "seconds_taken": 2.43
+  },
+  {
+   "file": "03-am_michael.mp3",
+   "kind": "money",
+   "voice": "am_michael",
+   "script": "The plan costs $16.99 a month, or $203.88 over a year.",
+   "heard": "The plan costs $16.99 a month or $203.88 over a year.",
+   "phonemes": "ðə plˈæn kˈɔsts dˈɑːlɚ sˈɪkstiːn pɔɪnt nˈaɪn nˈaɪn ɐ mˈʌnθ, ɔːɹ dˈɑːlɚ tˈuːhˈʌndɹɪd θɹˈiː pɔɪnt ˈeɪt ˈeɪt ˌoʊvɚɹ ɐ jˈɪɹ.",
+   "audio_seconds": 6.81,
+   "seconds_taken": 2.77
+  },
+  {
+   "file": "04-af_heart.mp3",
+   "kind": "money",
+   "voice": "af_heart",
+   "script": "It raised $1.2B in 2024, up from $350M.",
+   "heard": "It raised $1.2B in 2024, up from $1.350M.",
+   "phonemes": "ɪt ɹˈeɪzd dˈɑːlɚ wˈʌn pɔɪnt tˈuː bˈiː ɪn tˈuː θˈaʊzənd twˈɛnti fˈɔːɹ, ˌʌp fɹʌm dˈɑːlɚ θɹˈiːhˈʌndɹɪd fˈɪfti ˈɛm.",
+   "audio_seconds": 5.89,
+   "seconds_taken": 2.38
+  },
+  {
+   "file": "04-am_michael.mp3",
+   "kind": "money",
+   "voice": "am_michael",
+   "script": "It raised $1.2B in 2024, up from $350M.",
+   "heard": "It raised $1.2B in 2024, up from $1.350M.",
+   "phonemes": "ɪt ɹˈeɪzd dˈɑːlɚ wˈʌn pɔɪnt tˈuː bˈiː ɪn tˈuː θˈaʊzənd twˈɛnti fˈɔːɹ, ˌʌp fɹʌm dˈɑːlɚ θɹˈiːhˈʌndɹɪd fˈɪfti ˈɛm.",
+   "audio_seconds": 6.66,
+   "seconds_taken": 2.73
+  },
+  {
+   "file": "05-af_heart.mp3",
+   "kind": "date",
+   "voice": "af_heart",
+   "script": "The bill dated 03/04/2026 is due on 1st May.",
+   "heard": "The bill dated 03-04-2026 is due on 1st May.",
+   "phonemes": "ðə bˈɪl dˈeɪɾᵻd zˈiəɹoʊ θɹˈiː slˈæʃ zˈiəɹoʊ fˈɔːɹ slˈæʃ tˈuː θˈaʊzənd twˈɛnti sˈɪks ɪz dˈuː ˌɔn fˈɜːst mˈeɪ.",
+   "audio_seconds": 6.14,
+   "seconds_taken": 2.48
+  },
+  {
+   "file": "05-am_michael.mp3",
+   "kind": "date",
+   "voice": "am_michael",
+   "script": "The bill dated 03/04/2026 is due on 1st May.",
+   "heard": "The bill dated 03-04-2026 is due on 1st May.",
+   "phonemes": "ðə bˈɪl dˈeɪɾᵻd zˈiəɹoʊ θɹˈiː slˈæʃ zˈiəɹoʊ fˈɔːɹ slˈæʃ tˈuː θˈaʊzənd twˈɛnti sˈɪks ɪz dˈuː ˌɔn fˈɜːst mˈeɪ.",
+   "audio_seconds": 6.57,
+   "seconds_taken": 2.66
+  },
+  {
+   "file": "06-af_heart.mp3",
+   "kind": "number",
+   "voice": "af_heart",
+   "script": "Call 020 7946 0958 before 6:30pm.",
+   "heard": "Call 027946-0958 before 6, 30 p.m.",
+   "phonemes": "kˈɔːl zˈiəɹoʊ twˈɛnti sˈɛvən θˈaʊzənd nˈaɪnhˈʌndɹɪd fˈɔːɹɾi sˈɪks zˈiəɹoʊnˈaɪnfˈaɪvˈeɪt bᵻfˌɔːɹ sˈɪks:θˈɜːɾi pˌiːˈɛm.",
+   "audio_seconds": 6.72,
+   "seconds_taken": 2.66
+  },
+  {
+   "file": "06-am_michael.mp3",
+   "kind": "number",
+   "voice": "am_michael",
+   "script": "Call 020 7946 0958 before 6:30pm.",
+   "heard": "Call 0-27-946-0958 before 6, 30 p.m.",
+   "phonemes": "kˈɔːl zˈiəɹoʊ twˈɛnti sˈɛvən θˈaʊzənd nˈaɪnhˈʌndɹɪd fˈɔːɹɾi sˈɪks zˈiəɹoʊnˈaɪnfˈaɪvˈeɪt bᵻfˌɔːɹ sˈɪks:θˈɜːɾi pˌiːˈɛm.",
+   "audio_seconds": 7.47,
+   "seconds_taken": 2.98
+  },
+  {
+   "file": "07-af_heart.mp3",
+   "kind": "number",
+   "voice": "af_heart",
+   "script": "Version 3.10 came out after version 3.9.",
+   "heard": "Version 3.10 came out after version 3.9.",
+   "phonemes": "vˈɜːʒən θɹˈiː pɔɪnt wˈʌn zˈiəɹoʊ kˈeɪm ˈaʊt ˈæftɚ vˈɜːʒən θɹˈiː pɔɪnt nˈaɪn.",
+   "audio_seconds": 4.07,
+   "seconds_taken": 1.73
+  },
+  {
+   "file": "07-am_michael.mp3",
+   "kind": "number",
+   "voice": "am_michael",
+   "script": "Version 3.10 came out after version 3.9.",
+   "heard": "Version 3.10 came out after version 3.9.",
+   "phonemes": "vˈɜːʒən θɹˈiː pɔɪnt wˈʌn zˈiəɹoʊ kˈeɪm ˈaʊt ˈæftɚ vˈɜːʒən θɹˈiː pɔɪnt nˈaɪn.",
+   "audio_seconds": 4.39,
+   "seconds_taken": 1.91
+  },
+  {
+   "file": "08-af_heart.mp3",
+   "kind": "spelling",
+   "voice": "af_heart",
+   "script": "The bass player caught a bass, then took a bow and put down the bow.",
+   "heard": "The bass player caught a bass,  then took a bow and put down the bow.",
+   "phonemes": "ðə bˈeɪs plˈeɪɚ kˈɔːt ɐ bˈeɪs, ðˈɛn tˈʊk ɐ bˈoʊ ænd pˌʊt dˌaʊn ðə bˈoʊ.",
+   "audio_seconds": 3.56,
+   "seconds_taken": 1.53
+  },
+  {
+   "file": "08-am_michael.mp3",
+   "kind": "spelling",
+   "voice": "am_michael",
+   "script": "The bass player caught a bass, then took a bow and put down the bow.",
+   "heard": "The bass player caught a bass, then took a bow and put down the bow.",
+   "phonemes": "ðə bˈeɪs plˈeɪɚ kˈɔːt ɐ bˈeɪs, ðˈɛn tˈʊk ɐ bˈoʊ ænd pˌʊt dˌaʊn ðə bˈoʊ.",
+   "audio_seconds": 4.05,
+   "seconds_taken": 1.73
+  },
+  {
+   "file": "09-af_heart.mp3",
+   "kind": "spelling",
+   "voice": "af_heart",
+   "script": "They will lead the team to the lead mine, where the wind makes it hard to wind the rope.",
+   "heard": "They will lead the team to the lead mine, where the wind makes it hard to wind the rope.",
+   "phonemes": "ðeɪ wɪl lˈiːd ðə tˈiːm tə ðə lˈiːd mˈaɪn, wˌɛɹ ðə wˈɪnd mˌeɪks ɪt hˈɑːɹd tə wˈaɪnd ðə ɹˈoʊp.",
+   "audio_seconds": 4.46,
+   "seconds_taken": 1.85
+  },
+  {
+   "file": "09-am_michael.mp3",
+   "kind": "spelling",
+   "voice": "am_michael",
+   "script": "They will lead the team to the lead mine, where the wind makes it hard to wind the rope.",
+   "heard": "They will lead the team to the lead mine, where the wind makes it hard to wind the rope.",
+   "phonemes": "ðeɪ wɪl lˈiːd ðə tˈiːm tə ðə lˈiːd mˈaɪn, wˌɛɹ ðə wˈɪnd mˌeɪks ɪt hˈɑːɹd tə wˈaɪnd ðə ɹˈoʊp.",
+   "audio_seconds": 4.93,
+   "seconds_taken": 2.1
+  },
+  {
+   "file": "10-af_heart.mp3",
+   "kind": "name",
+   "voice": "af_heart",
+   "script": "Siobhan met Nguyen and Saoirse outside Worcester station.",
+   "heard": "Siobhan met Nguyen and Saoirse outside Worcester Station.",
+   "phonemes": "ʃɪvˈɔːn mˈɛt nˈuːjɛn ænd sˈɜːʃə aʊtsˈaɪd wˈʊstɚ stˈeɪʃən.",
+   "audio_seconds": 3.31,
+   "seconds_taken": 1.43
+  },
+  {
+   "file": "10-am_michael.mp3",
+   "kind": "name",
+   "voice": "am_michael",
+   "script": "Siobhan met Nguyen and Saoirse outside Worcester station.",
+   "heard": "Siobhan met Nguyen and Saoirse outside Worcester Station.",
+   "phonemes": "ʃɪvˈɔːn mˈɛt nˈuːjɛn ænd sˈɜːʃə aʊtsˈaɪd wˈʊstɚ stˈeɪʃən.",
+   "audio_seconds": 3.71,
+   "seconds_taken": 1.62
+  },
+  {
+   "file": "11-af_heart.mp3",
+   "kind": "name",
+   "voice": "af_heart",
+   "script": "Xiaomi, Huawei and Hermès all sell watches.",
+   "heard": "Xiaomi, Huawei, and Herms all sell watches.",
+   "phonemes": "zˌaɪəˈoʊmi, hjˈuːɐwˌeɪ ænd hˈɜːmz ˈɔːl sˈɛl wˈɑːtʃᵻz.",
+   "audio_seconds": 2.9,
+   "seconds_taken": 1.28
+  },
+  {
+   "file": "11-am_michael.mp3",
+   "kind": "name",
+   "voice": "am_michael",
+   "script": "Xiaomi, Huawei and Hermès all sell watches.",
+   "heard": "Xiaomi, Huawei, and Herms all sell watches.",
+   "phonemes": "zˌaɪəˈoʊmi, hjˈuːɐwˌeɪ ænd hˈɜːmz ˈɔːl sˈɛl wˈɑːtʃᵻz.",
+   "audio_seconds": 3.33,
+   "seconds_taken": 1.5
+  },
+  {
+   "file": "12-af_heart.mp3",
+   "kind": "abbreviation",
+   "voice": "af_heart",
+   "script": "Dr. Adams lives on St. John's Dr. near the A40.",
+   "heard": "Dr. Adams' Lives on St. John's Doctor, near the A40.",
+   "phonemes": "dˈɑːktɚ. ˈædəmz lˈaɪvz ˈɔn sənt. dʒˈɑːnz dˈɑːktɚ. nˌɪɹ ðɪ ˌeɪ fˈɔːɹɾi.",
+   "audio_seconds": 3.86,
+   "seconds_taken": 1.63
+  },
+  {
+   "file": "12-am_michael.mp3",
+   "kind": "abbreviation",
+   "voice": "am_michael",
+   "script": "Dr. Adams lives on St. John's Dr. near the A40.",
+   "heard": "dr adams lives on st john's doctor near the a40",
+   "phonemes": "dˈɑːktɚ. ˈædəmz lˈaɪvz ˈɔn sənt. dʒˈɑːnz dˈɑːktɚ. nˌɪɹ ðɪ ˌeɪ fˈɔːɹɾi.",
+   "audio_seconds": 4.35,
+   "seconds_taken": 1.86
+  },
+  {
+   "file": "13-af_heart.mp3",
+   "kind": "code",
+   "voice": "af_heart",
+   "script": "Run npm install, then open localhost:3000/api in your browser.",
+   "heard": "Run npm install, then open localhost 3000 slash API in your browser.",
+   "phonemes": "ɹˈʌn ˌɛnpˌiːˈɛm ɪnstˈɔːl, ðˈɛn ˈoʊpən lˈoʊkɐlhˌoʊst:θɹˈiː θˈaʊzənd slˈæʃ ˌeɪpˌiːˈaɪ ɪn jʊɹ bɹˈaʊzɚ.",
+   "audio_seconds": 6.17,
+   "seconds_taken": 2.46
+  },
+  {
+   "file": "13-am_michael.mp3",
+   "kind": "code",
+   "voice": "am_michael",
+   "script": "Run npm install, then open localhost:3000/api in your browser.",
+   "heard": "Run npm install, then open localhost 3000 slash api in your browser.",
+   "phonemes": "ɹˈʌn ˌɛnpˌiːˈɛm ɪnstˈɔːl, ðˈɛn ˈoʊpən lˈoʊkɐlhˌoʊst:θɹˈiː θˈaʊzənd slˈæʃ ˌeɪpˌiːˈaɪ ɪn jʊɹ bɹˈaʊzɚ.",
+   "audio_seconds": 6.63,
+   "seconds_taken": 2.68
+  },
+  {
+   "file": "14-af_heart.mp3",
+   "kind": "unit",
+   "voice": "af_heart",
+   "script": "The file is 12.1 GB and copies at 480 MB/s.",
+   "heard": "The file is 12.1 GB and COP is at 480 MB slash S.",
+   "phonemes": "ðə fˈaɪl ɪz twˈɛlv pɔɪnt wˈʌn dʒˌiːbˈiː ænd kˈɑːpɪz æt fˈɔːɹhˈʌndɹɪd ˈeɪɾi ˌɛmbˈiː slˈæʃ ˈɛs.",
+   "audio_seconds": 5.14,
+   "seconds_taken": 2.14
+  },
+  {
+   "file": "14-am_michael.mp3",
+   "kind": "unit",
+   "voice": "am_michael",
+   "script": "The file is 12.1 GB and copies at 480 MB/s.",
+   "heard": "The file is 12.1 GB and COP is at 480 MB slash S.",
+   "phonemes": "ðə fˈaɪl ɪz twˈɛlv pɔɪnt wˈʌn dʒˌiːbˈiː ænd kˈɑːpɪz æt fˈɔːɹhˈʌndɹɪd ˈeɪɾi ˌɛmbˈiː slˈæʃ ˈɛs.",
+   "audio_seconds": 5.97,
+   "seconds_taken": 2.45
+  },
+  {
+   "file": "15-af_heart.mp3",
+   "kind": "list",
+   "voice": "af_heart",
+   "script": "You need three things: a microphone, a quiet room, and patience.",
+   "heard": "You need three things, a microphone,  a quiet room, and patience.",
+   "phonemes": "juː nˈiːd θɹˈiː θˈɪŋz: ɐ mˈaɪkɹəfˌoʊn, ɐ kwˈaɪət ɹˈuːm, ænd pˈeɪʃəns.",
+   "audio_seconds": 3.73,
+   "seconds_taken": 1.59
+  },
+  {
+   "file": "15-am_michael.mp3",
+   "kind": "list",
+   "voice": "am_michael",
+   "script": "You need three things: a microphone, a quiet room, and patience.",
+   "heard": "You need three things, a microphone, a quiet room, and patience.",
+   "phonemes": "juː nˈiːd θɹˈiː θˈɪŋz: ɐ mˈaɪkɹəfˌoʊn, ɐ kwˈaɪət ɹˈuːm, ænd pˈeɪʃəns.",
+   "audio_seconds": 4.18,
+   "seconds_taken": 1.78
+  }
+ ]
+}

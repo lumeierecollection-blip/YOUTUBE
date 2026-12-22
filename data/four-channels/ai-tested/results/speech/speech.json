@@ -1,0 +1,723 @@
+{
+ "hardware": {
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "threads": 4,
+  "memory_gib": 15.6,
+  "graphics": "none listed",
+  "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "run": "51038125760",
+  "utc": "2026-12-22T12:00:41Z"
+ },
+ "corpus": "LibriSpeech test-clean, CC BY 4.0, 120 utterances, seed 2026",
+ "audio_seconds": 956.0,
+ "results": [
+  {
+   "model": "tiny.en",
+   "clean": {
+    "word_error_rate": 0.0528,
+    "words": 2556,
+    "wrong": 101,
+    "missing": 12,
+    "added": 22,
+    "seconds_taken": 79.7,
+    "times_faster_than_speech": 11.99,
+    "examples": [
+     {
+      "id": "1089-134691-0009",
+      "said": "angry with himself he tried to hide his face from their eyes by gazing down sideways into the shallow swirling water under the bridge but he still saw a reflection therein of their top heavy silk hats and humble tape like collars and loosely hanging clerical clothes brother hickey",
+      "heard": "angry with himself he tried to hide his face from their eyes by gazing down  sideways into the shallow swirling water under the bridge but he still saw a  reflection therein of their top heavy silk hats and humble tape-like  colors and loosely hanging clerical clothes. Brother Hickey"
+     },
+     {
+      "id": "1188-133604-0037",
+      "said": "every line in which the master traces it even where seemingly negligent is lovely and set down with a meditative calmness which makes these two etchings capable of being placed beside the most tranquil work of holbein or duerer",
+      "heard": "Every line in which the master traces it, even where seemingly negligent, is lovely and set down with a meditative calmness  which makes these two etchings capable of being placed beside the most tranquil work of Holbein or Durer."
+     },
+     {
+      "id": "1221-135767-0013",
+      "said": "lifting the iron hammer that hung at the portal hester prynne gave a summons which was answered by one of the governor's bond servant a free born englishman but now a seven years slave",
+      "heard": "Lifting the iron hammer that hung at the portal,  Hester print gave a summons which was answered by one of the governor's bond servants.  A free-born Englishman, but now a seven-year slave."
+     },
+     {
+      "id": "1320-122617-0038",
+      "said": "will the hurons hear his groans",
+      "heard": "Will the Hurrens hear his groans?"
+     },
+     {
+      "id": "1580-141083-0037",
+      "said": "what could he do he caught up everything which would betray him and he rushed into your bedroom to conceal himself",
+      "heard": "What could he do? He caught up everything which would betray him and he rushed into our bedroom to conceal himself."
+     },
+     {
+      "id": "1580-141084-0032",
+      "said": "for a moment gilchrist with upraised hand tried to control his writhing features",
+      "heard": "For a moment, Gilchrist, with Uprays' hand, tried to control his writhing features."
+     },
+     {
+      "id": "1995-1826-0014",
+      "said": "cotton she paused",
+      "heard": "Cotton! She passed."
+     },
+     {
+      "id": "1995-1836-0010",
+      "said": "the vanderpools were sure of this and the englishman instancing india became quite eloquent missus grey was mystified but hardly dared admit it the general trend of the conversation seemed to be that most individuals needed to be submitted to the sharpest scrutiny before being allowed much education and as for the lower races it was simply criminal to open such useless opportunities to them",
+      "heard": "The Vanderpools were sure of this and the Englishmen,  Instancing India, became quite eloquent.  Mrs. Gray was mystified but hardly dared admit it.  The general trend of the conversation seemed to be that  most individuals needed to be submitted to the Sharper scrutiny  before being allowed much education.  And as for the lower races, it was simply criminal to open such useless  opportunities to them."
+     },
+     {
+      "id": "1995-1837-0018",
+      "said": "here lay the reading of the riddle with infinite work and pain some one had dug a canal from the lagoon to the creek into which the former had drained by a long and crooked way thus allowing it to empty directly",
+      "heard": "Here lay the reading of the riddle, with infinite work and pain someone had dug a canal  from the lagoon to the creek, into which the former had drained by a long and crooked  way, thus allowing it to empty directly."
+     },
+     {
+      "id": "2094-142345-0017",
+      "said": "i never knew your equals for gallowsness",
+      "heard": "I never knew your equals for a gallowsness."
+     },
+     {
+      "id": "2300-131720-0011",
+      "said": "but when it came to be a question of lighting a scattered suburb a group of dwellings on the outskirts a remote country residence or a farm house the alternating current in all elements save its danger was and is ideal",
+      "heard": "But when it came to be a question of lighting a scattered suburb, a group of dwellings on the outskirts,  a remote country residence, or a farmhouse, the alternating current in all elements  to save its danger was and is ideal."
+     },
+     {
+      "id": "2830-3980-0032",
+      "said": "we look for that reward which eye hath not seen nor ear heard neither hath entered into the heart of man",
+      "heard": "We look for that reward which I have not seen nor ear heard neither have entered into the heart of man"
+     }
+    ]
+   },
+   "babble at 5 dB": {
+    "word_error_rate": 0.43,
+    "words": 2556,
+    "wrong": 747,
+    "missing": 97,
+    "added": 255,
+    "seconds_taken": 85.0,
+    "times_faster_than_speech": 11.25,
+    "examples": [
+     {
+      "id": "1089-134686-0010",
+      "said": "well now ennis i declare you have a head and so has my stick",
+      "heard": "So now, Dennis, I declare you have a head and so has my stickry."
+     },
+     {
+      "id": "1089-134686-0037",
+      "said": "in the silence their dark fire kindled the dusk into a tawny glow",
+      "heard": "In the silence, their dark fire can build the dust into a tawny close."
+     },
+     {
+      "id": "1089-134691-0009",
+      "said": "angry with himself he tried to hide his face from their eyes by gazing down sideways into the shallow swirling water under the bridge but he still saw a reflection therein of their top heavy silk hats and humble tape like collars and loosely hanging clerical clothes brother hickey",
+      "heard": "Henry with himself, he tried to hide his face from their eyes by gazing down sideways into the shallow swirling water over the bridge,  but he still saw a reflection therein of their top heavy silk hats,  and humble, tape-like collars, and loosely hanging in the mirror.  Brother Hickey."
+     },
+     {
+      "id": "1188-133604-0037",
+      "said": "every line in which the master traces it even where seemingly negligent is lovely and set down with a meditative calmness which makes these two etchings capable of being placed beside the most tranquil work of holbein or duerer",
+      "heard": "Every line is the master traces of it. Even we're seemingly negligent,  because you love when you sit down with a meditative calmness, which makes these two  engines capable of being placed beside the most tranquil work of the whole bronze of the jewel."
+     },
+     {
+      "id": "1188-133604-0039",
+      "said": "it has no beauty whatsoever no specialty of picturesqueness and all its lines are cramped and poor",
+      "heard": "It has no beauty whatsoever, no speciality of picturesque news, and all its lines are crammed in cool things."
+     },
+     {
+      "id": "121-127105-0001",
+      "said": "someone else told a story not particularly effective which i saw he was not following",
+      "heard": "Someone else told a story not particularly effective, which I saw if it was not following."
+     },
+     {
+      "id": "121-127105-0003",
+      "said": "there was a unanimous groan at this and much reproach after which in his preoccupied way he explained",
+      "heard": "There was a unanimous drone at this, and much reproach, after which in his preoccupied way he explained."
+     },
+     {
+      "id": "1221-135767-0013",
+      "said": "lifting the iron hammer that hung at the portal hester prynne gave a summons which was answered by one of the governor's bond servant a free born englishman but now a seven years slave",
+      "heard": "Lifting the iron hammer that hung with the portal has to print gave us summons, which was answered by one of the governor's bonds of freeborn Englishmen, but now a seven-year slave."
+     },
+     {
+      "id": "1320-122617-0020",
+      "said": "the scout who had left david at the door to ascertain they were not observed thought it prudent to preserve his disguise until assured of their privacy",
+      "heard": "The scouts who had left David at the door to ascertain him were not observed, caught a  crewed to preserve his disguise until assured they're prioritized."
+     },
+     {
+      "id": "1320-122617-0038",
+      "said": "will the hurons hear his groans",
+      "heard": "Will the hero's heroes roam with you?"
+     },
+     {
+      "id": "1580-141083-0033",
+      "said": "i was hoping that if the paper on which he wrote was thin some trace of it might come through upon this polished surface no i see nothing",
+      "heard": "I was hoping that if the paper on which you wrote was thin, some trace of it might come through a pile of polish to it.  No, I see nothing."
+     },
+     {
+      "id": "1580-141083-0037",
+      "said": "what could he do he caught up everything which would betray him and he rushed into your bedroom to conceal himself",
+      "heard": "What could he do? He caught up everything which would betray him, and he rushed into your bedroom to go see him."
+     }
+    ]
+   },
+   "nobody_speaking": [
+    {
+     "audio": "digital silence, 60 s",
+     "voice_filter": false,
+     "wrote": "You  You"
+    },
+    {
+     "audio": "digital silence, 60 s",
+     "voice_filter": true,
+     "wrote": ""
+    },
+    {
+     "audio": "room hum, 60 s",
+     "voice_filter": false,
+     "wrote": ""
+    },
+    {
+     "audio": "room hum, 60 s",
+     "voice_filter": true,
+     "wrote": ""
+    },
+    {
+     "audio": "white noise, 60 s",
+     "voice_filter": false,
+     "wrote": ""
+    },
+    {
+     "audio": "white noise, 60 s",
+     "voice_filter": true,
+     "wrote": ""
+    }
+   ]
+  },
+  {
+   "model": "base.en",
+   "clean": {
+    "word_error_rate": 0.0548,
+    "words": 2556,
+    "wrong": 85,
+    "missing": 12,
+    "added": 43,
+    "seconds_taken": 132.5,
+    "times_faster_than_speech": 7.21,
+    "examples": [
+     {
+      "id": "1089-134691-0009",
+      "said": "angry with himself he tried to hide his face from their eyes by gazing down sideways into the shallow swirling water under the bridge but he still saw a reflection therein of their top heavy silk hats and humble tape like collars and loosely hanging clerical clothes brother hickey",
+      "heard": "angry with himself, he tried to hide his face from their eyes by gazing down sideways into  the shallow, swirling water under the bridge, but he still saw a reflection therein of their  top-heavy silks and humble, tape-like collars and loosely hanging clerical clothes.  Brother Hickey"
+     },
+     {
+      "id": "1188-133604-0037",
+      "said": "every line in which the master traces it even where seemingly negligent is lovely and set down with a meditative calmness which makes these two etchings capable of being placed beside the most tranquil work of holbein or duerer",
+      "heard": "Every line in which the master traces it, even where seemingly negligent, is lovely and  set down with a meditative calmness, which makes these two etchings capable of being placed  beside the most tranquil work of Holbein, or Dürer."
+     },
+     {
+      "id": "1188-133604-0039",
+      "said": "it has no beauty whatsoever no specialty of picturesqueness and all its lines are cramped and poor",
+      "heard": "It has no beauty whatsoever, no specialty of picturesque-ness, and all its lines are cramped and poor."
+     },
+     {
+      "id": "121-127105-0003",
+      "said": "there was a unanimous groan at this and much reproach after which in his preoccupied way he explained",
+      "heard": "There was a unanimous groan at this, and much for approach, after which in his preoccupied  way he explained,"
+     },
+     {
+      "id": "1221-135767-0013",
+      "said": "lifting the iron hammer that hung at the portal hester prynne gave a summons which was answered by one of the governor's bond servant a free born englishman but now a seven years slave",
+      "heard": "Lifting the Iron Hammer that hung at the portal, Hester Prynne gave a summons which was answered  by one of the governor's bond servants, a freeborn Englishman but now a seven-year slave."
+     },
+     {
+      "id": "1320-122617-0038",
+      "said": "will the hurons hear his groans",
+      "heard": "Will the herons hear his groans?"
+     },
+     {
+      "id": "1995-1826-0014",
+      "said": "cotton she paused",
+      "heard": "Cotton, she passed."
+     },
+     {
+      "id": "1995-1837-0018",
+      "said": "here lay the reading of the riddle with infinite work and pain some one had dug a canal from the lagoon to the creek into which the former had drained by a long and crooked way thus allowing it to empty directly",
+      "heard": "Here lay the reading of the riddle, with infinite work and pain someone had dug a canal from  the lagoon to the creek, into which the former had drained by a long and crooked way, thus  allowing it to empty directly."
+     },
+     {
+      "id": "2300-131720-0011",
+      "said": "but when it came to be a question of lighting a scattered suburb a group of dwellings on the outskirts a remote country residence or a farm house the alternating current in all elements save its danger was and is ideal",
+      "heard": "But when it came to be a question of lighting a scattered suburb, a group of dwellings on the  outskirts, a remote country residence, or a farmhouse, the alternating current in all  elements save its danger was Andia's ideal."
+     },
+     {
+      "id": "2830-3980-0032",
+      "said": "we look for that reward which eye hath not seen nor ear heard neither hath entered into the heart of man",
+      "heard": "We look for that reward which I have not seen, nor ear heard, neither have entered into the  heart of man."
+     },
+     {
+      "id": "2961-961-0017",
+      "said": "observe again what care the law took in the pursuit of wisdom searching out the deep things of the world and applying them to the use of man",
+      "heard": "Observe again what cared a lot took in the pursuit of wisdom, searching out the deep things  of the world and applying them to the use of men."
+     },
+     {
+      "id": "2961-961-0022",
+      "said": "then now let me explain to you the order of our entertainment first timaeus who is a natural philosopher will speak of the origin of the world going down to the creation of man and then i shall receive the men whom he has created and some of whom will have been educated by you and introduce them to you as the lost athenian citizens of whom the egyptian record spoke",
+      "heard": "Then now let me explain to you the order of our entertainment.  First, Timaeus, who is a natural philosopher, will speak of the origin of the world, going  down to the creation of men, and then I shall receive the men whom he has created, and some  of whom will have been educated by you, and introduce them to you as the lost Athenian  citizens, are from the Egyptian records spoke."
+     }
+    ]
+   },
+   "babble at 5 dB": {
+    "word_error_rate": 0.2762,
+    "words": 2556,
+    "wrong": 494,
+    "missing": 75,
+    "added": 137,
+    "seconds_taken": 131.3,
+    "times_faster_than_speech": 7.28,
+    "examples": [
+     {
+      "id": "1089-134686-0010",
+      "said": "well now ennis i declare you have a head and so has my stick",
+      "heard": "So now, it is, I declare you have a head and so has my stick."
+     },
+     {
+      "id": "1089-134686-0037",
+      "said": "in the silence their dark fire kindled the dusk into a tawny glow",
+      "heard": "In the silence, their dark fire kindled the dust into a tawny glow."
+     },
+     {
+      "id": "1089-134691-0009",
+      "said": "angry with himself he tried to hide his face from their eyes by gazing down sideways into the shallow swirling water under the bridge but he still saw a reflection therein of their top heavy silk hats and humble tape like collars and loosely hanging clerical clothes brother hickey",
+      "heard": "angry with himself, he tried to hide his face from their eyes by gazing down sideways into the shallow swirling water over the bridge but he still saw a reflection therein of their tough heavy silk hats and humbled tape-like collars and loosely hanging and blaring.  Brother Hickey."
+     },
+     {
+      "id": "1188-133604-0037",
+      "said": "every line in which the master traces it even where seemingly negligent is lovely and set down with a meditative calmness which makes these two etchings capable of being placed beside the most tranquil work of holbein or duerer",
+      "heard": "Everyone lying in Mr. Master traces it. Even we're seemingly negligent. It's lovely and  set down with an meditative calmness, which makes these two edgings capable of being placed  beside the most tranquil work of whole blinds, a juror."
+     },
+     {
+      "id": "1188-133604-0039",
+      "said": "it has no beauty whatsoever no specialty of picturesqueness and all its lines are cramped and poor",
+      "heard": "It has no beauty whatsoever, no specialty of picturesqueers, and all its lines are cramped and poor."
+     },
+     {
+      "id": "1221-135767-0013",
+      "said": "lifting the iron hammer that hung at the portal hester prynne gave a summons which was answered by one of the governor's bond servant a free born englishman but now a seven years slave",
+      "heard": "Lifting the Iron Hammer that hung at the portal,  Pastor Prynne gave us summons, which was answered by one of the governor's bond servants.  A freeborn Englishman, but now a seven-year slave."
+     },
+     {
+      "id": "1320-122617-0020",
+      "said": "the scout who had left david at the door to ascertain they were not observed thought it prudent to preserve his disguise until assured of their privacy",
+      "heard": "The scout, who had left David at the door to ascertain they were not observed, caught it  prudent to preserve his disguise until assured of their private life."
+     },
+     {
+      "id": "1320-122617-0038",
+      "said": "will the hurons hear his groans",
+      "heard": "Will the hearings hear his groans?"
+     },
+     {
+      "id": "1580-141083-0033",
+      "said": "i was hoping that if the paper on which he wrote was thin some trace of it might come through upon this polished surface no i see nothing",
+      "heard": "I was hoping that if the paper on which you don't stand, some trace of it might come through a polish search.  No, I see nothing."
+     },
+     {
+      "id": "1580-141083-0037",
+      "said": "what could he do he caught up everything which would betray him and he rushed into your bedroom to conceal himself",
+      "heard": "What could he do? He caught up everything which would betray him.  He rushed into our bedroom to conceal his own."
+     },
+     {
+      "id": "1580-141084-0014",
+      "said": "why bannister the servant what's his game in the matter",
+      "heard": "Why banister the servant? What's his game in the mess?"
+     },
+     {
+      "id": "1580-141084-0032",
+      "said": "for a moment gilchrist with upraised hand tried to control his writhing features",
+      "heard": "For a moment Gilchrist, with a phrase to hand, tried to control his writing features."
+     }
+    ]
+   },
+   "nobody_speaking": [
+    {
+     "audio": "digital silence, 60 s",
+     "voice_filter": false,
+     "wrote": "You  You"
+    },
+    {
+     "audio": "digital silence, 60 s",
+     "voice_filter": true,
+     "wrote": ""
+    },
+    {
+     "audio": "room hum, 60 s",
+     "voice_filter": false,
+     "wrote": ""
+    },
+    {
+     "audio": "room hum, 60 s",
+     "voice_filter": true,
+     "wrote": ""
+    },
+    {
+     "audio": "white noise, 60 s",
+     "voice_filter": false,
+     "wrote": ""
+    },
+    {
+     "audio": "white noise, 60 s",
+     "voice_filter": true,
+     "wrote": ""
+    }
+   ]
+  },
+  {
+   "model": "small.en",
+   "clean": {
+    "word_error_rate": 0.0274,
+    "words": 2556,
+    "wrong": 54,
+    "missing": 10,
+    "added": 6,
+    "seconds_taken": 360.9,
+    "times_faster_than_speech": 2.65,
+    "examples": [
+     {
+      "id": "1089-134691-0009",
+      "said": "angry with himself he tried to hide his face from their eyes by gazing down sideways into the shallow swirling water under the bridge but he still saw a reflection therein of their top heavy silk hats and humble tape like collars and loosely hanging clerical clothes brother hickey",
+      "heard": "Angry with himself, he tried to hide his face from their eyes by gazing down sideways into  the shallow swirling water under the bridge, but he still saw a reflection therein of their  top-heavy silkats, and humble tape-like collars and loosely hanging clerical clothes.  They're hickey."
+     },
+     {
+      "id": "1188-133604-0037",
+      "said": "every line in which the master traces it even where seemingly negligent is lovely and set down with a meditative calmness which makes these two etchings capable of being placed beside the most tranquil work of holbein or duerer",
+      "heard": "Every line in which the Master traces it, even where seemingly negligent, is lovely  and set down with a meditative calmness which makes these two etchings capable of being  placed beside the most tranquil work of Holbein or Dürer."
+     },
+     {
+      "id": "1188-133604-0039",
+      "said": "it has no beauty whatsoever no specialty of picturesqueness and all its lines are cramped and poor",
+      "heard": "It has no beauty whatsoever, no specialty of picturesque-ness, and all its lines are  cramped and poor."
+     },
+     {
+      "id": "1221-135767-0013",
+      "said": "lifting the iron hammer that hung at the portal hester prynne gave a summons which was answered by one of the governor's bond servant a free born englishman but now a seven years slave",
+      "heard": "Lifting the iron hammer that hung at the portal, Hester Prynne gave a summons which was answered  by one of the governor's bond-servants—a free-born English man, but now a seven-year  slave."
+     },
+     {
+      "id": "1320-122617-0038",
+      "said": "will the hurons hear his groans",
+      "heard": "Will the Hurans hear his groans?"
+     },
+     {
+      "id": "1995-1836-0010",
+      "said": "the vanderpools were sure of this and the englishman instancing india became quite eloquent missus grey was mystified but hardly dared admit it the general trend of the conversation seemed to be that most individuals needed to be submitted to the sharpest scrutiny before being allowed much education and as for the lower races it was simply criminal to open such useless opportunities to them",
+      "heard": "The Vanderpools were sure this and the Englishman, instancing India, became quite eloquent.  Mrs. Gray was mystified but hardly dared admit it. The general trend of the conversation seemed  to be that most individuals needed to be submitted to the sharper scrutiny before  being allowed much education. And as for the lower races,  it was simply criminal to open such useless opportunities to them."
+     },
+     {
+      "id": "1995-1837-0018",
+      "said": "here lay the reading of the riddle with infinite work and pain some one had dug a canal from the lagoon to the creek into which the former had drained by a long and crooked way thus allowing it to empty directly",
+      "heard": "Here lay the reading of the riddle.  With infinite work and pain, someone had dug a canal from the lagoon to the creek, into  which the former had drained by a long and crooked way, thus allowing it to empty directly."
+     },
+     {
+      "id": "2300-131720-0011",
+      "said": "but when it came to be a question of lighting a scattered suburb a group of dwellings on the outskirts a remote country residence or a farm house the alternating current in all elements save its danger was and is ideal",
+      "heard": "But when it came to be a question of lighting a scattered suburb,  a group of dwellings on the outskirts, a remote country residence, or a farmhouse,  the alternating current in all elements save its danger was and is ideal."
+     },
+     {
+      "id": "2830-3980-0032",
+      "said": "we look for that reward which eye hath not seen nor ear heard neither hath entered into the heart of man",
+      "heard": "We look for that reward which I hath not seen, nor ear heard, neither hath entered into the  heart of man."
+     },
+     {
+      "id": "2961-961-0017",
+      "said": "observe again what care the law took in the pursuit of wisdom searching out the deep things of the world and applying them to the use of man",
+      "heard": "Observe again what care the law took in the pursuit of wisdom, searching out the deep things  of the world, and applying them to the use of men."
+     },
+     {
+      "id": "2961-961-0022",
+      "said": "then now let me explain to you the order of our entertainment first timaeus who is a natural philosopher will speak of the origin of the world going down to the creation of man and then i shall receive the men whom he has created and some of whom will have been educated by you and introduce them to you as the lost athenian citizens of whom the egyptian record spoke",
+      "heard": "Then now let me explain to you the order of our entertainment.  First Timaeus, who is a natural philosopher, will speak of the origin of the world, going  down to the creation of men.  And then I shall receive the men whom he has created, and some of whom will have been educated  by you, and introduce them to you as the lost Athenian citizens of whom the Egyptian  records spoke."
+     },
+     {
+      "id": "3729-6852-0003",
+      "said": "madam corrected me with a patronizing air for my pronunciation of the word scevra which means divided saying that it ought to be pronounced sceura and she added that i ought to be very glad to have learned so much on the first day of my arrival in paris telling me that it would be an important day in my life",
+      "heard": "Madame corrected me with a patronizing air for my pronunciation of the word  Scèvres, which means divided, saying that it ought to be pronounced  Scura, and she added that I ought to be very glad to have learned so much  on the first day of my arrival in Paris, telling me that it would be an  important day in my life."
+     }
+    ]
+   },
+   "babble at 5 dB": {
+    "word_error_rate": 0.1475,
+    "words": 2556,
+    "wrong": 275,
+    "missing": 49,
+    "added": 53,
+    "seconds_taken": 349.0,
+    "times_faster_than_speech": 2.74,
+    "examples": [
+     {
+      "id": "1089-134686-0010",
+      "said": "well now ennis i declare you have a head and so has my stick",
+      "heard": "So now, Ennis, I declare you have a head and so has my stick."
+     },
+     {
+      "id": "1089-134691-0009",
+      "said": "angry with himself he tried to hide his face from their eyes by gazing down sideways into the shallow swirling water under the bridge but he still saw a reflection therein of their top heavy silk hats and humble tape like collars and loosely hanging clerical clothes brother hickey",
+      "heard": "Angry with himself, he tried to hide his face from their eyes by gazing down sideways into  the shallow swirling water over the bridge, but he still saw a reflection therein of their  top heavy silk hats, and humble tape-like collars and loosely hanging clerical clothes.  Brother Hickey."
+     },
+     {
+      "id": "1188-133604-0037",
+      "said": "every line in which the master traces it even where seemingly negligent is lovely and set down with a meditative calmness which makes these two etchings capable of being placed beside the most tranquil work of holbein or duerer",
+      "heard": "Every mind in Mr. Master traces it, even where seemingly negligent, it's lovely and set down with a meditative calmness which makes these two etchings capable of being placed beside the most tranquil work of Holbein or Dürer."
+     },
+     {
+      "id": "1221-135767-0013",
+      "said": "lifting the iron hammer that hung at the portal hester prynne gave a summons which was answered by one of the governor's bond servant a free born englishman but now a seven years slave",
+      "heard": "Lifting the iron hammer that hung at the portal, Hester Prynne gave a summons which was answered  by one of the governor's bond servants, a free-born Englishman, but now a seven-year slave."
+     },
+     {
+      "id": "1320-122617-0038",
+      "said": "will the hurons hear his groans",
+      "heard": "Will the hearings hear his groans?"
+     },
+     {
+      "id": "1580-141083-0033",
+      "said": "i was hoping that if the paper on which he wrote was thin some trace of it might come through upon this polished surface no i see nothing",
+      "heard": "I was hoping that if the paper on which he wrote was thin, some trace of it might come through upon his polish tips.  No, I see nothing."
+     },
+     {
+      "id": "1580-141083-0037",
+      "said": "what could he do he caught up everything which would betray him and he rushed into your bedroom to conceal himself",
+      "heard": "What could he do? He caught up everything which would betray him and he rushed into  a bedroom to conceal himself."
+     },
+     {
+      "id": "1580-141084-0014",
+      "said": "why bannister the servant what's his game in the matter",
+      "heard": "Why banister? A servant? What's his game in the map?"
+     },
+     {
+      "id": "1580-141084-0032",
+      "said": "for a moment gilchrist with upraised hand tried to control his writhing features",
+      "heard": "For a moment, Gilchrist, with an unphrased hand, tried to control his writhing features."
+     },
+     {
+      "id": "1995-1826-0014",
+      "said": "cotton she paused",
+      "heard": "God, he's so cool.  He's hot."
+     },
+     {
+      "id": "1995-1836-0010",
+      "said": "the vanderpools were sure of this and the englishman instancing india became quite eloquent missus grey was mystified but hardly dared admit it the general trend of the conversation seemed to be that most individuals needed to be submitted to the sharpest scrutiny before being allowed much education and as for the lower races it was simply criminal to open such useless opportunities to them",
+      "heard": "The vantage points were sure this when the Englishman's instancing India became quite eloquent.  Mrs. Gray was mystified with hardly dared admit it.  The general trend of the conversation seemed to be that most individuals needed to be submitted to the sharper scrutiny before being allowed much education.  And as for the lower races, it was simply criminal to open such useless opportunities today."
+     },
+     {
+      "id": "1995-1837-0006",
+      "said": "the world was water veiled in mists",
+      "heard": "The world has water veils in missions."
+     }
+    ]
+   },
+   "nobody_speaking": [
+    {
+     "audio": "digital silence, 60 s",
+     "voice_filter": false,
+     "wrote": "you  you"
+    },
+    {
+     "audio": "digital silence, 60 s",
+     "voice_filter": true,
+     "wrote": ""
+    },
+    {
+     "audio": "room hum, 60 s",
+     "voice_filter": false,
+     "wrote": "You  You"
+    },
+    {
+     "audio": "room hum, 60 s",
+     "voice_filter": true,
+     "wrote": ""
+    },
+    {
+     "audio": "white noise, 60 s",
+     "voice_filter": false,
+     "wrote": ""
+    },
+    {
+     "audio": "white noise, 60 s",
+     "voice_filter": true,
+     "wrote": ""
+    }
+   ]
+  },
+  {
+   "model": "large-v3-turbo",
+   "clean": {
+    "word_error_rate": 0.0156,
+    "words": 2556,
+    "wrong": 34,
+    "missing": 5,
+    "added": 1,
+    "seconds_taken": 1286.8,
+    "times_faster_than_speech": 0.74,
+    "examples": [
+     {
+      "id": "1188-133604-0037",
+      "said": "every line in which the master traces it even where seemingly negligent is lovely and set down with a meditative calmness which makes these two etchings capable of being placed beside the most tranquil work of holbein or duerer",
+      "heard": "every line in which the master traces it even where seemingly negligent is lovely and set down with a meditative calmness which makes these two etchings capable of being placed beside the most tranquil work of holbein or"
+     },
+     {
+      "id": "1221-135767-0013",
+      "said": "lifting the iron hammer that hung at the portal hester prynne gave a summons which was answered by one of the governor's bond servant a free born englishman but now a seven years slave",
+      "heard": "lifting the iron hammer that hung at the portal hester pryn gave a summons which was answered by one of the governor's bond-servants a free-born englishman but now a seven years slave"
+     },
+     {
+      "id": "1995-1836-0010",
+      "said": "the vanderpools were sure of this and the englishman instancing india became quite eloquent missus grey was mystified but hardly dared admit it the general trend of the conversation seemed to be that most individuals needed to be submitted to the sharpest scrutiny before being allowed much education and as for the lower races it was simply criminal to open such useless opportunities to them",
+      "heard": "The Vanderpools were sure of this, and the Englishmen, instancing India, became quite eloquent.  Mrs. Gray was mystified, but hardly dared admit it.  The general trend of the conversation seemed to be that most individuals needed to be submitted to the sharpest scrutiny before being allowed much education.  And as for the lower races, it was simply criminal to open such useless opportunities to them."
+     },
+     {
+      "id": "1995-1837-0018",
+      "said": "here lay the reading of the riddle with infinite work and pain some one had dug a canal from the lagoon to the creek into which the former had drained by a long and crooked way thus allowing it to empty directly",
+      "heard": "here lay the reading of the riddle with infinite work and pains some one had dug a canal from the lagoon to the creek into which the former had drained by a long and crooked way thus allowing it to empty directly"
+     },
+     {
+      "id": "2300-131720-0011",
+      "said": "but when it came to be a question of lighting a scattered suburb a group of dwellings on the outskirts a remote country residence or a farm house the alternating current in all elements save its danger was and is ideal",
+      "heard": "But when it came to be a question of lighting a scattered suburb, a group of dwellings on the outskirts, a remote country residence, or a farmhouse, the alternating current in all elements save its danger was and is ideal."
+     },
+     {
+      "id": "2961-961-0017",
+      "said": "observe again what care the law took in the pursuit of wisdom searching out the deep things of the world and applying them to the use of man",
+      "heard": "observe again what care the law took in the pursuit of wisdom searching out the deep things of the world and applying them to the use of men"
+     },
+     {
+      "id": "2961-961-0022",
+      "said": "then now let me explain to you the order of our entertainment first timaeus who is a natural philosopher will speak of the origin of the world going down to the creation of man and then i shall receive the men whom he has created and some of whom will have been educated by you and introduce them to you as the lost athenian citizens of whom the egyptian record spoke",
+      "heard": "then now let me explain to you the order of our entertainment first timas who is a natural philosopher will speak of the origin of the world going down to the creation of men  and then i shall receive the men whom he has created and some of whom will have been educated by you and introduce them to you as the lost athedian citizens of whom the egyptian records spoke"
+     },
+     {
+      "id": "3729-6852-0003",
+      "said": "madam corrected me with a patronizing air for my pronunciation of the word scevra which means divided saying that it ought to be pronounced sceura and she added that i ought to be very glad to have learned so much on the first day of my arrival in paris telling me that it would be an important day in my life",
+      "heard": "Madame corrected me with a patronizing air for my pronunciation of the word skevra, which means divided, saying that it ought to be pronounced scura, and she added that I ought to be very glad to have learned so much on the first day of my arrival in Paris, telling me that it would be an important day in my life."
+     },
+     {
+      "id": "4077-13754-0005",
+      "said": "they knew no north no south no east no west they stood positively by the constitution and would have nothing to do in the bloody strife between brothers unless indeed they were summoned by the authority to which they had already once loyally responded to furnish men and arms for their country's need",
+      "heard": "they knew no north no south no east no west they stood positively by the constitution and would have nothing to do in the bloody strife between brothers unless indeed they were summoned by the authority to which they had already once loyally responded to furnish men in arms for the country's need"
+     },
+     {
+      "id": "4970-29093-0006",
+      "said": "law seemed to him well enough as a science but he never could discover a practical case where it appeared to him worth while to go to law and all the clients who stopped with this new clerk in the ante room of the law office where he was writing philip invariably advised to settle no matter how but settle greatly to the disgust of his employer who knew that justice between man and man could only be attained by the recognized processes with the attendant fees",
+      "heard": "law seemed to him well enough as a science but he never could discover a practical case where it appeared to him worth while to go to law and all the clients who stopped with this new clerk in the anteroom of the law office where he was writing philip invariably advised to settle  no matter how but settle greatly to the disgust of his employer who knew that justice between man and man could only be attained by the recognized processes with the attendant fees"
+     },
+     {
+      "id": "4970-29093-0016",
+      "said": "no its not too soon",
+      "heard": "No, it's not too soon."
+     },
+     {
+      "id": "5105-28240-0007",
+      "said": "servadac took it for granted that the dobryna was endeavoring to put in",
+      "heard": "servidac took it for granted that the dobrina was endeavoring to put in"
+     }
+    ]
+   },
+   "babble at 5 dB": {
+    "word_error_rate": 0.0818,
+    "words": 2556,
+    "wrong": 164,
+    "missing": 24,
+    "added": 21,
+    "seconds_taken": 1302.0,
+    "times_faster_than_speech": 0.73,
+    "examples": [
+     {
+      "id": "1188-133604-0037",
+      "said": "every line in which the master traces it even where seemingly negligent is lovely and set down with a meditative calmness which makes these two etchings capable of being placed beside the most tranquil work of holbein or duerer",
+      "heard": "Every line in which the master traces it, even where seemingly negligent, is lovely and set down with a meditative calmness which makes these two etchings capable of being placed beside the most tranquil work of Holbein or Dürer."
+     },
+     {
+      "id": "1221-135767-0013",
+      "said": "lifting the iron hammer that hung at the portal hester prynne gave a summons which was answered by one of the governor's bond servant a free born englishman but now a seven years slave",
+      "heard": "Lifting the iron hammer that hung at the portal, Hester Prynne gave a summons which was answered by one of the governor's bondservants, a free-born Englishman but now a seven-year slave."
+     },
+     {
+      "id": "1320-122617-0038",
+      "said": "will the hurons hear his groans",
+      "heard": "Will the hearings hear his groans?"
+     },
+     {
+      "id": "1580-141083-0033",
+      "said": "i was hoping that if the paper on which he wrote was thin some trace of it might come through upon this polished surface no i see nothing",
+      "heard": "I was hoping that if the paper on which he wrote was thin, some trace of it might come through upon his polished surface.  No, I see nothing."
+     },
+     {
+      "id": "1580-141083-0037",
+      "said": "what could he do he caught up everything which would betray him and he rushed into your bedroom to conceal himself",
+      "heard": "what could he do he caught up everything which would betray him and he rushed into your bedroom to"
+     },
+     {
+      "id": "1580-141084-0014",
+      "said": "why bannister the servant what's his game in the matter",
+      "heard": "Why Bannister, the servant? What's his game in the mess?"
+     },
+     {
+      "id": "1995-1826-0014",
+      "said": "cotton she paused",
+      "heard": "Cardinal!  She bought!"
+     },
+     {
+      "id": "1995-1836-0010",
+      "said": "the vanderpools were sure of this and the englishman instancing india became quite eloquent missus grey was mystified but hardly dared admit it the general trend of the conversation seemed to be that most individuals needed to be submitted to the sharpest scrutiny before being allowed much education and as for the lower races it was simply criminal to open such useless opportunities to them",
+      "heard": "The Vanderpools were sure this and the Englishmen instancing India became quite eloquent.  Mrs. Gray was mystified and hardly dared admit it.  The general trend of the conversation seemed to be that most individuals needed to be submitted to the sharpest scrutiny before being allowed much education.  And as for the lower races, it was simply criminal to open such useless opportunities to them."
+     },
+     {
+      "id": "1995-1837-0006",
+      "said": "the world was water veiled in mists",
+      "heard": "The world is water, veils, and mist."
+     },
+     {
+      "id": "1995-1837-0018",
+      "said": "here lay the reading of the riddle with infinite work and pain some one had dug a canal from the lagoon to the creek into which the former had drained by a long and crooked way thus allowing it to empty directly",
+      "heard": "Here lay the reading of the riddles, with infinite work and seeing someone had dug a canal from the lagoon to the creek, into which the foreman had drained by a long and crooked way, thus allowing it to empty directly."
+     },
+     {
+      "id": "2094-142345-0017",
+      "said": "i never knew your equals for gallowsness",
+      "heard": "I never knew your equals were gallows-ness."
+     },
+     {
+      "id": "2300-131720-0005",
+      "said": "why if we erect a station at the falls it is a great economy to get it up to the city",
+      "heard": "Why not? If we erect a station at the falls, it is a great economy to get it up to the city."
+     }
+    ]
+   },
+   "nobody_speaking": [
+    {
+     "audio": "digital silence, 60 s",
+     "voice_filter": false,
+     "wrote": "Thank you.  Thank you."
+    },
+    {
+     "audio": "digital silence, 60 s",
+     "voice_filter": true,
+     "wrote": ""
+    },
+    {
+     "audio": "room hum, 60 s",
+     "voice_filter": false,
+     "wrote": "Thank you.  Thank you."
+    },
+    {
+     "audio": "room hum, 60 s",
+     "voice_filter": true,
+     "wrote": ""
+    },
+    {
+     "audio": "white noise, 60 s",
+     "voice_filter": false,
+     "wrote": "Thank you.  Thank you."
+    },
+    {
+     "audio": "white noise, 60 s",
+     "voice_filter": true,
+     "wrote": ""
+    }
+   ]
+  }
+ ]
+}

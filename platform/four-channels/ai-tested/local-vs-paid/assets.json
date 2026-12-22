@@ -1,0 +1,310 @@
+{
+ "_note": "Every price page, model page, recording and picture was looked at before it was marked. Page captures are ours and are cropped to the line that is spoken. The chat recording is played at its real speed whenever a time is spoken; where waiting is cut, a clock on the screen shows the jump.",
+ "session": {
+  "what": "The chat page answering both questions with the network removed",
+  "url": "https://github.com/lumeierecollection-blip/YOUTUBE/blob/claude/four-channel-rebuild/data/four-channels/ai-tested/screen-recording/session.mp4",
+  "file": "data/four-channels/ai-tested/screen-recording/session.mp4",
+  "size": "1920x1080",
+  "rights": "our own recording",
+  "credit": "AI Tested",
+  "state": "ours",
+  "seconds_available": 236,
+  "note": "invoice sent 7.6 s, finished 151.8 s; pool sent 158.1 s, finished 228.3 s"
+ },
+ "nonet": {
+  "what": "Terminal text: only the machine's own address, and a failed request to a website",
+  "url": "https://github.com/lumeierecollection-blip/YOUTUBE/blob/claude/four-channel-rebuild/data/four-channels/ai-tested/screen-recording/no-network.txt",
+  "file": "data/four-channels/ai-tested/screen-recording/no-network.txt",
+  "size": "1920x1080",
+  "rights": "our own recording",
+  "credit": "AI Tested",
+  "state": "ours"
+ },
+ "inv-typed": {
+  "what": "The invoice pasted into the chat page",
+  "url": "https://github.com/lumeierecollection-blip/YOUTUBE/blob/claude/four-channel-rebuild/data/four-channels/ai-tested/screen-recording/invoice-2-typed.png",
+  "file": "data/four-channels/ai-tested/screen-recording/invoice-2-typed.png",
+  "size": "1920x1080",
+  "rights": "our own recording",
+  "credit": "AI Tested",
+  "state": "ours"
+ },
+ "inv-answer": {
+  "what": "The finished invoice answer",
+  "url": "https://github.com/lumeierecollection-blip/YOUTUBE/blob/claude/four-channel-rebuild/data/four-channels/ai-tested/screen-recording/invoice-3-answered.png",
+  "file": "data/four-channels/ai-tested/screen-recording/invoice-3-answered.png",
+  "size": "1920x1080",
+  "rights": "our own recording",
+  "credit": "AI Tested",
+  "state": "ours"
+ },
+ "pool-typed": {
+  "what": "The pool notice pasted into the chat page",
+  "url": "https://github.com/lumeierecollection-blip/YOUTUBE/blob/claude/four-channel-rebuild/data/four-channels/ai-tested/screen-recording/pool-2-typed.png",
+  "file": "data/four-channels/ai-tested/screen-recording/pool-2-typed.png",
+  "size": "1920x1080",
+  "rights": "our own recording",
+  "credit": "AI Tested",
+  "state": "ours"
+ },
+ "pool-answer": {
+  "what": "The finished pool answer",
+  "url": "https://github.com/lumeierecollection-blip/YOUTUBE/blob/claude/four-channel-rebuild/data/four-channels/ai-tested/screen-recording/pool-3-answered.png",
+  "file": "data/four-channels/ai-tested/screen-recording/pool-3-answered.png",
+  "size": "1920x1080",
+  "rights": "our own recording",
+  "credit": "AI Tested",
+  "state": "ours"
+ },
+ "r-qwen": {
+  "what": "Answer file of Qwen4",
+  "url": "https://github.com/lumeierecollection-blip/YOUTUBE/blob/claude/four-channel-rebuild/data/four-channels/ai-tested/results/llm/qwen4-35B-A3B-1bit.json",
+  "file": "data/four-channels/ai-tested/results/llm/qwen4-35B-A3B-1bit.json",
+  "rights": "our own test output",
+  "credit": "AI Tested",
+  "state": "ours"
+ },
+ "r-gemma": {
+  "what": "Answer file of gemma-4-E4B",
+  "url": "https://github.com/lumeierecollection-blip/YOUTUBE/blob/claude/four-channel-rebuild/data/four-channels/ai-tested/results/llm/gemma-4-E4B.json",
+  "file": "data/four-channels/ai-tested/results/llm/gemma-4-E4B.json",
+  "rights": "our own test output",
+  "credit": "AI Tested",
+  "state": "ours"
+ },
+ "r-oss20": {
+  "what": "Answer file of gpt-oss-20b",
+  "url": "https://github.com/lumeierecollection-blip/YOUTUBE/blob/claude/four-channel-rebuild/data/four-channels/ai-tested/results/llm/gpt-oss-20b.json",
+  "file": "data/four-channels/ai-tested/results/llm/gpt-oss-20b.json",
+  "rights": "our own test output",
+  "credit": "AI Tested",
+  "state": "ours"
+ },
+ "r-oss120": {
+  "what": "Answer file of gpt-oss-120b",
+  "url": "https://github.com/lumeierecollection-blip/YOUTUBE/blob/claude/four-channel-rebuild/data/four-channels/ai-tested/results/hosted/groq-gpt-oss-120b.json",
+  "file": "data/four-channels/ai-tested/results/hosted/groq-gpt-oss-120b.json",
+  "rights": "our own test output",
+  "credit": "AI Tested",
+  "state": "ours"
+ },
+ "r-lite": {
+  "what": "Answer file of gemini-3.5-flash-lite",
+  "url": "https://github.com/lumeierecollection-blip/YOUTUBE/blob/claude/four-channel-rebuild/data/four-channels/ai-tested/results/hosted/gemini-flash-lite-latest.json",
+  "file": "data/four-channels/ai-tested/results/hosted/gemini-flash-lite-latest.json",
+  "rights": "our own test output",
+  "credit": "AI Tested",
+  "state": "ours"
+ },
+ "r-speech": {
+  "what": "Whisper result file, including what each size wrote for silence",
+  "url": "https://github.com/lumeierecollection-blip/YOUTUBE/blob/claude/four-channel-rebuild/data/four-channels/ai-tested/results/speech/speech.json",
+  "file": "data/four-channels/ai-tested/results/speech/speech.json",
+  "rights": "our own test output",
+  "credit": "AI Tested",
+  "state": "ours"
+ },
+ "a-clean": {
+  "what": "Audio sample, one reader",
+  "url": "https://github.com/lumeierecollection-blip/YOUTUBE/blob/claude/four-channel-rebuild/data/four-channels/ai-tested/results/speech/sample-clean.flac",
+  "file": "data/four-channels/ai-tested/results/speech/sample-clean.flac",
+  "rights": "LibriSpeech, CC BY 4.0",
+  "credit": "AI Tested",
+  "state": "ours"
+ },
+ "a-babble": {
+  "what": "The same sample with a crowd of voices behind it",
+  "url": "https://github.com/lumeierecollection-blip/YOUTUBE/blob/claude/four-channel-rebuild/data/four-channels/ai-tested/results/speech/sample-babble.flac",
+  "file": "data/four-channels/ai-tested/results/speech/sample-babble.flac",
+  "rights": "LibriSpeech, CC BY 4.0",
+  "credit": "AI Tested",
+  "state": "ours"
+ },
+ "bread": {
+  "what": "Bakery window, FRESH BREAD, 826 seconds",
+  "url": "https://github.com/lumeierecollection-blip/YOUTUBE/blob/claude/four-channel-rebuild/data/four-channels/ai-tested/results/image/flux-1.png",
+  "file": "data/four-channels/ai-tested/results/image/flux-1.png",
+  "rights": "our own test output",
+  "credit": "AI Tested",
+  "state": "ours",
+  "size": "768x512"
+ },
+ "apples": {
+  "what": "Five apples, 856 seconds",
+  "url": "https://github.com/lumeierecollection-blip/YOUTUBE/blob/claude/four-channel-rebuild/data/four-channels/ai-tested/results/image/flux-2.png",
+  "file": "data/four-channels/ai-tested/results/image/flux-2.png",
+  "rights": "our own test output",
+  "credit": "AI Tested",
+  "state": "ours",
+  "size": "768x512"
+ },
+ "piano": {
+  "what": "Two hands on a piano, 824 seconds",
+  "url": "https://github.com/lumeierecollection-blip/YOUTUBE/blob/claude/four-channel-rebuild/data/four-channels/ai-tested/results/image/flux-3.png",
+  "file": "data/four-channels/ai-tested/results/image/flux-3.png",
+  "rights": "our own test output",
+  "credit": "AI Tested",
+  "state": "ours",
+  "size": "768x512"
+ },
+ "c-shawl": {
+  "what": "Portrait of a Young Woman, 1804: the original beside the free tool's cutout, for both models",
+  "url": "https://github.com/lumeierecollection-blip/YOUTUBE/blob/claude/four-channel-rebuild/data/four-channels/ai-tested/results/cutout/curls-birefnet-general.jpg",
+  "file": "data/four-channels/ai-tested/results/cutout/curls-birefnet-general.jpg",
+  "note": "second model: data/four-channels/ai-tested/results/cutout/curls-u2net.jpg",
+  "rights": "public domain",
+  "credit": "Adèle Romany, via Wikimedia Commons; cutout by us",
+  "state": "ours"
+ },
+ "c-glass": {
+  "what": "Soup dish and wine glass: the original beside the free tool's cutout, for both models",
+  "url": "https://github.com/lumeierecollection-blip/YOUTUBE/blob/claude/four-channel-rebuild/data/four-channels/ai-tested/results/cutout/glass-birefnet-general.jpg",
+  "file": "data/four-channels/ai-tested/results/cutout/glass-birefnet-general.jpg",
+  "note": "second model: data/four-channels/ai-tested/results/cutout/glass-u2net.jpg",
+  "rights": "CC0",
+  "credit": "Kotivalo, via Wikimedia Commons; cutout by us",
+  "state": "ours"
+ },
+ "c-bike": {
+  "what": "Rusty bicycle against a red wall: the original beside the free tool's cutout, for both models",
+  "url": "https://github.com/lumeierecollection-blip/YOUTUBE/blob/claude/four-channel-rebuild/data/four-channels/ai-tested/results/cutout/bicycle-birefnet-general.jpg",
+  "file": "data/four-channels/ai-tested/results/cutout/bicycle-birefnet-general.jpg",
+  "note": "second model: data/four-channels/ai-tested/results/cutout/bicycle-u2net.jpg",
+  "rights": "CC BY-SA 4.0",
+  "credit": "Jules Verne Times Two, via Wikimedia Commons; cutout by us",
+  "state": "ours"
+ },
+ "c-chair": {
+  "what": "Wicker chairs on a terrace: the original beside the free tool's cutout, for both models",
+  "url": "https://github.com/lumeierecollection-blip/YOUTUBE/blob/claude/four-channel-rebuild/data/four-channels/ai-tested/results/cutout/chair-birefnet-general.jpg",
+  "file": "data/four-channels/ai-tested/results/cutout/chair-birefnet-general.jpg",
+  "note": "second model: data/four-channels/ai-tested/results/cutout/chair-u2net.jpg",
+  "rights": "CC BY-SA 3.0",
+  "credit": "Fortepan, via Wikimedia Commons; cutout by us",
+  "state": "ours"
+ },
+ "v-bass": {
+  "what": "Kokoro, bass and bow line",
+  "url": "https://github.com/lumeierecollection-blip/YOUTUBE/blob/claude/four-channel-rebuild/data/four-channels/ai-tested/results/voice/08-am_michael.mp3",
+  "file": "data/four-channels/ai-tested/results/voice/08-am_michael.mp3",
+  "rights": "our own test output",
+  "credit": "AI Tested",
+  "state": "ours"
+ },
+ "v-address": {
+  "what": "Kokoro, address line",
+  "url": "https://github.com/lumeierecollection-blip/YOUTUBE/blob/claude/four-channel-rebuild/data/four-channels/ai-tested/results/voice/12-am_michael.mp3",
+  "file": "data/four-channels/ai-tested/results/voice/12-am_michael.mp3",
+  "rights": "our own test output",
+  "credit": "AI Tested",
+  "state": "ours"
+ },
+ "v-speed": {
+  "what": "Kokoro, file speed line",
+  "url": "https://github.com/lumeierecollection-blip/YOUTUBE/blob/claude/four-channel-rebuild/data/four-channels/ai-tested/results/voice/14-am_michael.mp3",
+  "file": "data/four-channels/ai-tested/results/voice/14-am_michael.mp3",
+  "rights": "our own test output",
+  "credit": "AI Tested",
+  "state": "ours"
+ },
+ "p-chatgpt": {
+  "what": "ChatGPT plans, Plus at $20",
+  "url": "https://chatgpt.com/pricing/",
+  "file": "data/four-channels/asset-scout/ai-tested/pages/price-chatgpt.jpg",
+  "size": "1440x1000",
+  "rights": "web page shown to identify the source",
+  "credit": "OpenAI",
+  "state": "found"
+ },
+ "p-otter": {
+  "what": "Otter plans, Pro at $8.33 with yearly billing",
+  "url": "https://otter.ai/pricing",
+  "file": "data/four-channels/asset-scout/ai-tested/pages/price-otter.jpg",
+  "size": "1440x1000",
+  "rights": "web page shown to identify the source",
+  "credit": "Otter.ai",
+  "state": "found",
+  "note": "crop out the cookie bar"
+ },
+ "p-eleven": {
+  "what": "ElevenLabs plans, Starter then $6 per month",
+  "url": "https://elevenlabs.io/pricing",
+  "file": "data/four-channels/asset-scout/ai-tested/pages/price-elevenlabs.jpg",
+  "size": "1440x1000",
+  "rights": "web page shown to identify the source",
+  "credit": "ElevenLabs",
+  "state": "found"
+ },
+ "p-canva": {
+  "what": "Canva plans, Pro at US$18",
+  "url": "https://www.remove.bg/pricing",
+  "file": "data/four-channels/asset-scout/ai-tested/pages/price-removebg.jpg",
+  "size": "1440x1000",
+  "rights": "web page shown to identify the source",
+  "credit": "Canva, at remove.bg",
+  "state": "found"
+ },
+ "p-mid": {
+  "what": "Midjourney plan table, Basic at $10",
+  "url": "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans",
+  "file": "data/four-channels/asset-scout/ai-tested/pages/price-midjourney.jpg",
+  "size": "1440x1000",
+  "rights": "web page shown to identify the source",
+  "credit": "Midjourney",
+  "state": "found"
+ },
+ "p-qwen": {
+  "what": "Model page: part of the model can stay on the disk",
+  "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+  "file": "data/four-channels/asset-scout/ai-tested/pages/tool-qwen4.jpg",
+  "size": "1440x1000",
+  "rights": "web page shown to identify the source",
+  "credit": "Unsloth, Hugging Face",
+  "state": "found"
+ },
+ "p-gemma": {
+  "what": "Model page of gemma-4-E4B",
+  "url": "https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF",
+  "file": "data/four-channels/asset-scout/ai-tested/pages/tool-gemma.jpg",
+  "size": "1440x1000",
+  "rights": "web page shown to identify the source",
+  "credit": "Unsloth, Hugging Face",
+  "state": "found"
+ },
+ "p-oss": {
+  "what": "Model page of gpt-oss-20b",
+  "url": "https://huggingface.co/openai/gpt-oss-20b",
+  "file": "data/four-channels/asset-scout/ai-tested/pages/tool-gptoss.jpg",
+  "size": "1440x1000",
+  "rights": "web page shown to identify the source",
+  "credit": "OpenAI, Hugging Face",
+  "state": "found"
+ },
+ "p-kokoro": {
+  "what": "Model page of Kokoro-82M",
+  "url": "https://huggingface.co/hexgrad/Kokoro-82M",
+  "file": "data/four-channels/asset-scout/ai-tested/pages/tool-kokoro.jpg",
+  "size": "1440x1000",
+  "rights": "web page shown to identify the source",
+  "credit": "hexgrad, Hugging Face",
+  "state": "found"
+ },
+ "p-whisper": {
+  "what": "Project page of faster-whisper",
+  "url": "https://github.com/SYSTRAN/faster-whisper",
+  "file": "data/four-channels/asset-scout/ai-tested/pages/tool-whisper.jpg",
+  "size": "1440x1000",
+  "rights": "web page shown to identify the source",
+  "credit": "SYSTRAN, GitHub",
+  "state": "found"
+ },
+ "p-biref": {
+  "what": "Project page of BiRefNet",
+  "url": "https://github.com/ZhengPeng7/BiRefNet",
+  "file": "data/four-channels/asset-scout/ai-tested/pages/tool-birefnet.jpg",
+  "size": "1440x1000",
+  "rights": "web page shown to identify the source",
+  "credit": "GitHub",
+  "state": "found"
+ }
+}

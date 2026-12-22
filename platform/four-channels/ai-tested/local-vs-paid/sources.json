@@ -1,0 +1,203 @@
+{
+ "_note": "own test = measured by us; the raw result file is in this repository and names its machine and its run. No paid product was tested: a paid product appears only through its published price and feature list, and no sentence may say that a free tool beats one. Each question was asked once at temperature 0, so the totals show large differences only. The test machine is a GitHub-hosted virtual machine, not a laptop.",
+ "S01": {
+  "title": "Qwen4-35B-A3B, smallest build: 26 questions, answers, times, memory",
+  "outlet": "Our own test, GitHub Actions",
+  "date": "2026-12-22",
+  "url": "https://github.com/lumeierecollection-blip/YOUTUBE/blob/claude/four-channel-rebuild/data/four-channels/ai-tested/results/llm/qwen4-35B-A3B-1bit.json",
+  "kind": "own test",
+  "retrieved": "2026-12-22"
+ },
+ "S02": {
+  "title": "gemma-4-E4B: 26 questions, answers, times, memory",
+  "outlet": "Our own test, GitHub Actions",
+  "date": "2026-12-22",
+  "url": "https://github.com/lumeierecollection-blip/YOUTUBE/blob/claude/four-channel-rebuild/data/four-channels/ai-tested/results/llm/gemma-4-E4B.json",
+  "kind": "own test",
+  "retrieved": "2026-12-22"
+ },
+ "S03": {
+  "title": "gpt-oss-20b: 26 questions, answers, times, memory",
+  "outlet": "Our own test, GitHub Actions",
+  "date": "2026-12-22",
+  "url": "https://github.com/lumeierecollection-blip/YOUTUBE/blob/claude/four-channel-rebuild/data/four-channels/ai-tested/results/llm/gpt-oss-20b.json",
+  "kind": "own test",
+  "retrieved": "2026-12-22"
+ },
+ "S04": {
+  "title": "gpt-oss-120b, hosted by Groq: the same 26 questions",
+  "outlet": "Our own test, GitHub Actions",
+  "date": "2026-12-22",
+  "url": "https://github.com/lumeierecollection-blip/YOUTUBE/blob/claude/four-channel-rebuild/data/four-channels/ai-tested/results/hosted/groq-gpt-oss-120b.json",
+  "kind": "own test",
+  "retrieved": "2026-12-22"
+ },
+ "S05": {
+  "title": "gemini-3.5-flash-lite, hosted by Google: the same 26 questions",
+  "outlet": "Our own test, GitHub Actions",
+  "date": "2026-12-22",
+  "url": "https://github.com/lumeierecollection-blip/YOUTUBE/blob/claude/four-channel-rebuild/data/four-channels/ai-tested/results/hosted/gemini-flash-lite-latest.json",
+  "kind": "own test",
+  "retrieved": "2026-12-22"
+ },
+ "S06": {
+  "title": "Whisper sizes on 120 LibriSpeech recordings, clean, with a crowd, and with nobody speaking",
+  "outlet": "Our own test, GitHub Actions",
+  "date": "2026-12-22",
+  "url": "https://github.com/lumeierecollection-blip/YOUTUBE/blob/claude/four-channel-rebuild/data/four-channels/ai-tested/results/speech/speech.json",
+  "kind": "own test",
+  "retrieved": "2026-12-22"
+ },
+ "S07": {
+  "title": "Kokoro-82M reading 16 difficult lines in two voices",
+  "outlet": "Our own test, GitHub Actions",
+  "date": "2026-12-22",
+  "url": "https://github.com/lumeierecollection-blip/YOUTUBE/blob/claude/four-channel-rebuild/data/four-channels/ai-tested/results/voice/voice.json",
+  "kind": "own test",
+  "retrieved": "2026-12-22"
+ },
+ "S08": {
+  "title": "Background removal on six pictures with two free models",
+  "outlet": "Our own test, GitHub Actions",
+  "date": "2026-12-22",
+  "url": "https://github.com/lumeierecollection-blip/YOUTUBE/blob/claude/four-channel-rebuild/data/four-channels/ai-tested/results/cutout/cutout.json",
+  "kind": "own test",
+  "retrieved": "2026-12-22"
+ },
+ "S09": {
+  "title": "FLUX.1-schnell on a processor, three prompts, with times",
+  "outlet": "Our own test, GitHub Actions",
+  "date": "2026-12-22",
+  "url": "https://github.com/lumeierecollection-blip/YOUTUBE/blob/claude/four-channel-rebuild/data/four-channels/ai-tested/results/image/image.jsonl",
+  "kind": "own test",
+  "retrieved": "2026-12-22"
+ },
+ "S10": {
+  "title": "Screen recording of the local chat page with the network removed",
+  "outlet": "Our own test, GitHub Actions",
+  "date": "2026-12-22",
+  "url": "https://github.com/lumeierecollection-blip/YOUTUBE/blob/claude/four-channel-rebuild/data/four-channels/ai-tested/screen-recording/session.json",
+  "kind": "own test",
+  "retrieved": "2026-12-22"
+ },
+ "S11": {
+  "title": "ChatGPT pricing",
+  "outlet": "OpenAI",
+  "date": "read 2026-12-22",
+  "url": "https://chatgpt.com/pricing/",
+  "kind": "price page",
+  "retrieved": "2026-12-22"
+ },
+ "S12": {
+  "title": "Otter pricing",
+  "outlet": "Otter.ai",
+  "date": "read 2026-12-22",
+  "url": "https://otter.ai/pricing",
+  "kind": "price page",
+  "retrieved": "2026-12-22"
+ },
+ "S13": {
+  "title": "ElevenLabs pricing",
+  "outlet": "ElevenLabs",
+  "date": "read 2026-12-22",
+  "url": "https://elevenlabs.io/pricing",
+  "kind": "price page",
+  "retrieved": "2026-12-22"
+ },
+ "S14": {
+  "title": "Canva plans and pricing",
+  "outlet": "Canva, shown at remove.bg",
+  "date": "read 2026-12-22",
+  "url": "https://www.remove.bg/pricing",
+  "kind": "price page",
+  "retrieved": "2026-12-22"
+ },
+ "S15": {
+  "title": "Comparing Midjourney Plans",
+  "outlet": "Midjourney",
+  "date": "read 2026-12-22",
+  "url": "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans",
+  "kind": "price page",
+  "retrieved": "2026-12-22"
+ },
+ "S16": {
+  "title": "AI tool subscription spending statistics (Bango survey, October 2025, 2,000 US users)",
+  "outlet": "Mean CEO",
+  "date": "2026",
+  "url": "https://blog.mean.ceo/ai-tool-subscription-spending-statistics/",
+  "kind": "reported",
+  "retrieved": "2026-12-22"
+ },
+ "S17": {
+  "title": "Subscription fatigue is real",
+  "outlet": "Value Add VC",
+  "date": "2026",
+  "url": "https://valueaddvc.com/blog/subscription-fatigue-is-real-how-consumer-apps-are-rethinking-monetization-in-2026",
+  "kind": "reported",
+  "retrieved": "2026-12-22"
+ },
+ "S18": {
+  "title": "Qwen4-35B-A3B-GGUF model page",
+  "outlet": "Unsloth, Hugging Face",
+  "date": "read 2026-12-22",
+  "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+  "kind": "model page",
+  "retrieved": "2026-12-22"
+ },
+ "S19": {
+  "title": "faster-whisper",
+  "outlet": "SYSTRAN, GitHub",
+  "date": "read 2026-12-22",
+  "url": "https://github.com/SYSTRAN/faster-whisper",
+  "kind": "model page",
+  "retrieved": "2026-12-22"
+ },
+ "S20": {
+  "title": "Kokoro-82M model page",
+  "outlet": "hexgrad, Hugging Face",
+  "date": "read 2026-12-22",
+  "url": "https://huggingface.co/hexgrad/Kokoro-82M",
+  "kind": "model page",
+  "retrieved": "2026-12-22"
+ },
+ "S21": {
+  "title": "BiRefNet",
+  "outlet": "ZhengPeng7, GitHub",
+  "date": "read 2026-12-22",
+  "url": "https://github.com/ZhengPeng7/BiRefNet",
+  "kind": "model page",
+  "retrieved": "2026-12-22"
+ },
+ "S22": {
+  "title": "gpt-oss-20b model page, which also describes gpt-oss-120b",
+  "outlet": "OpenAI, Hugging Face",
+  "date": "read 2026-12-22",
+  "url": "https://huggingface.co/openai/gpt-oss-20b",
+  "kind": "model page",
+  "retrieved": "2026-12-22"
+ },
+ "S23": {
+  "title": "The 26 questions, the pool notice, the invoice and the marking code",
+  "outlet": "Our own test code",
+  "date": "2026-12-22",
+  "url": "https://github.com/lumeierecollection-blip/YOUTUBE/blob/claude/four-channel-rebuild/platform/four-channels/ai-tested/local-tools/tasks.py",
+  "kind": "own test",
+  "retrieved": "2026-12-22"
+ },
+ "S24": {
+  "title": "FLUX.1-schnell model page",
+  "outlet": "Black Forest Labs, Hugging Face",
+  "date": "read 2026-12-22",
+  "url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+  "kind": "model page",
+  "retrieved": "2026-12-22"
+ },
+ "S25": {
+  "title": "Best local LLM for 16 GB",
+  "outlet": "Atomic Chat",
+  "date": "2026-08-23",
+  "url": "https://atomic.chat/blog/guides/best-local-llm-16gb",
+  "kind": "guide",
+  "retrieved": "2026-12-22"
+ }
+}

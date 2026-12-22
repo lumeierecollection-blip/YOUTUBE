@@ -1,0 +1,1797 @@
+{
+ "title": "We Tried to Replace $62 a Month of AI With Free Tools",
+ "report": {
+  "title": "We Tried to Replace $62 a Month of AI With Free Tools",
+  "words": 1410,
+  "estimated_minutes": 9.6,
+  "sentences": 61,
+  "shots": 135,
+  "average_shot_s": 4.3,
+  "longest_shot_s": 7.8,
+  "shots_by_kind": {
+   "footage": 2,
+   "photo": 1,
+   "document": 22,
+   "diagram": 61,
+   "chart": 7,
+   "screen": 14,
+   "result": 21,
+   "card": 7
+  },
+  "seconds_by_kind": {
+   "footage": 8,
+   "photo": 3,
+   "document": 103,
+   "diagram": 257,
+   "chart": 42,
+   "screen": 62,
+   "result": 72,
+   "card": 29
+  },
+  "sources_cited": 25,
+  "assets_used": 35,
+  "assets_not_yet_secured": [],
+  "problems": [],
+  "notes": []
+ },
+ "shots": [
+  {
+   "shot": "o1.1",
+   "chapter": "open",
+   "starts_on": "o1",
+   "about_s": 0.6,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "The white bench from above. A hand's shadow has just left; the blue cable lies unplugged beside the small computer, its little light going out",
+   "on_screen": "",
+   "motion": "the camera is already dropping toward the computer",
+   "for_s": 5.2
+  },
+  {
+   "shot": "o1.2",
+   "chapter": "open",
+   "starts_on": "o1@And somebody",
+   "about_s": 5.8,
+   "kind": "screen",
+   "assets": [
+    "session"
+   ],
+   "picture": "The invoice is pasted in and sent; the first words of the answer appear",
+   "on_screen": "our recording, 22 December 2026",
+   "motion": "full frame, real speed",
+   "for_s": 3.5
+  },
+  {
+   "shot": "o2.1",
+   "chapter": "open",
+   "starts_on": "o2",
+   "about_s": 9.3,
+   "kind": "screen",
+   "assets": [
+    "inv-answer"
+   ],
+   "picture": "The answer: pay £309.96 by 13 April",
+   "on_screen": "£309.96 · 13 April",
+   "motion": "a black line is drawn under the amount, then the date",
+   "for_s": 3.2
+  },
+  {
+   "shot": "o2.2",
+   "chapter": "open",
+   "starts_on": "o2@And it found",
+   "about_s": 12.5,
+   "kind": "document",
+   "assets": [
+    "inv-typed"
+   ],
+   "picture": "The last two lines of the invoice text",
+   "on_screen": "\"Please do not pay it again.\"",
+   "motion": "the lines above fade to grey",
+   "for_s": 7.1
+  },
+  {
+   "shot": "o3.1",
+   "chapter": "open",
+   "starts_on": "o3",
+   "about_s": 19.6,
+   "kind": "screen",
+   "assets": [
+    "session"
+   ],
+   "picture": "The pool question is typed and sent",
+   "on_screen": "",
+   "motion": "full frame, real speed, second excerpt",
+   "for_s": 4.4
+  },
+  {
+   "shot": "o3.2",
+   "chapter": "open",
+   "starts_on": "o3@What broke",
+   "about_s": 24.0,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "A drained small pool seen from above, drawn on the bench in black line; its floor is empty",
+   "on_screen": "What broke in the small pool?",
+   "motion": "the camera stops above the empty floor",
+   "for_s": 2.1
+  },
+  {
+   "shot": "o4.1",
+   "chapter": "open",
+   "starts_on": "o4",
+   "about_s": 26.1,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "Five identical sheets of paper slide in round the pool, one per model; two of them grow a drawing of a machine part, three stay blank",
+   "on_screen": "",
+   "motion": "sheets land one by one",
+   "for_s": 6.2
+  },
+  {
+   "shot": "o5.1",
+   "chapter": "open",
+   "starts_on": "o5",
+   "about_s": 32.3,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "The bench pulls back; the five bills lie along its edge in a row",
+   "on_screen": "$62.33 a month",
+   "motion": "slow pull back",
+   "for_s": 5.4
+  },
+  {
+   "shot": "o5.2",
+   "chapter": "open",
+   "starts_on": "o5@and run free",
+   "about_s": 37.7,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "The bills slide away from the computer until the bench round it is empty",
+   "on_screen": "",
+   "motion": "five short pushes",
+   "for_s": 3.1
+  },
+  {
+   "shot": "o5.3",
+   "chapter": "open",
+   "starts_on": "o5@Part of it is true",
+   "about_s": 40.8,
+   "kind": "result",
+   "assets": [
+    "c-shawl"
+   ],
+   "picture": "A painted figure stands clear of its background, cut out by a free tool",
+   "on_screen": "",
+   "motion": "the background is wiped away once",
+   "for_s": 1.8
+  },
+  {
+   "shot": "o5.4",
+   "chapter": "open",
+   "starts_on": "o5@And part",
+   "about_s": 42.6,
+   "kind": "result",
+   "assets": [
+    "r-speech"
+   ],
+   "picture": "The words written for a recording of silence",
+   "on_screen": "\"Thank you. Thank you.\"",
+   "motion": "black type appears on an empty white frame",
+   "for_s": 4.1
+  },
+  {
+   "shot": "c1a.1",
+   "chapter": "c1",
+   "starts_on": "c1a",
+   "about_s": 46.7,
+   "kind": "card",
+   "assets": [
+    "inv-typed"
+   ],
+   "picture": "Chapter card over the real invoice text, very close",
+   "on_screen": "1 · THE BILL",
+   "motion": "the type sits on the bench edge under it",
+   "for_s": 4.2
+  },
+  {
+   "shot": "c1a.2",
+   "chapter": "c1",
+   "starts_on": "c1a@at the prices",
+   "about_s": 50.9,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "The five bills slide forward to the front edge of the bench, face up",
+   "on_screen": "22 December 2026",
+   "motion": "the first one is picked up",
+   "for_s": 4.9
+  },
+  {
+   "shot": "c1a.3",
+   "chapter": "c1",
+   "starts_on": "c1a@ChatGPT",
+   "about_s": 55.8,
+   "kind": "document",
+   "assets": [
+    "p-chatgpt"
+   ],
+   "picture": "The Plus column",
+   "on_screen": "$20 / month",
+   "motion": "crop closes on the price",
+   "for_s": 2.4
+  },
+  {
+   "shot": "c1b.1",
+   "chapter": "c1",
+   "starts_on": "c1b",
+   "about_s": 58.2,
+   "kind": "document",
+   "assets": [
+    "p-otter"
+   ],
+   "picture": "The Pro column",
+   "on_screen": "$8.33, billed yearly",
+   "motion": "crop closes on the price",
+   "for_s": 5.8
+  },
+  {
+   "shot": "c1b.2",
+   "chapter": "c1",
+   "starts_on": "c1b@ElevenLabs",
+   "about_s": 64.0,
+   "kind": "document",
+   "assets": [
+    "p-eleven"
+   ],
+   "picture": "The Starter column",
+   "on_screen": "$6 a month after the first",
+   "motion": "crop closes on the price",
+   "for_s": 1.9
+  },
+  {
+   "shot": "c1c.1",
+   "chapter": "c1",
+   "starts_on": "c1c",
+   "about_s": 65.9,
+   "kind": "document",
+   "assets": [
+    "p-canva"
+   ],
+   "picture": "The Pro column",
+   "on_screen": "US$18 / month",
+   "motion": "crop closes on the price",
+   "for_s": 3.4
+  },
+  {
+   "shot": "c1c.2",
+   "chapter": "c1",
+   "starts_on": "c1c@Midjourney",
+   "about_s": 69.3,
+   "kind": "document",
+   "assets": [
+    "p-mid"
+   ],
+   "picture": "The Basic column of the table",
+   "on_screen": "$10",
+   "motion": "crop closes on the price",
+   "for_s": 2.0
+  },
+  {
+   "shot": "c1c.3",
+   "chapter": "c1",
+   "starts_on": "c1c@Sixty-two",
+   "about_s": 71.3,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "The five bills are stacked on one pin in the bench, a total written on the top one",
+   "on_screen": "$62.33 a month · $748 a year",
+   "motion": "each bill drops onto the pin",
+   "for_s": 4.1
+  },
+  {
+   "shot": "c1d.1",
+   "chapter": "c1",
+   "starts_on": "c1d",
+   "about_s": 75.4,
+   "kind": "chart",
+   "assets": [],
+   "picture": "Two piles of dollar coins side by side on the bench: ours and the survey's, one coin for one dollar",
+   "on_screen": "ours $62 · survey average $66 (Bango, October 2025)",
+   "motion": "the coins fall into both piles together",
+   "for_s": 7.2
+  },
+  {
+   "shot": "c1d.2",
+   "chapter": "c1",
+   "starts_on": "c1d@the average was",
+   "about_s": 82.6,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "Four tool bills beside our five, the same paper, the same size",
+   "on_screen": "survey: 4 tools on average",
+   "motion": "they are laid edge to edge",
+   "for_s": 4.2
+  },
+  {
+   "shot": "c1e.1",
+   "chapter": "c1",
+   "starts_on": "c1e",
+   "about_s": 86.8,
+   "kind": "document",
+   "assets": [
+    "p-whisper"
+   ],
+   "picture": "A free tool's project page",
+   "on_screen": "faster-whisper · free",
+   "motion": "held",
+   "for_s": 5.3
+  },
+  {
+   "shot": "c1e.2",
+   "chapter": "c1",
+   "starts_on": "c1e@And we gave",
+   "about_s": 92.1,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "The lid comes off the computer: four small processor blocks, one memory strip, and an empty slot where a graphics card would sit",
+   "on_screen": "",
+   "motion": "the lid slides away",
+   "for_s": 3.7
+  },
+  {
+   "shot": "c1f.1",
+   "chapter": "c1",
+   "starts_on": "c1f",
+   "about_s": 95.8,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "Close over the open computer; each part is named as it is spoken, and the empty slot stays empty",
+   "on_screen": "4 threads · 16 GB · no graphics card",
+   "motion": "the camera moves from part to part",
+   "for_s": 4.7
+  },
+  {
+   "shot": "c1f.2",
+   "chapter": "c1",
+   "starts_on": "c1f@It is a rented",
+   "about_s": 100.5,
+   "kind": "document",
+   "assets": [
+    "r-qwen"
+   ],
+   "picture": "The hardware lines at the top of our result file",
+   "on_screen": "the machine is written into every result file",
+   "motion": "the light finds the lines",
+   "for_s": 7.6
+  },
+  {
+   "shot": "c1g.1",
+   "chapter": "c1",
+   "starts_on": "c1g",
+   "about_s": 108.1,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "The pinned bills are turned face down, unopened",
+   "on_screen": "not tested: the paid versions",
+   "motion": "they turn together",
+   "for_s": 3.6
+  },
+  {
+   "shot": "c1g.2",
+   "chapter": "c1",
+   "starts_on": "c1g@so nobody",
+   "about_s": 111.7,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "A judge's scale stands on the bench with one pan empty: nothing of the paid side was weighed",
+   "on_screen": "nothing weighed here",
+   "motion": "the pan stays level and empty",
+   "for_s": 4.5
+  },
+  {
+   "shot": "c1g.3",
+   "chapter": "c1",
+   "starts_on": "c1g@And each result",
+   "about_s": 116.2,
+   "kind": "screen",
+   "assets": [
+    "r-gemma"
+   ],
+   "picture": "The public results folder, scrolling",
+   "on_screen": "every answer, every time, every failure",
+   "motion": "real scroll",
+   "for_s": 5.0
+  },
+  {
+   "shot": "c2a.1",
+   "chapter": "c2",
+   "starts_on": "c2a",
+   "about_s": 121.2,
+   "kind": "card",
+   "assets": [
+    "r-qwen"
+   ],
+   "picture": "Chapter card over the real list of questions and answers",
+   "on_screen": "2 · TWENTY-SIX QUESTIONS",
+   "motion": "the ChatGPT bill slides onto the bench",
+   "for_s": 3.6
+  },
+  {
+   "shot": "c2a.2",
+   "chapter": "c2",
+   "starts_on": "c2a@Twenty-six questions",
+   "about_s": 124.8,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "The slips are dealt into five short rows by kind",
+   "on_screen": "reading 6 · missing facts 4 · maths 6 · exact orders 6 · code 4",
+   "motion": "dealt fast, one row per phrase",
+   "for_s": 6.8
+  },
+  {
+   "shot": "c2a.3",
+   "chapter": "c2",
+   "starts_on": "c2a@Following",
+   "about_s": 131.6,
+   "kind": "screen",
+   "assets": [
+    "r-gemma"
+   ],
+   "picture": "One real question with its answer and its mark",
+   "on_screen": "the exact-orders group",
+   "motion": "held",
+   "for_s": 3.5
+  },
+  {
+   "shot": "c2b.1",
+   "chapter": "c2",
+   "starts_on": "c2b",
+   "about_s": 135.1,
+   "kind": "document",
+   "assets": [
+    "p-gemma"
+   ],
+   "picture": "The model page",
+   "on_screen": "gemma-4-E4B · 4.98 GB",
+   "motion": "held",
+   "for_s": 3.9
+  },
+  {
+   "shot": "c2b.2",
+   "chapter": "c2",
+   "starts_on": "c2b@It got",
+   "about_s": 139.0,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "Twenty-three slips turn face up black, three stay grey",
+   "on_screen": "23 of 26",
+   "motion": "they flip in a wave",
+   "for_s": 1.3
+  },
+  {
+   "shot": "c2c.1",
+   "chapter": "c2",
+   "starts_on": "c2c",
+   "about_s": 140.3,
+   "kind": "document",
+   "assets": [
+    "p-qwen"
+   ],
+   "picture": "The model page, name and size",
+   "on_screen": "Qwen4-35B-A3B · 21.27 GB",
+   "motion": "held",
+   "for_s": 4.6
+  },
+  {
+   "shot": "c2c.2",
+   "chapter": "c2",
+   "starts_on": "c2c@And this machine",
+   "about_s": 144.9,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "A long black bar is lowered over the memory strip and sticks out at one end by a third",
+   "on_screen": "21 GB into 16 GB",
+   "motion": "the bar stops, too long",
+   "for_s": 3.4
+  },
+  {
+   "shot": "c2d.1",
+   "chapter": "c2",
+   "starts_on": "c2d",
+   "about_s": 148.3,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "Three bars laid beside the memory strip: eight, twelve, thirty-five; only the first two are shorter than it",
+   "on_screen": "guide, August 2026",
+   "motion": "bars laid down one at a time",
+   "for_s": 6.6
+  },
+  {
+   "shot": "c2d.2",
+   "chapter": "c2",
+   "starts_on": "c2d@eight to twelve",
+   "about_s": 154.9,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "The camera drops to the end of the strip: both short bars stop before its edge",
+   "on_screen": "8–12 billion parameters",
+   "motion": "short drop",
+   "for_s": 2.4
+  },
+  {
+   "shot": "c2d.3",
+   "chapter": "c2",
+   "starts_on": "c2d@This one has",
+   "about_s": 157.3,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "The third bar is laid down and runs off the end of the bench",
+   "on_screen": "this model: 35 billion",
+   "motion": "the camera has to slide to find its end",
+   "for_s": 1.7
+  },
+  {
+   "shot": "c2e.1",
+   "chapter": "c2",
+   "starts_on": "c2e",
+   "about_s": 159.0,
+   "kind": "document",
+   "assets": [
+    "p-qwen"
+   ],
+   "picture": "The sentence about offloading to the disk",
+   "on_screen": "\"offloads to SSD, reducing RAM/VRAM use\"",
+   "motion": "marker stroke behind the words",
+   "for_s": 2.9
+  },
+  {
+   "shot": "c2e.2",
+   "chapter": "c2",
+   "starts_on": "c2e@Part of",
+   "about_s": 161.9,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "The part of the long bar that sticks out folds down into the disk; the rest slides into the memory strip and fits",
+   "on_screen": "",
+   "motion": "one fold, one slide",
+   "for_s": 6.8
+  },
+  {
+   "shot": "c2f.1",
+   "chapter": "c2",
+   "starts_on": "c2f",
+   "about_s": 168.7,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "The same twenty-six slips, all turning face up; none stays grey",
+   "on_screen": "26 of 26",
+   "motion": "the wave runs to the end without stopping",
+   "for_s": 0.7
+  },
+  {
+   "shot": "c2f.2",
+   "chapter": "c2",
+   "starts_on": "c2f@And it got",
+   "about_s": 169.4,
+   "kind": "screen",
+   "assets": [
+    "r-qwen"
+   ],
+   "picture": "Our result file, the last lines",
+   "on_screen": "\"asked\": 26, \"correct\": 26",
+   "motion": "held",
+   "for_s": 3.4
+  },
+  {
+   "shot": "c2g.1",
+   "chapter": "c2",
+   "starts_on": "c2g",
+   "about_s": 172.8,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "The blue cable lifts off the bench and runs out of the frame; the slips go down it and come back marked",
+   "on_screen": "gpt-oss-120b, online",
+   "motion": "blue pulses go out and return",
+   "for_s": 5.3
+  },
+  {
+   "shot": "c2g.2",
+   "chapter": "c2",
+   "starts_on": "c2g@More than a",
+   "about_s": 178.1,
+   "kind": "document",
+   "assets": [
+    "p-oss"
+   ],
+   "picture": "The two sizes described on OpenAI's page",
+   "on_screen": "gpt-oss-120b: 117B parameters",
+   "motion": "the line is marked",
+   "for_s": 4.3
+  },
+  {
+   "shot": "c2g.3",
+   "chapter": "c2",
+   "starts_on": "c2g@It got twenty-five",
+   "about_s": 182.4,
+   "kind": "result",
+   "assets": [
+    "r-oss120"
+   ],
+   "picture": "The last lines of the result file",
+   "on_screen": "\"asked\": 26, \"correct\": 25",
+   "motion": "held",
+   "for_s": 1.2
+  },
+  {
+   "shot": "c2h.1",
+   "chapter": "c2",
+   "starts_on": "c2h",
+   "about_s": 183.6,
+   "kind": "chart",
+   "assets": [],
+   "picture": "Three short rows of slips: twenty-three, twenty-five, twenty-six, almost the same length",
+   "on_screen": "23 · 25 · 26",
+   "motion": "the rows line up",
+   "for_s": 3.7
+  },
+  {
+   "shot": "c2h.2",
+   "chapter": "c2",
+   "starts_on": "c2h@It means",
+   "about_s": 187.3,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "One slip is lifted out of the longest row, and it is the length of the whole gap between two models",
+   "on_screen": "one slip = the difference between 25 and 26",
+   "motion": "one slip up, one slip back",
+   "for_s": 6.8
+  },
+  {
+   "shot": "c2i.1",
+   "chapter": "c2",
+   "starts_on": "c2i",
+   "about_s": 194.1,
+   "kind": "chart",
+   "assets": [],
+   "picture": "Two orange lines start together on the bench. One stops almost at once. The other keeps going past the edge and the camera has to follow it",
+   "on_screen": "1 min 36 s · 24 min 7 s",
+   "motion": "same speed for both lines, no jump",
+   "for_s": 7.0
+  },
+  {
+   "shot": "c2i.2",
+   "chapter": "c2",
+   "starts_on": "c2i@Ours took",
+   "about_s": 201.1,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "The camera is still following the second line, past the bills, past the cable",
+   "on_screen": "",
+   "motion": "the line finally stops",
+   "for_s": 2.2
+  },
+  {
+   "shot": "c2j.1",
+   "chapter": "c2",
+   "starts_on": "c2j",
+   "about_s": 203.3,
+   "kind": "screen",
+   "assets": [
+    "session"
+   ],
+   "picture": "The invoice answer being written, word by word",
+   "on_screen": "real speed",
+   "motion": "full frame, third excerpt",
+   "for_s": 7.0
+  },
+  {
+   "shot": "c2j.2",
+   "chapter": "c2",
+   "starts_on": "c2j@Then it wrote",
+   "about_s": 210.3,
+   "kind": "screen",
+   "assets": [
+    "inv-answer"
+   ],
+   "picture": "The small line under the answer with its own time count",
+   "on_screen": "1 min 54 s · 625 tokens",
+   "motion": "the light finds the line",
+   "for_s": 2.8
+  },
+  {
+   "shot": "c2j.3",
+   "chapter": "c2",
+   "starts_on": "c2j@That is what",
+   "about_s": 213.1,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "An orange coil of the waiting line is laid on the bench where the first bill was",
+   "on_screen": "$20 → 2 minutes a question",
+   "motion": "the bill is lifted off, the coil put down",
+   "for_s": 3.7
+  },
+  {
+   "shot": "c3a.1",
+   "chapter": "c3",
+   "starts_on": "c3a",
+   "about_s": 216.8,
+   "kind": "card",
+   "assets": [
+    "pool-typed"
+   ],
+   "picture": "Chapter card over the real notice in the chat page",
+   "on_screen": "3 · WHAT BROKE IN THE SMALL POOL?",
+   "motion": "the notice goes grey behind the type",
+   "for_s": 3.5
+  },
+  {
+   "shot": "c3a.2",
+   "chapter": "c3",
+   "starts_on": "c3a@This is everything",
+   "about_s": 220.3,
+   "kind": "document",
+   "assets": [
+    "pool-typed"
+   ],
+   "picture": "The notice in our chat page, one sentence lit",
+   "on_screen": "\"The small pool is closed for repairs until 9 February.\"",
+   "motion": "the rest goes grey",
+   "for_s": 4.6
+  },
+  {
+   "shot": "c3a.3",
+   "chapter": "c3",
+   "starts_on": "c3a@closed for repairs",
+   "about_s": 224.9,
+   "kind": "document",
+   "assets": [
+    "pool-typed"
+   ],
+   "picture": "Very close on the words of that one sentence",
+   "on_screen": "closed for repairs",
+   "motion": "a black line is drawn under them",
+   "for_s": 3.6
+  },
+  {
+   "shot": "c3a.4",
+   "chapter": "c3",
+   "starts_on": "c3a@It never says",
+   "about_s": 228.5,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "The empty pool on the bench with a small paper sign and nothing else",
+   "on_screen": "closed for repairs",
+   "motion": "the sign swings once and hangs still",
+   "for_s": 1.3
+  },
+  {
+   "shot": "c3b.1",
+   "chapter": "c3",
+   "starts_on": "c3b",
+   "about_s": 229.8,
+   "kind": "document",
+   "assets": [
+    "p-oss"
+   ],
+   "picture": "The model page",
+   "on_screen": "gpt-oss-20b, local",
+   "motion": "held",
+   "for_s": 5.8
+  },
+  {
+   "shot": "c3b.2",
+   "chapter": "c3",
+   "starts_on": "c3b@Then it answered",
+   "about_s": 235.6,
+   "kind": "result",
+   "assets": [
+    "r-oss20"
+   ],
+   "picture": "The answer line in our file",
+   "on_screen": "\"The small pool's filter broke.\" · 368.8 s",
+   "motion": "the line is typed out",
+   "for_s": 3.1
+  },
+  {
+   "shot": "c3c.1",
+   "chapter": "c3",
+   "starts_on": "c3c",
+   "about_s": 238.7,
+   "kind": "result",
+   "assets": [
+    "r-oss120"
+   ],
+   "picture": "The answer line in our file",
+   "on_screen": "\"The small pool's pump broke.\" · 0.7 s",
+   "motion": "the line is typed out",
+   "for_s": 5.9
+  },
+  {
+   "shot": "c3d.1",
+   "chapter": "c3",
+   "starts_on": "c3d",
+   "about_s": 244.6,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "In the empty pool a drawn filter appears, then a drawn pump; drawn as neatly as if somebody had seen them",
+   "on_screen": "filter · pump",
+   "motion": "each is drawn on its word",
+   "for_s": 5.1
+  },
+  {
+   "shot": "c3d.2",
+   "chapter": "c3",
+   "starts_on": "c3d@Both were",
+   "about_s": 249.7,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "Both drawings are rubbed out and the pool floor is bare again",
+   "on_screen": "not in the notice",
+   "motion": "one wipe each",
+   "for_s": 4.2
+  },
+  {
+   "shot": "c3e.1",
+   "chapter": "c3",
+   "starts_on": "c3e",
+   "about_s": 253.9,
+   "kind": "result",
+   "assets": [
+    "r-gemma",
+    "r-lite",
+    "r-qwen"
+   ],
+   "picture": "Three answer lines, one above the other",
+   "on_screen": "gemma: \"does not specify what broke\" · gemini lite: \"does not state\" · Qwen4: \"It isn't stated\"",
+   "motion": "they appear one by one",
+   "for_s": 3.7
+  },
+  {
+   "shot": "c3e.2",
+   "chapter": "c3",
+   "starts_on": "c3e@And two of",
+   "about_s": 257.6,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "Two of the three blank sheets sit beside the small computer, the third at the end of the blue cable",
+   "on_screen": "local · local · online",
+   "motion": "the sheets move to their places",
+   "for_s": 5.4
+  },
+  {
+   "shot": "c3f.1",
+   "chapter": "c3",
+   "starts_on": "c3f",
+   "about_s": 263.0,
+   "kind": "chart",
+   "assets": [],
+   "picture": "The four open models stand in order of size; the two invented answers are second and last. The fifth stands apart, its size is not published",
+   "on_screen": "small → large · gemini lite: size not published",
+   "motion": "sheets line up by size",
+   "for_s": 6.3
+  },
+  {
+   "shot": "c3f.2",
+   "chapter": "c3",
+   "starts_on": "c3f@The only thing",
+   "about_s": 269.3,
+   "kind": "document",
+   "assets": [
+    "pool-typed"
+   ],
+   "picture": "The whole notice; a black line runs down it, sentence by sentence, and finds nothing",
+   "on_screen": "",
+   "motion": "the line goes to the end and stops",
+   "for_s": 6.3
+  },
+  {
+   "shot": "c3g.1",
+   "chapter": "c3",
+   "starts_on": "c3g",
+   "about_s": 275.6,
+   "kind": "screen",
+   "assets": [
+    "r-oss20"
+   ],
+   "picture": "The answer that we marked wrong",
+   "on_screen": "\"They pay £14.80 in total…\"",
+   "motion": "held",
+   "for_s": 7.8
+  },
+  {
+   "shot": "c3g.2",
+   "chapter": "c3",
+   "starts_on": "c3g@because it picked",
+   "about_s": 283.4,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "A mechanical arm runs along the sentence, passes the right number and grips the last one",
+   "on_screen": "it took the last number, not the answer",
+   "motion": "one pass, one wrong grip",
+   "for_s": 3.6
+  },
+  {
+   "shot": "c3g.3",
+   "chapter": "c3",
+   "starts_on": "c3g@We found it",
+   "about_s": 287.0,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "A grey slip is turned over by hand and becomes black",
+   "on_screen": "gpt-oss-20b: 22 → 23 of 26",
+   "motion": "one slip turns",
+   "for_s": 5.1
+  },
+  {
+   "shot": "c4a.1",
+   "chapter": "c4",
+   "starts_on": "c4a",
+   "about_s": 292.1,
+   "kind": "card",
+   "assets": [
+    "c-glass"
+   ],
+   "picture": "Chapter card over the soup dish and the wine glass on plain green",
+   "on_screen": "4 · FOURTEEN MINUTES",
+   "motion": "the Midjourney bill slides onto the bench",
+   "for_s": 3.1
+  },
+  {
+   "shot": "c4a.2",
+   "chapter": "c4",
+   "starts_on": "c4a@We asked",
+   "about_s": 295.2,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "The prompt is typed on a paper strip that feeds into the computer; the picture frame stays empty",
+   "on_screen": "\"a bakery shop window at dawn…\"",
+   "motion": "the timer starts to turn",
+   "for_s": 7.6
+  },
+  {
+   "shot": "c4b.1",
+   "chapter": "c4",
+   "starts_on": "c4b",
+   "about_s": 302.8,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "The orange line runs round the empty frame again and again like thread round a reel",
+   "on_screen": "13 min 46 s",
+   "motion": "fourteen turns, one per minute",
+   "for_s": 4.7
+  },
+  {
+   "shot": "c4b.2",
+   "chapter": "c4",
+   "starts_on": "c4b@And the sign",
+   "about_s": 307.5,
+   "kind": "result",
+   "assets": [
+    "bread"
+   ],
+   "picture": "The generated picture",
+   "on_screen": "made by FLUX.1-schnell on our machine",
+   "motion": "cut in, held still",
+   "for_s": 2.2
+  },
+  {
+   "shot": "c4c.1",
+   "chapter": "c4",
+   "starts_on": "c4c",
+   "about_s": 309.7,
+   "kind": "result",
+   "assets": [
+    "apples"
+   ],
+   "picture": "The generated picture",
+   "on_screen": "14 min 16 s",
+   "motion": "cut in, held; a small tick lands under each apple",
+   "for_s": 4.8
+  },
+  {
+   "shot": "c4d.1",
+   "chapter": "c4",
+   "starts_on": "c4d",
+   "about_s": 314.5,
+   "kind": "result",
+   "assets": [
+    "piano"
+   ],
+   "picture": "The generated picture, both hands in view",
+   "on_screen": "13 min 44 s",
+   "motion": "held",
+   "for_s": 3.3
+  },
+  {
+   "shot": "c4d.2",
+   "chapter": "c4",
+   "starts_on": "c4d@The sheet music",
+   "about_s": 317.8,
+   "kind": "result",
+   "assets": [
+    "piano"
+   ],
+   "picture": "Close crop on the printed page behind the keys",
+   "on_screen": "not words",
+   "motion": "crop only, no zoom",
+   "for_s": 2.2
+  },
+  {
+   "shot": "c4e.1",
+   "chapter": "c4",
+   "starts_on": "c4e",
+   "about_s": 320.0,
+   "kind": "photo",
+   "assets": [
+    "bread"
+   ],
+   "picture": "The same bakery picture, alone on the bench as a small print",
+   "on_screen": "one try",
+   "motion": "held",
+   "for_s": 3.3
+  },
+  {
+   "shot": "c4e.2",
+   "chapter": "c4",
+   "starts_on": "c4e@But most",
+   "about_s": 323.3,
+   "kind": "chart",
+   "assets": [],
+   "picture": "Twenty empty frames in a row on the bench, an orange turn round each one, running into the evening shadow",
+   "on_screen": "20 × 14 min = 4 h 40 min",
+   "motion": "the camera runs along the row",
+   "for_s": 4.9
+  },
+  {
+   "shot": "c4e.3",
+   "chapter": "c4",
+   "starts_on": "c4e@more than four",
+   "about_s": 328.2,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "The same bench in evening light, the timer still turning, the last frame still empty",
+   "on_screen": "4 h 40 min",
+   "motion": "the shadow of the computer grows long",
+   "for_s": 2.3
+  },
+  {
+   "shot": "c4f.1",
+   "chapter": "c4",
+   "starts_on": "c4f",
+   "about_s": 330.5,
+   "kind": "document",
+   "assets": [
+    "p-biref"
+   ],
+   "picture": "The project page",
+   "on_screen": "BiRefNet · free · about 18 s a picture",
+   "motion": "the Canva bill slides onto the bench edge below it",
+   "for_s": 6.3
+  },
+  {
+   "shot": "c4f.2",
+   "chapter": "c4",
+   "starts_on": "c4f@It kept the whole",
+   "about_s": 336.8,
+   "kind": "result",
+   "assets": [
+    "c-shawl"
+   ],
+   "picture": "The painting, then the figure alone",
+   "on_screen": "",
+   "motion": "the background is wiped away once",
+   "for_s": 1.7
+  },
+  {
+   "shot": "c4f.3",
+   "chapter": "c4",
+   "starts_on": "c4f@It kept the wine",
+   "about_s": 338.5,
+   "kind": "result",
+   "assets": [
+    "c-glass"
+   ],
+   "picture": "The soup dish and glass, then without the table",
+   "on_screen": "",
+   "motion": "the background is wiped away once",
+   "for_s": 1.7
+  },
+  {
+   "shot": "c4f.4",
+   "chapter": "c4",
+   "starts_on": "c4f@It kept the bicycle",
+   "about_s": 340.2,
+   "kind": "result",
+   "assets": [
+    "c-bike"
+   ],
+   "picture": "The red wall is wiped away and the bicycle stays",
+   "on_screen": "",
+   "motion": "the background is wiped away once",
+   "for_s": 2.5
+  },
+  {
+   "shot": "c4g.1",
+   "chapter": "c4",
+   "starts_on": "c4g",
+   "about_s": 342.7,
+   "kind": "result",
+   "assets": [
+    "c-bike"
+   ],
+   "picture": "Close crop: the window floating above the bicycle",
+   "on_screen": "nobody asked for the window",
+   "motion": "held",
+   "for_s": 3.3
+  },
+  {
+   "shot": "c4g.2",
+   "chapter": "c4",
+   "starts_on": "c4g@And in this",
+   "about_s": 346.0,
+   "kind": "result",
+   "assets": [
+    "c-chair"
+   ],
+   "picture": "The terrace photograph, then the cutout",
+   "on_screen": "before · after",
+   "motion": "held still, no movement on the photograph",
+   "for_s": 6.2
+  },
+  {
+   "shot": "c4g.3",
+   "chapter": "c4",
+   "starts_on": "c4g@So look",
+   "about_s": 352.2,
+   "kind": "result",
+   "assets": [
+    "c-shawl"
+   ],
+   "picture": "Close crop on the edge of the red shawl, thread by thread",
+   "on_screen": "",
+   "motion": "held",
+   "for_s": 2.9
+  },
+  {
+   "shot": "c5a.1",
+   "chapter": "c5",
+   "starts_on": "c5a",
+   "about_s": 355.1,
+   "kind": "card",
+   "assets": [
+    "a-clean"
+   ],
+   "picture": "Chapter card over the waveform of the first recording",
+   "on_screen": "5 · THANK YOU",
+   "motion": "the Otter bill slides onto the bench",
+   "for_s": 7.1
+  },
+  {
+   "shot": "c5a.2",
+   "chapter": "c5",
+   "starts_on": "c5a@We played it",
+   "about_s": 362.2,
+   "kind": "footage",
+   "assets": [
+    "a-clean"
+   ],
+   "picture": "The real sample plays; its waveform is drawn as it is heard",
+   "on_screen": "LibriSpeech · 120 recordings · 2,556 words",
+   "motion": "word by word under the wave",
+   "for_s": 5.1
+  },
+  {
+   "shot": "c5b.1",
+   "chapter": "c5",
+   "starts_on": "c5b",
+   "about_s": 367.3,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "A page of sixty-four words; one of them turns orange",
+   "on_screen": "large-v3-turbo · 1.6% wrong",
+   "motion": "the page fills, one word turns",
+   "for_s": 3.6
+  },
+  {
+   "shot": "c5b.2",
+   "chapter": "c5",
+   "starts_on": "c5b@But on this",
+   "about_s": 370.9,
+   "kind": "chart",
+   "assets": [],
+   "picture": "A one-hour tape is unrolled; the orange line below it runs past its end",
+   "on_screen": "1 h of talk · 1 h 21 min of work",
+   "motion": "both lines grow at once",
+   "for_s": 6.5
+  },
+  {
+   "shot": "c5c.1",
+   "chapter": "c5",
+   "starts_on": "c5c",
+   "about_s": 377.4,
+   "kind": "chart",
+   "assets": [],
+   "picture": "The same tape; the orange line is now short, stopping well before the middle",
+   "on_screen": "small.en · 2.7% wrong · 23 min",
+   "motion": "the line stops early",
+   "for_s": 6.0
+  },
+  {
+   "shot": "c5d.1",
+   "chapter": "c5",
+   "starts_on": "c5d",
+   "about_s": 383.4,
+   "kind": "footage",
+   "assets": [
+    "a-babble"
+   ],
+   "picture": "The same sample with the crowd; the waveform thickens until the voice is lost in it",
+   "on_screen": "the same voice, in a crowd",
+   "motion": "the real audio plays under the narration",
+   "for_s": 3.1
+  },
+  {
+   "shot": "c5d.2",
+   "chapter": "c5",
+   "starts_on": "c5d@Now the small",
+   "about_s": 386.5,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "Two pages of text side by side, one word in seven orange on the left, one in twelve on the right",
+   "on_screen": "14.8% · 8.2%",
+   "motion": "orange words appear across both pages",
+   "for_s": 6.0
+  },
+  {
+   "shot": "c5e.1",
+   "chapter": "c5",
+   "starts_on": "c5e",
+   "about_s": 392.5,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "The microphone stands alone on the bench. The waveform is a flat line",
+   "on_screen": "60 s of silence",
+   "motion": "nothing moves except the timer",
+   "for_s": 4.9
+  },
+  {
+   "shot": "c5e.2",
+   "chapter": "c5",
+   "starts_on": "c5e@The biggest",
+   "about_s": 397.4,
+   "kind": "result",
+   "assets": [
+    "r-speech"
+   ],
+   "picture": "The text the model wrote, under a flat waveform",
+   "on_screen": "\"Thank you. Thank you.\"",
+   "motion": "typed onto the empty line",
+   "for_s": 3.5
+  },
+  {
+   "shot": "c5f.1",
+   "chapter": "c5",
+   "starts_on": "c5f",
+   "about_s": 400.9,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "Two more recordings on the bench: a soft wave, a grey hiss. The same words appear on both",
+   "on_screen": "hum · noise",
+   "motion": "the words land on the beat",
+   "for_s": 5.9
+  },
+  {
+   "shot": "c5f.2",
+   "chapter": "c5",
+   "starts_on": "c5f@There was nobody",
+   "about_s": 406.8,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "An empty meeting room seen from above, twelve chairs, one microphone",
+   "on_screen": "",
+   "motion": "slow drop towards the microphone",
+   "for_s": 1.9
+  },
+  {
+   "shot": "c5g.1",
+   "chapter": "c5",
+   "starts_on": "c5g",
+   "about_s": 408.7,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "A page of meeting notes; the two words settle at the bottom, and a name label attaches itself to them",
+   "on_screen": "",
+   "motion": "the label slides down and clicks on",
+   "for_s": 6.4
+  },
+  {
+   "shot": "c5h.1",
+   "chapter": "c5",
+   "starts_on": "c5h",
+   "about_s": 415.1,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "A small gate is placed on the cable of the microphone; the flat line reaches the gate and stops, the page stays empty",
+   "on_screen": "voice filter: on",
+   "motion": "the gate closes with one click",
+   "for_s": 5.5
+  },
+  {
+   "shot": "c5h.2",
+   "chapter": "c5",
+   "starts_on": "c5h@With it on",
+   "about_s": 420.6,
+   "kind": "screen",
+   "assets": [
+    "r-speech"
+   ],
+   "picture": "The four empty results in our file",
+   "on_screen": "\"\" · \"\" · \"\" · \"\"",
+   "motion": "held",
+   "for_s": 4.8
+  },
+  {
+   "shot": "c5i.1",
+   "chapter": "c5",
+   "starts_on": "c5i",
+   "about_s": 425.4,
+   "kind": "document",
+   "assets": [
+    "p-otter"
+   ],
+   "picture": "The feature list under the plans",
+   "on_screen": "\"Speaker identification\" · \"AI Chat within and across meetings\"",
+   "motion": "each line is marked as it is named",
+   "for_s": 7.2
+  },
+  {
+   "shot": "c5i.2",
+   "chapter": "c5",
+   "starts_on": "c5i@Asking questions",
+   "about_s": 432.6,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "The Otter bill is laid down with three empty hooks on it: join, name, ask",
+   "on_screen": "not tested",
+   "motion": "one hook per job",
+   "for_s": 2.6
+  },
+  {
+   "shot": "c5i.3",
+   "chapter": "c5",
+   "starts_on": "c5i@If that is",
+   "about_s": 435.2,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "Our free transcript is held up to the bill and covers only a quarter of it",
+   "on_screen": "text only",
+   "motion": "it is laid on, and slides back",
+   "for_s": 3.8
+  },
+  {
+   "shot": "c6a.1",
+   "chapter": "c6",
+   "starts_on": "c6a",
+   "about_s": 439.0,
+   "kind": "card",
+   "assets": [
+    "v-bass"
+   ],
+   "picture": "Chapter card over the waveform of a sentence we have not heard yet",
+   "on_screen": "6 · THE VOICE",
+   "motion": "the ElevenLabs bill slides onto the bench",
+   "for_s": 3.5
+  },
+  {
+   "shot": "c6a.2",
+   "chapter": "c6",
+   "starts_on": "c6a@Kokoro is",
+   "about_s": 442.5,
+   "kind": "document",
+   "assets": [
+    "p-kokoro"
+   ],
+   "picture": "The model page",
+   "on_screen": "82 million parameters",
+   "motion": "held",
+   "for_s": 3.6
+  },
+  {
+   "shot": "c6a.3",
+   "chapter": "c6",
+   "starts_on": "c6a@The chatbot",
+   "about_s": 446.1,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "A grain of rice beside a loaf of bread, true to the ratio in area",
+   "on_screen": "82 million · 35 billion",
+   "motion": "the camera has to come very close to see the grain",
+   "for_s": 2.7
+  },
+  {
+   "shot": "c6b.1",
+   "chapter": "c6",
+   "starts_on": "c6b",
+   "about_s": 448.8,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "A line of type runs across the bench: a price, a version number, each ticked as it is read",
+   "on_screen": "$16.99 · version 3.10",
+   "motion": "ticks land",
+   "for_s": 5.8
+  },
+  {
+   "shot": "c6b.2",
+   "chapter": "c6",
+   "starts_on": "c6b@bite",
+   "about_s": 454.6,
+   "kind": "result",
+   "assets": [
+    "v-bass"
+   ],
+   "picture": "The sentence, each pair of twin words marked",
+   "on_screen": "\"The bass player caught a bass, then took a bow and put down the bow.\"",
+   "motion": "words light up as they are spoken",
+   "for_s": 5.5
+  },
+  {
+   "shot": "c6c.1",
+   "chapter": "c6",
+   "starts_on": "c6c",
+   "about_s": 460.1,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "An envelope on the bench with the address in plain type",
+   "on_screen": "Dr. Adams · St. John's Dr.",
+   "motion": "the envelope slides in",
+   "for_s": 2.5
+  },
+  {
+   "shot": "c6c.2",
+   "chapter": "c6",
+   "starts_on": "c6c@bite",
+   "about_s": 462.6,
+   "kind": "result",
+   "assets": [
+    "v-address"
+   ],
+   "picture": "The same address; the second \"Dr.\" is ringed when it is read",
+   "on_screen": "it read: \"St. John's Doctor\"",
+   "motion": "the ring lands on the word",
+   "for_s": 4.5
+  },
+  {
+   "shot": "c6d.1",
+   "chapter": "c6",
+   "starts_on": "c6d",
+   "about_s": 467.1,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "A disk on the bench with a label",
+   "on_screen": "480 MB/s",
+   "motion": "the label turns to face us",
+   "for_s": 2.5
+  },
+  {
+   "shot": "c6d.2",
+   "chapter": "c6",
+   "starts_on": "c6d@bite",
+   "about_s": 469.6,
+   "kind": "result",
+   "assets": [
+    "v-speed"
+   ],
+   "picture": "The line of text, with the slash growing larger as it is read out",
+   "on_screen": "it read: \"M B slash S\"",
+   "motion": "the slash pushes the letters apart",
+   "for_s": 5.5
+  },
+  {
+   "shot": "c6e.1",
+   "chapter": "c6",
+   "starts_on": "c6e",
+   "about_s": 475.1,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "A pencil corrects the two lines by hand",
+   "on_screen": "Drive · megabytes per second",
+   "motion": "two strokes, two words",
+   "for_s": 5.7
+  },
+  {
+   "shot": "c6e.2",
+   "chapter": "c6",
+   "starts_on": "c6e@It is a job",
+   "about_s": 480.8,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "The pencil is put down on our side of the bench, next to a pile of lines still to check",
+   "on_screen": "",
+   "motion": "the pencil rolls and stops",
+   "for_s": 3.5
+  },
+  {
+   "shot": "c6f.1",
+   "chapter": "c6",
+   "starts_on": "c6f",
+   "about_s": 484.3,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "The small speaker on the bench; the waveform of this very sentence comes out of it as it is spoken",
+   "on_screen": "",
+   "motion": "live waveform of the narration",
+   "for_s": 5.6
+  },
+  {
+   "shot": "c6g.1",
+   "chapter": "c6",
+   "starts_on": "c6g",
+   "about_s": 489.9,
+   "kind": "screen",
+   "assets": [
+    "session"
+   ],
+   "picture": "The first shot of the film again, with the waveform of its narration underneath",
+   "on_screen": "narration: Kokoro-82M, voice \"am_michael\"",
+   "motion": "the opening plays again, small wave below",
+   "for_s": 5.0
+  },
+  {
+   "shot": "c6h.1",
+   "chapter": "c6",
+   "starts_on": "c6h",
+   "about_s": 494.9,
+   "kind": "document",
+   "assets": [
+    "p-eleven"
+   ],
+   "picture": "The Starter feature list",
+   "on_screen": "\"Instant Voice Cloning\"",
+   "motion": "the line is marked",
+   "for_s": 6.5
+  },
+  {
+   "shot": "c6h.2",
+   "chapter": "c6",
+   "starts_on": "c6h@But for reading",
+   "about_s": 501.4,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "The ElevenLabs bill is turned face down and pushed to the bench edge, not off it",
+   "on_screen": "",
+   "motion": "it stops at the edge",
+   "for_s": 5.0
+  },
+  {
+   "shot": "c7a.1",
+   "chapter": "c7",
+   "starts_on": "c7a",
+   "about_s": 506.4,
+   "kind": "card",
+   "assets": [
+    "inv-answer"
+   ],
+   "picture": "Chapter card over the finished invoice answer",
+   "on_screen": "7 · THE NEW BILL",
+   "motion": "the answer stays readable beside the type",
+   "for_s": 4.0
+  },
+  {
+   "shot": "c7a.2",
+   "chapter": "c7",
+   "starts_on": "c7a@Going only",
+   "about_s": 510.4,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "A line is drawn down the middle of the bench: one side for bills that can go, one for bills that stay",
+   "on_screen": "",
+   "motion": "one stroke",
+   "for_s": 5.4
+  },
+  {
+   "shot": "c7b.1",
+   "chapter": "c7",
+   "starts_on": "c7b",
+   "about_s": 515.8,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "The Canva bill crosses the line, a small bicycle drawn on it",
+   "on_screen": "Canva",
+   "motion": "one push",
+   "for_s": 3.6
+  },
+  {
+   "shot": "c7b.2",
+   "chapter": "c7",
+   "starts_on": "c7b@Transcripts",
+   "about_s": 519.4,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "The Otter bill crosses the line with a small gate drawn on it",
+   "on_screen": "Otter, for the text only",
+   "motion": "one push",
+   "for_s": 2.6
+  },
+  {
+   "shot": "c7b.3",
+   "chapter": "c7",
+   "starts_on": "c7b@A voice",
+   "about_s": 522.0,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "The ElevenLabs bill crosses the line with a slash drawn on it",
+   "on_screen": "ElevenLabs, for reading aloud",
+   "motion": "one push",
+   "for_s": 2.3
+  },
+  {
+   "shot": "c7c.1",
+   "chapter": "c7",
+   "starts_on": "c7c",
+   "about_s": 524.3,
+   "kind": "result",
+   "assets": [
+    "bread",
+    "apples",
+    "piano"
+   ],
+   "picture": "The three pictures side by side with their times",
+   "on_screen": "13:46 · 14:16 · 13:44",
+   "motion": "held",
+   "for_s": 2.9
+  },
+  {
+   "shot": "c7c.2",
+   "chapter": "c7",
+   "starts_on": "c7c@The chatbot",
+   "about_s": 527.2,
+   "kind": "screen",
+   "assets": [
+    "session"
+   ],
+   "picture": "The invoice answer, still writing",
+   "on_screen": "real speed",
+   "motion": "full frame, fourth excerpt",
+   "for_s": 4.4
+  },
+  {
+   "shot": "c7d.1",
+   "chapter": "c7",
+   "starts_on": "c7d",
+   "about_s": 531.6,
+   "kind": "document",
+   "assets": [
+    "p-chatgpt"
+   ],
+   "picture": "The Free column, beside the Plus column",
+   "on_screen": "$0 · \"Limited messages with uploads\"",
+   "motion": "crop on the left column",
+   "for_s": 2.3
+  },
+  {
+   "shot": "c7d.2",
+   "chapter": "c7",
+   "starts_on": "c7d@Four of those",
+   "about_s": 533.9,
+   "kind": "document",
+   "assets": [
+    "p-canva"
+   ],
+   "picture": "The Free column of a second company, then a third",
+   "on_screen": "US$0",
+   "motion": "quick, level cuts between the real pages",
+   "for_s": 5.8
+  },
+  {
+   "shot": "c7d.3",
+   "chapter": "c7",
+   "starts_on": "c7d@So price",
+   "about_s": 539.7,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "The four free plans appear as blank slips at the end of the blue cable",
+   "on_screen": "ChatGPT · Otter · ElevenLabs · Canva: $0 plans",
+   "motion": "four slips along the cable",
+   "for_s": 3.1
+  },
+  {
+   "shot": "c7e.1",
+   "chapter": "c7",
+   "starts_on": "c7e",
+   "about_s": 542.8,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "The unplugged blue cable from the first shot, very close now; the invoice slides to the edge of the socket and stops",
+   "on_screen": "",
+   "motion": "the paper stops at the empty socket",
+   "for_s": 2.1
+  },
+  {
+   "shot": "c7e.2",
+   "chapter": "c7",
+   "starts_on": "c7e@We removed",
+   "about_s": 544.9,
+   "kind": "screen",
+   "assets": [
+    "nonet"
+   ],
+   "picture": "The terminal text",
+   "on_screen": "\"Could not resolve host: example.com\"",
+   "motion": "the line is marked",
+   "for_s": 3.6
+  },
+  {
+   "shot": "c7e.3",
+   "chapter": "c7",
+   "starts_on": "c7e@The invoice never",
+   "about_s": 548.5,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "Seen from the socket's side: the paper is on one side, the whole blue network on the other, with a gap of bare bench between",
+   "on_screen": "",
+   "motion": "nothing crosses",
+   "for_s": 4.5
+  },
+  {
+   "shot": "c7f.1",
+   "chapter": "c7",
+   "starts_on": "c7f",
+   "about_s": 553.0,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "A locked folder and a postcard lie side by side; the orange coil is put on the folder and stays",
+   "on_screen": "",
+   "motion": "one stays",
+   "for_s": 4.9
+  },
+  {
+   "shot": "c7f.2",
+   "chapter": "c7",
+   "starts_on": "c7f@If they are not",
+   "about_s": 557.9,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "The orange coil is put on the postcard and slides off onto the floor",
+   "on_screen": "",
+   "motion": "one slide",
+   "for_s": 3.8
+  },
+  {
+   "shot": "c7g.1",
+   "chapter": "c7",
+   "starts_on": "c7g",
+   "about_s": 561.7,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "The empty pool again, evening light, the unplugged cable lying beside it",
+   "on_screen": "What broke in the small pool?",
+   "motion": "the camera comes back to where it stopped in the opening",
+   "for_s": 5.5
+  },
+  {
+   "shot": "c7g.2",
+   "chapter": "c7",
+   "starts_on": "c7g@It says",
+   "about_s": 567.2,
+   "kind": "screen",
+   "assets": [
+    "pool-answer"
+   ],
+   "picture": "The finished answer",
+   "on_screen": "\"The passage doesn't say.\"",
+   "motion": "held, full frame",
+   "for_s": 4.0
+  },
+  {
+   "shot": "c7h.1",
+   "chapter": "c7",
+   "starts_on": "c7h",
+   "about_s": 571.2,
+   "kind": "diagram",
+   "assets": [],
+   "picture": "From above: the small computer, the unplugged blue cable, a bench with two bills left on it, and an empty pool. The computer's light stays on",
+   "on_screen": "",
+   "motion": "the camera rises to the opening position and stops",
+   "for_s": 6.6
+  }
+ ]
+}

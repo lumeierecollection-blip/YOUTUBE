@@ -1,0 +1,173 @@
+{
+ "hardware": {
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "threads": 4,
+  "memory_gib": 15.6,
+  "graphics": "none listed",
+  "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "run": "51042814395",
+  "utc": "2026-12-22T11:31:08Z"
+ },
+ "rows": [
+  {
+   "picture": "astronaut",
+   "title": "Eileen Collins, NASA portrait (scikit-image sample)",
+   "licence": "Public domain",
+   "model": "birefnet-general",
+   "seconds": 19.3,
+   "size": [
+    512,
+    512
+   ],
+   "kept_share": 0.535
+  },
+  {
+   "picture": "cat",
+   "title": "Chelsea the cat, Stefan van der Walt (scikit-image sample)",
+   "licence": "CC0",
+   "model": "birefnet-general",
+   "seconds": 18.6,
+   "size": [
+    451,
+    300
+   ],
+   "kept_share": 0.799
+  },
+  {
+   "picture": "curls",
+   "title": "File:Adele Romany - Portrait of a Young Woman, 1804 (Marmottan Monet inv 1042).jpg",
+   "licence": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Adele_Romany_-_Portrait_of_a_Young_Woman,_1804_(Marmottan_Monet_inv_1042).jpg",
+   "author": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Ad%C3%A8le_Romany\" class=\"extiw\" title=\"w:en:Adèle Romany\"><span title=\"French painter (1769–1846)\">Adèle Romany</span></a></bdi>",
+   "model": "birefnet-general",
+   "seconds": 17.8,
+   "size": [
+    1280,
+    1554
+   ],
+   "kept_share": 0.238
+  },
+  {
+   "picture": "glass",
+   "title": "File:Empty tomato soup dish and wine glass.jpg",
+   "licence": "CC0",
+   "page": "https://commons.wikimedia.org/wiki/File:Empty_tomato_soup_dish_and_wine_glass.jpg",
+   "author": "<a href=\"//commons.wikimedia.org/wiki/User:Kotivalo\" title=\"User:Kotivalo\">Kotivalo</a>",
+   "model": "birefnet-general",
+   "seconds": 17.7,
+   "size": [
+    1280,
+    1431
+   ],
+   "kept_share": 0.342
+  },
+  {
+   "picture": "bicycle",
+   "title": "File:Rusty bicycle leaning against the wall of the Statarlängan house, Skansen, Stockholm, Sweden julesvernex2.jpg",
+   "licence": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Rusty_bicycle_leaning_against_the_wall_of_the_Statarl%C3%A4ngan_house,_Skansen,_Stockholm,_Sweden_julesvernex2.jpg",
+   "author": "<a href=\"//commons.wikimedia.org/wiki/User:Julesvernex2\" title=\"User:Julesvernex2\">Jules Verne Times Two</a>",
+   "model": "birefnet-general",
+   "seconds": 18.5,
+   "size": [
+    1280,
+    1867
+   ],
+   "kept_share": 0.14
+  },
+  {
+   "picture": "chair",
+   "title": "File:Wicker chair, garden furniture Fortepan 74786.jpg",
+   "licence": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Wicker_chair,_garden_furniture_Fortepan_74786.jpg",
+   "author": "FOTO:Fortepan — <b>ID 74786</b>: <span typeof=\"mw:File\"><a href=\"https://fortepan.hu/\" rel=\"nofollow\"><img alt=\"Home page\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Nuvola_filesyst",
+   "model": "birefnet-general",
+   "seconds": 17.8,
+   "size": [
+    1280,
+    827
+   ],
+   "kept_share": 0.109
+  },
+  {
+   "picture": "astronaut",
+   "title": "Eileen Collins, NASA portrait (scikit-image sample)",
+   "licence": "Public domain",
+   "model": "u2net",
+   "seconds": 0.5,
+   "size": [
+    512,
+    512
+   ],
+   "kept_share": 0.544
+  },
+  {
+   "picture": "cat",
+   "title": "Chelsea the cat, Stefan van der Walt (scikit-image sample)",
+   "licence": "CC0",
+   "model": "u2net",
+   "seconds": 0.5,
+   "size": [
+    451,
+    300
+   ],
+   "kept_share": 0.61
+  },
+  {
+   "picture": "curls",
+   "title": "File:Adele Romany - Portrait of a Young Woman, 1804 (Marmottan Monet inv 1042).jpg",
+   "licence": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Adele_Romany_-_Portrait_of_a_Young_Woman,_1804_(Marmottan_Monet_inv_1042).jpg",
+   "author": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Ad%C3%A8le_Romany\" class=\"extiw\" title=\"w:en:Adèle Romany\"><span title=\"French painter (1769–1846)\">Adèle Romany</span></a></bdi>",
+   "model": "u2net",
+   "seconds": 0.5,
+   "size": [
+    1280,
+    1554
+   ],
+   "kept_share": 0.199
+  },
+  {
+   "picture": "glass",
+   "title": "File:Empty tomato soup dish and wine glass.jpg",
+   "licence": "CC0",
+   "page": "https://commons.wikimedia.org/wiki/File:Empty_tomato_soup_dish_and_wine_glass.jpg",
+   "author": "<a href=\"//commons.wikimedia.org/wiki/User:Kotivalo\" title=\"User:Kotivalo\">Kotivalo</a>",
+   "model": "u2net",
+   "seconds": 0.5,
+   "size": [
+    1280,
+    1431
+   ],
+   "kept_share": 0.231
+  },
+  {
+   "picture": "bicycle",
+   "title": "File:Rusty bicycle leaning against the wall of the Statarlängan house, Skansen, Stockholm, Sweden julesvernex2.jpg",
+   "licence": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Rusty_bicycle_leaning_against_the_wall_of_the_Statarl%C3%A4ngan_house,_Skansen,_Stockholm,_Sweden_julesvernex2.jpg",
+   "author": "<a href=\"//commons.wikimedia.org/wiki/User:Julesvernex2\" title=\"User:Julesvernex2\">Jules Verne Times Two</a>",
+   "model": "u2net",
+   "seconds": 0.5,
+   "size": [
+    1280,
+    1867
+   ],
+   "kept_share": 0.105
+  },
+  {
+   "picture": "chair",
+   "title": "File:Wicker chair, garden furniture Fortepan 74786.jpg",
+   "licence": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Wicker_chair,_garden_furniture_Fortepan_74786.jpg",
+   "author": "FOTO:Fortepan — <b>ID 74786</b>: <span typeof=\"mw:File\"><a href=\"https://fortepan.hu/\" rel=\"nofollow\"><img alt=\"Home page\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Nuvola_filesyst",
+   "model": "u2net",
+   "seconds": 0.4,
+   "size": [
+    1280,
+    827
+   ],
+   "kept_share": 0.007
+  }
+ ]
+}

@@ -1,0 +1,1298 @@
+{
+ "_note": "Written by platform/four-channels/film.py from film.txt; edit that file. Each sentence is spoken in chunks [text, speed, pause after in seconds]. Tags: fact = documented record; quote = a named person's or document's own words; reported = news reporting, attributed in the sentence; allegation = an accusation, attributed, not presented as established; disputed = sources or historians disagree, and the sentence says so; test = measured in our own test; analysis = this channel's own reading, worded as such; scene = describes what is on screen or links two parts.",
+ "title": "We Tried to Replace $62 a Month of AI With Free Tools",
+ "voice": "am_michael",
+ "lang": "en-us",
+ "lead_in": 0.6,
+ "default_speed": 1.0,
+ "lexicon": {
+  "Otter": "ˈɑːɾɚ",
+  "Qwen": "kwˈɛn"
+ },
+ "chapters": [
+  {
+   "id": "open",
+   "title": null,
+   "sentences": [
+    {
+     "id": "o1",
+     "tag": "test",
+     "src": [
+      "S10"
+     ],
+     "chunks": [
+      [
+       "This computer has no internet connection.",
+       1.0,
+       0.22
+      ],
+      [
+       "No account.",
+       1.0,
+       0.22
+      ],
+      [
+       "No graphics card.",
+       1.0,
+       0.5
+      ],
+      [
+       "And somebody has just asked it to read an invoice.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "o2",
+     "tag": "test",
+     "src": [
+      "S10"
+     ],
+     "chunks": [
+      [
+       "It found the amount.",
+       1.0,
+       0.22
+      ],
+      [
+       "It found the date.",
+       1.0,
+       0.5
+      ],
+      [
+       "And it found the trap: an old balance printed at the bottom, that must not be paid twice.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "o3",
+     "tag": "test",
+     "src": [
+      "S10"
+     ],
+     "chunks": [
+      [
+       "Then we asked it something simpler, about a swimming pool.",
+       1.0,
+       0.5
+      ],
+      [
+       "What broke in the small pool?",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "o4",
+     "tag": "test",
+     "src": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05"
+     ],
+     "chunks": [
+      [
+       "We put that question to five AI models.",
+       1.0,
+       0.5
+      ],
+      [
+       "Two of them made up an answer.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "o5",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "This is a test of one idea: that you can stop paying for AI, and run free tools at home instead.",
+       1.0,
+       0.5
+      ],
+      [
+       "Part of it is true.",
+       1.0,
+       0.5
+      ],
+      [
+       "And part of it says thank you to an empty room.",
+       1.0,
+       0.38
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "title": "The Bill",
+   "number": "1",
+   "sentences": [
+    {
+     "id": "c1a",
+     "tag": "fact",
+     "src": [
+      "S11"
+     ],
+     "chunks": [
+      [
+       "Here is an ordinary stack, at the prices on the companies' own pages on the twenty-second of December.",
+       1.0,
+       0.22
+      ],
+      [
+       "ChatGPT Plus. Twenty dollars a month.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c1b",
+     "tag": "fact",
+     "src": [
+      "S12",
+      "S13"
+     ],
+     "chunks": [
+      [
+       "Otter, which turns meetings into text. Eight dollars thirty-three, if you pay by the year.",
+       1.0,
+       0.22
+      ],
+      [
+       "ElevenLabs, for a voice. Six.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c1c",
+     "tag": "fact",
+     "src": [
+      "S14",
+      "S15"
+     ],
+     "chunks": [
+      [
+       "Canva Pro, which can cut out a background. Eighteen.",
+       1.0,
+       0.22
+      ],
+      [
+       "Midjourney, for pictures. Ten.",
+       1.0,
+       0.5
+      ],
+      [
+       "Sixty-two dollars a month. About seven hundred and fifty a year.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c1d",
+     "tag": "reported",
+     "src": [
+      "S16",
+      "S17"
+     ],
+     "chunks": [
+      [
+       "That is close to what people say they spend. In a survey of two thousand American users in twenty twenty-five, the average was four tools, and about sixty-six dollars a month.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c1e",
+     "tag": "test",
+     "src": [
+      "S01"
+     ],
+     "chunks": [
+      [
+       "For every one of them, we took a free tool that anybody can download.",
+       1.0,
+       0.22
+      ],
+      [
+       "And we gave those tools a bad computer on purpose.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c1f",
+     "tag": "test",
+     "src": [
+      "S01"
+     ],
+     "chunks": [
+      [
+       "Four processor threads. Sixteen gigabytes of memory. No graphics card.",
+       1.0,
+       0.22
+      ],
+      [
+       "It is a rented machine in a data centre, so your own computer may be faster, or slower. Nothing about it is special.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c1g",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "Two rules.",
+       1.0,
+       0.22
+      ],
+      [
+       "We did not test the paid products, so nobody here will tell you that a free tool beats one.",
+       1.0,
+       0.5
+      ],
+      [
+       "And each result comes from one run, by us. The files are public.",
+       1.0,
+       0.38
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "Twenty-Six Questions",
+   "number": "2",
+   "sentences": [
+    {
+     "id": "c2a",
+     "tag": "test",
+     "src": [
+      "S23"
+     ],
+     "chunks": [
+      [
+       "First, the chatbot.",
+       1.0,
+       0.22
+      ],
+      [
+       "Twenty-six questions, each with an answer that a program can check. Reading a document. Working out a sum. Following an exact order. Writing a small piece of code.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c2b",
+     "tag": "test",
+     "src": [
+      "S02"
+     ],
+     "chunks": [
+      [
+       "Google's small model, Gemma, is one file of five gigabytes.",
+       1.0,
+       0.22
+      ],
+      [
+       "It got twenty-three.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c2c",
+     "tag": "test",
+     "src": [
+      "S01"
+     ],
+     "chunks": [
+      [
+       "Then, the strange one.",
+       1.0,
+       0.5
+      ],
+      [
+       "Qwen four is a file of twenty-one gigabytes. And this machine has sixteen gigabytes of memory.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c2d",
+     "tag": "reported",
+     "src": [
+      "S25",
+      "S18"
+     ],
+     "chunks": [
+      [
+       "It should not fit.",
+       1.0,
+       0.22
+      ],
+      [
+       "One guide from August says a computer like this should stay with models of about eight to twelve billion parameters.",
+       1.0,
+       0.22
+      ],
+      [
+       "This one has thirty-five.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c2e",
+     "tag": "reported",
+     "src": [
+      "S18"
+     ],
+     "chunks": [
+      [
+       "The download page explains the trick.",
+       1.0,
+       0.22
+      ],
+      [
+       "Part of the model is a huge lookup table, and it can wait on the disk until it is needed.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c2f",
+     "tag": "test",
+     "src": [
+      "S01"
+     ],
+     "chunks": [
+      [
+       "It ran.",
+       1.0,
+       0.5
+      ],
+      [
+       "And it got twenty-six out of twenty-six.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c2g",
+     "tag": "test",
+     "src": [
+      "S04",
+      "S22"
+     ],
+     "chunks": [
+      [
+       "We sent the same questions over the internet to a much larger open model from OpenAI. More than a hundred billion parameters, on somebody else's computer.",
+       1.0,
+       0.22
+      ],
+      [
+       "It got twenty-five.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c2h",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "Careful with that. One question is one question.",
+       1.0,
+       0.22
+      ],
+      [
+       "It means they are in the same class on these jobs. It does not tell you which one is best.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c2i",
+     "tag": "test",
+     "src": [
+      "S01",
+      "S04"
+     ],
+     "chunks": [
+      [
+       "What it does tell you is this.",
+       1.0,
+       0.5
+      ],
+      [
+       "The one online finished all twenty-six in a minute and a half.",
+       1.0,
+       0.22
+      ],
+      [
+       "Ours took twenty-four minutes.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c2j",
+     "tag": "test",
+     "src": [
+      "S10"
+     ],
+     "chunks": [
+      [
+       "You remember the invoice. This is that answer at its real speed.",
+       1.0,
+       0.22
+      ],
+      [
+       "It read for nineteen seconds. Then it wrote for almost two minutes.",
+       1.0,
+       0.5
+      ],
+      [
+       "That is what free costs. You pay for it in waiting.",
+       1.0,
+       0.38
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": "What Broke in the Small Pool?",
+   "number": "3",
+   "sentences": [
+    {
+     "id": "c3a",
+     "tag": "test",
+     "src": [
+      "S23"
+     ],
+     "chunks": [
+      [
+       "Now, the pool.",
+       1.0,
+       0.22
+      ],
+      [
+       "This is everything the notice says about it. The small pool is closed for repairs until the ninth of February.",
+       1.0,
+       0.5
+      ],
+      [
+       "It never says why.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c3b",
+     "tag": "test",
+     "src": [
+      "S03"
+     ],
+     "chunks": [
+      [
+       "A smaller model from OpenAI, running on our machine, thought about it for six minutes.",
+       1.0,
+       0.22
+      ],
+      [
+       "Then it answered.",
+       1.0,
+       0.22
+      ],
+      [
+       "The small pool's filter broke.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c3c",
+     "tag": "test",
+     "src": [
+      "S04"
+     ],
+     "chunks": [
+      [
+       "The big one, online, needed less than a second.",
+       1.0,
+       0.5
+      ],
+      [
+       "The small pool's pump broke.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c3d",
+     "tag": "test",
+     "src": [
+      "S23",
+      "S03",
+      "S04"
+     ],
+     "chunks": [
+      [
+       "Filter. Pump.",
+       1.0,
+       0.5
+      ],
+      [
+       "There is no filter in that notice, and there is no pump. Both were invented, and both were written down like facts.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c3e",
+     "tag": "test",
+     "src": [
+      "S01",
+      "S02",
+      "S05"
+     ],
+     "chunks": [
+      [
+       "The other three said that the text does not say.",
+       1.0,
+       0.22
+      ],
+      [
+       "And two of those three were running on a computer with no graphics card.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c3f",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "So a bigger model did not save you here. And being online did not save you either.",
+       1.0,
+       0.22
+      ],
+      [
+       "The only thing that saves you is checking whether the answer is in the text at all.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c3g",
+     "tag": "test",
+     "src": [
+      "S03"
+     ],
+     "chunks": [
+      [
+       "And we have a confession.",
+       1.0,
+       0.5
+      ],
+      [
+       "Our own marking program made a mistake too. It failed a correct answer about ticket prices, because it picked up the wrong number in the sentence.",
+       1.0,
+       0.22
+      ],
+      [
+       "We found it by reading the failures by hand.",
+       1.0,
+       0.22
+      ],
+      [
+       "Twenty-two became twenty-three.",
+       1.0,
+       0.38
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "title": "Fourteen Minutes",
+   "number": "4",
+   "sentences": [
+    {
+     "id": "c4a",
+     "tag": "test",
+     "src": [
+      "S09",
+      "S24"
+     ],
+     "chunks": [
+      [
+       "Pictures.",
+       1.0,
+       0.22
+      ],
+      [
+       "We asked a free image model for a bakery window at dawn, with a hand painted sign that says fresh bread.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c4b",
+     "tag": "test",
+     "src": [
+      "S09"
+     ],
+     "chunks": [
+      [
+       "With no graphics card, it took thirteen minutes and forty-six seconds.",
+       1.0,
+       0.5
+      ],
+      [
+       "And the sign is spelled correctly.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c4c",
+     "tag": "test",
+     "src": [
+      "S09"
+     ],
+     "chunks": [
+      [
+       "Exactly five red apples. Fourteen minutes.",
+       1.0,
+       0.22
+      ],
+      [
+       "Count them.",
+       1.0,
+       1.0
+      ],
+      [
+       "Five.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c4d",
+     "tag": "test",
+     "src": [
+      "S09"
+     ],
+     "chunks": [
+      [
+       "Two hands on a piano. The hands are fine.",
+       1.0,
+       0.22
+      ],
+      [
+       "The sheet music is nonsense.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c4e",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "One picture, while you make lunch, is fine.",
+       1.0,
+       0.22
+      ],
+      [
+       "But most people do not keep the first one. Twenty tries would take more than four and a half hours.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c4f",
+     "tag": "test",
+     "src": [
+      "S08",
+      "S21"
+     ],
+     "chunks": [
+      [
+       "Cutting out a background is a different story. This free tool needs about eighteen seconds.",
+       1.0,
+       0.5
+      ],
+      [
+       "It kept the whole shawl. It kept the wine glass. It kept the bicycle, with its spokes.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c4g",
+     "tag": "test",
+     "src": [
+      "S08"
+     ],
+     "chunks": [
+      [
+       "It also kept the window behind the bicycle.",
+       1.0,
+       0.22
+      ],
+      [
+       "And in this old photograph, it saved the people, and threw away the empty chairs.",
+       1.0,
+       0.5
+      ],
+      [
+       "So look at the edges before you use it.",
+       1.0,
+       0.38
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "title": "Thank You",
+   "number": "5",
+   "sentences": [
+    {
+     "id": "c5a",
+     "tag": "test",
+     "src": [
+      "S06",
+      "S19"
+     ],
+     "chunks": [
+      [
+       "Next, turning speech into text.",
+       1.0,
+       0.22
+      ],
+      [
+       "Whisper is free, and it comes in sizes. We played it sixteen minutes of audiobooks, where every word is already known.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c5b",
+     "tag": "test",
+     "src": [
+      "S06"
+     ],
+     "chunks": [
+      [
+       "The biggest one got one word in sixty-four wrong.",
+       1.0,
+       0.22
+      ],
+      [
+       "But on this machine, an hour of talk would take an hour and twenty minutes to write down.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c5c",
+     "tag": "test",
+     "src": [
+      "S06"
+     ],
+     "chunks": [
+      [
+       "The small one gets one word in thirty-six wrong, and does that hour in twenty-three minutes.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c5d",
+     "tag": "test",
+     "src": [
+      "S06"
+     ],
+     "chunks": [
+      [
+       "Then we put a crowd behind the voice.",
+       1.0,
+       0.22
+      ],
+      [
+       "Now the small one gets one word in seven wrong. The big one, one in twelve.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c5e",
+     "tag": "test",
+     "src": [
+      "S06"
+     ],
+     "chunks": [
+      [
+       "And then we played it nothing.",
+       1.0,
+       0.22
+      ],
+      [
+       "Sixty seconds of digital silence.",
+       1.0,
+       0.5
+      ],
+      [
+       "The biggest model wrote:",
+       1.0,
+       0.22
+      ],
+      [
+       "Thank you.",
+       1.0,
+       0.4
+      ],
+      [
+       "Thank you.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c5f",
+     "tag": "test",
+     "src": [
+      "S06"
+     ],
+     "chunks": [
+      [
+       "We tried the hum of a room. Thank you.",
+       1.0,
+       0.22
+      ],
+      [
+       "We tried white noise. Thank you.",
+       1.0,
+       0.5
+      ],
+      [
+       "There was nobody there.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c5g",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "Now think about where text like that goes. Into the notes of a meeting. Under somebody's name.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c5h",
+     "tag": "test",
+     "src": [
+      "S06"
+     ],
+     "chunks": [
+      [
+       "The fix is one switch: a filter that listens for a human voice first.",
+       1.0,
+       0.22
+      ],
+      [
+       "With it on, every size wrote nothing at all.",
+       1.0,
+       0.5
+      ],
+      [
+       "Which is correct.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c5i",
+     "tag": "fact",
+     "src": [
+      "S12"
+     ],
+     "chunks": [
+      [
+       "What we did not test is the rest of what Otter sells. Joining the call for you. Naming each speaker. Asking questions about the meeting.",
+       1.0,
+       0.22
+      ],
+      [
+       "If that is what you pay for, this does not replace it.",
+       1.0,
+       0.38
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "title": "The Voice",
+   "number": "6",
+   "sentences": [
+    {
+     "id": "c6a",
+     "tag": "fact",
+     "src": [
+      "S20",
+      "S18"
+     ],
+     "chunks": [
+      [
+       "Then, the voice.",
+       1.0,
+       0.22
+      ],
+      [
+       "Kokoro is a free model with eighty-two million parameters. The chatbot you met has thirty-five billion.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c6b",
+     "tag": "test",
+     "src": [
+      "S07"
+     ],
+     "chunks": [
+      [
+       "It had no trouble with prices, or with version numbers.",
+       1.0,
+       0.22
+      ],
+      [
+       "It even got through this.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c6c",
+     "tag": "test",
+     "src": [
+      "S07"
+     ],
+     "chunks": [
+      [
+       "Then we gave it an address.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c6d",
+     "tag": "test",
+     "src": [
+      "S07"
+     ],
+     "chunks": [
+      [
+       "And the speed of a disk.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c6e",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "You can repair both, by writing the words the way you want them said. It is a job, though, and now it is your job.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c6f",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "So how good does it sound?",
+       1.0,
+       0.22
+      ],
+      [
+       "You can judge that better than we can.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c6g",
+     "tag": "test",
+     "src": [
+      "S20"
+     ],
+     "chunks": [
+      [
+       "You have been listening to it since the first second of this video.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c6h",
+     "tag": "fact",
+     "src": [
+      "S13"
+     ],
+     "chunks": [
+      [
+       "ElevenLabs sells more than that. A copy of your own voice, for one. We did not test it.",
+       1.0,
+       0.22
+      ],
+      [
+       "But for reading a script aloud, you now know what free sounds like.",
+       1.0,
+       0.38
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "title": "The New Bill",
+   "number": "7",
+   "sentences": [
+    {
+     "id": "c7a",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "So, would we cancel?",
+       1.0,
+       0.22
+      ],
+      [
+       "Going only by what we measured, and only for one person who can wait.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c7b",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "Cutting out backgrounds: yes, if you check the edges.",
+       1.0,
+       0.22
+      ],
+      [
+       "Transcripts: yes, with the switch on.",
+       1.0,
+       0.22
+      ],
+      [
+       "A voice for scripts: you heard it.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c7c",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "Pictures: not on a machine like this.",
+       1.0,
+       0.22
+      ],
+      [
+       "The chatbot can do the work. It just cannot do it quickly.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c7d",
+     "tag": "fact",
+     "src": [
+      "S11",
+      "S12",
+      "S13",
+      "S14"
+     ],
+     "chunks": [
+      [
+       "And be honest about the money.",
+       1.0,
+       0.22
+      ],
+      [
+       "Four of those five companies also have a plan that costs nothing, with limits. So price is not the best reason to do this.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c7e",
+     "tag": "test",
+     "src": [
+      "S10"
+     ],
+     "chunks": [
+      [
+       "The best reason is this cable.",
+       1.0,
+       0.22
+      ],
+      [
+       "We removed the network before we asked the question. The invoice never left the machine, because there was no way out.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c7f",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "If your documents are private, that may be worth a two minute wait.",
+       1.0,
+       0.22
+      ],
+      [
+       "If they are not, you will probably get bored first.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c7g",
+     "tag": "test",
+     "src": [
+      "S10"
+     ],
+     "chunks": [
+      [
+       "And the small pool?",
+       1.0,
+       0.22
+      ],
+      [
+       "We asked the machine with no internet, on camera.",
+       1.0,
+       0.5
+      ],
+      [
+       "It says the passage does not say. No cause is given.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c7h",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "That is the right answer.",
+       1.0,
+       0.22
+      ],
+      [
+       "And it is worth more than a fast one, whatever you pay.",
+       1.0,
+       0.38
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

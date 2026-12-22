@@ -1,0 +1,290 @@
+%% AI Tested, first long film. Format: see platform/four-channels/film.py
+%% Every number comes from data/four-channels/ai-tested/results/ or from a published price page.
+%% Video generation is left out on purpose: the first run failed and the second had not finished when this was written.
+%% If data/four-channels/ai-tested/results/video/ exists, add one sentence with its real time after c4e; do not guess it.
+%% The narration MUST be made with Kokoro, voice am_michael: sentence c6g tells the viewer so. If the voice changes, c6f and c6g must go.
+% title We Tried to Replace $62 a Month of AI With Free Tools
+% voice am_michael
+% lang en-us
+% speed 1.0
+% wpm 170
+% longest_shot 8
+% look One white workbench seen from above in daylight, drawn in black line, always the same bench: a small plain computer in the middle and a blue network cable that has been pulled out and lies beside it. Two signal colours with one meaning each: BLUE is anything that travels over the internet, ORANGE is time spent waiting. Five monthly bills lie along the edge and move onto or off the bench as each job is tested. Real recordings, real outputs and real price pages run full frame, never inside a drawn window. No glow, no robot, no circuit-board background, no grid of cards.
+% say Otter ˈɑːɾɚ
+% say Qwen kwˈɛn
+
+# open | | | 0
+= o1 | test | S10
+This computer has no internet connection. / No account. / No graphics card. // And somebody has just asked it to read an invoice.
+> diagram | | The white bench from above. A hand's shadow has just left; the blue cable lies unplugged beside the small computer, its little light going out | | the camera is already dropping toward the computer
+> @And somebody > screen | session | The invoice is pasted in and sent; the first words of the answer appear | our recording, 22 December 2026 | full frame, real speed
+= o2 | test | S10
+It found the amount. / It found the date. // And it found the trap: an old balance printed at the bottom, that must not be paid twice.
+> screen | inv-answer | The answer: pay £309.96 by 13 April | £309.96 · 13 April | a black line is drawn under the amount, then the date
+> @And it found > document | inv-typed | The last two lines of the invoice text | "Please do not pay it again." | the lines above fade to grey
+= o3 | test | S10
+Then we asked it something simpler, about a swimming pool. // What broke in the small pool?
+> screen | session | The pool question is typed and sent | | full frame, real speed, second excerpt
+> @What broke > diagram | | A drained small pool seen from above, drawn on the bench in black line; its floor is empty | What broke in the small pool? | the camera stops above the empty floor
+= o4 | test | S01 S02 S03 S04 S05
+We put that question to five AI models. // Two of them made up an answer.
+> diagram | | Five identical sheets of paper slide in round the pool, one per model; two of them grow a drawing of a machine part, three stay blank | | sheets land one by one
+= o5 | analysis
+This is a test of one idea: that you can stop paying for AI, and run free tools at home instead. // Part of it is true. // And part of it says thank you to an empty room.
+> diagram | | The bench pulls back; the five bills lie along its edge in a row | $62.33 a month | slow pull back
+> @and run free > diagram | | The bills slide away from the computer until the bench round it is empty | | five short pushes
+> @Part of it is true > result | c-shawl | A painted figure stands clear of its background, cut out by a free tool | | the background is wiped away once
+> @And part > result | r-speech | The words written for a recording of silence | "Thank you. Thank you." | black type appears on an empty white frame
+
+# c1 | 1 | The Bill | 2.4
+= c1a | fact | S11
+Here is an ordinary stack, at the prices on the companies' own pages on the twenty-second of December. / ChatGPT Plus. Twenty dollars a month.
+> card | inv-typed | Chapter card over the real invoice text, very close | 1 · THE BILL | the type sits on the bench edge under it
+> @at the prices > diagram | | The five bills slide forward to the front edge of the bench, face up | 22 December 2026 | the first one is picked up
+> @ChatGPT > document | p-chatgpt | The Plus column | $20 / month | crop closes on the price
+= c1b | fact | S12 S13
+Otter, which turns meetings into text. Eight dollars thirty-three, if you pay by the year. / ElevenLabs, for a voice. Six.
+> document | p-otter | The Pro column | $8.33, billed yearly | crop closes on the price
+> @ElevenLabs > document | p-eleven | The Starter column | $6 a month after the first | crop closes on the price
+= c1c | fact | S14 S15
+Canva Pro, which can cut out a background. Eighteen. / Midjourney, for pictures. Ten. // Sixty-two dollars a month. About seven hundred and fifty a year.
+> document | p-canva | The Pro column | US$18 / month | crop closes on the price
+> @Midjourney > document | p-mid | The Basic column of the table | $10 | crop closes on the price
+> @Sixty-two > diagram | | The five bills are stacked on one pin in the bench, a total written on the top one | $62.33 a month · $748 a year | each bill drops onto the pin
+= c1d | reported | S16 S17
+That is close to what people say they spend. In a survey of two thousand American users in twenty twenty-five, the average was four tools, and about sixty-six dollars a month.
+> chart | | Two piles of dollar coins side by side on the bench: ours and the survey's, one coin for one dollar | ours $62 · survey average $66 (Bango, October 2025) | the coins fall into both piles together
+> @the average was > diagram | | Four tool bills beside our five, the same paper, the same size | survey: 4 tools on average | they are laid edge to edge
+= c1e | test | S01
+For every one of them, we took a free tool that anybody can download. / And we gave those tools a bad computer on purpose.
+> document | p-whisper | A free tool's project page | faster-whisper · free | held
+> @And we gave > diagram | | The lid comes off the computer: four small processor blocks, one memory strip, and an empty slot where a graphics card would sit | | the lid slides away
+= c1f | test | S01
+Four processor threads. Sixteen gigabytes of memory. No graphics card. / It is a rented machine in a data centre, so your own computer may be faster, or slower. Nothing about it is special.
+> diagram | | Close over the open computer; each part is named as it is spoken, and the empty slot stays empty | 4 threads · 16 GB · no graphics card | the camera moves from part to part
+> @It is a rented > document | r-qwen | The hardware lines at the top of our result file | the machine is written into every result file | the light finds the lines
+= c1g | analysis
+Two rules. / We did not test the paid products, so nobody here will tell you that a free tool beats one. // And each result comes from one run, by us. The files are public.
+> diagram | | The pinned bills are turned face down, unopened | not tested: the paid versions | they turn together
+> @so nobody > diagram | | A judge's scale stands on the bench with one pan empty: nothing of the paid side was weighed | nothing weighed here | the pan stays level and empty
+> @And each result > screen | r-gemma | The public results folder, scrolling | every answer, every time, every failure | real scroll
+
+# c2 | 2 | Twenty-Six Questions | 2.4
+= c2a | test | S23
+First, the chatbot. / Twenty-six questions, each with an answer that a program can check. Reading a document. Working out a sum. Following an exact order. Writing a small piece of code.
+> card | r-qwen | Chapter card over the real list of questions and answers | 2 · TWENTY-SIX QUESTIONS | the ChatGPT bill slides onto the bench
+> @Twenty-six questions > diagram | | The slips are dealt into five short rows by kind | reading 6 · missing facts 4 · maths 6 · exact orders 6 · code 4 | dealt fast, one row per phrase
+> @Following > screen | r-gemma | One real question with its answer and its mark | the exact-orders group | held
+= c2b | test | S02
+Google's small model, Gemma, is one file of five gigabytes. / It got twenty-three.
+> document | p-gemma | The model page | gemma-4-E4B · 4.98 GB | held
+> @It got > diagram | | Twenty-three slips turn face up black, three stay grey | 23 of 26 | they flip in a wave
+= c2c | test | S01
+Then, the strange one. // Qwen four is a file of twenty-one gigabytes. And this machine has sixteen gigabytes of memory.
+> document | p-qwen | The model page, name and size | Qwen4-35B-A3B · 21.27 GB | held
+> @And this machine > diagram | | A long black bar is lowered over the memory strip and sticks out at one end by a third | 21 GB into 16 GB | the bar stops, too long
+= c2d | reported | S25 S18
+It should not fit. / One guide from August says a computer like this should stay with models of about eight to twelve billion parameters. / This one has thirty-five.
+> diagram | | Three bars laid beside the memory strip: eight, twelve, thirty-five; only the first two are shorter than it | guide, August 2026 | bars laid down one at a time
+> @eight to twelve > diagram | | The camera drops to the end of the strip: both short bars stop before its edge | 8–12 billion parameters | short drop
+> @This one has > diagram | | The third bar is laid down and runs off the end of the bench | this model: 35 billion | the camera has to slide to find its end
+= c2e | reported | S18
+The download page explains the trick. / Part of the model is a huge lookup table, and it can wait on the disk until it is needed.
+> document | p-qwen | The sentence about offloading to the disk | "offloads to SSD, reducing RAM/VRAM use" | marker stroke behind the words
+> @Part of > diagram | | The part of the long bar that sticks out folds down into the disk; the rest slides into the memory strip and fits | | one fold, one slide
+= c2f | test | S01
+It ran. // And it got twenty-six out of twenty-six.
+> diagram | | The same twenty-six slips, all turning face up; none stays grey | 26 of 26 | the wave runs to the end without stopping
+> @And it got > screen | r-qwen | Our result file, the last lines | "asked": 26, "correct": 26 | held
+= c2g | test | S04 S22
+We sent the same questions over the internet to a much larger open model from OpenAI. More than a hundred billion parameters, on somebody else's computer. / It got twenty-five.
+> diagram | | The blue cable lifts off the bench and runs out of the frame; the slips go down it and come back marked | gpt-oss-120b, online | blue pulses go out and return
+> @More than a > document | p-oss | The two sizes described on OpenAI's page | gpt-oss-120b: 117B parameters | the line is marked
+> @It got twenty-five > result | r-oss120 | The last lines of the result file | "asked": 26, "correct": 25 | held
+= c2h | analysis
+Careful with that. One question is one question. / It means they are in the same class on these jobs. It does not tell you which one is best.
+> chart | | Three short rows of slips: twenty-three, twenty-five, twenty-six, almost the same length | 23 · 25 · 26 | the rows line up
+> @It means > diagram | | One slip is lifted out of the longest row, and it is the length of the whole gap between two models | one slip = the difference between 25 and 26 | one slip up, one slip back
+= c2i | test | S01 S04
+What it does tell you is this. // The one online finished all twenty-six in a minute and a half. / Ours took twenty-four minutes.
+> chart | | Two orange lines start together on the bench. One stops almost at once. The other keeps going past the edge and the camera has to follow it | 1 min 36 s · 24 min 7 s | same speed for both lines, no jump
+> @Ours took > diagram | | The camera is still following the second line, past the bills, past the cable | | the line finally stops
+= c2j | test | S10
+You remember the invoice. This is that answer at its real speed. / It read for nineteen seconds. Then it wrote for almost two minutes. // That is what free costs. You pay for it in waiting.
+> screen | session | The invoice answer being written, word by word | real speed | full frame, third excerpt
+> @Then it wrote > screen | inv-answer | The small line under the answer with its own time count | 1 min 54 s · 625 tokens | the light finds the line
+> @That is what > diagram | | An orange coil of the waiting line is laid on the bench where the first bill was | $20 → 2 minutes a question | the bill is lifted off, the coil put down
+
+# c3 | 3 | What Broke in the Small Pool? | 2.4
+= c3a | test | S23
+Now, the pool. / This is everything the notice says about it. The small pool is closed for repairs until the ninth of February. // It never says why.
+> card | pool-typed | Chapter card over the real notice in the chat page | 3 · WHAT BROKE IN THE SMALL POOL? | the notice goes grey behind the type
+> @This is everything > document | pool-typed | The notice in our chat page, one sentence lit | "The small pool is closed for repairs until 9 February." | the rest goes grey
+> @closed for repairs > document | pool-typed | Very close on the words of that one sentence | closed for repairs | a black line is drawn under them
+> @It never says > diagram | | The empty pool on the bench with a small paper sign and nothing else | closed for repairs | the sign swings once and hangs still
+= c3b | test | S03
+A smaller model from OpenAI, running on our machine, thought about it for six minutes. / Then it answered. / The small pool's filter broke.
+> document | p-oss | The model page | gpt-oss-20b, local | held
+> @Then it answered > result | r-oss20 | The answer line in our file | "The small pool's filter broke." · 368.8 s | the line is typed out
+= c3c | test | S04
+The big one, online, needed less than a second. // The small pool's pump broke.
+> result | r-oss120 | The answer line in our file | "The small pool's pump broke." · 0.7 s | the line is typed out
+= c3d | test | S23 S03 S04
+Filter. Pump. // There is no filter in that notice, and there is no pump. Both were invented, and both were written down like facts.
+> diagram | | In the empty pool a drawn filter appears, then a drawn pump; drawn as neatly as if somebody had seen them | filter · pump | each is drawn on its word
+> @Both were > diagram | | Both drawings are rubbed out and the pool floor is bare again | not in the notice | one wipe each
+= c3e | test | S01 S02 S05
+The other three said that the text does not say. / And two of those three were running on a computer with no graphics card.
+> result | r-gemma r-lite r-qwen | Three answer lines, one above the other | gemma: "does not specify what broke" · gemini lite: "does not state" · Qwen4: "It isn't stated" | they appear one by one
+> @And two of > diagram | | Two of the three blank sheets sit beside the small computer, the third at the end of the blue cable | local · local · online | the sheets move to their places
+= c3f | analysis
+So a bigger model did not save you here. And being online did not save you either. / The only thing that saves you is checking whether the answer is in the text at all.
+> chart | | The four open models stand in order of size; the two invented answers are second and last. The fifth stands apart, its size is not published | small → large · gemini lite: size not published | sheets line up by size
+> @The only thing > document | pool-typed | The whole notice; a black line runs down it, sentence by sentence, and finds nothing | | the line goes to the end and stops
+= c3g | test | S03
+And we have a confession. // Our own marking program made a mistake too. It failed a correct answer about ticket prices, because it picked up the wrong number in the sentence. / We found it by reading the failures by hand. / Twenty-two became twenty-three.
+> screen | r-oss20 | The answer that we marked wrong | "They pay £14.80 in total…" | held
+> @because it picked > diagram | | A mechanical arm runs along the sentence, passes the right number and grips the last one | it took the last number, not the answer | one pass, one wrong grip
+> @We found it > diagram | | A grey slip is turned over by hand and becomes black | gpt-oss-20b: 22 → 23 of 26 | one slip turns
+
+# c4 | 4 | Fourteen Minutes | 2.4
+= c4a | test | S09 S24
+Pictures. / We asked a free image model for a bakery window at dawn, with a hand painted sign that says fresh bread.
+> card | c-glass | Chapter card over the soup dish and the wine glass on plain green | 4 · FOURTEEN MINUTES | the Midjourney bill slides onto the bench
+> @We asked > diagram | | The prompt is typed on a paper strip that feeds into the computer; the picture frame stays empty | "a bakery shop window at dawn…" | the timer starts to turn
+= c4b | test | S09
+With no graphics card, it took thirteen minutes and forty-six seconds. // And the sign is spelled correctly.
+> diagram | | The orange line runs round the empty frame again and again like thread round a reel | 13 min 46 s | fourteen turns, one per minute
+> @And the sign > result | bread | The generated picture | made by FLUX.1-schnell on our machine | cut in, held still
+= c4c | test | S09
+Exactly five red apples. Fourteen minutes. / Count them. {1.0} Five.
+> result | apples | The generated picture | 14 min 16 s | cut in, held; a small tick lands under each apple
+= c4d | test | S09
+Two hands on a piano. The hands are fine. / The sheet music is nonsense.
+> result | piano | The generated picture, both hands in view | 13 min 44 s | held
+> @The sheet music > result | piano | Close crop on the printed page behind the keys | not words | crop only, no zoom
+= c4e | analysis
+One picture, while you make lunch, is fine. / But most people do not keep the first one. Twenty tries would take more than four and a half hours.
+> photo | bread | The same bakery picture, alone on the bench as a small print | one try | held
+> @But most > chart | | Twenty empty frames in a row on the bench, an orange turn round each one, running into the evening shadow | 20 × 14 min = 4 h 40 min | the camera runs along the row
+> @more than four > diagram | | The same bench in evening light, the timer still turning, the last frame still empty | 4 h 40 min | the shadow of the computer grows long
+= c4f | test | S08 S21
+Cutting out a background is a different story. This free tool needs about eighteen seconds. // It kept the whole shawl. It kept the wine glass. It kept the bicycle, with its spokes.
+> document | p-biref | The project page | BiRefNet · free · about 18 s a picture | the Canva bill slides onto the bench edge below it
+> @It kept the whole > result | c-shawl | The painting, then the figure alone | | the background is wiped away once
+> @It kept the wine > result | c-glass | The soup dish and glass, then without the table | | the background is wiped away once
+> @It kept the bicycle > result | c-bike | The red wall is wiped away and the bicycle stays | | the background is wiped away once
+= c4g | test | S08
+It also kept the window behind the bicycle. / And in this old photograph, it saved the people, and threw away the empty chairs. // So look at the edges before you use it.
+> result | c-bike | Close crop: the window floating above the bicycle | nobody asked for the window | held
+> @And in this > result | c-chair | The terrace photograph, then the cutout | before · after | held still, no movement on the photograph
+> @So look > result | c-shawl | Close crop on the edge of the red shawl, thread by thread | | held
+
+# c5 | 5 | Thank You | 2.4
+= c5a | test | S06 S19
+Next, turning speech into text. / Whisper is free, and it comes in sizes. We played it sixteen minutes of audiobooks, where every word is already known.
+> card | a-clean | Chapter card over the waveform of the first recording | 5 · THANK YOU | the Otter bill slides onto the bench
+> @We played it > footage | a-clean | The real sample plays; its waveform is drawn as it is heard | LibriSpeech · 120 recordings · 2,556 words | word by word under the wave
+= c5b | test | S06
+The biggest one got one word in sixty-four wrong. / But on this machine, an hour of talk would take an hour and twenty minutes to write down.
+> diagram | | A page of sixty-four words; one of them turns orange | large-v3-turbo · 1.6% wrong | the page fills, one word turns
+> @But on this > chart | | A one-hour tape is unrolled; the orange line below it runs past its end | 1 h of talk · 1 h 21 min of work | both lines grow at once
+= c5c | test | S06
+The small one gets one word in thirty-six wrong, and does that hour in twenty-three minutes.
+> chart | | The same tape; the orange line is now short, stopping well before the middle | small.en · 2.7% wrong · 23 min | the line stops early
+= c5d | test | S06
+Then we put a crowd behind the voice. / Now the small one gets one word in seven wrong. The big one, one in twelve.
+> footage | a-babble | The same sample with the crowd; the waveform thickens until the voice is lost in it | the same voice, in a crowd | the real audio plays under the narration
+> @Now the small > diagram | | Two pages of text side by side, one word in seven orange on the left, one in twelve on the right | 14.8% · 8.2% | orange words appear across both pages
+= c5e | test | S06
+And then we played it nothing. / Sixty seconds of digital silence. {0.8} // The biggest model wrote: / Thank you. {0.4} Thank you.
+> diagram | | The microphone stands alone on the bench. The waveform is a flat line | 60 s of silence | nothing moves except the timer
+> @The biggest > result | r-speech | The text the model wrote, under a flat waveform | "Thank you. Thank you." | typed onto the empty line
+= c5f | test | S06
+We tried the hum of a room. Thank you. / We tried white noise. Thank you. // There was nobody there.
+> diagram | | Two more recordings on the bench: a soft wave, a grey hiss. The same words appear on both | hum · noise | the words land on the beat
+> @There was nobody > diagram | | An empty meeting room seen from above, twelve chairs, one microphone | | slow drop towards the microphone
+= c5g | analysis
+Now think about where text like that goes. Into the notes of a meeting. Under somebody's name.
+> diagram | | A page of meeting notes; the two words settle at the bottom, and a name label attaches itself to them | | the label slides down and clicks on
+= c5h | test | S06
+The fix is one switch: a filter that listens for a human voice first. / With it on, every size wrote nothing at all. // Which is correct.
+> diagram | | A small gate is placed on the cable of the microphone; the flat line reaches the gate and stops, the page stays empty | voice filter: on | the gate closes with one click
+> @With it on > screen | r-speech | The four empty results in our file | "" · "" · "" · "" | held
+= c5i | fact | S12
+What we did not test is the rest of what Otter sells. Joining the call for you. Naming each speaker. Asking questions about the meeting. / If that is what you pay for, this does not replace it.
+> document | p-otter | The feature list under the plans | "Speaker identification" · "AI Chat within and across meetings" | each line is marked as it is named
+> @Asking questions > diagram | | The Otter bill is laid down with three empty hooks on it: join, name, ask | not tested | one hook per job
+> @If that is > diagram | | Our free transcript is held up to the bill and covers only a quarter of it | text only | it is laid on, and slides back
+
+# c6 | 6 | The Voice | 2.4
+= c6a | fact | S20 S18
+Then, the voice. / Kokoro is a free model with eighty-two million parameters. The chatbot you met has thirty-five billion.
+> card | v-bass | Chapter card over the waveform of a sentence we have not heard yet | 6 · THE VOICE | the ElevenLabs bill slides onto the bench
+> @Kokoro is > document | p-kokoro | The model page | 82 million parameters | held
+> @The chatbot > diagram | | A grain of rice beside a loaf of bread, true to the ratio in area | 82 million · 35 billion | the camera has to come very close to see the grain
+= c6b | test | S07
+It had no trouble with prices, or with version numbers. / It even got through this.
+> diagram | | A line of type runs across the bench: a price, a version number, each ticked as it is read | $16.99 · version 3.10 | ticks land
+! v-bass | 5.5
+> @bite > result | v-bass | The sentence, each pair of twin words marked | "The bass player caught a bass, then took a bow and put down the bow." | words light up as they are spoken
+= c6c | test | S07
+Then we gave it an address.
+> diagram | | An envelope on the bench with the address in plain type | Dr. Adams · St. John's Dr. | the envelope slides in
+! v-address | 4.5
+> @bite > result | v-address | The same address; the second "Dr." is ringed when it is read | it read: "St. John's Doctor" | the ring lands on the word
+= c6d | test | S07
+And the speed of a disk.
+> diagram | | A disk on the bench with a label | 480 MB/s | the label turns to face us
+! v-speed | 5.5
+> @bite > result | v-speed | The line of text, with the slash growing larger as it is read out | it read: "M B slash S" | the slash pushes the letters apart
+= c6e | analysis
+You can repair both, by writing the words the way you want them said. It is a job, though, and now it is your job.
+> diagram | | A pencil corrects the two lines by hand | Drive · megabytes per second | two strokes, two words
+> @It is a job > diagram | | The pencil is put down on our side of the bench, next to a pile of lines still to check | | the pencil rolls and stops
+= c6f | analysis
+So how good does it sound? / You can judge that better than we can.
+> diagram | | The small speaker on the bench; the waveform of this very sentence comes out of it as it is spoken | | live waveform of the narration
+= c6g | test | S20
+You have been listening to it since the first second of this video.
+> screen | session | The first shot of the film again, with the waveform of its narration underneath | narration: Kokoro-82M, voice "am_michael" | the opening plays again, small wave below
+= c6h | fact | S13
+ElevenLabs sells more than that. A copy of your own voice, for one. We did not test it. / But for reading a script aloud, you now know what free sounds like.
+> document | p-eleven | The Starter feature list | "Instant Voice Cloning" | the line is marked
+> @But for reading > diagram | | The ElevenLabs bill is turned face down and pushed to the bench edge, not off it | | it stops at the edge
+
+# c7 | 7 | The New Bill | 2.4
+= c7a | analysis
+So, would we cancel? / Going only by what we measured, and only for one person who can wait.
+> card | inv-answer | Chapter card over the finished invoice answer | 7 · THE NEW BILL | the answer stays readable beside the type
+> @Going only > diagram | | A line is drawn down the middle of the bench: one side for bills that can go, one for bills that stay | | one stroke
+= c7b | analysis
+Cutting out backgrounds: yes, if you check the edges. / Transcripts: yes, with the switch on. / A voice for scripts: you heard it.
+> diagram | | The Canva bill crosses the line, a small bicycle drawn on it | Canva | one push
+> @Transcripts > diagram | | The Otter bill crosses the line with a small gate drawn on it | Otter, for the text only | one push
+> @A voice > diagram | | The ElevenLabs bill crosses the line with a slash drawn on it | ElevenLabs, for reading aloud | one push
+= c7c | analysis
+Pictures: not on a machine like this. / The chatbot can do the work. It just cannot do it quickly.
+> result | bread apples piano | The three pictures side by side with their times | 13:46 · 14:16 · 13:44 | held
+> @The chatbot > screen | session | The invoice answer, still writing | real speed | full frame, fourth excerpt
+= c7d | fact | S11 S12 S13 S14
+And be honest about the money. / Four of those five companies also have a plan that costs nothing, with limits. So price is not the best reason to do this.
+> document | p-chatgpt | The Free column, beside the Plus column | $0 · "Limited messages with uploads" | crop on the left column
+> @Four of those > document | p-canva | The Free column of a second company, then a third | US$0 | quick, level cuts between the real pages
+> @So price > diagram | | The four free plans appear as blank slips at the end of the blue cable | ChatGPT · Otter · ElevenLabs · Canva: $0 plans | four slips along the cable
+= c7e | test | S10
+The best reason is this cable. / We removed the network before we asked the question. The invoice never left the machine, because there was no way out.
+> diagram | | The unplugged blue cable from the first shot, very close now; the invoice slides to the edge of the socket and stops | | the paper stops at the empty socket
+> @We removed > screen | nonet | The terminal text | "Could not resolve host: example.com" | the line is marked
+> @The invoice never > diagram | | Seen from the socket's side: the paper is on one side, the whole blue network on the other, with a gap of bare bench between | | nothing crosses
+= c7f | analysis
+If your documents are private, that may be worth a two minute wait. / If they are not, you will probably get bored first.
+> diagram | | A locked folder and a postcard lie side by side; the orange coil is put on the folder and stays | | one stays
+> @If they are not > diagram | | The orange coil is put on the postcard and slides off onto the floor | | one slide
+= c7g | test | S10
+And the small pool? / We asked the machine with no internet, on camera. // It says the passage does not say. No cause is given.
+> diagram | | The empty pool again, evening light, the unplugged cable lying beside it | What broke in the small pool? | the camera comes back to where it stopped in the opening
+> @It says > screen | pool-answer | The finished answer | "The passage doesn't say." | held, full frame
+= c7h | analysis
+That is the right answer. / And it is worth more than a fast one, whatever you pay.
+> diagram | | From above: the small computer, the unplugged blue cable, a bench with two bills left on it, and an empty pool. The computer's light stays on | | the camera rises to the opening position and stops
