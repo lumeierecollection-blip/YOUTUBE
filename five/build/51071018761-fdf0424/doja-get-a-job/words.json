@@ -1,0 +1,855 @@
+{
+ "version": 1,
+ "source": "kokoro directed chunks + faster-whisper alignment (102/112 words matched)",
+ "voice": "af_heart",
+ "words": [
+  {
+   "text": "Doja",
+   "start": 0.0,
+   "end": 0.42,
+   "sentence": 0
+  },
+  {
+   "text": "Cat",
+   "start": 0.42,
+   "end": 0.62,
+   "sentence": 0
+  },
+  {
+   "text": "told",
+   "start": 0.62,
+   "end": 1.06,
+   "sentence": 0
+  },
+  {
+   "text": "fans",
+   "start": 1.06,
+   "end": 1.36,
+   "sentence": 0
+  },
+  {
+   "text": "who",
+   "start": 1.36,
+   "end": 1.62,
+   "sentence": 0
+  },
+  {
+   "text": "call",
+   "start": 1.62,
+   "end": 1.78,
+   "sentence": 0
+  },
+  {
+   "text": "themselves",
+   "start": 1.78,
+   "end": 2.22,
+   "sentence": 0
+  },
+  {
+   "text": "Kittenz",
+   "start": 2.22,
+   "end": 2.5,
+   "sentence": 0
+  },
+  {
+   "text": "to",
+   "start": 2.5,
+   "end": 3.02,
+   "sentence": 0
+  },
+  {
+   "text": "get",
+   "start": 3.02,
+   "end": 3.14,
+   "sentence": 0
+  },
+  {
+   "text": "off",
+   "start": 3.14,
+   "end": 3.32,
+   "sentence": 0
+  },
+  {
+   "text": "their",
+   "start": 3.32,
+   "end": 3.5,
+   "sentence": 0
+  },
+  {
+   "text": "phones,",
+   "start": 3.5,
+   "end": 3.86,
+   "sentence": 0
+  },
+  {
+   "text": "and",
+   "start": 3.86,
+   "end": 4.48,
+   "sentence": 0
+  },
+  {
+   "text": "get",
+   "start": 4.48,
+   "end": 4.62,
+   "sentence": 0
+  },
+  {
+   "text": "a",
+   "start": 4.62,
+   "end": 4.7,
+   "sentence": 0
+  },
+  {
+   "text": "job.",
+   "start": 4.7,
+   "end": 5.02,
+   "sentence": 0
+  },
+  {
+   "text": "That",
+   "start": 5.82,
+   "end": 6.0,
+   "sentence": 1
+  },
+  {
+   "text": "was",
+   "start": 6.0,
+   "end": 6.12,
+   "sentence": 1
+  },
+  {
+   "text": "July",
+   "start": 6.12,
+   "end": 6.32,
+   "sentence": 1
+  },
+  {
+   "text": "twenty",
+   "start": 6.32,
+   "end": 6.878,
+   "sentence": 1
+  },
+  {
+   "text": "twenty-three.",
+   "start": 6.878,
+   "end": 7.9,
+   "sentence": 1
+  },
+  {
+   "text": "The",
+   "start": 7.9,
+   "end": 8.02,
+   "sentence": 2
+  },
+  {
+   "text": "posts",
+   "start": 8.02,
+   "end": 8.18,
+   "sentence": 2
+  },
+  {
+   "text": "are",
+   "start": 8.18,
+   "end": 8.46,
+   "sentence": 2
+  },
+  {
+   "text": "deleted",
+   "start": 8.46,
+   "end": 8.72,
+   "sentence": 2
+  },
+  {
+   "text": "now,",
+   "start": 8.72,
+   "end": 9.14,
+   "sentence": 2
+  },
+  {
+   "text": "but",
+   "start": 9.44,
+   "end": 9.62,
+   "sentence": 2
+  },
+  {
+   "text": "Billboard",
+   "start": 9.62,
+   "end": 9.82,
+   "sentence": 2
+  },
+  {
+   "text": "printed",
+   "start": 9.82,
+   "end": 10.28,
+   "sentence": 2
+  },
+  {
+   "text": "them.",
+   "start": 10.28,
+   "end": 10.58,
+   "sentence": 2
+  },
+  {
+   "text": "And",
+   "start": 11.26,
+   "end": 11.3,
+   "sentence": 3
+  },
+  {
+   "text": "the",
+   "start": 11.3,
+   "end": 11.38,
+   "sentence": 3
+  },
+  {
+   "text": "name",
+   "start": 11.38,
+   "end": 11.64,
+   "sentence": 3
+  },
+  {
+   "text": "was",
+   "start": 11.64,
+   "end": 12.0,
+   "sentence": 3
+  },
+  {
+   "text": "one",
+   "start": 12.0,
+   "end": 12.22,
+   "sentence": 3
+  },
+  {
+   "text": "they",
+   "start": 12.22,
+   "end": 12.36,
+   "sentence": 3
+  },
+  {
+   "text": "had",
+   "start": 12.36,
+   "end": 12.46,
+   "sentence": 3
+  },
+  {
+   "text": "picked,",
+   "start": 12.46,
+   "end": 12.68,
+   "sentence": 3
+  },
+  {
+   "text": "in",
+   "start": 13.06,
+   "end": 13.24,
+   "sentence": 3
+  },
+  {
+   "text": "her",
+   "start": 13.24,
+   "end": 13.36,
+   "sentence": 3
+  },
+  {
+   "text": "own",
+   "start": 13.36,
+   "end": 13.54,
+   "sentence": 3
+  },
+  {
+   "text": "poll.",
+   "start": 13.54,
+   "end": 13.84,
+   "sentence": 3
+  },
+  {
+   "text": "Within",
+   "start": 14.56,
+   "end": 14.74,
+   "sentence": 4
+  },
+  {
+   "text": "days,",
+   "start": 14.74,
+   "end": 15.16,
+   "sentence": 4
+  },
+  {
+   "text": "two",
+   "start": 15.16,
+   "end": 15.346,
+   "sentence": 4
+  },
+  {
+   "text": "hundred",
+   "start": 15.346,
+   "end": 15.779,
+   "sentence": 4
+  },
+  {
+   "text": "and",
+   "start": 15.779,
+   "end": 15.964,
+   "sentence": 4
+  },
+  {
+   "text": "thirty-seven",
+   "start": 15.964,
+   "end": 16.645,
+   "sentence": 4
+  },
+  {
+   "text": "thousand",
+   "start": 16.645,
+   "end": 17.14,
+   "sentence": 4
+  },
+  {
+   "text": "people",
+   "start": 17.14,
+   "end": 17.5,
+   "sentence": 4
+  },
+  {
+   "text": "unfollowed",
+   "start": 17.5,
+   "end": 18.32,
+   "sentence": 4
+  },
+  {
+   "text": "her,",
+   "start": 18.32,
+   "end": 18.44,
+   "sentence": 4
+  },
+  {
+   "text": "out",
+   "start": 18.76,
+   "end": 18.88,
+   "sentence": 4
+  },
+  {
+   "text": "of",
+   "start": 18.88,
+   "end": 18.98,
+   "sentence": 4
+  },
+  {
+   "text": "almost",
+   "start": 18.98,
+   "end": 19.22,
+   "sentence": 4
+  },
+  {
+   "text": "twenty-six",
+   "start": 19.22,
+   "end": 19.6,
+   "sentence": 4
+  },
+  {
+   "text": "million.",
+   "start": 19.6,
+   "end": 20.14,
+   "sentence": 4
+  },
+  {
+   "text": "Seven",
+   "start": 20.94,
+   "end": 21.22,
+   "sentence": 5
+  },
+  {
+   "text": "weeks",
+   "start": 21.22,
+   "end": 21.48,
+   "sentence": 5
+  },
+  {
+   "text": "later,",
+   "start": 21.48,
+   "end": 21.88,
+   "sentence": 5
+  },
+  {
+   "text": "she",
+   "start": 22.3,
+   "end": 22.42,
+   "sentence": 5
+  },
+  {
+   "text": "had",
+   "start": 22.42,
+   "end": 22.52,
+   "sentence": 5
+  },
+  {
+   "text": "the",
+   "start": 22.52,
+   "end": 22.62,
+   "sentence": 5
+  },
+  {
+   "text": "number",
+   "start": 22.62,
+   "end": 22.84,
+   "sentence": 5
+  },
+  {
+   "text": "one",
+   "start": 22.84,
+   "end": 23.06,
+   "sentence": 5
+  },
+  {
+   "text": "song",
+   "start": 23.06,
+   "end": 23.32,
+   "sentence": 5
+  },
+  {
+   "text": "in",
+   "start": 23.32,
+   "end": 23.56,
+   "sentence": 5
+  },
+  {
+   "text": "America.",
+   "start": 23.56,
+   "end": 23.78,
+   "sentence": 5
+  },
+  {
+   "text": "But",
+   "start": 24.42,
+   "end": 24.86,
+   "sentence": 6
+  },
+  {
+   "text": "this",
+   "start": 24.86,
+   "end": 25.0,
+   "sentence": 6
+  },
+  {
+   "text": "December,",
+   "start": 25.0,
+   "end": 25.42,
+   "sentence": 6
+  },
+  {
+   "text": "after",
+   "start": 25.8,
+   "end": 26.04,
+   "sentence": 6
+  },
+  {
+   "text": "sixty-three",
+   "start": 26.04,
+   "end": 26.4,
+   "sentence": 6
+  },
+  {
+   "text": "shows,",
+   "start": 26.4,
+   "end": 27.0,
+   "sentence": 6
+  },
+  {
+   "text": "she",
+   "start": 27.34,
+   "end": 27.48,
+   "sentence": 6
+  },
+  {
+   "text": "wrote",
+   "start": 27.48,
+   "end": 27.64,
+   "sentence": 6
+  },
+  {
+   "text": "about",
+   "start": 27.64,
+   "end": 27.84,
+   "sentence": 6
+  },
+  {
+   "text": "her",
+   "start": 27.84,
+   "end": 27.96,
+   "sentence": 6
+  },
+  {
+   "text": "fans",
+   "start": 27.96,
+   "end": 28.2,
+   "sentence": 6
+  },
+  {
+   "text": "again.",
+   "start": 28.2,
+   "end": 28.48,
+   "sentence": 6
+  },
+  {
+   "text": "This",
+   "start": 29.16,
+   "end": 29.32,
+   "sentence": 7
+  },
+  {
+   "text": "has",
+   "start": 29.32,
+   "end": 29.46,
+   "sentence": 7
+  },
+  {
+   "text": "been",
+   "start": 29.46,
+   "end": 29.64,
+   "sentence": 7
+  },
+  {
+   "text": "a",
+   "start": 29.64,
+   "end": 29.74,
+   "sentence": 7
+  },
+  {
+   "text": "hard",
+   "start": 29.74,
+   "end": 29.88,
+   "sentence": 7
+  },
+  {
+   "text": "year,",
+   "start": 29.88,
+   "end": 30.2,
+   "sentence": 7
+  },
+  {
+   "text": "she",
+   "start": 30.42,
+   "end": 30.54,
+   "sentence": 7
+  },
+  {
+   "text": "wrote,",
+   "start": 30.54,
+   "end": 30.76,
+   "sentence": 7
+  },
+  {
+   "text": "but",
+   "start": 31.34,
+   "end": 31.38,
+   "sentence": 7
+  },
+  {
+   "text": "I",
+   "start": 31.38,
+   "end": 31.5,
+   "sentence": 7
+  },
+  {
+   "text": "couldn't",
+   "start": 31.5,
+   "end": 31.84,
+   "sentence": 7
+  },
+  {
+   "text": "have",
+   "start": 31.84,
+   "end": 31.94,
+   "sentence": 7
+  },
+  {
+   "text": "made",
+   "start": 31.94,
+   "end": 32.1,
+   "sentence": 7
+  },
+  {
+   "text": "it",
+   "start": 32.1,
+   "end": 32.22,
+   "sentence": 7
+  },
+  {
+   "text": "through",
+   "start": 32.22,
+   "end": 32.42,
+   "sentence": 7
+  },
+  {
+   "text": "without",
+   "start": 32.42,
+   "end": 32.8,
+   "sentence": 7
+  },
+  {
+   "text": "my",
+   "start": 32.8,
+   "end": 33.04,
+   "sentence": 7
+  },
+  {
+   "text": "fans.",
+   "start": 33.04,
+   "end": 33.4,
+   "sentence": 7
+  },
+  {
+   "text": "We",
+   "start": 34.1,
+   "end": 34.34,
+   "sentence": 8
+  },
+  {
+   "text": "looked",
+   "start": 34.34,
+   "end": 34.5,
+   "sentence": 8
+  },
+  {
+   "text": "for",
+   "start": 34.5,
+   "end": 34.72,
+   "sentence": 8
+  },
+  {
+   "text": "an",
+   "start": 34.72,
+   "end": 34.78,
+   "sentence": 8
+  },
+  {
+   "text": "apology",
+   "start": 34.78,
+   "end": 35.12,
+   "sentence": 8
+  },
+  {
+   "text": "for",
+   "start": 35.12,
+   "end": 35.62,
+   "sentence": 8
+  },
+  {
+   "text": "the",
+   "start": 35.62,
+   "end": 35.72,
+   "sentence": 8
+  },
+  {
+   "text": "first",
+   "start": 35.72,
+   "end": 35.94,
+   "sentence": 8
+  },
+  {
+   "text": "message.",
+   "start": 35.94,
+   "end": 36.34,
+   "sentence": 8
+  },
+  {
+   "text": "We",
+   "start": 36.94,
+   "end": 37.02,
+   "sentence": 9
+  },
+  {
+   "text": "didn't",
+   "start": 37.02,
+   "end": 37.26,
+   "sentence": 9
+  },
+  {
+   "text": "find",
+   "start": 37.26,
+   "end": 37.46,
+   "sentence": 9
+  },
+  {
+   "text": "one.",
+   "start": 37.46,
+   "end": 37.74,
+   "sentence": 9
+  }
+ ],
+ "sentences": [
+  {
+   "text": "Doja Cat told fans who call themselves Kittenz to get off their phones, and get a job.",
+   "start": 0.0,
+   "end": 5.02
+  },
+  {
+   "text": "That was July twenty twenty-three.",
+   "start": 5.82,
+   "end": 7.9
+  },
+  {
+   "text": "The posts are deleted now, but Billboard printed them.",
+   "start": 7.9,
+   "end": 10.58
+  },
+  {
+   "text": "And the name was one they had picked, in her own poll.",
+   "start": 11.26,
+   "end": 13.84
+  },
+  {
+   "text": "Within days, two hundred and thirty-seven thousand people unfollowed her, out of almost twenty-six million.",
+   "start": 14.56,
+   "end": 20.14
+  },
+  {
+   "text": "Seven weeks later, she had the number one song in America.",
+   "start": 20.94,
+   "end": 23.78
+  },
+  {
+   "text": "But this December, after sixty-three shows, she wrote about her fans again.",
+   "start": 24.42,
+   "end": 28.48
+  },
+  {
+   "text": "This has been a hard year, she wrote, but I couldn't have made it through without my fans.",
+   "start": 29.16,
+   "end": 33.4
+  },
+  {
+   "text": "We looked for an apology for the first message.",
+   "start": 34.1,
+   "end": 36.34
+  },
+  {
+   "text": "We didn't find one.",
+   "start": 36.94,
+   "end": 37.74
+  }
+ ],
+ "direction": [
+  {
+   "chunk": "Doja Cat told fans who call themselves Kittenz",
+   "speed": 1.06,
+   "pause_after": 0.08,
+   "phonemes": "d\u02c8o\u028ad\u0292\u0259 k\u02c8\u00e6t t\u02c8o\u028ald f\u02c8\u00e6nz h\u02ccu\u02d0 k\u02c8\u0254\u02d0l \u00f0\u025bms\u02c8\u025blvz k\u02c8\u026atnz",
+   "names": {
+    "Doja": "same",
+    "Kittenz": "replaced k\u02c8\u026at\u025bnts -> k\u02c8\u026atnz"
+   }
+  },
+  {
+   "chunk": "to get off their phones,",
+   "speed": 1.0,
+   "pause_after": 0.12,
+   "phonemes": "t\u0259 \u0261\u025bt \u02c8\u0254f \u00f0\u025b\u0279 f\u02c8o\u028anz,",
+   "names": {}
+  },
+  {
+   "chunk": "and get a job.",
+   "speed": 0.94,
+   "pause_after": 0.42,
+   "phonemes": "\u00e6nd \u0261\u025bt \u0250 d\u0292\u02c8\u0251\u02d0b.",
+   "names": {}
+  },
+  {
+   "chunk": "That was July twenty twenty-three.",
+   "speed": 1.04,
+   "pause_after": 0.2,
+   "phonemes": "\u00f0\u00e6t w\u028cz d\u0292u\u02d0l\u02c8a\u026a tw\u02c8\u025bnti tw\u02c8\u025bnti\u03b8\u0279\u02c8i\u02d0.",
+   "names": {}
+  },
+  {
+   "chunk": "The posts are deleted now, but Billboard printed them.",
+   "speed": 1.06,
+   "pause_after": 0.38,
+   "phonemes": "\u00f0\u0259 p\u02c8o\u028asts \u0251\u02d0\u0279 d\u1d7bl\u02c8i\u02d0\u027e\u1d7bd n\u02c8a\u028a, b\u02cc\u028ct b\u02c8\u026alb\u0254\u02d0\u0279d p\u0279\u02c8\u026ant\u1d7bd \u00f0\u02cc\u025bm.",
+   "names": {}
+  },
+  {
+   "chunk": "And the name was one they had picked,",
+   "speed": 1.03,
+   "pause_after": 0.1,
+   "phonemes": "\u00e6nd \u00f0\u0259 n\u02c8e\u026am w\u028cz w\u02c8\u028cn \u00f0e\u026a h\u00e6d p\u02c8\u026akt,",
+   "names": {}
+  },
+  {
+   "chunk": "in her own poll.",
+   "speed": 0.97,
+   "pause_after": 0.42,
+   "phonemes": "\u026an h\u025c\u02d0\u0279 \u02c8o\u028an p\u02c8o\u028al.",
+   "names": {}
+  },
+  {
+   "chunk": "Within days, two hundred and thirty-seven thousand people unfollowed her,",
+   "speed": 1.07,
+   "pause_after": 0.15,
+   "phonemes": "w\u026a\u00f0\u02cc\u026an d\u02c8e\u026az, t\u02c8u\u02d0 h\u02c8\u028cnd\u0279\u026ad \u00e6nd \u03b8\u02c8\u025c\u02d0\u027eis\u02c8\u025bv\u0259n \u03b8\u02c8a\u028az\u0259nd p\u02c8i\u02d0p\u0259l \u028cnf\u02c8\u0251\u02d0lo\u028ad h\u025c\u02d0,",
+   "names": {}
+  },
+  {
+   "chunk": "out of almost twenty-six million.",
+   "speed": 1.0,
+   "pause_after": 0.42,
+   "phonemes": "\u02cca\u028a\u027e\u0259v \u02c8\u0254\u02d0lmo\u028ast tw\u02c8\u025bntis\u02c8\u026aks m\u02c8\u026ali\u0259n.",
+   "names": {}
+  },
+  {
+   "chunk": "Seven weeks later,",
+   "speed": 1.0,
+   "pause_after": 0.12,
+   "phonemes": "s\u02c8\u025bv\u0259n w\u02c8i\u02d0ks l\u02c8e\u026a\u027e\u025a,",
+   "names": {}
+  },
+  {
+   "chunk": "she had the number one song in America.",
+   "speed": 1.03,
+   "pause_after": 0.5,
+   "phonemes": "\u0283i\u02d0 h\u00e6d \u00f0\u0259 n\u02c8\u028cmb\u025a w\u02c8\u028cn s\u02c8\u0254\u014b \u026an \u0250m\u02c8\u025b\u0279\u026ak\u0259.",
+   "names": {}
+  },
+  {
+   "chunk": "But this December, after sixty-three shows,",
+   "speed": 1.03,
+   "pause_after": 0.12,
+   "phonemes": "b\u02cc\u028ct \u00f0\u026as d\u1d7bs\u02c8\u025bmb\u025a, \u02c8\u00e6ft\u025a s\u02c8\u026aksti\u03b8\u0279\u02c8i\u02d0 \u0283\u02c8o\u028az,",
+   "names": {}
+  },
+  {
+   "chunk": "she wrote about her fans again.",
+   "speed": 1.0,
+   "pause_after": 0.35,
+   "phonemes": "\u0283i\u02d0 \u0279\u02c8o\u028at \u0250b\u02cca\u028at h\u025c\u02d0 f\u02c8\u00e6nz \u0250\u0261\u02c8\u025bn.",
+   "names": {}
+  },
+  {
+   "chunk": "This has been a hard year, she wrote,",
+   "speed": 0.97,
+   "pause_after": 0.15,
+   "phonemes": "\u00f0\u026as h\u02c8\u00e6zbi\u02d0n \u0250 h\u02c8\u0251\u02d0\u0279d j\u02c8\u026a\u0279, \u0283i\u02d0 \u0279\u02c8o\u028at,",
+   "names": {}
+  },
+  {
+   "chunk": "but I couldn't have made it through without my fans.",
+   "speed": 0.96,
+   "pause_after": 0.5,
+   "phonemes": "b\u02cc\u028ct a\u026a k\u02cc\u028ad\u0259nt\u0259v m\u02cce\u026ad \u026at \u03b8\u0279u\u02d0 w\u026a\u00f0\u02cca\u028at ma\u026a f\u02c8\u00e6nz.",
+   "names": {}
+  },
+  {
+   "chunk": "We looked for an apology for the first message.",
+   "speed": 1.03,
+   "pause_after": 0.25,
+   "phonemes": "wi\u02d0 l\u02c8\u028akt f\u025a\u0279\u0259n \u0250p\u02c8\u0251\u02d0l\u0259d\u0292i f\u025a\u00f0\u0259 f\u02c8\u025c\u02d0st m\u02c8\u025bs\u026ad\u0292.",
+   "names": {}
+  },
+  {
+   "chunk": "We didn't find one.",
+   "speed": 0.97,
+   "pause_after": 0.6,
+   "phonemes": "wi\u02d0 d\u02c8\u026adnt f\u02c8a\u026and w\u02cc\u028cn.",
+   "names": {}
+  }
+ ]
+}
