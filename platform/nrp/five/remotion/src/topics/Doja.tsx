@@ -53,13 +53,13 @@ const Phone: React.FC<{up: number; gone: number; t: number}> = ({up, gone, t}) =
   const lines = ['you need to get off', 'your phone and get a', 'job and help your', 'parents with the house'];
   return (
     <div style={{position: 'absolute', left: 170, top: mix(1960, 330, up), width: 740, height: 1000, borderRadius: 70, background: '#060606', border: '10px solid #2b2b2e', boxShadow: '0 40px 120px rgba(0,0,0,0.8)', transform: `rotate(${mix(7, -2, up) + Math.sin(t * 1.3) * 0.5}deg)`}}>
-      <div style={{position: 'absolute', inset: 14, borderRadius: 50, background: '#14100a', overflow: 'hidden', padding: '70px 50px'}}>
+      <div style={{position: 'absolute', inset: 14, borderRadius: 50, background: '#14100a', overflow: 'hidden', padding: '70px 44px'}}>
         <div style={{fontFamily: IN, fontWeight: 700, fontSize: 30, color: COLD, opacity: 0.85}}>DOJA CAT · JULY 2023</div>
         <div style={{marginTop: 46}}>
           {lines.map((l, i) => {
             const k = ramp(gone, i * 0.2, i * 0.2 + 0.4, lin);
             return (
-              <div key={i} style={{position: 'relative', height: 96, fontFamily: BG, fontWeight: 800, fontSize: 62, lineHeight: '96px', color: AMBER, whiteSpace: 'nowrap'}}>
+              <div key={i} style={{position: 'relative', height: 96, fontFamily: BG, fontWeight: 800, fontSize: 51, lineHeight: '96px', color: AMBER, whiteSpace: 'nowrap'}}>
                 <span style={{opacity: 1 - 0.85 * k}}>{(i === 0 ? '“' : '') + l + (i === 3 ? '”' : '')}</span>
                 <div style={{position: 'absolute', left: -4, top: 50, height: 8, width: `${k * 100}%`, background: COLD}} />
               </div>
@@ -103,17 +103,17 @@ export const Doja: React.FC<Props> = (p) => {
 
   const shots: {at: number; el: React.ReactNode}[] = [
     {at: -1, el: <Photo p={p} k="orange" x={[54, 53]} y={[26, 24]} z={[1.42, 1.56]} g={g(0, c0.off)} />},
-    {at: c0.off, el: <Photo p={p} k="warm" x={[58, 60]} y={[70, 88]} z={[1.12, 1.5]} g={g(c0.off, c0.job + 0.3)} />},
+    {at: c0.off, el: <Photo p={p} k="warm" x={[48, 74]} y={[45, 72]} z={[1.08, 1.32]} g={ramp(t, c0.off + 0.1, c0.job, Easing.inOut(Easing.quad))} />},
     {at: c0.job, el: <>
       <Photo p={p} k="fire" x={[40, 42]} y={[45, 45]} z={[1.05, 1.12]} g={g(c0.job, c0.july)} dim={0.25} />
-      <Page p={p} k="pjob" top={620} on={ramp(t, c0.job, c0.job + 0.3)} mark={[318, 152, 178, 50]} marked={ramp(t, c0.job + 0.35, c0.job + 0.75)} outlet="BILLBOARD, 25 JULY 2023" />
+      <Page p={p} k="pjob" top={840} on={ramp(t, c0.job, c0.job + 0.3)} mark={[318, 152, 178, 50]} marked={ramp(t, c0.job + 0.35, c0.job + 0.75)} outlet="BILLBOARD, 25 JULY 2023" />
     </>},
     {at: c0.july, el: <>
       <Photo p={p} k="back" x={[54, 56]} y={[50, 50]} z={[1.0, 1.1]} g={g(c0.july, c0.name)} dim={0.3} />
       <Phone up={Easing.out(Easing.back(1.1))(ramp(t, c0.july + 0.05, c0.july + 0.6, lin))} gone={Math.max(0, t - c0.del)} t={t} />
     </>},
     {at: c0.name, el: <>
-      <Photo p={p} k="ears" x={[78, 76]} y={[45, 45]} z={[1.0, 1.08]} g={g(c0.name, c0.days)} />
+      <Photo p={p} k="ears" x={[65, 66]} y={[45, 45]} z={[1.0, 1.08]} g={g(c0.name, c0.days)} />
       <AbsoluteFill style={{background: 'linear-gradient(rgba(12,9,6,0) 48%, rgba(12,9,6,0.93) 66%)'}} />
       <Lights n={100} cols={20} left={50} top={1070} w={980} h={330} r={19} at={(i) => {
         const on = ramp(t, c0.name + 0.1 + i * 0.006, c0.name + 0.3 + i * 0.006, lin);
@@ -138,8 +138,8 @@ export const Doja: React.FC<Props> = (p) => {
       <Tag top={848} size={28} color={AMBER} on={ramp(t, c0.of26 + 0.2, c0.of26 + 0.5)}>25.7 million stayed. CrowdTangle figures, via Billboard</Tag>
     </>},
     {at: c0.seven, el: <>
-      <Photo p={p} k="phones" x={[46, 45]} y={[38, 36]} z={[1.0, 1.16]} g={g(c0.seven, c0.dec)} dim={0.12} />
-      <div style={{position: 'absolute', left: 50, top: 250, display: 'flex', alignItems: 'flex-end', gap: 26}}>
+      <Photo p={p} k="phones" x={[35, 34]} y={[38, 36]} z={[1.0, 1.16]} g={g(c0.seven, c0.dec)} dim={0.12} />
+      <div style={{position: 'absolute', left: 50, top: 210, display: 'flex', flexDirection: 'column', gap: 34}}>
         <span style={{fontFamily: BG, fontWeight: 800, fontSize: 330, lineHeight: 0.82, color: chart === '1' ? AMBER : '#fff', textShadow: '0 8px 50px rgba(0,0,0,0.7)', transform: `scale(${mix(1.25, 1, ramp(t, c0.one, c0.one + 0.3))})`, transformOrigin: 'left bottom'}}>{chart}</span>
         <span style={{fontFamily: IN, fontWeight: 700, fontSize: 36, lineHeight: 1.25, color: '#fff', textShadow: '0 2px 14px #000'}}>BILLBOARD HOT 100<br />Paint the Town Red</span>
       </div>
@@ -162,10 +162,10 @@ export const Doja: React.FC<Props> = (p) => {
     </>},
     {at: c0.look, el: <>
       <Photo p={p} k="arms" x={[50, 50]} y={[46, 46]} z={[1.0, 1.1]} g={g(c0.look, end)} dim={mix(0.1, 0.62, ramp(t, c0.none, c0.none + 0.6))} />
-      {[['2023', '“get a job”', c0.look, 330], ['2026', '“my fans”', c0.look + 0.4, 510]].map(([y, q, a, top]) => (
-        <div key={y as string} style={{position: 'absolute', left: 50, top: top as number, opacity: ramp(t, a as number, (a as number) + 0.3), textShadow: '0 4px 24px #000'}}>
+      {[['2023', '“get a job”', c0.look, 50], ['2026', '“my fans”', c0.look + 0.4, 580]].map(([y, q, a, left]) => (
+        <div key={y as string} style={{position: 'absolute', left: left as number, top: 960, opacity: ramp(t, a as number, (a as number) + 0.3), textShadow: '0 4px 24px #000'}}>
           <div style={{fontFamily: IN, fontWeight: 700, fontSize: 32, color: COLD}}>{y}</div>
-          <div style={{fontFamily: BG, fontWeight: 800, fontSize: 100, lineHeight: 1.05, color: AMBER}}>{q}</div>
+          <div style={{fontFamily: BG, fontWeight: 800, fontSize: 90, lineHeight: 1.05, color: AMBER}}>{q}</div>
         </div>
       ))}
       <div style={{position: 'absolute', left: 50, top: 1180, opacity: ramp(t, c0.none, c0.none + 0.25), textShadow: '0 4px 24px #000'}}>
@@ -177,7 +177,9 @@ export const Doja: React.FC<Props> = (p) => {
   const cur = shots.reduce((a, s, i) => (t >= s.at - 0.06 ? i : a), 0);
   const k = ramp(t, shots[cur].at - 0.06, shots[cur].at + 0.3, Easing.inOut(Easing.cubic));
   const rise = cur > 0 && k < 1;
-  const inset = [mix(720, 0, k), mix(330, 0, k), mix(420, 0, k), mix(330, 0, k)];
+  // the phone opens over her head and arms where the next picture has her standing high in the frame
+  const high = cur === 1 || cur === 9 || cur === 10;
+  const inset = [mix(high ? 230 : 720, 0, k), mix(330, 0, k), mix(high ? 1090 : 420, 0, k), mix(330, 0, k)];
   const credit = p.media[['orange', 'warm', 'fire', 'back', 'ears', 'austin', 'phones', 'primavera', 'orange', 'warm', 'arms'][cur]].credit;
   const c = captionAt(w, t, 5);
 
