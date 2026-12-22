@@ -1,0 +1,28 @@
+[build] narration 38.81 s; kokoro directed chunks + faster-whisper alignment (102/112 words matched)
+[build] media 13 items
+[build] render 122 s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-22 13:53:21.057192251 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+{
+ "picture_identical_to_render": true,
+ "resolution": "1080x1920",
+ "duration_s": 39.3,
+ "narration_s": 38.81,
+ "loudness_lufs": -16.24,
+ "true_peak_dbtp": -3.8,
+ "music_below_voice_db": 19.1,
+ "black_stretches": [],
+ "final_transcript": "Doja Cat told fans who call themselves kittens to get off their phones and get a job. That was July 2023. The posts are deleted now, but Billboard printed them. And the name was one they had picked, in her own poll. Within days, 237,000 people unfollowed her, out of almost 26 million. Seven weeks later, she had the number one song in America. But this December, after 63 shows, she wrote about her fans again. This has been a hard year, she wrote, but I couldn't have made it through without my fans. We looked for an apology for the first message. We didn't find one.",
+ "words_not_in_script": [],
+ "other_voice_or_extra_words": false,
+ "music": {
+  "slot": "MUSIC_HISTORY_DOC",
+  "title": "Documentary Background",
+  "creator": "Soundrider/Dope",
+  "licence": "CC BY 3.0",
+  "page": "https://www.jamendo.com/track/1670561",
+  "openverse_id": "1ec7ba83-38b0-43ed-83bf-f165c08846b3",
+  "licence_checked_at_openverse": true
+ },
+ "passed": true
+}
