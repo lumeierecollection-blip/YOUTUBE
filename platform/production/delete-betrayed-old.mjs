@@ -1,15 +1,15 @@
-// Deletes exactly the five private betrayed Shorts of 22 Dec 2026 (owner's request of 22 Dec 2026, "Delete the current
-// thing and do it again"). Each id is checked first: it must belong to channel 54 (betrayed), still be private and carry
+// Deletes exactly the five private comic-page betrayed Shorts uploaded late on 22 Dec 2026 (owner's answer "Replace them"
+// of 22 Dec 2026, to replace them with the paper-world versions). Earlier list: the first five, deleted in run 51171818061. Each id is checked first: it must belong to channel 54 (betrayed), still be private and carry
 // the title it was uploaded with. Anything else is left alone. Writes delete-evidence.json.
 import { writeFileSync } from "node:fs";
 import { accessToken, ytGet } from "../../scripts/autopilot/deliver.mjs";
 const CH = "UCBdsNgcXAUYPI1nBg-4nt4g";
 const OLD = {
-  YOhsNTj6YYs: "3 Things Hidden in Doctor Doom's Castle (Avengers: Doomsday) #Shorts",
-  "7pF3EbfTA2c": "Tom Holland Isn't in Avengers: Doomsday. Spider-Man Is. #Shorts",
-  frxBAwrEZC4: "Thor Had Doom Beaten. So Why Did He Stop? (Avengers: Doomsday) #Shorts",
-  "6YKk3FAmVkc": "Doctor Doom's Accent Came From a Hotel Worker #Shorts",
-  jxdvEACFBn4: "What You Missed in the Avengers: Doomsday Credits #Shorts",
+  "Et67Ttga-Ao": "Doctor Doom Once Wondered If He Was Kang #Shorts",
+  MA1Ss_GehI0: "Look What Doctor Doom Is Touching (Avengers: Doomsday) #Shorts",
+  "4Fv88twg960": "Tom Holland Isn't in Avengers: Doomsday. Spider-Man Is. #Shorts",
+  E2z5LKWbqSM: "Thor Had Doom Beaten. So Why Did He Stop? (Avengers: Doomsday) #Shorts",
+  PPiE7QbMnxc: "Doctor Doom's Accent Came From a Hotel Worker #Shorts",
 };
 const tok = await accessToken(54);
 const info = await (await fetch(`https://oauth2.googleapis.com/tokeninfo?access_token=${tok}`)).json();
