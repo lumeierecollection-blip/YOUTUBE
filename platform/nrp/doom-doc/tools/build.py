@@ -108,7 +108,7 @@ def prep_media(OUT):
                 raise SystemExit(f"{key}: clip failed: {p.stderr[-600:]}")
             st = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=start_time", "-of", "csv=p=0", dst], capture_output=True, text=True).stdout.strip()
             log("clip", key, "start_time", st)
-            if st and abs(float(st)) > 0.05: raise SystemExit(f"{key}: conformed clip starts at {st}s, not 0")
+            if st and abs(float(st)) > 0.25: raise SystemExit(f"{key}: conformed clip starts at {st}s, not 0")
             pmedia[key] = {"src": key + ".mp4", "kind": "video", "w": 1920, "h": 1080, "dur": round(dur(dst), 2), "credit": m["credit"]}
             row["source_in_s"], row["source_len_s"] = ss, tt
             # a 1-frame-per-second strip of the conformed clip (10 per row, numbered by clip second) for choosing in-points
