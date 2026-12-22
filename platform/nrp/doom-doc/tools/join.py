@@ -56,6 +56,29 @@ def loop_bed(src, total, m):
     return out
 
 
+def write_rights_log(OUT, P):
+    """Source and rights log for every picture, clip, soundbite, effect and the music, plus the research sources."""
+    prov = json.load(open(os.path.join(P, "provenance.json")))
+    src = B.J("sources.json")
+    L = ["# Avengers: Doomsday documentary: source and rights log", "",
+         "Every picture, clip and sound in the film, where it came from, who owns it and why it is used. "
+         "Copyrighted news and studio material is used in short excerpts under commentary and news reporting. "
+         "That is a fair-use argument, not a licence: it does not prevent a Content ID claim.", "", "## Pictures and footage", "",
+         "| Key | Subject | Owner | Rights | Credit | Source page | Why used |", "|---|---|---|---|---|---|---|"]
+    cell = lambda x: str(x or "").replace("|", "/").replace("\n", " ")
+    for r in prov["visual"]:
+        L.append("| " + " | ".join(cell(r.get(k)) for k in ("key", "subject", "owner", "rights", "credit", "page", "use")) + " |")
+    L += ["", "## Sound", "", "| Item | Title or words | Source | Licence or rights | Credit |", "|---|---|---|---|---|"]
+    for r in prov["audio"]:
+        row = [r.get("key") or r.get("kind"), r.get("title") or (f"\"{r['words']}\"" if r.get("words") else ""), r.get("page"),
+               r.get("licence") or "copyrighted broadcast audio, short excerpt under commentary", r.get("credit") or r.get("creator")]
+        L.append("| " + " | ".join(cell(x) for x in row) + " |")
+    L += ["", "## Research sources", ""]
+    for k in sorted(x for x in src if x.startswith("S")):
+        s = src[k]; L.append(f"- {k}: {s.get('outlet')}, \"{s.get('title')}\"{', ' + s['date'] if s.get('date') else ''}. {s.get('url')}")
+    open(os.path.join(OUT, "rights-log.md"), "w").write("\n".join(L) + "\n")
+
+
 def main(OUT):
     P = os.path.join(OUT, "prep")
     props = json.load(open(os.path.join(P, "props.json")))
@@ -143,6 +166,14 @@ def main(OUT):
     C["thumbnail_kb"] = round(os.path.getsize(os.path.join(OUT, "thumbnail.jpg")) / 1024)
     C["passed"] = bool(C["resolution"] == "1920x1080" and -17.5 < C["loudness_lufs"] < -14.5 and C["true_peak_dbtp"] <= -1.0 and (C["music_below_voice_db_min"] or 0) >= 14
                        and not C["black_stretches"] and C["extra_word_count"] <= 25 and C["thumbnail_kb"] < 2000)
+    # earshot listening pass (MIT): a written transcript of what the finished film sounds like, a picture of it, and
+    # measured levels. It helps a person find problems; it does not replace a person listening.
+    for name, args in (("earshot-timeline.txt", ["timeline", ep]), ("earshot-measure.txt", ["measure", ep]),
+                       ("earshot-sheet.log", ["sheet", mixf, "-o", os.path.join(OUT, "earshot-sheet.png"), "--video", ep])):
+        r = subprocess.run([sys.executable, "-m", "earshot", *args], capture_output=True, text=True, timeout=1800)
+        open(os.path.join(OUT, name), "w").write(r.stdout + ("\n--- stderr ---\n" + r.stderr[-4000:] if r.returncode else ""))
+        C["earshot_" + args[0]] = "ok" if r.returncode == 0 else f"failed ({r.returncode})"
+    write_rights_log(OUT, P)
     for f in ("tmp.wav", "ducked.wav", "mix.wav", "stem-voices.wav", "stem-fx.wav", "stem-music.wav", "cf.jpg", "segs.txt"):
         if os.path.exists(os.path.join(OUT, f)): os.remove(os.path.join(OUT, f))
     B.sh("sha256sum", ep); qa["episode_sha256"] = B.sha(ep)

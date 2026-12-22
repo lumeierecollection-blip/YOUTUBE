@@ -1,0 +1,43 @@
+{
+ "_note": "Silences placed in the narration: 'gaps' (seconds before a sentence) hold the film title and the chapter cards; 'bites' (after a sentence's chunk) hold real recorded soundbites from audio.json, so the narrator never speaks over a person.",
+ "gaps": {
+  "c1a": 8.2,
+  "c2a": 3.6,
+  "c3a": 3.6,
+  "c4a": 3.6,
+  "c5a": 3.6,
+  "c6a": 3.6,
+  "c7a": 3.6,
+  "c8a": 3.6
+ },
+ "bites": {
+  "o2": {
+   "id": "russo",
+   "dur": 5.6
+  },
+  "o4": {
+   "id": "unmask",
+   "dur": 6.2
+  },
+  "c1i": {
+   "id": "majors",
+   "dur": 7.6
+  },
+  "c2a": {
+   "id": "kangfilm",
+   "dur": 8.0
+  },
+  "c6e": {
+   "id": "newmask",
+   "dur": 3.9
+  },
+  "c6f": {
+   "id": "hugerisk",
+   "dur": 5.0
+  },
+  "c6h": {
+   "id": "notblowit",
+   "dur": 3.0
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "_note": "Sound for the documentary. bites: real recorded speech and crowd sound from Disney-owned news footage (ABC / On The Red Carpet / Good Morning America), cut at the source times found in the scout transcripts, each placed in a silence the narration leaves for it. sfx: rendered by earshot (MIT; sounds made by code, no recorded samples), placed sparingly (chapter cards, the title, one drop, one strike, the last line); none on the courtroom chapter. music: one licensed bed made into a seamless loop and ducked under every voice.",
+ "bites": {
+  "russo":     {"page_video": true, "page": "https://abc7.com/post/rdj-surprises-hall-audience-sdcc-dressed-new-marvel/15111140/", "match": "072824-otrc-avengerspanel", "ss": 31.4, "t": 5.6, "credit": "Hall H, San Diego Comic-Con, 27 July 2024 (On The Red Carpet / ABC7)", "words": "we give you the one person who could play victor von doom"},
+  "unmask":    {"page_video": true, "page": "https://abc7.com/post/rdj-surprises-hall-audience-sdcc-dressed-new-marvel/15111140/", "match": "072824-otrc-avengerspanel", "ss": 42.0, "t": 6.2, "credit": "Hall H, San Diego Comic-Con, 27 July 2024 (On The Red Carpet / ABC7)", "words": "", "lufs": -21},
+  "majors":    {"page_video": true, "page": "https://abc7.com/post/ant-man-and-the-wasp-quantumania-release-date-2023-jonathan-majors-kang-conqueror/12820792/", "match": "021523-wls-sanders", "ss": 16.0, "t": 7.6, "credit": "Jonathan Majors, interview with ABC7 Chicago (WLS), February 2023", "words": "kang is the guy you don't want to run into in a dark alley or a light alley"},
+  "kangfilm":  {"page_video": true, "page": "https://abc7.com/post/ant-man-and-the-wasp-quantumania-release-date-2023-jonathan-majors-kang-conqueror/12820792/", "match": "021523-wls-sanders", "ss": 0.0, "t": 8.0, "credit": "Ant-Man and the Wasp: Quantumania (Marvel Studios), as broadcast by ABC7 Chicago", "words": "take my revenge on those who banished me and i will burn them out of time", "fade_in": 0.02},
+  "newmask":   {"page_video": true, "page": "https://abc7.com/post/rdj-surprises-hall-audience-sdcc-dressed-new-marvel/15111140/", "match": "072824-otrc-avengerspanel", "ss": 60.0, "t": 3.9, "credit": "Robert Downey Jr., Hall H, 27 July 2024 (On The Red Carpet / ABC7)", "words": "new mask same task"},
+  "hugerisk":  {"page_video": true, "page": "https://abc7.com/videoClip/20161937/", "match": "121426-cc-gma-doomsday-rdj-intv", "ss": 160.7, "t": 5.0, "credit": "Robert Downey Jr., Good Morning America (ABC), December 2026", "words": "huge risk will people reject the concept even of me doing this"},
+  "notblowit": {"page_video": true, "page": "https://abc7.com/videoClip/20161937/", "match": "121426-cc-gma-doomsday-rdj-intv", "ss": 179.4, "t": 3.0, "credit": "Kevin Feige, Good Morning America (ABC), December 2026", "words": "and then we were like ok now we have to not blow it"}
+ },
+ "sfx": {
+  "rumble": {"earshot": "cut_hit/rumble", "t": 2.4, "fade": 0.8},
+  "sub":    {"earshot": "cut_hit/sub", "t": 1.2, "fade": 0.4},
+  "swell":  {"earshot": "reverse_swell/dark", "t": 4.0, "fade": 0.3},
+  "drop":   {"earshot": "pro_sub_drop/quick", "t": 2.5, "fade": 0.6},
+  "punch":  {"earshot": "cut_hit/punch", "t": 1.0, "fade": 0.3},
+  "impact": {"earshot": "pro_impact/air", "t": 4.0, "fade": 1.5}
+ },
+ "cues": [
+  {"sfx": "swell", "at": "gap:ch1-1.2", "lufs": -33},
+  {"sfx": "sub", "at": "gap:ch1+1.35", "lufs": -29},
+  {"sfx": "rumble", "at": "gap:ch1+4.75", "lufs": -31},
+  {"sfx": "rumble", "at": "gap:ch2+0.15", "lufs": -31},
+  {"sfx": "rumble", "at": "gap:ch3+0.15", "lufs": -33},
+  {"sfx": "rumble", "at": "gap:ch4+0.15", "lufs": -31},
+  {"sfx": "rumble", "at": "gap:ch5+0.15", "lufs": -31},
+  {"sfx": "rumble", "at": "gap:ch6+0.15", "lufs": -31},
+  {"sfx": "rumble", "at": "gap:ch7+0.15", "lufs": -31},
+  {"sfx": "rumble", "at": "gap:ch8+0.15", "lufs": -31},
+  {"sfx": "drop", "at": "c2c@seventy percent", "lufs": -31},
+  {"sfx": "punch", "at": "c6c@The Kang Dynasty was gone", "lufs": -32},
+  {"sfx": "impact", "at": "c8g@it chose a king", "lufs": -28}
+ ],
+ "music": {
+  "title": "Darkest Child", "creator": "Kevin MacLeod", "licence": "CC BY 4.0", "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "page": "https://incompetech.com/music/royalty-free/", "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Darkest%20Child.mp3",
+  "why": "The supplied reference (YouTube hFScrq_7oE4, 'Broken C Music | No Copyright', a 30-second villain-entry bed) states no licence that can be checked and cannot be downloaded from the build machines, so it is not used. Darkest Child has the same register: a dark sustained low pad with a slow pulse, no melody to fight the narration, and a steady level (RMS -24 to -16 dB across the track).",
+  "loop_start": 22.9, "loop_end": 226.0, "crossfade": 3.0, "fade_in": 3.0, "fade_out": 5.0, "lufs": -27,
+  "duck": {"threshold": 0.012, "ratio": 8, "attack": 30, "release": 700}
+ }
+}

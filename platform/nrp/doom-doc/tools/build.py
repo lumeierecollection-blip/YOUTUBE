@@ -75,6 +75,11 @@ def prep_media(OUT):
     pmedia, rights = {}, []
     for key, m in media["items"].items():
         row = {"key": key, **{k: m.get(k) for k in ("subject", "credit", "owner", "rights", "page", "use", "licence")}}
+        if m.get("frame_of"):
+            srcm = pmedia[m["frame_of"]]; dst = os.path.join(PUBLIC, key + ".jpg")
+            sh("ffmpeg", "-y", "-v", "error", "-ss", str(m["t"]), "-i", os.path.join(PUBLIC, srcm["src"]), "-frames:v", "1", "-q:v", "2", dst)
+            pmedia[key] = {"src": key + ".jpg", "kind": "img", "w": 1920, "h": 1080, "credit": m["credit"]}
+            row.update(sha256=sha(dst), derived_from=m["frame_of"], at_s=m["t"]); rights.append(row); continue
         url = m.get("url")
         if m.get("commons"):
             ii = commons_info(m["commons"], m.get("width", 2400))
@@ -137,9 +142,14 @@ def prep_audio_assets(OUT):
                 lic = f"{ov.get('license')} {ov.get('license_version')}"
                 if ov.get("license") not in ("cc0", "by", "pdm"): raise SystemExit(f"sfx {key}: licence {lic}")
                 s.setdefault("url", ov.get("url")); s.setdefault("page", ov.get("foreign_landing_url")); s.setdefault("creator", ov.get("creator")); s.setdefault("title", ov.get("title"))
-        b_ = get(s["url"])
-        if not b_: raise SystemExit(f"sfx {key}: download failed")
-        raw = os.path.join(A, f"raw-{key}"); open(raw, "wb").write(b_)
+        raw = os.path.join(A, f"raw-{key}.wav")
+        if s.get("earshot"):
+            sh("earshot", "sfx", "render", s["earshot"], "-o", raw, timeout=900)
+            lic = "made by earshot (MIT), synthesised by code"; s.setdefault("title", s["earshot"]); s.setdefault("page", "https://github.com/Leonxlnx/earshot")
+        else:
+            b_ = get(s["url"])
+            if not b_: raise SystemExit(f"sfx {key}: download failed")
+            open(raw, "wb").write(b_)
         dst = os.path.join(A, f"sfx-{key}.wav")
         af = f"atrim=start={s.get('ss', 0)}:duration={s.get('t', 4)},asetpts=PTS-STARTPTS,afade=t=out:st={max(0.05, s.get('t', 4) - s.get('fade', 0.4)):.3f}:d={s.get('fade', 0.4)}"
         sh("ffmpeg", "-y", "-v", "error", "-i", raw, "-af", af, "-ac", "2", "-ar", "48000", dst); os.remove(raw)
@@ -188,11 +198,16 @@ def resolve_edl(T, pmedia):
     cue = make_cue(T)
     shots = []
     for i, s in enumerate(edl["shots"]):
-        s = dict(s); s["start"] = round(cue(s.pop("at")), 3)
+        s = dict(s); s["start"] = 0.0 if i == 0 else round(cue(s.pop("at")), 3)
+        s.pop("at", None)
         shots.append(s)
     for i, s in enumerate(shots):
         s["end"] = shots[i + 1]["start"] if i + 1 < len(shots) else round(T["duration"], 3)
         if s["end"] <= s["start"]: raise SystemExit(f"shot {s['id']} has no length ({s['start']} -> {s['end']})")
+        # sync: [cue, source second] -> the clip's in-point is chosen so that source second plays exactly at the cue
+        if s.get("sync"):
+            c, src = s.pop("sync"); s["in"] = round(src - (cue(c) - s["start"]) * s.get("rate", 1), 3)
+            if s["in"] < 0: log(f"WARNING shot {s['id']}: sync wants in={s['in']}, clamped to 0"); s["in"] = 0.0
         # beats: {"field.path": cue} -> seconds from shot start
         for path, c in (s.pop("beats", {}) or {}).items():
             v = round(cue(c) - s["start"], 3)
@@ -207,6 +222,20 @@ def resolve_edl(T, pmedia):
             m = pmedia[s["media"]]; need = (s["end"] - s["start"]) * (s.get("rate", 1)) + s.get("in", 0)
             if need > m["dur"] + 0.05: log(f"WARNING shot {s['id']}: clip {s['media']} is {m['dur']}s, shot needs {need:.2f}s (last frame holds)")
     overlays = []
+    at = edl.get("auto_tags")
+    if at:  # one claim tag per run of sentences that share a tag (and tag text) inside a chapter; scene lines get none
+        sc = J("script.json"); texts = at.get("text", {}); runs = []
+        for ch in sc["chapters"]:
+            prev = None
+            for se in ch["sentences"]:
+                key = (se["tag"], texts.get(se["id"], ""))
+                if se["tag"] in ("scene", None) or se["id"] in at.get("skip", []): prev = None; continue
+                if prev and prev[0] == key: prev[2] = se["id"]
+                else: prev = [key, se["id"], se["id"]]; runs.append(prev)
+        for (tag, txt), a, b in runs:
+            o = {"kind": "tag", "tag": tag, "from": f"{a}+0.15", "to": f"{b}:end"}
+            if txt: o["text"] = txt
+            edl.setdefault("overlays", []).append(o)
     for i, o in enumerate(edl.get("overlays", [])):
         o = dict(o); o["start"] = round(cue(o.pop("from")), 3); o["end"] = round(cue(o.pop("to")), 3); o.setdefault("id", f"ov{i}")
         overlays.append(o)

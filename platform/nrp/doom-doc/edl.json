@@ -1,0 +1,1801 @@
+{
+ "_note": "The shot list. Each shot starts at a narration cue (sentence id, id@phrase, gap:chapter, bite:id, with +/- seconds) and runs to the next shot. sync puts a source second of a clip exactly on a cue, so soundbites play against their own picture. beats turn cues into in-shot times. Claim tags are made from the script's own tags.",
+ "auto_tags": {
+  "skip": [
+   "c4c",
+   "c8f",
+   "c8g"
+  ],
+  "text": {
+   "c1d": "Michael Waldron, 2021",
+   "c1g": "Kevin Feige to ComicBook.com, Jul 2022",
+   "c1h": "trade reports, 2022",
+   "c1i": "Jeff Loveness",
+   "c2g": "Kevin Feige to Empire, Nov 2026",
+   "c2h": "Kevin Feige, Jul 2025",
+   "c2i": "Kevin Feige, Jul 2025",
+   "c3c": "trade reports, 2023",
+   "c3d": "trade reports, 2023",
+   "c3e": "Variety, Nov 2023",
+   "c4b": "The Hollywood Reporter, Feb 2024",
+   "c4d": "Kevin Feige to Entertainment Weekly",
+   "c4e": "Kevin Feige to Empire",
+   "c5f": "Kevin Feige, 2025 and 2026",
+   "c6a": "trade reports, Jul 2024",
+   "c6d": "Hall H, Jul 2024",
+   "c6e": "Hall H, Jul 2024",
+   "c6f": "Kevin Feige",
+   "c6h": "Good Morning America, Dec 2026",
+   "c8c": "Kevin Feige"
+  }
+ },
+ "shots": [
+  {
+   "id": "op1",
+   "kind": "picture",
+   "at": "o1",
+   "media": "hallh",
+   "in": 0.0,
+   "from": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "to": [
+    0.5,
+    0.48,
+    1.06
+   ],
+   "caption": "Hall H, San Diego",
+   "captionSub": "27 July 2024"
+  },
+  {
+   "id": "op2",
+   "kind": "picture",
+   "at": "o2",
+   "media": "hallh",
+   "in": 12.0,
+   "from": [
+    0.5,
+    0.5,
+    1.04
+   ],
+   "to": [
+    0.5,
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "id": "op3",
+   "kind": "picture",
+   "at": "bite:russo",
+   "media": "hallh",
+   "sync": [
+    "bite:russo",
+    31.4
+   ],
+   "from": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "to": [
+    0.5,
+    0.5,
+    1.03
+   ]
+  },
+  {
+   "id": "op4",
+   "kind": "picture",
+   "at": "o3",
+   "media": "hallh",
+   "sync": [
+    "bite:unmask",
+    42.0
+   ],
+   "from": [
+    0.5,
+    0.45,
+    1.0
+   ],
+   "to": [
+    0.5,
+    0.42,
+    1.08
+   ],
+   "hold": [
+    0.05,
+    0.3
+   ]
+  },
+  {
+   "id": "op5",
+   "kind": "picture",
+   "at": "o5",
+   "media": "rdjHallH",
+   "from": [
+    0.5,
+    0.4,
+    1.0
+   ],
+   "to": [
+    0.5,
+    0.36,
+    1.08
+   ]
+  },
+  {
+   "id": "op6",
+   "kind": "picture",
+   "at": "o5@As Doctor Doom",
+   "media": "doomStill",
+   "from": [
+    0.5,
+    0.42,
+    1.04
+   ],
+   "to": [
+    0.5,
+    0.4,
+    1.12
+   ]
+  },
+  {
+   "id": "op7",
+   "kind": "picture",
+   "at": "o6",
+   "media": "trailer",
+   "in": 0.0,
+   "from": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "to": [
+    0.5,
+    0.5,
+    1.05
+   ]
+  },
+  {
+   "id": "op8",
+   "kind": "picture",
+   "at": "o7",
+   "media": "gma22",
+   "in": 52.0,
+   "from": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "to": [
+    0.5,
+    0.5,
+    1.05
+   ]
+  },
+  {
+   "id": "op9",
+   "kind": "picture",
+   "at": "o7@His name was Kang",
+   "media": "majors23",
+   "in": 82.0,
+   "from": [
+    0.5,
+    0.45,
+    1.0
+   ],
+   "to": [
+    0.5,
+    0.42,
+    1.06
+   ]
+  },
+  {
+   "id": "op10",
+   "kind": "timeline",
+   "at": "o8",
+   "events": [
+    {
+     "date": "2021-07-14",
+     "label": "Loki finale: He Who Remains",
+     "who": "kang",
+     "sub": "JUL 2021"
+    },
+    {
+     "date": "2022-07-23",
+     "label": "The Kang Dynasty announced",
+     "who": "kang",
+     "sub": "JUL 2022"
+    },
+    {
+     "date": "2023-02-17",
+     "label": "Quantumania opens",
+     "who": "kang",
+     "sub": "FEB 2023"
+    },
+    {
+     "date": "2023-12-18",
+     "label": "Verdict; Marvel parts ways",
+     "who": "loss",
+     "sub": "DEC 2023"
+    },
+    {
+     "date": "2024-07-27",
+     "label": "Doom revealed in Hall H",
+     "who": "doom",
+     "sub": "JUL 2024"
+    },
+    {
+     "date": "2026-12-18",
+     "label": "Avengers: Doomsday opens",
+     "who": "doom",
+     "sub": "DEC 2026"
+    }
+   ],
+   "camera": [
+    [
+     0,
+     2024.0,
+     0.3
+    ],
+    [
+     8,
+     2024.4,
+     0.31
+    ]
+   ]
+  },
+  {
+   "id": "title",
+   "kind": "title",
+   "at": "gap:ch1",
+   "subtitle": "THE STORY BEHIND AVENGERS: DOOMSDAY",
+   "media": "doomStill"
+  },
+  {
+   "id": "ch1",
+   "kind": "chapter",
+   "at": "gap:ch1+4.6",
+   "number": 1,
+   "title": "The Conqueror",
+   "media": "kangFrame"
+  },
+  {
+   "id": "c1a",
+   "kind": "statement",
+   "at": "c1a",
+   "lines": [
+    {
+     "text": "LOKI · SEASON 1 · EPISODE 6",
+     "small": true
+    },
+    {
+     "text": "14 July 2021"
+    },
+    {
+     "text": "THE FINALE",
+     "small": true,
+     "at": 1.2
+    }
+   ]
+  },
+  {
+   "id": "c1b",
+   "kind": "picture",
+   "at": "c1b@He is played by",
+   "media": "majorsPremiere",
+   "from": [
+    0.5,
+    0.3,
+    1.0
+   ],
+   "to": [
+    0.5,
+    0.28,
+    1.06
+   ],
+   "caption": "Jonathan Majors",
+   "captionSub": "He Who Remains in Loki; Kang in the films"
+  },
+  {
+   "id": "c1c",
+   "kind": "picture",
+   "at": "c1c",
+   "media": "multiverseLogo",
+   "from": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "to": [
+    0.5,
+    0.5,
+    1.08
+   ]
+  },
+  {
+   "id": "c1d",
+   "kind": "picture",
+   "at": "c1d",
+   "media": "qpremiere",
+   "in": 44.0,
+   "from": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "to": [
+    0.5,
+    0.48,
+    1.05
+   ]
+  },
+  {
+   "id": "c1e",
+   "kind": "picture",
+   "at": "c1e",
+   "media": "gma22",
+   "in": 18.0,
+   "from": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "to": [
+    0.5,
+    0.5,
+    1.04
+   ]
+  },
+  {
+   "id": "c1e2",
+   "kind": "picture",
+   "at": "c1e@laid out",
+   "media": "kdStage",
+   "from": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "to": [
+    0.42,
+    0.42,
+    1.18
+   ]
+  },
+  {
+   "id": "c1f",
+   "kind": "slate",
+   "at": "c1f",
+   "kicker": "ANNOUNCED IN HALL H · 23 JULY 2022",
+   "heading": "How the Multiverse Saga would end",
+   "step": 0.3,
+   "rows": [
+    {
+     "title": "Ant-Man and the Wasp: Quantumania",
+     "date": "FEB 2023"
+    },
+    {
+     "title": "Avengers: The Kang Dynasty",
+     "date": "MAY 2025",
+     "key": true
+    },
+    {
+     "title": "Avengers: Secret Wars",
+     "date": "NOV 2025"
+    }
+   ],
+   "source": "Source: Marvel.com, 23 Jul 2022"
+  },
+  {
+   "id": "c1g",
+   "kind": "picture",
+   "at": "c1g",
+   "media": "sdcc22cast",
+   "from": [
+    0.5,
+    0.45,
+    1.0
+   ],
+   "to": [
+    0.55,
+    0.42,
+    1.1
+   ]
+  },
+  {
+   "id": "c1h",
+   "kind": "record",
+   "at": "c1h",
+   "heading": "The team for The Kang Dynasty",
+   "items": [
+    {
+     "date": "2022",
+     "text": "Director: Destin Daniel Cretton (Shang-Chi)",
+     "at": 0.4
+    },
+    {
+     "date": "SEP 2022",
+     "text": "Writer: Jeff Loveness",
+     "at": 0,
+     "color": "#ECE8E0"
+    }
+   ],
+   "beats": {
+    "items.1.at": "c1h@In September"
+   },
+   "source": "Reported by Deadline and others; via Wikipedia"
+  },
+  {
+   "id": "c1i",
+   "kind": "picture",
+   "at": "c1i",
+   "media": "quantD23",
+   "from": [
+    0.16,
+    0.4,
+    1.55
+   ],
+   "to": [
+    0.17,
+    0.36,
+    1.7
+   ]
+  },
+  {
+   "id": "c1i2",
+   "kind": "picture",
+   "at": "c1i@He called Kang",
+   "media": "qpremiere",
+   "in": 59.0,
+   "from": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "to": [
+    0.5,
+    0.48,
+    1.05
+   ]
+  },
+  {
+   "id": "c1bite",
+   "kind": "picture",
+   "at": "bite:majors",
+   "media": "majors23",
+   "sync": [
+    "bite:majors",
+    16.0
+   ],
+   "caption": "Jonathan Majors",
+   "captionSub": "ABC7 Chicago, February 2023"
+  },
+  {
+   "id": "ch2",
+   "kind": "chapter",
+   "at": "gap:ch2",
+   "number": 2,
+   "title": "The First Crack",
+   "media": "qpremiere"
+  },
+  {
+   "id": "c2a",
+   "kind": "statement",
+   "at": "c2a",
+   "media": "qpremiere",
+   "in": 5.0,
+   "mediaOpacity": 0.3,
+   "lines": [
+    {
+     "text": "ANT-MAN AND THE WASP: QUANTUMANIA",
+     "small": true
+    },
+    {
+     "text": "In theaters 17 Feb 2023"
+    }
+   ]
+  },
+  {
+   "id": "c2bite",
+   "kind": "picture",
+   "at": "bite:kangfilm",
+   "media": "majors23",
+   "sync": [
+    "bite:kangfilm",
+    0.0
+   ],
+   "credit": "Footage: Ant-Man and the Wasp: Quantumania (Marvel Studios), via ABC7 Chicago"
+  },
+  {
+   "id": "c2b",
+   "kind": "bars",
+   "at": "c2b",
+   "heading": "Opening weekend, North America",
+   "subheading": "Ant-Man films",
+   "bars": [
+    {
+     "label": "Ant-Man",
+     "note": "2015",
+     "value": 57.2
+    },
+    {
+     "label": "Ant-Man and the Wasp",
+     "note": "2018",
+     "value": 75.8
+    },
+    {
+     "label": "Quantumania",
+     "note": "2023",
+     "value": 106.1,
+     "color": "#7B6CB4"
+    }
+   ],
+   "source": "Box Office Mojo figures, via Wikipedia"
+  },
+  {
+   "id": "c2c",
+   "kind": "drop",
+   "at": "c2c",
+   "heading": "Quantumania, North America",
+   "subheading": "First weekend to second weekend",
+   "a": {
+    "label": "Weekend 1",
+    "value": 106.1
+   },
+   "b": {
+    "label": "Weekend 2",
+    "value": 32.2
+   },
+   "note": "At the time, the steepest second-weekend fall of any Marvel Studios film",
+   "beats": {
+    "dropAt": "c2c@seventy percent"
+   },
+   "source": "Box Office Mojo figures, via Wikipedia"
+  },
+  {
+   "id": "c2d",
+   "kind": "bars",
+   "at": "c2d",
+   "horizontal": true,
+   "heading": "Worldwide total",
+   "bars": [
+    {
+     "label": "Ant-Man (2015)",
+     "value": 519.3
+    },
+    {
+     "label": "Ant-Man and the Wasp (2018)",
+     "value": 622.7
+    },
+    {
+     "label": "Quantumania (2023)",
+     "value": 476.1,
+     "color": "#B5473A"
+    }
+   ],
+   "source": "Box Office Mojo figures, via Wikipedia"
+  },
+  {
+   "id": "c2e",
+   "kind": "statement",
+   "at": "c2e",
+   "lines": [
+    {
+     "text": "ROTTEN TOMATOES",
+     "small": true
+    },
+    {
+     "text": "46%"
+    },
+    {
+     "text": "CINEMASCORE",
+     "small": true,
+     "at": 0
+    },
+    {
+     "text": "B",
+     "at": 0
+    }
+   ],
+   "beats": {
+    "lines.2.at": "c2e@audiences",
+    "lines.3.at": "c2e@audiences+0.3"
+   }
+  },
+  {
+   "id": "c2f",
+   "kind": "picture",
+   "at": "c2f",
+   "media": "majors23",
+   "in": 84.0,
+   "from": [
+    0.5,
+    0.42,
+    1.0
+   ],
+   "to": [
+    0.5,
+    0.4,
+    1.07
+   ]
+  },
+  {
+   "id": "c2g",
+   "kind": "quote",
+   "at": "c2g",
+   "media": "feigeGS",
+   "lines": [
+    {
+     "text": "Quantumania was not received the way we would have liked."
+    }
+   ],
+   "who": "Kevin Feige",
+   "where": "Empire, November 2026 (via Variety)",
+   "from": [
+    0.5,
+    0.3,
+    1.0
+   ]
+  },
+  {
+   "id": "c2h",
+   "kind": "quote",
+   "at": "c2h",
+   "media": "feigeGS",
+   "size": 50,
+   "lines": [
+    {
+     "text": "We had started to realize that Kang wasn’t big enough, wasn’t Thanos."
+    }
+   ],
+   "who": "Kevin Feige",
+   "where": "Press event, July 2025 (via GamesRadar+)",
+   "from": [
+    0.55,
+    0.3,
+    1.08
+   ]
+  },
+  {
+   "id": "c2i",
+   "kind": "quote",
+   "at": "c2i",
+   "media": "feigeGS",
+   "size": 50,
+   "lines": [
+    {
+     "text": "I had started talking with Robert [Downey Jr.] about this audacious idea before Ant-Man 3 even came out."
+    }
+   ],
+   "who": "Kevin Feige",
+   "where": "Press event, July 2025 (via GamesRadar+)",
+   "from": [
+    0.45,
+    0.3,
+    1.12
+   ]
+  },
+  {
+   "id": "c2j",
+   "kind": "timeline",
+   "at": "c2j",
+   "events": [
+    {
+     "date": "2022-07-23",
+     "label": "The Kang Dynasty announced",
+     "who": "kang",
+     "sub": "JUL 2022",
+     "up": true
+    },
+    {
+     "date": "2023-01-10",
+     "label": "Feige says Downey talks had begun",
+     "who": "doom",
+     "sub": "BEFORE FEB 2023",
+     "up": true,
+     "at": 0.9
+    },
+    {
+     "date": "2023-02-17",
+     "label": "Quantumania opens",
+     "who": "kang",
+     "sub": "FEB 2023",
+     "up": false,
+     "at": 0.4
+    }
+   ],
+   "camera": [
+    [
+     0,
+     2022.8,
+     1.0
+    ],
+    [
+     3,
+     2023.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "ch3",
+   "kind": "chapter",
+   "at": "gap:ch3",
+   "number": 3,
+   "title": "The Case",
+   "media": "drops23",
+   "in": 6.0
+  },
+  {
+   "id": "c3a",
+   "kind": "statement",
+   "at": "c3a",
+   "media": "drops23",
+   "in": 6.0,
+   "mediaOpacity": 0.3,
+   "lines": [
+    {
+     "text": "25 MARCH 2023",
+     "small": true
+    },
+    {
+     "text": "Arrested in New York"
+    }
+   ]
+  },
+  {
+   "id": "c3b",
+   "kind": "picture",
+   "at": "c3b",
+   "media": "drops23",
+   "in": 28.0,
+   "from": [
+    0.5,
+    0.45,
+    1.0
+   ],
+   "to": [
+    0.5,
+    0.45,
+    1.05
+   ]
+  },
+  {
+   "id": "c3c",
+   "kind": "record",
+   "at": "c3c",
+   "heading": "While the case went on",
+   "media": "drops23",
+   "in": 8.0,
+   "items": [
+    {
+     "date": "2023",
+     "text": "Majors stays attached to both Avengers films (reported)",
+     "at": 0.4
+    },
+    {
+     "date": "MAY 2023",
+     "text": "Writer Jeff Loveness reported to have left",
+     "at": 0
+    },
+    {
+     "date": "JUN 2023",
+     "text": "The Kang Dynasty moves to May 2026",
+     "at": 0
+    },
+    {
+     "date": "NOV 2023",
+     "text": "Variety: Marvel discussed a move toward Doctor Doom",
+     "at": 0,
+     "color": "#5F7F4A"
+    },
+    {
+     "date": "NOV 2023",
+     "text": "Director Destin Daniel Cretton steps away",
+     "at": 0
+    }
+   ],
+   "beats": {
+    "items.1.at": "c3d@In May",
+    "items.2.at": "c3d@In June",
+    "items.3.at": "c3e",
+    "items.4.at": "c3e@That same month"
+   },
+   "source": "Variety, Deadline, The Hollywood Reporter; via Wikipedia"
+  },
+  {
+   "id": "c3f",
+   "kind": "record",
+   "at": "c3f",
+   "heading": "The People v. Jonathan Majors",
+   "media": "drops23",
+   "in": 10.0,
+   "items": [
+    {
+     "date": "29 NOV 2023",
+     "text": "Trial begins in Manhattan",
+     "at": 0.4
+    },
+    {
+     "date": "18 DEC 2023",
+     "text": "Guilty: reckless assault (3rd degree); harassment (a violation). Acquitted of two other charges.",
+     "at": 0,
+     "color": "#B5473A"
+    },
+    {
+     "date": "18 DEC 2023",
+     "text": "Marvel Studios parts ways with Majors",
+     "at": 0,
+     "color": "#B5473A"
+    },
+    {
+     "date": "8 APR 2024",
+     "text": "Sentenced to a 52-week intervention program",
+     "at": 0
+    }
+   ],
+   "beats": {
+    "items.1.at": "c3g",
+    "items.2.at": "c3h",
+    "items.3.at": "c3i"
+   },
+   "source": "ABC News / Associated Press, 18 Dec 2023 and 8 Apr 2024"
+  },
+  {
+   "id": "c3j",
+   "kind": "picture",
+   "at": "c3j",
+   "media": "kdLogo",
+   "from": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "to": [
+    0.5,
+    0.5,
+    1.08
+   ],
+   "grade": 0.15
+  },
+  {
+   "id": "ch4",
+   "kind": "chapter",
+   "at": "gap:ch4",
+   "number": 4,
+   "title": "The Pivot",
+   "media": "kdLogo"
+  },
+  {
+   "id": "c4a",
+   "kind": "statement",
+   "at": "c4a",
+   "lines": [
+    {
+     "text": "What is known",
+     "at": 0
+    },
+    {
+     "text": "What is claimed",
+     "at": 0,
+     "color": "#C9A45C"
+    }
+   ],
+   "beats": {
+    "lines.0.at": "c4a@This is where",
+    "lines.1.at": "c4a@and what is claimed"
+   }
+  },
+  {
+   "id": "c4b",
+   "kind": "statement",
+   "at": "c4b",
+   "size": 84,
+   "lines": [
+    {
+     "text": "THE HOLLYWOOD REPORTER · FEB 2024",
+     "small": true
+    },
+    {
+     "text": "Shrink Kang’s role",
+     "at": 0
+    },
+    {
+     "text": "or remove him entirely",
+     "at": 0
+    }
+   ],
+   "beats": {
+    "lines.1.at": "c4b@to shrink",
+    "lines.2.at": "c4b@or remove"
+   }
+  },
+  {
+   "id": "c4c",
+   "kind": "headline",
+   "at": "c4c",
+   "outlet": "VARIETY",
+   "date": "17 NOV 2026",
+   "text": "Marvel Started Planning for Robert Downey Jr.’s Doctor Doom Before Jonathan Majors Was Fired and ‘Avengers: The Kang Dynasty’ Fell Apart, Says Kevin Feige",
+   "highlight": [
+    9,
+    13
+   ],
+   "highlightAt": 1.4
+  },
+  {
+   "id": "c4c2",
+   "kind": "quote",
+   "at": "c4c@that people assume",
+   "media": "feigeGS",
+   "size": 46,
+   "lines": [
+    {
+     "text": "People think there was a cause-and-effect with Jonathan’s issues, and that certainly accelerated some things."
+    },
+    {
+     "text": "But the Doom of it all was well underway before that…",
+     "at": 0
+    }
+   ],
+   "beats": {
+    "lines.1.at": "c4c@But, he said",
+    "byAt": "c4c@that people assume+0.8"
+   },
+   "who": "Kevin Feige",
+   "where": "Empire, November 2026 (via Variety)",
+   "from": [
+    0.5,
+    0.3,
+    1.04
+   ]
+  },
+  {
+   "id": "c4d",
+   "kind": "quote",
+   "at": "c4d",
+   "media": "feigeGS",
+   "size": 50,
+   "lines": [
+    {
+     "text": "We really were talking about building it in even the earliest of Kang Dynasty stories."
+    },
+    {
+     "text": "That movie led to Doom.",
+     "at": 0
+    }
+   ],
+   "beats": {
+    "lines.1.at": "c4d@that movie led"
+   },
+   "who": "Kevin Feige",
+   "where": "Entertainment Weekly, November 2026 (via SuperHeroHype)",
+   "from": [
+    0.42,
+    0.3,
+    1.1
+   ]
+  },
+  {
+   "id": "c4e",
+   "kind": "quote",
+   "at": "c4e",
+   "media": "feigeGS",
+   "size": 50,
+   "lines": [
+    {
+     "text": "It probably would still have been called ‘The Kang Dynasty,’ but it would have been a set-up for Doom."
+    }
+   ],
+   "who": "Kevin Feige",
+   "where": "Empire, November 2026 (via Variety)",
+   "from": [
+    0.55,
+    0.28,
+    1.16
+   ]
+  },
+  {
+   "id": "c4f",
+   "kind": "timeline",
+   "at": "c4f",
+   "events": [
+    {
+     "date": "2023-01-10",
+     "label": "Feige says Downey talks had begun",
+     "who": "doom",
+     "sub": "BEFORE FEB 2023",
+     "up": true,
+     "at": 0
+    },
+    {
+     "date": "2023-02-17",
+     "label": "Quantumania opens",
+     "who": "kang",
+     "sub": "FEB 2023",
+     "up": false,
+     "at": 0
+    },
+    {
+     "date": "2023-03-25",
+     "label": "Majors arrested",
+     "who": "loss",
+     "sub": "MAR 2023",
+     "up": true,
+     "at": 0
+    },
+    {
+     "date": "2023-11-10",
+     "label": "Variety: Doom option discussed",
+     "who": "doom",
+     "sub": "NOV 2023",
+     "up": true,
+     "at": 0
+    },
+    {
+     "date": "2023-12-18",
+     "label": "Verdict; Marvel parts ways",
+     "who": "loss",
+     "sub": "DEC 2023",
+     "up": false,
+     "at": 0
+    }
+   ],
+   "camera": [
+    [
+     0,
+     2023.2,
+     0.85
+    ],
+    [
+     9,
+     2023.45,
+     0.9
+    ]
+   ],
+   "beats": {
+    "events.3.at": "c4f@Doom was being",
+    "events.4.at": "c4f@a month before",
+    "events.0.at": "c4f@Feige says",
+    "events.1.at": "c4f@Feige says+0.4",
+    "events.2.at": "c4f@What the public"
+   }
+  },
+  {
+   "id": "c4g",
+   "kind": "picture",
+   "at": "c4g",
+   "media": "kangFrame2",
+   "from": [
+    0.5,
+    0.42,
+    1.12
+   ],
+   "to": [
+    0.5,
+    0.45,
+    1.0
+   ],
+   "grade": 0.35
+  },
+  {
+   "id": "ch5",
+   "kind": "chapter",
+   "at": "gap:ch5",
+   "number": 5,
+   "title": "Why Doom",
+   "media": "doomStill2"
+  },
+  {
+   "id": "c5a",
+   "kind": "statement",
+   "at": "c5a",
+   "lines": [
+    {
+     "text": "FIRST APPEARANCE",
+     "small": true
+    },
+    {
+     "text": "Fantastic Four #5"
+    },
+    {
+     "text": "JULY 1962 · STAN LEE AND JACK KIRBY",
+     "small": true,
+     "at": 1.0
+    }
+   ]
+  },
+  {
+   "id": "c5b",
+   "kind": "picture",
+   "at": "c5b",
+   "media": "doomStill2",
+   "from": [
+    0.5,
+    0.4,
+    1.0
+   ],
+   "to": [
+    0.5,
+    0.38,
+    1.08
+   ],
+   "caption": "Victor von Doom",
+   "captionSub": "Scientist, sorcerer, ruler of Latveria"
+  },
+  {
+   "id": "c5c",
+   "kind": "statement",
+   "at": "c5c",
+   "media": "swLogo",
+   "mediaOpacity": 0.22,
+   "lines": [
+    {
+     "text": "SECRET WARS · 2015 COMIC",
+     "small": true
+    },
+    {
+     "text": "Doom rules what is left of the multiverse"
+    }
+   ],
+   "size": 84
+  },
+  {
+   "id": "c5d",
+   "kind": "record",
+   "at": "c5d",
+   "heading": "Who could use Doom on film",
+   "items": [
+    {
+     "date": "UNTIL 2019",
+     "text": "Fantastic Four and Doom: film rights held by 20th Century Fox",
+     "at": 0.4
+    },
+    {
+     "date": "20 MAR 2019",
+     "text": "Disney completes its purchase of Fox",
+     "at": 0,
+     "color": "#5F7F4A"
+    }
+   ],
+   "beats": {
+    "items.1.at": "c5e"
+   },
+   "source": "Wikipedia: Acquisition of 21st Century Fox by Disney"
+  },
+  {
+   "id": "c5f",
+   "kind": "quote",
+   "at": "c5f",
+   "media": "feigeGS",
+   "size": 52,
+   "lines": [
+    {
+     "text": "People who know the Secret Wars comic books know Doom is a huge part of that."
+    }
+   ],
+   "who": "Kevin Feige",
+   "where": "Entertainment Weekly, November 2026 (via SuperHeroHype)",
+   "from": [
+    0.5,
+    0.3,
+    1.02
+   ]
+  },
+  {
+   "id": "c5f2",
+   "kind": "quote",
+   "at": "c5f@there was only one",
+   "media": "feigeGS",
+   "size": 60,
+   "lines": [
+    {
+     "text": "There was only one character that could be like Thanos."
+    }
+   ],
+   "who": "Kevin Feige",
+   "where": "Press event, July 2025 (via GamesRadar+)",
+   "from": [
+    0.5,
+    0.26,
+    1.14
+   ]
+  },
+  {
+   "id": "c5g",
+   "kind": "compare",
+   "at": "c5g",
+   "left": {
+    "name": "KANG",
+    "media": "kangFrame",
+    "rows": [
+     {
+      "label": "ON SCREEN",
+      "value": "Two Loki seasons, one film",
+      "at": 0
+     },
+     {
+      "label": "LAST FILM",
+      "value": "Quantumania: 46% on RT",
+      "at": 0
+     }
+    ]
+   },
+   "right": {
+    "name": "DOOM",
+    "media": "doomStill",
+    "rows": [
+     {
+      "label": "IN COMICS",
+      "value": "Since 1962",
+      "at": 0
+     },
+     {
+      "label": "SECRET WARS",
+      "value": "The lead role",
+      "at": 0
+     }
+    ]
+   },
+   "beats": {
+    "left.rows.0.at": "c5g@Kang had",
+    "left.rows.1.at": "c5g@one divisive",
+    "right.rows.0.at": "c5g@Doom had",
+    "right.rows.1.at": "c5g@and the lead"
+   },
+   "source": "Wikipedia; Rotten Tomatoes"
+  },
+  {
+   "id": "ch6",
+   "kind": "chapter",
+   "at": "gap:ch6",
+   "number": 6,
+   "title": "The Return",
+   "media": "rdjHallH"
+  },
+  {
+   "id": "c6a",
+   "kind": "picture",
+   "at": "c6a",
+   "media": "swLogoStage",
+   "from": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "to": [
+    0.5,
+    0.55,
+    1.1
+   ],
+   "caption": "Anthony and Joe Russo",
+   "captionSub": "Directors of Infinity War and Endgame"
+  },
+  {
+   "id": "c6b",
+   "kind": "picture",
+   "at": "c6b",
+   "media": "hallh",
+   "in": 76.0
+  },
+  {
+   "id": "c6c",
+   "kind": "slate",
+   "at": "c6c",
+   "kicker": "HALL H · 27 JULY 2024",
+   "heading": "The next two Avengers films",
+   "rows": [
+    {
+     "title": "Avengers: The Kang Dynasty",
+     "date": "MAY 2026",
+     "key": true,
+     "newTitle": "Avengers: Doomsday"
+    },
+    {
+     "title": "Avengers: Secret Wars",
+     "date": "MAY 2027"
+    }
+   ],
+   "beats": {
+    "rows.0.strikeAt": "c6c@The Kang Dynasty was",
+    "rows.0.newAt": "c6c@In its place"
+   },
+   "source": "Source: The Walt Disney Company, 27 Jul 2024"
+  },
+  {
+   "id": "c6d",
+   "kind": "picture",
+   "at": "c6d",
+   "media": "hallh",
+   "in": 46.0,
+   "from": [
+    0.5,
+    0.45,
+    1.06
+   ],
+   "to": [
+    0.5,
+    0.45,
+    1.0
+   ]
+  },
+  {
+   "id": "c6e",
+   "kind": "picture",
+   "at": "c6e",
+   "media": "hallh",
+   "sync": [
+    "bite:newmask",
+    60.0
+   ],
+   "credit": false
+  },
+  {
+   "id": "c6bite1",
+   "kind": "picture",
+   "at": "bite:newmask",
+   "media": "hallh",
+   "sync": [
+    "bite:newmask",
+    60.0
+   ],
+   "caption": "Robert Downey Jr.",
+   "captionSub": "Hall H, 27 July 2024"
+  },
+  {
+   "id": "c6f",
+   "kind": "picture",
+   "at": "c6f",
+   "media": "doomStill",
+   "from": [
+    0.5,
+    0.4,
+    1.0
+   ],
+   "to": [
+    0.5,
+    0.38,
+    1.07
+   ]
+  },
+  {
+   "id": "c6f2",
+   "kind": "statement",
+   "at": "c6f@Feige’s answer",
+   "media": "doomStill",
+   "mediaOpacity": 0.2,
+   "lines": [
+    {
+     "text": "KEVIN FEIGE",
+     "small": true
+    },
+    {
+     "text": "Doom is not a variant of Tony Stark"
+    }
+   ],
+   "size": 84
+  },
+  {
+   "id": "c6bite2",
+   "kind": "picture",
+   "at": "bite:hugerisk",
+   "media": "gma26",
+   "sync": [
+    "bite:hugerisk",
+    20.7
+   ],
+   "caption": "Robert Downey Jr.",
+   "captionSub": "Good Morning America, December 2026"
+  },
+  {
+   "id": "c6h",
+   "kind": "picture",
+   "at": "c6h",
+   "media": "gma26",
+   "sync": [
+    "bite:notblowit",
+    39.4
+   ],
+   "credit": false
+  },
+  {
+   "id": "c6bite3",
+   "kind": "picture",
+   "at": "bite:notblowit",
+   "media": "gma26",
+   "sync": [
+    "bite:notblowit",
+    39.4
+   ],
+   "caption": "Kevin Feige",
+   "captionSub": "Good Morning America, December 2026"
+  },
+  {
+   "id": "c6g",
+   "kind": "timeline",
+   "at": "c6g",
+   "events": [
+    {
+     "date": "2024-07-27",
+     "label": "Doom revealed in Hall H",
+     "who": "doom",
+     "sub": "JUL 2024",
+     "at": 0.3
+    },
+    {
+     "date": "2025-04-15",
+     "label": "Filming begins",
+     "who": "neutral",
+     "sub": "APR 2025",
+     "up": false,
+     "at": 0
+    },
+    {
+     "date": "2025-05-15",
+     "label": "Moved to December 2026",
+     "who": "neutral",
+     "sub": "MAY 2025",
+     "up": true,
+     "at": 0
+    },
+    {
+     "date": "2025-07-25",
+     "label": "Doom in First Steps credits scene",
+     "who": "doom",
+     "sub": "JUL 2025",
+     "up": false,
+     "at": 0
+    },
+    {
+     "date": "2026-12-18",
+     "label": "Avengers: Doomsday opens",
+     "who": "doom",
+     "sub": "DEC 2026",
+     "up": true,
+     "at": 0
+    },
+    {
+     "date": "2027-12-17",
+     "label": "Avengers: Secret Wars",
+     "who": "neutral",
+     "sub": "DEC 2027",
+     "up": false,
+     "at": 0
+    }
+   ],
+   "camera": [
+    [
+     0,
+     2025.0,
+     0.6
+    ],
+    [
+     6,
+     2025.8,
+     0.6
+    ],
+    [
+     12,
+     2026.4,
+     0.55
+    ]
+   ],
+   "beats": {
+    "events.1.at": "c6g",
+    "events.2.at": "c6g@A month later",
+    "events.4.at": "c6g@December eighteenth",
+    "events.5.at": "c6g@and Secret Wars",
+    "events.3.at": "c6i"
+   }
+  },
+  {
+   "id": "ch7",
+   "kind": "chapter",
+   "at": "gap:ch7",
+   "number": 7,
+   "title": "Doomsday",
+   "media": "doomsdayLogo"
+  },
+  {
+   "id": "c7a",
+   "kind": "statement",
+   "at": "c7a",
+   "media": "premiere26",
+   "in": 12.0,
+   "mediaOpacity": 0.35,
+   "lines": [
+    {
+     "text": "AVENGERS: DOOMSDAY",
+     "small": true
+    },
+    {
+     "text": "In theaters 18 Dec 2026"
+    }
+   ]
+  },
+  {
+   "id": "c7b",
+   "kind": "bars",
+   "at": "c7b",
+   "horizontal": true,
+   "heading": "Biggest global opening weekends",
+   "bars": [
+    {
+     "label": "Avengers: Endgame (2019)",
+     "value": 1223.6,
+     "valueText": "$1.22B"
+    },
+    {
+     "label": "Avengers: Doomsday (2026)",
+     "value": 977.2,
+     "valueText": "$977M",
+     "color": "#5F7F4A"
+    },
+    {
+     "label": "Avengers: Infinity War (2018)",
+     "value": 640.5,
+     "valueText": "$640M"
+    }
+   ],
+   "source": "Murphy's Multiverse and Deadline, 21 Dec 2026; Box Office Mojo"
+  },
+  {
+   "id": "c7c",
+   "kind": "statement",
+   "at": "c7c",
+   "lines": [
+    {
+     "text": "ROTTEN TOMATOES, FIRST DAYS",
+     "small": true
+    },
+    {
+     "text": "About 40%"
+    },
+    {
+     "text": "CINEMASCORE",
+     "small": true,
+     "at": 0
+    },
+    {
+     "text": "B · first Avengers film below A-",
+     "at": 0
+    }
+   ],
+   "size": 80,
+   "beats": {
+    "lines.0.at": "c7c@Critics were",
+    "lines.1.at": "c7c@about forty",
+    "lines.2.at": "c7c@And opening-night",
+    "lines.3.at": "c7c@a B CinemaScore"
+   }
+  },
+  {
+   "id": "c7d",
+   "kind": "picture",
+   "at": "c7d",
+   "media": "otrc26",
+   "in": 17.0,
+   "from": [
+    0.5,
+    0.45,
+    1.0
+   ],
+   "to": [
+    0.5,
+    0.42,
+    1.06
+   ]
+  },
+  {
+   "id": "ch8",
+   "kind": "chapter",
+   "at": "gap:ch8",
+   "number": 8,
+   "title": "What Comes Next",
+   "media": "swLogo"
+  },
+  {
+   "id": "c8a",
+   "kind": "picture",
+   "at": "c8a",
+   "media": "trailer",
+   "in": 123.0
+  },
+  {
+   "id": "c8b",
+   "kind": "picture",
+   "at": "c8b",
+   "media": "swLogo",
+   "from": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "to": [
+    0.5,
+    0.5,
+    1.08
+   ]
+  },
+  {
+   "id": "c8c",
+   "kind": "statement",
+   "at": "c8c",
+   "lines": [
+    {
+     "text": "KEVIN FEIGE, ON THE TWO FILMS",
+     "small": true
+    },
+    {
+     "text": "Endgame: endings",
+     "at": 0
+    },
+    {
+     "text": "Secret Wars: beginnings",
+     "at": 0,
+     "color": "#5F7F4A"
+    }
+   ],
+   "beats": {
+    "lines.1.at": "c8c@Endgame was",
+    "lines.2.at": "c8c@Secret Wars is about"
+   }
+  },
+  {
+   "id": "c8d",
+   "kind": "picture",
+   "at": "c8d",
+   "media": "kangFrame2",
+   "from": [
+    0.5,
+    0.45,
+    1.0
+   ],
+   "to": [
+    0.5,
+    0.45,
+    1.08
+   ],
+   "grade": 0.4
+  },
+  {
+   "id": "c8e",
+   "kind": "timeline",
+   "at": "c8e",
+   "events": [
+    {
+     "date": "2021-07-14",
+     "label": "Loki finale: He Who Remains",
+     "who": "kang",
+     "sub": "JUL 2021"
+    },
+    {
+     "date": "2022-07-23",
+     "label": "The Kang Dynasty announced",
+     "who": "kang",
+     "sub": "JUL 2022"
+    },
+    {
+     "date": "2023-02-17",
+     "label": "Quantumania opens",
+     "who": "kang",
+     "sub": "FEB 2023"
+    },
+    {
+     "date": "2023-11-10",
+     "label": "Variety: Doom option discussed",
+     "who": "doom",
+     "sub": "NOV 2023",
+     "up": true
+    },
+    {
+     "date": "2023-12-18",
+     "label": "Verdict; Marvel parts ways",
+     "who": "loss",
+     "sub": "DEC 2023",
+     "up": false
+    },
+    {
+     "date": "2024-07-27",
+     "label": "Doom revealed in Hall H",
+     "who": "doom",
+     "sub": "JUL 2024"
+    },
+    {
+     "date": "2026-12-18",
+     "label": "Avengers: Doomsday opens",
+     "who": "doom",
+     "sub": "DEC 2026"
+    },
+    {
+     "date": "2027-12-17",
+     "label": "Avengers: Secret Wars",
+     "who": "neutral",
+     "sub": "DEC 2027"
+    }
+   ],
+   "camera": [
+    [
+     0,
+     2024.2,
+     0.28
+    ],
+    [
+     12,
+     2024.5,
+     0.29
+    ]
+   ]
+  },
+  {
+   "id": "c8f",
+   "kind": "statement",
+   "at": "c8f@A finale",
+   "size": 110,
+   "lines": [
+    {
+     "text": "A finale.",
+     "at": 0
+    },
+    {
+     "text": "A disappointing sequel.",
+     "at": 0
+    },
+    {
+     "text": "A courtroom.",
+     "at": 0
+    },
+    {
+     "text": "And a mask.",
+     "at": 0,
+     "color": "#5F7F4A"
+    }
+   ],
+   "beats": {
+    "lines.0.at": "c8f@A finale",
+    "lines.1.at": "c8f@A disappointing",
+    "lines.2.at": "c8f@A courtroom",
+    "lines.3.at": "c8f@And a mask"
+   }
+  },
+  {
+   "id": "c8g",
+   "kind": "picture",
+   "at": "c8g",
+   "media": "doomMask",
+   "from": [
+    0.5,
+    0.35,
+    1.0
+   ],
+   "to": [
+    0.5,
+    0.32,
+    1.12
+   ],
+   "hold": [
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "overlays": [],
+ "thumb": {
+  "kang": {
+   "media": "kangFrame",
+   "fx": 0.5,
+   "fy": 0.4,
+   "z": 1.0
+  },
+  "doom": {
+   "media": "doomStill",
+   "fx": 0.5,
+   "fy": 0.4,
+   "z": 1.0
+  }
+ }
+}
