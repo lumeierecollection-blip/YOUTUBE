@@ -1,0 +1,92 @@
+{
+  "channel_id": "11",
+  "topic_slug": "esa-gaia-satellite-cold-jupiters-exoplanets",
+  "format": "shorts",
+  "hook": "One telescope mapped 2.8 billion stars to uncover hidden giant exoplanets.",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "0:00-0:05",
+      "voiceover": "One telescope mapped 2.8 billion stars to uncover hidden giant exoplanets.",
+      "visual_cue": "Cinematic space rendering of the Gaia satellite surveying a dense stellar field across the Milky Way galaxy.",
+      "sfx_cue": "Low deep space drone with a subtle low-frequency riser",
+      "b_roll": [
+        "Gaia space telescope spacecraft illustration",
+        "Milky Way galaxy star field animation"
+      ],
+      "animation_cue": "Slow zoom in on Gaia telescope optical array",
+      "transition_out": "Cut",
+      "text_overlay": {
+        "text": "2.8 BILLION STARS"
+      }
+    },
+    {
+      "id": "setup",
+      "timing": "0:05-0:20",
+      "voiceover": "On December 2, 2026, the European Space Agency published Gaia satellite data. What did 1.5 trillion observations reveal?",
+      "visual_cue": "Data visualization showing millions of mapped stellar movement vectors expanding from the galactic core.",
+      "sfx_cue": "Soft mechanical data chimes and subtle wind tone",
+      "b_roll": [
+        "European Space Agency mission control center",
+        "Milky Way 3D stellar density map rendering"
+      ],
+      "animation_cue": "Pan across dense stellar position chart",
+      "transition_out": "Dissolve",
+      "text_overlay": {
+        "text": "1.5 TRILLION OBSERVATIONS"
+      }
+    },
+    {
+      "id": "rehook",
+      "timing": "0:20-0:26",
+      "voiceover": "However, the 11-year Gaia mission focused on finding cold Jupiters far from host stars.",
+      "visual_cue": "Cinematic view of a massive gas giant exoplanet shrouded in dark clouds, orbiting distant from a pale host star.",
+      "sfx_cue": "Deep bass reverberation and subtle swoosh",
+      "b_roll": [
+        "Cold Jupiter gas giant exoplanet render",
+        "Distant star orbited by exoplanet silhouette"
+      ],
+      "animation_cue": "Orbital camera sweep past gas planet ring system",
+      "transition_out": "Wipe",
+      "text_overlay": {
+        "text": "COLD JUPITERS DISCOVERED"
+      }
+    },
+    {
+      "id": "payoff",
+      "timing": "0:26-0:41",
+      "voiceover": "Gaia's fourth data release provided a census of temperate giant exoplanets. Gaia recorded 1.5 trillion observations to locate cold Jupiters in the Milky Way.",
+      "visual_cue": "Multi-layered galactic map populating with thousands of newly highlighted exoplanetary systems.",
+      "sfx_cue": "Ascending harmonic pulse with crisp telemetry beeps",
+      "b_roll": [
+        "Exoplanet system orbital path chart",
+        "Galaxy census visualization of planetary systems"
+      ],
+      "animation_cue": "Particle swarm radiating outwards indicating confirmed exoplanet locations",
+      "transition_out": "Fade to black",
+      "text_overlay": {
+        "text": "TEMPERATE GIANT CENSUS"
+      }
+    },
+    {
+      "id": "close",
+      "timing": "0:41-0:46",
+      "voiceover": "Explore the European Space Agency's data release to track 2 billion Milky Way stars.",
+      "visual_cue": "Full galactic view of the Milky Way galaxy glowing softly against deep space.",
+      "sfx_cue": "Warm lingering musical chord fading out",
+      "b_roll": [
+        "Full view of Milky Way galaxy astronomical composite",
+        "Gaia satellite drifting against deep space field"
+      ],
+      "animation_cue": "Slow pull-out to cosmic scale view",
+      "transition_out": "Fade",
+      "text_overlay": {
+        "text": "EXPANDING THE KNOWN UNIVERSE"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond",
+    "https://www.esa.int/media/about-us/directorates/science/gaia/a-pile-up-of-temperate-giant-exoplanets"
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "topic_slug": "esa-gaia-satellite-cold-jupiters-exoplanets",
+  "strongest_angle": "The European Space Agency Gaia satellite December 2026 data release used high-precision measurements of 2.8 billion stars to reveal thousands of cold Jupiters and temperate giant exoplanets.",
+  "key_facts": [
+    {
+      "fact": "On December 2, 2026, the European Space Agency published Gaia satellite data containing 1.5 trillion observations of 2.8 billion stars and other celestial objects gathered over 66 months.",
+      "source_url": "https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond",
+      "source_name": "European Space Agency",
+      "confidence": "high"
+    },
+    {
+      "fact": "The European Space Agency Gaia satellite data release enables a comprehensive census of temperate giant exoplanets and cold Jupiters orbiting far from their host stars.",
+      "source_url": "https://www.esa.int/media/about-us/directorates/science/gaia/a-pile-up-of-temperate-giant-exoplanets",
+      "source_name": "European Space Agency",
+      "confidence": "high"
+    },
+    {
+      "fact": "Researchers with the Gaia collaboration published a fourth data release using the space telescope to precisely map the locations and motions of about 2 billion stars in the Milky Way.",
+      "source_url": "https://theconversation.com/thousands-of-new-potential-planets-outside-the-solar-system-announced-with-one-huge-data-drop-from-the-gaia-telescope-299042",
+      "source_name": "The Conversation",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Observations gathered",
+      "value": 1.5,
+      "unit": "trillion",
+      "source_url": "https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond"
+    },
+    {
+      "label": "Celestial objects mapped",
+      "value": 2.8,
+      "unit": "billion",
+      "source_url": "https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond"
+    },
+    {
+      "label": "Mission observation period",
+      "value": 66,
+      "unit": "months",
+      "source_url": "https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond"
+    },
+    {
+      "label": "Mission lifetime years",
+      "value": 11,
+      "unit": "years",
+      "source_url": "https://www.esa.int/media/about-us/directorates/science/gaia/a-pile-up-of-temperate-giant-exoplanets"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "European Space Agency",
+      "kind": "organization"
+    },
+    {
+      "name": "Gaia",
+      "kind": "object"
+    },
+    {
+      "name": "Milky Way",
+      "kind": "place"
+    },
+    {
+      "name": "Jupiter",
+      "kind": "object"
+    }
+  ]
+}
