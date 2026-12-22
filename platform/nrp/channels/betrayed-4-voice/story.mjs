@@ -26,7 +26,7 @@ export const VARIANTS = [
     S("note", "He began with a speech he wrote for Doom, recorded as a voice note.", ["V3"]),
     S("halfway", "Then, about halfway through the shoot, he heard the hotel worker.", ["V1", "V4"]),
     S("redo", "So he re-recorded everything shot before that.", ["V5"]),
-    S("credit", "The worker gets no credit in the film. But, Downey says, he gets bragging rights.", ["V6"]),
+    S("credit", "The worker gets no credit in the film, but Downey says he gets bragging rights.", ["V6"]),
   ],
 ];
 export const META = {

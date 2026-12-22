@@ -26,7 +26,7 @@ export const VARIANTS = [
     S("caps", "Then it switches to All Caps, by Madvillain, the duo with MF DOOM.", ["R2"]),
     S("persona", "The rapper based his whole stage persona on Doctor Doom.", ["R3"]),
     S("salute", "Midway through the credits, the film salutes Patrick Stewart: our Professor, our Captain.", ["R4"]),
-    S("battle", "And that Hulk? Den of Geek links the scene to Battleworld, a dystopia ruled by Doctor Doom.", ["R6"]),
+    S("battle", "As for that Hulk, Den of Geek links the scene to Battleworld, a dystopia ruled by Doctor Doom.", ["R6"]),
   ],
 ];
 export const META = {

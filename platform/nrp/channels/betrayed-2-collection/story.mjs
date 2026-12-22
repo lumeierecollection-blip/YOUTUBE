@@ -19,10 +19,10 @@ export const MAX_NARRATION_SECONDS = 34;
 export const MAX_VIDEO_SECONDS = 36;
 export const VARIANTS = [
   [
-    S("hook", "Tom Holland isn't in Avengers: Doomsday. His Spider-Man is.", ["W1"]),
+    S("hook", "Tom Holland isn't in Avengers: Doomsday, but his Spider-Man is.", ["W1"]),
     S("castle", "He's standing in Doom's castle, with other heroes Doom has collected.", ["W1", "W3"]),
     S("frozen", "Frozen in green magic, and masked, so Holland isn't even credited.", ["W2"]),
-    S("wall", "Wanda is there. Captain Marvel, Doctor Strange and Wong too.", ["W3"]),
+    S("wall", "Wanda is there, with Captain Marvel, Doctor Strange and Wong.", ["W3"]),
     S("alive", "Deadpool and Wolverine survived, Looper says, but they're stuck here too.", ["W4"]),
     S("why", "And why Doom took Spider-Man isn't clear.", ["W5"]),
     S("close", "So Spider-Man is in the film, as one of Doom's mind-wiped trophies.", ["W4"]),
