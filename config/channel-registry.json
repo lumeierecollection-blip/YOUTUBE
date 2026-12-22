@@ -59,7 +59,7 @@
     },
     {
       "key": "court-and-spotlight", "name": "Court & Spotlight", "legacy_channel_id": "3", "priority": 3, "agent": "agent-court-and-spotlight",
-      "editorial": "Celebrity and pop culture in three selectable formats: investigation, entertainment magazine, VOX-style explainer.",
+      "editorial": "Published as The Last Clause. Long-form documentaries about major international celebrities: controversies, feuds, court cases and changed reputations, in three selectable formats: investigation, entertainment magazine, VOX-style explainer.",
       "visual": "Format decides: evidence-panel documentary, glossy magazine, or explanatory graphics.",
       "foundations": ["https://github.com/GovinduSasanka/opus-motion-library", "https://github.com/haidrrrry/claude-remotion-skill", "https://github.com/remotion-dev/skills", "remotion"],
       "voice_direction": "Follows the format: serious, energetic or analytical.", "tts_voice": "en-US-GuyNeural",
@@ -74,6 +74,15 @@
       "voice_direction": "Measured, authoritative, globally informed.", "tts_voice": "en-GB-SoniaNeural",
       "formats": ["short"], "claim_categories": ["established_fact", "historical_interpretation", "allegation", "political_claim", "propaganda", "public_opinion", "documented_policy", "scholarly_disagreement", "speculation"],
       "upload": { "status": "not_configured", "reason": "No YouTube channel or OAuth secret is on record for this channel." }
+    },
+    {
+      "key": "betrayed", "name": "Betrayed", "legacy_channel_id": "54", "priority": 3, "agent": "agent-betrayed",
+      "editorial": "Marvel films and comics: what the printed page and the screen show, how characters came to be, and theories argued from evidence. Rumours and leaks are named as such.",
+      "visual": "Explanatory animation around real comic panels, official stills and trailer footage in one lit space. No paper collage or scrapbook.",
+      "foundations": ["https://github.com/remotion-dev/skills", "https://github.com/Liamrjohnston/remotion-motion-graphics-skill", "https://github.com/manoletre/explainer-video", "https://github.com/hexgrad/kokoro", "remotion"],
+      "voice_direction": "Close and curious, a storyteller laying out evidence; slows down before a reveal.", "tts_voice": "en-US-ChristopherNeural",
+      "formats": ["documentary"], "claim_categories": ["primary_source", "established_fact", "public_statement", "interpretation", "speculation", "disputed_claim", "allegation"],
+      "upload": { "status": "not_configured", "reason": "Slot 54 (CHANNEL_54) logs in to a channel titled betrayed (UCBdsNgcXAUYPI1nBg-4nt4g, 0 videos; eligibility run 51028269839). The owner has not confirmed that this is the right channel, so nothing may upload here yet." }
     }
   ]
 }

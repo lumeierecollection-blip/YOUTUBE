@@ -18,7 +18,7 @@ test("every registry channel has editorial rules and every claim category a rule
     assert.ok(CHANNEL_RULES[c.key]?.guidance.length > 40, `${c.key} guidance`);
     assert.equal(typeof CHANNEL_RULES[c.key].script, "function");
   }
-  const used = { "ai-tested": ["demonstrated_feature", "marketing_claim", "measured_statistic"], "hidden-past": ["later_interpretation"], "red-space-facts": ["hypothetical", "scientific_model", "observation", "artistic_interpretation"], "dopamine-loop": ["established_fact"], "gray-matter": ["causation", "correlation"], "rival-lines": ["estimate_from_video"], "court-and-spotlight": ["allegation", "charge", "disputed_claim", "speculation", "conviction", "proven_fact", "public_statement"], "world-view": ["historical_interpretation", "allegation", "political_claim", "propaganda", "scholarly_disagreement", "speculation", "public_opinion"] };
+  const used = { "ai-tested": ["demonstrated_feature", "marketing_claim", "measured_statistic"], "hidden-past": ["later_interpretation"], "red-space-facts": ["hypothetical", "scientific_model", "observation", "artistic_interpretation"], "dopamine-loop": ["established_fact"], "gray-matter": ["causation", "correlation"], "rival-lines": ["estimate_from_video"], "court-and-spotlight": ["allegation", "charge", "disputed_claim", "speculation", "conviction", "proven_fact", "public_statement"], "world-view": ["historical_interpretation", "allegation", "political_claim", "propaganda", "scholarly_disagreement", "speculation", "public_opinion"], "betrayed": ["speculation", "disputed_claim", "allegation", "primary_source", "established_fact", "public_statement"] };
   for (const [k, cats] of Object.entries(used)) { const own = registry().channels.find((c) => c.key === k).claim_categories; for (const x of cats) assert.ok(own.includes(x), `${k}: ${x}`); }
 });
 
@@ -79,6 +79,12 @@ test("World View: contested views are attributed, groups are not one actor, at m
   assert.ok(ids(run("world-view", [["The Russians wanted the canal.", []]], cs)).includes("WV-2"));
   const q = ['"one two three"', '"four five six"', '"seven eight nine"', '"ten eleven twelve"', '"alpha beta gamma"'].map((x) => [`He said ${x}.`, []]);
   assert.ok(ids(run("world-view", q, cs)).includes("WV-3"));
+});
+
+test("Betrayed: a theory is spoken as one, a leak is attributed, and something must rest on evidence", () => {
+  const cs = [claim("c1", "Doom killed Kang", { status: "speculation" }), claim("c2", "The studio rewrote the film", { status: "disputed_claim" }), claim("c3", "Doom keeps the helmet on a shelf", { status: "primary_source" })];
+  assert.deepEqual(ids(run("betrayed", [["Doom killed Kang.", ["c1"]], ["The studio rewrote the film.", ["c2"]]], cs)), ["BT-1", "BT-2", "BT-3"]);
+  assert.deepEqual(ids(run("betrayed", [["Doom keeps the helmet on a shelf.", ["c3"]], ["Doom might have killed Kang.", ["c1"]], ["One trade paper reported that the studio rewrote the film.", ["c2"]]], cs)), []);
 });
 
 test("channel identity beats a hook score: a hook the channel forbids is rejected however it scores", async () => {

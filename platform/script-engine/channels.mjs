@@ -158,6 +158,19 @@ export const CHANNEL_RULES = {
       return out;
     },
   },
+  "betrayed": {
+    guidance: "Argue from what can be shown: a printed page, a scene, a recorded statement. A theory is spoken as a theory and its weak point is said aloud. A rumour, leak or production claim is attributed to whoever reported it. Say which story a fact belongs to, because the comics and the films do not agree.",
+    script({ sentences, claimsOf }) {
+      const out = [];
+      for (const s of sentences) {
+        const st = statuses(claimsOf(s));
+        if (st.has("speculation") && !has(HEDGE, s.text) && !has(ATTRIB, s.text)) out.push(f("BT-1", "critical", "misleading_claim", [s.sentence_id], "A theory is stated as fact.", "Say it is a theory, or whose theory it is."));
+        if (["disputed_claim", "allegation"].some((x) => st.has(x)) && !has(ATTRIB, s.text)) out.push(f("BT-2", "critical", "misleading_claim", [s.sentence_id], "A rumour, leak or disputed production claim is not attributed.", "Name who reported or said it."));
+      }
+      if (sentences.length && !sentences.some((s) => claimsOf(s).some((c) => ["primary_source", "established_fact", "public_statement"].includes(c.editorial_status)))) out.push(f("BT-3", "major", "unsupported_conclusion", [], "Nothing in the script rests on a page, a scene or a recorded statement.", "Show the evidence the theory is built on, or skip the topic."));
+      return out;
+    },
+  },
 };
 
 export function channelConfig(key, format = "short", reg = registry()) {

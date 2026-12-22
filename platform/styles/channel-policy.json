@@ -8,6 +8,7 @@
     "red-space-facts": { "prefer": ["Dimensional", "Light & Imaging", "Data & Information"], "warn": ["Hand-Drawn", "Paper & Craft", "Popular Explainer Looks"], "warn_reason": "owner feedback: flat cute explainer looks read as kids content for the space channel", "block": [] },
     "gray-matter": { "prefer": ["Data & Information", "Illustration"], "warn": ["Cosmic & Psychedelic", "Retro UI & Neon"], "warn_reason": "registry: the existing approved Gray Matter output is the only baseline; every structure labelled accurately", "block": [] },
     "dopamine-loop": { "prefer": ["Illustration", "Data & Information"], "warn": ["Hand-Drawn", "Popular Explainer Looks"], "warn_reason": "registry: not cartoon psychology; never diagnoses the viewer", "block": [] },
-    "world-view": { "prefer": ["Data & Information", "Print"], "warn": ["Cosmic & Psychedelic", "Retro UI & Neon", "Painterly"], "warn_reason": "registry: neutral geopolitics with realistic maps", "block": [] }
+    "world-view": { "prefer": ["Data & Information", "Print"], "warn": ["Cosmic & Psychedelic", "Retro UI & Neon", "Painterly"], "warn_reason": "registry: neutral geopolitics with realistic maps", "block": [] },
+    "betrayed": { "prefer": ["Popular Explainer Looks", "Dimensional", "Data & Information"], "warn": ["Paper & Craft", "Retro UI & Neon", "Cosmic & Psychedelic"], "warn_reason": "owner brief 2026-12-22: no paper collage or scrapbook; explanatory animation around real panels, stills and footage", "block": [] }
   }
 }

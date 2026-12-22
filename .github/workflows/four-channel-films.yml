@@ -1,0 +1,102 @@
+name: four-channel-films
+# Checks the four scripts and storyboards, and speaks a draft of each narration so that its real length and pronunciation are known.
+# No video is rendered and nothing is uploaded to YouTube.
+on:
+  push:
+    branches: ["claude/four-channel-rebuild"]
+    paths:
+      - "platform/four-channels/film.py"
+      - "platform/four-channels/narrate.py"
+      - "platform/four-channels/*/*/film.txt"
+      - "platform/four-channels/*/*/sources.json"
+      - "platform/four-channels/*/*/assets.json"
+      - "platform/script-engine/channels*"
+      - "platform/styles/*policy.json"
+      - "config/channel-registry.json"
+      - ".github/workflows/four-channel-films.yml"
+  workflow_dispatch:
+concurrency:
+  group: four-channel-films
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            config
+            platform/contracts
+            platform/four-channels
+            platform/script-engine
+            platform/styles
+            data/four-channels
+      - name: Scripts and storyboards
+        run: |
+          rc=0
+          for f in platform/four-channels/*/*/film.txt; do
+            d=$(dirname "$f"); echo "== $d"
+            python3 platform/four-channels/film.py "$d" --check || rc=1
+          done
+          exit $rc
+      - name: Every asset marked as ours is in the repository
+        run: |
+          python3 - <<'P'
+          import glob, json, os, sys
+          bad = [(f, k, a["file"]) for f in glob.glob("platform/four-channels/*/*/assets.json") for k, a in json.load(open(f, encoding="utf8")).items()
+                 if isinstance(a, dict) and a.get("file") and a["file"].startswith(("data/", "platform/")) and not os.path.exists(a["file"])]
+          print(bad or "all present"); sys.exit(bool(bad))
+          P
+      - name: Channel registry, rules and style policy
+        run: |
+          npm install --no-save --no-package-lock --silent ajv@8.20.0
+          node --test platform/script-engine/channels.test.mjs platform/styles/select.test.mjs
+  narrate:
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        film: [hidden-past/poland-moved-west, betrayed/dooms-trophy, court-and-spotlight/doja-get-a-job, ai-tested/local-vs-paid]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            platform/four-channels
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip3 install --quiet faster-whisper "av==15.1.0" kokoro-onnx soundfile numpy
+          mkdir -p /tmp/kk; B=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          curl -fsSL -o /tmp/kk/kokoro-v1.0.onnx $B/kokoro-v1.0.onnx
+          curl -fsSL -o /tmp/kk/voices-v1.0.bin $B/voices-v1.0.bin
+      - name: Speak the draft
+        run: |
+          F=platform/four-channels/${{ matrix.film }}
+          python3 platform/four-channels/narrate.py $F/script.json $F/narration-plan.json /tmp/out
+          echo "NAME=$(basename ${{ matrix.film }})" >> "$GITHUB_ENV"
+      - run: ffmpeg -nostdin -y -v error -i /tmp/out/voice.mp3 -b:a 96k "/tmp/out/$NAME-draft-narration.mp3"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: narration-${{ env.NAME }}
+          path: |
+            /tmp/out/*-draft-narration.mp3
+            /tmp/out/timing.json
+            /tmp/out/voice.srt
+            /tmp/out/heard.txt
+          retention-days: 30
+      - name: Commit the timing (no audio) to this branch
+        run: |
+          D=data/four-channels/narration/${{ matrix.film }}
+          mkdir -p $D && cp /tmp/out/timing.json /tmp/out/voice.srt /tmp/out/heard.txt $D/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse -f data/four-channels/narration
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Draft narration timing: ${{ matrix.film }} (run ${{ github.run_id }})"
+          for i in 1 2 3 4; do git pull -q --rebase origin "${{ github.ref_name }}" && git push -q origin "HEAD:${{ github.ref_name }}" && exit 0; sleep $((i * 5)); done; exit 1

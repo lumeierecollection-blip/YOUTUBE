@@ -7,7 +7,7 @@ const plan = { id: "t", duration: 12, title: { lines: ["A", "B"] }, left: { text
 
 test("every registry channel has a style policy", () => {
   for (const c of registry().channels) assert.ok(policy()[c.key], c.key);
-  assert.equal(registry().channels.length, 8);
+  assert.equal(registry().channels.length, 9);
 });
 test("catalogue excludes styles that failed to render", () => {
   for (const id of ["cross-stitch", "bauhaus", "teletext", "flow-field"]) assert.throws(() => getStyle(id), /not in platform\/styles\/catalogue/);
