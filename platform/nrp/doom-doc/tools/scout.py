@@ -16,7 +16,7 @@ import glob, html, json, os, re, shutil, subprocess, sys, time, urllib.parse, ur
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLAN = json.load(open(os.path.join(HERE, "..", "scout-plan.json")))
 OUT = os.path.abspath(sys.argv[1]); os.makedirs(OUT, exist_ok=True)
-PARTS = set(sys.argv[2:]) or {"video", "images", "commons", "music", "skills"}
+PARTS = set(sys.argv[2:]) or set((open(os.path.join(HERE, "..", "SCOUT_PARTS")).read().split() if os.path.exists(os.path.join(HERE, "..", "SCOUT_PARTS")) else ["video", "images", "commons", "music", "skills"]))
 UA = {"User-Agent": "NewReferenceProduction/1.0 (https://github.com/lumeierecollection-blip/YOUTUBE; fact-checked documentary research)",
       "Accept-Language": "en-US,en;q=0.9"}
 BROWSER_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"

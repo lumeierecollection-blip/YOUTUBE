@@ -1,0 +1,97 @@
+{
+ "_note": "Narration for the long-form documentary. Each sentence is spoken in chunks [text, speed, pause after in seconds]; joined chunk texts must equal the sentence. tag says what kind of claim the sentence carries (confirmed = documented record; statement = a named person's own public words; reported = news reporting, not confirmed by the company; analysis = this channel's reading of the record; scene = description of footage). Numbers are written as words so the narrator reads them the way a person would. Sources are ids in sources.json.",
+ "voice": "am_fenrir",
+ "lang": "en-us",
+ "lead_in": 0.6,
+ "default_speed": 0.93,
+ "lexicon": {"Feige": "fˈaɪɡi", "Kang": "kˈæŋ", "Majors": "mˈeɪdʒɚz", "Doom": "dˈuːm", "Downey": "dˈaʊni", "Quantumania": "kwˌɑːntuːmˈeɪniə", "Latveria": "lætvˈɪɹiə", "Cretton": "kɹˈɛtən", "Loveness": "lˈʌvnəs", "Jabbari": "dʒəbˈɑːɹi", "Waldron": "wˈɔːldɹən", "Russo": "ɹˈuːsoʊ", "Russos": "ɹˈuːsoʊz", "Sylvie": "sˈɪlvi", "Kirby": "kˈɜːɹbi"},
+ "chapters": [
+  {"id": "open", "title": null, "sentences": [
+   {"id": "o1", "tag": "scene", "src": ["S12"], "chunks": [["July twenty-seventh, twenty twenty-four.", 0.9, 0.5], ["Hall H, San Diego.", 0.9, 0.9]]},
+   {"id": "o2", "tag": "scene", "src": ["S12"], "chunks": [["A packed hall is waiting for the last reveal of Marvel Studios' panel.", 0.93, 0.6]]},
+   {"id": "o3", "tag": "scene", "src": ["S12"], "chunks": [["A figure in a green cloak and an iron mask walks onto the stage.", 0.9, 0.7]]},
+   {"id": "o4", "tag": "scene", "src": ["S12"], "chunks": [["Then the mask comes off.", 0.86, 2.6]]},
+   {"id": "o5", "tag": "confirmed", "src": ["S12"], "chunks": [["Robert Downey Junior, the actor who launched the Marvel Cinematic Universe as Iron Man,", 0.94, 0.25], ["was coming back.", 0.9, 0.45], ["As Doctor Doom.", 0.85, 1.0]]},
+   {"id": "o6", "tag": "analysis", "src": [], "chunks": [["It was the biggest surprise Marvel had pulled off in years.", 0.94, 0.35], ["But it left a question that has followed the studio ever since.", 0.93, 0.7]]},
+   {"id": "o7", "tag": "confirmed", "src": ["S03"], "chunks": [["Two summers earlier, on that same stage, Marvel had promised a different villain.", 0.93, 0.45], ["His name was Kang.", 0.88, 0.5], ["And by the time Downey took off that mask, Kang's story was over.", 0.92, 0.8]]},
+   {"id": "o8", "tag": "analysis", "src": [], "chunks": [["This is how Marvel's plan for its biggest saga came apart,", 0.94, 0.25], ["what replaced it,", 0.94, 0.25], ["and what we actually know about why.", 0.92, 1.6]]}
+  ]},
+  {"id": "ch1", "title": "The Conqueror", "number": "1", "sentences": [
+   {"id": "c1a", "tag": "confirmed", "src": ["S01"], "chunks": [["To understand the switch, you have to go back to July twenty twenty-one,", 0.94, 0.25], ["and the finale of the first season of Loki.", 0.93, 0.6]]},
+   {"id": "c1b", "tag": "confirmed", "src": ["S01"], "chunks": [["At the end of time, Loki and Sylvie meet the man who built the Time Variance Authority.", 0.94, 0.4], ["He calls himself He Who Remains.", 0.9, 0.35], ["He is played by Jonathan Majors.", 0.9, 0.6]]},
+   {"id": "c1c", "tag": "confirmed", "src": ["S01"], "chunks": [["He warns them that if he dies, his variants will return.", 0.93, 0.35], ["Sylvie kills him anyway,", 0.9, 0.3], ["and the multiverse breaks open.", 0.9, 0.7]]},
+   {"id": "c1d", "tag": "statement", "src": ["S02"], "chunks": [["Loki's head writer, Michael Waldron, called Kang the next big cross-movie villain.", 0.94, 0.7]]},
+   {"id": "c1e", "tag": "confirmed", "src": ["S03"], "chunks": [["A year later, in July twenty twenty-two, Kevin Feige walked onto the Hall H stage and laid out the rest of the Multiverse Saga.", 0.95, 0.5]]},
+   {"id": "c1f", "tag": "confirmed", "src": ["S03", "S05"], "chunks": [["Two Avengers films would close it.", 0.93, 0.35], ["Avengers: The Kang Dynasty, dated for May twenty twenty-five,", 0.93, 0.25], ["and Avengers: Secret Wars, six months later.", 0.93, 0.7]]},
+   {"id": "c1g", "tag": "statement", "src": ["S04"], "chunks": [["Kang's name was now on the title of an Avengers film.", 0.93, 0.35], ["That weekend, Feige told ComicBook dot com there was nobody's shoulders he would rather put the Multiverse Saga on.", 0.95, 0.7]]},
+   {"id": "c1h", "tag": "reported", "src": ["S05"], "chunks": [["Destin Daniel Cretton, the director of Shang-Chi, was attached to direct.", 0.94, 0.3], ["In September, Jeff Loveness was hired to write it.", 0.94, 0.6]]},
+   {"id": "c1i", "tag": "statement", "src": ["S02"], "chunks": [["Loveness had also written the film that would introduce Kang properly: Ant-Man and the Wasp: Quantumania.", 0.94, 0.35], ["He called Kang a top-tier, A-list Avengers villain.", 0.92, 1.2]]}
+  ]},
+  {"id": "ch2", "title": "The First Crack", "number": "2", "sentences": [
+   {"id": "c2a", "tag": "confirmed", "src": ["S02"], "chunks": [["Quantumania opened on February seventeenth, twenty twenty-three.", 0.93, 0.5]]},
+   {"id": "c2b", "tag": "confirmed", "src": ["S02"], "chunks": [["Its first weekend looked like a win:", 0.93, 0.25], ["one hundred and six million dollars in North America,", 0.92, 0.25], ["the best start of any Ant-Man film.", 0.93, 0.6]]},
+   {"id": "c2c", "tag": "confirmed", "src": ["S02"], "chunks": [["Then it fell sixty-nine percent in its second weekend.", 0.9, 0.4], ["At the time, no Marvel Studios film had dropped further.", 0.92, 0.6]]},
+   {"id": "c2d", "tag": "confirmed", "src": ["S02", "S19"], "chunks": [["It finished with about four hundred and seventy-six million dollars worldwide,", 0.93, 0.25], ["less than either of the earlier Ant-Man films.", 0.93, 0.6]]},
+   {"id": "c2e", "tag": "confirmed", "src": ["S02"], "chunks": [["Critics were not kind.", 0.92, 0.3], ["It settled at forty-six percent on Rotten Tomatoes,", 0.93, 0.25], ["and opening-night audiences gave it a B CinemaScore.", 0.93, 0.6]]},
+   {"id": "c2f", "tag": "confirmed", "src": ["S02"], "chunks": [["But even reviews that disliked the film singled out Majors.", 0.93, 0.3], ["The Rotten Tomatoes consensus called his Kang a thrilling villain.", 0.93, 0.8]]},
+   {"id": "c2g", "tag": "statement", "src": ["S10"], "chunks": [["Years later, Feige would say Quantumania was not received the way Marvel would have liked.", 0.94, 0.4]]},
+   {"id": "c2h", "tag": "statement", "src": ["S09"], "chunks": [["And in twenty twenty-five he went further.", 0.92, 0.3], ["He said Marvel had started to realize that Kang wasn't big enough.", 0.92, 0.6]]},
+   {"id": "c2i", "tag": "statement", "src": ["S09"], "chunks": [["He also said he had started talking with Robert Downey Junior about an audacious idea", 0.94, 0.2], ["before Ant-Man 3 even came out.", 0.9, 0.5]]},
+   {"id": "c2j", "tag": "analysis", "src": ["S09"], "chunks": [["Before February twenty twenty-three.", 0.88, 0.4], ["Keep that date in mind.", 0.9, 1.3]]}
+  ]},
+  {"id": "ch3", "title": "The Case", "number": "3", "sentences": [
+   {"id": "c3a", "tag": "confirmed", "src": ["S06"], "chunks": [["On March twenty-fifth, twenty twenty-three, five weeks after Quantumania opened,", 0.93, 0.25], ["Jonathan Majors was arrested in New York.", 0.92, 0.6]]},
+   {"id": "c3b", "tag": "confirmed", "src": ["S06"], "chunks": [["He was charged with assault and harassment after a dispute with his then-girlfriend, Grace Jabbari.", 0.94, 0.3], ["He pleaded not guilty.", 0.92, 0.6]]},
+   {"id": "c3c", "tag": "reported", "src": ["S05"], "chunks": [["According to reports at the time, he stayed attached to both Avengers films while the case went on.", 0.94, 0.5]]},
+   {"id": "c3d", "tag": "reported", "src": ["S05"], "chunks": [["But the films themselves were already moving.", 0.93, 0.3], ["In May, Jeff Loveness was reported to have left The Kang Dynasty.", 0.94, 0.3], ["In June, Marvel pushed it back a full year, to May twenty twenty-six.", 0.94, 0.6]]},
+   {"id": "c3e", "tag": "reported", "src": ["S05"], "chunks": [["In November twenty twenty-three, Variety reported that Marvel had discussed moving away from Kang,", 0.94, 0.2], ["toward Doctor Doom.", 0.88, 0.4], ["That same month, Destin Daniel Cretton stepped away from the film.", 0.94, 0.6]]},
+   {"id": "c3f", "tag": "confirmed", "src": ["S06"], "chunks": [["The trial began on November twenty-ninth.", 0.93, 0.5]]},
+   {"id": "c3g", "tag": "confirmed", "src": ["S06", "S07"], "chunks": [["On December eighteenth, twenty twenty-three, a jury found Majors guilty of one count of reckless assault in the third degree,", 0.93, 0.2], ["and of harassment, a violation.", 0.93, 0.3], ["He was acquitted of two other charges.", 0.93, 0.6]]},
+   {"id": "c3h", "tag": "confirmed", "src": ["S06", "S07"], "chunks": [["The same day, Marvel Studios announced it was parting ways with him.", 0.92, 0.6]]},
+   {"id": "c3i", "tag": "confirmed", "src": ["S06", "S08"], "chunks": [["In April twenty twenty-four, he was sentenced to a fifty-two week domestic violence intervention program.", 0.94, 0.7]]},
+   {"id": "c3j", "tag": "analysis", "src": [], "chunks": [["The actor Marvel had built its saga around was gone.", 0.92, 0.35], ["And the next Avengers film still carried his character's name.", 0.92, 1.3]]}
+  ]},
+  {"id": "ch4", "title": "The Pivot", "number": "4", "sentences": [
+   {"id": "c4a", "tag": "analysis", "src": [], "chunks": [["So what happened next?", 0.92, 0.35], ["This is where it matters what is known, and what is claimed.", 0.92, 0.6]]},
+   {"id": "c4b", "tag": "reported", "src": ["S05"], "chunks": [["Here is what was reported at the time.", 0.92, 0.3], ["In February twenty twenty-four, The Hollywood Reporter said Marvel was reworking the next two Avengers films to shrink Kang's role, or remove him entirely.", 0.95, 0.7]]},
+   {"id": "c4c", "tag": "statement", "src": ["S10"], "chunks": [["And here is what Marvel says now.", 0.9, 0.4], ["In November twenty twenty-six, Feige told Empire that people assume there was a cause and effect with Majors' legal problems,", 0.95, 0.2], ["and that it certainly accelerated some things.", 0.93, 0.35], ["But, he said, the Doom of it all was well underway before that.", 0.92, 0.7]]},
+   {"id": "c4d", "tag": "statement", "src": ["S11"], "chunks": [["He told Entertainment Weekly that Doom had been part of the talks from even the earliest Kang Dynasty stories.", 0.94, 0.3], ["In his words: that movie led to Doom.", 0.9, 0.6]]},
+   {"id": "c4e", "tag": "statement", "src": ["S10"], "chunks": [["He even described a twist that was never made.", 0.92, 0.3], ["The film would probably still have been called The Kang Dynasty,", 0.93, 0.2], ["but it would have been a set-up for Doom.", 0.9, 0.7]]},
+   {"id": "c4f", "tag": "analysis", "src": ["S05", "S09"], "chunks": [["We can't see inside Marvel's meetings.", 0.92, 0.3], ["What the public record does show is this:", 0.92, 0.25], ["Doom was being reported as an option by November twenty twenty-three, a month before the verdict,", 0.94, 0.25], ["and Feige says his conversations with Downey began even earlier.", 0.93, 0.6]]},
+   {"id": "c4g", "tag": "analysis", "src": [], "chunks": [["Either way, the result was the same.", 0.92, 0.3], ["Kang was out,", 0.9, 0.25], ["and the saga needed a new center.", 0.9, 1.3]]}
+  ]},
+  {"id": "ch5", "title": "Why Doom", "number": "5", "sentences": [
+   {"id": "c5a", "tag": "confirmed", "src": ["S17"], "chunks": [["Doctor Doom is not a new idea.", 0.92, 0.3], ["Stan Lee and Jack Kirby introduced him in Fantastic Four number five, in nineteen sixty-two.", 0.94, 0.6]]},
+   {"id": "c5b", "tag": "confirmed", "src": ["S17"], "chunks": [["Victor von Doom is a scientist, a sorcerer, and the ruler of his own country, Latveria.", 0.93, 0.3], ["He is the Fantastic Four's greatest enemy.", 0.92, 0.6]]},
+   {"id": "c5c", "tag": "confirmed", "src": ["S17"], "chunks": [["And he is at the heart of Secret Wars.", 0.92, 0.3], ["In the twenty fifteen comic, Doom gathers what survives of a dying multiverse,", 0.94, 0.2], ["and rules it as a god.", 0.88, 0.7]]},
+   {"id": "c5d", "tag": "confirmed", "src": ["S18"], "chunks": [["For years, Marvel Studios couldn't use him.", 0.93, 0.3], ["The film rights to the Fantastic Four, and to Doom, belonged to Twentieth Century Fox.", 0.94, 0.5]]},
+   {"id": "c5e", "tag": "confirmed", "src": ["S18"], "chunks": [["That changed in March twenty nineteen, when Disney completed its purchase of Fox.", 0.94, 0.35], ["Doom came home.", 0.88, 0.8]]},
+   {"id": "c5f", "tag": "statement", "src": ["S11", "S09"], "chunks": [["Feige has been direct about why it had to be him.", 0.93, 0.3], ["People who know the Secret Wars comics, he said, know Doom is a huge part of that.", 0.93, 0.35], ["And in twenty twenty-five he put it more simply:", 0.92, 0.2], ["there was only one character that could be like Thanos.", 0.9, 0.8]]},
+   {"id": "c5g", "tag": "analysis", "src": ["S01", "S02", "S17"], "chunks": [["Put the two side by side and you can see the problem Marvel was trying to solve.", 0.94, 0.3], ["Kang had two seasons of a streaming series and one divisive film behind him.", 0.93, 0.3], ["Doom had sixty years of comics,", 0.92, 0.2], ["and the lead role in the story Marvel was already heading toward.", 0.92, 1.3]]}
+  ]},
+  {"id": "ch6", "title": "The Return", "number": "6", "sentences": [
+   {"id": "c6a", "tag": "reported", "src": ["S05"], "chunks": [["In July twenty twenty-four, Anthony and Joe Russo, the directors of Infinity War and Endgame, entered talks to come back.", 0.95, 0.3], ["According to the reporting, Feige and Downey had pitched them the Doom idea more than once.", 0.94, 0.6]]},
+   {"id": "c6b", "tag": "confirmed", "src": ["S12"], "chunks": [["Days later, it was official.", 0.9, 0.4]]},
+   {"id": "c6c", "tag": "confirmed", "src": ["S12"], "chunks": [["On the Hall H stage, the Russos announced they would direct the next two Avengers films.", 0.94, 0.3], ["The Kang Dynasty was gone.", 0.9, 0.3], ["In its place: Avengers: Doomsday.", 0.88, 0.7]]},
+   {"id": "c6d", "tag": "statement", "src": ["S12"], "chunks": [["Joe Russo said the story needed the greatest actor in the world,", 0.93, 0.2], ["and called Downey the one person who could play Victor von Doom.", 0.93, 0.5]]},
+   {"id": "c6e", "tag": "statement", "src": ["S12"], "chunks": [["Downey's own summary was four words long.", 0.92, 0.4], ["New mask, same task.", 0.86, 1.0]]},
+   {"id": "c6f", "tag": "statement", "src": ["S13"], "chunks": [["Casting Marvel's most famous hero as its next great villain came with an obvious question:", 0.94, 0.25], ["is this Tony Stark?", 0.9, 0.4], ["Feige's answer has been no. Doom, he has said, is not a variant of Tony Stark.", 0.93, 0.6]]},
+   {"id": "c6g", "tag": "confirmed", "src": ["S05"], "chunks": [["Filming began in April twenty twenty-five.", 0.93, 0.3], ["A month later, Disney moved Doomsday from May twenty twenty-six to December eighteenth, twenty twenty-six,", 0.94, 0.2], ["and Secret Wars to December twenty twenty-seven.", 0.93, 1.2]]}
+  ]},
+  {"id": "ch7", "title": "Doomsday", "number": "7", "sentences": [
+   {"id": "c7a", "tag": "confirmed", "src": ["S13"], "chunks": [["Avengers: Doomsday opened on December eighteenth, twenty twenty-six.", 0.92, 0.5]]},
+   {"id": "c7b", "tag": "confirmed", "src": ["S14"], "chunks": [["In its first weekend, it earned nine hundred and seventy-seven million dollars worldwide.", 0.92, 0.35], ["Only Avengers: Endgame has ever opened bigger.", 0.9, 0.7]]},
+   {"id": "c7c", "tag": "confirmed", "src": ["S15", "S16"], "chunks": [["The reception was another story.", 0.92, 0.3], ["Critics were harsh: about forty percent on Rotten Tomatoes in its first days.", 0.93, 0.3], ["And opening-night audiences gave it a B CinemaScore,", 0.93, 0.2], ["the first Avengers film without a grade in the A range.", 0.92, 0.6]]},
+   {"id": "c7d", "tag": "analysis", "src": [], "chunks": [["Doom brought audiences back to the theater.", 0.92, 0.3], ["Whether he keeps them is the question of the next twelve months.", 0.92, 1.3]]}
+  ]},
+  {"id": "ch8", "title": "What Comes Next", "number": "8", "sentences": [
+   {"id": "c8a", "tag": "analysis", "src": [], "chunks": [["So where does this leave the Avengers?", 0.92, 0.5]]},
+   {"id": "c8b", "tag": "confirmed", "src": ["S05"], "chunks": [["Avengers: Secret Wars is set for December seventeenth, twenty twenty-seven, again directed by the Russos.", 0.94, 0.3], ["It closes the Multiverse Saga.", 0.92, 0.5]]},
+   {"id": "c8c", "tag": "statement", "src": ["S05"], "chunks": [["Feige has said it will reset the Marvel universe into a single timeline.", 0.93, 0.3], ["In his words, Endgame was about endings.", 0.92, 0.3], ["Secret Wars is about beginnings.", 0.9, 0.7]]},
+   {"id": "c8d", "tag": "confirmed", "src": ["S13"], "chunks": [["Marvel has not announced a new Kang.", 0.92, 0.3], ["The saga that was built around him will end with someone else at its center.", 0.92, 0.7]]},
+   {"id": "c8e", "tag": "analysis", "src": [], "chunks": [["Maybe that was always the plan, as Marvel now says.", 0.92, 0.3], ["Maybe the plan was rewritten fast enough to look that way.", 0.92, 0.3], ["The public record can't settle it, and anyone who claims certainty is guessing.", 0.92, 0.8]]},
+   {"id": "c8f", "tag": "analysis", "src": [], "chunks": [["What the record does show is how quickly the biggest franchise in film can change course.", 0.93, 0.4], ["A finale.", 0.88, 0.3], ["A disappointing sequel.", 0.88, 0.3], ["A courtroom.", 0.88, 0.3], ["And a mask.", 0.85, 1.0]]},
+   {"id": "c8g", "tag": "analysis", "src": [], "chunks": [["Marvel spent three years building toward a conqueror.", 0.9, 0.45], ["In the end, it chose a king.", 0.84, 3.0]]}
+  ]}
+ ]
+}

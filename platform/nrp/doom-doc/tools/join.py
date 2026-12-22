@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Join the rendered shards and finish the documentary.
+  1. Picture: shards joined without re-encoding.
+  2. Sound: narration, real soundbites at their exact gaps, a few placed effects (audio.json cues), and a music bed made
+     into a seamless loop (equal-power crossfades at the chosen loop points), kept low and ducked under every voice.
+  3. Checks: duration, format, loudness and peak, music level under the voice, transcript against the script, black or
+     frozen stretches, a contact sheet; a 480p review copy; the thumbnail (Remotion still 'Thumb').
+Writes OUT/episode.mp4, OUT/thumbnail.jpg, OUT/qa-report.json, OUT/review-480p.mp4, OUT/contact-*.jpg."""
+import json, os, re, subprocess, sys
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import build as B  # noqa: E402
+
+SR = 48000
+
+
+def load(f):
+    p = subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], capture_output=True, check=True)
+    return np.frombuffer(p.stdout, dtype=np.float32).reshape(-1, 2).copy()
+
+
+def save(a, f):
+    p = subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ac", "2", "-ar", str(SR), "-i", "-", f], input=a.astype(np.float32).tobytes(), capture_output=True)
+    if p.returncode: raise SystemExit(p.stderr.decode()[-500:])
+
+
+def lufs(f):
+    o = subprocess.run(["ffmpeg", "-i", f, "-af", "loudnorm=print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
+    j = json.loads(o[o.rindex("{"):o.rindex("}") + 1]); return float(j["input_i"]), float(j["input_tp"])
+
+
+def gain_to(a, f_tmp, target):
+    save(a, f_tmp); cur, _ = lufs(f_tmp)
+    return a * (10 ** ((target - cur) / 20)) if cur > -70 else a
+
+
+def loop_bed(src, total, m):
+    """Seamless bed: play from 0, and each time the loop end is reached, crossfade back to the loop start."""
+    a = load(src)
+    ls, le, xf = int(m.get("loop_start", 0) * SR), int(m.get("loop_end", len(a) / SR) * SR), int(m.get("crossfade", 2.0) * SR)
+    le = min(le, len(a)); n = int(total * SR)
+    out = np.zeros((n + xf, 2), dtype=np.float32)
+    w = np.linspace(0, np.pi / 2, xf)[:, None]; fin, fout = np.sin(w), np.cos(w)
+    pos = 0; seg = a[:le]
+    out[:len(seg)] = seg; pos = len(seg)
+    body = a[ls:le]
+    while pos < n:
+        s = pos - xf
+        out[s:s + xf] = out[s:s + xf] * fout + body[:xf] * fin
+        rest = body[xf:]; k_ = min(len(rest), len(out) - pos); out[pos:pos + k_] = rest[:k_]; pos += len(rest)
+    out = out[:n]
+    f = int(m.get("fade_in", 2.5) * SR); out[:f] *= np.linspace(0, 1, f)[:, None]
+    f = int(m.get("fade_out", 4.0) * SR); out[-f:] *= np.linspace(1, 0, f)[:, None]
+    return out
+
+
+def main(OUT):
+    P = os.path.join(OUT, "prep")
+    props = json.load(open(os.path.join(P, "props.json")))
+    T = json.load(open(os.path.join(P, "timing.json")))
+    aud = B.J("audio.json"); qa = {"checks": {}}; C = qa["checks"]
+    D = props["duration"]; n = int(D * SR)
+    # 1. picture
+    segs = sorted(f for f in os.listdir(OUT) if re.match(r"seg-\d+\.mp4$", f))
+    open(os.path.join(OUT, "segs.txt"), "w").write("".join(f"file '{os.path.join(OUT, s)}'\n" for s in segs))
+    picture = os.path.join(OUT, "picture.mp4")
+    B.sh("ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", os.path.join(OUT, "segs.txt"), "-c", "copy", picture)
+    C["shards"] = len(segs); C["picture_s"] = round(B.dur(picture), 3)
+    # 2. sound
+    tmp = os.path.join(OUT, "tmp.wav")
+    voice = load(os.path.join(P, "voice.mp3"))[:n]
+    voice = np.pad(voice, ((0, max(0, n - len(voice))), (0, 0)))
+    voices = voice.copy()
+    for b in T["bites"]:
+        f = os.path.join(P, "audio", f"bite-{b['id']}.wav"); a = load(f)
+        a = gain_to(a, tmp, aud["bites"][b["id"]].get("lufs", -19))
+        s = int(b["start"] * SR); e = min(n, s + len(a)); voices[s:e] += a[: e - s]
+    cue = B.make_cue(T)
+    fx = np.zeros((n, 2), dtype=np.float32); placed = []
+    for c in aud.get("cues", []):
+        a = load(os.path.join(P, "audio", f"sfx-{c['sfx']}.wav"))
+        a = gain_to(a, tmp, c.get("lufs", -30))
+        s = int(cue(c["at"]) * SR); e = min(n, s + len(a)); fx[s:e] += a[: e - s]; placed.append({"sfx": c["sfx"], "at_s": round(s / SR, 3)})
+    bed = loop_bed(os.path.join(P, "audio", "music-src.mp3"), D, aud["music"])
+    bed = gain_to(bed, tmp, aud["music"].get("lufs", -27))
+    save(voices, os.path.join(OUT, "stem-voices.wav")); save(fx, os.path.join(OUT, "stem-fx.wav")); save(bed, os.path.join(OUT, "stem-music.wav"))
+    duck = aud["music"].get("duck", {"threshold": 0.015, "ratio": 6, "attack": 40, "release": 600})
+    fc = (f"[0:a]asplit=2[v][key];[2:a][key]sidechaincompress=threshold={duck['threshold']}:ratio={duck['ratio']}:attack={duck['attack']}:release={duck['release']}:makeup=1[m];"
+          "[v][1:a][m]amix=inputs=3:normalize=0,alimiter=limit=0.89:level=false,loudnorm=I=-16:TP=-1.5:LRA=11[a]")
+    mixf = os.path.join(OUT, "mix.wav")
+    B.sh("ffmpeg", "-y", "-v", "error", "-i", os.path.join(OUT, "stem-voices.wav"), "-i", os.path.join(OUT, "stem-fx.wav"), "-i", os.path.join(OUT, "stem-music.wav"),
+         "-filter_complex", fc, "-map", "[a]", "-ar", str(SR), mixf)
+    ep = os.path.join(OUT, "episode.mp4")
+    B.sh("ffmpeg", "-y", "-v", "error", "-i", picture, "-i", mixf, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", ep)
+    # 3. checks
+    pr = json.loads(B.sh("ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", ep).stdout)
+    v = next(s for s in pr["streams"] if s["codec_type"] == "video")
+    C["resolution"] = f"{v['width']}x{v['height']}"; C["fps"] = v["r_frame_rate"]; C["duration_s"] = round(float(pr["format"]["duration"]), 2)
+    C["size_mb"] = round(int(pr["format"]["size"]) / 1e6, 1)
+    C["loudness_lufs"], C["true_peak_dbtp"] = lufs(ep)
+    # music level against the voice, measured on the ducked bed alone during narration
+    B.sh("ffmpeg", "-y", "-v", "error", "-i", os.path.join(OUT, "stem-voices.wav"), "-i", os.path.join(OUT, "stem-music.wav"), "-filter_complex",
+         f"[0:a]asplit=2[x][k];[x]anullsink;[1:a][k]sidechaincompress=threshold={duck['threshold']}:ratio={duck['ratio']}:attack={duck['attack']}:release={duck['release']}:makeup=1[d]",
+         "-map", "[d]", os.path.join(OUT, "ducked.wav"))
+
+    def level(f, t0, t1):
+        o = subprocess.run(["ffmpeg", "-v", "info", "-ss", f"{t0:.2f}", "-t", f"{max(0.05, t1 - t0):.2f}", "-i", f, "-af", "volumedetect", "-f", "null", "-"], capture_output=True, text=True).stderr
+        m = re.search(r"mean_volume: (-?[0-9.]+)", o); return float(m.group(1)) if m else None
+    diffs = []
+    for s in T["sentences"][3::6]:
+        a_, b_ = level(os.path.join(OUT, "stem-voices.wav"), s["start"], s["end"]), level(os.path.join(OUT, "ducked.wav"), s["start"], s["end"])
+        if a_ is not None and b_ is not None: diffs.append(round(a_ - b_, 1))
+    C["music_below_voice_db"] = diffs; C["music_below_voice_db_min"] = min(diffs) if diffs else None
+    o = subprocess.run(["ffmpeg", "-v", "info", "-i", picture, "-vf", "blackdetect=d=0.25:pix_th=0.05,freezedetect=n=0.002:d=2.5", "-an", "-f", "null", "-"], capture_output=True, text=True).stderr
+    C["black_stretches"] = re.findall(r"black_start:([0-9.]+) black_end:([0-9.]+)", o)
+    C["frozen_stretches"] = re.findall(r"freeze_start: ([0-9.]+)", o)
+    from faster_whisper import WhisperModel
+    segs_, _ = WhisperModel("small.en", device="cpu", compute_type="int8").transcribe(ep, language="en", vad_filter=True, beam_size=5)
+    tr = [dict(start=round(s.start, 2), end=round(s.end, 2), text=s.text.strip()) for s in segs_]
+    qa["transcript"] = tr
+    script_words = set(norm for s in T["sentences"] for norm in re.sub(r"[^a-z0-9 ]", " ", s["text"].lower()).split())
+    for b in aud.get("bites", {}).values(): script_words |= set(re.sub(r"[^a-z0-9 ]", " ", (b.get("words") or "").lower()).split())
+    heard = re.sub(r"[^a-z0-9 ]", " ", " ".join(x["text"] for x in tr).lower()).split()
+    extra = [w for w in heard if w not in script_words and not w.isdigit()]
+    C["words_not_in_script"] = extra[:80]; C["extra_word_count"] = len(extra)
+    qa["placed_effects"] = placed; qa["bites"] = T["bites"]; qa["gaps"] = T["gaps"]
+    # review copy, contact sheets, thumbnail
+    B.sh("ffmpeg", "-y", "-v", "error", "-i", ep, "-vf", "scale=854:480", "-c:v", "libx264", "-preset", "veryfast", "-crf", "28", "-c:a", "aac", "-b:a", "96k", os.path.join(OUT, "review-480p.mp4"))
+    from PIL import Image, ImageDraw
+    times = list(range(0, int(D), 6))
+    for part in range(0, len(times), 48):
+        tt = times[part:part + 48]; cols, tw, th = 6, 320, 180
+        sheet = Image.new("RGB", (cols * tw, ((len(tt) + cols - 1) // cols) * (th + 20)), "white"); d = ImageDraw.Draw(sheet)
+        for i, t in enumerate(tt):
+            f = os.path.join(OUT, "cf.jpg")
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(t), "-i", picture, "-frames:v", "1", "-vf", f"scale={tw}:{th}", f])
+            if os.path.exists(f):
+                x, y = (i % cols) * tw, (i // cols) * (th + 20); sheet.paste(Image.open(f), (x, y)); d.text((x + 4, y + th + 3), f"{t // 60}:{t % 60:02d}", fill="black")
+        sheet.save(os.path.join(OUT, f"contact-{part // 48}.jpg"), quality=80)
+    B.remotion("still", "src/index.ts", "Thumb", os.path.join(OUT, "thumbnail.jpg"), f"--props={os.path.join(P, 'props.json')}", "--image-format=jpeg", "--jpeg-quality=92")
+    C["thumbnail_kb"] = round(os.path.getsize(os.path.join(OUT, "thumbnail.jpg")) / 1024)
+    C["passed"] = bool(C["resolution"] == "1920x1080" and -17.5 < C["loudness_lufs"] < -14.5 and C["true_peak_dbtp"] <= -1.0 and (C["music_below_voice_db_min"] or 0) >= 14
+                       and not C["black_stretches"] and C["extra_word_count"] <= 25 and C["thumbnail_kb"] < 2000)
+    for f in ("tmp.wav", "ducked.wav", "mix.wav", "stem-voices.wav", "stem-fx.wav", "stem-music.wav", "cf.jpg", "segs.txt"):
+        if os.path.exists(os.path.join(OUT, f)): os.remove(os.path.join(OUT, f))
+    B.sh("sha256sum", ep); qa["episode_sha256"] = B.sha(ep)
+    json.dump(qa, open(os.path.join(OUT, "qa-report.json"), "w"), indent=1)
+    print(json.dumps(C, indent=1))

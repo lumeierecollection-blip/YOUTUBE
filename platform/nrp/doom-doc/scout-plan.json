@@ -28,29 +28,85 @@
   "abc7-doomsday-everything": "https://abc7.com/story/avengers-doomsday-is-almost-here-everything-know-film/20160805/"
  },
  "image_pages": {
-  "disney-sdcc2024": "https://thewaltdisneycompany.com/news/marvel-studios-announces-robert-downey-jr-and-the-russo-brothers-to-return-for-avengers-doomsday/",
-  "disney-sdcc2022": "https://thewaltdisneycompany.com/news/marvel-studios-debuts-trailers-for-black-panther-wakanda-forever-and-she-hulk-attorney-at-law-alongside-major-announcements-at-san-diego-comic-con-2022/",
-  "disney-d23-2022": "https://thewaltdisneycompany.com/news/lucasfilm-marvel-studios-and-20th-century-studios-showcase-electrifying-new-slate-at-d23-expo-2022/",
-  "marvel-kang-dynasty-announced": "https://www.marvel.com/articles/movies/sdcc-2022-marvel-studios-avengers-the-kang-dynasty-announced",
-  "marvel-secret-wars-announced": "https://marvel.com/articles/movies/sdcc-2022-marvel-studios-avengers-secret-wars-movie-announced",
-  "marvel-sdcc2022-all": "https://www.marvel.com/articles/movies/sdcc-2022-all-of-the-marvel-studios-news-coming-out-of-hall-h-at-san-diego-comic-con",
-  "disney-movies-doomsday": "https://movies.disney.com/avengers-doomsday",
-  "cbc-rdj-doom": "https://www.cbc.ca/1.7278090"
+  "marvel-hwr-assembled": "https://www.marvel.com/articles/tv-shows/loki-assembled-jonathan-majors-he-who-remains",
+  "marvel-hwr-meet": "https://www.marvel.com/articles/tv-shows/loki-he-who-remains-jonathan-majors",
+  "marvel-hwr-timekeepers": "https://www.marvel.com/articles/tv-shows/loki-jonathan-majors-he-who-remains-time-keepers",
+  "marvel-hwr-poster": "https://www.marvel.com/articles/tv-shows/he-who-remains-character-poster-loki",
+  "marvel-hwr-citadel": "https://www.marvel.com/articles/tv-shows/loki-he-who-remains-citadel-end-of-time-kang-statue",
+  "marvel-kang-quantumania": "https://www.marvel.com/articles/movies/ant-man-and-the-wasp-quantumania-jonathan-majors-kang",
+  "disney-movies-quantumania": "https://movies.disney.com/ant-man-and-the-wasp-quantumania",
+  "disney-movies-ff-first-steps": "https://movies.disney.com/the-fantastic-four-first-steps"
  },
  "commons_queries": [
-  "Jonathan Majors Gage Skidmore", "Jonathan Majors 2022 Comic-Con", "Jonathan Majors Quantumania premiere",
-  "Kevin Feige 2022 Comic-Con", "Kevin Feige Gage Skidmore 2024", "Marvel Studios Hall H 2022", "Marvel Studios panel 2024 San Diego Comic-Con",
-  "Robert Downey Jr. 2024", "Russo brothers 2024 Comic-Con", "Avengers The Kang Dynasty logo", "Avengers Doomsday logo", "Avengers Secret Wars logo",
-  "Hall H San Diego Comic-Con", "Doctor Doom statue", "New York City Criminal Court 100 Centre Street", "Jack Kirby Stan Lee"
+  "Jonathan Majors Gage Skidmore",
+  "Jonathan Majors 2022 Comic-Con",
+  "Jonathan Majors Quantumania premiere",
+  "Kevin Feige 2022 Comic-Con",
+  "Kevin Feige Gage Skidmore 2024",
+  "Marvel Studios Hall H 2022",
+  "Marvel Studios panel 2024 San Diego Comic-Con",
+  "Robert Downey Jr. 2024",
+  "Russo brothers 2024 Comic-Con",
+  "Avengers The Kang Dynasty logo",
+  "Avengers Doomsday logo",
+  "Avengers Secret Wars logo",
+  "Hall H San Diego Comic-Con",
+  "Doctor Doom statue",
+  "New York City Criminal Court 100 Centre Street",
+  "Jack Kirby Stan Lee"
  ],
- "music_openverse_queries": ["villain dark", "sinister tension", "dark cinematic tension", "menacing", "dark suspense trailer", "ominous drone", "dark synth"],
+ "music_openverse_queries": [
+  "villain dark",
+  "sinister tension",
+  "dark cinematic tension",
+  "menacing",
+  "dark suspense trailer",
+  "ominous drone",
+  "dark synth"
+ ],
  "music_direct": {
-  "macleod-hitman": {"url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Hitman.mp3", "page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100307", "creator": "Kevin MacLeod", "licence": "CC BY 4.0", "title": "Hitman"},
-  "macleod-darkest-child": {"url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Darkest%20Child.mp3", "page": "https://incompetech.com/music/royalty-free/", "creator": "Kevin MacLeod", "licence": "CC BY 4.0", "title": "Darkest Child"},
-  "macleod-gathering-darkness": {"url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Gathering%20Darkness.mp3", "page": "https://incompetech.com/music/royalty-free/", "creator": "Kevin MacLeod", "licence": "CC BY 4.0", "title": "Gathering Darkness"},
-  "macleod-long-note-four": {"url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Long%20Note%20Four.mp3", "page": "https://incompetech.com/music/royalty-free/", "creator": "Kevin MacLeod", "licence": "CC BY 4.0", "title": "Long Note Four"},
-  "macleod-darkness-speaks": {"url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Darkness%20Speaks.mp3", "page": "https://incompetech.com/music/royalty-free/", "creator": "Kevin MacLeod", "licence": "CC BY 4.0", "title": "Darkness Speaks"},
-  "macleod-oppressive-gloom": {"url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Oppressive%20Gloom.mp3", "page": "https://incompetech.com/music/royalty-free/", "creator": "Kevin MacLeod", "licence": "CC BY 4.0", "title": "Oppressive Gloom"}
+  "macleod-hitman": {
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Hitman.mp3",
+   "page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100307",
+   "creator": "Kevin MacLeod",
+   "licence": "CC BY 4.0",
+   "title": "Hitman"
+  },
+  "macleod-darkest-child": {
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Darkest%20Child.mp3",
+   "page": "https://incompetech.com/music/royalty-free/",
+   "creator": "Kevin MacLeod",
+   "licence": "CC BY 4.0",
+   "title": "Darkest Child"
+  },
+  "macleod-gathering-darkness": {
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Gathering%20Darkness.mp3",
+   "page": "https://incompetech.com/music/royalty-free/",
+   "creator": "Kevin MacLeod",
+   "licence": "CC BY 4.0",
+   "title": "Gathering Darkness"
+  },
+  "macleod-long-note-four": {
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Long%20Note%20Four.mp3",
+   "page": "https://incompetech.com/music/royalty-free/",
+   "creator": "Kevin MacLeod",
+   "licence": "CC BY 4.0",
+   "title": "Long Note Four"
+  },
+  "macleod-darkness-speaks": {
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Darkness%20Speaks.mp3",
+   "page": "https://incompetech.com/music/royalty-free/",
+   "creator": "Kevin MacLeod",
+   "licence": "CC BY 4.0",
+   "title": "Darkness Speaks"
+  },
+  "macleod-oppressive-gloom": {
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Oppressive%20Gloom.mp3",
+   "page": "https://incompetech.com/music/royalty-free/",
+   "creator": "Kevin MacLeod",
+   "licence": "CC BY 4.0",
+   "title": "Oppressive Gloom"
+  }
  },
  "skill_repos": {
   "remotion-dev/skills": "https://github.com/remotion-dev/skills",
@@ -59,5 +115,15 @@
   "Vincentwei1021/video-talkcraft": "https://github.com/Vincentwei1021/video-talkcraft",
   "ekcheungAI/foley-skill": "https://github.com/ekcheungAI/foley-skill",
   "Leonxlnx/earshot": "https://github.com/Leonxlnx/earshot"
+ },
+ "image_pages_round1": {
+  "disney-sdcc2024": "https://thewaltdisneycompany.com/news/marvel-studios-announces-robert-downey-jr-and-the-russo-brothers-to-return-for-avengers-doomsday/",
+  "disney-sdcc2022": "https://thewaltdisneycompany.com/news/marvel-studios-debuts-trailers-for-black-panther-wakanda-forever-and-she-hulk-attorney-at-law-alongside-major-announcements-at-san-diego-comic-con-2022/",
+  "disney-d23-2022": "https://thewaltdisneycompany.com/news/lucasfilm-marvel-studios-and-20th-century-studios-showcase-electrifying-new-slate-at-d23-expo-2022/",
+  "marvel-kang-dynasty-announced": "https://www.marvel.com/articles/movies/sdcc-2022-marvel-studios-avengers-the-kang-dynasty-announced",
+  "marvel-secret-wars-announced": "https://marvel.com/articles/movies/sdcc-2022-marvel-studios-avengers-secret-wars-movie-announced",
+  "marvel-sdcc2022-all": "https://www.marvel.com/articles/movies/sdcc-2022-all-of-the-marvel-studios-news-coming-out-of-hall-h-at-san-diego-comic-con",
+  "disney-movies-doomsday": "https://movies.disney.com/avengers-doomsday",
+  "cbc-rdj-doom": "https://www.cbc.ca/1.7278090"
  }
 }
