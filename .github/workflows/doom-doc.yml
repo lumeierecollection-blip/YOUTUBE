@@ -248,4 +248,11 @@ jobs:
           P="$RUNNER_TEMP/pub"; mkdir -p "$P"
           cd "$RUNNER_TEMP/out"; cp review-480p.mp4 thumbnail.jpg qa-report.json join.log contact-*.jpg rights-log.md earshot-* "$P/" 2>/dev/null || true
           for f in timing.json props.json provenance.json voice.srt; do cp "prep/$f" "$P/" 2>/dev/null || true; done
-          cd - >/dev/null; bash platform/nrp/doom-doc/tools/publish-output.sh render "$P"
+          cd - >/dev/null
+          # The final render also keeps the full film in the branch, in 90 MB parts (GitHub refuses files over 100 MB),
+          # so it can be copied out without the Actions artifact service. Join with: cat episode.mp4.part* > episode.mp4
+          if [ -f platform/nrp/doom-doc/PUBLISH_FULL ] && [ -f "$RUNNER_TEMP/out/episode.mp4" ]; then
+            mkdir -p "$P/full"; split -b 90m -d "$RUNNER_TEMP/out/episode.mp4" "$P/full/episode.mp4.part"
+            (cd "$RUNNER_TEMP/out" && sha256sum episode.mp4) > "$P/full/episode.mp4.sha256"
+          fi
+          bash platform/nrp/doom-doc/tools/publish-output.sh render "$P"

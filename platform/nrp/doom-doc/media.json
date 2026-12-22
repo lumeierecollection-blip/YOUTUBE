@@ -43,19 +43,6 @@
    "subject": "Quantumania world premiere and film footage",
    "use": "the film's release, under the box office analysis"
   },
-  "gma22": {
-   "kind": "video",
-   "page_video": true,
-   "page": "https://www.goodmorningamerica.com/video/87326429",
-   "ss": 0,
-   "t": 70,
-   "crop": "iw:ih*0.76:0:0",
-   "credit": "Footage: Good Morning America (ABC), Comic-Con, Jul 2022",
-   "owner": "ABC News (Disney)",
-   "rights": "copyrighted news footage of a public event",
-   "subject": "Kevin Feige in Hall H and the Phase 5 and 6 slate on screen, July 2022",
-   "use": "the announcement the narration describes"
-  },
   "drops23": {
    "kind": "video",
    "page_video": true,
@@ -235,21 +222,11 @@
    "subject": "Kevin Feige at San Diego Comic-Con 2024",
    "use": "beside his own words"
   },
-  "majorsPremiere": {
-   "kind": "img",
-   "commons": "File:Jonathan Majors (52664029642) (cropped).png",
-   "width": 1200,
-   "credit": "Photo: Gage Skidmore, CC BY-SA 2.0",
-   "owner": "Gage Skidmore",
-   "rights": "CC BY-SA 2.0 (Wikimedia Commons)",
-   "subject": "Jonathan Majors at the Quantumania premiere, February 2023",
-   "use": "beside the critics' view of his performance"
-  },
   "kangFrame": {
    "kind": "img",
-   "frame_of": "majors23",
-   "t": 48.0,
-   "credit": "Image: Marvel Studios (film frame, via ABC7 Chicago)",
+   "frame_of": "qpremiere",
+   "t": 40.0,
+   "credit": "Image: Marvel Studios (film frame, via ABC7 Los Angeles)",
    "owner": "Marvel Studios",
    "rights": "film frame from broadcast footage",
    "subject": "Kang, close-up, Ant-Man and the Wasp: Quantumania",
@@ -287,12 +264,12 @@
   },
   "kangFrame2": {
    "kind": "img",
-   "frame_of": "majors23",
-   "t": 21.5,
-   "credit": "Image: Marvel Studios (film frame, via ABC7 Chicago)",
+   "frame_of": "qpremiere",
+   "t": 55.0,
+   "credit": "Image: Marvel Studios (film frame, via ABC7 Los Angeles)",
    "owner": "Marvel Studios",
    "rights": "film frame from broadcast footage",
-   "subject": "Kang in his throne room, Ant-Man and the Wasp: Quantumania",
+   "subject": "Kang, Ant-Man and the Wasp: Quantumania",
    "use": "identifies Kang"
   },
   "kangVariants": {
