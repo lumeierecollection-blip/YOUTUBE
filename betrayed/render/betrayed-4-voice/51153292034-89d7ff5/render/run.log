@@ -1,0 +1,17 @@
+[nrp] engine SousekiL/vox-style-video 302bc8dae3 MIT
+[nrp] engine Liamrjohnston/remotion-motion-graphics-skill b860c7921f MIT
+[nrp] engine ekcheungAI/foley-skill 63afb7e889 MIT
+[nrp] engine remotion-dev/skills 5aa7ec5dea NO-LICENSE
+[nrp] claim gate
+[nrp] claim gate passed 10
+[nrp] variant 0: narration 30.66 s, 8 sentences (script has 7)
+[nrp] sentence count mismatch, trying next variant
+file:///home/runner/work/YOUTUBE/YOUTUBE/platform/nrp/run-channel.mjs:89
+if (!chosen) throw new Error("no script variant fits the narration limit, nothing rendered");
+                   ^
+
+Error: no script variant fits the narration limit, nothing rendered
+    at file:///home/runner/work/YOUTUBE/YOUTUBE/platform/nrp/run-channel.mjs:89:20
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+Node.js v24.24.0
