@@ -1,0 +1,28 @@
+{
+  "engine": "SousekiL/vox-style-video (Remotion 4.0.537), paper/grain/mark primitives from its src/collage modules",
+  "look": "paper world after vox-style-video and the cinematic-camera skill (earlier comic page: Downey on Good Morning America in footage, Doom's mask in green, the Hall H reveal with Downey's Kimmel words in a speech balloon, Doom in the field with his Empire words in a balloon, the featurette footage for the voice note, the poster panel stamped RE-RECORDED, a BRAGGING RIGHTS burst; one camera over the page, yellow caption boxes",
+  "scene_pictures": [
+    [
+      "gmaC"
+    ],
+    [
+      "rdjDoom"
+    ],
+    [
+      "doomField"
+    ],
+    [
+      "seatC"
+    ],
+    [],
+    [],
+    [
+      "doomPoster"
+    ]
+  ],
+  "one_file_in_two_slots": false,
+  "remotion_command": "remotion render src/nrp/index.ts NrpShort /home/runner/work/_temp/out/render/reports/remotion-raw.mp4 --concurrency=2 --timeout=180000 --pixel-format=yuv420p --log=info",
+  "frames": 948,
+  "fps": 30,
+  "console": []
+}

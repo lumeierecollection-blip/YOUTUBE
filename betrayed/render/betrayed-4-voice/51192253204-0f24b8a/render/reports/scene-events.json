@@ -1,0 +1,41 @@
+[
+  {
+    "kind": "paper",
+    "t": 8.28,
+    "label": "the balloon",
+    "visual": "Kimmel words appear in a balloon",
+    "why": "tied to the visual event named",
+    "level": 0.35
+  },
+  {
+    "kind": "paper",
+    "t": 10.62,
+    "label": "the balloon",
+    "visual": "Empire words appear in a balloon",
+    "why": "tied to the visual event named",
+    "level": 0.35
+  },
+  {
+    "kind": "shutter",
+    "t": 17.66,
+    "label": "voice note",
+    "visual": "featurette footage panel",
+    "why": "tied to the visual event named"
+  },
+  {
+    "kind": "lowhit",
+    "t": 23.06,
+    "label": "RE-RECORDED stamp",
+    "visual": "stamp on the poster panel",
+    "why": "tied to the visual event named",
+    "level": 0.5
+  },
+  {
+    "kind": "impact",
+    "t": 29.14,
+    "label": "bragging rights",
+    "visual": "burst pops",
+    "why": "tied to the visual event named",
+    "level": 0.45
+  }
+]
