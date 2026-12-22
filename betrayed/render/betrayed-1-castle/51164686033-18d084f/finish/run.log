@@ -1,0 +1,33 @@
+[0;93m2026-12-22 21:09:47.550293187 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+{
+ "music_candidates": [
+  {
+   "slot": "MUSIC_SUSPENSE_STEM",
+   "title": "Suspense and Tension-stem-10-30sec",
+   "creator": "3minutetunes",
+   "library_licence": "by 3.0",
+   "openverse_licence": "by 3.0",
+   "page": "https://www.jamendo.com/track/1172858",
+   "licence_checked_at_openverse": true
+  }
+ ],
+ "picture_identical_to_render": true,
+ "loudness": {
+  "integrated_lufs": -16.31,
+  "true_peak_dbtp": -2.26
+ },
+ "voice_mean_db_in_sentence_4": -20.0,
+ "music_mean_db_in_sentence_4": -49.1,
+ "music_below_voice_db": 29.1,
+ "final_transcript": "Dr. Doom says not every person deserves to live, so watch what he's touching. As the heroes walk into his castle, the camera pans over his artifacts. There's a globe that seems to show the planet Doom builds at the end. There's Rama Toot's staff which belongs to a Kang variant. And what he touches looks like a tiny Kang helmet burned black. Kang was supposed to be the MCU's big bad. So when Doom talks about who deserves to live, that's what's under his hand.",
+ "words_not_in_script": [
+  "toot"
+ ],
+ "music": {
+  "title": "Suspense and Tension-stem-10-30sec",
+  "creator": "3minutetunes",
+  "licence": "CC BY 3.0",
+  "source_page": "https://www.jamendo.com/track/1172858",
+  "openverse_id": "cd3d51e0-7e5a-4f72-ad17-aa1b3f52dd29"
+ }
+}

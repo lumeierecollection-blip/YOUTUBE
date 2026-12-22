@@ -1,0 +1,48 @@
+[
+  {
+    "kind": "paper",
+    "t": 6.68,
+    "label": "the hall prints in",
+    "visual": "castle footage panel prints in",
+    "why": "tied to the visual event named",
+    "level": 0.4
+  },
+  {
+    "kind": "shutter",
+    "t": 10.14,
+    "label": "the globe",
+    "visual": "drawn globe panel lights",
+    "why": "tied to the visual event named"
+  },
+  {
+    "kind": "shutter",
+    "t": 15.02,
+    "label": "the staff panel",
+    "visual": "staff panel prints in",
+    "why": "tied to the visual event named"
+  },
+  {
+    "kind": "lowhit",
+    "t": 20.36,
+    "label": "BURNED stamp",
+    "visual": "BURNED is stamped on the helmet panel",
+    "why": "tied to the visual event named",
+    "level": 0.5
+  },
+  {
+    "kind": "paper",
+    "t": 21.84,
+    "label": "Kang's panel",
+    "visual": "the Kang Dynasty panel prints in",
+    "why": "tied to the visual event named",
+    "level": 0.4
+  },
+  {
+    "kind": "lowhit",
+    "t": 28.29,
+    "label": "Doom's hand",
+    "visual": "camera settles on Doom in footage",
+    "why": "tied to the visual event named",
+    "level": 0.45
+  }
+]

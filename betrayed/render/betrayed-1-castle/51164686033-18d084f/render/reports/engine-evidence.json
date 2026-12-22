@@ -1,0 +1,32 @@
+{
+  "engine": "SousekiL/vox-style-video (Remotion 4.0.537), paper/grain/mark primitives from its src/collage modules",
+  "look": "comic page: Doom's mask and the castle stairs, the castle hall footage and the witches, a drawn globe and the staff panel, the helmet panel stamped BURNED and the Kang Dynasty panel, then Doom's hand in footage; one camera over the page, yellow caption boxes",
+  "scene_pictures": [
+    [
+      "doomMask",
+      "stairs"
+    ],
+    [
+      "castleC",
+      "witches"
+    ],
+    [],
+    [
+      "kangQ"
+    ],
+    [
+      "kangV"
+    ],
+    [
+      "kdlogo"
+    ],
+    [
+      "doomC"
+    ]
+  ],
+  "one_file_in_two_slots": false,
+  "remotion_command": "remotion render src/nrp/index.ts NrpShort /home/runner/work/_temp/out/render/reports/remotion-raw.mp4 --concurrency=2 --timeout=180000 --pixel-format=yuv420p --log=info",
+  "frames": 906,
+  "fps": 30,
+  "console": []
+}

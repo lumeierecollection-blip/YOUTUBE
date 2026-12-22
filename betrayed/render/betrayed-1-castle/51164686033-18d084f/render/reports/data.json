@@ -1,0 +1,607 @@
+{
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "Doctor Doom says not every person deserves to live, so watch what he's touching.",
+      "start": 0,
+      "end": 5.2,
+      "b": {
+        "dm": 0.68,
+        "li": 2.84,
+        "wa": 3.44,
+        "to": 4.3
+      },
+      "credit": "MARVEL STUDIOS VIA LOOPER",
+      "pics": [
+        "doomMask",
+        "stairs"
+      ],
+      "said": [
+        "dm",
+        "li",
+        "wa",
+        "to"
+      ]
+    },
+    {
+      "id": "enter",
+      "text": "As the heroes walk into his castle, the camera pans over his artifacts.",
+      "start": 5.2,
+      "end": 9.86,
+      "b": {
+        "he": 0.3,
+        "ca": 1.58,
+        "cam": 2.3,
+        "art": 3.54
+      },
+      "credit": "MARVEL STUDIOS TRAILER VIA DISNEY  ·  MARVEL STUDIOS VIA DISNEY",
+      "pics": [
+        "castleC",
+        "witches"
+      ],
+      "said": [
+        "he",
+        "ca",
+        "cam",
+        "art"
+      ]
+    },
+    {
+      "id": "globe",
+      "text": "There's a globe that seems to show the planet Doom builds at the end.",
+      "start": 9.86,
+      "end": 13.98,
+      "b": {
+        "gl": 0.28,
+        "pl": 1.86,
+        "en": 3.3
+      },
+      "credit": "",
+      "pics": [],
+      "said": [
+        "gl",
+        "pl",
+        "en"
+      ]
+    },
+    {
+      "id": "staff",
+      "text": "There's Rama-Tut's staff, which belongs to a Kang variant.",
+      "start": 13.98,
+      "end": 17.58,
+      "b": {
+        "ra": 0.28,
+        "st": 1.04,
+        "kv": 2.62
+      },
+      "credit": "MARVEL STUDIOS VIA COMICBOOKMOVIE",
+      "pics": [
+        "kangQ"
+      ],
+      "said": [
+        "ra",
+        "st",
+        "kv"
+      ]
+    },
+    {
+      "id": "helmet",
+      "text": "And what he touches looks like a tiny Kang helmet, burned black.",
+      "start": 17.58,
+      "end": 21.82,
+      "b": {
+        "to": 0.46,
+        "hm": 2.28,
+        "bu": 2.82
+      },
+      "credit": "MARVEL STUDIOS VIA VARIETY",
+      "pics": [
+        "kangV"
+      ],
+      "said": [
+        "to",
+        "hm",
+        "bu"
+      ]
+    },
+    {
+      "id": "kang",
+      "text": "Kang was supposed to be the MCU's big bad.",
+      "start": 21.82,
+      "end": 24.24,
+      "b": {
+        "kg": 0.02,
+        "bb": 1.98
+      },
+      "credit": "LOGO: COMMONS (CC BY-SA 4.0)",
+      "pics": [
+        "kdlogo"
+      ],
+      "said": [
+        "kg",
+        "bb"
+      ]
+    },
+    {
+      "id": "touch",
+      "text": "So when Doom talks about who deserves to live, that's what's under his hand.",
+      "start": 24.24,
+      "end": 30.2,
+      "b": {
+        "de": 2.18,
+        "ha": 4.1
+      },
+      "credit": "MARVEL STUDIOS FOOTAGE VIA DISNEY",
+      "pics": [
+        "doomC"
+      ],
+      "said": [
+        "de",
+        "ha"
+      ]
+    }
+  ],
+  "photos": {
+    "kdlogo": {
+      "aspect": 2.518,
+      "kind": "logo"
+    },
+    "castleC": {
+      "aspect": 2.4056,
+      "kind": "clip"
+    },
+    "witches": {
+      "aspect": 1.7808,
+      "kind": "photo"
+    },
+    "stairs": {
+      "aspect": 1.7808,
+      "kind": "photo"
+    },
+    "kangQ": {
+      "aspect": 1.9742,
+      "kind": "photo"
+    },
+    "kangV": {
+      "aspect": 0.879,
+      "kind": "photo"
+    },
+    "doomMask": {
+      "aspect": 1.7808,
+      "kind": "photo"
+    },
+    "doomC": {
+      "aspect": 2.4056,
+      "kind": "clip"
+    }
+  },
+  "words": [
+    {
+      "text": "Doctor",
+      "start": 0,
+      "end": 0.68
+    },
+    {
+      "text": "Doom",
+      "start": 0.68,
+      "end": 0.72
+    },
+    {
+      "text": "says",
+      "start": 0.72,
+      "end": 1.04
+    },
+    {
+      "text": "not",
+      "start": 1.04,
+      "end": 1.32
+    },
+    {
+      "text": "every",
+      "start": 1.32,
+      "end": 1.64
+    },
+    {
+      "text": "person",
+      "start": 1.64,
+      "end": 2.2
+    },
+    {
+      "text": "deserves",
+      "start": 2.2,
+      "end": 2.46
+    },
+    {
+      "text": "to",
+      "start": 2.46,
+      "end": 2.84
+    },
+    {
+      "text": "live,",
+      "start": 2.84,
+      "end": 3.1
+    },
+    {
+      "text": "so",
+      "start": 3.32,
+      "end": 3.44
+    },
+    {
+      "text": "watch",
+      "start": 3.44,
+      "end": 3.74
+    },
+    {
+      "text": "what",
+      "start": 3.74,
+      "end": 4.1
+    },
+    {
+      "text": "he's",
+      "start": 4.1,
+      "end": 4.3
+    },
+    {
+      "text": "touching.",
+      "start": 4.3,
+      "end": 4.56
+    },
+    {
+      "text": "As",
+      "start": 5.22,
+      "end": 5.34
+    },
+    {
+      "text": "the",
+      "start": 5.34,
+      "end": 5.5
+    },
+    {
+      "text": "heroes",
+      "start": 5.5,
+      "end": 5.82
+    },
+    {
+      "text": "walk",
+      "start": 5.82,
+      "end": 6.3
+    },
+    {
+      "text": "into",
+      "start": 6.3,
+      "end": 6.62
+    },
+    {
+      "text": "his",
+      "start": 6.62,
+      "end": 6.78
+    },
+    {
+      "text": "castle,",
+      "start": 6.78,
+      "end": 7.1
+    },
+    {
+      "text": "the",
+      "start": 7.46,
+      "end": 7.5
+    },
+    {
+      "text": "camera",
+      "start": 7.5,
+      "end": 7.82
+    },
+    {
+      "text": "pans",
+      "start": 7.82,
+      "end": 8.14
+    },
+    {
+      "text": "over",
+      "start": 8.14,
+      "end": 8.6
+    },
+    {
+      "text": "his",
+      "start": 8.6,
+      "end": 8.74
+    },
+    {
+      "text": "artifacts.",
+      "start": 8.74,
+      "end": 9.16
+    },
+    {
+      "text": "There's",
+      "start": 9.88,
+      "end": 10.06
+    },
+    {
+      "text": "a",
+      "start": 10.06,
+      "end": 10.14
+    },
+    {
+      "text": "globe",
+      "start": 10.14,
+      "end": 10.38
+    },
+    {
+      "text": "that",
+      "start": 10.38,
+      "end": 10.76
+    },
+    {
+      "text": "seems",
+      "start": 10.76,
+      "end": 11
+    },
+    {
+      "text": "to",
+      "start": 11,
+      "end": 11.3
+    },
+    {
+      "text": "show",
+      "start": 11.3,
+      "end": 11.52
+    },
+    {
+      "text": "the",
+      "start": 11.52,
+      "end": 11.72
+    },
+    {
+      "text": "planet",
+      "start": 11.72,
+      "end": 12.02
+    },
+    {
+      "text": "Doom",
+      "start": 12.02,
+      "end": 12.34
+    },
+    {
+      "text": "builds",
+      "start": 12.34,
+      "end": 12.74
+    },
+    {
+      "text": "at",
+      "start": 12.74,
+      "end": 13.04
+    },
+    {
+      "text": "the",
+      "start": 13.04,
+      "end": 13.16
+    },
+    {
+      "text": "end.",
+      "start": 13.16,
+      "end": 13.4
+    },
+    {
+      "text": "There's",
+      "start": 14,
+      "end": 14.26
+    },
+    {
+      "text": "Rama-Tut's",
+      "start": 14.26,
+      "end": 15.02
+    },
+    {
+      "text": "staff,",
+      "start": 15.02,
+      "end": 15.28
+    },
+    {
+      "text": "which",
+      "start": 15.28,
+      "end": 15.54
+    },
+    {
+      "text": "belongs",
+      "start": 15.54,
+      "end": 15.88
+    },
+    {
+      "text": "to",
+      "start": 15.88,
+      "end": 16.28
+    },
+    {
+      "text": "a",
+      "start": 16.28,
+      "end": 16.4
+    },
+    {
+      "text": "Kang",
+      "start": 16.4,
+      "end": 16.6
+    },
+    {
+      "text": "variant.",
+      "start": 16.6,
+      "end": 17.08
+    },
+    {
+      "text": "And",
+      "start": 17.6,
+      "end": 17.82
+    },
+    {
+      "text": "what",
+      "start": 17.82,
+      "end": 17.96
+    },
+    {
+      "text": "he",
+      "start": 17.96,
+      "end": 18.04
+    },
+    {
+      "text": "touches",
+      "start": 18.04,
+      "end": 18.32
+    },
+    {
+      "text": "looks",
+      "start": 18.32,
+      "end": 18.7
+    },
+    {
+      "text": "like",
+      "start": 18.7,
+      "end": 19.08
+    },
+    {
+      "text": "a",
+      "start": 19.08,
+      "end": 19.18
+    },
+    {
+      "text": "tiny",
+      "start": 19.18,
+      "end": 19.48
+    },
+    {
+      "text": "Kang",
+      "start": 19.48,
+      "end": 19.86
+    },
+    {
+      "text": "helmet,",
+      "start": 19.86,
+      "end": 20.4
+    },
+    {
+      "text": "burned",
+      "start": 20.4,
+      "end": 20.72
+    },
+    {
+      "text": "black.",
+      "start": 20.72,
+      "end": 21.26
+    },
+    {
+      "text": "Kang",
+      "start": 21.84,
+      "end": 21.88
+    },
+    {
+      "text": "was",
+      "start": 21.88,
+      "end": 22.14
+    },
+    {
+      "text": "supposed",
+      "start": 22.14,
+      "end": 22.42
+    },
+    {
+      "text": "to",
+      "start": 22.42,
+      "end": 22.76
+    },
+    {
+      "text": "be",
+      "start": 22.76,
+      "end": 22.86
+    },
+    {
+      "text": "the",
+      "start": 22.86,
+      "end": 23
+    },
+    {
+      "text": "MCU's",
+      "start": 23,
+      "end": 23.8
+    },
+    {
+      "text": "big",
+      "start": 23.8,
+      "end": 23.98
+    },
+    {
+      "text": "bad.",
+      "start": 23.98,
+      "end": 24.26
+    },
+    {
+      "text": "So",
+      "start": 24.26,
+      "end": 25.02
+    },
+    {
+      "text": "when",
+      "start": 25.02,
+      "end": 25.26
+    },
+    {
+      "text": "Doom",
+      "start": 25.26,
+      "end": 25.44
+    },
+    {
+      "text": "talks",
+      "start": 25.44,
+      "end": 25.78
+    },
+    {
+      "text": "about",
+      "start": 25.78,
+      "end": 26.18
+    },
+    {
+      "text": "who",
+      "start": 26.18,
+      "end": 26.42
+    },
+    {
+      "text": "deserves",
+      "start": 26.42,
+      "end": 26.7
+    },
+    {
+      "text": "to",
+      "start": 26.7,
+      "end": 27.04
+    },
+    {
+      "text": "live,",
+      "start": 27.04,
+      "end": 27.24
+    },
+    {
+      "text": "that's",
+      "start": 27.56,
+      "end": 27.78
+    },
+    {
+      "text": "what's",
+      "start": 27.78,
+      "end": 28.02
+    },
+    {
+      "text": "under",
+      "start": 28.02,
+      "end": 28.18
+    },
+    {
+      "text": "his",
+      "start": 28.18,
+      "end": 28.34
+    },
+    {
+      "text": "hand.",
+      "start": 28.34,
+      "end": 28.62
+    }
+  ],
+  "fps": 30,
+  "duration": 30.2
+}
