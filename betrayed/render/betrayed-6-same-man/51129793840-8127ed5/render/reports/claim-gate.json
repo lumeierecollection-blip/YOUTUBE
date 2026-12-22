@@ -1,0 +1,66 @@
+{
+  "checked_at": "2026-12-22T18:12:15.270Z",
+  "sources": {
+    "archeology": {
+      "url": "https://comicsarcheology.com/index.php/2020/08/02/fantastic-four-annual-2-main-story/",
+      "chars": 14348,
+      "unreachable": null
+    },
+    "cbr": {
+      "url": "https://www.cbr.com/doctor-doom-kang-related/",
+      "chars": 5885,
+      "unreachable": null
+    },
+    "loopSmall": {
+      "url": "https://www.looper.com/2349589/avengers-doomsday-small-details/",
+      "chars": 17664,
+      "unreachable": null
+    }
+  },
+  "rows": [
+    {
+      "claim_id": "K1",
+      "source": "archeology",
+      "phrase": "Doom suggests that he and Rama-Tut might be the same person",
+      "found": true,
+      "context": "meets Doom like this!!! To make things even more confusing, Doom suggests that he and Rama-Tut might be the same person. I have no idea where this idea comes from. The Thing had t"
+    },
+    {
+      "claim_id": "K2",
+      "source": "archeology",
+      "phrase": "from the 25th century instead of the 30th",
+      "found": true,
+      "context": "the hands of he Fantastic Four. Interestingly, he says he's from the 25th century instead of the 30th, and he flat-out says that his ancestor was Doctor Doom. In"
+    },
+    {
+      "claim_id": "K3",
+      "source": "archeology",
+      "phrase": "Rama-Tut",
+      "found": true,
+      "context": " by a strange ship&#8230; His savior turns out to be&#8230; Rama-Tut, fresh from his own defeat at the hands of he Fantastic Fou"
+    },
+    {
+      "claim_id": "K4",
+      "source": "cbr",
+      "phrase": "Doom meets Rama-Tut while Rama-Tut was on his way to become Kang the Conqueror",
+      "found": true,
+      "context": "r Annual #2 (by Stan Lee, Jack Kirby and Chic Stone), where Doom meets Rama-Tut while Rama-Tut was on his way to become Kang the Conqueror... Those three pages would be a pain for future writers for"
+    },
+    {
+      "claim_id": "K5",
+      "source": "cbr",
+      "phrase": "Secret Wars #4",
+      "found": true,
+      "context": "e his descendant, but I don&#39;t care&quot;... And then in Secret Wars #4 (guest art by Bob Layton), Doom returns the favor... Finall"
+    },
+    {
+      "claim_id": "K6",
+      "source": "loopSmall",
+      "phrase": "a charred, burned miniature of Kang's helmet",
+      "found": true,
+      "context": "— which belongs to a Kang variant — but there appears to be a charred, burned miniature of Kang's helmet that Doctor Doom specifically touches as he muses that not "
+    }
+  ],
+  "missing": 0,
+  "unverified": 0
+}
