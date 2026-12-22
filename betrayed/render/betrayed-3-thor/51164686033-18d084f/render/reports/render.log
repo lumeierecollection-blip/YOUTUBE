@@ -1,0 +1,35 @@
+rendered by the channel render hook (reference engine); see reports/openamm-*.log
+{
+  "engine": "SousekiL/vox-style-video (Remotion 4.0.537), paper/grain/mark primitives from its src/collage modules",
+  "look": "comic page: Thor with Stormbreaker and the Odinforce panel, Doom's mask, Tony Stark's face in footage, Doom's blast in footage with a flash, Thor's close-up and his last panel; one camera over the page, yellow caption boxes",
+  "scene_pictures": [
+    [
+      "thorStorm"
+    ],
+    [
+      "odin"
+    ],
+    [
+      "doomMask"
+    ],
+    [
+      "tonyC"
+    ],
+    [
+      "doomHand"
+    ],
+    [
+      "thorClose"
+    ],
+    [
+      "thorLast"
+    ],
+    [
+      "thorStorm"
+    ]
+  ],
+  "one_file_in_two_slots": false,
+  "remotion_command": "remotion render src/nrp/index.ts NrpShort /home/runner/work/_temp/out/render/reports/remotion-raw.mp4 --concurrency=2 --timeout=180000 --pixel-format=yuv420p --log=info",
+  "frames": 661,
+  "fps": 30
+}
