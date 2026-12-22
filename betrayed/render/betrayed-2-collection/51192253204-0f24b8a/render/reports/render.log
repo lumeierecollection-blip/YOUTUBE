@@ -1,0 +1,30 @@
+rendered by the channel render hook (reference engine); see reports/openamm-*.log
+{
+  "engine": "SousekiL/vox-style-video (Remotion 4.0.537), paper/grain/mark primitives from its src/collage modules",
+  "look": "paper world after vox-style-video and the cinematic-camera skill (earlier comic page: Spider-Man's still printed in and tinted green as he freezes, Doom's castle, a roster panel of the frozen heroes, Deadpool and Wolverine, a question burst, Doom in footage; one camera over the page, yellow caption boxes",
+  "scene_pictures": [
+    [
+      "spidey"
+    ],
+    [
+      "doomCastle"
+    ],
+    [
+      "spidey"
+    ],
+    [],
+    [
+      "dpw"
+    ],
+    [
+      "tracker"
+    ],
+    [
+      "doomC"
+    ]
+  ],
+  "one_file_in_two_slots": false,
+  "remotion_command": "remotion render src/nrp/index.ts NrpShort /home/runner/work/_temp/out/render/reports/remotion-raw.mp4 --concurrency=2 --timeout=180000 --pixel-format=yuv420p --log=info",
+  "frames": 897,
+  "fps": 30
+}
