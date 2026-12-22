@@ -25,7 +25,8 @@ export const VARIANTS = [
     S("face", "Under it was Tony Stark's face.", ["T3"]),
     S("blast", "Thor hesitated, and Doom blasted him through the chest.", ["T4"]),
     S("blood", "It's the only death in the film with visible blood.", ["T5"]),
-    S("love", "And Thor had promised his daughter, Love, he'd come home.", ["T6"]),
+    S("love", "He'd promised his daughter, Love, he'd come home.", ["T6"]),
+    S("end", "He stopped for a face he knew.", ["T3"]),
   ],
 ];
 export const META = {
