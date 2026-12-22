@@ -8,7 +8,7 @@
    "match": "072824-otrc-avengerspanel",
    "ss": 0,
    "t": 92,
-   "crop": "iw*0.86:ih*0.86:iw*0.14:0",
+   "crop": "iw*0.8:ih*0.8:iw*0.1:0",
    "credit": "Footage: On The Red Carpet / ABC7, Hall H, 27 Jul 2024",
    "owner": "ABC7 Los Angeles (Disney)",
    "rights": "copyrighted news footage of a public event",
@@ -22,7 +22,7 @@
    "match": "021523-wls-sanders",
    "ss": 0,
    "t": 100,
-   "crop": "iw:ih*0.83:0:0",
+   "crop": "iw:ih*0.76:0:0",
    "credit": "Footage: Marvel Studios / ABC7 Chicago, Feb 2023",
    "owner": "Marvel Studios; ABC7 Chicago (Disney)",
    "rights": "copyrighted film footage as broadcast in a news report",
@@ -49,7 +49,7 @@
    "page": "https://www.goodmorningamerica.com/video/87326429",
    "ss": 0,
    "t": 70,
-   "crop": "iw:ih*0.8:0:0",
+   "crop": "iw:ih*0.76:0:0",
    "credit": "Footage: Good Morning America (ABC), Comic-Con, Jul 2022",
    "owner": "ABC News (Disney)",
    "rights": "copyrighted news footage of a public event",
@@ -62,12 +62,12 @@
    "page": "https://abcnews.go.com/US/video/marvel-studios-drops-jonathan-majors-future-productions-105774187",
    "ss": 0,
    "t": 60,
-   "crop": "iw:ih*0.8:0:0",
+   "crop": "iw*0.88:ih*0.7:iw*0.12:ih*0.08",
    "credit": "Footage: ABC News, Dec 2023",
    "owner": "ABC News (Disney)",
    "rights": "copyrighted news footage",
-   "subject": "Jonathan Majors at the Manhattan criminal court, December 2023",
-   "use": "news footage of the court case the narration reports; no evidence footage is used"
+   "subject": "ABC News report, December 2023: Jonathan Majors at the Manhattan criminal court, and a clip of He Who Remains from Loki",
+   "use": "news footage of the court case (no evidence, 911 or CCTV material is used) and the Loki clip of He Who Remains"
   },
   "trailer": {
    "kind": "video",
@@ -90,7 +90,7 @@
    "match": "121426-cc-gma-doomsday-rdj-intv",
    "ss": 140,
    "t": 160,
-   "crop": "iw:ih*0.84:0:0",
+   "crop": "iw*0.86:ih*0.8:iw*0.07:ih*0.08",
    "credit": "Footage: Good Morning America (ABC), Dec 2026",
    "owner": "ABC News (Disney)",
    "rights": "copyrighted interview footage",
@@ -248,7 +248,7 @@
   "kangFrame": {
    "kind": "img",
    "frame_of": "majors23",
-   "t": 87.0,
+   "t": 3.0,
    "credit": "Image: Marvel Studios (film frame, via ABC7 Chicago)",
    "owner": "Marvel Studios",
    "rights": "film frame from broadcast footage",
@@ -287,13 +287,23 @@
   },
   "kangFrame2": {
    "kind": "img",
-   "frame_of": "qpremiere",
-   "t": 46.0,
-   "credit": "Image: Marvel Studios (film frame, via ABC7 Los Angeles)",
+   "frame_of": "majors23",
+   "t": 27.0,
+   "credit": "Image: Marvel Studios (film frame, via ABC7 Chicago)",
    "owner": "Marvel Studios",
    "rights": "film frame from broadcast footage",
-   "subject": "Kang in Ant-Man and the Wasp: Quantumania",
+   "subject": "Kang in his throne room, Ant-Man and the Wasp: Quantumania",
    "use": "identifies Kang"
+  },
+  "kangVariants": {
+   "kind": "img",
+   "frame_of": "majors23",
+   "t": 81.0,
+   "credit": "Image: Marvel Studios (film frame, via ABC7 Chicago)",
+   "owner": "Marvel Studios",
+   "rights": "film frame from broadcast footage",
+   "subject": "The Council of Kangs, Ant-Man and the Wasp: Quantumania",
+   "use": "identifies Kang and his variants"
   }
  }
 }

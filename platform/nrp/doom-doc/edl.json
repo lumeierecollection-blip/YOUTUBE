@@ -50,23 +50,6 @@
    "captionSub": "27 July 2024"
   },
   {
-   "id": "op2",
-   "kind": "picture",
-   "at": "o2",
-   "media": "hallh",
-   "in": 12.0,
-   "from": [
-    0.5,
-    0.5,
-    1.04
-   ],
-   "to": [
-    0.5,
-    0.5,
-    1.0
-   ]
-  },
-  {
    "id": "op3",
    "kind": "picture",
    "at": "bite:russo",
@@ -163,25 +146,23 @@
    "id": "op8",
    "kind": "picture",
    "at": "o7",
-   "media": "gma22",
-   "in": 52.0,
+   "media": "kdStage",
    "from": [
     0.5,
     0.5,
     1.0
    ],
    "to": [
-    0.5,
-    0.5,
-    1.05
+    0.45,
+    0.45,
+    1.12
    ]
   },
   {
    "id": "op9",
    "kind": "picture",
    "at": "o7@His name was Kang",
-   "media": "majors23",
-   "in": 82.0,
+   "media": "kangVariants",
    "from": [
     0.5,
     0.45,
@@ -189,8 +170,8 @@
    ],
    "to": [
     0.5,
-    0.42,
-    1.06
+    0.45,
+    1.1
    ]
   },
   {
@@ -238,13 +219,13 @@
    "camera": [
     [
      0,
-     2024.0,
-     0.3
+     2024.1,
+     0.28
     ],
     [
      8,
-     2024.4,
-     0.31
+     2024.3,
+     0.285
     ]
    ]
   },
@@ -261,7 +242,7 @@
    "at": "gap:ch1+4.6",
    "number": 1,
    "title": "The Conqueror",
-   "media": "kangFrame"
+   "media": "kangVariants"
   },
   {
    "id": "c1a",
@@ -285,26 +266,28 @@
   {
    "id": "c1b",
    "kind": "picture",
-   "at": "c1b@He is played by",
-   "media": "majorsPremiere",
+   "at": "c1b",
+   "media": "drops23",
+   "in": 18.0,
    "from": [
     0.5,
-    0.3,
+    0.45,
     1.0
    ],
    "to": [
     0.5,
-    0.28,
+    0.42,
     1.06
    ],
-   "caption": "Jonathan Majors",
-   "captionSub": "He Who Remains in Loki; Kang in the films"
+   "caption": "He Who Remains",
+   "captionSub": "Jonathan Majors in Loki (2021)",
+   "credit": "Footage: Loki (Marvel Studios), via ABC News"
   },
   {
    "id": "c1c",
    "kind": "picture",
    "at": "c1c",
-   "media": "multiverseLogo",
+   "media": "kangVariants",
    "from": [
     0.5,
     0.5,
@@ -337,33 +320,34 @@
    "id": "c1e",
    "kind": "picture",
    "at": "c1e",
-   "media": "gma22",
-   "in": 18.0,
+   "media": "feige22",
    "from": [
     0.5,
-    0.5,
+    0.4,
     1.0
    ],
    "to": [
     0.5,
-    0.5,
-    1.04
-   ]
+    0.38,
+    1.08
+   ],
+   "caption": "Kevin Feige",
+   "captionSub": "Hall H, 23 July 2022"
   },
   {
    "id": "c1e2",
    "kind": "picture",
    "at": "c1e@laid out",
-   "media": "kdStage",
+   "media": "multiverseLogo",
    "from": [
     0.5,
     0.5,
-    1.0
+    1.06
    ],
    "to": [
-    0.42,
-    0.42,
-    1.18
+    0.5,
+    0.5,
+    1.0
    ]
   },
   {
@@ -449,17 +433,16 @@
    "id": "c1i2",
    "kind": "picture",
    "at": "c1i@He called Kang",
-   "media": "qpremiere",
-   "in": 59.0,
+   "media": "kangFrame2",
    "from": [
     0.5,
-    0.5,
+    0.45,
     1.0
    ],
    "to": [
     0.5,
-    0.48,
-    1.05
+    0.42,
+    1.08
    ]
   },
   {
@@ -480,15 +463,14 @@
    "at": "gap:ch2",
    "number": 2,
    "title": "The First Crack",
-   "media": "qpremiere"
+   "media": "kangFrame2"
   },
   {
    "id": "c2a",
    "kind": "statement",
    "at": "c2a",
-   "media": "qpremiere",
-   "in": 5.0,
-   "mediaOpacity": 0.3,
+   "media": "quantD23",
+   "mediaOpacity": 0.25,
    "lines": [
     {
      "text": "ANT-MAN AND THE WASP: QUANTUMANIA",
@@ -611,7 +593,7 @@
    "kind": "picture",
    "at": "c2f",
    "media": "majors23",
-   "in": 84.0,
+   "in": 88.0,
    "from": [
     0.5,
     0.42,
@@ -728,7 +710,7 @@
    "number": 3,
    "title": "The Case",
    "media": "drops23",
-   "in": 6.0
+   "in": 8.0
   },
   {
    "id": "c3a",
@@ -769,8 +751,6 @@
    "kind": "record",
    "at": "c3c",
    "heading": "While the case went on",
-   "media": "drops23",
-   "in": 8.0,
    "items": [
     {
      "date": "2023",
@@ -812,8 +792,6 @@
    "kind": "record",
    "at": "c3f",
    "heading": "The People v. Jonathan Majors",
-   "media": "drops23",
-   "in": 10.0,
    "items": [
     {
      "date": "29 NOV 2023",
@@ -868,7 +846,7 @@
    "at": "gap:ch4",
    "number": 4,
    "title": "The Pivot",
-   "media": "kdLogo"
+   "media": "doomStill2"
   },
   {
    "id": "c4a",
@@ -1088,7 +1066,7 @@
    "at": "gap:ch5",
    "number": 5,
    "title": "Why Doom",
-   "media": "doomStill2"
+   "media": "doomsdayLogo"
   },
   {
    "id": "c5a",
@@ -1132,7 +1110,7 @@
    "kind": "statement",
    "at": "c5c",
    "media": "swLogo",
-   "mediaOpacity": 0.22,
+   "mediaOpacity": 0.1,
    "lines": [
     {
      "text": "SECRET WARS · 2015 COMIC",
@@ -1212,6 +1190,16 @@
    "left": {
     "name": "KANG",
     "media": "kangFrame",
+    "from": [
+     0.56,
+     0.32,
+     1.4
+    ],
+    "to": [
+     0.56,
+     0.32,
+     1.45
+    ],
     "rows": [
      {
       "label": "ON SCREEN",
@@ -1276,11 +1264,28 @@
    "captionSub": "Directors of Infinity War and Endgame"
   },
   {
+   "id": "c6a2",
+   "kind": "picture",
+   "at": "c6a@According to the reporting",
+   "media": "hallh",
+   "in": 21.0,
+   "from": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "to": [
+    0.5,
+    0.5,
+    1.05
+   ]
+  },
+  {
    "id": "c6b",
    "kind": "picture",
    "at": "c6b",
    "media": "hallh",
-   "in": 76.0
+   "in": 77.0
   },
   {
    "id": "c6c",
@@ -1476,12 +1481,12 @@
     [
      6,
      2025.8,
-     0.6
+     0.55
     ],
     [
      12,
-     2026.4,
-     0.55
+     2026.3,
+     0.5
     ]
    ],
    "beats": {
@@ -1498,7 +1503,8 @@
    "at": "gap:ch7",
    "number": 7,
    "title": "Doomsday",
-   "media": "doomsdayLogo"
+   "media": "premiere26",
+   "in": 12.0
   },
   {
    "id": "c7a",
@@ -1561,7 +1567,7 @@
      "at": 0
     },
     {
-     "text": "B · first Avengers film below A-",
+     "text": "B · first Avengers film outside the A range",
      "at": 0
     }
    ],
@@ -1578,7 +1584,7 @@
    "kind": "picture",
    "at": "c7d",
    "media": "otrc26",
-   "in": 17.0,
+   "in": 71.0,
    "from": [
     0.5,
     0.45,
@@ -1649,7 +1655,7 @@
    "id": "c8d",
    "kind": "picture",
    "at": "c8d",
-   "media": "kangFrame2",
+   "media": "kangVariants",
    "from": [
     0.5,
     0.45,
@@ -1722,12 +1728,12 @@
     [
      0,
      2024.2,
-     0.28
+     0.27
     ],
     [
      12,
-     2024.5,
-     0.29
+     2024.35,
+     0.275
     ]
    ]
   },
@@ -1766,16 +1772,16 @@
    "id": "c8g",
    "kind": "picture",
    "at": "c8g",
-   "media": "doomMask",
+   "media": "doomStill",
    "from": [
     0.5,
-    0.35,
+    0.4,
     1.0
    ],
    "to": [
-    0.5,
+    0.47,
     0.32,
-    1.12
+    1.5
    ],
    "hold": [
     0.0,
@@ -1787,9 +1793,9 @@
  "thumb": {
   "kang": {
    "media": "kangFrame",
-   "fx": 0.5,
-   "fy": 0.4,
-   "z": 1.0
+   "fx": 0.55,
+   "fy": 0.32,
+   "z": 1.5
   },
   "doom": {
    "media": "doomStill",

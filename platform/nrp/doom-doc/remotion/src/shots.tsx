@@ -39,7 +39,7 @@ export const Chapter: React.FC<{p: Props; s: Shot}> = ({p, s}) => {
   const out = 1 - ramp(t, d - 0.55, d - 0.05);
   return (
     <AbsoluteFill style={{background: C.bg}}>
-      {s.media ? <div style={{position: 'absolute', inset: 0, opacity: 0.32 * out}}><Framed p={p} k={s.media} dur={d} from={s.from || [0.5, 0.5, 1.08]} to={s.to || [0.5, 0.5, 1.14]} hold={[0, 0]} grade={0.25} /></div> : null}
+      {s.media ? <div style={{position: 'absolute', inset: 0, opacity: 0.32 * out}}><Framed p={p} k={s.media} dur={d} from={s.from || [0.5, 0.5, 1.08]} to={s.to || [0.5, 0.5, 1.14]} hold={[0, 0]} grade={0.25} srcIn={s.in || 0} /></div> : null}
       <div style={{position: 'absolute', left: 180, top: 430, opacity: out}}>
         <Rise t={t} at={0.15}><div style={{fontFamily: F.mono, fontSize: 26, letterSpacing: 6, color: C.ink2}}>CHAPTER {s.number}</div></Rise>
         <div style={{width: 760 * ramp(t, 0.35, 1.3, EASE), height: 2, background: C.rule, margin: '26px 0 30px'}} />
@@ -114,7 +114,7 @@ export const Timeline: React.FC<{p: Props; s: Shot}> = ({s}) => {
           <div key={i} style={{position: 'absolute', left: x, top: axisY, opacity: k}}>
             <div style={{position: 'absolute', left: -9, top: -9, width: 18, height: 18, borderRadius: 9, background: col, transform: `scale(${k})`}} />
             <div style={{position: 'absolute', left: -1, top: up ? -stem : 9, width: 2, height: (stem - 9) * k, background: col, opacity: 0.7}} />
-            <div style={{position: 'absolute', left: 14, top: up ? -stem - 6 : stem - 30, width: 420, transform: `translateY(${(1 - k) * 14}px)`}}>
+            <div style={{position: 'absolute', left: x > W - 470 ? -434 : 14, textAlign: x > W - 470 ? 'right' : 'left', top: up ? -stem - 6 : stem - 30, width: 420, transform: `translateY(${(1 - k) * 14}px)`}}>
               <div style={{fontFamily: F.mono, fontSize: 21, color: C.ink2, letterSpacing: 1}}>{e.sub || e.date}</div>
               <div style={{fontFamily: F.body, fontWeight: 600, fontSize: 31, color: C.ink, lineHeight: 1.18, marginTop: 4}}>{e.label}</div>
             </div>
@@ -318,7 +318,7 @@ export const Slate: React.FC<{p: Props; s: Shot}> = ({s}) => {
           const dt = r.dateAt !== undefined ? ramp(t, r.dateAt, r.dateAt + 0.6) : 0;
           const col = r.key ? (nw > 0 ? C.doom : C.kang) : C.ink2;
           return (
-            <div key={i} style={{display: 'flex', alignItems: 'baseline', height: r.key ? 96 : 62, borderBottom: `1px solid ${C.bg2}`, opacity: k, transform: `translateY(${(1 - k) * 12}px)`}}>
+            <div key={i} style={{display: 'flex', alignItems: 'baseline', height: r.key ? (r.newTitle ? 180 : 96) : 62, borderBottom: `1px solid ${C.bg2}`, opacity: k, transform: `translateY(${(1 - k) * 12}px)`}}>
               <div style={{width: 300, fontFamily: F.mono, fontSize: r.key ? 30 : 24, color: r.key ? C.ink : C.ink3, position: 'relative'}}>
                 <span style={{opacity: 1 - dt}}>{r.date}</span>
                 {r.newDate ? <span style={{position: 'absolute', left: 0, opacity: dt, color: C.ink}}>{r.newDate}</span> : null}
@@ -326,7 +326,7 @@ export const Slate: React.FC<{p: Props; s: Shot}> = ({s}) => {
               <div style={{position: 'relative', fontFamily: r.key ? F.title : F.body, fontWeight: r.key ? 600 : 500, fontSize: r.key ? 64 : 32, letterSpacing: r.key ? 2 : 0, color: col, textTransform: r.key ? 'uppercase' : 'none'}}>
                 <span style={{opacity: 1 - nw * 0.75}}>{r.title}</span>
                 {r.strikeAt !== undefined ? <div style={{position: 'absolute', left: -6, right: -6, top: '52%', height: 6, background: C.ink, transform: `scaleX(${st})`, transformOrigin: 'left'}} /> : null}
-                {r.newTitle ? <span style={{marginLeft: 40, color: C.doom, opacity: nw}}>{r.newTitle}</span> : null}
+                {r.newTitle ? <div style={{position: 'absolute', left: 0, top: '100%', marginTop: 8, whiteSpace: 'nowrap', color: C.doom, opacity: nw, transform: `translateY(${(1 - nw) * 16}px)`}}>{r.newTitle}</div> : null}
               </div>
             </div>
           );

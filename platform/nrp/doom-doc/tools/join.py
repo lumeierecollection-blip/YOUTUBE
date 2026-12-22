@@ -80,7 +80,7 @@ def write_rights_log(OUT, P):
 
 
 def main(OUT):
-    P = os.path.join(OUT, "prep")
+    P = B.restore_prep(OUT)  # the thumbnail render needs the prepared pictures in remotion/public
     props = json.load(open(os.path.join(P, "props.json")))
     T = json.load(open(os.path.join(P, "timing.json")))
     aud = B.J("audio.json"); qa = {"checks": {}}; C = qa["checks"]

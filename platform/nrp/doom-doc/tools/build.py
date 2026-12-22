@@ -105,6 +105,10 @@ def prep_media(OUT):
                 raise SystemExit(f"{key}: clip failed: {p.stderr[-600:]}")
             pmedia[key] = {"src": key + ".mp4", "kind": "video", "w": 1920, "h": 1080, "dur": round(dur(dst), 2), "credit": m["credit"]}
             row["source_in_s"], row["source_len_s"] = ss, tt
+            # a 1-frame-per-second strip of the conformed clip (10 per row, numbered by clip second) for choosing in-points
+            os.makedirs(os.path.join(OUT, "strips"), exist_ok=True)
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", dst, "-vf", "fps=1,scale=240:-2,tile=10x13",
+                            "-frames:v", "1", os.path.join(OUT, "strips", key + ".jpg")], capture_output=True, text=True, timeout=600)
         else:
             b = get(url, ua=BROWSER_UA)
             if not b or len(b) < 5000:

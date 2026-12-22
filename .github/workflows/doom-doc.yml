@@ -107,6 +107,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/pub"
           cp "$RUNNER_TEMP"/out/prep.log "$RUNNER_TEMP/pub/" 2>/dev/null || true
           for f in timing.json props.json provenance.json voice.srt voice.mp3; do cp "$RUNNER_TEMP/out/prep/$f" "$RUNNER_TEMP/pub/" 2>/dev/null || true; done
+          cp -r "$RUNNER_TEMP/out/prep/strips" "$RUNNER_TEMP/pub/" 2>/dev/null || true
           bash platform/nrp/doom-doc/tools/publish-output.sh prep "$RUNNER_TEMP/pub"
 
   stills:
