@@ -1,0 +1,116 @@
+{
+ "collected_at": "2026-12-22T10:04:19+00:00",
+ "method": "For every reference channel: resolve it, read its latest uploads, and compare each long-form video with the channel's own normal performance at that time. \"Normal\" is the median views of the 10 long-form uploads before it and the 10 after it, so an old video is compared with old videos and a new one with new ones. ratio = views / that median.",
+ "channels": [
+  {
+   "asked_for": "AI Explained",
+   "resolved": {
+    "id": "UCNJ1Ymd5yFuUPtn21xtRbbw",
+    "title": "AI Explained",
+    "handle": "@aiexplained-official",
+    "country": "GB",
+    "subscribers": 465000,
+    "videos": 167,
+    "views": 24156320,
+    "about": "Covering the biggest news of the century - the arrival of smarter-than-human AI. The author of Simple Bench, exposing the remaining human-LLM reasoning gap. \n\nSolo Developer of LM Council: https://lmcouncil.ai - Code - INSIDER15\n\nJoin me at AI Insiders, with exclusive videos and a 1000+ network of AI enthusiasts and professionals: https://www.patreon.com/AIExplained\n",
+    "uploads": "UUNJ1Ymd5yFuUPtn21xtRbbw"
+   },
+   "candidates": [],
+   "uploads_read": 167,
+   "long_form": 167,
+   "shorts": 0,
+   "oldest_read": "2023-01-20",
+   "median_views_last_30_long": 114006,
+   "median_seconds_long": 1028,
+   "median_seconds_top": 1316
+  },
+  {
+   "asked_for": "AI Search",
+   "resolved": {
+    "id": "UCIgnGlGkVRhd4qNFcEwLL4A",
+    "title": "AI Search",
+    "handle": "@theaisearch",
+    "country": "HK",
+    "subscribers": 784000,
+    "videos": 512,
+    "views": 83486992,
+    "about": "Making AI easy to understand for everyone. Subscribe to stay on top of the latest AI news, trends, and tools!\n\nFor all business inquiries please email me ↓\n",
+    "uploads": "UUIgnGlGkVRhd4qNFcEwLL4A"
+   },
+   "candidates": [],
+   "uploads_read": 300,
+   "long_form": 300,
+   "shorts": 0,
+   "oldest_read": "2024-08-22",
+   "median_views_last_30_long": 392484,
+   "median_seconds_long": 1984,
+   "median_seconds_top": 1682
+  },
+  {
+   "asked_for": "Jeff Su",
+   "resolved": {
+    "id": "UCwAnu01qlnVg1Ai2AbtTMaA",
+    "title": "Jeff Su",
+    "handle": "@jeffsu",
+    "country": "US",
+    "subscribers": 1980000,
+    "videos": 322,
+    "views": 111588088,
+    "about": "🌟 This is the channel I wish I could have subscribed when I first entered the workforce\n\nI'm Jeff, a full time Product Marketer. In my spare time I like to tinker with tools and create systems that help me get things done faster - or as one of my friends puts it: \"Get better at being lazy\" 😏\n\nI make videos on practical career and productivity tips without all the \"fluff\"\n\nSo if you're a college st",
+    "uploads": "UUwAnu01qlnVg1Ai2AbtTMaA"
+   },
+   "candidates": [],
+   "uploads_read": 300,
+   "long_form": 180,
+   "shorts": 119,
+   "oldest_read": "2021-01-06",
+   "median_views_last_30_long": 300892,
+   "median_seconds_long": 519,
+   "median_seconds_top": 547
+  },
+  {
+   "asked_for": "Matthew Berman",
+   "resolved": {
+    "id": "UCawZsQWqfGSbCI5yjkdVkTA",
+    "title": "Matthew Berman",
+    "handle": "@matthew_berman",
+    "country": "US",
+    "subscribers": 655000,
+    "videos": 1288,
+    "views": 103579078,
+    "about": "My mission is simple: to make the benefits of AI and emerging technology accessible to everyone, everywhere. I believe we are witnessing the most important technological shift of our lifetimes, and I am passionate about helping you understand what it all means.\n\nMy team and I are not just serving the people building at the frontier; we stay close to the researchers and engineers to translate their",
+    "uploads": "UUawZsQWqfGSbCI5yjkdVkTA"
+   },
+   "candidates": [],
+   "uploads_read": 300,
+   "long_form": 109,
+   "shorts": 171,
+   "oldest_read": "2026-04-21",
+   "median_views_last_30_long": 151482,
+   "median_seconds_long": 1108,
+   "median_seconds_top": 1044
+  },
+  {
+   "asked_for": "bycloud",
+   "resolved": {
+    "id": "UCgfe2ooZD3VJPB6aJAnuQng",
+    "title": "bycloud",
+    "handle": "@bycloudai",
+    "country": "US",
+    "subscribers": 240000,
+    "videos": 287,
+    "views": 28599111,
+    "about": "Frontier AI Research Explained\n",
+    "uploads": "UUgfe2ooZD3VJPB6aJAnuQng"
+   },
+   "candidates": [],
+   "uploads_read": 288,
+   "long_form": 264,
+   "shorts": 21,
+   "oldest_read": "2020-02-23",
+   "median_views_last_30_long": 78759,
+   "median_seconds_long": 592,
+   "median_seconds_top": 478
+  }
+ ]
+}

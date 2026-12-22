@@ -1,0 +1,94 @@
+{
+ "collected_at": "2026-12-22T10:04:19+00:00",
+ "method": "For every reference channel: resolve it, read its latest uploads, and compare each long-form video with the channel's own normal performance at that time. \"Normal\" is the median views of the 10 long-form uploads before it and the 10 after it, so an old video is compared with old videos and a new one with new ones. ratio = views / that median.",
+ "channels": [
+  {
+   "asked_for": "New Rockstars",
+   "resolved": {
+    "id": "UC7yRILFFJ2QZCykymr8LPwA",
+    "title": "New Rockstars",
+    "handle": "@newrockstars",
+    "country": "US",
+    "subscribers": 4510000,
+    "videos": 4552,
+    "views": 2408582993,
+    "about": "Hosts Erik Voss, Jessica Clemons, and other film & TV experts break down movies & shows from Marvel, Star Wars, DC, Game of Thrones, Dune, horror movies, and other beloved nerdy fandoms!\n\nFor business inquiries please contact business@nrdigitalstudios.com\n",
+    "uploads": "UU7yRILFFJ2QZCykymr8LPwA"
+   },
+   "candidates": [],
+   "uploads_read": 300,
+   "long_form": 257,
+   "shorts": 25,
+   "oldest_read": "2026-06-13",
+   "median_views_last_30_long": 626534,
+   "median_seconds_long": 1385,
+   "median_seconds_top": 2352
+  },
+  {
+   "asked_for": "ScreenCrush",
+   "resolved": {
+    "id": "UCgMJGv4cQl8-q71AyFeFmtg",
+    "title": "ScreenCrush",
+    "handle": "@screencrush",
+    "country": "US",
+    "subscribers": 1960000,
+    "videos": 3418,
+    "views": 824997479,
+    "about": "ScreenCrush brings you Breakdowns, Analysis, Easter Eggs, and Video Essays about your favorite movies and TV shows. Especially if your favorites include superhero movies and Star Wars.\n\nIf you are an agency or brand interested in working with us, if you need to verify that an agency is working with us, or for all business inquiries, please contact us via our email.  \n",
+    "uploads": "UUgMJGv4cQl8-q71AyFeFmtg"
+   },
+   "candidates": [],
+   "uploads_read": 300,
+   "long_form": 44,
+   "shorts": 75,
+   "oldest_read": "2026-06-09",
+   "median_views_last_30_long": 290173,
+   "median_seconds_long": 1049,
+   "median_seconds_top": 1093
+  },
+  {
+   "asked_for": "Heavy Spoilers",
+   "resolved": {
+    "id": "UCq3hT5JPPKy87JGbDls_5BQ",
+    "title": "Heavy Spoilers",
+    "handle": "@heavyspoilers",
+    "country": "US",
+    "subscribers": 1690000,
+    "videos": 2965,
+    "views": 638180346,
+    "about": "For business contact -  theteam@digitalfoxtalent.com\n\nWelcome to the Heavy Spoilers show. Here we do breakdowns, reviews, recaps, easter egg hunts, ending explained videos and point out the things you missed in Marvel movies, Netflix TV Shows, DC Stuff and a lot more.\n\nYou probably want to know a bit about me.\n\nAs I was born the doctor walked in and said ‘Darth Vader is Luke’s father’\n\nJust as he ",
+    "uploads": "UUq3hT5JPPKy87JGbDls_5BQ"
+   },
+   "candidates": [],
+   "uploads_read": 300,
+   "long_form": 272,
+   "shorts": 26,
+   "oldest_read": "2025-12-20",
+   "median_views_last_30_long": 219007,
+   "median_seconds_long": 2196,
+   "median_seconds_top": 3272
+  },
+  {
+   "asked_for": "Emergency Awesome",
+   "resolved": {
+    "id": "UCDiFRMQWpcp8_KD4vwIVicw",
+    "title": "Emergency Awesome",
+    "handle": "@emergencyawesome",
+    "country": "US",
+    "subscribers": 4800000,
+    "videos": 7124,
+    "views": 3034788216,
+    "about": "Emergency Awesome covering All the best House Of The Dragon Game Of Thrones, The Mandalorian, Batman, Avengers and Marvel Movies, The Boys, The Flash, Trailer, Promo, Easter Eggs, and Comics, Sci Fi and Fantasy Stuff with me, Charlie Schneider including: \n\nGame of Thrones Prequel House of The Dragon, Knight Of The Seven Kingdoms, Star Wars The Mandalorian & Grogu, Avengers Doomsday and Future Marv",
+    "uploads": "UUDiFRMQWpcp8_KD4vwIVicw"
+   },
+   "candidates": [],
+   "uploads_read": 300,
+   "long_form": 300,
+   "shorts": 0,
+   "oldest_read": "2026-04-15",
+   "median_views_last_30_long": 496926,
+   "median_seconds_long": 885,
+   "median_seconds_top": 1150
+  }
+ ]
+}
