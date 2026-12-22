@@ -1,0 +1,10 @@
+$ ip -br addr
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+$ curl https://example.com
+curl: (6) Could not resolve host: example.com
+$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       987Mi       389Mi        46Mi        14Gi        14Gi
+Swap:          3.0Gi        88Ki       3.0Gi
+$ nproc
+4
