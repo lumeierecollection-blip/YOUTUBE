@@ -21,9 +21,12 @@ API = "https://commons.wikimedia.org/w/api.php?"
 
 
 def get(u):
-    for n in range(5):
+    for n in range(8):
         try:
-            return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read()
+            b = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read()
+            if b[:9] == b'{"error":':  # Commons answers "search is too busy" with status 200
+                raise RuntimeError(b[:120])
+            return b
         except Exception as e:
             print("retry", e, flush=True)
             time.sleep(10 * (n + 1))
