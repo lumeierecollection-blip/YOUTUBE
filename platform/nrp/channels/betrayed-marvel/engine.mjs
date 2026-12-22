@@ -48,7 +48,7 @@ async function fetchCommons(PHOTOS, dir, sh, log) {
 }
 
 const INDEX = JSON.parse(readFileSync(join(LIB, "media-index.json"), "utf8"));
-async function fetchMedia(MEDIA, dir, sh, log) {
+async function fetchMedia(MEDIA, dir, sh, log, HERE) {
   const SCOUT = process.env.NRP_SCOUT_DIR || "/tmp/scout";
   const out = [];
   for (const [key, m0] of Object.entries(MEDIA)) {
@@ -57,6 +57,13 @@ async function fetchMedia(MEDIA, dir, sh, log) {
     if (m0.src && !ix) throw new Error(`${key}: ${m0.src} is not in media-index.json`);
     const m = ix ? { ...m0, url: null, fallback: m0.src, page: m0.page || ix.page, file_url: ix.file_url } : m0;
     let used = "source";
+    if (m.layer) {
+      // a figure cut out of an official still or a comic panel (transparency only, no pixel is painted); the file is in the Short's own folder
+      const dst = join(dir, key + ".webp"); cpSync(join(HERE, m.layer), dst);
+      const [w, h] = sh("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", dst]).stdout.trim().split(",").map(Number);
+      out.push({ key, kind: "layer", subject: m.subject, source: m.page, file_url: m.file_url || m.url || null, fetched_from: "cut-out in the repository: " + m.layer, crop: m.crop || null, credit_line: m.credit, rights: m.rights, licence: "commentary use", used_size: `${w}x${h}`, aspect: +(w / h).toFixed(4), used_file_sha256: createHash("sha256").update(readFileSync(dst)).digest("hex") });
+      log("layer", key, `${w}x${h}`); continue;
+    }
     if (m.clip) {
       const dst = join(dir, key + ".mp4");
       const args = (src) => ["-y", "-v", "error", "-ss", String(m.ss), "-t", String(m.t), "-i", src, "-vf", [m.vf, "scale=-2:720,fps=30"].filter(Boolean).join(","), "-an", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", dst];
@@ -100,7 +107,7 @@ export function makeChannel(spec) {
       if (!existsSync(join(vox, "node_modules/@remotion/google-fonts"))) sh("npm", ["i", "--no-save", "--no-audit", "--no-fund", "@remotion/google-fonts@4.0.537"], { cwd: vox });
 
       const pub = join(vox, "public/nrp"); mkdirSync(pub, { recursive: true });
-      const manifest = [...(await fetchCommons(PHOTOS, pub, sh, log)), ...(await fetchMedia(MEDIA, pub, sh, log))];
+      const manifest = [...(await fetchCommons(PHOTOS, pub, sh, log)), ...(await fetchMedia(MEDIA, pub, sh, log, HERE))];
       const M = Object.fromEntries(manifest.map((m) => [m.key, m]));
       writeFileSync(join(rep, "photo-manifest.json"), JSON.stringify(manifest, null, 2));
       writeFileSync(join(OUT, "photo-manifest.json"), JSON.stringify(manifest, null, 2));
@@ -133,13 +140,26 @@ export function makeChannel(spec) {
 
       const nrpDir = join(vox, "src/nrp"); mkdirSync(nrpDir, { recursive: true });
       cpSync(join(HERE, "remotion/Short.tsx"), join(nrpDir, "Short.tsx"));
-      cpSync(join(LIB, "remotion/kit.tsx"), join(nrpDir, "kit.tsx"));
+      for (const n of ["kit.tsx", "stage.tsx", "world.ts"]) cpSync(join(LIB, "remotion", n), join(nrpDir, n));
+      // a Short on the three-dimensional stage keeps its places and camera route in places.ts, and its words are measured
+      const staged = existsSync(join(HERE, "remotion/places.ts"));
+      if (staged) cpSync(join(HERE, "remotion/places.ts"), join(nrpDir, "places.ts"));
       writeFileSync(join(nrpDir, "data.json"), JSON.stringify(data));
       const frames = Math.round(D * 30);
-      writeFileSync(join(nrpDir, "Root.tsx"), `import React from 'react';\nimport {Composition} from 'remotion';\nimport {Short} from './Short';\nexport const NrpRoot: React.FC = () => (\n  <Composition id="NrpShort" component={Short} width={1080} height={1920} fps={30} durationInFrames={${frames}} />\n);\n`);
+      writeFileSync(join(nrpDir, "Root.tsx"), `import React from 'react';\nimport {Composition} from 'remotion';\nimport {Short as Film} from './Short';\nconst Short = Film as React.FC<{check?: boolean}>;\nexport const NrpRoot: React.FC = () => (\n  <Composition id="NrpShort" component={Short} width={1080} height={1920} fps={30} durationInFrames={${frames}} defaultProps={{check: false}} />\n);\n`);
       writeFileSync(join(nrpDir, "index.ts"), `import {registerRoot} from 'remotion';\nimport {NrpRoot} from './Root';\nregisterRoot(NrpRoot);\n`);
       const rawOut = join(rep, "remotion-raw.mp4");
       const chrome = process.env.CHROME_PATH;
+      if (staged) {
+        // no added word may lie on a picture: measured in the drawn frames before the long render; a hit stops the build
+        const lack = ["@remotion/bundler", "@remotion/renderer"].filter((p) => !existsSync(join(vox, "node_modules", p)));
+        if (lack.length) sh("npm", ["i", "--no-save", "--no-audit", "--no-fund", ...lack.map((p) => p + "@4.0.537")], { cwd: vox });
+        cpSync(join(LIB, "overlap.mjs"), join(nrpDir, "overlap.mjs"));
+        const ov = spawnSync("node", ["src/nrp/overlap.mjs", "src/nrp/index.ts", "NrpShort", "public", join(rep, "overlap.json"), "3"], { cwd: vox, encoding: "utf8", maxBuffer: 1 << 28, env, timeout: 40 * 60 * 1000 });
+        writeFileSync(join(rep, "overlap.log"), (String(ov.stdout) + String(ov.stderr)).slice(-6000));
+        log(String(ov.stdout).trim().split("\n").pop());
+        if (ov.status !== 0) throw new Error("overlap check failed (reports/overlap.json): " + (String(ov.stdout) + String(ov.stderr)).slice(-700));
+      }
       const base = ["remotion", "render", "src/nrp/index.ts", "NrpShort", rawOut, "--concurrency=2", "--timeout=180000", "--pixel-format=yuv420p", "--log=info"];
       const tries = chrome ? [[`--browser-executable=${chrome}`, "--chrome-mode=chrome-for-testing"], [`--browser-executable=${chrome}`], []] : [[]];
       let rr = null; const rlog = [];

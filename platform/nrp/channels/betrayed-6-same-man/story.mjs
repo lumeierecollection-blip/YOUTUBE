@@ -23,7 +23,7 @@ export const MAX_NARRATION_SECONDS = 34.5;
 export const MAX_VIDEO_SECONDS = 36;
 const tail = [
   S("two", "But Doom's still standing, so by his own rule, they're two different men.", ["K3", "K5"]),
-  S("helmet", "And in Avengers: Doomsday, he keeps a burned miniature of Kang's helmet.", ["K6"]),
+  S("helmet", "And in Avengers: Doomsday, Doom keeps a miniature of Kang's helmet, burned.", ["K6"]),
 ];
 export const VARIANTS = [
   [
