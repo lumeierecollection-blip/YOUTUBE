@@ -78,8 +78,7 @@ def main():
         cand = [h for h in heard if h[1] >= c["start"] - 0.25 and h[2] <= c["end"] + 0.25]
         tn = [norm(t) for t in toks]
         inside = [h[0] for h in heard if c["start"] <= (h[1] + h[2]) / 2 <= c["end"]]
-        if inside != [t for t in tn if t]: odd.append(f"{c['sentence']}.{c['n']}  {c['text']}
-    heard: {' '.join(inside)}")
+        if inside != [t for t in tn if t]: odd.append(f"{c['sentence']}.{c['n']}  {c['text']}\n    heard: {' '.join(inside)}")
         times = [None] * len(toks); j = 0
         for i, t in enumerate(tn):
             for jj in range(j, min(j + 4, len(cand))):
@@ -101,9 +100,7 @@ def main():
     total = len(audio) / SR
     json.dump({"duration": round(total, 3), "voice": sc["voice"], "words_matched": f"{matched}/{len(words)}", "chunks": chunks, "sentences": sentences,
                "gaps": gaps, "bites": bites, "words": words, "lexicon_applied": lexlog}, open(os.path.join(OUT, "timing.json"), "w"), indent=1)
-    open(os.path.join(OUT, "heard.txt"), "w", encoding="utf8").write("
-".join(odd) + "
-")
+    open(os.path.join(OUT, "heard.txt"), "w", encoding="utf8").write("\n".join(odd) + "\n")
     with open(os.path.join(OUT, "voice.srt"), "w") as f:
         for n, s in enumerate(sentences):
             f.write(f"{n + 1}\n{ts(s['start'])} --> {ts(s['end'])}\n{s['text']}\n\n")
