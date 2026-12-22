@@ -1,0 +1,74 @@
+[V] version: stable-diffusion.cpp version unknown, commit b76a6c3 --- main.cpp:607
+load_backend: loaded CPU backend from /tmp/sd/libggml-cpu-zen4.so
+[V] System Info: 
+   SSE3 = 1 |    SSSE3 = 1 |    AVX = 1 |    AVX2 = 1 |    F16C = 1 |    FMA = 1 |    BMI2 = 1 |    AVX512 = 1 |    AVX512_VBMI = 1 |    AVX512_VNNI = 1 |    AVX512_BF16 = 1 |    OPENMP = 1 |    REPACK = 1 |  --- main.cpp:608
+[V] parse '/tmp/m/flux1-schnell-Q4_0.gguf' using gguf format, prefix = '' --- model_loader.cpp:224
+[V] GGUF v3, tensor_count=776, metadata_kv_count=0 --- gguf_reader_ext.h:224
+[I] Detected model family: Flux (flux1-schnell-Q4_0.gguf) --- generation.cpp:139
+[V] parse '/tmp/m/flux1-schnell-Q4_0.gguf' using gguf format, prefix = '' --- model_loader.cpp:224
+[V] GGUF v3, tensor_count=776, metadata_kv_count=0 --- gguf_reader_ext.h:224
+[V] Initializing backend: CPU --- ggml_extend_backend.cpp:562
+[V] flux: depth = 19, depth_single_blocks = 38, guidance_embed = false, context_in_dim = 4096, hidden_size = 3072, num_heads = 24 --- flux.hpp:186
+[I] flash attention auto: CPU -> on (CPU) --- flash_attn.cpp:74
+[I] conv2d direct auto: CPU -> off (no implicit GEMM path) --- conv_direct.cpp:90
+[I] conv3d direct auto: CPU -> off (no implicit GEMM path) --- conv_direct.cpp:90
+[I] Diffusion model weights: 6389.02 MiB --- model_runtime.cpp:513
+[V] parse '/tmp/m/clip_l-Q8_0.gguf' using gguf format, prefix = '' --- model_loader.cpp:224
+[V] GGUF v3, tensor_count=196, metadata_kv_count=0 --- gguf_reader_ext.h:224
+[V] parse '/tmp/m/t5xxl-Q4_K.gguf' using gguf format, prefix = '' --- model_loader.cpp:224
+[V] GGUF v3, tensor_count=220, metadata_kv_count=0 --- gguf_reader_ext.h:224
+[V] parse '/tmp/m/clip_l-Q8_0.gguf' using gguf format, prefix = '' --- model_loader.cpp:224
+[V] GGUF v3, tensor_count=196, metadata_kv_count=0 --- gguf_reader_ext.h:224
+[I] Conditioner model weights: 2680.56 MiB --- model_runtime.cpp:513
+[V] parse '/tmp/m/ae.safetensors' using safetensors format, prefix = '' --- model_loader.cpp:230
+[I] using VAE for encoding / decoding --- component_builders.cpp:187
+[V] vae decoder: ch = 128 --- auto_encoder_kl.hpp:529
+[I] VAE weights: 160.00 MiB --- model_runtime.cpp:513
+[V] auto-fit plan: 3 models, 3 phases, 13955.38 MiB RAM for weights --- run_plan.cpp:76
+[V]   load_dit: 6389.02 MiB params, compute CPU, params CPU --- run_plan.cpp:84
+[V]   load_text_encoder: 2680.56 MiB params, compute CPU, params CPU --- run_plan.cpp:84
+[V]   load_vae: 160.00 MiB params, compute CPU, params CPU --- run_plan.cpp:84
+[V]   phase encode_prompt: load_text_encoder --- run_plan.cpp:97
+[V]   phase sample: load_dit --- run_plan.cpp:97
+[V]   phase vae_decode: load_vae --- run_plan.cpp:97
+[V] parse 'a bakery shop window at dawn with a hand painted sign that says FRESH BREAD, photograph' to [['a bakery shop window at dawn with a hand painted sign that says FRESH BREAD, photograph', 1], ] --- conditioner.hpp:1114
+[V] split prompt "a bakery shop window at dawn with a hand painted sign that says FRESH BREAD, photograph" to 17 tokens ["a</w>", "bakery</w>", "shop</w>", "window</w>", "at</w>", "dawn</w>", "with</w>", "a</w>", "hand</w>", "painted</w>", "sign</w>", "that</w>", "says</w>", "fresh</w>", "bread</w>", ",</w>", "photograph</w>", ] --- bpe_tokenizer.cpp:245
+[V] split prompt "a bakery shop window at dawn with a hand painted sign that says FRESH BREAD, photograph" to tokens ["▁", "a", "▁bakery", "▁shop", "▁window", "▁at", "▁dawn", "▁with", "▁", "a", "▁hand", "▁painted", "▁sign", "▁that", "▁says", "▁F", "RES", "H", "▁", "BR", "EAD", ",", "▁photograph", ] --- t5_unigram_tokenizer.cpp:346
+[V] identity projection --- clip.hpp:341
+[V] clip build cached graph cut plan done (taking 0 ms) --- ggml_graph_cut.cpp:693
+[I] loading 196/392 tensors from /tmp/m/clip_l-Q8_0.gguf --- model_loader.cpp:1256
+  |##################################################| 196/196 - 623.47MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.02s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.00s) --- model_loader.cpp:1520
+[V] weight residency prepared params backend buffers (125.20 MB, 196 tensors, 1 blocks, RAM) on CPU --- residency.cpp:397
+[V] model prefetch: queued 6389.02 MiB in 13 batches for phase 2 (6914.94 MiB budget) --- prefetcher.cpp:186
+[V] clip compute buffer size: 1.42 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:974
+[V] t5 build cached graph cut plan done (taking 1 ms) --- ggml_graph_cut.cpp:693
+[I] loading 219/220 tensors from /tmp/m/t5xxl-Q4_K.gguf --- model_loader.cpp:1256
+  |#################                                 |  71/219 -   3.62GB/s[K  |################################                  | 140/219 -   3.78GB/s[K  |############################################      | 191/219 -   3.46GB/s[K  |##################################################| 219/219 -   3.09GB/s[K
+[I] loading tensors completed, taking 0.81s (read: 0.74s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.00s) --- model_loader.cpp:1520
+[V] weight residency prepared params backend buffers (2555.36 MB, 219 tensors, 1 blocks, RAM) on CPU --- residency.cpp:397
+[V] t5 compute buffer size: 68.25 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:974
+[V] conditioning cache stored (1/4) --- conditioning_cache.h:131
+[V] free compute buffer: 1.42 MB(RAM) on CPU --- compute_workspace.cpp:400
+[V] free compute buffer: 68.25 MB(RAM) on CPU --- compute_workspace.cpp:400
+[I] encode_prompt completed in 4.55 s --- executor.cpp:22
+[I] running in Flux FLOW mode --- denoising_parameterization.cpp:72
+[I] get_sigmas with Flux scheduler --- denoiser.hpp:1198
+[V] Flux scheduler: image_seq_len=1536, steps=4, mu=0.717, shift_terminal=0.000 --- denoiser.hpp:776
+[I] sampling started: method=euler, steps=4 --- sampling.cpp:59
+[V] flux build cached graph cut plan done (taking 2 ms) --- ggml_graph_cut.cpp:693
+[V] model prefetch: phase 2 summary: queued 6389.02 MiB, completed 6389.02 MiB, incomplete 0.00 MiB --- prefetcher.cpp:210
+[V] model prefetch: queued 94.57 MiB in 1 batch for phase 3 (3786.83 MiB budget) --- prefetcher.cpp:186
+[V] flux compute buffer size: 337.63 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:974
+  |============>                                     | 1/4 - 197.77s/it - ETA 09:53[K[V] flux build cached graph cut plan done (taking 2 ms) --- ggml_graph_cut.cpp:693
+  |=========================>                        | 2/4 - 196.68s/it - ETA 06:34[K  |=====================================>            | 3/4 - 197.24s/it - ETA 03:17[K  |==================================================| 4/4 - 200.05s/it[K
+[V] free compute buffer: 337.63 MB(RAM) on CPU --- compute_workspace.cpp:400
+[I] sample completed in 791.78 s --- executor.cpp:22
+[V] vae build cached graph cut plan done (taking 0 ms) --- ggml_graph_cut.cpp:693
+[V] model prefetch: phase 3 summary: queued 94.57 MiB, completed 94.57 MiB, incomplete 0.00 MiB --- prefetcher.cpp:210
+[V] vae compute buffer size: 2496.38 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:974
+[V] free compute buffer: 2496.38 MB(RAM) on CPU --- compute_workspace.cpp:400
+[I] vae_decode completed in 28.71 s --- executor.cpp:22
+[I] DGL execution completed in 825.91 s --- executor.cpp:22
+[I] save result image 0 to 'out/image/flux-1.png' (success) --- main.cpp:481
+[I] 1/1 images saved --- main.cpp:557

@@ -1,0 +1,82 @@
+{
+ "hardware": {
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "threads": 4,
+  "memory_gib": 15.6,
+  "graphics": "none listed",
+  "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "run": "51038125760",
+  "utc": "2026-12-22T10:55:33Z"
+ },
+ "label": "qwen4-35B-A3B-1bit",
+ "file": "Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf",
+ "file_gb": 21.27,
+ "load_seconds": 32.1,
+ "loaded": true,
+ "peak_memory_gib": 11.68,
+ "asked": 5,
+ "correct": 5,
+ "rows": [
+  {
+   "id": "read-total",
+   "group": "reading",
+   "answer": "**Working through it:**\n\nLine items:\n- 2 × window decal @ 46.50 = 93.00\n- 1 × A-frame sign @ 129.00 = 129.00\n- 250 × loyalty card @ 0.18 = 45.00\n- Rush fee = 20.00\n- **Subtotal = 287.00** ✓ (matches)\n\nDiscount (10% of 287.00) = −28.70 → **net 258.30**\n\nTax at 20% of 258.30 = 51.66 ✓ (matches)\n\n**Total = 258.30 + 51.66 = 309.96**\n\nThe previous balance of 64.10 was already cleared on 2 March, so it is not added.\n\nANSWER: $309.96",
+   "reasoning_characters": 537,
+   "first_token_s": 9.8,
+   "seconds": 62.7,
+   "tokens": 454,
+   "tokens_per_second": 8.6,
+   "finish": "stop",
+   "correct": true
+  },
+  {
+   "id": "read-family",
+   "group": "reading",
+   "answer": "Two adults at £5.80 each = £11.60. The ten-year-old falls in the under-sixteens bracket, so £3.20. The three-year-old is under five and comes in free with a paying adult, so nothing.\n\n£11.60 + £3.20 + £0.00 = £14.80\n\nANSWER: £14.80",
+   "reasoning_characters": 386,
+   "first_token_s": 7.2,
+   "seconds": 34.2,
+   "tokens": 232,
+   "tokens_per_second": 8.6,
+   "finish": "stop",
+   "correct": true
+  },
+  {
+   "id": "math-split",
+   "group": "maths",
+   "answer": "**Step 1 — Find the tip:**\n186.40 × 0.15 = 27.96\n\n**Step 2 — Find the total bill:**\n186.40 + 27.96 = 214.36\n\n**Step 3 — Split among 4 people:**\n214.36 ÷ 4 = 53.59\n\nANSWER: $53.59",
+   "reasoning_characters": 176,
+   "first_token_s": 3.2,
+   "seconds": 30.2,
+   "tokens": 228,
+   "tokens_per_second": 8.4,
+   "finish": "stop",
+   "correct": true
+  },
+  {
+   "id": "math-big",
+   "group": "maths",
+   "answer": "Let me break it down:\n\n4817 × 263 = 4817 × (200 + 60 + 3)\n\n- 4817 × 200 = 963,400\n- 4817 × 60 = 289,020\n- 4817 × 3 = 14,451\n\nAdding: 963,400 + 289,020 = 1,252,420, then 1,252,420 + 14,451 = 1,266,871\n\nCheck: 4800 × 263 = 1,262,400 and 17 × 263 = 4,471, which sum to 1,266,871 ✓\n\nANSWER: 1266871",
+   "reasoning_characters": 333,
+   "first_token_s": 2.4,
+   "seconds": 58.7,
+   "tokens": 477,
+   "tokens_per_second": 8.5,
+   "finish": "stop",
+   "correct": true
+  },
+  {
+   "id": "rule-rev",
+   "group": "instructions",
+   "answer": "**Working it out:**\n\nsubscription → s, u, b, s, c, r, i, p, t, i, o, n\n\nReading from the end: n, o, i, t, p, i, r, c, s, b, u, s\n\nANSWER: noitpircsbus",
+   "reasoning_characters": 592,
+   "first_token_s": 2.1,
+   "seconds": 44.6,
+   "tokens": 361,
+   "tokens_per_second": 8.5,
+   "finish": "stop",
+   "correct": true
+  }
+ ],
+ "server_exit": null
+}

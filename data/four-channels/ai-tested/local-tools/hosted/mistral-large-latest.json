@@ -1,0 +1,28 @@
+{
+ "hardware": {
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "threads": 4,
+  "memory_gib": 15.6,
+  "graphics": "none listed",
+  "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "run": "51038125760",
+  "utc": "2026-12-22T11:12:36Z"
+ },
+ "label": "mistral-large-latest",
+ "reported_version": null,
+ "asked": 0,
+ "correct": 0,
+ "complete": false,
+ "rows": [
+  {
+   "id": "read-total",
+   "group": "reading",
+   "error": "HTTP 401 {\"detail\":\"Invalid API Key\"}\n"
+  },
+  {
+   "id": "read-trap",
+   "group": "reading",
+   "error": "HTTP 401 {\"detail\":\"Invalid API Key\"}\n"
+  }
+ ]
+}

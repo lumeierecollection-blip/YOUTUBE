@@ -1,0 +1,61 @@
+{
+ "hardware": {
+  "cpu": "Intel(R) Xeon(R) 6975P-C",
+  "threads": 4,
+  "memory_gib": 15.3,
+  "graphics": "00:01.3 Non-VGA unclassified device: Intel Corporation 82371AB/EB/MB PIIX4 ACPI (rev 08)\n00:03.0 VGA compatible controller: Amazon.com, Inc. Device 1111",
+  "os": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "run": "51038125760",
+  "utc": "2026-12-22T10:50:01Z"
+ },
+ "rows": [
+  {
+   "picture": "astronaut",
+   "title": "Eileen Collins, NASA portrait (scikit-image sample)",
+   "licence": "Public domain",
+   "model": "birefnet-general",
+   "seconds": 16.4,
+   "size": [
+    512,
+    512
+   ],
+   "kept_share": 0.535
+  },
+  {
+   "picture": "cat",
+   "title": "Chelsea the cat, Stefan van der Walt (scikit-image sample)",
+   "licence": "CC0",
+   "model": "birefnet-general",
+   "seconds": 16.1,
+   "size": [
+    451,
+    300
+   ],
+   "kept_share": 0.799
+  },
+  {
+   "picture": "astronaut",
+   "title": "Eileen Collins, NASA portrait (scikit-image sample)",
+   "licence": "Public domain",
+   "model": "u2net",
+   "seconds": 0.4,
+   "size": [
+    512,
+    512
+   ],
+   "kept_share": 0.544
+  },
+  {
+   "picture": "cat",
+   "title": "Chelsea the cat, Stefan van der Walt (scikit-image sample)",
+   "licence": "CC0",
+   "model": "u2net",
+   "seconds": 0.7,
+   "size": [
+    451,
+    300
+   ],
+   "kept_share": 0.61
+  }
+ ]
+}
