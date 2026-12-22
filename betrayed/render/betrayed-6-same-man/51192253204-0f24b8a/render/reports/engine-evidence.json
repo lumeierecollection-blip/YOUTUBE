@@ -1,0 +1,42 @@
+{
+  "engine": "SousekiL/vox-style-video (Remotion 4.0.537), paper/grain/mark primitives from its src/collage modules",
+  "look": "paper world after vox-style-video and the cinematic-camera skill, real comic panels as prints (earlier comic page: real panels in ink until the camera arrives, colour printed in by halftone dots, a green and a violet thread twisted through the gutters, the violet one cut when Kang is shot",
+  "scene_pictures": [
+    [
+      "faces"
+    ],
+    [
+      "space",
+      "rama"
+    ],
+    [
+      "whatif"
+    ],
+    [
+      "rule"
+    ],
+    [
+      "kangQ"
+    ],
+    [
+      "order"
+    ],
+    [
+      "order",
+      "blast"
+    ],
+    [
+      "order",
+      "blast",
+      "stands"
+    ],
+    [
+      "hall"
+    ]
+  ],
+  "one_file_in_two_slots": false,
+  "remotion_command": "remotion render src/nrp/index.ts NrpShort /home/runner/work/_temp/out/render/reports/remotion-raw.mp4 --concurrency=2 --timeout=180000 --pixel-format=yuv420p --log=info",
+  "frames": 942,
+  "fps": 30,
+  "console": []
+}
