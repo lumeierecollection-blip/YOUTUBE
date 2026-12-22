@@ -1,0 +1,170 @@
+name: four-channel-ai-tested
+# The AI Tested "local tools" experiment (platform/four-channels/ai-tested/local-tools). Every result is committed to this
+# branch as raw data. It holds no upload credentials and publishes nothing.
+on:
+  push:
+    branches: ["claude/four-channel-rebuild"]
+    paths:
+      - "platform/four-channels/ai-tested/local-tools/**"
+      - ".github/workflows/four-channel-ai-tested.yml"
+concurrency:
+  group: four-channel-ai-tested
+  cancel-in-progress: true
+permissions:
+  contents: write
+env:
+  D: platform/four-channels/ai-tested/local-tools
+  HF_HUB_DISABLE_TELEMETRY: "1"
+  LLAMA: b13598
+  SD_TAG: master-1281-b76a6c3
+  SD_ZIP: sd-master-b76a6c3-bin-Linux-Ubuntu-24.04-x86_64.zip
+jobs:
+  speech:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: platform/four-channels }
+      - run: |
+          python3 $D/tasks.py
+          pip3 install --quiet faster-whisper "av==15.1.0" jiwer whisper-normalizer soundfile numpy
+          curl -fsSL https://www.openslr.org/resources/12/test-clean.tar.gz | tar xz -C /tmp
+          python3 $D/speech.py /tmp/LibriSpeech/test-clean out/speech
+      - { uses: actions/upload-artifact@v4, if: always(), with: { name: r-speech, path: out } }
+  voice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: platform/four-channels }
+      - run: |
+          pip3 install --quiet faster-whisper "av==15.1.0" kokoro-onnx soundfile numpy
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          mkdir -p /tmp/kk; B=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          curl -fsSL -o /tmp/kk/kokoro-v1.0.onnx $B/kokoro-v1.0.onnx; curl -fsSL -o /tmp/kk/voices-v1.0.bin $B/voices-v1.0.bin
+          python3 $D/voice.py out/voice
+      - { uses: actions/upload-artifact@v4, if: always(), with: { name: r-voice, path: out } }
+  cutout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: platform/four-channels }
+      - run: |
+          pip3 install --quiet "rembg[cpu]" scikit-image pooch pillow numpy
+          python3 $D/cutout.py out/cutout
+      - { uses: actions/upload-artifact@v4, if: always(), with: { name: r-cutout, path: out } }
+  llm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { label: gemma-4-E4B, repo: unsloth/gemma-4-E4B-it-GGUF, files: gemma-4-E4B-it-Q4_K_M.gguf, limit: 26, screen: "yes" }
+          - { label: qwen3.5-4B, repo: unsloth/Qwen3.5-4B-GGUF, files: Qwen3.5-4B-Q4_K_M.gguf, limit: 26 }
+          - { label: gpt-oss-20b, repo: ggml-org/gpt-oss-20b-GGUF, files: gpt-oss-20b-MXFP4.gguf, limit: 26 }
+          - { label: qwen4-35B-A3B-1bit, repo: unsloth/Qwen4-35B-A3B-GGUF, limit: 5,
+              files: "UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00002-of-00002.gguf" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: platform/four-channels }
+      - name: Fetch llama.cpp and the model
+        run: |
+          mkdir -p /tmp/m /tmp/l out/llm
+          curl -fsSL "https://github.com/ggml-org/llama.cpp/releases/download/$LLAMA/llama-$LLAMA-bin-ubuntu-x64.tar.gz" | tar xz -C /tmp/l
+          for f in ${{ matrix.files }}; do curl -fsSL -o "/tmp/m/$(basename $f)" "https://huggingface.co/${{ matrix.repo }}/resolve/main/$f"; done
+          ls -l /tmp/m; df -h / | tail -1; free -g
+          echo "SRV=$(find /tmp/l -name llama-server | head -1)" >> $GITHUB_ENV
+      - name: Ask the questions
+        run: python3 $D/llm.py "$SRV" "/tmp/m/$(ls /tmp/m | sort | head -1)" "${{ matrix.label }}" out/llm ${{ matrix.limit }}
+      - name: Record the chat page, then repeat one question with the network removed
+        if: matrix.screen == 'yes'
+        run: |
+          pip3 install --quiet playwright && python3 -m playwright install --with-deps chromium > /dev/null
+          M="/tmp/m/$(ls /tmp/m | head -1)"
+          "$SRV" -m "$M" -c 8192 -np 1 --port 8099 --jinja > /tmp/s.log 2>&1 & P=$!
+          for i in $(seq 90); do curl -sf http://127.0.0.1:8099/health > /dev/null && break; sleep 2; done
+          python3 $D/screen.py out/screen || true
+          kill $P; sleep 3
+          sudo unshare -n bash -c "ip link set lo up; echo '--- interfaces'; ip -br addr; echo '--- can it reach the internet?'; curl -sS -m 5 https://example.com > /dev/null && echo reached || echo no;
+            '$SRV' -m '$M' -c 4096 -np 1 --port 8099 --jinja > /tmp/s2.log 2>&1 &
+            for i in \$(seq 90); do curl -sf http://127.0.0.1:8099/health > /dev/null && break; sleep 2; done
+            echo '--- question: What is 17 percent of 2,300? Answer with the number only.'
+            curl -s http://127.0.0.1:8099/v1/chat/completions -H 'Content-Type: application/json' -d '{\"messages\":[{\"role\":\"user\",\"content\":\"What is 17 percent of 2,300? Answer with the number only.\"}],\"temperature\":0}'" | tee out/screen/no-network.txt
+      - { uses: actions/upload-artifact@v4, if: always(), with: { name: "r-llm-${{ matrix.label }}", path: out } }
+  hosted:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: platform/four-channels }
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: python3 $D/hosted.py out/hosted
+      - { uses: actions/upload-artifact@v4, if: always(), with: { name: r-hosted, path: out } }
+  image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: platform/four-channels }
+      - name: FLUX.1-schnell, four steps, three prompts
+        run: |
+          mkdir -p /tmp/m /tmp/sd out/image
+          curl -fsSL -o /tmp/sd.zip "https://github.com/leejet/stable-diffusion.cpp/releases/download/$SD_TAG/$SD_ZIP" && unzip -q /tmp/sd.zip -d /tmp/sd
+          SD=$(find /tmp/sd -name sd-cli -o -name sd -type f | head -1); chmod +x "$SD"; export LD_LIBRARY_PATH=$(dirname "$SD")
+          H=https://huggingface.co/second-state/FLUX.1-schnell-GGUF/resolve/main
+          for f in flux1-schnell-Q4_0.gguf ae.safetensors clip_l-Q8_0.gguf t5xxl-Q4_K.gguf; do curl -fsSL -o /tmp/m/$f $H/$f; done
+          python3 -c "import sys; sys.path.insert(0,'$D'); from common import save; save('out/image/hardware.json', {})"
+          n=0
+          while IFS= read -r P; do n=$((n+1)); S=$(date +%s)
+            timeout 70m "$SD" --diffusion-model /tmp/m/flux1-schnell-Q4_0.gguf --vae /tmp/m/ae.safetensors --clip_l /tmp/m/clip_l-Q8_0.gguf --t5xxl /tmp/m/t5xxl-Q4_K.gguf \
+              -p "$P" --cfg-scale 1.0 --sampling-method euler --steps 4 -W 768 -H 512 -s 2026 -o out/image/flux-$n.png -v > out/image/flux-$n.log 2>&1; E=$?
+            echo "{\"n\": $n, \"prompt\": \"$P\", \"seconds\": $(( $(date +%s) - S )), \"exit\": $E}" | tee -a out/image/image.jsonl
+          done <<'X'
+          a bakery shop window at dawn with a hand painted sign that says FRESH BREAD, photograph
+          exactly five red apples in a row on a wooden table, photograph
+          a woman playing the piano, both hands clearly visible on the keys, photograph
+          X
+      - { uses: actions/upload-artifact@v4, if: always(), with: { name: r-image, path: out } }
+  video:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: platform/four-channels }
+      - name: Wan2.1 1.3B, two seconds of video, stopped after four hours
+        run: |
+          mkdir -p /tmp/m /tmp/sd out/video; sudo apt-get install -y -qq ffmpeg > /dev/null
+          curl -fsSL -o /tmp/sd.zip "https://github.com/leejet/stable-diffusion.cpp/releases/download/$SD_TAG/$SD_ZIP" && unzip -q /tmp/sd.zip -d /tmp/sd
+          SD=$(find /tmp/sd -name sd-cli -o -name sd -type f | head -1); chmod +x "$SD"; export LD_LIBRARY_PATH=$(dirname "$SD")
+          curl -fsSL -o /tmp/m/wan.safetensors https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/diffusion_models/wan2.1_t2v_1.3B_fp16.safetensors
+          curl -fsSL -o /tmp/m/vae.safetensors https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/vae/wan_2.1_vae.safetensors
+          curl -fsSL -o /tmp/m/umt5.gguf https://huggingface.co/city96/umt5-xxl-encoder-gguf/resolve/main/umt5-xxl-encoder-Q8_0.gguf
+          python3 -c "import sys; sys.path.insert(0,'$D'); from common import save; save('out/video/hardware.json', {})"
+          S=$(date +%s); P="a golden retriever running along a beach at sunset, waves behind it, camera following"
+          timeout 240m "$SD" -M vid_gen --diffusion-model /tmp/m/wan.safetensors --vae /tmp/m/vae.safetensors --t5xxl /tmp/m/umt5.gguf -p "$P" --cfg-scale 6.0 \
+            --sampling-method euler --steps 20 -W 832 -H 480 --video-frames 33 --flow-shift 3.0 --vae-tiling -s 2026 -o out/video/wan.avi -v > out/video/wan.log 2>&1; E=$?
+          echo "{\"prompt\": \"$P\", \"frames\": 33, \"steps\": 20, \"size\": \"832x480\", \"seconds\": $(( $(date +%s) - S )), \"exit\": $E, \"limit_minutes\": 240}" | tee out/video/video.json
+          tail -c 3000 out/video/wan.log
+          f=$(ls out/video/wan.* | grep -v log | head -1); [ -n "$f" ] && ffmpeg -nostdin -v error -y -i "$f" -crf 18 -pix_fmt yuv420p out/video/wan-out.mp4 && rm -f "$f" || true
+      - { uses: actions/upload-artifact@v4, if: always(), with: { name: r-video, path: out } }
+  record:
+    needs: [speech, voice, cutout, llm, hosted, image, video]
+    if: always() && !cancelled()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: data/four-channels }
+      - { uses: actions/download-artifact@v4, with: { pattern: "r-*", merge-multiple: true, path: data/four-channels/ai-tested/local-tools } }
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          find data/four-channels/ai-tested/local-tools -size +20M -delete
+          git add --sparse -f data/four-channels/ai-tested/local-tools
+          git diff --cached --quiet && exit 0
+          git commit -q -m "AI Tested local tools results (run ${{ github.run_id }})"
+          git pull -q --rebase origin "${{ github.ref_name }}" && git push -q origin "HEAD:${{ github.ref_name }}"
