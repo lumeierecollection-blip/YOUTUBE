@@ -1,0 +1,58 @@
+[
+  {
+    "kind": "lowhit",
+    "t": 2.36,
+    "label": "stop",
+    "visual": "lightning and stones halt in the air, the colour drains",
+    "why": "tied to the visual event named",
+    "level": 0.5
+  },
+  {
+    "kind": "ink",
+    "t": 4.76,
+    "label": "power runs to Thor",
+    "visual": "gold lines run along the floor from Odin's power to Thor",
+    "why": "tied to the visual event named",
+    "dur": 0.6
+  },
+  {
+    "kind": "shutter",
+    "t": 7.48,
+    "label": "the mask swings open",
+    "visual": "the mask picture swings away like a door",
+    "why": "tied to the visual event named",
+    "level": 0.45
+  },
+  {
+    "kind": "lowhit",
+    "t": 8.04,
+    "label": "Tony",
+    "visual": "Tony Stark's face behind the mask",
+    "why": "tied to the visual event named",
+    "level": 0.45
+  },
+  {
+    "kind": "impact",
+    "t": 11.08,
+    "label": "blast",
+    "visual": "green beam, white flash, Thor loses his colour",
+    "why": "tied to the visual event named",
+    "level": 0.6
+  },
+  {
+    "kind": "ink",
+    "t": 15.3,
+    "label": "the one colour",
+    "visual": "a red circle spreads on the grey floor",
+    "why": "tied to the visual event named",
+    "dur": 0.4
+  },
+  {
+    "kind": "paper",
+    "t": 17.32,
+    "label": "the door",
+    "visual": "the lit door at the end of the way",
+    "why": "tied to the visual event named",
+    "level": 0.35
+  }
+]
