@@ -1,82 +1,73 @@
 {
- "poland_1938_km2": 393771,
+ "poland_1938_km2": 389672,
  "poland_1938_published_km2": 386418,
- "poland_now_km2": 313431,
- "poland_now_published_km2": 312679,
- "lost_km2": 169208,
+ "poland_1945_km2": 312333,
+ "poland_today_natural_earth_km2": 313431,
+ "poland_today_published_km2": 312679,
+ "lost_km2": 180806,
  "lost_published_km2": 179000,
- "gained_km2": 87329,
+ "gained_km2": 103467,
  "gained_includes": "Germany's former territory and the Free City of Danzig",
- "slivers_dropped_km2": 4613,
- "found": {
-  "germany": true,
-  "danzig": false
- },
- "names_1938_like_poland": [
-  "Angola (Portugal)",
-  "Bolivia",
-  "Colombia",
-  "Gold Coast",
-  "Mongolia",
-  "Poland"
- ],
- "note": "1938 borders: aourednik/historical-basemaps (GPL-3.0, generalised). Current border: Natural Earth 10m (public domain); it includes the small Polish-Soviet exchange of 1951.",
+ "slivers_dropped_km2": 2,
+ "lwow_to_wroclaw_km": 516,
+ "centre_moved_km": 232,
+ "note": "Borders: OpenHistoricalMap relations 2692205 (1924-06-22 to 1938-11-01) and 2692206 (from 1945-08), CC0. Their own tags say the lines still need a source, so the areas are checked against published figures here.",
  "stills": [
   {
    "name": "1-poland-1938",
    "t": 1,
-   "seconds": 5.3,
+   "seconds": 7.9,
    "idle": true,
-   "repeat_seconds": 5.5,
-   "mean_difference_from_first_pass": 2.695
+   "repeat_seconds": 5.3,
+   "mean_difference_from_first_pass": 0.0
   },
   {
    "name": "2-east-lost",
    "t": 6,
-   "seconds": 5.2,
+   "seconds": 4.2,
    "idle": true,
-   "repeat_seconds": 4.5,
-   "mean_difference_from_first_pass": 0.004
+   "repeat_seconds": 4.1,
+   "mean_difference_from_first_pass": 0.0
   },
   {
    "name": "3-west-gained",
    "t": 12,
-   "seconds": 5.2,
+   "seconds": 6.9,
    "idle": true,
-   "repeat_seconds": 5.1,
+   "repeat_seconds": 4.6,
    "mean_difference_from_first_pass": 0.0
   },
   {
    "name": "4-lwow-to-wroclaw",
    "t": 20,
-   "seconds": 12.5,
+   "seconds": 8.0,
    "idle": true,
-   "repeat_seconds": 4.2,
-   "mean_difference_from_first_pass": 0.891
+   "repeat_seconds": 4.6,
+   "mean_difference_from_first_pass": 0.0
   },
   {
    "name": "5-wroclaw-close",
    "t": 28,
-   "seconds": 12.0,
+   "seconds": 12.5,
    "idle": true,
-   "repeat_seconds": 6.7,
-   "mean_difference_from_first_pass": 25.756
+   "repeat_seconds": 6.0,
+   "mean_difference_from_first_pass": 0.0
   },
   {
    "name": "6-oder-mouth",
    "t": 34,
-   "seconds": 5.6,
+   "seconds": 6.2,
    "idle": true,
-   "repeat_seconds": 6.0,
-   "mean_difference_from_first_pass": 7.847
+   "repeat_seconds": 5.5,
+   "mean_difference_from_first_pass": 0.0
   },
   {
    "name": "7-carpathian-terrain",
    "t": 40,
-   "seconds": 10.1,
+   "seconds": 16.0,
    "idle": true,
-   "repeat_seconds": 8.9,
-   "mean_difference_from_first_pass": 0.0
+   "repeat_seconds": 8.4,
+   "mean_difference_from_first_pass": 0.004
   }
  ],
  "console": []
