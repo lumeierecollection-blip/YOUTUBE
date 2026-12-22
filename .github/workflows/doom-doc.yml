@@ -224,7 +224,9 @@ jobs:
           set -o pipefail
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip3 install --quiet pillow faster-whisper "av==15.1.0" numpy
-          pip3 install --quiet "earshot @ git+https://github.com/Leonxlnx/earshot@613c86743cc912c1dbbbf7a8c54ac472184b5b05" || echo "earshot install failed"
+          # earshot listening pass: its listen, measure and images extras (CPU torch from PyTorch's own index)
+          pip3 install --quiet "torch>=2.6" --index-url https://download.pytorch.org/whl/cpu || echo "torch install failed"
+          pip3 install --quiet "earshot[listen,measure,images] @ git+https://github.com/Leonxlnx/earshot@613c86743cc912c1dbbbf7a8c54ac472184b5b05" || echo "earshot install failed"
           cd platform/nrp/doom-doc/remotion && npm install --no-audit --no-fund --loglevel=error && cd -
           python3 platform/nrp/doom-doc/tools/build.py join "$RUNNER_TEMP/out" 2>&1 | tee "$RUNNER_TEMP/out/join.log"
       - uses: actions/upload-artifact@v4

@@ -8,7 +8,7 @@
    "match": "072824-otrc-avengerspanel",
    "ss": 0,
    "t": 92,
-   "crop": "iw*0.8:ih*0.8:iw*0.1:0",
+   "crop": "iw*0.78:ih*0.78:iw*0.17:ih*0.06",
    "credit": "Footage: On The Red Carpet / ABC7, Hall H, 27 Jul 2024",
    "owner": "ABC7 Los Angeles (Disney)",
    "rights": "copyrighted news footage of a public event",
@@ -90,7 +90,7 @@
    "match": "121426-cc-gma-doomsday-rdj-intv",
    "ss": 140,
    "t": 160,
-   "crop": "iw*0.86:ih*0.8:iw*0.07:ih*0.08",
+   "crop": "iw*0.86:ih*0.76:iw*0.07:ih*0.08",
    "credit": "Footage: Good Morning America (ABC), Dec 2026",
    "owner": "ABC News (Disney)",
    "rights": "copyrighted interview footage",
@@ -104,7 +104,7 @@
    "match": "122026-kabc-on-the-red-carpet-presents-avengers-doomsday",
    "ss": 100,
    "t": 120,
-   "crop": "iw*0.86:ih*0.86:iw*0.14:0",
+   "crop": "iw*0.8:ih*0.8:iw*0.18:0",
    "credit": "Footage: Marvel Studios / On The Red Carpet (ABC7)",
    "owner": "Marvel Studios; ABC7 (Disney)",
    "rights": "copyrighted film footage as broadcast",
@@ -248,11 +248,11 @@
   "kangFrame": {
    "kind": "img",
    "frame_of": "majors23",
-   "t": 3.0,
+   "t": 48.0,
    "credit": "Image: Marvel Studios (film frame, via ABC7 Chicago)",
    "owner": "Marvel Studios",
    "rights": "film frame from broadcast footage",
-   "subject": "Kang in Ant-Man and the Wasp: Quantumania",
+   "subject": "Kang, close-up, Ant-Man and the Wasp: Quantumania",
    "use": "comparison of the two villains"
   },
   "multiverseLogo": {
@@ -288,7 +288,7 @@
   "kangFrame2": {
    "kind": "img",
    "frame_of": "majors23",
-   "t": 27.0,
+   "t": 21.5,
    "credit": "Image: Marvel Studios (film frame, via ABC7 Chicago)",
    "owner": "Marvel Studios",
    "rights": "film frame from broadcast footage",
@@ -298,7 +298,7 @@
   "kangVariants": {
    "kind": "img",
    "frame_of": "majors23",
-   "t": 81.0,
+   "t": 75.0,
    "credit": "Image: Marvel Studios (film frame, via ABC7 Chicago)",
    "owner": "Marvel Studios",
    "rights": "film frame from broadcast footage",

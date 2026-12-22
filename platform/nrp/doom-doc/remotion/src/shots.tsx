@@ -39,7 +39,7 @@ export const Chapter: React.FC<{p: Props; s: Shot}> = ({p, s}) => {
   const out = 1 - ramp(t, d - 0.55, d - 0.05);
   return (
     <AbsoluteFill style={{background: C.bg}}>
-      {s.media ? <div style={{position: 'absolute', inset: 0, opacity: 0.32 * out}}><Framed p={p} k={s.media} dur={d} from={s.from || [0.5, 0.5, 1.08]} to={s.to || [0.5, 0.5, 1.14]} hold={[0, 0]} grade={0.25} srcIn={s.in || 0} /></div> : null}
+      {s.media ? <div style={{position: 'absolute', inset: 0, opacity: 0.22 * out}}><Framed p={p} k={s.media} dur={d} from={s.from || [0.5, 0.5, 1.08]} to={s.to || [0.5, 0.5, 1.14]} hold={[0, 0]} grade={0.25} srcIn={s.in || 0} /></div> : null}
       <div style={{position: 'absolute', left: 180, top: 430, opacity: out}}>
         <Rise t={t} at={0.15}><div style={{fontFamily: F.mono, fontSize: 26, letterSpacing: 6, color: C.ink2}}>CHAPTER {s.number}</div></Rise>
         <div style={{width: 760 * ramp(t, 0.35, 1.3, EASE), height: 2, background: C.rule, margin: '26px 0 30px'}} />
@@ -318,7 +318,7 @@ export const Slate: React.FC<{p: Props; s: Shot}> = ({s}) => {
           const dt = r.dateAt !== undefined ? ramp(t, r.dateAt, r.dateAt + 0.6) : 0;
           const col = r.key ? (nw > 0 ? C.doom : C.kang) : C.ink2;
           return (
-            <div key={i} style={{display: 'flex', alignItems: 'baseline', height: r.key ? (r.newTitle ? 180 : 96) : 62, borderBottom: `1px solid ${C.bg2}`, opacity: k, transform: `translateY(${(1 - k) * 12}px)`}}>
+            <div key={i} style={{display: 'flex', alignItems: 'baseline', height: r.key ? (r.newTitle ? 220 : 96) : 62, borderBottom: `1px solid ${C.bg2}`, opacity: k, transform: `translateY(${(1 - k) * 12}px)`}}>
               <div style={{width: 300, fontFamily: F.mono, fontSize: r.key ? 30 : 24, color: r.key ? C.ink : C.ink3, position: 'relative'}}>
                 <span style={{opacity: 1 - dt}}>{r.date}</span>
                 {r.newDate ? <span style={{position: 'absolute', left: 0, opacity: dt, color: C.ink}}>{r.newDate}</span> : null}

@@ -143,6 +143,22 @@
    ]
   },
   {
+   "id": "op7b",
+   "kind": "picture",
+   "at": "o6@But it left",
+   "media": "doomStill2",
+   "from": [
+    0.5,
+    0.4,
+    1.0
+   ],
+   "to": [
+    0.5,
+    0.38,
+    1.08
+   ]
+  },
+  {
    "id": "op8",
    "kind": "picture",
    "at": "o7",
@@ -162,7 +178,7 @@
    "id": "op9",
    "kind": "picture",
    "at": "o7@His name was Kang",
-   "media": "kangVariants",
+   "media": "kangFrame2",
    "from": [
     0.5,
     0.45,
@@ -242,7 +258,7 @@
    "at": "gap:ch1+4.6",
    "number": 1,
    "title": "The Conqueror",
-   "media": "kangVariants"
+   "media": "kangFrame"
   },
   {
    "id": "c1a",
@@ -486,11 +502,24 @@
    "kind": "picture",
    "at": "bite:kangfilm",
    "media": "majors23",
-   "sync": [
-    "bite:kangfilm",
-    0.0
-   ],
+   "in": 18.0,
    "credit": "Footage: Ant-Man and the Wasp: Quantumania (Marvel Studios), via ABC7 Chicago"
+  },
+  {
+   "id": "c2bite2",
+   "kind": "picture",
+   "at": "bite:kangfilm+5.6",
+   "media": "kangFrame",
+   "from": [
+    0.5,
+    0.42,
+    1.0
+   ],
+   "to": [
+    0.5,
+    0.4,
+    1.08
+   ]
   },
   {
    "id": "c2b",
@@ -593,7 +622,7 @@
    "kind": "picture",
    "at": "c2f",
    "media": "majors23",
-   "in": 88.0,
+   "in": 69.0,
    "from": [
     0.5,
     0.42,
@@ -1109,8 +1138,6 @@
    "id": "c5c",
    "kind": "statement",
    "at": "c5c",
-   "media": "swLogo",
-   "mediaOpacity": 0.1,
    "lines": [
     {
      "text": "SECRET WARS · 2015 COMIC",
@@ -1191,14 +1218,14 @@
     "name": "KANG",
     "media": "kangFrame",
     "from": [
-     0.56,
-     0.32,
-     1.4
+     0.5,
+     0.4,
+     1.1
     ],
     "to": [
-     0.56,
-     0.32,
-     1.45
+     0.5,
+     0.4,
+     1.15
     ],
     "rows": [
      {
@@ -1401,11 +1428,7 @@
    "kind": "picture",
    "at": "c6h",
    "media": "gma26",
-   "sync": [
-    "bite:notblowit",
-    39.4
-   ],
-   "credit": false
+   "in": 26.0
   },
   {
    "id": "c6bite3",
@@ -1584,7 +1607,23 @@
    "kind": "picture",
    "at": "c7d",
    "media": "otrc26",
-   "in": 71.0,
+   "in": 21.5,
+   "from": [
+    0.5,
+    0.45,
+    1.0
+   ],
+   "to": [
+    0.5,
+    0.42,
+    1.06
+   ]
+  },
+  {
+   "id": "c7d2",
+   "kind": "picture",
+   "at": "c7d@Whether he keeps",
+   "media": "doomMask",
    "from": [
     0.5,
     0.45,
@@ -1609,7 +1648,7 @@
    "kind": "picture",
    "at": "c8a",
    "media": "trailer",
-   "in": 123.0
+   "in": 131.0
   },
   {
    "id": "c8b",
@@ -1655,18 +1694,9 @@
    "id": "c8d",
    "kind": "picture",
    "at": "c8d",
-   "media": "kangVariants",
-   "from": [
-    0.5,
-    0.45,
-    1.0
-   ],
-   "to": [
-    0.5,
-    0.45,
-    1.08
-   ],
-   "grade": 0.4
+   "media": "majors23",
+   "in": 79.5,
+   "grade": 0.25
   },
   {
    "id": "c8e",
@@ -1793,9 +1823,9 @@
  "thumb": {
   "kang": {
    "media": "kangFrame",
-   "fx": 0.55,
-   "fy": 0.32,
-   "z": 1.5
+   "fx": 0.5,
+   "fy": 0.4,
+   "z": 1.2
   },
   "doom": {
    "media": "doomStill",
