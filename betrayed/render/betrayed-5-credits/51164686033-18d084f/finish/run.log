@@ -1,0 +1,36 @@
+[0;93m2026-12-22 20:58:47.389801041 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+{
+ "music_candidates": [
+  {
+   "slot": "MUSIC_SUSPENSE_STEM",
+   "title": "Suspense and Tension-stem-10-30sec",
+   "creator": "3minutetunes",
+   "library_licence": "by 3.0",
+   "openverse_licence": "by 3.0",
+   "page": "https://www.jamendo.com/track/1172858",
+   "licence_checked_at_openverse": true
+  }
+ ],
+ "picture_identical_to_render": true,
+ "loudness": {
+  "integrated_lufs": -16.23,
+  "true_peak_dbtp": -2.53
+ },
+ "voice_mean_db_in_sentence_4": -20.2,
+ "music_mean_db_in_sentence_4": -48.4,
+ "music_below_voice_db": 28.2,
+ "final_transcript": "After the credits of Avengers, Doomsday, a red Hulk rides a red dinosaur across a green field. On the way there, the end credits begin with Back in Black by ACDC, then it switches to All Caps by Mad Villain, the duo with M.F. Doom. The rapper based his whole stage persona on Doctor Doom. Midway through the credits, the film salutes Patrick Stewart, our professor, our captain. As for that Hulk, Den of Geek links the scene to Battleworld, a dystopia ruled by Doctor Doom.",
+ "words_not_in_script": [
+  "mad",
+  "villain",
+  "m",
+  "f"
+ ],
+ "music": {
+  "title": "Suspense and Tension-stem-10-30sec",
+  "creator": "3minutetunes",
+  "licence": "CC BY 3.0",
+  "source_page": "https://www.jamendo.com/track/1172858",
+  "openverse_id": "cd3d51e0-7e5a-4f72-ad17-aa1b3f52dd29"
+ }
+}
