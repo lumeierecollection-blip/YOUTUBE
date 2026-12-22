@@ -88,7 +88,7 @@ The same shape works for a shield, a vote, a post-credit scene or a cancelled fi
 
 ## 5. Script structure and voice
 
-Six chapters, 9 to 11 minutes, about 1,400 words at 165 words a minute, which is slower than every reference because the pages need time to be read. Kokoro `am_fenrir`, close and curious. Pauses are written into the script: before a reveal, never after every line.
+Six chapters, 8 to 11 minutes, about 1,400 words at 165 words a minute. That is slower than both references whose narration could be read (193 and 199), because the pages need time. A first draft at normal speed came out too fast (7 minutes 58 seconds), so the voice is set to 0.92. Kokoro `am_fenrir`, close and curious. Pauses are written into the script: before a reveal, never after every line.
 
 ## 6. Visual identity
 

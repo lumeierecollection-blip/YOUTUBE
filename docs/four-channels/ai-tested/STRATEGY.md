@@ -27,7 +27,7 @@ The ratio is the video's views divided by the median views of the ten long-form 
 |---|---|---|---|---|---|
 | x15.7 | [99% of Beginners Don't Know the Basics of AI](https://youtu.be/nVyD6THcvDQ) | Jeff Su | 10 min | 3,733,438 / 238,255 | Names the viewer and what the viewer lacks. Ages slowly. |
 | x15.5 | [AI Agents, Clearly Explained](https://youtu.be/FwOTs4UxQS4) | Jeff Su | 10 min | 6,011,770 / 388,131 | One confusing word, explained in ten minutes. |
-| x13.0 | [GPT-5 is a freak](https://youtu.be/IrWtw9ehB2g) | AI Search | 36 min | 1,859,418 / 142,992 | A verdict with a feeling in it, two days after release, with outputs to prove it. |
+| x13.0 | [GPT-5 is a freak](https://youtu.be/IrWtw9ehB2g) | AI Search | 36 min | 1,859,418 / 142,992 | A verdict with a feeling in it, with outputs to prove it. |
 | x12.1 | [This free AI video generator crushes everything](https://youtu.be/vhaFcqvSOSU) | AI Search | 39 min | 881,187 / 72,924 | **Free beats paid**, shown side by side. |
 | x10.4 | [Robots Just Had Their GPT-3 Moment](https://youtu.be/cqwKceUSZ5Q) | bycloud | 16 min | 749,601 / 71,904 | A comparison the audience already understands. |
 | x8.0 | [All You Need To Know About Running LLMs Locally](https://youtu.be/XwL_cRuXM2E) | bycloud | 10 min | 335,739 / 41,800 | **Running models at home.** The closest subject to our first film. |
@@ -43,7 +43,7 @@ The ratio is the video's views divided by the median views of the ten long-form 
 
 ### What the outliers have in common
 
-1. **Free against paid** appears three times, on three channels' lists, over two years. It is the most durable subject here.
+1. **Free against paid** appears three times, on two channels, between December 2024 and August 2026. It is the most durable subject here.
 2. **A verdict in the title.** "Finally", "wrecked", "honest". Neutral titles do not appear among them.
 3. **The result inside five seconds** on AI Search. No introduction.
 4. **Evergreen beats news over time.** Jeff Su's two largest are explanations, not launches.
@@ -85,7 +85,7 @@ It works for subscriptions, agents, coding models, transcription and pressure te
 
 ## 5. Script structure and voice
 
-Seven chapters, 9 to 11 minutes, about 1,400 words at 165 words a minute. Kokoro `am_michael`. In the first film the voice is itself one of the tested free tools, and the narration says so; **if the voice is changed, sentences `c6f` and `c6g` must be cut.** Tone: a patient colleague. Dry when a machine fails, never triumphant.
+Seven chapters, 9 to 11 minutes, about 1,400 words. Kokoro `am_michael`; the measured draft is 9 minutes 29 seconds. In the first film the voice is itself one of the tested free tools, and the narration says so; **if the voice is changed, sentences `c6f` and `c6g` must be cut.** Tone: a patient colleague. Dry when a machine fails, never triumphant.
 
 ## 6. Visual identity
 

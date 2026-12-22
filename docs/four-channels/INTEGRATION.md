@@ -9,7 +9,7 @@ Every repository named in the brief was opened: README, licence and the source f
 | Repository | Commit | Licence | Result | What exactly |
 |---|---|---|---|---|
 | [hexgrad/kokoro](https://github.com/hexgrad/kokoro) | `dfb907a02bba8152ca444717ca5d78747ccb4bec` | Apache-2.0 | **Used** | The narration voice, through `kokoro-onnx` and its v1.0 model files. Proven: run 51061133512. |
-| [hopechen067/MapStage](https://github.com/hopechen067/MapStage) | `de55c81d1aa3f2ada429a1c3d5eb920a74e4c36a` | MIT for code; exceptions for data and media | **Used in part** | Camera and route functions (`cameraAt`, `fitCamera`, `safePadding`, `sliceRoute`, `arc`, `haversineKm`, `smoothstep`) and its method: go to a time, wait until the map is still, take the frame. Proven: run 51042813710. |
+| [hopechen067/MapStage](https://github.com/hopechen067/MapStage) | `de55c81d1aa3f2ada429a1c3d5eb920a74e4c36a` | MIT for code; exceptions for data and media | **Used in part** | Camera and route functions (`cameraAt`, `fitCamera`, `safePadding`, `sliceRoute`, `smoothstep`) and its method: go to a time, wait until the map is still, take the frame. Proven on stills: run 51042813710. |
 | [Liamrjohnston/remotion-motion-graphics-skill](https://github.com/Liamrjohnston/remotion-motion-graphics-skill) | `b860c7921f2220b9e2a84e815ba0ae7b10858f08` | MIT | **Used as rules** | One connected world with a keyframed camera; hold, move, hold; moves of 14 to 24 frames; the marker stroke goes behind the text of a real article; no glow, glass, gradients or card grids; the narration is not repeated on screen. Its intake questions and its gate script are not used. |
 | [manoletre/explainer-video](https://github.com/manoletre/explainer-video) | `cea06747277f7879b8621385cca494264beb53a1` | MIT | **Used as rules** | The picture leads the voice; no dead air at the start of a chapter; no frozen screen over about four seconds of speech; pause lengths. Its house style is not used. |
 | [iamaanahmad/agents-video-editing-skills](https://github.com/iamaanahmad/agents-video-editing-skills) | `263d96de152fb725e8e01b4c7d44ee4f02a0b8a7` | MIT | **Used as method** | Screen recording with Playwright at 1920 by 1080 with visible typing (it made our AI Tested recording). For the finished films: black, silence, freeze and loudness checks with ffmpeg; -14 LUFS, true peak at most -1 dBTP; captions of at most 42 characters a line. Read: video-qa, screen-recording-demos, captions-subtitles. The other skills in it were not read. |
@@ -20,7 +20,7 @@ Every repository named in the brief was opened: README, licence and the source f
 
 ### Why MapStage, and why only a part
 
-MapStage's own story player refuses satellite pictures and applies rules for maps published in China. Neither fits Hidden Past. We therefore kept our renderer (`src/skills/remotion-render/channels/lf2/geomap.jsx`, MapLibre 5.24.1) and took the functions that move the camera and cut the routes.
+MapStage's own story player refuses satellite pictures and applies rules for maps published in China. Neither fits Hidden Past. We therefore kept our renderer (`src/skills/remotion-render/channels/lf2/geomap.jsx`, MapLibre 5.24.1) and take only the functions that move the camera and cut the routes. In the proof they run on a page of their own; carrying them into `geomap.jsx` is the first step of the Hidden Past production.
 
 The proof has seven stills: [contact sheet](../../data/four-channels/mapstage-proof/contact-sheet.jpg), [measurements](../../data/four-channels/mapstage-proof/report.json). A second pass gave identical pictures.
 
@@ -67,6 +67,7 @@ Known faults in the proof: the dot for Warsaw in the fourth still has no name, a
 ## 4. What is not proven yet
 
 - **No film has been rendered.** The map frames, the narration and the AI Tested recording exist. The arena, the lamp-lit room and the workbench exist only as written plans.
+- MapStage's functions ran on a page of their own. They are not in `geomap.jsx` yet, and the result was judged on still frames, not on a moving clip.
 - The external rules on motion are written into the storyboards; whether the result looks right can only be judged on rendered frames.
 - The technical checks for finished films (loudness, freezes, black frames) are chosen but not yet wired into a workflow, because there is no film to check.
 - Whether the comic pages, trailers and music videos bring a Content ID claim is unknown until a private upload.

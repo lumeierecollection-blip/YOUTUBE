@@ -1,6 +1,6 @@
 # Why Doctor Doom Kept Kang's Broken Helmet
 
-Narration script. Voice am_fenrir at speed 1.0. Source numbers refer to `sources.json`; the word in brackets says what kind of claim each line carries.
+Narration script. Voice am_fenrir at speed 0.92. Source numbers refer to `sources.json`; the word in brackets says what kind of claim each line carries.
 
 
 ## Opening

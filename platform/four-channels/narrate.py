@@ -77,7 +77,7 @@ def main():
         toks = c["text"].split(" ")
         cand = [h for h in heard if h[1] >= c["start"] - 0.25 and h[2] <= c["end"] + 0.25]
         tn = [norm(t) for t in toks]
-        inside = [h[0] for h in heard if c["start"] <= (h[1] + h[2]) / 2 <= c["end"]]
+        inside = [h[0] for h in heard if c["start"] < h[2] - 0.05 <= c["end"] + 0.15]  # by the end of the word: the recogniser starts a first word too early, in the pause before it
         if inside != [t for t in tn if t]: odd.append(f"{c['sentence']}.{c['n']}  {c['text']}\n    heard: {' '.join(inside)}")
         times = [None] * len(toks); j = 0
         for i, t in enumerate(tn):

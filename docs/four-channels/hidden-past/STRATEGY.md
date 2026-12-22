@@ -54,8 +54,8 @@ The ratio is the video's views divided by the median views of the ten long-form 
 
 | Channel | Speed | Opening | Structure |
 |---|---|---|---|
-| RealLifeLore | 184 words a minute, 38 min | Corrects a mistaken idea about a map, then lays one country over another for size | A chain of "but to understand that…" |
-| HistoryMarche | 125 to 136, 32 to 34 min | "History remembers… as a foregone conclusion", then the reverse | One battle, both armies' positions, hour by hour |
+| RealLifeLore | 184 words a minute, 38 min | Corrects a mistaken idea about a map, then lays one country over another for size | One place, many short stories; politics and the treaty come last |
+| HistoryMarche | 125 to 136, 32 to 34 min | "History remembers… as a foregone conclusion", then the reverse | Diplomacy first, both armies' positions, then the battle by the clock; the main fight starts after 20 minutes |
 | Kings and Generals | 150, 19 to 21 min | A thesis as a question | Causes, then the event, then the consequence |
 | The People Profiles | 137 to 148, 41 to 63 min | A painting described (Bismarck) | A life from birth to legacy |
 | Epic History | 97, 122 min | The state of the world, in the present tense | Campaign by campaign |
@@ -83,7 +83,7 @@ It works for a border, a purchase, a colony, an autonomous region or a seizure o
 ## 4. Editorial rules
 
 - The record first, later interpretation second, and the two are kept apart (`HP-1`). Nothing is made mysterious when the record is plain (`HP-2`).
-- When the records disagree, say so. In the first film the American and the Soviet minutes of the same conversation differ, and the film uses that.
+- When records disagree, say so. A sentence taken from minutes says whose minutes they are.
 - Numbers of dead and expelled come with who counted them. Ranges stay ranges.
 - Dictators appear in photographs and documents. There is no heroic music, no low-angle camera, no slogans left without a comment.
 - One people's suffering is never used to balance or excuse another's.
@@ -102,7 +102,7 @@ Seven chapters, 12 to 15 minutes, about 1,650 words. Kokoro `bm_george` at 0.9 s
 - Fixed colours, muted as in a printed atlas: ochre is land lost, blue-green is land gained, cream is a border in force, white dashes are a proposal.
 - Camera moves mean something: west to east when the story goes east, down when it becomes one town.
 - Between maps: still photographs, real document pages with the spoken line marked, and charts only for counted people or land.
-- A proof was rendered in GitHub Actions (run 51042813710): [contact sheet](../../../data/four-channels/mapstage-proof/contact-sheet.jpg). The two passes were identical, and our measured areas for Poland were within 1% of the published ones.
+- A proof was rendered in GitHub Actions (run 51042813710): [contact sheet](../../../data/four-channels/mapstage-proof/contact-sheet.jpg). The two passes were identical, and our measured areas for Poland were within about 1% of the published ones.
 - Not used: grey vector maps, pins, spinning globes, parchment, maps with red and pink neon.
 
 ## 7. Sourcing pictures
@@ -110,7 +110,7 @@ Seven chapters, 12 to 15 minutes, about 1,650 words. Kokoro `bm_george` at 0.9 s
 1. Wikimedia Commons, Bundesarchiv, Library of Congress, NAC (Poland), Imperial War Museums: with archive number and date.
 2. Official document collections: Foreign Relations of the United States, the UK National Archives, the Avalon Project.
 3. Borders from OpenHistoricalMap (CC0). A border drawn by hand is only used if no source exists, and the picture says so.
-4. A caption is not trusted by itself. In the first film two photographs were rejected because the caption and the archive disagreed.
+4. A caption is not trusted by itself. Every picture is opened and looked at before it is entered.
 
 ## 8. Thumbnails
 
@@ -118,4 +118,4 @@ The real person, large, from a real photograph, beside the real map, with three 
 
 ## 9. Repositories used here
 
-`hopechen067/MapStage` was chosen over `bouclem/OpenAnimateMyMaps`: its camera and route functions were ported and proven. `remotion-dev/skills`, `Liamrjohnston/remotion-motion-graphics-skill`, `hexgrad/kokoro` as for the other channels. Details in [INTEGRATION.md](../INTEGRATION.md).
+`hopechen067/MapStage` was chosen over `bouclem/OpenAnimateMyMaps`: its camera and route functions drove our satellite map in the proof. `remotion-dev/skills`, `Liamrjohnston/remotion-motion-graphics-skill`, `hexgrad/kokoro` as for the other channels. Details in [INTEGRATION.md](../INTEGRATION.md).

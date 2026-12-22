@@ -6,7 +6,7 @@ Checked on 22 December 2026. "Enough" means that the main claims have named sour
 |---|---|---|---|---|---|
 | 1 | **The Night Stalin and Churchill Moved a Country** | A border decided with three matches; a statue that followed it. Fits the channel's best subjects. | 28 cited | 55 found and checked | **Selected** |
 | 2 | How Hitler Made His Dictatorship Legal | A two-thirds vote with the arithmetic changed first. | Enough | Enough | **Next in line** |
-| 3 | The Country Stalin Built for Jews, 8,000 Kilometres From Moscow | It is still on the map, and 0.6% of its people are Jewish. | Enough | Thin | Strong, needs archive pictures |
+| 3 | The Jewish Homeland Stalin Put in the Far East | It is still on the map, and 0.6% of its people are Jewish. | Enough | Thin | Strong, needs archive pictures |
 | 4 | Napoleon Sold Land He Barely Controlled | The purchase everybody learns about was mostly not a purchase of land. | Enough | Plenty | Good |
 | 5 | The King Who Owned a Country and Never Went There | A colony that belonged to one man. | Enough | Enough, some not fit to show | Good, hard to watch |
 
@@ -23,7 +23,7 @@ Checked on 22 December 2026. "Enough" means that the main claims have named sour
 - **What the source says** ([Jewish Autonomous Oblast](https://en.wikipedia.org/wiki/Jewish_Autonomous_Oblast)): decree of 28 March 1928; 654 people arrived that spring and about half had left by October. Autonomous oblast from 7 May 1934. At its highest, in the late 1940s, 46,000 to 50,000 Jews lived there, about a quarter of the population. In the 2021 census it was 837 people, 0.6%.
 - **Why it fits:** a border and a name that outlived their reason. The map opens the film: Moscow to Birobidzhan on one camera move.
 - **Pictures:** `Birobidzhan` 30, `Jewish Autonomous Oblast` 12, `OZET` 4. Settlement posters and photographs must be found in YIVO, Blavatnik or Library of Congress collections, and their rights checked.
-- **Before scripting:** measure the distance in the title.
+- **Before scripting:** a second, academic source for why the place was chosen.
 
 ## 4. Napoleon and Louisiana
 
