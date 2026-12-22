@@ -1,0 +1,67 @@
+{
+  "channel_id": "48",
+  "topic_slug": "tsb-canada-airbus-a220-engine-shutdown-report",
+  "format": "shorts",
+  "hook": "In 2021, an Airbus A220-300 suffered dual-engine shutdown at Copenhagen Airport.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "In 2021, an Airbus A220-300 suffered dual-engine shutdown at Copenhagen Airport.",
+      "b_roll": [
+        "Architectural exterior of Copenhagen Airport terminal",
+        "Commercial aircraft on tarmac"
+      ],
+      "text_overlay": {
+        "text": "Dual-Engine Shutdown"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "On 11 July 2021, Air Baltic Corporation AS operated serial number 55052. Why did investigation report A21F0092 wait until 16 December 2026 for recommendations?",
+      "b_roll": [
+        "Flight trajectory data graphics",
+        "Digital avionics code interface",
+        "Official aviation safety report document cover"
+      ],
+      "text_overlay": {
+        "text": "Report A21F0092"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "But Airbus acquired the program from Bombardier in 2018 before the automated engine shutdown happened.",
+      "b_roll": [
+        "Corporate acquisition timeline movement"
+      ],
+      "text_overlay": {
+        "text": "Acquisition 2018"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "The Transportation Safety Board of Canada issued 1 recommendation and 2 safety concerns. Airbus updated flight crew manuals regarding thrust-control malfunction systems after acquiring the program in 2018.",
+      "b_roll": [
+        "Safety agency seal graphic",
+        "Engine software flowchart graphic",
+        "Aircraft flight crew manual pages"
+      ],
+      "text_overlay": {
+        "text": "Certification Gaps"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Investigation report A21F0092 exposed certification gaps in 2026.",
+      "b_roll": [
+        "Official aviation safety document stamp close-up"
+      ],
+      "text_overlay": {
+        "text": "TSB Report 2026"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.tsb.gc.ca/eng/rapports-reports/aviation/2021/a21f0092/a21f0092.html",
+    "https://www.tsb.gc.ca/eng/medias-media/communiques/aviation/2026/a21f0092-20261216.html"
+  ]
+}

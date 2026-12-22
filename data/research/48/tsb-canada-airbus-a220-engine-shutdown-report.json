@@ -1,0 +1,91 @@
+{
+  "topic_slug": "tsb-canada-airbus-a220-engine-shutdown-report",
+  "strongest_angle": "Examines the 16 December 2026 Transportation Safety Board of Canada safety report on the 2021 Airbus A220-300 dual-engine shutdown at Copenhagen, highlighting certification gaps and human-automation interaction risks.",
+  "key_facts": [
+    {
+      "fact": "On 11 July 2021, an Airbus A220-300 aircraft operated by Air Baltic Corporation AS experienced an unexpected automated dual-engine shutdown at Copenhagen Airport.",
+      "source_url": "https://www.tsb.gc.ca/eng/rapports-reports/aviation/2021/a21f0092/a21f0092.html",
+      "source_name": "Transportation Safety Board of Canada",
+      "confidence": "high"
+    },
+    {
+      "fact": "On 16 December 2026, the Transportation Safety Board of Canada issued one recommendation and two safety concerns regarding investigation report A21F0092.",
+      "source_url": "https://www.tsb.gc.ca/eng/medias-media/communiques/aviation/2026/a21f0092-20261216.html",
+      "source_name": "Transportation Safety Board of Canada",
+      "confidence": "high"
+    },
+    {
+      "fact": "The Transportation Safety Board of Canada found that certification standards at the time did not require identical software controlling each engine to be considered a contributor to common cause failure conditions.",
+      "source_url": "https://www.tsb.gc.ca/eng/medias-media/fiches-facts/a21f0092/a21f0092-20261216-02.html",
+      "source_name": "Transportation Safety Board of Canada",
+      "confidence": "high"
+    },
+    {
+      "fact": "In response to the incident, Airbus, which acquired the program from Bombardier in 2018, informed operators and updated flight crew manuals regarding the thrust-control malfunction system.",
+      "source_url": "https://www.flightglobal.com/ops-safety/2026/12/tsb-warns-certification-gaps-missed-a220-dual-engine-shutdown-flaw",
+      "source_name": "FlightGlobal",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Year of occurrence",
+      "value": 2021,
+      "unit": "year",
+      "source_url": "https://www.tsb.gc.ca/eng/rapports-reports/aviation/2021/a21f0092/a21f0092.html"
+    },
+    {
+      "label": "Year of TSB report release",
+      "value": 2026,
+      "unit": "year",
+      "source_url": "https://www.tsb.gc.ca/eng/medias-media/communiques/aviation/2026/a21f0092-20261216.html"
+    },
+    {
+      "label": "Aircraft serial number",
+      "value": 55052,
+      "unit": "serial number",
+      "source_url": "https://www.tsb.gc.ca/eng/rapports-reports/aviation/2021/a21f0092/a21f0092.html"
+    },
+    {
+      "label": "Year Airbus acquired program from Bombardier",
+      "value": 2018,
+      "unit": "year",
+      "source_url": "https://www.flightglobal.com/ops-safety/2026/12/tsb-warns-certification-gaps-missed-a220-dual-engine-shutdown-flaw"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Transportation Safety Board of Canada",
+      "kind": "organization"
+    },
+    {
+      "name": "Airbus",
+      "kind": "organization"
+    },
+    {
+      "name": "Air Baltic Corporation AS",
+      "kind": "organization"
+    },
+    {
+      "name": "Bombardier",
+      "kind": "organization"
+    },
+    {
+      "name": "Pratt & Whitney",
+      "kind": "organization"
+    },
+    {
+      "name": "Airbus A220-300",
+      "kind": "object"
+    },
+    {
+      "name": "Copenhagen Airport",
+      "kind": "place"
+    },
+    {
+      "name": "Gatineau",
+      "kind": "place"
+    }
+  ]
+}
