@@ -1,25 +1,21 @@
-// betrayed Short 2: Tom Holland isn't in Doomsday; his Spider-Man is, frozen in Doom's collection. Look: a hall of frozen
-// heroes the camera walks through. Only heroes with a released picture stand as pictures; the others are drawn stand-ins
-// marked by a symbol, never a borrowed or invented picture. Stills credited on screen.
+// betrayed Short 2: Spider-Man is in Doomsday, Tom Holland is not. Look: one comic page in ink-black space; Sony and
+// Marvel stills printed into its panels, Spider-Man's tinted green when he is frozen, a NOT CREDITED stamp, a roster
+// panel for the heroes no still shows. Stills via Bam Smack Pow, /Film and Looper; footage from Disney's own page.
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { makeChannel } from "../betrayed-marvel/engine.mjs";
 const HERE = dirname(fileURLToPath(import.meta.url));
-const MS = "MARVEL STUDIOS";
-const BND = "Spider-Man: Brand New Day still (Sony Pictures), as published by Bam Smack Pow";
 export default makeChannel({
   HERE,
-  look: "one long hall of frozen heroes: Spider-Man at the far end with Doom beside him, cases down both sides that the camera backs past as each name is said, a high view over all of them at the end; every added word on the floor or in the band under the picture",
+  look: "comic page: Spider-Man's still printed in and tinted green as he freezes, Doom's castle, a roster panel of the frozen heroes, Deadpool and Wolverine, a question burst, Doom in footage; one camera over the page, yellow caption boxes",
   MEDIA: {
-    // figures cut out of released stills (cut_figures.py, no outline added), cropped to the figure
-    spidey: { layer: "layers/spidey.webp", src: "images/bsp-collection-00.jpg", credit: "SONY PICTURES VIA BAM SMACK POW", rights: BND, subject: "Tom Holland's Spider-Man, masked, cut from the still" },
-    dpw: { layer: "layers/dpw.webp", src: "images/looper-eggs-01.jpg", credit: `${MS} VIA LOOPER`, rights: "Deadpool & Wolverine (2024) still, Marvel Studios, as published by Looper", subject: "Deadpool and Wolverine, cut from the 2024 still" },
-    doomFig: { layer: "layers/doomFig.webp", src: "images/disney-doomsday-10.jpg", credit: `${MS} VIA DISNEY`, rights: "Avengers: Doomsday still on Disney's own page", subject: "Doctor Doom pointing, cut from the still" },
-    // whole stills, used by the thumbnail
-    spideyStill: { src: "images/bsp-collection-00.jpg", credit: "SONY PICTURES VIA BAM SMACK POW", rights: BND, subject: "Tom Holland's Spider-Man (Spider-Man: Brand New Day still)" },
-    doomCastle: { src: "images/looper-small-06.jpg", credit: `${MS} VIA LOOPER`, rights: "Marvel Studios still as published by Looper", subject: "Doctor Doom with the Latverian witches behind him, in his castle" },
+    spidey: { src: "images/slashfilm-spidey-00.jpg", credit: "SONY PICTURES VIA /FILM", rights: "Spider-Man: Brand New Day still (Sony Pictures), as published by /Film", subject: "Tom Holland's Spider-Man, masked (Spider-Man: Brand New Day still)" },
+    doomCastle: { src: "images/looper-small-06.jpg", credit: "MARVEL STUDIOS VIA LOOPER", rights: "Marvel Studios still as published by Looper", subject: "Doctor Doom with the Latverian witches behind him, in his castle" },
+    dpw: { src: "images/looper-eggs-01.jpg", credit: "MARVEL STUDIOS VIA LOOPER", rights: "Deadpool & Wolverine (2024) still, Marvel Studios, as published by Looper", subject: "Deadpool and Wolverine (Deadpool & Wolverine, 2024)" },
+    tracker: { src: "images/slashfilm-spidey-02.jpg", credit: "SONY PICTURES VIA /FILM", rights: "Spider-Man: Brand New Day still (Sony Pictures), as published by /Film", subject: "The Spidey tracker screen in Spider-Man: Brand New Day" },
+    doomC: { clip: true, src: "video/disney-doomsday-0.mp4", ss: 75.6, t: 2.0, vf: "crop=iw:ih*0.74", credit: "MARVEL STUDIOS FOOTAGE VIA DISNEY", rights: "Avengers: Doomsday footage in Disney's featurette on its own film page; muted", subject: "Doctor Doom, arms out, on a battlefield" },
   },
-  SCENE_PICS: [["spidey"], ["spidey", "doomFig"], ["spidey"], [], ["dpw"], ["spidey", "doomFig"], ["spidey", "doomFig", "dpw"]],
+  SCENE_PICS: [["spidey"], ["doomCastle"], ["spidey"], [], ["dpw"], ["tracker"], ["doomC"]],
   BEATS: [
     { th: ["^tom", 0.05], sp: ["^spider", 2.4] },
     { ca: ["^castle", 0.6], co: ["^collected", 2.6] },
@@ -30,13 +26,10 @@ export default makeChannel({
     { sm: ["^spider", 0.3], mw: ["^mind", 2.3], tr: ["^trophies", 2.9] },
   ],
   CUES: [
-    { kind: "lowhit", i: 0, key: "sp", off: -0.05, label: "the case", visual: "camera pulls back to the whole frozen figure in its case", level: 0.45 },
-    { kind: "ink", i: 2, key: "gm", dur: 0.7, label: "green magic", visual: "the green closes over the figure" },
-    { kind: "shutter", i: 2, key: "cr", label: "not credited", visual: "NOT CREDITED on the floor in front of the case" },
-    { kind: "paper", i: 3, key: "wa", label: "Wanda's case", visual: "camera arrives at the tiara figure", level: 0.3 },
-    { kind: "paper", i: 3, key: "cm", label: "Captain Marvel's case", visual: "camera arrives at the star figure", level: 0.3 },
-    { kind: "paper", i: 3, key: "ds", label: "Strange's case", visual: "camera arrives at the amulet figure", level: 0.3 },
-    { kind: "paper", i: 3, key: "wo", label: "Wong's case", visual: "camera arrives at the mandala figure", level: 0.3 },
-    { kind: "lowhit", i: 6, key: "tr", off: -0.05, label: "the whole hall", visual: "high view over every case", level: 0.5 },
+    { kind: "paper", i: 1, key: "ca", label: "the castle prints in", visual: "castle panel prints in", level: 0.4 },
+    { kind: "lowhit", i: 2, key: "cr", off: -0.04, label: "NOT CREDITED stamp", visual: "stamp on Spider-Man panel", level: 0.5 },
+    { kind: "shutter", i: 3, key: "wa", label: "roster", visual: "names appear on the roster panel" },
+    { kind: "paper", i: 4, key: "dp", label: "Deadpool and Wolverine", visual: "their panel prints in", level: 0.4 },
+    { kind: "lowhit", i: 5, key: "cl", off: -0.05, label: "question burst", visual: "a question burst pops", level: 0.45 },
   ],
 });

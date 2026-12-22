@@ -140,7 +140,7 @@ export function makeChannel(spec) {
 
       const nrpDir = join(vox, "src/nrp"); mkdirSync(nrpDir, { recursive: true });
       cpSync(join(HERE, "remotion/Short.tsx"), join(nrpDir, "Short.tsx"));
-      for (const n of ["kit.tsx", "stage.tsx", "world.ts"]) cpSync(join(LIB, "remotion", n), join(nrpDir, n));
+      for (const n of ["kit.tsx", "comic.tsx", "stage.tsx", "world.ts"]) cpSync(join(LIB, "remotion", n), join(nrpDir, n));
       // a Short on the three-dimensional stage keeps its places and camera route in places.ts, and its words are measured
       const staged = existsSync(join(HERE, "remotion/places.ts"));
       if (staged) cpSync(join(HERE, "remotion/places.ts"), join(nrpDir, "places.ts"));

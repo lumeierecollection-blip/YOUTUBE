@@ -1,5 +1,6 @@
-// betrayed Short 4: Doctor Doom's voice came from a man at Downey's hotel. Look: one long recording standing on the floor
-// as a wall of sound bars, with the places of the story along it. The man is a drawn figure and the band says so.
+// betrayed Short 4: Doom's accent came from a hotel worker. Look: one comic page in ink-black space; interview footage
+// and Marvel stills printed into its panels, and Downey's own words (Empire via ComicBookMovie.com, Kimmel via Martin Cid
+// Magazine) set in speech balloons with their source. A RE-RECORDED stamp and a BRAGGING RIGHTS burst close it.
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { makeChannel } from "../betrayed-marvel/engine.mjs";
@@ -7,7 +8,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const VARPG = "https://press.disney.co.uk/news/marvel-studios-hall-h-comic-con-panel-features-exclusive-footage-surprise-appearances-and-major-news";
 export default makeChannel({
   HERE,
-  look: "one long recording standing on the floor as a wall of sound bars, the places of the story along it; on the re-record the camera climbs back and the wall turns gold from the far end; added words lie on the floor",
+  look: "comic page: Downey on Good Morning America in footage, Doom's mask in green, the Hall H reveal with Downey's Kimmel words in a speech balloon, Doom in the field with his Empire words in a balloon, the featurette footage for the voice note, the poster panel stamped RE-RECORDED, a BRAGGING RIGHTS burst; one camera over the page, yellow caption boxes",
   MEDIA: {
     gmaC: { clip: true, src: "video/abc13-rdj-0.mp4", ss: 80.0, t: 4.0, vf: "crop=iw:ih*0.76:0:0", credit: "ABC NEWS (GOOD MORNING AMERICA) VIA ABC13", rights: "ABC News interview footage embedded on ABC13's page; muted", subject: "Robert Downey Jr. interviewed on Good Morning America, December 2026" },
     doomGreen: { src: "images/cbm-accent-00.jpg", credit: "MARVEL STUDIOS VIA COMICBOOKMOVIE", rights: "Marvel Studios image as published by ComicBookMovie.com", subject: "Doctor Doom's mask in green light" },
@@ -16,7 +17,7 @@ export default makeChannel({
     seatC: { clip: true, src: "video/disney-doomsday-0.mp4", ss: 5.4, t: 2.6, vf: "crop=iw:ih*0.74", credit: "MARVEL STUDIOS / DISNEY FEATURETTE", rights: "Disney's Avengers: Doomsday featurette on its own film page; muted", subject: "Robert Downey Jr. in Disney's Avengers: Doomsday featurette" },
     doomPoster: { src: "images/disney-doomsday-03.jpg", credit: "MARVEL STUDIOS VIA DISNEY", rights: "Avengers: Doomsday poster image from Disney's film page", subject: "Poster image of Doctor Doom's face" },
   },
-  SCENE_PICS: [["gmaC"], ["doomPoster"], ["rdjDoom"], ["doomField"], ["seatC"], [], ["doomPoster"]],
+  SCENE_PICS: [["gmaC"], ["rdjDoom"], ["doomField"], ["seatC"], ["doomGreen"], ["doomPoster"], ["doomPoster"]],
   BEATS: [
     { vo: ["^voice", 1.8], ho: ["^hotel", 2.6] },
     { la: ["^latvia", 0.6], co: ["^copped", 2.6] },
@@ -27,11 +28,10 @@ export default makeChannel({
     { no: ["^no$", 0.7], br: ["^bragging", 3.2] },
   ],
   CUES: [
-    { kind: "shutter", i: 1, key: "la", label: "Latvia", visual: "FROM LATVIA lies down in front of the desk", level: 0.45 },
-    { kind: "paper", i: 2, key: "em", label: "picture prints", visual: "the Hall H picture prints in", level: 0.45 },
-    { kind: "shutter", i: 3, key: "vn", label: "voice note", visual: "the voice note starts to fill", level: 0.4 },
-    { kind: "ink", i: 4, key: "wk", dur: 0.5, label: "the worker", visual: "a figure drops onto the middle of the shoot bar", level: 0.45 },
-    { kind: "impact", i: 5, key: "re", label: "re-record", visual: "the whole wall of sound turns gold", level: 0.45 },
-    { kind: "lowhit", i: 6, key: "br", off: -0.05, label: "BRAGGING RIGHTS", visual: "the last words land", level: 0.5 },
+    { kind: "paper", i: 1, key: "co", label: "the balloon", visual: "Kimmel words appear in a balloon", level: 0.35 },
+    { kind: "paper", i: 2, key: "em", label: "the balloon", visual: "Empire words appear in a balloon", level: 0.35 },
+    { kind: "shutter", i: 3, key: "vn", label: "voice note", visual: "featurette footage panel" },
+    { kind: "lowhit", i: 5, key: "re", off: -0.04, label: "RE-RECORDED stamp", visual: "stamp on the poster panel", level: 0.5 },
+    { kind: "impact", i: 6, key: "br", label: "bragging rights", visual: "burst pops", level: 0.45 },
   ],
 });
