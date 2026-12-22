@@ -39,7 +39,7 @@ window.seek = async (t) => {
   paint('new-line', 'line-opacity', t < 26 ? ramp(t, 3, 5) : t > 31 ? 1 : 0);
   const line = MS.sliceRoute([LWOW, WROCLAW], ramp(t, 15, 19.5)).line;
   map.getSource('route').setData({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: line.length > 1 ? line : [LWOW, LWOW] } });
-  paint('route', 'line-opacity', t > 14 && t < 25 ? 1 : 0);
+  paint('route', 'line-opacity', t > 14 && t < 22 ? 1 : 0);
   await new Promise((r) => { const s = setTimeout(() => r(), 25000); map.once('idle', () => { clearTimeout(s); r(); }); map.triggerRepaint(); });
   over.textContent = '';
   if (t < 26) { label('town', 'Lwów', LWOW); label('town', t < 14 ? 'Warsaw' : '', WARSAW); label('town', t < 8 ? 'Breslau' : 'Wrocław', WROCLAW); }
@@ -58,15 +58,18 @@ window.seek = async (t) => {
     container: 'map', interactive: false, fadeDuration: 0, attributionControl: false, maxPitch: 75, canvasContextAttributes: { preserveDrawingBuffer: true }, ...MS.cameraAt(shots, 0),
     style: {
       version: 8,
+      // Without this, a paint change fades over 300 ms while the terrain texture keeps its first frame, so every still showed the previous scene's borders.
+      transition: { duration: 0, delay: 0 },
       sources: {
         sat: { type: 'raster', tiles: ['https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg'], tileSize: 256, maxzoom: 14 },
-        dem, shade: dem, old: src(B.old), new: src(B.new), lost: src(B.lost), gained: src(B.gained),
+        dem, shade: dem, old: src(B.old), new: src(B.new), ocean: src(B.ocean), lost: src(B.lost), gained: src(B.gained),
         route: src({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: [LWOW, LWOW] } }),
       },
       terrain: { source: 'dem', exaggeration: 1.6 },
       sky: { 'sky-color': '#7fa6c4', 'horizon-color': '#d6e2ea', 'fog-color': '#c9d6de', 'sky-horizon-blend': 0.6, 'horizon-fog-blend': 0.6, 'fog-ground-blend': 0.75 },
       layers: [
-        { id: 'sat', type: 'raster', source: 'sat', paint: { 'raster-fade-duration': 0, 'raster-brightness-min': 0.06, 'raster-contrast': 0.08, 'raster-saturation': 0.12 } },
+        { id: 'sat', type: 'raster', source: 'sat', paint: { 'raster-fade-duration': 0, 'raster-brightness-min': 0.14, 'raster-contrast': 0.14, 'raster-saturation': 0.18 } },
+        { id: 'ocean', type: 'fill', source: 'ocean', maxzoom: 9, paint: { 'fill-color': '#2f6f97', 'fill-opacity': 0.9 } },
         { id: 'shade', type: 'hillshade', source: 'shade', paint: { 'hillshade-exaggeration': 0.35 } },
         { id: 'lost-fill', type: 'fill', source: 'lost', paint: { 'fill-color': LOST, 'fill-opacity': 0 } },
         { id: 'gained-fill', type: 'fill', source: 'gained', paint: { 'fill-color': GAINED, 'fill-opacity': 0 } },

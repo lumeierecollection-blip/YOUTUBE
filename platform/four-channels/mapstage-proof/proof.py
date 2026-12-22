@@ -15,8 +15,8 @@ import time
 from PIL import Image
 from playwright.sync_api import sync_playwright
 from pyproj import Geod
-from shapely.geometry import mapping, shape
-from shapely.ops import unary_union
+from shapely.geometry import LineString, box, mapping, shape
+from shapely.ops import polygonize, unary_union
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -30,27 +30,34 @@ def pick(rows, test):
     return unary_union([shape(f["geometry"]).buffer(0) for f in rows if test(f["properties"])])
 
 
-w38 = load("world_1938.geojson")
-names = sorted({str(f["properties"].get("NAME")) for f in w38})
-old = pick(w38, lambda p: str(p.get("NAME")) == "Poland")
-germany38 = pick(w38, lambda p: "German" in str(p.get("NAME")))
-danzig = pick(w38, lambda p: "Danzig" in str(p.get("NAME")))
-new = pick(load("ne_countries.geojson"), lambda p: p["ADMIN"] == "Poland")
+ohm = {e["id"]: e for e in json.load(open(f"{SRC}/ohm.json", encoding="utf8"))["elements"]}
+
+
+def relation(i):
+    lines = [LineString([(q["lon"], q["lat"]) for q in m["geometry"]]) for m in ohm[i]["members"] if m["role"] == "outer" and m.get("geometry")]
+    return unary_union(list(polygonize(unary_union(lines))))
+
+
+ocean = unary_union([shape(f["geometry"]).buffer(0).intersection(box(5, 45, 35, 62)) for f in load("ne_ocean.geojson")])
+countries = load("ne_countries.geojson")
+old, new = relation(2692205).difference(ocean), relation(2692206).difference(ocean)  # the relations include territorial water
+today = pick(countries, lambda p: p["ADMIN"] == "Poland")
 lost, gained = old.difference(new), new.difference(old)
-# Slivers come from two data sets that do not share a coastline or a border line. They are dropped and counted.
+# Slivers come from two border drawings that do not share every line. They are dropped and counted.
 big = lambda g, least: unary_union([x for x in getattr(g, "geoms", [g]) if km2(x) >= least])
-lost_big, gained_big = big(lost, 3000), big(gained, 3000)
+lost_big, gained_big = big(lost, 300), big(gained, 300)
 report = {
     "poland_1938_km2": km2(old), "poland_1938_published_km2": 386418,
-    "poland_now_km2": km2(new), "poland_now_published_km2": 312679,
+    "poland_1945_km2": km2(new), "poland_today_natural_earth_km2": km2(today), "poland_today_published_km2": 312679,
     "lost_km2": km2(lost_big), "lost_published_km2": 179000,
     "gained_km2": km2(gained_big), "gained_includes": "Germany's former territory and the Free City of Danzig",
     "slivers_dropped_km2": km2(lost) - km2(lost_big) + km2(gained) - km2(gained_big),
-    "found": {"germany": not germany38.is_empty, "danzig": not danzig.is_empty}, "names_1938_like_poland": [n for n in names if "ol" in n and len(n) < 20][:20],
-    "note": "1938 borders: aourednik/historical-basemaps (GPL-3.0, generalised). Current border: Natural Earth 10m (public domain); it includes the small Polish-Soviet exchange of 1951.",
+    "lwow_to_wroclaw_km": round(geod.inv(24.0297, 49.8397, 17.0385, 51.1079)[2] / 1000),
+    "centre_moved_km": round(geod.inv(old.centroid.x, old.centroid.y, new.centroid.x, new.centroid.y)[2] / 1000),
+    "note": "Borders: OpenHistoricalMap relations 2692205 (1924-06-22 to 1938-11-01) and 2692206 (from 1945-08), CC0. Their own tags say the lines still need a source, so the areas are checked against published figures here.",
 }
 feat = lambda g, **p: {"type": "Feature", "properties": p, "geometry": mapping(g)}
-json.dump({"old": feat(old.simplify(0.005)), "new": feat(new.simplify(0.002)), "lost": feat(lost_big.simplify(0.003)), "gained": feat(gained_big.simplify(0.003))}, open(f"{SRC}/borders.json", "w"))
+json.dump({"old": feat(old.simplify(0.002)), "new": feat(new.simplify(0.002)), "lost": feat(lost_big.simplify(0.003)), "gained": feat(gained_big.simplify(0.003)), "ocean": feat(ocean)}, open(f"{SRC}/borders.json", "w"))
 for n in ("page.html", "scenes.js"):
     shutil.copy(f"{HERE}/{n}", f"{SRC}/{n}")
 

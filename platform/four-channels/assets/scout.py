@@ -24,7 +24,10 @@ strip = lambda s: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s or "")).strip()
 def get(u, tries=6):
     for n in range(tries):
         try:
-            return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read()
+            b = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read()
+            if b[:9] == b'{"error":':  # Commons answers "search is too busy" with status 200
+                raise RuntimeError(b[:120])
+            return b
         except urllib.error.HTTPError as e:
             if e.code not in (429, 500, 502, 503):
                 print("  HTTP", e.code, u[:90], flush=True)
@@ -120,8 +123,11 @@ for ch, spec in Q.items():
         continue
     o = f"{OUT}/{ch}"
     os.makedirs(o, exist_ok=True)
-    found = {}
+    old = json.load(open(o + "/commons.json", encoding="utf8")) if os.path.exists(o + "/commons.json") else {"queries": {}, "results": {}}
+    found = {k: v for k, v in old["results"].items() if v and old["queries"].get(k) == spec["commons"].get(k)}
     for k, q in spec["commons"].items():
+        if k in found:
+            continue
         found[k] = commons(q)
         print(ch, k, len(found[k]), flush=True)
         time.sleep(1.5)
@@ -130,7 +136,7 @@ for ch, spec in Q.items():
         g = [x for x in found.items() if x[1]]
         for n in range(0, len(g), 9):
             sheet(g[n:n + 9], f"{o}/commons-{n // 9 + 1}.jpg")
-    if spec["youtube"]:
+    if spec["youtube"] and not os.path.exists(o + "/youtube.json"):
         json.dump({q: youtube(q) for q in spec["youtube"]}, open(o + "/youtube.json", "w", encoding="utf8"), indent=1, ensure_ascii=False)
-    if spec["pages"]:
+    if spec["pages"] and not os.path.exists(o + "/pages.json"):
         json.dump(pages(spec["pages"], o + "/pages"), open(o + "/pages.json", "w", encoding="utf8"), indent=1, ensure_ascii=False)
