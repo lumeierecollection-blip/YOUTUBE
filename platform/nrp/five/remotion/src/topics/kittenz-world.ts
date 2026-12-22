@@ -106,7 +106,7 @@ export function shots(b: Beats): Shot[] {
     {name: 'vote', at: b.poll + 0.2, travel: 0.5, a: at(sign, -470, 1990, -176, 20, 0, -120), b: {yaw: -173}},
     // 8. The price: over the block, after the one who goes, then back until both amounts are in view.
     {name: 'price', at: b.about + 0.6, travel: 0.75, a: at(sign, -400, 2300, -187, 31, 60, -480), b: {yaw: -190}},
-    {name: 'price', at: b.left + 0.1, travel: 0.6, a: at(sign, -40, 1700, -199, 33, -130, -820), b: {yaw: -203}},
+    {name: 'price', at: b.left + 0.1, travel: 0.6, a: at(sign, -445, 2130, -200, 30, -60, -420), b: {yaw: -204, d: 2100}},
     {name: 'price', at: b.twentyfive + 0.7, travel: 0.8, a: at(sign, -390, 2560, -181, 33, 0, -600), b: {yaw: -177, d: 2640}},
     // 9. The first place again, from the front: the camera has gone once round the story. From the crowd up to her sentence.
     {name: 'home', at: b.december + 0.55, travel: 1.25, a: at(pages, -510, 1560, -344, 7, 0, 60), b: {yaw: -347}},
@@ -128,4 +128,34 @@ export const BOX = {
   backPhoto: {x: 0, top: -1100, w: 900, h: 600, z: 0} as Box,
   now: {x: 0, top: -1290, w: 780, h: 520, z: -470} as Box,
   headline: {x: 0, top: -735, w: 960, h: 480, z: -440} as Box,
+};
+
+/**
+ * The part of the picture a standing board covers (its bounding box, not limited to the window), or null when all of it is
+ * beside or behind the camera. The board is cut where it passes the camera first: without that, a browser reports a
+ * meaningless box for a board that stands next to the camera, and the overlap check then sees photographs that are not there.
+ */
+export function outline(c: Cam, p: Place, b: Box, ry = 0) {
+  const r = (ry * Math.PI) / 180, near = 20;
+  const q = [[-1, 0], [1, 0], [1, 1], [-1, 1]].map(([i, j]) => {
+    const v = local(p, b.x + ((i * b.w) / 2) * Math.cos(r), b.top + j * b.h, b.z - ((i * b.w) / 2) * Math.sin(r));
+    return {...v, depth: project(c, v.x, v.y, v.z).depth};
+  });
+  const kept: {x: number; y: number}[] = [];
+  q.forEach((u, i) => {
+    const v = q[(i + 1) % 4];
+    if (u.depth >= near) kept.push(project(c, u.x, u.y, u.z));
+    if (u.depth >= near !== v.depth >= near) {
+      const k = (near - u.depth) / (v.depth - u.depth);
+      kept.push(project(c, lerp(u.x, v.x, k), lerp(u.y, v.y, k), lerp(u.z, v.z, k)));
+    }
+  });
+  if (!kept.length) return null;
+  const x = kept.map((v) => v.x), y = kept.map((v) => v.y);
+  return {l: Math.min(...x), r: Math.max(...x), t: Math.min(...y), b: Math.max(...y)};
+}
+/** Is any of it in the picture? The margin allows for borders and the slight tilt of the prints. */
+export const inView = (c: Cam, p: Place, b: Box, ry = 0, margin = 60) => {
+  const o = outline(c, p, b, ry);
+  return !!o && o.r > -margin && o.l < WIN.w + margin && o.b > -margin && o.t < WIN.h + margin;
 };

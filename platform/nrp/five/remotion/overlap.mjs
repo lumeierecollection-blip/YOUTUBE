@@ -28,5 +28,7 @@ fs.writeFileSync(out, JSON.stringify({
   composition: id, every_nth_frame: Number(nth), frames_expected: Math.ceil(composition.durationInFrames / Number(nth)), frames_checked: rows.length,
   frames_with_words_on_a_photo: bad.length, frames_with_cut_words: cut.length, problems: bad,
   cut: cut.map((r) => ({frame: r.frame, t: r.t, shot: r.shot, cut: r.cut})), seen: [...new Set(rows.flatMap((r) => r.words))],
+  // how many checked frames each photograph was measured on: zero for one that is in the film would mean the check is blind to it
+  photo_frames: Object.fromEntries([...new Set(rows.flatMap((r) => r.photos))].map((k) => [k, rows.filter((r) => r.photos.includes(k)).length])),
 }, null, 1));
 console.log(`overlap: ${rows.length} frames, ${bad.length} with words on a photo, ${cut.length} with cut words`);

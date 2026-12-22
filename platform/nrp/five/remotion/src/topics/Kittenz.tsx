@@ -9,7 +9,7 @@ import {AbsoluteFill, Audio, Easing, Img, staticFile, useCurrentFrame} from 'rem
 import '@fontsource/playfair-display/900.css';
 import '@fontsource/archivo-narrow/700.css';
 import {cue, mix, Props, ramp, src, useT, Word} from '../lib';
-import {BOX, Box, Cam, camAt, local, P, Place, PLACES, project, Shot, shots, WIN} from './kittenz-world';
+import {BOX, Box, Cam, camAt, inView, local, P, Place, PLACES, project, Shot, shots, WIN} from './kittenz-world';
 
 const PAPER = '#F1ECE1', PRINT = '#FBF9F4', INK = 'rgb(14,15,18)', SOFT = 'rgba(14,15,18,.62)', RED = '#B3261E', GREY = '#8C8577', MARK = '#E2C46A';
 const PF = 'Playfair Display', AN = 'Archivo Narrow';
@@ -176,6 +176,8 @@ function walk(t: number, t0: number, t1: number, a: [number, number], b: [number
   return {x: mix(a[0], b[0], k), z: mix(a[1], b[1], k), hop: k > 0 && k < 1 ? Math.abs(Math.sin(k * Math.max(2, dist / 60) * Math.PI)) * 9 : 0, k};
 }
 
+/** The follower who leaves: at the open end of the sixth row, so nobody stands in the way. */
+const LONE = 71;
 function figures(t: number, b: B, S: Shot[]): Fig[] {
   const out: Fig[] = [];
   const home = first(S, 'home'), g = PLACES.gap;
@@ -203,19 +205,19 @@ function figures(t: number, b: B, S: Shot[]): Fig[] {
       if (!cub && w.k > 0.5) c = RED;
     }
     if (t > b.about - 0.15) {
-      const lone = i === 60, to: [number, number] = [mix(560, 40, (i % 12) / 11) + (rnd(i) - 0.5) * 8, -430 - Math.floor(i / 12) * 62];
+      const lone = i === LONE, to: [number, number] = [mix(560, 40, (i % 12) / 11) + (rnd(i) - 0.5) * 8, -430 - Math.floor(i / 12) * 62];
       const from: [number, number] = [pos.x, pos.z];
       const w = walk(t, b.about - 0.15, b.about + 0.95, from, i >= 100 ? to : to, i);
       pos = i >= 100 ? {x: to[0], z: to[1], hop: 0} : w; s = i >= 100 ? ramp(t, b.about + 0.4, b.about + 0.8) : 1;
       e = 1 - ramp(t, b.about - 0.15, b.about + 0.3); if (e <= 0) ears = 0;
       c = INK;
       if (lone) {
-        const o = walk(t, b.left - 0.35, b.left + 2.6, [pos.x, pos.z], [-430, -1010], 3);
-        const far = walk(t, b.left + 2.6, home.at, [o.x, o.z], [-620, -1250], 3);
+        const o = walk(t, b.left - 0.3, b.left + 1.3, [pos.x, pos.z], [-430, -960], 3);
+        const far = walk(t, b.left + 1.3, home.at, [o.x, o.z], [-620, -1250], 3);
         pos = far.k > 0 ? far : o; c = RED;
         if (t > home.at) s = 0;
       } else if (t > home.at - home.travel - 0.1) {
-        const j = i > 60 ? i - 1 : i, r = Math.floor(j / 22), h = local(PLACES.pages, ((j % 22) - 10.5) * 50 + (rnd(i) - 0.5) * 12, 0, 190 + r * 62);
+        const j = i > LONE ? i - 1 : i, r = Math.floor(j / 22), h = local(PLACES.pages, ((j % 22) - 10.5) * 50 + (rnd(i) - 0.5) * 12, 0, 190 + r * 62);
         pos = walk(t, home.at - home.travel - 0.1, home.at + 0.25, [pos.x, pos.z], [h.x, h.z], i);
       }
     }
@@ -367,7 +369,9 @@ export const Kittenz: React.FC<Props & {check?: boolean}> = (p) => {
   const leave = 1 - ramp(t, home.at - home.travel, home.at - 0.75 * home.travel, Easing.linear); // the last long flight passes behind everything
   const later = t > b.because; // the first place changes while the camera is far away from it
   const spin = 180 * (ramp(t, b.mocked - 0.3, b.mocked + 0.25, io) + ramp(t, b.poll - 0.15, b.poll + 0.4, io));
-  const seen = (p: Place, x: Box, ry = 0) => faces(c, p, x, ry), on = (p: Place, x: Box, ry = 0) => (faces(c, p, x, ry, 0.24) ? 1 : 0); // no words on a board seen edge-on
+  const seen = (p: Place, x: Box, ry = 0) => faces(c, p, x, ry) && inView(c, p, x, ry);
+  const on = (p: Place, x: Box, ry = 0) => (faces(c, p, x, ry, 0.24) && inView(c, p, x, ry) ? 1 : 0); // no words on a board seen edge-on
+  const said = 1 - ramp(t, b.who - 0.35, b.who + 0.1, Easing.linear); // her words go before the camera drops behind the crowd
   const run = ramp(t, b.pct, b.pct + 1.5, Easing.inOut(Easing.sin));
   const near = (...n: string[]) => S.some((q, i) => n.includes(q.name) && t >= q.at - q.travel && t < (S[i + 1]?.at ?? 1e9));
   const horizon = WIN.h / 2 - P * Math.tan((c.pitch * Math.PI) / 180), hz = clamp(horizon / WIN.h) * 100;
@@ -421,7 +425,7 @@ export const Kittenz: React.FC<Props & {check?: boolean}> = (p) => {
                 </Face>
               ) : null}
               <Floor id="stayed" behind x={170} z={-1180} size={84} on={leave * ramp(t, b.twentyfive - 0.1, b.twentyfive + 0.4)}>25.7 million stayed</Floor>
-              <Floor id="left" behind x={-330} z={-640} size={92} color={RED} on={leave * ramp(t, b.left - 0.2, b.left + 0.3)}>237,758 left</Floor>
+              <Floor id="left" behind x={-330} z={-560} size={92} color={RED} on={leave * ramp(t, b.left - 0.2, b.left + 0.3)}>237,758 left</Floor>
             </At>
             <At p={name}>
               <Posts b={BOX.austin} />
@@ -431,9 +435,9 @@ export const Kittenz: React.FC<Props & {check?: boolean}> = (p) => {
             <At p={gap}>
               <Posts b={BOX.backPhoto} />
               <Photo p={p} k="warm" b={BOX.backPhoto} rot={-0.5} seen={seen(gap, BOX.backPhoto)} />
-              <Floor id="said1" x={-60} z={215} size={118} on={ramp(t, b.idont - 0.1, b.idont + 0.25)}>“I don’t though</Floor>
-              <Floor id="said2" x={0} z={610} size={165} on={ramp(t, b.because, b.because + 0.4)}>because I don’t</Floor>
-              <Floor id="said3" x={0} z={1050} size={186} on={ramp(t, b.even - 0.1, b.even + 0.35)}>even know y’all.”</Floor>
+              <Floor id="said1" x={-60} z={215} size={118} on={said * ramp(t, b.idont - 0.1, b.idont + 0.25)}>“I don’t though</Floor>
+              <Floor id="said2" x={0} z={610} size={165} on={said * ramp(t, b.because, b.because + 0.4)}>because I don’t</Floor>
+              <Floor id="said3" x={0} z={1050} size={186} on={said * ramp(t, b.even - 0.1, b.even + 0.35)}>even know y’all.”</Floor>
             </At>
           </div>
         </div>
