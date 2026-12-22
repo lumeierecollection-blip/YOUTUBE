@@ -1,5 +1,5 @@
 {
- "collected_at": "2026-12-22T10:04:19+00:00",
+ "collected_at": "2026-12-22T10:21:50+00:00",
  "method": "For every reference channel: resolve it, read its latest uploads, and compare each long-form video with the channel's own normal performance at that time. \"Normal\" is the median views of the 10 long-form uploads before it and the 10 after it, so an old video is compared with old videos and a new one with new ones. ratio = views / that median.",
  "channels": [
   {
@@ -20,7 +20,7 @@
    "long_form": 257,
    "shorts": 25,
    "oldest_read": "2026-06-13",
-   "median_views_last_30_long": 626534,
+   "median_views_last_30_long": 626565,
    "median_seconds_long": 1385,
    "median_seconds_top": 2352
   },
@@ -42,7 +42,7 @@
    "long_form": 44,
    "shorts": 75,
    "oldest_read": "2026-06-09",
-   "median_views_last_30_long": 290173,
+   "median_views_last_30_long": 290174,
    "median_seconds_long": 1049,
    "median_seconds_top": 1093
   },
@@ -64,7 +64,7 @@
    "long_form": 272,
    "shorts": 26,
    "oldest_read": "2025-12-20",
-   "median_views_last_30_long": 219007,
+   "median_views_last_30_long": 219008,
    "median_seconds_long": 2196,
    "median_seconds_top": 3272
   },

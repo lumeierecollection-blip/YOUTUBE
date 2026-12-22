@@ -1,5 +1,5 @@
 {
- "collected_at": "2026-12-22T10:04:19+00:00",
+ "collected_at": "2026-12-22T10:21:50+00:00",
  "method": "For every reference channel: resolve it, read its latest uploads, and compare each long-form video with the channel's own normal performance at that time. \"Normal\" is the median views of the 10 long-form uploads before it and the 10 after it, so an old video is compared with old videos and a new one with new ones. ratio = views / that median.",
  "channels": [
   {
@@ -20,7 +20,7 @@
    "long_form": 167,
    "shorts": 0,
    "oldest_read": "2023-01-20",
-   "median_views_last_30_long": 114006,
+   "median_views_last_30_long": 114007,
    "median_seconds_long": 1028,
    "median_seconds_top": 1316
   },
@@ -64,7 +64,7 @@
    "long_form": 180,
    "shorts": 119,
    "oldest_read": "2021-01-06",
-   "median_views_last_30_long": 300892,
+   "median_views_last_30_long": 300902,
    "median_seconds_long": 519,
    "median_seconds_top": 547
   },
@@ -75,7 +75,7 @@
     "title": "Matthew Berman",
     "handle": "@matthew_berman",
     "country": "US",
-    "subscribers": 655000,
+    "subscribers": 656000,
     "videos": 1288,
     "views": 103579078,
     "about": "My mission is simple: to make the benefits of AI and emerging technology accessible to everyone, everywhere. I believe we are witnessing the most important technological shift of our lifetimes, and I am passionate about helping you understand what it all means.\n\nMy team and I are not just serving the people building at the frontier; we stay close to the researchers and engineers to translate their",

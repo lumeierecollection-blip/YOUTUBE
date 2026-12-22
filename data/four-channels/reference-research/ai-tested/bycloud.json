@@ -22,6 +22,7 @@
    "comments": 1462,
    "live": false,
    "description": "This is basically deepfake movements/motions with just 1 image, and it is so damn good at doing so. Side note, I put Fortnite dances ironically, I am just that shameless.\n\n1:45 should say \"my result\" instead of \"official demo\", for those who are confused lol\n\nTrump Doing Chika Dance\nhttps://youtu.be/fy3mPJIaPdw\n\nLiquid Warping GAN/iPERCore\n[Project Page] https://www.impersonator.org/work/impersonator-plus-plus.html\n[Paper] https://arxiv.org/pdf/2011.09055.pdf\n[GitHub] https://github.com/iPERDanc",
+   "chapters": [],
    "tags": [
     "ai",
     "deepfake",
@@ -55,6 +56,7 @@
    "comments": 1380,
    "live": false,
    "description": "Pixel2Style2Pixel is a StyleGAN Encoder for Image-to-Image Translation. This method proposed by this AI research paper is able to encode images of faces directly to the latent domain of the StyleGAN2 pretrained model, and the ways to apply this function are really fascinating. Can't believe the thumbnail has become the Mr. Incredible Becomes Uncanny meme lol.\n\npSp Project Page:\nhttps://eladrich.github.io/pixel2style2pixel/\n\nEncoding in Style: a StyleGAN Encoder for Image-to-Image Translation\n[Ar",
+   "chapters": [],
    "tags": [
     "pixel2style2pixel",
     "pixel2pixel",
@@ -88,6 +90,20 @@
    "comments": 882,
    "live": false,
    "description": "🕹 Get a browser that’s literally better at everything: https://operagx.gg/bycloud2 Sponsored by Opera GX!\n\n\n\nWhen AI Influencers & Img2Img Video Generation meets each other... Literally everyone can run an model influencer account or even business in the near future.\n\n\nNational Geographic: How can you tell if a photo is AI generated?\n[Article] https://www.nationalgeographic.com/science/article/how-can-you-tell-if-a-photo-is-ai-generated-here-are-some-tips\n\nTemporalKit\n[GitHub] https://github.com",
+   "chapters": [
+    [
+     "0:00",
+     "Intro"
+    ],
+    [
+     "0:49",
+     "Ad"
+    ],
+    [
+     "2:15",
+     "img2img t2v"
+    ]
+   ],
    "tags": [
     "img2img",
     "multi-frame rendering",
@@ -121,6 +137,44 @@
    "comments": 1193,
    "live": false,
    "description": "To try everything Brilliant has to offer—free—for a full 30 days, visit https://brilliant.org/bycloud . The first 200 of you will get 20% off Brilliant’s annual premium subscription.\n\n[LoRA] https://github.com/cloneofsimo/lora\n[LyCORIS] https://github.com/KohakuBlueleaf/LyCORIS/\n[SDXL 1.0 Blog] https://stability.ai/blog/stable-diffusion-sdxl-1-announcement\n[SDXL 1.0 Base Huggingface] https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0\n[SDXL 1.0 Refiner Huggingface] https://huggingfac",
+   "chapters": [
+    [
+     "0:00",
+     "Intro"
+    ],
+    [
+     "0:42",
+     "A Quick Recap"
+    ],
+    [
+     "2:09",
+     "LyCORIS"
+    ],
+    [
+     "4:58",
+     "More Sick LoRA Usage"
+    ],
+    [
+     "6:29",
+     "Text\" to Image?"
+    ],
+    [
+     "8:25",
+     "SDXL"
+    ],
+    [
+     "11:48",
+     "The Weeb Segment"
+    ],
+    [
+     "12:23",
+     "SDXL Bugs & GUIs"
+    ],
+    [
+     "13:54",
+     "Sponsor"
+    ]
+   ],
    "tags": [
     "bycloud",
     "bycloudai",
@@ -154,6 +208,7 @@
    "comments": 1836,
    "live": false,
    "description": "LoRA, Model Mixing, and more text to image magic. Now you can generate 5 fingers easily, extreme photorealistic people and illustrations that you would think it's taken from Pixiv.\n\nLoRA: Low-Rank Adaptation of Large Language Models\n[Paper] https://arxiv.org/abs/2106.09685\n[Language Model Code] https://github.com/microsoft/LoRA\n[Stable Diffusion Code] https://github.com/cloneofsimo/lora\n\nKoiboi's Video\n[LoRA vs DB vs TI vs HN] https://youtu.be/dVjMiJsuR5o\n\nI will not be able to link any model be",
+   "chapters": [],
    "tags": [
     "bycloud",
     "bycloudai",
@@ -187,6 +242,7 @@
    "comments": 518,
    "live": false,
    "description": "This way of 3D model animation may be the start of a new 3D animation study. I was thinking something like studying character motions without requiring the knowledge of modeling or rigging can be really beneficial for people to learn fluent motions in art, and can be developed into a really helpful tool.\n\nMonster Mash: A Single-View Approach to Casual 3D Modeling and Animation\n[Project Page] https://dcgi.fel.cvut.cz/home/sykorad/monster_mash\n[Web Demo] http://monstermash.zone/\n[Paper] https://dc",
+   "chapters": [],
    "tags": [
     "monster mesh",
     "rignet",
@@ -220,6 +276,7 @@
    "comments": 4165,
    "live": false,
    "description": "you can learn more about prompt engineering at OpenArt https://openart.ai/ with also their newest addiction, stable diffusion promptbook at http://openart.ai/promptbook\n\n\nI am not going to attach any links to illegal websites/torrents, potentially NSFW materials here on YouTube because it violates the TOS, and please don't ask about it in the comments. If you have any questions, feel free to ask on my Discord server.\n\nAn Image is Worth One Word: Personalizing Text-to-Image Generation using Textu",
+   "chapters": [],
    "tags": [
     "bycloud",
     "bycloudai",
@@ -253,6 +310,7 @@
    "comments": 494,
    "live": false,
    "description": "I was absolutely speechless when I found White-Box-Cartoonization AI. Both in agony and joy.\nSo here I am making another video on roughly the same concept, but at the end, I think it is definitely worth it as this AI is so much better and deserves a video of its own.\n\nWhite-Box-Catoonization\nhttps://github.com/SystemErrorWang/White-box-Cartoonization\n\nWhite-Box-Cartoonization Installation Tutorial\nhttps://youtu.be/BhUmatwM6BY\n\nBlog\nhttps://systemerrorwang.github.io/White-box-Cartoonization/paper",
+   "chapters": [],
    "tags": [
     "irl to anime",
     "anime irl",
@@ -286,6 +344,32 @@
    "comments": 880,
    "live": false,
    "description": "In-context learning for robots has been a long-anticipated capability, as it could allow robots to quickly adapt to new tasks without additional training, and Gen-1.5 might have just demonstrated that it is possible for robots at complex tasks.\n\n\nGen-1.5\n[Blog] https://generalistai.com/blog/gen-1.5\n\n\nmy latest project: Intuitive AI Academy\nWe just wrote a new piece on Linear Attention!!\nhttps://intuitiveai.academy/\nlimited time code \"BACK2SCHOOL\" for 50% off yearly plan\n\nMy Newsletter (weekly to",
+   "chapters": [
+    [
+     "0:00",
+     "Intro"
+    ],
+    [
+     "3:01",
+     "What is in-context learning for robots?"
+    ],
+    [
+     "4:56",
+     "The power of robot foundational model"
+    ],
+    [
+     "8:25",
+     "Benchmarks"
+    ],
+    [
+     "8:47",
+     "What if you \"fine-tune\" a foundational model?"
+    ],
+    [
+     "10:43",
+     "Physical Generalization after fine-tuning"
+    ]
+   ],
    "tags": [
     "bycloud",
     "bycloudai",
@@ -297,7 +381,7 @@
     "in-context learning for robots"
    ],
    "thumb": "https://i.ytimg.com/vi/cqwKceUSZ5Q/mqdefault.jpg",
-   "normal_views": 71902,
+   "normal_views": 71904,
    "ratio": 10.43,
    "immature": false
   },
@@ -312,6 +396,7 @@
    "comments": 213,
    "live": false,
    "description": "Today's Sponsor is 27 Stars,\nDevelop your own AI software right now!\nCheck it out here: https://27stars.co.uk/bycloud\nInclude \"bycloud\" in the initial email to receive a 10% discount for all your purchases.\n\n\nAs a CSGO fan myself, this video has been so fun to make. I know that Valve has been developing their own bots with deep learning or something, but they have not released any information about it so I can't really discuss about them. \n\nThis research is rather fascinating because it literall",
+   "chapters": [],
    "tags": [
     "bycloud",
     "csgo ai",
@@ -345,6 +430,7 @@
    "comments": 1611,
    "live": false,
    "description": "Google's MusicLM that uses AudioLM may have just changed the whole text to music AI landscape. Without using any diffusion, MusicLM creates extremely high (24 kHz) audio quality with consistent result that had my jaw dropped. Probably the first working and direct text to music that is accurate and fully synthesized. 2023 has started amazingly. Now I am only 1 day late to this cuz I spent the last 10 hours making this video please like and sub ♡\n\nRiffusion: Riff + Diffusion\n[Project Page] https:/",
+   "chapters": [],
    "tags": [
     "bycloud",
     "bycloudai",
@@ -378,6 +464,7 @@
    "comments": 1030,
    "live": false,
    "description": "I also forgot to mention, unfortunately 240fps cannot be clearly demonstrated on YouTube, so I'll find a way in the future to show it. \nAnother problem I also got at the same time is that enhancing up to 4K is still difficult because creating new pixels is still a big challenge in anime so it may not look as if it is made in actual 4K.\n\nNEWEST AI to increase FPS!\ncheck it out here:\nhttps://youtu.be/60DX2T3zyVo\n\nDAIN\nhttps://github.com/baowenbo/DAIN\n\nWaifu 2x\nhttps://github.com/nagadomi/waifu2x\n\n",
+   "chapters": [],
    "tags": [
     "anime AI",
     "AI enhance",
@@ -406,11 +493,12 @@
    "published": "2025-06-18",
    "age_days": 551,
    "seconds": 875,
-   "views": 407300,
+   "views": 407299,
    "likes": 17487,
    "comments": 773,
    "live": false,
    "description": "Download Tanka today https://www.tanka.ai and enjoy 3 months of free Premium!\nYou can also get $20 / team for each referrals\n\nI've been planning for a bitnet video for the longest time, and with the release of bitnet b1.58 2B4T gave me the perfect chance to brief you on the history of 1-bit LLM! Fun fact, the major bitnet research is mostly done by the same researchers.\n\n\nmy latest project: Intuitive AI Academy, learn modern AI/LLMs Intuitively\nhttps://intuitiveai.academy/\ncode \"NYNM\" for 50% of",
+   "chapters": [],
    "tags": [
     "bycloud",
     "bycloudai",
@@ -429,7 +517,7 @@
     "b1.58 2B4T"
    ],
    "thumb": "https://i.ytimg.com/vi/7hMoz9q4zv0/mqdefault.jpg",
-   "normal_views": 48848,
+   "normal_views": 48847,
    "ratio": 8.34,
    "immature": false
   },
@@ -444,6 +532,7 @@
    "comments": 413,
    "live": false,
    "description": "Image colorization AI in the form of web service, papers and video editing filters are being explored in this video. Through benchmarking and comparing test results, I've concluded a top 10 colorization AI in this video. This video excludes machine learning theory, as some AIs are not published and cannot be compared easily, and as people usually just look for the results, I think this way of ranking the AIs is fairly reasonable.\n\nFeatured AIs:\n⇉ Fully Automatic Video Colorization with Self-Regu",
+   "chapters": [],
    "tags": [
     "best colorization AI",
     "colorization AI",
@@ -477,6 +566,7 @@
    "comments": 324,
    "live": false,
    "description": "my latest project: Intuitive AI Academy, learn modern AI/LLMs Intuitively\nhttps://intuitiveai.academy/\ncode \"NYNM\" for 50% off forever (limited to 50)\n\n\nTensorRT LLM\n[Code] https://github.com/NVIDIA/TensorRT-LLM\n[Getting Started Blog] https://nvda.ws/3O7f8up\n[Dev Blog]  https://nvda.ws/490uadi\n\nChat with RTX\n[Download] https://nvda.ws/3OHPRHE\n[Blog] https://nvda.ws/3whKZTb\n\nLinks:\n[Oobabooga] https://github.com/oobabooga/text-generation-webui\n[SillyTavern] https://github.com/SillyTavern/SillyTav",
+   "chapters": [],
    "tags": [
     "bycloud",
     "bycloudai",
@@ -510,6 +600,7 @@
    "comments": 1006,
    "live": false,
    "description": "Movio is a web app that lets you generate an AI spokesperson with whatever text you write and lip sync it for you perfectly. Try it now for free with the FREE avatar lite package that you'll exclusively get with the link here (ad):\nhttps://app.movio.la/guest?sid=bycloud\n\nDo I even need a chatGPT link here anymore? Everyone that knows it should have used it by now lol\nhttps://chat.openai.com/chat\n\n\nThis video is supported by the kind Patrons & YouTube Members: \n🙏Andrew Lescelius, Chris LeDoux, Pa",
+   "chapters": [],
    "tags": [
     "bycloud",
     "bycloudai",
@@ -543,6 +634,7 @@
    "comments": 485,
    "live": false,
    "description": "Boost FPS for anime, stop motions, animations easily and fast with RIFE.\nIncrease video's FPS with this new AI! After quite some thoughts I think this is definitely slightly more advantageous than DAIN, which is really amazing!\n\nRIFE: Real-Time Intermediate Flow Estimation for Video Frame Interpolation\nRIFE APP FREE: https://nmkd.itch.io/flowframes\n\nGitHub: https://github.com/hzwer/Arxiv2020-RIFE\nPaper: https://arxiv.org/abs/2011.06294\nProject Page: https://rife-vfi.github.io/\nColab: https://col",
+   "chapters": [],
    "tags": [
     "ai",
     "bycloud",
@@ -576,6 +668,7 @@
    "comments": 1155,
    "live": false,
    "description": "Keep exploring at http://brilliant.org/bycloud/. Get started for free, and hurry—the first 200 people get 20% off an annual premium subscription.\n\nMake-A-Video: Text-to-Video Generation without Text-Video Data\n[Paper] https://arxiv.org/abs/2209.14792\n[Project Page] https://makeavideo.studio/\n\nImagen Video: High Definition Video Generation With Diffusion Models\n[Paper] https://imagen.research.google/video/paper.pdf\n[Project Page] https://imagen.research.google/video/\n\nPhenaki: Variable Length Vid",
+   "chapters": [],
    "tags": [
     "bycloud",
     "bycloudai",
@@ -609,6 +702,7 @@
    "comments": 216,
    "live": false,
    "description": "This is the improved version of \"The World Is Your Green Screen\" produced by almost the same group of people! This is a huge leap in the matting accuracy and AI green screen, I am pretty shocked at how well it does too.\n\n\nReal-Time High-Resolution Background Matting (BackgroundMattingV2)\n[Paper] https://arxiv.org/pdf/2012.07810.pdf\n[Project Page] https://grail.cs.washington.edu/projects/background-matting-v2/\n[GitHub] https://github.com/PeterL1n/BackgroundMattingV2\n[Installation Tutorial] https:",
+   "chapters": [],
    "tags": [
     "ai",
     "ai green screen",
@@ -642,6 +736,7 @@
    "comments": 440,
    "live": false,
    "description": "Style2Paint is used in this video.\nOne punch man's manga is a masterpiece. So I colored it to make it better using AI. Hopefully, I didn't ruin it.\nAI colorization for line art is surprisingly cool, as it is also fundamentally different from image colorization. I am just truly amazed by how widely available open-sourced programs there are out there and it is always so fascinating to learn about it. \n\nI bet people can get real \"creative\" with this program huhh\n\nFor a more detailed explanation of ",
+   "chapters": [],
    "tags": [
     "AI manga",
     "AI",
@@ -675,6 +770,7 @@
    "comments": 104,
    "live": false,
    "description": "The first 1,000 people to use this link will get a 1 month free trial of Skillshare: https://skl.sh/bycloud09211\n\nSo basically you can stream as a hot chick now, pretty mental I would say. Twitch and other live streaming platforms better have a set of ToS or rules against this soon. Or else, everyone is gon be sus. Fraud is what I'm afraid the most. \nAnd I would love to call this The first horseman of digital disinformation.\n\n\nDeepFaceLive\n[GitHub] https://github.com/iperov/DeepFaceLive\n\nDeepFac",
+   "chapters": [],
    "tags": [
     "bycloud",
     "deepfakelive",
@@ -703,11 +799,12 @@
    "published": "2026-05-27",
    "age_days": 208,
    "seconds": 1273,
-   "views": 337443,
+   "views": 337436,
    "likes": 10142,
    "comments": 850,
    "live": false,
    "description": "Need to fine-tune a model without the hassle? Try out Crusoe's serverless fine-tuning today! https://www.crusoe.ai/contact-sales/serverless-preview?utm_source=bycloud&utm_medium=influencer&utm_campaign=serverlessfinetuning\n\n\nLearn AI intuitively, intro into LLMs with minimal math!\nhttps://intuitiveai.academy/\nlimited time code \"SUMMER\" for 25% off yearly plan\nWe just wrote a new piece on Optimizers\n\n\nAfter a month of delay, here is my part 1 breakdown of the DeepSeek-V4 paper. In this video, I'l",
+   "chapters": [],
    "tags": [
     "bycloud",
     "bycloudai",
@@ -726,7 +823,7 @@
     "deepseek v4 price"
    ],
    "thumb": "https://i.ytimg.com/vi/gC76aeibdFA/mqdefault.jpg",
-   "normal_views": 62931,
+   "normal_views": 62930,
    "ratio": 5.36,
    "immature": false
   },
@@ -741,6 +838,7 @@
    "comments": 110,
    "live": false,
    "description": "This video is sponsored by DeepMotion, check out DeepMotion now for their amazing and practical AI motion capturing service! \nhttps://www.deepmotion.com/\nand this is basically a video comparing FREE and PAID AI motion capture service.\n\nI think we lack a lot of insights and comparisons between current SoTA(State of The Art) research and commercial methods. So I decided to take on this sponsorship and make a video about them. In this video, you will learn what you will straight up get the moment w",
+   "chapters": [],
    "tags": [
     "bycloud",
     "deepmotion",
@@ -769,11 +867,12 @@
    "published": "2025-12-04",
    "age_days": 382,
    "seconds": 796,
-   "views": 299702,
+   "views": 299698,
    "likes": 12456,
    "comments": 761,
    "live": false,
    "description": "Check out HubSpot's AI Decoded Guide: https://clickhubspot.com/c7a843\n\nA tiny 27M parameter “recursive” model is suddenly rivaling frontier LLMs on the ARC AGI benchmark, challenging & revealing how iterative thought, not size, is also capable of solving hard logical tasks.\n\nmy latest project: Intuitive AI Academy, learn modern AI/LLMs Intuitively\nhttps://intuitiveai.academy/\ncode \"NYNM\" for 50% off forever (limited to 50)\n\nPapers\n[HRM] https://arxiv.org/abs/2506.21734 \n[TRM] https://arxiv.org/a",
+   "chapters": [],
    "tags": [
     "bycloud",
     "bycloudai",
@@ -802,6 +901,7 @@
    "comments": 244,
    "live": false,
    "description": "Check out today's sponsor RunPod to get started on the best priced GPU cloud services using this link: https://l.linklyhq.com/l/1jHv6\n\n\nText to video generation is at the stage of dall-e mini for text to image generation 2 years ago. We are about to see some really interesting development in the coming year. \n\nText-to-video-synthesis Model in Open Domain (Shutterstock T2V)\n[Model Scope] https://modelscope.cn/models/damo/text-to-video-synthesis/summary\n[HuggingFace] https://huggingface.co/damo-vi",
+   "chapters": [],
    "tags": [
     "bycloud",
     "bycloudai",
@@ -835,6 +935,7 @@
    "comments": 177,
    "live": false,
    "description": "I used First Order Motion Model for Image Animation, which is similar to DeepFake AIs, but it can do more like tracking motions and copying them onto another target. I feel like this can make creating anything for anime, games, or films a lot easier. The easier is to do something, the overall standard will increase. Looking forward to a lot of good games, movies and anime in the future!\n\nJoin my Discord\nhttps://discord.gg/NhJZGtH\n\nMy Twitter\nhttps://twitter.com/bycloudai\n\nSupport me on Patreon\nh",
+   "chapters": [],
    "tags": [
     "deepfake",
     "deepfake animation",
@@ -868,6 +969,7 @@
    "comments": 128,
    "live": false,
    "description": "NeRF, ADOP, Plenoxel, now instant NGP?! we are at the peak of NeRF research. I did not expect finding a better solution for neural radiance fields would be such a trending research topic, and it's just getting started. This field of AI is going to be incredible. As of the time of publishing, another eye catching NeRF research just came out, I can't keep up with these.\n\n\nInstant Neural Graphics Primitives with a Multiresolution Hash Encoding\n[Official Project Page] https://nvlabs.github.io/instan",
+   "chapters": [],
    "tags": [
     "bycloud",
     "nerf",
@@ -901,6 +1003,7 @@
    "comments": 256,
    "live": false,
    "description": "Sign-up for GTC24 now using this link! \nhttps://nvda.ws/48s4tmc\nFor the giveaway of the RTX4080 Super, the full detailed plans are still being developed. However, it'll be along the line of you taking a photo of yourself attending a GTC virtual session, so you can sign-up to the conference now to set an early reminder!\n\n\nWhat is Mixtral8-7B? The secret Mixture of Experts (MoE) technique that has beaten OpenAI's GPT-3.5 which was published around a year ago? In this video, you will learn what is ",
+   "chapters": [],
    "tags": [
     "bycloud",
     "bycloudai",
@@ -934,6 +1037,32 @@
    "comments": 202,
    "live": false,
    "description": "🕹️ Your browser is holding you back. Level up here: https://operagx.gg/bycloud3  Sponsored by Opera GX!\n\nThis video is a mega-compilation of all the current best AI tech related to video generation and manipulation. From Deepfake to Stable Diffusion, it's a pretty wild ride displaying how far AI tech has become.\n\nAll Research/Apps Sources\n[CogVideo] https://github.com/THUDM/CogVideo\n[Zeroscope V2] https://huggingface.co/spaces/hysts/zeroscope-v2\n[Modelscope] https://modelscope.cn/models/damo/tex",
+   "chapters": [
+    [
+     "0:00",
+     "Intro"
+    ],
+    [
+     "0:35",
+     "Sponsor"
+    ],
+    [
+     "2:13",
+     "Category 1: text-to-video"
+    ],
+    [
+     "8:44",
+     "Category 2: Media Manipulation"
+    ],
+    [
+     "12:27",
+     "Category 3: Img2Img Videos"
+    ],
+    [
+     "20:01",
+     "Outro"
+    ]
+   ],
    "tags": [
     "bycloud",
     "bycloudai",
@@ -967,6 +1096,7 @@
    "comments": 255,
    "live": false,
    "description": "Check out Crusoe Intelligence Foundry that made inference & finetuning much easier, with $5 in free credits on sign-up: https://console.crusoecloud.com/request-foundry?utm_source=bycloud&utm_medium=influencer&utm_campaign=mi-su-credits\n\n\nWhat is this \"NVFP4\" precision that NVIDIA is pushing so hard for, especially for their upcoming Vera Rubin GPUs? In today's video, I'll be explaining how NVIDIA made FP4 actually work for LLM training, and how it is much harder than simply using fewer bits. I w",
+   "chapters": [],
    "tags": [
     "bycloud",
     "bycloudai",
@@ -985,7 +1115,7 @@
     "FP4"
    ],
    "thumb": "https://i.ytimg.com/vi/mTd3tBpfYmw/mqdefault.jpg",
-   "normal_views": 81945,
+   "normal_views": 81947,
    "ratio": 3.88,
    "immature": false
   }
@@ -997,11 +1127,12 @@
    "published": "2026-12-17",
    "age_days": 4,
    "seconds": 1213,
-   "views": 170024,
-   "likes": 1834,
+   "views": 170171,
+   "likes": 1837,
    "comments": 416,
    "live": false,
    "description": "Learn smarter, not just faster, with Gauth Personal Agent, your personalized AI study companion that adapts to how you learn: https://www.gauth.com/\n\n\nSo much hype about Recursive Self-Improvement, but so little technicality and proper explanation are done. So in this video, I'll be doing a technical breakdown of recursive self-improvement, how close modern AI systems are to achieving it, and why reliable evaluation remains one of the biggest barriers to autonomous AI development.\n\n\nYour private",
+   "chapters": [],
    "tags": [
     "bycloud",
     "bycloudai",
@@ -1020,7 +1151,7 @@
     "AI benchmarks"
    ],
    "thumb": "https://i.ytimg.com/vi/bw_0_RaDdVk/mqdefault.jpg",
-   "normal_views": 84907,
+   "normal_views": 84911,
    "ratio": 2.0,
    "immature": true
   },
@@ -1030,11 +1161,37 @@
    "published": "2026-12-15",
    "age_days": 6,
    "seconds": 1232,
-   "views": 121424,
-   "likes": 1546,
+   "views": 121472,
+   "likes": 1547,
    "comments": 92,
    "live": false,
    "description": "Check out Crusoe Intelligence Foundry that made inference & finetuning much easier, with $5 in free credits on sign-up: https://console.crusoecloud.com/request-foundry?utm_source=bycloud&utm_medium=influencer&utm_campaign=mi-su-credits\n\n\nWith how frontier models are all being speculated of using Looped Transformer, in today's video, I'll be diving into how Thinking Machines Lab’s new Inkling 2 Mini and Z.ai’s new GLM-5.4 are using looped Transformer architectures to improve reasoning, reuse mode",
+   "chapters": [
+    [
+     "0:00",
+     "The Rise of Loop Transformers"
+    ],
+    [
+     "0:31",
+     "New Releases: Inkling 2 and GLM 5.4"
+    ],
+    [
+     "2:32",
+     "Inkling 2 Mini Architecture"
+    ],
+    [
+     "5:07",
+     "Solving Stability with Attention Residuals"
+    ],
+    [
+     "9:54",
+     "Goodfire's Deep Dive into Model Internals"
+    ],
+    [
+     "16:36",
+     "Scaling Up with Z AI's GLM 5.4"
+    ]
+   ],
    "tags": [
     "bycloud",
     "bycloudai",
@@ -1053,7 +1210,7 @@
     "recurrent depth"
    ],
    "thumb": "https://i.ytimg.com/vi/BZaovfFnIqk/mqdefault.jpg",
-   "normal_views": 101108,
+   "normal_views": 101110,
    "ratio": 1.2,
    "immature": true
   },
@@ -1063,11 +1220,37 @@
    "published": "2026-12-22",
    "age_days": 0,
    "seconds": 1084,
-   "views": 43822,
-   "likes": 945,
-   "comments": 136,
+   "views": 46015,
+   "likes": 978,
+   "comments": 140,
    "live": false,
    "description": "Intuitive AI Academy - Learn LLMs Intuitively\nWe just added a brand new VLM section!\nhttps://intuitiveai.academy/\nlimited time code \"CHRISTMAS\" for 50% off yearly plan\n\n\nYann LeCun's new research shares why JEPA can learn better cross-modal representations with 600x fewer parameters and 42x fewer training samples in separate comparisons, potentially paving the way for more efficient multimodal AI.\n\n\nYour private local AI server needs an upgrade or maintenance support? Book a free audit now at ht",
+   "chapters": [
+    [
+     "0:00",
+     "Intro"
+    ],
+    [
+     "2:05",
+     "What Is Representation Alignment?"
+    ],
+    [
+     "4:57",
+     "New paper from Yann LeCun"
+    ],
+    [
+     "7:36",
+     "JEPA vs. Next-Token Prediction"
+    ],
+    [
+     "11:55",
+     "Multimodal AI Without Joint Training"
+    ],
+    [
+     "14:07",
+     "Is This Result Even Useful?"
+    ]
+   ],
    "tags": [
     "bycloud",
     "bycloudai",
@@ -1086,8 +1269,8 @@
     "world models"
    ],
    "thumb": "https://i.ytimg.com/vi/hF5G697recQ/mqdefault.jpg",
-   "normal_views": 101647,
-   "ratio": 0.43,
+   "normal_views": 101649,
+   "ratio": 0.45,
    "immature": true
   },
   {
@@ -1096,11 +1279,12 @@
    "published": "2026-12-08",
    "age_days": 13,
    "seconds": 1410,
-   "views": 50203,
+   "views": 50206,
    "likes": 853,
    "comments": 61,
    "live": false,
    "description": "Verda Inference: frontier open-weight models through one OpenAI compatible API, with GLM-5.4 at 30% off and DeepSeek V4.1 Flash at 75% off.\n\nTry it now: https://verda.com/inference?utm_source=bycloud&utm_medium=sponsorship&utm_campaign=bycloud_v2_2026&utm_content=llm5\n\nUse code BYCLOUD-75 to save 75% off your next top-up. How to redeem: https://docs.verda.com/resources/obtaining-free-credits/how-to-redeem-credits/?#redeem-discount-coupons\n\n\nHow do AI engineers make thousands of GPUs work togethe",
+   "chapters": [],
    "tags": [
     "bycloud",
     "bycloudai",
@@ -1119,7 +1303,7 @@
     "GPU optimization"
    ],
    "thumb": "https://i.ytimg.com/vi/9f252QTA8XE/mqdefault.jpg",
-   "normal_views": 118387,
+   "normal_views": 118388,
    "ratio": 0.42,
    "immature": true
   }
@@ -1130,17 +1314,17 @@
    "title": "JEPA Might Become The King of Multi-Modal AI",
    "published": "2026-12-22",
    "seconds": 1084,
-   "views": 43822,
-   "normal_views": 101647,
-   "ratio": 0.43
+   "views": 46015,
+   "normal_views": 101649,
+   "ratio": 0.45
   },
   {
    "id": "bw_0_RaDdVk",
    "title": "The Fundamental Bottleneck of Recursive Self-Improvement",
    "published": "2026-12-17",
    "seconds": 1213,
-   "views": 170024,
-   "normal_views": 84907,
+   "views": 170171,
+   "normal_views": 84911,
    "ratio": 2.0
   },
   {
@@ -1148,8 +1332,8 @@
    "title": "The New LLM Architecture That Is Changing Reasoning Forever",
    "published": "2026-12-15",
    "seconds": 1232,
-   "views": 121424,
-   "normal_views": 101108,
+   "views": 121472,
+   "normal_views": 101110,
    "ratio": 1.2
   },
   {
@@ -1157,8 +1341,8 @@
    "title": "How Frontier LLMs Actually Run on Thousands of GPUs",
    "published": "2026-12-08",
    "seconds": 1410,
-   "views": 50203,
-   "normal_views": 118387,
+   "views": 50206,
+   "normal_views": 118388,
    "ratio": 0.42
   },
   {
@@ -1175,8 +1359,8 @@
    "title": "Microsoft's New MAI 2 Just Challenged the King of Efficiency",
    "published": "2026-11-25",
    "seconds": 1010,
-   "views": 77319,
-   "normal_views": 118387,
+   "views": 77328,
+   "normal_views": 118388,
    "ratio": 0.65
   },
   {
@@ -1193,8 +1377,8 @@
    "title": "On-Policy Distillation: LLM's Post-Training Meta of 2026",
    "published": "2026-11-18",
    "seconds": 860,
-   "views": 84907,
-   "normal_views": 121424,
+   "views": 84911,
+   "normal_views": 121472,
    "ratio": 0.7
   },
   {
@@ -1202,8 +1386,8 @@
    "title": "The Next Scaling Axis of LLM Is… Sleeping?",
    "published": "2026-11-10",
    "seconds": 1380,
-   "views": 118387,
-   "normal_views": 122990,
+   "views": 118388,
+   "normal_views": 123014,
    "ratio": 0.96
   },
   {
@@ -1211,8 +1395,8 @@
    "title": "DeepSeek's New LLM Engine Just Made GPUs 3x More Valuable",
    "published": "2026-11-03",
    "seconds": 1159,
-   "views": 259607,
-   "normal_views": 118387,
+   "views": 259608,
+   "normal_views": 118388,
    "ratio": 2.19
   },
   {
@@ -1220,8 +1404,8 @@
    "title": "The Most Creative AI Sandbox Escape Yet",
    "published": "2026-10-26",
    "seconds": 1212,
-   "views": 48268,
-   "normal_views": 119905,
+   "views": 48272,
+   "normal_views": 119930,
    "ratio": 0.4
   },
   {
@@ -1239,7 +1423,7 @@
    "published": "2026-10-15",
    "seconds": 896,
    "views": 117309,
-   "normal_views": 101647,
+   "normal_views": 101649,
    "ratio": 1.15
   },
   {
@@ -1248,7 +1432,7 @@
    "published": "2026-10-10",
    "seconds": 1504,
    "views": 285706,
-   "normal_views": 83981,
+   "normal_views": 83983,
    "ratio": 3.4
   },
   {
@@ -1256,8 +1440,8 @@
    "title": "Decision Models: How Can A Model Be Better Without Generating Words?",
    "published": "2026-10-02",
    "seconds": 1071,
-   "views": 78983,
-   "normal_views": 101108,
+   "views": 78984,
+   "normal_views": 101110,
    "ratio": 0.78
   },
   {
@@ -1266,7 +1450,7 @@
    "published": "2026-09-29",
    "seconds": 1382,
    "views": 313367,
-   "normal_views": 81945,
+   "normal_views": 81947,
    "ratio": 3.82
   },
   {
@@ -1275,7 +1459,7 @@
    "published": "2026-09-21",
    "seconds": 1192,
    "views": 317666,
-   "normal_views": 81945,
+   "normal_views": 81947,
    "ratio": 3.88
   },
   {
@@ -1283,8 +1467,8 @@
    "title": "Are Neoclouds the Next Dot-Com Bubble? Neocloud Economics Explained",
    "published": "2026-09-15",
    "seconds": 1470,
-   "views": 213633,
-   "normal_views": 77542,
+   "views": 213693,
+   "normal_views": 77544,
    "ratio": 2.76
   },
   {
@@ -1293,7 +1477,7 @@
    "published": "2026-09-02",
    "seconds": 941,
    "views": 749601,
-   "normal_views": 71902,
+   "normal_views": 71904,
    "ratio": 10.43
   },
   {
@@ -1301,8 +1485,8 @@
    "title": "They Found a Way to Steal Frontier LLM’s Reasoning",
    "published": "2026-08-24",
    "seconds": 933,
-   "views": 67704,
-   "normal_views": 77318,
+   "views": 67705,
+   "normal_views": 77319,
    "ratio": 0.88
   },
   {
@@ -1311,7 +1495,7 @@
    "published": "2026-08-18",
    "seconds": 968,
    "views": 53255,
-   "normal_views": 77318,
+   "normal_views": 77319,
    "ratio": 0.69
   },
   {
@@ -1319,8 +1503,8 @@
    "title": "LongCat 2.0: The Beginning of the End of NVIDIA MOAT?",
    "published": "2026-08-08",
    "seconds": 839,
-   "views": 61091,
-   "normal_views": 77318,
+   "views": 61090,
+   "normal_views": 77319,
    "ratio": 0.79
   },
   {
@@ -1329,7 +1513,7 @@
    "published": "2026-07-29",
    "seconds": 1047,
    "views": 46734,
-   "normal_views": 71902,
+   "normal_views": 71904,
    "ratio": 0.65
   },
   {
@@ -1338,7 +1522,7 @@
    "published": "2026-07-23",
    "seconds": 957,
    "views": 36991,
-   "normal_views": 71902,
+   "normal_views": 71904,
    "ratio": 0.51
   },
   {
@@ -1346,8 +1530,8 @@
    "title": "DSpark: DeepSeek-V4's Insane Compute Optimization Explained",
    "published": "2026-07-20",
    "seconds": 983,
-   "views": 58227,
-   "normal_views": 71902,
+   "views": 58226,
+   "normal_views": 71904,
    "ratio": 0.81
   },
   {
@@ -1355,8 +1539,8 @@
    "title": "Microsoft Just Dropped LLM's Frontier Data Engineering Secrets",
    "published": "2026-07-13",
    "seconds": 1063,
-   "views": 67608,
-   "normal_views": 67143,
+   "views": 67609,
+   "normal_views": 67144,
    "ratio": 1.01
   },
   {
@@ -1365,7 +1549,7 @@
    "published": "2026-07-08",
    "seconds": 1118,
    "views": 66583,
-   "normal_views": 67656,
+   "normal_views": 67657,
    "ratio": 0.98
   },
   {
@@ -1373,7 +1557,7 @@
    "title": "Looped LLM? Recurrent Depth Transformer Explained",
    "published": "2026-07-01",
    "seconds": 1150,
-   "views": 76101,
+   "views": 76104,
    "normal_views": 65677,
    "ratio": 1.16
   },
@@ -1392,7 +1576,7 @@
    "published": "2026-06-05",
    "seconds": 1604,
    "views": 78535,
-   "normal_views": 62931,
+   "normal_views": 62930,
    "ratio": 1.25
   },
   {
@@ -1400,8 +1584,8 @@
    "title": "How Did DeepSeek Make V4 So Cheap?",
    "published": "2026-05-27",
    "seconds": 1273,
-   "views": 337443,
-   "normal_views": 62931,
+   "views": 337436,
+   "normal_views": 62930,
    "ratio": 5.36
   },
   {
@@ -1410,7 +1594,7 @@
    "published": "2026-05-18",
    "seconds": 838,
    "views": 64771,
-   "normal_views": 67095,
+   "normal_views": 67096,
    "ratio": 0.97
   },
   {
@@ -1418,8 +1602,8 @@
    "title": "AI Simulated OS Is Absurd",
    "published": "2026-05-08",
    "seconds": 786,
-   "views": 28698,
-   "normal_views": 67095,
+   "views": 28699,
+   "normal_views": 67096,
    "ratio": 0.43
   },
   {
@@ -1436,8 +1620,8 @@
    "title": "What Is Yann LeCun Cooking? JEPA Explained Simply",
    "published": "2026-04-20",
    "seconds": 1191,
-   "views": 176612,
-   "normal_views": 67095,
+   "views": 176617,
+   "normal_views": 67096,
    "ratio": 2.63
   },
   {
@@ -1446,7 +1630,7 @@
    "published": "2026-04-17",
    "seconds": 820,
    "views": 19480,
-   "normal_views": 68182,
+   "normal_views": 68183,
    "ratio": 0.29
   },
   {
@@ -1455,7 +1639,7 @@
    "published": "2026-04-10",
    "seconds": 868,
    "views": 68757,
-   "normal_views": 71342,
+   "normal_views": 71343,
    "ratio": 0.96
   },
   {
@@ -1463,8 +1647,8 @@
    "title": "This Simple Trick Made ALL LLMs 2x Faster",
    "published": "2026-04-01",
    "seconds": 738,
-   "views": 46326,
-   "normal_views": 77318,
+   "views": 46320,
+   "normal_views": 77319,
    "ratio": 0.6
   },
   {
@@ -1473,7 +1657,7 @@
    "published": "2026-03-30",
    "seconds": 746,
    "views": 43517,
-   "normal_views": 76530,
+   "normal_views": 76531,
    "ratio": 0.57
   },
   {
@@ -1481,8 +1665,8 @@
    "title": "DeepSeek's Insane Architecture Breakthrough [Engram Explained]",
    "published": "2026-03-24",
    "seconds": 1042,
-   "views": 149647,
-   "normal_views": 75772,
+   "views": 149649,
+   "normal_views": 75773,
    "ratio": 1.97
   },
   {
@@ -1491,7 +1675,7 @@
    "published": "2026-03-16",
    "seconds": 918,
    "views": 83072,
-   "normal_views": 75772,
+   "normal_views": 75773,
    "ratio": 1.1
   },
   {
@@ -1500,7 +1684,7 @@
    "published": "2026-03-09",
    "seconds": 509,
    "views": 96589,
-   "normal_views": 75772,
+   "normal_views": 75773,
    "ratio": 1.27
   },
   {
@@ -1518,7 +1702,7 @@
    "published": "2026-02-27",
    "seconds": 528,
    "views": 7480,
-   "normal_views": 87753,
+   "normal_views": 87752,
    "ratio": 0.09
   },
   {
@@ -1544,8 +1728,8 @@
    "title": "LLM’s Billion Dollar Problem",
    "published": "2026-02-10",
    "seconds": 1068,
-   "views": 92434,
-   "normal_views": 75772,
+   "views": 92433,
+   "normal_views": 75773,
    "ratio": 1.22
   },
   {
@@ -1554,7 +1738,7 @@
    "published": "2026-01-28",
    "seconds": 826,
    "views": 105496,
-   "normal_views": 75772,
+   "normal_views": 75773,
    "ratio": 1.39
   },
   {
@@ -1562,7 +1746,7 @@
    "title": "The RL Irony in LLMs (and its insane new meta)",
    "published": "2026-01-21",
    "seconds": 896,
-   "views": 74526,
+   "views": 74527,
    "normal_views": 79376,
    "ratio": 0.94
   },
@@ -1572,7 +1756,7 @@
    "published": "2026-01-13",
    "seconds": 827,
    "views": 77019,
-   "normal_views": 78129,
+   "normal_views": 78130,
    "ratio": 0.99
   },
   {
@@ -1581,7 +1765,7 @@
    "published": "2025-12-08",
    "seconds": 773,
    "views": 198094,
-   "normal_views": 64852,
+   "normal_views": 64853,
    "ratio": 3.05
   },
   {
@@ -1589,7 +1773,7 @@
    "title": "How did a 27M Model even beat ChatGPT?",
    "published": "2025-12-04",
    "seconds": 796,
-   "views": 299702,
+   "views": 299698,
    "normal_views": 61412,
    "ratio": 4.88
   },
@@ -1607,7 +1791,7 @@
    "title": "The Chinese AI Iceberg",
    "published": "2025-11-01",
    "seconds": 1627,
-   "views": 117341,
+   "views": 117339,
    "normal_views": 60825,
    "ratio": 1.93
   },
@@ -1635,7 +1819,7 @@
    "published": "2025-09-20",
    "seconds": 676,
    "views": 43180,
-   "normal_views": 75772,
+   "normal_views": 75773,
    "ratio": 0.57
   },
   {
@@ -1644,7 +1828,7 @@
    "published": "2025-09-05",
    "seconds": 583,
    "views": 55179,
-   "normal_views": 75772,
+   "normal_views": 75773,
    "ratio": 0.73
   },
   {
@@ -1671,7 +1855,7 @@
    "published": "2025-07-31",
    "seconds": 478,
    "views": 36854,
-   "normal_views": 62757,
+   "normal_views": 62758,
    "ratio": 0.59
   },
   {
@@ -1689,7 +1873,7 @@
    "published": "2025-07-26",
    "seconds": 602,
    "views": 28132,
-   "normal_views": 57111,
+   "normal_views": 57112,
    "ratio": 0.49
   },
   {
@@ -1698,7 +1882,7 @@
    "published": "2025-07-19",
    "seconds": 633,
    "views": 66471,
-   "normal_views": 48153,
+   "normal_views": 48152,
    "ratio": 1.38
   },
   {
@@ -1706,7 +1890,7 @@
    "title": "What If We Remove Tokenization In LLMs?",
    "published": "2025-06-28",
    "seconds": 574,
-   "views": 102400,
+   "views": 102394,
    "normal_views": 44417,
    "ratio": 2.31
   },
@@ -1716,7 +1900,7 @@
    "published": "2025-06-26",
    "seconds": 598,
    "views": 81475,
-   "normal_views": 48153,
+   "normal_views": 48152,
    "ratio": 1.69
   },
   {
@@ -1724,8 +1908,8 @@
    "title": "The LLM's RL Revelation We Didn't See Coming",
    "published": "2025-06-24",
    "seconds": 934,
-   "views": 144245,
-   "normal_views": 48848,
+   "views": 144246,
+   "normal_views": 48847,
    "ratio": 2.95
   },
   {
@@ -1733,8 +1917,8 @@
    "title": "1-Bit LLM: The Most Efficient LLM Possible?",
    "published": "2025-06-18",
    "seconds": 875,
-   "views": 407300,
-   "normal_views": 48848,
+   "views": 407299,
+   "normal_views": 48847,
    "ratio": 8.34
   },
   {
@@ -1743,7 +1927,7 @@
    "published": "2025-06-16",
    "seconds": 613,
    "views": 45654,
-   "normal_views": 48848,
+   "normal_views": 48847,
    "ratio": 0.93
   },
   {
@@ -1752,7 +1936,7 @@
    "published": "2025-06-02",
    "seconds": 662,
    "views": 37842,
-   "normal_views": 48848,
+   "normal_views": 48847,
    "ratio": 0.77
   },
   {
@@ -1760,8 +1944,8 @@
    "title": "Why would anyone let LLMs predict 4 tokens at once? Multi-Token Prediction Explained",
    "published": "2025-05-27",
    "seconds": 663,
-   "views": 59044,
-   "normal_views": 48848,
+   "views": 59045,
+   "normal_views": 48847,
    "ratio": 1.21
   },
   {
@@ -1769,8 +1953,8 @@
    "title": "The Biggest \"Lie\" in AI? LLM doesn't think step-by-step",
    "published": "2025-05-19",
    "seconds": 571,
-   "views": 50652,
-   "normal_views": 55020,
+   "views": 50651,
+   "normal_views": 55021,
    "ratio": 0.92
   },
   {
@@ -1788,7 +1972,7 @@
    "published": "2025-05-09",
    "seconds": 622,
    "views": 35342,
-   "normal_views": 55020,
+   "normal_views": 55021,
    "ratio": 0.64
   },
   {
@@ -1797,7 +1981,7 @@
    "published": "2025-05-06",
    "seconds": 563,
    "views": 26051,
-   "normal_views": 55020,
+   "normal_views": 55021,
    "ratio": 0.47
   },
   {
@@ -1815,7 +1999,7 @@
    "published": "2025-04-25",
    "seconds": 636,
    "views": 47044,
-   "normal_views": 55020,
+   "normal_views": 55021,
    "ratio": 0.86
   },
   {
@@ -1833,7 +2017,7 @@
    "published": "2025-04-12",
    "seconds": 567,
    "views": 32755,
-   "normal_views": 48848,
+   "normal_views": 48847,
    "ratio": 0.67
   },
   {
@@ -1851,7 +2035,7 @@
    "published": "2025-03-31",
    "seconds": 413,
    "views": 50997,
-   "normal_views": 50902,
+   "normal_views": 50901,
    "ratio": 1.0
   },
   {
@@ -2228,7 +2412,7 @@
    "title": "xLSTM: The Sequel To The Legendary LSTM",
    "published": "2024-05-29",
    "seconds": 702,
-   "views": 58056,
+   "views": 58057,
    "normal_views": 51081,
    "ratio": 1.14
   },
@@ -2327,7 +2511,7 @@
    "title": "Mamba Might Just Make LLMs 1000x Cheaper...",
    "published": "2024-02-24",
    "seconds": 846,
-   "views": 147200,
+   "views": 147202,
    "normal_views": 41800,
    "ratio": 3.52
   },
@@ -2381,7 +2565,7 @@
    "title": "7 Popular LLM Benchmarks Explained [OpenLLM Leaderboard & Chatbot Arena]",
    "published": "2024-01-09",
    "seconds": 350,
-   "views": 33013,
+   "views": 33015,
    "normal_views": 37483,
    "ratio": 0.88
   },
@@ -2427,7 +2611,7 @@
    "published": "2023-11-15",
    "seconds": 377,
    "views": 44599,
-   "normal_views": 34236,
+   "normal_views": 34237,
    "ratio": 1.3
   },
   {
@@ -2445,7 +2629,7 @@
    "published": "2023-10-21",
    "seconds": 263,
    "views": 15445,
-   "normal_views": 34236,
+   "normal_views": 34237,
    "ratio": 0.45
   },
   {
@@ -2463,7 +2647,7 @@
    "published": "2023-09-25",
    "seconds": 530,
    "views": 35460,
-   "normal_views": 30694,
+   "normal_views": 30695,
    "ratio": 1.16
   },
   {
@@ -2472,7 +2656,7 @@
    "published": "2023-09-23",
    "seconds": 731,
    "views": 4135,
-   "normal_views": 30694,
+   "normal_views": 30695,
    "ratio": 0.13
   },
   {
@@ -2958,7 +3142,7 @@
    "published": "2021-12-04",
    "seconds": 274,
    "views": 13922,
-   "normal_views": 24815,
+   "normal_views": 24816,
    "ratio": 0.56
   },
   {
@@ -2993,7 +3177,7 @@
    "title": "Best Background Removal - AIs Removes BG Without Green Screen And It's Amazing. [RVM]",
    "published": "2021-10-07",
    "seconds": 230,
-   "views": 29627,
+   "views": 29628,
    "normal_views": 21636,
    "ratio": 1.37
   },
@@ -3317,7 +3501,7 @@
    "title": "This AI Restores Old Photos with Damages Automatically!",
    "published": "2020-09-25",
    "seconds": 252,
-   "views": 173543,
+   "views": 173544,
    "normal_views": 62748,
    "ratio": 2.77
   },
