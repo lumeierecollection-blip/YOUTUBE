@@ -19,61 +19,46 @@
  "scenes": {
   "hook": [
    [
-    "Doctor Doom's castle hides three things",
-    1,
-    0.18
+    "Doctor Doom says not every person deserves to live.",
+    0.97,
+    0.3
    ],
    [
-    "most people walked right past.",
-    0.97,
-    0.5
-   ],
-   [
-    "most people missed.",
-    0.97,
-    0.5
+    "Watch what he's touching.",
+    1.0,
+    0.45
    ]
   ],
   "enter": [
    [
-    "As the heroes walk in, the camera pans over Doom's artifacts.",
+    "As the heroes walk into his castle, the camera pans over his artifacts.",
     1.03,
     0.4
    ]
   ],
   "globe": [
    [
-    "First, a globe that seems to show the planet Doom builds at the end.",
-    1.03,
-    0.4
-   ],
-   [
-    "First, a globe that seems to show the planet Doom builds.",
+    "There's a globe that seems to show the planet Doom builds at the end.",
     1.03,
     0.4
    ]
   ],
   "staff": [
    [
-    "Second, Rama-Tut's staff, which belongs to a Kang variant.",
-    1.03,
+    "There's Rama-Tut's staff, which belongs to a Kang variant.",
+    1.02,
     0.4
    ]
   ],
   "helmet": [
    [
-    "Third,",
-    1,
-    0.25
+    "And what he touches",
+    1.0,
+    0.18
    ],
    [
-    "a burned miniature of Kang's helmet.",
-    0.92,
-    0.45
-   ],
-   [
-    "a burned miniature of Kang's helmet.",
-    0.92,
+    "looks like a tiny Kang helmet, burned black.",
+    0.94,
     0.45
    ]
   ],
@@ -86,22 +71,12 @@
   ],
   "touch": [
    [
-    "And Doom touches that helmet",
-    1,
-    0.22
+    "So when Doom talks about who deserves to live,",
+    1.0,
+    0.2
    ],
    [
-    "as he says not every person deserves to live.",
-    0.94,
-    0.5
-   ],
-   [
-    "And Doom touches it",
-    1,
-    0.22
-   ],
-   [
-    "as he says not every person deserves to live.",
+    "that's what's under his hand.",
     0.94,
     0.5
    ]
