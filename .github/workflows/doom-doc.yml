@@ -1,0 +1,61 @@
+name: doom-doc
+# Court & Spotlight long-form documentary: Marvel's shift from Kang to Doctor Doom (platform/nrp/doom-doc).
+# The MODE file picks the job:
+#   scout: read-only candidates (Disney-owned news video with transcripts, press images, Commons, licensed music, skill repos).
+# Results are committed to claude/doom-short-v2-renders under doomdoc/<mode>/<run>-<sha>/ (never main); scouted clips are
+# kept as a short-lived artifact instead of being committed. No secrets are used and nothing is uploaded or published here.
+on:
+  push:
+    branches: ["claude/doom-documentary"]
+    paths:
+      - "platform/nrp/doom-doc/**"
+      - ".github/workflows/doom-doc.yml"
+  workflow_dispatch:
+concurrency:
+  group: doom-doc
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.m.outputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: platform/nrp/doom-doc
+      - id: m
+        run: echo "mode=$(tr -d '[:space:]' < platform/nrp/doom-doc/MODE)" >> "$GITHUB_OUTPUT"
+
+  scout:
+    needs: plan
+    if: needs.plan.outputs.mode == 'scout'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: platform/nrp/doom-doc
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rsync
+          pip3 install --quiet pillow faster-whisper "av==15.1.0" librosa matplotlib soundfile
+      - name: Scout
+        run: python3 platform/nrp/doom-doc/tools/scout.py "$RUNNER_TEMP/out" 2>&1 | tee "$RUNNER_TEMP/scout.log"; cp "$RUNNER_TEMP/scout.log" "$RUNNER_TEMP/out/" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: doomdoc-scout-clips-${{ github.run_id }}
+          path: ${{ runner.temp }}/out/video/*.mp4
+          retention-days: 7
+          if-no-files-found: ignore
+      - name: Commit the scout output (without clips) to claude/doom-short-v2-renders
+        if: always()
+        env:
+          TOKEN: ${{ github.token }}
+          EXCLUDE: "*.mp4"
+        run: bash platform/nrp/doom-doc/tools/publish-output.sh scout "$RUNNER_TEMP/out"
