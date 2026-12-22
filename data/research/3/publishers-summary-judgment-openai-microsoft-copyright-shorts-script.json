@@ -1,0 +1,47 @@
+{
+  "channel_id": "3",
+  "topic_slug": "publishers-summary-judgment-openai-microsoft-copyright",
+  "format": "shorts",
+  "hook": "Your news content might be powering AI models without your permission.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "Your news content might be powering AI models without your permission.",
+      "text_overlay": {
+        "text": "Copyright Infringement Allegations"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "In December 2026, news publishers filed for summary judgment against OpenAI in the Southern District of New York. The lawsuit claims OpenAI copied specific works for model training. How many conversations were impacted?",
+      "text_overlay": {
+        "text": "Southern District of New York"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "But the catch is a massive sample size of 20,000,000 conversations analyzed in court.",
+      "text_overlay": {
+        "text": "20,000,000 Conversations"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "ETLegalWorld reports 225,990 unique conversations used Retrieval Augmented Generation, a method that pulls external data. The publishers seek a court ruling on these inputs.",
+      "text_overlay": {
+        "text": "225,990 RAG Conversations"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Federal judges are still weighing these copyright claims in docket 1:25-md-03143.",
+      "text_overlay": {
+        "text": "Case 25-md-3143"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://storage.courtlistener.com/recap/gov.uscourts.nysd.640396/gov.uscourts.nysd.640396.2714.0.pdf",
+    "https://legal.economictimes.indiatimes.com/news/international/news-publishers-accuse-openai-of-copyright-infringement-through-chatgpt/136641063"
+  ]
+}

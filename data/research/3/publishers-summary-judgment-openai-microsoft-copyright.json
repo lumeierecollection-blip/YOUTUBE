@@ -1,0 +1,61 @@
+{
+  "topic_slug": "publishers-summary-judgment-openai-microsoft-copyright",
+  "strongest_angle": "Break down the December 2026 court filings in the Southern District of New York where news publishers pressed for summary judgment against OpenAI regarding copyright infringement across the AI pipeline, retrieval augmented generation, and model outputs.",
+  "key_facts": [
+    {
+      "fact": "In a December 2026 court filing within the Southern District of New York docket 1:25-md-03143, news plaintiffs moved for summary judgment regarding OpenAI's unauthorized copying across stages of the AI pipeline including acquisition and training.",
+      "source_url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.640396/gov.uscourts.nysd.640396.2714.0.pdf",
+      "source_name": "CourtListener",
+      "confidence": "high"
+    },
+    {
+      "fact": "According to the December 2026 court filing reported by ETLegalWorld, OpenAI's production of a 20,000,000-conversation sample included 225,990 unique conversations that invoked the RAG process.",
+      "source_url": "https://legal.economictimes.indiatimes.com/news/international/news-publishers-accuse-openai-of-copyright-infringement-through-chatgpt/136641063",
+      "source_name": "ETLegalWorld",
+      "confidence": "high"
+    },
+    {
+      "fact": "News publishers asked the US federal court in case 25-md-3143 to grant summary judgment that OpenAI infringed certain specific works copied as inputs used for retrieval augmented generation or model outputs.",
+      "source_url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.640396/gov.uscourts.nysd.640396.2612.0.pdf",
+      "source_name": "CourtListener",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Total conversation sample size",
+      "value": 20000000,
+      "unit": "conversations",
+      "source_url": "https://legal.economictimes.indiatimes.com/news/international/news-publishers-accuse-openai-of-copyright-infringement-through-chatgpt/136641063"
+    },
+    {
+      "label": "Unique conversations invoking RAG process",
+      "value": 225990,
+      "unit": "conversations",
+      "source_url": "https://legal.economictimes.indiatimes.com/news/international/news-publishers-accuse-openai-of-copyright-infringement-through-chatgpt/136641063"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "OpenAI",
+      "kind": "organization"
+    },
+    {
+      "name": "Microsoft",
+      "kind": "organization"
+    },
+    {
+      "name": "ChatGPT",
+      "kind": "object"
+    },
+    {
+      "name": "ETLegalWorld",
+      "kind": "organization"
+    },
+    {
+      "name": "Southern District of New York",
+      "kind": "place"
+    }
+  ]
+}
