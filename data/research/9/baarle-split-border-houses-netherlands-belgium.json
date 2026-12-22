@@ -1,0 +1,83 @@
+{
+  "topic_slug": "baarle-split-border-houses-netherlands-belgium",
+  "strongest_angle": "The historic border between Baarle-Hertog in Belgium and Baarle-Nassau in the Netherlands creates an intricate enclave complex consisting of 30 separate territories where international borders intersect individual buildings and front doors.",
+  "key_facts": [
+    {
+      "fact": "Baarle contains a total of 30 enclaves, comprising 22 Belgian enclaves and 8 Dutch loose pieces of territory as reported by Visit Baarle.",
+      "source_url": "https://en.visitbaarle.com/locaties/enclaves-5e43f39e38374665355357fe",
+      "source_name": "Visit Baarle",
+      "confidence": "high"
+    },
+    {
+      "fact": "The unique border split in Baarle is exemplified at Loveren 19 / Loveren 2, where a house possesses two separate house numbers and addresses in different countries.",
+      "source_url": "https://en.visitbaarle.com/locaties/huis-met-2-huisnummers-5b4718d02a5ab0a4b22cec35",
+      "source_name": "Visit Baarle",
+      "confidence": "high"
+    },
+    {
+      "fact": "The area of Baarle-Nassau in the Netherlands covers 76.30 square kilometers while Baarle-Hertog in Belgium covers 7.48 square kilometers according to Wikipedia.",
+      "source_url": "https://en.wikipedia.org/wiki/Baarle",
+      "source_name": "Wikipedia",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Total Enclaves",
+      "value": 30,
+      "unit": "enclaves",
+      "source_url": "https://en.visitbaarle.com/locaties/enclaves-5e43f39e38374665355357fe"
+    },
+    {
+      "label": "Belgian Enclaves",
+      "value": 22,
+      "unit": "enclaves",
+      "source_url": "https://en.visitbaarle.com/locaties/enclaves-5e43f39e38374665355357fe"
+    },
+    {
+      "label": "Dutch Enclaves",
+      "value": 8,
+      "unit": "enclaves",
+      "source_url": "https://en.visitbaarle.com/locaties/enclaves-5e43f39e38374665355357fe"
+    },
+    {
+      "label": "Baarle-Nassau Area",
+      "value": 76.3,
+      "unit": "square kilometers",
+      "source_url": "https://en.wikipedia.org/wiki/Baarle"
+    },
+    {
+      "label": "Baarle-Hertog Area",
+      "value": 7.48,
+      "unit": "square kilometers",
+      "source_url": "https://en.wikipedia.org/wiki/Baarle"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Baarle-Hertog",
+      "kind": "place"
+    },
+    {
+      "name": "Baarle-Nassau",
+      "kind": "place"
+    },
+    {
+      "name": "Baarle",
+      "kind": "place"
+    },
+    {
+      "name": "Loveren",
+      "kind": "place"
+    },
+    {
+      "name": "Visit Baarle",
+      "kind": "organization"
+    },
+    {
+      "name": "Wikipedia",
+      "kind": "organization"
+    }
+  ]
+}

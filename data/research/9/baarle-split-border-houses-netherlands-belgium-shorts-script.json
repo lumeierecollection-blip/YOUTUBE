@@ -1,0 +1,69 @@
+{
+  "channel_id": "9",
+  "topic_slug": "baarle-split-border-houses-netherlands-belgium",
+  "format": "shorts",
+  "hook": "What if 1 front door had 2 addresses in 2 countries?",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "What if 1 front door had 2 addresses in 2 countries?",
+      "b_roll": [
+        "Architectural map split down the middle by a national border line",
+        "Close-up of a front door with two distinct house number plaques"
+      ],
+      "text_overlay": {
+        "text": "1 House, 2 Countries"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "In Baarle, international borders intersect buildings across 30 separate enclaves. How did 1 house at Loveren 19 gain 2 addresses?",
+      "b_roll": [
+        "Satellite map showing enclave boundaries in Baarle",
+        "Street view of border markings painted across sidewalk pavement",
+        "Close-up of house exterior at Loveren 19"
+      ],
+      "text_overlay": {
+        "text": "30 Border Enclaves"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "Dutch Baarle-Nassau spans 76.3 square kilometers, but Belgian Baarle-Hertog covers 7.48 square kilometers.",
+      "b_roll": [
+        "Side-by-side area graphic comparing 76.3 sq km to 7.48 sq km",
+        "Overhead graphic highlighting Dutch and Belgian parcels"
+      ],
+      "text_overlay": {
+        "text": "76.3 km² vs 7.48 km²"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "The border cuts directly through the front door at Loveren 19. Those 30 enclaves permanently intersect international territory.",
+      "b_roll": [
+        "Detailed graphic showing border line bisecting house doorway",
+        "Close-up of Belgian house number badge beside Dutch address marker",
+        "Map view highlighting scattered enclave borders across the town"
+      ],
+      "text_overlay": {
+        "text": "Loveren 19 / Loveren 2"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Loveren 19 remains 1 home split between 2 nations.",
+      "b_roll": [
+        "Wide shot of the twin-address residence at the international border"
+      ],
+      "text_overlay": {
+        "text": "1 Home, 2 Nations"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://en.visitbaarle.com/locaties/enclaves-5e43f39e38374665355357fe",
+    "https://en.visitbaarle.com/locaties/huis-met-2-huisnummers-5b4718d02a5ab0a4b22cec35",
+    "https://en.wikipedia.org/wiki/Baarle"
+  ]
+}
