@@ -97,19 +97,22 @@ def prep_media(OUT):
         if m.get("kind") == "video":
             dst = os.path.join(PUBLIC, key + ".mp4")
             ss, tt = m.get("ss", 0), m.get("t", 30)
-            # setpts: the clip must start at timestamp 0. HLS input keeps a start offset of several seconds otherwise,
-            # and Remotion (which seeks by timestamp) then plays a different moment from the one ffmpeg, the frame
-            # strips and the soundbites (which count from the first frame) refer to. Render 3 showed drifts of 4-7 s.
-            vf = "setpts=PTS-STARTPTS," + (f"crop={m['crop']}," if m.get("crop") else "") + "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30,format=yuv420p"
+            # Clock note (found in render 3): some HLS clips start their video several seconds after the stream's
+            # own start, so the conformed file keeps a start offset S (its start_time). Remotion seeks by timestamp,
+            # which is the source's clock: the same clock as the soundbites, so "sync" needs no correction. ffmpeg
+            # strips and frame_of count frames from the first one, so a plain "in" chosen from a strip gets S added
+            # in resolve_edl. S is logged here and kept in pmedia as "offset".
+            vf = (f"crop={m['crop']}," if m.get("crop") else "") + "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30,format=yuv420p"
             p = subprocess.run(["ffmpeg", "-y", "-v", "error", "-user_agent", BROWSER_UA, "-ss", str(ss), "-i", url, "-t", str(tt), "-an", "-vf", vf,
-                                "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-g", "30", "-avoid_negative_ts", "make_zero", dst], capture_output=True, text=True, timeout=1800)
+                                "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-g", "30", dst], capture_output=True, text=True, timeout=1800)
             if p.returncode != 0 or not os.path.exists(dst):
                 if m.get("optional"): log("optional clip failed", key, p.stderr[-300:]); continue
                 raise SystemExit(f"{key}: clip failed: {p.stderr[-600:]}")
             st = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=start_time", "-of", "csv=p=0", dst], capture_output=True, text=True).stdout.strip()
-            log("clip", key, "start_time", st)
-            if st and abs(float(st)) > 0.25: raise SystemExit(f"{key}: conformed clip starts at {st}s, not 0")
-            pmedia[key] = {"src": key + ".mp4", "kind": "video", "w": 1920, "h": 1080, "dur": round(dur(dst), 2), "credit": m["credit"]}
+            off = round(float(st), 3) if st else 0.0
+            off = off if off > 0.25 else 0.0  # the usual 2-frame encoder offset is not a clock gap
+            log("clip", key, "start offset", off)
+            pmedia[key] = {"src": key + ".mp4", "kind": "video", "w": 1920, "h": 1080, "dur": round(dur(dst), 2), "credit": m["credit"], "offset": off}
             row["source_in_s"], row["source_len_s"] = ss, tt
             # a 1-frame-per-second strip of the conformed clip (10 per row, numbered by clip second) for choosing in-points
             os.makedirs(os.path.join(OUT, "strips"), exist_ok=True)
@@ -215,6 +218,8 @@ def resolve_edl(T, pmedia):
         s["end"] = shots[i + 1]["start"] if i + 1 < len(shots) else round(T["duration"], 3)
         if s["end"] <= s["start"]: raise SystemExit(f"shot {s['id']} has no length ({s['start']} -> {s['end']})")
         # sync: [cue, source second] -> the clip's in-point is chosen so that source second plays exactly at the cue
+        if s.get("in") is not None and not s.get("sync") and pmedia.get(s.get("media"), {}).get("offset"):
+            s["in"] = round(s["in"] + pmedia[s["media"]]["offset"], 3)  # strip seconds -> the clip's own clock
         if s.get("sync"):
             c, src = s.pop("sync"); s["in"] = round(src - (cue(c) - s["start"]) * s.get("rate", 1), 3)
             if s["in"] < 0: log(f"WARNING shot {s['id']}: sync wants in={s['in']}, clamped to 0"); s["in"] = 0.0
