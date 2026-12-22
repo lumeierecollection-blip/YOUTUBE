@@ -15,26 +15,18 @@ export const CLAIMS = [
   claim("V5", "Downey said he completely copped this guy's actual dialect, and re-recorded everything shot before it.", "primary_source", "kimmel", "completely copped this guy", "he re-recorded everything shot before it"),
   claim("V6", "The man behind the voice gets no credit at the end of the film, but he gets bragging rights, Downey said.", "primary_source", "kimmel", "The man behind the voice gets no credit at the end of the film", "But he gets bragging rights"),
 ];
-export const MAX_NARRATION_SECONDS = 34;
-export const MAX_VIDEO_SECONDS = 36;
+export const MAX_NARRATION_SECONDS = 40;
+export const MAX_VIDEO_SECONDS = 42;
+// One sentence per scene. It opens on where the voice was found, and ends on the man it came from.
 export const VARIANTS = [
   [
-    S("hook", "Doctor Doom's accent came from a man working at Robert Downey Junior's hotel.", ["V1"]),
-    S("empire", "Downey told Empire that part of him didn't want to go Eastern European.", ["V2"]),
-    S("note", "He wrote Doom's manifesto speech himself, and started finding the voice in a voice note.", ["V3"]),
-    S("hotel", "Then, about halfway through the shoot in England, he heard a hotel worker from Latvia.", ["V1", "V4"]),
-    S("copped", "On Kimmel, Downey said he completely copped the man's dialect.", ["V1", "V5"]),
-    S("rerecord", "Then he re-recorded everything he'd shot before.", ["V5"]),
-    S("credit", "The worker gets no credit, but, Downey says, he gets bragging rights.", ["V6"]),
-  ],
-  [
-    S("hook", "Doctor Doom's accent came from a worker at Robert Downey Junior's hotel.", ["V1"]),
-    S("empire", "Downey told Empire part of him didn't want to go Eastern European.", ["V2"]),
-    S("note", "He started finding the voice in a voice note of Doom's manifesto.", ["V3"]),
-    S("hotel", "Then, halfway through the shoot in England, he heard a hotel worker from Latvia.", ["V1", "V4"]),
-    S("copped", "On Kimmel, Downey said he completely copped the man's dialect.", ["V1", "V5"]),
-    S("rerecord", "Then he re-recorded everything he'd shot before.", ["V5"]),
-    S("credit", "The worker gets no credit, but, Downey says, he gets bragging rights.", ["V6"]),
+    S("hook", "Robert Downey Junior found Doctor Doom's voice at his hotel in England.", ["V1"]),
+    S("man", "A man from Latvia worked there, and Downey says he completely copped his dialect.", ["V1", "V5"]),
+    S("empire", "Yet he told Empire that part of him didn't want to go Eastern European.", ["V2"]),
+    S("note", "He began with a speech he wrote for Doom, recorded as a voice note.", ["V3"]),
+    S("halfway", "Then, about halfway through the shoot, he heard the hotel worker.", ["V1", "V4"]),
+    S("redo", "So he re-recorded everything shot before that.", ["V5"]),
+    S("credit", "The worker gets no credit in the film. But, Downey says, he gets bragging rights.", ["V6"]),
   ],
 ];
 export const META = {
