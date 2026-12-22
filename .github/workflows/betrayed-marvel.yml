@@ -1,7 +1,7 @@
 name: betrayed-marvel
 # Five Marvel / Avengers: Doomsday Shorts for channel slot 54 ("betrayed"). Owner request of 21 Dec 2026.
 # MODE file in platform/nrp/channels/betrayed-marvel picks the job. "research" is read-only (YouTube Data API search of
-# public Shorts, no upload); "scout" saves source pages, stills and clips; "cuts" cuts the figures out of the scouted stills; "render" renders, finishes (CC BY music bed,
+# public Shorts, no upload); "scout" saves source pages, stills and clips; "cuts" cuts the figures out of the scouted stills; "frames" draws single frames of one Short with the pictures of an earlier render (list in FRAMES); "render" renders, finishes (CC BY music bed,
 # audio check, thumbnail) and keeps each Short as an artifact preview-<short>-<run> for the approved-upload workflow.
 # SHORTS (optional) lists which Shorts to render, one folder name per line; all five when absent. Results are committed to the renders branch claude/doom-short-v2-renders under betrayed/.
 # Nothing is uploaded or published by this workflow.
@@ -103,6 +103,57 @@ jobs:
           echo "run ${GITHUB_RUN_ID}, source ${GITHUB_SHA}, mode ${MODE}, status ${{ job.status }}" > "$DEST/RUN.txt"
           git add -A; git commit -q -m "betrayed-marvel ${MODE} output, run ${GITHUB_RUN_ID}"
           for i in 1 2 3 4; do git push -q origin "HEAD:$OUTB" && break; git fetch -q --depth 1 origin "$OUTB" && git rebase -q FETCH_HEAD || true; sleep 5; done
+  frames:
+    needs: plan
+    if: needs.plan.outputs.mode == 'frames'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            platform/nrp/channels
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: browser-actions/setup-chrome@v1
+        id: chrome
+        with:
+          chrome-version: stable
+      - name: Draw the frames
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+        run: |
+          set -eo pipefail
+          sudo apt-get install -y -qq imagemagick >/dev/null
+          C=$PWD/platform/nrp/channels; L=$C/betrayed-marvel; S=$(sed -n 1p $L/FRAMES | tr -d '[:space:]'); R=$(sed -n 2p $L/FRAMES | tr -d '[:space:]')
+          git fetch -q --depth 1 origin claude/doom-short-v2-renders
+          mkdir -p /tmp/old "$RUNNER_TEMP/out"; git archive FETCH_HEAD "betrayed/render/$S/$R/render/reports/assets" "betrayed/render/$S/$R/render/reports/data.json" | tar -x -C /tmp/old --strip-components=6
+          git clone -q https://github.com/SousekiL/vox-style-video /tmp/vox; cd /tmp/vox; git checkout -q 302bc8dae33069b8fad80c6bbee23978db8f8e01
+          npm ci --no-audit --no-fund >/dev/null; npm i --no-save --no-audit --no-fund @remotion/google-fonts@4.0.537 @remotion/bundler@4.0.537 @remotion/renderer@4.0.537 >/dev/null
+          mkdir -p src/nrp public/nrp; cp -r /tmp/old/assets/. public/nrp/; cp /tmp/old/data.json src/nrp/
+          for l in $C/$S/layers/*.webp; do [ -f "$l" ] && cp "$l" public/nrp/; done
+          cp $L/remotion/*.ts* $C/$S/remotion/*.ts* $L/frames.mjs src/nrp/
+          N=$(node -p "Math.round(require('./src/nrp/data.json').duration*30)")
+          printf "import React from 'react';
+import {Composition} from 'remotion';
+import {Short as Film} from './Short';
+const Short = Film as React.FC<{check?: boolean}>;
+export const NrpRoot: React.FC = () => <Composition id=\"NrpShort\" component={Short} width={1080} height={1920} fps={30} durationInFrames={$N} defaultProps={{check: false}} />;
+" > src/nrp/Root.tsx
+          printf "import {registerRoot} from 'remotion';
+import {NrpRoot} from './Root';
+registerRoot(NrpRoot);
+" > src/nrp/index.ts
+          node src/nrp/frames.mjs $L/FRAMES public "$RUNNER_TEMP/out" 2>&1 | tee "$RUNNER_TEMP/out/run.log"
+          for d in "$RUNNER_TEMP"/out/*/; do montage "$d"*.jpg -tile 6x -geometry 300x+4+4 -background black "$RUNNER_TEMP/out/$(basename $d).jpg"; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frames-${{ github.run_id }}
+          path: ${{ runner.temp }}/out
+          retention-days: 14
   shorts:
     needs: plan
     if: needs.plan.outputs.mode == 'render'

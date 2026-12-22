@@ -53,7 +53,7 @@ export function shots(b: Beats): Shot[] {
     {name: 'slats', at: b.pharaoh + 0.1, travel: 0.6, a: look(tri, -560, 1980, -8, 11), b: {d: 1800, yaw: tri.turn + 2}},
     {name: 'low', at: b.twenty + 0.45, travel: 0.5, a: {x: 3000, y: -190, z: -1880, d: 1500, yaw: -82, pitch: 4}, b: {x: 3500, z: -1960, yaw: -72}},
     {name: 'war', at: b.twenty + 1.55, travel: 0.7, a: look(war, -900, 2700, 4, 9), b: {d: 2560, yaw: war.turn - 2}},
-    {name: 'slay', at: b.ultron - 0.05, travel: 0.45, a: onStrip(BOX.order, TURN.order, 950, 1300, -8, 3), b: {d: 1220}},
+    {name: 'slay', at: b.ultron - 0.05, travel: 0.45, a: onStrip(BOX.order, TURN.order, 800, 1340, -8, 3), b: {d: 1250}},
     {name: 'beg', at: b.begs + 0.15, travel: 0.5, a: onStrip(BOX.blast, 0, 700, 1650, 9, 2), b: {d: 1580}},
     {name: 'fool', at: b.youll + 0.2, travel: 0.4, a: onStrip(BOX.blast, 0, 1045, 1230, -5, 3), b: {d: 1190}},
     {name: 'stands', at: b.still - 0.3, travel: 0.5, a: onStrip(BOX.stands, TURN.stands, 850, 1420, 12, 1), b: {d: 1300, yaw: war.turn + TURN.stands + 5}},
@@ -76,5 +76,5 @@ export const FLOOR = {
   sum: {p: 'duel', x: 60, z: -400, size: 178, stretch: 1.75, wide: 5.6},
   y1964: {p: 'space', x: 0, z: 300, size: 230, stretch: 1.6, wide: 1.95},
   name: {p: 'tri', x: 0, z: 290, size: 190, stretch: 1.6, wide: 3.7},
-  y1984: {p: 'war', x: 0, z: 480, size: 330, stretch: 1.8, wide: 1.95},
+  y1984: {p: 'war', x: 0, z: 380, size: 290, stretch: 1.8, wide: 1.95},
 } as const;

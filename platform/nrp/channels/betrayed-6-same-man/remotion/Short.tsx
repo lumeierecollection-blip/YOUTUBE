@@ -177,12 +177,12 @@ const Film: React.FC<{t: number}> = ({t}) => {
   const burn = `linear-gradient(transparent ${y}%, #000 ${y + 9}%)`, ember = `linear-gradient(transparent ${y - 3}%, #000 ${y + 3}%, #000 ${y + 8}%, transparent ${y + 14}%)`;
   return (
     <At p={PLACES.film}>
-      <Slab b={BOX.hall} k="hall" border={0}><Footage k="hall" t={t} t0={leave('hall') + 0.1} len={2.9} /></Slab>
+      <Slab b={BOX.hall} k="hall" border={0}><Footage k="hall" t={t} t0={leave('hall') + 0.1} len={2.2} /></Slab>
       <Figure k="doomFilm" b={BOX.doom} />
       <Block x={BOX.doom.x} top={-262} z={120} w={2100} h={262} d={170} c={['#12231D', '#0A1511', '#1D372D']} />
       <Block x={b.x} top={b.top + b.h - 8} z={b.z} w={330} h={-(b.top + b.h) + 8} d={250} c={['#1B332A', '#0D1B16', '#2B4C3F']} />
       <Figure k="kangFilm" b={b} />
-      {p > 0 ? <><Figure k="kangFilm" b={{...b, z: b.z + 2}} filter="grayscale(1) contrast(1.35) brightness(.2)" mask={burn} probe={false} />{p < 1 ? <Figure k="kangFilm" b={{...b, z: b.z + 4}} filter="grayscale(1) sepia(1) saturate(9) hue-rotate(-18deg) brightness(1.25)" mask={ember} probe={false} /> : null}</> : null}
+      {p > 0 ? <><Figure k="kangFilm" b={{...b, z: b.z + 2}} filter="grayscale(1) contrast(1.2) brightness(.5)" mask={burn} probe={false} />{p < 1 ? <Figure k="kangFilm" b={{...b, z: b.z + 4}} filter="grayscale(1) sepia(1) saturate(9) hue-rotate(-18deg) brightness(1.25)" mask={ember} probe={false} /> : null}</> : null}
     </At>
   );
 };

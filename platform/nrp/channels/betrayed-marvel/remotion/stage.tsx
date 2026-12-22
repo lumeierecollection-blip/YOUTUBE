@@ -118,12 +118,13 @@ export const Block: React.FC<{x: number; top: number; z: number; w: number; h: n
   </div>
 );
 
-/** Added words lying on the floor, stretched away from the camera so that they read at a low angle. */
+/** Added words lying on the floor, stretched away from the camera so that they read at a low angle. The box is only as wide
+ * as the words: in a wider one Chrome left the far half of the words undrawn (Short 6, run 51120791433). */
 export const Floor: React.FC<{id: string; x: number; z: number; size: number; on: number; color?: string; stretch?: number; rz?: number; font?: string; spacing?: string; children: React.ReactNode}> = ({id, x, z, size, on, color = PAPER, stretch = 1.8, rz = 0, font = ANTON, spacing, children}) => {
   const c = useContext(CamCtx), p = useContext(PlaceCtx), v = local(p, x, 0, z);
   if (on <= 0.01 || project(c, v.x, 0, v.z).depth < 320) return null;
   return (
-    <div style={{position: 'absolute', left: -1500, top: -size * 0.65, width: 3000, height: size * 1.3, transform: `translate3d(${x}px,-1px,${z}px) rotateX(90deg) rotateZ(${rz}deg) scaleY(${stretch})`, textAlign: 'center'}}>
+    <div style={{position: 'absolute', left: 0, top: -size * 0.65, height: size * 1.3, transform: `translate3d(calc(${x}px - 50%),-1px,${z}px) rotateX(90deg) rotateZ(${rz}deg) scaleY(${stretch})`, textAlign: 'center'}}>
       <div {...(on > 0.12 ? {'data-words': id} : {})} style={{display: 'inline-block', opacity: on, fontFamily: font, fontWeight: font === ANTON ? 400 : 800, fontSize: size, lineHeight: 1.3, letterSpacing: spacing, color, whiteSpace: 'nowrap'}}>{children}</div>
     </div>
   );
