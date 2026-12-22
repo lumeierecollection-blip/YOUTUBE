@@ -1,69 +1,87 @@
-// betrayed Short 4: Doctor Doom's accent came from a hotel worker. One comic page (see comic.tsx): Downey on Good Morning
-// America in footage, the Hall H reveal with his Kimmel words in a balloon, Doom in the field with his Empire words in a
-// balloon, the featurette footage for the voice note, Doom's mask for the halfway point, the poster panel stamped
-// RE-RECORDED and a BRAGGING RIGHTS burst. Balloons hold only words Downey said, as the named source quotes them.
+// betrayed Short 4: where Doctor Doom's accent came from. The paper world (paper.tsx, after vox-style-video and the
+// cinematic-camera skill) on warm paper: the story as a production timeline down the left margin, whole colour prints of
+// the interviews and official stills, Downey's own quoted words highlighted as they are said, and a drawn bar of the shoot
+// that marks the halfway point and the part he re-recorded. The camera travels down and pulls back at the end.
 import React from 'react';
-import {useCurrentFrame} from 'remotion';
-import {T, SC, FPS, camera, Box} from './kit';
-import {Panel, Reel, Stamp, Burst, Balloon, Masthead, ComicFrame, jolt, PAPER} from './comic';
+import {interpolate} from 'remotion';
+import {T, SC, SERIF, INTER, ANTON, camera, appear, clamp, out3, Box, Quote} from './kit';
+import {Look, Print, PClip, DrawnCard, Label, Headline, Node, Thread, PaperFrame} from './paper';
 
-const CYAN = '#5FE3F0';
-const W = 1000, H = 1250, G = 40, R2 = W + G;
+const L: Look = {paper: '#F0E9DC', ink: '#141210', accent: '#C2372B', second: '#1E7A4C'};
 const B: Record<string, Box> = {
-  gmaC: {x: 0, y: 0, w: W, h: H},
-  rdjDoom: {x: R2, y: 0, w: W, h: H},
-  doomField: {x: 0, y: H + G, w: W, h: H},
-  seatC: {x: R2, y: H + G, w: W, h: H},
-  doomGreen: {x: 0, y: 2 * (H + G), w: W, h: H},
-  doomPoster: {x: R2, y: 2 * (H + G), w: W, h: H},
+  gmaC: {x: 50, y: 640, w: 980, h: 1050},
+  rdjDoom: {x: 50, y: 2190, w: 980, h: 1050},
+  doomField: {x: 50, y: 3730, w: 980, h: 1050},
+  seatC: {x: 50, y: 5280, w: 980, h: 1050},
+  shoot: {x: 50, y: 6830, w: 980, h: 900},
+  doomPoster: {x: 50, y: 8230, w: 980, h: 1150},
 };
-const cx = (k: string) => B[k].x + B[k].w / 2;
-const cy = (k: string) => B[k].y + B[k].h / 2;
-const END = SC[6].start;
+const QB = {bg: '#FBF9F4', size: 38};
 
 const cam = camera([
-  {at: 0, fx: W + G / 2, fy: 200, z: 0.6, travel: 0},
-  {at: 1.1, fx: cx('gmaC'), fy: cy('gmaC') - 30, z: 1.0, travel: 1.0},
-  {at: SC[1].start + 0.3, fx: cx('rdjDoom'), fy: cy('rdjDoom'), z: 1.0, travel: 0.6, rot: -1},
-  {at: SC[2].start + 0.3, fx: cx('doomField'), fy: cy('doomField'), z: 1.0, travel: 0.6, rot: 1},
-  {at: SC[3].start + 0.3, fx: cx('seatC'), fy: cy('seatC'), z: 1.0, travel: 0.6},
-  {at: SC[4].start + 0.3, fx: cx('doomGreen'), fy: cy('doomGreen'), z: 1.0, travel: 0.6, rot: -1},
-  {at: SC[5].start + 0.3, fx: cx('doomPoster'), fy: cy('doomPoster'), z: 1.0, travel: 0.6},
-  {at: T(6, 'br') - 0.2, fx: cx('doomPoster'), fy: cy('doomPoster') + 80, z: 1.08, travel: 0.8},
-  {at: T(6, 'br') + 1.6, fx: W + G / 2, fy: 1900, z: 0.36, travel: 1.0},
+  {at: 0, fx: 540, fy: 1050, z: 1.0, travel: 0},
+  {at: SC[1].start + 0.25, fx: 540, fy: 2730, z: 1.0, travel: 0.7},
+  {at: SC[2].start + 0.25, fx: 540, fy: 4270, z: 1.0, travel: 0.7},
+  {at: SC[3].start + 0.25, fx: 540, fy: 5820, z: 1.0, travel: 0.7},
+  {at: SC[4].start + 0.25, fx: 540, fy: 7280, z: 1.0, travel: 0.7},
+  {at: SC[6].start + 0.25, fx: 540, fy: 8820, z: 1.0, travel: 0.7},
+  {at: T(6, 'br') + 0.9, fx: 540, fy: 5900, z: 0.4, travel: 1.0},
 ]);
 
-const World: React.FC<{t: number}> = ({t}) => (
+/** the shoot as a bar: it fills to halfway when he hears the worker, then everything before is marked re-recorded */
+const ShootBar: React.FC<{t: number}> = ({t}) => {
+  const fill = interpolate(t, [SC[4].start, T(4, 'ha') + 0.3], [0, 0.5], {...clamp, easing: out3});
+  const mark = appear(t, T(4, 'wk'), 0.3);
+  const re = interpolate(t, [T(5, 're') - 0.1, T(5, 'sh') + 0.3], [0, 1], {...clamp, easing: out3});
+  const W = 860;
+  return (
+    <div style={{position: 'absolute', left: 48, top: 110, width: W}}>
+      <div style={{fontFamily: SERIF, fontWeight: 900, fontSize: 70, color: L.ink}}>The shoot</div>
+      <div style={{position: 'relative', marginTop: 40, width: W, height: 120, background: 'rgba(20,18,16,.08)', border: `4px solid ${L.ink}`}}>
+        <div style={{position: 'absolute', left: 0, top: 0, bottom: 0, width: W * fill, background: L.second}} />
+        <div style={{position: 'absolute', left: 0, top: 0, bottom: 0, width: (W / 2) * re, backgroundImage: `repeating-linear-gradient(45deg, ${L.accent} 0 18px, transparent 18px 36px)`, opacity: 0.9}} />
+        <div style={{position: 'absolute', left: W / 2 - 3, top: -40, width: 6, height: 200, background: L.ink, opacity: mark}} />
+      </div>
+      <div style={{position: 'absolute', left: W / 2 + 20, top: 290, width: 420, fontFamily: INTER, fontWeight: 800, fontSize: 34, lineHeight: 1.1, color: L.ink, opacity: mark, textTransform: 'uppercase'}}>Halfway: he hears the hotel worker</div>
+      <div style={{position: 'absolute', left: 0, top: 470, width: W / 2, fontFamily: ANTON, fontSize: 70, lineHeight: 1, color: L.accent, opacity: re}}>RE-RECORDED</div>
+      <div style={{position: 'absolute', left: 0, top: 560, width: W / 2 - 20, fontFamily: INTER, fontWeight: 600, fontSize: 30, lineHeight: 1.2, color: 'rgba(20,18,16,.7)', opacity: re}}>Everything shot before that</div>
+    </div>
+  );
+};
+
+const world = (t: number) => (
   <>
-    <Masthead x={0} y={-420} w={2 * W + G} lines={[["DOOM'S VOICE", PAPER], ['WAS BORROWED', CYAN]]} size={160} t={t} out={0.7} />
-    <Reel k="gmaC" b={B.gmaC} t={t} t0={0} len={4.0} off={SC[1].start + 0.1} />
-    <Panel k="rdjDoom" b={B.rdjDoom} t={t} on={SC[1].start - 0.1} off={SC[2].start + 0.1} pos="50% 30%" />
-    <Balloon t={t} t0={T(1, 'co') - 0.5} x={B.rdjDoom.x + 70} y={B.rdjDoom.y + 760} w={860} text={'"COMPLETELY COPPED THIS GUY\'S ACTUAL DIALECT"'} tail={[B.rdjDoom.x + 560, B.rdjDoom.y + 520]} size={58} who="Downey on Kimmel, via Martin Cid Magazine" until={SC[2].start + 0.2} />
-    <Panel k="doomField" b={B.doomField} t={t} on={SC[2].start - 0.1} off={SC[3].start + 0.1} pos="50% 35%" />
-    <Balloon t={t} t0={T(2, 'em') - 0.1} x={B.doomField.x + 70} y={B.doomField.y + 90} w={860} text={'"PART OF ME DIDN\'T WANT TO GO EASTERN EUROPEAN."'} tail={[B.doomField.x + 520, B.doomField.y + 540]} size={58} who="Downey to Empire, via ComicBookMovie.com" until={SC[3].start + 0.2} />
-    <Reel k="seatC" b={B.seatC} t={t} t0={SC[3].start - 0.05} len={2.6} off={SC[4].start + 0.1} />
-    <Panel k="doomGreen" b={B.doomGreen} t={t} on={SC[4].start - 0.1} off={SC[5].start + 0.1} pos="50% 40%" />
-    <Panel k="doomPoster" b={B.doomPoster} t={t} on={SC[5].start - 0.1} pos="50% 35%" />
-    <Stamp t={t} t0={T(5, 're') - 0.05} x={B.doomPoster.x + 140} y={B.doomPoster.y + 180} text="RE-RECORDED" c="#E5392F" size={110} rot={-8} />
-    <Stamp t={t} t0={T(6, 'no') - 0.05} x={B.doomPoster.x + 220} y={B.doomPoster.y + 420} text="NO CREDIT" c={PAPER} size={96} rot={5} />
-    <Burst t={t} t0={T(6, 'br') - 0.6} x={B.doomPoster.x + 500} y={B.doomPoster.y + 860} r={240} text="BRAGGING RIGHTS" c={CYAN} size={70} />
+    {/* the production timeline down the left margin */}
+    <Thread t={t} color={L.accent} pts={[[90, 1690], [90, 3340], [90, 4890], [90, 6440], [90, 8180]]} ts={[SC[1].start - 0.3, SC[2].start, SC[3].start, SC[4].start, SC[6].start]} />
+
+    <Headline t={t} t0={0} x={50} y={100} w={980} text="DOOM'S VOICE" color={L.ink} size={120} font="anton" />
+    <Headline t={t} t0={T(0, 'vo')} x={50} y={240} w={980} text="WAS BORROWED" color={L.accent} size={120} align="right" font="anton" />
+    <Quote t={t} t0={T(0, 'vo') + 0.2} x={50} y={420} w={980} src="Martin Cid Magazine, on Downey on Jimmy Kimmel Live" parts={[['Doctor Doom\u2019s voice came from ', null], ['a Latvian man working at his hotel in England', T(0, 'ho')]]} {...QB} />
+    <PClip k="gmaC" b={B.gmaC} t={t} t0={0} len={4.0} rot={-0.3} />
+
+    <Label t={t} t0={SC[1].start} x={60} y={1860} w={960} title="Downey on Jimmy Kimmel Live" sub="Pictured: Downey unmasks as Doom, Hall H, July 2024 · Disney press photo" L={L} size={34} />
+    <Quote t={t} t0={T(1, 'la') + 0.3} x={50} y={1990} w={980} src="Downey, via Martin Cid Magazine" parts={[['', null], ['completely copped', T(1, 'co')], [' this guy\u2019s actual dialect', null]]} {...QB} size={48} />
+    <Print k="rdjDoom" b={B.rdjDoom} t={t} t0={SC[1].start - 0.1} rot={0.4} pos="50% 30%" />
+
+    <Node t={t} t0={SC[2].start} x={90} y={3420} label="BUT, HE TOLD EMPIRE" color={L.accent} paper={L.paper} size={40} />
+    <Quote t={t} t0={T(2, 'em')} x={50} y={3490} w={980} src="Downey to Empire, via ComicBookMovie.com" parts={[['Part of me didn\u2019t want to ', null], ['go Eastern European', T(2, 'ea')], ['.', null]]} {...QB} size={48} />
+    <Print k="doomField" b={B.doomField} t={t} t0={SC[2].start - 0.1} rot={-0.4} pos="50% 30%" />
+
+    <Node t={t} t0={SC[3].start} x={90} y={4970} label="FIRST: A VOICE NOTE" color={L.accent} paper={L.paper} size={40} />
+    <Quote t={t} t0={T(3, 'sp')} x={50} y={5040} w={980} src="Downey, via ComicBookMovie.com" parts={[['I laid down ', null], ['this voice note', T(3, 'vn')], [' of him addressing his people', null]]} {...QB} />
+    <PClip k="seatC" b={B.seatC} t={t} t0={SC[3].start - 0.05} len={2.6} rot={0.3} />
+
+    <Node t={t} t0={SC[4].start} x={90} y={6520} label="THEN, HALFWAY THROUGH" color={L.accent} paper={L.paper} size={40} />
+    <Quote t={t} t0={T(4, 'ha') - 0.1} x={50} y={6590} w={980} src="Martin Cid Magazine" parts={[['This happened ', null], ['about halfway through the shoot', T(4, 'ha') + 0.2]]} {...QB} />
+    <DrawnCard b={B.shoot} t={t} t0={SC[4].start} L={L} label="Illustration of what Downey describes" bg="#F7F1E6" rot={-0.3}>
+      <ShootBar t={t} />
+    </DrawnCard>
+
+    <Node t={t} t0={SC[6].start} x={90} y={8160} label="THE WORKER" color={L.accent} paper={L.paper} size={40} />
+    <Print k="doomPoster" b={B.doomPoster} t={t} t0={SC[6].start - 0.1} rot={0.3} pos="50% 30%" />
+    <Quote t={t} t0={T(6, 'no') - 0.2} x={50} y={8240} w={980} src="Martin Cid Magazine" parts={[['The man behind the voice gets ', null], ['no credit', T(6, 'no')], [' at the end of the film', null]]} {...QB} />
+    <Quote t={t} t0={T(6, 'br') - 0.5} x={110} y={9060} w={860} src="Martin Cid Magazine" parts={[['But he gets ', null], ['bragging rights', T(6, 'br')]]} {...QB} size={56} />
   </>
 );
 
-export const Short: React.FC = () => {
-  const t = useCurrentFrame() / FPS;
-  const caps: [number, string, string][] = [
-    [0, 'THE VOICE', 'found at a hotel in England'],
-    [SC[1].start, 'KIMMEL', '15 December 2026'],
-    [SC[2].start, 'EMPIRE', 'Downey, before the shoot'],
-    [SC[3].start, 'A VOICE NOTE', "Doom's manifesto speech"],
-    [SC[4].start, 'HALFWAY', 'through the shoot'],
-    [SC[5].start, 'START AGAIN', 'everything shot before'],
-    [END, 'THE WORKER', ''],
-  ];
-  return (
-    <ComicFrame t={t} c={cam(t)} shake={jolt(t, T(5, 're'), 12) + jolt(t, T(6, 'br'), 8)} caps={caps}>
-      <World t={t} />
-    </ComicFrame>
-  );
-};
+export const Short: React.FC = () => <PaperFrame cam={cam} L={L} world={world} seed={5} />;

@@ -1,4 +1,4 @@
-// betrayed Short 6: Doctor Doom once wondered if he was Kang. Look: one giant comic page in ink-black space. The panels
+// betrayed Short 6: Doctor Doom once wondered if he was Kang. Look: the paper world (vox-style-video editorial, cinematic camera); the real comic panels as prints. The panels
 // are the real ones, plain ink until the camera reaches them, then colour prints in dot by dot. A green thread (Doom) and
 // a violet thread (Kang) run twisted together through the gutters; the violet one is cut at "you fool".
 import { dirname } from "node:path";
@@ -10,7 +10,7 @@ const FF = { page: "https://comicsarcheology.com/index.php/2020/08/02/fantastic-
 const SW = { page: "https://www.cbr.com/doctor-doom-kang-related/", credit: "SECRET WARS #4, 1984 · SHOOTER, LAYTON · © MARVEL", rights: "single comic panel shown for commentary", url: "https://static0.cbrimages.com/wordpress/wp-content/uploads/2017/05/secret-wars-4.jpg", fallback: "comics/secret-wars-4.jpg" };
 export default makeChannel({
   HERE,
-  look: "one giant comic page: real panels in ink until the camera arrives, colour printed in by halftone dots, a green and a violet thread twisted through the gutters, the violet one cut when Kang is shot",
+  look: "paper world after vox-style-video and the cinematic-camera skill, real comic panels as prints (earlier comic page: real panels in ink until the camera arrives, colour printed in by halftone dots, a green and a violet thread twisted through the gutters, the violet one cut when Kang is shot",
   MEDIA: {
     faces: { ...FF, url: UP + "image015-2.jpg", fallback: "comics/ff-annual-2-same-man.jpg", crop: "596:560:629:4", subject: "Rama-Tut and Doctor Doom face to face" },
     space: { ...FF, url: UP + "image011-2.jpg", fallback: "comics/ff-annual-2-space.jpg", crop: "642:667:730:0", subject: "Doctor Doom drawn out of space by Rama-Tut's ship" },
@@ -24,7 +24,7 @@ export default makeChannel({
     hall: { clip: true, src: "video/disney-doomsday-2.mp4", ss: 83.4, t: 2.9, vf: "crop=iw:ih*0.74", credit: "MARVEL STUDIOS FOOTAGE VIA DISNEY", rights: "Avengers: Doomsday footage on Disney's own page; muted", subject: "Doctor Doom in his castle (trailer footage)" },
     mask: { src: "images/looper-small-08.jpg", credit: "MARVEL STUDIOS VIA LOOPER", rights: "Marvel Studios still as published by Looper", subject: "Doctor Doom, close-up of the mask" },
   },
-  SCENE_PICS: [["faces"], ["space", "rama"], ["whatif"], ["rule"], ["kangQ"], ["order"], ["blast"], ["stands", "faces"], ["hall", "mask"]],
+  SCENE_PICS: [["faces"], ["space", "rama"], ["whatif"], ["rule"], ["kangQ"], ["order"], ["order", "blast"], ["order", "blast", "stands"], ["hall"]],
   BEATS: [
     { wo: ["^wondered", 0.9], ka: ["^kang", 1.8] },
     { ph: ["^pharaoh", 1.6], ra: ["^rama", 3.0] },

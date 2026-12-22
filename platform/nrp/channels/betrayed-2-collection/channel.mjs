@@ -7,7 +7,7 @@ import { makeChannel } from "../betrayed-marvel/engine.mjs";
 const HERE = dirname(fileURLToPath(import.meta.url));
 export default makeChannel({
   HERE,
-  look: "comic page: Spider-Man's still printed in and tinted green as he freezes, Doom's castle, a roster panel of the frozen heroes, Deadpool and Wolverine, a question burst, Doom in footage; one camera over the page, yellow caption boxes",
+  look: "paper world after vox-style-video and the cinematic-camera skill (earlier comic page: Spider-Man's still printed in and tinted green as he freezes, Doom's castle, a roster panel of the frozen heroes, Deadpool and Wolverine, a question burst, Doom in footage; one camera over the page, yellow caption boxes",
   MEDIA: {
     spidey: { src: "images/slashfilm-spidey-00.jpg", credit: "SONY PICTURES VIA /FILM", rights: "Spider-Man: Brand New Day still (Sony Pictures), as published by /Film", subject: "Tom Holland's Spider-Man, masked (Spider-Man: Brand New Day still)" },
     doomCastle: { src: "images/looper-small-06.jpg", credit: "MARVEL STUDIOS VIA LOOPER", rights: "Marvel Studios still as published by Looper", subject: "Doctor Doom with the Latverian witches behind him, in his castle" },

@@ -1,105 +1,92 @@
-// betrayed Short 5: what you missed if you left at the credits. One comic page (see comic.tsx): the key art beside the red
-// Hulk (a labelled reference still from Brave New World), two drawn record panels for the songs, Doom for MF DOOM's
-// persona, Professor X with the salute Den of Geek quotes, and the Savage Land cover beside Battleworld in footage.
+// betrayed Short 5: what plays in the Avengers: Doomsday credits. The paper world (paper.tsx, after vox-style-video and the
+// cinematic-camera skill) on light paper: the credits as a roll down the left margin, from the post-credits Hulk back to the
+// two songs, MF DOOM, the salute to Patrick Stewart and Battleworld; records drawn on the paper for the songs, whole colour
+// prints for the stills, and Looper and Den of Geek's own words highlighted as they are said. The film's Hulk and the
+// Savage Land have no released still, so those prints are labelled as references. The camera pulls back at the end.
 import React from 'react';
-import {useCurrentFrame} from 'remotion';
-import {ANTON, INTER, T, SC, FPS, camera, appear, Box} from './kit';
-import {Panel, Reel, DrawnPanel, Burst, Masthead, ComicFrame, jolt, PAPER, INK, COMIC, BOXY} from './comic';
+import {T, SC, SERIF, ANTON, camera, appear, Box, Quote} from './kit';
+import {Look, Note, Print, PClip, DrawnCard, Headline, Node, Thread, PaperFrame} from './paper';
 
-const GOLD = '#F2C14E';
-const GREEN = '#5CF08F';
-const RED = '#FF5B47';
-const W = 1000, H = 1250, G = 40, R2 = W + G;
+const L: Look = {paper: '#ECE7DC', ink: '#141210', accent: '#B8322A', second: '#1E7A4C'};
 const B: Record<string, Box> = {
-  keyart: {x: 0, y: 0, w: W, h: H},
-  redHulk: {x: R2, y: 0, w: W, h: H},
-  acdc: {x: 0, y: H + G, w: W, h: H},
-  caps: {x: R2, y: H + G, w: W, h: H},
-  doomCastle: {x: 0, y: 2 * (H + G), w: W, h: H},
-  xavier: {x: R2, y: 2 * (H + G), w: W, h: H},
-  savage: {x: 0, y: 3 * (H + G), w: W, h: H},
-  worldC: {x: R2, y: 3 * (H + G), w: W, h: H},
+  redHulk: {x: 50, y: 640, w: 980, h: 1050},
+  bib: {x: 50, y: 2190, w: 980, h: 900},
+  caps: {x: 50, y: 3590, w: 980, h: 900},
+  doomCastle: {x: 50, y: 5000, w: 980, h: 1050},
+  xavier: {x: 50, y: 6550, w: 980, h: 1050},
+  savage: {x: 50, y: 8100, w: 980, h: 1050},
+  worldC: {x: 380, y: 8790, w: 640, h: 380},
 };
-const cx = (k: string) => B[k].x + B[k].w / 2;
-const cy = (k: string) => B[k].y + B[k].h / 2;
+const QB = {bg: '#FBF9F4', size: 38};
 
 const cam = camera([
-  {at: 0, fx: W + G / 2, fy: 200, z: 0.6, travel: 0},
-  {at: 1.1, fx: cx('keyart'), fy: cy('keyart') - 40, z: 1.0, travel: 1.0},
-  {at: T(0, 're') - 0.1, fx: cx('redHulk'), fy: cy('redHulk'), z: 1.0, travel: 0.6, rot: 1},
-  {at: SC[1].start + 0.3, fx: cx('acdc'), fy: cy('acdc'), z: 1.0, travel: 0.6},
-  {at: SC[2].start + 0.3, fx: cx('caps'), fy: cy('caps'), z: 1.0, travel: 0.6, rot: -1},
-  {at: SC[3].start + 0.3, fx: cx('doomCastle'), fy: cy('doomCastle'), z: 1.0, travel: 0.6},
-  {at: SC[4].start + 0.3, fx: cx('xavier'), fy: cy('xavier'), z: 1.0, travel: 0.6, rot: 1},
-  {at: SC[5].start + 0.3, fx: cx('savage'), fy: cy('savage'), z: 1.0, travel: 0.6},
-  {at: T(5, 'bw') - 0.1, fx: cx('worldC'), fy: cy('worldC'), z: 1.0, travel: 0.6, rot: -1},
-  {at: T(5, 'bw') + 2.0, fx: W + G / 2, fy: 2550, z: 0.3, travel: 1.0},
+  {at: 0, fx: 540, fy: 1050, z: 1.0, travel: 0},
+  {at: SC[1].start + 0.25, fx: 540, fy: 2680, z: 1.0, travel: 0.7},
+  {at: SC[2].start + 0.25, fx: 540, fy: 4080, z: 1.0, travel: 0.7},
+  {at: SC[3].start + 0.25, fx: 540, fy: 5540, z: 1.0, travel: 0.7},
+  {at: SC[4].start + 0.25, fx: 540, fy: 7090, z: 1.0, travel: 0.7},
+  {at: SC[5].start + 0.25, fx: 540, fy: 8640, z: 1.0, travel: 0.7},
+  {at: T(5, 'bw') + 1.6, fx: 540, fy: 5200, z: 0.38, travel: 1.0},
 ]);
 
 const Record: React.FC<{t: number; on: number; c: string; song: string; artist: string; sub: string}> = ({t, on, c, song, artist, sub}) => {
-  const spin = Math.max(0, t - on) * 220;
+  const spin = Math.max(0, t - on) * 200;
   const p = appear(t, on, 0.4);
   return (
     <>
-      <div style={{position: 'absolute', left: W / 2 - 330, top: 150, width: 660, height: 660, borderRadius: '50%', background: 'repeating-radial-gradient(circle, #111 0 6px, #1c1c22 6px 9px)', boxShadow: '0 30px 60px rgba(0,0,0,.6)', transform: `rotate(${spin}deg) scale(${0.85 + 0.15 * p})`, opacity: p}}>
-        <div style={{position: 'absolute', left: 230, top: 230, width: 200, height: 200, borderRadius: '50%', background: c}} />
-        <div style={{position: 'absolute', left: 318, top: 318, width: 24, height: 24, borderRadius: '50%', background: INK}} />
-        <div style={{position: 'absolute', left: 270, top: 60, width: 120, height: 10, background: 'rgba(255,255,255,.18)', borderRadius: 5}} />
+      <div style={{position: 'absolute', left: 478 - 260, top: 70, width: 520, height: 520, borderRadius: '50%', background: 'repeating-radial-gradient(circle, #141414 0 6px, #24242a 6px 9px)', boxShadow: '0 20px 40px rgba(40,32,20,.35)', transform: `rotate(${spin}deg) scale(${0.85 + 0.15 * p})`, opacity: p}}>
+        <div style={{position: 'absolute', left: 180, top: 180, width: 160, height: 160, borderRadius: '50%', background: c}} />
+        <div style={{position: 'absolute', left: 250, top: 250, width: 20, height: 20, borderRadius: '50%', background: '#141210'}} />
+        <div style={{position: 'absolute', left: 210, top: 46, width: 100, height: 8, background: 'rgba(255,255,255,.2)', borderRadius: 4}} />
       </div>
-      <div style={{position: 'absolute', left: 40, right: 40, top: 860, textAlign: 'center', opacity: appear(t, on + 0.3, 0.3)}}>
-        <div style={{fontFamily: COMIC, fontSize: 104, lineHeight: 1, color: PAPER}}>{song}</div>
-        <div style={{fontFamily: ANTON, fontSize: 60, letterSpacing: '0.08em', color: c, marginTop: 10}}>{artist}</div>
-        <div style={{fontFamily: INTER, fontWeight: 700, fontSize: 30, color: 'rgba(246,239,221,.7)', marginTop: 6}}>{sub}</div>
+      <div style={{position: 'absolute', left: 30, right: 30, top: 600, textAlign: 'center', opacity: appear(t, on + 0.25, 0.3)}}>
+        <div style={{fontFamily: SERIF, fontWeight: 900, fontSize: 92, lineHeight: 1, color: L.ink}}>{song}</div>
+        <div style={{fontFamily: ANTON, fontSize: 56, letterSpacing: '0.08em', color: c, marginTop: 12}}>{artist}</div>
       </div>
     </>
   );
 };
 
-const Note: React.FC<{b: Box; t: number; t0: number; text: string}> = ({b, t, t0, text}) => {
-  const p = appear(t, t0, 0.3);
-  return p <= 0 ? null : <div style={{position: 'absolute', left: b.x, top: b.y + b.h - 92, width: b.w, padding: '14px 26px', boxSizing: 'border-box', background: 'rgba(10,9,17,.82)', fontFamily: INTER, fontWeight: 700, fontSize: 26, lineHeight: 1.25, color: 'rgba(246,239,221,.86)', opacity: p}}>{text}</div>;
-};
-
-const World: React.FC<{t: number}> = ({t}) => (
+const world = (t: number) => (
   <>
-    <Masthead x={0} y={-420} w={2 * W + G} lines={[['STAY FOR', PAPER], ['THE CREDITS', GOLD]]} size={170} t={t} out={0.7} />
-    <Panel k="keyart" b={B.keyart} t={t} on={-2} off={T(0, 're')} pos="50% 30%" />
-    <Panel k="redHulk" b={B.redHulk} t={t} on={T(0, 're') - 0.5} off={SC[1].start + 0.1} pos="50% 30%" />
-    <Note b={B.redHulk} t={t} t0={T(0, 're')} text="For reference: Red Hulk in Captain America: Brave New World (2025). The film's Hulk is not identified." />
-    <DrawnPanel b={B.acdc} t={t} on={SC[1].start - 0.1} off={SC[2].start + 0.1} bg="#2A1A10" label="AS THE END CREDITS BEGIN">
-      <Record t={t} on={SC[1].start + 0.15} c={GOLD} song="BACK IN BLACK" artist="AC/DC" sub="01 · music" />
-    </DrawnPanel>
-    <DrawnPanel b={B.caps} t={t} on={SC[2].start - 0.1} off={SC[3].start + 0.4} bg="#0E2A1C" label="THEN">
-      <Record t={t} on={SC[2].start + 0.15} c={GREEN} song="ALL CAPS" artist="MADVILLAIN" sub="MF DOOM & Madlib" />
-    </DrawnPanel>
-    <Panel k="doomCastle" b={B.doomCastle} t={t} on={SC[3].start - 0.1} off={SC[4].start + 0.1} pos="50% 35%" />
-    <Burst t={t} t0={T(3, 'dd') - 0.3} x={B.doomCastle.x + 500} y={B.doomCastle.y + 230} r={210} text="MF DOOM = DOOM" c={GREEN} size={60} until={SC[4].start} />
-    <Panel k="xavier" b={B.xavier} t={t} on={SC[4].start - 0.1} off={SC[5].start + 0.1} pos="50% 30%">
-      <div style={{position: 'absolute', left: 50, right: 50, bottom: 300, padding: '18px 26px', background: BOXY, border: `6px solid ${INK}`, color: INK, transform: 'rotate(-1.5deg)', opacity: appear(t, T(4, 'pr') - 0.3, 0.3)}}>
-        <div style={{fontFamily: COMIC, fontSize: 82, lineHeight: 1.05}}>&ldquo;OUR PROFESSOR. OUR CAPTAIN.&rdquo;</div>
-        <div style={{fontFamily: INTER, fontWeight: 800, fontSize: 24, letterSpacing: '0.06em', marginTop: 6}}>THE SALUTE TO PATRICK STEWART, AS QUOTED BY DEN OF GEEK</div>
-      </div>
-    </Panel>
-    <Panel k="savage" b={B.savage} t={t} on={SC[5].start - 0.1} off={T(5, 'bw')} pos="50% 40%" />
-    <Note b={B.savage} t={t} t0={SC[5].start + 0.2} text="For reference: the Savage Land, Avengers #12 (2012) cover, Marvel Comics." />
-    <Reel k="worldC" b={B.worldC} t={t} t0={T(5, 'bw') - 0.5} len={1.3} />
-    <Burst t={t} t0={T(5, 'bw') - 0.1} x={B.worldC.x + 500} y={B.worldC.y + 950} r={230} text="BATTLEWORLD?" c={RED} size={78} />
+    {/* the credits as a roll down the left margin */}
+    <Thread t={t} color={L.accent} pts={[[90, 1690], [90, 3530], [90, 4940], [90, 6490], [90, 8040]]} ts={[SC[1].start - 0.3, SC[2].start, SC[3].start, SC[4].start, SC[5].start]} />
+
+    <Headline t={t} t0={0} x={50} y={100} w={980} text="AFTER THE" color={L.ink} size={120} font="anton" />
+    <Headline t={t} t0={0.6} x={50} y={240} w={980} text="CREDITS" color={L.accent} size={120} align="right" font="anton" />
+    <Quote t={t} t0={T(0, 're') - 0.4} x={50} y={420} w={980} src="Den of Geek" parts={[['a red, beefy and still-incredible Hulk ', null], ['riding a roaring red dino', T(0, 'di')], [' across a lush green field', null]]} {...QB} />
+    <Print k="redHulk" b={B.redHulk} t={t} t0={0} rot={-0.4} pos="50% 30%">
+      <Note text="For reference: Red Hulk in Captain America: Brave New World (2025). The film's Hulk is not identified." />
+    </Print>
+
+    <Node t={t} t0={SC[1].start} x={90} y={1880} label="THE END CREDITS BEGIN" color={L.accent} paper={L.paper} size={40} />
+    <Quote t={t} t0={T(1, 'bb') - 0.4} x={50} y={1950} w={980} src="Looper" parts={[['\u2026by AC/DC ', null], ['plays over the initial closing credits', T(1, 'bb') + 0.5]]} {...QB} />
+    <DrawnCard b={B.bib} t={t} t0={SC[1].start} L={L} label="The song, as Looper names it" bg="#F2E4C8" rot={0.3}>
+      <Record t={t} on={T(1, 'bb') - 0.2} c="#C9A23F" song="Back in Black" artist="AC/DC" sub="End credits, first song" />
+    </DrawnCard>
+
+    <Node t={t} t0={SC[2].start} x={90} y={3280} label="THEN" color={L.accent} paper={L.paper} size={40} />
+    <Quote t={t} t0={T(2, 'al') - 0.3} x={50} y={3350} w={980} src="Looper" parts={[['\u2026by Madvillain, a hip-hop duo consisting of ', null], ['MF DOOM', T(2, 'mv') + 0.7]]} {...QB} />
+    <DrawnCard b={B.caps} t={t} t0={SC[2].start} L={L} label="The song, as Looper names it" bg="#DCE9DF" rot={-0.3}>
+      <Record t={t} on={T(2, 'al') - 0.1} c="#2FA36A" song="All Caps" artist="MADVILLAIN" sub="MF DOOM & Madlib" />
+    </DrawnCard>
+
+    <Node t={t} t0={SC[3].start} x={90} y={4690} label="MF DOOM, NAMED FOR DOOM" color={L.accent} paper={L.paper} size={40} />
+    <Quote t={t} t0={T(3, 'ra') + 0.2} x={50} y={4760} w={980} src="Looper" parts={[['the rapper based his entire stage persona on ', null], ['Doctor Doom', T(3, 'dd')]]} {...QB} />
+    <Print k="doomCastle" b={B.doomCastle} t={t} t0={SC[3].start - 0.1} rot={0.3} pos="50% 30%" />
+
+    <Node t={t} t0={SC[4].start} x={90} y={6240} label="MID-CREDITS" color={L.accent} paper={L.paper} size={40} />
+    <Quote t={t} t0={T(4, 'st') - 0.6} x={50} y={6310} w={980} src="Den of Geek" parts={[['The film ', null], ['salutes Patrick Stewart', T(4, 'st')]]} {...QB} />
+    <Print k="xavier" b={B.xavier} t={t} t0={SC[4].start - 0.1} rot={-0.3} pos="50% 30%" />
+    <Quote t={t} t0={T(4, 'pr') - 0.3} x={110} y={7250} w={860} src="Den of Geek" parts={[['Our ', null], ['Professor', T(4, 'pr')], ['. Our ', null], ['Captain', T(4, 'ca')], ['.', null]]} {...QB} size={60} />
+
+    <Node t={t} t0={SC[5].start} x={90} y={7790} label="THAT HULK" color={L.accent} paper={L.paper} size={40} />
+    <Quote t={t} t0={T(5, 'hu') + 0.3} x={50} y={7860} w={980} src="Den of Geek" parts={[['That series is all about ', null], ['Battleworld', T(5, 'bw')], [' \u2026 a dystopia ruled over by Doctor Doom', null]]} {...QB} />
+    <Print k="savage" b={B.savage} t={t} t0={SC[5].start - 0.1} rot={0.3} pos="50% 40%">
+      <Note text="For reference: the Savage Land, Avengers #12 (2012) cover, Marvel Comics." />
+    </Print>
+    <PClip k="worldC" b={B.worldC} t={t} t0={T(5, 'bw') - 0.5} len={1.3} rot={-1.2} />
   </>
 );
 
-export const Short: React.FC = () => {
-  const t = useCurrentFrame() / FPS;
-  const caps: [number, string, string][] = [
-    [0, 'POST-CREDITS', 'Avengers: Doomsday · spoilers'],
-    [SC[1].start, '01', 'the music'],
-    [SC[2].start, '02', 'then'],
-    [SC[3].start, 'MF DOOM', 'named for Doctor Doom'],
-    [SC[4].start, 'MID-CREDITS', 'a salute'],
-    [SC[5].start, 'THAT HULK', "Den of Geek's reading"],
-  ];
-  return (
-    <ComicFrame t={t} c={cam(t)} shake={jolt(t, T(5, 'bw'), 10)} caps={caps}>
-      <World t={t} />
-    </ComicFrame>
-  );
-};
+export const Short: React.FC = () => <PaperFrame cam={cam} L={L} world={world} seed={7} />;

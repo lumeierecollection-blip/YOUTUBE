@@ -11,7 +11,7 @@ const VARPG = "https://au.variety.com/2026/film/news/doctor-doom-avengers-kang-d
 const MS = "MARVEL STUDIOS";
 export default makeChannel({
   HERE,
-  look: "comic page: Doom's mask and the castle stairs, the castle hall footage and the witches, a drawn globe and the staff panel, the helmet panel stamped BURNED and the Kang Dynasty panel, then Doom's hand in footage; one camera over the page, yellow caption boxes",
+  look: "paper world after vox-style-video and the cinematic-camera skill (earlier comic page: Doom's mask and the castle stairs, the castle hall footage and the witches, a drawn globe and the staff panel, the helmet panel stamped BURNED and the Kang Dynasty panel, then Doom's hand in footage; one camera over the page, yellow caption boxes",
   PHOTOS: { kdlogo: { kind: "logo", t: ["File:Avengers The Kang Dynasty Logo.svg"], subject: "Avengers: The Kang Dynasty logo (Commons copy)", optional: true } },
   MEDIA: {
     castleC: { clip: true, src: "video/disney-doomsday-2.mp4", ss: 83.4, t: 3.6, vf: "crop=iw:ih*0.74", credit: `${MS} TRAILER VIA DISNEY`, rights: "Avengers: Doomsday trailer footage from Disney's own film page; muted", subject: "Doctor Doom in his castle hall (trailer)" },
@@ -22,7 +22,7 @@ export default makeChannel({
     doomMask: { src: "images/looper-small-08.jpg", credit: `${MS} VIA LOOPER`, rights: "Marvel Studios still as published by Looper", subject: "Doctor Doom wearing his mask" },
     doomC: { clip: true, src: "video/disney-doomsday-0.mp4", ss: 32.0, t: 1.8, vf: "crop=iw:ih*0.74", credit: `${MS} FOOTAGE VIA DISNEY`, rights: "Avengers: Doomsday footage in Disney's featurette on its own film page; muted", subject: "Doctor Doom's mask, close-up" },
   },
-  SCENE_PICS: [["doomMask", "stairs"], ["castleC", "witches"], [], ["kangQ"], ["kangV"], ["kdlogo"], ["doomC"]],
+  SCENE_PICS: [["doomMask"], ["castleC"], [], ["kangQ"], ["kangV"], ["kdlogo"], ["doomC"]],
   BEATS: [
     { dm: ["^doom", 0.3], li: ["^live", 2.4], wa: ["^watch", 3.2], to: ["^touching", 4.0] },
     { he: ["^heroes", 0.4], ca: ["^castle", 1.4], cam: ["^camera", 1.9], art: ["^artifacts", 3.0] },

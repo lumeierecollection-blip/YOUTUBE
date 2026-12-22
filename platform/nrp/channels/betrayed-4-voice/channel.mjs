@@ -8,7 +8,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const VARPG = "https://press.disney.co.uk/news/marvel-studios-hall-h-comic-con-panel-features-exclusive-footage-surprise-appearances-and-major-news";
 export default makeChannel({
   HERE,
-  look: "comic page: Downey on Good Morning America in footage, Doom's mask in green, the Hall H reveal with Downey's Kimmel words in a speech balloon, Doom in the field with his Empire words in a balloon, the featurette footage for the voice note, the poster panel stamped RE-RECORDED, a BRAGGING RIGHTS burst; one camera over the page, yellow caption boxes",
+  look: "paper world after vox-style-video and the cinematic-camera skill (earlier comic page: Downey on Good Morning America in footage, Doom's mask in green, the Hall H reveal with Downey's Kimmel words in a speech balloon, Doom in the field with his Empire words in a balloon, the featurette footage for the voice note, the poster panel stamped RE-RECORDED, a BRAGGING RIGHTS burst; one camera over the page, yellow caption boxes",
   MEDIA: {
     gmaC: { clip: true, src: "video/abc13-rdj-0.mp4", ss: 80.0, t: 4.0, vf: "crop=iw:ih*0.76:0:0", credit: "ABC NEWS (GOOD MORNING AMERICA) VIA ABC13", rights: "ABC News interview footage embedded on ABC13's page; muted", subject: "Robert Downey Jr. interviewed on Good Morning America, December 2026" },
     doomGreen: { src: "images/cbm-accent-00.jpg", credit: "MARVEL STUDIOS VIA COMICBOOKMOVIE", rights: "Marvel Studios image as published by ComicBookMovie.com", subject: "Doctor Doom's mask in green light" },
@@ -17,7 +17,7 @@ export default makeChannel({
     seatC: { clip: true, src: "video/disney-doomsday-0.mp4", ss: 5.4, t: 2.6, vf: "crop=iw:ih*0.74", credit: "MARVEL STUDIOS / DISNEY FEATURETTE", rights: "Disney's Avengers: Doomsday featurette on its own film page; muted", subject: "Robert Downey Jr. in Disney's Avengers: Doomsday featurette" },
     doomPoster: { src: "images/disney-doomsday-03.jpg", credit: "MARVEL STUDIOS VIA DISNEY", rights: "Avengers: Doomsday poster image from Disney's film page", subject: "Poster image of Doctor Doom's face" },
   },
-  SCENE_PICS: [["gmaC"], ["rdjDoom"], ["doomField"], ["seatC"], ["doomGreen"], ["doomPoster"], ["doomPoster"]],
+  SCENE_PICS: [["gmaC"], ["rdjDoom"], ["doomField"], ["seatC"], [], [], ["doomPoster"]],
   BEATS: [
     { vo: ["^voice", 1.8], ho: ["^hotel", 2.6] },
     { la: ["^latvia", 0.6], co: ["^copped", 2.6] },

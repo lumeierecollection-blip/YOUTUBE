@@ -9,7 +9,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const MS = "MARVEL STUDIOS";
 export default makeChannel({
   HERE,
-  look: "comic page: the key art and the red Hulk reference still, two drawn record panels for Back in Black and All Caps, Doom for MF DOOM's persona, Professor X with the salute in a caption, the Savage Land cover and Battleworld footage; one camera over the page, yellow caption boxes",
+  look: "paper world after vox-style-video and the cinematic-camera skill (earlier comic page: the key art and the red Hulk reference still, two drawn record panels for Back in Black and All Caps, Doom for MF DOOM's persona, Professor X with the salute in a caption, the Savage Land cover and Battleworld footage; one camera over the page, yellow caption boxes",
   MEDIA: {
     keyart: { src: "images/disney-doomsday-01.jpg", credit: `${MS} VIA DISNEY`, rights: "Avengers: Doomsday key art from Disney's film page", subject: "Avengers: Doomsday key art poster" },
     doomCastle: { src: "images/wrap-postcredits-02.jpg", credit: `${MS} VIA THEWRAP`, rights: "Marvel Studios still, credited 'Marvel' by TheWrap", subject: "Robert Downey Jr. as Doctor Doom in Avengers: Doomsday" },
@@ -18,7 +18,7 @@ export default makeChannel({
     savage: { src: "images/looper-postcredits-03.jpg", credit: "MARVEL COMICS VIA LOOPER", rights: "Avengers (2012) #12 cover (Marvel Comics), as published by Looper", subject: "The Savage Land with dinosaurs, Avengers (2012) #12 cover" },
     worldC: { clip: true, src: "video/disney-doomsday-0.mp4", ss: 70.8, t: 1.3, vf: "crop=iw:ih*0.74", credit: `${MS} FOOTAGE VIA DISNEY`, rights: "Avengers: Doomsday footage in Disney's featurette on its own film page; muted", subject: "A green-lit world from Avengers: Doomsday footage" },
   },
-  SCENE_PICS: [["keyart", "redHulk"], [], [], ["doomCastle"], ["xavier"], ["savage", "worldC"]],
+  SCENE_PICS: [["redHulk"], [], [], ["doomCastle"], ["xavier"], ["savage", "worldC"]],
   BEATS: [
     { re: ["^red$", 2.4], di: ["^dinosaur", 3.4] },
     { bb: ["^back", 2.2] },

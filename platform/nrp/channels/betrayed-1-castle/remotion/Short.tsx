@@ -1,114 +1,95 @@
-// betrayed Short 1: what Doom is touching. One comic page (see comic.tsx): Doom's mask and the stairs of his castle, the
-// castle-hall footage and the witches, a drawn globe beside the staff panel, the helmet panel stamped BURNED beside the
-// Kang Dynasty panel, and Doom in footage at the end. The camera reads the page top to bottom, then pulls back to all of it.
+// betrayed Short 1: what Doom is touching. The paper world (paper.tsx, after vox-style-video and the cinematic-camera
+// skill): one long sheet of cream paper with Marvel's own stills as whole colour prints, a green thread for Doom's tour of
+// his castle with three numbered artifacts on it, a violet thread for Kang, and Looper's own words highlighted as they
+// are said. No released picture of the globe, staff or little helmet was found: the globe is drawn and labelled, and the
+// staff and helmet prints show Kang and say so. One camera travels down the sheet and pulls back at the end.
 import React from 'react';
-import {Img, staticFile, useCurrentFrame} from 'remotion';
-import {ANTON, INTER, T, SC, FPS, camera, appear, has, Box} from './kit';
-import {Panel, Reel, DrawnPanel, Stamp, Burst, Masthead, ComicFrame, jolt, flashAt, PAPER, INK} from './comic';
+import {T, SC, camera, Box, Quote, Logo} from './kit';
+import {Look, Note, Print, PClip, DrawnCard, Label, Headline, Node, Thread, Ring, PaperFrame} from './paper';
 
-const GREEN = '#59E58F';
-const KANG = '#A768F2';
-const W = 1000, H = 1250, G = 40, R2 = W + G;
+const L: Look = {paper: '#EFEADF', ink: '#121314', accent: '#1F8A55', second: '#7A3FC4'};
 const B: Record<string, Box> = {
-  doomMask: {x: 0, y: 0, w: W, h: H},
-  stairs: {x: R2, y: 0, w: W, h: H},
-  castleC: {x: 0, y: H + G, w: W, h: H},
-  witches: {x: R2, y: H + G, w: W, h: H},
-  globe: {x: 0, y: 2 * (H + G), w: W, h: H},
-  kangQ: {x: R2, y: 2 * (H + G), w: W, h: H},
-  kangV: {x: 0, y: 3 * (H + G), w: W, h: H},
-  kdlogo: {x: R2, y: 3 * (H + G), w: W, h: H},
-  doomC: {x: 0, y: 4 * (H + G), w: 2 * W + G, h: H},
+  doomMask: {x: 50, y: 630, w: 980, h: 1100},
+  castleC: {x: 50, y: 2230, w: 980, h: 1100},
+  globe: {x: 50, y: 3830, w: 980, h: 1050},
+  kangQ: {x: 50, y: 5350, w: 980, h: 1050},
+  kangV: {x: 50, y: 6870, w: 980, h: 1050},
+  doomC: {x: 50, y: 8760, w: 980, h: 1100},
 };
-const cx = (k: string) => B[k].x + B[k].w / 2;
-const cy = (k: string) => B[k].y + B[k].h / 2;
 const END = SC[6].start;
+const QB = {bg: '#FBF9F4', size: 38};
 
 const cam = camera([
-  {at: 0, fx: W + G / 2, fy: 180, z: 0.6, travel: 0},
-  {at: 1.3, fx: cx('doomMask'), fy: cy('doomMask') - 60, z: 1.0, travel: 1.1},
-  {at: T(0, 'to') - 0.1, fx: cx('stairs'), fy: cy('stairs') - 40, z: 1.02, travel: 0.6, rot: 1.2},
-  {at: SC[1].start + 0.3, fx: cx('castleC'), fy: cy('castleC'), z: 1.0, travel: 0.55},
-  {at: T(1, 'art') - 0.1, fx: cx('witches'), fy: cy('witches'), z: 1.0, travel: 0.55, rot: -1.2},
-  {at: SC[2].start + 0.3, fx: cx('globe'), fy: cy('globe'), z: 1.0, travel: 0.55},
-  {at: T(2, 'pl') + 0.1, fx: cx('globe'), fy: cy('globe') + 40, z: 1.14, travel: 1.2},
-  {at: SC[3].start + 0.3, fx: cx('kangQ'), fy: cy('kangQ'), z: 1.0, travel: 0.55, rot: 1},
-  {at: SC[4].start + 0.3, fx: cx('kangV'), fy: cy('kangV'), z: 1.0, travel: 0.55},
-  {at: T(4, 'bu') + 0.2, fx: cx('kangV'), fy: cy('kangV') - 60, z: 1.14, travel: 0.4},
-  {at: SC[5].start + 0.3, fx: cx('kdlogo'), fy: cy('kdlogo'), z: 1.0, travel: 0.55, rot: -1},
-  {at: END + 0.35, fx: cx('doomC') - 420, fy: cy('doomC'), z: 1.0, travel: 0.6},
-  {at: T(6, 'ha') - 0.2, fx: cx('doomC') + 300, fy: cy('doomC'), z: 1.06, travel: 1.4},
-  {at: T(6, 'ha') + 0.7, fx: W + G / 2, fy: 3150, z: 0.27, travel: 1.0},
+  {at: 0, fx: 540, fy: 1040, z: 1.0, travel: 0},
+  {at: SC[1].start + 0.25, fx: 540, fy: 2760, z: 1.0, travel: 0.7},
+  {at: SC[2].start + 0.25, fx: 540, fy: 4360, z: 1.0, travel: 0.7},
+  {at: SC[3].start + 0.25, fx: 540, fy: 5910, z: 1.0, travel: 0.7},
+  {at: SC[4].start + 0.25, fx: 540, fy: 7430, z: 1.0, travel: 0.7},
+  {at: T(4, 'bu'), fx: 560, fy: 7330, z: 1.1, travel: 0.4},
+  {at: SC[5].start + 0.25, fx: 540, fy: 8350, z: 1.0, travel: 0.6},
+  {at: END + 0.3, fx: 540, fy: 9300, z: 1.0, travel: 0.6},
+  {at: T(6, 'ha') + 0.4, fx: 560, fy: 6300, z: 0.42, travel: 1.1},
 ]);
 
-const WireGlobe: React.FC<{t: number; cx: number; cy: number; r: number}> = ({t, cx, cy, r}) => {
+
+const WireGlobe: React.FC<{t: number; cx: number; cy: number; r: number; c: string}> = ({t, cx, cy, r, c}) => {
   const spin = t * 0.5;
   const mer = Array.from({length: 9}, (_, i) => (i / 9) * Math.PI + spin);
   return (
     <svg style={{position: 'absolute', left: cx - r - 10, top: cy - r - 10}} width={2 * r + 20} height={2 * r + 20} viewBox={`${-r - 10} ${-r - 10} ${2 * r + 20} ${2 * r + 20}`}>
-      <circle r={r} fill="rgba(124,255,178,.06)" stroke={GREEN} strokeWidth={5} />
+      <circle r={r} fill="none" stroke={c} strokeWidth={6} />
       {[-0.66, -0.33, 0, 0.33, 0.66].map((k, i) => {
         const y = k * r;
         const rx = Math.sqrt(r * r - y * y);
-        return <ellipse key={i} cx={0} cy={y} rx={rx} ry={rx * 0.16} fill="none" stroke={GREEN} strokeOpacity={0.55} strokeWidth={3} />;
+        return <ellipse key={i} cx={0} cy={y} rx={rx} ry={rx * 0.16} fill="none" stroke={c} strokeOpacity={0.5} strokeWidth={3} />;
       })}
-      {mer.map((a, i) => {
-        const rx = Math.abs(Math.cos(a)) * r;
-        return <ellipse key={i} cx={0} cy={0} rx={rx} ry={r} fill="none" stroke={GREEN} strokeOpacity={Math.sin(a) > 0 ? 0.75 : 0.18} strokeWidth={3} />;
-      })}
+      {mer.map((a, i) => <ellipse key={i} cx={0} cy={0} rx={Math.abs(Math.cos(a)) * r} ry={r} fill="none" stroke={c} strokeOpacity={Math.sin(a) > 0 ? 0.8 : 0.15} strokeWidth={3} />)}
     </svg>
   );
 };
 
-const Note: React.FC<{b: Box; t: number; t0: number; text: string}> = ({b, t, t0, text}) => {
-  const p = appear(t, t0, 0.3);
-  return p <= 0 ? null : <div style={{position: 'absolute', left: b.x, top: b.y + b.h - 92, width: b.w, padding: '14px 26px', boxSizing: 'border-box', background: 'rgba(10,9,17,.82)', fontFamily: INTER, fontWeight: 700, fontSize: 26, lineHeight: 1.25, color: 'rgba(246,239,221,.86)', opacity: p}}>{text}</div>;
-};
-
-const World: React.FC<{t: number}> = ({t}) => (
+const world = (t: number) => (
   <>
-    <Masthead x={0} y={-420} w={2 * W + G} lines={[['WATCH', PAPER], ['HIS HAND', GREEN]]} size={180} t={t} out={0.8} />
-    <Panel k="doomMask" b={B.doomMask} t={t} on={-2} off={T(0, 'to') - 0.2} pos="50% 35%" />
-    <Panel k="stairs" b={B.stairs} t={t} on={T(0, 'wa') - 0.3} off={SC[1].start + 0.1} pos="50% 40%" />
-    <Reel k="castleC" b={B.castleC} t={t} t0={SC[1].start - 0.05} len={3.6} off={T(1, 'art')} />
-    <Panel k="witches" b={B.witches} t={t} on={T(1, 'art') - 0.5} off={SC[2].start + 0.1} pos="50% 40%" />
-    <DrawnPanel b={B.globe} t={t} on={SC[2].start - 0.1} off={SC[3].start + 0.1} bg="#0F2A1D" label="ILLUSTRATION · NO STILL OF THE GLOBE HAS BEEN RELEASED">
-      <WireGlobe t={t} cx={W / 2} cy={H / 2 - 60} r={360} />
-    </DrawnPanel>
-    <Panel k="kangQ" b={B.kangQ} t={t} on={SC[3].start - 0.1} off={SC[4].start + 0.1} pos="50% 25%">
-      <div style={{position: 'absolute', left: 30, top: 30, fontFamily: ANTON, fontSize: 92, color: KANG, WebkitTextStroke: `3px ${INK}`, opacity: appear(t, T(3, 'kv') - 0.2, 0.25)}}>A KANG VARIANT</div>
-    </Panel>
-    <Note b={B.kangQ} t={t} t0={SC[3].start + 0.5} text="Pictured: Kang in Quantumania (Marvel Studios). No still of the staff has been released." />
-    <Panel k="kangV" b={B.kangV} t={t} on={SC[4].start - 0.1} off={SC[5].start + 0.1} pos="50% 20%" />
-    <Note b={B.kangV} t={t} t0={SC[4].start + 0.5} text="Pictured: Jonathan Majors as Kang. The burned miniature is in no released still." />
-    <Stamp t={t} t0={T(4, 'bu')} x={B.kangV.x + 230} y={B.kangV.y + 430} text="BURNED" size={130} rot={-10} />
-    <DrawnPanel b={B.kdlogo} t={t} on={SC[5].start - 0.1} off={END + 0.1} bg="#1E1233" label={has('kdlogo') ? 'LOGO: WIKIMEDIA COMMONS (CC BY-SA 4.0)' : 'THE PLAN FOR AVENGERS 5'}>
-      {has('kdlogo') ? <Img src={staticFile('nrp/kdlogo.png')} style={{position: 'absolute', left: 90, top: 300, width: W - 180, height: 300, objectFit: 'contain'}} /> : null}
-      <div style={{position: 'absolute', left: 0, right: 0, top: has('kdlogo') ? 680 : 440, textAlign: 'center', fontFamily: ANTON, fontSize: 104, lineHeight: 1.05, color: PAPER, opacity: appear(t, SC[5].start + 0.4, 0.3)}}>
-        THE MCU&rsquo;S
-        <br />
-        <span style={{color: KANG}}>BIG BAD</span>
-      </div>
-    </DrawnPanel>
-    <Reel k="doomC" b={B.doomC} t={t} t0={END - 0.05} len={1.8} />
+    {/* Doom's tour: a green thread down the left margin, under the prints, past the three artifacts */}
+    <Thread t={t} color={L.accent} pts={[[90, 1730], [90, 3500], [90, 5050], [90, 6570], [90, 8760]]} ts={[SC[1].start - 0.5, SC[2].start, SC[3].start, SC[4].start, END]} />
+    {/* Kang's thread: from the staff to the helmet to the plan for him */}
+    <Thread t={t} color={L.second} pts={[[1030, 5900], [1062, 5900], [1062, 7400], [1062, 8160], [940, 8160]]} ts={[T(3, 'kv') - 0.1, T(3, 'kv'), T(4, 'hm'), SC[5].start, T(5, 'kg') + 0.2]} />
+
+    <Headline t={t} t0={0} x={50} y={110} w={980} text="WATCH" color={L.ink} size={150} font="anton" />
+    <Headline t={t} t0={T(0, 'wa')} x={50} y={110} w={980} text="HIS HAND" color={L.accent} size={150} align="right" font="anton" />
+    <Label t={t} t0={0} x={60} y={300} w={960} title="Doctor Doom" sub="Avengers: Doomsday · Marvel Studios still" L={L} size={36} />
+    <Quote t={t} t0={T(0, 'dm')} x={50} y={410} w={980} src="Looper · small details in Avengers: Doomsday" parts={[['…as he muses that ', null], ['not every person', T(0, 'li') - 0.6], ['…', null]]} {...QB} />
+    <Print k="doomMask" b={B.doomMask} t={t} t0={0} rot={-0.4} pos="50% 35%" />
+
+    <Label t={t} t0={SC[1].start} x={60} y={1900} w={960} title="Doom's castle" sub="Avengers: Doomsday trailer · Marvel Studios" L={L} size={36} />
+    <Quote t={t} t0={T(1, 'cam') - 0.3} x={50} y={2010} w={980} src="Looper" parts={[['As they enter, the camera pans over some of Doctor Doom’s ', null], ['artifacts', T(1, 'art')]]} {...QB} />
+    <PClip k="castleC" b={B.castleC} t={t} t0={SC[1].start - 0.05} len={3.6} rot={0.3} />
+
+    <Node t={t} t0={SC[2].start} x={90} y={3540} label="01 · A GLOBE" color={L.accent} paper={L.paper} size={40} />
+    <Quote t={t} t0={T(2, 'gl') + 0.2} x={50} y={3610} w={980} src="Looper" parts={[['…seems like it represents ', null], ['the planet that Doctor Doom ultimately builds', T(2, 'pl')], [' at the end of the movie', T(2, 'en')]]} {...QB} />
+    <DrawnCard b={B.globe} t={t} t0={T(2, 'gl') - 0.1} L={L} label="Illustration · no still of the globe has been released" bg="#E6EFE7" rot={0.4}>
+      <WireGlobe t={t} cx={B.globe.w / 2 - 12} cy={B.globe.h / 2 - 30} r={380} c={L.accent} />
+    </DrawnCard>
+
+    <Node t={t} t0={SC[3].start} x={90} y={5090} label="02 · RAMA-TUT'S STAFF" color={L.accent} paper={L.paper} size={40} />
+    <Quote t={t} t0={T(3, 'st')} x={50} y={5160} w={760} src="Looper" parts={[['…which belongs to ', null], ['a Kang variant', T(3, 'kv')]]} {...QB} />
+    <Print k="kangQ" b={B.kangQ} t={t} t0={T(3, 'ra') - 0.1} rot={-0.4} pos="55% 25%">
+      <Note text="Pictured: Kang in Quantumania (Marvel Studios). No still of the staff has been released." />
+    </Print>
+
+    <Node t={t} t0={SC[4].start} x={90} y={6610} label="03 · A TINY HELMET" color={L.accent} paper={L.paper} size={40} />
+    <Quote t={t} t0={T(4, 'hm') - 0.2} x={50} y={6680} w={980} src="Looper" parts={[['a charred, ', null], ['burned miniature of Kang’s helmet', T(4, 'bu')]]} {...QB} />
+    <Print k="kangV" b={B.kangV} t={t} t0={T(4, 'to') - 0.2} rot={0.4} pos="50% 18%">
+      <Note text="Pictured: Jonathan Majors as Kang. The burned miniature is in no released still." />
+    </Print>
+    <Ring t={t} t0={T(4, 'hm')} cx={540} cy={7230} r={290} color={L.second} />
+
+    <Logo k="kdlogo" x={140} y={8090} w={800} t={t} t0={T(5, 'kg')} fallback="THE KANG DYNASTY" color={L.second} />
+    <Quote t={t} t0={T(5, 'kg') + 0.3} x={50} y={8300} w={980} src="Looper" parts={[['a villain who was supposed to be ', null], ['the Big Bad of the MCU', T(5, 'bb')]]} {...QB} />
+
+    <Label t={t} t0={END} x={60} y={8640} w={960} title="Under his hand" sub="Avengers: Doomsday footage · Marvel Studios" L={L} size={40} color={L.accent} />
+    <PClip k="doomC" b={B.doomC} t={t} t0={END - 0.05} len={1.8} rot={-0.3} />
   </>
 );
 
-export const Short: React.FC = () => {
-  const t = useCurrentFrame() / FPS;
-  const c = cam(t);
-  const caps: [number, string, string][] = [
-    [0, 'SPOILERS', 'Avengers: Doomsday'],
-    [SC[1].start, 'THE CASTLE', 'the camera pans over his things'],
-    [SC[2].start, '01', 'A globe'],
-    [SC[3].start, '02', "Rama-Tut's staff"],
-    [SC[4].start, '03', 'A tiny Kang helmet'],
-    [SC[5].start, 'KANG', 'the planned villain'],
-    [END, 'UNDER HIS HAND', ''],
-  ];
-  return (
-    <ComicFrame t={t} c={c} shake={jolt(t, T(4, 'bu'), 14)} flash={flashAt(t, T(4, 'bu'), 0.35)} caps={caps}>
-      <World t={t} />
-    </ComicFrame>
-  );
-};
+export const Short: React.FC = () => <PaperFrame cam={cam} L={L} world={world} seed={4} />;

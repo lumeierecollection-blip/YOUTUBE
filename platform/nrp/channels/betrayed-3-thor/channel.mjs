@@ -8,7 +8,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const MS = "MARVEL STUDIOS";
 export default makeChannel({
   HERE,
-  look: "comic page: Thor with Stormbreaker and the Odinforce panel, Doom's mask, Tony Stark's face in footage, Doom's blast in footage with a flash, Thor's close-up and his last panel; one camera over the page, yellow caption boxes",
+  look: "paper world after vox-style-video and the cinematic-camera skill (earlier comic page: Thor with Stormbreaker and the Odinforce panel, Doom's mask, Tony Stark's face in footage, Doom's blast in footage with a flash, Thor's close-up and his last panel; one camera over the page, yellow caption boxes",
   MEDIA: {
     thorStorm: { src: "images/looper-small-11.jpg", credit: `${MS} VIA LOOPER`, rights: "Marvel Studios still as published by Looper", subject: "Thor wielding Stormbreaker in Avengers: Doomsday" },
     odin: { src: "images/looper-eggs-10.jpg", credit: `${MS} VIA LOOPER`, rights: "Marvel Studios still as published by Looper", subject: "Thor getting the Odinforce in Avengers: Doomsday" },
@@ -18,7 +18,7 @@ export default makeChannel({
     thorClose: { src: "images/looper-deaths-02.jpg", credit: `${MS} VIA LOOPER`, rights: "Marvel Studios still as published by Looper", subject: "Thor in Avengers: Doomsday" },
     thorLast: { src: "images/tab-thor-02.jpg", credit: "DISNEY VIA THE TAB", rights: "Marvel Studios image credited to Disney by The Tab", subject: "Thor (Chris Hemsworth)" },
   },
-  SCENE_PICS: [["thorStorm"], ["odin"], ["doomMask"], ["tonyC"], ["doomHand"], ["thorClose"], ["thorLast"], ["thorStorm"]],
+  SCENE_PICS: [["thorStorm"], ["odin"], ["doomMask"], ["tonyC"], ["doomHand"], ["thorClose"], ["thorLast"], ["thorClose", "thorLast"]],
   BEATS: [
     { bt: ["^beaten", 1.2], st: ["^stop", 2.4] },
     { od: ["^odin", 0.6], ki: ["^killed", 1.9] },

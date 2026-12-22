@@ -1,88 +1,97 @@
-// betrayed Short 2: Tom Holland isn't in Avengers: Doomsday, but his Spider-Man is. One comic page (see comic.tsx):
-// Spider-Man's panel turns green as he freezes and gets a NOT CREDITED stamp, Doom's castle beside it, a roster panel for
-// the heroes no still shows, Deadpool and Wolverine, a question burst over the Spidey tracker, and Doom in footage.
+// betrayed Short 2: Tom Holland isn't in Avengers: Doomsday, his Spider-Man is. The paper world (paper.tsx, after
+// vox-style-video and the cinematic-camera skill) on cool grey paper: whole colour prints of the official stills, a red
+// thread for Spider-Man down the right margin, a green thread for Doom's collection down the left, and /Film, Bounding
+// Into Comics and Looper's own words highlighted as they are said. No still shows the frozen roster, so it is a drawn
+// card that says so. One camera travels down the sheet and pulls back at the end.
 import React from 'react';
-import {useCurrentFrame} from 'remotion';
-import {ANTON, INTER, T, SC, FPS, camera, appear, Box} from './kit';
-import {Panel, Reel, DrawnPanel, Stamp, Burst, Masthead, ComicFrame, jolt, flashAt, PAPER, INK, COMIC} from './comic';
+import {interpolate} from 'remotion';
+import {T, SC, SERIF, camera, appear, clamp, Box, Quote} from './kit';
+import {Look, Note, Print, PClip, DrawnCard, Label, Headline, Node, Thread, PaperFrame} from './paper';
 
-const GREEN = '#5CF08F';
-const RED = '#E5392F';
-const W = 1000, H = 1250, G = 40, R2 = W + G;
+const L: Look = {paper: '#E7E9E4', ink: '#121314', accent: '#C8322B', second: '#12855B'};
 const B: Record<string, Box> = {
-  spidey: {x: 0, y: 0, w: W, h: H},
-  doomCastle: {x: R2, y: 0, w: W, h: H},
-  roster: {x: 0, y: H + G, w: W, h: H},
-  dpw: {x: R2, y: H + G, w: W, h: H},
-  tracker: {x: 0, y: 2 * (H + G), w: W, h: H},
-  doomC: {x: R2, y: 2 * (H + G), w: W, h: H},
+  spidey: {x: 50, y: 640, w: 980, h: 1050},
+  doomCastle: {x: 50, y: 2190, w: 980, h: 1050},
+  spidey2: {x: 50, y: 3730, w: 980, h: 1050},
+  roster: {x: 50, y: 5280, w: 980, h: 1050},
+  dpw: {x: 50, y: 6830, w: 980, h: 1050},
+  tracker: {x: 50, y: 8380, w: 980, h: 1050},
+  doomC: {x: 50, y: 9930, w: 980, h: 1050},
 };
-const cx = (k: string) => B[k].x + B[k].w / 2;
-const cy = (k: string) => B[k].y + B[k].h / 2;
 const END = SC[6].start;
+const QB = {bg: '#FBF9F4', size: 38};
 
 const cam = camera([
-  {at: 0, fx: W + G / 2, fy: 200, z: 0.6, travel: 0},
-  {at: 1.2, fx: cx('spidey'), fy: cy('spidey') - 40, z: 1.0, travel: 1.0},
-  {at: SC[1].start + 0.3, fx: cx('doomCastle'), fy: cy('doomCastle'), z: 1.0, travel: 0.6, rot: -1.2},
-  {at: SC[2].start + 0.3, fx: cx('spidey'), fy: cy('spidey') - 60, z: 1.08, travel: 0.6, rot: 0.8},
-  {at: SC[3].start + 0.3, fx: cx('roster'), fy: cy('roster'), z: 1.0, travel: 0.6},
-  {at: SC[4].start + 0.3, fx: cx('dpw'), fy: cy('dpw'), z: 1.0, travel: 0.6, rot: -1},
-  {at: SC[5].start + 0.3, fx: cx('tracker'), fy: cy('tracker'), z: 1.0, travel: 0.6, rot: 1},
-  {at: END + 0.3, fx: cx('doomC'), fy: cy('doomC'), z: 1.0, travel: 0.6},
-  {at: T(6, 'mw') + 0.2, fx: W + G / 2, fy: 1900, z: 0.36, travel: 1.1},
+  {at: 0, fx: 540, fy: 1050, z: 1.0, travel: 0},
+  {at: SC[1].start + 0.25, fx: 540, fy: 2730, z: 1.0, travel: 0.7},
+  {at: SC[2].start + 0.25, fx: 540, fy: 4270, z: 1.0, travel: 0.7},
+  {at: T(2, 'cr'), fx: 540, fy: 4330, z: 1.06, travel: 0.5},
+  {at: SC[3].start + 0.25, fx: 540, fy: 5820, z: 1.0, travel: 0.7},
+  {at: SC[4].start + 0.25, fx: 540, fy: 7370, z: 1.0, travel: 0.7},
+  {at: SC[5].start + 0.25, fx: 540, fy: 8920, z: 1.0, travel: 0.7},
+  {at: END + 0.25, fx: 540, fy: 10470, z: 1.0, travel: 0.7},
+  {at: T(6, 'tr') + 0.2, fx: 540, fy: 6500, z: 0.36, travel: 1.1},
 ]);
 
-const NAMES: [string, string][] = [['WANDA', 'wa'], ['CAPTAIN MARVEL', 'cm'], ['DOCTOR STRANGE', 'ds'], ['WONG', 'wo']];
+const NAMES: [string, string][] = [['Wanda', 'wa'], ['Captain Marvel', 'cm'], ['Doctor Strange', 'ds'], ['Wong', 'wo']];
 const Roster: React.FC<{t: number}> = ({t}) => (
-  <>
-    <div style={{position: 'absolute', left: 50, top: 70, fontFamily: ANTON, fontSize: 64, color: GREEN, opacity: appear(t, SC[3].start, 0.3)}}>ALSO IN THE CASTLE</div>
+  <div style={{position: 'absolute', left: 60, top: 90, right: 60}}>
+    <div style={{fontFamily: SERIF, fontWeight: 900, fontSize: 64, color: L.second, marginBottom: 34}}>Also frozen in the castle</div>
     {NAMES.map(([n, k], i) => {
-      const p = appear(t, T(3, k) - 0.1, 0.22);
+      const p = appear(t, T(3, k) - 0.1, 0.25);
       return (
-        <div key={n} style={{position: 'absolute', left: 50, top: 200 + i * 230, width: W - 100, height: 190, boxSizing: 'border-box', border: `5px solid ${GREEN}`, background: 'rgba(92,240,143,.10)', display: 'flex', alignItems: 'center', paddingLeft: 40, opacity: p, transform: `translateX(${(1 - p) * -60}px)`}}>
-          <div style={{fontFamily: COMIC, fontSize: 96, color: PAPER, letterSpacing: '0.03em'}}>{n}</div>
+        <div key={i} style={{display: 'flex', alignItems: 'center', gap: 26, marginBottom: 30, opacity: p, transform: `translateX(${(1 - p) * -30}px)`}}>
+          <div style={{width: 30, height: 30, borderRadius: 15, background: L.second}} />
+          <div style={{fontFamily: SERIF, fontWeight: 900, fontSize: 96, color: L.ink, lineHeight: 1}}>{n}</div>
         </div>
       );
     })}
-  </>
+  </div>
 );
 
-const World: React.FC<{t: number}> = ({t}) => (
-  <>
-    <Masthead x={0} y={-420} w={2 * W + G} lines={[['HIS SPIDER-MAN', PAPER], ['IS IN IT', GREEN]]} size={160} t={t} out={0.7} />
-    <Panel k="spidey" b={B.spidey} t={t} on={-2} off={SC[3].start + 0.1} pos="50% 30%" tint={undefined}>
-      <div style={{position: 'absolute', inset: 0, background: GREEN, mixBlendMode: 'color', opacity: appear(t, T(2, 'gm') - 0.1, 0.6) * 0.8}} />
-      <div style={{position: 'absolute', inset: 0, boxShadow: `inset 0 0 160px rgba(92,240,143,${appear(t, T(2, 'gm'), 0.6) * 0.9})`}} />
-    </Panel>
-    <Stamp t={t} t0={T(2, 'cr') - 0.05} x={B.spidey.x + 120} y={B.spidey.y + 860} text="NOT CREDITED" size={104} rot={-7} until={SC[3].start + 0.2} />
-    <Panel k="doomCastle" b={B.doomCastle} t={t} on={SC[1].start - 0.1} off={SC[2].start + 0.1} pos="50% 40%" />
-    <DrawnPanel b={B.roster} t={t} on={SC[3].start - 0.1} off={SC[4].start + 0.1} bg="#0E2A1C" label="NO STILLS OF THESE MOMENTS HAVE BEEN RELEASED">
-      <Roster t={t} />
-    </DrawnPanel>
-    <Panel k="dpw" b={B.dpw} t={t} on={SC[4].start - 0.1} off={SC[5].start + 0.1} pos="50% 35%" />
-    <Stamp t={t} t0={T(4, 'su') - 0.05} x={B.dpw.x + 300} y={B.dpw.y + 120} text="SURVIVED" c={GREEN} size={96} rot={6} />
-    <Panel k="tracker" b={B.tracker} t={t} on={SC[5].start - 0.1} off={END + 0.1} pos="50% 50%" />
-    <div style={{position: 'absolute', left: B.tracker.x, top: B.tracker.y + B.tracker.h - 92, width: W, padding: '14px 26px', boxSizing: 'border-box', background: 'rgba(10,9,17,.82)', fontFamily: INTER, fontWeight: 700, fontSize: 26, color: 'rgba(246,239,221,.86)', opacity: appear(t, SC[5].start + 0.4, 0.3)}}>Pictured: the Spidey tracker from Spider-Man: Brand New Day (Sony still)</div>
-    <Burst t={t} t0={T(5, 'cl') - 0.25} x={B.tracker.x + 560} y={B.tracker.y + 300} r={190} text="WHY?" c={GREEN} />
-    <Reel k="doomC" b={B.doomC} t={t} t0={END - 0.05} len={2.0} />
-  </>
-);
-
-export const Short: React.FC = () => {
-  const t = useCurrentFrame() / FPS;
-  const caps: [number, string, string][] = [
-    [0, 'SPOILERS', 'Avengers: Doomsday'],
-    [SC[1].start, "DOOM'S CASTLE", 'heroes he has collected'],
-    [SC[2].start, 'FROZEN', 'masked, so Holland is not credited'],
-    [SC[3].start, 'THE COLLECTION', ''],
-    [SC[4].start, 'LOOPER', 'Deadpool and Wolverine survived'],
-    [SC[5].start, 'NO ANSWER', "the film doesn't say why"],
-    [END, 'TROPHIES', ''],
-  ];
+const world = (t: number) => {
+  const green = interpolate(t, [T(2, 'gm') - 0.2, T(2, 'gm') + 0.3], [0, 1], clamp);
   return (
-    <ComicFrame t={t} c={cam(t)} shake={jolt(t, T(2, 'cr'), 10)} flash={flashAt(t, T(2, 'gm'), 0.25)} caps={caps}>
-      <World t={t} />
-    </ComicFrame>
+    <>
+      {/* Spider-Man's thread down the right margin, Doom's collection down the left */}
+      <Thread t={t} color={L.accent} pts={[[990, 1690], [990, 3660], [990, 8320], [990, 9930]]} ts={[SC[1].start - 0.3, SC[2].start, SC[5].start, END]} />
+      <Thread t={t} color={L.second} pts={[[90, 3240], [90, 5220], [90, 6770]]} ts={[T(1, 'co') - 0.3, SC[3].start, SC[4].start]} />
+
+      <Headline t={t} t0={0} x={50} y={110} w={980} text="TOM HOLLAND" color={L.ink} size={120} font="anton" />
+      <Headline t={t} t0={T(0, 'sp') - 0.2} x={50} y={250} w={980} text="HIS SPIDER-MAN" color={L.accent} size={120} align="right" font="anton" />
+      <Quote t={t} t0={T(0, 'th') + 0.6} x={50} y={420} w={980} src="/Film" parts={[['Holland himself ', null], ['doesn\u2019t show up at all', T(0, 'th') + 1.0]]} {...QB} />
+      <Print k="spidey" b={B.spidey} t={t} t0={0} rot={-0.4} pos="50% 30%" />
+
+      <Label t={t} t0={SC[1].start} x={60} y={1860} w={960} title="Doom's castle" sub="Avengers: Doomsday · Marvel Studios still" L={L} size={36} />
+      <Quote t={t} t0={T(1, 'ca') - 0.3} x={50} y={1970} w={980} src="/Film" parts={[['trapped alongside several other Marvel heroes in ', null], ['Doctor Doom\u2019s castle', T(1, 'ca')]]} {...QB} />
+      <Print k="doomCastle" b={B.doomCastle} t={t} t0={SC[1].start - 0.1} rot={0.4} pos="50% 30%" />
+
+      <Quote t={t} t0={SC[2].start} x={50} y={3420} w={980} src="Bam Smack Pow" parts={[['imprisoned in ', null], ['green magic', T(2, 'gm')], [' and frozen like the rest of them', null]]} {...QB} />
+      <Print k="spidey" b={B.spidey2} t={t} t0={SC[2].start - 0.1} rot={0.3} pos="50% 30%">
+        <div style={{position: 'absolute', inset: 0, background: '#1FD17E', mixBlendMode: 'color', opacity: 0.8 * green}} />
+      </Print>
+      <Quote t={t} t0={T(2, 'ma') - 0.2} x={110} y={4460} w={860} src="Bam Smack Pow" parts={[['he is masked and therefore Tom Holland is ', null], ['not credited', T(2, 'cr')], [' for playing the role here', null]]} {...QB} />
+
+      <Node t={t} t0={SC[3].start} x={90} y={5220} label="ALSO IN THE COLLECTION" color={L.second} paper={L.paper} size={36} />
+      <DrawnCard b={B.roster} t={t} t0={SC[3].start - 0.1} L={L} label="No stills of these moments have been released" bg="#DCE8E1" rot={-0.3}>
+        <Roster t={t} />
+      </DrawnCard>
+      <Quote t={t} t0={T(3, 'ds')} x={110} y={6010} w={860} src="Bam Smack Pow" parts={[['frozen in time and motionless after being ', null], ['collected by Doom', T(3, 'wo')]]} {...QB} />
+
+      <Node t={t} t0={SC[4].start} x={90} y={6770} label="SURVIVED, SAYS LOOPER" color={L.second} paper={L.paper} size={36} />
+      <Print k="dpw" b={B.dpw} t={t} t0={SC[4].start - 0.1} rot={0.4} pos="50% 30%" />
+      <Quote t={t} t0={T(4, 'su')} x={50} y={6840} w={980} src="Looper" parts={[['are ', null], ['stuck in Doom\u2019s collection', T(4, 'st')], [' of frozen heroes', null]]} {...QB} />
+
+      <Headline t={t} t0={SC[5].start} x={50} y={8190} w={980} text="WHY?" color={L.accent} size={150} align="right" font="anton" />
+      <Quote t={t} t0={T(5, 'sm')} x={50} y={8240} w={640} src="/Film" parts={[['That\u2019s ', null], ['not exactly clear', T(5, 'cl')]]} {...QB} />
+      <Print k="tracker" b={B.tracker} t={t} t0={SC[5].start - 0.1} rot={-0.4} pos="50% 50%">
+        <Note text="Pictured: the Spidey tracker from Spider-Man: Brand New Day (Sony still)" />
+      </Print>
+
+      <Quote t={t} t0={T(6, 'sm') + 0.3} x={50} y={9720} w={980} src="Looper" parts={[['preserved ', null], ['mind-wiped superheroes', T(6, 'mw')]]} {...QB} />
+      <PClip k="doomC" b={B.doomC} t={t} t0={END - 0.05} len={2.0} rot={0.3} />
+    </>
   );
 };
+
+export const Short: React.FC = () => <PaperFrame cam={cam} L={L} world={world} seed={6} />;
