@@ -1,233 +1,265 @@
-// betrayed Short 6: "Two pictures that only look like one". The 1964 panel of Rama-Tut and Doom is cut in two and the halves
-// stand 1150 apart; they are one picture only from one point. The film opens beside Doom, reaches that point on "Kang", and
-// comes back to it at the end, where the camera steps aside and two men stand apart. Between the two lies the story: two
-// threads on the floor, Doom's green and Kang's violet, twisted together until Ultron fires. Places and camera: places.ts.
+// betrayed Short 6: Doctor Doom once wondered if he was Kang. One giant comic page made of the real panels. Every panel is
+// plain ink until the camera reaches it; then its colour prints in through halftone dots. The words the narrator quotes
+// are marked inside the balloons, green for Doom and violet for Kang. A green and a violet thread run twisted together
+// through the gutters; when Ultron fires the violet one is cut and falls, and the green one goes on to Doom's castle.
 import React from 'react';
-import {AbsoluteFill, Easing, Img, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {Grain} from '../collage/materials';
-import {DUR, FPS, has, io, SC, T} from './kit';
-import {At, Band, Block, BOXY, Crackle, Face, Figure, Floor, FloorDots, Footage, Ground, INK, Marks, mix, PAPER, Print, Probe, Pt, ramp, rnd, seg, Shade, Slab, World3D, Years, Zone, zoneAt} from './stage';
-import {BOX, Beats, FLOOR, PLACES, shots, TURN} from './places';
-import {Cam, camAt, local, Place} from './world';
+import {ANTON, INTER, T, SC, FPS, VW, VH, camera, appear, clamp, io, has, Clip, Quote, Captions, CreditLine, Box} from './kit';
 
-const DOOM = '#35C46A', KANG = '#A768F2', MARK_D = '#8DF0AE', MARK_K = '#D3B1FF', EDGE = '#1C1830';
-const B: Beats = {
-  kang: T(0, 'ka'), sixty: T(1, 'si'), future: T(1, 'fu'), rama: T(1, 'ra'), what: T(2, 'wh'), same: T(2, 'sa'), slain: T(3, 'sl'), other: T(3, 'ot'), perish: T(3, 'pe'),
-  pharaoh: T(4, 'ph'), became: T(4, 'ka'), twenty: T(5, 'tw'), ultron: T(5, 'ul'), begs: SC[6].start, youll: T(6, 'yo'), later: T(6, 'la'), fool: T(6, 'fo'),
-  still: T(7, 'st'), rule: T(7, 'ru'), two: T(7, 'di'), men: T(7, 'mn'), avengers: T(8, 'av'), mini: T(8, 'mi'), burned: T(8, 'bu'), end: DUR,
+const INK = '#0A0911';
+const PAPER = '#F6EFDD';
+const DOOM = '#35C46A';
+const KANG = '#A768F2';
+const BOXY = '#FFE04A';
+const MARK_D = '#8DF0AE';
+const MARK_K = '#D3B1FF';
+const B: Record<string, Box> = {
+  faces: {x: 0, y: 0, w: 1104, h: 1037},
+  space: {x: 1154, y: 0, w: 998, h: 1037},
+  rama: {x: 0, y: 1087, w: 1080, h: 976},
+  whatif: {x: 1130, y: 1087, w: 1022, h: 976},
+  rule: {x: 0, y: 2113, w: 965, h: 1150},
+  kangQ: {x: 1015, y: 2113, w: 1137, h: 1150},
+  order: {x: 0, y: 3313, w: 725, h: 2221},
+  blast: {x: 775, y: 3313, w: 657, h: 2221},
+  stands: {x: 1482, y: 3313, w: 670, h: 2221},
+  hall: {x: 0, y: 5584, w: 1050, h: 1250},
+  mask: {x: 1100, y: 5584, w: 1052, h: 1250},
 };
-const SHOTS = shots(B);
-const leave = (name: string) => { const s = SHOTS.find((x) => x.name === name)!; return s.at - s.travel; };
-const arrive = (name: string) => SHOTS.find((x) => x.name === name)!.at;
+const cx = (k: string) => B[k].x + B[k].w / 2;
+const cy = (k: string) => B[k].y + B[k].h / 2;
+const CUT = T(6, 'fo');
+const RULE = T(7, 'ru');
+const TEAR = T(7, 'tw');
 
-// ---- colour of each part of the world -----------------------------------------------------------------------------------
-const Z: Record<string, Zone> = {
-  duel: {top: '#F0A21E', low: '#FFD65A', far: '#C9671B', near: '#7A2F12', dot: '#E2791C'},
-  space: {top: '#0B1030', low: '#24408F', far: '#182A66', near: '#0A1030', dot: '#3F6BD6'},
-  sand: {top: '#C77F2C', low: '#F3CB78', far: '#B9843D', near: '#5C3714', dot: '#DB9A3F'},
-  green: {top: '#0E4A35', low: '#59B36C', far: '#1D6A48', near: '#0A2C20', dot: '#2C8A57'},
-  red: {top: '#5E0F1E', low: '#DB4A3A', far: '#8E1E27', near: '#38080F', dot: '#B5302F'},
-  dark: {top: '#1D070C', low: '#6B1E20', far: '#3C0D12', near: '#170406', dot: '#5A1719'},
-  violet: {top: '#2B1558', low: '#9A62DC', far: '#5B3398', near: '#1F0E42', dot: '#7443BE'},
-  war: {top: '#141A4C', low: '#5D6FD8', far: '#2C3585', near: '#0E1238', dot: '#4454B4'},
-  film: {top: '#04110D', low: '#1D5A44', far: '#0E3528', near: '#04120D', dot: '#17503B'},
+const cam = camera([
+  {at: 0, fx: cx('faces'), fy: 385, z: 0.95, travel: 0},
+  {at: SC[1].start + 0.22, fx: cx('space'), fy: cy('space'), z: 1.04, travel: 0.5, rot: -2},
+  {at: T(1, 'ph') + 0.1, fx: cx('rama'), fy: cy('rama'), z: 0.98, travel: 0.5},
+  {at: T(1, 'ra') + 0.15, fx: 440, fy: B.rama.y + 470, z: 1.3, travel: 0.6},
+  {at: SC[2].start + 0.22, fx: cx('whatif'), fy: cy('whatif'), z: 1.03, travel: 0.5, rot: 1.5},
+  {at: T(2, 'sa') + 0.05, fx: 1810, fy: 1500, z: 1.5, travel: 0.5},
+  {at: SC[3].start + 0.22, fx: cx('rule'), fy: cy('rule'), z: 1.08, travel: 0.5},
+  {at: T(3, 'sl') + 0.05, fx: 470, fy: 2640, z: 1.18, travel: 0.5},
+  {at: SC[4].start + 0.45, fx: cx('kangQ'), fy: cy('kangQ'), z: 0.94, travel: 0.6},
+  {at: SC[5].start + 0.3, fx: cx('order'), fy: 4350, z: 1.42, travel: 0.6},
+  {at: T(5, 'ul') + 0.1, fx: 395, fy: 5000, z: 1.6, travel: 0.6},
+  {at: SC[6].start + 0.22, fx: 1078, fy: 4250, z: 1.52, travel: 0.5},
+  {at: T(6, 'yo') + 0.3, fx: 1078, fy: 4990, z: 1.52, travel: 0.6},
+  {at: SC[7].start + 0.25, fx: cx('stands'), fy: 4800, z: 1.56, travel: 0.5},
+  {at: RULE + 0.15, fx: cx('faces'), fy: cy('faces'), z: 0.93, travel: 0.7},
+  {at: SC[8].start + 0.35, fx: cx('hall'), fy: cy('hall'), z: 1.0, travel: 0.75},
+  {at: T(8, 'ke') + 0.2, fx: cx('mask'), fy: cy('mask') + 60, z: 0.98, travel: 0.6},
+]);
+
+const fill: React.CSSProperties = {position: 'absolute', left: 0, top: 0, width: '100%', height: '100%', objectFit: 'cover'};
+
+/** ink until `on`, then colour prints in as eight bands of growing dots; the panel darkens again after `off` */
+const Panel: React.FC<{k: string; t: number; on: number; off?: number; pos?: string}> = ({k, t, on, off = 1e6, pos = '50% 50%'}) => {
+  if (!has(k)) return null;
+  const b = B[k];
+  const s = staticFile(`nrp/${k}.jpg`);
+  const done = t >= on + 0.62;
+  const dim = interpolate(t, [off, off + 0.4], [0, 0.6], clamp);
+  return (
+    <div style={{position: 'absolute', left: b.x, top: b.y, width: b.w, height: b.h, overflow: 'hidden', background: '#000', outline: `6px solid ${PAPER}`}}>
+      {done ? <Img src={s} style={{...fill, objectPosition: pos}} /> : <Img src={s} style={{...fill, objectPosition: pos, filter: 'grayscale(1) contrast(1.15) brightness(.36)'}} />}
+      {!done && t >= on
+        ? Array.from({length: 8}, (_, i) => {
+            const p = interpolate(t, [on + i * 0.035, on + i * 0.035 + 0.34], [0, 1], clamp);
+            if (p <= 0) return null;
+            const m = p >= 1 ? undefined : `radial-gradient(circle at center, #000 ${p * 76}%, transparent ${p * 76 + 4}%)`;
+            return (
+              <div key={i} style={{position: 'absolute', inset: 0, clipPath: `inset(0 ${87.5 - i * 12.5}% 0 ${i * 12.5}%)`}}>
+                <div style={{position: 'absolute', inset: 0, WebkitMaskImage: m, maskImage: m, WebkitMaskSize: '38px 38px', maskSize: '38px 38px'}}>
+                  <Img src={s} style={{...fill, objectPosition: pos}} />
+                </div>
+              </div>
+            );
+          })
+        : null}
+      {dim > 0 ? <div style={{position: 'absolute', inset: 0, background: INK, opacity: dim}} /> : null}
+    </div>
+  );
 };
-const ZONES: [number, number, Zone][] = [
-  [0, 0, Z.duel], [leave('space'), 0.95, Z.space], [leave('tri'), 0.6, Z.sand], [leave('whatif'), 0.5, Z.green], [leave('rule'), 0.5, Z.red], [B.perish - 0.05, 0.3, Z.dark],
-  [leave('slats'), 0.6, Z.sand], [B.became - 0.25, 0.5, Z.violet], [leave('low'), 0.6, Z.war], [leave('again'), 0.8, Z.duel], [leave('hall'), 0.75, Z.film],
-];
 
-// ---- the two threads on the floor ----------------------------------------------------------------------------------------
-type Route = {p: Pt[]; at: number[]};
-/** A smooth line through the given floor points; `at` holds the index of the sample at each given point. */
-function route(way: Pt[], step = 42): Route {
-  const p: Pt[] = [], at: number[] = [];
-  for (let i = 0; i < way.length - 1; i++) {
-    const [a, b, c, d] = [way[Math.max(0, i - 1)], way[i], way[i + 1], way[Math.min(way.length - 1, i + 2)]], n = Math.max(2, Math.round(Math.hypot(c[0] - b[0], c[1] - b[1]) / step));
-    at.push(p.length);
-    for (let k = 0; k < n; k++) { const u = k / n, q = (j: 0 | 1) => 0.5 * (2 * b[j] + (c[j] - a[j]) * u + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * u * u + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * u * u * u); p.push([q(0), q(1)]); }
+/** marks words inside a printed balloon: boxes in source pixels of the panel, [x0, y0, x1, y1, time] */
+const Marks: React.FC<{k: string; sw: number; t: number; c: string; until: number; boxes: number[][]}> = ({k, sw, t, c, until, boxes}) => {
+  const b = B[k];
+  const s = b.w / sw;
+  if (t > until) return null;
+  return (
+    <>
+      {boxes.map(([x0, y0, x1, y1, t0], i) => {
+        const p = interpolate(t, [t0, t0 + 0.22], [0, 1], clamp);
+        return p <= 0 ? null : <div key={i} style={{position: 'absolute', left: b.x + x0 * s, top: b.y + y0 * s, width: (x1 - x0) * s * p, height: (y1 - y0) * s, background: c, mixBlendMode: 'multiply'}} />;
+      })}
+    </>
+  );
+};
+
+// the two threads: one route through the gutters, sampled, with the two strands twisted round it
+const ROUTE: [number, number][] = [[1129, -260], [1129, 1062], [1105, 1062], [1105, 2088], [990, 2088], [990, 3288], [750, 3288], [750, 5559], [1075, 5559], [1075, 7100]];
+const PTS: {x: number; y: number; nx: number; ny: number; d: number}[] = [];
+{
+  let d = 0;
+  for (let i = 0; i < ROUTE.length - 1; i++) {
+    const [ax, ay] = ROUTE[i];
+    const [bx, by] = ROUTE[i + 1];
+    const L = Math.hypot(bx - ax, by - ay);
+    const n = Math.max(1, Math.round(L / 9));
+    for (let j = 0; j < n; j++) PTS.push({x: ax + ((bx - ax) * j) / n, y: ay + ((by - ay) * j) / n, nx: -(by - ay) / L, ny: (bx - ax) / L, d: d + (L * j) / n});
+    d += L;
   }
-  p.push(way[way.length - 1]); at.push(p.length - 1);
-  return {p, at};
 }
-const W = (p: Place, x: number, z: number): Pt => { const v = local(p, x, 0, z); return [v.x, v.z]; };
-const PAST = route([[-1000, 1900], [-560, 700], [-640, -700], [-560, -2000], [-520, -2900], [60, -3480], [760, -3200], W(PLACES.tri, -560, 420), W(PLACES.tri, 60, 640), W(PLACES.tri, 760, 560), W(PLACES.whatif, -300, 420), W(PLACES.whatif, 560, 460), W(PLACES.rule, -900, 420), W(PLACES.rule, 0, 380), W(PLACES.rule, 900, 300)]);
-const WAR = route([W(PLACES.tri, 60, 640), [2300, -2420], [3000, -1960], [3900, -1900], W(PLACES.war, -1000, 330), W(PLACES.war, -300, 250), W(PLACES.war, 90, 250), W(PLACES.war, 700, 330), W(PLACES.war, 1700, 700)]);
-const HOME = route([[-640, -700], [-1300, 300], [-2100, 900], W(PLACES.film, 250, 900), W(PLACES.film, 60, 520)]);
-const SNAP = WAR.at[6]; // where Kang stands when Ultron fires
-
-/** One thread from sample 0 to `to`: it winds around the middle line, and every piece is drawn at its own distance. */
-const strand = (c: Cam, r: Route, side: 1 | -1, color: string, from: number, to: number, o: number, loose = 0) => {
-  const at = (i: number): Pt => { const a = r.p[Math.max(0, i - 1)], b = r.p[Math.min(r.p.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, w = side * (27 + loose * Math.max(0, i - to + 14) * 7) * Math.sin(i * 1.2); return [r.p[i][0] - ((b[1] - a[1]) / l) * w, r.p[i][1] + ((b[0] - a[0]) / l) * w]; };
-  const out: {z: number; e: React.ReactNode}[] = [];
-  for (let i = from; i < Math.min(to, r.p.length - 1); i++) {
-    const s = seg(c, at(i), at(i + 1));
-    if (!s || (s.A.x < -80 && s.Z.x < -80) || (s.A.x > 1160 && s.Z.x > 1160) || Math.min(s.A.y, s.Z.y) > 1460) continue;
-    const w = 17 * ((s.A.s + s.Z.s) / 2), l = {x1: s.A.x, y1: s.A.y, x2: s.Z.x, y2: s.Z.y, strokeLinecap: 'round'} as const;
-    out.push({z: side * Math.cos(i * 1.2), e: <g key={side + '_' + i} opacity={o}><line {...l} stroke={INK} strokeWidth={w * 1.7} /><line {...l} stroke={color} strokeWidth={w} /></g>});
+const lenAt = (x: number, y: number) => PTS.reduce((m, p) => (Math.hypot(p.x - x, p.y - y) < Math.hypot(m.x - x, m.y - y) ? p : m)).d;
+const CUTD = lenAt(750, 4900);
+const strand = (from: number, to: number, ph: number, amp: (d: number) => number) => {
+  let s = '';
+  for (const p of PTS) {
+    if (p.d < from || p.d > to) continue;
+    const a = amp(p.d) * Math.sin(p.d / 34 + ph);
+    s += `${s ? 'L' : 'M'}${(p.x + p.nx * a).toFixed(1)} ${(p.y + p.ny * a).toFixed(1)}`;
   }
-  return out;
+  return s || 'M0 0';
 };
-const Threads: React.FC<{c: Cam; t: number}> = ({c, t}) => {
-  const past = PAST.p.length; // laid from the start: the way is there before we walk it
-  const war = Math.round(mix(0, WAR.p.length, ramp(t, leave('low') - 0.1, arrive('war') + 0.2, io))), home = Math.round(mix(0, HOME.p.length, ramp(t, leave('hall') - 0.1, arrive('hall') + 0.35, io)));
-  const cut = t >= B.fool, live = 1 - 0.72 * ramp(t, B.perish, B.perish + 0.3) * (1 - ramp(t, leave('slats'), arrive('slats')));
-  const gone = ramp(t, B.fool, B.fool + 0.5), after = t >= leave('stands'); // Kang's thread springs back from the cut, and past it there is only Doom's
-  const list = [
-    ...strand(c, PAST, 1, DOOM, 0, past, live), ...strand(c, PAST, -1, KANG, 0, past, live * (after ? 0.25 : 1)),
-    ...strand(c, WAR, 1, DOOM, 0, war, 1), ...strand(c, WAR, -1, KANG, 0, cut ? Math.min(war, SNAP - Math.round(16 * gone)) : war, after ? 0.35 : 1, cut ? 1 : 0),
-    ...strand(c, HOME, 1, DOOM, 0, home, 1),
-  ];
-  return <>{list.sort((a, b) => a.z - b.z).map((x) => x.e)}</>;
-};
-
-// ---- the things that stand there -----------------------------------------------------------------------------------------
-/** The jagged gap between the two faces, in the panel's own pixels (596 x 560). */
-const GAP = [[325, 0], [325, 35], [312, 75], [293, 97], [262, 118], [238, 130], [229, 145], [238, 160], [262, 172], [275, 260], [270, 330], [285, 398], [393, 467], [427, 490], [400, 510], [373, 553], [373, 560]].map(([x, y]) => `${((x / 596) * 100).toFixed(2)}% ${((y / 560) * 100).toFixed(2)}%`).join(', ');
-const LEFT = `polygon(0% 0%, ${GAP}, 0% 100%)`, RIGHT = `polygon(100% 0%, ${GAP}, 100% 100%)`;
-const Legs: React.FC<{b: {x: number; top: number; w: number; h: number; z: number}; at?: number[]}> = ({b, at = [-0.36, 0.36]}) => <>{at.map((k) => <Block key={k} x={b.x + k * b.w} top={b.top + b.h - 6} z={b.z - 40} w={34} h={-(b.top + b.h) + 6} d={34} c={[EDGE, '#120F22', EDGE]} />)}</>;
-
-const Duel: React.FC<{t: number}> = ({t}) => {
-  // both halves swing away like doors to let the camera through, and are shut again, unseen, before it returns
-  const open = t > B.still ? 0 : 76 * ramp(t, leave('space') - 0.2, leave('space') + 0.3, io), slide = 900 * (1 - ramp(t, B.kang - 0.5, B.kang - 0.02, Easing.inOut(Easing.cubic)));
-  const near = {...BOX.near, x: -slide}, w = FLOOR.sum, back = t > B.still, no = back ? ramp(t, B.two - 0.05, B.two + 0.12) : 0;
-  const on = ramp(t, B.kang - 0.1, B.kang + 0.1) * (1 - ramp(t, leave('space') - 0.25, leave('space') - 0.12)) + (back ? ramp(t, B.rule - 0.1, B.rule + 0.1) * (1 - ramp(t, leave('apart') - 0.12, leave('apart') - 0.02)) : 0);
-  return (
-    <At p={PLACES.duel}>
-      <Slab b={BOX.far} k="doom half" clip={RIGHT} open={-open} hinge={1} border={0}><Img src={staticFile('nrp/faces.jpg')} style={{width: '100%', height: '100%'}} /></Slab>
-      {slide < 895 ? (
-        <>
-          <Block x={near.x - 330} top={near.top + near.h - 4} z={near.z - 14} w={22} h={-(near.top + near.h) + 4} d={22} c={[EDGE, '#120F22', EDGE]} />
-          <Slab b={near} k="rama-tut half" clip={LEFT} open={open} hinge={-1} border={0}><Img src={staticFile('nrp/faces.jpg')} style={{width: '100%', height: '100%'}} /></Slab>
-        </>
-      ) : null}
-      <Floor id="doom = kang" x={w.x} z={w.z} size={w.size} stretch={w.stretch} on={on} spacing="0.01em">
-        <span style={{color: DOOM}}>DOOM</span>
-        <span style={{position: 'relative', margin: '0 38px', color: PAPER}}>={no > 0 ? <span style={{position: 'absolute', left: '50%', top: '50%', width: 16, height: 132 * no, background: PAPER, transform: 'translate(-50%,-50%) rotate(24deg)'}} /> : null}</span>
-        <span style={{color: '#7A35D6'}}>KANG</span>{no > 0.5 ? null : <span style={{color: PAPER}}>?</span>}
-      </Floor>
-    </At>
-  );
-};
-
-const Space: React.FC<{t: number}> = ({t}) => {
-  const on = leave('space') + 0.45, w = FLOOR.y1964, up = ramp(t, on + 0.5, on + 0.9);
-  return (
-    <At p={PLACES.space}>
-      <Legs b={BOX.space} />
-      <Slab b={BOX.space} k="space" relief={up > 0 ? <Figure k="spaceDoom" b={{x: 0, top: 0, w: BOX.space.w, h: BOX.space.h, z: 0}} lift={70 * up} pre={`translateY(${-10 * up + 6 * Math.sin(t * 2.4)}px)`} probe={false} /> : null}><Print k="space" t={t} on={on} /></Slab>
-      <Floor id="1964" x={w.x} z={w.z} size={w.size} stretch={w.stretch} on={ramp(t, B.sixty - 0.12, B.sixty + 0.08) * (1 - ramp(t, B.future - 0.95, B.future - 0.75))} color={BOXY}>1964</Floor>
-    </At>
-  );
-};
-
-/** Eight upright slats with a picture on each side: they turn one after the other, and the pharaoh is Kang. */
-const N = 8;
-const Slats: React.FC<{t: number}> = ({t}) => {
-  const b = BOX.tri, w = b.w / N, on = leave('tri') + 0.2, a = B.became - 0.34, turn = (i: number) => ramp(t, a + i * 0.045, a + i * 0.045 + 0.32, io), n = FLOOR.name;
-  const pic = (k: string, i: number) => <div style={{position: 'absolute', left: -i * w, top: 0, width: b.w, height: b.h}}>{has(k) ? <Img src={staticFile(`nrp/${k}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 22%'}} /> : null}</div>;
-  const flat = {x: 0, top: 0, w: b.w, h: b.h, z: 74};
-  return (
-    <At p={PLACES.tri}>
-      <Legs b={b} />
-      <Slab b={b} k="tri" border={0} relief={turn(0) <= 0 ? (
-        <Face b={flat} style={{overflow: 'hidden'}}>
-          <Print k="rama" t={t} on={on} />
-          <Marks sw={594} w={b.w} t={t} c={MARK_K} boxes={[[210, 50, 310, 68, B.future]]} />
-        </Face>
-      ) : <>{Array.from({length: N}, (_, i) => {
-        const r = 180 * turn(i), x = -b.w / 2 + (i + 0.5) * w, s = {x: 0, top: 0, w: w + 0.6, h: b.h};
-        return (
-          <div key={i} style={{position: 'absolute', left: 0, top: 0, transformStyle: 'preserve-3d', transform: `translate3d(${x}px,0,72px) rotateY(${r}deg)`}}>
-            <Face b={{...s, z: 2}} style={{overflow: 'hidden'}}>{pic('rama', i)}</Face>
-            <Face b={{...s, z: -2}} ry={180} style={{overflow: 'hidden'}}>{pic('kangQ', i)}</Face>
-          </div>
-        );
-      })}</>} />
-      <Floor id="rama-tut" x={n.x} z={n.z} size={n.size} stretch={n.stretch} on={ramp(t, B.future - 0.1, B.future + 0.1) * (1 - ramp(t, B.rama - 0.62, B.rama - 0.47)) + ramp(t, B.pharaoh, B.pharaoh + 0.15) * (1 - ramp(t, B.became - 0.12, B.became - 0.02))}>RAMA-TUT</Floor>
-      <Floor id="kang" x={n.x} z={n.z} size={n.size * 1.15} stretch={n.stretch} color="#CFA6FF" on={ramp(t, B.became + 0.02, B.became + 0.16) * (1 - ramp(t, B.twenty - 0.2, B.twenty - 0.05))}>KANG</Floor>
-    </At>
-  );
-};
-
-const Panel: React.FC<{p: Place; b: typeof BOX.rule; k: string; t: number; on: number; sw: number; boxes: number[][]}> = ({p, b, k, t, on, sw, boxes}) => (
-  <At p={p}><Legs b={b} /><Slab b={b} k={k}><Print k={k} t={t} on={on} pos="50% 0%" /><Marks sw={sw} w={b.w} t={t} c={MARK_D} boxes={boxes} /></Slab></At>
-);
-
-const War: React.FC<{t: number}> = ({t}) => {
-  const strip = (b: typeof BOX.order) => ({x: 0, top: 0, w: b.w, h: b.h, z: 0}), y = FLOOR.y1984, rise = (a: number) => ramp(t, a + 0.5, a + 0.85);
-  const o1 = arrive('low') + 0.1, o2 = leave('beg') + 0.1, o3 = leave('stands') + 0.1, hit = t >= B.fool, k = Math.max(0, t - B.fool), shake = hit ? 26 * Math.exp(-k * 7) * Math.sin(k * 60) : 0, grey = ramp(t, B.fool + 0.05, B.fool + 0.5);
-  return (
-    <At p={PLACES.war}>
-      <Slab b={BOX.order} k="order" ry={TURN.order} relief={<><Figure k="orderKang" b={strip(BOX.order)} lift={36} op={rise(o1)} probe={false} /><Figure k="orderDoom" b={{...strip(BOX.order), z: 40}} lift={52} op={rise(o1)} probe={false} /></>}>
-        <Print k="order" t={t} on={o1} /><Marks sw={403} w={BOX.order.w} t={t} c={MARK_D} boxes={[[258, 1004, 394, 1026, B.ultron], [282, 1028, 346, 1051, T(5, 'sl')], [268, 1053, 379, 1079, T(5, 'ka')]]} />
-      </Slab>
-      <Slab b={BOX.blast} k="blast" relief={<><Figure k="blastUltron" b={strip(BOX.blast)} lift={56} op={rise(o2)} probe={false} /><Figure k="blastKang" b={strip(BOX.blast)} lift={44} op={rise(o2)} pre={`translateX(${shake}px)`} filter={hit ? `grayscale(${grey}) brightness(${1 - 0.55 * grey})` : undefined} probe={false} /></>}>
-        <Print k="blast" t={t} on={o2} /><Marks sw={365} w={BOX.blast.w} t={t} c={MARK_K} boxes={[[112, 1137, 338, 1159, B.youll], [114, 1161, 355, 1183, B.later]]} />
-      </Slab>
-      <Slab b={BOX.stands} k="stands" ry={TURN.stands} relief={<Figure k="standsDoom" b={strip(BOX.stands)} lift={64} op={rise(o3)} probe={false} />}><Print k="stands" t={t} on={o3} /></Slab>
-      <Floor id="1984" x={y.x} z={y.z} size={y.size} stretch={y.stretch} color={BOXY} on={ramp(t, arrive('war') - 0.25, arrive('war')) * (1 - ramp(t, leave('slay') - 0.2, leave('slay') - 0.02))}>1984</Floor>
-    </At>
-  );
-};
-
-/** Doom in his own hall, and in front of him the small Kang, which turns to charcoal on "burned". */
-const Film: React.FC<{t: number}> = ({t}) => {
-  const b = BOX.kang, p = ramp(t, B.burned - 0.08, B.burned + 0.85, Easing.inOut(Easing.quad)), y = 100 - p * 125;
-  const burn = `linear-gradient(transparent ${y}%, #000 ${y + 9}%)`, ember = `linear-gradient(transparent ${y - 3}%, #000 ${y + 3}%, #000 ${y + 8}%, transparent ${y + 14}%)`;
-  return (
-    <At p={PLACES.film}>
-      <Slab b={BOX.hall} k="hall" border={0}><Footage k="hall" t={t} t0={leave('hall') + 0.1} len={1.9} /></Slab>
-      <Figure k="doomFilm" b={BOX.doom} />
-      <Block x={BOX.doom.x} top={-262} z={120} w={2100} h={262} d={170} c={['#12231D', '#0A1511', '#1D372D']} />
-      <Block x={b.x} top={b.top + b.h - 8} z={b.z} w={330} h={-(b.top + b.h) + 8} d={250} c={['#1B332A', '#0D1B16', '#2B4C3F']} />
-      <Figure k="kangFilm" b={b} />
-      {p > 0 ? <><Figure k="kangFilm" b={{...b, z: b.z + 2}} filter="grayscale(1) contrast(1.2) brightness(.5)" mask={burn} probe={false} />{p < 1 ? <Figure k="kangFilm" b={{...b, z: b.z + 4}} filter="grayscale(1) sepia(1) saturate(9) hue-rotate(-18deg) brightness(1.25)" mask={ember} probe={false} /> : null}</> : null}
-    </At>
-  );
-};
-
-// ---- the film ------------------------------------------------------------------------------------------------------------
-const STARS = Array.from({length: 7}, (_, i) => ({x: -2300 + i * 760, y: -760 - 1250 * rnd(i, 3), z: -5200 - 900 * rnd(i, 5), r: 300 + 260 * rnd(i, 8), seed: i * 11 + 2}));
-const SOURCES: [number, string][] = [
-  [0, 'RAMA-TUT AND DOOM, 1964'], [SC[1].start, 'DOOM MEETS RAMA-TUT'], [SC[2].start, "DOOM'S OWN QUESTION"], [SC[3].start, "DOOM'S OWN RULE"], [B.became - 0.1, 'KANG ON FILM: QUANTUMANIA, 2023'],
-  [SC[5].start, "DOOM'S ORDER"], [SC[6].start, "KANG'S ANSWER"], [SC[7].start, 'DOOM, AFTER THE BLAST'], [B.rule, "OUR READING OF DOOM'S RULE"], [SC[8].start, 'AVENGERS: DOOMSDAY'], [B.mini - 0.4, "STAND-IN: KANG FROM QUANTUMANIA (2023), NOT THE FILM'S PROP"],
+const KEYS: [number, number][] = [
+  [0, 700],
+  [SC[1].start + 0.3, 1322],
+  [T(1, 'ph') + 0.3, 1700],
+  [SC[2].start + 0.3, 2100],
+  [SC[3].start + 0.3, 2900],
+  [SC[4].start + 0.6, 3500],
+  [SC[5].start + 0.5, lenAt(750, 4300)],
+  [T(5, 'ul') + 0.6, lenAt(750, 5200)],
+  [SC[7].start, lenAt(750, 5540)],
+  [SC[8].start + 0.5, lenAt(1075, 6200)],
+  [SC[8].start + 3, lenAt(1075, 7090)],
 ];
-export const Short: React.FC<{check?: boolean}> = ({check}) => {
-  const t = useCurrentFrame() / FPS, raw = camAt(t, SHOTS, B.end);
-  const jolt = (t0: number, a: number) => (t >= t0 && t < t0 + 0.45 ? a * Math.exp(-(t - t0) * 8) * Math.sin((t - t0) * 62) : 0), j = jolt(T(5, 'sl'), 12) + jolt(B.fool, 24);
-  const c: Cam = {...raw, x: raw.x + j, y: raw.y + j * 0.7}, z = zoneAt(t, ZONES), shot = [...SHOTS].reverse().find((s) => t >= s.at - s.travel)!.name;
-  const flash = t < B.fool - 0.04 ? 0 : 0.92 * (1 - ramp(t, B.fool + 0.03, B.fool + 0.3)), L = PLACES;
-  const now = ramp(t, leave('low'), arrive('war'), io) * (1 - ramp(t, leave('again'), arrive('again'), io)) + 2 * ramp(t, leave('hall'), arrive('hall'), io);
-  const accent = now > 1.5 ? DOOM : t >= B.became && t < B.twenty ? KANG : now > 0.5 ? '#7D8DF2' : BOXY;
+const Threads: React.FC<{t: number}> = ({t}) => {
+  // the head of the thread keeps ahead of the camera; times are made strictly rising in case two words sit close
+  const ts = KEYS.map((k) => k[0]);
+  for (let i = 1; i < ts.length; i++) ts[i] = Math.max(ts[i], ts[i - 1] + 0.05);
+  const head = interpolate(t, ts, KEYS.map((k) => k[1]), clamp);
+  const cut = t >= CUT;
+  const c = Math.max(0, t - CUT);
+  const wob = cut ? 26 * Math.exp(-c * 2.2) * Math.sin(c * 22) : 0;
+  // after the cut the end of the violet strand springs away from the green one and the piece below it drops
+  const amp = (d: number) => 12 + (cut && d > CUTD - 260 ? ((d - (CUTD - 260)) / 260) * (10 + wob) : 0);
+  const line = {fill: 'none', strokeWidth: 10, strokeLinecap: 'round', strokeLinejoin: 'round'} as const;
+  return (
+    <svg width={2152} height={7200} viewBox="0 0 2152 7200" style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
+      <path d={strand(0, cut ? Math.min(head, CUTD - 20) : head, 0, amp)} stroke={KANG} {...line} />
+      {cut && c < 1.4 ? (
+        <g transform={`translate(${c * 40} ${620 * c * c}) rotate(${c * 9} 750 5200)`} opacity={interpolate(c, [0.7, 1.4], [1, 0], clamp)}>
+          <path d={strand(CUTD + 40, Math.min(head, lenAt(750, 5540)), 0, () => 16)} stroke={KANG} {...line} />
+        </g>
+      ) : null}
+      <path d={strand(0, head, Math.PI, () => 12)} stroke={DOOM} {...line} />
+    </svg>
+  );
+};
+
+const Tag: React.FC<{t: number; t0: number; x: number; y: number; c: string; s: string; ink: string; rot: number}> = ({t, t0, x, y, c, s, ink, rot}) => {
+  const p = appear(t, t0, 0.22);
+  return p <= 0 ? null : <div style={{position: 'absolute', left: x, top: y, padding: '6px 28px 2px', background: c, color: ink, border: `6px solid ${INK}`, outline: `4px solid ${PAPER}`, fontFamily: ANTON, fontSize: 96, lineHeight: 1.15, opacity: p, transform: `rotate(${rot}deg) scale(${1.25 - 0.25 * p})`}}>{s}</div>;
+};
+
+// the face-to-face panel tears between the two men
+const JAG = [[48, 0], [44, 9], [50, 18], [43, 28], [49, 38], [42, 48], [47, 58], [41, 68], [46, 79], [40, 90], [45, 100]].map(([x, y]) => `${x}% ${y}%`).join(', ');
+const Torn: React.FC<{t: number}> = ({t}) => {
+  const b = B.faces;
+  const p = interpolate(t, [TEAR - 0.05, TEAR + 0.45], [0, 1], {...clamp, easing: io});
+  const s = staticFile('nrp/faces.jpg');
+  const half = (clip: string, dx: number, rot: number) => (
+    <div style={{position: 'absolute', left: b.x, top: b.y, width: b.w, height: b.h, transform: `translate(${dx * p}px, ${Math.abs(dx) * 0.12 * p}px) rotate(${rot * p}deg)`, filter: `drop-shadow(0 0 ${3 * p}px ${PAPER}) drop-shadow(0 22px 30px rgba(0,0,0,${0.7 * p}))`}}>
+      <Img src={s} style={{...fill, clipPath: clip}} />
+    </div>
+  );
+  return (
+    <>
+      <div style={{position: 'absolute', left: b.x - 6, top: b.y - 6, width: b.w + 12, height: b.h + 12, background: INK}} />
+      {half(`polygon(0% 0%, ${JAG}, 0% 100%)`, -58, -2.2)}
+      {half(`polygon(100% 0%, ${JAG}, 100% 100%)`, 58, 2.2)}
+      <Tag t={t} t0={TEAR + 0.1} x={60} y={b.y + b.h - 170} c={KANG} s="KANG" ink="#fff" rot={-4} />
+      <Tag t={t} t0={TEAR + 0.3} x={b.w - 320} y={b.y + b.h - 170} c={DOOM} s="DOOM" ink={INK} rot={3} />
+    </>
+  );
+};
+
+/** the comic's own yellow caption box, used for the year and the issue */
+const DateBox: React.FC<{t: number}> = ({t}) => {
+  const rows: [number, string, string][] = [
+    [SC[1].start + 0.1, '1964', 'Fantastic Four Annual #2'],
+    [SC[4].start + 0.3, '2023', 'Kang on film: Jonathan Majors, Quantumania'],
+    [SC[5].start + 0.1, '1984', 'Marvel Super Heroes Secret Wars #4'],
+    [RULE - 0.1, "DOOM'S RULE", 'If either is slain, the other will perish'],
+    [SC[8].start + 0.15, '2026', 'Avengers: Doomsday · spoiler'],
+  ];
+  const i = rows.filter((r) => t >= r[0]).length - 1;
+  if (i < 0) return null;
+  const [t0, big, sub] = rows[i];
+  const p = appear(t, t0 + 0.12, 0.26);
+  return (
+    <div style={{position: 'absolute', left: 48, top: 128, display: 'flex', alignItems: 'center', gap: 26, background: BOXY, border: `6px solid ${INK}`, outline: `4px solid ${PAPER}`, padding: '10px 30px 8px 24px', color: INK, transformOrigin: '0 50%', transform: `rotate(-1.5deg) scaleX(${0.3 + 0.7 * p})`, opacity: p}}>
+      <div style={{fontFamily: ANTON, fontSize: big.length > 5 ? 72 : 108, lineHeight: 1.1, whiteSpace: 'nowrap'}}>{big}</div>
+      <div style={{fontFamily: INTER, fontWeight: 800, fontSize: 32, lineHeight: 1.2, maxWidth: 430}}>{sub}</div>
+    </div>
+  );
+};
+
+const World: React.FC<{t: number}> = ({t}) => {
+  const back = RULE - 0.5;
+  return (
+    <>
+      {/* masthead: the page's own title, and the first frame */}
+      <div style={{position: 'absolute', left: 0, top: -400, width: 1104, textAlign: 'center', fontFamily: ANTON, fontSize: 190, lineHeight: 1.0, color: PAPER, whiteSpace: 'nowrap'}}>
+        WAS <span style={{color: DOOM}}>DOOM</span>
+        <br />
+        <span style={{color: KANG}}>KANG?</span>
+      </div>
+      <Panel k="space" t={t} on={SC[1].start - 0.05} off={T(1, 'ph')} />
+      <Panel k="rama" t={t} on={T(1, 'ph') - 0.15} off={SC[2].start} />
+      <Panel k="whatif" t={t} on={SC[2].start - 0.05} off={SC[3].start} />
+      <Panel k="rule" t={t} on={SC[3].start - 0.05} off={SC[4].start} pos="50% 0%" />
+      <Panel k="kangQ" t={t} on={SC[4].start + 0.15} off={SC[5].start} />
+      <Panel k="order" t={t} on={SC[5].start} off={SC[6].start} />
+      <Panel k="blast" t={t} on={SC[6].start - 0.05} off={SC[7].start} />
+      <Panel k="stands" t={t} on={SC[7].start - 0.02} off={back + 0.3} />
+      <Panel k="mask" t={t} on={T(8, 'ke') - 0.2} pos="42% 50%" />
+      {t > SC[8].start - 0.6 ? <Clip k="hall" b={B.hall} t={t} t0={SC[8].start - 0.05} len={2.9} frame={{shadow: 'none'}} /> : null}
+      <Marks k="whatif" sw={601} t={t} c={MARK_D} until={SC[3].start} boxes={[[360, 133, 557, 153, T(2, 'wh') + 0.1], [438, 153, 577, 173, T(2, 'wh') + 0.35], [468, 173, 585, 193, T(2, 'wh') + 0.6], [460, 194, 582, 214, T(2, 'sa')], [502, 214, 587, 234, T(2, 'mn')]]} />
+      <Marks k="rule" sw={491} t={t} c={MARK_D} until={SC[4].start} boxes={[[70, 184, 358, 204, T(3, 'sl') - 0.55], [359, 184, 469, 204, T(3, 'ot') - 0.15], [44, 204, 361, 224, T(3, 'pe') - 0.2]]} />
+      <Marks k="order" sw={403} t={t} c={MARK_D} until={SC[6].start} boxes={[[258, 1004, 394, 1026, T(5, 'ul')], [282, 1028, 346, 1051, T(5, 'sl')], [268, 1053, 379, 1079, T(5, 'ka')]]} />
+      <Marks k="blast" sw={365} t={t} c={MARK_K} until={SC[7].start} boxes={[[112, 1137, 338, 1159, T(6, 'yo')], [114, 1161, 355, 1183, T(6, 'la')]]} />
+      <Threads t={t} />
+      {t >= TEAR - 0.05 ? <Torn t={t} /> : <Panel k="faces" t={t} on={-2} off={t < back ? SC[1].start : undefined} />}
+    </>
+  );
+};
+
+export const Short: React.FC = () => {
+  const t = useCurrentFrame() / FPS;
+  const c = cam(t);
+  const jolt = (t0: number, a: number) => (t >= t0 && t < t0 + 0.4 ? a * Math.exp(-(t - t0) * 9) * Math.sin((t - t0) * 70) : 0);
+  const j = jolt(T(5, 'sl'), 12) + jolt(CUT, 20) + jolt(TEAR, 10);
+  const flash = interpolate(t, [CUT - 0.03, CUT + 0.04, CUT + 0.35], [0, 0.8, 0], clamp);
   return (
     <AbsoluteFill style={{background: INK, overflow: 'hidden'}}>
-      <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1380, overflow: 'hidden'}}>
-        <Ground c={c} z={z} />
-        <svg width={1080} height={1380} style={{position: 'absolute', left: 0, top: 0}}>
-          <Crackle c={c} t={t} at={STARS} fill={INK} rim={z.dot} />
-          <FloorDots c={c} color={z.dot} />
-          <Shade c={c} p={L.duel} x={90} w={1000} z0={-720} z1={-520} />
-          {(['space', 'tri', 'whatif', 'rule'] as const).map((k) => <Shade key={k} c={c} p={L[k]} x={20} w={BOX[k].w} z0={-60} z1={170} />)}
-          {(['order', 'blast', 'stands'] as const).map((k) => <Shade key={k} c={c} p={L.war} x={BOX[k].x + 12} w={BOX[k].w} z0={BOX[k].z - 40} z1={BOX[k].z + 170} ry={TURN[k]} />)}
-          <Shade c={c} p={L.film} x={BOX.kang.x + 20} w={360} z0={640} z1={1010} />
-          <Shade c={c} p={L.film} x={BOX.doom.x} w={2150} z0={60} z1={330} />
-          <Threads c={c} t={t} />
-        </svg>
-        <World3D c={c}>
-          {t < leave('space') + 0.7 || t > leave('again') - 0.05 ? <Duel t={t} /> : null}
-          {t < leave('whatif') + 0.2 ? <Space t={t} /> : null}
-          {t < leave('war') + 0.1 ? <Slats t={t} /> : null}
-          {t > leave('rama') && t < leave('war') + 0.1 ? <Panel p={L.whatif} b={BOX.whatif} k="whatif" t={t} on={leave('whatif') + 0.15} sw={601} boxes={[[360, 133, 557, 153, B.what + 0.1], [438, 153, 577, 173, B.what + 0.35], [468, 173, 585, 193, B.what + 0.6], [460, 194, 582, 214, B.same], [502, 214, 587, 234, T(2, 'mn')]]} /> : null}
-          {t > leave('same') && t < leave('war') ? <Panel p={L.rule} b={BOX.rule} k="rule" t={t} on={leave('rule') + 0.15} sw={491} boxes={[[70, 184, 358, 204, B.slain - 0.55], [359, 184, 469, 204, B.other - 0.15], [44, 204, 361, 224, B.perish - 0.2]]} /> : null}
-          {t > leave('same') && t < arrive('again') ? <War t={t} /> : null}
-          {t > leave('apart') ? <Film t={t} /> : null}
-        </World3D>
-        <AbsoluteFill style={{background: '#fff', opacity: flash}} />
-        <Grain seed={Math.floor((t * FPS) / 2)} opacity={0.045} />
-      </div>
-      <Band t={t} accent={accent} source={SOURCES.filter((s) => t >= s[0]).pop()![1]} head={<Years list={[1964, 1984, 2026]} now={now} color={accent} />} />
-      {check ? <Probe t={t} shot={shot} /> : null}
+      <AbsoluteFill style={{backgroundImage: 'radial-gradient(circle, rgba(246,239,221,.10) 18%, transparent 20%)', backgroundSize: '26px 26px', backgroundPosition: `${-c.fx * 0.25}px ${-c.fy * 0.25}px`}} />
+      <AbsoluteFill style={{transform: `rotate(${c.rot || 0}deg) translate(${j}px, ${j * 0.6}px)`}}>
+        <div style={{position: 'absolute', left: 0, top: 0, transformOrigin: '0 0', transform: `translate(${VW / 2 - c.fx * c.z}px, ${VH / 2 - c.fy * c.z}px) scale(${c.z})`}}>
+          <World t={t} />
+        </div>
+      </AbsoluteFill>
+      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(10,9,17,.78) 0%, transparent 9%, transparent 78%, rgba(10,9,17,.7) 100%)'}} />
+      <DateBox t={t} />
+      <Quote t={t} t0={T(8, 'bu') - 0.1} x={70} y={1220} w={940} src="Looper, 18 December 2026" size={54} hl={MARK_D} parts={[['a charred, ', null], ['burned miniature', T(8, 'bu')], [' of ', null], ["Kang's helmet", T(8, 'he') - 0.3]]} />
+      <AbsoluteFill style={{background: '#fff', opacity: flash}} />
+      <Grain seed={Math.floor((t * FPS) / 2)} opacity={0.05} />
+      <CreditLine t={t} color="rgba(246,239,221,.72)" top={56} />
+      <Captions t={t} top={1560} bg="rgba(10,9,17,.88)" on="#fff" off="rgba(255,255,255,.4)" size={56} />
     </AbsoluteFill>
   );
 };
