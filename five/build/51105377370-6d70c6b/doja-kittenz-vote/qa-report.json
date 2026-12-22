@@ -1,0 +1,294 @@
+{
+ "slug": "doja-kittenz-vote",
+ "checks": {
+  "picture_identical_to_render": true,
+  "resolution": "1080x1920",
+  "duration_s": 54.4,
+  "narration_s": 53.76,
+  "loudness_lufs": -16.09,
+  "true_peak_dbtp": -3.45,
+  "music_below_voice_db": 23.7,
+  "black_stretches": [],
+  "final_transcript": "Three big Doja Cat fan pages switched themselves off. Days earlier, she had told fans who call themselves kittens to get a job. Her fans, she wrote, don't name themselves anything. She did have one fair point. One account was using her full legal name. She called it creepy. Then somebody asked her to say she loved her fans. I don't though. She wrote, because I don't even know y'all. So who named them? Go back three years. Doja Cat says picking a name for them wouldn't feel right. So she puts it to a vote. Cubs or kittens. 74% pick kittens. The name she mocked came out of her own poll. About 237,000 people unfollowed her. 25.7 million stayed. And this December, after a hard year, she wrote, I couldn't have made it through without my fans.",
+  "words_not_in_script": [],
+  "other_voice_or_extra_words": false,
+  "music": {
+   "slot": "MUSIC_HISTORY_DOC",
+   "title": "Documentary Background",
+   "creator": "Soundrider/Dope",
+   "licence": "CC BY 3.0",
+   "page": "https://www.jamendo.com/track/1670561",
+   "openverse_id": "1ec7ba83-38b0-43ed-83bf-f165c08846b3",
+   "licence_checked_at_openverse": true
+  },
+  "overlap": {
+   "every_nth_frame": 5,
+   "frames_expected": 326,
+   "frames_checked": 326,
+   "frames_with_words_on_a_photo": 122,
+   "frames_with_cut_words": 146
+  },
+  "no_words_on_photos": false,
+  "passed": false
+ },
+ "music_candidates": [
+  {
+   "slot": "MUSIC_DOC_PASSING",
+   "title": "On the Passing of Time by Kevin MacLeod",
+   "creator": "Kevin MacLeod",
+   "library_licence": "CC BY 3.0",
+   "openverse_licence": null,
+   "page": "https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_On_the_Passing_of_Time.ogg",
+   "refused": "no download address"
+  },
+  {
+   "slot": "MUSIC_DOC_HEART",
+   "title": "Heart of Nowhere (synthesizer) \u201cCalming, Mystical, Somber\u201d Genre: Soundtrack Length: 2:52 ",
+   "creator": "Kevin MacLeod, USA",
+   "library_licence": "CC BY 3.0 us",
+   "openverse_licence": null,
+   "page": "https://commons.wikimedia.org/wiki/File:Heart_of_Nowhere_(MacLeod,_Kevin)_(ISRC_USUAN1400045).oga",
+   "refused": "no download address"
+  },
+  {
+   "slot": "MUSIC_HISTORY_DOC",
+   "title": "Documentary Background",
+   "creator": "Soundrider/Dope",
+   "library_licence": "by 3.0",
+   "openverse_licence": "by 3.0",
+   "page": "https://www.jamendo.com/track/1670561"
+  }
+ ],
+ "sfx": [
+  {
+   "slot": "SFX_PAPER",
+   "title": "Wrapping Paper Rustle",
+   "creator": "Eipeiknip",
+   "licence": "cc0 1.0",
+   "page": "https://freesound.org/people/Eipeiknip/sounds/344433",
+   "at": 0.72,
+   "what": "first page lands"
+  },
+  {
+   "slot": "SFX_PAPER",
+   "title": "Wrapping Paper Rustle",
+   "creator": "Eipeiknip",
+   "licence": "cc0 1.0",
+   "page": "https://freesound.org/people/Eipeiknip/sounds/344433",
+   "at": 1.53,
+   "what": "second page lands"
+  },
+  {
+   "slot": "SFX_PAPER",
+   "title": "Wrapping Paper Rustle",
+   "creator": "Eipeiknip",
+   "licence": "cc0 1.0",
+   "page": "https://freesound.org/people/Eipeiknip/sounds/344433",
+   "at": 2.72,
+   "what": "third page lands"
+  },
+  {
+   "slot": "SFX_PAPER",
+   "title": "Wrapping Paper Rustle",
+   "creator": "Eipeiknip",
+   "licence": "cc0 1.0",
+   "page": "https://freesound.org/people/Eipeiknip/sounds/344433",
+   "at": 8.26,
+   "what": "quote board turns over"
+  },
+  {
+   "slot": "SFX_PENCIL",
+   "title": "Writing On Paper.wav",
+   "creator": "rivernile7",
+   "licence": "cc0 1.0",
+   "page": "https://freesound.org/people/rivernile7/sounds/234016",
+   "at": 9.68,
+   "what": "KITTENZ is struck through"
+  },
+  {
+   "slot": "SFX_PENCIL",
+   "title": "Writing On Paper.wav",
+   "creator": "rivernile7",
+   "licence": "cc0 1.0",
+   "page": "https://freesound.org/people/rivernile7/sounds/234016",
+   "at": 14.9,
+   "what": "ring round the name"
+  },
+  {
+   "slot": "SFX_PAPER",
+   "title": "Wrapping Paper Rustle",
+   "creator": "Eipeiknip",
+   "licence": "cc0 1.0",
+   "page": "https://freesound.org/people/Eipeiknip/sounds/344433",
+   "at": 38.0,
+   "what": "sign turns to the front"
+  },
+  {
+   "slot": "SFX_PAPER",
+   "title": "Wrapping Paper Rustle",
+   "creator": "Eipeiknip",
+   "licence": "cc0 1.0",
+   "page": "https://freesound.org/people/Eipeiknip/sounds/344433",
+   "at": 39.39,
+   "what": "sign turns to the back"
+  }
+ ],
+ "seo": {
+  "title": "Doja Cat Mocked the Name Kittenz. It Came From Her Own Poll",
+  "summary": "In July 2023, in Threads posts that are now deleted, Doja Cat told fans who call themselves Kittenz to get a job and wrote that her fans don't name themselves anything. The Los Angeles Times also reported a 2020 poll in which she asked her followers to choose their name: 74 percent picked Kittens. Three large fan pages deactivated, and about 237,000 Instagram followers left, out of almost 26 million. One of the people NBC News interviewed gave a further reason for leaving, so we do not say that these posts alone caused it. Billboard printed the posts and said it could not verify them for itself; the poll result comes from screenshots of a deleted poll. In December 2023 she said there is no direct quote of her saying she hates her fans. On December 16, 2026, Billboard reported her thanks to her fans at the end of her tour. We looked for an apology for the 2023 posts and did not find one.",
+  "hashtags": [
+   "#Shorts",
+   "#DojaCat",
+   "#Kittenz",
+   "#PopMusic",
+   "#CelebrityNews"
+  ],
+  "tags": [
+   "Doja Cat",
+   "Kittenz",
+   "Doja Cat fans",
+   "Doja Cat poll",
+   "fan names",
+   "Threads",
+   "stan culture",
+   "Tour Ma Vie",
+   "celebrity documentary",
+   "The Last Clause"
+  ],
+  "sources": [
+   "NBC News, July 27 2023: https://www.nbcnews.com/pop-culture/doja-cat-fans-want-apology-rcna96173",
+   "Los Angeles Times via Yahoo, July 25 2023: https://www.yahoo.com/entertainment/why-doja-cat-beefing-her-005441494.html",
+   "TIME, July 24 2023: https://time.com/6297158/doja-cats-fan-accounts-twitter-threads/",
+   "Billboard, July 25 2023: https://www.billboard.com/music/rb-hip-hop/doja-cat-lashes-out-kittenz-loses-250k-instagram-followers-1235377721/",
+   "December 2023 statement: https://www.billboard.com/music/music-news/doja-cat-debunks-claims-hates-her-fans-apple-music-interview-1235557915/",
+   "Billboard, Dec 16 2026: https://www.billboard.com/music/rb-hip-hop/doja-cat-thanks-fans-team-hard-year-1236408137/"
+  ],
+  "thumb": {
+   "img": "orange",
+   "fy": 0.03,
+   "l1": "WHO NAMED",
+   "l2": "THE KITTENZ?",
+   "tag": "HER FANS \u00b7 2020 / 2023",
+   "font": "playfair-display/files/playfair-display-latin-900-normal.woff2",
+   "tagfont": "archivo-narrow/files/archivo-narrow-latin-700-normal.woff2",
+   "ink": [
+    14,
+    15,
+    18
+   ],
+   "accent": [
+    179,
+    38,
+    30
+   ],
+   "band": [
+    241,
+    236,
+    225
+   ],
+   "style": "paper"
+  }
+ },
+ "assets": {
+  "phones": {
+   "subject": "Doja Cat above a crowd holding up phones, the O2, London, 14 June 2024",
+   "credit": "DOJA CAT, THE O2, LONDON, 2024 \u00b7 RAPH_PH (CC BY 2.0)",
+   "rights": null,
+   "page": null,
+   "file": "File:DojaCatO2140624_(35_of_105)_(53792662721).jpg",
+   "file_page": "https://commons.wikimedia.org/wiki/File:DojaCatO2140624_(35_of_105)_(53792662721).jpg",
+   "licence": "CC BY 2.0",
+   "artist": "Raph_PH",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/DojaCatO2140624_%2835_of_105%29_%2853792662721%29.jpg/1920px-DojaCatO2140624_%2835_of_105%29_%2853792662721%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "sha256": "ad01bbbfba77adba879b9dafb2c7f4dbdcbf02c8f046cd4c957f81be4f452ca3",
+   "saved": "phones.jpg"
+  },
+  "dark": {
+   "subject": "The same night: Doja Cat pointing",
+   "credit": "DOJA CAT, THE O2, LONDON, 2024 \u00b7 RAPH_PH (CC BY 2.0)",
+   "rights": null,
+   "page": null,
+   "file": "File:DojaCatO2140624_(44_of_105)_(53793072200)_(cropped).jpg",
+   "file_page": "https://commons.wikimedia.org/wiki/File:DojaCatO2140624_(44_of_105)_(53793072200)_(cropped).jpg",
+   "licence": "CC BY 2.0",
+   "artist": "Raph_PH",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/DojaCatO2140624_%2844_of_105%29_%2853793072200%29_%28cropped%29.jpg/1920px-DojaCatO2140624_%2844_of_105%29_%2853793072200%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "sha256": "e88abce5d5388e4e4e8e65434693d360987a9e196522861246fb08bf82e983d2",
+   "saved": "dark.jpg"
+  },
+  "ears": {
+   "subject": "Doja Cat in pink cat ears at the BET Awards, 30 June 2019",
+   "credit": "DOJA CAT, BET AWARDS, 2019 \u00b7 THE KNOCKTURNAL (CC BY 3.0)",
+   "rights": null,
+   "page": null,
+   "file": "File:Doja Cat 2019 BET Awards1.png",
+   "file_page": "https://commons.wikimedia.org/wiki/File:Doja_Cat_2019_BET_Awards1.png",
+   "licence": "CC BY 3.0",
+   "artist": "The Knockturnal",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Doja_Cat_2019_BET_Awards1.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "sha256": "0d2f5335e45f8d775572035861cb18e0f5e2d4fb539def9ee95b2f19475483dd",
+   "saved": "ears.jpg"
+  },
+  "austin": {
+   "subject": "Doja Cat on the Scarlet Tour, Austin, 13 November 2023, with phone lights in the stands",
+   "credit": "DOJA CAT, AUSTIN, NOV 2023 \u00b7 CLAY JUNELL (CC BY-SA 2.0)",
+   "rights": null,
+   "page": null,
+   "file": "File:Doja Cat Scarlet Tour Austin 2024 (53333035306).jpg",
+   "file_page": "https://commons.wikimedia.org/wiki/File:Doja_Cat_Scarlet_Tour_Austin_2024_(53333035306).jpg",
+   "licence": "CC BY-SA 2.0",
+   "artist": "Clay Junell from austin, texas",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Doja_Cat_Scarlet_Tour_Austin_2024_%2853333035306%29.jpg/1920px-Doja_Cat_Scarlet_Tour_Austin_2024_%2853333035306%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "sha256": "b4da88e7df804551f869b41dce20d1906108af9e3b713bde07c6af173e4224fc",
+   "saved": "austin.jpg"
+  },
+  "warm": {
+   "subject": "The same night: Doja Cat with her back to the crowd",
+   "credit": "DOJA CAT, THE O2, LONDON, 2024 \u00b7 RAPH_PH (CC BY 2.0)",
+   "rights": null,
+   "page": null,
+   "file": "File:DojaCatO2140624_(100_of_105)_(53792876803).jpg",
+   "file_page": "https://commons.wikimedia.org/wiki/File:DojaCatO2140624_(100_of_105)_(53792876803).jpg",
+   "licence": "CC BY 2.0",
+   "artist": "Raph_PH",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/DojaCatO2140624_%28100_of_105%29_%2853792876803%29.jpg/1920px-DojaCatO2140624_%28100_of_105%29_%2853792876803%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "sha256": "549bdeef680c459e09b65ef7b5cb009210173cbcc7f2d9d07f93f33d870bb03c",
+   "saved": "warm.jpg"
+  },
+  "now": {
+   "subject": "Doja Cat at Primavera Sound, June 2026",
+   "credit": "DOJA CAT, PRIMAVERA SOUND, JUNE 2026 \u00b7 ALE.MP3 (CC0)",
+   "rights": null,
+   "page": null,
+   "file": "File:Doja Cat at Primavera Sound.jpg",
+   "file_page": "https://commons.wikimedia.org/wiki/File:Doja_Cat_at_Primavera_Sound.jpg",
+   "licence": "CC0",
+   "artist": "Ale.mp3",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/Doja_Cat_at_Primavera_Sound.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "sha256": "da9f54ba72b88d2ad0b542398d2177fa7490e59adbe6c35418589fc9ad86db9d",
+   "saved": "now.jpg"
+  },
+  "orange": {
+   "subject": "Doja Cat on stage at the O2, London, 14 June 2024, in orange light",
+   "credit": "DOJA CAT, THE O2, LONDON, 2024 \u00b7 RAPH_PH (CC BY 2.0)",
+   "rights": null,
+   "page": null,
+   "file": "File:DojaCatO2140624_(78_of_105)_(53791714892)_(cropped).jpg",
+   "file_page": "https://commons.wikimedia.org/wiki/File:DojaCatO2140624_(78_of_105)_(53791714892)_(cropped).jpg",
+   "licence": "CC BY 2.0",
+   "artist": "Raph_PH",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/DojaCatO2140624_%2878_of_105%29_%2853791714892%29_%28cropped%29.jpg/1920px-DojaCatO2140624_%2878_of_105%29_%2853791714892%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "sha256": "173b39f034dddbd28d783339f5810282cd77d5ac9a1222f726f81d5965f129e1",
+   "saved": "orange.jpg"
+  },
+  "phard": {
+   "subject": "Billboard headline, 16 December 2026",
+   "credit": "BILLBOARD, 16 DEC 2026",
+   "rights": "news page shown to identify the source of a quotation or a figure",
+   "page": "https://www.billboard.com/music/rb-hip-hop/doja-cat-thanks-fans-team-hard-year-1236408137/",
+   "url": "https://raw.githubusercontent.com/lumeierecollection-blip/YOUTUBE/8d00711cf1d7d7d666087d1f5cc402b1cf084e90/data/four-channels/asset-scout/court-and-spotlight/pages/billboard-hard-year.jpg",
+   "sha256": "ee23a9c8bf5b891683fa4f9e1cbb081a8ca2a77f4874b37b817685d211787005",
+   "saved": "phard.jpg"
+  }
+ }
+}
