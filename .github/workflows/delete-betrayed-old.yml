@@ -1,0 +1,23 @@
+name: Delete the old private betrayed Shorts
+# Runs only on a push to cleanup/betrayed-old. Deletes the five private betrayed Shorts of 22 Dec 2026 listed in
+# platform/production/delete-betrayed-old.mjs, after checking each is still private, on channel 54 and titled as uploaded.
+on:
+  push:
+    branches: ["cleanup/betrayed-old"]
+permissions:
+  contents: read
+jobs:
+  delete:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Delete and verify
+        env:
+          CHANNEL_54_CLIENT_ID: ${{ secrets.CHANNEL_54_CLIENT_ID }}
+          CHANNEL_54_CLIENT_SECRET: ${{ secrets.CHANNEL_54_CLIENT_SECRET }}
+          CHANNEL_54_REFRESH_TOKEN: ${{ secrets.CHANNEL_54_REFRESH_TOKEN }}
+        run: node platform/production/delete-betrayed-old.mjs
