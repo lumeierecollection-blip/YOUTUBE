@@ -1,7 +1,7 @@
 name: betrayed-marvel
 # Five Marvel / Avengers: Doomsday Shorts for channel slot 54 ("betrayed"). Owner request of 21 Dec 2026.
 # MODE file in platform/nrp/channels/betrayed-marvel picks the job. "research" is read-only (YouTube Data API search of
-# public Shorts, no upload); "scout" saves source pages, stills and clips; "render" renders, finishes (CC BY music bed,
+# public Shorts, no upload); "scout" saves source pages, stills and clips; "cuts" cuts the figures out of the scouted stills; "render" renders, finishes (CC BY music bed,
 # audio check, thumbnail) and keeps each Short as an artifact preview-<short>-<run> for the approved-upload workflow.
 # SHORTS (optional) lists which Shorts to render, one folder name per line; all five when absent. Results are committed to the renders branch claude/doom-short-v2-renders under betrayed/.
 # Nothing is uploaded or published by this workflow.
@@ -44,7 +44,7 @@ jobs:
           echo "shorts=$(echo "$L" | jq -R . | jq -cs .)" >> "$GITHUB_OUTPUT"
   run:
     needs: plan
-    if: needs.plan.outputs.mode == 'research' || needs.plan.outputs.mode == 'scout'
+    if: needs.plan.outputs.mode == 'research' || needs.plan.outputs.mode == 'scout' || needs.plan.outputs.mode == 'cuts'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -75,6 +75,15 @@ jobs:
           pip3 install --quiet pillow
           mkdir -p "$RUNNER_TEMP/out"
           python3 platform/nrp/channels/betrayed-marvel/scout_sources.py "$RUNNER_TEMP/out" 2>&1 | tee "$RUNNER_TEMP/out/run.log"
+      - name: Cut the figures out of the official stills (read-only)
+        if: steps.m.outputs.mode == 'cuts'
+        run: |
+          set -o pipefail
+          pip3 install --quiet "rembg[cpu]==2.0.67" pillow
+          git fetch -q --depth 1 origin claude/doom-short-v2-renders
+          mkdir -p /tmp/sx "$RUNNER_TEMP/out"
+          git archive FETCH_HEAD betrayed/scout/50920218876-aaab36c/images v4/scout/50793786252-5aa77cc/articles/cbm-kang-look-01.jpg | tar -x -C /tmp/sx
+          python3 platform/nrp/channels/betrayed-marvel/cut_figures.py "$RUNNER_TEMP/out" /tmp/sx/betrayed/scout/50920218876-aaab36c/images /tmp/sx/v4/scout/50793786252-5aa77cc/articles 2>&1 | tee "$RUNNER_TEMP/out/run.log"
       - name: Commit the result to claude/doom-short-v2-renders
         if: always()
         env:
