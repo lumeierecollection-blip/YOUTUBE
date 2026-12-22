@@ -1,0 +1,50 @@
+name: four-channel-ai-screen
+# Films the real chat page of a local model on a runner with its network removed. No credentials, nothing is published.
+on:
+  push:
+    branches: ["claude/four-channel-rebuild"]
+    paths:
+      - "platform/four-channels/ai-tested/screen-recording/**"
+      - ".github/workflows/four-channel-ai-screen.yml"
+concurrency:
+  group: four-channel-ai-screen
+  cancel-in-progress: true
+permissions:
+  contents: write
+env:
+  LLAMA: b13598
+jobs:
+  record:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: platform/four-channels }
+      - name: Fetch llama.cpp, the model and a browser
+        run: |
+          mkdir -p /tmp/m /tmp/l out
+          curl -fsSL "https://github.com/ggml-org/llama.cpp/releases/download/$LLAMA/llama-$LLAMA-bin-ubuntu-x64.tar.gz" | tar xz -C /tmp/l
+          pip3 install --quiet playwright && python3 -m playwright install --with-deps chromium > /dev/null
+          for n in 1 2; do f=Qwen4-35B-A3B-UD-IQ1_S-0000$n-of-00002.gguf; curl -fsSL -o /tmp/m/$f https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ1_S/$f; done
+          ls -l /tmp/m; free -g
+          echo "SRV=$(find /tmp/l -name llama-server | head -1)" >> $GITHUB_ENV
+          command -v ffmpeg || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg > /dev/null; }
+      - name: Film the session with the network removed
+        run: |
+          cat > /tmp/go.sh <<X
+          ip link set lo up
+          { echo '\$ ip -br addr'; ip -br addr; echo '\$ curl https://example.com'; curl -sS -m 5 https://example.com 2>&1; echo '\$ free -h'; free -h; echo '\$ nproc'; nproc; } | tee out/no-network.txt
+          sudo -u $USER -H "$SRV" -m /tmp/m/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf -c 6144 -np 1 --port 8099 --jinja --temp 0 > out/server.log 2>&1 &
+          for i in \$(seq 150); do curl -sf http://127.0.0.1:8099/health > /dev/null && break; sleep 2; done
+          sudo -u $USER -H env PYTHONPATH= $(which python3) platform/four-channels/ai-tested/screen-recording/record.py out
+          X
+          sudo unshare -n bash /tmp/go.sh
+          ffmpeg -v error -i out/session.webm -c:v libx264 -crf 24 -pix_fmt yuv420p -r 30 out/session.mp4; ls -l out
+      - { uses: actions/upload-artifact@v4, if: always(), with: { name: r-screen, path: out } }
+      - name: Keep the record in the branch
+        run: |
+          D=data/four-channels/ai-tested/screen-recording; mkdir -p $D
+          cp out/*.png out/session.json out/no-network.txt $D/; [ $(stat -c %s out/session.mp4) -lt 9000000 ] && cp out/session.mp4 $D/
+          git config user.name opencode; git config user.email opencode@users.noreply.github.com
+          git add --sparse -f $D; git commit -q -m "Real screen recording of the local model with the network removed [skip ci]"
+          for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep 5; done
