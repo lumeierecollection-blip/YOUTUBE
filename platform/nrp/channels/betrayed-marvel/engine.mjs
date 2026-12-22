@@ -160,7 +160,7 @@ export function makeChannel(spec) {
         log(String(ov.stdout).trim().split("\n").pop());
         if (ov.status !== 0) throw new Error("overlap check failed (reports/overlap.json): " + (String(ov.stdout) + String(ov.stderr)).slice(-700));
       }
-      const base = ["remotion", "render", "src/nrp/index.ts", "NrpShort", rawOut, "--concurrency=2", "--timeout=180000", "--pixel-format=yuv420p", "--log=info", "--gl=swangle"]; // swangle: the default back end drops parts of 3D layers (frames run 51127827699)
+      const base = ["remotion", "render", "src/nrp/index.ts", "NrpShort", rawOut, "--concurrency=2", "--timeout=180000", "--pixel-format=yuv420p", "--log=info", ...(staged ? ["--gl=swangle"] : [])]; // swangle only for the 3D stage (it drops parts of 3D layers otherwise); flat comic pages render faster without it // swangle: the default back end drops parts of 3D layers (frames run 51127827699)
       const tries = chrome ? [[`--browser-executable=${chrome}`, "--chrome-mode=chrome-for-testing"], [`--browser-executable=${chrome}`], []] : [[]];
       let rr = null; const rlog = [];
       for (const t of tries) {
