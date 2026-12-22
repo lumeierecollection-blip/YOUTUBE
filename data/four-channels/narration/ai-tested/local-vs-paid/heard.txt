@@ -1,23 +1,19 @@
-o1.0  This computer has no internet connection.
-    heard: computer has no internet connection
-o4.1  Two of them made up an answer.
-    heard: of them made up an answer
 c1a.0  Here is an ordinary stack, at the prices on the companies' own pages on the twenty-second of December.
     heard: here is an ordinary stack at the prices on the companys own pages on the 22nd of december
 c1a.1  ChatGPT Plus. Twenty dollars a month.
-    heard: gpt plus 20 a month
+    heard: chat gpt plus 20 a month
 c1b.0  Otter, which turns meetings into text. Eight dollars thirty-three, if you pay by the year.
     heard: otter which turns meetings into text 8 33 if you pay by the year
 c1b.1  ElevenLabs, for a voice. Six.
-    heard: eleven labs for a voice six
+    heard: 11 labs for a voice six
+c1c.0  Canva Pro, which can cut out a background. Eighteen.
+    heard: canva pro which can cut out a background 18
 c1c.1  Midjourney, for pictures. Ten.
-    heard: mid journey for pictures ten
+    heard: mid journey for pictures 10
 c1c.2  Sixty-two dollars a month. About seven hundred and fifty a year.
-    heard: sixty two dollars a month about 750 a year
+    heard: 62 a month about 750 a year
 c1d.0  That is close to what people say they spend. In a survey of two thousand American users in twenty twenty-five, the average was four tools, and about sixty-six dollars a month.
     heard: that is close to what people say they spend in a survey of 2 000 american users in 2025 the average was four tools and about 66 a month
-c1e.1  And we gave those tools a bad computer on purpose.
-    heard: we gave those tools a bad computer on purpose
 c1f.0  Four processor threads. Sixteen gigabytes of memory. No graphics card.
     heard: four processor threads 16 gigabytes of memory no graphics card
 c1f.1  It is a rented machine in a data centre, so your own computer may be faster, or slower. Nothing about it is special.
@@ -33,7 +29,7 @@ c2c.1  Qwen four is a file of twenty-one gigabytes. And this machine has sixteen
 c2d.1  One guide from August says a computer like this should stay with models of about eight to twelve billion parameters.
     heard: one guide from august says a computer like this should stay with models of about 8 to 12 billion parameters
 c2d.2  This one has thirty-five.
-    heard: one has 35
+    heard: this one has 35
 c2f.1  And it got twenty-six out of twenty-six.
     heard: and it got 26 out of 26
 c2g.0  We sent the same questions over the internet to a much larger open model from OpenAI. More than a hundred billion parameters, on somebody else's computer.
@@ -48,18 +44,16 @@ c2j.1  It read for nineteen seconds. Then it wrote for almost two minutes.
     heard: it read for 19 seconds then it wrote for almost two minutes
 c3a.1  This is everything the notice says about it. The small pool is closed for repairs until the ninth of February.
     heard: this is everything the notice says about it the small pool is closed for repairs until the 9th of february
-c3c.1  The small pool's pump broke.
-    heard: small pools pump broke
 c3g.3  Twenty-two became twenty-three.
     heard: 22 became 23
 c4b.0  With no graphics card, it took thirteen minutes and forty-six seconds.
     heard: with no graphics card it took 13 minutes and 46 seconds
 c4c.0  Exactly five red apples. Fourteen minutes.
     heard: exactly five red apples 14 minutes
+c4e.1  But most people do not keep the first one. Twenty tries would take more than four and a half hours.
+    heard: but most people do not keep the first one 20 tries would take more than four and a half hours
 c4f.0  Cutting out a background is a different story. This free tool needs about eighteen seconds.
     heard: cutting out a background is a different story this free tool needs about 18 seconds
-c5a.0  Next, turning speech into text.
-    heard: turning speech into text
 c5a.1  Whisper is free, and it comes in sizes. We played it sixteen minutes of audiobooks, where every word is already known.
     heard: whisper is free and it comes in sizes we played at 16 minutes of audiobooks where every word is already known
 c5b.0  The biggest one got one word in sixty-four wrong.
@@ -69,22 +63,14 @@ c5b.1  But on this machine, an hour of talk would take an hour and twenty minute
 c5c.0  The small one gets one word in thirty-six wrong, and does that hour in twenty-three minutes.
     heard: the small one gets one word in 36 wrong and does that hour in 23 minutes
 c5d.0  Then we put a crowd behind the voice.
-    heard: we put a crowd behind the voice
+    heard: then we put a crowd behind the void
 c5d.1  Now the small one gets one word in seven wrong. The big one, one in twelve.
-    heard: now the small one gets one word in 7 wrong the big one one in 12
+    heard: now the small one gets one word in seven wrong the big one one in 12
 c5e.1  Sixty seconds of digital silence.
     heard: 60 seconds of digital silence
-c6a.0  Then, the voice.
-    heard: the voice
 c6a.1  Kokoro is a free model with eighty-two million parameters. The chatbot you met has thirty-five billion.
     heard: kokoro is a free model with 82 million parameters the chatbot you met has 35 billion
-c6c.0  Then we gave it an address.
-    heard: we gave it an address
 c6d.0  And the speed of a disk.
-    heard: the speed of a disc
+    heard: and the speed of a disc
 c6h.0  ElevenLabs sells more than that. A copy of your own voice, for one. We did not test it.
-    heard: labs sells more than that a copy of your own voice for one we did not test it
-c7c.0  Pictures: not on a machine like this.
-    heard: not on a machine like this
-c7f.0  If your documents are private, that may be worth a two minute wait.
-    heard: your documents are private that may be worth a two minute wait
+    heard: 11 labs sells more than that a copy of your own voice for one we did not test it
