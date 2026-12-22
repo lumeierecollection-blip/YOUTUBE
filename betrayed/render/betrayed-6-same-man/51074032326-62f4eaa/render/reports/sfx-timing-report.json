@@ -1,0 +1,67 @@
+{
+  "method": "onset of the written SFX stem (3 ms RMS, first window above 25% of the local peak) compared to the cue time; level is the SFX RMS over the 250 ms after the cue against the music and voice stems before loudness normalisation",
+  "cues": 7,
+  "within_40ms": 7,
+  "checks": [
+    {
+      "t": 4.46,
+      "kind": "shutter",
+      "onset_error_ms": 2.9,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -20.5
+    },
+    {
+      "t": 8.86,
+      "kind": "ink",
+      "onset_error_ms": -3.2,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -13.7
+    },
+    {
+      "t": 11.62,
+      "kind": "ink",
+      "onset_error_ms": -3.2,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -16.7
+    },
+    {
+      "t": 14.22,
+      "kind": "lowhit",
+      "onset_error_ms": 23.8,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -3.9
+    },
+    {
+      "t": 18.68,
+      "kind": "impact",
+      "onset_error_ms": -0.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -3.0
+    },
+    {
+      "t": 21.68,
+      "kind": "impact",
+      "onset_error_ms": 2.9,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": 2.2
+    },
+    {
+      "t": 25.58,
+      "kind": "paper",
+      "onset_error_ms": 2.9,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -19.3
+    }
+  ],
+  "synthesised_cues": 0,
+  "log": [
+    "kind impact: 3 usable recordings",
+    "pinned ink: 'PEN SIGNATURE SIGNING 2.wav' fetched",
+    "kind ink: 1 usable recordings",
+    "kind lowhit: 3 usable recordings",
+    "pinned paper: 'Paper slide' fetched",
+    "pinned paper: 'paper sliding and falling gently' fetched",
+    "kind paper: 2 usable recordings",
+    "kind shutter: 3 usable recordings"
+  ]
+}

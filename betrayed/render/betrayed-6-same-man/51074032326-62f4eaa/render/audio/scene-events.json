@@ -1,0 +1,58 @@
+[
+  {
+    "kind": "shutter",
+    "t": 4.46,
+    "label": "camera dives to the next panel",
+    "visual": "Rama-Tut's panel prints in",
+    "why": "tied to the visual event named",
+    "level": 0.35
+  },
+  {
+    "kind": "ink",
+    "t": 8.86,
+    "label": "marker over the balloon",
+    "visual": "'the same man' is marked",
+    "why": "tied to the visual event named",
+    "dur": 0.5
+  },
+  {
+    "kind": "ink",
+    "t": 11.62,
+    "label": "marker over the rule",
+    "visual": "Doom's rule is marked as it is said",
+    "why": "tied to the visual event named",
+    "dur": 0.9
+  },
+  {
+    "kind": "lowhit",
+    "t": 14.22,
+    "label": "Kang",
+    "visual": "the film's Kang fills the screen",
+    "why": "tied to the visual event named",
+    "level": 0.45
+  },
+  {
+    "kind": "impact",
+    "t": 18.68,
+    "label": "the order",
+    "visual": "'Slay Kang' balloon is marked, the page jolts",
+    "why": "tied to the visual event named",
+    "level": 0.45
+  },
+  {
+    "kind": "impact",
+    "t": 21.68,
+    "label": "the blast",
+    "visual": "white flash, the violet thread is cut",
+    "why": "tied to the visual event named",
+    "level": 0.6
+  },
+  {
+    "kind": "paper",
+    "t": 25.58,
+    "label": "panel tears",
+    "visual": "the face-to-face panel tears down the middle",
+    "why": "tied to the visual event named",
+    "dur": 0.6
+  }
+]
