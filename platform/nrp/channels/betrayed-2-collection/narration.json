@@ -4,39 +4,34 @@
  "lang": "en-us",
  "lead_in": 0.12,
  "lexicon": {
-  "Doom": "dˈuːm",
-  "Downey": "dˈaʊni",
-  "Kang": "kˈæŋ",
-  "Rama-Tut's": "rˈɑːmə tˈuːts",
-  "Latvia": "lˈætviə",
-  "Odin": "ˈoʊdɪn",
-  "Odin's": "ˈoʊdɪnz",
-  "Madvillain": "mˈædvɪlən",
-  "ACDC": "ˌeɪsiːdˈiːsiː",
-  "Wong": "wˈɔŋ",
-  "Kimmel": "kˈɪməl"
+  "Doom": "d\u02c8u\u02d0m",
+  "Downey": "d\u02c8a\u028ani",
+  "Kang": "k\u02c8\u00e6\u014b",
+  "Rama-Tut's": "r\u02c8\u0251\u02d0m\u0259 t\u02c8u\u02d0ts",
+  "Latvia": "l\u02c8\u00e6tvi\u0259",
+  "Odin": "\u02c8o\u028ad\u026an",
+  "Odin's": "\u02c8o\u028ad\u026anz",
+  "Madvillain": "m\u02c8\u00e6dv\u026al\u0259n",
+  "ACDC": "\u02cce\u026asi\u02d0d\u02c8i\u02d0si\u02d0",
+  "Wong": "w\u02c8\u0254\u014b",
+  "Kimmel": "k\u02c8\u026am\u0259l"
  },
  "scenes": {
   "hook": [
    [
-    "Tom Holland isn't in Avengers: Doomsday,",
+    "Tom Holland isn't in Avengers: Doomsday.",
     1,
     0.22
    ],
    [
-    "but his Spider-Man is.",
-    0.95,
-    0.5
-   ],
-   [
-    "but his Spider-Man is.",
+    "His Spider-Man is.",
     0.95,
     0.5
    ]
   ],
   "castle": [
    [
-    "He's in Doom's castle, trapped with other heroes Doom has collected.",
+    "He's standing in Doom's castle, with other heroes Doom has collected.",
     1.03,
     0.4
    ]
@@ -46,57 +41,42 @@
     "Frozen in green magic, and masked, so Holland isn't even credited.",
     1.03,
     0.4
-   ],
-   [
-    "Frozen in green magic, and masked, so Holland isn't credited.",
-    1.03,
-    0.4
    ]
   ],
   "wall": [
    [
-    "Around him are Wanda, Captain Marvel, Doctor Strange, Wong, Deadpool and Wolverine.",
-    1.03,
-    0.4
+    "Wanda is there.",
+    1.02,
+    0.25
    ],
    [
-    "Around him are Wanda, Captain Marvel, Doctor Strange, Deadpool and Wolverine.",
-    1.03,
+    "Captain Marvel, Doctor Strange and Wong too.",
+    1.0,
     0.4
    ]
   ],
   "alive": [
    [
-    "Looper says Deadpool and Wolverine made it out alive, but it's unclear how safe they are.",
-    1.03,
-    0.4
-   ],
-   [
-    "Looper says it's unclear how safe they are.",
+    "Deadpool and Wolverine survived, Looper says, but they're stuck here too.",
     1.03,
     0.4
    ]
   ],
   "why": [
    [
-    "Why Doom took Spider-Man, the film never says.",
-    1.03,
-    0.4
+    "And why Doom took Spider-Man isn't clear.",
+    0.98,
+    0.45
    ]
   ],
   "close": [
    [
-    "So they're all in the movie,",
-    1,
+    "So Spider-Man is in the film,",
+    1.0,
     0.2
    ],
    [
-    "as preserved, mind-wiped trophies.",
-    0.94,
-    0.5
-   ],
-   [
-    "as preserved, mind-wiped trophies.",
+    "as one of Doom's mind-wiped trophies.",
     0.94,
     0.5
    ]

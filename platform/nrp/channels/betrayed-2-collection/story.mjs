@@ -19,27 +19,18 @@ export const MAX_NARRATION_SECONDS = 34;
 export const MAX_VIDEO_SECONDS = 36;
 export const VARIANTS = [
   [
-    S("hook", "Tom Holland isn't in Avengers: Doomsday, but his Spider-Man is.", ["W1"]),
-    S("castle", "He's in Doom's castle, trapped with other heroes Doom has collected.", ["W1", "W3"]),
+    S("hook", "Tom Holland isn't in Avengers: Doomsday. His Spider-Man is.", ["W1"]),
+    S("castle", "He's standing in Doom's castle, with other heroes Doom has collected.", ["W1", "W3"]),
     S("frozen", "Frozen in green magic, and masked, so Holland isn't even credited.", ["W2"]),
-    S("wall", "Around him are Wanda, Captain Marvel, Doctor Strange, Wong, Deadpool and Wolverine.", ["W3"]),
-    S("alive", "Looper says Deadpool and Wolverine made it out alive, but it's unclear how safe they are.", ["W4"]),
-    S("why", "Why Doom took Spider-Man, the film never says.", ["W5"]),
-    S("close", "So they're all in the movie, as preserved, mind-wiped trophies.", ["W4"]),
-  ],
-  [
-    S("hook", "Tom Holland isn't in Avengers: Doomsday, but his Spider-Man is.", ["W1"]),
-    S("castle", "He's in Doom's castle, trapped with other heroes Doom has collected.", ["W1", "W3"]),
-    S("frozen", "Frozen in green magic, and masked, so Holland isn't credited.", ["W2"]),
-    S("wall", "Around him are Wanda, Captain Marvel, Doctor Strange, Deadpool and Wolverine.", ["W3"]),
-    S("alive", "Looper says it's unclear how safe they are.", ["W4"]),
-    S("why", "Why Doom took Spider-Man, the film never says.", ["W5"]),
-    S("close", "So they're all in the movie, as preserved, mind-wiped trophies.", ["W4"]),
+    S("wall", "Wanda is there. Captain Marvel, Doctor Strange and Wong too.", ["W3"]),
+    S("alive", "Deadpool and Wolverine survived, Looper says, but they're stuck here too.", ["W4"]),
+    S("why", "And why Doom took Spider-Man isn't clear.", ["W5"]),
+    S("close", "So Spider-Man is in the film, as one of Doom's mind-wiped trophies.", ["W4"]),
   ],
 ];
 export const META = {
   title: "Tom Holland Isn't in Avengers: Doomsday. Spider-Man Is. #Shorts",
   tags: ["Avengers Doomsday", "Spider-Man", "Tom Holland", "Doctor Doom", "Deadpool", "Wolverine", "Scarlet Witch", "Marvel", "MCU", "Shorts"],
-  description: "Spoilers for Avengers: Doomsday. Tom Holland doesn't appear in the film, but his Spider-Man is in Doctor Doom's castle, frozen in green magic with other heroes Doom has collected, including the Scarlet Witch, Captain Marvel, Doctor Strange, Wong, Deadpool and Wolverine. He is masked, so Holland is not credited. Looper notes it's unclear how safe the frozen heroes are, and the film doesn't explain why Doom took Spider-Man.",
+  description: "Spoilers for Avengers: Doomsday. Tom Holland doesn't appear in the film, but his Spider-Man is in Doctor Doom's castle, frozen in green magic with other heroes Doom has collected, including the Scarlet Witch, Captain Marvel, Doctor Strange, Wong, Deadpool and Wolverine. He is masked, so Holland is not credited. Looper notes it's unclear how safe the frozen heroes are, and why Doom took Spider-Man isn't clear.",
   sources: ["slash", "bsp", "loopDeaths"],
 };

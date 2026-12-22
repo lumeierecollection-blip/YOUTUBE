@@ -1,150 +1,160 @@
-// betrayed Short 2: Tom Holland isn't in Doomsday; his Spider-Man is. The film opens tight on one image, Spider-Man,
-// and the camera pulls back to show where he is: one pod in a wall of stasis pods in Doom's castle. Each pod lights
-// when its hero is named. Heroes with no released still from this film get a name pod, never a borrowed picture.
-// A ring of green magic closes around Spider-Man's pod on "green magic"; Deadpool and Wolverine's pod carries Looper's
-// "unclear how safe" line; the last line pulls back over the whole wall, the castle and Doom.
+// betrayed Short 2: Tom Holland isn't in Avengers: Doomsday; his Spider-Man is. Look: a long hall in Doom's castle with a
+// case for every collected hero. The camera opens on Spider-Man, backs out to show the hall, then retreats past each case as
+// it is named. Heroes with no released picture stand as drawn shapes with their own symbol, and the band says so.
+// Places and camera: places.ts.
 import React from 'react';
-import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, staticFile, useCurrentFrame} from 'remotion';
 import {Grain} from '../collage/materials';
-import {ANTON, INTER, SERIF, T, FPS, VW, VH, camera, appear, clamp, has, Still, Clip, Caption, Captions, CreditLine, Box} from './kit';
+import {DUR, FPS, SC, T} from './kit';
+import {At, Band, Block, BOXY, Face, Figure, Floor, FloorDots, Ground, INK, PAPER, Probe, ramp, rnd, Shade, World3D, Zone, zoneAt} from './stage';
+import {BOX, Beats, FLOOR, PLACES, PLINTH, shots} from './places';
+import {Cam, camAt, local, Place, project} from './world';
 
-const GREEN = '#6BFFA8';
-const RED = '#FF4D4D';
-const BG = '#050A08';
-const PW = 320;
-const PHt = 430;
-const GAP = 30;
-const WX = 30;
-const WY = 1700;
-type Pod = {name: string; k?: string; on: () => number; pos?: string};
-const PODS: Pod[] = [
-  {name: 'Wanda', on: () => T(3, 'wa')},
-  {name: 'Captain Marvel', on: () => T(3, 'cm')},
-  {name: 'Monica Rambeau', on: () => T(1, 'co') + 0.3},
-  {name: 'Doctor Strange', on: () => T(3, 'ds')},
-  {name: 'Spider-Man', k: 'spidey', on: () => 0, pos: '50% 30%'},
-  {name: 'Wong', on: () => T(3, 'wo')},
-  {name: 'Deadpool & Wolverine', k: 'dpw', on: () => T(3, 'dp'), pos: '50% 40%'},
-  {name: 'Peggy Carter', on: () => T(1, 'co') + 0.45},
-  {name: 'Fantastic Four', on: () => T(1, 'co') + 0.6},
+const B: Beats = {
+  sp: T(0, 'sp'), ca: T(1, 'ca'), co: T(1, 'co'), fr: T(2, 'fr'), gm: T(2, 'gm'), ma: T(2, 'ma'), cr: T(2, 'cr'), wa: T(3, 'wa'), cm: T(3, 'cm'), ds: T(3, 'ds'), wo: T(3, 'wo'),
+  dp: T(4, 'dp'), st: T(4, 'st'), wh: T(5, 'wh'), sm: T(5, 'sm'), last: SC[6].start, mw: T(6, 'mw'), tr: T(6, 'tr'), end: DUR,
+};
+const SHOTS = shots(B);
+const leave = (name: string) => { const s = SHOTS.find((x) => x.name === name)!; return s.at - s.travel; };
+const arrive = (name: string) => SHOTS.find((x) => x.name === name)!.at;
+const GREEN = '#3BE07A';
+
+const Z: Record<string, Zone> = {
+  dark: {top: '#05100C', low: '#1F6B49', far: '#1C3B2E', near: '#07100C', dot: '#2E8C5F'},
+  green: {top: '#062015', low: '#3FB978', far: '#1E5C40', near: '#08160F', dot: '#49C987'},
+  stone: {top: '#0C0D16', low: '#4B5270', far: '#353A50', near: '#0D0E16', dot: '#5C6488'},
+  red: {top: '#170A0C', low: '#8F3A34', far: '#4E2624', near: '#150A0A', dot: '#A4463E'},
+};
+const ZONES: [number, number, Zone][] = [
+  [0, 0, Z.dark], [leave('hall'), 0.9, Z.stone], [B.gm - 0.1, 0.6, Z.green], [leave('wanda'), 0.6, Z.stone], [leave('pair'), 0.6, Z.red], [leave('why'), 0.9, Z.dark], [leave('trophies'), 1.0, Z.green],
 ];
-const podBox = (i: number): Box => ({x: WX + (i % 3) * (PW + GAP), y: WY + Math.floor(i / 3) * (PHt + GAP), w: PW, h: PHt});
-const ctr = (i: number) => {
-  const b = podBox(i);
-  return {x: b.x + b.w / 2, y: b.y + b.h / 2};
-};
-const B: Record<string, Box> = {
-  doomCastle: {x: 40, y: 880, w: 1000, h: 562},
-  tracker: {x: 1180, y: 2060, w: 1000, h: 562},
-  doomC: {x: 1180, y: 560, w: 1000, h: 742},
-};
-const sp = ctr(4);
-const dp = ctr(6);
-const cam = camera([
-  {at: 0, fx: sp.x, fy: sp.y + 10, z: 2.55, travel: 0},
-  {at: T(1, 'ca'), fx: 540, fy: 1160, z: 1.0, travel: 0.7},
-  {at: T(1, 'co'), fx: 540, fy: 2380, z: 0.74, travel: 0.7},
-  {at: T(2, 'fr'), fx: sp.x, fy: sp.y + 60, z: 1.55, travel: 0.6},
-  {at: T(3, 'wa') - 0.1, fx: 540, fy: 2390, z: 0.86, travel: 0.6},
-  {at: T(4, 'lo'), fx: 385, fy: 3010, z: 1.5, travel: 0.6},
-  {at: T(5, 'wh'), fx: 1680, fy: 2250, z: 1.0, travel: 0.7},
-  {at: T(6, 'pr') - 0.1, fx: 1100, fy: 2700, z: 0.43, travel: 0.9},
-]);
 
-const PodView: React.FC<{t: number; i: number; dim: number}> = ({t, i, dim}) => {
-  const p = PODS[i];
-  const b = podBox(i);
-  const on = interpolate(t, [p.on() - 0.05, p.on() + 0.25], [0, 1], clamp);
-  const shimmer = ((t * 0.35 + i * 0.13) % 1) * (b.h + 200) - 100;
-  return (
-    <div style={{position: 'absolute', left: b.x, top: b.y, width: b.w, height: b.h, borderRadius: 26, overflow: 'hidden', opacity: dim, background: 'linear-gradient(180deg, #0C1813, #06100C)', border: `3px solid rgba(107,255,168,${0.15 + 0.6 * on})`, boxShadow: `0 0 ${50 * on}px rgba(107,255,168,${0.35 * on}), inset 0 0 60px rgba(0,0,0,.9)`}}>
-      {p.k && has(p.k) ? (
-        <Img src={staticFile(`nrp/${p.k}.jpg`)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: p.pos, opacity: 0.25 + 0.75 * on}} />
-      ) : (
-        <div style={{position: 'absolute', left: 0, right: 0, top: 120, textAlign: 'center', fontFamily: ANTON, fontSize: p.name.length > 12 ? 50 : 64, lineHeight: 1.02, color: `rgba(220,255,236,${0.18 + 0.82 * on})`, padding: '0 18px', textTransform: 'uppercase'}}>{p.name}</div>
-      )}
-      <div style={{position: 'absolute', left: 0, right: 0, top: shimmer, height: 90, background: 'linear-gradient(180deg, transparent, rgba(107,255,168,.10), transparent)'}} />
-      <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, padding: '10px 14px', background: 'rgba(3,8,6,.82)', fontFamily: INTER, fontWeight: 800, fontSize: 22, letterSpacing: '0.06em', color: on > 0.5 ? GREEN : 'rgba(107,255,168,.35)', textTransform: 'uppercase'}}>{p.k ? p.name : 'No still released'}</div>
-    </div>
-  );
+// ---- the hall --------------------------------------------------------------------------------------------------------------
+const ringAt = (c: Cam, p: Place, r: number) => {
+  const q = Array.from({length: 44}, (_, i) => { const v = local(p, Math.cos((i / 44) * 6.283) * r, 0, Math.sin((i / 44) * 6.283) * r * 0.62); return project(c, v.x, 0, v.z); });
+  return q.some((v) => v.depth < 90) ? null : q.map((v) => `${v.x.toFixed(1)},${v.y.toFixed(1)}`).join(' ');
 };
-
-const World: React.FC<{t: number}> = ({t}) => {
-  const wall = interpolate(t, [T(1, 'co') - 0.2, T(1, 'co') + 0.4], [0, 1], clamp);
-  const ring = interpolate(t, [T(2, 'gm') - 0.1, T(2, 'gm') + 0.7], [0, 1], clamp);
-  const masked = appear(t, T(2, 'ma'));
-  const tag = appear(t, T(2, 'cr'), 0.2);
-  const unc = appear(t, T(4, 'un') - 0.1, 0.35);
-  const why = appear(t, T(5, 'wh'), 0.3);
-  const fin = appear(t, T(6, 'pr'), 0.5);
-  const b4 = podBox(4);
+/** The hold on the floor around a case: two rings of dashes turning against each other, and motes that barely move. */
+const Hold: React.FC<{c: Cam; p: Place; t: number; seed: number; w: number; on: number}> = ({c, p, t, seed, w, on}) => (
+  <>
+    {[w, w * 1.18].map((r, i) => {
+      const pts = ringAt(c, p, r);
+      return pts ? <polygon key={r} points={pts} fill="none" stroke={GREEN} strokeWidth={i ? 4 : 10} strokeDasharray={i ? '8 22' : '60 26'} strokeDashoffset={(i ? -1 : 1) * t * 34} opacity={(i ? 0.5 : 0.8) * on} /> : null;
+    })}
+    {Array.from({length: 22}, (_, i) => {
+      const v = local(p, (rnd(i, seed) - 0.5) * w * 2.4, 0, -240 - 160 * rnd(i, seed + 1)), q = project(c, v.x, -80 - 1350 * rnd(i, seed + 2) - 18 * Math.sin(t * 0.7 + i), v.z);
+      return q.depth < 400 ? null : <circle key={i} cx={q.x} cy={q.y} r={(5 + 11 * rnd(i, seed + 3)) * q.s} fill="#B8FFD6" opacity={0.75 * on} />;
+    })}
+  </>
+);
+/** A case: plinth, a lit back wall, two posts and a lintel behind the figure. Nothing stands in front of what is inside. */
+const Case: React.FC<{w: number; glow: number}> = ({w, glow}) => {
+  const c: [string, string, string] = ['#20352C', '#0F1C17', '#2E4A3D'];
   return (
     <>
-      <div style={{position: 'absolute', left: -3000, top: -3000, width: 9000, height: 10000, background: `radial-gradient(ellipse 900px 1000px at 540px 2400px, rgba(40,140,90,.22), transparent 70%), ${BG}`}} />
-      {/* Doom's castle, above the wall */}
-      <Still k="doomCastle" b={B.doomCastle} t={t} t0={T(1, 'ca') - 0.25} frame={{shadow: '0 24px 60px rgba(0,0,0,.85)'}} pos="50% 40%" />
-      <Caption t={t} t0={T(1, 'ca')} x={40} y={760} w={1000} title="Doom's castle" sub="Marvel Studios still via Looper" size={60} color="#fff" />
-      <Caption t={t} t0={T(1, 'co')} x={40} y={1500} w={1000} title="The heroes Doom collected" size={64} color={GREEN} />
-      {/* the wall: Spider-Man's pod is always lit (the hook starts on it); the others appear with the wall */}
-      {PODS.map((_, i) => (i === 4 ? <PodView key={i} t={t} i={i} dim={1} /> : <PodView key={i} t={t} i={i} dim={wall} />))}
-      {/* green magic closing around Spider-Man's pod */}
-      {ring > 0 ? (
-        <svg style={{position: 'absolute', left: b4.x - 40, top: b4.y - 40}} width={b4.w + 80} height={b4.h + 80}>
-          <rect x={10} y={10} width={b4.w + 60} height={b4.h + 60} rx={44} fill="none" stroke={GREEN} strokeWidth={8} strokeDasharray={`${(2 * (b4.w + b4.h + 120)) * ring} 4000`} style={{filter: 'drop-shadow(0 0 14px rgba(107,255,168,.9))'}} />
-        </svg>
-      ) : null}
-      <div style={{position: 'absolute', left: b4.x + 16, top: b4.y + 16, padding: '4px 14px', background: 'rgba(3,8,6,.85)', border: `2px solid ${GREEN}`, borderRadius: 8, fontFamily: ANTON, fontSize: 34, color: GREEN, opacity: masked}}>MASKED</div>
-      <div style={{position: 'absolute', left: b4.x - 30, top: b4.y + b4.h - 120, width: b4.w + 60, padding: '8px 0', textAlign: 'center', background: RED, fontFamily: ANTON, fontSize: 36, color: '#fff', boxShadow: '0 8px 20px rgba(0,0,0,.6)', opacity: tag, transform: `scale(${1.25 - 0.25 * tag}) rotate(-2deg)`}}>HOLLAND: NOT CREDITED</div>
-      {/* Deadpool and Wolverine: status unclear */}
-      <div style={{position: 'absolute', left: dp.x - 160, top: dp.y + 250, width: 700, opacity: unc, transform: `translateY(${(1 - unc) * 12}px)`}}>
-        <div style={{fontFamily: ANTON, fontSize: 64, color: '#fff'}}>STATUS: UNCLEAR</div>
-        <div style={{marginTop: 10, padding: '16px 20px', background: '#EEF6F1', fontFamily: SERIF, fontWeight: 900, fontSize: 38, lineHeight: 1.15, color: '#0B130F'}}>&ldquo;it&rsquo;s unclear exactly how safe they are at this point&rdquo;</div>
-        <div style={{fontFamily: INTER, fontWeight: 800, fontSize: 22, letterSpacing: '0.06em', color: GREEN, marginTop: 8}}>LOOPER, ON DEADPOOL AND WOLVERINE</div>
-      </div>
-      {/* why: never explained */}
-      <Still k="tracker" b={B.tracker} t={t} t0={T(5, 'wh') - 0.2} frame={{shadow: '0 24px 60px rgba(0,0,0,.85)'}} pos="50% 50%" />
-      <div style={{position: 'absolute', left: 1180, top: 1720, width: 1000, fontFamily: ANTON, fontSize: 300, lineHeight: 1, color: '#fff', opacity: why}}>WHY?</div>
-      <Caption t={t} t0={T(5, 'ne')} x={1180} y={2650} w={1000} title="The film never explains it" sub="Spider-Man: Brand New Day's Spidey tracker · Sony still via /Film" size={54} color={GREEN} />
-      {/* the last line: the whole collection */}
-      <Clip k="doomC" b={B.doomC} t={t} t0={T(6, 'mo')} len={2.0} frame={{shadow: '0 24px 60px rgba(0,0,0,.85)'}} />
-      <div style={{position: 'absolute', left: 30, top: 3560, width: 2160, textAlign: 'center', opacity: fin}}>
-        <div style={{fontFamily: ANTON, fontSize: 230, lineHeight: 1, color: '#fff'}}>DOOM&rsquo;S COLLECTION</div>
-        <div style={{fontFamily: ANTON, fontSize: 120, lineHeight: 1.1, color: GREEN, opacity: appear(t, T(6, 'tr'))}}>PRESERVED · MIND-WIPED</div>
-      </div>
+      <Face b={{x: 0, top: -1290, w, h: 1290 - PLINTH, z: -210}} style={{background: `radial-gradient(ellipse at 50% 46%, rgba(184,255,214,${0.75 * glow}) 0%, rgba(59,224,122,${0.5 * glow}) 38%, #0B1A13 78%)`}} />
+      {[-1, 1].map((s) => <Block key={s} x={(s * w) / 2} top={-1290} z={-210} w={44} h={1290 - PLINTH} d={44} c={c} />)}
+      <Block x={0} top={-1340} z={-210} w={w + 100} h={54} d={70} c={c} />
+      <Block x={0} top={-PLINTH} z={-70} w={w - 60} h={PLINTH} d={300} c={c} />
+    </>
+  );
+};
+type Who = 'wanda' | 'captain' | 'strange' | 'wong';
+/** A drawn shape for a hero with no released picture: a figure and the one symbol that is theirs. */
+const Stand: React.FC<{who: Who}> = ({who}) => {
+  const body = {wanda: '#4A0F1C', captain: '#10235A', strange: '#141C44', wong: '#3A1A14'}[who];
+  const s = {fill: body, stroke: GREEN, strokeWidth: 7, strokeLinejoin: 'round'} as const;
+  return (
+    <Face b={BOX.stand}>
+      <svg width={BOX.stand.w} height={BOX.stand.h} viewBox="0 0 560 900">
+        {who === 'strange' ? <path {...s} fill="#7A1420" d="M140 300 L60 180 L190 270 L280 300 L370 270 L500 180 L420 300 L520 900 L40 900 Z" /> : null}
+        {who === 'wanda' ? <path {...s} fill="#5A1E12" d="M280 66 C180 66 150 160 158 250 L120 420 L220 370 L340 370 L440 420 L402 250 C410 160 380 66 280 66 Z" /> : null}
+        <path {...s} d="M225 270 L335 270 C420 290 468 330 478 420 L505 640 L462 652 L425 460 L400 600 L412 900 L300 900 L280 700 L260 900 L148 900 L160 600 L135 460 L98 652 L55 640 L82 420 C92 330 140 290 225 270 Z" />
+        <ellipse {...s} cx={280} cy={188} rx={72} ry={90} />
+        {who === 'wanda' ? <path fill="#E5484D" stroke={PAPER} strokeWidth={6} strokeLinejoin="round" d="M196 168 L190 62 L240 122 L280 92 L320 122 L370 62 L364 168 L320 140 L280 166 L240 140 Z" /> : null}
+        {who === 'captain' ? <path fill={BOXY} stroke={PAPER} strokeWidth={6} strokeLinejoin="round" d="M280 318 L302 402 L372 368 L338 438 L424 460 L338 482 L372 552 L302 518 L280 602 L258 518 L188 552 L222 482 L136 460 L222 438 L188 368 L258 402 Z" /> : null}
+        {who === 'strange' ? <><path fill="none" stroke="#C9A24A" strokeWidth={8} d="M230 280 L280 400 L330 280" /><circle cx={280} cy={440} r={52} fill="#C9A24A" stroke={PAPER} strokeWidth={6} /><ellipse cx={280} cy={440} rx={34} ry={16} fill={GREEN} /></> : null}
+        {who === 'wong' ? (
+          <>
+            <path fill="none" stroke="#C9A24A" strokeWidth={16} d="M215 285 L340 560 M345 285 L220 560 M160 590 L400 590" />
+            {[118, 92, 52].map((r) => <circle key={r} cx={280} cy={450} r={r} fill="none" stroke="#FF9A2E" strokeWidth={9} strokeDasharray={r === 92 ? '26 14' : undefined} />)}
+            {[0, 45, 90, 135].map((a) => <rect key={a} x={228} y={398} width={104} height={104} fill="none" stroke="#FF9A2E" strokeWidth={5} transform={`rotate(${a} 280 450)`} />)}
+          </>
+        ) : null}
+      </svg>
+    </Face>
+  );
+};
+const Named: React.FC<{who: Who; t: number; at: number; off: number; children: string}> = ({who, t, at, off, children}) => {
+  const f = FLOOR[who];
+  return <Floor id={who} x={f.x} z={f.z} size={f.size} stretch={f.stretch} on={ramp(t, at - 0.02, at + 0.14) * (1 - ramp(t, off - 0.1, off + 0.08))}>{children}</Floor>;
+};
+
+const Spidey: React.FC<{t: number}> = ({t}) => {
+  const g = ramp(t, B.gm - 0.1, B.gm + 0.6), m = `url(${staticFile('nrp/spidey.webp')})`, credit = FLOOR.credit, why = FLOOR.why, tr = FLOOR.trophies;
+  return (
+    <At p={PLACES.spidey}>
+      <Case w={900} glow={0.45 + 0.55 * g} />
+      <Figure k="spidey" b={BOX.spidey} filter={g > 0.01 ? `saturate(${1 - 0.35 * g}) drop-shadow(0 0 ${22 * g}px ${GREEN})` : undefined}>
+        <div style={{position: 'absolute', inset: 0, background: GREEN, opacity: 0.3 * g, mixBlendMode: 'screen', WebkitMaskImage: m, maskImage: m, WebkitMaskSize: '100% 100%', maskSize: '100% 100%'}} />
+      </Figure>
+      <Floor id="not credited" x={credit.x} z={credit.z} size={credit.size} stretch={credit.stretch} color={BOXY} on={ramp(t, B.cr - 0.3, B.cr - 0.1) * (1 - ramp(t, leave('wanda') - 0.1, leave('wanda') + 0.1))}>NOT CREDITED</Floor>
+      <Floor id="why" x={why.x} z={why.z} size={why.size} stretch={why.stretch} color={BOXY} on={ramp(t, arrive('why') - 0.06, arrive('why') + 0.12) * (1 - ramp(t, leave('eyes') - 0.05, leave('eyes') + 0.1))}>WHY?</Floor>
+      <Floor id="trophies" x={tr.x} z={tr.z} size={tr.size} stretch={tr.stretch} color={BOXY} on={ramp(t, B.tr - 0.05, B.tr + 0.15)}>TROPHIES</Floor>
+    </At>
+  );
+};
+/** Stone piers down both walls and the high window behind the far case. */
+const Hall: React.FC = () => {
+  const stone: [string, string, string] = ['#2A2D3C', '#171924', '#3A3E52'];
+  return (
+    <>
+      {[-5000, -3700, -2800, -1900, -1000, -100].map((z) => [-1, 1].map((s) => <Block key={z + '_' + s} x={s * 1500} top={-2300} z={z} w={220} h={2300} d={220} c={stone} />))}
+      <Face b={{x: 0, top: -2500, w: 700, h: 2500, z: -5150}} style={{background: 'linear-gradient(#1D5C40, #6FE0A5 55%, #12261C)', clipPath: 'polygon(0 22%, 50% 0, 100% 22%, 100% 100%, 0 100%)'}} />
+      {[-230, 0, 230].map((x) => <Block key={x} x={x} top={-2150} z={-5120} w={30} h={2150} d={30} c={stone} />)}
     </>
   );
 };
 
-// the hook, in screen space over the opening close-up
-const Hook: React.FC<{t: number}> = ({t}) => {
-  const gone = interpolate(t, [T(1, 'ca') - 0.5, T(1, 'ca') - 0.1], [1, 0], clamp);
-  if (gone <= 0) return null;
-  const not = appear(t, T(0, 'av'), 0.2);
-  const is = appear(t, T(0, 'sp'), 0.25);
+// ---- the film ------------------------------------------------------------------------------------------------------------
+const SOURCES: [number, string][] = [
+  [0, 'SPOILERS · SUIT FROM SPIDER-MAN: BRAND NEW DAY'], [SC[1].start, 'DOOM: AVENGERS: DOOMSDAY STILL'], [SC[2].start, 'SPIDER-MAN: BRAND NEW DAY STILL'],
+  [SC[3].start, 'DRAWN STAND-INS, NOT PICTURES FROM THE FILM'], [SC[4].start, 'PICTURE FROM DEADPOOL & WOLVERINE, 2024'], [SC[5].start, 'SPIDER-MAN: BRAND NEW DAY STILL'],
+  [SC[6].start, 'STILLS FROM OTHER FILMS · SHAPES ARE DRAWN'],
+];
+const STEPS = ['COLLECTED', 'FROZEN', 'UNEXPLAINED'];
+const CASES: [Place, number, number][] = [[PLACES.spidey, 3, 470], [PLACES.wanda, 11, 400], [PLACES.captain, 19, 400], [PLACES.strange, 27, 400], [PLACES.wong, 35, 400], [PLACES.dpw, 43, 640]];
+export const Short: React.FC<{check?: boolean}> = ({check}) => {
+  const t = useCurrentFrame() / FPS, c = camAt(t, SHOTS, B.end), z = zoneAt(t, ZONES), shot = [...SHOTS].reverse().find((s) => t >= s.at - s.travel)!.name;
+  const now = t < B.fr ? 0 : t < B.wh ? 1 : 2;
   return (
-    <div style={{position: 'absolute', inset: 0, opacity: gone}}>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 120, height: 520, background: 'linear-gradient(180deg, rgba(0,0,0,.85), transparent)'}} />
-      <div style={{position: 'absolute', left: 60, top: 150, fontFamily: ANTON, fontSize: 150, lineHeight: 1, color: '#fff', opacity: appear(t, 0.05)}}>TOM HOLLAND</div>
-      <div style={{position: 'absolute', left: 60, top: 320, padding: '8px 22px', background: RED, fontFamily: ANTON, fontSize: 70, color: '#fff', opacity: not, transform: `rotate(-2deg) scale(${1.2 - 0.2 * not})`}}>ISN&rsquo;T IN DOOMSDAY</div>
-      <div style={{position: 'absolute', left: 0, right: 0, bottom: 640, textAlign: 'center', fontFamily: ANTON, fontSize: 96, color: GREEN, opacity: is, textShadow: '0 6px 24px rgba(0,0,0,.9)'}}>HIS SPIDER-MAN IS</div>
-    </div>
-  );
-};
-
-export const Short: React.FC = () => {
-  const frame = useCurrentFrame();
-  const t = frame / FPS;
-  const c = cam(t);
-  return (
-    <AbsoluteFill style={{background: BG, overflow: 'hidden'}}>
-      <AbsoluteFill style={{transformOrigin: '0 0', transform: `translate(${VW / 2 - c.fx * c.z}px, ${VH / 2 - c.fy * c.z}px) scale(${c.z})`}}>
-        <World t={t} />
-      </AbsoluteFill>
-      <AbsoluteFill style={{background: 'radial-gradient(ellipse 85% 75% at 50% 45%, transparent 55%, rgba(0,0,0,.6) 100%)'}} />
-      <Hook t={t} />
-      <Grain seed={Math.floor(frame / 2)} opacity={0.06} />
-      <CreditLine t={t} />
-      <Captions t={t} top={1560} bg="rgba(0,0,0,.78)" on="#fff" off="rgba(255,255,255,.38)" />
+    <AbsoluteFill style={{background: INK, overflow: 'hidden'}}>
+      <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1380, overflow: 'hidden'}}>
+        <Ground c={c} z={z} />
+        <svg width={1080} height={1380} style={{position: 'absolute', left: 0, top: 0}}>
+          <FloorDots c={c} color={z.dot} />
+          {CASES.map(([p, seed, w]) => <Shade key={seed} c={c} p={p} x={20} w={w * 1.8} z0={-240} z1={240} />)}
+          {CASES.map(([p, seed, w]) => <Hold key={seed} c={c} p={p} t={t} seed={seed} w={w} on={seed === 3 ? 0.55 + 0.45 * ramp(t, B.gm - 0.1, B.gm + 0.5) : 0.8} />)}
+          <Shade c={c} p={PLACES.doom} x={20} w={700} z0={-160} z1={200} />
+        </svg>
+        <World3D c={c}>
+          <Hall />
+          <Spidey t={t} />
+          <At p={PLACES.doom}><Figure k="doomFig" b={BOX.doom} /></At>
+          <At p={PLACES.wanda}><Case w={760} glow={0.7} /><Stand who="wanda" /><Named who="wanda" t={t} at={B.wa} off={leave('captain')}>WANDA</Named></At>
+          <At p={PLACES.captain}><Case w={760} glow={0.7} /><Stand who="captain" /><Named who="captain" t={t} at={B.cm} off={leave('strange')}>CAPTAIN MARVEL</Named></At>
+          <At p={PLACES.strange}><Case w={760} glow={0.7} /><Stand who="strange" /><Named who="strange" t={t} at={B.ds} off={leave('wong')}>STRANGE</Named></At>
+          <At p={PLACES.wong}><Case w={760} glow={0.7} /><Stand who="wong" /><Named who="wong" t={t} at={B.wo} off={leave('pair')}>WONG</Named></At>
+          <At p={PLACES.dpw}><Case w={1200} glow={0.7} /><Figure k="dpw" b={BOX.dpw} /></At>
+        </World3D>
+        <Grain seed={Math.floor((t * FPS) / 2)} opacity={0.045} />
+      </div>
+      <Band t={t} accent={now === 2 ? BOXY : GREEN} source={SOURCES.filter((s) => t >= s[0]).pop()![1]} head={
+        <div style={{position: 'absolute', left: 0, right: 0, top: 30, display: 'flex', justifyContent: 'center', gap: 46, fontFamily: 'Anton, sans-serif', fontSize: 38, lineHeight: 1.2}}>
+          {STEPS.map((w, i) => <span key={w} style={{color: i === now ? BOXY : 'rgba(246,239,221,.34)', borderTop: `6px solid ${i === now ? BOXY : 'transparent'}`, paddingTop: 6}}>{w}</span>)}
+        </div>
+      } />
+      {check ? <Probe t={t} shot={shot} /> : null}
     </AbsoluteFill>
   );
 };
