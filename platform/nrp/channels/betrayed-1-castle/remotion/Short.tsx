@@ -84,7 +84,7 @@ const world = (t: number) => (
     </Print>
     <Ring t={t} t0={T(4, 'hm')} cx={540} cy={7230} r={290} color={L.second} />
 
-    <Logo k="kdlogo" x={140} y={8090} w={800} t={t} t0={T(5, 'kg')} fallback="THE KANG DYNASTY" color={L.second} />
+    <Logo k="kdlogo" x={240} y={7930} w={600} t={t} t0={T(5, 'kg')} fallback="THE KANG DYNASTY" color={L.second} />
     <Quote t={t} t0={T(5, 'kg') + 0.3} x={50} y={8300} w={980} src="Looper" parts={[['a villain who was supposed to be ', null], ['the Big Bad of the MCU', T(5, 'bb')]]} {...QB} />
 
     <Label t={t} t0={END} x={60} y={8640} w={960} title="Under his hand" sub="Avengers: Doomsday footage · Marvel Studios" L={L} size={40} color={L.accent} />
