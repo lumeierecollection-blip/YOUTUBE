@@ -1,0 +1,1838 @@
+{
+ "_note": "Written by platform/four-channels/film.py from film.txt; edit that file. Each sentence is spoken in chunks [text, speed, pause after in seconds]. Tags: fact = documented record; quote = a named person's or document's own words; reported = news reporting, attributed in the sentence; allegation = an accusation, attributed, not presented as established; disputed = sources or historians disagree, and the sentence says so; test = measured in our own test; analysis = this channel's own reading, worded as such; scene = describes what is on screen or links two parts.",
+ "title": "The Night Stalin and Churchill Moved a Country",
+ "voice": "bm_george",
+ "lang": "en-gb",
+ "lead_in": 0.6,
+ "default_speed": 0.9,
+ "lexicon": {
+  "Wrocław": "vɹˈɒtswɑːf",
+  "Breslau": "bɹˈɛzlaʊ",
+  "Lwów": "lvˈuːf",
+  "Lviv": "lvˈiːv",
+  "Oder": "ˈəʊdə",
+  "Neisse": "nˈaɪsə",
+  "Fredro": "fɹˈɛdɹəʊ",
+  "Szczecin": "ʃtʃˈɛtʃiːn",
+  "Stettin": "ʃtɛtˈiːn",
+  "Königsberg": "kˈɜːnɪɡzbɜːɡ",
+  "Ossolineum": "ˌɒsəlˈɪniəm",
+  "Racławice": "ɹˌætswəvˈiːtsə",
+  "Zgorzelec": "zɡɔːʒˈɛlɛts",
+  "Słubice": "swuːbˈiːtsə",
+  "Bohlen": "bˈəʊlən",
+  "Molotov": "mˈɒlətɒf",
+  "Kaliningrad": "kəlˈɪnɪnɡɹˌæd"
+ },
+ "chapters": [
+  {
+   "id": "open",
+   "title": null,
+   "sentences": [
+    {
+     "id": "o1",
+     "tag": "fact",
+     "src": [
+      "S20"
+     ],
+     "chunks": [
+      [
+       "In the main square of Wrocław, in western Poland,",
+       0.9,
+       0.22
+      ],
+      [
+       "a bronze playwright sits with a goose quill in his hand.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "o2",
+     "tag": "fact",
+     "src": [
+      "S20"
+     ],
+     "chunks": [
+      [
+       "His name is Aleksander Fredro.",
+       0.9,
+       0.5
+      ],
+      [
+       "And this statue was made for a different city.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "o3",
+     "tag": "fact",
+     "src": [
+      "S20",
+      "S30",
+      "S09"
+     ],
+     "chunks": [
+      [
+       "It was unveiled in eighteen ninety-seven in Lwów,",
+       0.9,
+       0.22
+      ],
+      [
+       "a city then under Austrian rule,",
+       0.9,
+       0.22
+      ],
+      [
+       "more than five hundred kilometres to the east.",
+       0.9,
+       0.5
+      ],
+      [
+       "Today that city is called Lviv,",
+       0.9,
+       0.22
+      ],
+      [
+       "and it is in Ukraine.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "o4",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "Statues do not usually change countries.",
+       0.9,
+       0.5
+      ],
+      [
+       "But here the country moved first,",
+       0.9,
+       0.7
+      ],
+      [
+       "and the statue followed.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "o5",
+     "tag": "fact",
+     "src": [
+      "S10"
+     ],
+     "chunks": [
+      [
+       "In nineteen forty-five, Poland lost almost half of its territory in the east,",
+       0.9,
+       0.22
+      ],
+      [
+       "and was handed a piece of Germany in the west.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "o6",
+     "tag": "fact",
+     "src": [
+      "S30"
+     ],
+     "chunks": [
+      [
+       "Measured on the map,",
+       0.9,
+       0.22
+      ],
+      [
+       "the centre of the country shifted about two hundred and thirty kilometres.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "o7",
+     "tag": "fact",
+     "src": [
+      "S01"
+     ],
+     "chunks": [
+      [
+       "And one night in Tehran,",
+       0.9,
+       0.22
+      ],
+      [
+       "the whole idea was acted out on a table,",
+       0.9,
+       0.5
+      ],
+      [
+       "with three matchsticks.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "o8",
+     "tag": "scene",
+     "src": [],
+     "chunks": [
+      [
+       "This is the story of who moved them,",
+       0.9,
+       0.22
+      ],
+      [
+       "what was written down,",
+       0.9,
+       0.6
+      ],
+      [
+       "and what happened to the people who were living on the land.",
+       0.9,
+       0.38
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch1",
+   "title": "The Half He Already Had",
+   "number": "1",
+   "sentences": [
+    {
+     "id": "c1a",
+     "tag": "fact",
+     "src": [
+      "S10"
+     ],
+     "chunks": [
+      [
+       "This was Poland before the war.",
+       0.9,
+       0.5
+      ],
+      [
+       "Three hundred and eighty-six thousand square kilometres,",
+       0.9,
+       0.22
+      ],
+      [
+       "reaching far into what is now Ukraine, Belarus and Lithuania.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c1b",
+     "tag": "fact",
+     "src": [
+      "S09",
+      "S03"
+     ],
+     "chunks": [
+      [
+       "Lwów was one of its great cities.",
+       0.9,
+       0.22
+      ],
+      [
+       "Most of the people in it were Poles.",
+       0.9,
+       0.22
+      ],
+      [
+       "About a quarter were Jews,",
+       0.9,
+       0.22
+      ],
+      [
+       "and roughly one in ten were Ukrainian.",
+       0.9,
+       0.5
+      ],
+      [
+       "The countryside around it was mostly Ukrainian.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c1c",
+     "tag": "fact",
+     "src": [
+      "S11"
+     ],
+     "chunks": [
+      [
+       "On the twenty-third of August, nineteen thirty-nine,",
+       0.9,
+       0.22
+      ],
+      [
+       "Nazi Germany and the Soviet Union signed a pact.",
+       0.9,
+       0.5
+      ],
+      [
+       "A secret page attached to it divided the land between them.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c1d",
+     "tag": "fact",
+     "src": [
+      "S11"
+     ],
+     "chunks": [
+      [
+       "Germany invaded on the first of September.",
+       0.9,
+       0.5
+      ],
+      [
+       "The Soviet Union came from the other side on the seventeenth.",
+       0.9,
+       0.5
+      ],
+      [
+       "By the sixth of October,",
+       0.9,
+       0.22
+      ],
+      [
+       "all of Poland was divided between them.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c1e",
+     "tag": "fact",
+     "src": [
+      "S12"
+     ],
+     "chunks": [
+      [
+       "What followed was murder on a scale that is hard to hold in the mind.",
+       0.9,
+       0.5
+      ],
+      [
+       "Around six million Polish citizens died in the war,",
+       0.9,
+       0.22
+      ],
+      [
+       "one in five.",
+       0.9,
+       0.5
+      ],
+      [
+       "Half of them were Jews, killed in the Holocaust.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c1f",
+     "tag": "fact",
+     "src": [
+      "S11",
+      "S01"
+     ],
+     "chunks": [
+      [
+       "In the summer of nineteen forty-one,",
+       0.9,
+       0.22
+      ],
+      [
+       "Germany turned on the Soviet Union.",
+       0.9,
+       0.5
+      ],
+      [
+       "Stalin and Churchill were now on the same side.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c1g",
+     "tag": "fact",
+     "src": [
+      "S01",
+      "S13"
+     ],
+     "chunks": [
+      [
+       "Which created a problem.",
+       0.9,
+       0.22
+      ],
+      [
+       "Britain had gone to war over the invasion of Poland.",
+       0.9,
+       0.5
+      ],
+      [
+       "And its new ally meant to keep the half he had taken.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c1h",
+     "tag": "fact",
+     "src": [
+      "S13"
+     ],
+     "chunks": [
+      [
+       "In April nineteen forty-three,",
+       0.9,
+       0.22
+      ],
+      [
+       "the Germans announced that they had found mass graves of Polish officers at Katyn.",
+       0.9,
+       0.22
+      ],
+      [
+       "The Soviets had murdered them.",
+       0.9,
+       0.22
+      ],
+      [
+       "Moscow blamed Germany.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c1i",
+     "tag": "fact",
+     "src": [
+      "S13",
+      "S03"
+     ],
+     "chunks": [
+      [
+       "Poland's government in exile, in London, would not accept that.",
+       0.9,
+       0.22
+      ],
+      [
+       "Stalin broke off relations.",
+       0.9,
+       0.5
+      ],
+      [
+       "So when the great powers sat down to draw Poland's borders,",
+       0.9,
+       0.22
+      ],
+      [
+       "nobody from Poland was in the room.",
+       0.9,
+       0.38
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch2",
+   "title": "Three Matches",
+   "number": "2",
+   "sentences": [
+    {
+     "id": "c2a",
+     "tag": "fact",
+     "src": [
+      "S01"
+     ],
+     "chunks": [
+      [
+       "The twenty-eighth of November, nineteen forty-three.",
+       0.9,
+       0.22
+      ],
+      [
+       "The conference in Tehran has just begun.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c2b",
+     "tag": "fact",
+     "src": [
+      "S01"
+     ],
+     "chunks": [
+      [
+       "Over dinner, Stalin says Poland should reach the Oder.",
+       0.9,
+       0.22
+      ],
+      [
+       "Russia will help the Poles to get there.",
+       0.9,
+       0.5
+      ],
+      [
+       "The Oder is a river deep inside Germany.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c2c",
+     "tag": "fact",
+     "src": [
+      "S01"
+     ],
+     "chunks": [
+      [
+       "Churchill answers that Britain wants a strong and independent Poland.",
+       0.9,
+       0.5
+      ],
+      [
+       "But it is not committed to any particular borders.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c2d",
+     "tag": "quote",
+     "src": [
+      "S01"
+     ],
+     "chunks": [
+      [
+       "Then he picks up three matches.",
+       0.9,
+       0.6
+      ],
+      [
+       "One is the Soviet Union.",
+       0.9,
+       0.22
+      ],
+      [
+       "One is Poland.",
+       0.9,
+       0.22
+      ],
+      [
+       "One is Germany.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c2e",
+     "tag": "quote",
+     "src": [
+      "S01"
+     ],
+     "chunks": [
+      [
+       "He would like to see Poland moved westward, he says,",
+       0.9,
+       0.22
+      ],
+      [
+       "the way soldiers on drill take a step to the side.",
+       0.9,
+       0.4
+      ],
+      [
+       "\"Left close.\"",
+       0.85,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c2f",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "On a table, it takes a couple of seconds.",
+       0.9,
+       0.5
+      ],
+      [
+       "On a table, nobody lives on the matches.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c2g",
+     "tag": "fact",
+     "src": [
+      "S02"
+     ],
+     "chunks": [
+      [
+       "On the last day,",
+       0.9,
+       0.22
+      ],
+      [
+       "Roosevelt explained his own difficulty to Stalin.",
+       0.9,
+       0.22
+      ],
+      [
+       "There were six to seven million Americans of Polish extraction,",
+       0.9,
+       0.22
+      ],
+      [
+       "and, as a practical man, he did not wish to lose their vote.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c2h",
+     "tag": "fact",
+     "src": [
+      "S02"
+     ],
+     "chunks": [
+      [
+       "He agreed that both borders should move west.",
+       0.9,
+       0.5
+      ],
+      [
+       "He just could not say so in public.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c2i",
+     "tag": "fact",
+     "src": [
+      "S03"
+     ],
+     "chunks": [
+      [
+       "That evening, an American diplomat, Charles Bohlen, put a map on the table.",
+       0.9,
+       0.22
+      ],
+      [
+       "Stalin took a red pencil,",
+       0.9,
+       0.22
+      ],
+      [
+       "and marked it himself.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c2j",
+     "tag": "fact",
+     "src": [
+      "S03"
+     ],
+     "chunks": [
+      [
+       "He wanted Königsberg,",
+       0.9,
+       0.22
+      ],
+      [
+       "the German port on the Baltic.",
+       0.9,
+       0.5
+      ],
+      [
+       "If he got it, he would accept an old proposal, called the Curzon Line,",
+       0.9,
+       0.22
+      ],
+      [
+       "as his border with Poland.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c2k",
+     "tag": "fact",
+     "src": [
+      "S03"
+     ],
+     "chunks": [
+      [
+       "Lwów was on the wrong side of it.",
+       0.9,
+       0.5
+      ],
+      [
+       "The American note says it was admitted that the city was mostly Polish.",
+       0.9,
+       0.22
+      ],
+      [
+       "But the region around it was mostly Ukrainian.",
+       0.9,
+       0.4
+      ],
+      [
+       "So it would not go back.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c2l",
+     "tag": "quote",
+     "src": [
+      "S03"
+     ],
+     "chunks": [
+      [
+       "And if the Polish government refused?",
+       0.9,
+       0.5
+      ],
+      [
+       "Then Britain, Churchill said,",
+       0.9,
+       0.22
+      ],
+      [
+       "would be through with them.",
+       0.85,
+       0.38
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch3",
+   "title": "The Goose",
+   "number": "3",
+   "sentences": [
+    {
+     "id": "c3a",
+     "tag": "fact",
+     "src": [
+      "S11",
+      "S04"
+     ],
+     "chunks": [
+      [
+       "Fourteen months later, they met again at Yalta.",
+       0.9,
+       0.5
+      ],
+      [
+       "By now the Red Army had taken eastern Poland for the second time.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c3b",
+     "tag": "fact",
+     "src": [
+      "S04"
+     ],
+     "chunks": [
+      [
+       "Roosevelt asked for a gesture.",
+       0.9,
+       0.22
+      ],
+      [
+       "Could Stalin give up Lwów,",
+       0.9,
+       0.22
+      ],
+      [
+       "so that the Poles could save face?",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c3c",
+     "tag": "quote",
+     "src": [
+      "S04"
+     ],
+     "chunks": [
+      [
+       "Stalin interrupted him.",
+       0.9,
+       0.5
+      ],
+      [
+       "\"Who will save face,",
+       0.85,
+       0.22
+      ],
+      [
+       "the Poles in Poland, or the émigré Poles?\"",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c3d",
+     "tag": "fact",
+     "src": [
+      "S06"
+     ],
+     "chunks": [
+      [
+       "The line stayed where it was,",
+       0.9,
+       0.22
+      ],
+      [
+       "with corrections of five to eight kilometres in Poland's favour.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c3e",
+     "tag": "fact",
+     "src": [
+      "S05"
+     ],
+     "chunks": [
+      [
+       "The next day Molotov named the price that Germany would pay.",
+       0.9,
+       0.22
+      ],
+      [
+       "The new border would follow the Oder,",
+       0.9,
+       0.22
+      ],
+      [
+       "and then a second river, the western Neisse.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c3f",
+     "tag": "quote",
+     "src": [
+      "S05"
+     ],
+     "chunks": [
+      [
+       "Churchill hesitated.",
+       0.9,
+       0.5
+      ],
+      [
+       "It would be a pity, he said,",
+       0.9,
+       0.22
+      ],
+      [
+       "to stuff the Polish goose so full of German food,",
+       0.9,
+       0.35
+      ],
+      [
+       "that it got indigestion.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c3g",
+     "tag": "quote",
+     "src": [
+      "S05b"
+     ],
+     "chunks": [
+      [
+       "He said many people in Britain were shocked at the idea of moving millions of people by force.",
+       0.9,
+       0.6
+      ],
+      [
+       "\"Personally, I am not shocked.\"",
+       0.85,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c3h",
+     "tag": "quote",
+     "src": [
+      "S05b"
+     ],
+     "chunks": [
+      [
+       "He put the number at six million.",
+       0.9,
+       0.22
+      ],
+      [
+       "Stalin answered that it would not come to that.",
+       0.9,
+       0.5
+      ],
+      [
+       "\"When our troops come in, the Germans run away,",
+       0.86,
+       0.22
+      ],
+      [
+       "and no Germans are left.\"",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c3i",
+     "tag": "fact",
+     "src": [
+      "S06"
+     ],
+     "chunks": [
+      [
+       "The public statement promised Poland",
+       0.9,
+       0.38
+      ],
+      [
+       "\"substantial accessions of territory in the north and west.\"",
+       0.88,
+       0.5
+      ],
+      [
+       "It did not say where.",
+       0.9,
+       0.38
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch4",
+   "title": "On Paper",
+   "number": "4",
+   "sentences": [
+    {
+     "id": "c4a",
+     "tag": "fact",
+     "src": [
+      "S07",
+      "S14"
+     ],
+     "chunks": [
+      [
+       "Potsdam, July nineteen forty-five.",
+       0.9,
+       0.22
+      ],
+      [
+       "Germany has surrendered.",
+       0.9,
+       0.5
+      ],
+      [
+       "And the Soviets have already handed the land up to the rivers to a Polish administration.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c4b",
+     "tag": "quote",
+     "src": [
+      "S07"
+     ],
+     "chunks": [
+      [
+       "On paper, Stalin said,",
+       0.9,
+       0.22
+      ],
+      [
+       "this was German territory.",
+       0.9,
+       0.5
+      ],
+      [
+       "In practice, it was Polish,",
+       0.9,
+       0.35
+      ],
+      [
+       "because there was no German population left.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c4c",
+     "tag": "quote",
+     "src": [
+      "S07"
+     ],
+     "chunks": [
+      [
+       "President Truman remarked that nine million Germans are a lot.",
+       0.9,
+       0.5
+      ],
+      [
+       "Stalin said they had all fled.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c4d",
+     "tag": "quote",
+     "src": [
+      "S07"
+     ],
+     "chunks": [
+      [
+       "Churchill had different figures.",
+       0.9,
+       0.22
+      ],
+      [
+       "About two and a half million were still there.",
+       0.9,
+       0.5
+      ],
+      [
+       "Stalin offered an example.",
+       0.9,
+       0.22
+      ],
+      [
+       "Stettin had had half a million people.",
+       0.9,
+       0.22
+      ],
+      [
+       "Now it had eight thousand.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c4e",
+     "tag": "fact",
+     "src": [
+      "S14"
+     ],
+     "chunks": [
+      [
+       "Later estimates say that in the middle of that year,",
+       0.9,
+       0.22
+      ],
+      [
+       "about four and a half million Germans were still living there.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c4f",
+     "tag": "fact",
+     "src": [
+      "S22"
+     ],
+     "chunks": [
+      [
+       "And look at where Stettin is.",
+       0.9,
+       0.5
+      ],
+      [
+       "The border was supposed to be the river.",
+       0.9,
+       0.22
+      ],
+      [
+       "Most of the city stands on the western bank.",
+       0.9,
+       0.4
+      ],
+      [
+       "Poland got it anyway.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c4g",
+     "tag": "fact",
+     "src": [
+      "S08"
+     ],
+     "chunks": [
+      [
+       "The agreement put everything east of the line",
+       0.9,
+       0.38
+      ],
+      [
+       "\"under the administration of the Polish State.\"",
+       0.88,
+       0.5
+      ],
+      [
+       "The final border would wait for a peace treaty.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c4h",
+     "tag": "quote",
+     "src": [
+      "S08"
+     ],
+     "chunks": [
+      [
+       "And it said the transfer of the Germans",
+       0.9,
+       0.38
+      ],
+      [
+       "\"should be effected in an orderly and humane manner.\"",
+       0.86,
+       0.38
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch5",
+   "title": "Two Kinds of Train",
+   "number": "5",
+   "sentences": [
+    {
+     "id": "c5a",
+     "tag": "fact",
+     "src": [
+      "S14"
+     ],
+     "chunks": [
+      [
+       "To understand what came next,",
+       0.9,
+       0.22
+      ],
+      [
+       "you have to begin with what Germany had done.",
+       0.9,
+       0.5
+      ],
+      [
+       "It had driven Poles from their homes,",
+       0.9,
+       0.22
+      ],
+      [
+       "used them as slave labour,",
+       0.9,
+       0.22
+      ],
+      [
+       "and murdered them in enormous numbers.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c5b",
+     "tag": "fact",
+     "src": [
+      "S14"
+     ],
+     "chunks": [
+      [
+       "Before the words \"orderly and humane\" had been written,",
+       0.9,
+       0.22
+      ],
+      [
+       "between seven and eight hundred thousand Germans had already been forced out of the new Polish west.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c5c",
+     "tag": "fact",
+     "src": [
+      "S14"
+     ],
+     "chunks": [
+      [
+       "By nineteen fifty, the number expelled was more than three million.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c5d",
+     "tag": "disputed",
+     "src": [
+      "S14"
+     ],
+     "chunks": [
+      [
+       "How many of them died is still argued over.",
+       0.9,
+       0.22
+      ],
+      [
+       "A West German commission in the nineteen fifties said two million.",
+       0.9,
+       0.22
+      ],
+      [
+       "The German Federal Archives, in nineteen seventy-four, said about four hundred thousand.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c5e",
+     "tag": "fact",
+     "src": [
+      "S15"
+     ],
+     "chunks": [
+      [
+       "And from the other side, another set of trains.",
+       0.9,
+       0.5
+      ],
+      [
+       "In nineteen forty-five and forty-six,",
+       0.9,
+       0.22
+      ],
+      [
+       "nearly one point two million people left the lands that were now Soviet,",
+       0.9,
+       0.22
+      ],
+      [
+       "for the new Poland.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c5f",
+     "tag": "fact",
+     "src": [
+      "S15"
+     ],
+     "chunks": [
+      [
+       "Officially, they were being \"repatriated\".",
+       0.9,
+       0.5
+      ],
+      [
+       "As if they were going home.",
+       0.9,
+       0.5
+      ],
+      [
+       "They were leaving it.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c5g",
+     "tag": "fact",
+     "src": [
+      "S16"
+     ],
+     "chunks": [
+      [
+       "Nearly half a million Ukrainians were moved the opposite way,",
+       0.9,
+       0.22
+      ],
+      [
+       "out of Poland,",
+       0.9,
+       0.22
+      ],
+      [
+       "into Soviet Ukraine.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c5h",
+     "tag": "fact",
+     "src": [
+      "S17"
+     ],
+     "chunks": [
+      [
+       "In Lwów, the Polish evacuation office closed on the twenty-ninth of November, nineteen forty-six.",
+       0.9,
+       0.22
+      ],
+      [
+       "Its staff left the city the next day.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c5i",
+     "tag": "fact",
+     "src": [
+      "S09"
+     ],
+     "chunks": [
+      [
+       "The city's Jews were not on any of those trains.",
+       0.9,
+       0.22
+      ],
+      [
+       "The Germans had already murdered them.",
+       0.9,
+       0.5
+      ],
+      [
+       "By nineteen fifty-nine,",
+       0.9,
+       0.22
+      ],
+      [
+       "one person in twenty-five was Polish.",
+       0.9,
+       0.38
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch6",
+   "title": "A City With New People",
+   "number": "6",
+   "sentences": [
+    {
+     "id": "c6a",
+     "tag": "fact",
+     "src": [
+      "S18"
+     ],
+     "chunks": [
+      [
+       "At the other end of the line was Breslau,",
+       0.9,
+       0.22
+      ],
+      [
+       "the last major German city to surrender.",
+       0.9,
+       0.5
+      ],
+      [
+       "About half of it had been destroyed.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c6b",
+     "tag": "fact",
+     "src": [
+      "S18"
+     ],
+     "chunks": [
+      [
+       "In August nineteen forty-five, a census found a hundred and eighty-nine thousand Germans,",
+       0.9,
+       0.22
+      ],
+      [
+       "and sixteen thousand Poles.",
+       0.9,
+       0.5
+      ],
+      [
+       "Two peoples in one city.",
+       0.9,
+       0.4
+      ],
+      [
+       "The smaller one was staying.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c6c",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "The usual story says that Lwów moved here.",
+       0.9,
+       0.5
+      ],
+      [
+       "Part of it did.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c6d",
+     "tag": "fact",
+     "src": [
+      "S19"
+     ],
+     "chunks": [
+      [
+       "The Ossolineum, a great Polish library founded in Lwów in eighteen seventeen,",
+       0.9,
+       0.22
+      ],
+      [
+       "reopened here in nineteen forty-seven",
+       0.9,
+       0.22
+      ],
+      [
+       "with part of its collection.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c6e",
+     "tag": "fact",
+     "src": [
+      "S21"
+     ],
+     "chunks": [
+      [
+       "A painting came as well.",
+       0.9,
+       0.22
+      ],
+      [
+       "It is a hundred and fourteen metres long,",
+       0.9,
+       0.22
+      ],
+      [
+       "and it shows Poles defeating a Russian army.",
+       0.9,
+       0.5
+      ],
+      [
+       "The communist authorities found that awkward.",
+       0.9,
+       0.22
+      ],
+      [
+       "It was not shown again until nineteen eighty-five.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c6f",
+     "tag": "fact",
+     "src": [
+      "S20"
+     ],
+     "chunks": [
+      [
+       "And in nineteen fifty-six,",
+       0.9,
+       0.22
+      ],
+      [
+       "Fredro took his place on the square,",
+       0.9,
+       0.22
+      ],
+      [
+       "where a Prussian king had stood.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c6g",
+     "tag": "fact",
+     "src": [
+      "S18"
+     ],
+     "chunks": [
+      [
+       "But most of the new people did not come from Lwów at all.",
+       0.9,
+       0.22
+      ],
+      [
+       "In nineteen forty-nine, only about one in five of the city's Polish residents was a refugee.",
+       0.9,
+       0.5
+      ],
+      [
+       "The rest had come from other parts of Poland.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c6h",
+     "tag": "fact",
+     "src": [
+      "S18"
+     ],
+     "chunks": [
+      [
+       "And bricks from its ruins were sent away, to rebuild Warsaw.",
+       0.9,
+       0.38
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch7",
+   "title": "Forty-Seven Years",
+   "number": "7",
+   "sentences": [
+    {
+     "id": "c7a",
+     "tag": "fact",
+     "src": [
+      "S08",
+      "S23"
+     ],
+     "chunks": [
+      [
+       "All this time, the border was officially waiting for a peace treaty.",
+       0.9,
+       0.5
+      ],
+      [
+       "East Germany accepted it in nineteen fifty,",
+       0.9,
+       0.22
+      ],
+      [
+       "in the divided town of Zgorzelec.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c7b",
+     "tag": "fact",
+     "src": [
+      "S23"
+     ],
+     "chunks": [
+      [
+       "West Germany signed a treaty in nineteen seventy, with reservations.",
+       0.9,
+       0.22
+      ],
+      [
+       "And in November nineteen ninety,",
+       0.9,
+       0.22
+      ],
+      [
+       "a reunited Germany signed the last one.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c7c",
+     "tag": "fact",
+     "src": [
+      "S24"
+     ],
+     "chunks": [
+      [
+       "Königsberg is called Kaliningrad now.",
+       0.9,
+       0.22
+      ],
+      [
+       "It is still Russian.",
+       0.9,
+       0.5
+      ],
+      [
+       "Stalin's pencil mark became a piece of Russia with no land connection to the rest of it.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c7d",
+     "tag": "scene",
+     "src": [],
+     "chunks": [
+      [
+       "And at Słubice, you can walk across the Oder on a bridge.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c7e",
+     "tag": "fact",
+     "src": [
+      "S25"
+     ],
+     "chunks": [
+      [
+       "The move left a mark that can still be measured.",
+       0.9,
+       0.22
+      ],
+      [
+       "Economists compared Polish families.",
+       0.9,
+       0.5
+      ],
+      [
+       "Those descended from people forced out of the east",
+       0.9,
+       0.22
+      ],
+      [
+       "have, on average, one more year of schooling than other Poles.",
+       0.9,
+       0.22
+      ],
+      [
+       "Before the war, there was no such gap.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c7f",
+     "tag": "fact",
+     "src": [
+      "S25"
+     ],
+     "chunks": [
+      [
+       "Their survey points to a reason.",
+       0.9,
+       0.22
+      ],
+      [
+       "People who had lost everything they owned",
+       0.9,
+       0.22
+      ],
+      [
+       "put their money into something that nobody could take away.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c7g",
+     "tag": "disputed",
+     "src": [
+      "S26"
+     ],
+     "chunks": [
+      [
+       "Some election maps of Poland still show the old borders too.",
+       0.9,
+       0.22
+      ],
+      [
+       "Researchers do not agree about why.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c7h",
+     "tag": "analysis",
+     "src": [
+      "S01",
+      "S03",
+      "S23"
+     ],
+     "chunks": [
+      [
+       "Churchill moved three matches in a few seconds.",
+       0.9,
+       0.5
+      ],
+      [
+       "Stalin made his marks in one evening.",
+       0.9,
+       0.5
+      ],
+      [
+       "The last signature came forty-seven years later.",
+       0.9,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c7i",
+     "tag": "scene",
+     "src": [
+      "S20"
+     ],
+     "chunks": [
+      [
+       "And on a square in Wrocław,",
+       0.9,
+       0.22
+      ],
+      [
+       "a playwright from Lwów is still holding his quill.",
+       0.9,
+       0.8
+      ],
+      [
+       "He did not leave his country.",
+       0.9,
+       0.5
+      ],
+      [
+       "His country moved,",
+       0.84,
+       0.4
+      ],
+      [
+       "and he went after it.",
+       0.9,
+       0.38
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
