@@ -34,7 +34,7 @@ band, ink, acc = tuple(T["band"]), tuple(T["ink"]), tuple(T["accent"])
 c = Image.new("RGB", (W, H), band); d = ImageDraw.Draw(c)
 im = pic(T["img"]) or pic("cash") or Image.new("RGB", (W, H), band)
 st = T["style"]
-if st in ("hud", "scope", "marquee"):
+if st in ("hud", "scope", "marquee", "crowd"):
     # picture on the right two thirds, fading into the band colour on the left where the words sit
     c.paste(cover(im, 820, H, T["fy"]), (460, 0))
     m = Image.new("L", (W, H), 0); md = ImageDraw.Draw(m)

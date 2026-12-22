@@ -1,0 +1,187 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "lead_in": 0.12,
+ "lexicon": {
+  "Doja": "dˈoʊdʒə",
+  "Kittenz": "kˈɪtnz"
+ },
+ "music_slots": [
+  "MUSIC_DOC_PASSING",
+  "MUSIC_DOC_HEART",
+  "MUSIC_HISTORY_DOC"
+ ],
+ "sentences": [
+  {
+   "scene": "hook",
+   "chunks": [
+    [
+     "Doja Cat told fans who call themselves Kittenz",
+     1.06,
+     0.08
+    ],
+    [
+     "to get off their phones,",
+     1.0,
+     0.12
+    ],
+    [
+     "and get a job.",
+     0.94,
+     0.42
+    ]
+   ],
+   "sources": [
+    "S01",
+    "S02"
+   ]
+  },
+  {
+   "scene": "deleted",
+   "chunks": [
+    [
+     "That was July twenty twenty-three.",
+     1.04,
+     0.2
+    ],
+    [
+     "The posts are deleted now, but Billboard printed them.",
+     1.06,
+     0.38
+    ]
+   ],
+   "sources": [
+    "S01"
+   ]
+  },
+  {
+   "scene": "poll",
+   "chunks": [
+    [
+     "And the name was one they had picked,",
+     1.03,
+     0.1
+    ],
+    [
+     "in her own poll.",
+     0.97,
+     0.42
+    ]
+   ],
+   "sources": [
+    "S04",
+    "S01"
+   ]
+  },
+  {
+   "scene": "left",
+   "chunks": [
+    [
+     "Within days, two hundred and thirty-seven thousand people unfollowed her,",
+     1.07,
+     0.15
+    ],
+    [
+     "out of almost twenty-six million.",
+     1.0,
+     0.42
+    ]
+   ],
+   "sources": [
+    "S01"
+   ]
+  },
+  {
+   "scene": "one",
+   "chunks": [
+    [
+     "Seven weeks later,",
+     1.0,
+     0.12
+    ],
+    [
+     "she had the number one song in America.",
+     1.03,
+     0.5
+    ]
+   ],
+   "sources": [
+    "S08"
+   ]
+  },
+  {
+   "scene": "december",
+   "chunks": [
+    [
+     "But this December, after sixty-three shows,",
+     1.03,
+     0.12
+    ],
+    [
+     "she wrote about her fans again.",
+     1.0,
+     0.35
+    ]
+   ],
+   "sources": [
+    "S15",
+    "S16"
+   ]
+  },
+  {
+   "scene": "quote",
+   "chunks": [
+    [
+     "This has been a hard year, she wrote,",
+     0.97,
+     0.15
+    ],
+    [
+     "but I couldn't have made it through without my fans.",
+     0.96,
+     0.5
+    ]
+   ],
+   "sources": [
+    "S16"
+   ]
+  },
+  {
+   "scene": "end",
+   "chunks": [
+    [
+     "We looked for an apology for the first message.",
+     1.03,
+     0.25
+    ],
+    [
+     "We didn't find one.",
+     0.97,
+     0.6
+    ]
+   ],
+   "sources": [
+    "S01",
+    "S16"
+   ]
+  }
+ ],
+ "composition": "Doja",
+ "asr_aliases": [
+  "237",
+  "000",
+  "26",
+  "63",
+  "2023",
+  "23",
+  "7",
+  "1",
+  "kittens",
+  "kitten",
+  "doja",
+  "dojo",
+  "dojacat",
+  "no"
+ ],
+ "word_count": 112
+}
