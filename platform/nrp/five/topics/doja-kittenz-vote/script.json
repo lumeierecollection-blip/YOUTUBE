@@ -270,5 +270,79 @@
   "percent",
   "cubs"
  ],
- "word_count": 145
+ "word_count": 145,
+ "sfx": [
+  {
+   "slot": "SFX_PAPER",
+   "cue": "Three big",
+   "dt": 0.72,
+   "ss": 3.95,
+   "t": 0.7,
+   "gain": 2,
+   "what": "first page lands"
+  },
+  {
+   "slot": "SFX_PAPER",
+   "cue": "fan pages",
+   "dt": 0.47,
+   "ss": 5.8,
+   "t": 0.7,
+   "gain": 2,
+   "what": "second page lands"
+  },
+  {
+   "slot": "SFX_PAPER",
+   "cue": "off",
+   "dt": 0.12,
+   "ss": 3.95,
+   "t": 0.7,
+   "gain": 3,
+   "what": "third page lands"
+  },
+  {
+   "slot": "SFX_PAPER",
+   "cue": "Her fans she wrote",
+   "dt": -0.12,
+   "ss": 7.3,
+   "t": 0.6,
+   "gain": 1,
+   "what": "quote board turns over"
+  },
+  {
+   "slot": "SFX_PENCIL",
+   "cue": "don't name",
+   "dt": 0,
+   "ss": 4.0,
+   "t": 0.55,
+   "gain": 13,
+   "what": "KITTENZ is struck through"
+  },
+  {
+   "slot": "SFX_PENCIL",
+   "cue": "her full legal",
+   "dt": 0.2,
+   "ss": 4.0,
+   "t": 0.75,
+   "gain": 11,
+   "what": "ring round the name"
+  },
+  {
+   "slot": "SFX_PAPER",
+   "cue": "mocked",
+   "dt": -0.3,
+   "ss": 5.8,
+   "t": 0.65,
+   "gain": 1,
+   "what": "sign turns to the front"
+  },
+  {
+   "slot": "SFX_PAPER",
+   "cue": "her own poll",
+   "dt": -0.15,
+   "ss": 3.95,
+   "t": 0.65,
+   "gain": 1,
+   "what": "sign turns to the back"
+  }
+ ]
 }

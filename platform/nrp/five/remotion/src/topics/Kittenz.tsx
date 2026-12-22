@@ -23,7 +23,7 @@ function beats(w: Word[], end: number) {
   return {
     big: cue(w, 'Three big'), pages: cue(w, 'fan pages'), off: cue(w, 'off'),
     days: cue(w, 'Days earlier'), kittenz: cue(w, 'Kittenz'), job: cue(w, 'get a job'), herfans: cue(w, 'Her fans she wrote'), dont: cue(w, "don't name"),
-    fair: cue(w, 'one fair point'), legal: cue(w, 'her full legal'), creepy: cue(w, 'creepy'), then: cue(w, 'Then somebody'), asked: cue(w, 'asked'),
+    fair: cue(w, 'one fair point'), one: cue(w, 'One account'), legal: cue(w, 'her full legal'), creepy: cue(w, 'creepy'), then: cue(w, 'Then somebody'), asked: cue(w, 'asked'), loved: cue(w, 'loved her fans'),
     idont: cue(w, "I don't though"), because: cue(w, 'because I'), even: cue(w, 'even know'), who: cue(w, 'So who named'), go: cue(w, 'Go back three'),
     doja: cue(w, 'Doja Cat says'), right: cue(w, 'feel right'), vote: cue(w, 'to a vote'), cubs: cue(w, 'Cubs'), kittens: cue(w, 'or Kittens'), pct: cue(w, 'Seventy-four percent'),
     mocked: cue(w, 'mocked'), poll: cue(w, 'her own poll'), about: cue(w, 'About two hundred'), left: cue(w, 'unfollowed'), twentyfive: cue(w, 'Twenty-five point'),
@@ -31,18 +31,12 @@ function beats(w: Word[], end: number) {
   };
 }
 
-/** How visible the words of a place are: they arrive with the camera and leave as it leaves, so no words fly past pictures. */
-function during(S: Shot[], t: number, names: string[]) {
-  let best = 0;
-  S.forEach((s, i) => {
-    if (!names.includes(s.name)) return;
-    const next = S[i + 1];
-    const a = i === 0 || names.includes(S[i - 1].name) ? (t >= s.at - s.travel ? 1 : 0) : ramp(t, s.at - 0.35 * s.travel, s.at + 0.05, Easing.linear);
-    const z = !next ? 1 : names.includes(next.name) ? (t < next.at ? 1 : 0) : 1 - ramp(t, next.at - next.travel, next.at - 0.75 * next.travel, Easing.linear);
-    best = Math.max(best, Math.min(a, z));
-  });
-  return best;
+/** Is this side of a board turned to the camera? Words and photographs count (and are checked) only while they are. */
+function faces(c: Cam, p: Place, b: Box, ry = 0, least = 0) {
+  const r = Math.PI / 180, n = (p.turn + ry) * r, m = local(p, b.x, 0, b.z), k = c.d * Math.cos(c.pitch * r);
+  return (c.x + k * Math.sin(c.yaw * r) - m.x) * Math.sin(n) + (c.z + k * Math.cos(c.yaw * r) - m.z) * Math.cos(n) > least * c.d;
 }
+const first = (S: Shot[], n: string) => S.find((s) => s.name === n)!;
 
 // ---- things that stand on the stage ---------------------------------------------------------------------------------
 const three: React.CSSProperties = {position: 'absolute', left: 0, top: 0, transformStyle: 'preserve-3d'};
@@ -105,7 +99,8 @@ const Sign: React.FC<{t: number; b: B; front: number; ballot: number; counts: [n
   const col = (label: string, n: number, on: number, c: string) => (
     <div style={{flex: 1, textAlign: 'center', borderLeft: label[0] === 'K' ? `3px solid rgba(14,15,18,.25)` : undefined}}>
       <div style={{...L, fontSize: 46, color: c, opacity: on, transform: `translateY(${(1 - on) * 14}px)`}}>{label}</div>
-      <div style={{...Q, fontSize: 112, lineHeight: 1, color: c, opacity: t >= b.pct ? 1 : 0}}>{Math.round(n)}%</div>
+      {t >= b.pct ? <div style={{...Q, fontSize: 112, lineHeight: 1, color: c}}>{Math.round(n)}%</div>
+        : <div style={{width: 84, height: 84, margin: '14px auto', border: '6px solid rgba(14,15,18,.55)', boxSizing: 'border-box'}} />}
     </div>
   );
   return (
@@ -133,31 +128,31 @@ const QuoteTurn: React.FC<{t: number; b: B; on: number}> = ({t, b, on}) => {
   const q = BOX.quote, r = ramp(t, b.herfans - 0.12, b.herfans + 0.4, io) * 180;
   const line = (top: React.ReactNode) => (
     <div style={{padding: '16px 30px'}}>
-      <div style={{...Q, fontSize: 53}}>{top}</div>
+      <div style={{...Q, fontSize: 53, textWrap: 'balance'}}>{top}</div>
       <div style={{...L, fontSize: 25, marginTop: 7}}>Deleted post · printed by the Los Angeles Times, July 2023</div>
     </div>
   );
   return (
     <>
       <Face b={q} pre={`rotateX(${r}deg)`} style={print}><Words id="job" on={r < 90 ? on : 0}>{line(<>“…you need to get off your phone and <Hi k={ramp(t, b.job, b.job + 0.45, Easing.linear)}>get a job</Hi>…”</>)}</Words></Face>
-      <Face b={q} pre={`rotateX(${r - 180}deg)`} style={print}><Words id="names" on={r > 90 ? on : 0}>{line(<>“My fans <Hi k={ramp(t, b.dont, b.dont + 0.7, Easing.linear)}>don’t name themselves</Hi> s—.”</>)}</Words></Face>
+      <Face b={q} pre={`rotateX(${r - 180}deg)`} style={print}><Words id="names" on={r > 90 ? on : 0}>{line(<>“My fans <Hi k={ramp(t, b.dont, b.dont + 0.7, Easing.linear)}>don’t name themselves</Hi> <span style={{whiteSpace: 'nowrap'}}>s—.”</span></>)}</Words></Face>
     </>
   );
 };
 
 const Account: React.FC<{t: number; b: B; on: number}> = ({t, b, on}) => {
-  const ring = ramp(t, b.legal + 0.55, b.legal + 1.25, Easing.inOut(Easing.quad)), q = ramp(t, b.creepy - 0.15, b.creepy + 0.2);
-  const name = 'Amala Ratna Zandile Dlamini', n = Math.round(ramp(t, b.legal - 0.35, b.legal + 0.55, Easing.linear) * name.length);
+  const ring = ramp(t, b.legal + 0.2, b.legal + 0.95, Easing.inOut(Easing.quad)), q = ramp(t, b.creepy - 0.15, b.creepy + 0.2);
+  const name = 'Amala Ratna Zandile Dlamini', n = Math.round(ramp(t, b.one, b.legal + 0.1, Easing.linear) * name.length);
   return (
     <Face b={BOX.account} style={print}>
-      <Words id="account" on={on} style={{padding: '18px 34px'}}>
+      <Words id="account" on={on} style={{padding: '14px 34px'}}>
         <div style={{...L, fontSize: 29}}>One fan account’s screen name</div>
-        <div style={{...Q, fontSize: 54, marginTop: 12, height: 72, whiteSpace: 'pre'}}>{name.slice(0, n)}</div>
-        <div style={{...Q, fontSize: 54, marginTop: 18, opacity: q, transform: `translateX(${(1 - q) * -26}px)`}}>“<Hi k={ramp(t, b.creepy, b.creepy + 0.4, Easing.linear)}>creepy</Hi> as f—.”</div>
-        <div style={{...L, fontSize: 25, marginTop: 4, opacity: q}}>Doja Cat · printed by the Los Angeles Times, July 2023</div>
+        <div style={{...Q, fontSize: 54, marginTop: 24, height: 72, whiteSpace: 'pre'}}>{name.slice(0, n)}</div>
+        <div style={{...Q, fontSize: 54, marginTop: 20, opacity: q, transform: `translateX(${(1 - q) * -26}px)`}}>“<Hi k={ramp(t, b.creepy, b.creepy + 0.4, Easing.linear)}>creepy</Hi> as f—.”</div>
+        <div style={{...L, fontSize: 25, marginTop: 2}}>Doja Cat · printed by the Los Angeles Times, July 2023</div>
       </Words>
-      <svg width={900} height={290} style={{position: 'absolute', inset: 0}}>
-        <path d="M70 62 C 250 38, 760 38, 850 82 C 900 128, 690 148, 430 146 C 180 144, 6 132, 18 94 C 26 66, 150 52, 330 50" fill="none" stroke={RED} strokeWidth={8} strokeLinecap="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - ring} opacity={ring > 0 ? 1 : 0} />
+      <svg width={900} height={300} style={{position: 'absolute', inset: 0}}>
+        <path d="M70 76 C 250 58, 760 58, 850 98 C 900 140, 690 162, 430 160 C 180 158, 6 146, 18 110 C 26 84, 150 68, 330 66" fill="none" stroke={RED} strokeWidth={8} strokeLinecap="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - ring} opacity={ring > 0 ? 1 : 0} />
       </svg>
     </Face>
   );
@@ -183,7 +178,7 @@ function walk(t: number, t0: number, t1: number, a: [number, number], b: [number
 
 function figures(t: number, b: B, S: Shot[]): Fig[] {
   const out: Fig[] = [];
-  const home = S[S.length - 1], g = PLACES.gap;
+  const home = first(S, 'home'), g = PLACES.gap;
   // the fan who asks, and the crowd her answer is given to
   if (t > b.then - 0.3 && t < b.doja) {
     const a = local(g, 640, 0, 980), z = local(g, 400, 0, 235), w = walk(t, b.asked - 0.5, b.asked + 0.9, [a.x, a.z], [z.x, z.z], 0);
@@ -216,7 +211,7 @@ function figures(t: number, b: B, S: Shot[]): Fig[] {
       c = INK;
       if (lone) {
         const o = walk(t, b.left - 0.35, b.left + 2.6, [pos.x, pos.z], [-430, -1010], 3);
-        const far = walk(t, b.left + 2.6, home.at, [o.x, o.z], [-820, -1330], 3);
+        const far = walk(t, b.left + 2.6, home.at, [o.x, o.z], [-620, -1250], 3);
         pos = far.k > 0 ? far : o; c = RED;
         if (t > home.at) s = 0;
       } else if (t > home.at - home.travel - 0.1) {
@@ -242,7 +237,7 @@ function seg(c: Cam, a: Pt, b: Pt) {
   return {A, Z};
 }
 function thread(b: B, S: Shot[]): {pts: Pt[]; t0: number; t1: number}[] {
-  const {pages, sign, name, gap} = PLACES, at = (n: string) => S.find((s) => s.name === n)!;
+  const {pages, sign, name, gap} = PLACES, at = (n: string) => first(S, n);
   const q = (p: Place, x: number, z: number): Pt => { const v = local(p, x, 0, z); return [v.x, v.z]; };
   const go = (n: string) => ({t0: at(n).at - at(n).travel - 0.25, t1: at(n).at});
   return [
@@ -250,7 +245,7 @@ function thread(b: B, S: Shot[]): {pts: Pt[]; t0: number; t1: number}[] {
     {pts: [q(pages, 640, 170), q(sign, -620, 170), q(sign, 620, 170)], ...go('sign')},
     {pts: [q(sign, 620, 170), q(name, -620, 190), q(name, 580, 190)], ...go('name')},
     // from her to the crowd: the thread stops short of them
-    {pts: [q(name, 580, 190), q(gap, -600, 60), q(gap, -600, 1180)], ...go('gap'), t1: b.because + 1.2},
+    {pts: [q(name, 580, 190), q(gap, -980, 60), q(gap, -980, 1180)], ...go('gap'), t1: b.because + 1.2},
     {pts: [q(gap, -350, 1700), q(sign, 640, -260), q(sign, -640, -260)], ...go('back')},
     {pts: [q(sign, -640, -260), q(pages, 700, -260), q(pages, 640, 170)], ...go('home')},
   ];
@@ -310,14 +305,14 @@ function chunks(words: Word[]): Chunk[] {
   words.forEach((w, i) => {
     cur.push(w);
     const next = words[i + 1];
-    if (/[.,!?]$/.test(w.text) || cur.length >= 3 || !next || next.start - w.end > 0.35) { out.push({ws: cur, start: cur[0].start, end: w.end + 0.18}); cur = []; }
+    if (/[.,!?:]$/.test(w.text) || cur.length >= 3 || !next || next.start - w.end > 0.35) { out.push({ws: cur, start: cur[0].start, end: w.end + 0.18}); cur = []; }
   });
   out.forEach((c, i) => { const n = out[i + 1]; if (n && (c.end > n.start || n.start - c.end < 0.3)) c.end = n.start; });
   return out;
 }
 const YEARS = [2020, 2021, 2022, 2023, 2024, 2025, 2026];
 const Band: React.FC<{t: number; b: B; ch: Chunk[]; S: Shot[]; credit: string; source: string}> = ({t, b, ch, S, credit, source}) => {
-  const home = S[S.length - 1];
+  const home = first(S, 'home');
   const year = mix(mix(mix(2023, 2020, ramp(t, b.go, b.doja, io)), 2023, ramp(t, b.about - 0.5, b.about + 0.25, io)), 2026, ramp(t, home.at - home.travel, home.at, io));
   const x = (y: number) => 540 + (y - 2023) * 136;
   const cur = ch.find((c) => t >= c.start - 0.02 && t < c.end);
@@ -368,12 +363,13 @@ export const Kittenz: React.FC<Props & {check?: boolean}> = (p) => {
   const c = camAt(t, S, p.duration);
   let si = 0;
   S.forEach((s, i) => { if (t >= s.at - s.travel * 0.4) si = i; });
-  const shot = S[si].name, A = (...n: string[]) => during(S, t, n), figs = figures(t, b, S);
+  const shot = S[si].name, home = first(S, 'home'), figs = figures(t, b, S), {pages, sign, name, gap} = PLACES;
+  const leave = 1 - ramp(t, home.at - home.travel, home.at - 0.75 * home.travel, Easing.linear); // the last long flight passes behind everything
   const later = t > b.because; // the first place changes while the camera is far away from it
   const spin = 180 * (ramp(t, b.mocked - 0.3, b.mocked + 0.25, io) + ramp(t, b.poll - 0.15, b.poll + 0.4, io));
-  const front = Math.max(A('sign', 'strike'), A('vote') * (spin > 90 && spin < 270 ? 1 : 0));
+  const seen = (p: Place, x: Box, ry = 0) => faces(c, p, x, ry), on = (p: Place, x: Box, ry = 0) => (faces(c, p, x, ry, 0.24) ? 1 : 0); // no words on a board seen edge-on
   const run = ramp(t, b.pct, b.pct + 1.5, Easing.inOut(Easing.sin));
-  const photoSeen = (names: string[]) => S.some((s, i) => names.includes(s.name) && t >= s.at - s.travel && t < (S[i + 1]?.at ?? 1e9));
+  const near = (...n: string[]) => S.some((q, i) => n.includes(q.name) && t >= q.at - q.travel && t < (S[i + 1]?.at ?? 1e9));
   const horizon = WIN.h / 2 - P * Math.tan((c.pitch * Math.PI) / 180), hz = clamp(horizon / WIN.h) * 100;
   const credits: Record<string, string> = {pages: 'phones', sign: 'dark', strike: 'dark', name: 'austin', gap: 'warm', retreat: 'warm', back: 'ears', vote: 'ears', price: 'ears', home: 'now'};
   const sources: Record<string, string> = {
@@ -389,15 +385,15 @@ export const Kittenz: React.FC<Props & {check?: boolean}> = (p) => {
         <FloorLayer c={c} t={t} b={b} S={S} figs={figs} />
         <div style={{position: 'absolute', inset: 0, perspective: P, perspectiveOrigin: '50% 50%'}}>
           <div style={{position: 'absolute', left: WIN.w / 2, top: WIN.h / 2, transformStyle: 'preserve-3d', transform: `translateZ(${P - c.d}px) rotateX(${-c.pitch}deg) rotateY(${-c.yaw}deg) translate3d(${-c.x}px,${-c.y}px,${-c.z}px)`}}>
-            {photoSeen(['pages', 'sign', 'home', 'strike']) ? (
-              <At p={PLACES.pages}>
+            {near('pages', 'sign', 'strike', 'home') ? (
+              <At p={pages}>
                 {later ? (
                   <>
                     <Posts b={BOX.now} />
-                    <Photo p={p} k="now" b={BOX.now} rot={-0.7} seen={photoSeen(['home'])} />
+                    <Photo p={p} k="now" b={BOX.now} rot={-0.7} seen={seen(pages, BOX.now)} />
                     <Face b={BOX.headline} style={print}>
                       <div style={{padding: '24px 30px'}}>
-                        <Words id="headline" on={A('home')}>
+                        <Words id="headline" on={ramp(t, home.at - 0.45, home.at - 0.15, Easing.linear)}>
                           <Img src={src(p, 'phard')} style={{display: 'block', width: hl.w! * hs, height: hl.h! * hs}} />
                           <div style={{...Q, fontSize: 46, marginTop: 16, opacity: ramp(t, b.couldnt - 0.1, b.couldnt + 0.25), whiteSpace: 'nowrap'}}>“…made it through without <Hi k={ramp(t, b.fans, b.fans + 0.5, Easing.linear)}>my fans</Hi>.”</div>
                         </Words>
@@ -405,39 +401,39 @@ export const Kittenz: React.FC<Props & {check?: boolean}> = (p) => {
                     </Face>
                   </>
                 ) : (
-                  <><Posts b={BOX.fansPhoto} /><Photo p={p} k="phones" b={BOX.fansPhoto} rot={0.6} seen={photoSeen(['pages'])} /></>
+                  <><Posts b={BOX.fansPhoto} /><Photo p={p} k="phones" b={BOX.fansPhoto} rot={0.6} seen={seen(pages, BOX.fansPhoto)} /></>
                 )}
-                {['@DojaNews', '@thekittensroom', '@DojaHQs'].map((h, i) => <FanPage key={h} i={i} handle={h} t={t} on={A('pages', 'home')} fall={[b.big + 0.35, b.pages + 0.1, b.off - 0.25][i]} />)}
+                {['@DojaNews', '@thekittensroom', '@DojaHQs'].map((h, i) => <FanPage key={h} i={i} handle={h} t={t} on={1} fall={[b.big + 0.35, b.pages + 0.1, b.off - 0.25][i]} />)}
               </At>
             ) : null}
-            <At p={PLACES.sign}>
+            <At p={sign}>
               <Posts b={BOX.herPhoto} />
-              <Photo p={p} k="dark" b={{...BOX.herPhoto, z: 3}} rot={-0.8} seen={photoSeen(['sign', 'strike'])} />
-              <Photo p={p} k="ears" b={{...BOX.herPhoto, z: -3}} ry={180} rot={0.9} seen={photoSeen(['back', 'vote', 'price'])} />
-              <Sign t={t} b={b} front={front} ballot={A('back', 'vote', 'price') * (spin > 90 && spin < 270 ? 0 : 1)} counts={[26 * run, 74 * run]} spin={spin} />
-              {photoSeen(['sign', 'strike', 'pages', 'name']) ? <QuoteTurn t={t} b={b} on={A('sign', 'strike')} /> : null}
+              <Photo p={p} k="dark" b={{...BOX.herPhoto, z: 3}} rot={-0.8} seen={seen(sign, BOX.herPhoto)} />
+              <Photo p={p} k="ears" b={{...BOX.herPhoto, z: -3}} ry={180} rot={0.9} seen={seen(sign, BOX.herPhoto, 180)} />
+              <Sign t={t} b={b} front={on(sign, BOX.signBoard, spin) * leave} ballot={t > b.doja - 0.5 ? on(sign, BOX.signBoard, spin + 180) * leave : 0} counts={[26 * run, 74 * run]} spin={spin} />
+              {near('pages', 'sign', 'strike', 'name') ? <QuoteTurn t={t} b={b} on={on(sign, BOX.quote)} /> : null}
               {t > b.who ? (
                 <Face b={{...BOX.quote, z: -90}} ry={180} style={print}>
-                  <Words id="reason" on={A('back', 'vote')} style={{padding: '14px 30px'}}>
+                  <Words id="reason" on={on(sign, BOX.quote, 180) * leave} style={{padding: '14px 30px'}}>
                     <div style={{...Q, fontSize: 51}}>“Because I <Hi k={ramp(t, b.right - 0.5, b.right + 0.4, Easing.linear)}>don’t feel morally right</Hi> pet-naming you guys.”</div>
                     <div style={{...L, fontSize: 26, marginTop: 7}}>Doja Cat, 2020 · printed by the Los Angeles Times</div>
                   </Words>
                 </Face>
               ) : null}
-              <Floor id="stayed" behind x={300} z={-1130} size={112} on={A('price') * ramp(t, b.twentyfive - 0.1, b.twentyfive + 0.4)}>25.7 million stayed</Floor>
-              <Floor id="left" behind x={-400} z={-800} size={92} color={RED} on={A('price') * ramp(t, b.left - 0.2, b.left + 0.3)}>237,758 left</Floor>
+              <Floor id="stayed" behind x={170} z={-1180} size={84} on={leave * ramp(t, b.twentyfive - 0.1, b.twentyfive + 0.4)}>25.7 million stayed</Floor>
+              <Floor id="left" behind x={-330} z={-640} size={92} color={RED} on={leave * ramp(t, b.left - 0.2, b.left + 0.3)}>237,758 left</Floor>
             </At>
-            <At p={PLACES.name}>
+            <At p={name}>
               <Posts b={BOX.austin} />
-              <Photo p={p} k="austin" b={BOX.austin} rot={0.7} seen={photoSeen(['name'])} />
-              <Account t={t} b={b} on={A('name')} />
+              <Photo p={p} k="austin" b={BOX.austin} rot={0.7} seen={seen(name, BOX.austin)} />
+              <Account t={t} b={b} on={on(name, BOX.account)} />
             </At>
-            <At p={PLACES.gap}>
+            <At p={gap}>
               <Posts b={BOX.backPhoto} />
-              <Photo p={p} k="warm" b={BOX.backPhoto} rot={-0.5} seen={photoSeen(['gap', 'retreat'])} />
-              <Floor id="said1" x={-60} z={215} size={118} on={A('gap', 'retreat') * ramp(t, b.idont - 0.1, b.idont + 0.25)}>“I don’t though</Floor>
-              <Floor id="said2" x={0} z={610} size={165} on={A('gap', 'retreat') * ramp(t, b.because, b.because + 0.4)}>because I don’t</Floor>
-              <Floor id="said3" x={0} z={1050} size={186} on={A('gap', 'retreat') * ramp(t, b.even - 0.1, b.even + 0.35)}>even know y’all.”</Floor>
+              <Photo p={p} k="warm" b={BOX.backPhoto} rot={-0.5} seen={seen(gap, BOX.backPhoto)} />
+              <Floor id="said1" x={-60} z={215} size={118} on={ramp(t, b.idont - 0.1, b.idont + 0.25)}>“I don’t though</Floor>
+              <Floor id="said2" x={0} z={610} size={165} on={ramp(t, b.because, b.because + 0.4)}>because I don’t</Floor>
+              <Floor id="said3" x={0} z={1050} size={186} on={ramp(t, b.even - 0.1, b.even + 0.35)}>even know y’all.”</Floor>
             </At>
           </div>
         </div>

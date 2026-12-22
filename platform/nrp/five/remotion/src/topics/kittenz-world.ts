@@ -65,48 +65,66 @@ export const local = (p: Place, x: number, y: number, z: number) => {
 
 /** Times (s) the picture is keyed to; filled from the narration's word times. */
 export type Beats = {
-  days: number; kittenz: number; job: number; herfans: number; fair: number; creepy: number; then: number; idont: number;
-  because: number; who: number; go: number; doja: number; vote: number; pct: number; mocked: number; poll: number;
-  about: number; twentyfive: number; december: number; hard: number; fans: number; end: number;
+  off: number; days: number; kittenz: number; job: number; herfans: number; dont: number; fair: number; legal: number; creepy: number;
+  then: number; loved: number; idont: number; because: number; who: number; go: number; doja: number; right: number; vote: number;
+  pct: number; mocked: number; poll: number; about: number; left: number; twentyfive: number; december: number; couldnt: number;
+  fans: number; end: number;
 };
 
 const at = (p: Place, y: number, d: number, yaw: number, pitch: number, dx = 0, dz = 0): Cam => ({...local(p, dx, y, dz), d, yaw, pitch});
 
+/** Every arrival is on a spoken word. Several shots may share a name: the name is the place (and picks its credit and source). */
 export function shots(b: Beats): Shot[] {
   const {pages, sign, name, gap} = PLACES;
   return [
-    // 1. Close on the first page as it goes down; backs out until the photograph behind the pages is whole.
-    {name: 'pages', at: 0, travel: 0, a: at(pages, -330, 1120, 14, 6, -120), b: {...at(pages, -545, 1560, 2, 9)}},
-    // 2. The sign, on the word.
-    {name: 'sign', at: b.kittenz, travel: 0.62, a: at(sign, -572, 1540, 9, 7), b: {yaw: 0, d: 1490}},
-    // 3. Closer for the sentence that denies the name.
-    {name: 'strike', at: b.herfans + 0.1, travel: 0.5, a: at(sign, -540, 1490, -9, 9), b: {yaw: -17, d: 1455}},
-    // 4. Her fair point.
-    {name: 'name', at: b.fair + 0.25, travel: 0.6, a: at(name, -580, 1560, -22, 5), b: {yaw: -40, d: 1530}},
-    // 5. Her back to the crowd, then the long retreat over her own words.
-    {name: 'gap', at: b.then + 0.3, travel: 0.62, a: at(gap, -480, 1560, -80, 16), b: {yaw: -87, d: 1500}},
-    {name: 'retreat', at: b.because + 0.75, travel: 1.35, a: at(gap, -330, 2750, -90, 29, 0, 470), b: {d: 2920, yaw: -93}},
-    // 6. Round to the back of the sign.
-    {name: 'back', at: b.doja, travel: 1.05, a: at(sign, -575, 1640, -172, 9), b: {yaw: -180, d: 1580}},
-    // 7. Up, to look down on the vote.
-    {name: 'vote', at: b.vote + 0.1, travel: 0.6, a: at(sign, -400, 2200, -183, 22, 0, -180), b: {yaw: -188, d: 2130}},
-    // 8. The price: back until both amounts are in view.
-    {name: 'price', at: b.about + 0.5, travel: 0.75, a: at(sign, -330, 2650, -184, 33, 0, -560), b: {yaw: -178, d: 2780}},
-    // 9. The first place again, from the front: the camera has gone once round the story.
-    {name: 'home', at: b.december + 0.55, travel: 1.25, a: at(pages, -560, 1980, -349, 15), b: {yaw: -360, d: 1800}},
+    // 1. All three pages and the whole photograph behind them; down to the last page as it goes; back to see all three lying.
+    {name: 'pages', at: 0, travel: 0, a: at(pages, -470, 1700, 17, 7), b: at(pages, -470, 1590, 6, 8)},
+    {name: 'pages', at: b.off, travel: 0.5, a: at(pages, -400, 1390, -12, 13, 60), b: {yaw: -16}},
+    {name: 'pages', at: b.days + 0.2, travel: 0.6, a: at(pages, -470, 1690, 3, 17), b: {yaw: 8, d: 1650}},
+    // 2. The sign, on the word. Round its edge for the denial, and closer while it is struck through.
+    {name: 'sign', at: b.kittenz, travel: 0.62, a: at(sign, -600, 1700, 14, 6), b: {yaw: 9, d: 1640}},
+    {name: 'strike', at: b.herfans + 0.1, travel: 0.5, a: at(sign, -600, 1690, -15, 12), b: {yaw: -12}},
+    {name: 'strike', at: b.dont + 0.25, travel: 0.45, a: at(sign, -585, 1520, -2, 5), b: {yaw: 5, d: 1490}},
+    // 3. Her fair point: down to the typed name, out again for her word.
+    {name: 'name', at: b.fair + 0.25, travel: 0.6, a: at(name, -590, 1660, -20, 5), b: {yaw: -25}},
+    {name: 'name', at: b.legal, travel: 0.5, a: at(name, -560, 1400, -39, 9), b: {yaw: -43, d: 1370}},
+    {name: 'name', at: b.creepy, travel: 0.5, a: at(name, -590, 1610, -24, 5), b: {yaw: -21, d: 1640}},
+    // 4. Somebody asks: round behind the asker. Then her answer, the long retreat over it, and down behind the crowd that got it.
+    {name: 'gap', at: b.then + 0.3, travel: 0.62, a: at(gap, -480, 1640, -76, 16), b: {yaw: -80}},
+    {name: 'gap', at: b.loved, travel: 0.55, a: at(gap, -510, 1600, -104, 9, 40), b: {yaw: -106, d: 1580}},
+    {name: 'gap', at: b.idont + 0.1, travel: 0.5, a: at(gap, -430, 1640, -89, 21), b: {yaw: -87}},
+    {name: 'retreat', at: b.because + 0.75, travel: 1.35, a: at(gap, -330, 2750, -90, 29, 0, 470), b: {d: 2820, yaw: -92}},
+    {name: 'retreat', at: b.who + 0.35, travel: 0.7, a: at(gap, -400, 2350, -98, 8, 0, 450), b: {yaw: -101, d: 2270}},
+    // 5. Round to the back of the sign, and closer to her reason.
+    {name: 'back', at: b.doja, travel: 1.05, a: at(sign, -600, 1720, -170, 9), b: {yaw: -174, d: 1690}},
+    {name: 'back', at: b.right, travel: 0.5, a: at(sign, -585, 1500, -186, 5), b: {yaw: -190, d: 1480}},
+    // 6. Up, to look down on the vote; along the two camps while they form.
+    {name: 'vote', at: b.vote + 0.1, travel: 0.6, a: at(sign, -420, 2150, -183, 23, -46, -200), b: {yaw: -187, d: 2090}},
+    {name: 'vote', at: b.pct + 0.35, travel: 0.6, a: at(sign, -430, 2060, -172, 27, -46, -280), b: {yaw: -168, d: 2020}},
+    // 7. The sign turns: level with it for the name she mocked, back for where it came from.
+    {name: 'vote', at: b.mocked, travel: 0.55, a: at(sign, -570, 1640, -188, 12), b: {yaw: -186, d: 1620}},
+    {name: 'vote', at: b.poll + 0.2, travel: 0.5, a: at(sign, -470, 1990, -176, 20, 0, -120), b: {yaw: -173}},
+    // 8. The price: over the block, after the one who goes, then back until both amounts are in view.
+    {name: 'price', at: b.about + 0.6, travel: 0.75, a: at(sign, -400, 2300, -187, 31, 60, -480), b: {yaw: -190}},
+    {name: 'price', at: b.left + 0.1, travel: 0.6, a: at(sign, -40, 1700, -199, 33, -130, -820), b: {yaw: -203}},
+    {name: 'price', at: b.twentyfive + 0.7, travel: 0.8, a: at(sign, -390, 2560, -181, 33, 0, -600), b: {yaw: -177, d: 2640}},
+    // 9. The first place again, from the front: the camera has gone once round the story. From the crowd up to her sentence.
+    {name: 'home', at: b.december + 0.55, travel: 1.25, a: at(pages, -510, 1560, -344, 7, 0, 60), b: {yaw: -347}},
+    {name: 'home', at: b.couldnt, travel: 0.6, a: at(pages, -690, 1540, -355, 6, 0, -300), b: {yaw: -357, d: 1500}},
+    {name: 'home', at: b.fans + 1.35, travel: 0.9, a: at(pages, -560, 1980, -360, 14), b: {d: 2030}},
   ];
 }
 
 // Object boxes in their place's own coordinates: centre x, top y, width, height, z.
 export type Box = {x: number; top: number; w: number; h: number; z: number};
 export const BOX = {
-  fansPhoto: {x: 0, top: -1245, w: 1000, h: 565, z: -470} as Box,
+  fansPhoto: {x: 0, top: -1090, w: 1000, h: 565, z: -470} as Box,
   page: {x: 0, top: -410, w: 292, h: 410, z: 40} as Box,
-  herPhoto: {x: 0, top: -1180, w: 540, h: 635, z: 0} as Box,
+  herPhoto: {x: 0, top: -1240, w: 520, h: 611, z: 0} as Box,
   signBoard: {x: 0, top: -490, w: 960, h: 250, z: 0} as Box,
   quote: {x: 0, top: -200, w: 940, h: 200, z: 90} as Box,
-  austin: {x: 0, top: -1150, w: 920, h: 591, z: -120} as Box,
-  account: {x: 0, top: -430, w: 900, h: 290, z: 90} as Box,
+  austin: {x: 0, top: -1165, w: 920, h: 591, z: -120} as Box,
+  account: {x: 0, top: -440, w: 900, h: 300, z: 90} as Box,
   backPhoto: {x: 0, top: -1100, w: 900, h: 600, z: 0} as Box,
   now: {x: 0, top: -1290, w: 780, h: 520, z: -470} as Box,
   headline: {x: 0, top: -735, w: 960, h: 480, z: -440} as Box,

@@ -170,11 +170,33 @@ PD = dur(picture)
 bed = os.path.join(OUT, "music-bed.wav")
 sh("ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-i", music["file"], "-t", f"{PD:.3f}", "-af",
    f"aresample=44100,aformat=channel_layouts=stereo,highpass=f=60,lowpass=f=11000,loudnorm=I=-30:TP=-6:LRA=7,afade=t=in:st=0:d=0.8,afade=t=out:st={max(0.1, PD - 1.8):.3f}:d=1.8", bed)
+# sounds of things that happen in the picture, each tied to a spoken word: script["sfx"] = [{slot, cue, dt, ss, t, gain}]
+sfx = None
+if script.get("sfx"):
+    norm = lambda x: re.sub(r"[^a-z0-9' -]", "", x.lower().replace("\u2019", "'"))
+    W = [(norm(w["text"]), w["start"]) for w in words["words"]]
+    files, qa["sfx"], ins, fl = {}, [], [], []
+    for n, e in enumerate(script["sfx"]):
+        a = next(x for x in LIB["assets"] if x["slot"] == e["slot"])
+        if not a["license"].lower().startswith("cc0"): raise SystemExit(f"{e['slot']}: only CC0 sounds are used here, this is {a['license']}")
+        if e["slot"] not in files:
+            b = get(a["download_url"])
+            if not b or len(b) < 20000: raise SystemExit(f"{e['slot']}: download failed")
+            files[e["slot"]] = os.path.join(OUT, e["slot"] + ".src"); open(files[e["slot"]], "wb").write(b)
+        c = norm(e["cue"]).split(); hit = [W[i][1] for i in range(len(W)) if [w for w, _ in W[i:i + len(c)]] == c]
+        if not hit: raise SystemExit(f"sfx cue not spoken: {e['cue']}")
+        at_ = max(0, hit[0] + e.get("dt", 0))
+        ins += ["-ss", str(e["ss"]), "-t", str(e["t"]), "-i", files[e["slot"]]]
+        fl.append(f"[{n}:a]aresample=44100,aformat=channel_layouts=stereo,highpass=f=120,volume={e['gain']}dB,afade=t=in:d=0.03,afade=t=out:st={e['t'] * 0.55:.3f}:d={e['t'] * 0.45:.3f},adelay={int(at_ * 1000)}:all=1[s{n}]")
+        qa["sfx"].append(dict(slot=e["slot"], title=a["title"], creator=a["creator"], licence=a["license"], page=a["source_page"], at=round(at_, 2), what=e.get("what")))
+    sfx = os.path.join(OUT, "sfx.wav")
+    sh("ffmpeg", "-y", "-v", "error", *ins, "-filter_complex", ";".join(fl) + ";" + "".join(f"[s{n}]" for n in range(len(fl))) + f"amix=inputs={len(fl)}:normalize=0,apad,atrim=0:{PD:.3f}[o]", "-map", "[o]", sfx)
+    for f in files.values(): os.remove(f)
 episode = os.path.join(OUT, "episode.mp4")
 fc = ("[0:a]aresample=44100,aformat=channel_layouts=stereo,asplit=2[main][key];"
       "[1:a][key]sidechaincompress=threshold=0.02:ratio=5:attack=15:release=350:makeup=1[ducked];"
-      "[main][ducked]amix=inputs=2:normalize=0:weights=1 1,loudnorm=I=-16:TP=-1.5:LRA=9[a]")
-sh("ffmpeg", "-y", "-v", "error", "-i", picture, "-i", bed, "-filter_complex", fc, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-movflags", "+faststart", episode)
+      + ("[main][ducked][2:a]amix=inputs=3" if sfx else "[main][ducked]amix=inputs=2") + ":normalize=0,loudnorm=I=-16:TP=-1.5:LRA=9[a]")
+sh("ffmpeg", "-y", "-v", "error", "-i", picture, "-i", bed, *(["-i", sfx] if sfx else []), "-filter_complex", fc, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-movflags", "+faststart", episode)
 
 # 5. checks -----------------------------------------------------------------------------------------------------
 vh = lambda f: sh("ffmpeg", "-v", "error", "-i", f, "-map", "0:v", "-f", "md5", "-").stdout.strip()
@@ -222,7 +244,7 @@ sheet.save(os.path.join(OUT, "contact-sheet.jpg"), quality=80)
 
 # thumbnail
 sh(sys.executable, os.path.join(HERE, "thumb.py"), SLUG, os.path.join(OUT, "thumbnail.jpg"))
-for f in (music["file"], duck, bed): os.remove(f)
+for f in (music["file"], duck, bed, *([sfx] if sfx else [])): os.remove(f)
 if script.get("overlap_check"):
     ov_ = json.load(open(os.path.join(OUT, "overlap.json")))
     C["overlap"] = {k: ov_[k] for k in ("every_nth_frame", "frames_expected", "frames_checked", "frames_with_words_on_a_photo", "frames_with_cut_words")}
