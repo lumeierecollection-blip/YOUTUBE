@@ -1,0 +1,85 @@
+{
+  "method": "onset of the written SFX stem (3 ms RMS, first window above 25% of the local peak) compared to the cue time; level is the SFX RMS over the 250 ms after the cue against the music and voice stems before loudness normalisation",
+  "cues": 10,
+  "within_40ms": 10,
+  "checks": [
+    {
+      "t": 1.92,
+      "kind": "impact",
+      "onset_error_ms": -0.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -2.8
+    },
+    {
+      "t": 5.32,
+      "kind": "ink",
+      "onset_error_ms": -3.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -20.5
+    },
+    {
+      "t": 8.74,
+      "kind": "ink",
+      "onset_error_ms": -3.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -13.2
+    },
+    {
+      "t": 11.24,
+      "kind": "ink",
+      "onset_error_ms": -3.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -13.4
+    },
+    {
+      "t": 13.94,
+      "kind": "shutter",
+      "onset_error_ms": 2.9,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -15.9
+    },
+    {
+      "t": 14.28,
+      "kind": "lowhit",
+      "onset_error_ms": 23.8,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -5.1
+    },
+    {
+      "t": 18.6,
+      "kind": "impact",
+      "onset_error_ms": 2.9,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -2.3
+    },
+    {
+      "t": 21.28,
+      "kind": "impact",
+      "onset_error_ms": -0.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": 0.8
+    },
+    {
+      "t": 24.72,
+      "kind": "ink",
+      "onset_error_ms": -3.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -19.3
+    },
+    {
+      "t": 29.3,
+      "kind": "lowhit",
+      "onset_error_ms": 35.8,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": 2.0
+    }
+  ],
+  "synthesised_cues": 0,
+  "log": [
+    "kind impact: 3 usable recordings",
+    "pinned ink: 'PEN SIGNATURE SIGNING 2.wav' fetched",
+    "kind ink: 1 usable recordings",
+    "kind lowhit: 3 usable recordings",
+    "kind shutter: 3 usable recordings"
+  ]
+}

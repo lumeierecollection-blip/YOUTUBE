@@ -1,0 +1,43 @@
+rendered by the channel render hook (reference engine); see reports/openamm-*.log
+{
+  "engine": "SousekiL/vox-style-video (Remotion 4.0.537), paper/grain/mark primitives from its src/collage modules",
+  "look": "one continuous 3D stage: the 1964 panel in two halves that form one picture from one point only, solid boards whose colour prints in by halftone dots, slats that turn the pharaoh into Kang, a green and a violet thread on the floor, the violet one cut when Kang is shot; every added word on the floor or in the band under the picture",
+  "scene_pictures": [
+    [
+      "faces"
+    ],
+    [
+      "space",
+      "rama"
+    ],
+    [
+      "whatif"
+    ],
+    [
+      "rule"
+    ],
+    [
+      "rama",
+      "kangQ"
+    ],
+    [
+      "order"
+    ],
+    [
+      "blast"
+    ],
+    [
+      "stands",
+      "faces"
+    ],
+    [
+      "hall",
+      "doomFilm",
+      "kangFilm"
+    ]
+  ],
+  "one_file_in_two_slots": true,
+  "remotion_command": "remotion render src/nrp/index.ts NrpShort /home/runner/work/_temp/out/render/reports/remotion-raw.mp4 --concurrency=2 --timeout=180000 --pixel-format=yuv420p --log=info --gl=swangle",
+  "frames": 942,
+  "fps": 30
+}

@@ -1,0 +1,34 @@
+[0;93m2026-12-22 20:13:45.805681083 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+{
+ "music_candidates": [
+  {
+   "slot": "MUSIC_SUSPENSE_STEM",
+   "title": "Suspense and Tension-stem-10-30sec",
+   "creator": "3minutetunes",
+   "library_licence": "by 3.0",
+   "openverse_licence": "by 3.0",
+   "page": "https://www.jamendo.com/track/1172858",
+   "licence_checked_at_openverse": true
+  }
+ ],
+ "picture_identical_to_render": true,
+ "loudness": {
+  "integrated_lufs": -16.33,
+  "true_peak_dbtp": -3.24
+ },
+ "voice_mean_db_in_sentence_4": -21.3,
+ "music_mean_db_in_sentence_4": -45.0,
+ "music_below_voice_db": 23.7,
+ "final_transcript": "Dr. Doom once wondered if he was Kang. In 1964, he met a pharaoh from the future named Rama Tut. What if Doom asked, were the same man, and if one of them was slain, the other would perish too? That pharaoh went on to become Kang the Conqueror. Twenty years later, Doom gives an order, Ultron slay Kang. Kang begs, you'll need me later, you fool. But Doom's still standing, so by his own rule, they're two different men. And in Avengers, doomsday Doom keeps a miniature of Kang's helmet burned.",
+ "words_not_in_script": [
+  "1964",
+  "were"
+ ],
+ "music": {
+  "title": "Suspense and Tension-stem-10-30sec",
+  "creator": "3minutetunes",
+  "licence": "CC BY 3.0",
+  "source_page": "https://www.jamendo.com/track/1172858",
+  "openverse_id": "cd3d51e0-7e5a-4f72-ad17-aa1b3f52dd29"
+ }
+}

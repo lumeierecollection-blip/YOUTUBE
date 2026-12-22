@@ -1,0 +1,64 @@
+{
+ "composition": "NrpShort",
+ "every_nth_frame": 3,
+ "frames_expected": 314,
+ "frames_checked": 314,
+ "frames_with_words_on_a_photo": 0,
+ "frames_with_cut_words": 4,
+ "problems": [],
+ "cut": [
+  {
+   "frame": 516,
+   "t": 17.2,
+   "shot": "war",
+   "cut": [
+    "1984"
+   ]
+  },
+  {
+   "frame": 519,
+   "t": 17.3,
+   "shot": "war",
+   "cut": [
+    "1984"
+   ]
+  },
+  {
+   "frame": 522,
+   "t": 17.4,
+   "shot": "war",
+   "cut": [
+    "1984"
+   ]
+  },
+  {
+   "frame": 525,
+   "t": 17.5,
+   "shot": "war",
+   "cut": [
+    "1984"
+   ]
+  }
+ ],
+ "seen": [
+  "doom = kang",
+  "1964",
+  "rama-tut",
+  "kang",
+  "1984"
+ ],
+ "photo_frames": {
+  "doom half": 53,
+  "space": 46,
+  "tri": 81,
+  "rama-tut half": 38,
+  "whatif": 39,
+  "order": 73,
+  "blast": 100,
+  "stands": 83,
+  "rule": 29,
+  "hall": 65,
+  "doomFilm": 65,
+  "kangFilm": 61
+ }
+}
