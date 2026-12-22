@@ -1,0 +1,35 @@
+name: four-channel-map-proof
+# Stills only: MapStage's camera and route functions on our own satellite, terrain and border sources. Nothing is uploaded to YouTube.
+on:
+  push:
+    branches: ["claude/four-channel-rebuild"]
+    paths:
+      - "platform/four-channels/mapstage-proof/**"
+      - ".github/workflows/four-channel-map-proof.yml"
+concurrency:
+  group: four-channel-map-proof
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  stills:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            platform/four-channels
+            data/four-channels
+      - run: pip3 install --quiet pillow playwright shapely pyproj && python3 -m playwright install --with-deps chromium > /dev/null
+      - run: bash platform/four-channels/mapstage-proof/fetch.sh /tmp/proof
+      - run: python3 platform/four-channels/mapstage-proof/proof.py /tmp/proof data/four-channels/mapstage-proof
+      - name: Commit the stills to this branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse -f data/four-channels/mapstage-proof
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Map proof stills (run ${{ github.run_id }})"
+          git pull -q --rebase origin "${{ github.ref_name }}" && git push -q origin "HEAD:${{ github.ref_name }}"
