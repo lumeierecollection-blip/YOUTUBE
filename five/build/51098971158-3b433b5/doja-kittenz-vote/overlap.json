@@ -1,0 +1,214 @@
+{
+ "composition": "Kittenz",
+ "every_nth_frame": 5,
+ "frames_expected": 326,
+ "frames_checked": 326,
+ "frames_with_words_on_a_photo": 2,
+ "frames_with_cut_words": 18,
+ "problems": [
+  {
+   "frame": 1145,
+   "t": 38.17,
+   "shot": "vote",
+   "words": [
+    "ballot",
+    "reason"
+   ],
+   "photos": [
+    "ears"
+   ],
+   "hits": [
+    {
+     "words": "ballot",
+     "photo": "ears",
+     "share": 0.026
+    }
+   ],
+   "cut": []
+  },
+  {
+   "frame": 1190,
+   "t": 39.67,
+   "shot": "vote",
+   "words": [
+    "ballot",
+    "reason"
+   ],
+   "photos": [
+    "ears"
+   ],
+   "hits": [
+    {
+     "words": "ballot",
+     "photo": "ears",
+     "share": 0.135
+    }
+   ],
+   "cut": []
+  }
+ ],
+ "cut": [
+  {
+   "frame": 10,
+   "t": 0.33,
+   "shot": "pages",
+   "cut": [
+    "page2"
+   ]
+  },
+  {
+   "frame": 15,
+   "t": 0.5,
+   "shot": "pages",
+   "cut": [
+    "page2"
+   ]
+  },
+  {
+   "frame": 20,
+   "t": 0.67,
+   "shot": "pages",
+   "cut": [
+    "page2"
+   ]
+  },
+  {
+   "frame": 25,
+   "t": 0.83,
+   "shot": "pages",
+   "cut": [
+    "page2"
+   ]
+  },
+  {
+   "frame": 30,
+   "t": 1,
+   "shot": "pages",
+   "cut": [
+    "page2"
+   ]
+  },
+  {
+   "frame": 35,
+   "t": 1.17,
+   "shot": "pages",
+   "cut": [
+    "page2"
+   ]
+  },
+  {
+   "frame": 40,
+   "t": 1.33,
+   "shot": "pages",
+   "cut": [
+    "page2"
+   ]
+  },
+  {
+   "frame": 45,
+   "t": 1.5,
+   "shot": "pages",
+   "cut": [
+    "page2"
+   ]
+  },
+  {
+   "frame": 50,
+   "t": 1.67,
+   "shot": "pages",
+   "cut": [
+    "page2"
+   ]
+  },
+  {
+   "frame": 55,
+   "t": 1.83,
+   "shot": "pages",
+   "cut": [
+    "page2"
+   ]
+  },
+  {
+   "frame": 60,
+   "t": 2,
+   "shot": "pages",
+   "cut": [
+    "page2"
+   ]
+  },
+  {
+   "frame": 65,
+   "t": 2.17,
+   "shot": "pages",
+   "cut": [
+    "page2"
+   ]
+  },
+  {
+   "frame": 70,
+   "t": 2.33,
+   "shot": "pages",
+   "cut": [
+    "page2"
+   ]
+  },
+  {
+   "frame": 75,
+   "t": 2.5,
+   "shot": "pages",
+   "cut": [
+    "page2"
+   ]
+  },
+  {
+   "frame": 80,
+   "t": 2.67,
+   "shot": "pages",
+   "cut": [
+    "page2"
+   ]
+  },
+  {
+   "frame": 85,
+   "t": 2.83,
+   "shot": "pages",
+   "cut": [
+    "page2"
+   ]
+  },
+  {
+   "frame": 90,
+   "t": 3,
+   "shot": "pages",
+   "cut": [
+    "page2"
+   ]
+  },
+  {
+   "frame": 180,
+   "t": 6,
+   "shot": "sign",
+   "cut": [
+    "sign",
+    "job"
+   ]
+  }
+ ],
+ "seen": [
+  "page0",
+  "page1",
+  "page2",
+  "sign",
+  "job",
+  "names",
+  "account",
+  "said1",
+  "said2",
+  "said3",
+  "ballot",
+  "reason",
+  "left",
+  "stayed",
+  "headline"
+ ]
+}
