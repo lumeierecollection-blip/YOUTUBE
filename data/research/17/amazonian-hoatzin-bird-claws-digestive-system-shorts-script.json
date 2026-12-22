@@ -1,0 +1,75 @@
+{
+  "channel_id": "17",
+  "topic_slug": "amazonian-hoatzin-bird-claws-digestive-system",
+  "format": "shorts",
+  "hook": "This Amazon bird is the only one on Earth that digests food like a cow.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "This Amazon bird is the only one on Earth that digests food like a cow.",
+      "visual_cue": "Close-up shot of an adult Opisthocomus hoazin sitting in a tree.",
+      "sfx_cue": "Soft jungle ambient sounds with a sharp avian call.",
+      "b_roll": [
+        "Adult hoatzin in Amazon canopy"
+      ],
+      "text_overlay": {
+        "text": "The cow-like bird"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "How does this 680 gram bird survive the harsh conditions of the Amazon rainforest environment?",
+      "visual_cue": "Graphic showing the digestive anatomy of the bird compared to its body size.",
+      "sfx_cue": "Subtle, rhythmic pulsing sound representing digestion.",
+      "b_roll": [
+        "Amazon river basin aerial",
+        "Diagram of bird gut capacity"
+      ],
+      "text_overlay": {
+        "text": "77% gut capacity"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "The crop and lower esophagus hold 77 percent of its gut, enabling unique foregut fermentation.",
+      "visual_cue": "Microscopic view of bacteria inside the crop.",
+      "sfx_cue": "Low-frequency hum.",
+      "b_roll": [
+        "Microscopic footage of bacterial activity"
+      ],
+      "text_overlay": {
+        "text": "Foregut fermentation"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Juvenile hoatzins hatch with functional wing claws to crawl through the Amazon before flying away. They use these claws to survive until they reach their 680 gram adult body mass.",
+      "visual_cue": "Slow motion shot of a chick using wing claws to navigate a branch.",
+      "sfx_cue": "Sound of rustling leaves.",
+      "b_roll": [
+        "Juvenile hoatzin with visible wing claws",
+        "Chick crawling on tree bark"
+      ],
+      "text_overlay": {
+        "text": "Functional wing claws"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "These birds maintain an average body mass of 680 grams.",
+      "visual_cue": "Wide shot of a hoatzin resting in the Amazon.",
+      "sfx_cue": "Jungle ambient sound fades out.",
+      "b_roll": [
+        "Hoatzin perched on a branch"
+      ],
+      "text_overlay": {
+        "text": "680 grams average mass"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://digitalcommons.usf.edu/cgi/viewcontent.cgi?article=22743&context=auk",
+    "https://www.nature.com/articles/ismej200941",
+    "https://www.bbc.com/future/article/20261211-the-amazonian-stinkbird-the-bizarre-bird-that-eats-like-a-cow"
+  ]
+}

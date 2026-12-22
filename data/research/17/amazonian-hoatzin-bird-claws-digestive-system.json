@@ -1,0 +1,68 @@
+{
+  "topic_slug": "amazonian-hoatzin-bird-claws-digestive-system",
+  "strongest_angle": "The hoatzin is a unique evolutionary outlier, functioning as the only known bird to utilize a ruminant-like foregut fermentation system and possessing juvenile wing claws for survival in the Amazon rainforest.",
+  "key_facts": [
+    {
+      "fact": "The hoatzin (Opisthocomus hoazin) possesses a digestive system where the crop and lower esophagus account for 77% of its total gut capacity.",
+      "source_url": "https://digitalcommons.usf.edu/cgi/viewcontent.cgi?article=22743&context=auk",
+      "source_name": "Digital Commons USF",
+      "confidence": "high"
+    },
+    {
+      "fact": "Adult hoatzins have a relative gut capacity equivalent to 9% of their total body mass, which averages approximately 680 grams.",
+      "source_url": "https://digitalcommons.usf.edu/cgi/viewcontent.cgi?article=22743&context=auk",
+      "source_name": "Digital Commons USF",
+      "confidence": "high"
+    },
+    {
+      "fact": "Juvenile hoatzins hatch with functional claws on their wings, allowing them to crawl up trees and swim in Amazonian waterways before they develop the ability to fly.",
+      "source_url": "https://www.bbc.com/future/article/20261211-the-amazonian-stinkbird-the-bizarre-bird-that-eats-like-a-cow",
+      "source_name": "BBC Future",
+      "confidence": "high"
+    },
+    {
+      "fact": "Researchers identified rumen-like methanogens within the crop of the hoatzin, confirming its role as the only known avian species with foregut fermentation.",
+      "source_url": "https://www.nature.com/articles/ismej200941",
+      "source_name": "The ISME Journal",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Percentage of gut capacity represented by crop and lower esophagus",
+      "value": 77,
+      "unit": "percent",
+      "source_url": "https://digitalcommons.usf.edu/cgi/viewcontent.cgi?article=22743&context=auk"
+    },
+    {
+      "label": "Relative gut capacity as percentage of body mass",
+      "value": 9,
+      "unit": "percent",
+      "source_url": "https://digitalcommons.usf.edu/cgi/viewcontent.cgi?article=22743&context=auk"
+    },
+    {
+      "label": "Average adult body mass",
+      "value": 680,
+      "unit": "grams",
+      "source_url": "https://digitalcommons.usf.edu/cgi/viewcontent.cgi?article=22743&context=auk"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "Hoatzin",
+      "kind": "object"
+    },
+    {
+      "name": "Opisthocomus hoazin",
+      "kind": "object"
+    },
+    {
+      "name": "Amazon",
+      "kind": "place"
+    },
+    {
+      "name": "Opisthocomidae",
+      "kind": "organization"
+    }
+  ]
+}
