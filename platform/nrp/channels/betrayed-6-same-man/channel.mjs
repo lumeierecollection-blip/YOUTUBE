@@ -21,7 +21,7 @@ export default makeChannel({
     order: { ...SW, crop: "403:1234:5:0", subject: "Doom: 'Ultron--! Slay Kang!'" },
     blast: { ...SW, crop: "365:1234:445:0", subject: "Ultron fires on Kang: 'You'll need me later, you fool!'" },
     stands: { ...SW, crop: "372:1234:850:0", subject: "Doom, still standing, to the others" },
-    hall: { clip: true, src: "video/disney-doomsday-0.mp4", ss: 35.7, t: 2.2, vf: "crop=iw:ih*0.74", credit: "MARVEL STUDIOS FOOTAGE VIA DISNEY", rights: "Avengers: Doomsday footage on Disney's own page; muted", subject: "the throne hall of Doom's castle (trailer footage)" },
+    hall: { clip: true, src: "video/disney-doomsday-0.mp4", ss: 35.7, t: 1.9, vf: "crop=iw:ih*0.74", credit: "MARVEL STUDIOS FOOTAGE VIA DISNEY", rights: "Avengers: Doomsday footage on Disney's own page; muted", subject: "the throne hall of Doom's castle (trailer footage)" },
     // figures cut out of the pictures above (cut_figures.py, no outline added); they stand a little in front of their own panel
     spaceDoom: { ...FF, layer: "layers/spaceDoom.webp", url: UP + "image011-2.jpg", crop: "626:660:746:2", subject: "Doctor Doom, from the panel in space" },
     orderKang: { ...SW, layer: "layers/orderKang.webp", crop: "403:1234:5:0", subject: "Kang, from the panel of the order" },

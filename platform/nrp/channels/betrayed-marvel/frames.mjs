@@ -10,7 +10,10 @@ import {openBrowser, renderStill, selectComposition} from '@remotion/renderer';
 
 const [list, publicDir, out] = process.argv.slice(2);
 const [, , gls, times] = fs.readFileSync(list, 'utf8').trim().split('\n').map((l) => l.trim());
-const exe = process.env.CHROME_PATH, serveUrl = await bundle({entryPoint: path.resolve('src/nrp/index.ts'), publicDir: path.resolve(publicDir)});
+const n = Math.round(JSON.parse(fs.readFileSync('src/nrp/data.json', 'utf8')).duration * 30);
+fs.writeFileSync('src/nrp/index.tsx', `import React from 'react'; import {Composition, registerRoot} from 'remotion'; import {Short as S} from './Short';
+const F = S as React.FC<{check?: boolean}>; registerRoot(() => <Composition id="NrpShort" component={F} width={1080} height={1920} fps={30} durationInFrames={${n}} defaultProps={{check: false}} />);`);
+const exe = process.env.CHROME_PATH, serveUrl = await bundle({entryPoint: path.resolve('src/nrp/index.tsx'), publicDir: path.resolve(publicDir)});
 for (const gl of gls.split(/\s+/)) {
   const chromiumOptions = gl === 'default' ? {} : {gl}, o = {serveUrl, id: 'NrpShort', browserExecutable: exe, chromeMode: 'chrome-for-testing', chromiumOptions, inputProps: {check: true}};
   const dir = path.join(out, gl); fs.mkdirSync(dir, {recursive: true});
