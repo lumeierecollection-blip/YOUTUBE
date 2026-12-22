@@ -1,0 +1,76 @@
+{
+  "measured_wpm": 181.6,
+  "voice": "gemini:Rasalgethi",
+  "sentences": [
+    {
+      "text": "This was Poland before the war, and this is Poland after it, moved west.",
+      "scene": 0,
+      "claim_ids": [
+        "P1"
+      ]
+    },
+    {
+      "text": "Churchill compared it to soldiers taking two steps to the left.",
+      "scene": 1,
+      "claim_ids": [
+        "P2"
+      ]
+    },
+    {
+      "text": "The orange part was lost, forty-five percent of the country.",
+      "scene": 2,
+      "claim_ids": [
+        "P3"
+      ]
+    },
+    {
+      "text": "Poland insisted on keeping this city, Lwów, but Stalin refused.",
+      "scene": 3,
+      "claim_ids": [
+        "P4"
+      ]
+    },
+    {
+      "text": "He offered a German city instead, over here, called Breslau.",
+      "scene": 4,
+      "claim_ids": [
+        "P4"
+      ]
+    },
+    {
+      "text": "Many Poles from Lwów were moved there, and it became Wrocław.",
+      "scene": 5,
+      "claim_ids": [
+        "P4",
+        "P5"
+      ]
+    },
+    {
+      "text": "And the Poland that came out of it was almost a fifth smaller.",
+      "scene": 7,
+      "claim_ids": [
+        "P1"
+      ]
+    },
+    {
+      "text": "Did you know that?",
+      "scene": 8,
+      "claim_ids": [],
+      "allow_no_claim": true,
+      "editorial": "question to the viewer, not a factual claim"
+    }
+  ],
+  "words": 83,
+  "estimated_seconds": 31.6,
+  "inside_window": true,
+  "kept": [
+    "hook",
+    "steps",
+    "lost",
+    "lwow",
+    "swap",
+    "people",
+    "size",
+    "cta"
+  ]
+}
