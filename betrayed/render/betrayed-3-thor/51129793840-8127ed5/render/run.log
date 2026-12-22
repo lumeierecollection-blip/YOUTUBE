@@ -1,0 +1,29 @@
+[nrp] engine SousekiL/vox-style-video 302bc8dae3 MIT
+[nrp] engine Liamrjohnston/remotion-motion-graphics-skill b860c7921f MIT
+[nrp] engine ekcheungAI/foley-skill 63afb7e889 MIT
+[nrp] engine remotion-dev/skills 5aa7ec5dea NO-LICENSE
+[nrp] claim gate
+[nrp] claim gate passed 6
+[nrp] variant 0: narration 22.13 s, 8 sentences (script has 8)
+[nrp] still thorStorm scout copy 780x438
+[nrp] still odin scout copy 780x438
+[nrp] still doomMask scout copy 780x438
+[nrp] clip tonyC scout copy 10.7+0.7s
+[nrp] clip doomHand scout copy 46.9+1s
+[nrp] layer thorFig 855x1070
+[nrp] layer doomFig 512x622
+[nrp] still thorClose scout copy 780x438
+[nrp] still thorLast scout copy 1400x946
+[nrp] overlap: 234 of 234 frames, 0 with words on a picture, 0 with cut words
+[nrp] rendered /home/runner/work/_temp/out/render/silent.mp4 23.33 s
+[nrp] music bed off for this channel (silent stem)
+[nrp] sfx: 7 cues, 0 from licensed recordings, 7 synthesised, 6/7 onsets within 40 ms
+[nrp] loudness {
+  integrated_lufs: -18.01,
+  true_peak_dbtp: -2.69,
+  lra: 3.7,
+  pass: true
+}
+[nrp] done /home/runner/work/_temp/out/render/betrayed-3-thor-short.mp4 {"samples_4fps":92,"mean_frame_difference":12.111,"near_static_samples":0,"near_static_share":0}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{"no_other_voice": true, "sfx_has_no_speech": true, "no_music": true} | outside: [] | sfx words: [] | music max -91.0

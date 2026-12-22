@@ -1,0 +1,74 @@
+{
+  "method": "onset of the written SFX stem (3 ms RMS, first window above 25% of the local peak) compared to the cue time; level is the SFX RMS over the 250 ms after the cue against the music and voice stems before loudness normalisation",
+  "cues": 7,
+  "within_40ms": 6,
+  "checks": [
+    {
+      "t": 2.4,
+      "kind": "lowhit",
+      "onset_error_ms": -0.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": 7.2
+    },
+    {
+      "t": 5.22,
+      "kind": "ink",
+      "onset_error_ms": 17.8,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": 3.9
+    },
+    {
+      "t": 8.16,
+      "kind": "shutter",
+      "onset_error_ms": -0.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -14.8
+    },
+    {
+      "t": 9.08,
+      "kind": "lowhit",
+      "onset_error_ms": -0.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": 6.8
+    },
+    {
+      "t": 12.62,
+      "kind": "impact",
+      "onset_error_ms": -0.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": 4.6
+    },
+    {
+      "t": 16.34,
+      "kind": "ink",
+      "onset_error_ms": 17.8,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": 1.6
+    },
+    {
+      "t": 18.34,
+      "kind": "paper",
+      "onset_error_ms": 80.7,
+      "within_40ms": false,
+      "db_over_bed_pre_normalisation": -12.3
+    }
+  ],
+  "synthesised_cues": 7,
+  "log": [
+    "search impact/cinematic hit: failed HTTP Error 429: Too Many Requests",
+    "search impact/impact hit: failed HTTP Error 429: Too Many Requests",
+    "search impact/boom: skipped, API rate limit persists",
+    "kind impact: 0 usable recordings",
+    "pinned ink 97e433f8-cdc7-4968-b348-3a68add7e3af: None",
+    "search ink/pen scratch: skipped, API rate limit persists",
+    "kind ink: 0 usable recordings",
+    "search lowhit/cinematic low boom: skipped, API rate limit persists",
+    "kind lowhit: 0 usable recordings",
+    "pinned paper 7092906e-188e-4593-88b8-882b7e1fd4a1: None",
+    "pinned paper d4891cd1-1823-4cec-a5f6-cd5a30ca4d68: None",
+    "search paper/paper slide: skipped, API rate limit persists",
+    "kind paper: 0 usable recordings",
+    "search shutter/camera shutter: skipped, API rate limit persists",
+    "kind shutter: 0 usable recordings"
+  ]
+}

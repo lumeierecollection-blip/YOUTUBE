@@ -1,0 +1,530 @@
+{
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "Thor had Doctor Doom beaten, so why did he stop?",
+      "start": 0,
+      "end": 3.54,
+      "b": {
+        "bt": 0.92,
+        "st": 2.4
+      },
+      "credit": "DISNEY VIA THE TAB  ·  MARVEL STUDIOS VIA DISNEY",
+      "pics": [
+        "thorFig",
+        "doomFig"
+      ],
+      "said": [
+        "bt",
+        "st"
+      ]
+    },
+    {
+      "id": "power",
+      "text": "With all of Odin's power, he could have killed him.",
+      "start": 3.54,
+      "end": 6.38,
+      "b": {
+        "od": 0.5,
+        "ki": 1.68
+      },
+      "credit": "MARVEL STUDIOS VIA LOOPER",
+      "pics": [
+        "thorStorm",
+        "odin"
+      ],
+      "said": [
+        "od",
+        "ki"
+      ]
+    },
+    {
+      "id": "mask",
+      "text": "Then he pulled off Doom's mask.",
+      "start": 6.38,
+      "end": 8.24,
+      "b": {
+        "pu": 0.12,
+        "ma": 0.88
+      },
+      "credit": "MARVEL STUDIOS VIA LOOPER",
+      "pics": [
+        "doomMask"
+      ],
+      "said": [
+        "pu",
+        "ma"
+      ]
+    },
+    {
+      "id": "face",
+      "text": "Under it was Tony Stark's face.",
+      "start": 8.24,
+      "end": 10.94,
+      "b": {
+        "un": 0.02,
+        "to": 0.84,
+        "fa": 1.6
+      },
+      "credit": "MARVEL STUDIOS FOOTAGE VIA DISNEY",
+      "pics": [
+        "tonyC"
+      ],
+      "said": [
+        "un",
+        "to",
+        "fa"
+      ]
+    },
+    {
+      "id": "blast",
+      "text": "Thor hesitated, and Doom blasted him through the chest.",
+      "start": 10.94,
+      "end": 14.54,
+      "b": {
+        "he": 0.24,
+        "bl": 1.68,
+        "ch": 2.64
+      },
+      "credit": "DISNEY VIA THE TAB  ·  MARVEL STUDIOS FOOTAGE VIA DISNEY",
+      "pics": [
+        "thorFig",
+        "doomHand"
+      ],
+      "said": [
+        "he",
+        "bl",
+        "ch"
+      ]
+    },
+    {
+      "id": "blood",
+      "text": "It's the only death in the film with visible blood.",
+      "start": 14.54,
+      "end": 17.4,
+      "b": {
+        "on": 0.26,
+        "bd": 1.8
+      },
+      "credit": "DISNEY VIA THE TAB  ·  MARVEL STUDIOS VIA DISNEY",
+      "pics": [
+        "thorFig",
+        "doomFig"
+      ],
+      "said": [
+        "on",
+        "bd"
+      ]
+    },
+    {
+      "id": "love",
+      "text": "He'd promised his daughter, Love, he'd come home.",
+      "start": 17.4,
+      "end": 20.18,
+      "b": {
+        "pr": 0.16,
+        "lv": 0.94,
+        "ho": 1.86
+      },
+      "credit": "DISNEY VIA THE TAB",
+      "pics": [
+        "thorFig"
+      ],
+      "said": [
+        "pr",
+        "lv",
+        "ho"
+      ]
+    },
+    {
+      "id": "end",
+      "text": "He stopped for a face he knew.",
+      "start": 20.18,
+      "end": 23.33,
+      "b": {
+        "fc": 0.62
+      },
+      "credit": "DISNEY VIA THE TAB  ·  MARVEL STUDIOS VIA DISNEY  ·  MARVEL STUDIOS FOOTAGE VIA DISNEY",
+      "pics": [
+        "thorFig",
+        "doomFig",
+        "tonyC"
+      ],
+      "said": [
+        "fc"
+      ]
+    }
+  ],
+  "photos": {
+    "thorStorm": {
+      "aspect": 1.7808,
+      "kind": "photo"
+    },
+    "odin": {
+      "aspect": 1.7808,
+      "kind": "photo"
+    },
+    "doomMask": {
+      "aspect": 1.7808,
+      "kind": "photo"
+    },
+    "tonyC": {
+      "aspect": 2.4056,
+      "kind": "clip"
+    },
+    "doomHand": {
+      "aspect": 2.4056,
+      "kind": "clip"
+    },
+    "thorFig": {
+      "aspect": 0.7991,
+      "kind": "layer"
+    },
+    "doomFig": {
+      "aspect": 0.8232,
+      "kind": "layer"
+    },
+    "thorClose": {
+      "aspect": 1.7808,
+      "kind": "photo"
+    },
+    "thorLast": {
+      "aspect": 1.4799,
+      "kind": "photo"
+    }
+  },
+  "words": [
+    {
+      "text": "Thor",
+      "start": 0,
+      "end": 0.24
+    },
+    {
+      "text": "had",
+      "start": 0.24,
+      "end": 0.44
+    },
+    {
+      "text": "Doctor",
+      "start": 0.44,
+      "end": 0.92
+    },
+    {
+      "text": "Doom",
+      "start": 0.92,
+      "end": 0.92
+    },
+    {
+      "text": "beaten,",
+      "start": 0.92,
+      "end": 1.18
+    },
+    {
+      "text": "so",
+      "start": 1.84,
+      "end": 1.96
+    },
+    {
+      "text": "why",
+      "start": 1.96,
+      "end": 2.16
+    },
+    {
+      "text": "did",
+      "start": 2.16,
+      "end": 2.32
+    },
+    {
+      "text": "he",
+      "start": 2.32,
+      "end": 2.4
+    },
+    {
+      "text": "stop?",
+      "start": 2.4,
+      "end": 2.72
+    },
+    {
+      "text": "With",
+      "start": 3.56,
+      "end": 3.7
+    },
+    {
+      "text": "all",
+      "start": 3.7,
+      "end": 3.9
+    },
+    {
+      "text": "of",
+      "start": 3.9,
+      "end": 4.04
+    },
+    {
+      "text": "Odin's",
+      "start": 4.04,
+      "end": 4.42
+    },
+    {
+      "text": "power,",
+      "start": 4.42,
+      "end": 4.7
+    },
+    {
+      "text": "he",
+      "start": 4.7,
+      "end": 5
+    },
+    {
+      "text": "could",
+      "start": 5,
+      "end": 5.14
+    },
+    {
+      "text": "have",
+      "start": 5.14,
+      "end": 5.22
+    },
+    {
+      "text": "killed",
+      "start": 5.22,
+      "end": 5.46
+    },
+    {
+      "text": "him.",
+      "start": 5.46,
+      "end": 5.72
+    },
+    {
+      "text": "Then",
+      "start": 6.4,
+      "end": 6.42
+    },
+    {
+      "text": "he",
+      "start": 6.42,
+      "end": 6.5
+    },
+    {
+      "text": "pulled",
+      "start": 6.5,
+      "end": 6.66
+    },
+    {
+      "text": "off",
+      "start": 6.66,
+      "end": 6.86
+    },
+    {
+      "text": "Doom's",
+      "start": 6.86,
+      "end": 7.26
+    },
+    {
+      "text": "mask.",
+      "start": 7.26,
+      "end": 7.44
+    },
+    {
+      "text": "Under",
+      "start": 8.26,
+      "end": 8.32
+    },
+    {
+      "text": "it",
+      "start": 8.32,
+      "end": 8.46
+    },
+    {
+      "text": "was",
+      "start": 8.46,
+      "end": 8.64
+    },
+    {
+      "text": "Tony",
+      "start": 9.08,
+      "end": 9.4
+    },
+    {
+      "text": "Stark's",
+      "start": 9.4,
+      "end": 9.84
+    },
+    {
+      "text": "face.",
+      "start": 9.84,
+      "end": 10.02
+    },
+    {
+      "text": "Thor",
+      "start": 10.96,
+      "end": 11.18
+    },
+    {
+      "text": "hesitated,",
+      "start": 11.18,
+      "end": 11.5
+    },
+    {
+      "text": "and",
+      "start": 12.34,
+      "end": 12.44
+    },
+    {
+      "text": "Doom",
+      "start": 12.44,
+      "end": 12.62
+    },
+    {
+      "text": "blasted",
+      "start": 12.62,
+      "end": 12.94
+    },
+    {
+      "text": "him",
+      "start": 12.94,
+      "end": 13.26
+    },
+    {
+      "text": "through",
+      "start": 13.26,
+      "end": 13.44
+    },
+    {
+      "text": "the",
+      "start": 13.44,
+      "end": 13.58
+    },
+    {
+      "text": "chest.",
+      "start": 13.58,
+      "end": 13.8
+    },
+    {
+      "text": "It's",
+      "start": 14.56,
+      "end": 14.72
+    },
+    {
+      "text": "the",
+      "start": 14.72,
+      "end": 14.8
+    },
+    {
+      "text": "only",
+      "start": 14.8,
+      "end": 15.02
+    },
+    {
+      "text": "death",
+      "start": 15.02,
+      "end": 15.36
+    },
+    {
+      "text": "in",
+      "start": 15.36,
+      "end": 15.54
+    },
+    {
+      "text": "the",
+      "start": 15.54,
+      "end": 15.62
+    },
+    {
+      "text": "film",
+      "start": 15.62,
+      "end": 15.84
+    },
+    {
+      "text": "with",
+      "start": 15.84,
+      "end": 16.1
+    },
+    {
+      "text": "visible",
+      "start": 16.1,
+      "end": 16.34
+    },
+    {
+      "text": "blood.",
+      "start": 16.34,
+      "end": 16.78
+    },
+    {
+      "text": "He'd",
+      "start": 17.42,
+      "end": 17.56
+    },
+    {
+      "text": "promised",
+      "start": 17.56,
+      "end": 17.76
+    },
+    {
+      "text": "his",
+      "start": 17.76,
+      "end": 18.06
+    },
+    {
+      "text": "daughter,",
+      "start": 18.06,
+      "end": 18.34
+    },
+    {
+      "text": "Love,",
+      "start": 18.34,
+      "end": 18.7
+    },
+    {
+      "text": "he'd",
+      "start": 18.7,
+      "end": 19.12
+    },
+    {
+      "text": "come",
+      "start": 19.12,
+      "end": 19.26
+    },
+    {
+      "text": "home.",
+      "start": 19.26,
+      "end": 19.52
+    },
+    {
+      "text": "He",
+      "start": 20.2,
+      "end": 20.3
+    },
+    {
+      "text": "stopped",
+      "start": 20.3,
+      "end": 20.48
+    },
+    {
+      "text": "for",
+      "start": 20.48,
+      "end": 20.78
+    },
+    {
+      "text": "a",
+      "start": 20.78,
+      "end": 20.8
+    },
+    {
+      "text": "face",
+      "start": 20.8,
+      "end": 21.02
+    },
+    {
+      "text": "he",
+      "start": 21.02,
+      "end": 21.22
+    },
+    {
+      "text": "knew.",
+      "start": 21.22,
+      "end": 21.42
+    }
+  ],
+  "fps": 30,
+  "duration": 23.33
+}

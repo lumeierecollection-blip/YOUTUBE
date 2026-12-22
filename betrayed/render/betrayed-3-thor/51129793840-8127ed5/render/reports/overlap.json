@@ -1,0 +1,25 @@
+{
+ "composition": "NrpShort",
+ "every_nth_frame": 3,
+ "frames_expected": 234,
+ "frames_checked": 234,
+ "frames_with_words_on_a_photo": 0,
+ "frames_with_cut_words": 0,
+ "problems": [],
+ "cut": [],
+ "seen": [
+  "stop",
+  "odin",
+  "only one",
+  "love"
+ ],
+ "photo_frames": {
+  "thorFig": 163,
+  "doomFig": 114,
+  "odin": 28,
+  "thorStorm": 23,
+  "tonyC": 84,
+  "doomMask": 20,
+  "doomHand": 39
+ }
+}

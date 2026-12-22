@@ -1,0 +1,40 @@
+{
+  "engine": "SousekiL/vox-style-video (Remotion 4.0.537), paper/grain/mark primitives from its src/collage modules",
+  "look": "one round arena and one instant: lightning and stones move until Thor stops, then hang in the air while the colour drains; around the arena stand what he was given, the mask that swings open, and the lit door he did not reach; every added word on the floor or in the band under the picture",
+  "scene_pictures": [
+    [
+      "thorFig",
+      "doomFig"
+    ],
+    [
+      "thorStorm",
+      "odin"
+    ],
+    [
+      "doomMask"
+    ],
+    [
+      "tonyC"
+    ],
+    [
+      "thorFig",
+      "doomHand"
+    ],
+    [
+      "thorFig",
+      "doomFig"
+    ],
+    [
+      "thorFig"
+    ],
+    [
+      "thorFig",
+      "doomFig",
+      "tonyC"
+    ]
+  ],
+  "one_file_in_two_slots": true,
+  "remotion_command": "remotion render src/nrp/index.ts NrpShort /home/runner/work/_temp/out/render/reports/remotion-raw.mp4 --concurrency=2 --timeout=180000 --pixel-format=yuv420p --log=info --gl=swangle",
+  "frames": 700,
+  "fps": 30
+}
