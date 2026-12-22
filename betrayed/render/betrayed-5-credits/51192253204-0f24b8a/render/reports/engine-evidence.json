@@ -1,0 +1,26 @@
+{
+  "engine": "SousekiL/vox-style-video (Remotion 4.0.537), paper/grain/mark primitives from its src/collage modules",
+  "look": "paper world after vox-style-video and the cinematic-camera skill (earlier comic page: the key art and the red Hulk reference still, two drawn record panels for Back in Black and All Caps, Doom for MF DOOM's persona, Professor X with the salute in a caption, the Savage Land cover and Battleworld footage; one camera over the page, yellow caption boxes",
+  "scene_pictures": [
+    [
+      "redHulk"
+    ],
+    [],
+    [],
+    [
+      "doomCastle"
+    ],
+    [
+      "xavier"
+    ],
+    [
+      "savage",
+      "worldC"
+    ]
+  ],
+  "one_file_in_two_slots": false,
+  "remotion_command": "remotion render src/nrp/index.ts NrpShort /home/runner/work/_temp/out/render/reports/remotion-raw.mp4 --concurrency=2 --timeout=180000 --pixel-format=yuv420p --log=info",
+  "frames": 944,
+  "fps": 30,
+  "console": []
+}

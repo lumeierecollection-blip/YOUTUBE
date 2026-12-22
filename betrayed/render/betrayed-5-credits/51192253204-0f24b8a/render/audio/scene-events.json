@@ -1,0 +1,40 @@
+[
+  {
+    "kind": "lowhit",
+    "t": 2.63,
+    "label": "red Hulk",
+    "visual": "red Hulk panel prints in",
+    "why": "tied to the visual event named",
+    "level": 0.45
+  },
+  {
+    "kind": "shutter",
+    "t": 8.64,
+    "label": "the record",
+    "visual": "first record panel spins up",
+    "why": "tied to the visual event named"
+  },
+  {
+    "kind": "shutter",
+    "t": 12.64,
+    "label": "the second record",
+    "visual": "second record panel spins up",
+    "why": "tied to the visual event named"
+  },
+  {
+    "kind": "paper",
+    "t": 21.58,
+    "label": "the salute",
+    "visual": "Professor X panel prints in",
+    "why": "tied to the visual event named",
+    "level": 0.4
+  },
+  {
+    "kind": "lowhit",
+    "t": 26.93,
+    "label": "Battleworld",
+    "visual": "Battleworld footage panel",
+    "why": "tied to the visual event named",
+    "level": 0.45
+  }
+]
