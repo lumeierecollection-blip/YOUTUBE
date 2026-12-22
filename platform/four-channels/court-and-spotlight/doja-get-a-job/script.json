@@ -1,0 +1,1660 @@
+{
+ "_note": "Written by platform/four-channels/film.py from film.txt; edit that file. Each sentence is spoken in chunks [text, speed, pause after in seconds]. Tags: fact = documented record; quote = a named person's or document's own words; reported = news reporting, attributed in the sentence; allegation = an accusation, attributed, not presented as established; disputed = sources or historians disagree, and the sentence says so; test = measured in our own test; analysis = this channel's own reading, worded as such; scene = describes what is on screen or links two parts.",
+ "title": "Doja Cat Told Her Fans to Get a Job. Then She Needed Them.",
+ "voice": "af_heart",
+ "lang": "en-us",
+ "lead_in": 0.6,
+ "default_speed": 1.0,
+ "lexicon": {
+  "Doja": "dˈoʊdʒə",
+  "Dlamini": "dləmˈiːni",
+  "Amala": "əmˈɑːlə",
+  "Kittenz": "kˈɪtnz",
+  "Asunción": "ˌɑːsuːnsjˈoʊn",
+  "Choupette": "ʃuːpˈɛt",
+  "Ebro": "ˈiːbɹoʊ",
+  "Vie": "vˈiː",
+  "Minaj": "mɪnˈɑːʒ",
+  "Auckland": "ˈɔːklənd"
+ },
+ "chapters": [
+  {
+   "id": "open",
+   "title": null,
+   "sentences": [
+    {
+     "id": "o1",
+     "tag": "reported",
+     "src": [
+      "S01",
+      "S02"
+     ],
+     "chunks": [
+      [
+       "In July twenty twenty-three, one of the biggest pop stars in the world told her own fans",
+       1.0,
+       0.22
+      ],
+      [
+       "to get off their phones,",
+       1.0,
+       0.2
+      ],
+      [
+       "get a job,",
+       1.0,
+       0.2
+      ],
+      [
+       "and help their parents with the house.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "o2",
+     "tag": "reported",
+     "src": [
+      "S01"
+     ],
+     "chunks": [
+      [
+       "Within days, more than two hundred and thirty thousand people had stopped following her.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "o3",
+     "tag": "reported",
+     "src": [
+      "S08"
+     ],
+     "chunks": [
+      [
+       "Seven weeks later, she had the number one song in America.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "o4",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "So that should be the end of it.",
+       1.0,
+       0.22
+      ],
+      [
+       "She insulted the fans, the fans left,",
+       1.0,
+       0.3
+      ],
+      [
+       "and it didn't matter.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "o5",
+     "tag": "reported",
+     "src": [
+      "S16"
+     ],
+     "chunks": [
+      [
+       "Except that in December twenty twenty-six, she wrote to those fans again.",
+       1.0,
+       0.5
+      ],
+      [
+       "And this time she said",
+       1.0,
+       0.22
+      ],
+      [
+       "she could not have made it through the year without them.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "o6",
+     "tag": "scene",
+     "src": [],
+     "chunks": [
+      [
+       "This is a story about one word.",
+       1.0,
+       0.4
+      ],
+      [
+       "Who invented it,",
+       1.0,
+       0.22
+      ],
+      [
+       "who got to use it,",
+       1.0,
+       0.3
+      ],
+      [
+       "and what it cost to take it back.",
+       1.0,
+       0.38
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "title": "Kittens or Cubs",
+   "number": "1",
+   "sentences": [
+    {
+     "id": "c1a",
+     "tag": "fact",
+     "src": [
+      "S06"
+     ],
+     "chunks": [
+      [
+       "Her name is Amala Ratna Zandile Dlamini.",
+       1.0,
+       0.5
+      ],
+      [
+       "Remember that name. It becomes part of the fight.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c1b",
+     "tag": "fact",
+     "src": [
+      "S06"
+     ],
+     "chunks": [
+      [
+       "In August twenty eighteen, she posted a homemade video about being a cow.",
+       1.0,
+       0.22
+      ],
+      [
+       "It was called Moo. It passed three million views in a week.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c1c",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "That was the deal from the first day.",
+       1.0,
+       0.22
+      ],
+      [
+       "She was funny, she was strange,",
+       1.0,
+       0.3
+      ],
+      [
+       "and she was online, talking to the same people who were laughing.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c1d",
+     "tag": "fact",
+     "src": [
+      "S06"
+     ],
+     "chunks": [
+      [
+       "By May twenty twenty she had a number one single,",
+       1.0,
+       0.22
+      ],
+      [
+       "Say So, in a remix with Nicki Minaj.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c1e",
+     "tag": "reported",
+     "src": [
+      "S04"
+     ],
+     "chunks": [
+      [
+       "And a fan base that size wants a name.",
+       1.0,
+       0.22
+      ],
+      [
+       "Two were going around online. Cubs.",
+       1.0,
+       0.3
+      ],
+      [
+       "And Kittens, with a Z.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c1f",
+     "tag": "quote",
+     "src": [
+      "S04"
+     ],
+     "chunks": [
+      [
+       "She put it to a vote.",
+       1.0,
+       0.22
+      ],
+      [
+       "Because, she wrote,",
+       1.0,
+       0.3
+      ],
+      [
+       "I don't feel morally right pet-naming you guys.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c1g",
+     "tag": "reported",
+     "src": [
+      "S04"
+     ],
+     "chunks": [
+      [
+       "According to screenshots of the poll, which has since been deleted,",
+       1.0,
+       0.22
+      ],
+      [
+       "seventy-four percent chose Kittens.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c1h",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "So hold on to this.",
+       1.0,
+       0.5
+      ],
+      [
+       "She didn't think of the word.",
+       1.0,
+       0.22
+      ],
+      [
+       "But she wrote the question,",
+       1.0,
+       0.3
+      ],
+      [
+       "and she counted the answer.",
+       1.0,
+       0.38
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "Unfollow Me",
+   "number": "2",
+   "sentences": [
+    {
+     "id": "c2a",
+     "tag": "fact",
+     "src": [
+      "S06"
+     ],
+     "chunks": [
+      [
+       "The next two years were enormous.",
+       1.0,
+       0.22
+      ],
+      [
+       "Her album Planet Her opened at number two, and it gave her Kiss Me More.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c2b",
+     "tag": "reported",
+     "src": [
+      "S05",
+      "S04"
+     ],
+     "chunks": [
+      [
+       "Then, in March twenty twenty-two, she flew to Paraguay to play a festival.",
+       1.0,
+       0.22
+      ],
+      [
+       "A storm came in,",
+       1.0,
+       0.2
+      ],
+      [
+       "and her night was cancelled.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c2c",
+     "tag": "reported",
+     "src": [
+      "S05"
+     ],
+     "chunks": [
+      [
+       "Fans had waited outside her hotel.",
+       1.0,
+       0.22
+      ],
+      [
+       "Then they saw nothing about them on her page.",
+       1.0,
+       0.5
+      ],
+      [
+       "One wrote,",
+       1.0,
+       0.3
+      ],
+      [
+       "not a single photo being in Paraguay, not a single tweet.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c2d",
+     "tag": "reported",
+     "src": [
+      "S04",
+      "S05"
+     ],
+     "chunks": [
+      [
+       "She apologised.",
+       1.0,
+       0.5
+      ],
+      [
+       "Too late, one fan said.",
+       1.0,
+       0.5
+      ],
+      [
+       "And then she took the apology back.",
+       1.0,
+       0.4
+      ],
+      [
+       "I'm not sorry.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c2e",
+     "tag": "quote",
+     "src": [
+      "S05"
+     ],
+     "chunks": [
+      [
+       "What came next was a resignation.",
+       1.0,
+       0.22
+      ],
+      [
+       "Everything is dead to me, music is dead.",
+       1.0,
+       0.4
+      ],
+      [
+       "I don't need you to believe in me anymore.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c2f",
+     "tag": "reported",
+     "src": [
+      "S05"
+     ],
+     "chunks": [
+      [
+       "And the post ended with two words.",
+       1.0,
+       0.5
+      ],
+      [
+       "Unfollow me.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c2g",
+     "tag": "fact",
+     "src": [
+      "S07",
+      "S06",
+      "S01"
+     ],
+     "chunks": [
+      [
+       "She didn't quit.",
+       1.0,
+       0.22
+      ],
+      [
+       "Twelve days after that storm, she won a Grammy.",
+       1.0,
+       0.5
+      ],
+      [
+       "And a year later, they were still calling themselves Kittens.",
+       1.0,
+       0.38
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": "Get a Job",
+   "number": "3",
+   "sentences": [
+    {
+     "id": "c3a",
+     "tag": "reported",
+     "src": [
+      "S01"
+     ],
+     "chunks": [
+      [
+       "In May twenty twenty-three, she turned on her own hits.",
+       1.0,
+       0.22
+      ],
+      [
+       "Her last two albums were cash grabs, she wrote. Mediocre pop.",
+       1.0,
+       0.3
+      ],
+      [
+       "And you all fell for it.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c3b",
+     "tag": "reported",
+     "src": [
+      "S01",
+      "S02"
+     ],
+     "chunks": [
+      [
+       "Fair enough. Artists outgrow things.",
+       1.0,
+       0.5
+      ],
+      [
+       "But that same month she went to the Met Gala dressed as a cat,",
+       1.0,
+       0.22
+      ],
+      [
+       "and answered questions in meows.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c3c",
+     "tag": "reported",
+     "src": [
+      "S02",
+      "S01"
+     ],
+     "chunks": [
+      [
+       "Then came one weekend in July, on Threads.",
+       1.0,
+       0.22
+      ],
+      [
+       "Some fans had put her legal name in their usernames.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c3d",
+     "tag": "quote",
+     "src": [
+      "S01"
+     ],
+     "chunks": [
+      [
+       "You making my government name your screen name, she wrote,",
+       1.0,
+       0.3
+      ],
+      [
+       "is creepy.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c3e",
+     "tag": "quote",
+     "src": [
+      "S01",
+      "S02"
+     ],
+     "chunks": [
+      [
+       "Then the word itself.",
+       1.0,
+       0.22
+      ],
+      [
+       "If you call yourself a Kitten,",
+       1.0,
+       0.3
+      ],
+      [
+       "that means you need to get off your phone,",
+       1.0,
+       0.2
+      ],
+      [
+       "and get a job,",
+       1.0,
+       0.2
+      ],
+      [
+       "and help your parents with the house.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c3f",
+     "tag": "reported",
+     "src": [
+      "S01"
+     ],
+     "chunks": [
+      [
+       "A fan wrote back.",
+       1.0,
+       0.3
+      ],
+      [
+       "We are only using the name you gave us.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c3g",
+     "tag": "quote",
+     "src": [
+      "S02"
+     ],
+     "chunks": [
+      [
+       "A fan account asked what it should call itself instead.",
+       1.0,
+       0.5
+      ],
+      [
+       "Just delete the entire account, she answered,",
+       1.0,
+       0.3
+      ],
+      [
+       "and rethink everything.",
+       1.0,
+       0.4
+      ],
+      [
+       "It's never too late.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c3h",
+     "tag": "quote",
+     "src": [
+      "S02"
+     ],
+     "chunks": [
+      [
+       "Another asked her to say that she loved them.",
+       1.0,
+       0.5
+      ],
+      [
+       "I don't, though.",
+       1.0,
+       0.4
+      ],
+      [
+       "Because I don't even know y'all.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c3i",
+     "tag": "reported",
+     "src": [
+      "S01"
+     ],
+     "chunks": [
+      [
+       "Two warnings.",
+       1.0,
+       0.22
+      ],
+      [
+       "These posts were deleted, and Billboard said it could not check them for itself.",
+       1.0,
+       0.22
+      ],
+      [
+       "We are reading them as the press printed them.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c3j",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "And she had a point.",
+       1.0,
+       0.5
+      ],
+      [
+       "A stranger really was using her legal name.",
+       1.0,
+       0.22
+      ],
+      [
+       "And she really didn't know them.",
+       1.0,
+       0.4
+      ],
+      [
+       "That is what a fan is. Somebody you've never met.",
+       1.0,
+       0.38
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "title": "The Unpaid Staff",
+   "number": "4",
+   "sentences": [
+    {
+     "id": "c4a",
+     "tag": "reported",
+     "src": [
+      "S03"
+     ],
+     "chunks": [
+      [
+       "But look at who walked out.",
+       1.0,
+       0.5
+      ],
+      [
+       "It wasn't the casual listeners.",
+       1.0,
+       0.22
+      ],
+      [
+       "It was the accounts called Doja News, The Kittens Room, and Doja H Q's.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c4b",
+     "tag": "quote",
+     "src": [
+      "S03"
+     ],
+     "chunks": [
+      [
+       "The person behind The Kittens Room is called Amir.",
+       1.0,
+       0.22
+      ],
+      [
+       "We do so much campaigning and promotion for her, they told NBC News.",
+       1.0,
+       0.5
+      ],
+      [
+       "It's a fifty-fifty thing.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c4c",
+     "tag": "reported",
+     "src": [
+      "S03"
+     ],
+     "chunks": [
+      [
+       "The year before, Amir had met her.",
+       1.0,
+       0.22
+      ],
+      [
+       "And she had told them she loved the page.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c4d",
+     "tag": "quote",
+     "src": [
+      "S03"
+     ],
+     "chunks": [
+      [
+       "Switching the account off, Amir said, was a message.",
+       1.0,
+       0.3
+      ],
+      [
+       "That the support can stop for her anytime.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c4e",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "And now the number everyone printed.",
+       1.0,
+       0.4
+      ],
+      [
+       "Because it's smaller than it sounds.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c4f",
+     "tag": "reported",
+     "src": [
+      "S01"
+     ],
+     "chunks": [
+      [
+       "Two hundred and thirty-seven thousand, seven hundred and fifty-eight people left.",
+       1.0,
+       0.22
+      ],
+      [
+       "Twenty-five point seven million",
+       1.0,
+       0.2
+      ],
+      [
+       "stayed.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c4g",
+     "tag": "reported",
+     "src": [
+      "S01"
+     ],
+     "chunks": [
+      [
+       "And searches for her name went up",
+       1.0,
+       0.2
+      ],
+      [
+       "by eighty-two percent.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c4h",
+     "tag": "quote",
+     "src": [
+      "S10"
+     ],
+     "chunks": [
+      [
+       "In the middle of August she said how it felt.",
+       1.0,
+       0.22
+      ],
+      [
+       "Seeing all these people unfollow, she wrote,",
+       1.0,
+       0.22
+      ],
+      [
+       "makes me feel like I've defeated a large beast that's been holding me down for so long.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c4i",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "In twenty twenty-two she had asked them to unfollow her.",
+       1.0,
+       0.4
+      ],
+      [
+       "Now some of them had.",
+       1.0,
+       0.3
+      ],
+      [
+       "And she called it freedom.",
+       1.0,
+       0.38
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "title": "Number One",
+   "number": "5",
+   "sentences": [
+    {
+     "id": "c5a",
+     "tag": "fact",
+     "src": [
+      "S09",
+      "S08"
+     ],
+     "chunks": [
+      [
+       "Twelve days after that weekend, she released Paint the Town Red.",
+       1.0,
+       0.22
+      ],
+      [
+       "It is built on Walk On By, which Dionne Warwick sang in nineteen sixty-four.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c5b",
+     "tag": "reported",
+     "src": [
+      "S08"
+     ],
+     "chunks": [
+      [
+       "It came in at number fifteen.",
+       1.0,
+       0.22
+      ],
+      [
+       "Four weeks after that, it was number one.",
+       1.0,
+       0.5
+      ],
+      [
+       "The first rap song at the top in more than a year.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c5c",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "So here's the easy ending.",
+       1.0,
+       0.3
+      ],
+      [
+       "Insult your fans, get the headlines, go to number one.",
+       1.0,
+       0.5
+      ],
+      [
+       "It's a great story.",
+       1.0,
+       0.4
+      ],
+      [
+       "And the dates don't support it.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c5d",
+     "tag": "fact",
+     "src": [
+      "S09"
+     ],
+     "chunks": [
+      [
+       "She had teased that song in April.",
+       1.0,
+       0.22
+      ],
+      [
+       "And she played it in full on July the eighteenth,",
+       1.0,
+       0.22
+      ],
+      [
+       "while painting a canvas red.",
+       1.0,
+       0.4
+      ],
+      [
+       "That was five days before the fight.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c5e",
+     "tag": "reported",
+     "src": [
+      "S08",
+      "S09"
+     ],
+     "chunks": [
+      [
+       "Billboard gave the credit to TikTok and to radio.",
+       1.0,
+       0.22
+      ],
+      [
+       "Nobody we read could show that the insult sold a single stream.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c5f",
+     "tag": "fact",
+     "src": [
+      "S11",
+      "S06"
+     ],
+     "chunks": [
+      [
+       "And that same month there was a second number.",
+       1.0,
+       0.5
+      ],
+      [
+       "The album, Scarlet. Seventy-two thousand in its first week.",
+       1.0,
+       0.5
+      ],
+      [
+       "Planet Her had opened with a hundred and nine.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c5g",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "We can't prove why. It was a harder record, and it was hip hop, not pop.",
+       1.0,
+       0.5
+      ],
+      [
+       "But think about who does what.",
+       1.0,
+       0.22
+      ],
+      [
+       "Millions of strangers will stream one song.",
+       1.0,
+       0.4
+      ],
+      [
+       "It's the people with a silly name for themselves who show up for the album.",
+       1.0,
+       0.38
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "title": "I Don't Need You",
+   "number": "6",
+   "sentences": [
+    {
+     "id": "c6a",
+     "tag": "reported",
+     "src": [
+      "S12"
+     ],
+     "chunks": [
+      [
+       "In December twenty twenty-three, she sat down with Apple Music to set one thing straight.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c6b",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "And she's right.",
+       1.0,
+       0.3
+      ],
+      [
+       "We looked.",
+       1.0,
+       0.22
+      ],
+      [
+       "The posts say she didn't love them, and didn't know them.",
+       1.0,
+       0.3
+      ],
+      [
+       "None that we read says hate.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c6c",
+     "tag": "reported",
+     "src": [
+      "S12"
+     ],
+     "chunks": [
+      [
+       "She said she liked to play with it, as a meme.",
+       1.0,
+       0.22
+      ],
+      [
+       "And if people don't see the joke,",
+       1.0,
+       0.22
+      ],
+      [
+       "it's not my responsibility to have them understand.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c6d",
+     "tag": "fact",
+     "src": [
+      "S06"
+     ],
+     "chunks": [
+      [
+       "In September twenty twenty-five came another album, Vie, and a return to pop.",
+       1.0,
+       0.22
+      ],
+      [
+       "It opened with fifty-seven thousand.",
+       1.0,
+       0.3
+      ],
+      [
+       "Lower again.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c6e",
+     "tag": "reported",
+     "src": [
+      "S13"
+     ],
+     "chunks": [
+      [
+       "In November the tour opened in Auckland.",
+       1.0,
+       0.22
+      ],
+      [
+       "Fans complained online. No story. No visuals.",
+       1.0,
+       0.2
+      ],
+      [
+       "No costume changes.",
+       1.0,
+       0.5
+      ],
+      [
+       "One hoped she would listen to the criticism.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c6f",
+     "tag": "quote",
+     "src": [
+      "S13"
+     ],
+     "chunks": [
+      [
+       "I won't, she wrote.",
+       1.0,
+       0.4
+      ],
+      [
+       "And I don't need you.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c6g",
+     "tag": "quote",
+     "src": [
+      "S13"
+     ],
+     "chunks": [
+      [
+       "She said she wasn't a Broadway act, or their costume monkey.",
+       1.0,
+       0.22
+      ],
+      [
+       "You are not the artist.",
+       1.0,
+       0.3
+      ],
+      [
+       "You are the watcher.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c6h",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "So that's three times in four years.",
+       1.0,
+       0.3
+      ],
+      [
+       "Paraguay, the Kittens, Auckland.",
+       1.0,
+       0.22
+      ],
+      [
+       "Fans complain, and the answer is always some version of,",
+       1.0,
+       0.3
+      ],
+      [
+       "I don't need you.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c6i",
+     "tag": "quote",
+     "src": [
+      "S14",
+      "S17"
+     ],
+     "chunks": [
+      [
+       "Then in March, in Vogue, she explained it better than anybody had.",
+       1.0,
+       0.22
+      ],
+      [
+       "When I feel that I'm threatened, she said, even though it may not be a threat at all,",
+       1.0,
+       0.22
+      ],
+      [
+       "I feel like I have to defend my creative choices.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c6j",
+     "tag": "quote",
+     "src": [
+      "S17"
+     ],
+     "chunks": [
+      [
+       "And then I give those people power, even though they could be anybody.",
+       1.0,
+       0.22
+      ],
+      [
+       "They could have Cheeto dust on their fingers,",
+       1.0,
+       0.3
+      ],
+      [
+       "and have no job.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c6k",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "There it is again.",
+       1.0,
+       0.3
+      ],
+      [
+       "The job.",
+       1.0,
+       0.5
+      ],
+      [
+       "But this time the joke is on her as well.",
+       1.0,
+       0.38
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "title": "My Fans",
+   "number": "7",
+   "sentences": [
+    {
+     "id": "c7a",
+     "tag": "reported",
+     "src": [
+      "S15"
+     ],
+     "chunks": [
+      [
+       "On the first of December, the tour ended at Madison Square Garden.",
+       1.0,
+       0.22
+      ],
+      [
+       "It was the last of sixty-three nights.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c7b",
+     "tag": "reported",
+     "src": [
+      "S15"
+     ],
+     "chunks": [
+      [
+       "She came out in silver body paint.",
+       1.0,
+       0.22
+      ],
+      [
+       "Her heels kept giving out, and once the whole show stopped to fix them.",
+       1.0,
+       0.5
+      ],
+      [
+       "Billboard called it the year's most rewarding and captivating pop spectacle.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c7c",
+     "tag": "reported",
+     "src": [
+      "S15"
+     ],
+     "chunks": [
+      [
+       "And near the end, she played a little of Moo.",
+       1.0,
+       0.22
+      ],
+      [
+       "Her dancers wore cow print.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c7d",
+     "tag": "quote",
+     "src": [
+      "S16"
+     ],
+     "chunks": [
+      [
+       "Two weeks later she posted a short film of the tour.",
+       1.0,
+       0.5
+      ],
+      [
+       "This has been a hard year, she wrote,",
+       1.0,
+       0.22
+      ],
+      [
+       "but I couldn't have made it through without my fans,",
+       1.0,
+       0.3
+      ],
+      [
+       "and my dedicated and loving team by my side.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c7e",
+     "tag": "reported",
+     "src": [
+      "S16"
+     ],
+     "chunks": [
+      [
+       "And in that film she had put a fan, talking about the show.",
+       1.0,
+       0.22
+      ],
+      [
+       "Non-stop. No breaks.",
+       1.0,
+       0.2
+      ],
+      [
+       "No costume change.",
+       1.0,
+       0.4
+      ],
+      [
+       "Who's doing it like this?",
+       1.0,
+       0.3
+      ],
+      [
+       "Nobody.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c7f",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "The complaint from Auckland,",
+       1.0,
+       0.3
+      ],
+      [
+       "turned into a compliment.",
+       1.0,
+       0.5
+      ],
+      [
+       "And the watcher was on the screen.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c7g",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "Now, she didn't apologise. In everything we read for this film,",
+       1.0,
+       0.22
+      ],
+      [
+       "we never found her taking back those posts from twenty twenty-three.",
+       1.0,
+       0.5
+      ],
+      [
+       "And a thank-you at the end of a tour is what every star writes.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c7h",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "But look at the word.",
+       1.0,
+       0.5
+      ],
+      [
+       "In twenty twenty she let them choose a name.",
+       1.0,
+       0.22
+      ],
+      [
+       "In twenty twenty-three she took it away.",
+       1.0,
+       0.22
+      ],
+      [
+       "This month she used two words of her own.",
+       1.0,
+       0.5
+      ],
+      [
+       "My fans.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c7i",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "She told them to get off their phones.",
+       1.0,
+       0.3
+      ],
+      [
+       "They never did.",
+       1.0,
+       0.5
+      ],
+      [
+       "She told them to get a job.",
+       1.0,
+       0.5
+      ],
+      [
+       "And somebody, clearly, has one.",
+       1.0,
+       0.22
+      ],
+      [
+       "Because sixty-three nights of tickets",
+       1.0,
+       0.3
+      ],
+      [
+       "don't pay for themselves.",
+       1.0,
+       0.38
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

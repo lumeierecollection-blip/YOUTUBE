@@ -1,0 +1,19 @@
+{
+ "_note": "Silences: 'gaps' before a sentence hold chapter cards; 'bites' after a sentence hold real recorded voices.",
+ "gaps": {
+  "c1a": 2.4,
+  "c2a": 2.4,
+  "c3a": 2.4,
+  "c4a": 2.4,
+  "c5a": 2.4,
+  "c6a": 2.4,
+  "c7a": 2.4
+ },
+ "bites": {
+  "c6a": {
+   "id": "apple-bite",
+   "after_chunk": 0,
+   "dur": 7.0
+  }
+ }
+}
