@@ -140,13 +140,19 @@ def prep_audio_assets(OUT):
     """soundbites (cut from news footage with their own sound) and effects (CC0 / CC BY, licence re-read)."""
     aud = J("audio.json")
     A = os.path.join(OUT, "audio"); os.makedirs(A, exist_ok=True)
-    rows = []
+    rows, full = [], {}
     for key, b in aud.get("bites", {}).items():
         url = resolve_page_video(b["page"], b.get("pick", 0), b.get("match")) if b.get("page_video") else b["url"]
         dst = os.path.join(A, f"bite-{key}.wav")
-        sh("ffmpeg", "-y", "-v", "error", "-user_agent", BROWSER_UA, "-ss", str(b["ss"]), "-i", url, "-t", str(b["t"]), "-vn", "-ac", "2", "-ar", "48000",
+        # Seeking inside these HLS streams can return no audio at all, so read each stream once and cut from the file.
+        if url not in full:
+            full[url] = os.path.join(A, f"full-{len(full)}.wav")
+            sh("ffmpeg", "-y", "-v", "error", "-user_agent", BROWSER_UA, "-i", url, "-map", "0:a:0", "-vn", "-af", "aresample=async=1:first_pts=0", "-ac", "2", "-ar", "48000", full[url], timeout=900)
+        sh("ffmpeg", "-y", "-v", "error", "-ss", str(b["ss"]), "-t", str(b["t"]), "-i", full[url],
            "-af", f"afade=t=in:d={b.get('fade_in', 0.08)},afade=t=out:st={b['t'] - b.get('fade_out', 0.25):.3f}:d={b.get('fade_out', 0.25)}", dst, timeout=900)
+        if dur(dst) < b["t"] - 0.5: raise SystemExit(f"bite {key}: only {dur(dst):.2f} s of {b['t']} s at {b['ss']} s")
         rows.append({"kind": "soundbite", "key": key, "page": b["page"], "url": url, "in_s": b["ss"], "len_s": b["t"], "credit": b["credit"], "words": b.get("words"), "sha256": sha(dst)})
+    for f in full.values(): os.remove(f)
     for key, s in aud.get("sfx", {}).items():
         lic = s.get("licence")
         if s.get("openverse_id"):
@@ -211,13 +217,13 @@ def bite_words(OUT, T):
     import difflib
     from faster_whisper import WhisperModel
     aud = J("audio.json")["bites"]
-    model, out = None, []
+    model, out, bad = None, [], []
     for b in T["bites"]:
         cap = aud[b["id"]].get("caption", "")
         if not cap: continue
         model = model or WhisperModel("small.en", device="cpu", compute_type="int8")
         segs, _ = model.transcribe(os.path.join(OUT, "audio", f"bite-{b['id']}.wav"), word_timestamps=True, language="en",
-                                   beam_size=5, vad_filter=False, condition_on_previous_text=False)
+                                   beam_size=5, vad_filter=False, condition_on_previous_text=False, no_speech_threshold=None)
         heard = [(norm(w.word), w.start, w.end) for s in segs for w in s.words if norm(w.word)]
         toks = cap.split()
         times = [None] * len(toks)
@@ -226,7 +232,7 @@ def bite_words(OUT, T):
             for k in range(n): times[i + k] = (heard[j + k][1], heard[j + k][2])
         matched = sum(1 for x in times if x)
         log("bite caption", b["id"], f"{matched}/{len(toks)} words matched; heard:", " ".join(h[0] for h in heard))
-        if matched < 0.6 * len(toks): raise SystemExit(f"bite {b['id']}: caption does not match the recording")
+        if matched < 0.6 * len(toks): bad.append(b["id"]); continue
         i, prev, end = 0, heard[0][1], b["end"] - b["start"]
         while i < len(toks):  # words the recogniser missed share the gap between their neighbours
             if times[i]: prev = times[i][1]; i += 1; continue
@@ -236,6 +242,7 @@ def bite_words(OUT, T):
             for k in range(i, j): times[k] = (prev + (k - i) * step, prev + (k - i + 1) * step)
             i = j
         out += [{"text": w, "start": round(b["start"] + a, 3), "end": round(b["start"] + min(z, end), 3), "bite": True} for w, (a, z) in zip(toks, times)]
+    if bad: raise SystemExit(f"bite captions that do not match their recording: {', '.join(bad)}")
     return out
 
 
