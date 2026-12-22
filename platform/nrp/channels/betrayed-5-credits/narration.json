@@ -19,41 +19,26 @@
  "scenes": {
   "hook": [
    [
-    "If you left Avengers: Doomsday",
+    "After the credits of Avengers: Doomsday,",
     1.03,
-    0.1
+    0.16
    ],
    [
-    "when the credits started, you missed three things.",
-    1,
-    0.45
-   ],
-   [
-    "at the credits, you missed three things.",
-    1,
+    "a red Hulk rides a red dinosaur across a green field.",
+    0.98,
     0.45
    ]
   ],
   "acdc": [
    [
-    "First, Back in Black by ACDC plays as the end credits begin.",
-    1.03,
-    0.4
-   ],
-   [
-    "First, ACDC's Back in Black plays as the end credits begin.",
+    "On the way there, the end credits begin with Back in Black by ACDC.",
     1.03,
     0.4
    ]
   ],
-  "doom": [
+  "caps": [
    [
     "Then it switches to All Caps, by Madvillain, the duo with MF DOOM.",
-    1.03,
-    0.4
-   ],
-   [
-    "Then it switches to All Caps, by MF DOOM's duo Madvillain.",
     1.03,
     0.4
    ]
@@ -63,47 +48,30 @@
     "The rapper based his whole stage persona on Doctor Doom.",
     1.03,
     0.4
-   ],
-   [
-    "The rapper built his stage persona on Doctor Doom.",
-    1.03,
-    0.4
    ]
   ],
-  "stewart": [
+  "salute": [
    [
-    "Midway through, the film salutes Patrick Stewart: our Professor, our Captain.",
-    1.03,
-    0.4
-   ],
-   [
-    "Mid-credits, the film salutes Patrick Stewart: our Professor, our Captain.",
-    1.03,
-    0.4
-   ]
-  ],
-  "hulk": [
-   [
-    "And at the very end,",
+    "Midway through the credits, the film salutes Patrick Stewart:",
     1.02,
-    0.15
+    0.2
    ],
    [
-    "a red Hulk rides a red dinosaur across a green field.",
-    0.96,
+    "our Professor, our Captain.",
+    0.92,
     0.45
-   ],
-   [
-    "At the very end, a red Hulk rides a red dinosaur across a green field.",
-    1.03,
-    0.4
    ]
   ],
   "battle": [
    [
-    "Den of Geek links it to Battleworld, the planet Doom rules in Secret Wars.",
-    1.03,
-    0.4
+    "And that Hulk?",
+    1.0,
+    0.25
+   ],
+   [
+    "Den of Geek links the scene to Battleworld, a dystopia ruled by Doctor Doom.",
+    1.02,
+    0.5
    ]
   ]
  }
