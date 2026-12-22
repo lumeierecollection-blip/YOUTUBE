@@ -1,0 +1,739 @@
+{
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "Doctor Doom once wondered if he was Kang.",
+      "start": 0,
+      "end": 2.92,
+      "b": {
+        "wo": 0.78,
+        "ka": 1.86
+      },
+      "credit": "FANTASTIC FOUR ANNUAL #2, 1964 · LEE, KIRBY · © MARVEL",
+      "pics": [
+        "faces"
+      ],
+      "said": [
+        "wo",
+        "ka"
+      ]
+    },
+    {
+      "id": "meet",
+      "text": "In nineteen sixty-four, he met a pharaoh from the future, named Rama-Tut.",
+      "start": 2.92,
+      "end": 7.3,
+      "b": {
+        "si": 0.693,
+        "ph": 1.64,
+        "fu": 2.26,
+        "ra": 3.24
+      },
+      "credit": "FANTASTIC FOUR ANNUAL #2, 1964 · LEE, KIRBY · © MARVEL",
+      "pics": [
+        "space",
+        "rama"
+      ],
+      "said": [
+        "si",
+        "ph",
+        "fu",
+        "ra"
+      ]
+    },
+    {
+      "id": "same",
+      "text": "What if, Doom asked, we're the same man?",
+      "start": 7.3,
+      "end": 10,
+      "b": {
+        "wh": 0.02,
+        "sa": 1.56,
+        "mn": 1.78
+      },
+      "credit": "FANTASTIC FOUR ANNUAL #2, 1964 · LEE, KIRBY · © MARVEL",
+      "pics": [
+        "whatif"
+      ],
+      "said": [
+        "wh",
+        "sa",
+        "mn"
+      ]
+    },
+    {
+      "id": "rule",
+      "text": "And if one of them was slain, the other would perish too.",
+      "start": 10,
+      "end": 13.24,
+      "b": {
+        "sl": 0.74,
+        "ot": 1.62,
+        "pe": 1.94
+      },
+      "credit": "FANTASTIC FOUR ANNUAL #2, 1964 · LEE, KIRBY · © MARVEL",
+      "pics": [
+        "rule"
+      ],
+      "said": [
+        "sl",
+        "ot",
+        "pe"
+      ]
+    },
+    {
+      "id": "kang",
+      "text": "That pharaoh went on to become Kang the Conqueror.",
+      "start": 13.24,
+      "end": 15.62,
+      "b": {
+        "ph": 0.08,
+        "ka": 1.02
+      },
+      "credit": "FANTASTIC FOUR ANNUAL #2, 1964 · LEE, KIRBY · © MARVEL  ·  MARVEL STUDIOS VIA COMICBOOKMOVIE",
+      "pics": [
+        "rama",
+        "kangQ"
+      ],
+      "said": [
+        "ph",
+        "ka"
+      ]
+    },
+    {
+      "id": "slay",
+      "text": "Twenty years later, Doom gives an order: Ultron, slay Kang!",
+      "start": 15.62,
+      "end": 20.38,
+      "b": {
+        "tw": 0.02,
+        "ul": 3.06,
+        "sl": 3.06,
+        "ka": 3.36
+      },
+      "credit": "SECRET WARS #4, 1984 · SHOOTER, LAYTON · © MARVEL",
+      "pics": [
+        "order"
+      ],
+      "said": [
+        "tw",
+        "ul",
+        "sl",
+        "ka"
+      ]
+    },
+    {
+      "id": "fool",
+      "text": "Kang begs: you'll need me later, you fool!",
+      "start": 20.38,
+      "end": 22.58,
+      "b": {
+        "yo": 0.46,
+        "la": 0.86,
+        "fo": 1.3
+      },
+      "credit": "SECRET WARS #4, 1984 · SHOOTER, LAYTON · © MARVEL",
+      "pics": [
+        "blast"
+      ],
+      "said": [
+        "yo",
+        "la",
+        "fo"
+      ]
+    },
+    {
+      "id": "two",
+      "text": "But Doom's still standing, so by his own rule, they're two different men.",
+      "start": 22.58,
+      "end": 26.28,
+      "b": {
+        "st": 0.66,
+        "ru": 2.12,
+        "tw": 3,
+        "di": 3.18,
+        "mn": 3.4
+      },
+      "credit": "SECRET WARS #4, 1984 · SHOOTER, LAYTON · © MARVEL  ·  FANTASTIC FOUR ANNUAL #2, 1964 · LEE, KIRBY · © MARVEL",
+      "pics": [
+        "stands",
+        "faces"
+      ],
+      "said": [
+        "st",
+        "ru",
+        "tw",
+        "di",
+        "mn"
+      ]
+    },
+    {
+      "id": "helmet",
+      "text": "And in Avengers: Doomsday, Doom keeps a miniature of Kang's helmet, burned.",
+      "start": 26.28,
+      "end": 33.2,
+      "b": {
+        "av": 0.94,
+        "ke": 2.58,
+        "mi": 3.02,
+        "he": 3.84,
+        "bu": 4.58
+      },
+      "credit": "MARVEL STUDIOS FOOTAGE VIA DISNEY  ·  MARVEL STUDIOS VIA THEWRAP  ·  MARVEL STUDIOS VIA COMICBOOKMOVIE",
+      "pics": [
+        "hall",
+        "doomFilm",
+        "kangFilm"
+      ],
+      "said": [
+        "av",
+        "ke",
+        "mi",
+        "he",
+        "bu"
+      ]
+    }
+  ],
+  "photos": {
+    "faces": {
+      "aspect": 1.0643,
+      "kind": "photo"
+    },
+    "space": {
+      "aspect": 0.9485,
+      "kind": "photo"
+    },
+    "rama": {
+      "aspect": 1.1082,
+      "kind": "photo"
+    },
+    "whatif": {
+      "aspect": 1.0453,
+      "kind": "photo"
+    },
+    "rule": {
+      "aspect": 0.839,
+      "kind": "photo"
+    },
+    "kangQ": {
+      "aspect": 1,
+      "kind": "photo"
+    },
+    "order": {
+      "aspect": 0.3258,
+      "kind": "photo"
+    },
+    "blast": {
+      "aspect": 0.295,
+      "kind": "photo"
+    },
+    "stands": {
+      "aspect": 0.3015,
+      "kind": "photo"
+    },
+    "hall": {
+      "aspect": 2.4056,
+      "kind": "clip"
+    },
+    "spaceDoom": {
+      "aspect": 0.9485,
+      "kind": "layer"
+    },
+    "orderKang": {
+      "aspect": 0.3258,
+      "kind": "layer"
+    },
+    "orderDoom": {
+      "aspect": 0.3258,
+      "kind": "layer"
+    },
+    "blastKang": {
+      "aspect": 0.295,
+      "kind": "layer"
+    },
+    "blastUltron": {
+      "aspect": 0.295,
+      "kind": "layer"
+    },
+    "standsDoom": {
+      "aspect": 0.3015,
+      "kind": "layer"
+    },
+    "kangFilm": {
+      "aspect": 1.0366,
+      "kind": "layer"
+    },
+    "doomFilm": {
+      "aspect": 1.3501,
+      "kind": "layer"
+    },
+    "mask": {
+      "aspect": 1.7808,
+      "kind": "photo"
+    }
+  },
+  "words": [
+    {
+      "text": "Doctor",
+      "start": 0,
+      "end": 0.52
+    },
+    {
+      "text": "Doom",
+      "start": 0.52,
+      "end": 0.56
+    },
+    {
+      "text": "once",
+      "start": 0.56,
+      "end": 0.78
+    },
+    {
+      "text": "wondered",
+      "start": 0.78,
+      "end": 1.18
+    },
+    {
+      "text": "if",
+      "start": 1.18,
+      "end": 1.62
+    },
+    {
+      "text": "he",
+      "start": 1.62,
+      "end": 1.74
+    },
+    {
+      "text": "was",
+      "start": 1.74,
+      "end": 1.86
+    },
+    {
+      "text": "Kang.",
+      "start": 1.86,
+      "end": 2.06
+    },
+    {
+      "text": "In",
+      "start": 2.94,
+      "end": 3.02
+    },
+    {
+      "text": "nineteen",
+      "start": 3.02,
+      "end": 3.613
+    },
+    {
+      "text": "sixty-four,",
+      "start": 3.613,
+      "end": 4.28
+    },
+    {
+      "text": "he",
+      "start": 4.28,
+      "end": 4.38
+    },
+    {
+      "text": "met",
+      "start": 4.38,
+      "end": 4.5
+    },
+    {
+      "text": "a",
+      "start": 4.5,
+      "end": 4.56
+    },
+    {
+      "text": "pharaoh",
+      "start": 4.56,
+      "end": 4.86
+    },
+    {
+      "text": "from",
+      "start": 4.86,
+      "end": 5.08
+    },
+    {
+      "text": "the",
+      "start": 5.08,
+      "end": 5.18
+    },
+    {
+      "text": "future,",
+      "start": 5.18,
+      "end": 5.46
+    },
+    {
+      "text": "named",
+      "start": 5.9,
+      "end": 6.16
+    },
+    {
+      "text": "Rama-Tut.",
+      "start": 6.16,
+      "end": 6.7
+    },
+    {
+      "text": "What",
+      "start": 7.32,
+      "end": 7.52
+    },
+    {
+      "text": "if,",
+      "start": 7.52,
+      "end": 7.64
+    },
+    {
+      "text": "Doom",
+      "start": 7.64,
+      "end": 7.82
+    },
+    {
+      "text": "asked,",
+      "start": 7.82,
+      "end": 8.16
+    },
+    {
+      "text": "we're",
+      "start": 8.64,
+      "end": 8.74
+    },
+    {
+      "text": "the",
+      "start": 8.74,
+      "end": 8.86
+    },
+    {
+      "text": "same",
+      "start": 8.86,
+      "end": 9.08
+    },
+    {
+      "text": "man?",
+      "start": 9.08,
+      "end": 9.38
+    },
+    {
+      "text": "And",
+      "start": 10.02,
+      "end": 10.16
+    },
+    {
+      "text": "if",
+      "start": 10.16,
+      "end": 10.24
+    },
+    {
+      "text": "one",
+      "start": 10.24,
+      "end": 10.4
+    },
+    {
+      "text": "of",
+      "start": 10.4,
+      "end": 10.48
+    },
+    {
+      "text": "them",
+      "start": 10.48,
+      "end": 10.62
+    },
+    {
+      "text": "was",
+      "start": 10.62,
+      "end": 10.74
+    },
+    {
+      "text": "slain,",
+      "start": 10.74,
+      "end": 10.94
+    },
+    {
+      "text": "the",
+      "start": 11.52,
+      "end": 11.62
+    },
+    {
+      "text": "other",
+      "start": 11.62,
+      "end": 11.78
+    },
+    {
+      "text": "would",
+      "start": 11.78,
+      "end": 11.94
+    },
+    {
+      "text": "perish",
+      "start": 11.94,
+      "end": 12.18
+    },
+    {
+      "text": "too.",
+      "start": 12.18,
+      "end": 12.5
+    },
+    {
+      "text": "That",
+      "start": 13.26,
+      "end": 13.32
+    },
+    {
+      "text": "pharaoh",
+      "start": 13.32,
+      "end": 13.7
+    },
+    {
+      "text": "went",
+      "start": 13.7,
+      "end": 13.84
+    },
+    {
+      "text": "on",
+      "start": 13.84,
+      "end": 13.94
+    },
+    {
+      "text": "to",
+      "start": 13.94,
+      "end": 14.06
+    },
+    {
+      "text": "become",
+      "start": 14.06,
+      "end": 14.26
+    },
+    {
+      "text": "Kang",
+      "start": 14.26,
+      "end": 14.78
+    },
+    {
+      "text": "the",
+      "start": 14.78,
+      "end": 14.94
+    },
+    {
+      "text": "Conqueror.",
+      "start": 14.94,
+      "end": 15.64
+    },
+    {
+      "text": "Twenty",
+      "start": 15.64,
+      "end": 16.34
+    },
+    {
+      "text": "years",
+      "start": 16.34,
+      "end": 16.58
+    },
+    {
+      "text": "later,",
+      "start": 16.58,
+      "end": 16.88
+    },
+    {
+      "text": "Doom",
+      "start": 17.08,
+      "end": 17.26
+    },
+    {
+      "text": "gives",
+      "start": 17.26,
+      "end": 17.56
+    },
+    {
+      "text": "an",
+      "start": 17.56,
+      "end": 17.68
+    },
+    {
+      "text": "order:",
+      "start": 17.68,
+      "end": 17.9
+    },
+    {
+      "text": "Ultron,",
+      "start": 18.68,
+      "end": 18.68
+    },
+    {
+      "text": "slay",
+      "start": 18.68,
+      "end": 18.98
+    },
+    {
+      "text": "Kang!",
+      "start": 18.98,
+      "end": 19.18
+    },
+    {
+      "text": "Kang",
+      "start": 20.4,
+      "end": 20.4
+    },
+    {
+      "text": "begs:",
+      "start": 20.4,
+      "end": 20.4
+    },
+    {
+      "text": "you'll",
+      "start": 20.84,
+      "end": 21.02
+    },
+    {
+      "text": "need",
+      "start": 21.02,
+      "end": 21.14
+    },
+    {
+      "text": "me",
+      "start": 21.14,
+      "end": 21.24
+    },
+    {
+      "text": "later,",
+      "start": 21.24,
+      "end": 21.48
+    },
+    {
+      "text": "you",
+      "start": 21.62,
+      "end": 21.68
+    },
+    {
+      "text": "fool!",
+      "start": 21.68,
+      "end": 21.86
+    },
+    {
+      "text": "But",
+      "start": 22.6,
+      "end": 22.74
+    },
+    {
+      "text": "Doom's",
+      "start": 22.74,
+      "end": 23.08
+    },
+    {
+      "text": "still",
+      "start": 23.08,
+      "end": 23.24
+    },
+    {
+      "text": "standing,",
+      "start": 23.24,
+      "end": 23.6
+    },
+    {
+      "text": "so",
+      "start": 24.06,
+      "end": 24.26
+    },
+    {
+      "text": "by",
+      "start": 24.26,
+      "end": 24.4
+    },
+    {
+      "text": "his",
+      "start": 24.4,
+      "end": 24.56
+    },
+    {
+      "text": "own",
+      "start": 24.56,
+      "end": 24.7
+    },
+    {
+      "text": "rule,",
+      "start": 24.7,
+      "end": 24.96
+    },
+    {
+      "text": "they're",
+      "start": 24.96,
+      "end": 25.58
+    },
+    {
+      "text": "two",
+      "start": 25.58,
+      "end": 25.76
+    },
+    {
+      "text": "different",
+      "start": 25.76,
+      "end": 26.06
+    },
+    {
+      "text": "men.",
+      "start": 26.06,
+      "end": 26.3
+    },
+    {
+      "text": "And",
+      "start": 26.3,
+      "end": 27.14
+    },
+    {
+      "text": "in",
+      "start": 27.14,
+      "end": 27.22
+    },
+    {
+      "text": "Avengers:",
+      "start": 27.22,
+      "end": 27.54
+    },
+    {
+      "text": "Doomsday,",
+      "start": 27.54,
+      "end": 28.76
+    },
+    {
+      "text": "Doom",
+      "start": 28.76,
+      "end": 28.86
+    },
+    {
+      "text": "keeps",
+      "start": 28.86,
+      "end": 29.14
+    },
+    {
+      "text": "a",
+      "start": 29.14,
+      "end": 29.3
+    },
+    {
+      "text": "miniature",
+      "start": 29.3,
+      "end": 29.54
+    },
+    {
+      "text": "of",
+      "start": 29.54,
+      "end": 29.76
+    },
+    {
+      "text": "Kang's",
+      "start": 29.76,
+      "end": 30.12
+    },
+    {
+      "text": "helmet,",
+      "start": 30.12,
+      "end": 30.36
+    },
+    {
+      "text": "burned.",
+      "start": 30.86,
+      "end": 31.3
+    }
+  ],
+  "fps": 30,
+  "duration": 33.2
+}

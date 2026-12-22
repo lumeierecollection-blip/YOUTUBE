@@ -1,0 +1,36 @@
+[0;93m2026-12-22 17:31:05.304811331 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+{
+ "music_candidates": [
+  {
+   "slot": "MUSIC_SUSPENSE_STEM",
+   "title": "Suspense and Tension-stem-10-30sec",
+   "creator": "3minutetunes",
+   "library_licence": "by 3.0",
+   "openverse_licence": "by 3.0",
+   "page": "https://www.jamendo.com/track/1172858",
+   "licence_checked_at_openverse": true
+  }
+ ],
+ "picture_identical_to_render": true,
+ "loudness": {
+  "integrated_lufs": -16.22,
+  "true_peak_dbtp": -3.19
+ },
+ "voice_mean_db_in_sentence_4": -20.5,
+ "music_mean_db_in_sentence_4": -39.9,
+ "music_below_voice_db": 19.4,
+ "final_transcript": "Dr. Doom once wondered if he was Kang. In 1964, he met a pharaoh from the future, named Rahmatut. What if Doom asked, we're the same man? And if one of them was slain, the other would perish too. That pharaoh went on to become Kang the Conqueror. Twenty years later, Doom gives an order. Ultron slay Kang. Kang begs, you'll need me later, you fool. But Doom's still standing, so by his own rule, they are two different men. And in Avengers, Doom stay. Doom keeps a miniature of Kang's helmet. Burned.",
+ "words_not_in_script": [
+  "1964",
+  "rahmatut",
+  "are",
+  "stay"
+ ],
+ "music": {
+  "title": "Suspense and Tension-stem-10-30sec",
+  "creator": "3minutetunes",
+  "licence": "CC BY 3.0",
+  "source_page": "https://www.jamendo.com/track/1172858",
+  "openverse_id": "cd3d51e0-7e5a-4f72-ad17-aa1b3f52dd29"
+ }
+}
