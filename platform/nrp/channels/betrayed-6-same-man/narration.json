@@ -1,0 +1,25 @@
+{
+ "note": "Delivery for this Short's narrator (same format as the other betrayed Shorts). Chunk texts joined with spaces must equal the sentence text, or the sentence is spoken whole at speed 1.0. Scenes with two wordings list the chunks of both.",
+ "voice": "am_fenrir",
+ "lang": "en-us",
+ "lead_in": 0.12,
+ "lexicon": {
+  "Doom": "dˈuːm",
+  "Doom's": "dˈuːmz",
+  "Kang": "kˈæŋ",
+  "Kang's": "kˈæŋz",
+  "Rama-Tut": "ɹˈɑːmə tˈʌt",
+  "Ultron": "ˈʌltɹɑːn"
+ },
+ "scenes": {
+  "hook": [["Doctor Doom once wondered", 1.0, 0.08], ["if he was Kang.", 0.92, 0.45]],
+  "meet": [["In nineteen sixty-four,", 1.02, 0.12], ["he met a pharaoh from the future,", 1.05, 0.12], ["named Rama-Tut.", 0.95, 0.38], ["he met a pharaoh named Rama-Tut.", 1.02, 0.38]],
+  "same": [["What if, Doom asked,", 1.0, 0.12], ["we're the same man?", 0.92, 0.42]],
+  "rule": [["And if one of them was slain,", 1.02, 0.14], ["the other would perish too.", 0.97, 0.42], ["Then if one was slain,", 1.02, 0.14], ["the other would perish.", 0.97, 0.42]],
+  "kang": [["That pharaoh went on to become", 1.04, 0.06], ["Kang the Conqueror.", 0.95, 0.45], ["Kang.", 0.92, 0.45]],
+  "slay": [["Twenty years later, Doom gives an order:", 1.06, 0.2], ["Ultron, slay Kang!", 0.92, 0.4], ["Twenty years later, Doom orders:", 1.06, 0.2]],
+  "fool": [["Kang begs:", 1.0, 0.14], ["you'll need me later, you fool!", 1.0, 0.42], ["You'll need me later, you fool!", 1.0, 0.42]],
+  "two": [["But Doom's still standing,", 0.98, 0.2], ["so by his own rule,", 1.02, 0.12], ["they're two different men.", 0.93, 0.45]],
+  "helmet": [["And in Avengers: Doomsday,", 1.03, 0.12], ["he keeps a burned miniature of Kang's helmet.", 1.0, 0.4]]
+ }
+}
