@@ -143,6 +143,9 @@ picture = os.path.join(OUT, "picture.mp4")
 cmd = ["npx", "remotion", "render", "src/index.ts", script["composition"], picture, f"--props={pj}", "--concurrency=2", "--crf=18", "--log=error"]
 if os.environ.get("CHROME_PATH"): cmd.append(f"--browser-executable={os.environ['CHROME_PATH']}")
 t0 = time.time(); sh(*cmd, cwd=RM); log("render", round(time.time() - t0), "s")
+if script.get("overlap_check"):  # words must never lie on a photograph: measured on the drawn elements, every 5th frame
+    t0 = time.time(); log(sh("node", "overlap.mjs", script["composition"], pj, os.path.join(OUT, "overlap.json"), cwd=RM).stdout.strip()[-200:], round(time.time() - t0), "s")
+    sh("ffmpeg", "-y", "-v", "error", "-i", picture, "-vf", "fps=3,scale=216:-2,tile=10x4", "-q:v", "3", os.path.join(OUT, "dense-%02d.jpg"))
 
 # 4. music bed --------------------------------------------------------------------------------------------------
 LIB = json.load(open(os.path.join(REPO, "config/longform-audio-library.json")))
@@ -220,7 +223,11 @@ sheet.save(os.path.join(OUT, "contact-sheet.jpg"), quality=80)
 # thumbnail
 sh(sys.executable, os.path.join(HERE, "thumb.py"), SLUG, os.path.join(OUT, "thumbnail.jpg"))
 for f in (music["file"], duck, bed): os.remove(f)
-C["passed"] = bool(C["picture_identical_to_render"] and C["resolution"] == "1080x1920" and -17.5 < C["loudness_lufs"] < -14.5 and C["music_below_voice_db"] >= 12
+if script.get("overlap_check"):
+    ov_ = json.load(open(os.path.join(OUT, "overlap.json")))
+    C["overlap"] = {k: ov_[k] for k in ("every_nth_frame", "frames_expected", "frames_checked", "frames_with_words_on_a_photo", "frames_with_cut_words")}
+    C["no_words_on_photos"] = ov_["frames_checked"] >= 0.95 * ov_["frames_expected"] and ov_["frames_with_words_on_a_photo"] == 0
+C["passed"] = bool(C.get("no_words_on_photos", True) and C["picture_identical_to_render"] and C["resolution"] == "1080x1920" and -17.5 < C["loudness_lufs"] < -14.5 and C["music_below_voice_db"] >= 12
                    and not C["other_voice_or_extra_words"] and not C["black_stretches"])
 qa["seo"] = seo; qa["assets"] = assets
 json.dump(qa, open(os.path.join(OUT, "qa-report.json"), "w"), indent=1)
