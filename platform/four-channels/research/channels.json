@@ -1,0 +1,37 @@
+{
+  "_note": "Reference channels named in the owner's brief of 2026-12-22. handle is tried first; when it does not resolve, the YouTube channel search is used and every candidate is written to the output so a person can check the match.",
+  "ours": {
+    "betrayed": "UCBdsNgcXAUYPI1nBg-4nt4g",
+    "court-and-spotlight": "UCUVHRlp26j2gN_W9wgoQAxw",
+    "hidden-past": "UCTUvox63wWPYClFTtq0gUkw",
+    "ai-tested": "UCZY_vlCgnK839ZJjhCCWuyg"
+  },
+  "references": {
+    "betrayed": [
+      { "name": "New Rockstars", "handle": "NewRockstars" },
+      { "name": "ScreenCrush", "handle": "ScreenCrush" },
+      { "name": "Heavy Spoilers", "handle": "heavyspoilers" },
+      { "name": "Emergency Awesome", "handle": "emergencyawesome" }
+    ],
+    "court-and-spotlight": [
+      { "name": "SunnyV2", "handle": "SunnyV2" },
+      { "name": "SLOAN", "search": "SLOAN celebrity documentary" },
+      { "name": "The People Gallery", "search": "The People Gallery" },
+      { "name": "FRONTLINE PBS", "handle": "frontline" }
+    ],
+    "hidden-past": [
+      { "name": "RealLifeLore", "handle": "RealLifeLore" },
+      { "name": "HistoryMarche", "handle": "HistoryMarche" },
+      { "name": "The People Profiles", "handle": "ThePeopleProfiles" },
+      { "name": "Kings and Generals", "handle": "KingsandGenerals" },
+      { "name": "Epic History", "handle": "EpicHistoryTV" }
+    ],
+    "ai-tested": [
+      { "name": "AI Explained", "handle": "aiexplained-official" },
+      { "name": "AI Search", "handle": "theAIsearch" },
+      { "name": "Jeff Su", "handle": "JeffSu" },
+      { "name": "Matthew Berman", "handle": "matthew_berman" },
+      { "name": "bycloud", "handle": "bycloudAI", "search": "bycloud AI" }
+    ]
+  }
+}

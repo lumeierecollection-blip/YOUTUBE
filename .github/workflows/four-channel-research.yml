@@ -1,0 +1,39 @@
+name: four-channel-research
+# Reference research for Betrayed, The Last Clause, Hidden Past and AI Tested (platform/four-channels/research).
+# Reads public data through the official YouTube Data API and commits the records to this branch. It holds no upload
+# credentials and publishes nothing.
+on:
+  push:
+    branches: ["claude/four-channel-rebuild"]
+    paths:
+      - "platform/four-channels/research/**"
+      - ".github/workflows/four-channel-research.yml"
+concurrency:
+  group: four-channel-research
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            platform/four-channels
+            data/four-channels
+      - run: pip3 install --quiet pillow
+      - name: Collect
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python3 platform/four-channels/research/collect.py data/four-channels/reference-research
+      - name: Commit the records to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse data/four-channels/reference-research
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Reference research records (run ${{ github.run_id }})"
+          git pull -q --rebase origin "${{ github.ref_name }}"
+          git push -q origin "HEAD:${{ github.ref_name }}"
