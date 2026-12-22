@@ -1,0 +1,241 @@
+episode.mp4: 0:00.00-11:26.87 (686.9 s). Loudness -15.9 LUFS integrated, true peak -1.5 dBTP, LRA 3.0 LU; loudest 0:28.50-0:31.50 (-13.9 LUFS short-term). 65 stop-down(s)/gap(s): 0:02.90 0.5 s drop, 0:04.70 0.4 s drop, 0:09.90 0.4 s drop, 0:50.20 0.3 s drop, 0:51.85 0.3 s drop. Quiet lead-in 0.7 s (drop) and tail 1.4 s (drop). No steady beat grid (pulse clarity 0.02 < 0.15). 8 section(s): 0:00.00-1:35.23 inspirational corporate background music?, vocal chop | also: speech synthesizer (AST) | voice: voice-over narration; 1:35.23-2:29.86 inspirational corporate background music?, vocal chop, confident and cool | voice: voice-over narration; 2:29.86-4:23.41 inspirational corporate background music, vocal chop | also: speech synthesizer (AST) | voice: voice-over narration; 4:23.41-5:14.54 inspirational corporate background music?, vocal chop, confident and cool | voice: voice-over narration; 5:14.54-6:44.57 inspirational corporate background music?, vocal chop; 6:44.57-8:49.49 inspirational corporate background music, vocal chop, confident and cool | also: speech synthesizer, narration, monologue (AST) | voice: voice-over narration. 3778 events (5.5/s); 20 tagged (11 ui, 6 voice, 2 foley, 1 riser; tags are hints). Strongest accents over a running bed: 0:00.66 +40 dB, 8:50.10 +39 dB, 5:51.77 +38 dB. Sync to 148 cuts: 24% have an onset within 1 frame (chance 36%), 76% within 100 ms, median |offset| 63 ms; 10% land on a strong accent (>= 15 dB over the bed) within 1 frame (chance 8%); 13 met by a whoosh / riser peak; 3 only by a level peak (soft whoosh / swell?); 19 without a hit: 1:10.17, 2:40.77, 3:04.47, 3:12.03, 3:36.73, 3:49.97.
+
+SECTIONS
+  0:00.00-1:35.23  inspirational corporate background music?, vocal chop | also: speech synthesizer (AST) | voice: voice-over narration  -16 LUFS  [AST music 0.55, speech 0.66]
+  1:35.23-2:29.86  inspirational corporate background music?, vocal chop, confident and cool | voice: voice-over narration  -15 LUFS
+  2:29.86-4:23.41  inspirational corporate background music, vocal chop | also: speech synthesizer (AST) | voice: voice-over narration  -16 LUFS  [AST music 0.56, speech 0.72]
+  4:23.41-5:14.54  inspirational corporate background music?, vocal chop, confident and cool | voice: voice-over narration  -16 LUFS
+  5:14.54-6:44.57  inspirational corporate background music?, vocal chop  -16 LUFS
+  6:44.57-8:49.49  inspirational corporate background music, vocal chop, confident and cool | also: speech synthesizer, narration, monologue (AST) | voice: voice-over narration  -16 LUFS  [AST music 0.62, speech 0.80]
+  8:49.49-9:55.71  funk music?, electric guitar | voice: voice-over narration  -16 LUFS
+  9:55.71-11:26.87  inspirational corporate background music, pizzicato strings, confident and cool | voice: voice-over narration  -16 LUFS
+
+TRANSCRIPT   time  kind   what (CLAP tag / runner-up)                     peak  over bed  length  centroid  | sync
+== 0:00.00-1:35.23  inspirational corporate background music?, vocal chop | also: speech synthesizer (AST) | voice: voice-over narration  (+450 untagged onsets, 4.7/s)
+ 0:00.00  GAP    drop 0.65 s (-51 LUFS) = lead-in
+ 0:00.66  -      high onset                                       -2.6 dBFS +40.5 dB   366 ms   558 Hz  | strong accent (summary)
+ 0:01.91  -      high onset                                       -3.3 dBFS +16.9 dB   987 ms  1.5 kHz  | cut -25 ms OK
+ 0:02.00  UI     chat message pop / spoken word                   -3.3 dBFS +23.5 dB   182 ms   358 Hz
+ 0:02.90  GAP    drop 0.50 s (-38 LUFS)
+ 0:04.02  -      low onset                                        -5.3 dBFS  +4.1 dB   683 ms   266 Hz  | cut +24 ms OK
+ 0:04.70  GAP    drop 0.40 s (-38 LUFS)
+ 0:07.53  -      high onset                                       -4.0 dBFS  +5.6 dB   125 ms  1.4 kHz  | cut +65 ms near; cut -68 ms near
+ 0:09.90  GAP    drop 0.40 s (-39 LUFS)
+ 0:10.61  -      high swell                                      -16.4 dBFS   silent  1000 ms   914 Hz  | cut +43 ms near
+ 0:16.25  -      high onset                                       -1.5 dBFS +12.4 dB    40 ms   574 Hz  | cut +78 ms near
+ 0:28.46  -      low onset                                        -2.5 dBFS +19.0 dB   204 ms   730 Hz  | cut +91 ms near
+ 0:35.91  -      high onset                                       -2.3 dBFS +17.9 dB   165 ms   686 Hz  | cut +13 ms OK
+ 0:38.05  -      high onset                                       -6.2 dBFS +15.7 dB   209 ms   361 Hz  | cut +50 ms near
+ 0:41.59  UI     chat message pop / whip pan whoosh transition    -1.9 dBFS +24.2 dB   339 ms   534 Hz  | cut +58 ms near
+ 0:45.62  -      high onset                                       -6.8 dBFS  +6.1 dB   742 ms   635 Hz  | cut -45 ms near
+ 0:50.20  GAP    drop 0.30 s (-38 LUFS)
+ 0:50.84  UI     chat message pop / glockenspiel note             -3.7 dBFS +23.1 dB   574 ms   564 Hz  | cut +2 ms OK
+ 0:51.85  GAP    drop 0.30 s (-39 LUFS)
+ 0:57.19  -      high onset                                       -5.3 dBFS +17.6 dB   815 ms   425 Hz  | cut +59 ms near
+ 1:03.85  GAP    drop 0.35 s (-38 LUFS)
+ 1:05.43  -      full swell                                      -13.2 dBFS +18.8 dB  1000 ms   447 Hz  | cut -137 ms swell
+ 1:09.48  -      full swell                                      -12.7 dBFS +11.2 dB  1000 ms   448 Hz  | cut -120 ms swell
+ 1:10.17  CUT     no onset within 100 ms (strong sound at +143 ms)  <- NO HIT
+ 1:21.11  VOICE  short vocal sound / chat message pop             -2.0 dBFS +20.6 dB    48 ms  1.1 kHz  | cut +81 ms near
+ 1:31.50  -      high onset                                       -7.5 dBFS +14.5 dB   144 ms   487 Hz  | cut +31 ms OK
+ 1:34.75  GAP    drop 0.30 s (-38 LUFS)
+== 1:35.23-2:29.86  inspirational corporate background music?, vocal chop, confident and cool | voice: voice-over narration  (+314 untagged onsets, 5.7/s)
+ 1:36.50  GAP    drop 0.30 s (-40 LUFS)
+ 1:38.55  GAP    drop 0.30 s (-36 LUFS)
+ 1:39.40  -      low onset                                        -4.4 dBFS +16.8 dB   170 ms   516 Hz  | cut +64 ms near
+ 1:39.43  -      high onset                                       -4.4 dBFS +17.5 dB   133 ms   534 Hz  | cut -70 ms near
+ 1:39.67  -      high onset                                       -2.2 dBFS  +4.7 dB  1019 ms   599 Hz  | cut +0 ms OK
+ 1:39.75  -      low onset                                        -2.2 dBFS  +4.3 dB   229 ms  7.1 kHz  | cut -49 ms near
+ 1:40.56  -      high onset                                       -3.9 dBFS  +3.6 dB   120 ms  1.3 kHz  | cut -71 ms near
+ 1:42.23  -      high onset                                       -4.2 dBFS  +3.9 dB    41 ms   574 Hz  | cut +96 ms near
+ 1:43.19  -      high onset                                       -6.8 dBFS  +7.0 dB    83 ms  7.1 kHz  | cut -82 ms near
+ 1:43.68  -      high onset                                       -4.4 dBFS  +6.6 dB   198 ms   562 Hz  | cut -85 ms near
+ 1:43.92  -      full onset                                      -18.2 dBFS  +0.0 dB     3 ms   319 Hz  | cut -42 ms near
+ 1:44.81  -      high onset                                       -6.7 dBFS +13.2 dB   681 ms   320 Hz  | cut +40 ms near
+ 1:50.39  -      high onset                                       -2.1 dBFS  +4.1 dB   289 ms   647 Hz  | cut +93 ms near
+ 1:52.60  GAP    drop 0.50 s (-39 LUFS)
+ 1:53.26  VOICE  spoken word / chat message pop                   -2.2 dBFS +21.9 dB  1051 ms   473 Hz  | cut +59 ms near
+ 1:54.85  GAP    drop 0.55 s (-42 LUFS)
+ 1:59.20  GAP    drop 0.40 s (-41 LUFS)
+ 2:02.35  GAP    drop 0.45 s (-39 LUFS)
+ 2:03.15  -      high onset                                       -3.4 dBFS +16.4 dB  1180 ms   409 Hz  | cut +51 ms near
+ 2:06.15  GAP    drop 0.45 s (-39 LUFS)
+ 2:14.67  -      low onset                                        -4.0 dBFS +19.6 dB   189 ms   665 Hz  | cut +66 ms near
+ 2:18.70  GAP    drop 0.55 s (-36 LUFS)
+ 2:21.80  GAP    drop 0.55 s (-40 LUFS)
+ 2:22.63  -      low onset                                        -2.4 dBFS +14.0 dB   439 ms   279 Hz  | cut +62 ms near
+ 2:28.05  GAP    drop 0.35 s (-38 LUFS)
+ 2:29.35  GAP    drop 0.45 s (-37 LUFS)
+ 2:29.84  UI     chat message pop / bubble pop                    -9.1 dBFS +23.7 dB    64 ms   389 Hz  | cut +76 ms near
+== 2:29.86-4:23.41  inspirational corporate background music, vocal chop | also: speech synthesizer (AST) | voice: voice-over narration  (+595 untagged onsets, 5.2/s)
+ 2:32.70  GAP    drop 0.40 s (-39 LUFS)
+ 2:33.17  CUT     no onset; level peak +153 ms, rising 35 dB (a soft whoosh / swell, or just the bed?)  <- CHECK
+ 2:36.31  -      high onset                                       -8.7 dBFS  +0.0 dB    26 ms   430 Hz  | cut +5 ms OK
+ 2:36.35  GAP    drop 0.45 s (-40 LUFS)
+ 2:40.77  CUT     no onset within 100 ms (strong sound at +188 ms)  <- NO HIT
+ 2:44.43  -      high onset                                       -2.3 dBFS +14.8 dB   852 ms   464 Hz  | cut +63 ms near
+ 2:48.36  -      high onset                                      -18.2 dBFS  +0.0 dB    31 ms   680 Hz  | cut -41 ms near
+ 2:48.83  -      high onset                                       -6.8 dBFS +19.8 dB  2000 ms   440 Hz  | cut -6 ms OK
+ 2:49.18  -      low onset                                        -6.8 dBFS  +8.5 dB   105 ms   392 Hz  | cut +50 ms near
+ 2:50.42  -      high onset                                       -9.2 dBFS  +2.1 dB     9 ms  2.5 kHz  | cut -83 ms near
+ 2:51.56  -      full swell                                       -8.2 dBFS +14.3 dB   110 ms   422 Hz  | cut -140 ms swell
+ 2:53.38  -      full onset                                       -5.4 dBFS +16.4 dB  2000 ms   545 Hz  | cut -15 ms OK
+ 2:53.92  -      full swell                                       -4.3 dBFS +14.0 dB  1000 ms   915 Hz  | cut +287 ms swell
+ 2:56.86  -      high onset                                       -6.0 dBFS +18.3 dB    45 ms   405 Hz  | cut +30 ms OK
+ 2:58.65  GAP    drop 0.35 s (-38 LUFS)
+ 3:02.05  GAP    drop 0.30 s (-39 LUFS)
+ 3:04.47  CUT     no onset or level peak within 250 ms  <- NO HIT
+ 3:12.03  CUT     no onset or level peak within 250 ms  <- NO HIT
+ 3:24.90  GAP    drop 0.30 s (-36 LUFS)
+ 3:29.10  -      high onset                                       -3.8 dBFS +18.2 dB    42 ms   564 Hz  | cut -35 ms near
+ 3:30.85  -      high onset                                       -2.4 dBFS  +6.3 dB    38 ms   712 Hz  | cut -20 ms OK
+ 3:31.77  -      high onset                                       -2.4 dBFS  +3.0 dB   134 ms  1.2 kHz  | cut +3 ms OK
+ 3:33.37  -      low onset                                        -8.4 dBFS  +0.0 dB    95 ms   250 Hz  | cut +34 ms near
+ 3:33.84  -      high onset                                       -4.8 dBFS  +2.7 dB    34 ms   558 Hz  | cut +76 ms near
+ 3:36.73  CUT     no onset or level peak within 250 ms  <- NO HIT
+ 3:37.61  -      high onset                                       -6.6 dBFS +12.4 dB   964 ms   424 Hz  | cut +81 ms near
+ 3:42.91  -      high onset                                      -15.9 dBFS +12.8 dB  2000 ms  2.7 kHz  | cut -95 ms near
+ 3:43.49  UI     chat message pop / spoken word                   -4.2 dBFS +20.0 dB   431 ms   342 Hz  | cut +19 ms OK
+ 3:45.55  GAP    drop 0.30 s (-41 LUFS)
+ 3:49.97  CUT     no onset within 100 ms (strong sound at +173 ms)  <- NO HIT
+ 3:50.41  -      high onset                                       -4.2 dBFS +11.5 dB  1014 ms   465 Hz  | cut +11 ms OK
+ 3:58.30  CUT     no onset within 100 ms (strong sound at -221 ms)  <- NO HIT
+ 4:00.70  GAP    drop 0.40 s (-42 LUFS)
+ 4:03.86  -      high onset                                       -7.0 dBFS  +3.8 dB   744 ms   444 Hz  | cut +61 ms near
+ 4:05.33  -      low onset                                       -12.0 dBFS  +2.3 dB   453 ms   514 Hz  | cut +33 ms OK
+ 4:06.19  -      low onset                                       -14.5 dBFS  +1.0 dB   395 ms   352 Hz  | cut +88 ms near
+ 4:07.40  CUT     no onset within 100 ms (strong sound at +102 ms)  <- NO HIT
+ 4:10.93  -      full onset                                       -3.8 dBFS  +4.8 dB    51 ms   653 Hz  | cut +27 ms OK
+ 4:11.68  -      high onset                                       -6.0 dBFS  +0.0 dB   154 ms   353 Hz  | cut -16 ms OK
+ 4:13.01  -      full onset                                       -4.9 dBFS  +1.0 dB    15 ms   632 Hz  | cut -27 ms OK
+ 4:13.32  -      high onset                                       -4.3 dBFS  +2.6 dB    93 ms   572 Hz  | cut -43 ms near
+ 4:14.00  -      high onset                                       -2.7 dBFS  +7.5 dB   319 ms   540 Hz  | cut +0 ms OK
+ 4:15.10  GAP    drop 0.40 s (-37 LUFS)
+ 4:16.00  -      high onset                                       -7.3 dBFS +14.1 dB   197 ms   271 Hz  | cut +65 ms near
+ 4:19.60  CUT     no onset; level peak +130 ms, rising 45 dB (a soft whoosh / swell, or just the bed?)  <- CHECK
+ 4:19.72  -      full onset                                       -3.3 dBFS +11.4 dB   394 ms   560 Hz  | cut -16 ms OK
+ 4:19.95  -      high onset                                       -4.6 dBFS  +3.4 dB   150 ms   541 Hz  | cut +86 ms near
+ 4:21.70  GAP    drop 0.30 s (-39 LUFS)
+== 4:23.41-5:14.54  inspirational corporate background music?, vocal chop, confident and cool | voice: voice-over narration  (+284 untagged onsets, 5.6/s)
+ 4:23.93  CUT     no onset within 100 ms (strong sound at +207 ms)  <- NO HIT
+ 4:24.14  -      high onset                                       -5.6 dBFS +15.6 dB    34 ms   468 Hz  | cut +73 ms near
+ 4:32.60  GAP    drop 0.35 s (-39 LUFS)
+ 4:49.50  GAP    drop 0.30 s (-40 LUFS)
+ 4:53.65  GAP    drop 0.45 s (-40 LUFS)
+ 5:13.80  GAP    drop 0.45 s (-40 LUFS)
+== 5:14.54-6:44.57  inspirational corporate background music?, vocal chop  (+530 untagged onsets, 5.9/s)
+ 5:20.85  GAP    drop 0.30 s (-40 LUFS)
+ 5:21.73  UI     chat message pop / short vocal sound             -2.6 dBFS +16.3 dB   244 ms   562 Hz  | cut +98 ms near
+ 5:24.65  GAP    drop 0.45 s (-40 LUFS)
+ 5:28.30  GAP    drop 0.30 s (-42 LUFS)
+ 5:29.57  -      full swell                                      -19.6 dBFS +25.8 dB  1000 ms   525 Hz  | cut -163 ms swell
+ 5:32.83  CUT     no onset or level peak within 250 ms  <- NO HIT
+ 5:34.50  GAP    drop 0.30 s (-38 LUFS)
+ 5:40.30  GAP    drop 0.30 s (-38 LUFS)
+ 5:48.50  GAP    drop 0.30 s (-39 LUFS)
+ 5:50.60  GAP    drop 0.30 s (-42 LUFS)
+ 5:51.15  -      full swell                                      -13.9 dBFS +18.9 dB  1000 ms   901 Hz  | cut +150 ms swell
+ 5:51.46  -      high onset                                       -5.5 dBFS +14.8 dB   570 ms   287 Hz  | cut +63 ms near
+ 5:51.77  -      full swell                                       -6.7 dBFS +38.5 dB    90 ms   432 Hz  | strong accent (summary)
+ 5:53.10  GAP    drop 0.55 s (-41 LUFS)
+ 5:56.52  -      high onset                                       -2.8 dBFS  +4.1 dB   134 ms   414 Hz  | cut -10 ms OK
+ 5:57.05  -      full swell                                       -4.1 dBFS +30.4 dB   180 ms   429 Hz  | cut +117 ms swell
+ 6:04.00  GAP    drop 0.30 s (-39 LUFS)
+ 6:08.40  CUT     no onset; level peak +60 ms, rising 14 dB (a soft whoosh / swell, or just the bed?)  <- CHECK
+ 6:08.89  -      high onset                                      -10.4 dBFS +11.7 dB    46 ms   437 Hz  | cut +58 ms near
+ 6:17.65  GAP    drop 0.30 s (-37 LUFS)
+ 6:17.97  CUT     no onset or level peak within 250 ms  <- NO HIT
+ 6:18.43  -      high onset                                       -5.3 dBFS +16.1 dB   378 ms   388 Hz  | cut +33 ms OK
+ 6:26.80  CUT     no onset or level peak within 250 ms  <- NO HIT
+ 6:38.00  GAP    drop 0.30 s (-36 LUFS)
+ 6:42.25  GAP    drop 0.35 s (-37 LUFS)
+ 6:43.02  UI     chat message pop / fast air whoosh               -3.3 dBFS +18.2 dB   469 ms   429 Hz  | cut +87 ms near
+== 6:44.57-8:49.49  inspirational corporate background music, vocal chop, confident and cool | also: speech synthesizer, narration, monologue (AST) | voice: voice-over narration  (+652 untagged onsets, 5.2/s)
+ 6:45.85  GAP    drop 0.35 s (-39 LUFS)
+ 6:49.11  -      full swell                                      -15.4 dBFS +17.3 dB  1000 ms   775 Hz  | cut -257 ms swell
+ 7:01.78  -      full swell                                      -22.1 dBFS  +9.3 dB   430 ms   516 Hz  | cut -253 ms swell
+ 7:07.70  GAP    drop 0.35 s (-38 LUFS)
+ 7:11.21  -      high onset                                       -3.8 dBFS +17.7 dB   378 ms   238 Hz  | cut +77 ms near
+ 7:19.70  GAP    drop 0.30 s (-38 LUFS)
+ 7:36.56  -      high onset                                       -2.6 dBFS +15.7 dB   204 ms   797 Hz  | cut +27 ms OK
+ 7:44.55  GAP    drop 0.30 s (-38 LUFS)
+ 7:47.41  FOLEY  lego bricks clicking / spoken word              -12.1 dBFS   silent   140 ms   619 Hz
+ 7:47.49  -      high onset                                      -15.1 dBFS  +0.0 dB    56 ms   730 Hz  | cut +21 ms OK
+ 7:47.55  GAP    drop 0.30 s (-37 LUFS)
+ 7:47.89  -      high onset                                       -5.9 dBFS +27.1 dB   208 ms   396 Hz  | cut -6 ms OK
+ 7:50.65  GAP    drop 0.30 s (-38 LUFS)
+ 7:51.10  CUT     no onset or level peak within 250 ms  <- NO HIT
+ 8:01.25  GAP    drop 0.40 s (-42 LUFS)
+ 8:08.38  -      high onset                                      -14.7 dBFS  +3.8 dB  1316 ms   213 Hz  | cut +49 ms near
+ 8:08.61  -      high onset                                       -6.4 dBFS  +1.7 dB   997 ms   411 Hz  | cut -86 ms near
+ 8:11.80  CUT     no onset or level peak within 250 ms  <- NO HIT
+ 8:12.35  -      high onset                                       -5.9 dBFS +12.5 dB   555 ms   303 Hz  | cut +52 ms near
+ 8:20.69  -      high onset                                       -3.6 dBFS +20.5 dB    43 ms   597 Hz  | cut +27 ms OK
+ 8:26.60  VOICE  spoken word / fast air whoosh                    -4.6 dBFS +21.0 dB   812 ms   547 Hz  | cut +69 ms near
+ 8:26.90  UI     chat message pop / glockenspiel note             -3.4 dBFS +35.6 dB   480 ms   537 Hz
+ 8:27.03  -      high onset                                       -3.4 dBFS  +4.0 dB   128 ms   824 Hz  | cut +59 ms near
+ 8:28.48  -      high onset                                       -4.0 dBFS +19.2 dB   601 ms   751 Hz  | cut +76 ms near
+ 8:33.65  GAP    drop 0.30 s (-38 LUFS)
+ 8:35.40  GAP    drop 0.45 s (-46 LUFS)
+ 8:37.90  GAP    drop 0.50 s (-37 LUFS)
+ 8:38.74  -      high onset                                       -3.9 dBFS +20.3 dB   962 ms  1.8 kHz  | cut +77 ms near
+ 8:40.58  -      high onset                                       -4.8 dBFS  +4.6 dB    34 ms   504 Hz  | cut -55 ms near
+ 8:42.40  GAP    drop 0.35 s (-40 LUFS)
+ 8:44.96  -      high onset                                       -4.0 dBFS +14.9 dB   313 ms   672 Hz  | cut -39 ms near
+ 8:45.23  -      high onset                                       -4.0 dBFS  +6.4 dB    34 ms   786 Hz  | cut -7 ms OK
+ 8:45.58  -      high onset                                       -3.1 dBFS +14.5 dB   214 ms   818 Hz  | cut +17 ms OK
+ 8:46.15  GAP    drop 0.40 s (-39 LUFS)
+ 8:46.84  FOLEY  paper rustling / uplifter sweep                  -2.7 dBFS +24.4 dB  1185 ms  1.4 kHz  | cut +71 ms near
+ 8:49.00  GAP    drop 0.45 s (-38 LUFS)
+== 8:49.49-9:55.71  funk music?, electric guitar | voice: voice-over narration  (+357 untagged onsets, 5.4/s)
+ 8:49.49  VOICE  spoken word / glockenspiel note                  -8.0 dBFS +22.4 dB  2000 ms  1.1 kHz  | cut +27 ms OK
+ 8:49.86  RISER  reverse cymbal swell / punchy impact hit         -1.5 dBFS   silent  1000 ms  1.1 kHz  [AST Speech 0.46]  | cut +260 ms swell; cut +93 ms near
+ 8:50.10  -      full swell                                       -1.5 dBFS +38.9 dB   700 ms   654 Hz  | strong accent (summary)
+ 8:52.82  -      full swell                                       -7.9 dBFS  +9.5 dB   460 ms   948 Hz  | cut -80 ms near
+ 8:53.45  -      low onset                                        -2.6 dBFS +12.9 dB   224 ms  1.5 kHz  | cut +83 ms near
+ 9:00.45  GAP    drop 0.30 s (-39 LUFS)
+ 9:01.27  -      low onset                                        -5.3 dBFS  +3.4 dB   167 ms   702 Hz  | cut +99 ms near
+ 9:05.95  GAP    drop 0.40 s (-36 LUFS)
+ 9:06.17  CUT     no onset or level peak within 250 ms  <- NO HIT
+ 9:06.59  -      high onset                                      -14.0 dBFS  +5.8 dB  2000 ms   599 Hz  | cut +26 ms OK
+ 9:11.61  -      high onset                                       -6.3 dBFS +13.6 dB  1640 ms  2.0 kHz  | cut +39 ms near
+ 9:16.96  VOICE  spoken word / plucked string note                -7.8 dBFS +21.9 dB  2000 ms  1.3 kHz  | cut +22 ms OK
+ 9:17.60  -      high swell                                      -10.7 dBFS   silent    70 ms   691 Hz  | cut +100 ms swell
+ 9:19.97  UI     chat message pop / glockenspiel note             -4.6 dBFS +25.6 dB   366 ms   475 Hz  | cut +39 ms near
+ 9:32.10  GAP    drop 0.40 s (-42 LUFS)
+ 9:41.26  -      full swell                                      -12.8 dBFS +21.7 dB  1000 ms   611 Hz  | cut -207 ms swell
+ 9:42.04  -      low onset                                       -14.8 dBFS  +1.0 dB    14 ms   308 Hz  | cut -23 ms OK
+ 9:43.53  CUT     no onset or level peak within 250 ms  <- NO HIT
+ 9:45.15  -      high onset                                       -2.7 dBFS +15.6 dB   653 ms   384 Hz  | cut +84 ms near
+ 9:45.73  -      high onset                                      -13.8 dBFS  +0.0 dB    74 ms  6.9 kHz  | cut +67 ms near
+ 9:47.13  -      high onset                                       -2.5 dBFS  +2.0 dB   248 ms  7.4 kHz  | cut +2 ms OK
+ 9:49.50  CUT     no onset or level peak within 250 ms  <- NO HIT
+== 9:55.71-11:26.87  inspirational corporate background music, pizzicato strings, confident and cool | voice: voice-over narration  (+467 untagged onsets, 5.1/s)
+10:13.37  CUT     no onset or level peak within 250 ms  <- NO HIT
+10:13.80  -      high onset                                       -6.1 dBFS +20.0 dB  1025 ms   346 Hz  | cut +35 ms near; cut -98 ms near
+10:15.43  -      low onset                                        -3.9 dBFS +11.0 dB   371 ms   487 Hz  | cut -98 ms near
+10:16.31  UI     chat message pop / whip pan whoosh transition    -3.4 dBFS +21.8 dB   370 ms   743 Hz  | cut +76 ms near
+10:20.93  CUT     no onset within 100 ms (strong sound at +194 ms)  <- NO HIT
+10:24.60  -      high onset                                       -2.6 dBFS +13.5 dB   112 ms   919 Hz  | cut +69 ms near
+10:26.95  -      high onset                                       -3.3 dBFS +20.0 dB   680 ms   429 Hz  | cut +46 ms near
+10:34.00  GAP    drop 0.30 s (-38 LUFS)
+10:36.63  UI     chat message pop / bubble pop                    -2.6 dBFS +20.6 dB   224 ms   843 Hz  | cut +33 ms OK
+10:40.95  GAP    drop 0.35 s (-41 LUFS)
+10:46.72  -      high onset                                       -3.3 dBFS +16.7 dB   142 ms   864 Hz  | cut +85 ms near
+10:48.11  -      high onset                                       -2.9 dBFS  +6.5 dB   252 ms   730 Hz  | cut +39 ms near
+10:49.48  -      high onset                                       -4.3 dBFS  +5.3 dB    41 ms   877 Hz  | cut +77 ms near
+10:49.82  -      high onset                                       -4.1 dBFS +12.0 dB   129 ms   474 Hz  | cut -77 ms near
+10:50.97  VOICE  short vocal sound / chat message pop             -4.0 dBFS +29.7 dB   460 ms   780 Hz  | cut +71 ms near
+10:51.40  -      high onset                                       -5.4 dBFS  +1.8 dB    19 ms   410 Hz  | cut +38 ms near
+10:51.93  -      high onset                                       -3.9 dBFS  +1.7 dB   250 ms   638 Hz  | cut +28 ms OK
+10:52.80  -      high onset                                       -9.3 dBFS  +2.6 dB   158 ms   919 Hz  | cut +2 ms OK
+10:53.87  -      low onset                                        -4.7 dBFS +14.9 dB   672 ms   410 Hz  | cut +69 ms near
+11:00.50  GAP    drop 0.30 s (-38 LUFS)
+11:12.60  GAP    drop 0.45 s (-38 LUFS)
+11:14.35  GAP    drop 0.40 s (-39 LUFS)
+11:17.65  -      full swell                                      -15.6 dBFS +17.7 dB  1000 ms   409 Hz  | cut +150 ms swell
+11:17.96  -      high onset                                       -2.5 dBFS +13.3 dB   486 ms   489 Hz  | cut +62 ms near
+11:22.75  GAP    drop 0.40 s (-42 LUFS)
+11:25.45  GAP    drop 1.42 s (-41 LUFS) = tail
+
+NOTES  times, levels, loudness and sync offsets are measurements. Event kinds / tags are CLAP guesses: '?' = the event is less than 12 dB over its bed, so its excerpt is mostly bed and the tag a weak hint (right kind about 1 in 4 on the tuning mixes, 1 in 2 for exposed events; often wrong on music and voice). Where AST ran, its speech overrides the kind with VOICE. Section genres marked ? are weak. 'over bed' = how far the event rises over the level just before it; 'silent' = that bed was below -60 (after a gap the rise means nothing). Full data: --json.
