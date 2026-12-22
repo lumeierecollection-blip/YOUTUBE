@@ -1,0 +1,1549 @@
+{
+ "_note": "Written by platform/four-channels/film.py from film.txt; edit that file. Each sentence is spoken in chunks [text, speed, pause after in seconds]. Tags: fact = documented record; quote = a named person's or document's own words; reported = news reporting, attributed in the sentence; allegation = an accusation, attributed, not presented as established; disputed = sources or historians disagree, and the sentence says so; test = measured in our own test; analysis = this channel's own reading, worded as such; scene = describes what is on screen or links two parts.",
+ "title": "Why Doctor Doom Kept Kang's Broken Helmet",
+ "voice": "am_fenrir",
+ "lang": "en-us",
+ "lead_in": 0.6,
+ "default_speed": 1.0,
+ "lexicon": {
+  "Kang": "kˈæŋ",
+  "Doom": "dˈuːm",
+  "Rama-Tut": "ɹˈɑːmətˌʌt",
+  "Immortus": "ɪmˈɔːɹɾəs",
+  "Latveria": "lætvˈɪɹiə",
+  "Quantumania": "kwˌɑːntuːmˈeɪniə",
+  "Mobius": "mˈoʊbiəs",
+  "Feige": "fˈaɪɡi",
+  "Majors": "mˈeɪdʒɚz",
+  "Ultron": "ˈʌltɹɑːn"
+ },
+ "chapters": [
+  {
+   "id": "open",
+   "title": null,
+   "sentences": [
+    {
+     "id": "o1",
+     "tag": "reported",
+     "src": [
+      "S01",
+      "S03",
+      "S05"
+     ],
+     "chunks": [
+      [
+       "There is a shot in Avengers: Doomsday",
+       1.0,
+       0.22
+      ],
+      [
+       "that lasts about two seconds.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "o2",
+     "tag": "reported",
+     "src": [
+      "S01",
+      "S02",
+      "S03"
+     ],
+     "chunks": [
+      [
+       "Doctor Doom walks through his castle.",
+       1.0,
+       0.5
+      ],
+      [
+       "And on display, as he passes,",
+       1.0,
+       0.22
+      ],
+      [
+       "is a broken helmet.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "o3",
+     "tag": "fact",
+     "src": [
+      "S06",
+      "S01"
+     ],
+     "chunks": [
+      [
+       "It belongs to Kang the Conqueror.",
+       1.0,
+       0.5
+      ],
+      [
+       "The man who was supposed to be the villain of this film.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "o4",
+     "tag": "scene",
+     "src": [],
+     "chunks": [
+      [
+       "Most people took it as a joke.",
+       1.0,
+       0.22
+      ],
+      [
+       "Marvel sweeping up.",
+       1.0,
+       0.5
+      ],
+      [
+       "I think it is older than that.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "o5",
+     "tag": "fact",
+     "src": [
+      "S10"
+     ],
+     "chunks": [
+      [
+       "Because in nineteen sixty-four, Doctor Doom himself laid down a rule",
+       1.0,
+       0.22
+      ],
+      [
+       "about what happens to him",
+       1.0,
+       0.5
+      ],
+      [
+       "if Kang dies.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "o6",
+     "tag": "scene",
+     "src": [],
+     "chunks": [
+      [
+       "And if you hold that rule up against that helmet,",
+       1.0,
+       0.22
+      ],
+      [
+       "the shelf stops being a joke.",
+       1.0,
+       0.5
+      ],
+      [
+       "It becomes an answer.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "o7",
+     "tag": "scene",
+     "src": [],
+     "chunks": [
+      [
+       "Full spoilers from here. For Doomsday, for Loki,",
+       1.0,
+       0.22
+      ],
+      [
+       "and for a comic that is sixty-two years old.",
+       1.0,
+       0.38
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "title": "What Is on the Shelf",
+   "number": "1",
+   "sentences": [
+    {
+     "id": "c1a",
+     "tag": "scene",
+     "src": [],
+     "chunks": [
+      [
+       "First, what is on that shelf.",
+       1.0,
+       0.5
+      ],
+      [
+       "And how sure can we be?",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c1b",
+     "tag": "reported",
+     "src": [
+      "S01",
+      "S03"
+     ],
+     "chunks": [
+      [
+       "It comes early. The Reed Richards of another Earth travels to Latveria,",
+       1.0,
+       0.22
+      ],
+      [
+       "to ask Doom for help. Universes are colliding,",
+       1.0,
+       0.22
+      ],
+      [
+       "and Reed wants to save all of them.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c1c",
+     "tag": "reported",
+     "src": [
+      "S01"
+     ],
+     "chunks": [
+      [
+       "Doom's first instinct is simpler.",
+       1.0,
+       0.22
+      ],
+      [
+       "Destroy the other two.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c1d",
+     "tag": "quote",
+     "src": [
+      "S01",
+      "S03"
+     ],
+     "chunks": [
+      [
+       "And as he walks past his display, he says:",
+       1.0,
+       0.4
+      ],
+      [
+       "\"Not everybody deserves to live.\"",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c1e",
+     "tag": "reported",
+     "src": [
+      "S01",
+      "S02",
+      "S03",
+      "S05"
+     ],
+     "chunks": [
+      [
+       "Two objects are described by almost everyone who has written about the scene.",
+       1.0,
+       0.22
+      ],
+      [
+       "Kang's helmet, cracked.",
+       1.0,
+       0.22
+      ],
+      [
+       "And the staff of Rama-Tut,",
+       1.0,
+       0.4
+      ],
+      [
+       "smashed.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c1f",
+     "tag": "reported",
+     "src": [
+      "S02",
+      "S03",
+      "S04",
+      "S05"
+     ],
+     "chunks": [
+      [
+       "The details differ. Some call it a trophy room, others a throne room.",
+       1.0,
+       0.22
+      ],
+      [
+       "And nobody on screen says Kang's name.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c1g",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "So here is the honest version.",
+       1.0,
+       0.22
+      ],
+      [
+       "Confirmed:",
+       1.0,
+       0.3
+      ],
+      [
+       "the objects are there, and they are broken.",
+       1.0,
+       0.22
+      ],
+      [
+       "Implied:",
+       1.0,
+       0.3
+      ],
+      [
+       "Doom broke them.",
+       1.0,
+       0.5
+      ],
+      [
+       "The film never shows it.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c1h",
+     "tag": "fact",
+     "src": [
+      "S02"
+     ],
+     "chunks": [
+      [
+       "And yes, there is a real-world reason Kang is a prop now.",
+       1.0,
+       0.22
+      ],
+      [
+       "Jonathan Majors was found guilty of reckless assault and harassment in December twenty twenty-three,",
+       1.0,
+       0.22
+      ],
+      [
+       "and Marvel fired him.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c1i",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "That explains why the helmet is empty.",
+       1.0,
+       0.5
+      ],
+      [
+       "It does not explain why it is on Doom's shelf,",
+       1.0,
+       0.22
+      ],
+      [
+       "with a second trophy that tells you exactly where to look.",
+       1.0,
+       0.38
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "The Pharaoh in Space",
+   "number": "2",
+   "sentences": [
+    {
+     "id": "c2a",
+     "tag": "fact",
+     "src": [
+      "S07"
+     ],
+     "chunks": [
+      [
+       "Rama-Tut came first.",
+       1.0,
+       0.22
+      ],
+      [
+       "Before Kang had a name.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c2b",
+     "tag": "fact",
+     "src": [
+      "S07"
+     ],
+     "chunks": [
+      [
+       "Fantastic Four number nineteen, nineteen sixty-three. Stan Lee and Jack Kirby.",
+       1.0,
+       0.22
+      ],
+      [
+       "A criminal from the far future steals away to ancient Egypt,",
+       1.0,
+       0.3
+      ],
+      [
+       "and makes himself pharaoh.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c2c",
+     "tag": "fact",
+     "src": [
+      "S09"
+     ],
+     "chunks": [
+      [
+       "A year later he runs into Doctor Doom,",
+       1.0,
+       0.22
+      ],
+      [
+       "who is falling through space at the time.",
+       1.0,
+       0.5
+      ],
+      [
+       "It was that kind of comic.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c2d",
+     "tag": "quote",
+     "src": [
+      "S10"
+     ],
+     "chunks": [
+      [
+       "Rama-Tut pulls him aboard, and explains how he got his time machine.",
+       1.0,
+       0.22
+      ],
+      [
+       "It was built, he says, by \"my ancestor, Doctor Doom.\"",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c2e",
+     "tag": "quote",
+     "src": [
+      "S10"
+     ],
+     "chunks": [
+      [
+       "Then Doom has a stranger idea.",
+       1.0,
+       0.4
+      ],
+      [
+       "\"What if Rama-Tut and Doctor Doom are the same man?\"",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c2f",
+     "tag": "scene",
+     "src": [],
+     "chunks": [
+      [
+       "They could be one person, at two ages.",
+       1.0,
+       0.4
+      ],
+      [
+       "And neither of them can tell.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c2g",
+     "tag": "quote",
+     "src": [
+      "S10"
+     ],
+     "chunks": [
+      [
+       "So Rama-Tut's obvious plan, joining forces against the Fantastic Four, dies on the spot.",
+       1.0,
+       0.22
+      ],
+      [
+       "And it is Doom who kills it.",
+       1.0,
+       0.5
+      ],
+      [
+       "\"If either of us is slain, then the other, too, will perish.\"",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c2h",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "Remember that line.",
+       1.0,
+       0.22
+      ],
+      [
+       "Doom believes that if Kang's younger self is really him,",
+       1.0,
+       0.22
+      ],
+      [
+       "then killing one of them kills both.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c2i",
+     "tag": "fact",
+     "src": [
+      "S07"
+     ],
+     "chunks": [
+      [
+       "Because that is who Rama-Tut is. That same month, in Avengers number eight,",
+       1.0,
+       0.22
+      ],
+      [
+       "the pharaoh turned out to be a younger Kang.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c2j",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "One staff. One helmet.",
+       1.0,
+       0.4
+      ],
+      [
+       "One man, broken twice.",
+       1.0,
+       0.38
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": "You'll Need Me Later",
+   "number": "3",
+   "sentences": [
+    {
+     "id": "c3a",
+     "tag": "fact",
+     "src": [
+      "S11",
+      "S08"
+     ],
+     "chunks": [
+      [
+       "Kang never forgot it. In Avengers number twenty-four he is still thinking about",
+       1.0,
+       0.22
+      ],
+      [
+       "\"how closely related I am to the greatest arch-villain of all time.\"",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c3b",
+     "tag": "fact",
+     "src": [
+      "S12",
+      "S14"
+     ],
+     "chunks": [
+      [
+       "Then came nineteen eighty-four, and Secret Wars.",
+       1.0,
+       0.22
+      ],
+      [
+       "Heroes and villains are dropped on a patchwork planet,",
+       1.0,
+       0.3
+      ],
+      [
+       "called Battleworld.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c3c",
+     "tag": "fact",
+     "src": [
+      "S14",
+      "S06"
+     ],
+     "chunks": [
+      [
+       "If that name sounds familiar,",
+       1.0,
+       0.22
+      ],
+      [
+       "Doomsday ends with Doom ruling a world he has built from the wreckage. And the next film, due in December twenty twenty-seven,",
+       1.0,
+       0.3
+      ],
+      [
+       "is called Secret Wars.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c3d",
+     "tag": "fact",
+     "src": [
+      "S12"
+     ],
+     "chunks": [
+      [
+       "In issue one, Doom has a plan of his own and flies off to follow it.",
+       1.0,
+       0.22
+      ],
+      [
+       "And one villain does not trust him.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c3e",
+     "tag": "quote",
+     "src": [
+      "S12"
+     ],
+     "chunks": [
+      [
+       "It is Kang.",
+       1.0,
+       0.4
+      ],
+      [
+       "\"Though he and I are, in truth, much alike,",
+       1.0,
+       0.3
+      ],
+      [
+       "I'll not let him betray us.\"",
+       1.0,
+       0.5
+      ],
+      [
+       "And he shoots Doom out of the sky.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c3f",
+     "tag": "fact",
+     "src": [
+      "S12",
+      "S14"
+     ],
+     "chunks": [
+      [
+       "Three issues later, Doom is in charge.",
+       1.0,
+       0.4
+      ],
+      [
+       "And he pays Kang back.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c3g",
+     "tag": "quote",
+     "src": [
+      "S12"
+     ],
+     "chunks": [
+      [
+       "\"Ultron. Slay Kang.\"",
+       1.0,
+       0.5
+      ],
+      [
+       "And Kang, begging, says:",
+       1.0,
+       0.4
+      ],
+      [
+       "\"You'll need me later, you fool!\"",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c3h",
+     "tag": "quote",
+     "src": [
+      "S12"
+     ],
+     "chunks": [
+      [
+       "Doom turns to the other villains. \"I trust that the lesson is not lost upon the rest of you.\"",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c3i",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "That is what a trophy is for.",
+       1.0,
+       0.5
+      ],
+      [
+       "It is not a memory.",
+       1.0,
+       0.22
+      ],
+      [
+       "It is a message to the next person who walks past it.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c3j",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "And notice something else.",
+       1.0,
+       0.22
+      ],
+      [
+       "In that comic, Kang dies on Doom's order,",
+       1.0,
+       0.4
+      ],
+      [
+       "and Doom is fine.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c3k",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "By his own rule from nineteen sixty-four,",
+       1.0,
+       0.4
+      ],
+      [
+       "they cannot be the same man.",
+       1.0,
+       0.38
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "title": "The Wrong Ancestor",
+   "number": "4",
+   "sentences": [
+    {
+     "id": "c4a",
+     "tag": "fact",
+     "src": [
+      "S07"
+     ],
+     "chunks": [
+      [
+       "So who is he?",
+       1.0,
+       0.5
+      ],
+      [
+       "Later that same year, one writer went looking for a different family.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c4b",
+     "tag": "fact",
+     "src": [
+      "S13"
+     ],
+     "chunks": [
+      [
+       "John Byrne, Fantastic Four number two seventy-three.",
+       1.0,
+       0.22
+      ],
+      [
+       "In the far future, a bored young man explores the ruins",
+       1.0,
+       0.3
+      ],
+      [
+       "of what he calls \"a most remarkable ancestor.\"",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c4c",
+     "tag": "fact",
+     "src": [
+      "S13"
+     ],
+     "chunks": [
+      [
+       "He finds a time machine.",
+       1.0,
+       0.22
+      ],
+      [
+       "He builds it into the shape of a sphinx. And he goes to Egypt to be a pharaoh.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c4d",
+     "tag": "fact",
+     "src": [
+      "S07",
+      "S08",
+      "S13"
+     ],
+     "chunks": [
+      [
+       "But the ruins are not Doom's.",
+       1.0,
+       0.6
+      ],
+      [
+       "They belong to Nathaniel Richards.",
+       1.0,
+       0.22
+      ],
+      [
+       "The father of Reed Richards.",
+       1.0,
+       0.22
+      ],
+      [
+       "Mister Fantastic.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c4e",
+     "tag": "fact",
+     "src": [
+      "S07"
+     ],
+     "chunks": [
+      [
+       "In nineteen ninety-two, Kang even got a birth name.",
+       1.0,
+       0.4
+      ],
+      [
+       "Nathaniel Richards.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c4f",
+     "tag": "disputed",
+     "src": [
+      "S07",
+      "S08"
+     ],
+     "chunks": [
+      [
+       "Marvel has never fully closed the door. In nineteen ninety-nine, and again in twenty twenty,",
+       1.0,
+       0.22
+      ],
+      [
+       "the comics suggested it could be one man, or both, or neither.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c4g",
+     "tag": "fact",
+     "src": [
+      "S07"
+     ],
+     "chunks": [
+      [
+       "And there is one thing Kang does owe to Doom in his modern origin:",
+       1.0,
+       0.22
+      ],
+      [
+       "the time machine technology he found,",
+       1.0,
+       0.3
+      ],
+      [
+       "and a suit of armour he modelled on Doom's.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c4h",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "So he took his tools from Doom.",
+       1.0,
+       0.5
+      ],
+      [
+       "And his blood, most likely,",
+       1.0,
+       0.3
+      ],
+      [
+       "from the family of the man Doom hates most.",
+       1.0,
+       0.38
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "title": "Everyone Was Watching Kang",
+   "number": "5",
+   "sentences": [
+    {
+     "id": "c5a",
+     "tag": "fact",
+     "src": [
+      "S15"
+     ],
+     "chunks": [
+      [
+       "Now the films.",
+       1.0,
+       0.22
+      ],
+      [
+       "And here the evidence has been sitting in plain sight since twenty twenty-three.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c5b",
+     "tag": "fact",
+     "src": [
+      "S15"
+     ],
+     "chunks": [
+      [
+       "In Quantumania, Kang was not hiding in the Quantum Realm. He was exiled there,",
+       1.0,
+       0.22
+      ],
+      [
+       "by other versions of himself.",
+       1.0,
+       0.3
+      ],
+      [
+       "They were afraid of him.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c5c",
+     "tag": "fact",
+     "src": [
+      "S15"
+     ],
+     "chunks": [
+      [
+       "Then he is beaten. And in the credits scene, a crowd of Kangs",
+       1.0,
+       0.22
+      ],
+      [
+       "led by one called Immortus",
+       1.0,
+       0.3
+      ],
+      [
+       "starts planning a war.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c5d",
+     "tag": "fact",
+     "src": [
+      "S16",
+      "S17"
+     ],
+     "chunks": [
+      [
+       "And over in Loki, the Time Variance Authority is watching them. Season two ends with Mobius reporting on that work.",
+       1.0,
+       0.22
+      ],
+      [
+       "The Kangs were everyone's next problem.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c5d2",
+     "tag": "fact",
+     "src": [
+      "S17"
+     ],
+     "chunks": [
+      [
+       "The first Kang we ever met, He Who Remains, had warned that this would happen.",
+       1.0,
+       0.22
+      ],
+      [
+       "Kill him,",
+       1.0,
+       0.3
+      ],
+      [
+       "and his variants would start a war across the multiverse.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c5d3",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "That war never came.",
+       1.0,
+       0.4
+      ],
+      [
+       "Something got to them first.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c5e",
+     "tag": "fact",
+     "src": [
+      "S06"
+     ],
+     "chunks": [
+      [
+       "Then comes Doomsday.",
+       1.0,
+       0.22
+      ],
+      [
+       "Loki is found dead, his World Heart torn out. The Time Variance Authority is destroyed.",
+       1.0,
+       0.5
+      ],
+      [
+       "And Doom did it.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c5f",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "So look at who is missing.",
+       1.0,
+       0.22
+      ],
+      [
+       "The council seems to be gone. The people watching the council are gone.",
+       1.0,
+       0.4
+      ],
+      [
+       "And the last man standing has a helmet on his shelf.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c5g",
+     "tag": "reported",
+     "src": [
+      "S02"
+     ],
+     "chunks": [
+      [
+       "There is one more gap. Doom keeps living prisoners from across the multiverse.",
+       1.0,
+       0.22
+      ],
+      [
+       "According to The Direct,",
+       1.0,
+       0.3
+      ],
+      [
+       "Kang is not among them.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c5h",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "Doom collects people he can use.",
+       1.0,
+       0.22
+      ],
+      [
+       "For this one, he kept only the helmet.",
+       1.0,
+       0.38
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "title": "The Answer",
+   "number": "6",
+   "sentences": [
+    {
+     "id": "c6a",
+     "tag": "scene",
+     "src": [],
+     "chunks": [
+      [
+       "So, the theory.",
+       1.0,
+       0.22
+      ],
+      [
+       "And I want to be clear that this part is mine.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c6b",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "For sixty-two years, the question was whether Doom and Kang are the same man.",
+       1.0,
+       0.22
+      ],
+      [
+       "And the clearest test the comics ever gave us came from Doom.",
+       1.0,
+       0.4
+      ],
+      [
+       "Kill one, and the other dies.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c6c",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "In Doomsday, Kang's helmet is broken.",
+       1.0,
+       0.22
+      ],
+      [
+       "And Doom is still walking.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c6d",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "If Doom killed Kang, he has run the test.",
+       1.0,
+       0.4
+      ],
+      [
+       "And he passed.",
+       1.0,
+       0.22
+      ],
+      [
+       "They were never the same man.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c6e",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "Now the weak spot.",
+       1.0,
+       0.22
+      ],
+      [
+       "In the films, Kang's variants die without taking each other along, so the old rule may not apply at all.",
+       1.0,
+       0.22
+      ],
+      [
+       "And nobody who made the film has said any of this.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c6f",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "What I am sure of is smaller, and I like it more.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c6g",
+     "tag": "reported",
+     "src": [
+      "S02"
+     ],
+     "chunks": [
+      [
+       "Think about who is standing in that room.",
+       1.0,
+       0.6
+      ],
+      [
+       "It is Reed Richards.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c6h",
+     "tag": "fact",
+     "src": [
+      "S07",
+      "S08"
+     ],
+     "chunks": [
+      [
+       "Since nineteen eighty-four, the trail from that helmet has not led to Doom's family.",
+       1.0,
+       0.22
+      ],
+      [
+       "It leads to his.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c6i",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "He is asking for help",
+       1.0,
+       0.22
+      ],
+      [
+       "from a man who may have hunted down his own family tree,",
+       1.0,
+       0.4
+      ],
+      [
+       "and put a piece of it on display.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c6j",
+     "tag": "fact",
+     "src": [
+      "S06"
+     ],
+     "chunks": [
+      [
+       "And we know how that goes. Doom betrays them. He builds his new world,",
+       1.0,
+       0.3
+      ],
+      [
+       "with the Fantastic Four as his servants.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c6k",
+     "tag": "fact",
+     "src": [
+      "S14",
+      "S03"
+     ],
+     "chunks": [
+      [
+       "Two things to watch before Secret Wars. In the comic, Doom later brings Kang back to life,",
+       1.0,
+       0.3
+      ],
+      [
+       "and sends him home.",
+       1.0,
+       0.22
+      ],
+      [
+       "And Kevin Feige has said Kang \"could show up again someday.\"",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c6l",
+     "tag": "scene",
+     "src": [],
+     "chunks": [
+      [
+       "Because he did warn them.",
+       1.0,
+       0.5
+      ],
+      [
+       "Kang stood on Battleworld in nineteen eighty-four, looked up at Doom,",
+       1.0,
+       0.22
+      ],
+      [
+       "and said the one thing Reed Richards needed to hear.",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c6m",
+     "tag": "quote",
+     "src": [
+      "S12"
+     ],
+     "chunks": [
+      [
+       "\"I'll not let him betray us.\"",
+       1.0,
+       0.38
+      ]
+     ]
+    },
+    {
+     "id": "c6n",
+     "tag": "analysis",
+     "src": [],
+     "chunks": [
+      [
+       "We had two seconds with that helmet.",
+       1.0,
+       0.5
+      ],
+      [
+       "Reed Richards had longer.",
+       1.0,
+       0.5
+      ],
+      [
+       "And he still asked Doom for help.",
+       1.0,
+       0.38
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
