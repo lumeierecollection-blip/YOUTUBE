@@ -86,7 +86,7 @@ It carries a feud, a court case or a health scare equally well.
 
 ## 5. Script structure and voice
 
-Seven short chapters, 9 to 12 minutes, about 1,500 words. The measured draft is 8 minutes 53 seconds before the real recording is added. Kokoro `af_heart`: warm, not amused, never sneering. Real recordings are planned as their own beats, with the narrator silent.
+Seven short chapters, 9 to 12 minutes, about 1,500 words. The measured draft is 8 minutes 53 seconds, with a seven-second gap left in it for the real recording. Kokoro `af_heart`: warm, not amused, never sneering. Real recordings are planned as their own beats, with the narrator silent.
 
 ## 6. Visual identity
 
