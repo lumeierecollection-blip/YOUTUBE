@@ -42,6 +42,12 @@ def secs(iso):
     return d * 86400 + h * 3600 + mi * 60 + s
 
 
+def chapters(desc):
+    """The creator's own chapter list, when the description carries one: [[start, title], ...]."""
+    hits = re.findall(r"^\W*((?:\d+:)?\d{1,2}:\d{2})\W+(.+?)\s*$", desc, re.M)
+    return [[t, n[:90]] for t, n in hits] if len(hits) >= 3 else []
+
+
 def brief(c):
     s, t = c["snippet"], c["statistics"]
     return {"id": c["id"], "title": s["title"], "handle": s.get("customUrl"), "country": s.get("country"),
@@ -79,7 +85,7 @@ def uploads(pl):
             vids.append({"id": v["id"], "title": s["title"], "published": s["publishedAt"][:10], "age_days": (NOW - pub).days,
                          "seconds": secs(v["contentDetails"].get("duration")), "views": int(t.get("viewCount", 0)),
                          "likes": int(t.get("likeCount", 0)), "comments": int(t.get("commentCount", 0)), "live": "liveStreamingDetails" in v,
-                         "description": s["description"][:500], "tags": s.get("tags", [])[:15],
+                         "description": s["description"][:500], "chapters": chapters(s["description"]), "tags": s.get("tags", [])[:15],
                          "thumb": (s["thumbnails"].get("medium") or s["thumbnails"]["default"])["url"]})
     return sorted(vids, key=lambda v: v["published"], reverse=True)
 
