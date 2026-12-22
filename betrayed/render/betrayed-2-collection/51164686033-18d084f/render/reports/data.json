@@ -1,0 +1,528 @@
+{
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "Tom Holland isn't in Avengers: Doomsday, but his Spider-Man is.",
+      "start": 0,
+      "end": 4.34,
+      "b": {
+        "th": 0.02,
+        "sp": 2.94
+      },
+      "credit": "SONY PICTURES VIA /FILM",
+      "pics": [
+        "spidey"
+      ],
+      "said": [
+        "th",
+        "sp"
+      ]
+    },
+    {
+      "id": "castle",
+      "text": "He's standing in Doom's castle, with other heroes Doom has collected.",
+      "start": 4.34,
+      "end": 8.72,
+      "b": {
+        "ca": 1.24,
+        "co": 3.18
+      },
+      "credit": "MARVEL STUDIOS VIA LOOPER",
+      "pics": [
+        "doomCastle"
+      ],
+      "said": [
+        "ca",
+        "co"
+      ]
+    },
+    {
+      "id": "frozen",
+      "text": "Frozen in green magic, and masked, so Holland isn't even credited.",
+      "start": 8.72,
+      "end": 13.24,
+      "b": {
+        "fr": 0.02,
+        "gm": 0.36,
+        "ma": 1.46,
+        "cr": 3.3
+      },
+      "credit": "SONY PICTURES VIA /FILM",
+      "pics": [
+        "spidey"
+      ],
+      "said": [
+        "fr",
+        "gm",
+        "ma",
+        "cr"
+      ]
+    },
+    {
+      "id": "wall",
+      "text": "Wanda is there, with Captain Marvel, Doctor Strange and Wong.",
+      "start": 13.24,
+      "end": 17.32,
+      "b": {
+        "wa": 0.02,
+        "cm": 1.06,
+        "ds": 1.7,
+        "wo": 3.18
+      },
+      "credit": "",
+      "pics": [],
+      "said": [
+        "wa",
+        "cm",
+        "ds",
+        "wo"
+      ]
+    },
+    {
+      "id": "alive",
+      "text": "Deadpool and Wolverine survived, Looper says, but they're stuck here too.",
+      "start": 17.32,
+      "end": 21.66,
+      "b": {
+        "dp": 0.02,
+        "su": 1.04,
+        "st": 2.96
+      },
+      "credit": "MARVEL STUDIOS VIA LOOPER",
+      "pics": [
+        "dpw"
+      ],
+      "said": [
+        "dp",
+        "su",
+        "st"
+      ]
+    },
+    {
+      "id": "why",
+      "text": "And why Doom took Spider-Man isn't clear.",
+      "start": 21.66,
+      "end": 24.54,
+      "b": {
+        "wh": 0.04,
+        "sm": 0.78,
+        "cl": 1.88
+      },
+      "credit": "SONY PICTURES VIA /FILM",
+      "pics": [
+        "tracker"
+      ],
+      "said": [
+        "wh",
+        "sm",
+        "cl"
+      ]
+    },
+    {
+      "id": "close",
+      "text": "So Spider-Man is in the film, as one of Doom's mind-wiped trophies.",
+      "start": 24.54,
+      "end": 29.9,
+      "b": {
+        "sm": 0.06,
+        "mw": 2.66,
+        "tr": 3.22
+      },
+      "credit": "MARVEL STUDIOS FOOTAGE VIA DISNEY",
+      "pics": [
+        "doomC"
+      ],
+      "said": [
+        "sm",
+        "mw",
+        "tr"
+      ]
+    }
+  ],
+  "photos": {
+    "spidey": {
+      "aspect": 1.7766,
+      "kind": "photo"
+    },
+    "doomCastle": {
+      "aspect": 1.7808,
+      "kind": "photo"
+    },
+    "dpw": {
+      "aspect": 1.7808,
+      "kind": "photo"
+    },
+    "tracker": {
+      "aspect": 1.7808,
+      "kind": "photo"
+    },
+    "doomC": {
+      "aspect": 2.4056,
+      "kind": "clip"
+    }
+  },
+  "words": [
+    {
+      "text": "Tom",
+      "start": 0,
+      "end": 0.3
+    },
+    {
+      "text": "Holland",
+      "start": 0.3,
+      "end": 0.6
+    },
+    {
+      "text": "isn't",
+      "start": 0.6,
+      "end": 1.22
+    },
+    {
+      "text": "in",
+      "start": 1.22,
+      "end": 1.38
+    },
+    {
+      "text": "Avengers:",
+      "start": 1.38,
+      "end": 1.8
+    },
+    {
+      "text": "Doomsday,",
+      "start": 1.8,
+      "end": 2.48
+    },
+    {
+      "text": "but",
+      "start": 2.48,
+      "end": 2.82
+    },
+    {
+      "text": "his",
+      "start": 2.82,
+      "end": 2.94
+    },
+    {
+      "text": "Spider-Man",
+      "start": 2.94,
+      "end": 3.58
+    },
+    {
+      "text": "is.",
+      "start": 3.58,
+      "end": 3.84
+    },
+    {
+      "text": "He's",
+      "start": 4.36,
+      "end": 4.54
+    },
+    {
+      "text": "standing",
+      "start": 4.54,
+      "end": 4.82
+    },
+    {
+      "text": "in",
+      "start": 4.82,
+      "end": 5.12
+    },
+    {
+      "text": "Doom's",
+      "start": 5.12,
+      "end": 5.58
+    },
+    {
+      "text": "castle,",
+      "start": 5.58,
+      "end": 5.78
+    },
+    {
+      "text": "with",
+      "start": 5.78,
+      "end": 6.22
+    },
+    {
+      "text": "other",
+      "start": 6.22,
+      "end": 6.42
+    },
+    {
+      "text": "heroes",
+      "start": 6.42,
+      "end": 6.72
+    },
+    {
+      "text": "Doom",
+      "start": 6.72,
+      "end": 7.26
+    },
+    {
+      "text": "has",
+      "start": 7.26,
+      "end": 7.52
+    },
+    {
+      "text": "collected.",
+      "start": 7.52,
+      "end": 7.92
+    },
+    {
+      "text": "Frozen",
+      "start": 8.74,
+      "end": 8.74
+    },
+    {
+      "text": "in",
+      "start": 8.74,
+      "end": 9.08
+    },
+    {
+      "text": "green",
+      "start": 9.08,
+      "end": 9.32
+    },
+    {
+      "text": "magic,",
+      "start": 9.32,
+      "end": 9.84
+    },
+    {
+      "text": "and",
+      "start": 9.84,
+      "end": 10.18
+    },
+    {
+      "text": "masked,",
+      "start": 10.18,
+      "end": 10.42
+    },
+    {
+      "text": "so",
+      "start": 10.42,
+      "end": 10.96
+    },
+    {
+      "text": "Holland",
+      "start": 10.96,
+      "end": 11.28
+    },
+    {
+      "text": "isn't",
+      "start": 11.28,
+      "end": 11.8
+    },
+    {
+      "text": "even",
+      "start": 11.8,
+      "end": 12.02
+    },
+    {
+      "text": "credited.",
+      "start": 12.02,
+      "end": 12.36
+    },
+    {
+      "text": "Wanda",
+      "start": 13.26,
+      "end": 13.58
+    },
+    {
+      "text": "is",
+      "start": 13.58,
+      "end": 13.84
+    },
+    {
+      "text": "there,",
+      "start": 13.84,
+      "end": 14.06
+    },
+    {
+      "text": "with",
+      "start": 14.06,
+      "end": 14.3
+    },
+    {
+      "text": "Captain",
+      "start": 14.3,
+      "end": 14.62
+    },
+    {
+      "text": "Marvel,",
+      "start": 14.62,
+      "end": 14.94
+    },
+    {
+      "text": "Doctor",
+      "start": 14.94,
+      "end": 15.78
+    },
+    {
+      "text": "Strange",
+      "start": 15.78,
+      "end": 15.9
+    },
+    {
+      "text": "and",
+      "start": 15.9,
+      "end": 16.42
+    },
+    {
+      "text": "Wong.",
+      "start": 16.42,
+      "end": 16.6
+    },
+    {
+      "text": "Deadpool",
+      "start": 17.34,
+      "end": 17.34
+    },
+    {
+      "text": "and",
+      "start": 17.34,
+      "end": 18.36
+    },
+    {
+      "text": "Wolverine",
+      "start": 18.36,
+      "end": 18.36
+    },
+    {
+      "text": "survived,",
+      "start": 18.36,
+      "end": 18.72
+    },
+    {
+      "text": "Looper",
+      "start": 19.28,
+      "end": 19.46
+    },
+    {
+      "text": "says,",
+      "start": 19.46,
+      "end": 19.76
+    },
+    {
+      "text": "but",
+      "start": 20.06,
+      "end": 20.08
+    },
+    {
+      "text": "they're",
+      "start": 20.08,
+      "end": 20.28
+    },
+    {
+      "text": "stuck",
+      "start": 20.28,
+      "end": 20.52
+    },
+    {
+      "text": "here",
+      "start": 20.52,
+      "end": 20.84
+    },
+    {
+      "text": "too.",
+      "start": 20.84,
+      "end": 21.06
+    },
+    {
+      "text": "And",
+      "start": 21.68,
+      "end": 21.7
+    },
+    {
+      "text": "why",
+      "start": 21.7,
+      "end": 21.88
+    },
+    {
+      "text": "Doom",
+      "start": 21.88,
+      "end": 22.16
+    },
+    {
+      "text": "took",
+      "start": 22.16,
+      "end": 22.44
+    },
+    {
+      "text": "Spider-Man",
+      "start": 22.44,
+      "end": 23.18
+    },
+    {
+      "text": "isn't",
+      "start": 23.18,
+      "end": 23.54
+    },
+    {
+      "text": "clear.",
+      "start": 23.54,
+      "end": 23.78
+    },
+    {
+      "text": "So",
+      "start": 24.56,
+      "end": 24.6
+    },
+    {
+      "text": "Spider-Man",
+      "start": 24.6,
+      "end": 25.22
+    },
+    {
+      "text": "is",
+      "start": 25.22,
+      "end": 25.46
+    },
+    {
+      "text": "in",
+      "start": 25.46,
+      "end": 25.62
+    },
+    {
+      "text": "the",
+      "start": 25.62,
+      "end": 25.72
+    },
+    {
+      "text": "film,",
+      "start": 25.72,
+      "end": 25.9
+    },
+    {
+      "text": "as",
+      "start": 25.9,
+      "end": 26.48
+    },
+    {
+      "text": "one",
+      "start": 26.48,
+      "end": 26.66
+    },
+    {
+      "text": "of",
+      "start": 26.66,
+      "end": 26.76
+    },
+    {
+      "text": "Doom's",
+      "start": 26.76,
+      "end": 27.2
+    },
+    {
+      "text": "mind-wiped",
+      "start": 27.2,
+      "end": 27.76
+    },
+    {
+      "text": "trophies.",
+      "start": 27.76,
+      "end": 28.02
+    }
+  ],
+  "fps": 30,
+  "duration": 29.9
+}

@@ -1,0 +1,50 @@
+{
+  "method": "onset of the written SFX stem (3 ms RMS, first window above 25% of the local peak) compared to the cue time; level is the SFX RMS over the 250 ms after the cue against the music and voice stems before loudness normalisation",
+  "cues": 5,
+  "within_40ms": 5,
+  "checks": [
+    {
+      "t": 5.58,
+      "kind": "paper",
+      "onset_error_ms": 2.9,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -23.6
+    },
+    {
+      "t": 11.98,
+      "kind": "lowhit",
+      "onset_error_ms": 23.8,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -2.6
+    },
+    {
+      "t": 13.26,
+      "kind": "shutter",
+      "onset_error_ms": -36.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -3.8
+    },
+    {
+      "t": 17.34,
+      "kind": "paper",
+      "onset_error_ms": -9.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -9.7
+    },
+    {
+      "t": 23.49,
+      "kind": "lowhit",
+      "onset_error_ms": 35.8,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": 4.4
+    }
+  ],
+  "synthesised_cues": 0,
+  "log": [
+    "kind lowhit: 3 usable recordings",
+    "pinned paper: 'Paper slide' fetched",
+    "pinned paper: 'paper sliding and falling gently' fetched",
+    "kind paper: 2 usable recordings",
+    "kind shutter: 3 usable recordings"
+  ]
+}
