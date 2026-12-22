@@ -1,0 +1,110 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-51068896853-1",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "This was Poland before the war, and this is Poland after it, moved west.",
+      "main_point": "Poland in 1938 fills in ochre over the satellite map, then Poland of 1945 is laid over it, visibly further west",
+      "visual_objective": "Poland in 1938 fills in ochre over the satellite map, then Poland of 1945 is laid over it, visibly further west",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "P1"
+      ],
+      "start_s": 0,
+      "end_s": 5.466666666666667
+    },
+    {
+      "scene_id": "s2",
+      "narration": "Churchill compared it to soldiers taking two steps to the left.",
+      "main_point": "Two arrows, one after the other, step from the old eastern border to the west",
+      "visual_objective": "Two arrows, one after the other, step from the old eastern border to the west",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "P2"
+      ],
+      "start_s": 5.466666666666667,
+      "end_s": 8.833333333333334
+    },
+    {
+      "scene_id": "s3",
+      "narration": "The orange part was lost, forty-five percent of the country.",
+      "main_point": "The camera moves over the ochre strip in the east with the share that was lost",
+      "visual_objective": "The camera moves over the ochre strip in the east with the share that was lost",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "P3"
+      ],
+      "start_s": 8.833333333333334,
+      "end_s": 12.333333333333334
+    },
+    {
+      "scene_id": "s4",
+      "narration": "Poland insisted on keeping this city, Lwów, but Stalin refused.",
+      "main_point": "Down to the city of Lwów, close enough to see it on the satellite picture beside the new border",
+      "visual_objective": "Down to the city of Lwów, close enough to see it on the satellite picture beside the new border",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "P4"
+      ],
+      "start_s": 12.333333333333334,
+      "end_s": 17.066666666666666
+    },
+    {
+      "scene_id": "s5",
+      "narration": "He offered a German city instead, over here, called Breslau.",
+      "main_point": "One long camera move from Lwów to Breslau along the line between them",
+      "visual_objective": "One long camera move from Lwów to Breslau along the line between them",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "P4"
+      ],
+      "start_s": 17.066666666666666,
+      "end_s": 20.566666666666666
+    },
+    {
+      "scene_id": "s6",
+      "narration": "Many Poles from Lwów were moved there, and it became Wrocław.",
+      "main_point": "Both cities in one picture, the arrow running from Lwów to Wrocław",
+      "visual_objective": "Both cities in one picture, the arrow running from Lwów to Wrocław",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "P4",
+        "P5"
+      ],
+      "start_s": 20.566666666666666,
+      "end_s": 24.033333333333335
+    },
+    {
+      "scene_id": "s7",
+      "narration": "And the Poland that came out of it was almost a fifth smaller.",
+      "main_point": "Pull back to both countries with their areas",
+      "visual_objective": "Pull back to both countries with their areas",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "P1"
+      ],
+      "start_s": 24.033333333333335,
+      "end_s": 27.266666666666666
+    },
+    {
+      "scene_id": "s8",
+      "narration": "Did you know that?",
+      "main_point": "The two countries again, then the question",
+      "visual_objective": "The two countries again, then the question",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [],
+      "start_s": 27.266666666666666,
+      "end_s": 28.633333333333333
+    }
+  ]
+}

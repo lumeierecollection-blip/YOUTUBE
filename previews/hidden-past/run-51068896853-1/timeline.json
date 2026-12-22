@@ -1,0 +1,898 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "objective": "Poland in 1938 fills in ochre over the satellite map, then Poland of 1945 is laid over it, visibly further west",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          21.2,
+          52
+        ],
+        "z": 5.45
+      },
+      "tag": "Poland, before and after",
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "poland1938",
+          "color": "#C98A3A",
+          "outline": "#FFFFFF",
+          "opacity": 0.8,
+          "keep": true,
+          "t": 0.05
+        },
+        {
+          "k": "fill",
+          "geo": "poland1945",
+          "color": "#3F8F86",
+          "outline": "#FFFFFF",
+          "opacity": 0.88,
+          "keep": true,
+          "t": 2.3
+        },
+        {
+          "k": "label",
+          "at": [
+            24.6,
+            51.2
+          ],
+          "text": "Poland 1938",
+          "kind": "place",
+          "t": 0.4,
+          "dy": -60,
+          "dx": 0
+        },
+        {
+          "k": "label",
+          "at": [
+            18.6,
+            52.2
+          ],
+          "text": "Poland 1945",
+          "kind": "place",
+          "t": 2.6,
+          "dy": 0,
+          "dx": 0
+        }
+      ],
+      "from": 0,
+      "to": 164,
+      "start_s": 0,
+      "end_s": 5.466666666666667
+    },
+    {
+      "id": "s2",
+      "kind": "steps",
+      "objective": "Two arrows, one after the other, step from the old eastern border to the west",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          20.6,
+          52
+        ],
+        "z": 5.6
+      },
+      "tag": "Two steps to the left",
+      "overlays": [
+        {
+          "k": "line",
+          "coords": [
+            [
+              26.4,
+              52.3
+            ],
+            [
+              21.6,
+              52.3
+            ]
+          ],
+          "color": "#FFD23F",
+          "width": 12,
+          "arrow": true,
+          "t": 1.2,
+          "d": 0.6
+        },
+        {
+          "k": "line",
+          "coords": [
+            [
+              20.9,
+              52.3
+            ],
+            [
+              16.1,
+              52.3
+            ]
+          ],
+          "color": "#FFD23F",
+          "width": 12,
+          "arrow": true,
+          "t": 2,
+          "d": 0.6
+        }
+      ],
+      "from": 164,
+      "to": 265,
+      "start_s": 5.466666666666667,
+      "end_s": 8.833333333333334
+    },
+    {
+      "id": "s3",
+      "kind": "lost",
+      "objective": "The camera moves over the ochre strip in the east with the share that was lost",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          24.6,
+          51.9
+        ],
+        "z": 5.9
+      },
+      "tag": "Lost in the east",
+      "overlays": [
+        {
+          "k": "label",
+          "at": [
+            26,
+            52.6
+          ],
+          "text": "Lost in the east",
+          "kind": "place",
+          "t": 0.4,
+          "dy": 0,
+          "dx": 0
+        }
+      ],
+      "stat": {
+        "color": "#C98A3A",
+        "t": 1.6,
+        "rows": [
+          {
+            "value": "45%",
+            "label": "of prewar Poland, 179,000 km²",
+            "bar": 0.45
+          }
+        ],
+        "source": "Source: Wikipedia, Territorial changes of Poland"
+      },
+      "from": 265,
+      "to": 370,
+      "start_s": 8.833333333333334,
+      "end_s": 12.333333333333334
+    },
+    {
+      "id": "s4",
+      "kind": "lwow",
+      "objective": "Down to the city of Lwów, close enough to see it on the satellite picture beside the new border",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          24.03222222,
+          49.8425
+        ],
+        "z": 7.6
+      },
+      "tag": "Lwów",
+      "overlays": [
+        {
+          "k": "point",
+          "at": [
+            24.03222222,
+            49.8425
+          ],
+          "color": "#FFD23F",
+          "r": 13,
+          "pulse": true,
+          "t": 0.4
+        },
+        {
+          "k": "label",
+          "at": [
+            24.03222222,
+            49.8425
+          ],
+          "text": "Lwów",
+          "kind": "country",
+          "t": 0.6,
+          "dy": -70,
+          "dx": 0
+        }
+      ],
+      "from": 370,
+      "to": 512,
+      "start_s": 12.333333333333334,
+      "end_s": 17.066666666666666
+    },
+    {
+      "id": "s5",
+      "kind": "swap",
+      "objective": "One long camera move from Lwów to Breslau along the line between them",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          17.0325,
+          51.11
+        ],
+        "z": 7.6
+      },
+      "tag": "Breslau",
+      "overlays": [
+        {
+          "k": "line",
+          "coords": [
+            [
+              24.03222222,
+              49.8425
+            ],
+            [
+              17.0325,
+              51.11
+            ]
+          ],
+          "color": "#FFD23F",
+          "width": 9,
+          "dash": [
+            2,
+            1.4
+          ],
+          "t": 0.1,
+          "d": 1.8
+        },
+        {
+          "k": "point",
+          "at": [
+            17.0325,
+            51.11
+          ],
+          "color": "#FFD23F",
+          "r": 13,
+          "pulse": true,
+          "t": 1.6
+        },
+        {
+          "k": "label",
+          "at": [
+            17.0325,
+            51.11
+          ],
+          "text": "Breslau",
+          "kind": "country",
+          "t": 1.8,
+          "dy": -70,
+          "dx": 0
+        }
+      ],
+      "from": 512,
+      "to": 617,
+      "start_s": 17.066666666666666,
+      "end_s": 20.566666666666666
+    },
+    {
+      "id": "s6",
+      "kind": "people",
+      "objective": "Both cities in one picture, the arrow running from Lwów to Wrocław",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          20.6,
+          50.6
+        ],
+        "z": 6
+      },
+      "tag": "Lwów to Wrocław",
+      "overlays": [
+        {
+          "k": "line",
+          "coords": [
+            [
+              24.03222222,
+              49.8425
+            ],
+            [
+              17.0325,
+              51.11
+            ]
+          ],
+          "color": "#FFD23F",
+          "width": 12,
+          "arrow": true,
+          "t": 0.4,
+          "d": 1.8
+        },
+        {
+          "k": "label",
+          "at": [
+            24.03222222,
+            49.8425
+          ],
+          "text": "Lwów",
+          "kind": "place",
+          "t": 0.2,
+          "dy": 60,
+          "dx": 0
+        },
+        {
+          "k": "label",
+          "at": [
+            17.0325,
+            51.11
+          ],
+          "text": "Wrocław",
+          "kind": "place",
+          "t": 2.4,
+          "dy": -60,
+          "dx": 0
+        }
+      ],
+      "from": 617,
+      "to": 721,
+      "start_s": 20.566666666666666,
+      "end_s": 24.033333333333335
+    },
+    {
+      "id": "s7",
+      "kind": "size",
+      "objective": "Pull back to both countries with their areas",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          21.2,
+          52
+        ],
+        "z": 5.45
+      },
+      "tag": "Almost a fifth smaller",
+      "overlays": [],
+      "stat": {
+        "color": "#3F8F86",
+        "t": 0.5,
+        "rows": [
+          {
+            "value": "389,000",
+            "label": "km² before",
+            "bar": 1
+          },
+          {
+            "value": "312,000",
+            "label": "km² after",
+            "bar": 0.802
+          }
+        ],
+        "source": "Source: Wikipedia, Recovered Territories"
+      },
+      "from": 721,
+      "to": 818,
+      "start_s": 24.033333333333335,
+      "end_s": 27.266666666666666
+    },
+    {
+      "id": "s8",
+      "kind": "close",
+      "objective": "The two countries again, then the question",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          21.2,
+          52
+        ],
+        "z": 5.3
+      },
+      "tag": "Poland, before and after",
+      "overlays": [
+        {
+          "k": "label",
+          "at": [
+            18.6,
+            52.2
+          ],
+          "text": "Poland 1945",
+          "kind": "place",
+          "t": 0.1,
+          "dy": 0,
+          "dx": 0
+        },
+        {
+          "k": "label",
+          "at": [
+            25.6,
+            52.4
+          ],
+          "text": "Poland 1938",
+          "kind": "place",
+          "t": 0.3,
+          "dy": 0,
+          "dx": 0
+        }
+      ],
+      "from": 818,
+      "to": 859,
+      "start_s": 27.266666666666666,
+      "end_s": 28.633333333333333
+    }
+  ],
+  "captions": [
+    {
+      "text": "This was Poland before the",
+      "from": 0,
+      "to": 58,
+      "words": [
+        {
+          "text": "This",
+          "from": 0
+        },
+        {
+          "text": "was",
+          "from": 17
+        },
+        {
+          "text": "Poland",
+          "from": 27
+        },
+        {
+          "text": "before",
+          "from": 35
+        },
+        {
+          "text": "the",
+          "from": 49
+        }
+      ]
+    },
+    {
+      "text": "war and this is Poland",
+      "from": 58,
+      "to": 106,
+      "words": [
+        {
+          "text": "war",
+          "from": 58
+        },
+        {
+          "text": "and",
+          "from": 74
+        },
+        {
+          "text": "this",
+          "from": 77
+        },
+        {
+          "text": "is",
+          "from": 89
+        },
+        {
+          "text": "Poland",
+          "from": 97
+        }
+      ]
+    },
+    {
+      "text": "after it moved west",
+      "from": 106,
+      "to": 151,
+      "words": [
+        {
+          "text": "after",
+          "from": 106
+        },
+        {
+          "text": "it",
+          "from": 119
+        },
+        {
+          "text": "moved",
+          "from": 134
+        },
+        {
+          "text": "west",
+          "from": 137
+        }
+      ]
+    },
+    {
+      "text": "Churchill compared it to soldiers",
+      "from": 164,
+      "to": 201,
+      "words": [
+        {
+          "text": "Churchill",
+          "from": 164
+        },
+        {
+          "text": "compared",
+          "from": 173
+        },
+        {
+          "text": "it",
+          "from": 185
+        },
+        {
+          "text": "to",
+          "from": 190
+        },
+        {
+          "text": "soldiers",
+          "from": 193
+        }
+      ]
+    },
+    {
+      "text": "taking two steps to the",
+      "from": 201,
+      "to": 238,
+      "words": [
+        {
+          "text": "taking",
+          "from": 201
+        },
+        {
+          "text": "two",
+          "from": 210
+        },
+        {
+          "text": "steps",
+          "from": 218
+        },
+        {
+          "text": "to",
+          "from": 229
+        },
+        {
+          "text": "the",
+          "from": 236
+        }
+      ]
+    },
+    {
+      "text": "left",
+      "from": 238,
+      "to": 250,
+      "words": [
+        {
+          "text": "left",
+          "from": 238
+        }
+      ]
+    },
+    {
+      "text": "The orange part was lost",
+      "from": 265,
+      "to": 304,
+      "words": [
+        {
+          "text": "The",
+          "from": 265
+        },
+        {
+          "text": "orange",
+          "from": 266
+        },
+        {
+          "text": "part",
+          "from": 272
+        },
+        {
+          "text": "was",
+          "from": 280
+        },
+        {
+          "text": "lost",
+          "from": 289
+        }
+      ]
+    },
+    {
+      "text": "forty-five percent of the country",
+      "from": 310,
+      "to": 356,
+      "words": [
+        {
+          "text": "forty-five",
+          "from": 310
+        },
+        {
+          "text": "percent",
+          "from": 322
+        },
+        {
+          "text": "of",
+          "from": 338
+        },
+        {
+          "text": "the",
+          "from": 342
+        },
+        {
+          "text": "country",
+          "from": 343
+        }
+      ]
+    },
+    {
+      "text": "Poland insisted on keeping this",
+      "from": 370,
+      "to": 424,
+      "words": [
+        {
+          "text": "Poland",
+          "from": 370
+        },
+        {
+          "text": "insisted",
+          "from": 382
+        },
+        {
+          "text": "on",
+          "from": 396
+        },
+        {
+          "text": "keeping",
+          "from": 407
+        },
+        {
+          "text": "this",
+          "from": 413
+        }
+      ]
+    },
+    {
+      "text": "city Lwów",
+      "from": 424,
+      "to": 450,
+      "words": [
+        {
+          "text": "city",
+          "from": 424
+        },
+        {
+          "text": "Lwów",
+          "from": 433
+        }
+      ]
+    },
+    {
+      "text": "but Stalin refused",
+      "from": 461,
+      "to": 493,
+      "words": [
+        {
+          "text": "but",
+          "from": 461
+        },
+        {
+          "text": "Stalin",
+          "from": 467
+        },
+        {
+          "text": "refused",
+          "from": 475
+        }
+      ]
+    },
+    {
+      "text": "He offered a German city",
+      "from": 512,
+      "to": 543,
+      "words": [
+        {
+          "text": "He",
+          "from": 512
+        },
+        {
+          "text": "offered",
+          "from": 515
+        },
+        {
+          "text": "a",
+          "from": 520
+        },
+        {
+          "text": "German",
+          "from": 524
+        },
+        {
+          "text": "city",
+          "from": 530
+        }
+      ]
+    },
+    {
+      "text": "instead",
+      "from": 543,
+      "to": 551,
+      "words": [
+        {
+          "text": "instead",
+          "from": 543
+        }
+      ]
+    },
+    {
+      "text": "over here called Breslau",
+      "from": 563,
+      "to": 604,
+      "words": [
+        {
+          "text": "over",
+          "from": 563
+        },
+        {
+          "text": "here",
+          "from": 568
+        },
+        {
+          "text": "called",
+          "from": 575
+        },
+        {
+          "text": "Breslau",
+          "from": 585
+        }
+      ]
+    },
+    {
+      "text": "Many Poles from Lwów were",
+      "from": 617,
+      "to": 657,
+      "words": [
+        {
+          "text": "Many",
+          "from": 617
+        },
+        {
+          "text": "Poles",
+          "from": 626
+        },
+        {
+          "text": "from",
+          "from": 633
+        },
+        {
+          "text": "Lwów",
+          "from": 640
+        },
+        {
+          "text": "were",
+          "from": 650
+        }
+      ]
+    },
+    {
+      "text": "moved there and it became",
+      "from": 657,
+      "to": 686,
+      "words": [
+        {
+          "text": "moved",
+          "from": 657
+        },
+        {
+          "text": "there",
+          "from": 664
+        },
+        {
+          "text": "and",
+          "from": 677
+        },
+        {
+          "text": "it",
+          "from": 678
+        },
+        {
+          "text": "became",
+          "from": 680
+        }
+      ]
+    },
+    {
+      "text": "Wrocław",
+      "from": 686,
+      "to": 707,
+      "words": [
+        {
+          "text": "Wrocław",
+          "from": 686
+        }
+      ]
+    },
+    {
+      "text": "And the Poland that came",
+      "from": 721,
+      "to": 748,
+      "words": [
+        {
+          "text": "And",
+          "from": 721
+        },
+        {
+          "text": "the",
+          "from": 727
+        },
+        {
+          "text": "Poland",
+          "from": 730
+        },
+        {
+          "text": "that",
+          "from": 736
+        },
+        {
+          "text": "came",
+          "from": 742
+        }
+      ]
+    },
+    {
+      "text": "out of it was almost",
+      "from": 748,
+      "to": 775,
+      "words": [
+        {
+          "text": "out",
+          "from": 748
+        },
+        {
+          "text": "of",
+          "from": 753
+        },
+        {
+          "text": "it",
+          "from": 756
+        },
+        {
+          "text": "was",
+          "from": 759
+        },
+        {
+          "text": "almost",
+          "from": 764
+        }
+      ]
+    },
+    {
+      "text": "a fifth smaller",
+      "from": 775,
+      "to": 807,
+      "words": [
+        {
+          "text": "a",
+          "from": 775
+        },
+        {
+          "text": "fifth",
+          "from": 779
+        },
+        {
+          "text": "smaller",
+          "from": 790
+        }
+      ]
+    },
+    {
+      "text": "Did you know that",
+      "from": 818,
+      "to": 833,
+      "words": [
+        {
+          "text": "Did",
+          "from": 818
+        },
+        {
+          "text": "you",
+          "from": 820
+        },
+        {
+          "text": "know",
+          "from": 822
+        },
+        {
+          "text": "that",
+          "from": 826
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 859,
+  "duration_s": 28.633333333333333
+}
