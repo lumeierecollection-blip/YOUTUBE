@@ -24,7 +24,7 @@ export const Thumb: React.FC<Props & {thumb?: any}> = (p) => {
   if (!t) return <AbsoluteFill style={{background: C.bg}} />;
   return (
     <AbsoluteFill style={{background: C.bg}}>
-      <Half p={p} k={t.kang.media} side="left" fx={t.kang.fx} fy={t.kang.fy} z={t.kang.z} dim={0.35} sat={0.55} />
+      <Half p={p} k={t.kang.media} side="left" fx={t.kang.fx} fy={t.kang.fy} z={t.kang.z} dim={0.12} sat={0.8} />
       <Half p={p} k={t.doom.media} side="right" fx={t.doom.fx} fy={t.doom.fy} z={t.doom.z} />
       <div style={{position: 'absolute', left: 638, top: 0, width: 4, height: 720, background: C.bg}} />
       <div style={{position: 'absolute', left: 40, bottom: 34, fontFamily: F.title, fontWeight: 600, fontSize: 128, letterSpacing: 4, color: C.ink, opacity: 0.85}}>
