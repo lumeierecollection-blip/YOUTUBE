@@ -1,0 +1,27 @@
+[nrp] engine SousekiL/vox-style-video 302bc8dae3 MIT
+[nrp] engine Liamrjohnston/remotion-motion-graphics-skill b860c7921f MIT
+[nrp] engine ekcheungAI/foley-skill 63afb7e889 MIT
+[nrp] engine remotion-dev/skills 5aa7ec5dea NO-LICENSE
+[nrp] claim gate
+[nrp] claim gate passed 6
+[nrp] variant 0: narration 23.88 s, 7 sentences (script has 7)
+[nrp] clip hallC scout copy 84+2.6s
+[nrp] still faces source 596x560
+[nrp] still space source 642x666
+[nrp] still rama source 594x536
+[nrp] still whatif source 600x574
+[nrp] still rule source 490x584
+[nrp] still kangQ source 460x460
+[nrp] still order source 402x1234
+[nrp] still blast source 364x1234
+[nrp] still stands source 372x1234
+[nrp] clip hall scout copy 83.4+2.9s
+[nrp] still mask scout copy 780x438
+[nrp] rendered /home/runner/work/_temp/out/render/silent.mp4 25.07 s
+[nrp] music bed off for this channel (silent stem)
+[nrp] sfx: 6 cues, 6 from licensed recordings, 0 synthesised, 6/6 onsets within 40 ms
+[nrp] loudness { integrated_lufs: -18.01, true_peak_dbtp: -5.5, lra: 4.6, pass: true }
+[nrp] done /home/runner/work/_temp/out/render/betrayed-6-same-man-short.mp4 {"samples_4fps":99,"mean_frame_difference":5.156,"near_static_samples":12,"near_static_share":0.121}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-23 09:40:28.797980172 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+{"no_other_voice": true, "sfx_has_no_speech": true, "no_music": true} | outside: [] | sfx words: [] | music max -91.0
