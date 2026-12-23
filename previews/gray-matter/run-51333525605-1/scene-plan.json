@@ -1,0 +1,209 @@
+{
+  "channel": "gray-matter",
+  "production_run": "run-51333525605-1",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "sc1",
+      "narration": "An amputee felt face touches in missing fingers.",
+      "main_point": "Touching one amputee's face was felt in missing fingers.",
+      "visual_objective": "See a touch on the face light up fingers of the missing hand.",
+      "treatment": "referred-touch",
+      "background": "white",
+      "skill": "remotion story composition (GrayMatterStory)",
+      "assets": [
+        {
+          "id": "drawn-schematic",
+          "origin": "Drawn for this channel in stories/compositions.jsx; schematic, not from a source figure",
+          "licence": "Own work",
+          "source_url": "https://github.com/lumeierecollection-blip/youtube"
+        }
+      ],
+      "animation": "referred-touch",
+      "on_screen_text": [
+        "Touch on the face",
+        "Stump",
+        "Missing hand",
+        "Felt in missing fingers"
+      ],
+      "claim_ids": [
+        "P1"
+      ],
+      "data_sources": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Perceptual%20correlates%20of%20massive%20cortical%20reorganization%22&format=json&resultType=core"
+      ],
+      "transition": "Cut to the map.",
+      "start_s": 0,
+      "end_s": 5.4
+    },
+    {
+      "scene_id": "sc2",
+      "narration": "On the brain's touch map, face borders hand.",
+      "main_point": "On the touch map, the upper face borders the hand.",
+      "visual_objective": "See the touch map with the hand and forehead side by side.",
+      "treatment": "touch-map",
+      "background": "white",
+      "skill": "remotion story composition (GrayMatterStory)",
+      "assets": [
+        {
+          "id": "drawn-schematic",
+          "origin": "Drawn for this channel in stories/compositions.jsx; schematic, not from a source figure",
+          "licence": "Own work",
+          "source_url": "https://github.com/lumeierecollection-blip/youtube"
+        }
+      ],
+      "animation": "touch-map",
+      "on_screen_text": [
+        "Hand",
+        "Forehead",
+        "Nose",
+        "Lips",
+        "Tongue",
+        "Primary somatosensory cortex"
+      ],
+      "claim_ids": [
+        "P3",
+        "P2"
+      ],
+      "data_sources": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ABSTRACT:%22adjacent%22%20AND%20ABSTRACT:%22face%22%20AND%20ABSTRACT:%22hand%22%20AND%20ABSTRACT:%22phantom%22%20AND%20ABSTRACT:%22cortex%22&format=json&resultType=core&pageSize=10",
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Perceptual%20correlates%20of%20massive%20cortical%20reorganization%22&format=json&resultType=core"
+      ],
+      "transition": "Cut to the data.",
+      "start_s": 5.4,
+      "end_s": 10.066666666666666
+    },
+    {
+      "scene_id": "sc3",
+      "narration": "One study tied map changes to phantom pain.",
+      "main_point": "More map change went with more phantom pain in one study.",
+      "visual_objective": "See points rise together and the reported correlation.",
+      "treatment": "pain-scatter",
+      "background": "white",
+      "skill": "remotion story composition (GrayMatterStory)",
+      "assets": [
+        {
+          "id": "drawn-schematic",
+          "origin": "Drawn for this channel in stories/compositions.jsx; schematic, not from a source figure",
+          "licence": "Own work",
+          "source_url": "https://github.com/lumeierecollection-blip/youtube"
+        }
+      ],
+      "animation": "pain-scatter",
+      "on_screen_text": [
+        "More map change",
+        "More phantom pain",
+        "r = 0.93"
+      ],
+      "claim_ids": [
+        "P4"
+      ],
+      "data_sources": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Phantom-limb%20pain%20as%20a%20perceptual%20correlate%20of%20cortical%20reorganization%22&format=json&resultType=core"
+      ],
+      "transition": "Cut to the mirror box.",
+      "start_s": 10.066666666666666,
+      "end_s": 14.466666666666667
+    },
+    {
+      "scene_id": "sc4",
+      "narration": "Mirrors eased painful phantom spasms in four patients.",
+      "main_point": "A mirror showing the hand opening eased spasms in four of five patients who had them.",
+      "visual_objective": "See how the mirror puts the intact hand where the phantom is felt, and the hand open.",
+      "treatment": "mirror-box",
+      "background": "white",
+      "skill": "remotion story composition (GrayMatterStory)",
+      "assets": [
+        {
+          "id": "drawn-schematic",
+          "origin": "Drawn for this channel in stories/compositions.jsx; schematic, not from a source figure",
+          "licence": "Own work",
+          "source_url": "https://github.com/lumeierecollection-blip/youtube"
+        }
+      ],
+      "animation": "mirror-box",
+      "on_screen_text": [
+        "Mirror",
+        "Intact hand",
+        "Reflection where the phantom is felt",
+        "Hand opens"
+      ],
+      "claim_ids": [
+        "P5",
+        "P6"
+      ],
+      "data_sources": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Synaesthesia%20in%20phantom%20limbs%20induced%20with%20mirrors%22&format=json&resultType=core"
+      ],
+      "transition": "Cut to the studies.",
+      "start_s": 14.466666666666667,
+      "end_s": 19.166666666666668
+    },
+    {
+      "scene_id": "sc5",
+      "narration": "But a 2022 scan found little remapping in amputees.",
+      "main_point": "A 2022 fMRI study found little remapping in amputees.",
+      "visual_objective": "Compare the 1995 and 2022 findings side by side.",
+      "treatment": "study-clash",
+      "background": "white",
+      "skill": "remotion story composition (GrayMatterStory)",
+      "assets": [
+        {
+          "id": "drawn-schematic",
+          "origin": "Drawn for this channel in stories/compositions.jsx; schematic, not from a source figure",
+          "licence": "Own work",
+          "source_url": "https://github.com/lumeierecollection-blip/youtube"
+        }
+      ],
+      "animation": "study-clash",
+      "on_screen_text": [
+        "1995",
+        "2022",
+        "VS"
+      ],
+      "claim_ids": [
+        "P7"
+      ],
+      "data_sources": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ABSTRACT:%22adjacent%22%20AND%20ABSTRACT:%22face%22%20AND%20ABSTRACT:%22hand%22%20AND%20ABSTRACT:%22phantom%22%20AND%20ABSTRACT:%22cortex%22&format=json&resultType=core&pageSize=10"
+      ],
+      "transition": "Cut to the verdict.",
+      "start_s": 19.166666666666668,
+      "end_s": 24.066666666666666
+    },
+    {
+      "scene_id": "sc6",
+      "narration": "The map story is still debated.",
+      "main_point": "Whether remapping explains phantom sensations and pain is debated.",
+      "visual_objective": "See the two accounts balanced.",
+      "treatment": "debate-scale",
+      "background": "white",
+      "skill": "remotion story composition (GrayMatterStory)",
+      "assets": [
+        {
+          "id": "drawn-schematic",
+          "origin": "Drawn for this channel in stories/compositions.jsx; schematic, not from a source figure",
+          "licence": "Own work",
+          "source_url": "https://github.com/lumeierecollection-blip/youtube"
+        }
+      ],
+      "animation": "debate-scale",
+      "on_screen_text": [
+        "Still debated",
+        "Remapping drives the pain",
+        "Remapping is limited"
+      ],
+      "claim_ids": [
+        "P8",
+        "P4"
+      ],
+      "data_sources": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ABSTRACT:%22adjacent%22%20AND%20ABSTRACT:%22face%22%20AND%20ABSTRACT:%22hand%22%20AND%20ABSTRACT:%22phantom%22%20AND%20ABSTRACT:%22cortex%22&format=json&resultType=core&pageSize=10",
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Phantom-limb%20pain%20as%20a%20perceptual%20correlate%20of%20cortical%20reorganization%22&format=json&resultType=core"
+      ],
+      "transition": "End.",
+      "start_s": 24.066666666666666,
+      "end_s": 27.7
+    }
+  ]
+}
