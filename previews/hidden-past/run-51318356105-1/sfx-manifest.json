@@ -1,0 +1,151 @@
+{
+  "file": "voice-music-sfx.mp3",
+  "base": "voice-and-music.mp3",
+  "count": 16,
+  "events": [
+    {
+      "t_s": 0.3,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Kleinwalsertal, Austria",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 1.6,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Germany",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 3.867,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s2",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 4.567,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Rest of Austria",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 5.167,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Foot passes only",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 8.267,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s3",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 9.567,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Oberstdorf, Germany",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 10.167,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Germany",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 12.133,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s4",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 12.733,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Settled by the Walser",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 13.233,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Riezlern",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 15.8,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s5",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 16.4,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: German mark, from 1891",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 20.433,
+      "file": "lx-whoosh.mp3",
+      "gain": 0.4,
+      "why": "camera move into scene s6",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (low-pass-page-wipe)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 20.933,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Austrian and German zip codes",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 21.333,
+      "file": "lx-pop.mp3",
+      "gain": 0.5,
+      "why": "label pops: Germany",
+      "licence": "lumina-sfx library licence: royalty-free in videos, no credit required (github.com/LuminaBench/lumina-sfx LICENSE)",
+      "author": "LuminaBench lumina-sfx (camera-shutter-button-press)",
+      "proof": "public/sfx/CREDITS.md"
+    }
+  ]
+}
