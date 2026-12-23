@@ -1,0 +1,754 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "objective": "Close on Campione filled red on the lake shore, Switzerland labelled around it",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          8.96895215,
+          45.978888850000004
+        ],
+        "z": 13.2
+      },
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "campione",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.35,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            8.96895215,
+            45.972888850000004
+          ],
+          "text": "Campione d'Italia, Italy",
+          "kind": "zone",
+          "t": 0.3,
+          "dy": -40,
+          "dx": 0,
+          "keep": false
+        },
+        {
+          "k": "label",
+          "at": [
+            8.98895215,
+            45.95888885
+          ],
+          "text": "Switzerland",
+          "kind": "country",
+          "t": 0.9,
+          "dy": 0,
+          "dx": 0,
+          "keep": false,
+          "w": "Switzerland"
+        },
+        {
+          "k": "label",
+          "at": [
+            8.95495215,
+            45.99288885000001
+          ],
+          "text": "Switzerland",
+          "kind": "country",
+          "t": 1.2,
+          "dy": 0,
+          "dx": 0,
+          "keep": false
+        }
+      ],
+      "from": 0,
+      "to": 149,
+      "start_s": 0,
+      "end_s": 4.966666666666667
+    },
+    {
+      "id": "s2",
+      "kind": "where",
+      "objective": "Pull out over Lake Lugano",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          8.994856275,
+          45.976008525
+        ],
+        "z": 11.6
+      },
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "campione",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.35,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            8.93395215,
+            45.95288885
+          ],
+          "text": "Lake Lugano",
+          "kind": "water",
+          "t": 0.4,
+          "dy": 0,
+          "dx": 0,
+          "keep": false,
+          "w": "Lugano"
+        },
+        {
+          "k": "label",
+          "at": [
+            8.96895215,
+            45.972888850000004
+          ],
+          "text": "Tiny Italian enclave",
+          "kind": "zone",
+          "t": 1.2,
+          "dy": -40,
+          "dx": 0,
+          "keep": false,
+          "w": "tiny"
+        },
+        {
+          "k": "label",
+          "at": [
+            8.99895215,
+            46.01288885
+          ],
+          "text": "Switzerland",
+          "kind": "country",
+          "t": 0.8,
+          "dy": 0,
+          "dx": 0,
+          "keep": false
+        }
+      ],
+      "from": 149,
+      "to": 233,
+      "start_s": 4.966666666666667,
+      "end_s": 7.766666666666667
+    },
+    {
+      "id": "s3",
+      "kind": "money",
+      "objective": "The town with the population and currency",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          8.96895215,
+          45.978888850000004
+        ],
+        "z": 13.2
+      },
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "campione",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.3,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            8.96895215,
+            45.972888850000004
+          ],
+          "text": "About 2,000 people",
+          "kind": "zone",
+          "t": 0.4,
+          "dy": -40,
+          "dx": 0,
+          "keep": false,
+          "w": "2000"
+        },
+        {
+          "k": "label",
+          "at": [
+            8.96895215,
+            45.968888850000006
+          ],
+          "text": "Taxes: Italy · Money: Swiss",
+          "kind": "place",
+          "t": 1.4,
+          "dy": 40,
+          "dx": 0,
+          "keep": false,
+          "w": "Swiss"
+        }
+      ],
+      "from": 233,
+      "to": 434,
+      "start_s": 7.766666666666667,
+      "end_s": 14.466666666666667
+    },
+    {
+      "id": "s4",
+      "kind": "casino",
+      "objective": "Slide along the lakefront with the casino label",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          8.97295215,
+          45.97088885
+        ],
+        "z": 13.2
+      },
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "campione",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.3,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            8.96895215,
+            45.972888850000004
+          ],
+          "text": "Giant casino",
+          "kind": "zone",
+          "t": 0.4,
+          "dy": -40,
+          "dx": 0,
+          "keep": false,
+          "w": "casino"
+        },
+        {
+          "k": "label",
+          "at": [
+            8.96895215,
+            45.968888850000006
+          ],
+          "text": "Bankrupt, shut by court",
+          "kind": "place",
+          "t": 1.4,
+          "dy": 40,
+          "dx": 0,
+          "keep": false,
+          "w": "bankrupt"
+        }
+      ],
+      "from": 434,
+      "to": 595,
+      "start_s": 14.466666666666667,
+      "end_s": 19.833333333333332
+    },
+    {
+      "id": "s5",
+      "kind": "end",
+      "objective": "Pull back over the lake: Italy's piece inside Switzerland",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          8.994856275,
+          45.976008525
+        ],
+        "z": 11.8
+      },
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "campione",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.35,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            8.96895215,
+            45.972888850000004
+          ],
+          "text": "EU customs area, 2020",
+          "kind": "zone",
+          "t": 0.5,
+          "dy": -40,
+          "dx": 0,
+          "keep": false,
+          "w": "customs"
+        },
+        {
+          "k": "label",
+          "at": [
+            8.99895215,
+            46.01288885
+          ],
+          "text": "Switzerland",
+          "kind": "country",
+          "t": 0.9,
+          "dy": 0,
+          "dx": 0,
+          "keep": false
+        },
+        {
+          "k": "label",
+          "at": [
+            9.0507604,
+            45.989128199999996
+          ],
+          "text": "Italy",
+          "kind": "country",
+          "t": 1.2,
+          "dy": 0,
+          "dx": 0,
+          "keep": false
+        }
+      ],
+      "from": 595,
+      "to": 759,
+      "start_s": 19.833333333333332,
+      "end_s": 25.3
+    }
+  ],
+  "captions": [
+    {
+      "text": "This town is completely surrounded",
+      "from": 0,
+      "to": 60,
+      "words": [
+        {
+          "text": "This",
+          "from": 0
+        },
+        {
+          "text": "town",
+          "from": 13
+        },
+        {
+          "text": "is",
+          "from": 20
+        },
+        {
+          "text": "completely",
+          "from": 26
+        },
+        {
+          "text": "surrounded",
+          "from": 40
+        }
+      ]
+    },
+    {
+      "text": "by Switzerland",
+      "from": 60,
+      "to": 83,
+      "words": [
+        {
+          "text": "by",
+          "from": 60
+        },
+        {
+          "text": "Switzerland",
+          "from": 69
+        }
+      ]
+    },
+    {
+      "text": "but it's actually part of",
+      "from": 93,
+      "to": 124,
+      "words": [
+        {
+          "text": "but",
+          "from": 93
+        },
+        {
+          "text": "it's",
+          "from": 95
+        },
+        {
+          "text": "actually",
+          "from": 103
+        },
+        {
+          "text": "part",
+          "from": 113
+        },
+        {
+          "text": "of",
+          "from": 119
+        }
+      ]
+    },
+    {
+      "text": "Italy",
+      "from": 124,
+      "to": 135,
+      "words": [
+        {
+          "text": "Italy",
+          "from": 124
+        }
+      ]
+    },
+    {
+      "text": "It's a tiny Italian enclave",
+      "from": 149,
+      "to": 185,
+      "words": [
+        {
+          "text": "It's",
+          "from": 149
+        },
+        {
+          "text": "a",
+          "from": 151
+        },
+        {
+          "text": "tiny",
+          "from": 152
+        },
+        {
+          "text": "Italian",
+          "from": 161
+        },
+        {
+          "text": "enclave",
+          "from": 174
+        }
+      ]
+    },
+    {
+      "text": "on the shore of Lake",
+      "from": 185,
+      "to": 218,
+      "words": [
+        {
+          "text": "on",
+          "from": 185
+        },
+        {
+          "text": "the",
+          "from": 196
+        },
+        {
+          "text": "shore",
+          "from": 199
+        },
+        {
+          "text": "of",
+          "from": 206
+        },
+        {
+          "text": "Lake",
+          "from": 212
+        }
+      ]
+    },
+    {
+      "text": "Lugano",
+      "from": 218,
+      "to": 233,
+      "words": [
+        {
+          "text": "Lugano",
+          "from": 218
+        }
+      ]
+    },
+    {
+      "text": "Its",
+      "from": 233,
+      "to": 247,
+      "words": [
+        {
+          "text": "Its",
+          "from": 233
+        }
+      ]
+    },
+    {
+      "text": "roughly 2,000 residents pay taxes",
+      "from": 254,
+      "to": 311,
+      "words": [
+        {
+          "text": "roughly",
+          "from": 254
+        },
+        {
+          "text": "2,000",
+          "from": 261
+        },
+        {
+          "text": "residents",
+          "from": 284
+        },
+        {
+          "text": "pay",
+          "from": 292
+        },
+        {
+          "text": "taxes",
+          "from": 301
+        }
+      ]
+    },
+    {
+      "text": "to Italy but almost everything",
+      "from": 311,
+      "to": 362,
+      "words": [
+        {
+          "text": "to",
+          "from": 311
+        },
+        {
+          "text": "Italy",
+          "from": 319
+        },
+        {
+          "text": "but",
+          "from": 334
+        },
+        {
+          "text": "almost",
+          "from": 337
+        },
+        {
+          "text": "everything",
+          "from": 344
+        }
+      ]
+    },
+    {
+      "text": "else is Swiss even the",
+      "from": 362,
+      "to": 411,
+      "words": [
+        {
+          "text": "else",
+          "from": 362
+        },
+        {
+          "text": "is",
+          "from": 374
+        },
+        {
+          "text": "Swiss",
+          "from": 381
+        },
+        {
+          "text": "even",
+          "from": 400
+        },
+        {
+          "text": "the",
+          "from": 407
+        }
+      ]
+    },
+    {
+      "text": "money",
+      "from": 411,
+      "to": 420,
+      "words": [
+        {
+          "text": "money",
+          "from": 411
+        }
+      ]
+    },
+    {
+      "text": "Its main source of income",
+      "from": 434,
+      "to": 461,
+      "words": [
+        {
+          "text": "Its",
+          "from": 434
+        },
+        {
+          "text": "main",
+          "from": 437
+        },
+        {
+          "text": "source",
+          "from": 442
+        },
+        {
+          "text": "of",
+          "from": 449
+        },
+        {
+          "text": "income",
+          "from": 454
+        }
+      ]
+    },
+    {
+      "text": "was a giant casino until",
+      "from": 461,
+      "to": 520,
+      "words": [
+        {
+          "text": "was",
+          "from": 461
+        },
+        {
+          "text": "a",
+          "from": 468
+        },
+        {
+          "text": "giant",
+          "from": 471
+        },
+        {
+          "text": "casino",
+          "from": 482
+        },
+        {
+          "text": "until",
+          "from": 494
+        }
+      ]
+    },
+    {
+      "text": "it went bankrupt and a",
+      "from": 520,
+      "to": 552,
+      "words": [
+        {
+          "text": "it",
+          "from": 520
+        },
+        {
+          "text": "went",
+          "from": 525
+        },
+        {
+          "text": "bankrupt",
+          "from": 529
+        },
+        {
+          "text": "and",
+          "from": 541
+        },
+        {
+          "text": "a",
+          "from": 550
+        }
+      ]
+    },
+    {
+      "text": "court ordered it shut",
+      "from": 552,
+      "to": 580,
+      "words": [
+        {
+          "text": "court",
+          "from": 552
+        },
+        {
+          "text": "ordered",
+          "from": 557
+        },
+        {
+          "text": "it",
+          "from": 566
+        },
+        {
+          "text": "shut",
+          "from": 571
+        }
+      ]
+    },
+    {
+      "text": "Then in 2020 it joined",
+      "from": 595,
+      "to": 632,
+      "words": [
+        {
+          "text": "Then",
+          "from": 595
+        },
+        {
+          "text": "in",
+          "from": 598
+        },
+        {
+          "text": "2020",
+          "from": 604
+        },
+        {
+          "text": "it",
+          "from": 614
+        },
+        {
+          "text": "joined",
+          "from": 628
+        }
+      ]
+    },
+    {
+      "text": "the EU's customs area while",
+      "from": 632,
+      "to": 683,
+      "words": [
+        {
+          "text": "the",
+          "from": 632
+        },
+        {
+          "text": "EU's",
+          "from": 638
+        },
+        {
+          "text": "customs",
+          "from": 649
+        },
+        {
+          "text": "area",
+          "from": 658
+        },
+        {
+          "text": "while",
+          "from": 679
+        }
+      ]
+    },
+    {
+      "text": "still surrounded by Switzerland",
+      "from": 683,
+      "to": 731,
+      "words": [
+        {
+          "text": "still",
+          "from": 683
+        },
+        {
+          "text": "surrounded",
+          "from": 694
+        },
+        {
+          "text": "by",
+          "from": 706
+        },
+        {
+          "text": "Switzerland",
+          "from": 718
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 759,
+  "duration_s": 25.3
+}
