@@ -1,0 +1,60 @@
+{
+  "pass": false,
+  "failures": [
+    "narration runs 212.7 words a minute"
+  ],
+  "duration_s": 23.36,
+  "width": 1080,
+  "height": 1920,
+  "frame_rate": "30/1",
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "mean_volume_db": -21,
+  "max_volume_db": -5.3,
+  "black_segments": 0,
+  "frozen_segments": 0,
+  "narration": {
+    "engine": "gemini:Sadaltager",
+    "seconds": 22.843958,
+    "wpm": 212.7,
+    "playback_speed": 1
+  },
+  "fps": 30,
+  "script": {
+    "approved_by": "not reviewed by the engine critic",
+    "written_by": "written directly on the owner's instruction from fetched sources",
+    "independent_provider": false
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "start_s": 0,
+      "end_s": 5.133333333333334
+    },
+    {
+      "id": "s2",
+      "kind": "holes",
+      "start_s": 5.133333333333334,
+      "end_s": 10.366666666666667
+    },
+    {
+      "id": "s3",
+      "kind": "why",
+      "start_s": 10.366666666666667,
+      "end_s": 15.033333333333333
+    },
+    {
+      "id": "s4",
+      "kind": "treaty",
+      "start_s": 15.033333333333333,
+      "end_s": 19.433333333333334
+    },
+    {
+      "id": "s5",
+      "kind": "end",
+      "start_s": 19.433333333333334,
+      "end_s": 23.3
+    }
+  ]
+}

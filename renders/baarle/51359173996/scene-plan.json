@@ -1,0 +1,72 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-51359173996-1",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "This red patch is Belgium, completely surrounded by the Netherlands, and it's one of twenty-two.",
+      "main_point": "Close on the largest Belgian enclave: red Belgium with blue Dutch holes inside",
+      "visual_objective": "Close on the largest Belgian enclave: red Belgium with blue Dutch holes inside",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "A1"
+      ],
+      "start_s": 0,
+      "end_s": 5.133333333333334
+    },
+    {
+      "scene_id": "s2",
+      "narration": "Those blue holes inside them are the Netherlands again, seven Dutch pieces sitting inside the Belgian ones.",
+      "main_point": "Pull out to all 22 Belgian pieces with the Dutch holes inside",
+      "visual_objective": "Pull out to all 22 Belgian pieces with the Dutch holes inside",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "A2"
+      ],
+      "start_s": 5.133333333333334,
+      "end_s": 10.366666666666667
+    },
+    {
+      "scene_id": "s3",
+      "narration": "It goes back to 1198, when a local lord and a duke began carving up the land between them.",
+      "main_point": "Higher view of the town and the countryside around it",
+      "visual_objective": "Higher view of the town and the countryside around it",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "A3"
+      ],
+      "start_s": 10.366666666666667,
+      "end_s": 15.033333333333333
+    },
+    {
+      "scene_id": "s4",
+      "narration": "When the border was finally set in 1843, it simply skipped this cluster.",
+      "main_point": "Pull south: mainland Belgium below, the cluster left out of the 1843 border",
+      "visual_objective": "Pull south: mainland Belgium below, the cluster left out of the 1843 border",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "A4"
+      ],
+      "start_s": 15.033333333333333,
+      "end_s": 19.433333333333334
+    },
+    {
+      "scene_id": "s5",
+      "narration": "One door here has a Belgian flag on one side and a Dutch flag on the other.",
+      "main_point": "Slide across the centre, the front-door rule",
+      "visual_objective": "Slide across the centre, the front-door rule",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "A6"
+      ],
+      "start_s": 19.433333333333334,
+      "end_s": 23.3
+    }
+  ]
+}
