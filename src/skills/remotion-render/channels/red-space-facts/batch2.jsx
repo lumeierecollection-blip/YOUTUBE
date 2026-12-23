@@ -189,8 +189,10 @@ function SunlightShort({ scenes, words }) {
       <Canvas3D bg={P.space}>
         <Rig cam={cam} />
         <Stars seed={17} radius={600} count={1800} />
-        <ambientLight intensity={0.12} />
+        <ambientLight intensity={0.15} />
         <pointLight position={[0, 0, 0]} intensity={1.4} decay={0} color={"#fff2d8"} />
+        {/* fill from the camera side: the Sun is behind Earth in this framing, so Earth would show only its night side */}
+        <directionalLight position={[0.4, 3, 6]} intensity={0.95} color={"#dfe8ff"} />
         <SunBall tex={tx_sun} radius={sunR} />
         {!inS7 && frontR > 0.01 && <OrbitCircle r={frontR} w={Math.max(lw * 2.8, frontR * 0.006)} color={P.sun} op={0.95} />}
         {planets.map((p) => {
