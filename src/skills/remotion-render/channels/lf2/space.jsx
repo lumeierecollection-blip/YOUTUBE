@@ -10,7 +10,7 @@ import * as THREE from "three";
 import { F, Fonts, Finish, clamp, eio, eo, expo, lerp, ramp } from "./kit.jsx";
 
 const src = (p) => (p.startsWith("data:") || p.startsWith("http") ? p : staticFile(p));
-const KIND = { observation: ["OBSERVATION · REAL IMAGE", "#5CE1E6"], data: ["OBSERVATION · MEASURED DATA", "#5CE1E6"], visualisation: ["SCIENTIFIC VISUALISATION", "#FFC857"], model: ["MODEL · NOT TO SCALE", "#FFC857"], artist: ["ARTIST IMPRESSION", "#FF7A90"], hypothesis: ["HYPOTHESIS", "#FF7A90"] };
+const KIND = { observation: ["OBSERVATION · REAL IMAGE", "#5CE1E6"], data: ["OBSERVATION · MEASURED DATA", "#5CE1E6"], visualisation: ["SCIENTIFIC VISUALISATION", "#FFC857"], model: ["MODEL · NOT TO SCALE", "#FFC857"], artist: ["ARTIST IMPRESSION", "#FF7A90"], hypothesis: ["HYPOTHESIS", "#FF7A90"], prediction: ["PREDICTION · NOT OBSERVED", "#FF7A90"], study: ["PUBLISHED RESEARCH", "#5CE1E6"] };
 
 /** Provenance badge, top-left, on every space picture. */
 export function Kind({ kind = "observation", credit, x = 56, y = 48 }) {
@@ -20,7 +20,7 @@ export function Kind({ kind = "observation", credit, x = 56, y = 48 }) {
     {credit && <div style={{ position: "absolute", right: 30, bottom: 22, fontFamily: F.sans, fontSize: 17, color: "rgba(255,255,255,0.7)", textShadow: "0 1px 3px #000" }}>{credit}</div>}
   </>);
 }
-const Title = ({ t, text, sub, from = 0, x = 120, y = 120 }) => { const f = useCurrentFrame(), a = ramp(f, from, from + 16, expo); return (<div style={{ position: "absolute", left: x, top: y, opacity: a, transform: `translateY(${(1 - a) * 16}px)` }}><div style={{ fontFamily: F.grot, fontWeight: 700, fontSize: 64, letterSpacing: "0.04em", color: "#fff", textTransform: "uppercase" }}>{text}</div>{sub && <div style={{ fontFamily: F.sans, fontSize: 28, color: "rgba(230,240,255,0.75)", marginTop: 8 }}>{sub}</div>}</div>); };
+const Title = ({ t, text, sub, from = 0, x = 120, y = 120 }) => { const f = useCurrentFrame(), a = ramp(f, from, from + 16, expo); return (<div style={{ position: "absolute", left: x, top: Math.max(y, 104), opacity: a, transform: `translateY(${(1 - a) * 16}px)` }}><div style={{ fontFamily: F.grot, fontWeight: 700, fontSize: 64, letterSpacing: "0.04em", color: "#fff", textTransform: "uppercase" }}>{text}</div>{sub && <div style={{ fontFamily: F.sans, fontSize: 28, color: "rgba(230,240,255,0.75)", marginTop: 8 }}>{sub}</div>}</div>); };
 const Space = ({ children, stars = true }) => <AbsoluteFill style={{ background: "radial-gradient(120% 90% at 60% 40%, #0b1426 0%, #04060c 70%)" }}><Fonts />{stars && <Img src={staticFile("lf2/red-space-facts/sss-2k_stars_milky_way.jpg")} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: 0.55 }} />}{children}</AbsoluteFill>;
 
 function useTex(file) {
@@ -255,7 +255,7 @@ export function Interior({ t, title, sub, bodies, kind = "model", credit, rain, 
                 {L.note && <text x={tx + (right ? 12 : -12)} y={ty + 40} textAnchor={right ? "start" : "end"} fontFamily={F.sans} fontSize="21" fill="rgba(230,240,255,0.72)">{L.note}</text>}
               </g>); })}
             <text x={cx} y={cy + r + 62} textAnchor="middle" fontFamily={F.grot} fontWeight="700" fontSize="40" fill="#fff">{b.name.toUpperCase()}</text>
-            {q && <text x={cx + r * 0.42} y={cy - r * 0.38} textAnchor="middle" fontFamily={F.grot} fontWeight="700" fontSize={r * 0.42} fill="#fff" opacity={0.85 * ramp(f, 70, 90)}>?</text>}
+            {q && <text x={cx - r * 0.45} y={cy + r * 0.5} textAnchor="middle" fontFamily={F.grot} fontWeight="700" fontSize={r * 0.42} fill="#fff" opacity={0.85 * ramp(f, 70, 90)}>?</text>}
           </g>); })}
       </svg>
       <Kind kind={kind} credit={credit} />
@@ -312,19 +312,36 @@ export function Lattice({ t, title, sub, labels = [], credit }) {
 }
 
 /** 12. Study card: the actual paper or announcement on screen (journal, date, team, its own title), then one plain line on what it found. */
-export function Paper({ t, journal, date, title, who, finding, status, credit }) {
+export function Paper({ t, journal, date, title, who, finding, status, kind, credit }) {
   const f = useCurrentFrame(), a = ramp(f, 4, 22, expo), b = ramp(f, 30, 48, expo);
   return (
     <Space>
-      <div style={{ position: "absolute", left: 260, top: 170, width: 1400, padding: "46px 60px", background: "rgba(8,12,22,0.86)", border: "1.5px solid rgba(255,255,255,0.22)", opacity: a, transform: `translateY(${(1 - a) * 30}px)` }}>
+      <div style={{ position: "absolute", left: 260, top: 250, width: 1400, padding: "46px 60px", background: "rgba(8,12,22,0.86)", border: "1.5px solid rgba(255,255,255,0.22)", opacity: a, transform: `translateY(${(1 - a) * 30}px)` }}>
         <div style={{ fontFamily: F.mono, fontWeight: 700, fontSize: 24, letterSpacing: "0.16em", color: t.accent, textTransform: "uppercase" }}>{journal} · {date}</div>
         <div style={{ fontFamily: F.grot, fontWeight: 700, fontSize: 52, lineHeight: 1.15, color: "#fff", marginTop: 22 }}>{title}</div>
         <div style={{ fontFamily: F.sans, fontSize: 26, color: "rgba(230,240,255,0.7)", marginTop: 20 }}>{who}</div>
       </div>
-      {finding && <div style={{ position: "absolute", left: 260, top: 720, width: 1400, opacity: b, transform: `translateY(${(1 - b) * 20}px)`, fontFamily: F.sans, fontSize: 36, lineHeight: 1.35, color: "#fff" }}><span style={{ display: "inline-block", width: 10, height: 34, background: status === "disputed" ? "#FF7A90" : t.accent, marginRight: 18, verticalAlign: "-4px" }} />{finding}</div>}
-      <Kind kind={status === "disputed" ? "hypothesis" : "data"} credit={credit} />
+      {finding && <div style={{ position: "absolute", left: 260, top: 680, width: 1400, opacity: b, transform: `translateY(${(1 - b) * 20}px)`, fontFamily: F.sans, fontSize: 36, lineHeight: 1.35, color: "#fff" }}><span style={{ display: "inline-block", width: 10, height: 34, background: status === "disputed" ? "#FF7A90" : t.accent, marginRight: 18, verticalAlign: "-4px" }} />{finding}</div>}
+      <Kind kind={kind || (status === "disputed" ? "hypothesis" : "study")} credit={credit} />
     </Space>
   );
 }
 
-export const SPACE = { interior: Interior, fields: Fields, lattice: Lattice, paper: Paper, planet: Planet3D, tilt: Tilt, seasons: Seasons, image: ImagePlate, pair: ImagePair, scale: ScaleBodies, timeline: SpaceTimeline, facts: FactBars, thumb: SpaceThumb };
+/** 13. Big numbers side by side (measured values, or an honest "?" where there is no good measurement). items: [{ label, value, note, color }] */
+export function Numbers({ t, title, items, credit, kind = "data" }) {
+  const f = useCurrentFrame(), n = items.length;
+  return (
+    <Space stars={false}>
+      {title && <Title t={t} text={title} y={104} />}
+      {items.map((it, i) => { const a = ramp(f, 12 + i * 22, 36 + i * 22, expo); return (
+        <div key={i} style={{ position: "absolute", left: (1920 / n) * i, width: 1920 / n, top: 330, textAlign: "center", opacity: a, transform: `translateY(${(1 - a) * 24}px)` }}>
+          <div style={{ fontFamily: F.mono, fontWeight: 700, fontSize: 30, letterSpacing: "0.18em", color: it.color || t.accent }}>{it.label}</div>
+          <div style={{ fontFamily: F.grot, fontWeight: 700, fontSize: 210, color: "#fff", lineHeight: 1.1 }}>{it.value}</div>
+          <div style={{ fontFamily: F.sans, fontSize: 30, color: "rgba(230,240,255,0.75)", maxWidth: 680, margin: "0 auto" }}>{it.note}</div>
+        </div>); })}
+      <Kind kind={kind} credit={credit} />
+    </Space>
+  );
+}
+
+export const SPACE = { numbers: Numbers, interior: Interior, fields: Fields, lattice: Lattice, paper: Paper, planet: Planet3D, tilt: Tilt, seasons: Seasons, image: ImagePlate, pair: ImagePair, scale: ScaleBodies, timeline: SpaceTimeline, facts: FactBars, thumb: SpaceThumb };
