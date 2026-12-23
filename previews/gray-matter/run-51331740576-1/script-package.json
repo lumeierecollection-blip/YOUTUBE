@@ -1,0 +1,322 @@
+{
+  "provisional": "hand-planned sample, not from the script engine",
+  "channel": "gray-matter",
+  "topic": "Phantom limbs and the brain's touch map",
+  "format": "short",
+  "target_seconds": 28,
+  "blueprint": {
+    "central_question": "Why can amputees feel touch in a hand that is gone?",
+    "thesis": "Face touches can be felt in a phantom hand, and the face borders the hand on the touch map; one study tied map change to pain and mirrors eased spasms, but a 2022 study found little remapping in amputees, so the account is debated.",
+    "why_it_matters": "Phantom limb pain is common after amputation.",
+    "viewer_start": "Has heard of phantom limbs.",
+    "viewer_end": "Knows the remapping account, the mirror box, and the 2022 evidence against remapping in amputees.",
+    "key_evidence": [
+      "P1",
+      "P3",
+      "P4",
+      "P6",
+      "P7"
+    ],
+    "beats": [
+      {
+        "beat_id": "b1",
+        "role": "opening",
+        "purpose": "Opens on the strange observation.",
+        "claim_ids": [
+          "P1"
+        ],
+        "link_from_previous": "none"
+      },
+      {
+        "beat_id": "b2",
+        "role": "context",
+        "purpose": "Explains the proposed reason with the map.",
+        "claim_ids": [
+          "P3",
+          "P2"
+        ],
+        "link_from_previous": "explanation"
+      },
+      {
+        "beat_id": "b3",
+        "role": "development",
+        "purpose": "Association with pain.",
+        "claim_ids": [
+          "P4"
+        ],
+        "link_from_previous": "evidence"
+      },
+      {
+        "beat_id": "b4",
+        "role": "development",
+        "purpose": "A treatment idea built on that account.",
+        "claim_ids": [
+          "P5",
+          "P6"
+        ],
+        "link_from_previous": "evidence"
+      },
+      {
+        "beat_id": "b5",
+        "role": "payoff",
+        "purpose": "Contradicting evidence.",
+        "claim_ids": [
+          "P7"
+        ],
+        "link_from_previous": "contradiction"
+      },
+      {
+        "beat_id": "b6",
+        "role": "ending",
+        "purpose": "Honest ending.",
+        "claim_ids": [
+          "P8",
+          "P4"
+        ],
+        "link_from_previous": "contradiction"
+      }
+    ],
+    "questions_raised": [
+      {
+        "question": "Why would the face map onto a missing hand?",
+        "raised_in": "b1",
+        "answered_in": "b2"
+      },
+      {
+        "question": "Is remapping really behind phantom pain?",
+        "raised_in": "b3",
+        "answered_in": "b6"
+      }
+    ],
+    "conclusion": "The remapping account fits some observations, but newer evidence finds little remapping in amputees."
+  },
+  "hook_options": [
+    {
+      "text": "An amputee felt face touches in missing fingers.",
+      "family": "plain consequence",
+      "honest": true
+    },
+    {
+      "text": "Your brain rewires itself after losing a limb.",
+      "family": "direct claim",
+      "honest": false,
+      "note": "Rejected: a 2022 study found little remapping in amputees."
+    }
+  ],
+  "selected_hook": "An amputee felt face touches in missing fingers.",
+  "sentences": [
+    {
+      "sentence_id": "s1",
+      "beat_id": "b1",
+      "text": "An amputee felt face touches in missing fingers.",
+      "role": "Opens on the strange observation.",
+      "claim_ids": [
+        "P1"
+      ],
+      "link_from_previous": "none",
+      "on_screen_text": "Touch on the face"
+    },
+    {
+      "sentence_id": "s2",
+      "beat_id": "b2",
+      "text": "On the brain's touch map, face borders hand.",
+      "role": "Explains the proposed reason with the map.",
+      "claim_ids": [
+        "P3",
+        "P2"
+      ],
+      "link_from_previous": "explanation",
+      "on_screen_text": "Hand / Forehead"
+    },
+    {
+      "sentence_id": "s3",
+      "beat_id": "b3",
+      "text": "One study tied map changes to phantom pain.",
+      "role": "Association with pain.",
+      "claim_ids": [
+        "P4"
+      ],
+      "link_from_previous": "evidence",
+      "on_screen_text": "r = 0.93"
+    },
+    {
+      "sentence_id": "s4",
+      "beat_id": "b4",
+      "text": "Mirrors eased painful phantom spasms in four patients.",
+      "role": "A treatment idea built on that account.",
+      "claim_ids": [
+        "P5",
+        "P6"
+      ],
+      "link_from_previous": "evidence",
+      "on_screen_text": "Mirror box"
+    },
+    {
+      "sentence_id": "s5",
+      "beat_id": "b5",
+      "text": "But a 2022 scan found little remapping in amputees.",
+      "role": "Contradicting evidence.",
+      "claim_ids": [
+        "P7"
+      ],
+      "link_from_previous": "contradiction",
+      "on_screen_text": "1995 vs 2022"
+    },
+    {
+      "sentence_id": "s6",
+      "beat_id": "b6",
+      "text": "The map story is still debated.",
+      "role": "Honest ending.",
+      "claim_ids": [
+        "P8",
+        "P4"
+      ],
+      "link_from_previous": "contradiction",
+      "on_screen_text": "Still debated"
+    }
+  ],
+  "payoff": "Mirrors eased painful phantom spasms in four patients.",
+  "ending": "The map story is still debated.",
+  "cta": null,
+  "sources": [
+    {
+      "source_id": "ramachandran1992",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Perceptual%20correlates%20of%20massive%20cortical%20reorganization%22&format=json&resultType=core",
+      "published": "1992",
+      "doi": "10.1097/00001756-199207000-00009",
+      "title": "Perceptual correlates of massive cortical reorganization",
+      "journal": "NeuroReport",
+      "licence": "abstract only, facts only"
+    },
+    {
+      "source_id": "root2022",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ABSTRACT:%22adjacent%22%20AND%20ABSTRACT:%22face%22%20AND%20ABSTRACT:%22hand%22%20AND%20ABSTRACT:%22phantom%22%20AND%20ABSTRACT:%22cortex%22&format=json&resultType=core&pageSize=10",
+      "published": "2022",
+      "doi": "10.7554/eLife.76158",
+      "title": "Complex pattern of facial remapping in somatosensory cortex following congenital but not acquired hand loss",
+      "journal": "eLife",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "source_id": "flor1995",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Phantom-limb%20pain%20as%20a%20perceptual%20correlate%20of%20cortical%20reorganization%22&format=json&resultType=core",
+      "published": "1995",
+      "doi": "10.1038/375482a0",
+      "title": "Phantom-limb pain as a perceptual correlate of cortical reorganization following arm amputation",
+      "journal": "Nature",
+      "licence": "abstract only, facts only"
+    },
+    {
+      "source_id": "ramachandran1996",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Synaesthesia%20in%20phantom%20limbs%20induced%20with%20mirrors%22&format=json&resultType=core",
+      "published": "1996",
+      "doi": "10.1098/rspb.1996.0058",
+      "title": "Synaesthesia in phantom limbs induced with mirrors",
+      "journal": "Proceedings of the Royal Society B",
+      "licence": "abstract only, facts only"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "P1",
+      "claim": "In one amputee, touching the lower face produced precisely localised sensations in individual missing fingers.",
+      "source_id": "ramachandran1992",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Perceptual%20correlates%20of%20massive%20cortical%20reorganization%22&format=json&resultType=core",
+      "published": "1992",
+      "excerpt": "In patient VQ, stimuli applied to the lower face or 7 cm above the stump evoked precisely localized referred sensations in individual digits which were often modality specific.",
+      "confidence": "medium",
+      "context": "Case report of one patient.",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "P2",
+      "claim": "In adult primates, after an arm loses its input, the arm's cortical area starts responding to touch on the face.",
+      "source_id": "ramachandran1992",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Perceptual%20correlates%20of%20massive%20cortical%20reorganization%22&format=json&resultType=core",
+      "published": "1992",
+      "excerpt": "Following long-term deafferentation of one upper limb in adult primates, the cortical areas corresponding to that limb become responsive to stimuli applied to the face.",
+      "confidence": "high",
+      "context": "Monkey research summarised in the abstract.",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "P3",
+      "claim": "In the human touch map, the upper face, not the lips, borders the hand area.",
+      "source_id": "root2022",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ABSTRACT:%22adjacent%22%20AND%20ABSTRACT:%22face%22%20AND%20ABSTRACT:%22hand%22%20AND%20ABSTRACT:%22phantom%22%20AND%20ABSTRACT:%22cortex%22&format=json&resultType=core&pageSize=10",
+      "published": "2022",
+      "excerpt": "We first confirmed an upright face organisation in all three groups, with the upper-face and not the lips bordering the hand area.",
+      "confidence": "medium",
+      "context": "fMRI in amputees, people born with one hand, and two-handed controls.",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "P4",
+      "claim": "In arm amputees, more cortical reorganisation went with more phantom limb pain (r = 0.93).",
+      "source_id": "flor1995",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Phantom-limb%20pain%20as%20a%20perceptual%20correlate%20of%20cortical%20reorganization%22&format=json&resultType=core",
+      "published": "1995",
+      "excerpt": "we report a very strong direct relationship (r = 0.93) between the amount of cortical reorganization and the magnitude of phantom limb pain (but not non-painful phantom phenomena) experienced after arm amputation.",
+      "confidence": "medium",
+      "context": "One neuromagnetic imaging study.",
+      "contradictory_evidence": [],
+      "editorial_status": "correlation"
+    },
+    {
+      "claim_id": "P5",
+      "claim": "A mirror box places the reflection of the intact hand where the phantom is felt.",
+      "source_id": "ramachandran1996",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Synaesthesia%20in%20phantom%20limbs%20induced%20with%20mirrors%22&format=json&resultType=core",
+      "published": "1996",
+      "excerpt": "A mirror is placed vertically on the table so that the mirror reflection of the patient's intact had is 'superimposed' on the felt position of the phantom.",
+      "confidence": "high",
+      "context": "Method. The abstract's own text reads \"intact had\"; it is quoted exactly.",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "P6",
+      "claim": "Of five patients with painful clenching spasms in the phantom hand, four were relieved when the mirror helped open it.",
+      "source_id": "ramachandran1996",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Synaesthesia%20in%20phantom%20limbs%20induced%20with%20mirrors%22&format=json&resultType=core",
+      "published": "1996",
+      "excerpt": "Five patients experienced involuntary painful 'clenching spasms' in the phantom hand and in four of them the spasms were relieved when the mirror was used to facilitate 'opening' of the phantom hand; opening was not possible without the mirror.",
+      "confidence": "low",
+      "context": "Uncontrolled report on ten patients.",
+      "contradictory_evidence": [],
+      "editorial_status": "correlation"
+    },
+    {
+      "claim_id": "P7",
+      "claim": "A 2022 fMRI study found little remapping of forehead or lips into the hand area in amputees, and no link to how long their pain had lasted.",
+      "source_id": "root2022",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ABSTRACT:%22adjacent%22%20AND%20ABSTRACT:%22face%22%20AND%20ABSTRACT:%22hand%22%20AND%20ABSTRACT:%22phantom%22%20AND%20ABSTRACT:%22cortex%22&format=json&resultType=core&pageSize=10",
+      "published": "2022",
+      "excerpt": "We further found little evidence for remapping of both forehead and lips in amputees, with no significant relationship to the chronicity of their phantom limb pain (PLP).",
+      "confidence": "medium",
+      "context": "One fMRI study; it did find remapping in people born with one hand.",
+      "contradictory_evidence": [],
+      "editorial_status": "correlation"
+    },
+    {
+      "claim_id": "P8",
+      "claim": "The 2022 authors conclude the face map is plastic, but limited by when the hand input was lost rather than by closeness.",
+      "source_id": "root2022",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ABSTRACT:%22adjacent%22%20AND%20ABSTRACT:%22face%22%20AND%20ABSTRACT:%22hand%22%20AND%20ABSTRACT:%22phantom%22%20AND%20ABSTRACT:%22cortex%22&format=json&resultType=core&pageSize=10",
+      "published": "2022",
+      "excerpt": "Together, our findings demonstrate that the face representation in humans is highly plastic, but that this plasticity is restricted by the developmental stage of input deprivation, rather than cortical proximity.",
+      "confidence": "medium",
+      "context": "Authors' conclusion; it disagrees with the 1995 account of pain.",
+      "contradictory_evidence": [],
+      "editorial_status": "hypothesis"
+    }
+  ],
+  "quality_report": {
+    "provisional": "hand-planned sample, not from the script engine",
+    "checks": "Every sentence carries claim_ids. Every claim excerpt is checked against its fetched file in sources/round2 before rendering."
+  },
+  "duration_estimate_s": 28.999833
+}
