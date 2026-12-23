@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-23T09:07:43.990Z",
+  "rebuilt_at": "2026-12-23T09:07:51.552Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -118,21 +118,21 @@
     {
       "key": "hidden-past",
       "agent": "agent-hidden-past",
-      "stage": "research_complete",
-      "status": "ok",
-      "at": "2026-12-23T09:07:37.893Z",
-      "branch": "preview/hidden-past-poland-moved-us",
+      "stage": "failed",
+      "status": "failed",
+      "at": "2026-12-23T09:07:51.231Z",
+      "branch": "preview/hidden-past-kleinwalsertal-us",
       "commit": "28688bc4",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51293625756#artifacts)",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51293615243#artifacts)",
       "sheet": "",
       "scenes": "",
       "voice": "",
       "script": "",
       "plan": "",
       "qa": "",
-      "blocker": "",
+      "blocker": "https://kleinwalsertal.com/en/Current-and-Service/Service/Getting-to-Kleinwalsertal -> 403",
       "lastOk": "2026-12-23T09:07:37.893Z",
-      "run": "run-51293625756-1"
+      "run": "run-51293615243-1"
     },
     {
       "key": "red-space-facts",
