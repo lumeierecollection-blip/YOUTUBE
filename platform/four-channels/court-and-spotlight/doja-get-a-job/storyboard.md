@@ -141,53 +141,53 @@ A celebrity film seen from inside the crowd. Real photographs, real videos and r
 
 | Time | Narration | Kind | Picture | On screen | Movement | Assets |
 |---|---|---|---|---|---|---|
-| 6:58 | In December twenty twenty-three, she sat down with Apple Music to set one thing straight. | card | Chapter card over the giant screen | 6 · I DON'T NEED YOU | her face on the screen is larger than the type | `austin` |
+| 6:58 | In December twenty twenty-three, she sat down with Apple Music to set one thing straight. You'll never see a direct quote of me saying I hate my fans, she told the host. | card | Chapter card over the giant screen | 6 · I DON'T NEED YOU | her face on the screen is larger than the type | `austin` |
 | 7:00 | … In December | footage | The two of them in the room | Apple Music, December 2023 | full frame | `apple` |
-| 7:06 | … bite | footage | She says it herself, sound up | "You'll never see a direct quote of me saying I hate my fans." | full frame, original sound | `apple-bite` |
-| 7:13 | And she's right. We looked. The posts say she didn't love them, and didn't know them. None that we read says hate. | document | The Billboard report on the interview | Billboard, 14 December 2023 | the page turns under the light | `p-ebro` |
-| 7:15 | … The posts say | diagram | Three phones: two with amber words, the third stays empty | "I don't though" · "I don't even know y'all" · (nothing) | the light stops at the empty one |  |
-| 7:22 | She said she liked to play with it, as a meme. And if people don't see the joke, it's not my responsibility to have them understand. | footage | She smiles before the answer | Apple Music, December 2023 | full frame, second excerpt | `apple` |
-| 7:25 | … And if | diagram | Two phones side by side show the same amber line; one person is laughing, the other is unplugging a lamp | "…it's not my responsibility to have them understand." | the amber light is the same on both |  |
-| 7:32 | In September twenty twenty-five came another album, Vie, and a return to pop. It opened with fifty-seven thousand. Lower again. | footage | Talking about the new record | Apple Music, August 2025 | full frame | `apple-vie` |
-| 7:36 | … It opened | chart | The same floor, three lines of light on it, each closer to the stage | 109,000 · 72,000 · 57,000 | the third line lands on "again" |  |
-| 7:40 | In November the tour opened in Auckland. Fans complained online. No story. No visuals. No costume changes. One hoped she would listen to the criticism. | photo | Spark Arena | Auckland, 18 November 2025: opening night | held | `spark` |
-| 7:42 | … Fans complained | diagram | White phones rise in the dark hall, each with its own complaint | "no storyline, no visuals, no outfit changes" · via Complex | one after the other |  |
-| 7:47 | … One hoped | document | The Complex headline | Complex, 19 November 2025 | the page slides in | `p-complex` |
-| 7:50 | I won't, she wrote. And I don't need you. | diagram | The amber beam swings back over the crowd, the same movement as in Paraguay | "I won't and I don't need you." · Complex | the beam stops on the camera |  |
-| 7:54 | She said she wasn't a Broadway act, or their costume monkey. You are not the artist. You are the watcher. | diagram | A costume rail stands on the stage; it is pushed off into the dark | "I'm not a broadway act." | the wheels cross the light |  |
-| 7:58 | … You are not | diagram | The edge of the stage from the side: her side bright, the other side black | "You are not the artist you are the watcher." · Complex | the line between them gets harder |  |
-| 8:02 | So that's three times in four years. Paraguay, the Kittens, Auckland. Fans complain, and the answer is always some version of, I don't need you. | timeline | Three amber beams from above, seen one behind the other through the length of the hall | 2022 · 2023 · 2025 | the camera flies through all three |  |
-| 8:06 | … Fans complain | photo | She stands alone at the edge of the stage, seen again from further away |  | held | `o2-stand` |
-| 8:12 | Then in March, in Vogue, she explained it better than anybody had. When I feel that I'm threatened, she said, even though it may not be a threat at all, I feel like I have to defend my creative choices. | footage | Getting ready, six hours before a show | Vogue, March 2026 | full frame | `vogue` |
-| 8:17 | … When I feel | photo | On stage, summer 2026 | Primavera Sound, June 2026 | held | `primavera` |
-| 8:23 | … I feel like | footage | Answering, hands moving | Vogue, 2026 | full frame, second excerpt | `vogue-run` |
-| 8:27 | And then I give those people power, even though they could be anybody. They could have Cheeto dust on their fingers, and have no job. | diagram | A single phone in the last row; as she answers it, it grows until it is bigger than the stage | "…and then I give those people power…" | the phone grows with the sentence |  |
-| 8:32 | … They could have | diagram | The camera goes round the giant phone; behind it, one small person and an orange thumbprint on the glass | "…Cheeto dust on their fingers and have no job." · Vogue | the reveal lands on "job" |  |
-| 8:36 | There it is again. The job. But this time the joke is on her as well. | footage | She laughs in the make-up chair | Vogue, March 2026 | full frame, second excerpt | `vogue` |
+| 7:06 | … You'll never | diagram | Her words, as Billboard quoted them | "You'll never see a direct quote of me saying I hate my fans." | the quote rises on a phone |  |
+| 7:12 | And she's right. We looked. The posts say she didn't love them, and didn't know them. None that we read says hate. | document | The Billboard report on the interview | Billboard, 14 December 2023 | the page turns under the light | `p-ebro` |
+| 7:14 | … The posts say | diagram | Three phones: two with amber words, the third stays empty | "I don't though" · "I don't even know y'all" · (nothing) | the light stops at the empty one |  |
+| 7:21 | She said she liked to play with it, as a meme. And if people don't see the joke, it's not my responsibility to have them understand. | footage | She smiles before the answer | Apple Music, December 2023 | full frame, second excerpt | `apple` |
+| 7:24 | … And if | diagram | Two phones side by side show the same amber line; one person is laughing, the other is unplugging a lamp | "…it's not my responsibility to have them understand." | the amber light is the same on both |  |
+| 7:31 | In September twenty twenty-five came another album, Vie, and a return to pop. It opened with fifty-seven thousand. Lower again. | footage | Talking about the new record | Apple Music, August 2025 | full frame | `apple-vie` |
+| 7:35 | … It opened | chart | The same floor, three lines of light on it, each closer to the stage | 109,000 · 72,000 · 57,000 | the third line lands on "again" |  |
+| 7:39 | In November the tour opened in Auckland. Fans complained online. No story. No visuals. No costume changes. One hoped she would listen to the criticism. | photo | Spark Arena | Auckland, 18 November 2025: opening night | held | `spark` |
+| 7:41 | … Fans complained | diagram | White phones rise in the dark hall, each with its own complaint | "no storyline, no visuals, no outfit changes" · via Complex | one after the other |  |
+| 7:46 | … One hoped | document | The Complex headline | Complex, 19 November 2025 | the page slides in | `p-complex` |
+| 7:49 | I won't, she wrote. And I don't need you. | diagram | The amber beam swings back over the crowd, the same movement as in Paraguay | "I won't and I don't need you." · Complex | the beam stops on the camera |  |
+| 7:53 | She said she wasn't a Broadway act, or their costume monkey. You are not the artist. You are the watcher. | diagram | A costume rail stands on the stage; it is pushed off into the dark | "I'm not a broadway act." | the wheels cross the light |  |
+| 7:57 | … You are not | diagram | The edge of the stage from the side: her side bright, the other side black | "You are not the artist you are the watcher." · Complex | the line between them gets harder |  |
+| 8:01 | So that's three times in four years. Paraguay, the Kittens, Auckland. Fans complain, and the answer is always some version of, I don't need you. | timeline | Three amber beams from above, seen one behind the other through the length of the hall | 2022 · 2023 · 2025 | the camera flies through all three |  |
+| 8:05 | … Fans complain | photo | She stands alone at the edge of the stage, seen again from further away |  | held | `o2-stand` |
+| 8:11 | Then in March, in Vogue, she explained it better than anybody had. When I feel that I'm threatened, she said, even though it may not be a threat at all, I feel like I have to defend my creative choices. | footage | Getting ready, six hours before a show | Vogue, March 2026 | full frame | `vogue` |
+| 8:16 | … When I feel | photo | On stage, summer 2026 | Primavera Sound, June 2026 | held | `primavera` |
+| 8:22 | … I feel like | footage | Answering, hands moving | Vogue, 2026 | full frame, second excerpt | `vogue-run` |
+| 8:26 | And then I give those people power, even though they could be anybody. They could have Cheeto dust on their fingers, and have no job. | diagram | A single phone in the last row; as she answers it, it grows until it is bigger than the stage | "…and then I give those people power…" | the phone grows with the sentence |  |
+| 8:31 | … They could have | diagram | The camera goes round the giant phone; behind it, one small person and an orange thumbprint on the glass | "…Cheeto dust on their fingers and have no job." · Vogue | the reveal lands on "job" |  |
+| 8:35 | There it is again. The job. But this time the joke is on her as well. | footage | She laughs in the make-up chair | Vogue, March 2026 | full frame, second excerpt | `vogue` |
 
 ## 7. My Fans
 
 | Time | Narration | Kind | Picture | On screen | Movement | Assets |
 |---|---|---|---|---|---|---|
-| 8:43 | On the first of December, the tour ended at Madison Square Garden. It was the last of sixty-three nights. | card | Chapter card over the empty Garden | 7 · MY FANS | the empty bowl, house lights on | `msg-stage` |
-| 8:45 | … On the first | photo | The same hall with a crowd in it | Madison Square Garden (shown in 2025, another artist's night) | held | `msg-crowd` |
-| 8:50 | … It was the last | map | The world by night, sixty-three points lighting in order | 63 nights | the camera travels with them and ends on New York |  |
-| 8:53 | She came out in silver body paint. Her heels kept giving out, and once the whole show stopped to fix them. Billboard called it the year's most rewarding and captivating pop spectacle. | photo | The logo of the tour | Tour Ma Vie | a silver sheen crosses the hall behind it | `vie-logo` |
-| 8:55 | … Her heels | diagram | A silver heel in the spotlight, snapped; two hands with tape come in from the side; thousands of lights wait | the show stops | nothing moves except the hands |  |
-| 9:00 | … Billboard called | document | The Billboard review | Billboard, 2 December 2026 | the page is lit silver | `p-msg` |
-| 9:05 | And near the end, she played a little of Moo. Her dancers wore cow print. | footage | The homemade video again, the same few seconds as at the start | "Mooo!", 2018 | full frame | `mooo` |
-| 9:09 | … Her dancers | diagram | Six dancers' silhouettes on the big stage, the cow pattern spreading over them | December 2026 | the pattern jumps from one to the next |  |
-| 9:11 | Two weeks later she posted a short film of the tour. This has been a hard year, she wrote, but I couldn't have made it through without my fans, and my dedicated and loving team by my side. | document | The post, quoted in the article | Billboard, 16 December 2026 | the light follows the voice | `p-hard` |
-| 9:18 | … but I couldn't | photo | The full hall in warm light, seen again, the crowd now in the light |  | held, the lower half brightens | `o2-warm` |
-| 9:26 | And in that film she had put a fan, talking about the show. Non-stop. No breaks. No costume change. Who's doing it like this? Nobody. | diagram | The big screen above the stage switches on; the face on it is not hers, it is a silhouette from the crowd | a fan, in her tour film · via Billboard | the whole hall turns to look at it |  |
-| 9:32 | … No costume change | diagram | The costume rail from Auckland stands in the wings, still empty; the crowd cheers anyway | "…no breaks, no costume change…" | glance to the side, then back |  |
-| 9:36 | The complaint from Auckland, turned into a compliment. And the watcher was on the screen. | diagram | The edge of the stage from the side again; the hard line between light and dark has gone |  | the same angle as before |  |
-| 9:43 | Now, she didn't apologise. In everything we read for this film, we never found her taking back those posts from twenty twenty-three. And a thank-you at the end of a tour is what every star writes. | footage | A pause in the interview | Apple Music, December 2023 | full frame, third excerpt | `apple` |
-| 9:47 | … we never | diagram | The three phones with the old posts lie face up on the edge of the empty stage; nobody comes to pick them up | July 2023 | the camera passes over them |  |
-| 9:52 | … And a thank-you | diagram | A row of identical cards on a table in the wings, each one signed |  | the camera passes along them |  |
-| 9:56 | But look at the word. In twenty twenty she let them choose a name. In twenty twenty-three she took it away. This month she used two words of her own. My fans. | diagram | The dead sign KITTEN stands at the back of the stage, dusty | 2020 | a white light passes over it |  |
-| 10:02 | … In twenty twenty-three | diagram | The sign is wheeled out into the dark | 2023 | it leaves on the same side as the rail |  |
-| 10:05 | … This month | diagram | Two plain words painted on the bare stage in amber, and the white light from the crowd falls on them | "my fans" | the two colours lie on top of each other for the first time |  |
-| 10:10 | She told them to get off their phones. They never did. She told them to get a job. And somebody, clearly, has one. Because sixty-three nights of tickets don't pay for themselves. | photo | The sea of phones once more |  | held | `o2-phones` |
-| 10:14 | … She told them to get a job | photo | Her back to us, facing them |  | held | `o2-back` |
-| 10:18 | … Because sixty-three | diagram | The arena from the back row, as in the first shot, every seat taken; a ticket stub lies on the arm of the nearest one |  | the same glide as the opening, in reverse, until the hall is one small light |  |
+| 8:42 | On the first of December, the tour ended at Madison Square Garden. It was the last of sixty-three nights. | card | Chapter card over the empty Garden | 7 · MY FANS | the empty bowl, house lights on | `msg-stage` |
+| 8:44 | … On the first | photo | The same hall with a crowd in it | Madison Square Garden (shown in 2025, another artist's night) | held | `msg-crowd` |
+| 8:49 | … It was the last | map | The world by night, sixty-three points lighting in order | 63 nights | the camera travels with them and ends on New York |  |
+| 8:52 | She came out in silver body paint. Her heels kept giving out, and once the whole show stopped to fix them. Billboard called it the year's most rewarding and captivating pop spectacle. | photo | The logo of the tour | Tour Ma Vie | a silver sheen crosses the hall behind it | `vie-logo` |
+| 8:54 | … Her heels | diagram | A silver heel in the spotlight, snapped; two hands with tape come in from the side; thousands of lights wait | the show stops | nothing moves except the hands |  |
+| 8:59 | … Billboard called | document | The Billboard review | Billboard, 2 December 2026 | the page is lit silver | `p-msg` |
+| 9:04 | And near the end, she played a little of Moo. Her dancers wore cow print. | footage | The homemade video again, the same few seconds as at the start | "Mooo!", 2018 | full frame | `mooo` |
+| 9:08 | … Her dancers | diagram | Six dancers' silhouettes on the big stage, the cow pattern spreading over them | December 2026 | the pattern jumps from one to the next |  |
+| 9:10 | Two weeks later she posted a short film of the tour. This has been a hard year, she wrote, but I couldn't have made it through without my fans, and my dedicated and loving team by my side. | document | The post, quoted in the article | Billboard, 16 December 2026 | the light follows the voice | `p-hard` |
+| 9:17 | … but I couldn't | photo | The full hall in warm light, seen again, the crowd now in the light |  | held, the lower half brightens | `o2-warm` |
+| 9:25 | And in that film she had put a fan, talking about the show. Non-stop. No breaks. No costume change. Who's doing it like this? Nobody. | diagram | The big screen above the stage switches on; the face on it is not hers, it is a silhouette from the crowd | a fan, in her tour film · via Billboard | the whole hall turns to look at it |  |
+| 9:31 | … No costume change | diagram | The costume rail from Auckland stands in the wings, still empty; the crowd cheers anyway | "…no breaks, no costume change…" | glance to the side, then back |  |
+| 9:35 | The complaint from Auckland, turned into a compliment. And the watcher was on the screen. | diagram | The edge of the stage from the side again; the hard line between light and dark has gone |  | the same angle as before |  |
+| 9:42 | Now, she didn't apologise. In everything we read for this film, we never found her taking back those posts from twenty twenty-three. And a thank-you at the end of a tour is what every star writes. | footage | A pause in the interview | Apple Music, December 2023 | full frame, third excerpt | `apple` |
+| 9:46 | … we never | diagram | The three phones with the old posts lie face up on the edge of the empty stage; nobody comes to pick them up | July 2023 | the camera passes over them |  |
+| 9:51 | … And a thank-you | diagram | A row of identical cards on a table in the wings, each one signed |  | the camera passes along them |  |
+| 9:55 | But look at the word. In twenty twenty she let them choose a name. In twenty twenty-three she took it away. This month she used two words of her own. My fans. | diagram | The dead sign KITTEN stands at the back of the stage, dusty | 2020 | a white light passes over it |  |
+| 10:01 | … In twenty twenty-three | diagram | The sign is wheeled out into the dark | 2023 | it leaves on the same side as the rail |  |
+| 10:04 | … This month | diagram | Two plain words painted on the bare stage in amber, and the white light from the crowd falls on them | "my fans" | the two colours lie on top of each other for the first time |  |
+| 10:09 | She told them to get off their phones. They never did. She told them to get a job. And somebody, clearly, has one. Because sixty-three nights of tickets don't pay for themselves. | photo | The sea of phones once more |  | held | `o2-phones` |
+| 10:13 | … She told them to get a job | photo | Her back to us, facing them |  | held | `o2-back` |
+| 10:17 | … Because sixty-three | diagram | The arena from the back row, as in the first shot, every seat taken; a ticket stub lies on the arm of the nearest one |  | the same glide as the opening, in reverse, until the hall is one small light |  |
