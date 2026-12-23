@@ -1,0 +1,460 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "objective": "A happy figure beside a big pulsing heart",
+      "treatment": "cover word SURPRISE",
+      "background": "dark soft-lit room",
+      "p": {
+        "word": "Surprise",
+        "kicker": "not love, at first",
+        "prop": "heart",
+        "mood": "happy",
+        "thought": 0.3,
+        "tint": 0.2
+      },
+      "from": 0,
+      "to": 224,
+      "start_s": 0,
+      "end_s": 7.466666666666667
+    },
+    {
+      "id": "s2",
+      "kind": "study",
+      "objective": "The study card with the prediction-error phrase highlighted",
+      "treatment": "paper document card",
+      "background": "dark soft-lit room",
+      "p": {
+        "journal": "Science · 14 Mar 1997 · PMID 9054347",
+        "title": "A neural substrate of prediction and reward",
+        "quote": "…dopaminergic neurons in the primate whose fluctuating output apparently signals changes or errors in the predictions of future salient and rewarding events.",
+        "hl": [
+          "signals changes or errors in the predictions"
+        ],
+        "cite": "Schultz W, Dayan P, Montague PR · 275(5306):1593-9"
+      },
+      "from": 224,
+      "to": 410,
+      "start_s": 7.466666666666667,
+      "end_s": 13.666666666666666
+    },
+    {
+      "id": "s3",
+      "kind": "signal",
+      "objective": "A schematic: the same good thing repeated, the surprise bar shrinking each time",
+      "treatment": "schematic bars, labelled not data",
+      "background": "dark soft-lit room",
+      "p": {
+        "head": "THE SAME GOOD THING, AGAIN AND AGAIN",
+        "foot": "SCHEMATIC OF THE IDEA · NOT DATA"
+      },
+      "from": 410,
+      "to": 727,
+      "start_s": 13.666666666666666,
+      "end_s": 24.233333333333334
+    },
+    {
+      "id": "s4",
+      "kind": "settle",
+      "objective": "The figure settles, heart steady, room warm",
+      "treatment": "warm close",
+      "background": "dark room warming",
+      "p": {
+        "line": "Predictable isn't the same as over."
+      },
+      "from": 727,
+      "to": 879,
+      "start_s": 24.233333333333334,
+      "end_s": 29.3
+    }
+  ],
+  "captions": [
+    {
+      "text": "The rush at the start",
+      "from": 0,
+      "to": 52,
+      "words": [
+        {
+          "text": "The",
+          "from": 0
+        },
+        {
+          "text": "rush",
+          "from": 12
+        },
+        {
+          "text": "at",
+          "from": 23
+        },
+        {
+          "text": "the",
+          "from": 36
+        },
+        {
+          "text": "start",
+          "from": 40
+        }
+      ]
+    },
+    {
+      "text": "of something new may be",
+      "from": 52,
+      "to": 101,
+      "words": [
+        {
+          "text": "of",
+          "from": 52
+        },
+        {
+          "text": "something",
+          "from": 58
+        },
+        {
+          "text": "new",
+          "from": 68
+        },
+        {
+          "text": "may",
+          "from": 78
+        },
+        {
+          "text": "be",
+          "from": 88
+        }
+      ]
+    },
+    {
+      "text": "your brain reacting to what",
+      "from": 109,
+      "to": 160,
+      "words": [
+        {
+          "text": "your",
+          "from": 109
+        },
+        {
+          "text": "brain",
+          "from": 121
+        },
+        {
+          "text": "reacting",
+          "from": 130
+        },
+        {
+          "text": "to",
+          "from": 143
+        },
+        {
+          "text": "what",
+          "from": 155
+        }
+      ]
+    },
+    {
+      "text": "it can't predict yet",
+      "from": 160,
+      "to": 205,
+      "words": [
+        {
+          "text": "it",
+          "from": 160
+        },
+        {
+          "text": "can't",
+          "from": 163
+        },
+        {
+          "text": "predict",
+          "from": 180
+        },
+        {
+          "text": "yet",
+          "from": 191
+        }
+      ]
+    },
+    {
+      "text": "Scientists found dopamine cells whose",
+      "from": 224,
+      "to": 287,
+      "words": [
+        {
+          "text": "Scientists",
+          "from": 224
+        },
+        {
+          "text": "found",
+          "from": 238
+        },
+        {
+          "text": "dopamine",
+          "from": 250
+        },
+        {
+          "text": "cells",
+          "from": 262
+        },
+        {
+          "text": "whose",
+          "from": 278
+        }
+      ]
+    },
+    {
+      "text": "signal seems to track errors",
+      "from": 287,
+      "to": 349,
+      "words": [
+        {
+          "text": "signal",
+          "from": 287
+        },
+        {
+          "text": "seems",
+          "from": 299
+        },
+        {
+          "text": "to",
+          "from": 314
+        },
+        {
+          "text": "track",
+          "from": 321
+        },
+        {
+          "text": "errors",
+          "from": 332
+        }
+      ]
+    },
+    {
+      "text": "in predicting rewards",
+      "from": 349,
+      "to": 385,
+      "words": [
+        {
+          "text": "in",
+          "from": 349
+        },
+        {
+          "text": "predicting",
+          "from": 360
+        },
+        {
+          "text": "rewards",
+          "from": 367
+        }
+      ]
+    },
+    {
+      "text": "And experiments suggest we learn",
+      "from": 410,
+      "to": 464,
+      "words": [
+        {
+          "text": "And",
+          "from": 410
+        },
+        {
+          "text": "experiments",
+          "from": 410
+        },
+        {
+          "text": "suggest",
+          "from": 427
+        },
+        {
+          "text": "we",
+          "from": 443
+        },
+        {
+          "text": "learn",
+          "from": 456
+        }
+      ]
+    },
+    {
+      "text": "from changes in what we",
+      "from": 464,
+      "to": 510,
+      "words": [
+        {
+          "text": "from",
+          "from": 464
+        },
+        {
+          "text": "changes",
+          "from": 473
+        },
+        {
+          "text": "in",
+          "from": 489
+        },
+        {
+          "text": "what",
+          "from": 501
+        },
+        {
+          "text": "we",
+          "from": 506
+        }
+      ]
+    },
+    {
+      "text": "expect",
+      "from": 510,
+      "to": 523,
+      "words": [
+        {
+          "text": "expect",
+          "from": 510
+        }
+      ]
+    },
+    {
+      "text": "So once someone becomes predictable",
+      "from": 547,
+      "to": 604,
+      "words": [
+        {
+          "text": "So",
+          "from": 547
+        },
+        {
+          "text": "once",
+          "from": 552
+        },
+        {
+          "text": "someone",
+          "from": 562
+        },
+        {
+          "text": "becomes",
+          "from": 574
+        },
+        {
+          "text": "predictable",
+          "from": 585
+        }
+      ]
+    },
+    {
+      "text": "there may be less surprise",
+      "from": 629,
+      "to": 667,
+      "words": [
+        {
+          "text": "there",
+          "from": 629
+        },
+        {
+          "text": "may",
+          "from": 632
+        },
+        {
+          "text": "be",
+          "from": 640
+        },
+        {
+          "text": "less",
+          "from": 646
+        },
+        {
+          "text": "surprise",
+          "from": 653
+        }
+      ]
+    },
+    {
+      "text": "left for that signal",
+      "from": 667,
+      "to": 703,
+      "words": [
+        {
+          "text": "left",
+          "from": 667
+        },
+        {
+          "text": "for",
+          "from": 680
+        },
+        {
+          "text": "that",
+          "from": 688
+        },
+        {
+          "text": "signal",
+          "from": 692
+        }
+      ]
+    },
+    {
+      "text": "A fading rush doesn't automatically",
+      "from": 727,
+      "to": 787,
+      "words": [
+        {
+          "text": "A",
+          "from": 727
+        },
+        {
+          "text": "fading",
+          "from": 727
+        },
+        {
+          "text": "rush",
+          "from": 736
+        },
+        {
+          "text": "doesn't",
+          "from": 749
+        },
+        {
+          "text": "automatically",
+          "from": 771
+        }
+      ]
+    },
+    {
+      "text": "mean the feeling was never",
+      "from": 787,
+      "to": 836,
+      "words": [
+        {
+          "text": "mean",
+          "from": 787
+        },
+        {
+          "text": "the",
+          "from": 802
+        },
+        {
+          "text": "feeling",
+          "from": 806
+        },
+        {
+          "text": "was",
+          "from": 817
+        },
+        {
+          "text": "never",
+          "from": 824
+        }
+      ]
+    },
+    {
+      "text": "real",
+      "from": 836,
+      "to": 850,
+      "words": [
+        {
+          "text": "real",
+          "from": 836
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 879,
+  "duration_s": 29.3
+}

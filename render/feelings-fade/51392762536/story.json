@@ -1,0 +1,31 @@
+{
+  "key": "feelings-fade",
+  "sources": [
+    {
+      "source_id": "schultz1997",
+      "pmid": "9054347",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=9054347&retmode=text&rettype=abstract",
+      "published": "1997-03-14",
+      "doi": "10.1126/science.275.5306.1593",
+      "title": "A neural substrate of prediction and reward",
+      "journal": "Science",
+      "licence": "abstract only, facts only"
+    }
+  ],
+  "metadata": {
+    "title": "Why the Rush Fades: Your Brain Tracks Surprise",
+    "description": "A 1997 Science review describes dopamine neurons in the primate brain whose signal apparently tracks changes or errors in the prediction of rewards, and experiments suggesting that learning is driven by changes in what we expect. Linking this to fading feelings in a relationship is our own reading, not something the study tested.\n\n#Shorts #Psychology #Dopamine #Relationships #DopamineLoop\n\nSource: Schultz, Dayan & Montague, Science, 1997, doi:10.1126/science.275.5306.1593 (PubMed 9054347).",
+    "tags": [
+      "dopamine",
+      "prediction error",
+      "losing feelings",
+      "psychology",
+      "neuroscience",
+      "relationships",
+      "talking stage"
+    ]
+  },
+  "narration": "reused unchanged from render/feelings-fade/51324535677 on claude/dopamine-loop-hooks-out (74daa55d562ee2b5217abed8d20c44634bab78e5)",
+  "captions_match_script": true,
+  "checks": "every claim excerpt and study-card quote matched the abstract fetched on this run"
+}
