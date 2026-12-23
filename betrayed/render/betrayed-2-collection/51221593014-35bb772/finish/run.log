@@ -1,0 +1,33 @@
+[0;93m2026-12-23 01:54:56.157779600 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+{
+ "music_candidates": [
+  {
+   "slot": "MUSIC_SUSPENSE_STEM",
+   "title": "Suspense and Tension-stem-10-30sec",
+   "creator": "3minutetunes",
+   "library_licence": "by 3.0",
+   "openverse_licence": "by 3.0",
+   "page": "https://www.jamendo.com/track/1172858",
+   "licence_checked_at_openverse": true
+  }
+ ],
+ "picture_identical_to_render": true,
+ "loudness": {
+  "integrated_lufs": -16.29,
+  "true_peak_dbtp": -3.09
+ },
+ "voice_mean_db_in_sentence_4": -20.3,
+ "music_mean_db_in_sentence_4": -49.8,
+ "music_below_voice_db": 29.5,
+ "final_transcript": "Tom Holland isn't in Avengers, Doomsday, but Spider-Man is. He's frozen in green magic in Doom's castle, masked, so Holland isn't credited. Around him, Scarlet Witch, Captain Marvel, Monica Rambo, Doctor Strange, and Wong. Looper says Deadpool and Wolverine are stuck there too. How Doom got Spider-Man isn't clear. Looper calls it a collection of mind-wiped heroes. So this Spider-Man may not know who he is.",
+ "words_not_in_script": [
+  "rambo"
+ ],
+ "music": {
+  "title": "Suspense and Tension-stem-10-30sec",
+  "creator": "3minutetunes",
+  "licence": "CC BY 3.0",
+  "source_page": "https://www.jamendo.com/track/1172858",
+  "openverse_id": "cd3d51e0-7e5a-4f72-ad17-aa1b3f52dd29"
+ }
+}
