@@ -136,7 +136,7 @@ export const sfxWord = (c: Ctx, text: string, x: number, y: number, size: number
   c.restore();
 };
 /** a picture printed in 1960s four-colour: colour plate knocked out of register by (dx, dy), black halftone on top */
-export const printed = (c: Ctx, im: HTMLImageElement | undefined, key: string, x: number, y: number, ww: number, hh: number, q: number, {cell = 7, dx = 5, dy = 4, paper = PAPER, sat = 1.15, focus = [0.5, 0.5], crop = [0, 0, 1, 1], clipH = 0, clipY = 0} = {}) => {
+export const printed = (c: Ctx, im: HTMLImageElement | undefined, key: string, x: number, y: number, ww: number, hh: number, q: number, {cell = 7, dx = 5, dy = 4, paper = PAPER, sat = 1.15, focus = [0.5, 0.5], crop = [0, 0, 1, 1], clipH = 0, clipY = 0, ink = 0.6, bright = 1.1} = {}) => {
   if (!im || !im.width || q <= 0) return;
   const src = P.cached('am_src_' + key, ww, hh, (g: Ctx) => {
     const cx = crop[0] * im.width, cy = crop[1] * im.height, cw = (crop[2] - crop[0]) * im.width, ch = (crop[3] - crop[1]) * im.height;
@@ -148,9 +148,9 @@ export const printed = (c: Ctx, im: HTMLImageElement | undefined, key: string, x
   c.fillStyle = paper; c.fillRect(x, y, ww, hh);
   // colour plate prints first, then the black plate tightens into register (q 0..1)
   const base = c.globalAlpha;
-  c.globalAlpha = base * Math.min(1, q * 1.6); c.filter = `saturate(${sat}) contrast(1.05)`;
+  c.globalAlpha = base * Math.min(1, q * 1.6); c.filter = `saturate(${sat}) contrast(1.05) brightness(${bright})`;
   c.drawImage(src, x + dx * (1.6 - q), y + dy * (1.6 - q));
-  c.filter = 'none'; c.globalAlpha = base * U.clamp((q - 0.25) / 0.6) * 0.9; c.globalCompositeOperation = 'multiply';
+  c.filter = 'none'; c.globalAlpha = base * U.clamp((q - 0.25) / 0.6) * ink; c.globalCompositeOperation = 'multiply';
   c.drawImage(ht, x, y);
   c.restore();
 };
