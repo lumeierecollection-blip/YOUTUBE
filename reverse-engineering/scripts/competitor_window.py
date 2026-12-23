@@ -61,27 +61,25 @@ def as_int(x):
 
 
 # ---------------- topic / title rules (title + tags only; never claimed as watching the video) ----------------
-TOPICS = [  # first match wins; order = most specific first
-    ("black holes & neutron stars", r"black hole|neutron star|magnetar|pulsar|event horizon|quasar|singularit"),
-    ("end / fate of the universe", r"end of (the )?universe|heat death|big rip|big crunch|fate of the universe|last (star|day|second)|vacuum decay|final"),
-    ("origin / early universe & cosmology", r"big bang|before the big bang|early universe|first (star|galax|light|second)|cosmic|cosmolog|dark (matter|energy)|multiverse|expansion|expand|edge of the universe|observable universe|hubble tension|age of the universe|history of the universe|\buniverse\b"),
-    ("alien life & exoplanets", r"alien|extraterrestrial|exoplanet|habitable|life (on|beyond)|biosignature|seti|fermi|civili[sz]ation|technosignature|k2-18|trappist|proxima"),
-    ("stars & the sun", r"\bsun\b|solar|\bstar\b|stars|supernova|hypernova|red giant|white dwarf|betelgeuse|nova\b"),
-    ("interstellar objects & comets", r"interstellar|3i/atlas|atlas|oumuamua|comet|asteroid|meteor|impact"),
-    ("solar system planets & moons", r"mercury|venus|mars|jupiter|saturn|uranus|neptune|pluto|planet nine|moon|europa|titan|enceladus|io\b|ganymede|solar system"),
-    ("galaxies & large structure", r"galax|milky way|andromeda|void|great attractor|cluster"),
-    ("missions, spacecraft & telescopes", r"nasa|esa|spacex|starship|rocket|mission|probe|voyager|webb|jwst|james webb|telescope|rover|artemis|apollo|astronaut|space station|iss\b|launch|satellite"),
-    ("earth & humanity in space", r"earth|human|humanity|we |our "),
-    ("physics, time & scale", r"time|light|speed|gravity|quantum|relativity|dimension|scale|size|biggest|smallest|largest"),
+TOPICS = [  # title only, whole words; first match wins (most specific first). Tags are NOT used: channels stuff them with misspelt brand names.
+    ("black holes & neutron stars", r"\b(black holes?|neutron stars?|magnetars?|pulsars?|event horizon|quasars?|singularit\w*)\b"),
+    ("interstellar objects, comets & asteroids", r"\b(interstellar|3i/atlas|atlas|oumuamua|comets?|asteroids?|meteors?|meteorites?)\b"),
+    ("alien life & exoplanets", r"\b(aliens?|extraterrestrial|exoplanets?|habitable|life on|life beyond|biosignatures?|seti|fermi|technosignatures?|ufos?|uap)\b"),
+    ("stars, supernovae & the sun", r"\b(sun|solar|stars?|supernovae?|hypernovae?|red giants?|white dwarfs?|betelgeuse|novae?)\b"),
+    ("solar system planets & moons", r"\b(mercury|venus|mars|jupiter'?s?|saturn'?s?|uranus|neptune|pluto|planet nine|moons?|europa|titan|enceladus|ganymede|solar system)\b"),
+    ("galaxies & cosmic structure", r"\b(galax\w*|milky way|andromeda|voids?|great attractor|clusters?|super ?structures?)\b"),
+    ("end / fate of the universe", r"\b(end of (the )?universe|heat death|big rip|big crunch|fate of the universe|vacuum decay)\b"),
+    ("cosmology & the early universe", r"\b(big bang|early universe|cosmic|cosmolog\w*|dark matter|dark energy|multiverse|expan\w+|observable universe|hubble tension|universe'?s?|empty space|vacuum)\b"),
+    ("rockets, missions & telescopes", r"\b(nasa|esa|spacex|starship|falcon \d+|rockets?|missions?|probes?|voyager|webb|jwst|telescopes?|rovers?|artemis|apollo|astronauts?|space stations?|iss|launch\w*|satellites?|space weapons?|space program)\b"),
 ]
-NEWS = r"\b(2025|2026|2027)\b|just (found|discovered|detected|announced|confirmed|happened)|\bnew(ly)?\b|discover(ed|y)|detected|confirm(ed|s)|announc|breaking|finally|first ever|update|latest|revealed|what we know|so far|right now|this week|images? (from|show)|nasa (says|finds|confirms)|webb (finds|found|sees|saw)"
+SPACE = r"\b(space|universe|cosmos|cosmic|astronom\w*|astrophysic\w*|planets?|stars?|galax\w*|nasa|esa|spacex|rockets?|telescopes?|orbit\w*|moons?|sun|solar|black holes?|nebula\w*|supernovae?|comets?|asteroids?|interstellar|alien|exoplanets?|mars|venus|jupiter|saturn|neptune|uranus|europa)\b"
+NEWS = r"\b(2025|2026|2027)\b|just (found|discovered|detected|announced|confirmed|happened)|\bnew(ly)?\b|discover(ed|y)|detected|confirm(ed|s)|announc|breaking|finally|first ever|update|latest|revealed|what we know|so far|cancel\w*|retir\w*|verdict|right now|this week|images? (from|show)|nasa (says|finds|confirms)|webb (finds|found|sees|saw)"
 HYPO = r"what (if|would|happens|will happen)|\bif (you|we|the|earth|a|an)\b|could (we|you|it|life|humans)|would (you|we|it)|imagine|how long (would|could|until)|survive|simulat"
 
 
 def classify(title, tags):
     t = (title or "").lower()
-    tt = t + " " + " ".join((tags or [])[:15]).lower()
-    topic = next((name for name, rx in TOPICS if re.search(rx, t)), None) or next((name for name, rx in TOPICS if re.search(rx, tt)), "other / unclassified")
+    topic = next((name for name, rx in TOPICS if re.search(rx, t)), "unclassified (title names no space subject)")
     subject = "hypothetical" if re.search(HYPO, t) else "news-driven" if re.search(NEWS, t) else "evergreen"
     feats = []
     if re.search(r"^what if|what (would|happens)", t): feats.append("what-if question")
@@ -196,6 +194,9 @@ def main():
                 for k in ("views", "likes", "comments"):
                     if rec[k] is None: missing.append(f"{rec['video_id']} ({ch['reference_channel']}): {k} not returned (hidden or disabled)")
                 rec["topic_category"], rec["subject_type"], rec["title_structure"] = classify(sn["title"], sn.get("tags"))
+                rec["description_start"] = (sn.get("description") or "")[:500]
+                rec["on_niche_space"] = bool(re.search(SPACE, (sn["title"] + " " + rec["description_start"]).lower()))
+                rec["too_young"] = age < 3
                 why = "possible Short (<= 180 s)" if (v["_dur"] or 0) <= 180 else is_live(v)
                 if why: rec["excluded_reason"] = why; excluded.append(rec)
                 else: rows.append(rec)
@@ -223,8 +224,13 @@ def main():
     for i, r in enumerate(sorted(rows, key=lambda r: -(r["views"] or 0)), 1): r["rank_raw_views"] = i
 
     # topics: aggregate by category
+    # topic, subject and title statistics use only on-niche (space) uploads at least 3 days old: a younger upload has no settled number yet,
+    # and a reference channel's off-topic video (Kurzgesagt covers all science) says nothing about space topics. Both stay in the ranked table.
+    scored = [r for r in rows if r["on_niche_space"] and not r["too_young"]]
+    top10 = [{"rank": i, "subject": r["title"], "channel": r["reference_channel"], "topic_category": r["topic_category"], "subject_type": r["subject_type"], "outlier_x": r["outlier_x"],
+              "views": r["views"], "views_per_day": r["views_per_day"], "age_days": r["age_days"], "url": r["url"]} for i, r in enumerate(scored[:10], 1)]
     cats = {}
-    for r in rows: cats.setdefault(r["topic_category"], []).append(r)
+    for r in scored: cats.setdefault(r["topic_category"], []).append(r)
     topics = []
     for name, L in cats.items():
         ox = [r["outlier_x"] for r in L if r["outlier_x"] is not None]
@@ -236,15 +242,15 @@ def main():
                        "examples": [{"title": r["title"], "channel": r["reference_channel"], "outlier_x": r["outlier_x"], "views": r["views"], "age_days": r["age_days"]} for r in sorted(L, key=lambda r: -(r["outlier_x"] or 0))[:3]]})
     topics.sort(key=lambda t: (-(t["median_outlier_x"] or 0), -t["videos"]))
     subj = {}
-    for r in rows: subj.setdefault(r["subject_type"], []).append(r["outlier_x"])
+    for r in scored: subj.setdefault(r["subject_type"], []).append(r["outlier_x"])
     subj = {k: {"videos": len(v), "median_outlier_x": round(statistics.median([x for x in v if x is not None]), 2) if any(x is not None for x in v) else None} for k, v in subj.items()}
     feats = {}
-    for r in rows:
+    for r in scored:
         for f in r["title_structure"]: feats.setdefault(f, []).append(r["outlier_x"])
     feats = {k: {"videos": len(v), "median_outlier_x": round(statistics.median([x for x in v if x is not None]), 2) if any(x is not None for x in v) else None} for k, v in sorted(feats.items(), key=lambda kv: -len(kv[1]))}
     status.update(result="PASS" if all(c["status"] == "PASS" for c in channels) else "PARTIAL", api_units_used=UNITS["n"], channels=len(channels),
-                  long_form_in_window=len(rows), excluded_in_window=len(excluded))
-    data = {"status": status, "rules": __doc__, "channels": channels, "videos": rows, "excluded": excluded, "topics": topics,
+                  long_form_in_window=len(rows), scored_on_niche_3d_plus=len(scored), excluded_in_window=len(excluded))
+    data = {"status": status, "rules": __doc__, "channels": channels, "videos": rows, "excluded": excluded, "top10": top10, "topics": topics,
             "subject_types": subj, "title_features": feats, "limitations": limits, "missing_data": missing}
     json.dump(data, open(out / "competitor-window.json", "w"), indent=1, default=str)
     cols = ["rank_outlier_x", "rank_views_per_day", "rank_raw_views", "reference_channel", "upload_date", "duration", "views", "likes", "comments", "age_days", "views_per_day",
@@ -260,8 +266,9 @@ def main():
         md.append(f"| {c['reference_channel']} | {c.get('channel_id','')} | {fmt(c.get('subscribers'))} | {c.get('window_uploads_total','n/a')} | {c.get('window_long_form','n/a')} | {c.get('baseline_n','n/a')} | {fmt(c.get('baseline_median_views'))} | {c.get('baseline_oldest')}..{c.get('baseline_newest')} | {fmt(c.get('window_median_outlier_x'))} | {c.get('window_above_baseline','n/a')} | {c['status']} {'; '.join(c['notes'])[:120]} |")
     md += ["", "## Long-form videos ranked by outlier_x (views / channel's pre-window median)", "", "| # | channel | uploaded | length | views | likes | comments | age d | views/day | views/sub | outlier_x | vpd_ratio | rank in channel | topic | subject | title |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
-        md.append(f"| {r['rank_outlier_x']} | {r['reference_channel']} | {r['upload_date']} | {r['duration']} | {fmt(r['views'])} | {fmt(r['likes'])} | {fmt(r['comments'])} | {r['age_days']} | {fmt(r['views_per_day'])} | {fmt(r['views_per_subscriber'])} | {fmt(r['outlier_x'])} | {fmt(r['vpd_ratio'])} | {r.get('window_rank_in_channel')} | {r['topic_category']} | {r['subject_type']}{' (premiere/stream)' if r['premiere_or_stream'] else ''} | [{r['title']}]({r['url']}) |")
-    md += ["", "## Topic categories (title rules)", "", "| topic | videos | channels | median outlier_x | max | share at/above baseline | median vpd_ratio |", "|---|---|---|---|---|---|---|"]
+        md.append(f"| {r['rank_outlier_x']} | {r['reference_channel']} | {r['upload_date']} | {r['duration']} | {fmt(r['views'])} | {fmt(r['likes'])} | {fmt(r['comments'])} | {r['age_days']} | {fmt(r['views_per_day'])} | {fmt(r['views_per_subscriber'])} | {fmt(r['outlier_x'])} | {fmt(r['vpd_ratio'])} | {r.get('window_rank_in_channel')} | {r['topic_category']} | {r['subject_type']}{' (premiere/stream)' if r['premiere_or_stream'] else ''}{' **OFF-NICHE**' if not r['on_niche_space'] else ''}{' **<3 d old**' if r['too_young'] else ''} | [{r['title']}]({r['url']}) |")
+    md += ["", f"## Top 10 on-niche uploads (space subject, >= 3 days old; {len(scored)} qualify)", ""] + [f"{t['rank']}. {t['subject']} ({t['channel']}, {t['topic_category']}, {t['subject_type']}): outlier_x {fmt(t['outlier_x'])}, {fmt(t['views'])} views in {t['age_days']} d" for t in top10]
+    md += ["", "## Topic categories (title rules; on-niche, >= 3 days old)", "", "| topic | videos | channels | median outlier_x | max | share at/above baseline | median vpd_ratio |", "|---|---|---|---|---|---|---|"]
     for t in topics: md.append(f"| {t['topic_category']} | {t['videos']} | {', '.join(t['channels'])} | {fmt(t['median_outlier_x'])} | {fmt(t['max_outlier_x'])} | {fmt(t['share_above_channel_baseline'])} | {fmt(t['median_vpd_ratio'])} |")
     md += ["", "## Subject type", ""] + [f"- {k}: {v['videos']} videos, median outlier_x {fmt(v['median_outlier_x'])}" for k, v in subj.items()]
     md += ["", "## Title features", ""] + [f"- {k}: {v['videos']} videos, median outlier_x {fmt(v['median_outlier_x'])}" for k, v in feats.items()]
