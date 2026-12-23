@@ -119,11 +119,11 @@ export const c3: Record<string, Scene> = {
     </Svg>
   ),
 
-  'c3g.1': ({p, t, d}) => <Panel p={p} k="sw4-a" cx={960} cy={450} w={700} h={860} s={1.06 - 0.06 * pop(t, 0, 0.2) + 0.05 * k01(t, 0, d)} />,
+  'c3g.1': ({p, t, d}) => <Pic p={p} k="sw4-a" t={t} d={d} x={560} y={40} w={800} h={820} from={[0.5, 0.2, 1]} to={[0.5, 0.85, 1.06]} border={C.stone} />,
 
-  'c3g.2': ({p, t, d}) => <Panel p={p} k="sw4-b" cx={960} cy={mix(450, 90, k01(t, d * 0.35, d))} w={700} h={860} s={1 + 0.75 * k01(t, d * 0.35, d)} />,
+  'c3g.2': ({p, t, d}) => <Pic p={p} k="sw4-b" t={t} d={d} x={560} y={40} w={800} h={820} from={[0.5, 0.2, 1]} to={[0.5, 0.9, 1.06]} border={C.stone} />,
 
-  'c3h.1': ({p, t, d}) => <Panel p={p} k="sw4-c" cx={960} cy={450} w={700} h={850} s={mix(1.5, 1, k01(t, 0, d))} />,
+  'c3h.1': ({p, t, d}) => <Pic p={p} k="sw4-c" t={t} d={d} x={560} y={40} w={800} h={820} from={[0.5, 0.1, 1]} to={[0.5, 0.75, 1.06]} border={C.stone} />,
 
   // the shelf from the front; a white figure enters the light and stops
   'c3i.1': ({t, d}) => (

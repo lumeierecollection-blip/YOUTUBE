@@ -10,7 +10,7 @@ const Clip: Scene = ({p, s, t, d}) => <Pic p={p} k={s.media as string} t={t} d={
 const EARTHS = [520, 960, 1400];
 
 // three trays under the lamp, filling as the evidence is sorted
-const Trays: React.FC<{t: number; lit: number[]; lamp: number; helmet?: number; glove?: number; slide?: number; labels?: boolean}> = ({t, lit, lamp, helmet = 0, glove = 0, slide = 0}) => (
+export const Trays: React.FC<{t: number; lit: number[]; lamp: number; helmet?: number; glove?: number; slide?: number; labels?: boolean}> = ({t, lit, lamp, helmet = 0, glove = 0, slide = 0}) => (
   <>
     <Lamp x={lamp} y={420} r={440} t={t} id="trays" />
     <Tray x={380} y={600} label="CONFIRMED" lit={lit[0]}>

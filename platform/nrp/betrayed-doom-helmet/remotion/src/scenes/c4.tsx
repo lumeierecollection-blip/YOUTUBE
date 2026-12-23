@@ -100,7 +100,7 @@ export const c4: Record<string, Scene> = {
     </>
   ),
 
-  'c4c.1': ({p, t, d}) => <Pic p={p} k="machine" t={t} d={d} x={500} y={20} w={920} h={860} from={[0.5, 0.5, 1]} to={[0.45, 0.42, 1.45]} border={C.stone} />,
+  'c4c.1': ({p, t, d}) => <Pic p={p} k="machine" t={t} d={d} x={500} y={50} w={920} h={800} from={[0.5, 0.5, 1]} to={[0.45, 0.42, 1.45]} border={C.stone} />,
 
   // two panels in reading order, the view moving down the page
   'c4c.2': ({p, t, d}) => {
@@ -167,16 +167,23 @@ export const c4: Record<string, Scene> = {
   },
 
   // the violet name plate turns over
-  'c4e.1': ({t, d}) => {
+  // the card turns over: Rama-Tut's panel on the front, Kang's on the back
+  'c4e.1': ({p, t, d}) => {
     const q = k01(t, d * 0.25, d * 0.6);
     const sx = Math.max(0.04, Math.abs(Math.cos(Math.PI * q)));
     const back = q > 0.5;
     return (
-      <Svg>
-        <line x1={960} y1={0} x2={960} y2={230} stroke={C.rule} strokeWidth={8} />
-        <Lamp x={960} y={450} r={520} t={t} color={back ? C.reed : C.kang} o={0.7} id="c4e1" />
-        <Plate x={960} y={450} w={1040} h={430} color={C.kang} text={back ? 'KANG' : 'RAMA-TUT'} sub={back ? 'born Nathaniel Richards' : undefined} size={170} sx={sx} />
-      </Svg>
+      <>
+        <Svg>
+          <Lamp x={960} y={360} r={620} t={t} color={back ? C.reed : C.kang} o={0.7} id="c4e1" />
+        </Svg>
+        <div style={{position: 'absolute', inset: 0, transform: `scaleX(${sx})`, transformOrigin: '960px 360px'}}>
+          <Panel p={p} k={back ? 'sw1-kang' : 'tut'} cx={960} cy={360} w={1100} h={560} />
+        </div>
+        <Svg>
+          <Plate x={960} y={750} w={820} h={150} color={C.kang} text={back ? 'KANG' : 'RAMA-TUT'} sub={back ? 'born Nathaniel Richards' : undefined} size={76} sx={sx} />
+        </Svg>
+      </>
     );
   },
 
@@ -235,13 +242,13 @@ export const c4: Record<string, Scene> = {
   // violet armour assembles round empty space, the green one behind as its pattern
   'c4g.3': ({t, d}) => (
     <Svg>
-      <g transform="translate(1220 470) scale(1.15)">
+      <g transform="translate(1220 430) scale(1.15)">
         <Armour x={0} y={0} color={C.doom} k={1} />
         <Txt x={0} y={340} size={46} color={C.doom}>DOOM'S</Txt>
       </g>
-      <g transform="translate(680 490) scale(1.3)">
+      <g transform="translate(680 450) scale(1.3)">
         <Armour x={0} y={0} color={C.kang} k={k01(t, 0.1, d * 0.85) * 1.0} fill />
-        <Txt x={0} y={306} size={42} color={C.kang}>DESIGNED AFTER IT</Txt>
+        <Txt x={0} y={292} size={42} color={C.kang}>DESIGNED AFTER IT</Txt>
       </g>
       <path d={`M 990 420 L ${mix(990, 900, pop(t, d * 0.5))} 420`} stroke={C.ink2} strokeWidth={8} strokeDasharray="16 14" />
     </Svg>

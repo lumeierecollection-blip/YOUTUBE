@@ -3,6 +3,7 @@ import React from 'react';
 import {random} from 'remotion';
 import {Blade, Branch, ChapterCard, Cut, Earth, Figure, fit, Hall, Helmet, k01, Knot, Lamp, Line, Panel, Pic, Plate, pop, Quote, Shelf, Svg, Tray, Txt, wave} from '../kit';
 import type {Scene} from '../kit';
+import {Trays} from './c1';
 import {mix} from '../lib';
 import {C, F, W} from '../theme';
 
@@ -138,15 +139,16 @@ export const c6: Record<string, Scene> = {
     const q = k01(t, d * 0.1, d * 0.85);
     return (
       <Svg>
-        {['CONFIRMED', 'IMPLIED', 'OUR THEORY'].map((label, i) => <Tray key={label} x={380 + i * 580} y={620} label={label} />)}
+        <Trays t={t} lamp={960} lit={[0, 0, 1]} helmet={1} glove={1} />
+        <Helmet x={1540} y={520} s={0.46} />
         <defs>
           <mask id="c6f1m">
             <rect x={-100} y={-100} width={2120} height={1100} fill="#fff" />
-            <circle cx={mix(960, 1540, q)} cy={mix(420, 560, q)} r={mix(1300, 14, q)} fill="#000" />
+            <circle cx={mix(960, 1540, q)} cy={mix(420, 520, q)} r={mix(1300, 14, q)} fill="#000" />
           </mask>
         </defs>
         <rect x={-100} y={-100} width={2120} height={1100} fill="#04060D" opacity={0.93} mask="url(#c6f1m)" />
-        <circle cx={1540} cy={560} r={14 + 3 * wave(t, 1.2)} fill={C.lamp} opacity={pop(t, d * 0.8)} />
+        <circle cx={1540} cy={520} r={14 + 3 * wave(t, 1.2)} fill={C.lamp} opacity={pop(t, d * 0.8)} />
       </Svg>
     );
   },
