@@ -1,0 +1,758 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "objective": "Kleinwalsertal through a light tint in its ring of mountains; the road out drawn north to Oberstdorf",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          10.218451365,
+          47.374637785
+        ],
+        "z": 11.2
+      },
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "mittelberg",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.35,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            10.153569399999999,
+            47.3326089
+          ],
+          "text": "Kleinwalsertal, Austria",
+          "kind": "zone",
+          "t": 0.3,
+          "dy": -40,
+          "dx": 0,
+          "keep": false
+        },
+        {
+          "k": "line",
+          "geo": "kleinwalsertalRoute",
+          "color": "#FFD23F",
+          "width": 7,
+          "d": 2.4,
+          "t": 0.6,
+          "arrow": true,
+          "w": "road"
+        },
+        {
+          "k": "label",
+          "at": [
+            10.253324999999998,
+            47.386372
+          ],
+          "text": "Germany",
+          "kind": "country",
+          "t": 1.6,
+          "dy": 0,
+          "dx": 0,
+          "keep": false,
+          "w": "Germany"
+        },
+        {
+          "k": "label",
+          "at": [
+            10.28333333,
+            47.41666667
+          ],
+          "text": "Oberstdorf",
+          "kind": "place",
+          "t": 1.6,
+          "dy": -36,
+          "dx": 0,
+          "keep": false,
+          "w": "Oberstdorf"
+        }
+      ],
+      "from": 0,
+      "to": 170,
+      "start_s": 0,
+      "end_s": 5.666666666666667
+    },
+    {
+      "id": "s2",
+      "kind": "foot",
+      "objective": "Turn south over the mountains between the valley and the rest of Austria, terrain visible",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          10.143569399999999,
+          47.312608899999994
+        ],
+        "z": 11.2,
+        "pitch": 30
+      },
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "mittelberg",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.3,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            10.0499765,
+            47.242792
+          ],
+          "text": "Rest of Austria",
+          "kind": "country",
+          "t": 0.6,
+          "dy": 0,
+          "dx": 0,
+          "keep": false,
+          "w": "Austria"
+        },
+        {
+          "k": "label",
+          "at": [
+            10.079976499999999,
+            47.277792000000005
+          ],
+          "text": "Foot passes only",
+          "kind": "place",
+          "t": 1.2,
+          "dy": 30,
+          "dx": 0,
+          "keep": false,
+          "w": "foot"
+        }
+      ],
+      "from": 170,
+      "to": 298,
+      "start_s": 5.666666666666667,
+      "end_s": 9.933333333333334
+    },
+    {
+      "id": "s3",
+      "kind": "walser",
+      "objective": "Down over the valley floor and its villages",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          10.163569399999998,
+          47.342608899999995
+        ],
+        "z": 11.8
+      },
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "mittelberg",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.3,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            10.153569399999999,
+            47.3326089
+          ],
+          "text": "Settled by the Walser",
+          "kind": "zone",
+          "t": 0.5,
+          "dy": -40,
+          "dx": 0,
+          "keep": false,
+          "w": "Walser"
+        },
+        {
+          "k": "label",
+          "at": [
+            10.18694444,
+            47.35805556
+          ],
+          "text": "Riezlern",
+          "kind": "place",
+          "t": 1,
+          "dy": 30,
+          "dx": 0,
+          "keep": false,
+          "w": "settled"
+        }
+      ],
+      "from": 298,
+      "to": 424,
+      "start_s": 9.933333333333334,
+      "end_s": 14.133333333333333
+    },
+    {
+      "id": "s4",
+      "kind": "money",
+      "objective": "Pull north along the road to the German side: the valley in Germany's economic area from 1891",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          10.218451365,
+          47.374637785
+        ],
+        "z": 11
+      },
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "mittelberg",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.3,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "line",
+          "geo": "kleinwalsertalRoute",
+          "color": "#3F8F86",
+          "width": 9,
+          "d": 1.2,
+          "t": 0.2,
+          "w": "1891"
+        },
+        {
+          "k": "label",
+          "at": [
+            10.153569399999999,
+            47.3326089
+          ],
+          "text": "1891: Germany's economic area",
+          "kind": "zone",
+          "t": 0.5,
+          "dy": -40,
+          "dx": 0,
+          "keep": false,
+          "w": "1891"
+        },
+        {
+          "k": "label",
+          "at": [
+            10.28333333,
+            47.41666667
+          ],
+          "text": "German mark",
+          "kind": "place",
+          "t": 1.4,
+          "dy": -36,
+          "dx": 0,
+          "keep": false,
+          "w": "mark"
+        }
+      ],
+      "from": 424,
+      "to": 573,
+      "start_s": 14.133333333333333,
+      "end_s": 19.1
+    },
+    {
+      "id": "s5",
+      "kind": "end",
+      "objective": "Pull back over the whole valley between Germany and Austria",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          10.198451365,
+          47.364637785
+        ],
+        "z": 10.8
+      },
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "mittelberg",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.35,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            10.153569399999999,
+            47.3326089
+          ],
+          "text": "Austrian and German zip codes",
+          "kind": "zone",
+          "t": 0.4,
+          "dy": -40,
+          "dx": 0,
+          "keep": false,
+          "w": "zip"
+        },
+        {
+          "k": "label",
+          "at": [
+            10.313333329999999,
+            47.44666667
+          ],
+          "text": "Germany",
+          "kind": "country",
+          "t": 0.8,
+          "dy": 0,
+          "dx": 0,
+          "keep": false
+        },
+        {
+          "k": "label",
+          "at": [
+            10.08555556,
+            47.272777780000006
+          ],
+          "text": "Austria",
+          "kind": "country",
+          "t": 1.1,
+          "dy": 0,
+          "dx": 0,
+          "keep": false
+        }
+      ],
+      "from": 573,
+      "to": 720,
+      "start_s": 19.1,
+      "end_s": 24
+    }
+  ],
+  "captions": [
+    {
+      "text": "This valley is part of",
+      "from": 0,
+      "to": 42,
+      "words": [
+        {
+          "text": "This",
+          "from": 0
+        },
+        {
+          "text": "valley",
+          "from": 14
+        },
+        {
+          "text": "is",
+          "from": 22
+        },
+        {
+          "text": "part",
+          "from": 31
+        },
+        {
+          "text": "of",
+          "from": 38
+        }
+      ]
+    },
+    {
+      "text": "Austria",
+      "from": 42,
+      "to": 55,
+      "words": [
+        {
+          "text": "Austria",
+          "from": 42
+        }
+      ]
+    },
+    {
+      "text": "but the only road into",
+      "from": 65,
+      "to": 95,
+      "words": [
+        {
+          "text": "but",
+          "from": 65
+        },
+        {
+          "text": "the",
+          "from": 67
+        },
+        {
+          "text": "only",
+          "from": 70
+        },
+        {
+          "text": "road",
+          "from": 76
+        },
+        {
+          "text": "into",
+          "from": 85
+        }
+      ]
+    },
+    {
+      "text": "it comes from Germany through",
+      "from": 95,
+      "to": 137,
+      "words": [
+        {
+          "text": "it",
+          "from": 95
+        },
+        {
+          "text": "comes",
+          "from": 101
+        },
+        {
+          "text": "from",
+          "from": 107
+        },
+        {
+          "text": "Germany",
+          "from": 112
+        },
+        {
+          "text": "through",
+          "from": 128
+        }
+      ]
+    },
+    {
+      "text": "Oberstdorf",
+      "from": 137,
+      "to": 157,
+      "words": [
+        {
+          "text": "Oberstdorf",
+          "from": 137
+        }
+      ]
+    },
+    {
+      "text": "From the rest of Austria",
+      "from": 170,
+      "to": 202,
+      "words": [
+        {
+          "text": "From",
+          "from": 170
+        },
+        {
+          "text": "the",
+          "from": 175
+        },
+        {
+          "text": "rest",
+          "from": 178
+        },
+        {
+          "text": "of",
+          "from": 184
+        },
+        {
+          "text": "Austria",
+          "from": 190
+        }
+      ]
+    },
+    {
+      "text": "you can only get here",
+      "from": 206,
+      "to": 227,
+      "words": [
+        {
+          "text": "you",
+          "from": 206
+        },
+        {
+          "text": "can",
+          "from": 208
+        },
+        {
+          "text": "only",
+          "from": 211
+        },
+        {
+          "text": "get",
+          "from": 215
+        },
+        {
+          "text": "here",
+          "from": 221
+        }
+      ]
+    },
+    {
+      "text": "on foot over high mountain",
+      "from": 227,
+      "to": 269,
+      "words": [
+        {
+          "text": "on",
+          "from": 227
+        },
+        {
+          "text": "foot",
+          "from": 230
+        },
+        {
+          "text": "over",
+          "from": 241
+        },
+        {
+          "text": "high",
+          "from": 251
+        },
+        {
+          "text": "mountain",
+          "from": 260
+        }
+      ]
+    },
+    {
+      "text": "passes",
+      "from": 269,
+      "to": 283,
+      "words": [
+        {
+          "text": "passes",
+          "from": 269
+        }
+      ]
+    },
+    {
+      "text": "It was settled by emigrants",
+      "from": 298,
+      "to": 326,
+      "words": [
+        {
+          "text": "It",
+          "from": 298
+        },
+        {
+          "text": "was",
+          "from": 300
+        },
+        {
+          "text": "settled",
+          "from": 303
+        },
+        {
+          "text": "by",
+          "from": 312
+        },
+        {
+          "text": "emigrants",
+          "from": 319
+        }
+      ]
+    },
+    {
+      "text": "from Switzerland's Valais region",
+      "from": 326,
+      "to": 382,
+      "words": [
+        {
+          "text": "from",
+          "from": 326
+        },
+        {
+          "text": "Switzerland's",
+          "from": 338
+        },
+        {
+          "text": "Valais",
+          "from": 358
+        },
+        {
+          "text": "region",
+          "from": 370
+        }
+      ]
+    },
+    {
+      "text": "the Walser",
+      "from": 391,
+      "to": 413,
+      "words": [
+        {
+          "text": "the",
+          "from": 391
+        },
+        {
+          "text": "Walser",
+          "from": 392
+        }
+      ]
+    },
+    {
+      "text": "And from 1891",
+      "from": 424,
+      "to": 448,
+      "words": [
+        {
+          "text": "And",
+          "from": 424
+        },
+        {
+          "text": "from",
+          "from": 425
+        },
+        {
+          "text": "1891",
+          "from": 428
+        }
+      ]
+    },
+    {
+      "text": "it was part of Germany's",
+      "from": 461,
+      "to": 493,
+      "words": [
+        {
+          "text": "it",
+          "from": 461
+        },
+        {
+          "text": "was",
+          "from": 461
+        },
+        {
+          "text": "part",
+          "from": 464
+        },
+        {
+          "text": "of",
+          "from": 470
+        },
+        {
+          "text": "Germany's",
+          "from": 473
+        }
+      ]
+    },
+    {
+      "text": "economy with the German mark",
+      "from": 493,
+      "to": 532,
+      "words": [
+        {
+          "text": "economy",
+          "from": 493
+        },
+        {
+          "text": "with",
+          "from": 510
+        },
+        {
+          "text": "the",
+          "from": 512
+        },
+        {
+          "text": "German",
+          "from": 515
+        },
+        {
+          "text": "mark",
+          "from": 524
+        }
+      ]
+    },
+    {
+      "text": "as its money",
+      "from": 532,
+      "to": 551,
+      "words": [
+        {
+          "text": "as",
+          "from": 532
+        },
+        {
+          "text": "its",
+          "from": 539
+        },
+        {
+          "text": "money",
+          "from": 542
+        }
+      ]
+    },
+    {
+      "text": "Even its post offices have",
+      "from": 573,
+      "to": 607,
+      "words": [
+        {
+          "text": "Even",
+          "from": 573
+        },
+        {
+          "text": "its",
+          "from": 574
+        },
+        {
+          "text": "post",
+          "from": 577
+        },
+        {
+          "text": "offices",
+          "from": 585
+        },
+        {
+          "text": "have",
+          "from": 598
+        }
+      ]
+    },
+    {
+      "text": "two zip codes one Austrian",
+      "from": 607,
+      "to": 662,
+      "words": [
+        {
+          "text": "two",
+          "from": 607
+        },
+        {
+          "text": "zip",
+          "from": 617
+        },
+        {
+          "text": "codes",
+          "from": 627
+        },
+        {
+          "text": "one",
+          "from": 643
+        },
+        {
+          "text": "Austrian",
+          "from": 652
+        }
+      ]
+    },
+    {
+      "text": "and one German",
+      "from": 662,
+      "to": 689,
+      "words": [
+        {
+          "text": "and",
+          "from": 662
+        },
+        {
+          "text": "one",
+          "from": 673
+        },
+        {
+          "text": "German",
+          "from": 679
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 720,
+  "duration_s": 24
+}
