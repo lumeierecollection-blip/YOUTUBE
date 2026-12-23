@@ -104,15 +104,15 @@ export const EPISODE = {
       scene: DOCT("Statement taken at Baringa, May 1904", "Nsala of Wala", ["The father of the little girl said his name was Nsala, and he was a native of Wala, which is a section of the Nsongo District and connected with Lifinda, the outpost of Baringa.", "On the previous day, although it was three days before they were due to take in the rubber, fifteen sentries came from Lifinda, all except two being armed with Albini rifles."], "fifteen sentries came from Lifinda, all except two being armed with Albini rifles", "As printed in E. D. Morel, King Leopold's Rule in Africa (1904)", { source: "E. D. Morel, King Leopold's Rule in Africa, 1904 · public domain", markFrom: 120 }) },
     { id: "L06", part: "the king's property", ref: "Epic bhQe2cjr5XQ: text card on black, the question of the film", src: ["CAS", "COM", "MOR04"],
       vo: "This is the story of how one king came to own a country, how that country was made to produce rubber, and how a handful of witnesses made the rest of the world look.",
-      scene: { type: "eptitle", lines: [{ text: "Leopold II", caps: true, size: 64 }, { text: "and the Congo Free State", italic: true, size: 70 }, { text: "1885 – 1908", size: 40 }] } },
+      scene: { type: "hptitle", image: A("lp-map-1877"), credit: AC("lp-map-1877"), label: "Map of the Congo basin, 1877", pos: "50% 50%", lines: [{ text: "Leopold II", caps: true, size: 64 }, { text: "and the Congo Free State", italic: true, size: 70 }, { text: "1885 – 1908", size: 40 }] } },
 
     // ---------------- part 1: the king who wanted a colony
     { id: "L07", part: "a king who wanted a colony", ref: "Epic: chapter card", src: ["WLEO"],
       vo: "Leopold became king in December 1865, at the age of thirty.",
-      scene: { type: "eptitle", lines: [{ text: "Part one", caps: true, size: 40 }, { text: "A king who wanted a colony", italic: true, size: 66 }] } },
+      scene: { type: "hptitle", image: A("lp-leopold-nadar"), credit: AC("lp-leopold-nadar"), label: "Photograph: Leopold II", pos: "50% 25%", lines: [{ text: "Part one", caps: true, size: 40 }, { text: "A king who wanted a colony", italic: true, size: 66 }] } },
     { id: "L08", part: "a king who wanted a colony", ref: "Epic: period portrait panned, plate", src: ["WLEO", "COMMONS"],
       vo: "As a young prince he had travelled to India, China and Egypt, and in the Belgian Senate he kept urging that Belgium should acquire colonies.",
-      scene: pan("lp-leopold-young", { x: 50, y: 35, s: 1.04 }, { x: 50, y: 28, s: 1.16 }, [PLATE("Leopold, Duke of Brabant", "Before he became king · 1850s", 50)], { fit: "contain" }) },
+      scene: pan("lp-leopold-young", { x: 50, y: 35, s: 1.04 }, { x: 50, y: 28, s: 1.16 }, [PLATE("Leopold, Duke of Brabant", "As a young man, before he became king in 1865", 50)], { fit: "contain" }) },
     { id: "L09", part: "a king who wanted a colony", ref: "RealLifeLore: the region on the map before the people in it", src: ["WCFS", "NE"],
       vo: "In 1876 he hosted a geographic conference in Brussels, presented as a humanitarian project for central Africa.",
       scene: PM({ views: [V([10, 30], 560), V([14, 12], 700, 280)], realms: [{ key: "belgium", color: "belgium", from: 0 }], labels: [L("bel", 10), { at: [22, -1], text: "Congo basin", kind: "region", from: 120 }],
@@ -138,7 +138,7 @@ export const EPISODE = {
     // ---------------- part 2: the deal in Berlin
     { id: "L14", part: "the deal in Berlin", ref: "Epic: chapter card", src: ["WCFS"],
       vo: "Leopold still needed the great powers to accept his claim.",
-      scene: { type: "eptitle", lines: [{ text: "Part two", caps: true, size: 40 }, { text: "The deal in Berlin", italic: true, size: 66 }, { text: "1884 – 1885", size: 40 }] } },
+      scene: { type: "hptitle", image: A("lp-berlin-engraving"), credit: AC("lp-berlin-engraving"), label: "The Berlin Conference · a depiction", pos: "50% 50%", lines: [{ text: "Part two", caps: true, size: 40 }, { text: "The deal in Berlin", italic: true, size: 66 }, { text: "1884 – 1885", size: 40 }] } },
     { id: "L15", part: "the deal in Berlin", ref: "Epic: recognition shown as a dated figure", src: ["WCFS"],
       vo: "In April 1884, the United States recognised the claim of his International Association of the Congo. France followed the next day.",
       scene: { type: "hptimeline", span: [1876, 1886], track: [{ f: 0, year: 1880 }, { f: 240, year: 1884.3 }], bracket: { from: 1879.6, to: 1884.5, label: "Stanley in the Congo for Leopold", at: 10, color: "blue" },
@@ -210,7 +210,7 @@ export const EPISODE = {
     // ---------------- part 4: the evidence
     { id: "L31", part: "the witnesses", ref: "Epic: chapter card", src: ["WIL"],
       vo: "The first public accusation came early.",
-      scene: { type: "eptitle", lines: [{ text: "Part three", caps: true, size: 40 }, { text: "The witnesses", italic: true, size: 66 }, { text: "1890 – 1905", size: 40 }] } },
+      scene: { type: "hptitle", image: A("lp-harris-group"), credit: AC("lp-harris-group"), label: "Photograph: John and Alice Seeley Harris with a group in the Congo", pos: "50% 50%", lines: [{ text: "Part three", caps: true, size: 40 }, { text: "The witnesses", italic: true, size: 66 }, { text: "1890 – 1905", size: 40 }] } },
     { id: "L32", part: "the witnesses", ref: "Tilbury: date, place and the writer's own words", src: ["WIL", "COMMONS"],
       vo: "In July 1890, at Stanley Falls, George Washington Williams wrote an open letter to the king. All the crimes perpetrated in the Congo, he wrote, have been done in your name.",
       scene: DOCT("Stanley Falls, Central Africa, July 18th, 1890", "An Open Letter to His Serene Majesty Leopold II", ["Your Majesty’s Government has sequestered their land, burned their towns, stolen their property ...", "All the crimes perpetrated in the Congo have been done in your name ..."], "All the crimes perpetrated in the Congo have been done in your name", "George Washington Williams", { source: "George Washington Williams, Open Letter (1890), as transcribed by BlackPast", markFrom: 130 }) },
@@ -258,7 +258,7 @@ export const EPISODE = {
     // ---------------- part 5: the downfall
     { id: "L43", part: "the end of the Free State", ref: "Epic: chapter card", src: ["COMMONS"],
       vo: "By then, the king had become a figure of ridicule abroad.",
-      scene: { type: "eptitle", lines: [{ text: "Part four", caps: true, size: 40 }, { text: "The end of the Free State", italic: true, size: 66 }, { text: "1906 – 1909", size: 40 }] } },
+      scene: { type: "hptitle", image: A("lp-gould-1906"), credit: AC("lp-gould-1906"), label: "Cartoon, 1906 · F. C. Gould", pos: "50% 50%", lines: [{ text: "Part four", caps: true, size: 40 }, { text: "The end of the Free State", italic: true, size: 66 }, { text: "1906 – 1909", size: 40 }] } },
     { id: "L44", part: "the end of the Free State", ref: "Epic: contemporary art held and panned, credited", src: ["COMMONS"],
       vo: "In 1906, the British magazine Punch drew him as a rubber vine coiled around a Congolese man.",
       scene: pan("lp-punch-coils", { x: 50, y: 30, s: 1.02 }, { x: 50, y: 60, s: 1.12 }, [PLATE("‘In the Rubber Coils’", "Linley Sambourne, Punch, 1906 · a cartoon, not a record", 60)], { fit: "contain" }) },
@@ -303,7 +303,7 @@ export const EPISODE = {
       scene: pan("lp-congo-sunset", { x: 40, y: 50, s: 1.02 }, { x: 60, y: 50, s: 1.1 }, []) },
     { id: "L57", part: "what remains", ref: "Epic: the red sources card", src: ["CAS", "COM", "MOR04", "WIL", "TW", "DIPLO", "NYRB"],
       vo: "The sources for every claim in this film are listed in the description.",
-      scene: { type: "epcredits", title: "Main sources", lines: ["Roger Casement, report, Africa No. 1 (1904)", "Commission of Enquiry, report (1905; trans. 1906)", "E. D. Morel, King Leopold's Rule in Africa (1904); Red Rubber", "George Washington Williams, Open Letter (1890)", "Mark Twain, King Leopold's Soliloquy (1905)", "German Foreign Office, Political Archive: General Act (1885)", "NYRB, Vellut and Hochschild (2006); NPR, Euronews, CNN (2020)", "Pictures: Wikimedia Commons (credited on screen) · maps: Natural Earth, EOX Sentinel-2"] } },
+      scene: { type: "epcredits", title: "Main sources", lines: ["Roger Casement, report, Africa No. 1 (1904)", "Commission of Enquiry, report (1905; trans. 1906)", "E. D. Morel, King Leopold's Rule in Africa (1904)", "George Washington Williams, Open Letter (1890)", "Mark Twain, King Leopold's Soliloquy (1905)", "German Foreign Office, Political Archive: General Act (1885)", "NYRB, Vellut and Hochschild (2006); NPR, Euronews, CNN (2020)", "Pictures: Wikimedia Commons (credited on screen) · maps: Natural Earth, EOX Sentinel-2"] } },
   ],
   thumbs: [
     { name: "thumb1-owned", type: "hpthumb", big: [{ text: "He owned" }, { text: "the Congo", red: true }], cut: { src: "lf2/hidden-past/lp-leopold-bust-cutout.png", h: 1080, right: -60 }, credit: "Photograph: Library of Congress · map: Natural Earth" },

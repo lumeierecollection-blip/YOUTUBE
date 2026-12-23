@@ -221,4 +221,21 @@ export function HpThumb({ t, big = [], cut, base = "lf2/hidden-past/geo/africa-5
   </AbsoluteFill>;
 }
 
-export const HPDOC = { hpnet: HpNet, hpdoc: HpDoc, hptimeline: HpTimeline, hpledger: HpLedger, hpscale: HpScale, hpthumb: HpThumb };
+/** hptitle: a chapter card over a darkened period picture that drifts sideways (no zoom on the photograph), so a title is never a black screen.
+ *  lines as in eptitle { text, caps, italic, size }; label names what the picture is (depiction, photograph); credit always on screen. */
+export function HpTitle({ t, lines = [], image, pos = "50% 50%", label, credit, drift = 40 }) {
+  const f = useCurrentFrame(), dx = interpolate(f, [0, 360], [-drift / 2, drift / 2], clamp);
+  return <AbsoluteFill style={{ background: t.ep.black, alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
+    <Fonts />
+    {image && <Img src={src(image)} style={{ position: "absolute", left: -60, top: -40, width: 2040, height: 1160, objectFit: "cover", objectPosition: pos, filter: "grayscale(0.55) sepia(0.35) brightness(0.36) contrast(1.05)", opacity: ramp(f, 0, 20), transform: `translateX(${dx}px)` }} />}
+    <AbsoluteFill style={{ background: "radial-gradient(70% 60% at 50% 50%, rgba(8,6,4,0.55) 0%, rgba(8,6,4,0.2) 60%, rgba(8,6,4,0.75) 100%)" }} />
+    <div style={{ position: "relative", width: 1400, textAlign: "center", color: "#EFE7D6", textShadow: "0 2px 14px rgba(0,0,0,0.8)" }}>
+      {lines.map((l, i) => { const from = l.from ?? 6 + i * 16, a = ramp(f, from, from + 18); return <div key={i} style={{ fontFamily: SERIF, fontSize: l.size || 44, fontStyle: l.italic ? "italic" : "normal", fontWeight: l.caps ? 700 : 500, letterSpacing: l.caps ? "0.18em" : "0.01em", textTransform: l.caps ? "uppercase" : "none", lineHeight: 1.3, marginBottom: 22, opacity: a, transform: `translateY(${(1 - a) * 10}px)` }}>{l.text}</div>; })}
+      <div style={{ width: 220 * ramp(f, 20, 50), height: 2, background: t.ep.gold, margin: "10px auto 0" }} />
+    </div>
+    {label && <div style={{ position: "absolute", left: 28, top: 22, fontFamily: F.sans, fontSize: 18, letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(239,231,214,0.75)" }}>{label}</div>}
+    <Grain o={0.16} /><Credit text={credit} />
+  </AbsoluteFill>;
+}
+
+export const HPDOC = { hpnet: HpNet, hpdoc: HpDoc, hptimeline: HpTimeline, hpledger: HpLedger, hpscale: HpScale, hpthumb: HpThumb, hptitle: HpTitle };

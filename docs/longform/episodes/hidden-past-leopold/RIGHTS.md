@@ -6,9 +6,12 @@ Cut-outs (`-cutout.png`) are BiRefNet masks of the same photographs, made in the
 | Id | What it shows | Licence | Credit on screen | Source |
 |---|---|---|---|---|
 | lp-antwerp-1909 | Colonial festivities in Antwerp, 6 June 1909: the king arrives at the Bourse | Public domain | Unknown author Unknown author, Public domain, via Wikimedia Commons | <https://commons.wikimedia.org/wiki/File:Antwerpen._Koloniale_Feesten._6_Juni_1909._Aankomst_van_den_Koning_aan_de_Beurs_-_Anvers._F%C3%AAtes_Coloniales._S._M._arrive_%C3%A0_la_Bourse,_GP090057.jpg> |
+| lp-berlin-engraving | The Berlin Conference, 1884, engraving after Adalbert von Rossler (depiction) | Public domain | Adalbert von Roessler, Public domain, via Wikimedia Commons | <https://commons.wikimedia.org/wiki/File:Kongokonferenz.jpg> |
 | lp-casement | Roger Casement (photograph c. 1915, Library of Congress): British consul who reported on the Congo in 1903-04 | Public domain | Bain News Service, publisher, Public domain, via Wikimedia Commons | <https://commons.wikimedia.org/wiki/File:Sir_Roger_Casement_LCCN2014699528.jpg> |
 | lp-congo-sunset | Sunset on the Congo River (DRC), 2022 | CC BY-SA 4.0 | Kimmyfari, CC BY-SA 4.0, via Wikimedia Commons | <https://commons.wikimedia.org/wiki/File:Congo_River_views.jpg> |
 | lp-funeral-1909 | Funeral of Leopold II, Brussels, 22 December 1909: the hearse | Public domain | Unknown author Unknown author, Public domain, via Wikimedia Commons | <https://commons.wikimedia.org/wiki/File:Fun%C3%A9railles_de_S._M._L%C3%A9opold_II._Bruxelles_22.12.1909._Le_char_fun%C3%A8bre,_GP015204.jpg> |
+| lp-gould-1906 | Francis Carruthers Gould cartoon of Leopold II and the Congo, 1906 | Public domain | Francis Carruthers Gould., Public domain, via Wikimedia Commons | <https://commons.wikimedia.org/wiki/File:Cartoon_by_British_caricaturist_%27Francis_Carruthers_Gould%27_depicting_King_Leopold_2,_and_Congo_Free_State.jpg> |
+| lp-harris-group | John and Alice Seeley Harris with a group of Congolese people (mission photograph) | Public domain | Anonymous Unknown author, Public domain, via Wikimedia Commons | <https://commons.wikimedia.org/wiki/File:Harrissen.PNG> |
 | lp-leopold-bust | Photographic portrait of King Leopold II (Library of Congress): thumbnail and cut-out subject | Public domain | Bain News Service, publisher, Public domain, via Wikimedia Commons | <https://commons.wikimedia.org/wiki/File:King_Leopold_of_Belgium,_portrait_bust_LCCN2014680744_(cropped).jpg> |
 | lp-leopold-nadar | Photograph of Leopold II, King of the Belgians (Atelier Nadar): portrait of the episode's subject | Public domain | Atelier Nadar, Public domain, via Wikimedia Commons | <https://commons.wikimedia.org/wiki/File:Atelier_Nadar_-_L%C3%A9opold_II_(1835-1909)_roi_des_Belges.jpg> |
 | lp-leopold-young | Leopold as a young man, 1850s (before he became king in 1865) | Public domain | Unknown author Unknown author, Public domain, via Wikimedia Commons | <https://commons.wikimedia.org/wiki/File:Leopold_II_of_Belgium_as_a_young_man.jpg> |
@@ -38,4 +41,4 @@ Cut-outs (`-cutout.png`) are BiRefNet masks of the same photographs, made in the
 | SFX_PAPER | three document reveals | cc0 1.0 | "Wrapping Paper Rustle" by Eipeiknip is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. | <https://freesound.org/people/Eipeiknip/sounds/344433> |
 | Narration | synthetic voice (Gemini TTS, edge-tts fallback), said in the description | generated | n/a | platform/longform/v2/make-voice.mjs |
 
-20 pictures used. No stock footage, no generated images.
+23 pictures used. No stock footage, no generated images.
