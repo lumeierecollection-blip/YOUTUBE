@@ -37,6 +37,10 @@ def start_of(i, shot):
     sid, _, phrase = shot["starts_on"].partition("@")
     if i == 0:
         return 0.0
+    if phrase == "bite":  # the recorded voice that plays in the silence after this sentence
+        for b in timing.get("bites", []):
+            if b["after"] == sid:
+                return b["start"]
     if phrase:
         words = [w for w in timing["words"] if w["sentence"] == sid]
         want = [norm(w) for w in phrase.split() if norm(w)]
