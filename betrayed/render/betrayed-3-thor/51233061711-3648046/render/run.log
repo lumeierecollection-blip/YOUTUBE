@@ -1,0 +1,23 @@
+[nrp] engine SousekiL/vox-style-video 302bc8dae3 MIT
+[nrp] engine Liamrjohnston/remotion-motion-graphics-skill b860c7921f MIT
+[nrp] engine ekcheungAI/foley-skill 63afb7e889 MIT
+[nrp] engine remotion-dev/skills 5aa7ec5dea NO-LICENSE
+[nrp] claim gate
+[nrp] claim gate passed 6
+[nrp] variant 0: narration 20.08 s, 7 sentences (script has 7)
+[nrp] clip fightW scout copy 80.8+2.2s
+[nrp] clip thorEyes scout copy 77.4+2.6s
+[nrp] frame doomMaskS hd/hd-1_l948gwgg.mp4 85 1920x804
+[nrp] clip tonyC scout copy 10.7+0.8s
+[nrp] frame blastS hd/hd-1_l948gwgg.mp4 83 1920x804
+[nrp] frame loveS hd/hd-1_l948gwgg.mp4 62 1920x804
+[nrp] frame thorTank hd/hd-1_l948gwgg.mp4 63 1920x804
+[nrp] frame wideS hd/hd-1_l948gwgg.mp4 81 1920x804
+[nrp] rendered /home/runner/work/_temp/out/render/silent.mp4 21.27 s
+[nrp] music bed off for this channel (silent stem)
+[nrp] sfx: 5 cues, 5 from licensed recordings, 0 synthesised, 5/5 onsets within 40 ms
+[nrp] loudness { integrated_lufs: -17.98, true_peak_dbtp: -3.88, lra: 4, pass: true }
+[nrp] done /home/runner/work/_temp/out/render/betrayed-3-thor-short.mp4 {"samples_4fps":84,"mean_frame_difference":10.956,"near_static_samples":2,"near_static_share":0.024}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-23 03:06:07.286274471 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+{"no_other_voice": true, "sfx_has_no_speech": true, "no_music": true} | outside: [] | sfx words: [] | music max -91.0
