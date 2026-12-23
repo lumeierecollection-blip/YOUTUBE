@@ -1,0 +1,77 @@
+{
+  "channel": "dopamine-loop",
+  "production_run": "hooks-screen-night-51321472260",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "Reading on a glowing screen before bed pushed people's body clocks later than a paper book did.",
+      "main_point": "A figure sits in the dark lit by a phone",
+      "visual_objective": "A figure sits in the dark lit by a phone",
+      "treatment": "cover word GLOW",
+      "background": "dark soft-lit room",
+      "skill": "remotion",
+      "claim_ids": [
+        "C3"
+      ],
+      "start_s": 0,
+      "end_s": 7.433333333333334
+    },
+    {
+      "scene_id": "s2",
+      "narration": "In one survey, ninety percent of American adults used electronics in the hour before bed, at least a few nights a week.",
+      "main_point": "The figure in bed with a glowing screen under the moon; 90% shown large",
+      "visual_objective": "The figure in bed with a glowing screen under the moon; 90% shown large",
+      "treatment": "night bed scene",
+      "background": "dark bedroom",
+      "skill": "remotion",
+      "claim_ids": [
+        "C1"
+      ],
+      "start_s": 7.433333333333334,
+      "end_s": 15.066666666666666
+    },
+    {
+      "scene_id": "s3",
+      "narration": "Researchers compared a light-emitting e-book with a printed one before bedtime.",
+      "main_point": "The study card with the comparison highlighted",
+      "visual_objective": "The study card with the comparison highlighted",
+      "treatment": "paper document card",
+      "background": "dark soft-lit room",
+      "skill": "remotion",
+      "claim_ids": [
+        "C2"
+      ],
+      "start_s": 15.066666666666666,
+      "end_s": 20.166666666666668
+    },
+    {
+      "scene_id": "s4",
+      "narration": "With the screen, people took longer to fall asleep and made less melatonin.",
+      "main_point": "Back in bed with the screen; the figure is still wide awake",
+      "visual_objective": "Back in bed with the screen; the figure is still wide awake",
+      "treatment": "night bed scene",
+      "background": "dark bedroom",
+      "skill": "remotion",
+      "claim_ids": [
+        "C3"
+      ],
+      "start_s": 20.166666666666668,
+      "end_s": 24.433333333333334
+    },
+    {
+      "scene_id": "s5",
+      "narration": "And the next morning, they were less alert.",
+      "main_point": "Morning: the figure slumps over a mug, eyes half shut",
+      "visual_objective": "Morning: the figure slumps over a mug, eyes half shut",
+      "treatment": "morning table",
+      "background": "warmer room",
+      "skill": "remotion",
+      "claim_ids": [
+        "C3"
+      ],
+      "start_s": 24.433333333333334,
+      "end_s": 28.466666666666665
+    }
+  ]
+}

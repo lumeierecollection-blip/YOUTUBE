@@ -1,0 +1,98 @@
+{
+  "channel": "dopamine-loop",
+  "production_run": "hooks-screen-night-51321472260",
+  "topic": "A Glowing Screen at Night Pushed People's Body Clocks Later",
+  "format": "short",
+  "sentences": [
+    {
+      "text": "Reading on a glowing screen before bed pushed people's body clocks later than a paper book did.",
+      "scene": 0,
+      "claim_ids": [
+        "C3"
+      ]
+    },
+    {
+      "text": "In one survey, ninety percent of American adults used electronics in the hour before bed, at least a few nights a week.",
+      "scene": 1,
+      "claim_ids": [
+        "C1"
+      ]
+    },
+    {
+      "text": "Researchers compared a light-emitting e-book with a printed one before bedtime.",
+      "scene": 2,
+      "claim_ids": [
+        "C2"
+      ]
+    },
+    {
+      "text": "With the screen, people took longer to fall asleep and made less melatonin.",
+      "scene": 3,
+      "claim_ids": [
+        "C3"
+      ]
+    },
+    {
+      "text": "And the next morning, they were less alert.",
+      "scene": 4,
+      "claim_ids": [
+        "C3"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "chang2015",
+      "pmid": "25535358",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=25535358&retmode=text&rettype=abstract",
+      "published": "2015-01-27",
+      "doi": "10.1073/pnas.1418490112",
+      "title": "Evening use of light-emitting eReaders negatively affects sleep, circadian timing, and next-morning alertness",
+      "journal": "PNAS",
+      "licence": "abstract only, facts only"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "C1",
+      "claim": "In a survey of 1,508 American adults, 90% used electronics within an hour of bedtime at least a few nights a week.",
+      "source_id": "chang2015",
+      "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=25535358&retmode=text&rettype=abstract",
+      "published": "2015-01-27",
+      "excerpt": "A representative survey of 1,508 American adults recently revealed that 90% of Americans used some type of electronics at least a few nights per week within 1 h before bedtime.",
+      "confidence": "medium",
+      "context": "A survey cited in the paper's introduction.",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "C2",
+      "claim": "The study compared reading a light-emitting e-book with reading a printed book in the hours before bedtime.",
+      "source_id": "chang2015",
+      "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=25535358&retmode=text&rettype=abstract",
+      "published": "2015-01-27",
+      "excerpt": "Here we compare the biological effects of reading an electronic book on a light-emitting device (LE-eBook) with reading a printed book in the hours before bedtime.",
+      "confidence": "medium",
+      "context": "Study design.",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "C3",
+      "claim": "E-book readers took longer to fall asleep, had less melatonin, later circadian timing and less next-morning alertness than with a printed book.",
+      "source_id": "chang2015",
+      "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=25535358&retmode=text&rettype=abstract",
+      "published": "2015-01-27",
+      "excerpt": "Participants reading an LE-eBook took longer to fall asleep and had reduced evening sleepiness, reduced melatonin secretion, later timing of their circadian clock, and reduced next-morning alertness than when reading a printed book.",
+      "confidence": "medium",
+      "context": "Compared with the printed book.",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    }
+  ],
+  "quality_report": {
+    "approved_by": "not reviewed by the engine critic",
+    "written_by": "written directly on the owner's instruction from PubMed abstracts fetched and matched on this run",
+    "independent_provider": false
+  }
+}

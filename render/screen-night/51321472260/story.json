@@ -1,0 +1,21 @@
+{
+  "key": "screen-night",
+  "original": {
+    "title": "How much does blue light affect you?",
+    "url": "https://www.youtube.com/shorts/Ax1UkKfHCrQ",
+    "views": "386"
+  },
+  "sources": [
+    {
+      "source_id": "chang2015",
+      "pmid": "25535358",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=25535358&retmode=text&rettype=abstract",
+      "published": "2015-01-27",
+      "doi": "10.1073/pnas.1418490112",
+      "title": "Evening use of light-emitting eReaders negatively affects sleep, circadian timing, and next-morning alertness",
+      "journal": "PNAS",
+      "licence": "abstract only, facts only"
+    }
+  ],
+  "note": "every claim excerpt and study-card quote matched the abstract fetched on this run"
+}
