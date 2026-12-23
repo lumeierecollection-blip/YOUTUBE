@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-23T12:37:00.138Z",
+  "rebuilt_at": "2026-12-23T12:37:02.405Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -99,9 +99,9 @@
     {
       "key": "gray-matter",
       "agent": "agent-gray-matter",
-      "stage": "research_complete",
+      "stage": "blueprint_complete",
       "status": "running",
-      "at": "2026-12-23T12:36:59.275Z",
+      "at": "2026-12-23T12:37:01.919Z",
       "branch": "claude/preview-gray-matter-phantom",
       "commit": "df40a5a4",
       "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51333525605#artifacts)",
