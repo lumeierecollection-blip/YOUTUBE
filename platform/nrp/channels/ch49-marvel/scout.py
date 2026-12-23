@@ -13,15 +13,17 @@ OUT = sys.argv[1]
 UA = "NewReferenceProduction/1.0 (https://github.com/lumeierecollection-blip/YOUTUBE; fact-checked Shorts)"
 BROWSER = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 # tag, page, owner, max videos to download
-PAGES = [
-    ("vq", "https://www.marvel.com/tv-shows/visionquest/1", "Marvel Television / Disney", 8),
-    ("vqnycc", "https://www.marvel.com/articles/tv-shows/marvel-television-visionquest-concludes-wandavision-trilogy-new-york-comic-con-2025", "Marvel Television / Disney", 4),
-    ("bnw", "https://movies.disney.com/captain-america-brave-new-world", "Marvel Studios / Disney", 6),
-    ("eternals", "https://movies.disney.com/eternals", "Marvel Studios / Disney", 3),
-    ("aou", "https://movies.disney.com/avengers-age-of-ultron", "Marvel Studios / Disney", 3),
-    ("av66", "https://www.marvel.com/comics/issue/7317/read", "Marvel Comics", 0),
-    ("direct-paladin", "https://thedirect.com/article/visionquest-best-look-marvel-assassin-paladin", "Marvel Television (as published by The Direct)", 0),
-    ("screencrush", "https://screencrush.com/visionquest-adamantium/", "ScreenCrush article (images credited there)", 0),
+PAGES = [  # scout run 2 (the three rebuilds); run 1's list is in git history (commit e102830)
+    ("dplus", "https://www.disneyplus.com/en-us/explore/articles/marvel-visionquest", "Marvel Television / Disney", 0),
+    ("syfy-ultron", "https://www.syfy.com/syfy-wire/why-james-spader-ultron-was-brought-back-for-marvel-visionquest-tv-series", "Marvel Television (as published by SYFY WIRE)", 0),
+    ("mwanda", "https://www.marvel.com/tv-shows/wandavision/1", "Marvel Studios / Disney", 0),
+    ("maou", "https://www.marvel.com/movies/avengers-age-of-ultron", "Marvel Studios / Disney", 0),
+    ("mbnd", "https://www.marvel.com/movies/spider-man-brand-new-day", "Sony Pictures / Marvel Studios", 0),
+    ("sbnd", "https://www.sonypictures.com/movies/spidermanbrandnewday", "Sony Pictures", 2),
+    ("sbsv", "https://www.sonypictures.com/movies/spidermanbeyondthespiderverse", "Sony Pictures Animation", 1),
+    ("doom", "https://movies.disney.com/avengers-doomsday", "Marvel Studios / Disney", 2),
+    ("msw", "https://www.marvel.com/movies/avengers-secret-wars", "Marvel Studios / Disney", 0),
+    ("mdoom", "https://www.marvel.com/movies/avengers-doomsday", "Marvel Studios / Disney", 0),
 ]
 IMG_RX = re.compile(r'https?:(?:\\?/){2}[^"\'\s<>()]+?\.(?:jpe?g|png|webp)(?:\?[^"\'\s<>()]*)?', re.I)
 for d in ("pages", "images", "video", "sheets"): os.makedirs(os.path.join(OUT, d), exist_ok=True)

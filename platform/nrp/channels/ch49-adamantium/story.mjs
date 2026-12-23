@@ -38,7 +38,7 @@ export const VARIANTS = [
     S("friday", "His AI, FRIDAY, names the metal: adamantium.", ["C3"]),
     S("island", "It came from Brave New World, inside the frozen Celestial from Eternals.", ["C4"]),
     S("war", "Countries nearly went to war over it.", ["C5"]),
-    S("comic", "In the comics, adamantium's first job, in 1969, was Ultron's body.", ["C6"]),
+    S("comic", "In the comics, adamantium's first job, in nineteen sixty-nine, was Ultron's body.", ["C6"]),
     S("loop", "Ultron built Vision, and the metal Ultron wore can break him.", ["C7", "C6", "C2"]),
   ],
   [
@@ -47,7 +47,7 @@ export const VARIANTS = [
     S("friday", "His AI names the metal: adamantium.", ["C3"]),
     S("island", "It came from Brave New World, inside a frozen Celestial.", ["C4"]),
     S("war", "Countries nearly went to war over it.", ["C5"]),
-    S("comic", "In the comics, its first job, in 1969, was Ultron's body.", ["C6"]),
+    S("comic", "In the comics, its first job, in nineteen sixty-nine, was Ultron's body.", ["C6"]),
     S("loop", "Ultron built Vision, and Ultron's metal can break him.", ["C7", "C6", "C2"]),
   ],
 ];

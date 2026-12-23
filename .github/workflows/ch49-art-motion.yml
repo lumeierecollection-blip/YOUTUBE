@@ -114,10 +114,9 @@ jobs:
           chrome-version: stable
       - name: Scout copies (official pages, stills, videos)
         run: |
-          S=$(tr -d '[:space:]' < platform/nrp/channels/ch49-marvel/SCOUT)
           git fetch -q --depth 1 origin claude/ch49-art-motion-renders
           mkdir -p /tmp/scout
-          git archive FETCH_HEAD "ch49/scout/$S/images" "ch49/scout/$S/video" | tar -x -C /tmp/scout --strip-components=3
+          for S in $(grep -v '^ *$' platform/nrp/channels/ch49-marvel/SCOUT); do git archive FETCH_HEAD "ch49/scout/$S/images" "ch49/scout/$S/video" | tar -x -C /tmp/scout --strip-components=3; done
           ls -la /tmp/scout /tmp/scout/video | head -60
       - name: Render
         env:
