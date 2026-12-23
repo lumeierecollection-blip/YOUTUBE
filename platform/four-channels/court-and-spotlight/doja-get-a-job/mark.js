@@ -23,7 +23,7 @@ phrase => {
   const marks = [];
   for (const [node, [a, b]] of parts) {
     const r = document.createRange(); r.setStart(node, a); r.setEnd(node, b);
-    const m = document.createElement('mark'); m.style.background = '#f6d65a'; m.style.color = '#111';
+    const m = document.createElement('mark'); m.style.background = '#f6d65a'; m.style.color = '#111'; m.dataset.q = '1';
     r.surroundContents(m); marks.push(m);
   }
   const boxes = marks.map(m => m.getBoundingClientRect());

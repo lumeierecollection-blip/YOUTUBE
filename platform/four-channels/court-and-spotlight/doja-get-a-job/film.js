@@ -864,7 +864,7 @@ const DRAW = {
     rect(0, 0, W, H, '#0b0e17');
     if (d) {
       const im = await image(d.src), w = 1600, h = w * 0.56, x = (W - w) / 2, y = 30;
-      const [x0, y0, x1, y1] = d.mark, z = 1 + 0.16 * smooth(u), cx = x + (x0 + x1) / 2 * w, cy = y + (y0 + y1) / 2 * h;
+      const [x0, y0, x1, y1] = d.mark, z = 1 + 0.12 * smooth(u), cx = x + d.cx * w, cy = y + (y0 + y1) / 2 * h;
       g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
       g.translate(cx, cy); g.scale(z, z); g.translate(-cx, -cy);
       g.drawImage(im, x, y, w, h);

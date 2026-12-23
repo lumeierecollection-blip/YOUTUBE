@@ -62,6 +62,68 @@ def save(key, raw, credit, date, rights):
     print("asset", key, flat.size)
 
 
+# measured again just before the capture: late adverts move the page, and pop-ups can lie over the words
+MEASURE = """() => {
+  const marks = [...document.querySelectorAll('mark[data-q]')];
+  if (!marks.length) return null;
+  marks[0].scrollIntoView({block: 'center'});
+  for (let i = 0; i < 8; i++) {
+    const q = marks[0].getClientRects()[0];
+    if (!q) return null;
+    const e = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2);
+    if (!e || marks[0].contains(e) || e.contains(marks[0])) break;
+    e.style.setProperty('visibility', 'hidden', 'important');
+  }
+  const boxes = marks.map(m => m.getBoundingClientRect());
+  const block = marks[0].closest('h1, h2, p, li, td, blockquote, div').getBoundingClientRect();
+  return {
+    x0: Math.min(...boxes.map(b => b.left)), y0: Math.min(...boxes.map(b => b.top)),
+    x1: Math.max(...boxes.map(b => b.right)), y1: Math.max(...boxes.map(b => b.bottom)),
+    left: block.left, width: block.width, viewHeight: innerHeight,
+  };
+}"""
+
+
+def capture(page, url, phrase, mark, path, attempt):
+    """Screenshots the quoted words on the page; None unless the highlight is really in the picture."""
+    try:
+        page.goto(url, wait_until="domcontentloaded", timeout=60000)
+        page.wait_for_timeout(6000 + 4000 * attempt)
+        try:  # refuse optional cookies where a banner offers it
+            page.get_by_role("button", name="Reject", exact=False).first.click(timeout=1500)
+        except Exception:
+            pass
+        if not page.evaluate(mark, phrase):
+            return None
+        page.add_style_tag(content="header, nav, .navbar, [class*=cookie], [id*=cookie] { visibility: hidden !important; }")
+        page.evaluate("""() => { for (const e of document.querySelectorAll('body *'))
+            if (['fixed', 'sticky'].includes(getComputedStyle(e).position)) e.style.setProperty('visibility', 'hidden', 'important'); }""")
+        page.evaluate(MEASURE)
+        page.wait_for_timeout(2000)
+        r = page.evaluate(MEASURE)
+        if not r:
+            return None
+        # the margin must cover the zoom in film.js, or the ends of the lines leave the frame
+        pad = max(40, 0.09 * r["width"])
+        x = max(0, r["left"] - pad)
+        width = min(1200 - x, r["width"] + 2 * pad)
+        height = width * 0.56
+        y = max(0, min((r["y0"] + r["y1"]) / 2 - height / 2, r["viewHeight"] - height))
+        page.screenshot(path=path, clip={"x": x, "y": y, "width": width, "height": height})
+    except Exception as e:
+        print("page error", url, str(e).splitlines()[0])
+        return None
+    box = [(r["x0"] - x) / width, (r["y0"] - y) / height, (r["x1"] - x) / width, (r["y1"] - y) / height]
+    im = Image.open(path).convert("RGB")
+    crop = im.crop(tuple(int(v * (im.width if i % 2 == 0 else im.height)) for i, v in enumerate(box)))
+    px = list(crop.getdata())
+    yellow = sum(abs(p[0] - 246) < 24 and abs(p[1] - 214) < 24 and abs(p[2] - 90) < 40 for p in px)
+    if not px or yellow / len(px) < 0.25:
+        print("highlight not visible", url, phrase)
+        return None
+    return {"mark": box, "cx": (r["left"] + r["width"] / 2 - x) / width}
+
+
 index, docs = {}, {}
 with sync_playwright() as p:
     browser = p.chromium.launch()
@@ -85,25 +147,14 @@ with sync_playwright() as p:
     mark = open(f"{os.path.dirname(os.path.abspath(__file__))}/mark.js", encoding="utf8").read()
     for n, (shot, s) in enumerate((k, v) for k, v in shots.items() if v["t"] == "doc"):
         url = assets[s["page"]]["url"]
-        r = None
-        try:
-            page.goto(url, wait_until="domcontentloaded", timeout=60000)
-            page.wait_for_timeout(6000)
-            r = page.evaluate(mark, s["phrase"])
-        except Exception as e:
-            print("page error", shot, str(e).splitlines()[0])
-        if not r:
+        for attempt in range(3):
+            got = capture(page, url, s["phrase"], mark, f"{OUT}/docs/{n}.png", attempt)
+            if got:
+                docs[shot] = {"src": f"docs/{n}.png", "url": url, **got}
+                print("document", shot, s["phrase"])
+                break
+        else:
             print("NOT CAPTURED, headline card instead:", shot, s["phrase"], url)
-            continue
-        page.add_style_tag(content="header, nav, .navbar, [class*=cookie], [id*=cookie] { visibility: hidden !important; }")
-        x = max(0, r["left"] - 40)
-        width = min(1200 - x, r["width"] + 80)
-        height = width * 0.56
-        y = max(0, min((r["y0"] + r["y1"]) / 2 - height / 2, r["pageHeight"] - height))
-        page.screenshot(path=f"{OUT}/docs/{n}.png", full_page=True, clip={"x": x, "y": y, "width": width, "height": height})
-        docs[shot] = {"src": f"docs/{n}.png", "url": url,
-                      "mark": [(r["x0"] - x) / width, (r["y0"] - y) / height, (r["x1"] - x) / width, (r["y1"] - y) / height]}
-        print("document", shot, s["phrase"])
     browser.close()
 
 json.dump({"assets": index, "docs": docs, "sources": sources}, open(f"{OUT}/index.json", "w"), indent=1)
