@@ -35,20 +35,20 @@ export const VARIANTS = [
   [
     S("hook", "You'd expect Vision's vibranium body to stop any bullet.", ["C1"]),
     S("shot", "In VisionQuest, Paladin's rounds nearly kill him.", ["C2"]),
-    S("friday", "His AI, FRIDAY, names the metal. Adamantium.", ["C3"]),
-    S("island", "The MCU found it in Brave New World, inside the frozen Celestial from Eternals.", ["C4"]),
+    S("friday", "His AI, FRIDAY, names the metal: adamantium.", ["C3"]),
+    S("island", "It came from Brave New World, inside the frozen Celestial from Eternals.", ["C4"]),
     S("war", "Countries nearly went to war over it.", ["C5"]),
-    S("comic", "In the comics, adamantium's first job, back in 1969, was Ultron's body.", ["C6"]),
-    S("loop", "Ultron built Vision. Now the metal Ultron wore can break him.", ["C7", "C6", "C2"]),
+    S("comic", "In the comics, adamantium's first job, in 1969, was Ultron's body.", ["C6"]),
+    S("loop", "Ultron built Vision, and the metal Ultron wore can break him.", ["C7", "C6", "C2"]),
   ],
   [
     S("hook", "You'd expect Vision's vibranium body to stop any bullet.", ["C1"]),
     S("shot", "In VisionQuest, Paladin's rounds nearly kill him.", ["C2"]),
-    S("friday", "His AI names the metal. Adamantium.", ["C3"]),
+    S("friday", "His AI names the metal: adamantium.", ["C3"]),
     S("island", "It came from Brave New World, inside a frozen Celestial.", ["C4"]),
     S("war", "Countries nearly went to war over it.", ["C5"]),
     S("comic", "In the comics, its first job, in 1969, was Ultron's body.", ["C6"]),
-    S("loop", "Ultron built Vision. Now Ultron's metal can break him.", ["C7", "C6", "C2"]),
+    S("loop", "Ultron built Vision, and Ultron's metal can break him.", ["C7", "C6", "C2"]),
   ],
 ];
 export const META = {
