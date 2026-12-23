@@ -1,0 +1,52 @@
+{
+  "channel_id": "7",
+  "topic_slug": "sherlock-holmes-vs-franklin-canonical-feats-analyzed",
+  "format": "shorts",
+  "hook": "When was the classic novel featuring an 8 foot tall creature first published in London?",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "When was the classic novel featuring an 8 foot tall creature first published in London?",
+      "visual_cue": "Side by side comparison graphic of a tall silhouette and a magnifying glass.",
+      "text_overlay": {
+        "text": "8 Foot Creature vs. Detective"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "In Bath, Mary Shelley conceived an 8 foot tall monster created by Victor Frankenstein. She started writing the manuscript at 18 years old. What physical traits define this titan?",
+      "visual_cue": "Map location of Bath, England followed by an illustration of a quill on parchment.",
+      "text_overlay": {
+        "text": "Mary Shelley: 18 years old"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "But Arthur Conan Doyle’s consulting detective Sherlock Holmes contrasts sharply with this 8 foot titan.",
+      "visual_cue": "Portrait of Arthur Conan Doyle with a silhouette of a detective's pipe.",
+      "text_overlay": {
+        "text": "Sherlock Holmes: Intellect"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "The first edition was published in London on 1 January 1818, when Shelley was 20. This monster stands 8 feet tall.",
+      "visual_cue": "Historical map of London with the date 1818 displayed clearly.",
+      "text_overlay": {
+        "text": "Published: 1 January 1818"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Shelley published her creation in the year 1818.",
+      "visual_cue": "Close up on the year 1818 in a classic serif font.",
+      "text_overlay": {
+        "text": "Year: 1818"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://howstrongis.fandom.com/wiki/Frankenstein%27s_Monster_(Mary_Shelley)",
+    "https://en.wikipedia.org/wiki/Frankenstein"
+  ]
+}
