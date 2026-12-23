@@ -1,0 +1,27 @@
+[nrp] engine SousekiL/vox-style-video 302bc8dae3 MIT
+[nrp] engine Liamrjohnston/remotion-motion-graphics-skill b860c7921f MIT
+[nrp] engine ekcheungAI/foley-skill 63afb7e889 MIT
+[nrp] engine remotion-dev/skills 5aa7ec5dea NO-LICENSE
+[nrp] claim gate
+[nrp] claim gate passed 11
+[nrp] variant 0: narration 27.68 s, 7 sentences (script has 7)
+[nrp] layer wanda 350x730
+[nrp] layer strange 350x730
+[nrp] layer wong 350x730
+[nrp] layer carol 350x730
+[nrp] layer monica 350x730
+[nrp] frame throneS hd/hd-1_l948gwgg.mp4 6 1920x804
+[nrp] layer spideyB 627x794
+[nrp] still dpw scout copy 780x438
+[nrp] rendered /home/runner/work/_temp/out/render/silent.mp4 28.87 s
+[nrp] music bed off for this channel (silent stem)
+[nrp] sfx: 6 cues, 6 from licensed recordings, 0 synthesised, 6/6 onsets within 40 ms
+[nrp] loudness {
+  integrated_lufs: -18.04,
+  true_peak_dbtp: -4.89,
+  lra: 3.2,
+  pass: true
+}
+[nrp] done /home/runner/work/_temp/out/render/betrayed-2-collection-short.mp4 {"samples_4fps":114,"mean_frame_difference":4.862,"near_static_samples":31,"near_static_share":0.272}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{"no_other_voice": true, "sfx_has_no_speech": true, "no_music": true} | outside: [] | sfx words: [] | music max -91.0

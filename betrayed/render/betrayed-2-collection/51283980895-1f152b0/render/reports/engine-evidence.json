@@ -1,0 +1,49 @@
+{
+  "engine": "SousekiL/vox-style-video (Remotion 4.0.537), paper/grain/mark primitives from its src/collage modules",
+  "look": "specimen log: a wall of tall frames with green resin, narration typed onto paper log slips",
+  "scene_pictures": [
+    [
+      "spideyB",
+      "throneS"
+    ],
+    [
+      "spideyB"
+    ],
+    [
+      "wanda",
+      "carol",
+      "monica",
+      "strange",
+      "wong"
+    ],
+    [
+      "dpw",
+      "wong"
+    ],
+    [
+      "spideyB",
+      "wanda",
+      "carol",
+      "monica",
+      "strange",
+      "wong"
+    ],
+    [
+      "spideyB",
+      "dpw",
+      "wanda",
+      "carol",
+      "monica",
+      "strange",
+      "wong"
+    ],
+    [
+      "spideyB"
+    ]
+  ],
+  "one_file_in_two_slots": false,
+  "remotion_command": "remotion render src/nrp/index.ts NrpShort /home/runner/work/_temp/out/render/reports/remotion-raw.mp4 --concurrency=2 --timeout=180000 --pixel-format=yuv420p --log=info",
+  "frames": 866,
+  "fps": 30,
+  "console": []
+}
