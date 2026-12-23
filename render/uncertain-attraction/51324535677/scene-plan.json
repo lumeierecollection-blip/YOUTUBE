@@ -1,6 +1,6 @@
 {
   "channel": "dopamine-loop",
-  "production_run": "hooks-uncertain-attraction-51321472260",
+  "production_run": "hooks-uncertain-attraction-51324535677",
   "format": "short",
   "scenes": [
     {
@@ -16,7 +16,7 @@
         "T3"
       ],
       "start_s": 0,
-      "end_s": 5.4
+      "end_s": 4.633333333333334
     },
     {
       "scene_id": "s2",
@@ -29,8 +29,8 @@
       "claim_ids": [
         "T1"
       ],
-      "start_s": 5.4,
-      "end_s": 10.966666666666667
+      "start_s": 4.633333333333334,
+      "end_s": 9.633333333333333
     },
     {
       "scene_id": "s3",
@@ -44,8 +44,8 @@
         "T2",
         "T3"
       ],
-      "start_s": 10.966666666666667,
-      "end_s": 21.233333333333334
+      "start_s": 9.633333333333333,
+      "end_s": 18.833333333333332
     },
     {
       "scene_id": "s4",
@@ -58,8 +58,8 @@
       "claim_ids": [
         "T4"
       ],
-      "start_s": 21.233333333333334,
-      "end_s": 26.566666666666666
+      "start_s": 18.833333333333332,
+      "end_s": 23.833333333333332
     }
   ]
 }
