@@ -71,7 +71,7 @@ We can't prove why. It was a harder record, and it was hip hop, not pop. But thi
 ## 6. I Don't Need You
 
 In December twenty twenty-three, she sat down with Apple Music to set one thing straight. `[reported S12]`  
-*Real voice: Sound bite from the Apple Music interview: 'You'll never see a direct quote of me saying I hate my fans. Not once.' (7 s)*  
+You'll never see a direct quote of me saying I hate my fans, she told the host. `[quote S12]`  
 And she's right. We looked. The posts say she didn't love them, and didn't know them. None that we read says hate. `[analysis]`  
 She said she liked to play with it, as a meme. And if people don't see the joke, it's not my responsibility to have them understand. `[reported S12]`  
 In September twenty twenty-five came another album, Vie, and a return to pop. It opened with fifty-seven thousand. Lower again. `[fact S06]`  

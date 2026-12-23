@@ -143,7 +143,7 @@ A celebrity film seen from inside the crowd. Real photographs, real videos and r
 |---|---|---|---|---|---|---|
 | 6:58 | In December twenty twenty-three, she sat down with Apple Music to set one thing straight. | card | Chapter card over the giant screen | 6 · I DON'T NEED YOU | her face on the screen is larger than the type | `austin` |
 | 7:00 | … In December | footage | The two of them in the room | Apple Music, December 2023 | full frame | `apple` |
-| 7:06 | … bite | footage | She says it herself, sound up | "You'll never see a direct quote of me saying I hate my fans. Not once." | full frame, original sound | `apple-bite` |
+| 7:06 | … bite | footage | She says it herself, sound up | "You'll never see a direct quote of me saying I hate my fans." | full frame, original sound | `apple-bite` |
 | 7:13 | And she's right. We looked. The posts say she didn't love them, and didn't know them. None that we read says hate. | document | The Billboard report on the interview | Billboard, 14 December 2023 | the page turns under the light | `p-ebro` |
 | 7:15 | … The posts say | diagram | Three phones: two with amber words, the third stays empty | "I don't though" · "I don't even know y'all" · (nothing) | the light stops at the empty one |  |
 | 7:22 | She said she liked to play with it, as a meme. And if people don't see the joke, it's not my responsibility to have them understand. | footage | She smiles before the answer | Apple Music, December 2023 | full frame, second excerpt | `apple` |

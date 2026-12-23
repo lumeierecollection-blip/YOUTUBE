@@ -1,0 +1,179 @@
+name: doja-film
+# The long-form documentary for The Last Clause (Doja Cat). The MODE file in the film's folder picks the job: "stills"
+# draws one frame per shot on contact sheets; "render" draws the stills and the whole film. Narration only: no music or
+# effects yet. Review candidate only. Nothing is uploaded to YouTube.
+on:
+  push:
+    branches: ["claude/four-channel-rebuild"]
+    paths:
+      - "platform/four-channels/court-and-spotlight/doja-get-a-job/film.js"
+      - "platform/four-channels/court-and-spotlight/doja-get-a-job/film.html"
+      - "platform/four-channels/court-and-spotlight/doja-get-a-job/shots.js"
+      - "platform/four-channels/court-and-spotlight/doja-get-a-job/fetch.py"
+      - "platform/four-channels/court-and-spotlight/doja-get-a-job/storyboard.json"
+      - "platform/four-channels/court-and-spotlight/doja-get-a-job/script.json"
+      - "platform/four-channels/court-and-spotlight/doja-get-a-job/MODE"
+      - ".github/workflows/doja-film.yml"
+  workflow_dispatch:
+concurrency:
+  group: doja-film
+  cancel-in-progress: true
+permissions:
+  contents: write
+env:
+  FILM: platform/four-channels/court-and-spotlight/doja-get-a-job
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      mode: ${{ steps.m.outputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            platform/four-channels
+      - id: m
+        run: echo "mode=$(tr -d '[:space:]' < $FILM/MODE)" >> "$GITHUB_OUTPUT"
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-liberation
+          pip3 install --quiet faster-whisper "av==15.1.0" kokoro-onnx soundfile numpy pillow playwright
+          python3 -m playwright install --with-deps chromium > /dev/null
+          mkdir -p /tmp/kk; B=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          curl -fsSL -o /tmp/kk/kokoro-v1.0.onnx $B/kokoro-v1.0.onnx
+          curl -fsSL -o /tmp/kk/voices-v1.0.bin $B/voices-v1.0.bin
+      - name: Narration (every later job uses this one recording and timing)
+        run: python3 platform/four-channels/narrate.py $FILM/script.json $FILM/narration-plan.json /tmp/film/narration
+      - name: Photographs, video thumbnails and article pages
+        run: python3 $FILM/fetch.py $FILM /tmp/film/fetched
+      - uses: actions/upload-artifact@v4
+        with:
+          name: film-inputs
+          path: |
+            /tmp/film/fetched
+            /tmp/film/narration/timing.json
+            /tmp/film/narration/voice.mp3
+          retention-days: 7
+  stills:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            platform/four-channels
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-liberation fonts-dejavu-core
+          pip3 install --quiet pillow playwright && python3 -m playwright install --with-deps chromium > /dev/null
+      - uses: actions/download-artifact@v4
+        with:
+          name: film-inputs
+          path: /tmp/film
+      - name: One frame per shot
+        run: |
+          mkdir -p /tmp/render && cp platform/four-channels/render/render.py $FILM/film.html $FILM/film.js /tmp/render/
+          python3 /tmp/render/render.py $FILM /tmp/film/fetched /tmp/film/narration /tmp/out --stills
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stills
+          path: |
+            /tmp/out/sheets
+            /tmp/out/timeline.json
+          retention-days: 14
+      - name: Commit the sheets to claude/doom-short-v2-renders
+        if: always()
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          [ -d /tmp/out/sheets ] || { echo "no sheets"; exit 0; }
+          OUTB=claude/doom-short-v2-renders
+          DEST="doja/stills/${GITHUB_RUN_ID}-${GITHUB_SHA::7}"
+          P=$RUNNER_TEMP/pub; mkdir -p "$P"; cd "$P"
+          git init -q; git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$OUTB"; git checkout -q -b "$OUTB" FETCH_HEAD
+          mkdir -p "$DEST"; cp -r /tmp/out/sheets /tmp/out/timeline.json "$DEST/"
+          git add -A; git commit -q -m "Doja film stills, run ${GITHUB_RUN_ID}"
+          for i in 1 2 3 4 5 6; do git push -q origin "HEAD:$OUTB" && exit 0; git fetch -q --depth 1 origin "$OUTB" && git rebase -q FETCH_HEAD || true; sleep $((RANDOM % 10 + 5)); done; exit 1
+  frames:
+    needs: [prepare, stills]
+    if: needs.prepare.outputs.mode == 'render'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            platform/four-channels
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-liberation
+          pip3 install --quiet pillow playwright && python3 -m playwright install --with-deps chromium > /dev/null
+      - uses: actions/download-artifact@v4
+        with:
+          name: film-inputs
+          path: /tmp/film
+      - name: Draw this part
+        run: |
+          mkdir -p /tmp/render && cp platform/four-channels/render/render.py $FILM/film.html $FILM/film.js /tmp/render/
+          python3 /tmp/render/render.py $FILM /tmp/film/fetched /tmp/film/narration /tmp/out --shard ${{ matrix.shard }}/16
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seg-${{ matrix.shard }}
+          path: /tmp/out/seg
+          retention-days: 3
+  join:
+    needs: [prepare, frames]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          name: film-inputs
+          path: /tmp/film
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: seg-*
+          merge-multiple: true
+          path: /tmp/seg
+      - name: Join the parts and lay the narration under them
+        run: |
+          set -e
+          mkdir -p /tmp/out && cd /tmp/seg
+          test "$(ls *.mp4 | wc -l)" -eq 147
+          ls *.mp4 | sort | sed "s/.*/file '&'/" > list.txt
+          ffmpeg -v error -f concat -safe 0 -i list.txt -i /tmp/film/narration/voice.mp3 -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags +faststart /tmp/out/film.mp4
+          ffmpeg -v error -i /tmp/out/film.mp4 -vf scale=854:480 -c:v libx264 -crf 29 -preset medium -c:a aac -b:a 96k -movflags +faststart /tmp/out/review-480p.mp4
+          ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,r_frame_rate -of json /tmp/out/film.mp4 | tee /tmp/out/probe.json
+          sha256sum /tmp/out/film.mp4 | tee /tmp/out/film.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview-doja-${{ github.run_id }}
+          path: /tmp/out
+          retention-days: 30
+      - name: Commit the review copy to claude/doom-short-v2-renders
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          OUTB=claude/doom-short-v2-renders
+          DEST="doja/render/${GITHUB_RUN_ID}-${GITHUB_SHA::7}"
+          P=$RUNNER_TEMP/pub; mkdir -p "$P"; cd "$P"
+          git init -q; git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$OUTB"; git checkout -q -b "$OUTB" FETCH_HEAD
+          mkdir -p "$DEST"; cp /tmp/out/review-480p.mp4 /tmp/out/probe.json /tmp/out/film.sha256 "$DEST/"
+          find "$DEST" -type f -size +90M -print -delete
+          git add -A; git commit -q -m "Doja film review copy, run ${GITHUB_RUN_ID}"
+          for i in 1 2 3 4 5 6; do git push -q origin "HEAD:$OUTB" && exit 0; git fetch -q --depth 1 origin "$OUTB" && git rebase -q FETCH_HEAD || true; sleep $((RANDOM % 10 + 5)); done; exit 1
