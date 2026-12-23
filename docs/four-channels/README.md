@@ -31,7 +31,7 @@ The external repositories, their licences, pinned commits and what is used from 
 | Film | Sentences | Shots | Words | Draft narration |
 |---|---|---|---|---|
 | The Night Stalin and Churchill Moved a Country | 72 | 160 | 1,662 | 13:22 |
-| Why Doctor Doom Kept Kang's Broken Helmet | 69 | 139 | 1,380 | 7:58 at the first speed; now set slower |
+| Why Doctor Doom Kept Kang's Broken Helmet | 69 | 139 | 1,380 | 8:29, measured on the render |
 | Doja Cat Told Her Fans to Get a Job. Then She Needed Them. | 67 | 147 | 1,507 | 8:53 |
 | We Tried to Replace $62 a Month of AI With Free Tools | 61 | 135 | 1,410 | 9:29 |
 
