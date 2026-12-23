@@ -1,0 +1,50 @@
+[
+  {
+    "claim_id": "v01",
+    "claim": "A Venus 'day' (one spin) is 243 Earth days, longer than a Venus year of 225 Earth days.",
+    "source_id": "nasa-venus-facts",
+    "source_url": "https://science.nasa.gov/venus/facts",
+    "excerpt": "your \"day\" would be 243 Earth days long — longer even than a Venus year (one trip around the Sun), which takes only 225 Earth days.",
+    "confidence": "high",
+    "editorial_status": "observation",
+    "context": "'Day' is NASA's word for one rotation (sidereal, 5832.6 h on the NSSDC sheet). The solar day (sunrise to sunrise) is 2802 h, about 117 Earth days; the on-screen note says 'one spin'."
+  },
+  {
+    "claim_id": "v02",
+    "claim": "Sidereal rotation 5832.6 hours; orbit 224.701 days.",
+    "source_id": "nssdc-venus",
+    "source_url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+    "excerpt": "Sidereal rotation period (hrs) -5832.6 ... Sidereal orbit period (days) 224.701",
+    "confidence": "high",
+    "editorial_status": "observation"
+  },
+  {
+    "claim_id": "v03",
+    "claim": "Venus spins backward compared to Earth, so the Sun rises in the west.",
+    "source_id": "nasa-venus-facts",
+    "source_url": "https://science.nasa.gov/venus/facts",
+    "excerpt": "the Sun would rise in the west and set in the east, because Venus spins backward compared to Earth.",
+    "confidence": "high",
+    "editorial_status": "observation"
+  },
+  {
+    "claim_id": "v04",
+    "claim": "The surface is hot enough to melt lead, about 467 C.",
+    "source_id": "nasa-venus-facts",
+    "source_url": "https://science.nasa.gov/venus/facts",
+    "excerpt": "with surface temperatures hot enough to melt lead — about 872 degrees Fahrenheit (467 Celsius).",
+    "confidence": "high",
+    "editorial_status": "observation",
+    "context": "NSSDC gives an average of 737 K (464 C); narration says 'over 460 degrees', true of both."
+  },
+  {
+    "claim_id": "v05",
+    "claim": "Surface pressure is like being more than 3,000 feet underwater.",
+    "source_id": "nasa-venus-facts",
+    "source_url": "https://science.nasa.gov/venus/facts",
+    "excerpt": "atmospheric pressure at the surface squeezes with the same force as being more than 3,000 feet underwater",
+    "confidence": "high",
+    "editorial_status": "observation",
+    "context": "3,000 feet is 914 m; narration says 'almost a kilometer'. NSSDC: 92 bars."
+  }
+]

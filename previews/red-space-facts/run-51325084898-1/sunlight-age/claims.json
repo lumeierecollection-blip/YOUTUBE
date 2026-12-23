@@ -1,0 +1,40 @@
+[
+  {
+    "claim_id": "l01",
+    "claim": "The Sun is about 8 light minutes from Earth.",
+    "source_id": "nasa-cosmic-distances",
+    "source_url": "https://science.nasa.gov/universe/cosmic-distances/",
+    "excerpt": "the Sun is about 8 light minutes from Earth.",
+    "confidence": "high",
+    "editorial_status": "observation",
+    "context": "149.6 million km / 299,792 km/s = 499 s = 8 min 19 s."
+  },
+  {
+    "claim_id": "l02",
+    "claim": "Light travels at 299,792 km per second (about 300,000).",
+    "source_id": "nasa-basics-ch6",
+    "source_url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter6-1/",
+    "excerpt": "propagate through empty space at 299,792 km per second",
+    "confidence": "high",
+    "editorial_status": "observation"
+  },
+  {
+    "claim_id": "l03",
+    "claim": "Mean distances from the Sun: Mars 228.0, Jupiter 778.5, Saturn 1432.0, Neptune 4515.0 million km.",
+    "source_id": "nssdc-planets",
+    "source_url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+    "excerpt": "Distance from Sun (10^6 km): Mars 228.0, Jupiter 778.5, Saturn 1432.0, Neptune 4515.0",
+    "confidence": "high",
+    "editorial_status": "observation",
+    "context": "Computed light times at mean distance: Mars 12.7 min, Jupiter 43.3 min, Saturn 79.6 min, Neptune 4.18 h. Real distances vary along each orbit."
+  },
+  {
+    "claim_id": "l04",
+    "claim": "We see the Sun as it was eight minutes in the past.",
+    "source_id": "nasa-hubble-time-travel",
+    "source_url": "https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/time-travel-observing-cosmic-history/",
+    "excerpt": "we see it exactly as it was eight minutes in the past.",
+    "confidence": "high",
+    "editorial_status": "observation"
+  }
+]
