@@ -1,0 +1,31 @@
+{
+  "engine": "SousekiL/vox-style-video (Remotion 4.0.537), paper/grain/mark primitives from its src/collage modules",
+  "look": "v3 directed, full frame: Disney 1080p footage behind every line; a time ruler across the top, Thor's power as a gauge, Doom's mask and Tony Stark's face as two full-width bands, the hesitation as a stretching gap, a red cut for the blast, home as the end of the ruler",
+  "scene_pictures": [
+    [
+      "fightW"
+    ],
+    [
+      "thorEyes"
+    ],
+    [
+      "doomMaskS",
+      "tonyC"
+    ],
+    [
+      "blastS"
+    ],
+    [],
+    [
+      "loveS",
+      "thorTank"
+    ],
+    [
+      "wideS"
+    ]
+  ],
+  "one_file_in_two_slots": true,
+  "remotion_command": "remotion render src/nrp/index.ts NrpShort /home/runner/work/_temp/out/render/reports/remotion-raw.mp4 --concurrency=2 --timeout=180000 --pixel-format=yuv420p --log=info",
+  "frames": 638,
+  "fps": 30
+}
