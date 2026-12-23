@@ -1,0 +1,128 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-51327399394-1",
+  "topic": "Jungholz: the Austrian village that touches Austria at one point",
+  "format": "short",
+  "sentences": [
+    {
+      "text": "This village in Austria only touches the rest of Austria at one single point, the top of this mountain.",
+      "scene": 0,
+      "claim_ids": [
+        "J1"
+      ]
+    },
+    {
+      "text": "So every road out of town runs through Germany first.",
+      "scene": 1,
+      "claim_ids": [
+        "J2"
+      ]
+    },
+    {
+      "text": "Today only about 300 people live here, surrounded by Germany on almost every side.",
+      "scene": 2,
+      "claim_ids": [
+        "J5",
+        "J2"
+      ]
+    },
+    {
+      "text": "Before the euro, the village did most of its business in German marks.",
+      "scene": 3,
+      "claim_ids": [
+        "J6"
+      ]
+    },
+    {
+      "text": "And it still has two zip codes, one German and one Austrian.",
+      "scene": 4,
+      "claim_ids": [
+        "J7"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "tannheimertal-jungholz",
+      "url": "https://www.tannheimertal.com/en/my-valley/villages/jungholz",
+      "published": "2026-12-04"
+    },
+    {
+      "source_id": "hidden-europe-jungholz",
+      "url": "https://hiddeneurope.eu/divided-loyalties-jungholz",
+      "published": "2026-12-04"
+    },
+    {
+      "source_id": "wiki-jungholz",
+      "url": "https://en.wikipedia.org/wiki/Jungholz",
+      "published": "2026-12-04"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "J1",
+      "claim": "Jungholz meets the rest of Austria at a single point, the summit of the Sorgschrofen.",
+      "source_id": "hidden-europe-jungholz",
+      "source_url": "https://hiddeneurope.eu/divided-loyalties-jungholz",
+      "published": "2026-12-23",
+      "excerpt": "no connection with the rest of Austria / connected to the rest of Austria by a single point / at the summit of the mountain Sorgschrofen",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "J2",
+      "claim": "Jungholz is surrounded by the Allgau in Germany, so access is only via Germany.",
+      "source_id": "tannheimertal-jungholz",
+      "source_url": "https://www.tannheimertal.com/en/my-valley/villages/jungholz",
+      "published": "2026-12-23",
+      "excerpt": "surrounded by the Allg / access is only possible via Germany",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "J5",
+      "claim": "About 300 people live in Jungholz (population 311), a piece of Tyrol surrounded by the Allgau.",
+      "source_id": "tannheimertal-jungholz",
+      "source_url": "https://www.tannheimertal.com/en/my-valley/villages/jungholz",
+      "published": "2026-12-23",
+      "excerpt": "Population: 311 / surrounded by the Allg",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "J6",
+      "claim": "Before the euro, Jungholz did most of its business in German marks.",
+      "source_id": "hidden-europe-jungholz",
+      "source_url": "https://hiddeneurope.eu/divided-loyalties-jungholz",
+      "published": "2026-12-23",
+      "excerpt": "did most of its business in German marks / used the Deutsche Mark instead of the Austrian schilling",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "J7",
+      "claim": "Jungholz has both German and Austrian postal codes.",
+      "source_id": "hidden-europe-jungholz",
+      "source_url": "https://hiddeneurope.eu/divided-loyalties-jungholz",
+      "published": "2026-12-23",
+      "excerpt": "both German and Austrian postal codes / Letters to Jungholz can be addressed with either a German or an Austrian postal code",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    }
+  ],
+  "quality_report": {
+    "approved_by": "not reviewed by the engine critic",
+    "written_by": "written directly on the owner's instruction from fetched sources",
+    "independent_provider": false
+  }
+}
