@@ -1,0 +1,30 @@
+name: Dopamine Loop long-form
+
+# Five Dopamine Loop long-form videos (owner's brief, 23 Dec 2026). Built on the existing long-form v2 pipeline (platform/longform/v2).
+#   push dlprep/sources   -> fetches the PubMed abstracts listed in data/longform/dopamine-loop/sources-request.json
+# Results go to the dopamine-loop-longform-out branch (push-out.sh) because the authoring session cannot download artifacts.
+# Holds no YouTube credentials, has no upload step, cannot post. main is never written.
+on:
+  push:
+    branches: ["dlprep/**", "dlrender/**"]
+permissions:
+  contents: write   # only for the dopamine-loop-longform-out results branch
+  actions: read
+concurrency: { group: "dl-longform-${{ github.ref_name }}", cancel-in-progress: true }
+env:
+  OUT: platform/longform/v2/dopamine-loop/push-out.sh
+jobs:
+  sources:
+    if: github.ref_name == 'dlprep/sources'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - name: Fetch PubMed records
+        run: node platform/longform/v2/dopamine-loop/fetch-sources.mjs data/longform/dopamine-loop/sources-request.json /tmp/src
+      - name: Copy to dopamine-loop-longform-out
+        if: always()
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: bash "$OUT" "sources/${{ github.run_id }}" /tmp/src/.
