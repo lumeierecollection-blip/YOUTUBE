@@ -5,12 +5,19 @@
 import React from "react";
 import { AbsoluteFill, Sequence, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { FONT_FACES } from "../../fonts-loader.js";
-import { abs, Captions, clamp, Scene } from "../_shared/parts.jsx";
+import { abs, Captions, clamp } from "../_shared/parts.jsx";
 import { Figure, Heart, POSES, Room } from "./rig.jsx";
 
 const SANS = '"Space Grotesk", sans-serif', MONO = '"JetBrains Mono", monospace', COND = '"Roboto Condensed", sans-serif';
 const TEXT = "#F2F2F4", DIM = "#9A9AA2", COOL = "#9CC0E0", RED = "#FF2B2B", GOLD = "#E8C15A", SILVER = "#C9CDD6", BRONZE = "#C98A55";
 const lerp = (f, a, b, from, to) => interpolate(f, [a, b], [from, to], clamp);
+const Edge = React.createContext({ first: false, last: false });
+/** Scene fade, except the first scene starts fully drawn (frame 0 is the thumbnail) and the last never fades to black (Shorts loop). */
+function Scene({ dur, children }) {
+  const f = useCurrentFrame(), { first, last } = React.useContext(Edge);
+  const o = Math.min(first ? 1 : lerp(f, 0, 5, 0, 1), last ? 1 : lerp(f, dur - 4, dur, 1, 0));
+  return <AbsoluteFill style={{ opacity: o }}>{children}</AbsoluteFill>;
+}
 const Svg = ({ children }) => <svg width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0 }}>{children}</svg>;
 const floor = (y) => <line x1={90} y1={y} x2={990} y2={y} stroke="#A5A5AB" strokeOpacity={0.18} strokeWidth={3} />;
 const Tag = ({ y, color = DIM, size = 26, children, delay = 0 }) => {
@@ -112,7 +119,7 @@ function AloneClock({ dur, p }) {
       <Room tint={0} />
       <Svg>
         {floor(1380)}
-        <Clock x={780} y={470} r={95} f={f} speed={p.speed || 9} />
+        <Clock x={820} y={600} r={95} f={f} speed={p.speed || 9} />
         <rect x={190} y={1235} width={420} height={26} rx={6} fill="#141416" stroke="#A5A5AB" strokeOpacity={0.35} strokeWidth={3} />
         <Figure x={400} y={820} scale={0.9} mood={f > dur * 0.5 ? "tired" : "neutral"} thought={lerp(f, 0, dur * 0.9, 0.15, 1)} tilt={lerp(f, 0, dur, 2, 9)} pose={POSES.sit} seed={p.seed || 23} />
       </Svg>
@@ -158,7 +165,7 @@ function Study({ dur, p }) {
   return (
     <Scene dur={dur}>
       <Room tint={0.04} />
-      <div style={abs(80, 300 + (1 - inn) * 40, 920, 900, { opacity: inn, background: "#F3EEE3", borderRadius: 18, padding: "54px 56px", boxSizing: "border-box", boxShadow: "0 30px 80px rgba(0,0,0,0.6)", transform: `rotate(${-1.2 + inn * 0.6}deg)` })}>
+      <div style={abs(80, 300 + (1 - inn) * 40, 920, undefined, { opacity: inn, background: "#F3EEE3", borderRadius: 18, padding: "54px 56px", boxSizing: "border-box", boxShadow: "0 30px 80px rgba(0,0,0,0.6)", transform: `rotate(${-1.2 + inn * 0.6}deg)` })}>
         <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 24, letterSpacing: "0.06em", color: "rgba(20,22,26,0.6)", textTransform: "uppercase" }}>{p.journal}</div>
         <div style={{ fontFamily: '"Noto Serif", serif', fontWeight: 700, fontSize: 40, lineHeight: 1.2, color: "#14161A", marginTop: 18 }}>{p.title}</div>
         <div style={{ height: 3, background: "rgba(20,22,26,0.15)", margin: "30px 0" }} />
@@ -167,7 +174,7 @@ function Study({ dur, p }) {
         </div>
         <div style={{ fontFamily: MONO, fontSize: 21, letterSpacing: "0.04em", color: "rgba(20,22,26,0.55)", marginTop: 30 }}>{p.cite}</div>
       </div>
-      <Svg><Figure x={900} y={1330} scale={0.42} mood={p.mood || "neutral"} tilt={-6} bust pose={POSES.stand} seed={31} /></Svg>
+      <Svg>{floor(1530)}<Figure x={860} y={1265} scale={0.36} flip={-1} mood={p.mood || "neutral"} tilt={-8} thought={lerp(f, 10, dur, 0.1, 0.6)} pose={{ ...POSES.stand, aL: [-30, -60] }} seed={31} /></Svg>
     </Scene>
   );
 }
@@ -176,7 +183,7 @@ function Study({ dur, p }) {
 function Podium({ dur, p }) {
   const f = useCurrentFrame();
   const joy = lerp(f, dur * 0.2, dur * 0.5, 0, 1), think = lerp(f, dur * 0.35, dur * 0.6, 0, 1);
-  const step = (x, h, label, color) => <g><rect x={x - 130} y={1380 - h} width={260} height={h} fill="#141416" stroke="#A5A5AB" strokeOpacity={0.4} strokeWidth={3} /><text x={x} y={1380 - h + 70} textAnchor="middle" fontFamily={COND} fontWeight={700} fontSize={64} fill={color}>{label}</text></g>;
+  const step = (x, h, label, color) => <g><rect x={x - 130} y={1380 - h} width={260} height={h} fill="#141416" stroke="#A5A5AB" strokeOpacity={0.4} strokeWidth={3} /><text x={x} y={1380 - h + 130} textAnchor="middle" fontFamily={COND} fontWeight={700} fontSize={64} fill={color}>{label}</text></g>;
   const focus = p.focus || "both"; // silver | bronze | both
   return (
     <Scene dur={dur}>
@@ -231,7 +238,6 @@ function Ranking({ dur, p }) {
         );
       })}
       {p.foot && <Tag y={1140} delay={dur * 0.6} size={22}>{p.foot}</Tag>}
-      <Svg><Figure x={540} y={1300} scale={0.36} bust mood={p.mood || "wide"} pose={POSES.stand} thought={0.5} seed={17} /></Svg>
     </Scene>
   );
 }
@@ -270,7 +276,6 @@ function Signal({ dur, p }) {
         })}
       </Svg>
       <Tag y={1240} size={22} delay={30}>{p.foot || "SCHEMATIC · NOT DATA"}</Tag>
-      <Svg><Figure x={540} y={1420} scale={0.32} bust mood={f > dur * 0.6 ? "tired" : "happy"} pose={POSES.stand} seed={5} /></Svg>
     </Scene>
   );
 }
@@ -346,9 +351,10 @@ function Punch({ dur, p }) {
       <Room tint={0} />
       <Svg>
         {floor(1420)}
-        <Bag x={760} y={1060} swing={hit ? -10 * (1 - ph / 0.3) : -10 + 10 * ((ph - 0.3) / 0.7)} />
-        <Figure x={430} y={720} scale={0.85} mood="wide" thought={heat} rim={`rgb(${165 + 90 * heat},${165 - 100 * heat},${171 - 110 * heat})`} tilt={-4} pose={{ ...POSES.stand, aR: hit ? [80, 90] : [40, 110], aL: [20, 60], lL: [12, 0], lR: [-8, 0] }} seed={41} heart="broken" heartPulse={heat} />
-        <circle cx={430} cy={640} r={150 + 20 * heat} fill={RED} opacity={0.12 * heat} style={{ filter: "blur(20px)" }} />
+        <Bag x={790} y={1060} swing={hit ? -16 * Math.sin((ph / 0.3) * Math.PI) : 0} />
+        <Figure x={470} y={720} scale={0.85} mood="wide" thought={heat} lean={hit ? 4 : 0} rim={`rgb(${165 + 90 * heat},${165 - 100 * heat},${171 - 110 * heat})`} tilt={-4} pose={{ ...POSES.stand, aR: hit ? [92, 90] : [30, 120], aL: [25, 70], lL: [14, 0], lR: [-10, 0] }} seed={41} heart="broken" heartPulse={heat} />
+        {hit && <circle cx={700} cy={850} r={30 + 40 * (1 - ph / 0.3)} fill="none" stroke="#FF8A7A" strokeWidth={4} opacity={1 - ph / 0.3} />}
+        <circle cx={470} cy={640} r={150 + 20 * heat} fill={RED} opacity={0.12 * heat} style={{ filter: "blur(20px)" }} />
       </Svg>
       {p.tag && <Tag y={1470} color={heat > 0.6 ? "#FF8A7A" : DIM}>{p.tag}</Tag>}
     </Scene>
@@ -379,7 +385,7 @@ function DopamineHookShort({ durationInFrames, scenes, captions }) {
   return (
     <AbsoluteFill style={{ background: "#0A0A0B" }}>
       <style>{FONT_FACES}</style>
-      {scenes.map((s) => { const K = KINDS[s.kind]; if (!K) throw new Error(`unknown scene kind ${s.kind}`); return <Sequence key={s.id} from={s.from} durationInFrames={s.to - s.from}><K dur={s.to - s.from} p={s.p || {}} /></Sequence>; })}
+      {scenes.map((s, i) => { const K = KINDS[s.kind]; if (!K) throw new Error(`unknown scene kind ${s.kind}`); return <Sequence key={s.id} from={s.from} durationInFrames={s.to - s.from}><Edge.Provider value={{ first: i === 0, last: i === scenes.length - 1 }}><K dur={s.to - s.from} p={s.p || {}} /></Edge.Provider></Sequence>; })}
       <div style={abs(0, 110, 1080, 40, { textAlign: "center", fontFamily: MONO, fontWeight: 700, fontSize: 26, letterSpacing: "0.3em", color: "#7C7C84" })}>DOPAMINE  LOOP</div>
       <Captions captions={captions} font={SANS} color={TEXT} accent={DIM} top={1610} />
       <div style={abs(0, 1912, 1080 * (f / durationInFrames), 8, { background: RED })} />
