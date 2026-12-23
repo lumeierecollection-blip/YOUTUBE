@@ -2,10 +2,11 @@
   "channel": "hidden-past",
   "production_run": "run-51318351406-1",
   "agent": "agent-hidden-past",
-  "stage": "started",
-  "status": "running",
-  "timestamp": "2026-12-23T11:24:54.450Z",
+  "stage": "failed",
+  "status": "failed",
+  "timestamp": "2026-12-23T11:25:42.013Z",
   "branch": "preview/hidden-past-campione-us",
   "commit": "8949f36736520a8a589287411e17a80378976148",
-  "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51318351406#artifacts"
+  "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51318351406#artifacts",
+  "error": "https://hls-dhs-dss.ch/it/articles/007038/ -> 403"
 }
