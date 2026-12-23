@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-23T11:36:40.573Z",
+  "rebuilt_at": "2026-12-23T11:37:35.553Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -118,21 +118,21 @@
     {
       "key": "hidden-past",
       "agent": "agent-hidden-past",
-      "stage": "failed",
-      "status": "failed",
-      "at": "2026-12-23T11:31:28.741Z",
-      "branch": "preview/hidden-past-northwest-angle-us",
-      "commit": "a2fc5060",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51320330909#artifacts)",
+      "stage": "started",
+      "status": "running",
+      "at": "2026-12-23T11:37:09.058Z",
+      "branch": "preview/hidden-past-campione-us",
+      "commit": "e46c1ef6",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51322346771#artifacts)",
       "sheet": "",
       "scenes": "",
       "voice": "",
       "script": "",
       "plan": "",
       "qa": "",
-      "blocker": "claim text not found in the fetched pages: N1: \"the only place in the contiguous United States north of the 49th parallel\"",
+      "blocker": "",
       "lastOk": "2026-12-23T11:29:58.144Z",
-      "run": "run-51320330909-1"
+      "run": "run-51322346771-1"
     },
     {
       "key": "red-space-facts",
