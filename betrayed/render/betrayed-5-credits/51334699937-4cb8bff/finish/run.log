@@ -1,0 +1,36 @@
+[0;93m2026-12-23 12:49:20.452843649 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+{
+ "music_candidates": [
+  {
+   "slot": "MUSIC_SUSPENSE_STEM",
+   "title": "Suspense and Tension-stem-10-30sec",
+   "creator": "3minutetunes",
+   "library_licence": "by 3.0",
+   "openverse_licence": "by 3.0",
+   "page": "https://www.jamendo.com/track/1172858",
+   "licence_checked_at_openverse": true
+  }
+ ],
+ "picture_identical_to_render": true,
+ "loudness": {
+  "integrated_lufs": -16.27,
+  "true_peak_dbtp": -2.98
+ },
+ "voice_mean_db_in_sentence_4": -20.8,
+ "music_mean_db_in_sentence_4": -45.6,
+ "music_below_voice_db": 24.8,
+ "final_transcript": "Here's what you missed after Avengers, Doomsday. It opens with Back in Black by ACDC, then comes All Caps by Mad Villain that's MF Doom and Madlib, and MF Doom built his whole persona on Dr. Doom. Mid credits, the film salutes Patrick Stewart, our professor, our captain. Last, a red hulk rides a red dinosaur across a field. Den of Geek reads that as Doom's battle world from Secret Wars.",
+ "words_not_in_script": [
+  "mad",
+  "villain",
+  "battle",
+  "world"
+ ],
+ "music": {
+  "title": "Suspense and Tension-stem-10-30sec",
+  "creator": "3minutetunes",
+  "licence": "CC BY 3.0",
+  "source_page": "https://www.jamendo.com/track/1172858",
+  "openverse_id": "cd3d51e0-7e5a-4f72-ad17-aa1b3f52dd29"
+ }
+}
