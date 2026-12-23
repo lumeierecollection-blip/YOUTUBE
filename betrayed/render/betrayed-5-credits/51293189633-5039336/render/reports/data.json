@@ -1,0 +1,520 @@
+{
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "Here's what you missed after Avengers: Doomsday.",
+      "start": 0,
+      "end": 3.2,
+      "b": {
+        "pl": 0.7,
+        "en": 2.34
+      },
+      "credit": "MARVEL STUDIOS · FINAL TRAILER VIA DISNEY",
+      "pics": [
+        "titleS"
+      ],
+      "said": [
+        "pl",
+        "en"
+      ]
+    },
+    {
+      "id": "acdc",
+      "text": "It opens with Back in Black by ACDC.",
+      "start": 3.2,
+      "end": 6.14,
+      "b": {
+        "ba": 0.68,
+        "ac": 1.76
+      },
+      "credit": "MARVEL STUDIOS · FINAL TRAILER VIA DISNEY",
+      "pics": [
+        "hallC"
+      ],
+      "said": [
+        "ba",
+        "ac"
+      ]
+    },
+    {
+      "id": "caps",
+      "text": "Then comes All Caps by Madvillain, that's MF DOOM and Madlib.",
+      "start": 6.14,
+      "end": 10.28,
+      "b": {
+        "al": 0.36,
+        "ma": 1.38,
+        "mf": 2.44
+      },
+      "credit": "MARVEL STUDIOS · SPECIAL LOOK VIA DISNEY",
+      "pics": [
+        "fightC"
+      ],
+      "said": [
+        "al",
+        "ma",
+        "mf"
+      ]
+    },
+    {
+      "id": "persona",
+      "text": "And MF DOOM built his whole persona on Doctor Doom.",
+      "start": 10.28,
+      "end": 13.12,
+      "b": {
+        "pe": 1.46,
+        "do": 2.3
+      },
+      "credit": "MARVEL STUDIOS · SPECIAL LOOK VIA DISNEY",
+      "pics": [
+        "maskC"
+      ],
+      "said": [
+        "pe",
+        "do"
+      ]
+    },
+    {
+      "id": "salute",
+      "text": "Mid-credits, the film salutes Patrick Stewart: our Professor, our Captain.",
+      "start": 13.12,
+      "end": 18.46,
+      "b": {
+        "sa": 1.78,
+        "pa": 2.32,
+        "pr": 3.64,
+        "ca": 4.34
+      },
+      "credit": "MARVEL STUDIOS · OFFICIAL TRAILER VIA DISNEY",
+      "pics": [
+        "stewartS"
+      ],
+      "said": [
+        "sa",
+        "pa",
+        "pr",
+        "ca"
+      ]
+    },
+    {
+      "id": "hulk",
+      "text": "Last, a red Hulk rides a red dinosaur across a field.",
+      "start": 18.46,
+      "end": 21.84,
+      "b": {
+        "hu": 0.72,
+        "di": 1.9,
+        "fi": 3.08
+      },
+      "credit": "",
+      "pics": [],
+      "said": [
+        "hu",
+        "di",
+        "fi"
+      ]
+    },
+    {
+      "id": "battle",
+      "text": "Den of Geek reads that as Doom's Battleworld, from Secret Wars.",
+      "start": 21.84,
+      "end": 27.77,
+      "b": {
+        "de": 0.02,
+        "ba": 2.42,
+        "se": 3.34
+      },
+      "credit": "MARVEL STUDIOS · FINAL TRAILER VIA DISNEY",
+      "pics": [
+        "armsC"
+      ],
+      "said": [
+        "de",
+        "ba",
+        "se"
+      ]
+    }
+  ],
+  "photos": {
+    "titleS": {
+      "aspect": 2.3881,
+      "kind": "photo"
+    },
+    "hallC": {
+      "aspect": 0.563,
+      "kind": "clip"
+    },
+    "fightC": {
+      "aspect": 0.563,
+      "kind": "clip"
+    },
+    "maskC": {
+      "aspect": 0.563,
+      "kind": "clip"
+    },
+    "stewartS": {
+      "aspect": 2.3881,
+      "kind": "photo"
+    },
+    "armsC": {
+      "aspect": 0.563,
+      "kind": "clip"
+    },
+    "keyart": {
+      "aspect": 2.3273,
+      "kind": "photo"
+    },
+    "stewartB": {
+      "aspect": 0.6744,
+      "kind": "layer"
+    },
+    "doomCastle": {
+      "aspect": 1.7778,
+      "kind": "photo"
+    }
+  },
+  "words": [
+    {
+      "text": "Here's",
+      "start": 0,
+      "end": 0.42
+    },
+    {
+      "text": "what",
+      "start": 0.42,
+      "end": 0.56
+    },
+    {
+      "text": "you",
+      "start": 0.56,
+      "end": 0.7
+    },
+    {
+      "text": "missed",
+      "start": 0.7,
+      "end": 0.9
+    },
+    {
+      "text": "after",
+      "start": 0.9,
+      "end": 1.42
+    },
+    {
+      "text": "Avengers:",
+      "start": 1.42,
+      "end": 1.66
+    },
+    {
+      "text": "Doomsday.",
+      "start": 2.34,
+      "end": 2.4
+    },
+    {
+      "text": "It",
+      "start": 3.22,
+      "end": 3.28
+    },
+    {
+      "text": "opens",
+      "start": 3.28,
+      "end": 3.6
+    },
+    {
+      "text": "with",
+      "start": 3.6,
+      "end": 3.88
+    },
+    {
+      "text": "Back",
+      "start": 3.88,
+      "end": 4.16
+    },
+    {
+      "text": "in",
+      "start": 4.16,
+      "end": 4.38
+    },
+    {
+      "text": "Black",
+      "start": 4.38,
+      "end": 4.62
+    },
+    {
+      "text": "by",
+      "start": 4.62,
+      "end": 4.96
+    },
+    {
+      "text": "ACDC.",
+      "start": 4.96,
+      "end": 6.16
+    },
+    {
+      "text": "Then",
+      "start": 6.16,
+      "end": 6.28
+    },
+    {
+      "text": "comes",
+      "start": 6.28,
+      "end": 6.5
+    },
+    {
+      "text": "All",
+      "start": 6.5,
+      "end": 6.9
+    },
+    {
+      "text": "Caps",
+      "start": 6.9,
+      "end": 7.16
+    },
+    {
+      "text": "by",
+      "start": 7.16,
+      "end": 7.52
+    },
+    {
+      "text": "Madvillain,",
+      "start": 7.52,
+      "end": 8.22
+    },
+    {
+      "text": "that's",
+      "start": 8.22,
+      "end": 8.58
+    },
+    {
+      "text": "MF",
+      "start": 8.58,
+      "end": 8.84
+    },
+    {
+      "text": "DOOM",
+      "start": 8.84,
+      "end": 9.16
+    },
+    {
+      "text": "and",
+      "start": 9.16,
+      "end": 9.46
+    },
+    {
+      "text": "Madlib.",
+      "start": 9.46,
+      "end": 9.9
+    },
+    {
+      "text": "And",
+      "start": 10.3,
+      "end": 10.4
+    },
+    {
+      "text": "MF",
+      "start": 10.4,
+      "end": 10.64
+    },
+    {
+      "text": "DOOM",
+      "start": 10.64,
+      "end": 11
+    },
+    {
+      "text": "built",
+      "start": 11,
+      "end": 11.32
+    },
+    {
+      "text": "his",
+      "start": 11.32,
+      "end": 11.52
+    },
+    {
+      "text": "whole",
+      "start": 11.52,
+      "end": 11.74
+    },
+    {
+      "text": "persona",
+      "start": 11.74,
+      "end": 12.18
+    },
+    {
+      "text": "on",
+      "start": 12.18,
+      "end": 12.58
+    },
+    {
+      "text": "Doctor",
+      "start": 12.58,
+      "end": 12.78
+    },
+    {
+      "text": "Doom.",
+      "start": 12.78,
+      "end": 13.14
+    },
+    {
+      "text": "Mid-credits,",
+      "start": 13.14,
+      "end": 14.62
+    },
+    {
+      "text": "the",
+      "start": 14.62,
+      "end": 14.66
+    },
+    {
+      "text": "film",
+      "start": 14.66,
+      "end": 14.9
+    },
+    {
+      "text": "salutes",
+      "start": 14.9,
+      "end": 15.44
+    },
+    {
+      "text": "Patrick",
+      "start": 15.44,
+      "end": 15.8
+    },
+    {
+      "text": "Stewart:",
+      "start": 15.8,
+      "end": 16.18
+    },
+    {
+      "text": "our",
+      "start": 16.7,
+      "end": 16.76
+    },
+    {
+      "text": "Professor,",
+      "start": 16.76,
+      "end": 17.04
+    },
+    {
+      "text": "our",
+      "start": 17.36,
+      "end": 17.46
+    },
+    {
+      "text": "Captain.",
+      "start": 17.46,
+      "end": 17.72
+    },
+    {
+      "text": "Last,",
+      "start": 18.48,
+      "end": 18.68
+    },
+    {
+      "text": "a",
+      "start": 18.84,
+      "end": 18.96
+    },
+    {
+      "text": "red",
+      "start": 18.96,
+      "end": 19.18
+    },
+    {
+      "text": "Hulk",
+      "start": 19.18,
+      "end": 19.58
+    },
+    {
+      "text": "rides",
+      "start": 19.58,
+      "end": 19.8
+    },
+    {
+      "text": "a",
+      "start": 19.8,
+      "end": 20.06
+    },
+    {
+      "text": "red",
+      "start": 20.06,
+      "end": 20.36
+    },
+    {
+      "text": "dinosaur",
+      "start": 20.36,
+      "end": 20.78
+    },
+    {
+      "text": "across",
+      "start": 20.78,
+      "end": 21.32
+    },
+    {
+      "text": "a",
+      "start": 21.32,
+      "end": 21.58
+    },
+    {
+      "text": "field.",
+      "start": 21.58,
+      "end": 21.86
+    },
+    {
+      "text": "Den",
+      "start": 21.86,
+      "end": 22.52
+    },
+    {
+      "text": "of",
+      "start": 22.52,
+      "end": 22.66
+    },
+    {
+      "text": "Geek",
+      "start": 22.66,
+      "end": 22.82
+    },
+    {
+      "text": "reads",
+      "start": 22.82,
+      "end": 23.2
+    },
+    {
+      "text": "that",
+      "start": 23.2,
+      "end": 23.5
+    },
+    {
+      "text": "as",
+      "start": 23.5,
+      "end": 23.7
+    },
+    {
+      "text": "Doom's",
+      "start": 23.7,
+      "end": 24.26
+    },
+    {
+      "text": "Battleworld,",
+      "start": 24.26,
+      "end": 24.86
+    },
+    {
+      "text": "from",
+      "start": 24.86,
+      "end": 25.18
+    },
+    {
+      "text": "Secret",
+      "start": 25.18,
+      "end": 25.46
+    },
+    {
+      "text": "Wars.",
+      "start": 25.46,
+      "end": 25.9
+    }
+  ],
+  "fps": 30,
+  "duration": 27.77
+}
