@@ -1,0 +1,1016 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "objective": "The Angle filled red north of the 49th parallel",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          -94.95,
+          49.2
+        ],
+        "z": 9.6
+      },
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "angle",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.5,
+          "keep": true,
+          "t": 0.2
+        },
+        {
+          "k": "line",
+          "coords": [
+            [
+              -97.4,
+              49
+            ],
+            [
+              -93.4,
+              49
+            ]
+          ],
+          "color": "#FFFFFF",
+          "width": 4,
+          "dash": [
+            3,
+            2
+          ],
+          "d": 1.4,
+          "t": 0.5,
+          "casing": false
+        },
+        {
+          "k": "label",
+          "at": [
+            -94.95,
+            49.2
+          ],
+          "text": "Northwest Angle",
+          "kind": "zone",
+          "t": 0.6,
+          "dy": 0,
+          "dx": 0,
+          "keep": false
+        },
+        {
+          "k": "label",
+          "at": [
+            -95.2,
+            49
+          ],
+          "text": "49th parallel",
+          "kind": "place",
+          "t": 1.4,
+          "dy": 34,
+          "dx": 0,
+          "keep": false,
+          "w": "north"
+        },
+        {
+          "k": "label",
+          "at": [
+            -95.1,
+            48.88
+          ],
+          "text": "Minnesota",
+          "kind": "country",
+          "t": 1.2,
+          "dy": 0,
+          "dx": 0,
+          "keep": false,
+          "w": "Minnesota"
+        },
+        {
+          "k": "line",
+          "coords": [
+            [
+              -95.32,
+              48.91
+            ],
+            [
+              -95.33,
+              49.12
+            ],
+            [
+              -95.153,
+              49.3
+            ],
+            [
+              -95.06,
+              49.345
+            ]
+          ],
+          "color": "#FFD23F",
+          "width": 7,
+          "dash": [
+            2,
+            1.4
+          ],
+          "d": 1.6,
+          "t": 0.5,
+          "arrow": true,
+          "casing": false,
+          "w": "road"
+        },
+        {
+          "k": "label",
+          "at": [
+            -95.6,
+            49.25
+          ],
+          "text": "Canada",
+          "kind": "country",
+          "t": 1,
+          "dy": 0,
+          "dx": 0,
+          "keep": false,
+          "w": "Canada"
+        }
+      ],
+      "from": 0,
+      "to": 201,
+      "start_s": 0,
+      "end_s": 6.7
+    },
+    {
+      "id": "s2",
+      "kind": "treaty",
+      "objective": "The whole lake outlined; a line from its northwest corner runs due west",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          -94.9,
+          49.25
+        ],
+        "z": 8.3
+      },
+      "overlays": [
+        {
+          "k": "line",
+          "geo": "lakeRing",
+          "color": "#58A6FF",
+          "width": 4,
+          "d": 1.2,
+          "t": 0.2,
+          "casing": false,
+          "w": "lake"
+        },
+        {
+          "k": "label",
+          "at": [
+            -94.55,
+            49.25
+          ],
+          "text": "Lake of the Woods",
+          "kind": "water",
+          "t": 0.4,
+          "dy": 0,
+          "dx": 0,
+          "keep": false,
+          "w": "lake"
+        },
+        {
+          "k": "point",
+          "at": [
+            -95.1533889,
+            49.3844722
+          ],
+          "color": "#FFD23F",
+          "r": 12,
+          "pulse": true,
+          "t": 1,
+          "w": "corner"
+        },
+        {
+          "k": "line",
+          "coords": [
+            [
+              -95.1533889,
+              49.3844722
+            ],
+            [
+              -96.75338889999999,
+              49.3844722
+            ]
+          ],
+          "color": "#FFD23F",
+          "width": 7,
+          "dash": [
+            2,
+            1.4
+          ],
+          "d": 1.6,
+          "t": 1.6,
+          "arrow": true,
+          "casing": false,
+          "w": "west"
+        },
+        {
+          "k": "label",
+          "at": [
+            -95.7033889,
+            49.3844722
+          ],
+          "text": "1783: due west",
+          "kind": "place",
+          "t": 2.2,
+          "dy": -34,
+          "dx": 0,
+          "keep": false,
+          "w": "west"
+        }
+      ],
+      "from": 201,
+      "to": 376,
+      "start_s": 6.7,
+      "end_s": 12.533333333333333
+    },
+    {
+      "id": "s3",
+      "kind": "south",
+      "objective": "Pull south to Lake Itasca, the Mississippi's headwaters, well south of the lake",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          -95,
+          48.3
+        ],
+        "z": 7
+      },
+      "overlays": [
+        {
+          "k": "point",
+          "at": [
+            -95.20722222,
+            47.21805556
+          ],
+          "color": "#FFD23F",
+          "r": 12,
+          "pulse": true,
+          "t": 0.4,
+          "w": "Mississippi"
+        },
+        {
+          "k": "label",
+          "at": [
+            -95.20722222,
+            47.21805556
+          ],
+          "text": "Mississippi headwaters",
+          "kind": "place",
+          "t": 0.6,
+          "dy": 44,
+          "dx": 0,
+          "keep": false,
+          "w": "starts"
+        },
+        {
+          "k": "line",
+          "coords": [
+            [
+              -95.1533889,
+              49.3844722
+            ],
+            [
+              -96.75338889999999,
+              49.3844722
+            ]
+          ],
+          "color": "#FFD23F",
+          "width": 6,
+          "dash": [
+            2,
+            1.4
+          ],
+          "d": 0.8,
+          "t": 0.2,
+          "casing": false
+        },
+        {
+          "k": "label",
+          "at": [
+            -94.5,
+            49.1
+          ],
+          "text": "Lake of the Woods",
+          "kind": "water",
+          "t": 0.8,
+          "dy": 0,
+          "dx": 0,
+          "keep": false
+        }
+      ],
+      "from": 376,
+      "to": 436,
+      "start_s": 12.533333333333333,
+      "end_s": 14.533333333333333
+    },
+    {
+      "id": "s4",
+      "kind": "fix",
+      "objective": "The 1818 line drawn straight down from the corner to the 49th parallel, then west",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          -95.3,
+          49.15
+        ],
+        "z": 8.8
+      },
+      "overlays": [
+        {
+          "k": "line",
+          "coords": [
+            [
+              -95.1533889,
+              49.3844722
+            ],
+            [
+              -95.1533889,
+              49
+            ],
+            [
+              -97.4,
+              49
+            ]
+          ],
+          "color": "#E5484D",
+          "width": 8,
+          "d": 2,
+          "t": 0.3,
+          "keep": true,
+          "w": "straight"
+        },
+        {
+          "k": "label",
+          "at": [
+            -95.9,
+            49
+          ],
+          "text": "49th parallel",
+          "kind": "place",
+          "t": 1.4,
+          "dy": 34,
+          "dx": 0,
+          "keep": false,
+          "w": "49th"
+        },
+        {
+          "k": "label",
+          "at": [
+            -95.3,
+            49.5
+          ],
+          "text": "Canada",
+          "kind": "country",
+          "t": 0.6,
+          "dy": 0,
+          "dx": 0,
+          "keep": false
+        },
+        {
+          "k": "label",
+          "at": [
+            -95.6,
+            48.8
+          ],
+          "text": "Minnesota",
+          "kind": "country",
+          "t": 0.9,
+          "dy": 0,
+          "dx": 0,
+          "keep": false
+        }
+      ],
+      "from": 436,
+      "to": 580,
+      "start_s": 14.533333333333333,
+      "end_s": 19.333333333333332
+    },
+    {
+      "id": "s5",
+      "kind": "cut",
+      "objective": "The piece east of the line fills red: cut off",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          -94.95,
+          49.2
+        ],
+        "z": 9.5
+      },
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "angle",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.55,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            -94.93,
+            49.2
+          ],
+          "text": "Cut off",
+          "kind": "zone",
+          "t": 0.6,
+          "dy": 0,
+          "dx": 0,
+          "keep": false
+        },
+        {
+          "k": "label",
+          "at": [
+            -94.5,
+            49.55
+          ],
+          "text": "Canada",
+          "kind": "country",
+          "t": 0.4,
+          "dy": 0,
+          "dx": 0,
+          "keep": false
+        },
+        {
+          "k": "label",
+          "at": [
+            -95.3,
+            48.85
+          ],
+          "text": "Minnesota",
+          "kind": "country",
+          "t": 0.5,
+          "dy": 0,
+          "dx": 0,
+          "keep": false
+        }
+      ],
+      "from": 580,
+      "to": 658,
+      "start_s": 19.333333333333332,
+      "end_s": 21.933333333333334
+    },
+    {
+      "id": "s6",
+      "kind": "end",
+      "objective": "Pull back: the Angle against Canada, the road in from the north",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          -95,
+          49.3
+        ],
+        "z": 8.7
+      },
+      "overlays": [
+        {
+          "k": "label",
+          "at": [
+            -94.95,
+            49.2
+          ],
+          "text": "Northwest Angle",
+          "kind": "zone",
+          "t": 0.3,
+          "dy": 0,
+          "dx": 0,
+          "keep": false
+        },
+        {
+          "k": "label",
+          "at": [
+            -95.5,
+            49.6
+          ],
+          "text": "Canada",
+          "kind": "country",
+          "t": 0.4,
+          "dy": 0,
+          "dx": 0,
+          "keep": false
+        },
+        {
+          "k": "label",
+          "at": [
+            -95.4,
+            48.85
+          ],
+          "text": "Minnesota",
+          "kind": "country",
+          "t": 0.5,
+          "dy": 0,
+          "dx": 0,
+          "keep": false
+        },
+        {
+          "k": "line",
+          "coords": [
+            [
+              -95.32,
+              48.91
+            ],
+            [
+              -95.33,
+              49.12
+            ],
+            [
+              -95.153,
+              49.3
+            ],
+            [
+              -95.06,
+              49.345
+            ]
+          ],
+          "color": "#FFD23F",
+          "width": 7,
+          "dash": [
+            2,
+            1.4
+          ],
+          "d": 1.4,
+          "t": 0.6,
+          "arrow": true,
+          "casing": false,
+          "w": "through"
+        },
+        {
+          "k": "label",
+          "at": [
+            -95.5,
+            49.2
+          ],
+          "text": "Through Canada and back",
+          "kind": "place",
+          "t": 1.2,
+          "dy": -60,
+          "dx": 0,
+          "keep": false,
+          "w": "through"
+        }
+      ],
+      "from": 658,
+      "to": 752,
+      "start_s": 21.933333333333334,
+      "end_s": 25.066666666666666
+    }
+  ],
+  "captions": [
+    {
+      "text": "This piece of Minnesota is",
+      "from": 0,
+      "to": 44,
+      "words": [
+        {
+          "text": "This",
+          "from": 0
+        },
+        {
+          "text": "piece",
+          "from": 12
+        },
+        {
+          "text": "of",
+          "from": 19
+        },
+        {
+          "text": "Minnesota",
+          "from": 25
+        },
+        {
+          "text": "is",
+          "from": 33
+        }
+      ]
+    },
+    {
+      "text": "farther north than anywhere else",
+      "from": 44,
+      "to": 94,
+      "words": [
+        {
+          "text": "farther",
+          "from": 44
+        },
+        {
+          "text": "north",
+          "from": 53
+        },
+        {
+          "text": "than",
+          "from": 65
+        },
+        {
+          "text": "anywhere",
+          "from": 71
+        },
+        {
+          "text": "else",
+          "from": 83
+        }
+      ]
+    },
+    {
+      "text": "in the lower 48",
+      "from": 94,
+      "to": 120,
+      "words": [
+        {
+          "text": "in",
+          "from": 94
+        },
+        {
+          "text": "the",
+          "from": 98
+        },
+        {
+          "text": "lower",
+          "from": 101
+        },
+        {
+          "text": "48",
+          "from": 106
+        }
+      ]
+    },
+    {
+      "text": "and the only road in",
+      "from": 128,
+      "to": 157,
+      "words": [
+        {
+          "text": "and",
+          "from": 128
+        },
+        {
+          "text": "the",
+          "from": 133
+        },
+        {
+          "text": "only",
+          "from": 135
+        },
+        {
+          "text": "road",
+          "from": 141
+        },
+        {
+          "text": "in",
+          "from": 152
+        }
+      ]
+    },
+    {
+      "text": "runs through Canada",
+      "from": 157,
+      "to": 186,
+      "words": [
+        {
+          "text": "runs",
+          "from": 157
+        },
+        {
+          "text": "through",
+          "from": 165
+        },
+        {
+          "text": "Canada",
+          "from": 173
+        }
+      ]
+    },
+    {
+      "text": "In 1783 a treaty sent",
+      "from": 201,
+      "to": 258,
+      "words": [
+        {
+          "text": "In",
+          "from": 201
+        },
+        {
+          "text": "1783",
+          "from": 205
+        },
+        {
+          "text": "a",
+          "from": 239
+        },
+        {
+          "text": "treaty",
+          "from": 241
+        },
+        {
+          "text": "sent",
+          "from": 248
+        }
+      ]
+    },
+    {
+      "text": "the border to this lake's",
+      "from": 258,
+      "to": 288,
+      "words": [
+        {
+          "text": "the",
+          "from": 258
+        },
+        {
+          "text": "border",
+          "from": 262
+        },
+        {
+          "text": "to",
+          "from": 268
+        },
+        {
+          "text": "this",
+          "from": 273
+        },
+        {
+          "text": "lake's",
+          "from": 278
+        }
+      ]
+    },
+    {
+      "text": "northwest corner",
+      "from": 288,
+      "to": 315,
+      "words": [
+        {
+          "text": "northwest",
+          "from": 288
+        },
+        {
+          "text": "corner",
+          "from": 296
+        }
+      ]
+    },
+    {
+      "text": "then due west to the",
+      "from": 324,
+      "to": 351,
+      "words": [
+        {
+          "text": "then",
+          "from": 324
+        },
+        {
+          "text": "due",
+          "from": 327
+        },
+        {
+          "text": "west",
+          "from": 334
+        },
+        {
+          "text": "to",
+          "from": 344
+        },
+        {
+          "text": "the",
+          "from": 349
+        }
+      ]
+    },
+    {
+      "text": "Mississippi",
+      "from": 351,
+      "to": 362,
+      "words": [
+        {
+          "text": "Mississippi",
+          "from": 351
+        }
+      ]
+    },
+    {
+      "text": "But the Mississippi starts south",
+      "from": 376,
+      "to": 416,
+      "words": [
+        {
+          "text": "But",
+          "from": 376
+        },
+        {
+          "text": "the",
+          "from": 379
+        },
+        {
+          "text": "Mississippi",
+          "from": 385
+        },
+        {
+          "text": "starts",
+          "from": 396
+        },
+        {
+          "text": "south",
+          "from": 404
+        }
+      ]
+    },
+    {
+      "text": "of here",
+      "from": 416,
+      "to": 431,
+      "words": [
+        {
+          "text": "of",
+          "from": 416
+        },
+        {
+          "text": "here",
+          "from": 422
+        }
+      ]
+    },
+    {
+      "text": "So in 1818 the border",
+      "from": 436,
+      "to": 479,
+      "words": [
+        {
+          "text": "So",
+          "from": 436
+        },
+        {
+          "text": "in",
+          "from": 440
+        },
+        {
+          "text": "1818",
+          "from": 443
+        },
+        {
+          "text": "the",
+          "from": 461
+        },
+        {
+          "text": "border",
+          "from": 472
+        }
+      ]
+    },
+    {
+      "text": "dropped straight down from that",
+      "from": 479,
+      "to": 520,
+      "words": [
+        {
+          "text": "dropped",
+          "from": 479
+        },
+        {
+          "text": "straight",
+          "from": 488
+        },
+        {
+          "text": "down",
+          "from": 500
+        },
+        {
+          "text": "from",
+          "from": 511
+        },
+        {
+          "text": "that",
+          "from": 516
+        }
+      ]
+    },
+    {
+      "text": "corner to the 49th parallel",
+      "from": 520,
+      "to": 562,
+      "words": [
+        {
+          "text": "corner",
+          "from": 520
+        },
+        {
+          "text": "to",
+          "from": 529
+        },
+        {
+          "text": "the",
+          "from": 534
+        },
+        {
+          "text": "49th",
+          "from": 536
+        },
+        {
+          "text": "parallel",
+          "from": 554
+        }
+      ]
+    },
+    {
+      "text": "That short line cut this",
+      "from": 580,
+      "to": 619,
+      "words": [
+        {
+          "text": "That",
+          "from": 580
+        },
+        {
+          "text": "short",
+          "from": 583
+        },
+        {
+          "text": "line",
+          "from": 592
+        },
+        {
+          "text": "cut",
+          "from": 603
+        },
+        {
+          "text": "this",
+          "from": 612
+        }
+      ]
+    },
+    {
+      "text": "corner off",
+      "from": 619,
+      "to": 641,
+      "words": [
+        {
+          "text": "corner",
+          "from": 619
+        },
+        {
+          "text": "off",
+          "from": 628
+        }
+      ]
+    },
+    {
+      "text": "Driving here still means going",
+      "from": 658,
+      "to": 692,
+      "words": [
+        {
+          "text": "Driving",
+          "from": 658
+        },
+        {
+          "text": "here",
+          "from": 658
+        },
+        {
+          "text": "still",
+          "from": 665
+        },
+        {
+          "text": "means",
+          "from": 676
+        },
+        {
+          "text": "going",
+          "from": 685
+        }
+      ]
+    },
+    {
+      "text": "through Canada and back",
+      "from": 692,
+      "to": 725,
+      "words": [
+        {
+          "text": "through",
+          "from": 692
+        },
+        {
+          "text": "Canada",
+          "from": 698
+        },
+        {
+          "text": "and",
+          "from": 709
+        },
+        {
+          "text": "back",
+          "from": 716
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 752,
+  "duration_s": 25.066666666666666
+}

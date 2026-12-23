@@ -1,0 +1,169 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-51339118485-1",
+  "topic": "The Northwest Angle: a wrong map left part of Minnesota cut off behind Canada",
+  "format": "short",
+  "sentences": [
+    {
+      "text": "This piece of Minnesota is farther north than anywhere else in the lower 48, and the only road in runs through Canada.",
+      "scene": 0,
+      "claim_ids": [
+        "N1",
+        "N2"
+      ]
+    },
+    {
+      "text": "In 1783, a treaty sent the border to this lake's northwest corner, then due west to the Mississippi.",
+      "scene": 1,
+      "claim_ids": [
+        "N4"
+      ]
+    },
+    {
+      "text": "But the Mississippi starts south of here.",
+      "scene": 2,
+      "claim_ids": [
+        "N6"
+      ]
+    },
+    {
+      "text": "So in 1818, the border dropped straight down from that corner to the 49th parallel.",
+      "scene": 3,
+      "claim_ids": [
+        "N7"
+      ]
+    },
+    {
+      "text": "That short line cut this corner off.",
+      "scene": 4,
+      "claim_ids": [
+        "N7"
+      ]
+    },
+    {
+      "text": "Driving here still means going through Canada and back.",
+      "scene": 5,
+      "claim_ids": [
+        "N2"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "mnopedia-northwest-angle",
+      "url": "https://www.mnhs.org/mnopedia/search/index/place/northwest-angle",
+      "published": "2026-12-04"
+    },
+    {
+      "source_id": "avalon-treaty-of-paris-1783",
+      "url": "https://avalon.law.yale.edu/18th_century/paris.asp",
+      "published": "2026-12-04"
+    },
+    {
+      "source_id": "avalon-convention-of-1818",
+      "url": "https://avalon.law.yale.edu/19th_century/conv1818.asp",
+      "published": "2026-12-04"
+    },
+    {
+      "source_id": "mpr-news-northwest-angle-2017",
+      "url": "https://mprnews.org/story/2017/03/02/border-crossing-woes-may-trip-tourists-resorts-in-mns-northwest-angle",
+      "published": "2026-12-04"
+    },
+    {
+      "source_id": "wiki-northwest-angle",
+      "url": "https://en.wikipedia.org/wiki/Northwest_Angle",
+      "published": "2026-12-04"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "N1",
+      "claim": "The Northwest Angle is farther north than any other part of the contiguous United States.",
+      "source_id": "mnopedia-northwest-angle",
+      "source_url": "https://www.mnhs.org/mnopedia/search/index/place/northwest-angle",
+      "published": "2026-12-23",
+      "excerpt": "farther north than any other part of the contiguous United States",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "N2",
+      "claim": "To drive to the Angle from the rest of Minnesota you go through Canada and back, entering Manitoba near Roseau and Warroad.",
+      "source_id": "mpr-news-northwest-angle-2017",
+      "source_url": "https://mprnews.org/story/2017/03/02/border-crossing-woes-may-trip-tourists-resorts-in-mns-northwest-angle",
+      "published": "2026-12-23",
+      "excerpt": "go through Canada and back / enter Manitoba from Minnesota near Roseau and Warroad",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "N3",
+      "claim": "The negotiators relied on a map by John Mitchell.",
+      "source_id": "mnopedia-northwest-angle",
+      "source_url": "https://www.mnhs.org/mnopedia/search/index/place/northwest-angle",
+      "published": "2026-12-23",
+      "excerpt": "They accepted map maker John Mitchell",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "N4",
+      "claim": "The 1783 Treaty of Paris ran the boundary through the Lake of the Woods to its most northwestern point, then due west to the Mississippi.",
+      "source_id": "avalon-treaty-of-paris-1783",
+      "source_url": "https://avalon.law.yale.edu/18th_century/paris.asp",
+      "published": "2026-12-23",
+      "excerpt": "thence through the said lake to the most northwesternmost point thereof / from thence on a due west course to the river Mississippi",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "N5",
+      "claim": "The map showed an egg-shaped Lake of the Woods with an obvious northwesternmost point.",
+      "source_id": "mnopedia-northwest-angle",
+      "source_url": "https://www.mnhs.org/mnopedia/search/index/place/northwest-angle",
+      "published": "2026-12-23",
+      "excerpt": "depiction of an egg-shaped Lake of the Woods that had an obvious northwesternmost point",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "N6",
+      "claim": "The northernmost source of the Mississippi is south of the Lake of the Woods.",
+      "source_id": "mnopedia-northwest-angle",
+      "source_url": "https://www.mnhs.org/mnopedia/search/index/place/northwest-angle",
+      "published": "2026-12-23",
+      "excerpt": "the northernmost source of the Mississippi was south of Lake of the Woods",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "N7",
+      "claim": "The Convention of 1818 ran the line due north or south from that point to the 49th parallel, then west along it; that shaped the Angle.",
+      "source_id": "avalon-convention-of-1818",
+      "source_url": "https://avalon.law.yale.edu/19th_century/conv1818.asp",
+      "published": "2026-12-23",
+      "excerpt": "due North or South as the Case may be / the Forty Ninth Parallel of North Latitude / This treaty completed the shaping of the Northwest Angle diplomatically",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    }
+  ],
+  "quality_report": {
+    "approved_by": "not reviewed by the engine critic",
+    "written_by": "written directly on the owner's instruction from fetched sources",
+    "independent_provider": false
+  }
+}
