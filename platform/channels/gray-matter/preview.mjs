@@ -7,7 +7,10 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildFigures } from "./figures.mjs";
 // Which sample to render: GM_SAMPLE names a module beside this file. This branch renders the exercise sample; sample.mjs (sleep) is unchanged.
-const SAMPLE = await import(`./${process.env.GM_SAMPLE || "sample-exercise"}.mjs`);
+// On CI the branch name picks it: claude/preview-gray-matter-<name> renders sample-<name>.mjs when that file exists.
+const BRANCH_SAMPLE = (process.env.GITHUB_REF_NAME || "").match(/gray-matter-([a-z0-9-]+)$/)?.[1];
+const SAMPLE_NAME = process.env.GM_SAMPLE || (BRANCH_SAMPLE && existsSync(fileURLToPath(new URL(`./sample-${BRANCH_SAMPLE}.mjs`, import.meta.url))) ? `sample-${BRANCH_SAMPLE}` : "sample-exercise");
+const SAMPLE = await import(`./${SAMPLE_NAME}.mjs`);
 const { claims, scenePlan, scriptPackage, sentences } = SAMPLE;
 import { runQa } from "./qa.mjs";
 import { narrate } from "../../production/index.mjs";
@@ -112,6 +115,8 @@ function verifyExcerpts() {
 }
 
 export default async function preview({ key, runId, outDir, tools }) {
+  // Story samples have their own scene library and composition (story-preview.mjs); the rest of this file is the GrayMatterShort path.
+  if (SAMPLE.kind === "story") return (await import("./story-preview.mjs")).default({ key, runId, outDir, tools, SAMPLE });
   const v = validators();
   tools.write("excerpt-check.json", verifyExcerpts());
   if (SAMPLE.seo) tools.write("seo.json", SAMPLE.seo);
