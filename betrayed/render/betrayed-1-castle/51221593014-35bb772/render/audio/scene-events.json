@@ -1,0 +1,58 @@
+[
+  {
+    "kind": "lowhit",
+    "t": 3.42,
+    "label": "the hand",
+    "visual": "a ring draws round Doom's hand",
+    "why": "tied to the visual event named",
+    "level": 0.35
+  },
+  {
+    "kind": "paper",
+    "t": 5.28,
+    "label": "camera trucks along the shelf",
+    "visual": "the castle footage slides into view",
+    "why": "tied to the visual event named",
+    "level": 0.3
+  },
+  {
+    "kind": "ink",
+    "t": 8.66,
+    "label": "the globe draws on",
+    "visual": "a drawn globe draws itself",
+    "why": "tied to the visual event named",
+    "dur": 0.6
+  },
+  {
+    "kind": "ink",
+    "t": 12.28,
+    "label": "the staff draws on",
+    "visual": "a drawn staff draws itself",
+    "why": "tied to the visual event named",
+    "dur": 0.5
+  },
+  {
+    "kind": "snap",
+    "t": 17.12,
+    "label": "the helmet",
+    "visual": "the tiny helmet appears on its stand",
+    "why": "tied to the visual event named",
+    "level": 0.4
+  },
+  {
+    "kind": "lowhit",
+    "t": 18.55,
+    "label": "Kang",
+    "visual": "Kang appears full height beside it",
+    "why": "tied to the visual event named",
+    "level": 0.45
+  },
+  {
+    "kind": "paper",
+    "t": 22.06,
+    "label": "pull back",
+    "visual": "the whole shelf, Doom in front",
+    "why": "tied to the visual event named",
+    "level": 0.35
+  }
+]

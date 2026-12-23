@@ -1,0 +1,499 @@
+{
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "Doom says not every person deserves to live, so watch his hand.",
+      "start": 0,
+      "end": 4.42,
+      "b": {
+        "li": 2.46,
+        "ha": 3.52
+      },
+      "credit": "MARVEL STUDIOS VIA DISNEY  ·  MARVEL STUDIOS · SPECIAL LOOK VIA DISNEY",
+      "pics": [
+        "doomB",
+        "throneS"
+      ],
+      "said": [
+        "li",
+        "ha"
+      ]
+    },
+    {
+      "id": "enter",
+      "text": "As the heroes enter his castle, the camera pans over his artifacts.",
+      "start": 4.42,
+      "end": 8.58,
+      "b": {
+        "ca": 1.16,
+        "pa": 2.14,
+        "ar": 3.06
+      },
+      "credit": "MARVEL STUDIOS · SPECIAL LOOK VIA DISNEY",
+      "pics": [
+        "throneC"
+      ],
+      "said": [
+        "ca",
+        "pa",
+        "ar"
+      ]
+    },
+    {
+      "id": "globe",
+      "text": "A globe that seems to show the planet he builds.",
+      "start": 8.58,
+      "end": 10.96,
+      "b": {
+        "gl": 0.08,
+        "pl": 1.64
+      },
+      "credit": "MARVEL STUDIOS · SPECIAL LOOK VIA DISNEY",
+      "pics": [
+        "corridorS"
+      ],
+      "said": [
+        "gl",
+        "pl"
+      ]
+    },
+    {
+      "id": "staff",
+      "text": "Rama-Tut's staff, which belongs to a Kang variant.",
+      "start": 10.96,
+      "end": 15.16,
+      "b": {
+        "ra": 0.02,
+        "st": 1.32,
+        "ka": 2.8
+      },
+      "credit": "MARVEL STUDIOS · SPECIAL LOOK VIA DISNEY  ·  FANTASTIC FOUR ANNUAL #2, 1964 · LEE, KIRBY · © MARVEL",
+      "pics": [
+        "corridorS",
+        "rama"
+      ],
+      "said": [
+        "ra",
+        "st",
+        "ka"
+      ]
+    },
+    {
+      "id": "helmet",
+      "text": "And under his fingers, a tiny Kang helmet, burned.",
+      "start": 15.16,
+      "end": 18.58,
+      "b": {
+        "fi": 0.46,
+        "he": 1.96,
+        "bu": 2.2
+      },
+      "credit": "MARVEL STUDIOS · SPECIAL LOOK VIA DISNEY",
+      "pics": [
+        "corridorS"
+      ],
+      "said": [
+        "fi",
+        "he",
+        "bu"
+      ]
+    },
+    {
+      "id": "kang",
+      "text": "Kang was supposed to be the MCU's big bad.",
+      "start": 18.58,
+      "end": 21.3,
+      "b": {
+        "ka": 0.02,
+        "bb": 1.9
+      },
+      "credit": "MARVEL STUDIOS VIA COMICBOOKMOVIE",
+      "pics": [
+        "kangFilm"
+      ],
+      "said": [
+        "ka",
+        "bb"
+      ]
+    },
+    {
+      "id": "shelf",
+      "text": "Now he's on Doom's shelf.",
+      "start": 21.3,
+      "end": 24.37,
+      "b": {
+        "sh": 1.16
+      },
+      "credit": "MARVEL STUDIOS · FINAL TRAILER VIA DISNEY",
+      "pics": [
+        "hallC"
+      ],
+      "said": [
+        "sh"
+      ]
+    }
+  ],
+  "photos": {
+    "throneS": {
+      "aspect": 2.3881,
+      "kind": "photo"
+    },
+    "throneC": {
+      "aspect": 0.563,
+      "kind": "clip"
+    },
+    "corridorS": {
+      "aspect": 2.3881,
+      "kind": "photo"
+    },
+    "hallC": {
+      "aspect": 0.563,
+      "kind": "clip"
+    },
+    "doomB": {
+      "aspect": 0.8266,
+      "kind": "layer"
+    },
+    "castleC": {
+      "aspect": 2.4056,
+      "kind": "clip"
+    },
+    "rama": {
+      "aspect": 1.1082,
+      "kind": "photo"
+    },
+    "kangFilm": {
+      "aspect": 1.0366,
+      "kind": "layer"
+    }
+  },
+  "words": [
+    {
+      "text": "Doom",
+      "start": 0,
+      "end": 0.34
+    },
+    {
+      "text": "says",
+      "start": 0.34,
+      "end": 0.62
+    },
+    {
+      "text": "not",
+      "start": 0.62,
+      "end": 0.94
+    },
+    {
+      "text": "every",
+      "start": 0.94,
+      "end": 1.28
+    },
+    {
+      "text": "person",
+      "start": 1.28,
+      "end": 1.8
+    },
+    {
+      "text": "deserves",
+      "start": 1.8,
+      "end": 2.06
+    },
+    {
+      "text": "to",
+      "start": 2.06,
+      "end": 2.46
+    },
+    {
+      "text": "live,",
+      "start": 2.46,
+      "end": 2.7
+    },
+    {
+      "text": "so",
+      "start": 2.88,
+      "end": 3
+    },
+    {
+      "text": "watch",
+      "start": 3,
+      "end": 3.28
+    },
+    {
+      "text": "his",
+      "start": 3.28,
+      "end": 3.52
+    },
+    {
+      "text": "hand.",
+      "start": 3.52,
+      "end": 3.88
+    },
+    {
+      "text": "As",
+      "start": 4.44,
+      "end": 4.5
+    },
+    {
+      "text": "the",
+      "start": 4.5,
+      "end": 4.64
+    },
+    {
+      "text": "heroes",
+      "start": 4.64,
+      "end": 4.96
+    },
+    {
+      "text": "enter",
+      "start": 4.96,
+      "end": 5.36
+    },
+    {
+      "text": "his",
+      "start": 5.36,
+      "end": 5.58
+    },
+    {
+      "text": "castle,",
+      "start": 5.58,
+      "end": 6
+    },
+    {
+      "text": "the",
+      "start": 6.22,
+      "end": 6.24
+    },
+    {
+      "text": "camera",
+      "start": 6.24,
+      "end": 6.56
+    },
+    {
+      "text": "pans",
+      "start": 6.56,
+      "end": 6.86
+    },
+    {
+      "text": "over",
+      "start": 6.86,
+      "end": 7.32
+    },
+    {
+      "text": "his",
+      "start": 7.32,
+      "end": 7.48
+    },
+    {
+      "text": "artifacts.",
+      "start": 7.48,
+      "end": 7.82
+    },
+    {
+      "text": "A",
+      "start": 8.6,
+      "end": 8.66
+    },
+    {
+      "text": "globe",
+      "start": 8.66,
+      "end": 8.92
+    },
+    {
+      "text": "that",
+      "start": 8.92,
+      "end": 9.32
+    },
+    {
+      "text": "seems",
+      "start": 9.32,
+      "end": 9.54
+    },
+    {
+      "text": "to",
+      "start": 9.54,
+      "end": 9.82
+    },
+    {
+      "text": "show",
+      "start": 9.82,
+      "end": 10.04
+    },
+    {
+      "text": "the",
+      "start": 10.04,
+      "end": 10.22
+    },
+    {
+      "text": "planet",
+      "start": 10.22,
+      "end": 10.5
+    },
+    {
+      "text": "he",
+      "start": 10.5,
+      "end": 10.7
+    },
+    {
+      "text": "builds.",
+      "start": 10.7,
+      "end": 10.98
+    },
+    {
+      "text": "Rama-Tut's",
+      "start": 10.98,
+      "end": 12.28
+    },
+    {
+      "text": "staff,",
+      "start": 12.28,
+      "end": 12.52
+    },
+    {
+      "text": "which",
+      "start": 12.52,
+      "end": 12.9
+    },
+    {
+      "text": "belongs",
+      "start": 12.9,
+      "end": 13.26
+    },
+    {
+      "text": "to",
+      "start": 13.26,
+      "end": 13.64
+    },
+    {
+      "text": "a",
+      "start": 13.64,
+      "end": 13.76
+    },
+    {
+      "text": "Kang",
+      "start": 13.76,
+      "end": 14.04
+    },
+    {
+      "text": "variant.",
+      "start": 14.04,
+      "end": 14.34
+    },
+    {
+      "text": "And",
+      "start": 15.18,
+      "end": 15.2
+    },
+    {
+      "text": "under",
+      "start": 15.2,
+      "end": 15.4
+    },
+    {
+      "text": "his",
+      "start": 15.4,
+      "end": 15.62
+    },
+    {
+      "text": "fingers,",
+      "start": 15.62,
+      "end": 15.98
+    },
+    {
+      "text": "a",
+      "start": 16.26,
+      "end": 16.34
+    },
+    {
+      "text": "tiny",
+      "start": 16.34,
+      "end": 16.58
+    },
+    {
+      "text": "Kang",
+      "start": 16.58,
+      "end": 17.12
+    },
+    {
+      "text": "helmet,",
+      "start": 17.12,
+      "end": 17.36
+    },
+    {
+      "text": "burned.",
+      "start": 17.36,
+      "end": 17.8
+    },
+    {
+      "text": "Kang",
+      "start": 18.6,
+      "end": 18.6
+    },
+    {
+      "text": "was",
+      "start": 18.6,
+      "end": 18.84
+    },
+    {
+      "text": "supposed",
+      "start": 18.84,
+      "end": 19.12
+    },
+    {
+      "text": "to",
+      "start": 19.12,
+      "end": 19.42
+    },
+    {
+      "text": "be",
+      "start": 19.42,
+      "end": 19.54
+    },
+    {
+      "text": "the",
+      "start": 19.54,
+      "end": 19.68
+    },
+    {
+      "text": "MCU's",
+      "start": 19.68,
+      "end": 20.48
+    },
+    {
+      "text": "big",
+      "start": 20.48,
+      "end": 20.66
+    },
+    {
+      "text": "bad.",
+      "start": 20.66,
+      "end": 20.92
+    },
+    {
+      "text": "Now",
+      "start": 21.32,
+      "end": 21.48
+    },
+    {
+      "text": "he's",
+      "start": 21.48,
+      "end": 21.84
+    },
+    {
+      "text": "on",
+      "start": 21.84,
+      "end": 21.98
+    },
+    {
+      "text": "Doom's",
+      "start": 21.98,
+      "end": 22.46
+    },
+    {
+      "text": "shelf.",
+      "start": 22.46,
+      "end": 22.68
+    }
+  ],
+  "fps": 30,
+  "duration": 24.37
+}
