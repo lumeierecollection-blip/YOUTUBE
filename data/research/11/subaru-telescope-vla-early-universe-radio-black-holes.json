@@ -1,0 +1,73 @@
+{
+  "topic_slug": "subaru-telescope-vla-early-universe-radio-black-holes",
+  "strongest_angle": "Exploring the December 2026 joint discovery by the Subaru Telescope and the Very Large Array of 352 supermassive black hole candidates in the early universe, specifically 800 million to 1.6 billion years after the Big Bang across 1,200 square degrees.",
+  "key_facts": [
+    {
+      "fact": "A total of 352 supermassive black hole candidates emitting strong radio waves were identified by the Subaru Telescope and the Very Large Array 800 million to 1.6 billion years after the Big Bang.",
+      "source_url": "https://phys.org/news/2026-12-hundreds-radio-loud-supermassive-black.html",
+      "source_name": "Phys.org",
+      "confidence": "high"
+    },
+    {
+      "fact": "Astronomers led by Youwen Kong combined Hyper Suprime-Cam deep optical images with the VLASS radio survey over approximately 1,200 square degrees.",
+      "source_url": "https://spacetoday.com.br/352-buracos-negros-supermassivos-radio-universo-primordial-apjs",
+      "source_name": "Space Today",
+      "confidence": "medium"
+    },
+    {
+      "fact": "The Astrophysical Journal Supplement Series published the research by Youwen Kong and colleagues on December 22, 2026, detailing high-z radio quasar selections.",
+      "source_url": "https://iopscience.iop.org/article/10.3847/1538-4365/aeb6bb",
+      "source_name": "IOPscience",
+      "confidence": "medium"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Supermassive black hole candidates",
+      "value": 352,
+      "unit": "candidates",
+      "source_url": "https://phys.org/news/2026-12-hundreds-radio-loud-supermassive-black.html"
+    },
+    {
+      "label": "Time after Big Bang minimum",
+      "value": 800,
+      "unit": "million years",
+      "source_url": "https://phys.org/news/2026-12-hundreds-radio-loud-supermassive-black.html"
+    },
+    {
+      "label": "Time after Big Bang maximum",
+      "value": 1.6,
+      "unit": "billion years",
+      "source_url": "https://phys.org/news/2026-12-hundreds-radio-loud-supermassive-black.html"
+    },
+    {
+      "label": "Survey sky area",
+      "value": 1200,
+      "unit": "square degrees",
+      "source_url": "https://spacetoday.com.br/352-buracos-negros-supermassivos-radio-universo-primordial-apjs"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Subaru Telescope",
+      "kind": "organization"
+    },
+    {
+      "name": "Very Large Array",
+      "kind": "organization"
+    },
+    {
+      "name": "Youwen Kong",
+      "kind": "person"
+    },
+    {
+      "name": "Hyper Suprime-Cam",
+      "kind": "object"
+    },
+    {
+      "name": "The Astrophysical Journal Supplement Series",
+      "kind": "organization"
+    }
+  ]
+}

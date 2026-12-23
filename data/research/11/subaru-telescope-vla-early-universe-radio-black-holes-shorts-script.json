@@ -1,0 +1,52 @@
+{
+  "channel_id": "11",
+  "topic_slug": "subaru-telescope-vla-early-universe-radio-black-holes",
+  "format": "shorts",
+  "hook": "Astronomers just identified 352 massive black hole candidates in the early universe.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "Astronomers just identified 352 massive black hole candidates in the early universe.",
+      "visual_cue": "Deep field cosmic imagery showing distant galaxies.",
+      "text_overlay": {
+        "text": "352 Black Hole Candidates Found"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "Led by Youwen Kong, the team combined Hyper Suprime-Cam optical data with the Very Large Array radio survey. They scanned 1,200 square degrees of the sky. How did these monsters form?",
+      "visual_cue": "Side-by-side split screen showing Subaru Telescope and Very Large Array imagery.",
+      "text_overlay": {
+        "text": "1,200 Square Degrees Scanned"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "These objects existed only 800 million to 1.6 billion years after the Big Bang.",
+      "visual_cue": "Graphic timeline highlighting the early universe epoch.",
+      "text_overlay": {
+        "text": "800M - 1.6B Years Post Big Bang"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "The Astrophysical Journal Supplement Series published the study on December 22, 2026. This research maps high-z radio quasars across that immense cosmic survey area.",
+      "visual_cue": "Animation of a supermassive black hole emitting radio jets.",
+      "text_overlay": {
+        "text": "Data Published Dec 2026"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "The Subaru Telescope didn't work alone to identify 352 supermassive black hole candidates.",
+      "visual_cue": "Slow zoom into the center of a distant galaxy cluster.",
+      "text_overlay": {
+        "text": "The Dawn of Time"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://phys.org/news/2026-12-hundreds-radio-loud-supermassive-black.html",
+    "https://spacetoday.com.br/352-buracos-negros-supermassivos-radio-universo-primordial-apjs"
+  ]
+}
