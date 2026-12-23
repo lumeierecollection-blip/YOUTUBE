@@ -1,0 +1,50 @@
+[
+  {
+    "kind": "lowhit",
+    "t": 5.06,
+    "label": "the resin rises",
+    "visual": "green resin rises over his frame",
+    "why": "tied to the visual event named",
+    "level": 0.35
+  },
+  {
+    "kind": "paper",
+    "t": 10.06,
+    "label": "dolly along the wall",
+    "visual": "the camera dollies along the wall",
+    "why": "tied to the visual event named",
+    "level": 0.3
+  },
+  {
+    "kind": "snap",
+    "t": 15.7,
+    "label": "Deadpool and Wolverine",
+    "visual": "their frame fills green",
+    "why": "tied to the visual event named",
+    "level": 0.35
+  },
+  {
+    "kind": "ink",
+    "t": 18.76,
+    "label": "the dashed path",
+    "visual": "a dashed path draws from the question mark",
+    "why": "tied to the visual event named",
+    "dur": 0.6
+  },
+  {
+    "kind": "paper",
+    "t": 21.9,
+    "label": "pull back",
+    "visual": "the whole wall",
+    "why": "tied to the visual event named",
+    "level": 0.3
+  },
+  {
+    "kind": "lowhit",
+    "t": 25.19,
+    "label": "push in",
+    "visual": "push into the mask",
+    "why": "tied to the visual event named",
+    "level": 0.4
+  }
+]

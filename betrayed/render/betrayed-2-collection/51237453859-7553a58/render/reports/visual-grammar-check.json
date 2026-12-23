@@ -1,0 +1,31 @@
+{
+  "engine": "SousekiL/vox-style-video (Remotion 4.0.537), paper/grain/mark primitives from its src/collage modules",
+  "look": "v3 directed: a specimen wall of tall frames, green resin rising over each named hero, empty frames with name plates where no still is used, a pull back to the whole wall and a push into Spider-Man's mask",
+  "scene_pictures": [
+    [
+      "spideyB",
+      "throneS"
+    ],
+    [
+      "spideyB"
+    ],
+    [],
+    [
+      "dpw"
+    ],
+    [
+      "spideyB"
+    ],
+    [
+      "spideyB",
+      "dpw"
+    ],
+    [
+      "spideyB"
+    ]
+  ],
+  "one_file_in_two_slots": false,
+  "remotion_command": "remotion render src/nrp/index.ts NrpShort /home/runner/work/_temp/out/render/reports/remotion-raw.mp4 --concurrency=2 --timeout=180000 --pixel-format=yuv420p --log=info",
+  "frames": 827,
+  "fps": 30
+}
