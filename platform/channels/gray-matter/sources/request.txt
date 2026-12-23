@@ -1,0 +1,9 @@
+# Exercise and the hippocampus: candidate sources, searched by DOI or exact title
+erickson-search https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1073/pnas.1015950108&format=json&resultType=core
+erickson-full https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3041121/fullTextXML
+erickson-pubmed https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=21282661&retmode=text&rettype=abstract
+stranahan-search https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Running%20induces%20widespread%20structural%20alterations%22&format=json&resultType=core
+vaynman-search https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Hippocampal%20BDNF%20mediates%20the%20efficacy%20of%20exercise%22&format=json&resultType=core
+anand-search https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMCID:PMC3548359&format=json&resultType=core
+spines-search https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ABSTRACT:%22dendritic%20spines%20are%22%20AND%20ABSTRACT:%22protrusions%22%20AND%20ABSTRACT:%22excitatory%22%20AND%20SRC:MED%20AND%20OPEN_ACCESS:y&format=json&resultType=core&pageSize=8
+vanpraag-search https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Running%20increases%20cell%20proliferation%20and%20neurogenesis%20in%20the%20adult%20mouse%20dentate%20gyrus%22&format=json&resultType=core

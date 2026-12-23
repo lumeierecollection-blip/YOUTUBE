@@ -1,0 +1,37 @@
+name: Gray Matter source fetch
+
+# Fetches the papers behind one Gray Matter script, so every excerpt in its claim records is copied from
+# fetched text. Writes the raw responses into the branch. Holds no YouTube credentials and cannot post.
+on:
+  push:
+    branches: ["claude/gray-matter-sources"]
+    paths: ["platform/channels/gray-matter/sources/request.txt"]
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch every request line
+        run: |
+          out=platform/channels/gray-matter/sources/fetched
+          mkdir -p "$out"
+          # request.txt: one "<id> <url>" per line
+          while read -r id url; do
+            [ -z "$id" ] && continue
+            case "$id" in \#*) continue;; esac
+            echo "fetching $id"
+            curl -sSL --retry 3 --max-time 60 -A "gray-matter-source-fetch" "$url" -o "$out/$id.raw" || echo "FAILED $id" >> "$out/_failures.txt"
+            ls -la "$out/$id.raw" || true
+          done < platform/channels/gray-matter/sources/request.txt
+      - name: Commit the fetched text
+        run: |
+          git config user.name "source-fetch-bot"
+          git config user.email "source-fetch-bot@users.noreply.github.com"
+          git add platform/channels/gray-matter/sources/fetched
+          git commit -m "gray-matter: fetched sources (run ${{ github.run_id }})" || exit 0
+          git push origin HEAD:${{ github.ref_name }}
