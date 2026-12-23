@@ -1,0 +1,64 @@
+{
+  "channel_id": "4",
+  "topic_slug": "manchester-united-arsenal-tactical-breakdown",
+  "format": "shorts",
+  "hook": "Manchester United's defensive shift failed to stop Arsenal in their 3-2 defeat.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "Manchester United's defensive shift failed to stop Arsenal in their 3-2 defeat.",
+      "b_roll": [
+        "Scoreboard graphic showing 3-2"
+      ],
+      "text_overlay": {
+        "text": "Arsenal 3, Man Utd 2"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "On December 20, 2026, Arsenal hosted Manchester United at the Emirates Stadium. Did United's back three formation actually work?",
+      "b_roll": [
+        "Map of Emirates Stadium",
+        "Timeline of 15 minutes",
+        "Tactical diagram of 3-2-5 structure"
+      ],
+      "text_overlay": {
+        "text": "December 20, 2026"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "However, manager Mauricio Pochettino deployed Noussair Mazraoui, Harry Maguire, and Luke Shaw into Manchester United's back three.",
+      "b_roll": [
+        "Player position diagram"
+      ],
+      "text_overlay": {
+        "text": "United's Back Three"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Arsenal didn't waste time taking the lead when Christos Tzolis scored within 15 minutes. Manchester United managed only 2 goals despite the tactical change. Arsenal didn't lose at Emirates Stadium, defeating Manchester United with 3 goals total.",
+      "b_roll": [
+        "Bar chart showing 3 vs 2 goals"
+      ],
+      "text_overlay": {
+        "text": "3 Goals vs 2 Goals"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Arsenal finished the match with 3 goals to 2.",
+      "b_roll": [
+        "Final score graphic"
+      ],
+      "text_overlay": {
+        "text": "Final: 3-2"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://learning.coachesvoice.com/cv/arsenal-man-utd-tactics-december-2026",
+    "https://theanalyst.com/articles/man-utd-optimism-back-three-vs-arsenal-stats"
+  ]
+}
