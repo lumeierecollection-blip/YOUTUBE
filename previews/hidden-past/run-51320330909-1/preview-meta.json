@@ -2,10 +2,11 @@
   "channel": "hidden-past",
   "production_run": "run-51320330909-1",
   "agent": "agent-hidden-past",
-  "stage": "started",
-  "status": "running",
-  "timestamp": "2026-12-23T11:30:57.410Z",
+  "stage": "failed",
+  "status": "failed",
+  "timestamp": "2026-12-23T11:31:28.741Z",
   "branch": "preview/hidden-past-northwest-angle-us",
   "commit": "a2fc506072bc94d9625559244cd586994773339b",
-  "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51320330909#artifacts"
+  "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51320330909#artifacts",
+  "error": "claim text not found in the fetched pages: N1: \"the only place in the contiguous United States north of the 49th parallel\""
 }

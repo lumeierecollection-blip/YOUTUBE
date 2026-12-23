@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-23T11:31:25.446Z",
+  "rebuilt_at": "2026-12-23T11:31:29.184Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -118,9 +118,9 @@
     {
       "key": "hidden-past",
       "agent": "agent-hidden-past",
-      "stage": "started",
-      "status": "running",
-      "at": "2026-12-23T11:30:57.410Z",
+      "stage": "failed",
+      "status": "failed",
+      "at": "2026-12-23T11:31:28.741Z",
       "branch": "preview/hidden-past-northwest-angle-us",
       "commit": "a2fc5060",
       "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51320330909#artifacts)",
@@ -130,7 +130,7 @@
       "script": "",
       "plan": "",
       "qa": "",
-      "blocker": "",
+      "blocker": "claim text not found in the fetched pages: N1: \"the only place in the contiguous United States north of the 49th parallel\"",
       "lastOk": "2026-12-23T11:29:58.144Z",
       "run": "run-51320330909-1"
     },
