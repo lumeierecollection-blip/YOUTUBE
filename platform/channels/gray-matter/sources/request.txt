@@ -1,6 +1,12 @@
-# Round 2b
-juggle-pubmed https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=14737157&retmode=text&rettype=abstract
-phantom-chan-pubmed https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=18032777&retmode=text&rettype=abstract
-phantom-facehand https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ABSTRACT:%22face%20area%22%20AND%20ABSTRACT:%22hand%20area%22%20AND%20ABSTRACT:amputation&format=json&resultType=core&pageSize=8
-phantom-facehand2 https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ABSTRACT:%22adjacent%22%20AND%20ABSTRACT:%22face%22%20AND%20ABSTRACT:%22hand%22%20AND%20ABSTRACT:%22phantom%22%20AND%20ABSTRACT:%22cortex%22&format=json&resultType=core&pageSize=10
-commons-plates https://commons.wikimedia.org/w/api.php?action=query&titles=File%3AGray677.png%7CFile%3AGray678.png%7CFile%3AGray679.png%7CFile%3AGray680.png%7CFile%3AGray681.png%7CFile%3AGray682.png%7CFile%3AGray683.png%7CFile%3AGray684.png%7CFile%3AGray685.png%7CFile%3AGray686.png%7CFile%3AGray687.png%7CFile%3AGray688.png%7CFile%3AGray704.png%7CFile%3AGray707.png%7CFile%3AGray708.png%7CFile%3AGray715.png%7CFile%3AGray717.png%7CFile%3AGray720.png%7CFile%3AGray721.png%7CFile%3AGray726.png%7CFile%3AGray727.png%7CFile%3AGray728.png%7CFile%3AGray729.png%7CFile%3AGray730.png%7CFile%3AGray734.png&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata&iiurlwidth=1400&format=json
+# Round 2c: plate images
+plate-Gray677 https://upload.wikimedia.org/wikipedia/commons/f/fc/Gray677.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+plate-Gray678 https://upload.wikimedia.org/wikipedia/commons/d/d8/Gray678.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+plate-Gray704 https://upload.wikimedia.org/wikipedia/commons/9/97/Gray704.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+plate-Gray707 https://upload.wikimedia.org/wikipedia/commons/2/23/Gray707.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+plate-Gray715 https://upload.wikimedia.org/wikipedia/commons/d/d7/Gray715.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+plate-Gray717 https://upload.wikimedia.org/wikipedia/commons/2/20/Gray717.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+plate-Gray720 https://upload.wikimedia.org/wikipedia/commons/2/22/Gray720.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+plate-Gray721 https://upload.wikimedia.org/wikipedia/commons/f/fa/Gray721.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+plate-Gray727 https://upload.wikimedia.org/wikipedia/commons/9/9b/Gray727.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+plate-Gray728 https://upload.wikimedia.org/wikipedia/commons/4/44/Gray728.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+plate-Gray729 https://upload.wikimedia.org/wikipedia/commons/b/b4/Gray729.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
