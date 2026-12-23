@@ -139,7 +139,7 @@ const ba = mk(BA_SRC);
 const BA_CLAIMS = [
   ba("A1", "There are 22 Belgian enclaves inside the Netherlands.", ["bt", "22 tiny Belgian enclaves are located within the Netherlands"], ["wi", "there are 22 Belgian exclaves fully within the Netherlands"]),
   ba("A2", "Seven Dutch enclaves sit inside the Belgian enclaves.", ["bt", "seven Dutch enclaves sitting inside the Belgian enclaves"], ["wi", "There are also seven Dutch enclaves within the Belgian exclaves"]),
-  ba("A3", "The split goes back to 1198, when the lord of Breda sided with the Duke of Brabant; that seeded the enclaves.", ["vb", "kiest in 1198 de zijde van de hertog van Brabant"], ["vb", "kiem van de enclavesituatie"], ["wi", "between the Lords of Breda and the Dukes of Brabant"]),
+  ba("A3", "The split goes back to 1198, when the lord of Breda sided with the Duke of Brabant; that seeded the enclaves.", ["vb", "kiest in 1198 de zijde van de hertog van Brabant"], ["vb", "bebouwde gronden houdt hij in eigen beheer"], ["vb", "kiem van de enclavesituatie"], ["wi", "land-swaps and sales between the Lords of Breda and the Dukes of Brabant"]),
   ba("A4", "The border between the Netherlands and Belgium was set in 1843, around the cluster of enclaves.", ["vb", "in 1843 de grens tussen Nederland en Belgi"], ["vb", "Daar bevond zich immers een cluster van enclaves"], ["vb", "Een gat in de grens"], ["wi", "the Treaty of Maastricht in 1843"]),
   ba("A5", "The border runs straight through a front door.", ["bt", "runs straight through the front door"]),
   ba("A6", "At one house there is a Belgian flag on one side of the door and a Dutch flag on the other.", ["bt", "a Belgian flag on one side of the door and a Dutch flag on the other"]),
@@ -151,30 +151,27 @@ const BA_FILLS = (o = 0.5) => [{ k: "fill", geo: "baarleBE", color: C.zone, outl
 const BA_SLOTS = [
   { id: "hook", scene: 0, variants: [V("This red patch is Belgium, completely surrounded by the Netherlands, and it's one of twenty-two.", ["A1"]), V("This red patch is Belgium, surrounded by the Netherlands, and there are twenty-two of them.", ["A1"])] },
   { id: "holes", scene: 1, variants: [V("Those blue holes inside them are the Netherlands again, seven Dutch pieces sitting inside the Belgian ones.", ["A2"]), V("And the blue holes inside them are Dutch again, seven of them.", ["A2"])] },
-  { id: "why", scene: 2, variants: [V("It goes back to 1198, when a local lord sided with the Duke of Brabant.", ["A3"]), V("It goes back to a lord's choice in 1198.", ["A3"])] },
+  { id: "why", scene: 2, variants: [V("It goes back to 1198, when a local lord and a duke began carving up the land between them.", ["A3"]), V("It goes back to 1198, when a lord and a duke split the land.", ["A3"])] },
   { id: "treaty", scene: 3, variants: [V("When the border was finally set in 1843, it simply skipped this cluster.", ["A4"]), V("In 1843 the new border skipped the whole patchwork.", ["A4"])] },
-  { id: "houses", scene: 4, variants: [V("Today the line even runs straight through front doors.", ["A5"])] },
-  { id: "end", scene: 5, variants: [V("At one house, there's a Belgian flag on one side of the door and a Dutch flag on the other.", ["A6"]), V("One door here has a Belgian flag on one side and a Dutch flag on the other.", ["A6"])] },
+  { id: "end", scene: 4, variants: [V("At one house, there's a Belgian flag on one side of the door and a Dutch flag on the other.", ["A6"]), V("One door here has a Belgian flag on one side and a Dutch flag on the other.", ["A6"])] },
 ];
 const BA_NL = (() => { const p = [...GEO_BA.dutchCounterEnclaves.geometry.coordinates].sort((a, b) => b[0].length - a[0].length)[0][0]; return [p.reduce((s, q) => s + q[0], 0) / p.length, p.reduce((s, q) => s + q[1], 0) / p.length]; })();
 const BA_DUTCH = [BA_TOWN[0] + 0.02, BA_TOWN[1] - 0.03], BA_MAINLAND = [4.92, 51.385];   // open Dutch farmland south-east of the cluster; mainland Belgium (Weelde/Merksplas side)
 const BA_SCENES = [
   { kind: "hook", objective: "Close on the largest Belgian enclave: red Belgium with blue Dutch holes inside", background: "satellite imagery", cam: { at: BA_BIG, z: 13.2 },
-    overlays: [...BA_FILLS(0.35), L(BA_BIG, "Belgium", "zone", 0.4, -40), K(L(BA_DUTCH, "Netherlands", "country", 1.0), "Netherlands")] },
+    overlays: [...BA_FILLS(0.35), L(BA_BIG, "Belgium", "zone", 0.4, -40), K(L(BA_DUTCH, "Netherlands", "country", 1.0), "Netherlands"), K(L(BA_BIG, "22 Belgian pieces", "zone", 2.0, -110), "twenty-two")] },
   { kind: "holes", objective: "Pull out to all 22 Belgian pieces with the Dutch holes inside", background: "satellite imagery", cam: { at: BA_ALL, z: 12.9 },
-    overlays: [...BA_FILLS(0.35), K(L(BA_NL, "7 Dutch pieces inside", "place", 0.9, 50), "seven"), L(BA_BIG, "22 Belgian pieces", "zone", 0.3, -40)] },
+    overlays: [...BA_FILLS(0.35), K(L(BA_NL, "7 Dutch pieces inside", "place", 0.9, 120), "seven"), L(BA_BIG, "22 Belgian pieces", "zone", 0.1, -110)] },
   { kind: "why", objective: "Higher view of the town and the countryside around it", background: "satellite imagery", cam: { at: BA_ALL, z: 12.4 },
-    overlays: [...BA_FILLS(0.35), K(L(BA_TOWN, "1198: a lord picks a side", "zone", 0.5, -40), "1198")] },
+    overlays: [...BA_FILLS(0.35), K(L(BA_TOWN, "1198: land split up", "zone", 0.5, -40), "1198")] },
   { kind: "treaty", objective: "Pull south: mainland Belgium below, the cluster left out of the 1843 border", background: "satellite imagery", cam: { at: [BA_TOWN[0] - 0.01, BA_TOWN[1] - 0.03], z: 11.6 },
-    overlays: [...BA_FILLS(0.35), K(L(BA_MAINLAND, "Belgium", "country", 0.4), "border"), K(L(BA_TOWN, "1843: the border skips it", "zone", 0.5, -40), "1843"), L([BA_TOWN[0] + 0.035, BA_TOWN[1] - 0.006], "Netherlands", "country", 1.2)] },
-  { kind: "houses", objective: "Back in on the town centre where the border crosses buildings", background: "satellite imagery", cam: { at: BA_TOWN, z: 13.2 },
-    overlays: [...BA_FILLS(0.3), K({ k: "point", at: BA_TOWN, color: C.route, r: 12, pulse: true, t: 0.3 }, "line"), K(L(BA_TOWN, "Border through front doors", "place", 0.5, 50), "front")] },
+    overlays: [...BA_FILLS(0.35), K(L(BA_MAINLAND, "Belgium", "country", 0.4), "border"), K(L(BA_TOWN, "1843: the border skips it", "zone", 0.5, -40), "1843") ] },
   { kind: "end", objective: "Slide across the centre, the front-door rule", background: "satellite imagery", cam: { at: [BA_TOWN[0] + 0.004, BA_TOWN[1] + 0.002], z: 13.2 },
-    overlays: [...BA_FILLS(0.3), K(L(BA_TOWN, "One door, two flags", "zone", 0.5, -50), "door")] },
+    overlays: [...BA_FILLS(0.3), K({ k: "point", at: BA_TOWN, color: C.route, r: 12, pulse: true, t: 0.3 }, "house"), K(L(BA_TOWN, "One door, two flags", "zone", 0.5, -50), "door")] },
 ];
 const BA_META = {
   title: "Why Belgium Is Scattered Inside the Netherlands",
-  description: "Baarle-Hertog is made of 22 Belgian enclaves inside the Netherlands, with seven Dutch enclaves inside those. The patchwork goes back to 1198, when the lord of Breda sided with the Duke of Brabant; when the border was set in 1843 it skipped the cluster, and at one house it runs straight through the front door."
+  description: "Baarle-Hertog is made of 22 Belgian enclaves inside the Netherlands, with seven Dutch enclaves inside those. The patchwork goes back to 1198, when the lord of Breda and the Duke of Brabant began dividing the land; when the border was set in 1843 it skipped the cluster. At one house there is a Belgian flag on one side of the door and a Dutch flag on the other."
     + credits([BA_SRC.vb.url, BA_SRC.bt.url]) + "\nBoundaries: © OpenStreetMap contributors (ODbL).\n\n#Shorts #geography #maps #Belgium #HiddenPast",
   tags: ["Baarle-Hertog", "Baarle-Nassau", "enclave", "Belgium", "Netherlands", "border", "geography", "maps", "Hidden Past"],
 };
@@ -184,6 +181,7 @@ const CA_SRC = {
   // The Local passed the claim check at 12:5x UTC on 2026-12-23 (run 51339135685), then refused GitHub Actions (403) twice; Malay Mail's copy of the
   // same AFP report refused too. Not worked around any further: rerun later.
   tl: { id: "the-local-campione-2019", url: "https://www.thelocal.it/20190526/high-stakes-for-enclave-as-europes-biggest-casino-goes-bust", name: "The Local Italy (AFP), High stakes for enclave as Europe's biggest casino goes bust (2019)" },
+  gg: { id: "ggb-casino-campione-2022", url: "https://ggbmagazine.com/articles/casino-di-campione-reopens-with-novomatic-products/", name: "Global Gaming Business, Casino di Campione reopens (2022)" },
   lu: { id: "luxembourg-logistics-campione-2020", url: "https://logistics.public.lu/en/actualites/2020/campione-italia-waters-lake-lugano-eu-1-jan-2020.html", name: "Luxembourg government logistics portal, Campione d'Italia in the EU customs union (2020)" },
   wi: { id: "wiki-campione", url: "https://en.wikipedia.org/wiki/Campione_d%27Italia", api: "Campione d'Italia" },
 };
@@ -192,7 +190,7 @@ const CA_CLAIMS = [
   ca("C1", "Campione d'Italia is an Italian enclave inside Switzerland, in the canton of Ticino.", ["tl", "sovereign Italian territory inside southern Switzerland"], ["wi", "it is an enclave surrounded by the Swiss canton of Ticino"]),
   ca("C2", "It is a tiny Italian enclave on the shores of Lake Lugano.", ["tl", "a tiny Italian enclave on the shores of Switzerland's Lake Lugano"], ["wi", "Located on the shores of Lake Lugano"]),
   ca("C5", "Its roughly 2,000 inhabitants pay taxes to Italy, but almost everything else is Swiss, including the currency.", ["tl", "1,961 inhabitants"], ["tl", "Inhabitants pay taxes to Italy, but almost everything else is Swiss"], ["tl", "including the currency"]),
-  ca("C6", "Its main source of income, a giant casino, went bankrupt and a court in Como ordered it to close.", ["tl", "its main source of income"], ["tl", "went bankrupt"], ["tl", "a local Italian court in Como ordered the casino to close"]),
+  ca("C6", "Its main source of income, a giant casino, went bankrupt and a court in Como ordered it to close.", ["tl", "its main source of income"], ["tl", "went bankrupt"], ["tl", "a local Italian court in Como ordered the casino to close"], ["gg", "the abrupt closure in 2018"]),
   ca("C7", "In May 2019 it was due to join the EU customs area the next year; on 1 January 2020 it formally became part of the EU customs territory.", ["tl", "Next year, the enclave is due to become part of the European Union customs area"], ["lu", "Since 1 January 2020"], ["lu", "included in the customs territory of the European Union"], ["wi", "on 1 January 2020"], ["wi", "it formally became part of the EU customs territory"]),
 ];
 const CA_C = (() => { const b = GEO_CA.campione_bbox; return [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]; })(), LANZO = GEO_CA.coords["Lanzo d'Intelvi"];
@@ -202,7 +200,7 @@ const CA_SLOTS = [
   { id: "hook", scene: 0, variants: [V("This town is completely surrounded by Switzerland, but it's actually part of Italy.", ["C1"]), V("This town is surrounded by Switzerland, but it's part of Italy.", ["C1"])] },
   { id: "where", scene: 1, variants: [V("It's a tiny Italian enclave on the shore of Lake Lugano.", ["C2"])] },
   { id: "money", scene: 2, variants: [V("Its roughly 2,000 residents pay taxes to Italy, but almost everything else is Swiss, even the money.", ["C5"]), V("Its 2,000 residents pay Italian taxes, but almost everything else is Swiss.", ["C5"])] },
-  { id: "casino", scene: 3, variants: [V("Its main source of income was a giant casino, until it went bankrupt and a court ordered it shut.", ["C6"]), V("Its giant casino paid the bills, until a court ordered it shut.", ["C6"])] },
+  { id: "casino", scene: 3, variants: [V("Its main source of income was a giant casino, until it went bankrupt and shut in 2018.", ["C6"]), V("Its giant casino paid the bills, until it went bankrupt in 2018.", ["C6"])] },
   { id: "end", scene: 4, variants: [V("Then in 2020, it joined the EU's customs area, while still surrounded by Switzerland.", ["C7", "C1"]), V("In 2020 it joined the EU customs area, still inside Switzerland.", ["C7", "C1"])] },
 ];
 const CA_SCENES = [
@@ -213,14 +211,14 @@ const CA_SCENES = [
   { kind: "money", objective: "The town with the population and currency", background: "satellite imagery", cam: { at: [CA_C[0], CA_C[1] + 0.006], z: 13.8 },
     overlays: [CA_FILL(0.3), K(L(CA_C, "About 2,000 people", "zone", 0.4, -40), "2000"), K(L([CA_C[0], CA_C[1] - 0.004], "Taxes: Italy · Money: Swiss", "place", 1.4, 40), "Swiss")] },
   { kind: "casino", objective: "Slide along the lakefront with the casino label", background: "satellite imagery", cam: { at: [CA_C[0] + 0.004, CA_C[1] - 0.002], z: 13.2 },
-    overlays: [CA_FILL(0.3), K(L(CA_C, "Giant casino", "zone", 0.4, -40), "casino"), K(L([CA_C[0], CA_C[1] - 0.004], "Bankrupt, shut by court", "place", 1.4, 40), "bankrupt")] },
+    overlays: [CA_FILL(0.3), K(L(CA_C, "Giant casino", "zone", 0.4, -40), "casino"), K(L([CA_C[0], CA_C[1] - 0.004], "Bankrupt, shut in 2018", "place", 1.4, 40), "bankrupt")] },
   { kind: "end", objective: "Pull back over the lake: Italy's piece inside Switzerland", background: "satellite imagery", cam: { at: CA_WIDE, z: 11.8 },
     overlays: [CA_FILL(0.35), K(L(CA_C, "EU customs area, 2020", "zone", 0.5, -40), "customs"), L([CA_C[0] + 0.03, CA_C[1] + 0.04], "Switzerland", "country", 0.9), L([LANZO[0] + 0.03, LANZO[1] + 0.01], "Italy", "country", 1.2)] },
 ];
 const CA_META = {
   title: "This Italian Town Is Surrounded by Switzerland",
-  description: "Campione d'Italia is an Italian enclave on Lake Lugano, surrounded by Switzerland. Its residents pay taxes to Italy but almost everything else is Swiss; its giant casino went bankrupt and was ordered shut, and in 2020 it joined the EU customs area."
-    + credits([CA_SRC.tl.url, CA_SRC.lu.url, CA_SRC.wi.url]) + "\nBoundaries: © OpenStreetMap contributors (ODbL).\n\n#Shorts #geography #maps #Italy #HiddenPast",
+  description: "Campione d'Italia is an Italian enclave on Lake Lugano, surrounded by Switzerland. Its residents pay taxes to Italy but almost everything else is Swiss; its giant casino went bankrupt and shut in 2018 (it reopened in 2022), and in 2020 it joined the EU customs area."
+    + credits([CA_SRC.tl.url, CA_SRC.lu.url, CA_SRC.gg.url, CA_SRC.wi.url]) + "\nBoundaries: © OpenStreetMap contributors (ODbL).\n\n#Shorts #geography #maps #Italy #HiddenPast",
   tags: ["Campione d'Italia", "enclave", "Italy", "Switzerland", "Lake Lugano", "border", "geography", "maps", "Hidden Past"],
 };
 
