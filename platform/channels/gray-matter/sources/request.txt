@@ -1,16 +1,6 @@
-# Round 2: three topics. Searched by exact title; Commons searched for public-domain plates.
-tickle-1998 https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Central%20cancellation%20of%20self-produced%20tickle%20sensation%22&format=json&resultType=core
-tickle-1999 https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Spatio-temporal%20prediction%20modulates%20the%20perception%20of%20self-produced%20stimuli%22&format=json&resultType=core
-tickle-2000 https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Why%20can%27t%20you%20tickle%20yourself%22&format=json&resultType=core
-tickle-cerebellum https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22The%20cerebellum%20is%20involved%20in%20predicting%20the%20sensory%20consequences%20of%20action%22&format=json&resultType=core
-juggle-2004 https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Neuroplasticity:%20changes%20in%20grey%20matter%20induced%20by%20training%22&format=json&resultType=core
-juggle-2004b https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1038/427311a&format=json&resultType=core
-juggle-elderly https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Training-induced%20brain%20structure%20changes%20in%20the%20elderly%22&format=json&resultType=core
-phantom-mirror-2007 https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Mirror%20therapy%20for%20phantom%20limb%20pain%22%20AND%20PUB_YEAR:2007&format=json&resultType=core
-phantom-flor-1995 https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Phantom-limb%20pain%20as%20a%20perceptual%20correlate%20of%20cortical%20reorganization%22&format=json&resultType=core
-phantom-rama-1996 https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Synaesthesia%20in%20phantom%20limbs%20induced%20with%20mirrors%22&format=json&resultType=core
-phantom-rama-1992 https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Perceptual%20correlates%20of%20massive%20cortical%20reorganization%22&format=json&resultType=core
-commons-cerebellum https://commons.wikimedia.org/w/api.php?action=query&list=search&srnamespace=6&srsearch=Gray%27s%20anatomy%20cerebellum&srlimit=20&format=json
-commons-lateral https://commons.wikimedia.org/w/api.php?action=query&list=search&srnamespace=6&srsearch=Gray728&srlimit=20&format=json
-commons-gray-brain https://commons.wikimedia.org/w/api.php?action=query&list=search&srnamespace=6&srsearch=Gray%20brain%20lateral%20surface%20lobes&srlimit=20&format=json
-commons-motor https://commons.wikimedia.org/w/api.php?action=query&list=search&srnamespace=6&srsearch=Gray%20central%20sulcus%20motor%20area&srlimit=20&format=json
+# Round 2b
+juggle-pubmed https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=14737157&retmode=text&rettype=abstract
+phantom-chan-pubmed https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=18032777&retmode=text&rettype=abstract
+phantom-facehand https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ABSTRACT:%22face%20area%22%20AND%20ABSTRACT:%22hand%20area%22%20AND%20ABSTRACT:amputation&format=json&resultType=core&pageSize=8
+phantom-facehand2 https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ABSTRACT:%22adjacent%22%20AND%20ABSTRACT:%22face%22%20AND%20ABSTRACT:%22hand%22%20AND%20ABSTRACT:%22phantom%22%20AND%20ABSTRACT:%22cortex%22&format=json&resultType=core&pageSize=10
+commons-plates https://commons.wikimedia.org/w/api.php?action=query&titles=File%3AGray677.png%7CFile%3AGray678.png%7CFile%3AGray679.png%7CFile%3AGray680.png%7CFile%3AGray681.png%7CFile%3AGray682.png%7CFile%3AGray683.png%7CFile%3AGray684.png%7CFile%3AGray685.png%7CFile%3AGray686.png%7CFile%3AGray687.png%7CFile%3AGray688.png%7CFile%3AGray704.png%7CFile%3AGray707.png%7CFile%3AGray708.png%7CFile%3AGray715.png%7CFile%3AGray717.png%7CFile%3AGray720.png%7CFile%3AGray721.png%7CFile%3AGray726.png%7CFile%3AGray727.png%7CFile%3AGray728.png%7CFile%3AGray729.png%7CFile%3AGray730.png%7CFile%3AGray734.png&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata&iiurlwidth=1400&format=json
