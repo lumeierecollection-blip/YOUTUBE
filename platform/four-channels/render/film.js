@@ -471,7 +471,7 @@ const DIAGRAM = {
   },
 
   seats(shot, u) {
-    const sides = [['UNITED STATES', '#6f9fc8', ['Roosevelt', 'Hopkins', 'Harriman', 'Bohlen']], ['BRITAIN', '#c98a3a', ['Churchill', 'Eden', 'Clark Kerr', 'Birse']], ['SOVIET UNION', '#b4604c', ['Stalin', 'Molotov', 'Pavlov']]];
+    const sides = [['UNITED STATES', '#6f9fc8', ['Roosevelt', 'Bohlen']], ['BRITAIN', '#c98a3a', ['Churchill', 'Eden']], ['SOVIET UNION', '#b4604c', ['Stalin', 'Molotov']]];
     const people = sides.flatMap(([, c, names]) => names.map(n => [n, c]));
     const turn = -2 * Math.PI * (1 - smooth(u / 0.8));
     let s = wood + `<ellipse cx="960" cy="540" rx="520" ry="270" fill="#5a3d27" stroke="#c9a476" stroke-width="10"/>`;
@@ -480,7 +480,7 @@ const DIAGRAM = {
       s += `<circle cx="${f1(x)}" cy="${f1(y)}" r="38" fill="${c}" stroke="#f3efe4" stroke-width="4"/>` + text(x, y + 76, name, 34);
     });
     sides.forEach(([name, c], i) => { s += `<circle cx="760" cy="${480 + i * 62}" r="14" fill="${c}"/>` + text(790, 491 + i * 62, name, 32, '#f3efe4', ''); });
-    s += text(960, 1050, 'names from the American minutes; seating positions illustrative', 24, '#d8cfc0');
+    s += text(960, 1050, 'the six people the American minutes name; seating positions illustrative', 24, '#d8cfc0');
     return art(s);
   },
 

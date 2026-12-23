@@ -230,7 +230,7 @@ with sync_playwright() as p:
                                     "credit": assets[asset].get("credit", ""),
                                     "mark": [(r["x0"] - x) / width, (r["y0"] - y) / height, (r["x1"] - x) / width, (r["y1"] - y) / height]}
         if asset == "tehran-political":
-            missing = [s for s in ("Roosevelt", "Hopkins", "Harriman", "Bohlen", "Churchill", "Eden", "Clark Kerr", "Birse", "Stalin", "Molotov", "Pavlov")
+            missing = [s for s in ("President", "Bohlen", "Prime Minister", "Eden", "Stalin", "Molotov")
                        if s.lower() not in r["text"].lower()]
             if missing:
                 raise SystemExit(f"names on the seating plan are not on {url}: {missing}")
