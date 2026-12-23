@@ -1,0 +1,118 @@
+name: Dopamine Loop hook remakes
+
+# Remakes of the public @dopamineloop1 Shorts with stronger hooks, through the repo's Dopamine Loop setup (fixed-short path, character rig).
+# Mode comes from platform/channels/dopamine-loop/hooks/request.json:
+#   {"mode":"sources"} fetches the PubMed records the scripts quote; {"mode":"render","stories":["quiet-room", ...]} renders those stories.
+# No YouTube credentials and no upload step: it cannot post. Results are committed to claude/dopamine-loop-hooks-out.
+on:
+  push:
+    branches: ["claude/dopamine-loop-hooks"]
+    paths: ["platform/channels/dopamine-loop/hooks/request.json"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dopamine-loop-hooks
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.p.outputs.mode }}
+      stories: ${{ steps.p.outputs.stories }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: platform/channels/dopamine-loop/hooks/request.json }
+      - id: p
+        run: |
+          f=platform/channels/dopamine-loop/hooks/request.json
+          echo "mode=$(jq -r '.mode' $f)" >> "$GITHUB_OUTPUT"
+          echo "stories=$(jq -c '.stories // ["none"]' $f)" >> "$GITHUB_OUTPUT"
+
+  sources:
+    needs: plan
+    if: needs.plan.outputs.mode == 'sources'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - run: node platform/channels/dopamine-loop/hooks/fetch-sources.mjs "$RUNNER_TEMP/sources"
+      - name: Commit to claude/dopamine-loop-hooks-out
+        env: { TOKEN: "${{ github.token }}" }
+        run: |
+          SRC="$RUNNER_TEMP/sources"; cd "$RUNNER_TEMP"; mkdir outrepo; cd outrepo
+          git init -q; git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          OUTB=claude/dopamine-loop-hooks-out
+          if git fetch -q --depth 1 origin "$OUTB"; then git checkout -q -b "$OUTB" FETCH_HEAD; else git checkout -q --orphan "$OUTB"; fi
+          rm -rf sources; cp -r "$SRC" sources
+          git add -A; git commit -q -m "dopamine-loop-hooks sources, run ${GITHUB_RUN_ID}" || exit 0
+          for i in 1 2 3 4; do git push -q origin "HEAD:$OUTB" && break; git fetch -q --depth 1 origin "$OUTB" && git rebase -q FETCH_HEAD || true; sleep 5; done
+
+  render:
+    needs: plan
+    if: needs.plan.outputs.mode == 'render'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        story: ${{ fromJson(needs.plan.outputs.stories) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            src/skills/remotion-render/package-lock.json
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install tools
+        run: |
+          retry() { for pause in 20 60 120 0; do "$@" && return 0; [ "$pause" = 0 ] && return 1; echo "retrying in ${pause}s"; sleep "$pause"; done; }
+          install() { npm ci --no-audit --no-fund || npm install --no-audit --no-fund; }
+          retry install
+          cd src/skills/remotion-render
+          retry install
+          cd "$GITHUB_WORKSPACE"
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg bc jq
+          pip3 install --quiet edge-tts faster-whisper "av==15.1.0"
+      - uses: browser-actions/setup-chrome@v1
+        id: chrome
+        with: { chrome-version: stable }
+      - name: Render the story
+        timeout-minutes: 55
+        env:
+          CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
+          REMOTION_CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+          RENDER_CONCURRENCY: "2"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+          STORY: ${{ matrix.story }}
+        run: |
+          set -o pipefail
+          node platform/channels/dopamine-loop/hooks/render-story.mjs "$STORY" 2>&1 | tee "$RUNNER_TEMP/render.log"
+      - name: Commit to claude/dopamine-loop-hooks-out
+        if: always()
+        env: { TOKEN: "${{ github.token }}", STORY: "${{ matrix.story }}" }
+        run: |
+          SRC=$(ls -d "$GITHUB_WORKSPACE"/output/previews/dopamine-loop/hooks-* 2>/dev/null | head -1)
+          cd "$RUNNER_TEMP"; mkdir outrepo; cd outrepo
+          git init -q; git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          OUTB=claude/dopamine-loop-hooks-out
+          if git fetch -q --depth 1 origin "$OUTB"; then git checkout -q -b "$OUTB" FETCH_HEAD; else git checkout -q --orphan "$OUTB"; fi
+          D="render/$STORY/${GITHUB_RUN_ID}"; rm -rf "render/$STORY"; mkdir -p "$D"
+          cp "$RUNNER_TEMP/render.log" "$D/" || true
+          if [ -n "$SRC" ]; then cp -r "$SRC"/. "$D/"; find "$D" -name '*.job.json' -delete; fi
+          git add -A; git commit -q -m "dopamine-loop-hooks render of ${STORY}, run ${GITHUB_RUN_ID}" || exit 0
+          for i in 1 2 3 4 5 6; do git push -q origin "HEAD:$OUTB" && break; git fetch -q --depth 1 origin "$OUTB" && git rebase -q FETCH_HEAD || true; sleep $((RANDOM % 10 + 5)); done
