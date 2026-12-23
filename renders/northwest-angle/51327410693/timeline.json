@@ -1,0 +1,1168 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "objective": "The Angle filled red north of the 49th parallel",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          -94.95,
+          49.2
+        ],
+        "z": 9.6
+      },
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "angle",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.5,
+          "keep": true,
+          "t": 0.2
+        },
+        {
+          "k": "line",
+          "coords": [
+            [
+              -97.4,
+              49
+            ],
+            [
+              -93.4,
+              49
+            ]
+          ],
+          "color": "#FFFFFF",
+          "width": 4,
+          "dash": [
+            3,
+            2
+          ],
+          "d": 1.4,
+          "t": 0.5,
+          "casing": false
+        },
+        {
+          "k": "label",
+          "at": [
+            -94.95,
+            49.2
+          ],
+          "text": "Northwest Angle",
+          "kind": "zone",
+          "t": 0.6,
+          "dy": 0,
+          "dx": 0,
+          "keep": false
+        },
+        {
+          "k": "label",
+          "at": [
+            -95.2,
+            49
+          ],
+          "text": "49th parallel",
+          "kind": "place",
+          "t": 1.4,
+          "dy": 34,
+          "dx": 0,
+          "keep": false
+        },
+        {
+          "k": "label",
+          "at": [
+            -94.6,
+            49.5
+          ],
+          "text": "Canada",
+          "kind": "country",
+          "t": 1,
+          "dy": 0,
+          "dx": 0,
+          "keep": false
+        },
+        {
+          "k": "label",
+          "at": [
+            -95.1,
+            48.88
+          ],
+          "text": "Minnesota",
+          "kind": "country",
+          "t": 1.2,
+          "dy": 0,
+          "dx": 0,
+          "keep": false
+        }
+      ],
+      "from": 0,
+      "to": 260,
+      "start_s": 0,
+      "end_s": 8.666666666666666
+    },
+    {
+      "id": "s2",
+      "kind": "treaty",
+      "objective": "The whole lake outlined; a line from its northwest corner runs due west",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          -94.9,
+          49.25
+        ],
+        "z": 8.3
+      },
+      "overlays": [
+        {
+          "k": "line",
+          "geo": "lakeRing",
+          "color": "#58A6FF",
+          "width": 4,
+          "d": 1.2,
+          "t": 0.2,
+          "casing": false
+        },
+        {
+          "k": "label",
+          "at": [
+            -94.55,
+            49.25
+          ],
+          "text": "Lake of the Woods",
+          "kind": "water",
+          "t": 0.4,
+          "dy": 0,
+          "dx": 0,
+          "keep": false
+        },
+        {
+          "k": "point",
+          "at": [
+            -95.1533889,
+            49.3844722
+          ],
+          "color": "#FFD23F",
+          "r": 12,
+          "pulse": true,
+          "t": 1
+        },
+        {
+          "k": "line",
+          "coords": [
+            [
+              -95.1533889,
+              49.3844722
+            ],
+            [
+              -96.75338889999999,
+              49.3844722
+            ]
+          ],
+          "color": "#FFD23F",
+          "width": 7,
+          "dash": [
+            2,
+            1.4
+          ],
+          "d": 1.6,
+          "t": 1.6,
+          "arrow": true,
+          "casing": false
+        },
+        {
+          "k": "label",
+          "at": [
+            -96.0533889,
+            49.3844722
+          ],
+          "text": "1783: due west",
+          "kind": "place",
+          "t": 2.2,
+          "dy": -34,
+          "dx": 0,
+          "keep": false
+        }
+      ],
+      "from": 260,
+      "to": 461,
+      "start_s": 8.666666666666666,
+      "end_s": 15.366666666666667
+    },
+    {
+      "id": "s3",
+      "kind": "egg",
+      "objective": "A schematic egg over the real lake: what the negotiators' map suggested",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          -94.6,
+          49.25
+        ],
+        "z": 8.2
+      },
+      "overlays": [
+        {
+          "k": "line",
+          "geo": "lakeRing",
+          "color": "#58A6FF",
+          "width": 3,
+          "d": 0.6,
+          "t": 0.1,
+          "casing": false
+        },
+        {
+          "k": "line",
+          "coords": [
+            [
+              -94.02000000000001,
+              49.18
+            ],
+            [
+              -94.02228318114496,
+              49.21137606738915
+            ],
+            [
+              -94.02911534819268,
+              49.24251334396009
+            ],
+            [
+              -94.04044450422657,
+              49.273174856236906
+            ],
+            [
+              -94.05618442752846,
+              49.30312725159724
+            ],
+            [
+              -94.07621532777802,
+              49.33214257422665
+            ],
+            [
+              -94.10038475772934,
+              49.36
+            ],
+            [
+              -94.1285087734266,
+              49.38648751708638
+            ],
+            [
+              -94.16037333412862,
+              49.411403539487154
+            ],
+            [
+              -94.19573593128807,
+              49.43455844122715
+            ],
+            [
+              -94.23432743418807,
+              49.455775999522835
+            ],
+            [
+              -94.27585413818937,
+              49.474894735944034
+            ],
+            [
+              -94.32000000000001,
+              49.4917691453624
+            ],
+            [
+              -94.36642904295559,
+              49.506270803333194
+            ],
+            [
+              -94.4147879140046,
+              49.51828934348293
+            ],
+            [
+              -94.46470857293849,
+              49.52773329746407
+            ],
+            [
+              -94.51581109339985,
+              49.53453079108439
+            ],
+            [
+              -94.5677065543514,
+              49.53863009131303
+            ],
+            [
+              -94.62,
+              49.54
+            ],
+            [
+              -94.6722934456486,
+              49.53863009131303
+            ],
+            [
+              -94.72418890660016,
+              49.53453079108439
+            ],
+            [
+              -94.77529142706152,
+              49.52773329746407
+            ],
+            [
+              -94.8252120859954,
+              49.51828934348293
+            ],
+            [
+              -94.87357095704442,
+              49.506270803333194
+            ],
+            [
+              -94.92,
+              49.4917691453624
+            ],
+            [
+              -94.96414586181064,
+              49.474894735944034
+            ],
+            [
+              -95.00567256581193,
+              49.455775999522835
+            ],
+            [
+              -95.04426406871194,
+              49.43455844122715
+            ],
+            [
+              -95.07962666587139,
+              49.411403539487154
+            ],
+            [
+              -95.1114912265734,
+              49.38648751708638
+            ],
+            [
+              -95.13961524227066,
+              49.36
+            ],
+            [
+              -95.163784672222,
+              49.33214257422665
+            ],
+            [
+              -95.18381557247154,
+              49.30312725159724
+            ],
+            [
+              -95.19955549577344,
+              49.273174856236906
+            ],
+            [
+              -95.21088465180733,
+              49.24251334396009
+            ],
+            [
+              -95.21771681885505,
+              49.21137606738915
+            ],
+            [
+              -95.22,
+              49.18
+            ],
+            [
+              -95.21771681885505,
+              49.148623932610846
+            ],
+            [
+              -95.21088465180733,
+              49.11748665603991
+            ],
+            [
+              -95.19955549577344,
+              49.08682514376309
+            ],
+            [
+              -95.18381557247154,
+              49.05687274840276
+            ],
+            [
+              -95.163784672222,
+              49.02785742577335
+            ],
+            [
+              -95.13961524227066,
+              49
+            ],
+            [
+              -95.1114912265734,
+              48.97351248291362
+            ],
+            [
+              -95.07962666587139,
+              48.948596460512846
+            ],
+            [
+              -95.04426406871194,
+              48.925441558772846
+            ],
+            [
+              -95.00567256581193,
+              48.904224000477164
+            ],
+            [
+              -94.96414586181064,
+              48.885105264055966
+            ],
+            [
+              -94.92,
+              48.8682308546376
+            ],
+            [
+              -94.87357095704442,
+              48.853729196666805
+            ],
+            [
+              -94.8252120859954,
+              48.84171065651707
+            ],
+            [
+              -94.77529142706152,
+              48.83226670253593
+            ],
+            [
+              -94.72418890660016,
+              48.82546920891561
+            ],
+            [
+              -94.6722934456486,
+              48.82136990868697
+            ],
+            [
+              -94.62,
+              48.82
+            ],
+            [
+              -94.5677065543514,
+              48.82136990868697
+            ],
+            [
+              -94.51581109339985,
+              48.82546920891561
+            ],
+            [
+              -94.46470857293849,
+              48.83226670253593
+            ],
+            [
+              -94.4147879140046,
+              48.84171065651707
+            ],
+            [
+              -94.36642904295559,
+              48.853729196666805
+            ],
+            [
+              -94.32000000000001,
+              48.8682308546376
+            ],
+            [
+              -94.27585413818937,
+              48.885105264055966
+            ],
+            [
+              -94.23432743418807,
+              48.904224000477164
+            ],
+            [
+              -94.19573593128807,
+              48.925441558772846
+            ],
+            [
+              -94.16037333412862,
+              48.948596460512846
+            ],
+            [
+              -94.1285087734266,
+              48.97351248291362
+            ],
+            [
+              -94.10038475772934,
+              49
+            ],
+            [
+              -94.07621532777802,
+              49.02785742577335
+            ],
+            [
+              -94.05618442752846,
+              49.05687274840276
+            ],
+            [
+              -94.04044450422657,
+              49.08682514376309
+            ],
+            [
+              -94.02911534819268,
+              49.11748665603991
+            ],
+            [
+              -94.02228318114496,
+              49.148623932610846
+            ],
+            [
+              -94.02000000000001,
+              49.18
+            ]
+          ],
+          "color": "#FFD23F",
+          "width": 6,
+          "dash": [
+            2,
+            1.6
+          ],
+          "d": 1.2,
+          "t": 0.3,
+          "casing": false
+        },
+        {
+          "k": "label",
+          "at": [
+            -94.62,
+            49.62
+          ],
+          "text": "Schematic, not the map itself",
+          "kind": "place",
+          "t": 0.9,
+          "dy": 0,
+          "dx": 0,
+          "keep": false
+        }
+      ],
+      "from": 461,
+      "to": 578,
+      "start_s": 15.366666666666667,
+      "end_s": 19.266666666666666
+    },
+    {
+      "id": "s4",
+      "kind": "fix",
+      "objective": "The 1818 line drawn straight down from the corner to the 49th parallel, then west",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          -95.3,
+          49.15
+        ],
+        "z": 8.8
+      },
+      "overlays": [
+        {
+          "k": "line",
+          "coords": [
+            [
+              -95.1533889,
+              49.3844722
+            ],
+            [
+              -95.1533889,
+              49
+            ],
+            [
+              -97.4,
+              49
+            ]
+          ],
+          "color": "#E5484D",
+          "width": 8,
+          "d": 2,
+          "t": 0.3,
+          "keep": true
+        },
+        {
+          "k": "label",
+          "at": [
+            -95.9,
+            49
+          ],
+          "text": "49th parallel",
+          "kind": "place",
+          "t": 1.4,
+          "dy": 34,
+          "dx": 0,
+          "keep": false
+        },
+        {
+          "k": "label",
+          "at": [
+            -95.3,
+            49.5
+          ],
+          "text": "Canada",
+          "kind": "country",
+          "t": 0.6,
+          "dy": 0,
+          "dx": 0,
+          "keep": false
+        },
+        {
+          "k": "label",
+          "at": [
+            -95.6,
+            48.8
+          ],
+          "text": "Minnesota",
+          "kind": "country",
+          "t": 0.9,
+          "dy": 0,
+          "dx": 0,
+          "keep": false
+        }
+      ],
+      "from": 578,
+      "to": 728,
+      "start_s": 19.266666666666666,
+      "end_s": 24.266666666666666
+    },
+    {
+      "id": "s5",
+      "kind": "end",
+      "objective": "Pull back: the Angle against Canada, the road in from the north",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          -95,
+          49.3
+        ],
+        "z": 8.7
+      },
+      "overlays": [
+        {
+          "k": "label",
+          "at": [
+            -94.95,
+            49.2
+          ],
+          "text": "Northwest Angle",
+          "kind": "zone",
+          "t": 0.3,
+          "dy": 0,
+          "dx": 0,
+          "keep": false
+        },
+        {
+          "k": "label",
+          "at": [
+            -95.5,
+            49.6
+          ],
+          "text": "Canada",
+          "kind": "country",
+          "t": 0.4,
+          "dy": 0,
+          "dx": 0,
+          "keep": false
+        },
+        {
+          "k": "label",
+          "at": [
+            -95.4,
+            48.85
+          ],
+          "text": "Minnesota",
+          "kind": "country",
+          "t": 0.5,
+          "dy": 0,
+          "dx": 0,
+          "keep": false
+        },
+        {
+          "k": "label",
+          "at": [
+            -94.95,
+            49.36
+          ],
+          "text": "Through Canada and back",
+          "kind": "place",
+          "t": 1.2,
+          "dy": -60,
+          "dx": 0,
+          "keep": false
+        }
+      ],
+      "from": 728,
+      "to": 835,
+      "start_s": 24.266666666666666,
+      "end_s": 27.833333333333332
+    }
+  ],
+  "captions": [
+    {
+      "text": "This piece of Minnesota is",
+      "from": 0,
+      "to": 48,
+      "words": [
+        {
+          "text": "This",
+          "from": 0
+        },
+        {
+          "text": "piece",
+          "from": 14
+        },
+        {
+          "text": "of",
+          "from": 20
+        },
+        {
+          "text": "Minnesota",
+          "from": 26
+        },
+        {
+          "text": "is",
+          "from": 34
+        }
+      ]
+    },
+    {
+      "text": "farther north than anywhere else",
+      "from": 48,
+      "to": 105,
+      "words": [
+        {
+          "text": "farther",
+          "from": 48
+        },
+        {
+          "text": "north",
+          "from": 58
+        },
+        {
+          "text": "than",
+          "from": 70
+        },
+        {
+          "text": "anywhere",
+          "from": 77
+        },
+        {
+          "text": "else",
+          "from": 90
+        }
+      ]
+    },
+    {
+      "text": "in the lower 48",
+      "from": 105,
+      "to": 130,
+      "words": [
+        {
+          "text": "in",
+          "from": 105
+        },
+        {
+          "text": "the",
+          "from": 109
+        },
+        {
+          "text": "lower",
+          "from": 112
+        },
+        {
+          "text": "48",
+          "from": 116
+        }
+      ]
+    },
+    {
+      "text": "and the only road in",
+      "from": 139,
+      "to": 169,
+      "words": [
+        {
+          "text": "and",
+          "from": 139
+        },
+        {
+          "text": "the",
+          "from": 143
+        },
+        {
+          "text": "only",
+          "from": 146
+        },
+        {
+          "text": "road",
+          "from": 153
+        },
+        {
+          "text": "in",
+          "from": 163
+        }
+      ]
+    },
+    {
+      "text": "runs through Canada",
+      "from": 169,
+      "to": 203,
+      "words": [
+        {
+          "text": "runs",
+          "from": 169
+        },
+        {
+          "text": "through",
+          "from": 177
+        },
+        {
+          "text": "Canada",
+          "from": 185
+        }
+      ]
+    },
+    {
+      "text": "Blame a bad map",
+      "from": 214,
+      "to": 247,
+      "words": [
+        {
+          "text": "Blame",
+          "from": 214
+        },
+        {
+          "text": "a",
+          "from": 223
+        },
+        {
+          "text": "bad",
+          "from": 229
+        },
+        {
+          "text": "map",
+          "from": 236
+        }
+      ]
+    },
+    {
+      "text": "In 1783 the peace treaty",
+      "from": 260,
+      "to": 310,
+      "words": [
+        {
+          "text": "In",
+          "from": 260
+        },
+        {
+          "text": "1783",
+          "from": 264
+        },
+        {
+          "text": "the",
+          "from": 294
+        },
+        {
+          "text": "peace",
+          "from": 296
+        },
+        {
+          "text": "treaty",
+          "from": 301
+        }
+      ]
+    },
+    {
+      "text": "with Britain ran the border",
+      "from": 310,
+      "to": 345,
+      "words": [
+        {
+          "text": "with",
+          "from": 310
+        },
+        {
+          "text": "Britain",
+          "from": 317
+        },
+        {
+          "text": "ran",
+          "from": 323
+        },
+        {
+          "text": "the",
+          "from": 333
+        },
+        {
+          "text": "border",
+          "from": 340
+        }
+      ]
+    },
+    {
+      "text": "through this lake to its",
+      "from": 345,
+      "to": 382,
+      "words": [
+        {
+          "text": "through",
+          "from": 345
+        },
+        {
+          "text": "this",
+          "from": 356
+        },
+        {
+          "text": "lake",
+          "from": 364
+        },
+        {
+          "text": "to",
+          "from": 371
+        },
+        {
+          "text": "its",
+          "from": 378
+        }
+      ]
+    },
+    {
+      "text": "northwestern corner",
+      "from": 382,
+      "to": 412,
+      "words": [
+        {
+          "text": "northwestern",
+          "from": 382
+        },
+        {
+          "text": "corner",
+          "from": 390
+        }
+      ]
+    },
+    {
+      "text": "then due west to the",
+      "from": 422,
+      "to": 454,
+      "words": [
+        {
+          "text": "then",
+          "from": 422
+        },
+        {
+          "text": "due",
+          "from": 426
+        },
+        {
+          "text": "west",
+          "from": 433
+        },
+        {
+          "text": "to",
+          "from": 445
+        },
+        {
+          "text": "the",
+          "from": 451
+        }
+      ]
+    },
+    {
+      "text": "Mississippi",
+      "from": 454,
+      "to": 461,
+      "words": [
+        {
+          "text": "Mississippi",
+          "from": 454
+        }
+      ]
+    },
+    {
+      "text": "Their map drew the lake",
+      "from": 461,
+      "to": 508,
+      "words": [
+        {
+          "text": "Their",
+          "from": 461
+        },
+        {
+          "text": "map",
+          "from": 471
+        },
+        {
+          "text": "drew",
+          "from": 480
+        },
+        {
+          "text": "the",
+          "from": 500
+        },
+        {
+          "text": "lake",
+          "from": 503
+        }
+      ]
+    },
+    {
+      "text": "like an egg with one",
+      "from": 508,
+      "to": 542,
+      "words": [
+        {
+          "text": "like",
+          "from": 508
+        },
+        {
+          "text": "an",
+          "from": 513
+        },
+        {
+          "text": "egg",
+          "from": 517
+        },
+        {
+          "text": "with",
+          "from": 532
+        },
+        {
+          "text": "one",
+          "from": 535
+        }
+      ]
+    },
+    {
+      "text": "obvious corner",
+      "from": 542,
+      "to": 571,
+      "words": [
+        {
+          "text": "obvious",
+          "from": 542
+        },
+        {
+          "text": "corner",
+          "from": 557
+        }
+      ]
+    },
+    {
+      "text": "So in 1818 the border",
+      "from": 578,
+      "to": 626,
+      "words": [
+        {
+          "text": "So",
+          "from": 578
+        },
+        {
+          "text": "in",
+          "from": 584
+        },
+        {
+          "text": "1818",
+          "from": 590
+        },
+        {
+          "text": "the",
+          "from": 607
+        },
+        {
+          "text": "border",
+          "from": 619
+        }
+      ]
+    },
+    {
+      "text": "ran straight down to the",
+      "from": 626,
+      "to": 661,
+      "words": [
+        {
+          "text": "ran",
+          "from": 626
+        },
+        {
+          "text": "straight",
+          "from": 633
+        },
+        {
+          "text": "down",
+          "from": 643
+        },
+        {
+          "text": "to",
+          "from": 656
+        },
+        {
+          "text": "the",
+          "from": 659
+        }
+      ]
+    },
+    {
+      "text": "49th parallel instead",
+      "from": 661,
+      "to": 703,
+      "words": [
+        {
+          "text": "49th",
+          "from": 661
+        },
+        {
+          "text": "parallel",
+          "from": 676
+        },
+        {
+          "text": "instead",
+          "from": 685
+        }
+      ]
+    },
+    {
+      "text": "Driving here still means going",
+      "from": 728,
+      "to": 759,
+      "words": [
+        {
+          "text": "Driving",
+          "from": 728
+        },
+        {
+          "text": "here",
+          "from": 728
+        },
+        {
+          "text": "still",
+          "from": 734
+        },
+        {
+          "text": "means",
+          "from": 743
+        },
+        {
+          "text": "going",
+          "from": 752
+        }
+      ]
+    },
+    {
+      "text": "through Canada and back",
+      "from": 759,
+      "to": 806,
+      "words": [
+        {
+          "text": "through",
+          "from": 759
+        },
+        {
+          "text": "Canada",
+          "from": 770
+        },
+        {
+          "text": "and",
+          "from": 782
+        },
+        {
+          "text": "back",
+          "from": 795
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 835,
+  "duration_s": 27.833333333333332
+}
