@@ -1,0 +1,109 @@
+{
+  "rule": "every claim found in its page, and in at least one non-Wikipedia source",
+  "wiki_only_claims": [],
+  "pages": {
+    "tl": {
+      "url": "https://www.thelocal.it/20190526/high-stakes-for-enclave-as-europes-biggest-casino-goes-bust",
+      "chars": 8795,
+      "wikipedia": false
+    },
+    "wi": {
+      "url": "https://en.wikipedia.org/wiki/Campione_d%27Italia",
+      "chars": 7089,
+      "wikipedia": true
+    }
+  },
+  "checked": [
+    {
+      "claim_id": "C1",
+      "page": "https://www.thelocal.it/20190526/high-stakes-for-enclave-as-europes-biggest-casino-goes-bust",
+      "text": "sovereign Italian territory inside southern Switzerland",
+      "found": true,
+      "context": "00 casino employees, who suddenly found themselves without work. For the 1,961 inhabitants of this one-square-kilometre sovereign Italian territory inside southern Switzerland, the closure of the public casino has been devastating. For decades, it guaranteed the prosperity of the town, 23 kilom"
+    },
+    {
+      "claim_id": "C1",
+      "page": "https://en.wikipedia.org/wiki/Campione_d%27Italia",
+      "text": "it is an enclave surrounded by the Swiss canton of Ticino",
+      "found": true,
+      "context": "comune (municipality) of the Province of Como in the region of Lombardy in Italy. Located on the shores of Lake Lugano, it is an enclave surrounded by the Swiss canton of Ticino. At its closest, the enclave is less than one kilometre (0.6 mi) from the rest of Italy, but the intervening mountainou"
+    },
+    {
+      "claim_id": "C2",
+      "page": "https://www.thelocal.it/20190526/high-stakes-for-enclave-as-europes-biggest-casino-goes-bust",
+      "text": "a tiny Italian enclave on the shores of Switzerland's Lake Lugano",
+      "found": true,
+      "context": "ed by Swiss architect Mario Botta. Photo: FABRICE COFFRINI / AFP Add The Local as a preferred source Campione d'Italia, a tiny Italian enclave on the shores of Switzerland's Lake Lugano, is fighting for its survival after its main source of income -- a giant casino -- went bankrupt. \"SOS Campione is dead"
+    },
+    {
+      "claim_id": "C2",
+      "page": "https://en.wikipedia.org/wiki/Campione_d%27Italia",
+      "text": "Located on the shores of Lake Lugano",
+      "found": true,
+      "context": "sco: Campiùn [kãˈpjũː]) is a town and comune (municipality) of the Province of Como in the region of Lombardy in Italy. Located on the shores of Lake Lugano, it is an enclave surrounded by the Swiss canton of Ticino. At its closest, the enclave is less than one kilometre (0.6"
+    },
+    {
+      "claim_id": "C5",
+      "page": "https://www.thelocal.it/20190526/high-stakes-for-enclave-as-europes-biggest-casino-goes-bust",
+      "text": "1,961 inhabitants",
+      "found": true,
+      "context": "a tent set up by the unions representing some 500 casino employees, who suddenly found themselves without work. For the 1,961 inhabitants of this one-square-kilometre sovereign Italian territory inside southern Switzerland, the closure of the public casino "
+    },
+    {
+      "claim_id": "C5",
+      "page": "https://www.thelocal.it/20190526/high-stakes-for-enclave-as-europes-biggest-casino-goes-bust",
+      "text": "Inhabitants pay taxes to Italy, but almost everything else is Swiss",
+      "found": true,
+      "context": "inding walkways and hills covered in cypress and palm trees offers a magnificent view of the lake, has a unique status. Inhabitants pay taxes to Italy, but almost everything else is Swiss, including the currency, car registration number plates, telephone lines and rubbish collection. It is also a tax haven"
+    },
+    {
+      "claim_id": "C5",
+      "page": "https://www.thelocal.it/20190526/high-stakes-for-enclave-as-europes-biggest-casino-goes-bust",
+      "text": "including the currency",
+      "found": true,
+      "context": "magnificent view of the lake, has a unique status. Inhabitants pay taxes to Italy, but almost everything else is Swiss, including the currency, car registration number plates, telephone lines and rubbish collection. It is also a tax haven: there is no sales tax "
+    },
+    {
+      "claim_id": "C6",
+      "page": "https://www.thelocal.it/20190526/high-stakes-for-enclave-as-europes-biggest-casino-goes-bust",
+      "text": "its main source of income",
+      "found": true,
+      "context": "ampione d'Italia, a tiny Italian enclave on the shores of Switzerland's Lake Lugano, is fighting for its survival after its main source of income -- a giant casino -- went bankrupt. \"SOS Campione is dead\" reads a giant banner hung opposite the immense casino, made "
+    },
+    {
+      "claim_id": "C6",
+      "page": "https://www.thelocal.it/20190526/high-stakes-for-enclave-as-europes-biggest-casino-goes-bust",
+      "text": "went bankrupt",
+      "found": true,
+      "context": " shores of Switzerland's Lake Lugano, is fighting for its survival after its main source of income -- a giant casino -- went bankrupt. \"SOS Campione is dead\" reads a giant banner hung opposite the immense casino, made up of modernistic cubic-shaped bloc"
+    },
+    {
+      "claim_id": "C6",
+      "page": "https://www.thelocal.it/20190526/high-stakes-for-enclave-as-europes-biggest-casino-goes-bust",
+      "text": "a local Italian court in Como ordered the casino to close",
+      "found": true,
+      "context": "our old school mates\" working at the casino, he said. But that comradery and income security evaporated last July, when a local Italian court in Como ordered the casino to close after it failed to honour its financial obligations to authorities in Campione, which is part of Como province. Hoping "
+    },
+    {
+      "claim_id": "C7",
+      "page": "https://www.thelocal.it/20190526/high-stakes-for-enclave-as-europes-biggest-casino-goes-bust",
+      "text": "Next year, the enclave is due to become part of the European Union customs area",
+      "found": true,
+      "context": "vantageous tax scheme for businesses. But time is of the essence. The situation will soon become even more complicated: Next year, the enclave is due to become part of the European Union customs area, raising practical questions about interactions with non-EU member Switzerland. Authorities in Bern say discussions wit"
+    },
+    {
+      "claim_id": "C7",
+      "page": "https://en.wikipedia.org/wiki/Campione_d%27Italia",
+      "text": "on 1 January 2020",
+      "found": true,
+      "context": "tration == Campione has had a considerable amount of economic and administrative integration with Switzerland. However, on 1 January 2020, against the wishes of its residents, it formally became part of the EU customs territory. VAT now applies, but the tax"
+    },
+    {
+      "claim_id": "C7",
+      "page": "https://en.wikipedia.org/wiki/Campione_d%27Italia",
+      "text": "it formally became part of the EU customs territory",
+      "found": true,
+      "context": "nomic and administrative integration with Switzerland. However, on 1 January 2020, against the wishes of its residents, it formally became part of the EU customs territory. VAT now applies, but the tax rate remains that of Switzerland, which is much lower than that of Italy. A border crossi"
+    }
+  ]
+}
