@@ -1,0 +1,76 @@
+name: Hidden Past Leopold prep
+
+# Hidden Past long-form "Leopold II and the Congo Free State" (owner brief, 23 Dec 2026): research and asset tasks run here because the
+# authoring sandbox cannot reach Wikipedia, Gutenberg, the Internet Archive or Wikimedia Commons.
+#   research: snapshots every text source (platform/longform/v2/leopold/snapshot-sources.mjs) and indexes Commons candidates with their licences
+#   geo:      Natural Earth map files for Africa (build-geo.mjs)
+#   assets:   downloads the pictures listed in data/longform/hidden-past/leopold/assets.json (licence checked by platform/production/commons.mjs,
+#             credits written to ATTRIBUTIONS.json) and cuts out the listed portraits with platform/production/cutout.py (BiRefNet)
+# Everything comes back as artifacts; nothing is generated, nothing renders, nothing uploads. Push to hpprep/** to run.
+on:
+  push:
+    branches: ["hpprep/**"]
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - name: Snapshot the text sources
+        if: hashFiles('data/longform/hidden-past/leopold/sources/index.json') == ''
+        run: node platform/longform/v2/leopold/snapshot-sources.mjs
+      - name: Index Commons candidates with licences
+        if: hashFiles('data/longform/hidden-past/leopold/commons-index.json') == ''
+        run: node platform/longform/v2/leopold/commons-discover.mjs
+      - name: Build the Africa map files
+        run: node platform/longform/v2/leopold/build-geo.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: leopold-research
+          retention-days: 7
+          if-no-files-found: ignore
+          path: |
+            data/longform/hidden-past/leopold/**
+            src/skills/remotion-render/public/lf2/hidden-past/geo/africa-50m.json
+            src/skills/remotion-render/public/lf2/hidden-past/geo/congo-*.json
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    if: hashFiles('data/longform/hidden-past/leopold/assets.json') != ''
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Fetch the listed Commons pictures (licence checked, credits recorded)
+        run: |
+          node -e '
+            const j = require("./data/longform/hidden-past/leopold/assets.json"); const { spawnSync } = require("child_process");
+            const args = j.photos.flatMap((p) => [p.id, p.title, p.claim]);
+            for (let i = 0; i < args.length; i += 30) spawnSync("node", ["platform/longform/v2/fetch-photos.mjs", "hidden-past", ...args.slice(i, i + 30)], { stdio: "inherit" });'
+      - run: pip install "rembg[cpu]==2.0.67" pillow numpy scipy
+      - name: Cut out the listed portraits
+        run: |
+          python - <<'PY'
+          import json, os, subprocess, sys
+          j = json.load(open("data/longform/hidden-past/leopold/assets.json"))
+          for c in j.get("cutouts", []):
+              src = f"src/skills/remotion-render/public/lf2/hidden-past/{c['src']}"
+              if not os.path.exists(src): print("MISSING", src, flush=True); continue
+              r = subprocess.run([sys.executable, "platform/production/cutout.py", src, f"src/skills/remotion-render/public/lf2/hidden-past/{c['dst']}", "--model", "birefnet-general", "--max", "1600"])
+              print(("OK " if r.returncode == 0 else "FAILED ") + c["dst"], flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: leopold-assets
+          retention-days: 7
+          path: |
+            src/skills/remotion-render/public/lf2/hidden-past/lp-*
+            src/skills/remotion-render/public/lf2/hidden-past/ATTRIBUTIONS.json
