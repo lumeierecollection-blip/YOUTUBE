@@ -63,13 +63,13 @@ const NWA_PARALLEL = [[-97.4, 49.0], [-93.4, 49.0]];
 const NWA_SCENES = [
   { kind: "hook", objective: "The Angle filled red north of the 49th parallel", background: "satellite imagery", cam: { at: [-94.95, 49.2], z: 9.6 },
     overlays: [{ k: "fill", geo: "angle", color: C.zone, outline: C.guide, opacity: 0.5, keep: true, t: 0.2 }, { k: "line", coords: NWA_PARALLEL, color: C.guide, width: 4, dash: [3, 2], d: 1.4, t: 0.5, casing: false },
-      L([-94.95, 49.2], "Northwest Angle", "zone", 0.6), L([-94.45, 49.0], "49th parallel", "place", 1.4, 34), L([-94.6, 49.5], "Canada", "country", 1.0), L([-95.1, 48.88], "Minnesota", "country", 1.2)] },
+      L([-94.95, 49.2], "Northwest Angle", "zone", 0.6), L([-95.2, 49.0], "49th parallel", "place", 1.4, 34), L([-94.6, 49.5], "Canada", "country", 1.0), L([-95.1, 48.88], "Minnesota", "country", 1.2)] },
   { kind: "treaty", objective: "The whole lake outlined; a line from its northwest corner runs due west", background: "satellite imagery", cam: { at: [-94.9, 49.25], z: 8.3 },
-    overlays: [{ k: "fill", geo: "lake", color: C.water, outline: C.guide, opacity: 0.22, t: 0.2 }, L([-94.55, 49.25], "Lake of the Woods", "water", 0.4),
+    overlays: [{ k: "line", geo: "lakeRing", color: C.water, width: 4, d: 1.2, t: 0.2, casing: false }, L([-94.55, 49.25], "Lake of the Woods", "water", 0.4),
       { k: "point", at: NWA_NW, color: C.route, r: 12, pulse: true, t: 1.0 }, { k: "line", coords: [NWA_NW, [NWA_NW[0] - 1.6, NWA_NW[1]]], color: C.route, width: 7, dash: [2, 1.4], d: 1.6, t: 1.6, arrow: true, casing: false },
       L([NWA_NW[0] - 0.9, NWA_NW[1]], "1783: due west", "place", 2.2, -34)] },
   { kind: "egg", objective: "A schematic egg over the real lake: what the negotiators' map suggested", background: "satellite imagery", cam: { at: [-94.6, 49.25], z: 8.2 },
-    overlays: [{ k: "fill", geo: "lake", color: C.water, outline: C.guide, opacity: 0.12, t: 0.1 }, { k: "line", coords: Array.from({ length: 73 }, (_, i) => [-94.62 + 0.6 * Math.cos((i / 72) * 2 * Math.PI), 49.18 + 0.36 * Math.sin((i / 72) * 2 * Math.PI)]), color: C.route, width: 6, dash: [2, 1.6], d: 1.2, t: 0.3, casing: false },
+    overlays: [{ k: "line", geo: "lakeRing", color: C.water, width: 3, d: 0.6, t: 0.1, casing: false }, { k: "line", coords: Array.from({ length: 73 }, (_, i) => [-94.62 + 0.6 * Math.cos((i / 72) * 2 * Math.PI), 49.18 + 0.36 * Math.sin((i / 72) * 2 * Math.PI)]), color: C.route, width: 6, dash: [2, 1.6], d: 1.2, t: 0.3, casing: false },
       L([-94.62, 49.62], "Schematic, not the map itself", "place", 0.9)] },
   { kind: "south", objective: "Pull south to Lake Itasca, the Mississippi's headwaters, well south of the lake", background: "satellite imagery", cam: { at: [-95.0, 48.3], z: 7.0 },
     overlays: [{ k: "point", at: GEO.coords["Lake Itasca"], color: C.route, r: 12, pulse: true, t: 0.4 }, L(GEO.coords["Lake Itasca"], "Mississippi headwaters", "place", 0.6, 44), { k: "line", coords: [NWA_NW, [NWA_NW[0] - 1.6, NWA_NW[1]]], color: C.route, width: 6, dash: [2, 1.4], d: 0.8, t: 0.2, casing: false }, L([-94.5, 49.1], "Lake of the Woods", "water", 0.8)] },
@@ -112,16 +112,16 @@ const JU_SLOTS = [
   { id: "zip", scene: 4, variants: [V("And it still has two zip codes, one German and one Austrian.", ["J7"]), V("It even has a German and an Austrian zip code.", ["J7"])] },
 ];
 const JU_SCENES = [
-  { kind: "hook", objective: "Close on the Sorgschrofen summit: Jungholz (red) and the rest of Austria (blue) touching at one point", background: "satellite imagery", cam: { at: SUMMIT, z: 13.6 },
-    overlays: [...JU_FILLS(0.5), { k: "point", at: SUMMIT, color: C.route, pulse: true, t: 0.6 }, L(SUMMIT, "Sorgschrofen summit", "place", 0.9, 44), L(JU, "Jungholz, Austria", "zone", 0.4, -40)] },
+  { kind: "hook", objective: "Close on the Sorgschrofen summit: Jungholz (red) and the rest of Austria (blue) touching at one point", background: "satellite imagery", cam: { at: [SUMMIT[0], SUMMIT[1] + 0.004], z: 12.6 },
+    overlays: [...JU_FILLS(0.5), { k: "point", at: SUMMIT, color: C.route, pulse: true, t: 0.6 }, L(SUMMIT, "Sorgschrofen summit", "place", 0.9, 44, 120), L(JU, "Jungholz, Austria", "zone", 0.4, -40), L(SCHW, "Rest of Austria", "zone", 1.2, 0), L([SUMMIT[0] + 0.03, SUMMIT[1] + 0.012], "Germany", "country", 1.6)] },
   { kind: "road", objective: "Pull out; the computed road from Jungholz to Schattwald drawn through Germany", background: "satellite imagery", cam: { at: [JU_CENTRE[0], JU_CENTRE[1] + 0.014], z: 11.9 },
     overlays: [...JU_FILLS(0.4), { k: "line", geo: "jungholzRoute", color: C.route, width: 7, d: 2.2, t: 0.2, arrow: true }, L(SCHW, "Rest of Austria", "place", 1.0, 40), L([JU_MID[0] - 0.03, JU_MID[1]], "Germany", "country", 0.6)] },
-  { kind: "people", objective: "The village close up with its population", background: "satellite imagery", cam: { at: JU, z: 14.0 },
-    overlays: [JU_FILLS(0.35)[0], L(JU, "About 300 people", "zone", 0.4, -40)] },
+  { kind: "people", objective: "The village close up with its population", background: "satellite imagery", cam: { at: JU, z: 12.9 },
+    overlays: [JU_FILLS(0.35)[0], L(JU, "About 300 people", "zone", 0.4, -40), L([JU[0] + 0.03, JU[1] + 0.01], "Germany", "country", 1.0)] },
   { kind: "mark", objective: "The village with the currency label", background: "satellite imagery", cam: { at: JU, z: 13.4 },
     overlays: [JU_FILLS(0.35)[0], L(JU, "Paid in German marks", "zone", 0.4, -40)] },
   { kind: "zip", objective: "Pull back to Jungholz between Germany and Austria, with the two postal codes", background: "satellite imagery", cam: { at: JU_CENTRE, z: 11.7 },
-    overlays: [...JU_FILLS(0.4), L(JU, "German and Austrian zip codes", "zone", 0.4, -44), L([JU[0] + 0.06, JU[1] + 0.035], "Germany", "country", 0.8), L([SCHW[0] + 0.03, SCHW[1] - 0.03], "Austria", "country", 1.0)] },
+    overlays: [...JU_FILLS(0.4), L(JU, "German and Austrian zip codes", "zone", 0.4, -44), L([JU[0] + 0.05, JU[1] + 0.012], "Germany", "country", 0.8), L([SCHW[0] + 0.03, SCHW[1] - 0.03], "Austria", "country", 1.0)] },
 ];
 const JU_META = {
   title: "This Village Touches Its Own Country at One Point",
@@ -324,11 +324,12 @@ const PL_META = {
 
 const base = { us: true, edgeVoice: VOICE, voiceStyle: STYLE };
 const tag = (S) => `Sources: ${Object.values(S).filter((s) => !s.api).map((s) => s.name).join("; ")}.`;
+const capZoom = (scenes) => scenes.map((sc) => ({ ...sc, cam: { ...sc.cam, z: Math.min(sc.cam.z, 13.2) } }));
 export const US_STORIES = {
-  "northwest-angle": { ...base, topic: "The Northwest Angle: a wrong map left part of Minnesota cut off behind Canada", sources: NWA_SRC, claims: NWA_CLAIMS, slots: NWA_SLOTS, scenes: NWA_SCENES, meta: NWA_META, locator: STORIES["northwest-angle"].locator, sourceTag: tag(NWA_SRC) },
-  jungholz: { ...base, topic: "Jungholz: the Austrian village that touches Austria at one point", sources: JU_SRC, claims: JU_CLAIMS, slots: JU_SLOTS, scenes: JU_SCENES, meta: JU_META, locator: STORIES.jungholz.locator, sourceTag: tag(JU_SRC) },
-  baarle: { ...base, topic: "Baarle: 22 pieces of Belgium inside the Netherlands", sources: BA_SRC, claims: BA_CLAIMS, slots: BA_SLOTS, scenes: BA_SCENES, meta: BA_META, locator: STORIES.baarle.locator, sourceTag: tag(BA_SRC) },
-  campione: { ...base, topic: "Campione d'Italia: the Italian town surrounded by Switzerland", sources: CA_SRC, claims: CA_CLAIMS, slots: CA_SLOTS, scenes: CA_SCENES, meta: CA_META, locator: STORIES.campione.locator, sourceTag: tag(CA_SRC) },
-  kleinwalsertal: { ...base, topic: "Kleinwalsertal: the Austrian valley with no road to Austria", sources: KW_SRC, claims: KW_CLAIMS, slots: KW_SLOTS, scenes: KW_SCENES, meta: KW_META, locator: STORIES.kleinwalsertal.locator, sourceTag: tag(KW_SRC) },
-  "poland-moved": { ...base, topic: "How the Allies moved Poland west in 1945", sources: PL_SRC, claims: PL_CLAIMS, slots: PL_SLOTS, scenes: PL_SCENES, meta: PL_META, locator: STORIES["poland-moved"].locator, sourceTag: tag(PL_SRC) },
+  "northwest-angle": { ...base, topic: "The Northwest Angle: a wrong map left part of Minnesota cut off behind Canada", sources: NWA_SRC, claims: NWA_CLAIMS, slots: NWA_SLOTS, scenes: capZoom(NWA_SCENES), meta: NWA_META, locator: STORIES["northwest-angle"].locator, sourceTag: tag(NWA_SRC) },
+  jungholz: { ...base, topic: "Jungholz: the Austrian village that touches Austria at one point", sources: JU_SRC, claims: JU_CLAIMS, slots: JU_SLOTS, scenes: capZoom(JU_SCENES), meta: JU_META, locator: STORIES.jungholz.locator, sourceTag: tag(JU_SRC) },
+  baarle: { ...base, topic: "Baarle: 22 pieces of Belgium inside the Netherlands", sources: BA_SRC, claims: BA_CLAIMS, slots: BA_SLOTS, scenes: capZoom(BA_SCENES), meta: BA_META, locator: STORIES.baarle.locator, sourceTag: tag(BA_SRC) },
+  campione: { ...base, topic: "Campione d'Italia: the Italian town surrounded by Switzerland", sources: CA_SRC, claims: CA_CLAIMS, slots: CA_SLOTS, scenes: capZoom(CA_SCENES), meta: CA_META, locator: STORIES.campione.locator, sourceTag: tag(CA_SRC) },
+  kleinwalsertal: { ...base, topic: "Kleinwalsertal: the Austrian valley with no road to Austria", sources: KW_SRC, claims: KW_CLAIMS, slots: KW_SLOTS, scenes: capZoom(KW_SCENES), meta: KW_META, locator: STORIES.kleinwalsertal.locator, sourceTag: tag(KW_SRC) },
+  "poland-moved": { ...base, topic: "How the Allies moved Poland west in 1945", sources: PL_SRC, claims: PL_CLAIMS, slots: PL_SLOTS, scenes: capZoom(PL_SCENES), meta: PL_META, locator: STORIES["poland-moved"].locator, sourceTag: tag(PL_SRC) },
 };
