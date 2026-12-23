@@ -2,10 +2,11 @@
   "channel": "hidden-past",
   "production_run": "run-51327399394-1",
   "agent": "agent-hidden-past",
-  "stage": "script_complete",
-  "status": "ok",
-  "timestamp": "2026-12-23T12:05:24.798Z",
+  "stage": "script_approved",
+  "status": "pending",
+  "timestamp": "2026-12-23T12:05:27.054Z",
   "branch": "preview/hidden-past-jungholz-us",
   "commit": "59f2d8af34fca4c5b089b79598a060d89f7ef27f",
-  "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51327399394#artifacts"
+  "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51327399394#artifacts",
+  "note": "not reviewed by the engine critic"
 }
