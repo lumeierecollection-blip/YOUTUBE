@@ -107,7 +107,10 @@
     "vo": "cut off from the rest of the country",
     "first": true,
     "purpose": "Kaliningrad: the exclave is cut off (the dashed route appears)"
-   }
+   },
+   {"type": "action", "asset": "SFX_PAPER", "scene": ["hpdoc"], "vo": "wrote an open letter to the king", "first": true, "purpose": "Leopold II: George Washington Williams' open letter (1890) appears on screen; the first document reveal of the witnesses chapter"},
+   {"type": "action", "asset": "SFX_PAPER", "scene": ["hpdoc"], "vo": "His report was dated December 1903", "first": true, "purpose": "Leopold II: the printed title page of Casement's report appears"},
+   {"type": "action", "asset": "SFX_PAPER", "scene": ["hpdoc"], "vo": "became the Belgian Congo, a colony", "first": true, "purpose": "Leopold II: the 1908 annexation proclamation appears"}
   ],
   "ai-tested": [
    {
