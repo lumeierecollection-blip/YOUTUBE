@@ -19,12 +19,12 @@ export const SOURCES = SRC;
 const claim = (id, text, klass, srcKey, ...musts) => ({ claim_id: id, claim: text, class: klass, source_id: SRC[srcKey].id, source_url: SRC[srcKey].page, musts: musts.map((m) => ({ from: Array.isArray(m) ? m[0] : srcKey, text: Array.isArray(m) ? m[1] : m })) });
 const S = (scene, text, claims = []) => ({ scene, text, claims });
 export const CLAIMS = [
-  claim("C1", "MCU canon: Vision's body is vibranium.", "secondary_source", "cbm", "pierces Vision's vibranium frame"),
-  claim("C2", "MCU canon (VisionQuest ep. 2): Paladin's adamantium rounds go through Vision and leave him near death.", "secondary_source", "screencrush", "blasts multiple holes through the normally invulnerable Vision", "Vision's near death", ["cbm", "Paladin opens fire with specialized Adamantium ammunition"]),
-  claim("C3", "MCU canon: an AI inside Vision, F.R.I.D.A.Y., names the rounds as adamantium.", "secondary_source", "screencrush", "The bastard's using adamantium rounds!", ["cbm", "the AI personas embedded in his programming, including F.R.I.D.A.Y."]),
+  claim("C1", "MCU canon: Vision's body is vibranium.", "secondary_source", "cbm", "vibranium frame", "which pierces Vision"),
+  claim("C2", "MCU canon (VisionQuest ep. 2): Paladin's adamantium rounds go through Vision and leave him near death.", "secondary_source", "screencrush", "blasts multiple holes through the normally invulnerable Vision", "near death and needs a timely rescue", ["cbm", "Paladin opens fire with specialized Adamantium ammunition"]),
+  claim("C3", "MCU canon: an AI inside Vision, F.R.I.D.A.Y., names the rounds as adamantium.", "secondary_source", "screencrush", "using adamantium rounds!", ["cbm", "the AI personas embedded in his programming, including F.R.I.D.A.Y."]),
   claim("C4", "MCU canon (Captain America: Brave New World, 2025): adamantium comes from the body of the Celestial Tiamut, left in the Indian Ocean after Eternals, now Celestial Island.", "secondary_source", "dog", "Tiamut", "Indian Ocean", "Celestial Island"),
   claim("C5", "MCU canon (Brave New World): nations nearly go to war over adamantium (ScreenCrush names the United States and Japan).", "secondary_source", "screencrush", "Japan", "Brave New World"),
-  claim("C6", "Comic canon: adamantium first appears in The Avengers #66 (July 1969), as part of Ultron's shell.", "reference", "wpAd", "The Avengers #66 (July 1969)", "Ultron's outer shell"),
+  claim("C6", "Comic canon: adamantium first appears in The Avengers #66 (July 1969), as part of Ultron's shell.", "reference", "wpAd", "The Avengers #66 (July 1969)", "part of supervillain Ultron"),
   claim("C7", "MCU canon: Vision's body was created by Ultron for himself (Avengers: Age of Ultron).", "reference", "wpVision", "created by Ultron for himself"),
 ];
 export const MAX_NARRATION_SECONDS = 28;
