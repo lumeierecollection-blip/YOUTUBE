@@ -2,11 +2,10 @@
   "channel": "gray-matter",
   "production_run": "run-51331728819-1",
   "agent": "agent-gray-matter",
-  "stage": "voice_complete",
+  "stage": "render_complete",
   "status": "running",
-  "timestamp": "2026-12-23T12:27:50.504Z",
+  "timestamp": "2026-12-23T12:30:10.271Z",
   "branch": "claude/preview-gray-matter-tickle",
   "commit": "c16c9e115427b5fa3eb97a8124829c6472985a42",
-  "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51331728819#artifacts",
-  "rate": "natural, gemini:Rasalgethi, 108.3 wpm, playback speed 1"
+  "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51331728819#artifacts"
 }
