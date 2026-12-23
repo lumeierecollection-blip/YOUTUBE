@@ -1,0 +1,31 @@
+{
+  "key": "alternate-versions",
+  "sources": [
+    {
+      "source_id": "medvec1995",
+      "pmid": "7473022",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=7473022&retmode=text&rettype=abstract",
+      "published": "1995-10-01",
+      "doi": "10.1037//0022-3514.69.4.603",
+      "title": "When less is more: counterfactual thinking and satisfaction among Olympic medalists",
+      "journal": "J Pers Soc Psychol",
+      "licence": "abstract only, facts only"
+    }
+  ],
+  "metadata": {
+    "title": "Why Bronze Medalists Look Happier Than Silver Medalists",
+    "description": "A 1995 study of the 1992 Summer Olympics found that bronze medalists tended to look happier than silver medalists. The authors' explanation: silver medalists compare themselves with the gold they just missed, while bronze medalists compare themselves with finishing without a medal. Psychologists call these 'what might have been' thoughts.\n\n#Shorts #Psychology #Mindset #Happiness #DopamineLoop\n\nSource: Medvec, Madey & Gilovich, Journal of Personality and Social Psychology, 1995, doi:10.1037/0022-3514.69.4.603 (PubMed 7473022).",
+    "tags": [
+      "counterfactual thinking",
+      "olympics",
+      "bronze vs silver",
+      "psychology",
+      "happiness",
+      "comparison",
+      "what might have been"
+    ]
+  },
+  "narration": "reused unchanged from render/alternate-versions/51324535677 on claude/dopamine-loop-hooks-out (74daa55d562ee2b5217abed8d20c44634bab78e5)",
+  "captions_match_script": true,
+  "checks": "every claim excerpt and study-card quote matched the abstract fetched on this run"
+}

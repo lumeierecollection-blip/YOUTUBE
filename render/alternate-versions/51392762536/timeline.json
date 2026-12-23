@@ -1,0 +1,492 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "objective": "A figure stands by a podium with a silver medal glowing",
+      "treatment": "cover word SILVER",
+      "background": "dark soft-lit room",
+      "p": {
+        "word": "Silver",
+        "kicker": "felt worse than bronze",
+        "prop": "podium",
+        "mood": "sad",
+        "thought": 0.5
+      },
+      "from": 0,
+      "to": 199,
+      "start_s": 0,
+      "end_s": 6.633333333333334
+    },
+    {
+      "id": "s2",
+      "kind": "podium",
+      "objective": "Three-step podium; the silver figure droops and pictures the gold",
+      "treatment": "podium with thought bubble of gold",
+      "background": "dark soft-lit room",
+      "p": {
+        "focus": "silver",
+        "tag": "SILVER PICTURES THE GOLD"
+      },
+      "from": 199,
+      "to": 355,
+      "start_s": 6.633333333333334,
+      "end_s": 11.833333333333334
+    },
+    {
+      "id": "s3",
+      "kind": "podium",
+      "objective": "The bronze figure lifts its arms, picturing going home with nothing",
+      "treatment": "podium with empty-medal thought bubble",
+      "background": "dark soft-lit room",
+      "p": {
+        "focus": "bronze",
+        "tag": "BRONZE PICTURES NO MEDAL"
+      },
+      "from": 355,
+      "to": 490,
+      "start_s": 11.833333333333334,
+      "end_s": 16.333333333333332
+    },
+    {
+      "id": "s4",
+      "kind": "study",
+      "objective": "The study card with 'what might have been' highlighted",
+      "treatment": "paper document card",
+      "background": "dark soft-lit room",
+      "p": {
+        "journal": "J Pers Soc Psychol · Oct 1995 · PMID 7473022",
+        "title": "When less is more: counterfactual thinking and satisfaction among Olympic medalists",
+        "quote": "Research on counterfactual thinking has shown that people's emotional responses to events are influenced by their thoughts about \"what might have been.\"",
+        "hl": [
+          "\"what might have been.\""
+        ],
+        "cite": "Medvec VH, Madey SF, Gilovich T · 69(4):603-10"
+      },
+      "from": 490,
+      "to": 643,
+      "start_s": 16.333333333333332,
+      "end_s": 21.433333333333334
+    },
+    {
+      "id": "s5",
+      "kind": "versions",
+      "objective": "The figure stands between two faint versions of itself, one golden, one empty; the room warms",
+      "treatment": "ghost versions",
+      "background": "dark room warming",
+      "p": {
+        "left": "WHICH VERSION ARE YOU PICTURING?"
+      },
+      "from": 643,
+      "to": 814,
+      "start_s": 21.433333333333334,
+      "end_s": 27.133333333333333
+    }
+  ],
+  "captions": [
+    {
+      "text": "At the 1992 Olympics",
+      "from": 0,
+      "to": 55,
+      "words": [
+        {
+          "text": "At",
+          "from": 0
+        },
+        {
+          "text": "the",
+          "from": 10
+        },
+        {
+          "text": "1992",
+          "from": 13
+        },
+        {
+          "text": "Olympics",
+          "from": 32
+        }
+      ]
+    },
+    {
+      "text": "bronze medalists tended to look",
+      "from": 80,
+      "to": 125,
+      "words": [
+        {
+          "text": "bronze",
+          "from": 80
+        },
+        {
+          "text": "medalists",
+          "from": 80
+        },
+        {
+          "text": "tended",
+          "from": 99
+        },
+        {
+          "text": "to",
+          "from": 111
+        },
+        {
+          "text": "look",
+          "from": 120
+        }
+      ]
+    },
+    {
+      "text": "happier than silver medalists",
+      "from": 125,
+      "to": 190,
+      "words": [
+        {
+          "text": "happier",
+          "from": 125
+        },
+        {
+          "text": "than",
+          "from": 141
+        },
+        {
+          "text": "silver",
+          "from": 157
+        },
+        {
+          "text": "medalists",
+          "from": 166
+        }
+      ]
+    },
+    {
+      "text": "For silver",
+      "from": 199,
+      "to": 223,
+      "words": [
+        {
+          "text": "For",
+          "from": 199
+        },
+        {
+          "text": "silver",
+          "from": 212
+        }
+      ]
+    },
+    {
+      "text": "the version that kept playing",
+      "from": 238,
+      "to": 274,
+      "words": [
+        {
+          "text": "the",
+          "from": 238
+        },
+        {
+          "text": "version",
+          "from": 244
+        },
+        {
+          "text": "that",
+          "from": 252
+        },
+        {
+          "text": "kept",
+          "from": 258
+        },
+        {
+          "text": "playing",
+          "from": 262
+        }
+      ]
+    },
+    {
+      "text": "was the gold they almost",
+      "from": 274,
+      "to": 319,
+      "words": [
+        {
+          "text": "was",
+          "from": 274
+        },
+        {
+          "text": "the",
+          "from": 283
+        },
+        {
+          "text": "gold",
+          "from": 287
+        },
+        {
+          "text": "they",
+          "from": 299
+        },
+        {
+          "text": "almost",
+          "from": 306
+        }
+      ]
+    },
+    {
+      "text": "won",
+      "from": 319,
+      "to": 340,
+      "words": [
+        {
+          "text": "won",
+          "from": 319
+        }
+      ]
+    },
+    {
+      "text": "For bronze",
+      "from": 355,
+      "to": 374,
+      "words": [
+        {
+          "text": "For",
+          "from": 355
+        },
+        {
+          "text": "bronze",
+          "from": 362
+        }
+      ]
+    },
+    {
+      "text": "it was the version where",
+      "from": 384,
+      "to": 416,
+      "words": [
+        {
+          "text": "it",
+          "from": 384
+        },
+        {
+          "text": "was",
+          "from": 395
+        },
+        {
+          "text": "the",
+          "from": 398
+        },
+        {
+          "text": "version",
+          "from": 402
+        },
+        {
+          "text": "where",
+          "from": 409
+        }
+      ]
+    },
+    {
+      "text": "they went home with nothing",
+      "from": 416,
+      "to": 457,
+      "words": [
+        {
+          "text": "they",
+          "from": 416
+        },
+        {
+          "text": "went",
+          "from": 422
+        },
+        {
+          "text": "home",
+          "from": 428
+        },
+        {
+          "text": "with",
+          "from": 435
+        },
+        {
+          "text": "nothing",
+          "from": 442
+        }
+      ]
+    },
+    {
+      "text": "Researchers call these what might",
+      "from": 490,
+      "to": 531,
+      "words": [
+        {
+          "text": "Researchers",
+          "from": 490
+        },
+        {
+          "text": "call",
+          "from": 490
+        },
+        {
+          "text": "these",
+          "from": 503
+        },
+        {
+          "text": "what",
+          "from": 508
+        },
+        {
+          "text": "might",
+          "from": 521
+        }
+      ]
+    },
+    {
+      "text": "have been thoughts",
+      "from": 531,
+      "to": 559,
+      "words": [
+        {
+          "text": "have",
+          "from": 531
+        },
+        {
+          "text": "been",
+          "from": 539
+        },
+        {
+          "text": "thoughts",
+          "from": 545
+        }
+      ]
+    },
+    {
+      "text": "and they shape how a",
+      "from": 569,
+      "to": 599,
+      "words": [
+        {
+          "text": "and",
+          "from": 569
+        },
+        {
+          "text": "they",
+          "from": 574
+        },
+        {
+          "text": "shape",
+          "from": 578
+        },
+        {
+          "text": "how",
+          "from": 587
+        },
+        {
+          "text": "a",
+          "from": 596
+        }
+      ]
+    },
+    {
+      "text": "result feels",
+      "from": 599,
+      "to": 622,
+      "words": [
+        {
+          "text": "result",
+          "from": 599
+        },
+        {
+          "text": "feels",
+          "from": 606
+        }
+      ]
+    },
+    {
+      "text": "The other version of you",
+      "from": 643,
+      "to": 678,
+      "words": [
+        {
+          "text": "The",
+          "from": 643
+        },
+        {
+          "text": "other",
+          "from": 645
+        },
+        {
+          "text": "version",
+          "from": 656
+        },
+        {
+          "text": "of",
+          "from": 667
+        },
+        {
+          "text": "you",
+          "from": 673
+        }
+      ]
+    },
+    {
+      "text": "that you keep picturing can",
+      "from": 678,
+      "to": 728,
+      "words": [
+        {
+          "text": "that",
+          "from": 678
+        },
+        {
+          "text": "you",
+          "from": 683
+        },
+        {
+          "text": "keep",
+          "from": 688
+        },
+        {
+          "text": "picturing",
+          "from": 697
+        },
+        {
+          "text": "can",
+          "from": 716
+        }
+      ]
+    },
+    {
+      "text": "change how your real life",
+      "from": 728,
+      "to": 774,
+      "words": [
+        {
+          "text": "change",
+          "from": 728
+        },
+        {
+          "text": "how",
+          "from": 739
+        },
+        {
+          "text": "your",
+          "from": 750
+        },
+        {
+          "text": "real",
+          "from": 755
+        },
+        {
+          "text": "life",
+          "from": 764
+        }
+      ]
+    },
+    {
+      "text": "feels",
+      "from": 774,
+      "to": 787,
+      "words": [
+        {
+          "text": "feels",
+          "from": 774
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 814,
+  "duration_s": 27.133333333333333
+}
