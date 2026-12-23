@@ -1,0 +1,100 @@
+{
+  "rule": "every claim found in its page, and in at least one non-Wikipedia source",
+  "wiki_only_claims": [],
+  "pages": {
+    "tt": {
+      "url": "https://www.tannheimertal.com/en/my-valley/villages/jungholz",
+      "chars": 2715,
+      "wikipedia": false
+    },
+    "he": {
+      "url": "https://hiddeneurope.eu/divided-loyalties-jungholz",
+      "chars": 10810,
+      "wikipedia": false
+    },
+    "wi": {
+      "url": "https://en.wikipedia.org/wiki/Jungholz",
+      "chars": 4016,
+      "wikipedia": true
+    }
+  },
+  "checked": [
+    {
+      "claim_id": "J1",
+      "page": "https://hiddeneurope.eu/divided-loyalties-jungholz",
+      "text": "no connection with the rest of Austria",
+      "found": true,
+      "context": "t is a diamond-shaped piece of Austrian territory that has, bar for one point at the southernmost point of the diamond, no connection with the rest of Austria. --> hidden europe 43 / Special spaces / By Nicky Gardner / 2 Comments/ 875 Jungholz is an enigma, one of those lovely "
+    },
+    {
+      "claim_id": "J1",
+      "page": "https://en.wikipedia.org/wiki/Jungholz",
+      "text": "connected to the rest of Austria by a single point",
+      "found": true,
+      "context": "lts] ) is a village in the district of Reutte in the Austrian state of Tyrol. As the area is a pene-exclave of Austria, connected to the rest of Austria by a single point, access is only possible via Germany. The lack of road access placed Jungholz within the German customs area before Aus"
+    },
+    {
+      "claim_id": "J1",
+      "page": "https://en.wikipedia.org/wiki/Jungholz",
+      "text": "at the summit of the mountain Sorgschrofen",
+      "found": true,
+      "context": "gholz can be addressed with either a German or an Austrian postal code. == Quadripoint == Jungholz forms a pene-exclave at the summit of the mountain Sorgschrofen (1,636 m, 5,367 ft). As well as housing border post number 110 on the normal international border between Tyrol and Bav"
+    },
+    {
+      "claim_id": "J2",
+      "page": "https://www.tannheimertal.com/en/my-valley/villages/jungholz",
+      "text": "surrounded by the Allg",
+      "found": true,
+      "context": "tion: 311 Guest beds: 1.212 Restaurants: 7 Jungholz Time out, enjoyment & culture in one place A little piece of Tyrol, surrounded by the Allgäu: Jungholz is not only geographically special. The only herbal village in Tyrol is full of joie de vivre and vitality,"
+    },
+    {
+      "claim_id": "J2",
+      "page": "https://en.wikipedia.org/wiki/Jungholz",
+      "text": "access is only possible via Germany",
+      "found": true,
+      "context": " Austrian state of Tyrol. As the area is a pene-exclave of Austria, connected to the rest of Austria by a single point, access is only possible via Germany. The lack of road access placed Jungholz within the German customs area before Austria joined the EU in 1995. It also u"
+    },
+    {
+      "claim_id": "J5",
+      "page": "https://www.tannheimertal.com/en/my-valley/villages/jungholz",
+      "text": "Population: 311",
+      "found": true,
+      "context": "cation resort Jungholz in the Tannheimer Tal Jungholz 1.054m Tyrol's herb village full of joie de vivre and discoveries Population: 311 Guest beds: 1.212 Restaurants: 7 Jungholz Time out, enjoyment & culture in one place A little piece of Tyrol, surrounde"
+    },
+    {
+      "claim_id": "J5",
+      "page": "https://www.tannheimertal.com/en/my-valley/villages/jungholz",
+      "text": "surrounded by the Allg",
+      "found": true,
+      "context": "tion: 311 Guest beds: 1.212 Restaurants: 7 Jungholz Time out, enjoyment & culture in one place A little piece of Tyrol, surrounded by the Allgäu: Jungholz is not only geographically special. The only herbal village in Tyrol is full of joie de vivre and vitality,"
+    },
+    {
+      "claim_id": "J6",
+      "page": "https://hiddeneurope.eu/divided-loyalties-jungholz",
+      "text": "did most of its business in German marks",
+      "found": true,
+      "context": "ng both German and Austrian postal codes. Prior to both Germany and Austria adopting the euro in January 2002, Jungholz did most of its business in German marks rather than using the Austrian schilling - and, particularly during the 1980s and 1990s, the village attracted large nu"
+    },
+    {
+      "claim_id": "J6",
+      "page": "https://en.wikipedia.org/wiki/Jungholz",
+      "text": "used the Deutsche Mark instead of the Austrian schilling",
+      "found": true,
+      "context": "y. The lack of road access placed Jungholz within the German customs area before Austria joined the EU in 1995. It also used the Deutsche Mark instead of the Austrian schilling as currency until being superseded by the Euro in 2002. Letters to Jungholz can be addressed with either a German or an"
+    },
+    {
+      "claim_id": "J7",
+      "page": "https://hiddeneurope.eu/divided-loyalties-jungholz",
+      "text": "both German and Austrian postal codes",
+      "found": true,
+      "context": " of everyday life it behaves as though it is in Germany. In the matter of postal services, it hedges its bets, enjoying both German and Austrian postal codes. Prior to both Germany and Austria adopting the euro in January 2002, Jungholz did most of its business in German marks"
+    },
+    {
+      "claim_id": "J7",
+      "page": "https://en.wikipedia.org/wiki/Jungholz",
+      "text": "Letters to Jungholz can be addressed with either a German or an Austrian postal code",
+      "found": true,
+      "context": "t also used the Deutsche Mark instead of the Austrian schilling as currency until being superseded by the Euro in 2002. Letters to Jungholz can be addressed with either a German or an Austrian postal code. == Quadripoint == Jungholz forms a pene-exclave at the summit of the mountain Sorgschrofen (1,636 m, 5,367 ft). As wel"
+    }
+  ]
+}
