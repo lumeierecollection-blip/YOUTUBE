@@ -1,0 +1,5 @@
+Error: https://theculturetrip.com/europe/austria/articles/this-austrian-town-is-only-accessible-via-germany -> ETIMEDOUT
+    at file:///home/runner/work/YOUTUBE/YOUTUBE/platform/channels/hidden-past/sat-short-preview.mjs:38:98
+    at async pageText (file:///home/runner/work/YOUTUBE/YOUTUBE/platform/channels/hidden-past/sat-short-preview.mjs:38:15)
+    at async Module.satShortPreview (file:///home/runner/work/YOUTUBE/YOUTUBE/platform/channels/hidden-past/sat-short-preview.mjs:78:62)
+    at async file:///home/runner/work/YOUTUBE/YOUTUBE/platform/preview/run.mjs:20:3
