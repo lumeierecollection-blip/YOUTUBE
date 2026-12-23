@@ -1,0 +1,15 @@
+[nrp] engine SousekiL/vox-style-video 302bc8dae3 MIT
+[nrp] engine Liamrjohnston/remotion-motion-graphics-skill b860c7921f MIT
+[nrp] engine ekcheungAI/foley-skill 63afb7e889 MIT
+[nrp] engine remotion-dev/skills 5aa7ec5dea NO-LICENSE
+[nrp] claim gate
+file:///home/runner/work/YOUTUBE/YOUTUBE/platform/nrp/lib/claims.mjs:41
+  if (missing.length) throw new Error("claim gate failed, phrases not found in source: " + missing.map((m) => `${m.claim_id}: ${m.phrase}`).join(" | "));
+                            ^
+
+Error: claim gate failed, phrases not found in source: C1: pierces Vision's vibranium frame | C2: Vision's near death | C3: The bastard's using adamantium rounds! | C6: Ultron's outer shell
+    at verifyClaims (file:///home/runner/work/YOUTUBE/YOUTUBE/platform/nrp/lib/claims.mjs:41:29)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///home/runner/work/YOUTUBE/YOUTUBE/platform/nrp/run-channel.mjs:64:14
+
+Node.js v24.24.0
