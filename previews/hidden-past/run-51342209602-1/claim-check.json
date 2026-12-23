@@ -1,0 +1,91 @@
+{
+  "rule": "every claim found in its page, and in at least one non-Wikipedia source",
+  "wiki_only_claims": [],
+  "pages": {
+    "ya": {
+      "url": "https://avalon.law.yale.edu/wwii/yalta.asp",
+      "chars": 19807,
+      "wikipedia": false
+    },
+    "po": {
+      "url": "https://germanhistorydocs.org/en/occupation-and-the-emergence-of-two-states-1945-1961/ghdi%3Adocument-2299",
+      "chars": 27824,
+      "wikipedia": false
+    },
+    "os": {
+      "url": "https://www.ossolineum.pl/en/historia/ossolineum-is-reconstituted-in-wroclaw/",
+      "chars": 4455,
+      "wikipedia": false
+    },
+    "rec": {
+      "url": "https://en.wikipedia.org/wiki/Recovered_Territories",
+      "chars": 47968,
+      "wikipedia": true
+    }
+  },
+  "checked": [
+    {
+      "claim_id": "P1",
+      "page": "https://avalon.law.yale.edu/wwii/yalta.asp",
+      "text": "the eastern frontier of Poland should follow the Curzon Line",
+      "found": true,
+      "context": "espective Governments will be kept informed about the situation in Poland. \"The three heads of Government consider that the eastern frontier of Poland should follow the Curzon Line with digressions from it in some regions of five to eight kilometers in favor of Poland. They recognize that Poland mus"
+    },
+    {
+      "claim_id": "P2",
+      "page": "https://avalon.law.yale.edu/wwii/yalta.asp",
+      "text": "Poland must receive substantial accessions in territory in the north and west",
+      "found": true,
+      "context": "urzon Line with digressions from it in some regions of five to eight kilometers in favor of Poland. They recognize that Poland must receive substantial accessions in territory in the north and west. They feel that the opinion of the new Polish Provisional Government of National Unity should be sought in due course o"
+    },
+    {
+      "claim_id": "P2",
+      "page": "https://en.wikipedia.org/wiki/Recovered_Territories",
+      "text": "Poland was effectively moved westwards",
+      "found": true,
+      "context": "nside the new frontiers in order to solidify the hold over the territories. With the Kresy annexed by the Soviet Union, Poland was effectively moved westwards and its area reduced by almost 20% (from 389,000 to 312,000 km2 (150,194 to 120,464 sq mi)). Millions of non-Poles - ma"
+    },
+    {
+      "claim_id": "P3",
+      "page": "https://www.ossolineum.pl/en/historia/ossolineum-is-reconstituted-in-wroclaw/",
+      "text": "Lwów (Lviv) became part of the Soviet Union",
+      "found": true,
+      "context": "gain incorporated into a department of the library of the Ukrainian Academy of Sciences in Kiev. At the end of the war, Lwów (Lviv) became part of the Soviet Union. By decision of the new communist authorities in Poland and the authorities in the Soviet Union, Wroclaw was chosen as "
+    },
+    {
+      "claim_id": "P4",
+      "page": "https://germanhistorydocs.org/en/occupation-and-the-emergence-of-two-states-1945-1961/ghdi%3Adocument-2299",
+      "text": "a line running from the Baltic Sea immediately west of Swinemunde",
+      "found": true,
+      "context": "ernment agree that, pending the final determination of Poland's western frontier, the former German territories east of a line running from the Baltic Sea immediately west of Swinemunde, and thence along the Oder River to the confluence of the western Neisse River and along the western Neisse to the Czec"
+    },
+    {
+      "claim_id": "P4",
+      "page": "https://germanhistorydocs.org/en/occupation-and-the-emergence-of-two-states-1945-1961/ghdi%3Adocument-2299",
+      "text": "along the western Neisse to the Czechoslovak frontier",
+      "found": true,
+      "context": "c Sea immediately west of Swinemunde, and thence along the Oder River to the confluence of the western Neisse River and along the western Neisse to the Czechoslovak frontier, including that portion of East Prussia not placed under the administration of the Union of Soviet Socialist Republics "
+    },
+    {
+      "claim_id": "P4",
+      "page": "https://germanhistorydocs.org/en/occupation-and-the-emergence-of-two-states-1945-1961/ghdi%3Adocument-2299",
+      "text": "shall be under the administration of the Polish State",
+      "found": true,
+      "context": " accordance with the understanding reached at this Conference and including the area of the former free city of Danzig, shall be under the administration of the Polish State and for such purposes should not be considered as part of the Soviet Zone of occupation in Germany. [ . . . ] XIII. Ord"
+    },
+    {
+      "claim_id": "P5",
+      "page": "https://www.ossolineum.pl/en/historia/ossolineum-is-reconstituted-in-wroclaw/",
+      "text": "was chosen as the new location of the Ossolineum",
+      "found": true,
+      "context": "e Soviet Union. By decision of the new communist authorities in Poland and the authorities in the Soviet Union, Wroclaw was chosen as the new location of the Ossolineum. The city allocated the Baroque building of the former Military Order of the Crusaders of the Red Star. The Soviet auth"
+    },
+    {
+      "claim_id": "P6",
+      "page": "https://germanhistorydocs.org/en/occupation-and-the-emergence-of-two-states-1945-1961/ghdi%3Adocument-2299",
+      "text": "the final delimitation of the western frontier of Poland should await the peace settlement",
+      "found": true,
+      "context": "eived at the Conference and have fully presented their views. The three Heads of Government reaffirm their opinion that the final delimitation of the western frontier of Poland should await the peace settlement. The three Heads of Government agree that, pending the final determination of Poland's western frontier, the former Ger"
+    }
+  ]
+}
