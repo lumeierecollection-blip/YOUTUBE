@@ -115,8 +115,10 @@ function Ring({ cx, cy, r, p, color, label, value, sub, width = 22 }) {
 
 /* ---------------- shared 3D pieces ---------------- */
 
-function TexturedPlanet({ url, radius = 1, rotation = 0, tilt = 0, color = "#888", position = [0, 0, 0], emissive = 0, phiLength }) {
-  const tex = useImageTexture(url ? staticFile(url) : saturnUrl);
+// Textures are loaded by the scene OUTSIDE <ThreeCanvas> (useTex) and passed in: a delayRender created inside the
+// canvas tree starts too late to hold the frame, which rendered every planet as a plain grey ball (run 51322094481).
+function useTex(key) { return useImageTexture(staticFile(TEX[key])); }
+function TexturedPlanet({ tex, radius = 1, rotation = 0, tilt = 0, color = "#888", position = [0, 0, 0], emissive = 0, phiLength }) {
   return (
     <group position={position} rotation={[0, 0, tilt]}>
       <mesh rotation={[0, rotation, 0]}>
@@ -127,8 +129,7 @@ function TexturedPlanet({ url, radius = 1, rotation = 0, tilt = 0, color = "#888
   );
 }
 
-function SunBall({ radius, position = [0, 0, 0], glow = 2.2 }) {
-  const tex = useImageTexture(staticFile(TEX.sun));
+function SunBall({ tex, radius, position = [0, 0, 0], glow = 2.2 }) {
   return (
     <group position={position}>
       <mesh><sphereGeometry args={[radius, 64, 48]} /><meshBasicMaterial map={tex || null} color={tex ? "#ffffff" : P.sun} /></mesh>
@@ -154,6 +155,8 @@ const C_KMS = 299792;
 const lightS = (mkm) => (mkm * 1e6) / C_KMS;
 
 function SunlightShort({ scenes, words }) {
+  const tx_earth = useTex("earth");
+  const tx_sun = useTex("sun");
   const f = useCurrentFrame();
   const by = Object.fromEntries(scenes.map((s) => [s.id, s]));
   const planets = sunlightData.planets;
@@ -167,11 +170,11 @@ function SunlightShort({ scenes, words }) {
   const kx = keys.map((k) => k[0]), ky = keys.map((k) => Math.log(1 + k[1]));
   const R = Math.exp(interpolate(f, kx, ky, { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.quad) })) - 1;
   const inS7 = f >= by.s7.from;
-  const days = f * 0.05; // a slow drift so the frame is alive; illustrative
+  const days = 0; // positions fixed (illustrative); the camera and the front carry the motion
   const pos = (p) => { const r = p.distance_million_km / U, a = PH[p.name] + (2 * Math.PI * days) / p.period_days; return [r * Math.cos(a), 0, r * Math.sin(a)]; };
   // Camera framing measured with the same projection (Sun near the top, newest lit planet just above the captions).
   const F = Math.max(R / U, 1.5);
-  const d = inS7 ? 4.8 : 2.4 * F + 1.0, elev = inS7 ? 0.7 : 1.2, zl = inS7 ? 1.0 : 0.72 * F;
+  const d = inS7 ? interpolate(f, [by.s7.from, by.s7.from + by.s7.dur], [5.3, 4.6], { extrapolateRight: "clamp" }) : 2.4 * F + 1.0, elev = inS7 ? 0.7 : 1.2, zl = inS7 ? 1.0 : 0.72 * F;
   const cam = { pos: [0, d * Math.sin(elev), zl + d * Math.cos(elev)], look: [0, 0, zl], fov: 40 };
   const lw = Math.max(0.004, d * 0.0022), mk = Math.max(0.035, d * 0.012);
   const tLight = lightS(R);
@@ -188,7 +191,7 @@ function SunlightShort({ scenes, words }) {
         <Stars seed={17} radius={600} count={1800} />
         <ambientLight intensity={0.12} />
         <pointLight position={[0, 0, 0]} intensity={1.4} decay={0} color={"#fff2d8"} />
-        <SunBall radius={sunR} />
+        <SunBall tex={tx_sun} radius={sunR} />
         {!inS7 && frontR > 0.01 && <OrbitCircle r={frontR} w={Math.max(lw * 2.8, frontR * 0.006)} color={P.sun} op={0.95} />}
         {planets.map((p) => {
           const isLit = lit(p.name);
@@ -197,7 +200,7 @@ function SunlightShort({ scenes, words }) {
             <group key={p.name}>
               <OrbitCircle r={p.distance_million_km / U} w={lw} color={isLit ? P.orbit_focus : P.orbit} op={isLit ? 0.75 : 0.35} />
               {big ? (
-                <TexturedPlanet url={TEX.earth} radius={inS7 ? 0.26 : Math.max(0.12, mk * 1.4)} position={pos(p)} rotation={f * 0.01} color={P.planets.Earth} />
+                <TexturedPlanet tex={tx_earth} radius={inS7 ? 0.26 : Math.max(0.12, mk * 1.4)} position={pos(p)} rotation={f * 0.01} color={P.planets.Earth} />
               ) : (
                 <mesh position={pos(p)}>
                   <sphereGeometry args={[mk * (showLabels.includes(p.name) ? 1.15 : 0.75), 32, 24]} />
@@ -213,7 +216,7 @@ function SunlightShort({ scenes, words }) {
         <>
           <Note text="OBSERVED: light speed 299,792 km/s, NASA mean distances. Orbits to scale, planets enlarged, positions illustrative. The front is slowed down; the clock shows real light time." top={44} />
           <BigStat value={fmtClock(tLight)} label="since this light left the Sun" top={118} color={P.orbit_focus} size={112} />
-          {planets.filter((p) => showLabels.includes(p.name) && lit(p.name)).map((p) => {
+          {planets.filter((p) => newest && p.name === newest.name).map((p) => {
             const pt = project(cam, pos(p));
             if (pt.x < -50 || pt.x > W + 50 || pt.y < 330 || pt.y > 1320) return null;
             const isNew = newest && newest.name === p.name;
@@ -249,6 +252,7 @@ function SunlightShort({ scenes, words }) {
    ===================================================================== */
 
 function JS1({ dur }) {
+  const tx_jupiter = useTex("jupiter");
   const f = useCurrentFrame();
   const t = ramp(f, 0, dur);
   const cam = { pos: [0.2 * (1 - t), 0.15, interpolate(t, [0, 1], [7.6, 2.6], { easing: Easing.in(Easing.quad) })], look: [0, 0.25 * (1 - t), 0], fov: 40 };
@@ -258,7 +262,7 @@ function JS1({ dur }) {
         <Rig cam={cam} />
         <SunLight pos={[-10, 4, 8]} intensity={1.25} ambient={0.1} />
         <Stars seed={4} />
-        <TexturedPlanet url={TEX.jupiter} radius={1} rotation={f * 0.006} tilt={0.05} color={P.planets.Jupiter} />
+        <TexturedPlanet tex={tx_jupiter} radius={1} rotation={f * 0.006} tilt={0.05} color={P.planets.Jupiter} />
       </Canvas3D>
       <Hook lines={[{ text: "What happens if" }, { text: "you fall into" }, { text: "Jupiter?", red: true }]} top={210} size={110} />
     </>
@@ -266,6 +270,7 @@ function JS1({ dur }) {
 }
 
 function JS2({ dur }) {
+  const tx_jupiter = useTex("jupiter");
   const f = useCurrentFrame();
   const t = ramp(f, 0, dur);
   const cam = { pos: [0, 1.085, 0.42], look: [0, 0.92, -2.2], fov: 50 };
@@ -275,7 +280,7 @@ function JS2({ dur }) {
         <Rig cam={cam} />
         <SunLight pos={[-6, 8, 3]} intensity={1.25} ambient={0.1} />
         <Stars seed={9} />
-        <TexturedPlanet url={TEX.jupiter} radius={1} rotation={0.4 + t * 0.35} tilt={0.0} color={P.planets.Jupiter} />
+        <TexturedPlanet tex={tx_jupiter} radius={1} rotation={0.4 + t * 0.35} tilt={0.0} color={P.planets.Jupiter} />
       </Canvas3D>
       <Chip status="observation" note="gas giant: no true surface (NASA)" top={150} />
       <div style={{ position: "absolute", left: 0, right: 0, top: 300, textAlign: "center", opacity: ramp(f, 6, 14) }}>
@@ -301,10 +306,11 @@ function Probe({ scale = 1, glow = 0, chute = false }) {
 }
 
 function JS3({ dur }) {
+  const tx_jupiter = useTex("jupiter");
   const f = useCurrentFrame();
   const t = ramp(f, 0, dur);
-  const cam = { pos: [interpolate(t, [0, 1], [-0.25, 0.3]), 0.3, interpolate(t, [0, 1], [4.0, 3.3])], look: [0.1, -0.35, 0], fov: 42 };
-  const pStart = new THREE.Vector3(1.5, 1.7, 0.6), pEnd = new THREE.Vector3(0.25, 0.98, 0.25);
+  const cam = { pos: [interpolate(t, [0, 1], [-0.15, 0.15]), 1.1, interpolate(t, [0, 1], [4.3, 3.8])], look: [0.1, 0.1, 0], fov: 42 };
+  const pStart = new THREE.Vector3(0.95, 1.55, 0.3), pEnd = new THREE.Vector3(0.4, 0.95, 0.15);
   const pp = pStart.clone().lerp(pEnd, t);
   const kmh = Math.round(lin(f, 0, Math.min(dur * 0.55, 40), 0, 170590));
   const trail = useMemo(() => new THREE.TubeGeometry(new THREE.LineCurve3(pStart, pEnd), 8, 0.02, 6, false), []);
@@ -315,7 +321,7 @@ function JS3({ dur }) {
         <SunLight pos={[-6, 6, 6]} intensity={1.25} ambient={0.1} />
         <Stars seed={13} />
         <group position={[0, -1.25, 0]}>
-          <TexturedPlanet url={TEX.jupiter} radius={2.2} rotation={0.9 + f * 0.002} color={P.planets.Jupiter} />
+          <TexturedPlanet tex={tx_jupiter} radius={2.2} rotation={0.9 + f * 0.002} color={P.planets.Jupiter} />
         </group>
         <mesh geometry={trail}><meshBasicMaterial color={P.heat} transparent opacity={0.25 + 0.5 * t} /></mesh>
         <group position={pp.toArray()} rotation={[0.5, 0, 0.62]}>
@@ -324,7 +330,7 @@ function JS3({ dur }) {
         </group>
       </Canvas3D>
       <Chip status="observation" note="NASA Galileo probe, 7 December 1995" top={150} />
-      <BigStat value={`${kmh.toLocaleString("en-US")}`} label="km per hour at entry" top={270} color={ACC()} size={136} />
+      <BigStat value={`${kmh.toLocaleString("en-US")}`} label="km per hour at entry" top={640} color={ACC()} size={136} />
       <Note text="Probe shape simplified, not to scale." />
     </>
   );
@@ -341,7 +347,7 @@ function CloudDeck({ y, seed, tex, op }) {
 
 function JS4({ dur }) {
   const f = useCurrentFrame();
-  const tex = useImageTexture(staticFile(TEX.jupiter));
+  const tex = useTex("jupiter");
   const t = ramp(f, 0, dur);
   const depth = lin(f, 0, dur - 6, 0, 180);
   const minutes = lin(f, 0, dur - 6, 0, 58);
@@ -398,6 +404,7 @@ function JS5({ dur }) {
 }
 
 function JS6({ dur }) {
+  const tx_jupiter = useTex("jupiter");
   const f = useCurrentFrame();
   const t = ramp(f, 0, dur);
   const yaw = interpolate(t, [0, 1], [-0.35, 0.25]);
@@ -411,7 +418,7 @@ function JS6({ dur }) {
         <SunLight pos={[-4, 5, 6]} intensity={1.25} ambient={0.1} />
         <Stars seed={27} />
         <group rotation={[0, 0.2, 0]}>
-          <TexturedPlanet url={TEX.jupiter} radius={1} rotation={Math.PI * 0.75 - 0.2} color={P.planets.Jupiter} phiLength={Math.PI * 1.5} />
+          <TexturedPlanet tex={tx_jupiter} radius={1} rotation={Math.PI * 0.75 - 0.2} color={P.planets.Jupiter} phiLength={Math.PI * 1.5} />
           <mesh><sphereGeometry args={[0.78, 64, 48]} /><meshStandardMaterial color={P.liquid_h} roughness={0.5} emissive={new THREE.Color(P.liquid_h)} emissiveIntensity={0.15} /></mesh>
         </group>
       </Canvas3D>
@@ -426,6 +433,7 @@ function JS6({ dur }) {
 }
 
 function JS7({ dur }) {
+  const tx_jupiter = useTex("jupiter");
   const f = useCurrentFrame();
   const t = ramp(f, 0, dur);
   const cam = { pos: [0.2 * t, 0.15, interpolate(t, [0, 1], [3.2, 7.4])], look: [0, 0.3, 0], fov: 40 };
@@ -435,7 +443,7 @@ function JS7({ dur }) {
         <Rig cam={cam} />
         <SunLight pos={[-10, 4, 8]} intensity={1.25} ambient={0.1} />
         <Stars seed={4} />
-        <TexturedPlanet url={TEX.jupiter} radius={1} rotation={1.2 + f * 0.006} tilt={0.05} color={P.planets.Jupiter} />
+        <TexturedPlanet tex={tx_jupiter} radius={1} rotation={1.2 + f * 0.006} tilt={0.05} color={P.planets.Jupiter} />
       </Canvas3D>
       <Hook lines={[{ text: "You would never" }, { text: "touch down", red: true }]} top={230} size={100} />
       <Disclosure />
@@ -469,6 +477,7 @@ function Meridian() {
 }
 
 function VS1({ dur }) {
+  const tx_venus = useTex("venus");
   const f = useCurrentFrame();
   const t = ramp(f, 0, dur);
   const cam = { pos: [0, 0.2, interpolate(t, [0, 1], [7.4, 6.6])], look: [0, 0.3, 0], fov: 40 };
@@ -478,7 +487,7 @@ function VS1({ dur }) {
         <Rig cam={cam} />
         <SunLight pos={[-8, 3, 6]} intensity={1.25} ambient={0.1} />
         <Stars seed={5} />
-        <TexturedPlanet url={TEX.venus} radius={1} rotation={-f * 0.008} tilt={0.05} color={P.venus} />
+        <TexturedPlanet tex={tx_venus} radius={1} rotation={-f * 0.008} tilt={0.05} color={P.venus} />
       </Canvas3D>
       <Hook lines={[{ text: "A day on Venus" }, { text: "is longer" }, { text: "than its year", red: true }]} top={210} size={104} />
     </>
@@ -486,6 +495,7 @@ function VS1({ dur }) {
 }
 
 function VS2({ dur }) {
+  const tx_venus = useTex("venus");
   const f = useCurrentFrame();
   const t = ramp(f, 0, dur);
   const d = lin(f, 0, dur - 4, 0, 243);
@@ -498,7 +508,7 @@ function VS2({ dur }) {
         <Stars seed={6} />
         <group rotation={[0, 0, 0.05]}>
           <group rotation={[0, venusSpin(d) - 0.3, 0]}>
-            <TexturedPlanet url={TEX.venus} radius={1} color={P.venus} />
+            <TexturedPlanet tex={tx_venus} radius={1} color={P.venus} />
             <Meridian />
           </group>
         </group>
@@ -511,6 +521,8 @@ function VS2({ dur }) {
 }
 
 function VS3({ dur }) {
+  const tx_sun = useTex("sun");
+  const tx_venus = useTex("venus");
   const f = useCurrentFrame();
   const d = lin(f, 0, dur - 6, 0, 225);
   const orbitR = 0.95;
@@ -524,9 +536,9 @@ function VS3({ dur }) {
         <Stars seed={8} />
         <ambientLight intensity={0.25} />
         <pointLight position={[0, 0, 0]} intensity={1.5} decay={0} color={"#fff2d8"} />
-        <SunBall radius={0.2} />
+        <SunBall tex={tx_sun} radius={0.2} />
         <OrbitCircle r={orbitR} w={0.012} color={P.orbit} op={0.6} />
-        <group position={vp}><group rotation={[0, venusSpin(d), 0]}><TexturedPlanet url={TEX.venus} radius={0.15} color={P.venus} /></group></group>
+        <group position={vp}><group rotation={[0, venusSpin(d), 0]}><TexturedPlanet tex={tx_venus} radius={0.15} color={P.venus} /></group></group>
       </Canvas3D>
       <Ring cx={290} cy={400} r={130} p={d / VENUS_YEAR_D} color={P.orbit_focus} value={Math.round(d)} sub="of 225 days" label="1 YEAR" />
       <Ring cx={790} cy={400} r={130} p={d / VENUS_SPIN_D} color={ACC()} value={Math.round(d)} sub="of 243 days" label="1 SPIN" />
@@ -549,6 +561,8 @@ function CurvedArrow({ cx, cy, r, clockwise, color }) {
 }
 
 function VS4({ dur }) {
+  const tx_earth = useTex("earth");
+  const tx_venus = useTex("venus");
   const f = useCurrentFrame();
   const cam = { pos: [0, 0.3, 6.6], look: [0, 0.1, 0], fov: 40 };
   const vPos = [-0.72, 0, 0], ePos = [0.72, 0, 0];
@@ -559,8 +573,8 @@ function VS4({ dur }) {
         <Rig cam={cam} />
         <SunLight pos={[0, 3, 8]} intensity={1.25} ambient={0.1} />
         <Stars seed={10} />
-        <group position={vPos}><TexturedPlanet url={TEX.venus} radius={0.5} rotation={-f * 0.03} color={P.venus} /></group>
-        <group position={ePos} rotation={[0, 0, 0.41]}><TexturedPlanet url={TEX.earth} radius={0.5} rotation={f * 0.03} color={P.planets.Earth} /></group>
+        <group position={vPos}><TexturedPlanet tex={tx_venus} radius={0.5} rotation={-f * 0.03} color={P.venus} /></group>
+        <group position={ePos} rotation={[0, 0, 0.41]}><TexturedPlanet tex={tx_earth} radius={0.5} rotation={f * 0.03} color={P.planets.Earth} /></group>
       </Canvas3D>
       <Chip status="observation" note="Venus spins backward compared to Earth (NASA)" top={150} />
       <CurvedArrow cx={vScr.x} cy={vScr.y - 250} r={170} clockwise color={ACC()} />
@@ -575,6 +589,7 @@ function VS4({ dur }) {
 }
 
 function VS5({ dur }) {
+  const tx_venus = useTex("venus");
   const f = useCurrentFrame();
   const t = ramp(f, 0, dur);
   const temp = lin(f, 0, dur * 0.7, 15, 464);
@@ -585,7 +600,7 @@ function VS5({ dur }) {
         <Rig cam={cam} />
         <SunLight pos={[-6, 3, 6]} intensity={1.25} ambient={0.1} />
         <Stars seed={12} />
-        <TexturedPlanet url={TEX.venus} radius={1} rotation={-0.8 - f * 0.004} color={P.heat} emissive={0.28 * t} />
+        <TexturedPlanet tex={tx_venus} radius={1} rotation={-0.8 - f * 0.004} color={P.heat} emissive={0.28 * t} />
       </Canvas3D>
       <AbsoluteFill style={{ background: P.heat, opacity: 0.05 * t, mixBlendMode: "screen" }} />
       <Chip status="observation" note="hot enough to melt lead (NASA)" top={150} />
@@ -614,6 +629,7 @@ function VS6({ dur }) {
 }
 
 function VS7({ dur }) {
+  const tx_venus = useTex("venus");
   const f = useCurrentFrame();
   const cam = { pos: [0, 0.3, 7.4], look: [0, 0.25, 0], fov: 40 };
   return (
@@ -622,7 +638,7 @@ function VS7({ dur }) {
         <Rig cam={cam} />
         <SunLight pos={[-8, 3, 6]} intensity={1.25} ambient={0.1} />
         <Stars seed={5} />
-        <TexturedPlanet url={TEX.venus} radius={0.85} position={[0, -0.35, 0]} rotation={-f * 0.008} color={P.venus} />
+        <TexturedPlanet tex={tx_venus} radius={0.85} position={[0, -0.35, 0]} rotation={-f * 0.008} color={P.venus} />
       </Canvas3D>
       <Ring cx={290} cy={400} r={140} p={1} color={P.orbit_focus} value="225" sub="days: done" label="1 YEAR" />
       <Ring cx={790} cy={400} r={140} p={lin(f, 0, dur * 0.6, 0.85, 225 / 243)} color={ACC()} value="225" sub="of 243 days" label="1 SPIN" />
