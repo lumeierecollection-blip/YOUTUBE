@@ -1,0 +1,121 @@
+[
+ {
+  "hook": "They said, I really like you. And something in you started looking for the exit, even though you don't want to leave.",
+  "hookscore": {
+   "hook": "They said, I really like you. And something in you started looking for the exit, even though you don't want to leave.",
+   "properties": {
+    "SPECIFICITY": 36,
+    "ADDRESS": 100,
+    "STAKES": 22,
+    "CURIOSITY": 24,
+    "BREVITY": 100
+   },
+   "verdict": 43,
+   "band": "WEAK",
+   "formula": "Unclassified"
+  },
+  "levers": [
+   "opens on an experience, not science",
+   "emotional mirror",
+   "conflict (want + obstacle)",
+   "relatability",
+   "pattern + surprise",
+   "confirms the title's promise"
+  ],
+  "combined": 69,
+  "selected": true
+ },
+ {
+  "hook": "You want them close. So why do you go cold the second they get close?",
+  "hookscore": {
+   "hook": "You want them close. So why do you go cold the second they get close?",
+   "properties": {
+    "SPECIFICITY": 35,
+    "ADDRESS": 96,
+    "STAKES": 22,
+    "CURIOSITY": 59,
+    "BREVITY": 100
+   },
+   "verdict": 46,
+   "band": "WEAK",
+   "formula": "The Question"
+  },
+  "levers": [
+   "opens on an experience, not science",
+   "curiosity gap",
+   "conflict (want + obstacle)",
+   "relatability",
+   "confirms the title's promise"
+  ],
+  "combined": 61,
+  "selected": false
+ },
+ {
+  "hook": "Three months in, everything is going well. That's exactly when you start cancelling plans.",
+  "hookscore": {
+   "hook": "Three months in, everything is going well. That's exactly when you start cancelling plans.",
+   "properties": {
+    "SPECIFICITY": 40,
+    "ADDRESS": 46,
+    "STAKES": 22,
+    "CURIOSITY": 24,
+    "BREVITY": 100
+   },
+   "verdict": 37,
+   "band": "WEAK",
+   "formula": "Unclassified"
+  },
+  "levers": [
+   "opens on an experience, not science",
+   "relatability",
+   "pattern + surprise"
+  ],
+  "combined": 41,
+  "selected": false
+ },
+ {
+  "hook": "Some people pull away right when love starts getting real, and they're the last ones to understand why.",
+  "hookscore": {
+   "hook": "Some people pull away right when love starts getting real, and they're the last ones to understand why.",
+   "properties": {
+    "SPECIFICITY": 34,
+    "ADDRESS": 26,
+    "STAKES": 22,
+    "CURIOSITY": 41,
+    "BREVITY": 100
+   },
+   "verdict": 36,
+   "band": "WEAK",
+   "formula": "Unclassified"
+  },
+  "levers": [
+   "opens on an experience, not science",
+   "curiosity gap",
+   "confirms the title's promise"
+  ],
+  "combined": 40,
+  "selected": false
+ },
+ {
+  "hook": "What if pulling away isn't really about them, but about what you expect them to do?",
+  "hookscore": {
+   "hook": "What if pulling away isn't really about them, but about what you expect them to do?",
+   "properties": {
+    "SPECIFICITY": 29,
+    "ADDRESS": 46,
+    "STAKES": 22,
+    "CURIOSITY": 93,
+    "BREVITY": 100
+   },
+   "verdict": 44,
+   "band": "WEAK",
+   "formula": "The Question"
+  },
+  "levers": [
+   "opens on an experience, not science",
+   "curiosity gap"
+  ],
+  "combined": 35,
+  "selected": false
+ }
+]
