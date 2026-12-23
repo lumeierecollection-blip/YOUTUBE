@@ -5,12 +5,13 @@
    "2026-11-23",
    "2026-12-23"
   ],
-  "collected_at": "2026-12-23T17:28:17+00:00",
+  "collected_at": "2026-12-23T17:31:12+00:00",
   "api_key_present": true,
   "result": "PASS",
   "api_units_used": 36,
   "channels": 6,
   "long_form_in_window": 19,
+  "scored_on_niche_3d_plus": 15,
   "excluded_in_window": 8
  },
  "rules": "Competitor long-form window scan: every public upload a channel's catalogued reference channels published inside a date window,\nwith public stats from the OFFICIAL YouTube Data API v3 (the same YOUTUBE_API_KEY secret youtube_meta.py uses). Metadata only: no video,\naudio, cookies, accounts, proxies or scraping. Nothing is invented: a value the API does not return is written as null and listed in the\nmissing-data report.\n\nusage: competitor_window.py <channel_key> <start YYYY-MM-DD> <end YYYY-MM-DD> <outdir>\n\nWhere the reference channels come from (no hand-typed list):\n  reverse-engineering/reference-videos.json -> the catalogued reference video of each reference channel for <channel_key>;\n  videos.list on that video gives the channel id (1 unit); docs/longform/research/competitors.json is only a cross-check.\n\nClassification (rules, printed in the report):\n  long-form  = duration > 180 s. YouTube Shorts can be up to 3 minutes (since 15 Oct 2024), so anything <= 180 s is excluded from the\n               primary comparison as \"possible Short\" rather than guessed at. No /shorts/ URL probing.\n  livestream = snippet.liveBroadcastContent is live/upcoming (excluded), or liveStreamingDetails present AND (title says live/stream OR\n               duration > 4 h) (excluded). Other videos with liveStreamingDetails are premieres or past streams the API cannot tell apart:\n               kept in the primary table and flagged \"premiere_or_stream\".\n\nScores (all per reference channel, never across channels):\n  baseline_median   = median lifetime views of that channel's 30 most recent long-form uploads published BEFORE the window start\n                      (all >= 30 days old, so mostly mature). Counted from what the API returned; fewer than 30 is reported.\n  outlier_x         = views / baseline_median. Conservative for young uploads: a 3-day-old video has had less time, so a high\n                      outlier_x on a young video is understated, never inflated.\n  views_per_day     = views / age in days (fractional, collection time minus publish time, minimum 0.5 d).\n  vpd_ratio         = views_per_day / median views_per_day of the same baseline set. Biased in FAVOUR of young uploads (views are\n                      front-loaded); reported, but recommendations lean on outlier_x and within-window rank.\n  window_rank       = rank by views_per_day among that channel's own long-form uploads in the window.\nQuota: about 1 unit per call (channels.list, playlistItems.list, videos.list); no search.list (100 units) is used.\n",
@@ -29,12 +30,12 @@
    "playlist_pages_read": 1,
    "baseline_n": 30,
    "baseline_median_views": 1190374,
-   "baseline_median_vpd": 10045.9,
+   "baseline_median_vpd": 10045.7,
    "baseline_oldest": "2026-05-27",
    "baseline_newest": "2026-11-18",
    "window_uploads_total": 12,
    "window_long_form": 8,
-   "window_median_vpd": 37312.2,
+   "window_median_vpd": 37309.2,
    "window_median_outlier_x": 0.54,
    "window_above_baseline": 3
   },
@@ -51,13 +52,13 @@
    "competitors_json_cid_match": true,
    "playlist_pages_read": 1,
    "baseline_n": 30,
-   "baseline_median_views": 1034232,
-   "baseline_median_vpd": 9256.2,
+   "baseline_median_views": 1034240,
+   "baseline_median_vpd": 9256.1,
    "baseline_oldest": "2026-05-02",
    "baseline_newest": "2026-11-21",
    "window_uploads_total": 5,
    "window_long_form": 5,
-   "window_median_vpd": 96081.5,
+   "window_median_vpd": 96031.5,
    "window_median_outlier_x": 0.36,
    "window_above_baseline": 2
   },
@@ -80,7 +81,7 @@
    "baseline_newest": "2026-10-25",
    "window_uploads_total": 1,
    "window_long_form": 1,
-   "window_median_vpd": 15129.3,
+   "window_median_vpd": 15127.5,
    "window_median_outlier_x": 0.32,
    "window_above_baseline": 0
   },
@@ -97,13 +98,13 @@
    "competitors_json_cid_match": true,
    "playlist_pages_read": 1,
    "baseline_n": 30,
-   "baseline_median_views": 1505463,
+   "baseline_median_views": 1505466,
    "baseline_median_vpd": 2503.8,
    "baseline_oldest": "2023-07-28",
    "baseline_newest": "2026-10-08",
    "window_uploads_total": 2,
    "window_long_form": 2,
-   "window_median_vpd": 47535.9,
+   "window_median_vpd": 47520.2,
    "window_median_outlier_x": 0.32,
    "window_above_baseline": 0
   },
@@ -120,13 +121,13 @@
    "competitors_json_cid_match": true,
    "playlist_pages_read": 3,
    "baseline_n": 30,
-   "baseline_median_views": 6353819,
-   "baseline_median_vpd": 19305.4,
+   "baseline_median_views": 6353824,
+   "baseline_median_vpd": 19305.3,
    "baseline_oldest": "2025-08-19",
    "baseline_newest": "2026-11-10",
    "window_uploads_total": 7,
    "window_long_form": 3,
-   "window_median_vpd": 586664.4,
+   "window_median_vpd": 586605.2,
    "window_median_outlier_x": 1.44,
    "window_above_baseline": 3
   },
@@ -166,12 +167,12 @@
    "duration_s": 386,
    "duration": "0:06:26",
    "views": 11793695,
-   "likes": 416033,
+   "likes": 416052,
    "comments": 21307,
    "age_days": 20.1,
-   "views_per_day": 586664.4,
+   "views_per_day": 586605.2,
    "views_per_subscriber": 0.4554,
-   "baseline_median_views": 6353819,
+   "baseline_median_views": 6353824,
    "outlier_x": 1.86,
    "vpd_ratio": 30.39,
    "premiere_or_stream": false,
@@ -214,11 +215,14 @@
    ],
    "default_audio_language": "en",
    "thumbnail_url": "https://i.ytimg.com/vi/_Jm620Z6wyo/maxresdefault.jpg",
-   "topic_category": "missions, spacecraft & telescopes",
+   "topic_category": "unclassified (title names no space subject)",
    "subject_type": "evergreen",
    "title_structure": [
     "plain statement"
    ],
+   "description_start": "Is AI Slop going to destroy kurzgesagt? Research, factchecking, human effort, creativity, love and time we continuously put into these videos help us improve with every new video we create. Having to learn from our mistakes and putting in extra effort to improve our videos can sometimes be painful, but doing all of this is what helps us work out our creative muscles and improve over time, and this process is something an AI-generated piece of art cannot replace.\n\nLearn much more about our creati",
+   "on_niche_space": false,
+   "too_young": false,
    "window_rank_in_channel": "2/3",
    "rank_outlier_x": 1,
    "rank_views_per_day": 2,
@@ -237,12 +241,12 @@
    "views": 1795668,
    "likes": 12058,
    "comments": 1569,
-   "age_days": 10.89,
-   "views_per_day": 164827.8,
+   "age_days": 10.9,
+   "views_per_day": 164797.1,
    "views_per_subscriber": 1.8474,
-   "baseline_median_views": 1034232,
+   "baseline_median_views": 1034240,
    "outlier_x": 1.74,
-   "vpd_ratio": 17.81,
+   "vpd_ratio": 17.8,
    "premiere_or_stream": false,
    "tags": [
     "spacex",
@@ -260,11 +264,14 @@
    ],
    "default_audio_language": "en",
    "thumbnail_url": "https://i.ytimg.com/vi/6CGZvTseQTo/maxresdefault.jpg",
-   "topic_category": "missions, spacecraft & telescopes",
-   "subject_type": "evergreen",
+   "topic_category": "rockets, missions & telescopes",
+   "subject_type": "news-driven",
    "title_structure": [
     "number"
    ],
+   "description_start": "SpaceX just cancelled the most successful rocket ever made.\n\nLast Video: NASA Reveals First Images from The Nancy Grace Roman Space Telescope\nhttps://www.youtube.com/watch?v=hadbTV6p5ik\n\nSupport the channel and the people behind it:\n\u25ba Sign up for our FREE Space Race Newsletter: https://thespacerace.news/\n\u25baBecome a member today: https://www.youtube.com/channel/UCeMcDx6-rOq_RlKSPehk2tQ/join\n\nThe Space Race is dedicated to the exploration of outer space and humanity's mission to explore the univers",
+   "on_niche_space": true,
+   "too_young": false,
    "window_rank_in_channel": "1/5",
    "rank_outlier_x": 2,
    "rank_views_per_day": 6,
@@ -281,12 +288,12 @@
    "duration_s": 613,
    "duration": "0:10:13",
    "views": 1595995,
-   "likes": 11575,
+   "likes": 11576,
    "comments": 655,
    "age_days": 14.94,
-   "views_per_day": 106855.8,
+   "views_per_day": 106841.3,
    "views_per_subscriber": 1.642,
-   "baseline_median_views": 1034232,
+   "baseline_median_views": 1034240,
    "outlier_x": 1.54,
    "vpd_ratio": 11.54,
    "premiere_or_stream": false,
@@ -304,11 +311,14 @@
    ],
    "default_audio_language": "en",
    "thumbnail_url": "https://i.ytimg.com/vi/hadbTV6p5ik/maxresdefault.jpg",
-   "topic_category": "missions, spacecraft & telescopes",
+   "topic_category": "rockets, missions & telescopes",
    "subject_type": "news-driven",
    "title_structure": [
     "plain statement"
    ],
+   "description_start": "NASA has a brand new space telescope called Nancy Grace Roman and she\u2019s just taken pictures of things in our universe that no one has seen before.\n\nLast Video: The Evolution of NASA Rockets\nhttps://www.youtube.com/watch?v=s8035G7bBQU&t=1s\n\nSupport the channel and the people behind it:\n\u25ba Sign up for our FREE Space Race Newsletter: https://thespacerace.news/\n\u25baBecome a member today: https://www.youtube.com/channel/UCeMcDx6-rOq_RlKSPehk2tQ/join\n\nThe Space Race is dedicated to the exploration of oute",
+   "on_niche_space": true,
+   "too_young": false,
    "window_rank_in_channel": "2/5",
    "rank_outlier_x": 3,
    "rank_views_per_day": 7,
@@ -324,11 +334,11 @@
    "upload_date": "2026-11-26",
    "duration_s": 1731,
    "duration": "0:28:51",
-   "views": 1813377,
+   "views": 1813403,
    "likes": 20631,
    "comments": 1574,
    "age_days": 27.02,
-   "views_per_day": 67113.3,
+   "views_per_day": 67109.2,
    "views_per_subscriber": 0.6189,
    "baseline_median_views": 1190374,
    "outlier_x": 1.52,
@@ -388,6 +398,9 @@
    "title_structure": [
     "plain statement"
    ],
+   "description_start": "Venus might not be dead, after all. \n20% off all Novium Hoverpens through November 30th with code ASTRUM https://noviumdesign.shop/Astrum. Free shipping to most countries. Also on Amazon https://noviumdesign.shop/RNIUW6 \n\n\u2580\u2580\u2580\u2580\u2580\u2580\n\nIn 2026, scientists announced there may actually be life on Venus. Weirder still, it might have travelled there from Earth. In this video, we\u2019re digging into the latest discoveries from our neighbour planet, including strange atmospheric waves, mystery absorption patter",
+   "on_niche_space": true,
+   "too_young": false,
    "window_rank_in_channel": "3/8",
    "rank_outlier_x": 4,
    "rank_views_per_day": 10,
@@ -404,14 +417,14 @@
    "duration_s": 959,
    "duration": "0:15:59",
    "views": 9138594,
-   "likes": 152396,
-   "comments": 10060,
+   "likes": 152405,
+   "comments": 10061,
    "age_days": 8.1,
-   "views_per_day": 1127818.2,
+   "views_per_day": 1127535.9,
    "views_per_subscriber": 0.3528,
-   "baseline_median_views": 6353819,
+   "baseline_median_views": 6353824,
    "outlier_x": 1.44,
-   "vpd_ratio": 58.42,
+   "vpd_ratio": 58.41,
    "premiere_or_stream": false,
    "tags": [
     "kurzgezagt",
@@ -452,11 +465,14 @@
    ],
    "default_audio_language": "en",
    "thumbnail_url": "https://i.ytimg.com/vi/h_eoe--f5Jk/maxresdefault.jpg",
-   "topic_category": "earth & humanity in space",
+   "topic_category": "unclassified (title names no space subject)",
    "subject_type": "evergreen",
    "title_structure": [
     "superlative/intensity"
    ],
+   "description_start": "Sources & further reading:\nhttps://sites.google.com/view/sources-hiv/\nThis video was made possible through a grant by Gates Ventures.\n\nThanks to John Green for voicing this video: https://www.youtube.com/@vlogbrothers\n\nMupedzanyika is also known as \"The one who wipes out the land\". This retrovirus is one of the most effective killers, and unlike most other viruses, which try to avoid your immune system, it does the opposite. From being able to merge into your own DNA, to using your own cells to ",
+   "on_niche_space": false,
+   "too_young": false,
    "window_rank_in_channel": "1/3",
    "rank_outlier_x": 5,
    "rank_views_per_day": 1,
@@ -472,13 +488,13 @@
    "upload_date": "2026-12-01",
    "duration_s": 840,
    "duration": "0:14:00",
-   "views": 8646678,
+   "views": 8647003,
    "likes": 124210,
    "comments": 5656,
    "age_days": 22.1,
-   "views_per_day": 391340.1,
-   "views_per_subscriber": 0.3338,
-   "baseline_median_views": 6353819,
+   "views_per_day": 391318.8,
+   "views_per_subscriber": 0.3339,
+   "baseline_median_views": 6353824,
    "outlier_x": 1.36,
    "vpd_ratio": 20.27,
    "premiere_or_stream": false,
@@ -526,6 +542,9 @@
    "title_structure": [
     "plain statement"
    ],
+   "description_start": "Avoid your blindspots and get every side of every story at https://ground.news/nutshell. Subscribe for 40% off unlimited access.\n\nThe LIMITED EDITION Celestial Triplets Pin Set just dropped on the kurzgesagt shop: https://shop.kgs.link/Triplets \u2728 Three glittering pins for the three new stars of 12,026. Keep them all, or share them with the stars in your life. Once they\u2019re gone, they\u2019re gone for good!\n\nSources & further reading:\nhttps://sites.google.com/view/sources-neptune/\n\nDespite its soft, bl",
+   "on_niche_space": true,
+   "too_young": false,
    "window_rank_in_channel": "3/3",
    "rank_outlier_x": 6,
    "rank_views_per_day": 3,
@@ -541,15 +560,15 @@
    "upload_date": "2026-12-16",
    "duration_s": 1611,
    "duration": "0:26:51",
-   "views": 1349610,
+   "views": 1349611,
    "likes": 12014,
    "comments": 757,
    "age_days": 7.02,
-   "views_per_day": 192266.3,
+   "views_per_day": 192210.9,
    "views_per_subscriber": 0.4606,
    "baseline_median_views": 1190374,
    "outlier_x": 1.13,
-   "vpd_ratio": 19.14,
+   "vpd_ratio": 19.13,
    "premiere_or_stream": false,
    "tags": [
     "Astrum",
@@ -598,6 +617,9 @@
    "title_structure": [
     "plain statement"
    ],
+   "description_start": "Is Europa the best place to search for alien life?\nLooking for the perfect gift for yourself or someone you love? Discover the Paperlike 3 iPad Screen Protector and more at: https://paperlike.com/astrum/2612 \n\n\u2580\u2580\u2580\u2580\u2580\u2580\n\nEuropa might be one of the most familiar moons in our Solar System, but it is nothing like we expected. It has long been hailed as the best candidate for finding life beyond Earth, and new evidence is bringing us closer than ever to the truth. Could alien life actually be lurking d",
+   "on_niche_space": true,
+   "too_young": false,
    "window_rank_in_channel": "1/8",
    "rank_outlier_x": 7,
    "rank_views_per_day": 4,
@@ -617,7 +639,7 @@
    "likes": 13872,
    "comments": 682,
    "age_days": 29.02,
-   "views_per_day": 43917.3,
+   "views_per_day": 43914.2,
    "views_per_subscriber": 0.435,
    "baseline_median_views": 1190374,
    "outlier_x": 1.07,
@@ -661,11 +683,14 @@
    ],
    "default_audio_language": "en-GB",
    "thumbnail_url": "https://i.ytimg.com/vi/cldstYb9RaA/maxresdefault.jpg",
-   "topic_category": "end / fate of the universe",
+   "topic_category": "stars, supernovae & the sun",
    "subject_type": "news-driven",
    "title_structure": [
     "curiosity-gap word"
    ],
+   "description_start": "Did we finally crack the mystery of supernovae?\nCheck out today\u2019s sponsor Displate using our exclusive link below, or enter code ASTRUM at checkout to get up to 42% off! The Black Friday sale ends November 30th, so don\u2019t miss out on these amazing deals! Not valid on Limited Edition and Shards. https://displate.com/l/astrum \n\n\u2580\u2580\u2580\u2580\u2580\u2580\n\nBrace yourself - this Astrum supercut journeys inside some of the universe\u2019s most gargantuan explosions: supernovae. Scientists have long studied the inner mechanism",
+   "on_niche_space": true,
+   "too_young": false,
    "window_rank_in_channel": "4/8",
    "rank_outlier_x": 8,
    "rank_views_per_day": 11,
@@ -685,7 +710,7 @@
    "likes": 7100,
    "comments": 449,
    "age_days": 22.02,
-   "views_per_day": 30707.0,
+   "views_per_day": 30704.2,
    "views_per_subscriber": 0.2307,
    "baseline_median_views": 1190374,
    "outlier_x": 0.57,
@@ -730,12 +755,15 @@
    ],
    "default_audio_language": "en-GB",
    "thumbnail_url": "https://i.ytimg.com/vi/FareRA_7MRE/maxresdefault.jpg",
-   "topic_category": "origin / early universe & cosmology",
+   "topic_category": "cosmology & the early universe",
    "subject_type": "evergreen",
    "title_structure": [
     "superlative/intensity",
     "curiosity-gap word"
    ],
+   "description_start": "We heard you! We originally posted this video in September, but we have now re-edited to better reflect the science behind this discovery. \nUpgrade your online protection with an all-in-one security app! Get an exclusive NordVPN deal + 4 months extra here \u27bc https://nordvpn.com/astrum. It\u2019s risk free with NordVPN\u2019s 30-day money-back guarantee! \n\n\u2580\u2580\u2580\u2580\u2580\u2580\n\nFor the first time, scientists are measuring dark energy through subtle shifts in our own solar system, allowing us to better predict the fate of",
+   "on_niche_space": true,
+   "too_young": false,
    "window_rank_in_channel": "5/8",
    "rank_outlier_x": 9,
    "rank_views_per_day": 12,
@@ -751,11 +779,11 @@
    "upload_date": "2026-12-02",
    "duration_s": 1184,
    "duration": "0:19:44",
-   "views": 618635,
+   "views": 618642,
    "likes": 7341,
    "comments": 630,
    "age_days": 21.01,
-   "views_per_day": 29440.9,
+   "views_per_day": 29438.4,
    "views_per_subscriber": 0.2111,
    "baseline_median_views": 1190374,
    "outlier_x": 0.52,
@@ -799,11 +827,14 @@
    ],
    "default_audio_language": "en-GB",
    "thumbnail_url": "https://i.ytimg.com/vi/O7_YUh7aiOk/maxresdefault.jpg",
-   "topic_category": "earth & humanity in space",
+   "topic_category": "cosmology & the early universe",
    "subject_type": "news-driven",
    "title_structure": [
     "curiosity-gap word"
    ],
+   "description_start": "Empty space isn\u2019t actually empty.\nAstrum viewers can get 5% off with code ASTRUM at checkout: https://bit.ly/astrumxdwarflab_mini \n\n\u2580\u2580\u2580\u2580\u2580\u2580\n\nAround a dead star, in one of the most extreme magnetic fields in the universe, we observed empty space itself behaving like a crystal. And the explanation gets even weirder: this is evidence of particles appearing from nothing and disappearing again in empty space. Find out how this strange discovery could confirm one of the most mind-bending quantum theori",
+   "on_niche_space": true,
+   "too_young": false,
    "window_rank_in_channel": "6/8",
    "rank_outlier_x": 10,
    "rank_views_per_day": 13,
@@ -819,25 +850,28 @@
    "upload_date": "2026-11-27",
    "duration_s": 3510,
    "duration": "0:58:30",
-   "views": 601752,
+   "views": 601775,
    "likes": 6643,
    "comments": 549,
    "age_days": 25.85,
-   "views_per_day": 23278.1,
+   "views_per_day": 23277.2,
    "views_per_subscriber": 0.5421,
-   "baseline_median_views": 1505463,
+   "baseline_median_views": 1505466,
    "outlier_x": 0.4,
    "vpd_ratio": 9.3,
    "premiere_or_stream": false,
    "tags": null,
    "default_audio_language": "en-GB",
    "thumbnail_url": "https://i.ytimg.com/vi/Wp8cvXLdKyw/maxresdefault.jpg",
-   "topic_category": "end / fate of the universe",
+   "topic_category": "cosmology & the early universe",
    "subject_type": "news-driven",
    "title_structure": [
     "question",
     "curiosity-gap word"
    ],
+   "description_start": "Join Revolut and get $40 here: https://get.revolut.com/z4lF/hotu! \n\nOffer expires 6 months from 11/27/2026. Exclusions apply. $40 bonus paid by Revolut subject to the terms and conditions found: https://www.revolut.com/enUS/legal/partner-sign-up-bonus\n-----------------------\nWritten by Luke Barnes and Geraint F Lewis, check out their fantastic book together:\n\nhttps://a.co/d/06jjmocL\n\nAND check out their YouTube channel:\n\nhttps://www.youtube.com/c/AlasLewisAndBarnes\n\nThumbnail art by Ettore Mazza",
+   "on_niche_space": true,
+   "too_young": false,
    "window_rank_in_channel": "2/2",
    "rank_outlier_x": 11,
    "rank_views_per_day": 14,
@@ -856,12 +890,12 @@
    "views": 374180,
    "likes": 5763,
    "comments": 684,
-   "age_days": 3.89,
-   "views_per_day": 96081.5,
+   "age_days": 3.9,
+   "views_per_day": 96031.5,
    "views_per_subscriber": 0.385,
-   "baseline_median_views": 1034232,
+   "baseline_median_views": 1034240,
    "outlier_x": 0.36,
-   "vpd_ratio": 10.38,
+   "vpd_ratio": 10.37,
    "premiere_or_stream": false,
    "tags": [
     "China",
@@ -878,11 +912,14 @@
    ],
    "default_audio_language": "en",
    "thumbnail_url": "https://i.ytimg.com/vi/m3KXPi4xYF4/maxresdefault.jpg",
-   "topic_category": "other / unclassified",
+   "topic_category": "rockets, missions & telescopes",
    "subject_type": "news-driven",
    "title_structure": [
     "second person"
    ],
+   "description_start": "Get the best AI models in one place, Claude, GPT, Gemini, Mistral, Grok and more, starting at just $10/month with Mammouth: https://mammouth.ai\n\nLast Video: Why SpaceX is Cancelling The Most Important Rocket in The World\nhttps://www.youtube.com/watch?v=6CGZvTseQTo&t=30s\n\nSupport the channel and the people behind it:\n\u25ba Sign up for our FREE Space Race Newsletter: https://thespacerace.news/\n\u25baBecome a member today: https://www.youtube.com/channel/UCeMcDx6-rOq_RlKSPehk2tQ/join\n\nThe Space Race is dedi",
+   "on_niche_space": true,
+   "too_young": false,
    "window_rank_in_channel": "3/5",
    "rank_outlier_x": 12,
    "rank_views_per_day": 8,
@@ -898,13 +935,13 @@
    "upload_date": "2026-12-05",
    "duration_s": 1879,
    "duration": "0:31:19",
-   "views": 373805,
+   "views": 373839,
    "likes": 3365,
    "comments": 232,
-   "age_days": 17.89,
-   "views_per_day": 20889.6,
+   "age_days": 17.9,
+   "views_per_day": 20889.1,
    "views_per_subscriber": 0.3846,
-   "baseline_median_views": 1034232,
+   "baseline_median_views": 1034240,
    "outlier_x": 0.36,
    "vpd_ratio": 2.26,
    "premiere_or_stream": false,
@@ -931,11 +968,14 @@
    ],
    "default_audio_language": "en",
    "thumbnail_url": "https://i.ytimg.com/vi/s8035G7bBQU/maxresdefault.jpg",
-   "topic_category": "missions, spacecraft & telescopes",
+   "topic_category": "rockets, missions & telescopes",
    "subject_type": "evergreen",
    "title_structure": [
     "plain statement"
    ],
+   "description_start": "Use code SpaceRace10 for 10% off.\nhttps://mdsh.io/thespaceraceyt\n\nWhat Happened When NASA Launched a Monkey Into Space\nhttps://www.youtube.com/watch?v=R79Q-19zOHo\n\nSupport the channel and the people behind it:\n\u25ba Sign up for our FREE Space Race Newsletter: https://thespacerace.news/\n\u25baBecome a member today: https://www.youtube.com/channel/UCeMcDx6-rOq_RlKSPehk2tQ/join\n\nThe Space Race is dedicated to the exploration of outer space and humanity's mission to explore the universe. We\u2019ll provide news a",
+   "on_niche_space": true,
+   "too_young": false,
    "window_rank_in_channel": "4/5",
    "rank_outlier_x": 13,
    "rank_views_per_day": 16,
@@ -955,11 +995,11 @@
    "likes": 4752,
    "comments": 222,
    "age_days": 16.98,
-   "views_per_day": 15129.3,
+   "views_per_day": 15127.5,
    "views_per_subscriber": 0.328,
    "baseline_median_views": 805216,
    "outlier_x": 0.32,
-   "vpd_ratio": 16.02,
+   "vpd_ratio": 16.01,
    "premiere_or_stream": true,
    "tags": [
     "Sea1997",
@@ -998,11 +1038,14 @@
    ],
    "default_audio_language": "en-GB",
    "thumbnail_url": "https://i.ytimg.com/vi/YJFiLfZWKNU/maxresdefault.jpg",
-   "topic_category": "origin / early universe & cosmology",
+   "topic_category": "galaxies & cosmic structure",
    "subject_type": "evergreen",
    "title_structure": [
     "plain statement"
    ],
+   "description_start": "The largest thing in the universe is its sponge-like skeleton, the Cosmic Web, which binds its galaxies into clusters and filaments. But for a long time, scientists couldn\u2019t determine whether they were genuine cosmic assemblages, or simply caused by alignments in galaxies along our line of sight. It wasn\u2019t until the advent of Redshift Surveys that we began mapping substantial slices of our local universe in 3D, revealing a plethora of Cosmic Superstructures.\n\nIt's official! SEA is now on Spotify",
+   "on_niche_space": true,
+   "too_young": false,
    "window_rank_in_channel": "1/1",
    "rank_outlier_x": 14,
    "rank_views_per_day": 17,
@@ -1018,13 +1061,13 @@
    "upload_date": "2026-11-28",
    "duration_s": 1308,
    "duration": "0:21:48",
-   "views": 310893,
+   "views": 310902,
    "likes": 5362,
    "comments": 759,
-   "age_days": 24.89,
-   "views_per_day": 12488.5,
-   "views_per_subscriber": 0.3198,
-   "baseline_median_views": 1034232,
+   "age_days": 24.9,
+   "views_per_day": 12487.8,
+   "views_per_subscriber": 0.3199,
+   "baseline_median_views": 1034240,
    "outlier_x": 0.3,
    "vpd_ratio": 1.35,
    "premiere_or_stream": false,
@@ -1046,11 +1089,14 @@
    ],
    "default_audio_language": "en",
    "thumbnail_url": "https://i.ytimg.com/vi/6ZXb-Iqh49o/maxresdefault.jpg",
-   "topic_category": "missions, spacecraft & telescopes",
+   "topic_category": "rockets, missions & telescopes",
    "subject_type": "evergreen",
    "title_structure": [
     "plain statement"
    ],
+   "description_start": "Get an extra 10% off on top of Ekster's Black Friday sale (up to 70% off through November 29) with code THESPACERACE: https://ekster.com/thespacerace\n\nLast Video: There is a New Planet in our Solar System\nhttps://www.youtube.com/watch?v=fFc8oeWExzE&t=2s\n\nSupport the channel and the people behind it:\n\u25ba Sign up for our FREE Space Race Newsletter: https://thespacerace.news/\n\u25baBecome a member today: https://www.youtube.com/channel/UCeMcDx6-rOq_RlKSPehk2tQ/join\n\nThe Space Race is dedicated to the expl",
+   "on_niche_space": true,
+   "too_young": false,
    "window_rank_in_channel": "5/5",
    "rank_outlier_x": 15,
    "rank_views_per_day": 18,
@@ -1066,11 +1112,11 @@
    "upload_date": "2026-12-09",
    "duration_s": 1776,
    "duration": "0:29:36",
-   "views": 314267,
+   "views": 314278,
    "likes": 5480,
    "comments": 934,
    "age_days": 14.02,
-   "views_per_day": 22416.6,
+   "views_per_day": 22414.2,
    "views_per_subscriber": 0.1073,
    "baseline_median_views": 1190374,
    "outlier_x": 0.26,
@@ -1122,11 +1168,14 @@
    ],
    "default_audio_language": "en-GB",
    "thumbnail_url": "https://i.ytimg.com/vi/r56K-sqXgt4/maxresdefault.jpg",
-   "topic_category": "origin / early universe & cosmology",
+   "topic_category": "alien life & exoplanets",
    "subject_type": "evergreen",
    "title_structure": [
     "plain statement"
    ],
+   "description_start": "Could alien life be hiding in our oceans?\nFor 72 hours, 15% OFF all Hoverpens with code ASTRUM, or click the link https://noviumdesign.shop/Astrum - Free shipping to most countries. Also on Amazon: https://noviumdesign.shop/RNIUW6 \n\n\u2580\u2580\u2580\u2580\u2580\u2580\n\nFor decades, sailors, submarines, and military sensors have tracked Unidentified Submerged Objects (USOs) moving through Earth's oceans at speeds that seem to defy conventional physics. We examine the reality behind these reports - from historical sonar encou",
+   "on_niche_space": true,
+   "too_young": false,
    "window_rank_in_channel": "7/8",
    "rank_outlier_x": 16,
    "rank_views_per_day": 15,
@@ -1145,21 +1194,24 @@
    "views": 342704,
    "likes": 5193,
    "comments": 540,
-   "age_days": 4.77,
-   "views_per_day": 71793.6,
+   "age_days": 4.78,
+   "views_per_day": 71763.1,
    "views_per_subscriber": 0.3087,
-   "baseline_median_views": 1505463,
+   "baseline_median_views": 1505466,
    "outlier_x": 0.23,
-   "vpd_ratio": 28.67,
+   "vpd_ratio": 28.66,
    "premiere_or_stream": false,
    "tags": null,
    "default_audio_language": "en-GB",
    "thumbnail_url": "https://i.ytimg.com/vi/ZU3vj11YYVs/maxresdefault.jpg",
-   "topic_category": "origin / early universe & cosmology",
+   "topic_category": "cosmology & the early universe",
    "subject_type": "evergreen",
    "title_structure": [
     "question"
    ],
+   "description_start": "DWARFLAB is the sponsor of today's video - use code HISTORY5 at checkout for 5% off: https://bit.ly/historyoftheuniversexdwarflab (US site)\nFor UK viewers, their UK store has its own holiday offer from 8-21 December:\nhttps://bit.ly/historyoftheuniversexdwarflabuk\n-----------------------\nWritten by the legendary @PaulMSutter \nCheck out his fantastic YouTube channel and podcast for more:\nhttps://www.youtube.com/PaulMSutter\nhttps://www.pmsutter.com/shows/askaspaceman\nAnd his books which inspired th",
+   "on_niche_space": true,
+   "too_young": false,
    "window_rank_in_channel": "1/2",
    "rank_outlier_x": 17,
    "rank_views_per_day": 9,
@@ -1176,14 +1228,14 @@
    "duration_s": 4987,
    "duration": "1:23:07",
    "views": 180246,
-   "likes": 2080,
+   "likes": 2082,
    "comments": 154,
    "age_days": 1.02,
-   "views_per_day": 176851.7,
+   "views_per_day": 176500.4,
    "views_per_subscriber": 0.0615,
    "baseline_median_views": 1190374,
    "outlier_x": 0.15,
-   "vpd_ratio": 17.6,
+   "vpd_ratio": 17.57,
    "premiere_or_stream": false,
    "tags": [
     "Astrum",
@@ -1221,12 +1273,15 @@
    ],
    "default_audio_language": "en-GB",
    "thumbnail_url": "https://i.ytimg.com/vi/qbAJ7kkMBus/maxresdefault.jpg",
-   "topic_category": "end / fate of the universe",
-   "subject_type": "evergreen",
+   "topic_category": "interstellar objects, comets & asteroids",
+   "subject_type": "news-driven",
    "title_structure": [
     "number",
     "ALL-CAPS word"
    ],
+   "description_start": "The ultimate guide to 3I/ATLAS\nThink you\u2019re smarter than this comment section? Prove it. Take the free Matiks Brain Rot Test and get 30% off the annual plan: https://lr.matiks.org/?offer=ASTRUM30&c=kaPffD \n\n\u2580\u2580\u2580\u2580\u2580\u2580\n\nIn this Astrum supercut, find out everything we know about 3I/ATLAS, the interstellar object that hurtled unexpectedly into our Solar System in 2025. We watched as it changed colour, looped around the Sun, violently erupted, and then vanished back into deep space. So now that it\u2019s gon",
+   "on_niche_space": true,
+   "too_young": true,
    "window_rank_in_channel": "2/8",
    "rank_outlier_x": 18,
    "rank_views_per_day": 5,
@@ -1242,15 +1297,15 @@
    "upload_date": "2026-12-23",
    "duration_s": 1761,
    "duration": "0:29:21",
-   "views": 1636,
-   "likes": 130,
-   "comments": 14,
+   "views": 1789,
+   "likes": 143,
+   "comments": 15,
    "age_days": 0.5,
-   "views_per_day": 3272.0,
+   "views_per_day": 3578.0,
    "views_per_subscriber": 0.0006,
    "baseline_median_views": 1190374,
    "outlier_x": 0.0,
-   "vpd_ratio": 0.33,
+   "vpd_ratio": 0.36,
    "premiere_or_stream": false,
    "tags": [
     "Astrum",
@@ -1286,11 +1341,14 @@
    ],
    "default_audio_language": "en-GB",
    "thumbnail_url": "https://i.ytimg.com/vi/plci6DZ0MbA/maxresdefault.jpg",
-   "topic_category": "stars & the sun",
+   "topic_category": "stars, supernovae & the sun",
    "subject_type": "evergreen",
    "title_structure": [
     "plain statement"
    ],
+   "description_start": "What kind of parasite could devour a star from the inside?\nWith the new year approaching, try Brilliant\u2019s interactive tutor for free and get 20% off an annual Premium subscription at http://brilliant.org/astrum\n\n\u2580\u2580\u2580\u2580\u2580\u2580\n\nIn 2025, astronomers spotted a strange gamma-ray signal coming from a star. Then it kept erupting in repeat bursts, again and again. Only one explanation seemed to make sense: this star was being devoured from the inside, by a cosmic parasite. But what was it? \n\n\u2580\u2580\u2580\u2580\u2580\u2580\n\n0:00 Stel",
+   "on_niche_space": true,
+   "too_young": true,
    "window_rank_in_channel": "8/8",
    "rank_outlier_x": 19,
    "rank_views_per_day": 19,
@@ -1308,15 +1366,15 @@
    "upload_date": "2026-12-18",
    "duration_s": 114,
    "duration": "0:01:54",
-   "views": 81904,
-   "likes": 4111,
+   "views": 81954,
+   "likes": 4112,
    "comments": 130,
    "age_days": 5.05,
-   "views_per_day": 16222.6,
+   "views_per_day": 16226.0,
    "views_per_subscriber": 0.028,
    "baseline_median_views": 1190374,
    "outlier_x": 0.07,
-   "vpd_ratio": 1.61,
+   "vpd_ratio": 1.62,
    "premiere_or_stream": false,
    "tags": [
     "Astrum",
@@ -1347,11 +1405,14 @@
    ],
    "default_audio_language": "en-GB",
    "thumbnail_url": "https://i.ytimg.com/vi/8CzNnEKo4Iw/maxresdefault.jpg",
-   "topic_category": "galaxies & large structure",
+   "topic_category": "galaxies & cosmic structure",
    "subject_type": "evergreen",
    "title_structure": [
     "curiosity-gap word"
    ],
+   "description_start": "What\u2019s happening to the Pleiades?\n\nReady to explore the universe like never before? Discover the DWARFLAB Mini Smart Telescope and bring the wonders of space closer than ever. Check it out here: https://bit.ly/dwarfminipleiadesshort \n\n#Astrum #Space #Pleiades",
+   "on_niche_space": true,
+   "too_young": false,
    "excluded_reason": "possible Short (<= 180 s)"
   },
   {
@@ -1364,11 +1425,11 @@
    "upload_date": "2026-12-11",
    "duration_s": 76,
    "duration": "0:01:16",
-   "views": 26561,
+   "views": 26560,
    "likes": 1062,
    "comments": 42,
    "age_days": 12.02,
-   "views_per_day": 2210.6,
+   "views_per_day": 2210.2,
    "views_per_subscriber": 0.0091,
    "baseline_median_views": 1190374,
    "outlier_x": 0.02,
@@ -1406,11 +1467,14 @@
    ],
    "default_audio_language": "en-GB",
    "thumbnail_url": "https://i.ytimg.com/vi/UuHNCME6KAY/maxresdefault.jpg",
-   "topic_category": "missions, spacecraft & telescopes",
+   "topic_category": "rockets, missions & telescopes",
    "subject_type": "news-driven",
    "title_structure": [
     "plain statement"
    ],
+   "description_start": "The James Webb Space Telescope released this stunning new image of the Orion Nebula, so I decided to take one too. \n\nTake your fascination for space to a new level with the DWARFLAB mini Smart Telescope. Follow my link https://bit.ly/dwarfminiorionshort and take a look for yourself\n\n#Astrum #Space #OrionNebula",
+   "on_niche_space": true,
+   "too_young": false,
    "excluded_reason": "possible Short (<= 180 s)"
   },
   {
@@ -1427,7 +1491,7 @@
    "likes": 1734,
    "comments": 96,
    "age_days": 19.02,
-   "views_per_day": 2421.6,
+   "views_per_day": 2421.3,
    "views_per_subscriber": 0.0157,
    "baseline_median_views": 1190374,
    "outlier_x": 0.04,
@@ -1441,6 +1505,9 @@
    "title_structure": [
     "plain statement"
    ],
+   "description_start": "Scientists discovered mysterious cracks on the surface of the Moon. I snapped an image to see it for myself.\n\nTake your fascination for space to a new level with the Black Friday offers at DWARFLAB. \n\nFollow the link https://bit.ly/4je1PHd to check the offer available in your market.\n\n#Astrum #Space #Moon",
+   "on_niche_space": true,
+   "too_young": false,
    "excluded_reason": "possible Short (<= 180 s)"
   },
   {
@@ -1456,8 +1523,8 @@
    "views": 33560,
    "likes": 2733,
    "comments": 35,
-   "age_days": 28.06,
-   "views_per_day": 1195.9,
+   "age_days": 28.07,
+   "views_per_day": 1195.8,
    "views_per_subscriber": 0.0115,
    "baseline_median_views": 1190374,
    "outlier_x": 0.03,
@@ -1498,11 +1565,14 @@
    ],
    "default_audio_language": "en-GB",
    "thumbnail_url": "https://i.ytimg.com/vi/saIcAVS-DR0/maxresdefault.jpg",
-   "topic_category": "stars & the sun",
+   "topic_category": "stars, supernovae & the sun",
    "subject_type": "hypothetical",
    "title_structure": [
     "what-if question"
    ],
+   "description_start": "JWST photographed the Helix Nebula in unprecedented detail, so I took one too. \n\nTake your fascination for space to a new level with the Black Friday offers at DWARFLAB. Scan the QR code or follow the link https://bit.ly/48YSIpn to check the offer available in your market.\n\n#Astrum #Space #HelixNebula",
+   "on_niche_space": true,
+   "too_young": false,
    "excluded_reason": "possible Short (<= 180 s)"
   },
   {
@@ -1515,13 +1585,13 @@
    "upload_date": "2026-12-07",
    "duration_s": 74,
    "duration": "0:01:14",
-   "views": 1417211,
-   "likes": 58056,
+   "views": 1417238,
+   "likes": 58057,
    "comments": 1170,
    "age_days": 16.1,
-   "views_per_day": 88009.4,
+   "views_per_day": 88000.0,
    "views_per_subscriber": 0.0547,
-   "baseline_median_views": 6353819,
+   "baseline_median_views": 6353824,
    "outlier_x": 0.22,
    "vpd_ratio": 4.56,
    "premiere_or_stream": false,
@@ -1564,12 +1634,15 @@
    ],
    "default_audio_language": "en",
    "thumbnail_url": "https://i.ytimg.com/vi/_ak28Nr7JAU/maxresdefault.jpg",
-   "topic_category": "missions, spacecraft & telescopes",
+   "topic_category": "unclassified (title names no space subject)",
    "subject_type": "hypothetical",
    "title_structure": [
     "question",
     "second person"
    ],
+   "description_start": "Could you have two hearts? If so, what kind of changes would your body need, and what would be the benefits?\n\n#kurzgesagt \n#inanutshell #kurzgesagt_inanutshell #learnwithshorts #science \n#medicine #biology \n\nSources & further reading: \nhttps://sites.google.com/view/kgs-tiktok-sources\n\nFollow us for more sciencey content! \ud83e\udd86\n\nOUR CHANNELS\n\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\nGerman:        https://kgs.link/youtubeDE\nSpanish:        https://kgs.link/youtubeES\nFrench:          https://kgs.link/youtubeFR\nPortu",
+   "on_niche_space": false,
+   "too_young": false,
    "excluded_reason": "possible Short (<= 180 s)"
   },
   {
@@ -1582,13 +1655,13 @@
    "upload_date": "2026-12-05",
    "duration_s": 77,
    "duration": "0:01:17",
-   "views": 298685,
+   "views": 298700,
    "likes": 15737,
    "comments": 241,
    "age_days": 18.1,
-   "views_per_day": 16499.4,
+   "views_per_day": 16498.3,
    "views_per_subscriber": 0.0115,
-   "baseline_median_views": 6353819,
+   "baseline_median_views": 6353824,
    "outlier_x": 0.05,
    "vpd_ratio": 0.85,
    "premiere_or_stream": false,
@@ -1631,12 +1704,15 @@
    ],
    "default_audio_language": "en",
    "thumbnail_url": "https://i.ytimg.com/vi/Lz9FwIaCNIE/maxresdefault.jpg",
-   "topic_category": "earth & humanity in space",
+   "topic_category": "unclassified (title names no space subject)",
    "subject_type": "evergreen",
    "title_structure": [
     "curiosity-gap word",
     "second person"
    ],
+   "description_start": "There is a whole secret world beneath your feet! It's full of bacteria and funghi which work together to make the soil a friendly place for the growing plants, but in order to grow the plants we use for food, sometime help is needed. What are biofertilizers, and how do they work?\n\n#kurzgesagt\n#inanutshell #kurzgesagt_inanutshell #learnwithshorts #science \n#bacteria #nutrition\n\nSources & further reading: \nhttps://sites.google.com/view/kgs-tiktok-sources\n\nFollow us for more sciencey content! \ud83e\udd86\n\nOU",
+   "on_niche_space": false,
+   "too_young": false,
    "excluded_reason": "possible Short (<= 180 s)"
   },
   {
@@ -1649,13 +1725,13 @@
    "upload_date": "2026-11-26",
    "duration_s": 70,
    "duration": "0:01:10",
-   "views": 353205,
+   "views": 353216,
    "likes": 15523,
    "comments": 322,
    "age_days": 27.1,
-   "views_per_day": 13032.1,
+   "views_per_day": 13031.5,
    "views_per_subscriber": 0.0136,
-   "baseline_median_views": 6353819,
+   "baseline_median_views": 6353824,
    "outlier_x": 0.06,
    "vpd_ratio": 0.68,
    "premiere_or_stream": false,
@@ -1698,11 +1774,14 @@
    ],
    "default_audio_language": "en",
    "thumbnail_url": "https://i.ytimg.com/vi/3X0UcSRQOY4/maxresdefault.jpg",
-   "topic_category": "earth & humanity in space",
+   "topic_category": "unclassified (title names no space subject)",
    "subject_type": "evergreen",
    "title_structure": [
     "second person"
    ],
+   "description_start": "Your home is full of various food items, but some of them are genuine heroes, saving thousands of lives. What is food fortification, how does it help us fight micronutrient malnutrition, and how can we make it even more effective in the future?\n\n#kurzgesagt\n#inanutshell #kurzgesagt_inanutshell #learnwithshorts #science \n#nutrition #health \n\nSources & further reading: \nhttps://sites.google.com/view/kgs-tiktok-sources\n\nFollow us for more sciencey content! \ud83e\udd86\n\nOUR CHANNELS\n\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580",
+   "on_niche_space": false,
+   "too_young": false,
    "excluded_reason": "possible Short (<= 180 s)"
   },
   {
@@ -1719,9 +1798,9 @@
    "likes": 16682,
    "comments": 368,
    "age_days": 29.06,
-   "views_per_day": 13883.6,
+   "views_per_day": 13882.6,
    "views_per_subscriber": 0.0156,
-   "baseline_median_views": 6353819,
+   "baseline_median_views": 6353824,
    "outlier_x": 0.06,
    "vpd_ratio": 0.72,
    "premiere_or_stream": false,
@@ -1764,70 +1843,140 @@
    ],
    "default_audio_language": "en",
    "thumbnail_url": "https://i.ytimg.com/vi/hCkyIuXEGGk/maxresdefault.jpg",
-   "topic_category": "earth & humanity in space",
+   "topic_category": "unclassified (title names no space subject)",
    "subject_type": "hypothetical",
    "title_structure": [
     "what-if question"
    ],
+   "description_start": "What would happen if the Earth suddenly started spinning twice as fast? As it turns out, quite a lot!\n\n#kurzgesagt\n#inanutshell #kurzgesagt_inanutshell #learnwithshorts #science \n#earth #astronomy\n\nSources & further reading: \nhttps://sites.google.com/view/kgs-tiktok-sources\n\nFollow us for more sciencey content! \ud83e\udd86\n\nOUR CHANNELS\n\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\nGerman:        https://kgs.link/youtubeDE\nSpanish:        https://kgs.link/youtubeES\nFrench:          https://kgs.link/youtubeFR\nPortuguese:  ht",
+   "on_niche_space": true,
+   "too_young": false,
    "excluded_reason": "possible Short (<= 180 s)"
   }
  ],
- "topics": [
+ "top10": [
   {
-   "topic_category": "missions, spacecraft & telescopes",
-   "videos": 5,
-   "channels": [
-    "Kurzgesagt \u2013 In a Nutshell",
-    "The Space Race"
-   ],
-   "median_outlier_x": 1.54,
-   "max_outlier_x": 1.86,
-   "share_above_channel_baseline": 0.6,
-   "median_vpd_ratio": 11.54,
-   "examples": [
-    {
-     "title": "This AI Company Has No Shame",
-     "channel": "Kurzgesagt \u2013 In a Nutshell",
-     "outlier_x": 1.86,
-     "views": 11793695,
-     "age_days": 20.1
-    },
-    {
-     "title": "The Real Reason SpaceX is Cancelling Falcon 9",
-     "channel": "The Space Race",
-     "outlier_x": 1.74,
-     "views": 1795668,
-     "age_days": 10.89
-    },
-    {
-     "title": "NASA Reveals First Images from The Nancy Grace Roman Space Telescope",
-     "channel": "The Space Race",
-     "outlier_x": 1.54,
-     "views": 1595995,
-     "age_days": 14.94
-    }
-   ]
+   "rank": 1,
+   "subject": "The Real Reason SpaceX is Cancelling Falcon 9",
+   "channel": "The Space Race",
+   "topic_category": "rockets, missions & telescopes",
+   "subject_type": "news-driven",
+   "outlier_x": 1.74,
+   "views": 1795668,
+   "views_per_day": 164797.1,
+   "age_days": 10.9,
+   "url": "https://www.youtube.com/watch?v=6CGZvTseQTo"
   },
   {
+   "rank": 2,
+   "subject": "NASA Reveals First Images from The Nancy Grace Roman Space Telescope",
+   "channel": "The Space Race",
+   "topic_category": "rockets, missions & telescopes",
+   "subject_type": "news-driven",
+   "outlier_x": 1.54,
+   "views": 1595995,
+   "views_per_day": 106841.3,
+   "age_days": 14.94,
+   "url": "https://www.youtube.com/watch?v=hadbTV6p5ik"
+  },
+  {
+   "rank": 3,
+   "subject": "Scientists Just Announced There Could Be Life on Venus",
+   "channel": "Astrum",
    "topic_category": "alien life & exoplanets",
-   "videos": 1,
-   "channels": [
-    "Astrum"
-   ],
-   "median_outlier_x": 1.52,
-   "max_outlier_x": 1.52,
-   "share_above_channel_baseline": 1.0,
-   "median_vpd_ratio": 6.68,
-   "examples": [
-    {
-     "title": "Scientists Just Announced There Could Be Life on Venus",
-     "channel": "Astrum",
-     "outlier_x": 1.52,
-     "views": 1813377,
-     "age_days": 27.02
-    }
-   ]
+   "subject_type": "news-driven",
+   "outlier_x": 1.52,
+   "views": 1813403,
+   "views_per_day": 67109.2,
+   "age_days": 27.02,
+   "url": "https://www.youtube.com/watch?v=oe7ot4_DI1I"
   },
+  {
+   "rank": 4,
+   "subject": "Something Is Very Wrong Inside Neptune",
+   "channel": "Kurzgesagt \u2013 In a Nutshell",
+   "topic_category": "solar system planets & moons",
+   "subject_type": "evergreen",
+   "outlier_x": 1.36,
+   "views": 8647003,
+   "views_per_day": 391318.8,
+   "age_days": 22.1,
+   "url": "https://www.youtube.com/watch?v=or7HNFrK3Lg"
+  },
+  {
+   "rank": 5,
+   "subject": "Jupiter's Moon Europa Is Nothing Like We Expected",
+   "channel": "Astrum",
+   "topic_category": "solar system planets & moons",
+   "subject_type": "evergreen",
+   "outlier_x": 1.13,
+   "views": 1349611,
+   "views_per_day": 192210.9,
+   "age_days": 7.02,
+   "url": "https://www.youtube.com/watch?v=vPKpaM4msQU"
+  },
+  {
+   "rank": 6,
+   "subject": "We Finally Saw a Supernova Exploding... And It Solved a Huge Mystery",
+   "channel": "Astrum",
+   "topic_category": "stars, supernovae & the sun",
+   "subject_type": "news-driven",
+   "outlier_x": 1.07,
+   "views": 1274460,
+   "views_per_day": 43914.2,
+   "age_days": 29.02,
+   "url": "https://www.youtube.com/watch?v=cldstYb9RaA"
+  },
+  {
+   "rank": 7,
+   "subject": "The Universe's Biggest Mystery Just Got Closer to Home",
+   "channel": "Astrum",
+   "topic_category": "cosmology & the early universe",
+   "subject_type": "evergreen",
+   "outlier_x": 0.57,
+   "views": 676072,
+   "views_per_day": 30704.2,
+   "age_days": 22.02,
+   "url": "https://www.youtube.com/watch?v=FareRA_7MRE"
+  },
+  {
+   "rank": 8,
+   "subject": "We Just Observed Empty Space Behaving Like a Crystal, and It Confirms a Strange Theory",
+   "channel": "Astrum",
+   "topic_category": "cosmology & the early universe",
+   "subject_type": "news-driven",
+   "outlier_x": 0.52,
+   "views": 618642,
+   "views_per_day": 29438.4,
+   "age_days": 21.01,
+   "url": "https://www.youtube.com/watch?v=O7_YUh7aiOk"
+  },
+  {
+   "rank": 9,
+   "subject": "Have Scientists Finally Found The Rest Of The Universe?",
+   "channel": "History of the Universe",
+   "topic_category": "cosmology & the early universe",
+   "subject_type": "news-driven",
+   "outlier_x": 0.4,
+   "views": 601775,
+   "views_per_day": 23277.2,
+   "age_days": 25.85,
+   "url": "https://www.youtube.com/watch?v=Wp8cvXLdKyw"
+  },
+  {
+   "rank": 10,
+   "subject": "What the News Isn't Telling You About China's New Space Weapon",
+   "channel": "The Space Race",
+   "topic_category": "rockets, missions & telescopes",
+   "subject_type": "news-driven",
+   "outlier_x": 0.36,
+   "views": 374180,
+   "views_per_day": 96031.5,
+   "age_days": 3.9,
+   "url": "https://www.youtube.com/watch?v=m3KXPi4xYF4"
+  }
+ ],
+ "topics": [
   {
    "topic_category": "solar system planets & moons",
    "videos": 2,
@@ -1844,57 +1993,28 @@
      "title": "Something Is Very Wrong Inside Neptune",
      "channel": "Kurzgesagt \u2013 In a Nutshell",
      "outlier_x": 1.36,
-     "views": 8646678,
+     "views": 8647003,
      "age_days": 22.1
     },
     {
      "title": "Jupiter's Moon Europa Is Nothing Like We Expected",
      "channel": "Astrum",
      "outlier_x": 1.13,
-     "views": 1349610,
+     "views": 1349611,
      "age_days": 7.02
     }
    ]
   },
   {
-   "topic_category": "earth & humanity in space",
-   "videos": 2,
+   "topic_category": "stars, supernovae & the sun",
+   "videos": 1,
    "channels": [
-    "Astrum",
-    "Kurzgesagt \u2013 In a Nutshell"
+    "Astrum"
    ],
-   "median_outlier_x": 0.98,
-   "max_outlier_x": 1.44,
-   "share_above_channel_baseline": 0.5,
-   "median_vpd_ratio": 30.68,
-   "examples": [
-    {
-     "title": "The Most Terrifying Virus on Earth",
-     "channel": "Kurzgesagt \u2013 In a Nutshell",
-     "outlier_x": 1.44,
-     "views": 9138594,
-     "age_days": 8.1
-    },
-    {
-     "title": "We Just Observed Empty Space Behaving Like a Crystal, and It Confirms a Strange Theory",
-     "channel": "Astrum",
-     "outlier_x": 0.52,
-     "views": 618635,
-     "age_days": 21.01
-    }
-   ]
-  },
-  {
-   "topic_category": "end / fate of the universe",
-   "videos": 3,
-   "channels": [
-    "Astrum",
-    "History of the Universe"
-   ],
-   "median_outlier_x": 0.4,
+   "median_outlier_x": 1.07,
    "max_outlier_x": 1.07,
-   "share_above_channel_baseline": 0.33,
-   "median_vpd_ratio": 9.3,
+   "share_above_channel_baseline": 1.0,
+   "median_vpd_ratio": 4.37,
    "examples": [
     {
      "title": "We Finally Saw a Supernova Exploding... And It Solved a Huge Mystery",
@@ -1902,55 +2022,47 @@
      "outlier_x": 1.07,
      "views": 1274460,
      "age_days": 29.02
-    },
-    {
-     "title": "Have Scientists Finally Found The Rest Of The Universe?",
-     "channel": "History of the Universe",
-     "outlier_x": 0.4,
-     "views": 601752,
-     "age_days": 25.85
-    },
-    {
-     "title": "The Final Verdict on 3I/ATLAS",
-     "channel": "Astrum",
-     "outlier_x": 0.15,
-     "views": 180246,
-     "age_days": 1.02
     }
    ]
   },
   {
-   "topic_category": "other / unclassified",
-   "videos": 1,
+   "topic_category": "alien life & exoplanets",
+   "videos": 2,
    "channels": [
-    "The Space Race"
+    "Astrum"
    ],
-   "median_outlier_x": 0.36,
-   "max_outlier_x": 0.36,
-   "share_above_channel_baseline": 0.0,
-   "median_vpd_ratio": 10.38,
+   "median_outlier_x": 0.89,
+   "max_outlier_x": 1.52,
+   "share_above_channel_baseline": 0.5,
+   "median_vpd_ratio": 4.46,
    "examples": [
     {
-     "title": "What the News Isn't Telling You About China's New Space Weapon",
-     "channel": "The Space Race",
-     "outlier_x": 0.36,
-     "views": 374180,
-     "age_days": 3.89
+     "title": "Scientists Just Announced There Could Be Life on Venus",
+     "channel": "Astrum",
+     "outlier_x": 1.52,
+     "views": 1813403,
+     "age_days": 27.02
+    },
+    {
+     "title": "My Take on the Underwater UFO Evidence",
+     "channel": "Astrum",
+     "outlier_x": 0.26,
+     "views": 314278,
+     "age_days": 14.02
     }
    ]
   },
   {
-   "topic_category": "origin / early universe & cosmology",
+   "topic_category": "cosmology & the early universe",
    "videos": 4,
    "channels": [
     "Astrum",
-    "History of the Universe",
-    "SEA"
+    "History of the Universe"
    ],
-   "median_outlier_x": 0.29,
+   "median_outlier_x": 0.46,
    "max_outlier_x": 0.57,
    "share_above_channel_baseline": 0.0,
-   "median_vpd_ratio": 9.54,
+   "median_vpd_ratio": 6.18,
    "examples": [
     {
      "title": "The Universe's Biggest Mystery Just Got Closer to Home",
@@ -1960,80 +2072,110 @@
      "age_days": 22.02
     },
     {
+     "title": "We Just Observed Empty Space Behaving Like a Crystal, and It Confirms a Strange Theory",
+     "channel": "Astrum",
+     "outlier_x": 0.52,
+     "views": 618642,
+     "age_days": 21.01
+    },
+    {
+     "title": "Have Scientists Finally Found The Rest Of The Universe?",
+     "channel": "History of the Universe",
+     "outlier_x": 0.4,
+     "views": 601775,
+     "age_days": 25.85
+    }
+   ]
+  },
+  {
+   "topic_category": "rockets, missions & telescopes",
+   "videos": 5,
+   "channels": [
+    "The Space Race"
+   ],
+   "median_outlier_x": 0.36,
+   "max_outlier_x": 1.74,
+   "share_above_channel_baseline": 0.4,
+   "median_vpd_ratio": 10.37,
+   "examples": [
+    {
+     "title": "The Real Reason SpaceX is Cancelling Falcon 9",
+     "channel": "The Space Race",
+     "outlier_x": 1.74,
+     "views": 1795668,
+     "age_days": 10.9
+    },
+    {
+     "title": "NASA Reveals First Images from The Nancy Grace Roman Space Telescope",
+     "channel": "The Space Race",
+     "outlier_x": 1.54,
+     "views": 1595995,
+     "age_days": 14.94
+    },
+    {
+     "title": "What the News Isn't Telling You About China's New Space Weapon",
+     "channel": "The Space Race",
+     "outlier_x": 0.36,
+     "views": 374180,
+     "age_days": 3.9
+    }
+   ]
+  },
+  {
+   "topic_category": "galaxies & cosmic structure",
+   "videos": 1,
+   "channels": [
+    "SEA"
+   ],
+   "median_outlier_x": 0.32,
+   "max_outlier_x": 0.32,
+   "share_above_channel_baseline": 0.0,
+   "median_vpd_ratio": 16.01,
+   "examples": [
+    {
      "title": "Cosmic Super Structures",
      "channel": "SEA",
      "outlier_x": 0.32,
      "views": 256863,
      "age_days": 16.98
-    },
-    {
-     "title": "My Take on the Underwater UFO Evidence",
-     "channel": "Astrum",
-     "outlier_x": 0.26,
-     "views": 314267,
-     "age_days": 14.02
-    }
-   ]
-  },
-  {
-   "topic_category": "stars & the sun",
-   "videos": 1,
-   "channels": [
-    "Astrum"
-   ],
-   "median_outlier_x": 0.0,
-   "max_outlier_x": 0.0,
-   "share_above_channel_baseline": 0.0,
-   "median_vpd_ratio": 0.33,
-   "examples": [
-    {
-     "title": "Something is Eating This Star From the Inside",
-     "channel": "Astrum",
-     "outlier_x": 0.0,
-     "views": 1636,
-     "age_days": 0.5
     }
    ]
   }
  ],
  "subject_types": {
-  "evergreen": {
-   "videos": 13,
-   "median_outlier_x": 0.36
-  },
   "news-driven": {
-   "videos": 6,
-   "median_outlier_x": 0.8
+   "videos": 7,
+   "median_outlier_x": 1.07
+  },
+  "evergreen": {
+   "videos": 8,
+   "median_outlier_x": 0.34
   }
  },
  "title_features": {
   "plain statement": {
-   "videos": 10,
+   "videos": 8,
    "median_outlier_x": 0.74
   },
   "curiosity-gap word": {
    "videos": 4,
    "median_outlier_x": 0.54
   },
-  "number": {
-   "videos": 2,
-   "median_outlier_x": 0.94
-  },
-  "superlative/intensity": {
-   "videos": 2,
-   "median_outlier_x": 1.0
-  },
   "question": {
    "videos": 2,
    "median_outlier_x": 0.32
   },
+  "number": {
+   "videos": 1,
+   "median_outlier_x": 1.74
+  },
+  "superlative/intensity": {
+   "videos": 1,
+   "median_outlier_x": 0.57
+  },
   "second person": {
    "videos": 1,
    "median_outlier_x": 0.36
-  },
-  "ALL-CAPS word": {
-   "videos": 1,
-   "median_outlier_x": 0.15
   }
  },
  "limitations": [],
