@@ -49,7 +49,9 @@ const shadow = (k: number) => `0 ${10 + 10 * (1 - k)}px ${22 + 14 * (1 - k)}px r
 export const Lay: React.FC<{t: number; at: number; x: number; y: number; w?: number; h?: number; rot?: number; z?: number; children: React.ReactNode}> = ({
   t, at, x, y, w, h, rot = 0, z, children,
 }) => {
-  const k = ramp(t, at - 0.14, at + 0.16);
+  // what belongs to the start of a shot is already on the sheet while the camera is still arriving, never a blank card
+  const on = at <= 0.05 ? -0.45 : at;
+  const k = ramp(t, on - 0.14, on + 0.16);
   return (
     <div style={{position: 'absolute', left: x, top: y, width: w, height: h, zIndex: z, opacity: Math.min(1, k * 3),
       transform: `translateY(${(1 - k) * -24}px) rotate(${rot}deg) scale(${1.03 - 0.03 * k})`}}>{children}</div>

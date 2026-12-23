@@ -49,10 +49,12 @@ const shotAt = (st: Station, t: number) => {
 };
 
 /** where the camera rests on a station at film time t: the push starts wide and stops just short of 1:1, so nothing on a
- * station can leave the frame */
+ * station can leave the frame. The slow sway and breathe never stop (one is fastest when the other turns), so a long hold
+ * is never a still frame: the push alone ends after 15 s and failed the freeze check. */
 const rest = (st: Station, t: number) => {
   const dt = Math.max(0, t - st.start);
-  return {fx: st.cx + Math.min(30, 2 * dt) - 14, fy: st.cy, z: 0.93 + Math.min(0.065, 0.006 * dt)};
+  const a = (dt * 2 * Math.PI) / 13;
+  return {fx: st.cx + Math.min(30, 2 * dt) - 14 + 18 * Math.sin(a), fy: st.cy, z: 0.93 + Math.min(0.065, 0.006 * dt) - 0.009 * (1 - Math.cos(a))};
 };
 
 const cameraAt = (sheet: Sheet, t: number) => {

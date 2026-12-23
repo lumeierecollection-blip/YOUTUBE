@@ -75,7 +75,7 @@ const Statement: React.FC<StationProps> = ({p, s, t}) => {
   const pic: string | undefined = s.media || s.print;
   const big = Math.min(s.size || 108, pic ? 100 : 120);
   const lines = s.lines as any[];
-  const atOf = (i: number) => lines[i].at || 0.25 + i * 0.3;
+  const atOf = (i: number) => (lines[i].at >= 0.3 ? lines[i].at : -0.45 + i * 0.25);
   // while the narration has not reached the first line, the print is shown large and centred instead of beside a blank card
   const land = lines[0].at || atOf(Math.max(0, lines.findIndex((l) => !l.small))) - 0.35;
   const wait = Boolean(pic) && land > 1.2;
@@ -148,9 +148,10 @@ const Record: React.FC<StationProps> = ({p, s, t}) => (
           const at = it.at || 0.4;
           const k = ramp(t, at, at + 0.45);
           return (
-            <div key={i} style={{display: 'flex', gap: 30, opacity: k, transform: `translateX(${(1 - k) * 30}px)`, borderTop: '3px solid rgba(14,15,18,.14)', padding: '18px 0'}}>
-              <div style={{width: 210, flexShrink: 0, fontFamily: SANS, fontWeight: 700, fontSize: 34, color: col(it.color, SOFT)}}>{it.date}</div>
-              <div style={{fontFamily: SANS, fontWeight: 500, fontSize: 38, lineHeight: 1.18, color: col(it.color)}}>{it.text}</div>
+            // the dates stand faintly from the start, so the card never reads as empty while it waits for a row
+            <div key={i} style={{display: 'flex', gap: 30, borderTop: '3px solid rgba(14,15,18,.14)', padding: '18px 0'}}>
+              <div style={{width: 210, flexShrink: 0, fontFamily: SANS, fontWeight: 700, fontSize: 34, color: col(it.color, SOFT), opacity: 0.3 + 0.7 * k}}>{it.date}</div>
+              <div style={{fontFamily: SANS, fontWeight: 500, fontSize: 38, lineHeight: 1.18, color: col(it.color), opacity: k, transform: `translateX(${(1 - k) * 30}px)`}}>{it.text}</div>
             </div>
           );
         })}
@@ -331,9 +332,9 @@ const Compare: React.FC<StationProps> = ({p, s, t}) => (
               {side.rows.map((r: any, i: number) => {
                 const at = r.at || 0.5;
                 return (
-                  <div key={i} style={{opacity: ramp(t, at, at + 0.4), marginTop: 14}}>
+                  <div key={i} style={{marginTop: 14}}>
                     <Kicker size={24}>{r.label}</Kicker>
-                    <div style={{fontFamily: SANS, fontWeight: 700, fontSize: 38, color: INK}}>{r.value}</div>
+                    <div style={{fontFamily: SANS, fontWeight: 700, fontSize: 38, color: INK, opacity: ramp(t, at, at + 0.4)}}>{r.value}</div>
                   </div>
                 );
               })}
