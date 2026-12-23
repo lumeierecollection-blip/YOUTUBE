@@ -1,0 +1,42 @@
+[
+  {
+    "kind": "lowhit",
+    "t": 1.36,
+    "label": "this close",
+    "visual": "the word lands",
+    "why": "tied to the visual event named",
+    "level": 0.3
+  },
+  {
+    "kind": "lowhit",
+    "t": 2.44,
+    "label": "the charge rises",
+    "visual": "Odin's power fills a column",
+    "why": "tied to the visual event named",
+    "level": 0.4
+  },
+  {
+    "kind": "snap",
+    "t": 7.96,
+    "label": "the face",
+    "visual": "Tony Stark's face beside Doom's mask",
+    "why": "tied to the visual event named",
+    "level": 0.4
+  },
+  {
+    "kind": "impact",
+    "t": 10.89,
+    "label": "the blast",
+    "visual": "the frame flashes red and shakes",
+    "why": "tied to the visual event named",
+    "level": 0.55
+  },
+  {
+    "kind": "lowhit",
+    "t": 18.18,
+    "label": "the loss",
+    "visual": "the wide shot",
+    "why": "tied to the visual event named",
+    "level": 0.3
+  }
+]
