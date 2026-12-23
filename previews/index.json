@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-23T13:56:26.686Z",
+  "rebuilt_at": "2026-12-23T13:56:33.183Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -118,9 +118,9 @@
     {
       "key": "hidden-past",
       "agent": "agent-hidden-past",
-      "stage": "awaiting_approval",
+      "stage": "finished",
       "status": "ok",
-      "at": "2026-12-23T13:56:26.261Z",
+      "at": "2026-12-23T13:56:32.787Z",
       "branch": "preview/hidden-past-northwest-angle-us",
       "commit": "56ace876",
       "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51344070459#artifacts)",
@@ -131,7 +131,7 @@
       "plan": "[scene-plan.json](hidden-past/run-51344070459-1/scene-plan.json)",
       "qa": "[qa-report.json](hidden-past/run-51344070459-1/qa-report.json)",
       "blocker": "",
-      "lastOk": "2026-12-23T13:56:26.261Z",
+      "lastOk": "2026-12-23T13:56:32.787Z",
       "run": "run-51344070459-1"
     },
     {
