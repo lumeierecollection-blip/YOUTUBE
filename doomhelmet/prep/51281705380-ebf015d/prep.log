@@ -1,0 +1,56 @@
+[build] narration 508.707 s 1379/1380
+[build] clip otrc start offset 0.0
+[build] media otrc video 119.97
+[build] clip premiere start offset 0.0
+[build] media premiere video 29.97
+[build] clip quantum start offset 6.066
+[build] media quantum video 93.93
+[build] clip hwr start offset 2.0
+[build] media hwr video 58.0
+[build] media kang-frame img 1300
+[build] media kang-frame-2 img 3200
+[build] media doom-still img 3200
+[build] media doom-mask img 1300
+[build] media kd-logo img 2000
+[build] media sw-logo img 2000
+[0;93m2026-12-23 08:08:31.889526199 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+Downloading data from 'https://github.com/danielgatis/rembg/releases/download/v0.0.0/isnet-general-use.onnx' to file '/home/runner/.rembg/models/isnet-general-use/isnet-general-use.onnx'.
+isnet-general-use.onnx:   0%|          | 0.00/170M [00:00<?, ?B/s]isnet-general-use.onnx:  13%|█▎        | 22.0M/170M [00:00<00:00, 228MB/s]isnet-general-use.onnx:  39%|███▊      | 66.0M/170M [00:00<00:00, 363MB/s]isnet-general-use.onnx:  65%|██████▍   | 110M/170M [00:00<00:00, 406MB/s] isnet-general-use.onnx:  90%|█████████ | 154M/170M [00:00<00:00, 425MB/s]isnet-general-use.onnx: 100%|██████████| 170M/170M [00:00<00:00, 404MB/s]
+[build] media doom-cut img 3200
+[build] media kang-cut img 1000
+[build] media kang2-cut img 1992
+[build] media kirby img 1759
+[build] media byrne img 2283
+[build] media shooter img 2406
+[build] media feige img 1884
+[build] media majors img 1280
+[build] media russos img 2874
+[build] media p1 img 1821
+[build] media p2 img 1775
+[build] media fall img 660
+[build] media fall-b img 600
+[build] media tut img 597
+[build] media same-l img 610
+[build] media same-r img 599
+[build] media rule img 475
+[build] media rule-balloon img 475
+[build] media rule-doom img 280
+[build] media rule-full img 1276
+[build] media av24 img 796
+[build] media av24-balloon img 215
+[build] media sw1-low img 1663
+[build] media sw1-doom img 700
+[build] media sw1-kang img 905
+[build] media blast-l img 820
+[build] media blast-r img 830
+[build] media blast-balloon img 185
+[build] media sw4-a img 415
+[build] media sw4-b img 378
+[build] media sw4-c img 386
+[build] media ruins img 462
+[build] media machine img 460
+[build] media sphinx-a img 462
+[build] media sphinx-b img 460
+[build] media city img 462
+[build] media farewell img 934
+[build] prep done: 139 shots, 37 overlays, 48 media
