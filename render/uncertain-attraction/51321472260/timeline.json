@@ -1,0 +1,476 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "objective": "A figure watches a glowing heart, wide-eyed",
+      "treatment": "cover word UNSURE",
+      "background": "dark soft-lit room",
+      "p": {
+        "word": "Unsure",
+        "kicker": "is what pulls you in",
+        "prop": "heart",
+        "mood": "wide",
+        "thought": 0.6
+      },
+      "from": 0,
+      "to": 162,
+      "start_s": 0,
+      "end_s": 5.4
+    },
+    {
+      "id": "s2",
+      "kind": "study",
+      "objective": "The study card with the design highlighted",
+      "treatment": "paper document card",
+      "background": "dark soft-lit room",
+      "p": {
+        "journal": "Psychological Science · Feb 2011 · PMID 21169522",
+        "title": "\"He loves me, he loves me not . . . \": uncertainty can increase romantic attraction",
+        "quote": "College women viewed the Facebook profiles of four male students who had previously seen their profiles.",
+        "hl": [
+          "previously seen their profiles"
+        ],
+        "cite": "Whitchurch ER, Wilson TD, Gilbert DT · 22(2):172-5"
+      },
+      "from": 162,
+      "to": 329,
+      "start_s": 5.4,
+      "end_s": 10.966666666666667
+    },
+    {
+      "id": "s3",
+      "kind": "ranking",
+      "objective": "Three cards slide into the order of attraction the study reports, uncertain on top",
+      "treatment": "ranking cards, no scores",
+      "background": "dark soft-lit room",
+      "p": {
+        "head": "MOST ATTRACTED TO, IN ORDER",
+        "items": [
+          "Might like you a lot. Or not.",
+          "Likes you a lot",
+          "Likes you an average amount"
+        ],
+        "foot": "ORDER FROM THE STUDY · NO SCORES SHOWN",
+        "step": 0.3
+      },
+      "from": 329,
+      "to": 637,
+      "start_s": 10.966666666666667,
+      "end_s": 21.233333333333334
+    },
+    {
+      "id": "s4",
+      "kind": "unsure",
+      "objective": "The figure watches another who might or might not wave; a question mark pulses and the scribble grows",
+      "treatment": "question mark",
+      "background": "dark soft-lit room",
+      "p": {
+        "tag": "THE QUESTION KEEPS YOU THINKING"
+      },
+      "from": 637,
+      "to": 797,
+      "start_s": 21.233333333333334,
+      "end_s": 26.566666666666666
+    }
+  ],
+  "captions": [
+    {
+      "text": "Not knowing whether someone likes",
+      "from": 0,
+      "to": 68,
+      "words": [
+        {
+          "text": "Not",
+          "from": 0
+        },
+        {
+          "text": "knowing",
+          "from": 19
+        },
+        {
+          "text": "whether",
+          "from": 33
+        },
+        {
+          "text": "someone",
+          "from": 46
+        },
+        {
+          "text": "likes",
+          "from": 55
+        }
+      ]
+    },
+    {
+      "text": "you can make you like",
+      "from": 68,
+      "to": 118,
+      "words": [
+        {
+          "text": "you",
+          "from": 68
+        },
+        {
+          "text": "can",
+          "from": 77
+        },
+        {
+          "text": "make",
+          "from": 92
+        },
+        {
+          "text": "you",
+          "from": 103
+        },
+        {
+          "text": "like",
+          "from": 110
+        }
+      ]
+    },
+    {
+      "text": "them more",
+      "from": 118,
+      "to": 142,
+      "words": [
+        {
+          "text": "them",
+          "from": 118
+        },
+        {
+          "text": "more",
+          "from": 125
+        }
+      ]
+    },
+    {
+      "text": "In one study college women",
+      "from": 162,
+      "to": 214,
+      "words": [
+        {
+          "text": "In",
+          "from": 162
+        },
+        {
+          "text": "one",
+          "from": 164
+        },
+        {
+          "text": "study",
+          "from": 170
+        },
+        {
+          "text": "college",
+          "from": 188
+        },
+        {
+          "text": "women",
+          "from": 202
+        }
+      ]
+    },
+    {
+      "text": "viewed the profiles of men",
+      "from": 214,
+      "to": 254,
+      "words": [
+        {
+          "text": "viewed",
+          "from": 214
+        },
+        {
+          "text": "the",
+          "from": 221
+        },
+        {
+          "text": "profiles",
+          "from": 227
+        },
+        {
+          "text": "of",
+          "from": 236
+        },
+        {
+          "text": "men",
+          "from": 247
+        }
+      ]
+    },
+    {
+      "text": "who had already seen theirs",
+      "from": 254,
+      "to": 307,
+      "words": [
+        {
+          "text": "who",
+          "from": 254
+        },
+        {
+          "text": "had",
+          "from": 263
+        },
+        {
+          "text": "already",
+          "from": 266
+        },
+        {
+          "text": "seen",
+          "from": 282
+        },
+        {
+          "text": "theirs",
+          "from": 294
+        }
+      ]
+    },
+    {
+      "text": "Men who liked them a",
+      "from": 329,
+      "to": 361,
+      "words": [
+        {
+          "text": "Men",
+          "from": 329
+        },
+        {
+          "text": "who",
+          "from": 335
+        },
+        {
+          "text": "liked",
+          "from": 342
+        },
+        {
+          "text": "them",
+          "from": 347
+        },
+        {
+          "text": "a",
+          "from": 355
+        }
+      ]
+    },
+    {
+      "text": "lot",
+      "from": 361,
+      "to": 374,
+      "words": [
+        {
+          "text": "lot",
+          "from": 361
+        }
+      ]
+    },
+    {
+      "text": "beat men who liked them",
+      "from": 389,
+      "to": 424,
+      "words": [
+        {
+          "text": "beat",
+          "from": 389
+        },
+        {
+          "text": "men",
+          "from": 394
+        },
+        {
+          "text": "who",
+          "from": 403
+        },
+        {
+          "text": "liked",
+          "from": 410
+        },
+        {
+          "text": "them",
+          "from": 416
+        }
+      ]
+    },
+    {
+      "text": "an average amount",
+      "from": 424,
+      "to": 454,
+      "words": [
+        {
+          "text": "an",
+          "from": 424
+        },
+        {
+          "text": "average",
+          "from": 429
+        },
+        {
+          "text": "amount",
+          "from": 443
+        }
+      ]
+    },
+    {
+      "text": "But the women who weren't",
+      "from": 476,
+      "to": 515,
+      "words": [
+        {
+          "text": "But",
+          "from": 476
+        },
+        {
+          "text": "the",
+          "from": 479
+        },
+        {
+          "text": "women",
+          "from": 483
+        },
+        {
+          "text": "who",
+          "from": 491
+        },
+        {
+          "text": "weren't",
+          "from": 499
+        }
+      ]
+    },
+    {
+      "text": "told which it was were",
+      "from": 515,
+      "to": 557,
+      "words": [
+        {
+          "text": "told",
+          "from": 515
+        },
+        {
+          "text": "which",
+          "from": 523
+        },
+        {
+          "text": "it",
+          "from": 530
+        },
+        {
+          "text": "was",
+          "from": 535
+        },
+        {
+          "text": "were",
+          "from": 542
+        }
+      ]
+    },
+    {
+      "text": "the most attracted of all",
+      "from": 557,
+      "to": 619,
+      "words": [
+        {
+          "text": "the",
+          "from": 557
+        },
+        {
+          "text": "most",
+          "from": 562
+        },
+        {
+          "text": "attracted",
+          "from": 575
+        },
+        {
+          "text": "of",
+          "from": 592
+        },
+        {
+          "text": "all",
+          "from": 601
+        }
+      ]
+    },
+    {
+      "text": "They thought about those men",
+      "from": 637,
+      "to": 672,
+      "words": [
+        {
+          "text": "They",
+          "from": 637
+        },
+        {
+          "text": "thought",
+          "from": 643
+        },
+        {
+          "text": "about",
+          "from": 652
+        },
+        {
+          "text": "those",
+          "from": 660
+        },
+        {
+          "text": "men",
+          "from": 666
+        }
+      ]
+    },
+    {
+      "text": "the most",
+      "from": 672,
+      "to": 690,
+      "words": [
+        {
+          "text": "the",
+          "from": 672
+        },
+        {
+          "text": "most",
+          "from": 678
+        }
+      ]
+    },
+    {
+      "text": "and that thinking pulled them",
+      "from": 704,
+      "to": 757,
+      "words": [
+        {
+          "text": "and",
+          "from": 704
+        },
+        {
+          "text": "that",
+          "from": 709
+        },
+        {
+          "text": "thinking",
+          "from": 714
+        },
+        {
+          "text": "pulled",
+          "from": 727
+        },
+        {
+          "text": "them",
+          "from": 745
+        }
+      ]
+    },
+    {
+      "text": "in",
+      "from": 757,
+      "to": 769,
+      "words": [
+        {
+          "text": "in",
+          "from": 757
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 797,
+  "duration_s": 26.566666666666666
+}

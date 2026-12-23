@@ -1,0 +1,65 @@
+{
+  "channel": "dopamine-loop",
+  "production_run": "hooks-uncertain-attraction-51321472260",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "Not knowing whether someone likes you can make you like them more.",
+      "main_point": "A figure watches a glowing heart, wide-eyed",
+      "visual_objective": "A figure watches a glowing heart, wide-eyed",
+      "treatment": "cover word UNSURE",
+      "background": "dark soft-lit room",
+      "skill": "remotion",
+      "claim_ids": [
+        "T5",
+        "T3"
+      ],
+      "start_s": 0,
+      "end_s": 5.4
+    },
+    {
+      "scene_id": "s2",
+      "narration": "In one study, college women viewed the profiles of men who had already seen theirs.",
+      "main_point": "The study card with the design highlighted",
+      "visual_objective": "The study card with the design highlighted",
+      "treatment": "paper document card",
+      "background": "dark soft-lit room",
+      "skill": "remotion",
+      "claim_ids": [
+        "T1"
+      ],
+      "start_s": 5.4,
+      "end_s": 10.966666666666667
+    },
+    {
+      "scene_id": "s3",
+      "narration": "Men who liked them a lot beat men who liked them an average amount. But the women who weren't told which it was were the most attracted of all.",
+      "main_point": "Three cards slide into the order of attraction the study reports, uncertain on top",
+      "visual_objective": "Three cards slide into the order of attraction the study reports, uncertain on top",
+      "treatment": "ranking cards, no scores",
+      "background": "dark soft-lit room",
+      "skill": "remotion",
+      "claim_ids": [
+        "T2",
+        "T3"
+      ],
+      "start_s": 10.966666666666667,
+      "end_s": 21.233333333333334
+    },
+    {
+      "scene_id": "s4",
+      "narration": "They thought about those men the most, and that thinking pulled them in.",
+      "main_point": "The figure watches another who might or might not wave; a question mark pulses and the scribble grows",
+      "visual_objective": "The figure watches another who might or might not wave; a question mark pulses and the scribble grows",
+      "treatment": "question mark",
+      "background": "dark soft-lit room",
+      "skill": "remotion",
+      "claim_ids": [
+        "T4"
+      ],
+      "start_s": 21.233333333333334,
+      "end_s": 26.566666666666666
+    }
+  ]
+}
