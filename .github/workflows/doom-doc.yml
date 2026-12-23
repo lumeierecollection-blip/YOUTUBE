@@ -12,7 +12,7 @@ on:
       - ".github/workflows/doom-doc.yml"
   workflow_dispatch:
 concurrency:
-  group: doom-doc
+  group: doom-doc-v2
   cancel-in-progress: true
 permissions:
   contents: write

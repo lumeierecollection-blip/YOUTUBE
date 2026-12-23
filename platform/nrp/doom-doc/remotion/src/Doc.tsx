@@ -8,10 +8,10 @@ import {CollageFilters} from './collage/filters';
 import {FlatPaper, Grain} from './collage/materials';
 import type {Props, Shot, Word} from './lib';
 import {CARD, DESK, EASE, GREEN, INK, mix, PAPER, ramp, RED, SANS, SOFT, VIOLET, WHO} from './paper';
-import {credits, picturePrint, srcAt, STATIONS} from './stations';
+import {credits, srcAt, STATIONS} from './stations';
 
 const VW = 1920, VH = 900;
-const PX = 2100, PY = 1110;
+const PX = 2360, PY = 1110;
 const TRAVEL = 1.0;
 const PULL = 1.7; // seconds of the next chapter's silence during which the finished sheet is shown whole
 
@@ -48,46 +48,33 @@ const shotAt = (st: Station, t: number) => {
   return cur;
 };
 
-/** where the camera rests on a station at film time t */
-const rest = (p: Props, st: Station, t: number) => {
-  const s = shotAt(st, t);
+/** where the camera rests on a station at film time t: the push starts wide and stops just short of 1:1, so nothing on a
+ * station can leave the frame */
+const rest = (st: Station, t: number) => {
   const dt = Math.max(0, t - st.start);
-  let fx = st.cx, fy = st.cy, z = 1 + Math.min(0.075, 0.009 * dt);
-  if (s.kind === 'picture') {
-    const pr = picturePrint(p, s);
-    const from = s.from || [0.5, 0.5, 1.0];
-    const to = s.to || [from[0], from[1], from[2] * 1.06];
-    const hold = s.hold || [0.1, 0.05];
-    const len = s.end - s.start;
-    const k = ramp(t - s.start, len * hold[0], len * (1 - hold[1]), EASE);
-    z = mix(from[2], to[2], k) * (1 + Math.min(0.05, 0.005 * dt));
-    const lean = Math.max(0, Math.min(1, (z - 1.1) * 2)); // only a real push-in moves off centre
-    fx += (mix(from[0], to[0], k) - 0.5) * pr.w * lean;
-    fy += (mix(from[1], to[1], k) - 0.5) * pr.h * lean;
-  }
-  return {fx: fx + Math.min(46, 3.2 * dt) - 14, fy, z};
+  return {fx: st.cx + Math.min(30, 2 * dt) - 14, fy: st.cy, z: 0.93 + Math.min(0.065, 0.006 * dt)};
 };
 
-const cameraAt = (p: Props, sheet: Sheet, t: number) => {
+const cameraAt = (sheet: Sheet, t: number) => {
   const list = sheet.stations;
   let i = 0;
   const travelOf = (k: number) => Math.min(TRAVEL, 0.7 * (list[k].shots[0].end - list[k].shots[0].start));
   for (let k = 1; k < list.length; k++) if (t >= list[k].start - travelOf(k) / 2) i = k;
-  let cam = rest(p, list[i], t);
+  let cam = rest(list[i], t);
   if (i > 0) {
     const tr = travelOf(i), t0 = list[i].start - tr / 2;
     if (t < t0 + tr) {
       const k = EASE((t - t0) / tr);
-      const a = rest(p, list[i - 1], t0), b = rest(p, list[i], t0 + tr);
+      const a = rest(list[i - 1], t0), b = rest(list[i], t0 + tr);
       const dip = Math.hypot(b.fx - a.fx, b.fy - a.fy) > PX * 1.2 ? 0.3 : 0.14;
       cam = {fx: mix(a.fx, b.fx, k), fy: mix(a.fy, b.fy, k), z: a.z * Math.pow(b.z / a.z, k) * (1 - dip * Math.sin(Math.PI * k))};
     }
   }
-  const pull = ramp(t, sheet.pullAt, sheet.pullAt + 1.25, EASE);
+  const pull = ramp(t, sheet.pullAt, sheet.pullAt + 1.0, EASE);
   if (pull > 0) {
     const xs = list.map((s) => s.cx), ys = list.map((s) => s.cy);
     const x0 = Math.min(...xs) - VW / 2, x1 = Math.max(...xs) + VW / 2, y0 = Math.min(...ys) - VH / 2, y1 = Math.max(...ys) + VH / 2;
-    const z = Math.min((VW - 160) / (x1 - x0), (VH - 230) / (y1 - y0)) * (1 - 0.01 * Math.max(0, t - sheet.pullAt - 1.25));
+    const z = Math.min((VW - 160) / (x1 - x0), (VH - 230) / (y1 - y0)) * (1 - 0.01 * Math.max(0, t - sheet.pullAt - 1.0));
     // the ribbon takes the top of the window, so the sheet is centred a little low
     cam = {fx: mix(cam.fx, (x0 + x1) / 2, pull), fy: mix(cam.fy, (y0 + y1) / 2 - 75 / z, pull), z: cam.z * Math.pow(z / cam.z, pull)};
   }
@@ -139,7 +126,7 @@ const Nodes: React.FC<{sheet: Sheet; t: number}> = ({sheet, t}) => (
 );
 
 const World: React.FC<{p: Props; sheet: Sheet; t: number; fps: number}> = ({p, sheet, t, fps}) => {
-  const cam = cameraAt(p, sheet, t);
+  const cam = cameraAt(sheet, t);
   const list = sheet.stations;
   const x0 = Math.min(...list.map((s) => s.cx)) - VW / 2 - 130, x1 = Math.max(...list.map((s) => s.cx)) + VW / 2 + 130;
   const y0 = Math.min(...list.map((s) => s.cy)) - VH / 2 - 130, y1 = Math.max(...list.map((s) => s.cy)) + VH / 2 + 130;
@@ -245,12 +232,13 @@ export const Doc: React.FC<Props> = (p) => {
   if (!p.shots.length) return <AbsoluteFill style={{background: PAPER}} />;
   let sheet = sheets[0];
   for (const s of sheets) if (t >= s.from) sheet = s;
-  const cam = cameraAt(p, sheet, t);
+  const cam = cameraAt(sheet, t);
   const shot = shotAt(sheet.stations[cam.station], t);
   const seen = cam.pull > 0.5 ? sheet.stations.flatMap((x) => x.shots.flatMap((s) => credits(p, s))) : credits(p, shot);
   const credit = Array.from(new Set(seen)).join(' · ');
   const tag = p.overlays.find((o) => o.kind === 'tag' && t >= o.start && t < o.end);
   const tg = tag ? TAGS[tag.tag] || TAGS.confirmed : null;
+  const wide = cam.pull > 0.5 && !tg; // the pulled-back sheet carries every credit at once
   const slide = sheet.n ? 1 - ramp(t, sheet.from, sheet.from + 0.4) : 0;
   return (
     <AbsoluteFill style={{background: PAPER}}>
@@ -259,7 +247,7 @@ export const Doc: React.FC<Props> = (p) => {
       <div style={{position: 'absolute', left: 0, top: 0, width: VW, height: VH, overflow: 'hidden', transform: `translateX(${slide * VW}px)`}}>
         <World p={p} sheet={sheet} t={t} fps={fps} />
       </div>
-      <Ribbon p={p} sheet={sheet} show={ramp(t, sheet.pullAt + 0.5, sheet.pullAt + 1.0)} />
+      <Ribbon p={p} sheet={sheet} show={ramp(t, sheet.pullAt + 0.8, sheet.pullAt + 1.1)} />
       <div style={{position: 'absolute', left: 0, top: VH, width: VW, height: 3, background: 'rgba(14,15,18,.25)'}} />
       <Grain seed={Math.floor(frame / 2)} opacity={0.045} />
       <Captions chunks={chunks} t={t} />
@@ -269,8 +257,8 @@ export const Doc: React.FC<Props> = (p) => {
           {tag!.text ? <span style={{fontWeight: 700, color: INK}}>{tag!.text}</span> : null}
         </div>
       ) : null}
-      <div style={{position: 'absolute', right: 36, top: 1012, width: 1000, textAlign: 'right', fontFamily: SANS, fontWeight: 500,
-        fontSize: credit.length > 180 ? 15 : 20, lineHeight: 1.2, color: SOFT}}>{credit}</div>
+      <div style={{position: 'absolute', right: 36, top: 1012, width: wide ? 1840 : 1000, textAlign: 'right', fontFamily: SANS, fontWeight: 500,
+        fontSize: credit.length > (wide ? 340 : 180) ? 15 : 20, lineHeight: 1.2, color: SOFT}}>{credit}</div>
     </AbsoluteFill>
   );
 };

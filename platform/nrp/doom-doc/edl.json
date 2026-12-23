@@ -530,6 +530,8 @@
    "at": "bite:kangfilm",
    "media": "majors23",
    "in": 18.0,
+   "from": [0.5, 1.0, 1.23],
+   "to": [0.5, 1.0, 1.28],
    "credit": "Footage: Ant-Man and the Wasp: Quantumania (Marvel Studios), via ABC7 Chicago"
   },
   {
@@ -589,6 +591,7 @@
     "label": "Weekend 2",
     "value": 32.2
    },
+   "pct": 69,
    "note": "At the time, the steepest second-weekend fall of any Marvel Studios film",
    "beats": {
     "dropAt": "c2c@seventy percent"
@@ -654,16 +657,8 @@
    "at": "c2f",
    "media": "majors23",
    "in": 69.0,
-   "from": [
-    0.5,
-    0.42,
-    1.0
-   ],
-   "to": [
-    0.5,
-    0.4,
-    1.07
-   ]
+   "from": [0.5, 1.0, 1.23],
+   "to": [0.5, 1.0, 1.28]
   },
   {
    "id": "c2g",
@@ -1689,7 +1684,7 @@
    ],
    "size": 80,
    "beats": {
-    "lines.0.at": "c7c@Critics were",
+    "lines.0.at": "c7c@about forty-0.4",
     "lines.1.at": "c7c@about forty",
     "lines.2.at": "c7c@And opening-night",
     "lines.3.at": "c7c@a B CinemaScore"
@@ -1791,6 +1786,8 @@
    "at": "c8d",
    "media": "majors23",
    "in": 79.5,
+   "from": [0.5, 1.0, 1.23],
+   "to": [0.5, 1.0, 1.28],
    "grade": 0.25
   },
   {

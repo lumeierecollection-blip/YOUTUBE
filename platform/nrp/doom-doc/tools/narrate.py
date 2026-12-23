@@ -45,6 +45,7 @@ def subtokens(words):
     for i, w in enumerate(words):
         w = re.sub(r"(?<=\d),(?=\d)", "", w.lower())
         if "#" in w: out.append(("number", i))
+        w = re.sub(r"\.(?=(?:com|net|org)\b)", " dot ", w)  # a spoken "dot com" is transcribed as ".com"
         for p in re.split(r"[\s\-–—]+", w):
             p = re.sub(r"[^a-z0-9.]", "", p).replace(".", "")
             if p: out.append((ALIAS.get(p, p), i))

@@ -3,7 +3,7 @@
 import React from 'react';
 import {useVideoConfig} from 'remotion';
 import type {Props, Shot} from './lib';
-import {Boxed, Card, col, fit, GREEN, INK, Kicker, Lay, Marked, media, mix, money, Photo, ramp, RED, SANS, SERIF, SOFT, VIOLET, WHO} from './paper';
+import {Boxed, Card, col, EASE, fit, GREEN, INK, Kicker, Lay, Marked, media, mix, money, Photo, ramp, RED, SANS, SERIF, SOFT, VIOLET, WHO} from './paper';
 
 export type StationProps = {p: Props; s: Shot; t: number; age: number}; // age: seconds since the station was first laid
 
@@ -20,10 +20,17 @@ export const picturePrint = (p: Props, s: Shot) => {
 
 const Picture: React.FC<StationProps> = ({p, s, t, age}) => {
   const pr = picturePrint(p, s);
+  // the slow move happens inside the print's white border, so the sheet never pushes a print or its label out of frame
+  const from = s.from || [0.5, 0.5, 1.0];
+  const to = s.to || [from[0], from[1], from[2] * 1.05];
+  const hold = s.hold || [0.1, 0.05];
+  const len = s.end - s.start;
+  const k = ramp(t, len * hold[0], len * (1 - hold[1]), EASE);
+  const crop = [0, 1, 2].map((i) => mix(from[i], to[i], k));
   return (
     <>
       <Lay t={age} at={0} x={pr.cx - pr.w / 2 - 14} y={pr.cy - pr.h / 2 - 14}>
-        <Photo p={p} k={s.media} w={pr.w} h={pr.h} src={srcAt(s, t)} />
+        <Photo p={p} k={s.media} w={pr.w} h={pr.h} src={srcAt(s, t)} crop={crop} />
       </Lay>
       {s.caption ? (
         <Lay t={t} at={0.35} x={1500} y={560} w={360} h={270}>
@@ -67,13 +74,22 @@ const Chapter: React.FC<StationProps> = ({p, s, t}) => (
 const Statement: React.FC<StationProps> = ({p, s, t}) => {
   const pic: string | undefined = s.media || s.print;
   const big = Math.min(s.size || 108, pic ? 100 : 120);
+  const lines = s.lines as any[];
+  const atOf = (i: number) => lines[i].at || 0.25 + i * 0.3;
+  // while the narration has not reached the first line, the print is shown large and centred instead of beside a blank card
+  const land = lines[0].at || atOf(Math.max(0, lines.findIndex((l) => !l.small))) - 0.35;
+  const wait = Boolean(pic) && land > 1.2;
+  const move = wait ? ramp(t, land - 0.6, land, EASE) : 1;
   return (
     <>
-      {pic ? <Boxed p={p} k={pic} t={t} x={1070} y={90} bw={800} bh={720} rot={0.9} src={srcAt(s, t)} /> : null}
-      <Lay t={t} at={0} x={pic ? 80 : 260} y={110} w={pic ? 940 : 1400} h={680}>
+      {pic ? (
+        <Boxed p={p} k={pic} t={t} x={mix(360, 1070, move)} y={mix(40, 90, move)} bw={mix(1200, 800, move)} bh={mix(820, 720, move)} rot={0.9 * move}
+          src={srcAt(s, t)} crop={[0.5, 0.5, 1 + Math.min(0.05, 0.006 * t)]} />
+      ) : null}
+      <Lay t={t} at={wait ? land + 0.05 : 0} x={pic ? 80 : 260} y={110} w={pic ? 940 : 1400} h={680}>
         <Card style={{padding: '50px 60px', display: 'flex', flexDirection: 'column', justifyContent: 'center'}}>
-          {(s.lines as any[]).map((l, i) => {
-            const at = l.at || 0.25 + i * 0.3;
+          {lines.map((l, i) => {
+            const at = atOf(i);
             const k = ramp(t, at, at + 0.45);
             return (
               <div key={i} style={{opacity: k, transform: `translateY(${(1 - k) * 22}px)`, margin: l.small ? '8px 0 12px' : '6px 0'}}>
@@ -197,7 +213,8 @@ const Bars: React.FC<StationProps> = ({p, s, t}) => {
 const Drop: React.FC<StationProps> = ({p, s, t}) => {
   const dropAt = s.dropAt ?? 1.5;
   const a = ramp(t, 0.3, 1.1), b = ramp(t, dropAt - 0.2, dropAt + 0.7);
-  const pct = Math.round((1 - s.b.value / s.a.value) * 100);
+  // `pct` is the source's own figure where the rounded dollar values would compute a different one
+  const pct = s.pct ?? Math.round((1 - s.b.value / s.a.value) * 100);
   return (
     <>
       {s.print ? <Boxed p={p} k={s.print} t={t} x={1350} y={210} bw={520} bh={480} rot={1.1} /> : null}
@@ -236,7 +253,8 @@ export const spokenAt = (p: Props, s: Shot, words: string[]) => {
     if (hit >= 0) { last = said[hit].start - s.start; j = hit + 1; }
     out.push(last);
   }
-  return out;
+  const first = out.find((x) => x !== null) ?? null;
+  return out.map((x) => x ?? first);
 };
 
 const Quote: React.FC<StationProps> = ({p, s, t}) => {
@@ -346,7 +364,7 @@ const Timeline: React.FC<StationProps> = ({p, s, t}) => {
         ) : null))}
       </svg>
       {ev.map((e, i) => {
-        const up = e.up ?? i % 2 === 0;
+        const up = ev.length > 5 ? i % 2 === 0 : (e.up ?? i % 2 === 0); // long timelines alternate, or cards collide
         const k = ramp(t, at(e, i), at(e, i) + 0.35);
         const color = WHO[e.who] || INK;
         return (

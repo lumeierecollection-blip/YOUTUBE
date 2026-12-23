@@ -56,35 +56,38 @@ export const Lay: React.FC<{t: number; at: number; x: number; y: number; w?: num
   );
 };
 
-/** A whole colour print with a white border. A clip plays muted inside it; `src` is the clip second on screen now. */
-export const Photo: React.FC<{p: Props; k: string; w: number; h: number; src?: number}> = ({p, k, w, h, src = 0}) => {
+/** A whole colour print with a white border. A clip plays muted inside it; `src` is the clip second on screen now and
+ * `crop` is [focal x, focal y, zoom] of the picture inside its border. */
+export const Photo: React.FC<{p: Props; k: string; w: number; h: number; src?: number; crop?: number[]}> = ({p, k, w, h, src = 0, crop}) => {
   const m = media(p, k);
   const {fps} = useVideoConfig();
   const file = staticFile(`${p.base}/${m.src}`);
-  const inner: React.CSSProperties = {width: w, height: h, display: 'block', objectFit: 'cover'};
+  const [x, y, z] = crop || [0.5, 0.5, 1];
+  const origin = (c: number) => (z > 1.0005 ? Math.max(0, Math.min(1, (c - 0.5 / z) / (1 - 1 / z))) * 100 : 50);
+  const inner: React.CSSProperties = {width: w, height: h, display: 'block', objectFit: 'cover', transformOrigin: `${origin(x)}% ${origin(y)}%`, transform: `scale(${z})`};
   return (
     <div style={{padding: 14, background: CARD, boxShadow: shadow(1), width: w, height: h}}>
-      {m.kind === 'video' ? (
-        <div style={{width: w, height: h, overflow: 'hidden'}}>
+      <div style={{width: w, height: h, overflow: 'hidden'}}>
+        {m.kind === 'video' ? (
           <Freeze frame={Math.round(Math.max(0, Math.min((m.dur || 1) - 0.08, src)) * fps)}>
             <OffthreadVideo src={file} muted style={inner} />
           </Freeze>
-        </div>
-      ) : (
-        <Img src={file} style={inner} />
-      )}
+        ) : (
+          <Img src={file} style={inner} />
+        )}
+      </div>
     </div>
   );
 };
 
 /** A print fitted whole into a box and centred in it. */
-export const Boxed: React.FC<{p: Props; k: string; t: number; at?: number; x: number; y: number; bw: number; bh: number; rot?: number; src?: number}> = ({
-  p, k, t, at = 0, x, y, bw, bh, rot = 0, src,
+export const Boxed: React.FC<{p: Props; k: string; t: number; at?: number; x: number; y: number; bw: number; bh: number; rot?: number; src?: number; crop?: number[]}> = ({
+  p, k, t, at = 0, x, y, bw, bh, rot = 0, src, crop,
 }) => {
   const s = fit(media(p, k), bw - 28, bh - 28);
   return (
     <Lay t={t} at={at} x={x + (bw - s.w - 28) / 2} y={y + (bh - s.h - 28) / 2} rot={rot}>
-      <Photo p={p} k={k} w={s.w} h={s.h} src={src} />
+      <Photo p={p} k={k} w={s.w} h={s.h} src={src} crop={crop} />
     </Lay>
   );
 };
@@ -107,8 +110,8 @@ export const Marked: React.FC<{words: string[]; at: (number | null)[]; frame: nu
     let j = i + 1;
     while (j < words.length && j - i < per && (at[j] !== null) === marked && !/[.,;:?!]$/.test(words[j - 1])) j++;
     const a = at[i];
-    const b = j < words.length && at[j] !== null ? (at[j] as number) : a === null ? 0 : (at[j - 1] as number) + 0.35;
-    runs.push({text: words.slice(i, j).join(' '), start: a, dur: a === null ? 0 : Math.max(0.2, b - a)});
+    // the sweep ends just after the run's last word is spoken, so a pause after the run does not slow the marker
+    runs.push({text: words.slice(i, j).join(' '), start: a, dur: a === null ? 0 : Math.max(0.2, (at[j - 1] as number) - a + 0.2)});
     i = j;
   }
   return (
