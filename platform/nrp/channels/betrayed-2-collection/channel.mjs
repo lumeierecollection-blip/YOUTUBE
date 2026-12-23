@@ -1,21 +1,31 @@
 // betrayed Short 2 (v3): Spider-Man is in Avengers: Doomsday, Tom Holland isn't. Set: a wall of tall specimen frames
 // that the camera dollies along. Spider-Man is a cut-out from the still Bam Smack Pow ran with its piece (Sony); a green
-// resin layer rises over each frame as that hero is named. Heroes with no still here get an empty frame and a typed
-// name plate, never a stand-in picture. Deadpool and Wolverine are Marvel's 2024 still as Looper ran it.
+// resin layer rises over each frame as that hero is named. The other trapped heroes are official stills from Disney's
+// own film pages, each plate naming the earlier film it comes from. Deadpool and Wolverine are Marvel's 2024 still as
+// Looper ran it.
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { makeChannel } from "../betrayed-marvel/engine.mjs";
 import { HDV, vclip, vstill } from "../betrayed-marvel/sources.mjs";
 const HERE = dirname(fileURLToPath(import.meta.url));
+const MOM = "https://movies.disney.com/doctor-strange-in-the-multiverse-of-madness";
+const TM = "https://movies.disney.com/the-marvels";
+const still = (key, page, id, film, who) => ({ layer: `layers/${key}.webp`, page, file_url: `https://lumiere-a.akamaihd.net/v1/images/${id}.jpeg`, credit: "MARVEL STUDIOS VIA DISNEY", rights: `${film} still, Marvel Studios, from Disney's film page (cropped to portrait)`, subject: `${who} (${film}), not a Doomsday picture` });
+const HEROES = ["wanda", "carol", "monica", "strange", "wong"];
 export default makeChannel({
   HERE,
   look: "specimen log: a wall of tall frames with green resin, narration typed onto paper log slips",
   MEDIA: {
+    wanda: still("wanda", MOM, "g_doctorstrangeinthemultiverseofmadness_10_22369_c591b3e3", "Doctor Strange in the Multiverse of Madness, 2022", "Scarlet Witch, Elizabeth Olsen"),
+    strange: still("strange", MOM, "g_doctorstrangeinthemultiverseofmadness_8_22369_f55fe29b", "Doctor Strange in the Multiverse of Madness, 2022", "Doctor Strange, Benedict Cumberbatch"),
+    wong: still("wong", MOM, "g_doctorstrangeinthemultiverseofmadness_12_22369_589e2ff1", "Doctor Strange in the Multiverse of Madness, 2022", "Wong, Benedict Wong"),
+    carol: still("carol", TM, "g_disney_themarvels_1571_04_239f40db", "The Marvels, 2023", "Captain Marvel, Brie Larson"),
+    monica: still("monica", TM, "g_disney_themarvels_1571_05_70038eaf", "The Marvels, 2023", "Monica Rambeau, Teyonah Parris"),
     throneS: vstill(HDV.SL, 6, "Doctor Doom's throne room"),
     spideyB: { layer: "layers/spideyB.webp", src: "images/bsp-collection-00.jpg", credit: "SONY PICTURES VIA BAM SMACK POW", rights: "Spider-Man still (Sony Pictures), as published by Bam Smack Pow", subject: "Spider-Man, masked, cut from the still (BiRefNet matte)" },
     dpw: { src: "images/looper-eggs-01.jpg", credit: "MARVEL STUDIOS VIA LOOPER", rights: "Deadpool & Wolverine (2024) still, Marvel Studios, as published by Looper", subject: "Deadpool and Wolverine (Deadpool & Wolverine, 2024)" },
   },
-  SCENE_PICS: [["spideyB", "throneS"], ["spideyB"], [], ["dpw"], ["spideyB"], ["spideyB", "dpw"], ["spideyB"]],
+  SCENE_PICS: [["spideyB", "throneS"], ["spideyB"], HEROES, ["dpw", "wong"], ["spideyB", ...HEROES], ["spideyB", "dpw", ...HEROES], ["spideyB"]],
   BEATS: [
     { ho: ["^holland", 0.3], sp: ["^spider", 2.6] },
     { fr: ["^frozen", 0.3], gr: ["^green", 0.9], ma: ["^masked", 2.4], cr: ["^uncredited", 3.0] },

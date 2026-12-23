@@ -1,9 +1,10 @@
 // betrayed Short 2 (v3): Tom Holland isn't in Avengers: Doomsday; Spider-Man is. Set: Doom's collection as a wall of tall
 // specimen frames. The camera starts on Spider-Man, dollies along the wall as each hero is named (a green resin layer
 // rises in each frame), pulls back to show the size of the collection, then pushes into the mask for the open question.
-// Heroes with no still here are drawn silhouettes with a symbol and a typed name plate, not photographs.
+// Each trapped hero is shown in an official Disney still from an earlier film; the plate under it names that film, because
+// these are not pictures of them frozen in Doomsday.
 import React from 'react';
-import {AbsoluteFill} from 'remotion';
+import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {loadFont} from '@remotion/google-fonts/CourierPrime';
 import {T, SC, lineAt} from './kit';
 import {DLook, DFrame, Photo, Cut, Type, Bleed, dcam, prog, easeIO} from './directed';
@@ -42,19 +43,17 @@ const Label: React.FC<{text: string; x: number; y: number; t: number; t0: number
   return <div style={{position: 'absolute', left: align === 'left' ? x : undefined, right: align === 'right' ? 1080 - x : undefined, top: y, padding: '8px 14px', background: '#EFE9D8', boxShadow: '0 8px 18px rgba(0,0,0,.5)', fontFamily: MONO, fontWeight: 700, fontSize: size, color: '#17201A', opacity: p, transform: 'rotate(-1deg)', whiteSpace: 'nowrap'}}>{text}</div>;
 };
 
-const SYMBOL: Record<string, {c: string; d: string}> = {
-  'Scarlet Witch': {c: '#E5463C', d: 'M -70 40 L -46 -50 L 0 0 L 46 -50 L 70 40'},
-  'Captain Marvel': {c: '#F2C14E', d: 'M 0 -74 L 18 -18 L 74 0 L 18 18 L 0 74 L -18 18 L -74 0 L -18 -18 Z'},
-  'Monica Rambeau': {c: '#EAF6FF', d: 'M 20 -74 L -36 8 L 6 8 L -20 74 L 40 -14 L -2 -14 Z'},
-  'Doctor Strange': {c: '#F08A2C', d: 'M -76 0 Q 0 -66 76 0 Q 0 66 -76 0 Z M 0 -24 A 24 24 0 1 0 0.1 -24 Z'},
-  Wong: {c: '#F2C14E', d: 'M 0 -70 A 70 70 0 1 0 0.1 -70 Z M -44 -44 H 44 V 44 H -44 Z M 0 -62 L 62 0 L 0 62 L -62 0 Z'},
+const MOM = 'Multiverse of Madness, 2022';
+const TM = 'The Marvels, 2023';
+const HERO: Record<string, {k: string; from: string; light: number}> = {
+  'Scarlet Witch': {k: 'wanda', from: MOM, light: 1.05},
+  'Captain Marvel': {k: 'carol', from: TM, light: 1.1},
+  'Monica Rambeau': {k: 'monica', from: TM, light: 1},
+  'Doctor Strange': {k: 'strange', from: MOM, light: 1.45},
+  Wong: {k: 'wong', from: MOM, light: 1.45},
 };
-const Figure: React.FC<{name: string}> = ({name}) => (
-  <svg viewBox="0 0 340 860" style={{position: 'absolute', left: 0, top: 0, width: '100%', height: '100%'}}>
-    <circle cx={170} cy={280} r={72} fill="#35503F" />
-    <path d="M 40 720 Q 50 390 170 378 Q 290 390 300 720 Z" fill="#35503F" />
-    <path d={SYMBOL[name].d} transform="translate(170 540)" fill="none" stroke={SYMBOL[name].c} strokeWidth={11} strokeLinejoin="round" strokeLinecap="round" />
-  </svg>
+const Still: React.FC<{name: string}> = ({name}) => (
+  <Img src={staticFile(`nrp/${HERO[name].k}.webp`)} style={{position: 'absolute', left: 0, top: 0, width: 340, height: 730, objectFit: 'cover', filter: `brightness(${HERO[name].light})`}} />
 );
 
 const Frame: React.FC<{f: F; t: number; children?: React.ReactNode}> = ({f, t, children}) => {
@@ -68,7 +67,10 @@ const Frame: React.FC<{f: F; t: number; children?: React.ReactNode}> = ({f, t, c
         <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: `${r * 100}%`, background: 'linear-gradient(rgba(90,230,130,.26), rgba(40,170,90,.36))', borderTop: '3px solid rgba(190,255,210,.8)', mixBlendMode: 'screen'}} />
       ) : null}
       {f.name ? (
-        <div style={{position: 'absolute', left: 20, right: 20, bottom: 24, padding: '10px 0', background: '#C9C2A8', color: '#151515', fontFamily: 'Inter, sans-serif', fontWeight: 800, fontSize: 30, letterSpacing: '0.04em', textAlign: 'center', textTransform: 'uppercase'}}>{f.name}</div>
+        <div style={{position: 'absolute', left: 12, right: 12, bottom: 20, padding: '10px 0', background: '#C9C2A8', color: '#151515', fontFamily: 'Inter, sans-serif', textAlign: 'center'}}>
+          <div style={{fontWeight: 800, fontSize: 28, letterSpacing: '0.02em', textTransform: 'uppercase', whiteSpace: 'nowrap'}}>{f.name}</div>
+          <div style={{fontWeight: 600, fontSize: 19, marginTop: 4}}>{HERO[f.name].from}</div>
+        </div>
       ) : null}
     </div>
   );
@@ -86,7 +88,7 @@ const world = (t: number) => (
 
     {PLATES.map((f, i) => (
       <Frame key={i} f={f} t={t}>
-        <Figure name={f.name!} />
+        <Still name={f.name!} />
       </Frame>
     ))}
     <Frame f={DP} t={t}>
