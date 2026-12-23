@@ -140,7 +140,7 @@ export const EPISODE = {
         ? { type: "image", image: A("nep-gds"), kind: "observation", credit: C("nep-gds"), date: "AUGUST 1989", caption: "Neptune's Great Dark Spot, Voyager 2" }
         : { type: "image", image: A("nep-voyager-full"), kind: "observation", credit: C("nep-voyager-full"), date: "AUGUST 1989", caption: "Neptune, Voyager 2: the dark storm in the southern hemisphere" } },
     { id: "N23", part: "the windiest planet", ref: "Real Webb image with labelled callouts", src: ["WEBB22"], frames: [80],
-      vo: "In July 2022, the James Webb Space Telescope photographed Neptune in infrared, the clearest view of its rings in more than thirty years. Methane absorbs red and infrared light so strongly that the planet looks dark, except where high clouds catch the sunlight. The bright point with spikes is not a star. It is Neptune's largest moon, Triton.",
+      vo: "In July 2022, the James Webb Space Telescope photographed Neptune in infrared, the clearest view of its rings in more than thirty years. In infrared, methane soaks up so much of the light that Neptune loses its blue. The bright streaks are high clouds, catching the sunlight above the methane.",
       scene: has("nep-webb-2022")
         ? { type: "image", image: A("nep-webb-2022"), kind: "observation", credit: C("nep-webb-2022"), date: "JULY 2022", caption: "Neptune and its rings, James Webb Space Telescope NIRCam" }
         : { type: "image", image: A("triton-voyager"), kind: "observation", credit: C("triton-voyager"), date: "AUGUST 1989", caption: "Triton, Neptune's largest moon, Voyager 2 mosaic" } },
