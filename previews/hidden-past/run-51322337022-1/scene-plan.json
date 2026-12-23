@@ -1,0 +1,73 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-51322337022-1",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "This village in Austria only touches the rest of Austria at one single point, the top of this mountain.",
+      "main_point": "Close on the Sorgschrofen summit: Jungholz (red) and the rest of Austria (blue) touching at one point",
+      "visual_objective": "Close on the Sorgschrofen summit: Jungholz (red) and the rest of Austria (blue) touching at one point",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "J1"
+      ],
+      "start_s": 0,
+      "end_s": 6.566666666666666
+    },
+    {
+      "scene_id": "s2",
+      "narration": "So every road out of town runs through Germany first.",
+      "main_point": "Pull out; the computed road from Jungholz to Schattwald drawn through Germany",
+      "visual_objective": "Pull out; the computed road from Jungholz to Schattwald drawn through Germany",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "J2"
+      ],
+      "start_s": 6.566666666666666,
+      "end_s": 9.633333333333333
+    },
+    {
+      "scene_id": "s3",
+      "narration": "Today only about 300 people live here, surrounded by Germany on almost every side.",
+      "main_point": "The village close up with its population",
+      "visual_objective": "The village close up with its population",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "J5",
+        "J2"
+      ],
+      "start_s": 9.633333333333333,
+      "end_s": 14.533333333333333
+    },
+    {
+      "scene_id": "s4",
+      "narration": "Before the euro, the village did most of its business in German marks.",
+      "main_point": "The village with the currency label",
+      "visual_objective": "The village with the currency label",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "J6"
+      ],
+      "start_s": 14.533333333333333,
+      "end_s": 17.933333333333334
+    },
+    {
+      "scene_id": "s5",
+      "narration": "And it still has two zip codes, one German and one Austrian.",
+      "main_point": "Pull back to Jungholz between Germany and Austria, with the two postal codes",
+      "visual_objective": "Pull back to Jungholz between Germany and Austria, with the two postal codes",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "J7"
+      ],
+      "start_s": 17.933333333333334,
+      "end_s": 21.933333333333334
+    }
+  ]
+}
