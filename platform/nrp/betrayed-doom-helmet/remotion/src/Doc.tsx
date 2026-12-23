@@ -1,7 +1,7 @@
 // The film: a picture window on top, and a band under it for the claim tag, the source line, the credit and the
 // captions. Nothing written ever sits on a picture.
 import React from 'react';
-import {AbsoluteFill} from 'remotion';
+import {AbsoluteFill, Sequence} from 'remotion';
 import {useT} from './lib';
 import type {Props, Word} from './lib';
 import {Dust, Lamp, Svg, wave} from './kit';
@@ -63,7 +63,10 @@ export const Doc: React.FC<Props> = (p) => {
       <div style={{position: 'absolute', left: 0, top: 0, width: W, height: VH, overflow: 'hidden'}}>
         <div style={{position: 'absolute', inset: 0, transform: `translate(${tx}px, ${ty}px) scale(${scale})`, opacity: shot.kind === 'chapter' ? fade : 0.35 + 0.65 * fade}}>
           <Svg><Lamp x={960 + 40 * wave(t, 17)} y={250} r={760} t={t} o={0.55} id="room" /></Svg>
-          <View p={p} s={shot} t={st} d={d} />
+          {/* without a per-shot Sequence a clip seeks to srcIn + film time and holds its last frame */}
+          <Sequence from={Math.round(shot.start * 30)} layout="none">
+            <View p={p} s={shot} t={st} d={d} />
+          </Sequence>
           <Svg style={{pointerEvents: 'none'}}><Dust t={t} /></Svg>
         </div>
       </div>
