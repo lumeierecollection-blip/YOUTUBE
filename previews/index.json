@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-23T11:27:02.719Z",
+  "rebuilt_at": "2026-12-23T11:27:11.661Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -118,21 +118,21 @@
     {
       "key": "hidden-past",
       "agent": "agent-hidden-past",
-      "stage": "failed",
-      "status": "failed",
-      "at": "2026-12-23T11:25:42.013Z",
-      "branch": "preview/hidden-past-campione-us",
-      "commit": "8949f367",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51318351406#artifacts)",
+      "stage": "started",
+      "status": "running",
+      "at": "2026-12-23T11:26:45.720Z",
+      "branch": "preview/hidden-past-jungholz-us",
+      "commit": "a2fc5060",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51320319843#artifacts)",
       "sheet": "",
       "scenes": "",
       "voice": "",
       "script": "",
       "plan": "",
       "qa": "",
-      "blocker": "https://hls-dhs-dss.ch/it/articles/007038/ -> 403",
+      "blocker": "",
       "lastOk": "2026-12-23T11:18:10.750Z",
-      "run": "run-51318351406-1"
+      "run": "run-51320319843-1"
     },
     {
       "key": "red-space-facts",
