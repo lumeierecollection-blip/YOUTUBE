@@ -1,460 +1,460 @@
 {
  "version": 1,
- "source": "gemini-tts gemini-3.1-flash-tts-preview + faster-whisper alignment (64/71 words matched)",
- "voice": "Sulafat",
+ "source": "edge-tts WordBoundary",
+ "voice": "en-US-EmmaNeural",
  "words": [
   {
    "text": "Reading",
-   "start": 0.0,
-   "end": 0.66,
+   "start": 0.1,
+   "end": 0.4,
    "sentence": 0
   },
   {
    "text": "on",
-   "start": 0.66,
-   "end": 1.04,
+   "start": 0.412,
+   "end": 0.512,
    "sentence": 0
   },
   {
    "text": "a",
-   "start": 1.04,
-   "end": 1.16,
+   "start": 0.525,
+   "end": 0.575,
    "sentence": 0
   },
   {
    "text": "glowing",
-   "start": 1.16,
-   "end": 1.48,
+   "start": 0.588,
+   "end": 0.975,
    "sentence": 0
   },
   {
    "text": "screen",
-   "start": 1.48,
-   "end": 2.14,
+   "start": 0.988,
+   "end": 1.312,
    "sentence": 0
   },
   {
    "text": "before",
-   "start": 2.14,
-   "end": 2.68,
+   "start": 1.325,
+   "end": 1.688,
    "sentence": 0
   },
   {
    "text": "bed",
-   "start": 2.68,
-   "end": 3.06,
+   "start": 1.7,
+   "end": 1.95,
    "sentence": 0
   },
   {
    "text": "pushed",
-   "start": 3.06,
-   "end": 3.68,
+   "start": 1.962,
+   "end": 2.188,
    "sentence": 0
   },
   {
    "text": "people's",
-   "start": 3.68,
-   "end": 4.32,
+   "start": 2.2,
+   "end": 2.575,
    "sentence": 0
   },
   {
    "text": "body",
-   "start": 4.32,
-   "end": 4.52,
+   "start": 2.587,
+   "end": 2.888,
    "sentence": 0
   },
   {
    "text": "clocks",
-   "start": 4.52,
-   "end": 4.84,
+   "start": 2.9,
+   "end": 3.3,
    "sentence": 0
   },
   {
    "text": "later",
-   "start": 4.84,
-   "end": 5.4,
+   "start": 3.312,
+   "end": 3.6,
    "sentence": 0
   },
   {
    "text": "than",
-   "start": 5.4,
-   "end": 5.88,
+   "start": 3.612,
+   "end": 3.775,
    "sentence": 0
   },
   {
    "text": "a",
-   "start": 5.88,
-   "end": 5.96,
+   "start": 3.788,
+   "end": 3.825,
    "sentence": 0
   },
   {
    "text": "paper",
-   "start": 5.96,
-   "end": 6.147,
+   "start": 3.837,
+   "end": 4.175,
    "sentence": 0
   },
   {
    "text": "book",
-   "start": 6.147,
-   "end": 6.333,
+   "start": 4.188,
+   "end": 4.438,
    "sentence": 0
   },
   {
    "text": "did",
-   "start": 6.52,
-   "end": 6.72,
+   "start": 4.45,
+   "end": 4.725,
    "sentence": 0
   },
   {
    "text": "In",
-   "start": 7.42,
-   "end": 7.47,
+   "start": 5.088,
+   "end": 5.3,
    "sentence": 1
   },
   {
    "text": "one",
-   "start": 7.44,
-   "end": 7.62,
+   "start": 5.312,
+   "end": 5.537,
    "sentence": 1
   },
   {
    "text": "survey",
-   "start": 7.62,
-   "end": 8.04,
+   "start": 5.55,
+   "end": 5.963,
    "sentence": 1
   },
   {
    "text": "ninety",
-   "start": 8.04,
-   "end": 8.453,
+   "start": 6.1,
+   "end": 6.375,
    "sentence": 1
   },
   {
    "text": "percent",
-   "start": 8.453,
-   "end": 8.867,
+   "start": 6.388,
+   "end": 6.775,
    "sentence": 1
   },
   {
    "text": "of",
-   "start": 9.28,
-   "end": 9.5,
+   "start": 6.787,
+   "end": 6.875,
    "sentence": 1
   },
   {
    "text": "American",
-   "start": 9.5,
-   "end": 9.7,
+   "start": 6.888,
+   "end": 7.362,
    "sentence": 1
   },
   {
    "text": "adults",
-   "start": 9.7,
-   "end": 10.18,
+   "start": 7.375,
+   "end": 7.737,
    "sentence": 1
   },
   {
    "text": "used",
-   "start": 10.18,
-   "end": 10.56,
+   "start": 7.75,
+   "end": 7.987,
    "sentence": 1
   },
   {
    "text": "electronics",
-   "start": 10.56,
-   "end": 11.02,
+   "start": 8.0,
+   "end": 8.688,
    "sentence": 1
   },
   {
    "text": "in",
-   "start": 11.02,
-   "end": 11.56,
+   "start": 8.7,
+   "end": 8.8,
    "sentence": 1
   },
   {
    "text": "the",
-   "start": 11.56,
-   "end": 11.64,
+   "start": 8.812,
+   "end": 8.9,
    "sentence": 1
   },
   {
    "text": "hour",
-   "start": 11.64,
-   "end": 11.9,
+   "start": 8.912,
+   "end": 9.213,
    "sentence": 1
   },
   {
    "text": "before",
-   "start": 11.9,
-   "end": 12.32,
+   "start": 9.225,
+   "end": 9.6,
    "sentence": 1
   },
   {
    "text": "bed",
-   "start": 12.32,
-   "end": 12.66,
+   "start": 9.613,
+   "end": 9.912,
    "sentence": 1
   },
   {
    "text": "at",
-   "start": 12.66,
-   "end": 13.1,
+   "start": 10.162,
+   "end": 10.3,
    "sentence": 1
   },
   {
    "text": "least",
-   "start": 13.1,
-   "end": 13.4,
+   "start": 10.312,
+   "end": 10.575,
    "sentence": 1
   },
   {
    "text": "a",
-   "start": 13.4,
-   "end": 13.72,
+   "start": 10.588,
+   "end": 10.637,
    "sentence": 1
   },
   {
    "text": "few",
-   "start": 13.72,
-   "end": 13.88,
+   "start": 10.65,
+   "end": 10.825,
    "sentence": 1
   },
   {
    "text": "nights",
-   "start": 13.88,
-   "end": 14.06,
+   "start": 10.838,
+   "end": 11.1,
    "sentence": 1
   },
   {
    "text": "a",
-   "start": 14.06,
-   "end": 14.26,
+   "start": 11.113,
+   "end": 11.175,
    "sentence": 1
   },
   {
    "text": "week",
-   "start": 14.26,
-   "end": 14.48,
+   "start": 11.188,
+   "end": 11.575,
    "sentence": 1
   },
   {
    "text": "Researchers",
-   "start": 15.08,
-   "end": 15.54,
+   "start": 11.938,
+   "end": 12.625,
    "sentence": 2
   },
   {
    "text": "compared",
-   "start": 15.54,
-   "end": 16.06,
+   "start": 12.637,
+   "end": 13.037,
    "sentence": 2
   },
   {
    "text": "a",
-   "start": 16.06,
-   "end": 16.36,
+   "start": 13.05,
+   "end": 13.113,
    "sentence": 2
   },
   {
    "text": "light-emitting",
-   "start": 16.36,
-   "end": 16.747,
+   "start": 13.125,
+   "end": 13.75,
    "sentence": 2
   },
   {
    "text": "e-book",
-   "start": 16.747,
-   "end": 17.133,
+   "start": 13.787,
+   "end": 14.113,
    "sentence": 2
   },
   {
    "text": "with",
-   "start": 17.52,
-   "end": 17.86,
+   "start": 14.125,
+   "end": 14.262,
    "sentence": 2
   },
   {
    "text": "a",
-   "start": 17.86,
-   "end": 17.96,
+   "start": 14.275,
+   "end": 14.338,
    "sentence": 2
   },
   {
    "text": "printed",
-   "start": 17.96,
-   "end": 18.3,
+   "start": 14.35,
+   "end": 14.762,
    "sentence": 2
   },
   {
    "text": "one",
-   "start": 18.3,
-   "end": 18.68,
+   "start": 14.775,
+   "end": 15.012,
    "sentence": 2
   },
   {
    "text": "before",
-   "start": 18.68,
-   "end": 19.0,
+   "start": 15.025,
+   "end": 15.375,
    "sentence": 2
   },
   {
    "text": "bedtime",
-   "start": 19.0,
-   "end": 19.5,
+   "start": 15.387,
+   "end": 15.963,
    "sentence": 2
   },
   {
    "text": "With",
-   "start": 20.16,
-   "end": 20.34,
+   "start": 16.325,
+   "end": 16.525,
    "sentence": 3
   },
   {
    "text": "the",
-   "start": 20.34,
-   "end": 20.46,
+   "start": 16.538,
+   "end": 16.625,
    "sentence": 3
   },
   {
    "text": "screen",
-   "start": 20.46,
-   "end": 20.8,
+   "start": 16.637,
+   "end": 17.075,
    "sentence": 3
   },
   {
    "text": "people",
-   "start": 21.16,
-   "end": 21.5,
+   "start": 17.1,
+   "end": 17.4,
    "sentence": 3
   },
   {
    "text": "took",
-   "start": 21.5,
-   "end": 21.7,
+   "start": 17.413,
+   "end": 17.613,
    "sentence": 3
   },
   {
    "text": "longer",
-   "start": 21.7,
-   "end": 22.04,
+   "start": 17.625,
+   "end": 17.962,
    "sentence": 3
   },
   {
    "text": "to",
-   "start": 22.04,
-   "end": 22.42,
+   "start": 17.975,
+   "end": 18.087,
    "sentence": 3
   },
   {
    "text": "fall",
-   "start": 22.42,
-   "end": 22.6,
+   "start": 18.1,
+   "end": 18.363,
    "sentence": 3
   },
   {
    "text": "asleep",
-   "start": 22.6,
-   "end": 22.86,
+   "start": 18.375,
+   "end": 18.8,
    "sentence": 3
   },
   {
    "text": "and",
-   "start": 22.86,
-   "end": 23.36,
+   "start": 18.812,
+   "end": 18.887,
    "sentence": 3
   },
   {
    "text": "made",
-   "start": 23.36,
-   "end": 23.56,
+   "start": 18.9,
+   "end": 19.125,
    "sentence": 3
   },
   {
    "text": "less",
-   "start": 23.56,
-   "end": 23.92,
+   "start": 19.137,
+   "end": 19.413,
    "sentence": 3
   },
   {
    "text": "melatonin",
-   "start": 23.92,
-   "end": 24.42,
+   "start": 19.425,
+   "end": 20.163,
    "sentence": 3
   },
   {
    "text": "And",
-   "start": 24.42,
-   "end": 24.81,
+   "start": 20.525,
+   "end": 20.712,
    "sentence": 4
   },
   {
    "text": "the",
-   "start": 25.2,
-   "end": 25.5,
+   "start": 20.725,
+   "end": 20.8,
    "sentence": 4
   },
   {
    "text": "next",
-   "start": 25.5,
-   "end": 25.66,
+   "start": 20.812,
+   "end": 21.113,
    "sentence": 4
   },
   {
    "text": "morning",
-   "start": 25.66,
-   "end": 25.96,
+   "start": 21.125,
+   "end": 21.5,
    "sentence": 4
   },
   {
    "text": "they",
-   "start": 26.36,
-   "end": 26.48,
+   "start": 21.525,
+   "end": 21.65,
    "sentence": 4
   },
   {
    "text": "were",
-   "start": 26.48,
-   "end": 26.66,
+   "start": 21.663,
+   "end": 21.788,
    "sentence": 4
   },
   {
    "text": "less",
-   "start": 26.66,
-   "end": 26.92,
+   "start": 21.8,
+   "end": 22.062,
    "sentence": 4
   },
   {
    "text": "alert",
-   "start": 26.92,
-   "end": 27.4,
+   "start": 22.075,
+   "end": 22.525,
    "sentence": 4
   }
  ],
  "sentences": [
   {
    "text": "Reading on a glowing screen before bed pushed people's body clocks later than a paper book did.",
-   "start": 0.0,
-   "end": 6.72
+   "start": 0.1,
+   "end": 4.725
   },
   {
    "text": "In one survey, ninety percent of American adults used electronics in the hour before bed, at least a few nights a week.",
-   "start": 7.42,
-   "end": 14.48
+   "start": 5.0875,
+   "end": 11.575
   },
   {
    "text": "Researchers compared a light-emitting e-book with a printed one before bedtime.",
-   "start": 15.08,
-   "end": 19.5
+   "start": 11.9375,
+   "end": 15.9625
   },
   {
    "text": "With the screen, people took longer to fall asleep and made less melatonin.",
-   "start": 20.16,
-   "end": 24.42
+   "start": 16.325,
+   "end": 20.1625
   },
   {
    "text": "And the next morning, they were less alert.",
-   "start": 24.42,
-   "end": 27.4
+   "start": 20.525,
+   "end": 22.525
   }
  ]
 }
