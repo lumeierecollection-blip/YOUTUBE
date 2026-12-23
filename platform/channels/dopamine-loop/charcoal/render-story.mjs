@@ -46,7 +46,9 @@ for (const src of story.sources) {
   abstracts[src.source_id] = norm(text);
   tools.write(`sources/${src.pmid || src.source_id}.txt`, text);
 }
-const missing = story.claims.filter((c) => !abstracts[c.source_id].includes(norm(c.excerpt))).map((c) => c.claim_id);
+// an excerpt may skip words with an ellipsis ("..." or "…"); every part on either side must then be in the abstract word for word
+const parts = (x) => norm(x).split(/\s*(?:\.\.\.|…)\s*/).map((y) => y.trim()).filter(Boolean);
+const missing = story.claims.filter((c) => !parts(c.excerpt).every((q) => abstracts[c.source_id].includes(q))).map((c) => c.claim_id);
 if (missing.length) throw new Error(`claim excerpts not found in the fetched abstract: ${missing.join(", ")}`);
 const specs = STAGINGS[key](story);
 if (specs.length !== story.scenes.length) throw new Error(`staging has ${specs.length} scenes, story has ${story.scenes.length}`);

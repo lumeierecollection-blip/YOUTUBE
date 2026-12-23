@@ -242,7 +242,7 @@ export const PROPS = {
     ds.forEach(([x], i) => { const lit = (o.pick === i ? 1 : 0.2) * (o.lit ?? 1) + (o.pick === i ? 0 : 0.05); const p = [[x, o.y - dh], [x + dw, o.y - dh], [x + dw, o.y], [x, o.y]]; P.fill(pathOf(p, Path2DImpl), 0.1 + 0.88 * lit, MODE.fixed, Math.PI / 2); P.keyline(pathOf(p, Path2DImpl), 12); out.push(p); });
     return (ctx, frame) => { out.forEach((q, i) => sketchContour(ctx, q, sc.light, rng(hash(i + 140, Math.floor(frame / 3))), { width: 2.4, alpha: 0.9 }));
       ctx.save(); ctx.textAlign = "center"; ctx.font = `700 50px "Cormorant Garamond", serif`; ctx.shadowColor = "#000"; ctx.shadowBlur = 18;
-      ds.forEach(([x, word], i) => { ctx.fillStyle = `rgba(${CHALK.join(",")},${o.pick === i ? 1 : 0.75})`; ctx.fillText(word.toUpperCase(), x + dw / 2, o.y - dh - 120); ctx.fillText(word.toUpperCase(), x + dw / 2, o.y - dh - 120); }); ctx.restore(); };
+      ds.forEach(([x, word], i) => { ctx.fillStyle = `rgba(${CHALK.join(",")},${o.pick === i ? 1 : 0.75})`; ctx.fillText(word.toUpperCase(), x + dw / 2, o.y - dh - 250); ctx.fillText(word.toUpperCase(), x + dw / 2, o.y - dh - 250); }); ctx.restore(); };
   },
   /** a long bench or bed edge for one or two seated figures */
   bench(P, o, sc, Path2DImpl) {
