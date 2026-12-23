@@ -1,0 +1,141 @@
+{
+  "passed": true,
+  "failures": [],
+  "notes": [
+    "hypothetical claims:  (shown only in s5/s6 under HYPOTHETICAL labels)",
+    "Narration is provisional (hand-planned, not from the script engine). Voice is generated speech, not a human recording.",
+    "Checks here are mechanical. A person must still look at the frames: label overlaps, orbit proportions and texture look are not machine-verified."
+  ],
+  "duration_s": 27.349,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "frames_expected": 819,
+  "has_audio": true,
+  "voice": {
+    "engine": "Gemini TTS, natural pace",
+    "playback_speed": 1,
+    "mean_volume_db": -17.3,
+    "provisional_narration": true
+  },
+  "sources_fetched": [
+    "https://science.nasa.gov/jupiter/facts/",
+    "https://science.nasa.gov/mission/galileo-jupiter-atmospheric-probe",
+    "https://science.nasa.gov/solar-system/resources/faq/what-was-the-galileo-probe-and-what-did-it-do-at-jupiter/",
+    "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+  ],
+  "claims": [
+    {
+      "claim_id": "j01",
+      "editorial_status": "observation",
+      "source_url": "https://science.nasa.gov/jupiter/facts/"
+    },
+    {
+      "claim_id": "j02",
+      "editorial_status": "observation",
+      "source_url": "https://science.nasa.gov/solar-system/resources/faq/what-was-the-galileo-probe-and-what-did-it-do-at-jupiter/"
+    },
+    {
+      "claim_id": "j03",
+      "editorial_status": "observation",
+      "source_url": "https://science.nasa.gov/mission/galileo-jupiter-atmospheric-probe"
+    },
+    {
+      "claim_id": "j04",
+      "editorial_status": "observation",
+      "source_url": "https://science.nasa.gov/mission/galileo-jupiter-atmospheric-probe"
+    },
+    {
+      "claim_id": "j05",
+      "editorial_status": "observation",
+      "source_url": "https://science.nasa.gov/mission/galileo-jupiter-atmospheric-probe"
+    },
+    {
+      "claim_id": "j06",
+      "editorial_status": "scientific_model",
+      "source_url": "https://science.nasa.gov/jupiter/facts/"
+    },
+    {
+      "claim_id": "j07",
+      "editorial_status": "scientific_model",
+      "source_url": "https://science.nasa.gov/jupiter/facts/"
+    },
+    {
+      "claim_id": "j08",
+      "editorial_status": "observation",
+      "source_url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0,
+      "end_s": 2.92,
+      "voice_s": 2.2,
+      "frame_mean": 81.8,
+      "frame_std": 60.4,
+      "motion_diff_0p4s": 21.06,
+      "jpg": "scene-s1.jpg"
+    },
+    {
+      "id": "s2",
+      "start_s": 2.92,
+      "end_s": 6.26,
+      "voice_s": 2.74,
+      "frame_mean": 62.2,
+      "frame_std": 68.4,
+      "motion_diff_0p4s": 0.53,
+      "jpg": "scene-s2.jpg"
+    },
+    {
+      "id": "s3",
+      "start_s": 6.26,
+      "end_s": 11.88,
+      "voice_s": 5.16,
+      "frame_mean": 139,
+      "frame_std": 22.3,
+      "motion_diff_0p4s": 0.55,
+      "jpg": "scene-s3.jpg"
+    },
+    {
+      "id": "s4",
+      "start_s": 11.88,
+      "end_s": 16.04,
+      "voice_s": 3.67,
+      "frame_mean": 97.9,
+      "frame_std": 26.1,
+      "motion_diff_0p4s": 13.77,
+      "jpg": "scene-s4.jpg"
+    },
+    {
+      "id": "s5",
+      "start_s": 16.04,
+      "end_s": 20.32,
+      "voice_s": 3.88,
+      "frame_mean": 29.5,
+      "frame_std": 26.8,
+      "motion_diff_0p4s": 2.6,
+      "jpg": "scene-s5.jpg"
+    },
+    {
+      "id": "s6",
+      "start_s": 20.32,
+      "end_s": 24.78,
+      "voice_s": 3.98,
+      "frame_mean": 34.8,
+      "frame_std": 43.1,
+      "motion_diff_0p4s": 1.63,
+      "jpg": "scene-s6.jpg"
+    },
+    {
+      "id": "s7",
+      "start_s": 24.78,
+      "end_s": 27.3,
+      "voice_s": 1.34,
+      "frame_mean": 34.7,
+      "frame_std": 52.4,
+      "motion_diff_0p4s": 1.97,
+      "jpg": "scene-s7.jpg"
+    }
+  ]
+}

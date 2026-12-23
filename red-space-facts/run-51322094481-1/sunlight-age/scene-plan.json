@@ -1,0 +1,85 @@
+{
+  "slug": "sunlight-age",
+  "composition": "RedSpaceSunlightAge",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "The sunlight on your face left the Sun about eight minutes ago.",
+      "treatment": "light-front-earth",
+      "visual_objective": "A light front leaves the Sun and reaches Earth as the clock reads 8:19.",
+      "claim_ids": [
+        "l01"
+      ],
+      "start_s": 0,
+      "end_s": 4.36
+    },
+    {
+      "scene_id": "s2",
+      "narration": "Light covers 300,000 kilometers every second, and it still takes that long.",
+      "treatment": "speed-card",
+      "visual_objective": "Speed card over the front; Earth just lit.",
+      "claim_ids": [
+        "l02"
+      ],
+      "start_s": 4.36,
+      "end_s": 9.74
+    },
+    {
+      "scene_id": "s3",
+      "narration": "By the time it gets to Mars, it is almost 13 minutes old.",
+      "treatment": "light-front-mars",
+      "visual_objective": "Camera pulls out; the front lights Mars at 12:41.",
+      "claim_ids": [
+        "l02",
+        "l03"
+      ],
+      "start_s": 9.74,
+      "end_s": 13.34
+    },
+    {
+      "scene_id": "s4",
+      "narration": "At Jupiter, about 43 minutes.",
+      "treatment": "light-front-jupiter",
+      "visual_objective": "Pull out further; the front lights Jupiter at 43:17.",
+      "claim_ids": [
+        "l03"
+      ],
+      "start_s": 13.34,
+      "end_s": 15.78
+    },
+    {
+      "scene_id": "s5",
+      "narration": "At Saturn, an hour and 20 minutes.",
+      "treatment": "light-front-saturn",
+      "visual_objective": "The front lights Saturn at 1:19:37.",
+      "claim_ids": [
+        "l03"
+      ],
+      "start_s": 15.78,
+      "end_s": 18.6
+    },
+    {
+      "scene_id": "s6",
+      "narration": "And out at Neptune, the sunlight is more than four hours old.",
+      "treatment": "light-front-neptune",
+      "visual_objective": "The whole planetary system; the front lights Neptune at 4:11:00.",
+      "claim_ids": [
+        "l03"
+      ],
+      "start_s": 18.6,
+      "end_s": 22.36
+    },
+    {
+      "scene_id": "s7",
+      "narration": "So the Sun you see is always the Sun from eight minutes ago.",
+      "treatment": "back-to-earth",
+      "visual_objective": "Back in close to Earth and the Sun: the loop point.",
+      "claim_ids": [
+        "l04",
+        "l01"
+      ],
+      "start_s": 22.36,
+      "end_s": 26.666666666666668
+    }
+  ]
+}

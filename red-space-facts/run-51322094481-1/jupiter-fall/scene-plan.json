@@ -1,0 +1,86 @@
+{
+  "slug": "jupiter-fall",
+  "composition": "RedSpaceJupiterFall",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "What happens if you fall into Jupiter?",
+      "treatment": "jupiter-dive-hook",
+      "visual_objective": "Jupiter fills the frame and rushes toward camera under the hook.",
+      "claim_ids": [
+        "j08"
+      ],
+      "start_s": 0,
+      "end_s": 2.92
+    },
+    {
+      "scene_id": "s2",
+      "narration": "You never land, because Jupiter has no true surface.",
+      "treatment": "cloud-top-skim",
+      "visual_objective": "Camera skims the cloud tops on the curve of the planet; no ground anywhere.",
+      "claim_ids": [
+        "j01"
+      ],
+      "start_s": 2.92,
+      "end_s": 6.26
+    },
+    {
+      "scene_id": "s3",
+      "narration": "In 1995, NASA dropped a probe in at about 170,000 kilometers an hour.",
+      "treatment": "probe-entry",
+      "visual_objective": "Galileo probe streaks into the limb with a speed counter.",
+      "claim_ids": [
+        "j02",
+        "j03"
+      ],
+      "start_s": 6.26,
+      "end_s": 11.88
+    },
+    {
+      "scene_id": "s4",
+      "narration": "It sent back data for 58 minutes, sinking about 180 kilometers.",
+      "treatment": "descent-gauge",
+      "visual_objective": "Probe under its parachute sinks through darkening cloud decks while depth and clock count up.",
+      "claim_ids": [
+        "j04",
+        "j05"
+      ],
+      "start_s": 11.88,
+      "end_s": 16.04
+    },
+    {
+      "scene_id": "s5",
+      "narration": "When its signal died, the pressure was 23 times Earth's.",
+      "treatment": "pressure-dial",
+      "visual_objective": "A pressure dial swings from 1 to 22.7 atmospheres, then SIGNAL LOST.",
+      "claim_ids": [
+        "j05"
+      ],
+      "start_s": 16.04,
+      "end_s": 20.32
+    },
+    {
+      "scene_id": "s6",
+      "narration": "Deeper down, the heat and pressure crush, melt and vaporize spacecraft.",
+      "treatment": "jupiter-cutaway",
+      "visual_objective": "Cutaway Jupiter: gas outside, liquid hydrogen beneath, labelled as a model.",
+      "claim_ids": [
+        "j06",
+        "j07"
+      ],
+      "start_s": 20.32,
+      "end_s": 24.78
+    },
+    {
+      "scene_id": "s7",
+      "narration": "So you would never touch down.",
+      "treatment": "jupiter-pullback",
+      "visual_objective": "Pull back to the whole planet, back to the opening frame for the loop.",
+      "claim_ids": [
+        "j01"
+      ],
+      "start_s": 24.78,
+      "end_s": 27.3
+    }
+  ]
+}
