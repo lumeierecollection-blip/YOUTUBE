@@ -22,7 +22,7 @@ export const VARIANTS = [
     S("hook", "Tom Holland never shows up in Avengers: Doomsday, yet Spider-Man does.", ["W1"]),
     S("frozen", "He's frozen in green magic in Doom's castle, masked and uncredited.", ["W1", "W2"]),
     S("wall", "Scarlet Witch, Captain Marvel, Monica Rambeau, Doctor Strange and Wong are collected too.", ["W3"]),
-    S("alive", "Even Deadpool and Wolverine are stuck in there, according to Looper.", ["W4"]),
+    S("alive", "Looper says Deadpool and Wolverine are stuck there too.", ["W4"]),
     S("why", "How Doom got to Spider-Man still isn't clear.", ["W5"]),
     S("wiped", "But Looper calls these heroes mind-wiped.", ["W4"]),
     S("close", "So this Spider-Man may not even know who he is.", ["W4"]),
