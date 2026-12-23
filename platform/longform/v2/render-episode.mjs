@@ -18,12 +18,12 @@ import { narrate } from "../../production/index.mjs";
 import { ROOT } from "../../preview/lib.mjs";
 import { autoCredit } from "./credits.mjs";
 
-const slug = process.argv[2], ch = ["hidden-past", "ai-tested", "rival-lines", "red-space-facts", "fx-stick", "fx-toon", "fx-doc"].find((c) => slug.startsWith(c)) || slug; // slug = episode file name; ch = the channel it belongs to
+const slug = process.argv[2], ch = ["hidden-past", "ai-tested", "rival-lines", "red-space-facts", "dopamine-loop", "fx-stick", "fx-toon", "fx-doc"].find((c) => slug.startsWith(c)) || slug; // slug = episode file name; ch = the channel it belongs to
 const argv = process.argv.slice(3);
 const opt = (n) => { const i = argv.indexOf(`--${n}`); return i > -1 ? argv[i + 1] : null; };
 const ONLY = opt("beats")?.split(","), MAX = Number(opt("max-beats") || 0), SHARD = opt("shard"), NOJOIN = argv.includes("--no-join") || Boolean(SHARD); // --shard i/n renders only beats whose index % n == i and never joins (a later job joins)
 const FPS = 30, XF = 0.4, PAD = XF; // PAD = XF: beats are cut from one continuous take (make-voice.mjs) at the pauses, so playing them back to back, overlapped by the crossfade, reproduces the take with no added gaps
-const VOICE = { "red-space-facts": "en-US-GuyNeural", "hidden-past": "en-GB-RyanNeural", "ai-tested": "en-US-AndrewNeural", "rival-lines": "en-GB-RyanNeural", "fx-stick": "en-US-AndrewNeural", "fx-toon": "en-US-BrianNeural", "fx-doc": "en-US-GuyNeural" };   // fx-*: faceless experiment pilots (edge-tts fallback voices) // Rival Lines: British, deep male voice (owner, 10 Nov 2026)
+const VOICE = { "dopamine-loop": "en-US-EmmaNeural", "red-space-facts": "en-US-GuyNeural", "hidden-past": "en-GB-RyanNeural", "ai-tested": "en-US-AndrewNeural", "rival-lines": "en-GB-RyanNeural", "fx-stick": "en-US-AndrewNeural", "fx-toon": "en-US-BrianNeural", "fx-doc": "en-US-GuyNeural" };   // fx-*: faceless experiment pilots (edge-tts fallback voices) // Rival Lines: British, deep male voice (owner, 10 Nov 2026)
 if (!VOICE[ch]) { console.error("channel must be one of", Object.keys(VOICE)); process.exit(1); }
 
 const REMOTION = join(ROOT, "src/skills/remotion-render");
@@ -60,9 +60,9 @@ function sceneProps(scene) {
 }
 
 // ---- 1. voice (Gemini TTS when a key is present, edge-tts as the recorded fallback; one clip per beat, cached)
-const GRAV = { "red-space-facts": null, "hidden-past": "serious", "ai-tested": "serious", "rival-lines": null, "fx-stick": null, "fx-toon": null, "fx-doc": "serious" };
+const GRAV = { "dopamine-loop": null, "red-space-facts": null, "hidden-past": "serious", "ai-tested": "serious", "rival-lines": null, "fx-stick": null, "fx-toon": null, "fx-doc": "serious" };
 // owner, 19 Nov 2026: the football narration "sounds more of a horror story" -> an upbeat analyst read for Rival Lines (pace from delivery, never sped up)
-const STYLE = { "red-space-facts": "Say in a curious, calm American documentary narrator's voice, clear and unhurried, with natural pauses and quiet wonder on the surprising facts:", "fx-stick": "Read this as a young, wry first-person storyteller on a YouTube animation channel, natural American English: conversational, quick but clear, amused at your own bad luck, warm, never theatrical:", "fx-toon": "Read this as an energetic second-person narrator on an animated YouTube story channel, natural American English: bright, playful, punchy short lines, a clear steady pace, real warmth at the end:", "rival-lines": "Read this like an upbeat, curious football analyst on a YouTube explainer, in a natural British English accent: bright, warm and engaged, a confident steady pace, a little smile in the voice, energy on numbers and club names. Never dark, never dramatic, never slow:" };
+const STYLE = { "dopamine-loop": "Read this as a warm, natural, conversational American narrator telling a story about someone the listener might recognise: lively and engaged, clear articulation, gentle pauses at the turns, never sleepy, never theatrical, never slowed for sad moments:", "red-space-facts": "Say in a curious, calm American documentary narrator's voice, clear and unhurried, with natural pauses and quiet wonder on the surprising facts:", "fx-stick": "Read this as a young, wry first-person storyteller on a YouTube animation channel, natural American English: conversational, quick but clear, amused at your own bad luck, warm, never theatrical:", "fx-toon": "Read this as an energetic second-person narrator on an animated YouTube story channel, natural American English: bright, playful, punchy short lines, a clear steady pace, real warmth at the end:", "rival-lines": "Read this like an upbeat, curious football analyst on a YouTube explainer, in a natural British English accent: bright, warm and engaged, a confident steady pace, a little smile in the voice, energy on numbers and club names. Never dark, never dramatic, never slow:" };
 // --stills: one PNG per beat for visual approval (owner, 20 Nov 2026: "come back with stills, don't render"): no voice, no video
 const STILLS = argv.includes("--stills");
 if (STILLS) for (const b of beats) b._len = b.vo.split(/\s+/).length / 2.5 + PAD;
@@ -78,14 +78,19 @@ for (const b of STILLS ? [] : beats) {
 }
 
 // ---- 2. visuals
-const { bundle } = await import(pathFor("@remotion/bundler")), { openBrowser, renderMedia, selectComposition } = await import(pathFor("@remotion/renderer"));
+// Dopamine Loop long form draws its picture with the film renderer (platform/longform/v2/dopamine-loop/render-film.mjs: Canvas 2D in Node via
+// @napi-rs/canvas, the same drawing code as the Remotion composition). Measured on 23 Dec 2026: headless Chrome drew this kind of procedural frame
+// far too slowly for 9-11 minute episodes (one 29 s charcoal Short ran past 50 minutes), Node/Skia draws one in a fraction of a second.
+if (ch === "dopamine-loop") { const { renderFilmBeats } = await import("./dopamine-loop/film-beats.mjs"); await renderFilmBeats({ ep, slug, beats, OUT, BDIR, STILLS, FPS, log, dur }); if (STILLS || NOJOIN) { writeFileSync(join(OUT, "render-log.json"), JSON.stringify(log, null, 2)); process.exit(0); } }
+const FILM = ch === "dopamine-loop";
+const { bundle } = FILM ? {} : await import(pathFor("@remotion/bundler")), { openBrowser, renderMedia, selectComposition } = FILM ? {} : await import(pathFor("@remotion/renderer"));
 function pathFor(m) { return pathToFileURL(createRequire(join(REMOTION, "package.json")).resolve(m)).href; }
 const { findChrome } = await import(pathToFileURL(join(REMOTION, "find-chrome.js")).href);
-const chrome = findChrome();
+const chrome = FILM ? null : findChrome();
 if (!existsSync(join(REMOTION, "vo.mp3"))) run("ffmpeg", ["-y", "-v", "error", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", "1", join(REMOTION, "vo.mp3")]);
-const serveUrl = await bundle({ entryPoint: join(REMOTION, "Root.jsx"), publicDir: join(REMOTION, "public"), onProgress: () => {} });
-const browser = await openBrowser("chrome", { ...(chrome ? { browserExecutable: chrome } : {}), chromiumOptions: { gl: "swangle" } });
-if (STILLS) {
+const serveUrl = FILM ? null : await bundle({ entryPoint: join(REMOTION, "Root.jsx"), publicDir: join(REMOTION, "public"), onProgress: () => {} });
+const browser = FILM ? null : await openBrowser("chrome", { ...(chrome ? { browserExecutable: chrome } : {}), chromiumOptions: { gl: "swangle" } });
+if (STILLS && !FILM) {
   const { renderStill } = await import(pathFor("@remotion/renderer")), SD = join(OUT, "stills"); mkdirSync(SD, { recursive: true });
   for (const b of beats) { const props = sceneProps(b.scene), frames = Math.ceil(b._len * FPS);
     const composition = await selectComposition({ serveUrl, id: "LF2Scene", inputProps: props, puppeteerInstance: browser, timeoutInMilliseconds: 180000 }); composition.durationInFrames = frames;
@@ -93,7 +98,7 @@ if (STILLS) {
     console.log("still", b.id, b.scene.type); }
   await browser.close({ silent: true }); process.exit(0);
 }
-for (const b of beats) {
+for (const b of FILM ? [] : beats) {
   const final = join(BDIR, `${b.id}.mp4`);
   if (existsSync(final) && Math.abs(dur(final) - b._len) < 0.3) { console.log("beat cached", b.id); continue; }
   const t0 = Date.now(), props = sceneProps(b.scene), frames = Math.ceil(b._len * FPS);
@@ -106,7 +111,7 @@ for (const b of beats) {
   log.beats.push({ id: b.id, type: b.scene.type, seconds: +b._len.toFixed(2), frames, render_s: +sec.toFixed(1) });
   console.log("beat", b.id, b.scene.type, `${frames} frames in ${sec.toFixed(0)} s`);
 }
-await browser.close({ silent: true });
+if (browser) await browser.close({ silent: true });
 if (NOJOIN) { writeFileSync(join(OUT, "render-log.json"), JSON.stringify(log, null, 2)); process.exit(0); }
 
 // ---- 3. join: video chain with crossfades; voice chain with the matching overlap
@@ -151,8 +156,17 @@ for (const rule of CUE.rules[ch] || []) {
     if (rule.first) break;
   }
 }
+// Dopamine Loop: emotion-led sound per beat (beat.sound: { amb, sfx:[{id, at (0..1 of the beat), db, len}] }), CC0 motion-pack files in
+// platform/channels/dopamine-loop/charcoal/audio (licence + manifest there). Ambience loops under the whole beat; a low drone joins dark beats.
+const DLA = join(ROOT, "platform/channels/dopamine-loop/charcoal/audio"), lufsCache = {};
+const lufsOf = (f) => lufsCache[f] ??= Number([...run("ffmpeg", ["-hide_banner", "-nostats", "-i", f, "-af", "ebur128", "-f", "null", "-"]).stderr.matchAll(/I:\s+(-?[\d.]+) LUFS/g)].at(-1)?.[1] ?? -20);
+if (ch === "dopamine-loop") beats.forEach((b, i) => {
+  const snd = b.sound || {}, L = b._len;
+  if (snd.amb) { const f = join(DLA, "sfx", `${snd.amb}.mp3`); if (existsSync(f)) events.push({ file: f, at: starts[i], len: L, loop: true, rel: snd.amb_db ?? -27, fade: 1.2, why: `ambience ${snd.amb}`, beat: b.id }); }
+  for (const x of snd.sfx || []) { const f = join(DLA, "sfx", `${x.id}.mp3`); if (existsSync(f)) events.push({ file: f, at: starts[i] + (x.at || 0) * L, len: x.len || 3, loop: Boolean(x.len), rel: x.db ?? -20, fade: 0.4, why: x.id, beat: b.id }); }
+});
 // one soft whoosh where a new part of the story starts (not at every cut)
-beats.forEach((b, i) => { if (i && b.part !== beats[i - 1].part) events.push({ asset: "SFX_WHOOSH", at: Math.max(0, starts[i] - 0.1), rel: -18, why: `new part: ${b.part}`, beat: b.id }); });
+if (ch !== "dopamine-loop") beats.forEach((b, i) => { if (i && b.part !== beats[i - 1].part) events.push({ asset: "SFX_WHOOSH", at: Math.max(0, starts[i] - 0.1), rel: -18, why: `new part: ${b.part}`, beat: b.id }); });
 // the SFX library says "max 4 per 5 minutes": keep a part-change whoosh only if the previous kept whoosh is at least 45 s earlier (the chapter-change whooshes carry no story; the action and accent cues always stay)
 { let lastW = -1e9; events.sort((a, b) => a.at - b.at); const kept = []; for (const e of events) { if (e.asset === "SFX_WHOOSH") { if (e.at - lastW < 45) continue; lastW = e.at; } kept.push(e); } events.length = 0; events.push(...kept); }
 const sfxFile = (a) => [".mp3", ".wav", ".ogg"].map((x) => join(SFXDIR, a + x)).find(existsSync);
@@ -160,18 +174,19 @@ const MUSICDIR = join(ROOT, "platform/longform/v2/audio/music");
 const pre = join(OUT, "premaster.wav");
 const sfxIn = [], sfxF = [];
 events.forEach((e, j) => {
-  const f = sfxFile(e.asset), len = e.asset === "SFX_KEYBOARD" ? 4 : 3, ms = Math.round(e.at * 1000);
-  e.gain_db = +Math.min(6, vLUFS + e.rel - (LIBA[e.asset]?.measured?.integrated_lufs ?? -16)).toFixed(1);
-  sfxIn.push("-i", f);
-  sfxF.push(`[${j + 1}:a]atrim=0:${len},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo,volume=${e.gain_db}dB,afade=t=in:d=0.03,afade=t=out:st=${len - 0.7}:d=0.7,adelay=${ms}|${ms}[s${j}]`);
+  const f = e.file || sfxFile(e.asset), len = e.len || (e.asset === "SFX_KEYBOARD" ? 4 : 3), ms = Math.round(e.at * 1000), fi = e.fade ?? 0.03, fo = Math.min(len / 2, e.fade ? e.fade * 1.5 : 0.7);
+  e.gain_db = +Math.min(6, vLUFS + e.rel - (e.file ? lufsOf(e.file) : (LIBA[e.asset]?.measured?.integrated_lufs ?? -16))).toFixed(1);
+  if (e.loop) sfxIn.push("-stream_loop", "-1"); sfxIn.push("-i", f);
+  sfxF.push(`[${j + 1}:a]atrim=0:${len.toFixed(2)},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo,volume=${e.gain_db}dB,afade=t=in:d=${fi},afade=t=out:st=${Math.max(0, len - fo).toFixed(2)}:d=${fo.toFixed(2)},adelay=${ms}|${ms}[s${j}]`);
 });
 log.sfx = events;
 // ---- music bed (owner, 14 Nov 2026: documentary-style background music under every video). One licensed track, looped with 4 s crossfades to the video length,
 // set to bed_rel_db under the narration loudness, ducked further by sidechain compression while the voice speaks, dipped before a verdict, faded in and out.
 const SND = ep.sound || null, bedIn = [], bedChain = []; let bedLabel = null;
 if (SND?.bed) {
-  const mf = join(MUSICDIR, `${SND.bed}.mp3`), md = dur(mf), XFB = 4, copies = Math.max(1, Math.ceil((total - XFB) / (md - XFB)));
-  const mLUFS = LIBA[SND.bed]?.measured?.integrated_lufs ?? -12, gain = +(vLUFS + (SND.bed_rel_db ?? -22) - mLUFS).toFixed(1), bi = events.length + 1;
+  const DLBED = { pad: "bed_ambient_pad_loop8", drone: "bed_cinematic_drone_cine30" };
+  const mf = ch === "dopamine-loop" ? join(DLA, "music", `${DLBED[SND.bed] || SND.bed}.mp3`) : join(MUSICDIR, `${SND.bed}.mp3`), md = dur(mf), XFB = Math.min(4, md / 3), copies = Math.max(1, Math.ceil((total - XFB) / (md - XFB)));
+  const mLUFS = ch === "dopamine-loop" ? lufsOf(mf) : (LIBA[SND.bed]?.measured?.integrated_lufs ?? -12), gain = +(vLUFS + (SND.bed_rel_db ?? -22) - mLUFS).toFixed(1), bi = events.length + 1;
   for (let c = 0; c < copies; c++) bedIn.push("-i", mf);
   const idx = Array.from({ length: copies }, (_, c) => bi + c);
   let chain = `[${idx[0]}:a]aformat=sample_rates=48000:channel_layouts=stereo[b0]`;
@@ -182,7 +197,7 @@ if (SND?.bed) {
   bedChain.push(`${last}atrim=0:${total.toFixed(2)},asetpts=PTS-STARTPTS,volume=${gain}dB,volume='${dipExpr}':eval=frame,afade=t=in:d=3,afade=t=out:st=${Math.max(0, total - 6).toFixed(2)}:d=6[bed0]`);
   bedChain.push(`[bed0][vcopy]sidechaincompress=threshold=0.02:ratio=6:attack=20:release=450:makeup=1[bed1]`);
   bedLabel = "[bed1]";
-  log.music = { slot: SND.bed, track_s: +md.toFixed(1), loops: copies, level_db_rel_voice: SND.bed_rel_db ?? -22, applied_gain_db: gain, dips: dips.map(([a]) => +a.toFixed(1)), attribution: LIBA[SND.bed]?.attribution, source: LIBA[SND.bed]?.source_page };
+  log.music = { slot: SND.bed, track_s: +md.toFixed(1), loops: copies, level_db_rel_voice: SND.bed_rel_db ?? -22, applied_gain_db: gain, dips: dips.map(([a]) => +a.toFixed(1)), attribution: ch === "dopamine-loop" ? "CC0, synthesised by ANVEAI/motion-pack (see platform/channels/dopamine-loop/charcoal/audio/manifest.json)" : LIBA[SND.bed]?.attribution, source: LIBA[SND.bed]?.source_page };
   writeFileSync(join(OUT, "credits.txt"), `Music: ${LIBA[SND.bed]?.attribution || SND.bed}
 Source: ${LIBA[SND.bed]?.source_page || ""}
 `);

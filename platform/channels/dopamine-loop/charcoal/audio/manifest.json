@@ -1,0 +1,174 @@
+{
+ "source": "https://github.com/ANVEAI/motion-pack (sfx/previews and music/previews/beds, commit 33f36b3f1a3c69a12352cf2a55e29b446cfeb991)",
+ "licence": "CC0 1.0 (motion-pack LICENSE-MEDIA, copied beside this file): synthesised by motion-pack's own code, no third-party recordings",
+ "sfx": [
+  {
+   "id": "snd.amb.birds_morning",
+   "file": "sfx/snd.amb.birds_morning.mp3",
+   "seconds": 8.04,
+   "loop": true
+  },
+  {
+   "id": "snd.amb.crickets",
+   "file": "sfx/snd.amb.crickets.mp3",
+   "seconds": 8.04,
+   "loop": true
+  },
+  {
+   "id": "snd.amb.crowd_murmur",
+   "file": "sfx/snd.amb.crowd_murmur.mp3",
+   "seconds": 8.04,
+   "loop": true
+  },
+  {
+   "id": "snd.amb.night",
+   "file": "sfx/snd.amb.night.mp3",
+   "seconds": 8.04,
+   "loop": true
+  },
+  {
+   "id": "snd.amb.rain_light",
+   "file": "sfx/snd.amb.rain_light.mp3",
+   "seconds": 8.04,
+   "loop": true
+  },
+  {
+   "id": "snd.amb.room_tone",
+   "file": "sfx/snd.amb.room_tone.mp3",
+   "seconds": 8.04,
+   "loop": true
+  },
+  {
+   "id": "snd.amb.tension_drone",
+   "file": "sfx/snd.amb.tension_drone.mp3",
+   "seconds": 8.04,
+   "loop": true
+  },
+  {
+   "id": "snd.amb.wind",
+   "file": "sfx/snd.amb.wind.mp3",
+   "seconds": 8.04,
+   "loop": true
+  },
+  {
+   "id": "snd.cloth.swish",
+   "file": "sfx/snd.cloth.swish.mp3",
+   "seconds": 0.34,
+   "loop": false
+  },
+  {
+   "id": "snd.foley.chair_creak",
+   "file": "sfx/snd.foley.chair_creak.mp3",
+   "seconds": 0.82,
+   "loop": false
+  },
+  {
+   "id": "snd.foley.cup_set_down",
+   "file": "sfx/snd.foley.cup_set_down.mp3",
+   "seconds": 0.24,
+   "loop": false
+  },
+  {
+   "id": "snd.foley.door_close",
+   "file": "sfx/snd.foley.door_close.mp3",
+   "seconds": 0.58,
+   "loop": false
+  },
+  {
+   "id": "snd.foley.door_open",
+   "file": "sfx/snd.foley.door_open.mp3",
+   "seconds": 0.96,
+   "loop": false
+  },
+  {
+   "id": "snd.foley.footstep_wood",
+   "file": "sfx/snd.foley.footstep_wood.mp3",
+   "seconds": 0.17,
+   "loop": false
+  },
+  {
+   "id": "snd.hit.low_thump",
+   "file": "sfx/snd.hit.low_thump.mp3",
+   "seconds": 0.24,
+   "loop": false
+  },
+  {
+   "id": "snd.hit.punch",
+   "file": "sfx/snd.hit.punch.mp3",
+   "seconds": 0.24,
+   "loop": false
+  },
+  {
+   "id": "snd.hit.soft",
+   "file": "sfx/snd.hit.soft.mp3",
+   "seconds": 0.34,
+   "loop": false
+  },
+  {
+   "id": "snd.metal.scrape",
+   "file": "sfx/snd.metal.scrape.mp3",
+   "seconds": 0.41,
+   "loop": false
+  },
+  {
+   "id": "snd.paper.flip",
+   "file": "sfx/snd.paper.flip.mp3",
+   "seconds": 0.34,
+   "loop": false
+  },
+  {
+   "id": "snd.paper.rustle",
+   "file": "sfx/snd.paper.rustle.mp3",
+   "seconds": 0.72,
+   "loop": false
+  },
+  {
+   "id": "snd.trailer.clock_tick_loop",
+   "file": "sfx/snd.trailer.clock_tick_loop.mp3",
+   "seconds": 4.03,
+   "loop": true
+  },
+  {
+   "id": "snd.trailer.drone_dark_loop",
+   "file": "sfx/snd.trailer.drone_dark_loop.mp3",
+   "seconds": 8.04,
+   "loop": true
+  },
+  {
+   "id": "snd.trailer.heartbeat_loop",
+   "file": "sfx/snd.trailer.heartbeat_loop.mp3",
+   "seconds": 4.03,
+   "loop": true
+  },
+  {
+   "id": "snd.trailer.ring_tinnitus",
+   "file": "sfx/snd.trailer.ring_tinnitus.mp3",
+   "seconds": 3.05,
+   "loop": false
+  },
+  {
+   "id": "snd.tx.ink_bloom",
+   "file": "sfx/snd.tx.ink_bloom.mp3",
+   "seconds": 1.03,
+   "loop": false
+  },
+  {
+   "id": "snd.ui.notify",
+   "file": "sfx/snd.ui.notify.mp3",
+   "seconds": 0.86,
+   "loop": false
+  }
+ ],
+ "music": [
+  {
+   "id": "bed_ambient_pad_loop8",
+   "file": "music/bed_ambient_pad_loop8.mp3",
+   "seconds": 32.04
+  },
+  {
+   "id": "bed_cinematic_drone_cine30",
+   "file": "music/bed_cinematic_drone_cine30.mp3",
+   "seconds": 35.04
+  }
+ ]
+}

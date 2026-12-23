@@ -28,3 +28,175 @@ jobs:
         if: always()
         env: { GITHUB_TOKEN: "${{ github.token }}" }
         run: bash "$OUT" "sources/${{ github.run_id }}" /tmp/src/.
+
+  # ---------------- rendering. Branch names: dlrender/<short>-<mode>[-n], short = replay|pushaway|tone|lonely|missing, mode = gate|stills|full
+  #   gate : voice + film + sound for the first GATE_BEATS beats only (the quality gate on a representative scene)
+  #   stills: three stills per beat, no voice
+  #   full : whole episode: voice, film beats in 12 shards, join, mix, review package
+  plan:
+    if: startsWith(github.ref_name, 'dlrender/')
+    runs-on: ubuntu-latest
+    outputs: { ep: "${{ steps.p.outputs.ep }}", mode: "${{ steps.p.outputs.mode }}" }
+    steps:
+      - id: p
+        run: |
+          n="${GITHUB_REF_NAME#dlrender/}"; short="${n%%-*}"; rest="${n#*-}"; mode="${rest%%-*}"
+          echo "ep=dopamine-loop-$short" >> "$GITHUB_OUTPUT"; echo "mode=$mode" >> "$GITHUB_OUTPUT"; echo "ep=dopamine-loop-$short mode=$mode"
+
+  verify:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env: { EP: "${{ needs.plan.outputs.ep }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Claims match the fetched abstracts, banned openings absent
+        run: node platform/longform/v2/dopamine-loop/verify-claims.mjs "$EP" /tmp/docs
+      - name: Script, storyboard, hooks, packaging and retention documents
+        if: always()
+        run: node platform/longform/v2/dopamine-loop/write-docs.mjs "$EP" /tmp/docs
+      - name: Copy to dopamine-loop-longform-out
+        if: always()
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: bash "$OUT" "docs/$EP/${{ github.run_id }}" /tmp/docs/.
+
+  stills:
+    needs: [plan, verify]
+    if: needs.plan.outputs.mode == 'stills'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: { EP: "${{ needs.plan.outputs.ep }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24", cache: npm }
+      - name: Install tools
+        run: |
+          npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+          npm install --no-save --no-audit --no-fund @napi-rs/canvas@1.2.1 || npm install --no-save --no-audit --no-fund @napi-rs/canvas
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg imagemagick
+      - name: Stills
+        run: node platform/longform/v2/render-episode.mjs "$EP" --stills
+      - name: Contact sheet
+        run: |
+          d=output/longform-prod/$EP/stills; mkdir -p /tmp/st; for f in $d/*.jpg; do convert "$f" -resize 960x540 -quality 82 "/tmp/st/$(basename "$f")"; done
+          montage /tmp/st/*-b.jpg -tile 4x -geometry 480x270+4+4 -background '#111' /tmp/st/contact-sheet.jpg || true
+      - name: Copy to dopamine-loop-longform-out
+        if: always()
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: bash "$OUT" "stills/$EP/${{ github.run_id }}" /tmp/st/.
+
+  voice:
+    needs: [plan, verify]
+    if: needs.plan.outputs.mode == 'gate' || needs.plan.outputs.mode == 'full'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    concurrency: { group: gemini-tts-voice, cancel-in-progress: false }
+    env: { EP: "${{ needs.plan.outputs.ep }}", VOICE_MAX_BEATS: "${{ needs.plan.outputs.mode == 'gate' && '4' || '' }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install tools
+        run: |
+          npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip3 install --quiet edge-tts faster-whisper "av==15.1.0"
+      - name: Voice cache key (script text only)
+        id: vkey
+        run: echo "key=$(node -e "import('./platform/longform/v2/episodes/$EP.mjs').then(m=>{const c=require('crypto');console.log(c.createHash('sha1').update(m.EPISODE.beats.map(b=>b.id+'|'+b.vo).join('~')+process.env.VOICE_MAX_BEATS).digest('hex').slice(0,16))})")" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with: { path: "output/longform-prod/${{ env.EP }}/voice", key: "dl-voice-${{ env.EP }}-${{ steps.vkey.outputs.key }}" }
+      - name: Read the script in continuous takes (Gemini Sulafat, the channel's voice; edge-tts Emma fallback)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+        run: node platform/longform/v2/make-voice.mjs "$EP"
+      - uses: actions/upload-artifact@v4
+        with: { name: "voice-${{ env.EP }}", retention-days: 5, path: "output/longform-prod/${{ env.EP }}/voice/*" }
+
+  shards:
+    needs: [plan, voice]
+    if: needs.plan.outputs.mode == 'full'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix: { shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] }
+    env: { EP: "${{ needs.plan.outputs.ep }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24", cache: npm }
+      - uses: actions/download-artifact@v4
+        with: { name: "voice-${{ env.EP }}", path: "output/longform-prod/${{ env.EP }}/voice" }
+      - name: Install tools
+        run: |
+          npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+          npm install --no-save --no-audit --no-fund @napi-rs/canvas@1.2.1 || npm install --no-save --no-audit --no-fund @napi-rs/canvas
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Draw this shard's beats (film renderer, 4 processes)
+        env: { FILM_CONC: "4" }
+        run: node platform/longform/v2/render-episode.mjs "$EP" --shard "${{ matrix.shard }}/12"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "beats-${{ env.EP }}-${{ matrix.shard }}", retention-days: 5, if-no-files-found: ignore, path: "output/longform-prod/${{ env.EP }}/beats/*.mp4" }
+
+  finish:
+    needs: [plan, voice, shards]
+    if: always() && needs.voice.result == 'success' && (needs.shards.result == 'success' || needs.shards.result == 'skipped' || needs.shards.result == 'failure')
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env: { EP: "${{ needs.plan.outputs.ep }}", MODE: "${{ needs.plan.outputs.mode }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24", cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install tools
+        run: |
+          npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+          npm install --no-save --no-audit --no-fund @napi-rs/canvas@1.2.1 || npm install --no-save --no-audit --no-fund @napi-rs/canvas
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg imagemagick
+      - uses: actions/download-artifact@v4
+        with: { name: "voice-${{ env.EP }}", path: "output/longform-prod/${{ env.EP }}/voice" }
+      - uses: actions/download-artifact@v4
+        if: env.MODE == 'full'
+        continue-on-error: true
+        with: { pattern: "beats-${{ env.EP }}-*", merge-multiple: true, path: "output/longform-prod/${{ env.EP }}/beats" }
+      - name: Draw any missing beats, join, mix
+        env: { FILM_CONC: "4" }
+        run: |
+          if [ "$MODE" = gate ]; then node platform/longform/v2/render-episode.mjs "$EP" --max-beats 4; else node platform/longform/v2/render-episode.mjs "$EP"; fi
+      - name: Docs with measured timings
+        if: always()
+        run: node platform/longform/v2/dopamine-loop/write-docs.mjs "$EP" /tmp/rev/docs output/longform-prod/$EP/voice
+      - name: Review package (contact sheets, loudness, black and silence checks, MP4 split for git, SHA-256)
+        if: always()
+        run: |
+          d=output/longform-prod/$EP; o=/tmp/rev; mkdir -p $o/frames
+          [ -f $d/episode.mp4 ] || exit 0
+          ffmpeg -loglevel error -y -i $d/episode.mp4 -vf "fps=1/6,scale=480:-1" $o/frames/f%04d.jpg
+          montage $o/frames/f*.jpg -tile 6x -geometry +4+4 -background '#111' $o/contact-every-6s.jpg || true
+          rm -rf $o/frames
+          ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,r_frame_rate -of json $d/episode.mp4 > $o/probe.json
+          ffmpeg -hide_banner -nostats -i $d/episode.mp4 -af ebur128=peak=true -f null - 2> $o/loudness.txt || true
+          ffmpeg -hide_banner -nostats -i $d/episode.mp4 -vf blackdetect=d=0.5:pix_th=0.06 -an -f null - 2> $o/black.txt || true
+          ffmpeg -hide_banner -nostats -i $d/episode.mp4 -vf freezedetect=n=0.001:d=4 -an -f null - 2> $o/freeze.txt || true
+          ffmpeg -hide_banner -nostats -i $d/episode.mp4 -af silencedetect=n=-45dB:d=2.5 -f null - 2> $o/silence.txt || true
+          sha256sum $d/episode.mp4 > $o/episode.sha256
+          (cd $o && split -b 90m -d $GITHUB_WORKSPACE/$d/episode.mp4 episode.mp4.part)
+          cp $d/render-log.json $o/ 2>/dev/null || true; cp $d/voice/voice-log.json $o/ 2>/dev/null || true
+      - name: Copy the review package to dopamine-loop-longform-out
+        if: always()
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: bash "$OUT" "render/$EP/${{ github.run_id }}-$MODE" /tmp/rev/.
