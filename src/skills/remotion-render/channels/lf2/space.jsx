@@ -175,7 +175,7 @@ export function ScaleBodies({ t, bodies, title, credit, unitPx }) {
 }
 
 /** 7. Discovery and exploration timeline with an image chip per event; status per event (observation / plan). */
-export function SpaceTimeline({ t, title, events, active }) {
+export function SpaceTimeline({ t, title, events, active, credit }) {
   const f = useCurrentFrame(), n = events.length, X = (i) => 140 + (i / (n - 1)) * 1640, head = lerp(f, 6, 60, X(0), X(active ?? n - 1), eio);
   return (
     <Space>
@@ -189,7 +189,7 @@ export function SpaceTimeline({ t, title, events, active }) {
           {e.plan && <div style={{ fontFamily: F.mono, fontSize: 16, color: "#FF7A90", marginTop: 4 }}>PROPOSED · NOT FUNDED</div>}
         </div>); })}
       {events.map((e, i) => <div key={`d${i}`} style={{ position: "absolute", left: X(i) - 11, top: 630, width: 22, height: 22, borderRadius: "50%", background: head >= X(i) - 2 ? (e.plan ? "#FF7A90" : t.accent) : "#223", border: "3px solid #fff" }} />)}
-      <Kind kind="data" credit="Dates: NASA; Wikipedia (Uranus, Voyager 2, Moons of Uranus, Uranus Orbiter and Probe)" />
+      <Kind kind="data" credit={credit || "Dates: NASA; Wikipedia (Uranus, Voyager 2, Moons of Uranus, Uranus Orbiter and Probe)"} />
     </Space>
   );
 }
@@ -226,4 +226,105 @@ export function SpaceThumb({ t, image, big, small, marker, arrow, kind }) {
   );
 }
 
-export const SPACE = { planet: Planet3D, tilt: Tilt, seasons: Seasons, image: ImagePlate, pair: ImagePair, scale: ScaleBodies, timeline: SpaceTimeline, facts: FactBars, thumb: SpaceThumb };
+
+// ---- Ice giants long form (Red Space Facts, 23 Dec 2026). Interiors are MODELS, never observations: every one carries the MODEL badge and says whose model.
+const sector = (cx, cy, r, a0, a1) => { const p = (a) => [cx + r * Math.cos(a), cy + r * Math.sin(a)]; const [x0, y0] = p(a0), [x1, y1] = p(a1); return `M ${cx} ${cy} L ${x0} ${y0} A ${r} ${r} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${x1} ${y1} Z`; };
+/** 9. Cutaway interior: the planet as a disc with a quarter cut open, layers growing outwards one by one, each labelled with a leader line.
+ * bodies: [{ name, cx, cy, r, light, dark, layers: [{ label, note, frac, color, dashed }] }] (layers outermost first; frac = outer radius / planet radius).
+ * rain: falling diamond specks inside the layer whose index is given (lab result + model, see the badge). */
+export function Interior({ t, title, sub, bodies, kind = "model", credit, rain, q }) {
+  const f = useCurrentFrame();
+  return (
+    <Space>
+      {title && <Title t={t} text={title} sub={sub} y={60} />}
+      <svg width="1920" height="1080" style={{ position: "absolute" }}>
+        {bodies.map((b, bi) => { const { cx, cy, r } = b, a0 = -Math.PI / 2, a1 = 0, open = ramp(f, 8 + bi * 10, 30 + bi * 10, expo), n = b.layers.length, right = b.labels !== "left";
+          return (<g key={bi}>
+            <defs><radialGradient id={`ig${bi}`} cx="35%" cy="35%" r="72%"><stop offset="0%" stopColor={b.light} /><stop offset="100%" stopColor={b.dark} /></radialGradient></defs>
+            <circle cx={cx} cy={cy} r={r} fill={`url(#ig${bi})`} />
+            <path d={sector(cx, cy, r * 1.002, a0, a1)} fill="#05070d" opacity={open} />
+            {b.layers.map((L, i) => { const a = ramp(f, 26 + bi * 10 + i * 16, 46 + bi * 10 + i * 16, expo); return (
+              <path key={i} d={sector(cx, cy, r * L.frac * a, a0, a1)} fill={L.color} stroke={L.dashed ? "#fff" : "rgba(0,0,0,0.35)"} strokeWidth={L.dashed ? 2.5 : 1.5} strokeDasharray={L.dashed ? "8 7" : "none"} />); })}
+            {rain != null && b.layers[rain] && Array.from({ length: 26 }, (_, k) => { const L = b.layers[rain], inner = b.layers[rain + 1]?.frac || 0.15, ang = a0 + ((k * 0.6180339) % 1) * (a1 - a0) * 0.9 + 0.05, sp = 0.004 + (k % 5) * 0.0012, rr = r * (L.frac - ((f * sp + k * 0.137) % 1) * (L.frac - inner)), x = cx + rr * Math.cos(ang), y = cy + rr * Math.sin(ang), op = ramp(f, 60, 80);
+              return <path key={`d${k}`} d={`M ${x} ${y - 7} L ${x + 5} ${y} L ${x} ${y + 7} L ${x - 5} ${y} Z`} fill="#eaf8ff" opacity={op * 0.9} />; })}
+            {b.layers.map((L, i) => { const a = ramp(f, 40 + bi * 10 + i * 16, 56 + bi * 10 + i * 16, expo), rm = r * ((L.frac + (b.layers[i + 1]?.frac || 0)) / 2), ang = a0 + (a1 - a0) * (0.25 + 0.5 * (i / Math.max(1, n - 1))), px = cx + rm * Math.cos(ang), py = cy + rm * Math.sin(ang);
+              const tx = right ? cx + r + 70 : cx - r - 70, ty = cy - r * 0.85 + i * (r * 1.7 / Math.max(1, n)) + 10;
+              return (<g key={`l${i}`} opacity={a}>
+                <circle cx={px} cy={py} r="6" fill="#fff" /><polyline points={`${px},${py} ${tx - (right ? 20 : -20)},${ty} ${tx},${ty}`} fill="none" stroke="rgba(255,255,255,0.75)" strokeWidth="2" />
+                <text x={tx + (right ? 12 : -12)} y={ty + 8} textAnchor={right ? "start" : "end"} fontFamily={F.grot} fontWeight="700" fontSize="30" fill="#fff">{L.label}</text>
+                {L.note && <text x={tx + (right ? 12 : -12)} y={ty + 40} textAnchor={right ? "start" : "end"} fontFamily={F.sans} fontSize="21" fill="rgba(230,240,255,0.72)">{L.note}</text>}
+              </g>); })}
+            <text x={cx} y={cy + r + 62} textAnchor="middle" fontFamily={F.grot} fontWeight="700" fontSize="40" fill="#fff">{b.name.toUpperCase()}</text>
+            {q && <text x={cx + r * 0.42} y={cy - r * 0.38} textAnchor="middle" fontFamily={F.grot} fontWeight="700" fontSize={r * 0.42} fill="#fff" opacity={0.85 * ramp(f, 70, 90)}>?</text>}
+          </g>); })}
+      </svg>
+      <Kind kind={kind} credit={credit} />
+      <Finish grain={0.03} vignette={0.4} />
+    </Space>
+  );
+}
+
+/** 10. Magnetic field geometry, measured: for each body the spin axis (dashed), the magnetic axis tilted by the measured angle and shifted off centre
+ * by the measured offset, and dipole loops around it. bodies: [{ name, tilt, offset, light, dark, note }] (offset in planet radii, NSSDCA fact sheets). */
+export function Fields({ t, title, bodies, credit }) {
+  const f = useCurrentFrame(), n = bodies.length, R = n > 2 ? 150 : 190;
+  return (
+    <Space stars={false}>
+      {title && <Title t={t} text={title} y={60} />}
+      <svg width="1920" height="1080" style={{ position: "absolute" }}>
+        {bodies.map((b, i) => { const cx = 1920 * (i + 0.5) / n, cy = 560, a = ramp(f, 14 + i * 18, 50 + i * 18, expo), tilt = b.tilt * a, rad = (tilt * Math.PI) / 180, ox = cx + Math.cos(rad) * b.offset * R * a, oy = cy + Math.sin(rad) * b.offset * R * a, ux = Math.sin(rad), uy = -Math.cos(rad), L = R * 1.7;
+          return (<g key={i}>
+            <defs><radialGradient id={`fg${i}`} cx="35%" cy="35%" r="72%"><stop offset="0%" stopColor={b.light} /><stop offset="100%" stopColor={b.dark} /></radialGradient></defs>
+            {[1.25, 1.7, 2.2].map((k, j) => <g key={j} transform={`rotate(${tilt} ${ox} ${oy})`} opacity={0.55 * a}><ellipse cx={ox + R * k * 0.55} cy={oy} rx={R * k * 0.55} ry={R * k * 0.78} fill="none" stroke={t.accent} strokeWidth="2" /><ellipse cx={ox - R * k * 0.55} cy={oy} rx={R * k * 0.55} ry={R * k * 0.78} fill="none" stroke={t.accent} strokeWidth="2" /></g>)}
+            <circle cx={cx} cy={cy} r={R} fill={`url(#fg${i})`} />
+            <line x1={cx} y1={cy - R * 1.6} x2={cx} y2={cy + R * 1.6} stroke="rgba(255,255,255,0.8)" strokeWidth="3" strokeDasharray="8 8" />
+            <line x1={ox - ux * L} y1={oy - uy * L} x2={ox + ux * L} y2={oy + uy * L} stroke={t.accent} strokeWidth="5" />
+            <circle cx={ox} cy={oy} r="9" fill={t.accent} stroke="#000" strokeWidth="2" />
+            <text x={cx} y={cy + R + 130} textAnchor="middle" fontFamily={F.grot} fontWeight="700" fontSize="44" fill="#fff">{b.name.toUpperCase()}</text>
+            <text x={cx} y={cy + R + 176} textAnchor="middle" fontFamily={F.mono} fontWeight="700" fontSize="28" fill={t.accent}>{`TILT ${(a > 0.97 ? b.tilt : tilt).toFixed(1)}°`}</text>
+            <text x={cx} y={cy + R + 214} textAnchor="middle" fontFamily={F.mono} fontSize="22" fill="rgba(230,240,255,0.75)">{b.note || `centre shifted ${b.offset} of a radius`}</text>
+          </g>); })}
+        <g opacity={ramp(f, 70, 86)}><line x1="120" x2="170" y1="1000" y2="1000" stroke="rgba(255,255,255,0.8)" strokeWidth="3" strokeDasharray="8 8" /><text x="182" y="1008" fontFamily={F.sans} fontSize="22" fill="#fff">spin axis</text>
+          <line x1="330" x2="380" y1="1000" y2="1000" stroke={t.accent} strokeWidth="5" /><text x="392" y="1008" fontFamily={F.sans} fontSize="22" fill="#fff">magnetic axis (dipole fit)</text></g>
+      </svg>
+      <Kind kind="data" credit={credit} />
+    </Space>
+  );
+}
+
+/** 11. Superionic water, drawn as a model: oxygen atoms locked in a lattice, hydrogen nuclei drifting through it like a liquid. */
+export function Lattice({ t, title, sub, labels = [], credit }) {
+  const f = useCurrentFrame(), cols = 9, rows = 5, gx = 150, gy = 130, x0 = 960 - ((cols - 1) * gx) / 2, y0 = 330;
+  const O = []; for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) O.push([x0 + c * gx + (r % 2 ? gx / 2 : 0), y0 + r * gy]);
+  return (
+    <Space stars={false}>
+      {title && <Title t={t} text={title} sub={sub} y={60} />}
+      <svg width="1920" height="1080" style={{ position: "absolute" }}>
+        {O.map(([x, y], i) => <circle key={i} cx={x + Math.sin(f * 0.21 + i) * 2} cy={y + Math.cos(f * 0.17 + i) * 2} r="30" fill="#e2564b" opacity={ramp(f, 4 + (i % 9) * 2, 18 + (i % 9) * 2)} />)}
+        {Array.from({ length: 70 }, (_, k) => { const sp = 1.6 + (k % 7) * 0.45, x = ((k * 137 + f * sp) % 1500) + 210, y = y0 - 50 + ((k * 53) % (rows * gy)) + Math.sin(f * 0.05 + k) * 22; return <circle key={`h${k}`} cx={x} cy={y} r="11" fill="#f4f7ff" opacity={0.92 * ramp(f, 30, 50)} />; })}
+        {labels.map((l, i) => <g key={i} opacity={ramp(f, 40 + i * 20, 56 + i * 20)}>
+          <circle cx={150 + i * 640} cy={1000} r={l.dot === "h" ? 11 : 22} fill={l.dot === "h" ? "#f4f7ff" : "#e2564b"} />
+          <text x={190 + i * 640} y={1009} fontFamily={F.sans} fontSize="27" fill="#fff">{l.text}</text></g>)}
+      </svg>
+      <Kind kind="model" credit={credit} />
+    </Space>
+  );
+}
+
+/** 12. Study card: the actual paper or announcement on screen (journal, date, team, its own title), then one plain line on what it found. */
+export function Paper({ t, journal, date, title, who, finding, status, credit }) {
+  const f = useCurrentFrame(), a = ramp(f, 4, 22, expo), b = ramp(f, 30, 48, expo);
+  return (
+    <Space>
+      <div style={{ position: "absolute", left: 260, top: 170, width: 1400, padding: "46px 60px", background: "rgba(8,12,22,0.86)", border: "1.5px solid rgba(255,255,255,0.22)", opacity: a, transform: `translateY(${(1 - a) * 30}px)` }}>
+        <div style={{ fontFamily: F.mono, fontWeight: 700, fontSize: 24, letterSpacing: "0.16em", color: t.accent, textTransform: "uppercase" }}>{journal} · {date}</div>
+        <div style={{ fontFamily: F.grot, fontWeight: 700, fontSize: 52, lineHeight: 1.15, color: "#fff", marginTop: 22 }}>{title}</div>
+        <div style={{ fontFamily: F.sans, fontSize: 26, color: "rgba(230,240,255,0.7)", marginTop: 20 }}>{who}</div>
+      </div>
+      {finding && <div style={{ position: "absolute", left: 260, top: 720, width: 1400, opacity: b, transform: `translateY(${(1 - b) * 20}px)`, fontFamily: F.sans, fontSize: 36, lineHeight: 1.35, color: "#fff" }}><span style={{ display: "inline-block", width: 10, height: 34, background: status === "disputed" ? "#FF7A90" : t.accent, marginRight: 18, verticalAlign: "-4px" }} />{finding}</div>}
+      <Kind kind={status === "disputed" ? "hypothesis" : "data"} credit={credit} />
+    </Space>
+  );
+}
+
+export const SPACE = { interior: Interior, fields: Fields, lattice: Lattice, paper: Paper, planet: Planet3D, tilt: Tilt, seasons: Seasons, image: ImagePlate, pair: ImagePair, scale: ScaleBodies, timeline: SpaceTimeline, facts: FactBars, thumb: SpaceThumb };

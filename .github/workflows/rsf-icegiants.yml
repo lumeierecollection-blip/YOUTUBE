@@ -32,7 +32,7 @@ jobs:
         run: |
           mkdir -p /tmp/disc
           while IFS= read -r q; do [ -z "$q" ] && continue; echo "### $q" >> /tmp/disc/commons.txt
-            node platform/longform/v2/commons-search.mjs "$q" 8 >> /tmp/disc/commons.txt 2>&1 || echo "search failed" >> /tmp/disc/commons.txt; sleep 4; done < data/longform/red-space-facts/ice-giants/commons-queries.txt
+            node platform/longform/v2/commons-search.mjs "$q" 8 >> /tmp/disc/commons.txt 2>&1 || echo "search failed" >> /tmp/disc/commons.txt; sleep 45; done < data/longform/red-space-facts/ice-giants/commons-queries.txt
       - name: Solar System Scope Neptune texture (CC BY 4.0)
         continue-on-error: true
         run: curl -fsSL -A "YouTubeAutomationPreview/1.0" -o /tmp/disc/sss-2k_neptune.jpg https://www.solarsystemscope.com/textures/download/2k_neptune.jpg && file /tmp/disc/sss-2k_neptune.jpg
