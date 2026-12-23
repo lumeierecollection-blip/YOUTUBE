@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-23T13:50:23.231Z",
+  "rebuilt_at": "2026-12-23T13:50:25.811Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -118,9 +118,9 @@
     {
       "key": "hidden-past",
       "agent": "agent-hidden-past",
-      "stage": "blocked",
+      "stage": "failed",
       "status": "failed",
-      "at": "2026-12-23T13:50:22.779Z",
+      "at": "2026-12-23T13:50:25.297Z",
       "branch": "preview/hidden-past-poland-moved-us",
       "commit": "56ace876",
       "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51344097769#artifacts)",
@@ -130,7 +130,7 @@
       "script": "",
       "plan": "[scene-plan.json](hidden-past/run-51344097769-1/scene-plan.json)",
       "qa": "[qa-report.json](hidden-past/run-51344097769-1/qa-report.json)",
-      "blocker": "narration runs 220.9 words a minute",
+      "blocker": "QA failed: narration runs 220.9 words a minute",
       "lastOk": "2026-12-23T13:47:43.762Z",
       "run": "run-51344097769-1"
     },
