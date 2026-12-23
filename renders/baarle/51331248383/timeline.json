@@ -1,0 +1,759 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "objective": "Close on the largest Belgian enclave: red Belgium with blue Dutch holes inside",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          4.928941873643408,
+          51.438917913565895
+        ],
+        "z": 13.2
+      },
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "baarleBE",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.5,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "baarleNL",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.7,
+          "keep": true,
+          "t": 0.4
+        },
+        {
+          "k": "label",
+          "at": [
+            4.928941873643408,
+            51.438917913565895
+          ],
+          "text": "Belgium",
+          "kind": "zone",
+          "t": 0.4,
+          "dy": -40,
+          "dx": 0,
+          "keep": false
+        },
+        {
+          "k": "label",
+          "at": [
+            4.940941873643408,
+            51.4469179135659
+          ],
+          "text": "Netherlands",
+          "kind": "country",
+          "t": 1,
+          "dy": 0,
+          "dx": 0,
+          "keep": false
+        }
+      ],
+      "from": 0,
+      "to": 170,
+      "start_s": 0,
+      "end_s": 5.666666666666667
+    },
+    {
+      "id": "s2",
+      "kind": "holes",
+      "objective": "Pull out to all 22 Belgian pieces with the Dutch holes inside",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          4.92933333,
+          51.446000000000005
+        ],
+        "z": 13.1
+      },
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "baarleBE",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.5,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "baarleNL",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.7,
+          "keep": true,
+          "t": 0.4
+        },
+        {
+          "k": "label",
+          "at": [
+            4.9533333299999995,
+            51.42
+          ],
+          "text": "Netherlands",
+          "kind": "country",
+          "t": 0.6,
+          "dy": 0,
+          "dx": 0,
+          "keep": false
+        },
+        {
+          "k": "label",
+          "at": [
+            4.928941873643408,
+            51.438917913565895
+          ],
+          "text": "22 Belgian pieces",
+          "kind": "zone",
+          "t": 0.9,
+          "dy": -40,
+          "dx": 0,
+          "keep": false
+        }
+      ],
+      "from": 170,
+      "to": 289,
+      "start_s": 5.666666666666667,
+      "end_s": 9.633333333333333
+    },
+    {
+      "id": "s3",
+      "kind": "why",
+      "objective": "Higher view of the town and the countryside around it",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          4.92933333,
+          51.446000000000005
+        ],
+        "z": 12.6
+      },
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "baarleBE",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.45,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "baarleNL",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.65,
+          "keep": true,
+          "t": 0.4
+        },
+        {
+          "k": "label",
+          "at": [
+            4.93333333,
+            51.45
+          ],
+          "text": "Medieval feud, 1198",
+          "kind": "zone",
+          "t": 0.5,
+          "dy": -40,
+          "dx": 0,
+          "keep": false
+        }
+      ],
+      "from": 289,
+      "to": 380,
+      "start_s": 9.633333333333333,
+      "end_s": 12.666666666666666
+    },
+    {
+      "id": "s4",
+      "kind": "treaty",
+      "objective": "The patchwork whole, with the treaty year",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          4.93333333,
+          51.45
+        ],
+        "z": 13.2
+      },
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "baarleBE",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.45,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "baarleNL",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.65,
+          "keep": true,
+          "t": 0.4
+        },
+        {
+          "k": "label",
+          "at": [
+            4.93333333,
+            51.45
+          ],
+          "text": "Border set, 1843",
+          "kind": "zone",
+          "t": 0.5,
+          "dy": -40,
+          "dx": 0,
+          "keep": false
+        }
+      ],
+      "from": 380,
+      "to": 527,
+      "start_s": 12.666666666666666,
+      "end_s": 17.566666666666666
+    },
+    {
+      "id": "s5",
+      "kind": "houses",
+      "objective": "Tight on the town centre where the border crosses buildings",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          4.93333333,
+          51.45
+        ],
+        "z": 13.2
+      },
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "baarleBE",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.35,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "baarleNL",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.55,
+          "keep": true,
+          "t": 0.4
+        }
+      ],
+      "from": 527,
+      "to": 614,
+      "start_s": 17.566666666666666,
+      "end_s": 20.466666666666665
+    },
+    {
+      "id": "s6",
+      "kind": "end",
+      "objective": "Tighter still on the centre, the front-door rule",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          4.93333333,
+          51.45
+        ],
+        "z": 13.2
+      },
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "baarleBE",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.35,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "baarleNL",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.55,
+          "keep": true,
+          "t": 0.4
+        },
+        {
+          "k": "label",
+          "at": [
+            4.93333333,
+            51.45
+          ],
+          "text": "One door, two flags",
+          "kind": "zone",
+          "t": 0.5,
+          "dy": -50,
+          "dx": 0,
+          "keep": false
+        }
+      ],
+      "from": 614,
+      "to": 752,
+      "start_s": 20.466666666666665,
+      "end_s": 25.066666666666666
+    }
+  ],
+  "captions": [
+    {
+      "text": "This red patch is Belgium",
+      "from": 0,
+      "to": 53,
+      "words": [
+        {
+          "text": "This",
+          "from": 0
+        },
+        {
+          "text": "red",
+          "from": 16
+        },
+        {
+          "text": "patch",
+          "from": 21
+        },
+        {
+          "text": "is",
+          "from": 28
+        },
+        {
+          "text": "Belgium",
+          "from": 40
+        }
+      ]
+    },
+    {
+      "text": "completely surrounded by the Netherlands",
+      "from": 63,
+      "to": 114,
+      "words": [
+        {
+          "text": "completely",
+          "from": 63
+        },
+        {
+          "text": "surrounded",
+          "from": 80
+        },
+        {
+          "text": "by",
+          "from": 94
+        },
+        {
+          "text": "the",
+          "from": 103
+        },
+        {
+          "text": "Netherlands",
+          "from": 106
+        }
+      ]
+    },
+    {
+      "text": "and it's one of twenty-two",
+      "from": 124,
+      "to": 154,
+      "words": [
+        {
+          "text": "and",
+          "from": 124
+        },
+        {
+          "text": "it's",
+          "from": 127
+        },
+        {
+          "text": "one",
+          "from": 134
+        },
+        {
+          "text": "of",
+          "from": 139
+        },
+        {
+          "text": "twenty-two",
+          "from": 142
+        }
+      ]
+    },
+    {
+      "text": "And the blue holes inside",
+      "from": 170,
+      "to": 213,
+      "words": [
+        {
+          "text": "And",
+          "from": 170
+        },
+        {
+          "text": "the",
+          "from": 178
+        },
+        {
+          "text": "blue",
+          "from": 182
+        },
+        {
+          "text": "holes",
+          "from": 189
+        },
+        {
+          "text": "inside",
+          "from": 199
+        }
+      ]
+    },
+    {
+      "text": "them are Dutch again seven",
+      "from": 213,
+      "to": 271,
+      "words": [
+        {
+          "text": "them",
+          "from": 213
+        },
+        {
+          "text": "are",
+          "from": 226
+        },
+        {
+          "text": "Dutch",
+          "from": 232
+        },
+        {
+          "text": "again",
+          "from": 241
+        },
+        {
+          "text": "seven",
+          "from": 257
+        }
+      ]
+    },
+    {
+      "text": "of them",
+      "from": 271,
+      "to": 283,
+      "words": [
+        {
+          "text": "of",
+          "from": 271
+        },
+        {
+          "text": "them",
+          "from": 276
+        }
+      ]
+    },
+    {
+      "text": "It goes back to a",
+      "from": 289,
+      "to": 310,
+      "words": [
+        {
+          "text": "It",
+          "from": 289
+        },
+        {
+          "text": "goes",
+          "from": 293
+        },
+        {
+          "text": "back",
+          "from": 298
+        },
+        {
+          "text": "to",
+          "from": 303
+        },
+        {
+          "text": "a",
+          "from": 308
+        }
+      ]
+    },
+    {
+      "text": "medieval feud in 1198",
+      "from": 310,
+      "to": 371,
+      "words": [
+        {
+          "text": "medieval",
+          "from": 310
+        },
+        {
+          "text": "feud",
+          "from": 319
+        },
+        {
+          "text": "in",
+          "from": 333
+        },
+        {
+          "text": "1198",
+          "from": 340
+        }
+      ]
+    },
+    {
+      "text": "When the border was finally",
+      "from": 380,
+      "to": 410,
+      "words": [
+        {
+          "text": "When",
+          "from": 380
+        },
+        {
+          "text": "the",
+          "from": 385
+        },
+        {
+          "text": "border",
+          "from": 388
+        },
+        {
+          "text": "was",
+          "from": 393
+        },
+        {
+          "text": "finally",
+          "from": 399
+        }
+      ]
+    },
+    {
+      "text": "set in 1843",
+      "from": 410,
+      "to": 446,
+      "words": [
+        {
+          "text": "set",
+          "from": 410
+        },
+        {
+          "text": "in",
+          "from": 421
+        },
+        {
+          "text": "1843",
+          "from": 425
+        }
+      ]
+    },
+    {
+      "text": "it had to go around",
+      "from": 458,
+      "to": 481,
+      "words": [
+        {
+          "text": "it",
+          "from": 458
+        },
+        {
+          "text": "had",
+          "from": 462
+        },
+        {
+          "text": "to",
+          "from": 466
+        },
+        {
+          "text": "go",
+          "from": 469
+        },
+        {
+          "text": "around",
+          "from": 472
+        }
+      ]
+    },
+    {
+      "text": "the whole cluster",
+      "from": 481,
+      "to": 511,
+      "words": [
+        {
+          "text": "the",
+          "from": 481
+        },
+        {
+          "text": "whole",
+          "from": 490
+        },
+        {
+          "text": "cluster",
+          "from": 496
+        }
+      ]
+    },
+    {
+      "text": "Today the line even runs",
+      "from": 527,
+      "to": 558,
+      "words": [
+        {
+          "text": "Today",
+          "from": 527
+        },
+        {
+          "text": "the",
+          "from": 537
+        },
+        {
+          "text": "line",
+          "from": 541
+        },
+        {
+          "text": "even",
+          "from": 546
+        },
+        {
+          "text": "runs",
+          "from": 552
+        }
+      ]
+    },
+    {
+      "text": "straight through front doors",
+      "from": 558,
+      "to": 596,
+      "words": [
+        {
+          "text": "straight",
+          "from": 558
+        },
+        {
+          "text": "through",
+          "from": 569
+        },
+        {
+          "text": "front",
+          "from": 577
+        },
+        {
+          "text": "doors",
+          "from": 584
+        }
+      ]
+    },
+    {
+      "text": "One door here has a",
+      "from": 614,
+      "to": 640,
+      "words": [
+        {
+          "text": "One",
+          "from": 614
+        },
+        {
+          "text": "door",
+          "from": 616
+        },
+        {
+          "text": "here",
+          "from": 623
+        },
+        {
+          "text": "has",
+          "from": 629
+        },
+        {
+          "text": "a",
+          "from": 637
+        }
+      ]
+    },
+    {
+      "text": "Belgian flag on one side",
+      "from": 640,
+      "to": 682,
+      "words": [
+        {
+          "text": "Belgian",
+          "from": 640
+        },
+        {
+          "text": "flag",
+          "from": 650
+        },
+        {
+          "text": "on",
+          "from": 660
+        },
+        {
+          "text": "one",
+          "from": 667
+        },
+        {
+          "text": "side",
+          "from": 673
+        }
+      ]
+    },
+    {
+      "text": "and a Dutch flag on",
+      "from": 682,
+      "to": 715,
+      "words": [
+        {
+          "text": "and",
+          "from": 682
+        },
+        {
+          "text": "a",
+          "from": 689
+        },
+        {
+          "text": "Dutch",
+          "from": 692
+        },
+        {
+          "text": "flag",
+          "from": 700
+        },
+        {
+          "text": "on",
+          "from": 709
+        }
+      ]
+    },
+    {
+      "text": "the other",
+      "from": 715,
+      "to": 728,
+      "words": [
+        {
+          "text": "the",
+          "from": 715
+        },
+        {
+          "text": "other",
+          "from": 717
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 752,
+  "duration_s": 25.066666666666666
+}
