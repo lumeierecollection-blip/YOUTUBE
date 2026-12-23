@@ -1,0 +1,51 @@
+{
+  "measured_wpm": 245.2,
+  "voice": "gemini:Sadaltager",
+  "sentences": [
+    {
+      "text": "This village in Austria only touches the rest of Austria at one single point, the top of this mountain.",
+      "scene": 0,
+      "claim_ids": [
+        "J1"
+      ]
+    },
+    {
+      "text": "Only about 300 people live here.",
+      "scene": 1,
+      "claim_ids": [
+        "J5"
+      ]
+    },
+    {
+      "text": "Before the euro, the village did most of its business in German marks.",
+      "scene": 2,
+      "claim_ids": [
+        "J6"
+      ]
+    },
+    {
+      "text": "It even has two zip codes, one German and one Austrian.",
+      "scene": 3,
+      "claim_ids": [
+        "J7"
+      ]
+    },
+    {
+      "text": "And to reach the rest of their own country, every road out of the village runs through Germany.",
+      "scene": 4,
+      "claim_ids": [
+        "J2"
+      ]
+    }
+  ],
+  "words": 67,
+  "estimated_seconds": 19.1,
+  "inside_window": false,
+  "kept": [
+    "mark",
+    "hook",
+    "people",
+    "zip",
+    "road"
+  ]
+}
