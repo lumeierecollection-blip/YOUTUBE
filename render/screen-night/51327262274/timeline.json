@@ -14,9 +14,9 @@
         "thought": 0.4
       },
       "from": 0,
-      "to": 153,
+      "to": 217,
       "start_s": 0,
-      "end_s": 5.1
+      "end_s": 7.233333333333333
     },
     {
       "id": "s2",
@@ -28,10 +28,10 @@
         "big": "90%",
         "tag": "USED ELECTRONICS IN THE HOUR BEFORE BED · SURVEY OF 1,508 US ADULTS"
       },
-      "from": 153,
-      "to": 358,
-      "start_s": 5.1,
-      "end_s": 11.933333333333334
+      "from": 217,
+      "to": 458,
+      "start_s": 7.233333333333333,
+      "end_s": 15.266666666666667
     },
     {
       "id": "s3",
@@ -50,10 +50,10 @@
         "cite": "Chang AM, Aeschbach D, Duffy JF, Czeisler CA · 112(4):1232-7",
         "size": 38
       },
-      "from": 358,
-      "to": 490,
-      "start_s": 11.933333333333334,
-      "end_s": 16.333333333333332
+      "from": 458,
+      "to": 605,
+      "start_s": 15.266666666666667,
+      "end_s": 20.166666666666668
     },
     {
       "id": "s4",
@@ -64,10 +64,10 @@
       "p": {
         "tag": "LONGER TO FALL ASLEEP · LESS MELATONIN"
       },
-      "from": 490,
-      "to": 616,
-      "start_s": 16.333333333333332,
-      "end_s": 20.533333333333335
+      "from": 605,
+      "to": 740,
+      "start_s": 20.166666666666668,
+      "end_s": 24.666666666666668
     },
     {
       "id": "s5",
@@ -78,417 +78,417 @@
       "p": {
         "tag": "LESS ALERT THE NEXT MORNING"
       },
-      "from": 616,
-      "to": 701,
-      "start_s": 20.533333333333335,
-      "end_s": 23.366666666666667
+      "from": 740,
+      "to": 871,
+      "start_s": 24.666666666666668,
+      "end_s": 29.033333333333335
     }
   ],
   "captions": [
     {
       "text": "Reading on a glowing screen",
-      "from": 3,
-      "to": 40,
+      "from": 0,
+      "to": 59,
       "words": [
         {
           "text": "Reading",
-          "from": 3
+          "from": 0
         },
         {
           "text": "on",
-          "from": 12
+          "from": 17
         },
         {
           "text": "a",
-          "from": 16
+          "from": 29
         },
         {
           "text": "glowing",
-          "from": 18
+          "from": 32
         },
         {
           "text": "screen",
-          "from": 30
+          "from": 42
         }
       ]
     },
     {
       "text": "before bed pushed people's body",
-      "from": 40,
-      "to": 87,
+      "from": 59,
+      "to": 128,
       "words": [
         {
           "text": "before",
-          "from": 40
-        },
-        {
-          "text": "bed",
-          "from": 51
-        },
-        {
-          "text": "pushed",
           "from": 59
         },
         {
+          "text": "bed",
+          "from": 74
+        },
+        {
+          "text": "pushed",
+          "from": 84
+        },
+        {
           "text": "people's",
-          "from": 66
+          "from": 101
         },
         {
           "text": "body",
-          "from": 78
+          "from": 120
         }
       ]
     },
     {
       "text": "clocks later than a paper",
-      "from": 87,
-      "to": 126,
+      "from": 128,
+      "to": 175,
       "words": [
         {
           "text": "clocks",
-          "from": 87
+          "from": 128
         },
         {
           "text": "later",
-          "from": 99
+          "from": 139
         },
         {
           "text": "than",
-          "from": 108
+          "from": 155
         },
         {
           "text": "a",
-          "from": 114
+          "from": 167
         },
         {
           "text": "paper",
-          "from": 115
+          "from": 169
         }
       ]
     },
     {
       "text": "book did",
-      "from": 126,
-      "to": 145,
+      "from": 175,
+      "to": 196,
       "words": [
         {
           "text": "book",
-          "from": 126
+          "from": 175
         },
         {
           "text": "did",
-          "from": 134
+          "from": 186
         }
       ]
     },
     {
       "text": "In one survey ninety percent",
-      "from": 153,
-      "to": 204,
+      "from": 217,
+      "to": 269,
       "words": [
         {
           "text": "In",
-          "from": 153
+          "from": 217
         },
         {
           "text": "one",
-          "from": 159
+          "from": 218
         },
         {
           "text": "survey",
-          "from": 167
+          "from": 225
         },
         {
           "text": "ninety",
-          "from": 183
+          "from": 236
         },
         {
           "text": "percent",
-          "from": 192
+          "from": 251
         }
       ]
     },
     {
       "text": "of American adults used electronics",
-      "from": 204,
-      "to": 261,
+      "from": 280,
+      "to": 335,
       "words": [
         {
           "text": "of",
-          "from": 204
+          "from": 280
         },
         {
           "text": "American",
-          "from": 207
+          "from": 289
         },
         {
           "text": "adults",
-          "from": 221
+          "from": 295
         },
         {
           "text": "used",
-          "from": 233
+          "from": 312
         },
         {
           "text": "electronics",
-          "from": 240
+          "from": 322
         }
       ]
     },
     {
       "text": "in the hour before bed",
-      "from": 261,
-      "to": 300,
+      "from": 335,
+      "to": 389,
       "words": [
         {
           "text": "in",
-          "from": 261
+          "from": 335
         },
         {
           "text": "the",
-          "from": 264
+          "from": 352
         },
         {
           "text": "hour",
-          "from": 267
+          "from": 355
         },
         {
           "text": "before",
-          "from": 277
+          "from": 364
         },
         {
           "text": "bed",
-          "from": 288
+          "from": 376
         }
       ]
     },
     {
       "text": "at least a few nights",
-      "from": 305,
-      "to": 333,
+      "from": 398,
+      "to": 425,
       "words": [
         {
           "text": "at",
-          "from": 305
+          "from": 398
         },
         {
           "text": "least",
-          "from": 309
+          "from": 401
         },
         {
           "text": "a",
-          "from": 318
+          "from": 407
         },
         {
           "text": "few",
-          "from": 320
+          "from": 413
         },
         {
           "text": "nights",
-          "from": 325
+          "from": 419
         }
       ]
     },
     {
       "text": "a week",
-      "from": 333,
-      "to": 350,
+      "from": 425,
+      "to": 439,
       "words": [
         {
           "text": "a",
-          "from": 333
+          "from": 425
         },
         {
           "text": "week",
-          "from": 336
+          "from": 431
         }
       ]
     },
     {
       "text": "Researchers compared a light-emitting e-book",
-      "from": 358,
-      "to": 424,
+      "from": 458,
+      "to": 524,
       "words": [
         {
           "text": "Researchers",
-          "from": 358
+          "from": 458
         },
         {
           "text": "compared",
-          "from": 379
+          "from": 473
         },
         {
           "text": "a",
-          "from": 392
+          "from": 491
         },
         {
           "text": "light-emitting",
-          "from": 394
+          "from": 500
         },
         {
           "text": "e-book",
-          "from": 414
+          "from": 510
         }
       ]
     },
     {
       "text": "with a printed one before",
-      "from": 424,
-      "to": 462,
+      "from": 531,
+      "to": 577,
       "words": [
         {
           "text": "with",
-          "from": 424
+          "from": 531
         },
         {
           "text": "a",
-          "from": 428
+          "from": 541
         },
         {
           "text": "printed",
-          "from": 431
+          "from": 545
         },
         {
           "text": "one",
-          "from": 443
+          "from": 557
         },
         {
           "text": "before",
-          "from": 451
+          "from": 568
         }
       ]
     },
     {
       "text": "bedtime",
-      "from": 462,
-      "to": 482,
+      "from": 577,
+      "to": 593,
       "words": [
         {
           "text": "bedtime",
-          "from": 462
+          "from": 577
         }
       ]
     },
     {
       "text": "With the screen people took",
-      "from": 490,
-      "to": 529,
+      "from": 605,
+      "to": 655,
       "words": [
         {
           "text": "With",
-          "from": 490
+          "from": 605
         },
         {
           "text": "the",
-          "from": 496
+          "from": 614
         },
         {
           "text": "screen",
-          "from": 499
+          "from": 618
         },
         {
           "text": "people",
-          "from": 513
+          "from": 636
         },
         {
           "text": "took",
-          "from": 522
+          "from": 649
         }
       ]
     },
     {
       "text": "longer to fall asleep and",
-      "from": 529,
-      "to": 567,
+      "from": 655,
+      "to": 707,
       "words": [
         {
           "text": "longer",
-          "from": 529
+          "from": 655
         },
         {
           "text": "to",
-          "from": 539
+          "from": 665
         },
         {
           "text": "fall",
-          "from": 543
+          "from": 677
         },
         {
           "text": "asleep",
-          "from": 551
+          "from": 683
         },
         {
           "text": "and",
-          "from": 564
+          "from": 689
         }
       ]
     },
     {
-      "text": "made less melatonin",
-      "from": 567,
-      "to": 608,
+      "text": "made less melatonin And the",
+      "from": 707,
+      "to": 773,
       "words": [
         {
           "text": "made",
-          "from": 567
+          "from": 707
         },
         {
           "text": "less",
-          "from": 574
+          "from": 716
         },
         {
           "text": "melatonin",
-          "from": 583
-        }
-      ]
-    },
-    {
-      "text": "And the next morning they",
-      "from": 616,
-      "to": 650,
-      "words": [
+          "from": 727
+        },
         {
           "text": "And",
-          "from": 616
+          "from": 740
         },
         {
           "text": "the",
-          "from": 622
-        },
-        {
-          "text": "next",
-          "from": 624
-        },
-        {
-          "text": "morning",
-          "from": 634
-        },
-        {
-          "text": "they",
-          "from": 646
+          "from": 752
         }
       ]
     },
     {
-      "text": "were less alert",
-      "from": 650,
-      "to": 679,
+      "text": "next morning",
+      "from": 773,
+      "to": 791,
       "words": [
         {
+          "text": "next",
+          "from": 773
+        },
+        {
+          "text": "morning",
+          "from": 777
+        }
+      ]
+    },
+    {
+      "text": "they were less alert",
+      "from": 801,
+      "to": 841,
+      "words": [
+        {
+          "text": "they",
+          "from": 801
+        },
+        {
           "text": "were",
-          "from": 650
+          "from": 805
         },
         {
           "text": "less",
-          "from": 654
+          "from": 810
         },
         {
           "text": "alert",
-          "from": 662
+          "from": 820
         }
       ]
     }
   ],
-  "durationInFrames": 701,
-  "duration_s": 23.366666666666667
+  "durationInFrames": 871,
+  "duration_s": 29.033333333333335
 }
