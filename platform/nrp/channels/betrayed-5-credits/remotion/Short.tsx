@@ -4,7 +4,7 @@
 // Den of Geek's Battleworld reading is tagged as theirs.
 import React from 'react';
 import {T, SC, DUR, lineAt, words, SERIF, INTER} from './kit';
-import {DLook, DFrame, Draw, Tag, Type, Bleed, FullClip, dcam, prog, mix, easeIO} from './directed';
+import {DLook, DFrame, Tag, Bleed, FullClip, dcam, prog, mix, easeIO} from './directed';
 
 const L: DLook = {bg: '#121212', ink: '#EFE9DC', accent: '#E0C04A', second: '#D2352B', soft: 'rgba(239,233,220,.55)'};
 const S = (i: number) => SC[i].start;
@@ -103,17 +103,15 @@ const world = (t: number) => (
   <>
     <Tag text="Final Trailer · Disney" x={100} y={1190} t={t} t0={0.3} color={L.ink} bg="rgba(0,0,0,.6)" exit={S(1) - 0.15} />
 
-    <Disc t={t} t0={T(1, 'ba') - 0.2} exit={S(2) - 0.2} cx={540} cy={640} title="Back in Black" sub="AC/DC · Looper" color="#C9C2B0" />
+    <Disc t={t} t0={T(1, 'ba') - 0.2} exit={S(2) - 0.2} cx={540} cy={960} s={0.6} title="Back in Black" sub="AC/DC · Looper" color="#C9C2B0" />
     {/* full size for the song's name, then into the corner when the narration reaches MF DOOM */}
     <Disc t={t} t0={T(2, 'al') - 0.2} exit={S(4) - 0.2} cx={mix(540, 265, prog(t, T(2, 'mf') - 0.25, 0.55, easeIO))} cy={mix(640, 380, prog(t, T(2, 'mf') - 0.25, 0.55, easeIO))} s={mix(1, 0.52, prog(t, T(2, 'mf') - 0.25, 0.55, easeIO))} title="All Caps" sub="Madvillain: MF DOOM and Madlib · Looper" color={L.second} />
     {t > S(3) - 0.1 && t < S(4) ? (
       <>
-        <Draw d="M 420 380 C 640 380, 720 560, 700 760" t={t} t0={T(3, 'pe') - 0.4} dur={0.5} color={L.accent} width={6} />
         <Tag text="His persona came from Doom · Looper" x={980} y={1200} t={t} t0={T(3, 'do')} color="#111" bg={L.accent} size={20} align="right" />
       </>
     ) : null}
 
-    <Type text="Our Professor. Our Captain." x={100} y={520} w={880} t={t} t0={T(4, 'pr') - 0.15} size={84} color={L.ink} font="serif" stagger={0.14} exit={S(5) - 0.15} />
     <Tag text="Mid-credits tribute · Den of Geek" x={100} y={1190} t={t} t0={T(4, 'sa')} color="#111" bg={L.accent} size={22} exit={S(5) - 0.15} />
 
     <Tag text="Den of Geek: Battleworld, a dystopia ruled by Doom" x={100} y={1190} t={t} t0={T(6, 'ba') - 0.2} color="#111" bg={L.accent} size={22} />
@@ -126,7 +124,11 @@ const bg = (t: number) => (
     {/* each record plays over moving footage */}
     {t < S(2) + 0.3 ? <FullClip k="hallC" t={t} t0={S(1) - 0.15} len={2.6} exit={S(2) - 0.1} dim={0.3} /> : null}
     {t < S(3) + 0.3 ? <FullClip k="fightC" t={t} t0={S(2) - 0.15} len={2.2} exit={S(3) - 0.1} dim={0.25} /> : null}
-    {t < S(4) + 0.3 ? <FullClip k="maskC" t={t} t0={S(3) - 0.15} len={2.4} exit={S(4) - 0.1} dim={0.15} /> : null}
+    {t > S(3) - 0.3 && t < S(4) + 0.3 ? (
+      <div style={{position: 'absolute', inset: 0, transform: `scale(${1 + 0.14 * prog(t, S(3), S(4) - S(3))})`, transformOrigin: '50% 30%'}}>
+        <Bleed k="doomCastle" t={t} t0={S(3) - 0.15} pos="50% 40%" dim={0.05} bright={1.15} exit={S(4) - 0.1} />
+      </div>
+    ) : null}
     {t > S(4) - 0.2 && t < S(5) + 0.2 ? (
       <div style={{position: 'absolute', inset: 0, transform: `scale(${1 + 0.22 * prog(t, S(4), S(5) - S(4))})`, transformOrigin: '31% 40%'}}>
         <Bleed k="stewartS" t={t} t0={S(4) - 0.15} pos="31% 40%" dim={0.25} bright={1.2} exit={S(5) - 0.05} />
@@ -134,9 +136,14 @@ const bg = (t: number) => (
     ) : null}
     {/* the post-credits scene: no released still, so it is drawn and says so */}
     <Ride t={t} />
-    <div style={{position: 'absolute', inset: 0, transform: `scale(${1 + 0.28 * prog(t, S(6), DUR - S(6))})`, transformOrigin: '50% 38%'}}>
-      <FullClip k="armsC" t={t} t0={S(6) - 0.1} len={2.8} dim={0.15} />
-    </div>
+    {/* the footage turns to smoke after about 1.6 s: arms, eye, then the hall still punched in at "Secret Wars" */}
+    <FullClip k="armsC" t={t} t0={S(6) - 0.1} len={2.8} exit={S(6) + 1.5} dim={0.15} />
+    {t > S(6) + 1.3 && t < T(6, 'ba') + 0.1 ? <FullClip k="eyeC" t={t} t0={S(6) + 1.4} len={2.0} exit={T(6, 'ba') - 0.05} dim={0.1} /> : null}
+    {t > T(6, 'ba') - 0.2 ? (
+      <div style={{position: 'absolute', inset: 0, transform: `scale(${(t < T(6, 'se') - 0.1 ? 1 : 1.25) + 0.1 * prog(t, T(6, 'ba'), DUR - T(6, 'ba'))})`, transformOrigin: '50% 26%'}}>
+        <Bleed k="doomCastle" t={t} t0={T(6, 'ba') - 0.1} pos="50% 40%" dim={0.05} bright={1.15} d={0.2} />
+      </div>
+    ) : null}
   </>
 );
 
@@ -154,7 +161,7 @@ const chrome = (t: number) => {
             <div style={{fontFamily: INTER, fontWeight: 800, fontSize: 34, letterSpacing: '0.22em', color: L.accent, marginBottom: 12}}>{['AFTER THE END', 'FIRST SONG', 'SECOND SONG', 'THE MASK', 'MID-CREDITS', 'POST-CREDITS', 'WHAT IT MAY MEAN'][k]}</div>
             <div style={{fontFamily: SERIF, fontWeight: 900, fontSize: 48, lineHeight: 1.25, color: L.ink}}>
               {words.filter((w) => w.sentence === k).map((w, n) => (
-                <span key={n} style={{opacity: t >= w.start || k < i ? 1 : 0.32}}>{w.text} </span>
+                <span key={n} style={{opacity: t >= w.start || k < i ? 1 : 0.32}}>{w.text.replace('ACDC', 'AC/DC')} </span>
               ))}
             </div>
           </div>

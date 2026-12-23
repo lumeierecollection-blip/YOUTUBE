@@ -11,7 +11,9 @@ const L: DLook = {bg: '#0B0E12', ink: '#E8ECF2', accent: '#4C86F0', second: '#E0
 const S = (i: number) => SC[i].start;
 const cam = dcam([{at: 0, x: 540, y: 960, z: 1}]);
 
-const maskH = (t: number) => Math.round(1920 - 960 * prog(t, T(2, 'to') - 0.35, 0.4, easeIO));
+const STRIP = 1520;
+const HALF = STRIP / 2;
+const maskH = (t: number) => Math.round(1920 - (1920 - HALF) * prog(t, T(2, 'to') - 0.35, 0.4, easeIO));
 
 /** a slow move into a held picture, so no shot sits still */
 const Push: React.FC<{t: number; t0: number; t1: number; s: number; at: string; children: React.ReactNode}> = ({t, t0, t1, s, at, children}) => (
@@ -38,7 +40,7 @@ const bg = (t: number) => (
           <Bleed k="doomMaskS" t={t} t0={S(2) - 0.3} pos="62% 45%" dim={0} bright={1.4} h={maskH(t)} />
         </Push>
         </div>
-        <div style={{position: 'absolute', left: 0, top: 960, width: 1080, height: 960, overflow: 'hidden', background: '#000', clipPath: `inset(0 0 0 ${100 - 100 * prog(t, T(2, 'to') - 0.35, 0.4)}%)`}}>
+        <div style={{position: 'absolute', left: 0, top: HALF, width: 1080, height: 960, overflow: 'hidden', background: '#000', clipPath: `inset(0 0 0 ${100 - 100 * prog(t, T(2, 'to') - 0.35, 0.4)}%)`}}>
           <Push t={t} t0={T(2, 'to')} t1={S(3)} s={1.08} at="60% 40%">
             <div style={{position: 'absolute', inset: 0, transform: 'scale(1.38)', transformOrigin: '60% 70%'}}>
               <Clip k="tonyC" b={{x: 0, y: 0, w: 1080, h: 960}} t={t} t0={T(2, 'to') - 0.3} len={0.8} frame={{shadow: 'none'}} filter={GRADE} />
@@ -64,22 +66,41 @@ const bg = (t: number) => (
     {/* the promise: two bands again */}
     {t > S(5) - 0.2 && t < S(6) + 0.3 ? (
       <div style={{position: 'absolute', inset: 0, opacity: 1 - prog(t, S(6) - 0.05, 0.3, easeIO)}}>
-        <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 960, overflow: 'hidden'}}>
+        <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: HALF, overflow: 'hidden'}}>
           <Push t={t} t0={S(5)} t1={S(6)} s={1.16} at="30% 40%">
-            <Bleed k="loveS" t={t} t0={S(5) - 0.15} pos="22% 45%" dim={0} bright={2.0} h={960} />
+            <Bleed k="loveS" t={t} t0={S(5) - 0.15} pos="22% 45%" dim={0} bright={3.2} h={HALF} />
           </Push>
         </div>
-        <div style={{position: 'absolute', left: 0, top: 960, width: 1080, height: 960, overflow: 'hidden'}}>
+        <div style={{position: 'absolute', left: 0, top: HALF, width: 1080, height: HALF, overflow: 'hidden'}}>
           <Push t={t} t0={S(5)} t1={S(6)} s={1.16} at="60% 35%">
-            <Bleed k="thorTank" t={t} t0={S(5) - 0.15} pos="58% 35%" dim={0} bright={1.7} from="right" h={960} />
+            <Bleed k="thorTank" t={t} t0={S(5) - 0.15} pos="58% 35%" dim={0} bright={2.6} from="right" h={HALF} />
           </Push>
         </div>
-        <div style={{position: 'absolute', left: 0, top: 952, width: 1080, height: 16, background: L.bg}} />
+        <div style={{position: 'absolute', left: 0, top: HALF - 8, width: 1080, height: 16, background: L.bg}} />
       </div>
     ) : null}
-    <Push t={t} t0={S(6)} t1={DUR} s={1.45} at="80% 58%">
-      <Bleed k="wideS" t={t} t0={S(6) - 0.1} pos="50% 45%" dim={0.25} />
-    </Push>
+    {t < T(6, 'fa') + 0.3 ? (
+      <Push t={t} t0={S(6)} t1={T(6, 'fa')} s={1.3} at="80% 58%">
+        <Bleed k="wideS" t={t} t0={S(6) - 0.1} pos="50% 45%" dim={0.15} />
+      </Push>
+    ) : null}
+    {t > T(6, 'fa') - 0.15 ? (
+      <>
+        <Push t={t} t0={T(6, 'fa')} t1={DUR} s={1.18} at="35% 25%">
+          <Bleed k="doomMaskS" t={t} t0={T(6, 'fa') - 0.1} d={0.15} pos="62% 45%" dim={0} bright={1.4} />
+        </Push>
+        {t > T(6, 'kn') - 0.15 ? (
+          <div style={{position: 'absolute', left: 0, top: HALF, width: 1080, height: 960, overflow: 'hidden', background: '#000', clipPath: `inset(0 0 0 ${100 - 100 * prog(t, T(6, 'kn') - 0.15, 0.3)}%)`}}>
+            <Push t={t} t0={T(6, 'kn')} t1={DUR} s={1.1} at="60% 40%">
+              <div style={{position: 'absolute', inset: 0, transform: 'scale(1.38)', transformOrigin: '60% 70%'}}>
+                <Clip k="tonyC" b={{x: 0, y: 0, w: 1080, h: 960}} t={t} t0={T(6, 'kn') - 0.15} len={0.8} frame={{shadow: 'none'}} filter={GRADE} />
+              </div>
+            </Push>
+          </div>
+        ) : null}
+        {t > T(6, 'kn') - 0.15 ? <div style={{position: 'absolute', left: 0, top: HALF - 8, width: 1080, height: 16, background: L.bg}} /> : null}
+      </>
+    ) : null}
   </>
 );
 
@@ -102,8 +123,14 @@ const world = (t: number) => (
     ) : null}
     {t > S(2) - 0.1 && t < S(3) ? (
       <>
-        <Note text="Doom · Avengers: Doomsday" x={40} y={900} t={t} t0={T(2, 'ma')} />
-        <Note text="Tony Stark · Avengers: Endgame (2019)" x={40} y={984} t={t} t0={T(2, 'to')} />
+        <Note text="Doom · Avengers: Doomsday" x={40} y={HALF - 56} t={t} t0={T(2, 'ma')} />
+        <Note text="Tony Stark · Avengers: Endgame (2019)" x={40} y={HALF + 28} t={t} t0={T(2, 'to')} />
+      </>
+    ) : null}
+    {t > T(6, 'kn') - 0.1 ? (
+      <>
+        <Note text="Doom · Avengers: Doomsday" x={40} y={HALF - 56} t={t} t0={T(6, 'kn')} />
+        <Note text="Tony Stark · Avengers: Endgame (2019)" x={40} y={HALF + 28} t={t} t0={T(6, 'kn')} />
       </>
     ) : null}
   </>
@@ -111,22 +138,37 @@ const world = (t: number) => (
 
 const HOT = /^(beating|killed|mask|tony|stark|face|hesitated|blasted|chest|bloody|love|home|lost|knew)/i;
 
-// no panel and no band: each word lands on its own, with a flash on the mask and a red hit on the blast
+/** two or three words that belong together: never across a sentence or past punctuation */
+const phrases = words.reduce<(typeof words)[]>((all, w) => {
+  const last = all[all.length - 1];
+  const prev = last && last[last.length - 1];
+  const chars = last ? last.reduce((n, x) => n + x.text.length + 1, 0) : 0;
+  if (!prev || prev.sentence !== w.sentence || /[.,!?]$/.test(prev.text) || last.length >= 3 || chars + w.text.length > 17) all.push([w]);
+  else last.push(w);
+  return all;
+}, []);
+
+// words sit on their own strip under the picture, with a flash on the mask and a red hit on the blast
 const chrome = (t: number) => {
-  let w: (typeof words)[number] | undefined;
-  for (const x of words) if (t >= x.start) w = x;
-  const show = w && t < w.end + 0.4;
-  const txt = show ? w!.text.replace(/[.,!?]+$/, '') : '';
-  const pop = show ? 1 + 0.28 * (1 - prog(t, w!.start, 0.12)) : 1;
+  let phrase: typeof words | undefined;
+  for (const p of phrases) if (t >= p[0].start) phrase = p;
+  const show = phrase && t < phrase[phrase.length - 1].end + 0.6;
   const flash = (t0: number) => (t >= t0 ? Math.max(0, 1 - (t - t0) / 0.22) : 0);
   return (
     <>
       <AbsoluteFill style={{background: `rgba(255,255,255,${0.85 * flash(T(2, 'ma'))})`}} />
       <AbsoluteFill style={{background: `rgba(224,30,20,${0.75 * flash(T(3, 'bl'))})`}} />
+      <div style={{position: 'absolute', left: 0, right: 0, top: STRIP, bottom: 0, background: L.bg, borderTop: `6px solid ${L.accent}`}} />
       {show ? (
-        <div style={{position: 'absolute', left: 0, right: 0, top: 1500, textAlign: 'center', fontFamily: ANTON, fontSize: Math.min(200, Math.round(1500 / Math.max(5, txt.length))), lineHeight: 1.1, textTransform: 'uppercase', color: HOT.test(txt) ? '#FF4436' : '#fff', WebkitTextStroke: '14px #05070A', paintOrder: 'stroke fill', transform: `scale(${pop}) skewX(-7deg)`}}>{txt}</div>
+        <div style={{position: 'absolute', left: 40, right: 40, top: STRIP + 60, textAlign: 'center', fontFamily: ANTON, fontSize: 82, lineHeight: 1.1, textTransform: 'uppercase', whiteSpace: 'nowrap'}}>
+          {phrase!.map((w, n) => {
+            const bare = w.text.replace(/[.,!?]+$/, '');
+            const on = t >= w.start;
+            return <span key={n} style={{margin: '0 12px', color: !on ? 'rgba(232,236,242,.3)' : HOT.test(bare) ? '#FF4436' : L.ink}}>{bare}</span>;
+          })}
+        </div>
       ) : null}
-      <div style={{position: 'absolute', left: 40, right: 40, bottom: 44, textAlign: 'center', fontFamily: INTER, fontWeight: 600, fontSize: 19, color: 'rgba(232,236,242,.7)', textShadow: '0 1px 6px #000'}}>{lineAt(t).credit}</div>
+      <div style={{position: 'absolute', left: 40, right: 40, bottom: 44, textAlign: 'center', fontFamily: INTER, fontWeight: 600, fontSize: 19, color: L.soft}}>{lineAt(t).credit}</div>
     </>
   );
 };

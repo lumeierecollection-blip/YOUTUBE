@@ -9,7 +9,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const MS = "MARVEL STUDIOS";
 export default makeChannel({
   HERE,
-  look: "hard hits: full-frame footage, one huge word at a time, flash on the mask, red flash and shake on the blast",
+  look: "hard hits: full-frame footage, short phrase captions on their own strip, flash on the mask, red flash and shake on the blast",
   MEDIA: {
     fightW: vclip(HDV.SL, 80.8, 2.2, 0.5, "Thor's lightning and Doctor Doom on the battlefield"),
     thorEyes: vclip(HDV.SL, 77.4, 2.6, 0.3, "Thor, eyes alight"),
@@ -20,7 +20,7 @@ export default makeChannel({
     thorTank: vstill(HDV.SL, 63, "Thor at home (Special Look)"),
     wideS: vstill(HDV.SL, 81, "Thor and Doctor Doom, wide"),
   },
-  SCENE_PICS: [["fightW"], ["thorEyes"], ["doomMaskS", "tonyC"], ["blastS"], [], ["loveS", "thorTank"], ["wideS"]],
+  SCENE_PICS: [["fightW"], ["thorEyes"], ["doomMaskS", "tonyC"], ["blastS"], ["thorTank"], ["loveS", "thorTank"], ["wideS", "doomMaskS", "tonyC"]],
   BEATS: [
     { be: ["^beating", 1.0] },
     { od: ["^odin", 0.3], ki: ["^killed", 2.8] },
@@ -35,6 +35,6 @@ export default makeChannel({
     { kind: "lowhit", i: 1, key: "od", off: -0.1, label: "the charge rises", visual: "Odin's power fills a column", level: 0.4 },
     { kind: "snap", i: 2, key: "to", label: "the face", visual: "Tony Stark's face beside Doom's mask", level: 0.4 },
     { kind: "impact", i: 3, key: "bl", off: 0.05, label: "the blast", visual: "the frame flashes red and shakes", level: 0.55 },
-    { kind: "lowhit", i: 6, key: "lo", off: -0.1, label: "the loss", visual: "the wide shot", level: 0.3 },
+    { kind: "lowhit", i: 6, key: "lo", off: -0.1, label: "the loss", visual: "the wide shot, then the two faces", level: 0.3 },
   ],
 });

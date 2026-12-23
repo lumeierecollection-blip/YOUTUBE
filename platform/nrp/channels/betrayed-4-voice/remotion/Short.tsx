@@ -107,22 +107,22 @@ const world = (t: number) => {
     <>
       <Tag text="Avengers: Doomsday · Special Look, Disney" x={100} y={1120} t={t} t0={0.2} color={L.ink} bg="rgba(0,0,0,.55)" exit={S(1) - 0.1} />
       <MapBoard t={t} />
-      <Tag text="Downey on Jimmy Kimmel Live" x={100} y={1120} t={t} t0={T(1, 'ki') - 0.1} color="#111" bg={L.second} size={22} exit={S(2) - 0.2} />
+      <Tag text="Downey on Jimmy Kimmel Live" x={100} y={420} t={t} t0={T(1, 'ki') - 0.1} color="#111" bg={L.second} size={22} exit={S(2) - 0.2} />
       <Tape t={t} />
       {/* the voice, along the bottom of the picture area */}
       <Wave t={t} x0={100} x1={980} y={1340} amp={190} color="rgba(240,233,220,.55)" color2={L.second} shape={newShape} on={Math.min(1, waveOn)} split={t < S(3) ? 100 + 880 * 0.5 * prog(t, T(2, 'co') - 0.1, 1.0) + 440 * 0 : 100 + 880 * mix(0.5, 1, prog(t, T(3, 're') - 0.1, 0.7))} />
 
       {/* his own words, with the source */}
-      <Type text="Part of me didn't want to go Eastern European." x={100} y={260} w={880} t={t} t0={T(4, 'em') + 0.15} size={74} color={L.ink} font="serif" stagger={0.11} hl={['Eastern', 'European.']} hlColor={L.second} exit={S(5) - 0.1} />
-      <Tag text="Downey to Empire, via ComicBookMovie.com" x={100} y={620} t={t} t0={T(4, 'em') + 0.3} color="#111" bg={L.second} size={22} exit={S(5) - 0.1} />
+      <Type text="Part of me didn't want to go Eastern European." x={100} y={940} w={880} t={t} t0={T(4, 'em') + 0.15} size={74} color={L.ink} font="serif" stagger={0.11} hl={['Eastern', 'European.']} hlColor={L.second} exit={S(5) - 0.1} />
+      <Tag text="Downey to Empire, via ComicBookMovie.com" x={100} y={1250} t={t} t0={T(4, 'em') + 0.3} color="#111" bg={L.second} size={22} exit={S(5) - 0.1} />
 
       {/* the credit that isn't there */}
       {t > S(5) - 0.2 ? (
         <>
-          <div style={{position: 'absolute', left: 190, top: 520, width: 700, height: 300, border: '4px dashed rgba(240,233,220,.55)', opacity: prog(t, S(5) - 0.1, 0.4) * (1 - prog(t, S(6) - 0.2, 0.3))}} />
-          <Tag text="Voice of Doom's accent" x={190} y={470} t={t} t0={S(5)} color={L.soft} bg="rgba(0,0,0,0)" size={24} exit={S(6) - 0.2} />
-          <Tag text="No credit" x={540 - 110} y={640} t={t} t0={T(5, 'cr') - 0.1} color="#111" bg={L.ink} size={40} exit={S(6) - 0.2} />
-          <Tag text="Downey on Kimmel: bragging rights" x={190} y={860} t={t} t0={T(6, 'br') - 0.3} color="#111" bg={L.second} size={24} />
+          <div style={{position: 'absolute', left: 190, top: 860, width: 700, height: 300, border: '4px dashed rgba(240,233,220,.55)', opacity: prog(t, S(5) - 0.1, 0.4) * (1 - prog(t, S(6) - 0.2, 0.3))}} />
+          <Tag text="Voice of Doom's accent" x={190} y={810} t={t} t0={S(5)} color={L.soft} bg="rgba(0,0,0,0)" size={24} exit={S(6) - 0.2} />
+          <Tag text="No credit" x={540 - 110} y={980} t={t} t0={T(5, 'cr') - 0.1} color="#111" bg={L.ink} size={40} exit={S(6) - 0.2} />
+          <Tag text="Downey on Kimmel: bragging rights" x={190} y={1180} t={t} t0={T(6, 'br') - 0.3} color="#111" bg={L.second} size={24} />
         </>
       ) : null}
     </>
@@ -135,10 +135,13 @@ const bg = (t: number) => (
     {t > S(2) - 0.4 && t < S(4) + 0.3 ? <Bleed k="hallS" t={t} t0={S(2) - 0.35} pos="45% 45%" blur={7} dim={0.5} exit={S(4) - 0.05} /> : null}
     <Bleed k="rdjHall" t={t} t0={S(4) - 0.15} pos="46% 30%" dim={0.35} exit={S(5) - 0.05} />
     {t > S(5) - 0.3 && t < S(6) + 0.3 ? <Bleed k="doomMaskS" t={t} t0={S(5) - 0.15} pos="62% 45%" blur={8} dim={0.55} bright={1.3} exit={S(6) - 0.05} /> : null}
-    {/* the close: Doom moving, pushing in to the end */}
-    <div style={{position: 'absolute', inset: 0, transform: `scale(${1 + 0.3 * prog(t, S(6), DUR - S(6))})`, transformOrigin: '55% 40%'}}>
-      <FullClip k="maskC" t={t} t0={S(6) - 0.1} len={2.4} dim={0.15} />
-    </div>
+    {/* the close: Downey for what "Downey says", then back to the eye the Short opened on */}
+    {t > S(6) - 0.2 && t < DUR - 0.9 ? (
+      <div style={{position: 'absolute', inset: 0, transform: `scale(${1 + 0.18 * prog(t, S(6), DUR - 1.2 - S(6))})`, transformOrigin: '46% 30%'}}>
+        <Bleed k="rdjHall" t={t} t0={S(6) - 0.1} pos="46% 30%" dim={0.15} exit={DUR - 1.2} />
+      </div>
+    ) : null}
+    <FullClip k="eyeC" t={t} t0={DUR - 1.2} len={2.0} />
   </>
 );
 
