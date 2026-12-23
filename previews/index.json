@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-23T14:50:48.691Z",
+  "rebuilt_at": "2026-12-23T14:51:00.233Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -118,20 +118,20 @@
     {
       "key": "hidden-past",
       "agent": "agent-hidden-past",
-      "stage": "render_complete",
-      "status": "ok",
-      "at": "2026-12-23T14:50:48.320Z",
+      "stage": "blocked",
+      "status": "failed",
+      "at": "2026-12-23T14:50:59.862Z",
       "branch": "preview/hidden-past-campione-us",
       "commit": "d305e7ee",
       "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51359178603#artifacts)",
-      "sheet": "",
-      "scenes": "",
+      "sheet": "[contact-sheet.jpg](hidden-past/run-51359178603-1/contact-sheet.jpg)",
+      "scenes": "[scene-s1.jpg](hidden-past/run-51359178603-1/scene-s1.jpg) [scene-s2.jpg](hidden-past/run-51359178603-1/scene-s2.jpg) [scene-s3.jpg](hidden-past/run-51359178603-1/scene-s3.jpg) [scene-s4.jpg](hidden-past/run-51359178603-1/scene-s4.jpg)",
       "voice": "",
       "script": "",
       "plan": "[scene-plan.json](hidden-past/run-51359178603-1/scene-plan.json)",
-      "qa": "",
-      "blocker": "",
-      "lastOk": "2026-12-23T14:50:48.320Z",
+      "qa": "[qa-report.json](hidden-past/run-51359178603-1/qa-report.json)",
+      "blocker": "narration runs 203.5 words a minute",
+      "lastOk": "2026-12-23T14:47:45.986Z",
       "run": "run-51359178603-1"
     },
     {
