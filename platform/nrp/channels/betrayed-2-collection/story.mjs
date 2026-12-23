@@ -15,17 +15,17 @@ export const CLAIMS = [
   claim("W4", "Looper: Deadpool and Wolverine made it out alive and are stuck in Doom's collection of frozen heroes, though it's unclear how safe they are; the collection is of preserved, mind-wiped superheroes.", "secondary_source", "loopDeaths", "are stuck in Doom's collection of frozen heroes", "unclear exactly how safe they are at this point", "preserved mind-wiped superheroes"),
   claim("W5", "/Film: it seems Doom got to Spider-Man after Brand New Day and holds him in stasis; why is not clear.", "secondary_source", "slash", "holding him in stasis", "That's not exactly clear"),
 ];
-export const MAX_NARRATION_SECONDS = 34;
-export const MAX_VIDEO_SECONDS = 36;
+export const MAX_NARRATION_SECONDS = 28;
+export const MAX_VIDEO_SECONDS = 30;
 export const VARIANTS = [
   [
-    S("hook", "Tom Holland isn't in Avengers: Doomsday, but his Spider-Man is.", ["W1"]),
-    S("castle", "He's standing in Doom's castle, with other heroes Doom has collected.", ["W1", "W3"]),
-    S("frozen", "Frozen in green magic, and masked, so Holland isn't even credited.", ["W2"]),
-    S("wall", "Wanda is there, with Captain Marvel, Doctor Strange and Wong.", ["W3"]),
-    S("alive", "Deadpool and Wolverine survived, Looper says, but they're stuck here too.", ["W4"]),
-    S("why", "And why Doom took Spider-Man isn't clear.", ["W5"]),
-    S("close", "So Spider-Man is in the film, as one of Doom's mind-wiped trophies.", ["W4"]),
+    S("hook", "Tom Holland isn't in Avengers: Doomsday. Spider-Man is.", ["W1"]),
+    S("frozen", "He's frozen in green magic inside Doom's castle, masked, so Holland isn't credited.", ["W1", "W2"]),
+    S("wall", "Around him: Scarlet Witch, Captain Marvel, Monica Rambeau, Doctor Strange and Wong.", ["W3"]),
+    S("alive", "Looper says Deadpool and Wolverine are stuck there too.", ["W4"]),
+    S("why", "How Doom got Spider-Man isn't clear.", ["W5"]),
+    S("wiped", "Looper calls it a collection of preserved, mind-wiped heroes.", ["W4"]),
+    S("close", "So this Spider-Man may not know who he is.", ["W4"]),
   ],
 ];
 export const META = {

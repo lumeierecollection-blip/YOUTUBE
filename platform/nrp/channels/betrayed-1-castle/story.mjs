@@ -16,18 +16,18 @@ export const CLAIMS = [
   claim("C4", "There appears to be a charred, burned miniature of Kang's helmet, which Doom touches as he muses that not every person deserves to live.", "secondary_source", "loopSmall", "a charred, burned miniature of Kang's helmet that Doctor Doom specifically touches as he muses that not every person"),
   claim("C5", "Kang was supposed to be the Big Bad of the MCU.", "secondary_source", "loopSmall", "a villain who was supposed to be the Big Bad of the MCU"),
 ];
-export const MAX_NARRATION_SECONDS = 40;
-export const MAX_VIDEO_SECONDS = 42;
+export const MAX_NARRATION_SECONDS = 28;
+export const MAX_VIDEO_SECONDS = 30;
 // One sentence per scene. It opens on Doom's line, answers it at the helmet, and ends on the same moment.
 export const VARIANTS = [
   [
-    S("hook", "Doctor Doom says not every person deserves to live, so watch what he's touching.", ["C4"]),
-    S("enter", "As the heroes walk into his castle, the camera pans over his artifacts.", ["C1"]),
-    S("globe", "There's a globe that seems to show the planet Doom builds at the end.", ["C2"]),
-    S("staff", "There's Rama-Tut's staff, which belongs to a Kang variant.", ["C3"]),
-    S("helmet", "And what he touches looks like a tiny Kang helmet, burned black.", ["C4"]),
+    S("hook", "Doom says not every person deserves to live. Watch his hand.", ["C4"]),
+    S("enter", "As the heroes enter his castle, the camera pans over his artifacts.", ["C1"]),
+    S("globe", "A globe that seems to show the planet he builds.", ["C2"]),
+    S("staff", "Rama-Tut's staff, which belongs to a Kang variant.", ["C3"]),
+    S("helmet", "And under his fingers, a tiny Kang helmet, burned.", ["C4"]),
     S("kang", "Kang was supposed to be the MCU's big bad.", ["C5"]),
-    S("touch", "So when Doom talks about who deserves to live, that's what's under his hand.", ["C4"]),
+    S("shelf", "Now he's on Doom's shelf.", ["C4", "C5"]),
   ],
 ];
 export const META = {

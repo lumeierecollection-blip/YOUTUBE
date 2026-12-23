@@ -16,17 +16,18 @@ export const CLAIMS = [
   claim("R5", "The post-credit sequence features a red Hulk riding a roaring red dino across a lush green field.", "secondary_source", "dog", "a red, beefy and still-incredible Hulk riding a roaring red dino across a lush green field"),
   claim("R6", "Den of Geek links it to Secret Wars' Battleworld, a dystopia ruled over by Doctor Doom.", "secondary_source", "dog", "That series is all about Battleworld", "a dystopia ruled over by Doctor Doom"),
 ];
-export const MAX_NARRATION_SECONDS = 40;
-export const MAX_VIDEO_SECONDS = 42;
+export const MAX_NARRATION_SECONDS = 28;
+export const MAX_VIDEO_SECONDS = 30;
 // It opens on the last thing in the film and ends by saying what that thing may point to.
 export const VARIANTS = [
   [
-    S("hook", "After the credits of Avengers: Doomsday, a red Hulk rides a red dinosaur across a green field.", ["R5"]),
-    S("acdc", "On the way there, the end credits begin with Back in Black by ACDC.", ["R1"]),
-    S("caps", "Then it switches to All Caps, by Madvillain, the duo with MF DOOM.", ["R2"]),
-    S("persona", "The rapper based his whole stage persona on Doctor Doom.", ["R3"]),
-    S("salute", "Midway through the credits, the film salutes Patrick Stewart: our Professor, our Captain.", ["R4"]),
-    S("battle", "As for that Hulk, Den of Geek links the scene to Battleworld, a dystopia ruled by Doctor Doom.", ["R6"]),
+    S("hook", "Here's what plays after Avengers: Doomsday ends.", ["R1", "R4", "R5"]),
+    S("acdc", "First, Back in Black by ACDC.", ["R1"]),
+    S("caps", "Then All Caps by Madvillain, MF DOOM and Madlib.", ["R2"]),
+    S("persona", "MF DOOM built his whole persona on Doctor Doom.", ["R3"]),
+    S("salute", "Mid-credits, the film salutes Patrick Stewart: our Professor, our Captain.", ["R4"]),
+    S("hulk", "After the credits, a red Hulk rides a red dinosaur across a green field.", ["R5"]),
+    S("battle", "Den of Geek ties it to Doom's Battleworld from Secret Wars.", ["R6"]),
   ],
 ];
 export const META = {

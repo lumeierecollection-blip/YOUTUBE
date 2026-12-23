@@ -1,87 +1,135 @@
-// betrayed Short 4: where Doctor Doom's accent came from. The paper world (paper.tsx, after vox-style-video and the
-// cinematic-camera skill) on warm paper: the story as a production timeline down the left margin, whole colour prints of
-// the interviews and official stills, Downey's own quoted words highlighted as they are said, and a drawn bar of the shoot
-// that marks the halfway point and the part he re-recorded. The camera travels down and pulls back at the end.
-import React from 'react';
-import {interpolate} from 'remotion';
-import {T, SC, SERIF, INTER, ANTON, camera, appear, clamp, out3, Box, Quote} from './kit';
-import {Look, Print, PClip, DrawnCard, Label, Headline, Node, Thread, PaperFrame} from './paper';
+// betrayed Short 4 (v3): Doom's accent came from a hotel worker. Set: a land map with a route from Latvia to England,
+// then the shoot as one long tape: the playhead stops halfway, a new waveform takes over, and the first half is hatched
+// as re-recorded. Downey's own words are set as type with their source; the credit plate stays empty.
+import React, {useMemo} from 'react';
+import {geoMercator, geoPath} from 'd3-geo';
+import {feature} from 'topojson-client';
+// @ts-ignore json module
+import landTopo from 'world-atlas/land-50m.json';
+import {T, SC} from './kit';
+import {DLook, DFrame, Cut, Draw, Tag, Type, dcam, prog, mix, easeIO} from './directed';
 
-const L: Look = {paper: '#F0E9DC', ink: '#141210', accent: '#C2372B', second: '#1E7A4C'};
-const B: Record<string, Box> = {
-  gmaC: {x: 50, y: 640, w: 980, h: 1050},
-  rdjDoom: {x: 50, y: 2190, w: 980, h: 1050},
-  doomField: {x: 50, y: 3730, w: 980, h: 1050},
-  seatC: {x: 50, y: 5280, w: 980, h: 1050},
-  shoot: {x: 50, y: 6830, w: 980, h: 900},
-  doomPoster: {x: 50, y: 8230, w: 980, h: 1150},
+const L: DLook = {bg: '#141210', ink: '#F0E9DC', accent: '#3FBF6B', second: '#E0A43A', soft: 'rgba(240,233,220,.55)'};
+const S = (i: number) => SC[i].start;
+const cam = dcam([{at: 0, x: 540, y: 960, z: 1}]);
+
+/** a voice waveform: bars along a line; `shape` 0 = his old voice, 1 = the new dialect */
+const Wave: React.FC<{t: number; x0: number; x1: number; y: number; amp: number; color: string; shape: number; on: number; split?: number; color2?: string}> = ({t, x0, x1, y, amp, color, shape, on, split, color2}) => {
+  if (on <= 0) return null;
+  const n = Math.floor((x1 - x0) / 14);
+  const bars = [];
+  for (let i = 0; i < n; i++) {
+    const x = x0 + i * 14;
+    const a = 0.35 + 0.65 * Math.abs(Math.sin(i * 0.61 + t * 2.1) * Math.cos(i * 0.23 - t * 1.3));
+    const b = 0.2 + 0.8 * Math.abs(Math.sin(i * 1.37 + t * 3.4)) * (0.6 + 0.4 * Math.sin(i * 0.11));
+    const useNew = split !== undefined ? x < split : true;
+    const h = amp * on * (useNew ? mix(a, b, shape) : a);
+    bars.push(<rect key={i} x={x} y={y - h / 2} width={8} height={Math.max(4, h)} rx={4} fill={useNew && color2 ? color2 : color} />);
+  }
+  return <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>{bars}</svg>;
 };
-const QB = {bg: '#FBF9F4', size: 38};
 
-const cam = camera([
-  {at: 0, fx: 540, fy: 1050, z: 1.0, travel: 0},
-  {at: SC[1].start + 0.25, fx: 540, fy: 2730, z: 1.0, travel: 0.7},
-  {at: SC[2].start + 0.25, fx: 540, fy: 4270, z: 1.0, travel: 0.7},
-  {at: SC[3].start + 0.25, fx: 540, fy: 5820, z: 1.0, travel: 0.7},
-  {at: SC[4].start + 0.25, fx: 540, fy: 7280, z: 1.0, travel: 0.7},
-  {at: SC[6].start + 0.25, fx: 540, fy: 8820, z: 1.0, travel: 0.7},
-  {at: T(6, 'br') + 0.9, fx: 540, fy: 5900, z: 0.4, travel: 1.0},
-]);
-
-/** the shoot as a bar: it fills to halfway when he hears the worker, then everything before is marked re-recorded */
-const ShootBar: React.FC<{t: number}> = ({t}) => {
-  const fill = interpolate(t, [SC[4].start, T(4, 'ha') + 0.3], [0, 0.5], {...clamp, easing: out3});
-  const mark = appear(t, T(4, 'wk'), 0.3);
-  const re = interpolate(t, [T(5, 're') - 0.1, T(5, 'sh') + 0.3], [0, 1], {...clamp, easing: out3});
-  const W = 860;
+const MapBoard: React.FC<{t: number}> = ({t}) => {
+  const box = {x: 70, y: 300, w: 940, h: 900};
+  const {land, proj} = useMemo(() => {
+    const p = geoMercator().fitExtent([[0, 0], [box.w, box.h]], {type: 'Feature', properties: {}, geometry: {type: 'MultiPoint', coordinates: [[-12, 47], [38, 63]]}} as any);
+    const l = feature(landTopo as any, (landTopo as any).objects.land) as any;
+    return {land: geoPath(p)(l) || '', proj: p};
+  }, []);
+  const a = prog(t, S(1) - 0.2, 0.5);
+  const out = 1 - prog(t, S(2) - 0.25, 0.35, easeIO);
+  if (a <= 0 || out <= 0) return null;
+  const lv = proj([24.6, 56.9])!;
+  const en = proj([-1.4, 52.6])!;
+  const r = prog(t, T(1, 'la') - 0.1, 1.2, easeIO);
+  const mx = (lv[0] + en[0]) / 2, my = Math.min(lv[1], en[1]) - 220;
+  const pin = prog(t, T(1, 'en') - 0.15, 0.35);
   return (
-    <div style={{position: 'absolute', left: 48, top: 110, width: W}}>
-      <div style={{fontFamily: SERIF, fontWeight: 900, fontSize: 70, color: L.ink}}>The shoot</div>
-      <div style={{position: 'relative', marginTop: 40, width: W, height: 120, background: 'rgba(20,18,16,.08)', border: `4px solid ${L.ink}`}}>
-        <div style={{position: 'absolute', left: 0, top: 0, bottom: 0, width: W * fill, background: L.second}} />
-        <div style={{position: 'absolute', left: 0, top: 0, bottom: 0, width: (W / 2) * re, backgroundImage: `repeating-linear-gradient(45deg, ${L.accent} 0 18px, transparent 18px 36px)`, opacity: 0.9}} />
-        <div style={{position: 'absolute', left: W / 2 - 3, top: -40, width: 6, height: 200, background: L.ink, opacity: mark}} />
-      </div>
-      <div style={{position: 'absolute', left: W / 2 + 20, top: 290, width: 420, fontFamily: INTER, fontWeight: 800, fontSize: 34, lineHeight: 1.1, color: L.ink, opacity: mark, textTransform: 'uppercase'}}>Halfway: he hears the hotel worker</div>
-      <div style={{position: 'absolute', left: 0, top: 470, width: W / 2, fontFamily: ANTON, fontSize: 70, lineHeight: 1, color: L.accent, opacity: re}}>RE-RECORDED</div>
-      <div style={{position: 'absolute', left: 0, top: 560, width: W / 2 - 20, fontFamily: INTER, fontWeight: 600, fontSize: 30, lineHeight: 1.2, color: 'rgba(20,18,16,.7)', opacity: re}}>Everything shot before that</div>
+    <div style={{position: 'absolute', left: box.x, top: box.y, width: box.w, height: box.h, opacity: a * out, overflow: 'hidden', background: '#1C2226', boxShadow: '0 22px 46px rgba(0,0,0,.5)'}}>
+      <svg width={box.w} height={box.h}>
+        <path d={land} fill="#3A3F38" stroke="#5B6258" strokeWidth={1.5} />
+        <circle cx={lv[0]} cy={lv[1]} r={14 + 10 * prog(t, T(1, 'la') - 0.2, 0.4)} fill="none" stroke={L.second} strokeWidth={5} opacity={prog(t, T(1, 'la') - 0.2, 0.3)} />
+        <circle cx={lv[0]} cy={lv[1]} r={9} fill={L.second} opacity={prog(t, T(1, 'la') - 0.2, 0.3)} />
+        <path d={`M ${lv[0]} ${lv[1]} Q ${mx} ${my} ${en[0]} ${en[1]}`} pathLength={1} fill="none" stroke={L.second} strokeWidth={6} strokeLinecap="round" strokeDasharray="1 1" strokeDashoffset={1 - r} />
+        {pin > 0 ? (
+          <g transform={`translate(${en[0]} ${en[1] - (1 - pin) * 40})`} opacity={pin}>
+            <path d="M 0 0 C -22 -30, -22 -56, 0 -56 C 22 -56, 22 -30, 0 0 Z" fill={L.ink} />
+            <circle cy={-38} r={8} fill="#1C2226" />
+          </g>
+        ) : null}
+        <text x={lv[0] + 24} y={lv[1] + 50} fontFamily="Inter, sans-serif" fontWeight={800} fontSize={30} letterSpacing="3" fill={L.ink} opacity={prog(t, T(1, 'la'), 0.3)}>LATVIA</text>
+        <text x={en[0] - 60} y={en[1] + 52} fontFamily="Inter, sans-serif" fontWeight={800} fontSize={30} letterSpacing="3" fill={L.ink} opacity={prog(t, T(1, 'en') - 0.1, 0.3)}>ENGLAND</text>
+      </svg>
+      <div style={{position: 'absolute', left: 16, bottom: 12, fontFamily: 'Inter, sans-serif', fontSize: 16, color: 'rgba(240,233,220,.45)'}}>Land: Natural Earth</div>
     </div>
   );
 };
 
-const world = (t: number) => (
-  <>
-    {/* the production timeline down the left margin */}
-    <Thread t={t} color={L.accent} pts={[[90, 1690], [90, 3340], [90, 4890], [90, 6440], [90, 8180]]} ts={[SC[1].start - 0.3, SC[2].start, SC[3].start, SC[4].start, SC[6].start]} />
+/** the shoot: a film tape with a playhead; the first half hatched once it is redone */
+const Tape: React.FC<{t: number}> = ({t}) => {
+  const a = prog(t, S(2) - 0.2, 0.5);
+  const out = 1 - prog(t, S(4) - 0.2, 0.35, easeIO);
+  if (a <= 0 || out <= 0) return null;
+  const x0 = 100, x1 = 980, y = 820, h = 130;
+  const ph = mix(0, 0.5, prog(t, T(2, 'ha') - 0.2, 0.9, easeIO));
+  const hatch = prog(t, T(3, 're') - 0.1, 0.7, easeIO);
+  const mid = x0 + (x1 - x0) * 0.5;
+  return (
+    <div style={{position: 'absolute', left: 0, top: 0, opacity: a * out}}>
+      <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
+        <defs>
+          <pattern id="hatch" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="9" height="18" fill="rgba(224,164,58,.55)" />
+          </pattern>
+        </defs>
+        <rect x={x0} y={y} width={x1 - x0} height={h} fill="#26221D" stroke="#4A4339" strokeWidth={3} />
+        {Array.from({length: 30}).map((_, i) => (
+          <g key={i}>
+            <rect x={x0 + 10 + i * 29.3} y={y + 10} width={14} height={14} rx={3} fill="#141210" />
+            <rect x={x0 + 10 + i * 29.3} y={y + h - 24} width={14} height={14} rx={3} fill="#141210" />
+          </g>
+        ))}
+        {hatch > 0 ? <rect x={x0} y={y + 30} width={(mid - x0) * hatch} height={h - 60} fill="url(#hatch)" /> : null}
+        <line x1={x0 + (x1 - x0) * ph} x2={x0 + (x1 - x0) * ph} y1={y - 30} y2={y + h + 30} stroke={L.ink} strokeWidth={6} />
+        <text x={x0} y={y - 26} fontFamily="Inter, sans-serif" fontWeight={800} fontSize={26} letterSpacing="3" fill={L.soft}>THE SHOOT</text>
+        <text x={mid} y={y + h + 70} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={26} letterSpacing="3" fill={L.ink} opacity={prog(t, T(2, 'sh'), 0.3)}>HALFWAY</text>
+        <text x={(x0 + mid) / 2} y={y + h / 2 + 12} textAnchor="middle" fontFamily="Anton, Impact, sans-serif" fontSize={44} letterSpacing="2" fill={L.ink} opacity={hatch}>RE-RECORDED</text>
+      </svg>
+      <Tag text="Downey on Jimmy Kimmel Live" x={100} y={1110} t={t} t0={T(2, 'co') - 0.2} color="#111" bg={L.second} size={22} />
+    </div>
+  );
+};
 
-    <Headline t={t} t0={0} x={50} y={100} w={980} text="DOOM'S VOICE" color={L.ink} size={120} font="anton" />
-    <Headline t={t} t0={T(0, 'vo')} x={50} y={240} w={980} text="WAS BORROWED" color={L.accent} size={120} align="right" font="anton" />
-    <Quote t={t} t0={T(0, 'vo') + 0.2} x={50} y={420} w={980} src="Martin Cid Magazine, on Downey on Jimmy Kimmel Live" parts={[['Doctor Doom\u2019s voice came from ', null], ['a Latvian man working at his hotel in England', T(0, 'ho')]]} {...QB} />
-    <PClip k="gmaC" b={B.gmaC} t={t} t0={0} len={4.0} rot={-0.3} />
+const world = (t: number) => {
+  const waveOn = prog(t, -0.3, 0.6) * (1 - prog(t, S(4) - 0.2, 0.3)) + prog(t, S(5) - 0.2, 0.5);
+  const newShape = prog(t, T(2, 'co') - 0.1, 0.6, easeIO);
+  return (
+    <>
+      <Cut k="doomB" x={540} y={1240} h={920} t={t} t0={-0.6} from="none" exit={S(1) - 0.1} fade={0.14} />
+      <Tag text="Avengers: Doomsday" x={100} y={1170} t={t} t0={0.2} color={L.ink} bg="rgba(0,0,0,.55)" exit={S(1) - 0.1} />
+      <MapBoard t={t} />
+      <Tag text="Downey on Jimmy Kimmel Live" x={70} y={1220} t={t} t0={T(1, 'ki') - 0.1} color="#111" bg={L.second} size={22} exit={S(2) - 0.2} />
+      <Tape t={t} />
+      {/* the voice, along the bottom of the picture area */}
+      <Wave t={t} x0={100} x1={980} y={1390} amp={170} color="rgba(240,233,220,.55)" color2={L.second} shape={newShape} on={Math.min(1, waveOn)} split={t < S(3) ? 100 + 880 * 0.5 * prog(t, T(2, 'co') - 0.1, 1.0) + 440 * 0 : 100 + 880 * mix(0.5, 1, prog(t, T(3, 're') - 0.1, 0.7))} />
 
-    <Label t={t} t0={SC[1].start} x={60} y={1860} w={960} title="Downey on Jimmy Kimmel Live" sub="Pictured: Downey unmasks as Doom, Hall H, July 2024 · Disney press photo" L={L} size={34} />
-    <Quote t={t} t0={T(1, 'la') + 0.3} x={50} y={1990} w={980} src="Downey, via Martin Cid Magazine" parts={[['', null], ['completely copped', T(1, 'co')], [' this guy\u2019s actual dialect', null]]} {...QB} size={48} />
-    <Print k="rdjDoom" b={B.rdjDoom} t={t} t0={SC[1].start - 0.1} rot={0.4} pos="50% 30%" />
+      {/* his own words, with the source */}
+      <Cut k="rdjPress" x={560} y={1290} h={560} t={t} t0={S(4) - 0.15} from="right" exit={S(5) - 0.1} fade={0.14} />
+      <Type text="Part of me didn't want to go Eastern European." x={100} y={260} w={880} t={t} t0={T(4, 'em') + 0.15} size={74} color={L.ink} font="serif" stagger={0.11} hl={['Eastern', 'European.']} hlColor={L.second} exit={S(5) - 0.1} />
+      <Tag text="Downey to Empire, via ComicBookMovie.com" x={100} y={620} t={t} t0={T(4, 'em') + 0.3} color="#111" bg={L.second} size={22} exit={S(5) - 0.1} />
 
-    <Node t={t} t0={SC[2].start} x={90} y={3420} label="BUT, HE TOLD EMPIRE" color={L.accent} paper={L.paper} size={40} />
-    <Quote t={t} t0={T(2, 'em')} x={50} y={3490} w={980} src="Downey to Empire, via ComicBookMovie.com" parts={[['Part of me didn\u2019t want to ', null], ['go Eastern European', T(2, 'ea')], ['.', null]]} {...QB} size={48} />
-    <Print k="doomField" b={B.doomField} t={t} t0={SC[2].start - 0.1} rot={-0.4} pos="50% 30%" />
+      {/* the credit that isn't there */}
+      {t > S(5) - 0.2 ? (
+        <>
+          <div style={{position: 'absolute', left: 190, top: 520, width: 700, height: 300, border: '4px dashed rgba(240,233,220,.55)', opacity: prog(t, S(5) - 0.1, 0.4)}} />
+          <Tag text="Voice of Doom's accent" x={190} y={470} t={t} t0={S(5)} color={L.soft} bg="rgba(0,0,0,0)" size={24} />
+          <Tag text="No credit" x={540 - 110} y={640} t={t} t0={T(5, 'cr') - 0.1} color="#111" bg={L.ink} size={40} />
+          <Cut k="doomB" x={540} y={1300} h={430} t={t} t0={S(6) - 0.1} from="bottom" fade={0.14} />
+          <Tag text="Downey on Kimmel: bragging rights" x={190} y={860} t={t} t0={T(6, 'br') - 0.3} color="#111" bg={L.second} size={24} />
+        </>
+      ) : null}
+    </>
+  );
+};
 
-    <Node t={t} t0={SC[3].start} x={90} y={4970} label="FIRST: A VOICE NOTE" color={L.accent} paper={L.paper} size={40} />
-    <Quote t={t} t0={T(3, 'sp')} x={50} y={5040} w={980} src="Downey, via ComicBookMovie.com" parts={[['I laid down ', null], ['this voice note', T(3, 'vn')], [' of him addressing his people', null]]} {...QB} />
-    <PClip k="seatC" b={B.seatC} t={t} t0={SC[3].start - 0.05} len={2.6} rot={0.3} />
-
-    <Node t={t} t0={SC[4].start} x={90} y={6520} label="THEN, HALFWAY THROUGH" color={L.accent} paper={L.paper} size={40} />
-    <Quote t={t} t0={T(4, 'ha') - 0.1} x={50} y={6590} w={980} src="Martin Cid Magazine" parts={[['This happened ', null], ['about halfway through the shoot', T(4, 'ha') + 0.2]]} {...QB} />
-    <DrawnCard b={B.shoot} t={t} t0={SC[4].start} L={L} label="Illustration of what Downey describes" bg="#F7F1E6" rot={-0.3}>
-      <ShootBar t={t} />
-    </DrawnCard>
-
-    <Node t={t} t0={SC[6].start} x={90} y={8160} label="THE WORKER" color={L.accent} paper={L.paper} size={40} />
-    <Print k="doomPoster" b={B.doomPoster} t={t} t0={SC[6].start - 0.1} rot={0.3} pos="50% 30%" />
-    <Quote t={t} t0={T(6, 'no') - 0.2} x={50} y={8240} w={980} src="Martin Cid Magazine" parts={[['The man behind the voice gets ', null], ['no credit', T(6, 'no')], [' at the end of the film', null]]} {...QB} />
-    <Quote t={t} t0={T(6, 'br') - 0.5} x={110} y={9060} w={860} src="Martin Cid Magazine" parts={[['But he gets ', null], ['bragging rights', T(6, 'br')]]} {...QB} size={56} />
-  </>
-);
-
-export const Short: React.FC = () => <PaperFrame cam={cam} L={L} world={world} seed={5} />;
+export const Short: React.FC = () => <DFrame L={L} cam={cam} world={world} />;

@@ -19,32 +19,17 @@ export const CLAIMS = [
   claim("K5", "In Secret Wars #4 (1984) Doom orders 'Ultron--! Slay Kang!' and Kang answers 'You'll need me later, you fool!'. The words are in the panels shown; the article places the page in Secret Wars #4.", "primary_source_image", "cbr", "Secret Wars #4"),
   claim("K6", "In Avengers: Doomsday there is a burned miniature of Kang's helmet that Doom touches.", "secondary_source", "loopSmall", "a charred, burned miniature of Kang's helmet"),
 ];
-export const MAX_NARRATION_SECONDS = 34.5;
-export const MAX_VIDEO_SECONDS = 36;
-const tail = [
-  S("two", "But Doom's still standing, so by his own rule, they're two different men.", ["K3", "K5"]),
-  S("helmet", "And in Avengers: Doomsday, Doom keeps a miniature of Kang's helmet, burned.", ["K6"]),
-];
+export const MAX_NARRATION_SECONDS = 28;
+export const MAX_VIDEO_SECONDS = 30;
 export const VARIANTS = [
   [
     S("hook", "Doctor Doom once wondered if he was Kang.", ["K1", "K4"]),
-    S("meet", "In nineteen sixty-four, he met a pharaoh from the future, named Rama-Tut.", ["K1", "K2"]),
-    S("same", "What if, Doom asked, we're the same man?", ["K1"]),
-    S("rule", "And if one of them was slain, the other would perish too.", ["K3"]),
-    S("kang", "That pharaoh went on to become Kang the Conqueror.", ["K4"]),
-    S("slay", "Twenty years later, Doom gives an order: Ultron, slay Kang!", ["K5"]),
-    S("fool", "Kang begs: you'll need me later, you fool!", ["K5"]),
-    ...tail,
-  ],
-  [
-    S("hook", "Doctor Doom once wondered if he was Kang.", ["K1", "K4"]),
-    S("meet", "In nineteen sixty-four, he met a pharaoh named Rama-Tut.", ["K1"]),
-    S("same", "What if, Doom asked, we're the same man?", ["K1"]),
-    S("rule", "Then if one was slain, the other would perish.", ["K3"]),
-    S("kang", "That pharaoh went on to become Kang.", ["K4"]),
-    S("slay", "Twenty years later, Doom orders: Ultron, slay Kang!", ["K5"]),
-    S("fool", "You'll need me later, you fool!", ["K5"]),
-    ...tail,
+    S("meet", "In nineteen sixty-four, he met Rama-Tut, a future pharaoh who became Kang.", ["K2", "K4"]),
+    S("rule", "If they were the same man, killing one would kill the other.", ["K1", "K3"]),
+    S("slay", "In nineteen eighty-four, Doom ordered Ultron to slay Kang.", ["K5"]),
+    S("stand", "Doom was still standing.", ["K5"]),
+    S("two", "By his own rule, they were two different men.", ["K3", "K5"]),
+    S("helmet", "Yet in Doomsday, he keeps a burned miniature of Kang's helmet.", ["K6"]),
   ],
 ];
 export const META = {

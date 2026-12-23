@@ -1,35 +1,34 @@
-// betrayed Short 2: Spider-Man is in Doomsday, Tom Holland is not. Look: one comic page in ink-black space; Sony and
-// Marvel stills printed into its panels, Spider-Man's tinted green when he is frozen, a NOT CREDITED stamp, a roster
-// panel for the heroes no still shows. Stills via Bam Smack Pow, /Film and Looper; footage from Disney's own page.
+// betrayed Short 2 (v3): Spider-Man is in Avengers: Doomsday, Tom Holland isn't. Set: a wall of tall specimen frames
+// that the camera dollies along. Spider-Man is a cut-out from the still Bam Smack Pow ran with its piece (Sony); a green
+// resin layer rises over each frame as that hero is named. Heroes with no still here get an empty frame and a typed
+// name plate, never a stand-in picture. Deadpool and Wolverine are Marvel's 2024 still as Looper ran it.
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { makeChannel } from "../betrayed-marvel/engine.mjs";
 const HERE = dirname(fileURLToPath(import.meta.url));
 export default makeChannel({
   HERE,
-  look: "paper world after vox-style-video and the cinematic-camera skill (earlier comic page: Spider-Man's still printed in and tinted green as he freezes, Doom's castle, a roster panel of the frozen heroes, Deadpool and Wolverine, a question burst, Doom in footage; one camera over the page, yellow caption boxes",
+  look: "v3 directed: a specimen wall of tall frames, green resin rising over each named hero, empty frames with name plates where no still is used, a pull back to the whole wall and a push into Spider-Man's mask",
   MEDIA: {
-    spidey: { src: "images/slashfilm-spidey-00.jpg", credit: "SONY PICTURES VIA /FILM", rights: "Spider-Man: Brand New Day still (Sony Pictures), as published by /Film", subject: "Tom Holland's Spider-Man, masked (Spider-Man: Brand New Day still)" },
-    doomCastle: { src: "images/looper-small-06.jpg", credit: "MARVEL STUDIOS VIA LOOPER", rights: "Marvel Studios still as published by Looper", subject: "Doctor Doom with the Latverian witches behind him, in his castle" },
+    spideyB: { layer: "layers/spideyB.webp", src: "images/bsp-collection-00.jpg", credit: "SONY PICTURES VIA BAM SMACK POW", rights: "Spider-Man still (Sony Pictures), as published by Bam Smack Pow", subject: "Spider-Man, masked, cut from the still (BiRefNet matte)" },
     dpw: { src: "images/looper-eggs-01.jpg", credit: "MARVEL STUDIOS VIA LOOPER", rights: "Deadpool & Wolverine (2024) still, Marvel Studios, as published by Looper", subject: "Deadpool and Wolverine (Deadpool & Wolverine, 2024)" },
-    tracker: { src: "images/slashfilm-spidey-02.jpg", credit: "SONY PICTURES VIA /FILM", rights: "Spider-Man: Brand New Day still (Sony Pictures), as published by /Film", subject: "The Spidey tracker screen in Spider-Man: Brand New Day" },
-    doomC: { clip: true, src: "video/disney-doomsday-0.mp4", ss: 75.6, t: 2.0, vf: "crop=iw:ih*0.74", credit: "MARVEL STUDIOS FOOTAGE VIA DISNEY", rights: "Avengers: Doomsday footage in Disney's featurette on its own film page; muted", subject: "Doctor Doom, arms out, on a battlefield" },
   },
-  SCENE_PICS: [["spidey"], ["doomCastle"], ["spidey"], [], ["dpw"], ["tracker"], ["doomC"]],
+  SCENE_PICS: [["spideyB"], ["spideyB"], [], ["dpw"], ["spideyB"], ["spideyB", "dpw"], ["spideyB"]],
   BEATS: [
-    { th: ["^tom", 0.05], sp: ["^spider", 2.4] },
-    { ca: ["^castle", 0.6], co: ["^collected", 2.6] },
-    { fr: ["^frozen", 0.05], gm: ["^green", 0.6], ma: ["^masked", 1.6], cr: ["^credited", 2.8] },
-    { wa: ["^wanda", 0.05], cm: ["^captain", 1.0], ds: ["^doctor", 2.0], wo: ["^wong", 2.8] },
-    { dp: ["^deadpool", 0.05], su: ["^survived", 1.1], st: ["^stuck", 2.8] },
-    { wh: ["^why", 0.2], sm: ["^spider", 1.1], cl: ["^clear", 2.3] },
-    { sm: ["^spider", 0.3], mw: ["^mind", 2.3], tr: ["^trophies", 2.9] },
+    { ho: ["^holland", 0.3], sp: ["^spider", 2.4] },
+    { fr: ["^frozen", 0.3], gr: ["^green", 0.9], ma: ["^masked", 2.6], cr: ["^credited", 3.6] },
+    { sw: ["^scarlet", 0.8], cm: ["^captain", 1.8], mr: ["^monica", 2.6], ds: ["^strange", 3.6], wo: ["^wong", 4.3] },
+    { lo: ["^looper", 0.05], dp: ["^deadpool", 0.6], st: ["^stuck", 1.8] },
+    { go: ["^got", 0.6], cl: ["^clear", 1.6] },
+    { pr: ["^preserved", 1.6], mi: ["^mind", 2.3] },
+    { kn: ["^know", 1.4], wh: ["^who", 1.7] },
   ],
   CUES: [
-    { kind: "paper", i: 1, key: "ca", label: "the castle prints in", visual: "castle panel prints in", level: 0.4 },
-    { kind: "lowhit", i: 2, key: "cr", off: -0.04, label: "NOT CREDITED stamp", visual: "stamp on Spider-Man panel", level: 0.5 },
-    { kind: "shutter", i: 3, key: "wa", label: "roster", visual: "names appear on the roster panel" },
-    { kind: "paper", i: 4, key: "dp", label: "Deadpool and Wolverine", visual: "their panel prints in", level: 0.4 },
-    { kind: "lowhit", i: 5, key: "cl", off: -0.05, label: "question burst", visual: "a question burst pops", level: 0.45 },
+    { kind: "lowhit", i: 1, key: "gr", off: -0.1, label: "the resin rises", visual: "green resin rises over his frame", level: 0.35 },
+    { kind: "paper", i: 2, key: "sw", off: -0.4, label: "dolly along the wall", visual: "the camera dollies along the wall", level: 0.3 },
+    { kind: "snap", i: 3, key: "dp", label: "Deadpool and Wolverine", visual: "their frame fills green", level: 0.35 },
+    { kind: "ink", i: 4, key: "go", dur: 0.6, label: "the dashed path", visual: "a dashed path draws from the question mark" },
+    { kind: "paper", i: 5, key: "pr", off: -0.3, label: "pull back", visual: "the whole wall", level: 0.3 },
+    { kind: "lowhit", i: 6, key: "kn", off: -0.05, label: "push in", visual: "push into the mask", level: 0.4 },
   ],
 });

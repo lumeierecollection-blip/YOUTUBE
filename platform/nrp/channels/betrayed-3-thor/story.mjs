@@ -15,18 +15,17 @@ export const CLAIMS = [
   claim("T5", "It is the one death in the film with visible blood.", "secondary_source", "loopDeaths", "This is the one death in the film with visible blood"),
   claim("T6", "Thor had promised he'd come home to his adopted daughter, Love.", "secondary_source", "loopDeaths", "Thor promised he'd come home to his adopted daughter, Love"),
 ];
-export const MAX_NARRATION_SECONDS = 34;
-export const MAX_VIDEO_SECONDS = 36;
+export const MAX_NARRATION_SECONDS = 28;
+export const MAX_VIDEO_SECONDS = 30;
 export const VARIANTS = [
   [
-    S("hook", "Thor had Doctor Doom beaten, so why did he stop?", ["T1"]),
-    S("power", "With all of Odin's power, he could have killed him.", ["T2"]),
-    S("mask", "Then he pulled off Doom's mask.", ["T3"]),
-    S("face", "Under it was Tony Stark's face.", ["T3"]),
-    S("blast", "Thor hesitated, and Doom blasted him through the chest.", ["T4"]),
-    S("blood", "It's the only death in the film with visible blood.", ["T5"]),
-    S("love", "He'd promised his daughter, Love, he'd come home.", ["T6"]),
-    S("end", "He stopped for a face he knew.", ["T3"]),
+    S("hook", "Thor had Doom beaten.", ["T1"]),
+    S("power", "With all of Odin's power, Looper says, he could have killed him.", ["T2"]),
+    S("mask", "Then he pulled off the mask and saw Tony Stark's face.", ["T3"]),
+    S("blast", "He hesitated, and Doom blasted him through the chest.", ["T3", "T4"]),
+    S("blood", "It's the one death in the film with visible blood.", ["T5"]),
+    S("love", "Thor had promised his daughter, Love, he'd come home.", ["T6"]),
+    S("end", "He lost because he saw a face he knew.", ["T3", "T4"]),
   ],
 ];
 export const META = {

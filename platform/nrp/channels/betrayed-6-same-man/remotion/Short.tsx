@@ -1,83 +1,120 @@
-// betrayed Short 6: Doctor Doom once wondered if he was Kang. The paper world (paper.tsx, after vox-style-video and the
-// cinematic-camera skill) on old-newsprint paper: the real comic panels from Fantastic Four Annual #2 (1964) and Secret
-// Wars #4 (1984) as whole colour prints, dated nodes on a green thread (Doom) twisted with a violet one (Kang) that is cut
-// when Kang is shot, the panels' own words set beside them with a highlight as they are said, then 2026 and the film.
+// betrayed Short 6 (v3): Doctor Doom once wondered if he was Kang. Set: a lightbox with the real comic pages on it.
+// The 1964 panels come in as pages; a marker strokes the balloon that carries each line. Under the pages a plain logic
+// diagram (DOOM = KANG?) builds from Doom's own rule; in 1984 the Kang side greys out when Ultron fires, Doom still
+// stands, and the equals sign breaks. Then a match cut from the comic Doom to the film's Doom in his castle.
+// Motion is there to show cause and effect; the panels are never zoomed or animated, only placed.
 import React from 'react';
-import {T, SC, camera, Box, Quote} from './kit';
-import {Look, Print, PClip, Label, Headline, Node, Thread, PaperFrame, Pt} from './paper';
+import {T, SC, Box, Clip} from './kit';
+import {DLook, DFrame, Photo, Draw, Tag, Type, dcam, prog, mix, easeIO} from './directed';
 
-const L: Look = {paper: '#EEE7D6', ink: '#15130F', accent: '#1F8A55', second: '#7A3FC4'};
+const L: DLook = {bg: '#16181C', ink: '#F2EEE4', accent: '#3FBF6B', second: '#9B6BE0', soft: 'rgba(242,238,228,.55)'};
+const MARK = 'rgba(255,214,0,.55)';
 const B: Record<string, Box> = {
-  faces: {x: 50, y: 640, w: 980, h: 925},
-  space: {x: 50, y: 1990, w: 980, h: 900},
-  rama: {x: 470, y: 2530, w: 560, h: 506},
-  whatif: {x: 50, y: 3470, w: 980, h: 935},
-  rule: {x: 120, y: 4820, w: 840, h: 1000},
-  kangQ: {x: 50, y: 6230, w: 980, h: 900},
-  order: {x: 50, y: 7570, w: 310, h: 950},
-  blast: {x: 385, y: 7570, w: 310, h: 950},
-  stands: {x: 720, y: 7570, w: 310, h: 950},
-  hall: {x: 50, y: 9180, w: 980, h: 1000},
+  faces: {x: 80, y: 420, w: 920, h: 864},
+  rama: {x: 120, y: 470, w: 900, h: 813},
+  kangQ: {x: 640, y: 1290, w: 330, h: 226},
+  rule: {x: 240, y: 230, w: 600, h: 714},
+  order: {x: 118, y: 220, w: 270, h: 826},
+  blast: {x: 404, y: 220, w: 270, h: 913},
+  stands: {x: 690, y: 220, w: 272, h: 902},
+  hall: {x: 60, y: 350, w: 960, h: 1040},
 };
-const QB = {bg: '#FBF9F4', size: 38};
-const FO = T(6, 'fo');
+const S = (i: number) => SC[i].start;
 
-const cam = camera([
-  {at: 0, fx: 540, fy: 1050, z: 1.0, travel: 0},
-  {at: SC[1].start + 0.25, fx: 540, fy: 2560, z: 1.0, travel: 0.7},
-  {at: SC[2].start + 0.25, fx: 540, fy: 4000, z: 1.0, travel: 0.7},
-  {at: SC[3].start + 0.25, fx: 540, fy: 5380, z: 1.0, travel: 0.7},
-  {at: SC[4].start + 0.25, fx: 540, fy: 6760, z: 1.0, travel: 0.7},
-  {at: SC[5].start + 0.25, fx: 540, fy: 8100, z: 1.0, travel: 0.7},
-  {at: T(5, 'sl'), fx: 300, fy: 8050, z: 1.3, travel: 0.5},
-  {at: SC[6].start + 0.2, fx: 560, fy: 8050, z: 1.3, travel: 0.4},
-  {at: SC[7].start + 0.2, fx: 640, fy: 8250, z: 1.0, travel: 0.5},
-  {at: SC[8].start + 0.25, fx: 540, fy: 9700, z: 1.0, travel: 0.7},
-  {at: T(8, 'bu') + 0.4, fx: 540, fy: 6200, z: 0.36, travel: 1.0},
+// camera: the lightbox is one sheet; small reframes only, a slight push for the conclusion
+const cam = dcam([
+  {at: 0, x: 540, y: 960, z: 1},
+  {at: S(5) + 0.2, x: 540, y: 1100, z: 1.08, travel: 0.6},
+  {at: S(6) + 0.05, x: 540, y: 960, z: 1, travel: 0.35},
 ]);
 
-// two threads twisted together down the left margin, from 1964 to 1984
-const twist = (sign: number): Pt[] => Array.from({length: 30}, (_, i) => [90 + sign * 16 * Math.sin(i * 1.1), 1565 + i * 205] as Pt);
-const twTimes = (n: number) => Array.from({length: n}, (_, i) => SC[1].start - 0.3 + (i / (n - 1)) * (SC[5].start + 0.2 - SC[1].start));
+/** the logic diagram: two nodes, the link between them, and what happens to each */
+const Logic: React.FC<{t: number}> = ({t}) => {
+  const t0 = T(2, 'sa') - 0.15;
+  if (t < t0 - 0.1 || t > S(6) + 0.3) return null;
+  const out = 1 - prog(t, S(6) - 0.1, 0.35, easeIO);
+  const y = 1300;
+  const dx = 270;
+  const kangGone = prog(t, T(3, 'ka'), 0.5);
+  const doomLit = prog(t, T(4, 'st') - 0.1, 0.4);
+  const broken = prog(t, T(5, 'tw') - 0.1, 0.35);
+  const node = (cx: number, label: string, color: string, grey: number, lit: number, at: number) => {
+    const p = prog(t, at, 0.45);
+    const r = 112;
+    const col = grey > 0 ? `rgba(120,120,120,${mix(1, 0.55, grey)})` : color;
+    return (
+      <g opacity={p} transform={`translate(${cx} ${y + (1 - p) * 30})`}>
+        <circle r={r + lit * 14} fill="none" stroke={L.accent} strokeWidth={4} opacity={lit * 0.7} />
+        <circle r={r} fill="rgba(10,10,12,.7)" stroke={col} strokeWidth={7} />
+        <text y={16} textAnchor="middle" fontFamily="Anton, Impact, sans-serif" fontSize={56} fill={grey > 0 ? '#8a8a8a' : L.ink} letterSpacing="2">{label}</text>
+        {grey > 0 ? <path d={`M ${-r * 0.7} ${-r * 0.7} L ${-r * 0.7 + 1.4 * r * grey} ${-r * 0.7 + 1.4 * r * grey}`} stroke="#E04848" strokeWidth={10} strokeLinecap="round" /> : null}
+      </g>
+    );
+  };
+  const eq = prog(t, T(2, 'sa'), 0.4);
+  return (
+    <div style={{position: 'absolute', left: 0, top: 0, opacity: out}}>
+      <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
+        {node(540 - dx, 'DOOM', L.accent, 0, doomLit, t0)}
+        {node(540 + dx, 'KANG', L.second, kangGone, 0, t0 + 0.12)}
+        <g opacity={eq} transform={`translate(540 ${y})`}>
+          <rect x={-60} y={-24} width={120} height={14} rx={4} fill={L.ink} transform={`translate(0 ${-broken * 10}) rotate(${-broken * 8})`} />
+          <rect x={-60} y={10} width={120} height={14} rx={4} fill={L.ink} transform={`translate(0 ${broken * 10}) rotate(${broken * 8})`} />
+          {broken > 0 ? <path d="M 34 -62 L -34 62" stroke="#E04848" strokeWidth={12} strokeLinecap="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - broken} /> : null}
+        </g>
+      </svg>
+      <Tag text="If one is slain, both perish" x={330} y={1446} t={t} t0={T(2, 'ki') - 0.05} color="#111" bg="rgba(255,214,0,.95)" size={26} exit={T(5, 'tw')} />
+    </div>
+  );
+};
 
 const world = (t: number) => (
   <>
-    <Thread t={t} color={L.accent} pts={[...twist(1), [90, 9180]]} ts={[...twTimes(30), SC[8].start]} width={6} />
-    {t < FO ? <Thread t={t} color={L.second} pts={twist(-1)} ts={twTimes(30)} width={6} /> : <Thread t={t} color={L.second} pts={twist(-1).slice(0, 29)} ts={twTimes(29)} width={6} opacity={0.35} />}
+    {/* 1964: the face-to-face panel, then Rama-Tut's panel laid over it */}
+    <Photo k="faces" b={B.faces} t={t} t0={-0.6} from="bottom" border={14} dim={t > T(1, 'ra') - 0.2 ? 0.35 : 0} exit={S(2) - 0.25} />
+    <Tag text="Fantastic Four Annual #2 · 1964" x={B.faces.x} y={B.faces.y + B.faces.h + 18} t={t} t0={0.4} color={L.ink} bg="rgba(0,0,0,.55)" exit={T(1, 'ra') - 0.2} />
+    <Photo k="rama" b={B.rama} t={t} t0={T(1, 'ra') - 0.25} from="right" border={14} exit={S(2) - 0.25} />
+    {t < S(2) - 0.2 ? (
+      <>
+        {/* marker around Rama-Tut on his own panel */}
+        <Draw d="M 150 571 L 594 571" t={t} t0={T(1, 'ph') - 0.25} dur={0.35} color={MARK} width={30} cap="butt" opacity={0.85} />
+        <Draw d="M 150 603 L 540 603" t={t} t0={T(1, 'ph') + 0.05} dur={0.3} color={MARK} width={30} cap="butt" opacity={0.85} />
+        <Draw d="M 430 1240 C 470 1330, 560 1390, 632 1400" t={t} t0={T(1, 'ka') - 0.35} dur={0.35} color={L.second} width={7} />
+        <Photo k="kangQ" b={B.kangQ} t={t} t0={T(1, 'ka') - 0.1} from="left" border={8} />
+        <Tag text="Became Kang" x={B.kangQ.x} y={B.kangQ.y - 44} t={t} t0={T(1, 'ka')} color="#fff" bg={L.second} size={22} />
+      </>
+    ) : null}
 
-    <Headline t={t} t0={0} x={50} y={100} w={980} text="WAS DOOM" color={L.ink} size={120} font="anton" />
-    <Headline t={t} t0={T(0, 'ka') - 0.1} x={50} y={240} w={980} text="KANG?" color={L.second} size={120} align="right" font="anton" />
-    <Quote t={t} t0={T(0, 'wo') - 0.2} x={50} y={420} w={980} src="Comics Archeology, on Fantastic Four Annual #2" parts={[['Doom suggests that he and Rama-Tut might be ', null], ['the same person', T(0, 'ka')]]} {...QB} />
-    <Print k="faces" b={B.faces} t={t} t0={0} rot={-0.4} pos="50% 50%" />
+    {/* the rule, in Doom's own balloon */}
+    <Photo k="rule" b={B.rule} t={t} t0={S(2) - 0.15} from="bottom" border={14} exit={S(3) - 0.35} />
+    {t < S(3) - 0.3 ? (
+      <>
+        <Draw d="M 338 448 L 742 448" t={t} t0={T(2, 'sa') - 0.2} dur={0.4} color={MARK} width={30} cap="butt" opacity={0.85} />
+        <Draw d="M 300 474 L 724 474" t={t} t0={T(2, 'ki') - 0.1} dur={0.35} color={MARK} width={30} cap="butt" opacity={0.85} />
+        <Draw d="M 300 499 L 704 499" t={t} t0={T(2, 'ki') + 0.25} dur={0.35} color={MARK} width={30} cap="butt" opacity={0.85} />
+      </>
+    ) : null}
 
-    <Node t={t} t0={SC[1].start} x={90} y={1880} label="1964 · FANTASTIC FOUR ANNUAL #2" color={L.accent} paper={L.paper} size={34} />
-    <Print k="space" b={B.space} t={t} t0={SC[1].start - 0.1} rot={0.3} pos="50% 50%" />
-    <Print k="rama" b={B.rama} t={t} t0={T(1, 'ra') - 0.3} rot={-1.6} pos="50% 50%" />
-    <Label t={t} t0={T(1, 'ph')} x={60} y={2920} w={420} title="Rama-Tut" sub="A pharaoh from the future" L={L} size={44} color={L.second} />
+    {/* 1984: three strips of the Secret Wars #4 page, laid left to right as they happen */}
+    <Photo k="order" b={B.order} t={t} t0={S(3) - 0.2} from="left" border={10} dim={t > S(5) ? 0.45 : 0} exit={S(6) - 0.15} />
+    <Tag text="Secret Wars #4 · 1984" x={B.order.x} y={1066} t={t} t0={S(3) + 0.2} color={L.ink} bg="rgba(0,0,0,.55)" exit={S(4)} />
+    {t < S(6) - 0.15 ? (
+      <>
+        <Draw d="M 288 902 L 376 902" t={t} t0={T(3, 'ul') - 0.1} dur={0.25} color={MARK} width={24} cap="butt" opacity={0.9} />
+        <Draw d="M 288 928 L 376 928" t={t} t0={T(3, 'sl') - 0.1} dur={0.25} color={MARK} width={24} cap="butt" opacity={0.9} />
+      </>
+    ) : null}
+    <Photo k="blast" b={B.blast} t={t} t0={T(3, 'ka') - 0.15} from="top" border={10} dim={t > S(5) ? 0.45 : 0} exit={S(6) - 0.15} />
+    <Photo k="stands" b={B.stands} t={t} t0={S(4) - 0.1} from="right" border={10} exit={S(6) - 0.15} />
 
-    <Quote t={t} t0={SC[2].start} x={50} y={3260} w={980} src="Doom, in the panel shown" parts={[['What if Rama Tut and Doctor Doom are ', null], ['the same man', T(2, 'sa')], ['??', null]]} {...QB} />
-    <Print k="whatif" b={B.whatif} t={t} t0={SC[2].start - 0.1} rot={-0.3} pos="50% 50%" />
+    <Logic t={t} />
 
-    <Quote t={t} t0={SC[3].start} x={50} y={4560} w={980} src="Doom, in the panel shown" parts={[['if either of us is slain, then ', null], ['the other, too, will perish', T(3, 'ot')], ['!', null]]} {...QB} />
-    <Print k="rule" b={B.rule} t={t} t0={SC[3].start - 0.1} rot={0.4} pos="50% 30%" />
-
-    <Quote t={t} t0={SC[4].start} x={50} y={6010} w={980} src="CBR" parts={[['Doom meets Rama-Tut while Rama-Tut was on his way to ', null], ['become Kang the Conqueror', T(4, 'ka')]]} {...QB} />
-    <Print k="kangQ" b={B.kangQ} t={t} t0={SC[4].start - 0.1} rot={-0.3} pos="50% 25%" />
-    <Label t={t} t0={T(4, 'ka')} x={60} y={7150} w={960} title="Kang on film" sub="Jonathan Majors in Ant-Man and the Wasp: Quantumania · Marvel Studios still" L={L} size={34} color={L.second} />
-
-    <Node t={t} t0={SC[5].start} x={90} y={7360} label="1984 · SECRET WARS #4" color={L.accent} paper={L.paper} size={40} />
-    <Print k="order" b={B.order} t={t} t0={SC[5].start - 0.1} rot={-0.6} pos="50% 50%" />
-    <Print k="blast" b={B.blast} t={t} t0={SC[6].start - 0.2} rot={0.4} pos="50% 50%" />
-    <Print k="stands" b={B.stands} t={t} t0={SC[7].start - 0.2} rot={-0.3} pos="50% 50%" />
-    <Quote t={t} t0={T(5, 'ul') - 0.2} x={50} y={7420} w={520} src="Doom, in the panel" parts={[['Ultron--! ', null], ['Slay Kang', T(5, 'sl')], ['!', null]]} {...QB} />
-    <Quote t={t} t0={T(6, 'yo') - 0.1} x={330} y={8320} w={620} src="Kang, in the panel" parts={[['You\u2019ll need me later, ', null], ['you fool', FO], ['!', null]]} {...QB} />
-    <Headline t={t} t0={T(7, 'tw') - 0.2} x={50} y={8620} w={980} text="TWO DIFFERENT MEN" color={L.accent} size={110} align="center" font="anton" />
-    <Label t={t} t0={T(7, 'ru')} x={60} y={8760} w={960} title="By Doom's own rule" sub="Our reading of the panels; CBR calls the question unresolved." L={L} size={34} align="center" />
-
-    <Node t={t} t0={SC[8].start} x={90} y={8960} label="2026 · AVENGERS: DOOMSDAY" color={L.accent} paper={L.paper} size={36} />
-    <PClip k="hall" b={B.hall} t={t} t0={SC[8].start - 0.05} len={2.9} rot={0.3} />
-    <Quote t={t} t0={T(8, 'ke')} x={110} y={9880} w={860} src="Looper" parts={[['a charred, ', null], ['burned miniature of Kang\u2019s helmet', T(8, 'bu')]]} {...QB} />
+    {/* the film: the same face, sixty years on */}
+    <Clip k="hall" b={B.hall} t={t} t0={S(6) - 0.05} len={2.9} />
+    <Tag text="Avengers: Doomsday (2026)" x={B.hall.x} y={B.hall.y + B.hall.h + 16} t={t} t0={S(6) + 0.2} color={L.ink} bg="rgba(0,0,0,.55)" />
+    <Tag text="Quote: Looper" x={1020} y={B.hall.y + B.hall.h + 16} t={t} t0={T(6, 'bu') + 0.1} color="#111" bg="#F2C744" size={22} align="right" />
+    <Type text="a charred, burned miniature of Kang's helmet" x={90} y={196} w={900} t={t} t0={T(6, 'bu') - 0.2} size={50} color={L.ink} font="serif" hl={['burned', 'miniature']} hlColor="#F2C744" stagger={0.05} />
   </>
 );
 
-export const Short: React.FC = () => <PaperFrame cam={cam} L={L} world={world} seed={9} />;
+export const Short: React.FC = () => <DFrame L={L} cam={cam} world={world} bgLayer={() => <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 40%, #2B2F36 0%, #16181C 70%)'}} />} />;

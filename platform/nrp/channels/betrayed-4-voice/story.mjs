@@ -15,18 +15,18 @@ export const CLAIMS = [
   claim("V5", "Downey said he completely copped this guy's actual dialect, and re-recorded everything shot before it.", "primary_source", "kimmel", "completely copped this guy", "he re-recorded everything shot before it"),
   claim("V6", "The man behind the voice gets no credit at the end of the film, but he gets bragging rights, Downey said.", "primary_source", "kimmel", "The man behind the voice gets no credit at the end of the film", "But he gets bragging rights"),
 ];
-export const MAX_NARRATION_SECONDS = 40;
-export const MAX_VIDEO_SECONDS = 42;
+export const MAX_NARRATION_SECONDS = 28;
+export const MAX_VIDEO_SECONDS = 30;
 // One sentence per scene. It opens on where the voice was found, and ends on the man it came from.
 export const VARIANTS = [
   [
-    S("hook", "Robert Downey Junior found Doctor Doom's voice at his hotel in England.", ["V1"]),
-    S("man", "A man from Latvia worked there, and Downey says he completely copped his dialect.", ["V1", "V5"]),
-    S("empire", "Yet he told Empire that part of him didn't want to go Eastern European.", ["V2"]),
-    S("note", "He began with a speech he wrote for Doom, recorded as a voice note.", ["V3"]),
-    S("halfway", "Then, about halfway through the shoot, he heard the hotel worker.", ["V1", "V4"]),
-    S("redo", "So he re-recorded everything shot before that.", ["V5"]),
-    S("credit", "The worker gets no credit in the film, but Downey says he gets bragging rights.", ["V6"]),
+    S("hook", "Doom's accent came from a hotel worker.", ["V1"]),
+    S("man", "Downey told Kimmel it was a Latvian man at his hotel in England.", ["V1"]),
+    S("halfway", "About halfway through the shoot, he completely copped this guy's actual dialect.", ["V4", "V5"]),
+    S("redo", "Then he re-recorded everything he'd already shot.", ["V5"]),
+    S("empire", "He'd told Empire part of him didn't want to go Eastern European.", ["V2"]),
+    S("credit", "He gets no credit in the film.", ["V6"]),
+    S("brag", "But Downey says he gets bragging rights.", ["V6"]),
   ],
 ];
 export const META = {
