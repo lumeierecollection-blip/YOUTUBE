@@ -2,11 +2,11 @@
   "channel": "hidden-past",
   "production_run": "run-51318356105-1",
   "agent": "agent-hidden-past",
-  "stage": "blocked",
+  "stage": "failed",
   "status": "failed",
-  "timestamp": "2026-12-23T11:29:28.016Z",
+  "timestamp": "2026-12-23T11:29:30.672Z",
   "branch": "preview/hidden-past-kleinwalsertal-us",
   "commit": "8949f36736520a8a589287411e17a80378976148",
   "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51318356105#artifacts",
-  "issues": "narration runs 200.7 words a minute"
+  "error": "QA failed: narration runs 200.7 words a minute"
 }
