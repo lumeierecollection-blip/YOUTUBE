@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-23T13:50:25.811Z",
+  "rebuilt_at": "2026-12-23T13:55:58.292Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -118,21 +118,21 @@
     {
       "key": "hidden-past",
       "agent": "agent-hidden-past",
-      "stage": "failed",
-      "status": "failed",
-      "at": "2026-12-23T13:50:25.297Z",
-      "branch": "preview/hidden-past-poland-moved-us",
-      "commit": "56ace876",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51344097769#artifacts)",
-      "sheet": "[contact-sheet.jpg](hidden-past/run-51344097769-1/contact-sheet.jpg)",
-      "scenes": "[scene-s1.jpg](hidden-past/run-51344097769-1/scene-s1.jpg) [scene-s2.jpg](hidden-past/run-51344097769-1/scene-s2.jpg) [scene-s3.jpg](hidden-past/run-51344097769-1/scene-s3.jpg) [scene-s4.jpg](hidden-past/run-51344097769-1/scene-s4.jpg)",
+      "stage": "started",
+      "status": "running",
+      "at": "2026-12-23T13:55:10.828Z",
+      "branch": "preview/hidden-past-campione-us",
+      "commit": "1a692e67",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51348954753#artifacts)",
+      "sheet": "",
+      "scenes": "",
       "voice": "",
       "script": "",
-      "plan": "[scene-plan.json](hidden-past/run-51344097769-1/scene-plan.json)",
-      "qa": "[qa-report.json](hidden-past/run-51344097769-1/qa-report.json)",
-      "blocker": "QA failed: narration runs 220.9 words a minute",
+      "plan": "",
+      "qa": "",
+      "blocker": "",
       "lastOk": "2026-12-23T13:47:43.762Z",
-      "run": "run-51344097769-1"
+      "run": "run-51348954753-1"
     },
     {
       "key": "red-space-facts",
