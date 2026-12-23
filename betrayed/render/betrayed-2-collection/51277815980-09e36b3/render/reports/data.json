@@ -1,0 +1,498 @@
+{
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "Tom Holland never shows up in Avengers: Doomsday, yet Spider-Man does.",
+      "start": 0,
+      "end": 4.92,
+      "b": {
+        "ho": 0.3,
+        "sp": 3.4
+      },
+      "credit": "SONY PICTURES VIA BAM SMACK POW  ·  MARVEL STUDIOS · SPECIAL LOOK VIA DISNEY",
+      "pics": [
+        "spideyB",
+        "throneS"
+      ],
+      "said": [
+        "ho",
+        "sp"
+      ]
+    },
+    {
+      "id": "frozen",
+      "text": "He's frozen in green magic in Doom's castle, masked and uncredited.",
+      "start": 4.92,
+      "end": 9.92,
+      "b": {
+        "fr": 0.14,
+        "gr": 0.76,
+        "ma": 2.88,
+        "cr": 3.5
+      },
+      "credit": "SONY PICTURES VIA BAM SMACK POW",
+      "pics": [
+        "spideyB"
+      ],
+      "said": [
+        "fr",
+        "gr",
+        "ma",
+        "cr"
+      ]
+    },
+    {
+      "id": "wall",
+      "text": "Scarlet Witch, Captain Marvel, Monica Rambeau, Doctor Strange and Wong are collected too.",
+      "start": 9.92,
+      "end": 15.46,
+      "b": {
+        "sw": 0.02,
+        "cm": 0.66,
+        "mr": 1.8,
+        "ds": 2.7,
+        "wo": 3.66
+      },
+      "credit": "",
+      "pics": [],
+      "said": [
+        "sw",
+        "cm",
+        "mr",
+        "ds",
+        "wo"
+      ]
+    },
+    {
+      "id": "alive",
+      "text": "Looper says Deadpool and Wolverine are stuck there too.",
+      "start": 15.46,
+      "end": 18.88,
+      "b": {
+        "dp": 0.56,
+        "st": 2.1,
+        "lo": 0.02
+      },
+      "credit": "MARVEL STUDIOS VIA LOOPER",
+      "pics": [
+        "dpw"
+      ],
+      "said": [
+        "dp",
+        "st",
+        "lo"
+      ]
+    },
+    {
+      "id": "why",
+      "text": "How Doom got to Spider-Man still isn't clear.",
+      "start": 18.88,
+      "end": 21.96,
+      "b": {
+        "go": 0.34,
+        "cl": 2.14
+      },
+      "credit": "SONY PICTURES VIA BAM SMACK POW",
+      "pics": [
+        "spideyB"
+      ],
+      "said": [
+        "go",
+        "cl"
+      ]
+    },
+    {
+      "id": "wiped",
+      "text": "But Looper calls these heroes mind-wiped.",
+      "start": 21.96,
+      "end": 24.76,
+      "b": {
+        "mi": 1.48
+      },
+      "credit": "SONY PICTURES VIA BAM SMACK POW  ·  MARVEL STUDIOS VIA LOOPER",
+      "pics": [
+        "spideyB",
+        "dpw"
+      ],
+      "said": [
+        "mi"
+      ]
+    },
+    {
+      "id": "close",
+      "text": "So this Spider-Man may not even know who he is.",
+      "start": 24.76,
+      "end": 28.88,
+      "b": {
+        "kn": 1.52,
+        "wh": 1.82
+      },
+      "credit": "SONY PICTURES VIA BAM SMACK POW",
+      "pics": [
+        "spideyB"
+      ],
+      "said": [
+        "kn",
+        "wh"
+      ]
+    }
+  ],
+  "photos": {
+    "throneS": {
+      "aspect": 2.3881,
+      "kind": "photo"
+    },
+    "spideyB": {
+      "aspect": 0.7897,
+      "kind": "layer"
+    },
+    "dpw": {
+      "aspect": 1.7808,
+      "kind": "photo"
+    }
+  },
+  "words": [
+    {
+      "text": "Tom",
+      "start": 0,
+      "end": 0.3
+    },
+    {
+      "text": "Holland",
+      "start": 0.3,
+      "end": 0.58
+    },
+    {
+      "text": "never",
+      "start": 0.58,
+      "end": 1.06
+    },
+    {
+      "text": "shows",
+      "start": 1.06,
+      "end": 1.42
+    },
+    {
+      "text": "up",
+      "start": 1.42,
+      "end": 1.7
+    },
+    {
+      "text": "in",
+      "start": 1.7,
+      "end": 1.86
+    },
+    {
+      "text": "Avengers:",
+      "start": 1.86,
+      "end": 2.04
+    },
+    {
+      "text": "Doomsday,",
+      "start": 2.66,
+      "end": 2.74
+    },
+    {
+      "text": "yet",
+      "start": 3.28,
+      "end": 3.4
+    },
+    {
+      "text": "Spider-Man",
+      "start": 3.4,
+      "end": 4.08
+    },
+    {
+      "text": "does.",
+      "start": 4.08,
+      "end": 4.34
+    },
+    {
+      "text": "He's",
+      "start": 4.94,
+      "end": 5.06
+    },
+    {
+      "text": "frozen",
+      "start": 5.06,
+      "end": 5.28
+    },
+    {
+      "text": "in",
+      "start": 5.28,
+      "end": 5.68
+    },
+    {
+      "text": "green",
+      "start": 5.68,
+      "end": 5.92
+    },
+    {
+      "text": "magic",
+      "start": 5.92,
+      "end": 6.5
+    },
+    {
+      "text": "in",
+      "start": 6.5,
+      "end": 6.76
+    },
+    {
+      "text": "Doom's",
+      "start": 6.76,
+      "end": 7.2
+    },
+    {
+      "text": "castle,",
+      "start": 7.2,
+      "end": 7.44
+    },
+    {
+      "text": "masked",
+      "start": 7.8,
+      "end": 8.02
+    },
+    {
+      "text": "and",
+      "start": 8.02,
+      "end": 8.42
+    },
+    {
+      "text": "uncredited.",
+      "start": 8.42,
+      "end": 8.88
+    },
+    {
+      "text": "Scarlet",
+      "start": 9.94,
+      "end": 9.94
+    },
+    {
+      "text": "Witch,",
+      "start": 9.94,
+      "end": 10.18
+    },
+    {
+      "text": "Captain",
+      "start": 10.58,
+      "end": 10.8
+    },
+    {
+      "text": "Marvel,",
+      "start": 10.8,
+      "end": 11.04
+    },
+    {
+      "text": "Monica",
+      "start": 11.72,
+      "end": 11.72
+    },
+    {
+      "text": "Rambeau,",
+      "start": 11.72,
+      "end": 12.5
+    },
+    {
+      "text": "Doctor",
+      "start": 12.5,
+      "end": 12.62
+    },
+    {
+      "text": "Strange",
+      "start": 12.62,
+      "end": 13.04
+    },
+    {
+      "text": "and",
+      "start": 13.54,
+      "end": 13.58
+    },
+    {
+      "text": "Wong",
+      "start": 13.58,
+      "end": 13.78
+    },
+    {
+      "text": "are",
+      "start": 13.78,
+      "end": 14.14
+    },
+    {
+      "text": "collected",
+      "start": 14.14,
+      "end": 14.42
+    },
+    {
+      "text": "too.",
+      "start": 14.42,
+      "end": 14.86
+    },
+    {
+      "text": "Looper",
+      "start": 15.48,
+      "end": 15.7
+    },
+    {
+      "text": "says",
+      "start": 15.7,
+      "end": 16.02
+    },
+    {
+      "text": "Deadpool",
+      "start": 16.02,
+      "end": 16.26
+    },
+    {
+      "text": "and",
+      "start": 16.26,
+      "end": 17.28
+    },
+    {
+      "text": "Wolverine",
+      "start": 17.28,
+      "end": 17.28
+    },
+    {
+      "text": "are",
+      "start": 17.28,
+      "end": 17.56
+    },
+    {
+      "text": "stuck",
+      "start": 17.56,
+      "end": 17.82
+    },
+    {
+      "text": "there",
+      "start": 17.82,
+      "end": 18.1
+    },
+    {
+      "text": "too.",
+      "start": 18.1,
+      "end": 18.36
+    },
+    {
+      "text": "How",
+      "start": 18.9,
+      "end": 18.98
+    },
+    {
+      "text": "Doom",
+      "start": 18.98,
+      "end": 19.22
+    },
+    {
+      "text": "got",
+      "start": 19.22,
+      "end": 19.52
+    },
+    {
+      "text": "to",
+      "start": 19.52,
+      "end": 19.68
+    },
+    {
+      "text": "Spider-Man",
+      "start": 19.68,
+      "end": 20.3
+    },
+    {
+      "text": "still",
+      "start": 20.3,
+      "end": 20.64
+    },
+    {
+      "text": "isn't",
+      "start": 20.64,
+      "end": 21.02
+    },
+    {
+      "text": "clear.",
+      "start": 21.02,
+      "end": 21.28
+    },
+    {
+      "text": "But",
+      "start": 21.98,
+      "end": 22.02
+    },
+    {
+      "text": "Looper",
+      "start": 22.02,
+      "end": 22.36
+    },
+    {
+      "text": "calls",
+      "start": 22.36,
+      "end": 22.64
+    },
+    {
+      "text": "these",
+      "start": 22.64,
+      "end": 22.96
+    },
+    {
+      "text": "heroes",
+      "start": 22.96,
+      "end": 23.44
+    },
+    {
+      "text": "mind-wiped.",
+      "start": 23.44,
+      "end": 24.78
+    },
+    {
+      "text": "So",
+      "start": 24.78,
+      "end": 24.88
+    },
+    {
+      "text": "this",
+      "start": 24.88,
+      "end": 25.02
+    },
+    {
+      "text": "Spider-Man",
+      "start": 25.02,
+      "end": 25.7
+    },
+    {
+      "text": "may",
+      "start": 25.7,
+      "end": 25.92
+    },
+    {
+      "text": "not",
+      "start": 25.92,
+      "end": 26.14
+    },
+    {
+      "text": "even",
+      "start": 26.14,
+      "end": 26.28
+    },
+    {
+      "text": "know",
+      "start": 26.28,
+      "end": 26.58
+    },
+    {
+      "text": "who",
+      "start": 26.58,
+      "end": 26.82
+    },
+    {
+      "text": "he",
+      "start": 26.82,
+      "end": 27.04
+    },
+    {
+      "text": "is.",
+      "start": 27.04,
+      "end": 27.28
+    }
+  ],
+  "fps": 30,
+  "duration": 28.88
+}
