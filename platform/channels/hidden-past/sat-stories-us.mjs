@@ -35,14 +35,14 @@ const NWA_SRC = {
   mn: { id: "mnopedia-northwest-angle", url: "https://www.mnhs.org/mnopedia/search/index/place/northwest-angle", name: "MNopedia (Minnesota Historical Society), Northwest Angle" },
   paris: { id: "avalon-treaty-of-paris-1783", url: "https://avalon.law.yale.edu/18th_century/paris.asp", name: "Treaty of Paris 1783, Avalon Project, Yale Law School" },
   conv: { id: "avalon-convention-of-1818", url: "https://avalon.law.yale.edu/19th_century/conv1818.asp", name: "Convention of 1818, Avalon Project, Yale Law School" },
-  em: { id: "explore-minnesota-northwest-angle", url: "https://www.exploreminnesota.com/regions/north-lakes/northwest-angle", name: "Explore Minnesota (state tourism office), Northwest Angle" },
+  mpr: { id: "mpr-news-northwest-angle-2017", url: "https://mprnews.org/story/2017/03/02/border-crossing-woes-may-trip-tourists-resorts-in-mns-northwest-angle", name: "MPR News, Border crossing woes may trip tourists, resorts in Minnesota's Northwest Angle (2017)" },
   wi: { id: "wiki-northwest-angle", url: "https://en.wikipedia.org/wiki/Northwest_Angle", api: "Northwest Angle" },
 };
 const nw = mk(NWA_SRC);
 const NWA_CLAIMS = [
-  nw("N1", "The Northwest Angle is farther north than any other part of the contiguous United States.", ["mn", "farther north than any other part of the contiguous United States"], ["em", "the northernmost part of the contiguous United States"], ["wi", "the only place in the contiguous United States north of the 49th parallel"]),
-  nw("N2", "The road to the Angle runs through Canada (Manitoba); entering it requires crossing the Canadian border coming and going.", ["em", "The route through Manitoba to the Angle"], ["em", "Entering the Angle through Canada requires crossing the Canadian border coming and going"]),
-  nw("N3", "An erroneous map was consulted while drafting the Treaty of Paris in 1783.", ["em", "an erroneous map consulted while drafting the Treaty of Paris in 1783"], ["mn", "They accepted map maker John Mitchell"]),
+  nw("N1", "The Northwest Angle is farther north than any other part of the contiguous United States.", ["mn", "farther north than any other part of the contiguous United States"], ["wi", "the only place in the contiguous United States north of the 49th parallel"]),
+  nw("N2", "To drive to the Angle from the rest of Minnesota you go through Canada and back, entering Manitoba near Roseau and Warroad.", ["mpr", "go through Canada and back"], ["mpr", "enter Manitoba from Minnesota near Roseau and Warroad"]),
+  nw("N3", "The negotiators relied on a map by John Mitchell.", ["mn", "They accepted map maker John Mitchell"]),
   nw("N4", "The 1783 Treaty of Paris ran the boundary through the Lake of the Woods to its most northwestern point, then due west to the Mississippi.", ["paris", "thence through the said lake to the most northwesternmost point thereof"], ["paris", "from thence on a due west course to the river Mississippi"]),
   nw("N5", "The map showed an egg-shaped Lake of the Woods with an obvious northwesternmost point.", ["mn", "depiction of an egg-shaped Lake of the Woods that had an obvious northwesternmost point"]),
   nw("N6", "The northernmost source of the Mississippi is south of the Lake of the Woods.", ["mn", "the northernmost source of the Mississippi was south of Lake of the Woods"]),
@@ -57,7 +57,7 @@ const NWA_SLOTS = [
   { id: "south", scene: 3, optional: true, variants: [V("But the Mississippi starts south of here, so that line could never reach it.", ["N6"]), V("But the Mississippi starts south of here.", ["N6"])] },
   { id: "fix", scene: 4, variants: [V("So in 1818, they ran the border straight down from that corner to the 49th parallel instead.", ["N7"]), V("So in 1818, the border ran straight down to the 49th parallel instead.", ["N7"])] },
   { id: "cut", scene: 5, optional: true, variants: [V("And that one short line cut this corner off from the rest of Minnesota.", ["N7"]), V("That short line cut this corner off.", ["N7"])] },
-  { id: "end", scene: 6, variants: [V("So today, driving to this part of Minnesota means crossing the Canadian border, and crossing it again on the way out.", ["N2"]), V("Driving here still means crossing Canada's border both ways.", ["N2"])] },
+  { id: "end", scene: 6, variants: [V("So to drive here from the rest of Minnesota, you still have to go through Canada and back.", ["N2"]), V("Driving here still means going through Canada and back.", ["N2"])] },
 ];
 const NWA_PARALLEL = [[-97.4, 49.0], [-93.4, 49.0]];
 const NWA_SCENES = [
@@ -78,12 +78,12 @@ const NWA_SCENES = [
   { kind: "cut", objective: "The piece east of the line fills red: cut off", background: "satellite imagery", cam: { at: [-94.95, 49.2], z: 9.5 },
     overlays: [{ k: "fill", geo: "angle", color: C.zone, outline: C.guide, opacity: 0.55, keep: true, t: 0.1 }, L([-94.93, 49.2], "Cut off", "zone", 0.6), L([-94.5, 49.55], "Canada", "country", 0.4), L([-95.3, 48.85], "Minnesota", "country", 0.5)] },
   { kind: "end", objective: "Pull back: the Angle against Canada, the road in from the north", background: "satellite imagery", cam: { at: [-95.0, 49.3], z: 8.7 },
-    overlays: [L([-94.95, 49.2], "Northwest Angle", "zone", 0.3), L([-95.5, 49.6], "Canada", "country", 0.4), L([-95.4, 48.85], "Minnesota", "country", 0.5), L([-94.95, 49.36], "Border crossed both ways", "place", 1.2, -60)] },
+    overlays: [L([-94.95, 49.2], "Northwest Angle", "zone", 0.3), L([-95.5, 49.6], "Canada", "country", 0.4), L([-95.4, 48.85], "Minnesota", "country", 0.5), L([-94.95, 49.36], "Through Canada and back", "place", 1.2, -60)] },
 ];
 const NWA_META = {
   title: "A Bad Map Cut Off This Piece of Minnesota",
   description: "The Northwest Angle is farther north than any other part of the lower 48, and the only road in runs through Canada. The 1783 treaty sent the border to the northwest corner of an egg-shaped Lake of the Woods drawn on a wrong map; the 1818 fix cut the Angle off."
-    + credits([NWA_SRC.mn.url, NWA_SRC.paris.url, NWA_SRC.conv.url, NWA_SRC.em.url]) + "\nBoundaries: © OpenStreetMap contributors (ODbL). The egg shown is a schematic, not the 1755 Mitchell map.\n\n#Shorts #geography #maps #Minnesota #HiddenPast",
+    + credits([NWA_SRC.mn.url, NWA_SRC.paris.url, NWA_SRC.conv.url, NWA_SRC.mpr.url]) + "\nBoundaries: © OpenStreetMap contributors (ODbL). The egg shown is a schematic, not the 1755 Mitchell map.\n\n#Shorts #geography #maps #Minnesota #HiddenPast",
   tags: ["Northwest Angle", "Minnesota", "Lake of the Woods", "border", "49th parallel", "Treaty of Paris 1783", "Convention of 1818", "maps", "geography", "Hidden Past"],
 };
 
@@ -91,16 +91,14 @@ const NWA_META = {
 const JU_SRC = {
   tt: { id: "tannheimertal-jungholz", url: "https://www.tannheimertal.com/en/my-valley/villages/jungholz", name: "Tannheimer Tal Tourism, Jungholz" },
   he: { id: "hidden-europe-jungholz", url: "https://hiddeneurope.eu/divided-loyalties-jungholz", name: "hidden europe magazine, Divided loyalties: Jungholz" },
-  ct: { id: "culture-trip-jungholz", url: "https://theculturetrip.com/europe/austria/articles/this-austrian-town-is-only-accessible-via-germany", name: "Culture Trip, This Austrian town is only accessible via Germany" },
   ao: { id: "atlas-obscura-jungholz", url: "https://www.atlasobscura.com/places/the-jungholz-quadripoint-jungholz-austria", name: "Atlas Obscura, The Jungholz Quadripoint" },
   wi: { id: "wiki-jungholz", url: "https://en.wikipedia.org/wiki/Jungholz", api: "Jungholz" },
 };
 const ju = mk(JU_SRC);
 const JU_CLAIMS = [
-  ju("J1", "Jungholz meets the rest of Austria at a single point, the summit of the Sorgschrofen.", ["ao", "meet at an infinitesimally small point at the summit of the mountain"], ["ct", "by a single spot"], ["wi", "connected to the rest of Austria by a single point"], ["wi", "at the summit of the mountain Sorgschrofen"]),
+  ju("J1", "Jungholz meets the rest of Austria at a single point, the summit of the Sorgschrofen.", ["ao", "meet at an infinitesimally small point at the summit of the mountain"], ["wi", "connected to the rest of Austria by a single point"], ["wi", "at the summit of the mountain Sorgschrofen"]),
   ju("J2", "Residents cannot travel to the rest of Austria without leaving Austria; access is only via Germany.", ["ao", "cannot physically travel from their homes to the rest of their country without leaving Austria"], ["wi", "access is only possible via Germany"]),
   ju("J3", "At the summit the borders form quadrants: Germany to the east and west, Austria to the north and south.", ["ao", "quadrants of Germany"]),
-  ju("J4", "In 1342 a German landowner sold the area to an Austrian.", ["ct", "a German landowner sold the area to an Austrian resident"], ["wi", "On 24 June 1342"]),
   ju("J5", "About 300 people live in Jungholz (population 311), a piece of Tyrol surrounded by the Allgau.", ["tt", "Population: 311"], ["tt", "surrounded by the Allg"]),
   ju("J6", "Before the euro, Jungholz did most of its business in German marks.", ["he", "did most of its business in German marks"], ["wi", "used the Deutsche Mark instead of the Austrian schilling"]),
   ju("J7", "Jungholz has both German and Austrian postal codes.", ["he", "both German and Austrian postal codes"], ["wi", "Letters to Jungholz can be addressed with either a German or an Austrian postal code"]),
@@ -112,10 +110,9 @@ const JU_SLOTS = [
   { id: "hook", scene: 0, variants: [V("This village in Austria only touches the rest of Austria at one single point, the top of this mountain.", ["J1"]), V("This Austrian village touches the rest of Austria at just one point, this mountaintop.", ["J1"])] },
   { id: "road", scene: 1, variants: [V("So every road out of town runs through Germany first.", ["J2"])] },
   { id: "quad", scene: 2, variants: [V("Right on the summit, the border splits into four quarters, Germany on two sides and Austria on the other two.", ["J3"]), V("On the summit, Germany and Austria meet in four quarters.", ["J3"])] },
-  { id: "why", scene: 3, variants: [V("It's Austrian because back in 1342, a German landowner sold this land to an Austrian.", ["J4"]), V("In 1342, a German landowner sold it to an Austrian.", ["J4"])] },
-  { id: "people", scene: 4, variants: [V("Today only about 300 people live here, almost completely surrounded by Germany.", ["J5", "J2"]), V("Only about 300 people live here.", ["J5"])] },
-  { id: "mark", scene: 5, optional: true, variants: [V("Before the euro, the village did most of its business in German marks.", ["J6"])] },
-  { id: "zip", scene: 6, variants: [V("And it still has two zip codes, one German and one Austrian.", ["J7"]), V("It even has a German and an Austrian zip code.", ["J7"])] },
+  { id: "people", scene: 3, variants: [V("Today only about 300 people live here, almost completely surrounded by Germany.", ["J5", "J2"]), V("Only about 300 people live here.", ["J5"])] },
+  { id: "mark", scene: 4, optional: true, variants: [V("Before the euro, the village did most of its business in German marks.", ["J6"])] },
+  { id: "zip", scene: 5, variants: [V("And it still has two zip codes, one German and one Austrian.", ["J7"]), V("It even has a German and an Austrian zip code.", ["J7"])] },
 ];
 const JU_SCENES = [
   { kind: "hook", objective: "Close on the Sorgschrofen summit: Jungholz (red) and the rest of Austria (blue) touching at one point", background: "satellite imagery", cam: { at: SUMMIT, z: 13.6 },
@@ -124,8 +121,6 @@ const JU_SCENES = [
     overlays: [...JU_FILLS(0.4), { k: "line", geo: "jungholzRoute", color: C.route, width: 7, d: 2.2, t: 0.2, arrow: true }, L(SCHW, "Rest of Austria", "place", 1.0, 40), L([JU_MID[0] - 0.03, JU_MID[1]], "Germany", "country", 0.6)] },
   { kind: "quad", objective: "The summit again, tighter: Germany east and west, Austria north and south", background: "satellite imagery", cam: { at: SUMMIT, z: 14.4 },
     overlays: [...JU_FILLS(0.5), { k: "point", at: SUMMIT, color: C.route, pulse: true, t: 0.2 }, L([SUMMIT[0] + 0.01, SUMMIT[1]], "Germany", "country", 0.5), L([SUMMIT[0] - 0.01, SUMMIT[1]], "Germany", "country", 0.8), L([SUMMIT[0], SUMMIT[1] + 0.006], "Austria", "country", 1.1), L([SUMMIT[0], SUMMIT[1] - 0.006], "Austria", "country", 1.4)] },
-  { kind: "why", objective: "Jungholz filled, the year of the sale on the map", background: "satellite imagery", cam: { at: JU, z: 13.0 },
-    overlays: [JU_FILLS(0.45)[0], L(JU, "Sold to an Austrian, 1342", "zone", 0.5, -40)] },
   { kind: "people", objective: "The village close up with its population", background: "satellite imagery", cam: { at: JU, z: 14.0 },
     overlays: [JU_FILLS(0.35)[0], L(JU, "About 300 people", "zone", 0.4, -40)] },
   { kind: "mark", objective: "The village with the currency label", background: "satellite imagery", cam: { at: JU, z: 13.4 },
@@ -136,24 +131,25 @@ const JU_SCENES = [
 const JU_META = {
   title: "This Village Touches Its Own Country at One Point",
   description: "Jungholz, in Austria's Tyrol, touches the rest of Austria at a single point, the summit of the Sorgschrofen, so the way out runs through Germany. About 300 people live there, and it has both German and Austrian postal codes."
-    + credits([JU_SRC.ao.url, JU_SRC.he.url, JU_SRC.ct.url, JU_SRC.tt.url]) + "\nBoundaries and route: © OpenStreetMap contributors (ODbL); the road shown is a computed route.\n\n#Shorts #geography #maps #Austria #HiddenPast",
+    + credits([JU_SRC.ao.url, JU_SRC.he.url, JU_SRC.tt.url]) + "\nBoundaries and route: © OpenStreetMap contributors (ODbL); the road shown is a computed route.\n\n#Shorts #geography #maps #Austria #HiddenPast",
   tags: ["Jungholz", "Austria", "Germany", "Tyrol", "Sorgschrofen", "border", "exclave", "geography", "maps", "Hidden Past"],
 };
 
 // ---------------------------------------------------------------- Baarle, Belgium and the Netherlands
 const BA_SRC = {
   bt: { id: "brussels-times-baarle", url: "https://www.brusselstimes.com/art-culture/1987760/hidden-belgium-the-house-with-a-border-running-through-the-front-door/", name: "The Brussels Times, Hidden Belgium: the house with a border through the front door" },
-  bu: { id: "smith-baarle", url: "https://ontology.buffalo.edu/smith/baarle.htm", name: "Barry Smith, University at Buffalo, Baarle-Nassau and Baarle-Hertog" },
+  gem: { id: "baarle-hertog-municipality-enclaves", url: "https://www.baarle-hertog.be/30-enclaves", name: "Municipality of Baarle-Hertog, 30 enclaves" },
+  vb: { id: "visit-baarle-history", url: "https://www.visitbaarle.com/informatie/geschiedenis", name: "Visit Baarle (tourist office), Geschiedenis" },
   wi: { id: "wiki-baarle-hertog", url: "https://en.wikipedia.org/wiki/Baarle-Hertog", api: "Baarle-Hertog" },
 };
 const ba = mk(BA_SRC);
 const BA_CLAIMS = [
-  ba("A1", "There are 22 Belgian enclaves inside the Netherlands.", ["bt", "22 tiny Belgian enclaves are located within the Netherlands"], ["wi", "there are 22 Belgian exclaves fully within the Netherlands"]),
+  ba("A1", "There are 22 Belgian enclaves inside the Netherlands.", ["bt", "22 tiny Belgian enclaves are located within the Netherlands"], ["gem", "De 22 Belgische enclaves van Baarle-Hertog zijn volledig omringd door het Nederlandse Baarle-Nassau"], ["wi", "there are 22 Belgian exclaves fully within the Netherlands"]),
   ba("A2", "Seven Dutch enclaves sit inside the Belgian enclaves.", ["bt", "seven Dutch enclaves sitting inside the Belgian enclaves"], ["wi", "There are also seven Dutch enclaves within the Belgian exclaves"]),
-  ba("A3", "The split goes back to medieval arrangements around 1198 between the Lord of Breda and the Duke of Brabant.", ["bu", "were thus created around 1198"], ["wi", "between the Lords of Breda and the Dukes of Brabant"]),
-  ba("A4", "The Treaty of Maastricht of 1843 delimited the boundary between the Netherlands and Belgium.", ["bu", "The Treaty of Maastricht of 1843 delimited the boundary between the Netherlands and Belgium"]),
+  ba("A3", "The split goes back to 1198, when the lord of Breda sided with the Duke of Brabant; that seeded the enclaves.", ["vb", "kiest in 1198 de zijde van de hertog van Brabant"], ["vb", "kiem van de enclavesituatie"], ["wi", "between the Lords of Breda and the Dukes of Brabant"]),
+  ba("A4", "The border between the Netherlands and Belgium was set in 1843, around the cluster of enclaves.", ["vb", "in 1843 de grens tussen Nederland en Belgi"], ["vb", "Daar bevond zich immers een cluster van enclaves"], ["wi", "the Treaty of Maastricht in 1843"]),
   ba("A5", "The border runs straight through a front door.", ["bt", "runs straight through the front door"]),
-  ba("A6", "Each house is deemed to pay taxes in the country where its front door is located.", ["bu", "As each house is deemed to pay taxes in the country where its front door is located"]),
+  ba("A6", "At one house there is a Belgian flag on one side of the door and a Dutch flag on the other.", ["bt", "a Belgian flag on one side of the door and a Dutch flag on the other"]),
 ];
 const BA_TOWN = GEO_BA.coords["Baarle-Hertog"];
 const BA_BIG = (() => { const p = [...GEO_BA.belgianExclaves.geometry.coordinates].sort((a, b) => b[0].length - a[0].length)[0][0]; return [p.reduce((s, q) => s + q[0], 0) / p.length, p.reduce((s, q) => s + q[1], 0) / p.length]; })();
@@ -162,10 +158,10 @@ const BA_FILLS = (o = 0.5) => [{ k: "fill", geo: "baarleBE", color: C.zone, outl
 const BA_SLOTS = [
   { id: "hook", scene: 0, variants: [V("This red patch is Belgium, completely surrounded by the Netherlands, and it's one of twenty-two.", ["A1"]), V("This red patch is Belgium, surrounded by the Netherlands, and there are twenty-two of them.", ["A1"])] },
   { id: "holes", scene: 1, variants: [V("Those blue holes inside them are the Netherlands again, seven Dutch pieces sitting inside the Belgian ones.", ["A2"]), V("And the blue holes inside them are Dutch again, seven of them.", ["A2"])] },
-  { id: "why", scene: 2, variants: [V("It started with medieval land deals between local lords, around the year 1198.", ["A3"]), V("It goes back to medieval land deals around 1198.", ["A3"])] },
-  { id: "treaty", scene: 3, variants: [V("When a treaty finally drew the border in 1843, it kept the whole patchwork.", ["A4"]), V("An 1843 treaty finally drew the border, patchwork and all.", ["A4"])] },
+  { id: "why", scene: 2, variants: [V("It goes back to 1198, when a local lord picked a side in a medieval feud.", ["A3"]), V("It goes back to a medieval feud in 1198.", ["A3"])] },
+  { id: "treaty", scene: 3, variants: [V("When the border was finally set in 1843, it had to go around the whole cluster.", ["A4"]), V("In 1843 the border was set around the whole patchwork.", ["A4"])] },
   { id: "houses", scene: 4, variants: [V("Today the line even runs straight through front doors.", ["A5"])] },
-  { id: "end", scene: 5, variants: [V("So each house pays its taxes to whichever country its front door is in.", ["A6"]), V("Each house pays taxes where its front door is.", ["A6"])] },
+  { id: "end", scene: 5, variants: [V("At one house, there's a Belgian flag on one side of the door and a Dutch flag on the other.", ["A6"]), V("One door here has a Belgian flag on one side and a Dutch flag on the other.", ["A6"])] },
 ];
 const BA_SCENES = [
   { kind: "hook", objective: "Close on the largest Belgian enclave: red Belgium with blue Dutch holes inside", background: "satellite imagery", cam: { at: BA_BIG, z: 14.4 },
@@ -173,18 +169,18 @@ const BA_SCENES = [
   { kind: "holes", objective: "Pull out to all 22 Belgian pieces with the Dutch holes inside", background: "satellite imagery", cam: { at: BA_ALL, z: 13.1 },
     overlays: [...BA_FILLS(0.5), L([BA_TOWN[0] + 0.02, BA_TOWN[1] - 0.03], "Netherlands", "country", 0.6), L(BA_BIG, "22 Belgian pieces", "zone", 0.9, -40)] },
   { kind: "why", objective: "Higher view of the town and the countryside around it", background: "satellite imagery", cam: { at: BA_ALL, z: 12.6 },
-    overlays: [...BA_FILLS(0.45), L(BA_TOWN, "Land deals, around 1198", "zone", 0.5, -40)] },
+    overlays: [...BA_FILLS(0.45), L(BA_TOWN, "Medieval feud, 1198", "zone", 0.5, -40)] },
   { kind: "treaty", objective: "The patchwork whole, with the treaty year", background: "satellite imagery", cam: { at: BA_TOWN, z: 13.6 },
-    overlays: [...BA_FILLS(0.45), L(BA_TOWN, "Treaty of Maastricht, 1843", "zone", 0.5, -40)] },
+    overlays: [...BA_FILLS(0.45), L(BA_TOWN, "Border set, 1843", "zone", 0.5, -40)] },
   { kind: "houses", objective: "Tight on the town centre where the border crosses buildings", background: "satellite imagery", cam: { at: BA_TOWN, z: 15.2 },
     overlays: [...BA_FILLS(0.35)] },
   { kind: "end", objective: "Tighter still on the centre, the front-door rule", background: "satellite imagery", cam: { at: BA_TOWN, z: 15.6 },
-    overlays: [...BA_FILLS(0.35), L(BA_TOWN, "Front door decides", "zone", 0.5, -50)] },
+    overlays: [...BA_FILLS(0.35), L(BA_TOWN, "One door, two flags", "zone", 0.5, -50)] },
 ];
 const BA_META = {
   title: "Why Belgium Is Scattered Inside the Netherlands",
-  description: "Baarle-Hertog is made of 22 Belgian enclaves inside the Netherlands, with seven Dutch enclaves inside those. The patchwork goes back to medieval land deals; an 1843 treaty drew the border around it, and each house pays taxes where its front door is."
-    + credits([BA_SRC.bt.url, BA_SRC.bu.url]) + "\nBoundaries: © OpenStreetMap contributors (ODbL).\n\n#Shorts #geography #maps #Belgium #HiddenPast",
+  description: "Baarle-Hertog is made of 22 Belgian enclaves inside the Netherlands, with seven Dutch enclaves inside those. The patchwork goes back to a medieval feud in 1198; when the border was set in 1843 it had to go around the cluster, and at one house it runs straight through the front door."
+    + credits([BA_SRC.gem.url, BA_SRC.vb.url, BA_SRC.bt.url]) + "\nBoundaries: © OpenStreetMap contributors (ODbL).\n\n#Shorts #geography #maps #Belgium #HiddenPast",
   tags: ["Baarle-Hertog", "Baarle-Nassau", "enclave", "Belgium", "Netherlands", "border", "geography", "maps", "Hidden Past"],
 };
 
