@@ -1,0 +1,85 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-51318356105-1",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "This valley is in Austria, but you can only drive in from Germany.",
+      "main_point": "Kleinwalsertal filled red in its ring of mountains; the road out drawn north to Oberstdorf",
+      "visual_objective": "Kleinwalsertal filled red in its ring of mountains; the road out drawn north to Oberstdorf",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "K1"
+      ],
+      "start_s": 0,
+      "end_s": 3.966666666666667
+    },
+    {
+      "scene_id": "s2",
+      "narration": "From the rest of Austria, you can only get here on foot, over high mountain passes.",
+      "main_point": "Turn south over the mountains between the valley and the rest of Austria, terrain visible",
+      "visual_objective": "Turn south over the mountains between the valley and the rest of Austria, terrain visible",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "K2"
+      ],
+      "start_s": 3.966666666666667,
+      "end_s": 8.366666666666667
+    },
+    {
+      "scene_id": "s3",
+      "narration": "Instead, its road runs north into Germany, to the town of Oberstdorf.",
+      "main_point": "Follow the computed road north to Oberstdorf",
+      "visual_objective": "Follow the computed road north to Oberstdorf",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "K1"
+      ],
+      "start_s": 8.366666666666667,
+      "end_s": 12.233333333333333
+    },
+    {
+      "scene_id": "s4",
+      "narration": "It was settled by emigrants from Switzerland's Valais region, the Walser.",
+      "main_point": "Back over the valley floor and its villages",
+      "visual_objective": "Back over the valley floor and its villages",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "K4"
+      ],
+      "start_s": 12.233333333333333,
+      "end_s": 15.9
+    },
+    {
+      "scene_id": "s5",
+      "narration": "And from 1891, it was part of Germany's economy, with the German mark as its money.",
+      "main_point": "The valley with the 1891 label",
+      "visual_objective": "The valley with the 1891 label",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "K5"
+      ],
+      "start_s": 15.9,
+      "end_s": 20.533333333333335
+    },
+    {
+      "scene_id": "s6",
+      "narration": "Its post offices have both an Austrian and a German zip code.",
+      "main_point": "Pull back over the whole valley between Germany and Austria",
+      "visual_objective": "Pull back over the whole valley between Germany and Austria",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "K6"
+      ],
+      "start_s": 20.533333333333335,
+      "end_s": 24.4
+    }
+  ]
+}

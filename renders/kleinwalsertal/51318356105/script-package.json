@@ -1,0 +1,139 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-51318356105-1",
+  "topic": "Kleinwalsertal: the Austrian valley with no road to Austria",
+  "format": "short",
+  "sentences": [
+    {
+      "text": "This valley is in Austria, but you can only drive in from Germany.",
+      "scene": 0,
+      "claim_ids": [
+        "K1"
+      ]
+    },
+    {
+      "text": "From the rest of Austria, you can only get here on foot, over high mountain passes.",
+      "scene": 1,
+      "claim_ids": [
+        "K2"
+      ]
+    },
+    {
+      "text": "Instead, its road runs north into Germany, to the town of Oberstdorf.",
+      "scene": 2,
+      "claim_ids": [
+        "K1"
+      ]
+    },
+    {
+      "text": "It was settled by emigrants from Switzerland's Valais region, the Walser.",
+      "scene": 3,
+      "claim_ids": [
+        "K4"
+      ]
+    },
+    {
+      "text": "And from 1891, it was part of Germany's economy, with the German mark as its money.",
+      "scene": 4,
+      "claim_ids": [
+        "K5"
+      ]
+    },
+    {
+      "text": "Its post offices have both an Austrian and a German zip code.",
+      "scene": 5,
+      "claim_ids": [
+        "K6"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "austria-info-kleinwalsertal",
+      "url": "https://www.austria.info/en-gb/recommendations/365-days/kleinwalsertal/",
+      "published": "2026-12-04"
+    },
+    {
+      "source_id": "austria-forum-kleinwalsertal",
+      "url": "https://austria-forum.org/af/AEIOU/Kleines_Walsertal/Kleines_Walsertal_english",
+      "published": "2026-12-04"
+    },
+    {
+      "source_id": "austrian-philately-kleinwalsertal",
+      "url": "https://austrianphilately.com/postal-history/kleinwalsertal/",
+      "published": "2026-12-04"
+    },
+    {
+      "source_id": "wiki-kleinwalsertal",
+      "url": "https://en.wikipedia.org/wiki/Kleinwalsertal",
+      "published": "2026-12-04"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "K1",
+      "claim": "The Kleinwalsertal is part of Austria but can only be reached by road via Germany, through Oberstdorf in Bavaria.",
+      "source_id": "austria-info-kleinwalsertal",
+      "source_url": "https://www.austria.info/en-gb/recommendations/365-days/kleinwalsertal/",
+      "published": "2026-12-23",
+      "excerpt": "can only be reached by road via Germany / only access by road via Oberstdorf in Bavaria / It is accessible only via Oberstdorf, Germany, to the north",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "K2",
+      "claim": "From the rest of Vorarlberg the valley can be reached only on foot over high passes.",
+      "source_id": "austrian-philately-kleinwalsertal",
+      "source_url": "https://austrianphilately.com/postal-history/kleinwalsertal/",
+      "published": "2026-12-23",
+      "excerpt": "from Vorarlberg the valley can be reached only on foot over a few high passes",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "K4",
+      "claim": "The valley was settled by emigrants from the Valais in Switzerland, the Walser.",
+      "source_id": "austria-forum-kleinwalsertal",
+      "source_url": "https://austria-forum.org/af/AEIOU/Kleines_Walsertal/Kleines_Walsertal_english",
+      "published": "2026-12-23",
+      "excerpt": "settled by emigrants from the Valais, Switzerland",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "K5",
+      "claim": "From 1891 the valley was part of the German economic area, with the German mark as legal tender.",
+      "source_id": "austria-forum-kleinwalsertal",
+      "source_url": "https://austria-forum.org/af/AEIOU/Kleines_Walsertal/Kleines_Walsertal_english",
+      "published": "2026-12-23",
+      "excerpt": "has formed part of the German economic area (with the Deutschmark as legal tender) since 1891 / From 1891 until 1995, the Kleinwalsertal enjoyed a customs union with Germany",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "K6",
+      "claim": "The valley's three post offices have both an Austrian and a German postcode.",
+      "source_id": "austrian-philately-kleinwalsertal",
+      "source_url": "https://austrianphilately.com/postal-history/kleinwalsertal/",
+      "published": "2026-12-23",
+      "excerpt": "the three post offices of the valley have both an Austrian and a German postcode",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    }
+  ],
+  "quality_report": {
+    "approved_by": "not reviewed by the engine critic",
+    "written_by": "written directly on the owner's instruction from fetched sources",
+    "independent_provider": false
+  }
+}
