@@ -1,0 +1,122 @@
+{
+  "topic_slug": "scripps-argo-network-pacific-ocean-heat",
+  "strongest_angle": "The Scripps Institution of Oceanography utilized the Argo global robotic network to capture November ocean temperatures surging 12 degrees Celsius above normal in the Pacific Ocean during the El Niño peak.",
+  "key_facts": [
+    {
+      "fact": "The Argo network of robotic floats reported that November ocean temperatures were more than 12°C above normal in the Pacific Ocean during the El Niño peak according to Scripps Institution of Oceanography.",
+      "source_url": "https://scripps.ucsd.edu/news/global-robotic-network-reports-record-breaking-heat-below-ocean-surface",
+      "source_name": "Scripps Institution of Oceanography",
+      "confidence": "high"
+    },
+    {
+      "fact": "A Spray glider robot traversed the Pacific Ocean for 110 days along a path extending more than 200 miles offshore and 1,600 feet deep to gather subsurface temperature data for UC San Diego researchers.",
+      "source_url": "https://www.latimes.com/environment/story/2026-12-23/deep-sea-robots-shocking-el-nino-climax",
+      "source_name": "Los Angeles Times",
+      "confidence": "medium"
+    },
+    {
+      "fact": "Copernicus, the European Union's Earth observation programme, reported that sea-surface temperatures reached a record 29.94°C in October 2026 as El Niño intensified.",
+      "source_url": "https://argo.ucsd.edu/wp-content/uploads/sites/361/2026/12/Argo_ElNino_Press_Release.pdf",
+      "source_name": "Euro-Argo",
+      "confidence": "medium"
+    },
+    {
+      "fact": "KTLA reported that Argo robotic ocean-going floats recorded November ocean temperatures more than 16°F above normal in the Pacific Ocean.",
+      "source_url": "https://ktla.com/weather/el-nino/pacific-ocean-record-temperatures-el-nino",
+      "source_name": "KTLA",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Celsius temperature anomaly above normal",
+      "value": 12,
+      "unit": "°C",
+      "source_url": "https://scripps.ucsd.edu/news/global-robotic-network-reports-record-breaking-heat-below-ocean-surface"
+    },
+    {
+      "label": "Fahrenheit temperature anomaly above normal",
+      "value": 16,
+      "unit": "°F",
+      "source_url": "https://scripps.ucsd.edu/news/global-robotic-network-reports-record-breaking-heat-below-ocean-surface"
+    },
+    {
+      "label": "Spray glider journey duration",
+      "value": 110,
+      "unit": "days",
+      "source_url": "https://www.latimes.com/environment/story/2026-12-23/deep-sea-robots-shocking-el-nino-climax"
+    },
+    {
+      "label": "Offshore distance of glider path",
+      "value": 200,
+      "unit": "miles",
+      "source_url": "https://www.latimes.com/environment/story/2026-12-23/deep-sea-robots-shocking-el-nino-climax"
+    },
+    {
+      "label": "Depth of glider path",
+      "value": 1600,
+      "unit": "feet",
+      "source_url": "https://www.latimes.com/environment/story/2026-12-23/deep-sea-robots-shocking-el-nino-climax"
+    },
+    {
+      "label": "Sea-surface temperature record",
+      "value": 29.94,
+      "unit": "°C",
+      "source_url": "https://argo.ucsd.edu/wp-content/uploads/sites/361/2026/12/Argo_ElNino_Press_Release.pdf"
+    }
+  ],
+  "quotes": [
+    {
+      "text": "Argo, a network of robotic ocean-going floats, reported that November ocean temperatures were more than 12°C (16°F) above normal in the part of the Pacific Ocean water that warms during El Niño events.",
+      "speaker": "Jocelyn Fiset",
+      "source_name": "KTLA",
+      "source_url": "https://ktla.com/weather/el-nino/pacific-ocean-record-temperatures-el-nino"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "Scripps Institution of Oceanography",
+      "kind": "organization"
+    },
+    {
+      "name": "Argo",
+      "kind": "object"
+    },
+    {
+      "name": "Pacific Ocean",
+      "kind": "place"
+    },
+    {
+      "name": "UC San Diego",
+      "kind": "organization"
+    },
+    {
+      "name": "Spray glider",
+      "kind": "object"
+    },
+    {
+      "name": "Copernicus",
+      "kind": "organization"
+    },
+    {
+      "name": "Euro-Argo",
+      "kind": "organization"
+    },
+    {
+      "name": "Robert Monroe",
+      "kind": "person"
+    },
+    {
+      "name": "Jocelyn Fiset",
+      "kind": "person"
+    },
+    {
+      "name": "Rosanna Xia",
+      "kind": "person"
+    },
+    {
+      "name": "Rudnick",
+      "kind": "person"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "channel_id": "17",
+  "topic_slug": "scripps-argo-network-pacific-ocean-heat",
+  "format": "shorts",
+  "hook": "Ocean robots recorded Pacific Ocean temperatures surging 12°C above normal.",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "00:00-00:05",
+      "voiceover": "Ocean robots recorded Pacific Ocean temperatures surging 12°C above normal.",
+      "visual_cue": "Wide ocean underwater view with digital telemetry overlay highlighting a 12°C surge above normal baseline.",
+      "sfx_cue": "Subtle sonar ping and low ocean hum",
+      "b_roll": [
+        "Pacific Ocean underwater float footage"
+      ],
+      "animation_cue": "Digital gauge readout rising rapidly to 12°C",
+      "transition_out": "cut",
+      "text_overlay": {
+        "text": "12°C ABOVE NORMAL"
+      }
+    },
+    {
+      "id": "setup",
+      "timing": "00:05-00:18",
+      "voiceover": "In November, the Argo robotic network tracked Pacific Ocean heat during the El Niño climate pattern. How deep did the Spray glider robot dive while traversing 200 miles offshore the Pacific?",
+      "visual_cue": "Map graphic showing the Pacific Ocean with a marked path extending 200 miles offshore from California.",
+      "sfx_cue": "Data sweep transition sound",
+      "b_roll": [
+        "Spray glider ocean robot deployment footage",
+        "Scripps research vessel operations"
+      ],
+      "animation_cue": "Offshore trajectory line extending across map grid",
+      "transition_out": "fade",
+      "text_overlay": {
+        "text": "200 MILES OFFSHORE"
+      }
+    },
+    {
+      "id": "rehook",
+      "timing": "00:18-00:23",
+      "voiceover": "However, KTLA reports these Argo sensors also captured extreme heat anomalies reaching 16°F above normal.",
+      "visual_cue": "Cross-section visualization of ocean water layers highlighting thermal anomaly indicators at depth.",
+      "sfx_cue": "Deep bass drop effect",
+      "b_roll": [
+        "Deep sea robotic float drifting underwater"
+      ],
+      "animation_cue": "Pulsing heat anomaly marker graphic",
+      "transition_out": "cut",
+      "text_overlay": {
+        "text": "+16°F HEAT ANOMALY"
+      }
+    },
+    {
+      "id": "payoff",
+      "timing": "00:23-00:38",
+      "voiceover": "The Spray glider operated for 110 days down to 1,600 feet deep. Copernicus, the European Union's Earth observation programme, confirmed sea-surface temperatures hit a record 29.94°C.",
+      "visual_cue": "Animated depth bar descending to 1,600 feet alongside satellite sea-surface temperature map displaying 29.94°C.",
+      "sfx_cue": "Data tone and subtle chime",
+      "b_roll": [
+        "Copernicus Earth observation ocean data map",
+        "Scripps oceanographic data visualization screens"
+      ],
+      "animation_cue": "Depth graphic dropping to 1,600 ft marker",
+      "transition_out": "dissolve",
+      "text_overlay": {
+        "text": "1,600 FT DEPTH | 29.94°C RECORD"
+      }
+    },
+    {
+      "id": "close",
+      "timing": "00:38-00:43",
+      "voiceover": "Follow UC San Diego researchers as they track Pacific Ocean warming down to 1,600 feet deep.",
+      "visual_cue": "Cinematic shot of Argo robotic floats drifting on the open surface of the Pacific Ocean.",
+      "sfx_cue": "Soft ocean wave decay sound",
+      "b_roll": [
+        "Pacific Ocean surface horizon shot"
+      ],
+      "animation_cue": "Gentle camera drift fade",
+      "transition_out": "fade_to_black",
+      "text_overlay": {
+        "text": "ARGO GLOBAL NETWORK"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://scripps.ucsd.edu/news/global-robotic-network-reports-record-breaking-heat-below-ocean-surface",
+    "https://www.latimes.com/environment/story/2026-12-23/deep-sea-robots-shocking-el-nino-climax",
+    "https://argo.ucsd.edu/wp-content/uploads/sites/361/2026/12/Argo_ElNino_Press_Release.pdf"
+  ]
+}
