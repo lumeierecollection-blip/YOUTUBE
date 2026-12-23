@@ -1,0 +1,47 @@
+{
+  "channel_id": "48",
+  "topic_slug": "takata-airbags-1-3-million-vehicles-recall-december-2026",
+  "format": "shorts",
+  "hook": "Airbag inflators in 30 million vehicles carry hidden degradation risks.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "Airbag inflators in 30 million vehicles carry hidden degradation risks.",
+      "text_overlay": {
+        "text": "30 Million Vehicles at Risk"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "Honda, Toyota, and Mazda recalled nearly 1.3 million older vehicles over Takata airbag inflator risks. Defective Takata airbag inflators caused the massive recall safety risk. Where are the remaining 30 million airbag inflators installed?",
+      "text_overlay": {
+        "text": "1.3 Million Vehicles Recalled"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "Takata desiccant additives absorb moisture, but they don't prevent inflator degradation from causing ruptures.",
+      "text_overlay": {
+        "text": "Desiccant Moisture Risk"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "The National Highway Traffic Safety Administration revealed testing data showing 30 million desiccant inflators haven't eliminated degradation risks. That puts 30 million desiccant-fitted vehicles under regulatory scrutiny.",
+      "text_overlay": {
+        "text": "NHTSA Safety Testing Data"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Recalls now impact 1.3 million Honda, Toyota, and Mazda cars.",
+      "text_overlay": {
+        "text": "1.3 Million Cars Recalled"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://qz.com/honda-toyota-mazda-takata-airbag-recall-122226",
+    "https://wearedrivers.org/world/us/2026/12/23/honda-toyota-mazda-takata-airbag-recall"
+  ]
+}

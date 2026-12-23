@@ -1,0 +1,68 @@
+{
+  "topic_slug": "takata-airbags-1-3-million-vehicles-recall-december-2026",
+  "strongest_angle": "Examine the December 2026 NHTSA safety testing data showing degradation risks in Takata desiccant inflators across 30 million total vehicles, alongside the 1.3 million vehicle recalls issued by Honda, Toyota, and Mazda.",
+  "key_facts": [
+    {
+      "fact": "Honda, Toyota, and Mazda recalled nearly 1.3 million older vehicles over Takata airbag inflators that can degrade and rupture.",
+      "source_url": "https://qz.com/honda-toyota-mazda-takata-airbag-recall-122226",
+      "source_name": "Quartz",
+      "confidence": "high"
+    },
+    {
+      "fact": "Takata inflators fitted with a desiccant, an additive that absorbs moisture, are present in roughly 30 million vehicles.",
+      "source_url": "https://qz.com/honda-toyota-mazda-takata-airbag-recall-122226",
+      "source_name": "Quartz",
+      "confidence": "high"
+    },
+    {
+      "fact": "The National Highway Traffic Safety Administration revealed testing data regarding degradation risks in Takata desiccant inflators.",
+      "source_url": "https://wearedrivers.org/world/us/2026/12/23/honda-toyota-mazda-takata-airbag-recall",
+      "source_name": "We Are Drivers",
+      "confidence": "medium"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Recalled Vehicles",
+      "value": 1300000,
+      "unit": "vehicles",
+      "source_url": "https://qz.com/honda-toyota-mazda-takata-airbag-recall-122226"
+    },
+    {
+      "label": "Vehicles with Desiccant Inflators",
+      "value": 30000000,
+      "unit": "vehicles",
+      "source_url": "https://qz.com/honda-toyota-mazda-takata-airbag-recall-122226"
+    }
+  ],
+  "quotes": [
+    {
+      "text": "Honda Motor Co., Toyota Motor Corp. and Mazda Motor Corp. recently called back nearly 1.3 million older vehicles over airbag components",
+      "speaker": "Amy Stillman and Ryan Felton",
+      "source_name": "Insurance Journal",
+      "source_url": "https://www.insurancejournal.com/news/national/2026/12/23/896892.htm"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "Honda",
+      "kind": "organization"
+    },
+    {
+      "name": "Toyota",
+      "kind": "organization"
+    },
+    {
+      "name": "Mazda",
+      "kind": "organization"
+    },
+    {
+      "name": "National Highway Traffic Safety Administration",
+      "kind": "organization"
+    },
+    {
+      "name": "Takata",
+      "kind": "organization"
+    }
+  ]
+}
