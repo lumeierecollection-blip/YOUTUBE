@@ -1,0 +1,214 @@
+{
+  "channel": "gray-matter",
+  "production_run": "run-51333515368-1",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "sc1",
+      "narration": "Your own touch tickles less than someone else's.",
+      "main_point": "Your own touch is rated less ticklish.",
+      "visual_objective": "Compare a feather stroke from someone else and from you, with a tickle meter for each.",
+      "treatment": "touch-compare",
+      "background": "white",
+      "skill": "remotion story composition (GrayMatterStory)",
+      "assets": [
+        {
+          "id": "drawn-schematic",
+          "origin": "Drawn for this channel in stories/compositions.jsx; schematic, not from a source figure",
+          "licence": "Own work",
+          "source_url": "https://github.com/lumeierecollection-blip/youtube"
+        }
+      ],
+      "animation": "touch-compare",
+      "on_screen_text": [
+        "Someone else",
+        "You",
+        "Tickliness"
+      ],
+      "claim_ids": [
+        "T1",
+        "T2"
+      ],
+      "data_sources": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Central%20cancellation%20of%20self-produced%20tickle%20sensation%22&format=json&resultType=core",
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Spatio-temporal%20prediction%20modulates%20the%20perception%20of%20self-produced%20stimuli%22&format=json&resultType=core"
+      ],
+      "transition": "Cut.",
+      "start_s": 0,
+      "end_s": 4.933333333333334
+    },
+    {
+      "scene_id": "sc2",
+      "narration": "Your brain may predict it, then turn it down.",
+      "main_point": "A proposed forward model predicts and turns down the feeling of your own movement.",
+      "visual_objective": "Follow the motor command, its copy, the prediction, and the subtraction that turns the feeling down.",
+      "treatment": "prediction-loop",
+      "background": "white",
+      "skill": "remotion story composition (GrayMatterStory)",
+      "assets": [
+        {
+          "id": "drawn-schematic",
+          "origin": "Drawn for this channel in stories/compositions.jsx; schematic, not from a source figure",
+          "licence": "Own work",
+          "source_url": "https://github.com/lumeierecollection-blip/youtube"
+        }
+      ],
+      "animation": "prediction-loop",
+      "on_screen_text": [
+        "Motor command",
+        "Movement",
+        "Touch signal",
+        "Copy of command",
+        "Prediction",
+        "What you feel",
+        "Turned down"
+      ],
+      "claim_ids": [
+        "T3",
+        "T4"
+      ],
+      "data_sources": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Why%20can%27t%20you%20tickle%20yourself%22&format=json&resultType=core"
+      ],
+      "transition": "Cut to the robot.",
+      "start_s": 4.933333333333334,
+      "end_s": 8.966666666666667
+    },
+    {
+      "scene_id": "sc3",
+      "narration": "When a robot delayed it, self-touch felt more tickly.",
+      "main_point": "Delaying a self-made touch made it feel more tickly.",
+      "visual_objective": "See the robot setup and the delay dial, then the tickliness rating rising with delay.",
+      "treatment": "robot-delay",
+      "background": "white",
+      "skill": "remotion story composition (GrayMatterStory)",
+      "assets": [
+        {
+          "id": "drawn-schematic",
+          "origin": "Drawn for this channel in stories/compositions.jsx; schematic, not from a source figure",
+          "licence": "Own work",
+          "source_url": "https://github.com/lumeierecollection-blip/youtube"
+        }
+      ],
+      "animation": "robot-delay",
+      "on_screen_text": [
+        "Your left hand",
+        "Delay",
+        "Robot on right palm",
+        "Tickliness rating"
+      ],
+      "claim_ids": [
+        "T5",
+        "T6"
+      ],
+      "data_sources": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Spatio-temporal%20prediction%20modulates%20the%20perception%20of%20self-produced%20stimuli%22&format=json&resultType=core"
+      ],
+      "transition": "Cut to the brain.",
+      "start_s": 8.966666666666667,
+      "end_s": 13.966666666666667
+    },
+    {
+      "scene_id": "sc4",
+      "narration": "Scans found touch areas quieter for self-made touch.",
+      "main_point": "Touch areas respond less to self-made touch.",
+      "visual_objective": "Locate the somatosensory strip and compare its response to external and self-made touch.",
+      "treatment": "brain-touch-areas",
+      "background": "white",
+      "skill": "remotion story composition (GrayMatterStory)",
+      "assets": [
+        {
+          "id": "gray728",
+          "origin": "Gray's Anatomy (1918), Henry Vandyke Carter: principal fissures and lobes of the cerebrum, viewed laterally",
+          "licence": "Public domain",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Gray728.png"
+        }
+      ],
+      "animation": "brain-touch-areas",
+      "on_screen_text": [
+        "Somatosensory cortex (approximate)",
+        "Someone else's touch",
+        "Your own touch"
+      ],
+      "claim_ids": [
+        "T7",
+        "T8"
+      ],
+      "data_sources": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Central%20cancellation%20of%20self-produced%20tickle%20sensation%22&format=json&resultType=core",
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Why%20can%27t%20you%20tickle%20yourself%22&format=json&resultType=core"
+      ],
+      "transition": "Cut to the cerebellum.",
+      "start_s": 13.966666666666667,
+      "end_s": 18.766666666666666
+    },
+    {
+      "scene_id": "sc5",
+      "narration": "And the cerebellum tracked the delay.",
+      "main_point": "Cerebellar activity rose with the delay.",
+      "visual_objective": "Find the cerebellum and watch its activity rise as the delay grows.",
+      "treatment": "cerebellum-tracks",
+      "background": "white",
+      "skill": "remotion story composition (GrayMatterStory)",
+      "assets": [
+        {
+          "id": "gray720",
+          "origin": "Gray's Anatomy (1918), Henry Vandyke Carter: median sagittal section of the brain",
+          "licence": "Public domain",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Gray720.png"
+        }
+      ],
+      "animation": "cerebellum-tracks",
+      "on_screen_text": [
+        "Cerebellum",
+        "Delay",
+        "Cerebellar activity"
+      ],
+      "claim_ids": [
+        "T9"
+      ],
+      "data_sources": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22The%20cerebellum%20is%20involved%20in%20predicting%20the%20sensory%20consequences%20of%20action%22&format=json&resultType=core"
+      ],
+      "transition": "Cut to the verdict.",
+      "start_s": 18.766666666666666,
+      "end_s": 21.733333333333334
+    },
+    {
+      "scene_id": "sc6",
+      "narration": "It may be the predictor, though that's unproven.",
+      "main_point": "The cerebellum as the predictor is suggested, not proven.",
+      "visual_objective": "Read what is established, tested, associated and still a proposal.",
+      "treatment": "model-verdict",
+      "background": "white",
+      "skill": "remotion story composition (GrayMatterStory)",
+      "assets": [
+        {
+          "id": "drawn-schematic",
+          "origin": "Drawn for this channel in stories/compositions.jsx; schematic, not from a source figure",
+          "licence": "Own work",
+          "source_url": "https://github.com/lumeierecollection-blip/youtube"
+        }
+      ],
+      "animation": "model-verdict",
+      "on_screen_text": [
+        "Established",
+        "Causal test",
+        "Association",
+        "Uncertain",
+        "Proposed"
+      ],
+      "claim_ids": [
+        "T10",
+        "T11"
+      ],
+      "data_sources": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22The%20cerebellum%20is%20involved%20in%20predicting%20the%20sensory%20consequences%20of%20action%22&format=json&resultType=core",
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Why%20can%27t%20you%20tickle%20yourself%22&format=json&resultType=core"
+      ],
+      "transition": "End.",
+      "start_s": 21.733333333333334,
+      "end_s": 26.133333333333333
+    }
+  ]
+}
