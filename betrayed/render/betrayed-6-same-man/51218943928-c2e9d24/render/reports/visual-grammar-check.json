@@ -1,0 +1,36 @@
+{
+  "engine": "SousekiL/vox-style-video (Remotion 4.0.537), paper/grain/mark primitives from its src/collage modules",
+  "look": "v3 directed: real comic pages on a lightbox, a marker on the exact balloons, and a logic diagram (Doom = Kang?) that breaks when Kang falls and Doom stands; then a match cut to the film",
+  "scene_pictures": [
+    [
+      "faces"
+    ],
+    [
+      "faces",
+      "rama",
+      "kangQ"
+    ],
+    [
+      "rule"
+    ],
+    [
+      "order",
+      "blast"
+    ],
+    [
+      "order",
+      "blast",
+      "stands"
+    ],
+    [
+      "stands"
+    ],
+    [
+      "eyeC"
+    ]
+  ],
+  "one_file_in_two_slots": false,
+  "remotion_command": "remotion render src/nrp/index.ts NrpShort /home/runner/work/_temp/out/render/reports/remotion-raw.mp4 --concurrency=2 --timeout=180000 --pixel-format=yuv420p --log=info",
+  "frames": 706,
+  "fps": 30
+}
