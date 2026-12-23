@@ -1,0 +1,68 @@
+{
+  "measured_wpm": 215,
+  "voice": "gemini:Sadaltager",
+  "sentences": [
+    {
+      "text": "This piece of Minnesota is farther north than anywhere else in the lower 48, and the only road in runs through Canada.",
+      "scene": 0,
+      "claim_ids": [
+        "N1",
+        "N2"
+      ]
+    },
+    {
+      "text": "Blame a bad map.",
+      "scene": 0,
+      "claim_ids": [
+        "N3"
+      ]
+    },
+    {
+      "text": "In 1783, a treaty sent the border to this lake's northwest corner, then due west to the Mississippi.",
+      "scene": 1,
+      "claim_ids": [
+        "N4"
+      ]
+    },
+    {
+      "text": "Their map drew the lake like an egg, with one obvious corner.",
+      "scene": 2,
+      "claim_ids": [
+        "N5"
+      ]
+    },
+    {
+      "text": "But the Mississippi starts south of here.",
+      "scene": 3,
+      "claim_ids": [
+        "N6"
+      ]
+    },
+    {
+      "text": "So in 1818, the border ran straight down to the 49th parallel instead.",
+      "scene": 4,
+      "claim_ids": [
+        "N7"
+      ]
+    },
+    {
+      "text": "Driving here still means going through Canada and back.",
+      "scene": 6,
+      "claim_ids": [
+        "N2"
+      ]
+    }
+  ],
+  "words": 85,
+  "estimated_seconds": 27.4,
+  "inside_window": true,
+  "kept": [
+    "south",
+    "hook",
+    "map",
+    "treaty",
+    "egg",
+    "fix",
+    "end"
+  ]
+}
