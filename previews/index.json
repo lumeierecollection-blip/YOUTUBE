@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-23T12:27:53.231Z",
+  "rebuilt_at": "2026-12-23T12:27:55.432Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -99,21 +99,21 @@
     {
       "key": "gray-matter",
       "agent": "agent-gray-matter",
-      "stage": "voice_complete",
+      "stage": "blueprint_complete",
       "status": "running",
-      "at": "2026-12-23T12:27:50.504Z",
-      "branch": "claude/preview-gray-matter-tickle",
+      "at": "2026-12-23T12:27:51.008Z",
+      "branch": "claude/preview-gray-matter-juggling",
       "commit": "c16c9e11",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51331728819#artifacts)",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51331734865#artifacts)",
       "sheet": "",
       "scenes": "",
-      "voice": "[voice-preview.mp3](gray-matter/run-51331728819-1/voice-preview.mp3)",
-      "script": "[script-draft.md](gray-matter/run-51331728819-1/script-draft.md)",
+      "voice": "",
+      "script": "[script-draft.md](gray-matter/run-51331734865-1/script-draft.md)",
       "plan": "",
       "qa": "",
       "blocker": "",
       "lastOk": "2026-12-23T11:40:29.179Z",
-      "run": "run-51331728819-1"
+      "run": "run-51331734865-1"
     },
     {
       "key": "hidden-past",
