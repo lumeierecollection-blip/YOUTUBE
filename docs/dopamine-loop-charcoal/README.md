@@ -61,3 +61,30 @@ A small Canvas 2D scratchboard stage, in `src/skills/remotion-render/channels/do
 | pull-to-refresh | (experiment on `nrp/dopamine-loop`) | Wikipedia | none | never rendered: not rebuilt |
 
 Scripts, claims, sources, titles and descriptions are unchanged.
+
+## 6. Rebuilt videos and QC (final round)
+
+All on `claude/dopamine-loop-charcoal-out/render/<story>/<run>/` (preview.mp4, contact-sheet.jpg, scene stills, qa-report.json, sound-manifest.json). 1080x1920, 30 fps, H.264 + AAC, no black or frozen segments, voice Gemini Sulafat at 1.0x.
+
+| Story | Run | Length | Mean / peak dB | Captions match script | QA |
+|---|---|---|---|---|---|
+| quiet-room | 51403128048 | 28.8 s | -17.2 / -0.3 | yes | pass |
+| alternate-versions | 51397543831 | 27.1 s | -18.0 / -1.4 | yes | pass |
+| uncertain-attraction | 51397543831 | 23.8 s | -18.0 / -0.5 | yes | pass |
+| feelings-fade | 51397543831 | 29.3 s | -17.9 / -1.2 | yes | pass |
+| replay-sadness | 51397543831 | 28.5 s | -17.9 / -1.2 | yes | pass |
+| screen-night | 51397543831 | 29.0 s | -17.7 / -1.8 | yes | pass |
+| venting | 51397543831 | 25.8 s | -17.4 / -0.5 | yes | pass |
+| left-out | 51403128048 | 25.4 s | -16.5 / -1.4 | voiced on the run | pass |
+
+## 7. Not rebuilt / failures along the way
+
+- pull-to-refresh: never rendered and has no voiced script, so there was nothing to rebuild.
+- Remotion headless Chrome render: one Short ran past 50 minutes, cancelled; replaced by the Node frame renderer.
+- left-out round 2: job hung installing tools, cancelled. Round 3: the quote check failed on an excerpt written with "...", fixed by checking each part; round 4 passed.
+
+## 8. Known limits against the reference
+
+- Figures are posed mannequins with scratched contours and profile faces, simpler than the reference's drawn people.
+- Study scenes keep one cream paper card so the quoted abstract stays readable; it is the only non-scratchboard element.
+- Every frame is drawn as white strokes on black; nothing is a grayscale filter over colour art.
