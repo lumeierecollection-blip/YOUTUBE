@@ -127,7 +127,14 @@ export const Quote: React.FC<{t: number; t0: number; x: number; y: number; w: nu
 
 // the spoken words; each Short sets them its own way
 export type Wd = {text: string; start: number; end: number; sentence?: number};
-export const words: Wd[] = data.words as unknown as Wd[];
+// the render data carries no sentence number, so each word takes the scene it starts in
+export const words: Wd[] = (data.words as unknown as Wd[]).map((w) => {
+  let sentence = 0;
+  SC.forEach((s, k) => {
+    if (w.start + 0.01 >= s.start) sentence = k;
+  });
+  return {...w, sentence};
+});
 export const chunks: {ws: Wd[]; start: number; end: number}[] = [];
 {
   let cur: Wd[] = [];

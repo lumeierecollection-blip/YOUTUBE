@@ -14,6 +14,7 @@ const Disc: React.FC<{t: number; t0: number; exit: number; cx: number; cy: numbe
   const q = 1 - prog(t, exit, 0.35, easeIO);
   if (p <= 0 || q <= 0) return null;
   const rot = (t - t0) * 120;
+  const arm = prog(t, t0 + 0.2, 0.6, easeIO);
   return (
     <div style={{position: 'absolute', left: 0, top: 0, opacity: p * q, transform: `translateX(${(1 - p) * 120}px)`}}>
       <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
@@ -24,6 +25,16 @@ const Disc: React.FC<{t: number; t0: number; exit: number; cx: number; cy: numbe
           <rect x={-3} y={-110} width={6} height={30} fill="rgba(0,0,0,.5)" />
           <circle r={10} fill="#0A0A0A" />
         </g>
+        {/* the needle drops, then the level bars move for as long as the record plays */}
+        <g transform={`translate(${cx + 300} ${cy - 330}) rotate(${mix(-28, 22, arm)})`}>
+          <line x1={0} y1={0} x2={-10} y2={300} stroke="#BFB9AA" strokeWidth={14} strokeLinecap="round" />
+          <rect x={-30} y={290} width={40} height={64} rx={6} fill="#D9D3C4" />
+          <circle r={30} fill="#8A857A" />
+        </g>
+        {Array.from({length: 24}, (_, n) => {
+          const h = 16 + 70 * Math.abs(Math.sin(t * (5 + (n % 5)) + n * 1.7));
+          return <rect key={n} x={cx - 300 + n * 25.4} y={cy + 520 - h / 2} width={14} height={h} rx={5} fill={color} opacity={0.85} />;
+        })}
       </svg>
       <div style={{position: 'absolute', left: 100, top: cy + 330, width: 880, textAlign: 'center', fontFamily: 'Anton, Impact, sans-serif', fontSize: 64, color: L.ink, textTransform: 'uppercase', lineHeight: 1.05}}>{title}</div>
       <div style={{position: 'absolute', left: 100, top: cy + 410, width: 880, textAlign: 'center', fontFamily: 'Inter, sans-serif', fontWeight: 800, fontSize: 28, letterSpacing: '0.06em', color: L.soft, textTransform: 'uppercase'}}>{sub}</div>
@@ -112,7 +123,7 @@ const chrome = (t: number) => {
       <div style={{position: 'absolute', left: 0, right: 0, top: 1330, height: 500, overflow: 'hidden', WebkitMaskImage: 'linear-gradient(transparent, #000 22%, #000 82%, transparent)'}}>
         {SC.map((_, k) => (
           <div key={k} style={{position: 'absolute', left: 70, right: 70, top: 110 + (k - at) * ROW, textAlign: 'center', opacity: k === i ? 1 : 0.28}}>
-            <div style={{fontFamily: INTER, fontWeight: 800, fontSize: 20, letterSpacing: '0.34em', color: L.accent, marginBottom: 12}}>{['AFTER THE END', 'FIRST SONG', 'SECOND SONG', 'THE MASK', 'MID-CREDITS', 'POST-CREDITS', 'WHAT IT MAY MEAN'][k]}</div>
+            <div style={{fontFamily: INTER, fontWeight: 800, fontSize: 34, letterSpacing: '0.22em', color: L.accent, marginBottom: 12}}>{['AFTER THE END', 'FIRST SONG', 'SECOND SONG', 'THE MASK', 'MID-CREDITS', 'POST-CREDITS', 'WHAT IT MAY MEAN'][k]}</div>
             <div style={{fontFamily: SERIF, fontWeight: 900, fontSize: 48, lineHeight: 1.25, color: L.ink}}>
               {words.filter((w) => w.sentence === k).map((w, n) => (
                 <span key={n} style={{opacity: t >= w.start || k < i ? 1 : 0.32}}>{w.text} </span>

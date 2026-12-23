@@ -11,6 +11,8 @@ const L: DLook = {bg: '#0B0E12', ink: '#E8ECF2', accent: '#4C86F0', second: '#E0
 const S = (i: number) => SC[i].start;
 const cam = dcam([{at: 0, x: 540, y: 960, z: 1}]);
 
+const maskH = (t: number) => Math.round(1920 - 960 * prog(t, T(2, 'to') - 0.35, 0.4, easeIO));
+
 const bg = (t: number) => (
   <>
     <FullClip k="fightW" t={t} t0={-0.2} len={2.4} exit={S(1) - 0.1} />
@@ -18,17 +20,20 @@ const bg = (t: number) => (
     {/* the face: two full-width bands, top Doom's mask, bottom Tony Stark */}
     {t > S(2) - 0.3 && t < S(3) + 0.3 ? (
       <div style={{position: 'absolute', inset: 0, opacity: 1 - prog(t, S(3) - 0.05, 0.3, easeIO)}}>
-        <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 960, overflow: 'hidden', clipPath: `inset(0 ${100 - 100 * prog(t, S(2) - 0.25, 0.4)}% 0 0)`}}>
-          <Bleed k="doomMaskS" t={t} t0={S(2) - 0.3} pos="62% 45%" dim={0} bright={1.4} h={960} />
+        {/* the mask holds the whole frame until Stark's face takes the lower half */}
+        <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: maskH(t), overflow: 'hidden', clipPath: `inset(0 ${100 - 100 * prog(t, S(2) - 0.25, 0.4)}% 0 0)`}}>
+          <Bleed k="doomMaskS" t={t} t0={S(2) - 0.3} pos="62% 45%" dim={0} bright={1.4} h={maskH(t)} />
         </div>
         <div style={{position: 'absolute', left: 0, top: 960, width: 1080, height: 960, overflow: 'hidden', background: '#000', clipPath: `inset(0 0 0 ${100 - 100 * prog(t, T(2, 'to') - 0.35, 0.4)}%)`}}>
           <Clip k="tonyC" b={{x: 0, y: 0, w: 1080, h: 960}} t={t} t0={T(2, 'to') - 0.3} len={0.8} frame={{shadow: 'none'}} filter={GRADE} />
         </div>
-        <div style={{position: 'absolute', left: 0, top: 952, width: 1080, height: 16, background: L.bg}} />
+        <div style={{position: 'absolute', left: 0, top: maskH(t) - 8, width: 1080, height: 16, background: L.bg, opacity: prog(t, T(2, 'to') - 0.35, 0.4)}} />
       </div>
     ) : null}
-    <Bleed k="blastS" t={t} t0={S(3) - 0.05} pos="50% 40%" exit={S(4) - 0.05} dim={0.2} />
-    {t > S(4) - 0.1 && t < S(5) + 0.2 ? <div style={{position: 'absolute', inset: 0}}><Bleed k="blastS" t={t} t0={S(4) - 0.1} pos="50% 40%" blur={5} dim={0.3} bright={1.2} /><div style={{position: 'absolute', inset: 0, background: 'rgba(120,10,10,.25)', mixBlendMode: 'multiply'}} /></div> : null}
+    {/* he hesitates on his own face, then the blast */}
+    <FullClip k="thorEyes" t={t} t0={S(3) - 0.1} len={2.6} exit={T(3, 'bl') - 0.05} />
+    <Bleed k="blastS" t={t} t0={T(3, 'bl') - 0.08} d={0.12} pos="50% 40%" exit={S(4) - 0.05} dim={0.2} />
+    {t > S(4) - 0.1 && t < S(5) + 0.2 ? <div style={{position: 'absolute', inset: 0}}><Bleed k="thorTank" t={t} t0={S(4) - 0.1} pos="58% 35%" dim={0.2} bright={1.3} zoom={1.25} drift={0.14} /><div style={{position: 'absolute', inset: 0, background: 'rgba(120,10,10,.4)', mixBlendMode: 'multiply'}} /></div> : null}
     {/* the promise: two bands again */}
     {t > S(5) - 0.2 && t < S(6) + 0.3 ? (
       <div style={{position: 'absolute', inset: 0, opacity: 1 - prog(t, S(6) - 0.05, 0.3, easeIO)}}>
