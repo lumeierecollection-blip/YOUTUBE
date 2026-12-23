@@ -1,6 +1,6 @@
 # Production preview index
 
-Rebuilt 2026-12-23T12:37:17.868Z. Updated when a stage finishes; this is not a live stream. MP4s are in each run's GitHub Actions artifact.
+Rebuilt 2026-12-23T12:37:19.723Z. Updated when a stage finishes; this is not a live stream. MP4s are in each run's GitHub Actions artifact.
 
 | Channel | Agent | Stage | Status | Updated | Branch @ commit | MP4 | Contact sheet | Scenes | Voice | Script | Scene plan | QA | Last success | Outstanding |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
