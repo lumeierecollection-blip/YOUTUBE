@@ -165,7 +165,7 @@ function drawHead(ctx, look, st, c, turn, tilt, nod, o, f) {
     for (let k = 0; k < 5; k++) { const x0 = -rx * 0.8 + r() * rx * 1.4; line(ctx, open([[x0, -ry * 0.95], [x0 + 6 + r() * 6, -ry * 0.7], [x0 + 10, -ry * 0.48]]), { ...o, ink: shade(H, 0.6), w: o.w * 0.5, a: 0.5 }); }
   }
   // features
-  const E = { brow: st.brow ?? 0, browIn: st.browIn ?? 0, lid: st.lid ?? 0.12, mouth: st.mouth ?? 0, open: st.open ?? 0, blush: st.blush ?? 0 };
+  const lid0 = st.lid ?? 0.12; const E = { brow: st.brow ?? 0, browIn: st.browIn ?? 0, lid: lid0 >= 0.85 ? lid0 : lid0 * 0.55, mouth: st.mouth ?? 0, open: st.open ?? 0, blush: st.blush ?? 0 };
   // blink: seeded, every 3-5 s, 4 frames
   const period = 105 + (seed % 5) * 14, ph = (f + seed * 13) % period; if (ph < 4) E.lid = 1;
   const talk = st.talk || 0; if (talk > 0) E.open = Math.max(E.open, talk * (0.12 + 0.22 * Math.abs(Math.sin(Math.floor(f / 2) * 1.9 + seed))));
@@ -186,7 +186,7 @@ function drawHead(ctx, look, st, c, turn, tilt, nod, o, f) {
     // lash line along the lid edge, heavier on top
     const ly = eyeY - eh * 1.25 + eh * 2.35 * clamp(E.lid, 0, 1) * 0.92;
     line(ctx, open([[ex - ew - 1.5, eyeY + 0.5], [ex, Math.min(ly, eyeY + eh)], [ex + ew + 2, eyeY - 2.5]]), { ...o, w: o.w * 1.0, a: 0.95, passes: 1 });
-    if (E.lid < 0.6) line(ctx, open([[ex - ew * 0.7, eyeY + eh * 1.15], [ex + ew * 0.6, eyeY + eh * 1.05]]), { ...o, w: o.w * 0.45, a: 0.35, passes: 1 });
+    if (E.lid < 0.6) line(ctx, open([[ex - ew * 0.7, eyeY + eh * 1.15], [ex + ew * 0.6, eyeY + eh * 1.05]]), { ...o, w: o.w * 0.4, a: 0.16, passes: 1 });
     // brow
     const inner = i === 0 ? -1 : 1, by = eyeY - ry * 0.34 - E.brow * ry * 0.12;
     const bIn = [ex + inner * ew * 1.0 - inner * Math.max(0, -E.browIn) * 2.5, by - E.browIn * ry * 0.1 + Math.max(0, -E.browIn) * 2], bOut = [ex - inner * ew * 1.25, by + 2 + Math.max(0, E.browIn) * 3], bMid = [ex, by - 3 - E.brow * 2];

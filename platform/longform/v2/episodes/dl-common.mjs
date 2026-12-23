@@ -8,8 +8,8 @@ export const C = (src, excerpt, status, note = "") => ({ src, excerpt, status, n
 export const LOOKS = {
   maya: { skin: "#b07a58", hair: { style: "curly", color: "dark" }, top: "#b08a3e", bottom: "#3b3f4a", shoes: "#2a2220", seed: 11 },
   theo: { skin: "#d9a987", hair: { style: "short", color: "brown" }, top: "#4b5866", bottom: "#5e4231", shoes: "#2b2420", seed: 23 },
-  jordan: { skin: "#8d5a3e", hair: { style: "short", color: "black" }, top: "#6c6a46", layer: "#4a4a32", bottom: "#2f3440", shoes: "#1f1a18", seed: 31, build: 1.05 },
-  sam: { skin: "#e0b391", hair: { style: "bun", color: "auburn" }, top: "#8e4b33", bottom: "#3b3f4a", shoes: "#2a2220", seed: 37 },
+  jordan: { skin: "#8d5a3e", hair: { style: "bun", color: "black" }, top: "#6c6a46", layer: "#4a4a32", bottom: "#2f3440", shoes: "#1f1a18", seed: 31 },
+  sam: { skin: "#e0b391", hair: { style: "short", color: "auburn" }, top: "#8e4b33", bottom: "#3b3f4a", shoes: "#2a2220", seed: 37, build: 1.06 },
   nia: { skin: "#6e4430", hair: { style: "braids", color: "black" }, top: "#8e4b33", bottom: "#4b5866", shoes: "#2a2220", seed: 41 },
   dev: { skin: "#c08f6a", hair: { style: "short", color: "black" }, top: "#36514f", bottom: "#3a3530", shoes: "#2a2220", seed: 43 },
   leo: { skin: "#dcae8e", hair: { style: "beanie", color: "brown" }, hat: "#5b3d45", top: "#3f4a5c", layer: "#2e3646", bottom: "#4a3b30", shoes: "#241e1b", seed: 53 },

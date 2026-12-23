@@ -18,7 +18,7 @@ export function resolveKey(k) {
   delete o.pose; delete o.arms; delete o.expr; return o;
 }
 const resolved = new WeakMap();
-function keysOf(actor) { if (!resolved.has(actor)) resolved.set(actor, actor.keys.map(resolveKey)); return resolved.get(actor); }
+function keysOf(actor) { if (!resolved.has(actor)) { let prev = {}; resolved.set(actor, actor.keys.map((k) => { const r = { ...prev, ...resolveKey(k), t: k.t ?? 0 }; delete r.talk; if (k.talk !== undefined) r.talk = k.talk; prev = r; return r; })); } return resolved.get(actor); }
 
 let FRAME = null, BG = new Map();
 function bgCanvas(env, setName, set, v) {
@@ -45,15 +45,20 @@ export function drawShot(ctx, spec, t, frame, env, looks = {}) {
   // dynamic variants for lights (phone glow follows a held phone)
   if (set.mid) set.mid(g, env, o, t, frame, v);
   const acts = (spec.actors || []).map((a) => { const st = keyed(keysOf(a), t, DEF); if (st.stride) st.walk = st.x / 150; return { a, st }; }).sort((p, q) => (p.a.z ?? p.st.y) - (q.a.z ?? q.st.y));
+  const late = [];
+  const drawPhone = (a, st, r, look) => { const S = st.s ?? 1, fc = st.facing ?? 1, hx = st.x + r.hand[0] * S * fc * (look?.height ?? 1), hy = st.y + r.hand[1] * S * (look?.height ?? 1); const lit = st.lit ?? 1; phone(g, hx + 8 * S * fc, hy - 14 * S, o, { lit, s: S * 0.55, rot: 0.2 * fc, frame, msgs: st.msgs || a.msgs || [], typing: st.typing || 0 }); if (lit > 0.05) v.phone = [hx, hy - 20 * S, lit]; };
   for (const { a, st } of acts) {
     const look = typeof a.look === "string" ? looks[a.look] : a.look;
     if (st.hide) continue;
     if (a.seat === "chair" || (a.seat !== "none" && (st.sit ?? 0) > 0.5 && set.chairs)) { g.save(); g.translate(st.x, st.y); g.scale(st.s ?? 1, st.s ?? 1); chair(g, -22 * (st.facing ?? 1), 0, o, PAL.wood2, st.facing ?? 1); g.restore(); }
+    if (!(st.noLegs > 0.5) && !st.hideShadow) { const S = st.s ?? 1, sw = (st.sit > 0.5 ? 120 : 70) * S, sy = st.y + 4 * S; const sg = g.createRadialGradient(st.x, sy, 0, st.x, sy, sw); sg.addColorStop(0, "rgba(14,8,6,0.5)"); sg.addColorStop(1, "rgba(14,8,6,0)"); g.save(); g.translate(st.x, sy); g.scale(1, 0.18); g.translate(-st.x, -sy); g.fillStyle = sg; g.fillRect(st.x - sw, sy - sw, sw * 2, sw * 2); g.restore(); }
     const r = drawPerson(g, look || {}, st, { frame, light: set.key });
+    if ((a.hold === "phone" || st.holdPhone) && st.noLegs > 0.5 && set.front) { late.push(() => drawPhone(a, st, r, look)); continue; }
     if (a.hold === "phone" || st.holdPhone) { const S = st.s ?? 1, fc = st.facing ?? 1, hx = st.x + r.hand[0] * S * fc * (look?.height ?? 1), hy = st.y + r.hand[1] * S * (look?.height ?? 1); const lit = st.lit ?? 1; phone(g, hx + 8 * S * fc, hy - 14 * S, o, { lit, s: S * 0.55, rot: 0.2 * fc, frame, msgs: st.msgs || a.msgs || [], typing: st.typing || 0 }); if (lit > 0.05) v.phone = [hx, hy - 20 * S, lit]; }
     if (a.hold === "mug") { const S = st.s ?? 1, fc = st.facing ?? 1; mug(g, st.x + r.hand[0] * S * fc + 14 * fc * S, st.y + r.hand[1] * S + 22 * S, o, "#e0d2b6", 0.8, frame); }
   }
   if (set.front) set.front(g, env, o, t, frame, v);
+  for (const f of late) f();
   for (const p of spec.props || []) drawProp(g, p, t, frame, o);
   // practical light (world -> screen)
   const toS = (L) => ({ ...L, x: (L.x - cx) * z + W / 2, y: (L.y - cy) * z + H / 2, r: L.r * z, bloom: L.bloom ? L.bloom * z : 0 });

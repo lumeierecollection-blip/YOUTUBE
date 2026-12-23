@@ -94,7 +94,7 @@ jobs:
     if: needs.plan.outputs.mode == 'gate' || needs.plan.outputs.mode == 'full'
     runs-on: ubuntu-latest
     timeout-minutes: 120
-    concurrency: { group: gemini-tts-voice, cancel-in-progress: false }
+    concurrency: { group: "gemini-tts-voice-${{ needs.plan.outputs.ep }}", cancel-in-progress: false }
     env: { EP: "${{ needs.plan.outputs.ep }}", VOICE_MAX_BEATS: "${{ needs.plan.outputs.mode == 'gate' && '4' || '' }}" }
     steps:
       - uses: actions/checkout@v4

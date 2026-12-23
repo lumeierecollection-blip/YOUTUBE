@@ -55,7 +55,7 @@ function bulb(ctx, x, y, len, o, c = "#e9c27a") { line(ctx, open([[x, 0], [x, y 
 function stringLights(ctx, x0, x1, y, o, frame) { line(ctx, open(Array.from({ length: 9 }, (_, i) => [x0 + (x1 - x0) * i / 8, y + Math.sin(i / 8 * Math.PI) * 60])), { ...o, w: 2 }); for (let i = 0; i < 17; i++) { const t = i / 16, xx = x0 + (x1 - x0) * t, yy = y + Math.sin(t * Math.PI) * 60 + 10; ctx.fillStyle = ["#f0c070", "#e89060", "#f2d890"][i % 3]; ctx.beginPath(); ctx.arc(xx, yy, 6, 0, Math.PI * 2); ctx.fill(); } }
 
 // ---- the sets
-const night = { ambient: [44, 40, 50] }, eve = { ambient: [66, 54, 48] }, day = { ambient: [128, 118, 104] };
+const night = { ambient: [34, 31, 42] }, eve = { ambient: [56, 45, 41] }, day = { ambient: [128, 118, 104] };
 export const SETS = {
   bedroom: {
     floorY: 860, ...night, key: [0.8, -0.5],
@@ -97,8 +97,8 @@ export const SETS = {
   office: { chairs: true,
     floorY: 840, ...day, ambient: [120, 116, 110], key: [-0.6, -0.8],
     bg(ctx, env, o) { wall(ctx, env, 0, 0, W, 840, "#9a9481", "office"); windowFrame(ctx, 1260, 140, 520, 400, daySky(false), o, { panes: 3 }); shelf(ctx, 160, 330, 420, o); floor(ctx, env, 840, "#6d6a60", { boards: false, key: "ofloor" }); for (const bx of [600, 1100]) { part(ctx, rect(bx - 120, 20, 240, 18), "#d8d6cc", o); } },
-    front(ctx, env, o, t, frame, v) { if (v.desk !== false) { part(ctx, rect(560, 690, 760, 26), "#bfae8c", { ...o, shadow: 0.3 }); part(ctx, rect(580, 716, 30, 220), PAL.umber, o); part(ctx, rect(1270, 716, 30, 220), PAL.umber, o); part(ctx, rect(880, 520, 260, 170), "#2a2a2c", o); ctx.fillStyle = "rgba(160,190,210,0.85)"; ctx.fillRect(894, 534, 232, 142); part(ctx, rect(990, 690, 40, 10), "#2a2a2c", o); } },
-    lights: (v) => [{ x: 600, y: 40, r: 900, color: [235, 235, 225], a: 0.6 }, { x: 1100, y: 40, r: 900, color: [235, 235, 225], a: 0.6 }, { x: 1520, y: 340, r: 1000, color: [255, 235, 200], a: 0.6 }, { x: 1010, y: 600, r: 300, color: [160, 200, 230], a: 0.5 }],
+    front(ctx, env, o, t, frame, v) { if (v.desk !== false) { part(ctx, rect(560, 690, 760, 26), "#bfae8c", { ...o, shadow: 0.3 }); part(ctx, rect(580, 716, 30, 220), PAL.umber, o); part(ctx, rect(1270, 716, 30, 220), PAL.umber, o); part(ctx, rect(1040, 520, 260, 170), "#2a2a2c", o); ctx.fillStyle = "rgba(160,190,210,0.85)"; ctx.fillRect(1054, 534, 232, 142); part(ctx, rect(1150, 690, 40, 10), "#2a2a2c", o); } },
+    lights: (v) => [{ x: 600, y: 40, r: 900, color: [235, 235, 225], a: 0.6 }, { x: 1100, y: 40, r: 900, color: [235, 235, 225], a: 0.6 }, { x: 1520, y: 340, r: 1000, color: [255, 235, 200], a: 0.6 }, { x: 1170, y: 600, r: 300, color: [160, 200, 230], a: 0.5 }],
     spots: { desk: [800, 840], standing: [1350, 840] },
   },
   street: {
@@ -113,7 +113,7 @@ export const SETS = {
     floorY: 900, ambient: [70, 66, 74], key: [0, -1],
     bg(ctx, env, o) { wall(ctx, env, 0, 0, W, 900, "#5b5f5a", "bus"); for (let i = 0; i < 4; i++) { const wx = 60 + i * 470; part(ctx, rect(wx, 180, 420, 300), "#1a2030", { ...o, shadow: 0.1 }); } part(ctx, rect(0, 140, W, 16), "#8a8a84", o); for (let i = 0; i < 6; i++) line(ctx, open([[160 + i * 320, 140], [160 + i * 320, 60]]), { ...o, w: 3 }); floor(ctx, env, 900, "#3d3b38", { boards: false, key: "busf" }); },
     mid(ctx, env, o, t, frame) { const sp = frame * 6; for (let i = 0; i < 4; i++) { const wx = 60 + i * 470; ctx.save(); ctx.beginPath(); ctx.rect(wx, 180, 420, 300); ctx.clip(); for (let k = 0; k < 6; k++) { const lx = ((k * 330 - sp) % 1900 + 1900) % 1900 - 100; ctx.fillStyle = "rgba(240,180,100,0.7)"; ctx.beginPath(); ctx.arc(lx, 300 + (k % 2) * 60, 8, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = "rgba(240,180,100,0.12)"; ctx.fillRect(lx - 40, 280 + (k % 2) * 60, 80, 40); } ctx.restore(); } },
-    front(ctx, env, o) { for (let i = 0; i < 4; i++) part(ctx, blob([[i * 500 + 40, 640], [i * 500 + 300, 640], [i * 500 + 310, 900], [i * 500 + 30, 900]]), PAL.slate, { ...o, shadow: 0.4 }); },
+    front(ctx, env, o) { for (let i = 0; i < 4; i++) part(ctx, blob([[i * 500 + 40, 770], [i * 500 + 300, 770], [i * 500 + 310, 900], [i * 500 + 30, 900]]), PAL.slate, { ...o, shadow: 0.4 }); },
     lights: () => [{ x: 960, y: 120, r: 1400, color: [230, 230, 210], a: 0.55 }],
     spots: { seat1: [300, 900], seat2: [800, 900], seat3: [1300, 900] },
   },

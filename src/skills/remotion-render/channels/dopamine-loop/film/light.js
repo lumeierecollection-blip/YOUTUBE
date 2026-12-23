@@ -18,7 +18,7 @@ export function applyLights(ctx, env, { ambient = [70, 58, 54], lights = [], fra
     const a = clamp((L.a ?? 0.9) * fl * strength, 0, 1.5);
     if (L.kind === "window") { const gr = g.createLinearGradient(L.x, L.y, L.x + (L.dx || 0), L.y + (L.dy || 400)); gr.addColorStop(0, rgb(c, a)); gr.addColorStop(1, rgb(c, 0)); g.fillStyle = gr; g.beginPath(); (L.poly || []).forEach(([px, py], i) => (i ? g.lineTo(px, py) : g.moveTo(px, py))); g.closePath(); g.fill(); continue; }
     const gr = g.createRadialGradient(L.x, L.y, 0, L.x, L.y, L.r);
-    gr.addColorStop(0, rgb(c, a)); gr.addColorStop(0.35, rgb(c, a * 0.62)); gr.addColorStop(1, rgb(c, 0));
+    gr.addColorStop(0, rgb(c, a)); gr.addColorStop(0.3, rgb(c, a * 0.78)); gr.addColorStop(0.65, rgb(c, a * 0.28)); gr.addColorStop(1, rgb(c, 0));
     g.fillStyle = gr; g.fillRect(L.x - L.r, L.y - L.r, L.r * 2, L.r * 2);
   }
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = "multiply"; ctx.drawImage(LM, 0, 0, W, H); ctx.restore();
