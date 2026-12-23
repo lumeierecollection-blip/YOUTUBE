@@ -1,0 +1,73 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-51341906007-1",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "This town is completely surrounded by Switzerland, but it's actually part of Italy.",
+      "main_point": "Close on Campione filled red on the lake shore, Switzerland labelled around it",
+      "visual_objective": "Close on Campione filled red on the lake shore, Switzerland labelled around it",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "C1"
+      ],
+      "start_s": 0,
+      "end_s": 5.133333333333334
+    },
+    {
+      "scene_id": "s2",
+      "narration": "It's a tiny Italian enclave on the shore of Lake Lugano.",
+      "main_point": "Pull out over Lake Lugano",
+      "visual_objective": "Pull out over Lake Lugano",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "C2"
+      ],
+      "start_s": 5.133333333333334,
+      "end_s": 8.066666666666666
+    },
+    {
+      "scene_id": "s3",
+      "narration": "Its roughly 2,000 residents pay taxes to Italy, but almost everything else is Swiss, even the money.",
+      "main_point": "The town with the population and currency",
+      "visual_objective": "The town with the population and currency",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "C5"
+      ],
+      "start_s": 8.066666666666666,
+      "end_s": 14.466666666666667
+    },
+    {
+      "scene_id": "s4",
+      "narration": "Its main source of income was a giant casino, until it went bankrupt and a court ordered it shut.",
+      "main_point": "Slide along the lakefront with the casino label",
+      "visual_objective": "Slide along the lakefront with the casino label",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "C6"
+      ],
+      "start_s": 14.466666666666667,
+      "end_s": 20.033333333333335
+    },
+    {
+      "scene_id": "s5",
+      "narration": "Then in 2020, it joined the EU's customs area, while still surrounded by Switzerland.",
+      "main_point": "Pull back over the lake: Italy's piece inside Switzerland",
+      "visual_objective": "Pull back over the lake: Italy's piece inside Switzerland",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "C7",
+        "C1"
+      ],
+      "start_s": 20.033333333333335,
+      "end_s": 25.633333333333333
+    }
+  ]
+}
