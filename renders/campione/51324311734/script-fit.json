@@ -1,0 +1,52 @@
+{
+  "measured_wpm": 193.3,
+  "voice": "gemini:Sadaltager",
+  "sentences": [
+    {
+      "text": "This town is completely surrounded by Switzerland, but it's actually part of Italy.",
+      "scene": 0,
+      "claim_ids": [
+        "C1"
+      ]
+    },
+    {
+      "text": "It sits on the shore of Lake Lugano, and the whole thing is less than half a square mile.",
+      "scene": 1,
+      "claim_ids": [
+        "C2"
+      ]
+    },
+    {
+      "text": "Its roughly 2,000 residents pay taxes to Italy, but almost everything else is Swiss, even the money.",
+      "scene": 2,
+      "claim_ids": [
+        "C5"
+      ]
+    },
+    {
+      "text": "Its main source of income was a giant casino, until it went bankrupt.",
+      "scene": 3,
+      "claim_ids": [
+        "C6"
+      ]
+    },
+    {
+      "text": "Then in January 2020, it joined the EU's customs area, while still surrounded by Switzerland.",
+      "scene": 4,
+      "claim_ids": [
+        "C7",
+        "C1"
+      ]
+    }
+  ],
+  "words": 77,
+  "estimated_seconds": 27.6,
+  "inside_window": true,
+  "kept": [
+    "hook",
+    "where",
+    "money",
+    "casino",
+    "end"
+  ]
+}
