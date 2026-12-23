@@ -1,0 +1,123 @@
+[
+ {
+  "hook": "Everyone you know is in this room. They're laughing, they're glad you came, and you have never felt further away from anyone.",
+  "hookscore": {
+   "hook": "Everyone you know is in this room. They're laughing, they're glad you came, and you have never felt further away from anyone.",
+   "properties": {
+    "SPECIFICITY": 40,
+    "ADDRESS": 100,
+    "STAKES": 48,
+    "CURIOSITY": 24,
+    "BREVITY": 100
+   },
+   "verdict": 47,
+   "band": "WEAK",
+   "formula": "The Impossible Claim"
+  },
+  "levers": [
+   "opens on an experience, not science",
+   "emotional mirror",
+   "conflict (want + obstacle)",
+   "relatability",
+   "pattern + surprise",
+   "confirms the title's promise"
+  ],
+  "combined": 70,
+  "selected": true
+ },
+ {
+  "hook": "Why is it that the loneliest you've ever felt was at a party?",
+  "hookscore": {
+   "hook": "Why is it that the loneliest you've ever felt was at a party?",
+   "properties": {
+    "SPECIFICITY": 34,
+    "ADDRESS": 46,
+    "STAKES": 22,
+    "CURIOSITY": 59,
+    "BREVITY": 100
+   },
+   "verdict": 40,
+   "band": "WEAK",
+   "formula": "The Question"
+  },
+  "levers": [
+   "opens on an experience, not science",
+   "curiosity gap",
+   "relatability",
+   "pattern + surprise",
+   "confirms the title's promise"
+  ],
+  "combined": 59,
+  "selected": false
+ },
+ {
+  "hook": "You're not alone. That's exactly what makes it so confusing.",
+  "hookscore": {
+   "hook": "You're not alone. That's exactly what makes it so confusing.",
+   "properties": {
+    "SPECIFICITY": 35,
+    "ADDRESS": 76,
+    "STAKES": 22,
+    "CURIOSITY": 41,
+    "BREVITY": 100
+   },
+   "verdict": 42,
+   "band": "WEAK",
+   "formula": "Unclassified"
+  },
+  "levers": [
+   "opens on an experience, not science",
+   "curiosity gap",
+   "pattern + surprise",
+   "confirms the title's promise"
+  ],
+  "combined": 51,
+  "selected": false
+ },
+ {
+  "hook": "Loneliness isn't about how many people are around you. It's about something your mind is measuring.",
+  "hookscore": {
+   "hook": "Loneliness isn't about how many people are around you. It's about something your mind is measuring.",
+   "properties": {
+    "SPECIFICITY": 24,
+    "ADDRESS": 66,
+    "STAKES": 22,
+    "CURIOSITY": 41,
+    "BREVITY": 100
+   },
+   "verdict": 39,
+   "band": "WEAK",
+   "formula": "Unclassified"
+  },
+  "levers": [
+   "opens on an experience, not science",
+   "curiosity gap",
+   "confirms the title's promise"
+  ],
+  "combined": 41,
+  "selected": false
+ },
+ {
+  "hook": "You checked your phone four times in ten minutes, in a room full of friends. Not because you were bored.",
+  "hookscore": {
+   "hook": "You checked your phone four times in ten minutes, in a room full of friends. Not because you were bored.",
+   "properties": {
+    "SPECIFICITY": 40,
+    "ADDRESS": 100,
+    "STAKES": 22,
+    "CURIOSITY": 6,
+    "BREVITY": 100
+   },
+   "verdict": 35,
+   "band": "WEAK",
+   "formula": "Unclassified"
+  },
+  "levers": [
+   "opens on an experience, not science",
+   "curiosity gap",
+   "relatability"
+  ],
+  "combined": 40,
+  "selected": false
+ }
+]
