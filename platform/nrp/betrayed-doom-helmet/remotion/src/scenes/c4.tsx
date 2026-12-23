@@ -197,7 +197,7 @@ export const c4: Record<string, Scene> = {
           {x: 900, label: '1999', sub: 'Avengers Forever #9', color: x >= 896 ? C.lamp : C.rule},
           {x: 1520, label: '2020', sub: 'Doctor Doom #6', color: x >= 1516 ? C.lamp : C.rule},
         ]} />
-        <path d={`M ${x} 430 l -34 -74 l 68 0 z`} fill={C.lamp} />
+        <path d={`M ${x} 360 l -34 -74 l 68 0 z`} fill={C.lamp} />
         <Lamp x={x} y={480} r={220} t={t} id="c4f1" />
       </Svg>
     );
@@ -242,13 +242,13 @@ export const c4: Record<string, Scene> = {
   // violet armour assembles round empty space, the green one behind as its pattern
   'c4g.3': ({t, d}) => (
     <Svg>
-      <g transform="translate(1220 430) scale(1.15)">
+      <g transform="translate(1220 420) scale(1.15)">
         <Armour x={0} y={0} color={C.doom} k={1} />
-        <Txt x={0} y={340} size={46} color={C.doom}>DOOM'S</Txt>
+        <Txt x={0} y={334} size={46} color={C.doom}>DOOM'S</Txt>
       </g>
-      <g transform="translate(680 450) scale(1.3)">
+      <g transform="translate(680 420) scale(1.2)">
         <Armour x={0} y={0} color={C.kang} k={k01(t, 0.1, d * 0.85) * 1.0} fill />
-        <Txt x={0} y={292} size={42} color={C.kang}>DESIGNED AFTER IT</Txt>
+        <Txt x={0} y={320} size={42} color={C.kang}>DESIGNED AFTER IT</Txt>
       </g>
       <path d={`M 990 420 L ${mix(990, 900, pop(t, d * 0.5))} 420`} stroke={C.ink2} strokeWidth={8} strokeDasharray="16 14" />
     </Svg>

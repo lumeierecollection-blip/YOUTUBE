@@ -185,7 +185,7 @@ export const c2: Record<string, Scene> = {
       <Svg>
         <Txt x={960} y={150} size={60} color={C.ink}>DOOM'S RULE</Txt>
         <Knot x={960} y={470} t={t} names cutViolet={fall} dropGreen={k01(t, cut + 0.25, cut + 1.35)} />
-        <path d={`M ${mix(1500, 960, k01(t, cut - 0.3, cut))} 300 L ${mix(1500, 960, k01(t, cut - 0.3, cut)) - 90} 640`} stroke={C.steel} strokeWidth={14} opacity={1 - k01(t, cut + 0.1, cut + 0.5)} />
+        <path d={`M ${mix(1340, 960, k01(t, cut - 0.3, cut))} 300 L ${mix(1340, 960, k01(t, cut - 0.3, cut)) - 90} 640`} stroke={C.steel} strokeWidth={14} opacity={1 - k01(t, cut + 0.1, cut + 0.5)} />
       </Svg>
     );
   },

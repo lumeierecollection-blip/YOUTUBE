@@ -112,7 +112,7 @@ export const c1: Record<string, Scene> = {
     return (
       <Svg>
         {EARTHS.map((x, i) => <Earth key={i} x={x + (i - 1) * 20} y={450} r={170} t={t + i * 40} hue={['#4E79B8', '#4A8C8F', '#7A6FB0'][i]} />)}
-        <ellipse cx={960} cy={450} rx={mix(1000, 720, q)} ry={mix(520, 300, q)} fill="none" stroke={C.reed} strokeWidth={12} pathLength={1000} strokeDasharray={1000} strokeDashoffset={1000 * (1 - k01(t, 0, d * 0.6))} />
+        <ellipse cx={960} cy={450} rx={mix(1000, 720, q)} ry={mix(330, 280, q)} fill="none" stroke={C.reed} strokeWidth={12} pathLength={1000} strokeDasharray={1000} strokeDashoffset={1000 * (1 - k01(t, 0, d * 0.6))} />
         <Txt x={960} y={840} size={58} color={C.reed} o={pop(t, d * 0.3)}>REED: SAVE ALL THREE</Txt>
       </Svg>
     );
@@ -139,7 +139,7 @@ export const c1: Record<string, Scene> = {
         <Helmet x={1560} y={412} s={0.95} turn={0.3 * wave(t, 6)} />
       </Svg>
       {['“NOT', 'EVERYBODY', 'DESERVES', 'TO', 'LIVE.”'].map((w, i) => (
-        <Words key={i} x={[170, 420, 860, 1260, 1390][i]} y={[470, 470, 470, 470, 660][i]} w={520} size={i === 4 ? 112 : 92} weight={600} color={C.ink} o={0.25 + 0.75 * pop(t, 0.1 + i * d * 0.13)}>{w}</Words>
+        <Words key={i} x={[150, 370, 880, 1310, 1390][i]} y={[410, 410, 410, 410, 660][i]} w={520} size={i === 4 ? 112 : 92} weight={600} color={C.ink} o={0.25 + 0.75 * pop(t, 0.1 + i * d * 0.13)}>{w}</Words>
       ))}
     </>
   ),
@@ -227,8 +227,8 @@ export const c1: Record<string, Scene> = {
       <g transform="translate(960 230)" opacity={pop(t, 0.2)}>
         <rect x={-230} y={-160} width={460} height={300} fill="#0B1020" stroke={C.ink3} strokeWidth={6} />
         {Array.from({length: 9}, (_, i) => <React.Fragment key={i}><rect x={-214 + i * 50} y={-150} width={26} height={18} fill={C.ink3} /><rect x={-214 + i * 50} y={112} width={26} height={18} fill={C.ink3} /></React.Fragment>)}
-        <path d="M -40 -40 L 40 40 M 40 -40 L -40 40" stroke={C.ink3} strokeWidth={8} opacity={0.5 + 0.3 * wave(t, 2)} />
-        <Txt x={0} y={200} size={40} color={C.ink2}>NOT SHOWN</Txt>
+        <path d="M -40 -90 L 40 -10 M 40 -90 L -40 -10" stroke={C.ink3} strokeWidth={8} opacity={0.5 + 0.3 * wave(t, 2)} />
+        <Txt x={0} y={82} size={40} color={C.ink2}>NOT SHOWN</Txt>
       </g>
     </Svg>
   ),

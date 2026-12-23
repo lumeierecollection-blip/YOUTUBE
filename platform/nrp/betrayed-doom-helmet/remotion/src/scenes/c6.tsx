@@ -144,11 +144,10 @@ export const c6: Record<string, Scene> = {
         <defs>
           <mask id="c6f1m">
             <rect x={-100} y={-100} width={2120} height={1100} fill="#fff" />
-            <circle cx={mix(960, 1540, q)} cy={mix(420, 520, q)} r={mix(1300, 14, q)} fill="#000" />
+            <circle cx={mix(960, 1540, q)} cy={mix(420, 520, q)} r={mix(1300, 210, q)} fill="#000" />
           </mask>
         </defs>
         <rect x={-100} y={-100} width={2120} height={1100} fill="#04060D" opacity={0.93} mask="url(#c6f1m)" />
-        <circle cx={1540} cy={520} r={14 + 3 * wave(t, 1.2)} fill={C.lamp} opacity={pop(t, d * 0.8)} />
       </Svg>
     );
   },

@@ -97,8 +97,8 @@ export const c5: Record<string, Scene> = {
     return (
       <>
         <Pic p={p} k="council" t={t} d={d} x={110} y={30} w={1700} h={840} from={[0.5, 0.45, 1]} to={[0.5, 0.5, 1.06]} />
-        <div style={{position: 'absolute', left: 110, top: 30, width: 1700, height: y, background: 'rgba(8,11,24,.72)'}} />
-        <div style={{position: 'absolute', left: 110, top: 30 + y + 250, width: 1700, height: Math.max(0, 590 - y), background: 'rgba(8,11,24,.72)'}} />
+        <div style={{position: 'absolute', left: 110, top: 30, width: 1700, height: 840,
+          background: `linear-gradient(to bottom, rgba(8,11,24,.62) ${y - 110}px, rgba(8,11,24,0) ${y + 60}px, rgba(8,11,24,0) ${y + 190}px, rgba(8,11,24,.62) ${y + 360}px)`}} />
       </>
     );
   },
