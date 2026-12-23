@@ -7,7 +7,7 @@ import {feature} from 'topojson-client';
 // @ts-ignore json module
 import landTopo from 'world-atlas/land-50m.json';
 import {T, SC} from './kit';
-import {DLook, DFrame, Cut, Draw, Tag, Type, dcam, prog, mix, easeIO} from './directed';
+import {DLook, DFrame, Cut, Draw, Tag, Type, Bleed, FullClip, dcam, prog, mix, easeIO} from './directed';
 
 const L: DLook = {bg: '#141210', ink: '#F0E9DC', accent: '#3FBF6B', second: '#E0A43A', soft: 'rgba(240,233,220,.55)'};
 const S = (i: number) => SC[i].start;
@@ -30,9 +30,9 @@ const Wave: React.FC<{t: number; x0: number; x1: number; y: number; amp: number;
 };
 
 const MapBoard: React.FC<{t: number}> = ({t}) => {
-  const box = {x: 70, y: 300, w: 940, h: 900};
+  const box = {x: 0, y: 0, w: 1080, h: 1920};
   const {land, proj} = useMemo(() => {
-    const p = geoMercator().fitExtent([[0, 0], [box.w, box.h]], {type: 'Feature', properties: {}, geometry: {type: 'MultiPoint', coordinates: [[-12, 47], [38, 63]]}} as any);
+    const p = geoMercator().fitExtent([[0, 0], [box.w, box.h]], {type: 'Feature', properties: {}, geometry: {type: 'MultiPoint', coordinates: [[-7, 47], [33, 63]]}} as any);
     const l = feature(landTopo as any, (landTopo as any).objects.land) as any;
     return {land: geoPath(p)(l) || '', proj: p};
   }, []);
@@ -105,16 +105,14 @@ const world = (t: number) => {
   const newShape = prog(t, T(2, 'co') - 0.1, 0.6, easeIO);
   return (
     <>
-      <Cut k="doomB" x={540} y={1240} h={920} t={t} t0={-0.6} from="none" exit={S(1) - 0.1} fade={0.14} />
-      <Tag text="Avengers: Doomsday" x={100} y={1170} t={t} t0={0.2} color={L.ink} bg="rgba(0,0,0,.55)" exit={S(1) - 0.1} />
+      <Tag text="Avengers: Doomsday · Special Look, Disney" x={100} y={1250} t={t} t0={0.2} color={L.ink} bg="rgba(0,0,0,.55)" exit={S(1) - 0.1} />
       <MapBoard t={t} />
-      <Tag text="Downey on Jimmy Kimmel Live" x={70} y={1220} t={t} t0={T(1, 'ki') - 0.1} color="#111" bg={L.second} size={22} exit={S(2) - 0.2} />
+      <Tag text="Downey on Jimmy Kimmel Live" x={100} y={1250} t={t} t0={T(1, 'ki') - 0.1} color="#111" bg={L.second} size={22} exit={S(2) - 0.2} />
       <Tape t={t} />
       {/* the voice, along the bottom of the picture area */}
       <Wave t={t} x0={100} x1={980} y={1390} amp={170} color="rgba(240,233,220,.55)" color2={L.second} shape={newShape} on={Math.min(1, waveOn)} split={t < S(3) ? 100 + 880 * 0.5 * prog(t, T(2, 'co') - 0.1, 1.0) + 440 * 0 : 100 + 880 * mix(0.5, 1, prog(t, T(3, 're') - 0.1, 0.7))} />
 
       {/* his own words, with the source */}
-      <Cut k="rdjPress" x={560} y={1290} h={560} t={t} t0={S(4) - 0.15} from="right" exit={S(5) - 0.1} fade={0.14} />
       <Type text="Part of me didn't want to go Eastern European." x={100} y={260} w={880} t={t} t0={T(4, 'em') + 0.15} size={74} color={L.ink} font="serif" stagger={0.11} hl={['Eastern', 'European.']} hlColor={L.second} exit={S(5) - 0.1} />
       <Tag text="Downey to Empire, via ComicBookMovie.com" x={100} y={620} t={t} t0={T(4, 'em') + 0.3} color="#111" bg={L.second} size={22} exit={S(5) - 0.1} />
 
@@ -124,7 +122,6 @@ const world = (t: number) => {
           <div style={{position: 'absolute', left: 190, top: 520, width: 700, height: 300, border: '4px dashed rgba(240,233,220,.55)', opacity: prog(t, S(5) - 0.1, 0.4)}} />
           <Tag text="Voice of Doom's accent" x={190} y={470} t={t} t0={S(5)} color={L.soft} bg="rgba(0,0,0,0)" size={24} />
           <Tag text="No credit" x={540 - 110} y={640} t={t} t0={T(5, 'cr') - 0.1} color="#111" bg={L.ink} size={40} />
-          <Cut k="doomB" x={540} y={1300} h={430} t={t} t0={S(6) - 0.1} from="bottom" fade={0.14} />
           <Tag text="Downey on Kimmel: bragging rights" x={190} y={860} t={t} t0={T(6, 'br') - 0.3} color="#111" bg={L.second} size={24} />
         </>
       ) : null}
@@ -132,4 +129,13 @@ const world = (t: number) => {
   );
 };
 
-export const Short: React.FC = () => <DFrame L={L} cam={cam} world={world} />;
+const bg = (t: number) => (
+  <>
+    <FullClip k="eyeC" t={t} t0={-0.2} len={2.0} exit={S(1) - 0.1} />
+    {t > S(2) - 0.4 && t < S(4) + 0.3 ? <Bleed k="hallS" t={t} t0={S(2) - 0.35} pos="45% 45%" blur={7} dim={0.5} exit={S(4) - 0.05} /> : null}
+    <Bleed k="rdjHall" t={t} t0={S(4) - 0.15} pos="46% 30%" dim={0.35} exit={S(5) - 0.05} />
+    {t > S(5) - 0.3 ? <Bleed k="doomMaskS" t={t} t0={S(5) - 0.15} pos="62% 45%" blur={t < S(6) - 0.1 ? 8 : 0} dim={t < S(6) - 0.1 ? 0.55 : 0.3} bright={1.3} /> : null}
+  </>
+);
+
+export const Short: React.FC = () => <DFrame L={L} cam={cam} world={world} bgLayer={bg} />;

@@ -4,19 +4,23 @@
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { makeChannel } from "../betrayed-marvel/engine.mjs";
+import { HDV, vclip, vstill } from "../betrayed-marvel/sources.mjs";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const MS = "MARVEL STUDIOS";
 export default makeChannel({
   HERE,
-  look: "v3 directed: a time ruler across the top, Thor and Doom cut-outs facing each other, a power gauge, two labelled stills side by side for the face, the hesitation as a stretching gap, a red cut for the blast, home as the end of the ruler he never reaches",
+  look: "v3 directed, full frame: Disney 1080p footage behind every line; a time ruler across the top, Thor's power as a gauge, Doom's mask and Tony Stark's face as two full-width bands, the hesitation as a stretching gap, a red cut for the blast, home as the end of the ruler",
   MEDIA: {
-    thor2: { layer: "layers/thor2.webp", src: "images/tab-thor-02.jpg", credit: "DISNEY VIA THE TAB", rights: "Marvel Studios image credited to Disney by The Tab", subject: "Thor (Chris Hemsworth), cut from the still (BiRefNet matte)" },
-    doomB: { layer: "layers/doomB.webp", src: "images/disney-doomsday-10.jpg", credit: `${MS} VIA DISNEY`, rights: "Avengers: Doomsday still on Disney's own page", subject: "Doctor Doom, cut from the still (BiRefNet matte)" },
-    doomMask: { src: "images/looper-postcredits-01.jpg", credit: `${MS} VIA LOOPER`, rights: "Marvel Studios still as published by Looper", subject: "Doctor Doom in his mask and hood, close-up" },
-    tonyC: { clip: true, src: "video/disney-doomsday-0.mp4", ss: 10.7, t: 0.7, vf: "crop=iw:ih*0.74", credit: `${MS} FOOTAGE VIA DISNEY`, rights: "Avengers: Endgame (2019) footage inside Disney's Avengers: Doomsday featurette; muted", subject: "Tony Stark in Avengers: Endgame (2019)" },
-    thorClose: { src: "images/looper-deaths-02.jpg", credit: `${MS} VIA LOOPER`, rights: "Marvel Studios still as published by Looper", subject: "Thor in Avengers: Doomsday" },
+    fightW: vclip(HDV.SL, 80.8, 2.2, 0.5, "Thor's lightning and Doctor Doom on the battlefield"),
+    thorEyes: vclip(HDV.SL, 77.4, 2.6, 0.3, "Thor, eyes alight"),
+    doomMaskS: vstill(HDV.SL, 85, "Doctor Doom's mask, close"),
+    tonyC: { clip: true, hd: true, src: HDV.RET, ss: 10.7, t: 0.8, vf: "crop=ih*1.2:ih:iw*0.5-ih*0.6:0", credit: "MARVEL STUDIOS · THE RETURN FEATURETTE VIA DISNEY", rights: "Avengers: Endgame (2019) footage inside Disney's Avengers: Doomsday featurette (1080p); muted", subject: "Tony Stark in Avengers: Endgame (2019)" },
+    blastS: vstill(HDV.SL, 83, "Thor's lightning at Doom's mask"),
+    loveS: vstill(HDV.SL, 62, "A girl at Thor's side (Special Look)"),
+    thorTank: vstill(HDV.SL, 63, "Thor at home (Special Look)"),
+    wideS: vstill(HDV.SL, 81, "Thor and Doctor Doom, wide"),
   },
-  SCENE_PICS: [["thor2", "doomB"], ["thor2"], ["doomMask", "tonyC"], ["thor2"], [], ["thorClose"], ["thor2", "doomB"]],
+  SCENE_PICS: [["fightW"], ["thorEyes"], ["doomMaskS", "tonyC"], ["blastS"], [], ["loveS", "thorTank"], ["wideS"]],
   BEATS: [
     { be: ["^beaten", 0.9] },
     { od: ["^odin", 0.8], ki: ["^killed", 2.8] },

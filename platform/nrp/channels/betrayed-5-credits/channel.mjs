@@ -5,17 +5,22 @@
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { makeChannel } from "../betrayed-marvel/engine.mjs";
+import { HDV, vclip, vstill } from "../betrayed-marvel/sources.mjs";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const MS = "MARVEL STUDIOS";
 export default makeChannel({
   HERE,
   look: "v3 directed: a credits scrubber across the top with a playhead jumping marker to marker; drawn vinyl discs with typed labels, Stewart cut-out with the salute as kinetic type, the post-credits scene in type (no still exists), Doom still for Den of Geek's Battleworld reading",
   MEDIA: {
+    titleS: vstill(HDV.FT, 84.5, "Doctor Doom in his castle hall"),
+    doomMaskS: vstill(HDV.SL, 85, "Doctor Doom's mask, close"),
+    stewartS: vstill(HDV.TR, 78, "Patrick Stewart as Charles Xavier"),
+    doomArmsS: vstill(HDV.FT, 138.5, "Doctor Doom, arms out, on the battlefield"),
     keyart: { src: "images/disney-doomsday-01.jpg", credit: `${MS} VIA DISNEY`, rights: "Avengers: Doomsday key art from Disney's film page", subject: "Avengers: Doomsday key art poster" },
     stewartB: { layer: "layers/stewartB.webp", src: "images/looper-postcredits-02.jpg", credit: `${MS} VIA LOOPER`, rights: "Marvel Studios still as published by Looper", subject: "Patrick Stewart as Charles Xavier, cut from the still (BiRefNet matte)" },
     doomCastle: { src: "images/wrap-postcredits-02.jpg", credit: `${MS} VIA THEWRAP`, rights: "Marvel Studios still, credited 'Marvel' by TheWrap", subject: "Robert Downey Jr. as Doctor Doom in Avengers: Doomsday" },
   },
-  SCENE_PICS: [["keyart"], [], [], ["doomCastle"], ["stewartB"], [], ["doomCastle"]],
+  SCENE_PICS: [["titleS"], ["titleS"], ["titleS"], ["doomMaskS"], ["stewartS"], [], ["doomArmsS"]],
   BEATS: [
     { pl: ["^plays", 0.5], en: ["^ends", 2.0] },
     { ba: ["^back", 0.4], ac: ["^acdc", 1.6] },

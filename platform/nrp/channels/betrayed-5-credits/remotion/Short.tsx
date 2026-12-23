@@ -4,7 +4,7 @@
 // Den of Geek's Battleworld reading is tagged as theirs.
 import React from 'react';
 import {T, SC, Box} from './kit';
-import {DLook, DFrame, Photo, Cut, Draw, Tag, Type, dcam, prog, mix, easeIO} from './directed';
+import {DLook, DFrame, Photo, Cut, Draw, Tag, Type, Bleed, dcam, prog, mix, easeIO} from './directed';
 
 const L: DLook = {bg: '#121212', ink: '#EFE9DC', accent: '#E0C04A', second: '#D2352B', soft: 'rgba(239,233,220,.55)'};
 const S = (i: number) => SC[i].start;
@@ -74,20 +74,17 @@ const Disc: React.FC<{t: number; t0: number; exit: number; cx: number; cy: numbe
 const world = (t: number) => (
   <>
     <Scrubber t={t} />
-    <Photo k="keyart" b={B.keyart} t={t} t0={-0.5} from="bottom" pos="50% 30%" dim={0.25} exit={S(1) - 0.15} />
-    <Tag text="The credits, in order" x={B.keyart.x} y={B.keyart.y + B.keyart.h + 14} t={t} t0={0.3} color={L.ink} bg="rgba(0,0,0,.6)" exit={S(1) - 0.15} />
+    <Tag text="Final Trailer · Disney" x={100} y={1470} t={t} t0={0.3} color={L.ink} bg="rgba(0,0,0,.6)" exit={S(1) - 0.15} />
 
     <Disc t={t} t0={T(1, 'ba') - 0.2} exit={S(2) - 0.2} cx={540} cy={820} title="Back in Black" sub="AC/DC · Looper" color="#C9C2B0" />
     <Disc t={t} t0={T(2, 'al') - 0.2} exit={S(4) - 0.2} cx={t < S(3) ? 540 : mix(540, 360, prog(t, S(3), 0.5, easeIO))} cy={820} title="All Caps" sub="Madvillain: MF DOOM and Madlib · Looper" color={L.second} />
     {t > S(3) - 0.1 && t < S(4) ? (
       <>
         <Draw d="M 470 820 C 560 820, 600 1000, 640 1060" t={t} t0={T(3, 'pe') - 0.4} dur={0.5} color={L.accent} width={6} />
-        <Photo k="doomCastle" b={B.doomS} t={t} t0={T(3, 'do') - 0.3} from="right" pos="45% 25%" border={8} />
-        <Tag text="His persona came from Doom · Looper" x={B.doomS.x + B.doomS.w} y={B.doomS.y + B.doomS.h + 14} t={t} t0={T(3, 'do')} color="#111" bg={L.accent} size={20} align="right" />
+        <Tag text="His persona came from Doom · Looper" x={980} y={1430} t={t} t0={T(3, 'do')} color="#111" bg={L.accent} size={20} align="right" />
       </>
     ) : null}
 
-    <Cut k="stewartB" x={560} y={1500} h={900} t={t} t0={S(4) - 0.1} from="bottom" exit={S(5) - 0.15} fade={0.14} />
     <Type text="Our Professor. Our Captain." x={100} y={520} w={880} t={t} t0={T(4, 'pr') - 0.15} size={84} color={L.ink} font="serif" stagger={0.14} exit={S(5) - 0.15} />
     <Tag text="Mid-credits tribute · Den of Geek" x={100} y={1440} t={t} t0={T(4, 'sa')} color="#111" bg={L.accent} size={22} exit={S(5) - 0.15} />
 
@@ -102,9 +99,18 @@ const world = (t: number) => (
       </>
     ) : null}
 
-    <Photo k="doomCastle" b={B.doomCastle} t={t} t0={S(6) - 0.1} from="bottom" pos="50% 30%" />
-    <Tag text="Den of Geek: Battleworld, a dystopia ruled by Doom" x={B.doomCastle.x} y={B.doomCastle.y + B.doomCastle.h + 14} t={t} t0={T(6, 'ba') - 0.2} color="#111" bg={L.accent} size={22} />
+    <Tag text="Den of Geek: Battleworld, a dystopia ruled by Doom" x={100} y={1430} t={t} t0={T(6, 'ba') - 0.2} color="#111" bg={L.accent} size={22} />
   </>
 );
 
-export const Short: React.FC = () => <DFrame L={L} cam={cam} world={world} />;
+const bg = (t: number) => (
+  <>
+    <Bleed k="titleS" t={t} t0={-0.6} pos="46% 45%" blur={t < S(1) - 0.2 ? 0 : 10} dim={t < S(1) - 0.2 ? 0.15 : 0.6} exit={S(3) - 0.05} />
+    <Bleed k="doomMaskS" t={t} t0={S(3) - 0.15} pos="62% 45%" dim={0.35} bright={1.3} exit={S(4) - 0.05} />
+    <Bleed k="stewartS" t={t} t0={S(4) - 0.15} pos="31% 40%" dim={0.25} bright={1.2} exit={S(5) - 0.05} />
+    {t > S(5) - 0.2 && t < S(6) + 0.2 ? <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 70%, #1E3A1E 0%, #0B0F0B 70%)'}} /> : null}
+    <Bleed k="doomArmsS" t={t} t0={S(6) - 0.1} pos="63% 40%" dim={0.25} />
+  </>
+);
+
+export const Short: React.FC = () => <DFrame L={L} cam={cam} world={world} bgLayer={bg} />;

@@ -57,6 +57,13 @@ async function fetchMedia(MEDIA, dir, sh, log, HERE) {
     if (m0.src && !ix) throw new Error(`${key}: ${m0.src} is not in media-index.json`);
     const m = ix ? { ...m0, url: null, fallback: m0.src, page: m0.page || ix.page, file_url: ix.file_url } : m0;
     let used = "source";
+    if (m.file) {
+      // a full-resolution frame taken from Disney's own video (hd_sources.py) or a saved still, kept in the repository
+      const dst = join(dir, key + ".jpg"); cpSync(join(LIB, m.file), dst);
+      const [w, h] = sh("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", dst]).stdout.trim().split(",").map(Number);
+      out.push({ key, kind: "photo", subject: m.subject, source: m.page, file_url: m.file_url || null, fetched_from: "repository: " + m.file + (m.frame ? " (" + m.frame + ")" : ""), crop: null, credit_line: m.credit, rights: m.rights, licence: "commentary use", used_size: `${w}x${h}`, aspect: +(w / h).toFixed(4), used_file_sha256: createHash("sha256").update(readFileSync(dst)).digest("hex") });
+      log("file", key, `${w}x${h}`); continue;
+    }
     if (m.layer) {
       // a figure cut out of an official still or a comic panel (transparency only, no pixel is painted); the file is in the Short's own folder
       const dst = join(dir, key + ".webp"); cpSync(join(HERE, m.layer), dst);
@@ -64,9 +71,17 @@ async function fetchMedia(MEDIA, dir, sh, log, HERE) {
       out.push({ key, kind: "layer", subject: m.subject, source: m.page, file_url: m.file_url || m.url || null, fetched_from: "cut-out in the repository: " + m.layer, crop: m.crop || null, credit_line: m.credit, rights: m.rights, licence: "commentary use", used_size: `${w}x${h}`, aspect: +(w / h).toFixed(4), used_file_sha256: createHash("sha256").update(readFileSync(dst)).digest("hex") });
       log("layer", key, `${w}x${h}`); continue;
     }
+    if (m.still !== undefined) {
+      // one full-resolution frame from Disney's own video (hd_sources.py), at m.still seconds
+      const dst = join(dir, key + ".jpg");
+      sh("ffmpeg", ["-y", "-v", "error", "-ss", String(m.still), "-i", join(SCOUT, m.src), ...(m.vf ? ["-vf", m.vf] : []), "-frames:v", "1", "-q:v", "2", dst]);
+      const [w, h] = sh("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", dst]).stdout.trim().split(",").map(Number);
+      out.push({ key, kind: "photo", subject: m.subject, source: m.page, file_url: m.file_url || null, fetched_from: "frame at " + m.still + "s of " + m.src, crop: null, credit_line: m.credit, rights: m.rights, licence: "commentary use", used_size: `${w}x${h}`, aspect: +(w / h).toFixed(4), used_file_sha256: createHash("sha256").update(readFileSync(dst)).digest("hex") });
+      log("frame", key, m.src, m.still, `${w}x${h}`); continue;
+    }
     if (m.clip) {
       const dst = join(dir, key + ".mp4");
-      const args = (src) => ["-y", "-v", "error", "-ss", String(m.ss), "-t", String(m.t), "-i", src, "-vf", [m.vf, "scale=-2:720,fps=30"].filter(Boolean).join(","), "-an", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", dst];
+      const args = (src) => ["-y", "-v", "error", "-ss", String(m.ss), "-t", String(m.t), "-i", src, "-vf", [m.vf, `scale=-2:${m.hd ? 1080 : 720},fps=30`].filter(Boolean).join(","), "-an", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", dst];
       let r = m.url ? spawnSync("ffmpeg", args(m.url), { encoding: "utf8", timeout: 240000 }) : { status: 1 };
       if (r.status !== 0 || !existsSync(dst) || statSync(dst).size < 20000) { used = "scout copy"; r = spawnSync("ffmpeg", args(join(SCOUT, m.fallback)), { encoding: "utf8" }); }
       if (r.status !== 0) throw new Error(`clip ${key} unavailable from source and scout copy: ` + String(r.stderr).slice(-300));
@@ -79,7 +94,7 @@ async function fetchMedia(MEDIA, dir, sh, log, HERE) {
     const raw = join(dir, key + ".raw");
     try { if (!m.url) throw new Error("no url"); writeFileSync(raw, await getBuf(m.url)); } catch (e) { used = "scout copy"; cpSync(join(SCOUT, m.fallback), raw); }
     const dst = join(dir, key + ".jpg");
-    const vf = [`scale=${m.width || "iw"}:-2`, m.crop ? `crop=${m.crop}` : null, "scale='min(1400,iw)':-2"].filter(Boolean).join(",");
+    const vf = [`scale=${m.width || "iw"}:-2`, m.crop ? `crop=${m.crop}` : null, "scale='min(2200,iw)':-2"].filter(Boolean).join(",");
     sh("ffmpeg", ["-y", "-v", "error", "-i", raw, "-vf", vf, "-q:v", "2", dst]); rmSync(raw, { force: true });
     const [w, h] = sh("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", dst]).stdout.trim().split(",").map(Number);
     out.push({ key, kind: "photo", subject: m.subject, source: m.page, file_url: m.file_url || m.url || null, fetched_from: m.src ? "scout copy (run " + INDEX.scout_run + ")" : used, crop: m.crop || null, credit_line: m.credit, rights: m.rights, licence: "commentary use", used_size: `${w}x${h}`, aspect: +(w / h).toFixed(4), used_file_sha256: createHash("sha256").update(readFileSync(dst)).digest("hex") });

@@ -5,16 +5,21 @@
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { makeChannel } from "../betrayed-marvel/engine.mjs";
+import { HDV, vclip, vstill } from "../betrayed-marvel/sources.mjs";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const VARPG = "https://press.disney.co.uk/news/marvel-studios-hall-h-comic-con-panel-features-exclusive-footage-surprise-appearances-and-major-news";
 export default makeChannel({
   HERE,
   look: "v3 directed: a land map with a route from Latvia to England, a voice waveform motif, the shoot as a tape with a playhead to 50% and the first half hatched as re-recorded, Downey cut-out with his Empire words as kinetic type, an empty credit plate",
   MEDIA: {
+    eyeC: vclip(HDV.SL, 26.5, 2.0, 0.37, "Doctor Doom's eye behind the mask"),
+    hallS: vstill(HDV.FT, 84.5, "Doctor Doom in his castle hall"),
+    doomMaskS: vstill(HDV.SL, 85, "Doctor Doom's mask, close"),
+    rdjHall: { url: "https://lumiere-a.akamaihd.net/v1/images/doctor_doom_announcement_r_6b7d801e.jpeg?region=0,172,2880,1620", page: VARPG, fallback: "articles/disneyuk-hallh-2024-01.jpg", width: 2000, credit: "DISNEY PRESS", rights: "Disney press photo (Marvel Studios Hall H release)", subject: "Robert Downey Jr. at Hall H, July 2024" },
     doomB: { layer: "layers/doomB.webp", src: "images/disney-doomsday-10.jpg", credit: "MARVEL STUDIOS VIA DISNEY", rights: "Disney press still ('Photo courtesy of Marvel')", subject: "Doctor Doom, cut from the still (BiRefNet matte)" },
     rdjPress: { layer: "layers/rdjPress.webp", url: "https://lumiere-a.akamaihd.net/v1/images/doctor_doom_announcement_r_6b7d801e.jpeg?region=0,172,2880,1620", page: VARPG, credit: "DISNEY PRESS", rights: "Disney press photo (Marvel Studios Hall H release)", subject: "Robert Downey Jr. at Hall H, July 2024, cut from Disney's press photo (BiRefNet matte)" },
   },
-  SCENE_PICS: [["doomB"], [], [], [], ["rdjPress"], [], ["doomB"]],
+  SCENE_PICS: [["eyeC"], [], ["hallS"], ["hallS"], ["rdjHall"], ["doomMaskS"], ["doomMaskS"]],
   BEATS: [
     { ac: ["^accent", 0.4], wo: ["^worker", 2.2] },
     { ki: ["^kimmel", 0.6], la: ["^latvian", 1.7], ho: ["^hotel", 2.6], en: ["^england", 3.4] },

@@ -4,6 +4,7 @@
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { makeChannel } from "../betrayed-marvel/engine.mjs";
+import { HDV, vclip, vstill } from "../betrayed-marvel/sources.mjs";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const UP = "https://comicsarcheology.com/wp-content/uploads/2020/08/";
 const FF = { page: "https://comicsarcheology.com/index.php/2020/08/02/fantastic-four-annual-2-main-story/", credit: "FANTASTIC FOUR ANNUAL #2, 1964 · LEE, KIRBY · © MARVEL", rights: "single comic panel shown for commentary" };
@@ -12,6 +13,7 @@ export default makeChannel({
   HERE,
   look: "v3 directed: real comic pages on a lightbox, a marker on the exact balloons, and a logic diagram (Doom = Kang?) that breaks when Kang falls and Doom stands; then a match cut to the film",
   MEDIA: {
+    eyeC: vclip(HDV.SL, 26.5, 2.0, 0.37, "Doctor Doom's eye behind the mask"),
     faces: { ...FF, url: UP + "image015-2.jpg", fallback: "comics/ff-annual-2-same-man.jpg", crop: "596:560:629:4", subject: "Rama-Tut and Doctor Doom face to face" },
     space: { ...FF, url: UP + "image011-2.jpg", fallback: "comics/ff-annual-2-space.jpg", crop: "642:667:730:0", subject: "Doctor Doom drawn out of space by Rama-Tut's ship" },
     rama: { ...FF, url: UP + "image013-2.jpg", fallback: "comics/ff-annual-2-ancestor.jpg", crop: "594:537:628:0", subject: "Rama-Tut tells Doctor Doom where he comes from" },
@@ -24,7 +26,7 @@ export default makeChannel({
     hall: { clip: true, src: "video/disney-doomsday-2.mp4", ss: 83.4, t: 2.9, vf: "crop=iw:ih*0.74", credit: "MARVEL STUDIOS FOOTAGE VIA DISNEY", rights: "Avengers: Doomsday footage on Disney's own page; muted", subject: "Doctor Doom in his castle (trailer footage)" },
     mask: { src: "images/looper-small-08.jpg", credit: "MARVEL STUDIOS VIA LOOPER", rights: "Marvel Studios still as published by Looper", subject: "Doctor Doom, close-up of the mask" },
   },
-  SCENE_PICS: [["faces"], ["faces", "rama", "kangQ"], ["rule"], ["order", "blast"], ["order", "blast", "stands"], ["stands"], ["hall"]],
+  SCENE_PICS: [["faces"], ["faces", "rama", "kangQ"], ["rule"], ["order", "blast"], ["order", "blast", "stands"], ["stands"], ["eyeC"]],
   BEATS: [
     { wo: ["^wondered", 1.3], ka: ["^kang", 2.3] },
     { ra: ["^rama", 2.2], ph: ["^pharaoh", 3.4], ka: ["^kang", 4.2] },

@@ -4,7 +4,7 @@
 // Heroes with no still here are empty frames with a typed name plate: the frame is honest about what is not shown.
 import React from 'react';
 import {T, SC} from './kit';
-import {DLook, DFrame, Photo, Cut, Draw, Tag, Type, dcam, prog, easeIO} from './directed';
+import {DLook, DFrame, Photo, Cut, Draw, Tag, Type, Bleed, dcam, prog, easeIO} from './directed';
 
 const L: DLook = {bg: '#0E1210', ink: '#E9EFE9', accent: '#46D27A', second: '#C8322B', soft: 'rgba(233,239,233,.55)'};
 const S = (i: number) => SC[i].start;
@@ -48,7 +48,6 @@ const Frame: React.FC<{f: F; t: number; children?: React.ReactNode}> = ({f, t, c
 
 const world = (t: number) => (
   <>
-    <div style={{position: 'absolute', left: -400, top: 200, width: 4600, height: 1300, background: 'linear-gradient(#121714, #0C100D)'}} />
     <Frame f={SP} t={t}>
       <div style={{position: 'absolute', left: SP.w / 2, top: 0}}>
         <Cut k="spideyB" x={-10} y={SP.h - 10} h={900} t={t} t0={-0.6} from="none" fade={0.1} />
@@ -77,4 +76,6 @@ const screen = (t: number) => (
   </>
 );
 
-export const Short: React.FC = () => <DFrame L={L} cam={cam} world={world} screen={screen} />;
+const bg = (t: number) => <Bleed k="throneS" t={t} t0={-0.6} pos="50% 50%" blur={8} dim={0.5} />;
+
+export const Short: React.FC = () => <DFrame L={L} cam={cam} world={world} screen={screen} bgLayer={bg} />;

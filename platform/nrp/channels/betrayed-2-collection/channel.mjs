@@ -5,15 +5,17 @@
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { makeChannel } from "../betrayed-marvel/engine.mjs";
+import { HDV, vclip, vstill } from "../betrayed-marvel/sources.mjs";
 const HERE = dirname(fileURLToPath(import.meta.url));
 export default makeChannel({
   HERE,
   look: "v3 directed: a specimen wall of tall frames, green resin rising over each named hero, empty frames with name plates where no still is used, a pull back to the whole wall and a push into Spider-Man's mask",
   MEDIA: {
+    throneS: vstill(HDV.SL, 6, "Doctor Doom's throne room"),
     spideyB: { layer: "layers/spideyB.webp", src: "images/bsp-collection-00.jpg", credit: "SONY PICTURES VIA BAM SMACK POW", rights: "Spider-Man still (Sony Pictures), as published by Bam Smack Pow", subject: "Spider-Man, masked, cut from the still (BiRefNet matte)" },
     dpw: { src: "images/looper-eggs-01.jpg", credit: "MARVEL STUDIOS VIA LOOPER", rights: "Deadpool & Wolverine (2024) still, Marvel Studios, as published by Looper", subject: "Deadpool and Wolverine (Deadpool & Wolverine, 2024)" },
   },
-  SCENE_PICS: [["spideyB"], ["spideyB"], [], ["dpw"], ["spideyB"], ["spideyB", "dpw"], ["spideyB"]],
+  SCENE_PICS: [["spideyB", "throneS"], ["spideyB"], [], ["dpw"], ["spideyB"], ["spideyB", "dpw"], ["spideyB"]],
   BEATS: [
     { ho: ["^holland", 0.3], sp: ["^spider", 2.4] },
     { fr: ["^frozen", 0.3], gr: ["^green", 0.9], ma: ["^masked", 2.6], cr: ["^credited", 3.6] },

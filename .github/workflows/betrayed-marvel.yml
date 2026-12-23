@@ -195,6 +195,7 @@ jobs:
           git archive FETCH_HEAD betrayed/scout/50920218876-aaab36c/images betrayed/scout/50920218876-aaab36c/video v4/scout/50793786252-5aa77cc/articles | tar -x -C /tmp/sx
           mv /tmp/sx/betrayed/scout/50920218876-aaab36c/images /tmp/sx/betrayed/scout/50920218876-aaab36c/video /tmp/sx/v4/scout/50793786252-5aa77cc/articles /tmp/scout/; ls /tmp/scout
           P=platform/nrp/channels/${{ matrix.short }}/panels; if [ -d "$P" ]; then cp -r "$P" /tmp/scout/comics; fi
+          mkdir -p /tmp/scout/hd; git archive FETCH_HEAD betrayed/hd/51210691605-2ccef76/video | tar -x -C /tmp/scout/hd --strip-components=4; ls -la /tmp/scout/hd
       - name: Render
         env:
           CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}

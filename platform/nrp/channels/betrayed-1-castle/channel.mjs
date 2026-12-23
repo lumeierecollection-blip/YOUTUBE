@@ -5,20 +5,25 @@
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { makeChannel } from "../betrayed-marvel/engine.mjs";
+import { HDV, vclip, vstill } from "../betrayed-marvel/sources.mjs";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const VAR = "https://images-r2-1.thebrag.com/var/uploads/2026/11/MCDAVDO-WD017-MCDANMA-WD029-1000.jpg";
 const VARPG = "https://au.variety.com/2026/film/news/doctor-doom-avengers-kang-dynasty-jonathan-majors-fired-42701/";
 const MS = "MARVEL STUDIOS";
 export default makeChannel({
   HERE,
-  look: "v3 directed: an inventory shelf read sideways; Doom cut-out, the castle footage, drawn stand-ins tagged Illustration, Kang cut-out beside the miniature with a drawn scale bar, then a pull back to the whole shelf",
+  look: "v3 directed, full frame: Disney 1080p footage of Doom's hand and castle; the shelf of objects trucks sideways in front of a blurred castle corridor (drawn stand-ins tagged Illustration where no picture exists), Kang cut-out beside the miniature with a scale bar, then Doom in his hall",
   MEDIA: {
+    throneS: vstill(HDV.SL, 6, "Doctor Doom's throne room"),
+    throneC: vclip(HDV.SL, 1.0, 4.0, 0.5, "Doctor Doom's throne room"),
+    corridorS: vstill(HDV.SL, 25, "A corridor in Doctor Doom's castle"),
+    hallC: vclip(HDV.FT, 83.6, 3.0, 0.47, "Doctor Doom walks through his castle hall"),
     doomB: { layer: "layers/doomB.webp", src: "images/disney-doomsday-10.jpg", credit: `${MS} VIA DISNEY`, rights: "Avengers: Doomsday still on Disney's own page", subject: "Doctor Doom pointing, cut from the still (BiRefNet matte)" },
     castleC: { clip: true, src: "video/disney-doomsday-2.mp4", ss: 83.4, t: 2.9, vf: "crop=iw:ih*0.74", credit: `${MS} TRAILER VIA DISNEY`, rights: "Avengers: Doomsday trailer footage from Disney's own film page; muted", subject: "Doctor Doom in his castle hall (trailer)" },
     rama: { url: "https://comicsarcheology.com/wp-content/uploads/2020/08/image013-2.jpg", fallback: "comics/ff-annual-2-ancestor.jpg", crop: "594:537:628:0", page: "https://comicsarcheology.com/index.php/2020/08/02/fantastic-four-annual-2-main-story/", credit: "FANTASTIC FOUR ANNUAL #2, 1964 · LEE, KIRBY · © MARVEL", rights: "single comic panel shown for commentary", subject: "Rama-Tut, the pharaoh from the future (1964 panel)" },
     kangFilm: { layer: "layers/kangFilm.webp", url: "https://comicbookmovie.com/cdn-cgi/image/fit=cover,width=920,quality=85/images/articles/banners/ant-man-the-wasp-quantumania-image-gives-us-a-new-look-at-jonathan-majors-as-kang-ab197936.jpg", page: "https://comicbookmovie.com/ant-man/ant-man_3_quantumania/ant-man-the-wasp-quantumania-image-gives-us-a-new-look-at-jonathan-majors-as-kang-a197936", credit: `${MS} VIA COMICBOOKMOVIE`, rights: "Marvel Studios still, as published by ComicBookMovie.com", subject: "Kang (Jonathan Majors), cut from the Quantumania still" },
   },
-  SCENE_PICS: [["doomB"], ["castleC"], [], ["rama"], [], ["kangFilm"], ["doomB"]],
+  SCENE_PICS: [["doomB", "throneS"], ["throneC"], ["corridorS"], ["corridorS", "rama"], ["corridorS"], ["kangFilm"], ["hallC"]],
   BEATS: [
     { li: ["^live", 2.2], ha: ["^hand", 3.6] },
     { ca: ["^castle", 1.4], pa: ["^pans", 2.3], ar: ["^artifacts", 3.4] },

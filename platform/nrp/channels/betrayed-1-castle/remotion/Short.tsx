@@ -4,7 +4,7 @@
 // bar, because the point is scale: a villain built up as the MCU's big bad, now an ornament.
 import React from 'react';
 import {T, SC, Box, Clip} from './kit';
-import {DLook, DFrame, Photo, Cut, Draw, Tag, Illus, dcam, prog} from './directed';
+import {DLook, DFrame, Photo, Cut, Draw, Tag, Illus, Bleed, FullClip, dcam, prog} from './directed';
 
 const L: DLook = {bg: '#101214', ink: '#EDE7DA', accent: '#3FBF6B', second: '#C9A44C', soft: 'rgba(237,231,218,.55)'};
 const S = (i: number) => SC[i].start;
@@ -16,13 +16,12 @@ const B: Record<string, Box> = {
 };
 
 const cam = dcam([
-  {at: 0, x: X.doom, y: 960, z: 1},
-  {at: S(1) + 0.35, x: X.clip, y: 960, z: 1, travel: 0.8},
+  {at: 0, x: X.globe - 900, y: 960, z: 1},
   {at: S(2) + 0.2, x: X.globe, y: 960, z: 1, travel: 0.7},
   {at: S(3) + 0.2, x: X.staff + 60, y: 960, z: 1, travel: 0.7},
   {at: S(4) + 0.2, x: X.helmet, y: 1130, z: 2.2, travel: 0.7},
   {at: S(5) + 0.35, x: 4420, y: 880, z: 0.9, travel: 0.7},
-  {at: S(6) + 0.3, x: 3650, y: 1480, z: 0.35, travel: 0.9},
+  {at: S(6) + 0.3, x: 4420, y: 880, z: 0.9, travel: 0.3},
 ]);
 
 const globe = (cx: number, cy: number, r: number) =>
@@ -35,22 +34,14 @@ const globe = (cx: number, cy: number, r: number) =>
   ];
 
 const world = (t: number) => {
+  if (t > S(6) + 0.1 || t < S(2) - 0.5) return null;
   const g = globe(X.globe, 880, 230);
   const hx = X.helmet;
   return (
     <>
-      {/* the back wall and the shelf */}
-      <div style={{position: 'absolute', left: 900, top: 300, width: 4000, height: SHELF - 300, background: 'linear-gradient(#15181B, #1C2024)'}} />
+      {/* the shelf, in front of the castle */}
       <div style={{position: 'absolute', left: 900, top: SHELF, width: 4000, height: 34, background: 'linear-gradient(#5A4632, #2E241A)', boxShadow: '0 30px 40px rgba(0,0,0,.6)'}} />
 
-      {/* Doom, in front, and his hand */}
-      <Cut k="doomB" x={X.doom} y={1600} h={1300} t={t} t0={-0.6} from="none" exit={S(1) + 0.1} fade={0.12} />
-      <Draw d={`M 600 380 m -115 0 a 115 115 0 1 0 230 0 a 115 115 0 1 0 -230 0`} t={t} t0={T(0, 'ha') - 0.3} dur={0.45} color={L.second} width={9} />
-      <Tag text="Avengers: Doomsday" x={140} y={1440} t={t} t0={0.3} color={L.ink} bg="rgba(0,0,0,.55)" exit={S(1)} />
-
-      {/* the castle, the pan */}
-      <Clip k="castleC" b={B.castleC} t={t} t0={S(1) + 0.1} len={2.9} />
-      <Tag text="Doom's castle · trailer" x={B.castleC.x} y={B.castleC.y + B.castleC.h + 16} t={t} t0={S(1) + 0.4} color={L.ink} bg="rgba(0,0,0,.55)" />
 
       {/* the globe */}
       <div style={{position: 'absolute', left: X.globe - 110, top: SHELF - 140, width: 220, height: 140, background: '#22272C', borderTop: '3px solid #3A4148'}} />
@@ -84,12 +75,23 @@ const world = (t: number) => {
   );
 };
 
-// the end: the whole shelf small behind, Doom large in front of it
+// full-frame footage: Doom's hand, the throne room, the corridor behind the shelf, Doom in his hall
+const bg = (t: number) => (
+  <>
+    <Bleed k="throneS" t={t} t0={-0.6} pos="50% 50%" blur={7} dim={0.35} exit={S(1) - 0.05} />
+    <Cut k="doomB" x={540} y={1640} h={1380} t={t} t0={-0.6} from="none" exit={S(1) - 0.05} fade={0.1} />
+    <Draw d="M 655 335 m -120 0 a 120 120 0 1 0 240 0 a 120 120 0 1 0 -240 0" t={t} t0={T(0, 'ha') - 0.3} dur={0.45} color={L.second} width={10} />
+    <FullClip k="throneC" t={t} t0={S(1) - 0.15} len={4.0} exit={S(2) - 0.05} />
+    {t > S(2) - 0.4 && t < S(6) + 0.3 ? <Bleed k="corridorS" t={t} t0={S(2) - 0.35} pos="62% 45%" blur={9} dim={0.42} exit={S(6) - 0.05} /> : null}
+    <FullClip k="hallC" t={t} t0={S(6) - 0.1} len={3.0} dim={0.08} />
+  </>
+);
 const screen = (t: number) => (
   <>
-    {t > S(6) ? <div style={{position: 'absolute', inset: 0, background: `rgba(8,9,10,${0.2 * prog(t, S(6) + 0.2, 0.5)})`}} /> : null}
-    <Cut k="doomB" x={250} y={1580} h={720} t={t} t0={S(6) + 0.45} from="left" fade={0.12} />
+    <Tag text="Avengers: Doomsday · Disney still" x={100} y={1470} t={t} t0={0.3} color={L.ink} bg="rgba(0,0,0,.6)" exit={S(1) - 0.05} />
+    <Tag text="Doom's castle · Special Look, Disney" x={100} y={1470} t={t} t0={S(1) + 0.3} color={L.ink} bg="rgba(0,0,0,.6)" exit={S(2) - 0.05} />
+    <Tag text="Avengers: Doomsday · Final Trailer, Disney" x={100} y={1470} t={t} t0={S(6) + 0.3} color={L.ink} bg="rgba(0,0,0,.6)" />
   </>
 );
 
-export const Short: React.FC = () => <DFrame L={L} cam={cam} world={world} screen={screen} />;
+export const Short: React.FC = () => <DFrame L={L} cam={cam} world={world} screen={screen} bgLayer={bg} />;

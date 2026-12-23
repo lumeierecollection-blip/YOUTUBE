@@ -57,4 +57,15 @@ for eid, e in entries.items():
     except Exception as ex:
         rec["error"] = str(ex)[:400]; print(eid, "failed", ex, flush=True)
     rows.append(rec)
+ST = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "hd-stills.json")))
+os.makedirs(os.path.join(OUT, "stills"), exist_ok=True)
+for key, v in ST["stills"].items():
+    try:
+        with urllib.request.urlopen(urllib.request.Request(v["url"], headers={"User-Agent": UA}), timeout=60) as r: b = r.read()
+        from io import BytesIO
+        im = Image.open(BytesIO(b)); im.load()
+        im.convert("RGB").save(os.path.join(OUT, "stills", key + ".jpg"), quality=93)
+        rows.append(dict(still=key, url=v["url"], page=ST["page"], caption=v["caption"], credit=v["credit"], size=im.size)); print(key, im.size, flush=True)
+    except Exception as ex:
+        rows.append(dict(still=key, url=v["url"], error=str(ex)[:300])); print(key, "failed", ex, flush=True)
 json.dump(rows, open(os.path.join(OUT, "hd.json"), "w"), indent=1)

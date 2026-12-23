@@ -7,7 +7,7 @@
 import React from 'react';
 import {AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {Grain} from '../collage/materials';
-import {ANTON, INTER, SERIF, FPS, VW, VH, PH, clamp, has, Box, Captions, CreditLine} from './kit';
+import {ANTON, INTER, SERIF, FPS, VW, VH, PH, clamp, has, Box, Captions, CreditLine, Clip} from './kit';
 
 export type DLook = {bg: string; ink: string; accent: string; second: string; soft: string; paperish?: boolean};
 export const ease = Easing.bezier(0.22, 1, 0.36, 1);
@@ -33,7 +33,7 @@ export const dcam = (S: DShot[]) => (t: number) => {
   return {x: cur.x, y: cur.y, z: cur.z};
 };
 
-const GRADE = 'saturate(0.78) contrast(1.08) brightness(0.97)';
+export const GRADE = 'saturate(0.78) contrast(1.08) brightness(0.97)';
 const Halftone: React.FC<{o?: number; size?: number}> = ({o = 0.16, size = 5}) => (
   <div style={{position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(rgba(0,0,0,.9) 32%, transparent 36%)', backgroundSize: `${size}px ${size}px`, mixBlendMode: 'multiply', opacity: o, pointerEvents: 'none'}} />
 );
@@ -144,12 +144,42 @@ export const DFrame: React.FC<{L: DLook; cam: (t: number) => {x: number; y: numb
       {bgLayer ? bgLayer(t) : null}
       <AbsoluteFill style={{transformOrigin: '0 0', transform: `translate(${VW / 2}px, ${VH / 2}px) scale(${c.z}) translate(${-c.x}px, ${-c.y}px)`}}>{world(t)}</AbsoluteFill>
       {screen ? screen(t) : null}
-      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0,0,0,.38) 100%)', pointerEvents: 'none'}} />
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, transparent 60%, rgba(0,0,0,.28) 100%)', pointerEvents: 'none'}} />
       <Grain seed={Math.floor(frame / 2)} opacity={0.06} />
       {/* captions live in their own band below the picture area (y 1580-1760); nothing important is placed there */}
-      <div style={{position: 'absolute', left: 0, right: 0, top: 1572, height: 196, background: 'linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.42) 30%, rgba(0,0,0,.42) 70%, rgba(0,0,0,0))'}} />
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1572, height: 196, background: 'linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.34) 35%, rgba(0,0,0,.34) 65%, rgba(0,0,0,0))'}} />
       <Captions t={t} top={1610} on="#fff" off="rgba(255,255,255,.42)" bg="rgba(10,10,12,.0)" size={54} />
       <CreditLine t={t} color={L.soft} top={1800} />
     </AbsoluteFill>
+  );
+};
+
+/** a full-frame picture behind everything (cover-cropped to 1080x1920), graded; optional blur and darkening */
+export const Bleed: React.FC<{k: string; t: number; t0: number; exit?: number; pos?: string; blur?: number; dim?: number; d?: number; from?: 'fade' | 'left' | 'right' | 'bottom'; zoom?: number; bright?: number}> = ({k, t, t0, exit, pos = '50% 40%', blur = 0, dim = 0.15, d = 0.45, from = 'fade', zoom = 1, bright = 1}) => {
+  if (!has(k)) return null;
+  const p = prog(t, t0, d);
+  if (p <= 0) return null;
+  const q = exit !== undefined ? 1 - prog(t, exit, 0.35, easeIO) : 1;
+  if (q <= 0) return null;
+  const r = (1 - p) * 100;
+  const clip = from === 'left' ? `inset(0 ${r}% 0 0)` : from === 'right' ? `inset(0 0 0 ${r}%)` : from === 'bottom' ? `inset(${r}% 0 0 0)` : undefined;
+  return (
+    <div style={{position: 'absolute', left: 0, top: 0, width: VW, height: VH, overflow: 'hidden', opacity: from === 'fade' ? p * q : q, clipPath: clip}}>
+      <Img src={staticFile(`nrp/${k}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos, filter: `${GRADE}${bright !== 1 ? ` brightness(${bright})` : ''}${blur ? ` blur(${blur}px)` : ''}`, transform: zoom !== 1 ? `scale(${zoom})` : undefined, transformOrigin: pos}} />
+      <Halftone o={0.1} size={4} />
+      <div style={{position: 'absolute', inset: 0, background: `linear-gradient(rgba(0,0,0,${dim + 0.15}), rgba(0,0,0,${dim}) 35%, rgba(0,0,0,${dim}) 65%, rgba(0,0,0,${dim + 0.18}))`}} />
+    </div>
+  );
+};
+
+/** a full-frame moving shot (an HD clip already cropped to 9:16), graded and darkened at the edges */
+export const FullClip: React.FC<{k: string; t: number; t0: number; len: number; exit?: number; dim?: number}> = ({k, t, t0, len, exit, dim = 0.12}) => {
+  const q = exit !== undefined ? 1 - prog(t, exit, 0.3, easeIO) : 1;
+  if (q <= 0 || t < t0 - 0.3) return null;
+  return (
+    <div style={{position: 'absolute', left: 0, top: 0, width: VW, height: VH, opacity: q}}>
+      <Clip k={k} b={{x: 0, y: 0, w: VW, h: VH}} t={t} t0={t0} len={len} frame={{shadow: 'none'}} filter={GRADE} />
+      <div style={{position: 'absolute', inset: 0, background: `linear-gradient(rgba(0,0,0,${dim + 0.2}), rgba(0,0,0,${dim}) 30%, rgba(0,0,0,${dim}) 70%, rgba(0,0,0,${dim + 0.2}))`}} />
+    </div>
   );
 };

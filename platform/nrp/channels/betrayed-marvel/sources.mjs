@@ -14,3 +14,13 @@ export const SRC = {
 export const pick = (...keys) => Object.fromEntries(keys.map((k) => [k, SRC[k]]));
 export const claimer = (SOURCES) => (id, text, klass, srcKey, ...musts) => ({ claim_id: id, claim: text, class: klass, source_id: SOURCES[srcKey].id, source_url: SOURCES[srcKey].page, musts: musts.map((m) => ({ from: Array.isArray(m) ? m[0] : srcKey, text: Array.isArray(m) ? m[1] : m })) });
 export const S = (scene, text, claims = []) => ({ scene, text, claims });
+
+// v3: Disney's own videos at 1080p (hd_sources.py, run 51210691605), for full-frame vertical shots.
+// vclip: a moving shot cropped to 9:16 around a focal point f (0..1 across the frame); vstill: one full frame.
+export const HDV = { SL: "hd/hd-1_l948gwgg.mp4", FT: "hd/hd-1_1m4ncmf7.mp4", TR: "hd/hd-1_a3nrp0hb.mp4", RET: "hd/hd-1_0t2c2568.mp4" };
+const HDNAME = { [HDV.SL]: "Special Look", [HDV.FT]: "Final Trailer", [HDV.TR]: "Official Trailer", [HDV.RET]: "The Return featurette" };
+const DIS = (src) => ({ credit: "MARVEL STUDIOS · " + (HDNAME[src] || "FOOTAGE").toUpperCase() + " VIA DISNEY", rights: "Avengers: Doomsday " + (HDNAME[src] || "footage") + " from Disney's own film page (1080p); muted" });
+// the trailers are letterboxed (2.39:1 picture at y 138-942 of the 1080p frame, found with cropdetect); the bars are cut first
+const BARS = { [HDV.SL]: "crop=1920:804:0:138", [HDV.FT]: "crop=1920:804:0:138", [HDV.TR]: "crop=1920:804:0:138" };
+export const vclip = (src, ss, t, f, subject) => ({ clip: true, hd: true, src, ss, t, vf: [BARS[src], `crop=ih*9/16:ih:max(0\\,min(iw-ih*9/16\\,iw*${f}-ih*9/32)):0`].filter(Boolean).join(","), ...DIS(src), subject });
+export const vstill = (src, still, subject) => ({ src, still, vf: BARS[src] || null, ...DIS(src), subject });

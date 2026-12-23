@@ -5,7 +5,7 @@
 // Motion is there to show cause and effect; the panels are never zoomed or animated, only placed.
 import React from 'react';
 import {T, SC, Box, Clip} from './kit';
-import {DLook, DFrame, Photo, Draw, Tag, Type, dcam, prog, mix, easeIO} from './directed';
+import {DLook, DFrame, Photo, Draw, Tag, Type, Bleed, FullClip, dcam, prog, mix, easeIO} from './directed';
 
 const L: DLook = {bg: '#16181C', ink: '#F2EEE4', accent: '#3FBF6B', second: '#9B6BE0', soft: 'rgba(242,238,228,.55)'};
 const MARK = 'rgba(255,214,0,.55)';
@@ -110,11 +110,21 @@ const world = (t: number) => (
     <Logic t={t} />
 
     {/* the film: the same face, sixty years on */}
-    <Clip k="hall" b={B.hall} t={t} t0={S(6) - 0.05} len={2.9} />
-    <Tag text="Avengers: Doomsday (2026)" x={B.hall.x} y={B.hall.y + B.hall.h + 16} t={t} t0={S(6) + 0.2} color={L.ink} bg="rgba(0,0,0,.55)" />
-    <Tag text="Quote: Looper" x={1020} y={B.hall.y + B.hall.h + 16} t={t} t0={T(6, 'bu') + 0.1} color="#111" bg="#F2C744" size={22} align="right" />
+    <Tag text="Avengers: Doomsday · Special Look, Disney" x={60} y={1400} t={t} t0={S(6) + 0.2} color={L.ink} bg="rgba(0,0,0,.55)" />
+    <Tag text="Quote: Looper" x={1020} y={1400} t={t} t0={T(6, 'bu') + 0.1} color="#111" bg="#F2C744" size={22} align="right" />
     <Type text="a charred, burned miniature of Kang's helmet" x={90} y={196} w={900} t={t} t0={T(6, 'bu') - 0.2} size={50} color={L.ink} font="serif" hl={['burned', 'miniature']} hlColor="#F2C744" stagger={0.05} />
   </>
 );
 
-export const Short: React.FC = () => <DFrame L={L} cam={cam} world={world} bgLayer={() => <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 40%, #2B2F36 0%, #16181C 70%)'}} />} />;
+// behind the pages: the current page itself, enlarged and blurred to fill the frame; then the film's Doom, full frame
+const bg = (t: number) => (
+  <>
+    <Bleed k="faces" t={t} t0={-0.6} pos="50% 50%" blur={26} dim={0.55} exit={T(1, 'ra') - 0.1} />
+    <Bleed k="rama" t={t} t0={T(1, 'ra') - 0.3} pos="50% 50%" blur={26} dim={0.55} exit={S(2) - 0.1} />
+    <Bleed k="rule" t={t} t0={S(2) - 0.3} pos="50% 50%" blur={26} dim={0.6} exit={S(3) - 0.2} />
+    <Bleed k="blast" t={t} t0={S(3) - 0.3} pos="50% 50%" blur={30} dim={0.62} exit={S(6) - 0.1} />
+    <FullClip k="eyeC" t={t} t0={S(6) - 0.1} len={2.0} dim={0.15} />
+  </>
+);
+
+export const Short: React.FC = () => <DFrame L={L} cam={cam} world={world} bgLayer={bg} />;
