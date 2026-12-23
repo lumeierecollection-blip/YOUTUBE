@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-23T13:24:44.063Z",
+  "rebuilt_at": "2026-12-23T13:26:23.800Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -118,21 +118,21 @@
     {
       "key": "hidden-past",
       "agent": "agent-hidden-past",
-      "stage": "visual_complete",
-      "status": "ok",
-      "at": "2026-12-23T13:24:43.754Z",
-      "branch": "preview/hidden-past-kleinwalsertal-us",
+      "stage": "started",
+      "status": "running",
+      "at": "2026-12-23T13:25:50.115Z",
+      "branch": "preview/hidden-past-poland-moved-us",
       "commit": "c3b39942",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51342203613#artifacts)",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51342209602#artifacts)",
       "sheet": "",
       "scenes": "",
       "voice": "",
       "script": "",
-      "plan": "[scene-plan.json](hidden-past/run-51342203613-1/scene-plan.json)",
+      "plan": "",
       "qa": "",
       "blocker": "",
       "lastOk": "2026-12-23T13:24:43.754Z",
-      "run": "run-51342203613-1"
+      "run": "run-51342209602-1"
     },
     {
       "key": "red-space-facts",
