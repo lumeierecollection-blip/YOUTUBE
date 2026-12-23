@@ -1,0 +1,51 @@
+{
+  "missing": [],
+  "beats": [
+    {
+      "scene": "hook",
+      "start": 0,
+      "ac": 0.6,
+      "wo": 2.12
+    },
+    {
+      "scene": "man",
+      "start": 3.84,
+      "ki": 0.04,
+      "la": 1.68,
+      "ho": 2.82,
+      "en": 3.56
+    },
+    {
+      "scene": "halfway",
+      "start": 8.48,
+      "ha": 0.02,
+      "sh": 0.98,
+      "co": 2.18,
+      "di": 2.9
+    },
+    {
+      "scene": "redo",
+      "start": 12.58,
+      "re": 1.1,
+      "al": 2.14,
+      "sh": 2.72
+    },
+    {
+      "scene": "empire",
+      "start": 15.6,
+      "em": 0.9,
+      "ea": 2.8
+    },
+    {
+      "scene": "credit",
+      "start": 19.36,
+      "no": 1.64,
+      "cr": 1.94
+    },
+    {
+      "scene": "brag",
+      "start": 22.64,
+      "br": 1.02
+    }
+  ]
+}
