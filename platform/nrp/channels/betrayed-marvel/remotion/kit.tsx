@@ -125,10 +125,10 @@ export const Quote: React.FC<{t: number; t0: number; x: number; y: number; w: nu
   );
 };
 
-// word-synced captions (3 words or a phrase at a time) and the credit line for the pictures on screen
-type Wd = {text: string; start: number; end: number};
-const words: Wd[] = data.words as unknown as Wd[];
-const chunks: {ws: Wd[]; start: number; end: number}[] = [];
+// the spoken words; each Short sets them its own way
+export type Wd = {text: string; start: number; end: number; sentence?: number};
+export const words: Wd[] = data.words as unknown as Wd[];
+export const chunks: {ws: Wd[]; start: number; end: number}[] = [];
 {
   let cur: Wd[] = [];
   words.forEach((w, i) => {
@@ -163,4 +163,13 @@ export const CreditLine: React.FC<{t: number; color?: string; top?: number}> = (
     if (t >= s.start) si = i;
   });
   return <div style={{position: 'absolute', left: 40, right: 40, top, fontFamily: INTER, fontWeight: 600, fontSize: 20, letterSpacing: '0.03em', lineHeight: 1.3, color}}>{SC[si].credit || ''}</div>;
+};
+
+/** the sentence on screen at t: its number, its words and the credit for its pictures */
+export const lineAt = (t: number) => {
+  let i = 0;
+  SC.forEach((s, k) => {
+    if (t >= s.start) i = k;
+  });
+  return {i, ws: words.filter((w) => w.sentence === i), credit: SC[i].credit || ''};
 };

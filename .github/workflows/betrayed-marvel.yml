@@ -7,7 +7,7 @@ name: betrayed-marvel
 # Nothing is uploaded or published by this workflow.
 on:
   push:
-    branches: ["claude/betrayed-marvel", "claude/betrayed-v3-directed"]
+    branches: ["claude/betrayed-marvel", "claude/betrayed-v3-directed", "claude/betrayed-v4-distinct"]
     paths:
       - "platform/nrp/channels/betrayed-marvel/**"
       - "platform/nrp/channels/betrayed-1-castle/**"

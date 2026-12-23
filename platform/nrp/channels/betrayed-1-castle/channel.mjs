@@ -12,7 +12,7 @@ const VARPG = "https://au.variety.com/2026/film/news/doctor-doom-avengers-kang-d
 const MS = "MARVEL STUDIOS";
 export default makeChannel({
   HERE,
-  look: "v3 directed, full frame: Disney 1080p footage of Doom's hand and castle; the shelf of objects trucks sideways in front of a blurred castle corridor (drawn stand-ins tagged Illustration where no picture exists), Kang cut-out beside the miniature with a scale bar, then Doom in his hall",
+  look: "museum exhibit: Disney footage behind a shelf of objects, white museum cards, narration engraved on a brass placard",
   MEDIA: {
     throneS: vstill(HDV.SL, 6, "Doctor Doom's throne room"),
     throneC: vclip(HDV.SL, 1.0, 4.0, 0.5, "Doctor Doom's throne room"),
@@ -25,17 +25,17 @@ export default makeChannel({
   },
   SCENE_PICS: [["doomB", "throneS"], ["throneC"], ["throneS"], ["throneS", "rama"], ["throneS"], ["kangFilm"], ["hallC"]],
   BEATS: [
-    { li: ["^live", 2.2], ha: ["^hand", 3.6] },
-    { ca: ["^castle", 1.4], pa: ["^pans", 2.3], ar: ["^artifacts", 3.4] },
-    { gl: ["^globe", 0.3], pl: ["^planet", 1.8] },
-    { ra: ["^rama", 0.05], st: ["^staff", 0.7], ka: ["^kang", 2.0] },
-    { fi: ["^fingers", 1.0], he: ["^helmet", 2.2], bu: ["^burned", 2.7] },
+    { ha: ["^hand", 0.7], li: ["^live", 3.2] },
+    { ca: ["^castle", 0.7], pa: ["^pans", 1.9], ar: ["^artifact", 2.6] },
+    { gl: ["^globe", 0.3], pl: ["^planet", 1.6] },
+    { ra: ["^rama", 0.05], st: ["^staff", 0.7], ka: ["^kang", 2.4] },
+    { fi: ["^fingers", 0.3], he: ["^helmet", 2.8], bu: ["^burned", 2.3] },
     { ka: ["^kang", 0.05], bb: ["^big", 1.6] },
-    { sh: ["^shelf", 1.0] },
+    { sh: ["^shelf", 1.2] },
   ],
   CUES: [
     { kind: "lowhit", i: 0, key: "ha", off: -0.1, label: "the hand", visual: "a ring draws round Doom's hand", level: 0.35 },
-    { kind: "paper", i: 1, key: "ca", off: -0.3, label: "camera trucks along the shelf", visual: "the castle footage slides into view", level: 0.3 },
+    { kind: "paper", i: 1, key: "ca", off: -0.3, label: "the camera moves along his things", visual: "the castle footage slides into view", level: 0.3 },
     { kind: "ink", i: 2, key: "gl", dur: 0.6, label: "the globe draws on", visual: "a drawn globe draws itself" },
     { kind: "ink", i: 3, key: "st", dur: 0.5, label: "the staff draws on", visual: "a drawn staff draws itself" },
     { kind: "snap", i: 4, key: "he", label: "the helmet", visual: "the tiny helmet appears on its stand", level: 0.4 },

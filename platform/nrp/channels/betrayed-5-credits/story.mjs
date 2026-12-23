@@ -21,13 +21,13 @@ export const MAX_VIDEO_SECONDS = 30;
 // It opens on the last thing in the film and ends by saying what that thing may point to.
 export const VARIANTS = [
   [
-    S("hook", "Here's what plays after Avengers: Doomsday ends.", ["R1", "R4", "R5"]),
-    S("acdc", "First, Back in Black by ACDC.", ["R1"]),
-    S("caps", "Then All Caps by Madvillain, MF DOOM and Madlib.", ["R2"]),
-    S("persona", "MF DOOM built his whole persona on Doctor Doom.", ["R3"]),
+    S("hook", "Here's what you missed after Avengers: Doomsday.", ["R1", "R4", "R5"]),
+    S("acdc", "It opens with Back in Black by ACDC.", ["R1"]),
+    S("caps", "Then comes All Caps by Madvillain, that's MF DOOM and Madlib.", ["R2"]),
+    S("persona", "And MF DOOM built his whole persona on Doctor Doom.", ["R3"]),
     S("salute", "Mid-credits, the film salutes Patrick Stewart: our Professor, our Captain.", ["R4"]),
-    S("hulk", "After the credits, a red Hulk rides a red dinosaur across a green field.", ["R5"]),
-    S("battle", "Den of Geek ties it to Doom's Battleworld from Secret Wars.", ["R6"]),
+    S("hulk", "Last, a red Hulk rides a red dinosaur across a field.", ["R5"]),
+    S("battle", "Den of Geek reads that as Doom's Battleworld, from Secret Wars.", ["R6"]),
   ],
 ];
 export const META = {

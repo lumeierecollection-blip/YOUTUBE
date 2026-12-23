@@ -21,13 +21,13 @@ export const MAX_VIDEO_SECONDS = 30;
 // One sentence per scene. It opens on Doom's line, answers it at the helmet, and ends on the same moment.
 export const VARIANTS = [
   [
-    S("hook", "Doom says not every person deserves to live, so watch his hand.", ["C4"]),
-    S("enter", "As the heroes enter his castle, the camera pans over his artifacts.", ["C1"]),
-    S("globe", "A globe that seems to show the planet he builds.", ["C2"]),
-    S("staff", "Rama-Tut's staff, which belongs to a Kang variant.", ["C3"]),
-    S("helmet", "And under his fingers, a tiny Kang helmet, burned.", ["C4"]),
-    S("kang", "Kang was supposed to be the MCU's big bad.", ["C5"]),
-    S("shelf", "Now he's on Doom's shelf.", ["C4", "C5"]),
+    S("hook", "Watch Doom's hand as he says not every person deserves to live.", ["C4"]),
+    S("enter", "Inside his castle, the camera pans past artifact after artifact.", ["C1"]),
+    S("globe", "A globe that looks like the planet he builds later.", ["C2"]),
+    S("staff", "Rama-Tut's staff, and Rama-Tut is a Kang variant.", ["C3"]),
+    S("helmet", "His fingers land on what looks like a tiny, burned Kang helmet.", ["C4"]),
+    S("kang", "Kang was meant to be the MCU's big bad.", ["C5"]),
+    S("shelf", "Now he fits on Doom's shelf.", ["C4", "C5"]),
   ],
 ];
 export const META = {

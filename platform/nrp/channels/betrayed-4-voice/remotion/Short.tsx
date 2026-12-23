@@ -6,7 +6,7 @@ import {geoMercator, geoPath} from 'd3-geo';
 import {feature} from 'topojson-client';
 // @ts-ignore json module
 import landTopo from 'world-atlas/land-50m.json';
-import {T, SC} from './kit';
+import {T, SC, lineAt, words, INTER} from './kit';
 import {DLook, DFrame, Cut, Draw, Tag, Type, Bleed, FullClip, dcam, prog, mix, easeIO} from './directed';
 
 const L: DLook = {bg: '#141210', ink: '#F0E9DC', accent: '#3FBF6B', second: '#E0A43A', soft: 'rgba(240,233,220,.55)'};
@@ -105,12 +105,12 @@ const world = (t: number) => {
   const newShape = prog(t, T(2, 'co') - 0.1, 0.6, easeIO);
   return (
     <>
-      <Tag text="Avengers: Doomsday · Special Look, Disney" x={100} y={1250} t={t} t0={0.2} color={L.ink} bg="rgba(0,0,0,.55)" exit={S(1) - 0.1} />
+      <Tag text="Avengers: Doomsday · Special Look, Disney" x={100} y={1120} t={t} t0={0.2} color={L.ink} bg="rgba(0,0,0,.55)" exit={S(1) - 0.1} />
       <MapBoard t={t} />
-      <Tag text="Downey on Jimmy Kimmel Live" x={100} y={1250} t={t} t0={T(1, 'ki') - 0.1} color="#111" bg={L.second} size={22} exit={S(2) - 0.2} />
+      <Tag text="Downey on Jimmy Kimmel Live" x={100} y={1120} t={t} t0={T(1, 'ki') - 0.1} color="#111" bg={L.second} size={22} exit={S(2) - 0.2} />
       <Tape t={t} />
       {/* the voice, along the bottom of the picture area */}
-      <Wave t={t} x0={100} x1={980} y={1390} amp={170} color="rgba(240,233,220,.55)" color2={L.second} shape={newShape} on={Math.min(1, waveOn)} split={t < S(3) ? 100 + 880 * 0.5 * prog(t, T(2, 'co') - 0.1, 1.0) + 440 * 0 : 100 + 880 * mix(0.5, 1, prog(t, T(3, 're') - 0.1, 0.7))} />
+      <Wave t={t} x0={100} x1={980} y={1340} amp={190} color="rgba(240,233,220,.55)" color2={L.second} shape={newShape} on={Math.min(1, waveOn)} split={t < S(3) ? 100 + 880 * 0.5 * prog(t, T(2, 'co') - 0.1, 1.0) + 440 * 0 : 100 + 880 * mix(0.5, 1, prog(t, T(3, 're') - 0.1, 0.7))} />
 
       {/* his own words, with the source */}
       <Type text="Part of me didn't want to go Eastern European." x={100} y={260} w={880} t={t} t0={T(4, 'em') + 0.15} size={74} color={L.ink} font="serif" stagger={0.11} hl={['Eastern', 'European.']} hlColor={L.second} exit={S(5) - 0.1} />
@@ -138,4 +138,26 @@ const bg = (t: number) => (
   </>
 );
 
-export const Short: React.FC = () => <DFrame L={L} cam={cam} world={world} bgLayer={bg} />;
+// the narration as a transcript: each word is typed where it falls, the line before stays above it
+const chrome = (t: number) => {
+  const {i, ws, credit} = lineAt(t);
+  const prev = i > 0 ? words.filter((w) => w.sentence === i - 1) : [];
+  const stamp = (s: number) => `0:${String(Math.floor(s)).padStart(2, '0')}`;
+  return (
+    <div style={{position: 'absolute', left: 0, right: 0, top: 1472, bottom: 0, background: 'rgba(17,15,12,.94)', borderTop: `4px solid ${L.second}`, padding: '20px 56px', boxSizing: 'border-box', fontFamily: INTER, color: L.ink}}>
+      <div style={{display: 'flex', justifyContent: 'space-between', fontWeight: 800, fontSize: 24, letterSpacing: '0.16em', color: L.second}}>
+        <span>TRANSCRIPT · NARRATION</span>
+        <span>{stamp(t)}</span>
+      </div>
+      <div style={{fontWeight: 600, fontSize: 26, lineHeight: 1.35, marginTop: 14, height: 72, overflow: 'hidden', color: 'rgba(240,233,220,.34)'}}>{prev.map((w) => w.text).join(' ')}</div>
+      <div style={{fontWeight: 800, fontSize: 46, lineHeight: 1.3, marginTop: 8}}>
+        {ws.map((w, k) => (
+          <span key={k} style={{opacity: t >= w.start ? 1 : 0, background: t >= w.start && t < w.end ? 'rgba(224,164,58,.38)' : 'transparent'}}>{w.text} </span>
+        ))}
+      </div>
+      <div style={{position: 'absolute', left: 56, right: 56, bottom: 34, fontWeight: 600, fontSize: 18, color: L.soft}}>{credit}</div>
+    </div>
+  );
+};
+
+export const Short: React.FC = () => <DFrame L={L} cam={cam} world={world} bgLayer={bg} chrome={chrome} />;

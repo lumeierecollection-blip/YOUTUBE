@@ -10,7 +10,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const VARPG = "https://press.disney.co.uk/news/marvel-studios-hall-h-comic-con-panel-features-exclusive-footage-surprise-appearances-and-major-news";
 export default makeChannel({
   HERE,
-  look: "v3 directed: a land map with a route from Latvia to England, a voice waveform motif, the shoot as a tape with a playhead to 50% and the first half hatched as re-recorded, Downey cut-out with his Empire words as kinetic type, an empty credit plate",
+  look: "recording and transcript: map, tape and waveform, narration typed as a time-stamped transcript",
   MEDIA: {
     eyeC: vclip(HDV.SL, 26.5, 2.0, 0.37, "Doctor Doom's eye behind the mask"),
     hallS: vstill(HDV.FT, 84.5, "Doctor Doom in his castle hall"),
@@ -21,13 +21,13 @@ export default makeChannel({
   },
   SCENE_PICS: [["eyeC"], [], ["hallS"], ["hallS"], ["rdjHall"], ["doomMaskS"], ["doomMaskS"]],
   BEATS: [
-    { ac: ["^accent", 0.4], wo: ["^worker", 2.2] },
-    { ki: ["^kimmel", 0.6], la: ["^latvian", 1.7], ho: ["^hotel", 2.6], en: ["^england", 3.4] },
-    { ha: ["^halfway", 0.3], sh: ["^shoot", 1.0], co: ["^copped", 2.2], di: ["^dialect", 3.5] },
-    { re: ["^re-?rec", 0.4], al: ["^already", 1.4], sh: ["^shot", 1.9] },
+    { ac: ["^accent", 0.4], wo: ["^working", 1.6] },
+    { ki: ["^kimmel", 0.2], la: ["^latvian", 1.7], ho: ["^hotel", 2.6], en: ["^england", 3.4] },
+    { ha: ["^halfway", 0.3], sh: ["^shoot", 1.0], co: ["^copped", 2.2], di: ["^dialect", 3.0] },
+    { re: ["^re-?rec", 0.9], al: ["^already", 2.0], sh: ["^shot", 2.5] },
     { em: ["^empire", 0.5], ea: ["^eastern", 2.6] },
-    { no: ["^no", 0.5], cr: ["^credit", 0.8] },
-    { br: ["^bragging", 1.3] },
+    { no: ["^no$", 1.0], cr: ["^credit", 1.3] },
+    { br: ["^bragging", 1.0] },
   ],
   CUES: [
     { kind: "ink", i: 1, key: "la", dur: 0.8, label: "the route draws", visual: "a route draws from Latvia to England" },

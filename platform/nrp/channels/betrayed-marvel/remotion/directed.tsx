@@ -6,8 +6,7 @@
 // - the frame: one camera over the set, grain, the credit line, and captions in their own lower band.
 import React from 'react';
 import {AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
-import {Grain} from '../collage/materials';
-import {ANTON, INTER, SERIF, FPS, VW, VH, PH, clamp, has, Box, Captions, CreditLine, Clip} from './kit';
+import {ANTON, INTER, SERIF, FPS, VW, VH, PH, clamp, has, Box, Clip} from './kit';
 
 export type DLook = {bg: string; ink: string; accent: string; second: string; soft: string; paperish?: boolean};
 export const ease = Easing.bezier(0.22, 1, 0.36, 1);
@@ -34,9 +33,6 @@ export const dcam = (S: DShot[]) => (t: number) => {
 };
 
 export const GRADE = 'saturate(0.78) contrast(1.08) brightness(0.97)';
-const Halftone: React.FC<{o?: number; size?: number}> = ({o = 0.16, size = 5}) => (
-  <div style={{position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(rgba(0,0,0,.9) 32%, transparent 36%)', backgroundSize: `${size}px ${size}px`, mixBlendMode: 'multiply', opacity: o, pointerEvents: 'none'}} />
-);
 const Vignette: React.FC = () => <div style={{position: 'absolute', inset: 0, boxShadow: 'inset 0 0 120px rgba(0,0,0,.55)', pointerEvents: 'none'}} />;
 
 /** a whole still, graded; enters by a wipe from one side; never scales once it is in */
@@ -52,7 +48,6 @@ export const Photo: React.FC<{k: string; b: Box; t: number; t0: number; pos?: st
     <div style={{position: 'absolute', left: b.x, top: b.y, width: b.w, height: b.h, padding: border, boxSizing: 'border-box', background: border ? bg : 'transparent', clipPath: clip, opacity: q, borderRadius: radius, boxShadow: shadow ? '0 22px 46px rgba(0,0,0,.42)' : undefined}}>
       <div style={{position: 'relative', width: '100%', height: '100%', overflow: 'hidden', background: '#111', borderRadius: Math.max(0, radius - border)}}>
         <Img src={staticFile(`nrp/${k}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos, filter: GRADE}} />
-        <Halftone />
         <Vignette />
         {dim ? <div style={{position: 'absolute', inset: 0, background: `rgba(0,0,0,${dim})`}} /> : null}
         {children}
@@ -134,22 +129,17 @@ export const Illus: React.FC<{x: number; y: number; t: number; t0: number; color
   <Tag text="Illustration" x={x} y={y} t={t} t0={t0} color={color} bg="rgba(0,0,0,.35)" size={18} />
 );
 
-/** the frame: set background, the set under one camera, an optional screen-fixed layer, grain, credit line, captions */
-export const DFrame: React.FC<{L: DLook; cam: (t: number) => {x: number; y: number; z: number}; world: (t: number) => React.ReactNode; screen?: (t: number) => React.ReactNode; bgLayer?: (t: number) => React.ReactNode}> = ({L, cam, world, screen, bgLayer}) => {
-  const frame = useCurrentFrame();
-  const t = frame / FPS;
+/** the frame holds only the picture: background, the set under one camera, an optional screen-fixed layer. Captions,
+ * credit and finish come from each Short's own `chrome`, so no two Shorts share a look. */
+export const DFrame: React.FC<{L: DLook; cam: (t: number) => {x: number; y: number; z: number}; world: (t: number) => React.ReactNode; screen?: (t: number) => React.ReactNode; bgLayer?: (t: number) => React.ReactNode; chrome: (t: number) => React.ReactNode}> = ({L, cam, world, screen, bgLayer, chrome}) => {
+  const t = useCurrentFrame() / FPS;
   const c = cam(t);
   return (
     <AbsoluteFill style={{background: L.bg, overflow: 'hidden'}}>
       {bgLayer ? bgLayer(t) : null}
       <AbsoluteFill style={{transformOrigin: '0 0', transform: `translate(${VW / 2}px, ${VH / 2}px) scale(${c.z}) translate(${-c.x}px, ${-c.y}px)`}}>{world(t)}</AbsoluteFill>
       {screen ? screen(t) : null}
-      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, transparent 60%, rgba(0,0,0,.28) 100%)', pointerEvents: 'none'}} />
-      <Grain seed={Math.floor(frame / 2)} opacity={0.06} />
-      {/* captions live in their own band below the picture area (y 1580-1760); nothing important is placed there */}
-      <div style={{position: 'absolute', left: 0, right: 0, top: 1572, height: 196, background: 'linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.34) 35%, rgba(0,0,0,.34) 65%, rgba(0,0,0,0))'}} />
-      <Captions t={t} top={1610} on="#fff" off="rgba(255,255,255,.42)" bg="rgba(10,10,12,.0)" size={54} />
-      <CreditLine t={t} color={L.soft} top={1800} />
+      {chrome(t)}
     </AbsoluteFill>
   );
 };
@@ -166,7 +156,6 @@ export const Bleed: React.FC<{k: string; t: number; t0: number; exit?: number; p
   return (
     <div style={{position: 'absolute', left: 0, top: 0, width: VW, height: h, overflow: 'hidden', opacity: from === 'fade' ? p * q : q, clipPath: clip}}>
       <Img src={staticFile(`nrp/${k}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos, filter: `${GRADE}${bright !== 1 ? ` brightness(${bright})` : ''}${blur ? ` blur(${blur}px)` : ''}`, transform: `scale(${zoom * (1 + drift * prog(t, t0, 6, easeIO))})`, transformOrigin: pos}} />
-      <Halftone o={0.1} size={4} />
       <div style={{position: 'absolute', inset: 0, background: `linear-gradient(rgba(0,0,0,${dim + 0.15}), rgba(0,0,0,${dim}) 35%, rgba(0,0,0,${dim}) 65%, rgba(0,0,0,${dim + 0.18}))`}} />
     </div>
   );

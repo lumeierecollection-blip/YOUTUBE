@@ -9,7 +9,7 @@ import { HDV, vclip, vstill } from "../betrayed-marvel/sources.mjs";
 const HERE = dirname(fileURLToPath(import.meta.url));
 export default makeChannel({
   HERE,
-  look: "v3 directed: a specimen wall of tall frames, green resin rising over each named hero, empty frames with name plates where no still is used, a pull back to the whole wall and a push into Spider-Man's mask",
+  look: "specimen log: a wall of tall frames with green resin, narration typed onto paper log slips",
   MEDIA: {
     throneS: vstill(HDV.SL, 6, "Doctor Doom's throne room"),
     spideyB: { layer: "layers/spideyB.webp", src: "images/bsp-collection-00.jpg", credit: "SONY PICTURES VIA BAM SMACK POW", rights: "Spider-Man still (Sony Pictures), as published by Bam Smack Pow", subject: "Spider-Man, masked, cut from the still (BiRefNet matte)" },
@@ -17,19 +17,19 @@ export default makeChannel({
   },
   SCENE_PICS: [["spideyB", "throneS"], ["spideyB"], [], ["dpw"], ["spideyB"], ["spideyB", "dpw"], ["spideyB"]],
   BEATS: [
-    { ho: ["^holland", 0.3], sp: ["^spider", 2.4] },
-    { fr: ["^frozen", 0.3], gr: ["^green", 0.9], ma: ["^masked", 2.6], cr: ["^credited", 3.6] },
-    { sw: ["^scarlet", 0.8], cm: ["^captain", 1.8], mr: ["^monica", 2.6], ds: ["^strange", 3.6], wo: ["^wong", 4.3] },
-    { lo: ["^looper", 0.05], dp: ["^deadpool", 0.6], st: ["^stuck", 1.8] },
-    { go: ["^got", 0.6], cl: ["^clear", 1.6] },
-    { mi: ["^mind", 1.9] },
-    { kn: ["^know", 1.4], wh: ["^who", 1.7] },
+    { ho: ["^holland", 0.3], sp: ["^spider", 2.6] },
+    { fr: ["^frozen", 0.3], gr: ["^green", 0.9], ma: ["^masked", 2.4], cr: ["^uncredited", 3.0] },
+    { sw: ["^scarlet", 0.05], cm: ["^captain", 1.0], mr: ["^monica", 1.8], ds: ["^strange", 2.8], wo: ["^wong", 3.6] },
+    { dp: ["^deadpool", 0.3], st: ["^stuck", 1.6], lo: ["^looper", 2.8] },
+    { go: ["^got", 0.6], cl: ["^clear", 1.8] },
+    { mi: ["^mind", 1.6] },
+    { kn: ["^know", 1.6], wh: ["^who", 1.9] },
   ],
   CUES: [
     { kind: "lowhit", i: 1, key: "gr", off: -0.1, label: "the resin rises", visual: "green resin rises over his frame", level: 0.35 },
     { kind: "paper", i: 2, key: "sw", off: -0.4, label: "dolly along the wall", visual: "the camera dollies along the wall", level: 0.3 },
     { kind: "snap", i: 3, key: "dp", label: "Deadpool and Wolverine", visual: "their frame fills green", level: 0.35 },
-    { kind: "ink", i: 4, key: "go", dur: 0.6, label: "the dashed path", visual: "a dashed path draws from the question mark" },
+    { kind: "ink", i: 4, key: "go", dur: 0.6, label: "the question", visual: "a question mark stands over the wall" },
     { kind: "paper", i: 5, key: "mi", off: -0.4, label: "pull back", visual: "the whole wall", level: 0.3 },
     { kind: "lowhit", i: 6, key: "kn", off: -0.05, label: "push in", visual: "push into the mask", level: 0.4 },
   ],

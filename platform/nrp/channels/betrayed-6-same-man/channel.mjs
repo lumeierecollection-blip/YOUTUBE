@@ -11,7 +11,7 @@ const FF = { page: "https://comicsarcheology.com/index.php/2020/08/02/fantastic-
 const SW = { page: "https://www.cbr.com/doctor-doom-kang-related/", credit: "SECRET WARS #4, 1984 · SHOOTER, LAYTON · © MARVEL", rights: "single comic panel shown for commentary", url: "https://static0.cbrimages.com/wordpress/wp-content/uploads/2017/05/secret-wars-4.jpg", fallback: "comics/secret-wars-4.jpg" };
 export default makeChannel({
   HERE,
-  look: "v3 directed: real comic pages on a lightbox, a marker on the exact balloons, and a logic diagram (Doom = Kang?) that breaks when Kang falls and Doom stands; then a match cut to the film",
+  look: "comic: real panels with marker strokes, narration in yellow comic boxes",
   MEDIA: {
     eyeC: vclip(HDV.SL, 26.5, 2.0, 0.37, "Doctor Doom's eye behind the mask"),
     faces: { ...FF, url: UP + "image015-2.jpg", fallback: "comics/ff-annual-2-same-man.jpg", crop: "596:560:629:4", subject: "Rama-Tut and Doctor Doom face to face" },
@@ -29,12 +29,12 @@ export default makeChannel({
   SCENE_PICS: [["faces"], ["faces", "rama", "kangQ"], ["rule"], ["order", "blast"], ["order", "blast", "stands"], ["stands"], ["eyeC"]],
   BEATS: [
     { wo: ["^wondered", 1.3], ka: ["^kang", 2.3] },
-    { ra: ["^rama", 2.2], ph: ["^pharaoh", 3.4], ka: ["^kang", 4.2] },
-    { sa: ["^same", 1.0], ki: ["^killing", 1.6], ot: ["^other", 2.8] },
-    { ul: ["^ultron", 2.4], sl: ["^slay", 3.0], ka: ["^kang", 3.3] },
+    { ra: ["^rama", 2.0], ph: ["^pharaoh", 2.8], ka: ["^kang", 4.4] },
+    { sa: ["^one", 1.0], ki: ["^killing", 2.0], ot: ["^both", 3.2] },
+    { ul: ["^ultron", 1.8], sl: ["^slay", 2.3], ka: ["^kang", 2.7] },
     { st: ["^standing", 0.9] },
     { ru: ["^rule", 0.8], tw: ["^two", 1.6], di: ["^different", 1.9] },
-    { dm: ["^doomsday", 0.6], bu: ["^burned", 1.4], he: ["^helmet", 2.6] },
+    { dm: ["^doomsday", 0.6], bu: ["^burned", 1.8], he: ["^helmet", 3.0] },
   ],
   CUES: [
     { kind: "paper", i: 1, key: "ra", off: -0.25, label: "Rama-Tut's page slides over", visual: "the 1964 page with Rama-Tut slides in", level: 0.35 },

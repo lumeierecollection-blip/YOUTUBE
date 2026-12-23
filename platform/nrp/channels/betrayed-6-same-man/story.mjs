@@ -24,12 +24,12 @@ export const MAX_VIDEO_SECONDS = 30;
 export const VARIANTS = [
   [
     S("hook", "Doctor Doom once wondered if he was Kang.", ["K1", "K4"]),
-    S("meet", "In nineteen sixty-four, he met Rama-Tut, a future pharaoh who became Kang.", ["K2", "K4"]),
-    S("rule", "If they were the same man, killing one would kill the other.", ["K1", "K3"]),
-    S("slay", "In nineteen eighty-four, Doom ordered Ultron to slay Kang.", ["K5"]),
-    S("stand", "Doom was still standing.", ["K5"]),
-    S("two", "By his own rule, they were two different men.", ["K3", "K5"]),
-    S("helmet", "Yet in Doomsday, he keeps a burned miniature of Kang's helmet.", ["K6"]),
+    S("meet", "In nineteen sixty-four he met Rama-Tut, a pharaoh from the future who became Kang.", ["K2", "K4"]),
+    S("rule", "If they really were one man, he said, killing either would end both.", ["K1", "K3"]),
+    S("slay", "Twenty years later, Doom told Ultron to slay Kang.", ["K5"]),
+    S("stand", "And Doom was still standing.", ["K5"]),
+    S("two", "So by his own rule, they're two different men.", ["K3", "K5"]),
+    S("helmet", "So why does Doomsday's Doom keep a burned miniature of Kang's helmet?", ["K6"]),
   ],
 ];
 export const META = {

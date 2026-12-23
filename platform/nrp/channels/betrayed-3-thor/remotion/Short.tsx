@@ -3,51 +3,13 @@
 // stretches, the blast, home), Thor's power as a gauge, and the face under the mask as two full-width bands (Doom's mask,
 // Tony Stark from Endgame), each labelled, never morphed.
 import React from 'react';
-import {T, SC, Clip} from './kit';
-import {DLook, DFrame, Bleed, FullClip, Draw, Tag, dcam, prog, mix, easeIO, GRADE} from './directed';
+import {AbsoluteFill} from 'remotion';
+import {T, SC, Clip, words, lineAt, ANTON, INTER} from './kit';
+import {DLook, DFrame, Bleed, FullClip, dcam, prog, easeIO, GRADE} from './directed';
 
 const L: DLook = {bg: '#0B0E12', ink: '#E8ECF2', accent: '#4C86F0', second: '#E03A2F', soft: 'rgba(232,236,242,.6)'};
 const S = (i: number) => SC[i].start;
 const cam = dcam([{at: 0, x: 540, y: 960, z: 1}]);
-
-/** the ruler: beaten -> mask off -> (hesitation gap) -> blast ... home */
-const Ruler: React.FC<{t: number}> = ({t}) => {
-  const p = prog(t, T(0, 'be') - 0.4, 0.7, easeIO);
-  if (p <= 0) return null;
-  const y = 300;
-  const gap = mix(60, 330, prog(t, T(3, 'he') - 0.1, 0.9, easeIO));
-  const xA = 130, xB = 330, xC = xB + gap, xH = 950;
-  const lab = (x: number, text: string, at: number, color = L.ink) => {
-    const q = prog(t, at, 0.3);
-    return q > 0 ? <text x={x} y={y + 58} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={24} letterSpacing="2" fill={color} opacity={q} style={{paintOrder: 'stroke'}} stroke="rgba(0,0,0,.65)" strokeWidth={6}>{text}</text> : null;
-  };
-  const tick = (x: number, at: number, color = L.ink, h = 26) => (prog(t, at, 0.2) > 0 ? <line x1={x} x2={x} y1={y - h} y2={y + h} stroke={color} strokeWidth={6} opacity={prog(t, at, 0.2)} /> : null);
-  return (
-    <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
-      <rect x={90} y={y - 70} width={900} height={150} rx={10} fill="rgba(5,7,10,.55)" opacity={p} />
-      <line x1={xA} x2={mix(xA, xH, p)} y1={y} y2={y} stroke="rgba(232,236,242,.4)" strokeWidth={4} strokeDasharray="2 10" />
-      <line x1={xA} x2={Math.min(xB, mix(xA, xH, p))} y1={y} y2={y} stroke={L.accent} strokeWidth={8} />
-      {tick(xA, T(0, 'be') - 0.2, L.accent)}
-      {lab(xA, 'BEATEN', T(0, 'be'), L.accent)}
-      {tick(xB, T(2, 'ma') - 0.1)}
-      {lab(xB, 'MASK OFF', T(2, 'ma'))}
-      {t > T(3, 'he') - 0.2 ? (
-        <>
-          <rect x={xB + 6} y={y - 18} width={Math.max(0, gap - 12)} height={36} fill="rgba(232,236,242,.18)" />
-          <text x={(xB + xC) / 2} y={y - 32} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={24} letterSpacing="2" fill={L.ink} opacity={prog(t, T(3, 'he'), 0.3)}>HESITATION</text>
-        </>
-      ) : null}
-      {prog(t, T(3, 'bl') - 0.05, 0.25) > 0 ? (
-        <>
-          {tick(xC, T(3, 'bl') - 0.05, L.second, 40)}
-          {lab(xC, 'BLAST', T(3, 'bl'), L.second)}
-        </>
-      ) : null}
-      {tick(xH, T(5, 'ho') - 0.2, 'rgba(232,236,242,.7)')}
-      {lab(xH - 20, 'HOME', T(5, 'ho') - 0.1, 'rgba(232,236,242,.85)')}
-    </svg>
-  );
-};
 
 const bg = (t: number) => (
   <>
@@ -83,30 +45,59 @@ const bg = (t: number) => (
   </>
 );
 
+/** a plain film label, no box */
+const Note: React.FC<{text: string; x: number; y: number; t: number; t0: number; right?: boolean}> = ({text, x, y, t, t0, right}) => {
+  const p = prog(t, t0, 0.3);
+  if (p <= 0) return null;
+  return <div style={{position: 'absolute', left: right ? undefined : x, right: right ? 1080 - x : undefined, top: y, fontFamily: INTER, fontWeight: 800, fontSize: 26, color: '#fff', textShadow: '0 2px 10px #000, 0 0 4px #000', opacity: p}}>{text}</div>;
+};
+
 const world = (t: number) => (
   <>
-    <Ruler t={t} />
-    <Tag text="Avengers: Doomsday · Disney" x={100} y={1470} t={t} t0={0.2} color={L.ink} bg="rgba(0,0,0,.6)" exit={S(1)} />
+    {/* Odin's power: a column of charge up the right edge */}
     {t > S(1) - 0.2 && t < S(2) ? (
       <>
-        <div style={{position: 'absolute', left: 130, top: 430, width: 820, height: 30, border: '3px solid rgba(232,236,242,.75)', boxSizing: 'border-box', background: 'rgba(0,0,0,.4)'}} />
-        <div style={{position: 'absolute', left: 133, top: 433, width: 814 * prog(t, T(1, 'od') - 0.1, 1.2, easeIO), height: 24, background: `linear-gradient(90deg, ${L.accent}, #BFD6FF)`}} />
-        <Tag text="Odin's power" x={130} y={474} t={t} t0={T(1, 'od')} color={L.ink} bg="rgba(0,0,0,.55)" size={22} />
-        <Tag text="Looper: he could have killed Doom" x={950} y={474} t={t} t0={T(1, 'ki') - 0.3} color="#fff" bg={L.accent} size={22} align="right" />
+        <div style={{position: 'absolute', right: 50, top: 320, width: 34, height: 1000, background: 'rgba(0,0,0,.45)', border: '3px solid rgba(232,236,242,.7)'}} />
+        <div style={{position: 'absolute', right: 53, top: 1320 - 994 * prog(t, T(1, 'od') - 0.1, 1.2, easeIO), width: 34, height: 994 * prog(t, T(1, 'od') - 0.1, 1.2, easeIO), background: `linear-gradient(#fff, ${L.accent})`, boxShadow: `0 0 40px ${L.accent}`}} />
+        <Note text="ODIN'S POWER" x={1030} y={280} right t={t} t0={T(1, 'od')} />
       </>
     ) : null}
     {t > S(2) - 0.1 && t < S(3) ? (
       <>
-        <Tag text="Doom · Avengers: Doomsday" x={60} y={870} t={t} t0={T(2, 'ma')} color={L.ink} bg="rgba(0,0,0,.65)" size={22} />
-        <Tag text="Tony Stark · Avengers: Endgame (2019)" x={60} y={1000} t={t} t0={T(2, 'to')} color={L.ink} bg="rgba(0,0,0,.65)" size={22} />
-        <Tag text="Same face" x={1020} y={935} t={t} t0={T(2, 'fa') - 0.1} color="#111" bg={L.ink} size={30} align="right" />
+        <Note text="Doom · Avengers: Doomsday" x={40} y={900} t={t} t0={T(2, 'ma')} />
+        <Note text="Tony Stark · Avengers: Endgame (2019)" x={40} y={984} t={t} t0={T(2, 'to')} />
       </>
     ) : null}
-    {t < S(5) ? <Draw d="M 40 1440 L 1040 520" t={t} t0={T(3, 'bl') - 0.05} dur={0.22} color={L.second} width={16} /> : null}
-    {t > S(4) - 0.1 && t < S(5) ? <Tag text="Looper: the one death with visible blood" x={100} y={1300} t={t} t0={T(4, 'bl') - 0.4} color="#fff" bg={L.second} size={24} /> : null}
-    {t > S(5) && t < S(6) ? <Tag text="His promise to come home · Looper" x={60} y={1000} t={t} t0={T(5, 'pr')} color={L.ink} bg="rgba(0,0,0,.65)" size={22} /> : null}
-    {t > T(5, 'ho') - 0.4 && t < S(6) + 0.2 ? <Draw d="M 330 370 L 900 370" t={t} t0={T(5, 'ho') - 0.4} dur={0.6} color="rgba(232,236,242,.8)" width={5} dash="14 12" /> : null}
   </>
 );
 
-export const Short: React.FC = () => <DFrame L={L} cam={cam} world={world} bgLayer={bg} />;
+const HOT = /^(beating|killed|mask|tony|stark|face|hesitated|blasted|chest|bloody|love|home|lost|knew)/i;
+
+// no panel and no band: each word lands on its own, with a flash on the mask and a red hit on the blast
+const chrome = (t: number) => {
+  let w: (typeof words)[number] | undefined;
+  for (const x of words) if (t >= x.start) w = x;
+  const show = w && t < w.end + 0.4;
+  const txt = show ? w!.text.replace(/[.,!?]+$/, '') : '';
+  const pop = show ? 1 + 0.28 * (1 - prog(t, w!.start, 0.12)) : 1;
+  const flash = (t0: number) => (t >= t0 ? Math.max(0, 1 - (t - t0) / 0.22) : 0);
+  return (
+    <>
+      <AbsoluteFill style={{background: `rgba(255,255,255,${0.85 * flash(T(2, 'ma'))})`}} />
+      <AbsoluteFill style={{background: `rgba(224,30,20,${0.75 * flash(T(3, 'bl'))})`}} />
+      {show ? (
+        <div style={{position: 'absolute', left: 0, right: 0, top: 1500, textAlign: 'center', fontFamily: ANTON, fontSize: Math.min(200, Math.round(1500 / Math.max(5, txt.length))), lineHeight: 1.1, textTransform: 'uppercase', color: HOT.test(txt) ? '#FF4436' : '#fff', WebkitTextStroke: '14px #05070A', paintOrder: 'stroke fill', transform: `scale(${pop}) skewX(-7deg)`}}>{txt}</div>
+      ) : null}
+      <div style={{position: 'absolute', left: 40, right: 40, bottom: 44, textAlign: 'center', fontFamily: INTER, fontWeight: 600, fontSize: 19, color: 'rgba(232,236,242,.7)', textShadow: '0 1px 6px #000'}}>{lineAt(t).credit}</div>
+    </>
+  );
+};
+
+// the picture itself jolts when the blast lands
+const shaken = (t: number) => {
+  const d = t - T(3, 'bl');
+  const k = d >= 0 && d < 0.6 ? 34 * (1 - d / 0.6) : 0;
+  return <div style={{position: 'absolute', inset: 0, transform: `translate(${Math.sin(d * 75) * k}px, ${Math.cos(d * 61) * k}px) scale(${1 + k / 500})`}}>{bg(t)}</div>;
+};
+
+export const Short: React.FC = () => <DFrame L={L} cam={cam} world={world} bgLayer={shaken} chrome={chrome} />;

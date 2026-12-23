@@ -20,13 +20,13 @@ export const MAX_VIDEO_SECONDS = 30;
 // One sentence per scene. It opens on where the voice was found, and ends on the man it came from.
 export const VARIANTS = [
   [
-    S("hook", "Doom's accent came from a hotel worker.", ["V1"]),
-    S("man", "Downey told Kimmel it was a Latvian man at his hotel in England.", ["V1"]),
-    S("halfway", "About halfway through the shoot, he completely copped this guy's actual dialect.", ["V4", "V5"]),
-    S("redo", "Then he re-recorded everything he'd already shot.", ["V5"]),
+    S("hook", "Doom's accent started with a man working at a hotel.", ["V1"]),
+    S("man", "On Kimmel, Downey said it was a Latvian man at his hotel in England.", ["V1"]),
+    S("halfway", "About halfway through the shoot, Downey completely copped that dialect.", ["V4", "V5"]),
+    S("redo", "So he went back and re-recorded everything already shot.", ["V5"]),
     S("empire", "He'd told Empire part of him didn't want to go Eastern European.", ["V2"]),
-    S("credit", "He gets no credit in the film.", ["V6"]),
-    S("brag", "But Downey says he gets bragging rights.", ["V6"]),
+    S("credit", "The man himself gets no credit in the film.", ["V6"]),
+    S("brag", "Just, Downey says, bragging rights.", ["V6"]),
   ],
 ];
 export const META = {

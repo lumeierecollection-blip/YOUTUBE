@@ -19,13 +19,13 @@ export const MAX_NARRATION_SECONDS = 28;
 export const MAX_VIDEO_SECONDS = 30;
 export const VARIANTS = [
   [
-    S("hook", "Thor had Doom beaten.", ["T1"]),
-    S("power", "With all of Odin's power, Looper says, he could have killed him.", ["T2"]),
-    S("mask", "Then he pulled off the mask and saw Tony Stark's face.", ["T3"]),
+    S("hook", "Thor came this close to beating Doom.", ["T1"]),
+    S("power", "With Odin's power behind him, Looper says, he might have killed him.", ["T2"]),
+    S("mask", "Then he ripped off the mask and saw Tony Stark's face.", ["T3"]),
     S("blast", "He hesitated, and Doom blasted him through the chest.", ["T3", "T4"]),
-    S("blood", "It's the one death in the film with visible blood.", ["T5"]),
+    S("blood", "It's the film's only bloody death.", ["T5"]),
     S("love", "Thor had promised his daughter, Love, he'd come home.", ["T6"]),
-    S("end", "He lost because he saw a face he knew.", ["T3", "T4"]),
+    S("end", "He lost to a face he knew.", ["T3", "T4"]),
   ],
 ];
 export const META = {

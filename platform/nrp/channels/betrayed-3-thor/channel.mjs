@@ -9,7 +9,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const MS = "MARVEL STUDIOS";
 export default makeChannel({
   HERE,
-  look: "v3 directed, full frame: Disney 1080p footage behind every line; a time ruler across the top, Thor's power as a gauge, Doom's mask and Tony Stark's face as two full-width bands, the hesitation as a stretching gap, a red cut for the blast, home as the end of the ruler",
+  look: "hard hits: full-frame footage, one huge word at a time, flash on the mask, red flash and shake on the blast",
   MEDIA: {
     fightW: vclip(HDV.SL, 80.8, 2.2, 0.5, "Thor's lightning and Doctor Doom on the battlefield"),
     thorEyes: vclip(HDV.SL, 77.4, 2.6, 0.3, "Thor, eyes alight"),
@@ -22,19 +22,19 @@ export default makeChannel({
   },
   SCENE_PICS: [["fightW"], ["thorEyes"], ["doomMaskS", "tonyC"], ["blastS"], [], ["loveS", "thorTank"], ["wideS"]],
   BEATS: [
-    { be: ["^beaten", 0.9] },
-    { od: ["^odin", 0.8], ki: ["^killed", 2.8] },
-    { ma: ["^mask", 1.2], to: ["^tony", 1.9], fa: ["^face", 2.4] },
+    { be: ["^beating", 1.0] },
+    { od: ["^odin", 0.3], ki: ["^killed", 2.8] },
+    { ma: ["^mask", 0.9], to: ["^tony", 1.7], fa: ["^face", 2.2] },
     { he: ["^hesitated", 0.2], bl: ["^blasted", 1.3], ch: ["^chest", 2.1] },
-    { de: ["^death", 0.6], bl: ["^blood", 1.8] },
+    { de: ["^death", 1.2], bl: ["^bloody", 0.9] },
     { pr: ["^promised", 0.4], lo: ["^love", 1.3], ho: ["^home", 2.2] },
-    { lo: ["^lost", 0.3], fa: ["^face", 1.6], kn: ["^knew", 1.9] },
+    { lo: ["^lost", 0.2], fa: ["^face", 0.9], kn: ["^knew", 1.4] },
   ],
   CUES: [
-    { kind: "ink", i: 0, key: "be", dur: 0.6, label: "the ruler draws", visual: "the time ruler draws across the top" },
-    { kind: "lowhit", i: 1, key: "od", off: -0.1, label: "the gauge fills", visual: "Thor's power gauge fills", level: 0.4 },
+    { kind: "lowhit", i: 0, key: "be", label: "this close", visual: "the word lands", level: 0.3 },
+    { kind: "lowhit", i: 1, key: "od", off: -0.1, label: "the charge rises", visual: "Odin's power fills a column", level: 0.4 },
     { kind: "snap", i: 2, key: "to", label: "the face", visual: "Tony Stark's face beside Doom's mask", level: 0.4 },
-    { kind: "impact", i: 3, key: "bl", off: 0.05, label: "the blast", visual: "a red line cuts across the ruler", level: 0.55 },
-    { kind: "paper", i: 6, key: "lo", off: -0.3, label: "pull back", visual: "the whole ruler with the gap marked", level: 0.3 },
+    { kind: "impact", i: 3, key: "bl", off: 0.05, label: "the blast", visual: "the frame flashes red and shakes", level: 0.55 },
+    { kind: "lowhit", i: 6, key: "lo", off: -0.1, label: "the loss", visual: "the wide shot", level: 0.3 },
   ],
 });
