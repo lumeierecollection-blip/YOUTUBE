@@ -6,7 +6,9 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildFigures } from "./figures.mjs";
-import { claims, scenePlan, scriptPackage, sentences } from "./sample.mjs";
+// Which sample to render: GM_SAMPLE names a module beside this file. This branch renders the exercise sample; sample.mjs (sleep) is unchanged.
+const SAMPLE = await import(`./${process.env.GM_SAMPLE || "sample-exercise"}.mjs`);
+const { claims, scenePlan, scriptPackage, sentences } = SAMPLE;
 import { runQa } from "./qa.mjs";
 import { narrate } from "../../production/index.mjs";
 import { SCENES } from "./scenes.mjs";
@@ -95,8 +97,24 @@ function captionChunks(timed) {
   });
 }
 
+/** Every excerpt must appear, word for word (whitespace and JSON escapes aside), in the response that was fetched for its source. */
+function verifyExcerpts() {
+  if (!SAMPLE.sourceFiles) return { checked: 0, note: "sample has no fetched source files to check against" };
+  const norm = (x) => x.replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.fromCharCode(parseInt(h, 16))).replace(/\\"/g, '"').replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+  const missing = [];
+  for (const c of claims) {
+    const file = SAMPLE.sourceFiles[c.source_id];
+    if (!file || !existsSync(join(HERE, file))) { missing.push(`${c.claim_id}: no fetched file for ${c.source_id}`); continue; }
+    if (!norm(readFileSync(join(HERE, file), "utf8")).includes(norm(c.excerpt))) missing.push(`${c.claim_id}: excerpt not found in ${file}`);
+  }
+  if (missing.length) throw new Error(`claim excerpts are not in the fetched sources: ${missing.join("; ")}`);
+  return { checked: claims.length, files: SAMPLE.sourceFiles };
+}
+
 export default async function preview({ key, runId, outDir, tools }) {
   const v = validators();
+  tools.write("excerpt-check.json", verifyExcerpts());
+  if (SAMPLE.seo) tools.write("seo.json", SAMPLE.seo);
   tools.write("story-outline.md", ["# Gray Matter sample: story outline", "", `Topic: ${scriptPackage.topic}`, `Status: ${scriptPackage.provisional}`, "", `Question: ${scriptPackage.blueprint.central_question}`, "", `Thesis: ${scriptPackage.blueprint.thesis}`, "", ...scriptPackage.blueprint.beats.map((b) => `- ${b.beat_id} (${b.role}): ${b.purpose} [${b.claim_ids.join(", ")}]`), ""].join("\n"));
   tools.write("script-draft.md", ["# Script draft. PROVISIONAL: hand-planned sample, not from the script engine", "", ...sentences.map((s) => `${s.sentence_id}. ${s.text}  \n   claims: ${s.claim_ids.join(", ")}`), "", "## Sources", ...scriptPackage.sources.map((s) => `- ${s.source_id}: ${s.title}. ${s.journal}. doi:${s.doi}. Fetched from ${s.url}`), ""].join("\n"));
   tools.write("claims.json", claims);
@@ -163,6 +181,7 @@ export default async function preview({ key, runId, outDir, tools }) {
   const st = channel.status_labels;
   const labelsOf = (sc, d) => {
     const status = d.ledger ? d.ledger.map((r) => `${st[r.status]}: ${r.head}`).join(" | ") : `${st[d.status]}: ${d.statusDetail}`;
+    if (d.labels) return { ...d.labels, evidence_status: status };
     const by = {
       "everyday-to-biology": { structure: "Temporal lobe", function_or_process: "Sleep loss and new information" },
       "region-highlight": { structure: d.region?.name, function_or_process: d.region?.does },

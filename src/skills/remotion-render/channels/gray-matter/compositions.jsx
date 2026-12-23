@@ -49,13 +49,21 @@ const Tag = ({ x, y, text, c, type, color, size = 32, anchor = "start", o = 1 })
 // Head faces left, the same way the Gray's plates face, so the cut to the dissection keeps its orientation.
 const HEAD = "M 800 1030 C 785 960 775 900 790 850 C 850 780 895 680 895 570 C 895 340 720 185 520 185 C 370 185 280 270 248 385 C 240 415 238 435 240 455 C 222 480 205 510 190 540 C 180 560 190 572 215 574 C 222 590 222 605 216 618 C 226 630 226 645 218 655 C 232 690 258 712 300 715 C 340 718 370 705 398 690 C 420 760 430 900 425 1030";
 
+// A heart drawn around (0,0), about 120 px wide.
+const HEART = "M 0 40 C -70 -10 -60 -70 -20 -70 C -5 -70 0 -58 0 -50 C 0 -58 5 -70 20 -70 C 60 -70 70 -10 0 40 Z";
+
 function Everyday({ data, dur, c, type, plates }) {
   const f = useCurrentFrame();
   const t = f / dur;
+  // data.everyday is optional. mode "exercise" swaps the night clock and phone for a running stopwatch and a beating heart.
+  const ev = data.everyday || {};
+  const exercise = ev.mode === "exercise";
   const hours = interpolate(t, [0, 0.5], [23, 31], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const hourAngle = (hours % 12) * 30, minuteAngle = (hours % 1) * 360;
   const shown = Math.floor(hours) % 24;
-  const clockText = `${shown % 12 === 0 ? 12 : shown % 12} ${shown >= 12 ? "PM" : "AM"}`;
+  const clockText = exercise ? (ev.clockLabel || "Workout") : `${shown % 12 === 0 ? 12 : shown % 12} ${shown >= 12 ? "PM" : "AM"}`;
+  const handAngle = exercise ? t * 900 : minuteAngle;
+  const beat = 1 + 0.09 * Math.max(0, Math.sin(f / 2.6)) ** 6;
   const phone = 1 - ramp(t, 0.42, 0.5);
   const notes = ramp(t, 0.46, 0.54) * (1 - ramp(t, 0.78, 0.9));
   const brain = ramp(t, 0.5, 0.64);
@@ -81,20 +89,34 @@ function Everyday({ data, dur, c, type, plates }) {
         <g opacity={1 - ramp(t, 0.8, 0.86)}>
           <circle cx={920} cy={130} r={92} fill="#fff" stroke={c.ink} strokeWidth={7} />
           {Array.from({ length: 12 }, (_, i) => { const a = (i * Math.PI) / 6; return <line key={i} x1={920 + Math.sin(a) * 78} y1={130 - Math.cos(a) * 78} x2={920 + Math.sin(a) * 86} y2={130 - Math.cos(a) * 86} stroke={c.ink} strokeWidth={4} />; })}
-          <line x1={920} y1={130} x2={920} y2={76} stroke={c.ink} strokeWidth={9} strokeLinecap="round" transform={`rotate(${hourAngle} 920 130)`} />
-          <line x1={920} y1={130} x2={920} y2={54} stroke={c.loss} strokeWidth={5} strokeLinecap="round" transform={`rotate(${minuteAngle} 920 130)`} />
+          {exercise ? <rect x={902} y={20} width={36} height={22} rx={6} fill={c.ink} /> : <line x1={920} y1={130} x2={920} y2={76} stroke={c.ink} strokeWidth={9} strokeLinecap="round" transform={`rotate(${hourAngle} 920 130)`} />}
+          <line x1={920} y1={130} x2={920} y2={54} stroke={c.loss} strokeWidth={5} strokeLinecap="round" transform={`rotate(${handAngle} 920 130)`} />
           <Tag x={920} y={270} text={clockText} c={c} type={type} size={44} anchor="middle" />
         </g>
-        <g opacity={phone}>
-          <rect x={46} y={610} width={128} height={230} rx={20} fill={c.ink} />
-          <rect x={58} y={626} width={104} height={196} rx={8} fill="#BFE9F0" opacity={0.9 + 0.1 * Math.sin(f / 3)} />
-          <path d="M 174 650 L 262 520 L 262 450 L 174 780 Z" fill="#BFE9F0" opacity={0.35} />
-          <Tag x={46} y={892} text="Awake all night" c={c} type={type} size={42} />
-        </g>
+        {exercise ? (
+          <g opacity={phone}>
+            <g transform={`translate(118 700) scale(${beat * 1.15})`}><path d={HEART} fill={c.loss} stroke={c.ink} strokeWidth={5} strokeLinejoin="round" /></g>
+            <polyline points="40,800 80,800 96,770 112,836 128,786 140,800 196,800" fill="none" stroke={c.ink} strokeWidth={5} strokeLinejoin="round" strokeLinecap="round" />
+            <Tag x={46} y={892} text={ev.leftLabel || "Aerobic exercise"} c={c} type={type} size={42} />
+          </g>
+        ) : (
+          <g opacity={phone}>
+            <rect x={46} y={610} width={128} height={230} rx={20} fill={c.ink} />
+            <rect x={58} y={626} width={104} height={196} rx={8} fill="#BFE9F0" opacity={0.9 + 0.1 * Math.sin(f / 3)} />
+            <path d="M 174 650 L 262 520 L 262 450 L 174 780 Z" fill="#BFE9F0" opacity={0.35} />
+            <Tag x={46} y={892} text="Awake all night" c={c} type={type} size={42} />
+          </g>
+        )}
         <g opacity={notes}>
           <rect x={44} y={610} width={150} height={196} rx={10} fill="#fff" stroke={c.ink} strokeWidth={5} />
-          {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={62 + ramp(t, 0.56 + i * 0.03, 0.74 + i * 0.03) * 40} y={638 + i * 30} width={114} height={10} rx={5} fill={c.muted} opacity={1 - ramp(t, 0.56 + i * 0.03, 0.74 + i * 0.03)} />)}
-          <Tag x={44} y={858} text="New information" c={c} type={type} size={42} />
+          {[0, 1, 2, 3, 4].map((i) => {
+            const k = ramp(t, 0.56 + i * 0.03, 0.74 + i * 0.03);
+            // Sleep loss: the notes slide away. Exercise (notesGain): the notes are written in.
+            return ev.notesGain
+              ? <rect key={i} x={62} y={638 + i * 30} width={114 * k} height={10} rx={5} fill={c.regionText} />
+              : <rect key={i} x={62 + k * 40} y={638 + i * 30} width={114} height={10} rx={5} fill={c.muted} opacity={1 - k} />;
+          })}
+          <Tag x={44} y={858} text={ev.notesLabel || "New information"} c={c} type={type} size={42} />
         </g>
       </Svg>
     </div>
@@ -172,7 +194,12 @@ function NeuronSpines({ data, dur, c, type, figures }) {
   const syn = fig.synapse;
   const show = ramp(t, 0.03, 0.14);
   const panel = ramp(t, 0.08, 0.2);
-  const shrink = (i) => (LOST.includes(i) ? 1 - ramp(t, 0.56 + LOST.indexOf(i) * 0.08, 0.72 + LOST.indexOf(i) * 0.08) : 1);
+  const gain = data.change === "gain";
+  const shrink = (i) => {
+    if (!LOST.includes(i)) return 1;
+    const k = ramp(t, 0.56 + LOST.indexOf(i) * 0.08, 0.72 + LOST.indexOf(i) * 0.08);
+    return gain ? 0.02 + 0.98 * k : 1 - k;
+  };
   const period = 42;
   const phase = (f % period) / period;
   const particles = [0, 1, 2, 3, 4].map((i) => {
@@ -221,14 +248,62 @@ function NeuronSpines({ data, dur, c, type, figures }) {
           {label(fig.anchors.spine[0] - 170, fig.anchors.spine[1] - 52, "Dendritic spine", "end", fig.anchors.spine[0], fig.anchors.spine[1], 0.44)}
           {label(fig.anchors.dendrite[0] - 60, fig.anchors.dendrite[1] + 78, "Dendrite", "middle", fig.anchors.dendrite[0], fig.anchors.dendrite[1], 0.5)}
         </Svg>
-        <div style={{ position: "absolute", left: 18, right: 18, bottom: 54, textAlign: "center", fontFamily: type.display.family, fontWeight: 700, fontSize: 42, color: c.loss, opacity: ramp(t, 0.6, 0.72) }}>{data.result}</div>
+        <div style={{ position: "absolute", left: 18, right: 18, bottom: 54, textAlign: "center", fontFamily: type.display.family, fontWeight: 700, fontSize: 42, color: gain ? c.status.established_fact : c.loss, opacity: ramp(t, 0.6, 0.72) }}>{data.result}</div>
         <div style={{ position: "absolute", left: 18, right: 18, bottom: 14, textAlign: "center", fontFamily: type.display.family, fontWeight: 400, fontSize: 26, color: c.muted }}>{data.scaleNote}</div>
       </div>
     </div>
   );
 }
 
+// BDNF-style signal: molecules fall onto receptors on a membrane; in a blocked panel a decoy catches them first.
+function Signal({ t, f, c, type, blocked, width = 1000, height = 200, label, receptorLabel, moleculeLabel }) {
+  const rx = [200, 400, 600, 800];
+  const drop = (i) => ((t * 2.2 + i * 0.27) % 1);
+  return (
+    <Svg w={width} h={height} width={width} height={height}>
+      <rect x={20} y={height - 46} width={width - 40} height={22} rx={11} fill={c.soft} stroke={c.anatomyMid} strokeWidth={3} />
+      {rx.map((x) => <g key={x}><rect x={x - 14} y={height - 84} width={28} height={40} rx={6} fill={c.region} stroke={c.ink} strokeWidth={2} /><rect x={x - 22} y={height - 92} width={44} height={12} rx={6} fill={c.region} stroke={c.ink} strokeWidth={2} /></g>)}
+      {rx.map((x, i) => {
+        const p = drop(i);
+        const stop = blocked ? 0.5 : 1;
+        const y = 10 + Math.min(p, stop) * (height - 112);
+        return (
+          <g key={`m${x}`}>
+            {blocked ? <path d={`M ${x - 26} ${height / 2 - 4} L ${x} ${height / 2 + 18} L ${x + 26} ${height / 2 - 4}`} fill="none" stroke={c.loss} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" /> : null}
+            <circle cx={x} cy={y} r={13} fill={c.transmitter} stroke={c.ink} strokeWidth={2} />
+          </g>
+        );
+      })}
+      {moleculeLabel ? <Tag x={rx[3] + 40} y={44} text={moleculeLabel} c={c} type={type} size={30} color={c.transmitter} /> : null}
+      {receptorLabel ? <Tag x={rx[0] - 170} y={height - 56} text={receptorLabel} c={c} type={type} size={26} color={c.regionText} /> : null}
+      {blocked && label ? <Tag x={width - 30} y={36} text={label} c={c} type={type} size={28} color={c.loss} anchor="end" /> : null}
+    </Svg>
+  );
+}
+
+function RescueSignal({ data, dur, c, type }) {
+  const f = useCurrentFrame();
+  const t = f / dur;
+  const panelH = 372;
+  return (
+    <div style={{ position: "absolute", top: FIG_TOP, left: 0, width: 1080, height: FIG_H }}>
+      <div style={{ position: "absolute", left: 60, right: 60, top: 0, textAlign: "center", fontFamily: type.display.family, fontWeight: 700, fontSize: 40, color: c.transmitter, lineHeight: 1.15 }}>{data.moleculeHeadline}</div>
+      <div style={{ position: "absolute", left: 60, right: 60, top: 104, textAlign: "center", fontFamily: type.display.family, fontWeight: 400, fontSize: 30, color: c.muted }}>{data.scaleNote}</div>
+      {data.panels.map((p, i) => (
+        <div key={p.label} style={{ position: "absolute", left: 20, top: 168 + i * (panelH + 22), width: 1040, height: panelH, borderRadius: 18, border: `3px solid ${c.rule}`, background: "#fff", opacity: ramp(f, 2 + i * 8, 12 + i * 8), overflow: "hidden" }}>
+          <div style={{ position: "absolute", left: 22, top: 12, fontFamily: type.display.family, fontWeight: 700, fontSize: 42, color: c.ink }}>{p.label}</div>
+          <div style={{ position: "absolute", left: 20, top: 70 }}>
+            <Signal t={t} f={f} c={c} type={type} blocked={p.blocked} label={data.blockerLabel} receptorLabel={i === 0 ? data.receptorLabel : null} moleculeLabel={i === 0 ? data.moleculeLabel : null} />
+          </div>
+          <div style={{ position: "absolute", right: 22, bottom: 14, fontFamily: type.display.family, fontWeight: 700, fontSize: 40, color: p.blocked ? c.loss : c.status.established_fact, background: "#fff", padding: "2px 12px", borderRadius: 8, opacity: ramp(t, 0.45, 0.58) }}>{p.outcome}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function Rescue({ data, dur, c, type, figures }) {
+  if (data.mode === "signal") return <RescueSignal data={data} dur={dur} c={c} type={type} />;
   const f = useCurrentFrame();
   const t = f / dur;
   const { bare, actin } = figures;

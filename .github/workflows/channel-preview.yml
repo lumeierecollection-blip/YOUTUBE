@@ -272,6 +272,21 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: node platform/preview/run.mjs "${{ steps.channel.outputs.key }}"
+      # This branch only: the sandbox that reviews the render cannot download Actions artifacts, so the MP4 and
+      # its review frames are also pushed to a renders branch of its own. Nothing here can upload to YouTube.
+      - name: Push the render to claude/gray-matter-exercise-renders
+        if: always() && github.ref_name == 'claude/preview-gray-matter-exercise'
+        run: |
+          set -e
+          src=$(ls -d output/previews/gray-matter/run-* 2>/dev/null | tail -1)
+          [ -n "$src" ] || { echo "no run output"; exit 0; }
+          dest="gray-matter/exercise/$(basename "$src")"
+          tmp=$(mktemp -d)
+          git config user.name "preview-bot"; git config user.email "preview-bot@users.noreply.github.com"
+          if git fetch --depth=1 origin claude/gray-matter-exercise-renders 2>/dev/null; then git worktree add "$tmp/wt" FETCH_HEAD; else git worktree add --detach "$tmp/wt" && (cd "$tmp/wt" && git checkout --orphan claude/gray-matter-exercise-renders && git rm -rqf . || true); fi
+          mkdir -p "$tmp/wt/$dest"
+          cp -r "$src"/. "$tmp/wt/$dest/"
+          cd "$tmp/wt" && git add -A && git commit -qm "gray-matter exercise render $(basename "$src")" && git push origin HEAD:refs/heads/claude/gray-matter-exercise-renders
       - uses: actions/upload-artifact@v4
         if: always()
         with:
