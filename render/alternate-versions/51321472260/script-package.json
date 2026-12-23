@@ -1,0 +1,98 @@
+{
+  "channel": "dopamine-loop",
+  "production_run": "hooks-alternate-versions-51321472260",
+  "topic": "Why Bronze Medalists Look Happier Than Silver Medalists",
+  "format": "short",
+  "sentences": [
+    {
+      "text": "At the 1992 Olympics, bronze medalists tended to look happier than silver medalists.",
+      "scene": 0,
+      "claim_ids": [
+        "M2"
+      ]
+    },
+    {
+      "text": "For silver, the version that kept playing was the gold they almost won.",
+      "scene": 1,
+      "claim_ids": [
+        "M3"
+      ]
+    },
+    {
+      "text": "For bronze, it was the version where they went home with nothing.",
+      "scene": 2,
+      "claim_ids": [
+        "M3"
+      ]
+    },
+    {
+      "text": "Researchers call these what might have been thoughts, and they shape how a result feels.",
+      "scene": 3,
+      "claim_ids": [
+        "M1"
+      ]
+    },
+    {
+      "text": "The other version of you that you keep picturing can change how your real life feels.",
+      "scene": 4,
+      "claim_ids": [],
+      "allow_no_claim": true,
+      "editorial": "our reading of the finding applied to the viewer; not a research claim"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "medvec1995",
+      "pmid": "7473022",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=7473022&retmode=text&rettype=abstract",
+      "published": "1995-10-01",
+      "doi": "10.1037//0022-3514.69.4.603",
+      "title": "When less is more: counterfactual thinking and satisfaction among Olympic medalists",
+      "journal": "J Pers Soc Psychol",
+      "licence": "abstract only, facts only"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "M1",
+      "claim": "People's emotional responses to events are influenced by their thoughts about what might have been.",
+      "source_id": "medvec1995",
+      "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=7473022&retmode=text&rettype=abstract",
+      "published": "1995-10-01",
+      "excerpt": "people's emotional responses to events are influenced by their thoughts about \"what might have been.\"",
+      "confidence": "medium",
+      "context": "Prior research the authors summarise.",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "M2",
+      "claim": "At the 1992 Summer Olympics, bronze medalists tended to be happier than silver medalists.",
+      "source_id": "medvec1995",
+      "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=7473022&retmode=text&rettype=abstract",
+      "published": "1995-10-01",
+      "excerpt": "an analysis of the emotional reactions of bronze and silver medalists at the 1992 Summer Olympics--both at the conclusion of their events and on the medal stand--indicates that bronze medalists tend to be happier than silver medalists",
+      "confidence": "medium",
+      "context": "'Tend to', not always.",
+      "contradictory_evidence": [],
+      "editorial_status": "correlation"
+    },
+    {
+      "claim_id": "M3",
+      "claim": "The most compelling alternative for silver is winning gold; for bronze it is finishing without a medal.",
+      "source_id": "medvec1995",
+      "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=7473022&retmode=text&rettype=abstract",
+      "published": "1995-10-01",
+      "excerpt": "the most compelling counterfactual alternative for the silver medalist is winning the gold, whereas for the bronze medalist it is finishing without a medal",
+      "confidence": "medium",
+      "context": "The authors' explanation.",
+      "contradictory_evidence": [],
+      "editorial_status": "interpretation"
+    }
+  ],
+  "quality_report": {
+    "approved_by": "not reviewed by the engine critic",
+    "written_by": "written directly on the owner's instruction from PubMed abstracts fetched and matched on this run",
+    "independent_provider": false
+  }
+}

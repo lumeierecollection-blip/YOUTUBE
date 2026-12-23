@@ -1,0 +1,38 @@
+[
+  {
+    "claim_id": "M1",
+    "claim": "People's emotional responses to events are influenced by their thoughts about what might have been.",
+    "source_id": "medvec1995",
+    "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=7473022&retmode=text&rettype=abstract",
+    "published": "1995-10-01",
+    "excerpt": "people's emotional responses to events are influenced by their thoughts about \"what might have been.\"",
+    "confidence": "medium",
+    "context": "Prior research the authors summarise.",
+    "contradictory_evidence": [],
+    "editorial_status": "established_fact"
+  },
+  {
+    "claim_id": "M2",
+    "claim": "At the 1992 Summer Olympics, bronze medalists tended to be happier than silver medalists.",
+    "source_id": "medvec1995",
+    "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=7473022&retmode=text&rettype=abstract",
+    "published": "1995-10-01",
+    "excerpt": "an analysis of the emotional reactions of bronze and silver medalists at the 1992 Summer Olympics--both at the conclusion of their events and on the medal stand--indicates that bronze medalists tend to be happier than silver medalists",
+    "confidence": "medium",
+    "context": "'Tend to', not always.",
+    "contradictory_evidence": [],
+    "editorial_status": "correlation"
+  },
+  {
+    "claim_id": "M3",
+    "claim": "The most compelling alternative for silver is winning gold; for bronze it is finishing without a medal.",
+    "source_id": "medvec1995",
+    "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=7473022&retmode=text&rettype=abstract",
+    "published": "1995-10-01",
+    "excerpt": "the most compelling counterfactual alternative for the silver medalist is winning the gold, whereas for the bronze medalist it is finishing without a medal",
+    "confidence": "medium",
+    "context": "The authors' explanation.",
+    "contradictory_evidence": [],
+    "editorial_status": "interpretation"
+  }
+]

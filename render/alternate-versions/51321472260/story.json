@@ -1,0 +1,21 @@
+{
+  "key": "alternate-versions",
+  "original": {
+    "title": "why do you imagine alternate versions of yourself",
+    "url": "https://www.youtube.com/shorts/zrVnxqqTurg",
+    "views": "967"
+  },
+  "sources": [
+    {
+      "source_id": "medvec1995",
+      "pmid": "7473022",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=7473022&retmode=text&rettype=abstract",
+      "published": "1995-10-01",
+      "doi": "10.1037//0022-3514.69.4.603",
+      "title": "When less is more: counterfactual thinking and satisfaction among Olympic medalists",
+      "journal": "J Pers Soc Psychol",
+      "licence": "abstract only, facts only"
+    }
+  ],
+  "note": "every claim excerpt and study-card quote matched the abstract fetched on this run"
+}

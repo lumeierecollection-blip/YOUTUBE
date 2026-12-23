@@ -1,0 +1,75 @@
+{
+  "channel": "dopamine-loop",
+  "production_run": "hooks-alternate-versions-51321472260",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "At the 1992 Olympics, bronze medalists tended to look happier than silver medalists.",
+      "main_point": "A figure stands by a podium with a silver medal glowing",
+      "visual_objective": "A figure stands by a podium with a silver medal glowing",
+      "treatment": "cover word SILVER",
+      "background": "dark soft-lit room",
+      "skill": "remotion",
+      "claim_ids": [
+        "M2"
+      ],
+      "start_s": 0,
+      "end_s": 7.066666666666666
+    },
+    {
+      "scene_id": "s2",
+      "narration": "For silver, the version that kept playing was the gold they almost won.",
+      "main_point": "Three-step podium; the silver figure droops and pictures the gold",
+      "visual_objective": "Three-step podium; the silver figure droops and pictures the gold",
+      "treatment": "podium with thought bubble of gold",
+      "background": "dark soft-lit room",
+      "skill": "remotion",
+      "claim_ids": [
+        "M3"
+      ],
+      "start_s": 7.066666666666666,
+      "end_s": 12.466666666666667
+    },
+    {
+      "scene_id": "s3",
+      "narration": "For bronze, it was the version where they went home with nothing.",
+      "main_point": "The bronze figure lifts its arms, picturing going home with nothing",
+      "visual_objective": "The bronze figure lifts its arms, picturing going home with nothing",
+      "treatment": "podium with empty-medal thought bubble",
+      "background": "dark soft-lit room",
+      "skill": "remotion",
+      "claim_ids": [
+        "M3"
+      ],
+      "start_s": 12.466666666666667,
+      "end_s": 16.933333333333334
+    },
+    {
+      "scene_id": "s4",
+      "narration": "Researchers call these what might have been thoughts, and they shape how a result feels.",
+      "main_point": "The study card with 'what might have been' highlighted",
+      "visual_objective": "The study card with 'what might have been' highlighted",
+      "treatment": "paper document card",
+      "background": "dark soft-lit room",
+      "skill": "remotion",
+      "claim_ids": [
+        "M1"
+      ],
+      "start_s": 16.933333333333334,
+      "end_s": 22.366666666666667
+    },
+    {
+      "scene_id": "s5",
+      "narration": "The other version of you that you keep picturing can change how your real life feels.",
+      "main_point": "The figure stands between two faint versions of itself, one golden, one empty; the room warms",
+      "visual_objective": "The figure stands between two faint versions of itself, one golden, one empty; the room warms",
+      "treatment": "ghost versions",
+      "background": "dark room warming",
+      "skill": "remotion",
+      "claim_ids": [],
+      "start_s": 22.366666666666667,
+      "end_s": 28.333333333333332
+    }
+  ]
+}
