@@ -313,7 +313,7 @@ const PL_SCENES = [
   { kind: "library", objective: "Down to Wrocław; the dotted line back to Lwów", background: "satellite imagery", cam: { at: [20.4, 50.6], z: 6.0 },
     overlays: [K({ k: "line", coords: [LVIV, WRO], color: C.route, width: 9, dash: [2, 1.4], arrow: true, t: 0.3, d: 1.8 }, "moved"), K({ k: "point", at: WRO, color: C.route, r: 13, pulse: true, t: 1.8 }, "Wrocław"), K(L(WRO, "Wrocław", "country", 2.0, -60), "Wrocław"), L(LVIV, "Lwów", "place", 0.4, 60)] },
   { kind: "end", objective: "Pull back to both countries; the western border marked temporary", background: "satellite imagery", cam: PL_WIDE,
-    overlays: [L([20.6, 52.4], "Poland 1945", "place", 0.2, -60), K(L([PL_ODER[0] - 0.3, PL_ODER[1] - 1.2], "\"Await the peace settlement\"", "place", 1.0, 0, 0), "temporary")] },
+    overlays: [L([20.6, 52.4], "Poland 1945", "place", 0.2, -60), K(L([PL_ODER[0] + 0.4, PL_ODER[1] - 1.0], "Temporary border", "place", 1.0, 0, 0), "temporary")] },
 ];
 const PL_META = {
   title: "In 1945, the Allies Moved a Whole Country West",

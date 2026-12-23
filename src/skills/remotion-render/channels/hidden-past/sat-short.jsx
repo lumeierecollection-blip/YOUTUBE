@@ -205,7 +205,7 @@ export function HiddenPastSatShort({ durationInFrames, scenes, captions, geo, cr
     if (o.k === "fill" && hold && fills.some((x) => x.geo === o.geo && x.to === undefined)) return;
     if (o.k === "fill") fills.push({ geo: o.geo, id, data: geo[o.geo], color: o.color, opacity: hold ? Math.min(o.opacity ?? 0.3, 0.35) : rll ? Math.max(o.opacity ?? 0.5, 0.8) : o.opacity ?? 0.5, outline: rll ? o.outline || rll.chipText : o.outline, outlineWidth: rll ? Math.max(o.outlineWidth || 0, 4) : o.outlineWidth, from, dur: rll ? 8 : 16, to });
     if (o.k === "line") lines.push({ id, coords: o.geo ? geo[o.geo] : o.coords, color: o.color, width: o.width || 7, dash: o.dash, arrow: o.arrow, from, to, dur: Math.round((o.d ?? 1.2) * FPS) });
-    if (o.k === "point") points.push({ id, at: o.at, color: o.color, r: o.r || 10, pulse: o.pulse, from });
+    if (o.k === "point") points.push({ id, at: o.at, color: o.color, r: o.r || 10, pulse: o.pulse, from, ...(hold ? { to } : {}) });   // hold mode: a pin leaves with its scene unless kept
     if (o.k === "label") labels.push({ at: o.at, text: o.text, kind: o.kind || "place", from, to, dx: o.dx, dy: o.dy, flag: rll && o.kind !== "water" ? flagOf(o.text) : undefined });
   }));
   return (

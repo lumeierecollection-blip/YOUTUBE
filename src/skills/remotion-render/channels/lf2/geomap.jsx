@@ -118,7 +118,7 @@ export function GeoMap({ views, base = "s2", terrain = 1.4, hillshade = true, gr
         <div key={`h${i}`} style={{ position: "absolute", left: hd.x, top: hd.y, width: 0, height: 0, transform: `rotate(${hd.ang}rad)` }}>
           <div style={{ position: "absolute", left: -hd.w * 0.6, top: -hd.w * 1.7, width: 0, height: 0, borderTop: `${hd.w * 1.7}px solid transparent`, borderBottom: `${hd.w * 1.7}px solid transparent`, borderLeft: `${hd.w * 2.8}px solid ${hd.color}`, filter: "drop-shadow(0 0 4px rgba(0,0,0,0.6))" }} />
         </div>))}
-      {proj.frame === frame && points.map((p, i) => { const a = fade(frame, p.from, 8), [x, y] = proj.dots[i], r = p.r || 9, pulse = p.pulse ? ((frame - (p.from || 0)) % 45) / 45 : 0; return a > 0 && (
+      {proj.frame === frame && points.map((p, i) => { const a = fade(frame, p.from, 8, p.to), [x, y] = proj.dots[i], r = p.r || 9, pulse = p.pulse ? ((frame - (p.from || 0)) % 45) / 45 : 0; return a > 0 && (
         <div key={`p${i}`} style={{ position: "absolute", left: x, top: y, opacity: a }}>
           {p.pulse && <div style={{ position: "absolute", left: -r * (1 + pulse * 3), top: -r * (1 + pulse * 3), width: r * 2 * (1 + pulse * 3), height: r * 2 * (1 + pulse * 3), borderRadius: "50%", border: `3px solid ${p.color || t.zone}`, opacity: 1 - pulse }} />}
           <div style={{ position: "absolute", left: -r, top: -r, width: r * 2, height: r * 2, borderRadius: "50%", background: p.color || t.zone, border: "3px solid #fff", boxShadow: "0 0 10px rgba(0,0,0,0.7)" }} />
