@@ -1,0 +1,42 @@
+[
+  {
+    "kind": "snap",
+    "t": 3.78,
+    "label": "the first song",
+    "visual": "the first disc spins up",
+    "why": "tied to the visual event named",
+    "level": 0.35
+  },
+  {
+    "kind": "snap",
+    "t": 6.4,
+    "label": "the second song",
+    "visual": "the second disc slides in",
+    "why": "tied to the visual event named",
+    "level": 0.35
+  },
+  {
+    "kind": "paper",
+    "t": 14.6,
+    "label": "mid-credits",
+    "visual": "Stewart and the salute",
+    "why": "tied to the visual event named",
+    "level": 0.3
+  },
+  {
+    "kind": "snap",
+    "t": 19.08,
+    "label": "post-credits",
+    "visual": "the drawn ride at dusk",
+    "why": "tied to the visual event named",
+    "level": 0.35
+  },
+  {
+    "kind": "lowhit",
+    "t": 24.21,
+    "label": "Battleworld",
+    "visual": "Doom's footage with Den of Geek's reading",
+    "why": "tied to the visual event named",
+    "level": 0.4
+  }
+]
