@@ -1,0 +1,49 @@
+{
+  "method": "onset of the written SFX stem (3 ms RMS, first window above 25% of the local peak) compared to the cue time; level is the SFX RMS over the 250 ms after the cue against the music and voice stems before loudness normalisation",
+  "cues": 5,
+  "within_40ms": 5,
+  "checks": [
+    {
+      "t": 1.36,
+      "kind": "lowhit",
+      "onset_error_ms": 23.8,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -10.1
+    },
+    {
+      "t": 2.44,
+      "kind": "lowhit",
+      "onset_error_ms": -3.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -0.3
+    },
+    {
+      "t": 7.96,
+      "kind": "snap",
+      "onset_error_ms": -0.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -7.3
+    },
+    {
+      "t": 10.91,
+      "kind": "impact",
+      "onset_error_ms": -0.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -1.0
+    },
+    {
+      "t": 18.18,
+      "kind": "lowhit",
+      "onset_error_ms": -0.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -7.3
+    }
+  ],
+  "synthesised_cues": 0,
+  "log": [
+    "kind impact: 3 usable recordings",
+    "kind lowhit: 3 usable recordings",
+    "pinned snap: 'Thump.mp3' fetched",
+    "kind snap: 1 usable recordings"
+  ]
+}
