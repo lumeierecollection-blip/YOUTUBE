@@ -1,0 +1,75 @@
+{
+  "channel": "dopamine-loop",
+  "production_run": "hooks-replay-sadness-51321472260",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "Replaying why you feel low may be the thing that keeps you there.",
+      "main_point": "A sad figure alone, the scribble inside the head thick",
+      "visual_objective": "A sad figure alone, the scribble inside the head thick",
+      "treatment": "cover word REPLAY",
+      "background": "dark soft-lit room",
+      "skill": "remotion",
+      "claim_ids": [
+        "N1"
+      ],
+      "start_s": 0,
+      "end_s": 5.4
+    },
+    {
+      "scene_id": "s2",
+      "narration": "Psychologists call it rumination: going over your feelings, their causes and what they might mean.",
+      "main_point": "A red looping arrow circles the head; the thought will not let go",
+      "visual_objective": "A red looping arrow circles the head; the thought will not let go",
+      "treatment": "rumination loop",
+      "background": "dark soft-lit room",
+      "skill": "remotion",
+      "claim_ids": [
+        "N2"
+      ],
+      "start_s": 5.4,
+      "end_s": 12.166666666666666
+    },
+    {
+      "scene_id": "s3",
+      "narration": "A major review says it can deepen depression and get in the way of solving problems.",
+      "main_point": "The review card with its findings highlighted",
+      "visual_objective": "The review card with its findings highlighted",
+      "treatment": "paper document card",
+      "background": "dark soft-lit room",
+      "skill": "remotion",
+      "claim_ids": [
+        "N3"
+      ],
+      "start_s": 12.166666666666666,
+      "end_s": 18.266666666666666
+    },
+    {
+      "scene_id": "s4",
+      "narration": "And dozens of experiments show positive distractions can lift a low mood.",
+      "main_point": "The loop loosens and the figure steps toward a warm light",
+      "visual_objective": "The loop loosens and the figure steps toward a warm light",
+      "treatment": "loop releasing",
+      "background": "dark room warming",
+      "skill": "remotion",
+      "claim_ids": [
+        "N4"
+      ],
+      "start_s": 18.266666666666666,
+      "end_s": 23.6
+    },
+    {
+      "scene_id": "s5",
+      "narration": "Stepping away from the thought isn't ignoring it, it's giving yourself room.",
+      "main_point": "The figure settles in a warm room",
+      "visual_objective": "The figure settles in a warm room",
+      "treatment": "warm close",
+      "background": "dark room warming",
+      "skill": "remotion",
+      "claim_ids": [],
+      "start_s": 23.6,
+      "end_s": 28.733333333333334
+    }
+  ]
+}

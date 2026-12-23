@@ -1,0 +1,120 @@
+{
+  "channel": "dopamine-loop",
+  "production_run": "hooks-replay-sadness-51321472260",
+  "topic": "Replaying Why You Feel Low Can Keep You There",
+  "format": "short",
+  "sentences": [
+    {
+      "text": "Replaying why you feel low may be the thing that keeps you there.",
+      "scene": 0,
+      "claim_ids": [
+        "N1"
+      ]
+    },
+    {
+      "text": "Psychologists call it rumination: going over your feelings, their causes and what they might mean.",
+      "scene": 1,
+      "claim_ids": [
+        "N2"
+      ]
+    },
+    {
+      "text": "A major review says it can deepen depression and get in the way of solving problems.",
+      "scene": 2,
+      "claim_ids": [
+        "N3"
+      ]
+    },
+    {
+      "text": "And dozens of experiments show positive distractions can lift a low mood.",
+      "scene": 3,
+      "claim_ids": [
+        "N4"
+      ]
+    },
+    {
+      "text": "Stepping away from the thought isn't ignoring it, it's giving yourself room.",
+      "scene": 4,
+      "claim_ids": [],
+      "allow_no_claim": true,
+      "editorial": "validation, not a research claim"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "nolenhoeksema1991",
+      "pmid": "1757671",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=1757671&retmode=text&rettype=abstract",
+      "published": "1991-11-01",
+      "doi": "10.1037//0021-843x.100.4.569",
+      "title": "Responses to depression and their effects on the duration of depressive episodes",
+      "journal": "J Abnorm Psychol",
+      "licence": "abstract only, facts only"
+    },
+    {
+      "source_id": "nolenhoeksema2008",
+      "pmid": "26158958",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=26158958&retmode=text&rettype=abstract",
+      "published": "2008-09-01",
+      "doi": "10.1111/j.1745-6924.2008.00088.x",
+      "title": "Rethinking Rumination",
+      "journal": "Perspect Psychol Sci",
+      "licence": "abstract only, facts only"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "N1",
+      "claim": "Ruminative responses prolong depression by letting the mood bias thinking and interfere with problem-solving.",
+      "source_id": "nolenhoeksema1991",
+      "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=1757671&retmode=text&rettype=abstract",
+      "published": "1991-11-01",
+      "excerpt": "Ruminative responses prolong depression because they allow the depressed mood to negatively bias thinking and interfere with instrumental behavior and problem-solving.",
+      "confidence": "medium",
+      "context": "The response styles theory, proposed in this paper and supported by the lab and field studies it cites.",
+      "contradictory_evidence": [],
+      "editorial_status": "hypothesis"
+    },
+    {
+      "claim_id": "N2",
+      "claim": "Rumination means focusing on symptoms and their possible causes and consequences.",
+      "source_id": "nolenhoeksema1991",
+      "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=1757671&retmode=text&rettype=abstract",
+      "published": "1991-11-01",
+      "excerpt": "focusing on their symptoms and the possible causes and consequences of their symptoms",
+      "confidence": "medium",
+      "context": "Definition.",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "N3",
+      "claim": "Well-supported evidence shows rumination exacerbates depression and impairs problem solving.",
+      "source_id": "nolenhoeksema2008",
+      "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=26158958&retmode=text&rettype=abstract",
+      "published": "2008-09-01",
+      "excerpt": "evidence that rumination exacerbates depression, enhances negative thinking, impairs problem solving",
+      "confidence": "medium",
+      "context": "From a 2008 review.",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "N4",
+      "claim": "Dozens of experimental studies show positive distractions relieve depressed mood.",
+      "source_id": "nolenhoeksema2008",
+      "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=26158958&retmode=text&rettype=abstract",
+      "published": "2008-09-01",
+      "excerpt": "dozens of experimental studies show positive distractions relieve depressed mood",
+      "confidence": "medium",
+      "context": "Experiments; correlational studies were less consistent, which the description notes.",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    }
+  ],
+  "quality_report": {
+    "approved_by": "not reviewed by the engine critic",
+    "written_by": "written directly on the owner's instruction from PubMed abstracts fetched and matched on this run",
+    "independent_provider": false
+  }
+}

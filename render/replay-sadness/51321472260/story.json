@@ -1,0 +1,31 @@
+{
+  "key": "replay-sadness",
+  "original": {
+    "title": "why do you stay in sadness?",
+    "url": "https://www.youtube.com/shorts/o6qlc1SsIoY",
+    "views": "1.5K"
+  },
+  "sources": [
+    {
+      "source_id": "nolenhoeksema1991",
+      "pmid": "1757671",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=1757671&retmode=text&rettype=abstract",
+      "published": "1991-11-01",
+      "doi": "10.1037//0021-843x.100.4.569",
+      "title": "Responses to depression and their effects on the duration of depressive episodes",
+      "journal": "J Abnorm Psychol",
+      "licence": "abstract only, facts only"
+    },
+    {
+      "source_id": "nolenhoeksema2008",
+      "pmid": "26158958",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=26158958&retmode=text&rettype=abstract",
+      "published": "2008-09-01",
+      "doi": "10.1111/j.1745-6924.2008.00088.x",
+      "title": "Rethinking Rumination",
+      "journal": "Perspect Psychol Sci",
+      "licence": "abstract only, facts only"
+    }
+  ],
+  "note": "every claim excerpt and study-card quote matched the abstract fetched on this run"
+}
