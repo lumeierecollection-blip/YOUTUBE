@@ -1,0 +1,107 @@
+{
+  "rule": "every claim found in its page, and in at least one non-Wikipedia source",
+  "wiki_only_claims": [],
+  "pages": {
+    "bt": {
+      "url": "https://www.brusselstimes.com/art-culture/1987760/hidden-belgium-the-house-with-a-border-running-through-the-front-door/",
+      "chars": 1659,
+      "wikipedia": false
+    },
+    "vb": {
+      "url": "https://www.visitbaarle.com/informatie/geschiedenis",
+      "chars": 5721,
+      "wikipedia": false
+    },
+    "wi": {
+      "url": "https://en.wikipedia.org/wiki/Baarle-Hertog",
+      "chars": 5092,
+      "wikipedia": true
+    }
+  },
+  "checked": [
+    {
+      "claim_id": "A1",
+      "page": "https://www.brusselstimes.com/art-culture/1987760/hidden-belgium-the-house-with-a-border-running-through-the-front-door/",
+      "text": "22 tiny Belgian enclaves are located within the Netherlands",
+      "found": true,
+      "context": "er, so you know where you stand. It's one of the odd situations in the double town of Baarle-Hertog/Baarle-Nassau where 22 tiny Belgian enclaves are located within the Netherlands, along with seven Dutch enclaves sitting inside the Belgian enclaves. The result is a baffling place with two town hall"
+    },
+    {
+      "claim_id": "A1",
+      "page": "https://en.wikipedia.org/wiki/Baarle-Hertog",
+      "text": "there are 22 Belgian exclaves fully within the Netherlands",
+      "found": true,
+      "context": "d within mainland Belgium on the contiguous Dutch-Belgian border (north of the town of Merksplas). In addition to this, there are 22 Belgian exclaves fully within the Netherlands. There are also seven Dutch enclaves within the Belgian exclaves (i.e., counter-exclaves) that are part of the territor"
+    },
+    {
+      "claim_id": "A2",
+      "page": "https://www.brusselstimes.com/art-culture/1987760/hidden-belgium-the-house-with-a-border-running-through-the-front-door/",
+      "text": "seven Dutch enclaves sitting inside the Belgian enclaves",
+      "found": true,
+      "context": "ouble town of Baarle-Hertog/Baarle-Nassau where 22 tiny Belgian enclaves are located within the Netherlands, along with seven Dutch enclaves sitting inside the Belgian enclaves. The result is a baffling place with two town halls, two post offices, two fire stations and two legal systems. The rea"
+    },
+    {
+      "claim_id": "A2",
+      "page": "https://en.wikipedia.org/wiki/Baarle-Hertog",
+      "text": "There are also seven Dutch enclaves within the Belgian exclaves",
+      "found": true,
+      "context": "rder (north of the town of Merksplas). In addition to this, there are 22 Belgian exclaves fully within the Netherlands. There are also seven Dutch enclaves within the Belgian exclaves (i.e., counter-exclaves) that are part of the territory of the Netherlands. Six of these Dutch enclaves are located wit"
+    },
+    {
+      "claim_id": "A3",
+      "page": "https://www.visitbaarle.com/informatie/geschiedenis",
+      "text": "kiest in 1198 de zijde van de hertog van Brabant",
+      "found": true,
+      "context": "a. Beiden doen actief aan gebiedsuitbreiding en maken aanspraak op dat domein. Godfried II van Schoten, heer van Breda, kiest in 1198 de zijde van de hertog van Brabant, een ver familielid van hem. Hij schenkt Breda in volle eigendom aan Hendrik en krijgt zijn donatie als een leen terug."
+    },
+    {
+      "claim_id": "A3",
+      "page": "https://www.visitbaarle.com/informatie/geschiedenis",
+      "text": "kiem van de enclavesituatie",
+      "found": true,
+      "context": " bebouwde gronden houdt hij in eigen beheer. Hierdoor ontstaat de latere bestuurlijke scheiding op gemeentelijk niveau, kiem van de enclavesituatie. Voortaan is er sprake van Baarle-onder-Breda en Baarle-onder-den-Hertog. Graafschap Holland Hoewel de transactie tusse"
+    },
+    {
+      "claim_id": "A3",
+      "page": "https://en.wikipedia.org/wiki/Baarle-Hertog",
+      "text": "between the Lords of Breda and the Dukes of Brabant",
+      "found": true,
+      "context": "ssau, Netherlands. The border's complexity results from a number of medieval treaties, agreements, land-swaps and sales between the Lords of Breda and the Dukes of Brabant. Generally speaking, predominantly agricultural or built environments became constituents of Brabant and other parts de"
+    },
+    {
+      "claim_id": "A4",
+      "page": "https://www.visitbaarle.com/informatie/geschiedenis",
+      "text": "in 1843 de grens tussen Nederland en Belgi",
+      "found": true,
+      "context": "Republiek der Zeven Verenigde Provinci&euml;n. Na de onafhankelijkheidsstrijd van Belgi&euml; in 1830 werd uiteindelijk in 1843 de grens tussen Nederland en Belgi&euml; vastgesteld. In onze regio bleven de grenzen gelijk aan die van voor de Franse tijd. Nu wilde men echter gemarkee"
+    },
+    {
+      "claim_id": "A4",
+      "page": "https://www.visitbaarle.com/informatie/geschiedenis",
+      "text": "Daar bevond zich immers een cluster van enclaves",
+      "found": true,
+      "context": "telde dat het ter hoogte van de gemeente Baarle-Nassau onmogelijk was de grens in een doorlopende lijn vast te stellen. Daar bevond zich immers een cluster van enclaves. Een gat in de grens Grenspaal 214 werd geplaatst op het punt waar de gemeente Alphen stopte. De volgende grenspaal, nr"
+    },
+    {
+      "claim_id": "A4",
+      "page": "https://en.wikipedia.org/wiki/Baarle-Hertog",
+      "text": "the Treaty of Maastricht in 1843",
+      "found": true,
+      "context": "rts devolved to Breda. These distributions were ratified and clarified as a part of the border settlements agreed under the Treaty of Maastricht in 1843. The tight integration of the European Union and in particular the Schengen Agreement have made many of the practicalit"
+    },
+    {
+      "claim_id": "A5",
+      "page": "https://www.brusselstimes.com/art-culture/1987760/hidden-belgium-the-house-with-a-border-running-through-the-front-door/",
+      "text": "runs straight through the front door",
+      "found": true,
+      "context": "uses in Belgium is located at Loveren 2 in the village of Baarle-Hertog. The border between Belgium and the Netherlands runs straight through the front door, so one half of the house lies in the Netherlands, at Loveren 19, while the other half sits on Belgian territory. There"
+    },
+    {
+      "claim_id": "A6",
+      "page": "https://www.brusselstimes.com/art-culture/1987760/hidden-belgium-the-house-with-a-border-running-through-the-front-door/",
+      "text": "a Belgian flag on one side of the door and a Dutch flag on the other",
+      "found": true,
+      "context": "o one half of the house lies in the Netherlands, at Loveren 19, while the other half sits on Belgian territory. There's a Belgian flag on one side of the door and a Dutch flag on the other, so you know where you stand. It's one of the odd situations in the double town of Baarle-Hertog/Baarle-Nassau where 22"
+    }
+  ]
+}
