@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-23T11:35:56.397Z",
+  "rebuilt_at": "2026-12-23T11:36:13.388Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -137,21 +137,21 @@
     {
       "key": "red-space-facts",
       "agent": "agent-red-space-facts",
-      "stage": "failed",
-      "status": "failed",
-      "at": "2026-12-23T11:29:40.807Z",
+      "stage": "started",
+      "status": "running",
+      "at": "2026-12-23T11:35:45.927Z",
       "branch": "claude/preview-red-space-facts-batch2",
-      "commit": "6a2c0d42",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51318269639#artifacts)",
+      "commit": "c18e39c5",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51322094481#artifacts)",
       "sheet": "",
       "scenes": "",
       "voice": "",
       "script": "",
       "plan": "",
       "qa": "",
-      "blocker": "QA failed: jupiter-fall: s3: looks static (mean abs diff 0.02 over 0.4 s)",
+      "blocker": "",
       "lastOk": "2026-12-19T11:52:38.682Z",
-      "run": "run-51318269639-1"
+      "run": "run-51322094481-1"
     },
     {
       "key": "rival-lines",
