@@ -1,0 +1,74 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-51293625756-1",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "This was Poland before World War Two, and this is Poland after it. The whole country moved west.",
+      "main_point": "Poland in 1938 fills ochre, then Poland of 1945 is laid over it, further west",
+      "visual_objective": "Poland in 1938 fills ochre, then Poland of 1945 is laid over it, further west",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "P2"
+      ],
+      "start_s": 0,
+      "end_s": 7.466666666666667
+    },
+    {
+      "scene_id": "s2",
+      "narration": "At Yalta, the Allies moved its eastern border to the Curzon Line.",
+      "main_point": "Move east to the new eastern border",
+      "visual_objective": "Move east to the new eastern border",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "P1"
+      ],
+      "start_s": 7.466666666666667,
+      "end_s": 11.166666666666666
+    },
+    {
+      "scene_id": "s3",
+      "narration": "The orange part went to the Soviet Union, Lwów included.",
+      "main_point": "Over the ochre strip in the east, down to Lwów",
+      "visual_objective": "Over the ochre strip in the east, down to Lwów",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "P1",
+        "P3"
+      ],
+      "start_s": 11.166666666666666,
+      "end_s": 14.833333333333334
+    },
+    {
+      "scene_id": "s4",
+      "narration": "In return, Poland was promised land in the north and west. At Potsdam, that became German land east of the Oder and Neisse rivers.",
+      "main_point": "One long move west to the Oder and Neisse border",
+      "visual_objective": "One long move west to the Oder and Neisse border",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "P2",
+        "P4"
+      ],
+      "start_s": 14.833333333333334,
+      "end_s": 22.933333333333334
+    },
+    {
+      "scene_id": "s5",
+      "narration": "On paper, that western border was only temporary.",
+      "main_point": "Pull back to both countries; the western border marked temporary",
+      "visual_objective": "Pull back to both countries; the western border marked temporary",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "P6"
+      ],
+      "start_s": 22.933333333333334,
+      "end_s": 26.633333333333333
+    }
+  ]
+}

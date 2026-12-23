@@ -1,0 +1,707 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "objective": "Poland in 1938 fills ochre, then Poland of 1945 is laid over it, further west",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          19.4,
+          52
+        ],
+        "z": 5.45
+      },
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "poland1938",
+          "color": "#C98A3A",
+          "outline": "#FFFFFF",
+          "opacity": 0.8,
+          "keep": true,
+          "t": 0.05
+        },
+        {
+          "k": "fill",
+          "geo": "poland1945",
+          "color": "#3F8F86",
+          "outline": "#FFFFFF",
+          "opacity": 0.88,
+          "keep": true,
+          "t": 2
+        },
+        {
+          "k": "label",
+          "at": [
+            24.6,
+            51.2
+          ],
+          "text": "Poland 1938",
+          "kind": "place",
+          "t": 0.4,
+          "dy": -60,
+          "dx": 0,
+          "keep": false
+        },
+        {
+          "k": "label",
+          "at": [
+            18.6,
+            52.2
+          ],
+          "text": "Poland 1945",
+          "kind": "place",
+          "t": 2.3,
+          "dy": 0,
+          "dx": 0,
+          "keep": false
+        }
+      ],
+      "from": 0,
+      "to": 224,
+      "start_s": 0,
+      "end_s": 7.466666666666667
+    },
+    {
+      "id": "s2",
+      "kind": "yalta",
+      "objective": "Move east to the new eastern border",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          23.4,
+          52
+        ],
+        "z": 6.2
+      },
+      "overlays": [
+        {
+          "k": "point",
+          "at": [
+            23.6886,
+            51.9919
+          ],
+          "color": "#FFD23F",
+          "r": 12,
+          "pulse": true,
+          "t": 0.5
+        },
+        {
+          "k": "label",
+          "at": [
+            23.6886,
+            51.9919
+          ],
+          "text": "Curzon Line border",
+          "kind": "place",
+          "t": 0.8,
+          "dy": -50,
+          "dx": 0,
+          "keep": false
+        }
+      ],
+      "from": 224,
+      "to": 335,
+      "start_s": 7.466666666666667,
+      "end_s": 11.166666666666666
+    },
+    {
+      "id": "s3",
+      "kind": "lost",
+      "objective": "Over the ochre strip in the east, down to Lwów",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          24.4,
+          50.9
+        ],
+        "z": 6
+      },
+      "overlays": [
+        {
+          "k": "label",
+          "at": [
+            26,
+            52.6
+          ],
+          "text": "To the Soviet Union",
+          "kind": "place",
+          "t": 0.3,
+          "dy": 0,
+          "dx": 0,
+          "keep": false
+        },
+        {
+          "k": "point",
+          "at": [
+            24.03222222,
+            49.8425
+          ],
+          "color": "#FFD23F",
+          "r": 13,
+          "pulse": true,
+          "t": 1.2
+        },
+        {
+          "k": "label",
+          "at": [
+            24.03222222,
+            49.8425
+          ],
+          "text": "Lwów",
+          "kind": "country",
+          "t": 1.4,
+          "dy": -60,
+          "dx": 0,
+          "keep": false
+        }
+      ],
+      "from": 335,
+      "to": 445,
+      "start_s": 11.166666666666666,
+      "end_s": 14.833333333333334
+    },
+    {
+      "id": "s4",
+      "kind": "west",
+      "objective": "One long move west to the Oder and Neisse border",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          16,
+          52.2
+        ],
+        "z": 5.9
+      },
+      "overlays": [
+        {
+          "k": "point",
+          "at": [
+            14.5344,
+            52.3954
+          ],
+          "color": "#FFD23F",
+          "r": 10,
+          "t": 1
+        },
+        {
+          "k": "label",
+          "at": [
+            14.5344,
+            52.3954
+          ],
+          "text": "Oder",
+          "kind": "water",
+          "t": 1.2,
+          "dy": -40,
+          "dx": -40,
+          "keep": false
+        },
+        {
+          "k": "point",
+          "at": [
+            14.8196,
+            50.8738
+          ],
+          "color": "#FFD23F",
+          "r": 10,
+          "t": 1.8
+        },
+        {
+          "k": "label",
+          "at": [
+            14.8196,
+            50.8738
+          ],
+          "text": "Neisse",
+          "kind": "water",
+          "t": 2,
+          "dy": 40,
+          "dx": -40,
+          "keep": false
+        },
+        {
+          "k": "label",
+          "at": [
+            13,
+            52.4
+          ],
+          "text": "Germany",
+          "kind": "country",
+          "t": 1.4,
+          "dy": 0,
+          "dx": 0,
+          "keep": false
+        }
+      ],
+      "from": 445,
+      "to": 688,
+      "start_s": 14.833333333333334,
+      "end_s": 22.933333333333334
+    },
+    {
+      "id": "s5",
+      "kind": "end",
+      "objective": "Pull back to both countries; the western border marked temporary",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          19.4,
+          52
+        ],
+        "z": 5.45
+      },
+      "overlays": [
+        {
+          "k": "label",
+          "at": [
+            18.6,
+            52.2
+          ],
+          "text": "Poland 1945",
+          "kind": "place",
+          "t": 0.2,
+          "dy": 0,
+          "dx": 0,
+          "keep": false
+        },
+        {
+          "k": "label",
+          "at": [
+            14.5344,
+            52.3954
+          ],
+          "text": "\"Await the peace settlement\"",
+          "kind": "place",
+          "t": 1,
+          "dy": -50,
+          "dx": 60,
+          "keep": false
+        }
+      ],
+      "from": 688,
+      "to": 799,
+      "start_s": 22.933333333333334,
+      "end_s": 26.633333333333333
+    }
+  ],
+  "captions": [
+    {
+      "text": "This was Poland before World",
+      "from": 0,
+      "to": 68,
+      "words": [
+        {
+          "text": "This",
+          "from": 0
+        },
+        {
+          "text": "was",
+          "from": 16
+        },
+        {
+          "text": "Poland",
+          "from": 25
+        },
+        {
+          "text": "before",
+          "from": 37
+        },
+        {
+          "text": "World",
+          "from": 54
+        }
+      ]
+    },
+    {
+      "text": "War Two and this is",
+      "from": 68,
+      "to": 116,
+      "words": [
+        {
+          "text": "War",
+          "from": 68
+        },
+        {
+          "text": "Two",
+          "from": 74
+        },
+        {
+          "text": "and",
+          "from": 93
+        },
+        {
+          "text": "this",
+          "from": 95
+        },
+        {
+          "text": "is",
+          "from": 107
+        }
+      ]
+    },
+    {
+      "text": "Poland after it",
+      "from": 116,
+      "to": 153,
+      "words": [
+        {
+          "text": "Poland",
+          "from": 116
+        },
+        {
+          "text": "after",
+          "from": 128
+        },
+        {
+          "text": "it",
+          "from": 142
+        }
+      ]
+    },
+    {
+      "text": "The whole country moved west",
+      "from": 162,
+      "to": 207,
+      "words": [
+        {
+          "text": "The",
+          "from": 162
+        },
+        {
+          "text": "whole",
+          "from": 163
+        },
+        {
+          "text": "country",
+          "from": 169
+        },
+        {
+          "text": "moved",
+          "from": 184
+        },
+        {
+          "text": "west",
+          "from": 193
+        }
+      ]
+    },
+    {
+      "text": "At Yalta the Allies moved",
+      "from": 224,
+      "to": 265,
+      "words": [
+        {
+          "text": "At",
+          "from": 224
+        },
+        {
+          "text": "Yalta",
+          "from": 227
+        },
+        {
+          "text": "the",
+          "from": 245
+        },
+        {
+          "text": "Allies",
+          "from": 247
+        },
+        {
+          "text": "moved",
+          "from": 255
+        }
+      ]
+    },
+    {
+      "text": "its eastern border to the",
+      "from": 265,
+      "to": 301,
+      "words": [
+        {
+          "text": "its",
+          "from": 265
+        },
+        {
+          "text": "eastern",
+          "from": 271
+        },
+        {
+          "text": "border",
+          "from": 279
+        },
+        {
+          "text": "to",
+          "from": 290
+        },
+        {
+          "text": "the",
+          "from": 298
+        }
+      ]
+    },
+    {
+      "text": "Curzon Line",
+      "from": 301,
+      "to": 325,
+      "words": [
+        {
+          "text": "Curzon",
+          "from": 301
+        },
+        {
+          "text": "Line",
+          "from": 315
+        }
+      ]
+    },
+    {
+      "text": "The orange part went to",
+      "from": 335,
+      "to": 364,
+      "words": [
+        {
+          "text": "The",
+          "from": 335
+        },
+        {
+          "text": "orange",
+          "from": 337
+        },
+        {
+          "text": "part",
+          "from": 344
+        },
+        {
+          "text": "went",
+          "from": 354
+        },
+        {
+          "text": "to",
+          "from": 360
+        }
+      ]
+    },
+    {
+      "text": "the Soviet Union Lwów included",
+      "from": 364,
+      "to": 424,
+      "words": [
+        {
+          "text": "the",
+          "from": 364
+        },
+        {
+          "text": "Soviet",
+          "from": 366
+        },
+        {
+          "text": "Union",
+          "from": 373
+        },
+        {
+          "text": "Lwów",
+          "from": 389
+        },
+        {
+          "text": "included",
+          "from": 409
+        }
+      ]
+    },
+    {
+      "text": "In return Poland was promised",
+      "from": 445,
+      "to": 489,
+      "words": [
+        {
+          "text": "In",
+          "from": 445
+        },
+        {
+          "text": "return",
+          "from": 447
+        },
+        {
+          "text": "Poland",
+          "from": 465
+        },
+        {
+          "text": "was",
+          "from": 476
+        },
+        {
+          "text": "promised",
+          "from": 481
+        }
+      ]
+    },
+    {
+      "text": "land in the north and",
+      "from": 489,
+      "to": 524,
+      "words": [
+        {
+          "text": "land",
+          "from": 489
+        },
+        {
+          "text": "in",
+          "from": 499
+        },
+        {
+          "text": "the",
+          "from": 507
+        },
+        {
+          "text": "north",
+          "from": 509
+        },
+        {
+          "text": "and",
+          "from": 518
+        }
+      ]
+    },
+    {
+      "text": "west",
+      "from": 524,
+      "to": 536,
+      "words": [
+        {
+          "text": "west",
+          "from": 524
+        }
+      ]
+    },
+    {
+      "text": "At Potsdam that became German",
+      "from": 551,
+      "to": 604,
+      "words": [
+        {
+          "text": "At",
+          "from": 551
+        },
+        {
+          "text": "Potsdam",
+          "from": 556
+        },
+        {
+          "text": "that",
+          "from": 578
+        },
+        {
+          "text": "became",
+          "from": 586
+        },
+        {
+          "text": "German",
+          "from": 593
+        }
+      ]
+    },
+    {
+      "text": "land east of the Oder",
+      "from": 604,
+      "to": 643,
+      "words": [
+        {
+          "text": "land",
+          "from": 604
+        },
+        {
+          "text": "east",
+          "from": 615
+        },
+        {
+          "text": "of",
+          "from": 625
+        },
+        {
+          "text": "the",
+          "from": 632
+        },
+        {
+          "text": "Oder",
+          "from": 635
+        }
+      ]
+    },
+    {
+      "text": "and Neisse rivers",
+      "from": 644,
+      "to": 672,
+      "words": [
+        {
+          "text": "and",
+          "from": 644
+        },
+        {
+          "text": "Neisse",
+          "from": 650
+        },
+        {
+          "text": "rivers",
+          "from": 658
+        }
+      ]
+    },
+    {
+      "text": "On paper",
+      "from": 688,
+      "to": 701,
+      "words": [
+        {
+          "text": "On",
+          "from": 688
+        },
+        {
+          "text": "paper",
+          "from": 691
+        }
+      ]
+    },
+    {
+      "text": "that western border was only",
+      "from": 710,
+      "to": 751,
+      "words": [
+        {
+          "text": "that",
+          "from": 710
+        },
+        {
+          "text": "western",
+          "from": 714
+        },
+        {
+          "text": "border",
+          "from": 721
+        },
+        {
+          "text": "was",
+          "from": 732
+        },
+        {
+          "text": "only",
+          "from": 739
+        }
+      ]
+    },
+    {
+      "text": "temporary",
+      "from": 751,
+      "to": 767,
+      "words": [
+        {
+          "text": "temporary",
+          "from": 751
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 799,
+  "duration_s": 26.633333333333333
+}
