@@ -230,14 +230,19 @@ with sync_playwright() as p:
             if (['fixed', 'sticky'].includes(getComputedStyle(e).position)) e.style.setProperty('visibility', 'hidden', 'important'); }""")
         # the margin must cover the zoom in film.js, or the ends of the lines leave the frame
         pad = max(40, 0.09 * r["width"])
-        x = max(0, r["left"] - pad)
-        width = min(1200 - x, r["width"] + 2 * pad)
+        x, width = r["left"] - pad, r["width"] + 2 * pad  # the whole crop, even where it runs off the page
         height = width * 0.56
         y = max(0, min((r["y0"] + r["y1"]) / 2 - height / 2, r["pageHeight"] - height))
-        page.screenshot(path=f"{OUT}/docs/{n}.png", full_page=True, clip={"x": x, "y": y, "width": width, "height": height})
+        left, right = max(0, x), min(1200, x + width)
+        page.screenshot(path=f"{OUT}/docs/{n}.png", full_page=True, clip={"x": left, "y": y, "width": right - left, "height": height})
+        shot = Image.open(f"{OUT}/docs/{n}.png").convert("RGB")
+        k = shot.width / (right - left)
+        im = Image.new("RGB", (round(width * k), shot.height), shot.getpixel((0, 0)))  # missing margin in the page colour
+        im.paste(shot, (round((left - x) * k), 0))
+        im.save(f"{OUT}/docs/{n}.png")
         docs[f"{asset}|{phrase}"] = {"src": f"docs/{n}.png", "url": url, "what": assets[asset].get("what", ""),
                                     "credit": assets[asset].get("credit", ""),
-                                    "cx": (r["left"] + r["width"] / 2 - x) / width,
+                                    "cx": 0.5,
                                     "mark": [(r["x0"] - x) / width, (r["y0"] - y) / height, (r["x1"] - x) / width, (r["y1"] - y) / height]}
         if asset == "tehran-political":
             missing = [s for s in ("President", "Bohlen", "Prime Minister", "Eden", "Stalin", "Molotov")

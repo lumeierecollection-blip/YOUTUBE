@@ -74,9 +74,10 @@ MEASURE = """() => {
     if (!e || marks[0].contains(e) || e.contains(marks[0])) break;
     e.style.setProperty('visibility', 'hidden', 'important');
   }
-  const boxes = marks.map(m => m.getBoundingClientRect());
+  const boxes = marks.flatMap(m => [...m.getClientRects()]);  // one per line, so a wrapped phrase is measured right
   const block = marks[0].closest('h1, h2, p, li, td, blockquote, div').getBoundingClientRect();
   return {
+    rects: boxes.map(b => [b.left, b.top, b.right, b.bottom]),
     x0: Math.min(...boxes.map(b => b.left)), y0: Math.min(...boxes.map(b => b.top)),
     x1: Math.max(...boxes.map(b => b.right)), y1: Math.max(...boxes.map(b => b.bottom)),
     left: block.left, width: block.width, viewHeight: innerHeight,
@@ -94,8 +95,10 @@ def capture(page, url, phrase, mark, path, attempt):
         except Exception:
             pass
         if not page.evaluate(mark, phrase):
+            print("phrase not found", url, phrase, "| page title:", page.title())
+            page.screenshot(path=f"{path}.{attempt}.rejected.png")  # kept in the run's files, to see what was served
             return None
-        page.add_style_tag(content="header, nav, .navbar, [class*=cookie], [id*=cookie] { visibility: hidden !important; }")
+        page.add_style_tag(content="header, nav, aside, .navbar,[class*=cookie], [id*=cookie] { visibility: hidden !important; }")
         page.evaluate("""() => { for (const e of document.querySelectorAll('body *'))
             if (['fixed', 'sticky'].includes(getComputedStyle(e).position)) e.style.setProperty('visibility', 'hidden', 'important'); }""")
         page.evaluate(MEASURE)
@@ -105,23 +108,29 @@ def capture(page, url, phrase, mark, path, attempt):
             return None
         # the margin must cover the zoom in film.js, or the ends of the lines leave the frame
         pad = max(40, 0.09 * r["width"])
-        x = max(0, r["left"] - pad)
-        width = min(1200 - x, r["width"] + 2 * pad)
+        x, width = r["left"] - pad, r["width"] + 2 * pad  # the whole crop, even where it runs off the page
         height = width * 0.56
         y = max(0, min((r["y0"] + r["y1"]) / 2 - height / 2, r["viewHeight"] - height))
-        page.screenshot(path=path, clip={"x": x, "y": y, "width": width, "height": height})
+        left, right = max(0, x), min(1200, x + width)
+        page.screenshot(path=path, clip={"x": left, "y": y, "width": right - left, "height": height})
     except Exception as e:
         print("page error", url, str(e).splitlines()[0])
         return None
-    box = [(r["x0"] - x) / width, (r["y0"] - y) / height, (r["x1"] - x) / width, (r["y1"] - y) / height]
-    im = Image.open(path).convert("RGB")
-    crop = im.crop(tuple(int(v * (im.width if i % 2 == 0 else im.height)) for i, v in enumerate(box)))
-    px = list(crop.getdata())
+    shot = Image.open(path).convert("RGB")
+    k = shot.width / (right - left)
+    im = Image.new("RGB", (round(width * k), shot.height), shot.getpixel((0, 0)))  # missing margin in the page colour
+    im.paste(shot, (round((left - x) * k), 0))
+    im.save(path)
+    px = []
+    for x0, y0, x1, y1 in r["rects"]:
+        px += list(im.crop((int((x0 - x) * k), int((y0 - y) * k), int((x1 - x) * k), int((y1 - y) * k))).getdata())
     yellow = sum(abs(p[0] - 246) < 24 and abs(p[1] - 214) < 24 and abs(p[2] - 90) < 40 for p in px)
     if not px or yellow / len(px) < 0.25:
-        print("highlight not visible", url, phrase)
+        print("highlight not visible", url, phrase, f"(yellow {yellow / max(1, len(px)):.2f})")
+        os.replace(path, f"{path}.{attempt}.rejected.png")
         return None
-    return {"mark": box, "cx": (r["left"] + r["width"] / 2 - x) / width}
+    box = [(r["x0"] - x) / width, (r["y0"] - y) / height, (r["x1"] - x) / width, (r["y1"] - y) / height]
+    return {"mark": box, "cx": 0.5}
 
 
 index, docs = {}, {}
