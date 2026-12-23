@@ -1,0 +1,170 @@
+name: ch49-art-motion
+# Channel 49 (Picture House) art-motion production test, owner request of 23 Dec 2026.
+# MODE file in platform/nrp/channels/ch49-marvel picks the job:
+#   scout  - read-only: saves official pages, stills and Disney/Marvel videos with contact sheets (scout.py)
+#   render - renders the Shorts listed in SHORTS (voice, art-motion canvas layers in Remotion, finish, frame sheets, QA)
+# Results are committed to the branch claude/ch49-art-motion-renders under ch49/<mode>/. Nothing is uploaded or published.
+on:
+  push:
+    branches: ["claude/ch49-art-motion"]
+    paths:
+      - "platform/nrp/channels/ch49-marvel/**"
+      - "platform/nrp/channels/ch49-*/**"
+      - ".github/workflows/ch49-art-motion.yml"
+  workflow_dispatch:
+concurrency:
+  group: ch49-art-motion
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.m.outputs.mode }}
+      shorts: ${{ steps.m.outputs.shorts }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            platform/nrp/channels/ch49-marvel
+          sparse-checkout-cone-mode: false
+      - name: Mode
+        id: m
+        run: |
+          D=platform/nrp/channels/ch49-marvel
+          echo "mode=$(tr -d '[:space:]' < $D/MODE)" >> "$GITHUB_OUTPUT"
+          L=$(grep -v '^ *$' $D/SHORTS)
+          echo "shorts=$(echo "$L" | jq -R . | jq -cs .)" >> "$GITHUB_OUTPUT"
+  scout:
+    needs: plan
+    if: needs.plan.outputs.mode == 'scout'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            platform/nrp/channels/ch49-marvel
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Scout official pages, stills and videos (read-only)
+        run: |
+          set -o pipefail
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip3 install --quiet pillow
+          mkdir -p "$RUNNER_TEMP/out"
+          python3 platform/nrp/channels/ch49-marvel/scout.py "$RUNNER_TEMP/out" 2>&1 | tee "$RUNNER_TEMP/out/run.log"
+      - name: Commit the result
+        if: always()
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          [ -d "$RUNNER_TEMP/out" ] || { echo "no output"; exit 0; }
+          OUTB=claude/ch49-art-motion-renders
+          DEST="ch49/scout/${GITHUB_RUN_ID}-${GITHUB_SHA::7}"
+          P=$RUNNER_TEMP/pub; mkdir -p "$P"; cd "$P"
+          git init -q; git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git fetch -q --depth 1 origin "$OUTB"; then git checkout -q -b "$OUTB" FETCH_HEAD; else git checkout -q --orphan "$OUTB"; git rm -rq --cached . 2>/dev/null || true; fi
+          mkdir -p "$DEST"; cp -r "$RUNNER_TEMP/out/." "$DEST/"
+          find "$DEST" -type f -size +90M -print -delete
+          echo "run ${GITHUB_RUN_ID}, source ${GITHUB_SHA}, mode scout, status ${{ job.status }}" > "$DEST/RUN.txt"
+          git add "$DEST"; git commit -q -m "ch49 scout output, run ${GITHUB_RUN_ID}"
+          for i in 1 2 3 4; do git push -q origin "HEAD:$OUTB" && break; git fetch -q --depth 1 origin "$OUTB" && git rebase -q FETCH_HEAD || true; sleep 5; done
+  shorts:
+    needs: plan
+    if: needs.plan.outputs.mode == 'render'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        short: ${{ fromJSON(needs.plan.outputs.shorts) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            platform/nrp
+            platform/production
+            config/map-palette.json
+            config/nrp-palettes.json
+            config/longform-audio-library.json
+            src/utils/tts_words.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg bc jq fonts-dejavu-core rsync imagemagick
+          pip3 install --quiet faster-whisper "av==15.1.0" kokoro-onnx soundfile numpy scipy pillow praat-parselmouth
+          mkdir -p /tmp/kk; B=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          curl -fsSL -o /tmp/kk/kokoro-v1.0.onnx $B/kokoro-v1.0.onnx
+          curl -fsSL -o /tmp/kk/voices-v1.0.bin $B/voices-v1.0.bin
+      - uses: browser-actions/setup-chrome@v1
+        id: chrome
+        with:
+          chrome-version: stable
+      - name: Scout copies (official pages, stills, videos)
+        run: |
+          S=$(tr -d '[:space:]' < platform/nrp/channels/ch49-marvel/SCOUT)
+          git fetch -q --depth 1 origin claude/ch49-art-motion-renders
+          mkdir -p /tmp/scout
+          git archive FETCH_HEAD "ch49/scout/$S/images" "ch49/scout/$S/video" | tar -x -C /tmp/scout --strip-components=3
+          ls -la /tmp/scout /tmp/scout/video | head -60
+      - name: Render
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+          KOKORO_MODEL: /tmp/kk/kokoro-v1.0.onnx
+          KOKORO_VOICES: /tmp/kk/voices-v1.0.bin
+          TTS_PROVIDER: kokoro
+          KOKORO_VOICE: am_fenrir
+          NRP_NO_COMMONS: ""
+          NRP_SCOUT_DIR: /tmp/scout
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/out/render"
+          node platform/nrp/run-channel.mjs ${{ matrix.short }} --out "$RUNNER_TEMP/out/render" 2>&1 | tee "$RUNNER_TEMP/out/render/run.log"
+      - name: Audio checks (other voices, speech in the SFX stem, music stem silent)
+        run: python3 platform/nrp/channels/${{ matrix.short }}/speechcheck.py "$RUNNER_TEMP/out/render" 2>&1 | tee -a "$RUNNER_TEMP/out/render/run.log"; exit ${PIPESTATUS[0]}
+      - name: Finish (CC BY music bed, audio check, thumbnail); the picture is copied unchanged
+        run: |
+          set -o pipefail
+          R="$RUNNER_TEMP/out/render"; F="$RUNNER_TEMP/out/finish"; mkdir -p "$F"
+          python3 platform/nrp/channels/betrayed-marvel/finish.py "$R" "$F" 2>&1 | tee "$F/run.log"
+          sha256sum "$F/episode.mp4" | tee "$F/episode.sha256"
+          rm -f "$F/music-src.mp3" "$F/music-bed.wav"
+      - name: Frame sheets, loudness and frame QA
+        run: |
+          F="$RUNNER_TEMP/out/finish"; mkdir -p "$F/sheets" "$F/qa"
+          ffmpeg -v error -y -i "$F/episode.mp4" -vf "select='not(mod(n,6))',scale=270:-2,tile=6x5:padding=4" -fps_mode vfr -q:v 4 "$F/sheets/sheet-%02d.jpg"
+          ffmpeg -v error -y -i "$F/episode.mp4" -vf "fps=1,scale=360:-2,tile=6x6:padding=6" -frames:v 1 "$F/contact-sheet.jpg"
+          ffmpeg -hide_banner -nostats -i "$F/episode.mp4" -af ebur128=peak=true -f null - 2> "$F/qa/ebur128.txt" || true
+          tail -14 "$F/qa/ebur128.txt"
+          ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,r_frame_rate,sample_rate,channels -of json "$F/episode.mp4" > "$F/qa/probe.json"; cat "$F/qa/probe.json"
+      - name: Commit the result
+        if: always()
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          [ -d "$RUNNER_TEMP/out" ] || { echo "no output"; exit 0; }
+          OUTB=claude/ch49-art-motion-renders
+          DEST="ch49/render/${{ matrix.short }}/${GITHUB_RUN_ID}-${GITHUB_SHA::7}"
+          P=$RUNNER_TEMP/pub; mkdir -p "$P"; cd "$P"
+          git init -q; git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$OUTB"; git checkout -q -b "$OUTB" FETCH_HEAD
+          mkdir -p "$DEST"
+          rsync -a --exclude 'audio/variant-*' --exclude 'reports/hyperframes-project' --exclude '*.wav' --exclude 'frames' "$RUNNER_TEMP/out/" "$DEST/"
+          find "$DEST" -type f -size +90M -print -delete
+          echo "run ${GITHUB_RUN_ID}, source ${GITHUB_SHA}, short ${{ matrix.short }}, status ${{ job.status }}" > "$DEST/RUN.txt"
+          git add "$DEST"; git commit -q -m "ch49 render of ${{ matrix.short }}, run ${GITHUB_RUN_ID}"
+          for i in 1 2 3 4 5 6; do git push -q origin "HEAD:$OUTB" && break; git fetch -q --depth 1 origin "$OUTB" && git rebase -q FETCH_HEAD || true; sleep $((RANDOM % 10 + 5)); done
