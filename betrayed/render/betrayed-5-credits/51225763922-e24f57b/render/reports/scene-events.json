@@ -1,0 +1,50 @@
+[
+  {
+    "kind": "snap",
+    "t": 3.58,
+    "label": "playhead to the first song",
+    "visual": "the first disc spins up",
+    "why": "tied to the visual event named",
+    "level": 0.35
+  },
+  {
+    "kind": "snap",
+    "t": 5.92,
+    "label": "playhead to the second song",
+    "visual": "the second disc slides in",
+    "why": "tied to the visual event named",
+    "level": 0.35
+  },
+  {
+    "kind": "ink",
+    "t": 10.72,
+    "label": "the link draws",
+    "visual": "a line draws from the disc to Doom",
+    "why": "tied to the visual event named",
+    "dur": 0.6
+  },
+  {
+    "kind": "paper",
+    "t": 13.56,
+    "label": "mid-credits",
+    "visual": "Stewart and the salute",
+    "why": "tied to the visual event named",
+    "level": 0.3
+  },
+  {
+    "kind": "snap",
+    "t": 18.56,
+    "label": "post-credits",
+    "visual": "the scene in type",
+    "why": "tied to the visual event named",
+    "level": 0.35
+  },
+  {
+    "kind": "lowhit",
+    "t": 23.93,
+    "label": "Battleworld",
+    "visual": "Doom's still with Den of Geek's reading",
+    "why": "tied to the visual event named",
+    "level": 0.4
+  }
+]
