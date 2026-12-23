@@ -1,6 +1,6 @@
 {
   "channel": "dopamine-loop",
-  "production_run": "hooks-replay-sadness-51321472260",
+  "production_run": "hooks-replay-sadness-51324535677",
   "format": "short",
   "scenes": [
     {
@@ -15,7 +15,7 @@
         "N1"
       ],
       "start_s": 0,
-      "end_s": 5.4
+      "end_s": 5.533333333333333
     },
     {
       "scene_id": "s2",
@@ -28,8 +28,8 @@
       "claim_ids": [
         "N2"
       ],
-      "start_s": 5.4,
-      "end_s": 12.166666666666666
+      "start_s": 5.533333333333333,
+      "end_s": 12.266666666666667
     },
     {
       "scene_id": "s3",
@@ -42,8 +42,8 @@
       "claim_ids": [
         "N3"
       ],
-      "start_s": 12.166666666666666,
-      "end_s": 18.266666666666666
+      "start_s": 12.266666666666667,
+      "end_s": 17.533333333333335
     },
     {
       "scene_id": "s4",
@@ -56,8 +56,8 @@
       "claim_ids": [
         "N4"
       ],
-      "start_s": 18.266666666666666,
-      "end_s": 23.6
+      "start_s": 17.533333333333335,
+      "end_s": 23.133333333333333
     },
     {
       "scene_id": "s5",
@@ -68,8 +68,8 @@
       "background": "dark room warming",
       "skill": "remotion",
       "claim_ids": [],
-      "start_s": 23.6,
-      "end_s": 28.733333333333334
+      "start_s": 23.133333333333333,
+      "end_s": 28.533333333333335
     }
   ]
 }
