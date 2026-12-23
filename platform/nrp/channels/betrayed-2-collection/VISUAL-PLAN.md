@@ -2,7 +2,8 @@
 
 **Concept.** Spider-Man is in Avengers: Doomsday without Tom Holland, as one piece in Doom's collection. The film is a wall
 of tall specimen frames. The camera starts on Spider-Man, dollies along the wall as each hero is named (a green resin layer
-rises over each frame), pulls back to show the whole collection, then pushes into the mask for the open question.
+rises over each frame), returns to Spider-Man for how he got there, passes back along the frozen heroes, then pushes into
+the mask for the open question. Deadpool and Wolverine have a frame each, both cropped from one still.
 
 **Pictures.** Spider-Man is cut from the still Bam Smack Pow ran (Sony). Deadpool and Wolverine are Marvel's 2024 still as
 Looper ran it. Scarlet Witch, Doctor Strange and Wong are official Disney stills from Doctor Strange in the Multiverse of
