@@ -2,38 +2,11 @@
   "channel": "red-space-facts",
   "production_run": "run-51318269639-1",
   "agent": "agent-red-space-facts",
-  "stage": "blocked",
+  "stage": "failed",
   "status": "failed",
-  "timestamp": "2026-12-23T11:29:39.078Z",
+  "timestamp": "2026-12-23T11:29:40.807Z",
   "branch": "claude/preview-red-space-facts-batch2",
   "commit": "6a2c0d42874e23f77bde7326772e803cbbef920e",
   "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51318269639#artifacts",
-  "results": [
-    {
-      "slug": "sunlight-age",
-      "title": "The Sunlight on Your Face Is 8 Minutes Old",
-      "passed": true,
-      "failures": [],
-      "duration_s": 27.861,
-      "voice": "gemini:Charon"
-    },
-    {
-      "slug": "jupiter-fall",
-      "title": "What Happens If You Fall Into Jupiter?",
-      "passed": false,
-      "failures": [
-        "s3: looks static (mean abs diff 0.02 over 0.4 s)"
-      ],
-      "duration_s": 28.714,
-      "voice": "gemini:Charon"
-    },
-    {
-      "slug": "venus-day",
-      "title": "A Day on Venus Is Longer Than Its Year",
-      "passed": true,
-      "failures": [],
-      "duration_s": 28.224,
-      "voice": "gemini:Charon"
-    }
-  ]
+  "error": "QA failed: jupiter-fall: s3: looks static (mean abs diff 0.02 over 0.4 s)"
 }
