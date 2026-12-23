@@ -10,27 +10,19 @@
     "idlist": [],
     "translationset": [
       {
-        "from": "Bushman BJ[au]",
-        "to": "Bushman, Bj[Full Author Name] OR bushman bj[Author]"
+        "from": "Mischkowski D[au]",
+        "to": "mischkowski d[Author]"
       },
       {
-        "from": "catharsis",
-        "to": "\"catharsis\"[MeSH Terms] OR \"catharsis\"[All Fields] OR \"catharses\"[All Fields]"
+        "from": "Kross E[au]",
+        "to": "kross e[Author]"
       },
       {
         "from": "aggression",
         "to": "\"aggress\"[All Fields] OR \"aggressed\"[All Fields] OR \"aggressing\"[All Fields] OR \"aggression\"[MeSH Terms] OR \"aggression\"[All Fields] OR \"aggressions\"[All Fields] OR \"aggressive\"[All Fields] OR \"aggressiveness\"[All Fields] OR \"aggression's\"[All Fields] OR \"aggressively\"[All Fields] OR \"aggressives\"[All Fields] OR \"aggressivity\"[All Fields]"
-      },
-      {
-        "from": "rumination",
-        "to": "\"ruminate\"[All Fields] OR \"ruminated\"[All Fields] OR \"ruminates\"[All Fields] OR \"ruminating\"[All Fields] OR \"rumination, digestive\"[MeSH Terms] OR (\"rumination\"[All Fields] AND \"digestive\"[All Fields]) OR \"digestive rumination\"[All Fields] OR \"rumination\"[All Fields] OR \"ruminations\"[All Fields] OR \"ruminative\"[All Fields] OR \"ruminators\"[All Fields]"
-      },
-      {
-        "from": "distraction",
-        "to": "\"distract\"[All Fields] OR \"distractability\"[All Fields] OR \"distractable\"[All Fields] OR \"distracted\"[All Fields] OR \"distracter\"[All Fields] OR \"distracter's\"[All Fields] OR \"distracters\"[All Fields] OR \"distractibility\"[All Fields] OR \"distractible\"[All Fields] OR \"distracting\"[All Fields] OR \"distraction\"[All Fields] OR \"distractional\"[All Fields] OR \"distractions\"[All Fields] OR \"distractive\"[All Fields] OR \"distracts\"[All Fields]"
       }
     ],
-    "querytranslation": "(bushman, bj[Author] OR bushman bj[Author]) AND ((\"catharsis\"[MeSH Terms] OR \"catharsis\"[All Fields] OR \"catharses\"[All Fields]) AND (\"aggress\"[All Fields] OR \"aggressed\"[All Fields] OR \"aggressing\"[All Fields] OR \"aggression\"[MeSH Terms] OR \"aggression\"[All Fields] OR \"aggressions\"[All Fields] OR \"aggressive\"[All Fields] OR \"aggressiveness\"[All Fields] OR \"aggressively\"[All Fields] OR \"aggressives\"[All Fields] OR \"aggressivity\"[All Fields]) AND (\"ruminate\"[All Fields] OR \"ruminated\"[All Fields] OR \"ruminates\"[All Fields] OR \"ruminating\"[All Fields] OR \"rumination, digestive\"[MeSH Terms] OR (\"rumination\"[All Fields] AND \"digestive\"[All Fields]) OR \"digestive rumination\"[All Fields] OR \"rumination\"[All Fields] OR \"ruminations\"[All Fields] OR \"ruminative\"[All Fields] OR \"ruminators\"[All Fields]) AND (\"distract\"[All Fields] OR \"distractability\"[All Fields] OR \"distractable\"[All Fields] OR \"distracted\"[All Fields] OR \"distracter\"[All Fields] OR \"distracters\"[All Fields] OR \"distractibility\"[All Fields] OR \"distractible\"[All Fields] OR \"distracting\"[All Fields] OR \"distraction\"[All Fields] OR \"distractional\"[All Fields] OR \"distractions\"[All Fields] OR \"distractive\"[All Fields] OR \"distracts\"[All Fields]) AND \"2002\"[All Fields])",
+    "querytranslation": "mischkowski d[Author] AND kross e[Author] AND (\"aggress\"[All Fields] OR \"aggressed\"[All Fields] OR \"aggressing\"[All Fields] OR \"aggression\"[MeSH Terms] OR \"aggression\"[All Fields] OR \"aggressions\"[All Fields] OR \"aggressive\"[All Fields] OR \"aggressiveness\"[All Fields] OR \"aggressively\"[All Fields] OR \"aggressives\"[All Fields] OR \"aggressivity\"[All Fields])",
     "warninglist": {
       "phrasesignored": [],
       "quotedphrasesnotfound": [],

@@ -1,0 +1,29 @@
+{
+  "header": {
+    "type": "esearch",
+    "version": "0.3"
+  },
+  "esearchresult": {
+    "count": "1",
+    "retmax": "1",
+    "retstart": "0",
+    "idlist": [
+      "10101875"
+    ],
+    "translationset": [
+      {
+        "from": "Bushman BJ[au]",
+        "to": "Bushman, Bj[Full Author Name] OR bushman bj[Author]"
+      },
+      {
+        "from": "catharsis",
+        "to": "\"catharsis\"[MeSH Terms] OR \"catharsis\"[All Fields] OR \"catharses\"[All Fields]"
+      },
+      {
+        "from": "punching",
+        "to": "\"punch\"[All Fields] OR \"punched\"[All Fields] OR \"punches\"[All Fields] OR \"punching\"[All Fields]"
+      }
+    ],
+    "querytranslation": "(bushman, bj[Author] OR bushman bj[Author]) AND ((\"catharsis\"[MeSH Terms] OR \"catharsis\"[All Fields] OR \"catharses\"[All Fields]) AND (\"punch\"[All Fields] OR \"punched\"[All Fields] OR \"punches\"[All Fields] OR \"punching\"[All Fields]) AND \"bag\"[All Fields])"
+  }
+}

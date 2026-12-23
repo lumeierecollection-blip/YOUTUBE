@@ -4,39 +4,34 @@
     "version": "0.3"
   },
   "esearchresult": {
-    "count": "0",
-    "retmax": "0",
+    "count": "1",
+    "retmax": "1",
     "retstart": "0",
-    "idlist": [],
+    "idlist": [
+      "10101875"
+    ],
     "translationset": [
       {
         "from": "Bushman BJ[au]",
         "to": "Bushman, Bj[Full Author Name] OR bushman bj[Author]"
       },
       {
-        "from": "venting",
-        "to": "\"vented\"[All Fields] OR \"venting\"[All Fields] OR \"vents\"[All Fields]"
-      },
-      {
-        "from": "anger",
-        "to": "\"anger\"[MeSH Terms] OR \"anger\"[All Fields] OR \"angers\"[All Fields] OR \"angered\"[All Fields] OR \"angering\"[All Fields]"
-      },
-      {
-        "from": "flame",
-        "to": "\"flame\"[All Fields] OR \"flamed\"[All Fields] OR \"flames\"[All Fields] OR \"flaming\"[All Fields]"
-      },
-      {
         "from": "catharsis",
         "to": "\"catharsis\"[MeSH Terms] OR \"catharsis\"[All Fields] OR \"catharses\"[All Fields]"
+      },
+      {
+        "from": "aggression",
+        "to": "\"aggress\"[All Fields] OR \"aggressed\"[All Fields] OR \"aggressing\"[All Fields] OR \"aggression\"[MeSH Terms] OR \"aggression\"[All Fields] OR \"aggressions\"[All Fields] OR \"aggressive\"[All Fields] OR \"aggressiveness\"[All Fields] OR \"aggression's\"[All Fields] OR \"aggressively\"[All Fields] OR \"aggressives\"[All Fields] OR \"aggressivity\"[All Fields]"
+      },
+      {
+        "from": "persuasive",
+        "to": "\"persuasibility\"[All Fields] OR \"persuasions\"[All Fields] OR \"persuasive communication\"[MeSH Terms] OR (\"persuasive\"[All Fields] AND \"communication\"[All Fields]) OR \"persuasive communication\"[All Fields] OR \"persuasion\"[All Fields] OR \"persuasive\"[All Fields] OR \"persuasively\"[All Fields] OR \"persuasiveness\"[All Fields]"
+      },
+      {
+        "from": "influence",
+        "to": "\"influence\"[All Fields] OR \"influenced\"[All Fields] OR \"influences\"[All Fields] OR \"influencing\"[All Fields]"
       }
     ],
-    "querytranslation": "(bushman, bj[Author] OR bushman bj[Author]) AND ((\"vented\"[All Fields] OR \"venting\"[All Fields] OR \"vents\"[All Fields]) AND (\"anger\"[MeSH Terms] OR \"anger\"[All Fields] OR \"angers\"[All Fields] OR \"angered\"[All Fields] OR \"angering\"[All Fields]) AND (\"flame\"[All Fields] OR \"flamed\"[All Fields] OR \"flames\"[All Fields] OR \"flaming\"[All Fields]) AND (\"catharsis\"[MeSH Terms] OR \"catharsis\"[All Fields] OR \"catharses\"[All Fields]))",
-    "warninglist": {
-      "phrasesignored": [],
-      "quotedphrasesnotfound": [],
-      "outputmessages": [
-        "No items found."
-      ]
-    }
+    "querytranslation": "(bushman, bj[Author] OR bushman bj[Author]) AND ((\"catharsis\"[MeSH Terms] OR \"catharsis\"[All Fields] OR \"catharses\"[All Fields]) AND (\"aggress\"[All Fields] OR \"aggressed\"[All Fields] OR \"aggressing\"[All Fields] OR \"aggression\"[MeSH Terms] OR \"aggression\"[All Fields] OR \"aggressions\"[All Fields] OR \"aggressive\"[All Fields] OR \"aggressiveness\"[All Fields] OR \"aggressively\"[All Fields] OR \"aggressives\"[All Fields] OR \"aggressivity\"[All Fields]) AND (\"persuasibility\"[All Fields] OR \"persuasions\"[All Fields] OR \"persuasive communication\"[MeSH Terms] OR (\"persuasive\"[All Fields] AND \"communication\"[All Fields]) OR \"persuasive communication\"[All Fields] OR \"persuasion\"[All Fields] OR \"persuasive\"[All Fields] OR \"persuasively\"[All Fields] OR \"persuasiveness\"[All Fields]) AND (\"influence\"[All Fields] OR \"influenced\"[All Fields] OR \"influences\"[All Fields] OR \"influencing\"[All Fields]))"
   }
 }

@@ -1,0 +1,29 @@
+{
+  "header": {
+    "type": "esearch",
+    "version": "0.3"
+  },
+  "esearchresult": {
+    "count": "1",
+    "retmax": "1",
+    "retstart": "0",
+    "idlist": [
+      "21728415"
+    ],
+    "translationset": [
+      {
+        "from": "Kross E[au]",
+        "to": "kross e[Author]"
+      },
+      {
+        "from": "Ayduk O[au]",
+        "to": "ayduk o[Author]"
+      },
+      {
+        "from": "anger",
+        "to": "\"anger\"[MeSH Terms] OR \"anger\"[All Fields] OR \"angers\"[All Fields] OR \"angered\"[All Fields] OR \"angering\"[All Fields]"
+      }
+    ],
+    "querytranslation": "kross e[Author] AND ayduk o[Author] AND (\"self-distancing\"[All Fields] AND (\"anger\"[MeSH Terms] OR \"anger\"[All Fields] OR \"angers\"[All Fields] OR \"angered\"[All Fields] OR \"angering\"[All Fields]))"
+  }
+}
