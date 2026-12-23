@@ -1,0 +1,85 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-51322341825-1",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "This red patch is Belgium, completely surrounded by the Netherlands, and it's one of twenty-two.",
+      "main_point": "Close on the largest Belgian enclave: red Belgium with blue Dutch holes inside",
+      "visual_objective": "Close on the largest Belgian enclave: red Belgium with blue Dutch holes inside",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "A1"
+      ],
+      "start_s": 0,
+      "end_s": 5.366666666666666
+    },
+    {
+      "scene_id": "s2",
+      "narration": "Those blue holes inside them are the Netherlands again, seven Dutch pieces sitting inside the Belgian ones.",
+      "main_point": "Pull out to all 22 Belgian pieces with the Dutch holes inside",
+      "visual_objective": "Pull out to all 22 Belgian pieces with the Dutch holes inside",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "A2"
+      ],
+      "start_s": 5.366666666666666,
+      "end_s": 11.566666666666666
+    },
+    {
+      "scene_id": "s3",
+      "narration": "It goes back to a medieval feud in 1198.",
+      "main_point": "Higher view of the town and the countryside around it",
+      "visual_objective": "Higher view of the town and the countryside around it",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "A3"
+      ],
+      "start_s": 11.566666666666666,
+      "end_s": 14.333333333333334
+    },
+    {
+      "scene_id": "s4",
+      "narration": "In 1843 the border was set around the whole patchwork.",
+      "main_point": "The patchwork whole, with the treaty year",
+      "visual_objective": "The patchwork whole, with the treaty year",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "A4"
+      ],
+      "start_s": 14.333333333333334,
+      "end_s": 17.866666666666667
+    },
+    {
+      "scene_id": "s5",
+      "narration": "Today the line even runs straight through front doors.",
+      "main_point": "Tight on the town centre where the border crosses buildings",
+      "visual_objective": "Tight on the town centre where the border crosses buildings",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "A5"
+      ],
+      "start_s": 17.866666666666667,
+      "end_s": 20.933333333333334
+    },
+    {
+      "scene_id": "s6",
+      "narration": "At one house, there's a Belgian flag on one side of the door and a Dutch flag on the other.",
+      "main_point": "Tighter still on the centre, the front-door rule",
+      "visual_objective": "Tighter still on the centre, the front-door rule",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "A6"
+      ],
+      "start_s": 20.933333333333334,
+      "end_s": 25.4
+    }
+  ]
+}
