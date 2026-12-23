@@ -1,0 +1,31 @@
+{
+  "key": "quiet-room",
+  "sources": [
+    {
+      "source_id": "wilson2014",
+      "pmid": "24994650",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=24994650&retmode=text&rettype=abstract",
+      "published": "2014-07-04",
+      "doi": "10.1126/science.1250830",
+      "title": "Just think: the challenges of the disengaged mind",
+      "journal": "Science",
+      "licence": "abstract only, facts only"
+    }
+  ],
+  "metadata": {
+    "title": "People Chose Electric Shocks Over 15 Minutes Alone With Their Thoughts",
+    "description": "In a set of 11 studies published in Science in 2014, most people did not enjoy spending 6 to 15 minutes alone in a room with nothing to do but think, they enjoyed ordinary activities much more, and many chose to give themselves electric shocks rather than be left alone with their thoughts. The study measured enjoyment, not panic or anxiety, and this video does not diagnose anyone.\n\n#Shorts #Psychology #Overthinking #Mind #DopamineLoop\n\nSource: Wilson, Reinhard, Westgate, Gilbert et al., Science, 2014, doi:10.1126/science.1250830 (PubMed 24994650).\n\nIf you are struggling, please talk to someone you trust or a qualified professional.",
+    "tags": [
+      "alone with your thoughts",
+      "quiet room",
+      "psychology",
+      "overthinking",
+      "electric shock study",
+      "boredom",
+      "mind"
+    ]
+  },
+  "narration": "reused unchanged from render/quiet-room/51324535677 on claude/dopamine-loop-hooks-out (74daa55d562ee2b5217abed8d20c44634bab78e5)",
+  "captions_match_script": true,
+  "checks": "every claim excerpt and study-card quote matched the abstract fetched on this run"
+}

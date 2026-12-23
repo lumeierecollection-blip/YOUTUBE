@@ -1,0 +1,475 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "objective": "A figure sits at a small table with a glowing red shock button and slowly reaches toward it",
+      "treatment": "cover word SHOCK on a black band",
+      "background": "dark soft-lit room",
+      "p": {
+        "word": "Shock",
+        "kicker": "or 15 quiet minutes?",
+        "prop": "button",
+        "mood": "wide"
+      },
+      "from": 0,
+      "to": 223,
+      "start_s": 0,
+      "end_s": 7.433333333333334
+    },
+    {
+      "id": "s2",
+      "kind": "alone-clock",
+      "objective": "The figure sits alone; a wall clock sweeps and the scribble inside the head grows",
+      "treatment": "clock and thought tangle",
+      "background": "dark soft-lit room",
+      "p": {
+        "big": "6–15 MIN",
+        "tag": "NOTHING TO DO BUT THINK"
+      },
+      "from": 223,
+      "to": 380,
+      "start_s": 7.433333333333334,
+      "end_s": 12.666666666666666
+    },
+    {
+      "id": "s3",
+      "kind": "choice",
+      "objective": "Two cards, JUST THINK and ORDINARY TASK; the figure walks to the task",
+      "treatment": "choice cards",
+      "background": "dark soft-lit room",
+      "p": {
+        "a": "Just think",
+        "aSub": "ALONE, NOTHING ELSE",
+        "b": "Ordinary task",
+        "bSub": "ENJOYED MUCH MORE",
+        "pick": 1
+      },
+      "from": 380,
+      "to": 511,
+      "start_s": 12.666666666666666,
+      "end_s": 17.033333333333335
+    },
+    {
+      "id": "s4",
+      "kind": "study",
+      "objective": "The study card with the authors' summary highlighted",
+      "treatment": "paper document card",
+      "background": "dark soft-lit room",
+      "p": {
+        "journal": "Science · 4 Jul 2014 · PMID 24994650",
+        "title": "Just think: the challenges of the disengaged mind",
+        "quote": "Most people seem to prefer to be doing something rather than nothing, even if that something is negative.",
+        "hl": [
+          "even if that something is negative"
+        ],
+        "cite": "Wilson TD, Reinhard DA, Westgate EC, Gilbert DT et al. · Science 345(6192):75-7"
+      },
+      "from": 511,
+      "to": 714,
+      "start_s": 17.033333333333335,
+      "end_s": 23.8
+    },
+    {
+      "id": "s5",
+      "kind": "settle",
+      "objective": "The room warms and the figure settles, the tangle loosening",
+      "treatment": "warm close",
+      "background": "dark room warming",
+      "p": {
+        "line": "You're far from alone."
+      },
+      "from": 714,
+      "to": 864,
+      "start_s": 23.8,
+      "end_s": 28.8
+    }
+  ],
+  "captions": [
+    {
+      "text": "In one study",
+      "from": 0,
+      "to": 38,
+      "words": [
+        {
+          "text": "In",
+          "from": 0
+        },
+        {
+          "text": "one",
+          "from": 11
+        },
+        {
+          "text": "study",
+          "from": 19
+        }
+      ]
+    },
+    {
+      "text": "many people chose electric shocks",
+      "from": 49,
+      "to": 127,
+      "words": [
+        {
+          "text": "many",
+          "from": 49
+        },
+        {
+          "text": "people",
+          "from": 62
+        },
+        {
+          "text": "chose",
+          "from": 77
+        },
+        {
+          "text": "electric",
+          "from": 89
+        },
+        {
+          "text": "shocks",
+          "from": 105
+        }
+      ]
+    },
+    {
+      "text": "over sitting alone with their",
+      "from": 127,
+      "to": 186,
+      "words": [
+        {
+          "text": "over",
+          "from": 127
+        },
+        {
+          "text": "sitting",
+          "from": 143
+        },
+        {
+          "text": "alone",
+          "from": 155
+        },
+        {
+          "text": "with",
+          "from": 173
+        },
+        {
+          "text": "their",
+          "from": 181
+        }
+      ]
+    },
+    {
+      "text": "thoughts",
+      "from": 186,
+      "to": 200,
+      "words": [
+        {
+          "text": "thoughts",
+          "from": 186
+        }
+      ]
+    },
+    {
+      "text": "The task was six to",
+      "from": 223,
+      "to": 255,
+      "words": [
+        {
+          "text": "The",
+          "from": 223
+        },
+        {
+          "text": "task",
+          "from": 225
+        },
+        {
+          "text": "was",
+          "from": 232
+        },
+        {
+          "text": "six",
+          "from": 239
+        },
+        {
+          "text": "to",
+          "from": 249
+        }
+      ]
+    },
+    {
+      "text": "fifteen minutes in a room",
+      "from": 255,
+      "to": 294,
+      "words": [
+        {
+          "text": "fifteen",
+          "from": 255
+        },
+        {
+          "text": "minutes",
+          "from": 269
+        },
+        {
+          "text": "in",
+          "from": 276
+        },
+        {
+          "text": "a",
+          "from": 284
+        },
+        {
+          "text": "room",
+          "from": 287
+        }
+      ]
+    },
+    {
+      "text": "with nothing to do but",
+      "from": 294,
+      "to": 346,
+      "words": [
+        {
+          "text": "with",
+          "from": 294
+        },
+        {
+          "text": "nothing",
+          "from": 306
+        },
+        {
+          "text": "to",
+          "from": 322
+        },
+        {
+          "text": "do",
+          "from": 328
+        },
+        {
+          "text": "but",
+          "from": 333
+        }
+      ]
+    },
+    {
+      "text": "think",
+      "from": 346,
+      "to": 359,
+      "words": [
+        {
+          "text": "think",
+          "from": 346
+        }
+      ]
+    },
+    {
+      "text": "Most didn't enjoy it and",
+      "from": 380,
+      "to": 422,
+      "words": [
+        {
+          "text": "Most",
+          "from": 380
+        },
+        {
+          "text": "didn't",
+          "from": 391
+        },
+        {
+          "text": "enjoy",
+          "from": 401
+        },
+        {
+          "text": "it",
+          "from": 407
+        },
+        {
+          "text": "and",
+          "from": 415
+        }
+      ]
+    },
+    {
+      "text": "liked ordinary tasks much more",
+      "from": 422,
+      "to": 488,
+      "words": [
+        {
+          "text": "liked",
+          "from": 422
+        },
+        {
+          "text": "ordinary",
+          "from": 429
+        },
+        {
+          "text": "tasks",
+          "from": 443
+        },
+        {
+          "text": "much",
+          "from": 458
+        },
+        {
+          "text": "more",
+          "from": 474
+        }
+      ]
+    },
+    {
+      "text": "The researchers say most people",
+      "from": 511,
+      "to": 557,
+      "words": [
+        {
+          "text": "The",
+          "from": 511
+        },
+        {
+          "text": "researchers",
+          "from": 514
+        },
+        {
+          "text": "say",
+          "from": 523
+        },
+        {
+          "text": "most",
+          "from": 538
+        },
+        {
+          "text": "people",
+          "from": 546
+        }
+      ]
+    },
+    {
+      "text": "seem to prefer doing something",
+      "from": 557,
+      "to": 604,
+      "words": [
+        {
+          "text": "seem",
+          "from": 557
+        },
+        {
+          "text": "to",
+          "from": 566
+        },
+        {
+          "text": "prefer",
+          "from": 570
+        },
+        {
+          "text": "doing",
+          "from": 578
+        },
+        {
+          "text": "something",
+          "from": 590
+        }
+      ]
+    },
+    {
+      "text": "to nothing",
+      "from": 604,
+      "to": 644,
+      "words": [
+        {
+          "text": "to",
+          "from": 604
+        },
+        {
+          "text": "nothing",
+          "from": 625
+        }
+      ]
+    },
+    {
+      "text": "even something negative",
+      "from": 652,
+      "to": 692,
+      "words": [
+        {
+          "text": "even",
+          "from": 652
+        },
+        {
+          "text": "something",
+          "from": 663
+        },
+        {
+          "text": "negative",
+          "from": 674
+        }
+      ]
+    },
+    {
+      "text": "So if a quiet room",
+      "from": 714,
+      "to": 751,
+      "words": [
+        {
+          "text": "So",
+          "from": 714
+        },
+        {
+          "text": "if",
+          "from": 719
+        },
+        {
+          "text": "a",
+          "from": 727
+        },
+        {
+          "text": "quiet",
+          "from": 731
+        },
+        {
+          "text": "room",
+          "from": 741
+        }
+      ]
+    },
+    {
+      "text": "feels loud",
+      "from": 751,
+      "to": 777,
+      "words": [
+        {
+          "text": "feels",
+          "from": 751
+        },
+        {
+          "text": "loud",
+          "from": 762
+        }
+      ]
+    },
+    {
+      "text": "you're far from alone",
+      "from": 797,
+      "to": 832,
+      "words": [
+        {
+          "text": "you're",
+          "from": 797
+        },
+        {
+          "text": "far",
+          "from": 800
+        },
+        {
+          "text": "from",
+          "from": 811
+        },
+        {
+          "text": "alone",
+          "from": 824
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 864,
+  "duration_s": 28.8
+}
