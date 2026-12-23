@@ -1,0 +1,21 @@
+{
+  "key": "quiet-room",
+  "original": {
+    "title": "Why do you feel panic in a quiet room?",
+    "url": "https://www.youtube.com/shorts/giCxit4PuPg",
+    "views": "1.7K"
+  },
+  "sources": [
+    {
+      "source_id": "wilson2014",
+      "pmid": "24994650",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=24994650&retmode=text&rettype=abstract",
+      "published": "2014-07-04",
+      "doi": "10.1126/science.1250830",
+      "title": "Just think: the challenges of the disengaged mind",
+      "journal": "Science",
+      "licence": "abstract only, facts only"
+    }
+  ],
+  "note": "every claim excerpt and study-card quote matched the abstract fetched on this run"
+}

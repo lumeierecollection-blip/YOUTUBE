@@ -1,0 +1,58 @@
+{
+  "pass": true,
+  "failures": [],
+  "duration_s": 29.589,
+  "width": 1080,
+  "height": 1920,
+  "frame_rate": "30/1",
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "mean_volume_db": -19.8,
+  "max_volume_db": -2,
+  "black_segments": 0,
+  "frozen_segments": 0,
+  "narration": {
+    "engine": "gemini:Sulafat",
+    "seconds": 29.079917,
+    "wpm": 136.2,
+    "playback_speed": 1
+  },
+  "fps": 30,
+  "script": {
+    "approved_by": "not reviewed by the engine critic",
+    "written_by": "written directly on the owner's instruction from PubMed abstracts fetched and matched on this run",
+    "independent_provider": false
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "start_s": 0,
+      "end_s": 7.733333333333333
+    },
+    {
+      "id": "s2",
+      "kind": "alone-clock",
+      "start_s": 7.733333333333333,
+      "end_s": 12.966666666666667
+    },
+    {
+      "id": "s3",
+      "kind": "choice",
+      "start_s": 12.966666666666667,
+      "end_s": 17.7
+    },
+    {
+      "id": "s4",
+      "kind": "study",
+      "start_s": 17.7,
+      "end_s": 23.9
+    },
+    {
+      "id": "s5",
+      "kind": "settle",
+      "start_s": 23.9,
+      "end_s": 29.533333333333335
+    }
+  ]
+}

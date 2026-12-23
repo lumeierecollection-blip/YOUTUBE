@@ -1,0 +1,76 @@
+{
+  "channel": "dopamine-loop",
+  "production_run": "hooks-quiet-room-51321472260",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "In one study, many people chose electric shocks over sitting alone with their thoughts.",
+      "main_point": "A figure sits at a small table with a glowing red shock button and slowly reaches toward it",
+      "visual_objective": "A figure sits at a small table with a glowing red shock button and slowly reaches toward it",
+      "treatment": "cover word SHOCK on a black band",
+      "background": "dark soft-lit room",
+      "skill": "remotion",
+      "claim_ids": [
+        "W3"
+      ],
+      "start_s": 0,
+      "end_s": 7.733333333333333
+    },
+    {
+      "scene_id": "s2",
+      "narration": "The task was six to fifteen minutes in a room, with nothing to do but think.",
+      "main_point": "The figure sits alone; a wall clock sweeps and the scribble inside the head grows",
+      "visual_objective": "The figure sits alone; a wall clock sweeps and the scribble inside the head grows",
+      "treatment": "clock and thought tangle",
+      "background": "dark soft-lit room",
+      "skill": "remotion",
+      "claim_ids": [
+        "W1"
+      ],
+      "start_s": 7.733333333333333,
+      "end_s": 12.966666666666667
+    },
+    {
+      "scene_id": "s3",
+      "narration": "Most didn't enjoy it, and liked ordinary tasks much more.",
+      "main_point": "Two cards, JUST THINK and ORDINARY TASK; the figure walks to the task",
+      "visual_objective": "Two cards, JUST THINK and ORDINARY TASK; the figure walks to the task",
+      "treatment": "choice cards",
+      "background": "dark soft-lit room",
+      "skill": "remotion",
+      "claim_ids": [
+        "W1",
+        "W2"
+      ],
+      "start_s": 12.966666666666667,
+      "end_s": 17.7
+    },
+    {
+      "scene_id": "s4",
+      "narration": "The researchers say most people seem to prefer doing something to nothing, even something negative.",
+      "main_point": "The study card with the authors' summary highlighted",
+      "visual_objective": "The study card with the authors' summary highlighted",
+      "treatment": "paper document card",
+      "background": "dark soft-lit room",
+      "skill": "remotion",
+      "claim_ids": [
+        "W4"
+      ],
+      "start_s": 17.7,
+      "end_s": 23.9
+    },
+    {
+      "scene_id": "s5",
+      "narration": "So if a quiet room feels loud, you're far from alone.",
+      "main_point": "The room warms and the figure settles, the tangle loosening",
+      "visual_objective": "The room warms and the figure settles, the tangle loosening",
+      "treatment": "warm close",
+      "background": "dark room warming",
+      "skill": "remotion",
+      "claim_ids": [],
+      "start_s": 23.9,
+      "end_s": 29.533333333333335
+    }
+  ]
+}

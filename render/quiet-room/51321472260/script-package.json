@@ -1,0 +1,111 @@
+{
+  "channel": "dopamine-loop",
+  "production_run": "hooks-quiet-room-51321472260",
+  "topic": "People Chose Electric Shocks Over 15 Minutes Alone With Their Thoughts",
+  "format": "short",
+  "sentences": [
+    {
+      "text": "In one study, many people chose electric shocks over sitting alone with their thoughts.",
+      "scene": 0,
+      "claim_ids": [
+        "W3"
+      ]
+    },
+    {
+      "text": "The task was six to fifteen minutes in a room, with nothing to do but think.",
+      "scene": 1,
+      "claim_ids": [
+        "W1"
+      ]
+    },
+    {
+      "text": "Most didn't enjoy it, and liked ordinary tasks much more.",
+      "scene": 2,
+      "claim_ids": [
+        "W1",
+        "W2"
+      ]
+    },
+    {
+      "text": "The researchers say most people seem to prefer doing something to nothing, even something negative.",
+      "scene": 3,
+      "claim_ids": [
+        "W4"
+      ]
+    },
+    {
+      "text": "So if a quiet room feels loud, you're far from alone.",
+      "scene": 4,
+      "claim_ids": [],
+      "allow_no_claim": true,
+      "editorial": "validation, not a research claim"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "wilson2014",
+      "pmid": "24994650",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=24994650&retmode=text&rettype=abstract",
+      "published": "2014-07-04",
+      "doi": "10.1126/science.1250830",
+      "title": "Just think: the challenges of the disengaged mind",
+      "journal": "Science",
+      "licence": "abstract only, facts only"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "W1",
+      "claim": "Across 11 studies, participants typically did not enjoy spending 6 to 15 minutes alone in a room with nothing to do but think.",
+      "source_id": "wilson2014",
+      "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=24994650&retmode=text&rettype=abstract",
+      "published": "2014-07-04",
+      "excerpt": "In 11 studies, we found that participants typically did not enjoy spending 6 to 15 minutes in a room by themselves with nothing to do but think",
+      "confidence": "medium",
+      "context": "Lab sessions of 6 to 15 minutes; about enjoyment, not panic or anxiety.",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "W2",
+      "claim": "They enjoyed doing mundane external activities much more.",
+      "source_id": "wilson2014",
+      "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=24994650&retmode=text&rettype=abstract",
+      "published": "2014-07-04",
+      "excerpt": "they enjoyed doing mundane external activities much more",
+      "confidence": "medium",
+      "context": "'Mundane' is rendered as 'ordinary' in the script.",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "W3",
+      "claim": "Many preferred to give themselves electric shocks instead of being left alone with their thoughts.",
+      "source_id": "wilson2014",
+      "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=24994650&retmode=text&rettype=abstract",
+      "published": "2014-07-04",
+      "excerpt": "many preferred to administer electric shocks to themselves instead of being left alone with their thoughts",
+      "confidence": "medium",
+      "context": "'Many', not most or all.",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "W4",
+      "claim": "Most people seem to prefer doing something rather than nothing, even something negative.",
+      "source_id": "wilson2014",
+      "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=24994650&retmode=text&rettype=abstract",
+      "published": "2014-07-04",
+      "excerpt": "Most people seem to prefer to be doing something rather than nothing, even if that something is negative.",
+      "confidence": "medium",
+      "context": "The authors' summary; 'seem' kept.",
+      "contradictory_evidence": [],
+      "editorial_status": "interpretation"
+    }
+  ],
+  "quality_report": {
+    "approved_by": "not reviewed by the engine critic",
+    "written_by": "written directly on the owner's instruction from PubMed abstracts fetched and matched on this run",
+    "independent_provider": false
+  }
+}

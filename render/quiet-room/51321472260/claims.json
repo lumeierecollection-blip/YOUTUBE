@@ -1,0 +1,50 @@
+[
+  {
+    "claim_id": "W1",
+    "claim": "Across 11 studies, participants typically did not enjoy spending 6 to 15 minutes alone in a room with nothing to do but think.",
+    "source_id": "wilson2014",
+    "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=24994650&retmode=text&rettype=abstract",
+    "published": "2014-07-04",
+    "excerpt": "In 11 studies, we found that participants typically did not enjoy spending 6 to 15 minutes in a room by themselves with nothing to do but think",
+    "confidence": "medium",
+    "context": "Lab sessions of 6 to 15 minutes; about enjoyment, not panic or anxiety.",
+    "contradictory_evidence": [],
+    "editorial_status": "established_fact"
+  },
+  {
+    "claim_id": "W2",
+    "claim": "They enjoyed doing mundane external activities much more.",
+    "source_id": "wilson2014",
+    "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=24994650&retmode=text&rettype=abstract",
+    "published": "2014-07-04",
+    "excerpt": "they enjoyed doing mundane external activities much more",
+    "confidence": "medium",
+    "context": "'Mundane' is rendered as 'ordinary' in the script.",
+    "contradictory_evidence": [],
+    "editorial_status": "established_fact"
+  },
+  {
+    "claim_id": "W3",
+    "claim": "Many preferred to give themselves electric shocks instead of being left alone with their thoughts.",
+    "source_id": "wilson2014",
+    "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=24994650&retmode=text&rettype=abstract",
+    "published": "2014-07-04",
+    "excerpt": "many preferred to administer electric shocks to themselves instead of being left alone with their thoughts",
+    "confidence": "medium",
+    "context": "'Many', not most or all.",
+    "contradictory_evidence": [],
+    "editorial_status": "established_fact"
+  },
+  {
+    "claim_id": "W4",
+    "claim": "Most people seem to prefer doing something rather than nothing, even something negative.",
+    "source_id": "wilson2014",
+    "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=24994650&retmode=text&rettype=abstract",
+    "published": "2014-07-04",
+    "excerpt": "Most people seem to prefer to be doing something rather than nothing, even if that something is negative.",
+    "confidence": "medium",
+    "context": "The authors' summary; 'seem' kept.",
+    "contradictory_evidence": [],
+    "editorial_status": "interpretation"
+  }
+]
