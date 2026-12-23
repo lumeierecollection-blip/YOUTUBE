@@ -122,7 +122,8 @@ tools.write("sound-manifest.json", { voice: source.narration, music_and_sfx: [..
 // ---------- picture ----------
 tools.stage("visual_complete", "ok");
 // Frames are drawn by the shared frame module in parallel Node processes (render-frames.mjs explains why not headless Chrome),
-// then encoded once with the mixed sound. The Remotion composition DopamineCharcoalShort draws the same frames for Studio previews.
+// then encoded once with the mixed sound. The scratch texture is all fine detail, so the bitrate is capped (14 Mb/s, ~50 MB for 29 s):
+// uncapped CRF 18 made a 200 MB file that GitHub refuses, and YouTube re-encodes Shorts far below this anyway. The Remotion composition DopamineCharcoalShort draws the same frames for Studio previews.
 const job = join(outDir, "frames.job.json"), framesDir = join(outDir, ".frames"), N = Number(process.env.FRAME_WORKERS || 4), F = timeline.durationInFrames;
 writeFileSync(job, JSON.stringify({ staging: key, storyScenes: story.scenes, scenes: timeline.scenes, captions: timeline.captions }));
 const t0 = Date.now();
@@ -132,7 +133,7 @@ await Promise.all(Array.from({ length: N }, (_, w) => new Promise((ok, bad) => {
   p.on("exit", (code) => (code === 0 ? ok() : bad(new Error(`frame worker ${w} exited ${code}`))));
 })));
 const video = join(outDir, "preview.mp4");
-const enc = spawnSync("ffmpeg", ["-y", "-v", "error", "-framerate", String(FPS), "-i", join(framesDir, "f%05d.jpg"), "-i", mixed, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-af", "apad", "-t", (F / FPS).toFixed(3), "-movflags", "+faststart", video], { encoding: "utf8" });
+const enc = spawnSync("ffmpeg", ["-y", "-v", "error", "-framerate", String(FPS), "-i", join(framesDir, "f%05d.jpg"), "-i", mixed, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "slow", "-tune", "grain", "-crf", "20", "-maxrate", "14M", "-bufsize", "28M", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-af", "apad", "-t", (F / FPS).toFixed(3), "-movflags", "+faststart", video], { encoding: "utf8" });
 if (enc.status !== 0) throw new Error(`encode failed: ${enc.stderr.slice(-500)}`);
 rmSync(framesDir, { recursive: true, force: true });
 tools.write("render-info.json", { renderer: "Node + @napi-rs/canvas, shared charcoal/frame.js", workers: N, frames: F, seconds: Math.round((Date.now() - t0) / 1000) });
