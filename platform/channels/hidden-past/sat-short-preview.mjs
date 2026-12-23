@@ -27,7 +27,7 @@ const norm = (s) => squash(String(s).replace(/[\u2018\u2019\u201A\u2032]/g, "'")
 const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", ndash: "-", mdash: "-", lsquo: "'", rsquo: "'", ldquo: '"', rdquo: '"', hellip: "...", agrave: "à", egrave: "è", eacute: "é", ograve: "ò", ugrave: "ù", auml: "ä", ouml: "ö", uuml: "ü", szlig: "ß" };
 const htmlText = (h) => String(h).replace(/<(script|style|noscript|template)[\s\S]*?<\/\1>/gi, " ").replace(/<br\s*\/?>|<\/(p|div|li|h\d|tr|td|blockquote)>/gi, " ").replace(/<[^>]+>/g, "")
   .replace(/&#x([0-9a-f]+);/gi, (_, x) => String.fromCodePoint(parseInt(x, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d))).replace(/&([a-z]+);/gi, (m, n) => ENT[n.toLowerCase()] ?? m);
-const WEB_UA = { "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36 HiddenPastPreview/1.0 (fact check)", "Accept-Language": "en-US,en;q=0.9" };
+const WEB_UA = { "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36 HiddenPastPreview/1.0 (fact check)", "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "Accept-Language": "en-US,en;q=0.9" };
 // A source with `api` is an English Wikipedia article (plain-text extract); any other source is fetched as a web page and reduced to its visible text.
 async function pageText(src) {
   if (src.api) {

@@ -32,7 +32,7 @@ const credits = (list) => `\n\nSources: ${list.join(" ; ")}\nImagery: Sentinel-2
 
 // ---------------------------------------------------------------- Northwest Angle, Minnesota
 const NWA_SRC = {
-  mn: { id: "mnopedia-northwest-angle", url: "https://mnopedia.org/node/6088", name: "MNopedia (Minnesota Historical Society), Northwest Angle" },
+  mn: { id: "mnopedia-northwest-angle", url: "https://www.mnhs.org/mnopedia/search/index/place/northwest-angle", name: "MNopedia (Minnesota Historical Society), Northwest Angle" },
   paris: { id: "avalon-treaty-of-paris-1783", url: "https://avalon.law.yale.edu/18th_century/paris.asp", name: "Treaty of Paris 1783, Avalon Project, Yale Law School" },
   conv: { id: "avalon-convention-of-1818", url: "https://avalon.law.yale.edu/19th_century/conv1818.asp", name: "Convention of 1818, Avalon Project, Yale Law School" },
   cbs: { id: "cbs-northwest-angle", url: "https://www.cbsnews.com/news/minnesotas-northwest-angle-an-american-geographic-oddity", name: "CBS News, Minnesota's Northwest Angle" },
@@ -90,7 +90,7 @@ const NWA_META = {
 
 // ---------------------------------------------------------------- Jungholz, Austria
 const JU_SRC = {
-  ty: { id: "tyrol-jungholz", url: "https://www.tyrol.com/places/a-jungholz", name: "Tirol Werbung (official Tyrol tourism), Jungholz" },
+  tt: { id: "tannheimertal-jungholz", url: "https://www.tannheimertal.com/en/my-valley/villages/jungholz", name: "Tannheimer Tal Tourism, Jungholz" },
   he: { id: "hidden-europe-jungholz", url: "https://www.hiddeneurope.co.uk/divided-loyalties-jungholz", name: "hidden europe magazine, Divided loyalties: Jungholz" },
   ct: { id: "culture-trip-jungholz", url: "https://theculturetrip.com/europe/austria/articles/this-austrian-town-is-only-accessible-via-germany", name: "Culture Trip, This Austrian town is only accessible via Germany" },
   ao: { id: "atlas-obscura-jungholz", url: "https://www.atlasobscura.com/places/the-jungholz-quadripoint-jungholz-austria", name: "Atlas Obscura, The Jungholz Quadripoint" },
@@ -98,11 +98,11 @@ const JU_SRC = {
 };
 const ju = mk(JU_SRC);
 const JU_CLAIMS = [
-  ju("J1", "The only point connecting Jungholz to the rest of Austria is the summit of the 1,636 m Sorgschrofen.", ["ty", "the only point which connects Jungholz to the rest of Austria is the 1,636m Sorgschrofen mountain"], ["wi", "connected to the rest of Austria by a single point"]),
-  ju("J2", "All roads to Jungholz pass through Germany.", ["ty", "in Bavaria pass through Germany"], ["wi", "access is only possible via Germany"]),
+  ju("J1", "Jungholz meets the rest of Austria at a single point, the summit of the Sorgschrofen.", ["ao", "meet at an infinitesimally small point at the summit of the mountain"], ["ct", "by a single spot"], ["wi", "connected to the rest of Austria by a single point"], ["wi", "at the summit of the mountain Sorgschrofen"]),
+  ju("J2", "Residents cannot travel to the rest of Austria without leaving Austria; access is only via Germany.", ["ao", "cannot physically travel from their homes to the rest of their country without leaving Austria"], ["wi", "access is only possible via Germany"]),
   ju("J3", "At the summit the borders form quadrants: Germany to the east and west, Austria to the north and south.", ["ao", "quadrants of Germany"]),
   ju("J4", "In 1342 a German landowner sold the area to an Austrian.", ["ct", "a German landowner sold the area to an Austrian resident"], ["wi", "On 24 June 1342"]),
-  ju("J5", "About 300 people live in Jungholz, half German and half Austrian.", ["ty", "the 300 residents who call Jungholz home"], ["ty", "50/50 Germans and Austrians"]),
+  ju("J5", "About 300 people live in Jungholz (population 311), a piece of Tyrol surrounded by the Allgau.", ["tt", "Population: 311"], ["tt", "surrounded by the Allg"]),
   ju("J6", "Before the euro, Jungholz did most of its business in German marks.", ["he", "did most of its business in German marks"], ["wi", "used the Deutsche Mark instead of the Austrian schilling"]),
   ju("J7", "Jungholz has both German and Austrian postal codes.", ["he", "both German and Austrian postal codes"], ["wi", "Letters to Jungholz can be addressed with either a German or an Austrian postal code"]),
 ];
@@ -114,13 +114,13 @@ const JU_SLOTS = [
   { id: "road", scene: 1, variants: [V("So every road out of town runs through Germany first.", ["J2"])] },
   { id: "quad", scene: 2, variants: [V("Right on the summit, the border splits into four quarters, Germany on two sides and Austria on the other two.", ["J3"]), V("On the summit, Germany and Austria meet in four quarters.", ["J3"])] },
   { id: "why", scene: 3, variants: [V("It's Austrian because back in 1342, a German landowner sold this land to an Austrian.", ["J4"]), V("In 1342, a German landowner sold it to an Austrian.", ["J4"])] },
-  { id: "people", scene: 4, variants: [V("Today about 300 people live here, half of them German and half Austrian.", ["J5"]), V("About 300 people live here, half German, half Austrian.", ["J5"])] },
+  { id: "people", scene: 4, variants: [V("Today only about 300 people live here, almost completely surrounded by Germany.", ["J5", "J2"]), V("Only about 300 people live here.", ["J5"])] },
   { id: "mark", scene: 5, optional: true, variants: [V("Before the euro, the village did most of its business in German marks.", ["J6"])] },
   { id: "zip", scene: 6, variants: [V("And it still has two zip codes, one German and one Austrian.", ["J7"]), V("It even has a German and an Austrian zip code.", ["J7"])] },
 ];
 const JU_SCENES = [
   { kind: "hook", objective: "Close on the Sorgschrofen summit: Jungholz (red) and the rest of Austria (blue) touching at one point", background: "satellite imagery", cam: { at: SUMMIT, z: 13.6 },
-    overlays: [...JU_FILLS(0.5), { k: "point", at: SUMMIT, color: C.route, pulse: true, t: 0.6 }, L(SUMMIT, "Sorgschrofen, 5,367 ft (1,636 m)", "place", 0.9, 44), L(JU, "Jungholz, Austria", "zone", 0.4, -40)] },
+    overlays: [...JU_FILLS(0.5), { k: "point", at: SUMMIT, color: C.route, pulse: true, t: 0.6 }, L(SUMMIT, "Sorgschrofen summit", "place", 0.9, 44), L(JU, "Jungholz, Austria", "zone", 0.4, -40)] },
   { kind: "road", objective: "Pull out; the computed road from Jungholz to Schattwald drawn through Germany", background: "satellite imagery", cam: { at: [JU_CENTRE[0], JU_CENTRE[1] + 0.014], z: 11.9 },
     overlays: [...JU_FILLS(0.4), { k: "line", geo: "jungholzRoute", color: C.route, width: 7, d: 2.2, t: 0.2, arrow: true }, L(SCHW, "Rest of Austria", "place", 1.0, 40), L([JU_MID[0] - 0.03, JU_MID[1]], "Germany", "country", 0.6)] },
   { kind: "quad", objective: "The summit again, tighter: Germany east and west, Austria north and south", background: "satellite imagery", cam: { at: SUMMIT, z: 14.4 },
@@ -136,8 +136,8 @@ const JU_SCENES = [
 ];
 const JU_META = {
   title: "This Village Touches Its Own Country at One Point",
-  description: "Jungholz, in Austria's Tyrol, touches the rest of Austria at a single point, the summit of the Sorgschrofen, so every road out runs through Germany. About 300 people live there, and it has both German and Austrian postal codes."
-    + credits([JU_SRC.ty.url, JU_SRC.he.url, JU_SRC.ct.url, JU_SRC.ao.url]) + "\nBoundaries and route: © OpenStreetMap contributors (ODbL); the road shown is a computed route.\n\n#Shorts #geography #maps #Austria #HiddenPast",
+  description: "Jungholz, in Austria's Tyrol, touches the rest of Austria at a single point, the summit of the Sorgschrofen, so the way out runs through Germany. About 300 people live there, and it has both German and Austrian postal codes."
+    + credits([JU_SRC.ao.url, JU_SRC.he.url, JU_SRC.ct.url, JU_SRC.tt.url]) + "\nBoundaries and route: © OpenStreetMap contributors (ODbL); the road shown is a computed route.\n\n#Shorts #geography #maps #Austria #HiddenPast",
   tags: ["Jungholz", "Austria", "Germany", "Tyrol", "Sorgschrofen", "border", "exclave", "geography", "maps", "Hidden Past"],
 };
 
@@ -246,14 +246,12 @@ const KW_SRC = {
   ai: { id: "austria-info-kleinwalsertal", url: "https://www.austria.info/en-gb/recommendations/365-days/kleinwalsertal/", name: "Austrian National Tourist Office (austria.info), Kleinwalsertal" },
   af: { id: "austria-forum-kleinwalsertal", url: "https://austria-forum.org/af/AEIOU/Kleines_Walsertal/Kleines_Walsertal_english", name: "Austria-Forum (TU Graz), AEIOU Austrian lexicon: Kleines Walsertal" },
   ap: { id: "austrian-philately-kleinwalsertal", url: "https://austrianphilately.com/postal-history/kleinwalsertal/", name: "Austrian Philately, The Postal History of Kleinwalsertal" },
-  kw: { id: "kleinwalsertal-getting-there", url: "https://kleinwalsertal.com/en/Current-and-Service/Service/Getting-to-Kleinwalsertal", name: "Kleinwalsertal Tourism, Getting to Kleinwalsertal" },
   wi: { id: "wiki-kleinwalsertal", url: "https://en.wikipedia.org/wiki/Kleinwalsertal", api: "Kleinwalsertal" },
 };
 const kw = mk(KW_SRC);
 const KW_CLAIMS = [
   kw("K1", "The Kleinwalsertal is part of Austria but can only be reached by road via Germany, through Oberstdorf in Bavaria.", ["ai", "can only be reached by road via Germany"], ["af", "only access by road via Oberstdorf in Bavaria"], ["wi", "It is accessible only via Oberstdorf, Germany, to the north"]),
   kw("K2", "From the rest of Vorarlberg the valley can be reached only on foot over high passes.", ["ap", "from Vorarlberg the valley can be reached only on foot over a few high passes"]),
-  kw("K3", "Oberstdorf is 10 km (about 6 miles) away.", ["kw", "Oberstdorf in Allgäu is 10 km away"]),
   kw("K4", "The valley was settled by emigrants from the Valais in Switzerland, the Walser.", ["af", "settled by emigrants from the Valais, Switzerland"]),
   kw("K5", "From 1891 the valley was part of the German economic area, with the German mark as legal tender.", ["af", "has formed part of the German economic area (with the Deutschmark as legal tender) since 1891"], ["wi", "From 1891 until 1995, the Kleinwalsertal enjoyed a customs union with Germany"]),
   kw("K6", "The valley's three post offices have both an Austrian and a German postcode.", ["ap", "the three post offices of the valley have both an Austrian and a German postcode"]),
@@ -265,7 +263,7 @@ const KW_FILL = (o = 0.5) => ({ k: "fill", geo: "mittelberg", color: C.zone, out
 const KW_SLOTS = [
   { id: "hook", scene: 0, variants: [V("This valley is part of Austria, but the only road into it comes from Germany.", ["K1"]), V("This valley is in Austria, but you can only drive in from Germany.", ["K1"])] },
   { id: "foot", scene: 1, variants: [V("From the rest of Austria, you can only get here on foot, over high mountain passes.", ["K2"]), V("From Austria, you'd have to hike over the mountains.", ["K2"])] },
-  { id: "road", scene: 2, variants: [V("Instead, the road runs north about six miles to the German town of Oberstdorf.", ["K1", "K3"]), V("The road runs six miles north to Oberstdorf, Germany.", ["K1", "K3"])] },
+  { id: "road", scene: 2, variants: [V("Instead, its road runs north into Germany, to the town of Oberstdorf.", ["K1"]), V("Its road runs north, to Oberstdorf in Germany.", ["K1"])] },
   { id: "walser", scene: 3, optional: true, variants: [V("It was settled by emigrants from Switzerland's Valais region, the Walser.", ["K4"])] },
   { id: "money", scene: 4, variants: [V("And from 1891, it was part of Germany's economy, with the German mark as its money.", ["K5"]), V("From 1891, it even used the German mark.", ["K5"])] },
   { id: "end", scene: 5, variants: [V("Even its post offices have two zip codes, one Austrian and one German.", ["K6"]), V("Its post offices have both an Austrian and a German zip code.", ["K6"])] },
@@ -276,7 +274,7 @@ const KW_SCENES = [
   { kind: "foot", objective: "Turn south over the mountains between the valley and the rest of Austria, terrain visible", background: "satellite imagery", cam: { at: [MB[0] - 0.02, MB[1] - 0.03], z: 11.8, pitch: 40 },
     overlays: [KW_FILL(0.4), L([MB[0] - 0.05, MB[1] - 0.06], "Rest of Austria", "country", 0.6), L([MB[0] - 0.02, MB[1] - 0.03], "Foot passes only", "place", 1.2)] },
   { kind: "road", objective: "Follow the computed road north to Oberstdorf", background: "satellite imagery", cam: { at: KW_WIDE, z: 11.7 },
-    overlays: [KW_FILL(0.4), { k: "line", geo: "kleinwalsertalRoute", color: C.route, width: 7, d: 2.2, t: 0.2, arrow: true }, L(OB, "Oberstdorf, Germany", "place", 1.2, -36), L([KW_MID[0] + 0.03, KW_MID[1] + 0.01], "About 6 mi (10 km)", "place", 1.8)] },
+    overlays: [KW_FILL(0.4), { k: "line", geo: "kleinwalsertalRoute", color: C.route, width: 7, d: 2.2, t: 0.2, arrow: true }, L(OB, "Oberstdorf, Germany", "place", 1.2, -36), L([KW_MID[0] + 0.03, KW_MID[1] + 0.01], "Germany", "country", 1.8)] },
   { kind: "walser", objective: "Back over the valley floor and its villages", background: "satellite imagery", cam: { at: KW_C, z: 12.4 },
     overlays: [KW_FILL(0.35), L(KW_C, "Settled by the Walser", "zone", 0.5, -40), L(RZ, "Riezlern", "place", 1.0, 30)] },
   { kind: "money", objective: "The valley with the 1891 label", background: "satellite imagery", cam: { at: MB, z: 12.2 },
@@ -287,7 +285,7 @@ const KW_SCENES = [
 const KW_META = {
   title: "The Austrian Valley With No Road to Austria",
   description: "The Kleinwalsertal is part of Austria, but its only road comes in from Germany, through Oberstdorf; from the rest of Austria it can be reached only on foot over high passes. From 1891 it used the German mark, and its post offices have both Austrian and German postcodes."
-    + credits([KW_SRC.ai.url, KW_SRC.af.url, KW_SRC.ap.url, KW_SRC.kw.url]) + "\nBoundaries and route: © OpenStreetMap contributors (ODbL); the road shown is a computed route. Terrain: Mapzen terrain tiles (open data).\n\n#Shorts #geography #maps #Austria #HiddenPast",
+    + credits([KW_SRC.ai.url, KW_SRC.af.url, KW_SRC.ap.url]) + "\nBoundaries and route: © OpenStreetMap contributors (ODbL); the road shown is a computed route. Terrain: Mapzen terrain tiles (open data).\n\n#Shorts #geography #maps #Austria #HiddenPast",
   tags: ["Kleinwalsertal", "Austria", "Germany", "Oberstdorf", "Vorarlberg", "exclave", "border", "geography", "maps", "Hidden Past"],
 };
 
