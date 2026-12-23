@@ -1,0 +1,86 @@
+{
+  "channel": "dopamine-loop",
+  "production_run": "hooks-feelings-fade-51321472260",
+  "topic": "Why the Rush Fades: Your Brain Tracks Surprise",
+  "format": "short",
+  "sentences": [
+    {
+      "text": "The rush at the start of something new may be your brain reacting to what it can't predict yet.",
+      "scene": 0,
+      "claim_ids": [
+        "S2"
+      ]
+    },
+    {
+      "text": "Scientists found dopamine cells whose signal seems to track errors in predicting rewards.",
+      "scene": 1,
+      "claim_ids": [
+        "S2"
+      ]
+    },
+    {
+      "text": "And experiments suggest we learn from changes in what we expect.",
+      "scene": 2,
+      "claim_ids": [
+        "S1"
+      ]
+    },
+    {
+      "text": "So once someone becomes predictable, there may be less surprise left for that signal.",
+      "scene": 2,
+      "claim_ids": [],
+      "allow_no_claim": true,
+      "editorial": "our reading of the finding, not a research claim; hedged with 'may'"
+    },
+    {
+      "text": "A fading rush doesn't automatically mean the feeling was never real.",
+      "scene": 3,
+      "claim_ids": [],
+      "allow_no_claim": true,
+      "editorial": "validation, not a research claim"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "schultz1997",
+      "pmid": "9054347",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=9054347&retmode=text&rettype=abstract",
+      "published": "1997-03-14",
+      "doi": "10.1126/science.275.5306.1593",
+      "title": "A neural substrate of prediction and reward",
+      "journal": "Science",
+      "licence": "abstract only, facts only"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "S1",
+      "claim": "Behavioral experiments suggest learning is driven by changes in expectations about future rewards and punishments.",
+      "source_id": "schultz1997",
+      "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=9054347&retmode=text&rettype=abstract",
+      "published": "1997-03-14",
+      "excerpt": "Behavioral experiments suggest that learning is driven by changes in the expectations about future salient events such as rewards and punishments.",
+      "confidence": "medium",
+      "context": "'Suggest' kept.",
+      "contradictory_evidence": [],
+      "editorial_status": "hypothesis"
+    },
+    {
+      "claim_id": "S2",
+      "claim": "Dopamine neurons in the primate brain have a fluctuating output that apparently signals changes or errors in predictions of future rewarding events.",
+      "source_id": "schultz1997",
+      "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=9054347&retmode=text&rettype=abstract",
+      "published": "1997-03-14",
+      "excerpt": "identifying dopaminergic neurons in the primate whose fluctuating output apparently signals changes or errors in the predictions of future salient and rewarding events",
+      "confidence": "medium",
+      "context": "Primate neurons; 'apparently' kept. The study is not about romance; linking it to fading feelings is our reading, marked editorial in the script.",
+      "contradictory_evidence": [],
+      "editorial_status": "interpretation"
+    }
+  ],
+  "quality_report": {
+    "approved_by": "not reviewed by the engine critic",
+    "written_by": "written directly on the owner's instruction from PubMed abstracts fetched and matched on this run",
+    "independent_provider": false
+  }
+}

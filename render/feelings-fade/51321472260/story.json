@@ -1,0 +1,21 @@
+{
+  "key": "feelings-fade",
+  "original": {
+    "title": "why do you lose feelings fast?",
+    "url": "https://www.youtube.com/shorts/9EJR1ardTkc",
+    "views": "1.5K"
+  },
+  "sources": [
+    {
+      "source_id": "schultz1997",
+      "pmid": "9054347",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=9054347&retmode=text&rettype=abstract",
+      "published": "1997-03-14",
+      "doi": "10.1126/science.275.5306.1593",
+      "title": "A neural substrate of prediction and reward",
+      "journal": "Science",
+      "licence": "abstract only, facts only"
+    }
+  ],
+  "note": "every claim excerpt and study-card quote matched the abstract fetched on this run"
+}

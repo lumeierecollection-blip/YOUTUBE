@@ -1,0 +1,61 @@
+{
+  "channel": "dopamine-loop",
+  "production_run": "hooks-feelings-fade-51321472260",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "The rush at the start of something new may be your brain reacting to what it can't predict yet.",
+      "main_point": "A happy figure beside a big pulsing heart",
+      "visual_objective": "A happy figure beside a big pulsing heart",
+      "treatment": "cover word SURPRISE",
+      "background": "dark soft-lit room",
+      "skill": "remotion",
+      "claim_ids": [
+        "S2"
+      ],
+      "start_s": 0,
+      "end_s": 7.333333333333333
+    },
+    {
+      "scene_id": "s2",
+      "narration": "Scientists found dopamine cells whose signal seems to track errors in predicting rewards.",
+      "main_point": "The study card with the prediction-error phrase highlighted",
+      "visual_objective": "The study card with the prediction-error phrase highlighted",
+      "treatment": "paper document card",
+      "background": "dark soft-lit room",
+      "skill": "remotion",
+      "claim_ids": [
+        "S2"
+      ],
+      "start_s": 7.333333333333333,
+      "end_s": 12.133333333333333
+    },
+    {
+      "scene_id": "s3",
+      "narration": "And experiments suggest we learn from changes in what we expect. So once someone becomes predictable, there may be less surprise left for that signal.",
+      "main_point": "A schematic: the same good thing repeated, the surprise bar shrinking each time",
+      "visual_objective": "A schematic: the same good thing repeated, the surprise bar shrinking each time",
+      "treatment": "schematic bars, labelled not data",
+      "background": "dark soft-lit room",
+      "skill": "remotion",
+      "claim_ids": [
+        "S1"
+      ],
+      "start_s": 12.133333333333333,
+      "end_s": 23.233333333333334
+    },
+    {
+      "scene_id": "s4",
+      "narration": "A fading rush doesn't automatically mean the feeling was never real.",
+      "main_point": "The figure settles, heart steady, room warm",
+      "visual_objective": "The figure settles, heart steady, room warm",
+      "treatment": "warm close",
+      "background": "dark room warming",
+      "skill": "remotion",
+      "claim_ids": [],
+      "start_s": 23.233333333333334,
+      "end_s": 28.4
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "claim_id": "S1",
+    "claim": "Behavioral experiments suggest learning is driven by changes in expectations about future rewards and punishments.",
+    "source_id": "schultz1997",
+    "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=9054347&retmode=text&rettype=abstract",
+    "published": "1997-03-14",
+    "excerpt": "Behavioral experiments suggest that learning is driven by changes in the expectations about future salient events such as rewards and punishments.",
+    "confidence": "medium",
+    "context": "'Suggest' kept.",
+    "contradictory_evidence": [],
+    "editorial_status": "hypothesis"
+  },
+  {
+    "claim_id": "S2",
+    "claim": "Dopamine neurons in the primate brain have a fluctuating output that apparently signals changes or errors in predictions of future rewarding events.",
+    "source_id": "schultz1997",
+    "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=9054347&retmode=text&rettype=abstract",
+    "published": "1997-03-14",
+    "excerpt": "identifying dopaminergic neurons in the primate whose fluctuating output apparently signals changes or errors in the predictions of future salient and rewarding events",
+    "confidence": "medium",
+    "context": "Primate neurons; 'apparently' kept. The study is not about romance; linking it to fading feelings is our reading, marked editorial in the script.",
+    "contradictory_evidence": [],
+    "editorial_status": "interpretation"
+  }
+]
