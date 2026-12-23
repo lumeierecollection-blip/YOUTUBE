@@ -13,9 +13,9 @@
         "mood": "wide"
       },
       "from": 0,
-      "to": 232,
+      "to": 223,
       "start_s": 0,
-      "end_s": 7.733333333333333
+      "end_s": 7.433333333333334
     },
     {
       "id": "s2",
@@ -27,10 +27,10 @@
         "big": "6–15 MIN",
         "tag": "NOTHING TO DO BUT THINK"
       },
-      "from": 232,
-      "to": 389,
-      "start_s": 7.733333333333333,
-      "end_s": 12.966666666666667
+      "from": 223,
+      "to": 380,
+      "start_s": 7.433333333333334,
+      "end_s": 12.666666666666666
     },
     {
       "id": "s3",
@@ -45,10 +45,10 @@
         "bSub": "ENJOYED MUCH MORE",
         "pick": 1
       },
-      "from": 389,
-      "to": 531,
-      "start_s": 12.966666666666667,
-      "end_s": 17.7
+      "from": 380,
+      "to": 511,
+      "start_s": 12.666666666666666,
+      "end_s": 17.033333333333335
     },
     {
       "id": "s4",
@@ -65,10 +65,10 @@
         ],
         "cite": "Wilson TD, Reinhard DA, Westgate EC, Gilbert DT et al. · Science 345(6192):75-7"
       },
-      "from": 531,
-      "to": 717,
-      "start_s": 17.7,
-      "end_s": 23.9
+      "from": 511,
+      "to": 714,
+      "start_s": 17.033333333333335,
+      "end_s": 23.8
     },
     {
       "id": "s5",
@@ -79,10 +79,10 @@
       "p": {
         "line": "You're far from alone."
       },
-      "from": 717,
-      "to": 886,
-      "start_s": 23.9,
-      "end_s": 29.533333333333335
+      "from": 714,
+      "to": 864,
+      "start_s": 23.8,
+      "end_s": 28.8
     }
   ],
   "captions": [
@@ -97,18 +97,18 @@
         },
         {
           "text": "one",
-          "from": 13
+          "from": 11
         },
         {
           "text": "study",
-          "from": 21
+          "from": 19
         }
       ]
     },
     {
       "text": "many people chose electric shocks",
       "from": 49,
-      "to": 125,
+      "to": 127,
       "words": [
         {
           "text": "many",
@@ -120,349 +120,356 @@
         },
         {
           "text": "chose",
-          "from": 78
+          "from": 77
         },
         {
           "text": "electric",
-          "from": 88
+          "from": 89
         },
         {
           "text": "shocks",
-          "from": 103
+          "from": 105
         }
       ]
     },
     {
       "text": "over sitting alone with their",
-      "from": 125,
-      "to": 190,
+      "from": 127,
+      "to": 186,
       "words": [
         {
           "text": "over",
-          "from": 125
+          "from": 127
         },
         {
           "text": "sitting",
-          "from": 147
+          "from": 143
         },
         {
           "text": "alone",
-          "from": 160
+          "from": 155
         },
         {
           "text": "with",
-          "from": 175
+          "from": 173
         },
         {
           "text": "their",
-          "from": 185
+          "from": 181
         }
       ]
     },
     {
       "text": "thoughts",
-      "from": 190,
-      "to": 206,
+      "from": 186,
+      "to": 200,
       "words": [
         {
           "text": "thoughts",
-          "from": 190
+          "from": 186
         }
       ]
     },
     {
       "text": "The task was six to",
-      "from": 232,
-      "to": 265,
+      "from": 223,
+      "to": 255,
       "words": [
         {
           "text": "The",
-          "from": 232
+          "from": 223
         },
         {
           "text": "task",
-          "from": 235
+          "from": 225
         },
         {
           "text": "was",
-          "from": 241
+          "from": 232
         },
         {
           "text": "six",
-          "from": 249
+          "from": 239
         },
         {
           "text": "to",
-          "from": 259
+          "from": 249
         }
       ]
     },
     {
       "text": "fifteen minutes in a room",
-      "from": 265,
-      "to": 306,
+      "from": 255,
+      "to": 294,
       "words": [
         {
           "text": "fifteen",
-          "from": 265
+          "from": 255
         },
         {
           "text": "minutes",
-          "from": 280
+          "from": 269
         },
         {
           "text": "in",
-          "from": 286
+          "from": 276
         },
         {
           "text": "a",
-          "from": 296
+          "from": 284
         },
         {
           "text": "room",
-          "from": 298
+          "from": 287
         }
       ]
     },
     {
       "text": "with nothing to do but",
-      "from": 306,
-      "to": 355,
+      "from": 294,
+      "to": 346,
       "words": [
         {
           "text": "with",
-          "from": 306
+          "from": 294
         },
         {
           "text": "nothing",
-          "from": 319
+          "from": 306
         },
         {
           "text": "to",
-          "from": 334
+          "from": 322
         },
         {
           "text": "do",
-          "from": 346
+          "from": 328
         },
         {
           "text": "but",
-          "from": 350
+          "from": 333
         }
       ]
     },
     {
       "text": "think",
-      "from": 355,
-      "to": 367,
+      "from": 346,
+      "to": 359,
       "words": [
         {
           "text": "think",
-          "from": 355
+          "from": 346
         }
       ]
     },
     {
       "text": "Most didn't enjoy it and",
-      "from": 389,
-      "to": 437,
+      "from": 380,
+      "to": 422,
       "words": [
         {
           "text": "Most",
-          "from": 389
+          "from": 380
         },
         {
           "text": "didn't",
-          "from": 394
+          "from": 391
         },
         {
           "text": "enjoy",
-          "from": 408
+          "from": 401
         },
         {
           "text": "it",
-          "from": 416
+          "from": 407
         },
         {
           "text": "and",
-          "from": 435
+          "from": 415
         }
       ]
     },
     {
       "text": "liked ordinary tasks much more",
-      "from": 437,
-      "to": 508,
+      "from": 422,
+      "to": 488,
       "words": [
         {
           "text": "liked",
-          "from": 437
+          "from": 422
         },
         {
           "text": "ordinary",
-          "from": 445
+          "from": 429
         },
         {
           "text": "tasks",
-          "from": 460
+          "from": 443
         },
         {
           "text": "much",
-          "from": 473
+          "from": 458
         },
         {
           "text": "more",
-          "from": 491
+          "from": 474
         }
       ]
     },
     {
       "text": "The researchers say most people",
-      "from": 531,
-      "to": 581,
+      "from": 511,
+      "to": 557,
       "words": [
         {
           "text": "The",
-          "from": 531
+          "from": 511
         },
         {
           "text": "researchers",
-          "from": 536
+          "from": 514
         },
         {
           "text": "say",
-          "from": 545
+          "from": 523
         },
         {
           "text": "most",
-          "from": 558
+          "from": 538
         },
         {
           "text": "people",
-          "from": 567
+          "from": 546
         }
       ]
     },
     {
       "text": "seem to prefer doing something",
-      "from": 581,
-      "to": 630,
+      "from": 557,
+      "to": 604,
       "words": [
         {
           "text": "seem",
-          "from": 581
+          "from": 557
         },
         {
           "text": "to",
-          "from": 590
+          "from": 566
         },
         {
           "text": "prefer",
-          "from": 595
+          "from": 570
         },
         {
           "text": "doing",
-          "from": 603
+          "from": 578
         },
         {
           "text": "something",
-          "from": 613
+          "from": 590
         }
       ]
     },
     {
       "text": "to nothing",
-      "from": 630,
-      "to": 665,
+      "from": 604,
+      "to": 644,
       "words": [
         {
           "text": "to",
-          "from": 630
+          "from": 604
         },
         {
           "text": "nothing",
-          "from": 652
+          "from": 625
         }
       ]
     },
     {
-      "text": "even something negative So if",
-      "from": 681,
-      "to": 758,
+      "text": "even something negative",
+      "from": 652,
+      "to": 692,
       "words": [
         {
           "text": "even",
-          "from": 681
+          "from": 652
         },
         {
           "text": "something",
-          "from": 694
+          "from": 663
         },
         {
           "text": "negative",
-          "from": 700
-        },
-        {
-          "text": "So",
-          "from": 717
-        },
-        {
-          "text": "if",
-          "from": 748
+          "from": 674
         }
       ]
     },
     {
-      "text": "a quiet room feels loud",
-      "from": 758,
-      "to": 802,
+      "text": "So if a quiet room",
+      "from": 714,
+      "to": 751,
       "words": [
         {
+          "text": "So",
+          "from": 714
+        },
+        {
+          "text": "if",
+          "from": 719
+        },
+        {
           "text": "a",
-          "from": 758
+          "from": 727
         },
         {
           "text": "quiet",
-          "from": 761
+          "from": 731
         },
         {
           "text": "room",
-          "from": 771
-        },
+          "from": 741
+        }
+      ]
+    },
+    {
+      "text": "feels loud",
+      "from": 751,
+      "to": 777,
+      "words": [
         {
           "text": "feels",
-          "from": 779
+          "from": 751
         },
         {
           "text": "loud",
-          "from": 788
+          "from": 762
         }
       ]
     },
     {
       "text": "you're far from alone",
-      "from": 818,
-      "to": 857,
+      "from": 797,
+      "to": 832,
       "words": [
         {
           "text": "you're",
-          "from": 818
+          "from": 797
         },
         {
           "text": "far",
-          "from": 827
+          "from": 800
         },
         {
           "text": "from",
-          "from": 837
+          "from": 811
         },
         {
           "text": "alone",
-          "from": 848
+          "from": 824
         }
       ]
     }
   ],
-  "durationInFrames": 886,
-  "duration_s": 29.533333333333335
+  "durationInFrames": 864,
+  "duration_s": 28.8
 }

@@ -1,6 +1,6 @@
 {
   "channel": "dopamine-loop",
-  "production_run": "hooks-quiet-room-51321472260",
+  "production_run": "hooks-quiet-room-51324535677",
   "format": "short",
   "scenes": [
     {
@@ -15,7 +15,7 @@
         "W3"
       ],
       "start_s": 0,
-      "end_s": 7.733333333333333
+      "end_s": 7.433333333333334
     },
     {
       "scene_id": "s2",
@@ -28,8 +28,8 @@
       "claim_ids": [
         "W1"
       ],
-      "start_s": 7.733333333333333,
-      "end_s": 12.966666666666667
+      "start_s": 7.433333333333334,
+      "end_s": 12.666666666666666
     },
     {
       "scene_id": "s3",
@@ -43,8 +43,8 @@
         "W1",
         "W2"
       ],
-      "start_s": 12.966666666666667,
-      "end_s": 17.7
+      "start_s": 12.666666666666666,
+      "end_s": 17.033333333333335
     },
     {
       "scene_id": "s4",
@@ -57,8 +57,8 @@
       "claim_ids": [
         "W4"
       ],
-      "start_s": 17.7,
-      "end_s": 23.9
+      "start_s": 17.033333333333335,
+      "end_s": 23.8
     },
     {
       "scene_id": "s5",
@@ -69,8 +69,8 @@
       "background": "dark room warming",
       "skill": "remotion",
       "claim_ids": [],
-      "start_s": 23.9,
-      "end_s": 29.533333333333335
+      "start_s": 23.8,
+      "end_s": 28.8
     }
   ]
 }
