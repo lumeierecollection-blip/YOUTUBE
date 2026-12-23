@@ -1,0 +1,483 @@
+{
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "Thor came this close to beating Doom.",
+      "start": 0,
+      "end": 2.5,
+      "b": {
+        "be": 1.36
+      },
+      "credit": "MARVEL STUDIOS · SPECIAL LOOK VIA DISNEY",
+      "pics": [
+        "fightW"
+      ],
+      "said": [
+        "be"
+      ]
+    },
+    {
+      "id": "power",
+      "text": "With Odin's power behind him, Looper says, he might have killed him.",
+      "start": 2.5,
+      "end": 6.34,
+      "b": {
+        "od": 0.04,
+        "ki": 2.88
+      },
+      "credit": "MARVEL STUDIOS · SPECIAL LOOK VIA DISNEY",
+      "pics": [
+        "thorEyes"
+      ],
+      "said": [
+        "od",
+        "ki"
+      ]
+    },
+    {
+      "id": "mask",
+      "text": "Then he ripped off the mask and saw Tony Stark's face.",
+      "start": 6.34,
+      "end": 9.74,
+      "b": {
+        "ma": 0.82,
+        "to": 1.62,
+        "fa": 2.22
+      },
+      "credit": "MARVEL STUDIOS · SPECIAL LOOK VIA DISNEY  ·  MARVEL STUDIOS · THE RETURN FEATURETTE VIA DISNEY",
+      "pics": [
+        "doomMaskS",
+        "tonyC"
+      ],
+      "said": [
+        "ma",
+        "to",
+        "fa"
+      ]
+    },
+    {
+      "id": "blast",
+      "text": "He hesitated, and Doom blasted him through the chest.",
+      "start": 9.74,
+      "end": 12.96,
+      "b": {
+        "he": 0.08,
+        "bl": 1.12,
+        "ch": 2.26
+      },
+      "credit": "MARVEL STUDIOS · SPECIAL LOOK VIA DISNEY",
+      "pics": [
+        "blastS"
+      ],
+      "said": [
+        "he",
+        "bl",
+        "ch"
+      ]
+    },
+    {
+      "id": "blood",
+      "text": "It's the film's only bloody death.",
+      "start": 12.96,
+      "end": 15.44,
+      "b": {
+        "de": 1.38,
+        "bl": 1.18
+      },
+      "credit": "MARVEL STUDIOS · SPECIAL LOOK VIA DISNEY",
+      "pics": [
+        "thorTank"
+      ],
+      "said": [
+        "de",
+        "bl"
+      ]
+    },
+    {
+      "id": "love",
+      "text": "Thor had promised his daughter, Love, he'd come home.",
+      "start": 15.44,
+      "end": 18.2,
+      "b": {
+        "pr": 0.2,
+        "lo": 1.1,
+        "ho": 2.12
+      },
+      "credit": "MARVEL STUDIOS · SPECIAL LOOK VIA DISNEY",
+      "pics": [
+        "loveS",
+        "thorTank"
+      ],
+      "said": [
+        "pr",
+        "lo",
+        "ho"
+      ]
+    },
+    {
+      "id": "end",
+      "text": "He lost to a face he knew.",
+      "start": 18.2,
+      "end": 21.11,
+      "b": {
+        "lo": 0.08,
+        "fa": 0.66,
+        "kn": 1.12
+      },
+      "credit": "MARVEL STUDIOS · SPECIAL LOOK VIA DISNEY  ·  MARVEL STUDIOS · THE RETURN FEATURETTE VIA DISNEY",
+      "pics": [
+        "wideS",
+        "doomMaskS",
+        "tonyC"
+      ],
+      "said": [
+        "lo",
+        "fa",
+        "kn"
+      ]
+    }
+  ],
+  "photos": {
+    "fightW": {
+      "aspect": 0.563,
+      "kind": "clip"
+    },
+    "thorEyes": {
+      "aspect": 0.563,
+      "kind": "clip"
+    },
+    "doomMaskS": {
+      "aspect": 2.3881,
+      "kind": "photo"
+    },
+    "tonyC": {
+      "aspect": 1.2,
+      "kind": "clip"
+    },
+    "blastS": {
+      "aspect": 2.3881,
+      "kind": "photo"
+    },
+    "loveS": {
+      "aspect": 2.3881,
+      "kind": "photo"
+    },
+    "thorTank": {
+      "aspect": 2.3881,
+      "kind": "photo"
+    },
+    "wideS": {
+      "aspect": 2.3881,
+      "kind": "photo"
+    }
+  },
+  "words": [
+    {
+      "text": "Thor",
+      "start": 0,
+      "end": 0.32
+    },
+    {
+      "text": "came",
+      "start": 0.32,
+      "end": 0.64
+    },
+    {
+      "text": "this",
+      "start": 0.64,
+      "end": 0.84
+    },
+    {
+      "text": "close",
+      "start": 0.84,
+      "end": 1.12
+    },
+    {
+      "text": "to",
+      "start": 1.12,
+      "end": 1.36
+    },
+    {
+      "text": "beating",
+      "start": 1.36,
+      "end": 1.6
+    },
+    {
+      "text": "Doom.",
+      "start": 1.6,
+      "end": 1.86
+    },
+    {
+      "text": "With",
+      "start": 2.52,
+      "end": 2.54
+    },
+    {
+      "text": "Odin's",
+      "start": 2.54,
+      "end": 3.06
+    },
+    {
+      "text": "power",
+      "start": 3.06,
+      "end": 3.36
+    },
+    {
+      "text": "behind",
+      "start": 3.36,
+      "end": 3.78
+    },
+    {
+      "text": "him,",
+      "start": 3.78,
+      "end": 4.14
+    },
+    {
+      "text": "Looper",
+      "start": 4.22,
+      "end": 4.44
+    },
+    {
+      "text": "says,",
+      "start": 4.44,
+      "end": 4.76
+    },
+    {
+      "text": "he",
+      "start": 4.76,
+      "end": 5.06
+    },
+    {
+      "text": "might",
+      "start": 5.06,
+      "end": 5.26
+    },
+    {
+      "text": "have",
+      "start": 5.26,
+      "end": 5.38
+    },
+    {
+      "text": "killed",
+      "start": 5.38,
+      "end": 5.62
+    },
+    {
+      "text": "him.",
+      "start": 5.62,
+      "end": 5.94
+    },
+    {
+      "text": "Then",
+      "start": 6.36,
+      "end": 6.44
+    },
+    {
+      "text": "he",
+      "start": 6.44,
+      "end": 6.54
+    },
+    {
+      "text": "ripped",
+      "start": 6.54,
+      "end": 6.7
+    },
+    {
+      "text": "off",
+      "start": 6.7,
+      "end": 6.96
+    },
+    {
+      "text": "the",
+      "start": 6.96,
+      "end": 7.16
+    },
+    {
+      "text": "mask",
+      "start": 7.16,
+      "end": 7.4
+    },
+    {
+      "text": "and",
+      "start": 7.4,
+      "end": 7.72
+    },
+    {
+      "text": "saw",
+      "start": 7.72,
+      "end": 7.96
+    },
+    {
+      "text": "Tony",
+      "start": 7.96,
+      "end": 8.36
+    },
+    {
+      "text": "Stark's",
+      "start": 8.36,
+      "end": 8.56
+    },
+    {
+      "text": "face.",
+      "start": 8.56,
+      "end": 9.12
+    },
+    {
+      "text": "He",
+      "start": 9.76,
+      "end": 9.82
+    },
+    {
+      "text": "hesitated,",
+      "start": 9.82,
+      "end": 10.08
+    },
+    {
+      "text": "and",
+      "start": 10.08,
+      "end": 10.62
+    },
+    {
+      "text": "Doom",
+      "start": 10.62,
+      "end": 10.86
+    },
+    {
+      "text": "blasted",
+      "start": 10.86,
+      "end": 11.24
+    },
+    {
+      "text": "him",
+      "start": 11.24,
+      "end": 11.62
+    },
+    {
+      "text": "through",
+      "start": 11.62,
+      "end": 11.82
+    },
+    {
+      "text": "the",
+      "start": 11.82,
+      "end": 12
+    },
+    {
+      "text": "chest.",
+      "start": 12,
+      "end": 12.24
+    },
+    {
+      "text": "It's",
+      "start": 12.98,
+      "end": 13.14
+    },
+    {
+      "text": "the",
+      "start": 13.14,
+      "end": 13.26
+    },
+    {
+      "text": "film's",
+      "start": 13.26,
+      "end": 13.76
+    },
+    {
+      "text": "only",
+      "start": 13.76,
+      "end": 14.14
+    },
+    {
+      "text": "bloody",
+      "start": 14.14,
+      "end": 14.34
+    },
+    {
+      "text": "death.",
+      "start": 14.34,
+      "end": 14.8
+    },
+    {
+      "text": "Thor",
+      "start": 15.46,
+      "end": 15.46
+    },
+    {
+      "text": "had",
+      "start": 15.46,
+      "end": 15.64
+    },
+    {
+      "text": "promised",
+      "start": 15.64,
+      "end": 16
+    },
+    {
+      "text": "his",
+      "start": 16,
+      "end": 16.24
+    },
+    {
+      "text": "daughter,",
+      "start": 16.24,
+      "end": 16.54
+    },
+    {
+      "text": "Love,",
+      "start": 16.54,
+      "end": 16.92
+    },
+    {
+      "text": "he'd",
+      "start": 16.92,
+      "end": 17.42
+    },
+    {
+      "text": "come",
+      "start": 17.42,
+      "end": 17.56
+    },
+    {
+      "text": "home.",
+      "start": 17.56,
+      "end": 17.9
+    },
+    {
+      "text": "He",
+      "start": 18.22,
+      "end": 18.28
+    },
+    {
+      "text": "lost",
+      "start": 18.28,
+      "end": 18.5
+    },
+    {
+      "text": "to",
+      "start": 18.5,
+      "end": 18.78
+    },
+    {
+      "text": "a",
+      "start": 18.78,
+      "end": 18.86
+    },
+    {
+      "text": "face",
+      "start": 18.86,
+      "end": 19.08
+    },
+    {
+      "text": "he",
+      "start": 19.08,
+      "end": 19.32
+    },
+    {
+      "text": "knew.",
+      "start": 19.32,
+      "end": 19.54
+    }
+  ],
+  "fps": 30,
+  "duration": 21.11
+}
