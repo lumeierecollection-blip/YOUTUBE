@@ -1,0 +1,61 @@
+{
+  "method": "onset of the written SFX stem (3 ms RMS, first window above 25% of the local peak) compared to the cue time; level is the SFX RMS over the 250 ms after the cue against the music and voice stems before loudness normalisation",
+  "cues": 6,
+  "within_40ms": 6,
+  "checks": [
+    {
+      "t": 4.27,
+      "kind": "paper",
+      "onset_error_ms": 2.9,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -29.6
+    },
+    {
+      "t": 8.1,
+      "kind": "ink",
+      "onset_error_ms": -3.2,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -13.5
+    },
+    {
+      "t": 12.08,
+      "kind": "paper",
+      "onset_error_ms": -9.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -10.9
+    },
+    {
+      "t": 13.73,
+      "kind": "impact",
+      "onset_error_ms": -0.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": 3.6
+    },
+    {
+      "t": 17.4,
+      "kind": "snap",
+      "onset_error_ms": -0.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -8.1
+    },
+    {
+      "t": 18.9,
+      "kind": "lowhit",
+      "onset_error_ms": 23.8,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -8.3
+    }
+  ],
+  "synthesised_cues": 0,
+  "log": [
+    "kind impact: 3 usable recordings",
+    "pinned ink: 'PEN SIGNATURE SIGNING 2.wav' fetched",
+    "kind ink: 1 usable recordings",
+    "kind lowhit: 3 usable recordings",
+    "pinned paper: 'Paper slide' fetched",
+    "pinned paper: 'paper sliding and falling gently' fetched",
+    "kind paper: 2 usable recordings",
+    "pinned snap: 'Thump.mp3' fetched",
+    "kind snap: 1 usable recordings"
+  ]
+}
