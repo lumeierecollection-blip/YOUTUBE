@@ -1,0 +1,25 @@
+name: doja-footage-probe
+# One-off check: can a runner download the official videos the Doja Cat film uses? Downloads 4 seconds of each, keeps nothing.
+on:
+  push:
+    branches: ["claude/four-channel-rebuild"]
+    paths: [".github/workflows/doja-footage-probe.yml"]
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip3 install --quiet "yt-dlp[default]"
+      - name: Try each video
+        run: |
+          for id in mXnJqYwebF8 pok8H_KF1FA m4_9TFeMfJE Sj-94isjRmE laRNY9e-u80; do
+            for client in default tv,mweb android_vr; do
+              if timeout 150 yt-dlp --js-runtimes node --extractor-args "youtube:player_client=$client" -f "bv*[height<=720]" --download-sections "*10-14" -o "/tmp/$id.%(ext)s" "https://www.youtube.com/watch?v=$id" > log.txt 2>&1; then
+                echo "OK $id $client"; break
+              else
+                echo "FAIL $id $client: $(grep -m1 ERROR log.txt | cut -c1-200)"
+              fi
+            done
+          done
