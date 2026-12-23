@@ -1,0 +1,51 @@
+{
+  "measured_wpm": 238.6,
+  "voice": "gemini:Sadaltager",
+  "sentences": [
+    {
+      "text": "This valley is part of Austria, but the only road into it comes from Germany, through Oberstdorf.",
+      "scene": 0,
+      "claim_ids": [
+        "K1"
+      ]
+    },
+    {
+      "text": "From the rest of Austria, you can only get here on foot, over high mountain passes.",
+      "scene": 1,
+      "claim_ids": [
+        "K2"
+      ]
+    },
+    {
+      "text": "It was settled by emigrants from Switzerland's Valais region, the Walser.",
+      "scene": 2,
+      "claim_ids": [
+        "K4"
+      ]
+    },
+    {
+      "text": "And from 1891, it was part of Germany's economy, with the German mark as its money.",
+      "scene": 3,
+      "claim_ids": [
+        "K5"
+      ]
+    },
+    {
+      "text": "Even its post offices have two zip codes, one Austrian and one German.",
+      "scene": 4,
+      "claim_ids": [
+        "K6"
+      ]
+    }
+  ],
+  "words": 73,
+  "estimated_seconds": 21.3,
+  "inside_window": false,
+  "kept": [
+    "hook",
+    "foot",
+    "walser",
+    "money",
+    "end"
+  ]
+}
