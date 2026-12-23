@@ -8,6 +8,8 @@ on:
     paths:
       - "platform/four-channels/render/**"
       - "platform/four-channels/hidden-past/poland-moved-west/shots.js"
+      - "platform/four-channels/hidden-past/poland-moved-west/assets.json"
+      - "platform/four-channels/hidden-past/poland-moved-west/sources.json"
       - "platform/four-channels/hidden-past/poland-moved-west/MODE"
       - ".github/workflows/hidden-past-film.yml"
   workflow_dispatch:
