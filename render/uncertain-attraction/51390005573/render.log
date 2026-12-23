@@ -1,9 +1,0 @@
-file:///home/runner/work/YOUTUBE/YOUTUBE/platform/channels/dopamine-loop/charcoal/render-story.mjs:68
-  if (runs.length !== 1) throw new Error(`expected one delivered render of ${key}, found ${runs.length}`);
-                               ^
-
-Error: expected one delivered render of uncertain-attraction, found 2
-    at file:///home/runner/work/YOUTUBE/YOUTUBE/platform/channels/dopamine-loop/charcoal/render-story.mjs:68:32
-    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
-
-Node.js v24.24.0

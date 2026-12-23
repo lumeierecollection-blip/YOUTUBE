@@ -1,0 +1,32 @@
+{
+  "voice": "reused unchanged from render/uncertain-attraction/51324535677 on claude/dopamine-loop-hooks-out (74daa55d562ee2b5217abed8d20c44634bab78e5)",
+  "music_and_sfx": [
+    {
+      "id": "bed_cinematic_drone_cine30",
+      "file": "platform/channels/dopamine-loop/charcoal/audio/music/bed_cinematic_drone_cine30.mp3"
+    },
+    {
+      "id": "bed_ambient_pad_loop8",
+      "file": "platform/channels/dopamine-loop/charcoal/audio/music/bed_ambient_pad_loop8.mp3"
+    },
+    {
+      "id": "snd.amb.night",
+      "file": "platform/channels/dopamine-loop/charcoal/audio/sfx/snd.amb.night.mp3"
+    },
+    {
+      "id": "snd.trailer.heartbeat_loop",
+      "file": "platform/channels/dopamine-loop/charcoal/audio/sfx/snd.trailer.heartbeat_loop.mp3"
+    },
+    {
+      "id": "snd.paper.flip",
+      "file": "platform/channels/dopamine-loop/charcoal/audio/sfx/snd.paper.flip.mp3"
+    },
+    {
+      "id": "snd.paper.rustle",
+      "file": "platform/channels/dopamine-loop/charcoal/audio/sfx/snd.paper.rustle.mp3"
+    }
+  ],
+  "source": "https://github.com/ANVEAI/motion-pack (sfx/previews and music/previews/beds, commit 33f36b3f1a3c69a12352cf2a55e29b446cfeb991)",
+  "licence": "CC0 1.0 (motion-pack LICENSE-MEDIA, copied beside this file): synthesised by motion-pack's own code, no third-party recordings",
+  "ducking": "ffmpeg sidechaincompress keyed by the voice"
+}
