@@ -5,7 +5,7 @@
 // in the description (the owner accepted this for Doom Short v4); logos from Wikimedia Commons. No cosplay photos.
 // Built on the Doom Short v4 render hook (court-and-spotlight-hybrid-v4/channel.mjs); v4 itself is left unchanged.
 import { spawnSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -48,12 +48,12 @@ async function fetchCommons(PHOTOS, dir, sh, log) {
 }
 
 const INDEX = JSON.parse(readFileSync(join(LIB, "media-index.json"), "utf8"));
-async function fetchMedia(MEDIA, dir, sh, log, HERE) {
+async function fetchMedia(MEDIA, dir, sh, log, HERE, XINDEX = {}) {
   const SCOUT = process.env.NRP_SCOUT_DIR || "/tmp/scout";
   const out = [];
   for (const [key, m0] of Object.entries(MEDIA)) {
     // m.src: a file saved by the scout run (copied from the renders branch); its source page and file URL come from media-index.json
-    const ix = m0.src ? INDEX.files[m0.src] : null;
+    const ix = m0.src ? (XINDEX[m0.src] || INDEX.files[m0.src]) : null;
     if (m0.src && !ix) throw new Error(`${key}: ${m0.src} is not in media-index.json`);
     const m = ix ? { ...m0, url: null, fallback: m0.src, page: m0.page || ix.page, file_url: ix.file_url } : m0;
     let used = "source";
@@ -105,7 +105,7 @@ async function fetchMedia(MEDIA, dir, sh, log, HERE) {
 
 /** spec: { HERE, PHOTOS, MEDIA, SCENE_PICS, BEATS, CUES, look, palette } */
 export function makeChannel(spec) {
-  const { HERE, PHOTOS = {}, MEDIA, SCENE_PICS, BEATS, CUES, look } = spec;
+  const { HERE, PHOTOS = {}, MEDIA, SCENE_PICS, BEATS, CUES, look, INDEX: XINDEX = {}, EXTRA_REMOTION = [] } = spec;
   return {
     engines: [VOX, MG, FOLEY, RSKILLS],
     music: false, // the quiet CC BY music bed is laid in the finish step, under the approved mix (as Doom Short v4)
@@ -122,7 +122,7 @@ export function makeChannel(spec) {
       if (!existsSync(join(vox, "node_modules/@remotion/google-fonts"))) sh("npm", ["i", "--no-save", "--no-audit", "--no-fund", "@remotion/google-fonts@4.0.537"], { cwd: vox });
 
       const pub = join(vox, "public/nrp"); mkdirSync(pub, { recursive: true });
-      const manifest = [...(await fetchCommons(PHOTOS, pub, sh, log)), ...(await fetchMedia(MEDIA, pub, sh, log, HERE))];
+      const manifest = [...(await fetchCommons(PHOTOS, pub, sh, log)), ...(await fetchMedia(MEDIA, pub, sh, log, HERE, XINDEX))];
       const M = Object.fromEntries(manifest.map((m) => [m.key, m]));
       writeFileSync(join(rep, "photo-manifest.json"), JSON.stringify(manifest, null, 2));
       writeFileSync(join(OUT, "photo-manifest.json"), JSON.stringify(manifest, null, 2));
@@ -156,6 +156,9 @@ export function makeChannel(spec) {
       const nrpDir = join(vox, "src/nrp"); mkdirSync(nrpDir, { recursive: true });
       cpSync(join(HERE, "remotion/Short.tsx"), join(nrpDir, "Short.tsx"));
       for (const n of ["kit.tsx", "comic.tsx", "paper.tsx", "directed.tsx", "stage.tsx", "world.ts"]) cpSync(join(LIB, "remotion", n), join(nrpDir, n));
+      // ch49 art-motion Shorts: extra shared folders (e.g. the vendored art-motion canvas libraries) and the Short's own extra files
+      for (const x of EXTRA_REMOTION) cpSync(x.from, join(nrpDir, x.to), { recursive: true });
+      for (const n of readdirSync(join(HERE, "remotion"))) if (n !== "Short.tsx" && n !== "places.ts") cpSync(join(HERE, "remotion", n), join(nrpDir, n), { recursive: true });
       // a Short on the three-dimensional stage keeps its places and camera route in places.ts, and its words are measured
       const staged = existsSync(join(HERE, "remotion/places.ts"));
       if (staged) cpSync(join(HERE, "remotion/places.ts"), join(nrpDir, "places.ts"));

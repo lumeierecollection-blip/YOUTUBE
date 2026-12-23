@@ -1,0 +1,99 @@
+{
+ "note": "Delivery for the ch49 adamantium pilot (same format as the betrayed Shorts). Chunk texts joined with spaces must equal the sentence text, or the sentence is spoken whole at speed 1.0.",
+ "voice": "am_fenrir",
+ "lang": "en-us",
+ "lead_in": 0.12,
+ "lexicon": {
+  "VisionQuest": "vˈɪʒən kwˈɛst",
+  "adamantium": "ˌædəmˈæntiəm",
+  "Adamantium": "ˌædəmˈæntiəm",
+  "adamantium's": "ˌædəmˈæntiəmz",
+  "vibranium": "vaɪbɹˈeɪniəm",
+  "Paladin's": "pˈælədɪnz",
+  "Ultron": "ˈʌltɹɑn",
+  "Ultron's": "ˈʌltɹɑnz",
+  "Celestial": "səlˈɛstʃəl",
+  "Eternals": "ɪtˈɜːɹnəlz"
+ },
+ "scenes": {
+  "hook": [
+   [
+    "You'd expect Vision's vibranium body",
+    1.0,
+    0.12
+   ],
+   [
+    "to stop any bullet.",
+    0.96,
+    0.32
+   ]
+  ],
+  "shot": [
+   [
+    "In VisionQuest,",
+    1.0,
+    0.1
+   ],
+   [
+    "Paladin's rounds nearly kill him.",
+    0.95,
+    0.4
+   ]
+  ],
+  "friday": [
+   [
+    "His AI, FRIDAY, names the metal.",
+    1.0,
+    0.28
+   ],
+   [
+    "Adamantium.",
+    0.88,
+    0.42
+   ]
+  ],
+  "island": [
+   [
+    "The MCU found it in Brave New World,",
+    1.03,
+    0.12
+   ],
+   [
+    "inside the frozen Celestial from Eternals.",
+    1.0,
+    0.35
+   ]
+  ],
+  "war": [
+   [
+    "Countries nearly went to war over it.",
+    0.98,
+    0.4
+   ]
+  ],
+  "comic": [
+   [
+    "In the comics, adamantium's first job,",
+    1.03,
+    0.1
+   ],
+   [
+    "back in 1969, was Ultron's body.",
+    1.0,
+    0.4
+   ]
+  ],
+  "loop": [
+   [
+    "Ultron built Vision.",
+    0.98,
+    0.22
+   ],
+   [
+    "Now the metal Ultron wore can break him.",
+    0.94,
+    0.5
+   ]
+  ]
+ }
+}
