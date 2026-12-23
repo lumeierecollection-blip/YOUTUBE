@@ -181,16 +181,15 @@ const BA_META = {
 // ---------------------------------------------------------------- Campione d'Italia
 const CA_SRC = {
   tl: { id: "the-local-campione-2019", url: "https://www.thelocal.it/20190526/high-stakes-for-enclave-as-europes-biggest-casino-goes-bust", name: "The Local Italy (AFP), High stakes for enclave as Europe's biggest casino goes bust (2019)" },
-  lp: { id: "lonely-planet-campione", url: "https://www.lonelyplanet.com/news/swiss-city-to-italy", name: "Lonely Planet, Campione d'Italia" },
   wi: { id: "wiki-campione", url: "https://en.wikipedia.org/wiki/Campione_d%27Italia", api: "Campione d'Italia" },
 };
 const ca = mk(CA_SRC);
 const CA_CLAIMS = [
-  ca("C1", "Campione d'Italia is an Italian enclave inside Switzerland, in the canton of Ticino.", ["tl", "sovereign Italian territory inside southern Switzerland"], ["lp", "an Italian enclave in Switzerland"], ["wi", "it is an enclave surrounded by the Swiss canton of Ticino"]),
-  ca("C2", "It is on the shores of Lake Lugano and covers about one square kilometre.", ["lp", "is located on the shores of Lake Lugano"], ["tl", "one-square-kilometre sovereign Italian territory"]),
-  ca("C5", "Its roughly 2,000 inhabitants pay taxes to Italy, but almost everything else is Swiss, including the currency.", ["tl", "1,961 inhabitants"], ["lp", "around 2000 residents"], ["tl", "Inhabitants pay taxes to Italy, but almost everything else is Swiss"], ["tl", "including the currency"]),
-  ca("C6", "Its main source of income, a giant casino designed by the Swiss architect Mario Botta and called Europe's biggest, went bankrupt.", ["tl", "its main source of income"], ["tl", "biggest casino"], ["lp", "designed by Swiss architect Mario Botta, which went bankrupt"]),
-  ca("C7", "From 1 January 2020 it became part of the EU customs area.", ["lp", "carried out starting 1 January 2020"], ["tl", "part of the European Union customs area"]),
+  ca("C1", "Campione d'Italia is an Italian enclave inside Switzerland, in the canton of Ticino.", ["tl", "sovereign Italian territory inside southern Switzerland"], ["wi", "it is an enclave surrounded by the Swiss canton of Ticino"]),
+  ca("C2", "It is on the shores of Lake Lugano and covers about one square kilometre.", ["tl", "one-square-kilometre sovereign Italian territory"], ["wi", "Located on the shores of Lake Lugano"]),
+  ca("C5", "Its roughly 2,000 inhabitants pay taxes to Italy, but almost everything else is Swiss, including the currency.", ["tl", "1,961 inhabitants"], ["tl", "Inhabitants pay taxes to Italy, but almost everything else is Swiss"], ["tl", "including the currency"]),
+  ca("C6", "Its main source of income, a giant casino, went bankrupt.", ["tl", "its main source of income"], ["tl", "went bankrupt"]),
+  ca("C7", "It was due to join the EU customs area, and on 1 January 2020 it formally became part of the EU customs territory.", ["tl", "part of the European Union customs area"], ["wi", "on 1 January 2020"], ["wi", "it formally became part of the EU customs territory"]),
 ];
 const CA_C = (() => { const b = GEO_CA.campione_bbox; return [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]; })(), LANZO = GEO_CA.coords["Lanzo d'Intelvi"];
 const CA_WIDE = [(CA_C[0] + LANZO[0]) / 2, (CA_C[1] + LANZO[1]) / 2];
@@ -199,7 +198,7 @@ const CA_SLOTS = [
   { id: "hook", scene: 0, variants: [V("This town is completely surrounded by Switzerland, but it's actually part of Italy.", ["C1"]), V("This town is surrounded by Switzerland, but it's part of Italy.", ["C1"])] },
   { id: "where", scene: 1, variants: [V("It sits on the shore of Lake Lugano, and the whole thing is less than half a square mile.", ["C2"]), V("It's on Lake Lugano, and it's less than half a square mile.", ["C2"])] },
   { id: "money", scene: 2, variants: [V("Its roughly 2,000 residents pay taxes to Italy, but almost everything else is Swiss, even the money.", ["C5"]), V("Its 2,000 residents pay Italian taxes, but almost everything else is Swiss.", ["C5"])] },
-  { id: "casino", scene: 3, variants: [V("Its main source of income was a giant casino designed by a Swiss architect, until it went bankrupt.", ["C6"]), V("Its giant casino paid the bills, until it went bankrupt.", ["C6"])] },
+  { id: "casino", scene: 3, variants: [V("Its main source of income was a giant casino, until it went bankrupt.", ["C6"]), V("Its giant casino paid the bills, until it went bankrupt.", ["C6"])] },
   { id: "end", scene: 4, variants: [V("Then in January 2020, it joined the EU's customs area, while still surrounded by Switzerland.", ["C7", "C1"]), V("In 2020 it joined the EU customs area, still inside Switzerland.", ["C7", "C1"])] },
 ];
 const CA_SCENES = [
@@ -217,7 +216,7 @@ const CA_SCENES = [
 const CA_META = {
   title: "This Italian Town Is Surrounded by Switzerland",
   description: "Campione d'Italia is an Italian enclave on Lake Lugano, surrounded by Switzerland. Its residents pay taxes to Italy but almost everything else is Swiss; its giant casino went bankrupt, and in 2020 it joined the EU customs area."
-    + credits([CA_SRC.tl.url, CA_SRC.lp.url]) + "\nBoundaries: © OpenStreetMap contributors (ODbL).\n\n#Shorts #geography #maps #Italy #HiddenPast",
+    + credits([CA_SRC.tl.url]) + "\nBoundaries: © OpenStreetMap contributors (ODbL).\n\n#Shorts #geography #maps #Italy #HiddenPast",
   tags: ["Campione d'Italia", "enclave", "Italy", "Switzerland", "Lake Lugano", "border", "geography", "maps", "Hidden Past"],
 };
 
