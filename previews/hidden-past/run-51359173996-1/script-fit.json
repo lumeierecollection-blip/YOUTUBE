@@ -1,0 +1,51 @@
+{
+  "measured_wpm": 207.9,
+  "voice": "gemini:Sadaltager",
+  "sentences": [
+    {
+      "text": "This red patch is Belgium, completely surrounded by the Netherlands, and it's one of twenty-two.",
+      "scene": 0,
+      "claim_ids": [
+        "A1"
+      ]
+    },
+    {
+      "text": "Those blue holes inside them are the Netherlands again, seven Dutch pieces sitting inside the Belgian ones.",
+      "scene": 1,
+      "claim_ids": [
+        "A2"
+      ]
+    },
+    {
+      "text": "It goes back to 1198, when a local lord and a duke began carving up the land between them.",
+      "scene": 2,
+      "claim_ids": [
+        "A3"
+      ]
+    },
+    {
+      "text": "When the border was finally set in 1843, it simply skipped this cluster.",
+      "scene": 3,
+      "claim_ids": [
+        "A4"
+      ]
+    },
+    {
+      "text": "One door here has a Belgian flag on one side and a Dutch flag on the other.",
+      "scene": 4,
+      "claim_ids": [
+        "A6"
+      ]
+    }
+  ],
+  "words": 81,
+  "estimated_seconds": 27,
+  "inside_window": true,
+  "kept": [
+    "hook",
+    "holes",
+    "why",
+    "treaty",
+    "end"
+  ]
+}
