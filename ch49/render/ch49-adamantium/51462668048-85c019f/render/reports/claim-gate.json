@@ -1,0 +1,139 @@
+{
+  "checked_at": "2026-12-23T23:25:43.109Z",
+  "sources": {
+    "screencrush": {
+      "url": "https://screencrush.com/visionquest-adamantium/",
+      "chars": 7231,
+      "unreachable": null
+    },
+    "cbm": {
+      "url": "https://comicbookmovie.com/tv/marvel/vision/visionquest-episode-2-recap---a-rescue-mission-a-trap-a-major-sacrifice---spoilers-a230399",
+      "chars": 23461,
+      "unreachable": null
+    },
+    "dog": {
+      "url": "https://www.denofgeek.com/movies/captain-america-brave-new-world-ending-explained-adamantium-vibranium-red-hulk/",
+      "chars": 9735,
+      "unreachable": null
+    },
+    "wpAd": {
+      "url": "https://en.wikipedia.org/wiki/Adamantium",
+      "chars": 9292,
+      "unreachable": null
+    },
+    "wpVision": {
+      "url": "https://en.wikipedia.org/wiki/Vision_(Marvel_Cinematic_Universe)",
+      "chars": 42221,
+      "unreachable": null
+    }
+  },
+  "rows": [
+    {
+      "claim_id": "C1",
+      "source": "cbm",
+      "phrase": "vibranium frame",
+      "found": true,
+      "context": "ecialized Adamantium ammunition, which pierces Vision&#39;s vibranium frame. Vision gathers his remaining power to throw a devastating "
+    },
+    {
+      "claim_id": "C1",
+      "source": "cbm",
+      "phrase": "which pierces Vision",
+      "found": true,
+      "context": " Paladin opens fire with specialized Adamantium ammunition, which pierces Vision&#39;s vibranium frame. Vision gathers his remaining power t"
+    },
+    {
+      "claim_id": "C2",
+      "source": "screencrush",
+      "phrase": "blasts multiple holes through the normally invulnerable Vision",
+      "found": true,
+      "context": "aladin&#x2019;s henchmen. Then Paladin himself appears, and blasts multiple holes through the normally invulnerable Vision. How is that even possible? &#x201C;The bastard&#x2019;s us"
+    },
+    {
+      "claim_id": "C2",
+      "source": "screencrush",
+      "phrase": "near death and needs a timely rescue",
+      "found": true,
+      "context": "ith these adamantium rounds. Suddenly,&#xA0;Vision&#x2019;s near death and needs a timely rescue from Thomas to escape from Paladin. It&#x2019;s tough to te"
+    },
+    {
+      "claim_id": "C2",
+      "source": "cbm",
+      "phrase": "Paladin opens fire with specialized Adamantium ammunition",
+      "found": true,
+      "context": "r, only to be confronted by Paladin in full tactical armor. Paladin opens fire with specialized Adamantium ammunition, which pierces Vision&#39;s vibranium frame. Vision gathers"
+    },
+    {
+      "claim_id": "C3",
+      "source": "screencrush",
+      "phrase": "using adamantium rounds!",
+      "found": true,
+      "context": "on. How is that even possible? &#x201C;The bastard&#x2019;s using adamantium rounds!&#x201D; says one of Vision&#x2019;s A.I. allies, F.R.I.D.A."
+    },
+    {
+      "claim_id": "C3",
+      "source": "cbm",
+      "phrase": "the AI personas embedded in his programming, including F.R.I.D.A.Y.",
+      "found": true,
+      "context": " has been in hiding. Searching for new meaning, he consults the AI personas embedded in his programming, including F.R.I.D.A.Y., E.D.I.T.H., J.A.R.V.I.S., and the infamous Ultron. His dis"
+    },
+    {
+      "claim_id": "C4",
+      "source": "dog",
+      "phrase": "Tiamut",
+      "found": true,
+      "context": "t the plot of Brave New World revolves around the Celestial Tiamut, who started to emerge from the Earth at the end of Eternal"
+    },
+    {
+      "claim_id": "C4",
+      "source": "dog",
+      "phrase": "Indian Ocean",
+      "found": true,
+      "context": "rom fully hatching, leaving his body as a giant mass in the Indian Ocean. While every other Marvel entry completely ignored the fact"
+    },
+    {
+      "claim_id": "C4",
+      "source": "dog",
+      "phrase": "Celestial Island",
+      "found": true,
+      "context": "rmetal found only on Tiamut&#8217;s body, now called &#8220;Celestial Island.&#8221; That metal is adamantium, which President Ross desc"
+    },
+    {
+      "claim_id": "C5",
+      "source": "screencrush",
+      "phrase": "Japan",
+      "found": true,
+      "context": "arth wants the stuff for itself;&#xA0;the United States and Japan nearly&#xA0;go to&#xA0;war over control of adamantium, even"
+    },
+    {
+      "claim_id": "C5",
+      "source": "screencrush",
+      "phrase": "Brave New World",
+      "found": true,
+      "context": "the largely not-great 2025 MCU movie&#xA0; Captain America: Brave New World.&#xA0; Its core conflict&#xA0;centered around the battle fo"
+    },
+    {
+      "claim_id": "C6",
+      "source": "wpAd",
+      "phrase": "The Avengers #66 (July 1969)",
+      "found": true,
+      "context": "cation information Publisher Marvel Comics First appearance The Avengers #66 (July 1969) Created by Roy Thomas Barry Windsor-Smith Syd Shores In sto"
+    },
+    {
+      "claim_id": "C6",
+      "source": "wpAd",
+      "phrase": "part of supervillain Ultron",
+      "found": true,
+      "context": "and Syd Shores in The Avengers #66 (July 1969). Here, it is part of supervillain Ultron 's outer shell. [ 1 ] In the stories where it appears, the "
+    },
+    {
+      "claim_id": "C7",
+      "source": "wpVision",
+      "phrase": "created by Ultron for himself",
+      "found": true,
+      "context": "d happened. The Avengers capture a synthetic vibranium body created by Ultron for himself, powered by the Mind Stone , and bring it to Avengers Tower"
+    }
+  ],
+  "missing": 0,
+  "unverified": 0
+}
