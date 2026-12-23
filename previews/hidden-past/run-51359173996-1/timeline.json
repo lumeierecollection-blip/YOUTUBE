@@ -1,0 +1,779 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "objective": "Close on the largest Belgian enclave: red Belgium with blue Dutch holes inside",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          4.928941873643408,
+          51.438917913565895
+        ],
+        "z": 13.2
+      },
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "baarleBE",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.35,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "baarleNL",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.55,
+          "keep": true,
+          "t": 0.4
+        },
+        {
+          "k": "label",
+          "at": [
+            4.928941873643408,
+            51.438917913565895
+          ],
+          "text": "Belgium",
+          "kind": "zone",
+          "t": 0.4,
+          "dy": -40,
+          "dx": 0,
+          "keep": false
+        },
+        {
+          "k": "label",
+          "at": [
+            4.9533333299999995,
+            51.42
+          ],
+          "text": "Netherlands",
+          "kind": "country",
+          "t": 1,
+          "dy": 0,
+          "dx": 0,
+          "keep": false,
+          "w": "Netherlands"
+        },
+        {
+          "k": "label",
+          "at": [
+            4.928941873643408,
+            51.438917913565895
+          ],
+          "text": "22 Belgian pieces",
+          "kind": "zone",
+          "t": 2,
+          "dy": -110,
+          "dx": 0,
+          "keep": false,
+          "w": "twenty-two"
+        }
+      ],
+      "from": 0,
+      "to": 154,
+      "start_s": 0,
+      "end_s": 5.133333333333334
+    },
+    {
+      "id": "s2",
+      "kind": "holes",
+      "objective": "Pull out to all 22 Belgian pieces with the Dutch holes inside",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          4.92933333,
+          51.446000000000005
+        ],
+        "z": 12.9
+      },
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "baarleBE",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.35,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "baarleNL",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.55,
+          "keep": true,
+          "t": 0.4
+        },
+        {
+          "k": "label",
+          "at": [
+            4.923625451851852,
+            51.440068903703704
+          ],
+          "text": "7 Dutch pieces inside",
+          "kind": "place",
+          "t": 0.9,
+          "dy": 120,
+          "dx": 0,
+          "keep": false,
+          "w": "seven"
+        },
+        {
+          "k": "label",
+          "at": [
+            4.928941873643408,
+            51.438917913565895
+          ],
+          "text": "22 Belgian pieces",
+          "kind": "zone",
+          "t": 0.1,
+          "dy": -110,
+          "dx": 0,
+          "keep": false
+        }
+      ],
+      "from": 154,
+      "to": 311,
+      "start_s": 5.133333333333334,
+      "end_s": 10.366666666666667
+    },
+    {
+      "id": "s3",
+      "kind": "why",
+      "objective": "Higher view of the town and the countryside around it",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          4.92933333,
+          51.446000000000005
+        ],
+        "z": 12.4
+      },
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "baarleBE",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.35,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "baarleNL",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.55,
+          "keep": true,
+          "t": 0.4
+        },
+        {
+          "k": "label",
+          "at": [
+            4.93333333,
+            51.45
+          ],
+          "text": "1198: land split up",
+          "kind": "zone",
+          "t": 0.5,
+          "dy": -40,
+          "dx": 0,
+          "keep": false,
+          "w": "1198"
+        }
+      ],
+      "from": 311,
+      "to": 451,
+      "start_s": 10.366666666666667,
+      "end_s": 15.033333333333333
+    },
+    {
+      "id": "s4",
+      "kind": "treaty",
+      "objective": "Pull south: mainland Belgium below, the cluster left out of the 1843 border",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          4.92333333,
+          51.42
+        ],
+        "z": 11.6
+      },
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "baarleBE",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.35,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "baarleNL",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.55,
+          "keep": true,
+          "t": 0.4
+        },
+        {
+          "k": "label",
+          "at": [
+            4.92,
+            51.385
+          ],
+          "text": "Belgium",
+          "kind": "country",
+          "t": 0.4,
+          "dy": 0,
+          "dx": 0,
+          "keep": false,
+          "w": "border"
+        },
+        {
+          "k": "label",
+          "at": [
+            4.93333333,
+            51.45
+          ],
+          "text": "1843: the border skips it",
+          "kind": "zone",
+          "t": 0.5,
+          "dy": -40,
+          "dx": 0,
+          "keep": false,
+          "w": "1843"
+        }
+      ],
+      "from": 451,
+      "to": 583,
+      "start_s": 15.033333333333333,
+      "end_s": 19.433333333333334
+    },
+    {
+      "id": "s5",
+      "kind": "end",
+      "objective": "Slide across the centre, the front-door rule",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          4.9373333299999995,
+          51.452000000000005
+        ],
+        "z": 13.2
+      },
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "baarleBE",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.3,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "baarleNL",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.5,
+          "keep": true,
+          "t": 0.4
+        },
+        {
+          "k": "point",
+          "at": [
+            4.93333333,
+            51.45
+          ],
+          "color": "#FFD23F",
+          "r": 12,
+          "pulse": true,
+          "t": 0.3,
+          "w": "house"
+        },
+        {
+          "k": "label",
+          "at": [
+            4.93333333,
+            51.45
+          ],
+          "text": "One door, two flags",
+          "kind": "zone",
+          "t": 0.5,
+          "dy": -50,
+          "dx": 0,
+          "keep": false,
+          "w": "door"
+        }
+      ],
+      "from": 583,
+      "to": 699,
+      "start_s": 19.433333333333334,
+      "end_s": 23.3
+    }
+  ],
+  "captions": [
+    {
+      "text": "This red patch is Belgium",
+      "from": 0,
+      "to": 37,
+      "words": [
+        {
+          "text": "This",
+          "from": 0
+        },
+        {
+          "text": "red",
+          "from": 11
+        },
+        {
+          "text": "patch",
+          "from": 16
+        },
+        {
+          "text": "is",
+          "from": 22
+        },
+        {
+          "text": "Belgium",
+          "from": 28
+        }
+      ]
+    },
+    {
+      "text": "completely surrounded by the Netherlands",
+      "from": 53,
+      "to": 89,
+      "words": [
+        {
+          "text": "completely",
+          "from": 53
+        },
+        {
+          "text": "surrounded",
+          "from": 55
+        },
+        {
+          "text": "by",
+          "from": 67
+        },
+        {
+          "text": "the",
+          "from": 77
+        },
+        {
+          "text": "Netherlands",
+          "from": 81
+        }
+      ]
+    },
+    {
+      "text": "and it's one of twenty-two",
+      "from": 103,
+      "to": 128,
+      "words": [
+        {
+          "text": "and",
+          "from": 103
+        },
+        {
+          "text": "it's",
+          "from": 105
+        },
+        {
+          "text": "one",
+          "from": 110
+        },
+        {
+          "text": "of",
+          "from": 116
+        },
+        {
+          "text": "twenty-two",
+          "from": 118
+        }
+      ]
+    },
+    {
+      "text": "Those blue holes inside them",
+      "from": 154,
+      "to": 188,
+      "words": [
+        {
+          "text": "Those",
+          "from": 154
+        },
+        {
+          "text": "blue",
+          "from": 155
+        },
+        {
+          "text": "holes",
+          "from": 162
+        },
+        {
+          "text": "inside",
+          "from": 169
+        },
+        {
+          "text": "them",
+          "from": 180
+        }
+      ]
+    },
+    {
+      "text": "are the Netherlands again",
+      "from": 188,
+      "to": 218,
+      "words": [
+        {
+          "text": "are",
+          "from": 188
+        },
+        {
+          "text": "the",
+          "from": 193
+        },
+        {
+          "text": "Netherlands",
+          "from": 197
+        },
+        {
+          "text": "again",
+          "from": 203
+        }
+      ]
+    },
+    {
+      "text": "seven Dutch pieces sitting inside",
+      "from": 226,
+      "to": 278,
+      "words": [
+        {
+          "text": "seven",
+          "from": 226
+        },
+        {
+          "text": "Dutch",
+          "from": 235
+        },
+        {
+          "text": "pieces",
+          "from": 242
+        },
+        {
+          "text": "sitting",
+          "from": 251
+        },
+        {
+          "text": "inside",
+          "from": 263
+        }
+      ]
+    },
+    {
+      "text": "the Belgian ones",
+      "from": 278,
+      "to": 301,
+      "words": [
+        {
+          "text": "the",
+          "from": 278
+        },
+        {
+          "text": "Belgian",
+          "from": 284
+        },
+        {
+          "text": "ones",
+          "from": 289
+        }
+      ]
+    },
+    {
+      "text": "It goes back to 1198",
+      "from": 311,
+      "to": 350,
+      "words": [
+        {
+          "text": "It",
+          "from": 311
+        },
+        {
+          "text": "goes",
+          "from": 315
+        },
+        {
+          "text": "back",
+          "from": 319
+        },
+        {
+          "text": "to",
+          "from": 325
+        },
+        {
+          "text": "1198",
+          "from": 329
+        }
+      ]
+    },
+    {
+      "text": "when a local lord and",
+      "from": 350,
+      "to": 379,
+      "words": [
+        {
+          "text": "when",
+          "from": 350
+        },
+        {
+          "text": "a",
+          "from": 357
+        },
+        {
+          "text": "local",
+          "from": 360
+        },
+        {
+          "text": "lord",
+          "from": 366
+        },
+        {
+          "text": "and",
+          "from": 375
+        }
+      ]
+    },
+    {
+      "text": "a duke began carving up",
+      "from": 379,
+      "to": 413,
+      "words": [
+        {
+          "text": "a",
+          "from": 379
+        },
+        {
+          "text": "duke",
+          "from": 382
+        },
+        {
+          "text": "began",
+          "from": 389
+        },
+        {
+          "text": "carving",
+          "from": 398
+        },
+        {
+          "text": "up",
+          "from": 404
+        }
+      ]
+    },
+    {
+      "text": "the land between them",
+      "from": 413,
+      "to": 437,
+      "words": [
+        {
+          "text": "the",
+          "from": 413
+        },
+        {
+          "text": "land",
+          "from": 415
+        },
+        {
+          "text": "between",
+          "from": 421
+        },
+        {
+          "text": "them",
+          "from": 428
+        }
+      ]
+    },
+    {
+      "text": "When the border was finally",
+      "from": 451,
+      "to": 476,
+      "words": [
+        {
+          "text": "When",
+          "from": 451
+        },
+        {
+          "text": "the",
+          "from": 456
+        },
+        {
+          "text": "border",
+          "from": 458
+        },
+        {
+          "text": "was",
+          "from": 464
+        },
+        {
+          "text": "finally",
+          "from": 469
+        }
+      ]
+    },
+    {
+      "text": "set in 1843",
+      "from": 476,
+      "to": 514,
+      "words": [
+        {
+          "text": "set",
+          "from": 476
+        },
+        {
+          "text": "in",
+          "from": 487
+        },
+        {
+          "text": "1843",
+          "from": 492
+        }
+      ]
+    },
+    {
+      "text": "it simply skipped this cluster",
+      "from": 523,
+      "to": 562,
+      "words": [
+        {
+          "text": "it",
+          "from": 523
+        },
+        {
+          "text": "simply",
+          "from": 524
+        },
+        {
+          "text": "skipped",
+          "from": 530
+        },
+        {
+          "text": "this",
+          "from": 544
+        },
+        {
+          "text": "cluster",
+          "from": 553
+        }
+      ]
+    },
+    {
+      "text": "One door here has a",
+      "from": 583,
+      "to": 607,
+      "words": [
+        {
+          "text": "One",
+          "from": 583
+        },
+        {
+          "text": "door",
+          "from": 585
+        },
+        {
+          "text": "here",
+          "from": 590
+        },
+        {
+          "text": "has",
+          "from": 599
+        },
+        {
+          "text": "a",
+          "from": 605
+        }
+      ]
+    },
+    {
+      "text": "Belgian flag on one side",
+      "from": 607,
+      "to": 642,
+      "words": [
+        {
+          "text": "Belgian",
+          "from": 607
+        },
+        {
+          "text": "flag",
+          "from": 614
+        },
+        {
+          "text": "on",
+          "from": 623
+        },
+        {
+          "text": "one",
+          "from": 629
+        },
+        {
+          "text": "side",
+          "from": 634
+        }
+      ]
+    },
+    {
+      "text": "and a Dutch flag on",
+      "from": 642,
+      "to": 675,
+      "words": [
+        {
+          "text": "and",
+          "from": 642
+        },
+        {
+          "text": "a",
+          "from": 654
+        },
+        {
+          "text": "Dutch",
+          "from": 656
+        },
+        {
+          "text": "flag",
+          "from": 661
+        },
+        {
+          "text": "on",
+          "from": 669
+        }
+      ]
+    },
+    {
+      "text": "the other",
+      "from": 675,
+      "to": 685,
+      "words": [
+        {
+          "text": "the",
+          "from": 675
+        },
+        {
+          "text": "other",
+          "from": 678
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 699,
+  "duration_s": 23.3
+}
