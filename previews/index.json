@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-23T09:08:15.786Z",
+  "rebuilt_at": "2026-12-23T09:08:26.155Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -118,21 +118,21 @@
     {
       "key": "hidden-past",
       "agent": "agent-hidden-past",
-      "stage": "visual_complete",
-      "status": "ok",
-      "at": "2026-12-23T09:08:15.465Z",
-      "branch": "preview/hidden-past-poland-moved-us",
+      "stage": "failed",
+      "status": "failed",
+      "at": "2026-12-23T09:08:25.663Z",
+      "branch": "preview/hidden-past-northwest-angle-us",
       "commit": "28688bc4",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51293625756#artifacts)",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51293618709#artifacts)",
       "sheet": "",
       "scenes": "",
       "voice": "",
       "script": "",
-      "plan": "[scene-plan.json](hidden-past/run-51293625756-1/scene-plan.json)",
+      "plan": "",
       "qa": "",
-      "blocker": "",
+      "blocker": "https://mnopedia.org/node/6088 -> 404",
       "lastOk": "2026-12-23T09:08:15.465Z",
-      "run": "run-51293625756-1"
+      "run": "run-51293618709-1"
     },
     {
       "key": "red-space-facts",
