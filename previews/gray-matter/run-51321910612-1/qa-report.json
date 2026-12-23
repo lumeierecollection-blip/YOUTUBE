@@ -1,0 +1,143 @@
+{
+  "channel": "gray-matter",
+  "ok": true,
+  "duration_s": 29.267,
+  "width": 1080,
+  "height": 1920,
+  "fps": "30/1",
+  "audio": "aac",
+  "provisional": "hand-planned sample, not from the script engine",
+  "voice_notice": "Neural text to speech. Never presented as a human recording.",
+  "checks": [
+    {
+      "id": "duration",
+      "ok": true,
+      "detail": "29.27 s, limit 30 s, measured from the MP4"
+    },
+    {
+      "id": "resolution",
+      "ok": true,
+      "detail": "1080x1920, required 1080x1920"
+    },
+    {
+      "id": "fps",
+      "ok": true,
+      "detail": "30/1"
+    },
+    {
+      "id": "audio",
+      "ok": true,
+      "detail": "aac"
+    },
+    {
+      "id": "voice-audible",
+      "ok": true,
+      "detail": "mean volume -20.3 dB in the MP4 (silence is about -91 dB)"
+    },
+    {
+      "id": "voice-preview",
+      "ok": true,
+      "detail": "voice-preview.mp3"
+    },
+    {
+      "id": "every-scene-labelled",
+      "ok": true,
+      "detail": "6 scenes, each with structure, function/process and evidence-status labels"
+    },
+    {
+      "id": "scene-frames",
+      "ok": true,
+      "detail": "6 scene-*.jpg for 6 scenes"
+    },
+    {
+      "id": "narration-marked-provisional",
+      "ok": true,
+      "detail": "hand-planned sample, not from the script engine"
+    },
+    {
+      "id": "every-sentence-has-claim-record",
+      "ok": true,
+      "detail": "all sentences cite existing claim records"
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "sc1",
+      "treatment": "everyday-to-biology",
+      "labels": {
+        "structure": "Temporal lobe",
+        "function_or_process": "Aerobic exercise and memory",
+        "evidence_status": "CAUSAL TEST: Randomized trial, older adults"
+      },
+      "problems": []
+    },
+    {
+      "scene_id": "sc2",
+      "treatment": "region-highlight",
+      "labels": {
+        "structure": "Hippocampus",
+        "function_or_process": "Helps form new memories",
+        "evidence_status": "ESTABLISHED: Anatomy and function"
+      },
+      "problems": []
+    },
+    {
+      "scene_id": "sc3",
+      "treatment": "activity-compare",
+      "labels": {
+        "structure": "Hippocampus",
+        "function_or_process": "Volume change, two groups",
+        "evidence_status": "CAUSAL TEST: Randomized trial, one study"
+      },
+      "problems": []
+    },
+    {
+      "scene_id": "sc4",
+      "treatment": "neuron-to-spines",
+      "labels": {
+        "structure": "Pyramidal neuron, Hippocampal area CA1; dendritic spine; presynaptic terminal; receptors",
+        "function_or_process": "Synapse: more spines after running",
+        "evidence_status": "CAUSAL TEST: Measured in rats, one study"
+      },
+      "problems": []
+    },
+    {
+      "scene_id": "sc5",
+      "treatment": "mechanism-rescue",
+      "labels": {
+        "structure": "BDNF and TrkB receptors",
+        "function_or_process": "Blocking BDNF removes the learning benefit of exercise",
+        "evidence_status": "CAUSAL TEST: Animals only, one study"
+      },
+      "problems": []
+    },
+    {
+      "scene_id": "sc6",
+      "treatment": "evidence-ledger",
+      "labels": {
+        "structure": "Dendritic spines",
+        "function_or_process": "Running: more spines (rats)",
+        "evidence_status": "CAUSAL TEST: Exercise grew the hippocampus | CAUSAL TEST: BDNF needed for the learning boost | ASSOCIATION: More growth, more blood BDNF | UNCERTAIN: Does BDNF drive the growth in people?"
+      },
+      "problems": []
+    }
+  ],
+  "voice_rate": "natural, gemini:Rasalgethi, 100 wpm, playback speed 1",
+  "voice_total_s": 28.803333,
+  "anima_commit": "f0249c4fdc94cc854abcff8bf34a087e37145714",
+  "anima_bio_audit": {
+    "ok": true,
+    "errors": []
+  },
+  "mask": {
+    "area_px": 1746,
+    "bbox": [
+      202,
+      210,
+      303,
+      292
+    ]
+  },
+  "sentences_without_valid_claims": [],
+  "not_checked": "Legibility and anatomical placement are judged by looking at contact-sheet.jpg and scene-*.jpg; this script does not OCR."
+}
