@@ -1,50 +1,44 @@
 {
   "topic_slug": "death-valley-lake-manly-return-december-2026",
-  "strongest_angle": "Examine how 1.73 inches of rainfall from a December storm across Death Valley's salt flats resurrected the ephemeral Lake Manly for the third time since 2023.",
+  "strongest_angle": "Analyze how an extreme deluge in December 2026 dropped nearly a year's worth of rain in a single day, resurrecting Lake Manly across Death Valley National Park's salt flats for the third time since 2023.",
   "key_facts": [
     {
-      "fact": "A storm dropping 1.73 inches of rain at Furnace Creek in Death Valley National Park caused the ephemeral Lake Manly to re-emerge for the third time since 2023.",
+      "fact": "Death Valley National Park reopened the first 17 miles of Badwater Road on December 9, 2026, after Badwater Basin filled with water.",
+      "source_url": "https://www.nps.gov/deva/learn/news/12-9-2026.htm",
+      "source_name": "U.S. National Park Service",
+      "confidence": "high"
+    },
+    {
+      "fact": "Lake Manly in Death Valley National Park returned on December 1, 2026, after receiving nearly a year's worth of rainfall in a single day, marking the 3rd time the ephemeral lake has returned since 2023.",
       "source_url": "https://earthsky.org/earth/death-valley-lake-manly-dec-2026",
       "source_name": "EarthSky",
       "confidence": "high"
     },
     {
-      "fact": "Vast low-lying salt flats stretching across roughly 200 square miles in Death Valley National Park were transformed by the December storm.",
+      "fact": "Death Valley National Park features low-lying salt flats that stretch across roughly 200 square miles.",
       "source_url": "https://www.theguardian.com/environment/2026/dec/12/death-valley-lake-manly",
       "source_name": "The Guardian",
-      "confidence": "high"
-    },
-    {
-      "fact": "The 1.73 inches of rain delivered by the December 1-2 storm accounted for roughly 80% of Death Valley's typical annual rainfall.",
-      "source_url": "https://www.accuweather.com/en/leisure-recreation/death-valley-lake-returns-after-december-rain/1971995",
-      "source_name": "AccuWeather",
-      "confidence": "high"
+      "confidence": "medium"
     }
   ],
   "numbers": [
     {
-      "label": "Rainfall amount",
-      "value": 1.73,
-      "unit": "inches",
-      "source_url": "https://www.accuweather.com/en/leisure-recreation/death-valley-lake-returns-after-december-rain/1971995"
+      "label": "Reopened Badwater Road distance",
+      "value": 17,
+      "unit": "miles",
+      "source_url": "https://www.nps.gov/deva/learn/news/12-9-2026.htm"
+    },
+    {
+      "label": "Return occurrence count since 2023",
+      "value": 3,
+      "unit": "times",
+      "source_url": "https://earthsky.org/earth/death-valley-lake-manly-dec-2026"
     },
     {
       "label": "Salt flats area",
       "value": 200,
       "unit": "square miles",
       "source_url": "https://www.theguardian.com/environment/2026/dec/12/death-valley-lake-manly"
-    },
-    {
-      "label": "Return frequency count",
-      "value": 3,
-      "unit": "times since 2023",
-      "source_url": "https://earthsky.org/earth/death-valley-lake-manly-dec-2026"
-    },
-    {
-      "label": "Typical annual rainfall percentage",
-      "value": 80,
-      "unit": "percent",
-      "source_url": "https://www.accuweather.com/en/leisure-recreation/death-valley-lake-returns-after-december-rain/1971995"
     }
   ],
   "quotes": [],
@@ -54,23 +48,19 @@
       "kind": "place"
     },
     {
+      "name": "Badwater Road",
+      "kind": "place"
+    },
+    {
+      "name": "Badwater Basin",
+      "kind": "place"
+    },
+    {
       "name": "Lake Manly",
       "kind": "place"
     },
     {
-      "name": "Furnace Creek",
-      "kind": "place"
-    },
-    {
-      "name": "EarthSky",
-      "kind": "organization"
-    },
-    {
-      "name": "The Guardian",
-      "kind": "organization"
-    },
-    {
-      "name": "AccuWeather",
+      "name": "U.S. National Park Service",
       "kind": "organization"
     }
   ]
