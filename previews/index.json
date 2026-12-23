@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-23T09:32:01.864Z",
+  "rebuilt_at": "2026-12-23T11:16:08.480Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -137,21 +137,21 @@
     {
       "key": "red-space-facts",
       "agent": "agent-red-space-facts",
-      "stage": "finished",
-      "status": "ok",
-      "at": "2026-12-19T11:52:38.682Z",
-      "branch": "claude/preview-red-space-facts-prod1",
-      "commit": "1efacc3c",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/50483497043#artifacts)",
-      "sheet": "[contact-sheet.jpg](red-space-facts/run-50483497043-1/contact-sheet.jpg)",
-      "scenes": "[scene-s1.jpg](red-space-facts/run-50483497043-1/scene-s1.jpg) [scene-s2.jpg](red-space-facts/run-50483497043-1/scene-s2.jpg) [scene-s3.jpg](red-space-facts/run-50483497043-1/scene-s3.jpg) [scene-s4.jpg](red-space-facts/run-50483497043-1/scene-s4.jpg)",
-      "voice": "[voice-preview.mp3](red-space-facts/run-50483497043-1/voice-preview.mp3)",
-      "script": "[script-draft.md](red-space-facts/run-50483497043-1/script-draft.md)",
-      "plan": "[scene-plan.json](red-space-facts/run-50483497043-1/scene-plan.json)",
-      "qa": "[qa-report.json](red-space-facts/run-50483497043-1/qa-report.json)",
+      "stage": "started",
+      "status": "running",
+      "at": "2026-12-23T11:15:37.762Z",
+      "branch": "claude/preview-red-space-facts-batch2",
+      "commit": "6a2c0d42",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51318269639#artifacts)",
+      "sheet": "",
+      "scenes": "",
+      "voice": "",
+      "script": "",
+      "plan": "",
+      "qa": "",
       "blocker": "",
       "lastOk": "2026-12-19T11:52:38.682Z",
-      "run": "run-50483497043-1"
+      "run": "run-51318269639-1"
     },
     {
       "key": "rival-lines",
