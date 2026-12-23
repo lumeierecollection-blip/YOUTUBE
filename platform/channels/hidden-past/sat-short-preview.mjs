@@ -101,7 +101,7 @@ export default async function satShortPreview({ key, runId, tools, story }) {
 
   // US edition: an overlay with `w` (a word or phrase of the narration) appears 0.15 s before that word is spoken, measured from the voice track, instead of at
   // a fixed offset from its scene's start. The first match at or after the scene's start wins; a phrase must match consecutive words. A miss keeps `t` and is logged.
-  const tok = (x) => String(x).toLowerCase().replace(/[^a-z0-9]+/g, "");
+  const tok = (x) => String(x).toLowerCase().replace(/['’]s\b/g, "").replace(/[^a-z0-9]+/g, "");
   const keyToWords = (timeline) => {
     const words = timeline.captions.flatMap((c) => c.words || []).map((w) => ({ t: tok(w.text), from: w.from }));
     const scenes = timeline.scenes.map((sc) => ({ ...sc, overlays: (sc.overlays || []).map((o) => {
