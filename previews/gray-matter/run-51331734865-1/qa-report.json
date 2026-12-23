@@ -1,0 +1,130 @@
+{
+  "channel": "gray-matter",
+  "ok": true,
+  "duration_s": 27.767,
+  "width": 1080,
+  "height": 1920,
+  "fps": "30/1",
+  "audio": "aac",
+  "provisional": "hand-planned sample, not from the script engine",
+  "voice_notice": "Neural text to speech. Never presented as a human recording.",
+  "checks": [
+    {
+      "id": "duration",
+      "ok": true,
+      "detail": "27.77 s, limit 30 s, measured from the MP4"
+    },
+    {
+      "id": "resolution",
+      "ok": true,
+      "detail": "1080x1920, required 1080x1920"
+    },
+    {
+      "id": "fps",
+      "ok": true,
+      "detail": "30/1"
+    },
+    {
+      "id": "audio",
+      "ok": true,
+      "detail": "aac"
+    },
+    {
+      "id": "voice-audible",
+      "ok": true,
+      "detail": "mean volume -21.8 dB in the MP4 (silence is about -91 dB)"
+    },
+    {
+      "id": "voice-preview",
+      "ok": true,
+      "detail": "voice-preview.mp3"
+    },
+    {
+      "id": "every-scene-labelled",
+      "ok": true,
+      "detail": "6 scenes, each with structure, function/process and evidence-status labels"
+    },
+    {
+      "id": "scene-frames",
+      "ok": true,
+      "detail": "6 scene-*.jpg for 6 scenes"
+    },
+    {
+      "id": "narration-marked-provisional",
+      "ok": true,
+      "detail": "hand-planned sample, not from the script engine"
+    },
+    {
+      "id": "every-sentence-has-claim-record",
+      "ok": true,
+      "detail": "all sentences cite existing claim records"
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "sc1",
+      "treatment": "juggle-arc",
+      "labels": {
+        "structure": "Hands and visual tracking",
+        "function_or_process": "Learning three-ball juggling",
+        "evidence_status": "ESTABLISHED: Observed, one study"
+      },
+      "problems": []
+    },
+    {
+      "scene_id": "sc2",
+      "treatment": "skill-bars",
+      "labels": {
+        "structure": "Skill level",
+        "function_or_process": "Proficiency by age group",
+        "evidence_status": "ESTABLISHED: Compared in the study"
+      },
+      "problems": []
+    },
+    {
+      "scene_id": "sc3",
+      "treatment": "lobe-locate",
+      "labels": {
+        "structure": "Area hMT/V5",
+        "function_or_process": "Grey matter change with learning",
+        "evidence_status": "ASSOCIATION: Change linked to learning"
+      },
+      "problems": []
+    },
+    {
+      "scene_id": "sc4",
+      "treatment": "hippocampus-grow",
+      "labels": {
+        "structure": "Hippocampus (left)",
+        "function_or_process": "Temporary grey matter increase",
+        "evidence_status": "ASSOCIATION: Structural MRI, one study"
+      },
+      "problems": []
+    },
+    {
+      "scene_id": "sc5",
+      "treatment": "both-sides",
+      "labels": {
+        "structure": "Nucleus accumbens (both sides)",
+        "function_or_process": "Temporary grey matter increase",
+        "evidence_status": "ASSOCIATION: Structural MRI, one study"
+      },
+      "problems": []
+    },
+    {
+      "scene_id": "sc6",
+      "treatment": "grey-timeline",
+      "labels": {
+        "structure": "hMT/V5, hippocampus, nucleus accumbens",
+        "function_or_process": "Increase, then decrease",
+        "evidence_status": "ASSOCIATION: Temporary, older and younger learners"
+      },
+      "problems": []
+    }
+  ],
+  "voice_rate": "natural, gemini:Rasalgethi, 98.9 wpm, playback speed 1",
+  "voice_total_s": 27.286542,
+  "sentences_without_valid_claims": [],
+  "story": "Learning to juggle and the older brain",
+  "not_checked": "Legibility and anatomical placement are judged by looking at contact-sheet.jpg and scene-*.jpg; this script does not OCR."
+}
