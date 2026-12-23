@@ -1,0 +1,109 @@
+{
+  "method": "onset of the written SFX stem (3 ms RMS, first window above 25% of the local peak) compared to the cue time; level is the SFX RMS over the 250 ms after the cue against the music and voice stems before loudness normalisation",
+  "cues": 13,
+  "within_40ms": 10,
+  "checks": [
+    {
+      "t": 0.05,
+      "kind": "paper",
+      "onset_error_ms": 3.9,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -22.4
+    },
+    {
+      "t": 3.17,
+      "kind": "lowhit",
+      "onset_error_ms": 23.8,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -7.5
+    },
+    {
+      "t": 5.27,
+      "kind": "lowhit",
+      "onset_error_ms": 14.8,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -2.1
+    },
+    {
+      "t": 6.19,
+      "kind": "snap",
+      "onset_error_ms": -60.0,
+      "within_40ms": false,
+      "db_over_bed_pre_normalisation": -4.9
+    },
+    {
+      "t": 7.96,
+      "kind": "ink",
+      "onset_error_ms": -3.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -13.6
+    },
+    {
+      "t": 9.21,
+      "kind": "lowhit",
+      "onset_error_ms": -0.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": 0.4
+    },
+    {
+      "t": 10.24,
+      "kind": "paper",
+      "onset_error_ms": -51.0,
+      "within_40ms": false,
+      "db_over_bed_pre_normalisation": 7.4
+    },
+    {
+      "t": 13.06,
+      "kind": "ink",
+      "onset_error_ms": -3.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -12.1
+    },
+    {
+      "t": 15.55,
+      "kind": "lowhit",
+      "onset_error_ms": 23.8,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -8.8
+    },
+    {
+      "t": 16.5,
+      "kind": "paper",
+      "onset_error_ms": -57.0,
+      "within_40ms": false,
+      "db_over_bed_pre_normalisation": 25.5
+    },
+    {
+      "t": 18.61,
+      "kind": "snap",
+      "onset_error_ms": -0.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -11.2
+    },
+    {
+      "t": 22.56,
+      "kind": "ink",
+      "onset_error_ms": -3.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -10.9
+    },
+    {
+      "t": 24.25,
+      "kind": "lowhit",
+      "onset_error_ms": 35.8,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": 1.7
+    }
+  ],
+  "synthesised_cues": 0,
+  "log": [
+    "pinned ink: 'PEN SIGNATURE SIGNING 2.wav' fetched",
+    "kind ink: 1 usable recordings",
+    "kind lowhit: 3 usable recordings",
+    "pinned paper: 'Paper slide' fetched",
+    "pinned paper: 'paper sliding and falling gently' fetched",
+    "kind paper: 2 usable recordings",
+    "pinned snap: 'Thump.mp3' fetched",
+    "kind snap: 1 usable recordings"
+  ]
+}
