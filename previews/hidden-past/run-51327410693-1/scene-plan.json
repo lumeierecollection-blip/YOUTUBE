@@ -1,0 +1,74 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-51327410693-1",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "This piece of Minnesota is farther north than anywhere else in the lower 48, and the only road in runs through Canada. Blame a bad map.",
+      "main_point": "The Angle filled red north of the 49th parallel",
+      "visual_objective": "The Angle filled red north of the 49th parallel",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "N1",
+        "N2",
+        "N3"
+      ],
+      "start_s": 0,
+      "end_s": 8.666666666666666
+    },
+    {
+      "scene_id": "s2",
+      "narration": "In 1783, the peace treaty with Britain ran the border through this lake to its northwestern corner, then due west to the Mississippi.",
+      "main_point": "The whole lake outlined; a line from its northwest corner runs due west",
+      "visual_objective": "The whole lake outlined; a line from its northwest corner runs due west",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "N4"
+      ],
+      "start_s": 8.666666666666666,
+      "end_s": 15.366666666666667
+    },
+    {
+      "scene_id": "s3",
+      "narration": "Their map drew the lake like an egg, with one obvious corner.",
+      "main_point": "A schematic egg over the real lake: what the negotiators' map suggested",
+      "visual_objective": "A schematic egg over the real lake: what the negotiators' map suggested",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "N5"
+      ],
+      "start_s": 15.366666666666667,
+      "end_s": 19.266666666666666
+    },
+    {
+      "scene_id": "s4",
+      "narration": "So in 1818, the border ran straight down to the 49th parallel instead.",
+      "main_point": "The 1818 line drawn straight down from the corner to the 49th parallel, then west",
+      "visual_objective": "The 1818 line drawn straight down from the corner to the 49th parallel, then west",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "N7"
+      ],
+      "start_s": 19.266666666666666,
+      "end_s": 24.266666666666666
+    },
+    {
+      "scene_id": "s5",
+      "narration": "Driving here still means going through Canada and back.",
+      "main_point": "Pull back: the Angle against Canada, the road in from the north",
+      "visual_objective": "Pull back: the Angle against Canada, the road in from the north",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "N2"
+      ],
+      "start_s": 24.266666666666666,
+      "end_s": 27.833333333333332
+    }
+  ]
+}
