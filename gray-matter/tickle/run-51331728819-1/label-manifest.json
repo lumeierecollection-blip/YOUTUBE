@@ -1,0 +1,59 @@
+{
+  "note": "Labels each scene must show, from the scene data the composition renders.",
+  "scenes": [
+    {
+      "scene_id": "sc1",
+      "treatment": "touch-compare",
+      "labels": {
+        "structure": "Palm of the hand",
+        "function_or_process": "Tickle from self versus someone else",
+        "evidence_status": "ESTABLISHED: Rated in lab studies"
+      }
+    },
+    {
+      "scene_id": "sc2",
+      "treatment": "prediction-loop",
+      "labels": {
+        "structure": "Forward model (proposed)",
+        "function_or_process": "Prediction subtracts from the touch signal",
+        "evidence_status": "UNCERTAIN: A model, not a measured part"
+      }
+    },
+    {
+      "scene_id": "sc3",
+      "treatment": "robot-delay",
+      "labels": {
+        "structure": "Robot interface, left hand to right palm",
+        "function_or_process": "Tickliness rises with delay",
+        "evidence_status": "CAUSAL TEST: One robot study"
+      }
+    },
+    {
+      "scene_id": "sc4",
+      "treatment": "brain-touch-areas",
+      "labels": {
+        "structure": "Somatosensory cortex",
+        "function_or_process": "Response to self-made versus external touch",
+        "evidence_status": "ASSOCIATION: Imaging studies"
+      }
+    },
+    {
+      "scene_id": "sc5",
+      "treatment": "cerebellum-tracks",
+      "labels": {
+        "structure": "Cerebellum (right lateral cortex)",
+        "function_or_process": "Activity rises with delay",
+        "evidence_status": "ASSOCIATION: One PET study"
+      }
+    },
+    {
+      "scene_id": "sc6",
+      "treatment": "model-verdict",
+      "labels": {
+        "structure": "Cerebellum",
+        "function_or_process": "Prediction of touch, proposed",
+        "evidence_status": "ESTABLISHED: Your own touch feels weaker | CAUSAL TEST: Delay makes it tickle more | ASSOCIATION: Cerebellum tracks the delay | UNCERTAIN: Cerebellum makes the prediction"
+      }
+    }
+  ]
+}
