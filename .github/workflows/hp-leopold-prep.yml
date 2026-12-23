@@ -11,7 +11,7 @@ on:
   push:
     branches: ["hpprep/**"]
 permissions:
-  contents: read
+  contents: write   # results go to the hp-leopold-out branch (platform/longform/v2/leopold/push-out.sh); main is never written
 jobs:
   research:
     runs-on: ubuntu-latest
@@ -21,13 +21,17 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: "24" }
       - name: Snapshot the text sources
-        if: hashFiles('data/longform/hidden-past/leopold/sources/index.json') == ''
         run: node platform/longform/v2/leopold/snapshot-sources.mjs
-      - name: Index Commons candidates with licences
-        if: hashFiles('data/longform/hidden-past/leopold/commons-index.json') == ''
-        run: node platform/longform/v2/leopold/commons-discover.mjs
       - name: Build the Africa map files
         run: node platform/longform/v2/leopold/build-geo.mjs
+      - name: Index Commons candidates with licences
+        continue-on-error: true
+        timeout-minutes: 25
+        run: node platform/longform/v2/leopold/commons-discover.mjs
+      - name: Copy the results to the hp-leopold-out branch
+        if: always()
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: bash platform/longform/v2/leopold/push-out.sh research data/longform/hidden-past/leopold src/skills/remotion-render/public/lf2/hidden-past/geo
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -73,6 +77,12 @@ jobs:
               r = subprocess.run([sys.executable, "platform/production/cutout.py", src, f"src/skills/remotion-render/public/lf2/hidden-past/{c['dst']}", "--model", "birefnet-general", "--max", "1600"])
               print(("OK " if r.returncode == 0 else "FAILED ") + c["dst"], flush=True)
           PY
+      - name: Copy the pictures to the hp-leopold-out branch
+        if: always() && steps.want.outputs.run == 'yes'
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p /tmp/assets && cp src/skills/remotion-render/public/lf2/hidden-past/lp-* src/skills/remotion-render/public/lf2/hidden-past/ATTRIBUTIONS.json /tmp/assets/ 2>/dev/null || true
+          bash platform/longform/v2/leopold/push-out.sh assets /tmp/assets/.
       - uses: actions/upload-artifact@v4
         if: always() && steps.want.outputs.run == 'yes'
         with:

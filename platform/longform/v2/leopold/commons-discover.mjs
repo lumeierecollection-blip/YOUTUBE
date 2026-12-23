@@ -12,7 +12,10 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../../..");
 const UA = "HiddenPastResearch/1.0 (documentary picture research; licences recorded)";
 const API = "https://commons.wikimedia.org/w/api.php";
 const strip = (v) => String(v ?? "").replace(/<[^>]*>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
-const get = async (params) => { await new Promise((r) => setTimeout(r, 1200)); const u = new URL(API); for (const [k, v] of Object.entries({ format: "json", ...params })) u.searchParams.set(k, v); const r = await fetch(u, { headers: { "User-Agent": UA } }); if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); };
+// Commons answered HTTP 429 after 20 quick category calls (run 51205451128): 3 s between calls and a patient retry that honours Retry-After
+const get = async (params) => { const u = new URL(API); for (const [k, v] of Object.entries({ format: "json", maxlag: "5", ...params })) u.searchParams.set(k, v);
+  for (let attempt = 1; ; attempt++) { await new Promise((r) => setTimeout(r, 3000)); const r = await fetch(u, { headers: { "User-Agent": UA } }); if (r.ok) return r.json();
+    if ((r.status !== 429 && r.status < 500) || attempt >= 6) throw new Error(`HTTP ${r.status}`); const ra = Number(r.headers.get("retry-after")) || 0; await new Promise((ok) => setTimeout(ok, Math.max(ra * 1000, attempt * 20000))); } };
 const CATS = ["Congo Free State", "Atrocities of the Congo Free State", "Photographs of Leopold II of Belgium", "Portrait paintings of Leopold II of Belgium", "Caricatures of Leopold II of Belgium", "Leopold II of Belgium",
   "Henry Morton Stanley", "Portraits of Henry Morton Stanley", "Roger Casement", "Edmund Dene Morel", "George Washington Williams", "Alice Seeley Harris", "Congo Conference", "Berlin Conference", "Force Publique",
   "Anglo-Belgian India Rubber Company", "Maps of the Congo Free State", "Old maps of the Democratic Republic of the Congo", "Congo Reform Association", "King Leopold's Soliloquy", "The Story of the Congo Free State",

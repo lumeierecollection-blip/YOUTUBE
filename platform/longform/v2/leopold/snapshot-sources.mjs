@@ -22,23 +22,18 @@ export const SOURCES = [
   ["commission-1905", "https://www.gutenberg.org/cache/epub/79841/pg79841.txt", "The Congo: a report of the Commission of Enquiry appointed by the Congo Free State government (English translation, 1906), Project Gutenberg 79841"],
   ["twain-1905", "https://www.gutenberg.org/cache/epub/62739/pg62739.txt", "Mark Twain, King Leopold's Soliloquy (1905), Project Gutenberg 62739"],
   ["doyle-1909", "https://www.gutenberg.org/cache/epub/37712/pg37712.txt", "Arthur Conan Doyle, The Crime of the Congo (1909), Project Gutenberg 37712"],
-  ["berlin-act-1885", "https://en.wikisource.org/w/index.php?title=General_Act_of_the_Conference_of_Berlin&action=raw", "General Act of the Conference of Berlin, 26 February 1885 (Wikisource transcription)"],
-  ["williams-1890", "https://new.blackpast.org/?p=32709", "George Washington Williams, An Open Letter to His Serene Majesty Leopold II (18 July 1890), as transcribed by BlackPast"],
+  ["berlin-act-1885", "https://en.wikisource.org/w/index.php?title=General_Act_of_the_Berlin_Conference&action=raw", "General Act of the Conference of Berlin, 26 February 1885 (Wikisource transcription)"],
+  ["williams-1890", "https://www.blackpast.org/global-african-history/primary-documents-global-african-history/george-washington-williams-open-letter-king-leopold-congo-1890/", "George Washington Williams, An Open Letter to His Serene Majesty Leopold II (18 July 1890), as transcribed by BlackPast"],
   ["frus-1905-116", "https://history.state.gov/historicaldocuments/frus1905/d116", "Foreign Relations of the United States 1905, document 116 (US Office of the Historian)"],
   // scholarly / reference secondary
   ["origins-osu-1885", "https://origins.osu.edu/read/1885-colonial-dream-african-nightmare", "Origins (Ohio State University / Miami University), 1885: A European Colonial Dream and an African Nightmare"],
   ["breac-casement", "https://breac.nd.edu/articles/the-three-lives-of-the-casement-report-its-impact-on-official-reactions-and-popular-opinion-in-belgium/", "Breac (University of Notre Dame), The Three Lives of the Casement Report"],
-  ["britannica-cfs", "https://www.britannica.com/place/Congo-Free-State", "Encyclopaedia Britannica, Congo Free State"],
-  ["britannica-leopold", "https://www.britannica.com/biography/Leopold-II-king-of-Belgium", "Encyclopaedia Britannica, Leopold II (king of Belgium)"],
-  ["britannica-morel", "https://www.britannica.com/biography/E-D-Morel", "Encyclopaedia Britannica, E. D. Morel"],
-  ["britannica-casement", "https://www.britannica.com/biography/Roger-Casement", "Encyclopaedia Britannica, Roger Casement"],
-  ["natgeo-cfs", "https://education.nationalgeographic.org/resource/belgian-king-establishes-congo-free-state", "National Geographic Education, Belgian King Establishes Congo Free State"],
   // the present: news reports quoting the 2020 letter and the statue removal
   ["npr-2020-regrets", "https://www.npr.org/sections/live-updates-protests-for-racial-justice/2020/06/30/885178095/belgian-king-conveys-deepest-regrets-for-brutal-colonial-past-in-congo", "NPR, 30 June 2020: Belgian King Conveys 'Deepest Regrets' for Brutal Colonial Past in Congo"],
   ["euronews-2020-regrets", "https://www.euronews.com/2020/06/30/belgian-king-expresses-deepest-regret-for-colonial-era-cruelty", "Euronews, 30 June 2020: Belgian king expresses 'deepest regret' for colonial-era cruelty"],
   ["cnn-2020-regrets", "https://amp.cnn.com/cnn/2020/06/30/europe/belgium-drc-leopold-ii-regrets-scli-intl", "CNN, 30 June 2020"],
   // Wikipedia: pointers to citations only
-  ...["Congo Free State", "Leopold II of Belgium", "Atrocities in the Congo Free State", "Casement Report", "E. D. Morel", "George Washington Williams", "Congo Reform Association", "Force Publique", "Berlin Conference", "Henry Morton Stanley", "Anglo-Belgian India Rubber Company", "Alice Seeley Harris", "Belgian Congo", "International Association of the Congo", "Commission of Enquiry (Congo Free State)", "King Leopold's Soliloquy", "Roger Casement", "Statue of Leopold II, Ekeren", "Royal Museum for Central Africa", "Domaine de la Couronne", "Special Parliamentary Commission on Belgium's colonial past", "Arab–Swahili war (Congo Free State)", "Henri Morton Stanley's expedition", "Leopoldville", "Chicotte", "Congo River"]
+  ...["Congo Free State", "Leopold II of Belgium", "Atrocities in the Congo Free State", "Casement Report", "E. D. Morel", "George Washington Williams", "Congo Reform Association", "Force Publique", "Berlin Conference", "Henry Morton Stanley", "Abir Congo Company", "Alice Seeley Harris", "Belgian Congo", "International Association of the Congo", "King Leopold's Soliloquy", "Roger Casement", "Statues of Leopold II", "Royal Museum for Central Africa", "Crown Domain (Congo Free State)", "Congo Arab war", "Kinshasa", "Sjambok", "Congo River", "Elder Dempster Lines", "Antwerp", "Population decline in the Congo Free State", "Lado Enclave", "Katanga", "Belgium"]
     .map((t) => [`wp-${t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`, WP(t), `Wikipedia: ${t} (pointer to citations, not a fact source)`]),
 ];
 const index = [];
@@ -46,10 +41,16 @@ for (const [id, url, title] of SOURCES) {
   try {
     const r = await fetch(url, { headers: { "User-Agent": UA }, redirect: "follow", signal: AbortSignal.timeout(60000) });
     const body = Buffer.from(await r.arrayBuffer());
-    const ext = /action=raw|\.txt/.test(url) ? "txt" : "html";
     if (!r.ok || body.length < 500) throw new Error(`HTTP ${r.status}, ${body.length} bytes`);
-    writeFileSync(join(OUT, `${id}.${ext}`), body);
-    index.push({ id, title, url, file: `${id}.${ext}`, bytes: body.length, sha1: createHash("sha1").update(body).digest("hex"), retrieved: new Date().toISOString() });
+    let ext = "txt", keep = body;
+    if (!/action=raw|\.txt/.test(url)) {   // web pages: kept as plain text; copyrighted articles (news, scholarly) only as the sentences this episode may quote
+      const text = body.toString("utf8").replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&#39;|&rsquo;/g, "'").replace(/&quot;|&ldquo;|&rdquo;/g, '"').replace(/\s+/g, " ");
+      const PD = /^(frus|williams)/.test(id);
+      keep = Buffer.from(PD ? text : text.split(/(?<=[.!?])\s+/).filter((x) => /Leopold|Congo|Philippe|regret|colonial|statue|Casement|Morel|rubber|Stanley|Free State|Tshisekedi/i.test(x) && x.length < 600).slice(0, 60).join("\n"));
+      ext = PD ? "txt" : "excerpt.txt";
+    }
+    writeFileSync(join(OUT, `${id}.${ext}`), keep);
+    index.push({ id, title, url, file: `${id}.${ext}`, bytes: keep.length, sha1: createHash("sha1").update(body).digest("hex"), retrieved: new Date().toISOString() });
     console.log("ok", id, body.length);
   } catch (e) { index.push({ id, title, url, error: String(e.message).slice(0, 200), retrieved: new Date().toISOString() }); console.log("FAILED", id, e.message); }
   await new Promise((ok) => setTimeout(ok, 1500));
