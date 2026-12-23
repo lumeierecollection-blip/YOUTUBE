@@ -44,6 +44,13 @@ def words(t):
     return len(re.findall(r"[^\W_]+(?:['’-][^\W_]+)*", t))
 
 
+def word_at(said, phrase):
+    """Index of the phrase's first word, matched as render.py matches it: whole words only."""
+    n = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
+    t, w = [n(x) for x in said.split()], [n(x) for x in phrase.split() if n(x)]
+    return next((i for i in range(len(t) - len(w) + 1) if t[i:i + len(w)] == w), None)
+
+
 def chunks(text, speed):
     out, sp = [], speed
     for part in re.split(r"(<[\d.]+>|\{[\d.]+\}|//|/)", text):
@@ -142,13 +149,20 @@ def build(d):
             if s["bite"]:
                 plan["bites"][sid] = {"id": s["bite"]["id"], "after_chunk": len(cs) - 1, "dur": s["bite"]["dur"]}
                 bite_at, t = t, t + s["bite"]["dur"]
+            # a chapter card starts on the silence before the sentence, so the first word is still free for the next shot
+            last_word = -1 if i == 0 and ch["gap"] and s["shots"] and s["shots"][0]["kind"] == "card" else 0
             for k, h in enumerate(s["shots"]):
                 if h["at"] == "bite":
                     at = bite_at if s["bite"] else start
                 elif h["at"]:
                     pos = said.lower().find(h["at"].lower())
-                    if pos < 0:
-                        bad.append(f"{sid}: shot anchor '{h['at']}' is not in the sentence")
+                    w = word_at(said, h["at"])
+                    if w is None:
+                        bad.append(f"{sid}: shot anchor '{h['at']}' is not whole words of the sentence")
+                    elif w <= last_word:
+                        bad.append(f"{sid}: shot anchor '{h['at']}' does not come after the shot before it")
+                    else:
+                        last_word = w
                     at = start + ((bite_at if s["bite"] else t) - start) * max(pos, 0) / max(1, len(said))
                 else:
                     at = clock if i == 0 else start
