@@ -1,0 +1,41 @@
+{
+  "key": "replay-sadness",
+  "sources": [
+    {
+      "source_id": "nolenhoeksema1991",
+      "pmid": "1757671",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=1757671&retmode=text&rettype=abstract",
+      "published": "1991-11-01",
+      "doi": "10.1037//0021-843x.100.4.569",
+      "title": "Responses to depression and their effects on the duration of depressive episodes",
+      "journal": "J Abnorm Psychol",
+      "licence": "abstract only, facts only"
+    },
+    {
+      "source_id": "nolenhoeksema2008",
+      "pmid": "26158958",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=26158958&retmode=text&rettype=abstract",
+      "published": "2008-09-01",
+      "doi": "10.1111/j.1745-6924.2008.00088.x",
+      "title": "Rethinking Rumination",
+      "journal": "Perspect Psychol Sci",
+      "licence": "abstract only, facts only"
+    }
+  ],
+  "metadata": {
+    "title": "Replaying Why You Feel Low Can Keep You There",
+    "description": "Psychologists call it rumination: going over your feelings, their possible causes and what they mean. Susan Nolen-Hoeksema proposed in 1991 that ruminative responses prolong depression, and a 2008 review found well-supported evidence that rumination deepens depression and impairs problem solving, while dozens of experiments show positive distractions relieve a low mood (correlational studies were less consistent). This video does not diagnose anyone.\n\n#Shorts #Psychology #Rumination #MentalHealth #DopamineLoop\n\nSources: Nolen-Hoeksema, Journal of Abnormal Psychology, 1991 (PubMed 1757671); Nolen-Hoeksema, Wisco & Lyubomirsky, Perspectives on Psychological Science, 2008 (PubMed 26158958).\n\nIf you are struggling, please talk to someone you trust or a qualified professional.",
+    "tags": [
+      "rumination",
+      "overthinking",
+      "sadness",
+      "psychology",
+      "low mood",
+      "mental health",
+      "distraction"
+    ]
+  },
+  "narration": "reused unchanged from render/replay-sadness/51324535677 on claude/dopamine-loop-hooks-out (74daa55d562ee2b5217abed8d20c44634bab78e5)",
+  "captions_match_script": true,
+  "checks": "every claim excerpt and study-card quote matched the abstract fetched on this run"
+}
