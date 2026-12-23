@@ -1,0 +1,31 @@
+{
+  "key": "screen-night",
+  "sources": [
+    {
+      "source_id": "chang2015",
+      "pmid": "25535358",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=25535358&retmode=text&rettype=abstract",
+      "published": "2015-01-27",
+      "doi": "10.1073/pnas.1418490112",
+      "title": "Evening use of light-emitting eReaders negatively affects sleep, circadian timing, and next-morning alertness",
+      "journal": "PNAS",
+      "licence": "abstract only, facts only"
+    }
+  ],
+  "metadata": {
+    "title": "A Glowing Screen at Night Pushed People's Body Clocks Later",
+    "description": "In a 2015 PNAS study, people who read a light-emitting e-book in the hours before bed took longer to fall asleep, made less melatonin, had a later body clock and were less alert the next morning than when they read a printed book. The paper also cites a survey in which 90% of American adults used electronics within an hour of bedtime at least a few nights a week.\n\n#Shorts #Psychology #Sleep #PhoneAddiction #DopamineLoop\n\nSource: Chang, Aeschbach, Duffy & Czeisler, PNAS, 2015, doi:10.1073/pnas.1418490112 (PubMed 25535358).",
+    "tags": [
+      "blue light",
+      "screens before bed",
+      "sleep",
+      "melatonin",
+      "circadian rhythm",
+      "phone addiction",
+      "psychology"
+    ]
+  },
+  "narration": "reused unchanged from render/screen-night/51327262274 on claude/dopamine-loop-hooks-out (74daa55d562ee2b5217abed8d20c44634bab78e5)",
+  "captions_match_script": true,
+  "checks": "every claim excerpt and study-card quote matched the abstract fetched on this run"
+}
