@@ -71,8 +71,8 @@ const world = (t: number) => (
 
 const screen = (t: number) => (
   <>
-    <Type text="preserved, mind-wiped" x={90} y={240} w={900} t={t} t0={T(5, 'pr') - 0.15} size={92} color={L.ink} font="anton" hl={['mind-wiped']} hlColor={L.accent} exit={S(6) + 0.1} />
-    <Tag text="Looper" x={92} y={360} t={t} t0={T(5, 'pr') + 0.2} color="#111" bg={L.accent} exit={S(6) + 0.1} />
+    <Type text="mind-wiped heroes" x={90} y={240} w={900} t={t} t0={T(5, 'mi') - 0.15} size={92} color={L.ink} font="anton" hl={['mind-wiped']} hlColor={L.accent} exit={S(6) + 0.1} />
+    <Tag text="Looper" x={92} y={360} t={t} t0={T(5, 'mi') + 0.2} color="#111" bg={L.accent} exit={S(6) + 0.1} />
   </>
 );
 

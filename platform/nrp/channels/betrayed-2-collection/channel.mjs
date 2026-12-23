@@ -22,7 +22,7 @@ export default makeChannel({
     { sw: ["^scarlet", 0.8], cm: ["^captain", 1.8], mr: ["^monica", 2.6], ds: ["^strange", 3.6], wo: ["^wong", 4.3] },
     { lo: ["^looper", 0.05], dp: ["^deadpool", 0.6], st: ["^stuck", 1.8] },
     { go: ["^got", 0.6], cl: ["^clear", 1.6] },
-    { pr: ["^preserved", 1.6], mi: ["^mind", 2.3] },
+    { mi: ["^mind", 1.9] },
     { kn: ["^know", 1.4], wh: ["^who", 1.7] },
   ],
   CUES: [
@@ -30,7 +30,7 @@ export default makeChannel({
     { kind: "paper", i: 2, key: "sw", off: -0.4, label: "dolly along the wall", visual: "the camera dollies along the wall", level: 0.3 },
     { kind: "snap", i: 3, key: "dp", label: "Deadpool and Wolverine", visual: "their frame fills green", level: 0.35 },
     { kind: "ink", i: 4, key: "go", dur: 0.6, label: "the dashed path", visual: "a dashed path draws from the question mark" },
-    { kind: "paper", i: 5, key: "pr", off: -0.3, label: "pull back", visual: "the whole wall", level: 0.3 },
+    { kind: "paper", i: 5, key: "mi", off: -0.4, label: "pull back", visual: "the whole wall", level: 0.3 },
     { kind: "lowhit", i: 6, key: "kn", off: -0.05, label: "push in", visual: "push into the mask", level: 0.4 },
   ],
 });

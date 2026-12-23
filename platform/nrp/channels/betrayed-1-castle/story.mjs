@@ -21,7 +21,7 @@ export const MAX_VIDEO_SECONDS = 30;
 // One sentence per scene. It opens on Doom's line, answers it at the helmet, and ends on the same moment.
 export const VARIANTS = [
   [
-    S("hook", "Doom says not every person deserves to live. Watch his hand.", ["C4"]),
+    S("hook", "Doom says not every person deserves to live, so watch his hand.", ["C4"]),
     S("enter", "As the heroes enter his castle, the camera pans over his artifacts.", ["C1"]),
     S("globe", "A globe that seems to show the planet he builds.", ["C2"]),
     S("staff", "Rama-Tut's staff, which belongs to a Kang variant.", ["C3"]),

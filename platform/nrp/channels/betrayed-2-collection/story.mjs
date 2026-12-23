@@ -19,12 +19,12 @@ export const MAX_NARRATION_SECONDS = 28;
 export const MAX_VIDEO_SECONDS = 30;
 export const VARIANTS = [
   [
-    S("hook", "Tom Holland isn't in Avengers: Doomsday. Spider-Man is.", ["W1"]),
-    S("frozen", "He's frozen in green magic inside Doom's castle, masked, so Holland isn't credited.", ["W1", "W2"]),
+    S("hook", "Tom Holland isn't in Avengers: Doomsday, but Spider-Man is.", ["W1"]),
+    S("frozen", "He's frozen in green magic in Doom's castle, masked, so Holland isn't credited.", ["W1", "W2"]),
     S("wall", "Around him: Scarlet Witch, Captain Marvel, Monica Rambeau, Doctor Strange and Wong.", ["W3"]),
     S("alive", "Looper says Deadpool and Wolverine are stuck there too.", ["W4"]),
     S("why", "How Doom got Spider-Man isn't clear.", ["W5"]),
-    S("wiped", "Looper calls it a collection of preserved, mind-wiped heroes.", ["W4"]),
+    S("wiped", "Looper calls it a collection of mind-wiped heroes.", ["W4"]),
     S("close", "So this Spider-Man may not know who he is.", ["W4"]),
   ],
 ];
