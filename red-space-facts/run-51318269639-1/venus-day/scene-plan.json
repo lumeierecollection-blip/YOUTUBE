@@ -1,0 +1,85 @@
+{
+  "slug": "venus-day",
+  "composition": "RedSpaceVenusDay",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "A day on Venus is longer than its year.",
+      "treatment": "venus-hook",
+      "visual_objective": "Venus turning in the dark under the hook.",
+      "claim_ids": [
+        "v01"
+      ],
+      "start_s": 0,
+      "end_s": 3.36
+    },
+    {
+      "scene_id": "s2",
+      "narration": "It takes 243 Earth days to spin around just once.",
+      "treatment": "spin-counter",
+      "visual_objective": "A marked meridian turns with a 243-day spin ring.",
+      "claim_ids": [
+        "v01",
+        "v02"
+      ],
+      "start_s": 3.36,
+      "end_s": 7.58
+    },
+    {
+      "scene_id": "s3",
+      "narration": "But it circles the Sun in only 225.",
+      "treatment": "orbit-vs-spin-race",
+      "visual_objective": "Orbit view: the orbit ring fills to 225 while the spin ring is still short of a full turn.",
+      "claim_ids": [
+        "v01",
+        "v02"
+      ],
+      "start_s": 7.58,
+      "end_s": 10.76
+    },
+    {
+      "scene_id": "s4",
+      "narration": "And it spins backwards, so the Sun rises in the west.",
+      "treatment": "backwards-spin",
+      "visual_objective": "Venus and Earth side by side with opposite spin arrows; sunrise marked WEST on Venus.",
+      "claim_ids": [
+        "v03"
+      ],
+      "start_s": 10.76,
+      "end_s": 14.54
+    },
+    {
+      "scene_id": "s5",
+      "narration": "On the ground, it is over 460 degrees Celsius, hot enough to melt lead.",
+      "treatment": "surface-heat",
+      "visual_objective": "Temperature counts to 464 C over a glowing Venus.",
+      "claim_ids": [
+        "v04"
+      ],
+      "start_s": 14.54,
+      "end_s": 19.66
+    },
+    {
+      "scene_id": "s6",
+      "narration": "And the air presses down like being almost a kilometer underwater.",
+      "treatment": "pressure-depth",
+      "visual_objective": "White explanatory graphic: a depth column with the marker sinking to 914 m.",
+      "claim_ids": [
+        "v05"
+      ],
+      "start_s": 19.66,
+      "end_s": 22.7
+    },
+    {
+      "scene_id": "s7",
+      "narration": "So on Venus, a whole year ends before a single spin does.",
+      "treatment": "year-before-spin",
+      "visual_objective": "Both rings side by side: YEAR complete, SPIN not yet.",
+      "claim_ids": [
+        "v01"
+      ],
+      "start_s": 22.7,
+      "end_s": 28.166666666666668
+    }
+  ]
+}

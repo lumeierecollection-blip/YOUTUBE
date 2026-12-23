@@ -1,0 +1,125 @@
+{
+  "passed": true,
+  "failures": [],
+  "notes": [
+    "hypothetical claims:  (shown only in s5/s6 under HYPOTHETICAL labels)",
+    "Narration is provisional (hand-planned, not from the script engine). Voice is generated speech, not a human recording.",
+    "Checks here are mechanical. A person must still look at the frames: label overlaps, orbit proportions and texture look are not machine-verified."
+  ],
+  "duration_s": 28.224,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "frames_expected": 845,
+  "has_audio": true,
+  "voice": {
+    "engine": "Gemini TTS, natural pace",
+    "playback_speed": 1,
+    "mean_volume_db": -19,
+    "provisional_narration": true
+  },
+  "sources_fetched": [
+    "https://science.nasa.gov/venus/facts",
+    "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+    "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+  ],
+  "claims": [
+    {
+      "claim_id": "v01",
+      "editorial_status": "observation",
+      "source_url": "https://science.nasa.gov/venus/facts"
+    },
+    {
+      "claim_id": "v02",
+      "editorial_status": "observation",
+      "source_url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html"
+    },
+    {
+      "claim_id": "v03",
+      "editorial_status": "observation",
+      "source_url": "https://science.nasa.gov/venus/facts"
+    },
+    {
+      "claim_id": "v04",
+      "editorial_status": "observation",
+      "source_url": "https://science.nasa.gov/venus/facts"
+    },
+    {
+      "claim_id": "v05",
+      "editorial_status": "observation",
+      "source_url": "https://science.nasa.gov/venus/facts"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0,
+      "end_s": 3.36,
+      "voice_s": 2.8,
+      "frame_mean": 154.7,
+      "frame_std": 68.6,
+      "motion_diff_0p4s": 2.99,
+      "jpg": "scene-s1.jpg"
+    },
+    {
+      "id": "s2",
+      "start_s": 3.36,
+      "end_s": 7.58,
+      "voice_s": 3.74,
+      "frame_mean": 166.5,
+      "frame_std": 62.7,
+      "motion_diff_0p4s": 1.16,
+      "jpg": "scene-s2.jpg"
+    },
+    {
+      "id": "s3",
+      "start_s": 7.58,
+      "end_s": 10.76,
+      "voice_s": 1.82,
+      "frame_mean": 23,
+      "frame_std": 47.8,
+      "motion_diff_0p4s": 2.85,
+      "jpg": "scene-s3.jpg"
+    },
+    {
+      "id": "s4",
+      "start_s": 10.76,
+      "end_s": 14.54,
+      "voice_s": 3.06,
+      "frame_mean": 65,
+      "frame_std": 88.4,
+      "motion_diff_0p4s": 0.82,
+      "jpg": "scene-s4.jpg"
+    },
+    {
+      "id": "s5",
+      "start_s": 14.54,
+      "end_s": 19.66,
+      "voice_s": 4.44,
+      "frame_mean": 204.6,
+      "frame_std": 43.1,
+      "motion_diff_0p4s": 1.39,
+      "jpg": "scene-s5.jpg"
+    },
+    {
+      "id": "s6",
+      "start_s": 19.66,
+      "end_s": 22.7,
+      "voice_s": 3.04,
+      "frame_mean": 226.3,
+      "frame_std": 59.2,
+      "motion_diff_0p4s": 4.35,
+      "jpg": "scene-s6.jpg"
+    },
+    {
+      "id": "s7",
+      "start_s": 22.7,
+      "end_s": 28.17,
+      "voice_s": 4.32,
+      "frame_mean": 70.1,
+      "frame_std": 86.5,
+      "motion_diff_0p4s": 2.25,
+      "jpg": "scene-s7.jpg"
+    }
+  ]
+}
