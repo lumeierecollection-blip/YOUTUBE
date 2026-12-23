@@ -170,7 +170,7 @@ const BA_SCENES = [
   { kind: "houses", objective: "Back in on the town centre where the border crosses buildings", background: "satellite imagery", cam: { at: BA_TOWN, z: 13.2 },
     overlays: [...BA_FILLS(0.3), K({ k: "point", at: BA_TOWN, color: C.route, r: 12, pulse: true, t: 0.3 }, "line"), K(L(BA_TOWN, "Border through front doors", "place", 0.5, 50), "front")] },
   { kind: "end", objective: "Slide across the centre, the front-door rule", background: "satellite imagery", cam: { at: [BA_TOWN[0] + 0.004, BA_TOWN[1] + 0.002], z: 13.2 },
-    overlays: [...BA_FILLS(0.3), K(L(BA_TOWN, "One door, two flags", "zone", 0.5, -50), "door"), K(L([BA_TOWN[0] - 0.012, BA_TOWN[1] + 0.006], "Belgium", "country", 0.8), "Belgian"), K(L([BA_TOWN[0] + 0.014, BA_TOWN[1] - 0.006], "Netherlands", "country", 1.2), "Dutch")] },
+    overlays: [...BA_FILLS(0.3), K(L(BA_TOWN, "One door, two flags", "zone", 0.5, -50), "door")] },
 ];
 const BA_META = {
   title: "Why Belgium Is Scattered Inside the Netherlands",
