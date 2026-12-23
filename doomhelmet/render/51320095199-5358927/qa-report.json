@@ -1,0 +1,798 @@
+{
+ "checks": {
+  "shards": 16,
+  "picture_s": 508.733,
+  "music_trim_db": 3.6,
+  "music_below_voice_db_min": 21.0,
+  "music_below_voice_db_median": 29.9,
+  "resolution": "1920x1080",
+  "fps": "30/1",
+  "duration_s": 508.71,
+  "size_mb": 326.6,
+  "loudness_lufs": -16.04,
+  "true_peak_dbtp": -1.96,
+  "black_stretches": [],
+  "frozen_stretches": [],
+  "words_not_in_script": [
+   "ramatut",
+   "ramatut",
+   "ramatut",
+   "ramatut",
+   "ramatut",
+   "ramatut",
+   "dooms",
+   "mr",
+   "armor",
+   "modeled",
+   "dooms",
+   "when"
+  ],
+  "extra_word_count": 12,
+  "asr_issues": [
+   {
+    "take": 13,
+    "script": "too",
+    "heard": "2"
+   }
+  ],
+  "asr_spelling_variants": [
+   [
+    "ramatut",
+    "rahmatut"
+   ],
+   [
+    "number191963",
+    "no191963"
+   ],
+   [
+    "ramatuts",
+    "rahmatuts"
+   ],
+   [
+    "comics",
+    "comic"
+   ],
+   [
+    "armour",
+    "armor"
+   ],
+   [
+    "modelled",
+    "modeled"
+   ],
+   [
+    "kangs",
+    "kings"
+   ],
+   [
+    "kang",
+    "king"
+   ]
+  ],
+  "thumbnail_kb": 131,
+  "failed_checks": [
+   "asr"
+  ],
+  "passed": false,
+  "earshot_timeline": "ok",
+  "earshot_measure": "ok",
+  "earshot_sheet": "ok"
+ },
+ "transcript": [
+  {
+   "start": 0.3,
+   "end": 6.32,
+   "text": "There is a shot in Avengers, Doomsday that lasts about two seconds, Dr. Doom walks through"
+  },
+  {
+   "start": 6.32,
+   "end": 10.64,
+   "text": "his castle and on display as he passes is a broken helmet."
+  },
+  {
+   "start": 10.64,
+   "end": 13.28,
+   "text": "It belongs to Kang the Conqueror."
+  },
+  {
+   "start": 13.28,
+   "end": 19.04,
+   "text": "The man who was supposed to be the villain of this film, most people took it as a joke,"
+  },
+  {
+   "start": 19.04,
+   "end": 20.14,
+   "text": "Marvel sweeping up."
+  },
+  {
+   "start": 20.14,
+   "end": 22.54,
+   "text": "I think it is older than that."
+  },
+  {
+   "start": 22.54,
+   "end": 28.48,
+   "text": "Because in 1964, Dr. Doom himself laid down a rule about what happens to him if Kang"
+  },
+  {
+   "start": 28.48,
+   "end": 29.48,
+   "text": "dies."
+  },
+  {
+   "start": 29.48,
+   "end": 34.1,
+   "text": "If you hold that rule up against that helmet, the shelf stops being a joke."
+  },
+  {
+   "start": 34.1,
+   "end": 35.84,
+   "text": "It becomes an answer."
+  },
+  {
+   "start": 35.84,
+   "end": 43.95,
+   "text": "Full spoilers from here, for Doomsday, for Loki, and for a comic that is 62 years old."
+  },
+  {
+   "start": 43.95,
+   "end": 47.95,
+   "text": "First, what is on that shelf and how sure can we be?"
+  },
+  {
+   "start": 47.95,
+   "end": 49.27,
+   "text": "It comes early."
+  },
+  {
+   "start": 49.27,
+   "end": 54.83,
+   "text": "The Reed Richards of another earth travels to Latveria to ask Doom for help."
+  },
+  {
+   "start": 54.83,
+   "end": 58.59,
+   "text": "Universes are colliding and Reed wants to save all of them."
+  },
+  {
+   "start": 58.59,
+   "end": 64.23,
+   "text": "Doom's first instinct is simpler, destroy the other two and as he walks past his display"
+  },
+  {
+   "start": 64.23,
+   "end": 67.75,
+   "text": "he says, not everybody deserves to live."
+  },
+  {
+   "start": 67.75,
+   "end": 72.79,
+   "text": "Two objects are described by almost everyone who has written about the scene."
+  },
+  {
+   "start": 72.79,
+   "end": 76.39,
+   "text": "Kang's helmet cracked and the staff of Ramatut smashed."
+  },
+  {
+   "start": 76.39,
+   "end": 77.93,
+   "text": "The details differ."
+  },
+  {
+   "start": 77.93,
+   "end": 83.43,
+   "text": "Some call it a trophy room, others a throne room and nobody on screen says Kang's name."
+  },
+  {
+   "start": 83.43,
+   "end": 85.87,
+   "text": "So here is the honest version."
+  },
+  {
+   "start": 85.87,
+   "end": 89.15,
+   "text": "Confirmed, the objects are there and they are broken."
+  },
+  {
+   "start": 89.15,
+   "end": 92.47,
+   "text": "Implied, Doom broke them, the film never shows it."
+  },
+  {
+   "start": 92.47,
+   "end": 96.91,
+   "text": "And yes, there is a real world reason Kang is a prop now."
+  },
+  {
+   "start": 96.91,
+   "end": 103.03,
+   "text": "Jonathan Majors was found guilty of reckless assault and harassment in December 2023 and"
+  },
+  {
+   "start": 103.03,
+   "end": 104.75,
+   "text": "Marvel fired him."
+  },
+  {
+   "start": 104.75,
+   "end": 107.39,
+   "text": "That explains why the helmet is empty."
+  },
+  {
+   "start": 107.39,
+   "end": 112.31,
+   "text": "It does not explain why it is on Doom's shelf with a second trophy that tells you"
+  },
+  {
+   "start": 112.31,
+   "end": 116.37,
+   "text": "exactly where to look."
+  },
+  {
+   "start": 116.37,
+   "end": 124.37,
+   "text": "Ramatut came first before Kang had a name, Fantastic Four Number 19, 1963, Stan Lee and"
+  },
+  {
+   "start": 124.37,
+   "end": 130.13,
+   "text": "Jack Kirby, a criminal from the far future steals away to ancient Egypt and makes himself"
+  },
+  {
+   "start": 130.13,
+   "end": 131.13,
+   "text": "pharaoh."
+  },
+  {
+   "start": 131.13,
+   "end": 136.49,
+   "text": "A year later he runs into Dr. Doom who is falling through space at the time."
+  },
+  {
+   "start": 136.49,
+   "end": 138.37,
+   "text": "It was that kind of comic."
+  },
+  {
+   "start": 138.37,
+   "end": 143.23,
+   "text": "Ramatut pulls him aboard and explains how he got his time machine."
+  },
+  {
+   "start": 143.23,
+   "end": 149.87,
+   "text": "It was built he says by my ancestor Dr. Doom, then Doom has a stranger idea."
+  },
+  {
+   "start": 149.87,
+   "end": 153.15,
+   "text": "What if Ramatut and Dr. Doom are the same man?"
+  },
+  {
+   "start": 153.15,
+   "end": 157.87,
+   "text": "They could be one person at two ages and neither of them can tell."
+  },
+  {
+   "start": 157.87,
+   "end": 164.55,
+   "text": "So Ramatut's obvious plan joining forces against the Fantastic Four dies on the spot and"
+  },
+  {
+   "start": 164.55,
+   "end": 166.35,
+   "text": "it is Doom who kills it."
+  },
+  {
+   "start": 166.35,
+   "end": 170.51,
+   "text": "If either of us is slain then the other two will perish."
+  },
+  {
+   "start": 170.51,
+   "end": 171.99,
+   "text": "Remember that line."
+  },
+  {
+   "start": 171.99,
+   "end": 177.27,
+   "text": "Doom believes that if Kang's younger self is really him then killing one of them kills"
+  },
+  {
+   "start": 177.27,
+   "end": 178.27,
+   "text": "both."
+  },
+  {
+   "start": 178.27,
+   "end": 180.39,
+   "text": "Because that is who Ramatut is."
+  },
+  {
+   "start": 180.39,
+   "end": 185.23,
+   "text": "That same month in Avengers Number 8 the pharaoh turned out to be a younger Kang."
+  },
+  {
+   "start": 185.23,
+   "end": 187.43,
+   "text": "One staff, one helmet."
+  },
+  {
+   "start": 187.43,
+   "end": 191.32,
+   "text": "One man broken twice."
+  },
+  {
+   "start": 191.32,
+   "end": 192.6,
+   "text": "Kang never forgot it."
+  },
+  {
+   "start": 192.6,
+   "end": 198.32,
+   "text": "In Avengers Number 24 he is still thinking about how closely related I am to the greatest"
+  },
+  {
+   "start": 198.32,
+   "end": 200.76,
+   "text": "arch villain of all time."
+  },
+  {
+   "start": 200.76,
+   "end": 205.16,
+   "text": "Then came 1984 and Secret Wars."
+  },
+  {
+   "start": 205.16,
+   "end": 209.32,
+   "text": "Heroes and villains are dropped on a patchwork planet called Battleworld."
+  },
+  {
+   "start": 209.32,
+   "end": 214.36,
+   "text": "If that name sounds familiar, Doomsday ends with Doom ruling a world he has built from"
+  },
+  {
+   "start": 214.36,
+   "end": 215.76,
+   "text": "the wreckage."
+  },
+  {
+   "start": 215.76,
+   "end": 220.68,
+   "text": "And the next film due in December 2027 is called Secret Wars."
+  },
+  {
+   "start": 220.68,
+   "end": 226.2,
+   "text": "In issue 1 Doom has a plan of his own and flies off to follow it and one villain does"
+  },
+  {
+   "start": 226.2,
+   "end": 227.44,
+   "text": "not trust him."
+  },
+  {
+   "start": 227.44,
+   "end": 228.8,
+   "text": "It is Kang."
+  },
+  {
+   "start": 228.8,
+   "end": 233.44,
+   "text": "Though he and I are in truth much alike I'll not let him betray us."
+  },
+  {
+   "start": 233.44,
+   "end": 235.8,
+   "text": "And he shoots Doom out of the sky."
+  },
+  {
+   "start": 235.8,
+   "end": 241.52,
+   "text": "Three issues later Doom is in charge and he pays Kang back, Ultron."
+  },
+  {
+   "start": 241.52,
+   "end": 246.84,
+   "text": "Slay Kang and Kang begging says, you'll need me later you fool, Doom turns to the"
+  },
+  {
+   "start": 246.84,
+   "end": 247.96,
+   "text": "other villains."
+  },
+  {
+   "start": 247.96,
+   "end": 251.64,
+   "text": "I trust that the lesson is not lost upon the rest of you."
+  },
+  {
+   "start": 251.64,
+   "end": 253.32,
+   "text": "That is what a trophy is for."
+  },
+  {
+   "start": 253.32,
+   "end": 255.08,
+   "text": "It is not a memory."
+  },
+  {
+   "start": 255.08,
+   "end": 260.04,
+   "text": "It is a message to the next person who walks past it and notice something else."
+  },
+  {
+   "start": 260.04,
+   "end": 264.48,
+   "text": "In that comic Kang dies on Doom's order and Doom is fine."
+  },
+  {
+   "start": 264.48,
+   "end": 271.41,
+   "text": "By his own rule from 1964 they cannot be the same man."
+  },
+  {
+   "start": 271.41,
+   "end": 272.57,
+   "text": "So who is he?"
+  },
+  {
+   "start": 272.57,
+   "end": 276.37,
+   "text": "Later that same year one writer went looking for a different family."
+  },
+  {
+   "start": 276.37,
+   "end": 280.57,
+   "text": "John Byrne Fantastic Four number 273."
+  },
+  {
+   "start": 280.57,
+   "end": 286.25,
+   "text": "In the far future a bored young man explores the ruins of what he calls a most remarkable"
+  },
+  {
+   "start": 286.25,
+   "end": 287.73,
+   "text": "ancestor."
+  },
+  {
+   "start": 287.73,
+   "end": 293.17,
+   "text": "He finds a time machine, he builds it into the shape of a sphinx, and he goes to Egypt"
+  },
+  {
+   "start": 293.17,
+   "end": 295.01,
+   "text": "to be a pharaoh."
+  },
+  {
+   "start": 295.01,
+   "end": 296.97,
+   "text": "But the ruins are not dooms."
+  },
+  {
+   "start": 296.97,
+   "end": 302.13,
+   "text": "They belong to Nathaniel Richards, the father of Reed Richards, Mr. Fantastic."
+  },
+  {
+   "start": 302.13,
+   "end": 306.85,
+   "text": "In 1992 Kang even got a birth name, Nathaniel Richards."
+  },
+  {
+   "start": 306.85,
+   "end": 309.29,
+   "text": "Marvel has never fully closed the door."
+  },
+  {
+   "start": 309.29,
+   "end": 317.13,
+   "text": "In 1999 and again in 2020 the comic suggested it could be one man or both or neither."
+  },
+  {
+   "start": 317.13,
+   "end": 322.99,
+   "text": "And there is one thing Kang does owe to Doom in his modern origin, the time machine technology"
+  },
+  {
+   "start": 322.99,
+   "end": 326.77,
+   "text": "he found and a suit of armor he modeled on dooms."
+  },
+  {
+   "start": 326.77,
+   "end": 328.93,
+   "text": "So he took his tools from Doom."
+  },
+  {
+   "start": 328.93,
+   "end": 335.57,
+   "text": "And his blood most likely from the family of the man Doom hates most."
+  },
+  {
+   "start": 335.57,
+   "end": 341.29,
+   "text": "Now the films and here the evidence has been sitting in plain sight since 2023."
+  },
+  {
+   "start": 341.29,
+   "end": 346.73,
+   "text": "In Quantumania Kang was not hiding in the quantum realm, he was exiled there by other"
+  },
+  {
+   "start": 346.73,
+   "end": 349.89,
+   "text": "versions of himself, they were afraid of him."
+  },
+  {
+   "start": 349.89,
+   "end": 354.89,
+   "text": "Then he is beaten and in the credits scene a crowd of Kangs led by one called Immortus"
+  },
+  {
+   "start": 354.89,
+   "end": 361.13,
+   "text": "starts planning a war and over in Loki the time variance authority is watching them."
+  },
+  {
+   "start": 361.13,
+   "end": 364.77,
+   "text": "Season 2 ends with Mobius reporting on that work."
+  },
+  {
+   "start": 364.77,
+   "end": 369.81,
+   "text": "The Kangs were everyone's next problem, the first Kang we ever met he who remains"
+  },
+  {
+   "start": 369.81,
+   "end": 372.01,
+   "text": "had warned that this would happen."
+  },
+  {
+   "start": 372.01,
+   "end": 376.09,
+   "text": "Kill him and his variants would start a war across the multiverse."
+  },
+  {
+   "start": 376.09,
+   "end": 379.41,
+   "text": "That war never came, something got to them first."
+  },
+  {
+   "start": 379.41,
+   "end": 385.51,
+   "text": "Then comes doomsday, Loki is found dead his world heart torn out, the time variance authority"
+  },
+  {
+   "start": 385.51,
+   "end": 389.45,
+   "text": "is destroyed and Doom did it so look at who is missing."
+  },
+  {
+   "start": 389.45,
+   "end": 394.19,
+   "text": "The council seems to be gone, the people watching the council are gone."
+  },
+  {
+   "start": 394.19,
+   "end": 399.39,
+   "text": "When the last man standing has a helmet on his shelf, there is one more gap, Doom keeps"
+  },
+  {
+   "start": 399.39,
+   "end": 402.63,
+   "text": "living prisoners from across the multiverse."
+  },
+  {
+   "start": 402.63,
+   "end": 407.61,
+   "text": "According to the direct Kang is not among them, Doom collects people he can use."
+  },
+  {
+   "start": 407.61,
+   "end": 412.25,
+   "text": "For this one he kept only the helmet."
+  },
+  {
+   "start": 412.25,
+   "end": 416.07,
+   "text": "So the theory and I want to be clear that this part is mine."
+  },
+  {
+   "start": 416.07,
+   "end": 421.59,
+   "text": "For 62 years the question was whether Doom and Kang are the same man and the clearest"
+  },
+  {
+   "start": 421.59,
+   "end": 427.27,
+   "text": "test the comics ever gave us came from Doom, kill one and the other dies."
+  },
+  {
+   "start": 427.27,
+   "end": 432.45,
+   "text": "In doomsday Kang's helmet is broken and Doom is still walking, if Doom killed Kang"
+  },
+  {
+   "start": 432.45,
+   "end": 438.51,
+   "text": "he has run the test and he passed, they were never the same man, now the weak spot."
+  },
+  {
+   "start": 438.51,
+   "end": 443.57,
+   "text": "In the films, Kang's variants die without taking each other along so the old rule may"
+  },
+  {
+   "start": 443.57,
+   "end": 448.47,
+   "text": "not apply at all and nobody who made the film has said any of this."
+  },
+  {
+   "start": 448.47,
+   "end": 451.93,
+   "text": "What I am sure of is smaller and I like it more."
+  },
+  {
+   "start": 451.93,
+   "end": 458.13,
+   "text": "Think about who is standing in that room, it is Reed Richards, since 1984 the trail from"
+  },
+  {
+   "start": 458.13,
+   "end": 462.53,
+   "text": "that helmet has not led to Doom's family, it leads to his."
+  },
+  {
+   "start": 462.53,
+   "end": 467.29,
+   "text": "He is asking for help from a man who may have hunted down his own family tree and put"
+  },
+  {
+   "start": 467.29,
+   "end": 469.35,
+   "text": "a piece of it on display."
+  },
+  {
+   "start": 469.35,
+   "end": 474.93,
+   "text": "And we know how that goes, Doom betrays them, he builds his new world with the fantastic"
+  },
+  {
+   "start": 474.93,
+   "end": 476.85,
+   "text": "four as his servants."
+  },
+  {
+   "start": 476.85,
+   "end": 482.35,
+   "text": "Two things to watch before secret wars, in the comic Doom later brings Kang back to life"
+  },
+  {
+   "start": 482.35,
+   "end": 487.99,
+   "text": "and sends him home and Kevin Feige has said Kang could show up again someday because he"
+  },
+  {
+   "start": 487.99,
+   "end": 489.51,
+   "text": "did warn them."
+  },
+  {
+   "start": 489.51,
+   "end": 495.49,
+   "text": "Kang stood on Battleworld in 1984, looked up at Doom and said the one thing Reed Richards"
+  },
+  {
+   "start": 495.49,
+   "end": 500.95,
+   "text": "needed to hear, I'll not let him betray us, we had two seconds with that helmet Reed"
+  },
+  {
+   "start": 500.95,
+   "end": 502.41,
+   "text": "Richards had longer."
+  },
+  {
+   "start": 502.41,
+   "end": 504.65,
+   "text": "And he still asked Doom for help."
+  }
+ ],
+ "placed_effects": [
+  {
+   "sfx": "swell",
+   "at_s": 34.357
+  },
+  {
+   "sfx": "sub",
+   "at_s": 35.757
+  },
+  {
+   "sfx": "rumble",
+   "at_s": 41.838
+  },
+  {
+   "sfx": "rumble",
+   "at_s": 113.891
+  },
+  {
+   "sfx": "rumble",
+   "at_s": 188.867
+  },
+  {
+   "sfx": "rumble",
+   "at_s": 268.942
+  },
+  {
+   "sfx": "rumble",
+   "at_s": 333.102
+  },
+  {
+   "sfx": "rumble",
+   "at_s": 409.785
+  },
+  {
+   "sfx": "punch",
+   "at_s": 233.599
+  },
+  {
+   "sfx": "drop",
+   "at_s": 386.331
+  },
+  {
+   "sfx": "punch",
+   "at_s": 428.949
+  },
+  {
+   "sfx": "impact",
+   "at_s": 496.711
+  }
+ ],
+ "bites": [],
+ "gaps": [
+  {
+   "before": "c1a",
+   "chapter": "c1",
+   "start": 41.688,
+   "end": 44.088
+  },
+  {
+   "before": "c2a",
+   "chapter": "c2",
+   "start": 113.74133333333333,
+   "end": 116.14133333333334
+  },
+  {
+   "before": "c3a",
+   "chapter": "c3",
+   "start": 188.71733333333333,
+   "end": 191.11733333333333
+  },
+  {
+   "before": "c4a",
+   "chapter": "c4",
+   "start": 268.792,
+   "end": 271.192
+  },
+  {
+   "before": "c5a",
+   "chapter": "c5",
+   "start": 332.952,
+   "end": 335.352
+  },
+  {
+   "before": "c6a",
+   "chapter": "c6",
+   "start": 409.63466666666665,
+   "end": 412.0346666666667
+  }
+ ],
+ "episode_sha256": "9d2567137bb591aec109159a2151019d4afaa17fc6b91f661f3ca21e183b337f"
+}

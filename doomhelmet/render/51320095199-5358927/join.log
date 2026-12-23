@@ -1,0 +1,81 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-23 12:06:01.539447934 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+{
+ "shards": 16,
+ "picture_s": 508.733,
+ "music_trim_db": 3.6,
+ "music_below_voice_db_min": 21.0,
+ "music_below_voice_db_median": 29.9,
+ "resolution": "1920x1080",
+ "fps": "30/1",
+ "duration_s": 508.71,
+ "size_mb": 326.6,
+ "loudness_lufs": -16.04,
+ "true_peak_dbtp": -1.96,
+ "black_stretches": [],
+ "frozen_stretches": [],
+ "words_not_in_script": [
+  "ramatut",
+  "ramatut",
+  "ramatut",
+  "ramatut",
+  "ramatut",
+  "ramatut",
+  "dooms",
+  "mr",
+  "armor",
+  "modeled",
+  "dooms",
+  "when"
+ ],
+ "extra_word_count": 12,
+ "asr_issues": [
+  {
+   "take": 13,
+   "script": "too",
+   "heard": "2"
+  }
+ ],
+ "asr_spelling_variants": [
+  [
+   "ramatut",
+   "rahmatut"
+  ],
+  [
+   "number191963",
+   "no191963"
+  ],
+  [
+   "ramatuts",
+   "rahmatuts"
+  ],
+  [
+   "comics",
+   "comic"
+  ],
+  [
+   "armour",
+   "armor"
+  ],
+  [
+   "modelled",
+   "modeled"
+  ],
+  [
+   "kangs",
+   "kings"
+  ],
+  [
+   "kang",
+   "king"
+  ]
+ ],
+ "thumbnail_kb": 131,
+ "failed_checks": [
+  "asr"
+ ],
+ "passed": false,
+ "earshot_timeline": "ok",
+ "earshot_measure": "ok",
+ "earshot_sheet": "ok"
+}
