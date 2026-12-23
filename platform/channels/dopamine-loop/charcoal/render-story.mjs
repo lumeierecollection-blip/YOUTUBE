@@ -64,8 +64,11 @@ if (key === "left-out") {
 } else {
   // the delivered hook render's own voice track and timeline
   git("fetch", "-q", "--depth", "1", "origin", "claude/dopamine-loop-hooks-out");
-  const runs = git("ls-tree", "--name-only", "FETCH_HEAD", `render/${key}/`).toString().trim().split("\n").filter(Boolean);
-  if (runs.length !== 1) throw new Error(`expected one delivered render of ${key}, found ${runs.length}`);
+  // a story can hold more than one round; the delivered one is the newest run (highest run id) that has a voice track
+  const runs = git("ls-tree", "--name-only", "FETCH_HEAD", `render/${key}/`).toString().trim().split("\n").filter(Boolean)
+    .filter((d) => git("ls-tree", "--name-only", "FETCH_HEAD", `${d}/`).toString().includes("voice-track.mp3"))
+    .sort((a, b) => Number(b.split("/").pop()) - Number(a.split("/").pop()));
+  if (!runs.length) throw new Error(`no delivered render of ${key} with a voice track`);
   const dir = runs[0];
   const read = (f) => git("show", `FETCH_HEAD:${dir}/${f}`);
   voice = join(outDir, "voice-track.mp3"); writeFileSync(voice, read("voice-track.mp3"));
