@@ -112,7 +112,7 @@ function PredictionLoop({ data, dur, c, type, compact = false }) {
   const turn = ramp(t, 0.72, 0.86);
   const pulse = (f % 30) / 30;
   return (
-    <Board>
+    <Fig><Board>
       <LoopBox at={LOOP.motor} text="Motor command" sub="Move the hand" c={c} type={type} o={step(0)} />
       <Arrow from={[LOOP.motor[0], LOOP.motor[1] + 52]} to={[LOOP.move[0], LOOP.move[1] - 52]} c={c} o={step(1)} />
       <LoopBox at={LOOP.move} text="Movement" c={c} type={type} o={step(1)} />
@@ -137,7 +137,7 @@ function PredictionLoop({ data, dur, c, type, compact = false }) {
       </g>
       {!compact && step(2) > 0.9 ? <circle cx={LOOP.move[0]} cy={lerp(LOOP.motor[1] + 52, LOOP.touch[1] - 52, pulse)} r={12} fill={c.region} /> : null}
       {!compact ? <T x={780} y={900} text={data.modelLabel} c={c} type={type} size={28} anchor="middle" color={c.status.hypothesis} o={ramp(t, 0.8, 0.9)} /> : null}
-    </Board>
+    </Board></Fig>
   );
 }
 
@@ -150,7 +150,7 @@ function RobotDelay({ data, dur, c, type }) {
   const shown = pts.filter((_, i) => i / 20 <= draw);
   const head = shown[shown.length - 1];
   return (
-    <Board>
+    <Fig><Board>
       <g opacity={ramp(t, 0, 0.1)}>
         <rect x={60} y={60} width={300} height={260} rx={22} fill={c.soft} stroke={c.rule} strokeWidth={3} />
         <T x={210} y={110} text="Your left hand" c={c} type={type} size={28} anchor="middle" />
@@ -177,7 +177,7 @@ function RobotDelay({ data, dur, c, type }) {
         {head ? <circle cx={head[0]} cy={head[1]} r={16} fill={c.loss} /> : null}
       </g>
       <T x={540} y={410} text={data.chartNote} c={c} type={type} size={26} anchor="middle" color={c.muted} mono={false} weight={400} o={ramp(t, 0.5, 0.6)} />
-    </Board>
+    </Board></Fig>
   );
 }
 
@@ -258,18 +258,25 @@ function ModelVerdict({ data, dur, c, type, labels }) {
 
 function JuggleArc({ data, dur, c, type }) {
   const f = useCurrentFrame(), t = f / dur;
-  const ball = (phase) => { const a = (f / 22 + phase) * Math.PI * 2; return [540 + 300 * Math.sin(a), 470 - 300 * Math.abs(Math.sin(a)) * 1.2 + 140 * Math.sin(2 * a) * 0.25]; };
-  const balls = [0, 1 / 3, 2 / 3].map(ball);
-  const trail = Array.from({ length: 60 }, (_, i) => { const a = (i / 60) * Math.PI * 2; return [540 + 300 * Math.sin(a), 470 - 300 * Math.abs(Math.sin(a)) * 1.2 + 140 * Math.sin(2 * a) * 0.25]; });
+  const L = 260, R = 820, base = 560, peak = 420;
+  // Cascade: each ball crosses from one hand to the other on a parabola; three balls a third of a cycle apart.
+  const at = (p) => { const q = (p % 0.5) * 2; const goingRight = p % 1 < 0.5; const x = goingRight ? lerp(L, R, q) : lerp(R, L, q); return [x, base - 4 * peak * q * (1 - q)]; };
+  const balls = [0, 1 / 3, 2 / 3].map((ph) => at(f / 48 + ph));
+  const arcPts = (dir) => Array.from({ length: 31 }, (_, i) => { const q = i / 30; return [dir ? lerp(L, R, q) : lerp(R, L, q), base - 4 * peak * q * (1 - q) - (dir ? 0 : 0)]; });
   return (
     <Fig>
       <Board>
-        <polyline points={[...trail, trail[0]].map((p) => p.join(",")).join(" ")} fill="none" stroke={c.rule} strokeWidth={4} strokeDasharray="10 12" opacity={ramp(t, 0.05, 0.2)} />
-        {[[240, 520], [840, 520]].map(([x, y], i) => <path key={i} d={`M ${x - 90} ${y} C ${x - 60} ${y + 70} ${x + 60} ${y + 70} ${x + 90} ${y}`} fill="#FFF4EC" stroke={c.ink} strokeWidth={6} />)}
-        {balls.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={34} fill={[c.loss, c.region, c.transmitter][i]} stroke={c.ink} strokeWidth={4} opacity={ramp(t, 0.02 + i * 0.05, 0.08 + i * 0.05)} />)}
-        <T x={540} y={680} text={data.skillLabel} c={c} type={type} size={40} anchor="middle" o={ramp(t, 0.2, 0.3)} />
+        <polyline points={arcPts(true).map((p) => p.join(",")).join(" ")} fill="none" stroke={c.rule} strokeWidth={4} strokeDasharray="10 12" opacity={ramp(t, 0.05, 0.2)} />
+        {[L, R].map((x, i) => (
+          <g key={i} opacity={ramp(t, 0, 0.1)}>
+            <path d={`M ${x - 110} ${base + 20} C ${x - 80} ${base + 110} ${x + 80} ${base + 110} ${x + 110} ${base + 20}`} fill="#FFF4EC" stroke={c.ink} strokeWidth={6} />
+            <path d={`M ${x + (i ? 110 : -110)} ${base + 20} L ${x + (i ? 200 : -200)} ${base + 180}`} stroke={c.ink} strokeWidth={6} strokeLinecap="round" />
+          </g>
+        ))}
+        {balls.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={36} fill={[c.loss, c.region, c.transmitter][i]} stroke={c.ink} strokeWidth={4} opacity={ramp(t, 0.02 + i * 0.05, 0.08 + i * 0.05)} />)}
+        <T x={540} y={790} text={data.skillLabel} c={c} type={type} size={40} anchor="middle" o={ramp(t, 0.2, 0.3)} />
       </Board>
-      <div style={{ position: "absolute", left: 60, right: 60, top: 760, display: "flex", gap: 20, justifyContent: "center", opacity: ramp(t, 0.35, 0.5) }}>
+      <div style={{ position: "absolute", left: 60, right: 60, top: 840, display: "flex", gap: 20, justifyContent: "center", opacity: ramp(t, 0.35, 0.5) }}>
         {data.chips.map((chip) => <div key={chip} style={{ fontFamily: type.label.family, fontWeight: 700, fontSize: 30, color: c.regionText, border: `3px solid ${c.region}`, borderRadius: 40, padding: "10px 24px" }}>{chip}</div>)}
       </div>
     </Fig>
@@ -411,6 +418,9 @@ function ReferredTouch({ data, dur, c, type }) {
       <Board>
         <g opacity={ramp(t, 0, 0.12)}>
           <ellipse cx={300} cy={260} rx={130} ry={160} fill="#fff" stroke={c.ink} strokeWidth={6} />
+          <path d="M 172 238 L 140 290 L 176 296" fill="#fff" stroke={c.ink} strokeWidth={5} strokeLinejoin="round" />
+          <circle cx={215} cy={215} r={9} fill={c.ink} />
+          <path d="M 190 340 Q 205 350 222 342" fill="none" stroke={c.ink} strokeWidth={5} strokeLinecap="round" />
           <path d="M 230 400 L 220 470 L 120 520 L 120 900 M 370 400 L 380 470 L 520 520" fill="none" stroke={c.ink} strokeWidth={6} strokeLinejoin="round" />
           <path d="M 520 520 L 620 620" stroke={c.ink} strokeWidth={60} strokeLinecap="round" />
           <path d="M 620 620 L 740 760 L 800 760" stroke={c.anatomyMid} strokeWidth={56} strokeLinecap="round" strokeDasharray="2 18" fill="none" opacity={0.8} />
@@ -424,9 +434,9 @@ function ReferredTouch({ data, dur, c, type }) {
           </g>
         ))}
         <g opacity={ramp(t, 0.15, 0.25)}>
-          <line x1={140 - tap * 18} y1={330} x2={30} y2={420} stroke={c.ink} strokeWidth={10} strokeLinecap="round" />
-          <circle cx={190} cy={320} r={16 + tap * 10} fill={c.region} opacity={0.6} />
-          <T x={60} y={200} text="Touch on the face" c={c} type={type} size={32} color={c.regionText} />
+          <line x1={150 - tap * 18} y1={330} x2={40} y2={430} stroke={c.ink} strokeWidth={10} strokeLinecap="round" />
+          <circle cx={188} cy={322} r={16 + tap * 10} fill={c.region} opacity={0.6} />
+          <T x={30} y={60} text="Touch on the face" c={c} type={type} size={32} color={c.regionText} />
         </g>
         <T x={760} y={930} text={data.feltLabel} c={c} type={type} size={34} anchor="middle" color={c.loss} o={felt} />
       </Board>
