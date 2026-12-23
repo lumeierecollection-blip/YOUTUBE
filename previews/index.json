@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-23T11:29:41.165Z",
+  "rebuilt_at": "2026-12-23T11:29:49.366Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -118,21 +118,21 @@
     {
       "key": "hidden-past",
       "agent": "agent-hidden-past",
-      "stage": "failed",
-      "status": "failed",
-      "at": "2026-12-23T11:29:30.672Z",
-      "branch": "preview/hidden-past-kleinwalsertal-us",
+      "stage": "qa_passed",
+      "status": "ok",
+      "at": "2026-12-23T11:29:48.588Z",
+      "branch": "preview/hidden-past-poland-moved-us",
       "commit": "8949f367",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51318356105#artifacts)",
-      "sheet": "[contact-sheet.jpg](hidden-past/run-51318356105-1/contact-sheet.jpg)",
-      "scenes": "[scene-s1.jpg](hidden-past/run-51318356105-1/scene-s1.jpg) [scene-s2.jpg](hidden-past/run-51318356105-1/scene-s2.jpg) [scene-s3.jpg](hidden-past/run-51318356105-1/scene-s3.jpg) [scene-s4.jpg](hidden-past/run-51318356105-1/scene-s4.jpg)",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51318366543#artifacts)",
+      "sheet": "[contact-sheet.jpg](hidden-past/run-51318366543-1/contact-sheet.jpg)",
+      "scenes": "[scene-s1.jpg](hidden-past/run-51318366543-1/scene-s1.jpg) [scene-s2.jpg](hidden-past/run-51318366543-1/scene-s2.jpg) [scene-s3.jpg](hidden-past/run-51318366543-1/scene-s3.jpg) [scene-s4.jpg](hidden-past/run-51318366543-1/scene-s4.jpg)",
       "voice": "",
       "script": "",
-      "plan": "[scene-plan.json](hidden-past/run-51318356105-1/scene-plan.json)",
-      "qa": "[qa-report.json](hidden-past/run-51318356105-1/qa-report.json)",
-      "blocker": "QA failed: narration runs 200.7 words a minute",
-      "lastOk": "2026-12-23T11:29:29.108Z",
-      "run": "run-51318356105-1"
+      "plan": "[scene-plan.json](hidden-past/run-51318366543-1/scene-plan.json)",
+      "qa": "[qa-report.json](hidden-past/run-51318366543-1/qa-report.json)",
+      "blocker": "",
+      "lastOk": "2026-12-23T11:29:48.588Z",
+      "run": "run-51318366543-1"
     },
     {
       "key": "red-space-facts",
