@@ -1,0 +1,59 @@
+{
+  "measured_wpm": 207.9,
+  "voice": "gemini:Sadaltager",
+  "sentences": [
+    {
+      "text": "This red patch is Belgium, completely surrounded by the Netherlands, and it's one of twenty-two.",
+      "scene": 0,
+      "claim_ids": [
+        "A1"
+      ]
+    },
+    {
+      "text": "And the blue holes inside them are Dutch again, seven of them.",
+      "scene": 1,
+      "claim_ids": [
+        "A2"
+      ]
+    },
+    {
+      "text": "It goes back to 1198, when a local lord picked a side in a medieval feud.",
+      "scene": 2,
+      "claim_ids": [
+        "A3"
+      ]
+    },
+    {
+      "text": "In 1843 the border was set around the whole patchwork.",
+      "scene": 3,
+      "claim_ids": [
+        "A4"
+      ]
+    },
+    {
+      "text": "Today the line even runs straight through front doors.",
+      "scene": 4,
+      "claim_ids": [
+        "A5"
+      ]
+    },
+    {
+      "text": "At one house, there's a Belgian flag on one side of the door and a Dutch flag on the other.",
+      "scene": 5,
+      "claim_ids": [
+        "A6"
+      ]
+    }
+  ],
+  "words": 82,
+  "estimated_seconds": 27.3,
+  "inside_window": true,
+  "kept": [
+    "hook",
+    "holes",
+    "why",
+    "treaty",
+    "houses",
+    "end"
+  ]
+}
