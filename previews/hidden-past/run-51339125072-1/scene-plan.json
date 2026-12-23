@@ -1,0 +1,72 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-51339125072-1",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "This village in Austria only touches the rest of Austria at one single point, the top of this mountain.",
+      "main_point": "Close on the Sorgschrofen summit: Jungholz (red) and the rest of Austria (blue) touching at one point",
+      "visual_objective": "Close on the Sorgschrofen summit: Jungholz (red) and the rest of Austria (blue) touching at one point",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "J1"
+      ],
+      "start_s": 0,
+      "end_s": 6.866666666666666
+    },
+    {
+      "scene_id": "s2",
+      "narration": "Only about 300 people live here.",
+      "main_point": "The village close up through a light tint, with its population",
+      "visual_objective": "The village close up through a light tint, with its population",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "J5"
+      ],
+      "start_s": 6.866666666666666,
+      "end_s": 9.266666666666667
+    },
+    {
+      "scene_id": "s3",
+      "narration": "Before the euro, the village did most of its business in German marks.",
+      "main_point": "Closer on the village with the currency label",
+      "visual_objective": "Closer on the village with the currency label",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "J6"
+      ],
+      "start_s": 9.266666666666667,
+      "end_s": 12.866666666666667
+    },
+    {
+      "scene_id": "s4",
+      "narration": "It even has two zip codes, one German and one Austrian.",
+      "main_point": "Pull back to Jungholz between Germany and Austria, with the two postal codes",
+      "visual_objective": "Pull back to Jungholz between Germany and Austria, with the two postal codes",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "J7"
+      ],
+      "start_s": 12.866666666666667,
+      "end_s": 16.3
+    },
+    {
+      "scene_id": "s5",
+      "narration": "And to reach the rest of their own country, every road out of the village runs through Germany.",
+      "main_point": "The computed road from Jungholz to the rest of Austria drawn through Germany",
+      "visual_objective": "The computed road from Jungholz to the rest of Austria drawn through Germany",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "J2"
+      ],
+      "start_s": 16.3,
+      "end_s": 21.8
+    }
+  ]
+}

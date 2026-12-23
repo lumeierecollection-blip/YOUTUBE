@@ -1,0 +1,738 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "objective": "Close on the Sorgschrofen summit: Jungholz (red) and the rest of Austria (blue) touching at one point",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          10.45416667,
+          47.55983333
+        ],
+        "z": 12.6
+      },
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "jungholz",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.5,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "schattwald",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.3,
+          "keep": true,
+          "t": 0.2
+        },
+        {
+          "k": "label",
+          "at": [
+            10.44722222,
+            47.57361111
+          ],
+          "text": "Jungholz, Austria",
+          "kind": "zone",
+          "t": 0.4,
+          "dy": -40,
+          "dx": 0,
+          "keep": false
+        },
+        {
+          "k": "label",
+          "at": [
+            10.46083333,
+            47.52533333
+          ],
+          "text": "Rest of Austria",
+          "kind": "zone",
+          "t": 1.2,
+          "dy": 0,
+          "dx": 0,
+          "keep": false,
+          "w": "rest"
+        },
+        {
+          "k": "point",
+          "at": [
+            10.45416667,
+            47.55583333
+          ],
+          "color": "#FFD23F",
+          "pulse": true,
+          "t": 0.6,
+          "w": "point"
+        },
+        {
+          "k": "label",
+          "at": [
+            10.45416667,
+            47.55583333
+          ],
+          "text": "Sorgschrofen summit",
+          "kind": "place",
+          "t": 0.9,
+          "dy": 44,
+          "dx": 120,
+          "keep": false,
+          "w": "mountain"
+        },
+        {
+          "k": "label",
+          "at": [
+            10.48916667,
+            47.55183333
+          ],
+          "text": "Germany",
+          "kind": "country",
+          "t": 1.6,
+          "dy": 0,
+          "dx": 0,
+          "keep": false
+        }
+      ],
+      "from": 0,
+      "to": 206,
+      "start_s": 0,
+      "end_s": 6.866666666666666
+    },
+    {
+      "id": "s2",
+      "kind": "people",
+      "objective": "The village close up through a light tint, with its population",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          10.44722222,
+          47.57361111
+        ],
+        "z": 12.9
+      },
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "jungholz",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.3,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            10.44722222,
+            47.57361111
+          ],
+          "text": "About 300 people",
+          "kind": "zone",
+          "t": 0.4,
+          "dy": -60,
+          "dx": 0,
+          "keep": false,
+          "w": "300"
+        },
+        {
+          "k": "label",
+          "at": [
+            10.48222222,
+            47.56161111
+          ],
+          "text": "Germany",
+          "kind": "country",
+          "t": 1,
+          "dy": 0,
+          "dx": 0,
+          "keep": false
+        }
+      ],
+      "from": 206,
+      "to": 278,
+      "start_s": 6.866666666666666,
+      "end_s": 9.266666666666667
+    },
+    {
+      "id": "s3",
+      "kind": "mark",
+      "objective": "Closer on the village with the currency label",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          10.443222220000001,
+          47.57661111
+        ],
+        "z": 13.2
+      },
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "jungholz",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.3,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            10.44722222,
+            47.57361111
+          ],
+          "text": "Paid in German marks",
+          "kind": "zone",
+          "t": 0.4,
+          "dy": -60,
+          "dx": 0,
+          "keep": false,
+          "w": "marks"
+        }
+      ],
+      "from": 278,
+      "to": 386,
+      "start_s": 9.266666666666667,
+      "end_s": 12.866666666666667
+    },
+    {
+      "id": "s4",
+      "kind": "zip",
+      "objective": "Pull back to Jungholz between Germany and Austria, with the two postal codes",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          10.454027775,
+          47.54347222
+        ],
+        "z": 11.9
+      },
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "jungholz",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.3,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "schattwald",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.18,
+          "keep": true,
+          "t": 0.2
+        },
+        {
+          "k": "label",
+          "at": [
+            10.44722222,
+            47.57361111
+          ],
+          "text": "German and Austrian zip codes",
+          "kind": "zone",
+          "t": 0.4,
+          "dy": -60,
+          "dx": 0,
+          "keep": false,
+          "w": "zip"
+        },
+        {
+          "k": "label",
+          "at": [
+            10.507222220000001,
+            47.54861111
+          ],
+          "text": "Germany",
+          "kind": "country",
+          "t": 0.8,
+          "dy": 0,
+          "dx": 0,
+          "keep": false
+        },
+        {
+          "k": "label",
+          "at": [
+            10.49083333,
+            47.49333333
+          ],
+          "text": "Austria",
+          "kind": "country",
+          "t": 1,
+          "dy": 0,
+          "dx": 0,
+          "keep": false
+        }
+      ],
+      "from": 386,
+      "to": 489,
+      "start_s": 12.866666666666667,
+      "end_s": 16.3
+    },
+    {
+      "id": "s5",
+      "kind": "road",
+      "objective": "The computed road from Jungholz to the rest of Austria drawn through Germany",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          10.454027775,
+          47.55747222
+        ],
+        "z": 11.7
+      },
+      "overlays": [
+        {
+          "k": "fill",
+          "geo": "jungholz",
+          "color": "#E5484D",
+          "outline": "#FFFFFF",
+          "opacity": 0.3,
+          "keep": true,
+          "t": 0.1
+        },
+        {
+          "k": "fill",
+          "geo": "schattwald",
+          "color": "#58A6FF",
+          "outline": "#FFFFFF",
+          "opacity": 0.18,
+          "keep": true,
+          "t": 0.2
+        },
+        {
+          "k": "line",
+          "geo": "jungholzRoute",
+          "color": "#FFD23F",
+          "width": 7,
+          "d": 2.2,
+          "t": 0.2,
+          "arrow": true,
+          "w": "road"
+        },
+        {
+          "k": "label",
+          "at": [
+            10.384303000000001,
+            47.532157
+          ],
+          "text": "Through Germany",
+          "kind": "place",
+          "t": 0.6,
+          "dy": 0,
+          "dx": 0,
+          "keep": false,
+          "w": "Germany"
+        },
+        {
+          "k": "label",
+          "at": [
+            10.46083333,
+            47.52533333
+          ],
+          "text": "Rest of Austria",
+          "kind": "zone",
+          "t": 0.4,
+          "dy": 0,
+          "dx": 0,
+          "keep": false
+        }
+      ],
+      "from": 489,
+      "to": 654,
+      "start_s": 16.3,
+      "end_s": 21.8
+    }
+  ],
+  "captions": [
+    {
+      "text": "This village in Austria only",
+      "from": 0,
+      "to": 55,
+      "words": [
+        {
+          "text": "This",
+          "from": 0
+        },
+        {
+          "text": "village",
+          "from": 13
+        },
+        {
+          "text": "in",
+          "from": 23
+        },
+        {
+          "text": "Austria",
+          "from": 31
+        },
+        {
+          "text": "only",
+          "from": 41
+        }
+      ]
+    },
+    {
+      "text": "touches the rest of Austria",
+      "from": 55,
+      "to": 98,
+      "words": [
+        {
+          "text": "touches",
+          "from": 55
+        },
+        {
+          "text": "the",
+          "from": 68
+        },
+        {
+          "text": "rest",
+          "from": 74
+        },
+        {
+          "text": "of",
+          "from": 83
+        },
+        {
+          "text": "Austria",
+          "from": 88
+        }
+      ]
+    },
+    {
+      "text": "at one single point the",
+      "from": 98,
+      "to": 163,
+      "words": [
+        {
+          "text": "at",
+          "from": 98
+        },
+        {
+          "text": "one",
+          "from": 108
+        },
+        {
+          "text": "single",
+          "from": 119
+        },
+        {
+          "text": "point",
+          "from": 135
+        },
+        {
+          "text": "the",
+          "from": 158
+        }
+      ]
+    },
+    {
+      "text": "top of this mountain",
+      "from": 163,
+      "to": 190,
+      "words": [
+        {
+          "text": "top",
+          "from": 163
+        },
+        {
+          "text": "of",
+          "from": 170
+        },
+        {
+          "text": "this",
+          "from": 173
+        },
+        {
+          "text": "mountain",
+          "from": 176
+        }
+      ]
+    },
+    {
+      "text": "Only about 300 people live",
+      "from": 206,
+      "to": 256,
+      "words": [
+        {
+          "text": "Only",
+          "from": 206
+        },
+        {
+          "text": "about",
+          "from": 210
+        },
+        {
+          "text": "300",
+          "from": 215
+        },
+        {
+          "text": "people",
+          "from": 228
+        },
+        {
+          "text": "live",
+          "from": 247
+        }
+      ]
+    },
+    {
+      "text": "here",
+      "from": 256,
+      "to": 267,
+      "words": [
+        {
+          "text": "here",
+          "from": 256
+        }
+      ]
+    },
+    {
+      "text": "Before the euro the village",
+      "from": 278,
+      "to": 309,
+      "words": [
+        {
+          "text": "Before",
+          "from": 278
+        },
+        {
+          "text": "the",
+          "from": 282
+        },
+        {
+          "text": "euro",
+          "from": 288
+        },
+        {
+          "text": "the",
+          "from": 302
+        },
+        {
+          "text": "village",
+          "from": 305
+        }
+      ]
+    },
+    {
+      "text": "did most of its business",
+      "from": 309,
+      "to": 340,
+      "words": [
+        {
+          "text": "did",
+          "from": 309
+        },
+        {
+          "text": "most",
+          "from": 317
+        },
+        {
+          "text": "of",
+          "from": 323
+        },
+        {
+          "text": "its",
+          "from": 329
+        },
+        {
+          "text": "business",
+          "from": 332
+        }
+      ]
+    },
+    {
+      "text": "in German marks",
+      "from": 340,
+      "to": 371,
+      "words": [
+        {
+          "text": "in",
+          "from": 340
+        },
+        {
+          "text": "German",
+          "from": 347
+        },
+        {
+          "text": "marks",
+          "from": 356
+        }
+      ]
+    },
+    {
+      "text": "It even has two zip",
+      "from": 386,
+      "to": 411,
+      "words": [
+        {
+          "text": "It",
+          "from": 386
+        },
+        {
+          "text": "even",
+          "from": 387
+        },
+        {
+          "text": "has",
+          "from": 391
+        },
+        {
+          "text": "two",
+          "from": 395
+        },
+        {
+          "text": "zip",
+          "from": 401
+        }
+      ]
+    },
+    {
+      "text": "codes one German and one",
+      "from": 411,
+      "to": 458,
+      "words": [
+        {
+          "text": "codes",
+          "from": 411
+        },
+        {
+          "text": "one",
+          "from": 430
+        },
+        {
+          "text": "German",
+          "from": 434
+        },
+        {
+          "text": "and",
+          "from": 443
+        },
+        {
+          "text": "one",
+          "from": 454
+        }
+      ]
+    },
+    {
+      "text": "Austrian",
+      "from": 458,
+      "to": 475,
+      "words": [
+        {
+          "text": "Austrian",
+          "from": 458
+        }
+      ]
+    },
+    {
+      "text": "And to reach the rest",
+      "from": 489,
+      "to": 514,
+      "words": [
+        {
+          "text": "And",
+          "from": 489
+        },
+        {
+          "text": "to",
+          "from": 493
+        },
+        {
+          "text": "reach",
+          "from": 496
+        },
+        {
+          "text": "the",
+          "from": 500
+        },
+        {
+          "text": "rest",
+          "from": 505
+        }
+      ]
+    },
+    {
+      "text": "of their own country every",
+      "from": 514,
+      "to": 561,
+      "words": [
+        {
+          "text": "of",
+          "from": 514
+        },
+        {
+          "text": "their",
+          "from": 519
+        },
+        {
+          "text": "own",
+          "from": 522
+        },
+        {
+          "text": "country",
+          "from": 529
+        },
+        {
+          "text": "every",
+          "from": 553
+        }
+      ]
+    },
+    {
+      "text": "road out of the village",
+      "from": 561,
+      "to": 590,
+      "words": [
+        {
+          "text": "road",
+          "from": 561
+        },
+        {
+          "text": "out",
+          "from": 572
+        },
+        {
+          "text": "of",
+          "from": 578
+        },
+        {
+          "text": "the",
+          "from": 581
+        },
+        {
+          "text": "village",
+          "from": 583
+        }
+      ]
+    },
+    {
+      "text": "runs through Germany",
+      "from": 590,
+      "to": 625,
+      "words": [
+        {
+          "text": "runs",
+          "from": 590
+        },
+        {
+          "text": "through",
+          "from": 602
+        },
+        {
+          "text": "Germany",
+          "from": 610
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 654,
+  "duration_s": 21.8
+}
