@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-23T14:00:40.344Z",
+  "rebuilt_at": "2026-12-23T14:00:41.984Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -118,9 +118,9 @@
     {
       "key": "hidden-past",
       "agent": "agent-hidden-past",
-      "stage": "script_complete",
-      "status": "ok",
-      "at": "2026-12-23T14:00:40.085Z",
+      "stage": "script_approved",
+      "status": "pending",
+      "at": "2026-12-23T14:00:41.705Z",
       "branch": "preview/hidden-past-poland-moved-us",
       "commit": "9a1152ef",
       "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51349826297#artifacts)",
@@ -131,7 +131,7 @@
       "plan": "",
       "qa": "",
       "blocker": "",
-      "lastOk": "2026-12-23T14:00:40.085Z",
+      "lastOk": "2026-12-23T14:00:28.147Z",
       "run": "run-51349826297-1"
     },
     {
