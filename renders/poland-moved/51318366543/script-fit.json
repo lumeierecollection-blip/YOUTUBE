@@ -1,0 +1,76 @@
+{
+  "measured_wpm": 207.9,
+  "voice": "gemini:Sadaltager",
+  "sentences": [
+    {
+      "text": "This was Poland before World War Two, and this is Poland after it.",
+      "scene": 0,
+      "claim_ids": [
+        "P2"
+      ]
+    },
+    {
+      "text": "The whole country moved west.",
+      "scene": 0,
+      "claim_ids": [
+        "P2"
+      ]
+    },
+    {
+      "text": "At Yalta, the Allies moved its eastern border to the Curzon Line.",
+      "scene": 1,
+      "claim_ids": [
+        "P1"
+      ]
+    },
+    {
+      "text": "The orange part went to the Soviet Union, Lwów included.",
+      "scene": 2,
+      "claim_ids": [
+        "P1",
+        "P3"
+      ]
+    },
+    {
+      "text": "In return, Poland was promised land in the north and west.",
+      "scene": 3,
+      "claim_ids": [
+        "P2"
+      ]
+    },
+    {
+      "text": "At Potsdam, that became German land east of the Oder and Neisse rivers.",
+      "scene": 3,
+      "claim_ids": [
+        "P4"
+      ]
+    },
+    {
+      "text": "Lwów's great library, the Ossolineum, was moved here, to Wrocław.",
+      "scene": 4,
+      "claim_ids": [
+        "P5"
+      ]
+    },
+    {
+      "text": "On paper, that western border was only temporary.",
+      "scene": 5,
+      "claim_ids": [
+        "P6"
+      ]
+    }
+  ],
+  "words": 82,
+  "estimated_seconds": 27.3,
+  "inside_window": true,
+  "kept": [
+    "library",
+    "hook",
+    "moved",
+    "yalta",
+    "lost",
+    "gain",
+    "potsdam",
+    "end"
+  ]
+}
