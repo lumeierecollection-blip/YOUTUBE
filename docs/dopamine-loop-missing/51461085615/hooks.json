@@ -1,0 +1,121 @@
+[
+ {
+  "hook": "You remember exactly why you left. You'd never go back. And at two in the morning, you miss them so much it hurts.",
+  "hookscore": {
+   "hook": "You remember exactly why you left. You'd never go back. And at two in the morning, you miss them so much it hurts.",
+   "properties": {
+    "SPECIFICITY": 41,
+    "ADDRESS": 100,
+    "STAKES": 48,
+    "CURIOSITY": 41,
+    "BREVITY": 100
+   },
+   "verdict": 56,
+   "band": "WORKABLE",
+   "formula": "The Impossible Claim"
+  },
+  "levers": [
+   "opens on an experience, not science",
+   "emotional mirror",
+   "conflict (want + obstacle)",
+   "relatability",
+   "pattern + surprise",
+   "confirms the title's promise"
+  ],
+  "combined": 74,
+  "selected": true
+ },
+ {
+  "hook": "Why does your mind keep playing the good parts of the person who hurt you most?",
+  "hookscore": {
+   "hook": "Why does your mind keep playing the good parts of the person who hurt you most?",
+   "properties": {
+    "SPECIFICITY": 18,
+    "ADDRESS": 96,
+    "STAKES": 22,
+    "CURIOSITY": 59,
+    "BREVITY": 100
+   },
+   "verdict": 43,
+   "band": "WEAK",
+   "formula": "The Question"
+  },
+  "levers": [
+   "opens on an experience, not science",
+   "curiosity gap",
+   "emotional mirror",
+   "confirms the title's promise"
+  ],
+  "combined": 51,
+  "selected": false
+ },
+ {
+  "hook": "Missing them doesn't mean you made the wrong choice. It means something else is going on.",
+  "hookscore": {
+   "hook": "Missing them doesn't mean you made the wrong choice. It means something else is going on.",
+   "properties": {
+    "SPECIFICITY": 40,
+    "ADDRESS": 76,
+    "STAKES": 22,
+    "CURIOSITY": 24,
+    "BREVITY": 100
+   },
+   "verdict": 40,
+   "band": "WEAK",
+   "formula": "Unclassified"
+  },
+  "levers": [
+   "opens on an experience, not science",
+   "curiosity gap",
+   "relatability",
+   "confirms the title's promise"
+  ],
+  "combined": 50,
+  "selected": false
+ },
+ {
+  "hook": "Your memory is quietly rewriting your ex, and it's on their side.",
+  "hookscore": {
+   "hook": "Your memory is quietly rewriting your ex, and it's on their side.",
+   "properties": {
+    "SPECIFICITY": 34,
+    "ADDRESS": 96,
+    "STAKES": 22,
+    "CURIOSITY": 24,
+    "BREVITY": 100
+   },
+   "verdict": 42,
+   "band": "WEAK",
+   "formula": "Unclassified"
+  },
+  "levers": [
+   "opens on an experience, not science",
+   "curiosity gap",
+   "pattern + surprise"
+  ],
+  "combined": 43,
+  "selected": false
+ },
+ {
+  "hook": "The bad memories fade faster than the good ones. That's not a feeling. It's measurable.",
+  "hookscore": {
+   "hook": "The bad memories fade faster than the good ones. That's not a feeling. It's measurable.",
+   "properties": {
+    "SPECIFICITY": 46,
+    "ADDRESS": 26,
+    "STAKES": 22,
+    "CURIOSITY": 24,
+    "BREVITY": 100
+   },
+   "verdict": 35,
+   "band": "WEAK",
+   "formula": "Unclassified"
+  },
+  "levers": [
+   "opens on an experience, not science",
+   "curiosity gap"
+  ],
+  "combined": 31,
+  "selected": false
+ }
+]
