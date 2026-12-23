@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-23T11:31:23.449Z",
+  "rebuilt_at": "2026-12-23T11:31:25.446Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -118,21 +118,21 @@
     {
       "key": "hidden-past",
       "agent": "agent-hidden-past",
-      "stage": "finished",
-      "status": "ok",
-      "at": "2026-12-23T11:29:58.144Z",
-      "branch": "preview/hidden-past-poland-moved-us",
-      "commit": "8949f367",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51318366543#artifacts)",
-      "sheet": "[contact-sheet.jpg](hidden-past/run-51318366543-1/contact-sheet.jpg)",
-      "scenes": "[scene-s1.jpg](hidden-past/run-51318366543-1/scene-s1.jpg) [scene-s2.jpg](hidden-past/run-51318366543-1/scene-s2.jpg) [scene-s3.jpg](hidden-past/run-51318366543-1/scene-s3.jpg) [scene-s4.jpg](hidden-past/run-51318366543-1/scene-s4.jpg)",
+      "stage": "started",
+      "status": "running",
+      "at": "2026-12-23T11:30:57.410Z",
+      "branch": "preview/hidden-past-northwest-angle-us",
+      "commit": "a2fc5060",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51320330909#artifacts)",
+      "sheet": "",
+      "scenes": "",
       "voice": "",
       "script": "",
-      "plan": "[scene-plan.json](hidden-past/run-51318366543-1/scene-plan.json)",
-      "qa": "[qa-report.json](hidden-past/run-51318366543-1/qa-report.json)",
+      "plan": "",
+      "qa": "",
       "blocker": "",
       "lastOk": "2026-12-23T11:29:58.144Z",
-      "run": "run-51318366543-1"
+      "run": "run-51320330909-1"
     },
     {
       "key": "red-space-facts",
