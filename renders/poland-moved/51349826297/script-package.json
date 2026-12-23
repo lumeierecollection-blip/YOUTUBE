@@ -1,0 +1,159 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-51349826297-1",
+  "topic": "How the Allies moved Poland west in 1945",
+  "format": "short",
+  "sentences": [
+    {
+      "text": "This was Poland before the war, and this is Poland after.",
+      "scene": 0,
+      "claim_ids": [
+        "P2"
+      ]
+    },
+    {
+      "text": "The whole country moved west.",
+      "scene": 0,
+      "claim_ids": [
+        "P2"
+      ]
+    },
+    {
+      "text": "At Yalta in 1945, the Allies agreed Poland's eastern border would follow the Curzon Line.",
+      "scene": 1,
+      "claim_ids": [
+        "P1"
+      ]
+    },
+    {
+      "text": "The orange part went to the Soviet Union, Lwów included.",
+      "scene": 2,
+      "claim_ids": [
+        "P1",
+        "P3"
+      ]
+    },
+    {
+      "text": "To make up for it, Poland was promised land in the north and west.",
+      "scene": 3,
+      "claim_ids": [
+        "P2"
+      ]
+    },
+    {
+      "text": "At Potsdam, that became German land east of the Oder and Neisse rivers.",
+      "scene": 3,
+      "claim_ids": [
+        "P4"
+      ]
+    },
+    {
+      "text": "On paper, that western border was only temporary.",
+      "scene": 4,
+      "claim_ids": [
+        "P6"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "avalon-yalta-1945",
+      "url": "https://avalon.law.yale.edu/wwii/yalta.asp",
+      "published": "2026-12-04"
+    },
+    {
+      "source_id": "ghdi-potsdam-1945",
+      "url": "https://germanhistorydocs.org/en/occupation-and-the-emergence-of-two-states-1945-1961/ghdi%3Adocument-2299",
+      "published": "2026-12-04"
+    },
+    {
+      "source_id": "ossolineum-wroclaw",
+      "url": "https://www.ossolineum.pl/en/historia/ossolineum-is-reconstituted-in-wroclaw/",
+      "published": "2026-12-04"
+    },
+    {
+      "source_id": "wiki-recovered-territories",
+      "url": "https://en.wikipedia.org/wiki/Recovered_Territories",
+      "published": "2026-12-04"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "P1",
+      "claim": "At Yalta the Allied leaders agreed that Poland's eastern frontier should follow the Curzon Line.",
+      "source_id": "avalon-yalta-1945",
+      "source_url": "https://avalon.law.yale.edu/wwii/yalta.asp",
+      "published": "2026-12-23",
+      "excerpt": "the eastern frontier of Poland should follow the Curzon Line",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "P2",
+      "claim": "They agreed Poland must receive substantial territory in the north and west; Poland was effectively moved westwards.",
+      "source_id": "avalon-yalta-1945",
+      "source_url": "https://avalon.law.yale.edu/wwii/yalta.asp",
+      "published": "2026-12-23",
+      "excerpt": "Poland must receive substantial accessions in territory in the north and west / Poland was effectively moved westwards",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "P3",
+      "claim": "At the end of the war, Lwów (Lviv) became part of the Soviet Union.",
+      "source_id": "ossolineum-wroclaw",
+      "source_url": "https://www.ossolineum.pl/en/historia/ossolineum-is-reconstituted-in-wroclaw/",
+      "published": "2026-12-23",
+      "excerpt": "Lwów (Lviv) became part of the Soviet Union",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "P4",
+      "claim": "At Potsdam, the former German land east of a line from the Baltic just west of Swinemünde, along the Oder and the western Neisse to the Czechoslovak frontier, was put under Polish administration.",
+      "source_id": "ghdi-potsdam-1945",
+      "source_url": "https://germanhistorydocs.org/en/occupation-and-the-emergence-of-two-states-1945-1961/ghdi%3Adocument-2299",
+      "published": "2026-12-23",
+      "excerpt": "a line running from the Baltic Sea immediately west of Swinemunde / along the western Neisse to the Czechoslovak frontier / shall be under the administration of the Polish State",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "P5",
+      "claim": "Wrocław was chosen as the new home of the Ossolineum, the Polish institute from Lwów.",
+      "source_id": "ossolineum-wroclaw",
+      "source_url": "https://www.ossolineum.pl/en/historia/ossolineum-is-reconstituted-in-wroclaw/",
+      "published": "2026-12-23",
+      "excerpt": "was chosen as the new location of the Ossolineum",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "P6",
+      "claim": "The final delimitation of Poland's western frontier was to await the peace settlement.",
+      "source_id": "ghdi-potsdam-1945",
+      "source_url": "https://germanhistorydocs.org/en/occupation-and-the-emergence-of-two-states-1945-1961/ghdi%3Adocument-2299",
+      "published": "2026-12-23",
+      "excerpt": "the final delimitation of the western frontier of Poland should await the peace settlement",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    }
+  ],
+  "quality_report": {
+    "approved_by": "not reviewed by the engine critic",
+    "written_by": "written directly on the owner's instruction from fetched sources",
+    "independent_provider": false
+  }
+}
