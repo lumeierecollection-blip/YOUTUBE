@@ -1,0 +1,130 @@
+{
+  "channel": "gray-matter",
+  "ok": true,
+  "duration_s": 29.467,
+  "width": 1080,
+  "height": 1920,
+  "fps": "30/1",
+  "audio": "aac",
+  "provisional": "hand-planned sample, not from the script engine",
+  "voice_notice": "Neural text to speech. Never presented as a human recording.",
+  "checks": [
+    {
+      "id": "duration",
+      "ok": true,
+      "detail": "29.47 s, limit 30 s, measured from the MP4"
+    },
+    {
+      "id": "resolution",
+      "ok": true,
+      "detail": "1080x1920, required 1080x1920"
+    },
+    {
+      "id": "fps",
+      "ok": true,
+      "detail": "30/1"
+    },
+    {
+      "id": "audio",
+      "ok": true,
+      "detail": "aac"
+    },
+    {
+      "id": "voice-audible",
+      "ok": true,
+      "detail": "mean volume -23 dB in the MP4 (silence is about -91 dB)"
+    },
+    {
+      "id": "voice-preview",
+      "ok": true,
+      "detail": "voice-preview.mp3"
+    },
+    {
+      "id": "every-scene-labelled",
+      "ok": true,
+      "detail": "6 scenes, each with structure, function/process and evidence-status labels"
+    },
+    {
+      "id": "scene-frames",
+      "ok": true,
+      "detail": "6 scene-*.jpg for 6 scenes"
+    },
+    {
+      "id": "narration-marked-provisional",
+      "ok": true,
+      "detail": "hand-planned sample, not from the script engine"
+    },
+    {
+      "id": "every-sentence-has-claim-record",
+      "ok": true,
+      "detail": "all sentences cite existing claim records"
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "sc1",
+      "treatment": "referred-touch",
+      "labels": {
+        "structure": "Face and phantom hand",
+        "function_or_process": "Referred touch sensation",
+        "evidence_status": "ESTABLISHED: Case report, one patient"
+      },
+      "problems": []
+    },
+    {
+      "scene_id": "sc2",
+      "treatment": "touch-map",
+      "labels": {
+        "structure": "Primary somatosensory cortex: hand and face areas",
+        "function_or_process": "Upper face borders the hand area",
+        "evidence_status": "ESTABLISHED: fMRI, 2022"
+      },
+      "problems": []
+    },
+    {
+      "scene_id": "sc3",
+      "treatment": "pain-scatter",
+      "labels": {
+        "structure": "Somatosensory cortex reorganisation",
+        "function_or_process": "Association with phantom pain",
+        "evidence_status": "ASSOCIATION: One study, arm amputees"
+      },
+      "problems": []
+    },
+    {
+      "scene_id": "sc4",
+      "treatment": "mirror-box",
+      "labels": {
+        "structure": "Mirror box, intact and phantom hand",
+        "function_or_process": "Visual feedback eases phantom spasms",
+        "evidence_status": "ASSOCIATION: Uncontrolled, 10 patients tested"
+      },
+      "problems": []
+    },
+    {
+      "scene_id": "sc5",
+      "treatment": "study-clash",
+      "labels": {
+        "structure": "Face and hand areas of S1",
+        "function_or_process": "Remapping in amputees: 1995 versus 2022",
+        "evidence_status": "ASSOCIATION: fMRI, 2022"
+      },
+      "problems": []
+    },
+    {
+      "scene_id": "sc6",
+      "treatment": "debate-scale",
+      "labels": {
+        "structure": "Somatosensory cortex",
+        "function_or_process": "Competing accounts of phantom pain",
+        "evidence_status": "UNCERTAIN: Studies point different ways"
+      },
+      "problems": []
+    }
+  ],
+  "voice_rate": "natural, gemini:Rasalgethi, 97.2 wpm, playback speed 1",
+  "voice_total_s": 28.999833,
+  "sentences_without_valid_claims": [],
+  "story": "Phantom limbs and the brain's touch map",
+  "not_checked": "Legibility and anatomical placement are judged by looking at contact-sheet.jpg and scene-*.jpg; this script does not OCR."
+}

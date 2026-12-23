@@ -1,0 +1,59 @@
+{
+  "note": "Labels each scene must show, from the scene data the composition renders.",
+  "scenes": [
+    {
+      "scene_id": "sc1",
+      "treatment": "referred-touch",
+      "labels": {
+        "structure": "Face and phantom hand",
+        "function_or_process": "Referred touch sensation",
+        "evidence_status": "ESTABLISHED: Case report, one patient"
+      }
+    },
+    {
+      "scene_id": "sc2",
+      "treatment": "touch-map",
+      "labels": {
+        "structure": "Primary somatosensory cortex: hand and face areas",
+        "function_or_process": "Upper face borders the hand area",
+        "evidence_status": "ESTABLISHED: fMRI, 2022"
+      }
+    },
+    {
+      "scene_id": "sc3",
+      "treatment": "pain-scatter",
+      "labels": {
+        "structure": "Somatosensory cortex reorganisation",
+        "function_or_process": "Association with phantom pain",
+        "evidence_status": "ASSOCIATION: One study, arm amputees"
+      }
+    },
+    {
+      "scene_id": "sc4",
+      "treatment": "mirror-box",
+      "labels": {
+        "structure": "Mirror box, intact and phantom hand",
+        "function_or_process": "Visual feedback eases phantom spasms",
+        "evidence_status": "ASSOCIATION: Uncontrolled, 10 patients tested"
+      }
+    },
+    {
+      "scene_id": "sc5",
+      "treatment": "study-clash",
+      "labels": {
+        "structure": "Face and hand areas of S1",
+        "function_or_process": "Remapping in amputees: 1995 versus 2022",
+        "evidence_status": "ASSOCIATION: fMRI, 2022"
+      }
+    },
+    {
+      "scene_id": "sc6",
+      "treatment": "debate-scale",
+      "labels": {
+        "structure": "Somatosensory cortex",
+        "function_or_process": "Competing accounts of phantom pain",
+        "evidence_status": "UNCERTAIN: Studies point different ways"
+      }
+    }
+  ]
+}
