@@ -35,7 +35,7 @@ async function pageText(src) {
     return norm(Object.values(j.query.pages)[0].extract);
   }
   for (let i = 1; ; i++) {
-    const r = await fetch(src.url, { headers: WEB_UA, redirect: "follow" });
+    const r = await fetch(src.url, { headers: WEB_UA, redirect: "follow" }).catch((e) => { throw new Error(`${src.url} -> ${e.cause?.code || e.message}`); });
     if (r.ok) return norm(htmlText(await r.text()));
     if (i >= 4) throw new Error(`${src.url} -> ${r.status}`);
     await new Promise((res) => setTimeout(res, i * 3000));

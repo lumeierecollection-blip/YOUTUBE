@@ -21,7 +21,7 @@ const V = (text, claim_ids = []) => ({ text, claim_ids });
 const ED = (text) => ({ ...V(text), allow_no_claim: true });
 const NR = { allow_no_claim: true, editorial: "closing line, not a factual claim" };
 const VOICE = "en-US-AndrewNeural";
-const STYLE = "Brisk, curious and conversational, like an American YouTube geography explainer pointing at a map, in a natural American English accent, about 185 words a minute, short natural pauses between sentences";
+const STYLE = "Brisk, curious and conversational, like an American YouTube geography explainer pointing at a map, in a natural American English accent, brisk at about 200 words a minute, short natural pauses between sentences";
 // A claim: its text, then [sourceKey, exact fragment] pairs. The first non-Wikipedia source is recorded as the claim's source.
 const mk = (SRC) => (claim_id, text, ...pairs) => {
   const first = SRC[(pairs.find(([k]) => !SRC[k].api) || pairs[0])[0]];
@@ -35,19 +35,18 @@ const NWA_SRC = {
   mn: { id: "mnopedia-northwest-angle", url: "https://www.mnhs.org/mnopedia/search/index/place/northwest-angle", name: "MNopedia (Minnesota Historical Society), Northwest Angle" },
   paris: { id: "avalon-treaty-of-paris-1783", url: "https://avalon.law.yale.edu/18th_century/paris.asp", name: "Treaty of Paris 1783, Avalon Project, Yale Law School" },
   conv: { id: "avalon-convention-of-1818", url: "https://avalon.law.yale.edu/19th_century/conv1818.asp", name: "Convention of 1818, Avalon Project, Yale Law School" },
-  cbs: { id: "cbs-northwest-angle", url: "https://www.cbsnews.com/news/minnesotas-northwest-angle-an-american-geographic-oddity", name: "CBS News, Minnesota's Northwest Angle" },
+  em: { id: "explore-minnesota-northwest-angle", url: "https://www.exploreminnesota.com/regions/north-lakes/northwest-angle", name: "Explore Minnesota (state tourism office), Northwest Angle" },
   wi: { id: "wiki-northwest-angle", url: "https://en.wikipedia.org/wiki/Northwest_Angle", api: "Northwest Angle" },
 };
 const nw = mk(NWA_SRC);
 const NWA_CLAIMS = [
-  nw("N1", "The Northwest Angle is farther north than any other part of the contiguous United States.", ["mn", "farther north than any other part of the contiguous United States"], ["wi", "the only place in the contiguous United States north of the 49th parallel"]),
-  nw("N2", "The only overland route to the Angle runs through Canada, on a gravel road.", ["cbs", "The only overland route to this part of Minnesota is actually through Canada on a gravel road"]),
-  nw("N3", "The map the negotiators used for the Lake of the Woods was wrong.", ["cbs", "was completely wrong"], ["mn", "They accepted map maker John Mitchell"]),
+  nw("N1", "The Northwest Angle is farther north than any other part of the contiguous United States.", ["mn", "farther north than any other part of the contiguous United States"], ["em", "the northernmost part of the contiguous United States"], ["wi", "the only place in the contiguous United States north of the 49th parallel"]),
+  nw("N2", "The road to the Angle runs through Canada (Manitoba); entering it requires crossing the Canadian border coming and going.", ["em", "The route through Manitoba to the Angle"], ["em", "Entering the Angle through Canada requires crossing the Canadian border coming and going"]),
+  nw("N3", "An erroneous map was consulted while drafting the Treaty of Paris in 1783.", ["em", "an erroneous map consulted while drafting the Treaty of Paris in 1783"], ["mn", "They accepted map maker John Mitchell"]),
   nw("N4", "The 1783 Treaty of Paris ran the boundary through the Lake of the Woods to its most northwestern point, then due west to the Mississippi.", ["paris", "thence through the said lake to the most northwesternmost point thereof"], ["paris", "from thence on a due west course to the river Mississippi"]),
   nw("N5", "The map showed an egg-shaped Lake of the Woods with an obvious northwesternmost point.", ["mn", "depiction of an egg-shaped Lake of the Woods that had an obvious northwesternmost point"]),
   nw("N6", "The northernmost source of the Mississippi is south of the Lake of the Woods.", ["mn", "the northernmost source of the Mississippi was south of Lake of the Woods"]),
   nw("N7", "The Convention of 1818 ran the line due north or south from that point to the 49th parallel, then west along it; that shaped the Angle.", ["conv", "due North or South as the Case may be"], ["conv", "the Forty Ninth Parallel of North Latitude"], ["mn", "This treaty completed the shaping of the Northwest Angle diplomatically"]),
-  nw("N8", "Arriving travelers check in with U.S. immigration on a video phone.", ["cbs", "It houses a video phone so that arriving travelers can check in with U.S. Immigration"]),
 ];
 const NWA_NW = [GEO.angle_bbox[0], GEO.angle_bbox[3]];   // the Angle's northwest corner (OSM boundary), where the 1818 line starts
 const NWA_SLOTS = [
@@ -58,7 +57,7 @@ const NWA_SLOTS = [
   { id: "south", scene: 3, optional: true, variants: [V("But the Mississippi starts south of here, so that line could never reach it.", ["N6"]), V("But the Mississippi starts south of here.", ["N6"])] },
   { id: "fix", scene: 4, variants: [V("So in 1818, they ran the border straight down from that corner to the 49th parallel instead.", ["N7"]), V("So in 1818, the border ran straight down to the 49th parallel instead.", ["N7"])] },
   { id: "cut", scene: 5, optional: true, variants: [V("And that one short line cut this corner off from the rest of Minnesota.", ["N7"]), V("That short line cut this corner off.", ["N7"])] },
-  { id: "end", scene: 6, variants: [V("Drivers who come in through Canada still check in with US immigration on a video phone.", ["N8"]), V("Drivers still check in with US immigration on a video phone.", ["N8"])] },
+  { id: "end", scene: 6, variants: [V("So today, driving to this part of Minnesota means crossing the Canadian border, and crossing it again on the way out.", ["N2"]), V("Driving here still means crossing Canada's border both ways.", ["N2"])] },
 ];
 const NWA_PARALLEL = [[-97.4, 49.0], [-93.4, 49.0]];
 const NWA_SCENES = [
@@ -79,19 +78,19 @@ const NWA_SCENES = [
   { kind: "cut", objective: "The piece east of the line fills red: cut off", background: "satellite imagery", cam: { at: [-94.95, 49.2], z: 9.5 },
     overlays: [{ k: "fill", geo: "angle", color: C.zone, outline: C.guide, opacity: 0.55, keep: true, t: 0.1 }, L([-94.93, 49.2], "Cut off", "zone", 0.6), L([-94.5, 49.55], "Canada", "country", 0.4), L([-95.3, 48.85], "Minnesota", "country", 0.5)] },
   { kind: "end", objective: "Pull back: the Angle against Canada, the road in from the north", background: "satellite imagery", cam: { at: [-95.0, 49.3], z: 8.7 },
-    overlays: [L([-94.95, 49.2], "Northwest Angle", "zone", 0.3), L([-95.5, 49.6], "Canada", "country", 0.4), L([-95.4, 48.85], "Minnesota", "country", 0.5), L([-94.95, 49.36], "U.S. check-in: video phone", "place", 1.2, -60)] },
+    overlays: [L([-94.95, 49.2], "Northwest Angle", "zone", 0.3), L([-95.5, 49.6], "Canada", "country", 0.4), L([-95.4, 48.85], "Minnesota", "country", 0.5), L([-94.95, 49.36], "Border crossed both ways", "place", 1.2, -60)] },
 ];
 const NWA_META = {
   title: "A Bad Map Cut Off This Piece of Minnesota",
   description: "The Northwest Angle is farther north than any other part of the lower 48, and the only road in runs through Canada. The 1783 treaty sent the border to the northwest corner of an egg-shaped Lake of the Woods drawn on a wrong map; the 1818 fix cut the Angle off."
-    + credits([NWA_SRC.mn.url, NWA_SRC.paris.url, NWA_SRC.conv.url, NWA_SRC.cbs.url]) + "\nBoundaries: © OpenStreetMap contributors (ODbL). The egg shown is a schematic, not the 1755 Mitchell map.\n\n#Shorts #geography #maps #Minnesota #HiddenPast",
+    + credits([NWA_SRC.mn.url, NWA_SRC.paris.url, NWA_SRC.conv.url, NWA_SRC.em.url]) + "\nBoundaries: © OpenStreetMap contributors (ODbL). The egg shown is a schematic, not the 1755 Mitchell map.\n\n#Shorts #geography #maps #Minnesota #HiddenPast",
   tags: ["Northwest Angle", "Minnesota", "Lake of the Woods", "border", "49th parallel", "Treaty of Paris 1783", "Convention of 1818", "maps", "geography", "Hidden Past"],
 };
 
 // ---------------------------------------------------------------- Jungholz, Austria
 const JU_SRC = {
   tt: { id: "tannheimertal-jungholz", url: "https://www.tannheimertal.com/en/my-valley/villages/jungholz", name: "Tannheimer Tal Tourism, Jungholz" },
-  he: { id: "hidden-europe-jungholz", url: "https://www.hiddeneurope.co.uk/divided-loyalties-jungholz", name: "hidden europe magazine, Divided loyalties: Jungholz" },
+  he: { id: "hidden-europe-jungholz", url: "https://hiddeneurope.eu/divided-loyalties-jungholz", name: "hidden europe magazine, Divided loyalties: Jungholz" },
   ct: { id: "culture-trip-jungholz", url: "https://theculturetrip.com/europe/austria/articles/this-austrian-town-is-only-accessible-via-germany", name: "Culture Trip, This Austrian town is only accessible via Germany" },
   ao: { id: "atlas-obscura-jungholz", url: "https://www.atlasobscura.com/places/the-jungholz-quadripoint-jungholz-austria", name: "Atlas Obscura, The Jungholz Quadripoint" },
   wi: { id: "wiki-jungholz", url: "https://en.wikipedia.org/wiki/Jungholz", api: "Jungholz" },
@@ -144,17 +143,16 @@ const JU_META = {
 // ---------------------------------------------------------------- Baarle, Belgium and the Netherlands
 const BA_SRC = {
   bt: { id: "brussels-times-baarle", url: "https://www.brusselstimes.com/art-culture/1987760/hidden-belgium-the-house-with-a-border-running-through-the-front-door/", name: "The Brussels Times, Hidden Belgium: the house with a border through the front door" },
-  eu: { id: "euronews-baarle-2018", url: "https://www.euronews.com/2018/03/21/this-is-the-world-s-most-complex-border-situation", name: "Euronews, This is the world's most complex border situation (2018)" },
   bu: { id: "smith-baarle", url: "https://ontology.buffalo.edu/smith/baarle.htm", name: "Barry Smith, University at Buffalo, Baarle-Nassau and Baarle-Hertog" },
   wi: { id: "wiki-baarle-hertog", url: "https://en.wikipedia.org/wiki/Baarle-Hertog", api: "Baarle-Hertog" },
 };
 const ba = mk(BA_SRC);
 const BA_CLAIMS = [
-  ba("A1", "There are 22 Belgian enclaves inside the Netherlands.", ["bt", "22 tiny Belgian enclaves are located within the Netherlands"], ["eu", "The Belgium town is made up of 22 enclaves"], ["wi", "there are 22 Belgian exclaves fully within the Netherlands"]),
+  ba("A1", "There are 22 Belgian enclaves inside the Netherlands.", ["bt", "22 tiny Belgian enclaves are located within the Netherlands"], ["wi", "there are 22 Belgian exclaves fully within the Netherlands"]),
   ba("A2", "Seven Dutch enclaves sit inside the Belgian enclaves.", ["bt", "seven Dutch enclaves sitting inside the Belgian enclaves"], ["wi", "There are also seven Dutch enclaves within the Belgian exclaves"]),
   ba("A3", "The split goes back to medieval arrangements around 1198 between the Lord of Breda and the Duke of Brabant.", ["bu", "were thus created around 1198"], ["wi", "between the Lords of Breda and the Dukes of Brabant"]),
   ba("A4", "The Treaty of Maastricht of 1843 delimited the boundary between the Netherlands and Belgium.", ["bu", "The Treaty of Maastricht of 1843 delimited the boundary between the Netherlands and Belgium"]),
-  ba("A5", "The border runs through people's living rooms and through front doors.", ["eu", "and even straight through people"], ["bt", "runs straight through the front door"]),
+  ba("A5", "The border runs straight through a front door.", ["bt", "runs straight through the front door"]),
   ba("A6", "Each house is deemed to pay taxes in the country where its front door is located.", ["bu", "As each house is deemed to pay taxes in the country where its front door is located"]),
 ];
 const BA_TOWN = GEO_BA.coords["Baarle-Hertog"];
@@ -166,7 +164,7 @@ const BA_SLOTS = [
   { id: "holes", scene: 1, variants: [V("Those blue holes inside them are the Netherlands again, seven Dutch pieces sitting inside the Belgian ones.", ["A2"]), V("And the blue holes inside them are Dutch again, seven of them.", ["A2"])] },
   { id: "why", scene: 2, variants: [V("It started with medieval land deals between local lords, around the year 1198.", ["A3"]), V("It goes back to medieval land deals around 1198.", ["A3"])] },
   { id: "treaty", scene: 3, variants: [V("When a treaty finally drew the border in 1843, it kept the whole patchwork.", ["A4"]), V("An 1843 treaty finally drew the border, patchwork and all.", ["A4"])] },
-  { id: "houses", scene: 4, variants: [V("Today the line runs through living rooms, and even through front doors.", ["A5"])] },
+  { id: "houses", scene: 4, variants: [V("Today the line even runs straight through front doors.", ["A5"])] },
   { id: "end", scene: 5, variants: [V("So each house pays its taxes to whichever country its front door is in.", ["A6"]), V("Each house pays taxes where its front door is.", ["A6"])] },
 ];
 const BA_SCENES = [
@@ -186,25 +184,26 @@ const BA_SCENES = [
 const BA_META = {
   title: "Why Belgium Is Scattered Inside the Netherlands",
   description: "Baarle-Hertog is made of 22 Belgian enclaves inside the Netherlands, with seven Dutch enclaves inside those. The patchwork goes back to medieval land deals; an 1843 treaty drew the border around it, and each house pays taxes where its front door is."
-    + credits([BA_SRC.bt.url, BA_SRC.eu.url, BA_SRC.bu.url]) + "\nBoundaries: © OpenStreetMap contributors (ODbL).\n\n#Shorts #geography #maps #Belgium #HiddenPast",
+    + credits([BA_SRC.bt.url, BA_SRC.bu.url]) + "\nBoundaries: © OpenStreetMap contributors (ODbL).\n\n#Shorts #geography #maps #Belgium #HiddenPast",
   tags: ["Baarle-Hertog", "Baarle-Nassau", "enclave", "Belgium", "Netherlands", "border", "geography", "maps", "Hidden Past"],
 };
 
 // ---------------------------------------------------------------- Campione d'Italia
 const CA_SRC = {
-  eu: { id: "euronews-campione-2020", url: "https://www.euronews.com/2020/01/03/tiny-italian-enclave-in-switzerland-transferred-back-to-italy-and-the-eu-s-customs-union", name: "Euronews, Tiny Italian enclave in Switzerland transferred back to Italy and the EU's customs union (2020)" },
+  tl: { id: "the-local-campione-2019", url: "https://www.thelocal.it/20190526/high-stakes-for-enclave-as-europes-biggest-casino-goes-bust", name: "The Local Italy (AFP), High stakes for enclave as Europe's biggest casino goes bust (2019)" },
+  lp: { id: "lonely-planet-campione", url: "https://www.lonelyplanet.com/news/swiss-city-to-italy", name: "Lonely Planet, Campione d'Italia" },
   hls: { id: "hls-campione", url: "https://hls-dhs-dss.ch/it/articles/007038/", name: "Historical Dictionary of Switzerland (HLS/DSS), Campione d'Italia, by Marco Dubini" },
   wi: { id: "wiki-campione", url: "https://en.wikipedia.org/wiki/Campione_d%27Italia", api: "Campione d'Italia" },
 };
 const ca = mk(CA_SRC);
 const CA_CLAIMS = [
-  ca("C1", "Campione d'Italia is an Italian enclave inside Switzerland, in the canton of Ticino.", ["eu", "a tiny Italian enclave located in Switzerland"], ["hls", "Enclave it. in territorio ticinese"], ["wi", "it is an enclave surrounded by the Swiss canton of Ticino"]),
+  ca("C1", "Campione d'Italia is an Italian enclave inside Switzerland, in the canton of Ticino.", ["tl", "sovereign Italian territory inside southern Switzerland"], ["lp", "an Italian enclave in Switzerland"], ["hls", "Enclave it. in territorio ticinese"], ["wi", "it is an enclave surrounded by the Swiss canton of Ticino"]),
   ca("C2", "It lies on the east shore of Lake Lugano, 10 km (about 6 miles) from Lugano.", ["hls", "situato sulla sponda orientale del lago di Lugano, a 10 km da Lugano"]),
   ca("C3", "In 777 Totone, a Lombard merchant, gave all his property there to the Milan monastery of Sant'Ambrogio.", ["hls", "entrò nella storia nel 777 quando Totone"], ["hls", "donò tutti i suoi beni al monastero milanese di S. Ambrogio"]),
   ca("C4", "Switzerland asked in vain, in 1800 and 1815, to annex Campione to Ticino.", ["hls", "La Svizzera chiese invano a più riprese l'annessione di C. al Ticino (1800, 1815)"]),
-  ca("C5", "Its roughly 2,000 residents paid taxes in Italy, but shopping was mostly done in Swiss francs.", ["eu", "the roughly 2,000 residents paid their taxes in Italy"], ["eu", "shopping was mostly done in Swiss francs"]),
-  ca("C6", "The casino, on which most of the local economy was based, went bankrupt.", ["eu", "the casino, on which most of the local economy was based, went bankrupt"]),
-  ca("C7", "On 1 January 2020 it joined the EU's customs union.", ["eu", "the EU's customs union on January 1st"], ["eu", "setting 2020 as the date of transference"]),
+  ca("C5", "Its roughly 2,000 inhabitants pay taxes to Italy, but almost everything else is Swiss, including the currency.", ["tl", "1,961 inhabitants"], ["lp", "around 2000 residents"], ["tl", "Inhabitants pay taxes to Italy, but almost everything else is Swiss"], ["tl", "including the currency"]),
+  ca("C6", "Its main source of income, a giant casino, went bankrupt.", ["tl", "its main source of income"], ["tl", "went bankrupt"], ["lp", "which went bankrupt"]),
+  ca("C7", "From 1 January 2020 it became part of the EU customs area.", ["lp", "carried out starting 1 January 2020"], ["tl", "part of the European Union customs area"]),
 ];
 const CA_C = (() => { const b = GEO_CA.campione_bbox; return [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]; })(), LANZO = GEO_CA.coords["Lanzo d'Intelvi"];
 const CA_WIDE = [(CA_C[0] + LANZO[0]) / 2, (CA_C[1] + LANZO[1]) / 2];
@@ -214,9 +213,9 @@ const CA_SLOTS = [
   { id: "where", scene: 1, variants: [V("It sits on Lake Lugano, about six miles from the Swiss city of Lugano.", ["C2"]), V("It's on Lake Lugano, about six miles from Lugano.", ["C2"])] },
   { id: "777", scene: 2, variants: [V("Its story starts in 777, when its owner gave everything here to a monastery in Milan.", ["C3"]), V("In 777, its owner gave it all to a monastery in Milan.", ["C3"])] },
   { id: "swiss", scene: 3, variants: [V("Switzerland asked to annex it in 1800, and again in 1815, and got nowhere.", ["C4"]), V("Switzerland asked to annex it twice, and got nowhere.", ["C4"])] },
-  { id: "money", scene: 4, variants: [V("So its roughly 2,000 residents paid taxes to Italy, but shopped in Swiss francs.", ["C5"]), V("Its 2,000 residents paid Italian taxes, but shopped in Swiss francs.", ["C5"])] },
-  { id: "casino", scene: 5, optional: true, variants: [V("Its casino ran most of the local economy, until it went bankrupt.", ["C6"])] },
-  { id: "end", scene: 6, variants: [V("Then on January 1st, 2020, it joined the EU's customs union, while still surrounded by Switzerland.", ["C7", "C1"]), V("In 2020 it joined the EU's customs union, still surrounded by Switzerland.", ["C7", "C1"])] },
+  { id: "money", scene: 4, variants: [V("Its roughly 2,000 residents pay taxes to Italy, but almost everything else is Swiss, even the money.", ["C5"]), V("Its 2,000 residents pay Italian taxes, but almost everything else is Swiss.", ["C5"])] },
+  { id: "casino", scene: 5, optional: true, variants: [V("Its giant casino was its main source of income, until it went bankrupt.", ["C6"])] },
+  { id: "end", scene: 6, variants: [V("Then in January 2020, it joined the EU's customs area, while still surrounded by Switzerland.", ["C7", "C1"]), V("In 2020 it joined the EU customs area, still inside Switzerland.", ["C7", "C1"])] },
 ];
 const CA_SCENES = [
   { kind: "hook", objective: "Close on Campione filled red on the lake shore, Switzerland labelled around it", background: "satellite imagery", cam: { at: [CA_C[0], CA_C[1] + 0.006], z: 13.4 },
@@ -228,16 +227,16 @@ const CA_SCENES = [
   { kind: "swiss", objective: "The town ringed by Switzerland, with the two refused requests", background: "satellite imagery", cam: { at: [CA_C[0], CA_C[1] + 0.004], z: 13.0 },
     overlays: [CA_FILL(0.45), L(CA_C, "Swiss requests: 1800, 1815", "zone", 0.5, -40), L([CA_C[0] + 0.025, CA_C[1] + 0.02], "Switzerland", "country", 0.9)] },
   { kind: "money", objective: "The town with the population and currency", background: "satellite imagery", cam: { at: [CA_C[0], CA_C[1] + 0.006], z: 13.8 },
-    overlays: [CA_FILL(0.35), L(CA_C, "About 2,000 people", "zone", 0.4, -40), L([CA_C[0], CA_C[1] - 0.004], "Taxes: Italy · Shopping: Swiss francs", "place", 1.4, 40)] },
+    overlays: [CA_FILL(0.35), L(CA_C, "About 2,000 people", "zone", 0.4, -40), L([CA_C[0], CA_C[1] - 0.004], "Taxes: Italy · Money: Swiss", "place", 1.4, 40)] },
   { kind: "casino", objective: "The lakefront with the casino label", background: "satellite imagery", cam: { at: [CA_C[0], CA_C[1] + 0.004], z: 14.2 },
     overlays: [CA_FILL(0.35), L(CA_C, "Casino: bankrupt", "zone", 0.4, -40)] },
   { kind: "end", objective: "Pull back over the lake: Italy's piece inside Switzerland", background: "satellite imagery", cam: { at: CA_WIDE, z: 11.8 },
-    overlays: [CA_FILL(0.5), L(CA_C, "EU customs union, 2020", "zone", 0.5, -40), L([CA_C[0] + 0.03, CA_C[1] + 0.04], "Switzerland", "country", 0.9), L([LANZO[0] + 0.03, LANZO[1] + 0.01], "Italy", "country", 1.2)] },
+    overlays: [CA_FILL(0.5), L(CA_C, "EU customs area, 2020", "zone", 0.5, -40), L([CA_C[0] + 0.03, CA_C[1] + 0.04], "Switzerland", "country", 0.9), L([LANZO[0] + 0.03, LANZO[1] + 0.01], "Italy", "country", 1.2)] },
 ];
 const CA_META = {
   title: "This Italian Town Is Surrounded by Switzerland",
-  description: "Campione d'Italia is an Italian enclave on Lake Lugano, surrounded by Switzerland. Switzerland asked to annex it in 1800 and 1815 and was refused; its residents paid Italian taxes but shopped in Swiss francs, and in 2020 it joined the EU customs union."
-    + credits([CA_SRC.hls.url, CA_SRC.eu.url]) + "\nBoundaries: © OpenStreetMap contributors (ODbL).\n\n#Shorts #geography #maps #Italy #HiddenPast",
+  description: "Campione d'Italia is an Italian enclave on Lake Lugano, surrounded by Switzerland. Switzerland asked to annex it in 1800 and 1815 without success; its residents pay taxes to Italy but almost everything else is Swiss, and in 2020 it joined the EU customs area."
+    + credits([CA_SRC.hls.url, CA_SRC.tl.url, CA_SRC.lp.url]) + "\nBoundaries: © OpenStreetMap contributors (ODbL).\n\n#Shorts #geography #maps #Italy #HiddenPast",
   tags: ["Campione d'Italia", "enclave", "Italy", "Switzerland", "Lake Lugano", "border", "geography", "maps", "Hidden Past"],
 };
 
@@ -257,7 +256,7 @@ const KW_CLAIMS = [
   kw("K6", "The valley's three post offices have both an Austrian and a German postcode.", ["ap", "the three post offices of the valley have both an Austrian and a German postcode"]),
 ];
 const MB = GEO_KW.coords["Mittelberg"], OB = GEO_KW.coords["Oberstdorf"], RZ = GEO_KW.coords["Riezlern"];
-const KW_C = (() => { const b = GEO_KW.mittelberg_bbox; return [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]; })(), KW_WIDE = [(KW_C[0] + OB[0]) / 2, (KW_C[1] + OB[1]) / 2];
+const KW_BB = GEO_KW.mittelberg_bbox, KW_C = [(KW_BB[0] + KW_BB[2]) / 2, (KW_BB[1] + KW_BB[3]) / 2], KW_WIDE = [(KW_C[0] + OB[0]) / 2, (KW_C[1] + OB[1]) / 2];
 const KW_ROUTE = GEO_KW.route.coords, KW_MID = KW_ROUTE[Math.floor(KW_ROUTE.length / 2)];
 const KW_FILL = (o = 0.5) => ({ k: "fill", geo: "mittelberg", color: C.zone, outline: C.guide, opacity: o, keep: true, t: 0.1 });
 const KW_SLOTS = [
@@ -269,17 +268,17 @@ const KW_SLOTS = [
   { id: "end", scene: 5, variants: [V("Even its post offices have two zip codes, one Austrian and one German.", ["K6"]), V("Its post offices have both an Austrian and a German zip code.", ["K6"])] },
 ];
 const KW_SCENES = [
-  { kind: "hook", objective: "Kleinwalsertal filled red in its ring of mountains; the road out drawn north to Oberstdorf", background: "satellite imagery", cam: { at: KW_WIDE, z: 12.0 },
+  { kind: "hook", objective: "Kleinwalsertal filled red in its ring of mountains; the road out drawn north to Oberstdorf", background: "satellite imagery", cam: { at: KW_WIDE, z: 11.2 },
     overlays: [KW_FILL(0.5), { k: "line", geo: "kleinwalsertalRoute", color: C.route, width: 7, d: 2.4, t: 0.6, arrow: true }, L(KW_C, "Kleinwalsertal, Austria", "zone", 0.3, -40), L(OB, "Germany", "country", 1.6, -40)] },
-  { kind: "foot", objective: "Turn south over the mountains between the valley and the rest of Austria, terrain visible", background: "satellite imagery", cam: { at: [MB[0] - 0.02, MB[1] - 0.03], z: 11.8, pitch: 40 },
-    overlays: [KW_FILL(0.4), L([MB[0] - 0.05, MB[1] - 0.06], "Rest of Austria", "country", 0.6), L([MB[0] - 0.02, MB[1] - 0.03], "Foot passes only", "place", 1.2)] },
-  { kind: "road", objective: "Follow the computed road north to Oberstdorf", background: "satellite imagery", cam: { at: KW_WIDE, z: 11.7 },
+  { kind: "foot", objective: "Turn south over the mountains between the valley and the rest of Austria, terrain visible", background: "satellite imagery", cam: { at: [KW_C[0] - 0.01, KW_C[1] - 0.02], z: 11.2, pitch: 30 },
+    overlays: [KW_FILL(0.4), L([KW_BB[0] - 0.02, KW_BB[1] - 0.03], "Rest of Austria", "country", 0.6), L([KW_BB[0] + 0.01, KW_BB[1] + 0.005], "Foot passes only", "place", 1.2, 30)] },
+  { kind: "road", objective: "Follow the computed road north to Oberstdorf", background: "satellite imagery", cam: { at: KW_WIDE, z: 11.1 },
     overlays: [KW_FILL(0.4), { k: "line", geo: "kleinwalsertalRoute", color: C.route, width: 7, d: 2.2, t: 0.2, arrow: true }, L(OB, "Oberstdorf, Germany", "place", 1.2, -36), L([KW_MID[0] + 0.03, KW_MID[1] + 0.01], "Germany", "country", 1.8)] },
-  { kind: "walser", objective: "Back over the valley floor and its villages", background: "satellite imagery", cam: { at: KW_C, z: 12.4 },
+  { kind: "walser", objective: "Back over the valley floor and its villages", background: "satellite imagery", cam: { at: KW_C, z: 11.5 },
     overlays: [KW_FILL(0.35), L(KW_C, "Settled by the Walser", "zone", 0.5, -40), L(RZ, "Riezlern", "place", 1.0, 30)] },
-  { kind: "money", objective: "The valley with the 1891 label", background: "satellite imagery", cam: { at: MB, z: 12.2 },
-    overlays: [KW_FILL(0.4), L(MB, "German mark, from 1891", "zone", 0.5, -40)] },
-  { kind: "end", objective: "Pull back over the whole valley between Germany and Austria", background: "satellite imagery", cam: { at: KW_WIDE, z: 11.3 },
+  { kind: "money", objective: "The valley with the 1891 label", background: "satellite imagery", cam: { at: KW_C, z: 11.4 },
+    overlays: [KW_FILL(0.4), L(KW_C, "German mark, from 1891", "zone", 0.5, -40)] },
+  { kind: "end", objective: "Pull back over the whole valley between Germany and Austria", background: "satellite imagery", cam: { at: KW_WIDE, z: 10.9 },
     overlays: [KW_FILL(0.45), L(KW_C, "Austrian and German zip codes", "zone", 0.4, -40), L([OB[0] + 0.02, OB[1] + 0.01], "Germany", "country", 0.8), L([MB[0] - 0.05, MB[1] - 0.04], "Austria", "country", 1.1)] },
 ];
 const KW_META = {
@@ -311,7 +310,7 @@ const LVIV = GEO_PL.coords.Lviv, WRO = GEO_PL.coords["Wrocław"];
 const PL45 = GEO_PL.poland1945.geometry.coordinates[0];
 const edge = (lat, side) => PL45.filter((p) => Math.abs(p[1] - lat) < 0.15).reduce((m, p) => (side * p[0] > side * m[0] ? p : m), [side > 0 ? -999 : 999, lat]);
 const PL_EAST = edge(52.0, 1), PL_ODER = edge(52.3, -1), PL_NEISSE = edge(51.0, -1);
-const PL_WIDE = { at: [19.4, 52.0], z: 5.45 };
+const PL_WIDE = { at: [20.6, 52.1], z: 5.0 };
 const PL_SLOTS = [
   { id: "hook", scene: 0, variants: [V("This was Poland before World War Two, and this is Poland after it.", ["P2"]), V("This was Poland before the war, and this is Poland after.", ["P2"])] },
   { id: "moved", scene: 0, variants: [V("The whole country moved west.", ["P2"])] },
@@ -325,12 +324,12 @@ const PL_SLOTS = [
 const PL_SCENES = [
   { kind: "hook", objective: "Poland in 1938 fills ochre, then Poland of 1945 is laid over it, further west", background: "satellite imagery", cam: PL_WIDE,
     overlays: [{ k: "fill", geo: "poland1938", color: C.lost, outline: C.guide, opacity: 0.8, keep: true, t: 0.05 }, { k: "fill", geo: "poland1945", color: C.gained, outline: C.guide, opacity: 0.88, keep: true, t: 2.0 }, L([24.6, 51.2], "Poland 1938", "place", 0.4, -60), L([18.6, 52.2], "Poland 1945", "place", 2.3)] },
-  { kind: "yalta", objective: "Move east to the new eastern border", background: "satellite imagery", cam: { at: [23.4, 52.0], z: 6.2 },
+  { kind: "yalta", objective: "Move east to the new eastern border", background: "satellite imagery", cam: { at: [23.0, 51.9], z: 5.8 },
     overlays: [{ k: "point", at: PL_EAST, color: C.route, r: 12, pulse: true, t: 0.5 }, L(PL_EAST, "Curzon Line border", "place", 0.8, -50)] },
-  { kind: "lost", objective: "Over the ochre strip in the east, down to Lwów", background: "satellite imagery", cam: { at: [24.4, 50.9], z: 6.0 },
+  { kind: "lost", objective: "Over the ochre strip in the east, down to Lwów", background: "satellite imagery", cam: { at: [24.2, 51.0], z: 5.6 },
     overlays: [L([26.0, 52.6], "To the Soviet Union", "place", 0.3), { k: "point", at: LVIV, color: C.route, r: 13, pulse: true, t: 1.2 }, L(LVIV, "Lwów", "country", 1.4, -60)] },
-  { kind: "west", objective: "One long move west to the Oder and Neisse border", background: "satellite imagery", cam: { at: [16.0, 52.2], z: 5.9 },
-    overlays: [{ k: "point", at: PL_ODER, color: C.route, r: 10, t: 1.0 }, L(PL_ODER, "Oder", "water", 1.2, -40, -40), { k: "point", at: PL_NEISSE, color: C.route, r: 10, t: 1.8 }, L(PL_NEISSE, "Neisse", "water", 2.0, 40, -40), L([13.0, 52.4], "Germany", "country", 1.4)] },
+  { kind: "west", objective: "One long move west to the Oder and Neisse border", background: "satellite imagery", cam: { at: [16.2, 52.7], z: 5.5 },
+    overlays: [{ k: "point", at: PL_ODER, color: C.route, r: 10, t: 1.0 }, L(PL_ODER, "Oder", "water", 1.2, -10, 70), { k: "point", at: PL_NEISSE, color: C.route, r: 10, t: 1.8 }, L(PL_NEISSE, "Neisse", "water", 2.0, 10, 80), L([11.6, 51.6], "Germany", "country", 1.4), L([16.0, 54.6], "Baltic Sea", "water", 0.6)] },
   { kind: "library", objective: "Down to Wrocław; the dotted line back to Lwów", background: "satellite imagery", cam: { at: [20.4, 50.6], z: 6.0 },
     overlays: [{ k: "line", coords: [LVIV, WRO], color: C.route, width: 9, dash: [2, 1.4], arrow: true, t: 0.3, d: 1.8 }, { k: "point", at: WRO, color: C.route, r: 13, pulse: true, t: 1.8 }, L(WRO, "Wrocław", "country", 2.0, -60), L(LVIV, "Lwów", "place", 0.4, 60)] },
   { kind: "end", objective: "Pull back to both countries; the western border marked temporary", background: "satellite imagery", cam: PL_WIDE,
