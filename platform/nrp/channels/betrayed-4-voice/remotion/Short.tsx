@@ -6,7 +6,7 @@ import {geoMercator, geoPath} from 'd3-geo';
 import {feature} from 'topojson-client';
 // @ts-ignore json module
 import landTopo from 'world-atlas/land-50m.json';
-import {T, SC, lineAt, words, INTER} from './kit';
+import {T, SC, DUR, lineAt, words, INTER} from './kit';
 import {DLook, DFrame, Cut, Draw, Tag, Type, Bleed, FullClip, dcam, prog, mix, easeIO} from './directed';
 
 const L: DLook = {bg: '#141210', ink: '#F0E9DC', accent: '#3FBF6B', second: '#E0A43A', soft: 'rgba(240,233,220,.55)'};
@@ -45,9 +45,9 @@ const MapBoard: React.FC<{t: number}> = ({t}) => {
   const mx = (lv[0] + en[0]) / 2, my = Math.min(lv[1], en[1]) - 220;
   const pin = prog(t, T(1, 'en') - 0.15, 0.35);
   return (
-    <div style={{position: 'absolute', left: box.x, top: box.y, width: box.w, height: box.h, opacity: a * out, overflow: 'hidden', background: '#1C2226', boxShadow: '0 22px 46px rgba(0,0,0,.5)'}}>
+    <div style={{position: 'absolute', left: box.x, top: box.y, width: box.w, height: box.h, opacity: a * out, overflow: 'hidden', background: '#2E5F7E', boxShadow: '0 22px 46px rgba(0,0,0,.5)'}}>
       <svg width={box.w} height={box.h}>
-        <path d={land} fill="#3A3F38" stroke="#5B6258" strokeWidth={1.5} />
+        <path d={land} fill="#8A9A64" stroke="#E4DCBB" strokeWidth={1.5} />
         <circle cx={lv[0]} cy={lv[1]} r={14 + 10 * prog(t, T(1, 'la') - 0.2, 0.4)} fill="none" stroke={L.second} strokeWidth={5} opacity={prog(t, T(1, 'la') - 0.2, 0.3)} />
         <circle cx={lv[0]} cy={lv[1]} r={9} fill={L.second} opacity={prog(t, T(1, 'la') - 0.2, 0.3)} />
         <path d={`M ${lv[0]} ${lv[1]} Q ${mx} ${my} ${en[0]} ${en[1]}`} pathLength={1} fill="none" stroke={L.second} strokeWidth={6} strokeLinecap="round" strokeDasharray="1 1" strokeDashoffset={1 - r} />
@@ -119,9 +119,9 @@ const world = (t: number) => {
       {/* the credit that isn't there */}
       {t > S(5) - 0.2 ? (
         <>
-          <div style={{position: 'absolute', left: 190, top: 520, width: 700, height: 300, border: '4px dashed rgba(240,233,220,.55)', opacity: prog(t, S(5) - 0.1, 0.4)}} />
-          <Tag text="Voice of Doom's accent" x={190} y={470} t={t} t0={S(5)} color={L.soft} bg="rgba(0,0,0,0)" size={24} />
-          <Tag text="No credit" x={540 - 110} y={640} t={t} t0={T(5, 'cr') - 0.1} color="#111" bg={L.ink} size={40} />
+          <div style={{position: 'absolute', left: 190, top: 520, width: 700, height: 300, border: '4px dashed rgba(240,233,220,.55)', opacity: prog(t, S(5) - 0.1, 0.4) * (1 - prog(t, S(6) - 0.2, 0.3))}} />
+          <Tag text="Voice of Doom's accent" x={190} y={470} t={t} t0={S(5)} color={L.soft} bg="rgba(0,0,0,0)" size={24} exit={S(6) - 0.2} />
+          <Tag text="No credit" x={540 - 110} y={640} t={t} t0={T(5, 'cr') - 0.1} color="#111" bg={L.ink} size={40} exit={S(6) - 0.2} />
           <Tag text="Downey on Kimmel: bragging rights" x={190} y={860} t={t} t0={T(6, 'br') - 0.3} color="#111" bg={L.second} size={24} />
         </>
       ) : null}
@@ -134,7 +134,11 @@ const bg = (t: number) => (
     <FullClip k="eyeC" t={t} t0={-0.2} len={2.0} exit={S(1) - 0.1} />
     {t > S(2) - 0.4 && t < S(4) + 0.3 ? <Bleed k="hallS" t={t} t0={S(2) - 0.35} pos="45% 45%" blur={7} dim={0.5} exit={S(4) - 0.05} /> : null}
     <Bleed k="rdjHall" t={t} t0={S(4) - 0.15} pos="46% 30%" dim={0.35} exit={S(5) - 0.05} />
-    {t > S(5) - 0.3 ? <Bleed k="doomMaskS" t={t} t0={S(5) - 0.15} pos="62% 45%" blur={t < S(6) - 0.1 ? 8 : 0} dim={t < S(6) - 0.1 ? 0.55 : 0.3} bright={1.3} /> : null}
+    {t > S(5) - 0.3 && t < S(6) + 0.3 ? <Bleed k="doomMaskS" t={t} t0={S(5) - 0.15} pos="62% 45%" blur={8} dim={0.55} bright={1.3} exit={S(6) - 0.05} /> : null}
+    {/* the close: Doom moving, pushing in to the end */}
+    <div style={{position: 'absolute', inset: 0, transform: `scale(${1 + 0.3 * prog(t, S(6), DUR - S(6))})`, transformOrigin: '55% 40%'}}>
+      <FullClip k="maskC" t={t} t0={S(6) - 0.1} len={2.4} dim={0.15} />
+    </div>
   </>
 );
 

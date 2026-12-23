@@ -5,7 +5,7 @@
 // Motion is there to show cause and effect; the panels are never zoomed or animated, only placed.
 import React from 'react';
 import {loadFont} from '@remotion/google-fonts/Bangers';
-import {T, SC, Box, lineAt, INTER} from './kit';
+import {T, SC, DUR, Box, lineAt, INTER} from './kit';
 import {DLook, DFrame, Photo, Draw, Type, Bleed, FullClip, dcam, prog, mix, easeIO} from './directed';
 
 const COMIC = loadFont('normal', {weights: ['400'], subsets: ['latin']}).fontFamily;
@@ -132,7 +132,9 @@ const bg = (t: number) => (
     <Bleed k="rama" t={t} t0={T(1, 'ra') - 0.3} pos="50% 50%" blur={26} dim={0.55} exit={S(2) - 0.1} />
     <Bleed k="rule" t={t} t0={S(2) - 0.3} pos="50% 50%" blur={26} dim={0.6} exit={S(3) - 0.2} />
     <Bleed k="blast" t={t} t0={S(3) - 0.3} pos="50% 50%" blur={30} dim={0.62} exit={S(6) - 0.1} />
-    <FullClip k="eyeC" t={t} t0={S(6) - 0.1} len={2.0} dim={0.15} />
+    <div style={{position: 'absolute', inset: 0, transform: `scale(${1 + 0.25 * prog(t, S(6), DUR - S(6))})`, transformOrigin: '50% 40%'}}>
+      <FullClip k="hallC" t={t} t0={S(6) - 0.1} len={2.6} dim={0.1} />
+    </div>
   </>
 );
 
