@@ -1,0 +1,129 @@
+{
+  "channel": "dopamine-loop",
+  "title": "Why You Keep Replaying Conversations in Your Head",
+  "started": "2026-12-23T23:00:32.249Z",
+  "beats": [
+    {
+      "id": "R01",
+      "set": "bedroom",
+      "seconds": 9.88,
+      "render_s": 39.2,
+      "renderer": "film (Node canvas)"
+    },
+    {
+      "id": "R04",
+      "set": "bedroom",
+      "seconds": 14.3,
+      "render_s": 45.6,
+      "renderer": "film (Node canvas)"
+    },
+    {
+      "id": "R02",
+      "set": "cafe",
+      "seconds": 12.74,
+      "render_s": 50.7,
+      "renderer": "film (Node canvas)"
+    },
+    {
+      "id": "R03",
+      "set": "cafe",
+      "seconds": 12.17,
+      "render_s": 104.7,
+      "renderer": "film (Node canvas)"
+    }
+  ],
+  "notes": [
+    "transitions are ffmpeg crossfades, not the storyboard's LF2Tx transitions",
+    "music bed pad under the voice (see log.music); nothing auditioned by ear"
+  ],
+  "sfx": [
+    {
+      "file": "/home/runner/work/YOUTUBE/YOUTUBE/platform/channels/dopamine-loop/charcoal/audio/sfx/snd.amb.night.mp3",
+      "at": 0,
+      "len": 9.88,
+      "loop": true,
+      "rel": -27,
+      "fade": 1.2,
+      "why": "ambience snd.amb.night",
+      "beat": "R01",
+      "gain_db": -29.6
+    },
+    {
+      "file": "/home/runner/work/YOUTUBE/YOUTUBE/platform/channels/dopamine-loop/charcoal/audio/sfx/snd.trailer.clock_tick_loop.mp3",
+      "at": 0,
+      "len": 9,
+      "loop": true,
+      "rel": -30,
+      "fade": 0.4,
+      "why": "snd.trailer.clock_tick_loop",
+      "beat": "R01",
+      "gain_db": -22.1
+    },
+    {
+      "file": "/home/runner/work/YOUTUBE/YOUTUBE/platform/channels/dopamine-loop/charcoal/audio/sfx/snd.amb.crowd_murmur.mp3",
+      "at": 9.48,
+      "len": 12.74,
+      "loop": true,
+      "rel": -27,
+      "fade": 1.2,
+      "why": "ambience snd.amb.crowd_murmur",
+      "beat": "R02",
+      "gain_db": -29.8
+    },
+    {
+      "file": "/home/runner/work/YOUTUBE/YOUTUBE/platform/channels/dopamine-loop/charcoal/audio/sfx/snd.foley.cup_set_down.mp3",
+      "at": 16.487000000000002,
+      "len": 3,
+      "loop": false,
+      "rel": -20,
+      "fade": 0.4,
+      "why": "snd.foley.cup_set_down",
+      "beat": "R02",
+      "gain_db": 6
+    },
+    {
+      "file": "/home/runner/work/YOUTUBE/YOUTUBE/platform/channels/dopamine-loop/charcoal/audio/sfx/snd.amb.crowd_murmur.mp3",
+      "at": 21.82,
+      "len": 12.17,
+      "loop": true,
+      "rel": -27,
+      "fade": 1.2,
+      "why": "ambience snd.amb.crowd_murmur",
+      "beat": "R03",
+      "gain_db": -29.8
+    },
+    {
+      "file": "/home/runner/work/YOUTUBE/YOUTUBE/platform/channels/dopamine-loop/charcoal/audio/sfx/snd.trailer.ring_tinnitus.mp3",
+      "at": 29.3654,
+      "len": 4,
+      "loop": true,
+      "rel": -30,
+      "fade": 0.4,
+      "why": "snd.trailer.ring_tinnitus",
+      "beat": "R03",
+      "gain_db": -40.4
+    },
+    {
+      "file": "/home/runner/work/YOUTUBE/YOUTUBE/platform/channels/dopamine-loop/charcoal/audio/sfx/snd.amb.night.mp3",
+      "at": 33.59,
+      "len": 14.2955,
+      "loop": true,
+      "rel": -27,
+      "fade": 1.2,
+      "why": "ambience snd.amb.night",
+      "beat": "R04",
+      "gain_db": -29.6
+    }
+  ],
+  "music": {
+    "slot": "pad",
+    "track_s": 32,
+    "loops": 2,
+    "level_db_rel_voice": -26,
+    "applied_gain_db": -30.9,
+    "dips": [],
+    "attribution": "CC0, synthesised by ANVEAI/motion-pack (see platform/channels/dopamine-loop/charcoal/audio/manifest.json)"
+  },
+  "finished": "2026-12-23T23:02:58.765Z",
+  "total_s": 47.9
+}
