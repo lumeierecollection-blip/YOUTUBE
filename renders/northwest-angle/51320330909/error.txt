@@ -1,0 +1,4 @@
+Error: claim text not found in the fetched pages: N1: "the only place in the contiguous United States north of the 49th parallel"
+    at Module.satShortPreview (file:///home/runner/work/YOUTUBE/YOUTUBE/platform/channels/hidden-past/sat-short-preview.mjs:87:29)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///home/runner/work/YOUTUBE/YOUTUBE/platform/preview/run.mjs:20:3
