@@ -1,0 +1,110 @@
+{
+  "rule": "every claim found in its page, and in at least one non-Wikipedia source",
+  "wiki_only_claims": [],
+  "pages": {
+    "mn": {
+      "url": "https://www.mnhs.org/mnopedia/search/index/place/northwest-angle",
+      "chars": 21140,
+      "wikipedia": false
+    },
+    "paris": {
+      "url": "https://avalon.law.yale.edu/18th_century/paris.asp",
+      "chars": 13092,
+      "wikipedia": false
+    },
+    "conv": {
+      "url": "https://avalon.law.yale.edu/19th_century/conv1818.asp",
+      "chars": 9125,
+      "wikipedia": false
+    },
+    "mpr": {
+      "url": "https://mprnews.org/story/2017/03/02/border-crossing-woes-may-trip-tourists-resorts-in-mns-northwest-angle",
+      "chars": 4110,
+      "wikipedia": false
+    },
+    "wi": {
+      "url": "https://en.wikipedia.org/wiki/Northwest_Angle",
+      "chars": 14115,
+      "wikipedia": true
+    }
+  },
+  "checked": [
+    {
+      "claim_id": "N1",
+      "page": "https://www.mnhs.org/mnopedia/search/index/place/northwest-angle",
+      "text": "farther north than any other part of the contiguous United States",
+      "found": true,
+      "context": "usional Ministry, January 19, 2009. GNU free documentation license. Minnesota's Northwest Angle in Lake of the Woods is farther north than any other part of the contiguous United States. Logically, it would seem that this area of about 123 square miles should be in Canada. But this oddest feature of the "
+    },
+    {
+      "claim_id": "N2",
+      "page": "https://mprnews.org/story/2017/03/02/border-crossing-woes-may-trip-tourists-resorts-in-mns-northwest-angle",
+      "text": "go through Canada and back",
+      "found": true,
+      "context": " of the country by Lake of the Woods. Basically, when traveling by land, to enter Minnesota from Minnesota, you have to go through Canada and back. So you stop at one of these babies. Reporting booth at Jim's Corner. Upon entering the Northwest Angle by road, the tr"
+    },
+    {
+      "claim_id": "N2",
+      "page": "https://mprnews.org/story/2017/03/02/border-crossing-woes-may-trip-tourists-resorts-in-mns-northwest-angle",
+      "text": "enter Manitoba from Minnesota near Roseau and Warroad",
+      "found": true,
+      "context": " entering by way of the Lake of the Woods can just call a toll-free number on a smart phone. But people driving have to enter Manitoba from Minnesota near Roseau and Warroad, then report a second time when re-entering U.S. territory on the Northwest Angle. Customs already offers the NEXUS pro"
+    },
+    {
+      "claim_id": "N3",
+      "page": "https://www.mnhs.org/mnopedia/search/index/place/northwest-angle",
+      "text": "They accepted map maker John Mitchell",
+      "found": true,
+      "context": "River. Although they did not realize it, the American and British diplomats had agreed upon a geographic impossibility. They accepted map maker John Mitchell's depiction of an egg-shaped Lake of the Woods that had an obvious northwesternmost point. They also believed Mitchell'"
+    },
+    {
+      "claim_id": "N4",
+      "page": "https://avalon.law.yale.edu/18th_century/paris.asp",
+      "text": "thence through the said lake to the most northwesternmost point thereof",
+      "found": true,
+      "context": "ddle of said Long Lake and the water communication between it and the Lake of the Woods, to the said Lake of the Woods; thence through the said lake to the most northwesternmost point thereof, and from thence on a due west course to the river Mississippi; thence by a line to be drawn along the middle of the sa"
+    },
+    {
+      "claim_id": "N4",
+      "page": "https://avalon.law.yale.edu/18th_century/paris.asp",
+      "text": "from thence on a due west course to the river Mississippi",
+      "found": true,
+      "context": " the Woods, to the said Lake of the Woods; thence through the said lake to the most northwesternmost point thereof, and from thence on a due west course to the river Mississippi; thence by a line to be drawn along the middle of the said river Mississippi until it shall intersect the northernmost "
+    },
+    {
+      "claim_id": "N5",
+      "page": "https://www.mnhs.org/mnopedia/search/index/place/northwest-angle",
+      "text": "depiction of an egg-shaped Lake of the Woods that had an obvious northwesternmost point",
+      "found": true,
+      "context": " the American and British diplomats had agreed upon a geographic impossibility. They accepted map maker John Mitchell's depiction of an egg-shaped Lake of the Woods that had an obvious northwesternmost point. They also believed Mitchell's claim that a line drawn due west from there would intersect the Mississippi. In 1798, Br"
+    },
+    {
+      "claim_id": "N6",
+      "page": "https://www.mnhs.org/mnopedia/search/index/place/northwest-angle",
+      "text": "the northernmost source of the Mississippi was south of Lake of the Woods",
+      "found": true,
+      "context": " a line drawn due west from there would intersect the Mississippi. In 1798, British explorer David Thompson proved that the northernmost source of the Mississippi was south of Lake of the Woods. This discovery confirmed the existence of a northwest boundary gap. The U.S. obtained an unspecified area west of the "
+    },
+    {
+      "claim_id": "N7",
+      "page": "https://avalon.law.yale.edu/19th_century/conv1818.asp",
+      "text": "due North or South as the Case may be",
+      "found": true,
+      "context": "f the said Point shall not be in the Forty Ninth Parallel of North Latitude, then that a Line drawn from the said Point due North or South as the Case may be, until the said Line shall intersect the said Parallel of North Latitude, and from the Point of such Intersection due W"
+    },
+    {
+      "claim_id": "N7",
+      "page": "https://avalon.law.yale.edu/19th_century/conv1818.asp",
+      "text": "the Forty Ninth Parallel of North Latitude",
+      "found": true,
+      "context": "Point of the Lake of the Woods, along the forty Ninth Parallel of North Latitude, or, if the said Point shall not be in the Forty Ninth Parallel of North Latitude, then that a Line drawn from the said Point due North or South as the Case may be, until the said Line shall intersect "
+    },
+    {
+      "claim_id": "N7",
+      "page": "https://www.mnhs.org/mnopedia/search/index/place/northwest-angle",
+      "text": "This treaty completed the shaping of the Northwest Angle diplomatically",
+      "found": true,
+      "context": " of 1818. They accepted the due north-south and forty-ninth parallel lines that had been proposed eleven years earlier. This treaty completed the shaping of the Northwest Angle diplomatically. There was not, however, an accurate map of Lake of the Woods even then. Additionally, no one knew where the forty-nint"
+    }
+  ]
+}
