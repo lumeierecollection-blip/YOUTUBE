@@ -22,7 +22,7 @@ export default makeChannel({
     stewartB: { layer: "layers/stewartB.webp", src: "images/looper-postcredits-02.jpg", credit: `${MS} VIA LOOPER`, rights: "Marvel Studios still as published by Looper", subject: "Patrick Stewart as Charles Xavier, cut from the still (BiRefNet matte)" },
     doomCastle: { src: "images/wrap-postcredits-02.jpg", credit: `${MS} VIA THEWRAP`, rights: "Marvel Studios still, credited 'Marvel' by TheWrap", subject: "Robert Downey Jr. as Doctor Doom in Avengers: Doomsday" },
   },
-  SCENE_PICS: [["titleS"], ["hallC"], ["fightC"], ["doomCastle"], ["stewartS"], [], ["armsC", "eyeC", "doomCastle"]],
+  SCENE_PICS: [["titleS"], ["hallC"], ["fightC"], ["doomCastle"], ["stewartS"], [], ["armsC", "eyeC", "fightC", "keyart"]],
   BEATS: [
     { pl: ["^missed", 0.6], en: ["^doomsday", 1.8] },
     { ba: ["^back", 0.6], ac: ["^acdc", 1.6] },
@@ -37,6 +37,6 @@ export default makeChannel({
     { kind: "snap", i: 2, key: "al", off: -0.1, label: "the second song", visual: "the second disc slides in", level: 0.35 },
     { kind: "paper", i: 4, key: "sa", off: -0.3, label: "mid-credits", visual: "Stewart and the salute", level: 0.3 },
     { kind: "snap", i: 5, key: "hu", off: -0.1, label: "post-credits", visual: "the drawn ride at dusk", level: 0.35 },
-    { kind: "lowhit", i: 6, key: "ba", off: -0.05, label: "Battleworld", visual: "Doom's footage with Den of Geek's reading", level: 0.4 },
+    { kind: "lowhit", i: 6, key: "ba", off: -0.05, label: "Battleworld", visual: "Doom's battlefield footage with Den of Geek's reading", level: 0.4 },
   ],
 });

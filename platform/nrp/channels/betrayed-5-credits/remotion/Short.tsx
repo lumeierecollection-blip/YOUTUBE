@@ -136,12 +136,13 @@ const bg = (t: number) => (
     ) : null}
     {/* the post-credits scene: no released still, so it is drawn and says so */}
     <Ride t={t} />
-    {/* the footage turns to smoke after about 1.6 s: arms, eye, then the hall still punched in at "Secret Wars" */}
+    {/* the footage turns to smoke after about 1.6 s: arms, eye, the battlefield, then the key art at "Secret Wars" */}
     <FullClip k="armsC" t={t} t0={S(6) - 0.1} len={2.8} exit={S(6) + 1.5} dim={0.15} />
     {t > S(6) + 1.3 && t < T(6, 'ba') + 0.1 ? <FullClip k="eyeC" t={t} t0={S(6) + 1.4} len={2.0} exit={T(6, 'ba') - 0.05} dim={0.1} /> : null}
-    {t > T(6, 'ba') - 0.2 ? (
-      <div style={{position: 'absolute', inset: 0, transform: `scale(${(t < T(6, 'se') - 0.1 ? 1 : 1.25) + 0.1 * prog(t, T(6, 'ba'), DUR - T(6, 'ba'))})`, transformOrigin: '50% 26%'}}>
-        <Bleed k="doomCastle" t={t} t0={T(6, 'ba') - 0.1} pos="50% 40%" dim={0.05} bright={1.15} d={0.2} />
+    {t > T(6, 'ba') - 0.2 && t < T(6, 'se') + 0.1 ? <FullClip k="fightC" t={t} t0={T(6, 'ba') - 0.1} len={2.2} exit={T(6, 'se') - 0.05} dim={0.1} /> : null}
+    {t > T(6, 'se') - 0.2 ? (
+      <div style={{position: 'absolute', inset: 0, transform: `scale(${1 + 0.3 * prog(t, T(6, 'se'), DUR - T(6, 'se'))})`, transformOrigin: '50% 30%'}}>
+        <Bleed k="keyart" t={t} t0={T(6, 'se') - 0.1} pos="50% 30%" dim={0.05} bright={1.1} d={0.2} />
       </div>
     ) : null}
   </>
