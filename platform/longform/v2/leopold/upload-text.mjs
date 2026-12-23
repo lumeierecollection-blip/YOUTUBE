@@ -9,7 +9,11 @@ import { fileURLToPath } from "node:url";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../../..");
 const { EPISODE: e, SOURCES: S } = await import("../episodes/hidden-past-leopold.mjs");
 const meta = JSON.parse(readFileSync(process.argv[2], "utf8"));
-const chapters = meta.description.split("\n").filter((l) => /^\d+:\d\d /.test(l));
+let chapters = meta.description.split("\n").filter((l) => /^\d+:\d\d /.test(l));
+// with the render log as a second argument, chapter times come from where each part actually starts in the mix (make-meta estimates them)
+if (process.argv[3]) { const log = JSON.parse(readFileSync(process.argv[3], "utf8")); const fmt = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+  const starts = (log.sfx || []).filter((x) => x.why?.startsWith("new part: ")).map((x) => [x.at + 0.1, x.why.slice(10)]);
+  if (starts.length === chapters.length - 1) chapters = [chapters[0], ...starts.map(([t, p]) => `${fmt(t)} ${p.charAt(0).toUpperCase()}${p.slice(1)}`)]; }
 const att = JSON.parse(readFileSync(join(ROOT, "src/skills/remotion-render/public/lf2/hidden-past/ATTRIBUTIONS.json"), "utf8"));
 const epSrc = readFileSync(join(ROOT, "platform/longform/v2/episodes/hidden-past-leopold.mjs"), "utf8");
 const used = [...new Set([...epSrc.matchAll(/lp-[a-z0-9-]+/g)].map((m) => m[0].replace(/-cutout$/, "")))].filter((id) => att[id]);
