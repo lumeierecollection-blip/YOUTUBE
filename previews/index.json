@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-23T11:25:42.359Z",
+  "rebuilt_at": "2026-12-23T11:26:37.258Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -99,21 +99,21 @@
     {
       "key": "gray-matter",
       "agent": "agent-gray-matter",
-      "stage": "failed",
-      "status": "failed",
-      "at": "2026-12-19T11:50:23.397Z",
-      "branch": "claude/preview-gray-matter-prod1",
-      "commit": "1efacc3c",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/50483500057#artifacts)",
+      "stage": "started",
+      "status": "running",
+      "at": "2026-12-23T11:26:05.026Z",
+      "branch": "claude/preview-gray-matter-exercise",
+      "commit": "fc709580",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51319887520#artifacts)",
       "sheet": "",
       "scenes": "",
       "voice": "",
-      "script": "[script-draft.md](gray-matter/run-50483500057-1/script-draft.md)",
+      "script": "",
       "plan": "",
       "qa": "",
-      "blocker": "narration is 35.18s at natural speed, over the 30s limit; the script must be shortened, the voice is never sped up",
+      "blocker": "",
       "lastOk": "2026-11-09T20:00:40.536Z",
-      "run": "run-50483500057-1"
+      "run": "run-51319887520-1"
     },
     {
       "key": "hidden-past",
