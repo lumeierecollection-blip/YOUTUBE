@@ -1,0 +1,42 @@
+[
+  {
+    "kind": "ink",
+    "t": 0.84,
+    "label": "the ruler draws",
+    "visual": "the time ruler draws across the top",
+    "why": "tied to the visual event named",
+    "dur": 0.6
+  },
+  {
+    "kind": "lowhit",
+    "t": 2.02,
+    "label": "the gauge fills",
+    "visual": "Thor's power gauge fills",
+    "why": "tied to the visual event named",
+    "level": 0.4
+  },
+  {
+    "kind": "snap",
+    "t": 6.66,
+    "label": "the face",
+    "visual": "Tony Stark's face beside Doom's mask",
+    "why": "tied to the visual event named",
+    "level": 0.4
+  },
+  {
+    "kind": "impact",
+    "t": 9.55,
+    "label": "the blast",
+    "visual": "a red line cuts across the ruler",
+    "why": "tied to the visual event named",
+    "level": 0.55
+  },
+  {
+    "kind": "paper",
+    "t": 17.54,
+    "label": "pull back",
+    "visual": "the whole ruler with the gap marked",
+    "why": "tied to the visual event named",
+    "level": 0.3
+  }
+]
