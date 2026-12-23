@@ -1,0 +1,29 @@
+{
+  "engine": "SousekiL/vox-style-video (Remotion 4.0.537), paper/grain/mark primitives from its src/collage modules",
+  "look": "recording and transcript: map, tape and waveform, narration typed as a time-stamped transcript",
+  "scene_pictures": [
+    [
+      "eyeC"
+    ],
+    [],
+    [
+      "hallS"
+    ],
+    [
+      "hallS"
+    ],
+    [
+      "rdjHall"
+    ],
+    [
+      "doomMaskS"
+    ],
+    [
+      "maskC"
+    ]
+  ],
+  "one_file_in_two_slots": true,
+  "remotion_command": "remotion render src/nrp/index.ts NrpShort /home/runner/work/_temp/out/render/reports/remotion-raw.mp4 --concurrency=2 --timeout=180000 --pixel-format=yuv420p --log=info",
+  "frames": 788,
+  "fps": 30
+}
