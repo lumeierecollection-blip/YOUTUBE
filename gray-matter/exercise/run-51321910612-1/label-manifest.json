@@ -1,0 +1,59 @@
+{
+  "note": "Labels each scene must show, derived from the scene data the composition renders.",
+  "scenes": [
+    {
+      "scene_id": "sc1",
+      "treatment": "everyday-to-biology",
+      "labels": {
+        "structure": "Temporal lobe",
+        "function_or_process": "Aerobic exercise and memory",
+        "evidence_status": "CAUSAL TEST: Randomized trial, older adults"
+      }
+    },
+    {
+      "scene_id": "sc2",
+      "treatment": "region-highlight",
+      "labels": {
+        "structure": "Hippocampus",
+        "function_or_process": "Helps form new memories",
+        "evidence_status": "ESTABLISHED: Anatomy and function"
+      }
+    },
+    {
+      "scene_id": "sc3",
+      "treatment": "activity-compare",
+      "labels": {
+        "structure": "Hippocampus",
+        "function_or_process": "Volume change, two groups",
+        "evidence_status": "CAUSAL TEST: Randomized trial, one study"
+      }
+    },
+    {
+      "scene_id": "sc4",
+      "treatment": "neuron-to-spines",
+      "labels": {
+        "structure": "Pyramidal neuron, Hippocampal area CA1; dendritic spine; presynaptic terminal; receptors",
+        "function_or_process": "Synapse: more spines after running",
+        "evidence_status": "CAUSAL TEST: Measured in rats, one study"
+      }
+    },
+    {
+      "scene_id": "sc5",
+      "treatment": "mechanism-rescue",
+      "labels": {
+        "structure": "BDNF and TrkB receptors",
+        "function_or_process": "Blocking BDNF removes the learning benefit of exercise",
+        "evidence_status": "CAUSAL TEST: Animals only, one study"
+      }
+    },
+    {
+      "scene_id": "sc6",
+      "treatment": "evidence-ledger",
+      "labels": {
+        "structure": "Dendritic spines",
+        "function_or_process": "Running: more spines (rats)",
+        "evidence_status": "CAUSAL TEST: Exercise grew the hippocampus | CAUSAL TEST: BDNF needed for the learning boost | ASSOCIATION: More growth, more blood BDNF | UNCERTAIN: Does BDNF drive the growth in people?"
+      }
+    }
+  ]
+}

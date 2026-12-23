@@ -1,0 +1,222 @@
+{
+  "channel": "gray-matter",
+  "production_run": "run-51321910612-1",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "sc1",
+      "narration": "Exercise can make part of your brain bigger.",
+      "main_point": "Aerobic exercise is an everyday habit with a measured effect on the brain.",
+      "visual_objective": "See a workout (stopwatch, beating heart), memory being written, then the brain inside the head with the temporal lobe picked out.",
+      "treatment": "everyday-to-biology",
+      "background": "white",
+      "skill": "remotion, with a public-domain Gray's Anatomy plate",
+      "assets": [
+        {
+          "id": "gray726",
+          "origin": "Gray's Anatomy (1918), Henry Vandyke Carter",
+          "licence": "Public domain",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Gray726.png"
+        }
+      ],
+      "animation": "Tie an everyday behaviour to the structure involved",
+      "on_screen_text": [
+        "Aerobic exercise",
+        "Memory",
+        "Temporal lobe"
+      ],
+      "claim_ids": [
+        "C1"
+      ],
+      "data_sources": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1073/pnas.1015950108&format=json&resultType=core"
+      ],
+      "transition": "Push in on the temporal lobe, then dissolve to the dissection.",
+      "start_s": 0,
+      "end_s": 5
+    },
+    {
+      "scene_id": "sc2",
+      "narration": "It's the hippocampus, which helps form memories.",
+      "main_point": "The hippocampus sits deep in the temporal lobe and helps form memories.",
+      "visual_objective": "Locate the hippocampus on a real dissection and learn its name and job.",
+      "treatment": "region-highlight",
+      "background": "white",
+      "skill": "remotion, with a public-domain Gray's Anatomy plate",
+      "assets": [
+        {
+          "id": "gray739-emphasizing-hippocampus",
+          "origin": "Gray's Anatomy (1918), Henry Vandyke Carter, hippocampus emphasis by a Wikimedia Commons editor",
+          "licence": "Public domain",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Gray739-emphasizing-hippocampus.png"
+        }
+      ],
+      "animation": "Show exactly where a named region is and what it does",
+      "on_screen_text": [
+        "Hippocampus",
+        "Deep in the temporal lobe",
+        "Helps form new memories",
+        "Left hemisphere, opened from the side"
+      ],
+      "claim_ids": [
+        "C2"
+      ],
+      "data_sources": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMCID:PMC3548359&format=json&resultType=core"
+      ],
+      "transition": "Cut to the two groups.",
+      "start_s": 5,
+      "end_s": 9.066666666666666
+    },
+    {
+      "scene_id": "sc3",
+      "narration": "In one trial, it grew two percent in older adults.",
+      "main_point": "In a randomized trial of older adults, exercise grew the hippocampus 2% while the control group's declined.",
+      "visual_objective": "Compare the hippocampus in the control group and the exercise group, with the direction of change named.",
+      "treatment": "activity-compare",
+      "background": "white",
+      "skill": "remotion, with a public-domain Gray's Anatomy plate",
+      "assets": [
+        {
+          "id": "gray739-emphasizing-hippocampus",
+          "origin": "Gray's Anatomy (1918), Henry Vandyke Carter, hippocampus emphasis by a Wikimedia Commons editor",
+          "licence": "Public domain",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Gray739-emphasizing-hippocampus.png"
+        }
+      ],
+      "animation": "Compare one region between two conditions, naming only the direction of change",
+      "on_screen_text": [
+        "Control group",
+        "Aerobic exercise group",
+        "Volume declined",
+        "Volume up 2%",
+        "Glow is illustrative, not scan data"
+      ],
+      "claim_ids": [
+        "C3",
+        "C4"
+      ],
+      "data_sources": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1073/pnas.1015950108&format=json&resultType=core"
+      ],
+      "transition": "Cut into the cell.",
+      "start_s": 9.066666666666666,
+      "end_s": 14.166666666666666
+    },
+    {
+      "scene_id": "sc4",
+      "narration": "In rats, running added dendritic spines.",
+      "main_point": "In rats, running increased dendritic spine density on CA1 pyramidal neurons.",
+      "visual_objective": "See a CA1 neuron, a magnified dendrite, what a spine and synapse are, and new spines growing.",
+      "treatment": "neuron-to-spines",
+      "background": "white",
+      "skill": "anima@f0249c4 kit (geometry) + remotion (motion)",
+      "assets": [
+        {
+          "id": "ca1-neuron",
+          "origin": "Generated at run time with the Anima kit at the pinned commit (kit/branch.mjs, kit/blob.mjs)",
+          "licence": "MIT",
+          "source_url": "https://github.com/Garinmckayl/anima"
+        },
+        {
+          "id": "dendrite-synapse",
+          "origin": "Generated at run time with the Anima kit at the pinned commit (kit/branch.mjs, kit/blob.mjs)",
+          "licence": "MIT",
+          "source_url": "https://github.com/Garinmckayl/anima"
+        }
+      ],
+      "animation": "Go from a whole neuron to a labelled synapse and show a structural change",
+      "on_screen_text": [
+        "Pyramidal neuron",
+        "Hippocampal area CA1",
+        "Dendritic spine",
+        "Synapse",
+        "More spines after running"
+      ],
+      "claim_ids": [
+        "C5",
+        "C6",
+        "C7"
+      ],
+      "data_sources": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Running%20induces%20widespread%20structural%20alterations%22&format=json&resultType=core",
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ABSTRACT:%22dendritic%20spines%20are%22%20AND%20ABSTRACT:%22protrusions%22%20AND%20ABSTRACT:%22excitatory%22%20AND%20SRC:MED%20AND%20OPEN_ACCESS:y&format=json&resultType=core&pageSize=8"
+      ],
+      "transition": "Cut to the BDNF test.",
+      "start_s": 14.166666666666666,
+      "end_s": 18.766666666666666
+    },
+    {
+      "scene_id": "sc5",
+      "narration": "Blocking BDNF erased exercise's learning boost in animals.",
+      "main_point": "Blocking BDNF in the hippocampus removed exercise's learning benefit in animals.",
+      "visual_objective": "See BDNF reaching its receptors during exercise, and a receptor decoy catching it, with the learning outcome of each.",
+      "treatment": "mechanism-rescue",
+      "background": "white",
+      "skill": "anima@f0249c4 kit (geometry) + remotion (motion)",
+      "assets": [
+        {
+          "id": "bdnf-signal-schematic",
+          "origin": "Drawn for this channel in compositions.jsx (circles and rectangles), not from a source figure",
+          "licence": "Own work",
+          "source_url": "https://github.com/lumeierecollection-blip/youtube"
+        }
+      ],
+      "animation": "Show a causal test: the same process with and without the intervention",
+      "on_screen_text": [
+        "BDNF: a molecule for learning and memory",
+        "Exercise",
+        "Exercise + BDNF blocked",
+        "Learned faster",
+        "Benefit gone"
+      ],
+      "claim_ids": [
+        "C8",
+        "C9",
+        "C10"
+      ],
+      "data_sources": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Hippocampal%20BDNF%20mediates%20the%20efficacy%20of%20exercise%22&format=json&resultType=core"
+      ],
+      "transition": "Cut to the evidence ledger.",
+      "start_s": 18.766666666666666,
+      "end_s": 23.566666666666666
+    },
+    {
+      "scene_id": "sc6",
+      "narration": "In people, the BDNF link is only a correlation.",
+      "main_point": "The growth is shown in people; spines and BDNF's role are shown in animals; in people BDNF is only associated.",
+      "visual_objective": "See spines appear, then read what is established, causal, associated, and uncertain.",
+      "treatment": "evidence-ledger",
+      "background": "white",
+      "skill": "anima@f0249c4 kit (geometry) + remotion (motion)",
+      "assets": [
+        {
+          "id": "dendrite-bare",
+          "origin": "Generated at run time with the Anima kit at the pinned commit (kit/branch.mjs, kit/blob.mjs)",
+          "licence": "MIT",
+          "source_url": "https://github.com/Garinmckayl/anima"
+        }
+      ],
+      "animation": "State what is established, associated, causal in animals, and uncertain",
+      "on_screen_text": [
+        "Running: more spines (rats)",
+        "Established",
+        "Causal test",
+        "Association",
+        "Uncertain"
+      ],
+      "claim_ids": [
+        "C11",
+        "C12"
+      ],
+      "data_sources": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1073/pnas.1015950108&format=json&resultType=core",
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Hippocampal%20BDNF%20mediates%20the%20efficacy%20of%20exercise%22&format=json&resultType=core"
+      ],
+      "transition": "End.",
+      "start_s": 23.566666666666666,
+      "end_s": 29.266666666666666
+    }
+  ]
+}
