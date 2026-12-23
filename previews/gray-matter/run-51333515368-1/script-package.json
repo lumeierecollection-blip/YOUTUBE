@@ -1,0 +1,361 @@
+{
+  "provisional": "hand-planned sample, not from the script engine",
+  "channel": "gray-matter",
+  "topic": "Why you can't tickle yourself",
+  "format": "short",
+  "target_seconds": 28,
+  "blueprint": {
+    "central_question": "Why can't you tickle yourself?",
+    "thesis": "Your own touch feels weaker; the leading model says the brain predicts and cancels it, delay experiments support that, and the cerebellum is the candidate predictor, which is not proven.",
+    "why_it_matters": "Everyone has tried to tickle themselves and failed.",
+    "viewer_start": "Knows they can't tickle themselves.",
+    "viewer_end": "Knows the prediction model, the robot-delay test, and that the cerebellum's role is a suggestion.",
+    "key_evidence": [
+      "T2",
+      "T6",
+      "T8",
+      "T9"
+    ],
+    "beats": [
+      {
+        "beat_id": "b1",
+        "role": "opening",
+        "purpose": "Opens on the everyday puzzle and the measured fact.",
+        "claim_ids": [
+          "T1",
+          "T2"
+        ],
+        "link_from_previous": "none"
+      },
+      {
+        "beat_id": "b2",
+        "role": "context",
+        "purpose": "States the proposed mechanism, marked as a model.",
+        "claim_ids": [
+          "T3",
+          "T4"
+        ],
+        "link_from_previous": "explanation"
+      },
+      {
+        "beat_id": "b3",
+        "role": "development",
+        "purpose": "The causal test.",
+        "claim_ids": [
+          "T5",
+          "T6"
+        ],
+        "link_from_previous": "evidence"
+      },
+      {
+        "beat_id": "b4",
+        "role": "development",
+        "purpose": "Imaging evidence.",
+        "claim_ids": [
+          "T7",
+          "T8"
+        ],
+        "link_from_previous": "evidence"
+      },
+      {
+        "beat_id": "b5",
+        "role": "payoff",
+        "purpose": "Names the candidate predictor.",
+        "claim_ids": [
+          "T9"
+        ],
+        "link_from_previous": "explanation"
+      },
+      {
+        "beat_id": "b6",
+        "role": "ending",
+        "purpose": "Payoff and limit.",
+        "claim_ids": [
+          "T10",
+          "T11"
+        ],
+        "link_from_previous": "contradiction"
+      }
+    ],
+    "questions_raised": [
+      {
+        "question": "Why would your own touch feel different?",
+        "raised_in": "b1",
+        "answered_in": "b2"
+      },
+      {
+        "question": "Where is the prediction made?",
+        "raised_in": "b2",
+        "answered_in": "b6"
+      }
+    ],
+    "conclusion": "Self-touch is turned down, probably by prediction; the cerebellum as predictor is a suggestion, not a finding."
+  },
+  "hook_options": [
+    {
+      "text": "Your own touch tickles less than someone else's.",
+      "family": "plain consequence",
+      "honest": true
+    },
+    {
+      "text": "Scientists proved why you can't tickle yourself.",
+      "family": "direct claim",
+      "honest": false,
+      "note": "Rejected: the mechanism is a model with supporting evidence, not proven."
+    }
+  ],
+  "selected_hook": "Your own touch tickles less than someone else's.",
+  "sentences": [
+    {
+      "sentence_id": "s1",
+      "beat_id": "b1",
+      "text": "Your own touch tickles less than someone else's.",
+      "role": "Opens on the everyday puzzle and the measured fact.",
+      "claim_ids": [
+        "T1",
+        "T2"
+      ],
+      "link_from_previous": "none",
+      "on_screen_text": "Someone else / You"
+    },
+    {
+      "sentence_id": "s2",
+      "beat_id": "b2",
+      "text": "Your brain may predict it, then turn it down.",
+      "role": "States the proposed mechanism, marked as a model.",
+      "claim_ids": [
+        "T3",
+        "T4"
+      ],
+      "link_from_previous": "explanation",
+      "on_screen_text": "Prediction"
+    },
+    {
+      "sentence_id": "s3",
+      "beat_id": "b3",
+      "text": "When a robot delayed it, self-touch felt more tickly.",
+      "role": "The causal test.",
+      "claim_ids": [
+        "T5",
+        "T6"
+      ],
+      "link_from_previous": "evidence",
+      "on_screen_text": "Delay"
+    },
+    {
+      "sentence_id": "s4",
+      "beat_id": "b4",
+      "text": "Scans found touch areas quieter for self-made touch.",
+      "role": "Imaging evidence.",
+      "claim_ids": [
+        "T7",
+        "T8"
+      ],
+      "link_from_previous": "evidence",
+      "on_screen_text": "Somatosensory cortex"
+    },
+    {
+      "sentence_id": "s5",
+      "beat_id": "b5",
+      "text": "And the cerebellum tracked the delay.",
+      "role": "Names the candidate predictor.",
+      "claim_ids": [
+        "T9"
+      ],
+      "link_from_previous": "explanation",
+      "on_screen_text": "Cerebellum"
+    },
+    {
+      "sentence_id": "s6",
+      "beat_id": "b6",
+      "text": "It may be the predictor, though that's unproven.",
+      "role": "Payoff and limit.",
+      "claim_ids": [
+        "T10",
+        "T11"
+      ],
+      "link_from_previous": "contradiction",
+      "on_screen_text": "Proposed"
+    }
+  ],
+  "payoff": "Delaying a self-made touch made it feel more tickly.",
+  "ending": "It may be the predictor, though that's unproven.",
+  "cta": null,
+  "sources": [
+    {
+      "source_id": "blakemore1998",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Central%20cancellation%20of%20self-produced%20tickle%20sensation%22&format=json&resultType=core",
+      "published": "1998",
+      "doi": "10.1038/2870",
+      "title": "Central cancellation of self-produced tickle sensation",
+      "journal": "Nature Neuroscience",
+      "licence": "abstract only, facts only"
+    },
+    {
+      "source_id": "blakemore1999",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Spatio-temporal%20prediction%20modulates%20the%20perception%20of%20self-produced%20stimuli%22&format=json&resultType=core",
+      "published": "1999",
+      "doi": "10.1162/089892999563607",
+      "title": "Spatio-temporal prediction modulates the perception of self-produced stimuli",
+      "journal": "Journal of Cognitive Neuroscience",
+      "licence": "abstract only, facts only"
+    },
+    {
+      "source_id": "blakemore2000",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Why%20can%27t%20you%20tickle%20yourself%22&format=json&resultType=core",
+      "published": "2000",
+      "doi": "10.1097/00001756-200008030-00002",
+      "title": "Why can't you tickle yourself?",
+      "journal": "NeuroReport",
+      "licence": "abstract only, facts only"
+    },
+    {
+      "source_id": "blakemore2001",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22The%20cerebellum%20is%20involved%20in%20predicting%20the%20sensory%20consequences%20of%20action%22&format=json&resultType=core",
+      "published": "2001",
+      "doi": "10.1097/00001756-200107030-00023",
+      "title": "The cerebellum is involved in predicting the sensory consequences of action",
+      "journal": "NeuroReport",
+      "licence": "abstract only, facts only"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "T1",
+      "claim": "A self-produced touch is perceived as less ticklish than the same touch produced by someone or something else.",
+      "source_id": "blakemore1998",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Central%20cancellation%20of%20self-produced%20tickle%20sensation%22&format=json&resultType=core",
+      "published": "1998",
+      "excerpt": "A self-produced tactile stimulus is perceived as less ticklish than the same stimulus generated externally.",
+      "confidence": "high",
+      "context": "Stated as the starting fact of the 1998 imaging study.",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "T2",
+      "claim": "In the robot study, people consistently rated their own touch as less tickly than touch produced externally.",
+      "source_id": "blakemore1999",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Spatio-temporal%20prediction%20modulates%20the%20perception%20of%20self-produced%20stimuli%22&format=json&resultType=core",
+      "published": "1999",
+      "excerpt": "Subjects were asked to rate intensity of the tactile sensation and consistently rated self-produced tactile stimuli as less tickly, intense, and pleasant than externally produced tactile stimuli.",
+      "confidence": "high",
+      "context": "One lab study with a robot interface.",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "T3",
+      "claim": "A proposed forward model predicts the sensory result of a movement from the motor command.",
+      "source_id": "blakemore2000",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Why%20can%27t%20you%20tickle%20yourself%22&format=json&resultType=core",
+      "published": "2000",
+      "excerpt": "A forward model predicts the sensory consequences of a movement based on the motor command.",
+      "confidence": "medium",
+      "context": "A model discussed in a review, not a measured structure.",
+      "contradictory_evidence": [],
+      "editorial_status": "hypothesis"
+    },
+    {
+      "claim_id": "T4",
+      "claim": "The proposal: a self-produced movement's sensory result can be predicted and that prediction used to turn the sensation down.",
+      "source_id": "blakemore2000",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Why%20can%27t%20you%20tickle%20yourself%22&format=json&resultType=core",
+      "published": "2000",
+      "excerpt": "When a movement is self-produced, its sensory consequences can be accurately predicted, and this prediction can be used to attenuate the sensory effects of the movement.",
+      "confidence": "medium",
+      "context": "Review article stating the proposal.",
+      "contradictory_evidence": [],
+      "editorial_status": "hypothesis"
+    },
+    {
+      "claim_id": "T5",
+      "claim": "The study varied the delay between a person's own hand movement and the touch on their other hand.",
+      "source_id": "blakemore1999",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Spatio-temporal%20prediction%20modulates%20the%20perception%20of%20self-produced%20stimuli%22&format=json&resultType=core",
+      "published": "1999",
+      "excerpt": "First, we parametrically varied the delay between the movement of the left hand and the resultant movement of the tactile stimulus on the right hand.",
+      "confidence": "high",
+      "context": "Method of the robot study.",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "T6",
+      "claim": "Tickliness ratings rose as the delay increased.",
+      "source_id": "blakemore1999",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Spatio-temporal%20prediction%20modulates%20the%20perception%20of%20self-produced%20stimuli%22&format=json&resultType=core",
+      "published": "1999",
+      "excerpt": "The tickliness rating increased significantly with increasing delay and trajectory perturbation.",
+      "confidence": "high",
+      "context": "Delay was the manipulated variable. One study.",
+      "contradictory_evidence": [],
+      "editorial_status": "causation"
+    },
+    {
+      "claim_id": "T7",
+      "claim": "In fMRI, somatosensory cortex was more active when the touch was produced externally.",
+      "source_id": "blakemore1998",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Central%20cancellation%20of%20self-produced%20tickle%20sensation%22&format=json&resultType=core",
+      "published": "1998",
+      "excerpt": "More activity was found in somatosensory cortex when the stimulus was externally produced.",
+      "confidence": "medium",
+      "context": "One imaging study.",
+      "contradictory_evidence": [],
+      "editorial_status": "correlation"
+    },
+    {
+      "claim_id": "T8",
+      "claim": "Somatosensory and anterior cingulate cortex respond less to a self-produced touch.",
+      "source_id": "blakemore2000",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Why%20can%27t%20you%20tickle%20yourself%22&format=json&resultType=core",
+      "published": "2000",
+      "excerpt": "Functional neuroimaging studies have demonstrated that this sensory attenuation might be mediated by somatosensory cortex and anterior cingulate cortex: these areas are activated less by a self-produced tactile stimulus than by the same stimulus when it is externally produced.",
+      "confidence": "medium",
+      "context": "Summary of imaging studies in a review.",
+      "contradictory_evidence": [],
+      "editorial_status": "correlation"
+    },
+    {
+      "claim_id": "T9",
+      "claim": "In PET, activity in the right lateral cerebellar cortex rose with the delay.",
+      "source_id": "blakemore2001",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22The%20cerebellum%20is%20involved%20in%20predicting%20the%20sensory%20consequences%20of%20action%22&format=json&resultType=core",
+      "published": "2001",
+      "excerpt": "Activity in the right lateral cerebellar cortex showed a positive correlation with delay.",
+      "confidence": "medium",
+      "context": "One PET study.",
+      "contradictory_evidence": [],
+      "editorial_status": "correlation"
+    },
+    {
+      "claim_id": "T10",
+      "claim": "The authors suggest the cerebellum signals the mismatch between predicted and actual touch.",
+      "source_id": "blakemore2001",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22The%20cerebellum%20is%20involved%20in%20predicting%20the%20sensory%20consequences%20of%20action%22&format=json&resultType=core",
+      "published": "2001",
+      "excerpt": "These results suggest the cerebellum is involved in signalling the sensory discrepancy between the predicted and actual sensory consequences of movements.",
+      "confidence": "medium",
+      "context": "The authors' interpretation.",
+      "contradictory_evidence": [],
+      "editorial_status": "hypothesis"
+    },
+    {
+      "claim_id": "T11",
+      "claim": "Evidence suggests the cerebellum might generate the prediction.",
+      "source_id": "blakemore2000",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Why%20can%27t%20you%20tickle%20yourself%22&format=json&resultType=core",
+      "published": "2000",
+      "excerpt": "Furthermore, evidence suggests that the cerebellum might be involved in generating the prediction of the sensory consequences of movement.",
+      "confidence": "medium",
+      "context": "Stated as a possibility in the review.",
+      "contradictory_evidence": [],
+      "editorial_status": "hypothesis"
+    }
+  ],
+  "quality_report": {
+    "provisional": "hand-planned sample, not from the script engine",
+    "checks": "Every sentence carries claim_ids. Every claim excerpt is checked against its fetched file in sources/round2 before rendering."
+  },
+  "duration_estimate_s": 25.663667
+}
