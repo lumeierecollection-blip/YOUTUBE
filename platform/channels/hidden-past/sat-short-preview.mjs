@@ -20,10 +20,27 @@ const squash = (s) => String(s).replace(/\s+/g, " ").trim();
 async function get(url) {
   for (let i = 1; ; i++) { const r = await fetch(url, { headers: UA }); if (r.ok) return r.json(); if (i >= 4) throw new Error(`${url} -> ${r.status}`); await new Promise((res) => setTimeout(res, i * 3000)); }
 }
+// Text is compared after typography is normalised the same way on both sides (curly quotes, dashes, non-breaking spaces), so a quote copied from a page
+// still matches when the page uses typographic punctuation. Nothing else is loosened: the words must appear in that order.
+const norm = (s) => squash(String(s).replace(/[\u2018\u2019\u201A\u2032]/g, "'").replace(/[\u201C\u201D\u201E\u2033]/g, '"').replace(/[\u2010-\u2015\u2212]/g, "-").replace(/[\u00A0\u2007\u202F]/g, " ").replace(/\u2026/g, "..."));
+const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", ndash: "-", mdash: "-", lsquo: "'", rsquo: "'", ldquo: '"', rdquo: '"', hellip: "...", agrave: "à", egrave: "è", eacute: "é", ograve: "ò", ugrave: "ù", auml: "ä", ouml: "ö", uuml: "ü", szlig: "ß" };
+const htmlText = (h) => String(h).replace(/<(script|style|noscript|template)[\s\S]*?<\/\1>/gi, " ").replace(/<br\s*\/?>|<\/(p|div|li|h\d|tr|td|blockquote)>/gi, " ").replace(/<[^>]+>/g, "")
+  .replace(/&#x([0-9a-f]+);/gi, (_, x) => String.fromCodePoint(parseInt(x, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d))).replace(/&([a-z]+);/gi, (m, n) => ENT[n.toLowerCase()] ?? m);
+const WEB_UA = { "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36 HiddenPastPreview/1.0 (fact check)", "Accept-Language": "en-US,en;q=0.9" };
+// A source with `api` is an English Wikipedia article (plain-text extract); any other source is fetched as a web page and reduced to its visible text.
 async function pageText(src) {
-  const j = await get(`https://en.wikipedia.org/w/api.php?action=query&redirects=1&prop=extracts&explaintext=1&format=json&titles=${encodeURIComponent(src.api)}`);
-  return squash(Object.values(j.query.pages)[0].extract);
+  if (src.api) {
+    const j = await get(`https://en.wikipedia.org/w/api.php?action=query&redirects=1&prop=extracts&explaintext=1&format=json&titles=${encodeURIComponent(src.api)}`);
+    return norm(Object.values(j.query.pages)[0].extract);
+  }
+  for (let i = 1; ; i++) {
+    const r = await fetch(src.url, { headers: WEB_UA, redirect: "follow" });
+    if (r.ok) return norm(htmlText(await r.text()));
+    if (i >= 4) throw new Error(`${src.url} -> ${r.status}`);
+    await new Promise((res) => setTimeout(res, i * 3000));
+  }
 }
+const isWiki = (src) => Boolean(src.api) || /wikipedia\.org/.test(src.url || "");
 
 // Sound (added 2026-12-13): until now these Shorts were narration only (no bed, no effects). The reference and our own analysis
 // (docs/channel-studies/gemini-analysis/compare) show a continuous bed and effects on visual changes. The bed is original, synthesised
@@ -57,24 +74,31 @@ export default async function satShortPreview({ key, runId, tools, story }) {
   // 1. Every claim's text must be found in its fetched page, or nothing renders.
   const pages = {};
   for (const [k, s] of Object.entries(S.sources)) pages[k] = await pageText(s);
-  const missing = [];
-  for (const c of S.claims) for (const m of c.musts) if (!pages[m.from].includes(squash(m.text))) missing.push(`${c.claim_id}: "${m.text}"`);
-  tools.write("claim-check.json", { checked: S.claims.flatMap((c) => c.musts.map((m) => ({ claim_id: c.claim_id, page: S.sources[m.from].url, text: m.text, found: pages[m.from].includes(squash(m.text)) }))) });
+  const missing = [], found = (m) => pages[m.from].includes(norm(m.text));
+  for (const c of S.claims) for (const m of c.musts) if (!found(m)) missing.push(`${c.claim_id}: "${m.text}"`);
+  // US edition stories (S.us): every claim must also be found in at least one source that is not Wikipedia (owner brief, 2026-12-23).
+  const wikiOnly = S.us ? S.claims.filter((c) => !c.musts.some((m) => !isWiki(S.sources[m.from]))).map((c) => c.claim_id) : [];
+  const excerpt = (m) => { const p = pages[m.from], i = p.indexOf(norm(m.text)); return i < 0 ? null : p.slice(Math.max(0, i - 120), i + norm(m.text).length + 120); };
+  tools.write("claim-check.json", { rule: S.us ? "every claim found in its page, and in at least one non-Wikipedia source" : "every claim found in its page", wiki_only_claims: wikiOnly,
+    pages: Object.fromEntries(Object.entries(S.sources).map(([k, s]) => [k, { url: s.url, chars: pages[k].length, wikipedia: isWiki(s) }])),
+    checked: S.claims.flatMap((c) => c.musts.map((m) => ({ claim_id: c.claim_id, page: S.sources[m.from].url, text: m.text, found: found(m), context: excerpt(m) }))) });
   if (missing.length) throw new Error(`claim text not found in the fetched pages: ${missing.join(" | ")}`);
+  if (wikiOnly.length) throw new Error(`claims with no non-Wikipedia source: ${wikiOnly.join(", ")}`);
   tools.stage("research_complete", "ok", { claims: S.claims.length });
   const claims = S.claims.map(({ musts, ...c }) => c);
   const sources = Object.values(S.sources).map((s) => ({ source_id: s.id, url: s.url, published: "2026-12-04" }));
 
   // 2. Script: wording and optional lines that land inside 25 to 40 seconds at this voice's measured pace.
   const style = S.voiceStyle || STYLE;   // per-story voice (RealLifeLore-paced stories set their own; see sat-stories.mjs)
-  const cal = await narrate({ text: CALIBRATION, edgeVoice: S.edgeVoice || channel.voice.tts, outDir: tools.outDir, name: "calibration", style });
-  const fitFor = (wpm) => { const fit = fitScript({ slots: S.slots, wpm, targetSeconds: 31.5, minSeconds: 27, maxSeconds: 34 }); return { fit, ...compactScenes({ scenes: S.scenes, sentences: fit.sentences }) }; };
+  const cal = await narrate({ text: S.us ? CALIBRATION.replace("programme", "program") : CALIBRATION, edgeVoice: S.edgeVoice || channel.voice.tts, outDir: tools.outDir, name: "calibration", style });
+  const T = S.us ? { target: 27.5, min: 23, max: 29.3, hardMin: 20, hardMax: 30 } : { target: 31.5, min: 27, max: 34, hardMin: 25, hardMax: 35 };   // US edition: registry max_shorts_seconds 30
+  const fitFor = (wpm) => { const fit = fitScript({ slots: S.slots, wpm, targetSeconds: T.target, minSeconds: T.min, maxSeconds: T.max }); return { fit, ...compactScenes({ scenes: S.scenes, sentences: fit.sentences }) }; };
   const first = fitFor(cal.wpm * 0.88);
   tools.write("script-fit.json", { measured_wpm: cal.wpm, voice: cal.engine, ...first.fit });
   console.log(`script fit: ${cal.wpm} wpm -> ${first.fit.words} words, about ${first.fit.estimated_seconds}s, ${first.sentences.length} beats`);
 
-  const makeProps = async () => ({ geo: S.geo ? { ...GEO_PROPS, ...S.geo } : GEO_PROPS, credit: CREDIT, sourceTag: S.sourceTag, locator: S.locator, palette: S.palette || PALETTE });
-  const spec = { topic: S.topic, claims, sources, sentences: first.sentences, scenes: first.scenes, compositionId: "HiddenPastSatShort", music: SOUND.music, sfxFor: SOUND.sfxFor, edgeVoice: S.edgeVoice || channel.voice.tts, style, metadata: { ...S.meta, description: S.meta.description.replace(/#Shorts/, () => "Music: " + SOUND.music.credit + ".\n\n#Shorts") }, minSeconds: 25, maxSeconds: 35, refit: (wpm) => { const x = fitFor(wpm * 0.98); return { sentences: x.sentences, scenes: x.scenes }; }, makeProps };
+  const makeProps = async () => ({ geo: S.geo ? { ...GEO_PROPS, ...S.geo } : GEO_PROPS, credit: CREDIT, sourceTag: S.sourceTag, locator: S.locator, palette: S.palette || PALETTE, camera: S.us ? "hold" : undefined });
+  const spec = { topic: S.topic, claims, sources, sentences: first.sentences, scenes: first.scenes, compositionId: "HiddenPastSatShort", music: SOUND.music, sfxFor: SOUND.sfxFor, edgeVoice: S.edgeVoice || channel.voice.tts, style, metadata: { ...S.meta, description: S.meta.description.replace(/#Shorts/, () => "Music: " + SOUND.music.credit + ".\n\n#Shorts") }, minSeconds: T.hardMin, maxSeconds: T.hardMax, refit: (wpm) => { const x = fitFor(wpm * 0.98); return { sentences: x.sentences, scenes: x.scenes }; }, makeProps };
   const result = await runFixedShort({ key, runId, tools, spec });
 
   // The voice track is about -19 LUFS; the master brief wants Shorts near -18 LUFS (-17 to -20 accepted). Two-pass loudnorm on the audio only, video stream copied.

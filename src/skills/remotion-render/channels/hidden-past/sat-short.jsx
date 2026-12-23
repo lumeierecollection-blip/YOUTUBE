@@ -16,6 +16,44 @@ function camOf(c, row = 700, H = 1920) {
   return { center: [c.at[0], c.at[1] - ((H / 2 - row) * mpp) / 111320], zoom: c.z, pitch: c.pitch || 0, bearing: c.bearing || 0 };
 }
 
+// Hold-then-move camera (Hidden Past US Shorts, 2026-12-23). The default camera above has one keyframe in the middle of each scene, so the map is always
+// drifting and every move is a straight line. RealLifeLore's satellite Shorts instead move with purpose on a new idea, then hold while it is explained, and fly
+// long distances by pulling up, crossing and coming down (France to French Guiana, -PoipcYTFxM s4). With camera="hold" each scene starts with an eased move
+// (0.8 to 1.5 s, longer for longer trips) and then holds with a slow push-in; a move longer than about one screen at the closer zoom arcs out in zoom.
+// One key per frame is returned, so cameraAt() (shared with the long-form) only ever reads exact keys. The long-form composition never passes camera="hold".
+const MERC = (lon, lat) => [(lon + 180) / 360, (1 - Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) / Math.PI) / 2];
+const UNMERC = (x, y) => [x * 360 - 180, (360 / Math.PI) * Math.atan(Math.exp(Math.PI * (1 - 2 * y))) - 90];
+const ease3 = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+export function holdViews(scenes, durationInFrames, row, H, W = 1080) {
+  const cams = scenes.map((s) => camOf(s.cam, row, H));
+  const open = { ...cams[0], zoom: cams[0].zoom - 0.9 };
+  const segs = [], PUSH = 0.06;
+  let cur = open;   // where the camera actually is when this scene starts (the previous view plus its push-in)
+  scenes.forEach((s, i) => {
+    const same0 = i > 0 && cams[i].center[0] === cams[i - 1].center[0] && cams[i].center[1] === cams[i - 1].center[1] && cams[i].zoom === cams[i - 1].zoom && (cams[i].pitch || 0) === (cams[i - 1].pitch || 0) && (cams[i].bearing || 0) === (cams[i - 1].bearing || 0);
+    const a = cur, b = same0 ? cur : cams[i];   // a scene with the same view keeps holding where the last one ended, with no jump back
+    const ma = MERC(...a.center), mb = MERC(...b.center), dist = Math.hypot(mb[0] - ma[0], mb[1] - ma[1]);
+    const zLow = Math.min(a.zoom, b.zoom), px = dist * 512 * 2 ** zLow;            // screen pixels between the two centres at the closer zoom
+    const bump = px > 1.2 * W ? Math.max(0, zLow - Math.log2((0.8 * W) / (dist * 512))) : 0;
+    const same = same0;
+    const move = i === 0 ? 30 : same ? 0 : Math.round(Math.min(45, Math.max(24, 24 + Math.log2(1 + px / W) * 10 + bump * 4)));
+    const start = i === 0 ? 0 : s.from, end = Math.min(start + move, (scenes[i + 1]?.from ?? durationInFrames) - 1);
+    segs.push({ a, b, ma, mb, bump, start, end, holdTo: scenes[i + 1]?.from ?? durationInFrames });
+    cur = { ...b, zoom: b.zoom + PUSH };
+  });
+  const at = (f) => {
+    const g = segs.filter((x) => f >= x.start).at(-1) || segs[0];
+    if (f <= g.end && g.end > g.start) {
+      const t = ease3((f - g.start) / (g.end - g.start)), m = [g.ma[0] + (g.mb[0] - g.ma[0]) * t, g.ma[1] + (g.mb[1] - g.ma[1]) * t];
+      const mix = (x, y) => (x || 0) + ((y || 0) - (x || 0)) * t;
+      return { f, center: UNMERC(...m), zoom: mix(g.a.zoom, g.b.zoom) - g.bump * Math.sin(Math.PI * t), pitch: mix(g.a.pitch, g.b.pitch), bearing: mix(g.a.bearing, g.b.bearing) };
+    }
+    const h = Math.max(1, g.holdTo - g.end), u = Math.min(1, Math.max(0, (f - g.end) / h));
+    return { f, center: g.b.center, zoom: g.b.zoom + PUSH * u, pitch: g.b.pitch || 0, bearing: g.b.bearing || 0 };   // slow push-in while the line is spoken
+  };
+  return Array.from({ length: durationInFrames + 1 }, (_, f) => at(f));
+}
+
 // RealLifeLore caption (measured on dF_f92aW2TI, OSa4wP0hJRI, eAR4yrcLxbE): one or two words at a time, centred in the lower middle, heavy rounded
 // white type with a thick dark outline, switching with the voice every 0.2-0.4 s, each chunk popping in over 3 frames. Nunito 700 stands in for
 // their heavier face (the font loader has no 800/900 cut).
@@ -151,12 +189,12 @@ function RllFrame({ pal, sourceTag }) {
   );
 }
 
-export function HiddenPastSatShort({ durationInFrames, scenes, captions, geo, credit, sourceTag, locator, palette }) {
+export function HiddenPastSatShort({ durationInFrames, scenes, captions, geo, credit, sourceTag, locator, palette, camera }) {
   const f = useCurrentFrame();
   if (!scenes.length) return null;
   const rll = palette && palette.rll;
-  const { height: H } = useVideoConfig(), row = H > 1200 ? 700 : 470;
-  const first = camOf(scenes[0].cam, row, H), views = [{ f: 0, ...first, zoom: first.zoom - 0.7 }, ...scenes.map((s) => ({ f: Math.round((s.from + s.to) / 2), ...camOf(s.cam, row, H) })), { f: durationInFrames, ...camOf(scenes.at(-1).cam, row, H) }];
+  const { width: VW, height: H } = useVideoConfig(), row = H > 1200 ? 700 : 470;
+  const first = camOf(scenes[0].cam, row, H), views = camera === "hold" ? holdViews(scenes, durationInFrames, row, H, VW) : [{ f: 0, ...first, zoom: first.zoom - 0.7 }, ...scenes.map((s) => ({ f: Math.round((s.from + s.to) / 2), ...camOf(s.cam, row, H) })), { f: durationInFrames, ...camOf(scenes.at(-1).cam, row, H) }];
   // a label that names a country exactly (any kind but water) gets its flag badge when the locator data holds that country's flag (data/geo/phase-b/hp-locator.json)
   const flagOf = (name) => { if (!locator || !locator.flagData) return undefined; const k = Object.keys(locator.flagData).find((n) => n.toLowerCase() === String(name).toLowerCase()); return k ? locator.flagData[k] : undefined; };
   const fills = [], lines = [], points = [], labels = [];
