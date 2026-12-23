@@ -1,0 +1,130 @@
+{
+  "channel": "gray-matter",
+  "ok": true,
+  "duration_s": 26.133,
+  "width": 1080,
+  "height": 1920,
+  "fps": "30/1",
+  "audio": "aac",
+  "provisional": "hand-planned sample, not from the script engine",
+  "voice_notice": "Neural text to speech. Never presented as a human recording.",
+  "checks": [
+    {
+      "id": "duration",
+      "ok": true,
+      "detail": "26.13 s, limit 30 s, measured from the MP4"
+    },
+    {
+      "id": "resolution",
+      "ok": true,
+      "detail": "1080x1920, required 1080x1920"
+    },
+    {
+      "id": "fps",
+      "ok": true,
+      "detail": "30/1"
+    },
+    {
+      "id": "audio",
+      "ok": true,
+      "detail": "aac"
+    },
+    {
+      "id": "voice-audible",
+      "ok": true,
+      "detail": "mean volume -20 dB in the MP4 (silence is about -91 dB)"
+    },
+    {
+      "id": "voice-preview",
+      "ok": true,
+      "detail": "voice-preview.mp3"
+    },
+    {
+      "id": "every-scene-labelled",
+      "ok": true,
+      "detail": "6 scenes, each with structure, function/process and evidence-status labels"
+    },
+    {
+      "id": "scene-frames",
+      "ok": true,
+      "detail": "6 scene-*.jpg for 6 scenes"
+    },
+    {
+      "id": "narration-marked-provisional",
+      "ok": true,
+      "detail": "hand-planned sample, not from the script engine"
+    },
+    {
+      "id": "every-sentence-has-claim-record",
+      "ok": true,
+      "detail": "all sentences cite existing claim records"
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "sc1",
+      "treatment": "touch-compare",
+      "labels": {
+        "structure": "Palm of the hand",
+        "function_or_process": "Tickle from self versus someone else",
+        "evidence_status": "ESTABLISHED: Rated in lab studies"
+      },
+      "problems": []
+    },
+    {
+      "scene_id": "sc2",
+      "treatment": "prediction-loop",
+      "labels": {
+        "structure": "Forward model (proposed)",
+        "function_or_process": "Prediction subtracts from the touch signal",
+        "evidence_status": "UNCERTAIN: A model, not a measured part"
+      },
+      "problems": []
+    },
+    {
+      "scene_id": "sc3",
+      "treatment": "robot-delay",
+      "labels": {
+        "structure": "Robot interface, left hand to right palm",
+        "function_or_process": "Tickliness rises with delay",
+        "evidence_status": "CAUSAL TEST: One robot study"
+      },
+      "problems": []
+    },
+    {
+      "scene_id": "sc4",
+      "treatment": "brain-touch-areas",
+      "labels": {
+        "structure": "Somatosensory cortex",
+        "function_or_process": "Response to self-made versus external touch",
+        "evidence_status": "ASSOCIATION: Imaging studies"
+      },
+      "problems": []
+    },
+    {
+      "scene_id": "sc5",
+      "treatment": "cerebellum-tracks",
+      "labels": {
+        "structure": "Cerebellum (right lateral cortex)",
+        "function_or_process": "Activity rises with delay",
+        "evidence_status": "ASSOCIATION: One PET study"
+      },
+      "problems": []
+    },
+    {
+      "scene_id": "sc6",
+      "treatment": "model-verdict",
+      "labels": {
+        "structure": "Cerebellum",
+        "function_or_process": "Prediction of touch, proposed",
+        "evidence_status": "ESTABLISHED: Your own touch feels weaker | CAUSAL TEST: Delay makes it tickle more | ASSOCIATION: Cerebellum tracks the delay | UNCERTAIN: Cerebellum makes the prediction"
+      },
+      "problems": []
+    }
+  ],
+  "voice_rate": "natural, gemini:Rasalgethi, 112.2 wpm, playback speed 1",
+  "voice_total_s": 25.663667,
+  "sentences_without_valid_claims": [],
+  "story": "Why you can't tickle yourself",
+  "not_checked": "Legibility and anatomical placement are judged by looking at contact-sheet.jpg and scene-*.jpg; this script does not OCR."
+}
