@@ -1,0 +1,42 @@
+[
+  {
+    "kind": "ink",
+    "t": 4.46,
+    "label": "the route draws",
+    "visual": "a route draws from Latvia to England",
+    "why": "tied to the visual event named",
+    "dur": 0.8
+  },
+  {
+    "kind": "snap",
+    "t": 6.36,
+    "label": "the hotel pin",
+    "visual": "a pin drops in England",
+    "why": "tied to the visual event named",
+    "level": 0.35
+  },
+  {
+    "kind": "paper",
+    "t": 7.06,
+    "label": "the shoot tape",
+    "visual": "the shoot tape slides in, playhead to halfway",
+    "why": "tied to the visual event named",
+    "level": 0.3
+  },
+  {
+    "kind": "lowhit",
+    "t": 12.67,
+    "label": "re-recorded",
+    "visual": "the first half of the tape is hatched",
+    "why": "tied to the visual event named",
+    "level": 0.4
+  },
+  {
+    "kind": "paper",
+    "t": 15.52,
+    "label": "Downey",
+    "visual": "Downey slides in with his words",
+    "why": "tied to the visual event named",
+    "level": 0.3
+  }
+]
