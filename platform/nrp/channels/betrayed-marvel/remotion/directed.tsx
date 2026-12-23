@@ -165,7 +165,7 @@ export const Bleed: React.FC<{k: string; t: number; t0: number; exit?: number; p
   const clip = from === 'left' ? `inset(0 ${r}% 0 0)` : from === 'right' ? `inset(0 0 0 ${r}%)` : from === 'bottom' ? `inset(${r}% 0 0 0)` : undefined;
   return (
     <div style={{position: 'absolute', left: 0, top: 0, width: VW, height: h, overflow: 'hidden', opacity: from === 'fade' ? p * q : q, clipPath: clip}}>
-      <Img src={staticFile(`nrp/${k}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos, filter: `${GRADE}${bright !== 1 ? ` brightness(${bright})` : ''}${blur ? ` blur(${blur}px)` : ''}`, transform: `scale(${zoom * (1 + drift * prog(t, t0, 6, (x: number) => x))})`, transformOrigin: pos}} />
+      <Img src={staticFile(`nrp/${k}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos, filter: `${GRADE}${bright !== 1 ? ` brightness(${bright})` : ''}${blur ? ` blur(${blur}px)` : ''}`, transform: `scale(${zoom * (1 + drift * prog(t, t0, 6, easeIO))})`, transformOrigin: pos}} />
       <Halftone o={0.1} size={4} />
       <div style={{position: 'absolute', inset: 0, background: `linear-gradient(rgba(0,0,0,${dim + 0.15}), rgba(0,0,0,${dim}) 35%, rgba(0,0,0,${dim}) 65%, rgba(0,0,0,${dim + 0.18}))`}} />
     </div>
