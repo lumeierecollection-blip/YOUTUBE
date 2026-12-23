@@ -1,6 +1,6 @@
 {
   "channel": "dopamine-loop",
-  "production_run": "hooks-alternate-versions-51321472260",
+  "production_run": "hooks-alternate-versions-51324535677",
   "format": "short",
   "scenes": [
     {
@@ -15,7 +15,7 @@
         "M2"
       ],
       "start_s": 0,
-      "end_s": 7.066666666666666
+      "end_s": 6.633333333333334
     },
     {
       "scene_id": "s2",
@@ -28,8 +28,8 @@
       "claim_ids": [
         "M3"
       ],
-      "start_s": 7.066666666666666,
-      "end_s": 12.466666666666667
+      "start_s": 6.633333333333334,
+      "end_s": 11.833333333333334
     },
     {
       "scene_id": "s3",
@@ -42,8 +42,8 @@
       "claim_ids": [
         "M3"
       ],
-      "start_s": 12.466666666666667,
-      "end_s": 16.933333333333334
+      "start_s": 11.833333333333334,
+      "end_s": 16.333333333333332
     },
     {
       "scene_id": "s4",
@@ -56,8 +56,8 @@
       "claim_ids": [
         "M1"
       ],
-      "start_s": 16.933333333333334,
-      "end_s": 22.366666666666667
+      "start_s": 16.333333333333332,
+      "end_s": 21.433333333333334
     },
     {
       "scene_id": "s5",
@@ -68,8 +68,8 @@
       "background": "dark room warming",
       "skill": "remotion",
       "claim_ids": [],
-      "start_s": 22.366666666666667,
-      "end_s": 28.333333333333332
+      "start_s": 21.433333333333334,
+      "end_s": 27.133333333333333
     }
   ]
 }
