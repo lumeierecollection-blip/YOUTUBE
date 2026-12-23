@@ -1,0 +1,715 @@
+{
+ "checked": 101,
+ "found": 101,
+ "lines": 54,
+ "failures": [],
+ "rows": [
+  {
+   "line": "o5",
+   "source": "S12",
+   "url": "https://thewaltdisneycompany.com/news/marvel-studios-announces-robert-downey-jr-and-the-russo-brothers-to-return-for-avengers-doomsday/",
+   "phrase": "robert downey jr. in a new role as doctor doom",
+   "found": true
+  },
+  {
+   "line": "o5",
+   "source": "S12",
+   "url": "https://thewaltdisneycompany.com/news/marvel-studios-announces-robert-downey-jr-and-the-russo-brothers-to-return-for-avengers-doomsday/",
+   "phrase": "downey unmasked himself onstage",
+   "found": true
+  },
+  {
+   "line": "o7",
+   "source": "S03",
+   "url": "https://www.marvel.com/articles/movies/sdcc-2022-marvel-studios-avengers-the-kang-dynasty-announced",
+   "phrase": "avengers: the kang dynasty will release in theaters on may 2, 2025",
+   "found": true
+  },
+  {
+   "line": "o7",
+   "source": "S03",
+   "url": "https://www.marvel.com/articles/movies/sdcc-2022-marvel-studios-avengers-the-kang-dynasty-announced",
+   "phrase": "hall h",
+   "found": true
+  },
+  {
+   "line": "c1a",
+   "source": "S20",
+   "url": "https://en.wikipedia.org/wiki/Loki_season_1",
+   "phrase": "running for six episodes until july 14",
+   "found": true
+  },
+  {
+   "line": "c1a",
+   "source": "S20",
+   "url": "https://en.wikipedia.org/wiki/Loki_season_1",
+   "phrase": "june 9, 2021",
+   "found": true
+  },
+  {
+   "line": "c1a",
+   "source": "S01",
+   "url": "https://en.wikipedia.org/wiki/Kang_the_Conqueror_(Marvel_Cinematic_Universe)",
+   "phrase": "the first-season finale sees the debut of he who remains",
+   "found": true
+  },
+  {
+   "line": "c1b",
+   "source": "S01",
+   "url": "https://en.wikipedia.org/wiki/Kang_the_Conqueror_(Marvel_Cinematic_Universe)",
+   "phrase": "the founder of the time variance authority",
+   "found": true
+  },
+  {
+   "line": "c1b",
+   "source": "S01",
+   "url": "https://en.wikipedia.org/wiki/Kang_the_Conqueror_(Marvel_Cinematic_Universe)",
+   "phrase": "he who remains reveals to loki and sylvie",
+   "found": true
+  },
+  {
+   "line": "c1b",
+   "source": "S01",
+   "url": "https://en.wikipedia.org/wiki/Kang_the_Conqueror_(Marvel_Cinematic_Universe)",
+   "phrase": "portrayed by jonathan majors",
+   "found": true
+  },
+  {
+   "line": "c1c",
+   "source": "S01",
+   "url": "https://en.wikipedia.org/wiki/Kang_the_Conqueror_(Marvel_Cinematic_Universe)",
+   "phrase": "sylvie chooses to kill he who remains",
+   "found": true
+  },
+  {
+   "line": "c1c",
+   "source": "S01",
+   "url": "https://en.wikipedia.org/wiki/Kang_the_Conqueror_(Marvel_Cinematic_Universe)",
+   "phrase": "keep his variants away",
+   "found": true
+  },
+  {
+   "line": "c1c",
+   "source": "S01",
+   "url": "https://en.wikipedia.org/wiki/Kang_the_Conqueror_(Marvel_Cinematic_Universe)",
+   "phrase": "create a new multiverse and allow a new multiversal war to begin",
+   "found": true
+  },
+  {
+   "line": "c1d",
+   "source": "S02",
+   "url": "https://en.wikipedia.org/wiki/Ant-Man_and_the_Wasp:_Quantumania",
+   "phrase": "michael waldron as the \"next big cross-movie villain\"",
+   "found": true
+  },
+  {
+   "line": "c1e",
+   "source": "S03",
+   "url": "https://www.marvel.com/articles/movies/sdcc-2022-marvel-studios-avengers-the-kang-dynasty-announced",
+   "phrase": "published july 23, 2022",
+   "found": true
+  },
+  {
+   "line": "c1e",
+   "source": "S03",
+   "url": "https://www.marvel.com/articles/movies/sdcc-2022-marvel-studios-avengers-the-kang-dynasty-announced",
+   "phrase": "kevin feige took the stage",
+   "found": true
+  },
+  {
+   "line": "c1e",
+   "source": "S03",
+   "url": "https://www.marvel.com/articles/movies/sdcc-2022-marvel-studios-avengers-the-kang-dynasty-announced",
+   "phrase": "hall h",
+   "found": true
+  },
+  {
+   "line": "c1f",
+   "source": "S03",
+   "url": "https://www.marvel.com/articles/movies/sdcc-2022-marvel-studios-avengers-the-kang-dynasty-announced",
+   "phrase": "avengers: secret wars",
+   "found": true
+  },
+  {
+   "line": "c1f",
+   "source": "S05",
+   "url": "https://en.wikipedia.org/wiki/Production_of_Avengers:_Doomsday_and_Avengers:_Secret_Wars",
+   "phrase": "may 2, 2025, and november 7, 2025",
+   "found": true
+  },
+  {
+   "line": "c1g",
+   "source": "S04",
+   "url": "https://comicbook.com/marvel/news/comic-con-kevin-feige-praises-jonathan-majors-kang-for-shouldering-multiverse-saga/",
+   "phrase": "nobody's shoulders i'd rather be putting the multiverse saga on",
+   "found": true
+  },
+  {
+   "line": "c1h",
+   "source": "S05",
+   "url": "https://en.wikipedia.org/wiki/Production_of_Avengers:_Doomsday_and_Avengers:_Secret_Wars",
+   "phrase": "destin daniel cretton was hired to direct the kang dynasty",
+   "found": true
+  },
+  {
+   "line": "c1h",
+   "source": "S05",
+   "url": "https://en.wikipedia.org/wiki/Production_of_Avengers:_Doomsday_and_Avengers:_Secret_Wars",
+   "phrase": "jeff loveness was hired to write the kang dynasty that september",
+   "found": true
+  },
+  {
+   "line": "c1i",
+   "source": "S02",
+   "url": "https://en.wikipedia.org/wiki/Ant-Man_and_the_Wasp:_Quantumania",
+   "phrase": "quantumania writer jeff loveness described kang as a \"top-tier, a-list avengers villain\"",
+   "found": true
+  },
+  {
+   "line": "c2a",
+   "source": "S02",
+   "url": "https://en.wikipedia.org/wiki/Ant-Man_and_the_Wasp:_Quantumania",
+   "phrase": "february 17, 2023",
+   "found": true
+  },
+  {
+   "line": "c2b",
+   "source": "S02",
+   "url": "https://en.wikipedia.org/wiki/Ant-Man_and_the_Wasp:_Quantumania",
+   "phrase": "debut to $106.1 million",
+   "found": true
+  },
+  {
+   "line": "c2b",
+   "source": "S02",
+   "url": "https://en.wikipedia.org/wiki/Ant-Man_and_the_Wasp:_Quantumania",
+   "phrase": "marking the best openi",
+   "found": true
+  },
+  {
+   "line": "c2c",
+   "source": "S02",
+   "url": "https://en.wikipedia.org/wiki/Ant-Man_and_the_Wasp:_Quantumania",
+   "phrase": "second weekend saw a 69% drop",
+   "found": true
+  },
+  {
+   "line": "c2c",
+   "source": "S02",
+   "url": "https://en.wikipedia.org/wiki/Ant-Man_and_the_Wasp:_Quantumania",
+   "phrase": "largest second-week domestic drop-off of any marvel cinematic universe film",
+   "found": true
+  },
+  {
+   "line": "c2c",
+   "source": "S02",
+   "url": "https://en.wikipedia.org/wiki/Ant-Man_and_the_Wasp:_Quantumania",
+   "phrase": "down to $32 million",
+   "found": true
+  },
+  {
+   "line": "c2d",
+   "source": "S02",
+   "url": "https://en.wikipedia.org/wiki/Ant-Man_and_the_Wasp:_Quantumania",
+   "phrase": "grossing $476.1 million worldwide",
+   "found": true
+  },
+  {
+   "line": "c2d",
+   "source": "S19",
+   "url": "https://en.wikipedia.org/wiki/Ant-Man_(film_series)",
+   "phrase": "$519,311,965",
+   "found": true
+  },
+  {
+   "line": "c2d",
+   "source": "S19",
+   "url": "https://en.wikipedia.org/wiki/Ant-Man_(film_series)",
+   "phrase": "$622,674,139",
+   "found": true
+  },
+  {
+   "line": "c2e",
+   "source": "S02",
+   "url": "https://en.wikipedia.org/wiki/Ant-Man_and_the_Wasp:_Quantumania",
+   "phrase": "approval rating of 46%",
+   "found": true
+  },
+  {
+   "line": "c2e",
+   "source": "S02",
+   "url": "https://en.wikipedia.org/wiki/Ant-Man_and_the_Wasp:_Quantumania",
+   "phrase": "average grade of \"b\" on an a+ to f scale",
+   "found": true
+  },
+  {
+   "line": "c2f",
+   "source": "S02",
+   "url": "https://en.wikipedia.org/wiki/Ant-Man_and_the_Wasp:_Quantumania",
+   "phrase": "majors' kang is a thrilling villain",
+   "found": true
+  },
+  {
+   "line": "c2g",
+   "source": "S10",
+   "url": "https://variety.com/2026/film/news/doctor-doom-avengers-kang-dynasty-jonathan-majors-fired-1236950563/",
+   "phrase": "'quantumania' was not received the way we would have liked",
+   "found": true
+  },
+  {
+   "line": "c2h",
+   "source": "S09",
+   "url": "https://www.gamesradar.com/entertainment/superhero-movies/marvel-boss-kevin-feige-reveals-discussions-were-had-with-robert-downey-jr-about-doctor-doom-even-before-ant-man-3-we-had-started-to-realize-that-kang-wasnt-big-enough",
+   "phrase": "we had started to realize that kang wasn't big enough",
+   "found": true
+  },
+  {
+   "line": "c2h",
+   "source": "S09",
+   "url": "https://www.gamesradar.com/entertainment/superhero-movies/marvel-boss-kevin-feige-reveals-discussions-were-had-with-robert-downey-jr-about-doctor-doom-even-before-ant-man-3-we-had-started-to-realize-that-kang-wasnt-big-enough",
+   "phrase": "21 july 2025",
+   "found": true
+  },
+  {
+   "line": "c2i",
+   "source": "S09",
+   "url": "https://www.gamesradar.com/entertainment/superhero-movies/marvel-boss-kevin-feige-reveals-discussions-were-had-with-robert-downey-jr-about-doctor-doom-even-before-ant-man-3-we-had-started-to-realize-that-kang-wasnt-big-enough",
+   "phrase": "audacious idea before ant-man 3 even came out",
+   "found": true
+  },
+  {
+   "line": "c3a",
+   "source": "S06",
+   "url": "https://en.wikipedia.org/wiki/Jonathan_Majors",
+   "phrase": "on march 25, 2023, majors",
+   "found": true
+  },
+  {
+   "line": "c3a",
+   "source": "S06",
+   "url": "https://en.wikipedia.org/wiki/Jonathan_Majors",
+   "phrase": "majors was arrested",
+   "found": true
+  },
+  {
+   "line": "c3b",
+   "source": "S06",
+   "url": "https://en.wikipedia.org/wiki/Jonathan_Majors",
+   "phrase": "ex-girlfriend grace jabbari",
+   "found": true
+  },
+  {
+   "line": "c3b",
+   "source": "S06",
+   "url": "https://en.wikipedia.org/wiki/Jonathan_Majors",
+   "phrase": "majors pleading not guilty to misdemeanor assault and harassment charges",
+   "found": true
+  },
+  {
+   "line": "c3c",
+   "source": "S05",
+   "url": "https://en.wikipedia.org/wiki/Production_of_Avengers:_Doomsday_and_Avengers:_Secret_Wars",
+   "phrase": "he was still attached to star in both films",
+   "found": true
+  },
+  {
+   "line": "c3d",
+   "source": "S05",
+   "url": "https://en.wikipedia.org/wiki/Production_of_Avengers:_Doomsday_and_Avengers:_Secret_Wars",
+   "phrase": "reported in may that loveness was no longer involved",
+   "found": true
+  },
+  {
+   "line": "c3d",
+   "source": "S05",
+   "url": "https://en.wikipedia.org/wiki/Production_of_Avengers:_Doomsday_and_Avengers:_Secret_Wars",
+   "phrase": "pushed back to may 1, 2026",
+   "found": true
+  },
+  {
+   "line": "c3e",
+   "source": "S05",
+   "url": "https://en.wikipedia.org/wiki/Production_of_Avengers:_Doomsday_and_Avengers:_Secret_Wars",
+   "phrase": "variety reported in november 2023",
+   "found": true
+  },
+  {
+   "line": "c3e",
+   "source": "S05",
+   "url": "https://en.wikipedia.org/wiki/Production_of_Avengers:_Doomsday_and_Avengers:_Secret_Wars",
+   "phrase": "moving away from the kang storyline",
+   "found": true
+  },
+  {
+   "line": "c3e",
+   "source": "S05",
+   "url": "https://en.wikipedia.org/wiki/Production_of_Avengers:_Doomsday_and_Avengers:_Secret_Wars",
+   "phrase": "cretton stepped down as director of the kang dynasty",
+   "found": true
+  },
+  {
+   "line": "c3f",
+   "source": "S06",
+   "url": "https://en.wikipedia.org/wiki/Jonathan_Majors",
+   "phrase": "on november 29, 2023, the assault trial began",
+   "found": true
+  },
+  {
+   "line": "c3g",
+   "source": "S06",
+   "url": "https://en.wikipedia.org/wiki/Jonathan_Majors",
+   "phrase": "guilty of one count of reckless assault in the third degree and a charge of harassment as a violation",
+   "found": true
+  },
+  {
+   "line": "c3g",
+   "source": "S07",
+   "url": "https://www.newschannel10.com/2023/12/18/actor-jonathan-majors-found-guilty-assaulting-his-former-girlfriend-car-new-york/",
+   "phrase": "was acquitted of a different assault charge and of aggravated harassment",
+   "found": true
+  },
+  {
+   "line": "c3h",
+   "source": "S06",
+   "url": "https://en.wikipedia.org/wiki/Jonathan_Majors",
+   "phrase": "marvel studios announced that they would be parting ways",
+   "found": true
+  },
+  {
+   "line": "c3h",
+   "source": "S07",
+   "url": "https://www.newschannel10.com/2023/12/18/actor-jonathan-majors-found-guilty-assaulting-his-former-girlfriend-car-new-york/",
+   "phrase": "dropped him hours after the verdict",
+   "found": true
+  },
+  {
+   "line": "c3i",
+   "source": "S06",
+   "url": "https://en.wikipedia.org/wiki/Jonathan_Majors",
+   "phrase": "sentenced to 52 weeks of a domestic violence intervention program",
+   "found": true
+  },
+  {
+   "line": "c3i",
+   "source": "S08",
+   "url": "https://www.cnbc.com/2024/04/08/actor-jonathan-majors-sentenced-to-probation-avoiding-jail-time-for-assaulting-ex-girlfriend.html",
+   "phrase": "52-week, in-person batterer's intervention program",
+   "found": true
+  },
+  {
+   "line": "c4b",
+   "source": "S05",
+   "url": "https://en.wikipedia.org/wiki/Production_of_Avengers:_Doomsday_and_Avengers:_Secret_Wars",
+   "phrase": "reported in february 2024 that marvel studios started considering changes, including minimizing the role of kang",
+   "found": true
+  },
+  {
+   "line": "c4b",
+   "source": "S05",
+   "url": "https://en.wikipedia.org/wiki/Production_of_Avengers:_Doomsday_and_Avengers:_Secret_Wars",
+   "phrase": "minimize kang's role or remove him entirely",
+   "found": true
+  },
+  {
+   "line": "c4c",
+   "source": "S10",
+   "url": "https://variety.com/2026/film/news/doctor-doom-avengers-kang-dynasty-jonathan-majors-fired-1236950563/",
+   "phrase": "people think there was a cause-and-effect with jonathan's issues, and that certainly accelerated some things",
+   "found": true
+  },
+  {
+   "line": "c4c",
+   "source": "S10",
+   "url": "https://variety.com/2026/film/news/doctor-doom-avengers-kang-dynasty-jonathan-majors-fired-1236950563/",
+   "phrase": "the doom of it all was well underway before that",
+   "found": true
+  },
+  {
+   "line": "c4c",
+   "source": "S10",
+   "url": "https://variety.com/2026/film/news/doctor-doom-avengers-kang-dynasty-jonathan-majors-fired-1236950563/",
+   "phrase": "nov 17, 2026",
+   "found": true
+  },
+  {
+   "line": "c4c",
+   "source": "S10",
+   "url": "https://variety.com/2026/film/news/doctor-doom-avengers-kang-dynasty-jonathan-majors-fired-1236950563/",
+   "phrase": "empire magazine",
+   "found": true
+  },
+  {
+   "line": "c4d",
+   "source": "S11",
+   "url": "https://www.superherohype.com/movies/708970-kevin-feige-doctor-doom-planned-jonathan-majors-firing",
+   "phrase": "building it in even the earliest of kang dynasty stories. that movie led to doom",
+   "found": true
+  },
+  {
+   "line": "c4d",
+   "source": "S11",
+   "url": "https://www.superherohype.com/movies/708970-kevin-feige-doctor-doom-planned-jonathan-majors-firing",
+   "phrase": "entertainment weekly",
+   "found": true
+  },
+  {
+   "line": "c4e",
+   "source": "S10",
+   "url": "https://variety.com/2026/film/news/doctor-doom-avengers-kang-dynasty-jonathan-majors-fired-1236950563/",
+   "phrase": "it probably would still have been called 'the kang dynasty,' but it would have been a set-up for doom",
+   "found": true
+  },
+  {
+   "line": "c5a",
+   "source": "S17",
+   "url": "https://en.wikipedia.org/wiki/Doctor_Doom",
+   "phrase": "first appeared in the fantastic four #5",
+   "found": true
+  },
+  {
+   "line": "c5a",
+   "source": "S17",
+   "url": "https://en.wikipedia.org/wiki/Doctor_Doom",
+   "phrase": "july 1962",
+   "found": true
+  },
+  {
+   "line": "c5a",
+   "source": "S17",
+   "url": "https://en.wikipedia.org/wiki/Doctor_Doom",
+   "phrase": "stan lee and artist jack kirby",
+   "found": true
+  },
+  {
+   "line": "c5b",
+   "source": "S17",
+   "url": "https://en.wikipedia.org/wiki/Doctor_Doom",
+   "phrase": "sovereign of the fictional eastern european country of latveria",
+   "found": true
+  },
+  {
+   "line": "c5b",
+   "source": "S17",
+   "url": "https://en.wikipedia.org/wiki/Doctor_Doom",
+   "phrase": "science and sorcery",
+   "found": true
+  },
+  {
+   "line": "c5c",
+   "source": "S17",
+   "url": "https://en.wikipedia.org/wiki/Doctor_Doom",
+   "phrase": "secret wars (2015) event, in which he claims godhood over a reconstructed multiverse",
+   "found": true
+  },
+  {
+   "line": "c5d",
+   "source": "S18",
+   "url": "https://en.wikipedia.org/wiki/Acquisition_of_21st_Century_Fox_by_Disney",
+   "phrase": "20th century fox's film rights to certain third-party franchises, such as x-men, deadpool, and fantastic four",
+   "found": true
+  },
+  {
+   "line": "c5e",
+   "source": "S18",
+   "url": "https://en.wikipedia.org/wiki/Acquisition_of_21st_Century_Fox_by_Disney",
+   "phrase": "the transaction closed on march 20, 2019",
+   "found": true
+  },
+  {
+   "line": "c5f",
+   "source": "S11",
+   "url": "https://www.superherohype.com/movies/708970-kevin-feige-doctor-doom-planned-jonathan-majors-firing",
+   "phrase": "people who know the secret wars comic books know doom is a huge part of that",
+   "found": true
+  },
+  {
+   "line": "c5f",
+   "source": "S09",
+   "url": "https://www.gamesradar.com/entertainment/superhero-movies/marvel-boss-kevin-feige-reveals-discussions-were-had-with-robert-downey-jr-about-doctor-doom-even-before-ant-man-3-we-had-started-to-realize-that-kang-wasnt-big-enough",
+   "phrase": "there was only one character that could be like thanos",
+   "found": true
+  },
+  {
+   "line": "c6a",
+   "source": "S05",
+   "url": "https://en.wikipedia.org/wiki/Production_of_Avengers:_Doomsday_and_Avengers:_Secret_Wars",
+   "phrase": "the russos entered early talks to direct both avengers 5 and secret wars by mid-july 2024",
+   "found": true
+  },
+  {
+   "line": "c6a",
+   "source": "S05",
+   "url": "https://en.wikipedia.org/wiki/Production_of_Avengers:_Doomsday_and_Avengers:_Secret_Wars",
+   "phrase": "feige and downey pitched the idea to the russos several times",
+   "found": true
+  },
+  {
+   "line": "c6b",
+   "source": "S12",
+   "url": "https://thewaltdisneycompany.com/news/marvel-studios-announces-robert-downey-jr-and-the-russo-brothers-to-return-for-avengers-doomsday/",
+   "phrase": "july 27, 2024",
+   "found": true
+  },
+  {
+   "line": "c6c",
+   "source": "S12",
+   "url": "https://thewaltdisneycompany.com/news/marvel-studios-announces-robert-downey-jr-and-the-russo-brothers-to-return-for-avengers-doomsday/",
+   "phrase": "will return to helm avengers: doomsday",
+   "found": true
+  },
+  {
+   "line": "c6c",
+   "source": "S12",
+   "url": "https://thewaltdisneycompany.com/news/marvel-studios-announces-robert-downey-jr-and-the-russo-brothers-to-return-for-avengers-doomsday/",
+   "phrase": "hall h",
+   "found": true
+  },
+  {
+   "line": "c6d",
+   "source": "S12",
+   "url": "https://thewaltdisneycompany.com/news/marvel-studios-announces-robert-downey-jr-and-the-russo-brothers-to-return-for-avengers-doomsday/",
+   "phrase": "the greatest actor in the world",
+   "found": true
+  },
+  {
+   "line": "c6d",
+   "source": "S12",
+   "url": "https://thewaltdisneycompany.com/news/marvel-studios-announces-robert-downey-jr-and-the-russo-brothers-to-return-for-avengers-doomsday/",
+   "phrase": "the one person who could play victor von doom",
+   "found": true
+  },
+  {
+   "line": "c6e",
+   "source": "S12",
+   "url": "https://thewaltdisneycompany.com/news/marvel-studios-announces-robert-downey-jr-and-the-russo-brothers-to-return-for-avengers-doomsday/",
+   "phrase": "new mask, same task",
+   "found": true
+  },
+  {
+   "line": "c6f",
+   "source": "S13",
+   "url": "https://en.wikipedia.org/wiki/Avengers:_Doomsday",
+   "phrase": "doom was not an alternate universe \"variant\"",
+   "found": true
+  },
+  {
+   "line": "c6f",
+   "source": "S13",
+   "url": "https://en.wikipedia.org/wiki/Avengers:_Doomsday",
+   "phrase": "tony stark / iron man",
+   "found": true
+  },
+  {
+   "line": "c6h",
+   "source": "S21",
+   "url": "https://abc7.com/videoClip/20161937/",
+   "phrase": "robert downey jr., kevin feige talk 'avengers: doomsday'",
+   "found": true
+  },
+  {
+   "line": "c6g",
+   "source": "S05",
+   "url": "https://en.wikipedia.org/wiki/Production_of_Avengers:_Doomsday_and_Avengers:_Secret_Wars",
+   "phrase": "principal photography for doomsday began on april 28",
+   "found": true
+  },
+  {
+   "line": "c6g",
+   "source": "S05",
+   "url": "https://en.wikipedia.org/wiki/Production_of_Avengers:_Doomsday_and_Avengers:_Secret_Wars",
+   "phrase": "in may 2025, disney delayed the release of doomsday to december 18, 2026, and secret wars to december 17, 2027",
+   "found": true
+  },
+  {
+   "line": "c6i",
+   "source": "S17",
+   "url": "https://en.wikipedia.org/wiki/Doctor_Doom",
+   "phrase": "first making cameo appearances in the fantastic four: first steps (2025)",
+   "found": true
+  },
+  {
+   "line": "c6i",
+   "source": "S17",
+   "url": "https://en.wikipedia.org/wiki/Doctor_Doom",
+   "phrase": "july 25, 2025",
+   "found": true
+  },
+  {
+   "line": "c7a",
+   "source": "S13",
+   "url": "https://en.wikipedia.org/wiki/Avengers:_Doomsday",
+   "phrase": "december 18, 2026 (2026-12-18) (united states)",
+   "found": true
+  },
+  {
+   "line": "c7b",
+   "source": "S14",
+   "url": "https://www.murphysmultiverse.com/avengers-doomsday-977-million-global-opening-weekend-actuals/",
+   "phrase": "opens to $977.2m worldwide",
+   "found": true
+  },
+  {
+   "line": "c7b",
+   "source": "S14",
+   "url": "https://www.murphysmultiverse.com/avengers-doomsday-977-million-global-opening-weekend-actuals/",
+   "phrase": "trailing only avengers: endgame",
+   "found": true
+  },
+  {
+   "line": "c7c",
+   "source": "S15",
+   "url": "https://www.slashfilm.com/2351400/avengers-doomsday-cinemascore-grade-marvel/",
+   "phrase": "rotten tomatoes score sits at 40%",
+   "found": true
+  },
+  {
+   "line": "c7c",
+   "source": "S15",
+   "url": "https://www.slashfilm.com/2351400/avengers-doomsday-cinemascore-grade-marvel/",
+   "phrase": "the first \"avengers\" movie to not get a grade in the a range",
+   "found": true
+  },
+  {
+   "line": "c7c",
+   "source": "S16",
+   "url": "https://screenrant.com/avengers-doomsday-box-office-opening-weekend-domestic-result-update/",
+   "phrase": "cinemascore of b",
+   "found": true
+  },
+  {
+   "line": "c8b",
+   "source": "S05",
+   "url": "https://en.wikipedia.org/wiki/Production_of_Avengers:_Doomsday_and_Avengers:_Secret_Wars",
+   "phrase": "secret wars is scheduled for release on december 17, 2027",
+   "found": true
+  },
+  {
+   "line": "c8b",
+   "source": "S05",
+   "url": "https://en.wikipedia.org/wiki/Production_of_Avengers:_Doomsday_and_Avengers:_Secret_Wars",
+   "phrase": "directed by anthony russo joe russo",
+   "found": true
+  },
+  {
+   "line": "c8c",
+   "source": "S05",
+   "url": "https://en.wikipedia.org/wiki/Production_of_Avengers:_Doomsday_and_Avengers:_Secret_Wars",
+   "phrase": "secret wars would \"reset\" the mcu with a new \"singular timeline\"",
+   "found": true
+  },
+  {
+   "line": "c8c",
+   "source": "S05",
+   "url": "https://en.wikipedia.org/wiki/Production_of_Avengers:_Doomsday_and_Avengers:_Secret_Wars",
+   "phrase": "endgame, literally, was about endings. secret wars is about beginnings",
+   "found": true
+  },
+  {
+   "line": "c8d",
+   "source": "S13",
+   "url": "https://en.wikipedia.org/wiki/Avengers:_Doomsday",
+   "phrase": "the sequel, avengers: secret wars, is set to be released on december 17, 2027",
+   "found": true
+  }
+ ]
+}
