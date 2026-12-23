@@ -181,8 +181,9 @@ const BA_META = {
 
 // ---------------------------------------------------------------- Campione d'Italia
 const CA_SRC = {
-  // The same AFP report as The Local Italy, which refused the claim check from GitHub Actions (403) on 2026-12-23.
-  tl: { id: "malaymail-afp-campione-2019", url: "https://www.malaymail.com/news/money/2019/05/26/high-stakes-for-enclave-as-europes-biggest-casino-goes-bust/1756525", name: "AFP via Malay Mail, High stakes for enclave as Europe's biggest casino goes bust (2019)" },
+  // The Local passed the claim check at 12:5x UTC on 2026-12-23 (run 51339135685), then refused GitHub Actions (403) twice; Malay Mail's copy of the
+  // same AFP report refused too. Not worked around any further: rerun later.
+  tl: { id: "the-local-campione-2019", url: "https://www.thelocal.it/20190526/high-stakes-for-enclave-as-europes-biggest-casino-goes-bust", name: "The Local Italy (AFP), High stakes for enclave as Europe's biggest casino goes bust (2019)" },
   lu: { id: "luxembourg-logistics-campione-2020", url: "https://logistics.public.lu/en/actualites/2020/campione-italia-waters-lake-lugano-eu-1-jan-2020.html", name: "Luxembourg government logistics portal, Campione d'Italia in the EU customs union (2020)" },
   wi: { id: "wiki-campione", url: "https://en.wikipedia.org/wiki/Campione_d%27Italia", api: "Campione d'Italia" },
 };
