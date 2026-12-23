@@ -1,0 +1,99 @@
+{
+  "channel": "dopamine-loop",
+  "production_run": "hooks-venting-51321472260",
+  "topic": "Hitting a Punching Bag Made Angry People More Aggressive",
+  "format": "short",
+  "sentences": [
+    {
+      "text": "In one study, believing that venting helps made people more aggressive, not less.",
+      "scene": 0,
+      "claim_ids": [
+        "B3"
+      ]
+    },
+    {
+      "text": "Some read a message saying hitting things is a good way to relax and reduce anger.",
+      "scene": 1,
+      "claim_ids": [
+        "B1"
+      ]
+    },
+    {
+      "text": "They wanted to hit a punching bag more than people who read the opposite.",
+      "scene": 2,
+      "claim_ids": [
+        "B1"
+      ]
+    },
+    {
+      "text": "Then they really hit one, and afterwards they were the more aggressive group.",
+      "scene": 2,
+      "claim_ids": [
+        "B2",
+        "B3"
+      ]
+    },
+    {
+      "text": "So the urge to let it out isn't always what lets it go.",
+      "scene": 3,
+      "claim_ids": [],
+      "allow_no_claim": true,
+      "editorial": "our reading of the finding, not a research claim"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "bushman1999",
+      "pmid": "10101875",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=10101875&retmode=text&rettype=abstract",
+      "published": "1999-03-01",
+      "doi": "10.1037//0022-3514.76.3.367",
+      "title": "Catharsis, aggression, and persuasive influence: self-fulfilling or self-defeating prophecies?",
+      "journal": "J Pers Soc Psychol",
+      "licence": "abstract only, facts only"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "B1",
+      "claim": "Participants who read a procatharsis message, claiming aggressive action is a good way to relax and reduce anger, expressed a greater desire to hit a punching bag.",
+      "source_id": "bushman1999",
+      "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=10101875&retmode=text&rettype=abstract",
+      "published": "1999-03-01",
+      "excerpt": "participants who read a procatharsis message (claiming that aggressive action is a good way to relax and reduce anger) subsequently expressed a greater desire to hit a punching bag than did participants who read an anticatharsis message",
+      "confidence": "medium",
+      "context": "Study 1.",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "B2",
+      "claim": "In Study 2 participants read the same messages and then actually hit a punching bag.",
+      "source_id": "bushman1999",
+      "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=10101875&retmode=text&rettype=abstract",
+      "published": "1999-03-01",
+      "excerpt": "In Study 2, participants read the same messages and then actually did hit a punching bag.",
+      "confidence": "medium",
+      "context": "Study 2 design.",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "B3",
+      "claim": "People who read the procatharsis message and then hit the punching bag were subsequently more aggressive.",
+      "source_id": "bushman1999",
+      "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=10101875&retmode=text&rettype=abstract",
+      "published": "1999-03-01",
+      "excerpt": "people who read the procatharsis message and then hit the punching bag were subsequently more aggressive than were people who read the anticatharsis message",
+      "confidence": "medium",
+      "context": "Compared with people who read the anticatharsis message; laboratory aggression.",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    }
+  ],
+  "quality_report": {
+    "approved_by": "not reviewed by the engine critic",
+    "written_by": "written directly on the owner's instruction from PubMed abstracts fetched and matched on this run",
+    "independent_provider": false
+  }
+}

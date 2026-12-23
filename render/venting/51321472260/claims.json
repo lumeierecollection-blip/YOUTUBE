@@ -1,0 +1,38 @@
+[
+  {
+    "claim_id": "B1",
+    "claim": "Participants who read a procatharsis message, claiming aggressive action is a good way to relax and reduce anger, expressed a greater desire to hit a punching bag.",
+    "source_id": "bushman1999",
+    "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=10101875&retmode=text&rettype=abstract",
+    "published": "1999-03-01",
+    "excerpt": "participants who read a procatharsis message (claiming that aggressive action is a good way to relax and reduce anger) subsequently expressed a greater desire to hit a punching bag than did participants who read an anticatharsis message",
+    "confidence": "medium",
+    "context": "Study 1.",
+    "contradictory_evidence": [],
+    "editorial_status": "established_fact"
+  },
+  {
+    "claim_id": "B2",
+    "claim": "In Study 2 participants read the same messages and then actually hit a punching bag.",
+    "source_id": "bushman1999",
+    "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=10101875&retmode=text&rettype=abstract",
+    "published": "1999-03-01",
+    "excerpt": "In Study 2, participants read the same messages and then actually did hit a punching bag.",
+    "confidence": "medium",
+    "context": "Study 2 design.",
+    "contradictory_evidence": [],
+    "editorial_status": "established_fact"
+  },
+  {
+    "claim_id": "B3",
+    "claim": "People who read the procatharsis message and then hit the punching bag were subsequently more aggressive.",
+    "source_id": "bushman1999",
+    "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=10101875&retmode=text&rettype=abstract",
+    "published": "1999-03-01",
+    "excerpt": "people who read the procatharsis message and then hit the punching bag were subsequently more aggressive than were people who read the anticatharsis message",
+    "confidence": "medium",
+    "context": "Compared with people who read the anticatharsis message; laboratory aggression.",
+    "contradictory_evidence": [],
+    "editorial_status": "established_fact"
+  }
+]

@@ -1,0 +1,63 @@
+{
+  "channel": "dopamine-loop",
+  "production_run": "hooks-venting-51321472260",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "In one study, believing that venting helps made people more aggressive, not less.",
+      "main_point": "A wide-eyed figure squares up to a swinging punching bag",
+      "visual_objective": "A wide-eyed figure squares up to a swinging punching bag",
+      "treatment": "cover word VENT",
+      "background": "dark soft-lit room",
+      "skill": "remotion",
+      "claim_ids": [
+        "B3"
+      ],
+      "start_s": 0,
+      "end_s": 7.466666666666667
+    },
+    {
+      "scene_id": "s2",
+      "narration": "Some read a message saying hitting things is a good way to relax and reduce anger.",
+      "main_point": "The study card with the procatharsis message highlighted",
+      "visual_objective": "The study card with the procatharsis message highlighted",
+      "treatment": "paper document card",
+      "background": "dark soft-lit room",
+      "skill": "remotion",
+      "claim_ids": [
+        "B1"
+      ],
+      "start_s": 7.466666666666667,
+      "end_s": 12.666666666666666
+    },
+    {
+      "scene_id": "s3",
+      "narration": "They wanted to hit a punching bag more than people who read the opposite. Then they really hit one, and afterwards they were the more aggressive group.",
+      "main_point": "The figure hits the bag; with each hit the glow and scribble get redder",
+      "visual_objective": "The figure hits the bag; with each hit the glow and scribble get redder",
+      "treatment": "punching bag, rising heat",
+      "background": "dark soft-lit room",
+      "skill": "remotion",
+      "claim_ids": [
+        "B1",
+        "B2",
+        "B3"
+      ],
+      "start_s": 12.666666666666666,
+      "end_s": 23.233333333333334
+    },
+    {
+      "scene_id": "s4",
+      "narration": "So the urge to let it out isn't always what lets it go.",
+      "main_point": "The figure lowers its arms; the room cools to warm and calm",
+      "visual_objective": "The figure lowers its arms; the room cools to warm and calm",
+      "treatment": "warm close",
+      "background": "dark room warming",
+      "skill": "remotion",
+      "claim_ids": [],
+      "start_s": 23.233333333333334,
+      "end_s": 28.1
+    }
+  ]
+}

@@ -1,0 +1,469 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "objective": "A wide-eyed figure squares up to a swinging punching bag",
+      "treatment": "cover word VENT",
+      "background": "dark soft-lit room",
+      "p": {
+        "word": "Vent",
+        "kicker": "and it gets worse",
+        "prop": "bag",
+        "mood": "wide",
+        "thought": 0.7
+      },
+      "from": 0,
+      "to": 224,
+      "start_s": 0,
+      "end_s": 7.466666666666667
+    },
+    {
+      "id": "s2",
+      "kind": "study",
+      "objective": "The study card with the procatharsis message highlighted",
+      "treatment": "paper document card",
+      "background": "dark soft-lit room",
+      "p": {
+        "journal": "J Pers Soc Psychol · Mar 1999 · PMID 10101875",
+        "title": "Catharsis, aggression, and persuasive influence: self-fulfilling or self-defeating prophecies?",
+        "quote": "…a procatharsis message (claiming that aggressive action is a good way to relax and reduce anger)…",
+        "hl": [
+          "aggressive action is a good way to relax and reduce anger"
+        ],
+        "cite": "Bushman BJ, Baumeister RF, Stack AD · 76(3):367-76"
+      },
+      "from": 224,
+      "to": 380,
+      "start_s": 7.466666666666667,
+      "end_s": 12.666666666666666
+    },
+    {
+      "id": "s3",
+      "kind": "punch",
+      "objective": "The figure hits the bag; with each hit the glow and scribble get redder",
+      "treatment": "punching bag, rising heat",
+      "background": "dark soft-lit room",
+      "p": {
+        "tag": "MORE AGGRESSIVE AFTERWARDS"
+      },
+      "from": 380,
+      "to": 697,
+      "start_s": 12.666666666666666,
+      "end_s": 23.233333333333334
+    },
+    {
+      "id": "s4",
+      "kind": "settle",
+      "objective": "The figure lowers its arms; the room cools to warm and calm",
+      "treatment": "warm close",
+      "background": "dark room warming",
+      "p": {
+        "line": "Letting it out isn't always letting it go."
+      },
+      "from": 697,
+      "to": 843,
+      "start_s": 23.233333333333334,
+      "end_s": 28.1
+    }
+  ],
+  "captions": [
+    {
+      "text": "In one study",
+      "from": 0,
+      "to": 34,
+      "words": [
+        {
+          "text": "In",
+          "from": 0
+        },
+        {
+          "text": "one",
+          "from": 12
+        },
+        {
+          "text": "study",
+          "from": 19
+        }
+      ]
+    },
+    {
+      "text": "believing that venting helps made",
+      "from": 44,
+      "to": 115,
+      "words": [
+        {
+          "text": "believing",
+          "from": 44
+        },
+        {
+          "text": "that",
+          "from": 64
+        },
+        {
+          "text": "venting",
+          "from": 72
+        },
+        {
+          "text": "helps",
+          "from": 86
+        },
+        {
+          "text": "made",
+          "from": 94
+        }
+      ]
+    },
+    {
+      "text": "people more aggressive",
+      "from": 115,
+      "to": 161,
+      "words": [
+        {
+          "text": "people",
+          "from": 115
+        },
+        {
+          "text": "more",
+          "from": 126
+        },
+        {
+          "text": "aggressive",
+          "from": 137
+        }
+      ]
+    },
+    {
+      "text": "not less",
+      "from": 174,
+      "to": 190,
+      "words": [
+        {
+          "text": "not",
+          "from": 174
+        },
+        {
+          "text": "less",
+          "from": 178
+        }
+      ]
+    },
+    {
+      "text": "Some read a message saying",
+      "from": 224,
+      "to": 254,
+      "words": [
+        {
+          "text": "Some",
+          "from": 224
+        },
+        {
+          "text": "read",
+          "from": 224
+        },
+        {
+          "text": "a",
+          "from": 231
+        },
+        {
+          "text": "message",
+          "from": 235
+        },
+        {
+          "text": "saying",
+          "from": 242
+        }
+      ]
+    },
+    {
+      "text": "hitting things is a good",
+      "from": 254,
+      "to": 301,
+      "words": [
+        {
+          "text": "hitting",
+          "from": 254
+        },
+        {
+          "text": "things",
+          "from": 269
+        },
+        {
+          "text": "is",
+          "from": 282
+        },
+        {
+          "text": "a",
+          "from": 289
+        },
+        {
+          "text": "good",
+          "from": 292
+        }
+      ]
+    },
+    {
+      "text": "way to relax and reduce",
+      "from": 301,
+      "to": 341,
+      "words": [
+        {
+          "text": "way",
+          "from": 301
+        },
+        {
+          "text": "to",
+          "from": 309
+        },
+        {
+          "text": "relax",
+          "from": 312
+        },
+        {
+          "text": "and",
+          "from": 324
+        },
+        {
+          "text": "reduce",
+          "from": 334
+        }
+      ]
+    },
+    {
+      "text": "anger",
+      "from": 341,
+      "to": 359,
+      "words": [
+        {
+          "text": "anger",
+          "from": 341
+        }
+      ]
+    },
+    {
+      "text": "They wanted to hit a",
+      "from": 380,
+      "to": 405,
+      "words": [
+        {
+          "text": "They",
+          "from": 380
+        },
+        {
+          "text": "wanted",
+          "from": 384
+        },
+        {
+          "text": "to",
+          "from": 392
+        },
+        {
+          "text": "hit",
+          "from": 398
+        },
+        {
+          "text": "a",
+          "from": 403
+        }
+      ]
+    },
+    {
+      "text": "punching bag more than people",
+      "from": 405,
+      "to": 460,
+      "words": [
+        {
+          "text": "punching",
+          "from": 405
+        },
+        {
+          "text": "bag",
+          "from": 412
+        },
+        {
+          "text": "more",
+          "from": 423
+        },
+        {
+          "text": "than",
+          "from": 442
+        },
+        {
+          "text": "people",
+          "from": 451
+        }
+      ]
+    },
+    {
+      "text": "who read the opposite",
+      "from": 460,
+      "to": 484,
+      "words": [
+        {
+          "text": "who",
+          "from": 460
+        },
+        {
+          "text": "read",
+          "from": 464
+        },
+        {
+          "text": "the",
+          "from": 469
+        },
+        {
+          "text": "opposite",
+          "from": 473
+        }
+      ]
+    },
+    {
+      "text": "Then they really hit one",
+      "from": 511,
+      "to": 565,
+      "words": [
+        {
+          "text": "Then",
+          "from": 511
+        },
+        {
+          "text": "they",
+          "from": 515
+        },
+        {
+          "text": "really",
+          "from": 526
+        },
+        {
+          "text": "hit",
+          "from": 539
+        },
+        {
+          "text": "one",
+          "from": 555
+        }
+      ]
+    },
+    {
+      "text": "and afterwards they were the",
+      "from": 577,
+      "to": 631,
+      "words": [
+        {
+          "text": "and",
+          "from": 577
+        },
+        {
+          "text": "afterwards",
+          "from": 580
+        },
+        {
+          "text": "they",
+          "from": 593
+        },
+        {
+          "text": "were",
+          "from": 620
+        },
+        {
+          "text": "the",
+          "from": 627
+        }
+      ]
+    },
+    {
+      "text": "more aggressive group",
+      "from": 631,
+      "to": 672,
+      "words": [
+        {
+          "text": "more",
+          "from": 631
+        },
+        {
+          "text": "aggressive",
+          "from": 640
+        },
+        {
+          "text": "group",
+          "from": 658
+        }
+      ]
+    },
+    {
+      "text": "So the urge to let",
+      "from": 697,
+      "to": 737,
+      "words": [
+        {
+          "text": "So",
+          "from": 697
+        },
+        {
+          "text": "the",
+          "from": 700
+        },
+        {
+          "text": "urge",
+          "from": 707
+        },
+        {
+          "text": "to",
+          "from": 718
+        },
+        {
+          "text": "let",
+          "from": 728
+        }
+      ]
+    },
+    {
+      "text": "it out isn't always what",
+      "from": 737,
+      "to": 793,
+      "words": [
+        {
+          "text": "it",
+          "from": 737
+        },
+        {
+          "text": "out",
+          "from": 742
+        },
+        {
+          "text": "isn't",
+          "from": 749
+        },
+        {
+          "text": "always",
+          "from": 774
+        },
+        {
+          "text": "what",
+          "from": 785
+        }
+      ]
+    },
+    {
+      "text": "lets it go",
+      "from": 793,
+      "to": 815,
+      "words": [
+        {
+          "text": "lets",
+          "from": 793
+        },
+        {
+          "text": "it",
+          "from": 798
+        },
+        {
+          "text": "go",
+          "from": 805
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 843,
+  "duration_s": 28.1
+}
