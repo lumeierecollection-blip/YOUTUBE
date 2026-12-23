@@ -157,7 +157,7 @@ export default async function preview({ key, runId, outDir, tools, entry }) {
   if (/hans/.test(process.env.GITHUB_REF_NAME || "")) return (await import("./vox-hans-preview.mjs")).default({ key, runId, tools });
   if (/preah-vihear/.test(process.env.GITHUB_REF_NAME || "")) return (await import("./pv-long.mjs")).default({ key, runId, tools });
   if (/six-places/.test(process.env.GITHUB_REF_NAME || "")) return (await import("./sat-long.mjs")).default({ key, runId, tools });
-  const satStory = (process.env.GITHUB_REF_NAME || "").match(/northwest-angle|point-roberts|llivia|busingen|jungholz|baarle|diomede|campione|kleinwalsertal/)?.[0];
+  const satStory = (process.env.GITHUB_REF_NAME || "").match(/northwest-angle|point-roberts|llivia|busingen|jungholz|baarle|diomede|campione|kleinwalsertal|poland-moved/)?.[0];
   if (satStory) return (await import("./sat-short-preview.mjs")).default({ key, runId, tools, story: satStory });
   if (/zimmermann/.test(process.env.GITHUB_REF_NAME || "")) return (await import("./vox-zim-preview.mjs")).default({ key, runId, tools });
   if (/capone/.test(process.env.GITHUB_REF_NAME || "")) return (await import("./vox-capone-preview.mjs")).default({ key, runId, tools });

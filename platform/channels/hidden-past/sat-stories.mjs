@@ -549,6 +549,63 @@ const KW_META = {
   tags: ["Kleinwalsertal", "exclave", "pene-exclave", "Austria", "Germany", "Vorarlberg", "Oberstdorf", "border", "Hidden Past"],
 };
 
+// ---------------------------------------------------------------- Poland moved west
+// Geometry: scripts/phase-b/build-hp-geo-poland.py (OpenHistoricalMap borders of 1938 and 1945, CC0; measured 389,672 and 312,333 km2, the articles say 389,000 and 312,000).
+// The old country is drawn first and the new one over it, so the strip that stays ochre is the land that was lost.
+const GEO_PL = JSON.parse(readFileSync(join(here, "../../../data/geo/phase-b/hp-geo-poland.json"), "utf8"));
+const PL_ODER = { id: "wiki-oder-neisse-line", url: "https://en.wikipedia.org/wiki/Oder%E2%80%93Neisse_line", api: "Oder–Neisse line" };
+const PL_REC = { id: "wiki-recovered-territories", url: "https://en.wikipedia.org/wiki/Recovered_Territories", api: "Recovered Territories" };
+const PL_1945 = { id: "wiki-1945-territorial-changes", url: "https://en.wikipedia.org/wiki/Territorial_changes_of_Poland_immediately_after_World_War_II", api: "Territorial changes of Poland immediately after World War II" };
+const PL_LVIV = { id: "wiki-lviv", url: "https://en.wikipedia.org/wiki/Lviv", api: "Lviv" };
+const LVIV = GEO_PL.coords.Lviv, WRO = GEO_PL.coords["Wrocław"];
+const pl = (from, src, id, text, ...m) => ({ ...claim(src, id, text, m), musts: m.map((t) => ({ from, text: t })) });
+const PL_CLAIMS = [
+  pl("rec", PL_REC, "P1", "With its eastern lands annexed by the Soviet Union, Poland was effectively moved westwards and became almost 20% smaller, from 389,000 to 312,000 km2.", "Poland was effectively moved westwards and its area reduced by almost 20% (from 389,000 to 312,000 km2"),
+  pl("oder", PL_ODER, "P2", "Winston Churchill compared the westward shift of Poland to soldiers taking two steps \"left close\".", "Winston Churchill compared the westward shift of Poland to soldiers taking two steps \"left close\""),
+  pl("y45", PL_1945, "P3", "Poland lost 179,000 km2, 45% of its prewar territory, in the east.", "Poland lost 179,000 square kilometres (69,000 square miles) (45%) of prewar territories in the east"),
+  pl("oder", PL_ODER, "P4", "The Polish government-in-exile insisted on keeping Lwów. Stalin refused, and proposed that Lower Silesia with Breslau be given to Poland instead.", "insisted on retaining the city of Lwów", "Stalin refused to concede, and instead proposed that all of Lower Silesia including Breslau (Polish: Wrocław) be given to Poland"),
+  pl("oder", PL_ODER, "P5", "Many Poles from Lwów were later moved to Breslau, now Wrocław.", "Many Poles from Lwów would later be moved to populate the city"),
+  pl("lviv", PL_LVIV, "P6", "Lwów is now Lviv, the sixth-largest city in Ukraine.", "is the sixth-largest city in Ukraine"),
+];
+const PL_SLOTS = [
+  { id: "hook", scene: 0, variants: [V("This was Poland before the war, and this is Poland after it, because the whole country had been moved west.", ["P1"]), V("This was Poland before the war, and this is Poland after it, moved west.", ["P1"])] },
+  { id: "steps", scene: 1, variants: [V("Churchill compared it to soldiers taking two steps to the left.", ["P2"])] },
+  { id: "lost", scene: 2, variants: [V("Everything still orange here was lost in the east, forty-five percent of the country.", ["P3"]), V("The orange part was lost, forty-five percent of the country.", ["P3"])] },
+  { id: "lwow", scene: 3, variants: [V("The Polish government in exile insisted on keeping this city, Lwów, but Stalin refused.", ["P4"]), V("Poland insisted on keeping this city, Lwów, but Stalin refused.", ["P4"])] },
+  { id: "swap", scene: 4, variants: [V("He offered a German city instead, all the way over here, called Breslau.", ["P4"]), V("He offered a German city instead, over here, called Breslau.", ["P4"])] },
+  { id: "people", scene: 5, variants: [V("So many of the Poles from Lwów were moved there, and Breslau became Wrocław.", ["P4", "P5"]), V("Many Poles from Lwów were moved there, and it became Wrocław.", ["P4", "P5"])] },
+  { id: "lviv", scene: 6, optional: true, variants: [V("Their old city is Lviv now, and it is in Ukraine.", ["P6"])] },
+  { id: "size", scene: 7, variants: [V("And the Poland that came out of it was almost a fifth smaller.", ["P1"])] },
+  { id: "cta", scene: 8, ...NR, variants: [V("Did they ever show you this map at school?"), V("Did you know that?")] },
+];
+const PL_WIDE = { at: [21.2, 52.0], z: 5.45 };
+const plLabel = (at, text, kind, t, dy = 0, dx = 0) => ({ k: "label", at, text, kind, t, dy, dx });
+const PL_SCENES = [
+  { kind: "hook", objective: "Poland in 1938 fills in ochre over the satellite map, then Poland of 1945 is laid over it, visibly further west", background: "satellite imagery", cam: PL_WIDE, tag: "Poland, before and after",
+    overlays: [{ k: "fill", geo: "poland1938", color: C.lost, outline: C.guide, opacity: 0.8, keep: true, t: 0.05 }, { k: "fill", geo: "poland1945", color: C.gained, outline: C.guide, opacity: 0.88, keep: true, t: 2.3 }, plLabel([24.6, 51.2], "Poland 1938", "place", 0.4, -60), plLabel([18.6, 52.2], "Poland 1945", "place", 2.6)] },
+  { kind: "steps", objective: "Two arrows, one after the other, step from the old eastern border to the west", background: "satellite imagery", cam: { at: [20.6, 52.0], z: 5.6 }, tag: "Two steps to the left",
+    overlays: [{ k: "line", coords: [[26.4, 52.3], [21.6, 52.3]], color: C.route, width: 12, arrow: true, t: 1.2, d: 0.6 }, { k: "line", coords: [[20.9, 52.3], [16.1, 52.3]], color: C.route, width: 12, arrow: true, t: 2.0, d: 0.6 }] },
+  { kind: "lost", objective: "The camera moves over the ochre strip in the east with the share that was lost", background: "satellite imagery", cam: { at: [24.6, 51.9], z: 5.9 }, tag: "Lost in the east",
+    overlays: [plLabel([26.0, 52.6], "Lost in the east", "place", 0.4)], stat: { color: C.lost, t: 1.6, rows: [{ value: "45%", label: "of prewar Poland, 179,000 km²", bar: 0.45 }], source: "Source: Wikipedia, Territorial changes of Poland" } },
+  { kind: "lwow", objective: "Down to the city of Lwów, close enough to see it on the satellite picture beside the new border", background: "satellite imagery", cam: { at: LVIV, z: 7.6 }, tag: "Lwów",
+    overlays: [{ k: "point", at: LVIV, color: C.route, r: 13, pulse: true, t: 0.4 }, plLabel(LVIV, "Lwów", "country", 0.6, -70)] },
+  { kind: "swap", objective: "One long camera move from Lwów to Breslau along the line between them", background: "satellite imagery", cam: { at: WRO, z: 7.6 }, tag: "Breslau",
+    overlays: [{ k: "line", coords: [LVIV, WRO], color: C.route, width: 9, dash: [2, 1.4], t: 0.1, d: 1.8 }, { k: "point", at: WRO, color: C.route, r: 13, pulse: true, t: 1.6 }, plLabel(WRO, "Breslau", "country", 1.8, -70)] },
+  { kind: "people", objective: "Both cities in one picture, the arrow running from Lwów to Wrocław", background: "satellite imagery", cam: { at: [20.6, 50.6], z: 6.0 }, tag: "Lwów to Wrocław",
+    overlays: [{ k: "line", coords: [LVIV, WRO], color: C.route, width: 12, arrow: true, t: 0.4, d: 1.8 }, plLabel(LVIV, "Lwów", "place", 0.2, 60), plLabel(WRO, "Wrocław", "place", 2.4, -60)] },
+  { kind: "lviv", objective: "Back to the eastern city, now with its Ukrainian name", background: "satellite imagery", cam: { at: LVIV, z: 7.0 }, tag: "Lviv, Ukraine",
+    overlays: [plLabel(LVIV, "Lviv, Ukraine", "place", 0.5, -70)] },
+  { kind: "size", objective: "Pull back to both countries with their areas", background: "satellite imagery", cam: PL_WIDE, tag: "Almost a fifth smaller",
+    overlays: [], stat: { color: C.gained, t: 0.5, rows: [{ value: "389,000", label: "km² before", bar: 1 }, { value: "312,000", label: "km² after", bar: 0.802 }], source: "Source: Wikipedia, Recovered Territories" } },
+  { kind: "close", objective: "The two countries again, then the question", background: "satellite imagery", cam: { at: [21.2, 52.0], z: 5.3 }, tag: "Poland, before and after",
+    overlays: [plLabel([18.6, 52.2], "Poland 1945", "place", 0.1), plLabel([25.6, 52.4], "Poland 1938", "place", 0.3)] },
+];
+const PL_META = {
+  title: "In 1945 They Moved a Whole Country West #Shorts",
+  description: "After the Second World War Poland was effectively moved westwards. It lost 179,000 square kilometres in the east, 45% of its prewar territory, and was given former German land in the west, so it came out almost 20% smaller. The Polish government-in-exile insisted on keeping Lwów. Stalin refused and proposed Breslau instead, today Wrocław; many Poles from Lwów were later moved there. Lwów is now Lviv, in Ukraine. Churchill compared the shift to soldiers taking two steps \"left close\".\n\nSources: https://en.wikipedia.org/wiki/Oder%E2%80%93Neisse_line, https://en.wikipedia.org/wiki/Recovered_Territories, https://en.wikipedia.org/wiki/Territorial_changes_of_Poland_immediately_after_World_War_II, https://en.wikipedia.org/wiki/Lviv (secondary summaries).\nImagery: Sentinel-2 cloudless by EOX (CC BY 4.0). Borders of 1938 and 1945: OpenHistoricalMap (CC0); coastline: Natural Earth (public domain); flags: Wikimedia Commons.\n\n#Shorts #geography #maps #HiddenPast",
+  tags: ["Poland", "borders", "1945", "Lwów", "Lviv", "Wrocław", "Breslau", "Potsdam", "Stalin", "Hidden Past"],
+};
+
 // Locator inset content: which country, where in it, and the neighbour. Outlines and flags are fetched data (hp-locator.json), the marker is the article's own coordinate.
 const locator = (marker, place) => ({ countries: LOC.countries, flagData: LOC.flags, flags: ["United States", "Canada"], labels: [{ text: "United States", at: [-100, 39] }, { text: "Canada", at: [-100, 53] }], marker, place });
 
@@ -564,5 +621,6 @@ export const STORIES = {
   campione: { voiceStyle: "Brisk, curious and conversational, like a YouTube geography explainer pointing at a map, about 185 words a minute, short natural pauses between sentences", topic: "Campione d'Italia: the Italian town surrounded by Switzerland", sources: { wi: CA_SRC }, claims: CA_CLAIMS, slots: CA_SLOTS, scenes: CA_SCENES, meta: CA_META, locator: locatorEu(CA, "Campione d'Italia, Italy", ["Italy", "Switzerland"], { Italy: "home", Switzerland: "neighbor" }, { bbox: [3.5, 41.5, 15.5, 49.5], labels: [{ text: "Switzerland", at: [8.2, 47.1] }, { text: "Italy", at: [12.0, 43.6] }] }), sourceTag: "Source: Wikipedia, Campione d'Italia. Road shown: computed route to Lanzo d'Intelvi." },
   "point-roberts": { topic: "Point Roberts: the US town reached only through Canada", sources: { wi: PR_SRC }, claims: PR_CLAIMS, slots: PR_SLOTS, scenes: PR_SCENES, meta: PR_META, locator: locator(PRC, "Point Roberts, Washington"), sourceTag: "Source: Wikipedia, Point Roberts, Washington. Road shown: computed route, about 26 miles." },
   kleinwalsertal: { voiceStyle: "Brisk, curious and conversational, like a YouTube geography explainer pointing at a map, about 185 words a minute, short natural pauses between sentences", topic: "Kleinwalsertal: the Austrian valley with no road to the rest of Austria", sources: { wi: KW_SRC }, claims: KW_CLAIMS, slots: KW_SLOTS, scenes: KW_SCENES, meta: KW_META, locator: locatorEu(MB, "Kleinwalsertal, Austria", ["Austria", "Germany"], { Austria: "home", Germany: "neighbor" }, { bbox: [5.5, 45.5, 17.5, 55], labels: [{ text: "Germany", at: [10.3, 51.2] }, { text: "Austria", at: [14.3, 47.5] }] }), sourceTag: "Source: Wikipedia, Kleinwalsertal. Road shown: computed route, Mittelberg to Oberstdorf, about 17 km." },
+  "poland-moved": { voiceStyle: "Brisk, curious and conversational, like a YouTube geography explainer pointing at a map, about 185 words a minute, short natural pauses between sentences", topic: "How Poland was moved west in 1945", sources: { rec: PL_REC, oder: PL_ODER, y45: PL_1945, lviv: PL_LVIV }, claims: PL_CLAIMS, slots: PL_SLOTS, scenes: PL_SCENES, meta: PL_META, locator: { ...locatorEu(WRO, "Poland", [], { Poland: "home" }), flagData: { "Poland 1938": GEO_PL.flags.Poland, "Poland 1945": GEO_PL.flags.Poland, "Lviv, Ukraine": GEO_PL.flags.Ukraine } }, sourceTag: "Source: Wikipedia, Oder–Neisse line and Recovered Territories. Borders of 1938 and 1945: OpenHistoricalMap." },
 };
-export const GEO_PROPS = { ...GEO, busingen: GEO_BU.busingen, dorflingen: GEO_BU.dorflingen, stripRoute: GEO_BU.strip.route, jungholz: GEO_JU.jungholz, schattwald: GEO_JU.schattwald, jungholzRoute: GEO_JU.route.coords, baarleBE: GEO_BA.belgianExclaves, baarleNL: GEO_BA.dutchCounterEnclaves, bigDiomede: GEO_DI.bigDiomede, littleDiomede: GEO_DI.littleDiomede, diomedeBorder: GEO_DI.border, campione: GEO_CA.campione, campioneRoute: GEO_CA.route.coords, mittelberg: GEO_KW.mittelberg, kleinwalsertalRoute: GEO_KW.route.coords, llivia: GEO_EU.llivia, ur: GEO_EU.ur, bourgMadame: GEO_EU.bourgMadame, corridorRoute: GEO_EU.corridor.route, lakeRing: GEO.lake.geometry.coordinates[0], routeCoords: GEO.route.coords };
+export const GEO_PROPS = { ...GEO, poland1938: GEO_PL.poland1938, poland1945: GEO_PL.poland1945, busingen: GEO_BU.busingen, dorflingen: GEO_BU.dorflingen, stripRoute: GEO_BU.strip.route, jungholz: GEO_JU.jungholz, schattwald: GEO_JU.schattwald, jungholzRoute: GEO_JU.route.coords, baarleBE: GEO_BA.belgianExclaves, baarleNL: GEO_BA.dutchCounterEnclaves, bigDiomede: GEO_DI.bigDiomede, littleDiomede: GEO_DI.littleDiomede, diomedeBorder: GEO_DI.border, campione: GEO_CA.campione, campioneRoute: GEO_CA.route.coords, mittelberg: GEO_KW.mittelberg, kleinwalsertalRoute: GEO_KW.route.coords, llivia: GEO_EU.llivia, ur: GEO_EU.ur, bourgMadame: GEO_EU.bourgMadame, corridorRoute: GEO_EU.corridor.route, lakeRing: GEO.lake.geometry.coordinates[0], routeCoords: GEO.route.coords };
