@@ -99,7 +99,23 @@ export default async function satShortPreview({ key, runId, tools, story }) {
   tools.write("script-fit.json", { measured_wpm: cal.wpm, voice: cal.engine, ...first.fit });
   console.log(`script fit: ${cal.wpm} wpm -> ${first.fit.words} words, about ${first.fit.estimated_seconds}s, ${first.sentences.length} beats`);
 
-  const makeProps = async () => ({ geo: S.geo ? { ...GEO_PROPS, ...S.geo } : GEO_PROPS, credit: CREDIT, sourceTag: S.sourceTag, locator: S.locator, palette: S.palette || PALETTE, camera: S.us ? "hold" : undefined });
+  // US edition: an overlay with `w` (a word or phrase of the narration) appears 0.15 s before that word is spoken, measured from the voice track, instead of at
+  // a fixed offset from its scene's start. The first match at or after the scene's start wins; a phrase must match consecutive words. A miss keeps `t` and is logged.
+  const tok = (x) => String(x).toLowerCase().replace(/[^a-z0-9]+/g, "");
+  const keyToWords = (timeline) => {
+    const words = timeline.captions.flatMap((c) => c.words || []).map((w) => ({ t: tok(w.text), from: w.from }));
+    const scenes = timeline.scenes.map((sc) => ({ ...sc, overlays: (sc.overlays || []).map((o) => {
+      if (!o.w) return o;
+      const want = String(o.w).split(/\s+/).map(tok).filter(Boolean);
+      const i = words.findIndex((w, j) => w.from >= sc.from - 3 && want.every((x, n) => words[j + n] && words[j + n].t === x));
+      if (i < 0) { console.log(`overlay word not found in its scene: "${o.w}" (scene ${sc.id})`); return o; }
+      const t = Math.max(0, (words[i].from - sc.from) / 30 - 0.15);
+      console.log(`overlay "${o.w}" keyed to ${((sc.from) / 30 + t).toFixed(2)}s (scene ${sc.id}, was +${o.t ?? 0.25}s)`);
+      return { ...o, t };
+    }) }));
+    return scenes;
+  };
+  const makeProps = async ({ timeline } = {}) => ({ ...(S.us && timeline ? { scenes: keyToWords(timeline) } : {}), geo: S.geo ? { ...GEO_PROPS, ...S.geo } : GEO_PROPS, credit: CREDIT, sourceTag: S.sourceTag, locator: S.locator, palette: S.palette || PALETTE, camera: S.us ? "hold" : undefined });
   const spec = { topic: S.topic, claims, sources, sentences: first.sentences, scenes: first.scenes, compositionId: "HiddenPastSatShort", music: SOUND.music, sfxFor: SOUND.sfxFor, edgeVoice: S.edgeVoice || channel.voice.tts, style, metadata: { ...S.meta, description: S.meta.description.replace(/#Shorts/, () => "Music: " + SOUND.music.credit + ".\n\n#Shorts") }, minSeconds: T.hardMin, maxSeconds: T.hardMax, refit: (wpm) => { const x = fitFor(wpm * 0.98); return { sentences: x.sentences, scenes: x.scenes }; }, makeProps };
   const result = await runFixedShort({ key, runId, tools, spec });
 

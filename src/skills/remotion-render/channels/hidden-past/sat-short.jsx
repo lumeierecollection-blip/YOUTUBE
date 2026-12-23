@@ -192,7 +192,7 @@ function RllFrame({ pal, sourceTag }) {
 export function HiddenPastSatShort({ durationInFrames, scenes, captions, geo, credit, sourceTag, locator, palette, camera }) {
   const f = useCurrentFrame();
   if (!scenes.length) return null;
-  const rll = palette && palette.rll;
+  const rll = palette && palette.rll, hold = camera === "hold";
   const { width: VW, height: H } = useVideoConfig(), row = H > 1200 ? 700 : 470;
   const first = camOf(scenes[0].cam, row, H), views = camera === "hold" ? holdViews(scenes, durationInFrames, row, H, VW) : [{ f: 0, ...first, zoom: first.zoom - 0.7 }, ...scenes.map((s) => ({ f: Math.round((s.from + s.to) / 2), ...camOf(s.cam, row, H) })), { f: durationInFrames, ...camOf(scenes.at(-1).cam, row, H) }];
   // a label that names a country exactly (any kind but water) gets its flag badge when the locator data holds that country's flag (data/geo/phase-b/hp-locator.json)
@@ -201,7 +201,7 @@ export function HiddenPastSatShort({ durationInFrames, scenes, captions, geo, cr
   scenes.forEach((s, si) => (s.overlays || []).forEach((o, oi) => {
     const id = `s${si}o${oi}`, from = s.from + Math.round((o.t ?? 0.25) * FPS), to = o.keep ? undefined : s.to + 8;
     // RealLifeLore fills are flat and saturated (about 80 % opaque) with a white edge
-    if (o.k === "fill") fills.push({ id, data: geo[o.geo], color: o.color, opacity: rll ? Math.max(o.opacity ?? 0.5, 0.8) : o.opacity ?? 0.5, outline: rll ? o.outline || rll.chipText : o.outline, outlineWidth: rll ? Math.max(o.outlineWidth || 0, 4) : o.outlineWidth, from, dur: rll ? 8 : 16, to });
+    if (o.k === "fill") fills.push({ id, data: geo[o.geo], color: o.color, opacity: hold ? Math.min(o.opacity ?? 0.3, 0.35) : rll ? Math.max(o.opacity ?? 0.5, 0.8) : o.opacity ?? 0.5, outline: rll ? o.outline || rll.chipText : o.outline, outlineWidth: rll ? Math.max(o.outlineWidth || 0, 4) : o.outlineWidth, from, dur: rll ? 8 : 16, to });
     if (o.k === "line") lines.push({ id, coords: o.geo ? geo[o.geo] : o.coords, color: o.color, width: o.width || 7, dash: o.dash, arrow: o.arrow, from, to, dur: Math.round((o.d ?? 1.2) * FPS) });
     if (o.k === "point") points.push({ id, at: o.at, color: o.color, r: o.r || 10, pulse: o.pulse, from });
     if (o.k === "label") labels.push({ at: o.at, text: o.text, kind: o.kind || "place", from, to, dx: o.dx, dy: o.dy, flag: rll && o.kind !== "water" ? flagOf(o.text) : undefined });
@@ -212,7 +212,7 @@ export function HiddenPastSatShort({ durationInFrames, scenes, captions, geo, cr
       {rll ? (
         <>
           <GeoMap views={views} base="s2" terrain={0} hillshade={false} grade={{ saturation: 0.05, contrast: 0.28, brightnessMax: 1, brightnessMin: 0.2 }} fills={fills} lines={lines} points={points} labels={labels} credit={credit} vignette={0.2}
-            theme={{ rll: true, label: rll.chipText, labelBg: rll.chipBg, zone: palette.overlay.zone, font: COND, flagRim: rll.flagRim, flagSize: 96, rllKinds: { country: { fontSize: 40, letterSpacing: "0.1em", padding: "9px 18px 8px" }, place: { fontSize: 32, letterSpacing: "0.08em", padding: "7px 14px 6px" }, zone: { fontSize: 32, letterSpacing: "0.08em", padding: "7px 14px 6px" } } }} />
+            theme={{ rll: true, label: rll.chipText, labelBg: rll.chipBg, zone: palette.overlay.zone, font: COND, flagRim: rll.flagRim, flagSize: 96, ...(hold ? { flagInstant: true, safe: { top: 290, bottom: 1150, side: 40 } } : {}), rllKinds: { country: { fontSize: 40, letterSpacing: "0.1em", padding: "9px 18px 8px" }, place: { fontSize: 32, letterSpacing: "0.08em", padding: "7px 14px 6px" }, zone: { fontSize: 32, letterSpacing: "0.08em", padding: "7px 14px 6px" } } }} />
           <RllFrame pal={rll} sourceTag={sourceTag} />
           {scenes.map((s, i) => s.stat && <Stat key={i} stat={s.stat} from={s.from + Math.round((s.stat.t ?? 0.4) * FPS)} to={s.to} pop />)}
           <RllCap captions={captions} pal={rll} />

@@ -129,14 +129,21 @@ export function GeoMap({ views, base = "s2", terrain = 1.4, hillshade = true, gr
         const [x, y] = proj.pts[i], k = { ...kinds[l.kind || "country"], ...(t.rllKinds || {})[l.kind || "country"] }, s0 = l.from || 0;
         const out = l.to != null ? interpolate(frame, [l.to - 6, l.to], [1, 0], clampOpt) : 1;
         const pop = (at) => interpolate(frame, [at, at + 3, at + 5], [0, 1.08, 1], clampOpt);
-        const flagAt = s0 + 2, sc = pop(l.flag ? s0 + 3 : s0) * out;
+        const flagAt = t.flagInstant ? s0 - 3 : s0 + 2, sc = pop(l.flag && !t.flagInstant ? s0 + 3 : s0) * out;
         if (out <= 0 || frame < s0) return null;
+        // optional safe area (t.safe = {top, bottom, side}): keep the whole chip, flag included, inside it. Width is estimated from the text length.
+        let lx = x + (l.dx || 0), ly = y + (l.dy || 0);
+        if (t.safe && l.text) {
+          const fs = parseFloat(k.fontSize) || 30, half = (String(l.text).length * fs * 0.72 + 40 + (l.flag ? (t.flagSize || 92) + 12 : 0)) / 2;
+          lx = Math.min(Math.max(lx, t.safe.side + half), width - t.safe.side - half);
+          ly = Math.min(Math.max(ly, t.safe.top), t.safe.bottom);
+        }
         const hex = "polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0% 50%)", hw = t.flagSize || 92;
         return (
-          <div key={`r${i}`} style={{ position: "absolute", left: x + (l.dx || 0), top: y + (l.dy || 0), transform: "translate(-50%,-50%)", display: "flex", alignItems: "center", gap: 12 }}>
+          <div key={`r${i}`} style={{ position: "absolute", left: lx, top: ly, transform: "translate(-50%,-50%)", display: "flex", alignItems: "center", gap: 12 }}>
             {l.flag && (
-              <div style={{ width: hw, height: hw * 0.88, transform: `scale(${(frame < flagAt + 3 ? pop(s0) : 1) * out})`, clipPath: hex, background: t.flagRim || "#fff", display: "grid", placeItems: "center", filter: "drop-shadow(0 4px 10px rgba(0,0,0,0.6))" }}>
-                {frame >= flagAt + 3 && <div style={{ width: hw - 12, height: hw * 0.88 - 11, clipPath: hex, transform: `scale(${pop(flagAt + 3)})`, backgroundImage: `url(${l.flag})`, backgroundSize: "cover", backgroundPosition: "center" }} />}
+              <div style={{ width: hw, height: hw * 0.88, transform: `scale(${(t.flagInstant || frame < flagAt + 3 ? pop(s0) : 1) * out})`, clipPath: hex, background: t.flagRim || "#fff", display: "grid", placeItems: "center", filter: "drop-shadow(0 4px 10px rgba(0,0,0,0.6))" }}>
+                {frame >= flagAt + 3 && <div style={{ width: hw - 12, height: hw * 0.88 - 11, clipPath: hex, transform: `scale(${t.flagInstant ? 1 : pop(flagAt + 3)})`, backgroundImage: `url(${l.flag})`, backgroundSize: "cover", backgroundPosition: "center" }} />}
               </div>)}
             {l.text && <div style={{ transform: `scale(${sc})`, fontFamily: t.font, textTransform: "uppercase", whiteSpace: "nowrap", borderRadius: 4, lineHeight: 1.1, boxShadow: "0 4px 14px rgba(0,0,0,0.55)", ...k }}>{l.text}</div>}
           </div>);
