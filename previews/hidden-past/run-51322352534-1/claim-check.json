@@ -1,0 +1,84 @@
+{
+  "rule": "every claim found in its page, and in at least one non-Wikipedia source",
+  "wiki_only_claims": [],
+  "pages": {
+    "ai": {
+      "url": "https://www.austria.info/en-gb/recommendations/365-days/kleinwalsertal/",
+      "chars": 10720,
+      "wikipedia": false
+    },
+    "af": {
+      "url": "https://austria-forum.org/af/AEIOU/Kleines_Walsertal/Kleines_Walsertal_english",
+      "chars": 4371,
+      "wikipedia": false
+    },
+    "ap": {
+      "url": "https://austrianphilately.com/postal-history/kleinwalsertal/",
+      "chars": 24999,
+      "wikipedia": false
+    },
+    "wi": {
+      "url": "https://en.wikipedia.org/wiki/Kleinwalsertal",
+      "chars": 18202,
+      "wikipedia": true
+    }
+  },
+  "checked": [
+    {
+      "claim_id": "K1",
+      "page": "https://www.austria.info/en-gb/recommendations/365-days/kleinwalsertal/",
+      "text": "can only be reached by road via Germany",
+      "found": true,
+      "context": " cosy mountain dining and moments of relaxation. The Kleinwalsertal sits in the Allgäu Alps and is part of Austria, but can only be reached by road via Germany's Allgäu region. This unique location shapes the valley, along with its blend of alpine scenery, Walser culture, and th"
+    },
+    {
+      "claim_id": "K1",
+      "page": "https://austria-forum.org/af/AEIOU/Kleines_Walsertal/Kleines_Walsertal_english",
+      "text": "only access by road via Oberstdorf in Bavaria",
+      "found": true,
+      "context": "Vorarlberg, drained by the Breitach stream. Alpine valley settled by emigrants from the Valais, Switzerland (\"Walser\"), only access by road via Oberstdorf in Bavaria, while the only connection with the Bregenzerwald Region is via footpaths. Though under Austrian administration, the va"
+    },
+    {
+      "claim_id": "K1",
+      "page": "https://en.wikipedia.org/wiki/Kleinwalsertal",
+      "text": "It is accessible only via Oberstdorf, Germany, to the north",
+      "found": true,
+      "context": "the Allgäu Alps with its alpine terrain, the Kleinwalsertal has no direct traffic connection to the rest of Vorarlberg. It is accessible only via Oberstdorf, Germany, to the north, and thus is an Austrian \"practical exclave\" or \"pene-exclave\". == Etymology == The name of the valley derives from the"
+    },
+    {
+      "claim_id": "K2",
+      "page": "https://austrianphilately.com/postal-history/kleinwalsertal/",
+      "text": "from Vorarlberg the valley can be reached only on foot over a few high passes",
+      "found": true,
+      "context": ". The only natural route into the valley leads from Oberstdorf in Bavaria along the narrow gorge of the river Breitach; from Vorarlberg the valley can be reached only on foot over a few high passes. The map below shows the location of the valley in Austria. In the second map, the mountains have been indicated by the"
+    },
+    {
+      "claim_id": "K4",
+      "page": "https://austria-forum.org/af/AEIOU/Kleines_Walsertal/Kleines_Walsertal_english",
+      "text": "settled by emigrants from the Valais, Switzerland",
+      "found": true,
+      "context": "outhwestern lateral valley of the Iller River in northeastern Vorarlberg, drained by the Breitach stream. Alpine valley settled by emigrants from the Valais, Switzerland (\"Walser\"), only access by road via Oberstdorf in Bavaria, while the only connection with the Bregenzerwald Region is v"
+    },
+    {
+      "claim_id": "K5",
+      "page": "https://austria-forum.org/af/AEIOU/Kleines_Walsertal/Kleines_Walsertal_english",
+      "text": "has formed part of the German economic area (with the Deutschmark as legal tender) since 1891",
+      "found": true,
+      "context": "regenzerwald Region is via footpaths. Though under Austrian administration, the valley, as an Asutrian costims exclave, has formed part of the German economic area (with the Deutschmark as legal tender) since 1891. Formed part of Bavaria between 1938 and 1945. Main community Mittelberg (1215 m), which includes the villages of Riezl"
+    },
+    {
+      "claim_id": "K5",
+      "page": "https://en.wikipedia.org/wiki/Kleinwalsertal",
+      "text": "From 1891 until 1995, the Kleinwalsertal enjoyed a customs union with Germany",
+      "found": true,
+      "context": "mannic origin still distinguishes the inhabitants from the inhabitants of the surrounding communities by their dialect. From 1891 until 1995, the Kleinwalsertal enjoyed a customs union with Germany, a free border, and used the German Mark as currency. Since Austria joined the European Union in 1995, followed by the "
+    },
+    {
+      "claim_id": "K6",
+      "page": "https://austrianphilately.com/postal-history/kleinwalsertal/",
+      "text": "the three post offices of the valley have both an Austrian and a German postcode",
+      "found": true,
+      "context": "d tarif arrangements they also received cancellers with SONDER/TARIF or POSTSONDERTARIF and with German postcodes. Thus the three post offices of the valley have both an Austrian and a German postcode (they now have a 5-digit German code). See illustrations below. Austrian German New German Riezlern A-6991 D-8984 D-875"
+    }
+  ]
+}
