@@ -1,0 +1,80 @@
+{
+  "topic_slug": "china-unveils-pobi-hard-rock-tbm",
+  "strongest_angle": "The Pobi tunnel boring machine represents a critical milestone in Chinese engineering, featuring a 100% domestically produced 7.6-meter main bearing designed for high-performance hard rock excavation.",
+  "key_facts": [
+    {
+      "fact": "On December 18, 2026, the Pobi tunnel boring machine, measuring 13.23 meters in diameter, completed factory assembly in Changshu, Jiangsu Province.",
+      "source_url": "https://tunnellingjournal.com/china-tbm-pobi-fitted-with-domestic-main-bearing",
+      "source_name": "The Tunnelling Journal",
+      "confidence": "high"
+    },
+    {
+      "fact": "The Pobi machine features a domestically developed 7.6-meter main bearing, which is the first of its kind for hard rock excavation conditions.",
+      "source_url": "http://syb.cas.cn/xwzx/kyjz/202612/t20261222_8328209.html",
+      "source_name": "Chinese Academy of Sciences",
+      "confidence": "high"
+    },
+    {
+      "fact": "The Pobi machine is scheduled to be deployed for the construction of the Xinrui Emerging Expressway tunnel in Jiangxi Province.",
+      "source_url": "https://www.cas.cn/cm/202612/t20261218_5126758.shtml",
+      "source_name": "Chinese Academy of Sciences",
+      "confidence": "high"
+    },
+    {
+      "fact": "The Pobi project was initiated following a 2025 collaboration between the Chinese Academy of Sciences and the State-owned Assets Supervision and Administration Commission.",
+      "source_url": "https://m.chinanews.com/wap/detail/chs/zwsp/10751125.shtml",
+      "source_name": "China News Service",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "TBM diameter",
+      "value": 13.23,
+      "unit": "meters",
+      "source_url": "https://tunnellingjournal.com/china-tbm-pobi-fitted-with-domestic-main-bearing"
+    },
+    {
+      "label": "Main bearing diameter",
+      "value": 7.6,
+      "unit": "meters",
+      "source_url": "http://syb.cas.cn/xwzx/kyjz/202612/t20261222_8328209.html"
+    },
+    {
+      "label": "Assembly date day",
+      "value": 18,
+      "unit": "day of December",
+      "source_url": "https://tunnellingjournal.com/china-tbm-pobi-fitted-with-domestic-main-bearing"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "Pobi",
+      "kind": "object"
+    },
+    {
+      "name": "Changshu",
+      "kind": "place"
+    },
+    {
+      "name": "Jiangsu Province",
+      "kind": "place"
+    },
+    {
+      "name": "Chinese Academy of Sciences",
+      "kind": "organization"
+    },
+    {
+      "name": "CCCC Tianhe",
+      "kind": "organization"
+    },
+    {
+      "name": "Xinrui Emerging Expressway",
+      "kind": "object"
+    },
+    {
+      "name": "Jiangxi Province",
+      "kind": "place"
+    }
+  ]
+}

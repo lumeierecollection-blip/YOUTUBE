@@ -1,0 +1,93 @@
+{
+  "channel_id": "21",
+  "topic_slug": "china-unveils-pobi-hard-rock-tbm",
+  "format": "shorts",
+  "hook": "Engineers just built a 13.23-meter tunnel machine to conquer hard rock.",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "0:00-0:05",
+      "voiceover": "Engineers just built a 13.23-meter tunnel machine to conquer hard rock.",
+      "visual_cue": "Wide cinematic tracking shot of the giant 13.23-meter cutterhead inside an industrial assembly hall.",
+      "sfx_cue": "Deep mechanical hum escalating into a low metallic thud.",
+      "b_roll": [
+        "Massive industrial boring machine assembly",
+        "Close-up of heavy steel cutterhead teeth"
+      ],
+      "animation_cue": "Slow zoom toward center of cutterhead",
+      "transition_out": "Quick cut",
+      "text_overlay": {
+        "text": "13.23m Tunnel Boring Machine"
+      }
+    },
+    {
+      "id": "setup",
+      "timing": "0:05-0:18",
+      "voiceover": "On December 18, 2026, Pobi finished assembly in Changshu. It will excavate the Xinrui Emerging Expressway tunnel in Jiangxi Province. What vital part powers this 13.23-meter machine?",
+      "visual_cue": "Archival map graphic highlighting Changshu in Jiangsu Province and tracing down to Jiangxi Province.",
+      "sfx_cue": "Subtle pneumatic air release and mechanical whirring.",
+      "b_roll": [
+        "Changshu manufacturing plant interior",
+        "Map graphic showing Xinrui Emerging Expressway tunnel route"
+      ],
+      "animation_cue": "Pan down route line on map graphic",
+      "transition_out": "Wipe left",
+      "text_overlay": {
+        "text": "Assembly: Changshu, Jiangsu"
+      }
+    },
+    {
+      "id": "rehook",
+      "timing": "0:18-0:23",
+      "voiceover": "The Chinese Academy of Sciences and the State-owned Assets Supervision and Administration Commission developed this 7.6-meter bearing.",
+      "visual_cue": "Macro detail shot of the 7.6-meter steel bearing structure illuminated by industrial lighting.",
+      "sfx_cue": "Heavy metallic latch sound.",
+      "b_roll": [
+        "Precision machining of large industrial steel bearing",
+        "Engineers inspecting large bearing ring"
+      ],
+      "animation_cue": "Spin effect centered on bearing ring",
+      "transition_out": "Dissolve",
+      "text_overlay": {
+        "text": "7.6m Domestic Main Bearing"
+      }
+    },
+    {
+      "id": "payoff",
+      "timing": "0:23-0:38",
+      "voiceover": "Pobi will soon deploy this domestic 7.6-meter main bearing for the Xinrui Emerging Expressway tunnel.",
+      "visual_cue": "Dynamic camera movement showing the internal drive assembly and cutterhead mechanisms of the TBM.",
+      "sfx_cue": "Resonant bass boom followed by low hydraulic grinding.",
+      "b_roll": [
+        "Chinese Academy of Sciences laboratory exterior",
+        "TBM internal gear mechanism rotating"
+      ],
+      "animation_cue": "Slow push-in on drive assembly",
+      "transition_out": "Fade to black",
+      "text_overlay": {
+        "text": "First-of-its-Kind Hard Rock Bearing"
+      }
+    },
+    {
+      "id": "close",
+      "timing": "0:38-0:43",
+      "voiceover": "China now drives hard rock tunnels using its 7.6-meter bearing.",
+      "visual_cue": "High-angle heroic shot of the assembled Pobi TBM standing complete in the assembly plant.",
+      "sfx_cue": "Final heavy mechanical latch and silent room tone.",
+      "b_roll": [
+        "Completed Pobi TBM wide hero shot",
+        "Engineers standing near 13.23m cutterhead structure"
+      ],
+      "animation_cue": "Slow pull-back shot revealing full scale",
+      "transition_out": "Fade out",
+      "text_overlay": {
+        "text": "Pobi TBM Ready for Deployment"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://tunnellingjournal.com/china-tbm-pobi-fitted-with-domestic-main-bearing",
+    "http://syb.cas.cn/xwzx/kyjz/202612/t20261222_8328209.html",
+    "https://www.cas.cn/cm/202612/t20261218_5126758.shtml"
+  ]
+}
