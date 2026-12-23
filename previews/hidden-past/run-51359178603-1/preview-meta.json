@@ -2,11 +2,11 @@
   "channel": "hidden-past",
   "production_run": "run-51359178603-1",
   "agent": "agent-hidden-past",
-  "stage": "blocked",
+  "stage": "failed",
   "status": "failed",
-  "timestamp": "2026-12-23T14:50:59.862Z",
+  "timestamp": "2026-12-23T14:51:02.027Z",
   "branch": "preview/hidden-past-campione-us",
   "commit": "d305e7eea983e523813a51e602c066c296e4de37",
   "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51359178603#artifacts",
-  "issues": "narration runs 203.5 words a minute"
+  "error": "QA failed: narration runs 203.5 words a minute"
 }
