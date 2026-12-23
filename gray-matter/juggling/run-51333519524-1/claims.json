@@ -1,0 +1,62 @@
+[
+  {
+    "claim_id": "J1",
+    "claim": "Older adults learned three-ball cascade juggling, but less proficiently than 20-year-olds.",
+    "source_id": "boyke2008",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Training-induced%20brain%20structure%20changes%20in%20the%20elderly%22&format=json&resultType=core",
+    "published": "2008",
+    "excerpt": "We observed that elderly persons were able to learn three-ball cascade juggling, but with less proficiency compared with 20-year-old adolescents.",
+    "confidence": "high",
+    "context": "One study. The abstract gives no group sizes.",
+    "contradictory_evidence": [],
+    "editorial_status": "established_fact"
+  },
+  {
+    "claim_id": "J2",
+    "claim": "Grey matter changes linked to learning the skill appeared in area hMT/V5, the middle temporal area of the visual cortex.",
+    "source_id": "boyke2008",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Training-induced%20brain%20structure%20changes%20in%20the%20elderly%22&format=json&resultType=core",
+    "published": "2008",
+    "excerpt": "Similar to the young group, gray-matter changes in the older brain related to skill acquisition were observed in area hMT/V5 (middle temporal area of the visual cortex).",
+    "confidence": "medium",
+    "context": "Structural MRI, one study. The marker on screen is an approximate location.",
+    "contradictory_evidence": [],
+    "editorial_status": "correlation"
+  },
+  {
+    "claim_id": "J3",
+    "claim": "Older adults who learned to juggle showed temporary grey matter increases in the left hippocampus and in the nucleus accumbens on both sides.",
+    "source_id": "boyke2008",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Training-induced%20brain%20structure%20changes%20in%20the%20elderly%22&format=json&resultType=core",
+    "published": "2008",
+    "excerpt": "In addition, elderly volunteers who learned to juggle showed transient increases in gray matter in the hippocampus on the left side and in the nucleus accumbens bilaterally.",
+    "confidence": "medium",
+    "context": "Structural MRI, one study.",
+    "contradictory_evidence": [],
+    "editorial_status": "correlation"
+  },
+  {
+    "claim_id": "J4",
+    "claim": "Earlier work suggested learning brings a temporary, selective grey matter increase in young adults.",
+    "source_id": "boyke2008",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Training-induced%20brain%20structure%20changes%20in%20the%20elderly%22&format=json&resultType=core",
+    "published": "2008",
+    "excerpt": "It has been suggested that learning is associated with a transient and highly selective increase in brain gray matter in healthy young volunteers.",
+    "confidence": "medium",
+    "context": "Refers to the same group's earlier study of young adults, which was not read here.",
+    "contradictory_evidence": [],
+    "editorial_status": "correlation"
+  },
+  {
+    "claim_id": "J5",
+    "claim": "The hippocampus lies deep in the temporal lobe and has a major role in learning and memory.",
+    "source_id": "anand2012",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMCID:PMC3548359&format=json&resultType=core",
+    "published": "2012-10-01",
+    "excerpt": "Hippocampus is a complex brain structure embedded deep into temporal lobe. It has a major role in learning and memory.",
+    "confidence": "high",
+    "context": "Review article.",
+    "contradictory_evidence": [],
+    "editorial_status": "established_fact"
+  }
+]
