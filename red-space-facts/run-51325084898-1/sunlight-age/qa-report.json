@@ -1,0 +1,121 @@
+{
+  "passed": true,
+  "failures": [],
+  "notes": [
+    "hypothetical claims:  (shown only in s5/s6 under HYPOTHETICAL labels)",
+    "Narration is provisional (hand-planned, not from the script engine). Voice is generated speech, not a human recording.",
+    "Checks here are mechanical. A person must still look at the frames: label overlaps, orbit proportions and texture look are not machine-verified."
+  ],
+  "duration_s": 25.557,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "frames_expected": 765,
+  "has_audio": true,
+  "voice": {
+    "engine": "Gemini TTS, natural pace",
+    "playback_speed": 1,
+    "mean_volume_db": -17.4,
+    "provisional_narration": true
+  },
+  "sources_fetched": [
+    "https://science.nasa.gov/universe/cosmic-distances/",
+    "https://science.nasa.gov/learn/basics-of-space-flight/chapter6-1/",
+    "https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/time-travel-observing-cosmic-history/",
+    "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+  ],
+  "claims": [
+    {
+      "claim_id": "l01",
+      "editorial_status": "observation",
+      "source_url": "https://science.nasa.gov/universe/cosmic-distances/"
+    },
+    {
+      "claim_id": "l02",
+      "editorial_status": "observation",
+      "source_url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter6-1/"
+    },
+    {
+      "claim_id": "l03",
+      "editorial_status": "observation",
+      "source_url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+    },
+    {
+      "claim_id": "l04",
+      "editorial_status": "observation",
+      "source_url": "https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/time-travel-observing-cosmic-history/"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0,
+      "end_s": 4.12,
+      "voice_s": 3.48,
+      "frame_mean": 24.6,
+      "frame_std": 45.6,
+      "motion_diff_0p4s": 13.38,
+      "jpg": "scene-s1.jpg"
+    },
+    {
+      "id": "s2",
+      "start_s": 4.12,
+      "end_s": 9,
+      "voice_s": 4.3,
+      "frame_mean": 27.5,
+      "frame_std": 48.5,
+      "motion_diff_0p4s": 6.04,
+      "jpg": "scene-s2.jpg"
+    },
+    {
+      "id": "s3",
+      "start_s": 9,
+      "end_s": 12.7,
+      "voice_s": 3.16,
+      "frame_mean": 22.7,
+      "frame_std": 43.5,
+      "motion_diff_0p4s": 10.17,
+      "jpg": "scene-s3.jpg"
+    },
+    {
+      "id": "s4",
+      "start_s": 12.7,
+      "end_s": 14.82,
+      "voice_s": 1.74,
+      "frame_mean": 19,
+      "frame_std": 39.7,
+      "motion_diff_0p4s": 7.76,
+      "jpg": "scene-s4.jpg"
+    },
+    {
+      "id": "s5",
+      "start_s": 14.82,
+      "end_s": 17.28,
+      "voice_s": 1.96,
+      "frame_mean": 18.8,
+      "frame_std": 39.6,
+      "motion_diff_0p4s": 5.84,
+      "jpg": "scene-s5.jpg"
+    },
+    {
+      "id": "s6",
+      "start_s": 17.28,
+      "end_s": 21.16,
+      "voice_s": 3.24,
+      "frame_mean": 19.7,
+      "frame_std": 40.6,
+      "motion_diff_0p4s": 8.55,
+      "jpg": "scene-s6.jpg"
+    },
+    {
+      "id": "s7",
+      "start_s": 21.16,
+      "end_s": 25.5,
+      "voice_s": 3.36,
+      "frame_mean": 32.8,
+      "frame_std": 50.9,
+      "motion_diff_0p4s": 4.48,
+      "jpg": "scene-s7.jpg"
+    }
+  ]
+}

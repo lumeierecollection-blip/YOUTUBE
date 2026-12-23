@@ -1,0 +1,78 @@
+[
+  {
+    "claim_id": "j01",
+    "claim": "Jupiter has no true surface.",
+    "source_id": "nasa-jupiter-facts",
+    "source_url": "https://science.nasa.gov/jupiter/facts/",
+    "excerpt": "As a gas giant, Jupiter doesn't have a true surface.",
+    "confidence": "high",
+    "editorial_status": "observation"
+  },
+  {
+    "claim_id": "j02",
+    "claim": "NASA's Galileo probe entered Jupiter's atmosphere on 7 December 1995.",
+    "source_id": "nasa-galileo-faq",
+    "source_url": "https://science.nasa.gov/solar-system/resources/faq/what-was-the-galileo-probe-and-what-did-it-do-at-jupiter/",
+    "excerpt": "became the first atmospheric probe to examine a gas giant on Dec. 7, 1995.",
+    "confidence": "high",
+    "editorial_status": "observation"
+  },
+  {
+    "claim_id": "j03",
+    "claim": "It entered at 170,590 km/h.",
+    "source_id": "nasa-galileo-probe",
+    "source_url": "https://science.nasa.gov/mission/galileo-jupiter-atmospheric-probe",
+    "excerpt": "The probe slammed into Jupiter's atmosphere at 106,000 mph (170,590 kilometers per hour)",
+    "confidence": "high",
+    "editorial_status": "observation",
+    "context": "Narration rounds to 'about 170,000 kilometers an hour'."
+  },
+  {
+    "claim_id": "j04",
+    "claim": "It returned data for 58 minutes.",
+    "source_id": "nasa-galileo-probe",
+    "source_url": "https://science.nasa.gov/mission/galileo-jupiter-atmospheric-probe",
+    "excerpt": "returned valuable data for 58 minutes",
+    "confidence": "high",
+    "editorial_status": "observation",
+    "context": "The same page says the transmitter failed 61.4 minutes after entry; narration uses the 58 minutes of data."
+  },
+  {
+    "claim_id": "j05",
+    "claim": "When the signal was lost it was about 180 km below its entry ceiling, at 22.7 atmospheres.",
+    "source_id": "nasa-galileo-probe",
+    "source_url": "https://science.nasa.gov/mission/galileo-jupiter-atmospheric-probe",
+    "excerpt": "about 112 miles (180 kilometers) below its entry ceiling ... enormous pressure (22.7 atmospheres)",
+    "confidence": "high",
+    "editorial_status": "observation",
+    "context": "22.7 atmospheres is about 23 times Earth's sea-level pressure (1 atmosphere by definition)."
+  },
+  {
+    "claim_id": "j06",
+    "claim": "Deep inside Jupiter, pressure and temperature crush, melt and vaporize spacecraft.",
+    "source_id": "nasa-jupiter-facts",
+    "source_url": "https://science.nasa.gov/jupiter/facts/",
+    "excerpt": "The extreme pressures and temperatures deep inside the planet crush, melt, and vaporize spacecraft",
+    "confidence": "high",
+    "editorial_status": "scientific_model"
+  },
+  {
+    "claim_id": "j07",
+    "claim": "Deep in the atmosphere, pressure compresses hydrogen gas into a liquid.",
+    "source_id": "nasa-jupiter-facts",
+    "source_url": "https://science.nasa.gov/jupiter/facts/",
+    "excerpt": "Deep in the atmosphere, pressure and temperature increase, compressing the hydrogen gas into a liquid.",
+    "confidence": "high",
+    "editorial_status": "scientific_model",
+    "context": "The cutaway draws only these two layers; deeper structure is not shown."
+  },
+  {
+    "claim_id": "j08",
+    "claim": "Jupiter's diameter is 142,984 km.",
+    "source_id": "nssdc-planets",
+    "source_url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+    "excerpt": "Diameter (km): Jupiter 142,984",
+    "confidence": "high",
+    "editorial_status": "observation"
+  }
+]
