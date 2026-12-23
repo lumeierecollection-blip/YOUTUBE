@@ -227,6 +227,7 @@ function NeuronSpines({ data, dur, c, type, figures }) {
         <div style={{ fontFamily: type.display.family, fontWeight: 700, fontSize: 52, color: c.ink, lineHeight: 1.05 }}>{data.neuronTitle}</div>
         <div style={{ fontFamily: type.display.family, fontWeight: 700, fontSize: 40, color: c.regionText, marginTop: 8 }}>{data.neuronRegion}</div>
         <div style={{ fontFamily: type.display.family, fontWeight: 400, fontSize: 34, color: c.muted, marginTop: 8 }}>One dendrite, magnified below</div>
+        {gain ? <div style={{ fontFamily: type.display.family, fontWeight: 700, fontSize: 40, color: c.status.established_fact, marginTop: 16, opacity: ramp(t, 0.6, 0.72) }}>{data.result}</div> : null}
       </div>
       <svg width={1080} height={420} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", opacity: panel }}>
         <circle cx={30 + neuron.anchors.magnified[0]} cy={neuron.anchors.magnified[1]} r={20} fill="none" stroke={c.region} strokeWidth={5} />
@@ -248,7 +249,7 @@ function NeuronSpines({ data, dur, c, type, figures }) {
           {label(fig.anchors.spine[0] - 170, fig.anchors.spine[1] - 52, "Dendritic spine", "end", fig.anchors.spine[0], fig.anchors.spine[1], 0.44)}
           {label(fig.anchors.dendrite[0] - 60, fig.anchors.dendrite[1] + 78, "Dendrite", "middle", fig.anchors.dendrite[0], fig.anchors.dendrite[1], 0.5)}
         </Svg>
-        <div style={{ position: "absolute", left: 18, right: 18, bottom: 54, textAlign: "center", fontFamily: type.display.family, fontWeight: 700, fontSize: 42, color: gain ? c.status.established_fact : c.loss, opacity: ramp(t, 0.6, 0.72) }}>{data.result}</div>
+        <div style={{ position: "absolute", left: 18, right: 18, bottom: 54, textAlign: "center", fontFamily: type.display.family, fontWeight: 700, fontSize: 42, color: c.loss, opacity: ramp(t, 0.6, 0.72) }}>{gain ? null : data.result}</div>
         <div style={{ position: "absolute", left: 18, right: 18, bottom: 14, textAlign: "center", fontFamily: type.display.family, fontWeight: 400, fontSize: 26, color: c.muted }}>{data.scaleNote}</div>
       </div>
     </div>
@@ -265,18 +266,17 @@ function Signal({ t, f, c, type, blocked, width = 1000, height = 200, label, rec
       {rx.map((x) => <g key={x}><rect x={x - 14} y={height - 84} width={28} height={40} rx={6} fill={c.region} stroke={c.ink} strokeWidth={2} /><rect x={x - 22} y={height - 92} width={44} height={12} rx={6} fill={c.region} stroke={c.ink} strokeWidth={2} /></g>)}
       {rx.map((x, i) => {
         const p = drop(i);
-        const stop = blocked ? 0.5 : 1;
+        const stop = blocked ? 54 / (height - 112) : 1;
         const y = 10 + Math.min(p, stop) * (height - 112);
         return (
           <g key={`m${x}`}>
-            {blocked ? <path d={`M ${x - 26} ${height / 2 - 4} L ${x} ${height / 2 + 18} L ${x + 26} ${height / 2 - 4}`} fill="none" stroke={c.loss} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" /> : null}
+            {blocked ? <path d={`M ${x - 26} 56 L ${x} 80 L ${x + 26} 56`} fill="none" stroke={c.loss} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" /> : null}
             <circle cx={x} cy={y} r={13} fill={c.transmitter} stroke={c.ink} strokeWidth={2} />
           </g>
         );
       })}
       {moleculeLabel ? <Tag x={rx[3] + 40} y={44} text={moleculeLabel} c={c} type={type} size={30} color={c.transmitter} /> : null}
-      {receptorLabel ? <Tag x={rx[0] - 170} y={height - 56} text={receptorLabel} c={c} type={type} size={26} color={c.regionText} /> : null}
-      {blocked && label ? <Tag x={width - 30} y={36} text={label} c={c} type={type} size={28} color={c.loss} anchor="end" /> : null}
+      {receptorLabel ? <Tag x={rx[0] - 40} y={height + 8} text={receptorLabel} c={c} type={type} size={28} color={c.regionText} /> : null}
     </Svg>
   );
 }
@@ -292,6 +292,7 @@ function RescueSignal({ data, dur, c, type }) {
       {data.panels.map((p, i) => (
         <div key={p.label} style={{ position: "absolute", left: 20, top: 168 + i * (panelH + 22), width: 1040, height: panelH, borderRadius: 18, border: `3px solid ${c.rule}`, background: "#fff", opacity: ramp(f, 2 + i * 8, 12 + i * 8), overflow: "hidden" }}>
           <div style={{ position: "absolute", left: 22, top: 12, fontFamily: type.display.family, fontWeight: 700, fontSize: 42, color: c.ink }}>{p.label}</div>
+          {p.blocked && data.blockerLabel ? <div style={{ position: "absolute", left: 22, bottom: 18, fontFamily: type.label.family, fontWeight: 700, fontSize: 28, color: c.loss }}>{data.blockerLabel}</div> : null}
           <div style={{ position: "absolute", left: 20, top: 70 }}>
             <Signal t={t} f={f} c={c} type={type} blocked={p.blocked} label={data.blockerLabel} receptorLabel={i === 0 ? data.receptorLabel : null} moleculeLabel={i === 0 ? data.moleculeLabel : null} />
           </div>
