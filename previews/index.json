@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-23T13:33:08.862Z",
+  "rebuilt_at": "2026-12-23T13:33:10.730Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -118,9 +118,9 @@
     {
       "key": "hidden-past",
       "agent": "agent-hidden-past",
-      "stage": "voice_complete",
+      "stage": "visual_complete",
       "status": "ok",
-      "at": "2026-12-23T13:33:08.438Z",
+      "at": "2026-12-23T13:33:10.472Z",
       "branch": "preview/hidden-past-baarle-us",
       "commit": "56ace876",
       "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51344083185#artifacts)",
@@ -128,10 +128,10 @@
       "scenes": "",
       "voice": "",
       "script": "",
-      "plan": "",
+      "plan": "[scene-plan.json](hidden-past/run-51344083185-1/scene-plan.json)",
       "qa": "",
       "blocker": "",
-      "lastOk": "2026-12-23T13:33:08.438Z",
+      "lastOk": "2026-12-23T13:33:10.472Z",
       "run": "run-51344083185-1"
     },
     {
