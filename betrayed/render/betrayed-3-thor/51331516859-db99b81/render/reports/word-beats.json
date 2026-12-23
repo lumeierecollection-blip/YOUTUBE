@@ -1,0 +1,50 @@
+{
+  "missing": [],
+  "beats": [
+    {
+      "scene": "hook",
+      "start": 0,
+      "be": 1.36
+    },
+    {
+      "scene": "power",
+      "start": 2.5,
+      "od": 0.04,
+      "ki": 2.9
+    },
+    {
+      "scene": "mask",
+      "start": 6.380000000000001,
+      "ma": 0.76,
+      "to": 1.58,
+      "fa": 2.18
+    },
+    {
+      "scene": "blast",
+      "start": 9.74,
+      "he": 0.08,
+      "bl": 1.1,
+      "ch": 2.26
+    },
+    {
+      "scene": "blood",
+      "start": 12.96,
+      "de": 1.38,
+      "bl": 1.16
+    },
+    {
+      "scene": "love",
+      "start": 15.42,
+      "pr": 0.22,
+      "lo": 1.14,
+      "ho": 2.14
+    },
+    {
+      "scene": "end",
+      "start": 18.2,
+      "lo": 0.08,
+      "fa": 0.66,
+      "kn": 1.12
+    }
+  ]
+}

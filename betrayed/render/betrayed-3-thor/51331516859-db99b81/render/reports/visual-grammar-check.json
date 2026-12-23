@@ -1,0 +1,35 @@
+{
+  "engine": "SousekiL/vox-style-video (Remotion 4.0.537), paper/grain/mark primitives from its src/collage modules",
+  "look": "hard hits: full-frame footage, short phrase captions on their own strip, flash on the mask, red flash and shake on the blast",
+  "scene_pictures": [
+    [
+      "fightW"
+    ],
+    [
+      "thorEyes"
+    ],
+    [
+      "doomMaskS",
+      "tonyC"
+    ],
+    [
+      "blastS"
+    ],
+    [
+      "thorTank"
+    ],
+    [
+      "loveS",
+      "thorTank"
+    ],
+    [
+      "wideS",
+      "doomMaskS",
+      "tonyC"
+    ]
+  ],
+  "one_file_in_two_slots": true,
+  "remotion_command": "remotion render src/nrp/index.ts NrpShort /home/runner/work/_temp/out/render/reports/remotion-raw.mp4 --concurrency=2 --timeout=180000 --pixel-format=yuv420p --log=info",
+  "frames": 633,
+  "fps": 30
+}
