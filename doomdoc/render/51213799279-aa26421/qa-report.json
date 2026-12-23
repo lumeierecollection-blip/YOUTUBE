@@ -1,0 +1,986 @@
+{
+ "checks": {
+  "shards": 16,
+  "picture_s": 684.1,
+  "music_trim_db": 16.0,
+  "music_below_voice_db_min": 21.0,
+  "music_below_voice_db_median": 42.150000000000006,
+  "resolution": "1920x1080",
+  "fps": "30/1",
+  "duration_s": 684.08,
+  "size_mb": 472.3,
+  "loudness_lufs": -16.07,
+  "true_peak_dbtp": -1.93,
+  "black_stretches": [],
+  "frozen_stretches": [
+   "282.5",
+   "288.4",
+   "308.9",
+   "314.633333",
+   "575.9"
+  ],
+  "words_not_in_script": [
+   "jr",
+   "dr",
+   "kreten",
+   "shankai",
+   "cinema",
+   "score",
+   "jr",
+   "jabari",
+   "dr",
+   "kreten",
+   "setup",
+   "dr",
+   "writes",
+   "20th",
+   "cinema",
+   "score",
+   "arrange",
+   "shows"
+  ],
+  "extra_word_count": 18,
+  "asr_issues": [],
+  "asr_spelling_variants": [
+   [
+    "cretton",
+    "kreten"
+   ],
+   [
+    "shangchi",
+    "shankai"
+   ],
+   [
+    "film",
+    "films"
+   ],
+   [
+    "jabbari",
+    "jabari"
+   ],
+   [
+    "cretton",
+    "kreten"
+   ],
+   [
+    "assume",
+    "assumed"
+   ],
+   [
+    "latveria",
+    "latvia"
+   ],
+   [
+    "rights",
+    "writes"
+   ],
+   [
+    "know",
+    "no"
+   ],
+   [
+    "arange",
+    "arrange"
+   ]
+  ],
+  "thumbnail_kb": 176,
+  "failed_checks": [
+   "frozen"
+  ],
+  "passed": false,
+  "earshot_timeline": "ok",
+  "earshot_measure": "ok",
+  "earshot_sheet": "ok"
+ },
+ "transcript": [
+  {
+   "start": 0.24,
+   "end": 8.48,
+   "text": "July 27, 2024, Hall H San Diego, a packed hall is waiting for the last reveal of Marvel"
+  },
+  {
+   "start": 8.48,
+   "end": 9.88,
+   "text": "Studios panel."
+  },
+  {
+   "start": 9.88,
+   "end": 15.76,
+   "text": "We give you the one person who could play Victor."
+  },
+  {
+   "start": 15.76,
+   "end": 28.74,
+   "text": "A figure in a green cloak and an iron mask walks onto the stage, then the mask comes off."
+  },
+  {
+   "start": 28.74,
+   "end": 34.46,
+   "text": "Robert Downey Jr., the actor who launched the Marvel Cinematic Universe as Iron Man,"
+  },
+  {
+   "start": 34.46,
+   "end": 35.92,
+   "text": "was coming back."
+  },
+  {
+   "start": 35.92,
+   "end": 41.32,
+   "text": "As Dr. Doom, it was the biggest surprise Marvel had pulled off in years."
+  },
+  {
+   "start": 41.32,
+   "end": 45.04,
+   "text": "But it left a question that has followed the studio ever since."
+  },
+  {
+   "start": 45.04,
+   "end": 49.76,
+   "text": "Two summers earlier, on that same stage, Marvel had promised a different villain."
+  },
+  {
+   "start": 49.76,
+   "end": 56.24,
+   "text": "His name was Kang, and by the time Downey took off that mask, Kang's story was over."
+  },
+  {
+   "start": 56.24,
+   "end": 61.44,
+   "text": "This is how Marvel's plan for its biggest saga came apart, what replaced it, and what"
+  },
+  {
+   "start": 61.44,
+   "end": 71.56,
+   "text": "we actually know about why."
+  },
+  {
+   "start": 71.56,
+   "end": 77.48,
+   "text": "To understand the switch, you have to go back to July 2021 and the finale of the first season"
+  },
+  {
+   "start": 77.48,
+   "end": 78.68,
+   "text": "of Loki."
+  },
+  {
+   "start": 78.68,
+   "end": 84.64,
+   "text": "At the end of time, Loki and Sylvie meet the man who built the Time Variance Authority."
+  },
+  {
+   "start": 84.64,
+   "end": 87.0,
+   "text": "He calls himself He Who Remains."
+  },
+  {
+   "start": 87.0,
+   "end": 89.36,
+   "text": "He is played by Jonathan Majors."
+  },
+  {
+   "start": 89.36,
+   "end": 93.28,
+   "text": "He warns them that if he dies, his variants will return."
+  },
+  {
+   "start": 93.28,
+   "end": 96.84,
+   "text": "Sylvie kills him anyway and the multiverse breaks open."
+  },
+  {
+   "start": 97.08,
+   "end": 102.64,
+   "text": "Loki's head writer, Michael Waldron, called Kang the next big cross-movie villain."
+  },
+  {
+   "start": 102.64,
+   "end": 108.74,
+   "text": "A year later, in July 2022, Kevin Feige walked onto the Hall H stage and laid out the rest"
+  },
+  {
+   "start": 108.74,
+   "end": 110.64,
+   "text": "of the multiverse saga."
+  },
+  {
+   "start": 110.64,
+   "end": 113.04,
+   "text": "Two Avengers films would close it."
+  },
+  {
+   "start": 113.04,
+   "end": 120.4,
+   "text": "Avengers, The Kang Dynasty dated for May 2025, and Avengers, Secret Wars, six months later."
+  },
+  {
+   "start": 120.4,
+   "end": 124.76,
+   "text": "Kang's name was now on the title of an Avengers film."
+  },
+  {
+   "start": 124.76,
+   "end": 130.24,
+   "text": "That weekend, Feige told ComicBook.com there was nobody's shoulders he would rather put"
+  },
+  {
+   "start": 130.24,
+   "end": 132.36,
+   "text": "the multiverse saga on."
+  },
+  {
+   "start": 132.36,
+   "end": 137.48,
+   "text": "Destin Daniel Kreten, the director of Shankai, was attached to direct."
+  },
+  {
+   "start": 137.48,
+   "end": 140.76,
+   "text": "In September, Jeff Loveness was hired to write it."
+  },
+  {
+   "start": 140.76,
+   "end": 145.48,
+   "text": "Loveness had also written the film that would introduce Kang properly, Ant-Man and the"
+  },
+  {
+   "start": 145.48,
+   "end": 147.72,
+   "text": "Wasp, Quantumania."
+  },
+  {
+   "start": 147.72,
+   "end": 152.08,
+   "text": "He called Kang a top-tier A-list Avengers villain."
+  },
+  {
+   "start": 152.08,
+   "end": 163.36,
+   "text": "Kang is the guy you don't want to run into in a dark alley or a light alley."
+  },
+  {
+   "start": 163.36,
+   "end": 176.13,
+   "text": "Quantumania opened on February 17, 2023."
+  },
+  {
+   "start": 176.13,
+   "end": 182.77,
+   "text": "Its first weekend looked like a win, $106 million in North America, the best start of any"
+  },
+  {
+   "start": 182.77,
+   "end": 184.29,
+   "text": "Ant-Man film."
+  },
+  {
+   "start": 184.29,
+   "end": 187.97,
+   "text": "Then it fell nearly 70% in its second weekend."
+  },
+  {
+   "start": 187.97,
+   "end": 191.81,
+   "text": "At the time, no Marvel Studios film had dropped further."
+  },
+  {
+   "start": 191.81,
+   "end": 199.41,
+   "text": "It finished with about $476 million worldwide less than either of the earlier Ant-Man films."
+  },
+  {
+   "start": 199.41,
+   "end": 201.49,
+   "text": "Critics were not kind."
+  },
+  {
+   "start": 201.49,
+   "end": 208.77,
+   "text": "It settled at 46% on Rotten Tomatoes and opening night audiences gave it a B cinema score,"
+  },
+  {
+   "start": 208.77,
+   "end": 212.97,
+   "text": "but even reviews that disliked the film singled out majors."
+  },
+  {
+   "start": 212.97,
+   "end": 217.81,
+   "text": "The Rotten Tomatoes consensus called his Kang a thrilling villain."
+  },
+  {
+   "start": 217.81,
+   "end": 223.29,
+   "text": "Years later, Feige would say Quantumania was not received the way Marvel would have liked,"
+  },
+  {
+   "start": 223.29,
+   "end": 226.09,
+   "text": "and in 2025 he went further."
+  },
+  {
+   "start": 226.09,
+   "end": 230.39,
+   "text": "He said Marvel had started to realize that Kang wasn't big enough."
+  },
+  {
+   "start": 230.39,
+   "end": 235.41,
+   "text": "He also said he had started talking with Robert Downey Jr. about an audacious idea"
+  },
+  {
+   "start": 235.41,
+   "end": 238.81,
+   "text": "before Ant-Man 3 even came out."
+  },
+  {
+   "start": 238.81,
+   "end": 245.92,
+   "text": "Before February 2023, keep that date in mind."
+  },
+  {
+   "start": 245.92,
+   "end": 253.36,
+   "text": "On March 25, 2023, five weeks after Quantumania opened, Jonathan Majors was arrested in New"
+  },
+  {
+   "start": 253.36,
+   "end": 254.36,
+   "text": "York."
+  },
+  {
+   "start": 254.36,
+   "end": 259.04,
+   "text": "He was charged with assault and harassment after a dispute with his then-girlfriend,"
+  },
+  {
+   "start": 259.04,
+   "end": 260.56,
+   "text": "Grace Jabari."
+  },
+  {
+   "start": 260.56,
+   "end": 262.56,
+   "text": "He pleaded not guilty."
+  },
+  {
+   "start": 262.56,
+   "end": 266.92,
+   "text": "According to reports at the time, he stayed attached to both Avengers films while the"
+  },
+  {
+   "start": 266.92,
+   "end": 271.28,
+   "text": "case went on, but the films themselves were already moving."
+  },
+  {
+   "start": 271.28,
+   "end": 275.64,
+   "text": "In May, Jeff Loveness was reported to have left the Kang dynasty."
+  },
+  {
+   "start": 275.64,
+   "end": 280.56,
+   "text": "In June, Marvel pushed it back a full year to May 2026."
+  },
+  {
+   "start": 280.56,
+   "end": 286.72,
+   "text": "In November 2023, Variety reported that Marvel had discussed moving away from Kang toward"
+  },
+  {
+   "start": 286.72,
+   "end": 288.44,
+   "text": "Dr. Doom."
+  },
+  {
+   "start": 288.44,
+   "end": 292.46,
+   "text": "That same month, Destin Daniel Kreten stepped away from the film."
+  },
+  {
+   "start": 292.46,
+   "end": 295.64,
+   "text": "The trial began on November 29."
+  },
+  {
+   "start": 295.64,
+   "end": 302.12,
+   "text": "On December 18, 2023, a jury found Majors guilty of one count of reckless assault in"
+  },
+  {
+   "start": 302.12,
+   "end": 306.16,
+   "text": "the third degree and of harassment, a violation."
+  },
+  {
+   "start": 306.16,
+   "end": 308.84,
+   "text": "He was acquitted of two other charges."
+  },
+  {
+   "start": 308.84,
+   "end": 313.2,
+   "text": "The same day, Marvel Studios announced it was parting ways with him."
+  },
+  {
+   "start": 313.2,
+   "end": 319.6,
+   "text": "In April 2024, he was sentenced to a 52-week domestic violence intervention program."
+  },
+  {
+   "start": 319.6,
+   "end": 323.28,
+   "text": "The actor Marvel had built its saga around was gone."
+  },
+  {
+   "start": 323.28,
+   "end": 330.17,
+   "text": "And the next Avengers film still carried his character's name."
+  },
+  {
+   "start": 330.17,
+   "end": 331.49,
+   "text": "So what happened next?"
+  },
+  {
+   "start": 331.49,
+   "end": 334.81,
+   "text": "This is where it matters what is known and what is claimed."
+  },
+  {
+   "start": 334.81,
+   "end": 337.13,
+   "text": "Here is what was reported at the time."
+  },
+  {
+   "start": 337.13,
+   "end": 342.87,
+   "text": "In February 2024, the Hollywood Reporter said Marvel was reworking the next two Avengers"
+  },
+  {
+   "start": 342.87,
+   "end": 347.37,
+   "text": "films to shrink Kang's role or remove him entirely."
+  },
+  {
+   "start": 347.37,
+   "end": 349.79,
+   "text": "And here is what Marvel says now."
+  },
+  {
+   "start": 349.79,
+   "end": 355.75,
+   "text": "In November 2026, Feige told Empire that people assume there was a cause and effect"
+  },
+  {
+   "start": 355.75,
+   "end": 360.83,
+   "text": "with Majors' legal problems and that it certainly accelerated some things."
+  },
+  {
+   "start": 360.83,
+   "end": 364.91,
+   "text": "But he said, the Doom of it all was well underway before that."
+  },
+  {
+   "start": 364.91,
+   "end": 369.79,
+   "text": "He told Entertainment Weekly that Doom had been part of the talks from even the earliest"
+  },
+  {
+   "start": 369.79,
+   "end": 371.95,
+   "text": "Kang dynasty stories."
+  },
+  {
+   "start": 371.95,
+   "end": 375.19,
+   "text": "In his words, that movie led to Doom."
+  },
+  {
+   "start": 375.19,
+   "end": 378.25,
+   "text": "He even described a twist that was never made."
+  },
+  {
+   "start": 378.25,
+   "end": 382.31,
+   "text": "The film would probably still have been called the Kang dynasty, but it would have been"
+  },
+  {
+   "start": 382.31,
+   "end": 383.91,
+   "text": "a setup for Doom."
+  },
+  {
+   "start": 383.91,
+   "end": 387.07,
+   "text": "We can't see inside Marvel's meetings."
+  },
+  {
+   "start": 387.07,
+   "end": 389.83,
+   "text": "What the public record does show is this."
+  },
+  {
+   "start": 389.83,
+   "end": 395.91,
+   "text": "Doom was being reported as an option by November 2023, a month before the verdict, and Feige"
+  },
+  {
+   "start": 395.91,
+   "end": 400.27,
+   "text": "says his conversations with Downey began even earlier."
+  },
+  {
+   "start": 400.27,
+   "end": 402.51,
+   "text": "Either way, the result was the same."
+  },
+  {
+   "start": 402.51,
+   "end": 405.27,
+   "text": "Kang was out and the saga needed a new center."
+  },
+  {
+   "start": 405.27,
+   "end": 411.34,
+   "text": "Dr. Doom is not a new idea."
+  },
+  {
+   "start": 411.34,
+   "end": 417.66,
+   "text": "Stan Lee and Jack Kirby introduced him in Fantastic Four Number Five in 1962."
+  },
+  {
+   "start": 417.66,
+   "end": 423.68,
+   "text": "Victor Von Doom is a scientist, a sorcerer, and the ruler of his own country, Latveria."
+  },
+  {
+   "start": 423.68,
+   "end": 429.54,
+   "text": "He is the Fantastic Four's greatest enemy and he is at the heart of secret wars."
+  },
+  {
+   "start": 429.54,
+   "end": 435.58,
+   "text": "In the 2015 comic, Doom gathers what survives of a dying multiverse and rules it as a"
+  },
+  {
+   "start": 435.58,
+   "end": 436.58,
+   "text": "god."
+  },
+  {
+   "start": 436.58,
+   "end": 439.46,
+   "text": "For years, Marvel Studios couldn't use him."
+  },
+  {
+   "start": 439.46,
+   "end": 445.5,
+   "text": "The film writes to the Fantastic Four and to Doom belonged to 20th Century Fox."
+  },
+  {
+   "start": 445.5,
+   "end": 450.7,
+   "text": "That changed in March 2019 when Disney completed its purchase of Fox."
+  },
+  {
+   "start": 450.7,
+   "end": 452.54,
+   "text": "Doom came home."
+  },
+  {
+   "start": 452.54,
+   "end": 456.1,
+   "text": "Feige has been direct about why it had to be him."
+  },
+  {
+   "start": 456.1,
+   "end": 461.66,
+   "text": "People who know the secret wars comics, he said, no Doom is a huge part of that."
+  },
+  {
+   "start": 461.66,
+   "end": 464.62,
+   "text": "And in 2025, he put it more simply."
+  },
+  {
+   "start": 464.62,
+   "end": 467.9,
+   "text": "There was only one character that could be like Thanos."
+  },
+  {
+   "start": 467.9,
+   "end": 473.18,
+   "text": "Put the two side by side and you can see the problem Marvel was trying to solve."
+  },
+  {
+   "start": 473.18,
+   "end": 478.78,
+   "text": "Kang had two seasons of a streaming series and one divisive film behind him."
+  },
+  {
+   "start": 478.78,
+   "end": 488.16,
+   "text": "Doom had 60 years of comics and the lead role in the story Marvel was already heading toward."
+  },
+  {
+   "start": 488.16,
+   "end": 494.84,
+   "text": "In July 2024, Anthony and Joe Russo, the directors of Infinity War and Endgame, entered"
+  },
+  {
+   "start": 494.84,
+   "end": 496.92,
+   "text": "talks to come back."
+  },
+  {
+   "start": 496.92,
+   "end": 502.44,
+   "text": "According to the reporting, Feige and Downey had pitched them the Doom idea more than once."
+  },
+  {
+   "start": 502.44,
+   "end": 504.16,
+   "text": "Days later, it was official."
+  },
+  {
+   "start": 504.16,
+   "end": 509.76,
+   "text": "On the Hall H stage, the Russos announced they would direct the next two Avengers films."
+  },
+  {
+   "start": 509.76,
+   "end": 511.86,
+   "text": "The Kang Dynasty was gone."
+  },
+  {
+   "start": 511.86,
+   "end": 515.32,
+   "text": "In its place, Avengers doomsday."
+  },
+  {
+   "start": 515.32,
+   "end": 519.96,
+   "text": "Joe Russo said the story needed the greatest actor in the world and called Downey the"
+  },
+  {
+   "start": 519.96,
+   "end": 523.32,
+   "text": "one person who could play Victor Von Doom."
+  },
+  {
+   "start": 523.32,
+   "end": 533.29,
+   "text": "Downey's own summary was four words long."
+  },
+  {
+   "start": 533.29,
+   "end": 538.97,
+   "text": "Casting Marvel's most famous hero as its next great villain came with an obvious question."
+  },
+  {
+   "start": 538.97,
+   "end": 540.89,
+   "text": "Is this Tony Stark?"
+  },
+  {
+   "start": 540.89,
+   "end": 542.69,
+   "text": "Feige's answer has been no."
+  },
+  {
+   "start": 542.69,
+   "end": 551.73,
+   "text": "Doom, he has said, is not a variant of Tony Stark."
+  },
+  {
+   "start": 551.73,
+   "end": 560.65,
+   "text": "Two years later, sitting beside Downey, Feige remembered what came after the applause."
+  },
+  {
+   "start": 560.65,
+   "end": 563.53,
+   "text": "Filming began in April 2025."
+  },
+  {
+   "start": 563.53,
+   "end": 570.57,
+   "text": "A month later, Disney moved doomsday from May 2026 to December 18, 2026, and Secret"
+  },
+  {
+   "start": 570.57,
+   "end": 573.25,
+   "text": "Wars to December 2027."
+  },
+  {
+   "start": 573.25,
+   "end": 579.17,
+   "text": "In July 2025, Doom made his first appearance in a scene after the credits of the Fantastic"
+  },
+  {
+   "start": 579.17,
+   "end": 584.44,
+   "text": "Four First Steps."
+  },
+  {
+   "start": 584.44,
+   "end": 589.34,
+   "text": "Avengers doomsday opened on December 18, 2026."
+  },
+  {
+   "start": 589.34,
+   "end": 595.04,
+   "text": "In its first weekend, it earned $977 million worldwide."
+  },
+  {
+   "start": 595.04,
+   "end": 598.6,
+   "text": "Only Avengers, Endgame, has ever opened bigger."
+  },
+  {
+   "start": 598.6,
+   "end": 601.04,
+   "text": "The reception was another story."
+  },
+  {
+   "start": 601.04,
+   "end": 607.7,
+   "text": "Critics were harsh, about 40% on Rotten Tomatoes in its first days, and opening night audiences"
+  },
+  {
+   "start": 607.7,
+   "end": 613.26,
+   "text": "gave it a B-cinema score, the first Avengers film without a grade in the arrange."
+  },
+  {
+   "start": 613.26,
+   "end": 616.14,
+   "text": "Doom brought audiences back to the theater."
+  },
+  {
+   "start": 616.14,
+   "end": 623.04,
+   "text": "Whether he keeps them is the question of the next 12 months."
+  },
+  {
+   "start": 623.04,
+   "end": 625.16,
+   "text": "So where does this leave the Avengers?"
+  },
+  {
+   "start": 625.16,
+   "end": 632.5,
+   "text": "Avengers, Secret Wars, is set for December 17, 2027, again directed by the Russos."
+  },
+  {
+   "start": 632.5,
+   "end": 635.2,
+   "text": "It closes the multiverse saga."
+  },
+  {
+   "start": 635.2,
+   "end": 639.92,
+   "text": "Feige has said it will reset the Marvel Universe into a single timeline."
+  },
+  {
+   "start": 639.92,
+   "end": 646.72,
+   "text": "In his words, Endgame was about endings, Secret Wars is about beginnings, Marvel has not announced"
+  },
+  {
+   "start": 646.72,
+   "end": 648.18,
+   "text": "a new Kang."
+  },
+  {
+   "start": 648.18,
+   "end": 653.04,
+   "text": "The saga that was built around him will end with someone else at its center."
+  },
+  {
+   "start": 653.04,
+   "end": 658.5,
+   "text": "Maybe that was always the plan, as Marvel now says, maybe the plan was rewritten fast"
+  },
+  {
+   "start": 658.5,
+   "end": 660.32,
+   "text": "enough to look that way."
+  },
+  {
+   "start": 660.32,
+   "end": 665.08,
+   "text": "The public record can't settle it and anyone who claims certainty is guessing."
+  },
+  {
+   "start": 665.08,
+   "end": 670.6,
+   "text": "What the record does show is how quickly the biggest franchise in film can change course."
+  },
+  {
+   "start": 670.6,
+   "end": 675.64,
+   "text": "A finale, a disappointing sequel, a courtroom, and a mask."
+  },
+  {
+   "start": 675.64,
+   "end": 680.0,
+   "text": "Marvel spent three years building toward a conqueror, in the end it shows a king."
+  }
+ ],
+ "placed_effects": [
+  {
+   "sfx": "swell",
+   "at_s": 62.089
+  },
+  {
+   "sfx": "sub",
+   "at_s": 64.639
+  },
+  {
+   "sfx": "rumble",
+   "at_s": 68.039
+  },
+  {
+   "sfx": "rumble",
+   "at_s": 159.831
+  },
+  {
+   "sfx": "rumble",
+   "at_s": 242.337
+  },
+  {
+   "sfx": "rumble",
+   "at_s": 326.534
+  },
+  {
+   "sfx": "rumble",
+   "at_s": 405.185
+  },
+  {
+   "sfx": "rumble",
+   "at_s": 484.497
+  },
+  {
+   "sfx": "rumble",
+   "at_s": 580.993
+  },
+  {
+   "sfx": "rumble",
+   "at_s": 619.388
+  },
+  {
+   "sfx": "drop",
+   "at_s": 185.109
+  },
+  {
+   "sfx": "punch",
+   "at_s": 509.768
+  },
+  {
+   "sfx": "impact",
+   "at_s": 678.853
+  }
+ ],
+ "bites": [
+  {
+   "id": "russo",
+   "after": "o2",
+   "start": 9.831333333333333,
+   "end": 15.431333333333333
+  },
+  {
+   "id": "unmask",
+   "after": "o4",
+   "start": 21.974666666666668,
+   "end": 28.174666666666667
+  },
+  {
+   "id": "majors",
+   "after": "c1i",
+   "start": 151.760625,
+   "end": 159.360625
+  },
+  {
+   "id": "kangfilm",
+   "after": "c2a",
+   "start": 167.66929166666668,
+   "end": 175.66929166666668
+  },
+  {
+   "id": "newmask",
+   "after": "c6e",
+   "start": 526.0419583333334,
+   "end": 532.6419583333334
+  },
+  {
+   "id": "hugerisk",
+   "after": "c6f",
+   "start": 546.2679583333334,
+   "end": 551.2679583333334
+  },
+  {
+   "id": "notblowit",
+   "after": "c6h",
+   "start": 556.872625,
+   "end": 559.872625
+  }
+ ],
+ "gaps": [
+  {
+   "before": "c1a",
+   "chapter": "ch1",
+   "start": 63.28933333333333,
+   "end": 71.48929166666667
+  },
+  {
+   "before": "c2a",
+   "chapter": "ch2",
+   "start": 159.680625,
+   "end": 163.280625
+  },
+  {
+   "before": "c3a",
+   "chapter": "ch3",
+   "start": 242.186625,
+   "end": 245.786625
+  },
+  {
+   "before": "c4a",
+   "chapter": "ch4",
+   "start": 326.38395833333334,
+   "end": 329.9839583333333
+  },
+  {
+   "before": "c5a",
+   "chapter": "ch5",
+   "start": 405.034625,
+   "end": 408.634625
+  },
+  {
+   "before": "c6a",
+   "chapter": "ch6",
+   "start": 484.346625,
+   "end": 487.946625
+  },
+  {
+   "before": "c7a",
+   "chapter": "ch7",
+   "start": 580.8432916666667,
+   "end": 584.4432916666667
+  },
+  {
+   "before": "c8a",
+   "chapter": "ch8",
+   "start": 619.2379583333334,
+   "end": 622.8379583333333
+  }
+ ],
+ "episode_sha256": "e34a79dc3f4fc8239d2681d748d5f7574848822e9c0253f37116709e96ea3290"
+}
