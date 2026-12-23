@@ -71,9 +71,9 @@ const draw = (IM: Record<string, HTMLImageElement | undefined>) => (c: Ctx, t: n
       // the break: the panel itself is hit on its edge and cracks across
       const b = at(t, T(6, 'br') - 0.05, 0.6);
       if (b > 0) {
-        const hx = KA.x + KA.w - 10, hy = 760;
+        const hx = KA.x + KA.w - 150, hy = 700;
         c.save(); c.strokeStyle = INK; c.lineWidth = 8; c.lineJoin = 'miter'; const r = U.rng(77);
-        for (let k = 0; k < 6; k++) { let x = hx, y = hy; c.beginPath(); c.moveTo(x, y); const a = Math.PI * (0.72 + (k - 2.5) * 0.16); for (let s2 = 0; s2 < 9 * b; s2++) { x += Math.cos(a + (r() - 0.5) * 0.8) * 62; y += Math.sin(a + (r() - 0.5) * 0.8) * 62; c.lineTo(x, y); } c.stroke(); }
+        for (let k = 0; k < 6; k++) { let x = hx, y = hy; c.beginPath(); c.moveTo(x, y); const a = -Math.PI * 0.1 + (k - 2.5) * 0.5; for (let s2 = 0; s2 < 4 * b; s2++) { x += Math.cos(a + (r() - 0.5) * 0.8) * 62; y += Math.sin(a + (r() - 0.5) * 0.8) * 62; c.lineTo(x, y); } c.stroke(); }
         c.restore();
         impact(c, hx, hy, 170, t, T(6, 'br') - 0.05, 7, STEEL);
         krackle(c, hx - 20, hy, 200, 11, t, 22);
@@ -117,7 +117,7 @@ const draw = (IM: Record<string, HTMLImageElement | undefined>) => (c: Ctx, t: n
     glow(c, 540, 300, 150, t);
     inkBorder(c, 40, 150, 1000, 562, at(t, S(2) - 0.05, 0.4), 12, '#05070c');
     c.restore();
-    captionBox(c, '"...using adamantium rounds!" (F.R.I.D.A.Y., quoted by ScreenCrush)', 60, 770, 960, at(t, T(2, 'fr') - 0.1, 0.35), {size: 54, bg: '#dff4ff'});
+    captionBox(c, '"...using adamantium rounds!" (F.R.I.D.A.Y., quoted by ScreenCrush)', 60, 800, 960, at(t, T(2, 'fr') - 0.1, 0.35), {size: 54, bg: '#dff4ff'});
     const a = at(t, T(2, 'ad') - 0.1, 0.25);
     if (a > 0) {
       for (let k = 0; k < 5; k++) krackle(c, 540 + Math.cos(k * 1.3 + t) * 300, 1250 + Math.sin(k * 1.9 + t) * 220, 50, k + 20, t, 16, '#d8e6f2');
@@ -139,25 +139,25 @@ const draw = (IM: Record<string, HTMLImageElement | undefined>) => (c: Ctx, t: n
     c.save(); c.globalAlpha = s3;
     page(c, '#1b1230', 'rgba(224,40,122,.3)', 'kpage');
     captionBox(c, 'Celestial Island · Captain America: Brave New World (2025)', 60, 70, 960, at(t, S(3) + 0.05, 0.3), {size: 50});
-    const A = {x: 40, y: 300, w: 1000, h: 418}, B = {x: 40, y: 1000, w: 1000, h: 418};
+    const A = {x: 40, y: 230, w: 1000, h: 640}, B = {x: 40, y: 900, w: 1000, h: 600};
     const za = 1 + 0.06 * at(t, S(3), E(3) - S(3));
     c.save(); c.beginPath(); c.rect(A.x, A.y, A.w, A.h); c.clip(); c.translate(A.x + A.w * 0.7, A.y + A.h * 0.4); c.scale(za, za); c.translate(-(A.x + A.w * 0.7), -(A.y + A.h * 0.4));
-    printed(c, IM.islandS, 'islandS', A.x, A.y, A.w, A.h, at(t, S(3) - 0.05, 0.45), {cell: 5, ink: 0.4, bright: 1.15});
+    printed(c, IM.islandS, 'islandS', A.x, A.y, A.w, A.h, at(t, S(3) - 0.05, 0.45), {cell: 5, ink: 0.35, bright: 1.55, focus: [0.62, 0.5]});
     // Celestials are Jack Kirby's creation (Eternals, 1976): Kirby krackle crawls over the frozen body
     const kq = at(t, T(3, 'fz') - 0.3, 0.4);
-    for (let k = 0; k < 7; k++) { const s5 = (k / 7 + t * 0.2) % 1; c.globalAlpha = s3 * kq * Math.sin(s5 * Math.PI); krackle(c, A.x + 640 + Math.sin(k * 2.1) * 200, A.y + 380 - s5 * 360, 40 + (k % 3) * 12, k + 3, t, 18, '#120808'); }
+    for (let k = 0; k < 7; k++) { const s5 = (k / 7 + t * 0.2) % 1; c.globalAlpha = s3 * kq * Math.sin(s5 * Math.PI); krackle(c, A.x + 700 + Math.sin(k * 2.1) * 180, A.y + 560 - s5 * 520, 40 + (k % 3) * 12, k + 3, t, 18, '#120808'); }
     c.globalAlpha = s3;
     c.restore();
     inkBorder(c, A.x, A.y, A.w, A.h, at(t, S(3) - 0.05, 0.4), 12);
     const lq = at(t, T(3, 'ce') - 0.1, 0.4);
     if (lq > 0) {
-      c.save(); c.strokeStyle = '#ffd62a'; c.lineWidth = 9; c.beginPath(); c.moveTo(560, 800); c.lineTo(560 + (800 - 560) * lq, 800 - (800 - 470) * lq); c.stroke(); c.restore();
-      captionBox(c, 'The frozen Celestial Tiamut, left in the ocean after Eternals (2021)', 60, 780, 960, at(t, T(3, 'ce') + 0.1, 0.3), {size: 46, bg: '#f6921e'});
+      c.save(); c.strokeStyle = '#ffd62a'; c.lineWidth = 10; c.beginPath(); c.moveTo(420, 700); c.lineTo(420 + (800 - 420) * lq, 700 - (700 - 420) * lq); c.stroke(); c.restore();
+      captionBox(c, 'The frozen Celestial Tiamut, left in the ocean after Eternals (2021)', 60, 690, 960, at(t, T(3, 'ce') + 0.1, 0.3), {size: 46, bg: '#f6921e'});
     }
-    const bq = at(t, T(3, 'ce') + 0.35, 0.45);
+    const bq = at(t, T(3, 'fz') - 0.2, 0.45);
     if (bq > 0) {
       c.save(); c.translate((1 - U.ease.out(bq)) * 900, 0);
-      printed(c, IM.deckS, 'deckS', B.x, B.y, B.w, B.h, bq, {cell: 5, ink: 0.4, bright: 1.15});
+      printed(c, IM.deckS, 'deckS', B.x, B.y, B.w, B.h, bq, {cell: 5, ink: 0.35, bright: 1.35, focus: [0.3, 0.5]});
       inkBorder(c, B.x, B.y, B.w, B.h, 1, 12); c.restore();
     }
     c.restore();
@@ -204,7 +204,7 @@ const draw = (IM: Record<string, HTMLImageElement | undefined>) => (c: Ctx, t: n
 const bg = (t: number) => (
   <>
     <Bleed k="keyart" t={t} t0={-0.6} blur={16} dim={0.5} exit={S(1) - 0.05} />
-    <FullClip k="warC" t={t} t0={S(4) - 0.1} len={2.6} exit={S(5) - 0.05} dim={0.06} />
+    <FullClip k="warC" t={t} t0={S(4) - 0.1} len={2.8} exit={S(5) - 0.05} dim={0.06} />
     <Bleed k="keyart" t={t} t0={S(6) - 0.3} blur={18} dim={0.55} />
   </>
 );

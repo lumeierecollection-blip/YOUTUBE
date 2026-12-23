@@ -37,7 +37,7 @@ export default makeChannel({
     cover: { src: "images/av66-20.jpg", credit: "THE AVENGERS #66, 1969 · THOMAS, WINDSOR-SMITH · © MARVEL", rights: "comic cover from Marvel.com; copyrighted, not licensed; one cover shown for commentary", subject: "The Avengers #66 (July 1969) cover, first adamantium story" },
     islandS: { src: BNW, still: 10.5, vf: BARS, credit: "MARVEL STUDIOS · BRAVE NEW WORLD TRAILER VIA DISNEY", rights: "frame of the Captain America: Brave New World official trailer, Disney's film page; copyrighted, not licensed; commentary use", subject: "Celestial Island: missiles fall past the cliff of the frozen Celestial (wide frame)" },
     deckS: { src: BNW, still: 41.2, vf: BARS, credit: "MARVEL STUDIOS · BRAVE NEW WORLD TRAILER VIA DISNEY", rights: "frame of the Captain America: Brave New World official trailer, Disney's film page; copyrighted, not licensed; commentary use", subject: "Sam Wilson on a ship's deck, the island's cliffs above (wide frame)" },
-    warC: vclip(54.9, 2.6, 0.55, "A fighter jet is hit, then an explosion on the sea near Celestial Island"),
+    warC: vclip(54.0, 2.8, 0.55, "Sam Wilson's shield through the smoke, a fighter jet is hit, an explosion on the sea near Celestial Island"),
   },
   SCENE_PICS: [["keyart"], ["paladin", "fight"], ["gem"], ["islandS", "deckS"], ["warC"], ["cover"], ["keyart"]],
   BEATS: [
