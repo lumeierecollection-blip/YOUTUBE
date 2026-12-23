@@ -1,0 +1,482 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "objective": "A sad figure alone, the scribble inside the head thick",
+      "treatment": "cover word REPLAY",
+      "background": "dark soft-lit room",
+      "p": {
+        "word": "Replay",
+        "kicker": "why sadness stays",
+        "mood": "sad",
+        "thought": 1,
+        "heart": "broken"
+      },
+      "from": 0,
+      "to": 166,
+      "start_s": 0,
+      "end_s": 5.533333333333333
+    },
+    {
+      "id": "s2",
+      "kind": "loop-thought",
+      "objective": "A red looping arrow circles the head; the thought will not let go",
+      "treatment": "rumination loop",
+      "background": "dark soft-lit room",
+      "p": {
+        "tag": "RUMINATION"
+      },
+      "from": 166,
+      "to": 368,
+      "start_s": 5.533333333333333,
+      "end_s": 12.266666666666667
+    },
+    {
+      "id": "s3",
+      "kind": "study",
+      "objective": "The review card with its findings highlighted",
+      "treatment": "paper document card",
+      "background": "dark soft-lit room",
+      "p": {
+        "journal": "Perspect Psychol Sci · Sep 2008 · PMID 26158958",
+        "title": "Rethinking Rumination",
+        "quote": "…evidence that rumination exacerbates depression, enhances negative thinking, impairs problem solving, interferes with instrumental behavior, and erodes social support.",
+        "hl": [
+          "exacerbates depression",
+          "impairs problem solving"
+        ],
+        "cite": "Nolen-Hoeksema S, Wisco BE, Lyubomirsky S · 3(5):400-24",
+        "size": 40
+      },
+      "from": 368,
+      "to": 526,
+      "start_s": 12.266666666666667,
+      "end_s": 17.533333333333335
+    },
+    {
+      "id": "s4",
+      "kind": "loop-thought",
+      "objective": "The loop loosens and the figure steps toward a warm light",
+      "treatment": "loop releasing",
+      "background": "dark room warming",
+      "p": {
+        "release": true,
+        "tag": "POSITIVE DISTRACTION"
+      },
+      "from": 526,
+      "to": 694,
+      "start_s": 17.533333333333335,
+      "end_s": 23.133333333333333
+    },
+    {
+      "id": "s5",
+      "kind": "settle",
+      "objective": "The figure settles in a warm room",
+      "treatment": "warm close",
+      "background": "dark room warming",
+      "p": {
+        "line": "Room, not avoidance."
+      },
+      "from": 694,
+      "to": 856,
+      "start_s": 23.133333333333333,
+      "end_s": 28.533333333333335
+    }
+  ],
+  "captions": [
+    {
+      "text": "Replaying why you feel low",
+      "from": 0,
+      "to": 73,
+      "words": [
+        {
+          "text": "Replaying",
+          "from": 0
+        },
+        {
+          "text": "why",
+          "from": 31
+        },
+        {
+          "text": "you",
+          "from": 45
+        },
+        {
+          "text": "feel",
+          "from": 53
+        },
+        {
+          "text": "low",
+          "from": 61
+        }
+      ]
+    },
+    {
+      "text": "may be the thing that",
+      "from": 73,
+      "to": 121,
+      "words": [
+        {
+          "text": "may",
+          "from": 73
+        },
+        {
+          "text": "be",
+          "from": 97
+        },
+        {
+          "text": "the",
+          "from": 104
+        },
+        {
+          "text": "thing",
+          "from": 109
+        },
+        {
+          "text": "that",
+          "from": 116
+        }
+      ]
+    },
+    {
+      "text": "keeps you there",
+      "from": 121,
+      "to": 151,
+      "words": [
+        {
+          "text": "keeps",
+          "from": 121
+        },
+        {
+          "text": "you",
+          "from": 130
+        },
+        {
+          "text": "there",
+          "from": 139
+        }
+      ]
+    },
+    {
+      "text": "Psychologists call it rumination",
+      "from": 166,
+      "to": 221,
+      "words": [
+        {
+          "text": "Psychologists",
+          "from": 166
+        },
+        {
+          "text": "call",
+          "from": 184
+        },
+        {
+          "text": "it",
+          "from": 194
+        },
+        {
+          "text": "rumination",
+          "from": 199
+        }
+      ]
+    },
+    {
+      "text": "going over your feelings",
+      "from": 239,
+      "to": 274,
+      "words": [
+        {
+          "text": "going",
+          "from": 239
+        },
+        {
+          "text": "over",
+          "from": 245
+        },
+        {
+          "text": "your",
+          "from": 254
+        },
+        {
+          "text": "feelings",
+          "from": 259
+        }
+      ]
+    },
+    {
+      "text": "their causes",
+      "from": 286,
+      "to": 304,
+      "words": [
+        {
+          "text": "their",
+          "from": 286
+        },
+        {
+          "text": "causes",
+          "from": 287
+        }
+      ]
+    },
+    {
+      "text": "and what they might mean",
+      "from": 322,
+      "to": 348,
+      "words": [
+        {
+          "text": "and",
+          "from": 322
+        },
+        {
+          "text": "what",
+          "from": 324
+        },
+        {
+          "text": "they",
+          "from": 328
+        },
+        {
+          "text": "might",
+          "from": 332
+        },
+        {
+          "text": "mean",
+          "from": 337
+        }
+      ]
+    },
+    {
+      "text": "A major review says it",
+      "from": 368,
+      "to": 402,
+      "words": [
+        {
+          "text": "A",
+          "from": 368
+        },
+        {
+          "text": "major",
+          "from": 369
+        },
+        {
+          "text": "review",
+          "from": 374
+        },
+        {
+          "text": "says",
+          "from": 386
+        },
+        {
+          "text": "it",
+          "from": 396
+        }
+      ]
+    },
+    {
+      "text": "can deepen depression and get",
+      "from": 402,
+      "to": 461,
+      "words": [
+        {
+          "text": "can",
+          "from": 402
+        },
+        {
+          "text": "deepen",
+          "from": 407
+        },
+        {
+          "text": "depression",
+          "from": 417
+        },
+        {
+          "text": "and",
+          "from": 436
+        },
+        {
+          "text": "get",
+          "from": 451
+        }
+      ]
+    },
+    {
+      "text": "in the way of solving",
+      "from": 461,
+      "to": 484,
+      "words": [
+        {
+          "text": "in",
+          "from": 461
+        },
+        {
+          "text": "the",
+          "from": 465
+        },
+        {
+          "text": "way",
+          "from": 467
+        },
+        {
+          "text": "of",
+          "from": 472
+        },
+        {
+          "text": "solving",
+          "from": 475
+        }
+      ]
+    },
+    {
+      "text": "problems",
+      "from": 484,
+      "to": 502,
+      "words": [
+        {
+          "text": "problems",
+          "from": 484
+        }
+      ]
+    },
+    {
+      "text": "And dozens of experiments show",
+      "from": 526,
+      "to": 576,
+      "words": [
+        {
+          "text": "And",
+          "from": 526
+        },
+        {
+          "text": "dozens",
+          "from": 527
+        },
+        {
+          "text": "of",
+          "from": 539
+        },
+        {
+          "text": "experiments",
+          "from": 550
+        },
+        {
+          "text": "show",
+          "from": 565
+        }
+      ]
+    },
+    {
+      "text": "positive distractions can lift a",
+      "from": 576,
+      "to": 658,
+      "words": [
+        {
+          "text": "positive",
+          "from": 576
+        },
+        {
+          "text": "distractions",
+          "from": 593
+        },
+        {
+          "text": "can",
+          "from": 614
+        },
+        {
+          "text": "lift",
+          "from": 640
+        },
+        {
+          "text": "a",
+          "from": 649
+        }
+      ]
+    },
+    {
+      "text": "low mood",
+      "from": 658,
+      "to": 674,
+      "words": [
+        {
+          "text": "low",
+          "from": 658
+        },
+        {
+          "text": "mood",
+          "from": 662
+        }
+      ]
+    },
+    {
+      "text": "Stepping away from the thought",
+      "from": 694,
+      "to": 726,
+      "words": [
+        {
+          "text": "Stepping",
+          "from": 694
+        },
+        {
+          "text": "away",
+          "from": 701
+        },
+        {
+          "text": "from",
+          "from": 707
+        },
+        {
+          "text": "the",
+          "from": 716
+        },
+        {
+          "text": "thought",
+          "from": 719
+        }
+      ]
+    },
+    {
+      "text": "isn't ignoring it",
+      "from": 726,
+      "to": 767,
+      "words": [
+        {
+          "text": "isn't",
+          "from": 726
+        },
+        {
+          "text": "ignoring",
+          "from": 742
+        },
+        {
+          "text": "it",
+          "from": 755
+        }
+      ]
+    },
+    {
+      "text": "it's giving yourself room",
+      "from": 776,
+      "to": 823,
+      "words": [
+        {
+          "text": "it's",
+          "from": 776
+        },
+        {
+          "text": "giving",
+          "from": 783
+        },
+        {
+          "text": "yourself",
+          "from": 790
+        },
+        {
+          "text": "room",
+          "from": 805
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 856,
+  "duration_s": 28.533333333333335
+}
