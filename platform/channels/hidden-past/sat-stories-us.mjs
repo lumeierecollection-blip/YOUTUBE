@@ -112,13 +112,13 @@ const JU_SLOTS = [
 ];
 const JU_SCENES = [
   { kind: "hook", objective: "Close on the Sorgschrofen summit: Jungholz (red) and the rest of Austria (blue) touching at one point", background: "satellite imagery", cam: { at: [SUMMIT[0], SUMMIT[1] + 0.004], z: 12.6 },
-    overlays: [...JU_FILLS(0.5), L(JU, "Jungholz, Austria", "zone", 0.4, -40), K(L([SCHW[0], SCHW[1] + 0.012], "Rest of Austria", "zone", 1.2, 0), "rest"), K({ k: "point", at: SUMMIT, color: C.route, pulse: true, t: 0.6 }, "point"), K(L(SUMMIT, "Sorgschrofen summit", "place", 0.9, 44, 120), "mountain"), L([SUMMIT[0] + 0.035, SUMMIT[1] - 0.004], "Germany", "country", 1.6)] },
+    overlays: [...JU_FILLS(0.5), L(JU, "Jungholz, Austria", "zone", 0.4, -40), K(L([SCHW[0], SCHW[1] + 0.012], "Rest of Austria", "zone", 1.2, 0), "rest"), K({ k: "point", at: SUMMIT, color: C.route, pulse: true, t: 0.6 }, "point"), K(L(SUMMIT, "Sorgschrofen summit", "place", 0.9, 44, -150), "mountain"), L([SUMMIT[0] + 0.045, SUMMIT[1] + 0.016], "Germany", "country", 1.6)] },
   { kind: "people", objective: "The village close up through a light tint, with its population", background: "satellite imagery", cam: { at: JU, z: 12.9 },
     overlays: [JU_FILLS(0.3)[0], K(L(JU, "About 300 people", "zone", 0.4, -60), "300"), L([JU[0] + 0.035, JU[1] - 0.012], "Germany", "country", 1.0)] },
   { kind: "mark", objective: "Closer on the village with the currency label", background: "satellite imagery", cam: { at: [JU[0] - 0.004, JU[1] + 0.003], z: 13.2 },
     overlays: [JU_FILLS(0.3)[0], K(L(JU, "Paid in German marks", "zone", 0.4, -60), "marks")] },
   { kind: "zip", objective: "Pull back to Jungholz between Germany and Austria, with the two postal codes", background: "satellite imagery", cam: { at: JU_CENTRE, z: 11.9 },
-    overlays: [...JU_FILLS(0.3), K(L(JU, "German and Austrian zip codes", "zone", 0.4, -60), "zip"), L([JU[0] + 0.06, JU[1] - 0.025], "Germany", "country", 0.8), L([SCHW[0] + 0.03, SCHW[1] - 0.02], "Austria", "country", 1.0)] },
+    overlays: [...JU_FILLS(0.3), K(L(JU, "German and Austrian zip codes", "zone", 0.4, -60), "zip"), L([JU[0] + 0.075, JU[1] + 0.002], "Germany", "country", 0.8), L([SCHW[0] + 0.03, SCHW[1] - 0.02], "Austria", "country", 1.0)] },
   { kind: "road", objective: "The computed road from Jungholz to the rest of Austria drawn through Germany", background: "satellite imagery", cam: { at: [JU_CENTRE[0], JU_CENTRE[1] + 0.014], z: 11.7 },
     overlays: [...JU_FILLS(0.3), K({ k: "line", geo: "jungholzRoute", color: C.route, width: 7, d: 2.2, t: 0.2, arrow: true }, "road"), K(L([JU_MID[0] - 0.03, JU_MID[1]], "Through Germany", "place", 0.6), "Germany"), L([SCHW[0], SCHW[1] + 0.012], "Rest of Austria", "zone", 0.4)] },
 ];
