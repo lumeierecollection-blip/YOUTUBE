@@ -1,0 +1,80 @@
+{
+  "channel": "red-space-facts",
+  "title": "We Got Uranus and Neptune Wrong",
+  "started": "2026-12-23T18:57:49.188Z",
+  "beats": [],
+  "notes": [
+    "transitions are ffmpeg crossfades, not the storyboard's LF2Tx transitions",
+    "music bed MUSIC_DOC_HEART under the voice (see log.music); nothing auditioned by ear"
+  ],
+  "sfx": [
+    {
+      "asset": "SFX_WHOOSH",
+      "at": 54.957958,
+      "rel": -18,
+      "why": "new part: what ice really means",
+      "beat": "N04",
+      "gain_db": -23.6
+    },
+    {
+      "asset": "SFX_WHOOSH",
+      "at": 120.874916,
+      "rel": -18,
+      "why": "new part: the fields that made no sense",
+      "beat": "N07",
+      "gain_db": -23.6
+    },
+    {
+      "asset": "SFX_WHOOSH",
+      "at": 182.33766599999998,
+      "rel": -18,
+      "why": "new part: what the lab found",
+      "beat": "N10",
+      "gain_db": -23.6
+    },
+    {
+      "asset": "SFX_WHOOSH",
+      "at": 293.6175409999999,
+      "rel": -18,
+      "why": "new part: two layers that won't mix",
+      "beat": "N15",
+      "gain_db": -23.6
+    },
+    {
+      "asset": "SFX_WHOOSH",
+      "at": 368.4412079999999,
+      "rel": -18,
+      "why": "new part: the heat problem",
+      "beat": "N19",
+      "gain_db": -23.6
+    },
+    {
+      "asset": "SFX_WHOOSH",
+      "at": 429.53312499999987,
+      "rel": -18,
+      "why": "new part: the windiest planet",
+      "beat": "N22",
+      "gain_db": -23.6
+    },
+    {
+      "asset": "SFX_WHOOSH",
+      "at": 500.72212499999983,
+      "rel": -18,
+      "why": "new part: going back",
+      "beat": "N26",
+      "gain_db": -23.6
+    }
+  ],
+  "music": {
+    "slot": "MUSIC_DOC_HEART",
+    "track_s": 172.3,
+    "loops": 4,
+    "level_db_rel_voice": -24,
+    "applied_gain_db": -25.9,
+    "dips": [],
+    "attribution": "Kevin MacLeod, USA, CC BY 3.0 us, via Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:Heart_of_Nowhere_(MacLeod,_Kevin)_(ISRC_USUAN1400045).oga"
+  },
+  "finished": "2026-12-23T19:01:56.256Z",
+  "total_s": 536.5
+}

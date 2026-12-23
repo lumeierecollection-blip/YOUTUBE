@@ -1,0 +1,37 @@
+[
+  {
+    "file": "/output/longform-prod/red-space-facts-ice-giants/episode.mp4",
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "audio": "aac",
+    "seconds": 536.12,
+    "LUFS": -15.2,
+    "peak_dBFS": -3.6,
+    "silences": 0,
+    "bytes": 66588841,
+    "pass": true,
+    "fails": []
+  },
+  {
+    "file": "thumbnails/thumbnail-1-not-ice.jpg",
+    "size": "1280,720",
+    "bytes": 138697,
+    "pass": true,
+    "fails": []
+  },
+  {
+    "file": "thumbnails/thumbnail-2-wrong.jpg",
+    "size": "1280,720",
+    "bytes": 99434,
+    "pass": true,
+    "fails": []
+  },
+  {
+    "file": "thumbnails/thumbnail-3-colour.jpg",
+    "size": "1280,720",
+    "bytes": 140526,
+    "pass": true,
+    "fails": []
+  }
+]
