@@ -77,7 +77,7 @@ jobs:
         run: |
           set -o pipefail
           node platform/channels/dopamine-loop/charcoal/render-story.mjs "$STORY" 2>&1 | tee "$RUNNER_TEMP/render.log"
-      - name: Commit to claude/dopamine-loop-hooks-out
+      - name: Commit to claude/dopamine-loop-charcoal-out
         if: always()
         env: { TOKEN: "${{ github.token }}", STORY: "${{ matrix.story }}" }
         run: |

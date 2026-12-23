@@ -11,6 +11,13 @@ const WID = { chest: 0.17, waist: 0.12, uarm: 0.058, farm: 0.046, thigh: 0.075, 
 export const POSE = {
   headInHands: { torso: -0.85, neck: -0.25, head: 0.75, handL: { head: [0.06, 0.06] }, handR: { head: [0.13, -0.02] }, footL: [0.78, 0.95], footR: [0.55, 1.0], elbow: 1, knee: 1, hand: -2.4 },
   sitReachFwd: { torso: -1.35, neck: -1.2, head: 0.25, handL: [1.15, -0.2], handR: [0.55, -0.05], footL: [0.85, 0.95], footR: [0.7, 0.97], elbow: 1, knee: 1, hand: 0.2 },
+  armsUp: { stand: 1, torso: -1.55, neck: -1.62, head: -0.25, handL: [-0.55, -2.3], handR: [0.6, -2.35], footL: [0.18, 1.8], footR: [-0.12, 1.8], elbow: 1, knee: 1, hand: -1.6 },
+  wave: { stand: 1, torso: -1.57, neck: -1.52, head: 0.05, handL: [0.05, 0.6], handR: [0.42, -1.25], footL: [0.12, 1.8], footR: [-0.1, 1.8], elbow: -1, knee: 1, hand: -1.5 },
+  halfWave: { stand: 1, torso: -1.57, neck: -1.52, head: 0.1, handL: [0.05, 0.6], handR: [0.35, -0.35], footL: [0.12, 1.8], footR: [-0.1, 1.8], elbow: -1, knee: 1, hand: -0.9 },
+  guard: { stand: 1, torso: -1.45, neck: -1.5, head: 0.1, handL: [0.45, -0.75], handR: [0.32, -0.62], footL: [0.42, 1.76], footR: [-0.25, 1.78], elbow: 1, knee: 1, hand: -1.2, fist: 1 },
+  punch: { stand: 1, torso: -1.3, neck: -1.35, head: 0.05, handL: [0.3, -0.62], handR: [1.25, -0.85], footL: [0.55, 1.74], footR: [-0.35, 1.78], elbow: 1, knee: 1, hand: -0.4, fist: 1 },
+  sitTurn: { torso: -1.5, neck: -1.35, head: -0.1, handL: [0.55, -0.08], handR: [0.4, -0.05], footL: [0.85, 0.95], footR: [0.7, 0.97], elbow: -1, knee: 1, hand: 0.4 },
+  sitSlumpTable: { torso: -0.75, neck: -0.2, head: 0.5, handL: [0.95, -0.55], handR: [0.8, -0.5], footL: [0.8, 0.95], footR: [0.62, 0.98], elbow: 1, knee: 1, hand: 0 },
   sitUpright: { torso: -1.55, neck: -1.52, head: 0, handL: [0.6, -0.05], handR: [0.5, -0.02], footL: [0.85, 0.95], footR: [0.7, 0.97], elbow: -1, knee: 1, hand: 0.4 },
   sitHug: { torso: -1.2, neck: -1.0, head: 0.35, handL: [0.72, -0.42], handR: [0.6, -0.4], footL: [0.62, 0.6], footR: [0.5, 0.62], elbow: -1, knee: 1, hand: 0.2 },
   slump: { torso: -1.85, neck: -1.2, head: 0.45, handL: [0.15, 0.32], handR: [0.05, 0.34], footL: [1.0, 0.85], footR: [0.85, 0.9], elbow: 1, knee: 1, hand: 1.6 },
@@ -93,7 +100,7 @@ function handPts(wr, ha, w, fist) {
 }
 
 /** Paint the figure into the tone and flow maps as a black cut-out with a keyline, and keep its parts for drawFigure. Far parts first. */
-export function paintFigure(P, k, scene, Path2DImpl) {
+export function paintFigure(P, k, scene, Path2DImpl, { ghost = false } = {}) {
   const s = k.s, parts = [];
   const limb = (a, b, wa, wb, kind, bulge) => parts.push({ pts: limbPts(a, b, wa * s, wb * s, bulge), kind, a, b, r: Math.max(wa, wb) * s });
   limb(k.hip, k.kR, 0.072, 0.05, "leg", 0.12); limb(k.kR, k.anR, 0.05, 0.03, "leg", 0.22); limb(k.anR, k.ftR, 0.035, 0.028, "shoe", 0);
@@ -107,6 +114,8 @@ export function paintFigure(P, k, scene, Path2DImpl) {
   limb(k.shL, k.elL, 0.075, 0.062, "cloth", 0.1); limb(k.elL, k.wrL, 0.062, 0.042, "cloth", 0.12);
   parts.push({ pts: handPts(k.wrL, k.haL, 0.034 * s, k.pose.fist), kind: "skin", a: k.wrL, b: k.haL, r: 0.05 * s });
   for (const q of parts) q.path = toPath(q.pts, Path2DImpl);
+  k.parts = parts;
+  if (ghost) return; // a ghost leaves the board's strokes running through it
   P.t.save(); P.t.strokeStyle = "#000"; P.t.fillStyle = "#000"; P.t.lineWidth = 0.05 * s; P.t.lineJoin = "round";
   for (const q of parts) { P.t.stroke(q.path); P.t.fill(q.path); }
   P.t.restore();
@@ -139,11 +148,11 @@ export function sketchContour(ctx, pts, light, r, { width = 1.8, alpha = 0.9, mi
  * Draw the figure on the board, far parts first: each part is cut out in black; skin is hatched across the form from the lit side; clothes get
  * long scratches only near the lit edge; legs (pale tights) get fine hatching; every part gets a scratched contour.
  */
-export function drawFigure(ctx, k, scene, { frame = 0, seed = 11, boil = 3, expr = "hidden", contour = 0.9 } = {}) {
+export function drawFigure(ctx, k, scene, { frame = 0, seed = 11, boil = 3, expr = "hidden", contour = 0.9, ghost = false } = {}) {
   const L = scene.light, r = rng(hash(seed, Math.floor(frame / boil), 5));
   for (const q of k.parts) {
     const { a, b, kind, path } = q, rad = q.r;
-    ctx.save(); ctx.fillStyle = "#000"; ctx.fill(path); ctx.clip(path);
+    ctx.save(); ctx.fillStyle = ghost ? "rgba(0,0,0,0.6)" : "#000"; ctx.fill(path); ctx.clip(path);
     const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dl = Math.hypot(L[0] - mx, L[1] - my) || 1, lx = (L[0] - mx) / dl, ly = (L[1] - my) / dl;
     const ang = Math.atan2(b[1] - a[1], b[0] - a[0]), ca = Math.cos(ang), sa = Math.sin(ang), span = Math.hypot(b[0] - a[0], b[1] - a[1]) + rad * 2.6;
     ctx.lineCap = "round";

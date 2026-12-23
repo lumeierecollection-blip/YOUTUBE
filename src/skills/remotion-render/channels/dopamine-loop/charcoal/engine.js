@@ -73,7 +73,7 @@ const LAYERS = [ // threshold, angle offset, length scale
  * Scratch the picture: jittered seed grid; at each seed each layer whose threshold the tone passes traces a short curved stroke along the flow,
  * stopping where the tone falls away (that is what keeps edges crisp). Strokes are batched by width so a frame is a dozen stroke() calls.
  */
-export function scratch(ctx, P, scene, { frame = 0, spacing = 8, boil = 3, seed = 1, lenMin = 10, lenMax = 78, wMin = 0.7, wMax = 1.8, wobble = 0.05 } = {}) {
+export function scratch(ctx, P, scene, { frame = 0, spacing = 9, boil = 3, seed = 1, lenMin = 10, lenMax = 78, wMin = 0.7, wMax = 1.9, wobble = 0.05 } = {}) {
   const { W, H } = P, step = 4.5;
   const r0 = rng(hash(seed, 17)), rb = rng(hash(seed, Math.floor(frame / boil), 91));
   const buckets = Array.from({ length: 4 }, () => []);
@@ -93,20 +93,16 @@ export function scratch(ctx, P, scene, { frame = 0, spacing = 8, boil = 3, seed 
       buckets[b].push(pts);
     }
   }
-  ctx.save(); ctx.lineCap = "round"; ctx.lineJoin = "round";
+  ctx.save();
+  // the swirl has no direction at its very centre; cover the pin-hole with a small scratched patch
+  if (P.toneAt(scene.light[0], scene.light[1]) > 0.7) { ctx.fillStyle = `rgba(${CHALK.join(",")},0.85)`; ctx.beginPath(); ctx.arc(scene.light[0], scene.light[1], 16, 0, Math.PI * 2); ctx.fill(); }
+  ctx.lineCap = "butt"; ctx.lineJoin = "miter";
   buckets.forEach((list, b) => {
+    // one pass per width bucket, polylines as straight segments: rasterising is most of a frame's cost
     const w = (b + 0.6) * (wMax / 4);
-    // thin full-length pass, then a thicker middle pass: a cheap taper
-    for (const [frac, ww, a] of [[1, w * 0.55, 0.75], [0.6, w, 0.92]]) {
-      ctx.beginPath(); ctx.lineWidth = ww; ctx.strokeStyle = `rgba(${CHALK.join(",")},${a})`;
-      for (const p of list) {
-        const n = p.length / 2, k0 = Math.floor(n * (1 - frac) / 2), k1 = Math.ceil(n - n * (1 - frac) / 2);
-        if (k1 - k0 < 2) continue;
-        ctx.moveTo(p[k0 * 2], p[k0 * 2 + 1]);
-        for (let k = k0 + 1; k < k1; k++) ctx.lineTo(p[k * 2], p[k * 2 + 1]);
-      }
-      ctx.stroke();
-    }
+    ctx.beginPath(); ctx.lineWidth = w; ctx.strokeStyle = `rgba(${CHALK.join(",")},${0.78 + b * 0.05})`;
+    for (const p of list) { ctx.moveTo(p[0], p[1]); for (let k = 2; k < p.length; k += 2) ctx.lineTo(p[k], p[k + 1]); }
+    ctx.stroke();
   });
   ctx.restore();
 }

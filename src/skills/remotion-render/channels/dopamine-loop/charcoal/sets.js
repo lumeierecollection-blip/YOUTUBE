@@ -34,7 +34,7 @@ const SETS = {
     if (items.includes("table")) { out.push(...table(P, D, Path2DImpl, 70, 1120, 300, 130, 230)); out.push(...bottle(P, D, Path2DImpl, 230, 1080, 150, 56), ...bottle(P, D, Path2DImpl, 300, 1072, 110, 44)); }
     if (items.includes("lamp")) out.push(...lamp(P, D, Path2DImpl, o.lampX ?? 880, 1080));
     if (items.includes("chair")) out.push(...chair(P, D, Path2DImpl, o.chairX ?? 360, o.chairY ?? 1262, o.chairS ?? 0.55, 0.3));
-    if (items.includes("window")) out.push(...windowFrame(P, D, Path2DImpl, o.winX ?? 120, 430, 300, 420, o.night ?? true));
+    if (items.includes("window")) out.push(...windowFrame(P, D, Path2DImpl, o.winX ?? 120, 430, 300, 420, o.night ?? true, o.night === false));
     return out;
   },
   /** a bedroom at night: window with the moon, a bed, a night table */
@@ -155,6 +155,8 @@ export const PROPS = {
   },
   /** a small box with a button that glows (the shock button) */
   button(P, o, sc, Path2DImpl) {
+    if (o.stand) { const st = [[o.x - 110, o.y + 30], [o.x + 110, o.y + 30], [o.x + 120, o.y + 60], [o.x - 120, o.y + 60]]; P.fill(pathOf(st, Path2DImpl), 0.7, MODE.fixed, 0); P.keyline(pathOf(st, Path2DImpl), 6);
+      for (const lx of [o.x - 100, o.x + 100]) { const lg = [[lx - 7, o.y + 60], [lx + 7, o.y + 60], [lx + 9, o.y + 260], [lx - 5, o.y + 260]]; P.fill(pathOf(lg, Path2DImpl), 0.2, MODE.fixed, Math.PI / 2); P.keyline(pathOf(lg, Path2DImpl), 5); } }
     const b = new Path2DImpl(); b.rect(o.x - 60, o.y - 30, 120, 60); P.fill(b, 0.3, MODE.fixed, 0); P.keyline(b, 6);
     const k = new Path2DImpl(); k.ellipse(o.x, o.y - 34, 30, 14, 0, 0, 7); P.fill(k, 0.6 + 0.4 * (o.glow ?? 1), MODE.radial);
     const halo = new Path2DImpl(); halo.arc(o.x, o.y - 34, 110 * (o.glow ?? 1), 0, 7);
@@ -178,9 +180,10 @@ export const PROPS = {
   bag(P, o, sc, Path2DImpl) {
     const sw = o.swing ?? 0, top = [o.x, o.y - 520], bx = o.x + Math.sin(sw) * 520, by = o.y - 520 + Math.cos(sw) * 520;
     const a = Math.atan2(by - top[1], bx - top[0]) - Math.PI / 2, pts = [[-70, -260], [70, -260], [78, 40], [60, 80], [-60, 80], [-78, 40]].map(([x, y]) => [bx + x * Math.cos(a) - y * Math.sin(a), by + x * Math.sin(a) + y * Math.cos(a)]);
-    P.fill(pathOf(pts, Path2DImpl), (ctx) => { const g = ctx.createLinearGradient(bx - 80, 0, bx + 80, 0); g.addColorStop(0, grey(0.75)); g.addColorStop(0.6, grey(0.2)); g.addColorStop(1, grey(0.02)); return g; }, MODE.fixed, a + Math.PI / 2); P.keyline(pathOf(pts, Path2DImpl), 8);
+    P.fill(pathOf(pts, Path2DImpl), (ctx) => { const g = ctx.createLinearGradient(bx - 80, 0, bx + 80, 0); g.addColorStop(0, grey(0.6)); g.addColorStop(0.45, grey(0.12)); g.addColorStop(1, grey(0.0)); return g; }, MODE.fixed, a + Math.PI / 2); P.keyline(pathOf(pts, Path2DImpl), 8);
     const ctop = [bx + Math.sin(-a) * -260, by - 260 * Math.cos(a)];
-    return (ctx, frame) => { handLine(ctx, [top[0], top[1], (pts[0][0] + pts[1][0]) / 2, (pts[0][1] + pts[1][1]) / 2], { width: 3, alpha: 0.9, passes: 2, seed: 14, frame }); sketchContour(ctx, pts, sc.light, rng(hash(Math.floor(frame / 3), 15)), { width: 2, alpha: 0.85 }); };
+    return (ctx, frame) => { const cx = (pts[0][0] + pts[1][0]) / 2, cy = (pts[0][1] + pts[1][1]) / 2; handLine(ctx, [top[0], top[1], cx, cy], { width: 9, alpha: 1, passes: 1, seed: 14, frame, color: [0, 0, 0] }); handLine(ctx, [top[0], top[1], cx, cy], { width: 2.5, alpha: 0.9, passes: 2, seed: 14, frame });
+      for (const f of [0.3, 0.62]) { const L = [pts[5][0] + (pts[0][0] - pts[5][0]) * f, pts[5][1] + (pts[0][1] - pts[5][1]) * f], R = [pts[2][0] + (pts[1][0] - pts[2][0]) * f, pts[2][1] + (pts[1][1] - pts[2][1]) * f]; handLine(ctx, [L[0], L[1], (L[0] + R[0]) / 2, (L[1] + R[1]) / 2 + 8, R[0], R[1]], { width: 2, alpha: 0.7, passes: 1, seed: 16, frame }); } sketchContour(ctx, pts, sc.light, rng(hash(Math.floor(frame / 3), 15)), { width: 2, alpha: 0.85 }); };
   },
   /** a three-step podium; o.medal lights a medal on one step */
   podium(P, o, sc, Path2DImpl) {
@@ -211,14 +214,21 @@ export const PROPS = {
   signal(P, o, sc, Path2DImpl, t) {
     const n = 4, shown = Math.min(n, Math.floor((o.progress ?? t) * (n + 0.999)));
     const boxes = [];
-    for (let i = 0; i < shown; i++) { const x = o.x + i * 200, y = o.y; const b = [[x - 50, y - 70], [x + 50, y - 70], [x + 50, y + 10], [x - 50, y + 10]]; P.fill(pathOf(b, Path2DImpl), 0.85, MODE.fixed, Math.PI / 2); P.keyline(pathOf(b, Path2DImpl), 6); boxes.push([x, y]); }
-    return (ctx, frame) => boxes.forEach(([x, y], i) => { const h = 420 * Math.pow(0.45, i); handLine(ctx, [x - 60, y - 110, x - 20, y - 110, x, y - 110 - h, x + 20, y - 110, x + 60, y - 110], { width: 4, alpha: 0.95, passes: 2, jitter: 1.5, seed: 80 + i, frame }); });
+    for (let i = 0; i < shown; i++) { const x = o.x + i * 200, y = o.y; const b = [[x - 70, y - 110], [x + 70, y - 110], [x + 70, y + 20], [x - 70, y + 20]]; P.fill(pathOf(b, Path2DImpl), 0.85, MODE.fixed, Math.PI / 2); P.keyline(pathOf(b, Path2DImpl), 6); boxes.push([x, y]); }
+    return (ctx, frame) => boxes.forEach(([x, y], i) => { const h = 460 * Math.pow(0.45, i), pts = [x - 80, y - 150, x - 25, y - 150, x, y - 150 - h, x + 25, y - 150, x + 80, y - 150]; handLine(ctx, pts, { width: 12, alpha: 1, passes: 1, jitter: 1.5, seed: 80 + i, frame, color: [0, 0, 0] }); handLine(ctx, pts, { width: 4, alpha: 0.95, passes: 2, jitter: 1.5, seed: 80 + i, frame }); });
   },
   /** two doors with a word over each (the choice scene); o.pick lights the chosen one */
   doors(P, o, sc, Path2DImpl) {
     const ds = [[o.x - 260, o.a], [o.x + 80, o.b]], out = [];
     ds.forEach(([x], i) => { const lit = (o.pick === i ? 1 : 0.25) * (o.lit ?? 1); const p = [[x, o.y - 520], [x + 180, o.y - 520], [x + 180, o.y], [x, o.y]]; P.fill(pathOf(p, Path2DImpl), 0.12 + 0.85 * lit, MODE.fixed, Math.PI / 2); P.keyline(pathOf(p, Path2DImpl), 10); out.push(p); });
     return (ctx, frame) => { ctx.save(); ctx.textAlign = "center"; ctx.font = `700 34px "Cormorant Garamond", serif`; ds.forEach(([x, word], i) => { ctx.fillStyle = `rgba(${CHALK.join(",")},${o.pick === i ? 1 : 0.7})`; ctx.fillText(word.toUpperCase(), x + 90, o.y - 560); }); ctx.restore(); };
+  },
+  /** a long bench or bed edge for one or two seated figures */
+  bench(P, o, sc, Path2DImpl) {
+    const top = [[o.x - o.w / 2, o.y], [o.x + o.w / 2, o.y - 10], [o.x + o.w / 2 + 40, o.y + 40], [o.x - o.w / 2 + 40, o.y + 50]], out = [top];
+    P.fill(pathOf(top, Path2DImpl), o.tone ?? 0.6, MODE.fixed, -0.05); P.keyline(pathOf(top, Path2DImpl), 7);
+    for (const lx of [o.x - o.w / 2 + 50, o.x + o.w / 2 + 10]) { const lg = [[lx - 8, o.y + 45], [lx + 8, o.y + 45], [lx + 10, o.y + 260], [lx - 6, o.y + 260]]; P.fill(pathOf(lg, Path2DImpl), 0.2, MODE.fixed, Math.PI / 2); P.keyline(pathOf(lg, Path2DImpl), 5); out.push(lg); }
+    return (ctx, frame) => out.forEach((q, i) => sketchContour(ctx, q, sc.light, rng(hash(i + 90, Math.floor(frame / 3))), { width: 1.6, alpha: 0.75 }));
   },
   /** a lit rectangle (a screen in the dark), e.g. the virtual ball game */
   screen(P, o, sc, Path2DImpl) {

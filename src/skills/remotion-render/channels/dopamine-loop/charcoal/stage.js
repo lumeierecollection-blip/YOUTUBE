@@ -56,11 +56,11 @@ export function renderScene(ctx, spec, t, frame, env, { quality = 1 } = {}) {
   for (const ac of actors) if (ac.a.shadow !== false && ac.alpha > 0.5) figureShadow(P, ac.k, sceneW, Path2D, ac.a.shadow || { push: -0.12, stretch: 1.2, tone: 0.38 });
   const lineWork = [];
   for (const pr of spec.props || []) { const fn = PROPS[pr.kind]; if (!fn) throw new Error(`unknown prop ${pr.kind}`); const out = fn(P, { ...pr, ...(pr.anim ? Object.fromEntries(Object.entries(pr.anim).map(([k, v]) => [k, track(v, tq)])) : {}) }, sceneW, Path2D, tq, frame); if (out) lineWork.push(out); }
-  for (const ac of actors) if (ac.alpha > 0.02) paintFigure(P, ac.k, sceneW, Path2D, { ghost: ac.alpha < 0.95 });
+  for (const ac of actors) if (ac.alpha > 0.02 || ac.a.alpha) paintFigure(P, ac.k, sceneW, Path2D, { ghost: ac.alpha < 0.95 });
   P.read();
   // board
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H);
-  scratch(ctx, P, scene, { frame, spacing: quality >= 1 ? 8 : 10 });
+  scratch(ctx, P, scene, { frame, spacing: quality >= 1 ? 9 : 11 });
   ctx.setTransform(m[0], m[1], m[2], m[3], m[4], m[5]);
   inkOutlines(ctx, outlines, { frame });
   for (const lw of lineWork) lw(ctx, frame);
@@ -74,6 +74,7 @@ export function renderScene(ctx, spec, t, frame, env, { quality = 1 } = {}) {
   grain(ctx, W, H, { frame });
   vignette(ctx, scene);
   if (spec.card) drawCard(ctx, spec.card, t, frame);
+  if (spec.list) drawList(ctx, spec.list, t, frame);
   drawText(ctx, spec.text, t, frame);
   ctx.restore();
 }
@@ -103,17 +104,21 @@ export const FX = {
   tangle(ctx, fx, actors, scene, t, frame) {
     const ac = actors[fx.actor ?? 0]; if (!ac) return;
     const amt = track(fx.amount, t), calm = track(fx.calm ?? 0, t); if (amt < 0.02) return;
-    const c = ac.k.head, s = ac.k.s, r = rng(hash(fx.seed ?? 5)), n = Math.round(160 * amt), pts = [];
-    const R = s * (0.32 + 0.25 * calm), lift = s * (0.42 + 0.1 * calm);
-    let a = 0;
-    for (let i = 0; i < n; i++) { a += 0.5 + r() * 1.6; const rr = R * (0.35 + 0.65 * r()) * (1 - calm * 0.3); pts.push(c[0] + Math.cos(a) * rr * 1.3, c[1] - lift + Math.sin(a) * rr * 0.75); }
-    handLine(ctx, pts, { width: 1.6, alpha: 0.85 * (1 - calm * 0.6), passes: 2, jitter: 3, seed: 9, frame, boil: 2 });
+    const c = ac.k.head, s = ac.k.s, r = rng(hash(fx.seed ?? 5)), n = Math.round(120 * amt), pts = [];
+    const R = s * (0.3 + 0.25 * calm), lift = s * (0.45 + 0.1 * calm);
+    // a random walk inside an oval over the head: a scribble, not a ring
+    let x = 0, y = 0;
+    for (let i = 0; i < n; i++) { x += (r() - 0.5) * R * 0.9; y += (r() - 0.5) * R * 0.6; const d = Math.hypot(x / (R * 1.3), y / (R * 0.7)); if (d > 1) { x /= d * 1.15; y /= d * 1.15; } pts.push(c[0] + x, c[1] - lift + y); }
+    // black under white, so the scribble reads on the bright wall as well as on the dark
+    handLine(ctx, pts, { width: 6, alpha: 0.9 * (1 - calm * 0.5), passes: 1, jitter: 3, seed: 9, frame, boil: 2, color: [0, 0, 0] });
+    handLine(ctx, pts, { width: 1.8, alpha: 0.95 * (1 - calm * 0.6), passes: 2, jitter: 3, seed: 9, frame, boil: 2 });
   },
   /** a looping arrow around the head: rumination */
   loop(ctx, fx, actors, scene, t, frame) {
     const ac = actors[fx.actor ?? 0]; if (!ac) return;
     const c = ac.k.head, s = ac.k.s, spin = t * Math.PI * 2 * (fx.turns ?? 2), open = track(fx.open ?? 0, t), R = s * (0.38 + open * 0.5);
     const pts = []; for (let i = 0; i <= 40; i++) { const q = spin + (i / 40) * Math.PI * (2 - open * 1.2); pts.push(c[0] + Math.cos(q) * R * 1.25, c[1] - s * 0.1 + Math.sin(q) * R * 0.55); }
+    handLine(ctx, pts, { width: 9, alpha: 0.9, passes: 1, jitter: 2.4, seed: 4, frame, boil: 2, color: [0, 0, 0] });
     handLine(ctx, pts, { width: 3.2, alpha: 0.95 * (1 - open * 0.5), passes: 3, jitter: 2.4, seed: 4, frame, boil: 2 });
     const n = pts.length, hx = pts[n - 2], hy = pts[n - 1], a = Math.atan2(hy - pts[n - 3], hx - pts[n - 4]);
     handLine(ctx, [hx - Math.cos(a - 0.5) * 26, hy - Math.sin(a - 0.5) * 26, hx, hy, hx - Math.cos(a + 0.5) * 26, hy - Math.sin(a + 0.5) * 26], { width: 3.2, alpha: 0.95 * (1 - open * 0.5), passes: 2, jitter: 1.5, seed: 6, frame });
@@ -145,7 +150,7 @@ export function drawText(ctx, text, t, frame) {
     if (text.kicker) { ctx.font = `italic 400 64px "Playfair Display", "Noto Serif", serif`; ctx.fillStyle = `rgb(${CHALK.join(",")})`; shadowed(ctx, () => ctx.fillText(text.kicker, 540, y0 + 92)); }
   }
   if (text.big) { ctx.font = `700 ${text.size ?? 210}px "Playfair Display", "Noto Serif", serif`; scratchedWord(ctx, text.big, 540, y0, frame); }
-  if (text.tag) { ctx.font = `700 30px "Cormorant Garamond", "Noto Serif", serif`; ctx.fillStyle = `rgba(${CHALK.join(",")},0.92)`; wrapText(ctx, text.tag.toUpperCase(), 540, (text.tagY ?? y0 + 70), 900, 38, { spacing: "0.12em" }); }
+  if (text.tag) { ctx.font = `700 34px "Cormorant Garamond", "Noto Serif", serif`; ctx.fillStyle = `rgba(${CHALK.join(",")},0.95)`; shadowed(ctx, () => wrapText(ctx, text.tag.toUpperCase(), 540, (text.tagY ?? y0 + 70), 900, 42, { spacing: "0.12em" })); }
   if (text.line) { ctx.font = `italic 400 70px "Playfair Display", "Noto Serif", serif`; ctx.fillStyle = `rgb(${CHALK.join(",")})`; shadowed(ctx, () => wrapText(ctx, text.line, 540, y0, 900, 84)); }
   ctx.restore();
 }
@@ -214,6 +219,25 @@ export function drawCard(ctx, card, t, frame) {
   }
   ctx.fillStyle = "rgba(20,20,20,0.75)"; ctx.font = `400 24px "JetBrains Mono", monospace`;
   layout(ctx, card.cite, w - 90).forEach((l, i) => ctx.fillText(l, x + 45, yy + lines.length * lh + 30 + i * 32));
+  ctx.restore();
+}
+/** A short ranked list on a card (the order a study reports), revealed one line at a time. */
+export function drawList(ctx, list, t, frame) {
+  const a = clamp01((t - 0.05) / 0.1); if (a <= 0) return;
+  const x = 110, y = 520, w = 860, r = rng(hash(Math.floor(frame / 3), 4));
+  ctx.save(); ctx.globalAlpha = a; ctx.textAlign = "left";
+  const hgt = 260 + list.items.length * 150;
+  ctx.fillStyle = "rgb(238,234,224)"; ctx.fillRect(x, y, w, hgt);
+  ctx.strokeStyle = "rgba(0,0,0,0.35)"; ctx.lineWidth = 1;
+  for (let i = 0; i < 160; i++) { const ex = r() < 0.5 ? x + r() * 30 : x + w - r() * 30, ey = y + r() * hgt; ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(ex + (r() - 0.5) * 30, ey + 10 + r() * 24); ctx.stroke(); }
+  ctx.fillStyle = "rgb(20,20,20)"; ctx.font = `600 27px "JetBrains Mono", monospace`; ctx.fillText(list.head, x + 45, y + 80);
+  list.items.forEach((it, i) => {
+    const k = clamp01((t - 0.15 - i * 0.18) / 0.1); if (k <= 0) return;
+    ctx.globalAlpha = a * k; ctx.font = `700 76px "Playfair Display", serif`; ctx.fillStyle = "rgb(18,18,18)"; ctx.fillText(String(i + 1), x + 45, y + 200 + i * 150);
+    ctx.font = `${i === 0 ? 700 : 400} 44px "Noto Serif", serif`; wrapText(ctx, it, x + 130, y + 190 + i * 150, w - 180, 52);
+    if (i === 0) handLine(ctx, [x + 125, y + 212, x + w - 60, y + 206], { width: 6, alpha: 0.85, passes: 2, seed: 41, frame, color: [10, 10, 10] });
+  });
+  ctx.globalAlpha = a; ctx.fillStyle = "rgba(20,20,20,0.75)"; ctx.font = `400 23px "JetBrains Mono", monospace`; wrapText(ctx, list.foot, x + 45, y + hgt - 40, w - 90, 30);
   ctx.restore();
 }
 function layout(ctx, text, maxW) { const words = String(text).split(/\s+/), lines = []; let cur = ""; for (const w of words) { const t2 = cur ? cur + " " + w : w; if (ctx.measureText(t2).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t2; } if (cur) lines.push(cur); return lines; }
