@@ -1,0 +1,203 @@
+{
+  "channel": "gray-matter",
+  "production_run": "run-51333519524-1",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "sc1",
+      "narration": "Older adults learned to juggle three balls.",
+      "main_point": "Older adults learned a new motor skill.",
+      "visual_objective": "Watch the three-ball cascade being juggled.",
+      "treatment": "juggle-arc",
+      "background": "white",
+      "skill": "remotion story composition (GrayMatterStory)",
+      "assets": [
+        {
+          "id": "drawn-schematic",
+          "origin": "Drawn for this channel in stories/compositions.jsx; schematic, not from a source figure",
+          "licence": "Own work",
+          "source_url": "https://github.com/lumeierecollection-blip/youtube"
+        }
+      ],
+      "animation": "juggle-arc",
+      "on_screen_text": [
+        "Three-ball cascade",
+        "Older adults",
+        "New skill"
+      ],
+      "claim_ids": [
+        "J1"
+      ],
+      "data_sources": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Training-induced%20brain%20structure%20changes%20in%20the%20elderly%22&format=json&resultType=core"
+      ],
+      "transition": "Cut.",
+      "start_s": 0,
+      "end_s": 4.133333333333334
+    },
+    {
+      "scene_id": "sc2",
+      "narration": "They were less skilled than twenty-year-olds.",
+      "main_point": "They became less proficient than 20-year-olds.",
+      "visual_objective": "Compare skill reached by 20-year-olds and older adults.",
+      "treatment": "skill-bars",
+      "background": "white",
+      "skill": "remotion story composition (GrayMatterStory)",
+      "assets": [
+        {
+          "id": "drawn-schematic",
+          "origin": "Drawn for this channel in stories/compositions.jsx; schematic, not from a source figure",
+          "licence": "Own work",
+          "source_url": "https://github.com/lumeierecollection-blip/youtube"
+        }
+      ],
+      "animation": "skill-bars",
+      "on_screen_text": [
+        "20-year-olds",
+        "Older adults"
+      ],
+      "claim_ids": [
+        "J1"
+      ],
+      "data_sources": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Training-induced%20brain%20structure%20changes%20in%20the%20elderly%22&format=json&resultType=core"
+      ],
+      "transition": "Cut to the brain.",
+      "start_s": 4.133333333333334,
+      "end_s": 6.133333333333334
+    },
+    {
+      "scene_id": "sc3",
+      "narration": "Grey matter changed in a visual area.",
+      "main_point": "Grey matter changed in area hMT/V5 of the visual cortex.",
+      "visual_objective": "Locate hMT/V5 on the side of the brain.",
+      "treatment": "lobe-locate",
+      "background": "white",
+      "skill": "remotion story composition (GrayMatterStory)",
+      "assets": [
+        {
+          "id": "gray728",
+          "origin": "Gray's Anatomy (1918), Henry Vandyke Carter: principal fissures and lobes of the cerebrum, viewed laterally",
+          "licence": "Public domain",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Gray728.png"
+        }
+      ],
+      "animation": "lobe-locate",
+      "on_screen_text": [
+        "Area hMT/V5",
+        "Middle temporal area of the visual cortex"
+      ],
+      "claim_ids": [
+        "J2"
+      ],
+      "data_sources": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Training-induced%20brain%20structure%20changes%20in%20the%20elderly%22&format=json&resultType=core"
+      ],
+      "transition": "Cut deeper.",
+      "start_s": 6.133333333333334,
+      "end_s": 10.6
+    },
+    {
+      "scene_id": "sc4",
+      "narration": "The hippocampus, which helps form memories, grew too.",
+      "main_point": "The left hippocampus showed a temporary grey matter increase.",
+      "visual_objective": "See the hippocampus highlighted and growing.",
+      "treatment": "hippocampus-grow",
+      "background": "white",
+      "skill": "remotion story composition (GrayMatterStory)",
+      "assets": [
+        {
+          "id": "gray739-emphasizing-hippocampus",
+          "origin": "Gray's Anatomy (1918), Henry Vandyke Carter, hippocampus emphasis by a Wikimedia Commons editor",
+          "licence": "Public domain",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Gray739-emphasizing-hippocampus.png"
+        }
+      ],
+      "animation": "hippocampus-grow",
+      "on_screen_text": [
+        "Hippocampus",
+        "Helps form new memories",
+        "+ grey matter",
+        "Left side"
+      ],
+      "claim_ids": [
+        "J3",
+        "J5"
+      ],
+      "data_sources": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Training-induced%20brain%20structure%20changes%20in%20the%20elderly%22&format=json&resultType=core",
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMCID:PMC3548359&format=json&resultType=core"
+      ],
+      "transition": "Cut.",
+      "start_s": 10.6,
+      "end_s": 14.766666666666667
+    },
+    {
+      "scene_id": "sc5",
+      "narration": "So did the nucleus accumbens, on both sides.",
+      "main_point": "The nucleus accumbens increased on both sides.",
+      "visual_objective": "See the nucleus accumbens marked in both hemispheres.",
+      "treatment": "both-sides",
+      "background": "white",
+      "skill": "remotion story composition (GrayMatterStory)",
+      "assets": [
+        {
+          "id": "drawn-schematic",
+          "origin": "Drawn for this channel in stories/compositions.jsx; schematic, not from a source figure",
+          "licence": "Own work",
+          "source_url": "https://github.com/lumeierecollection-blip/youtube"
+        }
+      ],
+      "animation": "both-sides",
+      "on_screen_text": [
+        "Nucleus accumbens",
+        "Both sides",
+        "Left",
+        "Right"
+      ],
+      "claim_ids": [
+        "J3"
+      ],
+      "data_sources": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Training-induced%20brain%20structure%20changes%20in%20the%20elderly%22&format=json&resultType=core"
+      ],
+      "transition": "Cut to the timeline.",
+      "start_s": 14.766666666666667,
+      "end_s": 18.866666666666667
+    },
+    {
+      "scene_id": "sc6",
+      "narration": "But those increases were temporary, as in younger learners.",
+      "main_point": "The increases were temporary, as earlier work suggested in young adults.",
+      "visual_objective": "Follow grey matter rising while learning, then falling back.",
+      "treatment": "grey-timeline",
+      "background": "white",
+      "skill": "remotion story composition (GrayMatterStory)",
+      "assets": [
+        {
+          "id": "gray728",
+          "origin": "Gray's Anatomy (1918), Henry Vandyke Carter: principal fissures and lobes of the cerebrum, viewed laterally",
+          "licence": "Public domain",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Gray728.png"
+        }
+      ],
+      "animation": "grey-timeline",
+      "on_screen_text": [
+        "Before",
+        "After learning",
+        "Later",
+        "Temporary"
+      ],
+      "claim_ids": [
+        "J3",
+        "J4"
+      ],
+      "data_sources": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Training-induced%20brain%20structure%20changes%20in%20the%20elderly%22&format=json&resultType=core"
+      ],
+      "transition": "End.",
+      "start_s": 18.866666666666667,
+      "end_s": 23.533333333333335
+    }
+  ]
+}
