@@ -15,6 +15,7 @@ on:
       whisper_model: { description: "faster-whisper model", default: "small" }
       retention_days: { description: "artifact retention for review bundles (1-90)", default: "3" }
       youtube_metadata: { description: "also run the YouTube metadata-only job", type: boolean, default: true }
+      competitor_window: { description: "competitor long-form scan 'channel_key:YYYY-MM-DD:YYYY-MM-DD' or 'channel_key:last30' (blank = skip)", default: "" }
   push:
     branches: ["claude/**", "reverse/**"]
     paths: ["reverse-engineering/run-request.json"]
@@ -34,6 +35,7 @@ jobs:
       whisper_model: ${{ steps.pick.outputs.whisper_model }}
       retention: ${{ steps.pick.outputs.retention }}
       youtube_metadata: ${{ steps.pick.outputs.youtube_metadata }}
+      competitor_window: ${{ steps.pick.outputs.competitor_window }}
     steps:
       - uses: actions/checkout@v4
       - id: pick
@@ -47,6 +49,7 @@ jobs:
           INPUT_WHISPER_MODEL: ${{ inputs.whisper_model }}
           INPUT_RETENTION_DAYS: ${{ inputs.retention_days }}
           INPUT_YOUTUBE_METADATA: ${{ inputs.youtube_metadata }}
+          INPUT_COMPETITOR_WINDOW: ${{ inputs.competitor_window }}
         run: python3 reverse-engineering/scripts/select_refs.py
 
   item:
@@ -165,9 +168,35 @@ jobs:
           path: ytmeta
           retention-days: 14
 
+  competitor-window:
+    # Long-form uploads of a channel's catalogued reference channels inside a date window, scored against each channel's own pre-window
+    # baseline. Official Data API only (same YOUTUBE_API_KEY), ~40 quota units for six channels, no downloads. Rules: scripts/competitor_window.py.
+    needs: select
+    if: needs.select.outputs.competitor_window != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect + score (BLOCKED, not FAIL, when the key is missing)
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          CW: ${{ needs.select.outputs.competitor_window }}
+        run: |
+          IFS=: read -r CK S E <<< "$CW"
+          if [ "$S" = last30 ] || [ -z "$S" ]; then E=$(date -u +%F); S=$(date -u -d '30 days ago' +%F); fi
+          python3 reverse-engineering/scripts/competitor_window.py "$CK" "$S" "$E" cw
+          cat cw/competitor-window.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || cat cw/status.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: competitor-window
+          path: cw
+          retention-days: 30
+
   aggregate:
     needs: [select, item, youtube-metadata]
-    if: ${{ !cancelled() && needs.select.result == 'success' }}
+    # nothing to aggregate when a run only asked for the competitor scan
+    if: ${{ !cancelled() && needs.select.result == 'success' && (needs.select.outputs.n != '0' || needs.select.outputs.youtube_metadata == 'true') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

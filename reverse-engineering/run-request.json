@@ -1,11 +1,15 @@
 {
-  "_run": 7,
+  "_run": 8,
   "channel_key": "",
-  "roles": ["owner-reference", "own-render"],
-  "ids": [],
+  "roles": [],
+  "ids": [
+    "none"
+  ],
   "max_items": 0,
   "force_analyze": false,
   "whisper_model": "small",
   "retention_days": 3,
-  "youtube_metadata": true
+  "youtube_metadata": false,
+  "_comment": "competitor long-form scan only: ids ['none'] matches no manifest item, so no media item or metadata job runs",
+  "competitor_window": "red-space-facts:2026-11-23:2026-12-23"
 }
