@@ -75,6 +75,6 @@ const screen = (t: number) => (
   </>
 );
 
-const bg = (t: number) => <Bleed k="throneS" t={t} t0={-0.6} pos="50% 50%" blur={5} dim={0.3} drift={0.08} />;
+const bg = (t: number) => <Bleed k="throneS" t={t} t0={-0.6} pos="50% 50%" blur={5} dim={0.3} />;
 
 export const Short: React.FC = () => <DFrame L={L} cam={cam} world={world} screen={screen} bgLayer={bg} />;
