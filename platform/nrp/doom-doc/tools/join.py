@@ -154,7 +154,9 @@ def main(OUT):
     script_words = set(norm for s in T["sentences"] for norm in re.sub(r"[^a-z0-9 ]", " ", s["text"].lower()).split())
     for b in aud.get("bites", {}).values(): script_words |= set(re.sub(r"[^a-z0-9 ]", " ", (b.get("words") or "").lower()).split())
     heard = re.sub(r"[^a-z0-9 ]", " ", " ".join(x["text"] for x in tr).lower()).split()
-    extra = [w for w in heard if w not in script_words and not w.isdigit()]
+    # the recogniser abbreviates titles, spells "Downey" its own way and writes spoken ordinals as figures; none is extra speech
+    same = {"dr": "doctor", "jr": "junior", "downie": "downey"}
+    extra = [w for w in heard if same.get(w, w) not in script_words and not re.fullmatch(r"[0-9]+(st|nd|rd|th)?", w)]
     C["words_not_in_script"] = extra[:80]; C["extra_word_count"] = len(extra)
     C["asr_issues"] = T.get("asr_issues", []); C["asr_spelling_variants"] = T.get("asr_spelling_variants", [])
     qa["placed_effects"] = placed; qa["bites"] = T["bites"]; qa["gaps"] = T["gaps"]
