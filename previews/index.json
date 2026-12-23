@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-23T11:16:52.269Z",
+  "rebuilt_at": "2026-12-23T11:16:54.669Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -118,21 +118,21 @@
     {
       "key": "hidden-past",
       "agent": "agent-hidden-past",
-      "stage": "failed",
-      "status": "failed",
-      "at": "2026-12-23T11:16:51.607Z",
-      "branch": "preview/hidden-past-northwest-angle-us",
+      "stage": "research_complete",
+      "status": "ok",
+      "at": "2026-12-23T11:16:54.281Z",
+      "branch": "preview/hidden-past-kleinwalsertal-us",
       "commit": "8949f367",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51318360351#artifacts)",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51318356105#artifacts)",
       "sheet": "",
       "scenes": "",
       "voice": "",
       "script": "",
       "plan": "",
       "qa": "",
-      "blocker": "https://www.exploreminnesota.com/regions/north-lakes/northwest-angle -> 403",
-      "lastOk": "2026-12-23T11:16:41.817Z",
-      "run": "run-51318360351-1"
+      "blocker": "",
+      "lastOk": "2026-12-23T11:16:54.281Z",
+      "run": "run-51318356105-1"
     },
     {
       "key": "red-space-facts",
