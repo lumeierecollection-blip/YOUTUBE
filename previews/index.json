@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-23T12:05:32.018Z",
+  "rebuilt_at": "2026-12-23T12:05:33.745Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -118,12 +118,12 @@
     {
       "key": "hidden-past",
       "agent": "agent-hidden-past",
-      "stage": "script_approved",
-      "status": "pending",
-      "at": "2026-12-23T12:05:27.054Z",
-      "branch": "preview/hidden-past-jungholz-us",
+      "stage": "blueprint_complete",
+      "status": "ok",
+      "at": "2026-12-23T12:05:33.509Z",
+      "branch": "preview/hidden-past-baarle-us",
       "commit": "59f2d8af",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51327399394#artifacts)",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51327405445#artifacts)",
       "sheet": "",
       "scenes": "",
       "voice": "",
@@ -131,8 +131,8 @@
       "plan": "",
       "qa": "",
       "blocker": "",
-      "lastOk": "2026-12-23T12:05:25.880Z",
-      "run": "run-51327399394-1"
+      "lastOk": "2026-12-23T12:05:33.509Z",
+      "run": "run-51327405445-1"
     },
     {
       "key": "red-space-facts",
