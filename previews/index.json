@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-23T13:45:36.615Z",
+  "rebuilt_at": "2026-12-23T13:47:19.285Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -118,21 +118,21 @@
     {
       "key": "hidden-past",
       "agent": "agent-hidden-past",
-      "stage": "failed",
-      "status": "failed",
-      "at": "2026-12-23T13:45:36.066Z",
-      "branch": "preview/hidden-past-campione-us",
+      "stage": "render_complete",
+      "status": "ok",
+      "at": "2026-12-23T13:47:17.806Z",
+      "branch": "preview/hidden-past-baarle-us",
       "commit": "56ace876",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51344089265#artifacts)",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51344083185#artifacts)",
       "sheet": "",
       "scenes": "",
       "voice": "",
       "script": "",
-      "plan": "",
+      "plan": "[scene-plan.json](hidden-past/run-51344083185-1/scene-plan.json)",
       "qa": "",
-      "blocker": "https://www.thelocal.it/20190526/high-stakes-for-enclave-as-europes-biggest-casino-goes-bust -> 403",
-      "lastOk": "2026-12-23T13:45:32.435Z",
-      "run": "run-51344089265-2"
+      "blocker": "",
+      "lastOk": "2026-12-23T13:47:17.806Z",
+      "run": "run-51344083185-1"
     },
     {
       "key": "red-space-facts",
