@@ -175,6 +175,8 @@ jobs:
     if: needs.select.outputs.competitor_window != ''
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: write   # only to commit the report back on claude/** and reverse/** branches (never main)
     steps:
       - uses: actions/checkout@v4
       - name: Collect + score (BLOCKED, not FAIL, when the key is missing)
@@ -186,6 +188,14 @@ jobs:
           if [ "$S" = last30 ] || [ -z "$S" ]; then E=$(date -u +%F); S=$(date -u -d '30 days ago' +%F); fi
           python3 reverse-engineering/scripts/competitor_window.py "$CK" "$S" "$E" cw
           cat cw/competitor-window.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || cat cw/status.json >> "$GITHUB_STEP_SUMMARY"
+          echo "===== competitor-window.md"; cat cw/competitor-window.md 2>/dev/null; echo "===== competitor-window.json"; cat cw/competitor-window.json 2>/dev/null; echo "===== end"
+          echo "CW_DIR=reverse-engineering/competitor-window/${CK}_${S}_${E}" >> "$GITHUB_ENV"
+      - name: Keep the report in the repo (branch runs only; the scheduled main run keeps the artifact only)
+        if: github.event_name == 'push' && (startsWith(github.ref_name, 'claude/') || startsWith(github.ref_name, 'reverse/'))
+        run: |
+          mkdir -p "$CW_DIR" && cp cw/* "$CW_DIR"/
+          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add "$CW_DIR" && git commit -q -m "competitor-window report: $CW_DIR (run ${{ github.run_id }})" && git push origin HEAD:${{ github.ref_name }} || echo "nothing committed"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
