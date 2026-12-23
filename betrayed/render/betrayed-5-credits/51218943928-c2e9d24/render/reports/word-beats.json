@@ -1,0 +1,52 @@
+{
+  "missing": [],
+  "beats": [
+    {
+      "scene": "hook",
+      "start": 0,
+      "pl": 0.56,
+      "en": 2.4
+    },
+    {
+      "scene": "acdc",
+      "start": 3.38,
+      "ba": 0.3,
+      "ac": 1.38
+    },
+    {
+      "scene": "caps",
+      "start": 5.920000000000001,
+      "al": 0.1,
+      "ma": 0.94,
+      "mf": 1.82
+    },
+    {
+      "scene": "persona",
+      "start": 9.48,
+      "pe": 1.24,
+      "do": 2.06
+    },
+    {
+      "scene": "salute",
+      "start": 12.08,
+      "sa": 1.78,
+      "pa": 2.32,
+      "pr": 3.66,
+      "ca": 4.38
+    },
+    {
+      "scene": "hulk",
+      "start": 17.44,
+      "hu": 1.22,
+      "di": 2.42,
+      "fi": 3.88
+    },
+    {
+      "scene": "battle",
+      "start": 22.36,
+      "de": 0.02,
+      "ba": 1.62,
+      "se": 2.52
+    }
+  ]
+}

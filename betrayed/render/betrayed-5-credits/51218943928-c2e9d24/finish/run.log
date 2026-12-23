@@ -1,0 +1,34 @@
+[0;93m2026-12-23 01:37:55.731550180 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+{
+ "music_candidates": [
+  {
+   "slot": "MUSIC_SUSPENSE_STEM",
+   "title": "Suspense and Tension-stem-10-30sec",
+   "creator": "3minutetunes",
+   "library_licence": "by 3.0",
+   "openverse_licence": "by 3.0",
+   "page": "https://www.jamendo.com/track/1172858",
+   "licence_checked_at_openverse": true
+  }
+ ],
+ "picture_identical_to_render": true,
+ "loudness": {
+  "integrated_lufs": -16.28,
+  "true_peak_dbtp": -3.06
+ },
+ "voice_mean_db_in_sentence_4": -20.5,
+ "music_mean_db_in_sentence_4": -44.8,
+ "music_below_voice_db": 24.3,
+ "final_transcript": "Here's what plays after Avengers, Doomsday Ends. First, Back in Black by ACDC, then All Caps by Madvillain, MF Doom and Madlib. MF Doom built his whole persona on Dr. Doom. Mid credits, the film salutes Patrick Stewart, our professor, our captain. After the credits, a red Hulk rides a red dinosaur across a green field. Den of Geek ties it to Doom's battle world from Secret Wars.",
+ "words_not_in_script": [
+  "battle",
+  "world"
+ ],
+ "music": {
+  "title": "Suspense and Tension-stem-10-30sec",
+  "creator": "3minutetunes",
+  "licence": "CC BY 3.0",
+  "source_page": "https://www.jamendo.com/track/1172858",
+  "openverse_id": "cd3d51e0-7e5a-4f72-ad17-aa1b3f52dd29"
+ }
+}
