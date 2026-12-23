@@ -1,0 +1,59 @@
+{
+  "note": "Labels each scene must show, from the scene data the composition renders.",
+  "scenes": [
+    {
+      "scene_id": "sc1",
+      "treatment": "juggle-arc",
+      "labels": {
+        "structure": "Hands and visual tracking",
+        "function_or_process": "Learning three-ball juggling",
+        "evidence_status": "ESTABLISHED: Observed, one study"
+      }
+    },
+    {
+      "scene_id": "sc2",
+      "treatment": "skill-bars",
+      "labels": {
+        "structure": "Skill level",
+        "function_or_process": "Proficiency by age group",
+        "evidence_status": "ESTABLISHED: Compared in the study"
+      }
+    },
+    {
+      "scene_id": "sc3",
+      "treatment": "lobe-locate",
+      "labels": {
+        "structure": "Area hMT/V5",
+        "function_or_process": "Grey matter change with learning",
+        "evidence_status": "ASSOCIATION: Change linked to learning"
+      }
+    },
+    {
+      "scene_id": "sc4",
+      "treatment": "hippocampus-grow",
+      "labels": {
+        "structure": "Hippocampus (left)",
+        "function_or_process": "Temporary grey matter increase",
+        "evidence_status": "ASSOCIATION: Structural MRI, one study"
+      }
+    },
+    {
+      "scene_id": "sc5",
+      "treatment": "both-sides",
+      "labels": {
+        "structure": "Nucleus accumbens (both sides)",
+        "function_or_process": "Temporary grey matter increase",
+        "evidence_status": "ASSOCIATION: Structural MRI, one study"
+      }
+    },
+    {
+      "scene_id": "sc6",
+      "treatment": "grey-timeline",
+      "labels": {
+        "structure": "hMT/V5, hippocampus, nucleus accumbens",
+        "function_or_process": "Increase, then decrease",
+        "evidence_status": "ASSOCIATION: Temporary, older and younger learners"
+      }
+    }
+  ]
+}
