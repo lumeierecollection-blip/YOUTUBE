@@ -21,7 +21,7 @@ const V = (text, claim_ids = []) => ({ text, claim_ids });
 const ED = (text) => ({ ...V(text), allow_no_claim: true });
 const NR = { allow_no_claim: true, editorial: "closing line, not a factual claim" };
 const VOICE = "en-US-AndrewNeural";
-const STYLE = "Brisk, curious and conversational, like an American YouTube geography explainer pointing at a map, in a natural American English accent, brisk at about 200 words a minute, short natural pauses between sentences";
+const STYLE = "Brisk, curious and conversational, like an American YouTube geography explainer pointing at a map, in a natural American English accent, brisk at about 185 words a minute, short natural pauses between sentences";
 // A claim: its text, then [sourceKey, exact fragment] pairs. The first non-Wikipedia source is recorded as the claim's source.
 const mk = (SRC) => (claim_id, text, ...pairs) => {
   const first = SRC[(pairs.find(([k]) => !SRC[k].api) || pairs[0])[0]];
@@ -40,7 +40,7 @@ const NWA_SRC = {
 };
 const nw = mk(NWA_SRC);
 const NWA_CLAIMS = [
-  nw("N1", "The Northwest Angle is farther north than any other part of the contiguous United States.", ["mn", "farther north than any other part of the contiguous United States"], ["wi", "the only place in the contiguous United States north of the 49th parallel"]),
+  nw("N1", "The Northwest Angle is farther north than any other part of the contiguous United States.", ["mn", "farther north than any other part of the contiguous United States"]),
   nw("N2", "To drive to the Angle from the rest of Minnesota you go through Canada and back, entering Manitoba near Roseau and Warroad.", ["mpr", "go through Canada and back"], ["mpr", "enter Manitoba from Minnesota near Roseau and Warroad"]),
   nw("N3", "The negotiators relied on a map by John Mitchell.", ["mn", "They accepted map maker John Mitchell"]),
   nw("N4", "The 1783 Treaty of Paris ran the boundary through the Lake of the Woods to its most northwestern point, then due west to the Mississippi.", ["paris", "thence through the said lake to the most northwesternmost point thereof"], ["paris", "from thence on a due west course to the river Mississippi"]),
@@ -91,14 +91,12 @@ const NWA_META = {
 const JU_SRC = {
   tt: { id: "tannheimertal-jungholz", url: "https://www.tannheimertal.com/en/my-valley/villages/jungholz", name: "Tannheimer Tal Tourism, Jungholz" },
   he: { id: "hidden-europe-jungholz", url: "https://hiddeneurope.eu/divided-loyalties-jungholz", name: "hidden europe magazine, Divided loyalties: Jungholz" },
-  ao: { id: "atlas-obscura-jungholz", url: "https://www.atlasobscura.com/places/the-jungholz-quadripoint-jungholz-austria", name: "Atlas Obscura, The Jungholz Quadripoint" },
   wi: { id: "wiki-jungholz", url: "https://en.wikipedia.org/wiki/Jungholz", api: "Jungholz" },
 };
 const ju = mk(JU_SRC);
 const JU_CLAIMS = [
-  ju("J1", "Jungholz meets the rest of Austria at a single point, the summit of the Sorgschrofen.", ["ao", "meet at an infinitesimally small point at the summit of the mountain"], ["wi", "connected to the rest of Austria by a single point"], ["wi", "at the summit of the mountain Sorgschrofen"]),
-  ju("J2", "Residents cannot travel to the rest of Austria without leaving Austria; access is only via Germany.", ["ao", "cannot physically travel from their homes to the rest of their country without leaving Austria"], ["wi", "access is only possible via Germany"]),
-  ju("J3", "At the summit the borders form quadrants: Germany to the east and west, Austria to the north and south.", ["ao", "quadrants of Germany"]),
+  ju("J1", "Jungholz meets the rest of Austria at a single point, the summit of the Sorgschrofen.", ["he", "no connection with the rest of Austria"], ["wi", "connected to the rest of Austria by a single point"], ["wi", "at the summit of the mountain Sorgschrofen"]),
+  ju("J2", "Jungholz is surrounded by the Allgau in Germany, so access is only via Germany.", ["tt", "surrounded by the Allg"], ["wi", "access is only possible via Germany"]),
   ju("J5", "About 300 people live in Jungholz (population 311), a piece of Tyrol surrounded by the Allgau.", ["tt", "Population: 311"], ["tt", "surrounded by the Allg"]),
   ju("J6", "Before the euro, Jungholz did most of its business in German marks.", ["he", "did most of its business in German marks"], ["wi", "used the Deutsche Mark instead of the Austrian schilling"]),
   ju("J7", "Jungholz has both German and Austrian postal codes.", ["he", "both German and Austrian postal codes"], ["wi", "Letters to Jungholz can be addressed with either a German or an Austrian postal code"]),
@@ -109,18 +107,15 @@ const JU_FILLS = (o = 0.5) => [{ k: "fill", geo: "jungholz", color: C.zone, outl
 const JU_SLOTS = [
   { id: "hook", scene: 0, variants: [V("This village in Austria only touches the rest of Austria at one single point, the top of this mountain.", ["J1"]), V("This Austrian village touches the rest of Austria at just one point, this mountaintop.", ["J1"])] },
   { id: "road", scene: 1, variants: [V("So every road out of town runs through Germany first.", ["J2"])] },
-  { id: "quad", scene: 2, variants: [V("Right on the summit, the border splits into four quarters, Germany on two sides and Austria on the other two.", ["J3"]), V("On the summit, Germany and Austria meet in four quarters.", ["J3"])] },
-  { id: "people", scene: 3, variants: [V("Today only about 300 people live here, almost completely surrounded by Germany.", ["J5", "J2"]), V("Only about 300 people live here.", ["J5"])] },
-  { id: "mark", scene: 4, optional: true, variants: [V("Before the euro, the village did most of its business in German marks.", ["J6"])] },
-  { id: "zip", scene: 5, variants: [V("And it still has two zip codes, one German and one Austrian.", ["J7"]), V("It even has a German and an Austrian zip code.", ["J7"])] },
+  { id: "people", scene: 2, variants: [V("Today only about 300 people live here, surrounded by Germany on almost every side.", ["J5", "J2"]), V("Only about 300 people live here.", ["J5"])] },
+  { id: "mark", scene: 3, optional: true, variants: [V("Before the euro, the village did most of its business in German marks.", ["J6"])] },
+  { id: "zip", scene: 4, variants: [V("And it still has two zip codes, one German and one Austrian.", ["J7"]), V("It even has a German and an Austrian zip code.", ["J7"])] },
 ];
 const JU_SCENES = [
   { kind: "hook", objective: "Close on the Sorgschrofen summit: Jungholz (red) and the rest of Austria (blue) touching at one point", background: "satellite imagery", cam: { at: SUMMIT, z: 13.6 },
     overlays: [...JU_FILLS(0.5), { k: "point", at: SUMMIT, color: C.route, pulse: true, t: 0.6 }, L(SUMMIT, "Sorgschrofen summit", "place", 0.9, 44), L(JU, "Jungholz, Austria", "zone", 0.4, -40)] },
   { kind: "road", objective: "Pull out; the computed road from Jungholz to Schattwald drawn through Germany", background: "satellite imagery", cam: { at: [JU_CENTRE[0], JU_CENTRE[1] + 0.014], z: 11.9 },
     overlays: [...JU_FILLS(0.4), { k: "line", geo: "jungholzRoute", color: C.route, width: 7, d: 2.2, t: 0.2, arrow: true }, L(SCHW, "Rest of Austria", "place", 1.0, 40), L([JU_MID[0] - 0.03, JU_MID[1]], "Germany", "country", 0.6)] },
-  { kind: "quad", objective: "The summit again, tighter: Germany east and west, Austria north and south", background: "satellite imagery", cam: { at: SUMMIT, z: 14.4 },
-    overlays: [...JU_FILLS(0.5), { k: "point", at: SUMMIT, color: C.route, pulse: true, t: 0.2 }, L([SUMMIT[0] + 0.01, SUMMIT[1]], "Germany", "country", 0.5), L([SUMMIT[0] - 0.01, SUMMIT[1]], "Germany", "country", 0.8), L([SUMMIT[0], SUMMIT[1] + 0.006], "Austria", "country", 1.1), L([SUMMIT[0], SUMMIT[1] - 0.006], "Austria", "country", 1.4)] },
   { kind: "people", objective: "The village close up with its population", background: "satellite imagery", cam: { at: JU, z: 14.0 },
     overlays: [JU_FILLS(0.35)[0], L(JU, "About 300 people", "zone", 0.4, -40)] },
   { kind: "mark", objective: "The village with the currency label", background: "satellite imagery", cam: { at: JU, z: 13.4 },
@@ -131,20 +126,19 @@ const JU_SCENES = [
 const JU_META = {
   title: "This Village Touches Its Own Country at One Point",
   description: "Jungholz, in Austria's Tyrol, touches the rest of Austria at a single point, the summit of the Sorgschrofen, so the way out runs through Germany. About 300 people live there, and it has both German and Austrian postal codes."
-    + credits([JU_SRC.ao.url, JU_SRC.he.url, JU_SRC.tt.url]) + "\nBoundaries and route: © OpenStreetMap contributors (ODbL); the road shown is a computed route.\n\n#Shorts #geography #maps #Austria #HiddenPast",
+    + credits([JU_SRC.he.url, JU_SRC.tt.url]) + "\nBoundaries and route: © OpenStreetMap contributors (ODbL); the road shown is a computed route.\n\n#Shorts #geography #maps #Austria #HiddenPast",
   tags: ["Jungholz", "Austria", "Germany", "Tyrol", "Sorgschrofen", "border", "exclave", "geography", "maps", "Hidden Past"],
 };
 
 // ---------------------------------------------------------------- Baarle, Belgium and the Netherlands
 const BA_SRC = {
   bt: { id: "brussels-times-baarle", url: "https://www.brusselstimes.com/art-culture/1987760/hidden-belgium-the-house-with-a-border-running-through-the-front-door/", name: "The Brussels Times, Hidden Belgium: the house with a border through the front door" },
-  gem: { id: "baarle-hertog-municipality-enclaves", url: "https://www.baarle-hertog.be/30-enclaves", name: "Municipality of Baarle-Hertog, 30 enclaves" },
   vb: { id: "visit-baarle-history", url: "https://www.visitbaarle.com/informatie/geschiedenis", name: "Visit Baarle (tourist office), Geschiedenis" },
   wi: { id: "wiki-baarle-hertog", url: "https://en.wikipedia.org/wiki/Baarle-Hertog", api: "Baarle-Hertog" },
 };
 const ba = mk(BA_SRC);
 const BA_CLAIMS = [
-  ba("A1", "There are 22 Belgian enclaves inside the Netherlands.", ["bt", "22 tiny Belgian enclaves are located within the Netherlands"], ["gem", "De 22 Belgische enclaves van Baarle-Hertog zijn volledig omringd door het Nederlandse Baarle-Nassau"], ["wi", "there are 22 Belgian exclaves fully within the Netherlands"]),
+  ba("A1", "There are 22 Belgian enclaves inside the Netherlands.", ["bt", "22 tiny Belgian enclaves are located within the Netherlands"], ["wi", "there are 22 Belgian exclaves fully within the Netherlands"]),
   ba("A2", "Seven Dutch enclaves sit inside the Belgian enclaves.", ["bt", "seven Dutch enclaves sitting inside the Belgian enclaves"], ["wi", "There are also seven Dutch enclaves within the Belgian exclaves"]),
   ba("A3", "The split goes back to 1198, when the lord of Breda sided with the Duke of Brabant; that seeded the enclaves.", ["vb", "kiest in 1198 de zijde van de hertog van Brabant"], ["vb", "kiem van de enclavesituatie"], ["wi", "between the Lords of Breda and the Dukes of Brabant"]),
   ba("A4", "The border between the Netherlands and Belgium was set in 1843, around the cluster of enclaves.", ["vb", "in 1843 de grens tussen Nederland en Belgi"], ["vb", "Daar bevond zich immers een cluster van enclaves"], ["wi", "the Treaty of Maastricht in 1843"]),
@@ -180,7 +174,7 @@ const BA_SCENES = [
 const BA_META = {
   title: "Why Belgium Is Scattered Inside the Netherlands",
   description: "Baarle-Hertog is made of 22 Belgian enclaves inside the Netherlands, with seven Dutch enclaves inside those. The patchwork goes back to a medieval feud in 1198; when the border was set in 1843 it had to go around the cluster, and at one house it runs straight through the front door."
-    + credits([BA_SRC.gem.url, BA_SRC.vb.url, BA_SRC.bt.url]) + "\nBoundaries: © OpenStreetMap contributors (ODbL).\n\n#Shorts #geography #maps #Belgium #HiddenPast",
+    + credits([BA_SRC.vb.url, BA_SRC.bt.url]) + "\nBoundaries: © OpenStreetMap contributors (ODbL).\n\n#Shorts #geography #maps #Belgium #HiddenPast",
   tags: ["Baarle-Hertog", "Baarle-Nassau", "enclave", "Belgium", "Netherlands", "border", "geography", "maps", "Hidden Past"],
 };
 
@@ -188,17 +182,14 @@ const BA_META = {
 const CA_SRC = {
   tl: { id: "the-local-campione-2019", url: "https://www.thelocal.it/20190526/high-stakes-for-enclave-as-europes-biggest-casino-goes-bust", name: "The Local Italy (AFP), High stakes for enclave as Europe's biggest casino goes bust (2019)" },
   lp: { id: "lonely-planet-campione", url: "https://www.lonelyplanet.com/news/swiss-city-to-italy", name: "Lonely Planet, Campione d'Italia" },
-  hls: { id: "hls-campione", url: "https://hls-dhs-dss.ch/it/articles/007038/", name: "Historical Dictionary of Switzerland (HLS/DSS), Campione d'Italia, by Marco Dubini" },
   wi: { id: "wiki-campione", url: "https://en.wikipedia.org/wiki/Campione_d%27Italia", api: "Campione d'Italia" },
 };
 const ca = mk(CA_SRC);
 const CA_CLAIMS = [
-  ca("C1", "Campione d'Italia is an Italian enclave inside Switzerland, in the canton of Ticino.", ["tl", "sovereign Italian territory inside southern Switzerland"], ["lp", "an Italian enclave in Switzerland"], ["hls", "Enclave it. in territorio ticinese"], ["wi", "it is an enclave surrounded by the Swiss canton of Ticino"]),
-  ca("C2", "It lies on the east shore of Lake Lugano, 10 km (about 6 miles) from Lugano.", ["hls", "situato sulla sponda orientale del lago di Lugano, a 10 km da Lugano"]),
-  ca("C3", "In 777 Totone, a Lombard merchant, gave all his property there to the Milan monastery of Sant'Ambrogio.", ["hls", "entrò nella storia nel 777 quando Totone"], ["hls", "donò tutti i suoi beni al monastero milanese di S. Ambrogio"]),
-  ca("C4", "Switzerland asked in vain, in 1800 and 1815, to annex Campione to Ticino.", ["hls", "La Svizzera chiese invano a più riprese l'annessione di C. al Ticino (1800, 1815)"]),
+  ca("C1", "Campione d'Italia is an Italian enclave inside Switzerland, in the canton of Ticino.", ["tl", "sovereign Italian territory inside southern Switzerland"], ["lp", "an Italian enclave in Switzerland"], ["wi", "it is an enclave surrounded by the Swiss canton of Ticino"]),
+  ca("C2", "It is on the shores of Lake Lugano and covers about one square kilometre.", ["lp", "is located on the shores of Lake Lugano"], ["tl", "one-square-kilometre sovereign Italian territory"]),
   ca("C5", "Its roughly 2,000 inhabitants pay taxes to Italy, but almost everything else is Swiss, including the currency.", ["tl", "1,961 inhabitants"], ["lp", "around 2000 residents"], ["tl", "Inhabitants pay taxes to Italy, but almost everything else is Swiss"], ["tl", "including the currency"]),
-  ca("C6", "Its main source of income, a giant casino, went bankrupt.", ["tl", "its main source of income"], ["tl", "went bankrupt"], ["lp", "which went bankrupt"]),
+  ca("C6", "Its main source of income, a giant casino designed by the Swiss architect Mario Botta and called Europe's biggest, went bankrupt.", ["tl", "its main source of income"], ["tl", "biggest casino"], ["lp", "designed by Swiss architect Mario Botta, which went bankrupt"]),
   ca("C7", "From 1 January 2020 it became part of the EU customs area.", ["lp", "carried out starting 1 January 2020"], ["tl", "part of the European Union customs area"]),
 ];
 const CA_C = (() => { const b = GEO_CA.campione_bbox; return [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]; })(), LANZO = GEO_CA.coords["Lanzo d'Intelvi"];
@@ -206,22 +197,16 @@ const CA_WIDE = [(CA_C[0] + LANZO[0]) / 2, (CA_C[1] + LANZO[1]) / 2];
 const CA_FILL = (o = 0.5) => ({ k: "fill", geo: "campione", color: C.zone, outline: C.guide, opacity: o, keep: true, t: 0.1 });
 const CA_SLOTS = [
   { id: "hook", scene: 0, variants: [V("This town is completely surrounded by Switzerland, but it's actually part of Italy.", ["C1"]), V("This town is surrounded by Switzerland, but it's part of Italy.", ["C1"])] },
-  { id: "where", scene: 1, variants: [V("It sits on Lake Lugano, about six miles from the Swiss city of Lugano.", ["C2"]), V("It's on Lake Lugano, about six miles from Lugano.", ["C2"])] },
-  { id: "777", scene: 2, variants: [V("Its story starts in 777, when its owner gave everything here to a monastery in Milan.", ["C3"]), V("In 777, its owner gave it all to a monastery in Milan.", ["C3"])] },
-  { id: "swiss", scene: 3, variants: [V("Switzerland asked to annex it in 1800, and again in 1815, and got nowhere.", ["C4"]), V("Switzerland asked to annex it twice, and got nowhere.", ["C4"])] },
-  { id: "money", scene: 4, variants: [V("Its roughly 2,000 residents pay taxes to Italy, but almost everything else is Swiss, even the money.", ["C5"]), V("Its 2,000 residents pay Italian taxes, but almost everything else is Swiss.", ["C5"])] },
-  { id: "casino", scene: 5, optional: true, variants: [V("Its giant casino was its main source of income, until it went bankrupt.", ["C6"])] },
-  { id: "end", scene: 6, variants: [V("Then in January 2020, it joined the EU's customs area, while still surrounded by Switzerland.", ["C7", "C1"]), V("In 2020 it joined the EU customs area, still inside Switzerland.", ["C7", "C1"])] },
+  { id: "where", scene: 1, variants: [V("It sits on the shore of Lake Lugano, and the whole thing is less than half a square mile.", ["C2"]), V("It's on Lake Lugano, and it's less than half a square mile.", ["C2"])] },
+  { id: "money", scene: 2, variants: [V("Its roughly 2,000 residents pay taxes to Italy, but almost everything else is Swiss, even the money.", ["C5"]), V("Its 2,000 residents pay Italian taxes, but almost everything else is Swiss.", ["C5"])] },
+  { id: "casino", scene: 3, variants: [V("Its main source of income was a giant casino designed by a Swiss architect, until it went bankrupt.", ["C6"]), V("Its giant casino paid the bills, until it went bankrupt.", ["C6"])] },
+  { id: "end", scene: 4, variants: [V("Then in January 2020, it joined the EU's customs area, while still surrounded by Switzerland.", ["C7", "C1"]), V("In 2020 it joined the EU customs area, still inside Switzerland.", ["C7", "C1"])] },
 ];
 const CA_SCENES = [
   { kind: "hook", objective: "Close on Campione filled red on the lake shore, Switzerland labelled around it", background: "satellite imagery", cam: { at: [CA_C[0], CA_C[1] + 0.006], z: 13.4 },
     overlays: [CA_FILL(0.5), L(CA_C, "Campione d'Italia, Italy", "zone", 0.3, -40), L([CA_C[0] + 0.02, CA_C[1] - 0.014], "Switzerland", "country", 0.9), L([CA_C[0] - 0.014, CA_C[1] + 0.02], "Switzerland", "country", 1.2)] },
   { kind: "where", objective: "Pull out over Lake Lugano", background: "satellite imagery", cam: { at: CA_WIDE, z: 11.6 },
-    overlays: [CA_FILL(0.5), L([CA_C[0] - 0.02, CA_C[1] - 0.01], "Lake Lugano", "water", 0.4), L([CA_C[0] + 0.03, CA_C[1] + 0.04], "Switzerland", "country", 0.8)] },
-  { kind: "777", objective: "Back down to the town with the year", background: "satellite imagery", cam: { at: [CA_C[0], CA_C[1] + 0.006], z: 13.6 },
-    overlays: [CA_FILL(0.4), L(CA_C, "777: given to a monastery in Milan", "zone", 0.5, -40)] },
-  { kind: "swiss", objective: "The town ringed by Switzerland, with the two refused requests", background: "satellite imagery", cam: { at: [CA_C[0], CA_C[1] + 0.004], z: 13.0 },
-    overlays: [CA_FILL(0.45), L(CA_C, "Swiss requests: 1800, 1815", "zone", 0.5, -40), L([CA_C[0] + 0.025, CA_C[1] + 0.02], "Switzerland", "country", 0.9)] },
+    overlays: [CA_FILL(0.5), L([CA_C[0] - 0.02, CA_C[1] - 0.01], "Lake Lugano", "water", 0.4), L(CA_C, "Less than 0.5 sq mi (1 km²)", "zone", 1.2, -40), L([CA_C[0] + 0.03, CA_C[1] + 0.04], "Switzerland", "country", 0.8)] },
   { kind: "money", objective: "The town with the population and currency", background: "satellite imagery", cam: { at: [CA_C[0], CA_C[1] + 0.006], z: 13.8 },
     overlays: [CA_FILL(0.35), L(CA_C, "About 2,000 people", "zone", 0.4, -40), L([CA_C[0], CA_C[1] - 0.004], "Taxes: Italy · Money: Swiss", "place", 1.4, 40)] },
   { kind: "casino", objective: "The lakefront with the casino label", background: "satellite imagery", cam: { at: [CA_C[0], CA_C[1] + 0.004], z: 14.2 },
@@ -231,8 +216,8 @@ const CA_SCENES = [
 ];
 const CA_META = {
   title: "This Italian Town Is Surrounded by Switzerland",
-  description: "Campione d'Italia is an Italian enclave on Lake Lugano, surrounded by Switzerland. Switzerland asked to annex it in 1800 and 1815 without success; its residents pay taxes to Italy but almost everything else is Swiss, and in 2020 it joined the EU customs area."
-    + credits([CA_SRC.hls.url, CA_SRC.tl.url, CA_SRC.lp.url]) + "\nBoundaries: © OpenStreetMap contributors (ODbL).\n\n#Shorts #geography #maps #Italy #HiddenPast",
+  description: "Campione d'Italia is an Italian enclave on Lake Lugano, surrounded by Switzerland. Its residents pay taxes to Italy but almost everything else is Swiss; its giant casino went bankrupt, and in 2020 it joined the EU customs area."
+    + credits([CA_SRC.tl.url, CA_SRC.lp.url]) + "\nBoundaries: © OpenStreetMap contributors (ODbL).\n\n#Shorts #geography #maps #Italy #HiddenPast",
   tags: ["Campione d'Italia", "enclave", "Italy", "Switzerland", "Lake Lugano", "border", "geography", "maps", "Hidden Past"],
 };
 
@@ -260,7 +245,7 @@ const KW_SLOTS = [
   { id: "foot", scene: 1, variants: [V("From the rest of Austria, you can only get here on foot, over high mountain passes.", ["K2"]), V("From Austria, you'd have to hike over the mountains.", ["K2"])] },
   { id: "road", scene: 2, variants: [V("Instead, its road runs north into Germany, to the town of Oberstdorf.", ["K1"]), V("Its road runs north, to Oberstdorf in Germany.", ["K1"])] },
   { id: "walser", scene: 3, optional: true, variants: [V("It was settled by emigrants from Switzerland's Valais region, the Walser.", ["K4"])] },
-  { id: "money", scene: 4, variants: [V("And from 1891, it was part of Germany's economy, with the German mark as its money.", ["K5"]), V("From 1891, it even used the German mark.", ["K5"])] },
+  { id: "money", scene: 2, variants: [V("And from 1891, it was part of Germany's economy, with the German mark as its money.", ["K5"]), V("From 1891, it even used the German mark.", ["K5"])] },
   { id: "end", scene: 5, variants: [V("Even its post offices have two zip codes, one Austrian and one German.", ["K6"]), V("Its post offices have both an Austrian and a German zip code.", ["K6"])] },
 ];
 const KW_SCENES = [
