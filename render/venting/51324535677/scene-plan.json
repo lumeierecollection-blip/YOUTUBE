@@ -1,6 +1,6 @@
 {
   "channel": "dopamine-loop",
-  "production_run": "hooks-venting-51321472260",
+  "production_run": "hooks-venting-51324535677",
   "format": "short",
   "scenes": [
     {
@@ -15,7 +15,7 @@
         "B3"
       ],
       "start_s": 0,
-      "end_s": 7.466666666666667
+      "end_s": 7.033333333333333
     },
     {
       "scene_id": "s2",
@@ -28,8 +28,8 @@
       "claim_ids": [
         "B1"
       ],
-      "start_s": 7.466666666666667,
-      "end_s": 12.666666666666666
+      "start_s": 7.033333333333333,
+      "end_s": 11.633333333333333
     },
     {
       "scene_id": "s3",
@@ -44,8 +44,8 @@
         "B2",
         "B3"
       ],
-      "start_s": 12.666666666666666,
-      "end_s": 23.233333333333334
+      "start_s": 11.633333333333333,
+      "end_s": 20.633333333333333
     },
     {
       "scene_id": "s4",
@@ -56,8 +56,8 @@
       "background": "dark room warming",
       "skill": "remotion",
       "claim_ids": [],
-      "start_s": 23.233333333333334,
-      "end_s": 28.1
+      "start_s": 20.633333333333333,
+      "end_s": 25.8
     }
   ]
 }
