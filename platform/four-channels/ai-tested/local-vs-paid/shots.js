@@ -29,6 +29,11 @@ function price(c, id, from, to) {
   label(IX.src[id]);
   return m;
 }
+/** A picture set back from the frame edges, so that words sit beside it and not on it. */
+function framed(im, r, x = 133, y = 0, h = 930) {
+  bench();
+  return view(im, r, x, y, h * 16 / 9, h);
+}
 function stopwatch(x, y, r, k) {
   box(x - 22, y - r - 40, 44, 34, 6, GREY, INK, 5);
   circle(x, y, r, PAPER, INK, 8);
@@ -182,8 +187,8 @@ S('c1a.2', c => {
 });
 S('c1a.3', c => price(c, 'p-chatgpt', R(0, 0, 1440), R(613, 490, 560)));
 S('c1b.1', c => price(c, 'p-otter', R(0, 0, 1440), R(290, 240, 600)));
-S('c1b.2', c => price(c, 'p-eleven', R(0, 0, 1440), R(335, 405, 480)));
-S('c1c.1', c => price(c, 'p-canva', R(0, 0, 1440), R(330, 560, 480)));
+S('c1b.2', c => price(c, 'p-eleven', R(0, 0, 1440), R(305, 345, 540)));
+S('c1c.1', c => price(c, 'p-canva', R(0, 0, 1440), R(310, 520, 540)));
 S('c1c.2', c => {
   const m = price(c, 'p-mid', R(0, 100, 1440), R(495, 580, 737));
   mark(m, 690, 735, 805, 772, F(c, c.w('Ten', 'c1c'), 0.5));
@@ -508,7 +513,7 @@ S('c3a.2', c => {
   label(OURS);
 });
 S('c3a.3', c => {
-  const m = view(A['pool-typed'], lerpR(R(560, 300, 800), R(630, 375, 240), U(c, 0, 0.35)));
+  const m = framed(A['pool-typed'], lerpR(R(560, 300, 800), R(630, 375, 240), U(c, 0, 0.35)));
   underline(m, 682, 819, 420, F(c, 0.4, 0.6), 9);
   label(OURS);
 });
@@ -700,8 +705,8 @@ S('c4d.1', () => {
   label('13 min 44 s, FLUX.1-schnell on our machine');
 });
 S('c4d.2', c => {
-  view(A.piano, lerpR(R(0, 0, 768), R(0, 0, 240), U(c, 0, 0.45)));
-  tag('not words', 960, 960, 56);
+  framed(A.piano, lerpR(R(0, 0, 768), R(0, 0, 240), U(c, 0, 0.45)));
+  tag('not words', 960, 995, 56);
 });
 S('c4e.1', c => {
   bench();
@@ -754,8 +759,8 @@ S('c4f.2', c => cutout(c, 'c-shawl'));
 S('c4f.3', c => cutout(c, 'c-glass'));
 S('c4f.4', c => cutout(c, 'c-bike'));
 S('c4g.1', c => {
-  view(A['c-bike'], lerpR(R(648, 200, 640), R(740, 290, 480), U(c, 0, 0.4)));
-  tag('nobody asked for the window', 960, 960, 56);
+  framed(A['c-bike'], lerpR(R(648, 200, 640), R(740, 290, 480), U(c, 0, 0.4)));
+  tag('nobody asked for the window', 960, 995, 56);
   label(IX.src['c-bike']);
 });
 S('c4g.2', () => {
@@ -1067,7 +1072,7 @@ S('c6e.1', c => {
   const p = fixed(300, 380, 'Dr.', 'Drive', a);
   const q = fixed(300, 640, 'MB/s', 'megabytes per second', b);
   const at = b > 0 ? q : p;
-  pencil(Math.min(1700, at[0] + 4), at[1] + 30, 0.6);
+  pencil(Math.min(1700, at[0] + 30), at[1] + 30, 0.6);
 });
 S('c6e.2', c => {
   bench();
@@ -1165,14 +1170,15 @@ S('c7c.2', async c => {
   label('real speed, ' + OURS);
 });
 S('c7d.1', c => {
-  const m = price(c, 'p-chatgpt', R(0, 0, 1440), R(20, 420, 1030));
+  const m = framed(A['p-chatgpt'], lerpR(R(0, 0, 1440), R(20, 420, 1030), U(c, 0.05, 0.5)), 40, 118, 844);
+  label(IX.src['p-chatgpt']);
   mark(m, 93, 834, 290, 858, F(c, c.w('plan that costs'), 0.7));
-  tag('$0', 1650, 180, 90);
+  tag('$0', 1730, 180, 90);
 });
 S('c7d.2', c => {
   const [id, r] = c.u < 0.34 ? ['p-canva', R(40, 420, 720)] : c.u < 0.67 ? ['p-eleven', R(80, 370, 640)] : ['p-otter', R(40, 200, 900)];
-  view(A[id], r);
-  tag(id === 'p-canva' ? 'US$0' : '$0', 1650, 180, 90);
+  framed(A[id], r, 40, 118, 844);
+  tag(id === 'p-canva' ? 'US$0' : '$0', 1730, 180, 90);
   label(IX.src[id]);
 });
 S('c7d.3', c => {
