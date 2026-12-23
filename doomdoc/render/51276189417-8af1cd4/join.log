@@ -1,0 +1,82 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-23 08:05:23.223157969 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+{
+ "shards": 16,
+ "picture_s": 684.1,
+ "music_trim_db": 16.0,
+ "music_below_voice_db_min": 21.0,
+ "music_below_voice_db_median": 42.2,
+ "resolution": "1920x1080",
+ "fps": "30/1",
+ "duration_s": 684.08,
+ "size_mb": 513.6,
+ "loudness_lufs": -16.07,
+ "true_peak_dbtp": -1.93,
+ "black_stretches": [],
+ "frozen_stretches": [],
+ "words_not_in_script": [
+  "kreten",
+  "shankai",
+  "cinema",
+  "score",
+  "jabari",
+  "kreten",
+  "assumed",
+  "setup",
+  "writes",
+  "cinema",
+  "score",
+  "arrange",
+  "shows"
+ ],
+ "extra_word_count": 13,
+ "asr_issues": [],
+ "asr_spelling_variants": [
+  [
+   "cretton",
+   "kreten"
+  ],
+  [
+   "shangchi",
+   "shankai"
+  ],
+  [
+   "film",
+   "films"
+  ],
+  [
+   "jabbari",
+   "jabari"
+  ],
+  [
+   "cretton",
+   "kreten"
+  ],
+  [
+   "assume",
+   "assumed"
+  ],
+  [
+   "latveria",
+   "latvia"
+  ],
+  [
+   "rights",
+   "writes"
+  ],
+  [
+   "know",
+   "no"
+  ],
+  [
+   "arange",
+   "arrange"
+  ]
+ ],
+ "thumbnail_kb": 176,
+ "failed_checks": [],
+ "passed": true,
+ "earshot_timeline": "ok",
+ "earshot_measure": "ok",
+ "earshot_sheet": "ok"
+}
