@@ -181,7 +181,9 @@ const BA_META = {
 
 // ---------------------------------------------------------------- Campione d'Italia
 const CA_SRC = {
-  tl: { id: "the-local-campione-2019", url: "https://www.thelocal.it/20190526/high-stakes-for-enclave-as-europes-biggest-casino-goes-bust", name: "The Local Italy (AFP), High stakes for enclave as Europe's biggest casino goes bust (2019)" },
+  // The same AFP report as The Local Italy, which refused the claim check from GitHub Actions (403) on 2026-12-23.
+  tl: { id: "malaymail-afp-campione-2019", url: "https://www.malaymail.com/news/money/2019/05/26/high-stakes-for-enclave-as-europes-biggest-casino-goes-bust/1756525", name: "AFP via Malay Mail, High stakes for enclave as Europe's biggest casino goes bust (2019)" },
+  lu: { id: "luxembourg-logistics-campione-2020", url: "https://logistics.public.lu/en/actualites/2020/campione-italia-waters-lake-lugano-eu-1-jan-2020.html", name: "Luxembourg government logistics portal, Campione d'Italia in the EU customs union (2020)" },
   wi: { id: "wiki-campione", url: "https://en.wikipedia.org/wiki/Campione_d%27Italia", api: "Campione d'Italia" },
 };
 const ca = mk(CA_SRC);
@@ -190,7 +192,7 @@ const CA_CLAIMS = [
   ca("C2", "It is a tiny Italian enclave on the shores of Lake Lugano.", ["tl", "a tiny Italian enclave on the shores of Switzerland's Lake Lugano"], ["wi", "Located on the shores of Lake Lugano"]),
   ca("C5", "Its roughly 2,000 inhabitants pay taxes to Italy, but almost everything else is Swiss, including the currency.", ["tl", "1,961 inhabitants"], ["tl", "Inhabitants pay taxes to Italy, but almost everything else is Swiss"], ["tl", "including the currency"]),
   ca("C6", "Its main source of income, a giant casino, went bankrupt and a court in Como ordered it to close.", ["tl", "its main source of income"], ["tl", "went bankrupt"], ["tl", "a local Italian court in Como ordered the casino to close"]),
-  ca("C7", "In May 2019 it was due to join the EU customs area the next year; on 1 January 2020 it formally became part of the EU customs territory.", ["tl", "Next year, the enclave is due to become part of the European Union customs area"], ["wi", "on 1 January 2020"], ["wi", "it formally became part of the EU customs territory"]),
+  ca("C7", "In May 2019 it was due to join the EU customs area the next year; on 1 January 2020 it formally became part of the EU customs territory.", ["tl", "Next year, the enclave is due to become part of the European Union customs area"], ["lu", "Since 1 January 2020"], ["lu", "included in the customs territory of the European Union"], ["wi", "on 1 January 2020"], ["wi", "it formally became part of the EU customs territory"]),
 ];
 const CA_C = (() => { const b = GEO_CA.campione_bbox; return [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]; })(), LANZO = GEO_CA.coords["Lanzo d'Intelvi"];
 const CA_WIDE = [(CA_C[0] + LANZO[0]) / 2, (CA_C[1] + LANZO[1]) / 2];
@@ -217,7 +219,7 @@ const CA_SCENES = [
 const CA_META = {
   title: "This Italian Town Is Surrounded by Switzerland",
   description: "Campione d'Italia is an Italian enclave on Lake Lugano, surrounded by Switzerland. Its residents pay taxes to Italy but almost everything else is Swiss; its giant casino went bankrupt and was ordered shut, and in 2020 it joined the EU customs area."
-    + credits([CA_SRC.tl.url, CA_SRC.wi.url]) + "\nBoundaries: © OpenStreetMap contributors (ODbL).\n\n#Shorts #geography #maps #Italy #HiddenPast",
+    + credits([CA_SRC.tl.url, CA_SRC.lu.url, CA_SRC.wi.url]) + "\nBoundaries: © OpenStreetMap contributors (ODbL).\n\n#Shorts #geography #maps #Italy #HiddenPast",
   tags: ["Campione d'Italia", "enclave", "Italy", "Switzerland", "Lake Lugano", "border", "geography", "maps", "Hidden Past"],
 };
 
