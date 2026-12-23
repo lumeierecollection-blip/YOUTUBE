@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-23T09:17:33.628Z",
+  "rebuilt_at": "2026-12-23T09:17:51.578Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -118,21 +118,21 @@
     {
       "key": "hidden-past",
       "agent": "agent-hidden-past",
-      "stage": "started",
-      "status": "running",
-      "at": "2026-12-23T09:17:12.908Z",
-      "branch": "preview/hidden-past-baarle-us",
+      "stage": "failed",
+      "status": "failed",
+      "at": "2026-12-23T09:17:51.323Z",
+      "branch": "preview/hidden-past-campione-us",
       "commit": "d5e5b094",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51295561571#artifacts)",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51295568429#artifacts)",
       "sheet": "",
       "scenes": "",
       "voice": "",
       "script": "",
       "plan": "",
       "qa": "",
-      "blocker": "",
+      "blocker": "https://www.euronews.com/2020/01/03/tiny-italian-enclave-in-switzerland-transferred-back-to-italy-and-the-eu-s-customs-union -> 406",
       "lastOk": "2026-12-23T09:08:15.465Z",
-      "run": "run-51295561571-1"
+      "run": "run-51295568429-1"
     },
     {
       "key": "red-space-facts",
