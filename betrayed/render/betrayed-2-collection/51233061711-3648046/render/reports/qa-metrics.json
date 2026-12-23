@@ -1,0 +1,48 @@
+{
+  "channel": "betrayed-2-collection",
+  "size": "1080x1920",
+  "codec": "h264",
+  "fps": "30/1",
+  "duration_s": 27.57,
+  "within_30s": true,
+  "vertical_1080x1920": true,
+  "loudness": {
+    "integrated_lufs": -18.03,
+    "true_peak_dbtp": -4.92,
+    "lra": 2.8,
+    "pass": true
+  },
+  "motion": {
+    "samples_4fps": 109,
+    "mean_frame_difference": 3.415,
+    "near_static_samples": 19,
+    "near_static_share": 0.174
+  },
+  "narration_variant": 0,
+  "narration_s": 26.35,
+  "sound_events": 6,
+  "engines": [
+    {
+      "repo": "SousekiL/vox-style-video",
+      "sha": "302bc8dae33069b8fad80c6bbee23978db8f8e01",
+      "license": "MIT"
+    },
+    {
+      "repo": "Liamrjohnston/remotion-motion-graphics-skill",
+      "sha": "b860c7921f2220b9e2a84e815ba0ae7b10858f08",
+      "license": "MIT"
+    },
+    {
+      "repo": "ekcheungAI/foley-skill",
+      "sha": "63afb7e889cc40dab5cba4cbf2c01493048e1453",
+      "license": "MIT"
+    },
+    {
+      "repo": "remotion-dev/skills",
+      "sha": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
+      "license": "NO-LICENSE"
+    }
+  ],
+  "claim_gate": "passed",
+  "uploaded": false
+}

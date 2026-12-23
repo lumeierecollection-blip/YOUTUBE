@@ -1,0 +1,52 @@
+{
+  "missing": [],
+  "beats": [
+    {
+      "scene": "hook",
+      "start": 0,
+      "ho": 0.3,
+      "sp": 2.84
+    },
+    {
+      "scene": "frozen",
+      "start": 4.260000000000001,
+      "fr": 0.24,
+      "gr": 0.9,
+      "ma": 2.56,
+      "cr": 4.56
+    },
+    {
+      "scene": "wall",
+      "start": 9.84,
+      "sw": 0.62,
+      "cm": 1.62,
+      "mr": 2.48,
+      "ds": 3.62,
+      "wo": 4.46
+    },
+    {
+      "scene": "alive",
+      "start": 15.18,
+      "lo": 0.02,
+      "dp": 0.52,
+      "st": 2.04
+    },
+    {
+      "scene": "why",
+      "start": 18.38,
+      "go": 0.38,
+      "cl": 1.76
+    },
+    {
+      "scene": "wiped",
+      "start": 20.92,
+      "mi": 1.38
+    },
+    {
+      "scene": "close",
+      "start": 23.8,
+      "kn": 1.44,
+      "wh": 1.6
+    }
+  ]
+}
