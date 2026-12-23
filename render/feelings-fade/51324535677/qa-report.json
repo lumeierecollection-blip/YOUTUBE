@@ -1,20 +1,20 @@
 {
   "pass": true,
   "failures": [],
-  "duration_s": 28.459,
+  "duration_s": 29.355,
   "width": 1080,
   "height": 1920,
   "frame_rate": "30/1",
   "video_codec": "h264",
   "audio_codec": "aac",
-  "mean_volume_db": -20.6,
-  "max_volume_db": -1.5,
+  "mean_volume_db": -18.8,
+  "max_volume_db": -2,
   "black_segments": 0,
   "frozen_segments": 0,
   "narration": {
     "engine": "gemini:Sulafat",
-    "seconds": 27.919958,
-    "wpm": 146.1,
+    "seconds": 28.839917,
+    "wpm": 141.5,
     "playback_speed": 1
   },
   "fps": 30,
@@ -28,25 +28,25 @@
       "id": "s1",
       "kind": "hook",
       "start_s": 0,
-      "end_s": 7.333333333333333
+      "end_s": 7.466666666666667
     },
     {
       "id": "s2",
       "kind": "study",
-      "start_s": 7.333333333333333,
-      "end_s": 12.133333333333333
+      "start_s": 7.466666666666667,
+      "end_s": 13.666666666666666
     },
     {
       "id": "s3",
       "kind": "signal",
-      "start_s": 12.133333333333333,
-      "end_s": 23.233333333333334
+      "start_s": 13.666666666666666,
+      "end_s": 24.233333333333334
     },
     {
       "id": "s4",
       "kind": "settle",
-      "start_s": 23.233333333333334,
-      "end_s": 28.4
+      "start_s": 24.233333333333334,
+      "end_s": 29.3
     }
   ]
 }

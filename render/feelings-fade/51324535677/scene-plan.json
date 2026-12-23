@@ -1,6 +1,6 @@
 {
   "channel": "dopamine-loop",
-  "production_run": "hooks-feelings-fade-51321472260",
+  "production_run": "hooks-feelings-fade-51324535677",
   "format": "short",
   "scenes": [
     {
@@ -15,7 +15,7 @@
         "S2"
       ],
       "start_s": 0,
-      "end_s": 7.333333333333333
+      "end_s": 7.466666666666667
     },
     {
       "scene_id": "s2",
@@ -28,8 +28,8 @@
       "claim_ids": [
         "S2"
       ],
-      "start_s": 7.333333333333333,
-      "end_s": 12.133333333333333
+      "start_s": 7.466666666666667,
+      "end_s": 13.666666666666666
     },
     {
       "scene_id": "s3",
@@ -42,8 +42,8 @@
       "claim_ids": [
         "S1"
       ],
-      "start_s": 12.133333333333333,
-      "end_s": 23.233333333333334
+      "start_s": 13.666666666666666,
+      "end_s": 24.233333333333334
     },
     {
       "scene_id": "s4",
@@ -54,8 +54,8 @@
       "background": "dark room warming",
       "skill": "remotion",
       "claim_ids": [],
-      "start_s": 23.233333333333334,
-      "end_s": 28.4
+      "start_s": 24.233333333333334,
+      "end_s": 29.3
     }
   ]
 }

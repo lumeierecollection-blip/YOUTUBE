@@ -15,9 +15,9 @@
         "tint": 0.2
       },
       "from": 0,
-      "to": 220,
+      "to": 224,
       "start_s": 0,
-      "end_s": 7.333333333333333
+      "end_s": 7.466666666666667
     },
     {
       "id": "s2",
@@ -34,10 +34,10 @@
         ],
         "cite": "Schultz W, Dayan P, Montague PR · 275(5306):1593-9"
       },
-      "from": 220,
-      "to": 364,
-      "start_s": 7.333333333333333,
-      "end_s": 12.133333333333333
+      "from": 224,
+      "to": 410,
+      "start_s": 7.466666666666667,
+      "end_s": 13.666666666666666
     },
     {
       "id": "s3",
@@ -49,10 +49,10 @@
         "head": "THE SAME GOOD THING, AGAIN AND AGAIN",
         "foot": "SCHEMATIC OF THE IDEA · NOT DATA"
       },
-      "from": 364,
-      "to": 697,
-      "start_s": 12.133333333333333,
-      "end_s": 23.233333333333334
+      "from": 410,
+      "to": 727,
+      "start_s": 13.666666666666666,
+      "end_s": 24.233333333333334
     },
     {
       "id": "s4",
@@ -63,17 +63,17 @@
       "p": {
         "line": "Predictable isn't the same as over."
       },
-      "from": 697,
-      "to": 852,
-      "start_s": 23.233333333333334,
-      "end_s": 28.4
+      "from": 727,
+      "to": 879,
+      "start_s": 24.233333333333334,
+      "end_s": 29.3
     }
   ],
   "captions": [
     {
       "text": "The rush at the start",
       "from": 0,
-      "to": 49,
+      "to": 52,
       "words": [
         {
           "text": "The",
@@ -89,372 +89,372 @@
         },
         {
           "text": "the",
-          "from": 35
+          "from": 36
         },
         {
           "text": "start",
-          "from": 38
+          "from": 40
         }
       ]
     },
     {
       "text": "of something new may be",
-      "from": 49,
-      "to": 87,
+      "from": 52,
+      "to": 101,
       "words": [
         {
           "text": "of",
-          "from": 49
+          "from": 52
         },
         {
           "text": "something",
-          "from": 53
+          "from": 58
         },
         {
           "text": "new",
-          "from": 62
+          "from": 68
         },
         {
           "text": "may",
-          "from": 70
+          "from": 78
         },
         {
           "text": "be",
-          "from": 77
+          "from": 88
         }
       ]
     },
     {
       "text": "your brain reacting to what",
-      "from": 91,
-      "to": 149,
+      "from": 109,
+      "to": 160,
       "words": [
         {
           "text": "your",
-          "from": 91
+          "from": 109
         },
         {
           "text": "brain",
-          "from": 101
+          "from": 121
         },
         {
           "text": "reacting",
-          "from": 113
+          "from": 130
         },
         {
           "text": "to",
-          "from": 129
+          "from": 143
         },
         {
           "text": "what",
-          "from": 143
+          "from": 155
         }
       ]
     },
     {
       "text": "it can't predict yet",
-      "from": 149,
-      "to": 193,
+      "from": 160,
+      "to": 205,
       "words": [
         {
           "text": "it",
-          "from": 149
+          "from": 160
         },
         {
           "text": "can't",
-          "from": 152
+          "from": 163
         },
         {
           "text": "predict",
-          "from": 167
+          "from": 180
         },
         {
           "text": "yet",
-          "from": 178
+          "from": 191
         }
       ]
     },
     {
       "text": "Scientists found dopamine cells whose",
-      "from": 220,
-      "to": 270,
+      "from": 224,
+      "to": 287,
       "words": [
         {
           "text": "Scientists",
-          "from": 220
+          "from": 224
         },
         {
           "text": "found",
-          "from": 223
+          "from": 238
         },
         {
           "text": "dopamine",
-          "from": 234
+          "from": 250
         },
         {
           "text": "cells",
-          "from": 243
+          "from": 262
         },
         {
           "text": "whose",
-          "from": 260
+          "from": 278
         }
       ]
     },
     {
       "text": "signal seems to track errors",
-      "from": 270,
-      "to": 329,
+      "from": 287,
+      "to": 349,
       "words": [
         {
           "text": "signal",
-          "from": 270
+          "from": 287
         },
         {
           "text": "seems",
-          "from": 280
-        },
-        {
-          "text": "to",
-          "from": 293
-        },
-        {
-          "text": "track",
           "from": 299
         },
         {
+          "text": "to",
+          "from": 314
+        },
+        {
+          "text": "track",
+          "from": 321
+        },
+        {
           "text": "errors",
-          "from": 311
+          "from": 332
         }
       ]
     },
     {
-      "text": "in predicting rewards And experiments",
-      "from": 329,
-      "to": 390,
+      "text": "in predicting rewards",
+      "from": 349,
+      "to": 385,
       "words": [
         {
           "text": "in",
-          "from": 329
+          "from": 349
         },
         {
           "text": "predicting",
-          "from": 338
+          "from": 360
         },
         {
           "text": "rewards",
-          "from": 346
-        },
+          "from": 367
+        }
+      ]
+    },
+    {
+      "text": "And experiments suggest we learn",
+      "from": 410,
+      "to": 464,
+      "words": [
         {
           "text": "And",
-          "from": 364
+          "from": 410
         },
         {
           "text": "experiments",
-          "from": 377
-        }
-      ]
-    },
-    {
-      "text": "suggest",
-      "from": 390,
-      "to": 406,
-      "words": [
+          "from": 410
+        },
         {
           "text": "suggest",
-          "from": 390
-        }
-      ]
-    },
-    {
-      "text": "we learn from changes in",
-      "from": 416,
-      "to": 484,
-      "words": [
+          "from": 427
+        },
         {
           "text": "we",
-          "from": 416
+          "from": 443
         },
         {
           "text": "learn",
-          "from": 433
-        },
-        {
-          "text": "from",
-          "from": 441
-        },
-        {
-          "text": "changes",
-          "from": 452
-        },
-        {
-          "text": "in",
-          "from": 468
+          "from": 456
         }
       ]
     },
     {
-      "text": "what we expect",
-      "from": 484,
-      "to": 505,
+      "text": "from changes in what we",
+      "from": 464,
+      "to": 510,
       "words": [
         {
-          "text": "what",
-          "from": 484
+          "text": "from",
+          "from": 464
         },
         {
-          "text": "we",
+          "text": "changes",
+          "from": 473
+        },
+        {
+          "text": "in",
           "from": 489
         },
         {
+          "text": "what",
+          "from": 501
+        },
+        {
+          "text": "we",
+          "from": 506
+        }
+      ]
+    },
+    {
+      "text": "expect",
+      "from": 510,
+      "to": 523,
+      "words": [
+        {
           "text": "expect",
-          "from": 493
+          "from": 510
         }
       ]
     },
     {
       "text": "So once someone becomes predictable",
-      "from": 526,
-      "to": 581,
+      "from": 547,
+      "to": 604,
       "words": [
         {
           "text": "So",
-          "from": 526
+          "from": 547
         },
         {
           "text": "once",
-          "from": 530
+          "from": 552
         },
         {
           "text": "someone",
-          "from": 538
+          "from": 562
         },
         {
           "text": "becomes",
-          "from": 548
+          "from": 574
         },
         {
           "text": "predictable",
-          "from": 562
+          "from": 585
         }
       ]
     },
     {
       "text": "there may be less surprise",
-      "from": 595,
-      "to": 637,
+      "from": 629,
+      "to": 667,
       "words": [
         {
           "text": "there",
-          "from": 595
+          "from": 629
         },
         {
           "text": "may",
-          "from": 599
+          "from": 632
         },
         {
           "text": "be",
-          "from": 607
+          "from": 640
         },
         {
           "text": "less",
-          "from": 612
+          "from": 646
         },
         {
           "text": "surprise",
-          "from": 622
+          "from": 653
         }
       ]
     },
     {
       "text": "left for that signal",
-      "from": 637,
-      "to": 672,
+      "from": 667,
+      "to": 703,
       "words": [
         {
           "text": "left",
-          "from": 637
+          "from": 667
         },
         {
           "text": "for",
-          "from": 650
+          "from": 680
         },
         {
           "text": "that",
-          "from": 658
+          "from": 688
         },
         {
           "text": "signal",
-          "from": 662
+          "from": 692
         }
       ]
     },
     {
       "text": "A fading rush doesn't automatically",
-      "from": 697,
-      "to": 757,
+      "from": 727,
+      "to": 787,
       "words": [
         {
           "text": "A",
-          "from": 697
+          "from": 727
         },
         {
           "text": "fading",
-          "from": 697
+          "from": 727
         },
         {
           "text": "rush",
-          "from": 706
+          "from": 736
         },
         {
           "text": "doesn't",
-          "from": 719
+          "from": 749
         },
         {
           "text": "automatically",
-          "from": 738
+          "from": 771
         }
       ]
     },
     {
       "text": "mean the feeling was never",
-      "from": 757,
-      "to": 812,
+      "from": 787,
+      "to": 836,
       "words": [
         {
           "text": "mean",
-          "from": 757
+          "from": 787
         },
         {
           "text": "the",
-          "from": 774
+          "from": 802
         },
         {
           "text": "feeling",
-          "from": 779
+          "from": 806
         },
         {
           "text": "was",
-          "from": 791
+          "from": 817
         },
         {
           "text": "never",
-          "from": 800
+          "from": 824
         }
       ]
     },
     {
       "text": "real",
-      "from": 812,
-      "to": 824,
+      "from": 836,
+      "to": 850,
       "words": [
         {
           "text": "real",
-          "from": 812
+          "from": 836
         }
       ]
     }
   ],
-  "durationInFrames": 852,
-  "duration_s": 28.4
+  "durationInFrames": 879,
+  "duration_s": 29.3
 }
