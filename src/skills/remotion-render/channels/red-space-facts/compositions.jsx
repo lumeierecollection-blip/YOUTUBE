@@ -9,20 +9,21 @@ import * as THREE from "three";
 import saturnUrl from "./textures/saturn.jpg";
 import channel from "../../../../../platform/channels/red-space-facts/channel.json";
 import figures from "../../../../../platform/channels/red-space-facts/figures.json";
+import { batch2Compositions } from "./batch2.jsx";
 import { P, W, H, R_EQ, OBLIQUITY, OBLATE, Rig, SaturnSystem, SunLight, Stars, fieldLine, project, satWorld, useImageTexture, rand } from "./three-kit.jsx";
 
 const { fontFamily: DISPLAY } = loadGrotesk("normal", { weights: ["500", "700"], subsets: ["latin"] });
 const { fontFamily: MONO } = loadMono("normal", { weights: ["500", "700"], subsets: ["latin"] });
-const SANS = `${DISPLAY}, "Space Grotesk", sans-serif`;
-const MONOF = `${MONO}, "JetBrains Mono", monospace`;
-const ease = Easing.bezier(0.22, 0.61, 0.36, 1);
-const ramp = (f, a, b, x0 = 0, x1 = 1) => interpolate(f, [a, b], [x0, x1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease });
+export const SANS = `${DISPLAY}, "Space Grotesk", sans-serif`;
+export const MONOF = `${MONO}, "JetBrains Mono", monospace`;
+export const ease = Easing.bezier(0.22, 0.61, 0.36, 1);
+export const ramp = (f, a, b, x0 = 0, x1 = 1) => interpolate(f, [a, b], [x0, x1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease });
 const lerp3 = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 
 /* ---------- 2D furniture ---------- */
 
 const STATUS_TEXT = channel.status_labels;
-function Chip({ status, note, top, light }) {
+export function Chip({ status, note, top, light }) {
   const col = P.status[status];
   return (
     <div style={{ position: "absolute", left: 48, right: 48, top, display: "flex", alignItems: "center", gap: 16, padding: "14px 20px", borderRadius: 14, background: light ? "#ffffffee" : P.caption_bg, border: `2px solid ${col}` }}>
@@ -42,7 +43,7 @@ function Caption({ text, light }) {
   );
 }
 
-function Leader({ from, to, label, align = "left", color = P.leader, sub, light }) {
+export function Leader({ from, to, label, align = "left", color = P.leader, sub, light }) {
   const tx = to.x, ty = to.y;
   const anchorRight = align === "right";
   return (
@@ -59,12 +60,12 @@ function Leader({ from, to, label, align = "left", color = P.leader, sub, light 
   );
 }
 
-function Fade({ light, frames = 6 }) {
+export function Fade({ light, frames = 6 }) {
   const f = useCurrentFrame();
   return <AbsoluteFill style={{ background: light ? P.white : P.space, opacity: ramp(f, 0, frames, 1, 0), pointerEvents: "none" }} />;
 }
 
-const Canvas3D = ({ children, bg }) => (
+export const Canvas3D = ({ children, bg }) => (
   <AbsoluteFill style={{ background: bg }}>
     <ThreeCanvas width={W} height={H} flat gl={{ antialias: true, preserveDrawingBuffer: true }} camera={{ fov: 40, position: [0, 0, 10], near: 0.05, far: 800 }}>
       {children}
@@ -351,5 +352,6 @@ const defaultNarration = {
 };
 
 export const compositions = [
+  ...batch2Compositions,
   { id: "RedSpaceSaturnShort", component: Short, durationInFrames: 850, fps: 30, width: 1080, height: 1920, defaultProps: { scenes: defaultScenes, narration: defaultNarration } },
 ];

@@ -28,7 +28,7 @@
       "foundations": ["SOLSYS (owner-selected; repository to be confirmed)", "three.js or Blender", "remotion"],
       "voice_direction": "Curious, immersive, scientifically grounded.", "tts_voice": "en-US-GuyNeural",
       "formats": ["short"], "claim_categories": ["observation", "scientific_model", "hypothetical", "artistic_interpretation"],
-      "upload": { "status": "not_configured", "reason": "No YouTube channel or OAuth secret is on record for this channel." }
+      "upload": { "status": "not_configured", "youtube_channel_id": "UCfqnJ0Ssp8XMbFbpxsSR-JA", "handle": "@RedFACTS.I", "reason": "Channel is the owner's own Red Space Facts (@RedFACTS.I, id checked on its YouTube page 2026-12-23). No OAuth secret yet: render only; videos are posted by hand until a token exists." }
     },
     {
       "key": "dopamine-loop", "name": "Dopamine Loop", "legacy_channel_id": null, "priority": 3, "agent": "agent-dopamine-loop",

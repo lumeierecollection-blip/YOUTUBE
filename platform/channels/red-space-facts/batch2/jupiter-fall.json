@@ -1,0 +1,180 @@
+{
+  "slug": "jupiter-fall",
+  "composition": "RedSpaceJupiterFall",
+  "topic": "What happens if you fall into Jupiter",
+  "format": "short",
+  "target_seconds": 26,
+  "narration_provisional": true,
+  "style_basis": "Second-person what-if or how-long hook in the first second, one fact per sentence, each sentence escalates the scale, the last line loops back into the first. Pattern taken from the best Shorts on this niche (What If Science Show: 'What Happens If You Jump Into Saturn?' 971k views; Red Space Facts' own best: 'This is how long your Sun actually lasts' 2.8k and 'What would happen if the earth stopped spinning' 1.8k).",
+  "title": "What Happens If You Fall Into Jupiter?",
+  "description": "NASA actually tried it. In 1995 the Galileo probe fell into Jupiter at about 170,000 km/h and sent data for 58 minutes before it went silent.\n\nSources: NASA Jupiter facts (science.nasa.gov/jupiter/facts), NASA Galileo probe mission page and FAQ.\nVisuals: 3D render, not a photo. Jupiter texture: Solar System Scope (CC BY 4.0). Not reviewed or endorsed by NASA.\n\n#space #jupiter #whatif #nasa #shorts",
+  "sources": [
+    {
+      "source_id": "nasa-jupiter-facts",
+      "url": "https://science.nasa.gov/jupiter/facts/",
+      "read": "2026-12-23"
+    },
+    {
+      "source_id": "nasa-galileo-probe",
+      "url": "https://science.nasa.gov/mission/galileo-jupiter-atmospheric-probe",
+      "read": "2026-12-23"
+    },
+    {
+      "source_id": "nasa-galileo-faq",
+      "url": "https://science.nasa.gov/solar-system/resources/faq/what-was-the-galileo-probe-and-what-did-it-do-at-jupiter/",
+      "read": "2026-12-23"
+    },
+    {
+      "source_id": "nssdc-planets",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+      "published": "2026-11-13",
+      "read": "2026-12-23"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "j01",
+      "claim": "Jupiter has no true surface.",
+      "source_id": "nasa-jupiter-facts",
+      "source_url": "https://science.nasa.gov/jupiter/facts/",
+      "excerpt": "As a gas giant, Jupiter doesn't have a true surface.",
+      "confidence": "high",
+      "editorial_status": "observation"
+    },
+    {
+      "claim_id": "j02",
+      "claim": "NASA's Galileo probe entered Jupiter's atmosphere on 7 December 1995.",
+      "source_id": "nasa-galileo-faq",
+      "source_url": "https://science.nasa.gov/solar-system/resources/faq/what-was-the-galileo-probe-and-what-did-it-do-at-jupiter/",
+      "excerpt": "became the first atmospheric probe to examine a gas giant on Dec. 7, 1995.",
+      "confidence": "high",
+      "editorial_status": "observation"
+    },
+    {
+      "claim_id": "j03",
+      "claim": "It entered at 170,590 km/h.",
+      "source_id": "nasa-galileo-probe",
+      "source_url": "https://science.nasa.gov/mission/galileo-jupiter-atmospheric-probe",
+      "excerpt": "The probe slammed into Jupiter's atmosphere at 106,000 mph (170,590 kilometers per hour)",
+      "confidence": "high",
+      "editorial_status": "observation",
+      "context": "Narration rounds to 'about 170,000 kilometers an hour'."
+    },
+    {
+      "claim_id": "j04",
+      "claim": "It returned data for 58 minutes.",
+      "source_id": "nasa-galileo-probe",
+      "source_url": "https://science.nasa.gov/mission/galileo-jupiter-atmospheric-probe",
+      "excerpt": "returned valuable data for 58 minutes",
+      "confidence": "high",
+      "editorial_status": "observation",
+      "context": "The same page says the transmitter failed 61.4 minutes after entry; narration uses the 58 minutes of data."
+    },
+    {
+      "claim_id": "j05",
+      "claim": "When the signal was lost it was about 180 km below its entry ceiling, at 22.7 atmospheres.",
+      "source_id": "nasa-galileo-probe",
+      "source_url": "https://science.nasa.gov/mission/galileo-jupiter-atmospheric-probe",
+      "excerpt": "about 112 miles (180 kilometers) below its entry ceiling ... enormous pressure (22.7 atmospheres)",
+      "confidence": "high",
+      "editorial_status": "observation",
+      "context": "22.7 atmospheres is about 23 times Earth's sea-level pressure (1 atmosphere by definition)."
+    },
+    {
+      "claim_id": "j06",
+      "claim": "Deep inside Jupiter, pressure and temperature crush, melt and vaporize spacecraft.",
+      "source_id": "nasa-jupiter-facts",
+      "source_url": "https://science.nasa.gov/jupiter/facts/",
+      "excerpt": "The extreme pressures and temperatures deep inside the planet crush, melt, and vaporize spacecraft",
+      "confidence": "high",
+      "editorial_status": "scientific_model"
+    },
+    {
+      "claim_id": "j07",
+      "claim": "Deep in the atmosphere, pressure compresses hydrogen gas into a liquid.",
+      "source_id": "nasa-jupiter-facts",
+      "source_url": "https://science.nasa.gov/jupiter/facts/",
+      "excerpt": "Deep in the atmosphere, pressure and temperature increase, compressing the hydrogen gas into a liquid.",
+      "confidence": "high",
+      "editorial_status": "scientific_model",
+      "context": "The cutaway draws only these two layers; deeper structure is not shown."
+    },
+    {
+      "claim_id": "j08",
+      "claim": "Jupiter's diameter is 142,984 km.",
+      "source_id": "nssdc-planets",
+      "source_url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+      "excerpt": "Diameter (km): Jupiter 142,984",
+      "confidence": "high",
+      "editorial_status": "observation"
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "What happens if you fall into Jupiter?",
+      "treatment": "jupiter-dive-hook",
+      "visual_objective": "Jupiter fills the frame and rushes toward camera under the hook.",
+      "claim_ids": [
+        "j08"
+      ]
+    },
+    {
+      "scene_id": "s2",
+      "narration": "You never land, because Jupiter has no true surface.",
+      "treatment": "cloud-top-skim",
+      "visual_objective": "Camera skims the cloud tops on the curve of the planet; no ground anywhere.",
+      "claim_ids": [
+        "j01"
+      ]
+    },
+    {
+      "scene_id": "s3",
+      "narration": "In 1995, NASA dropped a probe in at about 170,000 kilometers an hour.",
+      "treatment": "probe-entry",
+      "visual_objective": "Galileo probe streaks into the limb with a speed counter.",
+      "claim_ids": [
+        "j02",
+        "j03"
+      ]
+    },
+    {
+      "scene_id": "s4",
+      "narration": "It sent back data for 58 minutes, sinking about 180 kilometers.",
+      "treatment": "descent-gauge",
+      "visual_objective": "Probe under its parachute sinks through darkening cloud decks while depth and clock count up.",
+      "claim_ids": [
+        "j04",
+        "j05"
+      ]
+    },
+    {
+      "scene_id": "s5",
+      "narration": "When its signal died, the pressure was 23 times Earth's.",
+      "treatment": "pressure-dial",
+      "visual_objective": "A pressure dial swings from 1 to 22.7 atmospheres, then SIGNAL LOST.",
+      "claim_ids": [
+        "j05"
+      ]
+    },
+    {
+      "scene_id": "s6",
+      "narration": "Deeper down, the heat and pressure crush, melt and vaporize spacecraft.",
+      "treatment": "jupiter-cutaway",
+      "visual_objective": "Cutaway Jupiter: gas outside, liquid hydrogen beneath, labelled as a model.",
+      "claim_ids": [
+        "j06",
+        "j07"
+      ]
+    },
+    {
+      "scene_id": "s7",
+      "narration": "So you would never touch down.",
+      "treatment": "jupiter-pullback",
+      "visual_objective": "Pull back to the whole planet, back to the opening frame for the loop.",
+      "claim_ids": [
+        "j01"
+      ]
+    }
+  ]
+}

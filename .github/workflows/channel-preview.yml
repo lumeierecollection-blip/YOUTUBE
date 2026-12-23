@@ -248,7 +248,11 @@ jobs:
           CHANNEL_60_CLIENT_ID: ${{ secrets.CHANNEL_60_CLIENT_ID }}
           CHANNEL_60_CLIENT_SECRET: ${{ secrets.CHANNEL_60_CLIENT_SECRET }}
           CHANNEL_60_REFRESH_TOKEN: ${{ secrets.CHANNEL_60_REFRESH_TOKEN }}
-        run: node platform/production/eligibility.mjs --require "${{ steps.channel.outputs.key }}"
+        run: |
+          # Render-only channels (registry upload.status != configured) have no YouTube credentials by design: they may render, never upload.
+          status=$(node -p "(require('./config/channel-registry.json').channels.find((c) => c.key === '${{ steps.channel.outputs.key }}') || {upload:{status:'internal'}}).upload.status")
+          if [ "$status" = "configured" ]; then node platform/production/eligibility.mjs --require "${{ steps.channel.outputs.key }}"
+          else echo "channel ${{ steps.channel.outputs.key }} upload status is $status: render allowed, upload impossible"; node platform/production/eligibility.mjs || true; fi
       - name: Build the preview
         timeout-minutes: 55
         env:
@@ -268,6 +272,18 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: node platform/preview/run.mjs "${{ steps.channel.outputs.key }}"
+      # The MP4s are also kept on a branch, so they can be fetched with git (artifact downloads are not reachable everywhere).
+      - name: Keep the rendered Shorts on a branch
+        if: always() && steps.channel.outputs.key == 'red-space-facts'
+        run: |
+          src=$(ls -d output/previews/red-space-facts/run-* 2>/dev/null | tail -1)
+          [ -n "$src" ] || { echo "nothing rendered"; exit 0; }
+          run=$(basename "$src"); B=claude/red-space-facts-renders
+          git config user.name preview-bot; git config user.email preview-bot@users.noreply.github.com
+          if git fetch --depth=1 origin "$B"; then git worktree add -B "$B" /tmp/renders FETCH_HEAD; else git worktree add --orphan -b "$B" /tmp/renders; fi
+          mkdir -p "/tmp/renders/red-space-facts/$run"
+          rsync -a --exclude '.*' --exclude '*.job.json' --exclude 'vo-*.mp3' "$src/" "/tmp/renders/red-space-facts/$run/"
+          cd /tmp/renders && git add -A && git commit -q -m "red-space-facts renders $run (source ${GITHUB_SHA::8})" && for i in 1 2 3; do git push origin "HEAD:$B" && break; sleep 10; git pull --rebase origin "$B" || true; done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
