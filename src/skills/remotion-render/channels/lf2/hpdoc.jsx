@@ -11,7 +11,7 @@
 // Colours come from the theme (config/longform-v2.json hidden-past.ep), never from the episode file.
 import React from "react";
 import { AbsoluteFill, Img, continueRender, delayRender, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { geoAzimuthalEqualArea, geoPath } from "d3-geo";
+import { geoAzimuthalEqualArea, geoMercator, geoPath } from "d3-geo";
 import { F, Fonts, clamp, eio, expo, ramp } from "./kit.jsx";
 
 const SERIF = '"Cormorant Garamond", "Noto Serif", Georgia, serif';
@@ -194,4 +194,31 @@ export function HpScale({ t, base = "lf2/hidden-past/geo/africa-50m.json", realm
   </AbsoluteFill>;
 }
 
-export const HPDOC = { hpnet: HpNet, hpdoc: HpDoc, hptimeline: HpTimeline, hpledger: HpLedger, hpscale: HpScale };
+
+/** hpthumb: thumbnail. A dark printed map (Natural Earth, modern borders) with ONE territory in the accent colour and a light rim, the subject's real
+ *  photograph cut out (platform/production/cutout.py) at the right, 2-4 words in condensed capitals, one small channel mark. Legible at phone size:
+ *  one focal point (the face), one accent (the territory), high contrast. Nothing generated: every pixel of the person comes from the photograph. */
+export function HpThumb({ t, big = [], cut, base = "lf2/hidden-past/geo/africa-50m.json", realms = "lf2/hidden-past/geo/congo-realms.json", target = "cfs", center = [16, 2], scale = 1500, mark = "HIDDEN PAST", credit, tag }) {
+  const b = useJson(base), r = useJson(realms), c = t.ep;
+  if (!b || !r) return <AbsoluteFill style={{ background: "#0d0b09" }} />;
+  const proj = geoMercator().center(center).scale(scale).translate([700, 560]), path = geoPath(proj);
+  return <AbsoluteFill style={{ background: "#0d0b09", overflow: "hidden" }}>
+    <Fonts />
+    <svg width="1920" height="1080" style={{ position: "absolute", inset: 0 }}>
+      <defs><filter id="thg"><feGaussianBlur stdDeviation="14" /></filter></defs>
+      {b.features.map((ft, n) => <path key={n} d={path(ft)} fill="#2a2520" stroke="#4a423a" strokeWidth={1.5} />)}
+      <path d={path(r[target])} fill="none" stroke="#FFE3D6" strokeWidth={26} opacity={0.35} filter="url(#thg)" />
+      <path d={path(r[target])} fill={col(t, target)} stroke="#FFF4EC" strokeWidth={6} />
+    </svg>
+    <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(8,6,5,0.0) 0%, rgba(8,6,5,0.0) 48%, rgba(8,6,5,0.55) 70%, rgba(8,6,5,0.2) 100%)" }} />
+    {cut && <Img src={src(cut.src)} style={{ position: "absolute", right: cut.right ?? -40, bottom: cut.bottom ?? 0, height: cut.h || 1060, filter: "drop-shadow(0 0 40px rgba(0,0,0,0.85)) contrast(1.12) brightness(1.05)" }} />}
+    <div style={{ position: "absolute", left: 70, top: 70, width: 1100 }}>
+      {big.map((l, i) => <div key={i} style={{ fontFamily: F.cond, fontWeight: 700, fontSize: l.size || 176, lineHeight: 0.9, color: l.red ? "#FF3B30" : "#FFFFFF", textTransform: "uppercase", letterSpacing: "-0.01em", textShadow: "0 6px 0 rgba(0,0,0,0.55), 0 0 30px rgba(0,0,0,0.9)" }}>{l.text}</div>)}
+    </div>
+    {tag && <div style={{ position: "absolute", left: 76, bottom: 150, background: "#FFFFFF", color: "#111", fontFamily: F.cond, fontWeight: 700, fontSize: 64, padding: "4px 20px" }}>{tag}</div>}
+    <div style={{ position: "absolute", left: 76, bottom: 60, background: c.red, color: "#fff", fontFamily: F.cond, fontWeight: 700, fontSize: 44, padding: "4px 18px", letterSpacing: "0.04em" }}>{mark}</div>
+    {credit && <div style={{ position: "absolute", right: 14, bottom: 8, fontFamily: F.sans, fontSize: 15, color: "rgba(255,255,255,0.55)" }}>{credit}</div>}
+  </AbsoluteFill>;
+}
+
+export const HPDOC = { hpnet: HpNet, hpdoc: HpDoc, hptimeline: HpTimeline, hpledger: HpLedger, hpscale: HpScale, hpthumb: HpThumb };

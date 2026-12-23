@@ -21,10 +21,14 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: "24" }
       - name: Snapshot the text sources
+        if: ${{ !contains(github.ref_name, 'coords') }}
         run: node platform/longform/v2/leopold/snapshot-sources.mjs
       - name: Build the Africa map files
         run: node platform/longform/v2/leopold/build-geo.mjs
+      - name: Coordinates from the Wikipedia API
+        run: node platform/longform/v2/leopold/coords.mjs
       - name: Index Commons candidates with licences
+        if: ${{ !contains(github.ref_name, 'coords') }}
         continue-on-error: true
         timeout-minutes: 25
         run: node platform/longform/v2/leopold/commons-discover.mjs
@@ -43,6 +47,7 @@ jobs:
             src/skills/remotion-render/public/lf2/hidden-past/geo/africa-50m.json
             src/skills/remotion-render/public/lf2/hidden-past/geo/congo-*.json
   assets:
+    if: ${{ !contains(github.ref_name, 'coords') }}   # hpprep/coords re-runs only the coordinates step
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
