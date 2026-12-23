@@ -201,7 +201,9 @@ export function HiddenPastSatShort({ durationInFrames, scenes, captions, geo, cr
   scenes.forEach((s, si) => (s.overlays || []).forEach((o, oi) => {
     const id = `s${si}o${oi}`, from = s.from + Math.round((o.t ?? 0.25) * FPS), to = o.keep ? undefined : s.to + 8;
     // RealLifeLore fills are flat and saturated (about 80 % opaque) with a white edge
-    if (o.k === "fill") fills.push({ id, data: geo[o.geo], color: o.color, opacity: hold ? Math.min(o.opacity ?? 0.3, 0.35) : rll ? Math.max(o.opacity ?? 0.5, 0.8) : o.opacity ?? 0.5, outline: rll ? o.outline || rll.chipText : o.outline, outlineWidth: rll ? Math.max(o.outlineWidth || 0, 4) : o.outlineWidth, from, dur: rll ? 8 : 16, to });
+    // hold mode: a place keeps one tint for the whole Short; a later scene's fill of the same shape does not stack on top of it (stacked tints go opaque)
+    if (o.k === "fill" && hold && fills.some((x) => x.geo === o.geo && x.to === undefined)) return;
+    if (o.k === "fill") fills.push({ geo: o.geo, id, data: geo[o.geo], color: o.color, opacity: hold ? Math.min(o.opacity ?? 0.3, 0.35) : rll ? Math.max(o.opacity ?? 0.5, 0.8) : o.opacity ?? 0.5, outline: rll ? o.outline || rll.chipText : o.outline, outlineWidth: rll ? Math.max(o.outlineWidth || 0, 4) : o.outlineWidth, from, dur: rll ? 8 : 16, to });
     if (o.k === "line") lines.push({ id, coords: o.geo ? geo[o.geo] : o.coords, color: o.color, width: o.width || 7, dash: o.dash, arrow: o.arrow, from, to, dur: Math.round((o.d ?? 1.2) * FPS) });
     if (o.k === "point") points.push({ id, at: o.at, color: o.color, r: o.r || 10, pulse: o.pulse, from });
     if (o.k === "label") labels.push({ at: o.at, text: o.text, kind: o.kind || "place", from, to, dx: o.dx, dy: o.dy, flag: rll && o.kind !== "water" ? flagOf(o.text) : undefined });
