@@ -1,0 +1,69 @@
+{
+  "channel_id": "3",
+  "topic_slug": "dua-lipa-samsung-15m-lawsuit-ruling-december",
+  "format": "shorts",
+  "hook": "A television packaging box triggered a $15 million federal lawsuit.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "A television packaging box triggered a $15 million federal lawsuit.",
+      "b_roll": [
+        "Cardboard packaging box for television set",
+        "Federal court gavel on wooden bench"
+      ],
+      "text_overlay": {
+        "text": "$15 Million Lawsuit"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "On December 14, 2026, a Los Angeles court reviewed Dua Lipa's suit against Samsung. Samsung printed her registered photo on television boxes in the United States. Can't Samsung Electronics America throw out Lipa's 15 million dollar lawsuit in Los Angeles?",
+      "b_roll": [
+        "Los Angeles federal court building exterior",
+        "Television shipping boxes in retail distribution center",
+        "Map highlighting Los Angeles California"
+      ],
+      "text_overlay": {
+        "text": "Los Angeles Court Filing"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "The tech giant attempted to dismiss the lawsuit, but the judge rejected their bid.",
+      "b_roll": [
+        "Legal motion document stamp rejecting dismissal",
+        "Corporate headquarters building exterior"
+      ],
+      "text_overlay": {
+        "text": "Motion to Dismiss Rejected"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "The federal judge didn't dismiss Lipa's 15 million dollar copyright infringement claims. Instead, the court didn't stop her false endorsement claims over television cardboard boxes.",
+      "b_roll": [
+        "Copyright infringement legal filing paperwork",
+        "Court ruling opinion document text",
+        "Bloomberg Law press report headline display"
+      ],
+      "text_overlay": {
+        "text": "Claims Proceeding to Trial"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "This $15 million case now proceeds in federal court.",
+      "b_roll": [
+        "Federal courthouse scales of justice graphic"
+      ],
+      "text_overlay": {
+        "text": "Case Moves Forward"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://news.bloomberglaw.com/ip-law/samsung-must-face-dua-lipa-publicity-rights-suit-over-tv-boxes",
+    "https://www.musicbusinessworldwide.com/judge-rejects-most-of-samsungs-bid-to-throw-out-dua-lipas-15m-lawsuit-over-her-photo-on-tv-boxes",
+    "https://www.courthousenews.com/dua-lipa-can-move-forward-with-lawsuit-against-samsung-over-unauthorized-use-of-her-image"
+  ]
+}
