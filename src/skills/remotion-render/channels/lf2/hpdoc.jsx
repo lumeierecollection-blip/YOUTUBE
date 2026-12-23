@@ -112,15 +112,15 @@ export function HpTimeline({ t, span = [1870, 1915], events = [], bracket, track
       {bracket && (() => { const a = ramp(f, bracket.at || 0, (bracket.at || 0) + 30, eio), x0 = X(bracket.from), x1 = X(bracket.to);
         return <div style={{ position: "absolute", left: x0, top: 470, width: (x1 - x0) * a, height: 60, borderTop: `6px solid ${col(t, bracket.color || "red")}`, borderLeft: `6px solid ${col(t, bracket.color || "red")}`, borderRight: a > 0.98 ? `6px solid ${col(t, bracket.color || "red")}` : "none" }}>
           <div style={{ position: "absolute", left: 0, right: 0, top: -58, textAlign: "center", fontFamily: SERIF, fontWeight: 700, fontStyle: "italic", fontSize: 36, color: col(t, bracket.color || "red"), opacity: a, whiteSpace: "nowrap" }}>{bracket.label}</div></div>; })()}
-      {events.map((e, n) => { const a = ramp(f, e.from || 0, (e.from || 0) + 14, expo), up = e.side !== "down", x = X(e.year);
-        return <div key={n} style={{ position: "absolute", left: x - 210, top: up ? 190 : 640, width: 420, textAlign: "center", opacity: a, transform: `translateY(${(1 - a) * (up ? -16 : 16)}px)` }}>
+      {events.map((e, n) => { const a = ramp(f, e.from || 0, (e.from || 0) + 14, expo), up = e.side !== "down", x = X(e.year), L = up ? (e.lift || 0) : 0;
+        return <div key={n} style={{ position: "absolute", left: x - 210, top: up ? 190 - L : 640, width: 420, textAlign: "center", opacity: a, transform: `translateY(${(1 - a) * (up ? -16 : 16)}px)` }}>
           {!up && <div style={{ width: 3, height: 60, background: t.ep.ink, margin: "-70px auto 10px" }} />}
           {e.img && <Img src={src(e.img)} style={{ width: 200, height: 150, objectFit: "cover", objectPosition: e.pos || "50% 30%", border: "4px solid #F4EDDC", boxShadow: "0 6px 16px rgba(0,0,0,0.35)", marginBottom: 10, filter: "sepia(0.2)" }} />}
           <div style={{ fontFamily: SERIF, fontWeight: 800, fontSize: 46, color: col(t, e.color || "red") }}>{e.when || e.year}</div>
           <div style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 31, color: t.ep.ink, lineHeight: 1.15 }}>{e.label}</div>
           {e.sub && <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 25, color: t.ep.ink, opacity: 0.85, marginTop: 4 }}>{e.sub}</div>}
-          {up && <div style={{ width: 3, height: e.img ? 40 : 110, background: t.ep.ink, margin: "10px auto 0" }} />}
-          <div style={{ position: "absolute", left: 210 - 11, top: up ? (e.img ? 370 : 360) : -80, width: 22, height: 22, borderRadius: "50%", background: col(t, e.color || "red"), border: "4px solid #F4EDDC" }} />
+          {up && <div style={{ width: 3, height: (e.img ? 40 : 110) + L, background: t.ep.ink, margin: "10px auto 0" }} />}
+          <div style={{ position: "absolute", left: 210 - 11, top: up ? (e.img ? 370 : 360) + L : -80, width: 22, height: 22, borderRadius: "50%", background: col(t, e.color || "red"), border: "4px solid #F4EDDC" }} />
         </div>; })}
     </div>
     <Vignette /><Grain />
@@ -206,7 +206,7 @@ export function HpThumb({ t, big = [], cut, base = "lf2/hidden-past/geo/africa-5
     <Fonts />
     <svg width="1920" height="1080" style={{ position: "absolute", inset: 0 }}>
       <defs><filter id="thg"><feGaussianBlur stdDeviation="14" /></filter></defs>
-      {b.features.map((ft, n) => <path key={n} d={path(ft)} fill="#2a2520" stroke="#4a423a" strokeWidth={1.5} />)}
+      {b.features.map((ft, n) => <path key={n} d={path(ft)} fill="#3b342d" stroke="#5a5046" strokeWidth={1.5} />)}
       <path d={path(r[target])} fill="none" stroke="#FFE3D6" strokeWidth={26} opacity={0.35} filter="url(#thg)" />
       <path d={path(r[target])} fill={col(t, target)} stroke="#FFF4EC" strokeWidth={6} />
     </svg>

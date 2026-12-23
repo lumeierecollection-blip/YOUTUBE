@@ -22,7 +22,7 @@ const P = (name) => { if (!CO[name]) throw new Error(`no coordinates for ${name}
 const W = (t, slug, cites) => ({ title: `Wikipedia: ${t} (pointer only; cites ${cites})`, url: `https://en.wikipedia.org/wiki/${slug}`, retrieved: "2026-12-23" });
 
 export const SOURCES = {
-  CAS: { title: "Roger Casement, Correspondence and Report from His Majesty's Consul at Boma respecting the Administration of the Independent State of the Congo, Africa No. 1 (1904), report dated London, 11 December 1903 (Project Gutenberg 50573)", url: "https://www.gutenberg.org/ebooks/50573", retrieved: "2026-12-23" },
+  CAS: { title: "Roger Casement, Correspondence and Report from His Majesty's Consul at Boma respecting the Administration of the Independent State of the Congo, Africa No. 1 (1904), report dated London, 11 December 1903, with the Further Correspondence (Cd. 2097, 1904), which prints the Congo government's Notes in reply (Project Gutenberg 50573)", url: "https://www.gutenberg.org/ebooks/50573", retrieved: "2026-12-23" },
   COM: { title: "The Congo: A Report of the Commission of Enquiry appointed by the Congo Free State Government (submitted 30 October 1905; English translation, Putnam, 1906; Project Gutenberg 79841)", url: "https://www.gutenberg.org/ebooks/79841", retrieved: "2026-12-23" },
   MOR04: { title: "E. D. Morel, King Leopold's Rule in Africa (Heinemann, London, 1904), ch. 'Economic test of Congo State rule', pp. 48-57, and the Baringa missionaries' statement on Nsala of Wala (Internet Archive)", url: "https://archive.org/details/bwb_C0-BNY-721", retrieved: "2026-12-23" },
   MOR06: { title: "E. D. Morel, Red Rubber: the Story of the Rubber Slave Trade on the Congo (Internet Archive redrubberstoryof00more; later edition with a post-annexation chapter)", url: "https://archive.org/details/redrubberstoryof00more", retrieved: "2026-12-23" },
@@ -57,7 +57,7 @@ const MODERN = { text: "Outlines are modern borders, shown only to locate the te
 const PCRED = "Base: Natural Earth (public domain) · modern borders";
 const PM = (o) => ({ type: "eppmap", geo: GEO, note: MODERN, credit: PCRED, ...o });
 const V = (center, scale, f = 0) => ({ f, center, scale });
-const LB = { cfs: { at: [23.5, -2.2], text: "Congo Free State", kind: "region" }, bel: { at: [4.6, 50.6], text: "Belgium", kind: "place" }, atl: { at: [-2, -8], text: "Atlantic Ocean", kind: "water" }, fr: { at: [14.5, 4.6], text: "French Congo", kind: "place" }, pt: { at: [17.5, -12.5], text: "Angola (Portuguese)", kind: "place" }, ge: { at: [35, -6.5], text: "German East Africa", kind: "place" } };
+const LB = { cfs: { at: [23.5, -2.2], text: "Congo Free State", kind: "region" }, bel: { at: [4.6, 50.6], text: "Belgium", kind: "place" }, atl: { at: [-2, -8], text: "Atlantic Ocean", kind: "water" }, fr: { at: [14.5, 4.6], text: "French Congo", kind: "place" }, pt: { at: [17.5, -12.5], text: "Angola (Portuguese)", kind: "place" }, ge: { at: [37.5, -4.5], text: "German East Africa", kind: "place" } };
 const L = (k, from, extra = {}) => ({ ...LB[k], from, ...extra });
 // satellite geography (RealLifeLore): Sentinel-2, one camera re-framed along the river
 const SAT = (o) => ({ type: "map", base: "s2", terrain: 0, grade: { saturation: 0.1 }, credit: "Sentinel-2 cloudless by EOX (CC BY 4.0) · Copernicus Sentinel data", ...o });
@@ -84,7 +84,7 @@ export const EPISODE = {
     // ---------------- cold open: the consequence before the biography
     { id: "L01", part: "the king's property", ref: "RealLifeLore cold open: one map, the stake stated on it", src: ["WCFS", "AREA", "NE"],
       vo: "Between 1885 and 1908, a territory in the heart of Africa, about seventy-six times the size of Belgium, belonged to one man.",
-      scene: { type: "hpscale", target: "cfs", mover: "belgium", rotate: [-14, -22], scale: 1050, to: [23.5, -2.5], moveAt: 70, moveDur: 80, copies: 76, copiesAt: 175,
+      scene: { type: "hpscale", target: "cfs", mover: "belgium", rotate: [-18, -19], scale: 740, to: [23.5, -2.5], moveAt: 70, moveDur: 80, copies: 76, copiesAt: 175,
         labels: [{ at: [23.5, 1.2], text: "Congo Free State", from: 10, light: true }, { at: [4.4, 51.9], text: "Belgium", from: 30, size: 34 }],
         count: { value: "76×", label: "the size of Belgium", source: "our calculation, Natural Earth outlines (modern borders)", from: 200 } } },
     { id: "L02", part: "the king's property", ref: "Epic bhQe2cjr5XQ: the ruler cut out at the map edge with a name plate", src: ["WCFS", "COMMONS", "NE"],
@@ -156,11 +156,11 @@ export const EPISODE = {
         labels: [L("cfs", 90), L("fr", 20), L("pt", 30), L("ge", 40)], plates: [PLATE("1 August 1885", "The name Congo Free State replaces the International Association", 120)] }) },
     { id: "L19", part: "the deal in Berlin", ref: "RealLifeLore: satellite camera travels the geography that explains the history", src: ["WCFS", "COORDS", "EOX"],
       vo: "Its capital was Boma, near the mouth of the Congo River. Upstream from Matadi, the river falls through a long series of rapids, so goods had to be carried overland to Stanley Pool, where the navigable river begins again.",
-      scene: SAT({ views: [{ f: 0, center: [12.6, -5.9], zoom: 7.6, pitch: 0, bearing: 0 }, { f: 330, center: [14.6, -5.0], zoom: 7.9, pitch: 30, bearing: 30 }],
+      scene: SAT({ views: [{ f: 0, center: [12.6, -5.9], zoom: 7.6, pitch: 0, bearing: 0 }, { f: 330, center: [14.3, -5.0], zoom: 7.4, pitch: 30, bearing: 30 }],
         points: [{ id: "bo", at: P("Boma, Kongo Central"), from: 20 }, { id: "ma", at: P("Matadi"), from: 80 }, { id: "ki", at: P("Kinshasa"), pulse: true, from: 220 }],
         lines: [{ id: "portage", coords: [P("Matadi"), P("Kinshasa")], color: "#FFD23F", width: 6, dash: [2, 1.5], from: 120, dur: 110, arrow: true }],
-        labels: [ML(P("Boma, Kongo Central"), "Boma · capital", "place", 24, 18, -26), ML(P("Matadi"), "Matadi", "place", 84, 18, 30), ML(P("Kinshasa"), "Stanley Pool (Kinshasa)", "place", 224, 18, -26), ML([13.0, -6.6], "Congo River", "water", 40)],
-        tags: [{ text: "Rapids: goods carried overland", x: 760, y: 900, from: 150 }] }) },
+        labels: [ML(P("Boma, Kongo Central"), "Boma · capital", "place", 24, -18, 34), ML(P("Matadi"), "Matadi", "place", 84, 18, -30), ML(P("Kinshasa"), "Stanley Pool (Kinshasa)", "place", 224, 18, -26), ML([13.0, -6.6], "Congo River", "water", 40)],
+        tags: [{ text: "Rapids: goods carried overland", x: 1060, y: 640, from: 150 }] }) },
     { id: "L20", part: "the deal in Berlin", ref: "RealLifeLore: the camera keeps travelling instead of cutting", src: ["WCFS", "COORDS", "EOX"],
       vo: "Above the Pool, steamers could travel for a thousand miles and more, all the way to Stanley Falls.",
       scene: SAT({ views: [{ f: 0, center: [16.5, -2.5], zoom: 5.4, pitch: 0, bearing: 0 }, { f: 300, center: [21.5, 0.8], zoom: 5.3, pitch: 20, bearing: 0 }],
@@ -185,7 +185,7 @@ export const EPISODE = {
         links: [{ a: "k", b: "s", from: 80, label: "rules" }, { a: "k", b: "c", from: 130, label: "grants land, holds shares", bend: 0 }] } },
     { id: "L25", part: "the rubber system", ref: "Our addition: the diagram continues, the camera moves down the chain", src: ["COM", "CAS", "WFP"],
       vo: "Their agents set a quota of rubber for each village. Armed sentries, and the state's army, the Force Publique, enforced it.",
-      scene: { type: "hpnet", title: "How the rubber was extracted", cam: [{ f: 0, x: 960, y: 500, s: 0.95 }, { f: 300, x: 960, y: 760, s: 0.9 }],
+      scene: { type: "hpnet", title: "How the rubber was extracted", cam: [{ f: 0, x: 960, y: 500, s: 0.95 }, { f: 300, x: 960, y: 700, s: 0.78 }],
         nodes: [{ id: "k", x: 960, y: 250, label: "Leopold II", img: A("lp-leopold-nadar"), from: 0 }, { id: "s", x: 560, y: 560, label: "The State", from: 0 }, { id: "c", x: 1360, y: 560, label: "Concession companies", from: 0 },
           { id: "a", x: 960, y: 820, label: "Posts and agents", sub: "set each village's quota", from: 30 }, { id: "f", x: 420, y: 1040, label: "Force Publique", sub: "the state's army", fill: "cfs", from: 90 }, { id: "x", x: 1500, y: 1040, label: "Armed sentries", sub: "posted in the villages", fill: "cfs", from: 130 }, { id: "v", x: 960, y: 1260, label: "Villages", sub: "rubber, food, labour", from: 190 }],
         links: [{ a: "k", b: "s" }, { a: "k", b: "c" }, { a: "s", b: "a", from: 40 }, { a: "c", b: "a", from: 50 }, { a: "a", b: "f", from: 100 }, { a: "a", b: "x", from: 140 }, { a: "f", b: "v", from: 200, label: "enforce", color: "cfs" }, { a: "x", b: "v", from: 210, label: "enforce", color: "cfs" }] } },
@@ -206,7 +206,7 @@ export const EPISODE = {
       scene: DOCT("Casement's report, 1903 · a diary entry he copied", "‘So you count by guns?’", ["‘Each time the corporal goes out to get rubber cartridges are given to him. He must bring back all not used; and for every one used, he must bring back a right hand.’", "M. P. told me that sometimes they shot a cartridge at an animal in hunting; they then cut off a hand from a living man."], "for every one used, he must bring back a right hand", "Africa No. 1 (1904)", { source: "Roger Casement's report, Africa No. 1 (1904): an officer's words as recorded in a witness's diary", markFrom: 170 }) },
     { id: "L30", part: "the rubber system", ref: "Epic casualty card: a figure, and exactly whose figure it is", src: ["CAS"],
       vo: "According to the same diary, the officer said that in six months, on the Momboyo River alone, the state had used six thousand cartridges.",
-      scene: { type: "figures", image: A("lp-chained-basoko"), title: "One officer's figure, as recorded in a diary", rows: [{ value: "6,000", label: "cartridges used in six months on the Momboyo River", source: "Casement's report (1904), quoting a witness's diary" }, { value: "1 hand", label: "to be brought back for every cartridge used", source: "Casement's report (1904), same entry" }] } },
+      scene: { type: "figures", title: "One officer's figure, as a witness recorded it in a diary", rows: [{ value: "6,000", label: "cartridges used in six months on the Momboyo River, as the officer told the diarist", source: "Casement's report, Africa No. 1 (1904), quoting the diary. The diarist took it to mean at least as many people killed or mutilated: one witness's reckoning, not a count" }] } },
 
     // ---------------- part 4: the evidence
     { id: "L31", part: "the witnesses", ref: "Epic: chapter card", src: ["WIL"],
@@ -220,7 +220,7 @@ export const EPISODE = {
       scene: PM({ views: [V([8, 24], 520), V([9, 20], 560, 300)], realms: [{ key: "belgium", color: "belgium", from: 0 }, { key: "cfs", color: "cfs", from: 10 }],
         routes: [{ coords: [P("Antwerp"), [-6, 48], [-18, 22], [-8, 0], P("Boma, Kongo Central")], color: "route", width: 6, from: 90, dur: 140 }],
         towns: [{ at: P("Antwerp"), text: "Antwerp", from: 60 }, { at: P("Liverpool"), text: "Liverpool", from: 40, dx: -14 }, { at: P("Boma, Kongo Central"), text: "Boma", from: 200 }],
-        figures: [{ src: "lf2/hidden-past/lp-morel.jpg", side: "right", edge: 20, h: 560, bottom: 200, vignette: true, from: 20 }], plates: [PLATE("E. D. Morel", "Clerk at Elder Dempster, Liverpool", 60)] }) },
+        figures: [{ src: "lf2/hidden-past/lp-morel.jpg", side: "left", edge: 60, h: 470, bottom: 230, vignette: true, from: 20 }], plates: [PLATE("E. D. Morel", "Clerk at Elder Dempster, Liverpool", 60)] }) },
     { id: "L34", part: "the witnesses", ref: "Our addition: what went each way, before the numbers", src: ["WMOR"],
       vo: "Ships came into Antwerp loaded with rubber and ivory. The ships going back out carried guns, ammunition and chains, and almost nothing that could pay for what had come in.",
       scene: { type: "hpledger", title: "The Antwerp - Boma line, c. 1900", left: { head: "Antwerp → Congo", sub: "what went out", color: "ink", rows: [{ label: "Guns and ammunition" }, { label: "Chains" }, { label: "Officers and soldiers' supplies" }, { label: "Very few trade goods" }] },
@@ -240,7 +240,7 @@ export const EPISODE = {
       scene: PM({ views: [V(P("Lukolela"), 6000), V(P("Lukolela"), 7600, 300)], realms: [{ key: "cfs", color: "cfs", from: 0, alpha: 0.5 }], towns: [{ at: P("Lukolela"), text: "Lukolela", from: 10 }, { at: P("Bolobo"), text: "Bolobo", from: 20 }],
         plates: [PLATE("Lukolela", "1887: fully 5,000 people · 1903: less than 600 · Casement's report", 60)] }) },
     { id: "L38", part: "the witnesses", ref: "Our addition: the stated causes, not one convenient cause", src: ["CAS"],
-      vo: "The reasons he was given were sleeping sickness, general ill health, a lack of food, and the methods officials used to obtain labour.",
+      vo: "The reasons he was given were sleeping sickness, general ill health, a lack of food, and the methods officials used to obtain labour. In its published reply, the Free State argued that many people had simply crossed the river to the French side.",
       scene: DOCT("Casement's report, 1903", "Lukolela", ["This district had, when I visited it in 1887, numbered fully 5,000 people; to-day the population is given, after a careful enumeration, at less than 600.", "The reasons given me for their decline in numbers were similar to those furnished elsewhere, viz., sleeping-sickness, general ill-health, insufficiency of food, and the methods employed to obtain labour from them by local officials and the exactions levied on them."], "the methods employed to obtain labour from them by local officials", "Africa No. 1 (1904)", { source: "Roger Casement's report, Africa No. 1 (1904) · public domain", markFrom: 120 }) },
     { id: "L39", part: "the witnesses", ref: "Tilbury: the document itself, then its date", src: ["CAS"],
       vo: "His report was dated December 1903, and the British government published it in 1904.",
@@ -251,7 +251,7 @@ export const EPISODE = {
     { id: "L41", part: "the witnesses", ref: "Epic: the dated sequence of pressure on one spine", src: ["WCRA", "COM", "TW"],
       vo: "In 1904, Morel and Casement founded the Congo Reform Association. That July, under pressure, Leopold appointed a Commission of Enquiry to go and see for itself.",
       scene: { type: "hptimeline", span: [1888, 1910], track: [{ f: 0, year: 1893 }, { f: 300, year: 1904.5 }], bracket: { from: 1885, to: 1908.9, label: "Leopold's personal rule", at: 0 },
-        events: [{ year: 1890.5, when: "1890", label: "Williams' open letter", from: 10 }, { year: 1900, when: "c. 1900", label: "Morel studies the trade", from: 60, side: "down" }, { year: 1903.5, when: "1903", label: "Casement travels upriver", from: 110 }, { year: 1904, when: "1904", label: "Report published · Reform Association", from: 160, side: "down" }, { year: 1904.6, when: "Jul 1904", label: "Commission of Enquiry appointed", from: 220 }] } },
+        events: [{ year: 1890.5, when: "1890", label: "Williams' open letter", from: 10 }, { year: 1900, when: "c. 1900", label: "Morel studies the trade", from: 60, side: "down" }, { year: 1903.5, when: "1903", label: "Casement travels upriver", from: 110 }, { year: 1904, when: "1904", label: "Report published · Reform Association", from: 160, side: "down" }, { year: 1904.6, when: "Jul 1904", label: "Commission of Enquiry appointed", from: 220, lift: 170 }] } },
     { id: "L42", part: "the witnesses", ref: "Epic: the verdict, with exactly what it did and did not say", src: ["COM"],
       vo: "Its three members, a Belgian, an Italian and a Swiss judge, reported in October 1905. They confirmed hostage-taking, abuses by armed sentries, and the mutilation of living people by soldiers who had thought them dead, while insisting that no white official had ever inflicted mutilation as a punishment.",
       scene: DOCT("Report of the Commission of Enquiry", "The Mutilations", ["There result from this the regrettable acts pointed out to us and which we have confirmed: the mutilation of living persons whom the soldiers of the sentry had thought dead.", "However that may be, one point is beyond doubt, the white man has never inflicted or intended to inflict as a punishment ... such mutilations upon living natives."], "the mutilation of living persons whom the soldiers of the sentry had thought dead", "Edmond Janssens · Giacomo Nisco · E. de Schumacher", { source: "Commission of Enquiry, submitted 30 October 1905 (trans. 1906) · public domain", markFrom: 140 }) },
@@ -277,16 +277,16 @@ export const EPISODE = {
       scene: pan("lp-funeral-1909", { x: 50, y: 50, s: 1.02 }, { x: 50, y: 45, s: 1.1 }, [PLATE("Brussels, 22 December 1909", "The funeral of Leopold II", 50)]) },
 
     // ---------------- part 6: the legacy
-    { id: "L49", part: "what remains", ref: "Epic casualty card: what is unknown stated as plainly as what is known", src: ["COM", "NYRB"],
+    { id: "L49", part: "what remains", ref: "Epic casualty card: what is unknown stated as plainly as what is known", src: ["COM", "CAS", "NYRB"],
       vo: "How many people died under his rule is still disputed. Even his own commission said it could not form a definite opinion on how far the population had fallen.",
-      scene: { type: "epcasualty", title: "How many died?", rows: [{ label: "Leopold's commission, 1905", value: "no definite opinion" }, { label: "Main causes it named", value: "smallpox, sleeping sickness" }, { label: "Causes missionaries named", value: "forced labour, raids, flight" }], note: "Commission of Enquiry (1905), chapter V, 'Depopulation'" } },
+      scene: { type: "epcasualty", title: "How many died?", rows: [{ label: "Leopold's commission, 1905", value: "no definite opinion" }, { label: "Main causes it named", value: "smallpox, sleeping sickness" }, { label: "Reasons Casement was given at Lukolela", value: "sickness, hunger, labour methods" }], note: "Commission of Enquiry (1905), chapter V, 'Depopulation' · Casement's report, Africa No. 1 (1904)" } },
     { id: "L50", part: "what remains", ref: "Our addition: the historians' disagreement shown as their own words", src: ["NYRB"],
       vo: "Historians still disagree on the scale. The Belgian historian Jean-Luc Vellut has written that population losses in the early colonial period are a fact, but that population historians hesitate to commit to any figure. Adam Hochschild has argued that the loss may have been in the neighbourhood of fifty per cent.",
       scene: { type: "epcasualty", title: "Historians disagree", rows: [{ label: "Jean-Luc Vellut, 2006", value: "losses a fact; no figure" }, { label: "Adam Hochschild, 2006", value: "perhaps about 50%" }], note: "New York Review of Books, 12 January 2006 (letter and reply). Neither figure is the video's." } },
     { id: "L51", part: "what remains", ref: "RealLifeLore: back to the present-day map at the end", src: ["CNN", "COORDS", "EOX"],
       vo: "The Belgian Congo became independent on the thirtieth of June 1960. Today it is the Democratic Republic of the Congo.",
       scene: SAT({ views: [{ f: 0, center: [22, -2.5], zoom: 4.6, pitch: 0, bearing: 0 }, { f: 300, center: [15.3, -4.3], zoom: 6.6, pitch: 25, bearing: 0 }], points: [{ id: "ki", at: P("Kinshasa"), pulse: true, from: 160 }],
-        labels: [ML([23, -1], "Democratic Republic of the Congo", "country", 30), ML(P("Kinshasa"), "Kinshasa", "place", 170, 18, -26)], date: "TODAY" }) },
+        labels: [ML([17.8, -3.0], "Democratic Republic of the Congo", "country", 30), ML(P("Kinshasa"), "Kinshasa", "place", 170, 18, -26)], date: "TODAY" }) },
     { id: "L52", part: "what remains", ref: "Epic: the consequence visible in the present, a modern photograph credited", src: ["WRMCA", "MOR06", "COMMONS"],
       vo: "In Belgium, the money from the Congo is visible in stone. The museum at Tervuren, outside Brussels, began as the showcase for Leopold's Congo at the exhibition of 1897.",
       scene: pan("lp-tervuren-museum", { x: 30, y: 50, s: 1.04 }, { x: 70, y: 50, s: 1.12 }, [PLATE("Tervuren", "Built to showcase the Congo Free State, 1897 · now the AfricaMuseum", 60)]) },
