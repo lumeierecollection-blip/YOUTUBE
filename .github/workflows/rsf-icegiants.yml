@@ -1,0 +1,42 @@
+name: Red Space Facts ice giants long-form
+
+# One Red Space Facts long-form episode, platform/longform/v2/episodes/red-space-facts-ice-giants.mjs, built with the existing long-form v2
+# pipeline (same steps as hp-leopold-render.yml). Owner's request, 23 Dec 2026: long form only; the Shorts config
+# (platform/channels/red-space-facts/channel.json) is not touched.
+#   push rsfprep/discover  -> lists Wikimedia Commons candidates with licences (commons-search.mjs); fetches the Solar System Scope Neptune texture
+#   push rsfprep/assets    -> downloads the pictures listed in data/longform/red-space-facts/ice-giants/assets.json (licence checked, credits recorded)
+#   push rsfrender/stills* -> two stills per beat, no voice
+#   push rsfrender/full*   -> voice, 12 render shards, join and mix, thumbnails, metadata, QA, review package
+# Results go to the rsf-icegiants-out branch (push-out.sh) because the authoring session cannot download artifacts.
+# Holds no YouTube credentials, has no upload step, cannot post. main is never written.
+on:
+  push:
+    branches: ["rsfprep/**", "rsfrender/**"]
+permissions:
+  contents: write   # only for the rsf-icegiants-out results branch
+  actions: read
+concurrency: { group: "rsf-icegiants-${{ github.ref_name }}", cancel-in-progress: true }
+env:
+  EP: red-space-facts-ice-giants
+  OUT: platform/longform/v2/rsf-icegiants/push-out.sh
+jobs:
+  discover:
+    if: github.ref_name == 'rsfprep/discover'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - name: Commons candidates (listing only, licences read from the API)
+        run: |
+          mkdir -p /tmp/disc
+          while IFS= read -r q; do [ -z "$q" ] && continue; echo "### $q" >> /tmp/disc/commons.txt
+            node platform/longform/v2/commons-search.mjs "$q" 8 >> /tmp/disc/commons.txt 2>&1 || echo "search failed" >> /tmp/disc/commons.txt; sleep 4; done < data/longform/red-space-facts/ice-giants/commons-queries.txt
+      - name: Solar System Scope Neptune texture (CC BY 4.0)
+        continue-on-error: true
+        run: curl -fsSL -A "YouTubeAutomationPreview/1.0" -o /tmp/disc/sss-2k_neptune.jpg https://www.solarsystemscope.com/textures/download/2k_neptune.jpg && file /tmp/disc/sss-2k_neptune.jpg
+      - name: Copy to rsf-icegiants-out
+        if: always()
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: bash "$OUT" "discover/${{ github.run_id }}" /tmp/disc/.
