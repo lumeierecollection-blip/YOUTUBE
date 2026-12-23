@@ -90,6 +90,7 @@ with sync_playwright() as p:
     missing = page.evaluate("ids => ids.filter(i => !window.SHOTS[i])", [s["id"] for s in shots])
     if missing:
         raise SystemExit(f"shots with nothing to draw: {missing}")
+    page.evaluate("s => window.setTimeline && window.setTimeline(s)", shots)
     seek = lambda i, u: page.evaluate("([i, u]) => window.seek(i, u)", [i, u])
 
     if STILLS:
