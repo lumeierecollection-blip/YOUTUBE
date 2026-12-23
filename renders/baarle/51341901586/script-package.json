@@ -1,0 +1,146 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-51341901586-1",
+  "topic": "Baarle: 22 pieces of Belgium inside the Netherlands",
+  "format": "short",
+  "sentences": [
+    {
+      "text": "This red patch is Belgium, completely surrounded by the Netherlands, and it's one of twenty-two.",
+      "scene": 0,
+      "claim_ids": [
+        "A1"
+      ]
+    },
+    {
+      "text": "Those blue holes inside them are the Netherlands again, seven Dutch pieces sitting inside the Belgian ones.",
+      "scene": 1,
+      "claim_ids": [
+        "A2"
+      ]
+    },
+    {
+      "text": "It goes back to 1198, when a local lord sided with the Duke of Brabant.",
+      "scene": 2,
+      "claim_ids": [
+        "A3"
+      ]
+    },
+    {
+      "text": "In 1843 the new border skipped the whole patchwork.",
+      "scene": 3,
+      "claim_ids": [
+        "A4"
+      ]
+    },
+    {
+      "text": "Today the line even runs straight through front doors.",
+      "scene": 4,
+      "claim_ids": [
+        "A5"
+      ]
+    },
+    {
+      "text": "At one house, there's a Belgian flag on one side of the door and a Dutch flag on the other.",
+      "scene": 5,
+      "claim_ids": [
+        "A6"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "brussels-times-baarle",
+      "url": "https://www.brusselstimes.com/art-culture/1987760/hidden-belgium-the-house-with-a-border-running-through-the-front-door/",
+      "published": "2026-12-04"
+    },
+    {
+      "source_id": "visit-baarle-history",
+      "url": "https://www.visitbaarle.com/informatie/geschiedenis",
+      "published": "2026-12-04"
+    },
+    {
+      "source_id": "wiki-baarle-hertog",
+      "url": "https://en.wikipedia.org/wiki/Baarle-Hertog",
+      "published": "2026-12-04"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "A1",
+      "claim": "There are 22 Belgian enclaves inside the Netherlands.",
+      "source_id": "brussels-times-baarle",
+      "source_url": "https://www.brusselstimes.com/art-culture/1987760/hidden-belgium-the-house-with-a-border-running-through-the-front-door/",
+      "published": "2026-12-23",
+      "excerpt": "22 tiny Belgian enclaves are located within the Netherlands / there are 22 Belgian exclaves fully within the Netherlands",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "A2",
+      "claim": "Seven Dutch enclaves sit inside the Belgian enclaves.",
+      "source_id": "brussels-times-baarle",
+      "source_url": "https://www.brusselstimes.com/art-culture/1987760/hidden-belgium-the-house-with-a-border-running-through-the-front-door/",
+      "published": "2026-12-23",
+      "excerpt": "seven Dutch enclaves sitting inside the Belgian enclaves / There are also seven Dutch enclaves within the Belgian exclaves",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "A3",
+      "claim": "The split goes back to 1198, when the lord of Breda sided with the Duke of Brabant; that seeded the enclaves.",
+      "source_id": "visit-baarle-history",
+      "source_url": "https://www.visitbaarle.com/informatie/geschiedenis",
+      "published": "2026-12-23",
+      "excerpt": "kiest in 1198 de zijde van de hertog van Brabant / kiem van de enclavesituatie / between the Lords of Breda and the Dukes of Brabant",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "A4",
+      "claim": "The border between the Netherlands and Belgium was set in 1843, around the cluster of enclaves.",
+      "source_id": "visit-baarle-history",
+      "source_url": "https://www.visitbaarle.com/informatie/geschiedenis",
+      "published": "2026-12-23",
+      "excerpt": "in 1843 de grens tussen Nederland en Belgi / Daar bevond zich immers een cluster van enclaves / Een gat in de grens / the Treaty of Maastricht in 1843",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "A5",
+      "claim": "The border runs straight through a front door.",
+      "source_id": "brussels-times-baarle",
+      "source_url": "https://www.brusselstimes.com/art-culture/1987760/hidden-belgium-the-house-with-a-border-running-through-the-front-door/",
+      "published": "2026-12-23",
+      "excerpt": "runs straight through the front door",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "A6",
+      "claim": "At one house there is a Belgian flag on one side of the door and a Dutch flag on the other.",
+      "source_id": "brussels-times-baarle",
+      "source_url": "https://www.brusselstimes.com/art-culture/1987760/hidden-belgium-the-house-with-a-border-running-through-the-front-door/",
+      "published": "2026-12-23",
+      "excerpt": "a Belgian flag on one side of the door and a Dutch flag on the other",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    }
+  ],
+  "quality_report": {
+    "approved_by": "not reviewed by the engine critic",
+    "written_by": "written directly on the owner's instruction from fetched sources",
+    "independent_provider": false
+  }
+}
