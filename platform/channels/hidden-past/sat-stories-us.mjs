@@ -67,7 +67,7 @@ const NWA_SCENES = [
   { kind: "treaty", objective: "The whole lake outlined; a line from its northwest corner runs due west", background: "satellite imagery", cam: { at: [-94.9, 49.25], z: 8.3 },
     overlays: [{ k: "line", geo: "lakeRing", color: C.water, width: 4, d: 1.2, t: 0.2, casing: false }, L([-94.55, 49.25], "Lake of the Woods", "water", 0.4),
       { k: "point", at: NWA_NW, color: C.route, r: 12, pulse: true, t: 1.0 }, { k: "line", coords: [NWA_NW, [NWA_NW[0] - 1.6, NWA_NW[1]]], color: C.route, width: 7, dash: [2, 1.4], d: 1.6, t: 1.6, arrow: true, casing: false },
-      L([NWA_NW[0] - 0.9, NWA_NW[1]], "1783: due west", "place", 2.2, -34)] },
+      L([NWA_NW[0] - 0.55, NWA_NW[1]], "1783: due west", "place", 2.2, -34)] },
   { kind: "egg", objective: "A schematic egg over the real lake: what the negotiators' map suggested", background: "satellite imagery", cam: { at: [-94.6, 49.25], z: 8.2 },
     overlays: [{ k: "line", geo: "lakeRing", color: C.water, width: 3, d: 0.6, t: 0.1, casing: false }, { k: "line", coords: Array.from({ length: 73 }, (_, i) => [-94.62 + 0.6 * Math.cos((i / 72) * 2 * Math.PI), 49.18 + 0.36 * Math.sin((i / 72) * 2 * Math.PI)]), color: C.route, width: 6, dash: [2, 1.6], d: 1.2, t: 0.3, casing: false },
       L([-94.62, 49.62], "Schematic, not the map itself", "place", 0.9)] },
