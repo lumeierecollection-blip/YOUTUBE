@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-23T11:16:49.037Z",
+  "rebuilt_at": "2026-12-23T11:16:52.269Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -120,19 +120,19 @@
       "agent": "agent-hidden-past",
       "stage": "failed",
       "status": "failed",
-      "at": "2026-12-23T11:16:48.731Z",
-      "branch": "preview/hidden-past-baarle-us",
+      "at": "2026-12-23T11:16:51.607Z",
+      "branch": "preview/hidden-past-northwest-angle-us",
       "commit": "8949f367",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51318345821#artifacts)",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51318360351#artifacts)",
       "sheet": "",
       "scenes": "",
       "voice": "",
       "script": "",
       "plan": "",
       "qa": "",
-      "blocker": "https://ontology.buffalo.edu/smith/baarle.htm -> 404",
+      "blocker": "https://www.exploreminnesota.com/regions/north-lakes/northwest-angle -> 403",
       "lastOk": "2026-12-23T11:16:41.817Z",
-      "run": "run-51318345821-1"
+      "run": "run-51318360351-1"
     },
     {
       "key": "red-space-facts",
