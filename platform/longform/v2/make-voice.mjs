@@ -19,7 +19,7 @@ const ch = ["hidden-past", "ai-tested", "rival-lines", "red-space-facts", "dopam
 const VOICE = { "dopamine-loop": "en-US-EmmaNeural", "red-space-facts": "en-US-GuyNeural", "hidden-past": "en-GB-RyanNeural", "ai-tested": "en-US-AndrewNeural", "rival-lines": "en-GB-RyanNeural", "fx-stick": "en-US-AndrewNeural", "fx-toon": "en-US-BrianNeural", "fx-doc": "en-US-GuyNeural" };
 // one short direction each (a long note can be read aloud; see src/utils/video-tone.js). History: calm and unhurried like the reference (112 wpm); football: relaxed and curious.
 const STYLE = {
-  "dopamine-loop": "Read this as a warm, natural, conversational American narrator telling a story about someone the listener might recognise: lively and engaged, clear articulation, gentle pauses at the turns, never sleepy, never theatrical, never slowed for sad moments:",
+  "dopamine-loop": "Read this as a warm, calm American narrator telling a reflective story about someone the listener might recognise: unhurried and intimate, clear articulation, real pauses between thoughts and at the turns, gentle but engaged, never sleepy, never theatrical:",
   "red-space-facts": "Say in a curious, calm American documentary narrator's voice, clear and unhurried, with natural pauses and quiet wonder on the surprising facts:",
   "fx-stick": "Read this as a young, wry first-person storyteller on a YouTube animation channel, natural American English: conversational, quick but clear, amused at your own bad luck, warm, never theatrical:",
   "fx-toon": "Read this as an energetic second-person narrator on an animated YouTube story channel, natural American English: bright, playful, punchy short lines, a clear steady pace, real warmth at the end:",
