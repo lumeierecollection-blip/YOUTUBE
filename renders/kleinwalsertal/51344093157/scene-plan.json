@@ -1,0 +1,72 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-51344093157-2",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "This valley is part of Austria, but the only road into it comes from Germany, through Oberstdorf.",
+      "main_point": "Kleinwalsertal through a light tint in its ring of mountains; the road out drawn north to Oberstdorf",
+      "visual_objective": "Kleinwalsertal through a light tint in its ring of mountains; the road out drawn north to Oberstdorf",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "K1"
+      ],
+      "start_s": 0,
+      "end_s": 5.666666666666667
+    },
+    {
+      "scene_id": "s2",
+      "narration": "From the rest of Austria, you can only get here on foot, over high mountain passes.",
+      "main_point": "Turn south over the mountains between the valley and the rest of Austria, terrain visible",
+      "visual_objective": "Turn south over the mountains between the valley and the rest of Austria, terrain visible",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "K2"
+      ],
+      "start_s": 5.666666666666667,
+      "end_s": 9.933333333333334
+    },
+    {
+      "scene_id": "s3",
+      "narration": "It was settled by emigrants from Switzerland's Valais region, the Walser.",
+      "main_point": "Down over the valley floor and its villages",
+      "visual_objective": "Down over the valley floor and its villages",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "K4"
+      ],
+      "start_s": 9.933333333333334,
+      "end_s": 14.133333333333333
+    },
+    {
+      "scene_id": "s4",
+      "narration": "And from 1891, it was part of Germany's economy, with the German mark as its money.",
+      "main_point": "Pull north along the road to the German side: the valley in Germany's economic area from 1891",
+      "visual_objective": "Pull north along the road to the German side: the valley in Germany's economic area from 1891",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "K5"
+      ],
+      "start_s": 14.133333333333333,
+      "end_s": 19.1
+    },
+    {
+      "scene_id": "s5",
+      "narration": "Even its post offices have two zip codes, one Austrian and one German.",
+      "main_point": "Pull back over the whole valley between Germany and Austria",
+      "visual_objective": "Pull back over the whole valley between Germany and Austria",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "K6"
+      ],
+      "start_s": 19.1,
+      "end_s": 24
+    }
+  ]
+}
