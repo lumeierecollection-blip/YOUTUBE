@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-23T11:37:49.754Z",
+  "rebuilt_at": "2026-12-23T11:37:55.089Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -118,21 +118,21 @@
     {
       "key": "hidden-past",
       "agent": "agent-hidden-past",
-      "stage": "failed",
-      "status": "failed",
-      "at": "2026-12-23T11:37:37.793Z",
-      "branch": "preview/hidden-past-campione-us",
+      "stage": "research_complete",
+      "status": "ok",
+      "at": "2026-12-23T11:37:54.236Z",
+      "branch": "preview/hidden-past-jungholz-us",
       "commit": "e46c1ef6",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51322346771#artifacts)",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51322337022#artifacts)",
       "sheet": "",
       "scenes": "",
       "voice": "",
       "script": "",
       "plan": "",
       "qa": "",
-      "blocker": "claim text not found in the fetched pages: C1: \"an Italian enclave in Switzerland\" | C2: \"is located on the shores of Lake Lugano\" | C5: \"around 2000 residents\" | C6: \"biggest casino\" | C6: \"designed by Swiss architect Mario Botta, which went bankrupt\" | C7: \"carried out starting 1 January 2020\"",
-      "lastOk": "2026-12-23T11:29:58.144Z",
-      "run": "run-51322346771-1"
+      "blocker": "",
+      "lastOk": "2026-12-23T11:37:54.236Z",
+      "run": "run-51322337022-1"
     },
     {
       "key": "red-space-facts",
