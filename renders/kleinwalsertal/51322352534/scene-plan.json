@@ -1,0 +1,73 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-51322352534-1",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "This valley is part of Austria, but the only road into it comes from Germany.",
+      "main_point": "Kleinwalsertal filled red in its ring of mountains; the road out drawn north to Oberstdorf",
+      "visual_objective": "Kleinwalsertal filled red in its ring of mountains; the road out drawn north to Oberstdorf",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "K1"
+      ],
+      "start_s": 0,
+      "end_s": 5.1
+    },
+    {
+      "scene_id": "s2",
+      "narration": "From the rest of Austria, you can only get here on foot, over high mountain passes.",
+      "main_point": "Turn south over the mountains between the valley and the rest of Austria, terrain visible",
+      "visual_objective": "Turn south over the mountains between the valley and the rest of Austria, terrain visible",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "K2"
+      ],
+      "start_s": 5.1,
+      "end_s": 9.8
+    },
+    {
+      "scene_id": "s3",
+      "narration": "Its road runs north, to Oberstdorf in Germany. And from 1891, it was part of Germany's economy, with the German mark as its money.",
+      "main_point": "Follow the computed road north to Oberstdorf",
+      "visual_objective": "Follow the computed road north to Oberstdorf",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "K1",
+        "K5"
+      ],
+      "start_s": 9.8,
+      "end_s": 12.733333333333333
+    },
+    {
+      "scene_id": "s4",
+      "narration": "It was settled by emigrants from Switzerland's Valais region, the Walser.",
+      "main_point": "Back over the valley floor and its villages",
+      "visual_objective": "Back over the valley floor and its villages",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "K4"
+      ],
+      "start_s": 12.733333333333333,
+      "end_s": 21.866666666666667
+    },
+    {
+      "scene_id": "s5",
+      "narration": "Its post offices have both an Austrian and a German zip code.",
+      "main_point": "Pull back over the whole valley between Germany and Austria",
+      "visual_objective": "Pull back over the whole valley between Germany and Austria",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "K6"
+      ],
+      "start_s": 21.866666666666667,
+      "end_s": 26.2
+    }
+  ]
+}
