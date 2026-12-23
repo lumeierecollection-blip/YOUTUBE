@@ -1,0 +1,54 @@
+{
+  "pass": true,
+  "failures": [],
+  "duration_s": 28.8,
+  "width": 1080,
+  "height": 1920,
+  "frame_rate": "30/1",
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "mean_volume_db": -17.3,
+  "max_volume_db": -0.3,
+  "black_segments": 0,
+  "frozen_segments": 0,
+  "narration": {
+    "engine": "gemini:Sulafat",
+    "seconds": 28.319958,
+    "wpm": 139.8,
+    "playback_speed": 1,
+    "notes": []
+  },
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "start_s": 0,
+      "end_s": 7.433333333333334
+    },
+    {
+      "id": "s2",
+      "kind": "alone-clock",
+      "start_s": 7.433333333333334,
+      "end_s": 12.666666666666666
+    },
+    {
+      "id": "s3",
+      "kind": "choice",
+      "start_s": 12.666666666666666,
+      "end_s": 17.033333333333335
+    },
+    {
+      "id": "s4",
+      "kind": "study",
+      "start_s": 17.033333333333335,
+      "end_s": 23.8
+    },
+    {
+      "id": "s5",
+      "kind": "settle",
+      "start_s": 23.8,
+      "end_s": 28.8
+    }
+  ]
+}
