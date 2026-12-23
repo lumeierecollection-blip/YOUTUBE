@@ -133,12 +133,15 @@ const bg = (t: number) => (
   <>
     <FullClip k="eyeC" t={t} t0={-0.2} len={2.0} exit={S(1) - 0.1} />
     {t > S(2) - 0.4 && t < S(4) + 0.3 ? <Bleed k="hallS" t={t} t0={S(2) - 0.35} pos="45% 45%" blur={7} dim={0.5} exit={S(4) - 0.05} /> : null}
-    <Bleed k="rdjHall" t={t} t0={S(4) - 0.15} pos="46% 30%" dim={0.35} exit={S(5) - 0.05} />
+    <Bleed k="rdjHall" t={t} t0={S(4) - 0.15} pos="46% 30%" dim={0.15} h={880} exit={S(5) - 0.05} />
     {t > S(5) - 0.3 && t < S(6) + 0.3 ? <Bleed k="doomMaskS" t={t} t0={S(5) - 0.15} pos="62% 45%" blur={8} dim={0.55} bright={1.3} exit={S(6) - 0.05} /> : null}
     {/* the close: Downey for what "Downey says", then back to the eye the Short opened on */}
     {t > S(6) - 0.2 && t < DUR - 0.9 ? (
-      <div style={{position: 'absolute', inset: 0, transform: `scale(${1 + 0.18 * prog(t, S(6), DUR - 1.2 - S(6))})`, transformOrigin: '46% 30%'}}>
-        <Bleed k="rdjHall" t={t} t0={S(6) - 0.1} pos="46% 30%" dim={0.15} exit={DUR - 1.2} />
+      // the photograph stops above the source chip and the waveform, so nothing is drawn over Downey
+      <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1140, overflow: 'hidden'}}>
+        <div style={{position: 'absolute', inset: 0, transform: `scale(${1 + 0.18 * prog(t, S(6), DUR - 1.2 - S(6))})`, transformOrigin: '46% 30%'}}>
+          <Bleed k="rdjHall" t={t} t0={S(6) - 0.1} pos="46% 30%" dim={0.15} h={1140} exit={DUR - 1.2} />
+        </div>
       </div>
     ) : null}
     <FullClip k="eyeC" t={t} t0={DUR - 1.2} len={2.0} />

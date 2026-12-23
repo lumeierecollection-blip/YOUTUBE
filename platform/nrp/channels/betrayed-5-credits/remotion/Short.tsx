@@ -105,14 +105,14 @@ const world = (t: number) => (
 
     <Disc t={t} t0={T(1, 'ba') - 0.2} exit={S(2) - 0.2} cx={540} cy={960} s={0.6} title="Back in Black" sub="AC/DC · Looper" color="#C9C2B0" />
     {/* full size for the song's name, then into the corner when the narration reaches MF DOOM */}
-    <Disc t={t} t0={T(2, 'al') - 0.2} exit={S(4) - 0.2} cx={mix(540, 265, prog(t, T(2, 'mf') - 0.25, 0.55, easeIO))} cy={mix(640, 380, prog(t, T(2, 'mf') - 0.25, 0.55, easeIO))} s={mix(1, 0.52, prog(t, T(2, 'mf') - 0.25, 0.55, easeIO))} title="All Caps" sub="Madvillain: MF DOOM and Madlib · Looper" color={L.second} />
+    <Disc t={t} t0={T(2, 'al') - 0.2} exit={S(3) - 0.1} cx={mix(540, 265, prog(t, T(2, 'mf') - 0.25, 0.55, easeIO))} cy={mix(640, 380, prog(t, T(2, 'mf') - 0.25, 0.55, easeIO))} s={mix(1, 0.52, prog(t, T(2, 'mf') - 0.25, 0.55, easeIO))} title="All Caps" sub="Madvillain: MF DOOM and Madlib · Looper" color={L.second} />
     {t > S(3) - 0.1 && t < S(4) ? (
       <>
         <Tag text="His persona came from Doom · Looper" x={980} y={1200} t={t} t0={T(3, 'do')} color="#111" bg={L.accent} size={20} align="right" />
       </>
     ) : null}
 
-    <Tag text="Mid-credits tribute · Den of Geek" x={100} y={1190} t={t} t0={T(4, 'sa')} color="#111" bg={L.accent} size={22} exit={S(5) - 0.15} />
+    <Tag text="Mid-credits tribute · Den of Geek" x={100} y={1190} t={t} t0={T(4, 'sa')} color="#111" bg={L.accent} size={22} exit={S(5) - 0.5} />
 
     <Tag text="Den of Geek: Battleworld, a dystopia ruled by Doom" x={100} y={1190} t={t} t0={T(6, 'ba') - 0.2} color="#111" bg={L.accent} size={22} />
   </>
@@ -131,7 +131,7 @@ const bg = (t: number) => (
     ) : null}
     {t > S(4) - 0.2 && t < S(5) + 0.2 ? (
       <div style={{position: 'absolute', inset: 0, transform: `scale(${1 + 0.22 * prog(t, S(4), S(5) - S(4))})`, transformOrigin: '31% 40%'}}>
-        <Bleed k="stewartS" t={t} t0={S(4) - 0.15} pos="31% 40%" dim={0.25} bright={1.2} exit={S(5) - 0.05} />
+        <Bleed k="stewartS" t={t} t0={S(4) - 0.15} pos="31% 40%" dim={0.05} bright={1.5} exit={S(5) - 0.05} />
       </div>
     ) : null}
     {/* the post-credits scene: no released still, so it is drawn and says so */}
