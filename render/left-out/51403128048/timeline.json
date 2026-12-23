@@ -1,0 +1,439 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "left-out",
+      "treatment": "figure-stands-apart-hand-lowers",
+      "objective": "Show a figure standing apart while two others talk together, one hand lifting to join and then lowering",
+      "background": "dark soft-lit room",
+      "from": 0,
+      "to": 161,
+      "start_s": 0,
+      "end_s": 5.366666666666666
+    },
+    {
+      "id": "s2",
+      "kind": "quiet-chat",
+      "treatment": "figure-with-phone-chat-goes-quiet",
+      "objective": "Show a seated figure watching a phone as chat bubbles stop appearing and the screen goes still",
+      "background": "dark soft-lit room",
+      "from": 161,
+      "to": 310,
+      "start_s": 5.366666666666666,
+      "end_s": 10.333333333333334
+    },
+    {
+      "id": "s3",
+      "kind": "screen",
+      "treatment": "figure-watching-virtual-game",
+      "objective": "Show the virtual ball game with two avatars passing to each other, the figure watching, and one small bar rising with distress",
+      "background": "dark soft-lit room",
+      "from": 310,
+      "to": 491,
+      "start_s": 10.333333333333334,
+      "end_s": 16.366666666666667
+    },
+    {
+      "id": "s4",
+      "kind": "regulate",
+      "treatment": "scribble-loosens-ring-forms",
+      "objective": "Show the tangle loosening and a soft ring forming around the head",
+      "background": "dark soft-lit room",
+      "from": 491,
+      "to": 615,
+      "start_s": 16.366666666666667,
+      "end_s": 20.5
+    },
+    {
+      "id": "s5",
+      "kind": "comfort",
+      "treatment": "second-figure-sits-beside",
+      "objective": "Show another figure sitting down beside, a hand on the shoulder, the room warming and the heart mending",
+      "background": "dark soft-lit room, warming",
+      "from": 615,
+      "to": 762,
+      "start_s": 20.5,
+      "end_s": 25.4
+    }
+  ],
+  "captions": [
+    {
+      "text": "Being left out may feel",
+      "from": 0,
+      "to": 66,
+      "words": [
+        {
+          "text": "Being",
+          "from": 0
+        },
+        {
+          "text": "left",
+          "from": 14
+        },
+        {
+          "text": "out",
+          "from": 23
+        },
+        {
+          "text": "may",
+          "from": 37
+        },
+        {
+          "text": "feel",
+          "from": 52
+        }
+      ]
+    },
+    {
+      "text": "to your brain a lot",
+      "from": 66,
+      "to": 117,
+      "words": [
+        {
+          "text": "to",
+          "from": 66
+        },
+        {
+          "text": "your",
+          "from": 76
+        },
+        {
+          "text": "brain",
+          "from": 79
+        },
+        {
+          "text": "a",
+          "from": 91
+        },
+        {
+          "text": "lot",
+          "from": 105
+        }
+      ]
+    },
+    {
+      "text": "like physical pain So that",
+      "from": 117,
+      "to": 185,
+      "words": [
+        {
+          "text": "like",
+          "from": 117
+        },
+        {
+          "text": "physical",
+          "from": 125
+        },
+        {
+          "text": "pain",
+          "from": 136
+        },
+        {
+          "text": "So",
+          "from": 161
+        },
+        {
+          "text": "that",
+          "from": 176
+        }
+      ]
+    },
+    {
+      "text": "sting when the group goes",
+      "from": 185,
+      "to": 224,
+      "words": [
+        {
+          "text": "sting",
+          "from": 185
+        },
+        {
+          "text": "when",
+          "from": 198
+        },
+        {
+          "text": "the",
+          "from": 207
+        },
+        {
+          "text": "group",
+          "from": 210
+        },
+        {
+          "text": "goes",
+          "from": 217
+        }
+      ]
+    },
+    {
+      "text": "quiet is not you being",
+      "from": 224,
+      "to": 274,
+      "words": [
+        {
+          "text": "quiet",
+          "from": 224
+        },
+        {
+          "text": "is",
+          "from": 235
+        },
+        {
+          "text": "not",
+          "from": 248
+        },
+        {
+          "text": "you",
+          "from": 260
+        },
+        {
+          "text": "being",
+          "from": 268
+        }
+      ]
+    },
+    {
+      "text": "dramatic",
+      "from": 274,
+      "to": 285,
+      "words": [
+        {
+          "text": "dramatic",
+          "from": 274
+        }
+      ]
+    },
+    {
+      "text": "In one study people left",
+      "from": 310,
+      "to": 353,
+      "words": [
+        {
+          "text": "In",
+          "from": 310
+        },
+        {
+          "text": "one",
+          "from": 312
+        },
+        {
+          "text": "study",
+          "from": 317
+        },
+        {
+          "text": "people",
+          "from": 334
+        },
+        {
+          "text": "left",
+          "from": 343
+        }
+      ]
+    },
+    {
+      "text": "out of a game showed",
+      "from": 353,
+      "to": 388,
+      "words": [
+        {
+          "text": "out",
+          "from": 353
+        },
+        {
+          "text": "of",
+          "from": 361
+        },
+        {
+          "text": "a",
+          "from": 364
+        },
+        {
+          "text": "game",
+          "from": 367
+        },
+        {
+          "text": "showed",
+          "from": 374
+        }
+      ]
+    },
+    {
+      "text": "brain activity that rose with",
+      "from": 388,
+      "to": 449,
+      "words": [
+        {
+          "text": "brain",
+          "from": 388
+        },
+        {
+          "text": "activity",
+          "from": 398
+        },
+        {
+          "text": "that",
+          "from": 413
+        },
+        {
+          "text": "rose",
+          "from": 425
+        },
+        {
+          "text": "with",
+          "from": 436
+        }
+      ]
+    },
+    {
+      "text": "their distress",
+      "from": 449,
+      "to": 467,
+      "words": [
+        {
+          "text": "their",
+          "from": 449
+        },
+        {
+          "text": "distress",
+          "from": 453
+        }
+      ]
+    },
+    {
+      "text": "Another region was active too",
+      "from": 491,
+      "to": 537,
+      "words": [
+        {
+          "text": "Another",
+          "from": 491
+        },
+        {
+          "text": "region",
+          "from": 498
+        },
+        {
+          "text": "was",
+          "from": 509
+        },
+        {
+          "text": "active",
+          "from": 515
+        },
+        {
+          "text": "too",
+          "from": 529
+        }
+      ]
+    },
+    {
+      "text": "and linked to less distress",
+      "from": 542,
+      "to": 585,
+      "words": [
+        {
+          "text": "and",
+          "from": 542
+        },
+        {
+          "text": "linked",
+          "from": 546
+        },
+        {
+          "text": "to",
+          "from": 554
+        },
+        {
+          "text": "less",
+          "from": 564
+        },
+        {
+          "text": "distress",
+          "from": 571
+        }
+      ]
+    },
+    {
+      "text": "Feeling it doesn't mean something",
+      "from": 615,
+      "to": 649,
+      "words": [
+        {
+          "text": "Feeling",
+          "from": 615
+        },
+        {
+          "text": "it",
+          "from": 615
+        },
+        {
+          "text": "doesn't",
+          "from": 623
+        },
+        {
+          "text": "mean",
+          "from": 634
+        },
+        {
+          "text": "something",
+          "from": 640
+        }
+      ]
+    },
+    {
+      "text": "is wrong",
+      "from": 649,
+      "to": 669,
+      "words": [
+        {
+          "text": "is",
+          "from": 649
+        },
+        {
+          "text": "wrong",
+          "from": 656
+        }
+      ]
+    },
+    {
+      "text": "it means people matter to",
+      "from": 683,
+      "to": 726,
+      "words": [
+        {
+          "text": "it",
+          "from": 683
+        },
+        {
+          "text": "means",
+          "from": 685
+        },
+        {
+          "text": "people",
+          "from": 690
+        },
+        {
+          "text": "matter",
+          "from": 703
+        },
+        {
+          "text": "to",
+          "from": 713
+        }
+      ]
+    },
+    {
+      "text": "you",
+      "from": 726,
+      "to": 736,
+      "words": [
+        {
+          "text": "you",
+          "from": 726
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 762,
+  "duration_s": 25.4
+}

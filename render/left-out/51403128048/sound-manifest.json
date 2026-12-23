@@ -1,0 +1,40 @@
+{
+  "voice": "voiced on this run from the unchanged script in platform/channels/dopamine-loop/sample.mjs",
+  "music_and_sfx": [
+    {
+      "id": "bed_cinematic_drone_cine30",
+      "file": "platform/channels/dopamine-loop/charcoal/audio/music/bed_cinematic_drone_cine30.mp3"
+    },
+    {
+      "id": "bed_ambient_pad_loop8",
+      "file": "platform/channels/dopamine-loop/charcoal/audio/music/bed_ambient_pad_loop8.mp3"
+    },
+    {
+      "id": "snd.amb.crowd_murmur",
+      "file": "platform/channels/dopamine-loop/charcoal/audio/sfx/snd.amb.crowd_murmur.mp3"
+    },
+    {
+      "id": "snd.ui.notify",
+      "file": "platform/channels/dopamine-loop/charcoal/audio/sfx/snd.ui.notify.mp3"
+    },
+    {
+      "id": "snd.amb.night",
+      "file": "platform/channels/dopamine-loop/charcoal/audio/sfx/snd.amb.night.mp3"
+    },
+    {
+      "id": "snd.amb.room_tone",
+      "file": "platform/channels/dopamine-loop/charcoal/audio/sfx/snd.amb.room_tone.mp3"
+    },
+    {
+      "id": "snd.foley.footstep_wood",
+      "file": "platform/channels/dopamine-loop/charcoal/audio/sfx/snd.foley.footstep_wood.mp3"
+    },
+    {
+      "id": "snd.foley.chair_creak",
+      "file": "platform/channels/dopamine-loop/charcoal/audio/sfx/snd.foley.chair_creak.mp3"
+    }
+  ],
+  "source": "https://github.com/ANVEAI/motion-pack (sfx/previews and music/previews/beds, commit 33f36b3f1a3c69a12352cf2a55e29b446cfeb991)",
+  "licence": "CC0 1.0 (motion-pack LICENSE-MEDIA, copied beside this file): synthesised by motion-pack's own code, no third-party recordings",
+  "ducking": "ffmpeg sidechaincompress keyed by the voice"
+}

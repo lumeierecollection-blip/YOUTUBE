@@ -1,0 +1,30 @@
+{
+  "key": "left-out",
+  "sources": [
+    {
+      "source_id": "eisenberger2003",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=14551436&retmode=text&rettype=abstract",
+      "published": "2003-10-10",
+      "doi": "10.1126/science.1089134",
+      "title": "Does rejection hurt? An fMRI study of social exclusion",
+      "journal": "Science",
+      "licence": "abstract only, facts only, no text or figure reused",
+      "pmid": "14551436"
+    }
+  ],
+  "metadata": {
+    "title": "Why Being Left Out Hurts (You're Not Being Dramatic)",
+    "description": "In a 2003 Science study, people were scanned while playing a virtual ball game in which they were ultimately left out. Activity in one brain region, the anterior cingulate, rose and fell with how distressed they said they felt. One small study of a virtual game: it does not diagnose or advise anyone.\n\n#Shorts #Psychology #Feelings #Relationships #DopamineLoop\n\nSource: Eisenberger, Lieberman & Williams, Science, 2003, doi:10.1126/science.1089134 (abstract on PubMed, PMID 14551436).\n\nIf you are struggling, please talk to someone you trust or a qualified professional.",
+    "tags": [
+      "being left out",
+      "social pain",
+      "feelings",
+      "psychology",
+      "anterior cingulate",
+      "emotions",
+      "relationships"
+    ]
+  },
+  "narration": "voiced on this run from the unchanged script in platform/channels/dopamine-loop/sample.mjs",
+  "checks": "every claim excerpt and study-card quote matched the abstract fetched on this run"
+}
