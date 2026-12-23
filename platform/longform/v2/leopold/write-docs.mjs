@@ -54,3 +54,20 @@ writeFileSync(join(dir, "QUOTE-CHECK.md"), [`# Quote check: ${e.title}`, "", "Ev
   "| Beat | Text on screen | Result |", "|---|---|---|", ...rows, "", `${rows.length} pieces checked, ${bad} not found.`, ""].join("\n"));
 console.log(e.beats.length, "beats", words, "words;", rows.length, "quoted pieces,", bad, "not found");
 if (bad) process.exit(1);
+
+// rights register: every picture the episode file names (pictures and cut-outs), with its licence and credit, plus the audio
+const epSrc = readFileSync(join(ROOT, "platform/longform/v2/episodes/hidden-past-leopold.mjs"), "utf8");
+const att = JSON.parse(readFileSync(join(ROOT, "src/skills/remotion-render/public/lf2/hidden-past/ATTRIBUTIONS.json"), "utf8"));
+const used = [...new Set([...epSrc.matchAll(/lp-[a-z0-9-]+/g)].map((m) => m[0].replace(/-cutout$/, "")))].filter((id) => att[id]).sort();
+const lib = Object.fromEntries(JSON.parse(readFileSync(join(ROOT, "config/longform-audio-library.json"), "utf8")).assets.map((a) => [a.slot, a]));
+const audio = [e.sound?.bed, "SFX_WHOOSH", "SFX_PAPER"].filter(Boolean);
+writeFileSync(join(dir, "RIGHTS.md"), [`# Rights register: ${e.title}`, "",
+  "## Pictures (Wikimedia Commons, licence checked on download by platform/production/commons.mjs)", "Cut-outs (`-cutout.png`) are BiRefNet masks of the same photographs, made in the hp-leopold-prep workflow; the person's appearance is unchanged.", "",
+  "| Id | What it shows | Licence | Credit on screen | Source |", "|---|---|---|---|---|",
+  ...used.map((id) => { const a = att[id]; return `| ${id} | ${cell(a.claim || a.description || "").slice(0, 110)} | ${a.licence} | ${cell(a.credit_line)} | <${a.source_url}> |`; }), "",
+  "## Maps", "- Natural Earth 1:50m countries, rivers and lakes: public domain. Modern borders, said on screen.", "- Sentinel-2 cloudless by EOX: CC BY 4.0, contains modified Copernicus Sentinel data. Credit on screen.", "",
+  "## Audio", "| Slot | Use | Licence | Attribution | Source |", "|---|---|---|---|---|",
+  ...audio.map((s) => { const a = lib[s] || {}; return `| ${s} | ${s.startsWith("MUSIC") ? `music bed, ${e.sound.bed_rel_db} dB under the narration, ducked under speech` : s === "SFX_PAPER" ? "three document reveals" : "part changes, at most one per 45 s"} | ${a.license || a.licence || ""} | ${cell(a.attribution || "")} | <${a.source_page || ""}> |`; }),
+  "| Narration | synthetic voice (Gemini TTS, edge-tts fallback), said in the description | generated | n/a | platform/longform/v2/make-voice.mjs |", "",
+  `${used.length} pictures used. No stock footage, no generated images.`, ""].join("\n"));
+console.log("rights:", used.length, "pictures");
