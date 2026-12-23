@@ -1,0 +1,15 @@
+{
+  "before": {
+    "input_i": "-18.58",
+    "input_tp": "-4.45",
+    "input_lra": "4.30",
+    "input_thresh": "-29.00",
+    "output_i": "-18.52",
+    "output_tp": "-4.32",
+    "output_lra": "1.70",
+    "output_thresh": "-28.80",
+    "normalization_type": "dynamic",
+    "target_offset": "0.52"
+  },
+  "target": "I=-18 TP=-1.5"
+}
