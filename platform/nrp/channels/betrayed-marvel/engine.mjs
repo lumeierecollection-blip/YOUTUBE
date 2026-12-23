@@ -88,7 +88,7 @@ async function fetchMedia(MEDIA, dir, sh, log, HERE, XINDEX = {}) {
       sh("ffmpeg", ["-y", "-v", "error", "-i", dst, "-frames:v", "1", "-q:v", "2", join(dir, key + "-first.jpg")]);
       sh("ffmpeg", ["-y", "-v", "error", "-sseof", "-0.1", "-i", dst, "-frames:v", "1", "-q:v", "2", join(dir, key + "-last.jpg")]);
       const [w, h] = sh("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", dst]).stdout.trim().split(",").map(Number);
-      out.push({ key, kind: "clip", subject: m.subject, source: m.page, file_url: m.file_url || m.url || null, fetched_from: m.src ? "scout copy (run " + INDEX.scout_run + ")" : used, crop: m.vf || null, segment: `${m.ss}s + ${m.t}s, muted`, credit_line: m.credit, rights: m.rights, licence: "commentary use", aspect: +(w / h).toFixed(4), used_file_sha256: createHash("sha256").update(readFileSync(dst)).digest("hex") });
+      out.push({ key, kind: "clip", subject: m.subject, source: m.page, file_url: m.file_url || m.url || null, fetched_from: m.src ? "scout copy (run " + (XINDEX.__scout_run || INDEX.scout_run) + ")" : used, crop: m.vf || null, segment: `${m.ss}s + ${m.t}s, muted`, credit_line: m.credit, rights: m.rights, licence: "commentary use", aspect: +(w / h).toFixed(4), used_file_sha256: createHash("sha256").update(readFileSync(dst)).digest("hex") });
       log("clip", key, used, `${m.ss}+${m.t}s`); continue;
     }
     const raw = join(dir, key + ".raw");
@@ -97,7 +97,7 @@ async function fetchMedia(MEDIA, dir, sh, log, HERE, XINDEX = {}) {
     const vf = [`scale=${m.width || "iw"}:-2`, m.crop ? `crop=${m.crop}` : null, "scale='min(2200,iw)':-2"].filter(Boolean).join(",");
     sh("ffmpeg", ["-y", "-v", "error", "-i", raw, "-vf", vf, "-q:v", "2", dst]); rmSync(raw, { force: true });
     const [w, h] = sh("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", dst]).stdout.trim().split(",").map(Number);
-    out.push({ key, kind: "photo", subject: m.subject, source: m.page, file_url: m.file_url || m.url || null, fetched_from: m.src ? "scout copy (run " + INDEX.scout_run + ")" : used, crop: m.crop || null, credit_line: m.credit, rights: m.rights, licence: "commentary use", used_size: `${w}x${h}`, aspect: +(w / h).toFixed(4), used_file_sha256: createHash("sha256").update(readFileSync(dst)).digest("hex") });
+    out.push({ key, kind: "photo", subject: m.subject, source: m.page, file_url: m.file_url || m.url || null, fetched_from: m.src ? "scout copy (run " + (XINDEX.__scout_run || INDEX.scout_run) + ")" : used, crop: m.crop || null, credit_line: m.credit, rights: m.rights, licence: "commentary use", used_size: `${w}x${h}`, aspect: +(w / h).toFixed(4), used_file_sha256: createHash("sha256").update(readFileSync(dst)).digest("hex") });
     log("still", key, used, `${w}x${h}`);
   }
   return out;

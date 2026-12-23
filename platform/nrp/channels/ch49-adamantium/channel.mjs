@@ -14,6 +14,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const SCOUT = "ch49/scout/51456712450-e102830";
 const BNW = "video/bnw-1_19c5z013.mp4"; // Captain America: Brave New World official trailer, Disney's film page (1080p, letterboxed)
 const INDEX = {
+  __scout_run: "51456712450",
   [BNW]: { page: "https://movies.disney.com/captain-america-brave-new-world", file_url: "https://cdnapisec.kaltura.com/p/1068292/sp/106829200/playManifest/entryId/1_19c5z013/format/applehttp/protocol/https/a.m3u8" },
   "images/vq-13.jpg": { page: "https://www.marvel.com/tv-shows/visionquest/1", file_url: "https://cdn.marvel.com/content/2x/visionquest_lob_crd_02.jpg" },
   "images/vq-05.jpg": { page: "https://www.marvel.com/tv-shows/visionquest/1", file_url: "https://cdn.marvel.com/content/1x/visionquest_finale_interview.webp" },

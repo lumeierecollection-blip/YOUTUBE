@@ -1,0 +1,67 @@
+[
+ {
+  "hook": "You'd expect Vision's vibranium body to stop any bullet. In VisionQuest, Paladin's rounds nearly left him dead.",
+  "properties": {
+   "SPECIFICITY": 52,
+   "ADDRESS": 76,
+   "STAKES": 74,
+   "CURIOSITY": 24,
+   "BREVITY": 100
+  },
+  "verdict": 49,
+  "band": "WEAK",
+  "formula": "The Mistake"
+ },
+ {
+  "hook": "Before VisionQuest, Vision's vibranium body could stop a bullet. Then Paladin loaded adamantium.",
+  "properties": {
+   "SPECIFICITY": 52,
+   "ADDRESS": 26,
+   "STAKES": 74,
+   "CURIOSITY": 41,
+   "BREVITY": 100
+  },
+  "verdict": 46,
+  "band": "WEAK",
+  "formula": "The Mistake"
+ },
+ {
+  "hook": "In 1969, Ultron's body was the first thing made of adamantium. In VisionQuest, that metal nearly leaves Vision dead.",
+  "properties": {
+   "SPECIFICITY": 74,
+   "ADDRESS": 26,
+   "STAKES": 62,
+   "CURIOSITY": 24,
+   "BREVITY": 100
+  },
+  "verdict": 44,
+  "band": "WEAK",
+  "formula": "Unclassified"
+ },
+ {
+  "hook": "Why did a bounty hunter's bullets nearly leave Vision dead, when his whole body is vibranium?",
+  "properties": {
+   "SPECIFICITY": 40,
+   "ADDRESS": 26,
+   "STAKES": 48,
+   "CURIOSITY": 59,
+   "BREVITY": 100
+  },
+  "verdict": 43,
+  "band": "WEAK",
+  "formula": "The Question"
+ },
+ {
+  "hook": "You'd think nothing in the MCU could break vibranium. One metal just did, and Ultron wore it first.",
+  "properties": {
+   "SPECIFICITY": 47,
+   "ADDRESS": 76,
+   "STAKES": 22,
+   "CURIOSITY": 24,
+   "BREVITY": 100
+  },
+  "verdict": 41,
+  "band": "WEAK",
+  "formula": "Unclassified"
+ }
+]
