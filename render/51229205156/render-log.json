@@ -1,0 +1,98 @@
+{
+  "channel": "hidden-past",
+  "title": "Leopold II: The King Who Owned the Congo",
+  "started": "2026-12-23T03:38:10.386Z",
+  "beats": [],
+  "notes": [
+    "transitions are ffmpeg crossfades, not the storyboard's LF2Tx transitions",
+    "music bed MUSIC_DOC_HEART under the voice (see log.music); nothing auditioned by ear"
+  ],
+  "sfx": [
+    {
+      "asset": "SFX_WHOOSH",
+      "at": 76.468917,
+      "rel": -18,
+      "why": "new part: a king who wanted a colony",
+      "beat": "L07",
+      "gain_db": -24.4
+    },
+    {
+      "asset": "SFX_WHOOSH",
+      "at": 164.81574999999998,
+      "rel": -18,
+      "why": "new part: the deal in Berlin",
+      "beat": "L14",
+      "gain_db": -24.4
+    },
+    {
+      "asset": "SFX_WHOOSH",
+      "at": 239.28174999999993,
+      "rel": -18,
+      "why": "new part: the rubber system",
+      "beat": "L21",
+      "gain_db": -24.4
+    },
+    {
+      "asset": "SFX_WHOOSH",
+      "at": 357.6136659999998,
+      "rel": -18,
+      "why": "new part: the witnesses",
+      "beat": "L31",
+      "gain_db": -24.4
+    },
+    {
+      "asset": "SFX_PAPER",
+      "at": 367.0436659999998,
+      "rel": -12,
+      "why": "Leopold II: George Washington Williams' open letter (1890) appears on screen; the first document reveal of the witnesses chapter",
+      "beat": "L32",
+      "gain_db": -4.8
+    },
+    {
+      "asset": "SFX_PAPER",
+      "at": 467.66962399999977,
+      "rel": -12,
+      "why": "Leopold II: the printed title page of Casement's report appears",
+      "beat": "L39",
+      "gain_db": -4.8
+    },
+    {
+      "asset": "SFX_WHOOSH",
+      "at": 529.7655819999998,
+      "rel": -18,
+      "why": "new part: the end of the Free State",
+      "beat": "L43",
+      "gain_db": -24.4
+    },
+    {
+      "asset": "SFX_PAPER",
+      "at": 557.5514989999997,
+      "rel": -12,
+      "why": "Leopold II: the 1908 annexation proclamation appears",
+      "beat": "L46",
+      "gain_db": -4.8
+    },
+    {
+      "asset": "SFX_WHOOSH",
+      "at": 575.1314989999997,
+      "rel": -18,
+      "why": "new part: what remains",
+      "beat": "L49",
+      "gain_db": -24.4
+    }
+  ],
+  "music": {
+    "slot": "MUSIC_DOC_HEART",
+    "track_s": 172.3,
+    "loops": 5,
+    "level_db_rel_voice": -24,
+    "applied_gain_db": -26.7,
+    "dips": [
+      34.3
+    ],
+    "attribution": "Kevin MacLeod, USA, CC BY 3.0 us, via Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:Heart_of_Nowhere_(MacLeod,_Kevin)_(ISRC_USUAN1400045).oga"
+  },
+  "finished": "2026-12-23T03:44:28.793Z",
+  "total_s": 693.7
+}

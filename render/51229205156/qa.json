@@ -1,0 +1,37 @@
+[
+  {
+    "file": "/output/longform-prod/hidden-past-leopold/episode.mp4",
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "audio": "aac",
+    "seconds": 693.32,
+    "LUFS": -14.9,
+    "peak_dBFS": -3.6,
+    "silences": 0,
+    "bytes": 382960942,
+    "pass": true,
+    "fails": []
+  },
+  {
+    "file": "thumbnails/thumbnail-1-owned.jpg",
+    "size": "1280,720",
+    "bytes": 185136,
+    "pass": true,
+    "fails": []
+  },
+  {
+    "file": "thumbnails/thumbnail-2-never.jpg",
+    "size": "1280,720",
+    "bytes": 180432,
+    "pass": true,
+    "fails": []
+  },
+  {
+    "file": "thumbnails/thumbnail-3-one-man.jpg",
+    "size": "1280,720",
+    "bytes": 132881,
+    "pass": true,
+    "fails": []
+  }
+]
