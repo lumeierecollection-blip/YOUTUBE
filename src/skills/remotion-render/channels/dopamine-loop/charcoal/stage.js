@@ -55,7 +55,9 @@ export function renderScene(ctx, spec, t, frame, env, { quality = 1 } = {}) {
   });
   for (const ac of actors) if (ac.a.shadow !== false && ac.alpha > 0.5) figureShadow(P, ac.k, sceneW, Path2D, ac.a.shadow || { push: -0.12, stretch: 1.2, tone: 0.38 });
   const lineWork = [];
-  for (const pr of spec.props || []) { const fn = PROPS[pr.kind]; if (!fn) throw new Error(`unknown prop ${pr.kind}`); const out = fn(P, { ...pr, ...(pr.anim ? Object.fromEntries(Object.entries(pr.anim).map(([k, v]) => [k, track(v, tq)])) : {}) }, sceneW, Path2D, tq, frame); if (out) lineWork.push(out); }
+  const frontWork = [];
+  for (const pr of spec.props || []) { const fn = PROPS[pr.kind]; if (!fn) throw new Error(`unknown prop ${pr.kind}`); const hand = pr.atHand != null && actors[pr.atHand] ? (({ k }) => ({ x: (k.haL[0] + k.haR[0]) / 2, y: (k.haL[1] + k.haR[1]) / 2 - 10 }))(actors[pr.atHand]) : {};
+    const out = fn(P, { ...pr, ...hand, ...(pr.anim ? Object.fromEntries(Object.entries(pr.anim).map(([k, v]) => [k, track(v, tq)])) : {}) }, sceneW, Path2D, tq, frame); if (out) (pr.front ? frontWork : lineWork).push(out); }
   for (const ac of actors) if (ac.alpha > 0.02 || ac.a.alpha) paintFigure(P, ac.k, sceneW, Path2D, { ghost: ac.alpha < 0.95 });
   P.read();
   // board
@@ -69,12 +71,13 @@ export function renderScene(ctx, spec, t, frame, env, { quality = 1 } = {}) {
     drawFigure(ctx, ac.k, sceneW, { frame, seed: 11 + ac.i * 7, expr: ac.expr || "hidden", ghost: ac.alpha < 0.95 });
     ctx.restore();
   }
+  for (const lw of frontWork) lw(ctx, frame);
   for (const fx of spec.fx || []) FX[fx.kind]?.(ctx, fx, actors, sceneW, tq, frame);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   grain(ctx, W, H, { frame });
   vignette(ctx, scene);
-  if (spec.card) drawCard(ctx, spec.card, t, frame);
-  if (spec.list) drawList(ctx, spec.list, t, frame);
+  if (spec.card) drawCard(ctx, spec.card, t, frame, spec.cardOpts);
+  if (spec.list) drawList(ctx, spec.list, t, frame, spec.cardOpts);
   drawText(ctx, spec.text, t, frame);
   ctx.restore();
 }
@@ -151,6 +154,7 @@ export function drawText(ctx, text, t, frame) {
   }
   if (text.big) { ctx.font = `700 ${text.size ?? 210}px "Playfair Display", "Noto Serif", serif`; scratchedWord(ctx, text.big, 540, y0, frame); }
   if (text.tag) { ctx.font = `700 34px "Cormorant Garamond", "Noto Serif", serif`; ctx.fillStyle = `rgba(${CHALK.join(",")},0.95)`; shadowed(ctx, () => wrapText(ctx, text.tag.toUpperCase(), 540, (text.tagY ?? y0 + 70), 900, 42, { spacing: "0.12em" })); }
+  if (text.foot) { ctx.font = `600 26px "JetBrains Mono", monospace`; ctx.fillStyle = `rgba(${CHALK.join(",")},0.9)`; shadowed(ctx, () => ctx.fillText(text.foot.toUpperCase(), 540, text.footY ?? 1500)); }
   if (text.line) { ctx.font = `italic 400 70px "Playfair Display", "Noto Serif", serif`; ctx.fillStyle = `rgb(${CHALK.join(",")})`; shadowed(ctx, () => wrapText(ctx, text.line, 540, y0, 900, 84)); }
   ctx.restore();
 }
@@ -178,8 +182,9 @@ export function wrapText(ctx, text, x, y, maxW, lh, { spacing } = {}) {
  * The study card: an old typed page on the board, journal line, title, the quoted finding with the highlighted words underlined by a
  * scratched stroke as the narration reaches them. Text comes from the story file, which the runner checks against the fetched abstract.
  */
-export function drawCard(ctx, card, t, frame) {
+export function drawCard(ctx, card, t, frame, { k: zoom = 1, top = 560 } = {}) {
   const a = clamp01((t - 0.06) / 0.1); if (a <= 0) return;
+  ctx.save(); ctx.translate(540, top); ctx.scale(zoom, zoom); ctx.translate(-540, -560);
   const x = 110, y = 560 - 40 * (1 - ease(a)), w = 860;
   ctx.save(); ctx.globalAlpha = a;
   ctx.font = `600 27px "JetBrains Mono", monospace`; ctx.textAlign = "left";
@@ -219,11 +224,12 @@ export function drawCard(ctx, card, t, frame) {
   }
   ctx.fillStyle = "rgba(20,20,20,0.75)"; ctx.font = `400 24px "JetBrains Mono", monospace`;
   layout(ctx, card.cite, w - 90).forEach((l, i) => ctx.fillText(l, x + 45, yy + lines.length * lh + 30 + i * 32));
-  ctx.restore();
+  ctx.restore(); ctx.restore();
 }
 /** A short ranked list on a card (the order a study reports), revealed one line at a time. */
-export function drawList(ctx, list, t, frame) {
+export function drawList(ctx, list, t, frame, { k = 1, top = 520 } = {}) {
   const a = clamp01((t - 0.05) / 0.1); if (a <= 0) return;
+  ctx.save(); ctx.translate(540, top); ctx.scale(k, k); ctx.translate(-540, -520);
   const x = 110, y = 520, w = 860, r = rng(hash(Math.floor(frame / 3), 4));
   ctx.save(); ctx.globalAlpha = a; ctx.textAlign = "left";
   const hgt = 260 + list.items.length * 150;
@@ -238,6 +244,6 @@ export function drawList(ctx, list, t, frame) {
     if (i === 0) handLine(ctx, [x + 125, y + 212, x + w - 60, y + 206], { width: 6, alpha: 0.85, passes: 2, seed: 41, frame, color: [10, 10, 10] });
   });
   ctx.globalAlpha = a; ctx.fillStyle = "rgba(20,20,20,0.75)"; ctx.font = `400 23px "JetBrains Mono", monospace`; wrapText(ctx, list.foot, x + 45, y + hgt - 40, w - 90, 30);
-  ctx.restore();
+  ctx.restore(); ctx.restore();
 }
 function layout(ctx, text, maxW) { const words = String(text).split(/\s+/), lines = []; let cur = ""; for (const w of words) { const t2 = cur ? cur + " " + w : w; if (ctx.measureText(t2).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t2; } if (cur) lines.push(cur); return lines; }

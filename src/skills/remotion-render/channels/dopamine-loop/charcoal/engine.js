@@ -79,7 +79,7 @@ export function scratch(ctx, P, scene, { frame = 0, spacing = 9, boil = 3, seed 
   const buckets = Array.from({ length: 4 }, () => []);
   for (let gy = 0; gy < H; gy += spacing) for (let gx = 0; gx < W; gx += spacing) {
     const bx = gx + r0() * spacing, by = gy + r0() * spacing, jr = r0(), jl = r0(), ja = r0();
-    const x0 = bx + (rb() - 0.5) * spacing * 0.9, y0 = by + (rb() - 0.5) * spacing * 0.9, wob = (rb() - 0.5);
+    const x0 = bx + (rb() - 0.5) * spacing * 0.3, y0 = by + (rb() - 0.5) * spacing * 0.3, wob = (rb() - 0.5) * 0.5; // a small boil: lines shift, the texture stays
     const T = P.toneAt(x0, y0) * (1 + 0.28 * noise2(x0 / 95, y0 / 95, seed + 9)); if (T < 0.05) continue;
     for (let L = 0; L < LAYERS.length; L++) {
       const [th, off, ls] = LAYERS[L];

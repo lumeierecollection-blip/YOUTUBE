@@ -1,6 +1,13 @@
 // How each Dopamine Loop story is staged in the scratchboard style: one spec per timeline scene, same order and count as the story's
 // scenes. Times inside a spec are fractions of that scene (0..1). Text is kept to one cover word, a number, or the study card.
 const SIT = (x = 420, y = 1240) => [x, y];
+/** A study scene: someone reading the paper at a desk under the lamp, the card itself rising into the lower half as the narration quotes it. */
+const study = (p, list = false) => ({
+  set: "reading", light: { pos: [700, 560], r: [[0, 520], [1, 620]] }, camera: { zoom: [[0, 1.0], [1, 1.1]], focus: [[0, [540, 900]], [1, [560, 860]]] },
+  actors: [{ pos: [330, 900], s: 230, keys: [[0, "read", "blank"], [0.6, "read", "soft"]] }],
+  props: [{ kind: "paper", x: 520, y: 790, angle: -0.35 }],
+  ...(list ? { list: p } : { card: p }), cardOpts: { k: 0.8, top: 1010 }, sfx: [["snd.paper.flip", 0.05, 0.7], ["snd.amb.room_tone", 0, 0.35]],
+});
 
 export const STAGINGS = {
   "quiet-room": (story) => [
@@ -8,7 +15,7 @@ export const STAGINGS = {
       set: "room", setOpts: { items: ["frame", "lamp", "chair"], chairX: 300 }, light: { pos: [[0, [600, 820]], [1, [620, 840]]], r: [[0, 520], [1, 640]] },
       camera: { zoom: [[0, 1.25], [1, 1.1]], focus: [[0, [640, 1050]], [1, [600, 1000]]] },
       actors: [{ pos: SIT(360, 1240), s: 330, keys: [[0, "sitUpright", "wide"], [0.6, "sitReachFwd", "wide"], [1, "sitReachFwd", "tense"]] }],
-      props: [{ kind: "button", x: 820, y: 1060, stand: true, anim: { glow: [[0, 0.6], [1, 1]] } }],
+      props: [{ kind: "button", x: 830, y: 1000, stand: true, anim: { glow: [[0, 0.6], [1, 1]] } }],
       text: { word: "Shock", kicker: "or 15 quiet minutes?", y: 330 }, sfx: [["snd.amb.room_tone", 0, 0.5], ["snd.trailer.heartbeat_loop", 0.3, 0.35]],
     },
     { // alone with the clock; the tangle grows over the head
@@ -20,16 +27,13 @@ export const STAGINGS = {
       text: { big: "6–15 MIN", y: 330, tag: "NOTHING TO DO BUT THINK", tagY: 400 }, sfx: [["snd.trailer.clock_tick_loop", 0, 0.5]],
     },
     { // two doors: JUST THINK or ORDINARY TASK; the figure gets up and goes to the task
-      set: "doorway", setOpts: { doorX: 2000 }, light: { pos: [540, 820], r: 700 },
-      camera: { zoom: 1.0, focus: [540, 980] },
-      actors: [{ pos: [[0, [300, 1020]], [1, [610, 1000]]], s: 300, walk: [[0, 0], [0.15, 1], [0.85, 1], [1, 0]], keys: [[0, "standClosed", "blank"], [0.3, "standDown", "blank"], [1, "standReach", "soft"]] }],
-      props: [{ kind: "doors", x: 560, y: 1330, a: story.scenes[2].p.a, b: story.scenes[2].p.b, pick: 1, anim: { lit: [[0, 0.3], [1, 1]] } }],
+      set: "doorway", setOpts: { doorX: 2000 }, light: { pos: [[0, [430, 820]], [1, [760, 820]]], r: 720 },
+      camera: { zoom: [[0, 1.0], [1, 1.06]], focus: [[0, [540, 940]], [1, [600, 930]]] },
+      actors: [{ pos: [[0, [380, 1010]], [1, [700, 990]]], s: 270, walk: [[0, 0], [0.15, 1], [0.85, 1], [1, 0]], keys: [[0, "standClosed", "blank"], [0.3, "standDown", "blank"], [1, "standReach", "soft"]] }],
+      props: [{ kind: "doors", x: 560, y: 1340, a: story.scenes[2].p.a, b: story.scenes[2].p.b, pick: 1, anim: { lit: [[0, 0.3], [1, 1]] } }],
       sfx: [["snd.foley.chair_creak", 0.02, 0.6], ["snd.foley.footstep_wood", 0.2, 0.5], ["snd.foley.footstep_wood", 0.45, 0.5], ["snd.foley.door_open", 0.85, 0.5]],
     },
-    { // the study card on the desk under the lamp
-      set: "desk", light: { pos: [540, 700], r: 900 }, camera: { zoom: [[0, 1.0], [1, 1.06]], focus: [540, 960] },
-      card: story.scenes[3].p, sfx: [["snd.paper.flip", 0.05, 0.7]],
-    },
+    study(story.scenes[3].p), // the study: reading the paper at the desk, the quoted finding below
     { // the room warms; the figure eases back and the tangle loosens
       set: "room", light: { pos: [600, 860], r: [[0, 560], [1, 760]] }, fisheye: [[0, 0.2], [1, 0.12]],
       camera: { zoom: [[0, 1.15], [1, 1.0]], focus: [[0, [560, 1000]], [1, [540, 960]]] },
@@ -44,26 +48,26 @@ export const STAGINGS = {
     const podium = { kind: "podium", x: 540, y: 1460 };
     return [
       { // hook: the silver medalist on the second step, head down, the medal catching the spot
-        set: "stage", light: { pos: [330, 600], r: [[0, 380], [1, 460]] }, camera: { zoom: [[0, 1.3], [1, 1.15]], focus: [[0, [360, 960]], [1, [400, 980]]] },
+        set: "stage", light: { pos: [330, 600], r: [[0, 380], [1, 460]] }, camera: { zoom: [[0, 1.12], [1, 1.0]], focus: [[0, [380, 760]], [1, [420, 800]]] },
         actors: [{ pos: [320, 862], s: 250, keys: [[0, "standClosed", "blank"], [0.5, "standDown", "sad"]], shadow: false }],
         props: [podium, { kind: "medal", x: 335, y: 640, r: 22 }],
         text: { word: P[0].p.word, kicker: P[0].p.kicker, y: 330 }, sfx: [["snd.amb.crowd_murmur", 0, 0.35], ["snd.amb.tension_drone", 0.1, 0.3]],
       },
       { // silver pictures the gold
-        set: "stage", light: { pos: [330, 600], r: 440 }, camera: { zoom: [[0, 1.05], [1, 1.25]], focus: [[0, [440, 900]], [1, [360, 860]]] },
+        set: "stage", light: { pos: [330, 600], r: 440 }, camera: { zoom: [[0, 0.95], [1, 1.08]], focus: [[0, [460, 760]], [1, [400, 720]]] },
         actors: [{ pos: [320, 862], s: 250, keys: [[0, "standDown", "sad"], [1, "standDown", "hurt"]], shadow: false }, { pos: [540, 752], s: 250, keys: [[0, "armsUp", "soft"]], shadow: false }],
         props: [podium, { kind: "medal", x: 335, y: 640, r: 22 }, { kind: "bubble", x: 170, y: 450, holds: "gold", dir: -1, anim: { grow: [[0, 0], [0.3, 1]] } }],
         text: { tag: P[1].p.tag, y: 300, tagY: 300 }, sfx: [["snd.amb.crowd_murmur", 0, 0.25]],
       },
       { // bronze pictures going home with nothing
-        set: "stage", light: { pos: [760, 620], r: 440 }, camera: { zoom: [[0, 1.05], [1, 1.25]], focus: [[0, [660, 920]], [1, [740, 880]]] },
+        set: "stage", light: { pos: [760, 620], r: 440 }, camera: { zoom: [[0, 0.95], [1, 1.08]], focus: [[0, [640, 780]], [1, [720, 740]]] },
         actors: [{ pos: [760, 912], s: 250, keys: [[0, "standClosed", "blank"], [0.35, "armsUp", "soft"]], shadow: false }],
         props: [podium, { kind: "medal", x: 775, y: 690, r: 20, tone: 0.7 }, { kind: "bubble", x: 900, y: 500, holds: "nothing", dir: 1, anim: { grow: [[0, 0], [0.3, 1]] } }],
         text: { tag: P[2].p.tag, y: 300, tagY: 300 }, sfx: [["snd.amb.crowd_murmur", 0, 0.3], ["snd.cloth.swish", 0.33, 0.5]],
       },
-      { set: "desk", light: { pos: [540, 700], r: 900 }, camera: { zoom: [[0, 1.0], [1, 1.06]], focus: [540, 960] }, card: P[3].p, sfx: [["snd.paper.flip", 0.05, 0.7]] },
+      study(P[3].p),
       { // between two versions of yourself
-        set: "room", setOpts: { items: ["frame"] }, light: { pos: [540, 800], r: [[0, 520], [1, 720]] }, camera: { zoom: [[0, 1.2], [1, 1.0]], focus: [540, 1000] },
+        set: "room", setOpts: { items: [] }, light: { pos: [540, 800], r: [[0, 520], [1, 720]] }, camera: { zoom: [[0, 1.12], [1, 1.0]], focus: [540, 960] },
         actors: [
           { pos: [[0, [250, 1040]], [1, [210, 1040]]], s: 260, keys: [[0, "armsUp", "soft"]], alpha: [[0, 0], [0.3, 0.7]], shadow: false },
           { pos: [[0, [830, 1040]], [1, [870, 1040]]], s: 260, facing: -1, keys: [[0, "standDown", "sad"]], alpha: [[0, 0], [0.3, 0.7]], shadow: false },
@@ -79,15 +83,15 @@ export const STAGINGS = {
     return [
       { // hook: someone in a lit doorway; the figure in the dark watches
         set: "doorway", setOpts: { doorX: 560 }, light: { pos: [750, 900], r: 600 }, camera: { zoom: [[0, 1.15], [1, 1.0]], focus: [[0, [600, 1000]], [1, [560, 1000]]] },
-        actors: [{ pos: [750, 1000], s: 210, facing: -1, keys: [[0, "standClosed", "soft"], [0.6, "halfWave", "soft"]], shadow: false }, { pos: [260, 1230], s: 330, keys: [[0, "standClosed", "wide"]] }],
+        actors: [{ pos: [750, 1000], s: 210, facing: -1, keys: [[0, "standClosed", "soft"], [0.6, "wave", "soft"], [0.85, "standClosed", "soft"]], shadow: false }, { pos: [330, 1230], s: 320, keys: [[0, "standClosed", "wide"]] }],
         text: { word: P[0].p.word, kicker: P[0].p.kicker, y: 330 }, sfx: [["snd.amb.night", 0, 0.4], ["snd.trailer.heartbeat_loop", 0.25, 0.3]],
       },
-      { set: "desk", light: { pos: [540, 700], r: 900 }, camera: { zoom: [[0, 1.0], [1, 1.06]], focus: [540, 960] }, card: P[1].p, sfx: [["snd.paper.flip", 0.05, 0.7]] },
-      { set: "desk", light: { pos: [540, 680], r: 900 }, camera: { zoom: [[0, 1.0], [1, 1.05]], focus: [540, 960] }, list: P[2].p, sfx: [["snd.paper.rustle", 0.08, 0.6]] },
+      study(P[1].p),
+      study(P[2].p, true),
       { // does the other person wave or not? the question keeps the figure thinking
         set: "doorway", setOpts: { doorX: 600 }, light: { pos: [790, 900], r: 600 }, camera: { zoom: [[0, 1.0], [1, 1.15]], focus: [[0, [560, 980]], [1, [420, 960]]] },
-        actors: [{ pos: [790, 1000], s: 210, facing: -1, keys: [[0, "standClosed", "soft"], [0.3, "halfWave", "soft"], [0.55, "standClosed", "blank"], [0.8, "halfWave", "soft"]], shadow: false }, { pos: [270, 1230], s: 330, keys: [[0, "standClosed", "wide"], [1, "standClosed", "tense"]] }],
-        props: [{ kind: "question", x: 300, y: 720, size: 160 }], fx: [{ kind: "tangle", actor: 1, amount: [[0, 0.2], [1, 1]] }],
+        actors: [{ pos: [790, 1000], s: 210, facing: -1, keys: [[0, "standClosed", "soft"], [0.3, "wave", "soft"], [0.5, "standClosed", "blank"], [0.8, "wave", "soft"]], shadow: false }, { pos: [330, 1230], s: 320, keys: [[0, "standClosed", "wide"], [1, "standClosed", "tense"]] }],
+        props: [{ kind: "question", x: 360, y: 700, size: 160 }], fx: [{ kind: "tangle", actor: 1, amount: [[0, 0.2], [1, 1]] }],
         text: { tag: P[3].p.tag, y: 300, tagY: 300 }, sfx: [["snd.amb.night", 0, 0.35], ["snd.trailer.heartbeat_loop", 0, 0.35]],
       },
     ];
@@ -99,18 +103,19 @@ export const STAGINGS = {
     return [
       { // hook: two people on a bench, the light swelling as one turns to the other
         set: "room", setOpts: { items: ["frame", "lamp"] }, light: { pos: [540, 820], r: [[0, 500], [0.5, 760], [1, 700]] }, camera: { zoom: [[0, 1.2], [1, 1.05]], focus: [540, 1050] },
-        actors: two([[0, "sitUpright", "wide"], [0.4, "sitTurn", "soft"]], [[0, "sitTurn", "soft"]]), props: [{ kind: "bench", x: 560, y: 1255, w: 700 }],
+        actors: two([[0, "sitHug", "blank"], [0.3, "sitUpright", "wide"], [0.65, "sitTurn", "soft"]], [[0, "sitUpright", "soft"], [0.5, "sitTurn", "soft"]]), props: [{ kind: "bench", x: 560, y: 1255, w: 760, tone: 0.75 }],
         text: { word: P[0].p.word, kicker: P[0].p.kicker, y: 330 }, sfx: [["snd.amb.room_tone", 0, 0.4], ["snd.trailer.heartbeat_loop", 0.2, 0.3]],
       },
-      { set: "desk", light: { pos: [540, 700], r: 900 }, camera: { zoom: [[0, 1.0], [1, 1.06]], focus: [540, 960] }, card: P[1].p, sfx: [["snd.paper.flip", 0.05, 0.7]] },
+      study(P[1].p),
       { // the same good thing again and again: the spike over it shrinks (a schematic, labelled as one)
         set: "void", light: { pos: [540, 900], r: 800 }, camera: { zoom: 1.0, focus: [540, 960] },
-        props: [{ kind: "signal", x: 240, y: 1300, anim: { progress: [[0.05, 0], [0.9, 1]] } }],
-        text: { tag: P[2].p.head, y: 330, tagY: 330 }, foot: P[2].p.foot, sfx: [["snd.hit.soft", 0.12, 0.6], ["snd.hit.soft", 0.34, 0.45], ["snd.hit.soft", 0.56, 0.3], ["snd.hit.soft", 0.78, 0.2]],
+        actors: [{ pos: [150, 1500], s: 230, keys: [[0, "sitUpright", "wide"], [0.5, "sitUpright", "blank"], [1, "sitHug", "blank"]], shadow: false }],
+        props: [{ kind: "signal", x: 340, y: 1250, anim: { progress: [[0, 0], [0.85, 1]] } }],
+        text: { tag: P[2].p.head, y: 330, tagY: 330, foot: P[2].p.foot, footY: 1570 }, sfx: [["snd.hit.soft", 0.12, 0.6], ["snd.hit.soft", 0.34, 0.45], ["snd.hit.soft", 0.56, 0.3], ["snd.hit.soft", 0.78, 0.2]],
       },
       { // steady: the two still side by side, the light even
         set: "room", setOpts: { items: ["frame", "lamp"] }, light: { pos: [540, 820], r: 640 }, camera: { zoom: [[0, 1.05], [1, 1.12]], focus: [540, 1050] },
-        actors: two([[0, "sitUpright", "soft"], [0.5, "sitTurn", "soft"]], [[0, "sitUpright", "soft"], [0.6, "sitTurn", "soft"]]), props: [{ kind: "bench", x: 560, y: 1255, w: 700 }],
+        actors: two([[0, "sitUpright", "blank"], [0.45, "sitTurn", "soft"]], [[0, "sitHug", "soft"], [0.6, "sitTurn", "soft"]]), props: [{ kind: "bench", x: 560, y: 1255, w: 760, tone: 0.75 }],
         text: { line: P[3].p.line, y: 330, at: 0.25 }, sfx: [["snd.amb.room_tone", 0, 0.4]],
       },
     ];
@@ -129,7 +134,7 @@ export const STAGINGS = {
         actors: [{ pos: [470, 1180], s: 320, keys: [[0, "headInHands"], [1, "headInHands"]] }], fx: [{ kind: "loop", turns: 2.5 }],
         text: { tag: P[1].p.tag, y: 300, tagY: 300 }, sfx: [["snd.amb.rain_light", 0, 0.4], ["snd.amb.tension_drone", 0, 0.3]],
       },
-      { set: "desk", light: { pos: [540, 700], r: 900 }, camera: { zoom: [[0, 1.0], [1, 1.06]], focus: [540, 960] }, card: P[2].p, sfx: [["snd.paper.flip", 0.05, 0.7]] },
+      study(P[2].p),
       { // the loop opens; the figure gets up and steps toward the window's light
         set: "room", setOpts: { items: ["window", "chair"], night: false, winX: 600, chairX: 260 }, light: { pos: [[0, [700, 700]], [1, [720, 700]]], r: [[0, 420], [1, 720]] }, camera: { zoom: [[0, 1.15], [1, 1.0]], focus: [[0, [460, 1000]], [1, [560, 980]]] },
         actors: [{ pos: [[0, [330, 1230]], [0.3, [330, 1110]], [1, [540, 1080]]], s: 300, walk: [[0, 0], [0.35, 0], [0.45, 1], [0.9, 1], [1, 0]], keys: [[0, "headInHands"], [0.3, "standDown", "blank"], [1, "standReach", "soft"]] }],
@@ -150,18 +155,18 @@ export const STAGINGS = {
     return [
       { // hook: the dark room, the only light is the phone in the hands
         set: "bedroom", setOpts: { wallPeak: 0.55 }, light: { pos: [[0, [600, 930]], [1, [610, 930]]], r: [[0, 320], [1, 380]], flicker: true }, camera: { zoom: [[0, 1.35], [1, 1.2]], focus: [[0, [560, 950]], [1, [540, 960]]] },
-        actors: bedSit([[0, "sitPhone", "wide"]]), props: [{ kind: "phone", x: 600, y: 965, angle: -0.5 }], fx: [{ kind: "glow" }],
+        actors: bedSit([[0, "sitPhone", "wide"], [1, "sitPhone", "tense"]]), props: [{ kind: "phone", x: 640, y: 930, atHand: 0, angle: -0.5, front: true }], 
         text: { word: P[0].p.word, kicker: P[0].p.kicker, y: 330 }, sfx: [["snd.amb.night", 0, 0.45], ["snd.ui.notify", 0.3, 0.35]],
       },
       { // ninety percent: the same picture, the moon in the window
-        set: "bedroom", setOpts: { wallPeak: 0.6 }, light: { pos: [605, 930], r: 400, flicker: true }, camera: { zoom: [[0, 1.0], [1, 1.1]], focus: [540, 1000] },
-        actors: bedSit([[0, "sitPhone", "wide"], [1, "sitPhone", "blank"]]), props: [{ kind: "phone", x: 600, y: 965, angle: -0.5 }], fx: [{ kind: "glow" }],
+        set: "bedroom", setOpts: { wallPeak: 0.6 }, light: { pos: [640, 930], r: [[0, 300], [1, 460]], flicker: true }, camera: { zoom: [[0, 0.9], [1, 1.15]], focus: [[0, [540, 1000]], [1, [580, 960]]] },
+        actors: bedSit([[0, "sitPhone", "wide"], [1, "sitPhone", "blank"]]), props: [{ kind: "phone", x: 640, y: 930, atHand: 0, angle: -0.5, front: true }], 
         text: { big: P[1].p.big, y: 330, tag: P[1].p.tag, tagY: 400 }, sfx: [["snd.amb.night", 0, 0.4]],
       },
-      { set: "desk", light: { pos: [540, 700], r: 900 }, camera: { zoom: [[0, 1.0], [1, 1.06]], focus: [540, 960] }, card: P[2].p, sfx: [["snd.paper.flip", 0.05, 0.7]] },
+      study(P[2].p),
       { // later: the clock moves on, the eyes stay open
-        set: "bedroom", setOpts: { wallPeak: 0.55 }, light: { pos: [605, 930], r: 380, flicker: true }, camera: { zoom: [[0, 1.1], [1, 1.3]], focus: [[0, [560, 900]], [1, [560, 860]]] },
-        actors: bedSit([[0, "sitPhone", "blank"], [1, "sitPhone", "wide"]]), props: [{ kind: "phone", x: 600, y: 965, angle: -0.5 }, { kind: "clock", x: 830, y: 560, r: 90, anim: { sweep: [[0, 0.1], [1, 0.9]] }, turns: 3 }], fx: [{ kind: "glow" }],
+        set: "bedroom", setOpts: { wallPeak: 0.55 }, light: { pos: [640, 930], r: 380, flicker: true }, camera: { zoom: [[0, 1.1], [1, 1.3]], focus: [[0, [560, 900]], [1, [560, 860]]] },
+        actors: bedSit([[0, "sitPhone", "blank"], [1, "sitPhone", "wide"]]), props: [{ kind: "phone", x: 640, y: 930, atHand: 0, angle: -0.5, front: true }, { kind: "clock", x: 830, y: 560, r: 90, anim: { sweep: [[0, 0.1], [1, 0.9]] }, turns: 3 }], 
         text: { tag: P[3].p.tag, y: 300, tagY: 300 }, sfx: [["snd.trailer.clock_tick_loop", 0, 0.45], ["snd.amb.night", 0, 0.3]],
       },
       { // morning: slumped over a mug at the table, the daylight too bright
@@ -176,11 +181,11 @@ export const STAGINGS = {
     const P = story.scenes;
     return [
       { // hook: squaring up to the bag under one bulb
-        set: "basement", light: { pos: [560, 600], r: [[0, 520], [1, 600]], flicker: true }, camera: { zoom: [[0, 1.3], [1, 1.1]], focus: [[0, [560, 1050]], [1, [560, 1000]]] },
-        actors: [{ pos: [330, 1100], s: 300, keys: [[0, "standClosed", "tense"], [0.4, "guard", "wide"]] }], props: [{ kind: "bag", x: 720, y: 1080, anim: { swing: [[0, -0.12], [0.5, 0.1], [1, -0.08]] } }],
+        set: "basement", light: { pos: [560, 600], r: [[0, 520], [1, 600]], flicker: true }, camera: { zoom: [[0, 1.15], [1, 1.02]], focus: [[0, [600, 1000]], [1, [580, 980]]] },
+        actors: [{ pos: [400, 1100], s: 290, keys: [[0, "standClosed", "tense"], [0.4, "guard", "wide"]] }], props: [{ kind: "bag", x: 720, y: 1080, anim: { swing: [[0, -0.12], [0.5, 0.1], [1, -0.08]] } }],
         text: { word: P[0].p.word, kicker: P[0].p.kicker, y: 330 }, sfx: [["snd.amb.room_tone", 0, 0.45], ["snd.metal.scrape", 0.1, 0.3]],
       },
-      { set: "desk", light: { pos: [540, 700], r: 900 }, camera: { zoom: [[0, 1.0], [1, 1.06]], focus: [540, 960] }, card: P[1].p, sfx: [["snd.paper.flip", 0.05, 0.7]] },
+      study(P[1].p),
       { // the hits: each one swings the bag and the room shakes; the scribble builds
         set: "basement", light: { pos: [560, 600], r: [[0, 600], [1, 460]], flicker: true }, fisheye: [[0, 0.14], [1, 0.24]], camera: { zoom: [[0, 1.05], [1, 1.25]], focus: [[0, [560, 1000]], [1, [520, 960]]], shake: [[0, 0], [0.2, 14], [1, 18]] },
         actors: [{ pos: [330, 1100], s: 300, keys: [[0, "guard", "tense"], [0.12, "punch", "tense"], [0.24, "guard", "tense"], [0.36, "punch", "tense"], [0.48, "guard", "tense"], [0.6, "punch", "tense"], [0.72, "guard", "tense"], [0.84, "punch", "tense"], [1, "guard", "tense"]] }],
@@ -205,8 +210,8 @@ export const STAGINGS = {
       text: { word: "Left out", kicker: "may feel like pain", y: 330, size: 160 }, sfx: [["snd.amb.crowd_murmur", 0, 0.35]],
     },
     { // the phone goes quiet
-      set: "bedroom", setOpts: { wallPeak: 0.55 }, light: { pos: [605, 930], r: 380 }, camera: { zoom: [[0, 1.2], [1, 1.3]], focus: [540, 960] },
-      actors: [{ pos: [380, 1095], s: 300, keys: [[0, "sitPhone", "soft"], [0.6, "sitPhone", "sad"]] }], props: [{ kind: "phone", x: 600, y: 965, angle: -0.5 }], fx: [{ kind: "glow", amount: [[0, 1], [1, 0.4]] }],
+      set: "bedroom", setOpts: { wallPeak: 0.55 }, light: { pos: [640, 930], r: 380 }, camera: { zoom: [[0, 1.2], [1, 1.3]], focus: [540, 960] },
+      actors: [{ pos: [380, 1095], s: 300, keys: [[0, "sitPhone", "soft"], [0.6, "sitPhone", "sad"]] }], props: [{ kind: "phone", x: 640, y: 930, atHand: 0, angle: -0.5, front: true, anim: { glow: [[0, 1], [1, 0.3]] } }],
       sfx: [["snd.ui.notify", 0.05, 0.4], ["snd.ui.notify", 0.22, 0.35], ["snd.amb.night", 0, 0.35]],
     },
     { // the study's virtual ball game: two avatars pass to each other; the third is never thrown to
