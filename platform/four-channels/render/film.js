@@ -305,8 +305,8 @@ const DRAW = {
     const d = index.docs[shot.asset + '|' + shot.find];
     if (!d) throw new Error('no document ' + shot.asset + ' ' + shot.find);
     const h = 940, w = h / 0.56, l = (W - w) / 2;
-    const [x0, y0, x1, y1] = d.mark, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-    const z = shot.still ? 1.12 : 1 + 0.25 * smooth(u);
+    const [x0, y0, x1, y1] = d.mark, cx = d.cx, cy = (y0 + y1) / 2;
+    const z = shot.still ? 1.06 : 1 + 0.12 * smooth(u);
     const dim = shot.dim ? `<div style="position:absolute;left:${x0 * 100}%;top:${y0 * 100}%;width:${(x1 - x0) * 100}%;height:${(y1 - y0) * 100}%;box-shadow:0 0 0 4000px rgba(5,11,20,${0.6 * ramp(u, 0.3, 0.6)});outline:6px solid transparent"></div>` : '';
     return `<div style="${box(0, 0, W, H, 'background:#0b1117;')}"></div>` +
       `<div style="${box(l, 118, w, h, 'overflow:hidden;background:#fff;')}"><div style="${box(0, 0, w, h, `transform-origin:${cx * 100}% ${cy * 100}%;transform:scale(${z});`)}"><img src="${d.src}" style="${box(0, 0, w, h)}">${dim}</div></div>` +

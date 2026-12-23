@@ -215,19 +215,29 @@ with sync_playwright() as p:
         for attempt in range(4):
             page.goto(url, wait_until="domcontentloaded", timeout=120000)
             page.wait_for_timeout(2500 + 5000 * attempt)
+            try:  # refuse optional cookies where a banner offers it
+                page.get_by_role("button", name="Reject", exact=False).first.click(timeout=1500)
+                page.wait_for_timeout(800)
+            except Exception:
+                pass
             r = page.evaluate(MARK, phrase)
             if r:
                 break
         if not r:
             raise SystemExit(f"'{phrase}' is not on {url}")
         page.add_style_tag(content="header, nav, .navbar, [class*=cookie], [id*=cookie] { visibility: hidden !important; }")
-        x = max(0, r["left"] - 40)
-        width = min(1200 - x, r["width"] + 80)
+        page.evaluate("""() => { for (const e of document.querySelectorAll('body *'))
+            if (['fixed', 'sticky'].includes(getComputedStyle(e).position)) e.style.setProperty('visibility', 'hidden', 'important'); }""")
+        # the margin must cover the zoom in film.js, or the ends of the lines leave the frame
+        pad = max(40, 0.09 * r["width"])
+        x = max(0, r["left"] - pad)
+        width = min(1200 - x, r["width"] + 2 * pad)
         height = width * 0.56
         y = max(0, min((r["y0"] + r["y1"]) / 2 - height / 2, r["pageHeight"] - height))
         page.screenshot(path=f"{OUT}/docs/{n}.png", full_page=True, clip={"x": x, "y": y, "width": width, "height": height})
         docs[f"{asset}|{phrase}"] = {"src": f"docs/{n}.png", "url": url, "what": assets[asset].get("what", ""),
                                     "credit": assets[asset].get("credit", ""),
+                                    "cx": (r["left"] + r["width"] / 2 - x) / width,
                                     "mark": [(r["x0"] - x) / width, (r["y0"] - y) / height, (r["x1"] - x) / width, (r["y1"] - y) / height]}
         if asset == "tehran-political":
             missing = [s for s in ("President", "Bohlen", "Prime Minister", "Eden", "Stalin", "Molotov")
