@@ -2,10 +2,11 @@
   "channel": "gray-matter",
   "production_run": "run-51319887520-1",
   "agent": "agent-gray-matter",
-  "stage": "qa_passed",
+  "stage": "preview_ready",
   "status": "ok",
-  "timestamp": "2026-12-23T11:31:18.159Z",
+  "timestamp": "2026-12-23T11:31:21.108Z",
   "branch": "claude/preview-gray-matter-exercise",
   "commit": "fc709580e03aed9ced68e722fb0b2608a4fc2b10",
-  "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51319887520#artifacts"
+  "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51319887520#artifacts",
+  "duration_s": 28.133333
 }
