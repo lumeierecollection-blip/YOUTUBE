@@ -155,7 +155,7 @@ export const DFrame: React.FC<{L: DLook; cam: (t: number) => {x: number; y: numb
 };
 
 /** a full-frame picture behind everything (cover-cropped to 1080x1920), graded; optional blur and darkening */
-export const Bleed: React.FC<{k: string; t: number; t0: number; exit?: number; pos?: string; blur?: number; dim?: number; d?: number; from?: 'fade' | 'left' | 'right' | 'bottom'; zoom?: number; bright?: number}> = ({k, t, t0, exit, pos = '50% 40%', blur = 0, dim = 0.15, d = 0.45, from = 'fade', zoom = 1, bright = 1}) => {
+export const Bleed: React.FC<{k: string; t: number; t0: number; exit?: number; pos?: string; blur?: number; dim?: number; d?: number; from?: 'fade' | 'left' | 'right' | 'bottom'; zoom?: number; bright?: number; h?: number; drift?: number}> = ({k, t, t0, exit, pos = '50% 40%', blur = 0, dim = 0.15, d = 0.45, from = 'fade', zoom = 1, bright = 1, h = VH, drift = 0.04}) => {
   if (!has(k)) return null;
   const p = prog(t, t0, d);
   if (p <= 0) return null;
@@ -164,8 +164,8 @@ export const Bleed: React.FC<{k: string; t: number; t0: number; exit?: number; p
   const r = (1 - p) * 100;
   const clip = from === 'left' ? `inset(0 ${r}% 0 0)` : from === 'right' ? `inset(0 0 0 ${r}%)` : from === 'bottom' ? `inset(${r}% 0 0 0)` : undefined;
   return (
-    <div style={{position: 'absolute', left: 0, top: 0, width: VW, height: VH, overflow: 'hidden', opacity: from === 'fade' ? p * q : q, clipPath: clip}}>
-      <Img src={staticFile(`nrp/${k}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos, filter: `${GRADE}${bright !== 1 ? ` brightness(${bright})` : ''}${blur ? ` blur(${blur}px)` : ''}`, transform: zoom !== 1 ? `scale(${zoom})` : undefined, transformOrigin: pos}} />
+    <div style={{position: 'absolute', left: 0, top: 0, width: VW, height: h, overflow: 'hidden', opacity: from === 'fade' ? p * q : q, clipPath: clip}}>
+      <Img src={staticFile(`nrp/${k}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos, filter: `${GRADE}${bright !== 1 ? ` brightness(${bright})` : ''}${blur ? ` blur(${blur}px)` : ''}`, transform: `scale(${zoom * (1 + drift * prog(t, t0, 6, (x: number) => x))})`, transformOrigin: pos}} />
       <Halftone o={0.1} size={4} />
       <div style={{position: 'absolute', inset: 0, background: `linear-gradient(rgba(0,0,0,${dim + 0.15}), rgba(0,0,0,${dim}) 35%, rgba(0,0,0,${dim}) 65%, rgba(0,0,0,${dim + 0.18}))`}} />
     </div>

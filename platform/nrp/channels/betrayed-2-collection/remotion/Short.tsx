@@ -54,7 +54,7 @@ const world = (t: number) => (
       </div>
     </Frame>
     <Tag text="Masked: no Holland credit" x={SP.x} y={SP.y + SP.h + 18} t={t} t0={T(1, 'ma') - 0.1} color="#111" bg={L.accent} exit={S(2) + 0.4} />
-    <Tag text="Source: Bam Smack Pow" x={SP.x + SP.w} y={SP.y + SP.h + 18} t={t} t0={T(1, 'ma') + 0.1} color={L.ink} bg="rgba(0,0,0,.6)" size={20} align="right" exit={S(2) + 0.4} />
+    <Tag text="Source: Bam Smack Pow" x={SP.x + SP.w} y={SP.y + SP.h + 74} t={t} t0={T(1, 'ma') + 0.1} color={L.ink} bg="rgba(0,0,0,.6)" size={20} align="right" exit={S(2) + 0.4} />
 
     {PLATES.map((f, i) => <Frame key={i} f={f} t={t} />)}
     <Frame f={DP} t={t}>
@@ -62,20 +62,19 @@ const world = (t: number) => (
     </Frame>
     <Tag text="Looper: stuck there too" x={DP.x} y={DP.y + DP.h + 18} t={t} t0={T(3, 'st') - 0.1} color="#111" bg={L.accent} exit={S(4) + 0.4} />
 
-    {/* how he got there: not known */}
-    <div style={{position: 'absolute', left: 300, top: -420, fontFamily: 'Anton, Impact, sans-serif', fontSize: 300, color: L.ink, opacity: prog(t, T(4, 'go') - 0.3, 0.4) * (1 - prog(t, S(5) + 0.2, 0.4))}}>?</div>
-    {t < S(5) + 0.6 ? <Draw d="M 430 -80 C 460 60, 520 150, 540 280" t={t} t0={T(4, 'go') - 0.1} dur={0.7} color={L.ink} width={10} dash="22 18" opacity={1 - prog(t, S(5) + 0.2, 0.4)} /> : null}
-    <Tag text="/Film: not clear" x={620} y={-200} t={t} t0={T(4, 'cl') - 0.1} color={L.ink} bg="rgba(0,0,0,.6)" size={40} exit={S(5) + 0.3} />
   </>
 );
 
 const screen = (t: number) => (
   <>
+    {/* how he got there: not known */}
+    <div style={{position: 'absolute', left: 0, width: 1080, top: 150, textAlign: 'center', fontFamily: 'Anton, Impact, sans-serif', fontSize: 380, lineHeight: 1, color: L.ink, textShadow: '0 10px 40px rgba(0,0,0,.6)', opacity: prog(t, T(4, 'go') - 0.3, 0.4) * (1 - prog(t, S(5) + 0.1, 0.35))}}>?</div>
+    <Tag text="/Film: not clear" x={100} y={1360} t={t} t0={T(4, 'cl') - 0.1} color={L.ink} bg="rgba(0,0,0,.6)" size={28} exit={S(5) + 0.2} />
     <Type text="mind-wiped heroes" x={90} y={240} w={900} t={t} t0={T(5, 'mi') - 0.15} size={92} color={L.ink} font="anton" hl={['mind-wiped']} hlColor={L.accent} exit={S(6) + 0.1} />
     <Tag text="Looper" x={92} y={360} t={t} t0={T(5, 'mi') + 0.2} color="#111" bg={L.accent} exit={S(6) + 0.1} />
   </>
 );
 
-const bg = (t: number) => <Bleed k="throneS" t={t} t0={-0.6} pos="50% 50%" blur={8} dim={0.5} />;
+const bg = (t: number) => <Bleed k="throneS" t={t} t0={-0.6} pos="50% 50%" blur={5} dim={0.3} drift={0.08} />;
 
 export const Short: React.FC = () => <DFrame L={L} cam={cam} world={world} screen={screen} bgLayer={bg} />;

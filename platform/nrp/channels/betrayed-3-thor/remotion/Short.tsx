@@ -57,7 +57,7 @@ const bg = (t: number) => (
     {t > S(2) - 0.3 && t < S(3) + 0.3 ? (
       <div style={{position: 'absolute', inset: 0, opacity: 1 - prog(t, S(3) - 0.05, 0.3, easeIO)}}>
         <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 960, overflow: 'hidden', clipPath: `inset(0 ${100 - 100 * prog(t, S(2) - 0.25, 0.4)}% 0 0)`}}>
-          <Bleed k="doomMaskS" t={t} t0={S(2) - 0.3} pos="62% 45%" dim={0} bright={1.4} />
+          <Bleed k="doomMaskS" t={t} t0={S(2) - 0.3} pos="62% 45%" dim={0} bright={1.4} h={960} />
         </div>
         <div style={{position: 'absolute', left: 0, top: 960, width: 1080, height: 960, overflow: 'hidden', background: '#000', clipPath: `inset(0 0 0 ${100 - 100 * prog(t, T(2, 'to') - 0.35, 0.4)}%)`}}>
           <Clip k="tonyC" b={{x: 0, y: 0, w: 1080, h: 960}} t={t} t0={T(2, 'to') - 0.3} len={0.8} frame={{shadow: 'none'}} filter={GRADE} />
@@ -66,15 +66,15 @@ const bg = (t: number) => (
       </div>
     ) : null}
     <Bleed k="blastS" t={t} t0={S(3) - 0.05} pos="50% 40%" exit={S(4) - 0.05} dim={0.2} />
-    {t > S(4) - 0.1 && t < S(5) + 0.2 ? <div style={{position: 'absolute', inset: 0}}><Bleed k="blastS" t={t} t0={S(4) - 0.1} pos="50% 40%" blur={16} dim={0.55} /><div style={{position: 'absolute', inset: 0, background: 'rgba(120,10,10,.25)', mixBlendMode: 'multiply'}} /></div> : null}
+    {t > S(4) - 0.1 && t < S(5) + 0.2 ? <div style={{position: 'absolute', inset: 0}}><Bleed k="blastS" t={t} t0={S(4) - 0.1} pos="50% 40%" blur={5} dim={0.3} bright={1.2} /><div style={{position: 'absolute', inset: 0, background: 'rgba(120,10,10,.25)', mixBlendMode: 'multiply'}} /></div> : null}
     {/* the promise: two bands again */}
     {t > S(5) - 0.2 && t < S(6) + 0.3 ? (
       <div style={{position: 'absolute', inset: 0, opacity: 1 - prog(t, S(6) - 0.05, 0.3, easeIO)}}>
         <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 960, overflow: 'hidden'}}>
-          <Bleed k="loveS" t={t} t0={S(5) - 0.15} pos="15% 40%" dim={0} bright={2.2} />
+          <Bleed k="loveS" t={t} t0={S(5) - 0.15} pos="22% 45%" dim={0} bright={2.0} h={960} />
         </div>
         <div style={{position: 'absolute', left: 0, top: 960, width: 1080, height: 960, overflow: 'hidden'}}>
-          <Bleed k="thorTank" t={t} t0={T(5, 'lo') - 0.2} pos="58% 35%" dim={0} bright={1.5} from="right" />
+          <Bleed k="thorTank" t={t} t0={T(5, 'lo') - 0.2} pos="58% 35%" dim={0} bright={1.5} from="right" h={960} />
         </div>
         <div style={{position: 'absolute', left: 0, top: 952, width: 1080, height: 16, background: L.bg}} />
       </div>

@@ -80,9 +80,9 @@ const bg = (t: number) => (
   <>
     <Bleed k="throneS" t={t} t0={-0.6} pos="50% 50%" blur={7} dim={0.35} exit={S(1) - 0.05} />
     <Cut k="doomB" x={540} y={1640} h={1380} t={t} t0={-0.6} from="none" exit={S(1) - 0.05} fade={0.1} />
-    <Draw d="M 655 335 m -120 0 a 120 120 0 1 0 240 0 a 120 120 0 1 0 -240 0" t={t} t0={T(0, 'ha') - 0.3} dur={0.45} color={L.second} width={10} />
+    <Draw d="M 775 540 m -150 0 a 150 150 0 1 0 300 0 a 150 150 0 1 0 -300 0" t={t} t0={T(0, 'ha') - 0.3} dur={0.45} color={L.second} width={10} />
     <FullClip k="throneC" t={t} t0={S(1) - 0.15} len={4.0} exit={S(2) - 0.05} />
-    {t > S(2) - 0.4 && t < S(6) + 0.3 ? <Bleed k="corridorS" t={t} t0={S(2) - 0.35} pos="62% 45%" blur={9} dim={0.42} exit={S(6) - 0.05} /> : null}
+    {t > S(2) - 0.4 && t < S(6) + 0.3 ? <Bleed k="throneS" t={t} t0={S(2) - 0.35} pos="50% 50%" blur={5} dim={0.22} bright={1.15} exit={S(6) - 0.05} /> : null}
     <FullClip k="hallC" t={t} t0={S(6) - 0.1} len={3.0} dim={0.08} />
   </>
 );
