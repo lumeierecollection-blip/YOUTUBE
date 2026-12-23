@@ -1,0 +1,118 @@
+{
+ "_note": "Sound: effects rendered by earshot (MIT, synthesised by code, no recorded samples), placed sparingly; one CC BY music bed looped and ducked under the narration. No recorded speech is used.",
+ "bites": {},
+ "sfx": {
+  "rumble": {
+   "earshot": "cut_hit/rumble",
+   "t": 2.4,
+   "fade": 0.8
+  },
+  "sub": {
+   "earshot": "cut_hit/sub",
+   "t": 1.2,
+   "fade": 0.4
+  },
+  "swell": {
+   "earshot": "reverse_swell/dark",
+   "t": 4.0,
+   "fade": 0.3
+  },
+  "drop": {
+   "earshot": "pro_sub_drop/quick",
+   "t": 2.5,
+   "fade": 0.6
+  },
+  "punch": {
+   "earshot": "cut_hit/punch",
+   "t": 1.0,
+   "fade": 0.3
+  },
+  "impact": {
+   "earshot": "pro_impact/air",
+   "t": 4.0,
+   "fade": 1.5
+  }
+ },
+ "cues": [
+  {
+   "sfx": "swell",
+   "at": "o7-1.4",
+   "lufs": -33
+  },
+  {
+   "sfx": "sub",
+   "at": "o7",
+   "lufs": -29
+  },
+  {
+   "sfx": "rumble",
+   "at": "gap:c1+0.15",
+   "lufs": -31
+  },
+  {
+   "sfx": "rumble",
+   "at": "gap:c2+0.15",
+   "lufs": -31
+  },
+  {
+   "sfx": "rumble",
+   "at": "gap:c3+0.15",
+   "lufs": -31
+  },
+  {
+   "sfx": "rumble",
+   "at": "gap:c4+0.15",
+   "lufs": -31
+  },
+  {
+   "sfx": "rumble",
+   "at": "gap:c5+0.15",
+   "lufs": -31
+  },
+  {
+   "sfx": "rumble",
+   "at": "gap:c6+0.15",
+   "lufs": -31
+  },
+  {
+   "sfx": "punch",
+   "at": "c3e@And he shoots",
+   "lufs": -32
+  },
+  {
+   "sfx": "drop",
+   "at": "c5e@And Doom did",
+   "lufs": -31
+  },
+  {
+   "sfx": "punch",
+   "at": "c6c@broken",
+   "lufs": -32
+  },
+  {
+   "sfx": "impact",
+   "at": "c6m",
+   "lufs": -30
+  }
+ ],
+ "music": {
+  "title": "Darkest Child",
+  "creator": "Kevin MacLeod",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "page": "https://incompetech.com/music/royalty-free/",
+  "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Darkest%20Child.mp3",
+  "loop_start": 22.9,
+  "loop_end": 226.0,
+  "crossfade": 3.0,
+  "fade_in": 3.0,
+  "fade_out": 5.0,
+  "lufs": -27,
+  "duck": {
+   "threshold": 0.012,
+   "ratio": 8,
+   "attack": 30,
+   "release": 700
+  }
+ }
+}

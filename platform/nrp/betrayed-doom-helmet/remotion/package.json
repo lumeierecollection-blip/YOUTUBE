@@ -1,0 +1,29 @@
+{
+  "name": "betrayed-doom-helmet",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/abril-fatface": "5.3.1",
+    "@fontsource/courier-prime": "5.3.1",
+    "@fontsource/ibm-plex-mono": "5.3.1",
+    "@fontsource/inter": "5.3.1",
+    "@fontsource/limelight": "5.3.1",
+    "@fontsource/montserrat": "5.3.1",
+    "@fontsource/oswald": "5.3.1",
+    "@fontsource/share-tech-mono": "5.3.1",
+    "@fontsource/source-serif-4": "5.3.2",
+    "@fontsource/space-grotesk": "5.3.1",
+    "@remotion/google-fonts": "4.0.537",
+    "@remotion/cli": "4.0.537",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.537"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.8",
+    "typescript": "5.8.3"
+  }
+}

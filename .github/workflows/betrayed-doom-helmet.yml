@@ -1,0 +1,225 @@
+name: betrayed-doom-helmet
+# Betrayed long-form: "Why Doctor Doom Kept Kang's Broken Helmet" (platform/nrp/betrayed-doom-helmet).
+# The MODE file picks the job: stills (review frames only) or render (full film for review).
+# Results are committed to claude/doom-short-v2-renders under doomhelmet/<mode>/<run>-<sha>/ (never main).
+# No secrets are used and nothing is uploaded or published here.
+on:
+  push:
+    branches: ["claude/betrayed-long-dooms-helmet"]
+    paths:
+      - "platform/nrp/betrayed-doom-helmet/**"
+      - ".github/workflows/betrayed-doom-helmet.yml"
+  workflow_dispatch:
+concurrency:
+  group: betrayed-doom-helmet
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.m.outputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: platform/nrp/betrayed-doom-helmet
+      - id: m
+        run: echo "mode=$(tr -d '[:space:]' < platform/nrp/betrayed-doom-helmet/MODE)" >> "$GITHUB_OUTPUT"
+
+  # stills / render ---------------------------------------------------------------------------------------------
+  #   stills: narration, media and the edit are prepared, then single frames are rendered for review (no video).
+  #   render: the same preparation, the film rendered in 16 parallel shards, then joined, mixed, checked; the finished
+  #           film is kept as an artifact named preview-betrayed-doom-helmet-<run_id> for the
+  #           private-upload workflow, and a 480p review copy plus all reports are committed for review.
+  prep:
+    needs: plan
+    if: needs.plan.outputs.mode == 'stills' || needs.plan.outputs.mode == 'render'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: platform/nrp/betrayed-doom-helmet
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip3 install --quiet pillow faster-whisper "av==15.1.0" kokoro-onnx soundfile numpy rembg onnxruntime
+          pip3 install --quiet "earshot @ git+https://github.com/Leonxlnx/earshot@613c86743cc912c1dbbbf7a8c54ac472184b5b05"
+          mkdir -p /tmp/kk; B=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          curl -fsSL -o /tmp/kk/kokoro-v1.0.onnx $B/kokoro-v1.0.onnx
+          curl -fsSL -o /tmp/kk/voices-v1.0.bin $B/voices-v1.0.bin
+      - name: Prepare narration, media and the edit
+        env:
+          KOKORO_MODEL: /tmp/kk/kokoro-v1.0.onnx
+          KOKORO_VOICES: /tmp/kk/voices-v1.0.bin
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/out"
+          python3 platform/nrp/betrayed-doom-helmet/tools/build.py prep "$RUNNER_TEMP/out" 2>&1 | tee "$RUNNER_TEMP/out/prep.log"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: doomhelmet-prep-${{ github.run_id }}
+          path: ${{ runner.temp }}/out/prep
+          retention-days: 5
+      - name: Commit the prep reports (timing, edit, provenance, log) to claude/doom-short-v2-renders
+        if: always()
+        env:
+          TOKEN: ${{ github.token }}
+          EXCLUDE: "public-doc"
+        run: |
+          mkdir -p "$RUNNER_TEMP/pub"
+          cp "$RUNNER_TEMP"/out/prep.log "$RUNNER_TEMP/pub/" 2>/dev/null || true
+          for f in timing.json props.json provenance.json voice.srt voice.mp3; do cp "$RUNNER_TEMP/out/prep/$f" "$RUNNER_TEMP/pub/" 2>/dev/null || true; done
+          cp -r "$RUNNER_TEMP/out/prep/strips" "$RUNNER_TEMP/pub/" 2>/dev/null || true
+          bash platform/nrp/betrayed-doom-helmet/tools/publish-output.sh prep "$RUNNER_TEMP/pub"
+
+  stills:
+    needs: [plan, prep]
+    if: needs.plan.outputs.mode == 'stills'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: platform/nrp/betrayed-doom-helmet
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: browser-actions/setup-chrome@v1
+        id: chrome
+        with:
+          chrome-version: stable
+      - uses: actions/download-artifact@v4
+        with:
+          name: doomhelmet-prep-${{ github.run_id }}
+          path: ${{ runner.temp }}/out/prep
+      - name: Render review stills
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+        run: |
+          pip3 install --quiet pillow
+          cd platform/nrp/betrayed-doom-helmet/remotion && npm install --no-audit --no-fund --loglevel=error && cd -
+          python3 platform/nrp/betrayed-doom-helmet/tools/build.py stills "$RUNNER_TEMP/out" $(cat platform/nrp/betrayed-doom-helmet/STILLS 2>/dev/null) 2>&1 | tee "$RUNNER_TEMP/out/stills.log"
+      - name: Commit the stills
+        if: always()
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/pub"; cp -r "$RUNNER_TEMP/out/stills" "$RUNNER_TEMP/pub/" 2>/dev/null || true; cp "$RUNNER_TEMP/out/stills.log" "$RUNNER_TEMP/pub/" 2>/dev/null || true
+          bash platform/nrp/betrayed-doom-helmet/tools/publish-output.sh stills "$RUNNER_TEMP/pub"
+
+  shard:
+    needs: [plan, prep]
+    if: needs.plan.outputs.mode == 'render'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: platform/nrp/betrayed-doom-helmet
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: browser-actions/setup-chrome@v1
+        id: chrome
+        with:
+          chrome-version: stable
+      - uses: actions/download-artifact@v4
+        with:
+          name: doomhelmet-prep-${{ github.run_id }}
+          path: ${{ runner.temp }}/out/prep
+      - name: Render shard ${{ matrix.i }} of 16
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          cd platform/nrp/betrayed-doom-helmet/remotion && npm install --no-audit --no-fund --loglevel=error && cd -
+          python3 platform/nrp/betrayed-doom-helmet/tools/build.py shard "$RUNNER_TEMP/out" ${{ matrix.i }} 16
+      - uses: actions/upload-artifact@v4
+        with:
+          name: doomhelmet-seg-${{ matrix.i }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/out/seg-*.mp4
+          retention-days: 3
+          if-no-files-found: ignore
+
+  join:
+    needs: [plan, prep, shard]
+    if: needs.plan.outputs.mode == 'render'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: platform/nrp/betrayed-doom-helmet
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: browser-actions/setup-chrome@v1
+        id: chrome
+        with:
+          chrome-version: stable
+      - uses: actions/download-artifact@v4
+        with:
+          name: doomhelmet-prep-${{ github.run_id }}
+          path: ${{ runner.temp }}/out/prep
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: doomhelmet-seg-*-${{ github.run_id }}
+          path: ${{ runner.temp }}/out
+          merge-multiple: true
+      - name: Join, mix, check, thumbnail
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+        run: |
+          set -o pipefail
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip3 install --quiet pillow faster-whisper "av==15.1.0" numpy
+          # earshot listening pass: its listen, measure and images extras (CPU torch from PyTorch's own index)
+          pip3 install --quiet "torch>=2.6" --index-url https://download.pytorch.org/whl/cpu || echo "torch install failed"
+          pip3 install --quiet "earshot[listen,measure,images] @ git+https://github.com/Leonxlnx/earshot@613c86743cc912c1dbbbf7a8c54ac472184b5b05" || echo "earshot install failed"
+          cd platform/nrp/betrayed-doom-helmet/remotion && npm install --no-audit --no-fund --loglevel=error && cd -
+          python3 platform/nrp/betrayed-doom-helmet/tools/build.py join "$RUNNER_TEMP/out" 2>&1 | tee "$RUNNER_TEMP/out/join.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: preview-betrayed-doom-helmet-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/out/episode.mp4
+            ${{ runner.temp }}/out/thumbnail.jpg
+            ${{ runner.temp }}/out/qa-report.json
+            ${{ runner.temp }}/out/rights-log.md
+          retention-days: 30
+          if-no-files-found: ignore
+      - name: Commit the review copy and reports
+        if: always()
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          P="$RUNNER_TEMP/pub"; mkdir -p "$P"
+          cd "$RUNNER_TEMP/out"; cp review-480p.mp4 thumbnail.jpg qa-report.json join.log contact-*.jpg rights-log.md earshot-* "$P/" 2>/dev/null || true
+          for f in timing.json props.json provenance.json voice.srt; do cp "prep/$f" "$P/" 2>/dev/null || true; done
+          cd - >/dev/null
+          # The final render also keeps the full film in the branch, in 90 MB parts (GitHub refuses files over 100 MB),
+          # so it can be copied out without the Actions artifact service. Join with: cat episode.mp4.part* > episode.mp4
+          if [ -f platform/nrp/betrayed-doom-helmet/PUBLISH_FULL ] && [ -f "$RUNNER_TEMP/out/episode.mp4" ]; then
+            mkdir -p "$P/full"; split -b 90m -d "$RUNNER_TEMP/out/episode.mp4" "$P/full/episode.mp4.part"
+            (cd "$RUNNER_TEMP/out" && sha256sum episode.mp4) > "$P/full/episode.mp4.sha256"
+          fi
+          bash platform/nrp/betrayed-doom-helmet/tools/publish-output.sh render "$P"
