@@ -23,7 +23,7 @@ export default makeChannel({
     rama: { url: "https://comicsarcheology.com/wp-content/uploads/2020/08/image013-2.jpg", fallback: "comics/ff-annual-2-ancestor.jpg", crop: "594:537:628:0", page: "https://comicsarcheology.com/index.php/2020/08/02/fantastic-four-annual-2-main-story/", credit: "FANTASTIC FOUR ANNUAL #2, 1964 · LEE, KIRBY · © MARVEL", rights: "single comic panel shown for commentary", subject: "Rama-Tut, the pharaoh from the future (1964 panel)" },
     kangFilm: { layer: "layers/kangFilm.webp", url: "https://comicbookmovie.com/cdn-cgi/image/fit=cover,width=920,quality=85/images/articles/banners/ant-man-the-wasp-quantumania-image-gives-us-a-new-look-at-jonathan-majors-as-kang-ab197936.jpg", page: "https://comicbookmovie.com/ant-man/ant-man_3_quantumania/ant-man-the-wasp-quantumania-image-gives-us-a-new-look-at-jonathan-majors-as-kang-a197936", credit: `${MS} VIA COMICBOOKMOVIE`, rights: "Marvel Studios still, as published by ComicBookMovie.com", subject: "Kang (Jonathan Majors), cut from the Quantumania still" },
   },
-  SCENE_PICS: [["doomB", "throneS"], ["throneC"], ["throneS"], ["throneS", "rama"], ["throneS"], ["kangFilm"], ["hallC"]],
+  SCENE_PICS: [["doomB", "throneS"], ["throneC"], ["corridorS"], ["throneS", "rama"], ["corridorS"], ["kangFilm", "throneS"], ["hallC"]],
   BEATS: [
     { ha: ["^hand", 0.7], li: ["^live", 3.2] },
     { ca: ["^castle", 0.7], pa: ["^pans", 1.9], ar: ["^artifact", 2.6] },
@@ -38,7 +38,7 @@ export default makeChannel({
     { kind: "paper", i: 1, key: "ca", off: -0.3, label: "the camera moves along his things", visual: "the castle footage slides into view", level: 0.3 },
     { kind: "ink", i: 2, key: "gl", dur: 0.6, label: "the globe draws on", visual: "a drawn globe draws itself" },
     { kind: "ink", i: 3, key: "st", dur: 0.5, label: "the staff draws on", visual: "a drawn staff draws itself" },
-    { kind: "snap", i: 4, key: "he", label: "the helmet", visual: "the tiny helmet appears on its stand", level: 0.4 },
+    { kind: "snap", i: 4, key: "fi", off: 0.3, label: "the helmet", visual: "the tiny helmet appears on its stand", level: 0.4 },
     { kind: "lowhit", i: 5, key: "ka", off: -0.05, label: "Kang", visual: "Kang appears full height beside it", level: 0.45 },
     { kind: "paper", i: 6, key: "sh", off: -0.4, label: "pull back", visual: "the whole shelf, Doom in front", level: 0.35 },
   ],

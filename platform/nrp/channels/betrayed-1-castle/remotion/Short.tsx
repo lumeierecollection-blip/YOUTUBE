@@ -32,18 +32,24 @@ const Card: React.FC<{text: string; x: number; y: number; t: number; t0: number;
   return <div style={{position: 'absolute', left: x, top: y, padding: '10px 20px 12px', background: '#F6F1E3', borderLeft: '10px solid #B98F45', boxShadow: '0 10px 22px rgba(0,0,0,.5)', fontFamily: SERIF, fontWeight: 900, fontSize: 28, color: '#221A0C', opacity: p, whiteSpace: 'nowrap'}}>{text}</div>;
 };
 
-const globe = (cx: number, cy: number, r: number) =>
-  [
+const globe = (cx: number, cy: number, r: number, turn: number) => {
+  const meridian = (a: number) => {
+    const rx = Math.max(2, r * Math.abs(Math.cos(a)));
+    return `M ${cx} ${cy - r} A ${rx} ${r} 0 1 1 ${cx} ${cy + r} A ${rx} ${r} 0 1 1 ${cx} ${cy - r}`;
+  };
+  return [
     `M ${cx - r} ${cy} A ${r} ${r} 0 1 1 ${cx + r} ${cy} A ${r} ${r} 0 1 1 ${cx - r} ${cy}`,
-    `M ${cx} ${cy - r} A ${r * 0.45} ${r} 0 1 1 ${cx} ${cy + r} A ${r * 0.45} ${r} 0 1 1 ${cx} ${cy - r}`,
+    meridian(turn),
     `M ${cx - r} ${cy} L ${cx + r} ${cy}`,
     `M ${cx - r * 0.87} ${cy - r * 0.5} Q ${cx} ${cy - r * 0.62} ${cx + r * 0.87} ${cy - r * 0.5}`,
     `M ${cx - r * 0.87} ${cy + r * 0.5} Q ${cx} ${cy + r * 0.38} ${cx + r * 0.87} ${cy + r * 0.5}`,
+    meridian(turn + Math.PI / 2),
   ];
+};
 
 const world = (t: number) => {
   if (t > S(6) + 0.1 || t < S(2) - 0.5) return null;
-  const g = globe(X.globe, 880, 230);
+  const g = globe(X.globe, 880, 230, t * 0.9);
   const hx = X.helmet;
   return (
     <>
@@ -53,6 +59,7 @@ const world = (t: number) => {
 
       {/* the globe */}
       <div style={{position: 'absolute', left: X.globe - 110, top: SHELF - 140, width: 220, height: 140, background: '#22272C', borderTop: '3px solid #3A4148'}} />
+      <div style={{position: 'absolute', left: X.globe - 230, top: 650, width: 460, height: 460, borderRadius: 230, background: 'radial-gradient(circle at 34% 30%, rgba(159,216,180,.55), rgba(28,80,56,.85) 45%, rgba(6,16,12,.95))', boxShadow: '0 0 70px rgba(63,191,107,.45)', opacity: prog(t, T(2, 'gl') - 0.1, 0.7)}} />
       {g.map((d, i) => (
         <Draw key={i} d={d} t={t} t0={T(2, 'gl') - 0.2 + i * 0.12} dur={0.6} color="#9FD8B4" width={i ? 4 : 7} />
       ))}
@@ -67,11 +74,12 @@ const world = (t: number) => {
       <Card text="Rama-Tut, a Kang variant · 1964" x={B.rama.x - 20} y={B.rama.y + B.rama.h + 16} t={t} t0={T(3, 'ra') + 0.2} />
 
       {/* the little helmet, burned */}
-      <div style={{position: 'absolute', left: hx - 60, top: SHELF - 50, width: 120, height: 50, background: '#22272C', borderTop: '3px solid #3A4148', opacity: prog(t, T(4, 'fi') - 0.3, 0.4)}} />
-      <Draw d={`M ${hx - 46} ${SHELF - 52} C ${hx - 50} ${SHELF - 150}, ${hx + 50} ${SHELF - 150}, ${hx + 46} ${SHELF - 52} Z`} t={t} t0={T(4, 'he') - 0.35} dur={0.45} color="#D9D2C2" width={5} fill="rgba(40,24,14,.9)" />
-      <Draw d={`M ${hx - 46} ${SHELF - 95} L ${hx - 78} ${SHELF - 120} M ${hx + 46} ${SHELF - 95} L ${hx + 78} ${SHELF - 120}`} t={t} t0={T(4, 'he') - 0.05} dur={0.3} color="#D9D2C2" width={5} />
-      <Draw d={`M ${hx - 30} ${SHELF - 70} q 10 -14 22 0 q 10 -16 24 -2`} t={t} t0={T(4, 'bu') - 0.1} dur={0.35} color="#E0703A" width={4} />
-      <Illus x={hx - 90} y={SHELF + 48} t={t} t0={T(4, 'he')} />
+      <div style={{position: 'absolute', left: hx - 85, top: SHELF - 50, width: 170, height: 50, background: '#22272C', borderTop: '3px solid #3A4148', opacity: prog(t, S(4), 0.4)}} />
+      <Draw d={`M ${hx - 62} ${SHELF - 52} L ${hx - 70} ${SHELF - 130} C ${hx - 68} ${SHELF - 222}, ${hx + 68} ${SHELF - 222}, ${hx + 70} ${SHELF - 130} L ${hx + 62} ${SHELF - 52} L ${hx + 26} ${SHELF - 64} L ${hx - 26} ${SHELF - 64} Z`} t={t} t0={S(4) + 0.35} dur={0.6} color="#D9D2C2" width={5} fill="rgba(58,34,20,.95)" />
+      <Draw d={`M ${hx - 42} ${SHELF - 70} L ${hx - 46} ${SHELF - 140} Q ${hx} ${SHELF - 165} ${hx + 46} ${SHELF - 140} L ${hx + 42} ${SHELF - 70} Z`} t={t} t0={S(4) + 0.8} dur={0.4} color="#D9D2C2" width={3} fill="rgba(14,9,6,.95)" />
+      <Draw d={`M ${hx - 70} ${SHELF - 130} L ${hx - 112} ${SHELF - 178} M ${hx + 70} ${SHELF - 130} L ${hx + 112} ${SHELF - 178}`} t={t} t0={S(4) + 1.0} dur={0.3} color="#D9D2C2" width={7} />
+      <Draw d={`M ${hx - 56} ${SHELF - 165} q 12 -16 26 -2 q 8 -20 30 -8 M ${hx + 22} ${SHELF - 92} q 10 -18 22 -4`} t={t} t0={T(4, 'bu') - 0.1} dur={0.5} color="#E0703A" width={6} />
+      <Illus x={hx - 90} y={SHELF + 48} t={t} t0={S(4) + 1.1} />
 
       {/* Kang, at his own height, and the scale bar between them */}
       <Cut k="kangFilm" x={X.kang + 440} y={SHELF} h={820} t={t} t0={T(5, 'ka') - 0.2} from="right" />
@@ -81,14 +89,21 @@ const world = (t: number) => {
   );
 };
 
-// full-frame footage: Doom's hand, the throne room, the corridor behind the shelf, Doom in his hall
+// full-frame footage: Doom's hand, the throne room, corridor and throne room behind the shelf, Doom in his hall
 const bg = (t: number) => (
   <>
-    <Bleed k="throneS" t={t} t0={-0.6} pos="50% 50%" blur={7} dim={0.35} exit={S(1) - 0.05} />
-    <Cut k="doomB" x={540} y={1640} h={1380} t={t} t0={-0.6} from="none" exit={S(1) - 0.05} fade={0.1} />
-    <Draw d="M 775 540 m -150 0 a 150 150 0 1 0 300 0 a 150 150 0 1 0 -300 0" t={t} t0={T(0, 'ha') - 0.3} dur={0.45} color={L.second} width={10} />
+    {t < S(1) + 0.4 ? (
+      <div style={{position: 'absolute', inset: 0, transform: `scale(${1 + 0.45 * prog(t, 0.9, S(1) - 0.9)})`, transformOrigin: '775px 540px'}}>
+        <Bleed k="throneS" t={t} t0={-0.6} pos="50% 50%" blur={7} dim={0.35} exit={S(1) - 0.05} />
+        <Cut k="doomB" x={540} y={1640} h={1380} t={t} t0={-0.6} from="none" exit={S(1) - 0.05} fade={0.1} />
+        <Draw d="M 775 540 m -150 0 a 150 150 0 1 0 300 0 a 150 150 0 1 0 -300 0" t={t} t0={T(0, 'ha') - 0.3} dur={0.45} color={L.second} width={10} />
+      </div>
+    ) : null}
     <FullClip k="throneC" t={t} t0={S(1) - 0.15} len={4.0} exit={S(2) - 0.05} />
-    {t > S(2) - 0.4 && t < S(6) + 0.3 ? <Bleed k="throneS" t={t} t0={S(2) - 0.35} pos="50% 50%" blur={5} dim={0.22} bright={1.15} exit={S(6) - 0.05} /> : null}
+    <Bleed k="corridorS" t={t} t0={S(2) - 0.35} pos="50% 50%" blur={3} dim={0.25} bright={1.2} drift={0.2} exit={S(3) - 0.05} />
+    <Bleed k="throneS" t={t} t0={S(3) - 0.15} pos="50% 50%" blur={5} dim={0.22} bright={1.15} drift={0.2} exit={S(4) - 0.05} />
+    <Bleed k="corridorS" t={t} t0={S(4) - 0.15} pos="30% 50%" blur={6} dim={0.42} zoom={1.5} drift={0.2} exit={S(5) - 0.05} />
+    <Bleed k="throneS" t={t} t0={S(5) - 0.15} pos="35% 45%" blur={4} dim={0.3} zoom={1.3} drift={0.2} exit={S(6) - 0.05} />
     <FullClip k="hallC" t={t} t0={S(6) - 0.1} len={3.0} dim={0.08} />
   </>
 );

@@ -3,20 +3,20 @@
 // Stewart is a cut-out with the salute set as type, the post-credits scene is set in type because no still exists, and
 // Den of Geek's Battleworld reading is tagged as theirs.
 import React from 'react';
-import {T, SC, lineAt, words, SERIF, INTER} from './kit';
-import {DLook, DFrame, Draw, Tag, Type, Bleed, dcam, prog, mix, easeIO} from './directed';
+import {T, SC, DUR, lineAt, words, SERIF, INTER} from './kit';
+import {DLook, DFrame, Draw, Tag, Type, Bleed, FullClip, dcam, prog, mix, easeIO} from './directed';
 
 const L: DLook = {bg: '#121212', ink: '#EFE9DC', accent: '#E0C04A', second: '#D2352B', soft: 'rgba(239,233,220,.55)'};
 const S = (i: number) => SC[i].start;
 const cam = dcam([{at: 0, x: 540, y: 960, z: 1}]);
-const Disc: React.FC<{t: number; t0: number; exit: number; cx: number; cy: number; title: string; sub: string; color: string}> = ({t, t0, exit, cx, cy, title, sub, color}) => {
+const Disc: React.FC<{t: number; t0: number; exit: number; cx: number; cy: number; s?: number; title: string; sub: string; color: string}> = ({t, t0, exit, cx, cy, s = 1, title, sub, color}) => {
   const p = prog(t, t0, 0.5);
   const q = 1 - prog(t, exit, 0.35, easeIO);
   if (p <= 0 || q <= 0) return null;
   const rot = (t - t0) * 120;
   const arm = prog(t, t0 + 0.2, 0.6, easeIO);
   return (
-    <div style={{position: 'absolute', left: 0, top: 0, opacity: p * q, transform: `translateX(${(1 - p) * 120}px)`}}>
+    <div style={{position: 'absolute', left: 0, top: 0, opacity: p * q, transform: `translateX(${(1 - p) * 120}px) scale(${s})`, transformOrigin: `${cx}px ${cy}px`, width: 1080, height: 1920}}>
       <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
         <g transform={`translate(${cx} ${cy}) rotate(${rot})`}>
           <circle r={300} fill="#0A0A0A" stroke="#2C2C2C" strokeWidth={3} />
@@ -42,40 +42,60 @@ const Disc: React.FC<{t: number; t0: number; exit: number; cx: number; cy: numbe
   );
 };
 
-/** a flat drawing of the post-credits scene: a red Hulk on a red dinosaur in a green field */
+/** the post-credits scene as a silhouette at dusk: a red Hulk on a red dinosaur running through grass */
+const LEG = 'M -60 -20 C 20 -60 100 10 60 90 C 40 120 10 140 0 165 L 30 235 L 100 250 L 95 270 L -15 270 L -55 170 C -40 130 -40 110 -55 80 C -90 40 -90 0 -60 -20 Z';
 const Ride: React.FC<{t: number}> = ({t}) => {
-  const hulk = prog(t, T(5, 'hu') - 0.3, 0.4);
-  const dino = prog(t, T(5, 'di') - 0.35, 0.4);
-  const field = prog(t, T(5, 'fi') - 0.4, 0.5);
-  const run = prog(t, S(5) - 0.1, 3.2, easeIO);
-  const bob = Math.sin(t * 9) * 12;
-  const leg = Math.sin(t * 9) * 55;
+  const q = prog(t, S(5) - 0.2, 0.25) * (1 - prog(t, S(6) - 0.05, 0.3, easeIO));
+  if (q <= 0) return null;
+  const u = t - S(5);
+  const ph = u * 8.5;
+  const bob = Math.abs(Math.sin(ph)) * -26;
+  const x = mix(-260, 70, prog(t, S(5) - 0.2, 1.4, easeIO)) + u * 14;
+  const zoom = 1 + 0.14 * prog(t, S(5), S(6) - S(5));
+  const rim = {stroke: '#FF7A52', strokeWidth: 5, strokeLinejoin: 'round' as const};
+  const grass = (y: number, h: number, speed: number, color: string, gap: number) => {
+    const off = (u * speed) % gap;
+    let d = `M ${-gap - off} 1920 L ${-gap - off} ${y}`;
+    for (let n = -1; n < 1080 / gap + 2; n++) {
+      const bx = n * gap - off;
+      d += ` L ${bx + gap * 0.3} ${y - h * (0.6 + 0.4 * Math.abs(Math.sin(n * 2.3 + Math.floor((u * speed) / gap) * 2.3)))} L ${bx + gap * 0.55} ${y} L ${bx + gap * 0.8} ${y - h * 0.5} L ${bx + gap} ${y}`;
+    }
+    return <path d={d + ` L ${1080 + gap} 1920 Z`} fill={color} />;
+  };
   return (
-    <>
+    <div style={{position: 'absolute', inset: 0, opacity: q, transform: `scale(${zoom})`, transformOrigin: '50% 45%'}}>
+      <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(#1A0B18, #5A1E2E 30%, #B4492C 50%, #F0A04B 60%, #173A1E 60.2%, #0B1A0E 70%)'}} />
       <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
-        <path d="M 0 1010 Q 270 900 540 990 T 1080 950 V 1300 H 0 Z" fill="#245C28" opacity={field} />
-        <path d="M 0 1110 Q 300 1040 620 1110 T 1080 1090 V 1300 H 0 Z" fill="#3C9A40" opacity={field} />
-        <g transform={`translate(${mix(-120, 60, run)} ${bob})`}>
-          <g opacity={dino} fill="#A92E26">
-            <path d="M 310 830 Q 170 850 60 720 Q 120 930 330 950 Z" />
-            <ellipse cx={460} cy={880} rx={220} ry={125} />
-            <path d="M 590 800 Q 660 690 760 660 L 930 668 Q 960 690 945 730 L 800 748 L 920 778 Q 905 830 850 825 L 750 815 Q 720 920 620 940 Z" />
-            <circle cx={820} cy={698} r={13} fill="#FFE9A8" />
-            <path d="M 800 748 l 16 26 16 -26 16 26 16 -26 16 26 16 -26" fill="none" stroke="#F3EEDF" strokeWidth={6} />
-            <path d={`M 420 950 L ${390 - leg} 1040 L ${420 - leg} 1120`} fill="none" stroke="#8E241E" strokeWidth={66} strokeLinecap="round" strokeLinejoin="round" />
-            <path d={`M 520 950 L ${560 + leg} 1040 L ${530 + leg} 1120`} fill="none" stroke="#A92E26" strokeWidth={66} strokeLinecap="round" strokeLinejoin="round" />
-          </g>
-          <g opacity={hulk} stroke="#E4493B" fill="#E4493B" strokeLinecap="round">
-            <path d="M 450 800 L 410 660 Q 500 590 600 660 L 560 800 Z" strokeWidth={24} strokeLinejoin="round" />
-            <circle cx={510} cy={586} r={50} />
-            <path d="M 430 660 Q 320 650 330 510" fill="none" strokeWidth={62} />
-            <path d="M 580 660 Q 660 700 690 770" fill="none" strokeWidth={62} />
-            <path d="M 460 790 Q 400 850 430 930" fill="none" strokeWidth={66} />
+        <circle cx={760} cy={720} r={290} fill="#FFD27A" opacity={0.85} />
+        <path d="M 0 1120 Q 200 960 420 1080 Q 640 940 860 1060 Q 990 990 1080 1040 V 1200 H 0 Z" fill="#2A1220" />
+        {grass(1140, 34, 260, '#1E4A24', 90)}
+        {Array.from({length: 7}, (_, n) => {
+          const age = (u * 2.6 + n / 7) % 1;
+          return <circle key={n} cx={x + 430 - age * 420 - (n % 3) * 30} cy={1130 - age * 90} r={20 + age * 70} fill="#D9874F" opacity={0.45 * (1 - age)} />;
+        })}
+        <g transform={`translate(${x} ${bob}) rotate(${Math.sin(ph) * 2.5} 500 860)`}>
+          <g transform={`translate(455 860) rotate(${-Math.sin(ph) * 26})`}><path d={LEG} fill="#4C0E0B" /></g>
+          <path d="M 40 740 C 160 800 240 790 330 760 C 420 720 520 700 600 720 C 660 700 690 630 740 590 C 780 555 860 550 930 575 C 985 592 1005 625 990 650 L 870 668 L 975 708 C 960 742 880 752 820 735 C 780 760 750 800 735 850 C 720 920 660 955 590 960 C 500 972 420 952 370 900 C 280 850 160 822 40 740 Z" fill="#7D1712" {...rim} />
+          <path d="M 878 668 l 14 24 14 -22 14 23 14 -21 14 22 14 -20 M 884 681 l 14 -13 14 18 14 -12 14 20" fill="none" stroke="#FFEBD0" strokeWidth={6} />
+          <path d="M 862 602 l 46 6 -30 16 z" fill="#FFE27A" />
+          <path d="M 690 842 L 762 895 L 806 876 M 762 895 L 796 912" fill="none" stroke="#7D1712" strokeWidth={24} strokeLinecap="round" />
+          <g transform={`translate(560 868) rotate(${Math.sin(ph) * 26})`}><path d={LEG} fill="#7D1712" {...rim} /></g>
+          {/* the rider */}
+          <g transform={`translate(0 ${Math.sin(ph + 1) * 9})`}>
+            <path d="M 470 580 C 400 570 350 520 362 430" fill="none" stroke="#FF7A52" strokeWidth={86} strokeLinecap="round" />
+            <path d="M 470 580 C 400 570 350 520 362 430" fill="none" stroke="#C4271C" strokeWidth={74} strokeLinecap="round" />
+            <circle cx={362} cy={408} r={54} fill="#C4271C" {...rim} />
+            <path d="M 450 745 C 415 665 418 575 468 540 C 495 522 525 512 548 516 C 610 515 668 548 672 605 C 678 655 635 695 612 742 Z" fill="#C4271C" {...rim} />
+            <path d="M 540 455 C 575 430 622 452 620 498 C 620 540 592 560 566 558 C 535 550 522 530 524 500 C 524 480 528 465 540 455 Z" fill="#C4271C" {...rim} />
+            <path d="M 540 468 C 560 440 606 444 620 478 C 596 470 566 468 540 468 Z" fill="#3A0806" />
+            <path d="M 632 585 C 700 625 705 685 678 710" fill="none" stroke="#C4271C" strokeWidth={62} strokeLinecap="round" />
+            <path d="M 560 722 C 640 760 640 830 596 892" fill="none" stroke="#A81F17" strokeWidth={78} strokeLinecap="round" />
           </g>
         </g>
+        {grass(1215, 80, 720, '#0E2712', 130)}
       </svg>
-      <Tag text="Illustration · no still released" x={100} y={1190} t={t} t0={T(5, 'hu')} color={L.ink} bg="rgba(0,0,0,.65)" size={22} />
-    </>
+      <Tag text="Illustration · no still released" x={100} y={1190} t={t} t0={S(5)} color={L.ink} bg="rgba(0,0,0,.65)" size={22} />
+    </div>
   );
 };
 
@@ -84,10 +104,11 @@ const world = (t: number) => (
     <Tag text="Final Trailer · Disney" x={100} y={1190} t={t} t0={0.3} color={L.ink} bg="rgba(0,0,0,.6)" exit={S(1) - 0.15} />
 
     <Disc t={t} t0={T(1, 'ba') - 0.2} exit={S(2) - 0.2} cx={540} cy={640} title="Back in Black" sub="AC/DC · Looper" color="#C9C2B0" />
-    <Disc t={t} t0={T(2, 'al') - 0.2} exit={S(4) - 0.2} cx={t < S(3) ? 540 : mix(540, 360, prog(t, S(3), 0.5, easeIO))} cy={640} title="All Caps" sub="Madvillain: MF DOOM and Madlib · Looper" color={L.second} />
+    {/* full size for the song's name, then into the corner when the narration reaches MF DOOM */}
+    <Disc t={t} t0={T(2, 'al') - 0.2} exit={S(4) - 0.2} cx={mix(540, 265, prog(t, T(2, 'mf') - 0.25, 0.55, easeIO))} cy={mix(640, 380, prog(t, T(2, 'mf') - 0.25, 0.55, easeIO))} s={mix(1, 0.52, prog(t, T(2, 'mf') - 0.25, 0.55, easeIO))} title="All Caps" sub="Madvillain: MF DOOM and Madlib · Looper" color={L.second} />
     {t > S(3) - 0.1 && t < S(4) ? (
       <>
-        <Draw d="M 470 640 C 640 640, 700 900, 720 1180" t={t} t0={T(3, 'pe') - 0.4} dur={0.5} color={L.accent} width={6} />
+        <Draw d="M 420 380 C 640 380, 720 560, 700 760" t={t} t0={T(3, 'pe') - 0.4} dur={0.5} color={L.accent} width={6} />
         <Tag text="His persona came from Doom · Looper" x={980} y={1200} t={t} t0={T(3, 'do')} color="#111" bg={L.accent} size={20} align="right" />
       </>
     ) : null}
@@ -95,20 +116,27 @@ const world = (t: number) => (
     <Type text="Our Professor. Our Captain." x={100} y={520} w={880} t={t} t0={T(4, 'pr') - 0.15} size={84} color={L.ink} font="serif" stagger={0.14} exit={S(5) - 0.15} />
     <Tag text="Mid-credits tribute · Den of Geek" x={100} y={1190} t={t} t0={T(4, 'sa')} color="#111" bg={L.accent} size={22} exit={S(5) - 0.15} />
 
-    {/* the post-credits scene: no released still, so it is drawn and says so */}
-    {t > S(5) - 0.15 && t < S(6) ? <Ride t={t} /> : null}
-
     <Tag text="Den of Geek: Battleworld, a dystopia ruled by Doom" x={100} y={1190} t={t} t0={T(6, 'ba') - 0.2} color="#111" bg={L.accent} size={22} />
   </>
 );
 
 const bg = (t: number) => (
   <>
-    <Bleed k="titleS" t={t} t0={-0.6} pos="46% 45%" blur={t < S(1) - 0.2 ? 0 : 10} dim={t < S(1) - 0.2 ? 0.15 : 0.6} exit={S(3) - 0.05} />
-    <Bleed k="doomMaskS" t={t} t0={S(3) - 0.15} pos="62% 45%" dim={0.35} bright={1.3} exit={S(4) - 0.05} />
-    <Bleed k="stewartS" t={t} t0={S(4) - 0.15} pos="31% 40%" dim={0.25} bright={1.2} exit={S(5) - 0.05} />
-    {t > S(5) - 0.2 && t < S(6) + 0.2 ? <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(#0C1622, #24394A 45%, #0B0F0B 70%)'}} /> : null}
-    <Bleed k="doomArmsS" t={t} t0={S(6) - 0.1} pos="63% 40%" dim={0.25} />
+    <Bleed k="titleS" t={t} t0={-0.6} pos="46% 45%" dim={0.15} exit={S(1) - 0.05} />
+    {/* each record plays over moving footage */}
+    {t < S(2) + 0.3 ? <FullClip k="hallC" t={t} t0={S(1) - 0.15} len={2.6} exit={S(2) - 0.1} dim={0.3} /> : null}
+    {t < S(3) + 0.3 ? <FullClip k="fightC" t={t} t0={S(2) - 0.15} len={2.2} exit={S(3) - 0.1} dim={0.25} /> : null}
+    {t < S(4) + 0.3 ? <FullClip k="maskC" t={t} t0={S(3) - 0.15} len={2.4} exit={S(4) - 0.1} dim={0.15} /> : null}
+    {t > S(4) - 0.2 && t < S(5) + 0.2 ? (
+      <div style={{position: 'absolute', inset: 0, transform: `scale(${1 + 0.22 * prog(t, S(4), S(5) - S(4))})`, transformOrigin: '31% 40%'}}>
+        <Bleed k="stewartS" t={t} t0={S(4) - 0.15} pos="31% 40%" dim={0.25} bright={1.2} exit={S(5) - 0.05} />
+      </div>
+    ) : null}
+    {/* the post-credits scene: no released still, so it is drawn and says so */}
+    <Ride t={t} />
+    <div style={{position: 'absolute', inset: 0, transform: `scale(${1 + 0.28 * prog(t, S(6), DUR - S(6))})`, transformOrigin: '50% 38%'}}>
+      <FullClip k="armsC" t={t} t0={S(6) - 0.1} len={2.8} dim={0.15} />
+    </div>
   </>
 );
 
