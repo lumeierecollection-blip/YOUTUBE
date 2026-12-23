@@ -247,7 +247,7 @@ export function Interior({ t, title, sub, bodies, kind = "model", credit, rain, 
               <path key={i} d={sector(cx, cy, r * L.frac * a, a0, a1)} fill={L.color} stroke={L.dashed ? "#fff" : "rgba(0,0,0,0.35)"} strokeWidth={L.dashed ? 2.5 : 1.5} strokeDasharray={L.dashed ? "8 7" : "none"} />); })}
             {rain != null && b.layers[rain] && Array.from({ length: 26 }, (_, k) => { const L = b.layers[rain], inner = b.layers[rain + 1]?.frac || 0.15, ang = a0 + ((k * 0.6180339) % 1) * (a1 - a0) * 0.9 + 0.05, sp = 0.004 + (k % 5) * 0.0012, rr = r * (L.frac - ((f * sp + k * 0.137) % 1) * (L.frac - inner)), x = cx + rr * Math.cos(ang), y = cy + rr * Math.sin(ang), op = ramp(f, 60, 80);
               return <path key={`d${k}`} d={`M ${x} ${y - 7} L ${x + 5} ${y} L ${x} ${y + 7} L ${x - 5} ${y} Z`} fill="#eaf8ff" opacity={op * 0.9} />; })}
-            {b.layers.map((L, i) => { const a = ramp(f, 40 + bi * 10 + i * 16, 56 + bi * 10 + i * 16, expo), rm = r * ((L.frac + (b.layers[i + 1]?.frac || 0)) / 2), ang = a0 + (a1 - a0) * (0.25 + 0.5 * (i / Math.max(1, n - 1))), px = cx + rm * Math.cos(ang), py = cy + rm * Math.sin(ang);
+            {b.labels !== "none" && b.layers.map((L, i) => { const a = ramp(f, 40 + bi * 10 + i * 16, 56 + bi * 10 + i * 16, expo), rm = r * ((L.frac + (b.layers[i + 1]?.frac || 0)) / 2), ang = a0 + (a1 - a0) * (0.25 + 0.5 * (i / Math.max(1, n - 1))), px = cx + rm * Math.cos(ang), py = cy + rm * Math.sin(ang);
               const tx = right ? cx + r + 70 : cx - r - 70, ty = cy - r * 0.85 + i * (r * 1.7 / Math.max(1, n)) + 10;
               return (<g key={`l${i}`} opacity={a}>
                 <circle cx={px} cy={py} r="6" fill="#fff" /><polyline points={`${px},${py} ${tx - (right ? 20 : -20)},${ty} ${tx},${ty}`} fill="none" stroke="rgba(255,255,255,0.75)" strokeWidth="2" />
@@ -275,7 +275,7 @@ export function Fields({ t, title, bodies, credit }) {
         {bodies.map((b, i) => { const cx = 1920 * (i + 0.5) / n, cy = 560, a = ramp(f, 14 + i * 18, 50 + i * 18, expo), tilt = b.tilt * a, rad = (tilt * Math.PI) / 180, ox = cx + Math.cos(rad) * b.offset * R * a, oy = cy + Math.sin(rad) * b.offset * R * a, ux = Math.sin(rad), uy = -Math.cos(rad), L = R * 1.7;
           return (<g key={i}>
             <defs><radialGradient id={`fg${i}`} cx="35%" cy="35%" r="72%"><stop offset="0%" stopColor={b.light} /><stop offset="100%" stopColor={b.dark} /></radialGradient></defs>
-            {[1.25, 1.7, 2.2].map((k, j) => <g key={j} transform={`rotate(${tilt} ${ox} ${oy})`} opacity={0.55 * a}><ellipse cx={ox + R * k * 0.55} cy={oy} rx={R * k * 0.55} ry={R * k * 0.78} fill="none" stroke={t.accent} strokeWidth="2" /><ellipse cx={ox - R * k * 0.55} cy={oy} rx={R * k * 0.55} ry={R * k * 0.78} fill="none" stroke={t.accent} strokeWidth="2" /></g>)}
+            {[1.2, 1.55, 1.9].map((k, j) => <g key={j} transform={`rotate(${tilt} ${ox} ${oy})`} opacity={0.55 * a}><ellipse cx={ox + R * k * 0.55} cy={oy} rx={R * k * 0.55} ry={R * k * 0.78} fill="none" stroke={t.accent} strokeWidth="2" /><ellipse cx={ox - R * k * 0.55} cy={oy} rx={R * k * 0.55} ry={R * k * 0.78} fill="none" stroke={t.accent} strokeWidth="2" /></g>)}
             <circle cx={cx} cy={cy} r={R} fill={`url(#fg${i})`} />
             <line x1={cx} y1={cy - R * 1.6} x2={cx} y2={cy + R * 1.6} stroke="rgba(255,255,255,0.8)" strokeWidth="3" strokeDasharray="8 8" />
             <line x1={ox - ux * L} y1={oy - uy * L} x2={ox + ux * L} y2={oy + uy * L} stroke={t.accent} strokeWidth="5" />

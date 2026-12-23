@@ -64,7 +64,7 @@
  },
  "uranus-webb-nircam-2023": {
   "id": "uranus-webb-nircam-2023",
-  "description": "The infrared image features dramatic rings as well as bright features in the planet’s atmosphere. The Webb data demonstrates the observatory's unprecedented sensitivity for the faintest dusty rings, which have only ever been imaged by two other facilities: the Voyager 2 spacecraft as it flew past the planet in 1986, and the Keck Observatory with advanced adaptive optics.",
+  "description": "The infrared image features dramatic rings as well as bright features in the planet\u2019s atmosphere. The Webb data demonstrates the observatory's unprecedented sensitivity for the faintest dusty rings, which have only ever been imaged by two other facilities: the Voyager 2 spacecraft as it flew past the planet in 1986, and the Keck Observatory with advanced adaptive optics.",
   "role": "long-form sample episode",
   "source": "Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:STScI-Uranus-NIRCam.png",
@@ -85,7 +85,7 @@
  },
  "uranus-webb-closeup-2023": {
   "id": "uranus-webb-closeup-2023",
-  "description": "This image of Uranus from NIRCam (Near-Infrared Camera) on NASA’s James Webb Space Telescope shows the planet and its rings in new clarity. The Webb image exquisitely captures Uranus’s seasonal north polar cap, including the bright, white, inner cap and the dark lane in the bottom of the polar cap. Uranus’ dim inner and outer rings are also visible in this image, including the elusive Zeta ring—the extremely faint and diffuse ring closest to the planet. This Webb image also shows 9 of the planet’s 27 moons. They are the blue dots that surround the planet’s rings. Clockwise starting at 2 o’clock, they are: Rosalind, Puck, Belinda, Desdemona, Cressida, Bianca, Portia, Juliet, and Perdita. The orbits of these moons share the 98-degree tilt of their parent planet relative to the plane of the solar system. One day on Uranus is about 17 hours, so the planet’s rotation is relatively quick. This makes it supremely difficult for observatories with a sharp eye like Webb to capture one simple image of the entire planet – storms and other atmospheric features, and the planet’s moons, move visibly within minutes. This image combines several longer and shorter exposures of this dynamic system to correct for those slight changes throughout the observing time. NASA, ESA, CSA, STScI",
+  "description": "This image of Uranus from NIRCam (Near-Infrared Camera) on NASA\u2019s James Webb Space Telescope shows the planet and its rings in new clarity. The Webb image exquisitely captures Uranus\u2019s seasonal north polar cap, including the bright, white, inner cap and the dark lane in the bottom of the polar cap. Uranus\u2019 dim inner and outer rings are also visible in this image, including the elusive Zeta ring\u2014the extremely faint and diffuse ring closest to the planet. This Webb image also shows 9 of the planet\u2019s 27 moons. They are the blue dots that surround the planet\u2019s rings. Clockwise starting at 2 o\u2019clock, they are: Rosalind, Puck, Belinda, Desdemona, Cressida, Bianca, Portia, Juliet, and Perdita. The orbits of these moons share the 98-degree tilt of their parent planet relative to the plane of the solar system. One day on Uranus is about 17 hours, so the planet\u2019s rotation is relatively quick. This makes it supremely difficult for observatories with a sharp eye like Webb to capture one simple image of the entire planet \u2013 storms and other atmospheric features, and the planet\u2019s moons, move visibly within minutes. This image combines several longer and shorter exposures of this dynamic system to correct for those slight changes throughout the observing time. NASA, ESA, CSA, STScI",
   "role": "long-form sample episode",
   "source": "Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Uranus_Close-up_(NIRCam_image)_(2023-150).png",
@@ -106,7 +106,7 @@
  },
  "uranus-new-moon-2025": {
   "id": "uranus-new-moon-2025",
-  "description": "Astronomers using NASA’s James Webb Space Telescope discovered a new moon orbiting Uranus in images taken by Webb’s NIRCam (Near-Infrared Camera). This image shows the moon, designated S/2025 U1, as well as 13 of the 28 other known moons orbiting the planet. (The small moon Cordelia orbits just inside the outermost ring, but is not visible in these views due to glare from the rings.) Due to the drastic differences in brightness levels, the image is a composite of three different treatments of the data, allowing the viewer to see details in the planetary atmosphere, the surrounding rings, and the orbiting moons. The data was taken with NIRCam’s wide band F150W2 filter that transmits infrared wavelengths from about 1.0 to 2.4 microns. NASA, ESA, CSA, Maryame El Moutamid (SwRI), Matthew Hedman (University of Idaho) Joseph DePasquale (STScI)",
+  "description": "Astronomers using NASA\u2019s James Webb Space Telescope discovered a new moon orbiting Uranus in images taken by Webb\u2019s NIRCam (Near-Infrared Camera). This image shows the moon, designated S/2025 U1, as well as 13 of the 28 other known moons orbiting the planet. (The small moon Cordelia orbits just inside the outermost ring, but is not visible in these views due to glare from the rings.) Due to the drastic differences in brightness levels, the image is a composite of three different treatments of the data, allowing the viewer to see details in the planetary atmosphere, the surrounding rings, and the orbiting moons. The data was taken with NIRCam\u2019s wide band F150W2 filter that transmits infrared wavelengths from about 1.0 to 2.4 microns. NASA, ESA, CSA, Maryame El Moutamid (SwRI), Matthew Hedman (University of Idaho) Joseph DePasquale (STScI)",
   "role": "long-form sample episode",
   "source": "Wikimedia Commons",
   "source_url": "https://commons.wikimedia.org/wiki/File:Uranus_-_New_Moon_(Annotated)_(01K2283APYH89WYXJRX28XW5RT).png",
@@ -302,5 +302,18 @@
   "file": "uranus-montage-voyager2.jpg",
   "width": 1920,
   "height": 1517
+ },
+ "sss-2k_neptune": {
+  "id": "sss-2k_neptune",
+  "file": "sss-2k_neptune.jpg",
+  "description": "Neptune surface texture (map for 3D visualisation; based on NASA imagery)",
+  "source": "Solar System Scope textures",
+  "source_url": "https://www.solarsystemscope.com/textures/",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "author": "Solar System Scope (INOVE)",
+  "retrieved": "2026-12-23",
+  "authenticity": "visualisation_texture",
+  "credit_line": "Textures: Solar System Scope (CC BY 4.0)"
  }
 }

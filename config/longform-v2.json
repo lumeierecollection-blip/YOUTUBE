@@ -244,7 +244,16 @@
   },
   "red-space-facts": {
     "_from": "Astrum/SEA: deep-space black, one cool accent for labels and scale markers; provenance badges in fixed colours (space.jsx KIND)",
-    "accent": "#5CE1E6"
+    "accent": "#5CE1E6",
+    "format": {
+      "_note": "Long form only (owner, 23 Dec 2026). The Shorts format stays in platform/channels/red-space-facts/channel.json and is unchanged.",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "target_minutes": 10,
+      "voice": "en-US-GuyNeural (same as the Shorts); Gemini TTS when a key is present",
+      "music_bed": "MUSIC_DOC_HEART"
+    }
   },
   "psychology": {
     "_from": "our research-notebook look (not the references cartoon styles): warm paper, ink, one red accent",

@@ -40,3 +40,199 @@ jobs:
         if: always()
         env: { GITHUB_TOKEN: "${{ github.token }}" }
         run: bash "$OUT" "discover/${{ github.run_id }}" /tmp/disc/.
+
+  assets:
+    if: github.ref_name == 'rsfprep/assets'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - name: Fetch the listed Commons pictures (licence checked, credits recorded)
+        run: |
+          node -e '
+            const j = require("./data/longform/red-space-facts/ice-giants/assets.json"); const { spawnSync } = require("child_process");
+            const args = j.photos.flatMap((p) => [p.id, p.title, p.claim]);
+            spawnSync("node", ["platform/longform/v2/fetch-photos.mjs", "red-space-facts", ...args], { stdio: "inherit" });'
+      - name: Copy the pictures to rsf-icegiants-out
+        if: always()
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p /tmp/assets && cp src/skills/remotion-render/public/lf2/red-space-facts/ATTRIBUTIONS.json /tmp/assets/
+          node -e 'const j=require("./data/longform/red-space-facts/ice-giants/assets.json"),a=require("./src/skills/remotion-render/public/lf2/red-space-facts/ATTRIBUTIONS.json");for(const p of j.photos) if(a[p.id]) console.log(a[p.id].file)' | while read f; do cp "src/skills/remotion-render/public/lf2/red-space-facts/$f" /tmp/assets/ || true; done
+          bash "$OUT" "assets/${{ github.run_id }}" /tmp/assets/.
+
+  stills:
+    if: startsWith(github.ref_name, 'rsfrender/') && contains(github.ref_name, 'stills')
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24", cache: npm, cache-dependency-path: "package-lock.json\nsrc/skills/remotion-render/package-lock.json" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install tools
+        run: |
+          retry() { for pause in 20 60 120 0; do "$@" && return 0; [ "$pause" = 0 ] && return 1; sleep "$pause"; done; }
+          install() { npm ci --no-audit --no-fund || npm install --no-audit --no-fund; }
+          retry install; (cd src/skills/remotion-render && retry install)
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core imagemagick
+      - uses: browser-actions/setup-chrome@v1
+        id: chrome
+        with: { chrome-version: stable }
+      - name: Stills, two per beat
+        env: { CHROME_BIN: "${{ steps.chrome.outputs.chrome-path }}", REMOTION_CHROME_PATH: "${{ steps.chrome.outputs.chrome-path }}" }
+        run: node platform/longform/v2/render-episode.mjs "$EP" --stills 2>&1 | { grep -v composed-scene || true; }
+      - name: Thumbnails
+        continue-on-error: true
+        env: { CHROME_BIN: "${{ steps.chrome.outputs.chrome-path }}", REMOTION_CHROME_PATH: "${{ steps.chrome.outputs.chrome-path }}" }
+        run: node platform/longform/v2/make-thumbs.mjs "$EP" 2>&1 | { grep -v composed-scene || true; }
+      - name: Shrink stills for review
+        run: |
+          d=output/longform-prod/$EP; mkdir -p /tmp/st
+          for f in $d/stills/*.png; do convert "$f" -resize 960x540 -quality 80 "/tmp/st/$(basename "${f%.png}").jpg"; done
+          [ -d $d/thumbnails ] && cp $d/thumbnails/*.jpg /tmp/st/ || true
+      - name: Copy to rsf-icegiants-out
+        if: always()
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: bash "$OUT" "stills/${{ github.run_id }}" /tmp/st/.
+
+  voice:
+    if: startsWith(github.ref_name, 'rsfrender/') && !contains(github.ref_name, 'stills')
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    concurrency: { group: gemini-tts-voice, cancel-in-progress: false }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install tools
+        run: |
+          npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip3 install --quiet edge-tts faster-whisper "av==15.1.0"
+      - name: Voice cache key (script text only)
+        id: vkey
+        run: echo "key=$(node -e "import('./platform/longform/v2/episodes/$EP.mjs').then(m=>{const c=require('crypto');console.log(c.createHash('sha1').update(m.EPISODE.beats.map(b=>b.id+'|'+b.vo).join('~')).digest('hex').slice(0,16))})")" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with: { path: "output/longform-prod/${{ env.EP }}/voice", key: "voice-v2-${{ env.EP }}-${{ steps.vkey.outputs.key }}" }
+      - name: Read the script in continuous takes
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+        run: node platform/longform/v2/make-voice.mjs "$EP"
+      - uses: actions/upload-artifact@v4
+        with: { name: "voice-${{ env.EP }}", retention-days: 5, path: "output/longform-prod/${{ env.EP }}/voice/*" }
+
+  shards:
+    needs: voice
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: { shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24", cache: npm, cache-dependency-path: "package-lock.json\nsrc/skills/remotion-render/package-lock.json" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/download-artifact@v4
+        with: { name: "voice-${{ env.EP }}", path: "output/longform-prod/${{ env.EP }}/voice" }
+      - name: Install tools
+        run: |
+          retry() { for pause in 20 60 120 0; do "$@" && return 0; [ "$pause" = 0 ] && return 1; sleep "$pause"; done; }
+          install() { npm ci --no-audit --no-fund || npm install --no-audit --no-fund; }
+          retry install; (cd src/skills/remotion-render && retry install)
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip3 install --quiet edge-tts faster-whisper "av==15.1.0"
+      - uses: browser-actions/setup-chrome@v1
+        id: chrome
+        with: { chrome-version: stable }
+      - name: Render this shard's beats
+        timeout-minutes: 60
+        continue-on-error: true
+        env: { CHROME_BIN: "${{ steps.chrome.outputs.chrome-path }}", REMOTION_CHROME_PATH: "${{ steps.chrome.outputs.chrome-path }}", CONC: "3" }
+        run: node platform/longform/v2/render-episode.mjs "$EP" --shard "${{ matrix.shard }}/12" 2>&1 | { grep -v composed-scene || true; }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "beats-${{ env.EP }}-${{ matrix.shard }}", retention-days: 5, if-no-files-found: ignore, path: "output/longform-prod/${{ env.EP }}/beats/*.mp4" }
+
+  finish:
+    needs: shards
+    if: always() && needs.shards.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24", cache: npm, cache-dependency-path: "package-lock.json\nsrc/skills/remotion-render/package-lock.json" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install tools
+        run: |
+          retry() { for pause in 20 60 120 0; do "$@" && return 0; [ "$pause" = 0 ] && return 1; sleep "$pause"; done; }
+          install() { npm ci --no-audit --no-fund || npm install --no-audit --no-fund; }
+          retry install; (cd src/skills/remotion-render && retry install)
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core imagemagick
+          pip3 install --quiet edge-tts faster-whisper "av==15.1.0"
+      - uses: browser-actions/setup-chrome@v1
+        id: chrome
+        with: { chrome-version: stable }
+      - uses: actions/download-artifact@v4
+        with: { name: "voice-${{ env.EP }}", path: "output/longform-prod/${{ env.EP }}/voice" }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "beats-${{ env.EP }}-*", merge-multiple: true, path: "output/longform-prod/${{ env.EP }}/beats" }
+      - name: Join and mix (any beat still missing is rendered here)
+        timeout-minutes: 120
+        env: { CHROME_BIN: "${{ steps.chrome.outputs.chrome-path }}", REMOTION_CHROME_PATH: "${{ steps.chrome.outputs.chrome-path }}", CONC: "3" }
+        run: |
+          ls output/longform-prod/$EP/beats | wc -l
+          node platform/longform/v2/render-episode.mjs "$EP" 2>&1 | { grep -v composed-scene || true; }
+      - name: Thumbnails
+        timeout-minutes: 30
+        env: { CHROME_BIN: "${{ steps.chrome.outputs.chrome-path }}", REMOTION_CHROME_PATH: "${{ steps.chrome.outputs.chrome-path }}" }
+        run: node platform/longform/v2/make-thumbs.mjs "$EP" 2>&1 | { grep -v composed-scene || true; }
+      - name: Publishing metadata
+        run: node platform/longform/v2/make-meta.mjs "$EP"
+      - name: File QA
+        if: always()
+        run: node platform/longform/v2/qa-outputs.mjs "$EP" || true
+      - name: Review package (480p preview, contact sheets, loudness, black and silence checks, split MP4 with its SHA-256)
+        if: always()
+        run: |
+          d=output/longform-prod/$EP; o=/tmp/rev; mkdir -p $o/frames
+          [ -f $d/episode.mp4 ] || exit 0
+          ffmpeg -loglevel error -y -i $d/episode.mp4 -vf scale=854:480 -c:v libx264 -preset fast -crf 30 -r 24 -c:a aac -b:a 96k -movflags +faststart $o/episode-480p.mp4
+          ffmpeg -loglevel error -y -i $d/episode.mp4 -vf "fps=1/4,scale=480:-1" $o/frames/f%04d.jpg
+          montage $o/frames/f*.jpg -tile 6x -geometry +4+4 -background '#111' $o/contact-every-4s.jpg || true
+          ffmpeg -hide_banner -nostats -i $d/episode.mp4 -af ebur128=peak=true -f null - 2> $o/loudness.txt || true
+          ffmpeg -hide_banner -nostats -i $d/episode.mp4 -vf blackdetect=d=0.5:pix_th=0.08 -an -f null - 2> $o/black.txt || true
+          ffmpeg -hide_banner -nostats -i $d/episode.mp4 -af silencedetect=n=-45dB:d=2.5 -f null - 2> $o/silence.txt || true
+          sha256sum $d/episode.mp4 > $o/episode.sha256
+          (cd $o && split -b 90m -d $GITHUB_WORKSPACE/$d/episode.mp4 episode.mp4.part)
+          cp $d/episode-meta.json $d/render-log.json $o/ 2>/dev/null || true; cp $d/qa.json $o/ 2>/dev/null || true; cp $d/voice/voice-log.json $o/ 2>/dev/null || true
+          mkdir -p $o/thumbnails; cp $d/thumbnails/*.jpg $d/thumbnails/*.json $o/thumbnails/ 2>/dev/null || true
+      - name: Copy the review package to rsf-icegiants-out
+        if: always()
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: bash "$OUT" "render/${{ github.run_id }}" /tmp/rev/.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: longform-${{ env.EP }}-${{ github.run_id }}
+          retention-days: 30
+          path: |
+            output/longform-prod/${{ env.EP }}/episode.mp4
+            output/longform-prod/${{ env.EP }}/episode-meta.json
+            output/longform-prod/${{ env.EP }}/render-log.json
+            output/longform-prod/${{ env.EP }}/credits.txt
+            output/longform-prod/${{ env.EP }}/qa.json
+            output/longform-prod/${{ env.EP }}/thumbnails/*.jpg
