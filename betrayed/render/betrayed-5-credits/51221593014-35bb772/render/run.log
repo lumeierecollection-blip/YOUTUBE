@@ -1,0 +1,27 @@
+[nrp] engine SousekiL/vox-style-video 302bc8dae3 MIT
+[nrp] engine Liamrjohnston/remotion-motion-graphics-skill b860c7921f MIT
+[nrp] engine ekcheungAI/foley-skill 63afb7e889 MIT
+[nrp] engine remotion-dev/skills 5aa7ec5dea NO-LICENSE
+[nrp] claim gate
+[nrp] claim gate passed 9
+[nrp] variant 0: narration 26.12 s, 7 sentences (script has 7)
+[nrp] frame titleS hd/hd-1_1m4ncmf7.mp4 84.5 1920x804
+[nrp] frame doomMaskS hd/hd-1_l948gwgg.mp4 85 1920x804
+[nrp] frame stewartS hd/hd-1_a3nrp0hb.mp4 78 1920x804
+[nrp] frame doomArmsS hd/hd-1_1m4ncmf7.mp4 138.5 1920x804
+[nrp] still keyart scout copy 1536x660
+[nrp] layer stewartB 263x390
+[nrp] still doomCastle scout copy 1280x720
+[nrp] rendered /home/runner/work/_temp/out/render/silent.mp4 27.33 s
+[nrp] music bed off for this channel (silent stem)
+[nrp] sfx: 6 cues, 6 from licensed recordings, 0 synthesised, 6/6 onsets within 40 ms
+[nrp] loudness {
+  integrated_lufs: -18.03,
+  true_peak_dbtp: -5.15,
+  lra: 3.3,
+  pass: true
+}
+[nrp] done /home/runner/work/_temp/out/render/betrayed-5-credits-short.mp4 {"samples_4fps":108,"mean_frame_difference":1.863,"near_static_samples":38,"near_static_share":0.352}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-23 01:55:57.976053742 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+{"no_other_voice": true, "sfx_has_no_speech": true, "no_music": true} | outside: [] | sfx words: [] | music max -91.0
