@@ -288,3 +288,27 @@ jobs:
           name: preview-${{ steps.channel.outputs.key }}-${{ github.run_id }}-${{ github.run_attempt }}
           retention-days: 90
           path: output/previews/
+      # Hidden Past US-edition satellite Shorts (branches ending in -us): copy the review files to branch hp-shorts-out so a review session that cannot
+      # download Actions artifacts can inspect the actual MP4. Adds a contact sheet (one frame every 2 s) and five full-size frames. Publishes nothing.
+      - name: Copy US-edition review files to hp-shorts-out
+        if: always() && endsWith(github.ref_name, '-us')
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          story=$(echo "${GITHUB_REF_NAME}" | sed -E 's#^preview/hidden-past-##; s#-us$##')
+          src=$(ls -d output/previews/*/* 2>/dev/null | head -1); [ -n "$src" ] || exit 0
+          dst="$RUNNER_TEMP/out/renders/$story/${GITHUB_RUN_ID}"; mkdir -p "$dst/frames"
+          find "$src" -maxdepth 2 -type f \( -name '*.mp4' -o -name '*.json' -o -name '*.vtt' -o -name '*.srt' -o -name '*.jpg' -o -name '*.png' -o -name '*.txt' -o -name '*.md' \) -size -60M -exec cp {} "$dst/" \;
+          mp4=$(ls -S "$dst"/*.mp4 2>/dev/null | grep -v calibration | head -1 || true)
+          if [ -n "$mp4" ]; then
+            ffmpeg -v error -y -i "$mp4" -vf "fps=1/2,scale=216:-2,tile=8x2" -frames:v 1 "$dst/contact-sheet.jpg" || true
+            dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$mp4")
+            for t in 0.1 1.0 $(echo "$dur/2" | bc -l) $(echo "$dur*0.8" | bc -l) $(echo "$dur-0.3" | bc -l); do ffmpeg -v error -y -ss "$t" -i "$mp4" -frames:v 1 -q:v 3 "$dst/frames/t$(printf '%05.1f' "$t").jpg" || true; done
+            ffmpeg -hide_banner -nostats -i "$mp4" -af ebur128=peak=true -f null - 2> "$dst/ebur128.txt" || true; tail -14 "$dst/ebur128.txt" > "$dst/loudness-summary.txt" || true
+          fi
+          P=$(mktemp -d); cd "$P"; git init -q; git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git fetch -q --depth 1 origin hp-shorts-out; then git checkout -q -b out FETCH_HEAD; else git checkout -q --orphan out; fi
+          cp -r "$RUNNER_TEMP/out/." .; git add -A; git commit -q -m "Hidden Past US Short review files: $story, run ${GITHUB_RUN_ID}" || exit 0
+          for i in 1 2 3 4; do git push -q origin HEAD:hp-shorts-out && break; git fetch -q --depth 1 origin hp-shorts-out && git rebase -q FETCH_HEAD || true; sleep 7; done

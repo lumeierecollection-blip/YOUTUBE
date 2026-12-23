@@ -8,6 +8,7 @@ import { runFixedShort } from "../../production/fixed-short.mjs";
 import { compactScenes, fitScript } from "../../production/fitscript.mjs";
 import { narrate } from "../../production/index.mjs";
 import { GEO_PROPS, PALETTE, STORIES } from "./sat-stories.mjs";
+import { US_STORIES } from "./sat-stories-us.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const channel = JSON.parse(readFileSync(join(here, "channel.json"), "utf8"));
@@ -68,7 +69,8 @@ const SOUND = {
 };
 
 export default async function satShortPreview({ key, runId, tools, story }) {
-  const S = typeof story === "object" ? story : STORIES[story];   // an object is a story module from another channel (World View)
+  // A preview branch ending in -us renders the US edition of a story (sat-stories-us.mjs); every other branch renders it exactly as before.
+  const S = typeof story === "object" ? story : (/-us$/.test(process.env.GITHUB_REF_NAME || "") && US_STORIES[story]) || STORIES[story];   // an object is a story module from another channel (World View)
   const storyName = typeof story === "object" ? S.name : story;
   if (!S) throw new Error(`unknown satellite story: ${storyName}`);
   // 1. Every claim's text must be found in its fetched page, or nothing renders.
