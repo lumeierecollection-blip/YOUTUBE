@@ -1,0 +1,123 @@
+[
+ {
+  "hook": "Your morning was great, right up until they said okay instead of okay! And now it's all you can think about.",
+  "hookscore": {
+   "hook": "Your morning was great, right up until they said okay instead of okay! And now it's all you can think about.",
+   "properties": {
+    "SPECIFICITY": 40,
+    "ADDRESS": 96,
+    "STAKES": 22,
+    "CURIOSITY": 41,
+    "BREVITY": 100
+   },
+   "verdict": 45,
+   "band": "WEAK",
+   "formula": "Unclassified"
+  },
+  "levers": [
+   "opens on an experience, not science",
+   "emotional mirror",
+   "conflict (want + obstacle)",
+   "relatability",
+   "pattern + surprise",
+   "confirms the title's promise"
+  ],
+  "combined": 69,
+  "selected": true
+ },
+ {
+  "hook": "Someone's voice drops half a note, and somehow your whole afternoon goes with it. Why does that happen?",
+  "hookscore": {
+   "hook": "Someone's voice drops half a note, and somehow your whole afternoon goes with it. Why does that happen?",
+   "properties": {
+    "SPECIFICITY": 40,
+    "ADDRESS": 46,
+    "STAKES": 22,
+    "CURIOSITY": 59,
+    "BREVITY": 100
+   },
+   "verdict": 41,
+   "band": "WEAK",
+   "formula": "The Question"
+  },
+  "levers": [
+   "opens on an experience, not science",
+   "curiosity gap",
+   "emotional mirror",
+   "relatability",
+   "confirms the title's promise"
+  ],
+  "combined": 59,
+  "selected": false
+ },
+ {
+  "hook": "Nothing they said was mean. So why do you feel like you did something wrong?",
+  "hookscore": {
+   "hook": "Nothing they said was mean. So why do you feel like you did something wrong?",
+   "properties": {
+    "SPECIFICITY": 30,
+    "ADDRESS": 66,
+    "STAKES": 22,
+    "CURIOSITY": 59,
+    "BREVITY": 100
+   },
+   "verdict": 42,
+   "band": "WEAK",
+   "formula": "The Question"
+  },
+  "levers": [
+   "opens on an experience, not science",
+   "curiosity gap",
+   "emotional mirror",
+   "pattern + surprise"
+  ],
+  "combined": 51,
+  "selected": false
+ },
+ {
+  "hook": "How can one flat sure undo a whole good morning?",
+  "hookscore": {
+   "hook": "How can one flat sure undo a whole good morning?",
+   "properties": {
+    "SPECIFICITY": 34,
+    "ADDRESS": 26,
+    "STAKES": 22,
+    "CURIOSITY": 59,
+    "BREVITY": 100
+   },
+   "verdict": 38,
+   "band": "WEAK",
+   "formula": "The Question"
+  },
+  "levers": [
+   "opens on an experience, not science",
+   "curiosity gap",
+   "relatability",
+   "confirms the title's promise"
+  ],
+  "combined": 49,
+  "selected": false
+ },
+ {
+  "hook": "Your mood isn't only yours. It can be caught from a voice, the way you catch a yawn.",
+  "hookscore": {
+   "hook": "Your mood isn't only yours. It can be caught from a voice, the way you catch a yawn.",
+   "properties": {
+    "SPECIFICITY": 40,
+    "ADDRESS": 96,
+    "STAKES": 22,
+    "CURIOSITY": 24,
+    "BREVITY": 100
+   },
+   "verdict": 43,
+   "band": "WEAK",
+   "formula": "Unclassified"
+  },
+  "levers": [
+   "opens on an experience, not science",
+   "curiosity gap"
+  ],
+  "combined": 34,
+  "selected": false
+ }
+]
