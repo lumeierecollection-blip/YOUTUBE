@@ -77,7 +77,7 @@ for (const b of STILLS ? [] : beats) {
   console.log("voice", b.id, b._len.toFixed(1), "s");
 }
 // Dopamine Loop: a short breath (ambience only) where a chapter changes, so the story can land before the next part
-if (ch === "dopamine-loop" && !STILLS) beats.forEach((b) => { const i = ep.beats.findIndex((x) => x.id === b.id), nx = ep.beats[i + 1]; if (nx && nx.part !== b.part) b._len += 0.9; });
+if (ch === "dopamine-loop" && !STILLS) beats.forEach((b) => { const i = ep.beats.findIndex((x) => x.id === b.id), nx = ep.beats[i + 1]; if (nx && nx.part !== b.part) b._len += ep.breath ?? 0.9; if (!nx) b._len += ep.tail ?? 0; });
 
 // ---- 2. visuals
 // Dopamine Loop long form draws its picture with the film renderer (platform/longform/v2/dopamine-loop/render-film.mjs: Canvas 2D in Node via
