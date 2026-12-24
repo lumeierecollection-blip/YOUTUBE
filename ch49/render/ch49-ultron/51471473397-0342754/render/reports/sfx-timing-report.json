@@ -1,0 +1,88 @@
+{
+  "method": "onset of the written SFX stem (3 ms RMS, first window above 25% of the local peak) compared to the cue time; level is the SFX RMS over the 250 ms after the cue against the music and voice stems before loudness normalisation",
+  "cues": 10,
+  "within_40ms": 8,
+  "checks": [
+    {
+      "t": 0.05,
+      "kind": "paper",
+      "onset_error_ms": 3.9,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -27.7
+    },
+    {
+      "t": 0.71,
+      "kind": "lowhit",
+      "onset_error_ms": 23.8,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -7.3
+    },
+    {
+      "t": 2.93,
+      "kind": "paper",
+      "onset_error_ms": -60.0,
+      "within_40ms": false,
+      "db_over_bed_pre_normalisation": -12.7
+    },
+    {
+      "t": 4.95,
+      "kind": "snap",
+      "onset_error_ms": -0.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -9.9
+    },
+    {
+      "t": 6.56,
+      "kind": "ink",
+      "onset_error_ms": -3.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -14.2
+    },
+    {
+      "t": 9.53,
+      "kind": "lowhit",
+      "onset_error_ms": 35.8,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": 0.1
+    },
+    {
+      "t": 10.57,
+      "kind": "snap",
+      "onset_error_ms": -60.0,
+      "within_40ms": false,
+      "db_over_bed_pre_normalisation": -6.7
+    },
+    {
+      "t": 13.96,
+      "kind": "ink",
+      "onset_error_ms": -3.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -13.7
+    },
+    {
+      "t": 17.91,
+      "kind": "lowhit",
+      "onset_error_ms": -0.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -4.8
+    },
+    {
+      "t": 20.84,
+      "kind": "ink",
+      "onset_error_ms": -3.1,
+      "within_40ms": true,
+      "db_over_bed_pre_normalisation": -14.2
+    }
+  ],
+  "synthesised_cues": 0,
+  "log": [
+    "pinned ink: 'PEN SIGNATURE SIGNING 2.wav' fetched",
+    "kind ink: 1 usable recordings",
+    "kind lowhit: 3 usable recordings",
+    "pinned paper: 'Paper slide' fetched",
+    "pinned paper: 'paper sliding and falling gently' fetched",
+    "kind paper: 2 usable recordings",
+    "pinned snap: 'Thump.mp3' fetched",
+    "kind snap: 1 usable recordings"
+  ]
+}

@@ -1,0 +1,33 @@
+[0;93m2026-12-24 00:25:23.201805845 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+{
+ "music_candidates": [
+  {
+   "slot": "MUSIC_SUSPENSE_STEM",
+   "title": "Suspense and Tension-stem-10-30sec",
+   "creator": "3minutetunes",
+   "library_licence": "by 3.0",
+   "openverse_licence": "by 3.0",
+   "page": "https://www.jamendo.com/track/1172858",
+   "licence_checked_at_openverse": true
+  }
+ ],
+ "picture_identical_to_render": true,
+ "loudness": {
+  "integrated_lufs": -16.43,
+  "true_peak_dbtp": -3.03
+ },
+ "voice_mean_db_in_sentence_4": -20.1,
+ "music_mean_db_in_sentence_4": -46.6,
+ "music_below_voice_db": 26.5,
+ "final_transcript": "You'd think Ultron died in Age of Ultron. Vision kept a copy of him in a digital prison. Now James Spader is back as Ultron inside Vision's head. Without Wanda, showrunner Terry Metallus needed someone really strong for Vision to play off. He says he picked Spader within a millisecond. So Vision's hardest fight is with the mind that built him.",
+ "words_not_in_script": [
+  "metallus"
+ ],
+ "music": {
+  "title": "Suspense and Tension-stem-10-30sec",
+  "creator": "3minutetunes",
+  "licence": "CC BY 3.0",
+  "source_page": "https://www.jamendo.com/track/1172858",
+  "openverse_id": "cd3d51e0-7e5a-4f72-ad17-aa1b3f52dd29"
+ }
+}

@@ -1,0 +1,85 @@
+{
+  "checked_at": "2026-12-24T00:19:04.496Z",
+  "sources": {
+    "syfy": {
+      "url": "https://www.syfy.com/syfy-wire/why-james-spader-ultron-was-brought-back-for-marvel-visionquest-tv-series",
+      "chars": 6971,
+      "unreachable": null
+    },
+    "nycc": {
+      "url": "https://www.marvel.com/articles/tv-shows/marvel-television-visionquest-concludes-wandavision-trilogy-new-york-comic-con-2025",
+      "chars": 0,
+      "unreachable": "https://www.marvel.com/articles/tv-shows/marvel-television-visionquest-concludes-wandavision-trilogy-new-york-comic-con-2025 -> 403"
+    },
+    "dplus": {
+      "url": "https://www.disneyplus.com/en-us/explore/articles/marvel-visionquest",
+      "chars": 9654,
+      "unreachable": null
+    },
+    "wpVision": {
+      "url": "https://en.wikipedia.org/wiki/Vision_(Marvel_Cinematic_Universe)",
+      "chars": 42221,
+      "unreachable": null
+    }
+  },
+  "rows": [
+    {
+      "claim_id": "C1",
+      "source": "syfy",
+      "phrase": "deactivating him for good at the end of the second",
+      "found": true,
+      "context": "p a copy of Ultron, locking him in a digital prison, before deactivating him for good at the end of the second Avengers film. A classic comic book-style retcon. \"He alway"
+    },
+    {
+      "claim_id": "C2",
+      "source": "syfy",
+      "phrase": "backed up a copy of Ultron, locking him in a digital prison",
+      "found": true,
+      "context": "to fall into place.\" He also explained that Vision actually backed up a copy of Ultron, locking him in a digital prison, before deactivating him for good at the end of the second "
+    },
+    {
+      "claim_id": "C3",
+      "source": "nycc",
+      "phrase": "also returns as",
+      "found": null,
+      "context": "source unreachable from the runner, not verified by this gate"
+    },
+    {
+      "claim_id": "C3",
+      "source": "nycc",
+      "phrase": "reprising his role from 2015",
+      "found": null,
+      "context": "source unreachable from the runner, not verified by this gate"
+    },
+    {
+      "claim_id": "C3",
+      "source": "dplus",
+      "phrase": "Spader returns as Ultron, this time inside Vision",
+      "found": true,
+      "context": "nity. James Spader as Ultron VisionQuest, Marvel Television Spader returns as Ultron, this time inside Vision's programming. Escaping a pursuer is one problem. Having a "
+    },
+    {
+      "claim_id": "C4",
+      "source": "syfy",
+      "phrase": "have Wanda, and we need someone really strong for Vision to play off of",
+      "found": true,
+      "context": "ames Spader's Ultron \"My first thought was, 'Well, we don't have Wanda, and we need someone really strong for Vision to play off of,\" Matalas told Empire for the magazine's October 2026 issue"
+    },
+    {
+      "claim_id": "C5",
+      "source": "syfy",
+      "phrase": "Within a millisecond",
+      "found": true,
+      "context": "atalas told Empire for the magazine's October 2026 issue . \"Within a millisecond, I was like, 'It's [James] Spader.' Then everything else st"
+    },
+    {
+      "claim_id": "C6",
+      "source": "wpVision",
+      "phrase": "created by Ultron for himself",
+      "found": true,
+      "context": "d happened. The Avengers capture a synthetic vibranium body created by Ultron for himself, powered by the Mind Stone , and bring it to Avengers Tower"
+    }
+  ],
+  "missing": 0,
+  "unverified": 2
+}
