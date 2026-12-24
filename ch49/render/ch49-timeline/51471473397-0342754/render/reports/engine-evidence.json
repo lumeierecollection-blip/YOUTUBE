@@ -1,0 +1,31 @@
+{
+  "engine": "SousekiL/vox-style-video (Remotion 4.0.537), paper/grain/mark primitives from its src/collage modules",
+  "look": "art-motion comic documentary: WandaVision, VisionQuest and Brand New Day pictures printed as four-colour comic panels, a hand-inked timeline ruler for the years in between; the statement in a quote box, GamesRadar's reading labelled as GamesRadar's",
+  "scene_pictures": [
+    [
+      "wv",
+      "duo"
+    ],
+    [
+      "gem"
+    ],
+    [
+      "bnd"
+    ],
+    [
+      "street",
+      "bndArt"
+    ],
+    [
+      "street"
+    ],
+    [
+      "street"
+    ]
+  ],
+  "one_file_in_two_slots": false,
+  "remotion_command": "remotion render src/nrp/index.ts NrpShort /home/runner/work/_temp/out/render/reports/remotion-raw.mp4 --concurrency=2 --timeout=180000 --pixel-format=yuv420p --log=info",
+  "frames": 702,
+  "fps": 30,
+  "console": []
+}

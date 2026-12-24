@@ -1,0 +1,61 @@
+{
+  "checked_at": "2026-12-24T00:18:45.080Z",
+  "sources": {
+    "gr": {
+      "url": "https://www.gamesradar.com/entertainment/marvel-tv-shows/visionquest-showrunner-confirms-when-the-upcoming-tv-show-takes-place-on-the-marvel-timeline",
+      "chars": 15165,
+      "unreachable": null
+    },
+    "mbnd": {
+      "url": "https://www.marvel.com/movies/spider-man-brand-new-day",
+      "chars": 0,
+      "unreachable": "https://www.marvel.com/movies/spider-man-brand-new-day -> 403"
+    }
+  },
+  "rows": [
+    {
+      "claim_id": "C1",
+      "source": "gr",
+      "phrase": "Years have passed since",
+      "found": true,
+      "context": "Marvel timeline has been something of a mystery until now. \"Years have passed since WandaVision,\" VisionQuest showrunner Terry Matalas confirme"
+    },
+    {
+      "claim_id": "C1",
+      "source": "gr",
+      "phrase": "Terry Matalas confirmed to Polygon",
+      "found": true,
+      "context": "ears have passed since WandaVision,\" VisionQuest showrunner Terry Matalas confirmed to Polygon . \"I would say we're about current with Spider-Man: Brand N"
+    },
+    {
+      "claim_id": "C2",
+      "source": "gr",
+      "phrase": "about current with Spider-Man: Brand New Day",
+      "found": true,
+      "context": "ner Terry Matalas confirmed to Polygon . \"I would say we're about current with Spider-Man: Brand New Day .\" If we can take Matalas' word as gospel, that means Visio"
+    },
+    {
+      "claim_id": "C3",
+      "source": "gr",
+      "phrase": "is set in 2028",
+      "found": true,
+      "context": "we can take Matalas' word as gospel, that means VisionQuest is set in 2028, as this is when Brand New Day takes place, some four years"
+    },
+    {
+      "claim_id": "C3",
+      "source": "gr",
+      "phrase": "some four years after the events of",
+      "found": true,
+      "context": " is set in 2028, as this is when Brand New Day takes place, some four years after the events of Spider-Man: No Way Home. Alongside Brand New Day, that puts"
+    },
+    {
+      "claim_id": "C4",
+      "source": "mbnd",
+      "phrase": "Spider-Man: Brand New Day (Movie, 2026)",
+      "found": null,
+      "context": "source unreachable from the runner, not verified by this gate"
+    }
+  ],
+  "missing": 0,
+  "unverified": 1
+}
