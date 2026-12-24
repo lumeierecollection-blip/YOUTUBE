@@ -1,0 +1,76 @@
+name: Dopamine Loop cartoon Shorts
+
+# Dopamine Loop Shorts redone as a bright, colourful 2D cartoon with natural character movement (owner's brief, 24 Dec 2026).
+# Drawing code: src/skills/remotion-render/channels/dopamine-loop/toon/ (character rig, motion layer, sets, stage).
+# Renderer: platform/channels/dopamine-loop/cartoon/render-short.mjs. Story files: platform/longform/v2/episodes/dopamine-loop-short-<name>.mjs.
+#   push dlcartoon/<name>[-n]  -> claims check, voice (Gemini, the channel's voice; nothing mixed between engines), render, sound, QA, review package
+# Results go to the claude/dopamine-loop-cartoon-out branch. Holds no YouTube credentials, has no upload step, cannot post. main is never written.
+on:
+  push:
+    branches: ["dlcartoon/**"]
+permissions:
+  contents: write   # only for the claude/dopamine-loop-cartoon-out results branch
+concurrency: { group: "dl-cartoon-${{ github.ref_name }}", cancel-in-progress: true }
+jobs:
+  short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: n="${GITHUB_REF_NAME#dlcartoon/}"; n="${n%%-[0-9]*}"; echo "name=$n" >> "$GITHUB_OUTPUT"; echo "ep=dopamine-loop-short-$n" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        with: { node-version: "24", cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install tools
+        run: |
+          npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+          npm install --no-save --no-audit --no-fund @napi-rs/canvas@1.2.1 || npm install --no-save --no-audit --no-fund @napi-rs/canvas
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg imagemagick
+          pip3 install --quiet edge-tts faster-whisper "av==15.1.0"
+      - name: Claims match the fetched abstracts, no research language before the experience
+        run: node platform/longform/v2/dopamine-loop/verify-claims.mjs "${{ steps.p.outputs.ep }}" /tmp/rev/claims
+      - name: Voice cache key (script text and voice direction only)
+        id: vkey
+        run: echo "key=$(node -e "import('./platform/longform/v2/episodes/${{ steps.p.outputs.ep }}.mjs').then(m=>{const c=require('crypto');console.log(c.createHash('sha1').update(m.EPISODE.beats.map(b=>b.id+'|'+b.vo).join('~')+(m.EPISODE.voice_style||'')).digest('hex').slice(0,16))})")" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with: { path: "output/longform-prod/${{ steps.p.outputs.ep }}/voice", key: "dl-cartoon-voice-${{ steps.p.outputs.ep }}-${{ steps.vkey.outputs.key }}" }
+      - name: Read the script in one continuous take (Gemini Sulafat; edge-tts Emma only if Gemini is not configured)
+        env:
+          VOICE_SECTION_WORDS: "200"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+        run: node platform/longform/v2/make-voice.mjs "${{ steps.p.outputs.ep }}"
+      - name: Draw the Short (30 fps, every frame drawn), sound, automatic QA
+        run: node platform/channels/dopamine-loop/cartoon/render-short.mjs "short-${{ steps.p.outputs.name }}" --out /tmp/out
+      - name: Review package (contact sheets, consecutive-frame movement strips, loudness, black and freeze checks)
+        if: always()
+        run: |
+          o=/tmp/rev; v=/tmp/out/short.mp4; mkdir -p $o/frames $o/strips
+          [ -f $v ] || exit 0
+          cp $v $o/; cp /tmp/out/qa.json /tmp/out/timeline.json /tmp/out/strips.json $o/
+          cp output/longform-prod/${{ steps.p.outputs.ep }}/voice/voice-log.json $o/ 2>/dev/null || true
+          ffmpeg -nostdin -loglevel error -y -i $v -vf "fps=1,scale=270:-1" $o/frames/f%03d.jpg
+          montage $o/frames/f*.jpg -tile 8x -geometry +3+3 -background '#222' $o/contact-every-1s.jpg; rm -rf $o/frames
+          # one frame from the middle of every shot
+          python3 -I -c "import json;[print(s['id'],(s['start']+s['end'])/2) for s in json.load(open('/tmp/out/timeline.json'))['shots']]" | while read id t; do ffmpeg -nostdin -v error -y -ss $t -i $v -frames:v 1 -vf scale=540:-1 $o/frames-shot-$id.jpg; done
+          montage $o/frames-shot-*.jpg -tile 8x -geometry +3+3 -background '#222' $o/contact-shots.jpg; rm -f $o/frames-shot-*.jpg
+          # movement strips: 12 consecutive frames (0.4 s at full speed) from each key movement
+          python3 -I -c "import json;[print(s['name'],s['t']) for s in json.load(open('/tmp/out/strips.json'))]" | while read name t; do
+            ffmpeg -nostdin -v error -y -ss $t -i $v -frames:v 12 -vf scale=270:480 $o/strips/$name-%02d.png
+            montage $o/strips/$name-*.png -tile 12x1 -geometry +2+2 -background '#222' $o/strips/$name.jpg; rm -f $o/strips/$name-*.png; done
+          ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,r_frame_rate -of json $v > $o/probe.json
+          ffmpeg -hide_banner -nostats -i $v -af ebur128=peak=true -f null - 2> $o/loudness.txt || true
+          ffmpeg -hide_banner -nostats -i $v -vf blackdetect=d=0.3:pix_th=0.06 -an -f null - 2> $o/black.txt || true
+          ffmpeg -hide_banner -nostats -i $v -vf freezedetect=n=0.001:d=1.5 -an -f null - 2> $o/freeze.txt || true
+          sha256sum $v > $o/short.sha256
+      - name: Copy the review package to claude/dopamine-loop-cartoon-out
+        if: always()
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: bash platform/channels/dopamine-loop/cartoon/push-out.sh "render/${{ steps.p.outputs.name }}/${{ github.run_id }}" /tmp/rev/.
+      - name: Fail the run if QA failed
+        run: node -e "const q=require('/tmp/out/qa.json');console.log(JSON.stringify(q.summary,null,1));process.exit(q.summary.pass?0:1)"

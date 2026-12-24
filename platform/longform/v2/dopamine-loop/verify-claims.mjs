@@ -20,7 +20,8 @@ for (const [k, s] of Object.entries(SRC)) {
 const BANNED = [/^studies have shown/i, /^research suggests/i, /^psychologists have found/i, /^the human brain is wired to/i, /^today we('| a)re going to talk about/i];
 const first = ep.beats[0].vo.trim(); for (const b of BANNED) if (b.test(first)) problems.push(`opening line uses a banned opening: ${first.slice(0, 60)}`);
 // the first 30 seconds (about 75 words) must not lead with research language either
-const open30 = ep.beats.map((b) => b.vo).join(" ").split(/\s+/).slice(0, 75).join(" ");
+// (a Short is only ~75 words long: there the rule covers its first two beats, the experience before the explanation)
+const open30 = (ep.format === "short" ? ep.beats.slice(0, 2) : ep.beats).map((b) => b.vo).join(" ").split(/\s+/).slice(0, 75).join(" ");
 if (/\b(study|studies|research|researchers|psycholog)/i.test(open30)) problems.push("research language inside the first ~30 seconds");
 const used = new Set(), rows = [];
 for (const b of ep.beats) {
