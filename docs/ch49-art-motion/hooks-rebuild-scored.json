@@ -1,0 +1,203 @@
+{
+ "ultron": [
+  {
+   "hook": "You'd think Ultron died in Age of Ultron. Vision kept a copy of him, locked in a digital prison.",
+   "properties": {
+    "SPECIFICITY": 52,
+    "ADDRESS": 76,
+    "STAKES": 22,
+    "CURIOSITY": 24,
+    "BREVITY": 100
+   },
+   "verdict": 42,
+   "band": "WEAK",
+   "formula": "Unclassified"
+  },
+  {
+   "hook": "The villain who built Vision's body never left. In VisionQuest, he's inside Vision's own programming.",
+   "properties": {
+    "SPECIFICITY": 52,
+    "ADDRESS": 26,
+    "STAKES": 48,
+    "CURIOSITY": 24,
+    "BREVITY": 100
+   },
+   "verdict": 40,
+   "band": "WEAK",
+   "formula": "The Impossible Claim"
+  },
+  {
+   "hook": "James Spader is back as Ultron, and this time he never leaves Vision's head.",
+   "properties": {
+    "SPECIFICITY": 52,
+    "ADDRESS": 26,
+    "STAKES": 48,
+    "CURIOSITY": 24,
+    "BREVITY": 100
+   },
+   "verdict": 40,
+   "band": "WEAK",
+   "formula": "The Impossible Claim"
+  },
+  {
+   "hook": "Without Wanda, Vision needed someone to talk to. Marvel gave him the villain who built his body.",
+   "properties": {
+    "SPECIFICITY": 52,
+    "ADDRESS": 26,
+    "STAKES": 22,
+    "CURIOSITY": 24,
+    "BREVITY": 100
+   },
+   "verdict": 36,
+   "band": "WEAK",
+   "formula": "The Impossible Claim"
+  },
+  {
+   "hook": "Why would Vision keep the mind that nearly ended the world? VisionQuest finally answers it.",
+   "properties": {
+    "SPECIFICITY": 30,
+    "ADDRESS": 26,
+    "STAKES": 22,
+    "CURIOSITY": 41,
+    "BREVITY": 100
+   },
+   "verdict": 35,
+   "band": "WEAK",
+   "formula": "The Question"
+  }
+ ],
+ "timeline": [
+  {
+   "hook": "If you're lost on the MCU timeline, VisionQuest just jumped years ahead of WandaVision.",
+   "properties": {
+    "SPECIFICITY": 47,
+    "ADDRESS": 76,
+    "STAKES": 48,
+    "CURIOSITY": 24,
+    "BREVITY": 100
+   },
+   "verdict": 45,
+   "band": "WEAK",
+   "formula": "The Direct Address"
+  },
+  {
+   "hook": "You'd expect VisionQuest to start right after WandaVision. Its showrunner says years have passed.",
+   "properties": {
+    "SPECIFICITY": 52,
+    "ADDRESS": 76,
+    "STAKES": 22,
+    "CURIOSITY": 24,
+    "BREVITY": 100
+   },
+   "verdict": 42,
+   "band": "WEAK",
+   "formula": "Unclassified"
+  },
+  {
+   "hook": "VisionQuest doesn't pick up where WandaVision ended. Years have passed, and you missed them with Vision.",
+   "properties": {
+    "SPECIFICITY": 52,
+    "ADDRESS": 46,
+    "STAKES": 22,
+    "CURIOSITY": 24,
+    "BREVITY": 100
+   },
+   "verdict": 38,
+   "band": "WEAK",
+   "formula": "Unclassified"
+  },
+  {
+   "hook": "Where does VisionQuest fit in the MCU? Its showrunner tied it to Spider-Man, not WandaVision.",
+   "properties": {
+    "SPECIFICITY": 52,
+    "ADDRESS": 26,
+    "STAKES": 22,
+    "CURIOSITY": 24,
+    "BREVITY": 100
+   },
+   "verdict": 36,
+   "band": "WEAK",
+   "formula": "Unclassified"
+  },
+  {
+   "hook": "Vision has been gone for years, and his new show lines up with Spider-Man: Brand New Day.",
+   "properties": {
+    "SPECIFICITY": 52,
+    "ADDRESS": 26,
+    "STAKES": 22,
+    "CURIOSITY": 24,
+    "BREVITY": 100
+   },
+   "verdict": 36,
+   "band": "WEAK",
+   "formula": "Unclassified"
+  }
+ ],
+ "sm5": [
+  {
+   "hook": "Before you see Spider-Man 5, six other Marvel movies may have to come out first.",
+   "properties": {
+    "SPECIFICITY": 68,
+    "ADDRESS": 76,
+    "STAKES": 62,
+    "CURIOSITY": 41,
+    "BREVITY": 100
+   },
+   "verdict": 58,
+   "band": "WORKABLE",
+   "formula": "The Warning"
+  },
+  {
+   "hook": "Why doesn't Spider-Man 5 have a release date after a 2.4 billion dollar box office?",
+   "properties": {
+    "SPECIFICITY": 84,
+    "ADDRESS": 26,
+    "STAKES": 36,
+    "CURIOSITY": 59,
+    "BREVITY": 100
+   },
+   "verdict": 47,
+   "band": "WEAK",
+   "formula": "The Question"
+  },
+  {
+   "hook": "You'd think a 2.4 billion dollar hit gets a sequel date fast. Sony's boss says they don't have one.",
+   "properties": {
+    "SPECIFICITY": 62,
+    "ADDRESS": 76,
+    "STAKES": 36,
+    "CURIOSITY": 24,
+    "BREVITY": 100
+   },
+   "verdict": 45,
+   "band": "WEAK",
+   "formula": "Unclassified"
+  },
+  {
+   "hook": "Spider-Man: Brand New Day made 2.4 billion dollars, and Sony still has no date for the next one.",
+   "properties": {
+    "SPECIFICITY": 74,
+    "ADDRESS": 26,
+    "STAKES": 36,
+    "CURIOSITY": 24,
+    "BREVITY": 100
+   },
+   "verdict": 41,
+   "band": "WEAK",
+   "formula": "Unclassified"
+  },
+  {
+   "hook": "If you're waiting for Tom Holland's next Spider-Man, Sony's boss just said a couple of years, usually.",
+   "properties": {
+    "SPECIFICITY": 47,
+    "ADDRESS": 76,
+    "STAKES": 22,
+    "CURIOSITY": 24,
+    "BREVITY": 100
+   },
+   "verdict": 41,
+   "band": "WEAK",
+   "formula": "The Direct Address"
+  }
+ ]
+}
