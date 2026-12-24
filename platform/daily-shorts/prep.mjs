@@ -36,7 +36,9 @@ async function commonsInfo(title) {
   const lic = strip(m.LicenseShortName?.value);
   if (!/image\/(jpeg|png|webp)/.test(ii.mime || "")) return { reject: `mime ${ii.mime}` };
   if (!OK_LICENSE.test(lic)) return { reject: `licence "${lic}"` };
-  const artist = strip(m.Artist?.value).slice(0, 60) || "Unknown author";
+  let artist = strip(m.Artist?.value);
+  if (!artist || /^unknown/i.test(artist)) artist = "Unknown author";
+  artist = artist.slice(0, 60);
   return { url: ii.thumburl || ii.url, page: ii.descriptionurl, licence: lic, author: artist, title };
 }
 async function resolve(req) {
@@ -47,7 +49,7 @@ async function resolve(req) {
     return name ? commonsInfo(`File:${name}`) : null;
   }
   if (req.search) {
-    const d = await j(`${C}&action=query&list=search&srnamespace=6&srlimit=12&srsearch=${encodeURIComponent(req.search + " filetype:bitmap")}`);
+    const d = await j(`${C}&action=query&list=search&srnamespace=6&srlimit=15&srsearch=${encodeURIComponent(req.search)}`);
     for (const h of d.query?.search || []) { const i = await commonsInfo(h.title); if (i && !i.reject) return i; }
     return null;
   }
