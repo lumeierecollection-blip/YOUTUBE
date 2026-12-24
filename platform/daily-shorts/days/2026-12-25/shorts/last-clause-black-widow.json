@@ -1,0 +1,103 @@
+{
+ "id": "last-clause-black-widow",
+ "channel_key": "court-and-spotlight",
+ "channel_name": "The Last Clause",
+ "theme": "last-clause",
+ "upload": {
+  "slot": "03",
+  "expect_channel": "The Last Clause",
+  "category": "24"
+ },
+ "title": "Scarlett Johansson Sued Disney Over Her Own Marvel Movie",
+ "description": "In 2021 Scarlett Johansson sued Disney over the same-day streaming release of Black Widow. Here is what each side said, and how it ended.",
+ "tags": [
+  "Scarlett Johansson",
+  "Black Widow",
+  "Disney",
+  "Marvel",
+  "lawsuit",
+  "Disney+",
+  "Hollywood contracts"
+ ],
+ "hashtags": [
+  "#Shorts",
+  "#Marvel",
+  "#BlackWidow",
+  "#Disney"
+ ],
+ "sources": [
+  "https://www.cbsnews.com/news/scarlett-johansson-disney-settle-lawsuit-black-widow-release",
+  "https://www.axios.com/2021/10/01/scarlett-johansson-disney-settle-black-widow-lawsuit"
+ ],
+ "beats": [
+  {
+   "type": "hook",
+   "kicker": "Lawsuit",
+   "line": "Black Widow sued Disney. Over Black Widow.",
+   "highlight": [
+    "sued",
+    "Disney."
+   ],
+   "photo": {
+    "wiki": "Scarlett Johansson"
+   }
+  },
+  {
+   "type": "text",
+   "lines": [
+    "Scarlett Johansson's contract reportedly promised a theaters-only debut.",
+    "Her pay was tied to the box office."
+   ],
+   "highlight": [
+    "theaters-only",
+    "box",
+    "office."
+   ]
+  },
+  {
+   "type": "stat",
+   "value": "$30",
+   "label": "Disney put the film on Disney+ the same day it opened in theaters, as a $30 rental",
+   "highlight": [
+    "same",
+    "day"
+   ]
+  },
+  {
+   "type": "text",
+   "kicker": "Her claim",
+   "lines": [
+    "The streaming release “deprived her of potential earnings.”"
+   ]
+  },
+  {
+   "type": "text",
+   "kicker": "Disney",
+   "lines": [
+    "The lawsuit had “no merit whatsoever.”"
+   ],
+   "highlight": [
+    "no",
+    "merit"
+   ]
+  },
+  {
+   "type": "text",
+   "kicker": "October 2021",
+   "lines": [
+    "They settled.",
+    "The terms were never disclosed."
+   ],
+   "highlight": [
+    "never"
+   ]
+  },
+  {
+   "type": "end",
+   "line": "And they “pledged to continue working together.”",
+   "highlight": [
+    "together.”"
+   ]
+  }
+ ]
+}

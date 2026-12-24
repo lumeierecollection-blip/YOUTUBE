@@ -1,0 +1,91 @@
+{
+ "id": "chile-c-sijabala-b17-knobs",
+ "channel_key": "ch-48",
+ "channel_name": "Chile C Sijabala",
+ "theme": "chile-c-sijabala",
+ "upload": {
+  "slot": "48",
+  "expect_channel": "Chile C Sijabala",
+  "category": "28"
+ },
+ "title": "Why a Plane's Landing Gear Lever Has a Little Wheel on It",
+ "description": "After a series of B-17 runway crashes, psychologist Alphonse Chapanis traced the cause to two cockpit controls that felt the same. His fix is still in cockpits.",
+ "tags": [
+  "human factors",
+  "ergonomics",
+  "B-17",
+  "Alphonse Chapanis",
+  "shape coding",
+  "aviation safety",
+  "design"
+ ],
+ "hashtags": [
+  "#Shorts",
+  "#humanfactors",
+  "#design",
+  "#aviation"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Alphonse_Chapanis",
+  "https://en.wikipedia.org/wiki/Shape_coding"
+ ],
+ "beats": [
+  {
+   "type": "hook",
+   "kicker": "B-17 bombers",
+   "line": "Planes kept crashing on the runway. The fix was a little plastic wheel.",
+   "highlight": [
+    "wheel."
+   ],
+   "photo": {
+    "wiki": "Boeing B-17 Flying Fortress"
+   }
+  },
+  {
+   "type": "text",
+   "lines": [
+    "Psychologist Alphonse Chapanis found the cause:",
+    "the flaps and landing gear controls sat close together and felt alike."
+   ],
+   "highlight": [
+    "felt",
+    "alike."
+   ]
+  },
+  {
+   "type": "text",
+   "lines": [
+    "Grab the wrong one after landing, and the wheels fold up."
+   ],
+   "highlight": [
+    "wrong"
+   ]
+  },
+  {
+   "type": "list",
+   "kicker": "The fix",
+   "line": "Make them feel different.",
+   "items": [
+    "A wheel on the landing gear lever",
+    "A triangle on the flaps lever"
+   ]
+  },
+  {
+   "type": "text",
+   "lines": [
+    "After that, that aircraft had no more landing gear raised on the ground."
+   ],
+   "highlight": [
+    "no"
+   ]
+  },
+  {
+   "type": "end",
+   "kicker": "Today",
+   "line": "Wheel-shaped landing gear knobs are still regulated for civil aircraft.",
+   "highlight": [
+    "still"
+   ]
+  }
+ ]
+}

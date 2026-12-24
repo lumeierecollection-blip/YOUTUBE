@@ -1,0 +1,81 @@
+{
+ "id": "dopamine-loop-peak-end",
+ "channel_key": "dopamine-loop",
+ "channel_name": "Dopamine Loop",
+ "theme": "dopamine-loop",
+ "upload": null,
+ "title": "People Chose 90 Seconds of Pain Over 60. Here's Why",
+ "description": "A 1993 study by Kahneman, Fredrickson, Schreiber and Redelmeier: when more pain is preferred to less.",
+ "tags": [
+  "psychology",
+  "peak-end rule",
+  "Daniel Kahneman",
+  "memory",
+  "emotion",
+  "behavioral science"
+ ],
+ "hashtags": [
+  "#Shorts",
+  "#psychology",
+  "#memory"
+ ],
+ "sources": [
+  "https://ius.uzh.ch/dam/jcr:5ae9adc9-61ec-4174-b37c-4b752f36c23b/Kahnemann%20et%20al.%20-%20When%20More%20Pain%20is%20Preferred%20to%20Less%20(1993).pdf",
+  "https://en.wikipedia.org/wiki/Peak%E2%80%93end_rule"
+ ],
+ "beats": [
+  {
+   "type": "hook",
+   "kicker": "Your memory",
+   "line": "Given the choice, most people picked the longer painful experience.",
+   "highlight": [
+    "longer"
+   ]
+  },
+  {
+   "type": "text",
+   "kicker": "1993",
+   "lines": [
+    "Volunteers held one hand in 14°C (57°F) water.",
+    "60 seconds. It hurt."
+   ],
+   "highlight": [
+    "60"
+   ]
+  },
+  {
+   "type": "text",
+   "lines": [
+    "Other hand: the same 60 seconds,",
+    "then 30 more while the water warmed slightly, to 15°C (59°F)."
+   ],
+   "highlight": [
+    "30",
+    "more"
+   ]
+  },
+  {
+   "type": "text",
+   "lines": [
+    "Still painful. Just less so at the end."
+   ]
+  },
+  {
+   "type": "text",
+   "kicker": "Which would you repeat?",
+   "lines": [
+    "A significant majority chose the longer one."
+   ],
+   "highlight": [
+    "longer"
+   ]
+  },
+  {
+   "type": "end",
+   "line": "We remember how it ends, not how long it lasts.",
+   "highlight": [
+    "ends,"
+   ]
+  }
+ ]
+}

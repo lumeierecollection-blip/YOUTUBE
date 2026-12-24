@@ -1,0 +1,96 @@
+{
+ "id": "gray-matter-taxi-hippocampus",
+ "channel_key": "gray-matter",
+ "channel_name": "Gray Matter",
+ "theme": "gray-matter",
+ "upload": null,
+ "title": "London Taxi Drivers' Brains Look Different",
+ "description": "Maguire and colleagues, PNAS 2000: navigation-related structural change in the hippocampi of taxi drivers.",
+ "tags": [
+  "brain",
+  "neuroscience",
+  "hippocampus",
+  "London taxi",
+  "memory",
+  "navigation",
+  "Gray Matter"
+ ],
+ "hashtags": [
+  "#Shorts",
+  "#brain",
+  "#neuroscience"
+ ],
+ "sources": [
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC18253"
+ ],
+ "beats": [
+  {
+   "type": "hook",
+   "kicker": "Your brain",
+   "line": "London taxi drivers have a bigger back of the hippocampus.",
+   "highlight": [
+    "bigger"
+   ],
+   "photo": {
+    "search": "London black cab taxi street"
+   }
+  },
+  {
+   "type": "photo",
+   "photo": {
+    "wiki": "Hippocampus"
+   },
+   "line": "Hippocampus: a curved structure deep in the brain, tied to memory and finding your way."
+  },
+  {
+   "type": "text",
+   "kicker": "2000 study",
+   "lines": [
+    "Scientists scanned 16 London taxi drivers and 50 people who don't drive taxis."
+   ]
+  },
+  {
+   "type": "compare",
+   "kicker": "Taxi drivers",
+   "left": {
+    "label": "Back (posterior) hippocampus: larger",
+    "highlight": [
+     "larger"
+    ]
+   },
+   "right": {
+    "label": "Front (anterior) region: smaller",
+    "highlight": [
+     "smaller"
+    ]
+   }
+  },
+  {
+   "type": "text",
+   "lines": [
+    "The longer someone had driven a taxi, the larger the back part."
+   ],
+   "highlight": [
+    "longer",
+    "larger"
+   ]
+  },
+  {
+   "type": "text",
+   "kicker": "Careful",
+   "lines": [
+    "A link, not proof that driving caused it."
+   ],
+   "highlight": [
+    "link,"
+   ]
+  },
+  {
+   "type": "end",
+   "line": "The routes you learn may leave a mark on your brain.",
+   "highlight": [
+    "mark"
+   ]
+  }
+ ]
+}

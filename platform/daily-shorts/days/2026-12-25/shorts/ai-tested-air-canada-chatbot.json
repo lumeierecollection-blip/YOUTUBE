@@ -1,0 +1,90 @@
+{
+ "id": "ai-tested-air-canada-chatbot",
+ "channel_key": "ai-tested",
+ "channel_name": "AI Tested",
+ "theme": "ai-tested",
+ "upload": {
+  "slot": "02",
+  "expect_channel": "AI Tested",
+  "category": "28"
+ },
+ "title": "Air Canada Said Its Chatbot Was Responsible for Itself. A Tribunal Disagreed",
+ "description": "In February 2024 a British Columbia tribunal ruled that Air Canada is responsible for what its website chatbot tells customers.",
+ "tags": [
+  "Air Canada",
+  "chatbot",
+  "AI",
+  "AI chatbot",
+  "customer service AI",
+  "AI liability",
+  "Moffatt v Air Canada"
+ ],
+ "hashtags": [
+  "#Shorts",
+  "#AI",
+  "#chatbot",
+  "#AirCanada"
+ ],
+ "sources": [
+  "https://www.cbsnews.com/news/aircanada-chatbot-discount-customer",
+  "https://www.ctvnews.ca/vancouver/article/air-canadas-chatbot-gave-a-bc-man-the-wrong-information-now-the-airline-has-to-pay-for-the-mistake/"
+ ],
+ "beats": [
+  {
+   "type": "hook",
+   "kicker": "AI chatbot",
+   "line": "An airline's chatbot promised a refund. The airline blamed the chatbot.",
+   "highlight": [
+    "blamed"
+   ],
+   "photo": {
+    "search": "Air Canada Boeing 787 Dreamliner"
+   }
+  },
+  {
+   "type": "text",
+   "lines": [
+    "A grieving passenger asked Air Canada's chatbot about bereavement fares.",
+    "It said he could claim money back within 90 days. Air Canada later said no."
+   ],
+   "highlight": [
+    "90",
+    "no."
+   ]
+  },
+  {
+   "type": "text",
+   "kicker": "Air Canada's defence",
+   "lines": [
+    "The chatbot is “a separate legal entity that is responsible for its own actions.”"
+   ],
+   "highlight": [
+    "separate",
+    "legal",
+    "entity"
+   ]
+  },
+  {
+   "type": "text",
+   "kicker": "The tribunal, Feb 2024",
+   "lines": [
+    "“It is still just a part of Air Canada's website.”"
+   ],
+   "highlight": [
+    "part"
+   ]
+  },
+  {
+   "type": "stat",
+   "value": "C$812",
+   "label": "ordered paid: damages plus tribunal fees"
+  },
+  {
+   "type": "end",
+   "line": "What your chatbot promises, your company owns.",
+   "highlight": [
+    "owns."
+   ]
+  }
+ ]
+}

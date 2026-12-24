@@ -1,0 +1,86 @@
+{
+ "id": "red-space-facts-venus-day",
+ "channel_key": "red-space-facts",
+ "channel_name": "Red Space Facts",
+ "theme": "red-space-facts",
+ "upload": null,
+ "title": "A Day on Venus Is Longer Than Its Year",
+ "description": "Venus takes 243 Earth days to spin once and 225 to go around the Sun. It also spins backward.",
+ "tags": [
+  "Venus",
+  "space",
+  "astronomy",
+  "planets",
+  "solar system",
+  "NASA",
+  "space facts"
+ ],
+ "hashtags": [
+  "#Shorts",
+  "#space",
+  "#Venus",
+  "#astronomy"
+ ],
+ "sources": [
+  "https://science.nasa.gov/venus/facts"
+ ],
+ "beats": [
+  {
+   "type": "hook",
+   "kicker": "Venus",
+   "line": "On Venus, one day lasts longer than one year.",
+   "highlight": [
+    "day",
+    "year."
+   ],
+   "photo": {
+    "nasa": "Venus Magellan global view"
+   }
+  },
+  {
+   "type": "stat",
+   "value": "243",
+   "label": "Earth days for Venus to spin once",
+   "highlight": [
+    "spin"
+   ]
+  },
+  {
+   "type": "stat",
+   "value": "225",
+   "label": "Earth days for Venus to go around the Sun",
+   "highlight": [
+    "Sun"
+   ]
+  },
+  {
+   "type": "text",
+   "lines": [
+    "And it spins backward compared to Earth.",
+    "The Sun rises in the west."
+   ],
+   "highlight": [
+    "backward",
+    "west."
+   ]
+  },
+  {
+   "type": "stat",
+   "value": "872°F",
+   "label": "at the surface. That's 467°C.",
+   "photo": {
+    "nasa": "Venus surface Magellan radar"
+   }
+  },
+  {
+   "type": "end",
+   "line": "One spin of Venus outlasts one trip around the Sun.",
+   "highlight": [
+    "outlasts"
+   ],
+   "photo": {
+    "nasa": "Venus Akatsuki"
+   }
+  }
+ ]
+}

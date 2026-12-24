@@ -1,0 +1,83 @@
+{
+ "id": "world-view-bir-tawil",
+ "channel_key": "world-view",
+ "channel_name": "World View",
+ "theme": "world-view",
+ "upload": null,
+ "title": "The Land Egypt and Sudan Both Refuse to Claim",
+ "description": "Bir Tawil sits between Egypt and Sudan, and neither claims it. The reason is a different border, and a bigger prize.",
+ "tags": [
+  "Bir Tawil",
+  "Egypt",
+  "Sudan",
+  "Halaib Triangle",
+  "borders",
+  "geopolitics",
+  "geography"
+ ],
+ "hashtags": [
+  "#Shorts",
+  "#geopolitics",
+  "#maps"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Bir_Tawil"
+ ],
+ "beats": [
+  {
+   "type": "hook",
+   "kicker": "Bir Tawil",
+   "line": "Egypt and Sudan both refuse to claim this land.",
+   "highlight": [
+    "refuse"
+   ],
+   "photo": {
+    "wiki": "Bir Tawil"
+   }
+  },
+  {
+   "type": "stat",
+   "value": "795",
+   "label": "square miles (2,060 km²) that neither country claims"
+  },
+  {
+   "type": "text",
+   "kicker": "Two borders",
+   "lines": [
+    "1899: a straight line along the 22nd parallel.",
+    "1902: an administrative line drawn later."
+   ],
+   "highlight": [
+    "1899:",
+    "1902:"
+   ]
+  },
+  {
+   "type": "text",
+   "kicker": "Egypt uses 1899",
+   "lines": [
+    "Halaib Triangle: Egypt's. Bir Tawil: Sudan's."
+   ],
+   "highlight": [
+    "Halaib"
+   ]
+  },
+  {
+   "type": "text",
+   "kicker": "Sudan uses 1902",
+   "lines": [
+    "Halaib Triangle: Sudan's. Bir Tawil: Egypt's."
+   ],
+   "highlight": [
+    "Halaib"
+   ]
+  },
+  {
+   "type": "end",
+   "line": "Both want Halaib, about ten times bigger. So nobody claims Bir Tawil.",
+   "highlight": [
+    "nobody"
+   ]
+  }
+ ]
+}

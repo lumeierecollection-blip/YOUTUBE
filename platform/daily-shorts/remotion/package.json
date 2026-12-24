@@ -4,10 +4,16 @@
   "type": "module",
   "dependencies": {
     "@remotion/cli": "4.0.507",
-    "@remotion/google-fonts": "4.0.507",
     "remotion": "4.0.507",
     "react": "19.2.0",
-    "react-dom": "19.2.0"
+    "react-dom": "19.2.0",
+    "@fontsource/inter": "5.1.0",
+    "@fontsource/oswald": "5.1.0",
+    "@fontsource/playfair-display": "5.1.0",
+    "@fontsource/space-grotesk": "5.1.0"
   },
-  "devDependencies": { "typescript": "5.6.3", "@types/react": "19.0.0" }
+  "devDependencies": {
+    "typescript": "5.6.3",
+    "@types/react": "19.0.0"
+  }
 }

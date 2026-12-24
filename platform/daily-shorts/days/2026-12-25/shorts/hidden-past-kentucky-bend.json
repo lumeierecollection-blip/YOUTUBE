@@ -1,0 +1,93 @@
+{
+ "id": "hidden-past-kentucky-bend",
+ "channel_key": "hidden-past",
+ "channel_name": "Hidden Past",
+ "theme": "hidden-past",
+ "upload": {
+  "slot": "01",
+  "expect_channel": "Hidden Past",
+  "category": "27"
+ },
+ "title": "To Reach This Part of Kentucky, You Drive Through Tennessee",
+ "description": "Kentucky Bend is a piece of Fulton County, Kentucky, inside a loop of the Mississippi River. Its only road comes in from Tennessee.",
+ "tags": [
+  "Kentucky Bend",
+  "Kentucky",
+  "Tennessee",
+  "Mississippi River",
+  "geography",
+  "exclave",
+  "US geography",
+  "history"
+ ],
+ "hashtags": [
+  "#Shorts",
+  "#Kentucky",
+  "#geography",
+  "#history"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Kentucky_Bend"
+ ],
+ "beats": [
+  {
+   "type": "hook",
+   "kicker": "Kentucky",
+   "line": "To drive to this part of Kentucky, you have to leave Kentucky.",
+   "highlight": [
+    "leave"
+   ],
+   "photo": {
+    "wiki": "Kentucky Bend"
+   }
+  },
+  {
+   "type": "stat",
+   "kicker": "Kentucky Bend",
+   "value": "9",
+   "label": "people lived here in 2020. Tennessee on the land side, Missouri across the river.",
+   "highlight": [
+    "Tennessee",
+    "Missouri"
+   ]
+  },
+  {
+   "type": "photo",
+   "kicker": "The mistake",
+   "line": "Surveyors set the state line before anyone knew where it would meet the Mississippi.",
+   "photo": {
+    "search": "Mississippi River meander New Madrid aerial"
+   }
+  },
+  {
+   "type": "text",
+   "lines": [
+    "The line crossed a hairpin loop of the river.",
+    "The land inside the loop stayed Kentucky. Its only dry-land neighbor: Tennessee."
+   ],
+   "highlight": [
+    "Kentucky",
+    "Tennessee"
+   ]
+  },
+  {
+   "type": "text",
+   "kicker": "One road in",
+   "lines": [
+    "Tennessee State Route 22."
+   ],
+   "seconds": 2.2
+  },
+  {
+   "type": "end",
+   "kicker": "1812",
+   "line": "Earthquakes here were reported to make the Mississippi run backward.",
+   "highlight": [
+    "backward"
+   ],
+   "photo": {
+    "wiki": "1811–1812 New Madrid earthquakes"
+   }
+  }
+ ]
+}

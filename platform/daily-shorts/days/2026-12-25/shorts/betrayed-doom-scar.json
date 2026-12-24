@@ -1,0 +1,81 @@
+{
+ "id": "betrayed-doom-scar",
+ "channel_key": "betrayed",
+ "channel_name": "betrayed",
+ "theme": "betrayed",
+ "upload": {
+  "slot": "54",
+  "expect_channel": "betrayed",
+  "category": "24"
+ },
+ "title": "What Jack Kirby Drew Under Doctor Doom's Mask",
+ "description": "Doctor Doom first appeared in Fantastic Four #5 in 1962. Under the mask, his co-creator drew almost nothing.",
+ "tags": [
+  "Doctor Doom",
+  "Marvel",
+  "Jack Kirby",
+  "Fantastic Four",
+  "Avengers Doomsday",
+  "Marvel comics",
+  "MCU"
+ ],
+ "hashtags": [
+  "#Shorts",
+  "#DoctorDoom",
+  "#Marvel",
+  "#JackKirby"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Doctor_Doom"
+ ],
+ "beats": [
+  {
+   "type": "hook",
+   "kicker": "Doctor Doom",
+   "line": "Under the mask, Jack Kirby drew Doom with almost no scar.",
+   "highlight": [
+    "almost",
+    "no",
+    "scar."
+   ]
+  },
+  {
+   "type": "stat",
+   "value": "1962",
+   "label": "Fantastic Four #5. Created by Stan Lee and Jack Kirby."
+  },
+  {
+   "type": "text",
+   "lines": [
+    "Doom's lab machine explodes and scars his face.",
+    "Kirby drew only “a tiny scar on his cheek.”"
+   ],
+   "highlight": [
+    "tiny"
+   ]
+  },
+  {
+   "type": "text",
+   "kicker": "Kirby",
+   "lines": [
+    "“It was the reason for the armor and the hood.”"
+   ]
+  },
+  {
+   "type": "text",
+   "lines": [
+    "Doom was so vain he felt his face was destroyed."
+   ],
+   "highlight": [
+    "vain"
+   ]
+  },
+  {
+   "type": "end",
+   "line": "The mask isn't hiding a monster. It's hiding his pride.",
+   "highlight": [
+    "pride."
+   ]
+  }
+ ]
+}

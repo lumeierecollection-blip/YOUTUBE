@@ -6,18 +6,19 @@
  * Beat types: hook, photo, stat, text, compare, list, end. Every photo comes from prep.mjs with a checked licence and is credited on screen.
  */
 import React from "react";
-import { AbsoluteFill, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing } from "remotion";
-import { loadFont as loadInter } from "@remotion/google-fonts/Inter";
-import { loadFont as loadOswald } from "@remotion/google-fonts/Oswald";
-import { loadFont as loadPlayfair } from "@remotion/google-fonts/PlayfairDisplay";
-import { loadFont as loadSpaceGrotesk } from "@remotion/google-fonts/SpaceGrotesk";
+import { AbsoluteFill, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing, delayRender, continueRender } from "remotion";
+// Fonts come from npm (@fontsource), bundled at build time, so a render never depends on a font CDN being reachable.
+import "@fontsource/inter/latin-500.css";
+import "@fontsource/inter/latin-800.css";
+import "@fontsource/inter/latin-900.css";
+import "@fontsource/oswald/latin-500.css";
+import "@fontsource/oswald/latin-700.css";
+import "@fontsource/playfair-display/latin-700.css";
+import "@fontsource/playfair-display/latin-900.css";
+import "@fontsource/space-grotesk/latin-500.css";
+import "@fontsource/space-grotesk/latin-700.css";
 
-const FONTS: Record<string, string> = {
-  sans: loadInter("normal", { weights: ["500", "800", "900"] }).fontFamily,
-  condensed: loadOswald("normal", { weights: ["500", "700"] }).fontFamily,
-  serif: loadPlayfair("normal", { weights: ["700", "900"] }).fontFamily,
-  grotesk: loadSpaceGrotesk("normal", { weights: ["500", "700"] }).fontFamily,
-};
+const FONTS: Record<string, string> = { sans: "Inter", condensed: "Oswald", serif: "Playfair Display", grotesk: "Space Grotesk" };
 
 export type Img = { file: string; credit: string; focus?: [number, number] };
 export type Beat = {
@@ -30,14 +31,32 @@ export type Beat = {
   label?: string;
   items?: string[];
   image?: Img | null;
-  left?: { image?: Img | null; label: string };
-  right?: { image?: Img | null; label: string };
+  left?: { image?: Img | null; label: string; highlight?: string[] };
+  right?: { image?: Img | null; label: string; highlight?: string[] };
   highlight?: string[];
 };
 export type Theme = { bg: string; ink: string; accent: string; muted: string; head: string; body: string; dark: boolean; grain?: boolean };
 export type ShortProps = { theme: Theme; beats: Beat[]; channel: string };
 
 const SAFE_TOP = 270, SAFE_BOTTOM = 1920 - 420;
+
+/** The words sit in the optical middle of the safe area (a little above true centre), never in the UI bands. */
+const Block: React.FC<{ children: React.ReactNode; top?: number; bottom?: number }> = ({ children, top = SAFE_TOP, bottom = SAFE_BOTTOM - 120 }) => (
+  <div style={{ position: "absolute", left: 70, right: 70, top, height: bottom - top, display: "flex", flexDirection: "column", justifyContent: "center" }}>{children}</div>
+);
+
+/** Quiet moving backdrop for beats without a photo: a slow accent glow and a fine grid, so a text card never reads as a dead slide. */
+const Backdrop: React.FC<{ theme: Theme; seed?: number }> = ({ theme, seed = 0 }) => {
+  const f = useCurrentFrame();
+  const x = 50 + 22 * Math.sin((f + seed * 40) / 70), y = 42 + 14 * Math.cos((f + seed * 40) / 90);
+  const line = theme.dark ? "rgba(255,255,255,.045)" : "rgba(0,0,0,.05)";
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{ backgroundImage: `linear-gradient(${line} 2px, transparent 2px), linear-gradient(90deg, ${line} 2px, transparent 2px)`, backgroundSize: "90px 90px", backgroundPosition: `0 ${-f * 0.6}px` }} />
+      <AbsoluteFill style={{ background: `radial-gradient(circle at ${x}% ${y}%, ${theme.accent}${theme.dark ? "33" : "22"} 0%, transparent 55%)` }} />
+    </AbsoluteFill>
+  );
+};
 
 const useIn = (delay = 0, dur = 14) => {
   const f = useCurrentFrame();
@@ -89,11 +108,11 @@ const Hook: React.FC<{ b: Beat; theme: Theme }> = ({ b, theme }) => {
   const photo = !!b.image;
   return (
     <AbsoluteFill style={{ background: theme.bg }}>
-      {photo && <Photo img={b.image!} frames={b.frames} dim={0.42} />}
-      <div style={{ position: "absolute", left: 70, right: 70, top: SAFE_TOP + 180 }}>
-        <Kicker text={b.kicker} theme={theme} onPhoto={photo} />
+      {photo ? <Photo img={b.image!} frames={b.frames} dim={0.42} /> : <Backdrop theme={theme} />}
+      <Block>
+        <div><Kicker text={b.kicker} theme={theme} onPhoto={photo} /></div>
         <Words text={b.line || ""} size={104} theme={theme} font={theme.head} weight={900} per={2} highlight={b.highlight} color={photo ? "#fff" : undefined} shadow={photo} />
-      </div>
+      </Block>
       <Credit img={b.image} theme={theme} />
     </AbsoluteFill>
   );
@@ -104,10 +123,10 @@ const PhotoBeat: React.FC<{ b: Beat; theme: Theme }> = ({ b, theme }) => {
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       <Photo img={b.image} frames={b.frames} dim={0.3} />
-      <div style={{ position: "absolute", left: 70, right: 70, top: SAFE_TOP + 60 }}>
-        <Kicker text={b.kicker} theme={theme} onPhoto />
+      <Block>
+        <div><Kicker text={b.kicker} theme={theme} onPhoto /></div>
         <Words text={b.line || ""} size={78} theme={theme} font={theme.body} weight={800} highlight={b.highlight} color="#fff" shadow />
-      </div>
+      </Block>
       <Credit img={b.image} theme={theme} />
     </AbsoluteFill>
   );
@@ -123,41 +142,44 @@ const StatBeat: React.FC<{ b: Beat; theme: Theme }> = ({ b, theme }) => {
   if (m) {
     const target = parseFloat(m[2].replace(/,/g, "")), dec = (m[2].split(".")[1] || "").length;
     const n = target * s;
-    shown = m[1] + (dec ? n.toFixed(dec) : Math.round(n).toLocaleString("en-US")) + m[3];
+    // Group thousands only if the script did ("1962" is a year and stays "1962").
+    const grouped = m[2].includes(",");
+    shown = m[1] + (dec ? n.toFixed(dec) : grouped ? Math.round(n).toLocaleString("en-US") : String(Math.round(n))) + m[3];
   }
   return (
     <AbsoluteFill style={{ background: theme.bg }}>
-      {b.image && <><Photo img={b.image} frames={b.frames} dim={0.62} /><Credit img={b.image} theme={theme} /></>}
-      <div style={{ position: "absolute", left: 70, right: 70, top: SAFE_TOP + 200 }}>
-        <Kicker text={b.kicker} theme={theme} onPhoto={!!b.image} />
+      {b.image ? <><Photo img={b.image} frames={b.frames} dim={0.62} /><Credit img={b.image} theme={theme} /></> : <Backdrop theme={theme} seed={2} />}
+      <Block>
+        <div><Kicker text={b.kicker} theme={theme} onPhoto={!!b.image} /></div>
         <div style={{ fontFamily: theme.head, fontWeight: 900, fontSize: shown.length > 7 ? 170 : 230, lineHeight: 1, color: theme.accent, letterSpacing: -4 }}>{shown}</div>
         <div style={{ height: 30 }} />
         <Words text={b.label || ""} size={66} theme={theme} font={theme.body} weight={800} start={12} highlight={b.highlight} color={b.image ? "#fff" : undefined} />
-      </div>
+      </Block>
     </AbsoluteFill>
   );
 };
 
 const TextBeat: React.FC<{ b: Beat; theme: Theme }> = ({ b, theme }) => (
   <AbsoluteFill style={{ background: theme.bg }}>
-    <div style={{ position: "absolute", left: 70, right: 70, top: SAFE_TOP + 160 }}>
-      <Kicker text={b.kicker} theme={theme} />
+    <Backdrop theme={theme} seed={1} />
+    <Block>
+      <div><Kicker text={b.kicker} theme={theme} /></div>
       {(b.lines || [b.line || ""]).map((l, i) => (
         <div key={i} style={{ marginBottom: 40 }}>
           <Words text={l} size={i === 0 ? 84 : 70} theme={theme} font={i === 0 ? theme.head : theme.body} weight={i === 0 ? 900 : 700} start={i * 26} highlight={b.highlight} color={i > 0 ? theme.muted : undefined} />
         </div>
       ))}
-    </div>
+    </Block>
   </AbsoluteFill>
 );
 
-const Panel: React.FC<{ side: { image?: Img | null; label: string }; y: number; h: number; theme: Theme; frames: number; delay: number }> = ({ side, y, h, theme, frames, delay }) => {
+const Panel: React.FC<{ side: { image?: Img | null; label: string; highlight?: string[] }; y: number; h: number; theme: Theme; frames: number; delay: number }> = ({ side, y, h, theme, frames, delay }) => {
   const t = useIn(delay, 16);
   return (
     <div style={{ position: "absolute", left: 0, top: y, width: 1080, height: h, opacity: t, overflow: "hidden" }}>
-      {side.image ? <Photo img={side.image} frames={frames} dim={0.25} h={h} /> : <div style={{ position: "absolute", inset: 0, background: theme.muted, opacity: 0.25 }} />}
-      <div style={{ position: "absolute", left: 60, right: 60, bottom: 40 }}>
-        <Words text={side.label} size={64} theme={theme} font={theme.body} weight={800} start={delay + 6} color="#fff" shadow />
+      {side.image ? <Photo img={side.image} frames={frames} dim={0.25} h={h} /> : <div style={{ position: "absolute", inset: "30px 50px", borderRadius: 28, background: theme.dark ? "rgba(255,255,255,.06)" : "rgba(0,0,0,.04)", border: `3px solid ${theme.accent}55` }} />}
+      <div style={{ position: "absolute", left: side.image ? 60 : 100, right: side.image ? 60 : 100, bottom: side.image ? 40 : undefined, top: side.image ? undefined : 0, height: side.image ? undefined : h, display: "flex", flexDirection: "column", justifyContent: side.image ? "flex-end" : "center" }}>
+        <Words text={side.label} size={side.image ? 64 : 76} theme={theme} font={side.image ? theme.body : theme.head} weight={900} start={delay + 6} color={side.image ? "#fff" : undefined} shadow={!!side.image} highlight={side.highlight} />
       </div>
       {side.image && <div style={{ position: "absolute", left: 60, top: 26, fontFamily: FONTS.sans, fontSize: 22, color: "rgba(255,255,255,.75)" }}>{side.image.credit}</div>}
     </div>
@@ -166,6 +188,7 @@ const Panel: React.FC<{ side: { image?: Img | null; label: string }; y: number; 
 
 const CompareBeat: React.FC<{ b: Beat; theme: Theme }> = ({ b, theme }) => (
   <AbsoluteFill style={{ background: theme.bg }}>
+    <Backdrop theme={theme} seed={5} />
     <div style={{ position: "absolute", left: 70, right: 70, top: SAFE_TOP - 40 }}><Kicker text={b.kicker} theme={theme} /></div>
     <Panel side={b.left!} y={SAFE_TOP + 70} h={560} theme={theme} frames={b.frames} delay={0} />
     <div style={{ position: "absolute", left: 0, right: 0, top: SAFE_TOP + 630, height: 8, background: theme.accent }} />
@@ -177,15 +200,16 @@ const ListBeat: React.FC<{ b: Beat; theme: Theme }> = ({ b, theme }) => {
   const per = Math.max(18, Math.floor((b.frames - 20) / Math.max(1, (b.items || []).length)));
   return (
     <AbsoluteFill style={{ background: theme.bg }}>
-      <div style={{ position: "absolute", left: 70, right: 70, top: SAFE_TOP + 80 }}>
-        <Kicker text={b.kicker} theme={theme} />
+      <Backdrop theme={theme} seed={3} />
+      <Block>
+        <div><Kicker text={b.kicker} theme={theme} /></div>
         {b.line && <div style={{ marginBottom: 40 }}><Words text={b.line} size={72} theme={theme} font={theme.head} weight={900} /></div>}
         {(b.items || []).map((it, i) => (
           <Sequence key={i} from={10 + i * per} layout="none">
             <ListItem n={i + 1} text={it} theme={theme} />
           </Sequence>
         ))}
-      </div>
+      </Block>
     </AbsoluteFill>
   );
 };
@@ -201,11 +225,11 @@ const ListItem: React.FC<{ n: number; text: string; theme: Theme }> = ({ n, text
 
 const EndBeat: React.FC<{ b: Beat; theme: Theme }> = ({ b, theme }) => (
   <AbsoluteFill style={{ background: theme.bg }}>
-    {b.image && <Photo img={b.image} frames={b.frames} dim={0.55} />}
-    <div style={{ position: "absolute", left: 70, right: 70, top: SAFE_TOP + 260 }}>
-      <Kicker text={b.kicker} theme={theme} onPhoto={!!b.image} />
+    {b.image ? <Photo img={b.image} frames={b.frames} dim={0.55} /> : <Backdrop theme={theme} seed={4} />}
+    <Block>
+      <div><Kicker text={b.kicker} theme={theme} onPhoto={!!b.image} /></div>
       <Words text={b.line || ""} size={92} theme={theme} font={theme.head} weight={900} per={3} highlight={b.highlight} color={b.image ? "#fff" : undefined} shadow={!!b.image} />
-    </div>
+    </Block>
     <Credit img={b.image} theme={theme} />
   </AbsoluteFill>
 );
@@ -224,7 +248,17 @@ const Fade: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   return <AbsoluteFill style={{ opacity: t }}>{children}</AbsoluteFill>;
 };
 
+/** Hold the render until every face is loaded, so no frame is drawn in a fallback font. */
+const useFonts = () => {
+  const [h] = React.useState(() => delayRender("fonts"));
+  React.useEffect(() => {
+    const loads = ["500 40px Inter", "800 40px Inter", "900 40px Inter", "500 40px Oswald", "700 40px Oswald", "700 40px 'Playfair Display'", "900 40px 'Playfair Display'", "500 40px 'Space Grotesk'", "700 40px 'Space Grotesk'"].map((f) => document.fonts.load(f));
+    Promise.all(loads).then(() => continueRender(h)).catch(() => continueRender(h));
+  }, [h]);
+};
+
 export const Short: React.FC<ShortProps> = ({ theme: raw, beats }) => {
+  useFonts();
   const theme = { ...raw, head: FONTS[raw.head] || FONTS.sans, body: FONTS[raw.body] || FONTS.sans };
   let at = 0;
   const total = beats.reduce((a, b) => a + b.frames, 0);

@@ -1,0 +1,88 @@
+{
+ "id": "rival-lines-leicester-5000",
+ "channel_key": "rival-lines",
+ "channel_name": "Rival Lines",
+ "theme": "rival-lines",
+ "upload": {
+  "slot": "04",
+  "expect_channel": "Rival lines",
+  "category": "17"
+ },
+ "title": "A $72 Bet on Leicester City Paid $106,000",
+ "description": "Leicester City started the 2015-16 Premier League season at 5000-to-1. What the bookmakers paid when they won it.",
+ "tags": [
+  "Leicester City",
+  "5000-1",
+  "Premier League",
+  "2016",
+  "football",
+  "soccer",
+  "betting odds"
+ ],
+ "hashtags": [
+  "#Shorts",
+  "#LeicesterCity",
+  "#PremierLeague",
+  "#football"
+ ],
+ "sources": [
+  "https://www.cbssports.com/soccer/news/bookmakers-lose-114-million-thanks-to-5000-to-1-leicester-city"
+ ],
+ "beats": [
+  {
+   "type": "hook",
+   "kicker": "5000 to 1",
+   "line": "That's what bookmakers offered on Leicester City winning the Premier League.",
+   "highlight": [
+    "Leicester",
+    "City"
+   ],
+   "photo": {
+    "wiki": "2015–16 Leicester City F.C. season"
+   }
+  },
+  {
+   "type": "stat",
+   "kicker": "Ladbrokes",
+   "value": "$72",
+   "label": "One bet, settled early. It paid $106,000.",
+   "highlight": [
+    "$106,000."
+   ]
+  },
+  {
+   "type": "stat",
+   "value": "$3",
+   "label": "Another bet was left riding. It stood to pay $14,600.",
+   "highlight": [
+    "$14,600."
+   ]
+  },
+  {
+   "type": "text",
+   "lines": [
+    "By September, Ladbrokes had cut the odds to 1500 to 1.",
+    "Too late. 47 bets were already in."
+   ],
+   "highlight": [
+    "47"
+   ]
+  },
+  {
+   "type": "stat",
+   "value": "$11.4M",
+   "label": "what England's three biggest bookmakers stood to lose, together"
+  },
+  {
+   "type": "end",
+   "kicker": "May 2, 2016",
+   "line": "Leicester City clinched the title.",
+   "highlight": [
+    "clinched"
+   ],
+   "photo": {
+    "search": "Leicester City Premier League trophy 2016"
+   }
+  }
+ ]
+}

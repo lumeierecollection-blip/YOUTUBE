@@ -33,8 +33,12 @@ jobs:
         run: |
           echo "mode=$(tr -d '[:space:]' < platform/daily-shorts/MODE)" >> "$GITHUB_OUTPUT"
           D=$(tr -d '[:space:]' < platform/daily-shorts/DATE); echo "date=$D" >> "$GITHUB_OUTPUT"
-          S=$(ls platform/daily-shorts/days/$D/shorts/*.json 2>/dev/null | xargs -r -n1 basename | sed 's/\.json$//' | jq -R . | jq -cs . ); echo "shorts=${S:-[]}" >> "$GITHUB_OUTPUT"
-          [ -f platform/daily-shorts/ONLY ] && echo "shorts=$(jq -c . platform/daily-shorts/ONLY)" >> "$GITHUB_OUTPUT" || true
+          M=$(tr -d '[:space:]' < platform/daily-shorts/MODE)
+          # One matrix entry per Short spec: {id, slot}. ONLY (a JSON list of ids) narrows it; upload mode keeps only Shorts with a slot.
+          S=$(for f in platform/daily-shorts/days/$D/shorts/*.json; do [ -f "$f" ] && jq -c --arg id "$(basename "$f" .json)" '{id: $id, slot: (.upload.slot // "")}' "$f"; done | jq -cs '.')
+          [ -f platform/daily-shorts/ONLY ] && S=$(jq -c --argjson only "$(cat platform/daily-shorts/ONLY)" '[.[] | select(.id as $i | $only | index($i))]' <<< "$S")
+          [ "$M" = "upload" ] && S=$(jq -c '[.[] | select(.slot != "")]' <<< "$S")
+          echo "shorts=${S:-[]}" >> "$GITHUB_OUTPUT"; echo "matrix: $(jq length <<< "${S:-[]}") Shorts"
 
   analytics:
     needs: setup
@@ -234,3 +238,68 @@ jobs:
         run: |
           bash platform/daily-shorts/seal.sh out sealed analytics
           bash platform/daily-shorts/publish-data.sh sealed "${{ needs.setup.outputs.date }}/analytics-${{ github.run_id }}" "analytics ${{ needs.setup.outputs.date }} run ${{ github.run_id }} (sealed)"
+
+  build:
+    # render: silent render + checks + contact sheet. upload: the same render, then a PRIVATE upload to the spec's slot.
+    # Each Short renders and (in upload mode) uploads inside one job, so the video never leaves the runner except sealed.
+    needs: setup
+    if: (needs.setup.outputs.mode == 'render' || needs.setup.outputs.mode == 'upload') && needs.setup.outputs.shorts != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        short: ${{ fromJSON(needs.setup.outputs.shorts) }}
+    env:
+      D: ${{ needs.setup.outputs.date }}
+      ID: ${{ matrix.short.id }}
+      R: platform/daily-shorts/remotion
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/cache@v4
+        with:
+          path: platform/daily-shorts/remotion/node_modules
+          key: ds-remotion-${{ hashFiles('platform/daily-shorts/remotion/package.json') }}
+      - name: Install renderer
+        run: cd "$R" && npm install --no-audit --no-fund
+      - name: Prepare (photos, timing, description)
+        run: node platform/daily-shorts/prep.mjs "platform/daily-shorts/days/$D/shorts/$ID.json" "$R"
+      - name: Render silent 1080x1920
+        run: cd "$R" && npx remotion render src/index.ts SilentShort out/raw.mp4 --props=public/props.json --muted --concurrency=2 --log=error
+      - name: Strip any audio track and check the file
+        run: |
+          mkdir -p o
+          ffmpeg -loglevel error -y -i "$R/out/raw.mp4" -an -c:v copy -movflags +faststart o/short.mp4
+          ffprobe -v error -show_entries stream=codec_type,width,height:format=duration -of json o/short.mp4 > o/probe.json
+          jq '{audio_streams: ([.streams[] | select(.codec_type=="audio")] | length), width: ([.streams[] | select(.codec_type=="video")][0].width), height: ([.streams[] | select(.codec_type=="video")][0].height), seconds: (.format.duration|tonumber)}' o/probe.json > o/qa.json
+          jq --slurpfile c "$R/credits.json" '. + {photos: ($c[0].credits|length), photos_missing: ($c[0].missing|length)}' o/qa.json > o/qa2.json && mv o/qa2.json o/qa.json
+          cat o/qa.json | jq -c '{audio_streams, width, height, seconds, photos, photos_missing}'
+          jq -e '.audio_streams == 0 and .width == 1080 and .height == 1920 and .seconds >= 10 and .seconds <= 59' o/qa.json
+          cp "$R/meta.json" "$R/credits.json" "$R/public/props.json" o/
+      - name: Contact sheet (one frame from the middle of every beat)
+        run: |
+          mkdir -p o/frames; t=0; i=0
+          for f in $(jq -r '.beats[].frames' o/props.json); do i=$((i+1)); mid=$(awk "BEGIN{print ($t + $f/2)/30}"); ffmpeg -loglevel error -y -ss "$mid" -i o/short.mp4 -frames:v 1 -vf scale=360:-1 "o/frames/$(printf %02d $i).jpg"; t=$((t+f)); done
+          ffmpeg -loglevel error -y -pattern_type glob -i 'o/frames/*.jpg' -vf "tile=6x2:padding=8:color=white" -frames:v 1 o/contact.jpg
+      - name: Upload PRIVATE
+        if: needs.setup.outputs.mode == 'upload' && matrix.short.slot != ''
+        env:
+          SLOT_ID: ${{ secrets[format('CHANNEL_{0}_CLIENT_ID', matrix.short.slot)] }}
+          SLOT_SECRET: ${{ secrets[format('CHANNEL_{0}_CLIENT_SECRET', matrix.short.slot)] }}
+          SLOT_TOKEN: ${{ secrets[format('CHANNEL_{0}_REFRESH_TOKEN', matrix.short.slot)] }}
+          S: ${{ matrix.short.slot }}
+        run: |
+          export CHANNEL_${S}_CLIENT_ID="$SLOT_ID" CHANNEL_${S}_CLIENT_SECRET="$SLOT_SECRET" CHANNEL_${S}_REFRESH_TOKEN="$SLOT_TOKEN"
+          SPEC="platform/daily-shorts/days/$D/shorts/$ID.json"
+          node platform/daily-shorts/upload.mjs o/short.mp4 o/meta.json "$S" "$(jq -r .upload.expect_channel "$SPEC")" "$(jq -r '.upload.category // "27"' "$SPEC")" o/upload-record.json
+      - name: Seal and commit to daily-shorts-data
+        if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          [ -d o ] || exit 0
+          rm -rf o/frames
+          bash platform/daily-shorts/seal.sh o sealed "$ID"
+          bash platform/daily-shorts/publish-data.sh sealed "$D/${{ needs.setup.outputs.mode }}-${{ github.run_id }}" "${{ needs.setup.outputs.mode }} $D $ID run ${{ github.run_id }} (sealed)"
