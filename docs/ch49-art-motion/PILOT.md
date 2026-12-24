@@ -101,3 +101,23 @@ for a vertical frame). `ch49-marvel/remotion/artmotion.tsx` draws them on canvas
 render (no second renderer): four-colour print with misregistration and halftone (`CL.halftone`), Ben-Day screens
 (`PAINT.dotPattern`), Kirby krackle, focus lines, impact stars and block lettering ported from the 27_kirby and 13_pop
 recipes. Voice, timing, captions, SFX, music, finish and QA are the betrayed-marvel pipeline.
+
+## Rebuild of the other three Marvel Shorts (24 Dec 2026)
+
+Owner: "Rebuild all three" and "Just make sure years are pronounced as years". Years are written in words in every
+narration (nineteen sixty-nine, twenty twenty-eight); the final transcripts hear them as 1969 and 2028.
+
+| Short | Folder | Render run | Length | Claims | Notes |
+|---|---|---|---|---|---|
+| Adamantium pilot, re-render | ch49-adamantium | 51471473397 | 26.21 s | 15/15 found | "nineteen sixty-nine" spoken |
+| Ultron in VisionQuest | ch49-ultron | 51473543534 | 23.44 s | 6 found, 2 unreachable (Marvel.com refuses the runner; checked by hand on the scout's saved copy) | |
+| VisionQuest on the timeline | ch49-timeline | 51473543534 | 23.41 s | 5 found, 1 unreachable (Marvel.com; checked by hand) | GamesRadar's 2028 labelled as GamesRadar's reading |
+| Spider-Man 5 has no date | ch49-spiderman5 | 51473543534 | 28.19 s | 11/11 found | films with no official picture shown as typed title cards |
+
+All four: 1080x1920, 30 fps, about -16.3 LUFS, audio check passed (no other voice, no speech in SFX, music stem clean).
+Pages are described as data in ch49-marvel/remotion/comicpage.tsx. Pictures from scout run 51468440301 (inspected on the
+contact sheets; rejected and missing pictures listed in each channel.mjs). Hook scores in hooks-rebuild-scored.json; the
+Spider-Man 5 hook says "superhero movies" rather than the scored "Marvel movies", since The Direct's six include Sony's
+Spider-Verse film. Frame review led to a second cut (10d5230) so no page sits half-empty while the voice talks.
+Still weak: no VisionQuest footage exists on Disney's pages (stills only); the two Spider-Man 5 list pages open on about a
+second of empty page; the narrator says Matalas as "muh-TAL-us". Nothing uploaded, published or merged.
