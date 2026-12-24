@@ -61,7 +61,7 @@ const G = {
   nod: [{ u: 0.2, headPitch: 0.16 }, { u: 0.42, headPitch: -0.03 }, { u: 0.62, headPitch: 0.13 }, { u: 0.82, headPitch: 0 }],
   smallNod: [{ u: 0.3, headPitch: 0.1 }, { u: 0.7, headPitch: 0 }],
   shake: [{ u: 0.2, headTurn: 0.22 }, { u: 0.4, headTurn: -0.22 }, { u: 0.6, headTurn: 0.18 }, { u: 0.8, headTurn: -0.06 }],
-  wave: [{ u: 0.1, N: [14, -160, 40, "relaxed"] }, { u: 0.36, N: [24, 60, 140, "open"], headTilt: 0.06 }, { u: 0.48, N: [44, 92, 136, "open"] }, { u: 0.6, N: [8, 96, 142, "open"] }, { u: 0.72, N: [42, 92, 136, "open"] }, { u: 0.84, N: [20, 86, 140, "open"] }],
+  wave: [{ u: 0.1, N: [14, -160, 40, "relaxed"] }, { u: 0.42, N: [24, 60, 140, "open"], headTilt: 0.06 }, { u: 0.48, N: [44, 92, 136, "open"] }, { u: 0.6, N: [8, 96, 142, "open"] }, { u: 0.72, N: [42, 92, 136, "open"] }, { u: 0.84, N: [20, 86, 140, "open"] }],
   rubFace: [{ u: 0.12, lean: -0.04, shrug: 0.2 }, { u: 0.36, N: [-34, 56, 50, "open"], F: [-34, 56, 50, "open"], lean: 0.14, headPitch: 0.24, shrug: 0.4 }, { u: 0.45, N: [-34, 46, 52, "open"], F: [-34, 62, 48, "open"] }, { u: 0.6, N: [-34, 60, 48, "open"], F: [-34, 46, 52, "open"] }, { u: 0.78, N: [-34, 40, 54, "open"], F: [-34, 42, 54, "open"], headPitch: 0.3, lean: 0.16, shrug: 0.5 }],
   exhale: [{ u: 0.3, shrug: 0.55, chestUp: 5, headPitch: -0.06 }, { u: 0.62, shrug: -0.35, chestUp: -5, headPitch: -0.12, lean: -0.06 }, { u: 0.85, shrug: -0.15, chestUp: -2, headPitch: -0.05 }],
   startle: [{ u: 0.1, shrug: 0.85, lean: -0.13, headPitch: -0.12, widen: 0.6, chestUp: 5 }, { u: 0.35, shrug: 0.4, lean: -0.06, headPitch: -0.04, widen: 0.3 }, { u: 0.7, shrug: 0.1, lean: 0, widen: 0.1 }],
