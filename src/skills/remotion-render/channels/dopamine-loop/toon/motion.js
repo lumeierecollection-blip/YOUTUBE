@@ -285,7 +285,7 @@ export function evalActor(actor, t) {
     const u = (t - gs.t) / gs.dur; if (u < 0 || u > 1) continue;
     if (G[gs.g] === "type") { const k = Math.sin(Math.PI * u) ** 0.5; pose.handL = [pose.handL[0], pose.handL[1] + Math.max(0, Math.sin(t * 26 + 1)) * 6 * k, pose.handL[2]]; pose.handR = [pose.handR[0], pose.handR[1] + Math.max(0, Math.sin(t * 29 + 2.4)) * 6 * k, pose.handR[2]]; continue; }
     const keys = G[gs.g]; if (!keys) continue;
-    const ret = Math.min(0.45, Math.max(0.16, 0.36 / gs.dur)), env = 1 - smooth(seg(u, 1 - ret, 1)); // the first key starts from the current pose; the return gets at least 0.36 s
+    const ret = Math.min(0.5, Math.max(0.16, 0.46 / gs.dur)), env = 1 - smooth(seg(u, 1 - ret, 1)); // the first key starts from the current pose; the return gets at least 0.36 s
     const uk = u / (1 - ret) * 0.84; // keys were authored on 0..0.84; squeeze them in front of the return
     // each channel moves through its keys on a Catmull-Rom curve (velocity carries through the keys, no stop at every key),
     // easing out of the current pose at the start and holding the last key until the return
