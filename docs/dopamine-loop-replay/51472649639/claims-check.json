@@ -1,0 +1,248 @@
+{
+ "slug": "dopamine-loop-replay",
+ "checked": "2026-12-24T00:25:28.768Z",
+ "ok": true,
+ "problems": [],
+ "claims": [
+  {
+   "beat": "R07",
+   "src": "RACH00",
+   "status": "correlation",
+   "ok": true,
+   "excerpt": "such processing occurs commonly after an anxiety-evoking or embarrassing social event",
+   "note": ""
+  },
+  {
+   "beat": "R07",
+   "src": "RACH00",
+   "status": "correlation",
+   "ok": true,
+   "excerpt": "The recollections of the social event tended to be recurrent and intrusive, interfering with concentration",
+   "note": ""
+  },
+  {
+   "beat": "R08",
+   "src": "RACH00",
+   "status": "correlation",
+   "ok": true,
+   "excerpt": "post-event processing scores were significantly correlated (r = 0.40) with social anxiety",
+   "note": ""
+  },
+  {
+   "beat": "R08",
+   "src": "RACH00",
+   "status": "correlation",
+   "ok": true,
+   "excerpt": "Post-event processing was associated with the avoidance of similar social situations",
+   "note": "association only"
+  },
+  {
+   "beat": "R10",
+   "src": "FLYNN25",
+   "status": "review",
+   "ok": true,
+   "excerpt": "is related to negative memory biases",
+   "note": ""
+  },
+  {
+   "beat": "R10",
+   "src": "FLYNN25",
+   "status": "review",
+   "ok": true,
+   "excerpt": "is bi-directionally related to worsening performance appraisals",
+   "note": "links in both directions; not a single causal chain"
+  },
+  {
+   "beat": "R11",
+   "src": "FLYNN25",
+   "status": "review",
+   "ok": true,
+   "excerpt": "post-event processing is more frequent after performance situations than social interactions",
+   "note": ""
+  },
+  {
+   "beat": "R13",
+   "src": "GIL00",
+   "status": "experiment",
+   "ok": true,
+   "excerpt": "participants who were asked to don a T-shirt depicting either a flattering or potentially embarrassing image overestimated the number of observers who would be able to recall what was pictured on the shirt",
+   "note": ""
+  },
+  {
+   "beat": "R14",
+   "src": "GIL00",
+   "status": "experiment",
+   "ok": true,
+   "excerpt": "participants in a group discussion overestimated how prominent their positive and negative utterances were to their fellow discussants",
+   "note": ""
+  },
+  {
+   "beat": "R14",
+   "src": "GIL00",
+   "status": "interpretation",
+   "ok": true,
+   "excerpt": "people appear to anchor on their own rich phenomenological experience and then adjust--insufficiently--to take into account the perspective of others",
+   "note": "the authors' account, supported in Studies 4 and 5"
+  },
+  {
+   "beat": "R15",
+   "src": "SAV01",
+   "status": "experiment",
+   "ok": true,
+   "excerpt": "anticipated being judged more harshly by others than they actually were",
+   "note": ""
+  },
+  {
+   "beat": "R15",
+   "src": "SAV01",
+   "status": "experiment",
+   "ok": true,
+   "excerpt": "These exaggerated fears were produced, in part, by the actors' tendency to be inordinately focused on their misfortunes",
+   "note": ""
+  },
+  {
+   "beat": "R18",
+   "src": "BOOTH18",
+   "status": "experiment",
+   "ok": true,
+   "excerpt": "following interactions, people systematically underestimated how much their conversation partners liked them",
+   "note": "design summarised; the rating method is described in the full paper"
+  },
+  {
+   "beat": "R19",
+   "src": "BOOTH18",
+   "status": "experiment",
+   "ok": true,
+   "excerpt": "people systematically underestimated how much their conversation partners liked them and enjoyed their company, an illusion we call the liking gap",
+   "note": ""
+  },
+  {
+   "beat": "R20",
+   "src": "BOOTH18",
+   "status": "experiment",
+   "ok": true,
+   "excerpt": "We observed the liking gap as strangers got acquainted in the laboratory, as first-year college students got to know their dorm mates, and as formerly unacquainted members of the general public got to know each other during a personal development workshop",
+   "note": ""
+  },
+  {
+   "beat": "R20",
+   "src": "BOOTH18",
+   "status": "experiment",
+   "ok": true,
+   "excerpt": "even lasted for several months, as college dorm mates developed new relationships",
+   "note": ""
+  },
+  {
+   "beat": "R21",
+   "src": "BOOTH18",
+   "status": "experiment",
+   "ok": true,
+   "excerpt": "Our studies suggest that after people have conversations, they are liked more than they know",
+   "note": "applied to the story as a likelihood, not a certainty"
+  },
+  {
+   "beat": "R22",
+   "src": "COON22",
+   "status": "experiment",
+   "ok": true,
+   "excerpt": "people would systematically underestimate how much their conversation partners think about them following interactions",
+   "note": ""
+  },
+  {
+   "beat": "R23",
+   "src": "COON22",
+   "status": "experiment",
+   "ok": true,
+   "excerpt": "field conversations in a dining hall (Study 1), \"getting acquainted\" conversations in the lab (Study 2), intimate conversations among friends (Study 3), and arguments between romantic partners (Study 4)",
+   "note": ""
+  },
+  {
+   "beat": "R23",
+   "src": "COON22",
+   "status": "experiment",
+   "ok": true,
+   "excerpt": "as people's thoughts had more time to accumulate after a conversation (Study 6)",
+   "note": ""
+  },
+  {
+   "beat": "R23",
+   "src": "COON22",
+   "status": "correlation",
+   "ok": true,
+   "excerpt": "the thought gap was moderated by trait rumination",
+   "note": "direction not stated in the abstract, so the script only says 'linked to'"
+  },
+  {
+   "beat": "R24",
+   "src": "COON22",
+   "status": "interpretation",
+   "ok": true,
+   "excerpt": "the asymmetric availability of one's own thoughts compared with others' thoughts",
+   "note": "the authors' proposed mechanism"
+  },
+  {
+   "beat": "R25",
+   "src": "COON22",
+   "status": "experiment",
+   "ok": true,
+   "excerpt": "the thought gap decreased when people were prompted to reflect on their conversation partners' thoughts (Study 5)",
+   "note": ""
+  },
+  {
+   "beat": "R27",
+   "src": "KROSS05",
+   "status": "experiment",
+   "ok": true,
+   "excerpt": "following the recall of an anger-eliciting interpersonal experience",
+   "note": ""
+  },
+  {
+   "beat": "R27",
+   "src": "KROSS05",
+   "status": "experiment",
+   "ok": true,
+   "excerpt": "A why focus on emotions from a self-distanced perspective (distanced-why strategy) was expected to enable \"cool,\" reflective processing of emotions, in which individuals can focus on their experience without reactivating excessive \"hot\" negative affect. Findings were consistent with this hypothesis",
+   "note": ""
+  },
+  {
+   "beat": "R28",
+   "src": "KROSS08",
+   "status": "experiment",
+   "ok": true,
+   "excerpt": "Participants in the distanced-analysis group focused less on recounting their experience and more on reconstruing it",
+   "note": ""
+  },
+  {
+   "beat": "R28",
+   "src": "KROSS08",
+   "status": "experiment",
+   "ok": true,
+   "excerpt": "both 1 day and 7 days after the experimental manipulations, participants in the distanced-analysis group remained buffered against depressed affect and reported experiencing fewer recurring thoughts about their depression experience over time compared to both the immersed-analysis and distraction groups",
+   "note": ""
+  },
+  {
+   "beat": "R28b",
+   "src": "AYDUK10",
+   "status": "correlation",
+   "ok": true,
+   "excerpt": "the more participants spontaneously self-distanced while reflecting on negative memories, the less emotional (Studies 1-3) and cardiovascular (Study 2) reactivity they displayed in the short term",
+   "note": ""
+  },
+  {
+   "beat": "R28b",
+   "src": "AYDUK10",
+   "status": "correlation",
+   "ok": true,
+   "excerpt": "spontaneous self-distancing was associated with more problem-solving behavior and less reciprocation of negativity during conflicts among couples in ongoing relationships (Study 3)",
+   "note": ""
+  },
+  {
+   "beat": "R33",
+   "src": "BOOTH18",
+   "status": "experiment",
+   "ok": true,
+   "excerpt": "they are liked more than they know",
+   "note": "bookend of the hook, stated as 'probably'"
+  }
+ ]
+}
