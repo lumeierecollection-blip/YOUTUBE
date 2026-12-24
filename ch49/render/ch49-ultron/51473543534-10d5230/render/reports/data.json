@@ -1,0 +1,467 @@
+{
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "You'd think Ultron died in Age of Ultron.",
+      "start": 0,
+      "end": 3.08,
+      "b": {
+        "ul": 0.5,
+        "di": 0.76,
+        "ag": 1.72
+      },
+      "credit": "MARVEL STUDIOS · AGE OF ULTRON VIA MARVEL.COM",
+      "pics": [
+        "ultron"
+      ],
+      "said": [
+        "ul",
+        "di",
+        "ag"
+      ]
+    },
+    {
+      "id": "copy",
+      "text": "Vision kept a copy of him in a digital prison.",
+      "start": 3.08,
+      "end": 6.2,
+      "b": {
+        "vi": 0.02,
+        "co": 0.72,
+        "pr": 1.92
+      },
+      "credit": "MARVEL TELEVISION · VISIONQUEST STILL VIA SYFY",
+      "pics": [
+        "prison"
+      ],
+      "said": [
+        "vi",
+        "co",
+        "pr"
+      ]
+    },
+    {
+      "id": "back",
+      "text": "Now James Spader is back as Ultron, inside Vision's head.",
+      "start": 6.2,
+      "end": 10.58,
+      "b": {
+        "sp": 0.36,
+        "ul": 1.64,
+        "in": 2,
+        "he": 3.38
+      },
+      "credit": "MARVEL TELEVISION · VISIONQUEST ART VIA DISNEY+  ·  MARVEL TELEVISION · VISIONQUEST VIA MARVEL.COM",
+      "pics": [
+        "duo",
+        "gem"
+      ],
+      "said": [
+        "sp",
+        "ul",
+        "in",
+        "he"
+      ]
+    },
+    {
+      "id": "wanda",
+      "text": "Without Wanda, showrunner Terry Matalas needed someone really strong for Vision to play off.",
+      "start": 10.58,
+      "end": 16.32,
+      "b": {
+        "wa": 0.04,
+        "ma": 1.56,
+        "st": 3.38,
+        "vi": 4.2
+      },
+      "credit": "MARVEL STUDIOS · WANDAVISION POSTER VIA MARVEL.COM  ·  MARVEL STUDIOS · VISION VIA MARVEL.COM",
+      "pics": [
+        "wv",
+        "vis"
+      ],
+      "said": [
+        "wa",
+        "ma",
+        "st",
+        "vi"
+      ]
+    },
+    {
+      "id": "milli",
+      "text": "He says he picked Spader within a millisecond.",
+      "start": 16.32,
+      "end": 18.76,
+      "b": {
+        "pi": 0.5,
+        "sp": 0.7,
+        "mi": 1.64
+      },
+      "credit": "MARVEL TELEVISION · VISIONQUEST ART VIA DISNEY+",
+      "pics": [
+        "duo"
+      ],
+      "said": [
+        "pi",
+        "sp",
+        "mi"
+      ]
+    },
+    {
+      "id": "loop",
+      "text": "So Vision's hardest fight is with the mind that built him.",
+      "start": 18.76,
+      "end": 23.44,
+      "b": {
+        "vi": 0.24,
+        "fi": 1.06,
+        "mi": 2.08,
+        "bu": 2.68
+      },
+      "credit": "MARVEL TELEVISION · VISIONQUEST ART VIA DISNEY+",
+      "pics": [
+        "duo"
+      ],
+      "said": [
+        "vi",
+        "fi",
+        "mi",
+        "bu"
+      ]
+    }
+  ],
+  "photos": {
+    "ultron": {
+      "aspect": 1.0227,
+      "kind": "photo"
+    },
+    "prison": {
+      "aspect": 1.4984,
+      "kind": "photo"
+    },
+    "duo": {
+      "aspect": 1.7778,
+      "kind": "photo"
+    },
+    "gem": {
+      "aspect": 1.7808,
+      "kind": "photo"
+    },
+    "wv": {
+      "aspect": 0.6749,
+      "kind": "photo"
+    },
+    "vis": {
+      "aspect": 1.0227,
+      "kind": "photo"
+    }
+  },
+  "words": [
+    {
+      "text": "You'd",
+      "start": 0,
+      "end": 0.32
+    },
+    {
+      "text": "think",
+      "start": 0.32,
+      "end": 0.5
+    },
+    {
+      "text": "Ultron",
+      "start": 0.5,
+      "end": 0.76
+    },
+    {
+      "text": "died",
+      "start": 0.76,
+      "end": 1.5
+    },
+    {
+      "text": "in",
+      "start": 1.5,
+      "end": 1.72
+    },
+    {
+      "text": "Age",
+      "start": 1.72,
+      "end": 1.98
+    },
+    {
+      "text": "of",
+      "start": 1.98,
+      "end": 2.12
+    },
+    {
+      "text": "Ultron.",
+      "start": 2.12,
+      "end": 2.34
+    },
+    {
+      "text": "Vision",
+      "start": 3.1,
+      "end": 3.2
+    },
+    {
+      "text": "kept",
+      "start": 3.2,
+      "end": 3.58
+    },
+    {
+      "text": "a",
+      "start": 3.58,
+      "end": 3.8
+    },
+    {
+      "text": "copy",
+      "start": 3.8,
+      "end": 4.2
+    },
+    {
+      "text": "of",
+      "start": 4.2,
+      "end": 4.42
+    },
+    {
+      "text": "him",
+      "start": 4.42,
+      "end": 4.56
+    },
+    {
+      "text": "in",
+      "start": 4.56,
+      "end": 4.72
+    },
+    {
+      "text": "a",
+      "start": 4.72,
+      "end": 4.78
+    },
+    {
+      "text": "digital",
+      "start": 4.78,
+      "end": 5
+    },
+    {
+      "text": "prison.",
+      "start": 5,
+      "end": 5.54
+    },
+    {
+      "text": "Now",
+      "start": 6.22,
+      "end": 6.22
+    },
+    {
+      "text": "James",
+      "start": 6.22,
+      "end": 6.56
+    },
+    {
+      "text": "Spader",
+      "start": 6.56,
+      "end": 7.1
+    },
+    {
+      "text": "is",
+      "start": 7.1,
+      "end": 7.34
+    },
+    {
+      "text": "back",
+      "start": 7.34,
+      "end": 7.62
+    },
+    {
+      "text": "as",
+      "start": 7.62,
+      "end": 7.84
+    },
+    {
+      "text": "Ultron,",
+      "start": 7.84,
+      "end": 8.2
+    },
+    {
+      "text": "inside",
+      "start": 8.2,
+      "end": 8.68
+    },
+    {
+      "text": "Vision's",
+      "start": 8.68,
+      "end": 9.58
+    },
+    {
+      "text": "head.",
+      "start": 9.58,
+      "end": 9.78
+    },
+    {
+      "text": "Without",
+      "start": 10.6,
+      "end": 10.62
+    },
+    {
+      "text": "Wanda,",
+      "start": 10.62,
+      "end": 11.04
+    },
+    {
+      "text": "showrunner",
+      "start": 11.48,
+      "end": 11.78
+    },
+    {
+      "text": "Terry",
+      "start": 11.78,
+      "end": 12.14
+    },
+    {
+      "text": "Matalas",
+      "start": 12.14,
+      "end": 12.68
+    },
+    {
+      "text": "needed",
+      "start": 12.68,
+      "end": 13.14
+    },
+    {
+      "text": "someone",
+      "start": 13.14,
+      "end": 13.56
+    },
+    {
+      "text": "really",
+      "start": 13.56,
+      "end": 13.96
+    },
+    {
+      "text": "strong",
+      "start": 13.96,
+      "end": 14.44
+    },
+    {
+      "text": "for",
+      "start": 14.44,
+      "end": 14.78
+    },
+    {
+      "text": "Vision",
+      "start": 14.78,
+      "end": 15.02
+    },
+    {
+      "text": "to",
+      "start": 15.02,
+      "end": 15.32
+    },
+    {
+      "text": "play",
+      "start": 15.32,
+      "end": 15.5
+    },
+    {
+      "text": "off.",
+      "start": 15.5,
+      "end": 15.78
+    },
+    {
+      "text": "He",
+      "start": 16.34,
+      "end": 16.44
+    },
+    {
+      "text": "says",
+      "start": 16.44,
+      "end": 16.62
+    },
+    {
+      "text": "he",
+      "start": 16.62,
+      "end": 16.82
+    },
+    {
+      "text": "picked",
+      "start": 16.82,
+      "end": 17.02
+    },
+    {
+      "text": "Spader",
+      "start": 17.02,
+      "end": 17.54
+    },
+    {
+      "text": "within",
+      "start": 17.54,
+      "end": 17.78
+    },
+    {
+      "text": "a",
+      "start": 17.78,
+      "end": 17.96
+    },
+    {
+      "text": "millisecond.",
+      "start": 17.96,
+      "end": 18.56
+    },
+    {
+      "text": "So",
+      "start": 18.78,
+      "end": 19
+    },
+    {
+      "text": "Vision's",
+      "start": 19,
+      "end": 19.52
+    },
+    {
+      "text": "hardest",
+      "start": 19.52,
+      "end": 19.82
+    },
+    {
+      "text": "fight",
+      "start": 19.82,
+      "end": 20.28
+    },
+    {
+      "text": "is",
+      "start": 20.28,
+      "end": 20.56
+    },
+    {
+      "text": "with",
+      "start": 20.56,
+      "end": 20.72
+    },
+    {
+      "text": "the",
+      "start": 20.72,
+      "end": 20.84
+    },
+    {
+      "text": "mind",
+      "start": 20.84,
+      "end": 21.08
+    },
+    {
+      "text": "that",
+      "start": 21.08,
+      "end": 21.44
+    },
+    {
+      "text": "built",
+      "start": 21.44,
+      "end": 21.66
+    },
+    {
+      "text": "him.",
+      "start": 21.66,
+      "end": 21.9
+    }
+  ],
+  "fps": 30,
+  "duration": 23.44
+}

@@ -1,0 +1,31 @@
+{
+  "engine": "SousekiL/vox-style-video (Remotion 4.0.537), paper/grain/mark primitives from its src/collage modules",
+  "look": "art-motion comic documentary: official VisionQuest, Age of Ultron and WandaVision pictures printed as four-colour comic panels; Ultron steel and red, Vision cold white and cyan, Wanda's poster turns grey when the narration says she is gone",
+  "scene_pictures": [
+    [
+      "ultron"
+    ],
+    [
+      "prison"
+    ],
+    [
+      "duo",
+      "gem"
+    ],
+    [
+      "wv",
+      "vis"
+    ],
+    [
+      "duo"
+    ],
+    [
+      "duo"
+    ]
+  ],
+  "one_file_in_two_slots": false,
+  "remotion_command": "remotion render src/nrp/index.ts NrpShort /home/runner/work/_temp/out/render/reports/remotion-raw.mp4 --concurrency=2 --timeout=180000 --pixel-format=yuv420p --log=info",
+  "frames": 703,
+  "fps": 30,
+  "console": []
+}

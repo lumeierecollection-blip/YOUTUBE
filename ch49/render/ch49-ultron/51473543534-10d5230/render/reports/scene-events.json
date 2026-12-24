@@ -1,0 +1,82 @@
+[
+  {
+    "kind": "paper",
+    "t": 0.05,
+    "label": "the panel prints in",
+    "visual": "Ultron's panel prints in",
+    "why": "tied to the visual event named",
+    "level": 0.3
+  },
+  {
+    "kind": "lowhit",
+    "t": 0.71,
+    "label": "died",
+    "visual": "DEACTIVATED stamp lands, page shakes",
+    "why": "tied to the visual event named",
+    "level": 0.45
+  },
+  {
+    "kind": "paper",
+    "t": 2.93,
+    "label": "the still prints in",
+    "visual": "Ultron's body in the glass room",
+    "why": "tied to the visual event named",
+    "level": 0.3
+  },
+  {
+    "kind": "snap",
+    "t": 4.95,
+    "label": "prison",
+    "visual": "DIGITAL PRISON stamp",
+    "why": "tied to the visual event named",
+    "level": 0.4
+  },
+  {
+    "kind": "ink",
+    "t": 6.56,
+    "label": "caption",
+    "visual": "James Spader caption types on",
+    "why": "tied to the visual event named",
+    "dur": 0.5
+  },
+  {
+    "kind": "lowhit",
+    "t": 9.53,
+    "label": "inside his head",
+    "visual": "Vision's forehead glows red",
+    "why": "tied to the visual event named",
+    "level": 0.4
+  },
+  {
+    "kind": "snap",
+    "t": 10.57,
+    "label": "no Wanda",
+    "visual": "NO WANDA stamp, the poster greys",
+    "why": "tied to the visual event named",
+    "level": 0.4
+  },
+  {
+    "kind": "ink",
+    "t": 13.96,
+    "label": "the quote",
+    "visual": "Matalas quote box",
+    "why": "tied to the visual event named",
+    "dur": 0.6
+  },
+  {
+    "kind": "lowhit",
+    "t": 17.91,
+    "label": "millisecond",
+    "visual": "A MILLISECOND lettering",
+    "why": "tied to the visual event named",
+    "level": 0.5
+  },
+  {
+    "kind": "ink",
+    "t": 20.84,
+    "label": "the thread",
+    "visual": "a red line draws from Ultron to Vision",
+    "why": "tied to the visual event named",
+    "dur": 0.6
+  }
+]
