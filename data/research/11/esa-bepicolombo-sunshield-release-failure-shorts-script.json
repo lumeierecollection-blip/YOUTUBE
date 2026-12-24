@@ -1,0 +1,81 @@
+{
+  "channel_id": "11",
+  "topic_slug": "esa-bepicolombo-sunshield-release-failure",
+  "format": "shorts",
+  "hook": "The $2 billion BepiColombo mission to Mercury hit a silent, critical failure.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "The $2 billion BepiColombo mission to Mercury hit a silent, critical failure.",
+      "visual_cue": "Close up of the BepiColombo spacecraft in deep space with Mercury visible in the distance.",
+      "sfx_cue": "Low, resonant cinematic bass pulse.",
+      "b_roll": [
+        "Digital rendering of BepiColombo approaching Mercury"
+      ],
+      "text_overlay": {
+        "text": "$2 Billion Mission Failure"
+      },
+      "transition_out": "Fade to black"
+    },
+    {
+      "id": "setup",
+      "voiceover": "On December 16, 2026, the European Space Agency initiated the separation of the MOSIF sunshield. Airbus Defense and Space built this shield to protect the Mio probe. Why does the shield remain attached to the craft?",
+      "visual_cue": "Technical schematics showing the MOSIF sunshield attached to the Mio probe.",
+      "sfx_cue": "Mechanical clicking sounds transitioning into an alarm.",
+      "b_roll": [
+        "Diagram of BepiColombo and MOSIF sunshield",
+        "Technical CAD model of Mio probe"
+      ],
+      "text_overlay": {
+        "text": "Separation Sequence Failed"
+      },
+      "transition_out": "Cross dissolve"
+    },
+    {
+      "id": "rehook",
+      "voiceover": "Indirect observables confirmed the shield never detached, despite telemetry reporting a successful separation.",
+      "visual_cue": "Data streams and telemetry readouts flickering on a dark monitor.",
+      "sfx_cue": "Digital static and interference noise.",
+      "b_roll": [
+        "Telemetry data visualization",
+        "European Space Agency control room screen"
+      ],
+      "text_overlay": {
+        "text": "Telemetry vs. Reality"
+      },
+      "transition_out": "Glitch effect"
+    },
+    {
+      "id": "payoff",
+      "voiceover": "This issue follows a November software fault that limited the Mercury orbit insertion burn to 77 percent velocity. Engineers at the European Space Agency are assessing the impact on the $2 billion project.",
+      "visual_cue": "Simulation of the BepiColombo spacecraft orbiting Mercury in a wide, irregular path.",
+      "sfx_cue": "Tense, rising orchestral swell.",
+      "b_roll": [
+        "Orbital mechanics simulation of BepiColombo",
+        "Mercury seen from space"
+      ],
+      "text_overlay": {
+        "text": "75-Hour Orbit Trapped"
+      },
+      "transition_out": "Slow zoom in"
+    },
+    {
+      "id": "close",
+      "voiceover": "A singular piece of metal now dictates the fate of BepiColombo.",
+      "visual_cue": "Slow-motion shot of the sunshield structure drifting against the vast darkness of space.",
+      "sfx_cue": "Fading ambient space echo.",
+      "b_roll": [
+        "Conceptual animation of the sunshield in orbit"
+      ],
+      "text_overlay": {
+        "text": "Mission at a Crossroads"
+      },
+      "transition_out": "Fade to black"
+    }
+  ],
+  "sources_used": [
+    "https://arstechnica.com/space/2026/12/europes-bepicolombo-spacecraft-finds-another-obstacle-on-rocky-ride-to-mercury",
+    "https://www.theregister.com/science/2026/12/21/esa-bepicolombo-suffers-sunshield-attachment-issues/5317887",
+    "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury"
+  ]
+}

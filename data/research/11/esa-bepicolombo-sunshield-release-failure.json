@@ -1,0 +1,85 @@
+{
+  "topic_slug": "esa-bepicolombo-sunshield-release-failure",
+  "strongest_angle": "Analyze the mechanical and software challenges facing the 2 billion dollar BepiColombo mission after its Airbus-built MOSIF sunshield failed to correctly jettison at Mercury.",
+  "key_facts": [
+    {
+      "fact": "The European Space Agency reported that the BepiColombo mission faced a sunshield release failure on December 16, 2026, threatening a subset of operations for the $2 billion project.",
+      "source_url": "https://arstechnica.com/space/2026/12/europes-bepicolombo-spacecraft-finds-another-obstacle-on-rocky-ride-to-mercury",
+      "source_name": "Ars Technica",
+      "confidence": "high"
+    },
+    {
+      "fact": "The Magnetospheric Orbiter Sunshield and Interface (MOSIF) was built by Airbus Defense and Space to protect the Japan Aerospace Exploration Agency probe named Mio.",
+      "source_url": "https://aviationweek.com/space/space-exploration/esa-assessing-bepicolombo-sunshield-release-failure",
+      "source_name": "Aviation Week",
+      "confidence": "high"
+    },
+    {
+      "fact": "A software fault in November cut short the Mercury orbit insertion burn, achieving 77 percent of the planned velocity change and resulting in a 75-hour orbit.",
+      "source_url": "https://www.theregister.com/science/2026/12/21/esa-bepicolombo-suffers-sunshield-attachment-issues/5317887",
+      "source_name": "The Register",
+      "confidence": "high"
+    },
+    {
+      "fact": "During the separation sequence on December 16 to 18, 2026, initial telemetry readings confirmed successful separation of the MOSIF sunshield, but indirect observables later proved it remained attached.",
+      "source_url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury",
+      "source_name": "European Space Agency",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Mission Cost",
+      "value": 2,
+      "unit": "billion dollars",
+      "source_url": "https://arstechnica.com/space/2026/12/europes-bepicolombo-spacecraft-finds-another-obstacle-on-rocky-ride-to-mercury"
+    },
+    {
+      "label": "Velocity Change Percentage",
+      "value": 77,
+      "unit": "percent",
+      "source_url": "https://www.theregister.com/science/2026/12/21/esa-bepicolombo-suffers-sunshield-attachment-issues/5317887"
+    },
+    {
+      "label": "Orbit Duration",
+      "value": 75,
+      "unit": "hours",
+      "source_url": "https://www.theregister.com/science/2026/12/21/esa-bepicolombo-suffers-sunshield-attachment-issues/5317887"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "BepiColombo",
+      "kind": "object"
+    },
+    {
+      "name": "European Space Agency",
+      "kind": "organization"
+    },
+    {
+      "name": "Japan Aerospace Exploration Agency",
+      "kind": "organization"
+    },
+    {
+      "name": "Airbus Defense and Space",
+      "kind": "organization"
+    },
+    {
+      "name": "Mercury",
+      "kind": "place"
+    },
+    {
+      "name": "Mio",
+      "kind": "object"
+    },
+    {
+      "name": "Mercury Planetary Orbiter",
+      "kind": "object"
+    },
+    {
+      "name": "MOSIF",
+      "kind": "object"
+    }
+  ]
+}
