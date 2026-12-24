@@ -19,7 +19,7 @@ const SCN: Scene[] = [
   { // 0 hook: Ultron, and the stamp that says he was switched off
     page: ['#14161c', 'rgba(157,180,200,.25)'],
     panels: [{k: 'ultron', x: 40, y: 140, w: 1000, h: 1120, at: 0, focus: [0.5, 0.35], bright: 1.35, tint: 'rgba(227,38,45,.22)', zoom: 0.07, zc: [0.5, 0.3]}],
-    caps: [{text: 'Ultron · Avengers: Age of Ultron (2015)', x: 60, y: 1290, w: 960, at: 'ag', size: 52, bg: STEEL}],
+    caps: [{text: 'Ultron · Avengers: Age of Ultron (2015)', x: 60, y: 1290, w: 960, at: 0.3, size: 52, bg: STEEL}],
     stamps: [{text: 'DEACTIVATED', x: 560, y: 820, at: 'di', size: 104, rot: -0.14}],
     shake: 'di',
   },
@@ -28,7 +28,7 @@ const SCN: Scene[] = [
     panels: [{k: 'prison', x: 40, y: 260, w: 1000, h: 1000, at: -0.05, focus: [0.42, 0.5], bright: 1.3, zoom: 0.08, zc: [0.35, 0.4]}],
     caps: [
       {text: 'SYFY: Vision backed up a copy of Ultron', x: 60, y: 80, w: 960, at: 'co', size: 54, bg: CYAN},
-      {text: 'VisionQuest · Marvel Television', x: 60, y: 1300, w: 700, at: 0.4, size: 40},
+      {text: 'VisionQuest · Marvel Television', x: 60, y: 1300, w: 700, at: 0.2, size: 40},
     ],
     stamps: [{text: 'DIGITAL PRISON', x: 560, y: 1150, at: 'pr', size: 96, rot: -0.08, col: '#1d6fa5'}],
     focus: {x: 300, y: 620, at: 'pr', col: '#dff4ff'},
@@ -37,7 +37,7 @@ const SCN: Scene[] = [
     page: ['#1a0f14', 'rgba(227,38,45,.25)'],
     panels: [
       {k: 'duo', x: 40, y: 140, w: 1000, h: 760, at: -0.05, focus: [0.5, 0.4], bright: 1.2, ink: 0.35},
-      {k: 'gem', x: 40, y: 940, w: 1000, h: 560, at: 'in', from: 'right', focus: [0.5, 0.35], bright: 1.3, glow: [0.5, 0.2, 170, '227,38,45']},
+      {k: 'gem', x: 40, y: 940, w: 1000, h: 560, at: 0.5, from: 'right', focus: [0.5, 0.35], bright: 1.3, glow: [0.5, 0.2, 170, '227,38,45']},
     ],
     caps: [
       {text: 'James Spader · Ultron · VisionQuest', x: 60, y: 170, w: 900, at: 'sp', size: 50, bg: RED},
@@ -47,13 +47,13 @@ const SCN: Scene[] = [
   { // 3 wanda: the WandaVision poster greys out when she is named; the showrunner's words in a quote box
     page: ['#1b1230', 'rgba(224,40,122,.25)'],
     panels: [
-      {k: 'wv', x: 40, y: 140, w: 600, h: 900, at: -0.05, focus: [0.5, 0.45], bright: 1.2, grey: 'wa', from: 'left'},
-      {k: 'vis', x: 680, y: 260, w: 360, h: 560, at: 'st', from: 'right', focus: [0.5, 0.3], bright: 1.25, tilt: 0.03},
+      {k: 'wv', x: 40, y: 140, w: 640, h: 960, at: -0.05, focus: [0.5, 0.45], bright: 1.2, grey: 'wa', from: 'left'},
+      {k: 'vis', x: 710, y: 220, w: 330, h: 560, at: 0.5, from: 'right', focus: [0.5, 0.3], bright: 1.25, tilt: 0.03},
     ],
     stamps: [{text: 'NO WANDA', x: 340, y: 640, at: 'wa', size: 100, rot: -0.16}],
     caps: [
-      {text: 'Showrunner Terry Matalas to Empire, via SYFY:', x: 60, y: 1080, w: 960, at: 'ma', size: 42},
-      {text: '"we need someone really strong for Vision to play off of"', x: 60, y: 1180, w: 960, at: 'st', size: 58, bg: CYAN},
+      {text: 'Showrunner Terry Matalas to Empire, via SYFY:', x: 60, y: 1140, w: 960, at: 0.3, size: 42},
+      {text: '"we need someone really strong for Vision to play off of"', x: 60, y: 1240, w: 960, at: 'ma', size: 58, bg: CYAN},
     ],
   },
   { // 4 milli: close on Spader's half-metal face, Kirby lettering for the millisecond
@@ -65,14 +65,13 @@ const SCN: Scene[] = [
   },
   { // 5 loop: Vision and the mind that built him, joined by a red thread
     page: ['#0b0d12', 'rgba(111,211,255,.22)'],
-    panels: [{k: 'duo', x: DUO.x, y: DUO.y, w: DUO.w, h: DUO.h, at: -0.05, focus: [0.5, 0.5], bright: 1.25, ink: 0.36, zoom: 0.04}],
+    panels: [{k: 'duo', x: DUO.x, y: DUO.y, w: DUO.w, h: DUO.h, at: -0.05, focus: [0.5, 0.5], bright: 1.25, ink: 0.36, zoom: 0.04}, {k: 'ultron', x: 600, y: 1300, w: 440, h: 230, at: 'bu', from: 'right', focus: [0.5, 0.3], bright: 1.3, tint: 'rgba(227,38,45,.22)'}],
     caps: [
       {text: 'Ultron', x: 760, y: 200, w: 280, at: 'mi', size: 58, bg: RED},
       {text: 'Vision', x: 70, y: 200, w: 280, at: 'vi', size: 58, bg: CYAN},
-      {text: 'Ultron built the body Vision lives in · Age of Ultron (2015)', x: 60, y: 1180, w: 960, at: 'bu', size: 50, bg: STEEL},
+      {text: 'Ultron built the body Vision lives in · Age of Ultron (2015)', x: 60, y: 1150, w: 960, at: 'fi', size: 50, bg: STEEL},
     ],
     thread: {a: P(1222, 330), b: P(470, 330), at: 'mi'},
-    hit: {x: 900, y: 1430, at: 'bu', r: 110, core: STEEL},
   },
 ];
 
