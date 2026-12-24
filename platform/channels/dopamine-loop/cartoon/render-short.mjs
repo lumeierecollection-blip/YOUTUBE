@@ -45,7 +45,12 @@ let t = ep.lead ?? 0.15;
 for (const [i, b] of beats.entries()) {
   const mp3 = join(VOICE, `${b.id}.mp3`), wj = join(VOICE, `${b.id}.words.json`), words = tok(b.vo);
   if (!PREVIEW && existsSync(mp3)) { b._voice = mp3; b._vdur = dur(mp3); const wd = existsSync(wj) ? JSON.parse(readFileSync(wj, "utf8")).words : null;
-    b._words = wd && wd.length ? align(words, wd) : null; }
+    b._words = wd && wd.length ? align(words, wd) : null;
+    // trim the silence the take left before and after this line, so the pacing between lines is ours (gap), not the cut points'
+    if (wd && wd.length && !STILLS) { const s0 = Math.max(0, wd[0].start - 0.08), s1 = Math.min(b._vdur, wd[wd.length - 1].end + 0.16);
+      if (s0 > 0.05 || b._vdur - s1 > 0.05) { mkdirSync(join(OUT, "voice-trim"), { recursive: true }); const tf = join(OUT, "voice-trim", `${b.id}.wav`);
+        const r = run("ffmpeg", ["-y", "-v", "error", "-i", mp3, "-af", `atrim=${s0.toFixed(3)}:${s1.toFixed(3)},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st=${Math.max(0, s1 - s0 - 0.05).toFixed(3)}:d=0.05`, "-ar", "48000", tf]);
+        if (r.status === 0) { b._voice = tf; b._vdur = s1 - s0; b._words = b._words.map((w) => ({ ...w, start: Math.max(0, w.start - s0), end: Math.max(0.02, w.end - s0) })); b._trim = [+s0.toFixed(3), +s1.toFixed(3)]; } } } }
   if (!b._words) { // estimate: about 2.75 words a second, longer for punctuation
     let tt = 0.05; b._words = words.map((w) => { const len = 0.13 + w.replace(/[^a-z]/gi, "").length * 0.042; const o = { text: w, start: tt, end: tt + len }; tt += len + (/[.,!?]$/.test(w) ? 0.24 : 0.03); return o; });
     b._vdur = b._vdur ?? tt + 0.1; }
@@ -53,7 +58,7 @@ for (const [i, b] of beats.entries()) {
   b._start = t; b._len = b._vdur + (i === beats.length - 1 ? ep.tail ?? 0.9 : ep.gap ?? 0.2); t += b._len;
 }
 let total = t;
-const timeline = { slug, total: +total.toFixed(3), beats: beats.map((b) => ({ id: b.id, start: +b._start.toFixed(3), len: +b._len.toFixed(3), voice: !!b._voice })) };
+const timeline = { slug, total: +total.toFixed(3), beats: beats.map((b) => ({ id: b.id, start: +b._start.toFixed(3), len: +b._len.toFixed(3), voice: !!b._voice, voice_trim: b._trim || null })) };
 // ---------- 2. resolve word cues and shots
 const wordTime = (b, cue) => { const want = clean(cue.w); let n = cue.n ?? 0; for (const w of b._words) if (clean(w.text) === want) { if (n-- === 0) return w.start + (cue.o ?? 0); } throw new Error(`${b.id}: word cue "${cue.w}" not in "${b.vo}"`); };
 const T = (b, v, shotFrom = 0) => (v == null ? v : typeof v === "number" ? v : v.w ? wordTime(b, v) - shotFrom : v.p != null ? v.p * b._len - shotFrom : 0);

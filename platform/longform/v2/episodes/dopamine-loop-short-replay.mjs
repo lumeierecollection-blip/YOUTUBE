@@ -91,7 +91,7 @@ export const EPISODE = {
           actors: [
             { id: "maya", look: "maya", x: 400, y: 1640, s: 1.2, pose: "sit", yaw: 0.5, arms: "chin", expr: "distant", gaze: [0.7, -0.35], seatH: 172,
               ev: [{ t: 1.25, do: "gesture", g: "startle", dur: 0.9 }, { t: 1.25, do: "expr", e: "surprised", dur: 0.15 }, { t: 1.3, do: "look", at: [0.9, -0.45], head: [0.35, -0.22], twist: 0.1, dur: 0.3 }, { t: 1.35, do: "arms", a: "table", dur: 0.4 },
-                { t: 1.75, do: "expr", e: "awkward", dur: 0.3 }, { t: 1.7, do: "gesture", g: "wave", dur: 1.4, amp: 0.8 }, { t: 2.9, do: "look", at: [0.7, 0.2], dur: 0.5 }, { t: 3.0, do: "expr", e: "worry", dur: 0.4 }] },
+                { t: 1.75, do: "expr", e: "awkward", dur: 0.3 }, { t: 1.7, do: "gesture", g: "smallWave", dur: 1.4 }, { t: 2.9, do: "look", at: [0.7, 0.2], dur: 0.5 }, { t: 3.0, do: "expr", e: "worry", dur: 0.4 }] },
             { id: "priya", look: "priya", layer: "back", x: 1260, y: 1440, s: 0.92, yaw: -0.7, arms: "relaxed", expr: "smile", gaze: "ahead",
               ev: [{ t: 0.0, do: "walk", to: 950, speed: 300 }, { t: 0.55, do: "look", at: [0.5, 0.35], head: [0.7, 0.1], dur: 0.4 }, { t: 0.6, do: "gesture", g: "wave", dur: 1.6 }, { t: 0.75, do: "expr", e: "happy", dur: 0.3 }, { t: 1.95, do: "turn", yaw: -0.35, dur: 0.45 }, { t: 2.0, do: "look", at: [0.3, 0.3], dur: 0.4 }, { t: 2.7, do: "turn", yaw: -0.6, dur: 0.6 }, { t: 2.75, do: "look", at: [0.6, 0.4], dur: 0.5 }] },
           ] },
