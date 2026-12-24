@@ -263,8 +263,10 @@ jobs:
         with:
           path: platform/daily-shorts/remotion/node_modules
           key: ds-remotion-${{ hashFiles('platform/daily-shorts/remotion/package.json') }}
-      - name: Install renderer
-        run: cd "$R" && npm install --no-audit --no-fund
+      - name: Install renderer and ffmpeg
+        run: |
+          (cd "$R" && npm install --no-audit --no-fund)
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null)
       - name: Prepare (photos, timing, description)
         run: node platform/daily-shorts/prep.mjs "platform/daily-shorts/days/$D/shorts/$ID.json" "$R"
       - name: Render silent 1080x1920
