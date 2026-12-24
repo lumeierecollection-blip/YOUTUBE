@@ -31,11 +31,12 @@
  "beats": [
   {
    "type": "hook",
-   "kicker": "5000 to 1",
-   "line": "That's what bookmakers offered on Leicester City winning the Premier League.",
+   "kicker": "Premier League",
+   "line": "5000 to 1. That's what bookmakers offered on Leicester City winning the title.",
    "highlight": [
-    "Leicester",
-    "City"
+    "5000",
+    "to",
+    "1."
    ],
    "photo": {
     "wiki": "2015–16 Leicester City F.C. season"
@@ -81,7 +82,7 @@
     "clinched"
    ],
    "photo": {
-    "search": "Leicester City Premier League trophy 2016"
+    "search": "King Power Stadium Leicester"
    }
   }
  ]

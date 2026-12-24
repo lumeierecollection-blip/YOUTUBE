@@ -96,11 +96,14 @@ const Photo: React.FC<{ img: Img; frames: number; dim?: number; h?: number; y?: 
 const Credit: React.FC<{ img?: Img | null; theme: Theme; y?: number }> = ({ img, theme, y = SAFE_BOTTOM + 40 }) =>
   img ? <div style={{ position: "absolute", left: 60, top: y, fontFamily: FONTS.sans, fontSize: 24, fontWeight: 500, color: "rgba(255,255,255,.72)", maxWidth: 960 }}>{img.credit}</div> : null;
 
-const Kicker: React.FC<{ text?: string; theme: Theme; onPhoto?: boolean }> = ({ text, theme, onPhoto }) => {
+/** Dark or white text on the accent colour, whichever reads (a yellow-green accent needs dark text). */
+const onAccent = (hex: string) => { const n = parseInt(hex.slice(1, 7), 16); const [r, g, b] = [n >> 16, (n >> 8) & 255, n & 255].map((v) => v / 255); return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.55 ? "#111111" : "#ffffff"; };
+
+const Kicker: React.FC<{ text?: string; theme: Theme; onPhoto?: boolean }> = ({ text, theme }) => {
   const t = useIn(0, 10);
   if (!text) return null;
   return (
-    <div style={{ display: "inline-block", fontFamily: FONTS.grotesk, fontWeight: 700, fontSize: 34, textTransform: "uppercase", letterSpacing: 4, color: onPhoto ? "#fff" : theme.bg, background: theme.accent, padding: "10px 20px", marginBottom: 34, opacity: t, transform: `translateX(${(1 - t) * -40}px)` }}>{text}</div>
+    <div style={{ display: "inline-block", fontFamily: FONTS.grotesk, fontWeight: 700, fontSize: 34, textTransform: "uppercase", letterSpacing: 4, color: onAccent(theme.accent), background: theme.accent, padding: "10px 20px", marginBottom: 34, opacity: t, transform: `translateX(${(1 - t) * -40}px)` }}>{text}</div>
   );
 };
 
@@ -217,7 +220,7 @@ const ListItem: React.FC<{ n: number; text: string; theme: Theme }> = ({ n, text
   const t = useIn(0, 12);
   return (
     <div style={{ display: "flex", alignItems: "flex-start", gap: 30, marginBottom: 34, opacity: t, transform: `translateX(${(1 - t) * 60}px)` }}>
-      <div style={{ minWidth: 76, height: 76, borderRadius: 38, background: theme.accent, color: theme.bg, fontFamily: theme.head, fontWeight: 900, fontSize: 44, display: "flex", alignItems: "center", justifyContent: "center" }}>{n}</div>
+      <div style={{ minWidth: 76, height: 76, borderRadius: 38, background: theme.accent, color: onAccent(theme.accent), fontFamily: theme.head, fontWeight: 900, fontSize: 44, display: "flex", alignItems: "center", justifyContent: "center" }}>{n}</div>
       <div style={{ fontFamily: theme.body, fontWeight: 700, fontSize: 56, lineHeight: 1.15, color: theme.ink }}>{text}</div>
     </div>
   );
