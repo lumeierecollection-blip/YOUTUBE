@@ -1,0 +1,105 @@
+{
+  "topic_slug": "microwave-plasma-cement-production-reduces-emissions",
+  "strongest_angle": "Researchers at University of California Berkeley, Stanford University, and Lawrence Berkeley National Laboratory have developed a rapid microwave-assisted cement production method that cuts carbon emissions and transforms manufacturing.",
+  "key_facts": [
+    {
+      "fact": "Cement production currently accounts for 7.5 percent of global carbon dioxide emissions according to reports by Berkeley Engineering and Lawrence Berkeley National Laboratory.",
+      "source_url": "https://engineering.berkeley.edu/news/2026/11/researchers-develop-faster-more-sustainable-way-to-make-cement",
+      "source_name": "Berkeley Engineering",
+      "confidence": "high"
+    },
+    {
+      "fact": "Traditional manufacturing processes heat raw materials in a kiln to about 1,450 degrees Celsius, a procedure taking an hour or more to produce clinker.",
+      "source_url": "https://als.lbl.gov/microwave-plasma-method-could-speed-up-cement-production",
+      "source_name": "Lawrence Berkeley National Laboratory",
+      "confidence": "high"
+    },
+    {
+      "fact": "Using renewable energy with the new microwave method, researchers calculated emissions of about 86 kilograms of carbon dioxide per ton as reported by Ars Technica.",
+      "source_url": "https://arstechnica.com/science/2026/12/making-cement-in-seconds-just-needs-a-really-big-microwave",
+      "source_name": "Ars Technica",
+      "confidence": "high"
+    },
+    {
+      "fact": "The new electrified method developed by Yi Cui, Paulo Monteiro, and co-workers rapidly produces cement clinker from raw meal and simulated cement waste.",
+      "source_url": "https://www.nature.com/articles/s44286-026-00515-8",
+      "source_name": "Nature Chemical Engineering",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Global CO2 emissions from cement",
+      "value": 7.5,
+      "unit": "percent",
+      "source_url": "https://engineering.berkeley.edu/news/2026/11/researchers-develop-faster-more-sustainable-way-to-make-cement"
+    },
+    {
+      "label": "Traditional kiln temperature",
+      "value": 1450,
+      "unit": "degrees Celsius",
+      "source_url": "https://als.lbl.gov/microwave-plasma-method-could-speed-up-cement-production"
+    },
+    {
+      "label": "Renewable-powered carbon dioxide emissions per ton",
+      "value": 86,
+      "unit": "kilograms",
+      "source_url": "https://arstechnica.com/science/2026/12/making-cement-in-seconds-just-needs-a-really-big-microwave"
+    },
+    {
+      "label": "Energy input per tonne of clinker",
+      "value": 2.7,
+      "unit": "gigajoules",
+      "source_url": "https://arstechnica.com/science/2026/12/making-cement-in-seconds-just-needs-a-really-big-microwave"
+    },
+    {
+      "label": "Heating efficiency of the microwave process",
+      "value": 80,
+      "unit": "percent",
+      "source_url": "https://arstechnica.com/science/2026/12/making-cement-in-seconds-just-needs-a-really-big-microwave"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "University of California Berkeley",
+      "kind": "organization"
+    },
+    {
+      "name": "Stanford University",
+      "kind": "organization"
+    },
+    {
+      "name": "Lawrence Berkeley National Laboratory",
+      "kind": "organization"
+    },
+    {
+      "name": "Yi Cui",
+      "kind": "person"
+    },
+    {
+      "name": "Paulo Monteiro",
+      "kind": "person"
+    },
+    {
+      "name": "Thomas Dursch",
+      "kind": "person"
+    },
+    {
+      "name": "Qi Zheng",
+      "kind": "person"
+    },
+    {
+      "name": "Nature",
+      "kind": "organization"
+    },
+    {
+      "name": "Nature Chemical Engineering",
+      "kind": "organization"
+    },
+    {
+      "name": "Ars Technica",
+      "kind": "organization"
+    }
+  ]
+}

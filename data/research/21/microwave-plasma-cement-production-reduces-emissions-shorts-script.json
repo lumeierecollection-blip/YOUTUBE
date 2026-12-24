@@ -1,0 +1,83 @@
+{
+  "channel_id": "21",
+  "topic_slug": "microwave-plasma-cement-production-reduces-emissions",
+  "format": "shorts",
+  "hook": "Traditional cement production drives 7.5 percent of global carbon dioxide emissions.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "Traditional cement production drives 7.5 percent of global carbon dioxide emissions.",
+      "visual_cue": "Aerial footage over a massive industrial cement factory with smoke rising from towering exhaust stacks.",
+      "sfx_cue": "Low industrial hum with subtle wind noise",
+      "b_roll": [
+        "Industrial cement plant aerial view",
+        "Smoke billowing from factory chimneys"
+      ],
+      "transition_out": "Cross-dissolve to kiln interior",
+      "text_overlay": {
+        "text": "7.5% GLOBAL CO2 EMISSIONS"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "Reports from Lawrence Berkeley National Laboratory don't hide that kilns require 1450 degrees Celsius. Can't researchers at Stanford University eliminate that 1450 degrees Celsius kiln heat?",
+      "visual_cue": "Macro close-up inside a roaring high-temperature rotary kiln showing raw materials calcining under intense thermal stress.",
+      "sfx_cue": "Roaring furnace flame ambient sound",
+      "b_roll": [
+        "Rotary cement kiln interior heating",
+        "Molten clinker moving through kiln"
+      ],
+      "transition_out": "Wipe to lab environment",
+      "text_overlay": {
+        "text": "1,450°C KILN TEMP"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "But researchers like Paulo Monteiro didn't rely on kilns, creating clinker with rapid microwaves.",
+      "visual_cue": "Laboratory setup showing high-frequency microwave plasma apparatus glowing intensely inside a reaction vessel.",
+      "sfx_cue": "Electrical hum with quiet plasma crackle",
+      "b_roll": [
+        "Microwave plasma reactor laboratory demonstration",
+        "Researchers operating plasma experimental equipment"
+      ],
+      "transition_out": "Fast cut to clean power data display",
+      "text_overlay": {
+        "text": "MICROWAVE PLASMA METHOD"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "The new electrified technique reaches 80 percent heating efficiency. Powered by renewable energy, carbon dioxide emissions fall to 86 kilograms per ton.",
+      "visual_cue": "Digital readout display showing efficiency metrics alongside solar panels supplying power to the processing hardware.",
+      "sfx_cue": "Subtle electronic chime and clean digital tone sweep",
+      "b_roll": [
+        "Solar arrays powering industrial research facility",
+        "Laboratory evaluation of low-carbon clinker material"
+      ],
+      "transition_out": "Fade to macro close-up of finished sample",
+      "text_overlay": {
+        "text": "86 KG CO2 PER TON"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "That cuts the industry's 7.5 percent global emission footprint significantly.",
+      "visual_cue": "Wide cinematic view comparing high-emission industrial plant stacks with clean electric facility architecture.",
+      "sfx_cue": "Deep bass sound design resonance resolving cleanly",
+      "b_roll": [
+        "Modern sustainable concrete architecture",
+        "Clean industrial facility against clear sky"
+      ],
+      "transition_out": "Fade to black",
+      "text_overlay": {
+        "text": "CLEAN CEMENT PRODUCTION"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://engineering.berkeley.edu/news/2026/11/researchers-develop-faster-more-sustainable-way-to-make-cement",
+    "https://als.lbl.gov/microwave-plasma-method-could-speed-up-cement-production",
+    "https://arstechnica.com/science/2026/12/making-cement-in-seconds-just-needs-a-really-big-microwave"
+  ]
+}
