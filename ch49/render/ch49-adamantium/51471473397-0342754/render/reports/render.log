@@ -1,0 +1,34 @@
+rendered by the channel render hook (reference engine); see reports/openamm-*.log
+{
+  "engine": "SousekiL/vox-style-video (Remotion 4.0.537), paper/grain/mark primitives from its src/collage modules",
+  "look": "art-motion comic documentary: official stills printed as 1960s four-colour comic panels (misregistered colour plate, black halftone, ink borders drawn on), Kirby krackle and Ben-Day screens from art-motion's 27_kirby and 13_pop recipes, Disney's own Brave New World trailer full frame for Celestial Island; Vision white and cold, Paladin red, adamantium steel blue, the Celestial in Kirby orange",
+  "scene_pictures": [
+    [
+      "keyart"
+    ],
+    [
+      "paladin",
+      "fight"
+    ],
+    [
+      "gem"
+    ],
+    [
+      "islandS",
+      "deckS"
+    ],
+    [
+      "warC"
+    ],
+    [
+      "cover"
+    ],
+    [
+      "keyart"
+    ]
+  ],
+  "one_file_in_two_slots": true,
+  "remotion_command": "remotion render src/nrp/index.ts NrpShort /home/runner/work/_temp/out/render/reports/remotion-raw.mp4 --concurrency=2 --timeout=180000 --pixel-format=yuv420p --log=info",
+  "frames": 786,
+  "fps": 30
+}

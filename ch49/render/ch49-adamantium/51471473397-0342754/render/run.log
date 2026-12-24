@@ -1,0 +1,25 @@
+[nrp] engine SousekiL/vox-style-video 302bc8dae3 MIT
+[nrp] engine Liamrjohnston/remotion-motion-graphics-skill b860c7921f MIT
+[nrp] engine ekcheungAI/foley-skill 63afb7e889 MIT
+[nrp] engine remotion-dev/skills 5aa7ec5dea NO-LICENSE
+[nrp] claim gate
+[nrp] claim gate passed 15
+[nrp] variant 0: narration 28.06 s, 7 sentences (script has 7)
+[nrp] variant 1: narration 25.01 s, 7 sentences (script has 7)
+[nrp] still keyart scout copy 764x1132
+[nrp] still gem scout copy 780x438
+[nrp] still fight scout copy 800x1000
+[nrp] still paladin scout copy 800x1000
+[nrp] still cover scout copy 550x832
+[nrp] frame islandS video/bnw-1_19c5z013.mp4 10.5 1920x800
+[nrp] frame deckS video/bnw-1_19c5z013.mp4 41.2 1920x800
+[nrp] clip warC scout copy 54+2.8s
+[nrp] WARNING beat words not found: friday.fr, island.et
+[nrp] rendered /home/runner/work/_temp/out/render/silent.mp4 26.20 s
+[nrp] music bed off for this channel (silent stem)
+[nrp] sfx: 13 cues, 13 from licensed recordings, 0 synthesised, 10/13 onsets within 40 ms
+[nrp] loudness { integrated_lufs: -18, true_peak_dbtp: -4.77, lra: 4.3, pass: true }
+[nrp] done /home/runner/work/_temp/out/render/ch49-adamantium-short.mp4 {"samples_4fps":104,"mean_frame_difference":13.602,"near_static_samples":0,"near_static_share":0}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-24 00:24:30.186816625 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+{"no_other_voice": true, "sfx_has_no_speech": true, "no_music": true} | outside: [] | sfx words: [] | music max -91.0
