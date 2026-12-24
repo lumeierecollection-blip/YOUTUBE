@@ -93,17 +93,21 @@ async function channel(slot) {
     if (!v.analytics) v.note = "no analytics rows yet (YouTube lag or too few views)";
   }
 
-  const byCountry = await report(token, { startDate: start28, endDate: end, metrics: "views,averageViewDuration,averageViewPercentage", dimensions: "country", sort: "-views", maxResults: 15, ...shortsFilter });
-  const byTraffic = await report(token, { startDate: start28, endDate: end, metrics: "views", dimensions: "insightTrafficSourceType", sort: "-views", ...shortsFilter });
+  // The Shorts-only filter (creatorContentType==SHORTS) was refused with HTTP 400 on 2026-12-24 for these channels, so each
+  // channel-level query tries it first and falls back to all formats; the output says which one it got ("scope").
+  const tryBoth = async (p) => { const a = await report(token, { ...p, ...shortsFilter }); if (!a.error) return { ...a, scope: "shorts" }; const b = await report(token, p); return { ...b, scope: "all formats", shorts_filter_error: a.error }; };
+  const byCountry = await tryBoth({ startDate: start28, endDate: end, metrics: "views,averageViewDuration,averageViewPercentage", dimensions: "country", sort: "-views", maxResults: 15 });
+  const byTraffic = await tryBoth({ startDate: start28, endDate: end, metrics: "views", dimensions: "insightTrafficSourceType", sort: "-views" });
   const byDemo = await report(token, { startDate: start28, endDate: end, metrics: "viewerPercentage", dimensions: "ageGroup,gender", sort: "-viewerPercentage" });
-  const byDay = await report(token, { startDate: day(-10), endDate: end, metrics: "views,averageViewPercentage,subscribersGained", dimensions: "day", sort: "day", ...shortsFilter });
+  const byDay = await tryBoth({ startDate: day(-10), endDate: end, metrics: "views,averageViewPercentage,subscribersGained", dimensions: "day", sort: "day" });
+  const byType = await report(token, { startDate: start28, endDate: end, metrics: "views,averageViewPercentage", dimensions: "creatorContentType" });
   const days = asObjects(byDay);
   return {
     slot, status: "ok", channel: ch.snippet.title, channel_id: ch.id, subscribers: Number(ch.statistics.subscriberCount || 0),
     video_count: Number(ch.statistics.videoCount || 0), public_count: videos.filter((v) => v.privacy === "public").length,
     yesterday: { date: DATE, shorts: videos.filter((v) => v.short && v.published_sast === DATE).map((v) => v.id) },
     latest_day_with_data: days.filter((d) => d.views > 0).at(-1)?.day || null,
-    shorts_28d: { by_country: byCountry.error ? { error: byCountry.error } : asObjects(byCountry), by_traffic: byTraffic.error ? { error: byTraffic.error } : asObjects(byTraffic), by_day: byDay.error ? { error: byDay.error } : days },
+    shorts_28d: { scope: byCountry.scope, by_content_type: byType.error ? { error: byType.error } : asObjects(byType), by_country: byCountry.error ? { error: byCountry.error } : asObjects(byCountry), by_traffic: byTraffic.error ? { error: byTraffic.error } : asObjects(byTraffic), by_day: byDay.error ? { error: byDay.error } : days },
     demographics_28d: byDemo.error ? { error: byDemo.error } : asObjects(byDemo).slice(0, 8),
     recent_shorts: recent, newest_titles: videos.slice(0, 15).map((v) => ({ id: v.id, title: v.title, published_sast: v.published_sast, privacy: v.privacy, short: v.short, views: v.views })),
   };
@@ -116,7 +120,7 @@ function md(all) {
     if (c.status !== "ok") continue;
     L.push(`Subscribers ${c.subscribers}; uploads ${c.video_count}; public among newest 50: ${c.public_count}. Latest day with Shorts views: ${c.latest_day_with_data || "none in last 10 days"}.`);
     L.push(`Shorts published ${DATE}: ${c.yesterday.shorts.length ? c.yesterday.shorts.join(", ") : "none"}.`);
-    const bc = c.shorts_28d.by_country; if (Array.isArray(bc)) L.push(`Top countries, Shorts views 28d: ${bc.slice(0, 8).map((r) => `${r.country} ${r.views} (${Math.round(r.averageViewPercentage)}% viewed)`).join(", ") || "none"}.`);
+    const bc = c.shorts_28d.by_country; if (Array.isArray(bc)) L.push(`Top countries 28d (${c.shorts_28d.scope}): ${bc.slice(0, 8).map((r) => `${r.country} ${r.views} (${Math.round(r.averageViewPercentage)}% viewed)`).join(", ") || "none"}.`);
     const bt = c.shorts_28d.by_traffic; if (Array.isArray(bt)) L.push(`Traffic 28d: ${bt.map((r) => `${r.insightTrafficSourceType} ${r.views}`).join(", ") || "none"}.`);
     const dm = c.demographics_28d; if (Array.isArray(dm)) L.push(`Audience 28d: ${dm.map((r) => `${r.gender} ${r.ageGroup} ${r.viewerPercentage}%`).join(", ") || "none"}.`);
     L.push("");
