@@ -1,0 +1,120 @@
+[
+ {
+  "hook": "It's 1 a.m. The conversation ended hours ago. So why are you still rewriting the one sentence you'd take back?",
+  "hookscore": {
+   "hook": "It's 1 a.m. The conversation ended hours ago. So why are you still rewriting the one sentence you'd take back?",
+   "properties": {
+    "SPECIFICITY": 63,
+    "ADDRESS": 66,
+    "STAKES": 36,
+    "CURIOSITY": 59,
+    "BREVITY": 100
+   },
+   "verdict": 53,
+   "band": "WEAK",
+   "formula": "The Question"
+  },
+  "levers": [
+   "opens on an experience, not science",
+   "curiosity gap",
+   "emotional mirror",
+   "relatability",
+   "confirms the title's promise"
+  ],
+  "combined": 64,
+  "selected": true
+ },
+ {
+  "hook": "You laughed, they laughed, it went fine. So why does your brain keep replaying the one second that didn't?",
+  "hookscore": {
+   "hook": "You laughed, they laughed, it went fine. So why does your brain keep replaying the one second that didn't?",
+   "properties": {
+    "SPECIFICITY": 35,
+    "ADDRESS": 96,
+    "STAKES": 22,
+    "CURIOSITY": 59,
+    "BREVITY": 100
+   },
+   "verdict": 46,
+   "band": "WEAK",
+   "formula": "The Question"
+  },
+  "levers": [
+   "opens on an experience, not science",
+   "curiosity gap",
+   "relatability",
+   "pattern + surprise",
+   "confirms the title's promise"
+  ],
+  "combined": 61,
+  "selected": false
+ },
+ {
+  "hook": "The person you talked to tonight probably liked you more than you think. So why does it never feel that way at 1 a.m.?",
+  "hookscore": {
+   "hook": "The person you talked to tonight probably liked you more than you think. So why does it never feel that way at 1 a.m.?",
+   "properties": {
+    "SPECIFICITY": 57,
+    "ADDRESS": 100,
+    "STAKES": 62,
+    "CURIOSITY": 59,
+    "BREVITY": 100
+   },
+   "verdict": 68,
+   "band": "WORKABLE",
+   "formula": "The Question"
+  },
+  "levers": [
+   "opens on an experience, not science",
+   "curiosity gap",
+   "pattern + surprise"
+  ],
+  "combined": 53,
+  "selected": false
+ },
+ {
+  "hook": "Have you ever won an argument in the shower, three days after the conversation was already over?",
+  "hookscore": {
+   "hook": "Have you ever won an argument in the shower, three days after the conversation was already over?",
+   "properties": {
+    "SPECIFICITY": 34,
+    "ADDRESS": 76,
+    "STAKES": 22,
+    "CURIOSITY": 42,
+    "BREVITY": 100
+   },
+   "verdict": 42,
+   "band": "WEAK",
+   "formula": "The Question"
+  },
+  "levers": [
+   "opens on an experience, not science",
+   "relatability"
+  ],
+  "combined": 34,
+  "selected": false
+ },
+ {
+  "hook": "Your brain kept a recording of today's conversation, and then it quietly edited the tape against you.",
+  "hookscore": {
+   "hook": "Your brain kept a recording of today's conversation, and then it quietly edited the tape against you.",
+   "properties": {
+    "SPECIFICITY": 34,
+    "ADDRESS": 96,
+    "STAKES": 22,
+    "CURIOSITY": 24,
+    "BREVITY": 100
+   },
+   "verdict": 42,
+   "band": "WEAK",
+   "formula": "Unclassified"
+  },
+  "levers": [
+   "opens on an experience, not science",
+   "curiosity gap",
+   "conflict (want + obstacle)"
+  ],
+  "combined": 43,
+  "selected": false
+ }
+]
