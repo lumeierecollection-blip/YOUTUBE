@@ -1,0 +1,46 @@
+{
+  "channel_id": "17",
+  "topic_slug": "argo-robotic-network-pacific-ocean-heat-12-degrees",
+  "format": "shorts",
+  "hook": "Deep below the Pacific Ocean, temperatures surged 12 degrees Celsius above normal.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "Deep below the Pacific Ocean, temperatures surged 12 degrees Celsius above normal.",
+      "visual_cue": "Animated ocean cross-section showing heat layers.",
+      "text_overlay": {
+        "text": "12°C Subsurface Anomaly"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "During the 2026 El Niño peak, the Argo network of robotic floats detected this massive heat spike. How did scientists measure such extreme warmth?",
+      "visual_cue": "Map of Pacific Ocean with robotic Argo float icons.",
+      "sfx_cue": "Subtle sonar ping sound."
+    },
+    {
+      "id": "rehook",
+      "voiceover": "But since 1999, thousands of Argo floats've given Scripps researchers the ocean's most complete heat view.",
+      "visual_cue": "Time-lapse of Argo floats descending into the water.",
+      "sfx_cue": "Mechanical whirring sound."
+    },
+    {
+      "id": "payoff",
+      "voiceover": "In October 2026, Copernicus recorded eastern equatorial Pacific surface temperatures reaching 85.9 degrees Fahrenheit.",
+      "visual_cue": "Graph showing the 12 degrees Celsius spike versus the historical baseline.",
+      "text_overlay": {
+        "text": "16°F Above Normal"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "The Argo network continues tracking this 12 degree Celsius subsurface heat.",
+      "visual_cue": "Wide shot of the Pacific Ocean surface at dusk."
+    }
+  ],
+  "sources_used": [
+    "https://scripps.ucsd.edu/news/global-robotic-network-reports-record-breaking-heat-below-ocean-surface",
+    "https://ktla.com/weather/el-nino/pacific-ocean-record-temperatures-el-nino",
+    "https://scripps.ucsd.edu/research/climate-change-resources/faq-ocean-warming"
+  ]
+}

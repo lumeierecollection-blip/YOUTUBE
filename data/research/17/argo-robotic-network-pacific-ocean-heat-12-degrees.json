@@ -1,0 +1,79 @@
+{
+  "topic_slug": "argo-robotic-network-pacific-ocean-heat-12-degrees",
+  "strongest_angle": "Examine how UC San Diego's Scripps Institution of Oceanography and the global Argo robotic float network tracked subsurface ocean temperatures hitting more than 12 degrees Celsius above normal during the December 2026 El Niño peak.",
+  "key_facts": [
+    {
+      "fact": "The international Argo network of robotic floats reported that November ocean temperatures were more than 12 degrees Celsius, or 16 degrees Fahrenheit, above normal in the equatorial Pacific Ocean during the 2026 El Niño peak.",
+      "source_url": "https://scripps.ucsd.edu/news/global-robotic-network-reports-record-breaking-heat-below-ocean-surface",
+      "source_name": "Scripps Institution of Oceanography",
+      "confidence": "high"
+    },
+    {
+      "fact": "In October 2026, the average sea-surface temperature in the eastern equatorial Pacific Ocean region reached a record 29.9 degrees Celsius, or 85.9 degrees Fahrenheit, according to data from the European Union’s Earth observation program, Copernicus.",
+      "source_url": "https://ktla.com/weather/el-nino/pacific-ocean-record-temperatures-el-nino",
+      "source_name": "KTLA",
+      "confidence": "high"
+    },
+    {
+      "fact": "Since 1999, thousands of robotic floats in a network known as Argo have given researchers at UC San Diego's Scripps Institution of Oceanography the most complete view ever of heat in the upper ocean.",
+      "source_url": "https://scripps.ucsd.edu/research/climate-change-resources/faq-ocean-warming",
+      "source_name": "Scripps Institution of Oceanography",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "November subsurface temperature anomaly",
+      "value": 12,
+      "unit": "degrees Celsius",
+      "source_url": "https://scripps.ucsd.edu/news/global-robotic-network-reports-record-breaking-heat-below-ocean-surface"
+    },
+    {
+      "label": "November subsurface temperature anomaly Fahrenheit equivalent",
+      "value": 16,
+      "unit": "degrees Fahrenheit",
+      "source_url": "https://scripps.ucsd.edu/news/global-robotic-network-reports-record-breaking-heat-below-ocean-surface"
+    },
+    {
+      "label": "Eastern equatorial Pacific average sea-surface temperature",
+      "value": 29.9,
+      "unit": "degrees Celsius",
+      "source_url": "https://ktla.com/weather/el-nino/pacific-ocean-record-temperatures-el-nino"
+    },
+    {
+      "label": "Eastern equatorial Pacific average sea-surface temperature Fahrenheit equivalent",
+      "value": 85.9,
+      "unit": "degrees Fahrenheit",
+      "source_url": "https://ktla.com/weather/el-nino/pacific-ocean-record-temperatures-el-nino"
+    },
+    {
+      "label": "Argo network operational start year",
+      "value": 1999,
+      "unit": "year",
+      "source_url": "https://scripps.ucsd.edu/research/climate-change-resources/faq-ocean-warming"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "UC San Diego",
+      "kind": "organization"
+    },
+    {
+      "name": "Scripps Institution of Oceanography",
+      "kind": "organization"
+    },
+    {
+      "name": "Argo",
+      "kind": "organization"
+    },
+    {
+      "name": "Pacific Ocean",
+      "kind": "place"
+    },
+    {
+      "name": "Copernicus",
+      "kind": "organization"
+    }
+  ]
+}
