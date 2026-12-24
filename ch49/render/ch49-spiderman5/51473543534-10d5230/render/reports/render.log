@@ -1,0 +1,27 @@
+rendered by the channel render hook (reference engine); see reports/openamm-*.log
+{
+  "engine": "SousekiL/vox-style-video (Remotion 4.0.537), paper/grain/mark primitives from its src/collage modules",
+  "look": "art-motion comic documentary: Brand New Day art printed as four-colour panels, a Kirby box-office number, the CEO's words in a quote box, and the six films as release-schedule tiles (official pictures where Marvel or Disney has one, typed title cards where none exists)",
+  "scene_pictures": [
+    [
+      "bnd",
+      "bndTall"
+    ],
+    [
+      "bndArt"
+    ],
+    [],
+    [
+      "doom",
+      "sw"
+    ],
+    [],
+    [
+      "bnd"
+    ]
+  ],
+  "one_file_in_two_slots": false,
+  "remotion_command": "remotion render src/nrp/index.ts NrpShort /home/runner/work/_temp/out/render/reports/remotion-raw.mp4 --concurrency=2 --timeout=180000 --pixel-format=yuv420p --log=info",
+  "frames": 846,
+  "fps": 30
+}
