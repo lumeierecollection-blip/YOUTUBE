@@ -9,6 +9,7 @@ import { runFixedShort } from "../../production/fixed-short.mjs";
 import { commonsMeta } from "../../production/commons.mjs";
 import sharp from "sharp";
 import { checkSources } from "./source-check.mjs";
+import { publishRender, reviewFrames } from "./render-review.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(here, "../../..");
@@ -64,7 +65,13 @@ export default async function preview({ key, runId, tools }) {
     if (sc.missing.length) throw new Error(`a fetched source does not contain its claim excerpt: ${sc.missing.join(", ")}`);
     tools.write("asset-manifest.json", { note: "No photograph, no footage, no logo used as decoration and nothing generated. Every image is a capture of a real filing or release (listed below); diagrams, timeline, counters and typeset quotes are drawn by the composition from the claim excerpts. Sound effects are the repository's CC0 and Kenney files, listed in sfx-manifest.json. Music is original to this repository.", pages: Object.entries(spec.pages || {}).map(([k, [id, pno]]) => ({ key: k, document: id, page: pno, file: meta(id).pages[pno].file })), sources: spec.sources });
     tools.write("cue-fallbacks.json", { note: "Cues that could not be matched to a narrated word and fell back to a fraction of their scene. Empty means every move is on its word.", fallbacks: [] });
-    await runFixedShort({ key, runId, tools, spec: { topic: spec.topic, claims: spec.claims, sources: spec.sources, sentences: spec.sentences, scenes: spec.scenes, compositionId: mo.compositionId, size: mo.size, edgeVoice: channel.voice.tts, style: channel.voice.style, gravity: "serious", metadata: spec.metadata, minSeconds: mo.minSeconds, maxSeconds: mo.maxSeconds, music: { mood: "suspense" }, sfxFor: mo.sfxFor, sfxLimit: mo.sfxLimit, makeProps: ({ timeline }) => { const cue = mo.cuesOf(timeline); tools.write("cue-fallbacks.json", { note: "Cues that could not be matched to a narrated word and fell back to a fraction of their scene. Empty means every move is on its word.", fallbacks: cue.fallbacks }); return { images, keywords: mo.keywords || [], c: { bg: palette.bg, bg2: palette.bg2, accent: palette.accent, mark: palette.mark, finding: "#2FBF71" }, cue }; } } });
+    let cueUsed = null;
+    const res = await runFixedShort({ key, runId, tools, spec: { topic: spec.topic, claims: spec.claims, sources: spec.sources, sentences: spec.sentences, scenes: spec.scenes, compositionId: mo.compositionId, size: mo.size, edgeVoice: channel.voice.tts, style: channel.voice.style, gravity: "serious", metadata: spec.metadata, minSeconds: mo.minSeconds, maxSeconds: mo.maxSeconds, music: { mood: "suspense" }, sfxFor: mo.sfxFor, sfxLimit: mo.sfxLimit, makeProps: ({ timeline }) => { const cue = mo.cuesOf(timeline); cueUsed = cue; tools.write("cue-fallbacks.json", { note: "Cues that could not be matched to a narrated word and fell back to a fraction of their scene. Empty means every move is on its word.", fallbacks: cue.fallbacks }); return { images, keywords: mo.keywords || [], c: { bg: palette.bg, bg2: palette.bg2, accent: palette.accent, mark: palette.mark, finding: "#2FBF71" }, cue }; } } });
+    // Review evidence on the runner, then the MP4 goes to a renders branch so it can be fetched without the Actions artifact.
+    const flat = Object.fromEntries(Object.entries(cueUsed).filter(([k]) => k !== "fallbacks").flatMap(([sc, o]) => Object.entries(o).map(([w, fr]) => [`${sc}-${w}`, fr])));
+    const dir = reviewFrames({ video: res.video, timeline: res.timeline, outDir: tools.outDir, cueFrames: flat });
+    const pub = publishRender({ video: res.video, branch: "claude/the-last-clause-renders", path: `${slug}/${runId}`, extra: [[dir, "review"], [join(tools.outDir, "contact-sheet.jpg"), "contact-sheet.jpg"], [join(tools.outDir, "qa-report.json"), "qa-report.json"], [join(tools.outDir, "source-check.json"), "source-check.json"], [join(tools.outDir, "sfx-manifest.json"), "sfx-manifest.json"], [join(tools.outDir, "cue-fallbacks.json"), "cue-fallbacks.json"]] });
+    tools.write("render-publish.json", pub);
     return;
   }
   const photo = mo ? await courthousePhoto(mo.commonsTitle) : null;

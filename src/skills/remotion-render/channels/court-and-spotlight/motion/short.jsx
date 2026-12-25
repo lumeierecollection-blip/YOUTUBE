@@ -22,7 +22,7 @@ const Source = ({ t, children, show = 0 }) => { const f = useCurrentFrame(); ret
 const Chip = ({ t, label, color, at = 0, y = 282 }) => { const f = useCurrentFrame(), p = prog(f, at, at + 10, E.out); return <div style={abs(70, y, 940, 40, { opacity: p, transform: `translateX(${(1 - p) * -24}px)`, display: "flex", alignItems: "center", gap: 12, fontFamily: MONO, fontWeight: 700, fontSize: 21, letterSpacing: "0.1em", textTransform: "uppercase", color })}><span style={{ width: 14, height: 14, borderRadius: 3, background: color }} />{label}</div>; };
 
 /** depth-layer-moves background: the same real page, blurred and desaturated at parallax 0.35, so the scene sits inside its document. */
-const PageBack = ({ img, o = 0.22, rot = -4, x = -180, y = 120 }) => <Layer p={0.35}><div style={abs(x, y, 1440, 1440 * img.h / img.w, { transform: `rotate(${rot}deg)`, opacity: o, filter: "blur(6px) saturate(0.6)" })}><Img src={img.src} style={{ width: "100%", height: "100%" }} /></div></Layer>;
+const PageBack = ({ img, o = 0.1, rot = -4, x = -180, y = 120 }) => <Layer p={0.35}><div style={abs(x, y, 1440, 1440 * img.h / img.w, { transform: `rotate(${rot}deg)`, opacity: o, filter: "blur(6px) saturate(0.6)" })}><Img src={img.src} style={{ width: "100%", height: "100%" }} /></div></Layer>;
 const Rules = () => <Layer p={0.6}><div style={abs(-300, -300, W + 600, H + 600, { backgroundImage: "linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px)", backgroundSize: "100% 64px" })} /></Layer>;
 
 /** The quote lifted off the page, word by word between a and b (narration frames). Only verbatim source words are passed in. */
@@ -47,10 +47,10 @@ function Diagram({ t, y, cut, undo, shift = 0, venues, left = "LIVE NATION", rig
   const cutOn = cut !== undefined && f >= cut, cutO = 1 - back;
   const linkC = back > 0.5 ? t.ink : t.dim;
   return (<>
-    <div style={abs(lx + BOX.w / 2 - 6, y - 3, rx - lx - BOX.w + 12 + 60 * sh, 6, { background: linkC, opacity: 0.9 })} />
+    <div style={abs(lx + BOX.w / 2 - 6, y - 3, rx - lx - BOX.w + 12 + 36 * sh, 6, { background: linkC, opacity: 0.9 })} />
     <Party t={t} cx={lx} cy={y} label={left} border={venues !== undefined && f >= venues ? t.mark : t.rule} />
-    <Party t={t} cx={rx} cy={y} label={right} dx={60 * sh} rot={2.5 * sh} border={sh > 0.05 ? t.accent : back > 0.5 ? t.ink : t.rule} />
-    {cutOn && <DrawPath d={`M ${540 + 30 * sh} ${y - 120} L ${540 + 30 * sh} ${y + 120}`} from={cut} to={cut + 10} color={t.accent} width={8} dash="18 12" opacity={cutO} w={W} h={H} />}
+    <Party t={t} cx={rx} cy={y} label={right} dx={36 * sh} rot={2 * sh} border={sh > 0.05 ? t.accent : back > 0.5 ? t.ink : t.rule} />
+    {cutOn && <DrawPath d={`M ${540 + 18 * sh} ${y - 120} L ${540 + 18 * sh} ${y + 120}`} from={cut} to={cut + 10} color={t.accent} width={8} dash="18 12" opacity={cutO} w={W} h={H} />}
     {rightNote && <Mono x={rx - 210} y={y + 84} w={420} size={20} color={t.ink} style={{ textAlign: "center", opacity: prog(f, rightNote.at, rightNote.at + 10, E.out) }}>{rightNote.text}</Mono>}
     {venues !== undefined && <Venues t={t} x={lx} y={y} at={venues} />}
   </>);
@@ -111,13 +111,13 @@ function Odometer({ t, digits, s0, x, y }) {
 function S0({ t, g0, cue, dur, d, images }) {
   const f = useCurrentFrame(), T = (g) => g - g0, c = cue.s0, img = images[d.page];
   const dv = T(c.divest), tmE = T(c.tmEnd), tm = T(c.tm);
-  const cam = camAt(f, [[0, still(1.0)], [Math.max(1, dv - 4), still(1.0)], [dv + 12, aim({ x: 540, y: 620 }, 1.07, W, H), E.out], [dur, aim({ x: 540, y: 660 }, 1.1, W, H), E.soft]], W, H);
+  const cam = camAt(f, [[0, still(1.0)], [Math.max(1, dv - 4), still(1.0)], [dv + 12, still(1.04), E.out], [dur, still(1.06), E.soft]], W, H);
   return (<>
     <Stage cam={cam}>
       <PageBack img={img} />
       <Rules />
-      <Layer p={1}><PageCard t={t} img={img} crop={d.crop} x={50} y={350} w={980} rot={-1.2} spot={{ rects: d.rects, a: dv - 6 }} marks={[{ rects: d.rects, a: dv, b: tmE }]} edge={t.rule} /></Layer>
-      <Layer p={1.12}><Lift t={t} words={d.quote} x={70} y={760} w={940} size={58} a={dv} b={tmE} /></Layer>
+      <Layer p={1}><PageCard t={t} img={img} crop={d.crop} x={50} y={380} w={980} rot={-1.2} spot={{ rects: d.rects, a: dv - 6 }} marks={[{ rects: d.rects, a: dv, b: tmE }]} edge={t.rule} /></Layer>
+      <Layer p={1.12}><Lift t={t} words={d.quote} x={70} y={780} w={940} size={58} a={dv} b={tmE} /></Layer>
       <Layer p={1}>
         <Mono x={70} y={985} w={940} size={20} color={t.dim} style={{ opacity: prog(f, 2, 12, E.out) }}>What the government's lawsuit asked for</Mono>
         <Diagram t={t} y={1130} cut={dv + 2} shift={prog(f, tm, tm + 14, E.out)} />
@@ -157,13 +157,13 @@ function S1({ t, g0, cue, dur, d, images }) {
 function S2({ t, g0, cue, dur, d, images }) {
   const f = useCurrentFrame(), T = (g) => g - g0, c = cue.s2, img = images[d.page];
   const dv = T(c.divests), ve = T(c.venues), ins = T(c.instead), insE = T(c.insteadEnd);
-  const cam = camAt(f, [[0, still(1.04)], [Math.max(1, dv - 2), still(1.0), E.soft], [ve, aim({ x: 540, y: 1000 }, 1.04, W, H)], [dur, aim({ x: 540, y: 1040 }, 1.07, W, H), E.soft]], W, H);
+  const cam = camAt(f, [[0, still(1.03)], [Math.max(1, dv - 2), still(1.0), E.soft], [ve, still(1.02)], [dur, still(1.05), E.soft]], W, H);
   return (<>
     <Stage cam={cam}>
       <PageBack img={img} rot={3} x={-260} y={-80} />
       <Rules />
-      <Layer p={1}><PageCard t={t} img={img} crop={d.crop} x={50} y={340} w={980} rot={1} spot={{ rects: d.rects, a: dv - 6 }} marks={[{ rects: d.rects, a: dv, b: Math.max(dv + 10, insE) }]} edge={t.rule} /></Layer>
-      <Layer p={1.12}><Lift t={t} words={d.quote} x={70} y={790} w={940} size={46} a={dv} b={Math.max(dv + 12, insE)} /></Layer>
+      <Layer p={1}><PageCard t={t} img={img} crop={d.crop} x={50} y={380} w={980} rot={1} spot={{ rects: d.rects, a: dv - 6 }} marks={[{ rects: d.rects, a: dv, b: Math.max(dv + 10, insE) }]} edge={t.rule} /></Layer>
+      <Layer p={1.12}><Lift t={t} words={d.quote} x={70} y={730} w={940} size={46} a={dv} b={Math.max(dv + 12, insE)} /></Layer>
       <Layer p={1}>
         <Mono x={70} y={985} w={940} size={20} color={t.dim}>What the settlement divests</Mono>
         <Diagram t={t} y={1100} cut={-30} undo={ins} shift={1} venues={ve} rightNote={{ text: "Not divested", at: ins + 6 }} />
@@ -184,12 +184,12 @@ function S3({ t, g0, cue, dur, d, images }) {
   const words = d.quoteText.split(" "), rjI = words.findIndex((w) => norm(w) === "rejected");
   return (<>
     <Stage cam={cam}>
-      <PageBack img={img} rot={-3} x={-200} y={40} o={0.18} />
+      <PageBack img={img} rot={-3} x={-200} y={40} />
       <Rules />
-      <Layer p={1}><PageCard t={t} img={img} crop={d.crop} x={50} y={340} w={980} rot={-0.8} spot={{ rects: d.rects, a: Math.max(0, yk - 4) }} marks={[{ rects: d.rects, a: Math.max(0, yk), b: Math.max(yk + 10, ge) }]} edge={t.rule} /></Layer>
+      <Layer p={1}><PageCard t={t} img={img} crop={d.crop} x={50} y={370} w={980} rot={-0.8} spot={{ rects: d.rects, a: Math.max(0, yk - 4) }} marks={[{ rects: d.rects, a: Math.max(0, yk), b: Math.max(yk + 10, ge) }]} edge={t.rule} /></Layer>
       <Layer p={1.1}>
-        <div style={abs(70, 828, 940, 150, { fontFamily: SANS, fontWeight: 700, fontSize: 38, lineHeight: 1.25, color: t.ink, opacity: prog(f, 4, 14, E.out) })}>
-          <span style={{ color: t.dim }}>“…</span>{words.map((w, i) => { const hl = i === rjI || i === rjI + 1 ? prog(f, rj - 2, rj + 8, E.lin) : 0; return <span key={i} style={{ position: "relative", marginRight: 10, display: "inline-block" }}>{hl > 0 && <span style={abs(-4, 6, `calc(${hl * 100}% + 8px)`, 40, { background: t.mark, mixBlendMode: "multiply", borderRadius: 3, transform: "skewX(-6deg)" })} />}<span style={{ position: "relative", color: hl > 0.5 ? t.bg : t.ink }}>{w}</span></span>; })}<span style={{ color: t.dim }}>”</span>
+        <div style={abs(70, 850, 940, 150, { fontFamily: SANS, fontWeight: 700, fontSize: 38, lineHeight: 1.25, color: t.ink, opacity: prog(f, 4, 14, E.out) })}>
+          <span style={{ color: t.dim }}>“…</span>{words.map((w, i) => { const hl = i === rjI ? prog(f, rj - 2, rj + 8, E.lin) : 0; return <span key={i} style={{ position: "relative", marginRight: 10, display: "inline-block" }}>{hl > 0 && <span style={abs(-4, 6, `calc(${hl * 100}% + 8px)`, 40, { background: t.mark, mixBlendMode: "multiply", borderRadius: 3, transform: "skewX(-6deg)" })} />}<span style={{ position: "relative", color: hl > 0.5 ? t.bg : t.ink }}>{w}</span></span>; })}<span style={{ color: t.dim }}>”</span>
         </div>
       </Layer>
       <Layer p={1}>
@@ -199,8 +199,8 @@ function S3({ t, g0, cue, dur, d, images }) {
             return <div key={i} style={abs(196 + col * 54 - 17, 1070 + row * 76 - 17, 34, 34, { borderRadius: 17, background: mix(0, 1, lit) > 0.5 ? t.ink : t.dim, opacity: Math.min(1, p * 1.2), transform: `scale(${mix(0.2, 1, p)})` })} />; })}
           <Mono x={80} y={1262} w={700} size={20} color={t.dim} style={{ opacity: prog(f, n33 + 18, n33 + 28, E.out) }}>New York + 33 other attorneys general</Mono>
         </div>
-        <div style={abs(820, 1040, 190, 210, { opacity: 1 - 0.6 * go, transform: `translateX(${go * 60}px)`, boxSizing: "border-box", border: `4px ${struck ? "solid" : "dashed"} ${struck ? t.accent : t.dim}`, borderRadius: 14, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", fontFamily: COND, fontWeight: 700, fontSize: 50, lineHeight: 1.02, color: struck ? t.ink : t.dim, background: t.bg2 })}><div>DOJ</div><div>DEAL</div></div>
-        {struck && <DrawPath d="M 830 1240 L 1000 1050" from={rj} to={rj + 8} color={t.accent} width={12} ease={E.out} opacity={1 - 0.6 * go} w={W} h={H} />}
+        <div style={abs(800, 1040, 190, 210, { opacity: 1 - 0.6 * go, transform: `translateX(${go * 20}px)`, boxSizing: "border-box", border: `4px ${struck ? "solid" : "dashed"} ${struck ? t.accent : t.dim}`, borderRadius: 14, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", fontFamily: COND, fontWeight: 700, fontSize: 50, lineHeight: 1.02, color: struck ? t.ink : t.dim, background: t.bg2 })}><div>DOJ</div><div>DEAL</div></div>
+        {struck && <DrawPath d="M 812 1236 L 978 1052" from={rj} to={rj + 8} color={t.accent} width={12} ease={E.out} opacity={1 - 0.6 * go} w={W} h={H} />}
       </Layer>
     </Stage>
     <Kicker t={t}>United States v. Live Nation</Kicker>
@@ -221,8 +221,8 @@ function S4({ t, g0, cue, dur, d, images }) {
       <Layer p={1}>
         <Mono x={A - 300} y={560} w={600} size={24} color={t.dim} style={{ textAlign: "center" }}>The states continue</Mono>
         <Rail t={t} y={ry} x0={A - 600} x1={B + 700} ticks={[{ x: A, label: "9 MARCH", sub: "DOJ settles" }, { x: B, label: "15 APRIL", sub: "Jury verdict", lit: b, color: t.finding }]} dots={weeks} />
-        <PageCard t={t} img={img} crop={d.crop} x={B - 490} y={360} w={980} rise={b - 10} riseLen={18} spot={{ rects: d.rects, a: fo - 6 }} marks={[{ rects: d.rects, a: Math.max(b + 2, fo), b: Math.max(b + 12, clE) }]} edge={t.finding} />
-        <div style={abs(B - 470, 690, 940, 300)}><Lift t={t} words={d.quote} x={0} y={0} w={940} size={52} a={Math.max(b + 2, fo)} b={Math.max(b + 12, clE)} /></div>
+        <PageCard t={t} img={img} crop={d.crop} x={B - 490} y={385} w={980} rise={b - 10} riseLen={18} spot={{ rects: d.rects, a: fo - 6 }} marks={[{ rects: d.rects, a: Math.max(b + 2, fo), b: Math.max(b + 12, clE) }]} edge={t.finding} />
+        <div style={abs(B - 470, 710, 940, 300)}><Lift t={t} words={d.quote} x={0} y={0} w={940} size={52} a={Math.max(b + 2, fo)} b={Math.max(b + 12, clE)} /></div>
       </Layer>
     </Stage>
     <Kicker t={t}>United States v. Live Nation</Kicker>
@@ -236,11 +236,11 @@ function S5({ t, g0, cue, dur, d, images }) {
   const f = useCurrentFrame(), T = (g) => g - g0, c = cue.s5, img = images[d.page];
   const fi = T(c.fifty), dol = T(c.dollars), vd = T(c.verdict), lg = T(c.legally), inf = T(c.infirm);
   const s0 = Math.max(6, fi - 4), lock = s0 + 2 * 7 + 22;
-  const cam = camAt(f, [[0, still(1.0)], [lock, still(1.0)], [lock + 6, still(1.03), E.out], [Math.max(lock + 7, lg - 2), still(1.03)], [lg + 14, aim({ x: 540, y: 960 }, 1.08, W, H), E.inOut], [dur, aim({ x: 540, y: 980 }, 1.1, W, H), E.soft]], W, H);
+  const cam = camAt(f, [[0, still(1.0)], [lock, still(1.0)], [lock + 6, still(1.03), E.out], [Math.max(lock + 7, lg - 2), still(1.03)], [lg + 14, still(1.06), E.inOut], [dur, still(1.08), E.soft]], W, H);
   const crop = d.crop, s = 1000 / crop.w;
   return (<>
     <Stage cam={cam}>
-      <PageBack img={img} rot={4} x={-240} y={-140} o={0.16} />
+      <PageBack img={img} rot={4} x={-240} y={-140} o={0.08} />
       <Rules />
       <Layer p={1}>
         <Odometer t={t} digits={[4, 5, 0]} s0={s0} x={(W - (120 + 3 * DW)) / 2} y={360} />
@@ -270,15 +270,18 @@ function Scene({ i, s, cue, t, images }) {
 
 /** Burned-in captions: 2 to 3 words per cue at about 74% of frame height, one keyword in the marker colour, each word lifting on its own spoken frame. */
 function Captions({ t, captions, keywords }) {
-  const f = useCurrentFrame(), words = flatWords(captions || []), kw = new Set((keywords || []).map(norm)), chunks = [];
-  let cur = [];
-  words.forEach((w, i) => { cur.push(w); const end = /[.,;?!]$/.test(w.text), last = i === words.length - 1; if (last || end || cur.length === 3) { chunks.push(cur); cur = []; } });
-  for (let i = chunks.length - 1; i > 0; i--) if (chunks[i].length === 1 && chunks[i - 1].length < 3 && !/[.,;?!]$/.test(chunks[i - 1].at(-1).text)) { chunks[i - 1].push(...chunks[i]); chunks.splice(i, 1); }
-  const idx = chunks.findIndex((ch, i) => f >= ch[0].from && (i === chunks.length - 1 ? f < ch.at(-1).end + 12 : f < chunks[i + 1][0].from));
+  const f = useCurrentFrame(), kw = new Set((keywords || []).map(norm)), chunks = [];
+  // Chunks never cross a caption phrase (phrases never cross sentences): n words split into 2-3 word cues (4 -> 2+2, 5 -> 3+2, 7 -> 3+2+2).
+  for (const c of captions || []) {
+    const ws = c.words.map((w, i) => ({ ...w, end: c.words[i + 1] ? c.words[i + 1].from : c.to })), n = ws.length;
+    const sizes = n <= 3 ? [n] : n === 4 ? [2, 2] : n === 5 ? [3, 2] : n === 7 ? [3, 2, 2] : Array.from({ length: Math.ceil(n / 3) }, (_, i) => Math.min(3, n - i * 3));
+    let k = 0; for (const z of sizes) { chunks.push({ words: ws.slice(k, k + z), to: c.to }); k += z; }
+  }
+  const idx = chunks.findIndex((ch, i) => f >= ch.words[0].from && f < (chunks[i + 1] ? Math.min(chunks[i + 1].words[0].from, ch.words.at(-1).end + 18) : ch.words.at(-1).end + 18));
   if (idx < 0) return null;
-  const ch = chunks[idx];
-  return <div style={abs(60, 1405, W - 120, 120, { display: "flex", justifyContent: "center", alignItems: "center", flexWrap: "wrap", gap: "0 18px", fontFamily: SANS, fontWeight: 900, fontSize: 68, lineHeight: 1.1, textAlign: "center" })}>
-    {ch.map((w, i) => { const p = prog(f, w.from - 1, w.from + 5, E.out), k = kw.has(norm(w.text)); return <span key={i} style={{ display: "inline-block", opacity: mix(0.55, 1, p), transform: `translateY(${(1 - p) * 10}px) scale(${mix(0.96, 1, p)})`, color: k ? t.mark : t.ink, textShadow: "0 4px 0 rgba(0,0,0,0.85), 0 0 24px rgba(0,0,0,0.75)", WebkitTextStroke: "2px rgba(0,0,0,0.6)" }}>{w.text}</span>; })}
+  const ch = chunks[idx].words;
+  return <div style={abs(60, 1405, W - 120, 120, { display: "flex", justifyContent: "center", alignItems: "center", flexWrap: "wrap", gap: "0 18px", fontFamily: SANS, fontWeight: 800, fontSize: 68, lineHeight: 1.1, textAlign: "center" })}>
+    {ch.map((w, i) => { const p = prog(f, w.from - 1, w.from + 5, E.out), k = kw.has(norm(w.text)); return <span key={i} style={{ display: "inline-block", opacity: mix(0.55, 1, p), transform: `translateY(${(1 - p) * 10}px) scale(${mix(0.96, 1, p)})`, color: k ? t.mark : t.ink, textShadow: "0 4px 0 rgba(0,0,0,0.85), 0 0 24px rgba(0,0,0,0.75)" }}>{w.text}</span>; })}
   </div>;
 }
 
@@ -288,7 +291,7 @@ export function LastClauseMotionShort({ durationInFrames, scenes, captions, imag
     <AbsoluteFill style={{ background: t.bg }}><style>{FONT_FACES}</style>
       {scenes.map((s, i) => { const from = (IN[i] || "cut") === "cut" ? s.from : s.from - L; return <Sequence key={s.id} from={from} durationInFrames={s.to - from}><Scene i={i} s={s} cue={cue} t={t} images={images} /></Sequence>; })}
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, transparent 58%, rgba(0,0,0,0.5) 100%)", pointerEvents: "none" }} />
-      <Grain src={staticFile("fx/grain.png")} o={0.08} />
+      <Grain src={staticFile("fx/grain.png")} o={0.06} />
       <Mono x={W - 70 - 300} y={236} w={300} size={19} color={t.dim} style={{ textAlign: "right" }}>The Last Clause</Mono>
       <Captions t={t} captions={captions} keywords={keywords} />
     </AbsoluteFill>
