@@ -38,8 +38,11 @@ const get = async (url, token) => {
 const seconds = (iso) => { const m = /P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(iso || ""); return m ? (+m[1] || 0) * 86400 + (+m[2] || 0) * 3600 + (+m[3] || 0) * 60 + (+m[4] || 0) : 0; };
 const day = (offset) => new Date(Date.now() + offset * 86400e3).toISOString().slice(0, 10);
 
+/** A login is either a numbered slot ("07" -> CHANNEL_07_*) or a named secret prefix ("RED_SPACE_FACTS" -> RED_SPACE_FACTS_*). */
+const prefixOf = (slot) => (/^\d+$/.test(slot) ? `CHANNEL_${slot}` : slot);
 async function accessToken(slot) {
-  const id = process.env[`CHANNEL_${slot}_CLIENT_ID`], secret = process.env[`CHANNEL_${slot}_CLIENT_SECRET`], refresh = process.env[`CHANNEL_${slot}_REFRESH_TOKEN`];
+  const P = prefixOf(slot);
+  const id = process.env[`${P}_CLIENT_ID`], secret = process.env[`${P}_CLIENT_SECRET`], refresh = process.env[`${P}_REFRESH_TOKEN`];
   if (!(id && secret && refresh)) return { none: true };
   const r = await fetch("https://oauth2.googleapis.com/token", { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ client_id: id, client_secret: secret, refresh_token: refresh, grant_type: "refresh_token" }), signal: AbortSignal.timeout(30000) });
   const j = await r.json().catch(() => ({}));
@@ -132,7 +135,9 @@ function md(all) {
   return L.join("\n");
 }
 
-const slots = Array.from({ length: 60 }, (_, i) => String(i + 1).padStart(2, "0"));
+// Numbered slots 01..60, then any named logins (RED_SPACE_FACTS_REFRESH_TOKEN etc.) the workflow passes in.
+const named = Object.keys(process.env).filter((k) => k.endsWith("_REFRESH_TOKEN") && !k.startsWith("CHANNEL_") && process.env[k]).map((k) => k.slice(0, -"_REFRESH_TOKEN".length)).sort();
+const slots = [...Array.from({ length: 60 }, (_, i) => String(i + 1).padStart(2, "0")), ...named];
 const all = [];
 for (const s of slots) { try { const r = await channel(s); if (r) all.push(r); } catch (e) { all.push({ slot: s, status: "error", error: String(e.message).slice(0, 200) }); } }
 mkdirSync(OUT, { recursive: true });

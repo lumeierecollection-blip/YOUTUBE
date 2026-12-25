@@ -35,7 +35,7 @@ jobs:
           D=$(tr -d '[:space:]' < platform/daily-shorts/DATE); echo "date=$D" >> "$GITHUB_OUTPUT"
           M=$(tr -d '[:space:]' < platform/daily-shorts/MODE)
           # One matrix entry per Short spec: {id, slot}. ONLY (a JSON list of ids) narrows it; upload mode keeps only Shorts with a slot.
-          S=$(for f in platform/daily-shorts/days/$D/shorts/*.json; do [ -f "$f" ] && jq -c --arg id "$(basename "$f" .json)" '{id: $id, slot: (.upload.slot // "")}' "$f"; done | jq -cs '.')
+          S=$(for f in platform/daily-shorts/days/$D/shorts/*.json; do [ -f "$f" ] && jq -c --arg id "$(basename "$f" .json)" '{id: $id, slot: (.upload.secret_prefix // .upload.slot // "")} | .prefix = (if .slot == "" then "" elif (.slot | test("^[0-9]+$")) then "CHANNEL_" + .slot else .slot end)' "$f"; done | jq -cs '.')
           [ -f platform/daily-shorts/ONLY ] && S=$(jq -c --argjson only "$(cat platform/daily-shorts/ONLY)" '[.[] | select(.id as $i | $only | index($i))]' <<< "$S")
           [ "$M" = "upload" ] && S=$(jq -c '[.[] | select(.slot != "")]' <<< "$S")
           echo "shorts=${S:-[]}" >> "$GITHUB_OUTPUT"; echo "matrix: $(jq length <<< "${S:-[]}") Shorts"
@@ -226,6 +226,22 @@ jobs:
       CHANNEL_60_CLIENT_ID: ${{ secrets.CHANNEL_60_CLIENT_ID }}
       CHANNEL_60_CLIENT_SECRET: ${{ secrets.CHANNEL_60_CLIENT_SECRET }}
       CHANNEL_60_REFRESH_TOKEN: ${{ secrets.CHANNEL_60_REFRESH_TOKEN }}
+      # Named logins for channels that have no numbered slot (owner adds these in repo secrets; empty ones are skipped).
+      RED_SPACE_FACTS_CLIENT_ID: ${{ secrets.RED_SPACE_FACTS_CLIENT_ID }}
+      RED_SPACE_FACTS_CLIENT_SECRET: ${{ secrets.RED_SPACE_FACTS_CLIENT_SECRET }}
+      RED_SPACE_FACTS_REFRESH_TOKEN: ${{ secrets.RED_SPACE_FACTS_REFRESH_TOKEN }}
+      DOPAMINE_LOOP_CLIENT_ID: ${{ secrets.DOPAMINE_LOOP_CLIENT_ID }}
+      DOPAMINE_LOOP_CLIENT_SECRET: ${{ secrets.DOPAMINE_LOOP_CLIENT_SECRET }}
+      DOPAMINE_LOOP_REFRESH_TOKEN: ${{ secrets.DOPAMINE_LOOP_REFRESH_TOKEN }}
+      GRAY_MATTER_CLIENT_ID: ${{ secrets.GRAY_MATTER_CLIENT_ID }}
+      GRAY_MATTER_CLIENT_SECRET: ${{ secrets.GRAY_MATTER_CLIENT_SECRET }}
+      GRAY_MATTER_REFRESH_TOKEN: ${{ secrets.GRAY_MATTER_REFRESH_TOKEN }}
+      GREY_MATTER_CLIENT_ID: ${{ secrets.GREY_MATTER_CLIENT_ID }}
+      GREY_MATTER_CLIENT_SECRET: ${{ secrets.GREY_MATTER_CLIENT_SECRET }}
+      GREY_MATTER_REFRESH_TOKEN: ${{ secrets.GREY_MATTER_REFRESH_TOKEN }}
+      WORLD_VIEW_CLIENT_ID: ${{ secrets.WORLD_VIEW_CLIENT_ID }}
+      WORLD_VIEW_CLIENT_SECRET: ${{ secrets.WORLD_VIEW_CLIENT_SECRET }}
+      WORLD_VIEW_REFRESH_TOKEN: ${{ secrets.WORLD_VIEW_REFRESH_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -289,12 +305,14 @@ jobs:
       - name: Upload PRIVATE
         if: needs.setup.outputs.mode == 'upload' && matrix.short.slot != ''
         env:
-          SLOT_ID: ${{ secrets[format('CHANNEL_{0}_CLIENT_ID', matrix.short.slot)] }}
-          SLOT_SECRET: ${{ secrets[format('CHANNEL_{0}_CLIENT_SECRET', matrix.short.slot)] }}
-          SLOT_TOKEN: ${{ secrets[format('CHANNEL_{0}_REFRESH_TOKEN', matrix.short.slot)] }}
+          # slot is a number ("07" -> CHANNEL_07_*) or a named prefix from upload.secret_prefix ("RED_SPACE_FACTS" -> RED_SPACE_FACTS_*).
+          SLOT_ID: ${{ secrets[format('{0}_CLIENT_ID', matrix.short.prefix)] }}
+          SLOT_SECRET: ${{ secrets[format('{0}_CLIENT_SECRET', matrix.short.prefix)] }}
+          SLOT_TOKEN: ${{ secrets[format('{0}_REFRESH_TOKEN', matrix.short.prefix)] }}
           S: ${{ matrix.short.slot }}
         run: |
-          export CHANNEL_${S}_CLIENT_ID="$SLOT_ID" CHANNEL_${S}_CLIENT_SECRET="$SLOT_SECRET" CHANNEL_${S}_REFRESH_TOKEN="$SLOT_TOKEN"
+          P="${{ matrix.short.prefix }}"
+          export ${P}_CLIENT_ID="$SLOT_ID" ${P}_CLIENT_SECRET="$SLOT_SECRET" ${P}_REFRESH_TOKEN="$SLOT_TOKEN"
           SPEC="platform/daily-shorts/days/$D/shorts/$ID.json"
           node platform/daily-shorts/upload.mjs o/short.mp4 o/meta.json "$S" "$(jq -r .upload.expect_channel "$SPEC")" "$(jq -r '.upload.category // "27"' "$SPEC")" o/upload-record.json
       - name: Seal and commit to daily-shorts-data

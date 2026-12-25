@@ -35,6 +35,12 @@ Slots 07, 09, 26, 44 have secrets but the logins are broken (invalid_grant / inv
 slot 01-60 each day, so a repaired login shows up by itself. Adding a channel's upload = adding `"upload": {"slot", "expect_channel",
 "category"}` to its spec once its login works.
 
+Named logins (for channels with no numbered slot): repo secrets `<NAME>_CLIENT_ID`, `<NAME>_CLIENT_SECRET`, `<NAME>_REFRESH_TOKEN`.
+The analytics job already passes `RED_SPACE_FACTS`, `DOPAMINE_LOOP`, `GRAY_MATTER`, `GREY_MATTER` and `WORLD_VIEW` (empty ones are
+skipped) and reports each under its name. If the owner uses other names, add three env lines for them in the analytics job.
+A spec uploads with a named login through `"upload": {"secret_prefix": "RED_SPACE_FACTS", "expect_channel": "<YouTube channel title>",
+"category": "28"}`. Set `expect_channel` from the channel title the analytics report shows for that login, never from memory.
+
 ## The daily run (what the 05:00 routine does)
 
 Work in a clone on a branch `daily-shorts/<date>` (any name under `daily-shorts/` triggers `.github/workflows/daily-shorts.yml`).

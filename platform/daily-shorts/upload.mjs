@@ -2,7 +2,8 @@
 /**
  * Upload one rendered daily Short as PRIVATE and read it back.
  *   node platform/daily-shorts/upload.mjs <short.mp4> <meta.json> <slot> <expect_channel> <category> <record.json>
- * Credentials: CHANNEL_<slot>_CLIENT_ID / _CLIENT_SECRET / _REFRESH_TOKEN.
+ * Credentials: <PREFIX>_CLIENT_ID / _CLIENT_SECRET / _REFRESH_TOKEN, where <slot> "07" means prefix CHANNEL_07 and a name such as
+ * RED_SPACE_FACTS is used as the prefix itself.
  * Safety (owner rule: private only, never public or scheduled):
  *  - privacyStatus is the literal "private" below and no publishAt is ever sent;
  *  - refuses unless the login's own channel title contains <expect_channel>, so a mis-mapped secret cannot post elsewhere;
@@ -13,12 +14,13 @@
 import { readFileSync, writeFileSync, statSync } from "node:fs";
 
 const [mp4, metaPath, slotArg, expect, category, recordPath] = process.argv.slice(2);
-const slot = String(slotArg).padStart(2, "0");
+const slot = /^\d+$/.test(String(slotArg)) ? String(slotArg).padStart(2, "0") : String(slotArg);
+const P = /^\d+$/.test(slot) ? `CHANNEL_${slot}` : slot;
 const meta = JSON.parse(readFileSync(metaPath, "utf8"));
 const rec = { slot, expect_channel: expect, title: meta.title, at: new Date().toISOString() };
 const done = (status, extra = {}) => { Object.assign(rec, { status }, extra); writeFileSync(recordPath, JSON.stringify(rec, null, 2)); console.log(`slot ${slot}: ${status}`); process.exit(status === "uploaded" ? 0 : 0); };
 
-const id = process.env[`CHANNEL_${slot}_CLIENT_ID`], secret = process.env[`CHANNEL_${slot}_CLIENT_SECRET`], refresh = process.env[`CHANNEL_${slot}_REFRESH_TOKEN`];
+const id = process.env[`${P}_CLIENT_ID`], secret = process.env[`${P}_CLIENT_SECRET`], refresh = process.env[`${P}_REFRESH_TOKEN`];
 if (!(id && secret && refresh)) done("no login for this slot");
 const tok = await (await fetch("https://oauth2.googleapis.com/token", { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ client_id: id, client_secret: secret, refresh_token: refresh, grant_type: "refresh_token" }) })).json();
 if (!tok.access_token) done("login broken", { error: tok.error || "token refresh failed" });
