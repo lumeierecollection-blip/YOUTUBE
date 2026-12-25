@@ -41,7 +41,7 @@ function Title({ lines = [], sub, instant, top = 210 }) {
 function Counter({ from, to, suffix = "", dur }) {
   const f = useCurrentFrame();
   const v = Math.round(interpolate(f, [2, Math.min(dur - 4, 36)], [from, to], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease }));
-  return <div style={{ position: "absolute", left: 0, right: 0, top: 220, textAlign: "center", fontFamily: MONOF, fontWeight: 700, fontSize: 170, color: ACC(), WebkitTextStroke: "4px #000", paintOrder: "stroke fill", textShadow: "0 8px 30px #000" }}>{v.toLocaleString("en-US")}{suffix}</div>;
+  return <div style={{ position: "absolute", left: 0, right: 0, top: 220, textAlign: "center", fontFamily: MONOF, fontWeight: 700, fontSize: 170, color: ACC(), WebkitTextStroke: "4px #000", paintOrder: "stroke fill", textShadow: "0 8px 30px #000" }}>{v.toLocaleString("en-US")}{suffix && <span style={{ fontFamily: SANS, marginLeft: 24 }}>{suffix.trim()}</span>}</div>;
 }
 
 function Grid({ cols, rows, dur }) {

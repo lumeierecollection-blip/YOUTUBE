@@ -283,7 +283,7 @@ jobs:
           if git fetch --depth=1 origin "$B"; then git worktree add -B "$B" /tmp/renders FETCH_HEAD; else git worktree add --orphan -b "$B" /tmp/renders; fi
           mkdir -p "/tmp/renders/red-space-facts/$run"
           rsync -a --exclude '.*' --exclude '*.job.json' --exclude 'vo-*.mp3' "$src/" "/tmp/renders/red-space-facts/$run/"
-          cd /tmp/renders && git add -A && git commit -q -m "red-space-facts renders $run (source ${GITHUB_SHA::8})" && for i in 1 2 3; do git push origin "HEAD:$B" && break; sleep 10; git pull --rebase origin "$B" || true; done
+          cd /tmp/renders && git add -A && git commit -q -m "red-space-facts renders $run (source ${GITHUB_SHA::8})" && pushed=0; for i in 1 2 3; do git push origin "HEAD:$B" && { pushed=1; break; }; sleep 10; git pull --rebase origin "$B" || true; done; [ "$pushed" = 1 ] || { echo "::error::could not push the renders to $B"; exit 1; }
       - uses: actions/upload-artifact@v4
         if: always()
         with:

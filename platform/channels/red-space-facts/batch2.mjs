@@ -3,7 +3,7 @@
 // measured sentence starts, real 3D through @remotion/three, a contact sheet and the channel QA per Short.
 // Each Short's files land in <run>/<slug>/. The run fails if any Short fails QA.
 import { execFileSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { narrate } from "../../production/index.mjs";
@@ -100,6 +100,14 @@ async function one({ tools, slug, drone }) {
 
   const extra = sample.images ? { visuals: sample.scenes.map((s) => s.visual), images: prepareImages(sample, sub) } : {};
   const video = tools.renderComposition({ id: sample.composition, props: { scenes, words, ...extra }, output: `${slug}/${slug}.mp4`, audio, durationInFrames: frames });
+  // A detailed still-photo Short came out of the renderer at 210 MB (run 51707184991), over GitHub's 100 MB file
+  // limit, so it never reached the renders branch. Re-encode anything big to YouTube's recommended range first.
+  if (statSync(video).size > 60e6) {
+    const small = video.replace(/\.mp4$/, ".small.mp4");
+    execFileSync("ffmpeg", ["-y", "-v", "error", "-i", video, "-c:v", "libx264", "-preset", "slow", "-crf", "20", "-maxrate", "14M", "-bufsize", "28M", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", small]);
+    renameSync(small, video);
+    console.log(`${slug}: re-encoded to ${(statSync(video).size / 1e6).toFixed(1)} MB`);
+  }
   await tools.contactSheet({ video, output: `${slug}/contact-sheet.jpg`, scenes: timing.map((t, i) => ({ id: t.id, start_s: t.start_s, end_s: t.end_s, treatment: sample.scenes[i].treatment, objective: sample.scenes[i].visual_objective })) });
   const qa = await runQa({ tools: sub_tools, video, timing, sample, rate: 0, maxRate: 0, maxSeconds: MAX_S, expectedFrames: frames });
   return { slug, title: sample.title, passed: qa.passed, failures: qa.failures, duration_s: qa.duration_s, voice: narr.engine };
