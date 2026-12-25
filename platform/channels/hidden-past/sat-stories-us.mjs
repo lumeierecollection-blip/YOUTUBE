@@ -342,7 +342,7 @@ const AR_CLAIMS = [
   ar("H5", "When the Germans occupied this part of France in 1940, the bottom of the staircase was in France, and upstairs was where German troops were not allowed to go.", ["sw", "When the Germans occupied this part of France in 1940"], ["sw", "The bottom of the staircase is in France"], ["sw", "where the German troops were not allowed to go"], ["wi", "the Germans were not permitted to access any of the upper rooms"]),
   ar("H6", "The hotel became a hotbed of resistance activity in World War II and helped many Jewish families escape Nazi persecution in France.", ["sw", "became a hotbed of resistance activity during the Second World War"], ["sw", "helped many Jewish families escape Nazi persecution in France"]),
 ];
-const AR_H = GEO_AR.coords["Hotel Arbez"], AR_FR = [AR_H[0] - 0.016, AR_H[1] + 0.003], AR_CH = [AR_H[0] + 0.017, AR_H[1] - 0.003], GVA = GEO_AR.coords.Geneva;
+const AR_H = GEO_AR.coords["Hotel Arbez"], AR_FR = [AR_H[0] - 0.034, AR_H[1] - 0.012], AR_CH = [AR_H[0] + 0.036, AR_H[1] - 0.022], GVA = GEO_AR.coords.Geneva;
 const AR_BORDER = { k: "line", geo: "arbezBorder", color: C.zone, width: 7, d: 1.2, t: 0.2, keep: true, casing: false };
 const AR_PIN = (t = 0.4) => ({ k: "point", at: AR_H, color: C.route, r: 13, pulse: true, t });
 const AR_SLOTS = [
@@ -355,17 +355,17 @@ const AR_SLOTS = [
 ];
 const AR_SCENES = [
   { kind: "hook", objective: "Close on La Cure: the border line drawn through the village, the hotel pinned, France and Switzerland either side", background: "satellite imagery", cam: { at: AR_H, z: 13.2 },
-    overlays: [AR_BORDER, AR_PIN(0.3), L(AR_H, "Hotel Arbez", "zone", 0.5, -70), K(L(AR_FR, "France", "country", 1.0), "two"), K(L(AR_CH, "Switzerland", "country", 1.3), "countries"), K(L(AR_H, "Border across the beds", "place", 1.6, 70), "bed")] },
+    overlays: [AR_BORDER, AR_PIN(0.3), L(AR_H, "Hotel Arbez", "zone", 0.5, -70), K(L(AR_FR, "France", "country", 1.0), "two"), K(L(AR_CH, "Switzerland", "country", 1.3), "countries"), K(L(AR_H, "Border across the beds", "place", 1.6, 70), "border")] },
   { kind: "proof", objective: "Slide along the border at the hotel: sleep on the Swiss side, bathroom on the French side", background: "satellite imagery", cam: { at: [AR_H[0] + 0.003, AR_H[1] - 0.002], z: 13.2 },
-    overlays: [AR_BORDER, AR_PIN(0.1), K(L(AR_CH, "Bed: Switzerland", "place", 0.4, 60), "asleep"), K(L(AR_FR, "Toilet: other side", "place", 1.0, -60), "toilet")] },
+    overlays: [AR_BORDER, AR_PIN(0.1), K(L(AR_H, "Toilet across the border", "place", 1.0, 70), "toilet")] },
   { kind: "why", objective: "Pull out over the Jura and Lake Geneva: the border, La Cure pinned, Geneva for scale", background: "satellite imagery", cam: { at: [6.15, 46.38], z: 10.2 },
     overlays: [{ k: "line", geo: "arbezNeBorder", color: C.zone, width: 6, d: 1.4, t: 0.2, casing: false }, AR_PIN(0.3), K(L(AR_H, "La Cure, 1860s", "zone", 0.6, -60), "1860s"), L(GVA, "Geneva", "place", 0.8, 40), L([5.95, 46.30], "France", "country", 1.0), L([6.35, 46.47], "Switzerland", "country", 1.2), K(L(AR_H, "Border redrawn", "place", 1.6, 60), "redraw")] },
   { kind: "rush", objective: "Back down to the hotel on the line", background: "satellite imagery", cam: { at: AR_H, z: 13.2 },
-    overlays: [AR_BORDER, AR_PIN(0.2), K(L(AR_H, "Standing houses stay", "place", 0.4, 70), "house"), K(L(AR_H, "Built on the line, 1863", "zone", 1.2, -70), "built")] },
+    overlays: [AR_BORDER, AR_PIN(0.2), K(L(AR_H, "Standing houses stay", "place", 0.4, 70), "couldn't"), K(L(AR_H, "Built on the line, 1863", "zone", 1.2, -70), "built")] },
   { kind: "war", objective: "Hold on the hotel: the upper floors on the Swiss side", background: "satellite imagery", cam: { at: [AR_H[0] - 0.003, AR_H[1] + 0.002], z: 13.2 },
-    overlays: [AR_BORDER, AR_PIN(0.1), K(L(AR_H, "World War Two", "zone", 0.3, -70), "War"), K(L(AR_FR, "Bottom of stairs: France", "place", 1.0, -60), "bottom"), K(L(AR_CH, "Upstairs: no Germans", "place", 1.4, 60), "upstairs")] },
+    overlays: [AR_BORDER, AR_PIN(0.1), K(L(AR_H, "World War Two", "zone", 0.3, -70), "War"), K(L(AR_H, "Upstairs: no German troops", "place", 1.4, 70), "upstairs")] },
   { kind: "end", objective: "Slow pull back over the village and the border", background: "satellite imagery", cam: { at: [AR_H[0], AR_H[1] - 0.004], z: 12.6 },
-    overlays: [AR_BORDER, AR_PIN(0.1), K(L(AR_H, "Resistance hideout", "zone", 0.4, -70), "Resistance"), K(L(AR_H, "Jewish families escaped", "place", 1.2, 70), "Jewish"), L(AR_FR, "France", "country", 0.2), L(AR_CH, "Switzerland", "country", 0.2)] },
+    overlays: [AR_BORDER, AR_PIN(0.1), K(L(AR_H, "Resistance hideout", "zone", 0.4, -70), "Resistance"), K(L(AR_H, "Jewish families escaped", "place", 1.2, 70), "Jewish")] },
 ];
 const AR_META = {
   title: "The Hotel Where the Border Runs Across the Bed",
