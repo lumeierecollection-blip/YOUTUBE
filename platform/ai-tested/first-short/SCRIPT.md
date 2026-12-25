@@ -32,18 +32,25 @@ The Actions run re-scores these with the real script; its panel is in the render
 | Input | We sent this exact prompt through Groq's API, ten times per model. | The prompt card, verbatim; counter to 10× |
 | Output | Qwen three point eight: ten tries, ten different spellings, zero right. | The real terminal recording of qwen's ten answers; "zero right" in orange |
 | Contrast | G P T O S S one twenty B: right, ten out of ten. | The real terminal recording of gpt-oss-120b; "right, ten out of ten" in blue |
-| Not a one-off | An earlier run today split the same way. | Scoreboard of every Groq chat model in the full run, drawn from the result file |
+| Not a one-off | A separate full run split the same way. | Scoreboard of every Groq chat model in the full run, drawn from the result file |
 | Verdict | Same question, same settings, two runs. One model never missed. The other never got it once. | Both recordings' final frames side by side, labelled, with the verdict lines in blue and orange |
 
-## Review changes (independent critic, render 51695710859)
+## Review changes
 
-The first full render passed every technical check but an independent review rejected it: 41 % of the runtime was captions
-on an empty grid, the answers card sat on the wrong words, scene changes opened on empty frames, the dark terminals faded
-in as grey slabs, the last line ran under the like/comment rail, titles sat in the top overlay, the qwen recording finished
-1.1 s before "zero right", and "never got it once" had no scope. All fixed in render 4: evidence on screen through the hook,
-objects enter on a scene's first frame, the terminal window has a title bar and enters without a fade, layout inside the
-Shorts safe areas, recordings end on their result word, "recorded run, sped up" on both clips, and the verdict says "two runs"
-and shows both results together.
+Two independent visual reviews (separate sessions that did not build the video) checked the renders frame by frame.
+
+- Render 3 (51695710859), rejected: 41 % captions-only frames, answers card on the wrong words, scenes opening empty, dark
+  terminals fading in as grey slabs, last line under the like/comment rail, titles in the top overlay, qwen recording ending
+  1.1 s before "zero right", unscoped verdict, undisclosed speed-up.
+- Render 5 (51697448735), rejected again for three leftovers: a 3 s captions-only stretch before the verdict, the verdict's
+  two result frames fading in as grey slabs without a title bar, and the qwen recording still ending 1.4 s early (it was
+  timed to the clip's length, not to the second its result line is printed). Also: cards opening faint, the grid coming and
+  going between scenes, and "earlier run today" dating the video.
+- Render 6 changes: both results on screen from the first frame of the verdict as terminal windows; each recording timed to
+  the second its "right n/10" line is printed (from the .cast files); opening cards nearly opaque on their first frame;
+  grid on every scene; narration says "A separate full run" instead of "An earlier run today".
+- Left as is, on purpose: the ✗ and ✓ marks are the terminal's own red and green (they are the recording); the answers card
+  holds for about 4 s while the claim is spoken over it.
 
 ## What the video does not claim
 

@@ -29,7 +29,8 @@ export type El =
   // A real screen recording (AI Tested first Short, 2026-12-25: the asciinema recording of the test run), shown in a terminal-coloured
   // frame that settles from a slight tilt (terminal-inserts: controlled perspective, neutral shadow, no glow). `rate` speeds the
   // recording up; `from` skips seconds at its start. The video is muted: the recording has no sound.
-  | { k: "clip"; src: string; y: number; w: number; h: number; t: number; rate?: number; from?: number; fit?: "cover" | "contain"; pos?: string };
+  // A .png src shows that still (a recording's final frame) in the same window.
+  | { k: "clip"; src: string; x?: number; y: number; w: number; h: number; t: number; rate?: number; from?: number; fit?: "cover" | "contain"; pos?: string };
 export type Scene = { t0: number; t1: number; grid?: boolean; els: El[] };
 export type IFProps = { plan: { loop?: boolean; scenes: Scene[]; sfx: { t: number; src: string; vol: number; dur: number }[]; watermark: string }; audioSrc: string; audioDurationSec: number };
 
@@ -245,14 +246,18 @@ const Clip: React.FC<{ el: Extract<El, { k: "clip" }>; time: number }> = ({ el, 
   const tilt = (1 - e) * 18;
   const bar = 26;
   return (
-    <div style={{ position: "absolute", left: (W - el.w) / 2, top: el.y - el.h / 2 + (1 - e) * 36, width: el.w, height: el.h, opacity: time >= el.t ? 1 : 0, transform: `perspective(1400px) rotateX(${tilt}deg) scale(${0.95 + 0.05 * e})`, transformOrigin: "50% 100%", borderRadius: 14, background: "#15181b", boxSizing: "border-box", boxShadow: "0 26px 34px -6px rgba(0,0,0,0.34), 0 3px 6px rgba(0,0,0,0.16), inset 0 0 0 1px rgba(255,255,255,0.07)", overflow: "hidden" }}>
+    <div style={{ position: "absolute", left: el.x ?? (W - el.w) / 2, top: el.y - el.h / 2 + (1 - e) * 36, width: el.w, height: el.h, opacity: time >= el.t ? 1 : 0, transform: `perspective(1400px) rotateX(${tilt}deg) scale(${0.95 + 0.05 * e})`, transformOrigin: "50% 100%", borderRadius: 14, background: "#15181b", boxSizing: "border-box", boxShadow: "0 26px 34px -6px rgba(0,0,0,0.34), 0 3px 6px rgba(0,0,0,0.16), inset 0 0 0 1px rgba(255,255,255,0.07)", overflow: "hidden" }}>
       <div style={{ height: bar, display: "flex", alignItems: "center", gap: 7, paddingLeft: 12, background: "#1d2024", borderBottom: "1px solid #2a2e33" }}>
         {[0, 1, 2].map((k) => <div key={k} style={{ width: 9, height: 9, borderRadius: "50%", background: "#5a5f66" }} />)}
       </div>
       <div style={{ position: "absolute", left: 0, right: 0, top: bar, bottom: 0, overflow: "hidden", background: "#101214" }}>
-        <Sequence from={Math.round(el.t * fps)} layout="none">
-          <OffthreadVideo src={asset(el.src)} muted playbackRate={el.rate ?? 1} startFrom={Math.round((el.from ?? 0) * fps)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: el.fit ?? "contain", objectPosition: el.pos ?? "50% 0%" }} />
-        </Sequence>
+        {el.src.endsWith(".png") ? (
+          <Img src={asset(el.src)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: el.fit ?? "cover", objectPosition: el.pos ?? "50% 0%" }} />
+        ) : (
+          <Sequence from={Math.round(el.t * fps)} layout="none">
+            <OffthreadVideo src={asset(el.src)} muted playbackRate={el.rate ?? 1} startFrom={Math.round((el.from ?? 0) * fps)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: el.fit ?? "contain", objectPosition: el.pos ?? "50% 0%" }} />
+          </Sequence>
+        )}
       </div>
     </div>
   );
