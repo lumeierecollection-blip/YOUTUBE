@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-25T06:21:59.607Z",
+  "rebuilt_at": "2026-12-25T06:22:01.201Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -118,9 +118,9 @@
     {
       "key": "hidden-past",
       "agent": "agent-hidden-past",
-      "stage": "blueprint_complete",
+      "stage": "script_complete",
       "status": "ok",
-      "at": "2026-12-25T06:21:59.253Z",
+      "at": "2026-12-25T06:22:00.871Z",
       "branch": "preview/hidden-past-arbez-us",
       "commit": "45e61dee",
       "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51738515843#artifacts)",
@@ -131,7 +131,7 @@
       "plan": "",
       "qa": "",
       "blocker": "",
-      "lastOk": "2026-12-25T06:21:59.253Z",
+      "lastOk": "2026-12-25T06:22:00.871Z",
       "run": "run-51738515843-1"
     },
     {
