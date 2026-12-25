@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-23T15:22:05.215Z",
+  "rebuilt_at": "2026-12-25T00:25:43.317Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -61,21 +61,21 @@
     {
       "key": "court-and-spotlight",
       "agent": "agent-court-and-spotlight",
-      "stage": "finished",
-      "status": "ok",
-      "at": "2026-12-18T13:25:18.722Z",
-      "branch": "claude/preview-court-and-spotlight-lastclause-motion-proof",
-      "commit": "0f5d7dce",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/50292774480#artifacts)",
-      "sheet": "[contact-sheet.jpg](court-and-spotlight/run-50292774480-1/contact-sheet.jpg)",
-      "scenes": "[scene-s1.jpg](court-and-spotlight/run-50292774480-1/scene-s1.jpg) [scene-s2.jpg](court-and-spotlight/run-50292774480-1/scene-s2.jpg) [scene-s3.jpg](court-and-spotlight/run-50292774480-1/scene-s3.jpg) [scene-s4.jpg](court-and-spotlight/run-50292774480-1/scene-s4.jpg)",
+      "stage": "started",
+      "status": "running",
+      "at": "2026-12-25T00:25:16.751Z",
+      "branch": "preview/court-and-spotlight-lastclause-live-nation-deal",
+      "commit": "b6644d9f",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51693482249#artifacts)",
+      "sheet": "",
+      "scenes": "",
       "voice": "",
       "script": "",
-      "plan": "[scene-plan.json](court-and-spotlight/run-50292774480-1/scene-plan.json)",
-      "qa": "[qa-report.json](court-and-spotlight/run-50292774480-1/qa-report.json)",
+      "plan": "",
+      "qa": "",
       "blocker": "",
       "lastOk": "2026-12-18T13:25:18.722Z",
-      "run": "run-50292774480-1"
+      "run": "run-51693482249-1"
     },
     {
       "key": "dopamine-loop",
