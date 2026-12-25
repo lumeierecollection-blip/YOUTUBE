@@ -44,3 +44,17 @@ jobs:
         run: |
           python3 $PILOT/tools/fetch-originals.py $PILOT/players.json /tmp/originals
           bash $PILOT/tools/publish-data.sh /tmp/originals "originals" "licensed originals ${{ github.run_id }}"
+      - name: Voice (edge-tts narration + word timings), music bed, sealed for review
+        if: steps.m.outputs.mode == 'voice'
+        env: { GITHUB_TOKEN: "${{ github.token }}", TTS_RATE: "+10%", TTS_BEAT_GAP: "0.28" }
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip3 install --quiet edge-tts
+          W=/tmp/voice; mkdir -p $W; cp $PILOT/script.json $W/
+          python3 channels/rival-lines/scripts/tts-beats.py $W en-GB-RyanNeural
+          node $PILOT/tools/resolve-timeline.mjs $W/audio/timing.json $PILOT/performance.json $W/audio/timeline.json
+          curl -sSL -A "Mozilla/5.0" -o $W/audio/music.mp3 "https://prod-1.storage.jamendo.com/?trackid=1199522&format=mp32"
+          ffprobe -v error -show_entries format=duration -of csv=p=0 $W/audio/music.mp3
+          bash $PILOT/tools/seal.sh $W/audio /tmp/sealed voice
+          cp $W/audio/timing.json $W/audio/timeline.json /tmp/sealed/
+          bash $PILOT/tools/publish-data.sh /tmp/sealed "voice-${{ github.run_id }}" "voice ${{ github.run_id }}"

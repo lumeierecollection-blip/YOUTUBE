@@ -52,14 +52,14 @@ for (const [name, rot] of Object.entries(poses)) {
     const r2 = compileRig(d2);
     pose = evaluatePose(r2, { time: 0.1, clips: [{ clip: "t", start: 0, end: Infinity, speed: 1, loop: false, fadeIn: 0, fadeOut: 0, layer: 0, blend: "override", weight: 1 }] });
     const nodes = renderCharacter(r2, pose);
-    fs.writeFileSync(path.join(dir, `A-pose-${name}.svg`), frameToSVG({ width: N, height: N, background: "#ECE7DB", defs: "", nodes: [{ kind: "group", transform: `translate(${N / 2} ${N})`, children: nodes }] }));
+    fs.writeFileSync(path.join(dir, `A-pose-${name}.svg`), frameToSVG({ width: N, height: N, background: "#ECE7DB", defs: "", nodes: [{ kind: "group", transform: [1, 0, 0, 1, N / 2, N], children: nodes }] }));
     continue;
   }
   const nodes = renderCharacter(rig, pose);
-  fs.writeFileSync(path.join(dir, `A-pose-${name}.svg`), frameToSVG({ width: N, height: N, background: "#ECE7DB", defs: "", nodes: [{ kind: "group", transform: `translate(${N / 2} ${N})`, children: nodes }] }));
+  fs.writeFileSync(path.join(dir, `A-pose-${name}.svg`), frameToSVG({ width: N, height: N, background: "#ECE7DB", defs: "", nodes: [{ kind: "group", transform: [1, 0, 0, 1, N / 2, N], children: nodes }] }));
 }
 if (hasEyes) {
   const pose = evaluatePose(rig, { time: 0, tracks: [], variants: { eyes: "closed" } });
-  fs.writeFileSync(path.join(dir, "A-pose-blink.svg"), frameToSVG({ width: N, height: N, background: "#ECE7DB", defs: "", nodes: [{ kind: "group", transform: `translate(${N / 2} ${N})`, children: renderCharacter(rig, pose) }] }));
+  fs.writeFileSync(path.join(dir, "A-pose-blink.svg"), frameToSVG({ width: N, height: N, background: "#ECE7DB", defs: "", nodes: [{ kind: "group", transform: [1, 0, 0, 1, N / 2, N], children: renderCharacter(rig, pose) }] }));
 }
 console.log(`${pid}: toon with bones ${(doc.skeleton || []).map((b) => b.id).join(",")}; parts ${(doc.parts || []).map((x) => x.id).join(",")}; blink ${hasEyes}`);

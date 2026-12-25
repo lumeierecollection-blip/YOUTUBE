@@ -15,7 +15,9 @@ from PIL import Image
 from image2live2d.core import decompose, mesh as meshmod
 from image2live2d.core.rig import author_rig, select_template
 from image2live2d.pipeline import _lift_occluded_accessories, _safe_landmarks
-from image2live2d.preview import render_pose
+from image2live2d.preview import render_pose, _head_ids, _grouped_offsets, _angles, _rot_about
+import numpy as np
+import cv2
 
 mode, assets, pid = sys.argv[1], sys.argv[2], sys.argv[3]
 layer_dir = os.path.join(assets, pid, "B-layers")
@@ -34,13 +36,74 @@ def clamp(k, v):
 
 
 def settings(yaw=0.0, pitch=0.0, roll=0.0, smile=0.0, eye=1.0, breath=0.0):
-    s = {"ParamAngleX": 16 * yaw, "ParamAngleY": 12 * pitch, "ParamAngleZ": 1.2 * roll, "ParamBodyAngleX": 4 * yaw,
+    s = {"ParamAngleX": 12 * yaw, "ParamAngleY": 12 * pitch, "ParamAngleZ": 1.2 * roll, "ParamBodyAngleX": 4 * yaw,
          "ParamBodyAngleZ": 0.6 * roll, "ParamEyeLOpen": eye, "ParamEyeROpen": eye, "ParamBreath": breath, "ParamMouthForm": smile}
     return {k: clamp(k, v) for k, v in s.items() if k in ids}
 
 
+_TEX = {}
+
+
+def fast_pose(s, res):
+    """The same deformation as image2live2d.preview.render_pose (its own vertex maths: group rotations + keyform offsets),
+    rasterised with OpenCV instead of PIL: about 50x faster, so a 35 s Short is practical on a CPU runner. Each layer is
+    drawn into its own buffer (no seams between triangles of one layer) and composited in draw order."""
+    from image2live2d.backends.nijilive.puppet import _HEAD_ROT, _BODY_ROT
+    mbp = {m.part_id: m for m in meshes}
+    drawn = [(L, mbp[L.id]) for L in stack.layers if L.id in mbp]
+    head_ids = _head_ids(drawn)
+    body_ids = {L.id for L, _ in drawn if L.id not in head_ids}
+    all_pts = np.array([v for _, m in drawn for v in m.vertices], dtype=float)
+    feet = ((all_pts[:, 0].min() + all_pts[:, 0].max()) / 2.0, all_pts[:, 1].min())
+    hpts = np.array([v for L, m in drawn if L.id in head_ids for v in m.vertices], dtype=float)
+    hpiv = ((hpts[:, 0].min() + hpts[:, 0].max()) / 2.0, hpts[:, 1].min()) if len(hpts) else feet
+    hr = _angles(params, s, _HEAD_ROT); br = _angles(params, s, _BODY_ROT)
+    offs = _grouped_offsets(params, s, head_ids, body_ids)
+    canvas = np.zeros((res, res, 4), np.float32)
+    for layer in sorted(stack.layers, key=lambda L: L.draw_order):
+        m = mbp.get(layer.id)
+        if m is None:
+            continue
+        if layer.id not in _TEX:
+            t = cv2.imread(str(layer.texture_path), cv2.IMREAD_UNCHANGED)
+            t = cv2.cvtColor(t, cv2.COLOR_BGRA2RGBA).astype(np.float32) / 255.0
+            t[..., :3] *= t[..., 3:4]  # premultiplied
+            _TEX[layer.id] = t
+        tex = _TEX[layer.id]; th, tw = tex.shape[:2]
+        v = np.array(m.vertices, dtype=float)
+        d = offs.get(layer.id)
+        if d is not None and len(d) == len(v):
+            v = v + d
+        if layer.id in head_ids:
+            v = _rot_about(v, hpiv, *hr); v = _rot_about(v, feet, *br)
+        elif layer.id in body_ids:
+            v = _rot_about(v, feet, *br)
+        dst = np.column_stack([v[:, 0] * res, (1 - v[:, 1]) * res]).astype(np.float32)
+        src = (np.array(m.uvs, dtype=float) * [tw, th]).astype(np.float32)
+        buf = np.zeros((res, res, 4), np.float32)
+        for tri in m.triangles:
+            dt = dst[list(tri)]; st = src[list(tri)]
+            x0, y0 = np.floor(dt.min(0)).astype(int) - 1; x1, y1 = np.ceil(dt.max(0)).astype(int) + 1
+            x0, y0 = max(0, x0), max(0, y0); x1, y1 = min(res, x1), min(res, y1)
+            if x1 - x0 < 1 or y1 - y0 < 1:
+                continue
+            M = cv2.getAffineTransform(st, (dt - [x0, y0]).astype(np.float32))
+            patch = cv2.warpAffine(tex, M, (x1 - x0, y1 - y0), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
+            mask = np.zeros((y1 - y0, x1 - x0), np.uint8)
+            cv2.fillConvexPoly(mask, np.round((dt - [x0, y0]) * 4).astype(np.int32), 1, lineType=cv2.LINE_8, shift=2)
+            mask = cv2.dilate(mask, np.ones((2, 2), np.uint8))
+            region = buf[y0:y1, x0:x1]
+            region[mask > 0] = patch[mask > 0]
+        a = buf[..., 3:4]
+        canvas = buf + canvas * (1 - a)
+    out = canvas.copy()
+    al = np.clip(out[..., 3:4], 1e-6, 1)
+    out[..., :3] = np.where(out[..., 3:4] > 0, out[..., :3] / al, 0)
+    return Image.fromarray(np.clip(out * 255, 0, 255).astype(np.uint8), "RGBA")
+
+
 def frame(s):
-    return render_pose(stack, meshes, params, s, res=N)
+    return fast_pose(s, N) if os.environ.get("SLOW_RENDER") != "1" else render_pose(stack, meshes, params, s, res=N)
 
 
 if mode == "poses":
@@ -96,14 +159,20 @@ def eye_at(t):
 
 
 total = int(math.ceil((timeline["duration"] + 1.2) * fps))
-done = 0
-for f in range(total):
+todo = [f for f in range(total) if any(a - 0.5 <= f / fps <= b + 0.5 for a, b in win)]
+
+
+def one(f):
     t = f / fps
-    if not any(a - 0.5 <= t <= b + 0.5 for a, b in win):
-        continue
     p = perf_at(t)
     s = settings(yaw=p["yaw"], pitch=p["pitch"], roll=p["roll"] + 0.6 * math.sin(t * 2 * math.pi / 4.2 + seed),
                  smile=p["smile"], eye=eye_at(t), breath=0.5 + 0.5 * math.sin(t * 2 * math.pi / 3.6 + seed))
-    frame(s).save(os.path.join(out, f"f{f:05d}.png"), compress_level=3)
-    done += 1
+    frame(s).save(os.path.join(out, f"f{f:05d}.png"), compress_level=2)
+    return f
+
+
+import multiprocessing as mpc
+with mpc.get_context("fork").Pool(int(os.environ.get("WORKERS", os.cpu_count() or 2))) as pool:
+    done = sum(1 for _ in pool.imap_unordered(one, todo, chunksize=8))
+json.dump({"fps": fps, "frames": todo}, open(os.path.join(out, "frames.json"), "w"))
 print(f"{pid}: {done} frames of {total}")

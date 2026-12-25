@@ -90,11 +90,24 @@ def unsharp(rgb, amount=0.6, sigma=1.4):
     return cv2.addWeighted(rgb, 1 + amount, b, -amount, 0)
 
 
-def landmarks(rgb):
-    res = LM.detect(mp.Image(image_format=mp.ImageFormat.SRGB, data=np.ascontiguousarray(rgb)))
-    if not res.face_landmarks:
-        return None
-    return np.array([[q.x * N, q.y * N] for q in res.face_landmarks[0]], dtype=np.float32)
+def landmarks(rgb, box=None):
+    """Face landmarks in canvas pixels. Run on a square crop around the head first (MediaPipe is far more reliable on a
+    face-centred crop, and it finds profile faces it misses on the full canvas), then on the whole canvas."""
+    tries = []
+    if box is not None:
+        x0, y0, x1, y1 = box
+        cx, cy, half = (x0 + x1) / 2, (y0 + y1) / 2, max(x1 - x0, y1 - y0) * 0.85
+        for k in (1.0, 1.4):
+            h = half * k
+            a, b, c, d = int(max(0, cx - h)), int(max(0, cy - h)), int(min(N, cx + h)), int(min(N, cy + h))
+            tries.append((a, b, c, d))
+    tries.append((0, 0, N, N))
+    for a, b, c, d in tries:
+        crop = cv2.resize(np.ascontiguousarray(rgb[b:d, a:c]), (768, 768), interpolation=cv2.INTER_CUBIC)
+        res = LM.detect(mp.Image(image_format=mp.ImageFormat.SRGB, data=crop))
+        if res.face_landmarks:
+            return np.array([[a + q.x * (c - a), b + q.y * (d - b)] for q in res.face_landmarks[0]], dtype=np.float32)
+    return None
 
 
 def segment(rgb):
@@ -111,16 +124,20 @@ def poly_mask(pts, dil=0):
     return m
 
 
-def editorial(rgb, alpha, k=13):
+def editorial(rgb, alpha, head=None, k=11, k_head=9):
     """Version A look: flat colour (bilateral smoothing, k-means in Lab), dark ink contours (XDoG) and a clean outline."""
     x = rgb.copy()
     for _ in range(3):
         x = cv2.bilateralFilter(x, 9, 38, 7)
     lab = cv2.cvtColor(x, cv2.COLOR_RGB2LAB).reshape(-1, 3).astype(np.float32)
     on = alpha.reshape(-1) > 100
+    hm = (head.reshape(-1) > 0) if head is not None else np.zeros_like(on)
     crit = (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 30, 0.5)
-    _, lbl, centers = cv2.kmeans(lab[on], k, None, crit, 3, cv2.KMEANS_PP_CENTERS)
-    q = lab.copy(); q[on] = centers[lbl.flatten()]
+    q = lab.copy()
+    for sel, kk in ((on & ~hm, k), (on & hm, k_head)):  # the head gets its own palette so skin keeps its tones
+        if sel.sum() > kk * 10:
+            _, lbl, centers = cv2.kmeans(lab[sel], kk, None, crit, 3, cv2.KMEANS_PP_CENTERS)
+            q[sel] = centers[lbl.flatten()]
     q = cv2.cvtColor(q.reshape(x.shape).astype(np.uint8), cv2.COLOR_LAB2RGB)
     q = cv2.medianBlur(q, 5)
     g = cv2.cvtColor(x, cv2.COLOR_RGB2GRAY).astype(np.float32) / 255.0
@@ -128,8 +145,12 @@ def editorial(rgb, alpha, k=13):
     e = np.where(d >= -0.006, 1.0, 1.0 + np.tanh(70 * (d + 0.006)))
     ink = (e < 0.55).astype(np.uint8)
     ink = cv2.morphologyEx(ink, cv2.MORPH_OPEN, np.ones((2, 2), np.uint8))
+    # drop speckle: keep only ink strokes with some length
+    n_, lab_, st_, _ = cv2.connectedComponentsWithStats(ink)
+    keep = np.zeros(n_, bool); keep[1:] = st_[1:, cv2.CC_STAT_AREA] >= 28
+    ink = keep[lab_].astype(np.uint8)
     out = q.astype(np.float32)
-    out[ink > 0] *= 0.28
+    out[ink > 0] *= 0.32
     edge = cv2.morphologyEx((alpha > 100).astype(np.uint8), cv2.MORPH_GRADIENT, np.ones((5, 5), np.uint8))
     out[edge > 0] = [31, 29, 26]  # channel ink colour #1F1D1A
     return np.clip(out, 0, 255).astype(np.uint8)
@@ -137,8 +158,15 @@ def editorial(rgb, alpha, k=13):
 
 def painterly(rgb):
     """Version B look: a softer painted illustration (edge-preserving stylisation), so the Live2D warp reads as art."""
-    s = cv2.stylization(rgb, sigma_s=45, sigma_r=0.32)
-    return cv2.addWeighted(s, 0.75, cv2.bilateralFilter(rgb, 9, 30, 7), 0.25, 0)
+    base = cv2.edgePreservingFilter(rgb, flags=cv2.RECURS_FILTER, sigma_s=30, sigma_r=0.25)
+    try:
+        oil = cv2.xphoto.oilPainting(base, 6, 1)
+    except Exception:
+        oil = base
+    out = cv2.addWeighted(oil, 0.7, base, 0.3, 0)
+    hsv = cv2.cvtColor(out, cv2.COLOR_RGB2HSV).astype(np.float32)
+    hsv[..., 2] = np.clip(hsv[..., 2] * 1.06 + 6, 0, 255)  # a touch brighter: paint, not photo
+    return cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2RGB)
 
 
 def rgba(rgb, mask):
@@ -199,7 +227,12 @@ report = {}
 for pid, p in CFG["players"].items():
     d = os.path.join(OUT, pid); os.makedirs(d, exist_ok=True)
     rep = report[pid] = {"steps": []}
-    img, url, lic = fetch_original(p)
+    if os.environ.get("ORIGINALS"):
+        img = Image.open(os.path.join(os.environ["ORIGINALS"], pid + ".jpg")).convert("RGB")
+        meta = json.load(open(os.path.join(os.environ["ORIGINALS"], "originals.json")))[pid]
+        url, lic = meta["url"], meta["licence"]
+    else:
+        img, url, lic = fetch_original(p)
     img.save(os.path.join(d, "photo-original.jpg"), quality=95)
     rep["source"] = {"url": url, "licence_on_commons": lic, "size": img.size}
     W, H = img.size
@@ -230,10 +263,12 @@ for pid, p in CFG["players"].items():
 
     # analysis on the photo
     flat = rgb.copy(); flat[alpha < 60] = 128
-    pts = landmarks(flat)
     seg = segment(flat)
     hair = ((seg == 1) & (alpha > 60)).astype(np.uint8) * 255
     face_skin = ((seg == 3) & (alpha > 60)).astype(np.uint8) * 255
+    hy, hxs = np.where((hair > 0) | (face_skin > 0))
+    hbox = (hxs.min(), hy.min(), hxs.max(), hy.max()) if len(hy) else None
+    pts = landmarks(flat, hbox)
     lm_ok = pts is not None
     rep["face_landmarks"] = bool(lm_ok)
     info = {"face_landmarks": bool(lm_ok)}
@@ -266,7 +301,7 @@ for pid, p in CFG["players"].items():
     info.update({"head_centre_x": hx, "head_top": top_y, "neck_cut": neck_cut, "eyes_usable": eyes})
 
     # ---------- Version A: flat editorial art + animeStudio rig input ----------
-    art = editorial(rgb, alpha)
+    art = editorial(rgb, alpha, head)
     rgba(art, alpha).save(os.path.join(d, "A-flat.png"))
     torso_art = art.copy()
     fill = cv2.dilate(head, np.ones((21, 21), np.uint8)) & (alpha > 30).astype(np.uint8) * 255
@@ -311,6 +346,13 @@ for pid, p in CFG["players"].items():
     skin_body = ((seg == 2) & (alpha > 60)).astype(np.uint8) * 255
     neck_m = neck_m & skin_body
     torso_m = body & ~neck_m
+    # what the head hides at the jaw and neck: filled from the neck below, so a head turn or tilt never opens a hole
+    under = cv2.dilate(head, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (41, 41)))
+    under[: int(chin_y - 0.55 * face_h), :] = 0
+    under &= cv2.dilate((alpha > 30).astype(np.uint8) * 255, np.ones((25, 25), np.uint8))
+    hole = under & head
+    neck_paint = cv2.inpaint(paint, cv2.dilate(hole, np.ones((5, 5), np.uint8)), 11, cv2.INPAINT_TELEA) if hole.any() else paint
+    neck_m = neck_m | hole
     feats = np.zeros((N, N), np.uint8)
     parts_b = {}
     if lm_ok:
@@ -324,7 +366,7 @@ for pid, p in CFG["players"].items():
     face_b = (face_m & head) & ~hair
     face_paint = cv2.inpaint(paint, cv2.dilate(feats, np.ones((7, 7), np.uint8)), 7, cv2.INPAINT_TELEA) if feats.any() else paint
     hair_b = hair & head
-    layers_b = [("10_torso", paint, torso_m), ("20_neck", paint, neck_m), ("30_face_base", face_paint, face_b | (head & ~hair_b))]
+    layers_b = [("10_torso", paint, torso_m), ("20_neck", neck_paint, neck_m), ("30_face_base", face_paint, face_b | (head & ~hair_b))]
     order = {"eye_white_l": 40, "eye_white_r": 41, "eyebrow_l": 50, "eyebrow_r": 51, "mouth": 60}
     for role, m in parts_b.items():
         layers_b.append((f"{order[role]}_{role}", paint, m))
