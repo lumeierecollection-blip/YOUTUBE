@@ -1,0 +1,135 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-51738515843-1",
+  "topic": "Hotel Arbez: the hotel where the France-Switzerland border runs through the bed",
+  "format": "short",
+  "sentences": [
+    {
+      "text": "This hotel sits in two countries, and in many rooms the border runs right across the bed.",
+      "scene": 0,
+      "claim_ids": [
+        "H1"
+      ]
+    },
+    {
+      "text": "You can fall asleep in Switzerland, with the toilet on the other side of the border.",
+      "scene": 1,
+      "claim_ids": [
+        "H1",
+        "H2"
+      ]
+    },
+    {
+      "text": "In the 1860s, the two countries agreed to redraw the border here.",
+      "scene": 2,
+      "claim_ids": [
+        "H3"
+      ]
+    },
+    {
+      "text": "A house already standing couldn't be torn down, so in 1863 a local landowner built one right on the line.",
+      "scene": 3,
+      "claim_ids": [
+        "H4"
+      ]
+    },
+    {
+      "text": "In World War Two, German troops couldn't go upstairs.",
+      "scene": 4,
+      "claim_ids": [
+        "H5"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "swissinfo-hotel-arbez",
+      "url": "https://www.swissinfo.ch/eng/border-hotel-offers-a-taste-of-two-cultures/3968792",
+      "published": "2026-12-04"
+    },
+    {
+      "source_id": "wiki-hotel-arbez",
+      "url": "https://en.wikipedia.org/wiki/Hotel_Arbez",
+      "published": "2026-12-04"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "H1",
+      "claim": "In many of the hotel's rooms the France-Switzerland border runs right across the bed; the honeymoon suite's bed is split between the two.",
+      "source_id": "swissinfo-hotel-arbez",
+      "source_url": "https://www.swissinfo.ch/eng/border-hotel-offers-a-taste-of-two-cultures/3968792",
+      "published": "2026-12-23",
+      "excerpt": "the border runs right across the bed / is bisected by the border, with half in France and half in Switzerland",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "H2",
+      "claim": "In some rooms the toilet is on one side of the border.",
+      "source_id": "swissinfo-hotel-arbez",
+      "source_url": "https://www.swissinfo.ch/eng/border-hotel-offers-a-taste-of-two-cultures/3968792",
+      "published": "2026-12-23",
+      "excerpt": "the toilet is on one side of the border",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "H3",
+      "claim": "A deal under Napoleon III redrew the border; the treaty was signed in December 1862. The hotel is in La Cure.",
+      "source_id": "swissinfo-hotel-arbez",
+      "source_url": "https://www.swissinfo.ch/eng/border-hotel-offers-a-taste-of-two-cultures/3968792",
+      "published": "2026-12-23",
+      "excerpt": "to redraw the border / the Arbez Hotel in La Cure / At the time of the signing of the treaty in December 1862",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "H4",
+      "claim": "Once a house existed it could not be demolished; the building was put up in 1863 by a Swiss landowner, Alphonse Ponthus.",
+      "source_id": "swissinfo-hotel-arbez",
+      "source_url": "https://www.swissinfo.ch/eng/border-hotel-offers-a-taste-of-two-cultures/3968792",
+      "published": "2026-12-23",
+      "excerpt": "once the house existed, it could not be demolished / constructed in 1863 by an enterprising Swiss landowner, Alphonse Ponthus / any already existing structure bisected by the border was to be left undisturbed",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "H5",
+      "claim": "When the Germans occupied this part of France in 1940, the bottom of the staircase was in France, and upstairs was where German troops were not allowed to go.",
+      "source_id": "swissinfo-hotel-arbez",
+      "source_url": "https://www.swissinfo.ch/eng/border-hotel-offers-a-taste-of-two-cultures/3968792",
+      "published": "2026-12-23",
+      "excerpt": "When the Germans occupied this part of France in 1940 / The bottom of the staircase is in France / where the German troops were not allowed to go / the Germans were not permitted to access any of the upper rooms",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "H6",
+      "claim": "The hotel became a hotbed of resistance activity in World War II and helped many Jewish families escape Nazi persecution in France.",
+      "source_id": "swissinfo-hotel-arbez",
+      "source_url": "https://www.swissinfo.ch/eng/border-hotel-offers-a-taste-of-two-cultures/3968792",
+      "published": "2026-12-23",
+      "excerpt": "became a hotbed of resistance activity during the Second World War / helped many Jewish families escape Nazi persecution in France",
+      "confidence": "high",
+      "context": "",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    }
+  ],
+  "quality_report": {
+    "approved_by": "not reviewed by the engine critic",
+    "written_by": "written directly on the owner's instruction from fetched sources",
+    "independent_provider": false
+  }
+}

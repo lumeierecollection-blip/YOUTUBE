@@ -1,0 +1,52 @@
+{
+  "measured_wpm": 186.4,
+  "voice": "gemini:Sadaltager",
+  "sentences": [
+    {
+      "text": "This hotel sits in two countries, and in many rooms the border runs right across the bed.",
+      "scene": 0,
+      "claim_ids": [
+        "H1"
+      ]
+    },
+    {
+      "text": "You can fall asleep in Switzerland, with the toilet on the other side of the border.",
+      "scene": 1,
+      "claim_ids": [
+        "H1",
+        "H2"
+      ]
+    },
+    {
+      "text": "In the 1860s, the two countries agreed to redraw the border here.",
+      "scene": 2,
+      "claim_ids": [
+        "H3"
+      ]
+    },
+    {
+      "text": "A house already standing couldn't be torn down, so in 1863 a local landowner built one right on the line.",
+      "scene": 3,
+      "claim_ids": [
+        "H4"
+      ]
+    },
+    {
+      "text": "In World War Two, German troops couldn't go upstairs.",
+      "scene": 4,
+      "claim_ids": [
+        "H5"
+      ]
+    }
+  ],
+  "words": 74,
+  "estimated_seconds": 27.5,
+  "inside_window": true,
+  "kept": [
+    "hook",
+    "proof",
+    "why",
+    "rush",
+    "war"
+  ]
+}
