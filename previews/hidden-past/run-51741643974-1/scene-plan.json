@@ -1,0 +1,85 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-51741643974-1",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "This hotel sits in two countries, and in many rooms the border runs right across the bed.",
+      "main_point": "Close on La Cure: the border line drawn through the village, the hotel pinned, France and Switzerland either side",
+      "visual_objective": "Close on La Cure: the border line drawn through the village, the hotel pinned, France and Switzerland either side",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "H1"
+      ],
+      "start_s": 0,
+      "end_s": 5.733333333333333
+    },
+    {
+      "scene_id": "s2",
+      "narration": "You can sleep with your head in Switzerland and your feet in France.",
+      "main_point": "Slide along the border at the hotel: head on the Swiss side, feet on the French side",
+      "visual_objective": "Slide along the border at the hotel: head on the Swiss side, feet on the French side",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "H2"
+      ],
+      "start_s": 5.733333333333333,
+      "end_s": 9.466666666666667
+    },
+    {
+      "scene_id": "s3",
+      "narration": "Under Napoleon the Third, the border here was redrawn.",
+      "main_point": "Pull out over the Jura and Lake Geneva: the border, La Cure pinned, Geneva for scale",
+      "visual_objective": "Pull out over the Jura and Lake Geneva: the border, La Cure pinned, Geneva for scale",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "H3"
+      ],
+      "start_s": 9.466666666666667,
+      "end_s": 12.366666666666667
+    },
+    {
+      "scene_id": "s4",
+      "narration": "Standing houses couldn't be torn down, so a landowner built one right on the line.",
+      "main_point": "Back down to the hotel on the line",
+      "visual_objective": "Back down to the hotel on the line",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "H4"
+      ],
+      "start_s": 12.366666666666667,
+      "end_s": 17.366666666666667
+    },
+    {
+      "scene_id": "s5",
+      "narration": "In World War Two, the stairs ended in Switzerland, so German troops couldn't go upstairs.",
+      "main_point": "Slide north along the border: French side and Swiss side of the stairs",
+      "visual_objective": "Slide north along the border: French side and Swiss side of the stairs",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "H5"
+      ],
+      "start_s": 17.366666666666667,
+      "end_s": 22.833333333333332
+    },
+    {
+      "scene_id": "s6",
+      "narration": "It became a Resistance hotbed, and helped Jewish families escape.",
+      "main_point": "Slow pull back over the village and the border",
+      "visual_objective": "Slow pull back over the village and the border",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "H6"
+      ],
+      "start_s": 22.833333333333332,
+      "end_s": 27.233333333333334
+    }
+  ]
+}
