@@ -1,0 +1,203 @@
+{
+  "channel": "gray-matter",
+  "production_run": "run-51736881833-2",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "sc1",
+      "narration": "Your brain doesn't wake up all at once.",
+      "main_point": "You can be awake before your brain is fully awake.",
+      "visual_objective": "Alarm rings, 'I'm up!', then the eyes close again.",
+      "treatment": "alarm-wake",
+      "background": "white",
+      "skill": "remotion story composition (GrayMatterStory)",
+      "assets": [
+        {
+          "id": "drawn-schematic",
+          "origin": "Drawn for this channel in stories/compositions.jsx; schematic, not from a source figure",
+          "licence": "Own work",
+          "source_url": "https://github.com/lumeierecollection-blip/youtube"
+        }
+      ],
+      "animation": "alarm-wake",
+      "on_screen_text": [
+        "I'm up!",
+        "6:30",
+        "Z z Z"
+      ],
+      "claim_ids": [
+        "W1",
+        "W2"
+      ],
+      "data_sources": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22The%20process%20of%20awakening%22%20AND%20TITLE:%22PET%22&format=json&resultType=core",
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Waking%20up%20is%20the%20hardest%20thing%20I%20do%20all%20day%22&format=json&resultType=core"
+      ],
+      "transition": "Cut into the brain.",
+      "start_s": 0,
+      "end_s": 4.266666666666667
+    },
+    {
+      "scene_id": "sc2",
+      "narration": "The brainstem and thalamus switch on first.",
+      "main_point": "Blood flow returns first to the brainstem and thalamus.",
+      "visual_objective": "See the brainstem and thalamus light up while the rest of the brain stays dim.",
+      "treatment": "wake-order",
+      "background": "white",
+      "skill": "remotion story composition (GrayMatterStory)",
+      "assets": [
+        {
+          "id": "gray720",
+          "origin": "Gray's Anatomy (1918), Henry Vandyke Carter: median sagittal section of the brain",
+          "licence": "Public domain",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Gray720.png"
+        }
+      ],
+      "animation": "wake-order",
+      "on_screen_text": [
+        "Thalamus",
+        "Brainstem",
+        "These come back first"
+      ],
+      "claim_ids": [
+        "W3"
+      ],
+      "data_sources": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22The%20process%20of%20awakening%22%20AND%20TITLE:%22PET%22&format=json&resultType=core"
+      ],
+      "transition": "Hold the plate.",
+      "start_s": 4.266666666666667,
+      "end_s": 8.133333333333333
+    },
+    {
+      "scene_id": "sc3",
+      "narration": "The front of your brain takes about fifteen more minutes.",
+      "main_point": "The front of the cortex comes back over the next 15 minutes.",
+      "visual_objective": "Watch the front of the brain light up as a clock runs to 15 minutes.",
+      "treatment": "front-timer",
+      "background": "white",
+      "skill": "remotion story composition (GrayMatterStory)",
+      "assets": [
+        {
+          "id": "gray720",
+          "origin": "Gray's Anatomy (1918), Henry Vandyke Carter: median sagittal section of the brain",
+          "licence": "Public domain",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Gray720.png"
+        }
+      ],
+      "animation": "front-timer",
+      "on_screen_text": [
+        "Front of the brain",
+        "15 min"
+      ],
+      "claim_ids": [
+        "W4"
+      ],
+      "data_sources": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22The%20process%20of%20awakening%22%20AND%20TITLE:%22PET%22&format=json&resultType=core"
+      ],
+      "transition": "Cut.",
+      "start_s": 8.133333333333333,
+      "end_s": 12.466666666666667
+    },
+    {
+      "scene_id": "sc4",
+      "narration": "Until then, you're groggy and worse at tasks.",
+      "main_point": "Right after waking, performance is worse.",
+      "visual_objective": "Compare a subtraction run 5 minutes and 25 minutes after waking.",
+      "treatment": "groggy-test",
+      "background": "white",
+      "skill": "remotion story composition (GrayMatterStory)",
+      "assets": [
+        {
+          "id": "drawn-schematic",
+          "origin": "Drawn for this channel in stories/compositions.jsx; schematic, not from a source figure",
+          "licence": "Own work",
+          "source_url": "https://github.com/lumeierecollection-blip/youtube"
+        }
+      ],
+      "animation": "groggy-test",
+      "on_screen_text": [
+        "Count down by 7 from 100",
+        "5 min after waking",
+        "25 min after waking"
+      ],
+      "claim_ids": [
+        "W5",
+        "W6"
+      ],
+      "data_sources": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Sleep%20inertia:%20current%20insights%22&format=json&resultType=core",
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Hard%20to%20wake%20up%3F%20The%20cerebral%20correlates%20of%20sleep%20inertia%22&format=json&resultType=core"
+      ],
+      "transition": "Cut.",
+      "start_s": 12.466666666666667,
+      "end_s": 17.466666666666665
+    },
+    {
+      "scene_id": "sc5",
+      "narration": "It's worse if you wake from deep sleep.",
+      "main_point": "Waking from deep sleep makes the grogginess worse.",
+      "visual_objective": "See a night of sleep stages, a wake-up from light and from deep sleep, and grogginess for each.",
+      "treatment": "sleep-depth",
+      "background": "white",
+      "skill": "remotion story composition (GrayMatterStory)",
+      "assets": [
+        {
+          "id": "drawn-schematic",
+          "origin": "Drawn for this channel in stories/compositions.jsx; schematic, not from a source figure",
+          "licence": "Own work",
+          "source_url": "https://github.com/lumeierecollection-blip/youtube"
+        }
+      ],
+      "animation": "sleep-depth",
+      "on_screen_text": [
+        "Woken from light sleep",
+        "Woken from deep sleep",
+        "Grogginess"
+      ],
+      "claim_ids": [
+        "W7",
+        "W8"
+      ],
+      "data_sources": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Sleep%20inertia%22%20AND%20AUTH:%22Tassi%22&format=json&resultType=core",
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Hard%20to%20wake%20up%3F%20The%20cerebral%20correlates%20of%20sleep%20inertia%22&format=json&resultType=core"
+      ],
+      "transition": "Cut.",
+      "start_s": 17.466666666666665,
+      "end_s": 21
+    },
+    {
+      "scene_id": "sc6",
+      "narration": "It usually fades within half an hour.",
+      "main_point": "Without major sleep loss, it rarely lasts over 30 minutes.",
+      "visual_objective": "Watch a 30-minute clock run as the fog clears.",
+      "treatment": "fade-clock",
+      "background": "white",
+      "skill": "remotion story composition (GrayMatterStory)",
+      "assets": [
+        {
+          "id": "drawn-schematic",
+          "origin": "Drawn for this channel in stories/compositions.jsx; schematic, not from a source figure",
+          "licence": "Own work",
+          "source_url": "https://github.com/lumeierecollection-blip/youtube"
+        }
+      ],
+      "animation": "fade-clock",
+      "on_screen_text": [
+        "30 min",
+        "Clearer"
+      ],
+      "claim_ids": [
+        "W9"
+      ],
+      "data_sources": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Sleep%20inertia%22%20AND%20AUTH:%22Tassi%22&format=json&resultType=core"
+      ],
+      "transition": "End.",
+      "start_s": 21,
+      "end_s": 24.2
+    }
+  ]
+}
