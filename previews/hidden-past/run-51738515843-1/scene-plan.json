@@ -1,0 +1,73 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-51738515843-1",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "This hotel sits in two countries, and in many rooms the border runs right across the bed.",
+      "main_point": "Close on La Cure: the border line drawn through the village, the hotel pinned, France and Switzerland either side",
+      "visual_objective": "Close on La Cure: the border line drawn through the village, the hotel pinned, France and Switzerland either side",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "H1"
+      ],
+      "start_s": 0,
+      "end_s": 6.133333333333334
+    },
+    {
+      "scene_id": "s2",
+      "narration": "You can fall asleep in Switzerland, with the toilet on the other side of the border.",
+      "main_point": "Slide along the border at the hotel: sleep on the Swiss side, bathroom on the French side",
+      "visual_objective": "Slide along the border at the hotel: sleep on the Swiss side, bathroom on the French side",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "H1",
+        "H2"
+      ],
+      "start_s": 6.133333333333334,
+      "end_s": 10.266666666666667
+    },
+    {
+      "scene_id": "s3",
+      "narration": "In the 1860s, the two countries agreed to redraw the border here.",
+      "main_point": "Pull out over the Jura and Lake Geneva: the border, La Cure pinned, Geneva for scale",
+      "visual_objective": "Pull out over the Jura and Lake Geneva: the border, La Cure pinned, Geneva for scale",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "H3"
+      ],
+      "start_s": 10.266666666666667,
+      "end_s": 14.533333333333333
+    },
+    {
+      "scene_id": "s4",
+      "narration": "A house already standing couldn't be torn down, so in 1863 a local landowner built one right on the line.",
+      "main_point": "Back down to the hotel on the line",
+      "visual_objective": "Back down to the hotel on the line",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "H4"
+      ],
+      "start_s": 14.533333333333333,
+      "end_s": 21.633333333333333
+    },
+    {
+      "scene_id": "s5",
+      "narration": "In World War Two, German troops couldn't go upstairs.",
+      "main_point": "Hold on the hotel: the upper floors on the Swiss side",
+      "visual_objective": "Hold on the hotel: the upper floors on the Swiss side",
+      "background": "satellite imagery",
+      "skill": "remotion",
+      "claim_ids": [
+        "H5"
+      ],
+      "start_s": 21.633333333333333,
+      "end_s": 25.3
+    }
+  ]
+}
