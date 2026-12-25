@@ -1,22 +1,55 @@
 {
-  "_about": "Narration pacing for Rival Lines (used by channels/rival-lines/scripts/tts-paced.py). One TTS call per sentence; each sentence gets a rate (edge-tts relative %) and pitch from its role, and the silence after it comes from what follows. Variants: 'fit' keeps a Short inside its length limit, 'natural' is the unhurried read. Only timing and delivery change here: the words are the approved script's.",
-  "voice": "en-GB-RyanNeural",
-  "roles": {
-    "hook":       { "fit": "+24%", "natural": "+10%", "pitch": "+0Hz", "why": "confident, not rushed: the first claim has to land" },
-    "statement":  { "fit": "+26%", "natural": "+12%", "pitch": "+0Hz", "why": "ordinary narration" },
-    "list":       { "fit": "+31%", "natural": "+16%", "pitch": "+0Hz", "why": "quick figures in a run read briskly, like a presenter ticking them off" },
-    "dense":      { "fit": "+19%", "natural": "+6%",  "pitch": "+0Hz", "why": "several numbers in one sentence: slow down so each one is heard" },
-    "conclusion": { "fit": "+15%", "natural": "+3%",  "pitch": "-2Hz", "why": "the point of the beat: slower and slightly lower" },
-    "question":   { "fit": "+14%", "natural": "+2%",  "pitch": "+0Hz", "why": "an open question to the viewer, unhurried" }
+ "_about": "Narration pacing for Rival Lines (used by channels/rival-lines/scripts/tts-paced.py). One TTS call per sentence; each sentence gets a rate (edge-tts relative %) and pitch from its role, and the silence after it comes from what follows. Variants: 'fit' keeps a Short inside its length limit, 'natural' is the unhurried read. Only timing and delivery change here: the words are the approved script's.",
+ "voice": "en-GB-RyanNeural",
+ "roles": {
+  "hook": {
+   "fit": "+26%",
+   "natural": "+10%",
+   "pitch": "+0Hz",
+   "why": "confident, not rushed: the first claim has to land"
   },
-  "pauses_s": {
-    "_about": "Silence after a sentence, by what comes next. 'natural' multiplies these by natural_scale.",
-    "in_list": 0.16,
-    "same_beat": 0.24,
-    "new_beat": 0.36,
-    "before_conclusion": 0.44,
-    "after_question": 0.42,
-    "natural_scale": 1.25
+  "statement": {
+   "fit": "+26%",
+   "natural": "+12%",
+   "pitch": "+0Hz",
+   "why": "ordinary narration"
   },
-  "trim_s": { "lead": 0.04, "tail": 0.12 }
+  "list": {
+   "fit": "+32%",
+   "natural": "+16%",
+   "pitch": "+0Hz",
+   "why": "quick figures in a run read briskly, like a presenter ticking them off"
+  },
+  "dense": {
+   "fit": "+21%",
+   "natural": "+6%",
+   "pitch": "+0Hz",
+   "why": "several numbers in one sentence: slow down so each one is heard"
+  },
+  "conclusion": {
+   "fit": "+15%",
+   "natural": "+3%",
+   "pitch": "-2Hz",
+   "why": "the point of the beat: slower and slightly lower"
+  },
+  "question": {
+   "fit": "+14%",
+   "natural": "+2%",
+   "pitch": "+0Hz",
+   "why": "an open question to the viewer, unhurried"
+  }
+ },
+ "pauses_s": {
+  "_about": "Silence after a sentence, by what comes next. 'natural' multiplies these by natural_scale.",
+  "in_list": 0.16,
+  "same_beat": 0.22,
+  "new_beat": 0.32,
+  "before_conclusion": 0.38,
+  "after_question": 0.42,
+  "natural_scale": 1.3
+ },
+ "trim_s": {
+  "lead": 0.04,
+  "tail": 0.12
+ }
 }

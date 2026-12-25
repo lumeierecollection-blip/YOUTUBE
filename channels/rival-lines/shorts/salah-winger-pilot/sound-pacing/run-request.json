@@ -1,1 +1,1 @@
-{ "steps": ["index", "voice", "render"], "index_bundles": ["2026", "2024", "2023"], "attempt": 1, "note": "Sonniss index + narration-only comparison (issues #28, #31)" }
+{ "steps": ["voice", "render"], "index_bundles": ["2026", "2024", "2023"], "attempt": 2, "note": "fit variant under 35 s, ASR decode fix (issue #31)" }

@@ -58,7 +58,9 @@ def asr(mp3):
     from faster_whisper import WhisperModel
     if _model is None:
         _model = WhisperModel(os.environ.get("ASR_MODEL", "small.en"), device="cpu", compute_type="int8")
-    segs, _ = _model.transcribe(mp3, language="en", word_timestamps=True, beam_size=5)
+    import subprocess, numpy as np
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", mp3, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    segs, _ = _model.transcribe(np.frombuffer(raw, dtype=np.float32), language="en", word_timestamps=True, beam_size=5)
     ws = [(w.start, w.end, w.word.strip()) for s in segs for w in s.words]
     return ws
 
@@ -75,6 +77,10 @@ for label, d in runs:
         r.update({"sentences": sents, "syl_per_s_mean": round(statistics.mean(rates), 2), "syl_per_s_min": min(rates), "syl_per_s_max": max(rates),
                   "rate_cv": round(statistics.pstdev(rates) / statistics.mean(rates), 3), "pause_min": min(pauses), "pause_max": max(pauses),
                   "pause_mean": round(statistics.mean(pauses), 3), "distinct_pauses": len(set(round(p, 2) for p in pauses))})
+        inside = [s["pause_after"] for k, s in enumerate(sents[:-1]) if sents[k + 1]["beat"] == s["beat"]]
+        between = [s["pause_after"] for k, s in enumerate(sents[:-1]) if sents[k + 1]["beat"] != s["beat"]]
+        r["pause_inside_beat_mean"] = round(statistics.mean(inside), 3) if inside else None
+        r["pause_between_beats_mean"] = round(statistics.mean(between), 3) if between else None
     else:
         r["sentences_error"] = "word count from TTS does not match the script's tokens; sentence timing skipped"
     try:
@@ -98,6 +104,7 @@ def row(name, key, fmt="{}"):
     lines.append(f"| {name} | " + " | ".join(fmt.format(report['runs'][l].get(key, '')) if report['runs'][l].get(key) is not None else "" for l, _ in runs) + " |")
 row("Length (s)", "duration_s"); row("Mean rate (syl/s)", "syl_per_s_mean"); row("Slowest sentence", "syl_per_s_min"); row("Fastest sentence", "syl_per_s_max")
 row("Rate variation (CV)", "rate_cv"); row("Shortest pause (s)", "pause_min"); row("Longest pause (s)", "pause_max"); row("Different pause lengths", "distinct_pauses")
+row("Mean pause inside a beat (s)", "pause_inside_beat_mean"); row("Mean pause between beats (s)", "pause_between_beats_mean")
 lines.append("| ASR word error rate | " + " | ".join(str(report['runs'][l].get('asr', {}).get('word_error_rate', 'n/a')) for l, _ in runs) + " |")
 for l, _ in runs:
     r = report["runs"][l]
