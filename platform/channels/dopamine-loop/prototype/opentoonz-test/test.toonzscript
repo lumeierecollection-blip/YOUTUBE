@@ -1,0 +1,19 @@
+// OpenToonz render test (issue #20). Loads a three-drawing PNG level, lays it out on the exposure sheet with holds
+// (drawing 1 for 12 frames, 2 for 6, 3 for 18), saves the scene and renders it with OpenToonz's own renderer.
+print("script: start");
+var scene = new Scene();
+var lv = scene.loadLevel("pose", "/tmp/ottest/drawings/pose..png");
+print("script: level " + lv);
+var holds = [[1, 12], [2, 6], [3, 18]];
+var row = 0;
+for (var i = 0; i < holds.length; i++) {
+  for (var k = 0; k < holds[i][1]; k++) { scene.setCell(row, 0, lv, holds[i][0]); row++; }
+}
+print("script: frames " + scene.frameCount + ", columns " + scene.columnCount);
+scene.save("/tmp/ottest/scene/test.tnz");
+print("script: saved scene");
+var r = new Renderer();
+var out = r.renderScene(scene);
+print("script: rendered " + out);
+out.save("/tmp/ottest/out-script/frame..png");
+print("script: done");
