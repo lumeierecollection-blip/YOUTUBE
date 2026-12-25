@@ -1,0 +1,6 @@
+Error: sound effect "number-roll.mp3" has no recorded licence
+    at mixSfx (file:///home/runner/work/YOUTUBE/YOUTUBE/platform/production/sfx-mix.mjs:26:37)
+    at runFixedShort (file:///home/runner/work/YOUTUBE/YOUTUBE/platform/production/fixed-short.mjs:57:37)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Module.preview (file:///home/runner/work/YOUTUBE/YOUTUBE/platform/channels/court-and-spotlight/lastclause-preview.mjs:67:5)
+    at async file:///home/runner/work/YOUTUBE/YOUTUBE/platform/preview/run.mjs:20:3
