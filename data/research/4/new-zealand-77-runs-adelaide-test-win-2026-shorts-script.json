@@ -1,0 +1,67 @@
+{
+  "channel_id": "4",
+  "topic_slug": "new-zealand-77-runs-adelaide-test-win-2026",
+  "format": "shorts",
+  "hook": "New Zealand had not won a test in Australia for 15 years.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "New Zealand had not won a test in Australia for 15 years.",
+      "b_roll": [
+        "Adelaide Oval pitch diagram",
+        "Historic test match timeline graphics"
+      ],
+      "text_overlay": {
+        "text": "15-Year Test Drought"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "On December 21, 2026, New Zealand won at Adelaide Oval. An 83-run eighth-wicket stand by Jacob Duffy and Nathan Smith reached 384. Could Australia chase down 351 runs?",
+      "b_roll": [
+        "Match statistics breakdown diagram",
+        "Scoreboard showing 384 runs target 351"
+      ],
+      "text_overlay": {
+        "text": "Target: 351 Runs"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "Except Matthew Fisher took 4 wickets on the final day.",
+      "b_roll": [
+        "Wicket delivery trajectory motion graphic",
+        "Bowling statistics overlay"
+      ],
+      "text_overlay": {
+        "text": "4 Wickets on Day 5"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "At Adelaide Oval, Matthew Fisher didn't let Australia reach their target of 351 runs. The hosts collapsed and were bowled out for 273 runs. They secured a dramatic 77-run victory under captain Tom Latham on Australian soil.",
+      "b_roll": [
+        "Innings progression bar chart showing 273 runs",
+        "Final score difference graphic of 77 runs"
+      ],
+      "text_overlay": {
+        "text": "Australia Bowled Out for 273"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "New Zealand ended their 15-year wait at Adelaide Oval.",
+      "b_roll": [
+        "Adelaide Oval stadium outline diagram",
+        "Victory margin graphic 77 runs"
+      ],
+      "text_overlay": {
+        "text": "77-Run Victory"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://apnews.com/article/cricket-australia-newzealand-test-4c5cda5f908067223139a6ab554e1853",
+    "https://www.wisden.com/series/australia-vs-new-zealand-m-202627/cricket-news/how-new-zealand-ended-their-15-year-wait-for-test-win-australia"
+  ]
+}
