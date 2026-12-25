@@ -35,7 +35,7 @@ function build(shot) {
       const roll = c("roll", 1.2), hand = c("hand", 2.3);
       return { set: SETS.bedNight(), lw: 3.2 / 2.7, framing: "bedroom: overhead close-up, lying awake",
         actors: [{ id: "maya", look: M("night"), place: { x: 520, y: 360 + 712 * 2.7, s: 2.7, facing: 1 }, seed: 3, sway: 0.15, breathe: 1.6, layers: "lie",
-          base: { turn: -1, head: { turn: 0, roll: 0.03 }, armN: { w: [-84, -400], bend: 1, hand: "relaxed", hr: 0.3 }, armF: { w: [84, -400], bend: -1, hand: "relaxed", hr: -0.3 }, face: { ...F("tired"), look: [0, 0] } },
+          base: { turn: -1, head: { turn: 0, roll: 0.03 }, armN: { w: [-80, -366], bend: 1, hand: "relaxed", hr: 0.3 }, armF: { w: [80, -366], bend: -1, hand: "relaxed", hr: -0.3 }, face: { ...F("tired"), look: [0, 0] } },
           blinks: [0.35],
           keys: [K(0.55, 0.3, { face: { look: [0.85, -0.2] } }), K(0.65, 0.65, { head: { turn: 0.42, roll: 0.06 } }),
             K(roll - 0.05, 0.25, { face: { look: [0, 0] } }), K(roll, 0.7, { head: { turn: 0, roll: 0.02 }, face: { ...F("worry"), look: [0, 0] } }),
@@ -60,16 +60,17 @@ function build(shot) {
     }
     case "street-bye": { // outside the café: Theo heads off, looks back and waves; Maya waves from the door
       const wave = c("wave", 0.4), ox = 220;
-      const waveKeys = (t0, arm, n = 2) => { t0 = Math.max(0.3, t0); const ks = [K(t0 - 0.25, 0.35, { [arm]: { w: [-70, -560], hand: "open", hr: -0.6, bend: -1 } }), K(t0 + 0.05, 0.4, { [arm]: { w: [-96, -775], hand: "open", hr: -0.2, bend: -1 } })]; for (let i = 0; i < n; i++) ks.push(K(t0 + 0.38 + i * 0.4, 0.2, { [arm]: { w: [-72, -782] } }, "sine"), K(t0 + 0.58 + i * 0.4, 0.2, { [arm]: { w: [-114, -766] } }, "sine")); return ks; };
+      const waveKeys = (t0, arm, n = 2, ph = 0) => { const ks = []; for (let i = 0; i < n; i++) ks.push(K(ph + i * 0.44, 0.22, { [arm]: { w: [-74, -781] } }, "sine"), K(ph + 0.22 + i * 0.44, 0.22, { [arm]: { w: [-112, -767] } }, "sine")); return ks; };
+      const up = { w: [-96, -775], hand: "open", hr: -0.2, bend: -1 };
       return { set: { ...streetFixed("afternoon", ox) }, lw: 3.2 / 1.0, framing: "street: café front, wide", camX: ox,
         actors: [
           { id: "maya", look: M("day"), place: { x: 700 + ox, y: 1600, s: 1.2, facing: -1 }, seed: 12, shadow: true,
-            base: { turn: 0.15, legN: { a: [-30, -30] }, legF: { a: [34, -31] }, face: { ...F("warm"), look: [0.8, 0] } },
-            keys: [...waveKeys(Math.max(0.05, wave - 0.4), "armN", 3), K(L - 0.75, 0.65, { armN: { w: [-40, -392], hand: "relaxed", bend: 1 } })] },
+            base: { turn: 0.15, armN: up, legN: { a: [-30, -30] }, legF: { a: [34, -31] }, face: { ...F("warm"), look: [0.8, 0] } },
+            keys: [...waveKeys(0, "armN", 4, 0)] },
           { id: "theo", look: T("day"), place: { x: 360 + ox, y: 1660, s: 1.24, facing: -1 }, seed: 24, shadow: true, legLen: 380,
             walk: { L: 150, v: 240, s0: 70, hold: "N" },
-            base: { turn: 0.9, head: { turn: -2.7 }, face: { ...F("warm"), look: [0.6, 0] } },
-            keys: [...waveKeys(Math.max(0.05, wave - 0.3), "armN", 2), K(L - 0.8, 0.7, { armN: { w: [-30, -392], hand: "relaxed", bend: 1 }, head: { turn: 0 } })] }] };
+            base: { turn: 0.9, head: { turn: -2.7 }, armN: up, face: { ...F("warm"), look: [0.6, 0] } },
+            keys: [...waveKeys(0, "armN", 4, 0.1)] }] };
     }
     case "cafe-maya": { // the joke: she tells it with her hands, brows up, waiting for the laugh
       const joke = c("joke", 0.3);
