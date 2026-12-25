@@ -13,7 +13,11 @@ const silent = join(out, "silent.mp4");
 run("ffmpeg", ["-y", "-v", "error", "-framerate", "30", "-start_number", String(start), "-i", join(frames, pat), "-f", "lavfi", "-i", "color=c=black:s=1080x1920:r=30",
   "-filter_complex", "[1][0]overlay=shortest=1,format=yuv420p", "-c:v", "libx264", "-preset", "slow", "-crf", "20", "-maxrate", "9M", "-bufsize", "18M", "-r", "30", silent]);
 const mp4 = join(out, "dopamine-loop-compare-prototype.mp4");
-mix(ROOT, tl, [], silent, mp4, out);
+const pre = join(out, "premix.mp4"); mix(ROOT, tl, [], silent, pre, out);
+// final loudness pass on the finished file: -14 LUFS with true peak at most -2 dBTP after AAC (two-pass loudnorm, then a limiter)
+const m = spawnSync("ffmpeg", ["-hide_banner", "-nostats", "-i", pre, "-af", "loudnorm=I=-14:TP=-2:LRA=9:print_format=json", "-f", "null", "-"], { encoding: "utf8" }).stderr;
+const J = JSON.parse(m.slice(m.lastIndexOf("{"), m.lastIndexOf("}") + 1));
+run("ffmpeg", ["-y", "-v", "error", "-i", pre, "-c:v", "copy", "-af", `loudnorm=I=-14:TP=-2:LRA=9:measured_I=${J.input_i}:measured_TP=${J.input_tp}:measured_LRA=${J.input_lra}:measured_thresh=${J.input_thresh}:offset=${J.target_offset}:linear=false,alimiter=limit=0.76:level=false`, "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", mp4]);
 // QA: duration, brightness for a dark grade, black and frozen frames, determinism is covered by the cel keys
 const dur = +run("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", mp4]).stdout.trim();
 const lum = run("ffmpeg", ["-v", "error", "-i", mp4, "-vf", "fps=2,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-", "-f", "null", "-"]).stdout.split("\n").filter((l) => l.includes("YAVG")).map((l) => +l.split("=")[1]);

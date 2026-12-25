@@ -91,7 +91,7 @@ jobs:
         if: always()
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
-          rm -f /tmp/rev/silent.mp4 /tmp/rev/mix.wav /tmp/rev/master.wav
+          rm -f /tmp/rev/silent.mp4 /tmp/rev/premix.mp4 /tmp/rev/mix.wav /tmp/rev/master.wav
           rm -rf /tmp/rev/script/voice-trim
           cp output/longform-prod/$EP/voice/voice-log.json /tmp/rev/ 2>/dev/null || true
           bash platform/channels/dopamine-loop/prototype/push-out.sh "compare/${GITHUB_RUN_ID}" /tmp/rev

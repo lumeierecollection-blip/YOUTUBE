@@ -11,7 +11,7 @@ const step = (t, t0, dur, n) => clamp(Math.round(clamp((t - t0) / dur) * n) / n)
 const sine = (k) => 0.5 - 0.5 * Math.cos(Math.PI * clamp(k));
 const flick = (t, c, d = 0.5) => (t >= c && t < c + d ? Math.sin(Math.PI * (t - c) / d) : 0);
 const SEAT = { x: GEO.seat[0], y: GEO.seat[1] - 90 };
-const WIDE = { x: 540, y: 1000, z: 1.0 };
+const WIDE = { x: 540, y: 960, z: 1.0 };
 export const SHOTS = {
   "room-wide": { cam: WIDE, pose: (t, c) => ({ look: 1, headDrop: 0.6, thumb: Math.max(flick(t, c.scroll1 - 0.1), flick(t, c.scroll2 - 0.1)), blink: t > 1.9 && t < 2.05 ? 1 : 0, breath: Math.round(Math.sin(t * 1.4) * 1) }) },
   "window-reflection": { cam: { x: 760, y: 1010, z: 1.75 }, pose: (t, c) => ({ look: 1, headDrop: 0.6, thumb: flick(t, 0.6), breath: 0 }), mirror: (t, c) => step(t, c.bend - 0.15, 1.2, 3) },
@@ -45,7 +45,7 @@ export function drawLayer(layer, d) {
     if (d.sil) SIL.forEach((s, i) => d.sil[i] > 0 && silhouette(c, s.x, s.y, s.h, s.k, 0.62 * d.sil[i], i * 10 + d.symBoil));
     c.restore(); gradeLayer(c, dark * 0.8); return cv;
   }
-  if (layer === "char") { if (d.shotId === "window-reflection") return cv; c.save(); applyCam(c, cam); drawFigure(c, d.pose); c.restore(); gradeLayer(c, dark * 0.85); return cv; }
+  if (layer === "char") { if (d.shotId === "window-reflection") return cv; c.save(); applyCam(c, cam); drawFigure(c, d.pose); c.restore(); gradeLayer(c, dark * 0.85 + (1 - (d.pose.phoneOn ?? 1)) * 0.22); return cv; }
   if (layer === "light") {
     const s = d.pose.s, on = d.pose.phoneOn ?? 1, ph = toScreen(cam, [d.pose.x, d.pose.y + (-150 + (d.pose.phoneY ?? 0)) * s]), face = toScreen(cam, [d.pose.x, d.pose.y - 270 * s]);
     if (on > 0 && d.shotId !== "window-reflection") { glow(c, ph[0], ph[1], 190 * cam.z * s, PAL.glow, 0.2 * on); glow(c, face[0], face[1], 80 * cam.z * s, PAL.glow, 0.1 * on); }
