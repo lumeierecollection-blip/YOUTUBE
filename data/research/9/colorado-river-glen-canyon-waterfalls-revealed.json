@@ -1,0 +1,97 @@
+{
+  "topic_slug": "colorado-river-glen-canyon-waterfalls-revealed",
+  "strongest_angle": "Decades of drought and falling reservoir levels at Lake Powell within the Glen Canyon National Recreation Area have drained key areas like Cathedral in the Desert, exposing long-hidden waterfalls and over 100,000 acres of previously flooded landscapes.",
+  "key_facts": [
+    {
+      "fact": "At the low elevation of Lake Powell inside the Glen Canyon National Recreation Area, over 100,000 acres of previously flooded landscapes were exposed, including approximately 100 tributary canyons and drying bay areas.",
+      "source_url": "https://glencanyon.org/rivers-of-change",
+      "source_name": "Glen Canyon Institute",
+      "confidence": "high"
+    },
+    {
+      "fact": "When Lake Powell drops to elevation 3,605 feet, the natural marvel known as Cathedral in the Desert begins to reemerge, featuring a 30-foot waterfall trickling into a massive sandstone chamber.",
+      "source_url": "https://glencanyon.org/wp-content/uploads/2020/02/Hidden-Passage-25.pdf",
+      "source_name": "Glen Canyon Institute",
+      "confidence": "high"
+    },
+    {
+      "fact": "A 1964 photograph by Phil Hyde revealed a stunning waterfall inside Cathedral in the Desert a year after Glen Canyon Dam began backing up the Colorado River in a seven-year event.",
+      "source_url": "https://www.hcn.org/wotr/the-brief-but-wonderful-return-of-cathedral-in-thedesert",
+      "source_name": "High Country News",
+      "confidence": "high"
+    },
+    {
+      "fact": "During the 2003 visit by journalist Annette McGivney, dwindling water levels had already moved Lake Powell's boundary several miles from Hite, allowing parts of the Colorado River to flow freely.",
+      "source_url": "https://www.theguardian.com/us-news/2023/jun/11/lake-powell-glen-canyon-drought-reservoir",
+      "source_name": "The Guardian",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Exposed flooded landscapes in Glen Canyon",
+      "value": 100000,
+      "unit": "acres",
+      "source_url": "https://glencanyon.org/rivers-of-change"
+    },
+    {
+      "label": "Tributary canyons and drying bay areas exposed",
+      "value": 100,
+      "unit": "canyons",
+      "source_url": "https://glencanyon.org/rivers-of-change"
+    },
+    {
+      "label": "Lake Powell elevation threshold for Cathedral in the Desert reemergence",
+      "value": 3605,
+      "unit": "feet",
+      "source_url": "https://glencanyon.org/wp-content/uploads/2020/02/Hidden-Passage-25.pdf"
+    },
+    {
+      "label": "Waterfall height inside Cathedral in the Desert",
+      "value": 30,
+      "unit": "feet",
+      "source_url": "https://glencanyon.org/wp-content/uploads/2020/02/Hidden-Passage-25.pdf"
+    },
+    {
+      "label": "Years required to fill Lake Powell behind Glen Canyon Dam starting in 1963",
+      "value": 7,
+      "unit": "years",
+      "source_url": "https://www.hcn.org/wotr/the-brief-but-wonderful-return-of-cathedral-in-thedesert"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Glen Canyon National Recreation Area",
+      "kind": "place"
+    },
+    {
+      "name": "Lake Powell",
+      "kind": "place"
+    },
+    {
+      "name": "Cathedral in the Desert",
+      "kind": "place"
+    },
+    {
+      "name": "Glen Canyon Dam",
+      "kind": "object"
+    },
+    {
+      "name": "Colorado River",
+      "kind": "place"
+    },
+    {
+      "name": "Phil Hyde",
+      "kind": "person"
+    },
+    {
+      "name": "Hite",
+      "kind": "place"
+    },
+    {
+      "name": "Annette McGivney",
+      "kind": "person"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "channel_id": "9",
+  "topic_slug": "colorado-river-glen-canyon-waterfalls-revealed",
+  "format": "shorts",
+  "hook": "What if dropping water levels exposed 100,000 acres of hidden canyons?",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "What if dropping water levels exposed 100,000 acres of hidden canyons?",
+      "b_roll": [
+        "dramatic aerial view of drying reservoir and exposed rock formations"
+      ],
+      "text_overlay": {
+        "text": "100,000 Acres Exposed"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "In 1963, Glen Canyon Dam trapped the Colorado River for 7 years. Where did the 30-foot waterfall inside that canyon go?",
+      "b_roll": [
+        "historical dam construction and rising water levels over desert canyon"
+      ],
+      "text_overlay": {
+        "text": "Glen Canyon Dam 1963"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "Except Lake Powell water levels dropped to elevation 3,605 feet.",
+      "b_roll": [
+        "graphic animation of reservoir water line dropping down sandstone cliffs"
+      ],
+      "text_overlay": {
+        "text": "Elevation 3,605 Feet"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Lake Powell's low water levels exposed approximately 100 tributary canyons and drying bay areas. Now the 30-foot waterfall flows freely inside the dry sandstone chamber.",
+      "b_roll": [
+        "exposed waterfall trickling into massive sandstone chamber"
+      ],
+      "text_overlay": {
+        "text": "30-Foot Waterfall Returns"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "The drought revealed over 100,000 acres of lost desert.",
+      "b_roll": [
+        "wide panorama of exposed desert landscape and natural stream flow"
+      ],
+      "text_overlay": {
+        "text": "100,000 Acres Revealed"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://glencanyon.org/rivers-of-change",
+    "https://glencanyon.org/wp-content/uploads/2020/02/Hidden-Passage-25.pdf",
+    "https://www.hcn.org/wotr/the-brief-but-wonderful-return-of-cathedral-in-thedesert"
+  ]
+}
