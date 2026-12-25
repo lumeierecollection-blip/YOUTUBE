@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import { runFixedShort } from "../../production/fixed-short.mjs";
 import { commonsMeta } from "../../production/commons.mjs";
 import sharp from "sharp";
+import { checkSources } from "./source-check.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(here, "../../..");
@@ -56,6 +57,16 @@ export default async function preview({ key, runId, tools }) {
   for (const [k, [id, pno]] of Object.entries(spec.pages || {})) { const pg = meta(id).pages[pno]; images[k] = { src: `data:image/jpeg;base64,${readFileSync(join(TLC, pg.file)).toString("base64")}`, w: pg.w, h: pg.h }; }
   for (const s of spec.scenes) if (s.d.page && !images[s.d.page]) throw new Error(`scene uses page "${s.d.page}" that the spec does not declare`);
 
+  // Vertical motion Shorts (motion.size = [1080, 1920]) carry no photograph: pages, typeset quotes and drawn graphics only. They re-fetch their sources first.
+  if (mo && !mo.commonsTitle) {
+    const sc = await checkSources({ sources: spec.sources, claims: spec.claims });
+    tools.write("source-check.json", sc);
+    if (sc.missing.length) throw new Error(`a fetched source does not contain its claim excerpt: ${sc.missing.join(", ")}`);
+    tools.write("asset-manifest.json", { note: "No photograph, no footage, no logo used as decoration and nothing generated. Every image is a capture of a real filing or release (listed below); diagrams, timeline, counters and typeset quotes are drawn by the composition from the claim excerpts. Sound effects are the repository's CC0 and Kenney files, listed in sfx-manifest.json. Music is original to this repository.", pages: Object.entries(spec.pages || {}).map(([k, [id, pno]]) => ({ key: k, document: id, page: pno, file: meta(id).pages[pno].file })), sources: spec.sources });
+    tools.write("cue-fallbacks.json", { note: "Cues that could not be matched to a narrated word and fell back to a fraction of their scene. Empty means every move is on its word.", fallbacks: [] });
+    await runFixedShort({ key, runId, tools, spec: { topic: spec.topic, claims: spec.claims, sources: spec.sources, sentences: spec.sentences, scenes: spec.scenes, compositionId: mo.compositionId, size: mo.size, edgeVoice: channel.voice.tts, style: channel.voice.style, gravity: "serious", metadata: spec.metadata, minSeconds: mo.minSeconds, maxSeconds: mo.maxSeconds, music: { mood: "suspense" }, sfxFor: mo.sfxFor, sfxLimit: mo.sfxLimit, makeProps: ({ timeline }) => { const cue = mo.cuesOf(timeline); tools.write("cue-fallbacks.json", { note: "Cues that could not be matched to a narrated word and fell back to a fraction of their scene. Empty means every move is on its word.", fallbacks: cue.fallbacks }); return { images, keywords: mo.keywords || [], c: { bg: palette.bg, bg2: palette.bg2, accent: palette.accent, mark: palette.mark, finding: "#2FBF71" }, cue }; } } });
+    return;
+  }
   const photo = mo ? await courthousePhoto(mo.commonsTitle) : null;
   if (mo) {
     tools.write("asset-manifest.json", { note: "One photograph: the Commons image below, illustrative only (it is not a picture of the case). Page captures are of the real Sixth Circuit opinion. Sound effects are CC0 files recorded in sfx-manifest.json. Music is original to this repository.", photo: { title: mo.commonsTitle, page: photo.meta.page, author: photo.meta.author, licence: photo.meta.licence, credit_line: photo.credit }, pages: Object.entries(spec.pages || {}).map(([k, [id, pno]]) => ({ key: k, document: id, page: pno, file: meta(id).pages[pno].file })), sources: spec.sources });

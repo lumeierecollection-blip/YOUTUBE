@@ -8,12 +8,14 @@ import { magCompositions } from "./mag.jsx";
 import { seriousCompositions } from "./serious.jsx";
 import { lastClauseCompositions } from "./lastclause.jsx";
 import { motionCompositions } from "./motion/proof.jsx";
+import { motionShortCompositions } from "./motion/short.jsx";
 
 const base = { fps: 30, width: 1080, height: 1920, durationInFrames: 780, defaultProps: { durationInFrames: 780, scenes: [], captions: [] } };
 export const compositions = [
   ...seriousCompositions,
   ...lastClauseCompositions,
   ...motionCompositions,
+  ...motionShortCompositions,
   ...voxPackCompositions,
   ...caseCompositions,
   ...magCompositions,
