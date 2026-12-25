@@ -116,7 +116,8 @@ export default async function satShortPreview({ key, runId, tools, story }) {
     return scenes;
   };
   const makeProps = async ({ timeline } = {}) => ({ ...(S.us && timeline ? { scenes: keyToWords(timeline) } : {}), geo: S.geo ? { ...GEO_PROPS, ...S.geo } : GEO_PROPS, credit: CREDIT, sourceTag: S.sourceTag, locator: S.locator, palette: S.palette || PALETTE, camera: S.us ? "hold" : undefined });
-  const spec = { topic: S.topic, claims, sources, sentences: first.sentences, scenes: first.scenes, compositionId: "HiddenPastSatShort", music: SOUND.music, sfxFor: SOUND.sfxFor, edgeVoice: S.edgeVoice || channel.voice.tts, style, metadata: { ...S.meta, description: S.meta.description.replace(/#Shorts/, () => "Music: " + SOUND.music.credit + ".\n\n#Shorts") }, minSeconds: T.hardMin, maxSeconds: T.hardMax, refit: (wpm) => { const x = fitFor(wpm * 0.98); return { sentences: x.sentences, scenes: x.scenes }; }, makeProps };
+  const spec = { topic: S.topic, claims, sources, sentences: first.sentences, scenes: first.scenes, compositionId: "HiddenPastSatShort", music: S.us ? null : SOUND.music, sfxFor: SOUND.sfxFor, edgeVoice: S.edgeVoice || channel.voice.tts, style, metadata: { ...S.meta, description: S.us ? S.meta.description : S.meta.description.replace(/#Shorts/, () => "Music: " + SOUND.music.credit + ".\n\n#Shorts") }, minSeconds: T.hardMin, maxSeconds: T.hardMax, refit: (wpm) => { const x = fitFor(wpm * 0.98); return { sentences: x.sentences, scenes: x.scenes }; }, makeProps };
+  // US edition: no background music (owner, 2026-12-25: "Remove the song in the background"). Voice only; the effects ride on the music mix, so they go too.
   const result = await runFixedShort({ key, runId, tools, spec });
 
   // The voice track is about -19 LUFS; the master brief wants Shorts near -18 LUFS (-17 to -20 accepted). Two-pass loudnorm on the audio only, video stream copied.
