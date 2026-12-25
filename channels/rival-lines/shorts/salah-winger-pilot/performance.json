@@ -1,0 +1,35 @@
+{
+  "_about": "How each player moves, shared by all three versions. A cue is {beat, word} (the time that word is spoken; nth counts repeats) plus an offset in seconds. yaw: -1 looks to screen-left, +1 to screen-right, as a small turn from the photo's pose. pitch: -1 chin down, +1 chin up. roll: head tilt in degrees. smile: 0 to 1 (Live2D only). Values ease between keys. The players never speak, so there is no lip sync: the narrator is a presenter, not one of them.",
+  "players": {
+    "salah": [
+      { "at": { "beat": "hook", "word": "Salah", "dt": 0 }, "yaw": 0.0, "pitch": 0.0, "roll": 0, "smile": 0.3 },
+      { "at": { "beat": "hook", "word": "193", "dt": 0.1 }, "yaw": 0.35, "pitch": 0.15, "roll": -2, "smile": 0.5 },
+      { "at": { "beat": "hook", "word": "seen", "dt": 0 }, "yaw": 0.1, "pitch": 0.0, "roll": 1, "smile": 0.4 },
+      { "at": { "beat": "goals", "word": "Ronaldo", "dt": 0 }, "yaw": 0.4, "pitch": 0.0, "roll": 0, "smile": 0.2 },
+      { "at": { "beat": "boots", "word": "Four", "dt": 0 }, "yaw": -0.3, "pitch": 0.25, "roll": -2, "smile": 0.6 },
+      { "at": { "beat": "boots", "word": "Henry", "dt": 0 }, "yaw": -0.1, "pitch": 0.1, "roll": 0, "smile": 0.3 },
+      { "at": { "beat": "peak", "word": "32", "dt": 0 }, "yaw": -0.35, "pitch": 0.2, "roll": -2, "smile": 0.6 },
+      { "at": { "beat": "peak", "word": "record", "dt": 0 }, "yaw": 0.0, "pitch": 0.1, "roll": 0, "smile": 0.5 },
+      { "at": { "beat": "giggs", "word": "two", "dt": -0.2 }, "yaw": -0.3, "pitch": -0.2, "roll": 2, "smile": 0.1 },
+      { "at": { "beat": "verdict", "word": "end", "dt": 0 }, "yaw": 0.2, "pitch": 0.15, "roll": -1, "smile": 0.5 },
+      { "at": { "beat": "close", "word": "winger", "dt": 0 }, "yaw": 0.0, "pitch": 0.0, "roll": 0, "smile": 0.4 }
+    ],
+    "giggs": [
+      { "at": { "beat": "goals", "word": "Giggs", "dt": 0 }, "yaw": 0.0, "pitch": 0.0, "roll": 0, "smile": 0.0 },
+      { "at": { "beat": "goals", "word": "109", "dt": 0 }, "yaw": -0.25, "pitch": -0.1, "roll": 1, "smile": 0.1 },
+      { "at": { "beat": "giggs", "word": "Giggs", "dt": 0 }, "yaw": -0.3, "pitch": 0.2, "roll": -1, "smile": 0.3 },
+      { "at": { "beat": "giggs", "word": "162", "dt": 0 }, "yaw": -0.1, "pitch": 0.25, "roll": -2, "smile": 0.4 },
+      { "at": { "beat": "giggs", "word": "titles", "dt": 0 }, "yaw": 0.2, "pitch": 0.15, "roll": 0, "smile": 0.5 },
+      { "at": { "beat": "verdict", "word": "longevity", "dt": 0 }, "yaw": -0.2, "pitch": 0.1, "roll": 1, "smile": 0.3 },
+      { "at": { "beat": "close", "word": "winger", "dt": 0 }, "yaw": 0.0, "pitch": 0.0, "roll": 0, "smile": 0.2 }
+    ],
+    "ronaldo": [
+      { "at": { "beat": "goals", "word": "Ronaldo", "dt": 0 }, "yaw": 0.0, "pitch": 0.0, "roll": 0, "smile": 0.0 },
+      { "at": { "beat": "goals", "word": "103", "dt": 0 }, "yaw": -0.2, "pitch": 0.1, "roll": -1, "smile": 0.0 },
+      { "at": { "beat": "peak", "word": "31", "dt": 0 }, "yaw": 0.3, "pitch": 0.2, "roll": -2, "smile": 0.2 },
+      { "at": { "beat": "peak", "word": "32", "dt": 0.2 }, "yaw": 0.1, "pitch": -0.1, "roll": 1, "smile": 0.0 },
+      { "at": { "beat": "verdict", "word": "peak", "dt": 0 }, "yaw": -0.2, "pitch": 0.2, "roll": -1, "smile": 0.2 },
+      { "at": { "beat": "close", "word": "winger", "dt": 0 }, "yaw": 0.0, "pitch": 0.0, "roll": 0, "smile": 0.1 }
+    ]
+  }
+}

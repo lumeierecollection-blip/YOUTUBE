@@ -1,0 +1,25 @@
+{
+  "id": "rl-salah-greatest-winger",
+  "channel": "rival-lines",
+  "format": "short-9x16",
+  "title_working": "Is Salah the Premier League's greatest winger?",
+  "status": "pilot draft, waiting for the owner's review; not for upload",
+  "voice": { "engine": "edge-tts", "voice": "en-GB-RyanNeural", "rate": "+10%", "beat_gap_s": 0.28 },
+  "hooks": [
+    { "id": "H1", "recommended": true, "formula": "Y10 frame-one tension + number-first cold open (bible 5)", "spoken": "Salah has left the Premier League with 193 goals. Is he the best winger it's ever seen?", "on_screen": "193 PL GOALS · GREATEST PL WINGER?", "why": "States the number and the debate in the first two seconds; 'has left' tells the viewer the career is finished, so the verdict can be final. Muted viewers get both from the screen." },
+    { "id": "H2", "formula": "stacked numbers, then the question", "spoken": "Thirteen titles. A 31-goal season. 193 goals. Only one of these wingers is the best the Premier League has seen.", "on_screen": "13 · 31 · 193", "why": "Three numbers fit three players, but nobody is named until second 4, so the swipe risk is higher." },
+    { "id": "H3", "formula": "record first", "spoken": "No player has won more Golden Boots than Mohamed Salah. So is he the Premier League's greatest winger?", "on_screen": "4 GOLDEN BOOTS · NOBODY HAS MORE", "why": "A clean record, but it leads on a striker's award, which invites the 'he isn't a winger' reply before the case is made." }
+  ],
+  "beats": [
+    { "id": "hook", "text": "Salah has left the Premier League with 193 goals. Is he the best winger it's ever seen?", "claims": ["careers_complete", "Mohamed Salah.pl_goals"] },
+    { "id": "goals", "text": "Giggs got 109. Ronaldo, 103.", "claims": ["Ryan Giggs.pl_goals", "Cristiano Ronaldo.pl_goals"] },
+    { "id": "boots", "text": "Four Golden Boots. Nobody has more. Only Thierry Henry matches him, and Henry was a striker.", "claims": ["Mohamed Salah.golden_boots", "Thierry Henry.position"] },
+    { "id": "peak", "text": "Ronaldo's best season: 31 goals. Salah's: 32. Then 47 goals and assists in one season, level with the all-time record.", "claims": ["Cristiano Ronaldo.best_pl_season_goals", "Mohamed Salah.best_pl_season_goals", "Mohamed Salah.goal_involvements_2024_25"] },
+    { "id": "giggs", "text": "But Giggs has 162 assists, the most ever, and 13 titles. Salah has two.", "claims": ["Ryan Giggs.assists_record", "Ryan Giggs.pl_titles", "Mohamed Salah.pl_titles"] },
+    { "id": "verdict", "text": "Giggs is longevity. Ronaldo, the peak. Salah, the end product.", "claims": ["Ryan Giggs.pl_appearances", "Cristiano Ronaldo.best_pl_season_goals", "Mohamed Salah.pl_goals"] },
+    { "id": "close", "text": "So who's your greatest Premier League winger?", "claims": [] }
+  ],
+  "closing_question_note": "The channel formula (FORMULA.md item 12) ends Shorts without a question; this pilot ends on one because the owner's brief asks for a closing debate question. It is a single question with no subscribe or like request.",
+  "music": { "track": "The Power of Nature", "licence": "CC BY 3.0, verified at source (channels/rival-lines/audio/tracks_manual.json)", "level": "about 18 dB under the voice" },
+  "sfx": "CC0 recordings from config/longform-audio-library.json: SFX_WHOOSH (Deep Whoosh #1, Kinoton), SFX_IMPACT (Low impact.wav, AudioPapkin), SFX_RISER (rise-crash.wav, soneproject), SFX_SHUTTER (Camera Shutter Click, Kodack)"
+}

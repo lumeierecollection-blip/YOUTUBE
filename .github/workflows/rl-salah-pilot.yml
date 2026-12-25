@@ -38,3 +38,9 @@ jobs:
           export PHOTO_PLAYERS="$(jq -c ".players // empty" $PILOT/run-request.json)"; [ -n "$PHOTO_PLAYERS" ] || unset PHOTO_PLAYERS
           node $PILOT/tools/photo-candidates.mjs /tmp/photos
           bash $PILOT/tools/publish-data.sh /tmp/photos "photos-${{ github.run_id }}" "photo candidates ${{ github.run_id }}"
+      - name: Originals (licensed Commons files)
+        if: steps.m.outputs.mode == 'originals'
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: |
+          python3 $PILOT/tools/fetch-originals.py $PILOT/players.json /tmp/originals
+          bash $PILOT/tools/publish-data.sh /tmp/originals "originals" "licensed originals ${{ github.run_id }}"

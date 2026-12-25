@@ -1,0 +1,55 @@
+{
+  "_about": "Every number the Short says or shows. Premier League (PL) only, never all competitions. Raw responses are on branch rl-salah-pilot-data under research-51695611832/raw/ (fetched 2026-12-25 00:40 UTC by .github/workflows/rl-salah-pilot.yml, tools/research-fetch.mjs). A claim with no row here is not in the Short.",
+  "fetched_at": "2026-12-25T00:40Z",
+  "careers_complete": {
+    "claim": "Salah's Premier League career is over: he left Liverpool at the end of 2025-26 and signed for Trabzonspor on 6 August 2026.",
+    "sources": [
+      "https://www.aljazeera.com/sports/2026/8/6/mohamed-salah-signs-two-year-deal-with-trabzonspor-after-liverpool-exit",
+      "https://www.liverpoolfc.com/pt/news/mohamed-salah-signs-trabzonspor (search result title only; not opened)",
+      "raw/wiki-mohamed-salah.wikitext (current_club = Trabzonspor)"
+    ],
+    "note": "The PL API still lists his currentTeam as Liverpool (a stale field). His PL totals have not moved since 24 May 2026, so the totals below are final. Giggs (retired 2014) and Ronaldo (left the PL in 2022) are also complete."
+  },
+  "players": {
+    "Mohamed Salah": {
+      "pl_appearances": 328, "pl_goals": 193, "pl_assists": 94,
+      "source": "raw/pl-stats-mohamed-salah.json (footballapi.pulselive.com/football/stats/player/5178?comps=1, the API behind premierleague.com; comps=1 is the Premier League) and raw/pl-try-...-api-v2-competitions-8-players-118748-stats.json (sdp-prem-prod pulselive, competition 8 = PL): both 193 goals, 328 games",
+      "position": "Right winger (premierleague.com positionInfo 'Right Winger'; Wikipedia infobox)",
+      "pl_titles": ["2019-20", "2024-25"],
+      "pl_titles_source": "raw/wiki-mohamed-salah.wikitext Honours",
+      "golden_boots": ["2017-18", "2018-19 (shared)", "2021-22 (shared)", "2024-25"],
+      "golden_boots_source": "raw/wiki-premier-league-golden-boot.wikitext: 'Thierry Henry and Mohamed Salah have both won the Golden Boot on four occasions, more than any other player.' (each win cites premierleague.com news, e.g. news/4314803 for 2024-25)",
+      "best_pl_season_goals": { "value": 32, "season": "2017-18", "source": "raw/wiki-premier-league-golden-boot.wikitext table row 2017-18 (32 goals, 36 games)" },
+      "goal_involvements_2024_25": { "value": 47, "definition": "PL goals + PL assists in one season (29 + 18)", "context": "Equals the PL record of 47 set by Alan Shearer and Andy Cole in 42-game seasons; Salah's came in a 38-game season.", "source": "raw/wiki-mohamed-salah.wikitext citing premierleague.com/news/4298728 and Opta Analyst 'Most Goal Involvements in a Premier League Season' (25 May 2025)" },
+      "player_of_the_season": ["2017-18", "2024-25"]
+    },
+    "Ryan Giggs": {
+      "pl_appearances": 632, "pl_goals": 109, "pl_assists": 162,
+      "source": "raw/pl-stats-ryan-giggs.json (pulselive id 335, comps=1)",
+      "position": "Left winger / left midfielder (Wikipedia infobox: 'Left midfielder, left winger'). The PL site's positionInfo shows 'Left/Centre Central Midfielder', his late-career role.",
+      "assists_record": { "claim": "162 Premier League assists, the most in PL history", "sources": ["raw/pl-news-1251148-giggs.html (premierleague.com, 20 Jun 2018: 'does hold the Premier League record for the most number of assists with 162')", "https://theanalyst.com/2025/04/most-premier-league-assists-in-history (page dated 6 Dec 2026: Giggs 162, De Bruyne 119 second)"] },
+      "pl_titles": { "value": 13, "source": "raw/wiki-ryan-giggs.wikitext Honours (13 seasons listed); premierleague.com news/1251148: 'won the PL title 13 times'" }
+    },
+    "Cristiano Ronaldo": {
+      "pl_appearances": 236, "pl_goals": 103, "pl_assists": 37,
+      "source": "raw/pl-stats-cristiano-ronaldo.json (pulselive id 2522, comps=1). Both spells: 2003-09 and 2021-22.",
+      "position": "Winger at Manchester United 2003-09 (Wikipedia, e.g. 'Manchester United winger Cristiano Ronaldo', Telegraph 2009 headline cited there). The PL site's positionInfo shows 'Centre Striker', his later role.",
+      "best_pl_season_goals": { "value": 31, "season": "2007-08", "source": "raw/wiki-premier-league-golden-boot.wikitext table row 2007-08 (31 goals, 34 games)" },
+      "pl_titles": { "value": 3, "seasons": ["2006-07", "2007-08", "2008-09"], "source": "raw/wiki-cristiano-ronaldo.wikitext Honours" },
+      "player_of_the_season": ["2006-07", "2007-08"]
+    },
+    "Thierry Henry": {
+      "role_in_short": "Named once, as the only other player with four Golden Boots. Not a contender: the PL lists him as a centre striker.",
+      "golden_boots": 4,
+      "position": "Centre striker (raw/pl-stats-thierry-henry.json positionInfo 'Centre Striker')"
+    }
+  },
+  "considered_not_used": {
+    "Eden Hazard": "245 apps, 85 goals, 54 assists, 2 titles (raw/pl-stats-eden-hazard.json). Fewer goals, assists and titles than all three chosen; PL lists him as a second striker.",
+    "Son Heung-min": "333 apps, 127 goals, 71 assists (PL positionInfo 'Left/Centre/Right Winger'). No PL title. Strong, but below Salah on every measure and below Giggs and Ronaldo on titles.",
+    "Raheem Sterling": "396 apps, 123 goals, 65 assists. Below Salah on goals and assists per game.",
+    "Riyad Mahrez": "284 apps, 82 goals, 61 assists.",
+    "Sadio Mane": "263 apps, 111 goals, 38 assists.",
+    "Thierry Henry": "175 goals in 258 apps, but a centre forward: comparing him as a winger would be a positional error, so he appears only in the Golden Boot line."
+  }
+}

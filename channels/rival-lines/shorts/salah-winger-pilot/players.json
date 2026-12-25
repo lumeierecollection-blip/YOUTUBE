@@ -1,0 +1,32 @@
+{
+  "_about": "One licensed Wikimedia Commons photo per player. All three visual versions are made from the same photo, so the likeness and the pose are the same in A, B and C. crop is [x0, y0, x1, y1] as fractions of the original image. faces: which way the player looks in the photo.",
+  "canvas": 1300,
+  "players": {
+    "salah": {
+      "name": "Mohamed Salah", "plate": "SALAH", "club_years": "Liverpool 2017–26",
+      "file": "File:Liverpool vs. Chelsea, UEFA Super Cup 2019-08-14 21.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Liverpool_vs._Chelsea,_UEFA_Super_Cup_2019-08-14_21.jpg",
+      "author": "Mehdi Bolourian (Fars Media Corporation)", "licence": "CC BY 4.0", "licence_url": "https://creativecommons.org/licenses/by/4.0",
+      "taken": "2019-08-14, UEFA Super Cup, Liverpool v Chelsea", "size": [1050, 700],
+      "crop": [0.14, 0.02, 0.80, 1.0], "faces": "right",
+      "note": "Small original (1050 x 700): upscaled about 1.9x for the canvas, so the photo version is softer than the other two players'."
+    },
+    "giggs": {
+      "name": "Ryan Giggs", "plate": "GIGGS", "club_years": "Man United 1992–2014",
+      "file": "File:Ryan Giggs in 2008.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Ryan_Giggs_in_2008.jpg",
+      "author": "James Adams", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0",
+      "taken": "2008-08-06, Manchester United", "size": [1329, 1749],
+      "crop": [0.0, 0.06, 1.0, 1.0], "faces": "left"
+    },
+    "ronaldo": {
+      "name": "Cristiano Ronaldo", "plate": "RONALDO", "club_years": "Man United 2003–09, 2021–22",
+      "file": "File:Cristiano Ronaldo (cropped).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_(cropped).jpg",
+      "author": "Austin Osuide", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0",
+      "taken": "2006-12-09, Manchester United at Old Trafford", "size": [1984, 2180],
+      "crop": [0.0, 0.06, 1.0, 1.0], "faces": "left",
+      "note": "A profile view: one eye is visible, which limits the Live2D head turn."
+    }
+  }
+}
