@@ -10,7 +10,12 @@ step(){ local name=$1; shift; local t0=$(date +%s); log ""; log "### $name"; log
 
 # Stuff folder, as the project's Linux build notes require.
 mkdir -p $HOME/.config/OpenToonz
-[ -d $HOME/.config/OpenToonz/stuff ] || cp -r $OT/share/opentoonz/stuff $HOME/.config/OpenToonz/
+# The full stuff folder from the release source (the installed copy lacks the menubar and room templates the app asks for).
+if [ ! -d $HOME/.config/OpenToonz/stuff ]; then
+  git clone -q --depth 1 --branch ${OT_REF:-v1.8.0} --filter=blob:none --sparse https://github.com/opentoonz/opentoonz.git /tmp/otstuff && (cd /tmp/otstuff && git sparse-checkout set stuff) && cp -r /tmp/otstuff/stuff $HOME/.config/OpenToonz/ \
+    || cp -r $OT/share/opentoonz/stuff $HOME/.config/OpenToonz/
+fi
+log "menubar templates: $(find $HOME/.config/OpenToonz/stuff -iname '*menubar*' | head -3 | tr '\n' ' ')"
 mkdir -p $HOME/.config/OpenToonz/stuff/sandbox/scripts
 cp "$HERE/test.toonzscript" $HOME/.config/OpenToonz/stuff/sandbox/scripts/
 log "## OpenToonz render test, $(date -u +%FT%TZ)"
@@ -32,8 +37,9 @@ export QT_QPA_PLATFORM=xcb LIBGL_ALWAYS_SOFTWARE=1
 # Run the script on a display we can photograph, so a dialog that waits for a click shows up in the report.
 Xvfb :99 -screen 0 1920x1080x24 >/dev/null 2>&1 & XV=$!; sleep 2; export DISPLAY=:99
 t0=$(date +%s); ( $OT/bin/OpenToonz -TOONZROOT $HOME/.config/OpenToonz/stuff $HOME/.config/OpenToonz/stuff/sandbox/scripts/test.toonzscript > $W/report/script.log 2>&1; echo "exit $?" >> $W/report/script.log ) & OTP=$!
-for i in $(seq 1 12); do sleep 15; import -window root $W/report/screen-$(printf %02d $i).png 2>/dev/null
+for i in $(seq 1 16); do sleep 15; import -window root $W/report/screen-$(printf %02d $i).png 2>/dev/null
   xdotool search --onlyvisible --name . getwindowname %@ 2>/dev/null | sed "s/^/[$((i*15))s] window: /" >> $W/report/windows.log
+  for wid in $(xdotool search --onlyvisible --name "Warning" 2>/dev/null); do import -window root $W/report/dialog-$i.png 2>/dev/null; xdotool windowactivate --sync $wid key Return 2>/dev/null; echo "[$((i*15))s] pressed OK on a warning" >> $W/report/windows.log; done
   kill -0 $OTP 2>/dev/null || break; done
 kill $OTP 2>/dev/null; sleep 1; pkill -f bin/OpenToonz 2>/dev/null
 log ""; log "### script (display photographed every 15 s)"; log '```'; tail -40 $W/report/script.log | tee -a $REP; log '```'; log "ran $(( $(date +%s) - t0 )) s"
