@@ -62,12 +62,13 @@ log "script frames: $(ls $W/out-script 2>/dev/null | wc -l)"
 log "scene saved: $(ls -la $W/scene 2>/dev/null | tail -n +2 | tr '\n' ' ')"
 
 if [ -f $W/scene/test.tnz ]; then
-  step tcomposer xvfb-run -a -s "-screen 0 1920x1080x24" $OT/bin/tcomposer $W/scene/test.tnz $W/out-tcomposer/frame..png
+  sed -e "s/16 9 $/9 16 /" -e "s/1920 1080 $/1080 1920 /" $W/scene/test.tnz > $W/scene/test-v.tnz
+  step tcomposer xvfb-run -a -s "-screen 0 1920x1080x24" $OT/bin/tcomposer $W/scene/test-v.tnz -o $W/out-tcomposer/frame..png
   log "tcomposer frames: $(ls $W/out-tcomposer 2>/dev/null | wc -l)"
-  step tcomposer-offscreen env QT_QPA_PLATFORM=offscreen $OT/bin/tcomposer $W/scene/test.tnz $W/out-tcomposer/off..png
+  step tcomposer-offscreen env QT_QPA_PLATFORM=offscreen $OT/bin/tcomposer $W/scene/test-v.tnz -o $W/out-tcomposer/off..png
   log "tcomposer offscreen frames: $(ls $W/out-tcomposer/off* 2>/dev/null | wc -l)"
   python3 "$HERE/add-blur.py" $W/scene/test.tnz $W/scene/test-blur.tnz > $W/report/add-blur.log 2>&1 && \
-    step tcomposer-blur xvfb-run -a -s "-screen 0 1920x1080x24" $OT/bin/tcomposer $W/scene/test-blur.tnz $W/out-fx/frame..png
+    step tcomposer-blur xvfb-run -a -s "-screen 0 1920x1080x24" $OT/bin/tcomposer $W/scene/test-blur.tnz -o $W/out-fx/frame..png
   log "blur frames: $(ls $W/out-fx 2>/dev/null | wc -l)"
 fi
 exit 0

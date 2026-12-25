@@ -12,8 +12,5 @@ for (var i = 0; i < holds.length; i++) {
 print("script: frames " + scene.frameCount + ", columns " + scene.columnCount);
 scene.save("/tmp/ottest/scene/test.tnz");
 print("script: saved scene");
-var r = new Renderer();
-var out = r.renderScene(scene);
-print("script: rendered " + out);
-out.save("/tmp/ottest/out-script/frame..png");
+// Rendering is done by tcomposer (the script renderer blocks without a running event loop).
 print("script: done");
