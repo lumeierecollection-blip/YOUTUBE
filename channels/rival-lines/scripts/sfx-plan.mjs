@@ -13,12 +13,16 @@ const tl = JSON.parse(fs.readFileSync(tlPath, "utf8"));
 const rules = JSON.parse(fs.readFileSync(rulesPath, "utf8"));
 const meas = JSON.parse(fs.readFileSync(measPath, "utf8"));
 const fps = rules.fps || FPS;
+if (process.env.SFX_PALETTE) rules.palette = process.env.SFX_PALETTE;
+for (const [id, m] of Object.entries(meas)) for (const w of rules.never || []) if ((id + " " + (m.file || "") + " " + (m.source_path || "")).toLowerCase().includes(w)) throw new Error(`sound ${id} matches a banned word (${w})`);
 const events = buildEvents(tl, fps);
 const decisions = [];
 
 const live = [];
 for (const e of events) {
   if (!e.role) { decisions.push({ id: e.id, decision: "silent", reason: e.why || "no sound role" }); continue; }
+  const pal = rules.palettes[rules.palette] || {};
+  if (rules.roles[e.role] && !rules.roles[e.role].sounds) rules.roles[e.role].sounds = pal[e.role] || [];
   if (!rules.roles[e.role]) { decisions.push({ id: e.id, decision: "silent", reason: `role ${e.role} not in sfx-rules.json` }); continue; }
   live.push(e);
 }
@@ -74,6 +78,6 @@ for (const e of kept) {
 }
 const order = events.map((e) => e.id);
 decisions.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
-fs.writeFileSync(outPath, JSON.stringify({ fps, duration_s: tl.duration, rules: rulesPath, decisions, sounds }, null, 1));
+fs.writeFileSync(outPath, JSON.stringify({ fps, duration_s: tl.duration, rules: rulesPath, palette: rules.palette, decisions, sounds }, null, 1));
 console.log(`sfx plan: ${sounds.length} sounds on ${kept.length} events; ${decisions.filter((d) => d.decision === "silent").length} silent by design, ${decisions.filter((d) => d.decision === "merged").length} merged, ${decisions.filter((d) => d.decision === "dropped").length} dropped`);
 for (const d of decisions) console.log(`  ${d.id.padEnd(18)} ${d.decision}${d.reason ? ": " + d.reason : ""}`);

@@ -96,7 +96,7 @@ for label, d in runs:
         r["asr"] = {"error": repr(e)}
     report["runs"][label] = r
 
-json.dump(report, open(os.path.join(out, "pacing-report.json"), "w"), indent=1)
+json.dump(report, open(os.path.join(out, "pacing-report.json"), "w"), indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o))
 lines = ["# Narration pacing report", "", "Spoken syllables per second per sentence (numbers counted as read aloud), silence after each sentence, and an ASR word check. Measured, not listened to.", ""]
 lines.append("| | " + " | ".join(l for l, _ in runs) + " |")
 lines.append("|---|" + "---|" * len(runs))
