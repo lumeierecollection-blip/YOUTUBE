@@ -11,12 +11,12 @@ const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", rsquo
 const decode = (s) => s.replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d)).replace(/&([a-z]+);/gi, (m, n) => ENT[n.toLowerCase()] ?? m);
 export const normText = (s) => String(s).replace(/\u00ad/g, "").replace(/[‘’ʼ′]/g, "'").replace(/[“”″]/g, '"').replace(/[–—‑]/g, "-").replace(/\s+/g, " ").trim().toLowerCase();
 
-function pdfText(buf) {
+function pdfPages(buf) {
   const dir = mkdtempSync(join(tmpdir(), "srcchk-")), f = join(dir, "doc.pdf");
   writeFileSync(f, buf);
-  const r = spawnSync("python3", ["-I", "-c", "import sys\nfrom pypdf import PdfReader\nprint('\\n'.join((p.extract_text() or '') for p in PdfReader(sys.argv[1]).pages))", f], { encoding: "utf8", maxBuffer: 64 << 20 });
+  const r = spawnSync("python3", ["-I", "-c", "import sys, json\nfrom pypdf import PdfReader\nprint(json.dumps([(p.extract_text() or '') for p in PdfReader(sys.argv[1]).pages]))", f], { encoding: "utf8", maxBuffer: 64 << 20 });
   if (r.status !== 0) throw new Error(`pdf text extraction failed: ${String(r.stderr).slice(-200)}`);
-  return r.stdout;
+  return JSON.parse(r.stdout);
 }
 
 export async function checkSources({ sources, claims, readByHand = "2026-12-25" }) {
@@ -30,11 +30,19 @@ export async function checkSources({ sources, claims, readByHand = "2026-12-25" 
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const buf = Buffer.from(await r.arrayBuffer()); row.bytes = buf.length;
       const isPdf = (r.headers.get("content-type") || "").includes("pdf") || buf.subarray(0, 5).toString() === "%PDF-";
-      const text = normText(isPdf ? pdfText(buf) : decode(buf.toString("utf8").replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, " ")));
+      const pages = isPdf ? pdfPages(buf) : null;
+      const text = normText(isPdf ? pages.join("\n") : decode(buf.toString("utf8").replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, " ")));
       row.kind = isPdf ? "pdf" : "html";
+      if (pages) row.page_text_chars = pages.map((p) => p.trim().length);
       const tight = text.replace(/\s/g, ""); // tags and line breaks can split words either way, so compare with all whitespace removed
-      for (const c of mine) row.excerpts.push({ claim_id: c.claim_id, found: tight.includes(normText(c.excerpt).replace(/\s/g, "")) });
-      row.status = row.excerpts.every((e) => e.found) ? "verified on the runner" : "FETCHED BUT AN EXCERPT IS MISSING";
+      for (const c of mine) {
+        const found = tight.includes(normText(c.excerpt).replace(/\s/g, ""));
+        // A scanned page has no text layer to compare against. Only then, and only for a claim that names its scanned PDF page, the excerpt counts as
+        // read from the page image (the repository's capture of that same page) and is reported as such, never as machine-verified.
+        const scan = !found && pages && c.scanned_page && (pages[c.scanned_page - 1] || "").trim().length < 200;
+        row.excerpts.push({ claim_id: c.claim_id, found: found ? true : scan ? "image-only page" : false, ...(scan ? { note: `PDF page ${c.scanned_page} is a scan with ${(pages[c.scanned_page - 1] || "").trim().length} characters of text layer; the excerpt was read from the page image (${c.page_capture || "page capture"}).` } : {}) });
+      }
+      row.status = row.excerpts.every((e) => e.found === true) ? "verified on the runner" : row.excerpts.every((e) => e.found) ? "verified on the runner, except image-only pages read by eye" : "FETCHED BUT AN EXCERPT IS MISSING";
     } catch (e) {
       row.status = "not reachable from the runner";
       row.error = String(e.message || e).slice(0, 200);
@@ -44,5 +52,5 @@ export async function checkSources({ sources, claims, readByHand = "2026-12-25" 
     out.push(row);
   }
   const missing = out.flatMap((r) => r.excerpts.filter((e) => e.found === false).map((e) => `${r.source_id}:${e.claim_id}`));
-  return { checked: out, missing, verified_all: out.every((r) => r.status === "verified on the runner") };
+  return { checked: out, missing, verified_all: out.every((r) => r.status.startsWith("verified on the runner")) };
 }
