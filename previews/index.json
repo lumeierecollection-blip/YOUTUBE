@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-25T01:28:32.136Z",
+  "rebuilt_at": "2026-12-25T01:32:15.316Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -61,21 +61,21 @@
     {
       "key": "court-and-spotlight",
       "agent": "agent-court-and-spotlight",
-      "stage": "failed",
-      "status": "failed",
-      "at": "2026-12-25T01:28:31.637Z",
+      "stage": "started",
+      "status": "running",
+      "at": "2026-12-25T01:31:52.041Z",
       "branch": "preview/court-and-spotlight-lastclause-live-nation-deal",
-      "commit": "f199b5a5",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51699058673#artifacts)",
-      "sheet": "[contact-sheet.jpg](court-and-spotlight/run-51699058673-1/contact-sheet.jpg)",
-      "scenes": "[scene-s1.jpg](court-and-spotlight/run-51699058673-1/scene-s1.jpg) [scene-s2.jpg](court-and-spotlight/run-51699058673-1/scene-s2.jpg) [scene-s3.jpg](court-and-spotlight/run-51699058673-1/scene-s3.jpg) [scene-s4.jpg](court-and-spotlight/run-51699058673-1/scene-s4.jpg)",
+      "commit": "334a6264",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51702136459#artifacts)",
+      "sheet": "",
+      "scenes": "",
       "voice": "",
       "script": "",
-      "plan": "[scene-plan.json](court-and-spotlight/run-51699058673-1/scene-plan.json)",
-      "qa": "[qa-report.json](court-and-spotlight/run-51699058673-1/qa-report.json)",
-      "blocker": "Command failed: ffmpeg -y -v error -ss 4.767 -i /home/runner/work/YOUTUBE/YOUTUBE/output/previews/court-and-spotlight/run-51699058673-1/preview.mp4 -frames:v 16 -vf scale=240:-1,tile=8x2:padding=4:color=0x222222 -q:v 4 /home/runner/work/YOUTUBE/YOUTUBE/output/previews/court-and-spotlight/run-51699058673-1/review/transition-1-2.jpg\n[image2 @ 0x5573cbec9100] Cannot write more than one file with the ",
+      "plan": "",
+      "qa": "",
+      "blocker": "",
       "lastOk": "2026-12-25T01:03:49.176Z",
-      "run": "run-51699058673-1"
+      "run": "run-51702136459-1"
     },
     {
       "key": "dopamine-loop",
