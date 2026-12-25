@@ -59,7 +59,7 @@ for pid, p in cfg["players"].items():
     W = 4 * 310 + 20; H = 90 + sum(340 for r in rows if r)
     sheet = Image.new("RGB", (W, H), PAPER); dr = ImageDraw.Draw(sheet)
     dr.text((14, 12), f"{p['name']} — character reference (Rival Lines pilot)", fill=INK, font=F)
-    dr.text((14, 44), f"Source: {p['file'][5:]} · {p['author']} · {p['licence']} · {p['taken']}. One licensed angle only; other views are not drawn.", fill=INK, font=f2)
+    dr.text((14, 44), f"Source: {p['author'].split(' (')[0]} · {p['licence']} · Wikimedia Commons. Pose tiles show each rig's full range; the video uses less.", fill=INK, font=f2)
     y = 80
     for r in rows:
         if not r:
