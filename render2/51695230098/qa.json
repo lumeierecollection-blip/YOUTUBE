@@ -1,0 +1,20 @@
+{
+ "duration_s": 27.3,
+ "width": 1080,
+ "height": 1920,
+ "fps": "30/1",
+ "first_speech_s": 0.178345,
+ "integrated_lufs": -14.1,
+ "true_peak_dbfs": -2.1,
+ "black_segments": 0,
+ "frozen_segments_over_2s": 0,
+ "checks": {
+  "duration_max_30": true,
+  "vertical_1080x1920": true,
+  "first_speech_under_0_3": true,
+  "loudness_minus14_pm1": true,
+  "true_peak_under_minus1": true,
+  "no_black": true
+ },
+ "pass": true
+}
