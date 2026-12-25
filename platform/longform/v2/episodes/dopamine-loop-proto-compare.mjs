@@ -17,7 +17,7 @@ export const EPISODE = {
     "This video does not diagnose anyone. If comparing is wearing you down, talking to someone you trust or a professional can help."],
   voice_style: "Read this in a clear, full speaking voice at normal conversational volume, never whispering or breathy: warm and calm like a thoughtful friend talking, natural pace, clear articulation, no drama, no sing-song. Leave a real pause before the last two sentences:",
   sound: { bed: "pad", bed_rel_db: -26 },
-  gap: 0.5, lead: 0.3, tail: 1.4, max_s: 33.5,
+  gap: 0.8, lead: 0.4, tail: 2.0, max_s: 33.5,
   beats: [
     { id: "C1", src: [], vo: "Someone got the job. Someone bought the house.",
       sound: { amb: "snd.amb.night", amb_db: -31 },
