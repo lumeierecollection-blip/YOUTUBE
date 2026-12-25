@@ -1,0 +1,6 @@
+Usage error: too many arguments
+usage: /opt/opentoonz/bin/tcomposer -help
+       /opt/opentoonz/bin/tcomposer -release
+       /opt/opentoonz/bin/tcomposer -version
+       /opt/opentoonz/bin/tcomposer srcName [ -o dstName ] [ -range from to | -frame fr ] [ -step n ] [ -shrink n ] [ -multimedia n ] [ -farm data ] [ -id n ] [ -nthreads n ] [ -maxtilesize n ] [ -tmsg val ] [ -TOONZROOT folderpath ] [ -TOONZCONFIG folderpath ] [ -TOONZFXPRESETS folderpath ] [ -TOONZLIBRARY folderpath ] [ -TOONZPROFILES folderpath ] [ -TOONZPROJECTS folderpath ] [ -TOONZSTUDIOPALETTE folderpath ]
+
