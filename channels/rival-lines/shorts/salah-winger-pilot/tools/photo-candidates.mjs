@@ -23,7 +23,7 @@ async function j(url) {
 const strip = (v) => (v || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-const PLAYERS = {
+const PLAYERS = process.env.PHOTO_PLAYERS ? JSON.parse(process.env.PHOTO_PLAYERS) : {
   "Mohamed Salah": ["Category:Mohamed Salah"],
   "Ryan Giggs": ["Category:Ryan Giggs"],
   "Cristiano Ronaldo": ["Category:Cristiano Ronaldo with Manchester United", "Category:Cristiano Ronaldo"],
@@ -35,7 +35,7 @@ for (const [player, roots] of Object.entries(PLAYERS)) {
   for (const root of roots) {
     await sleep(1200);
     const d = await j(`${API}&action=query&list=categorymembers&cmtype=subcat&cmlimit=100&cmtitle=${encodeURIComponent(root)}`);
-    for (const m of d.query?.categorymembers || []) if (/manchester united|liverpool|chelsea|arsenal|20\d\d|19\d\d|portrait/i.test(m.title)) cats.add(m.title);
+    for (const m of d.query?.categorymembers || []) if (/manchester united|liverpool|chelsea|arsenal|200[3-9]|portrait/i.test(m.title)) cats.add(m.title);
   }
   const files = new Map();
   let dropped = 0;

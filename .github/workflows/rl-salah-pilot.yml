@@ -35,5 +35,6 @@ jobs:
         env: { GITHUB_TOKEN: "${{ github.token }}" }
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
+          export PHOTO_PLAYERS="$(jq -c ".players // empty" $PILOT/run-request.json)"; [ -n "$PHOTO_PLAYERS" ] || unset PHOTO_PLAYERS
           node $PILOT/tools/photo-candidates.mjs /tmp/photos
           bash $PILOT/tools/publish-data.sh /tmp/photos "photos-${{ github.run_id }}" "photo candidates ${{ github.run_id }}"
