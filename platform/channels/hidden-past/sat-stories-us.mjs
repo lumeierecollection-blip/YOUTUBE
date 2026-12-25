@@ -336,10 +336,10 @@ const AR_SRC = {
 const ar = mk(AR_SRC);
 const AR_CLAIMS = [
   ar("H1", "In many of the hotel's rooms the France-Switzerland border runs right across the bed; the honeymoon suite's bed is split between the two.", ["sw", "the border runs right across the bed"], ["wi", "is bisected by the border, with half in France and half in Switzerland"]),
-  ar("H2", "In some rooms the toilet is on one side of the border.", ["sw", "the toilet is on one side of the border"]),
-  ar("H3", "A deal under Napoleon III redrew the border; the treaty was signed in December 1862. The hotel is in La Cure.", ["sw", "to redraw the border"], ["sw", "the Arbez Hotel in La Cure"], ["wi", "At the time of the signing of the treaty in December 1862"]),
+  ar("H2", "Guests can sleep with their head in Switzerland and their feet in France; the toilet is on one side of the border and the sink and shower on the other.", ["sw", "sleeping with their head in Switzerland and their feet in France"], ["sw", "the toilet is on one side of the border while the sink and shower are on the other"]),
+  ar("H3", "A deal negotiated under France's last emperor, Napoleon III, redrew the border; the treaty was signed in December 1862. The hotel is in La Cure.", ["sw", "a deal negotiated under France's last emperor, Napoleon III"], ["sw", "to redraw the border"], ["sw", "the Arbez Hotel in La Cure"], ["wi", "At the time of the signing of the treaty in December 1862"]),
   ar("H4", "Once a house existed it could not be demolished; the building was put up in 1863 by a Swiss landowner, Alphonse Ponthus.", ["sw", "once the house existed, it could not be demolished"], ["sw", "constructed in 1863 by an enterprising Swiss landowner, Alphonse Ponthus"], ["wi", "any already existing structure bisected by the border was to be left undisturbed"]),
-  ar("H5", "When the Germans occupied this part of France in 1940, the bottom of the staircase was in France, and upstairs was where German troops were not allowed to go.", ["sw", "When the Germans occupied this part of France in 1940"], ["sw", "The bottom of the staircase is in France"], ["sw", "where the German troops were not allowed to go"], ["wi", "the Germans were not permitted to access any of the upper rooms"]),
+  ar("H5", "When the Germans occupied this part of France in 1940, the bottom of the staircase was in France, and upstairs was where German troops were not allowed to go.", ["sw", "When the Germans occupied this part of France in 1940"], ["sw", "The bottom of the staircase is in France"], ["sw", "by the time you reach the top, you're in Switzerland"], ["sw", "upstairs, where the German troops were not allowed to go"], ["wi", "the Germans were not permitted to access any of the upper rooms"]),
   ar("H6", "The hotel became a hotbed of resistance activity in World War II and helped many Jewish families escape Nazi persecution in France.", ["sw", "became a hotbed of resistance activity during the Second World War"], ["sw", "helped many Jewish families escape Nazi persecution in France"]),
 ];
 const AR_H = GEO_AR.coords["Hotel Arbez"], AR_FR = [AR_H[0] - 0.034, AR_H[1] - 0.012], AR_CH = [AR_H[0] + 0.036, AR_H[1] - 0.022], GVA = GEO_AR.coords.Geneva;
@@ -347,29 +347,29 @@ const AR_BORDER = { k: "line", geo: "arbezBorder", color: C.zone, width: 7, d: 1
 const AR_PIN = (t = 0.4) => ({ k: "point", at: AR_H, color: C.route, r: 13, pulse: true, t });
 const AR_SLOTS = [
   { id: "hook", scene: 0, variants: [V("This hotel sits in two countries, and in many rooms the border runs right across the bed.", ["H1"]), V("This hotel is in two countries, and the border runs right across the beds.", ["H1"])] },
-  { id: "proof", scene: 1, variants: [V("You can fall asleep in Switzerland, with the toilet on the other side of the border.", ["H1", "H2"]), V("In some rooms, the toilet is on the other side of the border.", ["H2"])] },
-  { id: "why", scene: 2, variants: [V("In the 1860s, France and Switzerland agreed to redraw the border right through this little town.", ["H3"]), V("In the 1860s, the two countries agreed to redraw the border here.", ["H3"])] },
+  { id: "proof", scene: 1, variants: [V("You can sleep with your head in Switzerland and your feet in France.", ["H2"])] },
+  { id: "why", scene: 2, variants: [V("Under Napoleon the Third, France and Switzerland agreed to redraw the border right here.", ["H3"]), V("Under Napoleon the Third, the border here was redrawn.", ["H3"])] },
   { id: "rush", scene: 3, variants: [V("A house already standing couldn't be torn down, so in 1863 a local landowner built one right on the line.", ["H4"]), V("Standing houses couldn't be torn down, so a landowner built one right on the line.", ["H4"])] },
-  { id: "war", scene: 4, variants: [V("In World War Two, German troops could stand at the bottom of the stairs in France, but couldn't go upstairs.", ["H5"]), V("In World War Two, German troops couldn't go upstairs.", ["H5"])] },
-  { id: "end", scene: 5, optional: true, variants: [V("So it became a hideout for the Resistance, and helped Jewish families escape.", ["H6"])] },
+  { id: "war", scene: 4, variants: [V("In World War Two, German troops held the French side, but the stairs ended in Switzerland, so they couldn't go upstairs.", ["H5"]), V("In World War Two, the stairs ended in Switzerland, so German troops couldn't go upstairs.", ["H5"])] },
+  { id: "end", scene: 5, variants: [V("So the hotel became a hotbed of the Resistance, and helped Jewish families escape.", ["H6"]), V("It became a Resistance hotbed, and helped Jewish families escape.", ["H6"])] },
 ];
 const AR_SCENES = [
   { kind: "hook", objective: "Close on La Cure: the border line drawn through the village, the hotel pinned, France and Switzerland either side", background: "satellite imagery", cam: { at: AR_H, z: 13.2 },
     overlays: [AR_BORDER, AR_PIN(0.3), L(AR_H, "Hotel Arbez", "zone", 0.5, -70), K(L(AR_FR, "France", "country", 1.0), "two"), K(L(AR_CH, "Switzerland", "country", 1.3), "countries"), K(L(AR_H, "Border across the beds", "place", 1.6, 70), "border")] },
-  { kind: "proof", objective: "Slide along the border at the hotel: sleep on the Swiss side, bathroom on the French side", background: "satellite imagery", cam: { at: [AR_H[0] + 0.003, AR_H[1] - 0.002], z: 13.2 },
-    overlays: [AR_BORDER, AR_PIN(0.1), K(L(AR_H, "Toilet across the border", "place", 1.0, 70), "toilet")] },
+  { kind: "proof", objective: "Slide along the border at the hotel: head on the Swiss side, feet on the French side", background: "satellite imagery", cam: { at: [AR_H[0] + 0.004, AR_H[1] - 0.006], z: 12.7 },
+    overlays: [AR_BORDER, AR_PIN(0.1), K(L(AR_CH, "Head: Switzerland", "place", 0.4, 0), "head"), K(L(AR_FR, "Feet: France", "place", 1.0, 0), "feet")] },
   { kind: "why", objective: "Pull out over the Jura and Lake Geneva: the border, La Cure pinned, Geneva for scale", background: "satellite imagery", cam: { at: [6.15, 46.38], z: 10.2 },
-    overlays: [{ k: "line", geo: "arbezNeBorder", color: C.zone, width: 6, d: 1.4, t: 0.2, casing: false }, AR_PIN(0.3), K(L(AR_H, "La Cure, 1860s", "zone", 0.6, -60), "1860s"), L(GVA, "Geneva", "place", 0.8, 40), L([5.95, 46.30], "France", "country", 1.0), L([6.35, 46.47], "Switzerland", "country", 1.2), K(L(AR_H, "Border redrawn", "place", 1.6, 60), "redraw")] },
+    overlays: [AR_PIN(0.3), K(L(AR_H, "La Cure", "zone", 0.6, -60), "Napoleon"), L(GVA, "Geneva, Switzerland", "place", 0.8, 40), L([5.92, 46.36], "France", "country", 1.0), L([6.30, 46.50], "Switzerland", "country", 1.2), K(L(AR_H, "Border redrawn", "place", 1.6, 60), "redraw")] },
   { kind: "rush", objective: "Back down to the hotel on the line", background: "satellite imagery", cam: { at: AR_H, z: 13.2 },
     overlays: [AR_BORDER, AR_PIN(0.2), K(L(AR_H, "Standing houses stay", "place", 0.4, 70), "couldn't"), K(L(AR_H, "Built on the line, 1863", "zone", 1.2, -70), "built")] },
-  { kind: "war", objective: "Hold on the hotel: the upper floors on the Swiss side", background: "satellite imagery", cam: { at: [AR_H[0] - 0.003, AR_H[1] + 0.002], z: 13.2 },
-    overlays: [AR_BORDER, AR_PIN(0.1), K(L(AR_H, "World War Two", "zone", 0.3, -70), "War"), K(L(AR_H, "Upstairs: no German troops", "place", 1.4, 70), "upstairs")] },
-  { kind: "end", objective: "Slow pull back over the village and the border", background: "satellite imagery", cam: { at: [AR_H[0], AR_H[1] - 0.004], z: 12.6 },
+  { kind: "war", objective: "Slide north along the border: French side and Swiss side of the stairs", background: "satellite imagery", cam: { at: [AR_H[0] - 0.002, AR_H[1] + 0.008], z: 12.8 },
+    overlays: [AR_BORDER, AR_PIN(0.1), K(L(AR_H, "World War Two", "zone", 0.3, -70), "War"), K(L(AR_FR, "German troops: French side", "place", 0.8, 0), "German"), K(L(AR_CH, "Top of stairs: Switzerland", "place", 1.2, 0), "stairs")] },
+  { kind: "end", objective: "Slow pull back over the village and the border", background: "satellite imagery", cam: { at: [AR_H[0] + 0.01, AR_H[1] - 0.01], z: 11.8 },
     overlays: [AR_BORDER, AR_PIN(0.1), K(L(AR_H, "Resistance hideout", "zone", 0.4, -70), "Resistance"), K(L(AR_H, "Jewish families escaped", "place", 1.2, 70), "Jewish")] },
 ];
 const AR_META = {
   title: "The Hotel Where the Border Runs Across the Bed",
-  description: "Hotel Arbez in La Cure sits on the border between France and Switzerland, and in many rooms the line runs right across the bed. The border was redrawn in the 1860s; a house already standing could not be torn down, so a landowner built one on the line in 1863. In World War II German troops were not allowed upstairs, and the hotel became a hotbed of resistance that helped Jewish families escape."
+  description: "Hotel Arbez in La Cure sits on the border between France and Switzerland, and in many rooms the line runs right across the bed. The border was redrawn in a deal under Napoleon III; a house already standing could not be torn down, so a landowner built one on the line in 1863. In World War II the top of the stairs was in Switzerland and German troops were not allowed upstairs, and the hotel became a hotbed of resistance that helped Jewish families escape."
     + credits([AR_SRC.sw.url, AR_SRC.wi.url]) + "\nBoundaries: © OpenStreetMap contributors (ODbL); wide shot: Natural Earth (public domain).\n\n#Shorts #geography #maps #France #Switzerland #HiddenPast",
   tags: ["Hotel Arbez", "La Cure", "France", "Switzerland", "border", "World War II", "French Resistance", "geography", "maps", "Hidden Past"],
 };
